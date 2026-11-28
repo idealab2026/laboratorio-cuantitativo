@@ -1,0 +1,406 @@
+{
+  "schema_version": 1,
+  "status": "machine_first_pass",
+  "reviewed_at_utc": "2026-11-28T15:43:05.407779+00:00",
+  "source_identity": "Buy The Dip YouTube channel",
+  "transport": {
+    "kind": "official_podcast_mirror",
+    "provider": "iVoox",
+    "guid": "https://www.ivoox.com/172973900",
+    "published_date": "2026-05-02",
+    "youtube_video_id": "k-Rq0mP456g",
+    "match_score": 1.0,
+    "audio_bytes_processed_transiently": 23686626
+  },
+  "models": {
+    "asr": {
+      "language": "es",
+      "language_probability": 1.0,
+      "duration_seconds": 2960.770625,
+      "word_count": 8070,
+      "segment_count": 486,
+      "model": "small"
+    },
+    "semantic": {
+      "repo": "Qwen/Qwen3-4B-GGUF",
+      "file": "Qwen3-4B-Q4_K_M.gguf"
+    }
+  },
+  "metadata": {
+    "video_id": "k-Rq0mP456g",
+    "youtube_url": "https://www.youtube.com/watch?v=k-Rq0mP456g",
+    "title": "Gerunda Global: Nuevo Fondo de Inversión en España",
+    "category": "company_or_theme",
+    "guest_likely": false,
+    "podcast_guid": "https://www.ivoox.com/172973900",
+    "published_date": "2026-05-02",
+    "source": "official_podcast_mirror",
+    "match_score": 1.0
+  },
+  "analysis": {
+    "episode_summary": "El episodio presenta una estrategia de inversión basada en la búsqueda de empresas baratas y buenas, con enfoque en sectores no convencionales y alto potencial de crecimiento. Se destacan empresas mineras, productoras de petróleo, y sectores como el cine y el estaño, con enfoque en activos de alta calidad, reducción de deuda, y posibilidades de aumento de valor mediante privatización o venta. La estrategia considera ciclos macroeconómicos, riesgo controlado, y diversificación. Se menciona la importancia de identificar sectores castigados con potencial de revalorización, la flexibilidad en la estrategia, y la transparencia con los inversores. El equipo prioriza la maximización de rendimientos a largo plazo, con una filosofía basada en la diversificación y el enfoque en activos estratégicos.",
+    "process": {
+      "idea_generation": [],
+      "quality": [],
+      "balance_sheet": [],
+      "valuation": [],
+      "cycle_macro": [],
+      "entry": [],
+      "sizing": [],
+      "add_hold": [],
+      "exit": [],
+      "risk": [],
+      "technical": [],
+      "management": [],
+      "mistakes": []
+    },
+    "candidate_rules": [
+      {
+        "rule": "paráfrasis compacta",
+        "scope": "hosts|uncertain_or_guest",
+        "confidence": 0.0,
+        "evidence_timestamps": [],
+        "automation_proxy": "variable/cálculo posible o null",
+        "cross_video_confirmation_required": true
+      }
+    ],
+    "contradictions_or_uncertainties": [],
+    "named_examples": [],
+    "automation_readiness": "low"
+  },
+  "chunk_evidence": [
+    {
+      "chunk": 1,
+      "evidence": [
+        {
+          "stage": "idea_generation",
+          "paraphrase": "El equipo menciona su enfoque de inversión basado en empresas baratas y buenas, con un objetivo de retornos del 15%.",
+          "timestamp": "00:02:00",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Se enfatiza la búsqueda de empresas con bajo valoración y catalizadores para generar rentabilidad en el corto plazo.",
+          "timestamp": "00:02:23",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "El fondo se centra en sectores no convencionales y con potencial de crecimiento, como energía, minería y defensa.",
+          "timestamp": "00:05:04",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "exit",
+          "paraphrase": "Se menciona la flexibilidad en la estrategia de inversión, sin limitaciones geográficas o sectoriales específicas.",
+          "timestamp": "00:07:26",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Se destaca la importancia de identificar sectores castigados con potencial de revalorización para mitigar riesgos.",
+          "timestamp": "00:06:00",
+          "scope": "hosts",
+          "confidence": 0.5,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "technical",
+          "paraphrase": "Se menciona la utilización de expertise en sectores específicos para encontrar oportunidades no vistas por fondos más grandes.",
+          "timestamp": "00:04:17",
+          "scope": "hosts",
+          "confidence": 0.4,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "management",
+          "paraphrase": "El equipo destaca la alineación con los inversores y la transparencia en las decisiones de inversión.",
+          "timestamp": "00:09:04",
+          "scope": "hosts",
+          "confidence": 0.3,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El equipo presenta una estrategia de inversión basada en la búsqueda de empresas baratas y buenas, con un enfoque en sectores no convencionales y un objetivo de retornos altos. Destaca la flexibilidad en la estrategia, la importancia de los catalizadores y la transparencia con los inversores."
+    },
+    {
+      "chunk": 2,
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "El equipo de Martí y el analista discute la estrategia de inversión, destacando la maximización de rendimientos y la diversificación.",
+          "timestamp": "00:10:11",
+          "scope": "hosts",
+          "confidence": 0.9
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "La cartera está compuesta por empresas con alto potencial de crecimiento y valoración atractiva, incluyendo una empresa de Royalty's con 10% de rendimiento libre de efectivo.",
+          "timestamp": "00:16:01",
+          "scope": "hosts",
+          "confidence": 0.8
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "La estrategia incluye exposición a volatilidad, con un enfoque en maximizar rendimientos a largo plazo, aunque con riesgo controlado.",
+          "timestamp": "00:13:37",
+          "scope": "hosts",
+          "confidence": 0.7
+        },
+        {
+          "stage": "sizing",
+          "paraphrase": "El fondo tiene una estructura de inversión con 30% en empresas divalos, 35% en situaciones especiales y 9% en empresas de calidad, con un enfoque en diversificación.",
+          "timestamp": "00:14:15",
+          "scope": "hosts",
+          "confidence": 0.6
+        },
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "La estrategia considera ciclos macroeconómicos, como la de comodidades en precios bajos, para aprovechar oportunidades de entrada en mercados subvalorados.",
+          "timestamp": "00:16:01",
+          "scope": "hosts",
+          "confidence": 0.5
+        },
+        {
+          "stage": "technical",
+          "paraphrase": "Se analizan oportunidades de compra en empresas con bajo valoración, aprovechando posibles revalorizaciones y mejoras operativas.",
+          "timestamp": "00:18:02",
+          "scope": "hosts",
+          "confidence": 0.4
+        },
+        {
+          "stage": "management",
+          "paraphrase": "El equipo de inversión prioriza la maximización de rendimientos, con una filosofía basada en la diversificación y el enfoque en activos estratégicos.",
+          "timestamp": "00:14:15",
+          "scope": "hosts",
+          "confidence": 0.3
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis de la estrategia de inversión se centra en la maximización de rendimientos a largo plazo, con una estructura de cartera diversificada que incluye empresas de alto potencial de crecimiento, activos estratégicos y oportunidades en mercados subvalorados. La estrategia considera ciclos macroeconómicos y riesgo controlado, con un enfoque en la diversificación y la revalorización de activos a largo plazo."
+    },
+    {
+      "chunk": 3,
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "Una empresa minera de oro con activos de alta calidad y proyectos de desarrollo que generan cálculos para financiar activos más grandes, con expectativas de producción de medio millón de onzas de oro en los próximos años.",
+          "timestamp": "00:20:36",
+          "scope": "hosts",
+          "confidence": 0.8
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Una empresa productora de petróleo en Canadá con base activa sólida, pero alta deuda que ha sido mitigada mediante hedging, ahora en una situación privilegiada con precios del petróleo en alza, y con una acción que se comporta bien.",
+          "timestamp": "00:21:24",
+          "scope": "hosts",
+          "confidence": 0.7
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Una minera de estaño con activo de calidad destacado, cotizando por encima de los 40.000 dólares por tonelada, con dividendos muy jugosos y un papel importante en el mercado global del estaño.",
+          "timestamp": "00:22:57",
+          "scope": "hosts",
+          "confidence": 0.9
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Preferentes de Freddy de Fanny con niveles atractivos para comercializar activos, con una privatización esperada y un dólar a 35 céntimos, y una empresa de cine con precios atractivos y una doble pata de situación especial.",
+          "timestamp": "00:23:46",
+          "scope": "hosts",
+          "confidence": 0.6
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Una empresa líder en su segmento con descuento de 50% respecto a múltiplos históricos, activos ocultos que se monetizarán, y un fricas flow del 15%.",
+          "timestamp": "00:24:46",
+          "scope": "hosts",
+          "confidence": 0.7
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Una empresa con problemas temporales, pero con un strategic review y posibilidad de venta a 40% más que su precio actual, con un múltiplo conservador de 7,5 veces y un downside limitado.",
+          "timestamp": "00:25:38",
+          "scope": "hosts",
+          "confidence": 0.6
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Una empresa con activistas que presionan para su venta, con un negocio que puede estabilizarse fácilmente y cotizando a precios exageradamente bajos en comparación con sus pilares.",
+          "timestamp": "00:27:09",
+          "scope": "hosts",
+          "confidence": 0.6
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Una empresa cíclica con alto margen de crecimiento, que podría multiplicar sus beneficios exponencialmente si se resuelven los problemas actuales, con una posibilidad de aumento de posición según la evolución del negocio.",
+          "timestamp": "00:27:47",
+          "scope": "hosts",
+          "confidence": 0.7
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Una empresa con control de activistas, que podría venderse tras un turnaround rápido, con un management con historial exitoso en ventas de empresas, y un producto viable que generará contratos pronto.",
+          "timestamp": "00:29:43",
+          "scope": "hosts",
+          "confidence": 0.6
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Una empresa de alta calidad resistente al ciclo económico, con múltiplos deprimidos, pero con un accionista activista que presiona por cambios, incluyendo venta de partes operativas y aumento de valor.",
+          "timestamp": "00:31:09",
+          "scope": "hosts",
+          "confidence": 0.6
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento describe una estrategia de inversión enfocada en empresas con potencial de crecimiento, activos de alta calidad, y oportunidades de venta o privatización. Se destacan empresas mineras, productoras de petróleo, y sectores como el cine y el estaño, con enfoque en activos desarrollados, reducción de deuda, y posibilidades de aumento de valor mediante privatización o venta. La estrategia se basa en análisis de múltiplos, descuentos históricos, y presión de activistas para mejorar el valor de las empresas."
+    },
+    {
+      "chunk": 4,
+      "evidence": [
+        {
+          "stage": "valuation",
+          "paraphrase": "La compañía de carbón se beneficia de la subida del precio del gas y la demanda creciente de carbón térmico, lo que aumenta sus precios.",
+          "timestamp": "00:31:42",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Se incluye una empresa de carbón para aprovechar indirectamente la subida de precios debido a la crisis en Ormuz.",
+          "timestamp": "00:32:17",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Una empresa cotiza a cuatro veces sus beneficios, generando altos retornos sobre el capital, lo que sugiere un buen valoración.",
+          "timestamp": "00:32:41",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Otra empresa cotiza a un descuento respecto a sus pares, con un crecimiento más lento pero con margen de crecimiento significativamente mayor.",
+          "timestamp": "00:32:58",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Una empresa conocida tiene un negocio bien gestionado, con resultados recientes y un descuento en su cotización, lo que sugiere un buen valoración.",
+          "timestamp": "00:33:42",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Una empresa con problemas temporales pero un negocio resistente, cotizada a diez veces sus beneficios, lo que sugiere un buen valoración.",
+          "timestamp": "00:34:33",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Una empresa con un mercado fragmentado y malas perspectivas, pero con activos ocultos que pueden ser monetizados a precios atractivos.",
+          "timestamp": "00:35:00",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Una empresa con fuerte expansión y deuda, pero con un negocio resistente al ciclo económico, cotizada a múltiplos que merecen la pena.",
+          "timestamp": "00:35:28",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Una empresa con problemas pasados pero ahora mejorando, con dividendos altísimos y una buena opción de reinversión.",
+          "timestamp": "00:36:10",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Una empresa cotizada a un descuento sobre el NAP, con medidas para monetizar activos y beneficiarse de una situación que genera más liquidez.",
+          "timestamp": "00:36:37",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Una petrolera con activos de shale de alta calidad, creciendo agresivamente y con un plan de adquisiciones estratégicas, generando un perfil de crecimiento potente.",
+          "timestamp": "00:37:14",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Una empresa conocida por su gestión, con decisiones correctas a largo plazo, generando valor para los accionistas, con un nuevo proyecto de black rod que cambiará su perfil de producción.",
+          "timestamp": "00:38:01",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Una empresa defensiva cotizada a siete veces sus beneficios, con múltiplos atractivos y oportunidad de crecimiento en una zona geográfica específica.",
+          "timestamp": "00:40:00",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Una empresa de alta calidad con activos únicos, no comparables con otras, con un perfil de crecimiento a doble dígito y una buena oportunidad de mejora en el futuro.",
+          "timestamp": "00:40:57",
+          "scope": "hosts",
+          "confidence": 0.0
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis de inversión se basa en la valoración de empresas en diferentes etapas del ciclo económico, con enfoque en precios, crecimiento, dividendos y oportunidades de monetización de activos. Se destacan empresas de carbón, petroleras, mineras y otras con potencial de crecimiento, valoradas a precios atractivos o con múltiplos atractivos, considerando factores como la demanda de energía, la crisis en Ormuz, y la resistencia al ciclo económico."
+    },
+    {
+      "chunk": 5,
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "El equipo menciona la importancia de tener posiciones de cobertura para eventos específicos y la necesidad de maximizar la flexibilidad en la inversión.",
+          "timestamp": "00:42:53",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "sizing",
+          "paraphrase": "Se detallan las tres clases de fondos con sus comisiones y límites de inversión, destacando la importancia de actuar rápidamente para aprovechar los costes reducidos durante el primer año.",
+          "timestamp": "00:43:39",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "exit",
+          "paraphrase": "Se menciona que las inversiones realizadas durante este año se cargarán permanentemente, lo que incentiva a los inversores a actuar con prontitud para aprovechar los beneficios del fondo.",
+          "timestamp": "00:44:27",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento describe la estrategia de inversión del fondo, enfocada en maximizar la flexibilidad y la cobertura para eventos específicos, con detalles sobre las clases de fondos, sus comisiones, límites de inversión y la importancia de actuar rápidamente para aprovechar los costes reducidos durante el primer año. Se enfatiza la necesidad de invertir con prontitud para optimizar las ventajas del fondo y se menciona la disponibilidad de plataformas para realizar las inversiones."
+    }
+  ],
+  "copyright_note": "No audio or verbatim transcript is persisted; only derived paraphrases."
+}
