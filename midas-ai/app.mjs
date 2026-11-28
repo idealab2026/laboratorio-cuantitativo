@@ -1,5 +1,5 @@
 import {buildCorpus,selectSources,structuredAnswer} from './retrieval.mjs?v=202611270002';
-import {isCompetitionListQuestion,competitionAnswer,competitionRankingIntent,fetchRankingEvidence,rankingAnswer} from './competition.mjs?v=202611270002';
+import {isCompetitionListQuestion,competitionAnswer,competitionRankingIntent,fetchRankingEvidence,rankingAnswer,sessionIntent,sessionDate,sessionEvidence,sessionAnswer,sessionPerformance,asksForCertainFuture} from './competition.mjs?v=202611280003';
 import {verifyOriginalPaper} from '../src/original-paper.mjs';
 const $ = id => document.getElementById(id);
 const load = $('load'), input = $('question'), send = $('send'), status = $('status'), messages = $('messages'), badge = $('badge');
@@ -48,6 +48,39 @@ function fail(text){
   pendingSources=[];pendingFallback='';setBusy(false);load.hidden=false;load.disabled=false;badge.textContent=corpus?'Solo fuentes':'Sin iniciar';status.textContent=text;
 }
 async function ask(){const q=input.value.trim();if(!q||!corpus||busy)return;input.value='';message('user',q);
+  if(asksForCertainFuture(q)){
+    message('data','No puedo conocer con certeza una cotización futura ni cuántas operaciones se ejecutarán en una sesión que aún no ha ocurrido. Las proyecciones y las órdenes previstas son hipótesis o planes, no hechos realizados.',[{title:'Metodología y límites',href:'../index.html?view=method',text:'Las valoraciones son hipótesis documentadas; las operaciones paper requieren evidencia de su sesión.'}]);
+    return;
+  }
+  const session=sessionIntent(q);
+  if(session){
+    const date=sessionDate(q);previous='';
+    if(!date){message('assistant','Indica una fecha concreta (AAAA-MM-DD), hoy, ayer o anteayer para consultar la sesión.');return;}
+    if(/\bGS-(?:\d{2}|SPY)\b/i.test(q)){message('assistant','La cohorte GS Quant se consulta por separado; no puedo verificar aquí sus operaciones o resultados por sesión. Consulta la competición o la sala de trading.');return;}
+    const slots=[...new Set((q.match(/\bIL-\d{3}\b/gi)||[]).map(id=>id.toUpperCase()))];
+    if(slots.length>1){message('assistant','Para verificar cada cartera, consulta una por pregunta o abre la clasificación.');return;}
+    const slot=slots[0]||null;
+    setBusy(true);status.textContent='Consultando el diario auditado…';
+    try{
+      const r=await fetch('../data/operations-audit.json',{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(15000)});
+      if(!r.ok)throw Error('Diario no disponible');
+      const evidence=sessionEvidence(await r.json(),date,slot);
+      let text=sessionAnswer(evidence,session);
+      const refs=[{title:'Diario auditado de operaciones paper',href:'../data/operations-audit.json',text:`Fuente auditada hasta ${evidence.asof}; la cobertura de las carteras es parcial.`},{title:'Sala de trading',href:'../index.html?view=trading',text:'Señales y diarios paper de MIDAS.'}];
+      if(session==='summary'){
+        try{
+          const get=async url=>{const response=await fetch(url,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(15000)});if(!response.ok)throw Error('Fuente no disponible');return response.json();};
+          const [roster,dashboard,mapping]=await Promise.all([get('../data/competition-roster.json'),get('https://raw.githubusercontent.com/idealab2026/laboratorio-cuantitativo/main/strategy_state/dashboard.json'),get('../data/original-track-map.json')]);
+          const original=verifyOriginalPaper(dashboard,mapping);
+          text+='\n\n'+sessionPerformance(roster,original,date,slot);
+          refs.push({title:'Diario de valoraciones institucional',href:'https://raw.githubusercontent.com/idealab2026/laboratorio-cuantitativo/main/strategy_state/dashboard.json',text:'Cierres paper por cartera; fecha de generación '+original.generatedAt+'.'});
+        }catch{text+='\n\nNo he podido verificar los cierres para resumir las rentabilidades de esta sesión.';}
+      }
+      message('data',text,refs);
+    }catch{message('assistant','No he podido verificar el diario auditado de operaciones. Consulta la sala de trading o vuelve a intentarlo.');}
+    finally{setBusy(false);status.textContent=ready?'Modelo listo.':loading?'Preparando modelo; datos disponibles.':'Datos disponibles sin modelo.';input.focus();}
+    return;
+  }
   const ranking=competitionRankingIntent(q);
   if(ranking){
     previous='';setBusy(true);status.textContent='Verificando la clasificación paper…';

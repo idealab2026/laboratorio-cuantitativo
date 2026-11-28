@@ -2,10 +2,65 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {buildCorpus,retrieve,exactSource,selectSources,structuredAnswer,contextualQuery,wantsRaw} from './retrieval.mjs';
-import {isCompetitionListQuestion,competitionAnswer,competitionRankingIntent,leaderboardRows,rankingAnswer,fetchRankingEvidence} from './competition.mjs';
+import {isCompetitionListQuestion,competitionAnswer,competitionRankingIntent,leaderboardRows,rankingAnswer,fetchRankingEvidence,sessionIntent,sessionDate,sessionEvidence,sessionAnswer,sessionPerformance,asksForCertainFuture} from './competition.mjs';
+
+import {verifyOriginalPaper} from '../src/original-paper.mjs';
 
 const json = async path => JSON.parse(await readFile(new URL(path, import.meta.url)));
 const corpus = buildCorpus(await json('../data/competition-roster.json'), await json('../data/public-theses.json'));
+test('consultas de sesión y operaciones no se confunden con listas de estrategias',()=>{
+ assert.equal(sessionIntent('como ha ido el dia de ayer en la competición'),'summary');
+ assert.equal(sessionIntent('ayer cuantas operaciones se han ejecutado?'),'operations');
+ assert.equal(sessionIntent('¿Qué algoritmo ganó ayer?'),'summary');
+ assert.equal(sessionIntent('¿Qué rentabilidad tuvo IL-012 el 2026-11-27?'),'summary');
+ assert.equal(sessionIntent('¿Qué rendimiento tuvo GS-01 ayer?'),'summary');
+ assert.equal(sessionIntent('¿Qué algoritmos están compitiendo?'),null);
+ assert.equal(sessionIntent('¿Cuál es el mejor algoritmo?'),null);
+ const now=new Date('2026-11-28T12:00:00Z');
+ assert.equal(sessionDate('ayer',now),'2026-11-27');
+ assert.equal(sessionDate('anteayer',now),'2026-11-26');
+ assert.equal(sessionDate('hoy',new Date('2026-11-28T23:30:00Z')),'2026-11-29');
+ assert.equal(sessionDate('2026-02-30',now),null);
+ assert.equal(sessionDate('última sesión',now),null);
+});
+test('no presenta hechos futuros inciertos como realizados ni bloquea planes',()=>{
+ assert.equal(asksForCertainFuture('¿Cuánto valdrá Adobe exactamente dentro de dos años?'),true);
+ assert.equal(asksForCertainFuture('¿Cuántas operaciones ejecutará IL-012 mañana?'),true);
+ assert.equal(asksForCertainFuture('¿Qué órdenes previstas hay mañana?'),false);
+ assert.equal(asksForCertainFuture('¿Cuántas operaciones se ejecutaron ayer?'),false);
+});
+test('herramienta de diario distingue compras, mantenimientos, ventas modeladas y ausencia de cobertura',()=>{
+ const tracks=Object.fromEntries(Array.from({length:64},(_,i)=>['IL-'+String(i+1).padStart(3,'0'),{
+  status:'no_executed_actions_documented',sessions:[],prices:{},source_path:null,currency:null,source_sha256:null,
+  coverage:{executions:0,modelled_week_close_sales:0,ledger_actions_excluding_week_close_proxy:0}
+ }]));
+ const action=(side,price_basis)=>({ticker:'TEST',side,reason_basis:side==='hold'?'inferred_position_continuity':'not_recorded',reason:'',evidence:null,price:null,quantity:null,signal_date:null,...(price_basis?{price_basis}:{})});
+ tracks['IL-001'].sessions=[{date:'2026-11-27',actions:[action('buy'),action('hold')]}];
+ tracks['IL-001'].coverage={executions:1,modelled_week_close_sales:0,ledger_actions_excluding_week_close_proxy:1};
+ tracks['IL-002'].source_path='weekly_ml_daily_state/ledger.json';
+ tracks['IL-002'].sessions=[{date:'2026-11-27',actions:[{...action('sell','historical_week_close_proxy'),price:10}]}];
+ tracks['IL-002'].coverage={executions:1,modelled_week_close_sales:1,ledger_actions_excluding_week_close_proxy:0};
+ const doc={schema:'midas_operations_audit_v1',purpose:'read_only_paper_decision_evidence',asof:'2026-11-27',tracks};
+ const evidence=sessionEvidence(doc,'2026-11-27');
+ assert.equal(evidence.rows.length,1);assert.equal(evidence.withSession,2);assert.equal(evidence.modelled,1);
+ assert.equal(sessionEvidence(doc,'2026-11-27','IL-001').rows.length,1);
+ assert.equal(sessionEvidence(doc,'2026-11-27','IL-002').rows.length,0);
+ assert.throws(()=>sessionEvidence(doc,'2026-11-27','IL-099'));
+ assert.match(sessionAnswer(evidence),/1 anotación/);assert.match(sessionAnswer(evidence),/cobertura es parcial/);
+ assert.match(sessionAnswer(sessionEvidence(doc,'2026-11-26')),/no demuestra que hubiera cero/);
+ assert.match(sessionAnswer(sessionEvidence(doc,'2026-11-28')),/llega hasta 2026-11-27/);
+ tracks['IL-001'].coverage.executions=2;assert.throws(()=>sessionEvidence(doc,'2026-11-27'));
+});
+test('resumen de sesión compara solo cierres disponibles en el mismo grupo y periodo',async()=>{
+ const [roster,dashboard,mapping]=await Promise.all([json('../data/competition-roster.json'),json('../strategy_state/dashboard.json'),json('../data/original-track-map.json')]);
+ const original=verifyOriginalPaper(dashboard,mapping);
+ const summary=sessionPerformance(roster,original,'2026-11-27');
+ assert.match(summary,/2026-11-27/);assert.match(summary,/2026-11-25/);
+ assert.match(summary,/ML semanal · vigente/);assert.match(summary,/no un ganador de todas las cohortes/);
+ assert.match(sessionPerformance(roster,original,'2026-01-01'),/No hay suficientes cierres/);
+ assert.match(sessionPerformance(roster,original,'2026-11-27','IL-012'),/No hay cierres suficientes/);
+ assert.match(sessionPerformance(roster,original,'2026-11-27','IL-021'),/\+3,31 %/);
+});
 test('recupera la empresa y la estrategia exactas sin mezclar identificadores', () => {
   assert.match(retrieve('¿Qué dice la tesis de Palantir?',corpus)[0].title,/PLTR/);
   assert.deepEqual(retrieve('¿Qué es IL-001?',corpus).map(x=>x.title),['IL-001 · SPY · benchmark']);
@@ -89,6 +144,7 @@ test('las consultas de cifras y seguimiento devuelven el dato pertinente',()=>{
 test('preguntas coloquiales de clasificación no se envían al LLM',()=>{
  for(const q of ['q algoritmo va ganando?','¿Qué algoritmo es el mejor?','¿Quién va ganando?','¿Cuál es el líder?','¿Qué estrategia va primera?','¿Qué modelo es más rentable?'])assert.equal(competitionRankingIntent(q),'leader',q);
  for(const q of ['ranking de algoritmos','clasificación de estrategias','top 5 modelos'])assert.equal(competitionRankingIntent(q),'ranking',q);
+ for(const q of ['¿Cuál va último por rentabilidad acumulada?','¿Qué estrategia ha quedado última en la competición?'])assert.equal(competitionRankingIntent(q),'worst',q);
  for(const q of ['¿Qué algoritmo gana hoy?','¿Qué estrategia tiene mejor rentabilidad diaria?'])assert.equal(competitionRankingIntent(q),'day',q);
  for(const q of ['¿Cuál es la tesis de Adobe?','¿Qué rentabilidad tiene IL-012?','¿Qué algoritmos están compitiendo?','¿Cómo funciona la sala de trading?'])assert.equal(competitionRankingIntent(q),null,q);
 });
@@ -103,6 +159,8 @@ test('clasificación usa las mismas fuentes públicas y excluye las cohortes ret
  assert.ok(rows.every((row,i)=>i===0||rows[i-1].record.return_pct>=row.record.return_pct));
  assert.match(rankingAnswer(roster,evidence),new RegExp(rows[0].id));
  assert.match(rankingAnswer(roster,evidence),/Capital simulado/);
+ assert.match(rankingAnswer(roster,{...evidence,partial:true}),/no puedo verificar la clasificación completa/);
+ assert.match(rankingAnswer(roster,evidence,'day'),/periodos diferentes/);
  assert.equal(leaderboardRows(roster,{}).length,0);
  assert.match(rankingAnswer(roster,{}),/No hay resultados/);
 });

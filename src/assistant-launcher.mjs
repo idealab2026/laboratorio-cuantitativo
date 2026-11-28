@@ -5,7 +5,7 @@ const frame = document.getElementById('ai-frame');
 function startAssistant(){
   if(!frame.getAttribute('src')){
     frame.loading='eager';
-    frame.setAttribute('src','./midas-ai/index.html?v=202611270002');
+    frame.setAttribute('src','./midas-ai/index.html?v=202611280003');
   }
 }
 function setOpen(open) {
