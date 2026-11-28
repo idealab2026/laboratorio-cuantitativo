@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {buildCorpus,retrieve,exactSource,selectSources,structuredAnswer,contextualQuery,wantsRaw,readPageContext,referenceContext,technicalAnswer} from './retrieval.mjs';
+import {buildCorpus,retrieve,exactSource,selectSources,structuredAnswer,contextualQuery,wantsRaw,readPageContext,referenceContext,technicalAnswer,definitionAnswer} from './retrieval.mjs';
 import {isCompetitionListQuestion,competitionAnswer,competitionRankingIntent,leaderboardRows,rankingAnswer,rankingEntity,fetchRankingEvidence,sessionIntent,sessionDate,sessionEvidence,sessionAnswer,sessionPerformance,asksForCertainFuture} from './competition.mjs';
 
 import {verifyOriginalPaper} from '../src/original-paper.mjs';
@@ -245,4 +245,17 @@ test('el resultado estructurado del ranking conserva la identidad que se ha resp
  assert.equal(rankingEntity(roster,evidence,'ranking'),null);
  assert.equal(rankingEntity(roster,evidence,'day'),null);
  assert.equal(rankingEntity(roster,{}),null);
+});
+
+test('definiciones de nomenclatura documentadas y abstención sin generación',()=>{
+ for(const q of ['Que significa IL en el nombre de los algoritmos?','¿Qué significa il?','¿Qué significan las siglas IL?','¿Qué quiere decir IL?','¿Cuál es el significado del prefijo IL?','¿Qué es el identificador IL?']){
+  const a=definitionAnswer(q,corpus);assert.ok(a,q);assert.match(a.text,/IDEA LAB/);assert.match(a.text,/no define expresamente/);assert.equal(a.sources.length,2);assert.doesNotMatch(a.text,/Inversional/i);
+ }
+ for(const q of ['¿Qué significa XYZ?','¿Qué significan las siglas xyz?','¿Qué significa FOO en la competición?']){
+  const a=definitionAnswer(q,corpus);assert.ok(a,q);assert.match(a.text,/No dispongo de una definición verificada/);assert.equal(a.sources.length,0);
+ }
+ assert.match(definitionAnswer('¿Qué significa paper?',corpus).text,/capital virtual/);
+ assert.match(definitionAnswer('¿Qué significa IL-012?',corpus).text,/identifica la estrategia/);
+ assert.match(definitionAnswer('¿Qué significa IL-999?',corpus).text,/No consta/);
+ for(const q of ['¿Qué hace ese algoritmo?','¿Cuál es su fórmula?','¿Qué es IL-012?','¿Qué es ADBE?','¿Qué es MIDAS?','¿Qué es la sala de trading?','¿Qué algoritmo va ganando?','¿Qué rentabilidad tuvo IL-012 ayer?'])assert.equal(definitionAnswer(q,corpus),null,q);
 });

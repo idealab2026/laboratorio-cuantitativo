@@ -1,5 +1,5 @@
-import {buildCorpus,selectSources,structuredAnswer,technicalAnswer,referenceContext} from './retrieval.mjs?v=202611280004';
-import {isCompetitionListQuestion,competitionAnswer,competitionRankingIntent,fetchRankingEvidence,rankingAnswer,rankingEntity,sessionIntent,sessionDate,sessionEvidence,sessionAnswer,sessionPerformance,asksForCertainFuture} from './competition.mjs?v=202611280004';
+import {buildCorpus,selectSources,structuredAnswer,technicalAnswer,referenceContext,definitionAnswer} from './retrieval.mjs?v=202611280005';
+import {isCompetitionListQuestion,competitionAnswer,competitionRankingIntent,fetchRankingEvidence,rankingAnswer,rankingEntity,sessionIntent,sessionDate,sessionEvidence,sessionAnswer,sessionPerformance,asksForCertainFuture} from './competition.mjs?v=202611280005';
 import {verifyOriginalPaper} from '../src/original-paper.mjs';
 const $ = id => document.getElementById(id);
 const load = $('load'), input = $('question'), send = $('send'), status = $('status'), messages = $('messages'), badge = $('badge');
@@ -45,7 +45,7 @@ async function initialise() {
     let mapping=null;
     try{const response=await fetch('../data/original-track-map.json');if(response.ok)mapping=await response.json();}catch{/* technical grounding unavailable */}
     corpus=buildCorpus(roster,theses,reports,mapping);setBusy(false);
-    worker=new Worker('./worker.mjs?v=202611280004',{type:'module'});
+    worker=new Worker('./worker.mjs?v=202611280005',{type:'module'});
     worker.onerror=(event)=>fail(`No se pudo iniciar el modelo: ${event.message || 'revisa la compatibilidad del navegador'}.`);
     worker.onmessage=({data})=>{
       if(data.type==='progress') status.textContent=`Descargando modelo: ${Math.round(data.progress)} %`;
@@ -69,6 +69,8 @@ function fail(text){
 }
 async function ask(){const q=input.value.trim();if(!q||!corpus||busy)return;input.value='';message('user',q);setBusy(true);
   const page=await refreshPageContext();setBusy(false);
+  const definition=definitionAnswer(q,corpus);
+  if(definition){message(definition.sources.length?'data':'assistant',definition.text,definition.sources);return;}
   if(asksForCertainFuture(q)){
     message('data','No puedo conocer con certeza una cotización futura ni cuántas operaciones se ejecutarán en una sesión que aún no ha ocurrido. Las proyecciones y las órdenes previstas son hipótesis o planes, no hechos realizados.',[{title:'Metodología y límites',href:'../index.html?view=method',text:'Las valoraciones son hipótesis documentadas; las operaciones paper requieren evidencia de su sesión.'}]);
     return;

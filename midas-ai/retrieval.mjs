@@ -88,6 +88,43 @@ export function retrieve(query, docs, limit = 4) {
 }
 
 const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+// An acronym question is an explicit factual-definition request, not
+// permission to guess an expansion from a loosely related passage.
+// Keep documented definitions separate from an inferred interpretation.
+export function definitionAnswer(question,docs){
+  const original=String(question).normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().replace(/^[¿?\s]+/,'');
+  const match=original.match(/^(?:que significa[n]?|que quiere[n]? decir|que se entiende por|que son|que es|cual es el significado d(?:e|el)|como se interpreta)\s+(?:(?:la|las|el|los)\s+)?(?:(siglas?|acronimos?|prefijos?|identificador(?:es)?|abreviaturas?)\s+(?:de\s+)?)?["'«“]?([a-z0-9-]+)(?=$|[\s?.,!:"'»”])/i);
+  if(!match)return null;
+  const raw=match[2], term=raw.toUpperCase();
+  const glossary={
+    IL:{
+      text:'IL es el prefijo de los identificadores institucionales del catálogo de MIDAS, como IL-012 o IL-044. Coincide con las iniciales de IDEA LAB, pero la documentación pública consultada no define expresamente la expansión de la sigla. El número identifica una plaza del registro, no una rentabilidad ni una familia de modelos.',
+      sources:[
+        {title:'MIDAS · documentación institucional',href:'https://github.com/idealab2026/laboratorio-cuantitativo/blob/main/README.md',text:'MIDAS · Laboratorio cuantitativo de IDEA LAB. La nomenclatura es institucional y los ID son nuevos.'},
+        {title:'Registro de estrategias',href:'../data/competition-roster.json',text:'El registro identifica las plazas de estrategia con códigos como IL-001; son identificadores del catálogo.'}
+      ]
+    },
+    PAPER:{
+      text:'En MIDAS, paper significa que las operaciones se simulan con capital virtual. No son operaciones reales de un bróker. Un resultado paper requiere evidencia de la sesión y no garantiza rentabilidad futura.',
+      sources:[{title:'Sala de trading',href:'../index.html?view=trading',text:'La sala de trading muestra señales y órdenes previstas de carteras simuladas. No envía órdenes reales.'}]
+    }
+  };
+  if(Object.hasOwn(glossary,term))return glossary[term];
+  if(/^IL-\d{3}$/.test(term)){
+    // Technical questions about a specific algorithm remain in the
+    // existing grounded technical-answer path; only explicit ID meanings
+    // are handled here.
+    if(!match[1]&&!/^(que significa[n]?|que quiere[n]? decir|cual es el significado de)/i.test(original))return null;
+    const doc=docs.find(d=>d.kind==='strategy'&&d.identity?.[0]===term);
+    return doc?{text:term+' identifica la estrategia '+doc.record.name+' en el registro institucional. El código no describe por sí solo sus reglas ni su rendimiento.',sources:[doc]}:{text:'No consta ese identificador en el catálogo público consultado.',sources:[]};
+  }
+  if(!match[1]&&docs.some(d=>d.kind==='thesis'&&d.identity?.[0]===term)&&/^que (es|son)\b/i.test(original))return null;
+  if(match[1]||(/^[A-Z][A-Z0-9-]{1,14}$/.test(raw)&&!['MIDAS','IDEA','LAB'].includes(term))){
+    // Missing glossary coverage is not proof that the term has no meaning.
+    return {text:'No dispongo de una definición verificada de «'+raw+'» en el glosario público de MIDAS. No puedo confirmar qué significa en este contexto.',sources:[]};
+  }
+  return null;
+}
 export function technicalIntent(question){
   const q=norm(question);
   if(/\b(formula|formulacion|ecuacion|matematic[ao]s?|fitness|funcion objetivo)\b/.test(q))return 'formula';
