@@ -1,10 +1,11 @@
+import {algorithmTheory} from '../src/algorithm-detail.mjs?v=202611270002';
 // Public sources only. Retrieval and exact numeric summaries are independent of generation.
 const stop = new Set('que es en de la el los las un una y por para con como del al se su qué cómo cuál cuáles me puedes sobre hay son sus dime informacion explicame explica explicacion cuentame funciona funcionamiento decir quiero saber'.split(' '));
 function tokens(text) {
   return String(text).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
     .match(/il-\d{3}|[a-z0-9]+/g)?.filter(x => x.length > 1 && !stop.has(x)) ?? [];
 }
-export function buildCorpus(roster, theses, reports=null) {
+export function buildCorpus(roster, theses, reports=null, mapping=null) {
   if (roster?.schema !== 'idea_lab_strategy_coverage_v1' || !Array.isArray(roster.entries) ||
       theses?.schema !== 'midas_public_theses_v1' || !Array.isArray(theses.records)) throw Error('Fuentes públicas incompatibles.');
   const documents = [{
@@ -21,9 +22,28 @@ export function buildCorpus(roster, theses, reports=null) {
     text: 'La sala de trading muestra señales y órdenes previstas de carteras simuladas. No envía órdenes reales. Tiene dos vistas: Panel y Terminal de análisis. El diario se consulta y actualiza cada 30 segundos y los gráficos muestran cierres auditados. Puedes seleccionar sesión, algoritmos, fase de señales, ticker y tipo de señal. El plan de apertura distingue órdenes previstas, ejecuciones simuladas de la sesión y órdenes para la siguiente apertura. El botón Actualizar comprueba el diario. El reloj operativo muestra el estado de la sesión. Las señales, planes y ejecuciones paper no son operaciones reales ni garantía de rentabilidad.',
     concise: 'La sala de trading es el panel operativo de las carteras simuladas de MIDAS.\n\n1. Selecciona la sesión y los algoritmos que quieras consultar.\n2. En Panel puedes filtrar las señales por fase, ticker y tipo; verás planes de apertura y ejecuciones paper.\n3. En Terminal de análisis puedes consultar un algoritmo y sus gráficos de cierres auditados.\n\nEl diario se consulta cada 30 segundos y puedes actualizarlo manualmente. No se envían órdenes reales.'
   });
+  // Match the site's public technical registry by its published track-to-slot map.
+  // Never infer a specific implementation from the strategy name alone.
+  const sourceIds=new Map();
+  if(mapping&&typeof mapping==='object'&&!Array.isArray(mapping)){
+    const pairs=Object.entries(mapping);
+    const slots=new Set(roster.entries.map(e=>e.slot));
+    if(pairs.length===slots.size&&new Set(pairs.map(([,slot])=>slot)).size===slots.size&&pairs.every(([id,slot])=>/^[a-z0-9_]+$/.test(id)&&slots.has(slot))){
+      for(const [id,slot] of pairs)sourceIds.set(slot,id);
+    }
+  }
   for (const e of roster.entries) {
     if (!e.slot || !e.name) continue;
-    documents.push({title: `${e.slot} · ${e.name}`, identity: [e.slot], href: '../data/competition-roster.json',
+    const sourceId=sourceIds.get(e.slot);
+    const method=sourceId?algorithmTheory(sourceId,e.group):null;
+    const technical=method?{...method,sourceId,href:'../index.html?view=algorithm&algorithm='+encodeURIComponent(e.slot)}:null;
+    // The historical genetic variant is not the frozen variant. The common
+    // family formula is a reference, not its recovered exact rules.
+    if(technical?.familyId==='genetic'&&!sourceId.includes('frozen')){
+      technical.theory=technical.theory.split(' La versión congelada')[0];
+      technical.signal='Las reglas específicas de esta variante histórica requieren su protocolo y código verificados.';
+    }
+    documents.push({title: `${e.slot} · ${e.name}`, identity: [e.slot], technical, href: '../data/competition-roster.json',
       kind:'strategy', record:e, text: `Estrategia ${e.slot}: ${e.name}. Grupo: ${e.group}. Estado del registro: ${e.record_status}; actividad: ${e.activity}. Última sesión: ${e.last_session ?? 'no disponible'}. Rentabilidad registrada: ${e.return_pct == null ? 'no disponible' : `${e.return_pct}%`}. Una posición en el catálogo no acredita por sí sola ejecución ni rentabilidad comparable.`});
   }
   for (const t of theses.records) {
@@ -68,10 +88,71 @@ export function retrieve(query, docs, limit = 4) {
 }
 
 const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+export function technicalIntent(question){
+  const q=norm(question);
+  if(/\b(formula|formulacion|ecuacion|matematic[ao]s?|fitness|funcion objetivo)\b/.test(q))return 'formula';
+  if(/\b(reglas?|senal(?:es)?|entrada|salida|rebalanceo|parametros?|hiperparametros?|pesos)\b/.test(q))return 'rules';
+  if(/\b(validacion|validar|sobreajuste|backtest|riesgos?)\b/.test(q))return 'validation';
+  if(/\b(funciona\w*|funcionamiento|hace|hacen|teoria|fundamento|metodologia|explica\w*|que es|como es|describe\w*)\b/.test(q))return 'explain';
+  return null;
+}
+export function readPageContext(href){
+  try{
+    const url=new URL(href);
+    const view=url.searchParams.get('view');
+    if(view==='algorithm'){
+      const id=(url.searchParams.get('algorithm')||'').toUpperCase();
+      return /^IL-\d{3}$/.test(id)?{type:'strategy',id}:null;
+    }
+    if(view==='thesis'){
+      const id=(url.searchParams.get('ticker')||'').toUpperCase();
+      return /^[A-Z0-9][A-Z0-9.-]{0,14}$/.test(id)?{type:'thesis',id}:null;
+    }
+  }catch{/* malformed URL */}
+  return null;
+}
+function contextId(previous){return typeof previous==='string'?previous:previous?.id||'';}
+export function referenceContext(question,docs,previous='',page=null){
+  const q=norm(question).trim().replace(/^[¿?\s]+/,'');
+  const ids=[...new Set((question.match(/\bIL-\d{3}\b/gi)||[]).map(s=>s.toUpperCase()))];
+  const known=id=>docs.find(d=>d.identity?.[0]===id)||null;
+  if(ids.length>1)return {doc:null,ambiguous:true};
+  if(ids.length===1)return {doc:known(ids[0]),ambiguous:!known(ids[0])};
+  const direct=exactSource(question,docs);
+  if(direct)return {doc:direct,ambiguous:false};
+  const deictic=/\b(este|esta|estos|estas|ese|esa|esos|esas|dicho|dicha|mismo|misma)\s+(algoritmo|estrategia|modelo|cartera|tesis|empresa)\b/;
+  const pageFirst=/\b(este|esta|actual|de esta pagina)\b/.test(q);
+  const anaphoric=deictic.test(q)||/^(y\b|sus\b|su\b|eso\b|ese\b|esa\b|el mismo\b|la misma\b|amplia\b|profundiza\b|que riesgos\b|cuales son los riesgos\b|que rentabilidad\b)/.test(q)||/\b(su|sus)\s+(formula|reglas|riesgos|rentabilidad|funcionamiento|parametros|resultados)\b/.test(q)||/^(como funciona|que hace|cual es la formula|cual es su formula|que formula tiene|como se calcula|explicamelo|explicala|explicalo|en que consiste)\??$/.test(q);
+  const pageDoc=known(page?.id),prevDoc=known(contextId(previous));
+  if(anaphoric){
+    const type=/\b(algoritmo|estrategia|modelo|cartera)\b/.test(q)?'strategy':/\b(tesis|empresa)\b/.test(q)?'thesis':null;
+    const acceptable=d=>d&&(!type||d.kind===type);
+    const candidate=(pageFirst&&acceptable(pageDoc)?pageDoc:null)||(acceptable(prevDoc)?prevDoc:null)||(acceptable(pageDoc)?pageDoc:null);
+    return {doc:candidate||null,ambiguous:!candidate};
+  }
+  // An unqualified technical question on an open fiche has a page anchor,
+  // but do not override explicit entities or unrelated free-text questions.
+  if(pageDoc&&/^(que hace|como funciona|cual es (la |su )?formula|explica (el |la )?(algoritmo|estrategia|modelo|tesis)|cuales son (las |sus )?reglas)\b/.test(q))return {doc:pageDoc,ambiguous:false};
+  return {doc:null,ambiguous:false};
+}
 export function contextualQuery(question, previous){
   const q=norm(question).trim().replace(/^[¿?\s]+/,'');
-  if(!previous||!(/^(y\b|sus\b|su\b|eso\b|ese\b|esa\b|el mismo\b|la misma\b|amplia\b|profundiza\b|que riesgos\b|cuales son los riesgos\b|que rentabilidad\b)/.test(q)))return question;
-  return previous+' '+question;
+  if(!previous||!(/^(y\b|sus\b|su\b|eso\b|ese\b|esa\b|el mismo\b|la misma\b|amplia\b|profundiza\b|que riesgos\b|cuales son los riesgos\b|que rentabilidad\b)/.test(q)||/\b(este|esta|ese|esa|dicho|dicha)\s+(algoritmo|estrategia|modelo|cartera|tesis|empresa)\b/.test(q)||/\b(su|sus)\s+(formula|reglas|riesgos|rentabilidad|funcionamiento|parametros)\b/.test(q)))return question;
+  return contextId(previous)+' '+question;
+}
+export function technicalAnswer(doc,question){
+  const intent=technicalIntent(question);
+  if(doc?.kind!=='strategy'||!intent)return '';
+  const t=doc.technical;
+  const title=doc.identity[0]+' · '+doc.record.name;
+  if(!t)return title+'\nNo consta una ficha técnica verificable en las fuentes disponibles. No atribuyo una fórmula o reglas sin documentación.';
+  const chunks=[title];
+  if(intent==='formula')chunks.push('Formulación matemática de referencia:\n'+t.equation);
+  else if(intent==='rules')chunks.push('Reglas y señales:\n'+t.signal);
+  else if(intent==='validation')chunks.push('Control científico:\n'+t.validation);
+  else chunks.push(t.theory,'Reglas y señales:\n'+t.signal);
+  chunks.push(t.scope);
+  return chunks.join('\n\n');
 }
 export function wantsRaw(question){
   return /\b(literal|fragmento original|texto original|registro original|sin resumir)\b/.test(norm(question));
@@ -110,11 +191,16 @@ export function structuredAnswer(doc,question=''){
   }
   return '';
 }
-export function selectSources(question,docs,previous=''){
-  const direct=exactSource(question,docs);
-  const query=direct?question:contextualQuery(question,previous);
-  const exact=direct||exactSource(query,docs);
+export function selectSources(question,docs,previous='',page=null){
+  const resolved=referenceContext(question,docs,previous,page);
+  if(resolved.ambiguous)return {query:question,exact:null,sources:[],raw:false,ambiguous:true};
+  const exact=resolved.doc;
+  const query=exact?exact.identity[0]+' '+question:question;
   let sources=exact?[exact]:retrieve(query,docs);
+  if(exact?.technical&&technicalIntent(question)){
+    const t=exact.technical;
+    sources=[{title:exact.identity[0]+' · ficha técnica pública',href:t.href,text:[t.theory,t.equation,t.signal,t.validation,t.scope].join('\n\n'),identity:exact.identity}];
+  }
   if(exact?.report && /\b(metodologia|supuesto|supuestos|valoracion|detalle|modelo|dcf|multiplo|multiplo[s]?|fundamento|profundiza)\b/.test(norm(question))){
     const terms=new Set(tokens(question));
     const chunks=exact.report.match(/[\s\S]{1,1400}/g)||[];

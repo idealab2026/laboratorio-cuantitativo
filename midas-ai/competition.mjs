@@ -143,6 +143,12 @@ export function leaderboardRows(roster, evidence, mode='leader'){
  if(mode==='worst')return valid.sort((a,b)=>a.record.return_pct-b.record.return_pct||a.id.localeCompare(b.id));
  return valid.sort((a,b)=>b.record.return_pct-a.record.return_pct||a.id.localeCompare(b.id));
 }
+export function rankingEntity(roster,evidence,mode='leader'){
+ // A single ranked result can anchor a follow-up; a list or incomparable day cannot.
+ if(mode!=='leader'&&mode!=='worst')return null;
+ const row=leaderboardRows(roster,evidence,mode)[0];
+ return row?{type:'strategy',id:row.id}:null;
+}
 export function rankingAnswer(roster,evidence,mode='leader'){
  if(mode==='day')return 'Para comparar variaciones de una sesión, indica la fecha concreta. Las últimas variaciones de los diarios pueden corresponder a cierres y periodos diferentes, por lo que no puedo ordenarlas como si fueran del mismo día.';
  const rows=leaderboardRows(roster,evidence,mode);
