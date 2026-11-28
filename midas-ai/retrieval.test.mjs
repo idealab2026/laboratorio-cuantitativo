@@ -257,5 +257,5 @@ test('definiciones de nomenclatura documentadas y abstención sin generación',(
  assert.match(definitionAnswer('¿Qué significa paper?',corpus).text,/capital virtual/);
  assert.match(definitionAnswer('¿Qué significa IL-012?',corpus).text,/identifica la estrategia/);
  assert.match(definitionAnswer('¿Qué significa IL-999?',corpus).text,/No consta/);
- for(const q of ['¿Qué hace ese algoritmo?','¿Cuál es su fórmula?','¿Qué es IL-012?','¿Qué es MIDAS?','¿Qué es la sala de trading?','¿Qué algoritmo va ganando?','¿Qué rentabilidad tuvo IL-012 ayer?'])assert.equal(definitionAnswer(q,corpus),null,q);
+ for(const q of ['¿Qué hace ese algoritmo?','¿Cuál es su fórmula?','¿Qué es IL-012?','¿Qué es ADBE?','¿Qué es MIDAS?','¿Qué es la sala de trading?','¿Qué algoritmo va ganando?','¿Qué rentabilidad tuvo IL-012 ayer?'])assert.equal(definitionAnswer(q,corpus),null,q);
 });

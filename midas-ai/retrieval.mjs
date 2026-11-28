@@ -93,7 +93,7 @@ const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerC
 // Keep documented definitions separate from an inferred interpretation.
 export function definitionAnswer(question,docs){
   const original=String(question).normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().replace(/^[¿?\s]+/,'');
-  const match=original.match(/^(?:que significa[n]?|que quiere[n]? decir|que se entiende por|que son|que es|cual es el significado d(?:e|el)|como se interpreta)\s+(?:(?:la|las|el|los)\s+)?(?:(siglas?|acronimos?|prefijos?|identificadores?|abreviaturas?)\s+(?:de\s+)?)?["'«“]?([a-z0-9-]+)(?=$|[\s?.,!:"'»”])/i);
+  const match=original.match(/^(?:que significa[n]?|que quiere[n]? decir|que se entiende por|que son|que es|cual es el significado d(?:e|el)|como se interpreta)\s+(?:(?:la|las|el|los)\s+)?(?:(siglas?|acronimos?|prefijos?|identificador(?:es)?|abreviaturas?)\s+(?:de\s+)?)?["'«“]?([a-z0-9-]+)(?=$|[\s?.,!:"'»”])/i);
   if(!match)return null;
   const raw=match[2], term=raw.toUpperCase();
   const glossary={
@@ -118,6 +118,7 @@ export function definitionAnswer(question,docs){
     const doc=docs.find(d=>d.kind==='strategy'&&d.identity?.[0]===term);
     return doc?{text:term+' identifica la estrategia '+doc.record.name+' en el registro institucional. El código no describe por sí solo sus reglas ni su rendimiento.',sources:[doc]}:{text:'No consta ese identificador en el catálogo público consultado.',sources:[]};
   }
+  if(!match[1]&&docs.some(d=>d.kind==='thesis'&&d.identity?.[0]===term)&&/^que (es|son)\b/i.test(original))return null;
   if(match[1]||(/^[A-Z][A-Z0-9-]{1,14}$/.test(raw)&&!['MIDAS','IDEA','LAB'].includes(term))){
     // Missing glossary coverage is not proof that the term has no meaning.
     return {text:'No dispongo de una definición verificada de «'+raw+'» en el glosario público de MIDAS. No puedo confirmar qué significa en este contexto.',sources:[]};
