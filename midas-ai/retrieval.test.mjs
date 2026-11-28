@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {buildCorpus,retrieve,exactSource,selectSources,structuredAnswer,contextualQuery,wantsRaw} from './retrieval.mjs';
-import {isCompetitionListQuestion,competitionAnswer,competitionRankingIntent,leaderboardRows,rankingAnswer,fetchRankingEvidence,sessionIntent,sessionDate,sessionEvidence,sessionAnswer,sessionPerformance,asksForCertainFuture} from './competition.mjs';
+import {buildCorpus,retrieve,exactSource,selectSources,structuredAnswer,contextualQuery,wantsRaw,readPageContext,referenceContext,technicalAnswer} from './retrieval.mjs';
+import {isCompetitionListQuestion,competitionAnswer,competitionRankingIntent,leaderboardRows,rankingAnswer,rankingEntity,fetchRankingEvidence,sessionIntent,sessionDate,sessionEvidence,sessionAnswer,sessionPerformance,asksForCertainFuture} from './competition.mjs';
 
 import {verifyOriginalPaper} from '../src/original-paper.mjs';
 
@@ -163,4 +163,86 @@ test('clasificación usa las mismas fuentes públicas y excluye las cohortes ret
  assert.match(rankingAnswer(roster,evidence,'day'),/periodos diferentes/);
  assert.equal(leaderboardRows(roster,{}).length,0);
  assert.match(rankingAnswer(roster,{}),/No hay resultados/);
+});
+
+const mappedCorpus=buildCorpus(await json('../data/competition-roster.json'),await json('../data/public-theses.json'),null,await json('../data/original-track-map.json'));
+const page=id=>({type:'strategy',id});
+test('benchmark determinista de contexto y fichas: 36 preguntas, sin generación simulada',()=>{
+ const cases=[
+ ['que hace ese algoritmo?','IL-012',null,'IL-012'],
+ ['qué hace ese algoritmo','IL-012',null,'IL-012'],
+ ['cual es la formula de ese algoritmo?','IL-012',null,'IL-012'],
+ ['¿cuál es su fórmula?','IL-012',null,'IL-012'],
+ ['¿Cómo funciona ese modelo?','IL-012',null,'IL-012'],
+ ['¿Y sus reglas?','IL-012',null,'IL-012'],
+ ['¿Sus parámetros?','IL-012',null,'IL-012'],
+ ['¿Qué riesgos tiene?','IL-012',null,'IL-012'],
+ ['¿Cuál es su rentabilidad?','IL-012',null,'IL-012'],
+ ['¿Cómo funciona?','IL-012',null,'IL-012'],
+ ['¿Qué hace?','IL-012',null,'IL-012'],
+ ['¿Qué hace este algoritmo?',null,page('IL-012'),'IL-012'],
+ ['¿Qué hace este algoritmo?','IL-044',page('IL-012'),'IL-012'],
+ ['¿Qué hace ese algoritmo?','IL-012',page('IL-044'),'IL-012'],
+ ['¿Qué hace IL-044?','IL-012',page('IL-012'),'IL-044'],
+ ['¿Y el IL-044?','IL-012',page('IL-012'),'IL-044'],
+ ['¿Cuál es la fórmula de IL-022?','IL-012',page('IL-012'),'IL-022'],
+ ['¿Cómo funciona IL-025?',null,page('IL-012'),'IL-025'],
+ ['¿Cuál es la fórmula de IL-026?',null,null,'IL-026'],
+ ['¿Qué hace ese algoritmo?',null,page('IL-022'),'IL-022'],
+ ['¿Qué hace este algoritmo?',null,page('IL-044'),'IL-044'],
+ ['¿Cuál es su fórmula?',null,page('IL-025'),'IL-025'],
+ ['¿Y sus riesgos?','ADBE',null,'ADBE'],
+ ['¿Cuál es su fórmula?','IL-044',null,'IL-044'],
+ ['¿Qué hace IL-012?',null,null,'IL-012'],
+ ['¿Qué hace ese algoritmo?',null,null,null],
+ ['¿Qué hace ese algoritmo?','ADBE',null,null],
+ ['¿Qué hace IL-999?','IL-012',page('IL-012'),null],
+ ['¿Qué hace IL-012 e IL-044?','IL-012',null,null],
+ ['ornitorrinco','IL-012',null,null],
+ ['¿Qué dice la tesis de Adobe?','IL-012',page('IL-012'),'ADBE'],
+ ['¿Qué dice la tesis de Palantir?','ADBE',page('IL-012'),'PLTR'],
+ ['¿Y los riesgos?','ADBE',page('IL-012'),'ADBE'],
+ ['¿Qué hace esta estrategia?','IL-012',page('IL-025'),'IL-025'],
+ ['¿Qué hace esta tesis?','IL-012',{type:'thesis',id:'ADBE'},'ADBE'],
+ ['¿Qué hace ese algoritmo?','IL-044',null,'IL-044']
+ ];
+ assert.equal(cases.length,36);
+ for(const [question,previous,context,id] of cases){
+  const s=selectSources(question,mappedCorpus,previous,context);
+  assert.equal(s.exact?.identity?.[0]||null,id,question+' / '+previous+' / '+JSON.stringify(context));
+  if(id?.startsWith('IL-'))assert.ok(s.sources.every(x=>x.title.includes(id)),question);
+ }
+});
+test('la ficha técnica comparte el registro de metodología y distingue dos genéticos',()=>{
+ const query=(q,id)=>selectSources(q,mappedCorpus,id);
+ const x=query('cual es la formula de ese algoritmo?','IL-012');
+ const a=technicalAnswer(x.exact,'cual es la formula de ese algoritmo?');
+ assert.match(a,/IL-012/);assert.match(a,/Fitness/);assert.match(a,/Formulación teórica de referencia/);
+ assert.equal(x.sources[0].href,'../index.html?view=algorithm&algorithm=IL-012');
+ assert.match(technicalAnswer(x.exact,'que hace ese algoritmo?'),/no reentrena/);
+ const historical=query('qué hace IL-044','IL-012');
+ assert.doesNotMatch(technicalAnswer(historical.exact,'qué hace IL-044'),/no reentrena|reglas congeladas/);
+ assert.match(technicalAnswer(historical.exact,'qué hace IL-044'),/IL-044/);
+ const missing=selectSources('que hace IL-012',corpus);
+ assert.match(technicalAnswer(missing.exact,'que hace IL-012'),/No consta una ficha técnica/);
+ assert.match(technicalAnswer(query('fórmula IL-025','IL-012').exact,'fórmula IL-025'),/cₜ/);
+});
+test('contexto de navegación solo de fichas válidas y no conserva una ficha al volver al ranking',()=>{
+ const root='https://idealab2026.github.io/laboratorio-cuantitativo/index.html';
+ assert.deepEqual(readPageContext(root+'?view=algorithm&algorithm=IL-012'),page('IL-012'));
+ assert.equal(readPageContext(root+'?view=competition&algorithm=IL-012'),null);
+ assert.equal(readPageContext(root+'?view=algorithm&algorithm=invalid'),null);
+ assert.deepEqual(readPageContext(root+'?view=thesis&ticker=ADBE'),{type:'thesis',id:'ADBE'});
+});
+test('el resultado estructurado del ranking conserva la identidad que se ha respondido',async()=>{
+ const roster=await json('../data/competition-roster.json');
+ const fromFile=async url=>json(url.startsWith('https:')?'../strategy_state/dashboard.json':url);
+ const fromText=async url=>readFile(new URL(url,import.meta.url),'utf8');
+ const evidence=await fetchRankingEvidence(roster,fromFile,fromText);
+ const leader=rankingEntity(roster,evidence);
+ assert.ok(leader);assert.match(rankingAnswer(roster,evidence),new RegExp(leader.id));
+ assert.equal(selectSources('que hace ese algoritmo?',mappedCorpus,leader).exact.identity[0],leader.id);
+ assert.equal(rankingEntity(roster,evidence,'ranking'),null);
+ assert.equal(rankingEntity(roster,evidence,'day'),null);
+ assert.equal(rankingEntity(roster,{}),null);
 });

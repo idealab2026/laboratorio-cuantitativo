@@ -1,9 +1,27 @@
-import {buildCorpus,selectSources,structuredAnswer} from './retrieval.mjs?v=202611270002';
-import {isCompetitionListQuestion,competitionAnswer,competitionRankingIntent,fetchRankingEvidence,rankingAnswer,sessionIntent,sessionDate,sessionEvidence,sessionAnswer,sessionPerformance,asksForCertainFuture} from './competition.mjs?v=202611280003';
+import {buildCorpus,selectSources,structuredAnswer,technicalAnswer,referenceContext} from './retrieval.mjs?v=202611280004';
+import {isCompetitionListQuestion,competitionAnswer,competitionRankingIntent,fetchRankingEvidence,rankingAnswer,rankingEntity,sessionIntent,sessionDate,sessionEvidence,sessionAnswer,sessionPerformance,asksForCertainFuture} from './competition.mjs?v=202611280004';
 import {verifyOriginalPaper} from '../src/original-paper.mjs';
 const $ = id => document.getElementById(id);
 const load = $('load'), input = $('question'), send = $('send'), status = $('status'), messages = $('messages'), badge = $('badge');
-let corpus, worker, pendingSources=[], pendingFallback='', previous='', ready=false, loading=false, busy=false;
+let corpus, worker, pendingSources=[], pendingFallback='', previous=null, pageContext=null, pageRequest=null, queued=null, ready=false, loading=false, busy=false;
+// Fresh, same-origin navigation context per question; no arbitrary URL or
+// text from the parent is treated as model instructions.
+window.addEventListener('message',event=>{
+  if(event.origin!==location.origin||event.source!==window.parent||event.data?.type!=='midas-ai-page-context')return;
+  const x=event.data.context;
+  pageContext=x&&((x.type==='strategy'&&/^IL-\d{3}$/.test(x.id))||(x.type==='thesis'&&/^[A-Z0-9][A-Z0-9.-]{0,14}$/.test(x.id)))?{type:x.type,id:x.id}:null;
+  if(pageRequest&&event.data.requestId===pageRequest.id){pageRequest.resolve(pageContext);pageRequest=null;}
+});
+let requestSeq=0;
+function refreshPageContext(){
+  if(window.parent===window)return Promise.resolve(null);
+  return new Promise(resolve=>{
+    const id=++requestSeq;
+    pageRequest={id,resolve};
+    window.parent.postMessage({type:'midas-ai-context-request',requestId:id},location.origin);
+    setTimeout(()=>{if(pageRequest?.id===id){pageRequest=null;pageContext=null;resolve(null);}},350);
+  });
+}
 function setBusy(value) { busy=value; input.disabled=value||!corpus; send.disabled=value||!corpus; }
 function message(role, content, sources=[]) {
   messages.querySelector('.welcome')?.remove();
@@ -24,12 +42,14 @@ async function initialise() {
     const [roster,theses]=await Promise.all(responses.map(r=>r.json()));
     let reports=null;
     try{const response=await fetch('../data/thesis-reports.json');if(response.ok)reports=await response.json();}catch{/* optional public reports */}
-    corpus=buildCorpus(roster,theses,reports);setBusy(false);
-    worker=new Worker('./worker.mjs?v=202611270002',{type:'module'});
+    let mapping=null;
+    try{const response=await fetch('../data/original-track-map.json');if(response.ok)mapping=await response.json();}catch{/* technical grounding unavailable */}
+    corpus=buildCorpus(roster,theses,reports,mapping);setBusy(false);
+    worker=new Worker('./worker.mjs?v=202611280004',{type:'module'});
     worker.onerror=(event)=>fail(`No se pudo iniciar el modelo: ${event.message || 'revisa la compatibilidad del navegador'}.`);
     worker.onmessage=({data})=>{
       if(data.type==='progress') status.textContent=`Descargando modelo: ${Math.round(data.progress)} %`;
-      if(data.type==='ready'){ready=true;loading=false;status.textContent='Modelo listo. El procesamiento se realiza en este dispositivo.';badge.textContent='Listo';load.hidden=true;if(!busy)setBusy(false);}
+      if(data.type==='ready'){ready=true;loading=false;status.textContent='Modelo listo. El procesamiento se realiza en este dispositivo.';badge.textContent='Listo';load.hidden=true;if(queued){const payload=queued;queued=null;status.textContent='Preparando respuesta…';worker.postMessage(payload);}else if(!busy)setBusy(false);}
       if(data.type==='answer'){
         const answer=String(data.answer||'').trim();
         if(answer.length>=20 && !/<think>/i.test(answer) && !(pendingFallback&&/no (consta|hay información|se dispone)/i.test(answer)))message('assistant',pendingFallback?answer+'\n\nDatos verificados:\n'+pendingFallback:answer,pendingSources);
@@ -45,21 +65,24 @@ async function initialise() {
 function fail(text){
   worker?.terminate();worker=null;ready=false;loading=false;
   if(pendingSources.length)message(pendingFallback?'data':'assistant',pendingFallback||'El modelo no ha podido generar una respuesta. Puedes consultar los fragmentos recuperados.',pendingSources);
-  pendingSources=[];pendingFallback='';setBusy(false);load.hidden=false;load.disabled=false;badge.textContent=corpus?'Solo fuentes':'Sin iniciar';status.textContent=text;
+  queued=null;pendingSources=[];pendingFallback='';setBusy(false);load.hidden=false;load.disabled=false;badge.textContent=corpus?'Solo fuentes':'Sin iniciar';status.textContent=text;
 }
-async function ask(){const q=input.value.trim();if(!q||!corpus||busy)return;input.value='';message('user',q);
+async function ask(){const q=input.value.trim();if(!q||!corpus||busy)return;input.value='';message('user',q);setBusy(true);
+  const page=await refreshPageContext();setBusy(false);
   if(asksForCertainFuture(q)){
     message('data','No puedo conocer con certeza una cotización futura ni cuántas operaciones se ejecutarán en una sesión que aún no ha ocurrido. Las proyecciones y las órdenes previstas son hipótesis o planes, no hechos realizados.',[{title:'Metodología y límites',href:'../index.html?view=method',text:'Las valoraciones son hipótesis documentadas; las operaciones paper requieren evidencia de su sesión.'}]);
     return;
   }
   const session=sessionIntent(q);
   if(session){
-    const date=sessionDate(q);previous='';
+    const date=sessionDate(q);
     if(!date){message('assistant','Indica una fecha concreta (AAAA-MM-DD), hoy, ayer o anteayer para consultar la sesión.');return;}
     if(/\bGS-(?:\d{2}|SPY)\b/i.test(q)){message('assistant','La cohorte GS Quant se consulta por separado; no puedo verificar aquí sus operaciones o resultados por sesión. Consulta la competición o la sala de trading.');return;}
     const slots=[...new Set((q.match(/\bIL-\d{3}\b/gi)||[]).map(id=>id.toUpperCase()))];
     if(slots.length>1){message('assistant','Para verificar cada cartera, consulta una por pregunta o abre la clasificación.');return;}
-    const slot=slots[0]||null;
+    const ref=referenceContext(q,corpus,previous,page);
+    if(ref.ambiguous){message('assistant','Indica qué cartera concreta quieres consultar (por ejemplo IL-012).');return;}
+    const slot=slots[0]||(ref.doc?.kind==='strategy'?ref.doc.identity[0]:null);
     setBusy(true);status.textContent='Consultando el diario auditado…';
     try{
       const r=await fetch('../data/operations-audit.json',{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(15000)});
@@ -76,6 +99,7 @@ async function ask(){const q=input.value.trim();if(!q||!corpus||busy)return;inpu
           refs.push({title:'Diario de valoraciones institucional',href:'https://raw.githubusercontent.com/idealab2026/laboratorio-cuantitativo/main/strategy_state/dashboard.json',text:'Cierres paper por cartera; fecha de generación '+original.generatedAt+'.'});
         }catch{text+='\n\nNo he podido verificar los cierres para resumir las rentabilidades de esta sesión.';}
       }
+      if(slot)previous={type:'strategy',id:slot};else previous=null;
       message('data',text,refs);
     }catch{message('assistant','No he podido verificar el diario auditado de operaciones. Consulta la sala de trading o vuelve a intentarlo.');}
     finally{setBusy(false);status.textContent=ready?'Modelo listo.':loading?'Preparando modelo; datos disponibles.':'Datos disponibles sin modelo.';input.focus();}
@@ -83,20 +107,21 @@ async function ask(){const q=input.value.trim();if(!q||!corpus||busy)return;inpu
   }
   const ranking=competitionRankingIntent(q);
   if(ranking){
-    previous='';setBusy(true);status.textContent='Verificando la clasificación paper…';
+    previous=null;setBusy(true);status.textContent='Verificando la clasificación paper…';
     try{
       const response=async url=>{const r=await fetch(url,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error('Fuente no disponible');return r;};
       const get=async url=>(await response(url)).json(),getText=async url=>(await response(url)).text();
       const roster=await get('../data/competition-roster.json');
       const evidence=await fetchRankingEvidence(roster,get,getText);
       const text=rankingAnswer(roster,evidence,ranking);
+      previous=rankingEntity(roster,evidence,ranking);
       message('data',text,[{title:'Clasificación de algoritmos',href:'../index.html?view=competition',text:'Misma cohorte activa y criterio de rentabilidad que la tabla pública.'}]);
     }catch{message('assistant','No he podido verificar la clasificación actual. Consulta la tabla de competición o vuelve a intentarlo.');}
     finally{setBusy(false);status.textContent=ready?'Modelo listo.':loading?'Preparando modelo; datos disponibles.':'Datos disponibles sin modelo.';input.focus();}
     return;
   }
   if(isCompetitionListQuestion(q)){
-    previous='';setBusy(true);status.textContent='Consultando la competición…';
+    previous=null;setBusy(true);status.textContent='Consultando la competición…';
     try{
       const get=async url=>{const r=await fetch(url,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error('Fuente no disponible');return r.json();};
       const [rosterResult,mapResult,dashboardResult,gsResult]=await Promise.allSettled([
@@ -117,18 +142,23 @@ async function ask(){const q=input.value.trim();if(!q||!corpus||busy)return;inpu
     finally{setBusy(false);status.textContent=ready?'Modelo listo.':'Fuentes disponibles; modelo en preparación.';input.focus();}
     return;
   }
-  const selection=selectSources(q,corpus,previous);
+  const selection=selectSources(q,corpus,previous,page);
   const {sources,exact,raw}=selection;
+  if(selection.ambiguous){message('assistant','No puedo identificar con seguridad a qué algoritmo o entidad te refieres. Indica su identificador o abre su ficha.');return;}
   if(!sources.length){message('assistant','No he encontrado información relacionada en las fuentes públicas disponibles. Prueba con la sala de trading, una estrategia o una empresa.');return;}
-  previous=exact?.identity?.[0]||sources[0]?.identity?.[0]||'';
-  if(raw&&exact){message('source',exact.text,[exact]);return;}
+  previous=exact?.identity?.[0]?{type:exact.kind||'document',id:exact.identity[0]}:null;
+  if(raw&&exact){message('source',sources.map(s=>s.text).join('\n\n'),sources);return;}
+  const technical=technicalAnswer(exact,q);
+  if(technical){message('data',technical,sources);return;}
   const fallback=structuredAnswer(exact,q);
   if(fallback&&!ready){message('data',fallback,sources);return;}
-  if(!ready){message('source','El modelo todavía no está disponible. Estas son las fuentes recuperadas; vuelve a preguntar cuando esté listo.',sources);return;}
+  if(!ready&&!loading){message('source','El modelo no está disponible. Estas son las fuentes recuperadas.',sources);return;}
   // Exact financial values remain deterministic; use the LLM for the explanation.
   if(fallback&&/\b(precio de referencia|cagr|rentabilidad registrada|escenario (base|central|bajista|alcista))\b/i.test(q)){message('data',fallback,sources);return;}
   pendingSources=sources;pendingFallback=fallback;setBusy(true);status.textContent='Preparando respuesta…';
-  worker.postMessage({type:'ask',question:selection.query,context:sources.map((s,i)=>`[${i+1}] ${s.title}: ${s.text}`).join('\n\n').slice(0,10000),qualitative:!!fallback});
+  const payload={type:'ask',question:selection.query,context:sources.map((s,i)=>`[${i+1}] ${s.title}: ${s.text}`).join('\n\n').slice(0,10000),qualitative:!!fallback};
+  if(!ready){queued=payload;status.textContent='Pregunta en cola; se responderá cuando termine la carga.';return;}
+  worker.postMessage(payload);
 }
 load.addEventListener('click',initialise);send.addEventListener('click',ask);
 input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ask();}});
