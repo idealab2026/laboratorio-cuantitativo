@@ -1214,7 +1214,7 @@
       ]
     },
     "buy_hold_equal_weight": {
-      "cash": 7488.652668559971,
+      "cash": 7490.130975613571,
       "equity": [
         {
           "date": "2026-10-12",
@@ -1585,6 +1585,23 @@
           "date": "2026-11-25",
           "nav": 101546.32766560368,
           "provisional_corporate_valuation": true,
+          "unsettled_receivables": [
+            "KVUE_KMB_2026-11-02"
+          ],
+          "valuation_reference_url": "https://infomemo.theocc.com/infomemos?number=60113"
+        },
+        {
+          "date": "2026-11-27",
+          "late_mark_only": true,
+          "nav": 102544.00674887864,
+          "provisional_corporate_valuation": true,
+          "quote_identity": {
+            "closing_mark_hashes": [],
+            "closing_mark_scope": "passive_nav_only",
+            "effective_sha256": "b58c14700e85d2a9b67875ba82084094cdceba04e3262baeeb281824f0b9d7ef",
+            "snapshot_sha256": "347f886dd57d385169e35967cba083cf21f138e94aa25599e25cf28324c202da"
+          },
+          "recorded_at_utc": "2026-11-29T09:46:40+00:00",
           "unsettled_receivables": [
             "KVUE_KMB_2026-11-02"
           ],
@@ -5729,39 +5746,32 @@
             "WY"
           ],
           "type": "book_quarantined_missing_held_bar"
+        },
+        {
+          "amount": 1.4783070536,
+          "date": "2026-11-27",
+          "issuer_dividend_per_share": 0.6232,
+          "recognition": "existing_paper_ex_session_model",
+          "recorded_at_utc": "2026-11-29T09:46:40+00:00",
+          "source_url": "https://www.investor.nexteraenergy.com/news-and-events/news-releases/2026/10-22-2026-195230923",
+          "ticker": "NEE",
+          "type": "dividend",
+          "vendor_dividend_per_share": 0.623
+        },
+        {
+          "date": "2026-11-27",
+          "expired_unfilled_buys": [],
+          "recorded_at_utc": "2026-11-29T09:46:40+00:00",
+          "sessions": [
+            "2026-11-27"
+          ],
+          "type": "passive_marks_recovered_no_fills"
         }
       ],
-      "nav": 101546.32766560368,
+      "nav": 102544.00674887864,
       "outage_control": {
         "first_trading_session": "2026-11-05",
         "registered_at_utc": "2026-11-04T18:03:08+00:00"
-      },
-      "paused_missing_quotes": {
-        "last_valued_session": "2026-11-25",
-        "missing_tickers": [
-          "ALL",
-          "AVY",
-          "AWK",
-          "COR",
-          "DOW",
-          "DRI",
-          "EFX",
-          "FDS",
-          "GL",
-          "GPN",
-          "JBL",
-          "MDT",
-          "NCLH",
-          "NEE",
-          "PGR",
-          "PLD",
-          "TKO",
-          "TRGP",
-          "TYL",
-          "WY"
-        ],
-        "reason": "required same-session bar unavailable",
-        "since": "2026-11-27"
       },
       "pending": {},
       "positions": {
@@ -8631,7 +8641,7 @@
         },
         "NEE": {
           "cost": 188.86674845963924,
-          "dividends": 0.0,
+          "dividends": 1.4783070536,
           "entry_date": "2026-10-15",
           "entry_price": 79.53975,
           "shares": 2.372123,
