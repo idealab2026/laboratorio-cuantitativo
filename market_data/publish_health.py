@@ -47,7 +47,42 @@ def summarize(root, session, outcomes, *, now=None):
     return result
 
 
+def refresh_observed(root, prior, *, now=None, run_id=None):
+    """Refresh the same session's source/ledger facts, not historical CI outcomes."""
+    if prior.get("schema") != "midas.xnys_source_health.v1":
+        raise ValueError("Invalid previous source health schema")
+    day = prior["expected_session"]
+    previous_consumers = prior["consumers"]
+    outcomes = {"consume-" + name: {"result": info["workflow_outcome"]}
+                for name, info in previous_consumers.items()}
+    result = summarize(root, day, outcomes, now=now)
+    if result["status"] != "snapshot_verified":
+        raise ValueError("Cannot refresh a rejected or absent common snapshot")
+    fields = ("effective_sha256", "coverage", "missing_symbols", "consumers")
+    if all(result.get(k) == prior.get(k) for k in fields):
+        return prior
+    # Retain the identity and outcome of the original capture/consumer run.
+    # A successful late mark does not transform a failed workflow into success.
+    result["run_id"] = prior.get("run_id")
+    result["trigger_event"] = prior.get("trigger_event")
+    result["pipeline_checked_at_utc"] = prior.get("pipeline_checked_at_utc",
+                                                  prior.get("checked_at_utc"))
+    result["reconciled_at_utc"] = result["checked_at_utc"]
+    result["recovery_run_id"] = run_id
+    return result
+
+
 def main():
+    if sys.argv[1:] == ["--refresh-observed"]:
+        path = ROOT / "market_data/source_health.json"
+        prior = json.loads(path.read_text())
+        result = refresh_observed(ROOT, prior, run_id=os.environ.get("GITHUB_RUN_ID"))
+        if result != prior:
+            path.write_text(json.dumps(result, sort_keys=True, indent=2) + "\n")
+        print(json.dumps(result, sort_keys=True))
+        return
+    if sys.argv[1:]:
+        raise ValueError("Unknown source health argument")
     result = summarize(ROOT, os.environ["COMMON_SESSION"], json.loads(os.environ["COMMON_RESULTS"]))
     result["run_id"] = os.environ.get("GITHUB_RUN_ID")
     result["trigger_event"] = os.environ.get("GITHUB_EVENT_NAME")

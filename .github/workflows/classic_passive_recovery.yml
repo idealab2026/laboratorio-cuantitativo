@@ -137,3 +137,12 @@ jobs:
           python strategy_comparison/publish_state.py \
             --message "Record verified passive-only mark recovery" \
             --path classic_sp500_state
+      - name: Refresh observed source and ledger health after recovery
+        if: ${{ success() && github.event_name != 'pull_request' }}
+        run: |
+          git fetch origin main
+          git rebase origin/main
+          python market_data/publish_health.py --refresh-observed
+          python strategy_comparison/publish_state.py \
+            --message "Refresh verified source and ledger observations after recovery" \
+            --path market_data/source_health.json
