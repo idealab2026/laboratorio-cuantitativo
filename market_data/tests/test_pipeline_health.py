@@ -4,7 +4,8 @@ import unittest
 from datetime import datetime, timezone
 from pathlib import Path
 
-from market_data.publish_health import summarize
+from market_data.publish_health import summarize, refresh_observed
+from market_data.revisions import append_missing
 from market_data.snapshot import make_snapshot, write_immutable
 
 
@@ -32,6 +33,38 @@ class PipelineHealthTests(unittest.TestCase):
             self.assertEqual(classic["paused_books"], 1)
             self.assertEqual(classic["paused_book_ids"], ["two"])
             self.assertIsNone(result["consumers"]["weekly_ml_daily"]["updated_books"])
+
+    def test_late_recovery_refreshes_observations_without_rewriting_run_outcome(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            day = "2026-10-27"
+            row = {"date": day, "open": 100., "high": 102., "low": 99.,
+                   "close": 101., "volume": 1.}
+            snapshots = root / "market_data/snapshots"
+            record = make_snapshot(day, [f"S{i:03d}" for i in range(503)],
+                                   {"SPY": row}, captured_at_utc=day + "T23:00:00Z")
+            write_immutable(snapshots, record)
+            path = root / "classic_sp500_state/ledger.json"
+            path.parent.mkdir()
+            path.write_text(json.dumps({"last_session": day, "books": {
+                "one": {"equity": [{"date": "2026-10-26"}],
+                        "paused_missing_quotes": {"since": day}}}}))
+            before = summarize(root, day, {"consume-classic_sp500": {"result": "failure"}},
+                               now=datetime(2026, 10, 28, tzinfo=timezone.utc))
+            before.update(run_id="original", trigger_event="schedule")
+            append_missing(snapshots, day, {"S000": row},
+                           captured_at_utc="2026-10-28T01:00:00Z")
+            path.write_text(json.dumps({"last_session": day, "books": {
+                "one": {"equity": [{"date": day}]}}}))
+            now = datetime(2026, 10, 28, 2, tzinfo=timezone.utc)
+            after = refresh_observed(root, before, now=now, run_id="recovery")
+            self.assertEqual(after["coverage"]["observed"], 2)
+            self.assertEqual(after["consumers"]["classic_sp500"]["paused_books"], 0)
+            self.assertEqual(after["consumers"]["classic_sp500"]["workflow_outcome"], "failure")
+            self.assertEqual(after["run_id"], "original")
+            self.assertEqual(after["recovery_run_id"], "recovery")
+            self.assertEqual(after["pipeline_checked_at_utc"], before["checked_at_utc"])
+            self.assertEqual(refresh_observed(root, after, now=now, run_id="retry"), after)
 
     def test_pipeline_calls_are_gated_by_publication_and_pr_never_captures(self):
         root = Path(__file__).resolve().parents[2]
