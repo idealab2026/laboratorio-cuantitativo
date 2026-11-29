@@ -58,7 +58,18 @@ test('resumen de sesión compara solo cierres disponibles en el mismo grupo y pe
  assert.match(summary,/2026-11-27/);assert.match(summary,/2026-11-25/);
  assert.match(summary,/ML semanal · vigente/);assert.match(summary,/no un ganador de todas las cohortes/);
  assert.match(sessionPerformance(roster,original,'2026-01-01'),/No hay suficientes cierres/);
- assert.match(sessionPerformance(roster,original,'2026-11-27','IL-012'),/No hay cierres suficientes/);
+ // Model the missing-close scenario independently of live ledger recovery.
+ const genetic=original.bySlot.get('IL-012');
+ assert.ok(genetic);
+ const withoutClose={...original,bySlot:new Map(original.bySlot)};
+ withoutClose.bySlot.set('IL-012',{...genetic,history:genetic.history.filter(p=>p.date!=='2026-11-27')});
+ assert.match(sessionPerformance(roster,withoutClose,'2026-11-27','IL-012'),/No hay cierres suficientes/);
+ const restored={...original,bySlot:new Map(original.bySlot)};
+ restored.bySlot.set('IL-012',{...genetic,currency:'USD',history:[
+  {date:'2026-11-25',nav:100000},{date:'2026-11-27',nav:100250}
+ ]});
+ const restoredAnswer=sessionPerformance(roster,restored,'2026-11-27','IL-012');
+ assert.match(restoredAnswer,/\+0,25 %/);assert.match(restoredAnswer,/2026-11-25.*2026-11-27/);
  assert.match(sessionPerformance(roster,original,'2026-11-27','IL-021'),/\+3,31 %/);
 });
 test('recupera la empresa y la estrategia exactas sin mezclar identificadores', () => {
