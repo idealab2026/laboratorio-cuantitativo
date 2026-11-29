@@ -1,0 +1,270 @@
+{
+  "schema_version": 1,
+  "status": "machine_first_pass",
+  "reviewed_at_utc": "2026-11-29T16:04:44.692847+00:00",
+  "source_identity": "Buy The Dip YouTube channel",
+  "transport": {
+    "kind": "official_podcast_mirror",
+    "provider": "iVoox",
+    "guid": "https://www.ivoox.com/63934493",
+    "published_date": "2021-01-14",
+    "youtube_video_id": "mB29wvgJFSE",
+    "match_score": 0.922029,
+    "audio_bytes_processed_transiently": 24737795
+  },
+  "models": {
+    "asr": {
+      "language": "es",
+      "language_probability": 1.0,
+      "duration_seconds": 3092.2188125,
+      "word_count": 8518,
+      "segment_count": 1331,
+      "model": "small"
+    },
+    "semantic": {
+      "repo": "Qwen/Qwen3-4B-GGUF",
+      "file": "Qwen3-4B-Q4_K_M.gguf"
+    }
+  },
+  "metadata": {
+    "video_id": "mB29wvgJFSE",
+    "youtube_url": "https://www.youtube.com/watch?v=mB29wvgJFSE",
+    "title": "BUY THE DIP PODCAST EPISODIO 32: DIVERSIFICACIÓN Y ESTILOS DE YOLO",
+    "category": "company_or_theme",
+    "guest_likely": false,
+    "podcast_guid": "https://www.ivoox.com/63934493",
+    "published_date": "2021-01-14",
+    "source": "official_podcast_mirror",
+    "match_score": 0.922029
+  },
+  "analysis": {
+    "episode_summary": "El episodio discute estrategias de diversificación en inversiones, destacando el 'all-weather portfolio' de Ray Dalio como una estrategia resistente a crisis, y explica cómo la diversificación en activos como acciones, bonos y commodities puede reducir riesgos sistemáticos sin necesidad de una diversificación extensa. Se menciona la importancia de manejar el riesgo en inversiones, destacando que tener un patrimonio significativo permite un estilo de vida sin depender de un trabajo tradicional, pero también implica asumir riesgos y posibles pérdidas. Se analiza el caso de Signal, donde un evento externo (una declaración de Elon Musk) provocó una subida del 13.000% en un año, ilustrando la volatilidad en la toma de decisiones de inversión. También se discute la importancia de la calidad de las empresas, destacando que invertir en empresas de mierda con caja neta puede ser una estrategia, pero requiere expertise y análisis profundo. Finalmente, se describe la estrategia de Akman, quien invierte en un número limitado de empresas con un enfoque en la concentración y antidiversificación, lo que implica un riesgo elevado si una inversión falla, pero también potencia ganancias significativas.",
+    "process": {
+      "idea_generation": [],
+      "quality": [],
+      "balance_sheet": [],
+      "valuation": [
+        "El podcast discute estrategias de diversificación de carteras, destacando el 'all-weather portfolio' de Ray Dalio, que combina bonos, acciones, oro y commodities para resistir crisis."
+      ],
+      "cycle_macro": [],
+      "entry": [
+        "Se sugiere que la diversificación no debe ser excesiva, ya que incluso con ocho acciones bien distribuidas se logra una protección adecuada contra riesgos sistemáticos."
+      ],
+      "sizing": [
+        "El inversor menciona que invertir en muchas empresas sin conocerlas completamente no es efectivo, ya que requiere un seguimiento constante y una convicción sólida, lo que limita la cantidad de empresas que se pueden invertir en de manera efectiva."
+      ],
+      "add_hold": [],
+      "exit": [],
+      "risk": [
+        "Se menciona que la diversificación en acciones y renta fija reduce riesgos sistemáticos, aunque se advierte que no siempre es necesario diversificar extensamente para protegerse."
+      ],
+      "technical": [],
+      "management": [],
+      "mistakes": []
+    },
+    "candidate_rules": [
+      {
+        "rule": "paráfrasis compacta",
+        "scope": "hosts|uncertain_or_guest",
+        "confidence": 0.0,
+        "evidence_timestamps": [],
+        "automation_proxy": "variable/cálculo posible o null",
+        "cross_video_confirmation_required": true
+      }
+    ],
+    "contradictions_or_uncertainties": [],
+    "named_examples": [
+      "El caso de Signal, donde un evento externo (una declaración de Elon Musk) provocó una subida del 13.000% en un año."
+    ],
+    "automation_readiness": "medium"
+  },
+  "chunk_evidence": [
+    {
+      "chunk": 1,
+      "evidence": [
+        {
+          "stage": "valuation",
+          "paraphrase": "El podcast discute estrategias de diversificación de carteras, destacando el 'all-weather portfolio' de Ray Dalio, que combina bonos, acciones, oro y commodities para resistir crisis.",
+          "timestamp": "00:06:11",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Se menciona que la diversificación en acciones y renta fija reduce riesgos sistemáticos, aunque se advierte que no siempre es necesario diversificar extensamente para protegerse.",
+          "timestamp": "00:08:29",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Se sugiere que la diversificación no debe ser excesiva, ya que incluso con ocho acciones bien distribuidas se logra una protección adecuada contra riesgos sistemáticos.",
+          "timestamp": "00:08:20",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El podcast analiza estrategias de diversificación de carteras, destacando el 'all-weather portfolio' de Ray Dalio como una estrategia resistente a crisis, y explica cómo la diversificación en activos como acciones, bonos y commodities puede reducir riesgos sistemáticos sin necesidad de una diversificación extensa."
+    },
+    {
+      "chunk": 2,
+      "evidence": [
+        {
+          "stage": "risk",
+          "paraphrase": "El speaker menciona la importancia de manejar el riesgo al invertir, destacando que tener un patrimonio significativo permite un estilo de vida sin depender de un trabajo tradicional, pero también implica asumir riesgos y posibles pérdidas.",
+          "timestamp": "00:11:29",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "El speaker compara la valoración de un patrimonio con la de un activo líquido, destacando que tener un patrimonio significativo no significa necesariamente tener un alto valor en efectivo, sino que implica una diversificación de activos como casas, inversiones en bolsa y ahorros bancarios.",
+          "timestamp": "00:11:12",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "El speaker explica que la entrada en un mercado de inversión debe considerar la diversificación y el tiempo disponible para recuperarse de posibles pérdidas, destacando que tener un patrimonio significativo permite un enfoque más agresivo, pero con prudencia para no perder todo el capital.",
+          "timestamp": "00:12:45",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El speaker discute la importancia de manejar el riesgo en inversiones, destacando que tener un patrimonio significativo permite un estilo de vida sin depender de un trabajo tradicional, pero también implica asumir riesgos y posibles pérdidas. Explica que la valoración de un patrimonio no siempre equivale a tener un alto valor en efectivo, sino que implica una diversificación de activos. Además, menciona que la entrada en un mercado de inversión debe considerar la diversificación y el tiempo disponible para recuperarse de posibles pérdidas, destacando que tener un patrimonio significativo permite un enfoque más agresivo, pero con prudencia para no perder todo el capital."
+    },
+    {
+      "chunk": 3,
+      "evidence": [
+        {
+          "stage": "risk",
+          "paraphrase": "El riesgo de inversiones en empresas estables vs. stocks de alta volatilidad, como el caso de Signal, donde un error de mercado llevó a una subida del 13.000% en un año.",
+          "timestamp": "00:27:29",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "El valor de la empresa Signal aumentó 1.200% en un año, lo que demuestra cómo los factores externos, como las declaraciones de Elon Musk, pueden afectar la valoración de una acción.",
+          "timestamp": "00:27:19",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "La entrada en una inversión como Signal fue impulsada por la noticia de Elon Musk sobre la privacidad y la censura en redes sociales, lo que creó un short squeeze y un aumento inesperado en el precio de la acción.",
+          "timestamp": "00:27:03",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento muestra cómo el riesgo y la valoración de una inversión pueden ser altamente volátiles, especialmente en casos como el de Signal, donde un evento externo (una declaración de Elon Musk) provocó una subida del 13.000% en un año. Este ejemplo ilustra la importancia de considerar factores externos y la volatilidad en la toma de decisiones de inversión."
+    },
+    {
+      "chunk": 4,
+      "evidence": [
+        {
+          "stage": "risk",
+          "paraphrase": "El inversor menciona la importancia de tener carácter para resistir pérdidas y mantener la disciplina en la inversión, destacando que no se debe concentrar en empresas que no se conocen bien, ya que esto puede llevar a decisiones impulsivas y a perder capital.",
+          "timestamp": "00:35:01",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "El inversor explica que al comprar acciones de empresas que no se conocen completamente, se corre el riesgo de no estar atento a las noticias y perder capital, lo que requiere un seguimiento constante y una convicción sólida en la tesis de inversión.",
+          "timestamp": "00:34:39",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "sizing",
+          "paraphrase": "El inversor menciona que invertir en muchas empresas sin conocerlas completamente no es efectivo, ya que requiere un seguimiento constante y una convicción sólida, lo que limita la cantidad de empresas que se pueden invertir en de manera efectiva.",
+          "timestamp": "00:34:39",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El inversor discute la importancia de tener carácter para resistir pérdidas y mantener la disciplina en la inversión, destacando que no se debe concentrar en empresas que no se conocen bien, ya que esto puede llevar a decisiones impulsivas y a perder capital. También menciona que invertir en muchas empresas sin conocerlas completamente no es efectivo, ya que requiere un seguimiento constante y una convicción sólida, lo que limita la cantidad de empresas que se pueden invertir en de manera efectiva."
+    },
+    {
+      "chunk": 5,
+      "evidence": [
+        {
+          "stage": "quality",
+          "paraphrase": "El inversor menciona que la calidad de las empresas es crucial, destacando que las empresas de mierda con caja pueden ser valoradas altamente, pero requieren expertise para identificarlas.",
+          "timestamp": "00:38:05",
+          "scope": "hosts",
+          "confidence": 0.0,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Se destaca que las empresas con caja neta superior a su capitalización pueden ser valoradas en el mercado, aunque esto requiere conocimiento del sector y análisis profundo.",
+          "timestamp": "00:42:05",
+          "scope": "hosts",
+          "confidence": 0.0,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "El inversor explica que invertir en empresas de mierda con caja neta puede ser una estrategia, pero requiere entender el sector y evitar errores de juicio, como en el caso de las empresas de shipping.",
+          "timestamp": "00:38:13",
+          "scope": "hosts",
+          "confidence": 0.0,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento discute la importancia de la calidad de las empresas en la inversión, destacando que invertir en empresas de mierda con caja neta puede ser una estrategia, pero requiere expertise y análisis profundo. Se menciona que las empresas de mierda con caja neta pueden ser valoradas altamente, aunque esto requiere conocimiento del sector y análisis profundo. También se aborda la diversificación como una estrategia, aunque en algunos casos puede ser un signo de falta de conocimiento. El inversor comparte ejemplos de empresas que han tenido un buen rendimiento, como Rock Rose, y explica que invertir en empresas de mierda con caja neta puede ser una estrategia, pero requiere entender el sector y evitar errores de juicio."
+    },
+    {
+      "chunk": 6,
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "Akman es un inversor que invierte en un número limitado de empresas, con un alto porcentaje en algunas y un menor en otras, siguiendo una estrategia de antidiversificación.",
+          "timestamp": "00:47:13",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Akman ha tenido experiencias positivas y negativas con empresas como Valiant y Herbalife, lo que refleja la volatilidad de su estrategia de inversión.",
+          "timestamp": "00:47:43",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Akman utiliza una estrategia de concentración y antidiversificación, lo que implica un riesgo elevado si una inversión falla, pero también potencia ganancias significativas.",
+          "timestamp": "00:47:27",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento describe la estrategia de inversión de Akman, quien invierte en un número limitado de empresas con un enfoque en la concentración y antidiversificación. Su estrategia ha tenido tanto éxitos como fracasos, lo que refleja el riesgo elevado asociado a su enfoque. La discusión también menciona la frase de Peter Lynch sobre la regla de cinco, que se aplica a la estrategia de Akman, destacando la distribución de inversiones entre cinco empresas, con tres esperadas positivas, una negativa y otra espectacular."
+    }
+  ],
+  "copyright_note": "No audio or verbatim transcript is persisted; only derived paraphrases."
+}
