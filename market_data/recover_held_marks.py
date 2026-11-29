@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from market_data.collect import collect
-from market_data.revisions import append_missing, load_effective
+from market_data.revisions import append_missing, load_effective, reviewed_cash_action
 from market_data.snapshot import snapshot_path
 from timesfm_strategy.run import calendar
 
@@ -90,9 +90,15 @@ def recover_one(root: Path, session: str, required: list[str], *,
     if not set(found) <= set(needed):
         raise ValueError("Provider returned unexpected recovery identities")
     # A dividend or split needs an issuer-specific separate review before NAV.
-    ignored = sorted(x for x, row in found.items()
-                     if row.get("dividend") or row.get("split"))
-    valid = {x: row for x, row in found.items() if x not in ignored}
+    ignored, valid = [], {}
+    for ticker, row in found.items():
+        try:
+            reviewed_cash_action(root, session, ticker, row)
+        except ValueError:
+            ignored.append(ticker)
+        else:
+            valid[ticker] = row
+    ignored.sort()
     if not valid:
         return {"session": session, "status": "still_missing",
                 "requested": needed, "remaining": needed,

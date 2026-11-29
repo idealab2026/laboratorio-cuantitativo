@@ -262,6 +262,37 @@
       "date_rule_source": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/11140",
       "recognition": "Preserve existing paper ex-session dividend model; not receipt of actual broker cash on the payment date.",
       "announced_on": "2026-10-08"
+    },
+    {
+      "ticker": "NEE",
+      "kind": "cash_dividend",
+      "currency": "USD",
+      "vendor_ex_session": "2026-11-27",
+      "issuer_record_date": "2026-11-27",
+      "issuer_payment_date": "2026-12-15",
+      "verified_on": "2026-11-29",
+      "announced_on": "2026-10-22",
+      "source_url": "https://www.investor.nexteraenergy.com/news-and-events/news-releases/2026/10-22-2026-195230923",
+      "date_basis": "Issuer declared regular quarterly cash dividend; issuer dividend-history index identifies 27 November as ex-dividend and record date.",
+      "recognition": "Existing paper ex-session dividend model; not actual cash payment.",
+      "amount": 0.6232
+    },
+    {
+      "ticker": "NEE",
+      "kind": "cash_dividend",
+      "currency": "USD",
+      "vendor_ex_session": "2026-11-27",
+      "issuer_record_date": "2026-11-27",
+      "issuer_payment_date": "2026-12-15",
+      "verified_on": "2026-11-29",
+      "announced_on": "2026-10-22",
+      "source_url": "https://www.investor.nexteraenergy.com/news-and-events/news-releases/2026/10-22-2026-195230923",
+      "date_basis": "Issuer declared regular quarterly cash dividend; issuer dividend-history index identifies 27 November as ex-dividend and record date.",
+      "recognition": "Existing paper ex-session dividend model; not actual cash payment.",
+      "amount": 0.623,
+      "issuer_amount": 0.6232,
+      "vendor_rounding_decimals": 3,
+      "amount_basis": "issuer_exact_vendor_rounded"
     }
   ]
 }

@@ -97,6 +97,24 @@ class HistoricalHeldRecoveryTests(unittest.TestCase):
         self.assertEqual(result["corporate_action_review"], ["HUBB"])
         self.assertFalse(load_effective(self.root, DAYS[2])["revision_hashes"])
 
+    def test_reviewed_cash_dividend_admitted_without_overwriting_raw_amount(self):
+        day = DAYS[2]
+        reviewed = {"ticker":"HUBB","kind":"cash_dividend","currency":"USD",
+                    "vendor_ex_session":day,"amount":.623,
+                    "issuer_amount":.6232,"vendor_rounding_decimals":3,
+                    "amount_basis":"issuer_exact_vendor_rounded",
+                    "verified_on":"2026-10-31","source_url":"https://example.com/issuer"}
+        p = self.root.parent / "corporate_action_reviews.json"
+        p.write_text(json.dumps({"reviews":[reviewed]}))
+        out = recovery.recover_one(
+            self.root, day, ["HUBB"], timestamp=TIMESTAMP,
+            download=lambda *_a, **_kw: ({"HUBB": {**bar(day), "dividend":.623}}, {}))
+        self.assertEqual(out["status"], "revision_written")
+        self.assertEqual(load_effective(self.root, day)["bars"]["HUBB"]["dividend"], .623)
+        p.write_text(json.dumps({"reviews":[]}))
+        with self.assertRaisesRegex(ValueError, "corporate action"):
+            load_effective(self.root, day)
+
     def test_injected_symbol_rejected(self):
         with self.assertRaisesRegex(ValueError, "unexpected"):
             recovery.recover_one(

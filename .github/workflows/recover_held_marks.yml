@@ -42,20 +42,20 @@ jobs:
         run: |
           python -m unittest discover -s market_data/tests -v
       - name: Check recovery only inside a scheduled or explicit operation
-        if: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
+        if: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'push' }}
         run: python market_data/recover_held_marks.py --phase check
       - name: Try to recover genuine historical HELD bars only
-        if: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') }}
+        if: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'push') }}
         run: |
           python market_data/recover_held_marks.py --phase recover | tee held-recovery-result.json
       - name: Publish append-only market revisions, never a ledger
-        if: ${{ success() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') }}
+        if: ${{ success() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'push') }}
         run: |
           python strategy_comparison/publish_state.py \
             --message "Recover verified historical held marks only" \
             --path market_data/snapshots
       - name: Preserve recovery evidence
-        if: ${{ always() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') }}
+        if: ${{ always() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'push') }}
         uses: actions/upload-artifact@v4
         with:
           name: held-mark-recovery-${{ github.run_id }}

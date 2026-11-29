@@ -24,6 +24,25 @@ def revision_dir(root, session):
     return snapshot_path(root, session).with_suffix(".revisions")
 
 
+def reviewed_cash_action(root, session, symbol, row):
+    """Only issuer-reviewed cash events may accompany a missing-bar revision.
+    The original raw vendor value is retained; splits remain prohibited.
+    """
+    if row.get("split"):
+        raise ValueError("Revision corporate action requires separate review")
+    if not row.get("dividend"):
+        return None
+    from classic_sp500.recovery import reviewed_dividend_action
+    path = Path(root).parent / "corporate_action_reviews.json"
+    if not path.is_file():
+        raise ValueError("Revision corporate action requires separate review")
+    review = reviewed_dividend_action(
+        json.loads(path.read_text(encoding="utf-8")), symbol, session, row["dividend"])
+    if not review:
+        raise ValueError("Revision corporate action requires separate review")
+    return review
+
+
 def load_effective(root, session):
     base = load_snapshot(snapshot_path(root, session), session=session)
     bars, missing = copy.deepcopy(base["bars"]), copy.deepcopy(base["missing"])
@@ -46,6 +65,13 @@ def load_effective(root, session):
                     receipt.get("provider_symbol") != provider_symbol(symbol, session) or
                     reconstruct(receipt) != item["bars"][symbol]):
                     raise ValueError("Recovery observation and receipt disagree")
+        actions = item.get("corporate_action_reviews", {})
+        if not isinstance(actions, dict) or set(actions) != {
+                symbol for symbol,row in item["bars"].items() if row.get("dividend")}:
+            raise ValueError("Revision corporate action requires separate review")
+        for symbol, row in item["bars"].items():
+            if reviewed_cash_action(root, session, symbol, row) != actions.get(symbol):
+                raise ValueError("Revision corporate action review mismatch")
         parent = item["parent_sha256"]
         if parent in children:
             raise ValueError("Ambiguous source revision branch")
@@ -62,7 +88,7 @@ def load_effective(root, session):
             raise ValueError("Revision rewrites existing data or capture chronology")
         for symbol, row in item["bars"].items():
             normalized = normalize_bar(row, session, provider_symbol(symbol, session))
-            if normalized != row or row["dividend"] or row["split"]:
+            if normalized != row or row["split"]:
                 raise ValueError("Revision corporate action requires separate review")
             bars[symbol] = normalized
             del missing[symbol]
@@ -85,12 +111,17 @@ def append_missing(root, session, observations, *, captured_at_utc, observation_
         raise ValueError("Revision predates base capture")
     bars = {s: normalize_bar(r, session, provider_symbol(s, session))
             for s, r in observations.items()}
-    if any(r["dividend"] or r["split"] for r in bars.values()):
-        raise ValueError("Corporate action requires separate review")
+    actions = {}
+    for symbol, row in bars.items():
+        review = reviewed_cash_action(root, session, symbol, row)
+        if review:
+            actions[symbol] = review
     item = {"schema": SCHEMA, "session": session, "base_sha256": base["sha256"],
             "parent_sha256": effective["effective_sha256"],
             "captured_at_utc": captured_at_utc, "bars": bars,
             "source": base["source"].copy()}
+    if actions:
+        item["corporate_action_reviews"] = actions
     if observation_evidence:
         from market_data.verified_chart import reconstruct
         if not set(observation_evidence) <= set(bars):
