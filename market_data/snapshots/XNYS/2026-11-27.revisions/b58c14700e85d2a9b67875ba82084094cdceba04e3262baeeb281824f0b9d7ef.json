@@ -1,0 +1,47 @@
+{
+  "bars": {
+    "NEE": {
+      "close": 84.94999694824219,
+      "date": "2026-11-27",
+      "dividend": 0.623,
+      "high": 85.16000366210938,
+      "low": 84.33000183105469,
+      "open": 84.33000183105469,
+      "provider_symbol": "NEE",
+      "split": 0.0,
+      "volume": 4234600.0
+    }
+  },
+  "base_sha256": "347f886dd57d385169e35967cba083cf21f138e94aa25599e25cf28324c202da",
+  "captured_at_utc": "2026-11-29T09:44:55+00:00",
+  "corporate_action_reviews": {
+    "NEE": {
+      "amount": 0.623,
+      "amount_basis": "issuer_exact_vendor_rounded",
+      "announced_on": "2026-10-22",
+      "currency": "USD",
+      "date_basis": "Issuer declared regular quarterly cash dividend; issuer dividend-history index identifies 27 November as ex-dividend and record date.",
+      "issuer_amount": 0.6232,
+      "issuer_payment_date": "2026-12-15",
+      "issuer_record_date": "2026-11-27",
+      "kind": "cash_dividend",
+      "recognition": "Existing paper ex-session dividend model; not actual cash payment.",
+      "source_url": "https://www.investor.nexteraenergy.com/news-and-events/news-releases/2026/10-22-2026-195230923",
+      "ticker": "NEE",
+      "vendor_ex_session": "2026-11-27",
+      "vendor_rounding_decimals": 3,
+      "verified_on": "2026-11-29"
+    }
+  },
+  "parent_sha256": "952532c05604e49bec51337708d9c93ee7aef60decf5cac4d1e92114f955aedd",
+  "schema": "midas.xnys_missing_revision.v1",
+  "session": "2026-11-27",
+  "sha256": "b58c14700e85d2a9b67875ba82084094cdceba04e3262baeeb281824f0b9d7ef",
+  "source": {
+    "actions": true,
+    "auto_adjust": false,
+    "client": "yfinance",
+    "interval": "1d",
+    "vendor": "Yahoo Finance"
+  }
+}
