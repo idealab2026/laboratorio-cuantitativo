@@ -43,7 +43,9 @@ test("The 64-row UI is distinct from the existing synthetic competitions",()=>{
  const html=readFileSync(new URL("../index.html",import.meta.url),"utf8");
  const workflow=readFileSync(new URL("../.github/workflows/pages.yml",import.meta.url),"utf8");
  assert.ok(site.includes("function full(){"));
- assert.ok(site.includes('fetch("./data/competition-roster.json"'));
+ const loader=readFileSync(new URL("../src/central-roster.mjs",import.meta.url),"utf8");
+ assert.ok(site.includes("loadCentralRoster({storage})"));
+ assert.ok(loader.includes('"./data/competition-roster.json"'));
  assert.ok(site.includes('full-group-select'));
  assert.ok(site.includes('full-export'));
  assert.ok(site.includes("Sin evidencia comparable"));
