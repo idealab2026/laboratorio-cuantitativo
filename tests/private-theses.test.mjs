@@ -137,6 +137,7 @@ test("The served module URLs change with the exact issuer-rendering code",async(
  const site=readFileSync(new URL("../src/site.mjs",import.meta.url),"utf8");
  assert.ok(html.includes('src="./src/site.mjs?v='+digest("../src/site.mjs")+'"'));
  assert.ok(site.includes('"./public-theses.mjs?v='+digest("../src/public-theses.mjs")+'"'));
+ assert.ok(site.includes('"./central-roster.mjs?v='+digest("../src/central-roster.mjs")+'"'));
 });
 
 test("Thesis tracking never embeds a company fiche and supports independent ticker navigation",async()=>{
