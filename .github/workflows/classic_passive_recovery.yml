@@ -16,6 +16,10 @@ on:
       - '.github/workflows/classic_passive_recovery.yml'
   schedule:
     - cron: '21 6 * * 0,6'
+  workflow_run:
+    workflows: [MIDAS verified historical HELD OHLC recovery]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
     inputs:
       recovery_kind:
@@ -34,6 +38,7 @@ concurrency:
 
 jobs:
   passive-recover:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -98,7 +103,7 @@ jobs:
             --message "Reconcile three reviewed 27-Nov classic NAVs, no historical fills" \
             --path classic_sp500_state
       - name: Dry run recovery without touching paper state
-        if: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
+        if: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_run' }}
         env:
           RECOVERY_KIND: ${{ inputs.recovery_kind }}
         run: |
@@ -110,7 +115,7 @@ jobs:
             python classic_sp500/passive_recover_cli.py --phase check
           fi
       - name: Recover only verified passive marks in the existing ledger
-        if: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') }}
+        if: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_run') }}
         env:
           RECOVERY_KIND: ${{ inputs.recovery_kind }}
         run: |
@@ -122,7 +127,7 @@ jobs:
             python classic_sp500/passive_recover_cli.py --phase recover
           fi
       - name: Publish only the canonical classical paper ledger
-        if: ${{ success() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') }}
+        if: ${{ success() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_run') }}
         env:
           RECOVERY_KIND: ${{ inputs.recovery_kind }}
         run: |
