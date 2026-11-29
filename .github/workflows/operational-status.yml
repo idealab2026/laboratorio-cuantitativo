@@ -38,8 +38,20 @@ jobs:
           IDEALAB_PAPER_FEED_KEY: ${{ secrets.IDEALAB_PAPER_FEED_KEY }}
         run: |
           python3 scripts/operational_status.py > operational.json
+          # The report contains only readiness booleans/statuses, never the secret.
+          cat operational.json
           echo "## MIDAS | operational readiness" >> "$GITHUB_STEP_SUMMARY"
           echo '~~~json' >> "$GITHUB_STEP_SUMMARY"
           cat operational.json >> "$GITHUB_STEP_SUMMARY"
           echo '~~~' >> "$GITHUB_STEP_SUMMARY"
           echo "Passing this audit proves state integrity only, not that paper trading has started." >> "$GITHUB_STEP_SUMMARY"
+      - name: Verify Debate Alpha ledger and authorization readiness
+        env:
+          MIDAS_YAHOO_RIGHTS_CONFIRMED: ${{ vars.MIDAS_YAHOO_RIGHTS_CONFIRMED }}
+        run: |
+          python3 multi_agent/run.py --check
+          if [ "$MIDAS_YAHOO_RIGHTS_CONFIRMED" = true ]; then
+            echo "Debate Alpha: source permission confirmed; paper execution remains subject to calendar and verified data."
+          else
+            echo "::notice::Debate Alpha: source permission not confirmed."
+          fi
