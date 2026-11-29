@@ -441,6 +441,16 @@
         {
           "date": "2026-11-25",
           "nav": 104720.37063144962
+        },
+        {
+          "date": "2026-11-27",
+          "inactive_no_fills": true,
+          "nav": 104842.66305872568,
+          "quote_identity": {
+            "effective_sha256": "952532c05604e49bec51337708d9c93ee7aef60decf5cac4d1e92114f955aedd",
+            "snapshot_sha256": "347f886dd57d385169e35967cba083cf21f138e94aa25599e25cf28324c202da"
+          },
+          "recorded_at_utc": "2026-11-29T09:43:16+00:00"
         }
       ],
       "events": [
@@ -795,6 +805,12 @@
             "DRI"
           ],
           "type": "book_quarantined_missing_held_bar"
+        },
+        {
+          "date": "2026-11-27",
+          "expired_unfilled_orders": {},
+          "recorded_at_utc": "2026-11-29T09:43:16+00:00",
+          "type": "inactive_mark_no_trades"
         }
       ],
       "forward_executions": {
@@ -893,18 +909,10 @@
           "source_commit": "06162f9ecc38e361d13ababe91775b93ed5c9760"
         }
       },
-      "nav": 104720.37063144962,
+      "nav": 104842.66305872568,
       "outage_control": {
-        "first_trading_session": "2026-11-05",
-        "registered_at_utc": "2026-11-04T18:03:08+00:00"
-      },
-      "paused_missing_quotes": {
-        "last_valued_session": "2026-11-25",
-        "missing_tickers": [
-          "DRI"
-        ],
-        "reason": "required same-session bar unavailable",
-        "since": "2026-11-27"
+        "first_trading_session": "2026-11-30",
+        "registered_at_utc": "2026-11-29T09:43:16+00:00"
       },
       "pending": {},
       "positions": {
@@ -11503,6 +11511,21 @@
             "KVUE_KMB_2026-11-02"
           ],
           "valuation_reference_url": "https://infomemo.theocc.com/infomemos?number=60113"
+        },
+        {
+          "date": "2026-11-27",
+          "inactive_no_fills": true,
+          "nav": 108586.17108170602,
+          "provisional_corporate_valuation": true,
+          "quote_identity": {
+            "effective_sha256": "952532c05604e49bec51337708d9c93ee7aef60decf5cac4d1e92114f955aedd",
+            "snapshot_sha256": "347f886dd57d385169e35967cba083cf21f138e94aa25599e25cf28324c202da"
+          },
+          "recorded_at_utc": "2026-11-29T09:43:16+00:00",
+          "unsettled_receivables": [
+            "KVUE_KMB_2026-11-02"
+          ],
+          "valuation_reference_url": "https://infomemo.theocc.com/infomemos?number=60113"
         }
       ],
       "events": [
@@ -11854,6 +11877,12 @@
             "DRI"
           ],
           "type": "book_quarantined_missing_held_bar"
+        },
+        {
+          "date": "2026-11-27",
+          "expired_unfilled_orders": {},
+          "recorded_at_utc": "2026-11-29T09:43:16+00:00",
+          "type": "inactive_mark_no_trades"
         }
       ],
       "forward_executions": {
@@ -11904,18 +11933,10 @@
           "source_commit": "06162f9ecc38e361d13ababe91775b93ed5c9760"
         }
       },
-      "nav": 108833.56402583918,
+      "nav": 108586.17108170602,
       "outage_control": {
-        "first_trading_session": "2026-11-19",
-        "registered_at_utc": "2026-11-18T15:55:52+00:00"
-      },
-      "paused_missing_quotes": {
-        "last_valued_session": "2026-11-25",
-        "missing_tickers": [
-          "DRI"
-        ],
-        "reason": "required same-session bar unavailable",
-        "since": "2026-11-27"
+        "first_trading_session": "2026-11-30",
+        "registered_at_utc": "2026-11-29T09:43:16+00:00"
       },
       "pending": {},
       "positions": {
@@ -12311,6 +12332,16 @@
         {
           "date": "2026-11-25",
           "nav": 100154.21856444591
+        },
+        {
+          "date": "2026-11-27",
+          "inactive_no_fills": true,
+          "nav": 99603.87752396222,
+          "quote_identity": {
+            "effective_sha256": "952532c05604e49bec51337708d9c93ee7aef60decf5cac4d1e92114f955aedd",
+            "snapshot_sha256": "347f886dd57d385169e35967cba083cf21f138e94aa25599e25cf28324c202da"
+          },
+          "recorded_at_utc": "2026-11-29T09:43:17+00:00"
         }
       ],
       "events": [
@@ -13042,6 +13073,12 @@
             "TRGP"
           ],
           "type": "book_quarantined_missing_held_bar"
+        },
+        {
+          "date": "2026-11-27",
+          "expired_unfilled_orders": {},
+          "recorded_at_utc": "2026-11-29T09:43:17+00:00",
+          "type": "inactive_mark_no_trades"
         }
       ],
       "forward_executions": {
@@ -13156,18 +13193,10 @@
           "source_commit": "06162f9ecc38e361d13ababe91775b93ed5c9760"
         }
       },
-      "nav": 100154.21856444591,
+      "nav": 99603.87752396222,
       "outage_control": {
-        "first_trading_session": "2026-11-23",
-        "registered_at_utc": "2026-11-23T09:05:40+00:00"
-      },
-      "paused_missing_quotes": {
-        "last_valued_session": "2026-11-25",
-        "missing_tickers": [
-          "TRGP"
-        ],
-        "reason": "required same-session bar unavailable",
-        "since": "2026-11-27"
+        "first_trading_session": "2026-11-30",
+        "registered_at_utc": "2026-11-29T09:43:17+00:00"
       },
       "pending": {},
       "positions": {
