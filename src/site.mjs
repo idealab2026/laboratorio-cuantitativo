@@ -2356,8 +2356,9 @@ async function loadGSQuantPaper(){
 }
 function rosterSourceNotice(){
  const source=state.fullRosterSource;
- if(!source||source.status==="central_verified")return "";
- const messages={origin_only:"Catálogo central no disponible; se usa el archivo publicado por el proyecto.",
+ if(!source)return "";
+ const messages={central_verified:"Catálogo central verificado frente al archivo publicado por MIDAS.",
+  origin_only:"Catálogo central no disponible; se usa el archivo publicado por el proyecto.",
   source_differs:"El catálogo central difiere del archivo publicado por el proyecto; se usa este último.",
   central_unconfirmed:"Archivo del proyecto no disponible; se usa una instantánea central verificada, sin contraste de actualidad.",
   offline_cache:"Fuentes no disponibles: se utiliza una copia previamente verificada en este navegador."};
