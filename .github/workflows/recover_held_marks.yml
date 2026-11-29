@@ -12,8 +12,9 @@ on:
       - 'market_data/recover_held_marks.py'
       - '.github/workflows/recover_held_marks.yml'
   schedule:
-    # Retry only past HELD quotes across bounded sessions while XNYS is closed.
-    - cron: '51 5 * * 0,6'
+    # Retry bounded past HELD quotes every day before the next XNYS open.
+    # With no paused books this is a read-only no-op, without vendor calls.
+    - cron: '51 5 * * *'
   workflow_dispatch:
 
 permissions:
