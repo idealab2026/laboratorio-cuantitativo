@@ -95,6 +95,7 @@ jobs:
           node --check src/paper-methods.mjs
           node --check src/paper-ledger.mjs
           node --check src/competition-roster.mjs
+          node --check src/central-roster.mjs
           node --check src/paper-feed.mjs
           node --check src/private-paper.mjs
           node --check src/private-paper-view.mjs
@@ -141,6 +142,7 @@ jobs:
           cp index.html research.html private-paper.html private-theses.html styles.css logo.svg favicon.svg dist/
           cp src/original-paper.mjs src/site.mjs src/live-session.mjs src/glossary.mjs src/algorithm-detail.mjs src/operations-audit.mjs src/operation-lots.mjs src/metrics.mjs src/learning.mjs src/learning-view.mjs src/paper-methods.mjs src/paper-ledger.mjs src/competition-roster.mjs src/paper-feed.mjs src/private-paper.mjs src/private-paper-view.mjs src/private-theses.mjs src/private-theses-view.mjs src/public-theses.mjs src/thesis-report.mjs src/thesis-report.css src/thesis-insights.mjs src/thesis-source-structure.mjs src/thesis-historical-figures.mjs src/financial-sankey.mjs src/financial-sankey.css dist/src/
           cp src/assistant-launcher.mjs dist/src/
+          cp src/central-roster.mjs dist/src/
           cp midas-ai/index.html midas-ai/style.css midas-ai/app.mjs midas-ai/retrieval.mjs midas-ai/competition.mjs midas-ai/worker.mjs dist/midas-ai/
           cp midas-ai/node_modules/@huggingface/transformers/dist/transformers.min.js midas-ai/node_modules/@huggingface/transformers/dist/ort-wasm-simd-threaded.jsep.mjs midas-ai/node_modules/@huggingface/transformers/dist/ort-wasm-simd-threaded.jsep.wasm dist/midas-ai/vendor/
           cp data/original-track-map.json data/historical-paper-results.csv data/historical-paper-curves.csv dist/data/

@@ -10,6 +10,7 @@ import {signalResearchSummary,methodCatalog} from "./paper-methods.mjs";
 import {parseLocalCagr2031} from "./private-theses.mjs";
 import {verifyPublicTheses,publicResearchRows,orderedThesisRows,publicThesisTableRows,publicThesisDetail,publicThesisCsv,verifyPublicCloseFeed} from "./public-theses.mjs?v=df965fd74e7a";
 import {artificialCampaignComparison} from "./paper-ledger.mjs";
+import {loadRoster as loadCentralRoster} from "./central-roster.mjs";
 import {verifyFullRoster,filterRoster,technicalStage,technicalCoverage,verifyStrategyCandidates,filterStrategyCandidates,FULL_SORT_KEYS,sortFullCompetitionRows,COMPETITION_PHASES,strategyCompetitionPhase,partitionCompetitionRows} from "./competition-roster.mjs?v=0e6d86112171";
 import {verifyPaperFeed} from "./paper-feed.mjs";
 import {verify,simulate,rank,valuation,thesisRank,formatPct,money,finite,verifyIssuerCatalog,filterIssuers,syntheticBarsFromDemo,nextOpenPaper,evaluateIssuerScreen,competitionReadModel,publicIssuerReadModel,verifyOfficialFx,summarizeFxForecastLedger,verifySecFilings,verifyOfficialYield} from "./metrics.mjs";
@@ -2353,6 +2354,17 @@ async function loadGSQuantPaper(){
  })();
  return gsQuantRequest;
 }
+function rosterSourceNotice(){
+ const source=state.fullRosterSource;
+ if(!source||source.status==="central_verified")return "";
+ const messages={origin_only:"Catálogo central no disponible; se usa el archivo publicado por el proyecto.",
+  source_differs:"El catálogo central difiere del archivo publicado por el proyecto; se usa este último.",
+  central_unconfirmed:"Archivo del proyecto no disponible; se usa una instantánea central verificada, sin contraste de actualidad.",
+  offline_cache:"Fuentes no disponibles: se utiliza una copia previamente verificada en este navegador."};
+ const saved=source.status==="offline_cache"&&Number.isFinite(source.savedAt)?
+  " Copia guardada localmente: "+new Date(source.savedAt).toLocaleString("es-ES")+"; fecha del dato original no verificada.":"";
+ return '<p class="competition-phase-context" role="status">'+esc((messages[source.status]||"")+saved)+'</p>';
+}
 function full(){
  const d=state.fullRoster;
  if(!d)return '<div class="competition-heading"><h2>Clasificación de algoritmos</h2></div>'+
@@ -2406,7 +2418,7 @@ function full(){
   '</aside>':"";
  return '<div class="competition-heading"><h2>Clasificación de algoritmos</h2>'+
   '<span>'+esc(summary)+' · '+meta.count+' fichas catalogadas</span></div>'+
-  tabs+'<section id="competition-lifecycle-panel" role="tabpanel" aria-label="'+
+  rosterSourceNotice()+tabs+'<section id="competition-lifecycle-panel" role="tabpanel" aria-label="'+
    esc(phase==="active"?"Activos":phase==="obsolete"?"Obsoletos":"En desarrollo")+'">'+
   (phase==="active"?leaderBlock:context)+
   (phase==="active"?context+gsQuantCohort():"")+candidatesBlock+
@@ -3063,15 +3075,19 @@ async function loadHistoricalPaper(){
  }catch(_error){state.historicalPaper=null;state.historicalCurves=null;state.historicalPaperStatus="unavailable";}
  if(["full","competition","algorithm","monitoring"].includes(state.view)&&state.data)render();
 }
+let fullRosterRequest=null;
 async function loadFullRoster(){
+ if(fullRosterRequest)return fullRosterRequest;
+ fullRosterRequest=(async()=>{
  try{
-  const response=await fetch("./data/competition-roster.json",{cache:"no-store"});
-  if(!response.ok)throw Error("Missing institution-only roster");
-  const doc=await response.json();
-  verifyFullRoster(doc);
-  state.fullRoster=doc;state.fullRosterStatus="ok";
- }catch(_error){state.fullRoster=null;state.fullRosterStatus="unavailable";}
+  let storage=null;try{storage=window.localStorage}catch{}
+  const result=await loadCentralRoster({storage});
+  state.fullRoster=result.doc;state.fullRosterStatus="ok";
+  state.fullRosterSource={status:result.status,savedAt:result.savedAt??null,sourceRetrievedAt:result.sourceRetrievedAt??null};
+ }catch(_error){state.fullRoster=null;state.fullRosterStatus="unavailable";state.fullRosterSource=null;}
  if(["full","competition","algorithm","monitoring"].includes(state.view)&&state.data)render();
+ })();
+ try{return await fullRosterRequest}finally{fullRosterRequest=null}
 }
 async function loadInstitutionalPaperFeed(){
  try{
@@ -3079,10 +3095,8 @@ async function loadInstitutionalPaperFeed(){
   if(!res.ok)throw Error("Institutional publication absent");
   const doc=await res.json();
   if(!state.fullRoster){
-   const rosterRes=await fetch("./data/competition-roster.json",{cache:"no-store"});
-   if(!rosterRes.ok)throw Error("No verified institutional strategy roster");
-   const roster=await rosterRes.json();
-   verifyFullRoster(roster);state.fullRoster=roster;
+   await loadFullRoster();
+   if(!state.fullRoster)throw Error("No verified institutional strategy roster");
   }
   const verified=verifyPaperFeed(doc,state.fullRoster);
   state.paperFeed=doc;state.paperFeedRead=verified;
