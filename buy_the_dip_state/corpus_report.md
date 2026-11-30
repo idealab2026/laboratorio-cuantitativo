@@ -2,11 +2,11 @@
 
 Fuente canónica: https://www.youtube.com/@Buy_The_Dip
 
-- Vídeos inventariados: **307**
+- Vídeos inventariados: **309**
 - Captions utilizables: **0** (0.00 %)
 - Transporte captions: **blocked_or_unavailable** · canary=False
-- Formatos: **{'long': 278, 'live': 27, 'short': 2}**
-- Categorías derivadas: **{'portfolio_update': 53, 'company_or_theme': 151, 'macro_market': 44, 'sector_theme': 36, 'methodology': 6, 'guest_interview': 15, 'short': 2}**
+- Formatos: **{'long': 280, 'live': 27, 'short': 2}**
+- Categorías derivadas: **{'portfolio_update': 49, 'company_or_theme': 157, 'macro_market': 43, 'sector_theme': 36, 'methodology': 6, 'guest_interview': 16, 'short': 2}**
 
 ## Señales recurrentes
 
