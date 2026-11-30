@@ -10868,6 +10868,21 @@
           "target_budget": 15297.463816203162,
           "ticker": "CSGP",
           "type": "unfilled"
+        },
+        {
+          "available_cash": 4739.116289223919,
+          "date": "2026-11-30",
+          "minimum_notional": 10,
+          "reason": "insufficient_cash",
+          "reasons": [
+            "insufficient_cash"
+          ],
+          "required_cash": 15237.202557735583,
+          "side": "buy",
+          "sizing_reference": "observed_open_nav",
+          "target_budget": 15237.202575488649,
+          "ticker": "CBRE",
+          "type": "unfilled"
         }
       ],
       "forward_executions": {
@@ -10957,6 +10972,16 @@
           "recorded_at_utc": "2026-11-27T14:34:09.628142Z",
           "session": "2026-11-27",
           "source_commit": "06162f9ecc38e361d13ababe91775b93ed5c9760"
+        },
+        "IL-011:2026-11-30:open:classic_forward_v1": {
+          "fill_tickers": [],
+          "fills_count": 0,
+          "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
+          "mode": "forward_observed_paper",
+          "quotes_sha256": "17cbb2ad7db39c85b44f155db8da2c3d531a9eda4585cb95e6793b05117f7c6a",
+          "recorded_at_utc": "2026-11-30T14:34:23.204499Z",
+          "session": "2026-11-30",
+          "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e"
         }
       },
       "nav": 102003.805397644,
@@ -10964,12 +10989,7 @@
         "first_trading_session": "2026-11-23",
         "registered_at_utc": "2026-11-23T09:05:40+00:00"
       },
-      "pending": {
-        "CBRE": {
-          "side": "buy",
-          "signal_date": "2026-11-27"
-        }
-      },
+      "pending": {},
       "positions": {
         "BF-B": {
           "cost": 11874.999971558756,
@@ -15078,6 +15098,36 @@
           "target_budget": 14192.833431806657,
           "ticker": "TSCO",
           "type": "unfilled"
+        },
+        {
+          "available_cash": 13103.152657329592,
+          "date": "2026-11-30",
+          "minimum_notional": 10,
+          "reason": "insufficient_cash",
+          "reasons": [
+            "insufficient_cash"
+          ],
+          "required_cash": 14065.777421140674,
+          "side": "buy",
+          "sizing_reference": "observed_open_nav",
+          "target_budget": 14065.777516302553,
+          "ticker": "CHTR",
+          "type": "unfilled"
+        },
+        {
+          "available_cash": 13103.152657329592,
+          "date": "2026-11-30",
+          "minimum_notional": 10,
+          "reason": "insufficient_cash",
+          "reasons": [
+            "insufficient_cash"
+          ],
+          "required_cash": 14065.777507169209,
+          "side": "buy",
+          "sizing_reference": "observed_open_nav",
+          "target_budget": 14065.777516302553,
+          "ticker": "MGM",
+          "type": "unfilled"
         }
       ],
       "forward_executions": {
@@ -15130,6 +15180,16 @@
           "recorded_at_utc": "2026-11-27T14:34:09.628142Z",
           "session": "2026-11-27",
           "source_commit": "06162f9ecc38e361d13ababe91775b93ed5c9760"
+        },
+        "IL-016:2026-11-30:open:classic_forward_v1": {
+          "fill_tickers": [],
+          "fills_count": 0,
+          "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
+          "mode": "forward_observed_paper",
+          "quotes_sha256": "634b0f9c47a09fb873b7ec2318921181842c5b9c8656093602d3689db8342568",
+          "recorded_at_utc": "2026-11-30T14:34:23.204499Z",
+          "session": "2026-11-30",
+          "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e"
         }
       },
       "nav": 94098.84285864569,
@@ -15137,16 +15197,7 @@
         "first_trading_session": "2026-11-05",
         "registered_at_utc": "2026-11-04T18:03:08+00:00"
       },
-      "pending": {
-        "CHTR": {
-          "side": "buy",
-          "signal_date": "2026-11-27"
-        },
-        "MGM": {
-          "side": "buy",
-          "signal_date": "2026-11-27"
-        }
-      },
+      "pending": {},
       "positions": {
         "COST": {
           "cost": 11874.999008088047,
@@ -15795,6 +15846,21 @@
           "target_budget": 14048.78027981385,
           "ticker": "TSCO",
           "type": "unfilled"
+        },
+        {
+          "available_cash": 4000.346631238621,
+          "date": "2026-11-30",
+          "minimum_notional": 10,
+          "reason": "insufficient_cash",
+          "reasons": [
+            "insufficient_cash"
+          ],
+          "required_cash": 14139.436086888712,
+          "side": "buy",
+          "sizing_reference": "observed_open_nav",
+          "target_budget": 14139.436192410261,
+          "ticker": "CHTR",
+          "type": "unfilled"
         }
       ],
       "forward_executions": {
@@ -15890,15 +15956,20 @@
           "recorded_at_utc": "2026-11-27T14:34:09.628142Z",
           "session": "2026-11-27",
           "source_commit": "06162f9ecc38e361d13ababe91775b93ed5c9760"
+        },
+        "IL-017:2026-11-30:open:classic_forward_v1": {
+          "fill_tickers": [],
+          "fills_count": 0,
+          "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
+          "mode": "forward_observed_paper",
+          "quotes_sha256": "bc1c600841a2cd47af5bf32369ff00bee43a5fed64dd24ca9c6ed3637dc9529e",
+          "recorded_at_utc": "2026-11-30T14:34:23.204499Z",
+          "session": "2026-11-30",
+          "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e"
         }
       },
       "nav": 93774.91456406514,
-      "pending": {
-        "CHTR": {
-          "side": "buy",
-          "signal_date": "2026-11-27"
-        }
-      },
+      "pending": {},
       "positions": {
         "ABBV": {
           "cost": 11874.999758862768,

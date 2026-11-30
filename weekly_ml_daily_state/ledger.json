@@ -19,7 +19,7 @@
   "signal_hash": "eb7da3a4029b984e78888378df45325469900750c0f9c390255fdf3046a2aa60",
   "strategies": {
     "arima_return": {
-      "cash": 78967.35122808488,
+      "cash": 3948.368593863158,
       "equity": [
         {
           "date": "2026-10-09",
@@ -1549,6 +1549,146 @@
           "count": 10,
           "date": "2026-11-27",
           "type": "signal_frozen"
+        },
+        {
+          "date": "2026-11-30",
+          "execution": "forward_observed_paper",
+          "fee": 7.49440393045927,
+          "idempotency_key": "IL-026:2026-11-27:2026-11-30:weekly_ml_forward_v1:MRNA",
+          "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
+          "observed_at_utc": "2026-11-30T14:34:11.436467Z",
+          "price": 238.09318448638913,
+          "quote_at_utc": "2026-11-30T14:34:00Z",
+          "shares": 31.476768,
+          "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e",
+          "ticker": "MRNA",
+          "type": "buy"
+        },
+        {
+          "date": "2026-11-30",
+          "execution": "forward_observed_paper",
+          "fee": 7.4944038711468535,
+          "idempotency_key": "IL-026:2026-11-27:2026-11-30:weekly_ml_forward_v1:MHK",
+          "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
+          "observed_at_utc": "2026-11-30T14:34:11.155204Z",
+          "price": 153.5367367172241,
+          "quote_at_utc": "2026-11-30T14:33:00Z",
+          "shares": 48.811796,
+          "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e",
+          "ticker": "MHK",
+          "type": "buy"
+        },
+        {
+          "date": "2026-11-30",
+          "execution": "forward_observed_paper",
+          "fee": 7.49440380578466,
+          "idempotency_key": "IL-026:2026-11-27:2026-11-30:weekly_ml_forward_v1:ZBRA",
+          "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
+          "observed_at_utc": "2026-11-30T14:34:23.204254Z",
+          "price": 332.1810221557617,
+          "quote_at_utc": "2026-11-30T14:33:00Z",
+          "shares": 22.561204,
+          "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e",
+          "ticker": "ZBRA",
+          "type": "buy"
+        },
+        {
+          "date": "2026-11-30",
+          "execution": "forward_observed_paper",
+          "fee": 7.4944039329532846,
+          "idempotency_key": "IL-026:2026-11-27:2026-11-30:weekly_ml_forward_v1:ACN",
+          "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
+          "observed_at_utc": "2026-11-30T14:34:01.355336Z",
+          "price": 238.16402066802976,
+          "quote_at_utc": "2026-11-30T14:34:00Z",
+          "shares": 31.467406,
+          "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e",
+          "ticker": "ACN",
+          "type": "buy"
+        },
+        {
+          "date": "2026-11-30",
+          "execution": "forward_observed_paper",
+          "fee": 7.494403946530382,
+          "idempotency_key": "IL-026:2026-11-27:2026-11-30:weekly_ml_forward_v1:CRWD",
+          "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
+          "observed_at_utc": "2026-11-30T14:34:05.446163Z",
+          "price": 224.0219586639404,
+          "quote_at_utc": "2026-11-30T14:34:00Z",
+          "shares": 33.453881,
+          "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e",
+          "ticker": "CRWD",
+          "type": "buy"
+        },
+        {
+          "date": "2026-11-30",
+          "execution": "forward_observed_paper",
+          "fee": 7.494403689560316,
+          "idempotency_key": "IL-026:2026-11-27:2026-11-30:weekly_ml_forward_v1:ROP",
+          "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
+          "observed_at_utc": "2026-11-30T14:34:19.114119Z",
+          "price": 480.36005511474605,
+          "quote_at_utc": "2026-11-30T14:34:00Z",
+          "shares": 15.601638,
+          "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e",
+          "ticker": "ROP",
+          "type": "buy"
+        },
+        {
+          "date": "2026-11-30",
+          "execution": "forward_observed_paper",
+          "fee": 7.494403940591313,
+          "idempotency_key": "IL-026:2026-11-27:2026-11-30:weekly_ml_forward_v1:CTSH",
+          "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
+          "observed_at_utc": "2026-11-30T14:34:05.741010Z",
+          "price": 62.55126045799255,
+          "quote_at_utc": "2026-11-30T14:34:00Z",
+          "shares": 119.812197,
+          "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e",
+          "ticker": "CTSH",
+          "type": "buy"
+        },
+        {
+          "date": "2026-11-30",
+          "execution": "forward_observed_paper",
+          "fee": 7.4944037710974944,
+          "idempotency_key": "IL-026:2026-11-27:2026-11-30:weekly_ml_forward_v1:CRL",
+          "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
+          "observed_at_utc": "2026-11-30T14:34:05.142845Z",
+          "price": 343.6917490081787,
+          "quote_at_utc": "2026-11-30T14:34:00Z",
+          "shares": 21.805597,
+          "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e",
+          "ticker": "CRL",
+          "type": "buy"
+        },
+        {
+          "date": "2026-11-30",
+          "execution": "forward_observed_paper",
+          "fee": 7.49440394371646,
+          "idempotency_key": "IL-026:2026-11-27:2026-11-30:weekly_ml_forward_v1:CLX",
+          "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
+          "observed_at_utc": "2026-11-30T14:34:03.935669Z",
+          "price": 111.10052066802977,
+          "quote_at_utc": "2026-11-30T14:34:00Z",
+          "shares": 67.456065,
+          "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e",
+          "ticker": "CLX",
+          "type": "buy"
+        },
+        {
+          "date": "2026-11-30",
+          "execution": "forward_observed_paper",
+          "fee": 7.494403763786071,
+          "idempotency_key": "IL-026:2026-11-27:2026-11-30:weekly_ml_forward_v1:WTW",
+          "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
+          "observed_at_utc": "2026-11-30T14:34:22.856790Z",
+          "price": 359.5195747375488,
+          "quote_at_utc": "2026-11-30T14:34:00Z",
+          "shares": 20.845607,
+          "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e",
+          "ticker": "WTW",
+          "type": "buy"
         }
       ],
       "forward_executions": {
@@ -1715,6 +1855,28 @@
           "session": "2026-11-20",
           "source_commit": "cf9cebe218d2e9bda2b5b82ca68f98153b846a7f"
         },
+        "IL-026:2026-11-27:2026-11-30:weekly_ml_forward_v1": {
+          "fill_tickers": [
+            "ACN",
+            "CLX",
+            "CRL",
+            "CRWD",
+            "CTSH",
+            "MHK",
+            "MRNA",
+            "ROP",
+            "WTW",
+            "ZBRA"
+          ],
+          "fills_count": 10,
+          "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
+          "mode": "forward_observed_paper",
+          "quotes_sha256": "3927c415dd4088d65257abb6827f99f2c138e6376a82b0e3354f796343840e50",
+          "recorded_at_utc": "2026-11-30T14:34:23.204499Z",
+          "session": "2026-11-30",
+          "signal_date": "2026-11-27",
+          "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e"
+        },
         "IL-026:2026-11-27:weekly_ml_observed_exit_v1": {
           "fill_tickers": [
             "ADI",
@@ -1864,69 +2026,79 @@
         "held_exits_require_future_observed_quote": true,
         "historical_fills_created": 0
       },
-      "pending": [
-        {
-          "predicted_return": 0.05644826643321121,
-          "score": 0.05644826643321121,
-          "signal_date": "2026-11-27",
-          "ticker": "MRNA"
+      "pending": [],
+      "positions": {
+        "ACN": {
+          "entry_date": "2026-11-30",
+          "entry_fee": 7.4944039329532846,
+          "entry_price": 238.16402066802976,
+          "shares": 31.467406,
+          "signal_date": "2026-11-27"
         },
-        {
-          "predicted_return": 0.033773577585249986,
-          "score": 0.033773577585249986,
-          "signal_date": "2026-11-27",
-          "ticker": "MHK"
+        "CLX": {
+          "entry_date": "2026-11-30",
+          "entry_fee": 7.49440394371646,
+          "entry_price": 111.10052066802977,
+          "shares": 67.456065,
+          "signal_date": "2026-11-27"
         },
-        {
-          "predicted_return": 0.031567503933580154,
-          "score": 0.031567503933580154,
-          "signal_date": "2026-11-27",
-          "ticker": "ZBRA"
+        "CRL": {
+          "entry_date": "2026-11-30",
+          "entry_fee": 7.4944037710974944,
+          "entry_price": 343.6917490081787,
+          "shares": 21.805597,
+          "signal_date": "2026-11-27"
         },
-        {
-          "predicted_return": 0.030928610792459642,
-          "score": 0.030928610792459642,
-          "signal_date": "2026-11-27",
-          "ticker": "ACN"
+        "CRWD": {
+          "entry_date": "2026-11-30",
+          "entry_fee": 7.494403946530382,
+          "entry_price": 224.0219586639404,
+          "shares": 33.453881,
+          "signal_date": "2026-11-27"
         },
-        {
-          "predicted_return": 0.030110011321355875,
-          "score": 0.030110011321355875,
-          "signal_date": "2026-11-27",
-          "ticker": "CRWD"
+        "CTSH": {
+          "entry_date": "2026-11-30",
+          "entry_fee": 7.494403940591313,
+          "entry_price": 62.55126045799255,
+          "shares": 119.812197,
+          "signal_date": "2026-11-27"
         },
-        {
-          "predicted_return": 0.029878887892063066,
-          "score": 0.029878887892063066,
-          "signal_date": "2026-11-27",
-          "ticker": "ROP"
+        "MHK": {
+          "entry_date": "2026-11-30",
+          "entry_fee": 7.4944038711468535,
+          "entry_price": 153.5367367172241,
+          "shares": 48.811796,
+          "signal_date": "2026-11-27"
         },
-        {
-          "predicted_return": 0.028147014849388377,
-          "score": 0.028147014849388377,
-          "signal_date": "2026-11-27",
-          "ticker": "CTSH"
+        "MRNA": {
+          "entry_date": "2026-11-30",
+          "entry_fee": 7.49440393045927,
+          "entry_price": 238.09318448638913,
+          "shares": 31.476768,
+          "signal_date": "2026-11-27"
         },
-        {
-          "predicted_return": 0.026369928087097334,
-          "score": 0.026369928087097334,
-          "signal_date": "2026-11-27",
-          "ticker": "CRL"
+        "ROP": {
+          "entry_date": "2026-11-30",
+          "entry_fee": 7.494403689560316,
+          "entry_price": 480.36005511474605,
+          "shares": 15.601638,
+          "signal_date": "2026-11-27"
         },
-        {
-          "predicted_return": 0.02604133067765494,
-          "score": 0.02604133067765494,
-          "signal_date": "2026-11-27",
-          "ticker": "CLX"
+        "WTW": {
+          "entry_date": "2026-11-30",
+          "entry_fee": 7.494403763786071,
+          "entry_price": 359.5195747375488,
+          "shares": 20.845607,
+          "signal_date": "2026-11-27"
         },
-        {
-          "predicted_return": 0.02585968176957955,
-          "score": 0.02585968176957955,
-          "signal_date": "2026-11-27",
-          "ticker": "WTW"
+        "ZBRA": {
+          "entry_date": "2026-11-30",
+          "entry_fee": 7.49440380578466,
+          "entry_price": 332.1810221557617,
+          "shares": 22.561204,
+          "signal_date": "2026-11-27"
         }
-      ],
-      "positions": {},
+      },
       "trades": [
         {
           "buy_commission": 9.490508965384615,
@@ -2531,7 +2703,7 @@
       ]
     },
     "benchmark_rsp": {
-      "cash": 102741.06456744936,
+      "cash": 5137.053328612368,
       "equity": [
         {
           "date": "2026-10-09",
@@ -2906,6 +3078,20 @@
           "count": 1,
           "date": "2026-11-27",
           "type": "signal_frozen"
+        },
+        {
+          "date": "2026-11-30",
+          "execution": "forward_observed_paper",
+          "fee": 97.50650473410289,
+          "idempotency_key": "IL-020:2026-11-27:2026-11-30:weekly_ml_forward_v1:RSP",
+          "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
+          "observed_at_utc": "2026-11-30T14:34:19.420604Z",
+          "price": 218.28908267211912,
+          "quote_at_utc": "2026-11-30T14:34:00Z",
+          "shares": 446.68521,
+          "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e",
+          "ticker": "RSP",
+          "type": "buy"
         }
       ],
       "forward_executions": {
@@ -2921,6 +3107,19 @@
           "session": "2026-11-23",
           "signal_date": "2026-11-20",
           "source_commit": "70ef2402f627c35228f3109b282e6424cb40ab88"
+        },
+        "IL-020:2026-11-27:2026-11-30:weekly_ml_forward_v1": {
+          "fill_tickers": [
+            "RSP"
+          ],
+          "fills_count": 1,
+          "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
+          "mode": "forward_observed_paper",
+          "quotes_sha256": "62ec85e342ad8eff78371f06d2974aee49e3ee8c286201eb49da3fc4712861d3",
+          "recorded_at_utc": "2026-11-30T14:34:23.204499Z",
+          "session": "2026-11-30",
+          "signal_date": "2026-11-27",
+          "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e"
         },
         "IL-020:2026-11-27:weekly_ml_observed_exit_v1": {
           "fill_tickers": [
@@ -2949,14 +3148,16 @@
       },
       "last_signal_session": "2026-11-27",
       "nav": 102741.06456744936,
-      "pending": [
-        {
-          "score": 1.0,
-          "signal_date": "2026-11-27",
-          "ticker": "RSP"
+      "pending": [],
+      "positions": {
+        "RSP": {
+          "entry_date": "2026-11-30",
+          "entry_fee": 97.50650473410289,
+          "entry_price": 218.28908267211912,
+          "shares": 446.68521,
+          "signal_date": "2026-11-27"
         }
-      ],
-      "positions": {},
+      },
       "trades": [
         {
           "buy_commission": 94.90509486176578,
@@ -3033,7 +3234,7 @@
       ]
     },
     "benchmark_spy": {
-      "cash": 94132.89019349794,
+      "cash": 4706.645068502214,
       "equity": [
         {
           "date": "2026-10-09",
@@ -3408,6 +3609,20 @@
           "count": 1,
           "date": "2026-11-27",
           "type": "signal_frozen"
+        },
+        {
+          "date": "2026-11-30",
+          "execution": "forward_observed_paper",
+          "fee": 89.33690821677895,
+          "idempotency_key": "IL-019:2026-11-27:2026-11-30:weekly_ml_forward_v1:SPY",
+          "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
+          "observed_at_utc": "2026-11-30T14:34:20.042484Z",
+          "price": 732.736180114746,
+          "quote_at_utc": "2026-11-30T14:34:00Z",
+          "shares": 121.922338,
+          "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e",
+          "ticker": "SPY",
+          "type": "buy"
         }
       ],
       "forward_executions": {
@@ -3423,6 +3638,19 @@
           "session": "2026-11-23",
           "signal_date": "2026-11-20",
           "source_commit": "70ef2402f627c35228f3109b282e6424cb40ab88"
+        },
+        "IL-019:2026-11-27:2026-11-30:weekly_ml_forward_v1": {
+          "fill_tickers": [
+            "SPY"
+          ],
+          "fills_count": 1,
+          "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
+          "mode": "forward_observed_paper",
+          "quotes_sha256": "6c162f87fbb6b1788371e95a9ff4c5a036e14e189494c86b21845aa999a4cf54",
+          "recorded_at_utc": "2026-11-30T14:34:23.204499Z",
+          "session": "2026-11-30",
+          "signal_date": "2026-11-27",
+          "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e"
         },
         "IL-019:2026-11-27:weekly_ml_observed_exit_v1": {
           "fill_tickers": [
@@ -3451,14 +3679,16 @@
       },
       "last_signal_session": "2026-11-27",
       "nav": 94132.89019349794,
-      "pending": [
-        {
-          "score": 1.0,
-          "signal_date": "2026-11-27",
-          "ticker": "SPY"
+      "pending": [],
+      "positions": {
+        "SPY": {
+          "entry_date": "2026-11-30",
+          "entry_fee": 89.33690821677895,
+          "entry_price": 732.736180114746,
+          "shares": 121.922338,
+          "signal_date": "2026-11-27"
         }
-      ],
-      "positions": {},
+      },
       "trades": [
         {
           "buy_commission": 94.90509486345954,
@@ -3535,7 +3765,7 @@
       ]
     },
     "ensemble_consensus": {
-      "cash": 83735.37793252115,
+      "cash": 4186.770417577048,
       "equity": [
         {
           "date": "2026-10-09",
@@ -4972,6 +5202,146 @@
           "count": 10,
           "date": "2026-11-27",
           "type": "signal_frozen"
+        },
+        {
+          "date": "2026-11-30",
+          "execution": "forward_observed_paper",
+          "fee": 7.9469139656261865,
+          "idempotency_key": "IL-027:2026-11-27:2026-11-30:weekly_ml_forward_v1:CRWD",
+          "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
+          "observed_at_utc": "2026-11-30T14:34:05.446163Z",
+          "price": 224.0219586639404,
+          "quote_at_utc": "2026-11-30T14:34:00Z",
+          "shares": 35.473817,
+          "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e",
+          "ticker": "CRWD",
+          "type": "buy"
+        },
+        {
+          "date": "2026-11-30",
+          "execution": "forward_observed_paper",
+          "fee": 7.946913642156825,
+          "idempotency_key": "IL-027:2026-11-27:2026-11-30:weekly_ml_forward_v1:MPC",
+          "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
+          "observed_at_utc": "2026-11-30T14:34:11.312834Z",
+          "price": 369.1543946228027,
+          "quote_at_utc": "2026-11-30T14:34:00Z",
+          "shares": 21.527344,
+          "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e",
+          "ticker": "MPC",
+          "type": "buy"
+        },
+        {
+          "date": "2026-11-30",
+          "execution": "forward_observed_paper",
+          "fee": 7.946913937452226,
+          "idempotency_key": "IL-027:2026-11-27:2026-11-30:weekly_ml_forward_v1:WDAY",
+          "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
+          "observed_at_utc": "2026-11-30T14:34:21.864358Z",
+          "price": 179.0844926147461,
+          "quote_at_utc": "2026-11-30T14:34:00Z",
+          "shares": 44.375221,
+          "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e",
+          "ticker": "WDAY",
+          "type": "buy"
+        },
+        {
+          "date": "2026-11-30",
+          "execution": "forward_observed_paper",
+          "fee": 7.946913890943845,
+          "idempotency_key": "IL-027:2026-11-27:2026-11-30:weekly_ml_forward_v1:UAL",
+          "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
+          "observed_at_utc": "2026-11-30T14:34:21.452567Z",
+          "price": 106.67331274795532,
+          "quote_at_utc": "2026-11-30T14:34:00Z",
+          "shares": 74.497676,
+          "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e",
+          "ticker": "UAL",
+          "type": "buy"
+        },
+        {
+          "date": "2026-11-30",
+          "execution": "forward_observed_paper",
+          "fee": 7.946913749225102,
+          "idempotency_key": "IL-027:2026-11-27:2026-11-30:weekly_ml_forward_v1:ZBRA",
+          "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
+          "observed_at_utc": "2026-11-30T14:34:23.204254Z",
+          "price": 332.1810221557617,
+          "quote_at_utc": "2026-11-30T14:33:00Z",
+          "shares": 23.923443,
+          "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e",
+          "ticker": "ZBRA",
+          "type": "buy"
+        },
+        {
+          "date": "2026-11-30",
+          "execution": "forward_observed_paper",
+          "fee": 7.946913826909647,
+          "idempotency_key": "IL-027:2026-11-27:2026-11-30:weekly_ml_forward_v1:CRL",
+          "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
+          "observed_at_utc": "2026-11-30T14:34:05.142845Z",
+          "price": 343.6917490081787,
+          "quote_at_utc": "2026-11-30T14:34:00Z",
+          "shares": 23.122213,
+          "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e",
+          "ticker": "CRL",
+          "type": "buy"
+        },
+        {
+          "date": "2026-11-30",
+          "execution": "forward_observed_paper",
+          "fee": 7.946913897039023,
+          "idempotency_key": "IL-027:2026-11-27:2026-11-30:weekly_ml_forward_v1:CRM",
+          "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
+          "observed_at_utc": "2026-11-30T14:34:05.283492Z",
+          "price": 195.81285383605956,
+          "quote_at_utc": "2026-11-30T14:34:00Z",
+          "shares": 40.58423,
+          "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e",
+          "ticker": "CRM",
+          "type": "buy"
+        },
+        {
+          "date": "2026-11-30",
+          "execution": "forward_observed_paper",
+          "fee": 7.946913970214822,
+          "idempotency_key": "IL-027:2026-11-27:2026-11-30:weekly_ml_forward_v1:LW",
+          "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
+          "observed_at_utc": "2026-11-30T14:34:10.466181Z",
+          "price": 52.036003320693965,
+          "quote_at_utc": "2026-11-30T14:33:00Z",
+          "shares": 152.71953,
+          "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e",
+          "ticker": "LW",
+          "type": "buy"
+        },
+        {
+          "date": "2026-11-30",
+          "execution": "forward_observed_paper",
+          "fee": 7.9469137728231685,
+          "idempotency_key": "IL-027:2026-11-27:2026-11-30:weekly_ml_forward_v1:WST",
+          "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
+          "observed_at_utc": "2026-11-30T14:34:22.714190Z",
+          "price": 365.9628887786865,
+          "quote_at_utc": "2026-11-30T14:34:00Z",
+          "shares": 21.715081,
+          "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e",
+          "ticker": "WST",
+          "type": "buy"
+        },
+        {
+          "date": "2026-11-30",
+          "execution": "forward_observed_paper",
+          "fee": 7.946913724176695,
+          "idempotency_key": "IL-027:2026-11-27:2026-11-30:weekly_ml_forward_v1:TYL",
+          "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
+          "observed_at_utc": "2026-11-30T14:34:21.338338Z",
+          "price": 418.40911221313473,
+          "quote_at_utc": "2026-11-30T14:34:00Z",
+          "shares": 18.993166,
+          "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e",
+          "ticker": "TYL",
+          "type": "buy"
         }
       ],
       "forward_executions": {
@@ -4996,6 +5366,28 @@
           "session": "2026-11-23",
           "signal_date": "2026-11-20",
           "source_commit": "70ef2402f627c35228f3109b282e6424cb40ab88"
+        },
+        "IL-027:2026-11-27:2026-11-30:weekly_ml_forward_v1": {
+          "fill_tickers": [
+            "CRL",
+            "CRM",
+            "CRWD",
+            "LW",
+            "MPC",
+            "TYL",
+            "UAL",
+            "WDAY",
+            "WST",
+            "ZBRA"
+          ],
+          "fills_count": 10,
+          "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
+          "mode": "forward_observed_paper",
+          "quotes_sha256": "4981ec443db6c4a7493f7b495d13fc682d9e098b1fc44370b2d4de704c34e5da",
+          "recorded_at_utc": "2026-11-30T14:34:23.204499Z",
+          "session": "2026-11-30",
+          "signal_date": "2026-11-27",
+          "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e"
         },
         "IL-027:2026-11-27:weekly_ml_observed_exit_v1": {
           "fill_tickers": [
@@ -5141,89 +5533,79 @@
       },
       "last_signal_session": "2026-11-27",
       "nav": 83735.37793252115,
-      "pending": [
-        {
-          "positive_votes": 3,
-          "predicted_return": 0.01722242542395988,
-          "rank_dispersion": 0.2124978482729148,
-          "score": 0.8159153005464481,
-          "signal_date": "2026-11-27",
-          "ticker": "CRWD"
+      "pending": [],
+      "positions": {
+        "CRL": {
+          "entry_date": "2026-11-30",
+          "entry_fee": 7.946913826909647,
+          "entry_price": 343.6917490081787,
+          "shares": 23.122213,
+          "signal_date": "2026-11-27"
         },
-        {
-          "positive_votes": 3,
-          "predicted_return": 0.006917988174086896,
-          "rank_dispersion": 0.27732813503527437,
-          "score": 0.7703210382513662,
-          "signal_date": "2026-11-27",
-          "ticker": "MPC"
+        "CRM": {
+          "entry_date": "2026-11-30",
+          "entry_fee": 7.946913897039023,
+          "entry_price": 195.81285383605956,
+          "shares": 40.58423,
+          "signal_date": "2026-11-27"
         },
-        {
-          "positive_votes": 3,
-          "predicted_return": 0.008441761424986621,
-          "rank_dispersion": 0.2814091593978113,
-          "score": 0.7513661202185792,
-          "signal_date": "2026-11-27",
-          "ticker": "WDAY"
+        "CRWD": {
+          "entry_date": "2026-11-30",
+          "entry_fee": 7.9469139656261865,
+          "entry_price": 224.0219586639404,
+          "shares": 35.473817,
+          "signal_date": "2026-11-27"
         },
-        {
-          "positive_votes": 3,
-          "predicted_return": 0.00770307818750904,
-          "rank_dispersion": 0.13373213201077694,
-          "score": 0.750853825136612,
-          "signal_date": "2026-11-27",
-          "ticker": "UAL"
+        "LW": {
+          "entry_date": "2026-11-30",
+          "entry_fee": 7.946913970214822,
+          "entry_price": 52.036003320693965,
+          "shares": 152.71953,
+          "signal_date": "2026-11-27"
         },
-        {
-          "positive_votes": 3,
-          "predicted_return": 0.01782376098109853,
-          "rank_dispersion": 0.2569453082300529,
-          "score": 0.7505122950819673,
-          "signal_date": "2026-11-27",
-          "ticker": "ZBRA"
+        "MPC": {
+          "entry_date": "2026-11-30",
+          "entry_fee": 7.946913642156825,
+          "entry_price": 369.1543946228027,
+          "shares": 21.527344,
+          "signal_date": "2026-11-27"
         },
-        {
-          "positive_votes": 3,
-          "predicted_return": 0.014210924824228846,
-          "rank_dispersion": 0.30241362990679765,
-          "score": 0.7452185792349727,
-          "signal_date": "2026-11-27",
-          "ticker": "CRL"
+        "TYL": {
+          "entry_date": "2026-11-30",
+          "entry_fee": 7.946913724176695,
+          "entry_price": 418.40911221313473,
+          "shares": 18.993166,
+          "signal_date": "2026-11-27"
         },
-        {
-          "positive_votes": 3,
-          "predicted_return": 0.0054147198462457646,
-          "rank_dispersion": 0.26846347893787265,
-          "score": 0.7008196721311476,
-          "signal_date": "2026-11-27",
-          "ticker": "CRM"
+        "UAL": {
+          "entry_date": "2026-11-30",
+          "entry_fee": 7.946913890943845,
+          "entry_price": 106.67331274795532,
+          "shares": 74.497676,
+          "signal_date": "2026-11-27"
         },
-        {
-          "positive_votes": 3,
-          "predicted_return": 0.007114756047481977,
-          "rank_dispersion": 0.1794841171074554,
-          "score": 0.6975751366120219,
-          "signal_date": "2026-11-27",
-          "ticker": "LW"
+        "WDAY": {
+          "entry_date": "2026-11-30",
+          "entry_fee": 7.946913937452226,
+          "entry_price": 179.0844926147461,
+          "shares": 44.375221,
+          "signal_date": "2026-11-27"
         },
-        {
-          "positive_votes": 3,
-          "predicted_return": 0.008709051800575143,
-          "rank_dispersion": 0.30746052297038884,
-          "score": 0.6953551912568305,
-          "signal_date": "2026-11-27",
-          "ticker": "WST"
+        "WST": {
+          "entry_date": "2026-11-30",
+          "entry_fee": 7.9469137728231685,
+          "entry_price": 365.9628887786865,
+          "shares": 21.715081,
+          "signal_date": "2026-11-27"
         },
-        {
-          "positive_votes": 3,
-          "predicted_return": 0.008370150389365718,
-          "rank_dispersion": 0.3271820936082388,
-          "score": 0.6907445355191256,
-          "signal_date": "2026-11-27",
-          "ticker": "TYL"
+        "ZBRA": {
+          "entry_date": "2026-11-30",
+          "entry_fee": 7.946913749225102,
+          "entry_price": 332.1810221557617,
+          "shares": 23.923443,
+          "signal_date": "2026-11-27"
         }
-      ],
-      "positions": {},
+      },
       "trades": [
         {
           "buy_commission": 9.490509257069236,
@@ -7980,7 +8362,7 @@
       ]
     },
     "lgbm_ranker": {
-      "cash": 74185.25305024297,
+      "cash": 3709.2641462894517,
       "equity": [
         {
           "date": "2026-10-09",
@@ -9502,6 +9884,146 @@
           "count": 10,
           "date": "2026-11-27",
           "type": "signal_frozen"
+        },
+        {
+          "date": "2026-11-30",
+          "execution": "forward_observed_paper",
+          "fee": 7.0405583085170225,
+          "idempotency_key": "IL-023:2026-11-27:2026-11-30:weekly_ml_forward_v1:CRWD",
+          "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
+          "observed_at_utc": "2026-11-30T14:34:05.446163Z",
+          "price": 224.0219586639404,
+          "quote_at_utc": "2026-11-30T14:34:00Z",
+          "shares": 31.427983,
+          "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e",
+          "ticker": "CRWD",
+          "type": "buy"
+        },
+        {
+          "date": "2026-11-30",
+          "execution": "forward_observed_paper",
+          "fee": 7.040558341939089,
+          "idempotency_key": "IL-023:2026-11-27:2026-11-30:weekly_ml_forward_v1:AMD",
+          "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
+          "observed_at_utc": "2026-11-30T14:34:02.233288Z",
+          "price": 434.81730610656734,
+          "quote_at_utc": "2026-11-30T14:34:00Z",
+          "shares": 16.191992,
+          "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e",
+          "ticker": "AMD",
+          "type": "buy"
+        },
+        {
+          "date": "2026-11-30",
+          "execution": "forward_observed_paper",
+          "fee": 7.040558283466815,
+          "idempotency_key": "IL-023:2026-11-27:2026-11-30:weekly_ml_forward_v1:AVGO",
+          "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
+          "observed_at_utc": "2026-11-30T14:34:02.554021Z",
+          "price": 323.98191732788086,
+          "quote_at_utc": "2026-11-30T14:34:00Z",
+          "shares": 21.731331,
+          "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e",
+          "ticker": "AVGO",
+          "type": "buy"
+        },
+        {
+          "date": "2026-11-30",
+          "execution": "forward_observed_paper",
+          "fee": 7.040558382896449,
+          "idempotency_key": "IL-023:2026-11-27:2026-11-30:weekly_ml_forward_v1:STX",
+          "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
+          "observed_at_utc": "2026-11-30T14:34:20.470122Z",
+          "price": 552.5010880737304,
+          "quote_at_utc": "2026-11-30T14:34:00Z",
+          "shares": 12.743067,
+          "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e",
+          "ticker": "STX",
+          "type": "buy"
+        },
+        {
+          "date": "2026-11-30",
+          "execution": "forward_observed_paper",
+          "fee": 7.040558261011624,
+          "idempotency_key": "IL-023:2026-11-27:2026-11-30:weekly_ml_forward_v1:WDC",
+          "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
+          "observed_at_utc": "2026-11-30T14:34:22.031495Z",
+          "price": 316.96840255737305,
+          "quote_at_utc": "2026-11-30T14:34:00Z",
+          "shares": 22.212177,
+          "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e",
+          "ticker": "WDC",
+          "type": "buy"
+        },
+        {
+          "date": "2026-11-30",
+          "execution": "forward_observed_paper",
+          "fee": 7.040558185383556,
+          "idempotency_key": "IL-023:2026-11-27:2026-11-30:weekly_ml_forward_v1:ADI",
+          "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
+          "observed_at_utc": "2026-11-30T14:34:01.544886Z",
+          "price": 353.91185284423824,
+          "quote_at_utc": "2026-11-30T14:34:00Z",
+          "shares": 19.893536,
+          "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e",
+          "ticker": "ADI",
+          "type": "buy"
+        },
+        {
+          "date": "2026-11-30",
+          "execution": "forward_observed_paper",
+          "fee": 7.040558338297315,
+          "idempotency_key": "IL-023:2026-11-27:2026-11-30:weekly_ml_forward_v1:INTU",
+          "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
+          "observed_at_utc": "2026-11-30T14:34:09.593270Z",
+          "price": 270.1600063934326,
+          "quote_at_utc": "2026-11-30T14:34:00Z",
+          "shares": 26.060698,
+          "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e",
+          "ticker": "INTU",
+          "type": "buy"
+        },
+        {
+          "date": "2026-11-30",
+          "execution": "forward_observed_paper",
+          "fee": 7.040558450793081,
+          "idempotency_key": "IL-023:2026-11-27:2026-11-30:weekly_ml_forward_v1:ANET",
+          "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
+          "observed_at_utc": "2026-11-30T14:34:02.377131Z",
+          "price": 181.60575688934324,
+          "quote_at_utc": "2026-11-30T14:34:00Z",
+          "shares": 38.768366,
+          "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e",
+          "ticker": "ANET",
+          "type": "buy"
+        },
+        {
+          "date": "2026-11-30",
+          "execution": "forward_observed_paper",
+          "fee": 7.0405583728180625,
+          "idempotency_key": "IL-023:2026-11-27:2026-11-30:weekly_ml_forward_v1:DDOG",
+          "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
+          "observed_at_utc": "2026-11-30T14:34:06.008332Z",
+          "price": 167.22857677459717,
+          "quote_at_utc": "2026-11-30T14:34:00Z",
+          "shares": 42.101407,
+          "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e",
+          "ticker": "DDOG",
+          "type": "buy"
+        },
+        {
+          "date": "2026-11-30",
+          "execution": "forward_observed_paper",
+          "fee": 7.040558395509869,
+          "idempotency_key": "IL-023:2026-11-27:2026-11-30:weekly_ml_forward_v1:AKAM",
+          "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
+          "observed_at_utc": "2026-11-30T14:34:01.804835Z",
+          "price": 89.80988188934326,
+          "quote_at_utc": "2026-11-30T14:34:00Z",
+          "shares": 78.394028,
+          "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e",
+          "ticker": "AKAM",
+          "type": "buy"
         }
       ],
       "forward_executions": {
@@ -9668,6 +10190,28 @@
           "session": "2026-11-20",
           "source_commit": "cf9cebe218d2e9bda2b5b82ca68f98153b846a7f"
         },
+        "IL-023:2026-11-27:2026-11-30:weekly_ml_forward_v1": {
+          "fill_tickers": [
+            "ADI",
+            "AKAM",
+            "AMD",
+            "ANET",
+            "AVGO",
+            "CRWD",
+            "DDOG",
+            "INTU",
+            "STX",
+            "WDC"
+          ],
+          "fills_count": 10,
+          "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
+          "mode": "forward_observed_paper",
+          "quotes_sha256": "3dae2fc3b8326b27d3fe592b674ad423ad667e2c7d6d90536dc8421249a01a71",
+          "recorded_at_utc": "2026-11-30T14:34:23.204499Z",
+          "session": "2026-11-30",
+          "signal_date": "2026-11-27",
+          "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e"
+        },
         "IL-023:2026-11-27:weekly_ml_observed_exit_v1": {
           "fill_tickers": [
             "ADI",
@@ -9817,59 +10361,79 @@
         "held_exits_require_future_observed_quote": true,
         "historical_fills_created": 0
       },
-      "pending": [
-        {
-          "score": 0.11151066276505096,
-          "signal_date": "2026-11-27",
-          "ticker": "CRWD"
+      "pending": [],
+      "positions": {
+        "ADI": {
+          "entry_date": "2026-11-30",
+          "entry_fee": 7.040558185383556,
+          "entry_price": 353.91185284423824,
+          "shares": 19.893536,
+          "signal_date": "2026-11-27"
         },
-        {
-          "score": 0.10632430457641465,
-          "signal_date": "2026-11-27",
-          "ticker": "AMD"
+        "AKAM": {
+          "entry_date": "2026-11-30",
+          "entry_fee": 7.040558395509869,
+          "entry_price": 89.80988188934326,
+          "shares": 78.394028,
+          "signal_date": "2026-11-27"
         },
-        {
-          "score": 0.0868708143353982,
-          "signal_date": "2026-11-27",
-          "ticker": "AVGO"
+        "AMD": {
+          "entry_date": "2026-11-30",
+          "entry_fee": 7.040558341939089,
+          "entry_price": 434.81730610656734,
+          "shares": 16.191992,
+          "signal_date": "2026-11-27"
         },
-        {
-          "score": 0.0666538490130557,
-          "signal_date": "2026-11-27",
-          "ticker": "STX"
+        "ANET": {
+          "entry_date": "2026-11-30",
+          "entry_fee": 7.040558450793081,
+          "entry_price": 181.60575688934324,
+          "shares": 38.768366,
+          "signal_date": "2026-11-27"
         },
-        {
-          "score": 0.0666538490130557,
-          "signal_date": "2026-11-27",
-          "ticker": "WDC"
+        "AVGO": {
+          "entry_date": "2026-11-30",
+          "entry_fee": 7.040558283466815,
+          "entry_price": 323.98191732788086,
+          "shares": 21.731331,
+          "signal_date": "2026-11-27"
         },
-        {
-          "score": 0.06514320670396034,
-          "signal_date": "2026-11-27",
-          "ticker": "ADI"
+        "CRWD": {
+          "entry_date": "2026-11-30",
+          "entry_fee": 7.0405583085170225,
+          "entry_price": 224.0219586639404,
+          "shares": 31.427983,
+          "signal_date": "2026-11-27"
         },
-        {
-          "score": 0.06493705795473867,
-          "signal_date": "2026-11-27",
-          "ticker": "INTU"
+        "DDOG": {
+          "entry_date": "2026-11-30",
+          "entry_fee": 7.0405583728180625,
+          "entry_price": 167.22857677459717,
+          "shares": 42.101407,
+          "signal_date": "2026-11-27"
         },
-        {
-          "score": 0.06450560546092571,
-          "signal_date": "2026-11-27",
-          "ticker": "ANET"
+        "INTU": {
+          "entry_date": "2026-11-30",
+          "entry_fee": 7.040558338297315,
+          "entry_price": 270.1600063934326,
+          "shares": 26.060698,
+          "signal_date": "2026-11-27"
         },
-        {
-          "score": 0.05331391141234794,
-          "signal_date": "2026-11-27",
-          "ticker": "DDOG"
+        "STX": {
+          "entry_date": "2026-11-30",
+          "entry_fee": 7.040558382896449,
+          "entry_price": 552.5010880737304,
+          "shares": 12.743067,
+          "signal_date": "2026-11-27"
         },
-        {
-          "score": 0.05182387823899711,
-          "signal_date": "2026-11-27",
-          "ticker": "AKAM"
+        "WDC": {
+          "entry_date": "2026-11-30",
+          "entry_fee": 7.040558261011624,
+          "entry_price": 316.96840255737305,
+          "shares": 22.212177,
+          "signal_date": "2026-11-27"
         }
-      ],
-      "positions": {},
+      },
       "trades": [
         {
           "buy_commission": 9.490509473258017,
@@ -11966,7 +12530,7 @@
       ]
     },
     "lstm_return": {
-      "cash": 94581.45868430914,
+      "cash": 4729.074615134798,
       "equity": [
         {
           "date": "2026-10-09",
@@ -13409,6 +13973,146 @@
           "count": 10,
           "date": "2026-11-27",
           "type": "signal_frozen"
+        },
+        {
+          "date": "2026-11-30",
+          "execution": "forward_observed_paper",
+          "fee": 8.976262229148348,
+          "idempotency_key": "IL-025:2026-11-27:2026-11-30:weekly_ml_forward_v1:COIN",
+          "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
+          "observed_at_utc": "2026-11-30T14:34:04.349725Z",
+          "price": 107.97395816802978,
+          "quote_at_utc": "2026-11-30T14:34:00Z",
+          "shares": 83.133585,
+          "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e",
+          "ticker": "COIN",
+          "type": "buy"
+        },
+        {
+          "date": "2026-11-30",
+          "execution": "forward_observed_paper",
+          "fee": 8.976261967494317,
+          "idempotency_key": "IL-025:2026-11-27:2026-11-30:weekly_ml_forward_v1:STX",
+          "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
+          "observed_at_utc": "2026-11-30T14:34:20.470122Z",
+          "price": 552.5010880737304,
+          "quote_at_utc": "2026-11-30T14:34:00Z",
+          "shares": 16.246596,
+          "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e",
+          "ticker": "STX",
+          "type": "buy"
+        },
+        {
+          "date": "2026-11-30",
+          "execution": "forward_observed_paper",
+          "fee": 8.976262107641322,
+          "idempotency_key": "IL-025:2026-11-27:2026-11-30:weekly_ml_forward_v1:WDC",
+          "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
+          "observed_at_utc": "2026-11-30T14:34:22.031495Z",
+          "price": 316.96840255737305,
+          "quote_at_utc": "2026-11-30T14:34:00Z",
+          "shares": 28.319107,
+          "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e",
+          "ticker": "WDC",
+          "type": "buy"
+        },
+        {
+          "date": "2026-11-30",
+          "execution": "forward_observed_paper",
+          "fee": 8.976262308345246,
+          "idempotency_key": "IL-025:2026-11-27:2026-11-30:weekly_ml_forward_v1:GLW",
+          "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
+          "observed_at_utc": "2026-11-30T14:34:08.476589Z",
+          "price": 107.94394438934326,
+          "quote_at_utc": "2026-11-30T14:34:00Z",
+          "shares": 83.156701,
+          "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e",
+          "ticker": "GLW",
+          "type": "buy"
+        },
+        {
+          "date": "2026-11-30",
+          "execution": "forward_observed_paper",
+          "fee": 8.976261839570524,
+          "idempotency_key": "IL-025:2026-11-27:2026-11-30:weekly_ml_forward_v1:FICO",
+          "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
+          "observed_at_utc": "2026-11-30T14:34:08.044497Z",
+          "price": 697.6886968688965,
+          "quote_at_utc": "2026-11-30T14:34:00Z",
+          "shares": 12.865712,
+          "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e",
+          "ticker": "FICO",
+          "type": "buy"
+        },
+        {
+          "date": "2026-11-30",
+          "execution": "forward_observed_paper",
+          "fee": 8.976262252415667,
+          "idempotency_key": "IL-025:2026-11-27:2026-11-30:weekly_ml_forward_v1:TPL",
+          "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
+          "observed_at_utc": "2026-11-30T14:34:21.039543Z",
+          "price": 266.4031240081787,
+          "quote_at_utc": "2026-11-30T14:34:00Z",
+          "shares": 33.694283,
+          "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e",
+          "ticker": "TPL",
+          "type": "buy"
+        },
+        {
+          "date": "2026-11-30",
+          "execution": "forward_observed_paper",
+          "fee": 8.97626225162025,
+          "idempotency_key": "IL-025:2026-11-27:2026-11-30:weekly_ml_forward_v1:NRG",
+          "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
+          "observed_at_utc": "2026-11-30T14:34:17.652727Z",
+          "price": 95.25760408401489,
+          "quote_at_utc": "2026-11-30T14:34:00Z",
+          "shares": 94.231451,
+          "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e",
+          "ticker": "NRG",
+          "type": "buy"
+        },
+        {
+          "date": "2026-11-30",
+          "execution": "forward_observed_paper",
+          "fee": 8.97626210861025,
+          "idempotency_key": "IL-025:2026-11-27:2026-11-30:weekly_ml_forward_v1:TER",
+          "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
+          "observed_at_utc": "2026-11-30T14:34:20.631584Z",
+          "price": 231.865875,
+          "quote_at_utc": "2026-11-30T14:34:00Z",
+          "shares": 38.713166,
+          "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e",
+          "ticker": "TER",
+          "type": "buy"
+        },
+        {
+          "date": "2026-11-30",
+          "execution": "forward_observed_paper",
+          "fee": 8.97626211563323,
+          "idempotency_key": "IL-025:2026-11-27:2026-11-30:weekly_ml_forward_v1:MU",
+          "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
+          "observed_at_utc": "2026-11-30T14:34:17.227339Z",
+          "price": 686.9132923278809,
+          "quote_at_utc": "2026-11-30T14:34:00Z",
+          "shares": 13.067533,
+          "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e",
+          "ticker": "MU",
+          "type": "buy"
+        },
+        {
+          "date": "2026-11-30",
+          "execution": "forward_observed_paper",
+          "fee": 8.976262267247453,
+          "idempotency_key": "IL-025:2026-11-27:2026-11-30:weekly_ml_forward_v1:GEV",
+          "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
+          "observed_at_utc": "2026-11-30T14:34:08.178519Z",
+          "price": 757.7886781311034,
+          "quote_at_utc": "2026-11-30T14:34:00Z",
+          "shares": 11.845337,
+          "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e",
+          "ticker": "GEV",
+          "type": "buy"
         }
       ],
       "forward_executions": {
@@ -13432,6 +14136,28 @@
           "session": "2026-11-23",
           "signal_date": "2026-11-20",
           "source_commit": "70ef2402f627c35228f3109b282e6424cb40ab88"
+        },
+        "IL-025:2026-11-27:2026-11-30:weekly_ml_forward_v1": {
+          "fill_tickers": [
+            "COIN",
+            "FICO",
+            "GEV",
+            "GLW",
+            "MU",
+            "NRG",
+            "STX",
+            "TER",
+            "TPL",
+            "WDC"
+          ],
+          "fills_count": 10,
+          "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
+          "mode": "forward_observed_paper",
+          "quotes_sha256": "095570f0c4661dda500f45d393b1c9e18e8f10f220a799d725fc96c21eb4181a",
+          "recorded_at_utc": "2026-11-30T14:34:23.204499Z",
+          "session": "2026-11-30",
+          "signal_date": "2026-11-27",
+          "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e"
         },
         "IL-025:2026-11-27:weekly_ml_observed_exit_v1": {
           "fill_tickers": [
@@ -13564,69 +14290,79 @@
       },
       "last_signal_session": "2026-11-27",
       "nav": 94581.45868430914,
-      "pending": [
-        {
-          "predicted_return": 0.014409310184419155,
-          "score": 0.014409310184419155,
-          "signal_date": "2026-11-27",
-          "ticker": "COIN"
+      "pending": [],
+      "positions": {
+        "COIN": {
+          "entry_date": "2026-11-30",
+          "entry_fee": 8.976262229148348,
+          "entry_price": 107.97395816802978,
+          "shares": 83.133585,
+          "signal_date": "2026-11-27"
         },
-        {
-          "predicted_return": 0.01164712943136692,
-          "score": 0.01164712943136692,
-          "signal_date": "2026-11-27",
-          "ticker": "STX"
+        "FICO": {
+          "entry_date": "2026-11-30",
+          "entry_fee": 8.976261839570524,
+          "entry_price": 697.6886968688965,
+          "shares": 12.865712,
+          "signal_date": "2026-11-27"
         },
-        {
-          "predicted_return": 0.011288940906524658,
-          "score": 0.011288940906524658,
-          "signal_date": "2026-11-27",
-          "ticker": "WDC"
+        "GEV": {
+          "entry_date": "2026-11-30",
+          "entry_fee": 8.976262267247453,
+          "entry_price": 757.7886781311034,
+          "shares": 11.845337,
+          "signal_date": "2026-11-27"
         },
-        {
-          "predicted_return": 0.01106017455458641,
-          "score": 0.01106017455458641,
-          "signal_date": "2026-11-27",
-          "ticker": "GLW"
+        "GLW": {
+          "entry_date": "2026-11-30",
+          "entry_fee": 8.976262308345246,
+          "entry_price": 107.94394438934326,
+          "shares": 83.156701,
+          "signal_date": "2026-11-27"
         },
-        {
-          "predicted_return": 0.010502050630748272,
-          "score": 0.010502050630748272,
-          "signal_date": "2026-11-27",
-          "ticker": "FICO"
+        "MU": {
+          "entry_date": "2026-11-30",
+          "entry_fee": 8.97626211563323,
+          "entry_price": 686.9132923278809,
+          "shares": 13.067533,
+          "signal_date": "2026-11-27"
         },
-        {
-          "predicted_return": 0.0103584760800004,
-          "score": 0.0103584760800004,
-          "signal_date": "2026-11-27",
-          "ticker": "TPL"
+        "NRG": {
+          "entry_date": "2026-11-30",
+          "entry_fee": 8.97626225162025,
+          "entry_price": 95.25760408401489,
+          "shares": 94.231451,
+          "signal_date": "2026-11-27"
         },
-        {
-          "predicted_return": 0.01031116209924221,
-          "score": 0.01031116209924221,
-          "signal_date": "2026-11-27",
-          "ticker": "NRG"
+        "STX": {
+          "entry_date": "2026-11-30",
+          "entry_fee": 8.976261967494317,
+          "entry_price": 552.5010880737304,
+          "shares": 16.246596,
+          "signal_date": "2026-11-27"
         },
-        {
-          "predicted_return": 0.010256705805659294,
-          "score": 0.010256705805659294,
-          "signal_date": "2026-11-27",
-          "ticker": "TER"
+        "TER": {
+          "entry_date": "2026-11-30",
+          "entry_fee": 8.97626210861025,
+          "entry_price": 231.865875,
+          "shares": 38.713166,
+          "signal_date": "2026-11-27"
         },
-        {
-          "predicted_return": 0.00994298979640007,
-          "score": 0.00994298979640007,
-          "signal_date": "2026-11-27",
-          "ticker": "MU"
+        "TPL": {
+          "entry_date": "2026-11-30",
+          "entry_fee": 8.976262252415667,
+          "entry_price": 266.4031240081787,
+          "shares": 33.694283,
+          "signal_date": "2026-11-27"
         },
-        {
-          "predicted_return": 0.009793070144951344,
-          "score": 0.009793070144951344,
-          "signal_date": "2026-11-27",
-          "ticker": "GEV"
+        "WDC": {
+          "entry_date": "2026-11-30",
+          "entry_fee": 8.976262107641322,
+          "entry_price": 316.96840255737305,
+          "shares": 28.319107,
+          "signal_date": "2026-11-27"
         }
-      ],
-      "positions": {},
+      },
       "trades": [
         {
           "buy_commission": 9.490509443008868,
@@ -14339,7 +15075,7 @@
       ]
     },
     "mlp_return": {
-      "cash": 77226.00541465523,
+      "cash": 3861.3013666592497,
       "equity": [
         {
           "date": "2026-10-09",
@@ -15861,6 +16597,146 @@
           "count": 10,
           "date": "2026-11-27",
           "type": "signal_frozen"
+        },
+        {
+          "date": "2026-11-30",
+          "execution": "forward_observed_paper",
+          "fee": 7.329141189225,
+          "idempotency_key": "IL-024:2026-11-27:2026-11-30:weekly_ml_forward_v1:TER",
+          "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
+          "observed_at_utc": "2026-11-30T14:34:20.631584Z",
+          "price": 231.865875,
+          "quote_at_utc": "2026-11-30T14:34:00Z",
+          "shares": 31.6094,
+          "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e",
+          "ticker": "TER",
+          "type": "buy"
+        },
+        {
+          "date": "2026-11-30",
+          "execution": "forward_observed_paper",
+          "fee": 7.329141331295205,
+          "idempotency_key": "IL-024:2026-11-27:2026-11-30:weekly_ml_forward_v1:ON",
+          "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
+          "observed_at_utc": "2026-11-30T14:34:18.132897Z",
+          "price": 67.74885383605957,
+          "quote_at_utc": "2026-11-30T14:34:00Z",
+          "shares": 108.181038,
+          "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e",
+          "ticker": "ON",
+          "type": "buy"
+        },
+        {
+          "date": "2026-11-30",
+          "execution": "forward_observed_paper",
+          "fee": 7.329141347716647,
+          "idempotency_key": "IL-024:2026-11-27:2026-11-30:weekly_ml_forward_v1:HPQ",
+          "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
+          "observed_at_utc": "2026-11-30T14:34:09.111167Z",
+          "price": 30.43521007633209,
+          "quote_at_utc": "2026-11-30T14:34:00Z",
+          "shares": 240.811262,
+          "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e",
+          "ticker": "HPQ",
+          "type": "buy"
+        },
+        {
+          "date": "2026-11-30",
+          "execution": "forward_observed_paper",
+          "fee": 7.329141132137143,
+          "idempotency_key": "IL-024:2026-11-27:2026-11-30:weekly_ml_forward_v1:GEV",
+          "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
+          "observed_at_utc": "2026-11-30T14:34:08.178519Z",
+          "price": 757.7886781311034,
+          "quote_at_utc": "2026-11-30T14:34:00Z",
+          "shares": 9.671748,
+          "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e",
+          "ticker": "GEV",
+          "type": "buy"
+        },
+        {
+          "date": "2026-11-30",
+          "execution": "forward_observed_paper",
+          "fee": 7.329141329468954,
+          "idempotency_key": "IL-024:2026-11-27:2026-11-30:weekly_ml_forward_v1:NOW",
+          "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
+          "observed_at_utc": "2026-11-30T14:34:17.510195Z",
+          "price": 91.41568774795532,
+          "quote_at_utc": "2026-11-30T14:34:00Z",
+          "shares": 80.173781,
+          "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e",
+          "ticker": "NOW",
+          "type": "buy"
+        },
+        {
+          "date": "2026-11-30",
+          "execution": "forward_observed_paper",
+          "fee": 7.329141261750564,
+          "idempotency_key": "IL-024:2026-11-27:2026-11-30:weekly_ml_forward_v1:JCI",
+          "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
+          "observed_at_utc": "2026-11-30T14:34:09.872441Z",
+          "price": 139.63979232788085,
+          "quote_at_utc": "2026-11-30T14:34:00Z",
+          "shares": 52.486051,
+          "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e",
+          "ticker": "JCI",
+          "type": "buy"
+        },
+        {
+          "date": "2026-11-30",
+          "execution": "forward_observed_paper",
+          "fee": 7.329141288768842,
+          "idempotency_key": "IL-024:2026-11-27:2026-11-30:weekly_ml_forward_v1:VST",
+          "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
+          "observed_at_utc": "2026-11-30T14:34:21.728652Z",
+          "price": 125.3876594467163,
+          "quote_at_utc": "2026-11-30T14:34:00Z",
+          "shares": 58.451855,
+          "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e",
+          "ticker": "VST",
+          "type": "buy"
+        },
+        {
+          "date": "2026-11-30",
+          "execution": "forward_observed_paper",
+          "fee": 7.32914131866526,
+          "idempotency_key": "IL-024:2026-11-27:2026-11-30:weekly_ml_forward_v1:CSCO",
+          "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
+          "observed_at_utc": "2026-11-30T14:34:05.577624Z",
+          "price": 98.17906225204467,
+          "quote_at_utc": "2026-11-30T14:34:00Z",
+          "shares": 74.650757,
+          "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e",
+          "ticker": "CSCO",
+          "type": "buy"
+        },
+        {
+          "date": "2026-11-30",
+          "execution": "forward_observed_paper",
+          "fee": 7.3291413371529925,
+          "idempotency_key": "IL-024:2026-11-27:2026-11-30:weekly_ml_forward_v1:NTAP",
+          "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
+          "observed_at_utc": "2026-11-30T14:34:17.836744Z",
+          "price": 175.22256200408935,
+          "quote_at_utc": "2026-11-30T14:34:00Z",
+          "shares": 41.827612,
+          "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e",
+          "ticker": "NTAP",
+          "type": "buy"
+        },
+        {
+          "date": "2026-11-30",
+          "execution": "forward_observed_paper",
+          "fee": 7.32914109918,
+          "idempotency_key": "IL-024:2026-11-27:2026-11-30:weekly_ml_forward_v1:AXON",
+          "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
+          "observed_at_utc": "2026-11-30T14:34:02.724485Z",
+          "price": 360.18,
+          "quote_at_utc": "2026-11-30T14:34:00Z",
+          "shares": 20.348551,
+          "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e",
+          "ticker": "AXON",
+          "type": "buy"
         }
       ],
       "forward_executions": {
@@ -16027,6 +16903,28 @@
           "session": "2026-11-20",
           "source_commit": "cf9cebe218d2e9bda2b5b82ca68f98153b846a7f"
         },
+        "IL-024:2026-11-27:2026-11-30:weekly_ml_forward_v1": {
+          "fill_tickers": [
+            "AXON",
+            "CSCO",
+            "GEV",
+            "HPQ",
+            "JCI",
+            "NOW",
+            "NTAP",
+            "ON",
+            "TER",
+            "VST"
+          ],
+          "fills_count": 10,
+          "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
+          "mode": "forward_observed_paper",
+          "quotes_sha256": "c15f42f42302fee10810647f508c4cc18994ae25b5331ef933369369c050fe70",
+          "recorded_at_utc": "2026-11-30T14:34:23.204499Z",
+          "session": "2026-11-30",
+          "signal_date": "2026-11-27",
+          "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e"
+        },
         "IL-024:2026-11-27:weekly_ml_observed_exit_v1": {
           "fill_tickers": [
             "ABNB",
@@ -16176,69 +17074,79 @@
         "held_exits_require_future_observed_quote": true,
         "historical_fills_created": 0
       },
-      "pending": [
-        {
-          "predicted_return": 0.1300442460991379,
-          "score": 0.1300442460991379,
-          "signal_date": "2026-11-27",
-          "ticker": "TER"
+      "pending": [],
+      "positions": {
+        "AXON": {
+          "entry_date": "2026-11-30",
+          "entry_fee": 7.32914109918,
+          "entry_price": 360.18,
+          "shares": 20.348551,
+          "signal_date": "2026-11-27"
         },
-        {
-          "predicted_return": 0.0845192103672652,
-          "score": 0.0845192103672652,
-          "signal_date": "2026-11-27",
-          "ticker": "ON"
+        "CSCO": {
+          "entry_date": "2026-11-30",
+          "entry_fee": 7.32914131866526,
+          "entry_price": 98.17906225204467,
+          "shares": 74.650757,
+          "signal_date": "2026-11-27"
         },
-        {
-          "predicted_return": 0.08286223752266579,
-          "score": 0.08286223752266579,
-          "signal_date": "2026-11-27",
-          "ticker": "HPQ"
+        "GEV": {
+          "entry_date": "2026-11-30",
+          "entry_fee": 7.329141132137143,
+          "entry_price": 757.7886781311034,
+          "shares": 9.671748,
+          "signal_date": "2026-11-27"
         },
-        {
-          "predicted_return": 0.06454124884247463,
-          "score": 0.06454124884247463,
-          "signal_date": "2026-11-27",
-          "ticker": "GEV"
+        "HPQ": {
+          "entry_date": "2026-11-30",
+          "entry_fee": 7.329141347716647,
+          "entry_price": 30.43521007633209,
+          "shares": 240.811262,
+          "signal_date": "2026-11-27"
         },
-        {
-          "predicted_return": 0.06283706471617964,
-          "score": 0.06283706471617964,
-          "signal_date": "2026-11-27",
-          "ticker": "NOW"
+        "JCI": {
+          "entry_date": "2026-11-30",
+          "entry_fee": 7.329141261750564,
+          "entry_price": 139.63979232788085,
+          "shares": 52.486051,
+          "signal_date": "2026-11-27"
         },
-        {
-          "predicted_return": 0.06271831167026597,
-          "score": 0.06271831167026597,
-          "signal_date": "2026-11-27",
-          "ticker": "JCI"
+        "NOW": {
+          "entry_date": "2026-11-30",
+          "entry_fee": 7.329141329468954,
+          "entry_price": 91.41568774795532,
+          "shares": 80.173781,
+          "signal_date": "2026-11-27"
         },
-        {
-          "predicted_return": 0.06068973114088122,
-          "score": 0.06068973114088122,
-          "signal_date": "2026-11-27",
-          "ticker": "VST"
+        "NTAP": {
+          "entry_date": "2026-11-30",
+          "entry_fee": 7.3291413371529925,
+          "entry_price": 175.22256200408935,
+          "shares": 41.827612,
+          "signal_date": "2026-11-27"
         },
-        {
-          "predicted_return": 0.06049071329622049,
-          "score": 0.06049071329622049,
-          "signal_date": "2026-11-27",
-          "ticker": "CSCO"
+        "ON": {
+          "entry_date": "2026-11-30",
+          "entry_fee": 7.329141331295205,
+          "entry_price": 67.74885383605957,
+          "shares": 108.181038,
+          "signal_date": "2026-11-27"
         },
-        {
-          "predicted_return": 0.06045324724490188,
-          "score": 0.06045324724490188,
-          "signal_date": "2026-11-27",
-          "ticker": "NTAP"
+        "TER": {
+          "entry_date": "2026-11-30",
+          "entry_fee": 7.329141189225,
+          "entry_price": 231.865875,
+          "shares": 31.6094,
+          "signal_date": "2026-11-27"
         },
-        {
-          "predicted_return": 0.05603001929396167,
-          "score": 0.05603001929396167,
-          "signal_date": "2026-11-27",
-          "ticker": "AXON"
+        "VST": {
+          "entry_date": "2026-11-30",
+          "entry_fee": 7.329141288768842,
+          "entry_price": 125.3876594467163,
+          "shares": 58.451855,
+          "signal_date": "2026-11-27"
         }
-      ],
-      "positions": {},
+      },
       "trades": [
         {
           "buy_commission": 9.490509459287999,
