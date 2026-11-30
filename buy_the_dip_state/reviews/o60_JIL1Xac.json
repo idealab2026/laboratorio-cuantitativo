@@ -1,0 +1,332 @@
+{
+  "schema_version": 1,
+  "status": "machine_first_pass",
+  "reviewed_at_utc": "2026-11-30T04:13:17.794563+00:00",
+  "source_identity": "Buy The Dip YouTube channel",
+  "transport": {
+    "kind": "official_podcast_mirror",
+    "provider": "iVoox",
+    "guid": "https://www.ivoox.com/112810699",
+    "published_date": "2023-07-20",
+    "youtube_video_id": "o60_JIL1Xac",
+    "match_score": 0.923077,
+    "audio_bytes_processed_transiently": 26001702
+  },
+  "models": {
+    "asr": {
+      "language": "es",
+      "language_probability": 1.0,
+      "duration_seconds": 3250.155125,
+      "word_count": 8917,
+      "segment_count": 477,
+      "model": "small"
+    },
+    "semantic": {
+      "repo": "Qwen/Qwen3-4B-GGUF",
+      "file": "Qwen3-4B-Q4_K_M.gguf"
+    }
+  },
+  "metadata": {
+    "video_id": "o60_JIL1Xac",
+    "youtube_url": "https://www.youtube.com/watch?v=o60_JIL1Xac",
+    "title": "🔥 INVERTIR en TABACO 👉🏻 IDEAS de INVERSIÓN | BUY THE DIP PODCAST",
+    "category": "company_or_theme",
+    "guest_likely": false,
+    "podcast_guid": "https://www.ivoox.com/112810699",
+    "published_date": "2023-07-20",
+    "source": "official_podcast_mirror",
+    "match_score": 0.923077
+  },
+  "analysis": {
+    "episode_summary": "El episodio analiza la industria tabacalera como una oportunidad de inversión, destacando su estructura de mercado, barreras de entrada, y potencial de crecimiento. Se sugieren dos empresas poco conocidas como oportunidades, aunque se mencionan críticas por cuestiones morales. La industria muestra resiliencia ante crisis y una disminución del consumo, pero con variaciones geográficas. Las empresas tabacaleras tienen márgenes brutales debido a la adicción y la lealtad del consumidor, lo que justifica sus múltiplos atractivos. Se analizan múltiples de empresas entre 6-14.5 veces, con una concentración del mercado liderada por empresas como British American Tobacco y Philip Morris. Se mencionan estrategias de inversión en productos sin combustión, impacto de impuestos en precios, y riesgos regulatorios. Se destacan ROICs altos en empresas como Philip Morris y Altría, con una estrategia de crecimiento conservadora en mercados emergentes y una mala gestión de capital en algunas empresas. La industria tiene un futuro incierto debido a regulaciones y alternativas de consumo, aunque su estructura de mercado sugiere estabilidad.",
+    "process": {
+      "idea_generation": [],
+      "quality": [],
+      "balance_sheet": [],
+      "valuation": [
+        "Las empresas tabacaleras tienen márgenes brutales debido a la adicción y la lealtad del consumidor, lo que justifica sus múltiplos atractivos.",
+        "Los múltiples de las empresas tabacaleras varían entre 6-14.5 veces, con valores razonables considerando los riesgos regulatorios."
+      ],
+      "cycle_macro": [
+        "El declive estructural del consumo de tabaco se mantiene, pero con variaciones geográficas, lo que sugiere una estabilidad en el sector a largo plazo."
+      ],
+      "entry": [
+        "Se sugieren dos empresas poco conocidas en el sector tabacalero como oportunidades de inversión, destacando su bajo precio y potencial de crecimiento.",
+        "La empresa tiene una estructura de entrada basada en la expansión en mercados como Estados Unidos e Indonesia, con un enfoque en la cuota de mercado y el crecimiento de precios."
+      ],
+      "sizing": [
+        "Las empresas tabacaleras están consolidándose, con una reducción del número de empresas y un aumento de las barreras de entrada debido a la lealtad del consumidor.",
+        "El sector del tabaco tiene un crecimiento moderado (5.4% en 2002) a pesar de ser un sector maduro, lo que sugiere una estrategia de inversión en empresas con potencial de crecimiento."
+      ],
+      "add_hold": [
+        "La industria tabacalera muestra resiliencia ante crisis, con ventas estables y crecimiento a pesar de la disminución del número de fumadores."
+      ],
+      "exit": [
+        "La industria tabacalera tiene un futuro incierto debido a la regulación y las alternativas de consumo, aunque su estructura de mercado sugiere estabilidad."
+      ],
+      "risk": [
+        "La industria tabacalera enfrenta críticas por cuestiones morales, lo que limita la aprobación de algunos inversores, aunque no afecta su análisis técnico.",
+        "La empresa enfrenta riesgos de mala gestión de capital, ineficiencia en la utilización de efectivo, y posibles decisiones de activistas que podrían cambiar la estructura corporativa."
+      ],
+      "technical": [],
+      "management": [],
+      "mistakes": []
+    },
+    "candidate_rules": [
+      {
+        "rule": "paráfrasis compacta",
+        "scope": "hosts|uncertain_or_guest",
+        "confidence": 0.0,
+        "evidence_timestamps": [],
+        "automation_proxy": "variable/cálculo posible o null",
+        "cross_video_confirmation_required": true
+      }
+    ],
+    "contradictions_or_uncertainties": [],
+    "named_examples": [],
+    "automation_readiness": "medium"
+  },
+  "chunk_evidence": [
+    {
+      "chunk": 1,
+      "evidence": [
+        {
+          "stage": "idea_generation",
+          "paraphrase": "El podcast analiza la industria tabacalera como una oportunidad de inversión, destacando su estructura de mercado y barreras de entrada.",
+          "timestamp": "00:00:30",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Las empresas tabacaleras tienen márgenes brutales debido a la adicción y la lealtad del consumidor, lo que justifica sus múltiplos atractivos.",
+          "timestamp": "00:07:06",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Se sugieren dos empresas poco conocidas en el sector tabacalero como oportunidades de inversión, destacando su bajo precio y potencial de crecimiento.",
+          "timestamp": "00:02:25",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "La industria tabacalera enfrenta críticas por cuestiones morales, lo que limita la aprobación de algunos inversores, aunque no afecta su análisis técnico.",
+          "timestamp": "00:07:58",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "El declive estructural del consumo de tabaco se mantiene, pero con variaciones geográficas, lo que sugiere una estabilidad en el sector a largo plazo.",
+          "timestamp": "00:09:27",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "sizing",
+          "paraphrase": "Las empresas tabacaleras están consolidándose, con una reducción del número de empresas y un aumento de las barreras de entrada debido a la lealtad del consumidor.",
+          "timestamp": "00:04:56",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "add_hold",
+          "paraphrase": "La industria tabacalera muestra resiliencia ante crisis, con ventas estables y crecimiento a pesar de la disminución del número de fumadores.",
+          "timestamp": "00:04:37",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "exit",
+          "paraphrase": "La industria tabacalera tiene un futuro incierto debido a la regulación y las alternativas de consumo, aunque su estructura de mercado sugiere estabilidad.",
+          "timestamp": "00:10:55",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.5,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El podcast analiza la industria tabacalera como una oportunidad de inversión, destacando su estructura de mercado, barreras de entrada, y potencial de crecimiento. Se sugieren dos empresas poco conocidas como oportunidades, aunque se mencionan críticas por cuestiones morales. La industria muestra resiliencia ante crisis y una disminución del consumo, pero con variaciones geográficas. Las empresas tabacaleras tienen márgenes brutales debido a la adicción y la lealtad del consumidor, lo que justifica sus múltiplos atractivos."
+    },
+    {
+      "chunk": 2,
+      "evidence": [
+        {
+          "stage": "valuation",
+          "paraphrase": "El aumento de precios afecta la demanda a largo plazo, con un impacto estimado del 3-5% por cada 10% de aumento en el precio. Los impuestos representan el 80% del costo total del tabaco, lo que incrementa los precios y genera una menor demanda teóricamente, aunque se espera que la transición a productos sin combustión sea más suave.",
+          "timestamp": "00:12:08",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Las empresas tabacaleras están desarrollando productos sin combustión (vapeadores, cigarrillos electrónicos) que son populares entre jóvenes, lo que dificulta la pérdida de clientes por adicción. Sin embargo, los impuestos en estos productos son más bajos (20%), lo que podría generar rentabilidades altas, pero también plantea riesgos regulatorios futuros.",
+          "timestamp": "00:14:55",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Los múltiples de las empresas tabacaleras varían entre 6-14.5 veces, con valores razonables considerando los riesgos regulatorios. La concentración del mercado es alta, con empresas como British American Tobacco (26%) y Philip Morris (16%) liderando, mientras que otras como Imperial Brands (9%) tienen una cuota menor.",
+          "timestamp": "00:22:11",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis destaca el impacto de los impuestos en los precios y la demanda, la transición a productos sin combustión como vapeo, y la concentración del mercado en tabaco. Las empresas están valoradas con múltiples razonables, aunque con riesgos regulatorios y adquisiciones como vía de crecimiento."
+    },
+    {
+      "chunk": 3,
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "Se menciona que empresas como Philip Morris y otras tienen altos ROICs, lo que sugiere una estrategia de inversión en sectores con altos rendimientos.",
+          "timestamp": "00:23:43",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Se observa que empresas como Altría, Philip Morris y British America Tobacco tienen ROICs del 60%, 30% y 15% respectivamente, indicando una valoración basada en rendimientos altos.",
+          "timestamp": "00:24:10",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "sizing",
+          "paraphrase": "Se destaca que el sector del tabaco tiene un crecimiento moderado (5.4% en 2002) a pesar de ser un sector maduro, lo que sugiere una estrategia de inversión en empresas con potencial de crecimiento.",
+          "timestamp": "00:25:16",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Se menciona que empresas como Imperial Brands tienen ROICs del 20%, lo que sugiere un perfil de riesgo moderado en una estrategia de inversión.",
+          "timestamp": "00:25:41",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "exit",
+          "paraphrase": "Se señala que empresas como Carillion Tobacco están cotizadas a 4-6 veces EV/FCF, lo que sugiere una estrategia de inversión con un enfoque en empresas de bajo valor.",
+          "timestamp": "00:26:14",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "Se menciona que el sector del tabaco está en un ciclo de declive, pero con potencial de crecimiento en África, lo que sugiere una estrategia de inversión en regiones emergentes.",
+          "timestamp": "00:34:50",
+          "scope": "hosts",
+          "confidence": 0.0
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento destaca la estrategia de inversión en el sector del tabaco, enfocada en empresas con altos ROICs, valoración atractiva, crecimiento moderado, y potencial en regiones emergentes como África. Se mencionan empresas como Philip Morris, Altría, y Carillion Tobacco, destacando su rendimiento financiero y su posición en mercados con crecimiento."
+    },
+    {
+      "chunk": 4,
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "La empresa tiene una estrategia de crecimiento conservadora enfocada en el tabaco tradicional light, evitando productos prohibidos y subiendo precios de manera gradual.",
+          "timestamp": "00:35:08",
+          "scope": "hosts",
+          "confidence": 0.9
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "La empresa tiene una rentabilidad histórica del 623% desde el inicio, con márgenes operativos bajos pero una IRR del 14,2% y múltiples sensatos para un negocio con ROICs históricos del 30% o más.",
+          "timestamp": "00:39:11",
+          "scope": "hosts",
+          "confidence": 0.8
+        },
+        {
+          "stage": "sizing",
+          "paraphrase": "La empresa tiene una cuota de mercado del 56% en Corea y un crecimiento anualizado del 12% en el segmento de productos de salud, con ventas consolidadas proyectadas en 8,1 billones de dólares en 2027.",
+          "timestamp": "00:44:00",
+          "scope": "hosts",
+          "confidence": 0.7
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "La empresa opera con una estrategia conservadora, evitando subidas bruscas de precios y manteniendo una posición minoritaria en una empresa familiar, lo que implica riesgos de control y regulaciones.",
+          "timestamp": "00:35:20",
+          "scope": "hosts",
+          "confidence": 0.6
+        },
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "La empresa se centra en mercados emergentes como Indonesia, donde el precio del tabaco es más barato, y aprovecha la regulación para mantener un modelo de negocio estable y escalable.",
+          "timestamp": "00:44:28",
+          "scope": "hosts",
+          "confidence": 0.5
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis destaca una estrategia de crecimiento conservadora en el tabaco tradicional light, con una rentabilidad histórica alta, una cuota de mercado significativa en Corea, y una expansión en mercados emergentes. La empresa opera con una estrategia de precios gradual y un enfoque en mercados con regulaciones favorables, aunque enfrenta riesgos de control minoritario y regulaciones. La valoración se basa en una IRR alta y múltiples sensatos, con un enfoque en la estabilidad y el crecimiento gradual."
+    },
+    {
+      "chunk": 5,
+      "evidence": [
+        {
+          "stage": "valuation",
+          "paraphrase": "El análisis destaca que la empresa tiene una estructura de valoración conservadora, con márgenes operativos en tabaco alrededor del 30-40% y un negocio de salud con márgenes más bajos, lo que sugiere una valoración basada en la estabilidad del negocio y la cuota de mercado.",
+          "timestamp": "00:45:15",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "capital_allocation",
+          "paraphrase": "La empresa ha destinado un alto porcentaje de capital en adquisiciones malas y en capex elevado (13-15% en 2023-2025) sin sentido, lo que refleja una mala gestión del capital y una falta de eficiencia en la inversión.",
+          "timestamp": "00:47:00",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "La empresa enfrenta riesgos de mala gestión de capital, ineficiencia en la utilización de efectivo, y posibles decisiones de activistas que podrían cambiar la estructura corporativa, aunque con limitada influencia debido a la falta de participación de los activistas.",
+          "timestamp": "00:48:23",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "La empresa tiene una estructura de entrada basada en la expansión en mercados como Estados Unidos e Indonesia, con un enfoque en la cuota de mercado y el crecimiento de precios, lo que sugiere una estrategia de entrada en mercados con potencial de crecimiento.",
+          "timestamp": "00:50:02",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "exit",
+          "paraphrase": "La empresa podría mejorar su valoración si se realizara un spin-off del negocio de guisening, lo que permitiría una valorización más precisa y una mejor gestión de activos, aunque la directiva ha rechazado esta propuesta.",
+          "timestamp": "00:51:43",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis destaca una valoración conservadora de la empresa basada en márgenes operativos estables en el tabaco y un negocio de salud con márgenes más bajos. Se señala una mala gestión del capital, un alto capex sin sentido, y un riesgo de ineficiencia en la utilización de efectivo. La estrategia de entrada se basa en la expansión en mercados con potencial de crecimiento, y se menciona la posibilidad de un spin-off para mejorar la valorización, aunque la directiva ha rechazado esta propuesta."
+    }
+  ],
+  "copyright_note": "No audio or verbatim transcript is persisted; only derived paraphrases."
+}
