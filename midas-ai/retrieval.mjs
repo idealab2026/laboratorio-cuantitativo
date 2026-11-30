@@ -1,5 +1,18 @@
 import {algorithmTheory} from '../src/algorithm-detail.mjs?v=202611270002';
+import {loadRoster} from '../src/central-roster.mjs';
 // Public sources only. Retrieval and exact numeric summaries are independent of generation.
+export async function loadAssistantRoster({fetcher=globalThis.fetch,subtle=globalThis.crypto?.subtle}={}) {
+  const adapted=(url,options)=>fetcher(url==='./data/competition-roster.json'?'../data/competition-roster.json':url,{...options,credentials:'omit'});
+  const result=await loadRoster({fetcher:adapted,subtle});
+  const notice={
+    central_verified:'Catálogo de estrategias: copia central contrastada con MIDAS.',
+    central_unconfirmed:'Catálogo central contrastado por huella; origen MIDAS no disponible y antigüedad no confirmada.',
+    origin_only:'Catálogo de estrategias: fuente de MIDAS; copia central no disponible o no verificable.',
+    source_differs:'Catálogo de estrategias: fuente de MIDAS; la copia central difiere.',
+  }[result.status];
+  if(!notice)throw Error('Procedencia del catálogo desconocida.');
+  return {...result,notice};
+}
 const stop = new Set('que es en de la el los las un una y por para con como del al se su qué cómo cuál cuáles me puedes sobre hay son sus dime informacion explicame explica explicacion cuentame funciona funcionamiento decir quiero saber'.split(' '));
 function tokens(text) {
   return String(text).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()

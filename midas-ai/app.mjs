@@ -1,9 +1,21 @@
-import {buildCorpus,selectSources,structuredAnswer,technicalAnswer,referenceContext} from './retrieval.mjs?v=202611280004';
+import {buildCorpus,selectSources,structuredAnswer,technicalAnswer,referenceContext,loadAssistantRoster} from './retrieval.mjs?v=202611300001';
 import {isCompetitionListQuestion,competitionAnswer,competitionRankingIntent,fetchRankingEvidence,rankingAnswer,rankingEntity,sessionIntent,sessionDate,sessionEvidence,sessionAnswer,sessionPerformance,asksForCertainFuture} from './competition.mjs?v=202611280004';
 import {verifyOriginalPaper} from '../src/original-paper.mjs';
 const $ = id => document.getElementById(id);
 const load = $('load'), input = $('question'), send = $('send'), status = $('status'), messages = $('messages'), badge = $('badge');
 let corpus, worker, pendingSources=[], pendingFallback='', previous=null, pageContext=null, pageRequest=null, queued=null, ready=false, loading=false, busy=false;
+async function getRoster(){
+  try{
+    const selected=await loadAssistantRoster();
+    $('roster-origin').textContent=selected.notice;
+    document.documentElement.dataset.rosterOrigin=selected.status;
+    return selected.doc;
+  }catch(error){
+    $('roster-origin').textContent='No se ha podido verificar el catálogo de estrategias.';
+    document.documentElement.dataset.rosterOrigin='unavailable';
+    throw error;
+  }
+}
 // Fresh, same-origin navigation context per question; no arbitrary URL or
 // text from the parent is treated as model instructions.
 window.addEventListener('message',event=>{
@@ -37,9 +49,9 @@ function message(role, content, sources=[]) {
 async function initialise() {
   if(loading||ready)return; loading=true;load.hidden=true;load.disabled=true; status.textContent='Cargando fuentes públicas y preparando el modelo…';
   try {
-    const responses=await Promise.all(['../data/competition-roster.json','../data/public-theses.json'].map(url=>fetch(url)));
-    if(responses.some(r=>!r.ok)) throw Error('No se pudieron cargar las fuentes públicas.');
-    const [roster,theses]=await Promise.all(responses.map(r=>r.json()));
+    const [roster,response]=await Promise.all([getRoster(),fetch('../data/public-theses.json')]);
+    if(!response.ok) throw Error('No se pudieron cargar las fuentes públicas.');
+    const theses=await response.json();
     let reports=null;
     try{const response=await fetch('../data/thesis-reports.json');if(response.ok)reports=await response.json();}catch{/* optional public reports */}
     let mapping=null;
@@ -93,7 +105,7 @@ async function ask(){const q=input.value.trim();if(!q||!corpus||busy)return;inpu
       if(session==='summary'){
         try{
           const get=async url=>{const response=await fetch(url,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(15000)});if(!response.ok)throw Error('Fuente no disponible');return response.json();};
-          const [roster,dashboard,mapping]=await Promise.all([get('../data/competition-roster.json'),get('https://raw.githubusercontent.com/idealab2026/laboratorio-cuantitativo/main/strategy_state/dashboard.json'),get('../data/original-track-map.json')]);
+          const [roster,dashboard,mapping]=await Promise.all([getRoster(),get('https://raw.githubusercontent.com/idealab2026/laboratorio-cuantitativo/main/strategy_state/dashboard.json'),get('../data/original-track-map.json')]);
           const original=verifyOriginalPaper(dashboard,mapping);
           text+='\n\n'+sessionPerformance(roster,original,date,slot);
           refs.push({title:'Diario de valoraciones institucional',href:'https://raw.githubusercontent.com/idealab2026/laboratorio-cuantitativo/main/strategy_state/dashboard.json',text:'Cierres paper por cartera; fecha de generación '+original.generatedAt+'.'});
@@ -111,7 +123,7 @@ async function ask(){const q=input.value.trim();if(!q||!corpus||busy)return;inpu
     try{
       const response=async url=>{const r=await fetch(url,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error('Fuente no disponible');return r;};
       const get=async url=>(await response(url)).json(),getText=async url=>(await response(url)).text();
-      const roster=await get('../data/competition-roster.json');
+      const roster=await getRoster();
       const evidence=await fetchRankingEvidence(roster,get,getText);
       const text=rankingAnswer(roster,evidence,ranking);
       previous=rankingEntity(roster,evidence,ranking);
@@ -125,7 +137,7 @@ async function ask(){const q=input.value.trim();if(!q||!corpus||busy)return;inpu
     try{
       const get=async url=>{const r=await fetch(url,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error('Fuente no disponible');return r.json();};
       const [rosterResult,mapResult,dashboardResult,gsResult]=await Promise.allSettled([
-        get('../data/competition-roster.json'),get('../data/original-track-map.json'),
+        getRoster(),get('../data/original-track-map.json'),
         get('https://raw.githubusercontent.com/idealab2026/laboratorio-cuantitativo/main/strategy_state/dashboard.json'),
         get('https://raw.githubusercontent.com/idealab2026/laboratorio-cuantitativo/main/data/gs-quant-paper.json')]);
       if(rosterResult.status!=='fulfilled')throw Error('No se ha podido consultar el catálogo.');
