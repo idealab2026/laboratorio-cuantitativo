@@ -108,7 +108,7 @@ test("Satellite Alternative Data registers as research-only 65th candidate, not 
  const changed=structuredClone(candidate);changed.candidates[0].first_signal_at="2026-11-02";
  assert.throws(()=>verifyStrategyCandidates(changed));
  const site=readFileSync(new URL("../src/site.mjs",import.meta.url),"utf8");
- assert.ok(site.includes('fetch("./data/strategy-candidates.json"'));
+ assert.ok(site.includes("loadCandidates()"));
  assert.ok(site.includes("verifyStrategyCandidates(doc)"));
  assert.ok(site.includes("state.strategyCandidates"));
  assert.ok(site.includes('button("Ver detalle","full-detail",id'));
