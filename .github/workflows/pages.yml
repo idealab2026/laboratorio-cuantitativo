@@ -123,6 +123,7 @@ jobs:
           import {webcrypto} from 'node:crypto';
           import {loadRoster} from './src/central-roster.mjs';
           import {loadCandidates} from './src/central-candidates.mjs';
+          import {loadAssistantRoster} from './midas-ai/retrieval.mjs';
           const base = 'https://idealab2026.github.io/laboratorio-cuantitativo/';
           const live = (url, options) => fetch(new URL(url, base), options);
           const cache = new Map();
@@ -140,6 +141,10 @@ jobs:
           const proposed = await loadCandidates({fetcher:live,subtle:webcrypto.subtle});
           assert.equal(proposed.status, 'central_verified');
           assert.equal(proposed.doc.candidates.length, 2);
+          const assistantBase = 'https://idealab2026.github.io/laboratorio-cuantitativo/midas-ai/';
+          const assistant = await loadAssistantRoster({fetcher:(url,opts)=>fetch(new URL(url,assistantBase),opts),subtle:webcrypto.subtle});
+          assert.equal(assistant.status, 'central_verified');
+          assert.deepEqual(assistant.doc, first.doc);
           console.log('Catálogos HTTP centrales verificados:', first.sha, proposed.sha);
           NODE
       - name: Unit tests

@@ -1,13 +1,35 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {buildCorpus,retrieve,exactSource,selectSources,structuredAnswer,contextualQuery,wantsRaw,readPageContext,referenceContext,technicalAnswer} from './retrieval.mjs';
+import {createHash,webcrypto} from 'node:crypto';
+import {buildCorpus,retrieve,exactSource,selectSources,structuredAnswer,contextualQuery,wantsRaw,readPageContext,referenceContext,technicalAnswer,loadAssistantRoster} from './retrieval.mjs';
 import {isCompetitionListQuestion,competitionAnswer,competitionRankingIntent,leaderboardRows,rankingAnswer,rankingEntity,fetchRankingEvidence,sessionIntent,sessionDate,sessionEvidence,sessionAnswer,sessionPerformance,asksForCertainFuture} from './competition.mjs';
 
 import {verifyOriginalPaper} from '../src/original-paper.mjs';
 
 const json = async path => JSON.parse(await readFile(new URL(path, import.meta.url)));
 const corpus = buildCorpus(await json('../data/competition-roster.json'), await json('../data/public-theses.json'));
+test('asistente contrasta catálogo central y comunica fallos o diferencias',async()=>{
+ const raw=await readFile(new URL('../data/competition-roster.json',import.meta.url));
+ const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
+ const mkManifest=bytes=>({schema:'idealab.dataset.snapshot.v1',dataset_id:'midas.algorithms.coverage',
+  canonical_source:'https://raw.githubusercontent.com/idealab2026/laboratorio-cuantitativo/main/data/competition-roster.json',
+  sha256:digest(bytes),records:64,snapshot:`snapshots/${digest(bytes)}.json`});
+ const read=({origin=raw,central=raw}={})=>async url=>{
+  if(url==='../data/competition-roster.json')return origin?new Response(origin):new Response('',{status:503});
+  if(url.endsWith('manifest.json'))return central?new Response(JSON.stringify(mkManifest(central))):new Response('',{status:503});
+  return central?new Response(central):new Response('',{status:503});
+ };
+ const selected=await loadAssistantRoster({fetcher:read(),subtle:webcrypto.subtle});
+ assert.equal(selected.status,'central_verified');assert.deepEqual(selected.doc,JSON.parse(raw));
+ assert.equal((await loadAssistantRoster({fetcher:read({central:null}),subtle:webcrypto.subtle})).status,'origin_only');
+ const cached=await loadAssistantRoster({fetcher:read({origin:null}),subtle:webcrypto.subtle});
+ assert.equal(cached.status,'central_unconfirmed');assert.match(cached.notice,/antigüedad no confirmada/);
+ const different=Buffer.from(JSON.stringify(JSON.parse(raw)));
+ const source=await loadAssistantRoster({fetcher:read({central:different}),subtle:webcrypto.subtle});
+ assert.equal(source.status,'source_differs');assert.deepEqual(source.doc,JSON.parse(raw));
+ await assert.rejects(()=>loadAssistantRoster({fetcher:read({origin:null,central:null}),subtle:webcrypto.subtle}));
+});
 test('consultas de sesión y operaciones no se confunden con listas de estrategias',()=>{
  assert.equal(sessionIntent('como ha ido el dia de ayer en la competición'),'summary');
  assert.equal(sessionIntent('ayer cuantas operaciones se han ejecutado?'),'operations');

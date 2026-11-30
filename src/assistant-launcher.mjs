@@ -15,7 +15,7 @@ window.addEventListener('popstate',()=>publishContext());
 function startAssistant(){
   if(!frame.getAttribute('src')){
     frame.loading='eager';
-    frame.setAttribute('src','./midas-ai/index.html?v=202611280004');
+    frame.setAttribute('src','./midas-ai/index.html?v=202611300001');
   }
 }
 function setOpen(open) {
