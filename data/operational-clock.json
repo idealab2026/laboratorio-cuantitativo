@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-11-30T15:53:35.506579Z",
+  "checked_at_utc": "2026-11-30T18:22:02.728506Z",
   "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
   "mode": "single_midas_operator_monitor_no_broker",
   "note": "Observed quotes are not fills. A native engine must settle quantity/cash before a trade counts in P&L.",
@@ -9,13 +9,15 @@
   "quote_budget": {
     "hard_symbol_limit": 250,
     "missing_symbols": [
-      "ERIE"
+      "BG",
+      "ERIE",
+      "ESS"
     ],
-    "observed_symbols": 45,
+    "observed_symbols": 43,
     "omitted_algorithm_lanes": {},
     "requested_symbols": 46
   },
-  "run_id": 46455342425,
+  "run_id": 46483321222,
   "schema": "midas.operational_clock.v1",
   "session": "2026-11-30",
   "settlement": "native_forward_010_through_027_037_through_044",
