@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-11-30T14:34:23.204499Z",
+  "checked_at_utc": "2026-11-30T14:35:22.131062Z",
   "lock_sha256": "4cec01a77736be6142836995f7add972033f655428d8b61d65178f3131a75903",
   "mode": "single_midas_operator_monitor_no_broker",
   "note": "Observed quotes are not fills. A native engine must settle quantity/cash before a trade counts in P&L.",
@@ -8,12 +8,14 @@
   "previous_session": "2026-11-27",
   "quote_budget": {
     "hard_symbol_limit": 250,
-    "missing_symbols": [],
-    "observed_symbols": 103,
+    "missing_symbols": [
+      "ERIE"
+    ],
+    "observed_symbols": 45,
     "omitted_algorithm_lanes": {},
-    "requested_symbols": 103
+    "requested_symbols": 46
   },
-  "run_id": 46429758189,
+  "run_id": 46440240445,
   "schema": "midas.operational_clock.v1",
   "session": "2026-11-30",
   "settlement": "native_forward_010_through_027_037_through_044",
@@ -51,7 +53,7 @@
           "recorded_at_utc": "2026-11-30T14:34:23.204499Z"
         }
       ],
-      "native_settlement": "settled_native_paper",
+      "native_settlement": "already_settled",
       "observed": 1,
       "opening_quote_isolation": {
         "checked_at_utc": "2026-11-30T14:34:23.204499Z",
@@ -148,7 +150,7 @@
           "recorded_at_utc": "2026-11-30T14:34:23.204499Z"
         }
       ],
-      "native_settlement": "settled_native_paper",
+      "native_settlement": "already_settled",
       "observed": 2,
       "opening_quote_isolation": {
         "checked_at_utc": "2026-11-30T14:34:23.204499Z",
@@ -215,7 +217,7 @@
           "recorded_at_utc": "2026-11-30T14:34:23.204499Z"
         }
       ],
-      "native_settlement": "settled_native_paper",
+      "native_settlement": "already_settled",
       "observed": 1,
       "opening_quote_isolation": {
         "checked_at_utc": "2026-11-30T14:34:23.204499Z",
@@ -284,7 +286,7 @@
         "signal_date": "2026-11-27",
         "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e"
       },
-      "native_settlement": "settled_native_paper",
+      "native_settlement": "already_settled",
       "observed": 1,
       "orders": [
         {
@@ -334,7 +336,7 @@
         "signal_date": "2026-11-27",
         "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e"
       },
-      "native_settlement": "settled_native_paper",
+      "native_settlement": "already_settled",
       "observed": 1,
       "orders": [
         {
@@ -487,7 +489,7 @@
         "signal_date": "2026-11-27",
         "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e"
       },
-      "native_settlement": "settled_native_paper",
+      "native_settlement": "already_settled",
       "observed": 10,
       "orders": [
         {
@@ -744,7 +746,7 @@
         "signal_date": "2026-11-27",
         "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e"
       },
-      "native_settlement": "settled_native_paper",
+      "native_settlement": "already_settled",
       "observed": 10,
       "orders": [
         {
@@ -1001,7 +1003,7 @@
         "signal_date": "2026-11-27",
         "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e"
       },
-      "native_settlement": "settled_native_paper",
+      "native_settlement": "already_settled",
       "observed": 10,
       "orders": [
         {
@@ -1258,7 +1260,7 @@
         "signal_date": "2026-11-27",
         "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e"
       },
-      "native_settlement": "settled_native_paper",
+      "native_settlement": "already_settled",
       "observed": 10,
       "orders": [
         {
@@ -1515,7 +1517,7 @@
         "signal_date": "2026-11-27",
         "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e"
       },
-      "native_settlement": "settled_native_paper",
+      "native_settlement": "already_settled",
       "observed": 10,
       "orders": [
         {
@@ -1906,7 +1908,7 @@
         "session": "2026-11-30",
         "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e"
       },
-      "native_settlement": "settled_native_paper",
+      "native_settlement": "already_settled",
       "observed": 15,
       "orders": [
         {
