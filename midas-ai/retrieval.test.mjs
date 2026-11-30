@@ -15,7 +15,8 @@ test('asistente contrasta catálogo central y comunica fallos o diferencias',asy
  const mkManifest=bytes=>({schema:'idealab.dataset.snapshot.v1',dataset_id:'midas.algorithms.coverage',
   canonical_source:'https://raw.githubusercontent.com/idealab2026/laboratorio-cuantitativo/main/data/competition-roster.json',
   sha256:digest(bytes),records:64,snapshot:`snapshots/${digest(bytes)}.json`});
- const read=({origin=raw,central=raw}={})=>async url=>{
+ const read=({origin=raw,central=raw}={})=>async (url,options)=>{
+  assert.equal(options.credentials,'omit');
   if(url==='../data/competition-roster.json')return origin?new Response(origin):new Response('',{status:503});
   if(url.endsWith('manifest.json'))return central?new Response(JSON.stringify(mkManifest(central))):new Response('',{status:503});
   return central?new Response(central):new Response('',{status:503});

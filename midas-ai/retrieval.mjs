@@ -2,12 +2,12 @@ import {algorithmTheory} from '../src/algorithm-detail.mjs?v=202611270002';
 import {loadRoster} from '../src/central-roster.mjs';
 // Public sources only. Retrieval and exact numeric summaries are independent of generation.
 export async function loadAssistantRoster({fetcher=globalThis.fetch,subtle=globalThis.crypto?.subtle}={}) {
-  const adapted=(url,options)=>fetcher(url==='./data/competition-roster.json'?'../data/competition-roster.json':url,options);
+  const adapted=(url,options)=>fetcher(url==='./data/competition-roster.json'?'../data/competition-roster.json':url,{...options,credentials:'omit'});
   const result=await loadRoster({fetcher:adapted,subtle});
   const notice={
     central_verified:'Catálogo de estrategias: copia central contrastada con MIDAS.',
     central_unconfirmed:'Catálogo central contrastado por huella; origen MIDAS no disponible y antigüedad no confirmada.',
-    origin_only:'Catálogo de estrategias: fuente de MIDAS; copia central no disponible.',
+    origin_only:'Catálogo de estrategias: fuente de MIDAS; copia central no disponible o no verificable.',
     source_differs:'Catálogo de estrategias: fuente de MIDAS; la copia central difiere.',
   }[result.status];
   if(!notice)throw Error('Procedencia del catálogo desconocida.');
