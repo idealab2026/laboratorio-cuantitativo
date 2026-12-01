@@ -1,7 +1,7 @@
 {
   "benchmark_first_close": 763.989990234375,
   "benchmark_last_close": 732.9199829101562,
-  "cash": 5284.2642121888675,
+  "cash": 5107.264041999618,
   "config_hash": "125dabd8eaf1ea4c31f2b26c78d7bd80cb7b3499de37442f9ac881a9b20d1f2f",
   "currency": "USD",
   "equity": [
@@ -547,10 +547,202 @@
       "targets": 10,
       "ticker": null,
       "type": "signal"
+    },
+    {
+      "date": "2026-12-01",
+      "execution_mode": "forward_observed_paper",
+      "fee": 1.1279330586805774,
+      "idempotency_key": "IL-039:2026-11-30:2026-12-01:forward_market_observed_v1:sell:ALGN",
+      "lock_sha256": "5e01ab616e9d2973ed7f6ef6f8517aa7a7bb8bcbacafef8ee340243ebec18f7c",
+      "observed_at_utc": "2026-12-01T14:34:02.381995Z",
+      "price": 161.76908110046386,
+      "quantity": 6.972488506503256,
+      "quote_at_utc": "2026-12-01T14:34:00Z",
+      "reason": "monthly_rotation",
+      "side": "sell",
+      "source_commit": "185eae9c64f3ef473472b5aa7efaaf28d5cf7e04",
+      "ticker": "ALGN",
+      "type": "fill"
+    },
+    {
+      "date": "2026-12-01",
+      "execution_mode": "forward_observed_paper",
+      "fee": 0.9091906321002551,
+      "idempotency_key": "IL-039:2026-11-30:2026-12-01:forward_market_observed_v1:sell:AOS",
+      "lock_sha256": "5e01ab616e9d2973ed7f6ef6f8517aa7a7bb8bcbacafef8ee340243ebec18f7c",
+      "observed_at_utc": "2026-12-01T14:34:02.615671Z",
+      "price": 65.41227719497681,
+      "quantity": 13.89938817433609,
+      "quote_at_utc": "2026-12-01T14:34:00Z",
+      "reason": "monthly_rotation",
+      "side": "sell",
+      "source_commit": "185eae9c64f3ef473472b5aa7efaaf28d5cf7e04",
+      "ticker": "AOS",
+      "type": "fill"
+    },
+    {
+      "date": "2026-12-01",
+      "execution_mode": "forward_observed_paper",
+      "fee": 0.309440384050032,
+      "idempotency_key": "IL-039:2026-11-30:2026-12-01:forward_market_observed_v1:sell:CTSH",
+      "lock_sha256": "5e01ab616e9d2973ed7f6ef6f8517aa7a7bb8bcbacafef8ee340243ebec18f7c",
+      "observed_at_utc": "2026-12-01T14:34:05.126459Z",
+      "price": 63.113427957534796,
+      "quantity": 4.902924687567845,
+      "quote_at_utc": "2026-12-01T14:34:00Z",
+      "reason": "monthly_rotation",
+      "side": "sell",
+      "source_commit": "185eae9c64f3ef473472b5aa7efaaf28d5cf7e04",
+      "ticker": "CTSH",
+      "type": "fill"
+    },
+    {
+      "date": "2026-12-01",
+      "execution_mode": "forward_observed_paper",
+      "fee": 2.772924886789976,
+      "idempotency_key": "IL-039:2026-11-30:2026-12-01:forward_market_observed_v1:sell:EPAM",
+      "lock_sha256": "5e01ab616e9d2973ed7f6ef6f8517aa7a7bb8bcbacafef8ee340243ebec18f7c",
+      "observed_at_utc": "2026-12-01T14:34:07.901562Z",
+      "price": 163.46822805023194,
+      "quantity": 16.963081571654936,
+      "quote_at_utc": "2026-12-01T14:32:00Z",
+      "reason": "monthly_rotation",
+      "side": "sell",
+      "source_commit": "185eae9c64f3ef473472b5aa7efaaf28d5cf7e04",
+      "ticker": "EPAM",
+      "type": "fill"
+    },
+    {
+      "date": "2026-12-01",
+      "execution_mode": "forward_observed_paper",
+      "fee": 0.7124153652995013,
+      "idempotency_key": "IL-039:2026-11-30:2026-12-01:forward_market_observed_v1:sell:PYPL",
+      "lock_sha256": "5e01ab616e9d2973ed7f6ef6f8517aa7a7bb8bcbacafef8ee340243ebec18f7c",
+      "observed_at_utc": "2026-12-01T14:34:15.262996Z",
+      "price": 59.18039408493042,
+      "quantity": 12.038030099581736,
+      "quote_at_utc": "2026-12-01T14:34:00Z",
+      "reason": "monthly_rotation",
+      "side": "sell",
+      "source_commit": "185eae9c64f3ef473472b5aa7efaaf28d5cf7e04",
+      "ticker": "PYPL",
+      "type": "fill"
+    },
+    {
+      "date": "2026-12-01",
+      "execution_mode": "forward_observed_paper",
+      "fee": 3.944847549360365,
+      "idempotency_key": "IL-039:2026-11-30:2026-12-01:forward_market_observed_v1:buy:CTVA",
+      "lock_sha256": "5e01ab616e9d2973ed7f6ef6f8517aa7a7bb8bcbacafef8ee340243ebec18f7c",
+      "observed_at_utc": "2026-12-01T14:34:05.336139Z",
+      "price": 8.069032080173493,
+      "quantity": 488.88733,
+      "quote_at_utc": "2026-12-01T14:34:00Z",
+      "reason": "monthly_rotation",
+      "side": "buy",
+      "source_commit": "185eae9c64f3ef473472b5aa7efaaf28d5cf7e04",
+      "ticker": "CTVA",
+      "type": "fill"
+    },
+    {
+      "date": "2026-12-01",
+      "execution_mode": "forward_observed_paper",
+      "fee": 0.1980118643945678,
+      "idempotency_key": "IL-039:2026-11-30:2026-12-01:forward_market_observed_v1:buy:DECK",
+      "lock_sha256": "5e01ab616e9d2973ed7f6ef6f8517aa7a7bb8bcbacafef8ee340243ebec18f7c",
+      "observed_at_utc": "2026-12-01T14:34:05.749657Z",
+      "price": 83.2415969467163,
+      "quantity": 2.378761,
+      "quote_at_utc": "2026-12-01T14:34:00Z",
+      "reason": "monthly_rotation",
+      "side": "buy",
+      "source_commit": "185eae9c64f3ef473472b5aa7efaaf28d5cf7e04",
+      "ticker": "DECK",
+      "type": "fill"
+    },
+    {
+      "date": "2026-12-01",
+      "execution_mode": "forward_observed_paper",
+      "fee": 0.4242466603140499,
+      "idempotency_key": "IL-039:2026-11-30:2026-12-01:forward_market_observed_v1:buy:ELV",
+      "lock_sha256": "5e01ab616e9d2973ed7f6ef6f8517aa7a7bb8bcbacafef8ee340243ebec18f7c",
+      "observed_at_utc": "2026-12-01T14:34:07.267278Z",
+      "price": 389.0094099426269,
+      "quantity": 1.090582,
+      "quote_at_utc": "2026-12-01T14:34:00Z",
+      "reason": "monthly_rotation",
+      "side": "buy",
+      "source_commit": "185eae9c64f3ef473472b5aa7efaaf28d5cf7e04",
+      "ticker": "ELV",
+      "type": "fill"
+    },
+    {
+      "date": "2026-12-01",
+      "execution_mode": "forward_observed_paper",
+      "fee": 0.4701757516584104,
+      "idempotency_key": "IL-039:2026-11-30:2026-12-01:forward_market_observed_v1:buy:ENPH",
+      "lock_sha256": "5e01ab616e9d2973ed7f6ef6f8517aa7a7bb8bcbacafef8ee340243ebec18f7c",
+      "observed_at_utc": "2026-12-01T14:34:07.472246Z",
+      "price": 22.371180610656737,
+      "quantity": 21.017029,
+      "quote_at_utc": "2026-12-01T14:34:00Z",
+      "reason": "monthly_rotation",
+      "side": "buy",
+      "source_commit": "185eae9c64f3ef473472b5aa7efaaf28d5cf7e04",
+      "ticker": "ENPH",
+      "type": "fill"
+    },
+    {
+      "date": "2026-12-01",
+      "execution_mode": "forward_observed_paper",
+      "fee": 0.9597936915380123,
+      "idempotency_key": "IL-039:2026-11-30:2026-12-01:forward_market_observed_v1:buy:PAYC",
+      "lock_sha256": "5e01ab616e9d2973ed7f6ef6f8517aa7a7bb8bcbacafef8ee340243ebec18f7c",
+      "observed_at_utc": "2026-12-01T14:34:14.232824Z",
+      "price": 240.0799867172241,
+      "quantity": 3.997808,
+      "quote_at_utc": "2026-12-01T14:34:00Z",
+      "reason": "monthly_rotation",
+      "side": "buy",
+      "source_commit": "185eae9c64f3ef473472b5aa7efaaf28d5cf7e04",
+      "ticker": "PAYC",
+      "type": "fill"
+    },
+    {
+      "date": "2026-12-01",
+      "reason": "next_open",
+      "signal_date": "2026-11-30",
+      "targets": 10,
+      "ticker": null,
+      "type": "rebalance_filled"
     }
   ],
   "first_session": "2026-10-01",
   "first_signal_session": "2026-10-01",
+  "forward_executions": {
+    "IL-039:2026-11-30:2026-12-01:forward_market_observed_v1": {
+      "fill_tickers": [
+        "ALGN",
+        "AOS",
+        "CTSH",
+        "CTVA",
+        "DECK",
+        "ELV",
+        "ENPH",
+        "EPAM",
+        "PAYC",
+        "PYPL"
+      ],
+      "fills_count": 10,
+      "lock_sha256": "5e01ab616e9d2973ed7f6ef6f8517aa7a7bb8bcbacafef8ee340243ebec18f7c",
+      "mode": "forward_observed_paper",
+      "quotes_sha256": "f45530fed4d93f55de11b6757b27e61f095b1919ffb58f97ce1a1f7a31bcdafc",
+      "recorded_at_utc": "2026-12-01T14:34:19.479298Z",
+      "session": "2026-12-01",
+      "signal_date": "2026-11-30",
+      "source_commit": "185eae9c64f3ef473472b5aa7efaaf28d5cf7e04"
+    }
+  },
   "last_session": "2026-11-30",
   "last_signal_session": "2026-11-30",
   "market_hashes": {
@@ -598,93 +790,66 @@
     "2026-11-30": "c48c22828dda9618f9dbd745ec67c7b2820f9174dcec2e69e4cfb314a176a5c4"
   },
   "nav": 102333.23450573384,
-  "pending": {
-    "expected_fill_session": "2026-12-01",
-    "sectors": {
-      "ALGN": "Health Care",
-      "AOS": "Industrials",
-      "CTSH": "Information Technology",
-      "CTVA": "Materials",
-      "DECK": "Consumer Discretionary",
-      "ELV": "Health Care",
-      "ENPH": "Information Technology",
-      "EPAM": "Information Technology",
-      "PAYC": "Industrials",
-      "PYPL": "Financials"
-    },
-    "signal_date": "2026-11-30",
-    "target_weights": {
-      "ALGN": 0.09122267362201088,
-      "AOS": 0.13492973467616456,
-      "CTSH": 0.08945798170358145,
-      "CTVA": 0.11779866202775503,
-      "DECK": 0.09764111379454657,
-      "ELV": 0.09401814764605357,
-      "ENPH": 0.06937811161898665,
-      "EPAM": 0.08924633700278291,
-      "PAYC": 0.08064640690003538,
-      "PYPL": 0.08566083100808299
-    }
-  },
+  "pending": null,
   "positions": {
     "ALGN": {
       "entry_date": "2026-10-02",
       "entry_price": 147.16354133605955,
-      "quantity": 64.59740560344117,
+      "quantity": 57.62491709693792,
       "sector": "Health Care"
     },
     "AOS": {
       "entry_date": "2026-10-02",
       "entry_price": 57.48892001950967,
-      "quantity": 224.69008200000002,
+      "quantity": 210.79069382566394,
       "sector": "Industrials"
     },
     "CTSH": {
       "entry_date": "2026-10-02",
       "entry_price": 61.12054515266418,
-      "quantity": 149.74687538294503,
+      "quantity": 144.8439506953772,
       "sector": "Information Technology"
     },
     "CTVA": {
       "entry_date": "2026-10-02",
-      "entry_price": 12.189214813605979,
-      "quantity": 1003.5828670000001,
+      "entry_price": 10.839569681858059,
+      "quantity": 1492.470197,
       "sector": "Materials"
     },
     "DECK": {
       "entry_date": "2026-10-02",
-      "entry_price": 79.64814408538989,
-      "quantity": 117.593146,
+      "entry_price": 79.71939381156004,
+      "quantity": 119.971907,
       "sector": "Consumer Discretionary"
     },
     "ELV": {
       "entry_date": "2026-10-02",
-      "entry_price": 382.28104133605956,
-      "quantity": 23.627968026844506,
+      "entry_price": 382.57789684270205,
+      "quantity": 24.718550026844508,
       "sector": "Health Care"
     },
     "ENPH": {
       "entry_date": "2026-10-02",
-      "entry_price": 31.907442142219814,
-      "quantity": 296.15184,
+      "entry_price": 31.275526766059603,
+      "quantity": 317.168869,
       "sector": "Information Technology"
     },
     "EPAM": {
       "entry_date": "2026-10-02",
       "entry_price": 114.16705561065673,
-      "quantity": 72.75355933735605,
+      "quantity": 55.79047776570111,
       "sector": "Information Technology"
     },
     "PAYC": {
       "entry_date": "2026-10-02",
-      "entry_price": 227.53370816802976,
-      "quantity": 30.354299606421293,
+      "entry_price": 228.9938110918114,
+      "quantity": 34.35210760642129,
       "sector": "Industrials"
     },
     "PYPL": {
       "entry_date": "2026-10-02",
       "entry_price": 53.24661122131347,
-      "quantity": 159.95141164050506,
+      "quantity": 147.91338154092333,
       "sector": "Financials"
     }
   },
