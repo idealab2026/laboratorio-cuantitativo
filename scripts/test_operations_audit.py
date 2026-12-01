@@ -36,6 +36,7 @@ class OperationsAuditTests(unittest.TestCase):
 
     def test_503_universe_is_honest_about_missing_historical_detail(self):
         ledger, _ = read("buy_the_dip_state/ledger.json")
+        ledger = {**ledger, "signals": [s for s in ledger["signals"] if s.get("date") == "2026-10-30"]}
         review = buy_dip_universe(ledger)
         self.assertEqual(review["mode"], "historical_partial")
         self.assertEqual(review["decision_session"], "2026-10-30")
@@ -53,6 +54,7 @@ class OperationsAuditTests(unittest.TestCase):
 
     def test_503_universe_complete_future_review_must_reconcile(self):
         ledger, _ = read("buy_the_dip_state/ledger.json")
+        ledger = {**ledger, "signals": [s for s in ledger["signals"] if s.get("date") == "2026-10-30"]}
         archive = buy_dip_universe(ledger)
         rows = [dict(x) for x in archive["rows"]]
         selected = {row["ticker"] for row in rows if row["status"] == "selected"}

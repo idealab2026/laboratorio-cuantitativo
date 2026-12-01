@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createHash,webcrypto} from 'node:crypto';
-import {buildCorpus,retrieve,exactSource,selectSources,structuredAnswer,contextualQuery,wantsRaw,readPageContext,referenceContext,technicalAnswer,loadAssistantRoster} from './retrieval.mjs';
+import {buildCorpus,retrieve,exactSource,selectSources,structuredAnswer,contextualQuery,wantsRaw,readPageContext,referenceContext,technicalAnswer,loadAssistantRoster,assistantStorage} from './retrieval.mjs';
 import {isCompetitionListQuestion,competitionAnswer,competitionRankingIntent,leaderboardRows,rankingAnswer,rankingEntity,fetchRankingEvidence,sessionIntent,sessionDate,sessionEvidence,sessionAnswer,sessionPerformance,asksForCertainFuture} from './competition.mjs';
 
 import {verifyOriginalPaper} from '../src/original-paper.mjs';
@@ -30,6 +30,31 @@ test('asistente contrasta catálogo central y comunica fallos o diferencias',asy
  const source=await loadAssistantRoster({fetcher:read({central:different}),subtle:webcrypto.subtle});
  assert.equal(source.status,'source_differs');assert.deepEqual(source.doc,JSON.parse(raw));
  await assert.rejects(()=>loadAssistantRoster({fetcher:read({origin:null,central:null}),subtle:webcrypto.subtle}));
+});
+test('caché pública: conserva instantánea admitida, muestra fecha y rechaza alteraciones',async()=>{
+ const raw=await readFile(new URL('../data/competition-roster.json',import.meta.url));
+ const sha=createHash('sha256').update(raw).digest('hex');
+ const manifest={schema:'idealab.dataset.snapshot.v1',dataset_id:'midas.algorithms.coverage',
+  canonical_source:'https://raw.githubusercontent.com/idealab2026/laboratorio-cuantitativo/main/data/competition-roster.json',
+  sha256:sha,records:64,snapshot:`snapshots/${sha}.json`};
+ const online=async url=>url.endsWith('manifest.json')?new Response(JSON.stringify(manifest)):new Response(raw);
+ const offline=async()=>{throw Error('offline')};
+ const data=new Map(),storage={getItem:k=>data.get(k),setItem:(k,v)=>data.set(k,v)};
+ const selected=await loadAssistantRoster({fetcher:online,subtle:webcrypto.subtle,storage,now:()=>1796080000000});
+ assert.equal(selected.status,'central_verified');
+ const saved=await loadAssistantRoster({fetcher:offline,subtle:webcrypto.subtle,storage});
+ assert.equal(saved.status,'offline_cache');assert.deepEqual(saved.doc,JSON.parse(raw));
+ assert.match(saved.notice,/fecha de guardado registrada en este dispositivo/);
+ assert.match(saved.notice,/No se ha podido comprobar el origen ahora/);
+ const key=[...data.keys()][0],record=JSON.parse(data.get(key));
+ record.text+=' ';data.set(key,JSON.stringify(record));
+ await assert.rejects(()=>loadAssistantRoster({fetcher:offline,subtle:webcrypto.subtle,storage}));
+ record.sha=createHash('sha256').update(record.text).digest('hex');data.set(key,JSON.stringify(record));
+ await assert.rejects(()=>loadAssistantRoster({fetcher:offline,subtle:webcrypto.subtle,storage}));
+ assert.equal(assistantStorage({get localStorage(){throw Error('blocked')}}),null);
+ const denied={getItem(){throw Error('blocked')},setItem(){throw Error('blocked')}};
+ assert.equal((await loadAssistantRoster({fetcher:online,subtle:webcrypto.subtle,storage:denied})).status,'central_verified');
+ await assert.rejects(()=>loadAssistantRoster({fetcher:offline,subtle:webcrypto.subtle,storage:denied}));
 });
 test('consultas de sesión y operaciones no se confunden con listas de estrategias',()=>{
  assert.equal(sessionIntent('como ha ido el dia de ayer en la competición'),'summary');

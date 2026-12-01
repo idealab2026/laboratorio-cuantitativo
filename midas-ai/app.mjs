@@ -1,4 +1,4 @@
-import {buildCorpus,selectSources,structuredAnswer,technicalAnswer,referenceContext,loadAssistantRoster} from './retrieval.mjs?v=202611300001';
+import {buildCorpus,selectSources,structuredAnswer,technicalAnswer,referenceContext,loadAssistantRoster,assistantStorage} from './retrieval.mjs?v=202612010001';
 import {isCompetitionListQuestion,competitionAnswer,competitionRankingIntent,fetchRankingEvidence,rankingAnswer,rankingEntity,sessionIntent,sessionDate,sessionEvidence,sessionAnswer,sessionPerformance,asksForCertainFuture} from './competition.mjs?v=202611280004';
 import {verifyOriginalPaper} from '../src/original-paper.mjs';
 const $ = id => document.getElementById(id);
@@ -6,7 +6,7 @@ const load = $('load'), input = $('question'), send = $('send'), status = $('sta
 let corpus, worker, pendingSources=[], pendingFallback='', previous=null, pageContext=null, pageRequest=null, queued=null, ready=false, loading=false, busy=false;
 async function getRoster(){
   try{
-    const selected=await loadAssistantRoster();
+    const selected=await loadAssistantRoster({storage:assistantStorage()});
     $('roster-origin').textContent=selected.notice;
     document.documentElement.dataset.rosterOrigin=selected.status;
     return selected.doc;

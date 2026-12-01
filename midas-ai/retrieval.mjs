@@ -1,14 +1,23 @@
 import {algorithmTheory} from '../src/algorithm-detail.mjs?v=202611270002';
 import {loadRoster} from '../src/central-roster.mjs';
 // Public sources only. Retrieval and exact numeric summaries are independent of generation.
-export async function loadAssistantRoster({fetcher=globalThis.fetch,subtle=globalThis.crypto?.subtle}={}) {
+// Only the separately reviewed public snapshot is allowed when both sources fail.
+const APPROVED_OFFLINE_SHA='8f0a47de693283143409febc8f0c441a827827d09151b80a82f48399d6060068';
+export function assistantStorage(scope=globalThis) {
+  try{return scope.localStorage??null;}catch{return null;}
+}
+export async function loadAssistantRoster({fetcher=globalThis.fetch,subtle=globalThis.crypto?.subtle,storage=null,now=Date.now}={}) {
   const adapted=(url,options)=>fetcher(url==='./data/competition-roster.json'?'../data/competition-roster.json':url,{...options,credentials:'omit'});
-  const result=await loadRoster({fetcher:adapted,subtle});
+  const result=await loadRoster({fetcher:adapted,subtle,storage,now});
+  if(result.status==='offline_cache'&&result.sha!==APPROVED_OFFLINE_SHA)throw Error('Copia local no admitida.');
+  const saved=result.status==='offline_cache'?new Date(result.savedAt):null;
+  const stamp=saved&&Number.isFinite(saved.getTime())?saved.toISOString().replace('T',' ').replace('Z',' UTC'):'fecha desconocida';
   const notice={
     central_verified:'Catálogo de estrategias: copia central contrastada con MIDAS.',
     central_unconfirmed:'Catálogo central contrastado por huella; origen MIDAS no disponible y antigüedad no confirmada.',
     origin_only:'Catálogo de estrategias: fuente de MIDAS; copia central no disponible o no verificable.',
     source_differs:'Catálogo de estrategias: fuente de MIDAS; la copia central difiere.',
+    offline_cache:`Copia local comprobada por huella; fecha de guardado registrada en este dispositivo: ${stamp}. No se ha podido comprobar el origen ahora.`,
   }[result.status];
   if(!notice)throw Error('Procedencia del catálogo desconocida.');
   return {...result,notice};
