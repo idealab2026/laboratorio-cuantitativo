@@ -293,6 +293,21 @@
       "issuer_amount": 0.6232,
       "vendor_rounding_decimals": 3,
       "amount_basis": "issuer_exact_vendor_rounded"
+    },
+    {
+      "ticker": "HUBB",
+      "kind": "cash_dividend",
+      "currency": "USD",
+      "amount": 1.52,
+      "vendor_ex_session": "2026-11-30",
+      "issuer_record_date": "2026-11-30",
+      "issuer_payment_date": "2026-12-15",
+      "verified_on": "2026-12-01",
+      "announced_on": "2026-10-23",
+      "source_url": "https://hubbell.gcs-web.com/news-releases/news-release-details/hubbell-incorporated-declares-7-dividend-increase-0",
+      "date_basis": "Issuer record date and cash amount agree with exact dated vendor event; normal ex-date under T+1 FINRA 11140(b)(1), corroborated by Morningstar and MarketBeat dividend histories.",
+      "date_rule_source": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/11140",
+      "recognition": "Existing paper ex-session dividend model; not actual cash payment."
     }
   ]
 }

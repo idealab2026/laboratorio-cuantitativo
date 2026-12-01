@@ -12,6 +12,7 @@ on:
   push:
     branches: [main]
     paths:
+      - 'market_data/corporate_action_reviews.json'
       - 'classic_sp500/passive_recover_cli.py'
       - '.github/workflows/classic_passive_recovery.yml'
   schedule:
@@ -57,53 +58,10 @@ jobs:
           python -m unittest discover -s classic_sp500/tests -v
           python -m unittest discover -s market_data/tests -v
           python -m unittest discover -s strategy_comparison/tests -v
-      # Exact incident review: the 27-Nov missing DRI/TRGP observations were
-      # recovered in a hash-linked source revision. No historical trade or
-      # decision may be synthesized. All held full bars must prove that no
-      # stop or target was crossed; any discrepancy keeps the book paused.
-      - name: Verify the three reviewed 27-Nov books before mark-only recovery
-        if: ${{ github.event_name == 'pull_request' || github.event_name == 'push' }}
-        run: |
-          python - <<'PY'
-          import json
-          from pathlib import Path
-          from market_data.revisions import load_effective
-          from classic_sp500.corporate_actions import required_claim_quotes
-          state=json.loads(Path("classic_sp500_state/ledger.json").read_text())
-          names=("bollinger_breakout_20","genetic_frozen","macd_12_26_9")
-          for name in names:
-              book=state["books"][name]
-              if not book.get("paused_missing_quotes"):
-                  continue
-              assert state["last_session"]=="2026-11-27"
-              assert book["equity"][-1]["date"]=="2026-11-25"
-              assert book["paused_missing_quotes"]["since"]=="2026-11-27"
-              assert not book["pending"], "Do not discard unresolved orders"
-              source=load_effective(Path("market_data/snapshots"),"2026-11-27")
-              assert "952532c05604e49bec51337708d9c93ee7aef60decf5cac4d1e92114f955aedd" in source["revision_hashes"]
-              bars=source["bars"]
-              assert (set(book["positions"]) | required_claim_quotes(book)) <= set(bars)
-              for ticker,pos in book["positions"].items():
-                  row=bars[ticker]
-                  assert not row["dividend"] and not row["split"]
-                  assert pos.get("stop") is None or row["low"] > pos["stop"], (name,ticker,"stop")
-                  assert pos.get("target") is None or row["high"] < pos["target"], (name,ticker,"target")
-              print(name, "exact full bars and no crossed stop/target")
-          PY
-          for book in bollinger_breakout_20 genetic_frozen macd_12_26_9; do
-            python strategy_comparison/inactive_recovery.py --engine classic --phase check --only-classic-book "$book"
-          done
-      - name: Recover reviewed 27-Nov NAV only, preserving historical fills
-        if: github.event_name == 'push'
-        run: |
-          for book in bollinger_breakout_20 genetic_frozen macd_12_26_9; do
-            python strategy_comparison/inactive_recovery.py --engine classic --phase recover --only-classic-book "$book"
-          done
-          python strategy_comparison/publish_state.py \
-            --message "Reconcile three reviewed 27-Nov classic NAVs, no historical fills" \
-            --path classic_sp500_state
+      # The one-shot 27-Nov active-book recovery completed successfully.
+      # Subsequent push/schedule recovery is passive-only unless explicitly reviewed.
       - name: Dry run recovery without touching paper state
-        if: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_run' }}
+        if: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_run' || github.event_name == 'push' }}
         env:
           RECOVERY_KIND: ${{ inputs.recovery_kind }}
         run: |
@@ -115,7 +73,7 @@ jobs:
             python classic_sp500/passive_recover_cli.py --phase check
           fi
       - name: Recover only verified passive marks in the existing ledger
-        if: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_run') }}
+        if: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_run' || github.event_name == 'push') }}
         env:
           RECOVERY_KIND: ${{ inputs.recovery_kind }}
         run: |
@@ -127,7 +85,7 @@ jobs:
             python classic_sp500/passive_recover_cli.py --phase recover
           fi
       - name: Publish only the canonical classical paper ledger
-        if: ${{ success() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_run') }}
+        if: ${{ success() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_run' || github.event_name == 'push') }}
         env:
           RECOVERY_KIND: ${{ inputs.recovery_kind }}
         run: |
