@@ -1,0 +1,222 @@
+{
+  "schema_version": 1,
+  "status": "machine_first_pass",
+  "reviewed_at_utc": "2026-12-01T05:12:36.363857+00:00",
+  "source_identity": "Buy The Dip YouTube channel",
+  "transport": {
+    "kind": "official_podcast_mirror",
+    "provider": "iVoox",
+    "guid": "https://www.ivoox.com/140299622",
+    "published_date": "2025-02-22",
+    "youtube_video_id": "c8GFOKB8c50",
+    "match_score": 1.0,
+    "audio_bytes_processed_transiently": 11829074
+  },
+  "models": {
+    "asr": {
+      "language": "es",
+      "language_probability": 1.0,
+      "duration_seconds": 1478.530625,
+      "word_count": 4366,
+      "segment_count": 259,
+      "model": "small"
+    },
+    "semantic": {
+      "repo": "Qwen/Qwen3-4B-GGUF",
+      "file": "Qwen3-4B-Q4_K_M.gguf"
+    }
+  },
+  "metadata": {
+    "video_id": "c8GFOKB8c50",
+    "youtube_url": "https://www.youtube.com/watch?v=c8GFOKB8c50",
+    "title": "Cómo INVERTIR en ORO en 2025",
+    "category": "sector_theme",
+    "guest_likely": false,
+    "podcast_guid": "https://www.ivoox.com/140299622",
+    "published_date": "2025-02-22",
+    "source": "official_podcast_mirror",
+    "match_score": 1.0
+  },
+  "analysis": {
+    "episode_summary": "El episodio analiza la estrategia de inversión en oro, destacando su valor a largo plazo y su tendencia de subida debido a la inflación y la oferta monetaria. Se sugiere aprovechar correcciones del oro para aumentar la exposición, considerando empresas mineras de diferentes estratos según el ciclo económico. Se menciona la importancia de evaluar ETFs físicos, analizar empresas de alto capitalización y considerar riesgos operativos bajos mediante royalties y streams. También se aborda la fase del ciclo del sector, el riesgo asociado a las etapas de exploración y construcción de activos, y la oportunidad de inversión en empresas de alta calidad durante momentos específicos del ciclo. Se destacan empresas como Londing Gold, con un historial de rendimiento sólido, aunque con errores de inversión en el pasado.",
+    "process": {
+      "idea_generation": [],
+      "quality": [],
+      "balance_sheet": [],
+      "valuation": [
+        "El oro tiene un riesgo de quiebra muy limitado, ya que su valor no puede caer a cero salvo en casos extremos como la desaparición de la tierra o la alquimia.",
+        "Se destaca la importancia de considerar la curva de la sonda para evaluar el precio de las acciones en función de la fase del ciclo del sector minero."
+      ],
+      "sizing": [
+        "El sector minero de oro está dividido en diferentes estratos, desde empresas de exploración (campesinos) hasta grandes empresas mineras (nobleza), con diferentes niveles de riesgo y potencial de rentabilidad.",
+        "Las empresas con activos de gran tamaño, como New Month, Acnico, y Barric, tienen una producción de oro significativa, pero enfrentan desafíos por la escasez de depósitos de oro de alta calidad y la diversificación hacia metales como el cobre."
+      ],
+      "cycle_macro": [
+        "El oro está en un ciclo alfaista, donde su precio se mantiene estable a pesar de la oferta constante, y su valor se mantiene estable debido a la inflación y la devaluación de las monedas.",
+        "Se explica que el precio de las acciones de minerales fluctúa según la fase del ciclo, como la exploración, la verificación de yacimientos y la producción comercial."
+      ],
+      "entry": [
+        "Se sugiere aprovechar las correcciones del oro para aumentar la exposición, aprovechando su tendencia a largo plazo de subida debido a la creciente oferta monetaria.",
+        "Se recomienda analizar las empresas mineras de alto capitalización, como New Month, Acnico, y Barric, que tienen activos diversificados, pero con un enfoque principal en el oro y la plata."
+      ],
+      "add_hold": [],
+      "exit": [
+        "Las empresas como Londing Gold, con un único activo en Ecuador, están en una fase de recompra de acciones y tienen un historial de rendimiento sólido, aunque con un error de inversión por no comprar suficientes acciones en 2023."
+      ],
+      "risk": [
+        "El oro tiene un riesgo de quiebra muy limitado, ya que su valor no puede caer a cero salvo en casos extremos como la desaparición de la tierra o la alquimia.",
+        "Las empresas de royalties y streams (como Franco Nevada) tienen un riesgo operativo muy bajo, ya que no operan directamente las minas, sino que se benefician de los royalties y streams de otras empresas mineras."
+      ],
+      "technical": [],
+      "management": [],
+      "mistakes": []
+    },
+    "candidate_rules": [
+      {
+        "rule": "paráfrasis compacta",
+        "scope": "hosts|uncertain_or_guest",
+        "confidence": 0.0,
+        "evidence_timestamps": [],
+        "automation_proxy": "variable/cálculo posible o null",
+        "cross_video_confirmation_required": true
+      }
+    ],
+    "contradictions_or_uncertainties": [],
+    "named_examples": [],
+    "automation_readiness": "medium"
+  },
+  "chunk_evidence": [
+    {
+      "chunk": 1,
+      "evidence": [
+        {
+          "stage": "valuation",
+          "paraphrase": "El oro ha experimentado un aumento significativo en los últimos años, superando al índice S&P 500 y alcanzando precios cercanos a los 3000 dólares por onza.",
+          "timestamp": "00:02:23",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "El oro tiene un riesgo de quiebra muy limitado, ya que su valor no puede caer a cero salvo en casos extremos como la desaparición de la tierra o la alquimia.",
+          "timestamp": "00:04:54",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Se sugiere aprovechar las correcciones del oro para aumentar la exposición, aprovechando su tendencia a largo plazo de subida debido a la creciente oferta monetaria.",
+          "timestamp": "00:03:29",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "El oro está en un ciclo alfaista, donde su precio se mantiene estable a pesar de la oferta constante, y su valor se mantiene estable debido a la inflación y la devaluación de las monedas.",
+          "timestamp": "00:05:10",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "sizing",
+          "paraphrase": "El sector minero de oro está dividido en diferentes estratos, desde empresas de exploración (campesinos) hasta grandes empresas mineras (nobleza), con diferentes niveles de riesgo y potencial de rentabilidad.",
+          "timestamp": "00:07:20",
+          "scope": "hosts",
+          "confidence": 0.5,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis aborda la estrategia de inversión en oro, destacando su valor y tendencias a largo plazo, sugiriendo la exposición a empresas mineras de diferentes estratos según el ciclo económico. Se menciona la posibilidad de aprovechar correcciones del oro y la importancia de la oferta monetaria en su valor. Se sugiere una estrategia basada en la pirámide de estratos dentro del sector minero, con diferentes niveles de riesgo y potencial de rentabilidad."
+    },
+    {
+      "chunk": 2,
+      "evidence": [
+        {
+          "stage": "valuation",
+          "paraphrase": "El speaker destaca la importancia de leer el prospecto de un ETF físico para entender cómo se valora y gestionan las reservas de oro.",
+          "timestamp": "00:10:46",
+          "scope": "hosts",
+          "confidence": 0.9
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Se recomienda analizar las empresas mineras de alto capitalización, como New Month, Acnico, y Barric, que tienen activos diversificados, pero con un enfoque principal en el oro y la plata.",
+          "timestamp": "00:10:53",
+          "scope": "hosts",
+          "confidence": 0.8
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Las empresas de royalties y streams (como Franco Nevada) tienen un riesgo operativo muy bajo, ya que no operan directamente las minas, sino que se benefician de los royalties y streams de otras empresas mineras.",
+          "timestamp": "00:14:45",
+          "scope": "hosts",
+          "confidence": 0.7
+        },
+        {
+          "stage": "sizing",
+          "paraphrase": "Las empresas con activos de gran tamaño, como New Month, Acnico, y Barric, tienen una producción de oro significativa, pero enfrentan desafíos por la escasez de depósitos de oro de alta calidad y la diversificación hacia metales como el cobre.",
+          "timestamp": "00:13:30",
+          "scope": "hosts",
+          "confidence": 0.6
+        },
+        {
+          "stage": "exit",
+          "paraphrase": "Las empresas como Londing Gold, con un único activo en Ecuador, están en una fase de recompra de acciones y tienen un historial de rendimiento sólido, aunque con un error de inversión por no comprar suficientes acciones en 2023.",
+          "timestamp": "00:19:48",
+          "scope": "hosts",
+          "confidence": 0.5
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El speaker analiza estrategias de inversión en el sector del oro, destacando la importancia de evaluar ETFs físicos, analizar empresas mineras de alto capitalización, considerar riesgos operativos bajos mediante royalties y streams, evaluar el tamaño de los activos y la producción de oro, y revisar oportunidades de inversión en empresas con un único activo, como Londing Gold, que tienen un historial de rendimiento sólido pero con errores de inversión en el pasado."
+    },
+    {
+      "chunk": 3,
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "El inversor menciona que no entiende por qué aún no se ha lanzado una oferta de compra para una empresa de alta calidad, sugiriendo que podría ser un momento adecuado para invertir.",
+          "timestamp": "00:20:27",
+          "scope": "hosts",
+          "confidence": 0.8
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Se destaca la importancia de considerar la curva de la sonda para evaluar el precio de las acciones en función de la fase del ciclo del sector minero.",
+          "timestamp": "00:21:38",
+          "scope": "hosts",
+          "confidence": 0.7
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Se señala que las empresas de exploración tienen un alto riesgo operativo durante la fase de construcción del activo, pero puede ser un momento interesante para invertir.",
+          "timestamp": "00:22:21",
+          "scope": "hosts",
+          "confidence": 0.6
+        },
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "Se explica que el precio de las acciones de minerales fluctúa según la fase del ciclo, como la exploración, la verificación de yacimientos y la producción comercial.",
+          "timestamp": "00:21:43",
+          "scope": "hosts",
+          "confidence": 0.7
+        },
+        {
+          "stage": "sizing",
+          "paraphrase": "Se menciona que las empresas de oro de alta calidad pueden generar beneficios y dividendos, lo que influye en su valoración y potencial de crecimiento.",
+          "timestamp": "00:20:44",
+          "scope": "hosts",
+          "confidence": 0.6
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento aborda la estrategia de inversión en empresas mineras, destacando la importancia de evaluar las fases del ciclo del sector, el riesgo asociado a las etapas de exploración y construcción de activos, y la oportunidad de inversión en empresas de alta calidad durante momentos específicos del ciclo. Se sugiere considerar la curva de la sonda para tomar decisiones de inversión basadas en la fase del ciclo económico."
+    }
+  ],
+  "copyright_note": "No audio or verbatim transcript is persisted; only derived paraphrases."
+}
