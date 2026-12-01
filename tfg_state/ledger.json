@@ -62,8 +62,25 @@
     "closed_trade": null,
     "engine": "tfg_ahp_forward_observed_v1",
     "entry_date": "2026-11-30",
-    "equity_marks": [],
-    "last_mark_session": "2026-11-27",
+    "equity_marks": [
+      {
+        "date": "2026-11-30",
+        "nav": 95761.0475233707,
+        "return_pct": -0.9004048092986161,
+        "source_identity": {
+          "effective_sha256": "4ab47c3f4ec9c4f1ebe70084cb1e32c110904b83d16e5e06699eae9fadcc8105",
+          "hash": "0b231e2f4f1db402c8135fdec26ae7a5e60c1d9463984985d1aa81f4a3b6b691",
+          "independent_symbols": [],
+          "missing": [],
+          "recovered_bar_methods": {},
+          "revision_hashes": [
+            "4ab47c3f4ec9c4f1ebe70084cb1e32c110904b83d16e5e06699eae9fadcc8105"
+          ],
+          "status": "common_raw_primary"
+        }
+      }
+    ],
+    "last_mark_session": "2026-11-30",
     "nav_before": 96631.11876400081,
     "operations": [
       {

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-01T02:39:37.875545+00:00",
+  "generated_at_utc": "2026-12-01T02:53:49.175458+00:00",
   "principle": "Comparar rentabilidad acumulada y riesgo observado; no ordenar carteras con distintas fechas de inicio o supuestos de ejecución.",
   "counts": {
     "paper_with_diary": 18,
@@ -5020,11 +5020,11 @@
       "group": "tfg_demo_adaptado",
       "status": "demo_con_diario",
       "first_session": "2026-10-02",
-      "last_session": "2026-11-27",
+      "last_session": "2026-11-30",
       "initial_capital": 100000.0,
-      "last_equity": 96631.11876400081,
-      "return_pct": -3.368881,
-      "day_return_pct": 1.441149,
+      "last_equity": 95761.0475233707,
+      "return_pct": -4.238952,
+      "day_return_pct": -0.900405,
       "currency": "USD",
       "equity_history": [
         {
@@ -5062,6 +5062,10 @@
         {
           "date": "2026-11-27",
           "nav": 96631.11876400081
+        },
+        {
+          "date": "2026-11-30",
+          "nav": 95761.0475233707
         }
       ],
       "note": "TFG/AHP USD: posiciones paper observadas a la apertura; NAV solo desde cierres exactos verificados; stop semanal ejecutable en próxima apertura.",
@@ -5087,7 +5091,7 @@
       "comparison_universe_id": "SP500_2026-09-29_503",
       "comparison_universe_symbols": 503,
       "comparison_exclusion_reason": null,
-      "risk_observations": 9,
+      "risk_observations": 10,
       "annualized_volatility_pct": null,
       "max_drawdown_pct": -4.741695,
       "sharpe_0rf": null
