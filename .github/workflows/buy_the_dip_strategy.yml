@@ -60,6 +60,31 @@ jobs:
           python -m py_compile buy_the_dip_strategy/*.py strategy_comparison/report.py
           python -m unittest discover -s buy_the_dip_strategy/tests -v
           python -m unittest discover -s strategy_comparison/tests -v
+      - name: Verify the recorded monthly signal against its actual immutable source prefix
+        if: github.event_name == 'push'
+        run: |
+          python - <<'PY'
+          import sys
+          sys.path.insert(0, "buy_the_dip_strategy")
+          import run as runner
+          from engine import advance, digest
+          config = runner._read("buy_the_dip_strategy/config.json")
+          state = runner._read("buy_the_dip_state/ledger.json")
+          day = state["last_session"]
+          if day and state.get("last_signal_session") == day:
+              symbols, _, _ = runner.load_universe(config["universe_file"])
+              benchmark = config["benchmark_ticker"]
+              bars, info = runner.canonical(day, set(symbols) | {benchmark},
+                                            runner.ROOT / "market_data/snapshots")
+              expected = state["market_hashes"][day]
+              bars, info = runner._recorded_bars(day, bars, info, expected)
+              assert digest(bars) == expected
+              replay, changed = advance(config, bars, day, bars[benchmark]["close"], state=state)
+              assert not changed and replay == state
+              print("Recorded monthly signal reproduced as no-op:", day, info["status"])
+          else:
+              print("No recorded monthly signal on latest ledger date; fixture tests cover replay.")
+          PY
       - name: Require the published common XNYS source before accounting
         if: ${{ inputs.common_capture || github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.record_session) }}
         run: python market_data/health.py --eligible

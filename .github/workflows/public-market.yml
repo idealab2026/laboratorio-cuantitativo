@@ -129,11 +129,17 @@ jobs:
           git config user.name "Idea Lab"
           git config user.email "350414243+idealab2026@users.noreply.github.com"
           git add -- data/public-paper-book.json data/classic-503-book.json data/monthly-paper-book.json data/institutional-paper-feed.json
+          base="$(git rev-parse HEAD)"
           git commit -m "Record independent prospective MIDAS paper reference books"
           # Rebase only unrelated concurrent writes; a conflicting signed book
           # must fail closed instead of silently choosing either version.
           for attempt in 1 2 3 4 5 6 7 8; do
             git fetch origin main
+            # A different signed-state transaction must never be text-merged.
+            if ! git diff --quiet "$base" origin/main -- data/public-paper-book.json data/classic-503-book.json data/monthly-paper-book.json data/institutional-paper-feed.json; then
+              echo "::error::Signed state changed upstream; stop rather than merge accounting"
+              exit 1
+            fi
             git rebase origin/main
             if git push origin HEAD:main; then
               exit 0
