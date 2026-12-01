@@ -130,4 +130,15 @@ jobs:
           git config user.email "350414243+idealab2026@users.noreply.github.com"
           git add -- data/public-paper-book.json data/classic-503-book.json data/monthly-paper-book.json data/institutional-paper-feed.json
           git commit -m "Record independent prospective MIDAS paper reference books"
-          git push origin HEAD:main
+          # Rebase only unrelated concurrent writes; a conflicting signed book
+          # must fail closed instead of silently choosing either version.
+          for attempt in 1 2 3 4 5 6 7 8; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            sleep "$attempt"
+          done
+          echo "::error::Signed institutional books could not be published after retries"
+          exit 1
