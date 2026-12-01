@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-01T00:02:06.104295+00:00",
+  "generated_at_utc": "2026-12-01T00:02:13.133900+00:00",
   "principle": "Comparar rentabilidad acumulada y riesgo observado; no ordenar carteras con distintas fechas de inicio o supuestos de ejecución.",
   "counts": {
     "paper_with_diary": 18,
@@ -5099,11 +5099,11 @@
       "group": "capital_cycle_demo",
       "status": "demo_con_diario",
       "first_session": "2026-09-30",
-      "last_session": "2026-11-27",
+      "last_session": "2026-11-30",
       "initial_capital": 100000.0,
-      "last_equity": 102656.14913919673,
-      "return_pct": 2.656149,
-      "day_return_pct": 2.155427,
+      "last_equity": 101547.31702262294,
+      "return_pct": 1.547317,
+      "day_return_pct": -1.080142,
       "currency": "USD",
       "equity_history": [
         {
@@ -5273,11 +5273,15 @@
         {
           "date": "2026-11-27",
           "nav": 102656.14913919673
+        },
+        {
+          "date": "2026-11-30",
+          "nav": 101547.31702262294
         }
       ],
       "note": "Capital Cycle v1: underinvestment multianual + calidad + valoración normalizada + confirmación 6/12 meses; rebalance mensual y fills next-open.",
-      "activity_state": "active",
-      "activity_label": "12 posiciones abiertas",
+      "activity_state": "active_pending",
+      "activity_label": "12 posiciones · 4 órdenes pendientes",
       "activity_tickers": [
         "ADI",
         "CF",
@@ -5293,15 +5297,15 @@
         "SWKS"
       ],
       "open_positions_count": 12,
-      "pending_orders_count": 0,
+      "pending_orders_count": 4,
       "comparison_eligible": true,
       "comparison_universe_id": "SP500_2026-09-29_503",
       "comparison_universe_symbols": 503,
       "comparison_exclusion_reason": null,
-      "risk_observations": 42,
-      "annualized_volatility_pct": 20.793821,
+      "risk_observations": 43,
+      "annualized_volatility_pct": 20.731771,
       "max_drawdown_pct": -9.306956,
-      "sharpe_0rf": 0.876679
+      "sharpe_0rf": 0.545762
     },
     {
       "id": "buy_the_dip_corpus_2026_v0",
