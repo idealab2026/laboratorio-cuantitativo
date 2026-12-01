@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-01T00:02:13.133900+00:00",
+  "generated_at_utc": "2026-12-01T00:02:41.061670+00:00",
   "principle": "Comparar rentabilidad acumulada y riesgo observado; no ordenar carteras con distintas fechas de inicio o supuestos de ejecución.",
   "counts": {
     "paper_with_diary": 18,
@@ -7965,9 +7965,9 @@
     }
   ],
   "market_data": {
-    "age_seconds": 138000,
-    "captured_at_utc": "2026-11-27T23:53:22+00:00",
-    "checked_at_utc": "2026-11-29T14:13:22.441891+00:00",
+    "age_seconds": 184,
+    "captured_at_utc": "2026-11-30T23:59:35+00:00",
+    "checked_at_utc": "2026-12-01T00:02:39.697347+00:00",
     "consumers": {
       "buy_the_dip_strategy": {
         "ledger_status": "observed",
@@ -7975,7 +7975,7 @@
         "paused_books": 0,
         "updated_books": 1,
         "valuation_sessions": {
-          "buy_the_dip_strategy": "2026-11-27"
+          "buy_the_dip_strategy": "2026-11-30"
         },
         "workflow_outcome": "success"
       },
@@ -7985,49 +7985,57 @@
         "paused_books": 0,
         "updated_books": 1,
         "valuation_sessions": {
-          "capital_cycle": "2026-11-27"
+          "capital_cycle": "2026-11-30"
         },
         "workflow_outcome": "success"
       },
       "classic_sp500": {
         "ledger_status": "observed",
-        "paused_book_ids": [],
-        "paused_books": 0,
-        "updated_books": 9,
+        "paused_book_ids": [
+          "buy_hold_equal_weight"
+        ],
+        "paused_books": 1,
+        "updated_books": 8,
         "valuation_sessions": {
-          "benchmark_spy": "2026-11-27",
-          "bollinger_breakout_20": "2026-11-27",
+          "benchmark_spy": "2026-11-30",
+          "bollinger_breakout_20": "2026-11-30",
           "buy_hold_equal_weight": "2026-11-27",
-          "ema_rsi_fixed": "2026-11-27",
-          "genetic_frozen": "2026-11-27",
-          "macd_12_26_9": "2026-11-27",
-          "rsi_reversion_14": "2026-11-27",
-          "turtle_20_10_long": "2026-11-27",
-          "turtle_55_20_long": "2026-11-27"
+          "ema_rsi_fixed": "2026-11-30",
+          "genetic_frozen": "2026-11-30",
+          "macd_12_26_9": "2026-11-30",
+          "rsi_reversion_14": "2026-11-30",
+          "turtle_20_10_long": "2026-11-30",
+          "turtle_55_20_long": "2026-11-30"
         },
-        "workflow_outcome": "failure"
+        "workflow_outcome": "success"
       },
       "timesfm_daily": {
         "ledger_status": "observed",
-        "paused_book_ids": [],
-        "paused_books": 0,
-        "updated_books": 2,
+        "paused_book_ids": [
+          "benchmark_spy",
+          "timesfm"
+        ],
+        "paused_books": 2,
+        "updated_books": 0,
         "valuation_sessions": {
           "benchmark_spy": "2026-11-27",
           "timesfm": "2026-11-27"
         },
-        "workflow_outcome": "success"
+        "workflow_outcome": "failure"
       },
       "timesfm_one_day": {
         "ledger_status": "observed",
-        "paused_book_ids": [],
-        "paused_books": 0,
-        "updated_books": 2,
+        "paused_book_ids": [
+          "benchmark_spy",
+          "timesfm_daily"
+        ],
+        "paused_books": 2,
+        "updated_books": 0,
         "valuation_sessions": {
           "benchmark_spy": "2026-11-27",
           "timesfm_daily": "2026-11-27"
         },
-        "workflow_outcome": "success"
+        "workflow_outcome": "failure"
       },
       "weekly_ml_daily": {
         "ledger_status": "observed",
@@ -8035,28 +8043,28 @@
         "paused_books": 0,
         "updated_books": 9,
         "valuation_sessions": {
-          "arima_return": "2026-11-27",
-          "benchmark_rsp": "2026-11-27",
-          "benchmark_spy": "2026-11-27",
-          "ensemble_consensus": "2026-11-27",
-          "lgbm_direction": "2026-11-27",
-          "lgbm_ranker": "2026-11-27",
-          "lgbm_return": "2026-11-27",
-          "lstm_return": "2026-11-27",
-          "mlp_return": "2026-11-27"
+          "arima_return": "2026-11-30",
+          "benchmark_rsp": "2026-11-30",
+          "benchmark_spy": "2026-11-30",
+          "ensemble_consensus": "2026-11-30",
+          "lgbm_direction": "2026-11-30",
+          "lgbm_ranker": "2026-11-30",
+          "lgbm_return": "2026-11-30",
+          "lstm_return": "2026-11-30",
+          "mlp_return": "2026-11-30"
         },
         "workflow_outcome": "success"
       }
     },
     "coverage": {
-      "frozen_constituents_observed": 489,
-      "missing": 14,
-      "observed": 490,
+      "frozen_constituents_observed": 488,
+      "missing": 15,
+      "observed": 489,
       "requested": 504
     },
-    "effective_sha256": "b58c14700e85d2a9b67875ba82084094cdceba04e3262baeeb281824f0b9d7ef",
+    "effective_sha256": "4ab47c3f4ec9c4f1ebe70084cb1e32c110904b83d16e5e06699eae9fadcc8105",
     "engine_health": "not_assessed",
-    "expected_session": "2026-11-27",
+    "expected_session": "2026-11-30",
     "market": "XNYS",
     "missing_symbols": [
       "AVB",
@@ -8071,21 +8079,30 @@
       "K",
       "KVUE",
       "MMC",
+      "SYF",
       "WBA",
       "WBD"
     ],
-    "pipeline_checked_at_utc": "2026-11-28T02:22:34.758637+00:00",
     "policy": "common_raw_daily_primary",
-    "reconciled_at_utc": "2026-11-29T14:13:22.441891+00:00",
-    "recovered_bar_methods": {},
-    "recovery_run_id": "46271532559",
+    "recovered_bar_methods": {
+      "ADM": "yahoo_regular_range_daily_ocv_v1",
+      "AON": "yahoo_regular_range_daily_ocv_v1",
+      "EXR": "yahoo_regular_range_daily_ocv_v1",
+      "GLW": "yahoo_regular_range_daily_ocv_v1",
+      "GPN": "yahoo_regular_range_daily_ocv_v1",
+      "KMX": "yahoo_regular_range_daily_ocv_v1",
+      "MTB": "yahoo_regular_range_daily_ocv_v1",
+      "OTIS": "yahoo_regular_range_daily_ocv_v1",
+      "UBER": "yahoo_regular_range_daily_ocv_v1",
+      "V": "yahoo_regular_range_daily_ocv_v1",
+      "WST": "yahoo_regular_range_daily_ocv_v1"
+    },
     "revision_hashes": [
-      "952532c05604e49bec51337708d9c93ee7aef60decf5cac4d1e92114f955aedd",
-      "b58c14700e85d2a9b67875ba82084094cdceba04e3262baeeb281824f0b9d7ef"
+      "4ab47c3f4ec9c4f1ebe70084cb1e32c110904b83d16e5e06699eae9fadcc8105"
     ],
-    "run_id": "46097490860",
+    "run_id": "46541174028",
     "schema": "midas.xnys_source_health.v1",
-    "sha256": "347f886dd57d385169e35967cba083cf21f138e94aa25599e25cf28324c202da",
+    "sha256": "0b231e2f4f1db402c8135fdec26ae7a5e60c1d9463984985d1aa81f4a3b6b691",
     "status": "snapshot_verified",
     "trigger_event": "schedule"
   }
