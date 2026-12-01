@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-01T00:00:17.136673+00:00",
+  "generated_at_utc": "2026-12-01T00:02:01.226956+00:00",
   "principle": "Comparar rentabilidad acumulada y riesgo observado; no ordenar carteras con distintas fechas de inicio o supuestos de ejecución.",
   "counts": {
     "paper_with_diary": 18,
@@ -683,7 +683,7 @@
       "initial_capital": 100000.0,
       "last_equity": 102544.00674887864,
       "return_pct": 2.544007,
-      "day_return_pct": 0.982487,
+      "day_return_pct": null,
       "currency": "USD",
       "equity_history": [
         {
@@ -819,11 +819,11 @@
           "nav": 102544.00674887864
         }
       ],
-      "note": "Nueva campaña S&P500 503 símbolos; las carteras originales de 8 títulos se conservan históricas y no transfieren NAV ni operaciones. Derecho de cobro pendiente; referencia temporal OCC, no importe final de liquidación.",
+      "note": "Nueva campaña S&P500 503 símbolos; las carteras originales de 8 títulos se conservan históricas y no transfieren NAV ni operaciones. Derecho de cobro pendiente; referencia temporal OCC, no importe final de liquidación. Valoración conservada exclusivamente hasta 2026-11-27; operaciones sin actualizar.",
       "evaluated_universe_symbols": 488,
       "eligible_universe_symbols": 503,
       "activity_state": "active",
-      "activity_label": "489 posiciones abiertas · Inactividad sin operaciones: 2026-11-02, 2026-11-03 · Primera apertura posible (condicionada): 2026-11-05 · CANJE CON VALORACIÓN PROVISIONAL; cobro separado del efectivo",
+      "activity_label": "VALORACIÓN PAUSADA · falta cotización; 489 posiciones abiertas · Inactividad sin operaciones: 2026-11-02, 2026-11-03 · Primera apertura posible (condicionada): 2026-11-05 · CANJE CON VALORACIÓN PROVISIONAL; cobro separado del efectivo",
       "activity_tickers": [
         "A",
         "AAPL",
@@ -869,7 +869,7 @@
         "2026-11-25",
         "2026-11-27"
       ],
-      "data_quality_status": "provisional_corporate_receivable",
+      "data_quality_status": "held_quote_unavailable",
       "comparison_eligible": false,
       "comparison_universe_id": null,
       "comparison_universe_symbols": null,
@@ -887,11 +887,11 @@
       "status": "demo_con_diario",
       "classic_sp500_cohort": true,
       "first_session": "2026-10-12",
-      "last_session": "2026-11-27",
+      "last_session": "2026-11-30",
       "initial_capital": 100000.0,
-      "last_equity": 102003.805397644,
-      "return_pct": 2.003805,
-      "day_return_pct": 0.097645,
+      "last_equity": 101024.67874625542,
+      "return_pct": 1.024679,
+      "day_return_pct": -0.959892,
       "currency": "USD",
       "equity_history": [
         {
@@ -1025,13 +1025,17 @@
         {
           "date": "2026-11-27",
           "nav": 102003.805397644
+        },
+        {
+          "date": "2026-11-30",
+          "nav": 101024.67874625542
         }
       ],
       "note": "Nueva campaña S&P500 503 símbolos; las carteras originales de 8 títulos se conservan históricas y no transfieren NAV ni operaciones. Reconciliación registrada con retraso sobre órdenes previamente fijadas y OHLC común exacto; no acredita una ejecución puntual.",
       "evaluated_universe_symbols": 488,
       "eligible_universe_symbols": 503,
-      "activity_state": "active",
-      "activity_label": "7 posiciones abiertas · Inactividad sin operaciones: 2026-11-03, 2026-11-04, 2026-11-18, 2026-11-19, 2026-11-20 · Primera apertura posible (condicionada): 2026-11-23 · Cálculo tardío: 2026-11-04",
+      "activity_state": "active_pending",
+      "activity_label": "7 posiciones · 1 orden paper para próxima apertura · Inactividad sin operaciones: 2026-11-03, 2026-11-04, 2026-11-18, 2026-11-19, 2026-11-20 · Primera apertura posible (condicionada): 2026-11-23 · Cálculo tardío: 2026-11-04",
       "activity_tickers": [
         "BF-B",
         "CNP",
@@ -1039,10 +1043,11 @@
         "DOC",
         "EXPD",
         "RSG",
-        "YUM"
+        "YUM",
+        "MOS"
       ],
       "open_positions_count": 7,
-      "pending_orders_count": 0,
+      "pending_orders_count": 1,
       "inactive_sessions": [
         "2026-11-03",
         "2026-11-04",
@@ -1061,10 +1066,10 @@
       "comparison_universe_id": "SP500_2026-09-29_503",
       "comparison_universe_symbols": 503,
       "comparison_exclusion_reason": null,
-      "risk_observations": 33,
-      "annualized_volatility_pct": 20.024986,
+      "risk_observations": 34,
+      "annualized_volatility_pct": 19.913893,
       "max_drawdown_pct": -6.963268,
-      "sharpe_0rf": 0.87657
+      "sharpe_0rf": 0.48666
     },
     {
       "id": "classic_sp500_genetic_frozen",
@@ -1074,11 +1079,11 @@
       "status": "demo_con_diario",
       "classic_sp500_cohort": true,
       "first_session": "2026-10-12",
-      "last_session": "2026-11-27",
+      "last_session": "2026-11-30",
       "initial_capital": 100000.0,
-      "last_equity": 108586.17108170602,
-      "return_pct": 8.586171,
-      "day_return_pct": -0.227313,
+      "last_equity": 107856.95326273683,
+      "return_pct": 7.856953,
+      "day_return_pct": -0.671557,
       "currency": "USD",
       "equity_history": [
         {
@@ -1212,13 +1217,17 @@
         {
           "date": "2026-11-27",
           "nav": 108586.17108170602
+        },
+        {
+          "date": "2026-11-30",
+          "nav": 107856.95326273683
         }
       ],
       "note": "Nueva campaña S&P500 503 símbolos; las carteras originales de 8 títulos se conservan históricas y no transfieren NAV ni operaciones. Derecho de cobro pendiente; referencia temporal OCC, no importe final de liquidación.",
       "evaluated_universe_symbols": 488,
       "eligible_universe_symbols": 503,
-      "activity_state": "active",
-      "activity_label": "7 posiciones abiertas · Inactividad sin operaciones: 2026-11-02, 2026-11-03, 2026-11-04, 2026-11-05, 2026-11-06, 2026-11-09, 2026-11-10, 2026-11-11, 2026-11-12, 2026-11-13, 2026-11-16, 2026-11-17, 2026-11-18, 2026-11-27 · Primera apertura posible (condicionada): 2026-11-30 · CANJE CON VALORACIÓN PROVISIONAL; cobro separado del efectivo",
+      "activity_state": "active_pending",
+      "activity_label": "7 posiciones · 1 orden paper para próxima apertura · Inactividad sin operaciones: 2026-11-02, 2026-11-03, 2026-11-04, 2026-11-05, 2026-11-06, 2026-11-09, 2026-11-10, 2026-11-11, 2026-11-12, 2026-11-13, 2026-11-16, 2026-11-17, 2026-11-18, 2026-11-27 · Primera apertura posible (condicionada): 2026-11-30 · CANJE CON VALORACIÓN PROVISIONAL; cobro separado del efectivo",
       "activity_tickers": [
         "ABT",
         "DRI",
@@ -1226,10 +1235,11 @@
         "LH",
         "SJM",
         "TJX",
-        "WELL"
+        "WELL",
+        "MOS"
       ],
       "open_positions_count": 7,
-      "pending_orders_count": 0,
+      "pending_orders_count": 1,
       "inactive_sessions": [
         "2026-11-02",
         "2026-11-03",
@@ -1269,17 +1279,18 @@
         "2026-11-23",
         "2026-11-24",
         "2026-11-25",
-        "2026-11-27"
+        "2026-11-27",
+        "2026-11-30"
       ],
       "data_quality_status": "provisional_corporate_receivable",
       "comparison_eligible": false,
       "comparison_universe_id": null,
       "comparison_universe_symbols": null,
       "comparison_exclusion_reason": "Canje con valoración provisional de un derecho de cobro; excluido de comparación certificada",
-      "risk_observations": 33,
-      "annualized_volatility_pct": 20.844192,
+      "risk_observations": 34,
+      "annualized_volatility_pct": 20.678867,
       "max_drawdown_pct": -3.264846,
-      "sharpe_0rf": 3.21605
+      "sharpe_0rf": 2.895532
     },
     {
       "id": "classic_sp500_macd_12_26_9",
@@ -1289,11 +1300,11 @@
       "status": "demo_con_diario",
       "classic_sp500_cohort": true,
       "first_session": "2026-10-12",
-      "last_session": "2026-11-27",
+      "last_session": "2026-11-30",
       "initial_capital": 100000.0,
-      "last_equity": 99603.87752396222,
-      "return_pct": -0.396122,
-      "day_return_pct": -0.549494,
+      "last_equity": 99252.61735873907,
+      "return_pct": -0.747383,
+      "day_return_pct": -0.352657,
       "currency": "USD",
       "equity_history": [
         {
@@ -1427,23 +1438,29 @@
         {
           "date": "2026-11-27",
           "nav": 99603.87752396222
+        },
+        {
+          "date": "2026-11-30",
+          "nav": 99252.61735873907
         }
       ],
       "note": "Nueva campaña S&P500 503 símbolos; las carteras originales de 8 títulos se conservan históricas y no transfieren NAV ni operaciones. Reconciliación registrada con retraso sobre órdenes previamente fijadas y OHLC común exacto; no acredita una ejecución puntual.",
       "evaluated_universe_symbols": 488,
       "eligible_universe_symbols": 503,
-      "activity_state": "active",
-      "activity_label": "6 posiciones abiertas · Inactividad sin operaciones: 2026-11-12, 2026-11-13, 2026-11-16, 2026-11-17, 2026-11-19, 2026-11-20, 2026-11-27 · Primera apertura posible (condicionada): 2026-11-30 · Cálculo tardío: 2026-11-02, 2026-11-04",
+      "activity_state": "active_pending",
+      "activity_label": "6 posiciones · 2 órdenes paper para próxima apertura · Inactividad sin operaciones: 2026-11-12, 2026-11-13, 2026-11-16, 2026-11-17, 2026-11-19, 2026-11-20, 2026-11-27 · Primera apertura posible (condicionada): 2026-11-30 · Cálculo tardío: 2026-11-02, 2026-11-04",
       "activity_tickers": [
         "CMCSA",
         "DLTR",
         "ESS",
         "FE",
         "GILD",
-        "TRGP"
+        "TRGP",
+        "MSI",
+        "TKO"
       ],
       "open_positions_count": 6,
-      "pending_orders_count": 0,
+      "pending_orders_count": 2,
       "inactive_sessions": [
         "2026-11-12",
         "2026-11-13",
@@ -1465,10 +1482,10 @@
       "comparison_universe_id": "SP500_2026-09-29_503",
       "comparison_universe_symbols": 503,
       "comparison_exclusion_reason": null,
-      "risk_observations": 33,
-      "annualized_volatility_pct": 21.090345,
+      "risk_observations": 34,
+      "annualized_volatility_pct": 20.780554,
       "max_drawdown_pct": -10.01623,
-      "sharpe_0rf": -0.046443
+      "sharpe_0rf": -0.1753
     },
     {
       "id": "classic_sp500_rsi_reversion_14",
@@ -1478,11 +1495,11 @@
       "status": "demo_con_diario",
       "classic_sp500_cohort": true,
       "first_session": "2026-10-12",
-      "last_session": "2026-11-27",
+      "last_session": "2026-11-30",
       "initial_capital": 100000.0,
-      "last_equity": 104554.72888742838,
-      "return_pct": 4.554729,
-      "day_return_pct": 1.666364,
+      "last_equity": 105121.33010851819,
+      "return_pct": 5.12133,
+      "day_return_pct": 0.541918,
       "currency": "USD",
       "equity_history": [
         {
@@ -1616,13 +1633,17 @@
         {
           "date": "2026-11-27",
           "nav": 104554.72888742838
+        },
+        {
+          "date": "2026-11-30",
+          "nav": 105121.33010851819
         }
       ],
       "note": "Nueva campaña S&P500 503 símbolos; las carteras originales de 8 títulos se conservan históricas y no transfieren NAV ni operaciones.",
       "evaluated_universe_symbols": 488,
       "eligible_universe_symbols": 503,
-      "activity_state": "active",
-      "activity_label": "7 posiciones abiertas",
+      "activity_state": "active_pending",
+      "activity_label": "7 posiciones · 1 orden paper para próxima apertura",
       "activity_tickers": [
         "ALB",
         "BAC",
@@ -1630,18 +1651,19 @@
         "CZR",
         "GOOG",
         "IVZ",
-        "STT"
+        "STT",
+        "INTU"
       ],
       "open_positions_count": 7,
-      "pending_orders_count": 0,
+      "pending_orders_count": 1,
       "comparison_eligible": true,
       "comparison_universe_id": "SP500_2026-09-29_503",
       "comparison_universe_symbols": 503,
       "comparison_exclusion_reason": null,
-      "risk_observations": 33,
-      "annualized_volatility_pct": 20.720807,
+      "risk_observations": 34,
+      "annualized_volatility_pct": 20.423572,
       "max_drawdown_pct": -8.009214,
-      "sharpe_0rf": 1.794377
+      "sharpe_0rf": 1.967948
     },
     {
       "id": "classic_sp500_bollinger_breakout_20",
@@ -1651,11 +1673,11 @@
       "status": "demo_con_diario",
       "classic_sp500_cohort": true,
       "first_session": "2026-10-12",
-      "last_session": "2026-11-27",
+      "last_session": "2026-11-30",
       "initial_capital": 100000.0,
-      "last_equity": 104842.66305872568,
-      "return_pct": 4.842663,
-      "day_return_pct": 0.11678,
+      "last_equity": 104068.97009715771,
+      "return_pct": 4.06897,
+      "day_return_pct": -0.737956,
       "currency": "USD",
       "equity_history": [
         {
@@ -1789,13 +1811,17 @@
         {
           "date": "2026-11-27",
           "nav": 104842.66305872568
+        },
+        {
+          "date": "2026-11-30",
+          "nav": 104068.97009715771
         }
       ],
       "note": "Nueva campaña S&P500 503 símbolos; las carteras originales de 8 títulos se conservan históricas y no transfieren NAV ni operaciones.",
       "evaluated_universe_symbols": 488,
       "eligible_universe_symbols": 503,
-      "activity_state": "active",
-      "activity_label": "7 posiciones abiertas · Inactividad sin operaciones: 2026-11-03, 2026-11-04, 2026-11-27 · Primera apertura posible (condicionada): 2026-11-30",
+      "activity_state": "active_pending",
+      "activity_label": "7 posiciones · 3 órdenes paper para próxima apertura · Inactividad sin operaciones: 2026-11-03, 2026-11-04, 2026-11-27 · Primera apertura posible (condicionada): 2026-11-30",
       "activity_tickers": [
         "CAH",
         "COST",
@@ -1803,10 +1829,12 @@
         "DRI",
         "EPAM",
         "PCG",
-        "WMT"
+        "WMT",
+        "PANW",
+        "VRSN"
       ],
       "open_positions_count": 7,
-      "pending_orders_count": 0,
+      "pending_orders_count": 3,
       "inactive_sessions": [
         "2026-11-03",
         "2026-11-04",
@@ -1820,10 +1848,10 @@
       "comparison_universe_id": "SP500_2026-09-29_503",
       "comparison_universe_symbols": 503,
       "comparison_exclusion_reason": null,
-      "risk_observations": 33,
-      "annualized_volatility_pct": 18.076185,
+      "risk_observations": 34,
+      "annualized_volatility_pct": 17.961482,
       "max_drawdown_pct": -3.528003,
-      "sharpe_0rf": 2.148826
+      "sharpe_0rf": 1.783274
     },
     {
       "id": "classic_sp500_turtle_20_10_long",
@@ -1833,11 +1861,11 @@
       "status": "demo_con_diario",
       "classic_sp500_cohort": true,
       "first_session": "2026-10-12",
-      "last_session": "2026-11-27",
+      "last_session": "2026-11-30",
       "initial_capital": 100000.0,
-      "last_equity": 94098.84285864569,
-      "return_pct": -5.901157,
-      "day_return_pct": -0.237128,
+      "last_equity": 93007.41761761397,
+      "return_pct": -6.992582,
+      "day_return_pct": -1.159871,
       "currency": "USD",
       "equity_history": [
         {
@@ -1971,23 +1999,29 @@
         {
           "date": "2026-11-27",
           "nav": 94098.84285864569
+        },
+        {
+          "date": "2026-11-30",
+          "nav": 93007.41761761397
         }
       ],
       "note": "Nueva campaña S&P500 503 símbolos; las carteras originales de 8 títulos se conservan históricas y no transfieren NAV ni operaciones.",
       "evaluated_universe_symbols": 488,
       "eligible_universe_symbols": 503,
-      "activity_state": "active",
-      "activity_label": "6 posiciones abiertas · Inactividad sin operaciones: 2026-11-03, 2026-11-04 · Primera apertura posible (condicionada): 2026-11-05",
+      "activity_state": "active_pending",
+      "activity_label": "6 posiciones · 2 órdenes paper para próxima apertura · Inactividad sin operaciones: 2026-11-03, 2026-11-04 · Primera apertura posible (condicionada): 2026-11-05",
       "activity_tickers": [
         "COST",
         "DLTR",
         "ERIE",
         "HRL",
         "LW",
-        "PCG"
+        "PCG",
+        "DIS",
+        "TTWO"
       ],
       "open_positions_count": 6,
-      "pending_orders_count": 0,
+      "pending_orders_count": 2,
       "inactive_sessions": [
         "2026-11-03",
         "2026-11-04"
@@ -2000,10 +2034,10 @@
       "comparison_universe_id": "SP500_2026-09-29_503",
       "comparison_universe_symbols": 503,
       "comparison_exclusion_reason": null,
-      "risk_observations": 33,
-      "annualized_volatility_pct": 15.87275,
-      "max_drawdown_pct": -6.534306,
-      "sharpe_0rf": -2.937418
+      "risk_observations": 34,
+      "annualized_volatility_pct": 15.853329,
+      "max_drawdown_pct": -6.992582,
+      "sharpe_0rf": -3.410592
     },
     {
       "id": "classic_sp500_turtle_55_20_long",
@@ -2013,11 +2047,11 @@
       "status": "demo_con_diario",
       "classic_sp500_cohort": true,
       "first_session": "2026-10-12",
-      "last_session": "2026-11-27",
+      "last_session": "2026-11-30",
       "initial_capital": 100000.0,
-      "last_equity": 93774.91456406514,
-      "return_pct": -6.225085,
-      "day_return_pct": 0.771449,
+      "last_equity": 94587.41332069255,
+      "return_pct": -5.412587,
+      "day_return_pct": 0.866435,
       "currency": "USD",
       "equity_history": [
         {
@@ -2151,13 +2185,17 @@
         {
           "date": "2026-11-27",
           "nav": 93774.91456406514
+        },
+        {
+          "date": "2026-11-30",
+          "nav": 94587.41332069255
         }
       ],
       "note": "Nueva campaña S&P500 503 símbolos; las carteras originales de 8 títulos se conservan históricas y no transfieren NAV ni operaciones.",
       "evaluated_universe_symbols": 488,
       "eligible_universe_symbols": 503,
-      "activity_state": "active",
-      "activity_label": "7 posiciones abiertas",
+      "activity_state": "active_pending",
+      "activity_label": "7 posiciones · 1 orden paper para próxima apertura",
       "activity_tickers": [
         "ABBV",
         "CPB",
@@ -2165,18 +2203,19 @@
         "MCK",
         "MRNA",
         "MTD",
-        "ULTA"
+        "ULTA",
+        "TTWO"
       ],
       "open_positions_count": 7,
-      "pending_orders_count": 0,
+      "pending_orders_count": 1,
       "comparison_eligible": true,
       "comparison_universe_id": "SP500_2026-09-29_503",
       "comparison_universe_symbols": 503,
       "comparison_exclusion_reason": null,
-      "risk_observations": 33,
-      "annualized_volatility_pct": 19.564736,
+      "risk_observations": 34,
+      "annualized_volatility_pct": 19.477998,
       "max_drawdown_pct": -9.984206,
-      "sharpe_0rf": -2.489292
+      "sharpe_0rf": -2.084922
     },
     {
       "id": "classic_sp500_benchmark_spy",
@@ -2186,11 +2225,11 @@
       "status": "demo_con_diario",
       "classic_sp500_cohort": true,
       "first_session": "2026-10-12",
-      "last_session": "2026-11-27",
+      "last_session": "2026-11-30",
       "initial_capital": 100000.0,
-      "last_equity": 95162.13514593507,
-      "return_pct": -4.837865,
-      "day_return_pct": 1.534825,
+      "last_equity": 95731.58760560425,
+      "return_pct": -4.268412,
+      "day_return_pct": 0.598402,
       "currency": "USD",
       "equity_history": [
         {
@@ -2324,6 +2363,10 @@
         {
           "date": "2026-11-27",
           "nav": 95162.13514593507
+        },
+        {
+          "date": "2026-11-30",
+          "nav": 95731.58760560425
         }
       ],
       "note": "Nueva campaña S&P500 503 símbolos; las carteras originales de 8 títulos se conservan históricas y no transfieren NAV ni operaciones.",
@@ -2340,10 +2383,10 @@
       "comparison_universe_id": "SP500_2026-09-29_503",
       "comparison_universe_symbols": 503,
       "comparison_exclusion_reason": null,
-      "risk_observations": 33,
-      "annualized_volatility_pct": 24.851055,
+      "risk_observations": 34,
+      "annualized_volatility_pct": 24.545321,
       "max_drawdown_pct": -10.237508,
-      "sharpe_0rf": -1.449631
+      "sharpe_0rf": -1.237042
     },
     {
       "id": "weekly_ml_benchmark_spy",
