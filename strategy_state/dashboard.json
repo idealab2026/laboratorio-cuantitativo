@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-01T03:16:17.405914+00:00",
+  "generated_at_utc": "2026-12-01T03:18:18.940829+00:00",
   "principle": "Comparar rentabilidad acumulada y riesgo observado; no ordenar carteras con distintas fechas de inicio o supuestos de ejecución.",
   "counts": {
     "paper_with_diary": 18,
@@ -7995,9 +7995,9 @@
     }
   ],
   "market_data": {
-    "age_seconds": 184,
+    "age_seconds": 11922,
     "captured_at_utc": "2026-11-30T23:59:35+00:00",
-    "checked_at_utc": "2026-12-01T00:02:39.697347+00:00",
+    "checked_at_utc": "2026-12-01T03:18:17.937600+00:00",
     "consumers": {
       "buy_the_dip_strategy": {
         "ledger_status": "observed",
@@ -8007,7 +8007,7 @@
         "valuation_sessions": {
           "buy_the_dip_strategy": "2026-11-30"
         },
-        "workflow_outcome": "success"
+        "workflow_outcome": "failure"
       },
       "capital_cycle": {
         "ledger_status": "observed",
@@ -8041,31 +8041,25 @@
       },
       "timesfm_daily": {
         "ledger_status": "observed",
-        "paused_book_ids": [
-          "benchmark_spy",
-          "timesfm"
-        ],
-        "paused_books": 2,
-        "updated_books": 0,
+        "paused_book_ids": [],
+        "paused_books": 0,
+        "updated_books": 2,
         "valuation_sessions": {
-          "benchmark_spy": "2026-11-27",
-          "timesfm": "2026-11-27"
+          "benchmark_spy": "2026-11-30",
+          "timesfm": "2026-11-30"
         },
-        "workflow_outcome": "failure"
+        "workflow_outcome": "success"
       },
       "timesfm_one_day": {
         "ledger_status": "observed",
-        "paused_book_ids": [
-          "benchmark_spy",
-          "timesfm_daily"
-        ],
-        "paused_books": 2,
-        "updated_books": 0,
+        "paused_book_ids": [],
+        "paused_books": 0,
+        "updated_books": 2,
         "valuation_sessions": {
-          "benchmark_spy": "2026-11-27",
-          "timesfm_daily": "2026-11-27"
+          "benchmark_spy": "2026-11-30",
+          "timesfm_daily": "2026-11-30"
         },
-        "workflow_outcome": "failure"
+        "workflow_outcome": "success"
       },
       "weekly_ml_daily": {
         "ledger_status": "observed",
@@ -8087,12 +8081,12 @@
       }
     },
     "coverage": {
-      "frozen_constituents_observed": 488,
-      "missing": 15,
-      "observed": 489,
+      "frozen_constituents_observed": 489,
+      "missing": 14,
+      "observed": 490,
       "requested": 504
     },
-    "effective_sha256": "4ab47c3f4ec9c4f1ebe70084cb1e32c110904b83d16e5e06699eae9fadcc8105",
+    "effective_sha256": "1d5a3960f84534b7715dd131e751ed736a0844350875497098986927dad0105a",
     "engine_health": "not_assessed",
     "expected_session": "2026-11-30",
     "market": "XNYS",
@@ -8109,7 +8103,6 @@
       "K",
       "KVUE",
       "MMC",
-      "SYF",
       "WBA",
       "WBD"
     ],
@@ -8128,9 +8121,10 @@
       "WST": "yahoo_regular_range_daily_ocv_v1"
     },
     "revision_hashes": [
-      "4ab47c3f4ec9c4f1ebe70084cb1e32c110904b83d16e5e06699eae9fadcc8105"
+      "4ab47c3f4ec9c4f1ebe70084cb1e32c110904b83d16e5e06699eae9fadcc8105",
+      "1d5a3960f84534b7715dd131e751ed736a0844350875497098986927dad0105a"
     ],
-    "run_id": "46541174028",
+    "run_id": "46567143466",
     "schema": "midas.xnys_source_health.v1",
     "sha256": "0b231e2f4f1db402c8135fdec26ae7a5e60c1d9463984985d1aa81f4a3b6b691",
     "status": "snapshot_verified",
