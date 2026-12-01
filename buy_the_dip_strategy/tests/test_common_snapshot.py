@@ -95,6 +95,22 @@ class CommonDailyMarksTests(unittest.TestCase):
         fundamentals.assert_not_called()
         save.assert_not_called()
 
+    def test_append_only_recovery_preserves_original_recorded_hash(self):
+        from market_data.revisions import append_missing
+        from engine import digest
+        requested = UNIVERSE + ["SPY"]
+        root = self.root / "market_data/snapshots"
+        before, _ = runner.canonical(DAY, requested, root)
+        append_missing(root, DAY, {"S001": bar()},
+                       captured_at_utc="2026-10-28T01:00:00+00:00")
+        current, source = runner.canonical(DAY, requested, root)
+        self.assertIn("S001", current)
+        restored, info = runner._recorded_bars(DAY, current, source, digest(before))
+        self.assertEqual(restored, before)
+        self.assertEqual(info["recorded_effective_sha256"], self.record["sha256"])
+        with self.assertRaisesRegex(ValueError, "no verified source prefix"):
+            runner._recorded_bars(DAY, current, source, "0" * 64)
+
     def test_daily_runner_uses_fallback_before_accounting(self):
         config = {"schema_version": 1, "name": "MIDAS_buy_the_dip_corpus_v0_2026",
                   "currency": "USD", "universe_file": "unused.csv", "benchmark_ticker": "SPY"}

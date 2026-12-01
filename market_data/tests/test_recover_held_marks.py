@@ -115,6 +115,19 @@ class HistoricalHeldRecoveryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "corporate action"):
             load_effective(self.root, day)
 
+    def test_chart_failure_never_invents_ohlc_or_nonpassive_close(self):
+        day = DAYS[2]
+        def fail(*args):
+            raise ValueError("unverified tape")
+        def forbidden(*args):
+            self.fail("Nonpassive close attempted")
+        result = recovery.recover_one(
+            self.root, day, ["HUBB"], timestamp=TIMESTAMP,
+            download=lambda *_a, **_kw: ({}, {"HUBB": "bad_range"}),
+            verified_bar=fail, verified_close=forbidden, passive_symbols=())
+        self.assertEqual(result["status"], "still_missing")
+        self.assertFalse(load_effective(self.root, day)["revision_hashes"])
+
     def test_injected_symbol_rejected(self):
         with self.assertRaisesRegex(ValueError, "unexpected"):
             recovery.recover_one(

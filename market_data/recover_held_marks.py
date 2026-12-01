@@ -75,7 +75,8 @@ def eligible_targets(root: Path, ledger: dict, eligible_session: str):
 
 
 def recover_one(root: Path, session: str, required: list[str], *,
-                download=collect, timestamp=None):
+                download=collect, timestamp=None, verified_bar=None,
+                verified_close=None, passive_symbols=()):
     effective = load_effective(root, session)
     # No substitution of a different market, stale day, or price provider.
     base = effective["base"]
@@ -89,6 +90,16 @@ def recover_one(root: Path, session: str, required: list[str], *,
     found, failures = download(session, needed, include_benchmark=False)
     if not set(found) <= set(needed):
         raise ValueError("Provider returned unexpected recovery identities")
+    # Reuse the canonical chart verifier; its receipt proves exact daily
+    # anchors and the complete regular tape, not a clipped invalid range.
+    receipts = {}
+    if verified_bar is not None:
+        for ticker in sorted(set(needed) - set(found)):
+            try:
+                row, receipt = verified_bar(ticker, session)
+                found[ticker], receipts[ticker] = row, receipt
+            except Exception:
+                pass  # The underlying failed observation remains missing.
     # A dividend or split needs an issuer-specific separate review before NAV.
     ignored, valid = [], {}
     for ticker, row in found.items():
@@ -99,12 +110,28 @@ def recover_one(root: Path, session: str, required: list[str], *,
         else:
             valid[ticker] = row
     ignored.sort()
-    if not valid:
-        return {"session": session, "status": "still_missing",
-                "requested": needed, "remaining": needed,
-                "corporate_action_review": ignored}
     time = timestamp or datetime.now(timezone.utc).isoformat(timespec="seconds")
-    path, revision = append_missing(root, session, valid, captured_at_utc=time)
+    # Closing marks are admissible ONLY for the separately identified passive
+    # book. They never enter canonical OHLC or authorize historical fills.
+    closes = {}
+    if verified_close is not None:
+        from market_data.close_marks import append_marks, load_marks
+        existing, _, _ = load_marks(root, session)
+        evidence = {}
+        for ticker in sorted((set(needed) - set(found)) & set(passive_symbols) - set(existing)):
+            try:
+                row, receipt = verified_close(ticker, session)
+                closes[ticker], evidence[ticker] = row, receipt
+            except Exception:
+                pass
+        if closes:
+            append_marks(root, session, closes, evidence, captured_at_utc=time)
+    if not valid:
+        return {"session": session, "status": "passive_close_marks_written" if closes else "still_missing",
+                "requested": needed, "remaining": needed,
+                "passive_closes": sorted(closes), "corporate_action_review": ignored}
+    path, revision = append_missing(root, session, valid, captured_at_utc=time,
+                                   observation_evidence={s:r for s,r in receipts.items() if s in valid})
     return {"session": session, "status": "revision_written",
             "requested": needed, "recovered": sorted(valid),
             "remaining": sorted(set(needed) - set(valid)),
@@ -128,7 +155,12 @@ def execute(root=SNAPSHOTS, ledger_path=LEDGER, when=None, *, dry_run=False):
             out.append({"session": day, "required_missing": sorted(
                 set(tickers) & set(effective["missing"]))})
         return {"status": "preflight", "candidates": out}
-    details = [recover_one(root, day, tickers) for day, tickers in candidates]
+    from market_data.verified_chart import fetch_verified_bar, fetch_verified_close
+    passive = ledger.get("books", {}).get("buy_hold_equal_weight", {})
+    passive_symbols = set(passive.get("positions", {})) if passive.get("paused_missing_quotes") else set()
+    details = [recover_one(root, day, tickers, verified_bar=fetch_verified_bar,
+                           verified_close=fetch_verified_close, passive_symbols=passive_symbols)
+               for day, tickers in candidates]
     return {"status": "held_quote_recovery_checked",
             "eligible_session": latest, "results": details,
             "note": "No portfolio ledger or existing OHLC bar modified"}

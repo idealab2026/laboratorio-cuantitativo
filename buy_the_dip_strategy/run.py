@@ -16,7 +16,7 @@ if str(ROOT) not in sys.path:
 
 from market_data.consume import canonical
 
-from engine import STRATEGY_ID, advance, benchmark_return_pct
+from engine import STRATEGY_ID, advance, benchmark_return_pct, digest
 from factors import choose_portfolio, score_universe
 from market import (
     calendar_context,
@@ -37,6 +37,32 @@ def _daily_marks(panel, asof, requested):
     if missing:
         raise ValueError("No se pueden valorar posiciones/órdenes: " + ",".join(missing))
     return bars, diagnostic
+
+
+def _recorded_bars(asof, bars, source, expected_hash):
+    """Recognize only a previously used, hash-verified append-only prefix.
+
+    Recovered symbols may extend the source after accounting. Never reprice
+    the recorded portfolio or silently accept a changed historical bar.
+    """
+    if not expected_hash or digest(bars) == expected_hash:
+        return bars, source
+    from market_data.revisions import load_effective, revision_dir
+    root = ROOT / "market_data/snapshots"
+    verified = load_effective(root, asof)
+    if source.get("effective_sha256") != verified["effective_sha256"]:
+        raise ValueError("Common source changed during recorded-session verification")
+    candidate = dict(bars)
+    chain = list(verified["revision_hashes"])
+    for revision in reversed(chain):
+        item = _read(revision_dir(root, asof) / (revision + ".json"))
+        for ticker in item["bars"]:
+            candidate.pop(ticker, None)
+        if digest(candidate) == expected_hash:
+            return candidate, {**source, "status": "recorded_source_prefix_verified",
+                               "recorded_effective_sha256": item["parent_sha256"],
+                               "newer_effective_sha256": verified["effective_sha256"]}
+    raise ValueError("Datos revisados para sesión ya registrada: no verified source prefix")
 
 
 def _read(path, optional=False):
@@ -293,6 +319,9 @@ def run(config_path, output_dir, now=None):
             raise ValueError("Mandatory exposure missing from common RAW source")
     else:
         bars, quote_source = _daily_marks(panel, asof, requested)
+    if state and state.get("last_session") == asof:
+        bars, quote_source = _recorded_bars(
+            asof, bars, quote_source, state.get("market_hashes", {}).get(asof))
     updated, changed = advance(
         config, bars, asof, bars[benchmark]["close"], decision=decision, state=state,
     )
