@@ -1,5 +1,6 @@
 """Offline regression for the audited operations evidence exporter."""
 import unittest
+from collections import Counter
 from build_operations_audit import build, normalize_ledger, rule_reason, price_history, pending_signals, live_book, buy_the_dip_monitor, buy_dip_universe, read
 
 class OperationsAuditTests(unittest.TestCase):
@@ -154,11 +155,26 @@ class OperationsAuditTests(unittest.TestCase):
                         self.assertGreater(event["price"],0)
 
     def test_real_monthly_books_preserve_fills_and_not_confuse_signals(self):
-        for slot,expected in [("IL-038",24),("IL-039",20)]:
+        for slot,source,historical_count in [
+                ("IL-038","capital_cycle_state/ledger.json",24),
+                ("IL-039","buy_the_dip_state/ledger.json",20)]:
             rows=self.doc["tracks"][slot]["sessions"]
             fills=[event for r in rows for event in r["actions"]
                    if event["side"] in ("buy","sell")]
-            self.assertEqual(len(fills),expected)
+            ledger, _ = read(source)
+            original = [e for e in ledger["events"] if e["type"]=="fill"]
+            # The historical reference period is fixed; the live ledger grows.
+            self.assertEqual(sum(e["date"] <= "2026-11-30" for e in original),
+                             historical_count, slot)
+            # Verify every live fill, including multiplicity and exact fees,
+            # against the independent canonical journal; signals are excluded.
+            def fingerprint(day, event):
+                return (day, event["side"], event["ticker"], event["price"],
+                        event["quantity"], event["fee"])
+            self.assertEqual(
+                Counter(fingerprint(r["date"], e) for r in rows for e in r["actions"]
+                        if e["side"] in ("buy","sell")),
+                Counter(fingerprint(e["date"], e) for e in original), slot)
             self.assertTrue(all(e["ticker"] and e["reason"] for e in fills))
             self.assertTrue(any("mensual" in e["reason"].lower() for e in fills))
             self.assertGreater(len(rows),10)
@@ -403,7 +419,11 @@ class AllStrategyOperationReconciliationTests(unittest.TestCase):
         btd = self.audit["tracks"]["IL-039"]
         executed = [a for day in btd["sessions"] for a in day["actions"]
                     if a["side"] in {"buy","sell"}]
-        self.assertEqual(len(executed),20)
+        source, _ = read("buy_the_dip_state/ledger.json")
+        recorded = [e for e in source["events"] if e["type"]=="fill"]
+        self.assertEqual(sum(e["date"] <= "2026-11-30" for e in recorded),20)
+        self.assertEqual(Counter(a["fee"] for a in executed),
+                         Counter(e["fee"] for e in recorded))
         self.assertTrue(all(isinstance(a.get("fee"),(int,float))
                             and a["fee"] >= 0 for a in executed))
         # Classic purchase records have no explicit commission amount per fill.

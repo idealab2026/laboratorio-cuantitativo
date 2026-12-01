@@ -8,6 +8,11 @@ on:
   schedule:
     # Same market-data capture clock as the original common XNYS workflow.
     - cron: '07 23 * * 1-5'
+    # Independent retries while New York is still on the same closed session.
+    # The runner checks actual exchange date and existing signed state; a
+    # published session is a no-op, never a repeated signal or historical fill.
+    - cron: '07 2 * * 2-6'
+    - cron: '07 3 * * 2-6'
   workflow_dispatch:
     inputs:
       execute:
