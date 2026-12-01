@@ -6,10 +6,11 @@ from unittest.mock import patch
 from operational_status import main
 
 ROSTER = load("competition-roster.json")
-FEED = load("institutional-paper-feed.json")
-REFERENCE = load("public-paper-book.json")
-CLASSIC = load("classic-503-book.json")
-MONTHLY = load("monthly-paper-book.json")
+# These are explicit unstarted fixtures, not a mutable production ledger.
+FEED = {"status": "not_connected", "source": None, "tracks": []}
+REFERENCE = {"status": "not_started"}
+CLASSIC = {"status": "not_started"}
+MONTHLY = {"status": "not_started"}
 
 class OperationalStatusTests(unittest.TestCase):
     def test_signed_feed_audit_cannot_ignore_a_corrupted_monthly_book(self):

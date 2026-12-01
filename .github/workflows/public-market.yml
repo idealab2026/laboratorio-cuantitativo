@@ -83,7 +83,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-          fetch-depth: 1
+          fetch-depth: 0
           persist-credentials: true
       - uses: actions/setup-python@v5
         with:
@@ -122,6 +122,17 @@ jobs:
               validate_state(json.load(stream), os.environ["IDEALAB_PAPER_FEED_KEY"])
           print("HMAC and cash/book accounting accepted")
           PY
+      - name: Preserve validated derived paper checkpoint before concurrent publication
+        uses: actions/upload-artifact@v4
+        with:
+          name: signed-institutional-paper-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            data/public-paper-book.json
+            data/classic-503-book.json
+            data/monthly-paper-book.json
+            data/institutional-paper-feed.json
+          if-no-files-found: error
+          retention-days: 7
       - name: Commit only the independent public paper bookkeeping and safe summary
         run: |
           set -euo pipefail

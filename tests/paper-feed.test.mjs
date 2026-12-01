@@ -4,7 +4,8 @@ import {readFileSync} from "node:fs";
 import {verifyPaperFeed} from "../src/paper-feed.mjs";
 
 const roster=JSON.parse(readFileSync(new URL("../data/competition-roster.json",import.meta.url),"utf8"));
-const placeholder=JSON.parse(readFileSync(new URL("../data/institutional-paper-feed.json",import.meta.url),"utf8"));
+const placeholder={schema:"idealab_institutional_paper_feed_v1",status:"not_connected",
+ producer:"institutional_core_pending",generated_at_utc:null,source:null,tracks:[],signature:null};
 test("No institutional source means no public NAV, positions or fabricated activity",()=>{
  const result=verifyPaperFeed(placeholder,roster);
  assert.equal(result.status,"not_connected");

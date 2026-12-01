@@ -43,7 +43,9 @@ def example():
 
 class InstitutionalPaperFeedTest(unittest.TestCase):
     def test_disconnected_public_placeholder_is_truthful_without_secrets(self):
-        doc = json.loads((ROOT/"data/institutional-paper-feed.json").read_text(encoding="utf8"))
+        doc = {"schema": SCHEMA, "status": "not_connected",
+               "producer": "institutional_core_pending", "generated_at_utc": None,
+               "source": None, "tracks": [], "signature": None}
         self.assertEqual(validate(doc, roster=ROSTER),
                          {"status": "not_connected", "observed": 0})
 
