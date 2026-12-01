@@ -35,6 +35,21 @@ class OperationsAuditTests(unittest.TestCase):
         no_run = buy_the_dip_monitor(book, read_runtime=lambda _: ({"outcome": "success"}, None))
         self.assertIsNone(no_run["last_run"])
 
+    def test_verified_replay_does_not_rewrite_scheduled_failure(self):
+        day = "2026-11-30"
+        book = {"last_session": day, "equity": [{"date": day, "nav": 100000, "cash": 100000}],
+                "positions": {}, "market_hashes": {day: "a"*64}}
+        run = {"workflow_key": "buy_the_dip_strategy", "event": "schedule",
+               "outcome": "failure", "run_id": 1, "recorded_at_utc": "2026-12-01T06:00:00Z",
+               "verified_replay": {"session": day, "market_hash": "a"*64,
+                                   "status": "verified_noop", "run_id": 2,
+                                   "recorded_at_utc": "2026-12-01T13:00:00Z"}}
+        monitor = buy_the_dip_monitor(book, read_runtime=lambda _: (run, None))
+        self.assertEqual(monitor["last_run"]["outcome"], "failure")
+        self.assertEqual(monitor["verified_replay"]["run_id"], 2)
+        run["verified_replay"]["market_hash"] = "b"*64
+        self.assertIsNone(buy_the_dip_monitor(book, read_runtime=lambda _: (run, None))["verified_replay"])
+
     def test_503_universe_is_honest_about_missing_historical_detail(self):
         ledger, _ = read("buy_the_dip_state/ledger.json")
         ledger = {**ledger, "signals": [s for s in ledger["signals"] if s.get("date") == "2026-10-30"]}

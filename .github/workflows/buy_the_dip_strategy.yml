@@ -64,7 +64,8 @@ jobs:
         if: github.event_name == 'push'
         run: |
           python - <<'PY'
-          import sys
+          import sys, os, json
+          from datetime import datetime, timezone
           sys.path.insert(0, "buy_the_dip_strategy")
           import run as runner
           from engine import advance, digest
@@ -82,6 +83,19 @@ jobs:
               replay, changed = advance(config, bars, day, bars[benchmark]["close"], state=state)
               assert not changed and replay == state
               print("Recorded monthly signal reproduced as no-op:", day, info["status"])
+              # Retain the actual scheduled outcome; attach separate evidence
+              # of the successful read-only recovery, never a fictional run.
+              runtime_path = "strategy_runtime/buy_the_dip_strategy.json"
+              runtime = runner._read(runtime_path, optional=True)
+              if runtime and runtime.get("outcome") == "failure":
+                  prior = runtime.get("verified_replay", {})
+                  if prior.get("session") != day or prior.get("market_hash") != expected:
+                      runtime["verified_replay"] = {
+                          "session": day, "market_hash": expected,
+                          "run_id": int(os.environ["GITHUB_RUN_ID"]),
+                          "recorded_at_utc": datetime.now(timezone.utc).isoformat(),
+                          "status": "verified_noop"}
+                      runner._atomic_json(runtime_path, runtime)
           else:
               print("No recorded monthly signal on latest ledger date; fixture tests cover replay.")
           PY

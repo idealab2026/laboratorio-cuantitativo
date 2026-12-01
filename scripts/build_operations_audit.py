@@ -576,11 +576,23 @@ def buy_the_dip_monitor(book, *, read_runtime=read):
                 and isinstance(runtime.get("recorded_at_utc"), str)):
             last_run = {"run_id": run_id, "outcome": runtime["outcome"],
                         "recorded_at_utc": runtime["recorded_at_utc"]}
+    replay = runtime.get("verified_replay") if isinstance(runtime, dict) else None
+    recovery = None
+    if (last_run and last_run["outcome"] == "failure" and isinstance(replay, dict)
+            and replay.get("status") == "verified_noop"
+            and replay.get("session") == asof
+            and replay.get("market_hash") == book.get("market_hashes", {}).get(asof)
+            and isinstance(replay.get("market_hash"), str)
+            and len(replay["market_hash"]) == 64
+            and type(replay.get("run_id")) is int and replay["run_id"] > 0
+            and isinstance(replay.get("recorded_at_utc"), str)
+            and replay["recorded_at_utc"] > last_run["recorded_at_utc"]):
+        recovery = {k: replay[k] for k in ("session", "run_id", "recorded_at_utc", "status")}
     return {"mode": "monthly_signal_daily_mark", "source": "buy_the_dip_state/ledger.json",
             "asof": asof, "nav": round(nav, 2), "cash": round(cash, 2),
             "held_tickers": sorted(positions), "last_signal_session": signal,
             "last_fill_session": last_fill, "pending_count": pending_count,
-            "last_run": last_run}
+            "last_run": last_run, "verified_replay": recovery}
 
 
 def buy_dip_universe(book, *, read_review=read):

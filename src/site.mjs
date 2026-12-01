@@ -352,6 +352,12 @@ function verifyLiveSignals(doc){
       !["success","failure","skipped"].includes(run.outcome)||
       !Number.isFinite(Date.parse(run.recorded_at_utc))))
     throw Error("Ejecución de Buy The Dip no verificable");
+   const replay=monitor.verified_replay;
+   if(replay!=null&&(!run||run.outcome!=="failure"||replay.status!=="verified_noop"||
+      replay.session!==monitor.asof||!Number.isSafeInteger(replay.run_id)||replay.run_id<=0||
+      !Number.isFinite(Date.parse(replay.recorded_at_utc))||
+      Date.parse(replay.recorded_at_utc)<=Date.parse(run.recorded_at_utc)))
+    throw Error("Reconciliación de Buy The Dip no verificable");
   }
 
   const universe=track.universe_review;
@@ -1057,6 +1063,10 @@ function buyDipHealthHTML(){
  const recorded=run?.recorded_at_utc?madridDateTime.format(new Date(run.recorded_at_utc))+" Madrid":"Sin fecha acreditada";
  const lastRun=run?'<a href="https://github.com/idealab2026/laboratorio-cuantitativo/actions/runs/'+run.run_id+
   '" target="_blank" rel="noopener noreferrer">Ver ejecución #'+run.run_id+'</a>':'';
+ const replay=monitor.verified_replay;
+ const recovery=replay?'<p><strong>Reejecución verificada sin cambios:</strong> '+esc(shortPaperDate(replay.session))+
+  ' · <a href="https://github.com/idealab2026/laboratorio-cuantitativo/actions/runs/'+replay.run_id+
+  '" target="_blank" rel="noopener noreferrer">Ver comprobación #'+replay.run_id+'</a>. Se conserva el fallo histórico.</p>':'';
  const lanes=state.executionHistory?.live_plan?.days?.[tradingDay()]?.lanes||[];
  const due=lanes.filter(lane=>lane.slots.includes("IL-039")&&lane.workflow==="buy_the_dip_strategy.yml")
   .flatMap(lane=>lane.due||[]).map(date=>Date.parse(date))
@@ -1080,7 +1090,7 @@ function buyDipHealthHTML(){
   ' · <strong>Último movimiento paper:</strong> '+esc(monitor.last_fill_session?shortPaperDate(monitor.last_fill_session):"No consta")+'</p>'+
   '<div class="btd-holdings" aria-label="Posiciones paper mantenidas"><strong>Posiciones mantenidas:</strong> '+holding+'</div>'+
   '<p class="btd-health-summary"><strong>Última ejecución programada acreditada:</strong> '+esc(runStatus)+
-  ' · '+esc(recorded)+' '+lastRun+'</p>'+
+  ' · '+esc(recorded)+' '+lastRun+'</p>'+recovery+
   '<p class="btd-health-summary"><strong>Calendario:</strong> '+esc(schedule)+'. El motor actualiza la valoración diaria tras cerrar Wall Street y rebalancea según sus reglas mensuales.</p>'+
   '<p><a href="'+runUrl+'" target="_blank" rel="noopener noreferrer">Ver historial y ejecución de GitHub Actions</a></p>'+
   '</section>';
