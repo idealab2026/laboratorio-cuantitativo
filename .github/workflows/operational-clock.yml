@@ -1,6 +1,8 @@
 name: MIDAS shared market execution clock
 
 on:
+  # 2026-12-01: wake the same guarded intraday observer after missing scheduled ticks;
+  # preserve the frozen plan and existing idempotency keys.
   # 2026-12-01: wake the existing clock before the opening when cron is delayed.
   # Emergency bootstrap: a reviewed change to this operator workflow on main
   # triggers an immediate, clock-guarded run without waiting for GitHub cron.
