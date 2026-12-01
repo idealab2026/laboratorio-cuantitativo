@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-01T13:35:29.382425+00:00",
+  "generated_at_utc": "2026-12-01T13:35:31.720093+00:00",
   "principle": "Comparar rentabilidad acumulada y riesgo observado; no ordenar carteras con distintas fechas de inicio o supuestos de ejecución.",
   "counts": {
     "paper_with_diary": 18,
@@ -8000,9 +8000,9 @@
     }
   ],
   "market_data": {
-    "age_seconds": 11922,
+    "age_seconds": 48955,
     "captured_at_utc": "2026-11-30T23:59:35+00:00",
-    "checked_at_utc": "2026-12-01T03:18:17.937600+00:00",
+    "checked_at_utc": "2026-12-01T13:35:30.858455+00:00",
     "consumers": {
       "buy_the_dip_strategy": {
         "ledger_status": "observed",
@@ -8026,15 +8026,13 @@
       },
       "classic_sp500": {
         "ledger_status": "observed",
-        "paused_book_ids": [
-          "buy_hold_equal_weight"
-        ],
-        "paused_books": 1,
-        "updated_books": 8,
+        "paused_book_ids": [],
+        "paused_books": 0,
+        "updated_books": 9,
         "valuation_sessions": {
           "benchmark_spy": "2026-11-30",
           "bollinger_breakout_20": "2026-11-30",
-          "buy_hold_equal_weight": "2026-11-27",
+          "buy_hold_equal_weight": "2026-11-30",
           "ema_rsi_fixed": "2026-11-30",
           "genetic_frozen": "2026-11-30",
           "macd_12_26_9": "2026-11-30",
@@ -8111,7 +8109,9 @@
       "WBA",
       "WBD"
     ],
+    "pipeline_checked_at_utc": "2026-12-01T03:18:17.937600+00:00",
     "policy": "common_raw_daily_primary",
+    "reconciled_at_utc": "2026-12-01T13:35:30.858455+00:00",
     "recovered_bar_methods": {
       "ADM": "yahoo_regular_range_daily_ocv_v1",
       "AON": "yahoo_regular_range_daily_ocv_v1",
@@ -8125,6 +8125,7 @@
       "V": "yahoo_regular_range_daily_ocv_v1",
       "WST": "yahoo_regular_range_daily_ocv_v1"
     },
+    "recovery_run_id": "46657428021",
     "revision_hashes": [
       "4ab47c3f4ec9c4f1ebe70084cb1e32c110904b83d16e5e06699eae9fadcc8105",
       "1d5a3960f84534b7715dd131e751ed736a0844350875497098986927dad0105a"
