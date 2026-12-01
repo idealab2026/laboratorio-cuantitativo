@@ -27,10 +27,10 @@ MAX_SECONDS = 180
 LIMIT = 250
 PREOPEN_HORIZON = timedelta(hours=4)  # early redundant scheduler attempts, never post-open
 # Bounded same-job close rendezvous: no new runner, ledger or retrospective fill.
-WATCH_HORIZON = timedelta(minutes=35)
+WATCH_HORIZON = timedelta(minutes=70)
 LATEST_ARM = timedelta(minutes=6)
 TARGET_BEFORE_CLOSE = timedelta(minutes=4, seconds=30)
-MAX_SLEEP_SECONDS = 35 * 60
+MAX_SLEEP_SECONDS = 70 * 60
 # Cron starts were absent before the 2026-11-18 opening. A single preopen
 # job may stay alive until a fresh first observation; no retroactive fill.
 OPEN_WATCH_HORIZON = timedelta(minutes=80)
@@ -646,7 +646,10 @@ def preclose_target(now, market, lock):
         if not (lane.get("execution_ready") or lane.get("exit_only_ready")):
             continue
         weekly = slot in {f"IL-{i:03d}" for i in range(19, 28)}
-        if ((weekly or slot == "IL-037") and friday or slot == "IL-042"
+        # Tactical classic and original genetic positions need an actual
+        # final monitoring quote even on midweek sessions. Passive books do not.
+        tactical = slot in {f"IL-{n:03d}" for n in range(11, 18)} | {"IL-044"}
+        if (tactical or (weekly or slot == "IL-037") and friday or slot == "IL-042"
                 or slot == "IL-040" and (friday or lane.get("exit_only_due"))):
             watch.append(slot)
     if not watch:

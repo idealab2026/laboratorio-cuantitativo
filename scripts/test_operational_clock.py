@@ -570,8 +570,20 @@ class PrecloseWatcherTests(unittest.TestCase):
             self.market["close"] - timedelta(minutes=7), self.market, self.lock),
             self.target)
 
+    def test_early_preclose_arming_and_midweek_tactical_protection(self):
+        midweek = {**self.market, "session": "2026-11-18"}
+        start = midweek["close"] - timedelta(minutes=69)
+        for slot in ("IL-011", "IL-016", "IL-044"):
+            lock = {"session": midweek["session"], "slots": {
+                slot: {"execution_ready": True, "monitor_tickers": ["ERIE"]}}}
+            self.assertEqual(preclose_target(start, midweek, lock), self.target)
+        for slot in ("IL-010", "IL-018", "IL-038", "IL-039"):
+            lock = {"session": midweek["session"], "slots": {
+                slot: {"execution_ready": True, "monitor_tickers": ["ERIE"]}}}
+            self.assertIsNone(preclose_target(start, midweek, lock))
+
     def test_never_watch_if_cron_arrived_after_rendezvous_or_in_old_session(self):
-        for time in (self.market["close"] - timedelta(minutes=36),
+        for time in (self.market["close"] - timedelta(minutes=71),
                      self.market["close"] - timedelta(minutes=5),
                      self.market["close"] + timedelta(minutes=31)):
             self.assertIsNone(preclose_target(
