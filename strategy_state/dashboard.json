@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-01T00:02:01.226956+00:00",
+  "generated_at_utc": "2026-12-01T00:02:06.104295+00:00",
   "principle": "Comparar rentabilidad acumulada y riesgo observado; no ordenar carteras con distintas fechas de inicio o supuestos de ejecución.",
   "counts": {
     "paper_with_diary": 18,
@@ -5310,11 +5310,11 @@
       "group": "buy_the_dip_demo",
       "status": "demo_con_diario",
       "first_session": "2026-10-01",
-      "last_session": "2026-11-27",
+      "last_session": "2026-11-30",
       "initial_capital": 100000.0,
-      "last_equity": 103706.46093410136,
-      "return_pct": 3.706461,
-      "day_return_pct": 0.675432,
+      "last_equity": 102333.23450573384,
+      "return_pct": 2.333235,
+      "day_return_pct": -1.324147,
       "currency": "USD",
       "equity_history": [
         {
@@ -5480,11 +5480,15 @@
         {
           "date": "2026-11-27",
           "nav": 103706.46093410136
+        },
+        {
+          "date": "2026-11-30",
+          "nav": 102333.23450573384
         }
       ],
       "note": "Buy The Dip corpus v0: deep value + special situations; valoración, calidad, capital allocation, dislocación y catalizadores; decisión mensual y fills next-open.",
-      "activity_state": "active",
-      "activity_label": "10 posiciones abiertas",
+      "activity_state": "active_pending",
+      "activity_label": "10 posiciones · 4 órdenes pendientes",
       "activity_tickers": [
         "ALGN",
         "AOS",
@@ -5495,18 +5499,20 @@
         "ENPH",
         "EPAM",
         "PAYC",
-        "PYPL"
+        "PYPL",
+        "expected_fill_session",
+        "sectors"
       ],
       "open_positions_count": 10,
-      "pending_orders_count": 0,
+      "pending_orders_count": 4,
       "comparison_eligible": true,
       "comparison_universe_id": "SP500_2026-09-29_503",
       "comparison_universe_symbols": 503,
       "comparison_exclusion_reason": null,
-      "risk_observations": 41,
-      "annualized_volatility_pct": 26.227392,
+      "risk_observations": 42,
+      "annualized_volatility_pct": 26.1385,
       "max_drawdown_pct": -12.222445,
-      "sharpe_0rf": 1.002493
+      "sharpe_0rf": 0.670001
     },
     {
       "id": "timesfm_2p5_eur_paper",
