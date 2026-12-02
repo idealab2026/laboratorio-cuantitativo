@@ -390,9 +390,9 @@ def build(registry, paper_config, paper_state=None, legacy_state=None, now=None,
                        return_pct=round(100 * (nav / init - 1), 6) if len(hist) >= 2 else None,
                        day_return_pct=None if quarantined else _daily_return(hist, item["id"]),
                        equity_history=_equity_history(hist, item["id"]),
-                       evaluated_universe_symbols=(classic_sp500_state["coverage"][-1]["eligible"]
+                       evaluated_universe_symbols=(classic_sp500_state["coverage"][-1].get("eligible")
                                                    if classic_sp500_state.get("coverage") else None),
-                       eligible_universe_symbols=(classic_sp500_state["coverage"][-1]["total"]
+                       eligible_universe_symbols=(classic_sp500_state["coverage"][-1].get("total")
                                                    if classic_sp500_state.get("coverage") else None))
             row.update(_activity(book["positions"], book.get("pending"),
                                  pending_label="órdenes paper para próxima apertura"))
