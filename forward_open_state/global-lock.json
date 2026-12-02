@@ -1,10 +1,10 @@
 {
-  "lock_sha256": "5e01ab616e9d2973ed7f6ef6f8517aa7a7bb8bcbacafef8ee340243ebec18f7c",
-  "open_at_utc": "2026-12-01T14:30:00Z",
-  "prepared_at_utc": "2026-12-01T13:28:51.734302Z",
-  "previous_session": "2026-11-30",
+  "lock_sha256": "a381e232cd87602e794ed74735e6eec320317a6fcb50912e122c861c1faf0a07",
+  "open_at_utc": "2026-12-02T14:30:00Z",
+  "prepared_at_utc": "2026-12-02T10:55:49.674741Z",
+  "previous_session": "2026-12-01",
   "schema": "midas.operational_clock.v1",
-  "session": "2026-12-01",
+  "session": "2026-12-02",
   "slots": {
     "IL-010": {
       "execution_ready": false,
@@ -14,247 +14,88 @@
       "monitor_tickers": [],
       "orders": [],
       "orders_count": 0,
-      "source_session": "2026-11-27",
-      "source_status": "paused"
+      "source_session": "2026-11-30",
+      "source_status": "stale"
     },
     "IL-011": {
-      "execution_ready": true,
+      "execution_ready": false,
       "exit_only_due": false,
       "exit_only_ready": false,
       "holdings_count": 7,
-      "monitor_tickers": [
-        "BF-B",
-        "CNP",
-        "CZR",
-        "DOC",
-        "EXPD",
-        "RSG",
-        "YUM"
-      ],
-      "orders": [
-        {
-          "action": "buy",
-          "limit_price": null,
-          "scheduled_at_utc": "2026-12-01T14:30:00Z",
-          "signal_session": "2026-11-30",
-          "target_session": "2026-12-01",
-          "target_weight": null,
-          "ticker": "MOS"
-        }
-      ],
-      "orders_count": 1,
+      "monitor_tickers": [],
+      "orders": [],
+      "orders_count": 0,
       "source_session": "2026-11-30",
-      "source_status": "recorded"
+      "source_status": "stale"
     },
     "IL-012": {
-      "execution_ready": true,
+      "execution_ready": false,
       "exit_only_due": false,
       "exit_only_ready": false,
       "holdings_count": 7,
-      "monitor_tickers": [
-        "ABT",
-        "DRI",
-        "KMB",
-        "LH",
-        "SJM",
-        "TJX",
-        "WELL"
-      ],
-      "orders": [
-        {
-          "action": "buy",
-          "limit_price": null,
-          "scheduled_at_utc": "2026-12-01T14:30:00Z",
-          "signal_session": "2026-11-30",
-          "target_session": "2026-12-01",
-          "target_weight": null,
-          "ticker": "MOS"
-        }
-      ],
-      "orders_count": 1,
+      "monitor_tickers": [],
+      "orders": [],
+      "orders_count": 0,
       "source_session": "2026-11-30",
-      "source_status": "recorded"
+      "source_status": "stale"
     },
     "IL-013": {
-      "execution_ready": true,
+      "execution_ready": false,
       "exit_only_due": false,
       "exit_only_ready": false,
       "holdings_count": 6,
-      "monitor_tickers": [
-        "CMCSA",
-        "DLTR",
-        "ESS",
-        "FE",
-        "GILD",
-        "TRGP"
-      ],
-      "orders": [
-        {
-          "action": "buy",
-          "limit_price": null,
-          "scheduled_at_utc": "2026-12-01T14:30:00Z",
-          "signal_session": "2026-11-30",
-          "target_session": "2026-12-01",
-          "target_weight": null,
-          "ticker": "MSI"
-        },
-        {
-          "action": "buy",
-          "limit_price": null,
-          "scheduled_at_utc": "2026-12-01T14:30:00Z",
-          "signal_session": "2026-11-30",
-          "target_session": "2026-12-01",
-          "target_weight": null,
-          "ticker": "TKO"
-        }
-      ],
-      "orders_count": 2,
+      "monitor_tickers": [],
+      "orders": [],
+      "orders_count": 0,
       "source_session": "2026-11-30",
-      "source_status": "recorded"
+      "source_status": "stale"
     },
     "IL-014": {
-      "execution_ready": true,
+      "execution_ready": false,
       "exit_only_due": false,
       "exit_only_ready": false,
       "holdings_count": 7,
-      "monitor_tickers": [
-        "ALB",
-        "BAC",
-        "BG",
-        "CZR",
-        "GOOG",
-        "IVZ",
-        "STT"
-      ],
-      "orders": [
-        {
-          "action": "buy",
-          "limit_price": null,
-          "scheduled_at_utc": "2026-12-01T14:30:00Z",
-          "signal_session": "2026-11-30",
-          "target_session": "2026-12-01",
-          "target_weight": null,
-          "ticker": "INTU"
-        }
-      ],
-      "orders_count": 1,
+      "monitor_tickers": [],
+      "orders": [],
+      "orders_count": 0,
       "source_session": "2026-11-30",
-      "source_status": "recorded"
+      "source_status": "stale"
     },
     "IL-015": {
-      "execution_ready": true,
+      "execution_ready": false,
       "exit_only_due": false,
       "exit_only_ready": false,
       "holdings_count": 6,
-      "monitor_tickers": [
-        "CAH",
-        "DLTR",
-        "DRI",
-        "EPAM",
-        "PCG",
-        "WMT"
-      ],
-      "orders": [
-        {
-          "action": "sell",
-          "limit_price": null,
-          "scheduled_at_utc": "2026-12-01T14:30:00Z",
-          "signal_session": "2026-11-30",
-          "target_session": "2026-12-01",
-          "target_weight": null,
-          "ticker": "COST"
-        },
-        {
-          "action": "buy",
-          "limit_price": null,
-          "scheduled_at_utc": "2026-12-01T14:30:00Z",
-          "signal_session": "2026-11-30",
-          "target_session": "2026-12-01",
-          "target_weight": null,
-          "ticker": "PANW"
-        },
-        {
-          "action": "buy",
-          "limit_price": null,
-          "scheduled_at_utc": "2026-12-01T14:30:00Z",
-          "signal_session": "2026-11-30",
-          "target_session": "2026-12-01",
-          "target_weight": null,
-          "ticker": "VRSN"
-        }
-      ],
-      "orders_count": 3,
+      "monitor_tickers": [],
+      "orders": [],
+      "orders_count": 0,
       "source_session": "2026-11-30",
-      "source_status": "recorded"
+      "source_status": "stale"
     },
     "IL-016": {
-      "execution_ready": true,
+      "execution_ready": false,
       "exit_only_due": false,
       "exit_only_ready": false,
       "holdings_count": 6,
-      "monitor_tickers": [
-        "COST",
-        "DLTR",
-        "ERIE",
-        "HRL",
-        "LW",
-        "PCG"
-      ],
-      "orders": [
-        {
-          "action": "buy",
-          "limit_price": null,
-          "scheduled_at_utc": "2026-12-01T14:30:00Z",
-          "signal_session": "2026-11-30",
-          "target_session": "2026-12-01",
-          "target_weight": null,
-          "ticker": "DIS"
-        },
-        {
-          "action": "buy",
-          "limit_price": null,
-          "scheduled_at_utc": "2026-12-01T14:30:00Z",
-          "signal_session": "2026-11-30",
-          "target_session": "2026-12-01",
-          "target_weight": null,
-          "ticker": "TTWO"
-        }
-      ],
-      "orders_count": 2,
+      "monitor_tickers": [],
+      "orders": [],
+      "orders_count": 0,
       "source_session": "2026-11-30",
-      "source_status": "recorded"
+      "source_status": "stale"
     },
     "IL-017": {
-      "execution_ready": true,
+      "execution_ready": false,
       "exit_only_due": false,
       "exit_only_ready": false,
       "holdings_count": 7,
-      "monitor_tickers": [
-        "ABBV",
-        "CPB",
-        "HCA",
-        "MCK",
-        "MRNA",
-        "MTD",
-        "ULTA"
-      ],
-      "orders": [
-        {
-          "action": "buy",
-          "limit_price": null,
-          "scheduled_at_utc": "2026-12-01T14:30:00Z",
-          "signal_session": "2026-11-30",
-          "target_session": "2026-12-01",
-          "target_weight": null,
-          "ticker": "TTWO"
-        }
-      ],
-      "orders_count": 1,
+      "monitor_tickers": [],
+      "orders": [],
+      "orders_count": 0,
       "source_session": "2026-11-30",
-      "source_status": "recorded"
+      "source_status": "stale"
     },
     "IL-018": {
-      "execution_ready": true,
+      "execution_ready": false,
       "exit_only_due": false,
       "exit_only_ready": false,
       "holdings_count": 1,
@@ -262,36 +103,32 @@
       "orders": [],
       "orders_count": 0,
       "source_session": "2026-11-30",
-      "source_status": "recorded"
+      "source_status": "stale"
     },
     "IL-019": {
-      "execution_ready": true,
+      "execution_ready": false,
       "exit_only_due": false,
       "exit_only_ready": false,
       "holdings_count": 1,
-      "monitor_tickers": [
-        "SPY"
-      ],
+      "monitor_tickers": [],
       "orders": [],
       "orders_count": 0,
       "source_session": "2026-11-30",
-      "source_status": "recorded"
+      "source_status": "stale"
     },
     "IL-020": {
-      "execution_ready": true,
+      "execution_ready": false,
       "exit_only_due": false,
       "exit_only_ready": false,
       "holdings_count": 1,
-      "monitor_tickers": [
-        "RSP"
-      ],
+      "monitor_tickers": [],
       "orders": [],
       "orders_count": 0,
       "source_session": "2026-11-30",
-      "source_status": "recorded"
+      "source_status": "stale"
     },
     "IL-021": {
-      "execution_ready": true,
+      "execution_ready": false,
       "exit_only_due": false,
       "exit_only_ready": false,
       "holdings_count": 0,
@@ -299,10 +136,10 @@
       "orders": [],
       "orders_count": 0,
       "source_session": "2026-11-30",
-      "source_status": "recorded"
+      "source_status": "stale"
     },
     "IL-022": {
-      "execution_ready": true,
+      "execution_ready": false,
       "exit_only_due": false,
       "exit_only_ready": false,
       "holdings_count": 0,
@@ -310,369 +147,98 @@
       "orders": [],
       "orders_count": 0,
       "source_session": "2026-11-30",
-      "source_status": "recorded"
+      "source_status": "stale"
     },
     "IL-023": {
-      "execution_ready": true,
+      "execution_ready": false,
       "exit_only_due": false,
       "exit_only_ready": false,
       "holdings_count": 10,
-      "monitor_tickers": [
-        "ADI",
-        "AKAM",
-        "AMD",
-        "ANET",
-        "AVGO",
-        "CRWD",
-        "DDOG",
-        "INTU",
-        "STX",
-        "WDC"
-      ],
+      "monitor_tickers": [],
       "orders": [],
       "orders_count": 0,
       "source_session": "2026-11-30",
-      "source_status": "recorded"
+      "source_status": "stale"
     },
     "IL-024": {
-      "execution_ready": true,
+      "execution_ready": false,
       "exit_only_due": false,
       "exit_only_ready": false,
       "holdings_count": 10,
-      "monitor_tickers": [
-        "AXON",
-        "CSCO",
-        "GEV",
-        "HPQ",
-        "JCI",
-        "NOW",
-        "NTAP",
-        "ON",
-        "TER",
-        "VST"
-      ],
+      "monitor_tickers": [],
       "orders": [],
       "orders_count": 0,
       "source_session": "2026-11-30",
-      "source_status": "recorded"
+      "source_status": "stale"
     },
     "IL-025": {
-      "execution_ready": true,
+      "execution_ready": false,
       "exit_only_due": false,
       "exit_only_ready": false,
       "holdings_count": 10,
-      "monitor_tickers": [
-        "COIN",
-        "FICO",
-        "GEV",
-        "GLW",
-        "MU",
-        "NRG",
-        "STX",
-        "TER",
-        "TPL",
-        "WDC"
-      ],
+      "monitor_tickers": [],
       "orders": [],
       "orders_count": 0,
       "source_session": "2026-11-30",
-      "source_status": "recorded"
+      "source_status": "stale"
     },
     "IL-026": {
-      "execution_ready": true,
+      "execution_ready": false,
       "exit_only_due": false,
       "exit_only_ready": false,
       "holdings_count": 10,
-      "monitor_tickers": [
-        "ACN",
-        "CLX",
-        "CRL",
-        "CRWD",
-        "CTSH",
-        "MHK",
-        "MRNA",
-        "ROP",
-        "WTW",
-        "ZBRA"
-      ],
+      "monitor_tickers": [],
       "orders": [],
       "orders_count": 0,
       "source_session": "2026-11-30",
-      "source_status": "recorded"
+      "source_status": "stale"
     },
     "IL-027": {
-      "execution_ready": true,
+      "execution_ready": false,
       "exit_only_due": false,
       "exit_only_ready": false,
       "holdings_count": 10,
-      "monitor_tickers": [
-        "CRL",
-        "CRM",
-        "CRWD",
-        "LW",
-        "MPC",
-        "TYL",
-        "UAL",
-        "WDAY",
-        "WST",
-        "ZBRA"
-      ],
+      "monitor_tickers": [],
       "orders": [],
       "orders_count": 0,
       "source_session": "2026-11-30",
-      "source_status": "recorded"
+      "source_status": "stale"
     },
     "IL-037": {
-      "execution_ready": true,
+      "execution_ready": false,
       "exit_only_due": false,
       "exit_only_ready": false,
       "holdings_count": 15,
-      "monitor_tickers": [
-        "AIZ",
-        "ALL",
-        "BDX",
-        "COST",
-        "DIS",
-        "DUK",
-        "ES",
-        "FE",
-        "HIG",
-        "O",
-        "PEG",
-        "PG",
-        "SPG",
-        "WRB",
-        "WTW"
-      ],
+      "monitor_tickers": [],
       "orders": [],
       "orders_count": 0,
       "source_session": "2026-11-30",
-      "source_status": "recorded"
+      "source_status": "stale"
     },
     "IL-038": {
-      "execution_ready": true,
+      "execution_ready": false,
       "exit_only_due": false,
       "exit_only_ready": false,
-      "holdings_count": 0,
+      "holdings_count": 12,
       "monitor_tickers": [],
-      "orders": [
-        {
-          "action": "rebalance",
-          "limit_price": null,
-          "scheduled_at_utc": "2026-12-01T14:30:00Z",
-          "signal_session": "2026-11-30",
-          "target_session": "2026-12-01",
-          "target_weight": 0.07916666666666666,
-          "ticker": "ADI"
-        },
-        {
-          "action": "rebalance",
-          "limit_price": null,
-          "scheduled_at_utc": "2026-12-01T14:30:00Z",
-          "signal_session": "2026-11-30",
-          "target_session": "2026-12-01",
-          "target_weight": 0.07916666666666666,
-          "ticker": "CF"
-        },
-        {
-          "action": "rebalance",
-          "limit_price": null,
-          "scheduled_at_utc": "2026-12-01T14:30:00Z",
-          "signal_session": "2026-11-30",
-          "target_session": "2026-12-01",
-          "target_weight": 0.07916666666666666,
-          "ticker": "EBAY"
-        },
-        {
-          "action": "rebalance",
-          "limit_price": null,
-          "scheduled_at_utc": "2026-12-01T14:30:00Z",
-          "signal_session": "2026-11-30",
-          "target_session": "2026-12-01",
-          "target_weight": 0.07916666666666666,
-          "ticker": "EOG"
-        },
-        {
-          "action": "rebalance",
-          "limit_price": null,
-          "scheduled_at_utc": "2026-12-01T14:30:00Z",
-          "signal_session": "2026-11-30",
-          "target_session": "2026-12-01",
-          "target_weight": 0.07916666666666666,
-          "ticker": "MHK"
-        },
-        {
-          "action": "rebalance",
-          "limit_price": null,
-          "scheduled_at_utc": "2026-12-01T14:30:00Z",
-          "signal_session": "2026-11-30",
-          "target_session": "2026-12-01",
-          "target_weight": 0.07916666666666666,
-          "ticker": "NEM"
-        },
-        {
-          "action": "rebalance",
-          "limit_price": null,
-          "scheduled_at_utc": "2026-12-01T14:30:00Z",
-          "signal_session": "2026-11-30",
-          "target_session": "2026-12-01",
-          "target_weight": 0.07916666666666666,
-          "ticker": "ON"
-        },
-        {
-          "action": "rebalance",
-          "limit_price": null,
-          "scheduled_at_utc": "2026-12-01T14:30:00Z",
-          "signal_session": "2026-11-30",
-          "target_session": "2026-12-01",
-          "target_weight": 0.07916666666666666,
-          "ticker": "OXY"
-        },
-        {
-          "action": "rebalance",
-          "limit_price": null,
-          "scheduled_at_utc": "2026-12-01T14:30:00Z",
-          "signal_session": "2026-11-30",
-          "target_session": "2026-12-01",
-          "target_weight": 0.07916666666666666,
-          "ticker": "PAYC"
-        },
-        {
-          "action": "rebalance",
-          "limit_price": null,
-          "scheduled_at_utc": "2026-12-01T14:30:00Z",
-          "signal_session": "2026-11-30",
-          "target_session": "2026-12-01",
-          "target_weight": 0.07916666666666666,
-          "ticker": "PAYX"
-        },
-        {
-          "action": "rebalance",
-          "limit_price": null,
-          "scheduled_at_utc": "2026-12-01T14:30:00Z",
-          "signal_session": "2026-11-30",
-          "target_session": "2026-12-01",
-          "target_weight": 0.07916666666666666,
-          "ticker": "QCOM"
-        },
-        {
-          "action": "rebalance",
-          "limit_price": null,
-          "scheduled_at_utc": "2026-12-01T14:30:00Z",
-          "signal_session": "2026-11-30",
-          "target_session": "2026-12-01",
-          "target_weight": 0.07916666666666666,
-          "ticker": "SWKS"
-        }
-      ],
-      "orders_count": 12,
+      "orders": [],
+      "orders_count": 0,
       "source_session": "2026-11-30",
-      "source_status": "recorded"
+      "source_status": "stale"
     },
     "IL-039": {
-      "execution_ready": true,
+      "execution_ready": false,
       "exit_only_due": false,
       "exit_only_ready": false,
-      "holdings_count": 0,
+      "holdings_count": 10,
       "monitor_tickers": [],
-      "orders": [
-        {
-          "action": "rebalance",
-          "limit_price": null,
-          "scheduled_at_utc": "2026-12-01T14:30:00Z",
-          "signal_session": "2026-11-30",
-          "target_session": "2026-12-01",
-          "target_weight": 0.09122267362201088,
-          "ticker": "ALGN"
-        },
-        {
-          "action": "rebalance",
-          "limit_price": null,
-          "scheduled_at_utc": "2026-12-01T14:30:00Z",
-          "signal_session": "2026-11-30",
-          "target_session": "2026-12-01",
-          "target_weight": 0.13492973467616456,
-          "ticker": "AOS"
-        },
-        {
-          "action": "rebalance",
-          "limit_price": null,
-          "scheduled_at_utc": "2026-12-01T14:30:00Z",
-          "signal_session": "2026-11-30",
-          "target_session": "2026-12-01",
-          "target_weight": 0.08945798170358145,
-          "ticker": "CTSH"
-        },
-        {
-          "action": "rebalance",
-          "limit_price": null,
-          "scheduled_at_utc": "2026-12-01T14:30:00Z",
-          "signal_session": "2026-11-30",
-          "target_session": "2026-12-01",
-          "target_weight": 0.11779866202775503,
-          "ticker": "CTVA"
-        },
-        {
-          "action": "rebalance",
-          "limit_price": null,
-          "scheduled_at_utc": "2026-12-01T14:30:00Z",
-          "signal_session": "2026-11-30",
-          "target_session": "2026-12-01",
-          "target_weight": 0.09764111379454657,
-          "ticker": "DECK"
-        },
-        {
-          "action": "rebalance",
-          "limit_price": null,
-          "scheduled_at_utc": "2026-12-01T14:30:00Z",
-          "signal_session": "2026-11-30",
-          "target_session": "2026-12-01",
-          "target_weight": 0.09401814764605357,
-          "ticker": "ELV"
-        },
-        {
-          "action": "rebalance",
-          "limit_price": null,
-          "scheduled_at_utc": "2026-12-01T14:30:00Z",
-          "signal_session": "2026-11-30",
-          "target_session": "2026-12-01",
-          "target_weight": 0.06937811161898665,
-          "ticker": "ENPH"
-        },
-        {
-          "action": "rebalance",
-          "limit_price": null,
-          "scheduled_at_utc": "2026-12-01T14:30:00Z",
-          "signal_session": "2026-11-30",
-          "target_session": "2026-12-01",
-          "target_weight": 0.08924633700278291,
-          "ticker": "EPAM"
-        },
-        {
-          "action": "rebalance",
-          "limit_price": null,
-          "scheduled_at_utc": "2026-12-01T14:30:00Z",
-          "signal_session": "2026-11-30",
-          "target_session": "2026-12-01",
-          "target_weight": 0.08064640690003538,
-          "ticker": "PAYC"
-        },
-        {
-          "action": "rebalance",
-          "limit_price": null,
-          "scheduled_at_utc": "2026-12-01T14:30:00Z",
-          "signal_session": "2026-11-30",
-          "target_session": "2026-12-01",
-          "target_weight": 0.08566083100808299,
-          "ticker": "PYPL"
-        }
-      ],
-      "orders_count": 10,
+      "orders": [],
+      "orders_count": 0,
       "source_session": "2026-11-30",
-      "source_status": "recorded"
+      "source_status": "stale"
     },
     "IL-040": {
-      "execution_ready": true,
+      "execution_ready": false,
       "exit_only_due": false,
       "exit_only_ready": false,
       "holdings_count": 0,
@@ -680,10 +246,10 @@
       "orders": [],
       "orders_count": 0,
       "source_session": "2026-11-30",
-      "source_status": "recorded"
+      "source_status": "stale"
     },
     "IL-041": {
-      "execution_ready": true,
+      "execution_ready": false,
       "exit_only_due": false,
       "exit_only_ready": false,
       "holdings_count": 1,
@@ -691,10 +257,10 @@
       "orders": [],
       "orders_count": 0,
       "source_session": "2026-11-30",
-      "source_status": "recorded"
+      "source_status": "stale"
     },
     "IL-042": {
-      "execution_ready": true,
+      "execution_ready": false,
       "exit_only_due": false,
       "exit_only_ready": false,
       "holdings_count": 0,
@@ -702,10 +268,10 @@
       "orders": [],
       "orders_count": 0,
       "source_session": "2026-11-30",
-      "source_status": "recorded"
+      "source_status": "stale"
     },
     "IL-043": {
-      "execution_ready": true,
+      "execution_ready": false,
       "exit_only_due": false,
       "exit_only_ready": false,
       "holdings_count": 1,
@@ -713,25 +279,19 @@
       "orders": [],
       "orders_count": 0,
       "source_session": "2026-11-30",
-      "source_status": "recorded"
+      "source_status": "stale"
     },
     "IL-044": {
-      "execution_ready": true,
+      "execution_ready": false,
       "exit_only_due": false,
       "exit_only_ready": false,
       "holdings_count": 5,
-      "monitor_tickers": [
-        "MAS",
-        "NDAQ",
-        "PRU",
-        "ROL",
-        "SHW"
-      ],
+      "monitor_tickers": [],
       "orders": [],
       "orders_count": 0,
       "source_session": "2026-11-30",
-      "source_status": "recorded"
+      "source_status": "stale"
     }
   },
-  "source_commit": "185eae9c64f3ef473472b5aa7efaaf28d5cf7e04"
+  "source_commit": "cfd46e2301cdc046707450b5f328024f974e9647"
 }
