@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "status": "machine_first_pass",
+  "reviewed_at_utc": "2026-12-02T13:12:50.717838+00:00",
+  "source_identity": "Buy The Dip YouTube channel",
+  "transport": {
+    "kind": "official_podcast_mirror",
+    "provider": "iVoox",
+    "guid": "https://www.ivoox.com/167520157",
+    "published_date": "2026-01-28",
+    "youtube_video_id": "oFomcCtMb6M",
+    "match_score": 1.0,
+    "audio_bytes_processed_transiently": 20999941
+  },
+  "models": {
+    "asr": {
+      "language": "es",
+      "language_probability": 1.0,
+      "duration_seconds": 2624.8881875,
+      "word_count": 7568,
+      "segment_count": 483,
+      "model": "small"
+    },
+    "semantic": {
+      "repo": "Qwen/Qwen3-4B-GGUF",
+      "file": "Qwen3-4B-Q4_K_M.gguf"
+    }
+  },
+  "metadata": {
+    "video_id": "oFomcCtMb6M",
+    "youtube_url": "https://www.youtube.com/watch?v=oFomcCtMb6M",
+    "title": "¿Hay OPORTUNIDAD de INVERSIÓN en estos sectores en 2026? | BUY THE DIP PODCAST",
+    "category": "company_or_theme",
+    "guest_likely": false,
+    "podcast_guid": "https://www.ivoox.com/167520157",
+    "published_date": "2026-01-28",
+    "source": "official_podcast_mirror",
+    "match_score": 1.0
+  },
+  "analysis": {
+    "episode_summary": "El episodio analiza oportunidades de inversión en sectores como petróleo, plata y SaaS, destacando desbalances de oferta y demanda, caídas en empresas por percepciones de impacto de IA, y riesgos en sectores como lujo y energía. Se mencionan empresas específicas como EPR Properties y Constellation Software, con análisis de valoración, rendimiento y riesgos. Se sugiere invertir en sectores de consumo básico y minas basados en múltiplos atractivos, aunque con incertidumbre sobre proyecciones futuras. La estrategia Buy The Dip se aplica a sectores con potencial de crecimiento, considerando volatilidad y factores macroeconómicos.",
+    "process": {
+      "idea_generation": [],
+      "quality": [],
+      "balance_sheet": [],
+      "valuation": [],
+      "cycle_macro": [],
+      "entry": [],
+      "sizing": [],
+      "add_hold": [],
+      "exit": [],
+      "risk": [],
+      "technical": [],
+      "management": [],
+      "mistakes": []
+    },
+    "candidate_rules": [
+      {
+        "rule": "paráfrasis compacta",
+        "scope": "hosts|uncertain_or_guest",
+        "confidence": 0.0,
+        "evidence_timestamps": [],
+        "automation_proxy": "variable/cálculo posible o null",
+        "cross_video_confirmation_required": true
+      }
+    ],
+    "contradictions_or_uncertainties": [],
+    "named_examples": [],
+    "automation_readiness": "low"
+  },
+  "chunk_evidence": [
+    {
+      "chunk": 1,
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "El programa aborda sectores con potencial de crecimiento, como el petróleo y la plata, basándose en análisis de oferta y demanda.",
+          "timestamp": "00:02:34",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "El oro y la plata están experimentando un aumento significativo en precios, con un ratio de 40 onzas de plata por una de oro, indicando un desbalance en el mercado.",
+          "timestamp": "00:07:50",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "La volatilidad en la plata es alta, con posibles ajustes en la oferta y demanda que podrían afectar los precios en el corto plazo.",
+          "timestamp": "00:08:29",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El programa discute la evolución de sectores como el petróleo y la plata, analizando su desbalance de oferta y demanda, y preveiendo riesgos de volatilidad en el mercado de la plata."
+    },
+    {
+      "chunk": 2,
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "El sector del SaaS ha experimentado una caída significativa, con empresas como Adobe y Constellation Software cayendo un 30% y 43% respectivamente, debido a la percepción de que la inteligencia artificial podría sustituir el uso del software.",
+          "timestamp": "00:10:53",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Las valoraciones de algunos sectores, como el real estate, se mantienen estables, aunque su rendimiento este año ha sido el peor desde 2022, reflejando una posible sobrevaloración en sectores de nicho.",
+          "timestamp": "00:19:57",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "La caída de empresas como Constellation Software se atribuye a factores como la salida de CEO, pero también a la percepción de que la IA podría afectar su modelo de negocio, lo que introduce un riesgo significativo para el sector.",
+          "timestamp": "00:14:14",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis del fragmento muestra que el sector del SaaS ha sufrido una caída significativa debido a la percepción de que la inteligencia artificial podría afectar su modelo de negocio, mientras que el sector del real estate ha tenido un rendimiento débil, con valoraciones estables pero con posibles oportunidades en sectores de nicho. Estos factores influyen en la estrategia de inversión, destacando riesgos y oportunidades en sectores específicos."
+    },
+    {
+      "chunk": 3,
+      "evidence": [
+        {
+          "stage": "valuation",
+          "paraphrase": "La empresa EPR Properties tiene una valoración basada en un yield de dividendos del 7%, con un análisis de 16% de revalorización desde su publicación, y un rendimiento de operación que sugiere un flujo de efectivo libre.",
+          "timestamp": "00:23:39",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "El sector del lujo enfrenta riesgos de falsificación y caídas significativas, como en Kering (66% de caída desde 2021) y Louis Vuitton (27% de caída este año), lo que refleja inestabilidad en el sector.",
+          "timestamp": "00:27:49",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "EPR Properties se considera un 'rey' en el sector de entretenimiento con un alto rendimiento, pero su éxito depende de la sostenibilidad de sus activos en cines y diversificación, lo que limita su potencial de crecimiento.",
+          "timestamp": "00:21:55",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis destaca a EPR Properties como una empresa con un buen rendimiento y valoración, aunque con riesgos de desaparición de activos en cines. En parallel, el sector del lujo muestra caídas significativas debido a falsificaciones y inestabilidad, lo que sugiere que EPR podría ser una oportunidad de inversión, mientras que el lujo enfrenta desafíos estructurales."
+    },
+    {
+      "chunk": 4,
+      "evidence": [
+        {
+          "stage": "valuation",
+          "paraphrase": "El análisis de múltiplos muestra que el consumo básico está en un nivel más defensivo y estable comparado con otros sectores, lo que sugiere oportunidades de inversión.",
+          "timestamp": "00:38:45",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Se menciona la posibilidad de invertir en empresas de consumo básico que están a múltiplos atractivos comparados con su media histórica, lo que indica una estrategia de entrada basada en precios atractivos.",
+          "timestamp": "00:40:57",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Se advierte que los sectores como la energía y el healthcare han sido penalizados, lo que sugiere que el riesgo de inversión debe considerar factores temporales y la volatilidad del mercado.",
+          "timestamp": "00:38:57",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis de múltiplos y el rendimiento de sectores en el mercado de valores se utilizan para identificar oportunidades de inversión en empresas de consumo básico y otros sectores con potencial de crecimiento, considerando factores como la volatilidad del mercado y los múltiplos históricos."
+    },
+    {
+      "chunk": 5,
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "El discursivo menciona la posibilidad de invertir en sectores específicos, como la energía, y apunta a oportunidades en mineras y metales preciosos, sugiriendo un posible aumento en su valor.",
+          "timestamp": "00:42:00",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Se menciona la expectativa de que el oro alcance 10.000, lo que podría influir en el valor de las mineras, sugiriendo una posible revalorización de activos.",
+          "timestamp": "00:43:02",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "El discursivo señala la incertidumbre sobre el futuro del sector, dependiendo de factores como la retención o no, lo que implica un riesgo de no alcanzar las proyecciones.",
+          "timestamp": "00:42:20",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El discursivo aborda la posibilidad de inversiones en sectores específicos, como energía y minas, basándose en expectativas de precios del oro y otros factores macroeconómicos. Se menciona la incertidumbre sobre el futuro del sector, lo que implica riesgos de no alcanzar las proyecciones. Se sugiere una posible revalorización de activos si se cumplen ciertas condiciones, como el aumento del oro a 10.000."
+    }
+  ],
+  "copyright_note": "No audio or verbatim transcript is persisted; only derived paraphrases."
+}
