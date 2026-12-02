@@ -38,6 +38,8 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     timeout-minutes: 8
+    outputs:
+      eligible: ${{ steps.readiness.outputs.eligible }}
     permissions:
       contents: read
     env:
@@ -71,9 +73,38 @@ jobs:
           fi
           echo "No raw Yahoo quotes, personal accounts, or paper fills are generated during this preflight."
 
+      - name: Check actual institutional readiness without revealing secrets
+        id: readiness
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          MIDAS_YAHOO_RIGHTS_CONFIRMED: ${{ vars.MIDAS_YAHOO_RIGHTS_CONFIRMED }}
+          IDEALAB_PAPER_FEED_KEY: ${{ secrets.IDEALAB_PAPER_FEED_KEY }}
+        run: |
+          PYTHONPATH=scripts python3 - <<'PY'
+          import os
+          from datetime import datetime, timezone
+          from zoneinfo import ZoneInfo
+          from yahoo_source import verify_closed_xnys_session
+          rights = os.environ.get("MIDAS_YAHOO_RIGHTS_CONFIRMED") == "true"
+          signing_ready = len(os.environ.get("IDEALAB_PAPER_FEED_KEY", "")) >= 32
+          now = datetime.now(timezone.utc)
+          day = now.astimezone(ZoneInfo("America/New_York")).date().isoformat()
+          try:
+              verify_closed_xnys_session(day, now=now)
+              closed = True
+          except ValueError:
+              closed = False
+          print(f"rights_attested={rights}; signing_configured={signing_ready}; eligible_closed_session={closed}; session={day}")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              print("eligible=" + str(rights and signing_ready and closed).lower(), file=out)
+          if rights and not signing_ready:
+              raise RuntimeError("Institutional signing configuration missing or invalid; execution refused")
+          PY
+
   execute:
     needs: validate
     if: >-
+      needs.validate.outputs.eligible == 'true' &&
       github.ref == 'refs/heads/main' &&
       vars.MIDAS_YAHOO_RIGHTS_CONFIRMED == 'true' &&
       (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.execute) ||
