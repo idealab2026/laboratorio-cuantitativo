@@ -16,7 +16,12 @@ from pathlib import Path
 SCHEMA = "midas.xnys_ohlc.v1"
 # Confirmed same security (not a replacement investment).
 # SEC 8-K 2026-10-06: PSKY Class B -> SKYD, effective 2026-10-06.
-RENAMES = {"PSKY": ("SKYD", "2026-10-06")}
+# The added same-security aliases are prospective from 2026-12-02 to
+# preserve validation of all already sealed snapshots, not their legal effective dates.
+RENAMES = {"PSKY": ("SKYD", "2026-10-06"),
+              "BK": ("BNY", "2026-12-02"),
+              "FI": ("FISV", "2026-12-02"),
+              "MMC": ("MRSH", "2026-12-02")}
 FIELDS = ("open", "high", "low", "close", "volume", "dividend", "split")
 
 
