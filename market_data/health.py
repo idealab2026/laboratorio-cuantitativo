@@ -14,6 +14,24 @@ from market_data.snapshot import load_snapshot, snapshot_path
 from market_data.revisions import load_effective
 
 
+def classify_missing(session, missing):
+    """Classify missing frozen constituents without changing source coverage."""
+    review = json.loads((ROOT / "market_data/symbol_lifecycle_review.json").read_text())
+    groups = {"corporate_unavailable": {}, "same_security_alias_pending": {},
+              "unclassified": []}
+    for ticker in sorted(missing):
+        retired = review["retired"].get(ticker)
+        alias = review["same_security_aliases"].get(ticker)
+        # Strictly after a closing transaction avoids guessing its last trading day.
+        if retired and session > retired["effective"]:
+            groups["corporate_unavailable"][ticker] = retired
+        elif alias and session >= alias["effective"]:
+            groups["same_security_alias_pending"][ticker] = alias
+        else:
+            groups["unclassified"].append(ticker)
+    return groups
+
+
 def inspect_source(root: Path, session: str, *, now=None) -> dict:
     """Inspect an explicitly expected session; never substitute an older file."""
     now = now or datetime.now(timezone.utc)
@@ -50,7 +68,8 @@ def inspect_source(root: Path, session: str, *, now=None) -> dict:
                 "observed": len(effective["bars"]), "requested": 504,
                 "missing": len(effective["missing"]),
                 "frozen_constituents_observed": len(effective["bars"]) - int("SPY" in effective["bars"])},
-            "missing_symbols": sorted(effective["missing"])}
+            "missing_symbols": sorted(effective["missing"]),
+            "missing_classification": classify_missing(session, effective["missing"])}
 
 
 def _stamp(text):
