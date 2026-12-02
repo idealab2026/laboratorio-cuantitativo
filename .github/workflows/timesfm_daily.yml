@@ -36,7 +36,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.common_capture && 'main' || github.ref }}
+          ref: ${{ github.event_name == 'pull_request' && github.ref || 'main' }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -51,12 +51,12 @@ jobs:
           python timesfm_strategy/run.py --phase check
       - name: Proof-only check of missed TimesFM marks (never fake exits)
         if: github.event_name == 'pull_request' || github.event_name == 'push'
-        run: python timesfm_strategy/inactive_recovery.py --phase check
+        run: python timesfm_strategy/inactive_recovery.py --phase check-expired
       - name: Recover inactive TimesFM EUR marks on audited one-shot push
         if: success() && github.event_name == 'push'
         run: |
           set -o pipefail
-          python timesfm_strategy/inactive_recovery.py --phase recover | tee timesfm-recovery-result.json
+          python timesfm_strategy/inactive_recovery.py --phase recover-expired | tee timesfm-recovery-result.json
       - name: Retain recovery result for independent audit
         if: always() && github.event_name == 'push'
         uses: actions/upload-artifact@v4
@@ -68,6 +68,12 @@ jobs:
         if: success() && github.event_name == 'push'
         run: |
           python strategy_comparison/publish_state.py             --message "TimesFM exact inactive NAV recovery without retro fills"             --path timesfm_state             --path timesfm_daily_state
+      - name: Recover expired EUR valuations before prospective session
+        if: github.event_name != 'pull_request' && github.event_name != 'push'
+        run: |
+          set -o pipefail
+          python timesfm_strategy/inactive_recovery.py --phase recover-expired
+          python strategy_comparison/publish_state.py --message "TimesFM expired close recovery before prospective session" --path timesfm_state --path timesfm_daily_state
       - name: Require the published common XNYS source before accounting
         if: github.event_name != 'pull_request' && github.event_name != 'push'
         run: python market_data/health.py --eligible
