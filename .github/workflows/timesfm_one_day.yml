@@ -30,7 +30,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.common_capture && 'main' || github.ref }}
+          ref: ${{ github.event_name == 'pull_request' && github.ref || 'main' }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -51,6 +51,12 @@ jobs:
       - name: Install model for scheduled inference
         if: github.event_name != 'pull_request'
         run: python -m pip install -r timesfm_strategy/requirements-weekly.txt
+      - name: Recover expired EUR valuations before prospective session
+        if: github.event_name != 'pull_request' && github.event_name != 'push'
+        run: |
+          set -o pipefail
+          python timesfm_strategy/inactive_recovery.py --phase recover-expired
+          python strategy_comparison/publish_state.py --message "TimesFM expired close recovery before prospective session" --path timesfm_state --path timesfm_daily_state
       - name: Require the published common XNYS source before accounting
         if: github.event_name != 'pull_request'
         run: python market_data/health.py --eligible
