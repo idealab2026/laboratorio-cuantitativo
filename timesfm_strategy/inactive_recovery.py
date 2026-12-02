@@ -261,10 +261,10 @@ def recover(root=ROOT, *, write=False, now=None, expired_only=False):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--phase", choices=("check", "recover", "recover-expired"), default="check")
+    parser.add_argument("--phase", choices=("check", "recover", "check-expired", "recover-expired"), default="check")
     args = parser.parse_args(argv)
     try:
-        print(json.dumps(recover(write=args.phase != "check", expired_only=args.phase == "recover-expired"), ensure_ascii=False, sort_keys=True))
+        print(json.dumps(recover(write=args.phase.startswith("recover"), expired_only=args.phase.endswith("-expired")), ensure_ascii=False, sort_keys=True))
         return 0
     except (ValueError, OSError, KeyError, TypeError, IndexError) as exc:
         print("TimesFM inactive recovery refused: " + repr(exc))
