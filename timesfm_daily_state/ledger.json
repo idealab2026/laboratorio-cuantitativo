@@ -169,6 +169,18 @@
         {
           "date": "2026-11-30",
           "nav": 97185.5565378467
+        },
+        {
+          "date": "2026-12-01",
+          "eurusd_daily_close": 1.0882933139801025,
+          "inactive_no_new_fills": true,
+          "missing_exits_remain_open": true,
+          "nav": 98191.06661148462,
+          "quote_identity": {
+            "effective_sha256": "5a9356153af8b214f7704ba5bd3b891a199e0b78a042cb52d5631b654b2362fb",
+            "snapshot_sha256": "5a9356153af8b214f7704ba5bd3b891a199e0b78a042cb52d5631b654b2362fb"
+          },
+          "recorded_at_utc": "2026-12-02T19:13:45.401942+00:00"
         }
       ],
       "events": [
@@ -209,9 +221,17 @@
             "SPY"
           ],
           "type": "inactive_mark_only_no_execution"
+        },
+        {
+          "date": "2026-12-01",
+          "held_tickers": [
+            "SPY"
+          ],
+          "recorded_at_utc": "2026-12-02T19:13:45.401942+00:00",
+          "type": "inactive_mark_only_no_execution"
         }
       ],
-      "nav": 97185.5565378467,
+      "nav": 98191.06661148462,
       "pending": [],
       "positions": {
         "SPY": {
@@ -395,6 +415,18 @@
         {
           "date": "2026-11-30",
           "nav": 99279.54791987163
+        },
+        {
+          "date": "2026-12-01",
+          "eurusd_daily_close": 1.0882933139801025,
+          "inactive_no_new_fills": true,
+          "missing_exits_remain_open": false,
+          "nav": 99279.54791987163,
+          "quote_identity": {
+            "effective_sha256": "5a9356153af8b214f7704ba5bd3b891a199e0b78a042cb52d5631b654b2362fb",
+            "snapshot_sha256": "5a9356153af8b214f7704ba5bd3b891a199e0b78a042cb52d5631b654b2362fb"
+          },
+          "recorded_at_utc": "2026-12-02T19:13:45.401942+00:00"
         }
       ],
       "events": [
@@ -1124,6 +1156,12 @@
           "source_commit": "da997560ef3398b2324d16680384c7a710c4df72",
           "ticker": "GDDY",
           "type": "sell"
+        },
+        {
+          "date": "2026-12-01",
+          "held_tickers": [],
+          "recorded_at_utc": "2026-12-02T19:13:45.401942+00:00",
+          "type": "inactive_mark_only_no_execution"
         }
       ],
       "nav": 99279.54791987163,
@@ -1831,6 +1869,11 @@
     {
       "date": "2026-11-30",
       "nav": 99279.54791987163
+    },
+    {
+      "date": "2026-12-01",
+      "inactive_no_new_fills": true,
+      "nav": 99279.54791987163
     }
   ],
   "first_session": "2026-10-12",
@@ -1900,25 +1943,24 @@
   },
   "fx_method": "previous_XNYS_session_EURUSD_close_at_open; current_EURUSD_close_at_mark",
   "initial_capital": 100000.0,
-  "last_session": "2026-11-30",
+  "last_session": "2026-12-01",
   "last_signal_session": "2026-11-30",
   "missing_signals": [
     "2026-11-12",
     "2026-11-13",
     "2026-11-16",
     "2026-11-17",
-    "2026-11-17"
+    "2026-12-01"
   ],
   "outage_control": {
-    "first_future_trading_session": "2026-11-18",
+    "first_future_trading_session": "2026-12-03",
     "held_exits_require_future_observed_quote": true,
     "historical_fills_created": 0,
     "kind": "missed_forward_session_mark_only",
     "missing_sessions": [
-      "2026-11-16"
+      "2026-12-01"
     ],
-    "pending_exit_as_of": "2026-11-17",
-    "recorded_at_utc": "2026-11-17T16:48:43.925800+00:00"
+    "recorded_at_utc": "2026-12-02T19:13:45.401942+00:00"
   },
   "schema_version": 1,
   "signal_history": [
