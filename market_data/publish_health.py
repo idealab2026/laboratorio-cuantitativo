@@ -58,7 +58,7 @@ def refresh_observed(root, prior, *, now=None, run_id=None):
     result = summarize(root, day, outcomes, now=now)
     if result["status"] != "snapshot_verified":
         raise ValueError("Cannot refresh a rejected or absent common snapshot")
-    fields = ("effective_sha256", "coverage", "missing_symbols", "consumers")
+    fields = ("effective_sha256", "coverage", "missing_symbols", "missing_classification", "consumers")
     if all(result.get(k) == prior.get(k) for k in fields):
         return prior
     # Retain the identity and outcome of the original capture/consumer run.
