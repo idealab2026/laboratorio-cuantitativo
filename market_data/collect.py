@@ -83,7 +83,10 @@ def run():
     when = calendar()
     if when is None:
         return {"status": "session_not_eligible"}
-    session, previous, next_session, _ = when
+    return capture_dated_close(*when[:3])
+
+
+def capture_dated_close(session, previous, next_session):
     symbols = load_universe(UNIVERSE)
     if len(symbols) != 503:
         raise ValueError("Frozen 503-symbol universe changed")
@@ -120,11 +123,46 @@ def run():
             "previous_session": previous, "next_session": next_session}
 
 
-def recover_missing():
-    when = calendar()
-    if when is None:
-        return {"status": "session_not_eligible"}
-    session = when[0]
+def missed_close_context(now=None):
+    """Only the immediately preceding XNYS close after its next open.
+
+    This context is for immutable DATA recovery, not for order settlement or
+    signal generation. Never change the actual capture timestamp.
+    """
+    import pandas_market_calendars as calendars
+    now = now or datetime.now(timezone.utc)
+    if now.tzinfo is None:
+        raise ValueError("Timezone-aware recovery time required")
+    schedule = calendars.get_calendar("XNYS").schedule(
+        start_date=(now - timedelta(days=14)).date(),
+        end_date=(now + timedelta(days=2)).date())
+    opened = [i for i, (_, row) in enumerate(schedule.iterrows())
+              if row["market_open"].to_pydatetime() <= now]
+    if not opened or opened[-1] < 2:
+        return None
+    i = opened[-1]
+    row = schedule.iloc[i]
+    if now >= row["market_close"].to_pydatetime() + timedelta(minutes=90):
+        return None
+    days = [str(x.date()) for x in schedule.index]
+    return days[i-1], days[i-2], days[i]
+
+
+def capture_missed_close():
+    context = missed_close_context()
+    if context is None:
+        return {"status": "missed_close_not_eligible"}
+    result = capture_dated_close(*context)
+    result["scope"] = "late_source_recovery_only_no_historical_orders"
+    return result
+
+
+def recover_missing(session=None):
+    if session is None:
+        when = calendar()
+        if when is None:
+            return {"status": "session_not_eligible"}
+        session = when[0]
     effective = load_effective(SNAPSHOTS, session)
     missing = sorted(effective["missing"])
     if not missing:
@@ -185,7 +223,9 @@ def recover_missing():
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--phase", choices=("check", "capture", "recover"), default="check")
+    parser.add_argument("--phase", choices=("check", "capture", "recover",
+                                            "capture-missed-close", "recover-missed-close"),
+                        default="check")
     args = parser.parse_args()
     try:
         if args.phase == "check":
@@ -194,7 +234,14 @@ def main():
                 raise ValueError("Unusable frozen universe")
             print(json.dumps({"status": "valid", "frozen_universe": 503}))
             return 0
-        print(json.dumps(recover_missing() if args.phase == "recover" else run(), ensure_ascii=False, sort_keys=True))
+        if args.phase == "capture-missed-close":
+            result = capture_missed_close()
+        elif args.phase == "recover-missed-close":
+            context = missed_close_context()
+            result = recover_missing(context[0]) if context else {"status": "missed_close_not_eligible"}
+        else:
+            result = recover_missing() if args.phase == "recover" else run()
+        print(json.dumps(result, ensure_ascii=False, sort_keys=True))
         return 0
     except Exception as exc:
         print("MIDAS COMMON OHLC ERROR: " + repr(exc))

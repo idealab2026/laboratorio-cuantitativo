@@ -3,6 +3,7 @@ import copy
 import json
 import tempfile
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
 from unittest.mock import patch
 
@@ -94,6 +95,20 @@ class SnapshotContractTests(unittest.TestCase):
 
 
 class ProspectiveCollectorTests(unittest.TestCase):
+    def test_late_capture_context_never_selects_current_unclosed_session(self):
+        now = datetime(2026, 12, 2, 17, 15, tzinfo=timezone.utc)
+        self.assertEqual(collect.missed_close_context(now),
+                         ("2026-12-01", "2026-11-30", "2026-12-02"))
+        self.assertIsNone(collect.missed_close_context(
+            datetime(2026, 12, 2, 23, 30, tzinfo=timezone.utc)))
+
+    def test_late_capture_is_source_only_and_preserves_original_timestamp(self):
+        with patch.object(collect, "missed_close_context", return_value=(DAY, "2026-10-26", "2026-10-28")), \
+             patch.object(collect, "capture_dated_close", return_value={"status": "snapshot_written", "session": DAY}) as capture:
+            result = collect.capture_missed_close()
+            capture.assert_called_once_with(DAY, "2026-10-26", "2026-10-28")
+            self.assertEqual(result["scope"], "late_source_recovery_only_no_historical_orders")
+
     def test_existing_session_reuses_original_without_provider_calls(self):
         record = snapshot.make_snapshot(DAY, NAMES, complete(missing=NAMES[:13]),
                                         captured_at_utc=UTC)
