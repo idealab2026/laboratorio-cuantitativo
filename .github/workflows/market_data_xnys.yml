@@ -119,6 +119,146 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
+  # Explicit source-recovery push: revalue the already-held portfolios at the
+  # recovered close only. No ranking, opening/stop replay or decision generation.
+  # Independent engines not covered here retain their normal fail-closed paths.
+  recover-expired-marks:
+    needs: capture
+    if: github.event_name == 'push' && needs.capture.outputs.published == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r timesfm_strategy/requirements-daily.txt
+      - name: Reconcile prior session without creating or changing any fill or signal
+        env:
+          RECOVERED_DAY: ${{ needs.capture.outputs.session }}
+        run: |
+          PYTHONPATH=scripts:. python - <<'PY'
+          import json, os
+          from pathlib import Path
+          from datetime import datetime, timezone
+          from market_data.collect import missed_close_context
+          from market_data.revisions import load_effective
+          from market_data.consume import canonical
+          from market_data.publish_health import summarize
+          from timesfm_strategy.run import atomic_write
+          from classic_sp500.run import settle, validate_state, required_live_quotes, FORWARD_CUTOVER_SESSION
+          from scripts.gs_quant_paper import recover_missed_mark, validate
+          from buy_the_dip_strategy.engine import advance as btd_advance
+          from capital_cycle.engine import advance as cc_advance
+          from weekly_ml.daily import process_day, download_bars, _check_config
+          from tfg_ahp.data import is_week_end_session
+          def read(path):
+              return json.loads(Path(path).read_text())
+          day=os.environ["RECOVERED_DAY"]
+          now=datetime.now(timezone.utc)
+          context=missed_close_context(now)
+          if not context or context[0]!=day or day<FORWARD_CUTOVER_SESSION:
+              raise ValueError("Expired mark-only recovery window")
+          _,previous,_=context
+          root=Path("market_data/snapshots")
+          effective=load_effective(root,day)
+          if datetime.fromisoformat(effective["last_captured_at_utc"].replace("Z","+00:00"))>now:
+              raise ValueError("Future source")
+          identity={"snapshot_sha256":effective["base"]["sha256"],
+                    "effective_sha256":effective["effective_sha256"]}
+          def annotate(book):
+              book["equity"][-1].update(late_mark_only=True,recorded_at_utc=now.isoformat(),
+                                         quote_identity=identity)
+          def assert_fills(old,new):
+              for k in ("trades","signals","signal_counts"):
+                  if new.get(k)!=old.get(k):
+                      raise ValueError("Expired recovery changed "+k)
+              def fills(b):
+                  return [e for e in b.get("events",[]) if e.get("type") in ("fill","buy","sell")]
+              if fills(old)!=fills(new) or new.get("equity",[])[:len(old.get("equity",[]))]!=old.get("equity",[]):
+                  raise ValueError("Expired recovery altered prior accounting")
+          candidates={}
+          path="classic_sp500_state/ledger.json"
+          old=read(path); cfg=read("classic_sp500/config.json")
+          if old["last_session"]==previous:
+              bars,_=canonical(day,required_live_quotes(old)|{"SPY"},root)
+              new,changed=settle(cfg,old,day,previous,bars,allow_partial=True)
+              for name,book in new["books"].items():
+                  assert_fills(old["books"][name],book)
+                  if book["equity"][-1]["date"]==day: annotate(book)
+              new["coverage"].append({"date":day,"reconciliation_kind":"expired_session_mark_only",
+                                       "late_recorded_verified_date":True,
+                                       "quote_identity":identity,"recorded_at_utc":now.isoformat()})
+              validate_state(new,cfg)
+              candidates[path]=new
+          elif old["last_session"]!=day:
+              raise ValueError("Unexpected classic recovery gap")
+          for path,config_path,advance in (
+              ("buy_the_dip_state/ledger.json","buy_the_dip_strategy/config.json",btd_advance),
+              ("capital_cycle_state/ledger.json","capital_cycle/config.json",cc_advance)):
+              old=read(path); cfg=read(config_path)
+              if old["last_session"]==day: continue
+              if old["last_session"]!=previous or old.get("pending"):
+                  raise ValueError("Monthly recovery must preserve prior observed fills")
+              benchmark=cfg["benchmark_ticker"]
+              bars,_=canonical(day,set(old["positions"])|{benchmark},root)
+              new,changed=advance(cfg,bars,day,bars[benchmark]["close"],state=old)
+              if not changed: raise ValueError("Monthly mark did not advance")
+              assert_fills(old,new); annotate(new); candidates[path]=new
+          path="data/gs-quant-paper.json"; state=read(path)
+          for slot,old in list(state["books"].items()):
+              if old["last_session"]==day: continue
+              new=recover_missed_mark(slot,old,day,now,effective)
+              if (new["trades"]!=old["trades"] or new["signals"]!=old["signals"]
+                  or new["positions"]!=old["positions"]):
+                  raise ValueError("GS mark-only recovery changed execution history")
+              state["books"][slot]=new
+          validate(state); candidates[path]=state
+          path="weekly_ml_daily_state/ledger.json"; old=read(path);cfg=read("weekly_ml/config.json")
+          if old["last_session"]==previous:
+              if is_week_end_session(day) or any(b["pending"] for b in old["strategies"].values()):
+                  raise ValueError("Weekly mark-only recovery would span a signal/exit")
+              symbols={t for b in old["strategies"].values() for t in b["positions"]}
+              diagnostics={}
+              bars=download_bars(symbols,day,diagnostics=diagnostics,allow_missing=True)
+              new,changed=process_day(cfg,old,day,bars,previous_session=previous,week_end=False,
+                                      quote_identity=identity)
+              for name,book in new["strategies"].items():
+                  assert_fills(old["strategies"][name],book)
+                  if book["equity"][-1]["date"]==day:
+                      annotate(book)
+                      # Independent ETF is not in the common source; preserve exact evidence.
+                      if "RSP" in book["positions"] and "RSP" in bars:
+                          book["equity"][-1]["independent_rsp_bar"]=bars["RSP"]
+              _check_config(new,cfg);candidates[path]=new
+          elif old["last_session"]!=day:
+              raise ValueError("Unexpected weekly recovery gap")
+          if missed_close_context()!=context:
+              raise ValueError("Recovery window changed while validating candidates")
+          for path,doc in candidates.items():
+              atomic_write(Path(path),doc)
+          # Historical outcomes remain historical. The new report identifies
+          # this real recovery run separately and never claims a nightly run.
+          health=summarize(Path.cwd(),day,{})
+          health.update(trigger_event="push_mark_only_recovery",run_id=os.environ["GITHUB_RUN_ID"],
+                        recovery_scope="expired_session_valuation_only")
+          atomic_write(Path("market_data/source_health.json"),health)
+          print(json.dumps({"session":day,"scope":"late_mark_only_no_new_fills_or_signals",
+                            "paths":sorted(candidates),"health":health["consumers"]},sort_keys=True))
+          PY
+      - name: Publish late marks only
+        run: |
+          python strategy_comparison/publish_state.py \
+            --message "Reconcile missed XNYS close as marks only; no retrospective orders" \
+            --path classic_sp500_state/ledger.json \
+            --path buy_the_dip_state/ledger.json \
+            --path capital_cycle_state/ledger.json \
+            --path weekly_ml_daily_state/ledger.json \
+            --path data/gs-quant-paper.json \
+            --path market_data/source_health.json
+
   consume-classic_sp500:
     needs: capture
     if: ${{ needs.capture.outputs.published == 'success' && (github.event_name == 'schedule' || github.event_name == 'workflow_run' || inputs.run_consumers) }}
