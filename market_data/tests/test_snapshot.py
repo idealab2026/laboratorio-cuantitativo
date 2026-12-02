@@ -59,6 +59,21 @@ class SnapshotContractTests(unittest.TestCase):
         self.assertNotIn("SKYD", record["requested_symbols"])
         self.assertEqual(record["frozen_universe_size"], 503)
 
+    def test_new_provider_aliases_do_not_invalidate_sealed_prior_snapshots(self):
+        for canonical, vendor in (("BK", "BNY"), ("FI", "FISV"), ("MMC", "MRSH")):
+            names = [canonical] + NAMES[1:]
+            old = snapshot.make_snapshot("2026-12-01", names, {},
+                                        captured_at_utc="2026-12-02T17:32:08+00:00")
+            self.assertEqual(old["missing"][canonical]["provider_symbol"], canonical)
+            snapshot.validate_snapshot(old)
+            day = "2026-12-02"
+            new = snapshot.make_snapshot(day, names, {canonical: bar(day)},
+                                        captured_at_utc="2026-12-02T23:00:00+00:00")
+            self.assertEqual(new["bars"][canonical]["provider_symbol"], vendor)
+            self.assertIn(canonical, new["requested_symbols"])
+            self.assertNotIn(vendor, new["requested_symbols"])
+            snapshot.validate_snapshot(new)
+
     def test_tampering_wrong_day_and_universe_rejected(self):
         record = snapshot.make_snapshot(DAY, NAMES, complete(), captured_at_utc=UTC)
         altered = copy.deepcopy(record)
