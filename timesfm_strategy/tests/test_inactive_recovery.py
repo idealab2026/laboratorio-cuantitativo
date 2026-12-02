@@ -10,11 +10,25 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from timesfm_strategy import daily_run
 from timesfm_strategy import run as weekly
-from timesfm_strategy.inactive_recovery import reconcile
+from timesfm_strategy.inactive_recovery import reconcile, expired_sessions
 
 UTC = timezone.utc
 NOW = datetime(2026, 11, 15, 22, 0, tzinfo=UTC)
 IDENTITY = {"snapshot_sha256": "a" * 64, "effective_sha256": "b" * 64}
+
+
+class ExpiredSessionBoundaryTest(unittest.TestCase):
+    def test_december_second_night_preserves_current_signal_window(self):
+        days = ["2026-12-01", "2026-12-02"]
+        self.assertEqual(expired_sessions(days, datetime(2026, 12, 2, 23, 45, tzinfo=UTC)),
+                         ["2026-12-01"])
+
+    def test_expired_after_next_open(self):
+        days = ["2026-12-01", "2026-12-02"]
+        self.assertEqual(expired_sessions(days, datetime(2026, 12, 3, 14, 30, tzinfo=UTC)), days)
+
+    def test_weekend_does_not_expire_friday(self):
+        self.assertEqual(expired_sessions(["2026-12-04"], datetime(2026, 12, 6, 20, tzinfo=UTC)), [])
 
 
 class MarkOnlyGapTest(unittest.TestCase):
