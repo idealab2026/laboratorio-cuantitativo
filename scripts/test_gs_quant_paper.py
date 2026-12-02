@@ -3,7 +3,7 @@ from datetime import datetime,timezone
 from unittest.mock import patch
 import numpy as np
 from gs_quant_paper import (blank,validate,targets_for,risk_parity,advance_book,
-                            panel_from_snapshots,validate_targets,NAMES,LOOKBACK,run)
+                            panel_from_snapshots,validate_targets,NAMES,LOOKBACK,run,recover_missed_mark)
 
 class QuantCohortTest(unittest.TestCase):
     def panel(self):
@@ -89,6 +89,27 @@ class QuantCohortTest(unittest.TestCase):
                                {"bars":{},"effective_sha256":"b"*64},[],{},p)
         self.assertIn("cancelled",no_signal["diagnostic"])
         self.assertIn("Missing benchmark",no_signal["diagnostic"])
+
+    def test_missed_mark_expires_signal_without_new_trade_or_decision(self):
+        p=self.panel()
+        source={"bars":{"SPY":{"open":100.,"close":101.,"dividend":0.,"split":0}},
+                "effective_sha256":"a"*64}
+        first=advance_book("GS-SPY",blank()["books"]["GS-SPY"],"2026-11-25","2026-11-24","2026-11-27",
+                           datetime(2026,11,25,23,tzinfo=timezone.utc),source,[],p,p)
+        second=advance_book("GS-SPY",first,"2026-11-27","2026-11-25","2026-11-30",
+                            datetime(2026,11,27,23,tzinfo=timezone.utc),source,[],p,p)
+        recovered=recover_missed_mark("GS-SPY",second,"2026-11-30",
+                                     datetime(2026,12,1,23,tzinfo=timezone.utc),source)
+        self.assertEqual(recovered["trades"],second["trades"])
+        self.assertEqual(recovered["signals"],second["signals"])
+        self.assertEqual(recovered["positions"],second["positions"])
+        self.assertIsNone(recovered["pending"])
+        self.assertTrue(recovered["history"][-1]["late_mark_only"])
+        self.assertEqual(recovered["history"][-1]["opening_execution"]["fills"],0)
+        third=advance_book("GS-SPY",recovered,"2026-12-01","2026-11-30","2026-12-02",
+                           datetime(2026,12,1,23,tzinfo=timezone.utc),source,[],p,p)
+        self.assertEqual(third["trades"],second["trades"])
+        self.assertEqual(third["pending"]["target_session"],"2026-12-02")
 
     def test_preclose_bootstrap_does_not_create_prior_session_signal(self):
         with patch("gs_quant_paper.eligible_session",side_effect=ValueError(

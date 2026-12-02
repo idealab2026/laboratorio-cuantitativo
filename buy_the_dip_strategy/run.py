@@ -39,6 +39,33 @@ def _daily_marks(panel, asof, requested):
     return bars, diagnostic
 
 
+def _recover_nondecision_gap(config, state, asof, benchmark):
+    """Use only the common dated marks, with no historical new decisions."""
+    if not state or not state.get("last_session") or state["last_session"]>=asof:
+        return state
+    import pandas_market_calendars as calendars
+    days=[str(d.date()) for d in calendars.get_calendar("XNYS").valid_days(
+        start_date=state["last_session"], end_date=asof)]
+    missed=[d for d in days if state["last_session"]<d<asof]
+    if len(missed)>3:
+        raise ValueError("Unreviewed Buy The Dip gap exceeds three sessions")
+    current=state
+    for day in missed:
+        if _decision_due(current,day,calendar_context(day,config.get("calendar","XNYS"))["is_month_end"]):
+            raise ValueError("Historical monthly decision cannot be recreated")
+        required=set(current["positions"])|{benchmark}
+        pending=current.get("pending")
+        if pending:
+            required|=set(pending["target_weights"])
+        bars,identity=_daily_marks({},day,sorted(required))
+        updated,changed=advance(config,bars,day,bars[benchmark]["close"],state=current)
+        if not changed or [e for e in updated["events"] if e.get("type")=="fill"]!=[e for e in current["events"] if e.get("type")=="fill"]:
+            raise ValueError("Late daily mark changed executed fills")
+        updated["equity"][-1].update(late_mark_only=True,quote_identity=identity)
+        current=updated
+    return current
+
+
 def _recorded_bars(asof, bars, source, expected_hash):
     """Recognize only a previously used, hash-verified append-only prefix.
 
@@ -266,6 +293,7 @@ def run(config_path, output_dir, now=None):
 
     symbols, sectors, _ = load_universe(universe_path)
     benchmark = config["benchmark_ticker"]
+    state = _recover_nondecision_gap(config,state,asof,benchmark)
     due = _decision_due(state, asof, context["is_month_end"])
     # Replay of a monthly signal must hash the same frozen universe as
     # its original run, rather than just today's held positions.

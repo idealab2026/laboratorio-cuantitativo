@@ -614,7 +614,14 @@ def reconcile_invested_gap(config, state, day, previous, symbols):
             raise ValueError("Repeated reconciliation session")
         coverage["late_recorded_verified_date"] = True
         coverage["reconciliation_kind"] = "deterministic_frozen_signal_replay"
-        result = freeze(config, settled, session, decisions, coverage)
+        if session < day and session >= FORWARD_CUTOVER_SESSION:
+            # Expired intermediate decisions must not be manufactured now.
+            # The actual nightly marks and already-observed fills survive.
+            coverage["reconciliation_kind"] = "expired_session_mark_only"
+            settled["coverage"].append({"date":session,**coverage})
+            result = settled
+        else:
+            result = freeze(config, settled, session, decisions, coverage)
         late.append(session)
     result.setdefault("late_recorded_sessions", []).extend(late)
     result["reconciliation_note"] = (

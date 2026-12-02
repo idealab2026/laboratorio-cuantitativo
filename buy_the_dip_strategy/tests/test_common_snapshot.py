@@ -111,6 +111,18 @@ class CommonDailyMarksTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "no verified source prefix"):
             runner._recorded_bars(DAY, current, source, "0" * 64)
 
+    def test_nondecision_gap_marks_only_from_exact_common_source(self):
+        from datetime import date
+        config={"calendar":"XNYS"}
+        state={"last_session":"2026-10-26","last_signal_session":"2026-10-01",
+               "positions":{"AAPL":{}},"pending":None,"events":[]}
+        updated={**state,"last_session":DAY,"equity":[{"date":DAY,"nav":1000}]}
+        with patch.object(runner,"advance",return_value=(updated,True)) as advance:
+            result=runner._recover_nondecision_gap(config,state,"2026-10-28","SPY")
+        self.assertEqual(advance.call_args.args[2],DAY)
+        self.assertIsNone(advance.call_args.kwargs.get("decision"))
+        self.assertTrue(result["equity"][-1]["late_mark_only"])
+
     def test_daily_runner_uses_fallback_before_accounting(self):
         config = {"schema_version": 1, "name": "MIDAS_buy_the_dip_corpus_v0_2026",
                   "currency": "USD", "universe_file": "unused.csv", "benchmark_ticker": "SPY"}

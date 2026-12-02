@@ -278,6 +278,41 @@ def advance_book(slot,old,session,previous,next_session,now,source,history_hashe
         b["diagnostic"]="; ".join(filter(None,[b["diagnostic"],str(exc)]))
     return b
 
+def recover_missed_mark(slot, old, day, now, source):
+    """Late NAV only; expire missed targets rather than simulate a late trade."""
+    b=copy.deepcopy(old)
+    _,previous,target,next_open=dates_for(day)
+    if b["last_session"]!=previous or now<next_open:
+        raise ValueError("Not an expired consecutive mark session")
+    bars=source["bars"]
+    if any(t not in bars or bars[t].get("split") for t in b["positions"]):
+        raise ValueError("Missing held quote or split during missed mark")
+    pending=b["pending"]
+    if pending and (pending["target_session"]!=day
+                    or pending["signal_session"]!=previous
+                    or pending.get("sha256")!=sha({k:v for k,v in pending.items() if k!="sha256"})
+                    or not b["signals"] or b["signals"][-1]!=pending):
+        raise ValueError("Expired decision provenance mismatch")
+    days=(date.fromisoformat(day)-date.fromisoformat(previous)).days
+    b["cash"]+=sum(q*bars[t]["dividend"] for t,q in b["positions"].items())
+    b["cash"]-=sum(-q*bars[t]["open"]*BORROW*days/365
+                   for t,q in b["positions"].items() if q<0)
+    nav=b["cash"]+sum(q*bars[t]["close"] for t,q in b["positions"].items())
+    if not math.isfinite(nav) or nav<=0 or b["cash"]<0:
+        raise ValueError("Invalid recovered NAV")
+    execution={"status":"cancelled" if pending else "no_pending_order",
+               "target_count":len(pending["weights"]) if pending else 0,
+               "fills":0,"reason":"expired_window_mark_only"}
+    if pending:
+        execution["signal_sha256"]=pending["sha256"]
+    b["history"].append({"date":day,"nav":nav,"source_sha256":source["effective_sha256"],
+                         "opening_execution":execution,
+                         "late_mark_only":True,"recorded_at_utc":now.isoformat()})
+    b.update(last_session=day,pending=None,status="marked_no_new_signal",
+             diagnostic="missed_session_mark_only_no_retroactive_orders")
+    return b
+
+
 def run(now=None):
     now=now or datetime.now(timezone.utc)
     # During an open exchange session the shared eligibility helper correctly
@@ -307,7 +342,14 @@ def run(now=None):
     for slot,b in state["books"].items():
         if b["last_session"]==session: continue
         try:
-            updated["books"][slot]=advance_book(slot,b,session,previous,next_session,now,
+            recovered=b
+            if b["last_session"] and b["last_session"]!=previous:
+                missed=[d for d in dates if b["last_session"]<d<session]
+                if not missed or missed[-1]!=previous or len(missed)>3:
+                    raise ValueError("Session gap outside bounded mark-only recovery")
+                for day in missed:
+                    recovered=recover_missed_mark(slot,recovered,day,now,snapshots[dates.index(day)])
+            updated["books"][slot]=advance_book(slot,recovered,session,previous,next_session,now,
                                                snapshots[-1],hashes,panel,universe)
         except ValueError as exc:
             updated["books"][slot]["status"]="blocked"
