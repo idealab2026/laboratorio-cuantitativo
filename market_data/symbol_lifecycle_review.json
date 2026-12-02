@@ -1,0 +1,86 @@
+{
+  "schema": "midas.symbol_lifecycle_review.v1",
+  "reviewed_on": "2026-12-02",
+  "applies_to": "sp500_frozen_2026-09-29",
+  "policy": "Evidence classification only: never substitute successors, remove constituents, change holdings, or rewrite sealed snapshots. Alias activation for new common observations is 2026-12-02; effective dates describe issuer events, not snapshot migration.",
+  "retired": {
+    "AVB": {
+      "effective": "2026-08-17",
+      "reason": "merger_of_equals",
+      "successor": "VMRK",
+      "source": "https://investors.avalonbay.com/sec-filings/all-sec-filings/content/0001104659-26-097833/tm2623381d1_ex99-1.htm"
+    },
+    "EQR": {
+      "effective": "2026-08-18",
+      "reason": "merger_of_equals",
+      "successor": "VMRK",
+      "source": "https://investors.avalonbay.com/sec-filings/all-sec-filings/content/0001104659-26-097833/tm2623381d1_ex99-1.htm"
+    },
+    "CTRA": {
+      "effective": "2026-05-07",
+      "reason": "acquired",
+      "successor": "DVN",
+      "source": "https://www.sec.gov/Archives/edgar/data/858470/000110465926057278/tm2613882d1_8k.htm"
+    },
+    "DAY": {
+      "effective": "2026-02-04",
+      "reason": "taken_private",
+      "source": "https://www.thomabravo.com/press-releases/thoma-bravo-completes-acquisition-of-dayforce"
+    },
+    "EA": {
+      "effective": "2026-08-04",
+      "reason": "taken_private",
+      "source": "https://www.ea.com/amp/news/ea-announces-completion-of-acquisition"
+    },
+    "HOLX": {
+      "effective": "2026-04-07",
+      "reason": "taken_private",
+      "source": "https://www.hologic.com/about/press-release/blackstone-and-tpg-complete-acquisition-hologic"
+    },
+    "IPG": {
+      "effective": "2025-11-26",
+      "reason": "acquired",
+      "successor": "OMC",
+      "source": "https://investor.omc.com/news/news-details/2025/Omnicom-Completes-Acquisition-of-Interpublic-Forming-the-Worlds-Leading-Marketing-and-Sales-Company-Built-for-Intelligent-Growth-in-the-Next-Era/default.aspx"
+    },
+    "K": {
+      "effective": "2025-12-11",
+      "reason": "taken_private",
+      "source": "https://www.mars.com/news-and-stories/press-releases-statements/mars-completes-acquisition-of-kellanova"
+    },
+    "KVUE": {
+      "effective": "2026-11-02",
+      "reason": "acquired",
+      "successor": "KMB",
+      "source": "https://www.sec.gov/Archives/edgar/data/55785/000110465926120990/tm2628636d1_8k.htm"
+    },
+    "WBA": {
+      "effective": "2025-08-28",
+      "reason": "taken_private",
+      "source": "https://www.sec.gov/Archives/edgar/data/1618921/000119312525190603/d87240d8k.htm"
+    },
+    "WBD": {
+      "effective": "2026-10-06",
+      "reason": "acquired",
+      "successor": "SKYD",
+      "source": "https://www.sec.gov/Archives/edgar/data/2041610/000110465926113913/tm2626659d7_ex99-1.htm"
+    }
+  },
+  "same_security_aliases": {
+    "BK": {
+      "effective": "2026-05-21",
+      "vendor": "BNY",
+      "source": "https://www.bny.com/corporate/global/en/about-us/newsroom/press-release/bny-announces-planned-change-of-stock-ticker-symbol-to-bny-130465.html"
+    },
+    "FI": {
+      "effective": "2025-11-11",
+      "vendor": "FISV",
+      "source": "https://investors.fiserv.com/news-releases/news-release-details/fiserv-announces-transfer-stock-exchange-listing-nasdaq"
+    },
+    "MMC": {
+      "effective": "2026-01-14",
+      "vendor": "MRSH",
+      "source": "https://www.marsh.com/en/corp/about/news/marsh-mclennan-to-change-nyse-symbol-to-mrsh.html"
+    }
+  }
+}
