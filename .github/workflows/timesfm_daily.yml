@@ -64,10 +64,11 @@ jobs:
           name: timesfm-inactive-recovery-result
           path: timesfm-recovery-result.json
           if-no-files-found: warn
-      - name: Publish two reconciled campaign ledgers only after complete recovery
+      - name: Publish two reconciled campaign ledgers and observed health after complete recovery
         if: success() && github.event_name == 'push'
         run: |
-          python strategy_comparison/publish_state.py             --message "TimesFM exact inactive NAV recovery without retro fills"             --path timesfm_state             --path timesfm_daily_state
+          python market_data/publish_health.py --refresh-observed
+          python strategy_comparison/publish_state.py --message "TimesFM exact inactive NAV recovery without retro fills" --path timesfm_state --path timesfm_daily_state --path market_data/source_health.json
       - name: Recover expired EUR valuations before prospective session
         if: github.event_name != 'pull_request' && github.event_name != 'push'
         run: |
