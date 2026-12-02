@@ -5,6 +5,10 @@ on:
     # One isolated launch after workflow is installed; source/book commits never retrigger it.
     paths:
       - '.github/workflows/public-market.yml'
+  workflow_run:
+    workflows: [MIDAS common XNYS OHLC capture]
+    types: [completed]
+    branches: [main]
   schedule:
     # Same market-data capture clock as the original common XNYS workflow.
     - cron: '07 23 * * 1-5'
@@ -72,7 +76,9 @@ jobs:
     if: >-
       github.ref == 'refs/heads/main' &&
       vars.MIDAS_YAHOO_RIGHTS_CONFIRMED == 'true' &&
-      (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.execute))
+      (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.execute) ||
+       (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.event != 'push'))
     runs-on: ubuntu-latest
     timeout-minutes: 55
     env:
