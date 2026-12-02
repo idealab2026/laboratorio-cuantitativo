@@ -1,19 +1,27 @@
 {
-  "checked_at_utc": "2026-12-02T10:55:49.674741Z",
+  "checked_at_utc": "2026-12-02T14:31:59.059114Z",
   "lock_sha256": "a381e232cd87602e794ed74735e6eec320317a6fcb50912e122c861c1faf0a07",
   "mode": "single_midas_operator_monitor_no_broker",
-  "note": "Pre-opening decisions only. Not a broker or a confirmed forward fill.",
+  "note": "Observed quotes are not fills. A native engine must settle quantity/cash before a trade counts in P&L.",
   "open_at_utc": "2026-12-02T14:30:00Z",
   "prepared_at_utc": "2026-12-02T10:55:49.674741Z",
   "previous_session": "2026-12-01",
-  "run_id": null,
+  "quote_budget": {
+    "hard_symbol_limit": 250,
+    "missing_symbols": [],
+    "observed_symbols": 0,
+    "omitted_algorithm_lanes": {},
+    "requested_symbols": 0
+  },
+  "run_id": 46903504504,
   "schema": "midas.operational_clock.v1",
   "session": "2026-12-02",
-  "settlement": "native_engine_batch_until_migrated",
+  "settlement": "native_forward_010_through_027_037_through_044",
   "slots": {
     "IL-010": {
       "exit_only_ready": false,
       "holdings_count": 489,
+      "native_settlement": "source_session_changed",
       "observed": 0,
       "orders": [],
       "planned": 0,
@@ -24,6 +32,7 @@
     "IL-011": {
       "exit_only_ready": false,
       "holdings_count": 7,
+      "native_settlement": "source_session_changed",
       "observed": 0,
       "orders": [],
       "planned": 0,
@@ -34,6 +43,7 @@
     "IL-012": {
       "exit_only_ready": false,
       "holdings_count": 7,
+      "native_settlement": "source_session_changed",
       "observed": 0,
       "orders": [],
       "planned": 0,
@@ -44,6 +54,7 @@
     "IL-013": {
       "exit_only_ready": false,
       "holdings_count": 6,
+      "native_settlement": "source_session_changed",
       "observed": 0,
       "orders": [],
       "planned": 0,
@@ -54,6 +65,7 @@
     "IL-014": {
       "exit_only_ready": false,
       "holdings_count": 7,
+      "native_settlement": "source_session_changed",
       "observed": 0,
       "orders": [],
       "planned": 0,
@@ -64,6 +76,7 @@
     "IL-015": {
       "exit_only_ready": false,
       "holdings_count": 6,
+      "native_settlement": "source_session_changed",
       "observed": 0,
       "orders": [],
       "planned": 0,
@@ -74,6 +87,7 @@
     "IL-016": {
       "exit_only_ready": false,
       "holdings_count": 6,
+      "native_settlement": "source_session_changed",
       "observed": 0,
       "orders": [],
       "planned": 0,
@@ -84,6 +98,7 @@
     "IL-017": {
       "exit_only_ready": false,
       "holdings_count": 7,
+      "native_settlement": "source_session_changed",
       "observed": 0,
       "orders": [],
       "planned": 0,
@@ -94,6 +109,7 @@
     "IL-018": {
       "exit_only_ready": false,
       "holdings_count": 1,
+      "native_settlement": "source_session_changed",
       "observed": 0,
       "orders": [],
       "planned": 0,
@@ -104,6 +120,7 @@
     "IL-019": {
       "exit_only_ready": false,
       "holdings_count": 1,
+      "native_settlement": "source_session_changed",
       "observed": 0,
       "orders": [],
       "planned": 0,
@@ -114,6 +131,7 @@
     "IL-020": {
       "exit_only_ready": false,
       "holdings_count": 1,
+      "native_settlement": "source_session_changed",
       "observed": 0,
       "orders": [],
       "planned": 0,
@@ -124,6 +142,7 @@
     "IL-021": {
       "exit_only_ready": false,
       "holdings_count": 0,
+      "native_settlement": "source_session_changed",
       "observed": 0,
       "orders": [],
       "planned": 0,
@@ -134,6 +153,7 @@
     "IL-022": {
       "exit_only_ready": false,
       "holdings_count": 0,
+      "native_settlement": "source_session_changed",
       "observed": 0,
       "orders": [],
       "planned": 0,
@@ -144,6 +164,7 @@
     "IL-023": {
       "exit_only_ready": false,
       "holdings_count": 10,
+      "native_settlement": "source_session_changed",
       "observed": 0,
       "orders": [],
       "planned": 0,
@@ -154,6 +175,7 @@
     "IL-024": {
       "exit_only_ready": false,
       "holdings_count": 10,
+      "native_settlement": "source_session_changed",
       "observed": 0,
       "orders": [],
       "planned": 0,
@@ -164,6 +186,7 @@
     "IL-025": {
       "exit_only_ready": false,
       "holdings_count": 10,
+      "native_settlement": "source_session_changed",
       "observed": 0,
       "orders": [],
       "planned": 0,
@@ -174,6 +197,7 @@
     "IL-026": {
       "exit_only_ready": false,
       "holdings_count": 10,
+      "native_settlement": "source_session_changed",
       "observed": 0,
       "orders": [],
       "planned": 0,
@@ -184,6 +208,7 @@
     "IL-027": {
       "exit_only_ready": false,
       "holdings_count": 10,
+      "native_settlement": "source_session_changed",
       "observed": 0,
       "orders": [],
       "planned": 0,
@@ -194,6 +219,7 @@
     "IL-037": {
       "exit_only_ready": false,
       "holdings_count": 15,
+      "native_settlement": "not_ready",
       "observed": 0,
       "orders": [],
       "planned": 0,
@@ -204,6 +230,7 @@
     "IL-038": {
       "exit_only_ready": false,
       "holdings_count": 12,
+      "native_settlement": "no_orders",
       "observed": 0,
       "orders": [],
       "planned": 0,
@@ -214,6 +241,7 @@
     "IL-039": {
       "exit_only_ready": false,
       "holdings_count": 10,
+      "native_settlement": "no_orders",
       "observed": 0,
       "orders": [],
       "planned": 0,
@@ -224,6 +252,7 @@
     "IL-040": {
       "exit_only_ready": false,
       "holdings_count": 0,
+      "native_settlement": "source_session_changed",
       "observed": 0,
       "orders": [],
       "planned": 0,
@@ -234,6 +263,7 @@
     "IL-041": {
       "exit_only_ready": false,
       "holdings_count": 1,
+      "native_settlement": "source_session_changed",
       "observed": 0,
       "orders": [],
       "planned": 0,
@@ -244,6 +274,7 @@
     "IL-042": {
       "exit_only_ready": false,
       "holdings_count": 0,
+      "native_settlement": "source_session_changed",
       "observed": 0,
       "orders": [],
       "planned": 0,
@@ -254,6 +285,7 @@
     "IL-043": {
       "exit_only_ready": false,
       "holdings_count": 1,
+      "native_settlement": "source_session_changed",
       "observed": 0,
       "orders": [],
       "planned": 0,
@@ -264,6 +296,7 @@
     "IL-044": {
       "exit_only_ready": false,
       "holdings_count": 5,
+      "native_settlement": "not_ready",
       "observed": 0,
       "orders": [],
       "planned": 0,
