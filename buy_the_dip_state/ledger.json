@@ -1,7 +1,7 @@
 {
   "benchmark_first_close": 763.989990234375,
-  "benchmark_last_close": 732.9199829101562,
-  "cash": 5107.264041999618,
+  "benchmark_last_close": 739.0499877929688,
+  "cash": 5181.887551849618,
   "config_hash": "125dabd8eaf1ea4c31f2b26c78d7bd80cb7b3499de37442f9ac881a9b20d1f2f",
   "currency": "USD",
   "equity": [
@@ -298,6 +298,19 @@
       "date": "2026-11-30",
       "nav": 102333.23450573384,
       "positions": 10
+    },
+    {
+      "benchmark_close": 739.0499877929688,
+      "cash": 5181.887551849618,
+      "date": "2026-12-01",
+      "late_mark_only": true,
+      "nav": 101893.71291629557,
+      "positions": 10,
+      "quote_identity": {
+        "effective_sha256": "5a9356153af8b214f7704ba5bd3b891a199e0b78a042cb52d5631b654b2362fb",
+        "snapshot_sha256": "5a9356153af8b214f7704ba5bd3b891a199e0b78a042cb52d5631b654b2362fb"
+      },
+      "recorded_at_utc": "2026-12-02T17:36:08.575567+00:00"
     }
   ],
   "events": [
@@ -715,6 +728,13 @@
       "targets": 10,
       "ticker": null,
       "type": "rebalance_filled"
+    },
+    {
+      "amount": 74.62350985,
+      "date": "2026-12-01",
+      "per_share": 0.05,
+      "ticker": "CTVA",
+      "type": "dividend"
     }
   ],
   "first_session": "2026-10-01",
@@ -743,7 +763,7 @@
       "source_commit": "185eae9c64f3ef473472b5aa7efaaf28d5cf7e04"
     }
   },
-  "last_session": "2026-11-30",
+  "last_session": "2026-12-01",
   "last_signal_session": "2026-11-30",
   "market_hashes": {
     "2026-10-01": "93e8a01065ee5b97ed93450b123f2b28d1ce61e8cd6800fb4602afa8c1fe0487",
@@ -787,9 +807,10 @@
     "2026-11-24": "4ebb62f04e3d6367161df2b45d824c75e55fc8e153325fa232adec9c18cb742a",
     "2026-11-25": "15d89224354b82a8fbfd9fe150d4f4d5b7a6996cef4b41367cbfd31f6a990f82",
     "2026-11-27": "0786c9dad56a8c3b96f3899533a25e0b3f3bc2219cf20945bdb78cefdabbb1d2",
-    "2026-11-30": "c48c22828dda9618f9dbd745ec67c7b2820f9174dcec2e69e4cfb314a176a5c4"
+    "2026-11-30": "c48c22828dda9618f9dbd745ec67c7b2820f9174dcec2e69e4cfb314a176a5c4",
+    "2026-12-01": "d2d37b2035d93a5dc4632cb846234e8d224eaa50201c14821cdeb2bb22e3f550"
   },
-  "nav": 102333.23450573384,
+  "nav": 101893.71291629557,
   "pending": null,
   "positions": {
     "ALGN": {

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-02T17:32:12.824853+00:00",
+  "generated_at_utc": "2026-12-02T17:36:11.397945+00:00",
   "principle": "Comparar rentabilidad acumulada y riesgo observado; no ordenar carteras con distintas fechas de inicio o supuestos de ejecución.",
   "counts": {
     "paper_with_diary": 18,
@@ -679,11 +679,11 @@
       "status": "demo_con_diario",
       "classic_sp500_cohort": true,
       "first_session": "2026-10-12",
-      "last_session": "2026-11-30",
+      "last_session": "2026-12-01",
       "initial_capital": 100000.0,
-      "last_equity": 102178.19375327835,
-      "return_pct": 2.178194,
-      "day_return_pct": -0.356738,
+      "last_equity": 102394.13828578973,
+      "return_pct": 2.394138,
+      "day_return_pct": 0.211341,
       "currency": "USD",
       "equity_history": [
         {
@@ -821,11 +821,15 @@
         {
           "date": "2026-11-30",
           "nav": 102178.19375327835
+        },
+        {
+          "date": "2026-12-01",
+          "nav": 102394.13828578973
         }
       ],
       "note": "Nueva campaña S&P500 503 símbolos; las carteras originales de 8 títulos se conservan históricas y no transfieren NAV ni operaciones. Derecho de cobro pendiente; referencia temporal OCC, no importe final de liquidación.",
-      "evaluated_universe_symbols": 488,
-      "eligible_universe_symbols": 503,
+      "evaluated_universe_symbols": null,
+      "eligible_universe_symbols": null,
       "activity_state": "active",
       "activity_label": "489 posiciones abiertas · Inactividad sin operaciones: 2026-11-02, 2026-11-03 · Primera apertura posible (condicionada): 2026-11-05 · CANJE CON VALORACIÓN PROVISIONAL; cobro separado del efectivo",
       "activity_tickers": [
@@ -872,17 +876,18 @@
         "2026-11-24",
         "2026-11-25",
         "2026-11-27",
-        "2026-11-30"
+        "2026-11-30",
+        "2026-12-01"
       ],
       "data_quality_status": "provisional_corporate_receivable",
       "comparison_eligible": false,
       "comparison_universe_id": null,
       "comparison_universe_symbols": null,
       "comparison_exclusion_reason": "Canje con valoración provisional de un derecho de cobro; excluido de comparación certificada",
-      "risk_observations": 34,
-      "annualized_volatility_pct": 17.09765,
+      "risk_observations": 35,
+      "annualized_volatility_pct": 16.84094,
       "max_drawdown_pct": -6.658953,
-      "sharpe_0rf": 1.04563
+      "sharpe_0rf": 1.123358
     },
     {
       "id": "classic_sp500_ema_rsi_fixed",
@@ -892,11 +897,11 @@
       "status": "demo_con_diario",
       "classic_sp500_cohort": true,
       "first_session": "2026-10-12",
-      "last_session": "2026-11-30",
+      "last_session": "2026-12-01",
       "initial_capital": 100000.0,
-      "last_equity": 101024.67874625542,
-      "return_pct": 1.024679,
-      "day_return_pct": -0.959892,
+      "last_equity": 101166.5373712593,
+      "return_pct": 1.166537,
+      "day_return_pct": 0.14042,
       "currency": "USD",
       "equity_history": [
         {
@@ -1034,11 +1039,15 @@
         {
           "date": "2026-11-30",
           "nav": 101024.67874625542
+        },
+        {
+          "date": "2026-12-01",
+          "nav": 101166.5373712593
         }
       ],
       "note": "Nueva campaña S&P500 503 símbolos; las carteras originales de 8 títulos se conservan históricas y no transfieren NAV ni operaciones. Reconciliación registrada con retraso sobre órdenes previamente fijadas y OHLC común exacto; no acredita una ejecución puntual.",
-      "evaluated_universe_symbols": 488,
-      "eligible_universe_symbols": 503,
+      "evaluated_universe_symbols": null,
+      "eligible_universe_symbols": null,
       "activity_state": "active",
       "activity_label": "7 posiciones abiertas · Inactividad sin operaciones: 2026-11-03, 2026-11-04, 2026-11-18, 2026-11-19, 2026-11-20 · Primera apertura posible (condicionada): 2026-11-23 · Cálculo tardío: 2026-11-04",
       "activity_tickers": [
@@ -1070,10 +1079,10 @@
       "comparison_universe_id": "SP500_2026-09-29_503",
       "comparison_universe_symbols": 503,
       "comparison_exclusion_reason": null,
-      "risk_observations": 34,
-      "annualized_volatility_pct": 19.913893,
+      "risk_observations": 35,
+      "annualized_volatility_pct": 19.611811,
       "max_drawdown_pct": -6.963268,
-      "sharpe_0rf": 0.48666
+      "sharpe_0rf": 0.53269
     },
     {
       "id": "classic_sp500_genetic_frozen",
@@ -1083,11 +1092,11 @@
       "status": "demo_con_diario",
       "classic_sp500_cohort": true,
       "first_session": "2026-10-12",
-      "last_session": "2026-11-30",
+      "last_session": "2026-12-01",
       "initial_capital": 100000.0,
-      "last_equity": 107856.95326273683,
-      "return_pct": 7.856953,
-      "day_return_pct": -0.671557,
+      "last_equity": 107082.71858567803,
+      "return_pct": 7.082719,
+      "day_return_pct": -0.717835,
       "currency": "USD",
       "equity_history": [
         {
@@ -1225,11 +1234,15 @@
         {
           "date": "2026-11-30",
           "nav": 107856.95326273683
+        },
+        {
+          "date": "2026-12-01",
+          "nav": 107082.71858567803
         }
       ],
       "note": "Nueva campaña S&P500 503 símbolos; las carteras originales de 8 títulos se conservan históricas y no transfieren NAV ni operaciones. Derecho de cobro pendiente; referencia temporal OCC, no importe final de liquidación.",
-      "evaluated_universe_symbols": 488,
-      "eligible_universe_symbols": 503,
+      "evaluated_universe_symbols": null,
+      "eligible_universe_symbols": null,
       "activity_state": "active",
       "activity_label": "7 posiciones abiertas · Inactividad sin operaciones: 2026-11-02, 2026-11-03, 2026-11-04, 2026-11-05, 2026-11-06, 2026-11-09, 2026-11-10, 2026-11-11, 2026-11-12, 2026-11-13, 2026-11-16, 2026-11-17, 2026-11-18, 2026-11-27 · Primera apertura posible (condicionada): 2026-11-30 · CANJE CON VALORACIÓN PROVISIONAL; cobro separado del efectivo",
       "activity_tickers": [
@@ -1283,17 +1296,18 @@
         "2026-11-24",
         "2026-11-25",
         "2026-11-27",
-        "2026-11-30"
+        "2026-11-30",
+        "2026-12-01"
       ],
       "data_quality_status": "provisional_corporate_receivable",
       "comparison_eligible": false,
       "comparison_universe_id": null,
       "comparison_universe_symbols": null,
       "comparison_exclusion_reason": "Canje con valoración provisional de un derecho de cobro; excluido de comparación certificada",
-      "risk_observations": 34,
-      "annualized_volatility_pct": 20.678867,
+      "risk_observations": 35,
+      "annualized_volatility_pct": 20.5286,
       "max_drawdown_pct": -3.264846,
-      "sharpe_0rf": 2.895532
+      "sharpe_0rf": 2.57177
     },
     {
       "id": "classic_sp500_macd_12_26_9",
@@ -1303,11 +1317,11 @@
       "status": "demo_con_diario",
       "classic_sp500_cohort": true,
       "first_session": "2026-10-12",
-      "last_session": "2026-11-30",
+      "last_session": "2026-12-01",
       "initial_capital": 100000.0,
-      "last_equity": 99252.61735873907,
-      "return_pct": -0.747383,
-      "day_return_pct": -0.352657,
+      "last_equity": 98822.87151499228,
+      "return_pct": -1.177128,
+      "day_return_pct": -0.432982,
       "currency": "USD",
       "equity_history": [
         {
@@ -1445,11 +1459,15 @@
         {
           "date": "2026-11-30",
           "nav": 99252.61735873907
+        },
+        {
+          "date": "2026-12-01",
+          "nav": 98822.87151499228
         }
       ],
       "note": "Nueva campaña S&P500 503 símbolos; las carteras originales de 8 títulos se conservan históricas y no transfieren NAV ni operaciones. Reconciliación registrada con retraso sobre órdenes previamente fijadas y OHLC común exacto; no acredita una ejecución puntual.",
-      "evaluated_universe_symbols": 488,
-      "eligible_universe_symbols": 503,
+      "evaluated_universe_symbols": null,
+      "eligible_universe_symbols": null,
       "activity_state": "active",
       "activity_label": "6 posiciones abiertas · Inactividad sin operaciones: 2026-11-12, 2026-11-13, 2026-11-16, 2026-11-17, 2026-11-19, 2026-11-20, 2026-11-27 · Primera apertura posible (condicionada): 2026-11-30 · Cálculo tardío: 2026-11-02, 2026-11-04",
       "activity_tickers": [
@@ -1483,10 +1501,10 @@
       "comparison_universe_id": "SP500_2026-09-29_503",
       "comparison_universe_symbols": 503,
       "comparison_exclusion_reason": null,
-      "risk_observations": 34,
-      "annualized_volatility_pct": 20.780554,
+      "risk_observations": 35,
+      "annualized_volatility_pct": 20.494973,
       "max_drawdown_pct": -10.01623,
-      "sharpe_0rf": -0.1753
+      "sharpe_0rf": -0.329098
     },
     {
       "id": "classic_sp500_rsi_reversion_14",
@@ -1496,11 +1514,11 @@
       "status": "demo_con_diario",
       "classic_sp500_cohort": true,
       "first_session": "2026-10-12",
-      "last_session": "2026-11-30",
+      "last_session": "2026-12-01",
       "initial_capital": 100000.0,
-      "last_equity": 105121.33010851819,
-      "return_pct": 5.12133,
-      "day_return_pct": 0.541918,
+      "last_equity": 106296.93936334421,
+      "return_pct": 6.296939,
+      "day_return_pct": 1.118336,
       "currency": "USD",
       "equity_history": [
         {
@@ -1638,11 +1656,15 @@
         {
           "date": "2026-11-30",
           "nav": 105121.33010851819
+        },
+        {
+          "date": "2026-12-01",
+          "nav": 106296.93936334421
         }
       ],
       "note": "Nueva campaña S&P500 503 símbolos; las carteras originales de 8 títulos se conservan históricas y no transfieren NAV ni operaciones.",
-      "evaluated_universe_symbols": 488,
-      "eligible_universe_symbols": 503,
+      "evaluated_universe_symbols": null,
+      "eligible_universe_symbols": null,
       "activity_state": "active",
       "activity_label": "7 posiciones abiertas",
       "activity_tickers": [
@@ -1660,10 +1682,10 @@
       "comparison_universe_id": "SP500_2026-09-29_503",
       "comparison_universe_symbols": 503,
       "comparison_exclusion_reason": null,
-      "risk_observations": 34,
-      "annualized_volatility_pct": 20.423572,
+      "risk_observations": 35,
+      "annualized_volatility_pct": 20.280445,
       "max_drawdown_pct": -8.009214,
-      "sharpe_0rf": 1.967948
+      "sharpe_0rf": 2.332259
     },
     {
       "id": "classic_sp500_bollinger_breakout_20",
@@ -1673,11 +1695,11 @@
       "status": "demo_con_diario",
       "classic_sp500_cohort": true,
       "first_session": "2026-10-12",
-      "last_session": "2026-11-30",
+      "last_session": "2026-12-01",
       "initial_capital": 100000.0,
-      "last_equity": 104068.97009715771,
-      "return_pct": 4.06897,
-      "day_return_pct": -0.737956,
+      "last_equity": 102559.34520901804,
+      "return_pct": 2.559345,
+      "day_return_pct": -1.4506,
       "currency": "USD",
       "equity_history": [
         {
@@ -1815,11 +1837,15 @@
         {
           "date": "2026-11-30",
           "nav": 104068.97009715771
+        },
+        {
+          "date": "2026-12-01",
+          "nav": 102559.34520901804
         }
       ],
       "note": "Nueva campaña S&P500 503 símbolos; las carteras originales de 8 títulos se conservan históricas y no transfieren NAV ni operaciones.",
-      "evaluated_universe_symbols": 488,
-      "eligible_universe_symbols": 503,
+      "evaluated_universe_symbols": null,
+      "eligible_universe_symbols": null,
       "activity_state": "active",
       "activity_label": "6 posiciones abiertas · Inactividad sin operaciones: 2026-11-03, 2026-11-04, 2026-11-27 · Primera apertura posible (condicionada): 2026-11-30",
       "activity_tickers": [
@@ -1845,10 +1871,10 @@
       "comparison_universe_id": "SP500_2026-09-29_503",
       "comparison_universe_symbols": 503,
       "comparison_exclusion_reason": null,
-      "risk_observations": 34,
-      "annualized_volatility_pct": 17.961482,
+      "risk_observations": 35,
+      "annualized_volatility_pct": 18.201308,
       "max_drawdown_pct": -3.528003,
-      "sharpe_0rf": 1.783274
+      "sharpe_0rf": 1.117319
     },
     {
       "id": "classic_sp500_turtle_20_10_long",
@@ -1858,11 +1884,11 @@
       "status": "demo_con_diario",
       "classic_sp500_cohort": true,
       "first_session": "2026-10-12",
-      "last_session": "2026-11-30",
+      "last_session": "2026-12-01",
       "initial_capital": 100000.0,
-      "last_equity": 93007.41761761397,
-      "return_pct": -6.992582,
-      "day_return_pct": -1.159871,
+      "last_equity": 92289.65747190599,
+      "return_pct": -7.710343,
+      "day_return_pct": -0.771724,
       "currency": "USD",
       "equity_history": [
         {
@@ -2000,11 +2026,15 @@
         {
           "date": "2026-11-30",
           "nav": 93007.41761761397
+        },
+        {
+          "date": "2026-12-01",
+          "nav": 92289.65747190599
         }
       ],
       "note": "Nueva campaña S&P500 503 símbolos; las carteras originales de 8 títulos se conservan históricas y no transfieren NAV ni operaciones.",
-      "evaluated_universe_symbols": 488,
-      "eligible_universe_symbols": 503,
+      "evaluated_universe_symbols": null,
+      "eligible_universe_symbols": null,
       "activity_state": "active",
       "activity_label": "6 posiciones abiertas · Inactividad sin operaciones: 2026-11-03, 2026-11-04 · Primera apertura posible (condicionada): 2026-11-05",
       "activity_tickers": [
@@ -2029,10 +2059,10 @@
       "comparison_universe_id": "SP500_2026-09-29_503",
       "comparison_universe_symbols": 503,
       "comparison_exclusion_reason": null,
-      "risk_observations": 34,
-      "annualized_volatility_pct": 15.853329,
-      "max_drawdown_pct": -6.992582,
-      "sharpe_0rf": -3.410592
+      "risk_observations": 35,
+      "annualized_volatility_pct": 15.684798,
+      "max_drawdown_pct": -7.710343,
+      "sharpe_0rf": -3.710522
     },
     {
       "id": "classic_sp500_turtle_55_20_long",
@@ -2042,11 +2072,11 @@
       "status": "demo_con_diario",
       "classic_sp500_cohort": true,
       "first_session": "2026-10-12",
-      "last_session": "2026-11-30",
+      "last_session": "2026-12-01",
       "initial_capital": 100000.0,
-      "last_equity": 94587.41332069255,
-      "return_pct": -5.412587,
-      "day_return_pct": 0.866435,
+      "last_equity": 92447.64831158171,
+      "return_pct": -7.552352,
+      "day_return_pct": -2.262209,
       "currency": "USD",
       "equity_history": [
         {
@@ -2184,11 +2214,15 @@
         {
           "date": "2026-11-30",
           "nav": 94587.41332069255
+        },
+        {
+          "date": "2026-12-01",
+          "nav": 92447.64831158171
         }
       ],
       "note": "Nueva campaña S&P500 503 símbolos; las carteras originales de 8 títulos se conservan históricas y no transfieren NAV ni operaciones.",
-      "evaluated_universe_symbols": 488,
-      "eligible_universe_symbols": 503,
+      "evaluated_universe_symbols": null,
+      "eligible_universe_symbols": null,
       "activity_state": "active",
       "activity_label": "7 posiciones abiertas",
       "activity_tickers": [
@@ -2206,10 +2240,10 @@
       "comparison_universe_id": "SP500_2026-09-29_503",
       "comparison_universe_symbols": 503,
       "comparison_exclusion_reason": null,
-      "risk_observations": 34,
-      "annualized_volatility_pct": 19.477998,
+      "risk_observations": 35,
+      "annualized_volatility_pct": 20.015356,
       "max_drawdown_pct": -9.984206,
-      "sharpe_0rf": -2.084922
+      "sharpe_0rf": -2.806977
     },
     {
       "id": "classic_sp500_benchmark_spy",
@@ -2219,11 +2253,11 @@
       "status": "demo_con_diario",
       "classic_sp500_cohort": true,
       "first_session": "2026-10-12",
-      "last_session": "2026-11-30",
+      "last_session": "2026-12-01",
       "initial_capital": 100000.0,
-      "last_equity": 95731.58760560425,
-      "return_pct": -4.268412,
-      "day_return_pct": 0.598402,
+      "last_equity": 96490.44953717041,
+      "return_pct": -3.50955,
+      "day_return_pct": 0.792698,
       "currency": "USD",
       "equity_history": [
         {
@@ -2361,11 +2395,15 @@
         {
           "date": "2026-11-30",
           "nav": 95731.58760560425
+        },
+        {
+          "date": "2026-12-01",
+          "nav": 96490.44953717041
         }
       ],
       "note": "Nueva campaña S&P500 503 símbolos; las carteras originales de 8 títulos se conservan históricas y no transfieren NAV ni operaciones.",
-      "evaluated_universe_symbols": 488,
-      "eligible_universe_symbols": 503,
+      "evaluated_universe_symbols": null,
+      "eligible_universe_symbols": null,
       "activity_state": "active",
       "activity_label": "1 posición abierta",
       "activity_tickers": [
@@ -2377,10 +2415,10 @@
       "comparison_universe_id": "SP500_2026-09-29_503",
       "comparison_universe_symbols": 503,
       "comparison_exclusion_reason": null,
-      "risk_observations": 34,
-      "annualized_volatility_pct": 24.545321,
+      "risk_observations": 35,
+      "annualized_volatility_pct": 24.298082,
       "max_drawdown_pct": -10.237508,
-      "sharpe_0rf": -1.237042
+      "sharpe_0rf": -0.971074
     },
     {
       "id": "weekly_ml_benchmark_spy",
@@ -2390,11 +2428,11 @@
       "status": "demo_con_diario",
       "daily_mode": true,
       "first_session": "2026-10-09",
-      "last_session": "2026-11-30",
+      "last_session": "2026-12-01",
       "initial_capital": 100000.0,
-      "last_equity": 94065.96295182851,
-      "return_pct": -5.934037,
-      "day_return_pct": -0.071099,
+      "last_equity": 94813.34747909242,
+      "return_pct": -5.186653,
+      "day_return_pct": 0.794532,
       "currency": "USD",
       "equity_history": [
         {
@@ -2540,6 +2578,10 @@
         {
           "date": "2026-11-30",
           "nav": 94065.96295182851
+        },
+        {
+          "date": "2026-12-01",
+          "nav": 94813.34747909242
         }
       ],
       "note": "Campaña diaria prospectiva desde la señal del 09/10/2026. Fills simulados en la siguiente apertura, NAV al cierre y cierre semanal. No hereda el NAV de la campaña de liquidación diferida ni reconstruye compras pasadas. AVISO AUDITORÍA: 1 ventas semanales estimadas con cierre histórico (2026-11-13), sin cotización intradía observada al ejecutar. NAV histórico conservado; rentabilidad NO certificada como operativa prospectiva observada.",
@@ -2574,10 +2616,10 @@
       "comparison_universe_id": null,
       "comparison_universe_symbols": null,
       "comparison_exclusion_reason": "Ventas semanales posteriores al corte ejecutadas solo en simulación de cierre histórico; no hay evidencia de ejecución intradía prospectiva",
-      "risk_observations": 36,
-      "annualized_volatility_pct": 15.879862,
+      "risk_observations": 37,
+      "annualized_volatility_pct": 15.857913,
       "max_drawdown_pct": -7.682816,
-      "sharpe_0rf": -2.693048
+      "sharpe_0rf": -2.271142
     },
     {
       "id": "weekly_legacy_weekly_ml_benchmark_spy",
@@ -2652,11 +2694,11 @@
       "status": "demo_con_diario",
       "daily_mode": true,
       "first_session": "2026-10-09",
-      "last_session": "2026-11-30",
+      "last_session": "2026-12-01",
       "initial_capital": 100000.0,
-      "last_equity": 102380.42218243728,
-      "return_pct": 2.380422,
-      "day_return_pct": -0.351021,
+      "last_equity": 102777.97174670227,
+      "return_pct": 2.777972,
+      "day_return_pct": 0.388306,
       "currency": "USD",
       "equity_history": [
         {
@@ -2802,6 +2844,10 @@
         {
           "date": "2026-11-30",
           "nav": 102380.42218243728
+        },
+        {
+          "date": "2026-12-01",
+          "nav": 102777.97174670227
         }
       ],
       "note": "Campaña diaria prospectiva desde la señal del 09/10/2026. Fills simulados en la siguiente apertura, NAV al cierre y cierre semanal. No hereda el NAV de la campaña de liquidación diferida ni reconstruye compras pasadas. AVISO AUDITORÍA: 1 ventas semanales estimadas con cierre histórico (2026-11-13), sin cotización intradía observada al ejecutar. NAV histórico conservado; rentabilidad NO certificada como operativa prospectiva observada.",
@@ -2836,10 +2882,10 @@
       "comparison_universe_id": null,
       "comparison_universe_symbols": null,
       "comparison_exclusion_reason": "Ventas semanales posteriores al corte ejecutadas solo en simulación de cierre histórico; no hay evidencia de ejecución intradía prospectiva",
-      "risk_observations": 36,
-      "annualized_volatility_pct": 12.841044,
+      "risk_observations": 37,
+      "annualized_volatility_pct": 12.684184,
       "max_drawdown_pct": -3.237079,
-      "sharpe_0rf": 1.382124
+      "sharpe_0rf": 1.574643
     },
     {
       "id": "weekly_legacy_weekly_ml_benchmark_rsp",
@@ -2914,7 +2960,7 @@
       "status": "demo_con_diario",
       "daily_mode": true,
       "first_session": "2026-10-09",
-      "last_session": "2026-11-30",
+      "last_session": "2026-12-01",
       "initial_capital": 100000.0,
       "last_equity": 80911.6748414605,
       "return_pct": -19.088325,
@@ -3064,6 +3110,10 @@
         {
           "date": "2026-11-30",
           "nav": 80911.6748414605
+        },
+        {
+          "date": "2026-12-01",
+          "nav": 80911.6748414605
         }
       ],
       "note": "Campaña diaria prospectiva desde la señal del 09/10/2026. Fills simulados en la siguiente apertura, NAV al cierre y cierre semanal. No hereda el NAV de la campaña de liquidación diferida ni reconstruye compras pasadas. AVISO AUDITORÍA: 2 ventas semanales estimadas con cierre histórico (2026-11-13), sin cotización intradía observada al ejecutar. NAV histórico conservado; rentabilidad NO certificada como operativa prospectiva observada.",
@@ -3091,10 +3141,10 @@
       "comparison_universe_id": null,
       "comparison_universe_symbols": null,
       "comparison_exclusion_reason": "Ventas semanales posteriores al corte ejecutadas solo en simulación de cierre histórico; no hay evidencia de ejecución intradía prospectiva",
-      "risk_observations": 36,
-      "annualized_volatility_pct": 32.272173,
+      "risk_observations": 37,
+      "annualized_volatility_pct": 31.845148,
       "max_drawdown_pct": -21.682197,
-      "sharpe_0rf": -4.550496
+      "sharpe_0rf": -4.483418
     },
     {
       "id": "weekly_legacy_weekly_ml_lgbm_return_2026",
@@ -3167,7 +3217,7 @@
       "status": "demo_con_diario",
       "daily_mode": true,
       "first_session": "2026-10-09",
-      "last_session": "2026-11-30",
+      "last_session": "2026-12-01",
       "initial_capital": 100000.0,
       "last_equity": 105774.09443412113,
       "return_pct": 5.774094,
@@ -3317,6 +3367,10 @@
         {
           "date": "2026-11-30",
           "nav": 105774.09443412113
+        },
+        {
+          "date": "2026-12-01",
+          "nav": 105774.09443412113
         }
       ],
       "note": "Campaña diaria prospectiva desde la señal del 09/10/2026. Fills simulados en la siguiente apertura, NAV al cierre y cierre semanal. No hereda el NAV de la campaña de liquidación diferida ni reconstruye compras pasadas. AVISO AUDITORÍA: 10 ventas semanales estimadas con cierre histórico (2026-11-13), sin cotización intradía observada al ejecutar. NAV histórico conservado; rentabilidad NO certificada como operativa prospectiva observada.",
@@ -3344,10 +3398,10 @@
       "comparison_universe_id": null,
       "comparison_universe_symbols": null,
       "comparison_exclusion_reason": "Ventas semanales posteriores al corte ejecutadas solo en simulación de cierre histórico; no hay evidencia de ejecución intradía prospectiva",
-      "risk_observations": 36,
-      "annualized_volatility_pct": 13.239506,
+      "risk_observations": 37,
+      "annualized_volatility_pct": 13.0562,
       "max_drawdown_pct": -2.28747,
-      "sharpe_0rf": 3.119148
+      "sharpe_0rf": 3.075081
     },
     {
       "id": "weekly_legacy_weekly_ml_lgbm_direction_2026",
@@ -3420,11 +3474,11 @@
       "status": "demo_con_diario",
       "daily_mode": true,
       "first_session": "2026-10-09",
-      "last_session": "2026-11-30",
+      "last_session": "2026-12-01",
       "initial_capital": 100000.0,
-      "last_equity": 75064.14517415255,
-      "return_pct": -24.935855,
-      "day_return_pct": 1.184726,
+      "last_equity": 78437.14983170727,
+      "return_pct": -21.56285,
+      "day_return_pct": 4.493496,
       "currency": "USD",
       "equity_history": [
         {
@@ -3570,6 +3624,10 @@
         {
           "date": "2026-11-30",
           "nav": 75064.14517415255
+        },
+        {
+          "date": "2026-12-01",
+          "nav": 78437.14983170727
         }
       ],
       "note": "Campaña diaria prospectiva desde la señal del 09/10/2026. Fills simulados en la siguiente apertura, NAV al cierre y cierre semanal. No hereda el NAV de la campaña de liquidación diferida ni reconstruye compras pasadas.",
@@ -3654,10 +3712,10 @@
       "comparison_universe_id": "SP500_2026-09-29_503",
       "comparison_universe_symbols": 503,
       "comparison_exclusion_reason": null,
-      "risk_observations": 36,
-      "annualized_volatility_pct": 54.867004,
+      "risk_observations": 37,
+      "annualized_volatility_pct": 55.832949,
       "max_drawdown_pct": -29.052034,
-      "sharpe_0rf": -3.474796
+      "sharpe_0rf": -2.75646
     },
     {
       "id": "weekly_legacy_weekly_ml_lgbm_ranker_2026",
@@ -3741,11 +3799,11 @@
       "status": "demo_con_diario",
       "daily_mode": true,
       "first_session": "2026-10-09",
-      "last_session": "2026-11-30",
+      "last_session": "2026-12-01",
       "initial_capital": 100000.0,
-      "last_equity": 77500.39452692175,
-      "return_pct": -22.499605,
-      "day_return_pct": 0.355307,
+      "last_equity": 79370.48798046056,
+      "return_pct": -20.629512,
+      "day_return_pct": 2.413012,
       "currency": "USD",
       "equity_history": [
         {
@@ -3891,6 +3949,10 @@
         {
           "date": "2026-11-30",
           "nav": 77500.39452692175
+        },
+        {
+          "date": "2026-12-01",
+          "nav": 79370.48798046056
         }
       ],
       "note": "Campaña diaria prospectiva desde la señal del 09/10/2026. Fills simulados en la siguiente apertura, NAV al cierre y cierre semanal. No hereda el NAV de la campaña de liquidación diferida ni reconstruye compras pasadas.",
@@ -3975,10 +4037,10 @@
       "comparison_universe_id": "SP500_2026-09-29_503",
       "comparison_universe_symbols": 503,
       "comparison_exclusion_reason": null,
-      "risk_observations": 36,
-      "annualized_volatility_pct": 31.235151,
+      "risk_observations": 37,
+      "annualized_volatility_pct": 31.872857,
       "max_drawdown_pct": -24.759805,
-      "sharpe_0rf": -5.699956
+      "sharpe_0rf": -4.900796
     },
     {
       "id": "weekly_legacy_weekly_ml_mlp_2026",
@@ -4062,11 +4124,11 @@
       "status": "demo_con_diario",
       "daily_mode": true,
       "first_session": "2026-10-09",
-      "last_session": "2026-11-30",
+      "last_session": "2026-12-01",
       "initial_capital": 100000.0,
-      "last_equity": 95208.24260275901,
-      "return_pct": -4.791757,
-      "day_return_pct": 0.662692,
+      "last_equity": 99334.00433025716,
+      "return_pct": -0.665996,
+      "day_return_pct": 4.333408,
       "currency": "USD",
       "equity_history": [
         {
@@ -4212,6 +4274,10 @@
         {
           "date": "2026-11-30",
           "nav": 95208.24260275901
+        },
+        {
+          "date": "2026-12-01",
+          "nav": 99334.00433025716
         }
       ],
       "note": "Campaña diaria prospectiva desde la señal del 09/10/2026. Fills simulados en la siguiente apertura, NAV al cierre y cierre semanal. No hereda el NAV de la campaña de liquidación diferida ni reconstruye compras pasadas. AVISO AUDITORÍA: 10 ventas semanales estimadas con cierre histórico (2026-11-13), sin cotización intradía observada al ejecutar. NAV histórico conservado; rentabilidad NO certificada como operativa prospectiva observada.",
@@ -4291,10 +4357,10 @@
       "comparison_universe_id": null,
       "comparison_universe_symbols": null,
       "comparison_exclusion_reason": "Ventas semanales posteriores al corte ejecutadas solo en simulación de cierre histórico; no hay evidencia de ejecución intradía prospectiva",
-      "risk_observations": 36,
-      "annualized_volatility_pct": 34.435254,
+      "risk_observations": 37,
+      "annualized_volatility_pct": 35.924616,
       "max_drawdown_pct": -8.534402,
-      "sharpe_0rf": -0.859508
+      "sharpe_0rf": 0.043386
     },
     {
       "id": "weekly_legacy_weekly_ml_lstm_2026",
@@ -4378,11 +4444,11 @@
       "status": "demo_con_diario",
       "daily_mode": true,
       "first_session": "2026-10-09",
-      "last_session": "2026-11-30",
+      "last_session": "2026-12-01",
       "initial_capital": 100000.0,
-      "last_equity": 79341.76071712878,
-      "return_pct": -20.658239,
-      "day_return_pct": 0.474132,
+      "last_equity": 78284.3040402652,
+      "return_pct": -21.715696,
+      "day_return_pct": -1.332787,
       "currency": "USD",
       "equity_history": [
         {
@@ -4528,6 +4594,10 @@
         {
           "date": "2026-11-30",
           "nav": 79341.76071712878
+        },
+        {
+          "date": "2026-12-01",
+          "nav": 78284.3040402652
         }
       ],
       "note": "Campaña diaria prospectiva desde la señal del 09/10/2026. Fills simulados en la siguiente apertura, NAV al cierre y cierre semanal. No hereda el NAV de la campaña de liquidación diferida ni reconstruye compras pasadas.",
@@ -4612,10 +4682,10 @@
       "comparison_universe_id": "SP500_2026-09-29_503",
       "comparison_universe_symbols": 503,
       "comparison_exclusion_reason": null,
-      "risk_observations": 36,
-      "annualized_volatility_pct": 34.787605,
+      "risk_observations": 37,
+      "annualized_volatility_pct": 34.336651,
       "max_drawdown_pct": -23.223616,
-      "sharpe_0rf": -4.602698
+      "sharpe_0rf": -4.805322
     },
     {
       "id": "weekly_legacy_weekly_ml_arima_2026",
@@ -4699,11 +4769,11 @@
       "status": "demo_con_diario",
       "daily_mode": true,
       "first_session": "2026-10-09",
-      "last_session": "2026-11-30",
+      "last_session": "2026-12-01",
       "initial_capital": 100000.0,
-      "last_equity": 83908.14526613295,
-      "return_pct": -16.091855,
-      "day_return_pct": 0.206325,
+      "last_equity": 83713.50960642306,
+      "return_pct": -16.28649,
+      "day_return_pct": -0.231963,
       "currency": "USD",
       "equity_history": [
         {
@@ -4849,6 +4919,10 @@
         {
           "date": "2026-11-30",
           "nav": 83908.14526613295
+        },
+        {
+          "date": "2026-12-01",
+          "nav": 83713.50960642306
         }
       ],
       "note": "Campaña diaria prospectiva desde la señal del 09/10/2026. Fills simulados en la siguiente apertura, NAV al cierre y cierre semanal. No hereda el NAV de la campaña de liquidación diferida ni reconstruye compras pasadas. AVISO AUDITORÍA: 10 ventas semanales estimadas con cierre histórico (2026-11-13), sin cotización intradía observada al ejecutar. NAV histórico conservado; rentabilidad NO certificada como operativa prospectiva observada.",
@@ -4928,10 +5002,10 @@
       "comparison_universe_id": null,
       "comparison_universe_symbols": null,
       "comparison_exclusion_reason": "Ventas semanales posteriores al corte ejecutadas solo en simulación de cierre histórico; no hay evidencia de ejecución intradía prospectiva",
-      "risk_observations": 36,
-      "annualized_volatility_pct": 37.569708,
+      "risk_observations": 37,
+      "annualized_volatility_pct": 37.034593,
       "max_drawdown_pct": -18.876976,
-      "sharpe_0rf": -3.171679
+      "sharpe_0rf": -3.171975
     },
     {
       "id": "weekly_legacy_weekly_ml_ensemble_2026",
@@ -5097,11 +5171,11 @@
       "group": "capital_cycle_demo",
       "status": "demo_con_diario",
       "first_session": "2026-09-30",
-      "last_session": "2026-11-30",
+      "last_session": "2026-12-01",
       "initial_capital": 100000.0,
-      "last_equity": 101547.31702262294,
-      "return_pct": 1.547317,
-      "day_return_pct": -1.080142,
+      "last_equity": 102417.6844627808,
+      "return_pct": 2.417684,
+      "day_return_pct": 0.857105,
       "currency": "USD",
       "equity_history": [
         {
@@ -5275,6 +5349,10 @@
         {
           "date": "2026-11-30",
           "nav": 101547.31702262294
+        },
+        {
+          "date": "2026-12-01",
+          "nav": 102417.6844627808
         }
       ],
       "note": "Capital Cycle v1: underinvestment multianual + calidad + valoración normalizada + confirmación 6/12 meses; rebalance mensual y fills next-open.",
@@ -5300,10 +5378,10 @@
       "comparison_universe_id": "SP500_2026-09-29_503",
       "comparison_universe_symbols": 503,
       "comparison_exclusion_reason": null,
-      "risk_observations": 43,
-      "annualized_volatility_pct": 20.731771,
+      "risk_observations": 44,
+      "annualized_volatility_pct": 20.57763,
       "max_drawdown_pct": -9.306956,
-      "sharpe_0rf": 0.545762
+      "sharpe_0rf": 0.781165
     },
     {
       "id": "buy_the_dip_corpus_2026_v0",
@@ -5312,11 +5390,11 @@
       "group": "buy_the_dip_demo",
       "status": "demo_con_diario",
       "first_session": "2026-10-01",
-      "last_session": "2026-11-30",
+      "last_session": "2026-12-01",
       "initial_capital": 100000.0,
-      "last_equity": 102333.23450573384,
-      "return_pct": 2.333235,
-      "day_return_pct": -1.324147,
+      "last_equity": 101893.71291629557,
+      "return_pct": 1.893713,
+      "day_return_pct": -0.4295,
       "currency": "USD",
       "equity_history": [
         {
@@ -5486,6 +5564,10 @@
         {
           "date": "2026-11-30",
           "nav": 102333.23450573384
+        },
+        {
+          "date": "2026-12-01",
+          "nav": 101893.71291629557
         }
       ],
       "note": "Buy The Dip corpus v0: deep value + special situations; valoración, calidad, capital allocation, dislocación y catalizadores; decisión mensual y fills next-open.",
@@ -5509,10 +5591,10 @@
       "comparison_universe_id": "SP500_2026-09-29_503",
       "comparison_universe_symbols": 503,
       "comparison_exclusion_reason": null,
-      "risk_observations": 42,
-      "annualized_volatility_pct": 26.1385,
+      "risk_observations": 43,
+      "annualized_volatility_pct": 25.846687,
       "max_drawdown_pct": -12.222445,
-      "sharpe_0rf": 0.670001
+      "sharpe_0rf": 0.56173
     },
     {
       "id": "timesfm_2p5_eur_paper",
@@ -7987,9 +8069,9 @@
     }
   ],
   "market_data": {
-    "age_seconds": 48955,
-    "captured_at_utc": "2026-11-30T23:59:35+00:00",
-    "checked_at_utc": "2026-12-01T13:35:30.858455+00:00",
+    "age_seconds": 242,
+    "captured_at_utc": "2026-12-02T17:32:08+00:00",
+    "checked_at_utc": "2026-12-02T17:36:10.777266+00:00",
     "consumers": {
       "buy_the_dip_strategy": {
         "ledger_status": "observed",
@@ -7997,9 +8079,9 @@
         "paused_books": 0,
         "updated_books": 1,
         "valuation_sessions": {
-          "buy_the_dip_strategy": "2026-11-30"
+          "buy_the_dip_strategy": "2026-12-01"
         },
-        "workflow_outcome": "failure"
+        "workflow_outcome": "not_observed"
       },
       "capital_cycle": {
         "ledger_status": "observed",
@@ -8007,9 +8089,9 @@
         "paused_books": 0,
         "updated_books": 1,
         "valuation_sessions": {
-          "capital_cycle": "2026-11-30"
+          "capital_cycle": "2026-12-01"
         },
-        "workflow_outcome": "success"
+        "workflow_outcome": "not_observed"
       },
       "classic_sp500": {
         "ledger_status": "observed",
@@ -8017,39 +8099,45 @@
         "paused_books": 0,
         "updated_books": 9,
         "valuation_sessions": {
-          "benchmark_spy": "2026-11-30",
-          "bollinger_breakout_20": "2026-11-30",
-          "buy_hold_equal_weight": "2026-11-30",
-          "ema_rsi_fixed": "2026-11-30",
-          "genetic_frozen": "2026-11-30",
-          "macd_12_26_9": "2026-11-30",
-          "rsi_reversion_14": "2026-11-30",
-          "turtle_20_10_long": "2026-11-30",
-          "turtle_55_20_long": "2026-11-30"
+          "benchmark_spy": "2026-12-01",
+          "bollinger_breakout_20": "2026-12-01",
+          "buy_hold_equal_weight": "2026-12-01",
+          "ema_rsi_fixed": "2026-12-01",
+          "genetic_frozen": "2026-12-01",
+          "macd_12_26_9": "2026-12-01",
+          "rsi_reversion_14": "2026-12-01",
+          "turtle_20_10_long": "2026-12-01",
+          "turtle_55_20_long": "2026-12-01"
         },
-        "workflow_outcome": "success"
+        "workflow_outcome": "not_observed"
       },
       "timesfm_daily": {
         "ledger_status": "observed",
-        "paused_book_ids": [],
-        "paused_books": 0,
-        "updated_books": 2,
+        "paused_book_ids": [
+          "benchmark_spy",
+          "timesfm"
+        ],
+        "paused_books": 2,
+        "updated_books": 0,
         "valuation_sessions": {
           "benchmark_spy": "2026-11-30",
           "timesfm": "2026-11-30"
         },
-        "workflow_outcome": "success"
+        "workflow_outcome": "not_observed"
       },
       "timesfm_one_day": {
         "ledger_status": "observed",
-        "paused_book_ids": [],
-        "paused_books": 0,
-        "updated_books": 2,
+        "paused_book_ids": [
+          "benchmark_spy",
+          "timesfm_daily"
+        ],
+        "paused_books": 2,
+        "updated_books": 0,
         "valuation_sessions": {
           "benchmark_spy": "2026-11-30",
           "timesfm_daily": "2026-11-30"
         },
-        "workflow_outcome": "success"
+        "workflow_outcome": "not_observed"
       },
       "weekly_ml_daily": {
         "ledger_status": "observed",
@@ -8057,17 +8145,17 @@
         "paused_books": 0,
         "updated_books": 9,
         "valuation_sessions": {
-          "arima_return": "2026-11-30",
-          "benchmark_rsp": "2026-11-30",
-          "benchmark_spy": "2026-11-30",
-          "ensemble_consensus": "2026-11-30",
-          "lgbm_direction": "2026-11-30",
-          "lgbm_ranker": "2026-11-30",
-          "lgbm_return": "2026-11-30",
-          "lstm_return": "2026-11-30",
-          "mlp_return": "2026-11-30"
+          "arima_return": "2026-12-01",
+          "benchmark_rsp": "2026-12-01",
+          "benchmark_spy": "2026-12-01",
+          "ensemble_consensus": "2026-12-01",
+          "lgbm_direction": "2026-12-01",
+          "lgbm_ranker": "2026-12-01",
+          "lgbm_return": "2026-12-01",
+          "lstm_return": "2026-12-01",
+          "mlp_return": "2026-12-01"
         },
-        "workflow_outcome": "success"
+        "workflow_outcome": "not_observed"
       }
     },
     "coverage": {
@@ -8076,9 +8164,9 @@
       "observed": 490,
       "requested": 504
     },
-    "effective_sha256": "1d5a3960f84534b7715dd131e751ed736a0844350875497098986927dad0105a",
+    "effective_sha256": "5a9356153af8b214f7704ba5bd3b891a199e0b78a042cb52d5631b654b2362fb",
     "engine_health": "not_assessed",
-    "expected_session": "2026-11-30",
+    "expected_session": "2026-12-01",
     "market": "XNYS",
     "missing_symbols": [
       "AVB",
@@ -8096,31 +8184,14 @@
       "WBA",
       "WBD"
     ],
-    "pipeline_checked_at_utc": "2026-12-01T03:18:17.937600+00:00",
     "policy": "common_raw_daily_primary",
-    "reconciled_at_utc": "2026-12-01T13:35:30.858455+00:00",
-    "recovered_bar_methods": {
-      "ADM": "yahoo_regular_range_daily_ocv_v1",
-      "AON": "yahoo_regular_range_daily_ocv_v1",
-      "EXR": "yahoo_regular_range_daily_ocv_v1",
-      "GLW": "yahoo_regular_range_daily_ocv_v1",
-      "GPN": "yahoo_regular_range_daily_ocv_v1",
-      "KMX": "yahoo_regular_range_daily_ocv_v1",
-      "MTB": "yahoo_regular_range_daily_ocv_v1",
-      "OTIS": "yahoo_regular_range_daily_ocv_v1",
-      "UBER": "yahoo_regular_range_daily_ocv_v1",
-      "V": "yahoo_regular_range_daily_ocv_v1",
-      "WST": "yahoo_regular_range_daily_ocv_v1"
-    },
-    "recovery_run_id": "46657428021",
-    "revision_hashes": [
-      "4ab47c3f4ec9c4f1ebe70084cb1e32c110904b83d16e5e06699eae9fadcc8105",
-      "1d5a3960f84534b7715dd131e751ed736a0844350875497098986927dad0105a"
-    ],
-    "run_id": "46567143466",
+    "recovered_bar_methods": {},
+    "recovery_scope": "expired_session_valuation_only",
+    "revision_hashes": [],
+    "run_id": "46933846660",
     "schema": "midas.xnys_source_health.v1",
-    "sha256": "0b231e2f4f1db402c8135fdec26ae7a5e60c1d9463984985d1aa81f4a3b6b691",
+    "sha256": "5a9356153af8b214f7704ba5bd3b891a199e0b78a042cb52d5631b654b2362fb",
     "status": "snapshot_verified",
-    "trigger_event": "schedule"
+    "trigger_event": "push_mark_only_recovery"
   }
 }

@@ -138,6 +138,16 @@
         {
           "date": "2026-11-30",
           "nav": 95731.58760560425
+        },
+        {
+          "date": "2026-12-01",
+          "late_mark_only": true,
+          "nav": 96490.44953717041,
+          "quote_identity": {
+            "effective_sha256": "5a9356153af8b214f7704ba5bd3b891a199e0b78a042cb52d5631b654b2362fb",
+            "snapshot_sha256": "5a9356153af8b214f7704ba5bd3b891a199e0b78a042cb52d5631b654b2362fb"
+          },
+          "recorded_at_utc": "2026-12-02T17:36:08.575567+00:00"
         }
       ],
       "events": [
@@ -157,7 +167,7 @@
           "type": "buy"
         }
       ],
-      "nav": 95731.58760560425,
+      "nav": 96490.44953717041,
       "pending": {},
       "positions": {
         "SPY": {
@@ -463,6 +473,16 @@
         {
           "date": "2026-11-30",
           "nav": 104068.97009715771
+        },
+        {
+          "date": "2026-12-01",
+          "late_mark_only": true,
+          "nav": 102559.34520901804,
+          "quote_identity": {
+            "effective_sha256": "5a9356153af8b214f7704ba5bd3b891a199e0b78a042cb52d5631b654b2362fb",
+            "snapshot_sha256": "5a9356153af8b214f7704ba5bd3b891a199e0b78a042cb52d5631b654b2362fb"
+          },
+          "recorded_at_utc": "2026-12-02T17:36:08.575567+00:00"
         }
       ],
       "events": [
@@ -978,7 +998,7 @@
           "source_commit": "185eae9c64f3ef473472b5aa7efaaf28d5cf7e04"
         }
       },
-      "nav": 104068.97009715771,
+      "nav": 102559.34520901804,
       "outage_control": {
         "first_trading_session": "2026-11-30",
         "registered_at_utc": "2026-11-29T09:43:16+00:00"
@@ -1294,7 +1314,7 @@
       ]
     },
     "buy_hold_equal_weight": {
-      "cash": 7490.748642813571,
+      "cash": 7510.02934065857,
       "equity": [
         {
           "date": "2026-10-12",
@@ -1701,6 +1721,21 @@
             "snapshot_sha256": "0b231e2f4f1db402c8135fdec26ae7a5e60c1d9463984985d1aa81f4a3b6b691"
           },
           "recorded_at_utc": "2026-12-01T13:35:28+00:00",
+          "unsettled_receivables": [
+            "KVUE_KMB_2026-11-02"
+          ],
+          "valuation_reference_url": "https://infomemo.theocc.com/infomemos?number=60113"
+        },
+        {
+          "date": "2026-12-01",
+          "late_mark_only": true,
+          "nav": 102394.13828578973,
+          "provisional_corporate_valuation": true,
+          "quote_identity": {
+            "effective_sha256": "5a9356153af8b214f7704ba5bd3b891a199e0b78a042cb52d5631b654b2362fb",
+            "snapshot_sha256": "5a9356153af8b214f7704ba5bd3b891a199e0b78a042cb52d5631b654b2362fb"
+          },
+          "recorded_at_utc": "2026-12-02T17:36:08.575567+00:00",
           "unsettled_receivables": [
             "KVUE_KMB_2026-11-02"
           ],
@@ -5894,7 +5929,7 @@
           "type": "passive_marks_recovered_no_fills"
         }
       ],
-      "nav": 102178.19375327835,
+      "nav": 102394.13828578973,
       "outage_control": {
         "first_trading_session": "2026-11-05",
         "registered_at_utc": "2026-11-04T18:03:08+00:00"
@@ -6353,7 +6388,7 @@
         },
         "BALL": {
           "cost": 188.86676730623935,
-          "dividends": 0.0,
+          "dividends": 0.6119870000000001,
           "entry_date": "2026-10-15",
           "entry_price": 61.66081606864929,
           "shares": 3.059935,
@@ -6947,7 +6982,7 @@
         },
         "CTVA": {
           "cost": 188.86678717874105,
-          "dividends": 0.0,
+          "dividends": 0.7343606500000001,
           "entry_date": "2026-10-15",
           "entry_price": 12.846420152664184,
           "shares": 14.687213,
@@ -7424,7 +7459,7 @@
         },
         "EXPD": {
           "cost": 188.86679236741938,
-          "dividends": 0.0,
+          "dividends": 0.77768505,
           "entry_date": "2026-10-15",
           "entry_price": 196.5182081680298,
           "shares": 0.960105,
@@ -7820,7 +7855,7 @@
         },
         "HIG": {
           "cost": 188.86678327050743,
-          "dividends": 0.0,
+          "dividends": 0.94545911,
           "entry_date": "2026-10-15",
           "entry_price": 133.70681938934325,
           "shares": 1.411133,
@@ -7838,7 +7873,7 @@
         },
         "HLT": {
           "cost": 188.8667759680168,
-          "dividends": 0.0,
+          "dividends": 0.08519070000000001,
           "entry_date": "2026-10-15",
           "entry_price": 332.21601278686524,
           "shares": 0.567938,
@@ -8162,7 +8197,7 @@
         },
         "KEY": {
           "cost": 188.8667834471236,
-          "dividends": 0.0,
+          "dividends": 1.9456306049999998,
           "entry_date": "2026-10-15",
           "entry_price": 19.879935839653015,
           "shares": 9.490881,
@@ -8245,7 +8280,7 @@
         },
         "KO": {
           "cost": 188.8667315735073,
-          "dividends": 0.0,
+          "dividends": 1.07299401,
           "entry_date": "2026-10-15",
           "entry_price": 93.19657652664183,
           "shares": 2.024517,
@@ -8344,7 +8379,7 @@
         },
         "LMT": {
           "cost": 188.86655767379398,
-          "dividends": 0.0,
+          "dividends": 1.2785328,
           "entry_date": "2026-10-15",
           "entry_price": 531.2655,
           "shares": 0.355148,
@@ -8470,7 +8505,7 @@
         },
         "MCD": {
           "cost": 188.86670194267944,
-          "dividends": 0.0,
+          "dividends": 1.4992857599999998,
           "entry_date": "2026-10-15",
           "entry_price": 242.88137450408934,
           "shares": 0.776832,
@@ -8488,7 +8523,7 @@
         },
         "MCK": {
           "cost": 188.86657558887993,
-          "dividends": 0.0,
+          "dividends": 0.17801625999999998,
           "entry_date": "2026-10-15",
           "entry_price": 996.2978877868652,
           "shares": 0.189379,
@@ -8578,7 +8613,7 @@
         },
         "MLM": {
           "cost": 188.86639743371396,
-          "dividends": 0.0,
+          "dividends": 0.33140184,
           "entry_date": "2026-10-15",
           "entry_price": 478.239,
           "shares": 0.394526,
@@ -8704,7 +8739,7 @@
         },
         "MTB": {
           "cost": 188.86667766515572,
-          "dividends": 0.0,
+          "dividends": 1.5596172,
           "entry_date": "2026-10-15",
           "entry_price": 217.75881889343262,
           "shares": 0.866454,
@@ -8803,7 +8838,7 @@
         },
         "NKE": {
           "cost": 188.86676383766743,
-          "dividends": 0.0,
+          "dividends": 2.1483565399999995,
           "entry_date": "2026-10-15",
           "entry_price": 36.007996679306025,
           "shares": 5.239894,
@@ -9316,7 +9351,7 @@
         },
         "RF": {
           "cost": 188.86677517822872,
-          "dividends": 0.0,
+          "dividends": 2.0587752,
           "entry_date": "2026-10-15",
           "entry_price": 27.493739542007443,
           "shares": 6.862584,
@@ -9595,7 +9630,7 @@
         },
         "SWK": {
           "cost": 188.86677478221918,
-          "dividends": 0.0,
+          "dividends": 1.75232736,
           "entry_date": "2026-10-15",
           "entry_price": 90.44520152664184,
           "shares": 2.086104,
@@ -9757,7 +9792,7 @@
         },
         "TPL": {
           "cost": 188.8665935060136,
-          "dividends": 0.0,
+          "dividends": 0.318213,
           "entry_date": "2026-10-15",
           "entry_price": 355.75777656555175,
           "shares": 0.530355,
@@ -9829,7 +9864,7 @@
         },
         "TSN": {
           "cost": 188.86679417596093,
-          "dividends": 0.0,
+          "dividends": 1.78394736,
           "entry_date": "2026-10-15",
           "entry_price": 54.99748622131347,
           "shares": 3.430668,
@@ -9919,7 +9954,7 @@
         },
         "UHS": {
           "cost": 188.86661143138411,
-          "dividends": 0.0,
+          "dividends": 0.19891740000000002,
           "entry_date": "2026-10-15",
           "entry_price": 189.70480561065673,
           "shares": 0.994587,
@@ -10425,7 +10460,7 @@
       "trades": []
     },
     "ema_rsi_fixed": {
-      "cash": 4739.116289223919,
+      "cash": 4802.141428563919,
       "equity": [
         {
           "date": "2026-10-12",
@@ -10607,6 +10642,16 @@
         {
           "date": "2026-11-30",
           "nav": 101024.67874625542
+        },
+        {
+          "date": "2026-12-01",
+          "late_mark_only": true,
+          "nav": 101166.5373712593,
+          "quote_identity": {
+            "effective_sha256": "5a9356153af8b214f7704ba5bd3b891a199e0b78a042cb52d5631b654b2362fb",
+            "snapshot_sha256": "5a9356153af8b214f7704ba5bd3b891a199e0b78a042cb52d5631b654b2362fb"
+          },
+          "recorded_at_utc": "2026-12-02T17:36:08.575567+00:00"
         }
       ],
       "events": [
@@ -11139,7 +11184,7 @@
           "source_commit": "185eae9c64f3ef473472b5aa7efaaf28d5cf7e04"
         }
       },
-      "nav": 101024.67874625542,
+      "nav": 101166.5373712593,
       "outage_control": {
         "first_trading_session": "2026-11-23",
         "registered_at_utc": "2026-11-23T09:05:40+00:00"
@@ -11184,7 +11229,7 @@
         },
         "EXPD": {
           "cost": 15152.7271645064,
-          "dividends": 0.0,
+          "dividends": 63.02513934,
           "entry_date": "2026-11-17",
           "entry_price": 194.54851959228515,
           "shares": 77.808814,
@@ -11724,6 +11769,21 @@
             "KVUE_KMB_2026-11-02"
           ],
           "valuation_reference_url": "https://infomemo.theocc.com/infomemos?number=60113"
+        },
+        {
+          "date": "2026-12-01",
+          "late_mark_only": true,
+          "nav": 107082.71858567803,
+          "provisional_corporate_valuation": true,
+          "quote_identity": {
+            "effective_sha256": "5a9356153af8b214f7704ba5bd3b891a199e0b78a042cb52d5631b654b2362fb",
+            "snapshot_sha256": "5a9356153af8b214f7704ba5bd3b891a199e0b78a042cb52d5631b654b2362fb"
+          },
+          "recorded_at_utc": "2026-12-02T17:36:08.575567+00:00",
+          "unsettled_receivables": [
+            "KVUE_KMB_2026-11-02"
+          ],
+          "valuation_reference_url": "https://infomemo.theocc.com/infomemos?number=60113"
         }
       ],
       "events": [
@@ -12156,7 +12216,7 @@
           "source_commit": "185eae9c64f3ef473472b5aa7efaaf28d5cf7e04"
         }
       },
-      "nav": 107856.95326273683,
+      "nav": 107082.71858567803,
       "outage_control": {
         "first_trading_session": "2026-11-30",
         "registered_at_utc": "2026-11-29T09:43:16+00:00"
@@ -12573,6 +12633,16 @@
         {
           "date": "2026-11-30",
           "nav": 99252.61735873907
+        },
+        {
+          "date": "2026-12-01",
+          "late_mark_only": true,
+          "nav": 98822.87151499228,
+          "quote_identity": {
+            "effective_sha256": "5a9356153af8b214f7704ba5bd3b891a199e0b78a042cb52d5631b654b2362fb",
+            "snapshot_sha256": "5a9356153af8b214f7704ba5bd3b891a199e0b78a042cb52d5631b654b2362fb"
+          },
+          "recorded_at_utc": "2026-12-02T17:36:08.575567+00:00"
         }
       ],
       "events": [
@@ -13464,7 +13534,7 @@
           "source_commit": "185eae9c64f3ef473472b5aa7efaaf28d5cf7e04"
         }
       },
-      "nav": 99252.61735873907,
+      "nav": 98822.87151499228,
       "outage_control": {
         "first_trading_session": "2026-11-30",
         "registered_at_utc": "2026-11-29T09:43:17+00:00"
@@ -14017,6 +14087,16 @@
         {
           "date": "2026-11-30",
           "nav": 105121.33010851819
+        },
+        {
+          "date": "2026-12-01",
+          "late_mark_only": true,
+          "nav": 106296.93936334421,
+          "quote_identity": {
+            "effective_sha256": "5a9356153af8b214f7704ba5bd3b891a199e0b78a042cb52d5631b654b2362fb",
+            "snapshot_sha256": "5a9356153af8b214f7704ba5bd3b891a199e0b78a042cb52d5631b654b2362fb"
+          },
+          "recorded_at_utc": "2026-12-02T17:36:08.575567+00:00"
         }
       ],
       "events": [
@@ -14513,7 +14593,7 @@
           "source_commit": "185eae9c64f3ef473472b5aa7efaaf28d5cf7e04"
         }
       },
-      "nav": 105121.33010851819,
+      "nav": 106296.93936334421,
       "pending": {},
       "positions": {
         "ALB": {
@@ -14976,6 +15056,16 @@
         {
           "date": "2026-11-30",
           "nav": 93007.41761761397
+        },
+        {
+          "date": "2026-12-01",
+          "late_mark_only": true,
+          "nav": 92289.65747190599,
+          "quote_identity": {
+            "effective_sha256": "5a9356153af8b214f7704ba5bd3b891a199e0b78a042cb52d5631b654b2362fb",
+            "snapshot_sha256": "5a9356153af8b214f7704ba5bd3b891a199e0b78a042cb52d5631b654b2362fb"
+          },
+          "recorded_at_utc": "2026-12-02T17:36:08.575567+00:00"
         }
       ],
       "events": [
@@ -15514,7 +15604,7 @@
           "source_commit": "185eae9c64f3ef473472b5aa7efaaf28d5cf7e04"
         }
       },
-      "nav": 93007.41761761397,
+      "nav": 92289.65747190599,
       "outage_control": {
         "first_trading_session": "2026-11-05",
         "registered_at_utc": "2026-11-04T18:03:08+00:00"
@@ -15838,7 +15928,7 @@
       ]
     },
     "turtle_55_20_long": {
-      "cash": 4000.346631238621,
+      "cash": 4011.539416158621,
       "equity": [
         {
           "date": "2026-10-12",
@@ -15975,6 +16065,16 @@
         {
           "date": "2026-11-30",
           "nav": 94587.41332069255
+        },
+        {
+          "date": "2026-12-01",
+          "late_mark_only": true,
+          "nav": 92447.64831158171,
+          "quote_identity": {
+            "effective_sha256": "5a9356153af8b214f7704ba5bd3b891a199e0b78a042cb52d5631b654b2362fb",
+            "snapshot_sha256": "5a9356153af8b214f7704ba5bd3b891a199e0b78a042cb52d5631b654b2362fb"
+          },
+          "recorded_at_utc": "2026-12-02T17:36:08.575567+00:00"
         }
       ],
       "events": [
@@ -16323,7 +16423,7 @@
           "source_commit": "185eae9c64f3ef473472b5aa7efaaf28d5cf7e04"
         }
       },
-      "nav": 94587.41332069255,
+      "nav": 92447.64831158171,
       "pending": {},
       "positions": {
         "ABBV": {
@@ -16355,7 +16455,7 @@
         },
         "MCK": {
           "cost": 11874.999278960559,
-          "dividends": 0.0,
+          "dividends": 11.19278492,
           "entry_date": "2026-10-15",
           "entry_price": 996.2978877868652,
           "shares": 11.907218,
@@ -36235,13 +36335,23 @@
       "verified_price_source_aliases": {
         "PSKY": "SKYD"
       }
+    },
+    {
+      "date": "2026-12-01",
+      "late_recorded_verified_date": true,
+      "quote_identity": {
+        "effective_sha256": "5a9356153af8b214f7704ba5bd3b891a199e0b78a042cb52d5631b654b2362fb",
+        "snapshot_sha256": "5a9356153af8b214f7704ba5bd3b891a199e0b78a042cb52d5631b654b2362fb"
+      },
+      "reconciliation_kind": "expired_session_mark_only",
+      "recorded_at_utc": "2026-12-02T17:36:08.575567+00:00"
     }
   ],
   "currency": "USD",
   "engine": "classic_sp500_next_open_v2",
   "first_session": "2026-10-12",
   "initial_capital": 100000,
-  "last_session": "2026-11-30",
+  "last_session": "2026-12-01",
   "late_recorded_sessions": [
     "2026-10-19",
     "2026-10-20"
