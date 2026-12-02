@@ -191,7 +191,21 @@ def reconcile(state, config, family, days, rows, rates, *, now, first_future):
     return result
 
 
-def recover(root=ROOT, *, write=False, now=None):
+def expired_sessions(days, now):
+    """Exclude any close whose next exchange opening has not yet occurred."""
+    if not days:
+        return []
+    import pandas_market_calendars as calendars
+    schedule = calendars.get_calendar("XNYS").schedule(
+        start_date=days[0], end_date=(now + timedelta(days=12)).date())
+    next_opens = {str(day.date()): schedule.iloc[i + 1]["market_open"].to_pydatetime()
+                  for i, day in enumerate(schedule.index[:-1])}
+    if not set(days) <= set(next_opens):
+        raise ValueError("Missing next opening boundary for recovery")
+    return [day for day in days if next_opens[day] <= now]
+
+
+def recover(root=ROOT, *, write=False, now=None, expired_only=False):
     root = Path(root)
     now = now or datetime.now(UTC)
     if now.tzinfo is None:
@@ -208,6 +222,8 @@ def recover(root=ROOT, *, write=False, now=None):
             daily_engine.verify(config)
             daily_engine.check(state, config)
         _, future, days = window(state["last_session"], now)
+        if expired_only:
+            days = expired_sessions(days, now)
         configs[family], states[family] = config, state
         days_by_family[family], futures[family] = days, future
         all_days.update(days)
@@ -245,10 +261,10 @@ def recover(root=ROOT, *, write=False, now=None):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--phase", choices=("check", "recover"), default="check")
+    parser.add_argument("--phase", choices=("check", "recover", "recover-expired"), default="check")
     args = parser.parse_args(argv)
     try:
-        print(json.dumps(recover(write=args.phase == "recover"), ensure_ascii=False, sort_keys=True))
+        print(json.dumps(recover(write=args.phase != "check", expired_only=args.phase == "recover-expired"), ensure_ascii=False, sort_keys=True))
         return 0
     except (ValueError, OSError, KeyError, TypeError, IndexError) as exc:
         print("TimesFM inactive recovery refused: " + repr(exc))
