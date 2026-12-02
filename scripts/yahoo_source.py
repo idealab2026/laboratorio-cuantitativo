@@ -26,7 +26,12 @@ SOURCE = {"vendor": "Yahoo Finance", "client": "yfinance",
 FIELDS = ("open", "high", "low", "close", "volume", "dividend", "split")
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_UNIVERSE = REPO_ROOT / "data" / "universe-xnys.json"
-SYMBOL_SWITCH = {"PSKY": ("SKYD", "2026-10-06")}
+# The added same-security aliases are prospective from 2026-12-02 to
+# preserve validation of all already sealed snapshots, not their legal effective dates.
+SYMBOL_SWITCH = {"PSKY": ("SKYD", "2026-10-06"),
+              "BK": ("BNY", "2026-12-02"),
+              "FI": ("FISV", "2026-12-02"),
+              "MMC": ("MRSH", "2026-12-02")}
 
 
 def canonical_symbol(value: str) -> str:
