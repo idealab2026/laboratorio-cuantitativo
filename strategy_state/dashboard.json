@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-03T14:30:49.061640+00:00",
+  "generated_at_utc": "2026-12-03T14:31:18.698260+00:00",
   "principle": "Comparar rentabilidad acumulada y riesgo observado; no ordenar carteras con distintas fechas de inicio o supuestos de ejecución.",
   "counts": {
     "paper_with_diary": 18,
@@ -8212,9 +8212,9 @@
     }
   ],
   "market_data": {
-    "age_seconds": 8239,
-    "captured_at_utc": "2026-12-02T17:32:08+00:00",
-    "checked_at_utc": "2026-12-02T19:49:27.701323+00:00",
+    "age_seconds": 250,
+    "captured_at_utc": "2026-12-03T14:27:08+00:00",
+    "checked_at_utc": "2026-12-03T14:31:18.058697+00:00",
     "consumers": {
       "buy_the_dip_strategy": {
         "ledger_status": "observed",
@@ -8222,9 +8222,9 @@
         "paused_books": 0,
         "updated_books": 1,
         "valuation_sessions": {
-          "buy_the_dip_strategy": "2026-12-01"
+          "buy_the_dip_strategy": "2026-12-02"
         },
-        "workflow_outcome": "not_observed"
+        "workflow_outcome": "success"
       },
       "capital_cycle": {
         "ledger_status": "observed",
@@ -8232,27 +8232,29 @@
         "paused_books": 0,
         "updated_books": 1,
         "valuation_sessions": {
-          "capital_cycle": "2026-12-01"
+          "capital_cycle": "2026-12-02"
         },
-        "workflow_outcome": "not_observed"
+        "workflow_outcome": "success"
       },
       "classic_sp500": {
         "ledger_status": "observed",
-        "paused_book_ids": [],
-        "paused_books": 0,
-        "updated_books": 9,
+        "paused_book_ids": [
+          "buy_hold_equal_weight"
+        ],
+        "paused_books": 1,
+        "updated_books": 8,
         "valuation_sessions": {
-          "benchmark_spy": "2026-12-01",
-          "bollinger_breakout_20": "2026-12-01",
+          "benchmark_spy": "2026-12-02",
+          "bollinger_breakout_20": "2026-12-02",
           "buy_hold_equal_weight": "2026-12-01",
-          "ema_rsi_fixed": "2026-12-01",
-          "genetic_frozen": "2026-12-01",
-          "macd_12_26_9": "2026-12-01",
-          "rsi_reversion_14": "2026-12-01",
-          "turtle_20_10_long": "2026-12-01",
-          "turtle_55_20_long": "2026-12-01"
+          "ema_rsi_fixed": "2026-12-02",
+          "genetic_frozen": "2026-12-02",
+          "macd_12_26_9": "2026-12-02",
+          "rsi_reversion_14": "2026-12-02",
+          "turtle_20_10_long": "2026-12-02",
+          "turtle_55_20_long": "2026-12-02"
         },
-        "workflow_outcome": "not_observed"
+        "workflow_outcome": "success"
       },
       "timesfm_daily": {
         "ledger_status": "observed",
@@ -8260,10 +8262,10 @@
         "paused_books": 0,
         "updated_books": 2,
         "valuation_sessions": {
-          "benchmark_spy": "2026-12-01",
-          "timesfm": "2026-12-01"
+          "benchmark_spy": "2026-12-02",
+          "timesfm": "2026-12-02"
         },
-        "workflow_outcome": "not_observed"
+        "workflow_outcome": "success"
       },
       "timesfm_one_day": {
         "ledger_status": "observed",
@@ -8271,10 +8273,10 @@
         "paused_books": 0,
         "updated_books": 2,
         "valuation_sessions": {
-          "benchmark_spy": "2026-12-01",
-          "timesfm_daily": "2026-12-01"
+          "benchmark_spy": "2026-12-02",
+          "timesfm_daily": "2026-12-02"
         },
-        "workflow_outcome": "not_observed"
+        "workflow_outcome": "failure"
       },
       "weekly_ml_daily": {
         "ledger_status": "observed",
@@ -8282,55 +8284,119 @@
         "paused_books": 0,
         "updated_books": 9,
         "valuation_sessions": {
-          "arima_return": "2026-12-01",
-          "benchmark_rsp": "2026-12-01",
-          "benchmark_spy": "2026-12-01",
-          "ensemble_consensus": "2026-12-01",
-          "lgbm_direction": "2026-12-01",
-          "lgbm_ranker": "2026-12-01",
-          "lgbm_return": "2026-12-01",
-          "lstm_return": "2026-12-01",
-          "mlp_return": "2026-12-01"
+          "arima_return": "2026-12-02",
+          "benchmark_rsp": "2026-12-02",
+          "benchmark_spy": "2026-12-02",
+          "ensemble_consensus": "2026-12-02",
+          "lgbm_direction": "2026-12-02",
+          "lgbm_ranker": "2026-12-02",
+          "lgbm_return": "2026-12-02",
+          "lstm_return": "2026-12-02",
+          "mlp_return": "2026-12-02"
         },
-        "workflow_outcome": "not_observed"
+        "workflow_outcome": "success"
       }
     },
     "coverage": {
-      "frozen_constituents_observed": 489,
-      "missing": 14,
-      "observed": 490,
+      "frozen_constituents_observed": 491,
+      "missing": 12,
+      "observed": 492,
       "requested": 504
     },
-    "effective_sha256": "5a9356153af8b214f7704ba5bd3b891a199e0b78a042cb52d5631b654b2362fb",
+    "effective_sha256": "364b1f69fa02bbaa5384c2bbaec7b46285da319f6f44f4a79e779aef1de71669",
     "engine_health": "not_assessed",
-    "expected_session": "2026-12-01",
+    "expected_session": "2026-12-02",
     "market": "XNYS",
+    "missing_classification": {
+      "corporate_unavailable": {
+        "AVB": {
+          "effective": "2026-08-17",
+          "reason": "merger_of_equals",
+          "source": "https://investors.avalonbay.com/sec-filings/all-sec-filings/content/0001104659-26-097833/tm2623381d1_ex99-1.htm",
+          "successor": "VMRK"
+        },
+        "CTRA": {
+          "effective": "2026-05-07",
+          "reason": "acquired",
+          "source": "https://www.sec.gov/Archives/edgar/data/858470/000110465926057278/tm2613882d1_8k.htm",
+          "successor": "DVN"
+        },
+        "DAY": {
+          "effective": "2026-02-04",
+          "reason": "taken_private",
+          "source": "https://www.thomabravo.com/press-releases/thoma-bravo-completes-acquisition-of-dayforce"
+        },
+        "EA": {
+          "effective": "2026-08-04",
+          "reason": "taken_private",
+          "source": "https://www.ea.com/amp/news/ea-announces-completion-of-acquisition"
+        },
+        "EQR": {
+          "effective": "2026-08-18",
+          "reason": "merger_of_equals",
+          "source": "https://investors.avalonbay.com/sec-filings/all-sec-filings/content/0001104659-26-097833/tm2623381d1_ex99-1.htm",
+          "successor": "VMRK"
+        },
+        "HOLX": {
+          "effective": "2026-04-07",
+          "reason": "taken_private",
+          "source": "https://www.hologic.com/about/press-release/blackstone-and-tpg-complete-acquisition-hologic"
+        },
+        "IPG": {
+          "effective": "2025-11-26",
+          "reason": "acquired",
+          "source": "https://investor.omc.com/news/news-details/2025/Omnicom-Completes-Acquisition-of-Interpublic-Forming-the-Worlds-Leading-Marketing-and-Sales-Company-Built-for-Intelligent-Growth-in-the-Next-Era/default.aspx",
+          "successor": "OMC"
+        },
+        "K": {
+          "effective": "2025-12-11",
+          "reason": "taken_private",
+          "source": "https://www.mars.com/news-and-stories/press-releases-statements/mars-completes-acquisition-of-kellanova"
+        },
+        "KVUE": {
+          "effective": "2026-11-02",
+          "reason": "acquired",
+          "source": "https://www.sec.gov/Archives/edgar/data/55785/000110465926120990/tm2628636d1_8k.htm",
+          "successor": "KMB"
+        },
+        "WBA": {
+          "effective": "2025-08-28",
+          "reason": "taken_private",
+          "source": "https://www.sec.gov/Archives/edgar/data/1618921/000119312525190603/d87240d8k.htm"
+        },
+        "WBD": {
+          "effective": "2026-10-06",
+          "reason": "acquired",
+          "source": "https://www.sec.gov/Archives/edgar/data/2041610/000110465926113913/tm2626659d7_ex99-1.htm",
+          "successor": "SKYD"
+        }
+      },
+      "same_security_alias_pending": {},
+      "unclassified": [
+        "AES"
+      ]
+    },
     "missing_symbols": [
+      "AES",
       "AVB",
-      "BK",
       "CTRA",
       "DAY",
       "EA",
       "EQR",
-      "FI",
       "HOLX",
       "IPG",
       "K",
       "KVUE",
-      "MMC",
       "WBA",
       "WBD"
     ],
-    "pipeline_checked_at_utc": "2026-12-02T17:36:10.777266+00:00",
     "policy": "common_raw_daily_primary",
-    "reconciled_at_utc": "2026-12-02T19:49:27.701323+00:00",
     "recovered_bar_methods": {},
-    "recovery_run_id": "46956158755",
     "revision_hashes": [],
-    "run_id": "46933846660",
+    "run_id": "47126271534",
     "schema": "midas.xnys_source_health.v1",
-    "sha256": "5a9356153af8b214f7704ba5bd3b891a199e0b78a042cb52d5631b654b2362fb",
+    "sha256": "364b1f69fa02bbaa5384c2bbaec7b46285da319f6f44f4a79e779aef1de71669",
     "status": "snapshot_verified",
-    "trigger_event": "push_mark_only_recovery"
+    "trigger_event": "workflow_dispatch"
   }
 }
