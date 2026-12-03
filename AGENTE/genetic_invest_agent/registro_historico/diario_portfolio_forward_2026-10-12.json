@@ -35,7 +35,9 @@
     "2026-11-24": 105143.39144509457,
     "2026-11-25": 105902.19310084949,
     "2026-11-27": 106490.52748726506,
-    "2026-11-30": 105909.67830589094
+    "2026-11-30": 105909.67830589094,
+    "2026-12-01": 106064.42890061383,
+    "2026-12-02": 106574.98067191194
   },
   "equity_provenance": {
     "2026-10-29": {
@@ -76,6 +78,26 @@
         "snapshot_sha256": "050cbb868646b3035dfe9b37c23da92b3c75ebba2ff2972ef5ffdcce671aa4ae"
       },
       "recorded_at_utc": "2026-11-04T02:15:49+00:00",
+      "trades_executed": 0
+    },
+    "2026-12-01": {
+      "kind": "inactive_holding_mark_only",
+      "quote_identity": {
+        "session": "2026-12-01",
+        "snapshot_sha256": "5a9356153af8b214f7704ba5bd3b891a199e0b78a042cb52d5631b654b2362fb",
+        "effective_sha256": "5a9356153af8b214f7704ba5bd3b891a199e0b78a042cb52d5631b654b2362fb"
+      },
+      "recorded_at_utc": "2026-12-03T14:29:03+00:00",
+      "trades_executed": 0
+    },
+    "2026-12-02": {
+      "kind": "inactive_holding_mark_only",
+      "quote_identity": {
+        "session": "2026-12-02",
+        "snapshot_sha256": "364b1f69fa02bbaa5384c2bbaec7b46285da319f6f44f4a79e779aef1de71669",
+        "effective_sha256": "364b1f69fa02bbaa5384c2bbaec7b46285da319f6f44f4a79e779aef1de71669"
+      },
+      "recorded_at_utc": "2026-12-03T14:29:03+00:00",
       "trades_executed": 0
     }
   },
@@ -168,16 +190,18 @@
     "2026-10-29",
     "2026-10-30",
     "2026-11-02",
-    "2026-11-03"
+    "2026-11-03",
+    "2026-12-01",
+    "2026-12-02"
   ],
   "initial_capital": 100000.0,
-  "last_session": "2026-11-30",
+  "last_session": "2026-12-02",
   "model": "next_open_raw_ohlc_v1",
   "outage_control": {
-    "first_trading_session": "2026-11-04",
-    "policy": "retain_holdings_no_outage_fills_resume_at_future_open",
-    "previous_last_session": "2026-10-28",
-    "registered_at_utc": "2026-11-03T14:30:59+00:00"
+    "previous_last_session": "2026-11-30",
+    "registered_at_utc": "2026-12-03T14:29:03+00:00",
+    "first_trading_session": "2026-12-03",
+    "policy": "retain_holdings_no_outage_fills_resume_at_future_open"
   },
   "outage_events": [
     {
@@ -223,6 +247,51 @@
       "gross_usd": 0.046976800000000006,
       "ticker": "SHW",
       "type": "observed_dividend"
+    },
+    {
+      "date": "2026-12-01",
+      "type": "unexecuted_during_outage",
+      "ticker": "NDAQ",
+      "trigger": "target",
+      "stop": 88.76102678911757,
+      "target": 111.55546269906839,
+      "low": 109.80000305175781,
+      "high": 111.79000091552734,
+      "quote_identity": {
+        "session": "2026-12-01",
+        "snapshot_sha256": "5a9356153af8b214f7704ba5bd3b891a199e0b78a042cb52d5631b654b2362fb",
+        "effective_sha256": "5a9356153af8b214f7704ba5bd3b891a199e0b78a042cb52d5631b654b2362fb"
+      },
+      "recorded_at_utc": "2026-12-03T14:29:03+00:00"
+    },
+    {
+      "date": "2026-12-02",
+      "type": "unexecuted_during_outage",
+      "ticker": "NDAQ",
+      "trigger": "target",
+      "stop": 88.76102678911757,
+      "target": 111.55546269906839,
+      "low": 111.77999877929688,
+      "high": 113.62999725341797,
+      "quote_identity": {
+        "session": "2026-12-02",
+        "snapshot_sha256": "364b1f69fa02bbaa5384c2bbaec7b46285da319f6f44f4a79e779aef1de71669",
+        "effective_sha256": "364b1f69fa02bbaa5384c2bbaec7b46285da319f6f44f4a79e779aef1de71669"
+      },
+      "recorded_at_utc": "2026-12-03T14:29:03+00:00"
+    },
+    {
+      "date": "2026-12-02",
+      "type": "outage_valuations_reconciled_no_trades",
+      "sessions": [
+        "2026-12-01",
+        "2026-12-02"
+      ],
+      "expired_unfilled_orders": {
+        "buys": {},
+        "sells": []
+      },
+      "recorded_at_utc": "2026-12-03T14:29:03+00:00"
     }
   ],
   "pending": {
