@@ -4,6 +4,10 @@ on:
     branches: [main]
   workflow_dispatch:
   schedule:
+    # Independent pre-opening audit; the guarded clock backup may only wake
+    # after this succeeds and the real exchange/source checks pass.
+    - cron: '17 8 * * 1-5'
+      timezone: 'America/New_York'
     # After the ECB reference fixing on normal business days; UTC, no weekend runs.
     - cron: '25 18 * * 1-5'
     # Reconcile the preceding NYSE session after the overnight paper runs.

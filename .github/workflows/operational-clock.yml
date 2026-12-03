@@ -47,6 +47,7 @@ on:
       stage:
         type: choice
         options:
+          - auto
           - prepare
           - observe
         required: true

@@ -1,0 +1,44 @@
+name: MIDAS guarded pre-opening clock backup
+
+on:
+  workflow_run:
+    workflows: ['Auditoria y publicacion institucional']
+    types: [completed]
+    branches: [main]
+  pull_request:
+    paths:
+      - 'scripts/preopen_clock_backup.py'
+      - 'scripts/test_preopen_clock_backup.py'
+      - '.github/workflows/preopen-clock-backup.yml'
+      - '.github/workflows/operational-clock.yml'
+      - '.github/workflows/pages.yml'
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: midas-preopen-backup-${{ github.event_name == 'pull_request' && github.event.pull_request.number || 'production' }}
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    if: github.event_name == 'pull_request' || (github.event.workflow_run.event == 'schedule' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || 'main' }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install exchange calendar
+        run: python -m pip install -r timesfm_strategy/requirements-daily.txt
+      - name: Verify the backup never creates a late plan or duplicates a running clock
+        run: python -m unittest scripts.test_preopen_clock_backup -v
+      - name: Wake the existing clock only when the audited pre-opening conditions hold
+        if: github.event_name == 'workflow_run'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/preopen_clock_backup.py
