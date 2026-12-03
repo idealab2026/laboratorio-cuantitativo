@@ -3,6 +3,15 @@ from pathlib import Path
 
 
 class PublishWorkflowSyntaxTests(unittest.TestCase):
+    def test_timesfm_weekly_installs_calendar_before_shared_tests(self):
+        root = Path(__file__).resolve().parents[2] / ".github/workflows"
+        text = (root / "timesfm_weekly.yml").read_text(encoding="utf-8")
+        install = text.index("python -m pip install -r timesfm_strategy/requirements-daily.txt")
+        tests = text.index("python -m unittest discover -s timesfm_strategy/tests")
+        heavy = text.index("python -m pip install -r timesfm_strategy/requirements-weekly.txt")
+        self.assertLess(install, tests)
+        self.assertLess(tests, heavy)
+
     def test_pull_requests_do_not_share_production_writer_queues(self):
         root = Path(__file__).resolve().parents[2] / ".github/workflows"
         groups = {
