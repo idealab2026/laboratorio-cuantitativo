@@ -181,6 +181,18 @@
             "snapshot_sha256": "5a9356153af8b214f7704ba5bd3b891a199e0b78a042cb52d5631b654b2362fb"
           },
           "recorded_at_utc": "2026-12-02T19:13:45.401942+00:00"
+        },
+        {
+          "date": "2026-12-02",
+          "eurusd_daily_close": 1.0858471393585205,
+          "inactive_no_new_fills": true,
+          "missing_exits_remain_open": true,
+          "nav": 98347.06643995874,
+          "quote_identity": {
+            "effective_sha256": "364b1f69fa02bbaa5384c2bbaec7b46285da319f6f44f4a79e779aef1de71669",
+            "snapshot_sha256": "364b1f69fa02bbaa5384c2bbaec7b46285da319f6f44f4a79e779aef1de71669"
+          },
+          "recorded_at_utc": "2026-12-03T14:30:00.961055+00:00"
         }
       ],
       "events": [
@@ -229,9 +241,17 @@
           ],
           "recorded_at_utc": "2026-12-02T19:13:45.401942+00:00",
           "type": "inactive_mark_only_no_execution"
+        },
+        {
+          "date": "2026-12-02",
+          "held_tickers": [
+            "SPY"
+          ],
+          "recorded_at_utc": "2026-12-03T14:30:00.961055+00:00",
+          "type": "inactive_mark_only_no_execution"
         }
       ],
-      "nav": 98191.06661148462,
+      "nav": 98347.06643995874,
       "pending": [],
       "positions": {
         "SPY": {
@@ -427,6 +447,18 @@
             "snapshot_sha256": "5a9356153af8b214f7704ba5bd3b891a199e0b78a042cb52d5631b654b2362fb"
           },
           "recorded_at_utc": "2026-12-02T19:13:45.401942+00:00"
+        },
+        {
+          "date": "2026-12-02",
+          "eurusd_daily_close": 1.0858471393585205,
+          "inactive_no_new_fills": true,
+          "missing_exits_remain_open": false,
+          "nav": 99279.54791987163,
+          "quote_identity": {
+            "effective_sha256": "364b1f69fa02bbaa5384c2bbaec7b46285da319f6f44f4a79e779aef1de71669",
+            "snapshot_sha256": "364b1f69fa02bbaa5384c2bbaec7b46285da319f6f44f4a79e779aef1de71669"
+          },
+          "recorded_at_utc": "2026-12-03T14:30:00.961055+00:00"
         }
       ],
       "events": [
@@ -1162,6 +1194,12 @@
           "held_tickers": [],
           "recorded_at_utc": "2026-12-02T19:13:45.401942+00:00",
           "type": "inactive_mark_only_no_execution"
+        },
+        {
+          "date": "2026-12-02",
+          "held_tickers": [],
+          "recorded_at_utc": "2026-12-03T14:30:00.961055+00:00",
+          "type": "inactive_mark_only_no_execution"
         }
       ],
       "nav": 99279.54791987163,
@@ -1874,6 +1912,11 @@
       "date": "2026-12-01",
       "inactive_no_new_fills": true,
       "nav": 99279.54791987163
+    },
+    {
+      "date": "2026-12-02",
+      "inactive_no_new_fills": true,
+      "nav": 99279.54791987163
     }
   ],
   "first_session": "2026-10-12",
@@ -1943,24 +1986,25 @@
   },
   "fx_method": "previous_XNYS_session_EURUSD_close_at_open; current_EURUSD_close_at_mark",
   "initial_capital": 100000.0,
-  "last_session": "2026-12-01",
+  "last_session": "2026-12-02",
   "last_signal_session": "2026-11-30",
   "missing_signals": [
     "2026-11-12",
     "2026-11-13",
     "2026-11-16",
     "2026-11-17",
-    "2026-12-01"
+    "2026-12-01",
+    "2026-12-02"
   ],
   "outage_control": {
-    "first_future_trading_session": "2026-12-03",
+    "first_future_trading_session": "2026-12-04",
     "held_exits_require_future_observed_quote": true,
     "historical_fills_created": 0,
     "kind": "missed_forward_session_mark_only",
     "missing_sessions": [
-      "2026-12-01"
+      "2026-12-02"
     ],
-    "recorded_at_utc": "2026-12-02T19:13:45.401942+00:00"
+    "recorded_at_utc": "2026-12-03T14:30:00.961055+00:00"
   },
   "schema_version": 1,
   "signal_history": [
