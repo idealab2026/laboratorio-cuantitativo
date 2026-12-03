@@ -71,9 +71,25 @@ class PipelineHealthTests(unittest.TestCase):
         workflow = (root / ".github/workflows/market_data_xnys.yml").read_text()
         self.assertIn("steps.capture.outputs.captured == 'true'", workflow)
         self.assertIn("needs.capture.outputs.published == 'success'", workflow)
+        # A PR runs the checks but must never capture, publish, or run paper
+        # consumers. Only explicitly named production events can capture.
+        self.assertIn("github.event_name == 'schedule' || github.event_name == 'workflow_run' || github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.capture_session)", workflow)
         for name in ["classic_sp500", "buy_the_dip_strategy", "capital_cycle", "weekly_ml_daily", "timesfm_daily", "timesfm_one_day"]:
             target = (root / (".github/workflows/" + name + ".yml")).read_text()
             self.assertIn("workflow_call:", target)
             self.assertIn("python market_data/health.py --eligible", target)
-            self.assertIn("inputs.common_capture && 'main' || github.ref", target)
+            if name in {"timesfm_daily", "timesfm_one_day"}:
+                # TimesFM checks the PR ref only on PR events; all other events,
+                # including a coordinated capture, read the published main.
+                self.assertIn("github.event_name == 'pull_request' && github.ref || 'main'", target)
+            else:
+                self.assertIn("inputs.common_capture && 'main' || github.ref", target)
             self.assertIn("uses: ./.github/workflows/" + name + ".yml", workflow)
+
+    def test_contract_ci_covers_all_coordinated_workflow_changes(self):
+        root = Path(__file__).resolve().parents[2]
+        ci = (root / ".github/workflows/market_data_contract_ci.yml").read_text()
+        self.assertIn("pull_request:", ci)
+        self.assertIn("python -m unittest discover -s market_data/tests -v", ci)
+        for name in ["market_data_xnys", "classic_sp500", "buy_the_dip_strategy", "capital_cycle", "weekly_ml_daily", "timesfm_daily", "timesfm_one_day"]:
+            self.assertIn(".github/workflows/" + name + ".yml", ci)
