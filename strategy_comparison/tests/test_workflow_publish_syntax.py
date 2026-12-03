@@ -16,6 +16,9 @@ class PublishWorkflowSyntaxTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[2] / ".github/workflows"
         groups = {
             "classic_sp500": "midas-classic-sp500",
+            "classic_passive_recovery": "midas-classic-sp500",
+            "recover_held_marks": "midas-common-xnys-snapshot",
+            "timesfm_daily": "midas-timesfm-eur",
             "timesfm_one_day": "midas-timesfm-eur",
             "timesfm_weekly": "midas-timesfm-eur",
             "weekly_ml_daily": "midas-weekly-ml",
