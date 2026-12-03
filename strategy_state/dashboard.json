@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-03T14:27:53.669911+00:00",
+  "generated_at_utc": "2026-12-03T14:27:56.569701+00:00",
   "principle": "Comparar rentabilidad acumulada y riesgo observado; no ordenar carteras con distintas fechas de inicio o supuestos de ejecución.",
   "counts": {
     "paper_with_diary": 18,
@@ -5207,11 +5207,11 @@
       "group": "capital_cycle_demo",
       "status": "demo_con_diario",
       "first_session": "2026-09-30",
-      "last_session": "2026-12-01",
+      "last_session": "2026-12-02",
       "initial_capital": 100000.0,
-      "last_equity": 102417.6844627808,
-      "return_pct": 2.417684,
-      "day_return_pct": 0.857105,
+      "last_equity": 101587.29494851264,
+      "return_pct": 1.587295,
+      "day_return_pct": -0.810787,
       "currency": "USD",
       "equity_history": [
         {
@@ -5389,6 +5389,10 @@
         {
           "date": "2026-12-01",
           "nav": 102417.6844627808
+        },
+        {
+          "date": "2026-12-02",
+          "nav": 101587.29494851264
         }
       ],
       "note": "Capital Cycle v1: underinvestment multianual + calidad + valoración normalizada + confirmación 6/12 meses; rebalance mensual y fills next-open.",
@@ -5414,10 +5418,10 @@
       "comparison_universe_id": "SP500_2026-09-29_503",
       "comparison_universe_symbols": 503,
       "comparison_exclusion_reason": null,
-      "risk_observations": 44,
-      "annualized_volatility_pct": 20.57763,
+      "risk_observations": 45,
+      "annualized_volatility_pct": 20.444367,
       "max_drawdown_pct": -9.306956,
-      "sharpe_0rf": 0.781165
+      "sharpe_0rf": 0.541254
     },
     {
       "id": "buy_the_dip_corpus_2026_v0",

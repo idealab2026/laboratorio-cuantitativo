@@ -1,6 +1,6 @@
 {
   "benchmark_first_close": 762.6300048828125,
-  "benchmark_last_close": 739.0499877929688,
+  "benchmark_last_close": 738.8599853515625,
   "cash": 5120.648881086145,
   "config_hash": "bc315edf86812951eee7cd9d925332c32a5b8b7160111d4d72cb24fdcf8f7e6d",
   "currency": "USD",
@@ -318,6 +318,13 @@
         "snapshot_sha256": "5a9356153af8b214f7704ba5bd3b891a199e0b78a042cb52d5631b654b2362fb"
       },
       "recorded_at_utc": "2026-12-02T17:36:08.575567+00:00"
+    },
+    {
+      "benchmark_close": 738.8599853515625,
+      "cash": 5120.648881086145,
+      "date": "2026-12-02",
+      "nav": 101587.29494851264,
+      "positions": 12
     }
   ],
   "events": [
@@ -841,7 +848,7 @@
       "source_commit": "185eae9c64f3ef473472b5aa7efaaf28d5cf7e04"
     }
   },
-  "last_session": "2026-12-01",
+  "last_session": "2026-12-02",
   "last_signal_session": "2026-11-30",
   "market_hashes": {
     "2026-09-30": "51f8326ab8e0311408d2f438d440aecbd2c4ecb6558ac86c45d43fd83cccbd65",
@@ -887,9 +894,10 @@
     "2026-11-25": "1bacc0a37d558b4aa76e2c225e998dd9d0de1a8ed6ec51b7dfa52756f62ba177",
     "2026-11-27": "eb58618be1e4223691d841901e1e462364fb403792f7bcac1deaa4f0350daa71",
     "2026-11-30": "e759f31794b1e81179ec422db1988b9ef78dac32996bcf7d05ea8825638be178",
-    "2026-12-01": "72eab768b85b087a485a066a66cd27c73f3b5c59b33bf411c9ecea3cf2117f39"
+    "2026-12-01": "72eab768b85b087a485a066a66cd27c73f3b5c59b33bf411c9ecea3cf2117f39",
+    "2026-12-02": "7acad61453c32bdacbe07c69540c19898315927aef0016169a5c9b44efa197d1"
   },
-  "nav": 102417.6844627808,
+  "nav": 101587.29494851264,
   "pending": null,
   "positions": {
     "ADI": {
