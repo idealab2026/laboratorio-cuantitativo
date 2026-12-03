@@ -71,6 +71,9 @@ class PipelineHealthTests(unittest.TestCase):
         workflow = (root / ".github/workflows/market_data_xnys.yml").read_text()
         self.assertIn("steps.capture.outputs.captured == 'true'", workflow)
         self.assertIn("needs.capture.outputs.published == 'success'", workflow)
+        # A PR cannot replace a queued scheduled capture in GitHub's shared
+        # concurrency group; all non-PR writers keep the same production lock.
+        self.assertIn("github.event_name == 'pull_request' && format('midas-common-xnys-pr-{0}', github.event.pull_request.number) || 'midas-common-xnys-snapshot'", workflow)
         # A PR runs the checks but must never capture, publish, or run paper
         # consumers. Only explicitly named production events can capture.
         self.assertIn("github.event_name == 'schedule' || github.event_name == 'workflow_run' || github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.capture_session)", workflow)
