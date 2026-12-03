@@ -13,8 +13,10 @@ class PreopenClockBackupTests(unittest.TestCase):
     def setUp(self):
         self.opening = datetime(2026, 12, 4, 14, 30, tzinfo=timezone.utc)
         self.market = {"session": "2026-12-04", "previous": "2026-12-03", "open": self.opening}
-        self.source = {"status": "snapshot_verified", "expected_session": "2026-12-03", "missing_symbols": ["AES"]}
-        self.health = {"status": "snapshot_verified", "expected_session": "2026-12-03"}
+        self.source = {"status": "snapshot_verified", "expected_session": "2026-12-03", "missing_symbols": ["AES"],
+                       "sha256": "a" * 64, "effective_sha256": "b" * 64}
+        self.health = {"status": "snapshot_verified", "expected_session": "2026-12-03",
+                       "sha256": "a" * 64, "effective_sha256": "b" * 64}
         self.now = self.opening - timedelta(minutes=70)
 
     def evaluate(self, *, now=None, market=None, source=None, health=None, lock=None, runs=None):
@@ -47,6 +49,8 @@ class PreopenClockBackupTests(unittest.TestCase):
                        {**self.source, "missing_symbols": None}):
             self.assertEqual(self.evaluate(source=source), "source_not_verified")
         self.assertEqual(self.evaluate(health={"status": "snapshot_verified", "expected_session": "2026-12-02"}),
+                         "pipeline_health_not_current")
+        self.assertEqual(self.evaluate(health={**self.health, "effective_sha256": "c" * 64}),
                          "pipeline_health_not_current")
 
     def test_invalid_lock_and_unreadable_operator_inventory_fail_closed(self):
