@@ -3,6 +3,32 @@ from pathlib import Path
 
 
 class PublishWorkflowSyntaxTests(unittest.TestCase):
+    def test_timesfm_weekly_installs_calendar_before_shared_tests(self):
+        root = Path(__file__).resolve().parents[2] / ".github/workflows"
+        text = (root / "timesfm_weekly.yml").read_text(encoding="utf-8")
+        install = text.index("python -m pip install -r timesfm_strategy/requirements-daily.txt")
+        tests = text.index("python -m unittest discover -s timesfm_strategy/tests")
+        heavy = text.index("python -m pip install -r timesfm_strategy/requirements-weekly.txt")
+        self.assertLess(install, tests)
+        self.assertLess(tests, heavy)
+
+    def test_pull_requests_do_not_share_production_writer_queues(self):
+        root = Path(__file__).resolve().parents[2] / ".github/workflows"
+        groups = {
+            "classic_sp500": "midas-classic-sp500",
+            "timesfm_one_day": "midas-timesfm-eur",
+            "timesfm_weekly": "midas-timesfm-eur",
+            "weekly_ml_daily": "midas-weekly-ml",
+            "buy_the_dip_strategy": "midas-buy-the-dip",
+            "capital_cycle": "midas-capital-cycle",
+            "tfg_ahp_forward_daily": "midas-tfg-corrected",
+        }
+        for name, group in groups.items():
+            with self.subTest(workflow=name):
+                text = (root / (name + ".yml")).read_text(encoding="utf-8")
+                self.assertIn("github.event_name == 'pull_request' && format('midas-ci-{0}-{1}', github.workflow, github.event.pull_request.number) || '" + group + "'", text)
+                self.assertIn("cancel-in-progress: false", text)
+
     def test_all_state_writers_use_shared_publish_helper(self):
         root = Path(__file__).resolve().parents[2]
         workflows = [
