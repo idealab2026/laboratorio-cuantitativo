@@ -1,9 +1,355 @@
 {
   "schema": "idealab_institutional_paper_feed_v1",
-  "status": "not_connected",
-  "producer": "institutional_core_pending",
-  "generated_at_utc": null,
-  "source": null,
-  "tracks": [],
-  "signature": null
+  "status": "source_verified",
+  "producer": "idealab_institutional_core",
+  "generated_at_utc": "2026-12-03T00:20:05Z",
+  "source": {
+    "identity": {
+      "vendor": "Yahoo Finance",
+      "client": "yfinance",
+      "market": "XNYS",
+      "auto_adjust": false,
+      "actions": true
+    },
+    "session": "2026-12-02",
+    "sha256": "f7e71226e101112e77b7fdcc45291ac98510300fbee5697d4759c272d71228f8",
+    "requested": 504,
+    "observed": 473,
+    "constituents_observed": 472,
+    "missing": 31,
+    "rights_attested": true
+  },
+  "tracks": [
+    {
+      "slot": "IL-001",
+      "activity": "pending",
+      "currency": "USD",
+      "first_session": "2026-12-02",
+      "last_session": "2026-12-02",
+      "initial_capital": 100000.0,
+      "last_equity": 100000.0,
+      "return_pct": 0.0,
+      "day_return_pct": null,
+      "risk": {
+        "volatility_pct": null,
+        "max_drawdown_pct": 0.0,
+        "sharpe_0rf": null
+      },
+      "positions": 0,
+      "pending_orders": 1,
+      "comparison": {
+        "eligible": false,
+        "universe_id": null
+      },
+      "history": [
+        {
+          "date": "2026-12-02",
+          "nav": 100000.0
+        }
+      ],
+      "source_snapshot_sha256": "f7e71226e101112e77b7fdcc45291ac98510300fbee5697d4759c272d71228f8",
+      "config_sha256": "1501a3e7b33ba50a3c9f34bfad13df33afb87addb61f2fe3e533f4bf70d974e3"
+    },
+    {
+      "slot": "IL-002",
+      "activity": "pending",
+      "currency": "USD",
+      "first_session": "2026-12-02",
+      "last_session": "2026-12-02",
+      "initial_capital": 100000.0,
+      "last_equity": 100000.0,
+      "return_pct": 0.0,
+      "day_return_pct": null,
+      "risk": {
+        "volatility_pct": null,
+        "max_drawdown_pct": 0.0,
+        "sharpe_0rf": null
+      },
+      "positions": 0,
+      "pending_orders": 8,
+      "comparison": {
+        "eligible": false,
+        "universe_id": null
+      },
+      "history": [
+        {
+          "date": "2026-12-02",
+          "nav": 100000.0
+        }
+      ],
+      "source_snapshot_sha256": "f7e71226e101112e77b7fdcc45291ac98510300fbee5697d4759c272d71228f8",
+      "config_sha256": "1501a3e7b33ba50a3c9f34bfad13df33afb87addb61f2fe3e533f4bf70d974e3"
+    },
+    {
+      "slot": "IL-010",
+      "activity": "pending",
+      "currency": "USD",
+      "first_session": "2026-12-02",
+      "last_session": "2026-12-02",
+      "initial_capital": 100000,
+      "last_equity": 100000,
+      "return_pct": 0.0,
+      "day_return_pct": null,
+      "risk": {
+        "volatility_pct": null,
+        "max_drawdown_pct": 0,
+        "sharpe_0rf": null
+      },
+      "positions": 0,
+      "pending_orders": 472,
+      "comparison": {
+        "eligible": false,
+        "universe_id": null
+      },
+      "history": [
+        {
+          "date": "2026-12-02",
+          "nav": 100000
+        }
+      ],
+      "source_snapshot_sha256": "f7e71226e101112e77b7fdcc45291ac98510300fbee5697d4759c272d71228f8",
+      "config_sha256": "0a7a795d5fbcc8095b119ae8be1065bd51b04436553b9e63da60c2c43beaf46d"
+    },
+    {
+      "slot": "IL-011",
+      "activity": "pending",
+      "currency": "USD",
+      "first_session": "2026-12-02",
+      "last_session": "2026-12-02",
+      "initial_capital": 100000,
+      "last_equity": 100000,
+      "return_pct": 0.0,
+      "day_return_pct": null,
+      "risk": {
+        "volatility_pct": null,
+        "max_drawdown_pct": 0,
+        "sharpe_0rf": null
+      },
+      "positions": 0,
+      "pending_orders": 8,
+      "comparison": {
+        "eligible": false,
+        "universe_id": null
+      },
+      "history": [
+        {
+          "date": "2026-12-02",
+          "nav": 100000
+        }
+      ],
+      "source_snapshot_sha256": "f7e71226e101112e77b7fdcc45291ac98510300fbee5697d4759c272d71228f8",
+      "config_sha256": "0a7a795d5fbcc8095b119ae8be1065bd51b04436553b9e63da60c2c43beaf46d"
+    },
+    {
+      "slot": "IL-012",
+      "activity": "pending",
+      "currency": "USD",
+      "first_session": "2026-12-02",
+      "last_session": "2026-12-02",
+      "initial_capital": 100000,
+      "last_equity": 100000,
+      "return_pct": 0.0,
+      "day_return_pct": null,
+      "risk": {
+        "volatility_pct": null,
+        "max_drawdown_pct": 0,
+        "sharpe_0rf": null
+      },
+      "positions": 0,
+      "pending_orders": 8,
+      "comparison": {
+        "eligible": false,
+        "universe_id": null
+      },
+      "history": [
+        {
+          "date": "2026-12-02",
+          "nav": 100000
+        }
+      ],
+      "source_snapshot_sha256": "f7e71226e101112e77b7fdcc45291ac98510300fbee5697d4759c272d71228f8",
+      "config_sha256": "0a7a795d5fbcc8095b119ae8be1065bd51b04436553b9e63da60c2c43beaf46d"
+    },
+    {
+      "slot": "IL-013",
+      "activity": "pending",
+      "currency": "USD",
+      "first_session": "2026-12-02",
+      "last_session": "2026-12-02",
+      "initial_capital": 100000,
+      "last_equity": 100000,
+      "return_pct": 0.0,
+      "day_return_pct": null,
+      "risk": {
+        "volatility_pct": null,
+        "max_drawdown_pct": 0,
+        "sharpe_0rf": null
+      },
+      "positions": 0,
+      "pending_orders": 8,
+      "comparison": {
+        "eligible": false,
+        "universe_id": null
+      },
+      "history": [
+        {
+          "date": "2026-12-02",
+          "nav": 100000
+        }
+      ],
+      "source_snapshot_sha256": "f7e71226e101112e77b7fdcc45291ac98510300fbee5697d4759c272d71228f8",
+      "config_sha256": "0a7a795d5fbcc8095b119ae8be1065bd51b04436553b9e63da60c2c43beaf46d"
+    },
+    {
+      "slot": "IL-014",
+      "activity": "pending",
+      "currency": "USD",
+      "first_session": "2026-12-02",
+      "last_session": "2026-12-02",
+      "initial_capital": 100000,
+      "last_equity": 100000,
+      "return_pct": 0.0,
+      "day_return_pct": null,
+      "risk": {
+        "volatility_pct": null,
+        "max_drawdown_pct": 0,
+        "sharpe_0rf": null
+      },
+      "positions": 0,
+      "pending_orders": 1,
+      "comparison": {
+        "eligible": false,
+        "universe_id": null
+      },
+      "history": [
+        {
+          "date": "2026-12-02",
+          "nav": 100000
+        }
+      ],
+      "source_snapshot_sha256": "f7e71226e101112e77b7fdcc45291ac98510300fbee5697d4759c272d71228f8",
+      "config_sha256": "0a7a795d5fbcc8095b119ae8be1065bd51b04436553b9e63da60c2c43beaf46d"
+    },
+    {
+      "slot": "IL-015",
+      "activity": "pending",
+      "currency": "USD",
+      "first_session": "2026-12-02",
+      "last_session": "2026-12-02",
+      "initial_capital": 100000,
+      "last_equity": 100000,
+      "return_pct": 0.0,
+      "day_return_pct": null,
+      "risk": {
+        "volatility_pct": null,
+        "max_drawdown_pct": 0,
+        "sharpe_0rf": null
+      },
+      "positions": 0,
+      "pending_orders": 8,
+      "comparison": {
+        "eligible": false,
+        "universe_id": null
+      },
+      "history": [
+        {
+          "date": "2026-12-02",
+          "nav": 100000
+        }
+      ],
+      "source_snapshot_sha256": "f7e71226e101112e77b7fdcc45291ac98510300fbee5697d4759c272d71228f8",
+      "config_sha256": "0a7a795d5fbcc8095b119ae8be1065bd51b04436553b9e63da60c2c43beaf46d"
+    },
+    {
+      "slot": "IL-016",
+      "activity": "pending",
+      "currency": "USD",
+      "first_session": "2026-12-02",
+      "last_session": "2026-12-02",
+      "initial_capital": 100000,
+      "last_equity": 100000,
+      "return_pct": 0.0,
+      "day_return_pct": null,
+      "risk": {
+        "volatility_pct": null,
+        "max_drawdown_pct": 0,
+        "sharpe_0rf": null
+      },
+      "positions": 0,
+      "pending_orders": 8,
+      "comparison": {
+        "eligible": false,
+        "universe_id": null
+      },
+      "history": [
+        {
+          "date": "2026-12-02",
+          "nav": 100000
+        }
+      ],
+      "source_snapshot_sha256": "f7e71226e101112e77b7fdcc45291ac98510300fbee5697d4759c272d71228f8",
+      "config_sha256": "0a7a795d5fbcc8095b119ae8be1065bd51b04436553b9e63da60c2c43beaf46d"
+    },
+    {
+      "slot": "IL-017",
+      "activity": "pending",
+      "currency": "USD",
+      "first_session": "2026-12-02",
+      "last_session": "2026-12-02",
+      "initial_capital": 100000,
+      "last_equity": 100000,
+      "return_pct": 0.0,
+      "day_return_pct": null,
+      "risk": {
+        "volatility_pct": null,
+        "max_drawdown_pct": 0,
+        "sharpe_0rf": null
+      },
+      "positions": 0,
+      "pending_orders": 8,
+      "comparison": {
+        "eligible": false,
+        "universe_id": null
+      },
+      "history": [
+        {
+          "date": "2026-12-02",
+          "nav": 100000
+        }
+      ],
+      "source_snapshot_sha256": "f7e71226e101112e77b7fdcc45291ac98510300fbee5697d4759c272d71228f8",
+      "config_sha256": "0a7a795d5fbcc8095b119ae8be1065bd51b04436553b9e63da60c2c43beaf46d"
+    },
+    {
+      "slot": "IL-018",
+      "activity": "pending",
+      "currency": "USD",
+      "first_session": "2026-12-02",
+      "last_session": "2026-12-02",
+      "initial_capital": 100000,
+      "last_equity": 100000,
+      "return_pct": 0.0,
+      "day_return_pct": null,
+      "risk": {
+        "volatility_pct": null,
+        "max_drawdown_pct": 0,
+        "sharpe_0rf": null
+      },
+      "positions": 0,
+      "pending_orders": 1,
+      "comparison": {
+        "eligible": false,
+        "universe_id": null
+      },
+      "history": [
+        {
+          "date": "2026-12-02",
+          "nav": 100000
+        }
+      ],
+      "source_snapshot_sha256": "f7e71226e101112e77b7fdcc45291ac98510300fbee5697d4759c272d71228f8",
+      "config_sha256": "0a7a795d5fbcc8095b119ae8be1065bd51b04436553b9e63da60c2c43beaf46d"
+    }
+  ],
+  "signature": "d24b2cfa65349a056e08ea6c894983e066607b617af62ab618d66419c0f004d9"
 }

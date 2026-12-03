@@ -1,9 +1,61 @@
 {
   "schema": "idealab_public_paper_book_v1",
-  "status": "not_started",
-  "last_session": null,
-  "last_source_sha256": null,
-  "config_sha256": null,
-  "portfolios": {},
-  "signature": null
+  "status": "prospective_paper",
+  "last_session": "2026-12-02",
+  "last_source_sha256": "f7e71226e101112e77b7fdcc45291ac98510300fbee5697d4759c272d71228f8",
+  "config_sha256": "1501a3e7b33ba50a3c9f34bfad13df33afb87addb61f2fe3e533f4bf70d974e3",
+  "portfolios": {
+    "IL-001": {
+      "cash": 100000.0,
+      "holdings": {},
+      "pending": [
+        "SPY"
+      ],
+      "history": [
+        {
+          "date": "2026-12-02",
+          "nav": 100000.0
+        }
+      ],
+      "events": [
+        {
+          "type": "SIGNAL",
+          "date": "2026-12-02",
+          "side": "BUY",
+          "count": 1,
+          "execution": "next_market_open"
+        }
+      ]
+    },
+    "IL-002": {
+      "cash": 100000.0,
+      "holdings": {},
+      "pending": [
+        "AAPL",
+        "AMZN",
+        "JNJ",
+        "JPM",
+        "KO",
+        "MSFT",
+        "NVDA",
+        "XOM"
+      ],
+      "history": [
+        {
+          "date": "2026-12-02",
+          "nav": 100000.0
+        }
+      ],
+      "events": [
+        {
+          "type": "SIGNAL",
+          "date": "2026-12-02",
+          "side": "BUY",
+          "count": 8,
+          "execution": "next_market_open"
+        }
+      ]
+    }
+  },
+  "signature": "92dca608eb851957b4656b15e6a0954043d4ae5bab584996c9cf42466e80b58f"
 }
