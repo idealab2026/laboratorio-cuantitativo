@@ -900,6 +900,25 @@
           "target_budget": 15511.313310475314,
           "ticker": "VRSN",
           "type": "unfilled"
+        },
+        {
+          "date": "2026-12-03",
+          "evidence_workflow_run": 47126271534,
+          "publication_observed_at_utc": "2026-12-03T14:30:50.533Z",
+          "reason": "publication occurred after the next exchange open; pre-open availability was not established",
+          "recorded_at_utc": "2026-12-03T14:38:50+00:00",
+          "signal_date": "2026-12-02",
+          "type": "late_signal_invalidated_no_fills",
+          "unfilled_orders": {
+            "MSI": {
+              "side": "buy",
+              "signal_date": "2026-12-02"
+            },
+            "OMC": {
+              "side": "buy",
+              "signal_date": "2026-12-02"
+            }
+          }
         }
       ],
       "forward_executions": {
@@ -1015,16 +1034,7 @@
         "first_trading_session": "2026-11-30",
         "registered_at_utc": "2026-11-29T09:43:16+00:00"
       },
-      "pending": {
-        "MSI": {
-          "side": "buy",
-          "signal_date": "2026-12-02"
-        },
-        "OMC": {
-          "side": "buy",
-          "signal_date": "2026-12-02"
-        }
-      },
+      "pending": {},
       "positions": {
         "CAH": {
           "cost": 11874.999816718037,
@@ -1212,7 +1222,9 @@
         },
         {
           "buys": 2,
-          "date": "2026-12-02"
+          "date": "2026-12-02",
+          "execution_status": "invalidated_late_publication",
+          "publication_observed_at_utc": "2026-12-03T14:30:50.533Z"
         }
       ],
       "trades": [
@@ -11117,6 +11129,21 @@
           "target_budget": 15145.148277257143,
           "ticker": "MOS",
           "type": "unfilled"
+        },
+        {
+          "date": "2026-12-03",
+          "evidence_workflow_run": 47126271534,
+          "publication_observed_at_utc": "2026-12-03T14:30:50.533Z",
+          "reason": "publication occurred after the next exchange open; pre-open availability was not established",
+          "recorded_at_utc": "2026-12-03T14:38:50+00:00",
+          "signal_date": "2026-12-02",
+          "type": "late_signal_invalidated_no_fills",
+          "unfilled_orders": {
+            "HPQ": {
+              "side": "buy",
+              "signal_date": "2026-12-02"
+            }
+          }
         }
       ],
       "forward_executions": {
@@ -11233,12 +11260,7 @@
         "first_trading_session": "2026-11-23",
         "registered_at_utc": "2026-11-23T09:05:40+00:00"
       },
-      "pending": {
-        "HPQ": {
-          "side": "buy",
-          "signal_date": "2026-12-02"
-        }
-      },
+      "pending": {},
       "positions": {
         "BF-B": {
           "cost": 11874.999971558756,
@@ -11428,7 +11450,9 @@
         },
         {
           "buys": 1,
-          "date": "2026-12-02"
+          "date": "2026-12-02",
+          "execution_status": "invalidated_late_publication",
+          "publication_observed_at_utc": "2026-12-03T14:30:50.533Z"
         }
       ],
       "trades": [
@@ -12218,6 +12242,21 @@
           "target_budget": 16154.98348179747,
           "ticker": "MOS",
           "type": "unfilled"
+        },
+        {
+          "date": "2026-12-03",
+          "evidence_workflow_run": 47126271534,
+          "publication_observed_at_utc": "2026-12-03T14:30:50.533Z",
+          "reason": "publication occurred after the next exchange open; pre-open availability was not established",
+          "recorded_at_utc": "2026-12-03T14:38:50+00:00",
+          "signal_date": "2026-12-02",
+          "type": "late_signal_invalidated_no_fills",
+          "unfilled_orders": {
+            "AVGO": {
+              "side": "buy",
+              "signal_date": "2026-12-02"
+            }
+          }
         }
       ],
       "forward_executions": {
@@ -12283,12 +12322,7 @@
         "first_trading_session": "2026-11-30",
         "registered_at_utc": "2026-11-29T09:43:16+00:00"
       },
-      "pending": {
-        "AVGO": {
-          "side": "buy",
-          "signal_date": "2026-12-02"
-        }
-      },
+      "pending": {},
       "positions": {
         "ABT": {
           "cost": 11874.99990084408,
@@ -12462,7 +12496,9 @@
         },
         {
           "buys": 1,
-          "date": "2026-12-02"
+          "date": "2026-12-02",
+          "execution_status": "invalidated_late_publication",
+          "publication_observed_at_utc": "2026-12-03T14:30:50.533Z"
         }
       ],
       "trades": [
@@ -13485,6 +13521,33 @@
           "target_budget": 14900.430872888355,
           "ticker": "TKO",
           "type": "unfilled"
+        },
+        {
+          "date": "2026-12-03",
+          "evidence_workflow_run": 47126271534,
+          "publication_observed_at_utc": "2026-12-03T14:30:50.533Z",
+          "reason": "publication occurred after the next exchange open; pre-open availability was not established",
+          "recorded_at_utc": "2026-12-03T14:38:50+00:00",
+          "signal_date": "2026-12-02",
+          "type": "late_signal_invalidated_no_fills",
+          "unfilled_orders": {
+            "ABNB": {
+              "side": "buy",
+              "signal_date": "2026-12-02"
+            },
+            "CRL": {
+              "side": "buy",
+              "signal_date": "2026-12-02"
+            },
+            "DD": {
+              "side": "buy",
+              "signal_date": "2026-12-02"
+            },
+            "GILD": {
+              "side": "sell",
+              "signal_date": "2026-12-02"
+            }
+          }
         }
       ],
       "forward_executions": {
@@ -13614,24 +13677,7 @@
         "first_trading_session": "2026-11-30",
         "registered_at_utc": "2026-11-29T09:43:17+00:00"
       },
-      "pending": {
-        "ABNB": {
-          "side": "buy",
-          "signal_date": "2026-12-02"
-        },
-        "CRL": {
-          "side": "buy",
-          "signal_date": "2026-12-02"
-        },
-        "DD": {
-          "side": "buy",
-          "signal_date": "2026-12-02"
-        },
-        "GILD": {
-          "side": "sell",
-          "signal_date": "2026-12-02"
-        }
-      },
+      "pending": {},
       "positions": {
         "CMCSA": {
           "cost": 14960.42836148586,
@@ -13805,7 +13851,9 @@
         },
         {
           "buys": 3,
-          "date": "2026-12-02"
+          "date": "2026-12-02",
+          "execution_status": "invalidated_late_publication",
+          "publication_observed_at_utc": "2026-12-03T14:30:50.533Z"
         }
       ],
       "trades": [
@@ -14538,6 +14586,21 @@
           "target_budget": 15900.240670787643,
           "ticker": "INTU",
           "type": "unfilled"
+        },
+        {
+          "date": "2026-12-03",
+          "evidence_workflow_run": 47126271534,
+          "publication_observed_at_utc": "2026-12-03T14:30:50.533Z",
+          "reason": "publication occurred after the next exchange open; pre-open availability was not established",
+          "recorded_at_utc": "2026-12-03T14:38:50+00:00",
+          "signal_date": "2026-12-02",
+          "type": "late_signal_invalidated_no_fills",
+          "unfilled_orders": {
+            "NOW": {
+              "side": "buy",
+              "signal_date": "2026-12-02"
+            }
+          }
         }
       ],
       "forward_executions": {
@@ -14694,12 +14757,7 @@
         }
       },
       "nav": 105882.89005533767,
-      "pending": {
-        "NOW": {
-          "side": "buy",
-          "signal_date": "2026-12-02"
-        }
-      },
+      "pending": {},
       "positions": {
         "ALB": {
           "cost": 14998.048786186213,
@@ -14904,7 +14962,9 @@
         },
         {
           "buys": 1,
-          "date": "2026-12-02"
+          "date": "2026-12-02",
+          "execution_status": "invalidated_late_publication",
+          "publication_observed_at_utc": "2026-12-03T14:30:50.533Z"
         }
       ],
       "trades": [
@@ -15643,6 +15703,25 @@
           "target_budget": 13896.63247155626,
           "ticker": "TTWO",
           "type": "unfilled"
+        },
+        {
+          "date": "2026-12-03",
+          "evidence_workflow_run": 47126271534,
+          "publication_observed_at_utc": "2026-12-03T14:30:50.533Z",
+          "reason": "publication occurred after the next exchange open; pre-open availability was not established",
+          "recorded_at_utc": "2026-12-03T14:38:50+00:00",
+          "signal_date": "2026-12-02",
+          "type": "late_signal_invalidated_no_fills",
+          "unfilled_orders": {
+            "FTNT": {
+              "side": "buy",
+              "signal_date": "2026-12-02"
+            },
+            "MSI": {
+              "side": "buy",
+              "signal_date": "2026-12-02"
+            }
+          }
         }
       ],
       "forward_executions": {
@@ -15722,16 +15801,7 @@
         "first_trading_session": "2026-11-05",
         "registered_at_utc": "2026-11-04T18:03:08+00:00"
       },
-      "pending": {
-        "FTNT": {
-          "side": "buy",
-          "signal_date": "2026-12-02"
-        },
-        "MSI": {
-          "side": "buy",
-          "signal_date": "2026-12-02"
-        }
-      },
+      "pending": {},
       "positions": {
         "COST": {
           "cost": 11874.999008088047,
@@ -15923,7 +15993,9 @@
         },
         {
           "buys": 2,
-          "date": "2026-12-02"
+          "date": "2026-12-02",
+          "execution_status": "invalidated_late_publication",
+          "publication_observed_at_utc": "2026-12-03T14:30:50.533Z"
         }
       ],
       "trades": [
@@ -16436,6 +16508,29 @@
           "target_budget": 14100.327456551653,
           "ticker": "TTWO",
           "type": "unfilled"
+        },
+        {
+          "date": "2026-12-03",
+          "evidence_workflow_run": 47126271534,
+          "publication_observed_at_utc": "2026-12-03T14:30:50.533Z",
+          "reason": "publication occurred after the next exchange open; pre-open availability was not established",
+          "recorded_at_utc": "2026-12-03T14:38:50+00:00",
+          "signal_date": "2026-12-02",
+          "type": "late_signal_invalidated_no_fills",
+          "unfilled_orders": {
+            "EL": {
+              "side": "buy",
+              "signal_date": "2026-12-02"
+            },
+            "HCA": {
+              "side": "sell",
+              "signal_date": "2026-12-02"
+            },
+            "MSI": {
+              "side": "buy",
+              "signal_date": "2026-12-02"
+            }
+          }
         }
       ],
       "forward_executions": {
@@ -16554,20 +16649,7 @@
         }
       },
       "nav": 93463.68007189612,
-      "pending": {
-        "EL": {
-          "side": "buy",
-          "signal_date": "2026-12-02"
-        },
-        "HCA": {
-          "side": "sell",
-          "signal_date": "2026-12-02"
-        },
-        "MSI": {
-          "side": "buy",
-          "signal_date": "2026-12-02"
-        }
-      },
+      "pending": {},
       "positions": {
         "ABBV": {
           "cost": 11874.999758862768,
@@ -16772,7 +16854,9 @@
         },
         {
           "buys": 2,
-          "date": "2026-12-02"
+          "date": "2026-12-02",
+          "execution_status": "invalidated_late_publication",
+          "publication_observed_at_utc": "2026-12-03T14:30:50.533Z"
         }
       ],
       "trades": [
