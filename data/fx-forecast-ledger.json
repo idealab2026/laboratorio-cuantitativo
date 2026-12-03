@@ -462,6 +462,36 @@
       },
       "previous_hash": "aad0a04872af31bab862ecf3fa2f049498cef175c6a1fa685aa5f8c113776164",
       "hash": "4f53e3aebf65eb2605109fdb500bd9e1f39500f2102ce12730d8356c76b74930"
+    },
+    {
+      "event_type": "resolved",
+      "fixing_date": "2026-12-01",
+      "realized_fixing_date": "2026-12-02",
+      "signal_hash": "4f53e3aebf65eb2605109fdb500bd9e1f39500f2102ce12730d8356c76b74930",
+      "realized_rate": "1.0856",
+      "absolute_errors": {
+        "unchanged": "0.005100",
+        "momentum_1": "0.006400",
+        "reversal_1": "0.003800"
+      },
+      "source_sha256": "c3f549857eae8c39e409b98c2ba6f2024a2e30d321c4972091df41a5b01624e9",
+      "recorded_at_utc": "2026-12-03T19:04:04Z",
+      "previous_hash": "4f53e3aebf65eb2605109fdb500bd9e1f39500f2102ce12730d8356c76b74930",
+      "hash": "820f057f3fd440b8707968150905acb5649afa44f92ddd1cc50d68b15666f2eb"
+    },
+    {
+      "event_type": "issued",
+      "fixing_date": "2026-12-03",
+      "recorded_at_utc": "2026-12-03T19:04:04Z",
+      "source_sha256": "c3f549857eae8c39e409b98c2ba6f2024a2e30d321c4972091df41a5b01624e9",
+      "observed_rate": "1.0827",
+      "predictions": {
+        "unchanged": "1.082700",
+        "momentum_1": "1.079800",
+        "reversal_1": "1.085600"
+      },
+      "previous_hash": "820f057f3fd440b8707968150905acb5649afa44f92ddd1cc50d68b15666f2eb",
+      "hash": "f3f46b237ca38a55972af935cbf4018f970386b38b1147e5aa6733652baf4f96"
     }
   ]
 }
