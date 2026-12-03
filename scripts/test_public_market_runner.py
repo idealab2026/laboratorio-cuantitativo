@@ -1,11 +1,15 @@
 import json
+import os
 import sys
+import tempfile
 import unittest
 from copy import deepcopy
 from datetime import datetime
+from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
+import public_market_runner
 from public_market_runner import (
     CONFIG_SHA, EIGHT, CAPITAL, PORTFOLIOS, empty_state,
     advance, validate_state, preflight, seal, is_exchange_session
@@ -42,8 +46,27 @@ class PublicYahooExecutionTests(unittest.TestCase):
         self.assertEqual(result["universe_constituents"],503)
         self.assertEqual(result["capital_reference_books"],2)
         self.assertFalse(result["public_raw_prices_written"])
-        self.assertEqual(result["status"],"source_gate_required")
+        # The repository holds a live paper book, whose status advances over
+        # time; the two states are verified separately using frozen fixtures.
+        self.assertIn(result["status"],{"source_gate_required", "prospective_existing"})
         self.assertEqual(len(EIGHT),8)
+
+    def test_preflight_reports_seed_and_existing_books_without_real_credentials(self):
+        first=source_snapshot("2026-10-29","2026-10-29T23:20:00Z")
+        existing,_=advance(empty_state(),first,key=SECRET,roster=ROSTER,
+                           issued_at="2026-10-29T23:21:00Z")
+        with tempfile.TemporaryDirectory() as tmp:
+            state_path=Path(tmp)/"state.json"
+            with patch.object(public_market_runner,"STATE_PATH",state_path), \
+                 patch.dict(os.environ,{"IDEALAB_PAPER_FEED_KEY":""}):
+                for book,expected in [(empty_state(),"source_gate_required"),
+                                      (existing,"prospective_existing")]:
+                    with self.subTest(status=expected):
+                        state_path.write_text(json.dumps(book),encoding="utf8")
+                        result=preflight()
+                        self.assertEqual(result["status"],expected)
+                        self.assertEqual(result["broker_orders"],0)
+                        self.assertFalse(result["public_raw_prices_written"])
 
     def test_first_session_only_records_close_signals(self):
         first=source_snapshot("2026-10-29","2026-10-29T23:20:00Z")

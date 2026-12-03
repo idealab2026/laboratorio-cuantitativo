@@ -80,6 +80,10 @@ REPOSITORY |= {
 # Exact, independent, virtual-capital cohort; no provider data files or credentials.
 REPOSITORY |= {"scripts/gs_quant_paper.py", "scripts/test_gs_quant_paper.py",
                ".github/workflows/gs_quant_paper.yml", "data/gs-quant-paper.json"}
+# Repository-only market source evidence and the pull-request contract check.
+# Neither file is included in the static Pages release.
+REPOSITORY |= {"market_data/symbol_lifecycle_review.json",
+               ".github/workflows/market_data_contract_ci.yml"}
 issues = []
 try:
     private_terms = configured_terms()
