@@ -19,6 +19,15 @@ def session_due(path, session, check_open=ensure_before_next_open):
     if not state["last_session"] or state["last_session"] > session:
         raise RuntimeError("Canonical diary does not precede the requested session")
     check_open(session)
+    # Detect missed exchange sessions before the expensive genetic search.
+    # The later SPY/OHLC checks remain mandatory: an exchange calendar alone
+    # cannot prove that the provider has complete and correct market bars.
+    import pandas_market_calendars as calendars
+    schedule = calendars.get_calendar("XNYS").schedule(
+        start_date=state["last_session"], end_date=session)
+    sessions = [str(day.date()) for day in schedule.index]
+    if sessions != [state["last_session"], session]:
+        raise RuntimeError("Missed or invalid exchange session; reconcile the diary before training")
     return True
 
 
