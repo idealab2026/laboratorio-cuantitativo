@@ -26,7 +26,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: midas-timesfm-eur
+  group: ${{ github.event_name == 'pull_request' && format('midas-ci-{0}-{1}', github.workflow, github.event.pull_request.number) || 'midas-timesfm-eur' }}
   cancel-in-progress: false
 
 jobs:
