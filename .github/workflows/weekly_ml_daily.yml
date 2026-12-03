@@ -35,7 +35,7 @@ permissions:
 
 concurrency:
   # Serialize against Friday forecast/freeze and other daily writers.
-  group: midas-weekly-ml
+  group: ${{ github.event_name == 'pull_request' && format('midas-ci-{0}-{1}', github.workflow, github.event.pull_request.number) || 'midas-weekly-ml' }}
   cancel-in-progress: false
 
 jobs:
