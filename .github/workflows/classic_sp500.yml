@@ -72,5 +72,6 @@ jobs:
         run: |
           python strategy_comparison/publish_state.py \
             --message "Record MIDAS S&P500 classic forward paper" \
+            --guard-classic-session \
             --path classic_sp500_state \
             --path strategy_runtime/classic_sp500.json
