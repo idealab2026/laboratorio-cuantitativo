@@ -87,7 +87,21 @@ def preserve_newer_runtime(records):
     return changed
 
 
-def publish(message, paths, attempts=8):
+def require_classic_window_if_changed(ledger_path=Path("classic_sp500_state/ledger.json")):
+    """Fence every Git push of changed classic state, including rebase retries."""
+    diff = git("diff", "--quiet", "origin/main", "HEAD", "--", str(ledger_path), check=False)
+    if diff.returncode == 0:
+        return
+    if diff.returncode != 1:
+        raise RuntimeError("Cannot determine whether classic state changed")
+    from timesfm_strategy.run import calendar
+    session = json.loads(ledger_path.read_text(encoding="utf-8"))["last_session"]
+    current = calendar()
+    if current is None or current[0] != session:
+        raise ValueError("Classic session is no longer eligible for publication")
+
+
+def publish(message, paths, attempts=8, *, guard_classic=False):
     git("config", "user.name", "Idea Lab")
     git("config", "user.email", "350414243+idealab2026@users.noreply.github.com")
 
@@ -138,6 +152,8 @@ def publish(message, paths, attempts=8):
             git("commit", "-m", message)
         elif staged:
             git("commit", "--amend", "--no-edit")
+        if guard_classic:
+            require_classic_window_if_changed()
         pushed = git("push", "origin", "HEAD:main", check=False)
         if pushed.returncode == 0:
             print(f"MIDAS publish: success on attempt {attempt}")
@@ -153,8 +169,9 @@ def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("--message", required=True)
     parser.add_argument("--path", action="append", default=[])
+    parser.add_argument("--guard-classic-session", action="store_true")
     args = parser.parse_args(argv)
-    return publish(args.message, args.path)
+    return publish(args.message, args.path, guard_classic=args.guard_classic_session)
 
 
 if __name__ == "__main__":

@@ -182,6 +182,25 @@ class SAndP500ClassicTests(unittest.TestCase):
             self.assertEqual(saved["coverage"][-1]["paused_books_missing_held_quotes"],
                              {"buy_hold_equal_weight": ["AAPL", "MSFT"]})
 
+    def test_daily_run_does_not_write_if_next_open_passes_during_calculation(self):
+        from unittest.mock import patch
+        from tempfile import TemporaryDirectory
+        import json
+        invested = self._invested_state_oct16()
+        quotes = {"SPY": {"open": 403, "low": 400, "high": 405, "close": 404}}
+        with TemporaryDirectory() as td:
+            path = Path(td) / "ledger.json"
+            path.write_text(json.dumps(invested), encoding="utf-8")
+            original = path.read_bytes()
+            with (patch.object(classic.market, "calendar", side_effect=[
+                      ("2026-10-19", "2026-10-16", "2026-10-20", False),
+                      ValueError("Next session already open")]),
+                  patch.object(classic, "fetch_live", return_value=({}, quotes)),
+                  patch.object(classic, "rank_signals", return_value=(self.fake, self.diagnostic))):
+                with self.assertRaisesRegex(ValueError, "Next session already open"):
+                    classic.run(Path(__file__).resolve().parents[1] / "config.json", path)
+            self.assertEqual(path.read_bytes(), original)
+
     def test_invalid_trade_open_excludes_symbol_but_keeps_frozen_denominator(self):
         from unittest.mock import patch
         import pandas as pd

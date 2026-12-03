@@ -654,6 +654,15 @@ def fetch_live(config, session, previous, symbols, required=()):
     return frames, today
 
 
+def write_prospective_state(state_path, state, expected_session):
+    # Data retrieval and ranking can take minutes. Recheck the real clock at
+    # the commit boundary, not just before starting the calculation.
+    current = market.calendar()
+    if current is None or current[0] != expected_session:
+        raise ValueError("Prospective session changed before ledger write")
+    market.atomic_write(state_path, state)
+
+
 def run(config_path, state_path):
     config = market.read(config_path)
     symbols = verify_config(config)
@@ -701,7 +710,7 @@ def run(config_path, state_path):
                     quote_identity=identity,
                     recorded_at=datetime.now(timezone.utc).isoformat(timespec="seconds"))
             if passive_progressed or active_recovered:
-                market.atomic_write(state_path, state)
+                write_prospective_state(state_path, state, day)
             return {"status": "quarantined_session_reconciled" if active_recovered else
                               "passive_marks_recovered" if recovered else
                               "passive_prefix_recovered_still_paused" if passive_progressed else "already_recorded",
@@ -717,7 +726,7 @@ def run(config_path, state_path):
         # only after all their mandatory bars and signal coverage have passed.
         reconciled, late = reconcile_invested_gap(
             config, state, day, previous, symbols)
-        market.atomic_write(state_path, reconciled)
+        write_prospective_state(state_path, reconciled, day)
         paused_books = sorted(name for name, book in reconciled["books"].items()
                               if book.get("paused_missing_quotes"))
         return {"status": ("dated_paper_sessions_reconciled_partial"
@@ -735,13 +744,13 @@ def run(config_path, state_path):
     if gap:
         recovered, missed, expired = recover_flat_gap(
             config, state, day, previous, decisions, coverage)
-        market.atomic_write(state_path, recovered)
+        write_prospective_state(state_path, recovered, day)
         return {"status": "flat_gap_recovered_no_backfill", "date": day,
                 "missed_sessions": missed, "expired_pending_orders": expired,
                 "eligible": coverage["eligible"], "universe": coverage["total"]}
     if state is None:
         fresh = initialize(config, day, decisions, coverage)
-        market.atomic_write(state_path, fresh)
+        write_prospective_state(state_path, fresh, day)
         return {"status": "first_signal_frozen", "date": day, "eligible": coverage["eligible"],
                 "universe": coverage["total"]}
     # Persist explicit execution quality, without silently reducing the frozen
@@ -768,7 +777,7 @@ def run(config_path, state_path):
         name: info["missing_tickers"] for name, info in paused.items()}
     if changed:
         updated = freeze(config, updated, day, decisions, coverage)
-        market.atomic_write(state_path, updated)
+        write_prospective_state(state_path, updated, day)
     return {"status": "paper_recorded_partial" if paused else "paper_recorded",
             "date": day, "eligible": coverage["eligible"],
             "universe": coverage["total"], "models": len(config["strategies"]),
