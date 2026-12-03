@@ -1,0 +1,349 @@
+{
+  "schema_version": 1,
+  "status": "machine_first_pass",
+  "reviewed_at_utc": "2026-12-03T17:29:47.770411+00:00",
+  "source_identity": "Buy The Dip YouTube channel",
+  "transport": {
+    "kind": "official_podcast_mirror",
+    "provider": "iVoox",
+    "guid": "https://www.ivoox.com/69322067",
+    "published_date": "2021-04-29",
+    "youtube_video_id": "oOPi9rAjz90",
+    "match_score": 0.893767,
+    "audio_bytes_processed_transiently": 28127862
+  },
+  "models": {
+    "asr": {
+      "language": "es",
+      "language_probability": 1.0,
+      "duration_seconds": 3515.9771875,
+      "word_count": 9190,
+      "segment_count": 1532,
+      "model": "small"
+    },
+    "semantic": {
+      "repo": "Qwen/Qwen3-4B-GGUF",
+      "file": "Qwen3-4B-Q4_K_M.gguf"
+    }
+  },
+  "metadata": {
+    "video_id": "oOPi9rAjz90",
+    "youtube_url": "https://www.youtube.com/watch?v=oOPi9rAjz90",
+    "title": "BUY THE DIP PODCAST: EPISODIO 4 RESUMEN MES DE ABRIL",
+    "category": "company_or_theme",
+    "guest_likely": false,
+    "podcast_guid": "https://www.ivoox.com/69322067",
+    "published_date": "2021-04-29",
+    "source": "official_podcast_mirror",
+    "match_score": 0.893767
+  },
+  "analysis": {
+    "episode_summary": "El episodio discute estrategias de inversión, enfocándose en la evaluación de tesis de empresas, la gestión de riesgos, y la importancia de entender la geografía real de los países para evitar errores. Se mencionan análisis de criptomonedas, oportunidades en hipotecas y bonos, y la necesidad de diversificación en sectores como minas y armas. También se aborda la revalorización de análisis de inversión y la importancia de la calidad en los estudios. Se destacan temas como la volatilidad de Tesla, la política fiscal de Biden, y la producción de Tesla. El episodio finaliza con una despedida formal.",
+    "process": {
+      "idea_generation": [],
+      "quality": [],
+      "balance_sheet": [],
+      "valuation": [
+        "La tesis de Samstorm Gold fue publicada gratuitamente inicialmente y luego se convirtió en acceso premium, reflejando su valor y relevancia en la cartera de inversión."
+      ],
+      "cycle_macro": [
+        "Análisis de la política fiscal de Biden y su impacto en las criptomonedas y la economía global."
+      ],
+      "entry": [
+        "El análisis de inversión se centra en la evaluación de tesis de empresas, como la de Samstorm Gold y Brookfield Infrastructure Partners, con puntuaciones y comentarios de calidad."
+      ],
+      "sizing": [
+        "Mención de la producción de Tesla y su potencial de crecimiento, con comentarios sobre su impacto en los beneficios."
+      ],
+      "add_hold": [],
+      "exit": [
+        "Se menciona que la decisión de salir de una inversión puede depender de factores como la liquidez, el tamaño de la posición y la rentabilidad, lo que afecta la estrategia de salida."
+      ],
+      "risk": [
+        "La empresa mencionada (posiblemente All Incorporation) tuvo una caída del 8-9% seguida de una recuperación, lo que sugiere un manejo de riesgos efectivo en la inversión."
+      ],
+      "technical": [
+        "Se señala que la geografía real de los países puede influir en la percepción de sus oportunidades de inversión, lo que requiere un análisis técnico más preciso."
+      ],
+      "management": [
+        "Se menciona que la gestión de una cartera de inversión debe considerar la diversificación entre sectores como las mineras y las armas, así como la importancia de la liquidez y el tamaño de las posiciones."
+      ],
+      "mistakes": [
+        "Se alerta sobre errores comunes en la inversión, como la sobreestimación de la tamaño de los países basada en mapas convencionales, lo que puede llevar a decisiones mal informadas."
+      ]
+    },
+    "candidate_rules": [
+      {
+        "rule": "paráfrasis compacta",
+        "scope": "hosts|uncertain_or_guest",
+        "confidence": 0.0,
+        "evidence_timestamps": [],
+        "automation_proxy": "variable/cálculo posible o null",
+        "cross_video_confirmation_required": true
+      }
+    ],
+    "contradictions_or_uncertainties": [],
+    "named_examples": [],
+    "automation_readiness": "medium"
+  },
+  "chunk_evidence": [
+    {
+      "chunk": 1,
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "El análisis de inversión se centra en la evaluación de tesis de empresas, como la de Samstorm Gold y Brookfield Infrastructure Partners, con puntuaciones y comentarios de calidad.",
+          "timestamp": "00:02:02",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "La tesis de Samstorm Gold fue publicada gratuitamente inicialmente y luego se convirtió en acceso premium, reflejando su valor y relevancia en la cartera de inversión.",
+          "timestamp": "00:03:03",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "La empresa mencionada (posiblemente All Incorporation) tuvo una caída del 8-9% seguida de una recuperación, lo que sugiere un manejo de riesgos efectivo en la inversión.",
+          "timestamp": "00:08:45",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.6,
+          "automation_hint": "null"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El podcast discute la calidad y el proceso de evaluación de tesis de inversión, destacando la publicación de análisis de empresas como Samstorm Gold y Brookfield Infrastructure Partners, la valoración de estas tesis, y la gestión de riesgos en inversiones específicas. También se menciona la planificación futura de análisis y la mejora de la plataforma de análisis de inversión."
+    },
+    {
+      "chunk": 2,
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "El analista menciona la importancia de generar ingresos mediante publicidad selectiva y optimizar procesos para aumentar los ingresos y mantener el nivel de re inversión en el proyecto.",
+          "timestamp": "00:12:14",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Se destaca la revalorización de una tesis de análisis de inversión, específicamente la de Clearpoint, que se ha revalorizado significativamente en un corto período de tiempo.",
+          "timestamp": "00:13:27",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Se menciona la necesidad de evitar publicidad no controlada y la importancia de no caer en análisis de baja calidad, lo que refleja una gestión de riesgo en la inversión.",
+          "timestamp": "00:11:03",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento aborda estrategias de inversión, enfatizando la generación de ingresos a través de optimización y publicidad selectiva, la revalorización de análisis de inversión, y la gestión de riesgos al evitar publicidad no controlada. Se menciona la importancia de la calidad en los análisis y la necesidad de una estrategia clara para mantener el nivel de re inversión en el proyecto."
+    },
+    {
+      "chunk": 3,
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "Discusión sobre la compra de acciones de Fanny y Adriatic, con desacuerdo sobre su prioridad.",
+          "timestamp": "00:20:17",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Análisis de criptomonedas: Bitcoin sube un 3,7% y Ethereum un 50% en un mes, con comentarios sobre su potencial futuro.",
+          "timestamp": "00:22:01",
+          "scope": "hosts",
+          "confidence": 0.8
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Mención de la volatilidad de Tesla y sus resultados financieros, con comentarios críticos sobre su desempeño.",
+          "timestamp": "00:24:00",
+          "scope": "hosts",
+          "confidence": 0.7
+        },
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "Análisis de la política fiscal de Biden y su impacto en las criptomonedas y la economía global.",
+          "timestamp": "00:26:00",
+          "scope": "hosts",
+          "confidence": 0.6
+        },
+        {
+          "stage": "sizing",
+          "paraphrase": "Mención de la producción de Tesla y su potencial de crecimiento, con comentarios sobre su impacto en los beneficios.",
+          "timestamp": "00:24:00",
+          "scope": "hosts",
+          "confidence": 0.6
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento muestra una discusión sobre la compra de acciones, análisis de criptomonedas, comentarios sobre la volatilidad de Tesla, discusión sobre la política fiscal y su impacto en la economía, y menciones sobre la producción y crecimiento de Tesla. Se destacan temas de inversión, riesgos y análisis de mercado, con comentarios críticos y análisis de tendencias financieras."
+    },
+    {
+      "chunk": 4,
+      "evidence": [
+        {
+          "stage": "idea_generation",
+          "paraphrase": "El hablante menciona un libro sobre invertir en Rusia y un análisis de inversión sobre Fanny May, destacando la importancia de estudiar historias de inversión para entender riesgos y estrategias.",
+          "timestamp": "00:30:10",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "El hablante explica cómo los warrants de Orézon cotizan a 0.40 dólares, con un precio de ejercicio de 0.8 dólares, sugiriendo que comprar directamente acciones podría ser más rentable que los warrants.",
+          "timestamp": "00:37:00",
+          "scope": "hosts",
+          "confidence": 0.8
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "El hablante menciona la violencia en Burkina Faso, donde dos periodistas fueron asesinados mientras documentaban la caza furtiva, ilustrando los riesgos asociados a invertir en regiones inestables.",
+          "timestamp": "00:38:20",
+          "scope": "hosts",
+          "confidence": 0.9
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El hablante analiza estrategias de inversión, discute el valor de los warrants de Orézon y menciona riesgos geográficos en Burkina Faso, destacando la importancia de estudiar historias de inversión para tomar decisiones informadas."
+    },
+    {
+      "chunk": 5,
+      "evidence": [
+        {
+          "stage": "idea_generation",
+          "paraphrase": "La conversación aborda la importancia de entender la geografía real de los países, especialmente en África, para evitar errores en la inversión.",
+          "timestamp": "00:39:04",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Se menciona que África es significativamente más grande que Rusia, lo que implica que los mapas convencionales pueden engañar en la evaluación de oportunidades de inversión.",
+          "timestamp": "00:39:24",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Se advierte sobre el riesgo de invertir en países con condiciones socioeconómicas complejas, como Bangol, que puede resultar en situaciones peligrosas para los inversores.",
+          "timestamp": "00:40:00",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Se sugiere que los inversores deben estar atentos a las declaraciones de los gobiernos y a las condiciones reales de los países antes de decidir sobre una inversión.",
+          "timestamp": "00:39:50",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "exit",
+          "paraphrase": "Se menciona que la decisión de salir de una inversión puede depender de factores como la liquidez, el tamaño de la posición y la rentabilidad, lo que afecta la estrategia de salida.",
+          "timestamp": "00:44:10",
+          "scope": "hosts",
+          "confidence": 0.5,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "technical",
+          "paraphrase": "Se señala que la geografía real de los países puede influir en la percepción de sus oportunidades de inversión, lo que requiere un análisis técnico más preciso.",
+          "timestamp": "00:39:04",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "management",
+          "paraphrase": "Se menciona que la gestión de una cartera de inversión debe considerar la diversificación entre sectores como las mineras y las armas, así como la importancia de la liquidez y el tamaño de las posiciones.",
+          "timestamp": "00:44:10",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "mistake",
+          "paraphrase": "Se alerta sobre errores comunes en la inversión, como la sobreestimación de la tamaño de los países basada en mapas convencionales, lo que puede llevar a decisiones mal informadas.",
+          "timestamp": "00:39:04",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "other",
+          "paraphrase": "Se menciona la importancia de la diversificación en el sector inmobiliario y la necesidad de un análisis detallado de los riesgos asociados a cada país y sector.",
+          "timestamp": "00:47:35",
+          "scope": "hosts",
+          "confidence": 0.5,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "La conversación aborda la importancia de entender la geografía real de los países, especialmente en África, para evitar errores en la inversión. Se alerta sobre el riesgo de invertir en países con condiciones socioeconómicas complejas, como Bangol, y se sugiere que los inversores deben estar atentos a las declaraciones de los gobiernos y a las condiciones reales de los países antes de decidir sobre una inversión. Además, se menciona la importancia de la diversificación en el sector inmobiliario y la necesidad de un análisis detallado de los riesgos asociados a cada país y sector."
+    },
+    {
+      "chunk": 6,
+      "evidence": [
+        {
+          "stage": "valuation",
+          "paraphrase": "Se menciona una oportunidad de inversión en hipotecas con tipo de interés bajo, que podría ser más rentable que el alquiler debido a la inflación.",
+          "timestamp": "00:48:55",
+          "scope": "hosts",
+          "confidence": 0.0,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Se sugiere que la renta fija puede ser una buena opción debido a la volatilidad de los tipos de interés y su impacto en los bonos.",
+          "timestamp": "00:52:01",
+          "scope": "hosts",
+          "confidence": 0.0,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Se menciona la posibilidad de invertir en bancos, especialmente TBC Bank, con un ROE alto y una eficiencia operativa destacada.",
+          "timestamp": "00:54:01",
+          "scope": "hosts",
+          "confidence": 0.0,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento aborda estrategias de inversión en hipotecas, renta fija y bancos, destacando oportunidades basadas en la inflación, la volatilidad de los tipos de interés y el rendimiento de instituciones financieras. Se sugieren análisis de riesgo y valoración de activos, con un enfoque en la rentabilidad y la estabilidad financiera."
+    },
+    {
+      "chunk": 7,
+      "evidence": [
+        {
+          "stage": "exit",
+          "paraphrase": "El programa finaliza con un despedida formal.",
+          "timestamp": "00:58:34",
+          "scope": "hosts",
+          "confidence": 0.0,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento muestra el cierre de un programa de radio, con un saludo final y despedida formal."
+    }
+  ],
+  "copyright_note": "No audio or verbatim transcript is persisted; only derived paraphrases."
+}
