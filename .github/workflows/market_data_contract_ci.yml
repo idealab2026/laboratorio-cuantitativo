@@ -4,6 +4,12 @@ on:
   pull_request:
     paths:
       - 'market_data/**'
+      - 'classic_sp500/**'
+      - 'buy_the_dip_strategy/**'
+      - 'capital_cycle/**'
+      - 'weekly_ml/**'
+      - 'timesfm_strategy/**'
+      - 'strategy_comparison/**'
       - '.github/workflows/market_data_contract_ci.yml'
       - '.github/workflows/market_data_xnys.yml'
       - '.github/workflows/classic_sp500.yml'
@@ -12,7 +18,6 @@ on:
       - '.github/workflows/weekly_ml_daily.yml'
       - '.github/workflows/timesfm_daily.yml'
       - '.github/workflows/timesfm_one_day.yml'
-      - 'timesfm_strategy/requirements-daily.txt'
 
 permissions:
   contents: read

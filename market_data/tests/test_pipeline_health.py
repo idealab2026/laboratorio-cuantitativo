@@ -93,3 +93,5 @@ class PipelineHealthTests(unittest.TestCase):
         self.assertIn("python -m unittest discover -s market_data/tests -v", ci)
         for name in ["market_data_xnys", "classic_sp500", "buy_the_dip_strategy", "capital_cycle", "weekly_ml_daily", "timesfm_daily", "timesfm_one_day"]:
             self.assertIn(".github/workflows/" + name + ".yml", ci)
+        for directory in ["market_data", "classic_sp500", "buy_the_dip_strategy", "capital_cycle", "weekly_ml", "timesfm_strategy", "strategy_comparison"]:
+            self.assertIn(directory + "/**", ci)
