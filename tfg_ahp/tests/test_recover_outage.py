@@ -103,6 +103,15 @@ class AHPOutageTests(unittest.TestCase):
             self.run_recovery()
         self.assertEqual(self.state, before)
 
+    def test_invalid_cash_or_quantity_cannot_be_reconciled(self):
+        self.state["forward_book"]["positions"]["AAA"]["quantity"] = -1
+        with self.assertRaisesRegex(ValueError, "held quantity"):
+            self.run_recovery()
+        self.state["forward_book"]["positions"]["AAA"]["quantity"] = 5
+        self.state["forward_book"]["cash"] = float("nan")
+        with self.assertRaisesRegex(ValueError, "cash"):
+            self.run_recovery()
+
     def test_missing_held_bar_or_unreviewed_split_fails_atomically(self):
         before = copy.deepcopy(self.state)
         def missing(day, positions, root):

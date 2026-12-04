@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import copy
 import json
+import math
 import os
 import tempfile
 from datetime import datetime, timedelta, timezone
@@ -37,6 +38,14 @@ def reconcile(state, config, snapshots, reviews, now, *, calendar=None):
     book = state.get("forward_book")
     if not isinstance(book, dict) or book.get("status") != "open" or not book.get("positions"):
         raise ValueError("Recovery requires an open AHP forward book")
+    try:
+        cash, prior_nav = float(book["cash"]), float(book["nav_before"])
+        quantities = [float(pos["quantity"]) for pos in book["positions"].values()]
+        if (not math.isfinite(cash) or cash < 0 or not math.isfinite(prior_nav) or prior_nav <= 0 or
+                any(not math.isfinite(qty) or qty <= 0 for qty in quantities)):
+            raise ValueError
+    except (ValueError, KeyError, TypeError, AttributeError) as exc:
+        raise ValueError("Invalid AHP cash, initial NAV or held quantity") from exc
     last = book.get("last_mark_session")
     if not isinstance(last, str):
         raise ValueError("Missing prior mark session")
