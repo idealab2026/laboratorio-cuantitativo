@@ -40,7 +40,8 @@ def reviewed_dividend(reviews, ticker, day, amount):
     return action["source_url"] if action else None
 
 
-def recover_passive_books(config, state, sessions_after, quote_loader, *, recorded_at, reviews=None):
+def recover_passive_books(config, state, sessions_after, quote_loader, *, recorded_at, reviews=None,
+                          corporate_action=None):
     from classic_sp500.corporate_actions import required_claim_quotes, portfolio_nav, valuation_metadata
     result = copy.deepcopy(state)
     recovered, blocked = [], {}
@@ -67,6 +68,8 @@ def recover_passive_books(config, state, sessions_after, quote_loader, *, record
             # day rolls back its dividends too; later days are never skipped.
             for day in days:
                 bars, identity = quote_loader(day)
+                if corporate_action is not None:
+                    corporate_action(name, book, day, recorded_at=recorded_at)
                 missing_tickers = sorted((set(book["positions"]) | required_claim_quotes(book)) - set(bars))
                 if missing_tickers:
                     raise ValueError("missing_historical_held_bar")

@@ -484,6 +484,7 @@ class ReportTests(unittest.TestCase):
                          {"date": "2026-11-02", "nav": 100001.}]}
                      for name in self.registry["classic_sp500_tracks"]}}
         state["books"]["genetic_frozen"]["equity"][-1]["provisional_corporate_valuation"] = True
+        state["books"]["genetic_frozen"]["equity"][-1]["unsettled_receivables"] = ["AES_CASH_2026-12-02"]
         state["books"]["genetic_frozen"]["outage_control"] = {"first_trading_session": "2026-11-04"}
         out = build(self.registry, self.config, now=self.now,
                     classic_sp500_config=conf, classic_sp500_state=state)
@@ -492,6 +493,8 @@ class ReportTests(unittest.TestCase):
         self.assertIn("VALORACIÓN PROVISIONAL", row["activity_label"])
         self.assertIn("2026-11-04", row["activity_label"])
         self.assertIn("provisional", row["comparison_exclusion_reason"])
+        self.assertIn("canje en efectivo", row["note"])
+        self.assertNotIn("OCC", row["note"])
         unaffected = next(r for r in out["tracks"] if r["id"] == "classic_sp500_benchmark_spy")
         self.assertTrue(unaffected["comparison_eligible"])
 
