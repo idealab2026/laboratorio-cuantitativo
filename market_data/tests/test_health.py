@@ -6,7 +6,7 @@ import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 
-from market_data.health import inspect_source
+from market_data.health import classify_missing, inspect_source
 from market_data.snapshot import make_snapshot, write_immutable
 
 DAY = "2026-10-27"
@@ -14,6 +14,15 @@ NOW = datetime(2026, 10, 27, 23, tzinfo=timezone.utc)
 
 
 class SourceHealthTests(unittest.TestCase):
+    def test_completed_cash_mergers_are_classification_only_after_effective_date(self):
+        on_day = classify_missing("2026-12-02", ["AES", "TECH"])
+        self.assertEqual(on_day["unclassified"], ["AES", "TECH"])
+        after = classify_missing("2026-12-03", ["AES", "TECH"])
+        self.assertEqual(set(after["corporate_unavailable"]), {"AES", "TECH"})
+        self.assertEqual(after["unclassified"], [])
+        self.assertEqual(after["corporate_unavailable"]["AES"]["reason"], "taken_private")
+        self.assertEqual(after["corporate_unavailable"]["TECH"]["reason"], "taken_private")
+
     def test_public_snapshot_is_publishable_but_other_snapshot_trees_stay_ignored(self):
         root = Path(__file__).resolve().parents[2]
         for path, ignored in [
