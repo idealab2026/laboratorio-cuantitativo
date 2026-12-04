@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-04T06:46:06.803535+00:00",
+  "generated_at_utc": "2026-12-04T06:46:39.839941+00:00",
   "principle": "Comparar rentabilidad acumulada y riesgo observado; no ordenar carteras con distintas fechas de inicio o supuestos de ejecución.",
   "counts": {
     "paper_with_diary": 18,
@@ -5463,11 +5463,11 @@
       "group": "buy_the_dip_demo",
       "status": "demo_con_diario",
       "first_session": "2026-10-01",
-      "last_session": "2026-12-02",
+      "last_session": "2026-12-03",
       "initial_capital": 100000.0,
-      "last_equity": 102286.87666407757,
-      "return_pct": 2.286877,
-      "day_return_pct": 0.385857,
+      "last_equity": 102794.66623439145,
+      "return_pct": 2.794666,
+      "day_return_pct": 0.496437,
       "currency": "USD",
       "equity_history": [
         {
@@ -5645,6 +5645,10 @@
         {
           "date": "2026-12-02",
           "nav": 102286.87666407757
+        },
+        {
+          "date": "2026-12-03",
+          "nav": 102794.66623439145
         }
       ],
       "note": "Buy The Dip corpus v0: deep value + special situations; valoración, calidad, capital allocation, dislocación y catalizadores; decisión mensual y fills next-open.",
@@ -5668,10 +5672,10 @@
       "comparison_universe_id": "SP500_2026-09-29_503",
       "comparison_universe_symbols": 503,
       "comparison_exclusion_reason": null,
-      "risk_observations": 44,
-      "annualized_volatility_pct": 25.549495,
+      "risk_observations": 45,
+      "annualized_volatility_pct": 25.271737,
       "max_drawdown_pct": -12.222445,
-      "sharpe_0rf": 0.643555
+      "sharpe_0rf": 0.748348
     },
     {
       "id": "timesfm_2p5_eur_paper",
