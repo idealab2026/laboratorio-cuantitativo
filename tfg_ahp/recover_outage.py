@@ -40,6 +40,18 @@ def reconcile(state, config, snapshots, reviews, now, *, calendar=None):
     last = book.get("last_mark_session")
     if not isinstance(last, str):
         raise ValueError("Missing prior mark session")
+    marks, operations = book.get("equity_marks"), book.get("operations")
+    if (not isinstance(marks, list) or not isinstance(operations, list) or
+            (marks and (not isinstance(marks[-1], dict) or marks[-1].get("date") != last))):
+        raise ValueError("Later operations or inconsistent prior marks require separate review")
+    try:
+        last_day = datetime.fromisoformat(last).date()
+        if (any(datetime.fromisoformat(op["date"]).date() > last_day for op in operations) or
+                any(datetime.fromisoformat(pos["entry_date"]).date() > last_day
+                    for pos in book["positions"].values())):
+            raise ValueError
+    except (ValueError, KeyError, TypeError, AttributeError) as exc:
+        raise ValueError("Later operations or inconsistent prior marks require separate review") from exc
     if calendar is None:
         import pandas_market_calendars as mcal
         calendar = mcal.get_calendar("XNYS").schedule(

@@ -95,6 +95,14 @@ class AHPOutageTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "existing stop"):
             self.run_recovery()
 
+    def test_later_observed_operations_cannot_be_retroactively_repriced(self):
+        self.state["forward_book"]["operations"].append({
+            "date": "2026-12-01", "ticker": "AAA", "side": "sell", "quantity": 1})
+        before = copy.deepcopy(self.state)
+        with self.assertRaisesRegex(ValueError, "Later operations"):
+            self.run_recovery()
+        self.assertEqual(self.state, before)
+
     def test_missing_held_bar_or_unreviewed_split_fails_atomically(self):
         before = copy.deepcopy(self.state)
         def missing(day, positions, root):
