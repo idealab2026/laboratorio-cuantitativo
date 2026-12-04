@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-04T01:25:37.164991+00:00",
+  "generated_at_utc": "2026-12-04T02:11:38.078704+00:00",
   "principle": "Comparar rentabilidad acumulada y riesgo observado; no ordenar carteras con distintas fechas de inicio o supuestos de ejecución.",
   "counts": {
     "paper_with_diary": 18,
@@ -6462,11 +6462,11 @@
       "group": "diario_heredado",
       "status": "diario_heredado_observado",
       "first_session": "2026-10-12",
-      "last_session": "2026-12-02",
+      "last_session": "2026-12-03",
       "initial_capital": 100000.0,
-      "last_equity": 106574.98067191194,
-      "return_pct": 6.574981,
-      "day_return_pct": 0.48136,
+      "last_equity": 105866.52717185003,
+      "return_pct": 5.866527,
+      "day_return_pct": -0.664747,
       "currency": "USD",
       "equity_history": [
         {
@@ -6616,6 +6616,10 @@
         {
           "date": "2026-12-02",
           "nav": 106574.98067191194
+        },
+        {
+          "date": "2026-12-03",
+          "nav": 105866.52717185003
         }
       ],
       "note": "Diario y ejecución propios; observar por separado hasta reconciliar horarios y contabilidad.",
@@ -6648,10 +6652,10 @@
       "comparison_universe_id": null,
       "comparison_universe_symbols": null,
       "comparison_exclusion_reason": "Campaña archivada o todavía no normalizada al universo S&P 500",
-      "risk_observations": 37,
-      "annualized_volatility_pct": 17.844323,
+      "risk_observations": 38,
+      "annualized_volatility_pct": 17.733331,
       "max_drawdown_pct": -3.786159,
-      "sharpe_0rf": 2.58607
+      "sharpe_0rf": 2.276616
     },
     {
       "id": "tfg_midas_r_2021",
@@ -8042,9 +8046,9 @@
       "label": "Prospectivo activo",
       "active": true,
       "source_path": "AGENTE/genetic_invest_agent/registro_historico/diario_portfolio_forward_2026-10-12.json",
-      "source_sha256": "81d43962576c06199070ee98669048e7598b81809e35f44d944ba1dda07a8ff6",
+      "source_sha256": "045460c04726697c3999debc2334e3decdd1c3819dbee08e6df4aa388b9c2725",
       "first_session": "2026-10-12",
-      "last_session": "2026-12-02",
+      "last_session": "2026-12-03",
       "initial_capital": 100000.0,
       "model": "next_open_raw_ohlc_v1",
       "equity_history": [
@@ -8195,6 +8199,10 @@
         {
           "date": "2026-12-02",
           "nav": 106574.98067191194
+        },
+        {
+          "date": "2026-12-03",
+          "nav": 105866.52717185003
         }
       ]
     }
