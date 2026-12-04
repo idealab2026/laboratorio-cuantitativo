@@ -117,10 +117,9 @@ def plan_track(slot, book, target, previous):
         return {"status":"recorded" if valid else "stale",
                 "session":source_day, "orders":orders,
                 "holdings":holdings, "undated":0}
-    if code == 12:
-        # A current NAV does not, by itself, make the genetic book executable:
-        # an unknown/altered merger right must fail CLOSED before allocating
-        # ticker quota or advertising a ready opening plan.
+    if code in (10, 12):
+        # A current NAV alone does not make either classical book executable.
+        # Mirror its existing settlement gate before advertising readiness.
         from classic_forward_settlement import (
             _claims_actually_settled, _isolated_unsettled_kvue_claim)
         holdings = sorted(book.get("positions") or {})

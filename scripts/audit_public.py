@@ -89,6 +89,9 @@ REPOSITORY |= {"market_data/symbol_lifecycle_review.json",
 # Repository-only backup for the pre-opening operator; never a Pages asset.
 REPOSITORY |= {"scripts/preopen_clock_backup.py", "scripts/test_preopen_clock_backup.py",
                ".github/workflows/preopen-clock-backup.yml"}
+# Reviewed cash-merger reconciliation and its tests are repository-only.
+REPOSITORY |= {"classic_sp500/cash_merger_recovery.py",
+               "classic_sp500/tests/test_cash_merger_recovery.py"}
 issues = []
 try:
     private_terms = configured_terms()

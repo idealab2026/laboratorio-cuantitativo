@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - 'classic_sp500/passive_recover_cli.py'
+      - 'classic_sp500/cash_merger_recovery.py'
+      - 'classic_sp500/recovery.py'
       - 'classic_sp500/tests/**'
       - '.github/workflows/classic_passive_recovery.yml'
       - 'strategy_comparison/inactive_recovery.py'
@@ -26,7 +28,7 @@ on:
       recovery_kind:
         description: 'Passive marks or reviewed merger conversion with provisional receivables'
         type: choice
-        options: [passive, merger, inactive]
+        options: [passive, merger, inactive, cash_merger]
         default: passive
 
 permissions:
@@ -65,7 +67,9 @@ jobs:
         env:
           RECOVERY_KIND: ${{ inputs.recovery_kind }}
         run: |
-          if [ "$RECOVERY_KIND" = 'inactive' ]; then
+          if [ "$RECOVERY_KIND" = 'cash_merger' ]; then
+            python classic_sp500/cash_merger_recovery.py --phase check
+          elif [ "$RECOVERY_KIND" = 'inactive' ]; then
             python strategy_comparison/inactive_recovery.py --engine classic --phase check
           elif [ "$RECOVERY_KIND" = 'merger' ]; then
             python classic_sp500/corporate_actions.py --phase check
@@ -77,7 +81,9 @@ jobs:
         env:
           RECOVERY_KIND: ${{ inputs.recovery_kind }}
         run: |
-          if [ "$RECOVERY_KIND" = 'inactive' ]; then
+          if [ "$RECOVERY_KIND" = 'cash_merger' ]; then
+            python classic_sp500/cash_merger_recovery.py --phase recover
+          elif [ "$RECOVERY_KIND" = 'inactive' ]; then
             python strategy_comparison/inactive_recovery.py --engine classic --phase recover
           elif [ "$RECOVERY_KIND" = 'merger' ]; then
             python classic_sp500/corporate_actions.py --phase recover
@@ -94,7 +100,13 @@ jobs:
           fi
           python strategy_comparison/publish_state.py \
             --message "Record verified passive-only mark recovery" \
+            --guard-classic-session \
             --path classic_sp500_state
+      - name: Verify published cash entitlements survived any concurrent writer
+        if: ${{ success() && github.event_name == 'workflow_dispatch' && inputs.recovery_kind == 'cash_merger' }}
+        run: |
+          git fetch origin main
+          python classic_sp500/cash_merger_recovery.py --phase verify-published
       - name: Refresh observed source and ledger health after recovery
         if: ${{ success() && github.event_name != 'pull_request' }}
         run: |

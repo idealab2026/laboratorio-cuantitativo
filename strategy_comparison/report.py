@@ -415,7 +415,12 @@ def build(registry, paper_config, paper_state=None, legacy_state=None, now=None,
                 row["provisional_valuation_sessions"] = provisional
                 row["data_quality_status"] = "provisional_corporate_receivable"
                 row["activity_label"] += " · CANJE CON VALORACIÓN PROVISIONAL; cobro separado del efectivo"
-                row["note"] += " Derecho de cobro pendiente; referencia temporal OCC, no importe final de liquidación."
+                claim_ids = {claim for point in hist for claim in point.get("unsettled_receivables", [])}
+                row["note"] += " Derecho de cobro pendiente, separado del efectivo disponible."
+                if "KVUE_KMB_2026-11-02" in claim_ids:
+                    row["note"] += " Para KVUE se usa una referencia temporal OCC, no el importe final de liquidación."
+                if claim_ids & {"AES_CASH_2026-12-02", "TECH_CASH_2026-12-02", "AES_STUB_DIVIDEND_2026-12-02"}:
+                    row["note"] += " Los derechos de canje en efectivo usan importes contractuales documentados; el cobro sigue sin verificar."
                 first = None if inactive else book.get("outage_control", {}).get("first_trading_session")
                 if first:
                     row["activity_label"] += " · Primera apertura posible (condicionada): " + first
@@ -805,6 +810,9 @@ def build(registry, paper_config, paper_state=None, legacy_state=None, now=None,
         else:
             eligible = False
             reason = "Campaña archivada o todavía no normalizada al universo S&P 500"
+        if row.get("data_quality_status") in {"held_quote_unavailable", "session_reconciliation_required"}:
+            eligible = False
+            reason = "Valoración pausada: falta reconciliar cotizaciones o sesiones antes de comparar"
         if row.get("provisional_valuation_sessions"):
             eligible = False
             reason = "Canje con valoración provisional de un derecho de cobro; excluido de comparación certificada"

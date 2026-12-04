@@ -62,8 +62,12 @@ def portfolio_nav(book, bars, field="close"):
 def valuation_metadata(book):
     unsettled = [key for key, claim in book.get("receivables", {}).items()
                  if claim["status"] == "unsettled"]
+    references = sorted({claim.get("valuation_reference_url", claim.get("source_url", REFERENCE))
+                         for claim in book.get("receivables", {}).values()
+                         if claim["status"] == "unsettled"})
     return ({"provisional_corporate_valuation": True, "unsettled_receivables": unsettled,
-             "valuation_reference_url": REFERENCE} if unsettled else {})
+             "valuation_reference_url": references[0],
+             "valuation_reference_urls": references} if unsettled else {})
 
 
 def apply_merger(book, day, bars, *, recorded_at):
