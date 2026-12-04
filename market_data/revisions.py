@@ -28,6 +28,13 @@ class SuspendedListingConflict(ValueError):
                          session + " " + ",".join(self.symbols))
 
 
+class OpenSourceIncident(ValueError):
+    def __init__(self, session, affected):
+        self.session = session
+        self.affected = tuple(sorted(affected))
+        super().__init__("Earlier source sessions remain under review: " + ",".join(self.affected))
+
+
 def _timestamp(text):
     stamp = datetime.fromisoformat(text.replace("Z", "+00:00"))
     if stamp.tzinfo is None or stamp.utcoffset().total_seconds() != 0:
@@ -118,6 +125,21 @@ def load_effective(root, session):
         # Do not silently drop a row or change the meaning of the recorded
         # source hash. The immutable capture remains available for audit.
         raise SuspendedListingConflict(session, conflicts)
+    incident_path = Path(root).parent / "source_quarantine.json"
+    if incident_path.is_file():
+        incident = json.loads(incident_path.read_text(encoding="utf-8"))
+        if (incident.get("schema") != "midas.source_quarantine.v1" or
+                incident.get("status") != "open" or
+                not isinstance(incident.get("sessions"), list) or not incident["sessions"]):
+            raise ValueError("Invalid source quarantine incident")
+        days = [entry.get("session") if isinstance(entry, dict) else None
+                for entry in incident["sessions"]]
+        if any(not isinstance(day, str) or len(day) != 10 for day in days):
+            raise ValueError("Invalid source quarantine chronology")
+        if session > max(days):
+            # A clean current quote does not undo the possible influence of
+            # disputed past bars on histories, signals and saved positions.
+            raise OpenSourceIncident(session, days)
     return {"base": base, "bars": bars, "missing": missing,
             "effective_sha256": head, "revision_hashes": used,
             "last_captured_at_utc": timestamp.isoformat(), "observation_methods": methods}

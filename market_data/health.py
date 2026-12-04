@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from market_data.snapshot import load_snapshot, snapshot_path
-from market_data.revisions import SuspendedListingConflict, load_effective
+from market_data.revisions import OpenSourceIncident, SuspendedListingConflict, load_effective
 
 
 def classify_missing(session, missing):
@@ -61,6 +61,10 @@ def inspect_source(root: Path, session: str, *, now=None) -> dict:
         return {**result, "status": "snapshot_quarantined",
                 "reason": "confirmed_listing_suspension_conflicts_with_bar",
                 "conflicting_symbols": list(exc.symbols)}
+    except OpenSourceIncident as exc:
+        return {**result, "status": "snapshot_quarantined",
+                "reason": "earlier_source_sessions_under_review",
+                "affected_sessions": list(exc.affected)}
     except (ValueError, OSError, KeyError, TypeError, AttributeError):
         return {**result, "status": "snapshot_rejected"}
     return {**result, "status": "snapshot_verified",
