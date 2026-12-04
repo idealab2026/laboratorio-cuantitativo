@@ -1,7 +1,7 @@
 {
-  "age_seconds": 17926,
-  "captured_at_utc": "2026-12-04T06:46:01+00:00",
-  "checked_at_utc": "2026-12-04T11:44:47.960576+00:00",
+  "age_seconds": 124,
+  "captured_at_utc": "2026-12-04T22:33:47+00:00",
+  "checked_at_utc": "2026-12-04T22:35:51.236295+00:00",
   "consumers": {
     "buy_the_dip_strategy": {
       "ledger_status": "observed",
@@ -9,7 +9,7 @@
       "paused_books": 0,
       "updated_books": 1,
       "valuation_sessions": {
-        "buy_the_dip_strategy": "2026-12-03"
+        "buy_the_dip_strategy": "2026-12-04"
       },
       "workflow_outcome": "success"
     },
@@ -19,17 +19,25 @@
       "paused_books": 0,
       "updated_books": 1,
       "valuation_sessions": {
-        "capital_cycle": "2026-12-03"
+        "capital_cycle": "2026-12-04"
       },
-      "workflow_outcome": "success"
+      "workflow_outcome": "cancelled"
     },
     "classic_sp500": {
       "ledger_status": "observed",
       "paused_book_ids": [
-        "buy_hold_equal_weight"
+        "benchmark_spy",
+        "bollinger_breakout_20",
+        "buy_hold_equal_weight",
+        "ema_rsi_fixed",
+        "genetic_frozen",
+        "macd_12_26_9",
+        "rsi_reversion_14",
+        "turtle_20_10_long",
+        "turtle_55_20_long"
       ],
-      "paused_books": 1,
-      "updated_books": 8,
+      "paused_books": 9,
+      "updated_books": 0,
       "valuation_sessions": {
         "benchmark_spy": "2026-12-03",
         "bollinger_breakout_20": "2026-12-03",
@@ -41,58 +49,72 @@
         "turtle_20_10_long": "2026-12-03",
         "turtle_55_20_long": "2026-12-03"
       },
-      "workflow_outcome": "success"
+      "workflow_outcome": "cancelled"
     },
     "timesfm_daily": {
       "ledger_status": "observed",
-      "paused_book_ids": [],
-      "paused_books": 0,
-      "updated_books": 2,
+      "paused_book_ids": [
+        "benchmark_spy",
+        "timesfm"
+      ],
+      "paused_books": 2,
+      "updated_books": 0,
       "valuation_sessions": {
         "benchmark_spy": "2026-12-03",
         "timesfm": "2026-12-03"
       },
-      "workflow_outcome": "success"
+      "workflow_outcome": "cancelled"
     },
     "timesfm_one_day": {
       "ledger_status": "observed",
-      "paused_book_ids": [],
-      "paused_books": 0,
-      "updated_books": 2,
+      "paused_book_ids": [
+        "benchmark_spy",
+        "timesfm_daily"
+      ],
+      "paused_books": 2,
+      "updated_books": 0,
       "valuation_sessions": {
         "benchmark_spy": "2026-12-03",
         "timesfm_daily": "2026-12-03"
       },
-      "workflow_outcome": "success"
+      "workflow_outcome": "cancelled"
     },
     "weekly_ml_daily": {
       "ledger_status": "observed",
-      "paused_book_ids": [],
-      "paused_books": 0,
-      "updated_books": 9,
+      "paused_book_ids": [
+        "arima_return",
+        "benchmark_rsp",
+        "benchmark_spy",
+        "ensemble_consensus",
+        "lgbm_ranker",
+        "lstm_return",
+        "mlp_return"
+      ],
+      "paused_books": 7,
+      "updated_books": 2,
       "valuation_sessions": {
-        "arima_return": "2026-12-03",
-        "benchmark_rsp": "2026-12-03",
-        "benchmark_spy": "2026-12-03",
-        "ensemble_consensus": "2026-12-03",
-        "lgbm_direction": "2026-12-03",
-        "lgbm_ranker": "2026-12-03",
-        "lgbm_return": "2026-12-03",
-        "lstm_return": "2026-12-03",
-        "mlp_return": "2026-12-03"
+        "arima_return": "2026-12-04",
+        "benchmark_rsp": "2026-12-04",
+        "benchmark_spy": "2026-12-04",
+        "ensemble_consensus": "2026-12-04",
+        "lgbm_direction": "2026-12-04",
+        "lgbm_ranker": "2026-12-04",
+        "lgbm_return": "2026-12-04",
+        "lstm_return": "2026-12-04",
+        "mlp_return": "2026-12-04"
       },
       "workflow_outcome": "success"
     }
   },
   "coverage": {
-    "frozen_constituents_observed": 491,
-    "missing": 12,
-    "observed": 492,
+    "frozen_constituents_observed": 489,
+    "missing": 14,
+    "observed": 490,
     "requested": 504
   },
-  "effective_sha256": "46a286b475e296f2f1bf2a024e5836102419c39e9d9dc7002b822a108be0fd01",
+  "effective_sha256": "b83038fd265034f2066158a855102e6194438fcc64d718ebffc48f6bccd4adab",
   "engine_health": "not_assessed",
-  "expected_session": "2026-12-03",
+  "expected_session": "2026-12-04",
   "market": "XNYS",
   "missing_classification": {
     "corporate_unavailable": {
@@ -146,6 +168,11 @@
         "source": "https://www.sec.gov/Archives/edgar/data/55785/000110465926120990/tm2628636d1_8k.htm",
         "successor": "KMB"
       },
+      "TECH": {
+        "effective": "2026-12-02",
+        "reason": "taken_private",
+        "source": "https://www.sec.gov/Archives/edgar/data/842023/000114036126046493/ef20086889_8k.htm"
+      },
       "WBA": {
         "effective": "2025-08-28",
         "reason": "taken_private",
@@ -160,15 +187,18 @@
     },
     "same_security_alias_pending": {},
     "unclassified": [
-      "TECH"
+      "ADM",
+      "EXR"
     ]
   },
   "missing_symbols": [
+    "ADM",
     "AVB",
     "CTRA",
     "DAY",
     "EA",
     "EQR",
+    "EXR",
     "HOLX",
     "IPG",
     "K",
@@ -178,11 +208,24 @@
     "WBD"
   ],
   "policy": "common_raw_daily_primary",
-  "recovered_bar_methods": {},
-  "revision_hashes": [],
-  "run_id": "47327303912",
+  "recovered_bar_methods": {
+    "APO": "yahoo_regular_range_daily_ocv_v1",
+    "ATO": "yahoo_regular_range_daily_ocv_v1",
+    "CCI": "yahoo_regular_range_daily_ocv_v1",
+    "CVX": "yahoo_regular_range_daily_ocv_v1",
+    "DRI": "yahoo_regular_range_daily_ocv_v1",
+    "F": "yahoo_regular_range_daily_ocv_v1",
+    "MTB": "yahoo_regular_range_daily_ocv_v1",
+    "SJM": "yahoo_regular_range_daily_ocv_v1",
+    "SYF": "yahoo_regular_range_daily_ocv_v1",
+    "UDR": "yahoo_regular_range_daily_ocv_v1"
+  },
+  "revision_hashes": [
+    "b83038fd265034f2066158a855102e6194438fcc64d718ebffc48f6bccd4adab"
+  ],
+  "run_id": "47438737490",
   "schema": "midas.xnys_source_health.v1",
-  "sha256": "46a286b475e296f2f1bf2a024e5836102419c39e9d9dc7002b822a108be0fd01",
+  "sha256": "a5fe2e5020504efe8a329306c5112ad04e8043687bcefc002afb3736bad8b432",
   "status": "snapshot_verified",
-  "trigger_event": "workflow_run"
+  "trigger_event": "workflow_dispatch"
 }
