@@ -1,5 +1,7 @@
 """Regression tests for preserving successful MIDAS workflow retries."""
 import json
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -26,6 +28,17 @@ def record(run, attempt, outcome="success", name="buy_the_dip_strategy"):
 
 
 class PublishRuntimeTests(unittest.TestCase):
+    def test_direct_script_entrypoint_resolves_repository_calendar(self):
+        root = Path(__file__).resolve().parents[2]
+        probe = (
+            "import runpy; "
+            "runpy.run_path('strategy_comparison/publish_state.py'); "
+            "from timesfm_strategy.run import calendar; "
+            "assert callable(calendar)"
+        )
+        subprocess.run([sys.executable, '-I', '-c', probe], cwd=root, check=True,
+                       capture_output=True, text=True)
+
     def test_classic_changed_ledger_must_still_be_in_its_prospective_window(self):
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / "ledger.json"
