@@ -75,3 +75,12 @@ jobs:
             --guard-classic-session \
             --path classic_sp500_state \
             --path strategy_runtime/classic_sp500.json
+      - name: Refresh observed health after an independent successful run
+        if: success() && steps.execute.outcome == 'success' && !inputs.common_capture && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        run: |
+          git fetch origin main
+          git rebase origin/main
+          python market_data/publish_health.py --refresh-observed
+          python strategy_comparison/publish_state.py \
+            --message "Refresh observed classic paper health" \
+            --path market_data/source_health.json
