@@ -7,7 +7,8 @@ from unittest.mock import patch
 
 from market_data import collect
 from market_data.consume import overlay
-from market_data.revisions import append_missing, load_effective, revision_dir
+from market_data.revisions import (SuspendedListingConflict, append_missing,
+                                   load_effective, revision_dir)
 from market_data.snapshot import _digest, make_snapshot, write_immutable
 
 DAY = "2026-10-27"
@@ -21,6 +22,29 @@ def row():
 
 
 class MissingRevisionTests(unittest.TestCase):
+    def test_suspended_listing_rows_quarantine_source_without_rewriting_it(self):
+        from datetime import datetime, timezone
+        from market_data.health import inspect_source
+        symbols = ["AES", "TECH"] + [f"X{i:03d}" for i in range(501)]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for day in ("2026-12-01", "2026-12-02", "2026-12-04"):
+                bar = {**row(), "date": day}
+                doc = make_snapshot(day, symbols, {"AES": bar, "TECH": bar, "SPY": bar},
+                                    captured_at_utc=day + "T23:00:00+00:00")
+                path, _ = write_immutable(root, doc)
+                original = path.read_bytes()
+                if day == "2026-12-01":
+                    self.assertIn("AES", load_effective(root, day)["bars"])
+                else:
+                    with self.assertRaises(SuspendedListingConflict) as error:
+                        load_effective(root, day)
+                    self.assertEqual(error.exception.symbols, ("AES", "TECH"))
+                    health = inspect_source(root, day, now=datetime(2026, 12, 5, tzinfo=timezone.utc))
+                    self.assertEqual(health["status"], "snapshot_quarantined")
+                    self.assertEqual(health["conflicting_symbols"], ["AES", "TECH"])
+                self.assertEqual(path.read_bytes(), original)
+
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)

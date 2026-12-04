@@ -1,7 +1,10 @@
 {
-  "age_seconds": 124,
-  "captured_at_utc": "2026-12-04T22:33:47+00:00",
-  "checked_at_utc": "2026-12-04T22:35:51.236295+00:00",
+  "age_seconds": null,
+  "captured_at_utc": null,
+  "checked_at_utc": "2026-12-04T22:37:35.916495+00:00",
+  "conflicting_symbols": [
+    "AES"
+  ],
   "consumers": {
     "buy_the_dip_strategy": {
       "ledger_status": "observed",
@@ -106,126 +109,125 @@
       "workflow_outcome": "success"
     }
   },
-  "coverage": {
-    "frozen_constituents_observed": 489,
-    "missing": 14,
-    "observed": 490,
-    "requested": 504
-  },
-  "effective_sha256": "b83038fd265034f2066158a855102e6194438fcc64d718ebffc48f6bccd4adab",
+  "coverage": null,
   "engine_health": "not_assessed",
   "expected_session": "2026-12-04",
   "market": "XNYS",
-  "missing_classification": {
-    "corporate_unavailable": {
-      "AVB": {
-        "effective": "2026-08-17",
-        "reason": "merger_of_equals",
-        "source": "https://investors.avalonbay.com/sec-filings/all-sec-filings/content/0001104659-26-097833/tm2623381d1_ex99-1.htm",
-        "successor": "VMRK"
-      },
-      "CTRA": {
-        "effective": "2026-05-07",
-        "reason": "acquired",
-        "source": "https://www.sec.gov/Archives/edgar/data/858470/000110465926057278/tm2613882d1_8k.htm",
-        "successor": "DVN"
-      },
-      "DAY": {
-        "effective": "2026-02-04",
-        "reason": "taken_private",
-        "source": "https://www.thomabravo.com/press-releases/thoma-bravo-completes-acquisition-of-dayforce"
-      },
-      "EA": {
-        "effective": "2026-08-04",
-        "reason": "taken_private",
-        "source": "https://www.ea.com/amp/news/ea-announces-completion-of-acquisition"
-      },
-      "EQR": {
-        "effective": "2026-08-18",
-        "reason": "merger_of_equals",
-        "source": "https://investors.avalonbay.com/sec-filings/all-sec-filings/content/0001104659-26-097833/tm2623381d1_ex99-1.htm",
-        "successor": "VMRK"
-      },
-      "HOLX": {
-        "effective": "2026-04-07",
-        "reason": "taken_private",
-        "source": "https://www.hologic.com/about/press-release/blackstone-and-tpg-complete-acquisition-hologic"
-      },
-      "IPG": {
-        "effective": "2025-11-26",
-        "reason": "acquired",
-        "source": "https://investor.omc.com/news/news-details/2025/Omnicom-Completes-Acquisition-of-Interpublic-Forming-the-Worlds-Leading-Marketing-and-Sales-Company-Built-for-Intelligent-Growth-in-the-Next-Era/default.aspx",
-        "successor": "OMC"
-      },
-      "K": {
-        "effective": "2025-12-11",
-        "reason": "taken_private",
-        "source": "https://www.mars.com/news-and-stories/press-releases-statements/mars-completes-acquisition-of-kellanova"
-      },
-      "KVUE": {
-        "effective": "2026-11-02",
-        "reason": "acquired",
-        "source": "https://www.sec.gov/Archives/edgar/data/55785/000110465926120990/tm2628636d1_8k.htm",
-        "successor": "KMB"
-      },
-      "TECH": {
-        "effective": "2026-12-02",
-        "reason": "taken_private",
-        "source": "https://www.sec.gov/Archives/edgar/data/842023/000114036126046493/ef20086889_8k.htm"
-      },
-      "WBA": {
-        "effective": "2025-08-28",
-        "reason": "taken_private",
-        "source": "https://www.sec.gov/Archives/edgar/data/1618921/000119312525190603/d87240d8k.htm"
-      },
-      "WBD": {
-        "effective": "2026-10-06",
-        "reason": "acquired",
-        "source": "https://www.sec.gov/Archives/edgar/data/2041610/000110465926113913/tm2626659d7_ex99-1.htm",
-        "successor": "SKYD"
-      }
-    },
-    "same_security_alias_pending": {},
-    "unclassified": [
-      "ADM",
-      "EXR"
-    ]
-  },
-  "missing_symbols": [
-    "ADM",
-    "AVB",
-    "CTRA",
-    "DAY",
-    "EA",
-    "EQR",
-    "EXR",
-    "HOLX",
-    "IPG",
-    "K",
-    "KVUE",
-    "TECH",
-    "WBA",
-    "WBD"
-  ],
+  "missing_symbols": null,
+  "pipeline_checked_at_utc": "2026-12-04T22:35:51.236295+00:00",
   "policy": "common_raw_daily_primary",
-  "recovered_bar_methods": {
-    "APO": "yahoo_regular_range_daily_ocv_v1",
-    "ATO": "yahoo_regular_range_daily_ocv_v1",
-    "CCI": "yahoo_regular_range_daily_ocv_v1",
-    "CVX": "yahoo_regular_range_daily_ocv_v1",
-    "DRI": "yahoo_regular_range_daily_ocv_v1",
-    "F": "yahoo_regular_range_daily_ocv_v1",
-    "MTB": "yahoo_regular_range_daily_ocv_v1",
-    "SJM": "yahoo_regular_range_daily_ocv_v1",
-    "SYF": "yahoo_regular_range_daily_ocv_v1",
-    "UDR": "yahoo_regular_range_daily_ocv_v1"
+  "prior_pipeline_source_status": "snapshot_verified",
+  "prior_source_observation": {
+    "captured_at_utc": "2026-12-04T22:33:47+00:00",
+    "coverage": {
+      "frozen_constituents_observed": 489,
+      "missing": 14,
+      "observed": 490,
+      "requested": 504
+    },
+    "effective_sha256": "b83038fd265034f2066158a855102e6194438fcc64d718ebffc48f6bccd4adab",
+    "missing_classification": {
+      "corporate_unavailable": {
+        "AVB": {
+          "effective": "2026-08-17",
+          "reason": "merger_of_equals",
+          "source": "https://investors.avalonbay.com/sec-filings/all-sec-filings/content/0001104659-26-097833/tm2623381d1_ex99-1.htm",
+          "successor": "VMRK"
+        },
+        "CTRA": {
+          "effective": "2026-05-07",
+          "reason": "acquired",
+          "source": "https://www.sec.gov/Archives/edgar/data/858470/000110465926057278/tm2613882d1_8k.htm",
+          "successor": "DVN"
+        },
+        "DAY": {
+          "effective": "2026-02-04",
+          "reason": "taken_private",
+          "source": "https://www.thomabravo.com/press-releases/thoma-bravo-completes-acquisition-of-dayforce"
+        },
+        "EA": {
+          "effective": "2026-08-04",
+          "reason": "taken_private",
+          "source": "https://www.ea.com/amp/news/ea-announces-completion-of-acquisition"
+        },
+        "EQR": {
+          "effective": "2026-08-18",
+          "reason": "merger_of_equals",
+          "source": "https://investors.avalonbay.com/sec-filings/all-sec-filings/content/0001104659-26-097833/tm2623381d1_ex99-1.htm",
+          "successor": "VMRK"
+        },
+        "HOLX": {
+          "effective": "2026-04-07",
+          "reason": "taken_private",
+          "source": "https://www.hologic.com/about/press-release/blackstone-and-tpg-complete-acquisition-hologic"
+        },
+        "IPG": {
+          "effective": "2025-11-26",
+          "reason": "acquired",
+          "source": "https://investor.omc.com/news/news-details/2025/Omnicom-Completes-Acquisition-of-Interpublic-Forming-the-Worlds-Leading-Marketing-and-Sales-Company-Built-for-Intelligent-Growth-in-the-Next-Era/default.aspx",
+          "successor": "OMC"
+        },
+        "K": {
+          "effective": "2025-12-11",
+          "reason": "taken_private",
+          "source": "https://www.mars.com/news-and-stories/press-releases-statements/mars-completes-acquisition-of-kellanova"
+        },
+        "KVUE": {
+          "effective": "2026-11-02",
+          "reason": "acquired",
+          "source": "https://www.sec.gov/Archives/edgar/data/55785/000110465926120990/tm2628636d1_8k.htm",
+          "successor": "KMB"
+        },
+        "TECH": {
+          "effective": "2026-12-02",
+          "reason": "taken_private",
+          "source": "https://www.sec.gov/Archives/edgar/data/842023/000114036126046493/ef20086889_8k.htm"
+        },
+        "WBA": {
+          "effective": "2025-08-28",
+          "reason": "taken_private",
+          "source": "https://www.sec.gov/Archives/edgar/data/1618921/000119312525190603/d87240d8k.htm"
+        },
+        "WBD": {
+          "effective": "2026-10-06",
+          "reason": "acquired",
+          "source": "https://www.sec.gov/Archives/edgar/data/2041610/000110465926113913/tm2626659d7_ex99-1.htm",
+          "successor": "SKYD"
+        }
+      },
+      "same_security_alias_pending": {},
+      "unclassified": [
+        "ADM",
+        "EXR"
+      ]
+    },
+    "missing_symbols": [
+      "ADM",
+      "AVB",
+      "CTRA",
+      "DAY",
+      "EA",
+      "EQR",
+      "EXR",
+      "HOLX",
+      "IPG",
+      "K",
+      "KVUE",
+      "TECH",
+      "WBA",
+      "WBD"
+    ],
+    "sha256": "a5fe2e5020504efe8a329306c5112ad04e8043687bcefc002afb3736bad8b432",
+    "status": "snapshot_verified"
   },
-  "revision_hashes": [
-    "b83038fd265034f2066158a855102e6194438fcc64d718ebffc48f6bccd4adab"
-  ],
+  "quarantined_base_sha256": "a5fe2e5020504efe8a329306c5112ad04e8043687bcefc002afb3736bad8b432",
+  "quarantined_effective_sha256": "b83038fd265034f2066158a855102e6194438fcc64d718ebffc48f6bccd4adab",
+  "reason": "confirmed_listing_suspension_conflicts_with_bar",
+  "reconciled_at_utc": "2026-12-04T22:37:35.916495+00:00",
+  "reconciliation_reason": "Issuer-confirmed AES suspension conflicts with a vendor bar; original snapshot and pipeline outcomes preserved",
   "run_id": "47438737490",
   "schema": "midas.xnys_source_health.v1",
-  "sha256": "a5fe2e5020504efe8a329306c5112ad04e8043687bcefc002afb3736bad8b432",
-  "status": "snapshot_verified",
+  "sha256": null,
+  "status": "snapshot_quarantined",
   "trigger_event": "workflow_dispatch"
 }
