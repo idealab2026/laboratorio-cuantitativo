@@ -10,6 +10,17 @@ from build_opening_plan import plan_track
 
 
 class OpeningPlanTest(unittest.TestCase):
+    def test_equal_weight_plan_does_not_advertise_unsettled_cash_mergers_as_ready(self):
+        previous, target = "2026-12-04", "2026-12-07"
+        book = {"equity": [{"date": previous, "nav": 100000.}],
+                "positions": {"OTHER": {}}, "pending": {}, "cash": 100.,
+                "receivables": {"AES_CASH_2026-12-02": {"status": "unsettled"}},
+                "outage_control": {"first_trading_session": target}}
+        plan = plan_track("IL-010", book, target, previous)
+        self.assertEqual(plan["status"], "paused")
+        self.assertEqual(plan["orders"], [])
+        self.assertEqual(plan["holdings"], ["OTHER"])
+
     def test_only_orders_for_target_are_admitted_and_missing_days_stay_stale(self):
         previous, target = "2026-11-05", "2026-11-06"
         book = {
