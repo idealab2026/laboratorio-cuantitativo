@@ -229,7 +229,8 @@ class ReportTests(unittest.TestCase):
         config = {"models": ["lgbm_return", "lgbm_direction", "lgbm_ranker",
                              "mlp_return", "lstm_return", "arima_return",
                              "ensemble_consensus"],
-                  "currency": "USD", "paper_policy": {"capital": 100000}}
+                  "currency": "USD", "paper_policy": {"capital": 100000},
+                  "universe_file": "weekly_ml/universe_sp500_2026-09-29.csv"}
         keys = list(self.registry["weekly_ml_tracks"])
         legacy = {"config_hash": _config_hash(config), "first_session": "2026-10-02",
                   "last_session": "2026-10-09", "strategies": {
@@ -277,7 +278,10 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(blocked["last_session"], "2026-10-09")
         self.assertIsNone(blocked["day_return_pct"])
         self.assertIn("AAA", blocked["activity_label"])
+        self.assertFalse(blocked["comparison_eligible"])
+        self.assertIn("Valoración pausada", blocked["comparison_exclusion_reason"])
         self.assertEqual(healthy["last_session"], "2026-10-12")
+        self.assertTrue(healthy["comparison_eligible"])
 
     def test_one_weekly_mark_never_counts_as_a_settled_return(self):
         config = {"models": ["lgbm_return", "lgbm_direction", "lgbm_ranker",
@@ -486,6 +490,9 @@ class ReportTests(unittest.TestCase):
         state["books"]["genetic_frozen"]["equity"][-1]["provisional_corporate_valuation"] = True
         state["books"]["genetic_frozen"]["equity"][-1]["unsettled_receivables"] = ["AES_CASH_2026-12-02"]
         state["books"]["genetic_frozen"]["outage_control"] = {"first_trading_session": "2026-11-04"}
+        paused = state["books"]["buy_hold_equal_weight"]
+        paused["equity"].pop()
+        paused["paused_missing_quotes"] = {"last_valued_session": "2026-10-30", "missing_tickers": ["AES"]}
         out = build(self.registry, self.config, now=self.now,
                     classic_sp500_config=conf, classic_sp500_state=state)
         row = next(r for r in out["tracks"] if r["id"] == "classic_sp500_genetic_frozen")
@@ -495,6 +502,9 @@ class ReportTests(unittest.TestCase):
         self.assertIn("provisional", row["comparison_exclusion_reason"])
         self.assertIn("canje en efectivo", row["note"])
         self.assertNotIn("OCC", row["note"])
+        paused_row = next(r for r in out["tracks"] if r["id"] == "classic_sp500_buy_hold_equal_weight")
+        self.assertFalse(paused_row["comparison_eligible"])
+        self.assertIn("Valoración pausada", paused_row["comparison_exclusion_reason"])
         unaffected = next(r for r in out["tracks"] if r["id"] == "classic_sp500_benchmark_spy")
         self.assertTrue(unaffected["comparison_eligible"])
 

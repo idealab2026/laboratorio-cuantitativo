@@ -810,6 +810,9 @@ def build(registry, paper_config, paper_state=None, legacy_state=None, now=None,
         else:
             eligible = False
             reason = "Campaña archivada o todavía no normalizada al universo S&P 500"
+        if row.get("data_quality_status") in {"held_quote_unavailable", "session_reconciliation_required"}:
+            eligible = False
+            reason = "Valoración pausada: falta reconciliar cotizaciones o sesiones antes de comparar"
         if row.get("provisional_valuation_sessions"):
             eligible = False
             reason = "Canje con valoración provisional de un derecho de cobro; excluido de comparación certificada"
