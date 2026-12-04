@@ -9,7 +9,7 @@
     "2026-11-04"
   ],
   "initial_capital": 100000.0,
-  "last_session": "2026-12-03",
+  "last_session": "2026-12-04",
   "last_signal_session": "2026-11-27",
   "outage_control": {
     "first_trading_session": "2026-11-05",
@@ -322,6 +322,11 @@
           "date": "2026-12-03",
           "decision_recorded": false,
           "nav": 81455.92662436412
+        },
+        {
+          "date": "2026-12-04",
+          "decision_recorded": false,
+          "nav": 82375.10197080528
         }
       ],
       "events": [
@@ -1715,6 +1720,29 @@
           "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e",
           "ticker": "WTW",
           "type": "buy"
+        },
+        {
+          "date": "2026-12-04",
+          "missing_tickers": [],
+          "reason": "unobserved_weekly_exit",
+          "type": "weekly_book_paused"
+        },
+        {
+          "date": "2026-12-04",
+          "held_tickers": [
+            "ACN",
+            "CLX",
+            "CRL",
+            "CRWD",
+            "CTSH",
+            "MHK",
+            "MRNA",
+            "ROP",
+            "WTW",
+            "ZBRA"
+          ],
+          "recorded_at_utc": "2026-12-04T22:34:58+00:00",
+          "type": "weekly_exit_unobserved_during_outage"
         }
       ],
       "forward_executions": {
@@ -2046,11 +2074,19 @@
         }
       },
       "last_signal_session": "2026-11-27",
-      "nav": 81455.92662436412,
+      "nav": 82375.10197080528,
       "outage_control": {
         "first_trading_session": "2026-11-18",
         "held_exits_require_future_observed_quote": true,
         "historical_fills_created": 0
+      },
+      "paused_missing_quotes": {
+        "date": "2026-12-04",
+        "missed_exit_sessions": [
+          "2026-12-04"
+        ],
+        "missing_tickers": [],
+        "reason": "unobserved_weekly_exit"
       },
       "pending": [],
       "positions": {
@@ -2973,6 +3009,11 @@
           "date": "2026-12-03",
           "decision_recorded": false,
           "nav": 103380.99950655243
+        },
+        {
+          "date": "2026-12-04",
+          "decision_recorded": false,
+          "nav": 103309.52823714234
         }
       ],
       "events": [
@@ -3154,6 +3195,20 @@
           "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e",
           "ticker": "RSP",
           "type": "buy"
+        },
+        {
+          "date": "2026-12-04",
+          "missing_tickers": [],
+          "reason": "unobserved_weekly_exit",
+          "type": "weekly_book_paused"
+        },
+        {
+          "date": "2026-12-04",
+          "held_tickers": [
+            "RSP"
+          ],
+          "recorded_at_utc": "2026-12-04T22:34:58+00:00",
+          "type": "weekly_exit_unobserved_during_outage"
         }
       ],
       "forward_executions": {
@@ -3209,7 +3264,15 @@
         }
       },
       "last_signal_session": "2026-11-27",
-      "nav": 103380.99950655243,
+      "nav": 103309.52823714234,
+      "paused_missing_quotes": {
+        "date": "2026-12-04",
+        "missed_exit_sessions": [
+          "2026-12-04"
+        ],
+        "missing_tickers": [],
+        "reason": "unobserved_weekly_exit"
+      },
       "pending": [],
       "positions": {
         "RSP": {
@@ -3530,6 +3593,11 @@
           "date": "2026-12-03",
           "decision_recorded": false,
           "nav": 94829.19797835634
+        },
+        {
+          "date": "2026-12-04",
+          "decision_recorded": false,
+          "nav": 93475.86300317592
         }
       ],
       "events": [
@@ -3711,6 +3779,20 @@
           "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e",
           "ticker": "SPY",
           "type": "buy"
+        },
+        {
+          "date": "2026-12-04",
+          "missing_tickers": [],
+          "reason": "unobserved_weekly_exit",
+          "type": "weekly_book_paused"
+        },
+        {
+          "date": "2026-12-04",
+          "held_tickers": [
+            "SPY"
+          ],
+          "recorded_at_utc": "2026-12-04T22:34:58+00:00",
+          "type": "weekly_exit_unobserved_during_outage"
         }
       ],
       "forward_executions": {
@@ -3766,7 +3848,15 @@
         }
       },
       "last_signal_session": "2026-11-27",
-      "nav": 94829.19797835634,
+      "nav": 93475.86300317592,
+      "paused_missing_quotes": {
+        "date": "2026-12-04",
+        "missed_exit_sessions": [
+          "2026-12-04"
+        ],
+        "missing_tickers": [],
+        "reason": "unobserved_weekly_exit"
+      },
       "pending": [],
       "positions": {
         "SPY": {
@@ -4087,6 +4177,11 @@
           "date": "2026-12-03",
           "decision_recorded": false,
           "nav": 85043.15331746692
+        },
+        {
+          "date": "2026-12-04",
+          "decision_recorded": false,
+          "nav": 85193.65861486265
         }
       ],
       "events": [
@@ -5456,6 +5551,29 @@
           "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e",
           "ticker": "TYL",
           "type": "buy"
+        },
+        {
+          "date": "2026-12-04",
+          "missing_tickers": [],
+          "reason": "unobserved_weekly_exit",
+          "type": "weekly_book_paused"
+        },
+        {
+          "date": "2026-12-04",
+          "held_tickers": [
+            "CRL",
+            "CRM",
+            "CRWD",
+            "LW",
+            "MPC",
+            "TYL",
+            "UAL",
+            "WDAY",
+            "WST",
+            "ZBRA"
+          ],
+          "recorded_at_utc": "2026-12-04T22:34:58+00:00",
+          "type": "weekly_exit_unobserved_during_outage"
         }
       ],
       "forward_executions": {
@@ -5646,7 +5764,15 @@
         }
       },
       "last_signal_session": "2026-11-27",
-      "nav": 85043.15331746692,
+      "nav": 85193.65861486265,
+      "paused_missing_quotes": {
+        "date": "2026-12-04",
+        "missed_exit_sessions": [
+          "2026-12-04"
+        ],
+        "missing_tickers": [],
+        "reason": "unobserved_weekly_exit"
+      },
       "pending": [],
       "positions": {
         "CRL": {
@@ -6676,6 +6802,11 @@
         },
         {
           "date": "2026-12-03",
+          "decision_recorded": false,
+          "nav": 105774.09443412113
+        },
+        {
+          "date": "2026-12-04",
           "decision_recorded": false,
           "nav": 105774.09443412113
         }
@@ -8805,6 +8936,11 @@
           "date": "2026-12-03",
           "decision_recorded": false,
           "nav": 80554.50895545605
+        },
+        {
+          "date": "2026-12-04",
+          "decision_recorded": false,
+          "nav": 78399.13592403529
         }
       ],
       "events": [
@@ -10190,6 +10326,29 @@
           "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e",
           "ticker": "AKAM",
           "type": "buy"
+        },
+        {
+          "date": "2026-12-04",
+          "missing_tickers": [],
+          "reason": "unobserved_weekly_exit",
+          "type": "weekly_book_paused"
+        },
+        {
+          "date": "2026-12-04",
+          "held_tickers": [
+            "ADI",
+            "AKAM",
+            "AMD",
+            "ANET",
+            "AVGO",
+            "CRWD",
+            "DDOG",
+            "INTU",
+            "STX",
+            "WDC"
+          ],
+          "recorded_at_utc": "2026-12-04T22:34:58+00:00",
+          "type": "weekly_exit_unobserved_during_outage"
         }
       ],
       "forward_executions": {
@@ -10521,11 +10680,19 @@
         }
       },
       "last_signal_session": "2026-11-27",
-      "nav": 80554.50895545605,
+      "nav": 78399.13592403529,
       "outage_control": {
         "first_trading_session": "2026-11-18",
         "held_exits_require_future_observed_quote": true,
         "historical_fills_created": 0
+      },
+      "paused_missing_quotes": {
+        "date": "2026-12-04",
+        "missed_exit_sessions": [
+          "2026-12-04"
+        ],
+        "missing_tickers": [],
+        "reason": "unobserved_weekly_exit"
       },
       "pending": [],
       "positions": {
@@ -11436,6 +11603,11 @@
         },
         {
           "date": "2026-12-03",
+          "decision_recorded": false,
+          "nav": 80911.6748414605
+        },
+        {
+          "date": "2026-12-04",
           "decision_recorded": false,
           "nav": 80911.6748414605
         }
@@ -12968,6 +13140,11 @@
           "date": "2026-12-03",
           "decision_recorded": false,
           "nav": 98799.02301064417
+        },
+        {
+          "date": "2026-12-04",
+          "decision_recorded": false,
+          "nav": 94593.96531247371
         }
       ],
       "events": [
@@ -14331,6 +14508,29 @@
           "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e",
           "ticker": "GEV",
           "type": "buy"
+        },
+        {
+          "date": "2026-12-04",
+          "missing_tickers": [],
+          "reason": "unobserved_weekly_exit",
+          "type": "weekly_book_paused"
+        },
+        {
+          "date": "2026-12-04",
+          "held_tickers": [
+            "COIN",
+            "FICO",
+            "GEV",
+            "GLW",
+            "MU",
+            "NRG",
+            "STX",
+            "TER",
+            "TPL",
+            "WDC"
+          ],
+          "recorded_at_utc": "2026-12-04T22:34:58+00:00",
+          "type": "weekly_exit_unobserved_during_outage"
         }
       ],
       "forward_executions": {
@@ -14507,7 +14707,15 @@
         }
       },
       "last_signal_session": "2026-11-27",
-      "nav": 98799.02301064417,
+      "nav": 94593.96531247371,
+      "paused_missing_quotes": {
+        "date": "2026-12-04",
+        "missed_exit_sessions": [
+          "2026-12-04"
+        ],
+        "missing_tickers": [],
+        "reason": "unobserved_weekly_exit"
+      },
       "pending": [],
       "positions": {
         "COIN": {
@@ -15596,6 +15804,11 @@
           "date": "2026-12-03",
           "decision_recorded": false,
           "nav": 80798.95903692204
+        },
+        {
+          "date": "2026-12-04",
+          "decision_recorded": false,
+          "nav": 78411.99358318685
         }
       ],
       "events": [
@@ -16981,6 +17194,29 @@
           "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e",
           "ticker": "AXON",
           "type": "buy"
+        },
+        {
+          "date": "2026-12-04",
+          "missing_tickers": [],
+          "reason": "unobserved_weekly_exit",
+          "type": "weekly_book_paused"
+        },
+        {
+          "date": "2026-12-04",
+          "held_tickers": [
+            "AXON",
+            "CSCO",
+            "GEV",
+            "HPQ",
+            "JCI",
+            "NOW",
+            "NTAP",
+            "ON",
+            "TER",
+            "VST"
+          ],
+          "recorded_at_utc": "2026-12-04T22:34:58+00:00",
+          "type": "weekly_exit_unobserved_during_outage"
         }
       ],
       "forward_executions": {
@@ -17312,11 +17548,19 @@
         }
       },
       "last_signal_session": "2026-11-27",
-      "nav": 80798.95903692204,
+      "nav": 78411.99358318685,
       "outage_control": {
         "first_trading_session": "2026-11-18",
         "held_exits_require_future_observed_quote": true,
         "historical_fills_created": 0
+      },
+      "paused_missing_quotes": {
+        "date": "2026-12-04",
+        "missed_exit_sessions": [
+          "2026-12-04"
+        ],
+        "missing_tickers": [],
+        "reason": "unobserved_weekly_exit"
       },
       "pending": [],
       "positions": {
