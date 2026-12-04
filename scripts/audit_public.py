@@ -23,6 +23,8 @@ REPOSITORY |= {"scripts/forward_weekly_ml_settlement.py", "scripts/test_forward_
 # mark workflow. All are repository-only, never copied into static Pages assets.
 REPOSITORY |= {
     "tfg_ahp/forward.py",
+    "tfg_ahp/recover_outage.py",
+    "tfg_ahp/tests/test_recover_outage.py",
     "scripts/forward_ahp_settlement.py",
     "scripts/test_forward_ahp_settlement.py",
     ".github/workflows/tfg_ahp_forward_daily.yml",

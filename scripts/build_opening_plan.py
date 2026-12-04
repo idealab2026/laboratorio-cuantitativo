@@ -56,6 +56,19 @@ def plan_track(slot, book, target, previous):
                         "session": previous, "orders": [], "holdings": [], "undated": 0}
             holdings = sorted(forward.get("positions", {}))
             latest = forward.get("last_mark_session")
+            if forward.get("recovery_exit_pending") is not None:
+                from tfg_ahp.forward import recovery_exit
+                recovery = recovery_exit(forward, target)
+                eligible = latest == previous and bool(holdings) and recovery is not None
+                orders = ([{"ticker": t, "action": "sell",
+                            "decision_session": recovery["decision_session"],
+                            "target_session": target, "target_weight": 0,
+                            "limit_price": None,
+                            "recovery_decided_at_utc": recovery["decided_at_utc"]}
+                           for t in holdings] if eligible else [])
+                return {"status": "recorded" if eligible else "stale", "session": latest,
+                        "orders": orders, "holdings": holdings, "undated": 0,
+                        "recovery_exit_pending": recovery if eligible else None}
             eligible = latest == previous and not forward.get("unresolved_exit")
             orders = ([{"ticker": t, "action": "sell", "decision_session": previous,
                         "target_session": target, "target_weight": 0,

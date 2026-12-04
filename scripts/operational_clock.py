@@ -68,6 +68,18 @@ def clock_plan(now, market, tracks, commit, *, fx_reference=None):
         status = record.get("status") if isinstance(record, dict) else "unavailable"
         source_session = record.get("session") if isinstance(record, dict) else None
         eligible = status == "recorded" and source_session == market["previous"]
+        ahp_recovery = None
+        if slot == "IL-037" and isinstance(record, dict) and record.get("recovery_exit_pending") is not None:
+            from tfg_ahp.forward import recovery_exit
+            ahp_recovery = recovery_exit({"recovery_exit_pending": record["recovery_exit_pending"]}, market["session"])
+            try:
+                decided = datetime.fromisoformat(ahp_recovery["decided_at_utc"].replace("Z", "+00:00"))
+                if decided > now or decided >= market["open"]:
+                    ahp_recovery = None
+            except (TypeError, KeyError, ValueError, AttributeError):
+                ahp_recovery = None
+            if ahp_recovery is None:
+                eligible = False
         weekly_slot = slot in {f"IL-{n:03d}" for n in range(19, 28)}
         # An independently paused portfolio may exit a frozen long position
         # at a future observed preclose, without reviving stale entry orders.
@@ -93,8 +105,13 @@ def clock_plan(now, market, tracks, commit, *, fx_reference=None):
             if not (isinstance(ticker, str) and 0 < len(ticker) <= 14 and
                     all(ch.isupper() or ch.isdigit() or ch in ".-" for ch in ticker) and
                     action in ("buy", "sell", "rebalance") and
-                    isinstance(decision, str) and decision < market["session"] and
+                    isinstance(decision, str) and (decision < market["session"] or
+                        (ahp_recovery is not None and decision == market["session"])) and
                     target == market["session"] and ticker not in seen):
+                continue
+            if ahp_recovery is not None and (action != "sell" or
+                    decision != ahp_recovery["decision_session"] or
+                    row.get("recovery_decided_at_utc") != ahp_recovery["decided_at_utc"]):
                 continue
             if weight is not None and not (type(weight) in (float, int) and math.isfinite(weight)
                                            and 0 <= weight <= 1):
@@ -106,6 +123,8 @@ def clock_plan(now, market, tracks, commit, *, fx_reference=None):
             orders.append({"ticker": ticker, "action": action, "signal_session": decision,
                            "target_session": target, "scheduled_at_utc": timestamp(market["open"]),
                            "target_weight": weight, "limit_price": limit})
+            if ahp_recovery is not None:
+                orders[-1]["recovery_decided_at_utc"] = ahp_recovery["decided_at_utc"]
         slots[slot] = {
             "source_status": status, "source_session": source_session,
             "exit_only_ready": exit_only_ready,
@@ -477,7 +496,7 @@ def budgeted_quote_targets(lock, prior=None, *, limit=LIMIT, now=None, market=No
                 from tfg_ahp.data import is_week_end_session
                 is_close = is_week_end_session(market["session"])
             last_marker = settled.get(slot, {}).get("native_marker") or {}
-            closed_modes = ("week_end", "stop") if slot == "IL-037" else ("exit",)
+            closed_modes = ("week_end", "stop", "outage_recovery") if slot == "IL-037" else ("exit",)
             if last_marker.get("mode") in closed_modes and last_marker.get("session") == (market or {}).get("session"):
                 is_close = False
             if not is_close:

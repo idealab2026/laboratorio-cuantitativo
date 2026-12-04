@@ -14,6 +14,7 @@ import math
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -39,6 +40,45 @@ def _book(state):
 def _ensure_state(state, config):
     if state.get("config_hash") != digest(config) or state.get("currency") != "USD":
         raise ValueError("AHP canonical ledger/config mismatch")
+
+
+def recovery_exit(book, session):
+    """Return a validated, newly recorded outage-exit decision, if eligible."""
+    item = book.get("recovery_exit_pending") if isinstance(book, dict) else None
+    if not isinstance(item, dict) or item.get("schema") != "midas.ahp_outage_exit.v1" or item.get("basis") != "unobserved_outage_risk_exit":
+        return None
+    try:
+        stamp = datetime.fromisoformat(item["decided_at_utc"].replace("Z", "+00:00"))
+        decision = datetime.fromisoformat(item["decision_session"]).date()
+        earliest = datetime.fromisoformat(item["earliest_session"]).date()
+        target = datetime.fromisoformat(session).date()
+        if (stamp.tzinfo is None or stamp.utcoffset() != timedelta(0) or
+                stamp.astimezone(ZoneInfo("America/New_York")).date() != decision or
+                target < earliest or target < decision or earliest < decision or
+                not isinstance(item.get("recovered_sessions"), list) or not item["recovered_sessions"] or
+                not isinstance(item.get("historical_findings"), list) or not item["historical_findings"] or
+                any(not isinstance(f, dict) or not isinstance(f.get("session"), str) for f in item["historical_findings"])):
+            return None
+    except (ValueError, KeyError, TypeError, AttributeError):
+        return None
+    return item
+
+
+def reviewed_recovery_actions(bars, session, reviews, now):
+    """Require issuer-reviewed exact cash actions before recovery accounting."""
+    from classic_sp500.recovery import reviewed_dividend_action
+    actions = {}
+    for ticker, bar in bars.items():
+        if bar.get("split"):
+            raise ValueError("Split requires separate corporate-action recovery")
+        if bar.get("dividend"):
+            review = reviewed_dividend_action(reviews, ticker, session, bar["dividend"])
+            if (not review or float(review.get("issuer_amount", bar["dividend"])) != float(bar["dividend"]) or
+                    datetime.fromisoformat(review["verified_on"]).date() > now.date() or
+                    (review.get("announced_on") and review["announced_on"] > session)):
+                raise ValueError("Dividend requires exact issuer review: " + ticker)
+            actions[ticker] = {"amount": bar["dividend"], "source_url": review["source_url"]}
+    return actions
 
 
 def _event(signal, ticker, side, quantity, price, fee, day, provenance):
@@ -130,7 +170,7 @@ def close_week(state, config, day, prices, provenance, reason):
     book = _book(state)
     if not book or book.get("status") != "open" or not book["positions"]:
         raise ValueError("AHP no open forward positions")
-    if reason not in ("portfolio_stop_next_open", "week_end_observed_preclose"):
+    if reason not in ("portfolio_stop_next_open", "week_end_observed_preclose", "outage_recovery_next_open"):
         raise ValueError("AHP unsupported execution reason")
     if set(prices) != set(book["positions"]) or set(provenance) != set(prices):
         raise ValueError("Missing AHP exit observations")
@@ -138,6 +178,8 @@ def close_week(state, config, day, prices, provenance, reason):
         raise ValueError("No stop decision from previous verified close")
     if reason == "week_end_observed_preclose" and book["stop_due"]:
         raise ValueError("Pending stop cannot silently turn into weekly exit")
+    if reason == "outage_recovery_next_open" and not recovery_exit(book, day):
+        raise ValueError("No valid prospective outage-recovery decision")
     result = copy.deepcopy(state)
     book = result["forward_book"]
     received = float(book["cash"])
@@ -153,7 +195,7 @@ def close_week(state, config, day, prices, provenance, reason):
         received += proceeds
         position = copy.deepcopy(item)
         position.update({
-            "exit_date": day, "exit_mode": "open" if reason == "portfolio_stop_next_open"
+            "exit_date": day, "exit_mode": "open" if reason in ("portfolio_stop_next_open", "outage_recovery_next_open")
                                                else "observed_preclose",
             "raw_exit": raw, "sell_price": price, "sell_fee": fee,
             "net_pnl": proceeds + position["dividends"] - position["cost_basis"],
@@ -174,6 +216,8 @@ def close_week(state, config, day, prices, provenance, reason):
         "execution_model": ENGINE,
         "source_evidence": list(book["operations"]) + operations,
     }
+    if reason == "outage_recovery_next_open":
+        trade["recovery_decision"] = copy.deepcopy(book["recovery_exit_pending"])
     book.update(status="closed", cash=received, positions={}, closed_trade=trade,
                 exit_date=day, operations=book["operations"] + operations)
     return result, operations
@@ -302,8 +346,14 @@ def cli(argv=None):
     bars, identity = canonical(day, symbols, ROOT / "market_data/snapshots")
     if symbols and (set(symbols) - set(bars) or identity["independent_symbols"]):
         raise ValueError("Missing canonical AHP raw exact-date market data")
+    recovery_actions = {}
+    if book.get("recovery_exit_pending") is not None:
+        reviews = json.loads((ROOT / "market_data/corporate_action_reviews.json").read_text())
+        recovery_actions = reviewed_recovery_actions(bars, day, reviews, datetime.now(timezone.utc))
     result, changed = mark_close(state, config, day, previous, bars,
                                  week_end=week_end, evidence=identity)
+    if changed and book.get("recovery_exit_pending") is not None:
+        result["forward_book"]["equity_marks"][-1]["recovery_action_reviews"] = recovery_actions
     if changed:
         state_path.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.NamedTemporaryFile("w", encoding="utf8", dir=state_path.parent,

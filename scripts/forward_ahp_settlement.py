@@ -18,7 +18,7 @@ from native_forward_settlement import _source_at
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tfg_ahp"))
-from tfg_ahp.forward import FIRST_SIGNAL, open_week, close_week
+from tfg_ahp.forward import FIRST_SIGNAL, open_week, close_week, recovery_exit
 from tfg_ahp.data import is_week_end_session
 
 SLOT = "IL-037"
@@ -65,8 +65,9 @@ def settle_ahp(lock, now, market, quotes, *, reader=read, frozen=_source_at):
     book = current.get("forward_book")
     last_open = marker_map.get(marker_key(market["session"], "open"))
     last_stop = marker_map.get(marker_key(market["session"], "stop"))
+    last_recovery = marker_map.get(marker_key(market["session"], "outage_recovery"))
     last_week_end = marker_map.get(marker_key(market["session"], "week_end"))
-    marker = last_stop or last_week_end or last_open
+    marker = last_recovery or last_stop or last_week_end or last_open
     if marker:
         if marker.get("lock_sha256") != lock["lock_sha256"]:
             raise ValueError("AHP conflicting source lock")
@@ -100,11 +101,29 @@ def settle_ahp(lock, now, market, quotes, *, reader=read, frozen=_source_at):
         symbols = sorted(x["ticker"] for x in selected)
         mode = "open"
     elif book.get("status") == "open":
+        recovery = recovery_exit(book, market["session"])
         if (book.get("last_mark_session") != market["previous"] or
-                book.get("unresolved_exit") or
+                (book.get("unresolved_exit") and recovery is None) or
+                (book.get("recovery_exit_pending") is not None and recovery is None) or
                 current.get("forward_book") != source.get("forward_book")):
             return {}, {SLOT: {"status": "source_changed_or_stale", "fills": 0}}
-        if book.get("stop_due"):
+        if recovery is not None:
+            if not in_open:
+                return {}, {SLOT: {"status": "recovery_opening_window_missed", "fills": 0}}
+            try:
+                decided = datetime.fromisoformat(recovery["decided_at_utc"].replace("Z", "+00:00"))
+                prepared = datetime.fromisoformat(lock["prepared_at_utc"].replace("Z", "+00:00"))
+            except (TypeError, KeyError, ValueError, AttributeError):
+                return {}, {SLOT: {"status": "invalid_recovery_chronology", "fills": 0}}
+            if decided > prepared or decided >= market["open"]:
+                return {}, {SLOT: {"status": "invalid_recovery_chronology", "fills": 0}}
+            if (set(book["positions"]) != {o["ticker"] for o in lane["orders"]} or
+                any(o["action"] != "sell" or o["signal_session"] != recovery["decision_session"] or
+                    o.get("recovery_decided_at_utc") != recovery["decided_at_utc"]
+                    for o in lane["orders"])):
+                return {}, {SLOT: {"status": "frozen_recovery_mismatch", "fills": 0}}
+            mode = "outage_recovery"
+        elif book.get("stop_due"):
             if not in_open:
                 return {}, {SLOT: {"status": "stop_opening_window_missed", "fills": 0}}
             if (set(book["positions"]) != {o["ticker"] for o in lane["orders"]} or
@@ -144,8 +163,9 @@ def settle_ahp(lock, now, market, quotes, *, reader=read, frozen=_source_at):
                                    expected_signal=market["previous"],
                                    allow_missing_observed=bool(missing))
     else:
-        reason = ("portfolio_stop_next_open" if mode == "stop"
-                  else "week_end_observed_preclose")
+        reason = ("portfolio_stop_next_open" if mode == "stop" else
+                  "outage_recovery_next_open" if mode == "outage_recovery" else
+                  "week_end_observed_preclose")
         changed, fills = close_week(current, config, market["session"], prices,
                                     evidence, reason)
     marker = {"session": market["session"], "mode": mode,
