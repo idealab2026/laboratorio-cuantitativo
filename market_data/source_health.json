@@ -1,7 +1,7 @@
 {
-  "age_seconds": 1814,
+  "age_seconds": 13790,
   "captured_at_utc": "2026-12-04T06:46:01+00:00",
-  "checked_at_utc": "2026-12-04T07:16:15.759024+00:00",
+  "checked_at_utc": "2026-12-04T10:35:51.632732+00:00",
   "consumers": {
     "buy_the_dip_strategy": {
       "ledger_status": "observed",
@@ -26,28 +26,20 @@
     "classic_sp500": {
       "ledger_status": "observed",
       "paused_book_ids": [
-        "benchmark_spy",
-        "bollinger_breakout_20",
-        "buy_hold_equal_weight",
-        "ema_rsi_fixed",
-        "genetic_frozen",
-        "macd_12_26_9",
-        "rsi_reversion_14",
-        "turtle_20_10_long",
-        "turtle_55_20_long"
+        "buy_hold_equal_weight"
       ],
-      "paused_books": 9,
-      "updated_books": 0,
+      "paused_books": 1,
+      "updated_books": 8,
       "valuation_sessions": {
-        "benchmark_spy": "2026-12-02",
-        "bollinger_breakout_20": "2026-12-02",
+        "benchmark_spy": "2026-12-03",
+        "bollinger_breakout_20": "2026-12-03",
         "buy_hold_equal_weight": "2026-12-01",
-        "ema_rsi_fixed": "2026-12-02",
-        "genetic_frozen": "2026-12-02",
-        "macd_12_26_9": "2026-12-02",
-        "rsi_reversion_14": "2026-12-02",
-        "turtle_20_10_long": "2026-12-02",
-        "turtle_55_20_long": "2026-12-02"
+        "ema_rsi_fixed": "2026-12-03",
+        "genetic_frozen": "2026-12-03",
+        "macd_12_26_9": "2026-12-03",
+        "rsi_reversion_14": "2026-12-03",
+        "turtle_20_10_long": "2026-12-03",
+        "turtle_55_20_long": "2026-12-03"
       },
       "workflow_outcome": "failure"
     },
@@ -185,8 +177,11 @@
     "WBA",
     "WBD"
   ],
+  "pipeline_checked_at_utc": "2026-12-04T07:16:15.759024+00:00",
   "policy": "common_raw_daily_primary",
+  "reconciled_at_utc": "2026-12-04T10:35:51.632732+00:00",
   "recovered_bar_methods": {},
+  "recovery_run_id": null,
   "revision_hashes": [],
   "run_id": "47287083348",
   "schema": "midas.xnys_source_health.v1",
