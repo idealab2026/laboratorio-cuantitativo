@@ -58,7 +58,7 @@
   },
   "first_signal_session": "2026-10-02",
   "forward_book": {
-    "cash": 4831.557763655445,
+    "cash": 4843.227382125446,
     "closed_trade": null,
     "engine": "tfg_ahp_forward_observed_v1",
     "entry_date": "2026-11-30",
@@ -78,9 +78,68 @@
           ],
           "status": "common_raw_primary"
         }
+      },
+      {
+        "corporate_action_reviews": {
+          "HIG": {
+            "amount": 0.67,
+            "source_url": "https://www.sec.gov/Archives/edgar/data/874766/000087476626000078/hig-20260930.htm"
+          }
+        },
+        "date": "2026-12-01",
+        "nav": 95333.54208073817,
+        "recovered_at_utc": "2026-12-04T15:11:37.401291+00:00",
+        "return_pct": -1.3428145093007493,
+        "source_available_at_utc": "2026-12-02T17:32:08+00:00",
+        "source_identity": {
+          "effective_sha256": "5a9356153af8b214f7704ba5bd3b891a199e0b78a042cb52d5631b654b2362fb",
+          "hash": "5a9356153af8b214f7704ba5bd3b891a199e0b78a042cb52d5631b654b2362fb",
+          "independent_symbols": [],
+          "missing": [],
+          "recovered_bar_methods": {},
+          "revision_hashes": [],
+          "status": "common_raw_primary"
+        },
+        "valuation_kind": "late_recovered_mark_no_execution"
+      },
+      {
+        "corporate_action_reviews": {},
+        "date": "2026-12-02",
+        "nav": 95859.01255141663,
+        "recovered_at_utc": "2026-12-04T15:11:37.401291+00:00",
+        "return_pct": -0.7990243955157683,
+        "source_available_at_utc": "2026-12-03T14:27:08+00:00",
+        "source_identity": {
+          "effective_sha256": "364b1f69fa02bbaa5384c2bbaec7b46285da319f6f44f4a79e779aef1de71669",
+          "hash": "364b1f69fa02bbaa5384c2bbaec7b46285da319f6f44f4a79e779aef1de71669",
+          "independent_symbols": [],
+          "missing": [],
+          "recovered_bar_methods": {},
+          "revision_hashes": [],
+          "status": "common_raw_primary"
+        },
+        "valuation_kind": "late_recovered_mark_no_execution"
+      },
+      {
+        "corporate_action_reviews": {},
+        "date": "2026-12-03",
+        "nav": 95694.57747087869,
+        "recovered_at_utc": "2026-12-04T15:11:37.401291+00:00",
+        "return_pct": -0.9691922282400678,
+        "source_available_at_utc": "2026-12-04T06:46:01+00:00",
+        "source_identity": {
+          "effective_sha256": "46a286b475e296f2f1bf2a024e5836102419c39e9d9dc7002b822a108be0fd01",
+          "hash": "46a286b475e296f2f1bf2a024e5836102419c39e9d9dc7002b822a108be0fd01",
+          "independent_symbols": [],
+          "missing": [],
+          "recovered_bar_methods": {},
+          "revision_hashes": [],
+          "status": "common_raw_primary"
+        },
+        "valuation_kind": "late_recovered_mark_no_execution"
       }
     ],
-    "last_mark_session": "2026-11-30",
+    "last_mark_session": "2026-12-03",
     "nav_before": 96631.11876400081,
     "operations": [
       {
@@ -292,6 +351,14 @@
         "side": "buy",
         "source_commit": "8727ac97868f423dce932c4bca3f383f40a2d80e",
         "ticker": "WTW"
+      },
+      {
+        "amount": 11.669618470000001,
+        "date": "2026-12-01",
+        "recorded_at_utc": "2026-12-04T15:11:37.401291+00:00",
+        "recovery_source": "verified_historical_action",
+        "ticker": "HIG",
+        "type": "dividend"
       }
     ],
     "positions": {
@@ -387,7 +454,7 @@
         "buy_fee": 2.416731656009226,
         "buy_price": 138.75434005737304,
         "cost_basis": 2419.148387665235,
-        "dividends": 0.0,
+        "dividends": 11.669618470000001,
         "entry_date": "2026-11-30",
         "quantity": 17.417341,
         "raw_open": 138.68499755859375,
@@ -460,6 +527,28 @@
         "ticker": "WTW",
         "weight_target": 0.001810619063126784
       }
+    },
+    "recovery_exit_pending": {
+      "basis": "unobserved_outage_risk_exit",
+      "decided_at_utc": "2026-12-04T15:11:37.401291+00:00",
+      "decision_session": "2026-12-04",
+      "earliest_session": "2026-12-07",
+      "historical_findings": [
+        {
+          "kind": "historical_threshold_or_unobserved_week_end",
+          "return_pct": -1.3428145093007493,
+          "session": "2026-12-01",
+          "source_available_at_utc": "2026-12-02T17:32:08+00:00",
+          "source_sha256": "5a9356153af8b214f7704ba5bd3b891a199e0b78a042cb52d5631b654b2362fb"
+        }
+      ],
+      "note": "Historical stop/weekly exit was not asserted as an observed execution.",
+      "recovered_sessions": [
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03"
+      ],
+      "schema": "midas.ahp_outage_exit.v1"
     },
     "signal_date": "2026-11-27",
     "signal_hash": "9ce95f58c55ea71b63857e646da07c31f83520d14767e297bd50ce1f5352a0ee",
