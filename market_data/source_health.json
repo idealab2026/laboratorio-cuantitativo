@@ -1,7 +1,7 @@
 {
-  "age_seconds": 250,
-  "captured_at_utc": "2026-12-03T14:27:08+00:00",
-  "checked_at_utc": "2026-12-03T14:31:18.058697+00:00",
+  "age_seconds": 386,
+  "captured_at_utc": "2026-12-04T06:46:01+00:00",
+  "checked_at_utc": "2026-12-04T06:52:27.849977+00:00",
   "consumers": {
     "buy_the_dip_strategy": {
       "ledger_status": "observed",
@@ -9,7 +9,7 @@
       "paused_books": 0,
       "updated_books": 1,
       "valuation_sessions": {
-        "buy_the_dip_strategy": "2026-12-02"
+        "buy_the_dip_strategy": "2026-12-03"
       },
       "workflow_outcome": "success"
     },
@@ -19,17 +19,25 @@
       "paused_books": 0,
       "updated_books": 1,
       "valuation_sessions": {
-        "capital_cycle": "2026-12-02"
+        "capital_cycle": "2026-12-03"
       },
       "workflow_outcome": "success"
     },
     "classic_sp500": {
       "ledger_status": "observed",
       "paused_book_ids": [
-        "buy_hold_equal_weight"
+        "benchmark_spy",
+        "bollinger_breakout_20",
+        "buy_hold_equal_weight",
+        "ema_rsi_fixed",
+        "genetic_frozen",
+        "macd_12_26_9",
+        "rsi_reversion_14",
+        "turtle_20_10_long",
+        "turtle_55_20_long"
       ],
-      "paused_books": 1,
-      "updated_books": 8,
+      "paused_books": 9,
+      "updated_books": 0,
       "valuation_sessions": {
         "benchmark_spy": "2026-12-02",
         "bollinger_breakout_20": "2026-12-02",
@@ -41,7 +49,7 @@
         "turtle_20_10_long": "2026-12-02",
         "turtle_55_20_long": "2026-12-02"
       },
-      "workflow_outcome": "success"
+      "workflow_outcome": "failure"
     },
     "timesfm_daily": {
       "ledger_status": "observed",
@@ -49,8 +57,8 @@
       "paused_books": 0,
       "updated_books": 2,
       "valuation_sessions": {
-        "benchmark_spy": "2026-12-02",
-        "timesfm": "2026-12-02"
+        "benchmark_spy": "2026-12-03",
+        "timesfm": "2026-12-03"
       },
       "workflow_outcome": "success"
     },
@@ -60,10 +68,10 @@
       "paused_books": 0,
       "updated_books": 2,
       "valuation_sessions": {
-        "benchmark_spy": "2026-12-02",
-        "timesfm_daily": "2026-12-02"
+        "benchmark_spy": "2026-12-03",
+        "timesfm_daily": "2026-12-03"
       },
-      "workflow_outcome": "failure"
+      "workflow_outcome": "success"
     },
     "weekly_ml_daily": {
       "ledger_status": "observed",
@@ -71,15 +79,15 @@
       "paused_books": 0,
       "updated_books": 9,
       "valuation_sessions": {
-        "arima_return": "2026-12-02",
-        "benchmark_rsp": "2026-12-02",
-        "benchmark_spy": "2026-12-02",
-        "ensemble_consensus": "2026-12-02",
-        "lgbm_direction": "2026-12-02",
-        "lgbm_ranker": "2026-12-02",
-        "lgbm_return": "2026-12-02",
-        "lstm_return": "2026-12-02",
-        "mlp_return": "2026-12-02"
+        "arima_return": "2026-12-03",
+        "benchmark_rsp": "2026-12-03",
+        "benchmark_spy": "2026-12-03",
+        "ensemble_consensus": "2026-12-03",
+        "lgbm_direction": "2026-12-03",
+        "lgbm_ranker": "2026-12-03",
+        "lgbm_return": "2026-12-03",
+        "lstm_return": "2026-12-03",
+        "mlp_return": "2026-12-03"
       },
       "workflow_outcome": "success"
     }
@@ -90,9 +98,9 @@
     "observed": 492,
     "requested": 504
   },
-  "effective_sha256": "364b1f69fa02bbaa5384c2bbaec7b46285da319f6f44f4a79e779aef1de71669",
+  "effective_sha256": "46a286b475e296f2f1bf2a024e5836102419c39e9d9dc7002b822a108be0fd01",
   "engine_health": "not_assessed",
-  "expected_session": "2026-12-02",
+  "expected_session": "2026-12-03",
   "market": "XNYS",
   "missing_classification": {
     "corporate_unavailable": {
@@ -160,11 +168,10 @@
     },
     "same_security_alias_pending": {},
     "unclassified": [
-      "AES"
+      "TECH"
     ]
   },
   "missing_symbols": [
-    "AES",
     "AVB",
     "CTRA",
     "DAY",
@@ -174,15 +181,16 @@
     "IPG",
     "K",
     "KVUE",
+    "TECH",
     "WBA",
     "WBD"
   ],
   "policy": "common_raw_daily_primary",
   "recovered_bar_methods": {},
   "revision_hashes": [],
-  "run_id": "47126271534",
+  "run_id": "47283512264",
   "schema": "midas.xnys_source_health.v1",
-  "sha256": "364b1f69fa02bbaa5384c2bbaec7b46285da319f6f44f4a79e779aef1de71669",
+  "sha256": "46a286b475e296f2f1bf2a024e5836102419c39e9d9dc7002b822a108be0fd01",
   "status": "snapshot_verified",
-  "trigger_event": "workflow_dispatch"
+  "trigger_event": "schedule"
 }
