@@ -2,6 +2,21 @@
   "schema": "midas.corporate_action_reviews.v1",
   "reviews": [
     {
+      "ticker": "HIG",
+      "kind": "cash_dividend",
+      "currency": "USD",
+      "amount": 0.67,
+      "vendor_ex_session": "2026-12-01",
+      "issuer_record_date": "2026-12-01",
+      "issuer_payment_date": "2027-01-05",
+      "announced_on": "2026-10-26",
+      "verified_on": "2026-12-04",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/874766/000087476626000078/hig-20260930.htm",
+      "date_basis": "Vendor ex-session agrees with issuer record date and amount. Normal ex-date inferred under FINRA 11140(b)(1); no contrary exchange designation admitted.",
+      "date_rule_source": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/11140",
+      "recognition": "Preserve the existing paper ex-session dividend model; not receipt of real cash before payment date."
+    },
+    {
       "ticker": "GEV",
       "kind": "cash_dividend",
       "currency": "USD",

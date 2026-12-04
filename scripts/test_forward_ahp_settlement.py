@@ -197,6 +197,89 @@ class AHPForwardTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "not reconciled"):
             advance(self.config, {}, next_signal, entered)
 
+    def _outage_book(self, decided="2026-11-20T18:00:00+00:00", day="2026-11-20"):
+        state = self._entered()
+        book = state["forward_book"]
+        book["last_mark_session"] = "2026-11-20"
+        book["unresolved_exit"] = {"date": "2026-11-20", "reason": "week_end_preclose_quote_missing_no_retro_fill"}
+        book["recovery_exit_pending"] = {
+            "schema": "midas.ahp_outage_exit.v1", "basis": "unobserved_outage_risk_exit",
+            "decided_at_utc": decided, "decision_session": day, "earliest_session": "2026-11-23",
+            "recovered_sessions": ["2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20"],
+            "historical_findings": [{"session": "2026-11-17"}]}
+        self.state = state
+        self.snapshot = copy.deepcopy(state)
+        return state
+
+    def test_outage_exit_requires_new_lock_and_observed_quotes(self):
+        state = self._outage_book()
+        market = self._market("2026-11-23", "2026-11-20")
+        lock = self._lock(state, market)
+        self.assertTrue(lock["slots"]["IL-037"]["execution_ready"])
+        self.assertEqual([x["action"] for x in lock["slots"]["IL-037"]["orders"]], ["sell", "sell"])
+        quotes = self._quotes(["AAA", "BBB"], market, 94.0)
+        out, info = self._settle(lock=lock, market=market, now=market["open"]+timedelta(minutes=2), quotes=quotes)
+        self.assertEqual(info["IL-037"]["fills"], 2)
+        closed = out[LEDGER]["forward_book"]
+        self.assertEqual(closed["closed_trade"]["exit_reason"], "outage_recovery_next_open")
+        self.assertIsNone(closed["closed_trade"]["stop_observed_date"])
+        self.assertEqual(closed["closed_trade"]["recovery_decision"], state["forward_book"]["recovery_exit_pending"])
+        self.state = copy.deepcopy(out[LEDGER])
+        again, info = self._settle(lock=lock, market=market, now=market["open"]+timedelta(minutes=2), quotes=quotes)
+        self.assertEqual(again, {})
+        self.assertEqual(info["IL-037"]["status"], "already_settled")
+
+    def test_outage_exit_refuses_missing_or_late_quotes(self):
+        state = self._outage_book()
+        market = self._market("2026-11-23", "2026-11-20")
+        lock = self._lock(state, market)
+        quotes = self._quotes(["AAA", "BBB"], market, 94.0)
+        del quotes["BBB"]
+        out, info = self._settle(lock=lock, market=market, now=market["open"]+timedelta(minutes=2), quotes=quotes)
+        self.assertEqual(out, {})
+        self.assertEqual(info["IL-037"]["status"], "awaiting_fresh_quotes")
+        out, info = self._settle(lock=lock, market=market, now=market["open"]+timedelta(minutes=31), quotes=quotes)
+        self.assertEqual(out, {})
+        self.assertEqual(info["IL-037"]["status"], "recovery_opening_window_missed")
+
+    def test_friday_close_after_recovery_preserves_prospective_exit(self):
+        state = self._outage_book()
+        book = state["forward_book"]
+        book["last_mark_session"] = "2026-11-19"
+        book.pop("unresolved_exit")
+        bars = {"AAA": {"close": 96}, "BBB": {"close": 96}}
+        marked, changed = mark_close(state, self.config, "2026-11-20", "2026-11-19", bars, week_end=True)
+        self.assertTrue(changed)
+        self.assertEqual(marked["forward_book"]["unresolved_exit"]["date"], "2026-11-20")
+        self.assertEqual(marked["forward_book"]["recovery_exit_pending"], book["recovery_exit_pending"])
+        self.state = marked
+        self.snapshot = copy.deepcopy(marked)
+        market = self._market("2026-11-23", "2026-11-20")
+        lock = self._lock(marked, market)
+        quotes = self._quotes(["AAA", "BBB"], market, 94.0)
+        out, info = self._settle(lock=lock, market=market, now=market["open"]+timedelta(minutes=2), quotes=quotes)
+        self.assertEqual(info["IL-037"]["fills"], 2)
+        self.assertEqual(out[LEDGER]["forward_book"]["closed_trade"]["exit_reason"], "outage_recovery_next_open")
+
+    def test_same_day_recovery_decision_must_precede_the_frozen_plan(self):
+        state = self._outage_book(decided="2026-11-23T14:15:00+00:00", day="2026-11-23")
+        market = self._market("2026-11-23", "2026-11-20")
+        lock = self._lock(state, market)
+        self.assertTrue(lock["slots"]["IL-037"]["execution_ready"])
+        self.assertEqual(lock["slots"]["IL-037"]["orders_count"], 2)
+        state["forward_book"]["recovery_exit_pending"]["decided_at_utc"] = "2026-11-23T14:25:00+00:00"
+        later = self._lock(state, market)
+        self.assertFalse(later["slots"]["IL-037"]["execution_ready"])
+        self.assertEqual(later["slots"]["IL-037"]["orders_count"], 0)
+
+    def test_malformed_or_early_recovery_cannot_create_orders(self):
+        state = self._outage_book()
+        market = self._market("2026-11-23", "2026-11-20")
+        state["forward_book"]["recovery_exit_pending"]["earliest_session"] = "2026-11-24"
+        lock = self._lock(state, market)
+        self.assertFalse(lock["slots"]["IL-037"]["execution_ready"])
+        self.assertEqual(lock["slots"]["IL-037"]["orders_count"], 0)
+
     def test_previous_legacy_week_not_retro_liquidated_at_cutover(self):
         old = copy.deepcopy(self.state)
         old["pending_signal"] = {"asof":"2026-11-06","status":"signal",

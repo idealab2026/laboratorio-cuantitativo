@@ -11,10 +11,18 @@ on:
   schedule:
     - cron: '47 0 * * 2-6'
     - cron: '17 3 * * 2-6'
+  workflow_run:
+    workflows: [MIDAS common XNYS OHLC capture]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
     inputs:
       preflight_only:
         description: 'Run tests and validation without creating a market mark'
+        type: boolean
+        default: false
+      recover_gap:
+        description: 'Recover verified missing marks and record a new prospective risk exit'
         type: boolean
         default: false
 
@@ -27,6 +35,7 @@ concurrency:
 
 jobs:
   ahp-forward:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
@@ -46,14 +55,25 @@ jobs:
           python -m py_compile tfg_ahp/forward.py tfg_ahp/paper.py scripts/forward_ahp_settlement.py
           python -m unittest scripts.test_forward_ahp_settlement -v
           python -m unittest discover -s tfg_ahp/tests -v
+      - name: Recover only verified missed marks and record a prospective exit
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.recover_gap && !inputs.preflight_only }}
+        run: |
+          set -o pipefail
+          python tfg_ahp/recover_outage.py --phase recover | tee ahp-outage-result.json
+      - name: Publish only reconciled AHP state
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.recover_gap && !inputs.preflight_only }}
+        run: |
+          python strategy_comparison/publish_state.py \
+            --message "Reconcile verified AHP outage without historical fills" \
+            --path tfg_state/ledger.json
       - name: Verify dated canonical XNYS data exists
-        if: ${{ github.event_name != 'pull_request' && !inputs.preflight_only }}
+        if: ${{ github.event_name != 'pull_request' && !inputs.preflight_only && !inputs.recover_gap }}
         run: python market_data/health.py --eligible
       - name: Mark only the next exact finished trading session
-        if: ${{ github.event_name != 'pull_request' && !inputs.preflight_only }}
+        if: ${{ github.event_name != 'pull_request' && !inputs.preflight_only && !inputs.recover_gap }}
         run: python tfg_ahp/forward.py --mark-close
       - name: Publish AHP native ledger after immutable mark
-        if: ${{ github.event_name != 'pull_request' && !inputs.preflight_only }}
+        if: ${{ github.event_name != 'pull_request' && !inputs.preflight_only && !inputs.recover_gap }}
         run: |
           python strategy_comparison/publish_state.py \
             --message "Mark causal AHP paper portfolio from canonical XNYS close" \
