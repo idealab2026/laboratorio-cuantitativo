@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 from market_data import collect
 from market_data.consume import overlay
-from market_data.revisions import (SuspendedListingConflict, append_missing,
+from market_data.revisions import (OpenSourceIncident, SuspendedListingConflict, append_missing,
                                    load_effective, revision_dir)
 from market_data.snapshot import _digest, make_snapshot, write_immutable
 
@@ -22,6 +22,27 @@ def row():
 
 
 class MissingRevisionTests(unittest.TestCase):
+    def test_clean_future_source_does_not_clear_open_historical_incident(self):
+        from datetime import datetime, timezone
+        from market_data.health import inspect_source
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "snapshots"
+            day = "2026-12-07"
+            doc = make_snapshot(day, NAMES, {"SPY": {**row(), "date": day}},
+                                captured_at_utc=day + "T23:00:00+00:00")
+            path, _ = write_immutable(root, doc)
+            before = path.read_bytes()
+            (root.parent / "source_quarantine.json").write_text(json.dumps({
+                "schema": "midas.source_quarantine.v1", "status": "open",
+                "sessions": [{"session": "2026-12-02"}, {"session": "2026-12-04"}]}))
+            with self.assertRaises(OpenSourceIncident):
+                load_effective(root, day)
+            health = inspect_source(root, day, now=datetime(2026, 12, 8, tzinfo=timezone.utc))
+            self.assertEqual(health["status"], "snapshot_quarantined")
+            self.assertEqual(health["reason"], "earlier_source_sessions_under_review")
+            self.assertEqual(health["affected_sessions"], ["2026-12-02", "2026-12-04"])
+            self.assertEqual(path.read_bytes(), before)
+
     def test_suspended_listing_rows_quarantine_source_without_rewriting_it(self):
         from datetime import datetime, timezone
         from market_data.health import inspect_source
