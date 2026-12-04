@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-04T22:35:52.539572+00:00",
+  "generated_at_utc": "2026-12-04T22:39:31.778405+00:00",
   "principle": "Comparar rentabilidad acumulada y riesgo observado; no ordenar carteras con distintas fechas de inicio o supuestos de ejecución.",
   "counts": {
     "paper_with_diary": 18,
@@ -1053,7 +1053,7 @@
           "nav": 102626.2092366369
         }
       ],
-      "note": "Nueva campaña S&P500 503 símbolos; las carteras originales de 8 títulos se conservan históricas y no transfieren NAV ni operaciones. Reconciliación registrada con retraso sobre órdenes previamente fijadas y OHLC común exacto; no acredita una ejecución puntual.",
+      "note": "Nueva campaña S&P500 503 símbolos; las carteras originales de 8 títulos se conservan históricas y no transfieren NAV ni operaciones. Reconciliación registrada con retraso sobre órdenes previamente fijadas y OHLC común exacto; no acredita una ejecución puntual. Fuente común en cuarentena para 2026-12-02, 2026-12-03; impacto individual pendiente de revisión.",
       "evaluated_universe_symbols": 487,
       "eligible_universe_symbols": 503,
       "activity_state": "active_pending",
@@ -1084,10 +1084,14 @@
       "late_calculation_sessions": [
         "2026-11-04"
       ],
-      "comparison_eligible": true,
-      "comparison_universe_id": "SP500_2026-09-29_503",
-      "comparison_universe_symbols": 503,
-      "comparison_exclusion_reason": null,
+      "source_quarantine_sessions": [
+        "2026-12-02",
+        "2026-12-03"
+      ],
+      "comparison_eligible": false,
+      "comparison_universe_id": null,
+      "comparison_universe_symbols": null,
+      "comparison_exclusion_reason": "Fuente común en cuarentena; impacto en la cartera pendiente de revisión",
       "risk_observations": 37,
       "annualized_volatility_pct": 19.239256,
       "max_drawdown_pct": -6.963268,
@@ -1257,7 +1261,7 @@
           "nav": 108098.81024833098
         }
       ],
-      "note": "Nueva campaña S&P500 503 símbolos; las carteras originales de 8 títulos se conservan históricas y no transfieren NAV ni operaciones. Derecho de cobro pendiente, separado del efectivo disponible. Para KVUE se usa una referencia temporal OCC, no el importe final de liquidación.",
+      "note": "Nueva campaña S&P500 503 símbolos; las carteras originales de 8 títulos se conservan históricas y no transfieren NAV ni operaciones. Derecho de cobro pendiente, separado del efectivo disponible. Para KVUE se usa una referencia temporal OCC, no el importe final de liquidación. Fuente común en cuarentena para 2026-12-02, 2026-12-03; impacto individual pendiente de revisión.",
       "evaluated_universe_symbols": 487,
       "eligible_universe_symbols": 503,
       "activity_state": "active_pending",
@@ -1320,10 +1324,14 @@
         "2026-12-03"
       ],
       "data_quality_status": "provisional_corporate_receivable",
+      "source_quarantine_sessions": [
+        "2026-12-02",
+        "2026-12-03"
+      ],
       "comparison_eligible": false,
       "comparison_universe_id": null,
       "comparison_universe_symbols": null,
-      "comparison_exclusion_reason": "Canje con valoración provisional de un derecho de cobro; excluido de comparación certificada",
+      "comparison_exclusion_reason": "Fuente común en cuarentena; impacto en la cartera pendiente de revisión",
       "risk_observations": 37,
       "annualized_volatility_pct": 20.107607,
       "max_drawdown_pct": -3.264846,
@@ -1493,7 +1501,7 @@
           "nav": 99240.26051918823
         }
       ],
-      "note": "Nueva campaña S&P500 503 símbolos; las carteras originales de 8 títulos se conservan históricas y no transfieren NAV ni operaciones. Reconciliación registrada con retraso sobre órdenes previamente fijadas y OHLC común exacto; no acredita una ejecución puntual.",
+      "note": "Nueva campaña S&P500 503 símbolos; las carteras originales de 8 títulos se conservan históricas y no transfieren NAV ni operaciones. Reconciliación registrada con retraso sobre órdenes previamente fijadas y OHLC común exacto; no acredita una ejecución puntual. Fuente común en cuarentena para 2026-12-02, 2026-12-03; impacto individual pendiente de revisión.",
       "evaluated_universe_symbols": 487,
       "eligible_universe_symbols": 503,
       "activity_state": "active_pending",
@@ -1527,10 +1535,14 @@
         "2026-11-02",
         "2026-11-04"
       ],
-      "comparison_eligible": true,
-      "comparison_universe_id": "SP500_2026-09-29_503",
-      "comparison_universe_symbols": 503,
-      "comparison_exclusion_reason": null,
+      "source_quarantine_sessions": [
+        "2026-12-02",
+        "2026-12-03"
+      ],
+      "comparison_eligible": false,
+      "comparison_universe_id": null,
+      "comparison_universe_symbols": null,
+      "comparison_exclusion_reason": "Fuente común en cuarentena; impacto en la cartera pendiente de revisión",
       "risk_observations": 37,
       "annualized_volatility_pct": 20.081093,
       "max_drawdown_pct": -10.01623,
@@ -1700,7 +1712,7 @@
           "nav": 105742.5365711692
         }
       ],
-      "note": "Nueva campaña S&P500 503 símbolos; las carteras originales de 8 títulos se conservan históricas y no transfieren NAV ni operaciones.",
+      "note": "Nueva campaña S&P500 503 símbolos; las carteras originales de 8 títulos se conservan históricas y no transfieren NAV ni operaciones. Fuente común en cuarentena para 2026-12-02, 2026-12-03; impacto individual pendiente de revisión.",
       "evaluated_universe_symbols": 487,
       "eligible_universe_symbols": 503,
       "activity_state": "active_pending",
@@ -1717,10 +1729,14 @@
       ],
       "open_positions_count": 7,
       "pending_orders_count": 1,
-      "comparison_eligible": true,
-      "comparison_universe_id": "SP500_2026-09-29_503",
-      "comparison_universe_symbols": 503,
-      "comparison_exclusion_reason": null,
+      "source_quarantine_sessions": [
+        "2026-12-02",
+        "2026-12-03"
+      ],
+      "comparison_eligible": false,
+      "comparison_universe_id": null,
+      "comparison_universe_symbols": null,
+      "comparison_exclusion_reason": "Fuente común en cuarentena; impacto en la cartera pendiente de revisión",
       "risk_observations": 37,
       "annualized_volatility_pct": 19.767904,
       "max_drawdown_pct": -8.009214,
@@ -1890,7 +1906,7 @@
           "nav": 103776.30511004289
         }
       ],
-      "note": "Nueva campaña S&P500 503 símbolos; las carteras originales de 8 títulos se conservan históricas y no transfieren NAV ni operaciones.",
+      "note": "Nueva campaña S&P500 503 símbolos; las carteras originales de 8 títulos se conservan históricas y no transfieren NAV ni operaciones. Fuente común en cuarentena para 2026-12-02, 2026-12-03; impacto individual pendiente de revisión.",
       "evaluated_universe_symbols": 487,
       "eligible_universe_symbols": 503,
       "activity_state": "active_pending",
@@ -1916,10 +1932,14 @@
         "first_trading_session": "2026-11-30",
         "registered_at_utc": "2026-11-29T09:43:16+00:00"
       },
-      "comparison_eligible": true,
-      "comparison_universe_id": "SP500_2026-09-29_503",
-      "comparison_universe_symbols": 503,
-      "comparison_exclusion_reason": null,
+      "source_quarantine_sessions": [
+        "2026-12-02",
+        "2026-12-03"
+      ],
+      "comparison_eligible": false,
+      "comparison_universe_id": null,
+      "comparison_universe_symbols": null,
+      "comparison_exclusion_reason": "Fuente común en cuarentena; impacto en la cartera pendiente de revisión",
       "risk_observations": 37,
       "annualized_volatility_pct": 17.902986,
       "max_drawdown_pct": -3.528003,
@@ -2089,7 +2109,7 @@
           "nav": 91984.10110351993
         }
       ],
-      "note": "Nueva campaña S&P500 503 símbolos; las carteras originales de 8 títulos se conservan históricas y no transfieren NAV ni operaciones.",
+      "note": "Nueva campaña S&P500 503 símbolos; las carteras originales de 8 títulos se conservan históricas y no transfieren NAV ni operaciones. Fuente común en cuarentena para 2026-12-02, 2026-12-03; impacto individual pendiente de revisión.",
       "evaluated_universe_symbols": 487,
       "eligible_universe_symbols": 503,
       "activity_state": "active_pending",
@@ -2115,10 +2135,14 @@
         "first_trading_session": "2026-11-05",
         "registered_at_utc": "2026-11-04T18:03:08+00:00"
       },
-      "comparison_eligible": true,
-      "comparison_universe_id": "SP500_2026-09-29_503",
-      "comparison_universe_symbols": 503,
-      "comparison_exclusion_reason": null,
+      "source_quarantine_sessions": [
+        "2026-12-02",
+        "2026-12-03"
+      ],
+      "comparison_eligible": false,
+      "comparison_universe_id": null,
+      "comparison_universe_symbols": null,
+      "comparison_exclusion_reason": "Fuente común en cuarentena; impacto en la cartera pendiente de revisión",
       "risk_observations": 37,
       "annualized_volatility_pct": 16.382199,
       "max_drawdown_pct": -8.015899,
@@ -2288,7 +2312,7 @@
           "nav": 92976.1150609951
         }
       ],
-      "note": "Nueva campaña S&P500 503 símbolos; las carteras originales de 8 títulos se conservan históricas y no transfieren NAV ni operaciones.",
+      "note": "Nueva campaña S&P500 503 símbolos; las carteras originales de 8 títulos se conservan históricas y no transfieren NAV ni operaciones. Fuente común en cuarentena para 2026-12-02, 2026-12-03; impacto individual pendiente de revisión.",
       "evaluated_universe_symbols": 487,
       "eligible_universe_symbols": 503,
       "activity_state": "active_pending",
@@ -2305,10 +2329,14 @@
       ],
       "open_positions_count": 7,
       "pending_orders_count": 1,
-      "comparison_eligible": true,
-      "comparison_universe_id": "SP500_2026-09-29_503",
-      "comparison_universe_symbols": 503,
-      "comparison_exclusion_reason": null,
+      "source_quarantine_sessions": [
+        "2026-12-02",
+        "2026-12-03"
+      ],
+      "comparison_eligible": false,
+      "comparison_universe_id": null,
+      "comparison_universe_symbols": null,
+      "comparison_exclusion_reason": "Fuente común en cuarentena; impacto en la cartera pendiente de revisión",
       "risk_observations": 37,
       "annualized_volatility_pct": 19.7671,
       "max_drawdown_pct": -9.984206,
@@ -2478,7 +2506,7 @@
           "nav": 96506.54344873657
         }
       ],
-      "note": "Nueva campaña S&P500 503 símbolos; las carteras originales de 8 títulos se conservan históricas y no transfieren NAV ni operaciones.",
+      "note": "Nueva campaña S&P500 503 símbolos; las carteras originales de 8 títulos se conservan históricas y no transfieren NAV ni operaciones. Fuente común en cuarentena para 2026-12-02, 2026-12-03; impacto individual pendiente de revisión.",
       "evaluated_universe_symbols": 487,
       "eligible_universe_symbols": 503,
       "activity_state": "active",
@@ -2488,10 +2516,14 @@
       ],
       "open_positions_count": 1,
       "pending_orders_count": 0,
-      "comparison_eligible": true,
-      "comparison_universe_id": "SP500_2026-09-29_503",
-      "comparison_universe_symbols": 503,
-      "comparison_exclusion_reason": null,
+      "source_quarantine_sessions": [
+        "2026-12-02",
+        "2026-12-03"
+      ],
+      "comparison_eligible": false,
+      "comparison_universe_id": null,
+      "comparison_universe_symbols": null,
+      "comparison_exclusion_reason": "Fuente común en cuarentena; impacto en la cartera pendiente de revisión",
       "risk_observations": 37,
       "annualized_volatility_pct": 23.596963,
       "max_drawdown_pct": -10.237508,
@@ -2673,7 +2705,7 @@
           "nav": 93475.86300317592
         }
       ],
-      "note": "Campaña diaria prospectiva desde la señal del 09/10/2026. Fills simulados en la siguiente apertura, NAV al cierre y cierre semanal. No hereda el NAV de la campaña de liquidación diferida ni reconstruye compras pasadas. AVISO AUDITORÍA: 1 ventas semanales estimadas con cierre histórico (2026-11-13), sin cotización intradía observada al ejecutar. NAV histórico conservado; rentabilidad NO certificada como operativa prospectiva observada. Última valoración confirmada: 2026-12-04.",
+      "note": "Campaña diaria prospectiva desde la señal del 09/10/2026. Fills simulados en la siguiente apertura, NAV al cierre y cierre semanal. No hereda el NAV de la campaña de liquidación diferida ni reconstruye compras pasadas. AVISO AUDITORÍA: 1 ventas semanales estimadas con cierre histórico (2026-11-13), sin cotización intradía observada al ejecutar. NAV histórico conservado; rentabilidad NO certificada como operativa prospectiva observada. Última valoración confirmada: 2026-12-04. Fuente común en cuarentena para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
       "positions": [
         {
           "ticker": "SPY",
@@ -2701,10 +2733,15 @@
         "first_trading_session": "2026-11-05",
         "registered_at_utc": "2026-11-04T18:03:52+00:00"
       },
+      "source_quarantine_sessions": [
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04"
+      ],
       "comparison_eligible": false,
       "comparison_universe_id": null,
       "comparison_universe_symbols": null,
-      "comparison_exclusion_reason": "Ventas semanales posteriores al corte ejecutadas solo en simulación de cierre histórico; no hay evidencia de ejecución intradía prospectiva",
+      "comparison_exclusion_reason": "Fuente común en cuarentena; impacto en la cartera pendiente de revisión",
       "risk_observations": 40,
       "annualized_volatility_pct": 15.579184,
       "max_drawdown_pct": -7.682816,
@@ -2951,7 +2988,7 @@
           "nav": 103309.52823714234
         }
       ],
-      "note": "Campaña diaria prospectiva desde la señal del 09/10/2026. Fills simulados en la siguiente apertura, NAV al cierre y cierre semanal. No hereda el NAV de la campaña de liquidación diferida ni reconstruye compras pasadas. AVISO AUDITORÍA: 1 ventas semanales estimadas con cierre histórico (2026-11-13), sin cotización intradía observada al ejecutar. NAV histórico conservado; rentabilidad NO certificada como operativa prospectiva observada. Última valoración confirmada: 2026-12-04.",
+      "note": "Campaña diaria prospectiva desde la señal del 09/10/2026. Fills simulados en la siguiente apertura, NAV al cierre y cierre semanal. No hereda el NAV de la campaña de liquidación diferida ni reconstruye compras pasadas. AVISO AUDITORÍA: 1 ventas semanales estimadas con cierre histórico (2026-11-13), sin cotización intradía observada al ejecutar. NAV histórico conservado; rentabilidad NO certificada como operativa prospectiva observada. Última valoración confirmada: 2026-12-04. Fuente común en cuarentena para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
       "positions": [
         {
           "ticker": "RSP",
@@ -2979,10 +3016,15 @@
         "first_trading_session": "2026-11-05",
         "registered_at_utc": "2026-11-04T18:03:52+00:00"
       },
+      "source_quarantine_sessions": [
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04"
+      ],
       "comparison_eligible": false,
       "comparison_universe_id": null,
       "comparison_universe_symbols": null,
-      "comparison_exclusion_reason": "Ventas semanales posteriores al corte ejecutadas solo en simulación de cierre histórico; no hay evidencia de ejecución intradía prospectiva",
+      "comparison_exclusion_reason": "Fuente común en cuarentena; impacto en la cartera pendiente de revisión",
       "risk_observations": 40,
       "annualized_volatility_pct": 12.216497,
       "max_drawdown_pct": -3.237079,
@@ -3229,7 +3271,7 @@
           "nav": 80911.6748414605
         }
       ],
-      "note": "Campaña diaria prospectiva desde la señal del 09/10/2026. Fills simulados en la siguiente apertura, NAV al cierre y cierre semanal. No hereda el NAV de la campaña de liquidación diferida ni reconstruye compras pasadas. AVISO AUDITORÍA: 2 ventas semanales estimadas con cierre histórico (2026-11-13), sin cotización intradía observada al ejecutar. NAV histórico conservado; rentabilidad NO certificada como operativa prospectiva observada.",
+      "note": "Campaña diaria prospectiva desde la señal del 09/10/2026. Fills simulados en la siguiente apertura, NAV al cierre y cierre semanal. No hereda el NAV de la campaña de liquidación diferida ni reconstruye compras pasadas. AVISO AUDITORÍA: 2 ventas semanales estimadas con cierre histórico (2026-11-13), sin cotización intradía observada al ejecutar. NAV histórico conservado; rentabilidad NO certificada como operativa prospectiva observada. Fuente común en cuarentena para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
       "positions": [],
       "activity_state": "cash",
       "activity_label": "Sin compras · en efectivo · Inactividad sin operaciones: 2026-11-03, 2026-11-04 · Reanudación desde apertura: 2026-11-05",
@@ -3250,10 +3292,15 @@
         "first_trading_session": "2026-11-05",
         "registered_at_utc": "2026-11-04T18:03:52+00:00"
       },
+      "source_quarantine_sessions": [
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04"
+      ],
       "comparison_eligible": false,
       "comparison_universe_id": null,
       "comparison_universe_symbols": null,
-      "comparison_exclusion_reason": "Ventas semanales posteriores al corte ejecutadas solo en simulación de cierre histórico; no hay evidencia de ejecución intradía prospectiva",
+      "comparison_exclusion_reason": "Fuente común en cuarentena; impacto en la cartera pendiente de revisión",
       "risk_observations": 40,
       "annualized_volatility_pct": 30.658552,
       "max_drawdown_pct": -21.682197,
@@ -3498,7 +3545,7 @@
           "nav": 105774.09443412113
         }
       ],
-      "note": "Campaña diaria prospectiva desde la señal del 09/10/2026. Fills simulados en la siguiente apertura, NAV al cierre y cierre semanal. No hereda el NAV de la campaña de liquidación diferida ni reconstruye compras pasadas. AVISO AUDITORÍA: 10 ventas semanales estimadas con cierre histórico (2026-11-13), sin cotización intradía observada al ejecutar. NAV histórico conservado; rentabilidad NO certificada como operativa prospectiva observada.",
+      "note": "Campaña diaria prospectiva desde la señal del 09/10/2026. Fills simulados en la siguiente apertura, NAV al cierre y cierre semanal. No hereda el NAV de la campaña de liquidación diferida ni reconstruye compras pasadas. AVISO AUDITORÍA: 10 ventas semanales estimadas con cierre histórico (2026-11-13), sin cotización intradía observada al ejecutar. NAV histórico conservado; rentabilidad NO certificada como operativa prospectiva observada. Fuente común en cuarentena para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
       "positions": [],
       "activity_state": "cash",
       "activity_label": "Sin compras · en efectivo · Inactividad sin operaciones: 2026-11-03, 2026-11-04 · Reanudación desde apertura: 2026-11-05",
@@ -3519,10 +3566,15 @@
         "first_trading_session": "2026-11-05",
         "registered_at_utc": "2026-11-04T18:03:52+00:00"
       },
+      "source_quarantine_sessions": [
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04"
+      ],
       "comparison_eligible": false,
       "comparison_universe_id": null,
       "comparison_universe_symbols": null,
-      "comparison_exclusion_reason": "Ventas semanales posteriores al corte ejecutadas solo en simulación de cierre histórico; no hay evidencia de ejecución intradía prospectiva",
+      "comparison_exclusion_reason": "Fuente común en cuarentena; impacto en la cartera pendiente de revisión",
       "risk_observations": 40,
       "annualized_volatility_pct": 12.548817,
       "max_drawdown_pct": -2.28747,
@@ -3767,7 +3819,7 @@
           "nav": 78399.13592403529
         }
       ],
-      "note": "Campaña diaria prospectiva desde la señal del 09/10/2026. Fills simulados en la siguiente apertura, NAV al cierre y cierre semanal. No hereda el NAV de la campaña de liquidación diferida ni reconstruye compras pasadas. Última valoración confirmada: 2026-12-04.",
+      "note": "Campaña diaria prospectiva desde la señal del 09/10/2026. Fills simulados en la siguiente apertura, NAV al cierre y cierre semanal. No hereda el NAV de la campaña de liquidación diferida ni reconstruye compras pasadas. Última valoración confirmada: 2026-12-04. Fuente común en cuarentena para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
       "positions": [
         {
           "ticker": "ADI",
@@ -3846,10 +3898,15 @@
         "first_trading_session": "2026-11-05",
         "registered_at_utc": "2026-11-04T18:03:52+00:00"
       },
+      "source_quarantine_sessions": [
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04"
+      ],
       "comparison_eligible": false,
       "comparison_universe_id": null,
       "comparison_universe_symbols": null,
-      "comparison_exclusion_reason": "Valoración pausada: falta reconciliar cotizaciones o sesiones antes de comparar",
+      "comparison_exclusion_reason": "Fuente común en cuarentena; impacto en la cartera pendiente de revisión",
       "risk_observations": 40,
       "annualized_volatility_pct": 54.861578,
       "max_drawdown_pct": -29.052034,
@@ -4105,7 +4162,7 @@
           "nav": 78411.99358318685
         }
       ],
-      "note": "Campaña diaria prospectiva desde la señal del 09/10/2026. Fills simulados en la siguiente apertura, NAV al cierre y cierre semanal. No hereda el NAV de la campaña de liquidación diferida ni reconstruye compras pasadas. Última valoración confirmada: 2026-12-04.",
+      "note": "Campaña diaria prospectiva desde la señal del 09/10/2026. Fills simulados en la siguiente apertura, NAV al cierre y cierre semanal. No hereda el NAV de la campaña de liquidación diferida ni reconstruye compras pasadas. Última valoración confirmada: 2026-12-04. Fuente común en cuarentena para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
       "positions": [
         {
           "ticker": "AXON",
@@ -4184,10 +4241,15 @@
         "first_trading_session": "2026-11-05",
         "registered_at_utc": "2026-11-04T18:03:52+00:00"
       },
+      "source_quarantine_sessions": [
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04"
+      ],
       "comparison_eligible": false,
       "comparison_universe_id": null,
       "comparison_universe_symbols": null,
-      "comparison_exclusion_reason": "Valoración pausada: falta reconciliar cotizaciones o sesiones antes de comparar",
+      "comparison_exclusion_reason": "Fuente común en cuarentena; impacto en la cartera pendiente de revisión",
       "risk_observations": 40,
       "annualized_volatility_pct": 32.048205,
       "max_drawdown_pct": -24.759805,
@@ -4443,7 +4505,7 @@
           "nav": 94593.96531247371
         }
       ],
-      "note": "Campaña diaria prospectiva desde la señal del 09/10/2026. Fills simulados en la siguiente apertura, NAV al cierre y cierre semanal. No hereda el NAV de la campaña de liquidación diferida ni reconstruye compras pasadas. AVISO AUDITORÍA: 10 ventas semanales estimadas con cierre histórico (2026-11-13), sin cotización intradía observada al ejecutar. NAV histórico conservado; rentabilidad NO certificada como operativa prospectiva observada. Última valoración confirmada: 2026-12-04.",
+      "note": "Campaña diaria prospectiva desde la señal del 09/10/2026. Fills simulados en la siguiente apertura, NAV al cierre y cierre semanal. No hereda el NAV de la campaña de liquidación diferida ni reconstruye compras pasadas. AVISO AUDITORÍA: 10 ventas semanales estimadas con cierre histórico (2026-11-13), sin cotización intradía observada al ejecutar. NAV histórico conservado; rentabilidad NO certificada como operativa prospectiva observada. Última valoración confirmada: 2026-12-04. Fuente común en cuarentena para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
       "positions": [
         {
           "ticker": "COIN",
@@ -4516,10 +4578,15 @@
         "first_trading_session": "2026-11-05",
         "registered_at_utc": "2026-11-04T18:03:52+00:00"
       },
+      "source_quarantine_sessions": [
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04"
+      ],
       "comparison_eligible": false,
       "comparison_universe_id": null,
       "comparison_universe_symbols": null,
-      "comparison_exclusion_reason": "Ventas semanales posteriores al corte ejecutadas solo en simulación de cierre histórico; no hay evidencia de ejecución intradía prospectiva",
+      "comparison_exclusion_reason": "Fuente común en cuarentena; impacto en la cartera pendiente de revisión",
       "risk_observations": 40,
       "annualized_volatility_pct": 36.376587,
       "max_drawdown_pct": -8.534402,
@@ -4775,7 +4842,7 @@
           "nav": 82375.10197080528
         }
       ],
-      "note": "Campaña diaria prospectiva desde la señal del 09/10/2026. Fills simulados en la siguiente apertura, NAV al cierre y cierre semanal. No hereda el NAV de la campaña de liquidación diferida ni reconstruye compras pasadas. Última valoración confirmada: 2026-12-04.",
+      "note": "Campaña diaria prospectiva desde la señal del 09/10/2026. Fills simulados en la siguiente apertura, NAV al cierre y cierre semanal. No hereda el NAV de la campaña de liquidación diferida ni reconstruye compras pasadas. Última valoración confirmada: 2026-12-04. Fuente común en cuarentena para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
       "positions": [
         {
           "ticker": "ACN",
@@ -4854,10 +4921,15 @@
         "first_trading_session": "2026-11-05",
         "registered_at_utc": "2026-11-04T18:03:52+00:00"
       },
+      "source_quarantine_sessions": [
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04"
+      ],
       "comparison_eligible": false,
       "comparison_universe_id": null,
       "comparison_universe_symbols": null,
-      "comparison_exclusion_reason": "Valoración pausada: falta reconciliar cotizaciones o sesiones antes de comparar",
+      "comparison_exclusion_reason": "Fuente común en cuarentena; impacto en la cartera pendiente de revisión",
       "risk_observations": 40,
       "annualized_volatility_pct": 34.531767,
       "max_drawdown_pct": -23.223616,
@@ -5113,7 +5185,7 @@
           "nav": 85193.65861486265
         }
       ],
-      "note": "Campaña diaria prospectiva desde la señal del 09/10/2026. Fills simulados en la siguiente apertura, NAV al cierre y cierre semanal. No hereda el NAV de la campaña de liquidación diferida ni reconstruye compras pasadas. AVISO AUDITORÍA: 10 ventas semanales estimadas con cierre histórico (2026-11-13), sin cotización intradía observada al ejecutar. NAV histórico conservado; rentabilidad NO certificada como operativa prospectiva observada. Última valoración confirmada: 2026-12-04.",
+      "note": "Campaña diaria prospectiva desde la señal del 09/10/2026. Fills simulados en la siguiente apertura, NAV al cierre y cierre semanal. No hereda el NAV de la campaña de liquidación diferida ni reconstruye compras pasadas. AVISO AUDITORÍA: 10 ventas semanales estimadas con cierre histórico (2026-11-13), sin cotización intradía observada al ejecutar. NAV histórico conservado; rentabilidad NO certificada como operativa prospectiva observada. Última valoración confirmada: 2026-12-04. Fuente común en cuarentena para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
       "positions": [
         {
           "ticker": "CRL",
@@ -5186,10 +5258,15 @@
         "first_trading_session": "2026-11-05",
         "registered_at_utc": "2026-11-04T18:03:52+00:00"
       },
+      "source_quarantine_sessions": [
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04"
+      ],
       "comparison_eligible": false,
       "comparison_universe_id": null,
       "comparison_universe_symbols": null,
-      "comparison_exclusion_reason": "Ventas semanales posteriores al corte ejecutadas solo en simulación de cierre histórico; no hay evidencia de ejecución intradía prospectiva",
+      "comparison_exclusion_reason": "Fuente común en cuarentena; impacto en la cartera pendiente de revisión",
       "risk_observations": 40,
       "annualized_volatility_pct": 35.863328,
       "max_drawdown_pct": -18.876976,
@@ -5336,7 +5413,7 @@
           "nav": 95694.57747087869
         }
       ],
-      "note": "TFG/AHP USD: posiciones paper observadas a la apertura; NAV solo desde cierres exactos verificados; stop semanal ejecutable en próxima apertura.",
+      "note": "TFG/AHP USD: posiciones paper observadas a la apertura; NAV solo desde cierres exactos verificados; stop semanal ejecutable en próxima apertura. Fuente común en cuarentena para 2026-12-02, 2026-12-03; impacto individual pendiente de revisión.",
       "activity_state": "active",
       "activity_label": "15 posiciones abiertas",
       "activity_tickers": [
@@ -5355,10 +5432,14 @@
       ],
       "open_positions_count": 15,
       "pending_orders_count": 0,
-      "comparison_eligible": true,
-      "comparison_universe_id": "SP500_2026-09-29_503",
-      "comparison_universe_symbols": 503,
-      "comparison_exclusion_reason": null,
+      "source_quarantine_sessions": [
+        "2026-12-02",
+        "2026-12-03"
+      ],
+      "comparison_eligible": false,
+      "comparison_universe_id": null,
+      "comparison_universe_symbols": null,
+      "comparison_exclusion_reason": "Fuente común en cuarentena; impacto en la cartera pendiente de revisión",
       "risk_observations": 13,
       "annualized_volatility_pct": 7.965748,
       "max_drawdown_pct": -4.741695,
@@ -5567,7 +5648,7 @@
           "nav": 101886.98838855575
         }
       ],
-      "note": "Capital Cycle v1: underinvestment multianual + calidad + valoración normalizada + confirmación 6/12 meses; rebalance mensual y fills next-open.",
+      "note": "Capital Cycle v1: underinvestment multianual + calidad + valoración normalizada + confirmación 6/12 meses; rebalance mensual y fills next-open. Fuente común en cuarentena para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
       "activity_state": "active",
       "activity_label": "12 posiciones abiertas",
       "activity_tickers": [
@@ -5586,10 +5667,15 @@
       ],
       "open_positions_count": 12,
       "pending_orders_count": 0,
-      "comparison_eligible": true,
-      "comparison_universe_id": "SP500_2026-09-29_503",
-      "comparison_universe_symbols": 503,
-      "comparison_exclusion_reason": null,
+      "source_quarantine_sessions": [
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04"
+      ],
+      "comparison_eligible": false,
+      "comparison_universe_id": null,
+      "comparison_universe_symbols": null,
+      "comparison_exclusion_reason": "Fuente común en cuarentena; impacto en la cartera pendiente de revisión",
       "risk_observations": 47,
       "annualized_volatility_pct": 20.148529,
       "max_drawdown_pct": -9.306956,
@@ -5794,7 +5880,7 @@
           "nav": 102726.44243743837
         }
       ],
-      "note": "Buy The Dip corpus v0: deep value + special situations; valoración, calidad, capital allocation, dislocación y catalizadores; decisión mensual y fills next-open.",
+      "note": "Buy The Dip corpus v0: deep value + special situations; valoración, calidad, capital allocation, dislocación y catalizadores; decisión mensual y fills next-open. Fuente común en cuarentena para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
       "activity_state": "active",
       "activity_label": "10 posiciones abiertas",
       "activity_tickers": [
@@ -5811,10 +5897,15 @@
       ],
       "open_positions_count": 10,
       "pending_orders_count": 0,
-      "comparison_eligible": true,
-      "comparison_universe_id": "SP500_2026-09-29_503",
-      "comparison_universe_symbols": 503,
-      "comparison_exclusion_reason": null,
+      "source_quarantine_sessions": [
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04"
+      ],
+      "comparison_eligible": false,
+      "comparison_universe_id": null,
+      "comparison_universe_symbols": null,
+      "comparison_exclusion_reason": "Fuente común en cuarentena; impacto en la cartera pendiente de revisión",
       "risk_observations": 46,
       "annualized_volatility_pct": 24.985149,
       "max_drawdown_pct": -12.222445,
@@ -5971,7 +6062,7 @@
           "nav": 100451.71131420572
         }
       ],
-      "note": "Campaña forward EUR: TimesFM 2.5, horizonte 5 sesiones, NAV EUR; referencia SPY EUR same-cohort.",
+      "note": "Campaña forward EUR: TimesFM 2.5, horizonte 5 sesiones, NAV EUR; referencia SPY EUR same-cohort. Fuente común en cuarentena para 2026-12-02, 2026-12-03; impacto individual pendiente de revisión.",
       "period_returns_pct": {
         "5_sessions": 0.0,
         "21_sessions": -3.181765,
@@ -6020,10 +6111,14 @@
       "activity_tickers": [],
       "open_positions_count": 0,
       "pending_orders_count": 0,
-      "comparison_eligible": true,
-      "comparison_universe_id": "SP500_2026-09-29_503",
-      "comparison_universe_symbols": 503,
-      "comparison_exclusion_reason": null,
+      "source_quarantine_sessions": [
+        "2026-12-02",
+        "2026-12-03"
+      ],
+      "comparison_eligible": false,
+      "comparison_universe_id": null,
+      "comparison_universe_symbols": null,
+      "comparison_exclusion_reason": "Fuente común en cuarentena; impacto en la cartera pendiente de revisión",
       "risk_observations": 34,
       "annualized_volatility_pct": 18.576151,
       "max_drawdown_pct": -5.289539,
@@ -6180,7 +6275,7 @@
           "nav": 99578.81139042621
         }
       ],
-      "note": "Campaña forward EUR: TimesFM 2.5, horizonte 5 sesiones, NAV EUR; referencia SPY EUR same-cohort.",
+      "note": "Campaña forward EUR: TimesFM 2.5, horizonte 5 sesiones, NAV EUR; referencia SPY EUR same-cohort. Fuente común en cuarentena para 2026-12-02, 2026-12-03; impacto individual pendiente de revisión.",
       "period_returns_pct": {
         "5_sessions": 3.458527,
         "21_sessions": 0.947722,
@@ -6231,10 +6326,14 @@
       ],
       "open_positions_count": 1,
       "pending_orders_count": 0,
-      "comparison_eligible": true,
-      "comparison_universe_id": "SP500_2026-09-29_503",
-      "comparison_universe_symbols": 503,
-      "comparison_exclusion_reason": null,
+      "source_quarantine_sessions": [
+        "2026-12-02",
+        "2026-12-03"
+      ],
+      "comparison_eligible": false,
+      "comparison_universe_id": null,
+      "comparison_universe_symbols": null,
+      "comparison_exclusion_reason": "Fuente común en cuarentena; impacto en la cartera pendiente de revisión",
       "risk_observations": 34,
       "annualized_volatility_pct": 21.843205,
       "max_drawdown_pct": -7.554691,
@@ -6412,7 +6511,7 @@
         "21_sessions": -1.759635,
         "63_sessions": null
       },
-      "note": "TimesFM 2.5: predicción de una sesión sobre el S&P 500 canónico; cartera intradía ficticia, EUR 100k, fills next-open, cierre del mismo día; referencia SPY EUR de misma cohorte.",
+      "note": "TimesFM 2.5: predicción de una sesión sobre el S&P 500 canónico; cartera intradía ficticia, EUR 100k, fills next-open, cierre del mismo día; referencia SPY EUR de misma cohorte. Fuente común en cuarentena para 2026-12-02, 2026-12-03; impacto individual pendiente de revisión.",
       "comparison_currency": "EUR",
       "comparison_reference": "timesfm_daily_spy_eur",
       "activity_state": "pending",
@@ -6422,10 +6521,14 @@
       ],
       "open_positions_count": 0,
       "pending_orders_count": 1,
-      "comparison_eligible": true,
-      "comparison_universe_id": "SP500_2026-09-29_503",
-      "comparison_universe_symbols": 503,
-      "comparison_exclusion_reason": null,
+      "source_quarantine_sessions": [
+        "2026-12-02",
+        "2026-12-03"
+      ],
+      "comparison_eligible": false,
+      "comparison_universe_id": null,
+      "comparison_universe_symbols": null,
+      "comparison_exclusion_reason": "Fuente común en cuarentena; impacto en la cartera pendiente de revisión",
       "risk_observations": 38,
       "annualized_volatility_pct": 8.864011,
       "max_drawdown_pct": -2.841353,
@@ -6603,7 +6706,7 @@
         "21_sessions": 0.954039,
         "63_sessions": null
       },
-      "note": "TimesFM 2.5: predicción de una sesión sobre el S&P 500 canónico; cartera intradía ficticia, EUR 100k, fills next-open, cierre del mismo día; referencia SPY EUR de misma cohorte.",
+      "note": "TimesFM 2.5: predicción de una sesión sobre el S&P 500 canónico; cartera intradía ficticia, EUR 100k, fills next-open, cierre del mismo día; referencia SPY EUR de misma cohorte. Fuente común en cuarentena para 2026-12-02, 2026-12-03; impacto individual pendiente de revisión.",
       "comparison_currency": "EUR",
       "comparison_reference": "timesfm_daily_spy_eur",
       "activity_state": "active",
@@ -6613,10 +6716,14 @@
       ],
       "open_positions_count": 1,
       "pending_orders_count": 0,
-      "comparison_eligible": true,
-      "comparison_universe_id": "SP500_2026-09-29_503",
-      "comparison_universe_symbols": 503,
-      "comparison_exclusion_reason": null,
+      "source_quarantine_sessions": [
+        "2026-12-02",
+        "2026-12-03"
+      ],
+      "comparison_eligible": false,
+      "comparison_universe_id": null,
+      "comparison_universe_symbols": null,
+      "comparison_exclusion_reason": "Fuente común en cuarentena; impacto en la cartera pendiente de revisión",
       "risk_observations": 38,
       "annualized_volatility_pct": 20.745901,
       "max_drawdown_pct": -7.874482,
@@ -8375,9 +8482,12 @@
     }
   ],
   "market_data": {
-    "age_seconds": 124,
-    "captured_at_utc": "2026-12-04T22:33:47+00:00",
-    "checked_at_utc": "2026-12-04T22:35:51.236295+00:00",
+    "age_seconds": null,
+    "captured_at_utc": null,
+    "checked_at_utc": "2026-12-04T22:37:35.916495+00:00",
+    "conflicting_symbols": [
+      "AES"
+    ],
     "consumers": {
       "buy_the_dip_strategy": {
         "ledger_status": "observed",
@@ -8482,127 +8592,126 @@
         "workflow_outcome": "success"
       }
     },
-    "coverage": {
-      "frozen_constituents_observed": 489,
-      "missing": 14,
-      "observed": 490,
-      "requested": 504
-    },
-    "effective_sha256": "b83038fd265034f2066158a855102e6194438fcc64d718ebffc48f6bccd4adab",
+    "coverage": null,
     "engine_health": "not_assessed",
     "expected_session": "2026-12-04",
     "market": "XNYS",
-    "missing_classification": {
-      "corporate_unavailable": {
-        "AVB": {
-          "effective": "2026-08-17",
-          "reason": "merger_of_equals",
-          "source": "https://investors.avalonbay.com/sec-filings/all-sec-filings/content/0001104659-26-097833/tm2623381d1_ex99-1.htm",
-          "successor": "VMRK"
-        },
-        "CTRA": {
-          "effective": "2026-05-07",
-          "reason": "acquired",
-          "source": "https://www.sec.gov/Archives/edgar/data/858470/000110465926057278/tm2613882d1_8k.htm",
-          "successor": "DVN"
-        },
-        "DAY": {
-          "effective": "2026-02-04",
-          "reason": "taken_private",
-          "source": "https://www.thomabravo.com/press-releases/thoma-bravo-completes-acquisition-of-dayforce"
-        },
-        "EA": {
-          "effective": "2026-08-04",
-          "reason": "taken_private",
-          "source": "https://www.ea.com/amp/news/ea-announces-completion-of-acquisition"
-        },
-        "EQR": {
-          "effective": "2026-08-18",
-          "reason": "merger_of_equals",
-          "source": "https://investors.avalonbay.com/sec-filings/all-sec-filings/content/0001104659-26-097833/tm2623381d1_ex99-1.htm",
-          "successor": "VMRK"
-        },
-        "HOLX": {
-          "effective": "2026-04-07",
-          "reason": "taken_private",
-          "source": "https://www.hologic.com/about/press-release/blackstone-and-tpg-complete-acquisition-hologic"
-        },
-        "IPG": {
-          "effective": "2025-11-26",
-          "reason": "acquired",
-          "source": "https://investor.omc.com/news/news-details/2025/Omnicom-Completes-Acquisition-of-Interpublic-Forming-the-Worlds-Leading-Marketing-and-Sales-Company-Built-for-Intelligent-Growth-in-the-Next-Era/default.aspx",
-          "successor": "OMC"
-        },
-        "K": {
-          "effective": "2025-12-11",
-          "reason": "taken_private",
-          "source": "https://www.mars.com/news-and-stories/press-releases-statements/mars-completes-acquisition-of-kellanova"
-        },
-        "KVUE": {
-          "effective": "2026-11-02",
-          "reason": "acquired",
-          "source": "https://www.sec.gov/Archives/edgar/data/55785/000110465926120990/tm2628636d1_8k.htm",
-          "successor": "KMB"
-        },
-        "TECH": {
-          "effective": "2026-12-02",
-          "reason": "taken_private",
-          "source": "https://www.sec.gov/Archives/edgar/data/842023/000114036126046493/ef20086889_8k.htm"
-        },
-        "WBA": {
-          "effective": "2025-08-28",
-          "reason": "taken_private",
-          "source": "https://www.sec.gov/Archives/edgar/data/1618921/000119312525190603/d87240d8k.htm"
-        },
-        "WBD": {
-          "effective": "2026-10-06",
-          "reason": "acquired",
-          "source": "https://www.sec.gov/Archives/edgar/data/2041610/000110465926113913/tm2626659d7_ex99-1.htm",
-          "successor": "SKYD"
-        }
-      },
-      "same_security_alias_pending": {},
-      "unclassified": [
-        "ADM",
-        "EXR"
-      ]
-    },
-    "missing_symbols": [
-      "ADM",
-      "AVB",
-      "CTRA",
-      "DAY",
-      "EA",
-      "EQR",
-      "EXR",
-      "HOLX",
-      "IPG",
-      "K",
-      "KVUE",
-      "TECH",
-      "WBA",
-      "WBD"
-    ],
+    "missing_symbols": null,
+    "pipeline_checked_at_utc": "2026-12-04T22:35:51.236295+00:00",
     "policy": "common_raw_daily_primary",
-    "recovered_bar_methods": {
-      "APO": "yahoo_regular_range_daily_ocv_v1",
-      "ATO": "yahoo_regular_range_daily_ocv_v1",
-      "CCI": "yahoo_regular_range_daily_ocv_v1",
-      "CVX": "yahoo_regular_range_daily_ocv_v1",
-      "DRI": "yahoo_regular_range_daily_ocv_v1",
-      "F": "yahoo_regular_range_daily_ocv_v1",
-      "MTB": "yahoo_regular_range_daily_ocv_v1",
-      "SJM": "yahoo_regular_range_daily_ocv_v1",
-      "SYF": "yahoo_regular_range_daily_ocv_v1",
-      "UDR": "yahoo_regular_range_daily_ocv_v1"
+    "prior_pipeline_source_status": "snapshot_verified",
+    "prior_source_observation": {
+      "captured_at_utc": "2026-12-04T22:33:47+00:00",
+      "coverage": {
+        "frozen_constituents_observed": 489,
+        "missing": 14,
+        "observed": 490,
+        "requested": 504
+      },
+      "effective_sha256": "b83038fd265034f2066158a855102e6194438fcc64d718ebffc48f6bccd4adab",
+      "missing_classification": {
+        "corporate_unavailable": {
+          "AVB": {
+            "effective": "2026-08-17",
+            "reason": "merger_of_equals",
+            "source": "https://investors.avalonbay.com/sec-filings/all-sec-filings/content/0001104659-26-097833/tm2623381d1_ex99-1.htm",
+            "successor": "VMRK"
+          },
+          "CTRA": {
+            "effective": "2026-05-07",
+            "reason": "acquired",
+            "source": "https://www.sec.gov/Archives/edgar/data/858470/000110465926057278/tm2613882d1_8k.htm",
+            "successor": "DVN"
+          },
+          "DAY": {
+            "effective": "2026-02-04",
+            "reason": "taken_private",
+            "source": "https://www.thomabravo.com/press-releases/thoma-bravo-completes-acquisition-of-dayforce"
+          },
+          "EA": {
+            "effective": "2026-08-04",
+            "reason": "taken_private",
+            "source": "https://www.ea.com/amp/news/ea-announces-completion-of-acquisition"
+          },
+          "EQR": {
+            "effective": "2026-08-18",
+            "reason": "merger_of_equals",
+            "source": "https://investors.avalonbay.com/sec-filings/all-sec-filings/content/0001104659-26-097833/tm2623381d1_ex99-1.htm",
+            "successor": "VMRK"
+          },
+          "HOLX": {
+            "effective": "2026-04-07",
+            "reason": "taken_private",
+            "source": "https://www.hologic.com/about/press-release/blackstone-and-tpg-complete-acquisition-hologic"
+          },
+          "IPG": {
+            "effective": "2025-11-26",
+            "reason": "acquired",
+            "source": "https://investor.omc.com/news/news-details/2025/Omnicom-Completes-Acquisition-of-Interpublic-Forming-the-Worlds-Leading-Marketing-and-Sales-Company-Built-for-Intelligent-Growth-in-the-Next-Era/default.aspx",
+            "successor": "OMC"
+          },
+          "K": {
+            "effective": "2025-12-11",
+            "reason": "taken_private",
+            "source": "https://www.mars.com/news-and-stories/press-releases-statements/mars-completes-acquisition-of-kellanova"
+          },
+          "KVUE": {
+            "effective": "2026-11-02",
+            "reason": "acquired",
+            "source": "https://www.sec.gov/Archives/edgar/data/55785/000110465926120990/tm2628636d1_8k.htm",
+            "successor": "KMB"
+          },
+          "TECH": {
+            "effective": "2026-12-02",
+            "reason": "taken_private",
+            "source": "https://www.sec.gov/Archives/edgar/data/842023/000114036126046493/ef20086889_8k.htm"
+          },
+          "WBA": {
+            "effective": "2025-08-28",
+            "reason": "taken_private",
+            "source": "https://www.sec.gov/Archives/edgar/data/1618921/000119312525190603/d87240d8k.htm"
+          },
+          "WBD": {
+            "effective": "2026-10-06",
+            "reason": "acquired",
+            "source": "https://www.sec.gov/Archives/edgar/data/2041610/000110465926113913/tm2626659d7_ex99-1.htm",
+            "successor": "SKYD"
+          }
+        },
+        "same_security_alias_pending": {},
+        "unclassified": [
+          "ADM",
+          "EXR"
+        ]
+      },
+      "missing_symbols": [
+        "ADM",
+        "AVB",
+        "CTRA",
+        "DAY",
+        "EA",
+        "EQR",
+        "EXR",
+        "HOLX",
+        "IPG",
+        "K",
+        "KVUE",
+        "TECH",
+        "WBA",
+        "WBD"
+      ],
+      "sha256": "a5fe2e5020504efe8a329306c5112ad04e8043687bcefc002afb3736bad8b432",
+      "status": "snapshot_verified"
     },
-    "revision_hashes": [
-      "b83038fd265034f2066158a855102e6194438fcc64d718ebffc48f6bccd4adab"
-    ],
+    "quarantined_base_sha256": "a5fe2e5020504efe8a329306c5112ad04e8043687bcefc002afb3736bad8b432",
+    "quarantined_effective_sha256": "b83038fd265034f2066158a855102e6194438fcc64d718ebffc48f6bccd4adab",
+    "reason": "confirmed_listing_suspension_conflicts_with_bar",
+    "reconciled_at_utc": "2026-12-04T22:37:35.916495+00:00",
+    "reconciliation_reason": "Issuer-confirmed AES suspension conflicts with a vendor bar; original snapshot and pipeline outcomes preserved",
     "run_id": "47438737490",
     "schema": "midas.xnys_source_health.v1",
-    "sha256": "a5fe2e5020504efe8a329306c5112ad04e8043687bcefc002afb3736bad8b432",
-    "status": "snapshot_verified",
+    "sha256": null,
+    "status": "snapshot_quarantined",
     "trigger_event": "workflow_dispatch"
   }
 }

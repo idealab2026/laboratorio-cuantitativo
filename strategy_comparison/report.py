@@ -186,7 +186,18 @@ def build(registry, paper_config, paper_state=None, legacy_state=None, now=None,
           tfg_config=None, tfg_state=None, capital_config=None, capital_state=None,
           btd_config=None, btd_state=None, weekly_daily_state=None,
           timesfm_config=None, timesfm_state=None, timesfm_daily_config=None, timesfm_daily_state=None,
-          classic_sp500_config=None, classic_sp500_state=None):
+          classic_sp500_config=None, classic_sp500_state=None, source_quarantine=None):
+    quarantine_days = []
+    if source_quarantine is not None:
+        if (source_quarantine.get("schema") != "midas.source_quarantine.v1" or
+                source_quarantine.get("status") != "open" or
+                not isinstance(source_quarantine.get("sessions"), list)):
+            raise ValueError("Invalid source quarantine record")
+        for entry in source_quarantine["sessions"]:
+            day = entry.get("session") if isinstance(entry, dict) else None
+            if not isinstance(day, str) or len(day) != 10:
+                raise ValueError("Invalid source quarantine session")
+            quarantine_days.append(day)
     if registry.get("schema_version") != 1:
         raise ValueError("Versión de registro no válida")
     paper_names = registry.get("paper_tracks", {})
@@ -820,6 +831,17 @@ def build(registry, paper_config, paper_state=None, legacy_state=None, now=None,
             eligible = False
             reason = ("Ventas semanales posteriores al corte ejecutadas solo en simulación"
                       " de cierre histórico; no hay evidencia de ejecución intradía prospectiva")
+        first, last = row.get("first_session"), row.get("last_session")
+        affected = [day for day in quarantine_days if isinstance(first, str) and
+                    isinstance(last, str) and first <= day <= last]
+        if affected and (eligible or row.get("classic_sp500_cohort") or group in {
+                "weekly_ml_demo", "tfg_demo_adaptado", "capital_cycle_demo", "buy_the_dip_demo",
+                "timesfm_demo", "timesfm_daily_demo"}):
+            row["source_quarantine_sessions"] = affected
+            row["note"] += (" Fuente común en cuarentena para " + ", ".join(affected) +
+                            "; impacto individual pendiente de revisión.")
+            eligible = False
+            reason = "Fuente común en cuarentena; impacto en la cartera pendiente de revisión"
         row["comparison_eligible"] = eligible
         row["comparison_universe_id"] = "SP500_2026-09-29_503" if eligible else None
         row["comparison_universe_symbols"] = 503 if eligible else None
@@ -940,7 +962,8 @@ def main(argv=None):
                     timesfm_daily_config=_read(args.timesfm_daily_config) if args.timesfm_daily_config and Path(args.timesfm_daily_config).exists() else None,
                     timesfm_daily_state=_read(args.timesfm_daily_state, optional=True) if args.timesfm_daily_state else None,
                     classic_sp500_config=_read(args.classic_sp500_config) if args.classic_sp500_config and Path(args.classic_sp500_config).exists() else None,
-                    classic_sp500_state=_read(args.classic_sp500_state, optional=True) if args.classic_sp500_state else None)
+                    classic_sp500_state=_read(args.classic_sp500_state, optional=True) if args.classic_sp500_state else None,
+                    source_quarantine=_read("market_data/source_quarantine.json", optional=True))
     # Preserve each original cohort as its own dated curve and file identity.
     # The strategy row above reads only the canonical active cohort.
     report["genetic_cohorts"] = [cohort_report(path, label, active) for path, label, active in (

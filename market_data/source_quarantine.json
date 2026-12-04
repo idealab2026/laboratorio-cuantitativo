@@ -1,0 +1,33 @@
+{
+  "opened_at_utc": "2026-12-04T22:35:19+00:00",
+  "reason": "Provider bars conflict with confirmed pre-open listing suspensions; consumer impact requires independent review.",
+  "schema": "midas.source_quarantine.v1",
+  "sessions": [
+    {
+      "conflicting_symbols": [
+        "TECH"
+      ],
+      "session": "2026-12-02",
+      "snapshot_sha256": "364b1f69fa02bbaa5384c2bbaec7b46285da319f6f44f4a79e779aef1de71669"
+    },
+    {
+      "conflicting_symbols": [
+        "AES"
+      ],
+      "session": "2026-12-03",
+      "snapshot_sha256": "46a286b475e296f2f1bf2a024e5836102419c39e9d9dc7002b822a108be0fd01"
+    },
+    {
+      "conflicting_symbols": [
+        "AES"
+      ],
+      "session": "2026-12-04",
+      "snapshot_sha256": "a5fe2e5020504efe8a329306c5112ad04e8043687bcefc002afb3736bad8b432"
+    }
+  ],
+  "sources": {
+    "AES": "https://www.sec.gov/Archives/edgar/data/874761/000114036126046489/ef20086798_8k.htm",
+    "TECH": "https://www.nasdaqtrader.com/TraderNews.aspx?id=ECA2026-890"
+  },
+  "status": "open"
+}

@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from market_data.snapshot import load_snapshot, snapshot_path
-from market_data.revisions import load_effective
+from market_data.revisions import SuspendedListingConflict, load_effective
 
 
 def classify_missing(session, missing):
@@ -57,6 +57,10 @@ def inspect_source(root: Path, session: str, *, now=None) -> dict:
             raise ValueError("Capture timestamp is in the future")
         if (now - _stamp(effective["last_captured_at_utc"])).total_seconds() < 0:
             raise ValueError("Revision timestamp is in the future")
+    except SuspendedListingConflict as exc:
+        return {**result, "status": "snapshot_quarantined",
+                "reason": "confirmed_listing_suspension_conflicts_with_bar",
+                "conflicting_symbols": list(exc.symbols)}
     except (ValueError, OSError, KeyError, TypeError, AttributeError):
         return {**result, "status": "snapshot_rejected"}
     return {**result, "status": "snapshot_verified",

@@ -12,6 +12,21 @@ from market_data.snapshot import _digest, load_snapshot, normalize_bar, provider
 
 SCHEMA = "midas.xnys_missing_revision.v1"
 
+# Both listings were halted before the 2-Dec opening on completion of their
+# cash mergers. A same-symbol vendor row after that point is not evidence of
+# a tradable XNYS/Nasdaq bar, even when its OHLC/date fields look valid.
+# AES: https://www.sec.gov/Archives/edgar/data/874761/000114036126046489/ef20086798_8k.htm
+# TECH: https://www.nasdaqtrader.com/TraderNews.aspx?id=ECA2026-890
+SUSPENDED = {"AES": "2026-12-02", "TECH": "2026-12-02"}
+
+
+class SuspendedListingConflict(ValueError):
+    def __init__(self, session, symbols):
+        self.session = session
+        self.symbols = tuple(sorted(symbols))
+        super().__init__("Source contains bars after confirmed listing suspension: " +
+                         session + " " + ",".join(self.symbols))
+
 
 def _timestamp(text):
     stamp = datetime.fromisoformat(text.replace("Z", "+00:00"))
@@ -97,6 +112,12 @@ def load_effective(root, session):
         used.append(head)
     if len(used) != len(records):
         raise ValueError("Unlinked source revision")
+    conflicts = [symbol for symbol, first_day in SUSPENDED.items()
+                 if session >= first_day and symbol in bars]
+    if conflicts:
+        # Do not silently drop a row or change the meaning of the recorded
+        # source hash. The immutable capture remains available for audit.
+        raise SuspendedListingConflict(session, conflicts)
     return {"base": base, "bars": bars, "missing": missing,
             "effective_sha256": head, "revision_hashes": used,
             "last_captured_at_utc": timestamp.isoformat(), "observation_methods": methods}

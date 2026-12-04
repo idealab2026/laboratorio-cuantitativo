@@ -507,6 +507,20 @@ class ReportTests(unittest.TestCase):
         self.assertIn("Valoración pausada", paused_row["comparison_exclusion_reason"])
         unaffected = next(r for r in out["tracks"] if r["id"] == "classic_sp500_benchmark_spy")
         self.assertTrue(unaffected["comparison_eligible"])
+        incident = {"schema": "midas.source_quarantine.v1", "status": "open",
+                    "sessions": [{"session": "2026-11-02"}]}
+        quarantined = build(self.registry, self.config, now=self.now,
+                            classic_sp500_config=conf, classic_sp500_state=state,
+                            source_quarantine=incident)
+        benchmark = next(r for r in quarantined["tracks"] if r["id"] == "classic_sp500_benchmark_spy")
+        self.assertFalse(benchmark["comparison_eligible"])
+        self.assertEqual(benchmark["source_quarantine_sessions"], ["2026-11-02"])
+        self.assertIn("pendiente de revisión", benchmark["comparison_exclusion_reason"])
+        incident["status"] = "resolved"
+        with self.assertRaisesRegex(ValueError, "quarantine"):
+            build(self.registry, self.config, now=self.now,
+                  classic_sp500_config=conf, classic_sp500_state=state,
+                  source_quarantine=incident)
 
     def test_classic_late_reconciliation_is_public_and_mixed_orders_are_not_all_buys(self):
         conf = {"name": "MIDAS_classic_SP500_forward_2026",
