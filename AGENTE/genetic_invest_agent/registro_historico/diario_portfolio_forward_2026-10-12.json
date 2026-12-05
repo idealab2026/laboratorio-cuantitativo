@@ -1,5 +1,5 @@
 {
-  "cash": 40728.047980382245,
+  "cash": 40776.74699049225,
   "equity_history": {
     "2026-10-12": 100000.0,
     "2026-10-13": 99740.79683014771,
@@ -38,7 +38,8 @@
     "2026-11-30": 105909.67830589094,
     "2026-12-01": 106064.42890061383,
     "2026-12-02": 106574.98067191194,
-    "2026-12-03": 105866.52717185003
+    "2026-12-03": 105866.52717185003,
+    "2026-12-04": 106146.64509988886
   },
   "equity_provenance": {
     "2026-10-29": {
@@ -196,7 +197,7 @@
     "2026-12-02"
   ],
   "initial_capital": 100000.0,
-  "last_session": "2026-12-03",
+  "last_session": "2026-12-04",
   "model": "next_open_raw_ohlc_v1",
   "outage_control": {
     "previous_last_session": "2026-11-30",
@@ -296,6 +297,18 @@
     },
     {
       "date": "2026-12-03",
+      "type": "unexecuted_intraday_level",
+      "ticker": "NDAQ",
+      "reason": "daily_extreme_not_a_causal_fill"
+    },
+    {
+      "date": "2026-12-04",
+      "type": "observed_dividend",
+      "ticker": "NDAQ",
+      "gross_usd": 48.69901011
+    },
+    {
+      "date": "2026-12-04",
       "type": "unexecuted_intraday_level",
       "ticker": "NDAQ",
       "reason": "daily_extreme_not_a_causal_fill"
