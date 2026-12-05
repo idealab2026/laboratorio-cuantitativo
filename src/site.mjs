@@ -786,7 +786,7 @@ function gsTradingFeed(feed,doc,day){
  for(const [id,b] of Object.entries(doc.books)){
   const signals=[],executions=b.trades.filter(t=>t.date===day).map(t=>({
    ticker:t.ticker,action:t.shares>0?"buy":"sell",price:t.price,quantity:Math.abs(t.shares),
-   target_weight:null,limit_price:null,gs_paper:true,fee:t.fee
+   target_weight:null,limit_price:null,gs_paper:true,gs_execution:t.execution,fee:t.fee
   }));
   tracks[id]={label:b.name,currency:"USD",session:b.history.some(p=>p.date===day)?day:b.last_session,
    status:b.status==="blocked"?"paused":"recorded",signals,executions,gs_paper:true};
@@ -975,7 +975,9 @@ function deskAuditedFill(item,day){
 }
 function deskRowState(item,phase){
  if(item.gs_paper)return phase==="fills"?
-  {label:"Apertura OHLC simulada",tone:"recorded",detail:"Registrada al cierre; no fill observado ni operación de bróker"}:
+  (item.gs_execution==="forward_observed_paper"?
+   {label:"Ejecutada en paper",tone:"recorded",detail:"Cotización observada durante la ventana de apertura; no es una operación de bróker"}:
+   {label:"Apertura OHLC simulada",tone:"recorded",detail:"Registrada al cierre; no fill observado ni operación de bróker"}):
   {label:"Peso objetivo GS Quant",tone:"info",detail:"Objetivo firmado; no cantidad, precio ni orden ejecutada"};
  if(phase==="fills")return {label:"Ejecutada en paper",tone:"recorded",detail:"No es una operación en un bróker"};
  if(phase==="signals")return {label:"Señal registrada",tone:"info",
@@ -1435,12 +1437,12 @@ function gsTerminalHTML(){
  const fills=deskActivity(feed,day,filter,"fills",slots);
  const next=deskActivity(feed,day,filter,"next",slots);
  return '<section class="btd-health"><h3>'+esc(id+" · "+book.name)+'</h3>'+
-  '<p>Señales y movimientos del diario GS Quant. Las operaciones históricas OHLC son simuladas; desde el 4 de diciembre se cancelan las aperturas no observadas.</p>'+
+  '<p>Señales y movimientos del diario GS Quant. Las operaciones históricas OHLC son simuladas; las nuevas ejecuciones paper requieren una cotización observada.</p>'+
   '<p>'+esc(gsOpeningOutcome(book))+'</p>'+
   '<p>Última valoración: '+esc(book.last_session||"N/D")+' · '+esc(book.history.at(-1)?.nav??"N/D")+' USD · '+Object.keys(book.positions).length+' posiciones.</p></section>'+
   '<h3>Objetivos de apertura · '+esc(shortPaperDate(day))+'</h3>'+
   (targets.orders.length?deskSignalTable(targets.orders,"opening",plan,day,plan?.previous_session||day):'<p>Sin objetivos publicados.</p>')+
-  '<h3>Ejecuciones simuladas de la sesión</h3>'+
+  '<h3>Operaciones paper de la sesión</h3>'+
   (fills.orders.length?deskSignalTable(fills.orders,"fills",plan,day,day):'<p>Sin movimientos registrados para esta sesión.</p>')+
   '<h3>Objetivos de la siguiente apertura</h3>'+
   (next.orders.length?deskSignalTable(next.orders,"next",next.plan,next.target,day):'<p>Sin próxima señal publicada.</p>');
@@ -2296,13 +2298,17 @@ function fullRosterRows(){
 
 function gsOpeningOutcome(book){
  const last=book.history.at(-1),o=last?.opening_execution;
+ const observed=Object.entries(book.forward_executions||{}).sort(([a],[b])=>b.localeCompare(a))[0];
+ if(observed&&(!last||observed[0]>last.date))
+  return "Apertura observada en paper · "+observed[1].fills_count+" movimientos · "+observed[0];
  if(!o)return "Sin resultado de apertura acreditado";
  if(o.status==="cancelled"){
   const missing=o.missing_symbols||[],splits=o.split_symbols||[];
-  const reason=[o.reason==="no_observed_open_execution"?"sin ejecución observada":"",missing.length?"sin cotización: "+missing.join(", "):"",splits.length?"split: "+splits.join(", "):""].filter(Boolean).join(" · ");
+  const reason=[o.reason==="no_observed_open_execution"?"sin ejecución observada":"",o.reason==="expired_window_mark_only"?"ventana de apertura vencida":"",missing.length?"sin cotización: "+missing.join(", "):"",splits.length?"split: "+splits.join(", "):""].filter(Boolean).join(" · ");
   return "Apertura cancelada · "+last.date+(reason?" · "+reason:"");
  }
  if(o.status==="simulated")return "Apertura simulada · "+o.fills+" movimientos · "+last.date;
+ if(o.status==="observed")return "Apertura observada en paper · "+o.fills+" movimientos · "+last.date;
  if(o.status==="no_change")return "Apertura sin cambios · "+last.date;
  if(o.status==="no_pending_order")return "Sin orden de apertura · "+last.date;
  return "Resultado de apertura no verificable";
@@ -2324,8 +2330,24 @@ function gsQuantCohort(){
    (daily===null?"N/D":pctText(daily))+'</td></tr>';
  }).join("");
  return '<section class="competition-phase-notice"><strong>GS Quant · nueva cohorte prospectiva</strong>'+
-  '<span>5 estrategias independientes + SPY. Capital virtual de 100.000 USD cada una; inicio 25/11/2026. Históricamente se simularon aperturas con OHLC; desde el 4/12 las órdenes sin ejecución observada se cancelan. La integración con ejecución observada está pendiente. Comparación separada por fecha y política de ejecución.</span></section>'+
+  '<span>5 estrategias independientes + SPY. Capital virtual de 100.000 USD cada una; inicio 25/11/2026. Las aperturas históricas OHLC son simuladas. Las nuevas operaciones paper requieren cotizaciones observadas; si faltan, se cancela la apertura. Comparación separada por fecha y política de ejecución.</span></section>'+
   '<div class="table-scroll table-compact"><table><thead><tr><th>Estrategia</th><th>Actividad</th><th>Último cierre</th><th>Posiciones</th><th>Operaciones</th><th>Rent. acumulada</th><th>Rent. día</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+}
+function validGSOpening(o){
+ if(!o||!["cancelled","simulated","observed","no_change","no_pending_order"].includes(o.status)||
+    !Number.isInteger(o.fills)||o.fills<0||!Number.isInteger(o.target_count)||o.target_count<0)return false;
+ if(o.status==="simulated"&&o.fills===0)return false;
+ if(!["simulated","observed"].includes(o.status)&&o.fills!==0)return false;
+ if(o.status==="observed"&&(!/^[a-f0-9]{64}$/.test(o.lock_sha256||"")||
+                            !/^[a-f0-9]{64}$/.test(o.signal_sha256||"")))return false;
+ if(o.status==="cancelled"){
+  const missing=o.missing_symbols??[],splits=o.split_symbols??[];
+  if(!Array.isArray(missing)||!Array.isArray(splits)||
+     ![...missing,...splits].every(t=>typeof t==="string"))return false;
+  if(!missing.length&&!splits.length&&
+     !["no_observed_open_execution","expired_window_mark_only"].includes(o.reason))return false;
+ }
+ return true;
 }
 let gsQuantRequest=null;
 async function loadGSQuantPaper(){
@@ -2348,12 +2370,12 @@ async function loadGSQuantPaper(){
     const o=p.opening_execution;
     // The inaugural NAV predates the new field; never invent its outcome.
     if(o===undefined&&p.date===doc.campaign_start)continue;
-    if(!o||!["cancelled","simulated","no_change","no_pending_order"].includes(o.status)||
-       !Number.isInteger(o.fills)||o.fills<0||!Number.isInteger(o.target_count)||o.target_count<0||
-       (o.status==="simulated"?o.fills===0:o.fills!==0)||
-       (o.status==="cancelled"&&(!Array.isArray(o.missing_symbols)||!Array.isArray(o.split_symbols)||
-        ![...o.missing_symbols,...o.split_symbols].every(t=>typeof t==="string")||
-        o.missing_symbols.length+o.split_symbols.length===0)))throw Error("Invalid opening outcome");
+    if(!validGSOpening(o))throw Error("Invalid opening outcome");
+    if(o.status==="observed"){
+     const marker=b.forward_executions?.[p.date];
+     if(!marker||marker.lock_sha256!==o.lock_sha256||marker.signal_sha256!==o.signal_sha256||
+        marker.fills_count!==o.fills)throw Error("Opening observation lacks journal evidence");
+    }
    }
   }
   state.gsQuantPaper=doc;

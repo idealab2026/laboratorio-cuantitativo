@@ -206,10 +206,13 @@ siguiente que fije el calendario XNYS. Workflow aislado consume la fuente
 común, con dos respaldos nocturnos y exclusión mutua del writer.
 
 Desde la sesión del 4 de diciembre, la cohorte conserva las simulaciones
-históricas ya registradas, pero cancela los rebalanceos sin ejecución de
-apertura observada. Sigue valorando las posiciones existentes y preparando
-señales; la integración de estas órdenes con observaciones prospectivas sigue
-pendiente. No interpretar una señal como operación ejecutada.
+históricas ya registradas y cancela los rebalanceos sin ejecución de apertura
+observada. El reloj compartido puede ahora congelar decisiones GS anteriores a
+la apertura y registrar rebalanceos paper a partir de cotizaciones frescas,
+con costes y posiciones cortas simuladas. El calendario, el límite de consultas
+y la disponibilidad de cotizaciones pueden impedir la ejecución. Los dividendos
+corresponden a las posiciones del cierre anterior, incluso si se rebalancea a la
+apertura. Una señal o un precio observado sin liquidación no es una operación.
 
 ### GS Quant: trazabilidad de apertura y sesión reducida (26/11/2026)
 

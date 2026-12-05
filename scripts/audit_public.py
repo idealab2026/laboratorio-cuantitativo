@@ -81,6 +81,7 @@ REPOSITORY |= {
 }
 # Exact, independent, virtual-capital cohort; no provider data files or credentials.
 REPOSITORY |= {"scripts/gs_quant_paper.py", "scripts/test_gs_quant_paper.py",
+               "scripts/forward_gs_quant_settlement.py", "scripts/test_forward_gs_quant_settlement.py",
                ".github/workflows/gs_quant_paper.yml", "data/gs-quant-paper.json"}
 # Repository-only market source evidence and the pull-request contract check.
 # Neither file is included in the static Pages release.

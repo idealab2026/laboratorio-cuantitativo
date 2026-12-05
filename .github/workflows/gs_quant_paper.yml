@@ -17,7 +17,8 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: midas-gs-quant-research-single-writer
+  # Serialize the nightly marks and the shared observed-opening writer.
+  group: midas-clock-production
   cancel-in-progress: false
 jobs:
   cohort:
