@@ -103,7 +103,8 @@ def run(config_path, output_dir, now=None):
     signal_path = output / "signals" / f"{asof}.json"
     state_path = output / "ledger.json"
 
-    if signal_path.exists():
+    new_signal = not signal_path.exists()
+    if not new_signal:
         signal = _read(signal_path)
         if signal.get("asof") != asof:
             raise ValueError("Archivo de señal TFG inconsistente")
@@ -115,10 +116,13 @@ def run(config_path, output_dir, now=None):
         signal["config_hash"] = digest(config)
         signal["recorded_at_utc"] = datetime.now(timezone.utc).isoformat()
         signal["market_failures"] = failures
-        _write(signal_path, signal)
 
     state = _read(state_path) if state_path.exists() else None
     state, changed = advance(config, panel, signal, state)
+    # A rejected transition must not publish an orphan signal as though it
+    # were admitted to the ledger. Preserve existing signal files unchanged.
+    if new_signal:
+        _write(signal_path, signal)
     if changed or not state_path.exists():
         _write(state_path, state)
     _write_markdown(output / "latest.md", signal, state)

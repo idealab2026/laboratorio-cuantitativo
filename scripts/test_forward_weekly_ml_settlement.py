@@ -259,6 +259,48 @@ class ForwardWeeklyMLTests(unittest.TestCase):
         self.assertEqual(again, {})
         self.assertTrue(all(x["status"] == "already_settled" for x in evidence.values()))
 
+    def test_missed_friday_exit_can_unwind_on_monday_only_with_frozen_recovery(self):
+        from build_opening_plan import plan_track
+        self.open = datetime(2026, 12, 7, 14, 30, tzinfo=UTC)
+        self.market = {"session": "2026-12-07", "previous": "2026-12-04",
+                       "open": self.open, "close": self.open + timedelta(hours=6, minutes=30)}
+        self.now = self.market["close"] - timedelta(minutes=2)
+        self.state["last_session"] = "2026-12-04"
+        for slot, name in SLOTS.items():
+            book = self.state["strategies"][name]
+            book.update(cash=90000., nav=100000., positions={}, pending=[], events=[], trades=[],
+                        equity=[{"date": "2026-12-04", "nav": 100000.}])
+            if slot == "IL-024":
+                book["positions"] = {"AAPL": {"shares": 100., "entry_price": 100.,
+                    "entry_fee": 10., "entry_date": "2026-11-30", "signal_date": "2026-11-27"}}
+                book["paused_missing_quotes"] = {"date": "2026-12-04", "reason": "unobserved_weekly_exit",
+                    "missing_tickers": [], "missed_exit_sessions": ["2026-12-04"]}
+            self.tracks[slot] = plan_track(slot, book, "2026-12-07", "2026-12-04")
+        self.frozen_state = copy.deepcopy(self.state)
+        self.lock = clock_plan(self.open - timedelta(minutes=10), self.market, self.tracks, "b" * 40)
+        self.assertTrue(self.lock["slots"]["IL-024"]["weekly_recovery_exit_due"])
+        self.assertFalse(self.lock["slots"]["IL-024"]["orders"])
+        requested, _ = budgeted_quote_targets(self.lock, now=self.now, market=self.market)
+        self.assertEqual(requested, {"AAPL"})
+        # A stale quote cannot sell or clear the protective pause.
+        self.quotes = {"AAPL": {"price": 111., "quote_at_utc": self.open.isoformat(),
+                               "observed_at_utc": self.open.isoformat()}}
+        out, evidence = self.settle()
+        self.assertEqual(out, {})
+        self.assertEqual(evidence["IL-024"]["status"], "awaiting_verified_weekly_exit_quotes")
+        self.quotes["AAPL"].update(quote_at_utc=self.now.isoformat(), observed_at_utc=self.now.isoformat())
+        out, evidence = self.settle()
+        book = out[LEDGER]["strategies"]["mlp_return"]
+        self.assertEqual(evidence["IL-024"]["fills"], 1)
+        self.assertEqual(book["trades"][-1]["exit_date"], "2026-12-07")
+        self.assertNotIn("paused_missing_quotes", book)
+        self.assertEqual(book["events"][-1]["missed_exit_sessions"], ["2026-12-04"])
+        self.assertEqual(book["equity"][-1]["date"], "2026-12-04")
+        self.state = copy.deepcopy(out[LEDGER])
+        again, evidence = self.settle()
+        self.assertEqual(again, {})
+        self.assertEqual(evidence["IL-024"]["status"], "already_settled")
+
     def test_paused_exit_rejects_stale_ledger_without_partial_sell(self):
         self.open = datetime(2026, 11, 20, 14, 30, tzinfo=UTC)
         self.market = {"session": "2026-11-20", "previous": "2026-11-19",

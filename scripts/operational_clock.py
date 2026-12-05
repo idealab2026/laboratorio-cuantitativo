@@ -90,6 +90,7 @@ def clock_plan(now, market, tracks, commit, *, fx_reference=None, gs_lanes=None,
         exit_only_ready = (weekly_slot and isinstance(record, dict)
                            and status == "paused" and source_session == market["previous"]
                            and bool(record.get("holdings")) and not record.get("orders")) or recovery_due
+        weekly_recovery = bool(weekly_slot and exit_only_ready and record.get("recovery_exit_due") is True)
         proposals = record.get("orders", []) if isinstance(record, dict) else []
         orders = []
         seen = set()
@@ -129,6 +130,7 @@ def clock_plan(now, market, tracks, commit, *, fx_reference=None, gs_lanes=None,
             "source_status": status, "source_session": source_session,
             "exit_only_ready": exit_only_ready,
             "exit_only_due": bool(recovery_due),
+            "weekly_recovery_exit_due": weekly_recovery,
             "execution_ready": eligible,
             "orders": sorted(orders, key=lambda row: row["ticker"]) if eligible else [],
             "orders_count": len(orders) if eligible else 0,
@@ -483,13 +485,14 @@ def budgeted_quote_targets(lock, prior=None, *, limit=LIMIT, now=None, market=No
                                if o.get("action") == "buy"}
                 monitored |= (bought & frozen_buys) - sold
         if slot in {f"IL-{n:03d}" for n in range(19, 28)}:
-            # Freeze all held names; request them only in the LAST weekly
-            # preclose window, never sacrifice the daily free quote quota.
+            # Normal exits remain at week-end. A previously unobserved exit
+            # may be unwound in the first subsequent session's preclose.
             is_close = (now is not None and market is not None
                         and now >= market["close"] - timedelta(minutes=6))
             if is_close:
                 from tfg_ahp.data import is_week_end_session
-                is_close = is_week_end_session(market["session"])
+                is_close = (is_week_end_session(market["session"]) or
+                            lane.get("weekly_recovery_exit_due") is True)
             last_marker = settled.get(slot, {}).get("native_marker") or {}
             if (last_marker.get("mode") == "weekly_observed_exit"
                     and last_marker.get("session") == (market or {}).get("session")):
@@ -710,7 +713,8 @@ def preclose_target(now, market, lock):
         # Tactical classic and original genetic positions need an actual
         # final monitoring quote even on midweek sessions. Passive books do not.
         tactical = slot in {f"IL-{n:03d}" for n in range(11, 18)} | {"IL-044"}
-        if (tactical or (weekly or slot == "IL-037") and friday or slot == "IL-042"
+        if (tactical or (weekly or slot == "IL-037") and friday
+                or weekly and lane.get("weekly_recovery_exit_due") is True or slot == "IL-042"
                 or slot == "IL-040" and (friday or lane.get("exit_only_due"))):
             watch.append(slot)
     if not watch:
