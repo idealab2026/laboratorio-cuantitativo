@@ -29,15 +29,15 @@ body.midas-thesis-mode #app{margin-top:26px}
 .thesis-stat>span{display:block;text-transform:uppercase;color:#6a7e95;font-size:10px;font-weight:800;letter-spacing:.07em;margin-bottom:9px}
 .thesis-stat>strong{display:block;color:var(--ink);font-size:clamp(14px,1.3vw,21px);line-height:1.4;overflow-wrap:anywhere}
 .thesis-stat small{display:block;font-size:10px;color:#65798d;margin-top:5px;line-height:1.6}
-.thesis-report-lead{margin-top:20px;border-left:4px solid #b99249;padding:16px 18px;background:#f9fafc}
-.thesis-report-lead p{font-size:14px;color:#243e5d}
+.thesis-report-lead{margin:0 0 20px;padding:16px 18px;background:#f5f8fb}
+.thesis-report-lead p{color:#243e5d}
 .thesis-report-chartbox{padding:13px 8px;margin:10px 0 16px;background:#f8fafc;border:1px solid var(--edge);border-radius:9px;overflow:auto}
 .thesis-scenarios-chart{display:block;width:100%;min-width:510px;max-height:370px}
 .thesis-scenarios-chart .chart-label{font:700 16px system-ui,sans-serif;fill:#183557}
 .thesis-scenarios-chart .chart-value{font:600 15px system-ui,sans-serif;fill:#17365b}
 .thesis-scenarios-chart .chart-reference{font:600 13px system-ui,sans-serif;fill:#a07d42}
 .thesis-report-casecards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:13px 0 20px}
-.thesis-report-table{width:100%;border-collapse:collapse;table-layout:fixed;margin:12px 0 15px}
+.thesis-report-table{width:100%;min-width:0;border-collapse:collapse;table-layout:fixed;margin:12px 0 15px}
 .thesis-report-table th,.thesis-report-table td{padding:12px 10px;border-bottom:1px solid var(--edge);font-size:12px;line-height:1.5;text-align:left;overflow-wrap:anywhere}
 .thesis-report-table th{background:var(--light);color:#526d89;font-size:11px;text-transform:uppercase;letter-spacing:.04em}
 .thesis-report-muted{color:#687d91!important;font-size:11px!important}
@@ -313,4 +313,22 @@ body.midas-thesis-mode #app{margin-top:26px}
  .thesis-report .thesis-source-heading,.thesis-report .thesis-source-subheading{break-after:avoid}
  .thesis-source-semantic-table{break-inside:avoid}
  .thesis-report .thesis-source-risk-set{break-inside:avoid}
+}
+
+.thesis-report-lead p,.thesis-report-decision p{margin:0;max-width:72ch;font-size:16px;line-height:1.65}
+.thesis-report-section>p,.thesis-editorial-list{max-width:72ch;font-size:15px;line-height:1.7}
+.thesis-editorial-list{margin:0;padding-left:22px;color:#41556d}
+.thesis-editorial-list>li+li{margin-top:12px}
+.thesis-report-decision{border:1px solid var(--edge);background:#f5f8fb;padding:18px 20px;border-radius:8px}
+.thesis-report-source-toggle>summary{cursor:pointer;width:fit-content;font-weight:650;margin-bottom:12px}
+.thesis-report-nav a:focus-visible,.thesis-report-source-toggle>summary:focus-visible{outline:2px solid #235b82;outline-offset:3px}
+#report-valuation .thesis-report-table th[scope=row]{background:transparent;text-transform:none;font-size:12px;color:var(--ink)}
+@media(max-width:560px){
+ .thesis-report-nav{flex-wrap:nowrap;padding-inline:14px}
+ .thesis-report-nav a{flex:none}
+ .thesis-report-section>p,.thesis-editorial-list{font-size:14px}
+ .thesis-report-lead p,.thesis-report-decision p{font-size:15px}
+}
+@media(min-width:881px){
+ .thesis-report-section>p:not(.thesis-report-muted),.thesis-report-lead p,.thesis-report-decision p,.thesis-source-body p{text-align:justify;hyphens:auto}
 }

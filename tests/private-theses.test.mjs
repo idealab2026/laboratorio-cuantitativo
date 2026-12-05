@@ -95,9 +95,10 @@ test("Reviewed historical research is rendered without inventing absent values o
  assert.equal(rows.length,26);assert.equal(publicThesisCsv(rows,records,new Map()).length,27);
  const html=publicThesisTableRows(rows,records,new Map(),"MSFT");
  assert.equal((html.match(/<tr /g)||[]).length,26);
+ assert.match(html.match(/<tr [^>]+data-issuer-id="NVEC"[^>]*>.*?<\/tr>/)?.[0]||"",/Histórica · solo tasas anuales/);
  assert.equal((html.match(/href="https:\/\/www\.tradingview\.com\/symbols\//g)||[]).length,26);
  assert.equal(publicResearchRows([],records,{query:"Caterpillar"})[0].issuer.ticker,"CAT");
- for(const edit of [r=>{r.summary="https://invalid.example"},r=>{r.account="secret"}]){const bad=structuredClone(doc);edit(bad.records[0]);assert.throws(()=>verifyPublicTheses(bad));}
+ for(const edit of [r=>{r.summary="https://invalid.example"},r=>{r.account="secret"},r=>{r.editorial.drivers[0]="https://drive.google.com/private"}]){const bad=structuredClone(doc);edit(bad.records[0]);assert.throws(()=>verifyPublicTheses(bad));}
  assert.throws(()=>verifyPublicTheses({...doc,records:[...doc.records,doc.records[0]]}));
  const pending=doc.records.find(r=>r.baseCagr===null);const row=publicThesisCsv([{issuer:{ticker:pending.ticker},screen:{scenarios:{base:{cagrPct:99}}}}],records,new Map())[1];assert.equal(row[9],"N/D");
 });

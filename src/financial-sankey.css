@@ -1,6 +1,6 @@
 
 /* MIDAS · Sankey financiero auditado. Todos los flujos conservan la misma escala. */
-.thesis-report .financial-sankey-panel{display:grid;gap:16px}
+.thesis-report .financial-sankey-panel{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 .financial-sankey-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#f5f8fb;border:1px solid #dde6ee;padding:12px 16px;border-radius:8px}
 .financial-sankey-period-label,.financial-sankey-kind,.financial-sankey-single{font:700 12px/1.5 system-ui,-apple-system,sans-serif;color:#496781}
 .financial-sankey-period{max-width:100%;min-width:220px;border:1px solid #bfcfe0;padding:9px 12px;border-radius:7px;background:white;color:#0f3054;font:650 13px system-ui,sans-serif}
@@ -12,9 +12,9 @@
 .financial-metric strong{display:block;font:800 clamp(13px,1.5vw,21px)/1.45 system-ui,sans-serif;color:#11355a;margin-top:5px;overflow-wrap:anywhere}
 .financial-metric small{display:block;font:500 11px/1.5 system-ui,sans-serif;color:#54708a;margin-top:4px}
 .financial-sankey-canvas{width:100%;overflow-x:auto;background:#fff;border:1px solid #dce5ee;border-radius:11px;padding:12px 5px;scrollbar-width:thin}
-.financial-sankey-canvas svg{display:block;width:100%;min-width:1080px;height:auto;max-width:1380px;margin:0 auto;font-family:system-ui,-apple-system,sans-serif}
+.financial-sankey-canvas svg{display:block;width:100%;height:auto;max-width:1380px;margin:0 auto;font-family:system-ui,-apple-system,sans-serif}
 .financial-sankey-canvas .financial-sankey-compact{display:none}
-.financial-sankey-responsive .financial-sankey-wide{min-width:0}
+.financial-sankey-canvas .financial-sankey-wide{min-width:0}
 .financial-sankey-compact-label{font-size:13px;font-weight:750;fill:#375a7e}
 .financial-sankey-compact-total{font-size:14px;font-weight:800;fill:#fff}
 .financial-sankey-caption{font-size:12px;font-weight:850;letter-spacing:.1em;fill:#6d8399}
@@ -32,35 +32,28 @@
 .financial-breakdown td:nth-child(2),.financial-breakdown td:nth-child(3){text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .financial-breakdown th[scope="row"],.financial-breakdown tbody th{font-weight:650;color:#294d70}
 .financial-breakdown-total{background:#e8f2f5;font-weight:850}
-.financial-sankey-responsive .financial-breakdown table{min-width:0;table-layout:fixed}
-.financial-sankey-responsive .financial-breakdown thead th:first-child{width:50%}
-.financial-sankey-responsive .financial-breakdown thead th:not(:first-child){text-align:right}
+.financial-sankey-panel .financial-breakdown table{min-width:0;table-layout:fixed}
+.financial-sankey-panel .financial-breakdown thead th:first-child{width:50%}
+.financial-sankey-panel .financial-breakdown thead th:not(:first-child){text-align:right}
 .financial-breakdown-label{display:grid;grid-template-columns:8px minmax(0,1fr);align-items:baseline;gap:7px}
 .financial-breakdown-label i{width:8px;height:8px;border-radius:2px}
 .thesis-report .financial-sankey-interpretation{font:500 12px/1.7 system-ui,sans-serif;color:#61788f;padding:9px 12px;border-left:3px solid #a78a50;background:#f9f9f6;margin:0}
 .financial-sankey-source{display:flex;flex-wrap:wrap;align-items:center;gap:7px 18px;font:600 11.5px/1.65 system-ui,sans-serif;color:#526f8d}
 .financial-sankey-source a{color:#1f5d93;text-decoration:underline;overflow-wrap:anywhere}
 .thesis-report .financial-sankey-notes{font:500 12px/1.7 system-ui,sans-serif;color:#637a90;margin:0}
-.financial-sankey-empty{padding:20px;border-radius:10px;border:1px dashed #b7c6d5;background:#f8fafc}
-.financial-sankey-empty-graphic{display:flex;gap:18px;align-items:center;justify-content:center;min-height:120px;flex-wrap:wrap}
-.financial-sankey-empty-graphic span{border:2px dashed #c4d0dc;color:#778ba0;font:800 13px/1.4 system-ui,sans-serif;border-radius:8px;padding:18px 22px}
-.financial-sankey-empty-graphic i{display:block;width:60px;height:18px;background:linear-gradient(90deg,#d9e1ea,#f7fafc);border-radius:60%}
-.thesis-report .financial-sankey-empty p{max-width:750px;margin:0 auto;text-align:center;font:500 12.5px/1.75 system-ui,sans-serif;color:#61778e}
 @media(max-width:950px){.financial-sankey-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media screen and (max-width:1150px){
- .financial-sankey-responsive .financial-sankey-wide{display:none}
- .financial-sankey-responsive .financial-sankey-compact{display:block;min-width:0;max-width:450px}
+ .financial-sankey-panel .financial-sankey-wide{display:none}
+ .financial-sankey-panel .financial-sankey-compact{display:block;min-width:0;max-width:450px}
 }
 @media(max-width:600px){
  .financial-sankey-metrics{gap:6px}
  .financial-metric{padding:10px}
  .financial-sankey-period{width:100%;min-width:0}
  .financial-sankey-kind{margin-left:0}
- .financial-sankey-canvas svg{min-width:1120px}
- .financial-breakdown table{min-width:500px}
- .financial-sankey-responsive .financial-breakdown caption{padding:10px 9px}
- .financial-sankey-responsive .financial-breakdown th,.financial-sankey-responsive .financial-breakdown td{padding:8px 7px}
- .financial-sankey-responsive .financial-breakdown tbody th{overflow-wrap:anywhere}
+ .financial-sankey-panel .financial-breakdown caption{padding:10px 9px}
+ .financial-sankey-panel .financial-breakdown th,.financial-sankey-panel .financial-breakdown td{padding:8px 7px}
+ .financial-sankey-panel .financial-breakdown tbody th{overflow-wrap:anywhere}
 }
 @media print{
  .financial-sankey-toolbar{display:none!important}

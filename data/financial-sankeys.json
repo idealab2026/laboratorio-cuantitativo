@@ -304,25 +304,177 @@
       "ticker": "ASTS",
       "name": "AST SpaceMobile",
       "periods": [],
-      "status": "awaiting_official_statement"
+      "status": "awaiting_official_statement",
+      "context_source": {
+        "label": "AST SpaceMobile · Form 10-K de 2025",
+        "url": "https://www.sec.gov/Archives/edgar/data/1780312/000178031226000006/asts-20251231.htm"
+      }
     },
     {
       "ticker": "6324",
       "name": "Harmonic Drive Systems",
       "periods": [],
-      "status": "awaiting_official_statement"
+      "status": "awaiting_official_statement",
+      "context_source": {
+        "label": "Harmonic Drive Systems · informe integrado 2025",
+        "url": "https://www.hds.co.jp/english/csr/hdsreport/"
+      }
     },
     {
       "ticker": "NOVT",
       "name": "Novanta",
-      "periods": [],
-      "status": "awaiting_official_statement"
+      "periods": [
+        {
+          "id": "2025FY",
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "label": "FY2025 · ejercicio anual",
+          "kind": "annual_audited",
+          "unit": "USD millions",
+          "basis": "reported GAAP",
+          "revenue": 980.6,
+          "operating_income": 94.012,
+          "net_income": 53.829,
+          "source": {
+            "url": "https://www.sec.gov/Archives/edgar/data/1076930/000119312526064230/novt-20251231.htm"
+          },
+          "revenue_source_basis": "segmento declarado",
+          "revenue_sources": [
+            {
+              "label": "Tecnologías de automatización",
+              "value": 500.835
+            },
+            {
+              "label": "Soluciones médicas",
+              "value": 479.765
+            }
+          ],
+          "expenses": [
+            {
+              "code": "cogs",
+              "label": "Coste de ingresos",
+              "value": 545.316
+            },
+            {
+              "code": "rnd",
+              "label": "Investigación e ingeniería",
+              "value": 95.484
+            },
+            {
+              "code": "gna",
+              "label": "Ventas y administración",
+              "value": 195.659
+            },
+            {
+              "code": "amort",
+              "label": "Amortización de intangibles adquiridos",
+              "value": 27.477
+            },
+            {
+              "code": "other",
+              "label": "Reestructuración y adquisiciones",
+              "value": 22.652
+            }
+          ],
+          "notes": "Form 10-K, cuenta consolidada y nota 19. Los segmentos son distintos de los mercados de destino. El desglose no aísla los humanoides."
+        }
+      ],
+      "status": "verified_official"
     },
     {
       "ticker": "NVEC",
       "name": "NVE Corporation",
-      "periods": [],
-      "status": "awaiting_official_statement"
+      "periods": [
+        {
+          "id": "2027Q2",
+          "period_start": "2026-07-01",
+          "period_end": "2026-09-30",
+          "label": "Q2 FY2027 · trimestre",
+          "kind": "quarterly_unaudited",
+          "unit": "USD millions",
+          "basis": "reported GAAP",
+          "revenue": 5.834702,
+          "operating_income": 3.206238,
+          "net_income": 3.173159,
+          "source": {
+            "url": "https://www.sec.gov/Archives/edgar/data/724910/000137647426000664/nvec-20260930_10q.htm"
+          },
+          "revenue_source_basis": "tipo de ingreso",
+          "revenue_sources": [
+            {
+              "label": "Ventas de productos",
+              "value": 5.575282
+            },
+            {
+              "label": "Contratos de investigación",
+              "value": 0.25942
+            }
+          ],
+          "expenses": [
+            {
+              "code": "cogs",
+              "label": "Coste de ventas",
+              "value": 1.270805
+            },
+            {
+              "code": "rnd",
+              "label": "Investigación y desarrollo",
+              "value": 0.727345
+            },
+            {
+              "code": "gna",
+              "label": "Ventas y administración",
+              "value": 0.630314
+            }
+          ],
+          "notes": "Form 10-Q, estados de resultados del trimestre. El desglose comercial clasifica el tipo de ingreso y no separa robótica."
+        },
+        {
+          "id": "2026FY",
+          "period_start": "2025-04-01",
+          "period_end": "2026-03-31",
+          "label": "FY2026 · ejercicio anual",
+          "kind": "annual_audited",
+          "unit": "USD millions",
+          "basis": "reported GAAP",
+          "revenue": 26.331218,
+          "operating_income": 15.920491,
+          "net_income": 15.199195,
+          "source": {
+            "url": "https://www.sec.gov/Archives/edgar/data/724910/000137647426000348/nvec-20260331_10k.htm"
+          },
+          "revenue_source_basis": "tipo de ingreso",
+          "revenue_sources": [
+            {
+              "label": "Ventas de productos",
+              "value": 25.221918
+            },
+            {
+              "label": "Contratos de investigación",
+              "value": 1.1093
+            }
+          ],
+          "expenses": [
+            {
+              "code": "cogs",
+              "label": "Coste de ventas",
+              "value": 5.599454
+            },
+            {
+              "code": "rnd",
+              "label": "Investigación y desarrollo",
+              "value": 3.160483
+            },
+            {
+              "code": "gna",
+              "label": "Ventas y administración",
+              "value": 1.65079
+            }
+          ],
+          "notes": "Form 10-K, estado de resultados anual del ejercicio cerrado el 31 de marzo de 2026. La conciliación usa los importes completos antes del redondeo."
+        }
+      ],
+      "status": "verified_official"
     },
     {
       "ticker": "6268",
@@ -406,7 +558,11 @@
       "ticker": "ACS.MC",
       "name": "ACS",
       "periods": [],
-      "status": "awaiting_official_statement"
+      "status": "awaiting_official_statement",
+      "context_source": {
+        "label": "ACS · resultados de los primeros nueve meses de 2026",
+        "url": "https://pressroom.grupoacs.com/en/news/acs-group-reports-net-profit-of-789-million-euros-in-the-first-9-months-of-2026"
+      }
     },
     {
       "ticker": "AMZN",
@@ -590,7 +746,11 @@
       "ticker": "NET",
       "name": "Cloudflare",
       "periods": [],
-      "status": "awaiting_official_statement"
+      "status": "awaiting_official_statement",
+      "context_source": {
+        "label": "Cloudflare · Form 10-Q, tercer trimestre de 2026",
+        "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000061/cloud-20260930.htm"
+      }
     },
     {
       "ticker": "META",

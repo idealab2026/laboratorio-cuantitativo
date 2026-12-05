@@ -11,8 +11,8 @@ const map=verifyFinancialSankeys(doc,new Set(thesis.records.map(x=>x.ticker)));
 test("Every MIDAS company has a traceable audited/official Sankey slot",()=>{
  assert.equal(map.size,26);
  const verified=[...map.values()].filter(c=>c.periods.length).map(c=>c.ticker).sort();
- assert.deepEqual(verified,["ADBE","AMZN","CAT","META","MSFT","NFLX","PLTR","SYM"]);
- assert.equal([...map.values()].filter(c=>c.status==="awaiting_official_statement").length,18);
+ assert.deepEqual(verified,["ADBE","AMZN","CAT","META","MSFT","NFLX","NOVT","NVEC","PLTR","SYM"]);
+ assert.equal([...map.values()].filter(c=>c.status==="awaiting_official_statement").length,16);
  for(const company of map.values()){
   const out=renderFinancialSankey(company);
   if(company.periods.length){
@@ -121,3 +121,23 @@ test("All reports display the same finance chapter, and no missing issuer gets f
 
 
 test("NAUT is in the research pipeline without invented prices or financial Sankey",()=>{const pending=thesis.records.find(x=>x.ticker==="NAUT");assert.ok(pending);assert.equal(pending.baseTarget,null);assert.equal(pending.baseCagr,null);assert.equal(map.get("NAUT").periods.length,0);assert.doesNotMatch(renderFinancialSankey(map.get("NAUT")),/<svg/);});
+
+test("NVEC and NOVT reconcile official sources and keep the accounting period visible",()=>{
+ const nvec=map.get("NVEC");
+ const latest=nvec.periods.find(p=>p.id==="2027Q2");
+ assert.deepEqual(latest.revenue_sources.map(x=>x.value),[5.575282,0.259420]);
+ assert.equal(latest.revenue,5.834702);
+ assert.equal(latest.operating_income,3.206238);
+ assert.equal(latest.net_income,3.173159);
+ assert.match(renderFinancialSankey(nvec),/nvec-20260930_10q/);
+ const nvecAnnual=renderFinancialSankey(nvec,"2026FY");
+ assert.match(nvecAnnual,/26,331 M USD/);
+ assert.match(nvecAnnual,/nvec-20260331_10k/);
+ assert.match(renderFinancialSankey(map.get("NOVT")),/980,6 M USD/);
+ const cloudflare=renderFinancialSankey(map.get("NET"));
+ assert.match(cloudflare,/cloud-20260930/);
+ assert.doesNotMatch(cloudflare,/<svg/);
+ const copy=structuredClone(doc);
+ copy.companies.find(c=>c.ticker==="NET").context_source.url="https://drive.google.com/private";
+ assert.throws(()=>verifyFinancialSankeys(copy,new Set(thesis.records.map(x=>x.ticker))),/Referencia financiera no válida/);
+});

@@ -157,7 +157,8 @@ test("Executive investment snapshots promote documented scenarios, hurdle prices
   const html=renderThesisReport(issuer,full.get(issuer.ticker)||null);
   assert.match(html,/Hipótesis y catalizadores/);
   assert.match(html,/Riesgos e invalidación/);
-  if(issuer.drivers?.includes(";")) assert.match(html,/class="thesis-source-fact"/);
+  if(issuer.editorial) assert.match(html,/class="thesis-editorial-list"/);
+  else if(issuer.drivers?.includes(";")) assert.match(html,/class="thesis-source-fact"/);
  }
  const list=renderFocusList("Azure; Copilot; GitHub","Catalizadores");
  assert.match(list,/<li>Azure<\/li><li>Copilot<\/li><li>GitHub<\/li>/);
@@ -197,4 +198,20 @@ test("The provisional contract still rejects unratified values and unsafe disclo
  let bad=clone();bad.reports[0].publication_gate="approved";assert.throws(()=>verifyProvisionalReports(bad,rows,otherApproved));
  bad=clone();bad.reports[0].source_text+=" https://example.com/private";assert.throws(()=>verifyProvisionalReports(bad,rows,otherApproved));
  assert.throws(()=>verifyProvisionalReports(source,rows.map(r=>r.ticker==="SYM"?{...r,baseTarget:100}:r),otherApproved));
+});
+
+test("Thesis editions tell the story through to a reasoned conclusion with the original as an appendix",()=>{
+ const edited=theses.records.filter(r=>r.editorial);
+ assert.deepEqual(edited.map(r=>r.ticker).sort(),["6324","ACS.MC","ADBE","ASTS","CAT","META","MSFT","NET","NFLX","NOVT","NVEC","PLTR","SYM"]);
+ for(const row of edited){
+  const html=renderThesisReport(row,full.get(row.ticker));
+  assert.ok(html.includes(row.editorial.opening));
+  assert.ok(html.includes(row.editorial.conclusion));
+  assert.ok(html.indexOf('id="report-conclusion"')<html.indexOf('id="report-original"'));
+  if(full.has(row.ticker))assert.match(html,/<summary>Leer informe original completo<\/summary>/);
+ }
+ const nvec=renderThesisReport(edited.find(r=>r.ticker==="NVEC"));
+ for(const rate of ["-6,90","+12,80","+34,30"])assert.ok(nvec.includes(rate));
+ assert.match(nvec,/Tasas recuperadas del estudio histórico/);
+ assert.doesNotMatch(nvec,/thesis-scenarios-chart|Umbrales de entrada/);
 });

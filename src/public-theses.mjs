@@ -8,6 +8,20 @@ const date=v=>typeof v==="string"&&(/^\d{4}-\d{2}-\d{2}$/.test(v)||v==="");
 const TITLES=["ticker","company","theme","lastReview","studyDate","market","currency","priceDate","earningsRecord","thesisStatus","valuationStatus","summary","drivers","risks"];
 const AMOUNTS=["recordedPrice","referencePrice","bearCagr","baseCagr","bullCagr","bearTarget","baseTarget","bullTarget","priceFor15"];
 const PRIVATE=/(?:https?:\/\/|[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}|github_pat_|ghp_|refresh_token|private_key|iban)/i;
+const EDITORIAL_TEXT=["opening","business","financial","valuation","monitoring","conclusion"];
+const EDITORIAL_LISTS=["drivers","risks"];
+function verifyEditorial(entry){
+ const isText=value=>typeof value==="string"&&value.trim()&&value.length<=1800&&!PRIVATE.test(value);
+ if(!entry||Object.keys(entry).sort().join("|")!==[...EDITORIAL_TEXT,...EDITORIAL_LISTS].sort().join("|")||
+    !EDITORIAL_TEXT.every(key=>isText(entry[key]))||
+    !EDITORIAL_LISTS.every(key=>Array.isArray(entry[key])&&entry[key].length>=2&&entry[key].length<=5&&entry[key].every(isText)))
+  throw Error("Edición de tesis no válida");
+}
+export function publicValuationLabel(record){
+ if(!num(record.baseTarget)&&num(record.baseCagr))return "Histórica · solo tasas anuales";
+ if(!num(record.baseTarget)&&record.valuationStatus==="COMPLETO")return "Valoración pendiente de reconstruir";
+ return record.valuationStatus||record.thesisStatus||"Pendiente";
+}
 export function verifyPublicTheses(doc){
  if(!doc||doc.schema!=="midas_public_theses_v1"||
     !["independent_public_research_only","author_approved_public_research_snapshot"].includes(doc.data_class)||
@@ -15,10 +29,11 @@ export function verifyPublicTheses(doc){
   throw Error("Catálogo publicado ausente o alterado");
  const ids=new Set();
  for(const r of doc.records){
-  if(!r||Object.keys(r).sort().join("|")!==[...TITLES,...AMOUNTS].sort().join("|")||
+  if(!r||Object.keys(r).filter(key=>key!=="editorial").sort().join("|")!==[...TITLES,...AMOUNTS].sort().join("|")||
      !/^[A-Z0-9]{1,8}(?:\.[A-Z]{1,3})?$/.test(r.ticker||"")||ids.has(r.ticker))
    throw Error("Identidad de tesis no válida");
   ids.add(r.ticker);
+  if(Object.hasOwn(r,"editorial"))verifyEditorial(r.editorial);
   for(const key of TITLES)
    if(r[key]!==null&&(typeof r[key]!=="string"||r[key].length>1100||PRIVATE.test(r[key])))
     throw Error("Contenido de ficha no autorizado");
@@ -125,7 +140,7 @@ function thesisValues(row,records,local){
  const i=row.issuer,r=records.get(i.ticker),l=local.get(i.ticker),s=row.screen;
  return {ticker:i.ticker,company:r?.company||i.company,market:r?.market||i.market,
   theme:r?.theme||i.sector,currency:r?.currency||i.currency,record:r,
-  status:l?"Archivo local":r?r.valuationStatus||r.thesisStatus:s?"Screening exploratorio":"Sin tesis pública",
+  status:l?"Archivo local":r?publicValuationLabel(r):s?"Screening exploratorio":"Sin tesis pública",
   date:l?l.date||"":r?r.studyDate:s?.asOf||"",
   price:l?null:r?r.recordedPrice:s?.quote.close??null,
   priceDate:l?l.date||"":r?r.priceDate:s?.quote.closeDate||"",
@@ -214,7 +229,7 @@ export function publicThesisDetail(r,l){
   '<div class="scenario-tile"><span class="label">'+["Bajista","Central","Alcista"][index]+'</span>'+
   '<strong>'+money(r[key+"Target"],r)+'</strong><span>CAGR '+percent(local(key))+'</span></div>').join("");
  return '<article class="panel"><div class="panel-top"><div><span class="label">'+esc(r.ticker)+' · '+esc(r.market||"Mercado sin verificar")+'</span><h3>'+esc(r.company)+'</h3></div>'+
-  '<span class="status-chip">Ficha pública · '+esc(r.valuationStatus||"Pendiente")+'</span></div>'+
+  '<span class="status-chip">Ficha pública · '+esc(publicValuationLabel(r))+'</span></div>'+
   '<p>'+esc(r.theme)+'</p><div class="metric-strip">'+
   '<div class="metric"><span>CAGR central 2031</span><strong>'+percent(local("base"))+'</strong></div>'+
   '<div class="metric"><span>Precio registrado</span><strong>'+money(r.recordedPrice,r)+'</strong><small>'+esc(r.priceDate||"Sin fecha")+'</small></div>'+
