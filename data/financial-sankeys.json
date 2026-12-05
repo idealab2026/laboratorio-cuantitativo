@@ -1,6 +1,6 @@
 {
   "schema": "midas_official_financial_sankeys_v2",
-  "as_of": "2026-11-05",
+  "as_of": "2026-12-05",
   "description": "Flujos GAAP por periodo: orígenes oficiales desglosados → ingresos consolidados → costes y EBIT. Todos los importes se concilian en millones de USD; no mezclar segmentos/periodos.",
   "companies": [
     {
@@ -714,8 +714,58 @@
     {
       "ticker": "SYM",
       "name": "Symbotic",
-      "periods": [],
-      "status": "awaiting_official_statement"
+      "periods": [
+        {
+          "id": "2026FY",
+          "period_start": "2025-09-28",
+          "period_end": "2026-09-26",
+          "label": "FY2026 · ejercicio anual",
+          "kind": "annual_audited",
+          "unit": "USD millions",
+          "basis": "reported GAAP",
+          "source": {
+            "publisher": "SEC EDGAR · Symbotic Form 10-K FY2026",
+            "url": "https://www.sec.gov/Archives/edgar/data/1837240/000183724026000049/sym-20260926.htm"
+          },
+          "revenue": 2804.909,
+          "expenses": [
+            {
+              "code": "cogs",
+              "label": "Coste de ingresos",
+              "value": 2184.875
+            },
+            {
+              "code": "rnd",
+              "label": "I+D",
+              "value": 175.813
+            },
+            {
+              "code": "gna",
+              "label": "Ventas, administración y reestructuración",
+              "value": 343.995
+            }
+          ],
+          "operating_income": 100.226,
+          "net_income": 132.788,
+          "notes": "Estado consolidado de resultados, p. 72 del 10-K. Cifras convertidas de miles a millones de USD. En el gráfico, ventas, generales y administración (335,880 M USD) se agrupa con reestructuración (8,115 M USD). El resultado neto consolidado incluye participaciones no controladoras; el atribuible a los accionistas ordinarios fue de 27,572 M USD.",
+          "revenue_source_basis": "Tipo de producto y servicio",
+          "revenue_sources": [
+            {
+              "label": "Sistemas",
+              "value": 2618.237
+            },
+            {
+              "label": "Mantenimiento y soporte",
+              "value": 51.574
+            },
+            {
+              "label": "Servicios operativos",
+              "value": 135.098
+            }
+          ]
+        }
+      ],
+      "status": "verified_official"
     },
     {
       "ticker": "NAUT",
