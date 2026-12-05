@@ -2,7 +2,7 @@ import unittest
 from datetime import datetime,timezone
 from unittest.mock import patch
 import numpy as np
-from gs_quant_paper import (blank,validate,targets_for,risk_parity,advance_book,
+from gs_quant_paper import (blank,validate,targets_for,risk_parity,advance_book,sha,
                             panel_from_snapshots,validate_targets,NAMES,LOOKBACK,run,recover_missed_mark)
 
 class QuantCohortTest(unittest.TestCase):
@@ -116,6 +116,26 @@ class QuantCohortTest(unittest.TestCase):
                 "La siguiente apertura ya ocurrió; no crear señal retrospectiva")):
             self.assertEqual(run(datetime(2026,11,25,19,49,tzinfo=timezone.utc)),
                              {"status":"waiting_for_next_eligible_close"})
+
+    def test_expired_open_marks_without_fabricated_fill_and_freezes_new_signal(self):
+        p=self.panel()
+        source={"bars":{"SPY":{"open":100.,"close":101.,"dividend":0.,"split":0}},
+                "effective_sha256":"a"*64}
+        b=blank()["books"]["GS-SPY"]
+        b["last_session"]="2026-12-03"
+        signal={"signal_session":"2026-12-03","target_session":"2026-12-04",
+                "issued_at_utc":"2026-12-03T22:00:00+00:00",
+                "weights":{"SPY":.9},"source_hashes":[]}
+        signal["sha256"]=sha(signal)
+        b["pending"]=signal
+        b["signals"]=[signal]
+        result=advance_book("GS-SPY",b,"2026-12-04","2026-12-03","2026-12-07",
+                            datetime(2026,12,5,10,tzinfo=timezone.utc),source,[],p,p)
+        self.assertEqual(result["trades"],[])
+        self.assertEqual(result["positions"],{})
+        self.assertEqual(result["history"][-1]["opening_execution"]["reason"],
+                         "no_observed_open_execution")
+        self.assertEqual(result["pending"]["target_session"],"2026-12-07")
 
     def test_missing_quotes_and_bad_start(self):
         b=blank()["books"]["GS-SPY"]; p=self.panel()
