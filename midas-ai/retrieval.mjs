@@ -1,4 +1,4 @@
-import {algorithmTheory} from '../src/algorithm-detail.mjs?v=202611270002';
+import {algorithmTheory} from '../src/algorithm-detail.mjs?v=81fce5f6db30';
 import {loadRoster} from '../src/central-roster.mjs';
 // Public sources only. Retrieval and exact numeric summaries are independent of generation.
 // Only the separately reviewed public snapshot is allowed when both sources fail.
