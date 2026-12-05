@@ -44,8 +44,10 @@ if (ROOT / "forward_open_state/global-lock.json").is_file():
 # Review-scoped institutional Debate Alpha code. None enters static Pages RELEASE.
 REPOSITORY |= {
     "multi_agent/run.py",
+    "multi_agent/diagnose.py",
     "multi_agent/README.md",
     "multi_agent/tests/test_run.py",
+    "multi_agent/tests/test_diagnose.py",
     ".github/workflows/multi_agent_paper.yml",
 }
 # The prospective-only journal is initially absent. Admit its exact owned path

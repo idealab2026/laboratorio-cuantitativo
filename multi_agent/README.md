@@ -75,6 +75,15 @@ recomputed cumulative return. *No backfill of performance.*
 
 ## Next scientific experiment
 
+`python -m multi_agent.diagnose` replays the most recent recorded decision using
+six consecutive XNYS source views that were available by its real issue time.
+It checks the last close source identity and requires the production committee
+to reproduce the recorded outcome, then reports individual vote and market-veto
+ablations. These are exploratory counterfactual selections, not trades, profits,
+an out-of-sample test, or a recommendation to change the frozen strategy. The
+original decision did not bind every lookback view hash; a matching replay alone
+cannot prove the exact historic bytes used for all six frames.
+
 Compare this deterministic committee against a single comparable momentum
 rule under the **same** universe, sessions, signal time, costs and NAV
 accounting. Test its vote ablations and OOS regimes without optimizing on

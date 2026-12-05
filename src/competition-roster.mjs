@@ -125,6 +125,34 @@ export function filterStrategyCandidates(doc,{group="",query=""}={}){
   (!q||[c.id,c.name,c.group,c.subject,...c.universe].some(v=>v.toLocaleLowerCase("es").includes(q))));
 }
 
+/** Present GS paper books in the same ranking without changing their identity or history. */
+export function gsCompetitionRows(doc){
+ if(!doc)return [];
+ if(doc.schema!=="midas.gs_quant_research.v1"||doc.initial_capital!==100000||doc.currency!=="USD"||
+    !doc.books||typeof doc.books!=="object")throw Error("Unverified GS paper source");
+ return Object.entries(doc.books).map(([id,b])=>{
+  if(!/^GS-(0[1-5]|SPY)$/.test(id)||typeof b.name!=="string"||!Array.isArray(b.history)||
+     !b.positions||!Array.isArray(b.trades))throw Error("Invalid GS paper book");
+  const history=b.history,last=history.at(-1),previous=history.at(-2);
+  if(history.some((p,i)=>!DAY.test(p.date||"")||!Number.isFinite(p.nav)||p.nav<=0||
+       (i&&p.date<=history[i-1].date)))throw Error("Invalid GS paper history");
+  let peak=doc.initial_capital,drawdown=0;
+  for(const p of history){peak=Math.max(peak,p.nav);drawdown=Math.min(drawdown,100*(p.nav/peak-1));}
+  const activity=b.status==="awaiting_first_signal"?"Pendiente de primer cierre":
+   b.status==="blocked"?"Bloqueado: "+(b.diagnostic||"sin evidencia"):
+   b.pending?"Señal fijada · "+Object.keys(b.pending.weights||{}).length+" objetivos · "+b.pending.target_session:
+   "Sin nueva señal";
+  return {id,name:id+" · "+b.name,group:"GS Quant · investigación",gs:true,benchmark:id==="GS-SPY",
+   candidate:null,record:{activity,currency:"USD",first_session:history[0]?.date??null,
+    last_session:last?.date??null,session_count:history.length,initial_capital:doc.initial_capital,
+    last_equity:last?.nav??null,return_pct:last?100*(last.nav/doc.initial_capital-1):null,
+    day_return_pct:last&&previous?100*(last.nav/previous.nav-1):null,
+    positions:Object.keys(b.positions).length,pending_orders:b.pending?Object.keys(b.pending.weights||{}).length:0,
+    risk:{max_drawdown_pct:history.length?drawdown:null},history,comparison:{eligible:false},
+    comparison_note:"Campaña desde el 25/11; aperturas anteriores simuladas con OHLC"}};
+ });
+}
+
 
 /**
  * Sort the displayed competition records without mutating the roster/ledgers.
