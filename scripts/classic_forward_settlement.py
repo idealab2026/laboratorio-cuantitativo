@@ -173,6 +173,56 @@ def _isolated_unsettled_kvue_claim(book, previous):
     return True
 
 
+def classic_claims_allow_forward(slot, book, previous):
+    """Verified paper entitlements may remain separate from spendable cash."""
+    if _claims_actually_settled(book, previous):
+        return True
+    if slot not in ("IL-010", "IL-012"):
+        return False
+    if _isolated_unsettled_kvue_claim(book, previous):
+        return True
+    if slot != "IL-010":
+        return False
+
+    from classic_sp500.cash_merger_recovery import ACTIONS, AES_STUB, BOOK, EFFECTIVE, LAST_VERIFIED, convert
+
+    cash_ids = {action[0] for action in ACTIONS.values()} | {AES_STUB}
+    claims = book.get("receivables")
+    cash = book.get("cash")
+    if (not isinstance(claims, dict) or not cash_ids <= claims.keys()
+            or not isinstance(previous, str) or previous < EFFECTIVE
+            or type(cash) not in (int, float) or not math.isfinite(cash) or cash < 0
+            or set(ACTIONS) & (set(book.get("positions") or {}) | set(book.get("pending") or {}))):
+        return False
+    events = book.get("events", [])
+    entries = [event for event in events if isinstance(event, dict) and event.get("action_id") in cash_ids]
+    if len(entries) != len(cash_ids) or {event["action_id"] for event in entries} != cash_ids:
+        return False
+    entitlements = {event["action_id"]: event for event in entries}
+    try:
+        stamp = entitlements[AES_STUB]["recorded_at_utc"]
+        if datetime.fromisoformat(stamp.replace("Z", "+00:00")).tzinfo is None:
+            return False
+        # Replay only the deterministic entitlement calculation, on a private
+        # projection of the two historical lots. The live book is never changed.
+        original_positions = {ticker: entitlements[action_id]["original_position"]
+                              for ticker, (action_id, _, _) in ACTIONS.items()}
+        projected = {"positions": original_positions, "equity": [{"date": LAST_VERIFIED}], "events": []}
+        convert(BOOK, projected, EFFECTIVE, recorded_at=stamp)
+    except (AttributeError, InvalidOperation, KeyError, TypeError, ValueError, OverflowError):
+        return False
+    if (projected["receivables"] != {key: claims[key] for key in cash_ids}
+            or {event["action_id"]: event for event in projected["events"]} != entitlements):
+        return False
+    remaining = {
+        **book,
+        "receivables": {key: claim for key, claim in claims.items() if key not in cash_ids},
+        "events": [event for event in events if event not in entries],
+    }
+    return (_claims_actually_settled(remaining, previous)
+            or _isolated_unsettled_kvue_claim(remaining, previous))
+
+
 def _provenance(q, lock, ticker, key):
     return {"quote_at_utc": q["quote_at_utc"],
             "observed_at_utc": q["observed_at_utc"],
@@ -277,13 +327,7 @@ def settle_classic(lock, now, market, quotes, *, reader=read, frozen=_source_at)
                                  if i not in (4, 7)))
         unresolved_outage = bool(outage) and (
             not release_known or market["session"] < first_future)
-        # This narrowly verified paper receivable is not spendable cash.
-        # It need not freeze unrelated *fully owned* shares or cash orders:
-        # execute_frozen_open checks every BUY against book['cash'].
-        unsettled_isolated = (slot in ("IL-010", "IL-012") and
-                              _isolated_unsettled_kvue_claim(book, market["previous"]))
-        unresolved_claims = not (_claims_actually_settled(book, market["previous"])
-                                 or unsettled_isolated)
+        unresolved_claims = not classic_claims_allow_forward(slot, book, market["previous"])
         if unresolved_claims or unresolved_outage:
             evidence[slot] = {"status": "corporate_action_review_required"
                              if unresolved_claims else "inactive_recovery_not_yet_released",

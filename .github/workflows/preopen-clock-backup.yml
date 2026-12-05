@@ -7,12 +7,17 @@ on:
     # The script still checks the exchange clock, sources and active operator.
     - cron: '14,44 8 * * 1-5'
       timezone: 'America/New_York'
+    # A fixed UTC attempt reaches 08:19 New York in both time regimes.
+    # The other invocation exits outside the real pre-opening window.
+    - cron: '19 12,13 * * 1-5'
+      timezone: 'Etc/UTC'
   workflow_run:
     workflows: ['Auditoria y publicacion institucional']
     types: [completed]
     branches: [main]
   pull_request:
     paths:
+      - '.github/workflows/preopen-clock-backup.yml'
       - 'scripts/preopen_clock_backup.py'
       - 'scripts/test_preopen_clock_backup.py'
       - '.github/workflows/preopen-clock-backup.yml'
