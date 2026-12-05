@@ -16,7 +16,7 @@ function paragraphs(value){
  if(!text)return '<p class="thesis-report-muted">Aún no documentado en el expediente publicado.</p>';
  return text.split(/\n\s*\n/).filter(Boolean).map(p=>'<p>'+h(p).replace(/\n/g,'<span class="thesis-line-break"></span>')+'</p>').join("");
 }
-function sourceBody(source,record){return renderCanonicalSource(source,record);}
+function sourceBody(source,record,provisional=false){const html=renderCanonicalSource(source,record);return provisional?html.replace("Texto canónico editado para lectura en la web","Texto provisional editado para lectura en la web"):html;}
 function stat(title,value,detail){
  return '<div class="thesis-stat"><span>'+h(title)+'</span><strong>'+value+'</strong>'+(detail?'<small>'+h(detail)+'</small>':'')+'</div>';
 }
@@ -79,7 +79,7 @@ export function renderThesisReport(record,full=null,financial=null,financialPeri
  const approved=full?.publication_gate==="approved"&&typeof full?.source_text==="string"&&full.source_text.length>500;
  const provisional=full?.publication_gate==="pending"&&full?.gate_status==="2/5"&&typeof full?.source_text==="string";
  const status=approved?"INFORME EJECUTIVO · EDICIÓN WEB ÍNTEGRA":provisional?"INFORME PROVISIONAL · 2/5 GATES · NO RATIFICADO":"FICHA DOCUMENTAL · INFORME ÍNTEGRO NO PUBLICADO";
- const nav=SECTIONS.map(([id,name])=>'<a href="#report-'+id+'">'+h(name)+'</a>').join("");
+ const nav=SECTIONS.map(([id,name])=>'<a href="#report-'+id+'">'+h(provisional&&id==="original"?"Investigación provisional":name)+'</a>').join("");
  const chart=scenarioPlot(record);
  const boxes=[["Bajista",record.bearTarget,record.bearCagr],["Central",record.baseTarget,record.baseCagr],["Alcista",record.bullTarget,record.bullCagr]].map(([title,value,cagr])=>stat(title,money(value,record.currency),pct(cagr))).join("");
  const cover='<header class="thesis-report-cover"><div class="thesis-report-topline"><div><span class="thesis-report-brand">IDEA LAB / MIDAS</span><span class="thesis-report-mark">INVESTMENT RESEARCH · FY2031</span></div><div class="thesis-report-actions"><a class="thesis-report-back" href="./index.html?view=theses">← Seguimiento</a><a class="thesis-report-pdf" href="./reports/'+encodeURIComponent(record.ticker)+'.pdf" target="_blank" rel="noopener noreferrer">Ver PDF ↗</a></div></div>'+
@@ -104,7 +104,7 @@ export function renderThesisReport(record,full=null,financial=null,financialPeri
  sec("valuation","Valoración y escenarios",valuation)+
  sec("risks","Riesgos e invalidación",renderFocusList(full?.risks||record.risks,"Riesgos documentados"))+
  sec("monitoring","Resultados y seguimiento",paragraphs(record.earningsRecord||"Resultados pendientes"))+
- sec("original",approved?"Informe original · edición web estructurada":provisional?"Investigación provisional · revisión abierta":"Estado de documentación",'<p class="thesis-source-intro">'+(approved?'Contenido íntegro conservado del expediente canónico, adaptado para lectura en pantalla.':provisional?'Investigación provisional: 2 de 5 gates ratificados con reservas. G03, G04 y G05 permanecen pendientes; no hay valoración ni precios de entrada ratificados.':'El informe íntegro no está disponible en la edición pública.')+'</p>'+sourceBody(approved||provisional?full.source_text:null,record))+
+ sec("original",approved?"Informe original · edición web estructurada":provisional?"Investigación provisional · revisión abierta":"Estado de documentación",'<p class="thesis-source-intro">'+(approved?'Contenido íntegro conservado del expediente canónico, adaptado para lectura en pantalla.':provisional?'Investigación provisional: 2 de 5 gates ratificados con reservas. G03, G04 y G05 permanecen pendientes; no hay valoración ni precios de entrada ratificados.':'El informe íntegro no está disponible en la edición pública.')+'</p>'+sourceBody(approved||provisional?full.source_text:null,record,provisional))+
  sec("conclusion","Conclusión de inversión",conclusion)+
  '<footer class="thesis-report-footer">IDEA LAB · MIDAS · Fuente: tesis histórica documentada · Edición pública · No es asesoramiento financiero</footer></article>';
 }
