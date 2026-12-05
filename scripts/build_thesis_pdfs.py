@@ -342,11 +342,11 @@ def styles():
       "metric":ParagraphStyle("MidasMetric",parent=base["Normal"],fontName=FONT_BOLD,fontSize=10,leading=15,textColor=NAVY,splitLongWords=True),
     }
 
-def report_table(columns, rows, s, widths=None):
+def report_table(columns, rows, s, widths=None, *, split_rows=True):
     widths = widths or [171/len(columns)]*len(columns)
     data = [[P(value,s["meta"]) for value in columns]]
     data.extend([P(value,s["cell"]) for value in row] for row in rows)
-    table = Table(data, colWidths=[w*mm for w in widths], repeatRows=1, hAlign="LEFT")
+    table = Table(data, colWidths=[w*mm for w in widths], repeatRows=1, hAlign="LEFT", splitByRow=split_rows)
     table.setStyle(TableStyle([
         ("BACKGROUND",(0,0),(-1,0),PALE),
         ("LINEBELOW",(0,0),(-1,-1),.5,EDGE),
@@ -468,7 +468,7 @@ def report_pdf(record, extra, target, financial=None):
     if has_targets:
         para("La tasa anual compuesta (CAGR) es el cambio medio anual equivalente entre la referencia histórica y el objetivo. Los escenarios representan hipótesis del estudio.")
         story.append(report_table(["ESCENARIO","PRECIO IMPLÍCITO POR ACCIÓN" if implied else "OBJETIVO POR ACCIÓN","TASA ANUAL"],
-                                  [(label,amount(target,cc),percent(rate)) for label,target,rate in cases],s))
+                                  [(label,amount(target,cc),percent(rate)) for label,target,rate in cases],s,split_rows=False))
         drawing=chart(record)
         if drawing:
             story.append(drawing)
@@ -522,7 +522,8 @@ def report_pdf(record, extra, target, financial=None):
                 ncol=len(value[0])
                 widths=[(171/ncol)*mm]*ncol
                 matrix=[[P(str(v),s["meta" if i==0 else "small"]) for i,v in enumerate(row)] for row in value]
-                table=Table(matrix,colWidths=widths,repeatRows=1,hAlign="LEFT")
+                scenario_prices=value[0][0]=="Escenario" and value[0][1].startswith("Objetivo")
+                table=Table(matrix,colWidths=widths,repeatRows=1,hAlign="LEFT",splitByRow=not scenario_prices)
                 table.setStyle(TableStyle([
                     ("BACKGROUND",(0,0),(-1,0),PALE),
                     ("LINEBELOW",(0,0),(-1,-1),.45,EDGE),

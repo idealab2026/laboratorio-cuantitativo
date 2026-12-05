@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT=Path(__file__).resolve().parents[1]
 spec=importlib.util.spec_from_file_location("build_thesis_pdfs",ROOT/"scripts/build_thesis_pdfs.py")
@@ -108,6 +109,36 @@ class ThesisPDFTests(unittest.TestCase):
             mod.report_pdf(sample,approved["MSFT"],output)
             self.assertTrue(output.read_bytes().startswith(b"%PDF"))
             self.assertGreater(output.stat().st_size,8000)
+
+    def test_objective_scenarios_share_a_page(self):
+        records,approved=mod.verify(self.theses,self.reports)
+        financial=json.loads((ROOT/"data/financial-sankeys.json").read_text("utf8"))
+        financial_by_ticker={entry["ticker"]:entry for entry in financial["companies"]}
+        drawn=[]
+        original_draw=mod.Table.drawOn
+
+        def cell_text(cell):
+            paragraph=cell[0] if isinstance(cell,tuple) else cell
+            return paragraph.getPlainText()
+
+        def capture(table, canvas, *args, **kwargs):
+            header=table._cellvalues[0]
+            if cell_text(header[0]).lower()=="escenario" and cell_text(header[1]).lower().startswith(("objetivo","precio implícito")):
+                names=[cell_text(row[0]) for row in table._cellvalues[1:]]
+                drawn.append((canvas.getPageNumber(),names))
+            return original_draw(table,canvas,*args,**kwargs)
+
+        with tempfile.TemporaryDirectory() as d, patch.object(mod.Table,"drawOn",capture):
+            for record in records:
+                if not any(mod.numeric(record.get(key)) for key in ("bearTarget","baseTarget","bullTarget")):
+                    continue
+                ticker=record["ticker"]
+                with self.subTest(ticker=ticker):
+                    drawn.clear()
+                    mod.report_pdf(record,approved.get(ticker),Path(d)/(ticker+".pdf"),financial_by_ticker.get(ticker))
+                    self.assertTrue(drawn)
+                    self.assertEqual(drawn[0][1],["Bajista","Central","Alcista"])
+                    self.assertTrue(all(len(names)==3 for _,names in drawn),drawn)
 
 if __name__=="__main__":
     unittest.main()
