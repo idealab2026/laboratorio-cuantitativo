@@ -616,6 +616,16 @@ class PrecloseWatcherTests(unittest.TestCase):
         self.assertEqual(preclose_target(
             self.start, midweek, active), self.target)
 
+    def test_paused_weekly_recovery_watches_monday_only_with_frozen_permission(self):
+        monday = {**self.market, "session": "2026-12-07", "previous": "2026-12-04"}
+        lock = {"session": monday["session"], "slots": {
+            "IL-024": {"source_status": "paused", "execution_ready": False,
+                       "exit_only_ready": True, "weekly_recovery_exit_due": True,
+                       "monitor_tickers": ["AAPL"]}}}
+        self.assertEqual(preclose_target(self.start, monday, lock), self.target)
+        lock["slots"]["IL-024"]["weekly_recovery_exit_due"] = False
+        self.assertIsNone(preclose_target(self.start, monday, lock))
+
     def test_ahp_watcher_arms_at_week_end_only(self):
         midweek = {**self.market, "session": "2026-11-18"}
         lock = {"session": "2026-11-18", "slots": {

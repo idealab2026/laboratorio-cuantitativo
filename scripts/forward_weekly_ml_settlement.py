@@ -263,8 +263,17 @@ def settle_weekly(lock, now, market, quotes, *, reader=read, frozen=_source_at):
             continue
         from tfg_ahp.data import is_week_end_session
         exit_window = market["close"] - timedelta(minutes=5) <= now <= market["close"]
-        if exit_window and is_week_end_session(market["session"]) and book["positions"]:
-            paused = book.get("paused_missing_quotes")
+        paused = book.get("paused_missing_quotes")
+        recovery_day = (lane.get("weekly_recovery_exit_due") is True
+                        and lane.get("exit_only_ready") is True
+                        and lane.get("source_status") == "paused"
+                        and isinstance(paused, dict)
+                        and paused.get("reason") == "unobserved_weekly_exit"
+                        and isinstance(paused.get("date"), str)
+                        and paused["date"] < market["session"]
+                        and isinstance(paused.get("missed_exit_sessions"), list)
+                        and bool(paused["missed_exit_sessions"]))
+        if exit_window and (is_week_end_session(market["session"]) or recovery_day) and book["positions"]:
             paused_exit = (lane.get("exit_only_ready") and lane.get("source_status") == "paused"
                            and isinstance(paused, dict) and paused.get("reason") == "unobserved_weekly_exit"
                            and original.get("paused_missing_quotes") == paused)

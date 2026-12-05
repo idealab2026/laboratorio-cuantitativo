@@ -10,6 +10,19 @@ from build_opening_plan import plan_track
 
 
 class OpeningPlanTest(unittest.TestCase):
+    def test_weekly_unobserved_exit_is_recovery_only_on_a_later_session(self):
+        book = {"equity": [{"date": "2026-12-04"}],
+                "positions": {"AAPL": {}}, "pending": [],
+                "paused_missing_quotes": {"reason": "unobserved_weekly_exit",
+                    "date": "2026-12-04", "missed_exit_sessions": ["2026-12-04"]}}
+        plan = plan_track("IL-024", book, "2026-12-07", "2026-12-04")
+        self.assertEqual(plan["status"], "paused")
+        self.assertEqual(plan["orders"], [])
+        self.assertEqual(plan["holdings"], ["AAPL"])
+        self.assertTrue(plan["recovery_exit_due"])
+        book["paused_missing_quotes"]["reason"] = "missing_prices"
+        self.assertNotIn("recovery_exit_due", plan_track("IL-024", book, "2026-12-07", "2026-12-04"))
+
     def test_equal_weight_plan_does_not_advertise_unsettled_cash_mergers_as_ready(self):
         previous, target = "2026-12-04", "2026-12-07"
         book = {"equity": [{"date": previous, "nav": 100000.}],

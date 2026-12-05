@@ -119,6 +119,15 @@ No ejecuta dinero real.
 
 La simulación semanal clásica se conserva intacta en `weekly_ml_state/ledger.json`; sus liquidaciones diferidas no se mezclan con la cartera diaria. Tras un forecast semanal nuevo, `.github/workflows/weekly_ml.yml` congela las señales en `weekly_ml_daily_state/ledger.json`; `.github/workflows/weekly_ml_daily.yml` procesa cada cierre XNYS, registra las compras simuladas al siguiente open, valora NAV al cierre y liquida posiciones el último día bursátil de la semana. El dashboard público prioriza exclusivamente este ledger prospectivo desde su primera señal. No se retrotraen compras no registradas del 05/10. Nunca se envían órdenes reales.
 
+Si una salida semanal no fue observada, la cartera permanece pausada y sin
+compras. A partir de la siguiente sesión, el reloj puede intentar vender sus
+posiciones existentes en los últimos cinco minutos, con una cotización válida
+para cada venta y el plan congelado antes de la apertura. La pausa se retira
+solo cuando se hayan registrado todas las ventas; una observación ausente
+deja abierta su posición. La fecha y el motivo de la salida no observada se
+conservan y no se inventa una liquidación anterior. La estrategia vuelve a
+necesitar una señal semanal admisible para abrir posiciones nuevas.
+
 ## Exposición dual sin mezclar libros (09/10/2026)
 
 El reporte canónico `strategy_comparison/report.py` conserva **dos campañas paper independientes por experto**:

@@ -154,7 +154,19 @@ def plan_track(slot, book, target, previous):
             undated += 1
     status = ("archived" if code in LEGACY else "paused" if book.get("paused_missing_quotes")
               else "recorded" if last == previous else "stale")
-    return {"status": status, "session": last, "orders": orders, "holdings": holdings, "undated": undated}
+    result = {"status": status, "session": last, "orders": orders, "holdings": holdings, "undated": undated}
+    pause = book.get("paused_missing_quotes")
+    if (code in range(19, 28) and status == "paused" and last == previous
+            and isinstance(pause, dict) and pause.get("reason") == "unobserved_weekly_exit"
+            and isinstance(pause.get("date"), str)
+            and date(pause["date"]) == pause["date"] and pause["date"] < target
+            and isinstance(pause.get("missed_exit_sessions"), list)
+            and bool(pause["missed_exit_sessions"])
+            and all(isinstance(day, str) and date(day) == day and day <= pause["date"]
+                    for day in pause["missed_exit_sessions"])
+            and holdings and not orders and not book.get("pending")):
+        result["recovery_exit_due"] = True
+    return result
 
 
 def plan_at(commit, target, previous):
