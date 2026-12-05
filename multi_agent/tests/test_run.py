@@ -5,7 +5,7 @@ from datetime import date, datetime, timedelta, timezone
 from unittest.mock import patch
 
 from multi_agent.run import (advance, blank, validate, committee, freeze_open, settle_open,
-                             step, sha, CONFIG_SHA)
+                             step, sha, CONFIG_SHA, public_report)
 from scripts.operational_clock import clock_plan
 
 FRIDAY = "2026-11-06"
@@ -71,6 +71,8 @@ class DebateTests(unittest.TestCase):
 
     def test_observed_next_open_is_idempotent_and_closes_without_duplicate(self):
         first, market, lane, lock = self.friday_plan()
+        self.assertEqual(len(first["decisions"][-1]["source_views"]), 6)
+        self.assertEqual(first["decisions"][-1]["source_views"][-1]["effective_sha256"], first["decisions"][-1]["source_sha256"])
         self.assertEqual(first["cash"], 100000)
         self.assertFalse(first["holdings"])
         self.assertEqual(first["pending"]["targets"], ["AAA"])
@@ -127,11 +129,25 @@ class DebateTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "coverage"):
             step(blank(), MONDAY, x, now=WEEKEND, target_session="2026-11-10")
 
+    def test_decision_rejects_late_or_inconsistent_source_views(self):
+        frames = [(day(i), frame(i)) for i in range(5)]
+        snapshot = frame(5, FRIDAY)
+        frames.append((FRIDAY, snapshot))
+        late = copy.deepcopy(frames)
+        late[0][1]["last_captured_at_utc"] = "2026-11-08T15:00:00+00:00"
+        with self.assertRaisesRegex(ValueError, "not available"):
+            step(blank(), FRIDAY, snapshot, late, now=WEEKEND, target_session=MONDAY)
+        changed = copy.deepcopy(frames)
+        changed[-1][1]["view_sha256"] = "b" * 64
+        with self.assertRaisesRegex(ValueError, "differs from current"):
+            step(blank(), FRIDAY, snapshot, changed, now=WEEKEND, target_session=MONDAY)
+
     def test_portfolio_risk_abstains_when_market_down(self):
         frames = [(day(i), frame(i, market=.96)) for i in range(6)]
         self.assertEqual(committee(frames)["targets"], [])
         snapshot = frames[-1][1]
         snapshot["base"]["session"] = FRIDAY
+        frames[-1] = (FRIDAY, snapshot)
         flat = step(blank(), FRIDAY, snapshot, frames, now=WEEKEND, target_session=MONDAY)
         self.assertEqual(flat["decisions"][-1]["targets"], [])
         self.assertIsNone(flat["pending"])
@@ -149,3 +165,33 @@ class DebateTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PublicReportTests(unittest.TestCase):
+    def test_existing_book_projection_is_bounded_and_discloses_recovered_marks(self):
+        import json
+        from pathlib import Path
+        path = Path(__file__).resolve().parents[2] / "multi_agent_state/ledger.json"
+        if not path.exists():
+            self.skipTest("No production paper ledger in this checkout")
+        doc = json.loads(path.read_text())
+        output = public_report(doc)
+        self.assertEqual(output["ledger_sha256"], doc["state_sha256"])
+        self.assertEqual(len(output["history"]), len(doc["history"]))
+        self.assertEqual(output["fills"], sum(e.get("event") in ("BUY", "SELL") for e in doc["events"]))
+        self.assertNotIn("holdings", output)
+        self.assertNotIn("decisions", output)
+
+    def test_broken_lineage_or_last_mark_is_rejected_even_with_recomputed_hash(self):
+        book = step(blank(), "2026-11-06", frame(0, "2026-11-06"), now=WEEKEND)
+        for mutate in (lambda s: s["source_chain"][0].update(session="2026-11-05"),
+                       lambda s: s["history"][0].update(cash=1),
+                       lambda s: s["events"].append({"event": "BUY"})):
+            broken = copy.deepcopy(book)
+            mutate(broken)
+            broken["state_sha256"] = sha(broken)
+            with self.assertRaises(ValueError):
+                public_report(broken)
+
+    def test_unstarted_book_does_not_invent_performance(self):
+        self.assertEqual(public_report(blank())["status"], "unavailable")

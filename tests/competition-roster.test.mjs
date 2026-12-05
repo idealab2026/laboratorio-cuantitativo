@@ -283,3 +283,16 @@ test("Comparability explanation opens on hover, keyboard focus and in mobile sor
  assert.ok(css.includes(".comparison-header:hover .comparison-help-popup"));
  assert.ok(css.includes(".full-competition-table{overflow:visible}"));
 });
+
+test('Debate Alpha report stays separate from competition and discloses recovered closes', async()=>{
+ const {debatePaperRecord}=await import('../src/competition-roster.mjs');
+ const d={schema:'idealab_debate_public_v1',status:'paper',ledger_sha256:'a'.repeat(64),
+  initial_capital:100000,last_session:'2026-12-01',positions:0,fills:0,pending_targets:0,
+  history:[{date:'2026-11-30',nav:100000,cash:100000,positions:0,recovered_close_only:false},
+           {date:'2026-12-01',nav:100000,cash:100000,positions:0,recovered_close_only:true}]};
+ const r=debatePaperRecord(d);
+ assert.equal(r.return_pct,0); assert.equal(r.fills,0); assert.equal(r.recovered_sessions,1);
+ assert.equal(debatePaperRecord({schema:d.schema,status:'unavailable'}),null);
+ assert.throws(()=>debatePaperRecord({...d,last_session:'2026-12-02'}));
+ assert.throws(()=>debatePaperRecord({...d,history:[d.history[1],d.history[0]]}));
+});

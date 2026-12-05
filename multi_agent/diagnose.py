@@ -35,6 +35,13 @@ def diagnose(frames, decision):
             raise ValueError("Source not available at decision time")
     if frames[-1][1]["effective_sha256"] != decision["source_sha256"]:
         raise ValueError("Decision close source identity differs")
+    sealed = decision.get("source_views")
+    if sealed is not None:
+        actual = [{"session": day, "effective_sha256": src["effective_sha256"],
+                   "view_sha256": src["view_sha256"],
+                   "available_at_utc": src["last_captured_at_utc"]} for day, src in frames]
+        if sealed != actual:
+            raise ValueError("Decision lookback view evidence differs")
     base = committee(frames)
     if base["targets"] != decision["targets"] or base["reason"] != decision["reason"]:
         raise ValueError("Replay does not match recorded decision")
@@ -74,7 +81,8 @@ def diagnose(frames, decision):
             "variant_targets":targets, "trading_signal":None, "performance":None,
             "limitations":["Exploratory counterfactual, not an observed decision or execution.",
             "No out-of-sample, benchmark performance, transaction cost or economic value estimate.",
-            "Lookback view hashes were not individually committed in the original decision."]}
+            "Lookback view hashes were not individually committed in the original decision." if sealed is None else
+            "View hashes are recorded; a matching replay does not establish predictive value."]}
 
 
 def main():

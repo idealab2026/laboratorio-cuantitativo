@@ -306,9 +306,24 @@ def step(prior, session, current, history_frames=(), *, now, target_session=None
         if result["targets"] or state["holdings"]:
             state["pending"] = {"decided_at": session, "targets": result["targets"],
                                 "issued_at_utc": issued, "target_session": target_session}
+        # Seal every view used by future decisions. Existing decisions remain
+        # untouched; a matching result alone cannot reconstruct their inputs.
+        views = [{"session": day, "effective_sha256": source["effective_sha256"],
+                  "view_sha256": source["view_sha256"],
+                  "available_at_utc": source["last_captured_at_utc"]}
+                 for day, source in history_frames[-LOOKBACK:]]
+        for (day, source), view in zip(history_frames[-LOOKBACK:], views):
+            available = datetime.fromisoformat(view["available_at_utc"].replace("Z", "+00:00"))
+            if source["base"]["session"] != day or available.tzinfo is None or now.tzinfo is None or available > now:
+                raise ValueError("Decision source was not available at issue time")
+        if views and (views[-1]["session"] != session or
+                      views[-1]["effective_sha256"] != current["effective_sha256"] or
+                      views[-1]["view_sha256"] != current["view_sha256"]):
+            raise ValueError("Decision lookback differs from current source")
         state["decisions"].append({
             "session": session, "issued_at_utc": issued, "target_session": target_session,
-            "model": VERSION, "llm": False, "source_sha256": current["effective_sha256"], **result,
+            "model": VERSION, "llm": False, "source_sha256": current["effective_sha256"],
+            "source_views": views, **result,
         })
     mark = {"session": session, "nav": round(nav, 8),
             "cash": round(state["cash"], 8), "positions": len(state["holdings"])}
@@ -379,12 +394,54 @@ def verify_published():
         raise ValueError("Published Debate Alpha opening evidence differs")
 
 
+def public_report(state):
+    """Minimal paper-only projection. This is not a trading or ranking gate."""
+    validate(state)
+    if state["status"] == "not_started":
+        return {"schema": "idealab_debate_public_v1", "status": "unavailable"}
+    import re
+    history = []
+    for mark, source in zip(state["history"], state["source_chain"]):
+        day = mark.get("session")
+        if (not isinstance(source, dict) or not isinstance(day, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", day)
+                or source.get("session") != day
+                or not re.fullmatch(r"[a-f0-9]{64}", source.get("sha256", ""))
+                or not _finite(mark.get("cash")) or mark["cash"] < 0
+                or not _finite(mark.get("nav")) or mark["nav"] <= 0
+                or type(mark.get("positions")) is not int or not 0 <= mark["positions"] <= MAX_POSITIONS):
+            raise ValueError("Invalid public paper mark or source lineage")
+        history.append({"date": day, "nav": mark["nav"], "cash": mark["cash"],
+                        "positions": mark["positions"],
+                        "recovered_close_only": mark.get("recovered_close_only") is True})
+    last = history[-1]
+    if (abs(last["cash"] - state["cash"]) > 0.000001
+            or last["positions"] != len(state["holdings"])):
+        raise ValueError("Last paper mark disagrees with ledger")
+    fills = [e for e in state["events"] if e.get("event") in ("BUY", "SELL")]
+    if any(e.get("execution") != "forward_observed_paper" or not e.get("lock_sha256") for e in fills):
+        raise ValueError("Paper fill lacks observed execution evidence")
+    return {"schema": "idealab_debate_public_v1", "status": "paper",
+            "ledger_sha256": state["state_sha256"], "initial_capital": CAPITAL,
+            "last_session": state["last_session"], "history": history,
+            "positions": len(state["holdings"]), "fills": len(fills),
+            "pending_targets": len(state["pending"]["targets"]) if state["pending"] else 0}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--check", action="store_true")
     group.add_argument("--daily", action="store_true")
+    group.add_argument("--public-report", action="store_true")
     args = parser.parse_args()
+    if args.public_report:
+        try:
+            doc = json.loads(STATE_PATH.read_text(encoding="utf-8"))
+            report = public_report(doc)
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
+            report = {"schema": "idealab_debate_public_v1", "status": "unavailable"}
+        print(json.dumps(report, sort_keys=True, allow_nan=False))
+        return
     if args.check:
         validate(blank())
         if STATE_PATH.exists():

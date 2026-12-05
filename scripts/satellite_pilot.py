@@ -101,6 +101,8 @@ def audit_batch(doc):
             _, previous = min(eligible, key=lambda entry: abs((current_time - entry[0]).days - 365))
             pairs.append({"ticker": ticker, "store_ref": store, "date": current_time.date().isoformat(),
                           "captured_at_utc": current["captured_at_utc"],
+                          "prior_source_sha256": previous["source_sha256"],
+                          "current_source_sha256": current["source_sha256"],
                           "available_at_utc": max(utc(previous["available_at_utc"]),
                                                   utc(current["available_at_utc"])).isoformat().replace("+00:00", "Z"),
                           "year_on_year_occupancy_change_pp": round(
@@ -138,18 +140,47 @@ def aggregate_research_features(pairs, *, min_stores=3):
         quarter = f"{captured.year}-Q{(captured.month - 1) // 3 + 1}"
         key = pair["ticker"], quarter, pair["store_ref"]
         if key not in latest or captured > latest[key][0]:
-            latest[key] = (captured, available, pair["year_on_year_occupancy_change_pp"])
+            latest[key] = (captured, available, pair["year_on_year_occupancy_change_pp"],
+                           pair["prior_source_sha256"], pair["current_source_sha256"])
     groups = {}
     for (ticker, quarter, _store), value in latest.items():
-        groups.setdefault((ticker, quarter), []).append(value)
+        groups.setdefault((ticker, quarter), []).append((_store, *value))
     result = []
     for (ticker, quarter), values in sorted(groups.items()):
         enough = len(values) >= min_stores
         result.append({"ticker": ticker, "quarter": quarter, "comparable_stores": len(values),
-                       "available_at_utc": max(v[1] for v in values).isoformat().replace("+00:00", "Z"),
-                       "median_occupancy_change_pp": round(statistics.median(v[2] for v in values), 4) if enough else None,
+                       "available_at_utc": max(v[2] for v in values).isoformat().replace("+00:00", "Z"),
+                       "median_occupancy_change_pp": round(statistics.median(v[3] for v in values), 4) if enough else None,
+                       "provenance_sha256": hashlib.sha256(json.dumps(
+                           [(v[0], v[1].isoformat(), v[2].isoformat(), v[3], v[4], v[5])
+                            for v in sorted(values)], separators=(",", ":"),
+                           allow_nan=False).encode()).hexdigest(),
                        "status": "exploratory_unverified" if enough else "insufficient_comparable_stores"})
     return result
+
+
+def point_in_time_series(doc, cutoffs):
+    """Rebuild exploratory features using only deliveries known at each cutoff.
+
+    This is a causal dataset preparation step, not a performance backtest.
+    Source metadata and counts remain unverified and cannot produce orders.
+    """
+    audit_batch(doc)  # validate all supplied observations before filtering
+    if not isinstance(cutoffs, list) or not cutoffs or len(cutoffs) > 1000:
+        raise ValueError("A bounded list of decision cutoffs is required")
+    times = [utc(value) for value in cutoffs]
+    if times != sorted(set(times)) or times[-1] > utc(doc["decision_at_utc"]):
+        raise ValueError("Decision cutoffs must be unique, ordered and within the batch")
+    snapshots = []
+    for value, cutoff in zip(cutoffs, times):
+        available = [o for o in doc["observations"] if utc(o["available_at_utc"]) <= cutoff]
+        batch = {**doc, "decision_at_utc": value, "observations": available}
+        result = audit_batch(batch)
+        snapshots.append({"decision_at_utc": value, "available_observations": len(available),
+                          "research_features": result["research_features"]})
+    return {"strategy": "IL-R001", "data_class": "research_only_point_in_time",
+            "snapshots": snapshots, "paper_ready": False, "trading_signal": None,
+            "warning": "Input metadata and vehicle counts are not independently validated."}
 
 
 NAIP_SEARCH = "https://planetarycomputer.microsoft.com/api/stac/v1/search"

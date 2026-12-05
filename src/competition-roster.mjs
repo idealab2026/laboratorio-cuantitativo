@@ -242,3 +242,27 @@ export function partitionCompetitionRows(rows){
  }
  return groups;
 }
+
+/** A bounded display of an institutional paper ledger, not competition admission. */
+export function debatePaperRecord(doc){
+ if(!doc||doc.schema!=="idealab_debate_public_v1")throw Error("Unknown Debate Alpha paper report");
+ if(doc.status==="unavailable")return null;
+ if(doc.status!=="paper"||doc.initial_capital!==100000||!HEX.test(doc.ledger_sha256||"")||
+    !Array.isArray(doc.history)||!doc.history.length||doc.history.length>2000||
+    !Number.isInteger(doc.positions)||doc.positions<0||doc.positions>5||
+    !Number.isInteger(doc.fills)||doc.fills<0||!Number.isInteger(doc.pending_targets)||doc.pending_targets<0||doc.pending_targets>5)
+  throw Error("Invalid Debate Alpha paper report");
+ for(const [i,p] of doc.history.entries()){
+  if(!DAY.test(p.date||"")||!Number.isFinite(Date.parse(p.date+"T00:00:00Z"))||
+     (i&&p.date<=doc.history[i-1].date)||!Number.isFinite(p.nav)||p.nav<=0||
+     !Number.isFinite(p.cash)||p.cash<0||!Number.isInteger(p.positions)||p.positions<0||p.positions>5||
+     typeof p.recovered_close_only!=="boolean")throw Error("Invalid Debate Alpha NAV observation");
+ }
+ const history=doc.history,last=history.at(-1),previous=history.at(-2);
+ if(last.date!==doc.last_session||last.positions!==doc.positions)throw Error("Inconsistent Debate Alpha last session");
+ return {currency:"USD",first_session:history[0].date,last_session:last.date,
+  session_count:history.length,initial_capital:doc.initial_capital,last_equity:last.nav,
+  return_pct:100*(last.nav/doc.initial_capital-1),day_return_pct:previous?100*(last.nav/previous.nav-1):null,
+  positions:doc.positions,pending_orders:doc.pending_targets,fills:doc.fills,history,
+  recovered_sessions:history.filter(p=>p.recovered_close_only).length};
+}
