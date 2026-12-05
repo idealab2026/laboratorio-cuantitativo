@@ -1,0 +1,47 @@
+{
+  "actual_tickers": 486,
+  "coverage_pct": 99.5902,
+  "evaluated_at_session": "2026-12-04",
+  "expected_tickers": 488,
+  "forecast_asof": "2026-11-27",
+  "metrics": {
+    "arima_return": {
+      "direction_accuracy": 0.4670781893004115,
+      "mae": 0.033914178788473526,
+      "rank_ic": -0.02277083775986516
+    },
+    "ensemble_consensus": {
+      "direction_accuracy": 0.5102880658436214,
+      "mae": 0.03003501019297024,
+      "rank_ic": 0.20254783971586807
+    },
+    "lgbm_direction": {
+      "accuracy": 0.43209876543209874,
+      "brier": 0.26555593187338994,
+      "rank_ic": 0.004740903943955723
+    },
+    "lgbm_ranker": {
+      "rank_ic": 0.13474281882603004
+    },
+    "lgbm_return": {
+      "direction_accuracy": 0.45267489711934156,
+      "mae": 0.031042845193022268,
+      "rank_ic": 0.16259120403218935
+    },
+    "lstm_return": {
+      "direction_accuracy": 0.5555555555555556,
+      "mae": 0.02978416801127232,
+      "rank_ic": 0.03564971295165978
+    },
+    "mlp_return": {
+      "direction_accuracy": 0.5288065843621399,
+      "mae": 0.03846891007033588,
+      "rank_ic": 0.17300525120617263
+    }
+  },
+  "missing_tickers": {
+    "AES": "weekly_first_open_unavailable",
+    "TECH": "weekly_first_open_unavailable"
+  },
+  "schema_version": 1
+}

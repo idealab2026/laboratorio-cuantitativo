@@ -10,13 +10,13 @@
   ],
   "initial_capital": 100000.0,
   "last_session": "2026-12-04",
-  "last_signal_session": "2026-11-27",
+  "last_signal_session": "2026-12-04",
   "outage_control": {
     "first_trading_session": "2026-11-05",
     "registered_at_utc": "2026-11-04T18:03:52+00:00"
   },
   "schema_version": 1,
-  "signal_hash": "eb7da3a4029b984e78888378df45325469900750c0f9c390255fdf3046a2aa60",
+  "signal_hash": "ba632c240a73c63b4b068bdfb49aaa38f8280afd8f9fc9945789952482d52f2c",
   "strategies": {
     "arima_return": {
       "cash": 3948.368593863158,
@@ -7858,6 +7858,11 @@
           "count": 0,
           "date": "2026-11-27",
           "type": "signal_frozen"
+        },
+        {
+          "count": 0,
+          "date": "2026-12-04",
+          "type": "signal_frozen"
         }
       ],
       "forward_executions": {
@@ -8025,7 +8030,7 @@
           "source_commit": "06162f9ecc38e361d13ababe91775b93ed5c9760"
         }
       },
-      "last_signal_session": "2026-11-27",
+      "last_signal_session": "2026-12-04",
       "nav": 105774.09443412113,
       "pending": [],
       "positions": {},
@@ -12335,6 +12340,11 @@
           "count": 0,
           "date": "2026-11-27",
           "type": "signal_frozen"
+        },
+        {
+          "count": 0,
+          "date": "2026-12-04",
+          "type": "signal_frozen"
         }
       ],
       "forward_executions": {
@@ -12502,7 +12512,7 @@
           "source_commit": "06162f9ecc38e361d13ababe91775b93ed5c9760"
         }
       },
-      "last_signal_session": "2026-11-27",
+      "last_signal_session": "2026-12-04",
       "nav": 80911.6748414605,
       "pending": [],
       "positions": {},

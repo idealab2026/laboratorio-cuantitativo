@@ -7,8 +7,8 @@
     "share_precision": 6
   },
   "first_session": "2026-10-02",
-  "forecast_hash": "eb7da3a4029b984e78888378df45325469900750c0f9c390255fdf3046a2aa60",
-  "last_session": "2026-11-27",
+  "forecast_hash": "ba632c240a73c63b4b068bdfb49aaa38f8280afd8f9fc9945789952482d52f2c",
+  "last_session": "2026-12-04",
   "missed_signal_weeks": [
     {
       "after": "2026-11-06",
@@ -61,69 +61,75 @@
           "decision_recorded": true,
           "inactive_intervening_week_no_fills": false,
           "nav": 84980.19708761512
+        },
+        {
+          "date": "2026-12-04",
+          "decision_recorded": true,
+          "inactive_intervening_week_no_fills": false,
+          "nav": 88369.59794066875
         }
       ],
-      "nav": 84980.19708761512,
+      "nav": 88369.59794066875,
       "pending": [
         {
-          "predicted_return": 0.05644826643321121,
-          "score": 0.05644826643321121,
-          "signal_date": "2026-11-27",
+          "predicted_return": 0.08426656470451784,
+          "score": 0.08426656470451784,
+          "signal_date": "2026-12-04",
+          "ticker": "DXCM"
+        },
+        {
+          "predicted_return": 0.06262217467180511,
+          "score": 0.06262217467180511,
+          "signal_date": "2026-12-04",
           "ticker": "MRNA"
         },
         {
-          "predicted_return": 0.033773577585249986,
-          "score": 0.033773577585249986,
-          "signal_date": "2026-11-27",
-          "ticker": "MHK"
+          "predicted_return": 0.043369586925396005,
+          "score": 0.043369586925396005,
+          "signal_date": "2026-12-04",
+          "ticker": "UHS"
         },
         {
-          "predicted_return": 0.031567503933580154,
-          "score": 0.031567503933580154,
-          "signal_date": "2026-11-27",
-          "ticker": "ZBRA"
+          "predicted_return": 0.04053561015332764,
+          "score": 0.04053561015332764,
+          "signal_date": "2026-12-04",
+          "ticker": "FFIV"
         },
         {
-          "predicted_return": 0.030928610792459642,
-          "score": 0.030928610792459642,
-          "signal_date": "2026-11-27",
-          "ticker": "ACN"
+          "predicted_return": 0.03197038752735947,
+          "score": 0.03197038752735947,
+          "signal_date": "2026-12-04",
+          "ticker": "HCA"
         },
         {
-          "predicted_return": 0.030110011321355875,
-          "score": 0.030110011321355875,
-          "signal_date": "2026-11-27",
-          "ticker": "CRWD"
+          "predicted_return": 0.030982277439942932,
+          "score": 0.030982277439942932,
+          "signal_date": "2026-12-04",
+          "ticker": "HSIC"
         },
         {
-          "predicted_return": 0.029878887892063066,
-          "score": 0.029878887892063066,
-          "signal_date": "2026-11-27",
-          "ticker": "ROP"
+          "predicted_return": 0.030267914626003534,
+          "score": 0.030267914626003534,
+          "signal_date": "2026-12-04",
+          "ticker": "QCOM"
         },
         {
-          "predicted_return": 0.028147014849388377,
-          "score": 0.028147014849388377,
-          "signal_date": "2026-11-27",
-          "ticker": "CTSH"
+          "predicted_return": 0.03000505234621174,
+          "score": 0.03000505234621174,
+          "signal_date": "2026-12-04",
+          "ticker": "PAYC"
         },
         {
-          "predicted_return": 0.026369928087097334,
-          "score": 0.026369928087097334,
-          "signal_date": "2026-11-27",
+          "predicted_return": 0.029525392347911347,
+          "score": 0.029525392347911347,
+          "signal_date": "2026-12-04",
           "ticker": "CRL"
         },
         {
-          "predicted_return": 0.02604133067765494,
-          "score": 0.02604133067765494,
-          "signal_date": "2026-11-27",
-          "ticker": "CLX"
-        },
-        {
-          "predicted_return": 0.02585968176957955,
-          "score": 0.02585968176957955,
-          "signal_date": "2026-11-27",
-          "ticker": "WTW"
+          "predicted_return": 0.029262419794401195,
+          "score": 0.029262419794401195,
+          "signal_date": "2026-12-04",
+          "ticker": "ARE"
         }
       ],
       "trades": [
@@ -1266,6 +1272,196 @@
           "signal_date": "2026-11-20",
           "ticker": "CEG",
           "week": "2026-11-21/2026-11-27"
+        },
+        {
+          "buy_commission": 8.065053581535,
+          "buy_price": 239.1195,
+          "close": 253.33999633789062,
+          "first_session": "2026-11-30",
+          "gross_return_pct": 5.999998467736667,
+          "last_session": "2026-12-04",
+          "net_pnl": 458.75294141350423,
+          "net_return_pct": 5.68247491642222,
+          "open": 239.0,
+          "predicted_return": 0.05644826643321121,
+          "quantity": 33.72813,
+          "score": 0.05644826643321121,
+          "sell_commission": 8.540411988518558,
+          "sell_price": 253.2133263397217,
+          "signal_date": "2026-11-27",
+          "ticker": "MRNA",
+          "week": "2026-11-28/2026-12-04"
+        },
+        {
+          "buy_commission": 8.06505355733452,
+          "buy_price": 154.2370836639404,
+          "close": 151.67999267578125,
+          "first_session": "2026-11-30",
+          "gross_return_pct": -1.6087253032011195,
+          "last_session": "2026-12-04",
+          "net_pnl": -153.66833183598465,
+          "net_return_pct": -1.9034568825566756,
+          "open": 154.16000366210938,
+          "predicted_return": 0.033773577585249986,
+          "quantity": 52.289977,
+          "score": 0.033773577585249986,
+          "sell_commission": 7.927377656712582,
+          "sell_price": 151.60415267944336,
+          "signal_date": "2026-11-27",
+          "ticker": "MHK",
+          "week": "2026-11-28/2026-12-04"
+        },
+        {
+          "buy_commission": 8.065053543445682,
+          "buy_price": 333.9569035491943,
+          "close": 332.1499938964844,
+          "first_session": "2026-11-30",
+          "gross_return_pct": -0.4913312581124707,
+          "last_session": "2026-12-04",
+          "net_pnl": -63.730005289648034,
+          "net_return_pct": -0.789409997190138,
+          "open": 333.7900085449219,
+          "predicted_return": 0.031567503933580154,
+          "quantity": 24.149983,
+          "score": 0.031567503933580154,
+          "sell_commission": 8.017405997697177,
+          "sell_price": 331.98391889953615,
+          "signal_date": "2026-11-27",
+          "ticker": "ZBRA",
+          "week": "2026-11-28/2026-12-04"
+        },
+        {
+          "buy_commission": 8.06505345974768,
+          "buy_price": 237.62874950408934,
+          "close": 256.6300048828125,
+          "first_session": "2026-11-30",
+          "gross_return_pct": 8.050191915366423,
+          "last_session": "2026-12-04",
+          "net_pnl": 623.7716815703207,
+          "net_return_pct": 7.7265269988275875,
+          "open": 237.50999450683594,
+          "predicted_return": 0.030928610792459642,
+          "quantity": 33.939721,
+          "score": 0.030928610792459642,
+          "sell_commission": 8.705595790568317,
+          "sell_price": 256.5016898803711,
+          "signal_date": "2026-11-27",
+          "ticker": "ACN",
+          "week": "2026-11-28/2026-12-04"
+        },
+        {
+          "buy_commission": 8.06505362680932,
+          "buy_price": 222.7213056106567,
+          "close": 267.30999755859375,
+          "first_session": "2026-11-30",
+          "gross_return_pct": 20.07995904302764,
+          "last_session": "2026-12-04",
+          "net_pnl": 1592.0399047608616,
+          "net_return_pct": 19.720258895969266,
+          "open": 222.61000061035156,
+          "predicted_return": 0.030110011321355875,
+          "quantity": 36.211415,
+          "score": 0.030110011321355875,
+          "sell_commission": 9.674833418615606,
+          "sell_price": 267.1763425598145,
+          "signal_date": "2026-11-27",
+          "ticker": "CRWD",
+          "week": "2026-11-28/2026-12-04"
+        },
+        {
+          "buy_commission": 8.065053485020947,
+          "buy_price": 483.10141534423826,
+          "close": 492.57000732421875,
+          "first_session": "2026-11-30",
+          "gross_return_pct": 2.010939458068073,
+          "last_session": "2026-12-04",
+          "net_pnl": 137.67615039172597,
+          "net_return_pct": 1.7053651539372217,
+          "open": 482.8599853515625,
+          "predicted_return": 0.029878887892063066,
+          "quantity": 16.694328,
+          "score": 0.029878887892063066,
+          "sell_commission": 8.219013702600295,
+          "sell_price": 492.32372232055667,
+          "signal_date": "2026-11-27",
+          "ticker": "ROP",
+          "week": "2026-11-28/2026-12-04"
+        },
+        {
+          "buy_commission": 8.065053669048828,
+          "buy_price": 62.891430610656734,
+          "close": 66.0199966430664,
+          "first_session": "2026-11-30",
+          "gross_return_pct": 5.027037865148332,
+          "last_session": "2026-12-04",
+          "net_pnl": 380.4399735576644,
+          "net_return_pct": 4.7124288224215105,
+          "open": 62.86000061035156,
+          "predicted_return": 0.028147014849388377,
+          "quantity": 128.23772,
+          "score": 0.028147014849388377,
+          "sell_commission": 8.462020716992532,
+          "sell_price": 65.98698664474487,
+          "signal_date": "2026-11-27",
+          "ticker": "CTSH",
+          "week": "2026-11-28/2026-12-04"
+        },
+        {
+          "buy_commission": 8.065053630356152,
+          "buy_price": 343.73177755737305,
+          "close": 363.489990234375,
+          "first_session": "2026-11-30",
+          "gross_return_pct": 5.8010224756688045,
+          "last_session": "2026-12-04",
+          "net_pnl": 442.7374947004146,
+          "net_return_pct": 5.4840949579821,
+          "open": 343.55999755859375,
+          "predicted_return": 0.026369928087097334,
+          "quantity": 23.463218,
+          "score": 0.026369928087097334,
+          "sell_commission": 8.524380559246168,
+          "sell_price": 363.3082452392578,
+          "signal_date": "2026-11-27",
+          "ticker": "CRL",
+          "week": "2026-11-28/2026-12-04"
+        },
+        {
+          "buy_commission": 8.065053654734912,
+          "buy_price": 111.63579183197021,
+          "close": 112.70999908447266,
+          "first_session": "2026-11-30",
+          "gross_return_pct": 1.012723816879757,
+          "last_session": "2026-12-04",
+          "net_pnl": 57.330418791583725,
+          "net_return_pct": 0.7101396729371157,
+          "open": 111.58000183105469,
+          "predicted_return": 0.02604133067765494,
+          "quantity": 72.244336,
+          "score": 0.02604133067765494,
+          "sell_commission": 8.138587714896126,
+          "sell_price": 112.65364408493042,
+          "signal_date": "2026-11-27",
+          "ticker": "CLX",
+          "week": "2026-11-28/2026-12-04"
+        },
+        {
+          "buy_commission": 8.065053485782192,
+          "buy_price": 358.53916534423826,
+          "close": 355.6099853515625,
+          "first_session": "2026-11-30",
+          "gross_return_pct": -0.7673847841304537,
+          "last_session": "2026-12-04",
+          "net_pnl": -85.94937500679043,
+          "net_return_pct": -1.0646366034231858,
+          "open": 358.3599853515625,
+          "predicted_return": 0.02585968176957955,
+          "quantity": 22.494205,
+          "score": 0.02585968176957955,
+          "sell_commission": 7.995164328589773,
+          "sell_price": 355.43218035888674,
+          "signal_date": "2026-11-27",
+          "ticker": "WTW",
+          "week": "2026-11-28/2026-12-04"
         }
       ],
       "unfilled": [
@@ -1394,13 +1590,19 @@
           "decision_recorded": true,
           "inactive_intervening_week_no_fills": false,
           "nav": 102835.31336731819
+        },
+        {
+          "date": "2026-12-04",
+          "decision_recorded": true,
+          "inactive_intervening_week_no_fills": false,
+          "nav": 103019.1849939832
         }
       ],
-      "nav": 102835.31336731819,
+      "nav": 103019.1849939832,
       "pending": [
         {
           "score": 1.0,
-          "signal_date": "2026-11-27",
+          "signal_date": "2026-12-04",
           "ticker": "RSP"
         }
       ],
@@ -1512,6 +1714,24 @@
           "signal_date": "2026-11-20",
           "ticker": "RSP",
           "week": "2026-11-21/2026-11-27"
+        },
+        {
+          "buy_commission": 97.59595152972234,
+          "buy_price": 218.8193617172241,
+          "close": 219.77999877929688,
+          "first_session": "2026-11-30",
+          "gross_return_pct": 0.4892286738528373,
+          "last_session": "2026-12-04",
+          "net_pnl": 183.87162666501536,
+          "net_return_pct": 0.188212662356535,
+          "open": 218.7100067138672,
+          "quantity": 446.011499,
+          "score": 1.0,
+          "sell_commission": 97.9753945024195,
+          "sell_price": 219.67010877990725,
+          "signal_date": "2026-11-27",
+          "ticker": "RSP",
+          "week": "2026-11-28/2026-12-04"
         }
       ],
       "unfilled": [
@@ -1567,13 +1787,19 @@
           "decision_recorded": true,
           "inactive_intervening_week_no_fills": false,
           "nav": 93427.26992988276
+        },
+        {
+          "date": "2026-12-04",
+          "decision_recorded": true,
+          "inactive_intervening_week_no_fills": false,
+          "nav": 92707.96574244468
         }
       ],
-      "nav": 93427.26992988276,
+      "nav": 92707.96574244468,
       "pending": [
         {
           "score": 1.0,
-          "signal_date": "2026-11-27",
+          "signal_date": "2026-12-04",
           "ticker": "SPY"
         }
       ],
@@ -1685,6 +1911,24 @@
           "signal_date": "2026-11-20",
           "ticker": "SPY",
           "week": "2026-11-21/2026-11-27"
+        },
+        {
+          "buy_commission": 88.66723893329545,
+          "buy_price": 732.1959320983887,
+          "close": 728.0800170898438,
+          "first_session": "2026-11-30",
+          "gross_return_pct": -0.5124140732723714,
+          "last_session": "2026-12-04",
+          "net_pnl": -719.304187438087,
+          "net_return_pct": -0.810429658666656,
+          "open": 731.8300170898438,
+          "quantity": 121.097694,
+          "score": 1.0,
+          "sell_commission": 88.12472671150215,
+          "sell_price": 727.7159770812989,
+          "signal_date": "2026-11-27",
+          "ticker": "SPY",
+          "week": "2026-11-28/2026-12-04"
         }
       ],
       "unfilled": [
@@ -1740,89 +1984,95 @@
           "decision_recorded": true,
           "inactive_intervening_week_no_fills": false,
           "nav": 77956.87620435875
+        },
+        {
+          "date": "2026-12-04",
+          "decision_recorded": true,
+          "inactive_intervening_week_no_fills": false,
+          "nav": 79093.91228641063
         }
       ],
-      "nav": 77956.87620435875,
+      "nav": 79093.91228641063,
       "pending": [
         {
-          "positive_votes": 3,
-          "predicted_return": 0.01722242542395988,
-          "rank_dispersion": 0.2124978482729148,
-          "score": 0.8159153005464481,
-          "signal_date": "2026-11-27",
-          "ticker": "CRWD"
+          "positive_votes": 4,
+          "predicted_return": 0.008020020901651694,
+          "rank_dispersion": 0.12382632167227979,
+          "score": 0.7962962962962964,
+          "signal_date": "2026-12-04",
+          "ticker": "HRL"
+        },
+        {
+          "positive_votes": 4,
+          "predicted_return": 0.005910681222374646,
+          "rank_dispersion": 0.27911181128712365,
+          "score": 0.7877229080932784,
+          "signal_date": "2026-12-04",
+          "ticker": "GDDY"
+        },
+        {
+          "positive_votes": 4,
+          "predicted_return": 0.010677235558231447,
+          "rank_dispersion": 0.23857568967736087,
+          "score": 0.7784636488340192,
+          "signal_date": "2026-12-04",
+          "ticker": "GPN"
         },
         {
           "positive_votes": 3,
-          "predicted_return": 0.006917988174086896,
-          "rank_dispersion": 0.27732813503527437,
-          "score": 0.7703210382513662,
-          "signal_date": "2026-11-27",
-          "ticker": "MPC"
+          "predicted_return": 0.008540648317572407,
+          "rank_dispersion": 0.1337137463379171,
+          "score": 0.7776063100137174,
+          "signal_date": "2026-12-04",
+          "ticker": "EXPE"
         },
         {
-          "positive_votes": 3,
-          "predicted_return": 0.008441761424986621,
-          "rank_dispersion": 0.2814091593978113,
-          "score": 0.7513661202185792,
-          "signal_date": "2026-11-27",
-          "ticker": "WDAY"
+          "positive_votes": 4,
+          "predicted_return": 0.010134330765886766,
+          "rank_dispersion": 0.16604499503809458,
+          "score": 0.772119341563786,
+          "signal_date": "2026-12-04",
+          "ticker": "KMX"
         },
         {
-          "positive_votes": 3,
-          "predicted_return": 0.00770307818750904,
-          "rank_dispersion": 0.13373213201077694,
-          "score": 0.750853825136612,
-          "signal_date": "2026-11-27",
-          "ticker": "UAL"
+          "positive_votes": 4,
+          "predicted_return": 0.011273100912585375,
+          "rank_dispersion": 0.16337818917205119,
+          "score": 0.7608024691358025,
+          "signal_date": "2026-12-04",
+          "ticker": "NVR"
         },
         {
-          "positive_votes": 3,
-          "predicted_return": 0.01782376098109853,
-          "rank_dispersion": 0.2569453082300529,
-          "score": 0.7505122950819673,
-          "signal_date": "2026-11-27",
-          "ticker": "ZBRA"
+          "positive_votes": 4,
+          "predicted_return": 0.005599137545639656,
+          "rank_dispersion": 0.22291653460855382,
+          "score": 0.7572016460905351,
+          "signal_date": "2026-12-04",
+          "ticker": "META"
         },
         {
-          "positive_votes": 3,
-          "predicted_return": 0.014210924824228846,
-          "rank_dispersion": 0.30241362990679765,
-          "score": 0.7452185792349727,
-          "signal_date": "2026-11-27",
-          "ticker": "CRL"
+          "positive_votes": 4,
+          "predicted_return": 0.005957814543035912,
+          "rank_dispersion": 0.13353761510506226,
+          "score": 0.7479423868312757,
+          "signal_date": "2026-12-04",
+          "ticker": "LEN"
         },
         {
-          "positive_votes": 3,
-          "predicted_return": 0.0054147198462457646,
-          "rank_dispersion": 0.26846347893787265,
-          "score": 0.7008196721311476,
-          "signal_date": "2026-11-27",
-          "ticker": "CRM"
+          "positive_votes": 4,
+          "predicted_return": 0.007771853717249601,
+          "rank_dispersion": 0.217272053632955,
+          "score": 0.7383401920438958,
+          "signal_date": "2026-12-04",
+          "ticker": "SW"
         },
         {
-          "positive_votes": 3,
-          "predicted_return": 0.007114756047481977,
-          "rank_dispersion": 0.1794841171074554,
-          "score": 0.6975751366120219,
-          "signal_date": "2026-11-27",
-          "ticker": "LW"
-        },
-        {
-          "positive_votes": 3,
-          "predicted_return": 0.008709051800575143,
-          "rank_dispersion": 0.30746052297038884,
-          "score": 0.6953551912568305,
-          "signal_date": "2026-11-27",
-          "ticker": "WST"
-        },
-        {
-          "positive_votes": 3,
-          "predicted_return": 0.008370150389365718,
-          "rank_dispersion": 0.3271820936082388,
-          "score": 0.6907445355191256,
-          "signal_date": "2026-11-27",
-          "ticker": "TYL"
+          "positive_votes": 4,
+          "predicted_return": 0.008328652363285019,
+          "rank_dispersion": 0.19677717103500783,
+          "score": 0.72599451303155,
+          "signal_date": "2026-12-04",
+          "ticker": "IP"
         }
       ],
       "trades": [
@@ -3085,6 +3335,216 @@
           "signal_date": "2026-11-20",
           "ticker": "MRNA",
           "week": "2026-11-21/2026-11-27"
+        },
+        {
+          "buy_commission": 7.398504662164331,
+          "buy_price": 222.7213056106567,
+          "close": 267.30999755859375,
+          "first_session": "2026-11-30",
+          "gross_return_pct": 20.07995904302764,
+          "last_session": "2026-12-04",
+          "net_pnl": 1460.4632780829706,
+          "net_return_pct": 19.720258895969245,
+          "open": 222.61000061035156,
+          "positive_votes": 3,
+          "predicted_return": 0.01722242542395988,
+          "quantity": 33.218666,
+          "rank_dispersion": 0.2124978482729148,
+          "score": 0.8159153005464481,
+          "sell_commission": 8.875241686596063,
+          "sell_price": 267.1763425598145,
+          "signal_date": "2026-11-27",
+          "ticker": "CRWD",
+          "week": "2026-11-28/2026-12-04"
+        },
+        {
+          "buy_commission": 7.398504409831929,
+          "buy_price": 363.0814438934326,
+          "close": 376.2099914550781,
+          "first_session": "2026-11-30",
+          "gross_return_pct": 3.667676434954803,
+          "last_session": "2026-12-04",
+          "net_pnl": 248.6264821803452,
+          "net_return_pct": 3.3571393665211113,
+          "open": 362.8999938964844,
+          "positive_votes": 3,
+          "predicted_return": 0.006917988174086896,
+          "quantity": 20.376983,
+          "rank_dispersion": 0.27732813503527437,
+          "score": 0.7703210382513662,
+          "sell_commission": 7.662191588010117,
+          "sell_price": 376.0218864593506,
+          "signal_date": "2026-11-27",
+          "ticker": "MPC",
+          "week": "2026-11-28/2026-12-04"
+        },
+        {
+          "buy_commission": 7.3985045635799995,
+          "buy_price": 180.09,
+          "close": 173.52000427246094,
+          "first_session": "2026-11-30",
+          "gross_return_pct": -3.5999976264105893,
+          "last_session": "2026-12-04",
+          "net_pnl": -287.9981175007242,
+          "net_return_pct": -3.888764339078987,
+          "open": 180.0,
+          "positive_votes": 3,
+          "predicted_return": 0.008441761424986621,
+          "quantity": 41.082262,
+          "rank_dispersion": 0.2814091593978113,
+          "score": 0.7513661202185792,
+          "sell_commission": 7.125029980623479,
+          "sell_price": 173.4332442703247,
+          "signal_date": "2026-11-27",
+          "ticker": "WDAY",
+          "week": "2026-11-28/2026-12-04"
+        },
+        {
+          "buy_commission": 7.398504636452614,
+          "buy_price": 106.88341683197021,
+          "close": 106.95999908447266,
+          "first_session": "2026-11-30",
+          "gross_return_pct": 0.12168609116336437,
+          "last_session": "2026-12-04",
+          "net_pnl": -13.199463006383667,
+          "net_return_pct": -0.1782289445989571,
+          "open": 106.83000183105469,
+          "positive_votes": 3,
+          "predicted_return": 0.00770307818750904,
+          "quantity": 69.220323,
+          "rank_dispersion": 0.13373213201077694,
+          "score": 0.750853825136612,
+          "sell_commission": 7.400103781864548,
+          "sell_price": 106.90651908493042,
+          "signal_date": "2026-11-27",
+          "ticker": "UAL",
+          "week": "2026-11-28/2026-12-04"
+        },
+        {
+          "buy_commission": 7.3985046182121,
+          "buy_price": 333.9569035491943,
+          "close": 332.1499938964844,
+          "first_session": "2026-11-30",
+          "gross_return_pct": -0.4913312581124707,
+          "last_session": "2026-12-04",
+          "net_pnl": -58.462939633839596,
+          "net_return_pct": -0.7894099971901491,
+          "open": 333.7900085449219,
+          "positive_votes": 3,
+          "predicted_return": 0.01782376098109853,
+          "quantity": 22.15407,
+          "rank_dispersion": 0.2569453082300529,
+          "score": 0.7505122950819673,
+          "sell_commission": 7.354794978174648,
+          "sell_price": 331.98391889953615,
+          "signal_date": "2026-11-27",
+          "ticker": "ZBRA",
+          "week": "2026-11-28/2026-12-04"
+        },
+        {
+          "buy_commission": 7.398504435246884,
+          "buy_price": 343.73177755737305,
+          "close": 363.489990234375,
+          "first_session": "2026-11-30",
+          "gross_return_pct": 5.8010224756688045,
+          "last_session": "2026-12-04",
+          "net_pnl": 406.1467497081567,
+          "net_return_pct": 5.484094957982122,
+          "open": 343.55999755859375,
+          "positive_votes": 3,
+          "predicted_return": 0.014210924824228846,
+          "quantity": 21.524063,
+          "rank_dispersion": 0.30241362990679765,
+          "score": 0.7452185792349727,
+          "sell_commission": 7.819869558949237,
+          "sell_price": 363.3082452392578,
+          "signal_date": "2026-11-27",
+          "ticker": "CRL",
+          "week": "2026-11-28/2026-12-04"
+        },
+        {
+          "buy_commission": 7.398504669888086,
+          "buy_price": 196.1780418319702,
+          "close": 180.22999572753906,
+          "first_session": "2026-11-30",
+          "gross_return_pct": -8.0834383697998,
+          "last_session": "2026-12-04",
+          "net_pnl": -619.0427765774057,
+          "net_return_pct": -8.35877491220851,
+          "open": 196.0800018310547,
+          "positive_votes": 3,
+          "predicted_return": 0.0054147198462457646,
+          "quantity": 37.713215,
+          "rank_dispersion": 0.26846347893787265,
+          "score": 0.7008196721311476,
+          "sell_commission": 6.7936540520326005,
+          "sell_price": 180.1398807296753,
+          "signal_date": "2026-11-27",
+          "ticker": "CRM",
+          "week": "2026-11-28/2026-12-04"
+        },
+        {
+          "buy_commission": 7.3985047246469575,
+          "buy_price": 52.48622908401489,
+          "close": 52.59000015258789,
+          "first_session": "2026-11-30",
+          "gross_return_pct": 0.24780989398398567,
+          "last_session": "2026-12-04",
+          "net_pnl": -3.8868362142420665,
+          "net_return_pct": -0.052482946291099175,
+          "open": 52.459999084472656,
+          "positive_votes": 3,
+          "predicted_return": 0.007114756047481977,
+          "quantity": 140.960874,
+          "rank_dispersion": 0.1794841171074554,
+          "score": 0.6975751366120219,
+          "sell_commission": 7.409425818976339,
+          "sell_price": 52.5637051525116,
+          "signal_date": "2026-11-27",
+          "ticker": "LW",
+          "week": "2026-11-28/2026-12-04"
+        },
+        {
+          "buy_commission": 7.398504615119949,
+          "buy_price": 371.2755413360596,
+          "close": 366.8299865722656,
+          "first_session": "2026-11-30",
+          "gross_return_pct": -1.1479721382050112,
+          "last_session": "2026-12-04",
+          "net_pnl": -106.94745505217088,
+          "net_return_pct": -1.4440839060827049,
+          "open": 371.0899963378906,
+          "positive_votes": 3,
+          "predicted_return": 0.008709051800575143,
+          "quantity": 19.927261,
+          "rank_dispersion": 0.30746052297038884,
+          "score": 0.6953551912568305,
+          "sell_commission": 7.3062619266095075,
+          "sell_price": 366.6465715789795,
+          "signal_date": "2026-11-27",
+          "ticker": "WST",
+          "week": "2026-11-28/2026-12-04"
+        },
+        {
+          "buy_commission": 7.398504496793084,
+          "buy_price": 418.8293051147461,
+          "close": 426.19000244140625,
+          "first_session": "2026-11-30",
+          "gross_return_pct": 1.8083243544302352,
+          "last_session": "2026-12-04",
+          "net_pnl": 111.33716006517534,
+          "net_return_pct": 1.5033569849049355,
+          "open": 418.6199951171875,
+          "positive_votes": 3,
+          "predicted_return": 0.008370150389365718,
+          "quantity": 17.664725,
+          "rank_dispersion": 0.3271820936082388,
+          "score": 0.6907445355191256,
+          "sell_commission": 7.524764926281333,
+          "sell_price": 425.9769074401856,
+          "signal_date": "2026-11-27",
+          "ticker": "TYL",
+          "week": "2026-11-28/2026-12-04"
         }
       ],
       "unfilled": [
@@ -3230,6 +3690,12 @@
         },
         {
           "date": "2026-11-27",
+          "decision_recorded": true,
+          "inactive_intervening_week_no_fills": false,
+          "nav": 103057.69661336142
+        },
+        {
+          "date": "2026-12-04",
           "decision_recorded": true,
           "inactive_intervening_week_no_fills": false,
           "nav": 103057.69661336142
@@ -4125,59 +4591,65 @@
           "decision_recorded": true,
           "inactive_intervening_week_no_fills": false,
           "nav": 78493.53094081613
+        },
+        {
+          "date": "2026-12-04",
+          "decision_recorded": true,
+          "inactive_intervening_week_no_fills": false,
+          "nav": 83179.88838322769
         }
       ],
-      "nav": 78493.53094081613,
+      "nav": 83179.88838322769,
       "pending": [
         {
-          "score": 0.11151066276505096,
-          "signal_date": "2026-11-27",
-          "ticker": "CRWD"
+          "score": 0.37948769174390934,
+          "signal_date": "2026-12-04",
+          "ticker": "ORCL"
         },
         {
-          "score": 0.10632430457641465,
-          "signal_date": "2026-11-27",
-          "ticker": "AMD"
+          "score": 0.27606611516364066,
+          "signal_date": "2026-12-04",
+          "ticker": "FSLR"
         },
         {
-          "score": 0.0868708143353982,
-          "signal_date": "2026-11-27",
-          "ticker": "AVGO"
+          "score": 0.25596811240115125,
+          "signal_date": "2026-12-04",
+          "ticker": "ENPH"
         },
         {
-          "score": 0.0666538490130557,
-          "signal_date": "2026-11-27",
+          "score": 0.2411013378685695,
+          "signal_date": "2026-12-04",
+          "ticker": "COIN"
+        },
+        {
+          "score": 0.23446736173182045,
+          "signal_date": "2026-12-04",
+          "ticker": "NVDA"
+        },
+        {
+          "score": 0.22927706387461158,
+          "signal_date": "2026-12-04",
+          "ticker": "PANW"
+        },
+        {
+          "score": 0.2071616185682303,
+          "signal_date": "2026-12-04",
+          "ticker": "MRNA"
+        },
+        {
+          "score": 0.196209665801261,
+          "signal_date": "2026-12-04",
           "ticker": "STX"
         },
         {
-          "score": 0.0666538490130557,
-          "signal_date": "2026-11-27",
-          "ticker": "WDC"
+          "score": 0.17828020668433792,
+          "signal_date": "2026-12-04",
+          "ticker": "VTRS"
         },
         {
-          "score": 0.06514320670396034,
-          "signal_date": "2026-11-27",
-          "ticker": "ADI"
-        },
-        {
-          "score": 0.06493705795473867,
-          "signal_date": "2026-11-27",
-          "ticker": "INTU"
-        },
-        {
-          "score": 0.06450560546092571,
-          "signal_date": "2026-11-27",
-          "ticker": "ANET"
-        },
-        {
-          "score": 0.05331391141234794,
-          "signal_date": "2026-11-27",
-          "ticker": "DDOG"
-        },
-        {
-          "score": 0.05182387823899711,
-          "signal_date": "2026-11-27",
-          "ticker": "AKAM"
+          "score": 0.17656099724089075,
+          "signal_date": "2026-12-04",
+          "ticker": "SWKS"
         }
       ],
       "trades": [
@@ -5260,6 +5732,186 @@
           "signal_date": "2026-11-20",
           "ticker": "CHTR",
           "week": "2026-11-21/2026-11-27"
+        },
+        {
+          "buy_commission": 7.449435902167459,
+          "buy_price": 222.7213056106567,
+          "close": 267.30999755859375,
+          "first_session": "2026-11-30",
+          "gross_return_pct": 20.07995904302764,
+          "last_session": "2026-12-04",
+          "net_pnl": 1470.5170942429022,
+          "net_return_pct": 19.720258895969245,
+          "open": 222.61000061035156,
+          "quantity": 33.447343,
+          "score": 0.11151066276505096,
+          "sell_commission": 8.936338771083612,
+          "sell_price": 267.1763425598145,
+          "signal_date": "2026-11-27",
+          "ticker": "CRWD",
+          "week": "2026-11-28/2026-12-04"
+        },
+        {
+          "buy_commission": 7.449435702481988,
+          "buy_price": 434.5071535491943,
+          "close": 451.1400146484375,
+          "first_session": "2026-11-30",
+          "gross_return_pct": 3.8798972511412844,
+          "last_session": "2026-12-04",
+          "net_pnl": 266.115684934879,
+          "net_return_pct": 3.5687244741397617,
+          "open": 434.2900085449219,
+          "quantity": 17.144564,
+          "score": 0.10632430457641465,
+          "sell_commission": 7.730731554674024,
+          "sell_price": 450.91444464111333,
+          "signal_date": "2026-11-27",
+          "ticker": "AMD",
+          "week": "2026-11-28/2026-12-04"
+        },
+        {
+          "buy_commission": 7.44943576237624,
+          "buy_price": 323.1915137786865,
+          "close": 317.17999267578125,
+          "first_session": "2026-11-30",
+          "gross_return_pct": -1.810979204910479,
+          "last_session": "2026-12-04",
+          "net_pnl": -156.97525805295572,
+          "net_return_pct": -2.105104931642765,
+          "open": 323.0299987792969,
+          "quantity": 23.049602,
+          "score": 0.0868708143353982,
+          "sell_commission": 7.307217157242904,
+          "sell_price": 317.0214026794434,
+          "signal_date": "2026-11-27",
+          "ticker": "AVGO",
+          "week": "2026-11-28/2026-12-04"
+        },
+        {
+          "buy_commission": 7.449435528134848,
+          "buy_price": 542.5711377868652,
+          "close": 543.1199951171875,
+          "first_session": "2026-11-30",
+          "gross_return_pct": 0.15120917253861332,
+          "last_session": "2026-12-04",
+          "net_pnl": -11.095419766246778,
+          "net_return_pct": -0.1487942997687952,
+          "open": 542.2999877929688,
+          "quantity": 13.729878,
+          "score": 0.0666538490130557,
+          "sell_commission": 7.45324278668342,
+          "sell_price": 542.8484351196289,
+          "signal_date": "2026-11-27",
+          "ticker": "STX",
+          "week": "2026-11-28/2026-12-04"
+        },
+        {
+          "buy_commission": 7.449435708787142,
+          "buy_price": 310.95538778686523,
+          "close": 315.6400146484375,
+          "first_session": "2026-11-30",
+          "gross_return_pct": 1.5572802591912627,
+          "last_session": "2026-12-04",
+          "net_pnl": 93.43960989950119,
+          "net_return_pct": 1.2530648935698219,
+          "open": 310.79998779296875,
+          "quantity": 23.956606,
+          "score": 0.0666538490130557,
+          "sell_commission": 7.557882637032463,
+          "sell_price": 315.4821946411133,
+          "signal_date": "2026-11-27",
+          "ticker": "WDC",
+          "week": "2026-11-28/2026-12-04"
+        },
+        {
+          "buy_commission": 7.4494359565499995,
+          "buy_price": 350.17499999999995,
+          "close": 350.0899963378906,
+          "first_session": "2026-11-30",
+          "gross_return_pct": 0.02571323939732917,
+          "last_session": "2026-12-04",
+          "net_pnl": -20.425476109541705,
+          "net_return_pct": -0.2739143091841978,
+          "open": 350.0,
+          "quantity": 21.273466,
+          "score": 0.06514320670396034,
+          "sell_commission": 7.4439038202172245,
+          "sell_price": 349.9149513397217,
+          "signal_date": "2026-11-27",
+          "ticker": "ADI",
+          "week": "2026-11-28/2026-12-04"
+        },
+        {
+          "buy_commission": 7.449435820406278,
+          "buy_price": 273.0064301147461,
+          "close": 276.6499938964844,
+          "first_session": "2026-11-30",
+          "gross_return_pct": 1.3852746168275143,
+          "last_session": "2026-12-04",
+          "net_pnl": 80.65176905349654,
+          "net_return_pct": 1.0815744950098294,
+          "open": 272.8699951171875,
+          "quantity": 27.286668,
+          "score": 0.06493705795473867,
+          "sell_commission": 7.545082107387569,
+          "sell_price": 276.5116688995362,
+          "signal_date": "2026-11-27",
+          "ticker": "INTU",
+          "week": "2026-11-28/2026-12-04"
+        },
+        {
+          "buy_commission": 7.449435983739705,
+          "buy_price": 178.80936122131348,
+          "close": 196.0500030517578,
+          "first_session": "2026-11-30",
+          "gross_return_pct": 9.696733277017877,
+          "last_session": "2026-12-04",
+          "net_pnl": 698.5711777143479,
+          "net_return_pct": 9.368136137195137,
+          "open": 178.72000122070312,
+          "quantity": 41.661331,
+          "score": 0.06450560546092571,
+          "sell_commission": 8.163620217655447,
+          "sell_price": 195.95197805023196,
+          "signal_date": "2026-11-27",
+          "ticker": "ANET",
+          "week": "2026-11-28/2026-12-04"
+        },
+        {
+          "buy_commission": 7.449435856900591,
+          "buy_price": 169.02447244262694,
+          "close": 186.5399932861328,
+          "first_session": "2026-11-30",
+          "gross_return_pct": 10.41789427630131,
+          "last_session": "2026-12-04",
+          "net_pnl": 752.1862275778421,
+          "net_return_pct": 10.087136894923198,
+          "open": 168.94000244140625,
+          "quantity": 44.07312,
+          "score": 0.05331391141234794,
+          "sell_commission": 8.21728880914448,
+          "sell_price": 186.44672328948977,
+          "signal_date": "2026-11-27",
+          "ticker": "DDOG",
+          "week": "2026-11-28/2026-12-04"
+        },
+        {
+          "buy_commission": 7.449435981324771,
+          "buy_price": 90.23509744262695,
+          "close": 108.81999969482422,
+          "first_session": "2026-11-30",
+          "gross_return_pct": 20.65638845671538,
+          "last_session": "2026-12-04",
+          "net_pnl": 1513.372032917353,
+          "net_return_pct": 20.294961612325267,
+          "open": 90.19000244140625,
+          "quantity": 82.555859,
+          "score": 0.05182387823899711,
+          "sell_commission": 8.97923668691036,
+          "sell_price": 108.76558969497681,
+          "signal_date": "2026-11-27",
+          "ticker": "AKAM",
+          "week": "2026-11-28/2026-12-04"
         }
       ],
       "unfilled": [
@@ -5375,6 +6027,12 @@
         },
         {
           "date": "2026-11-27",
+          "decision_recorded": true,
+          "inactive_intervening_week_no_fills": false,
+          "nav": 80012.1578731149
+        },
+        {
+          "date": "2026-12-04",
           "decision_recorded": true,
           "inactive_intervening_week_no_fills": false,
           "nav": 80012.1578731149
@@ -6016,69 +6674,75 @@
           "decision_recorded": true,
           "inactive_intervening_week_no_fills": false,
           "nav": 87805.7871680284
+        },
+        {
+          "date": "2026-12-04",
+          "decision_recorded": true,
+          "inactive_intervening_week_no_fills": false,
+          "nav": 88439.49190814377
         }
       ],
-      "nav": 87805.7871680284,
+      "nav": 88439.49190814377,
       "pending": [
         {
-          "predicted_return": 0.014409310184419155,
-          "score": 0.014409310184419155,
-          "signal_date": "2026-11-27",
+          "predicted_return": 0.012689536437392235,
+          "score": 0.012689536437392235,
+          "signal_date": "2026-12-04",
+          "ticker": "AXON"
+        },
+        {
+          "predicted_return": 0.011811424046754837,
+          "score": 0.011811424046754837,
+          "signal_date": "2026-12-04",
+          "ticker": "SMCI"
+        },
+        {
+          "predicted_return": 0.011074438691139221,
+          "score": 0.011074438691139221,
+          "signal_date": "2026-12-04",
           "ticker": "COIN"
         },
         {
-          "predicted_return": 0.01164712943136692,
-          "score": 0.01164712943136692,
-          "signal_date": "2026-11-27",
-          "ticker": "STX"
+          "predicted_return": 0.010741114616394043,
+          "score": 0.010741114616394043,
+          "signal_date": "2026-12-04",
+          "ticker": "NVDA"
         },
         {
-          "predicted_return": 0.011288940906524658,
-          "score": 0.011288940906524658,
-          "signal_date": "2026-11-27",
-          "ticker": "WDC"
+          "predicted_return": 0.009939378127455711,
+          "score": 0.009939378127455711,
+          "signal_date": "2026-12-04",
+          "ticker": "CTVA"
         },
         {
-          "predicted_return": 0.01106017455458641,
-          "score": 0.01106017455458641,
-          "signal_date": "2026-11-27",
-          "ticker": "GLW"
+          "predicted_return": 0.009919635951519012,
+          "score": 0.009919635951519012,
+          "signal_date": "2026-12-04",
+          "ticker": "FIS"
         },
         {
-          "predicted_return": 0.010502050630748272,
-          "score": 0.010502050630748272,
-          "signal_date": "2026-11-27",
-          "ticker": "FICO"
-        },
-        {
-          "predicted_return": 0.0103584760800004,
-          "score": 0.0103584760800004,
-          "signal_date": "2026-11-27",
+          "predicted_return": 0.009549472481012344,
+          "score": 0.009549472481012344,
+          "signal_date": "2026-12-04",
           "ticker": "TPL"
         },
         {
-          "predicted_return": 0.01031116209924221,
-          "score": 0.01031116209924221,
-          "signal_date": "2026-11-27",
+          "predicted_return": 0.009125475771725178,
+          "score": 0.009125475771725178,
+          "signal_date": "2026-12-04",
+          "ticker": "ORCL"
+        },
+        {
+          "predicted_return": 0.009004201740026474,
+          "score": 0.009004201740026474,
+          "signal_date": "2026-12-04",
           "ticker": "NRG"
         },
         {
-          "predicted_return": 0.010256705805659294,
-          "score": 0.010256705805659294,
-          "signal_date": "2026-11-27",
-          "ticker": "TER"
-        },
-        {
-          "predicted_return": 0.00994298979640007,
-          "score": 0.00994298979640007,
-          "signal_date": "2026-11-27",
-          "ticker": "MU"
-        },
-        {
-          "predicted_return": 0.009793070144951344,
-          "score": 0.009793070144951344,
-          "signal_date": "2026-11-27",
-          "ticker": "GEV"
+          "predicted_return": 0.00892349798232317,
+          "score": 0.00892349798232317,
+          "signal_date": "2026-12-04",
+          "ticker": "BKNG"
         }
       ],
       "trades": [
@@ -7221,6 +7885,196 @@
           "signal_date": "2026-11-20",
           "ticker": "INTC",
           "week": "2026-11-21/2026-11-27"
+        },
+        {
+          "buy_commission": 8.333216497986001,
+          "buy_price": 106.053,
+          "close": 91.31999969482422,
+          "first_session": "2026-11-30",
+          "gross_return_pct": -13.84905689167526,
+          "last_session": "2026-12-04",
+          "net_pnl": -1176.7526360838438,
+          "net_return_pct": -14.107122493564594,
+          "open": 106.0,
+          "predicted_return": 0.014409310184419155,
+          "quantity": 78.575962,
+          "score": 0.014409310184419155,
+          "sell_commission": 7.171969047447591,
+          "sell_price": 91.27433969497682,
+          "signal_date": "2026-11-27",
+          "ticker": "COIN",
+          "week": "2026-11-28/2026-12-04"
+        },
+        {
+          "buy_commission": 8.33321609019743,
+          "buy_price": 542.5711377868652,
+          "close": 543.1199951171875,
+          "first_session": "2026-11-30",
+          "gross_return_pct": 0.15120917253861332,
+          "last_session": "2026-12-04",
+          "net_pnl": -12.411749880160642,
+          "net_return_pct": -0.14879429976880632,
+          "open": 542.2999877929688,
+          "predicted_return": 0.01164712943136692,
+          "quantity": 15.358753,
+          "score": 0.01164712943136692,
+          "sell_commission": 8.337475031438906,
+          "sell_price": 542.8484351196289,
+          "signal_date": "2026-11-27",
+          "ticker": "STX",
+          "week": "2026-11-28/2026-12-04"
+        },
+        {
+          "buy_commission": 8.33321632036403,
+          "buy_price": 310.95538778686523,
+          "close": 315.6400146484375,
+          "first_session": "2026-11-30",
+          "gross_return_pct": 1.5572802591912627,
+          "last_session": "2026-12-04",
+          "net_pnl": 104.52502882392946,
+          "net_return_pct": 1.253064893569844,
+          "open": 310.79998779296875,
+          "predicted_return": 0.011288940906524658,
+          "quantity": 26.798752,
+          "score": 0.011288940906524658,
+          "sell_commission": 8.454529094602925,
+          "sell_price": 315.4821946411133,
+          "signal_date": "2026-11-27",
+          "ticker": "WDC",
+          "week": "2026-11-28/2026-12-04"
+        },
+        {
+          "buy_commission": 8.333216482942333,
+          "buy_price": 107.22358316802978,
+          "close": 112.93000030517578,
+          "first_session": "2026-11-30",
+          "gross_return_pct": 5.374640510070994,
+          "last_session": "2026-12-04",
+          "net_pnl": 421.9981836403731,
+          "net_return_pct": 5.058990221798343,
+          "open": 107.16999816894531,
+          "predicted_return": 0.01106017455458641,
+          "quantity": 77.718131,
+          "score": 0.01106017455458641,
+          "sell_commission": 8.772320203268917,
+          "sell_price": 112.8735353050232,
+          "signal_date": "2026-11-27",
+          "ticker": "GLW",
+          "week": "2026-11-28/2026-12-04"
+        },
+        {
+          "buy_commission": 8.333216025749998,
+          "buy_price": 700.3499999999999,
+          "close": 653.4600219726562,
+          "first_session": "2026-11-30",
+          "gross_return_pct": -6.648568289620538,
+          "last_session": "2026-12-04",
+          "net_pnl": -577.9194642212169,
+          "net_return_pct": -6.928202992879406,
+          "open": 700.0,
+          "predicted_return": 0.010502050630748272,
+          "quantity": 11.898645,
+          "score": 0.010502050630748272,
+          "sell_commission": 7.771401178733265,
+          "sell_price": 653.13329196167,
+          "signal_date": "2026-11-27",
+          "ticker": "FICO",
+          "week": "2026-11-28/2026-12-04"
+        },
+        {
+          "buy_commission": 8.333216349550653,
+          "buy_price": 266.1450262561286,
+          "close": 279.70001220703125,
+          "first_session": "2026-11-30",
+          "gross_return_pct": 5.145629114190831,
+          "last_session": "2026-12-04",
+          "net_pnl": 402.9523012199843,
+          "net_return_pct": 4.83066483075556,
+          "open": 266.0120202460056,
+          "predicted_return": 0.0103584760800004,
+          "quantity": 31.31081,
+          "score": 0.0103584760800004,
+          "sell_commission": 8.753255122242432,
+          "sell_price": 279.5601622009278,
+          "signal_date": "2026-11-27",
+          "ticker": "TPL",
+          "week": "2026-11-28/2026-12-04"
+        },
+        {
+          "buy_commission": 8.333216561950737,
+          "buy_price": 95.20758366394043,
+          "close": 99.38999938964844,
+          "first_session": "2026-11-30",
+          "gross_return_pct": 4.445140358084454,
+          "last_session": "2026-12-04",
+          "net_pnl": 344.69572542608694,
+          "net_return_pct": 4.132274392391699,
+          "open": 95.16000366210938,
+          "predicted_return": 0.01031116209924221,
+          "quantity": 87.526815,
+          "score": 0.01031116209924221,
+          "sell_commission": 8.694940444383157,
+          "sell_price": 99.34030438995362,
+          "signal_date": "2026-11-27",
+          "ticker": "NRG",
+          "week": "2026-11-28/2026-12-04"
+        },
+        {
+          "buy_commission": 8.333216391372707,
+          "buy_price": 229.00444438934326,
+          "close": 235.60000610351562,
+          "first_session": "2026-11-30",
+          "gross_return_pct": 2.931542108331464,
+          "last_session": "2026-12-04",
+          "net_pnl": 218.81637465466338,
+          "net_return_pct": 2.62321013413378,
+          "open": 228.88999938964844,
+          "predicted_return": 0.010256705805659294,
+          "quantity": 36.388885,
+          "score": 0.010256705805659294,
+          "sell_commission": 8.56893491733608,
+          "sell_price": 235.48220610046388,
+          "signal_date": "2026-11-27",
+          "ticker": "TER",
+          "week": "2026-11-28/2026-12-04"
+        },
+        {
+          "buy_commission": 8.333216448961501,
+          "buy_price": 675.087375,
+          "close": 727.0800170898438,
+          "first_session": "2026-11-30",
+          "gross_return_pct": 7.755467519799009,
+          "last_session": "2026-12-04",
+          "net_pnl": 620.0011484300248,
+          "net_return_pct": 7.432685451732746,
+          "open": 674.75,
+          "predicted_return": 0.00994298979640007,
+          "quantity": 12.343908,
+          "score": 0.00994298979640007,
+          "sell_commission": 8.970521335175663,
+          "sell_price": 726.7164770812989,
+          "signal_date": "2026-11-27",
+          "ticker": "MU",
+          "week": "2026-11-28/2026-12-04"
+        },
+        {
+          "buy_commission": 8.333216498007435,
+          "buy_price": 757.0883769836425,
+          "close": 785.1699829101562,
+          "first_session": "2026-11-30",
+          "gross_return_pct": 3.7610128201167603,
+          "last_session": "2026-12-04",
+          "net_pnl": 287.79982810551337,
+          "net_return_pct": 3.450196162051844,
+          "open": 756.7100219726562,
+          "predicted_return": 0.009793070144951344,
+          "quantity": 11.006927,
+          "score": 0.009793070144951344,
+          "sell_commission": 8.637987530141096,
+          "sell_price": 784.7773979187012,
+          "signal_date": "2026-11-27",
+          "ticker": "GEV",
+          "week": "2026-11-28/2026-12-04"
         }
       ],
       "unfilled": [
@@ -7349,69 +8203,75 @@
           "decision_recorded": true,
           "inactive_intervening_week_no_fills": false,
           "nav": 81579.40789375012
+        },
+        {
+          "date": "2026-12-04",
+          "decision_recorded": true,
+          "inactive_intervening_week_no_fills": false,
+          "nav": 82496.3765516093
         }
       ],
-      "nav": 81579.40789375012,
+      "nav": 82496.3765516093,
       "pending": [
         {
-          "predicted_return": 0.1300442460991379,
-          "score": 0.1300442460991379,
-          "signal_date": "2026-11-27",
-          "ticker": "TER"
+          "predicted_return": 0.1051940370513455,
+          "score": 0.1051940370513455,
+          "signal_date": "2026-12-04",
+          "ticker": "ADI"
         },
         {
-          "predicted_return": 0.0845192103672652,
-          "score": 0.0845192103672652,
-          "signal_date": "2026-11-27",
-          "ticker": "ON"
+          "predicted_return": 0.06949575761010197,
+          "score": 0.06949575761010197,
+          "signal_date": "2026-12-04",
+          "ticker": "MCHP"
         },
         {
-          "predicted_return": 0.08286223752266579,
-          "score": 0.08286223752266579,
-          "signal_date": "2026-11-27",
-          "ticker": "HPQ"
+          "predicted_return": 0.06636846536654452,
+          "score": 0.06636846536654452,
+          "signal_date": "2026-12-04",
+          "ticker": "FICO"
         },
         {
-          "predicted_return": 0.06454124884247463,
-          "score": 0.06454124884247463,
-          "signal_date": "2026-11-27",
-          "ticker": "GEV"
+          "predicted_return": 0.052110141202545646,
+          "score": 0.052110141202545646,
+          "signal_date": "2026-12-04",
+          "ticker": "WDC"
         },
         {
-          "predicted_return": 0.06283706471617964,
-          "score": 0.06283706471617964,
-          "signal_date": "2026-11-27",
-          "ticker": "NOW"
+          "predicted_return": 0.046864535224550787,
+          "score": 0.046864535224550787,
+          "signal_date": "2026-12-04",
+          "ticker": "ORCL"
         },
         {
-          "predicted_return": 0.06271831167026597,
-          "score": 0.06271831167026597,
-          "signal_date": "2026-11-27",
-          "ticker": "JCI"
+          "predicted_return": 0.04546955174199504,
+          "score": 0.04546955174199504,
+          "signal_date": "2026-12-04",
+          "ticker": "STX"
         },
         {
-          "predicted_return": 0.06068973114088122,
-          "score": 0.06068973114088122,
-          "signal_date": "2026-11-27",
-          "ticker": "VST"
+          "predicted_return": 0.04535347811227284,
+          "score": 0.04535347811227284,
+          "signal_date": "2026-12-04",
+          "ticker": "BLDR"
         },
         {
-          "predicted_return": 0.06049071329622049,
-          "score": 0.06049071329622049,
-          "signal_date": "2026-11-27",
-          "ticker": "CSCO"
+          "predicted_return": 0.045293874786278214,
+          "score": 0.045293874786278214,
+          "signal_date": "2026-12-04",
+          "ticker": "HRL"
         },
         {
-          "predicted_return": 0.06045324724490188,
-          "score": 0.06045324724490188,
-          "signal_date": "2026-11-27",
-          "ticker": "NTAP"
+          "predicted_return": 0.042714764878325893,
+          "score": 0.042714764878325893,
+          "signal_date": "2026-12-04",
+          "ticker": "LKQ"
         },
         {
-          "predicted_return": 0.05603001929396167,
-          "score": 0.05603001929396167,
-          "signal_date": "2026-11-27",
-          "ticker": "AXON"
+          "predicted_return": 0.04009608290645868,
+          "score": 0.04009608290645868,
+          "signal_date": "2026-12-04",
+          "ticker": "PCG"
         }
       ],
       "trades": [
@@ -8554,6 +9414,196 @@
           "signal_date": "2026-11-20",
           "ticker": "DXCM",
           "week": "2026-11-21/2026-11-27"
+        },
+        {
+          "buy_commission": 7.7423013382259995,
+          "buy_price": 229.00444438934326,
+          "close": 235.60000610351562,
+          "first_session": "2026-11-30",
+          "gross_return_pct": 2.931542108331464,
+          "last_session": "2026-12-04",
+          "net_pnl": 203.2999301528389,
+          "net_return_pct": 2.62321013413378,
+          "open": 228.88999938964844,
+          "predicted_return": 0.1300442460991379,
+          "quantity": 33.80852,
+          "score": 0.1300442460991379,
+          "sell_commission": 7.961304874591656,
+          "sell_price": 235.48220610046388,
+          "signal_date": "2026-11-27",
+          "ticker": "TER",
+          "week": "2026-11-28/2026-12-04"
+        },
+        {
+          "buy_commission": 7.742301448107542,
+          "buy_price": 67.43370152664184,
+          "close": 66.38999938964844,
+          "first_session": "2026-11-30",
+          "gross_return_pct": -1.4985194560309778,
+          "last_session": "2026-12-04",
+          "net_pnl": -139.0033243962116,
+          "net_return_pct": -1.7935811575796823,
+          "open": 67.4000015258789,
+          "predicted_return": 0.0845192103672652,
+          "quantity": 114.813532,
+          "score": 0.0845192103672652,
+          "sell_commission": 7.6186590842436805,
+          "sell_price": 66.35680438995362,
+          "signal_date": "2026-11-27",
+          "ticker": "ON",
+          "week": "2026-11-28/2026-12-04"
+        },
+        {
+          "buy_commission": 7.742301436614185,
+          "buy_price": 31.54576568698883,
+          "close": 31.5,
+          "first_session": "2026-11-30",
+          "gross_return_pct": -0.09514965427265265,
+          "last_session": "2026-12-04",
+          "net_pnl": -30.56734720973327,
+          "net_return_pct": -0.39441515742234534,
+          "open": 31.530000686645508,
+          "predicted_return": 0.08286223752266579,
+          "quantity": 245.430766,
+          "score": 0.08286223752266579,
+          "sell_commission": 7.727203594435501,
+          "sell_price": 31.484250000000003,
+          "signal_date": "2026-11-27",
+          "ticker": "HPQ",
+          "week": "2026-11-28/2026-12-04"
+        },
+        {
+          "buy_commission": 7.742300691799555,
+          "buy_price": 757.0883769836425,
+          "close": 785.1699829101562,
+          "first_session": "2026-11-30",
+          "gross_return_pct": 3.7610128201167603,
+          "last_session": "2026-12-04",
+          "net_pnl": 267.39168588430493,
+          "net_return_pct": 3.450196162051844,
+          "open": 756.7100219726562,
+          "predicted_return": 0.06454124884247463,
+          "quantity": 10.226416,
+          "score": 0.06454124884247463,
+          "sell_commission": 8.025460138514173,
+          "sell_price": 784.7773979187012,
+          "signal_date": "2026-11-27",
+          "ticker": "GEV",
+          "week": "2026-11-28/2026-12-04"
+        },
+        {
+          "buy_commission": 7.7423014417670935,
+          "buy_price": 92.09602805328369,
+          "close": 84.45999908447266,
+          "first_session": "2026-11-30",
+          "gross_return_pct": -8.245522776373459,
+          "last_session": "2026-12-04",
+          "net_pnl": -660.3326961270532,
+          "net_return_pct": -8.52037379409224,
+          "open": 92.05000305175781,
+          "predicted_return": 0.06283706471617964,
+          "quantity": 84.067702,
+          "score": 0.06283706471617964,
+          "sell_commission": 7.096807854936744,
+          "sell_price": 84.41776908493043,
+          "signal_date": "2026-11-27",
+          "ticker": "NOW",
+          "week": "2026-11-28/2026-12-04"
+        },
+        {
+          "buy_commission": 7.742301417204677,
+          "buy_price": 139.65979133605956,
+          "close": 144.2899932861328,
+          "first_session": "2026-11-30",
+          "gross_return_pct": 3.3670012691062734,
+          "last_session": "2026-12-04",
+          "net_pnl": 236.9471144277186,
+          "net_return_pct": 3.0573648747087567,
+          "open": 139.58999633789062,
+          "predicted_return": 0.06271831167026597,
+          "quantity": 55.436868,
+          "score": 0.06271831167026597,
+          "sell_commission": 7.994985818868469,
+          "sell_price": 144.21784828948975,
+          "signal_date": "2026-11-27",
+          "ticker": "JCI",
+          "week": "2026-11-28/2026-12-04"
+        },
+        {
+          "buy_commission": 7.742301358410083,
+          "buy_price": 124.96245152664184,
+          "close": 129.0500030517578,
+          "first_session": "2026-11-30",
+          "gross_return_pct": 3.322659307589393,
+          "last_session": "2026-12-04",
+          "net_pnl": 233.52088536900555,
+          "net_return_pct": 3.0131557397701236,
+          "open": 124.9000015258789,
+          "predicted_return": 0.06068973114088122,
+          "quantity": 61.957022,
+          "score": 0.06068973114088122,
+          "sell_commission": 7.9915561012387375,
+          "sell_price": 128.98547805023193,
+          "signal_date": "2026-11-27",
+          "ticker": "VST",
+          "week": "2026-11-28/2026-12-04"
+        },
+        {
+          "buy_commission": 7.742301365669799,
+          "buy_price": 97.97896530532836,
+          "close": 109.45999908447266,
+          "first_session": "2026-11-30",
+          "gross_return_pct": 11.77371463633856,
+          "last_session": "2026-12-04",
+          "net_pnl": 886.5194263437406,
+          "net_return_pct": 11.438895887961497,
+          "open": 97.93000030517578,
+          "predicted_return": 0.06049071329622049,
+          "quantity": 79.020036,
+          "score": 0.06049071329622049,
+          "sell_commission": 8.64520830168089,
+          "sell_price": 109.40526908493042,
+          "signal_date": "2026-11-27",
+          "ticker": "CSCO",
+          "week": "2026-11-28/2026-12-04"
+        },
+        {
+          "buy_commission": 7.742301393487198,
+          "buy_price": 174.7573331680298,
+          "close": 172.4199981689453,
+          "first_session": "2026-11-30",
+          "gross_return_pct": -1.2881433695463462,
+          "last_session": "2026-12-04",
+          "net_pnl": -122.74792422174687,
+          "net_return_pct": -1.5838352537654532,
+          "open": 174.6699981689453,
+          "predicted_return": 0.06045324724490188,
+          "quantity": 44.303156,
+          "score": 0.06045324724490188,
+          "sell_commission": 7.634930701360299,
+          "sell_price": 172.33378816986084,
+          "signal_date": "2026-11-27",
+          "ticker": "NTAP",
+          "week": "2026-11-28/2026-12-04"
+        },
+        {
+          "buy_commission": 7.742301369625541,
+          "buy_price": 364.2520423278808,
+          "close": 367.1400146484375,
+          "first_session": "2026-11-30",
+          "gross_return_pct": 0.8432464258130379,
+          "last_session": "2026-12-04",
+          "net_pnl": 41.94090763632539,
+          "net_return_pct": 0.5411699522841484,
+          "open": 364.07000732421875,
+          "predicted_return": 0.05603001929396167,
+          "quantity": 21.255341,
+          "score": 0.05603001929396167,
+          "sell_commission": 7.799784362994487,
+          "sell_price": 366.9564446411133,
+          "signal_date": "2026-11-27",
+          "ticker": "AXON",
+          "week": "2026-11-28/2026-12-04"
         }
       ],
       "unfilled": [
