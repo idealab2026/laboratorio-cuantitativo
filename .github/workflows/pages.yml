@@ -196,6 +196,22 @@ jobs:
           test -s dist/data/execution-history.json
           python3 scripts/build_thesis_pdfs.py --theses dist/data/public-theses.json --reports dist/data/thesis-reports.json --output dist/reports
           test "$(find dist -type f | wc -l)" -eq 88
+      - name: Validate the generated operations audit with the actual browser reader
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          import {verifyOperationsAudit,buildSessionActionColumns} from './dist/src/operations-audit.mjs';
+          const doc=JSON.parse(readFileSync('dist/data/operations-audit.json','utf8'));
+          const stats=verifyOperationsAudit(doc);
+          assert.equal(stats.count,64);
+          const genetic=doc.tracks['IL-012'];
+          assert.equal(genetic.source_id,'classic_sp500_genetic_frozen');
+          const actions=buildSessionActionColumns(genetic);
+          assert.ok(actions.some(row=>row.buys.includes('ABT')&&row.date==='2026-10-15'));
+          assert.ok(actions.some(row=>row.sells.includes('IDXX')&&row.date==='2026-11-19'));
+          console.log('Browser-verified operation tracks:',stats.count,'with recorded executions:',stats.withExecution);
+          NODE
       - name: Authenticate the packaged institutional feed before publication
         env:
           IDEALAB_PAPER_FEED_KEY: ${{ secrets.IDEALAB_PAPER_FEED_KEY }}
