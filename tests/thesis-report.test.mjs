@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {renderThesisReport,verifyFullReports} from "../src/thesis-report.mjs";
+import {renderThesisReport,verifyFullReports,verifyProvisionalReports} from "../src/thesis-report.mjs";
 
 const theses=JSON.parse(readFileSync(new URL("../data/public-theses.json",import.meta.url),"utf8"));
 const published=JSON.parse(readFileSync(new URL("../data/thesis-reports.json",import.meta.url),"utf8"));
@@ -164,4 +164,22 @@ test("Executive investment snapshots promote documented scenarios, hurdle prices
  const ambiguous=renderCanonicalSource("Investment Committee Snapshot\nCAGR 5a: +4,00 % sin precio o escenario.\nPrecio ficticio: 100 USD");
  assert.doesNotMatch(ambiguous,/thesis-source-recovered/);
  assert.match(ambiguous,/Precio ficticio: 100 USD/);
+});
+
+
+test("Provisional research remains distinct from approved reports and rejects unsafe disclosure",()=>{
+ const doc=JSON.parse(readFileSync(new URL("../data/provisional-thesis-reports.json",import.meta.url),"utf8"));
+ const provisional=verifyProvisionalReports(doc,theses.records,full);
+ assert.deepEqual([...provisional.keys()],["SYM"]);
+ const row=theses.records.find(r=>r.ticker==="SYM"),html=renderThesisReport(row,provisional.get("SYM"));
+ assert.match(html,/INFORME PROVISIONAL · 2\/5 GATES · NO RATIFICADO/);
+ assert.match(html,/G03, G04 y G05 permanecen pendientes/);
+ assert.match(html,/Exol como cliente/);
+ assert.doesNotMatch(html,/Contenido íntegro conservado del expediente canónico/);
+ for(const field of ["bearTarget","baseTarget","bullTarget","bearCagr","baseCagr","bullCagr","priceFor15"])assert.equal(row[field],null);
+ const clone=()=>structuredClone(doc);
+ let bad=clone();bad.reports[0].publication_gate="approved";assert.throws(()=>verifyProvisionalReports(bad,theses.records,full));
+ bad=clone();bad.reports[0].source_text+=" https://example.com/private";assert.throws(()=>verifyProvisionalReports(bad,theses.records,full));
+ bad=clone();bad.reports[0].ticker="MSFT";assert.throws(()=>verifyProvisionalReports(bad,theses.records,full));
+ assert.throws(()=>verifyProvisionalReports(doc,theses.records.map(r=>r.ticker==="SYM"?{...r,baseTarget:100}:r),full));
 });

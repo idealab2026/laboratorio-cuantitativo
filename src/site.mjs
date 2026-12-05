@@ -1,5 +1,5 @@
 import {LIVE_REFRESH_MS, readLiveAttempts, renderLiveSession, sessionToday} from "./live-session.mjs?v=2057d4fd24d2";
-import {renderThesisReport,verifyFullReports} from "./thesis-report.mjs?v=748e38ae3658";
+import {renderThesisReport,verifyFullReports,verifyProvisionalReports} from "./thesis-report.mjs?v=6b1b5d901ca6";
 import {verifyFinancialSankeys} from "./financial-sankey.mjs?v=a50f0cb89012";
 import {verifyOriginalPaper} from "./original-paper.mjs?v=b4ab52ea9863";
 import {algorithmTheory,paperLeaderboard,economicRecordFor} from "./algorithm-detail.mjs?v=81fce5f6db30";
@@ -3000,12 +3000,13 @@ function readViewFromURL(){
 window.addEventListener("popstate",()=>{readViewFromURL();state.detailOpen=false;render();});
 async function init(){
  try{
-  const [r,p,full,financial]=await Promise.all([fetch("./data/demo.json",{cache:"no-store"}),fetch("./data/public-theses.json",{cache:"no-store"}),fetch("./data/thesis-reports.json",{cache:"no-store"}),fetch("./data/financial-sankeys.json",{cache:"no-store"})]);
-  if(!r.ok||!p.ok||!full.ok||!financial.ok)throw Error("Public datasets or official financial Sankey catalog missing");
+  const [r,p,full,financial,provisional]=await Promise.all([fetch("./data/demo.json",{cache:"no-store"}),fetch("./data/public-theses.json",{cache:"no-store"}),fetch("./data/thesis-reports.json",{cache:"no-store"}),fetch("./data/financial-sankeys.json",{cache:"no-store"}),fetch("./data/provisional-thesis-reports.json",{cache:"no-store"})]);
+  if(!r.ok||!p.ok||!full.ok||!financial.ok||!provisional.ok)throw Error("Public datasets or official financial Sankey catalog missing");
   const data=await r.json(),universe=data.issuerCatalog,publication=await p.json();
   verify(data);verifyIssuerCatalog(universe);
   const stats=verifyPublicTheses(publication);
   state.fullReports=verifyFullReports(await full.json(),new Set(publication.records.map(x=>x.ticker)));
+  for(const [ticker,report] of verifyProvisionalReports(await provisional.json(),publication.records,state.fullReports))state.fullReports.set(ticker,report);
   state.financialSankeys=verifyFinancialSankeys(await financial.json(),new Set(publication.records.map(x=>x.ticker)));
   state.publicTheses=new Map(publication.records.map(x=>[x.ticker,x]));
   state.publicThesesMetadata={...stats,published_as_of:publication.published_as_of};

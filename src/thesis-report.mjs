@@ -64,10 +64,21 @@ export function verifyFullReports(doc,allowed){
  }
  return out;
 }
+export function verifyProvisionalReports(doc,records,canonical){
+ if(!doc||doc.schema!=="midas_provisional_web_reports_v1"||!Array.isArray(doc.reports)||doc.reports.length>25)throw Error("Catálogo provisional inválido");
+ const out=new Map(),rows=new Map(records.map(r=>[r.ticker,r]));
+ for(const r of doc.reports){
+  const row=rows.get(r?.ticker),fields=["bearTarget","baseTarget","bullTarget","bearCagr","baseCagr","bullCagr","priceFor15"];
+  if(!row||out.has(r.ticker)||canonical.has(r.ticker)||r.publication_gate!=="pending"||r.gate_status!=="2/5"||!row.thesisStatus.includes("PROVISIONAL")||fields.some(k=>row[k]!==null)||typeof r.source_text!=="string"||r.source_text.length<500||r.source_text.length>20000||/https?:\/\/|[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}|\bpersonal_[a-z0-9_]+/i.test(JSON.stringify(r)))throw Error("Informe provisional inseguro: "+(r?.ticker||"?"));
+  out.set(r.ticker,r);
+ }
+ return out;
+}
 export function renderThesisReport(record,full=null,financial=null,financialPeriod=null){
  if(!record||!tickerPattern.test(record.ticker||""))return '<p class="thesis-report-muted">No existe informe para el ticker solicitado.</p>';
  const approved=full?.publication_gate==="approved"&&typeof full?.source_text==="string"&&full.source_text.length>500;
- const status=approved?"INFORME EJECUTIVO · EDICIÓN WEB ÍNTEGRA":"FICHA DOCUMENTAL · INFORME ÍNTEGRO NO PUBLICADO";
+ const provisional=full?.publication_gate==="pending"&&full?.gate_status==="2/5"&&typeof full?.source_text==="string";
+ const status=approved?"INFORME EJECUTIVO · EDICIÓN WEB ÍNTEGRA":provisional?"INFORME PROVISIONAL · 2/5 GATES · NO RATIFICADO":"FICHA DOCUMENTAL · INFORME ÍNTEGRO NO PUBLICADO";
  const nav=SECTIONS.map(([id,name])=>'<a href="#report-'+id+'">'+h(name)+'</a>').join("");
  const chart=scenarioPlot(record);
  const boxes=[["Bajista",record.bearTarget,record.bearCagr],["Central",record.baseTarget,record.baseCagr],["Alcista",record.bullTarget,record.bullCagr]].map(([title,value,cagr])=>stat(title,money(value,record.currency),pct(cagr))).join("");
@@ -93,7 +104,7 @@ export function renderThesisReport(record,full=null,financial=null,financialPeri
  sec("valuation","Valoración y escenarios",valuation)+
  sec("risks","Riesgos e invalidación",renderFocusList(full?.risks||record.risks,"Riesgos documentados"))+
  sec("monitoring","Resultados y seguimiento",paragraphs(record.earningsRecord||"Resultados pendientes"))+
- sec("original",approved?"Informe original · edición web estructurada":"Estado de documentación",'<p class="thesis-source-intro">Contenido íntegro conservado del expediente canónico, con tablas y jerarquía editorial adaptadas para lectura en pantalla. Los gráficos explicativos anteriores se calculan exclusivamente a partir de los escenarios documentados; las figuras con datos suficientes se reconstruyen como comparativas explícitamente acotadas; cuando faltan series, la ausencia se indica en la propia figura.</p>'+sourceBody(approved?full.source_text:null,record))+
+ sec("original",approved?"Informe original · edición web estructurada":provisional?"Investigación provisional · revisión abierta":"Estado de documentación",'<p class="thesis-source-intro">'+(approved?'Contenido íntegro conservado del expediente canónico, adaptado para lectura en pantalla.':provisional?'Investigación provisional: 2 de 5 gates ratificados con reservas. G03, G04 y G05 permanecen pendientes; no hay valoración ni precios de entrada ratificados.':'El informe íntegro no está disponible en la edición pública.')+'</p>'+sourceBody(approved||provisional?full.source_text:null,record))+
  sec("conclusion","Conclusión de inversión",conclusion)+
  '<footer class="thesis-report-footer">IDEA LAB · MIDAS · Fuente: tesis histórica documentada · Edición pública · No es asesoramiento financiero</footer></article>';
 }
