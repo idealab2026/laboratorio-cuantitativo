@@ -14,6 +14,7 @@ REPOSITORY = RELEASE | {"tests/live-session.test.mjs", "scripts/private_disclosu
 # Institutionally reviewed web/PDF research templates and their source manifest.
 RELEASE |= {"src/thesis-report.mjs", "src/thesis-report.css", "src/thesis-insights.mjs", "src/thesis-source-structure.mjs", "src/thesis-historical-figures.mjs", "data/thesis-reports.json", "src/financial-sankey.mjs", "src/financial-sankey.css", "data/financial-sankeys.json"}
 RELEASE |= {"src/assistant-launcher.mjs", "midas-ai/index.html", "midas-ai/style.css", "midas-ai/app.mjs", "midas-ai/retrieval.mjs", "midas-ai/competition.mjs", "midas-ai/worker.mjs"}
+RELEASE.add("data/provisional-thesis-reports.json")
 REPOSITORY |= RELEASE | {"tests/financial-sankey.test.mjs", "tests/thesis-report.test.mjs", "tests/thesis-historical-figures.test.mjs", "tests/thesis-source-depth.test.mjs", "scripts/build_thesis_pdfs.py", "scripts/test_thesis_pdf_builder.py"}
 REPOSITORY |= {"midas-ai/README.md", "midas-ai/retrieval.test.mjs", "midas-ai/package.json", "midas-ai/package-lock.json", "scripts/audit_ai_runtime.py"}
 REPOSITORY.add("docs/NAUT_RESEARCH_BRIEF_2026-11-05.md")
@@ -189,6 +190,20 @@ if report_manifest.exists():
                 symbols.add(symbol)
     except (OSError,ValueError,TypeError,AttributeError):
         issues.append("Unreadable canonical report manifest")
+try:
+    thesis_doc=json.loads((ROOT/"data/public-theses.json").read_text(encoding="utf8"))
+    canonical_doc=json.loads((ROOT/"data/thesis-reports.json").read_text(encoding="utf8"))
+    provisional_doc=json.loads((ROOT/"data/provisional-thesis-reports.json").read_text(encoding="utf8"))
+    rows={x["ticker"]:x for x in thesis_doc["records"]}
+    canonical={x["ticker"] for x in canonical_doc["reports"]}; seen=set()
+    if provisional_doc.get("schema")!="midas_provisional_web_reports_v1" or not isinstance(provisional_doc.get("reports"),list) or len(provisional_doc["reports"])>25: raise ValueError("Invalid manifest")
+    for entry in provisional_doc["reports"]:
+        symbol=entry.get("ticker",""); row=rows.get(symbol); body=entry.get("source_text")
+        fields=("bearTarget","baseTarget","bullTarget","bearCagr","baseCagr","bullCagr","priceFor15")
+        if not row or symbol in canonical or symbol in seen or entry.get("publication_gate")!="pending" or entry.get("gate_status")!="2/5" or "PROVISIONAL" not in row.get("thesisStatus","") or any(row.get(k) is not None for k in fields) or not isinstance(body,str) or not 500<=len(body)<=20000 or re.search(r"https?://|personal_[a-z0-9_]+|[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}",json.dumps(entry),re.I): raise ValueError("Unsafe report")
+        seen.add(symbol)
+except (OSError,ValueError,TypeError,AttributeError,KeyError):
+    issues.append("Unsafe provisional research manifest")
 if issues:
     print("PUBLIC RELEASE REJECTED:",*sorted(set(issues)),sep="\n- ")
     sys.exit(1)

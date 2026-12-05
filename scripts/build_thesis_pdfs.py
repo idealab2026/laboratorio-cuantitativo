@@ -70,6 +70,18 @@ def verify(theses,reports):
         by_ticker[t]=item
     return records,by_ticker
 
+def verify_provisional(doc,records,canonical):
+    if doc.get("schema")!="midas_provisional_web_reports_v1" or not isinstance(doc.get("reports"),list) or len(doc["reports"])>25:
+        raise ValueError("Invalid provisional report manifest")
+    rows={r["ticker"]:r for r in records}; result={}
+    for item in doc["reports"]:
+        ticker=item.get("ticker",""); row=rows.get(ticker); source=item.get("source_text")
+        fields=("bearTarget","baseTarget","bullTarget","bearCagr","baseCagr","bullCagr","priceFor15")
+        if not row or ticker in canonical or ticker in result or item.get("publication_gate")!="pending" or item.get("gate_status")!="2/5" or "PROVISIONAL" not in row.get("thesisStatus","") or any(row.get(k) is not None for k in fields) or not isinstance(source,str) or not 500<=len(source)<=20000 or BAD_SOURCE.search(json.dumps(item)):
+            raise ValueError("Unsafe provisional report: "+ticker)
+        result[ticker]=item
+    return result
+
 def chart(record):
     cases=[("BAJISTA","bearTarget","#a35a69"),("CENTRAL","baseTarget","#183c67"),("ALCISTA","bullTarget","#2b887e")]
     vals=[record.get(key) for _,key,_ in cases if numeric(record.get(key)) and record[key]>=0]
@@ -407,7 +419,7 @@ def report_pdf(record, extra, target):
         para("• "+item)
     heading("6. Resultados y seguimiento")
     para(record.get("earningsRecord") or "Sin fechas documentales verificadas")
-    heading("7. Investigación íntegra" if extra else "7. Estado documental")
+    heading("7. Investigación provisional · revisión abierta" if extra and extra.get("publication_gate")=="pending" else "7. Investigación íntegra" if extra else "7. Estado documental")
     source=(extra or {}).get("source_text","")
     if source:
         for kind,value in canonical_source_blocks(source):
@@ -453,10 +465,12 @@ def main():
     arg=argparse.ArgumentParser()
     arg.add_argument("--theses",required=True)
     arg.add_argument("--reports",required=True)
+    arg.add_argument("--provisional",required=True)
     arg.add_argument("--output",required=True)
     opt=arg.parse_args()
     records,reports=verify(json.loads(Path(opt.theses).read_text("utf8")),
         json.loads(Path(opt.reports).read_text("utf8")))
+    reports.update(verify_provisional(json.loads(Path(opt.provisional).read_text("utf8")),records,reports))
     output=Path(opt.output);output.mkdir(parents=True,exist_ok=True)
     for record in records:report_pdf(record,reports.get(record["ticker"]),output/(record["ticker"]+".pdf"))
     pdfs=list(output.glob("*.pdf"))
