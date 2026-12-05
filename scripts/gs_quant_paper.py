@@ -190,6 +190,77 @@ def validate(state):
             raise ValueError("Pending decision does not match last session")
     return True
 
+
+def _opening_context(book, session):
+    """Use pre-open holdings for ex-date economics after an observed rebalance."""
+    marker = book.get("forward_executions", {}).get(session)
+    if marker is None:
+        return book["positions"], None
+    prior = marker.get("prior_close_positions")
+    hexadecimal = lambda value, n: (isinstance(value,str) and len(value)==n
+                                    and all(c in "0123456789abcdef" for c in value))
+    if (marker.get("execution") != "forward_observed_paper" or book.get("pending") is not None
+            or not isinstance(prior, dict)
+            or any(not isinstance(t,str) or type(q) not in (int,float) or not math.isfinite(q) or not q
+                   for t,q in prior.items())
+            or not hexadecimal(marker.get("lock_sha256"),64)
+            or not hexadecimal(marker.get("source_commit"),40)
+            or not hexadecimal(marker.get("signal_sha256"),64)
+            or not book.get("signals") or book["signals"][-1].get("sha256") != marker["signal_sha256"]
+            or type(marker.get("fills_count")) is not int or marker["fills_count"] < 0
+            or type(marker.get("target_count")) is not int or marker["target_count"] < 0
+            or type(marker.get("fees")) not in (int,float) or not math.isfinite(marker["fees"]) or marker["fees"] < 0):
+        raise ValueError("Invalid observed GS opening evidence")
+    fills=[x for x in book["trades"] if x.get("date")==session
+           and x.get("lock_sha256")==marker["lock_sha256"]]
+    if (len(fills)!=marker["fills_count"] or any(
+            f.get("execution")!="forward_observed_paper" or f.get("signal_sha256")!=marker["signal_sha256"]
+            or f.get("source_commit")!=marker["source_commit"] for f in fills)):
+        raise ValueError("Observed GS fills do not match opening evidence")
+    try:
+        prior_cash=float(marker["prior_cash"])
+        weights=marker["target_weights"]
+        references=marker["previous_closes"]
+        observations=marker["quote_evidence"]
+        required=set(prior)|set(weights)
+        if (not math.isfinite(prior_cash) or prior_cash<0 or not isinstance(weights,dict)
+                or set(references)!=required or set(observations)!=required
+                or not hexadecimal(marker.get("source_view_sha256"),64)):
+            raise ValueError
+        _,_,target,opening=dates_for(book["last_session"])
+        stamp=datetime.fromisoformat(marker["observed_at_utc"].replace("Z","+00:00"))
+        if target!=session or not opening<=stamp<=opening+timedelta(minutes=30):
+            raise ValueError
+        from operational_clock import _quote_valid
+        if any(not _quote_valid(observations[t],stamp,{"open":opening}) for t in required):
+            raise ValueError
+        reconstructed=dict(prior)
+        for fill in fills:
+            qty,price,fee=float(fill["shares"]),float(fill["price"]),float(fill["fee"])
+            if not all(math.isfinite(x) for x in (qty,price,fee)) or not qty or price<=0 or fee<0:
+                raise ValueError
+            ticker=fill["ticker"]
+            if ticker not in required:
+                raise ValueError
+            reconstructed[ticker]=reconstructed.get(ticker,0.)+qty
+        reconstructed={t:q for t,q in reconstructed.items() if abs(q)>1e-9}
+        expected_cash=prior_cash-sum(f["shares"]*f["price"]+f["fee"] for f in fills)
+        if (set(reconstructed)!=set(book["positions"]) or
+                any(not math.isclose(q,book["positions"][t],rel_tol=0,abs_tol=1e-8)
+                    for t,q in reconstructed.items()) or
+                not math.isclose(expected_cash,book["cash"],rel_tol=0,abs_tol=1e-7)):
+            raise ValueError
+    except (ValueError,TypeError,KeyError,AttributeError,OverflowError) as exc:
+        raise ValueError("Observed GS accounting or quote evidence is inconsistent") from exc
+    return prior, marker
+
+
+def _opening_result(marker):
+    return {"status":"observed", "target_count":marker["target_count"],
+            "fills":marker["fills_count"], "fees":marker["fees"],
+            "signal_sha256":marker["signal_sha256"], "lock_sha256":marker["lock_sha256"]}
+
+
 def advance_book(slot,old,session,previous,next_session,now,source,history_hashes,panel,universe):
     b=copy.deepcopy(old)
     if b["last_session"]==session: return b
@@ -198,19 +269,21 @@ def advance_book(slot,old,session,previous,next_session,now,source,history_hashe
     if not b["last_session"] and session!=START:
         raise ValueError("Initial session missed; no retroactive launch")
     bars=source["bars"]; held=set(b["positions"])
-    if any(t not in bars or bars[t].get("split") for t in held):
+    prior_positions, observed = _opening_context(b, session)
+    if any(t not in bars or bars[t].get("split") for t in held | set(prior_positions)):
         raise ValueError("Held quote or corporate action unavailable")
     if b["last_session"]:
         # Only the prior close holdings earn/pay ex-date cash distributions;
         # a short has a manufactured-dividend debit and assumed borrow charge.
         days=(date.fromisoformat(session)-date.fromisoformat(previous)).days
-        b["cash"]+=sum(q*bars[t]["dividend"] for t,q in b["positions"].items())
+        b["cash"]+=sum(q*bars[t]["dividend"] for t,q in prior_positions.items())
         b["cash"]-=sum(-q*bars[t]["open"]*BORROW*days/365
-                       for t,q in b["positions"].items() if q<0)
+                       for t,q in prior_positions.items() if q<0)
     p=b["pending"]
     # Preserve the outcome of today's frozen plan independently of the
     # next signal. A newly frozen signal does not prove yesterday's fill.
-    execution={"status":"no_pending_order","target_count":0,"fills":0}
+    execution=(_opening_result(observed) if observed else
+               {"status":"no_pending_order","target_count":0,"fills":0})
     b["diagnostic"]=None
     if p:
         if p["target_session"]!=session:
@@ -292,7 +365,8 @@ def recover_missed_mark(slot, old, day, now, source):
     if b["last_session"]!=previous or now<next_open:
         raise ValueError("Not an expired consecutive mark session")
     bars=source["bars"]
-    if any(t not in bars or bars[t].get("split") for t in b["positions"]):
+    prior_positions, observed = _opening_context(b, day)
+    if any(t not in bars or bars[t].get("split") for t in set(b["positions"]) | set(prior_positions)):
         raise ValueError("Missing held quote or split during missed mark")
     pending=b["pending"]
     if pending and (pending["target_session"]!=day
@@ -301,22 +375,24 @@ def recover_missed_mark(slot, old, day, now, source):
                     or not b["signals"] or b["signals"][-1]!=pending):
         raise ValueError("Expired decision provenance mismatch")
     days=(date.fromisoformat(day)-date.fromisoformat(previous)).days
-    b["cash"]+=sum(q*bars[t]["dividend"] for t,q in b["positions"].items())
+    b["cash"]+=sum(q*bars[t]["dividend"] for t,q in prior_positions.items())
     b["cash"]-=sum(-q*bars[t]["open"]*BORROW*days/365
-                   for t,q in b["positions"].items() if q<0)
+                   for t,q in prior_positions.items() if q<0)
     nav=b["cash"]+sum(q*bars[t]["close"] for t,q in b["positions"].items())
     if not math.isfinite(nav) or nav<=0 or b["cash"]<0:
         raise ValueError("Invalid recovered NAV")
-    execution={"status":"cancelled" if pending else "no_pending_order",
-               "target_count":len(pending["weights"]) if pending else 0,
-               "fills":0,"reason":"expired_window_mark_only"}
+    execution=(_opening_result(observed) if observed else
+               {"status":"cancelled" if pending else "no_pending_order",
+                "target_count":len(pending["weights"]) if pending else 0,
+                "fills":0,"reason":"expired_window_mark_only"})
     if pending:
         execution["signal_sha256"]=pending["sha256"]
     b["history"].append({"date":day,"nav":nav,"source_sha256":source["effective_sha256"],
                          "opening_execution":execution,
                          "late_mark_only":True,"recorded_at_utc":now.isoformat()})
     b.update(last_session=day,pending=None,status="marked_no_new_signal",
-             diagnostic="missed_session_mark_only_no_retroactive_orders")
+             diagnostic=("recovered_close_preserved_observed_open" if observed else
+                         "missed_session_mark_only_no_retroactive_orders"))
     return b
 
 

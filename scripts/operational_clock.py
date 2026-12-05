@@ -56,7 +56,7 @@ def _write(path, doc):
     os.replace(tmp, path)
 
 
-def clock_plan(now, market, tracks, commit, *, fx_reference=None):
+def clock_plan(now, market, tracks, commit, *, fx_reference=None, gs_lanes=None):
     if now.tzinfo is None or not market or not (
             market["open"] - PREOPEN_HORIZON <= now < market["open"]):
         raise ValueError("A new opening may only be locked before that opening")
@@ -147,6 +147,11 @@ def clock_plan(now, market, tracks, commit, *, fx_reference=None):
             "previous_session": market["previous"], "source_commit": commit,
             "open_at_utc": timestamp(market["open"]),
             "prepared_at_utc": timestamp(now), "slots": slots}
+    if gs_lanes is not None:
+        from gs_quant_paper import NAMES
+        if not isinstance(gs_lanes, dict) or set(gs_lanes) != set(NAMES):
+            raise ValueError("Invalid GS cohort lanes")
+        lock["gs_lanes"] = copy.deepcopy(gs_lanes)
     if fx_reference is not None:
         if (not isinstance(fx_reference, dict) or
                 fx_reference.get("source_session") != market["previous"] or
@@ -375,7 +380,7 @@ def status_report(lock, now, market, quotes, prior=None, *, run_id=None):
             "exit_only_ready": bool(entry.get("exit_only_ready")),
             "orders": rows,
         }
-    return {
+    result = {
         "schema": SCHEMA, "session": lock["session"],
         "previous_session": lock["previous_session"],
         "source_commit": lock["source_commit"], "lock_sha256": lock["lock_sha256"],
@@ -386,6 +391,13 @@ def status_report(lock, now, market, quotes, prior=None, *, run_id=None):
         "slots": slots,
         "note": "Observed quotes are not fills. A native engine must settle quantity/cash before a trade counts in P&L.",
     }
+    if "gs_lanes" in lock:
+        result["gs_lanes"] = {
+            slot: copy.deepcopy((prior or {}).get("gs_lanes", {}).get(slot, {
+                "status": "waiting_open_observation" if lane.get("ready") else "not_ready",
+                "fills": 0}))
+            for slot, lane in lock["gs_lanes"].items()}
+    return result
 
 
 def freeze_timesfm_entry_fx(now, market):
@@ -514,6 +526,20 @@ def budgeted_quote_targets(lock, prior=None, *, limit=LIMIT, now=None, market=No
             }
             continue
         requested |= remaining
+    # GS is a separate, signed-weight research cohort. Allocate it only after
+    # existing lanes, and only as whole independent books at the opening.
+    if (lock.get("gs_lanes") and now is not None and market and market.get("open")
+            and market["open"] <= now <= market["open"] + timedelta(minutes=30)):
+        for slot, lane in sorted(lock.get("gs_lanes", {}).items()):
+            if not lane.get("ready") or (prior or {}).get("gs_lanes", {}).get(slot, {}).get("status") in (
+                    "settled_native_paper", "already_settled"):
+                continue
+            needed = set(lane.get("required_tickers", []))
+            if len(requested | needed) > limit:
+                omitted[slot] = {"reason": "quota_cap_fail_closed", "required": len(needed),
+                                 "additional": len(needed - requested)}
+            else:
+                requested |= needed
     return requested, omitted
 
 
@@ -584,10 +610,12 @@ def open_rendezvous_target(now, market, lock):
             opening - OPEN_WATCH_LATEST_ARM):
         return None
     lanes = lock.get("slots", {})
-    if not isinstance(lanes, dict) or not any(
+    if not isinstance(lanes, dict) or not (any(
             isinstance(lane, dict) and lane.get("execution_ready")
             and (lane.get("orders") or lane.get("monitor_tickers"))
-            for lane in lanes.values()):
+            for lane in lanes.values()) or any(
+                lane.get("ready") and lane.get("required_tickers")
+                for lane in lock.get("gs_lanes", {}).values() if isinstance(lane, dict))):
         return None
     return opening + OPEN_OBSERVE_OFFSET
 
@@ -790,7 +818,17 @@ def main(argv=None):
         fx = freeze_timesfm_entry_fx(now, market) if fx_required else None
         # Never backdate FX capture to the scheduler's intended 09:20 call.
         now = datetime.now(UTC)
-        lock = clock_plan(now, market, sources, sha, fx_reference=fx)
+        from forward_gs_quant_settlement import freeze_cohort
+        from market_data.revisions import load_effective
+        from gs_quant_paper import NAMES
+        try:
+            gs_lanes = freeze_cohort(_read(ROOT / "data/gs-quant-paper.json"),
+                                     load_effective(ROOT / "market_data/snapshots", market["previous"]),
+                                     market, now)
+        except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+            print("GS preopen source unavailable: " + type(exc).__name__, file=sys.stderr)
+            gs_lanes = {slot: {"ready": False, "reason": "source_unavailable"} for slot in NAMES}
+        lock = clock_plan(now, market, sources, sha, fx_reference=fx, gs_lanes=gs_lanes)
         _write(args.lock, lock)
         report = {"schema": SCHEMA, "session": lock["session"],
                   "previous_session": lock["previous_session"],
@@ -812,6 +850,8 @@ def main(argv=None):
                                          "quote_at_utc": None, "observed_at_utc": None, "source": None}
                                         for o in p["orders"]]}
                       for slot, p in lock["slots"].items()},
+                  "gs_lanes": {slot: {"status": "before_open" if lane.get("ready") else "not_ready",
+                                      "fills": 0} for slot, lane in gs_lanes.items()},
                   "note": "Pre-opening decisions only. Not a broker or a confirmed forward fill."}
     else:
         if now < market["open"]:
@@ -858,7 +898,7 @@ def main(argv=None):
         quotes = {t: q for t, q in quotes.items()
                   if t in requested and _quote_valid(q, now, market)}
         for slot in quota_omissions:
-            if report["slots"][slot]["status"] not in ("native_forward_settled",):
+            if slot in report["slots"] and report["slots"][slot]["status"] not in ("native_forward_settled",):
                 report["slots"][slot]["quote_capacity_blocked"] = True
         from native_forward_settlement import settle_native
         from forward_weekly_ml_settlement import settle_weekly
@@ -872,11 +912,20 @@ def main(argv=None):
         timesfm_updated, timesfm_evidence = settle_timesfm(lock, now, market, quotes)
         from forward_genetic_settlement import settle_genetic
         genetic_updated, genetic_evidence = settle_genetic(lock, now, market, quotes)
-        paths = [updated, ml_updated, classic_updated, ahp_updated, timesfm_updated, genetic_updated]
+        from forward_gs_quant_settlement import settle_gs
+        try:
+            gs_updated, gs_evidence = settle_gs(lock, now, market, quotes, omitted=quota_omissions)
+        except (OSError, ValueError, KeyError, TypeError, AttributeError, subprocess.CalledProcessError) as exc:
+            print("GS observation rejected: " + type(exc).__name__, file=sys.stderr)
+            gs_updated, gs_evidence = {}, {slot: {"status": "evidence_error", "fills": 0}
+                                          for slot in lock.get("gs_lanes", {})}
+        paths = [updated, ml_updated, classic_updated, ahp_updated, timesfm_updated, genetic_updated, gs_updated]
         if sum(len(z) for z in paths) != len(set().union(*(set(z) for z in paths))):
             raise ValueError("Two native settlers attempted to own the same canonical book")
-        for ledger_path, book in {**updated, **ml_updated, **classic_updated, **ahp_updated, **timesfm_updated, **genetic_updated}.items():
+        for ledger_path, book in {**updated, **ml_updated, **classic_updated, **ahp_updated, **timesfm_updated, **genetic_updated, **gs_updated}.items():
             _write(ROOT / ledger_path, book)
+        if "gs_lanes" in lock:
+            report["gs_lanes"] = gs_evidence
         report["settlement"] = "native_forward_010_through_027_037_through_044"
         for slot, result in {**evidence, **ml_evidence, **classic_evidence, **ahp_evidence, **timesfm_evidence, **genetic_evidence}.items():
             lane = report["slots"][slot]

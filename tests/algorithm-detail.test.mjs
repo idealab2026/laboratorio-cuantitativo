@@ -1340,8 +1340,25 @@ test("GS Quant keeps cancelled opening separate from the next frozen signal",()=
  assert.match(html,/Apertura cancelada · 2026-11-27 · sin cotización: AAPL/);
  assert.match(render.outcome({history:[{date:"2026-11-25",nav:100000}]}),/Sin resultado de apertura acreditado/);
  assert.match(render.outcome({history:[{date:"2026-11-27",opening_execution:{status:"simulated",fills:10}}]}),/10 movimientos/);
+ assert.match(render.outcome({history:[{date:"2026-12-07",opening_execution:{status:"observed",fills:2}}]}),/observada en paper/);
+ assert.match(render.outcome({history:[{date:"2026-12-04"}],forward_executions:{"2026-12-07":{fills_count:2}}}),/observada en paper · 2 movimientos/);
  assert.match(render.outcome({history:[{date:"2026-12-04",opening_execution:{status:"cancelled",reason:"no_observed_open_execution",fills:0}}]}),/sin ejecución observada/);
  assert.match(render.outcome({history:[{date:"2026-11-27",opening_execution:{status:"no_change",fills:0}}]}),/sin cambios/);
+});
+
+test("GS Quant accepts documented missed openings and rejects unsupported outcomes",()=>{
+ const site=readFileSync(new URL("../src/site.mjs",import.meta.url),"utf8");
+ const a=site.indexOf("function validGSOpening("),b=site.indexOf("let gsQuantRequest=",a);
+ const valid=new Function(site.slice(a,b)+";return validGSOpening;")();
+ const actual=JSON.parse(readFileSync(new URL("../data/gs-quant-paper.json",import.meta.url),"utf8"));
+ for(const book of Object.values(actual.books))for(const point of book.history){
+  if(point.date===actual.campaign_start&&!point.opening_execution)continue;
+  assert.equal(valid(point.opening_execution),true,JSON.stringify(point.opening_execution));
+ }
+ assert.equal(valid({status:"cancelled",fills:0,target_count:1,reason:"no_observed_open_execution"}),true);
+ assert.equal(valid({status:"cancelled",fills:0,target_count:1}),false);
+ assert.equal(valid({status:"observed",fills:1,target_count:1}),false);
+ assert.equal(valid({status:"observed",fills:1,target_count:1,lock_sha256:"a".repeat(64),signal_sha256:"b".repeat(64)}),true);
 });
 
 
@@ -1356,6 +1373,13 @@ test("GS Quant trading adapter shows signed targets without promoting them to fi
  assert.equal(view.opening_plans[day].tracks["GS-04"].orders.length,2);
  assert.equal(view.opening_plans[day].tracks["GS-04"].orders[0].target_weight,-.09);
  assert.equal(view.opening_plans[day].tracks["GS-04"].orders[0].action,"rebalance");
+ doc.books["GS-04"].trades.push({date:day,ticker:"BAC",shares:-3,price:45,fee:.2,execution:"forward_observed_paper"});
+ const observed=adapt(feed,doc,day).tracks["GS-04"].executions[0];
+ assert.equal(observed.gs_execution,"forward_observed_paper");
+ const c=site.indexOf("function deskRowState("),d=site.indexOf("function deskRowReason(",c);
+ const status=new Function(site.slice(c,d)+";return deskRowState;")();
+ assert.match(status(observed,"fills").label,/Ejecutada en paper/);
+ assert.match(status({...observed,gs_execution:"next_open_ohlc_paper_not_observed"},"fills").label,/simulada/);
  assert.equal(feed.tracks["GS-04"],undefined);
  assert.equal(feed.opening_plans[day].tracks["GS-04"],undefined);
  doc.books["GS-04"].signals[0].issued_at_utc="2026-11-27T14:31:00Z";
