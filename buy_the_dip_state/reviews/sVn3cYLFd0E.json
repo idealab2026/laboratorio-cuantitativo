@@ -1,0 +1,341 @@
+{
+  "schema_version": 1,
+  "status": "machine_first_pass",
+  "reviewed_at_utc": "2026-12-05T22:35:38.294695+00:00",
+  "source_identity": "Buy The Dip YouTube channel",
+  "transport": {
+    "kind": "official_podcast_mirror",
+    "provider": "iVoox",
+    "guid": "https://www.ivoox.com/65993680",
+    "published_date": "2021-02-25",
+    "youtube_video_id": "sVn3cYLFd0E",
+    "match_score": 0.874615,
+    "audio_bytes_processed_transiently": 23792162
+  },
+  "models": {
+    "asr": {
+      "language": "es",
+      "language_probability": 1.0,
+      "duration_seconds": 2974.01475,
+      "word_count": 8378,
+      "segment_count": 467,
+      "model": "small"
+    },
+    "semantic": {
+      "repo": "Qwen/Qwen3-4B-GGUF",
+      "file": "Qwen3-4B-Q4_K_M.gguf"
+    }
+  },
+  "metadata": {
+    "video_id": "sVn3cYLFd0E",
+    "youtube_url": "https://www.youtube.com/watch?v=sVn3cYLFd0E",
+    "title": "BUY THE DIP PODCAST EPISODIO 38: RESUMEN DE FEBRERO",
+    "category": "company_or_theme",
+    "guest_likely": false,
+    "podcast_guid": "https://www.ivoox.com/65993680",
+    "published_date": "2021-02-25",
+    "source": "official_podcast_mirror",
+    "match_score": 0.874615
+  },
+  "analysis": {
+    "episode_summary": "El episodio discute la estrategia de inversión 'Buy the Dip', enfocada en aprovechar oportunidades de mercado en momentos de caída. Se aborda la importancia de la lealtad, la preparación, la disciplina y la adaptación en la toma de decisiones. Se menciona la expansión del equipo de análisis con un plan llamado 'Dururisimo', que incluye la creación de una aplicación móvil y la búsqueda de financiación. También se analiza la empresa Vanguard Mining, cuya cotización subió de 0.3 a 0.46 dólares, sugiriendo una posible sobrevaloración. Se discute la dificultad de encontrar documentos de activos y la relación con el precio de los análisis, así como el riesgo asociado a la transparencia en la inversión. Se menciona una estrategia basada en rumores y señales técnicas, destacando el valor industrial de la plata, el riesgo de invertir contra grandes instituciones y la dificultad de replicar el éxito de operaciones como GameStop. Se aborda la necesidad de un enfoque práctico y realista en la inversión, evitando la sobreestimación, y se destacan los errores y la necesidad de ajustar la estrategia en consecuencia.",
+    "process": {
+      "idea_generation": [],
+      "quality": [],
+      "balance_sheet": [],
+      "valuation": [],
+      "cycle_macro": [],
+      "entry": [],
+      "sizing": [],
+      "add_hold": [],
+      "exit": [],
+      "risk": [],
+      "technical": [],
+      "management": [],
+      "mistakes": []
+    },
+    "candidate_rules": [
+      {
+        "rule": "paráfrasis compacta",
+        "scope": "hosts|uncertain_or_guest",
+        "confidence": 0.0,
+        "evidence_timestamps": [],
+        "automation_proxy": "variable/cálculo posible o null",
+        "cross_video_confirmation_required": true
+      }
+    ],
+    "contradictions_or_uncertainties": [],
+    "named_examples": [],
+    "automation_readiness": "low"
+  },
+  "chunk_evidence": [
+    {
+      "chunk": 1,
+      "evidence": [
+        {
+          "stage": "idea_generation",
+          "paraphrase": "Los anfitriones discuten sobre lecturas recientes y su impacto en su estrategia de inversión.",
+          "timestamp": "00:00:05",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Se menciona la importancia de la lealtad y la confianza en la toma de decisiones de inversión.",
+          "timestamp": "00:00:16",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Se discute la necesidad de un enfoque práctico y realista en la inversión, evitando la sobreestimación.",
+          "timestamp": "00:00:22",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Se aborda la gestión del riesgo en el contexto de la inversión, destacando la importancia de la preparación y la adaptación.",
+          "timestamp": "00:00:35",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "technical",
+          "paraphrase": "Se menciona la importancia de la disciplina y la constancia en la estrategia de inversión.",
+          "timestamp": "00:00:43",
+          "scope": "hosts",
+          "confidence": 0.5,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "management",
+          "paraphrase": "Se discute la necesidad de un liderazgo efectivo y la delegación de responsabilidades en la estrategia de inversión.",
+          "timestamp": "00:00:50",
+          "scope": "hosts",
+          "confidence": 0.4,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "mistake",
+          "paraphrase": "Se menciona la importancia de aprender de los errores y ajustar la estrategia de inversión en consecuencia.",
+          "timestamp": "00:00:57",
+          "scope": "hosts",
+          "confidence": 0.3,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "other",
+          "paraphrase": "Se aborda la importancia de la adaptación y la flexibilidad en la estrategia de inversión.",
+          "timestamp": "00:01:05",
+          "scope": "hosts",
+          "confidence": 0.2,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El podcast discute la estrategia de inversión, destacando la importancia de la lealtad, la preparación, la disciplina, la adaptación y la gestión del riesgo. Se mencionan lecturas recientes y su impacto en la toma de decisiones, así como la necesidad de un enfoque práctico y realista en la inversión. Se aborda la importancia de la delegación y el liderazgo en la estrategia, y se destacan los errores y la necesidad de ajustar la estrategia en consecuencia."
+    },
+    {
+      "chunk": 2,
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "El equipo de análisis de inversión ha iniciado un proceso de expansión con un plan llamado 'Dururisimo', que incluye la creación de una aplicación móvil y la búsqueda de financiación externa.",
+          "timestamp": "00:17:36",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "La empresa ha realizado una reforma en el formato de la web de análisis de inversión, mejorando su diseño y creando un canal de Discord para la comunidad, organizado por temas y sectores.",
+          "timestamp": "00:12:18",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "El equipo ha enfrentado desafíos con el canal de Discord, donde hubo un exceso de actividad inicial, lo que generó preocupación por la gestión de la información y la necesidad de controlar el contenido.",
+          "timestamp": "00:14:14",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "exit",
+          "paraphrase": "Se menciona la posibilidad de que el plan de expansión 'Dururisimo' requiera financiación adicional, con la intención de anunciarlo en abril o mayo, tras lograr un nivel de aprobación financiera.",
+          "timestamp": "00:18:48",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "Se refleja una fase de crecimiento en la comunidad de análisis de inversión, con un aumento en la participación y la conversación, aunque se menciona la necesidad de equilibrar la actividad con la gestión de la información.",
+          "timestamp": "00:14:35",
+          "scope": "hosts",
+          "confidence": 0.5,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El equipo de análisis de inversión ha iniciado un proceso de expansión con un plan llamado 'Dururisimo', que incluye la creación de una aplicación móvil y la búsqueda de financiación externa. Además, han realizado una reforma en el formato de la web, mejorando su diseño y creando un canal de Discord para la comunidad. Se menciona la posibilidad de que el plan de expansión requiera financiación adicional, con la intención de anunciarlo en abril o mayo. También se refleja una fase de crecimiento en la comunidad, con un aumento en la participación y la conversación, aunque se menciona la necesidad de equilibrar la actividad con la gestión de la información."
+    },
+    {
+      "chunk": 3,
+      "evidence": [
+        {
+          "stage": "valuation",
+          "paraphrase": "Se menciona que la empresa Vanguard Mining tiene un precio de cotización de 0.3 dólares y ha subido hasta 0.46 dólares en un corto período, lo que sugiere un valor actual positivo y una posible sobrevaloración.",
+          "timestamp": "00:23:38",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Se indica que la empresa Vanguard Mining fue adquirida y posteriormente cotizó nuevamente, lo que refleja una entrada exitosa en el mercado con un retorno significativo en un corto plazo.",
+          "timestamp": "00:23:11",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Se menciona que la empresa tiene un problema con la contabilidad de pensiones, lo que representa un riesgo potencial para la empresa y su valoración.",
+          "timestamp": "00:24:41",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis de inversión menciona la valoración de la empresa Vanguard Mining, su entrada exitosa en el mercado y un riesgo relacionado con la contabilidad de pensiones. Se destacan movimientos de precios y comentarios sobre la rentabilidad de la inversión, así como una discusión sobre la monetización del podcast y la necesidad de aportar valor a la comunidad."
+    },
+    {
+      "chunk": 4,
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "Discusión sobre el valor de los análisis de inversión y la dificultad de encontrar documentos relacionados con activos.",
+          "timestamp": "00:34:02",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Análisis de la dificultad de encontrar documentos de activos y la relación con el precio de los análisis.",
+          "timestamp": "00:34:14",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Mención de la complejidad y la oscuridad de los tratos de activos, lo que aumenta el riesgo de inversión.",
+          "timestamp": "00:34:24",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "technical",
+          "paraphrase": "Referencia a la dificultad de encontrar documentos de activos y la importancia de la transparencia.",
+          "timestamp": "00:34:30",
+          "scope": "hosts",
+          "confidence": 0.5,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Discusión sobre la relación entre el costo de un análisis individual y el trabajo detrás de él.",
+          "timestamp": "00:34:02",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Análisis de la dificultad de encontrar documentos de activos y la relación con el precio de los análisis.",
+          "timestamp": "00:34:14",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Mención de la complejidad y la oscuridad de los tratos de activos, lo que aumenta el riesgo de inversión.",
+          "timestamp": "00:34:24",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "technical",
+          "paraphrase": "Referencia a la dificultad de encontrar documentos de activos y la importancia de la transparencia.",
+          "timestamp": "00:34:30",
+          "scope": "hosts",
+          "confidence": 0.5,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento discute la dificultad de encontrar documentos de activos y la relación con el precio de los análisis de inversión, destacando la complejidad y el riesgo asociado a la transparencia en la inversión. Se menciona la importancia del trabajo detrás de los análisis y cómo afecta su valor, así como la oscuridad de los tratos de activos, lo que aumenta el riesgo para los inversores."
+    },
+    {
+      "chunk": 5,
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "El usuario entró en una posición al oír el rumor sobre el silver squeeze, anticipándose a la subida del precio de la plata.",
+          "timestamp": "00:44:46",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "El usuario menciona que la plata tiene un valor industrial significativo y que su subida depende de que esté por encima de 1.800-1.850 dólares.",
+          "timestamp": "00:45:49",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "El usuario reconoce que ganar contra grandes bancos y gobiernos es difícil, lo que sugiere un alto nivel de riesgo en inversiones en plata.",
+          "timestamp": "00:45:11",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "technical",
+          "paraphrase": "El usuario menciona que los futuros de plata representan plata física que no existe, lo que indica una posible manipulación técnica del mercado.",
+          "timestamp": "00:45:35",
+          "scope": "hosts",
+          "confidence": 0.5,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "mistake",
+          "paraphrase": "El usuario comenta que es difícil repetir el éxito de GameStop, lo que sugiere un posible error en la estrategia de inversión.",
+          "timestamp": "00:45:23",
+          "scope": "hosts",
+          "confidence": 0.4,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El usuario describe una estrategia de inversión basada en rumores y señales técnicas, destacando la importancia del valor industrial de la plata, el riesgo de invertir contra grandes instituciones, y la dificultad de replicar el éxito de operaciones como GameStop. También menciona la posibilidad de manipulación en los futuros de plata y la necesidad de un enfoque más sencillo en la inversión."
+    }
+  ],
+  "copyright_note": "No audio or verbatim transcript is persisted; only derived paraphrases."
+}
