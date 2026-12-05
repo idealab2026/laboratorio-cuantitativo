@@ -11,12 +11,12 @@ import csv
 from datetime import datetime, timezone
 import hashlib
 import json
+import sys
 from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SIDES = {"buy", "sell"}
-PRICE_FILES = sorted((ROOT / "market_data/snapshots/XNYS").glob("????-??-??.json"))
 
 def read(path):
     file = ROOT / path
@@ -39,20 +39,40 @@ def clean_ticker(s):
         return None
     return s if all(ch.isupper() or ch.isdigit() or ch in ".-" for ch in s) else None
 
-def price_history():
+def price_history(snapshot_root=None):
+    # Apply the same authenticated, symbol-filtered view used by the paper
+    # engines. Raw snapshots may contain suspended symbols, while recovered
+    # bars live in their hash-linked revisions rather than the original file.
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    from market_data.revisions import load_effective, revision_dir
+
+    snapshot_root = Path(snapshot_root) if snapshot_root is not None else ROOT / "market_data/snapshots"
     observations = defaultdict(list)
-    for file in PRICE_FILES:
-        doc, digest = read(str(file.relative_to(ROOT)))
-        if not isinstance(doc, dict) or not date(doc.get("session")) or not isinstance(doc.get("bars"), dict):
+    for file in sorted((snapshot_root / "XNYS").glob("????-??-??.json")):
+        day = file.stem
+        try:
+            effective = load_effective(snapshot_root, day)
+            source_hash = hashlib.sha256(file.read_bytes()).hexdigest()
+            origins = {ticker: source_hash for ticker in effective["base"]["bars"]}
+            for revision in effective["revision_hashes"]:
+                path = revision_dir(snapshot_root, day) / (revision + ".json")
+                raw = path.read_bytes()
+                for ticker in json.loads(raw)["bars"]:
+                    origins[ticker] = hashlib.sha256(raw).hexdigest()
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
+            # Never silently fall back to unverified raw rows.
             continue
-        for ticker, bar in doc["bars"].items():
+        for ticker, bar in effective["bars"].items():
             if clean_ticker(ticker) and isinstance(bar, dict):
                 close = number(bar.get("close"))
                 if close is not None:
-                    observations[ticker].append({"date":doc["session"], "price":close,
+                    observations[ticker].append({"date":day, "price":close,
                                                  "low":number(bar.get("low")),
                                                  "high":number(bar.get("high")),
-                                                 "source":"dated_market_close", "snapshot_sha256":digest})
+                                                 "source":"dated_market_close", "snapshot_sha256":origins[ticker],
+                                                 "effective_sha256":effective["effective_sha256"],
+                                                 "view_sha256":effective["view_sha256"]})
     return {key: sorted(vals, key=lambda a:a["date"]) for key, vals in observations.items()}
 
 def rule_reason(event, score=None):
@@ -348,16 +368,17 @@ def explain_classic_hold(model,ticker,day,position,price_point,is_latest):
         target=number(position.get("target"))
         if stop is not None or target is not None:
             parts=[]
-            if stop is not None:parts.append("stop vigente %.3f" % stop)
-            if target is not None:parts.append("objetivo vigente %.3f" % target)
+            if stop is not None:parts.append("stop vigente " + ("%.3f" % stop).replace(".", ","))
+            if target is not None:parts.append("objetivo vigente " + ("%.3f" % target).replace(".", ","))
             text+=" Umbrales documentados para este último cierre: "+", ".join(parts)+"."
             if price_point:
                 low=price_point.get("low")
                 high=price_point.get("high")
                 if low is not None and high is not None:
                     if (stop is None or low>stop) and (target is None or high<target):
-                        text+=(" Rango de mercado observado %.3f–%.3f: no cruzó"
-                                " esos umbrales en esta sesión." % (low,high))
+                        text+=(" Rango de mercado observado " + ("%.3f" % low).replace(".", ",") +
+                               "–" + ("%.3f" % high).replace(".", ",") +
+                               ": no cruzó esos umbrales en esta sesión.")
                     else:
                         text+=(" El rango observado cruzó un umbral o no permite"
                                 " descartar su activación; revisar la ejecución"
