@@ -2,7 +2,7 @@ import {LIVE_REFRESH_MS, readLiveAttempts, renderLiveSession, sessionToday} from
 import {renderThesisReport,verifyFullReports} from "./thesis-report.mjs?v=748e38ae3658";
 import {verifyFinancialSankeys} from "./financial-sankey.mjs?v=a50f0cb89012";
 import {verifyOriginalPaper} from "./original-paper.mjs?v=b4ab52ea9863";
-import {algorithmTheory,paperLeaderboard,economicRecordFor} from "./algorithm-detail.mjs?v=202611270002";
+import {algorithmTheory,paperLeaderboard,economicRecordFor} from "./algorithm-detail.mjs?v=81fce5f6db30";
 import {glossaryGroups,searchGlossary,verifyGlossary} from "./glossary.mjs";
 import {verifyOperationsAudit,renderOperationsAudit,renderTradeLotsTable,summarizeOperationsAudit,buildSessionActionColumns,renderSessionTickerList} from "./operations-audit.mjs?v=2d8f6d728df1";
 import {parseLocalPaperResults,parseLocalPaperCurves,summarizePrivatePaper} from "./private-paper.mjs?v=4baff08a2202";
