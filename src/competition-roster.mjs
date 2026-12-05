@@ -243,7 +243,7 @@ export function partitionCompetitionRows(rows){
  return groups;
 }
 
-/** A bounded display of an institutional paper ledger, not competition admission. */
+/** A bounded display of an institutional paper ledger and its forward evidence. */
 export function debatePaperRecord(doc){
  if(!doc||doc.schema!=="idealab_debate_public_v1")throw Error("Unknown Debate Alpha paper report");
  if(doc.status==="unavailable")return null;
@@ -270,10 +270,55 @@ export function debatePaperRecord(doc){
      Math.abs(b.history[0].nav-b.initial_capital)>0.000001)throw Error("Invalid same-session SPY benchmark");
   benchmark={return_pct:100*(b.history.at(-1).nav/b.initial_capital-1),history:b.history};
  }
- return {currency:"USD",first_session:history[0].date,last_session:last.date,benchmark,
+ let forward=null;
+ if(doc.forward_competition!==null&&doc.forward_competition!==undefined){
+  const f=doc.forward_competition;
+  if(!["awaiting_first_close","paper_active"].includes(f.status)||!DAY.test(f.target_session||"")||
+     !Number.isFinite(Date.parse(f.target_session+"T00:00:00Z"))||!Number.isFinite(Date.parse(f.decision_issued_at_utc||""))||f.initial_capital!==doc.initial_capital||
+     f.comparison_eligible!==false||f.scientific_validation!==false||!Array.isArray(f.history)||f.history.length>history.length)
+   throw Error("Invalid forward competition proof");
+  if(f.status==="awaiting_first_close"){
+   if(f.first_session!==null||f.history.length||f.return_pct!==null||f.day_return_pct!==null)
+    throw Error("Unstarted participant cannot report returns");
+   forward={status:f.status,target_session:f.target_session,history:[]};
+  }else{
+   if(!DAY.test(f.first_session||"")||f.first_session<f.target_session||!f.history.length||
+      f.history[0].date!==f.first_session||f.history[0].recovered_close_only!==false||
+      Math.abs(f.history[0].nav-doc.initial_capital)>0.000001)
+    throw Error("Invalid first forward close");
+   const suffix=history.slice(-f.history.length);
+   if(f.history.some((p,i)=>p.date!==suffix[i].date||p.nav!==suffix[i].nav||
+       p.recovered_close_only!==suffix[i].recovered_close_only))throw Error("Forward history differs from journal");
+   const ret=100*(last.nav/doc.initial_capital-1),before=f.history.length>1?f.history.at(-2).nav:doc.initial_capital;
+   const day=100*(last.nav/before-1);
+   if(!Number.isFinite(f.return_pct)||!Number.isFinite(f.day_return_pct)||
+      Math.abs(f.return_pct-ret)>1e-8||Math.abs(f.day_return_pct-day)>1e-8)
+    throw Error("Forward performance differs from recorded NAV");
+   forward={status:f.status,target_session:f.target_session,first_session:f.first_session,
+            history:f.history,return_pct:ret,day_return_pct:day};
+  }
+ }
+ return {currency:"USD",first_session:history[0].date,last_session:last.date,benchmark,forward,
   session_count:history.length,initial_capital:doc.initial_capital,last_equity:last.nav,
   return_pct:100*(last.nav/doc.initial_capital-1),day_return_pct:previous?100*(last.nav/previous.nav-1):null,
   positions:doc.positions,pending_orders:doc.pending_targets,fills:doc.fills,history,
   post_close_opening:doc.post_close_opening===true,
   recovered_sessions:history.filter(p=>p.recovered_close_only).length};
+}
+
+/** A provisional participant with no inferred fills or prior-period returns. */
+export function debateCompetitionRow(candidate,doc){
+ const f=doc?.forward;
+ if(!candidate||candidate.id!=="IL-R002"||!f)return null;
+ const active=f.status==="paper_active",history=f.history||[];
+ let peak=100000,drawdown=0;
+ for(const p of history){peak=Math.max(peak,p.nav);drawdown=Math.min(drawdown,100*(p.nav/peak-1));}
+ return {id:candidate.id,name:candidate.name,group:candidate.group,item:null,candidate:null,provisional:true,
+  record:{activity:active?"Paper provisional · "+doc.fills+" operaciones observadas":
+   "En efectivo · espera el primer cierre desde "+f.target_session,
+   currency:"USD",first_session:active?f.first_session:null,last_session:active?history.at(-1).date:null,
+   session_count:history.length,initial_capital:100000,last_equity:active?history.at(-1).nav:null,
+   return_pct:active?f.return_pct:null,day_return_pct:active?f.day_return_pct:null,
+   risk:{max_drawdown_pct:active?drawdown:null},history,comparison:{eligible:false},
+   comparison_note:"Participación experimental; la rentabilidad arranca con el primer cierre prospectivo. Sin comparabilidad ni ventaja estadística certificada."}};
 }
