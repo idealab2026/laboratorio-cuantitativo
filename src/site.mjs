@@ -2543,7 +2543,9 @@ function algorithmFiche(){
   '</tbody></table></div>'+
   '<p class="audit-method-note">* Venta parcial registrada: permanecen acciones del mismo ticker. Las ventas modeladas con cierre OHLC retrospectivo no se presentan como ventas ejecutadas en la columna VENTAS; su detalle y limitación están visibles en la auditoría. MANTENER expresa continuidad contable inferida, no una orden. — significa que no hay acción registrada de esa clase; N/D significa que falta desglose para esa fecha.</p>'+
   '</details></section>':
-  '<section class="algorithm-section"><h3>Evolución y sesiones</h3><p>Sin diario verificable: no existen rentabilidades ni operaciones acreditadas para esta línea.</p></section>';
+  (candidate?.id==="IL-R002"?
+   '<section class="algorithm-section"><h3>Evolución y sesiones</h3><p>El diario paper está en marcha; su curva todavía no está conectada a esta ficha. Consulta el estado y las limitaciones indicados arriba.</p></section>':
+   '<section class="algorithm-section"><h3>Evolución y sesiones</h3><p>Sin diario verificable: no existen rentabilidades ni operaciones acreditadas para esta línea.</p></section>');
  const theory=candidate?
   '<section class="algorithm-section"><h3>Teoría e hipótesis</h3><p>'+esc(candidate.subject)+'</p>'+
   '<h4>Diseño metodológico</h4><p>'+esc(candidate.method)+'</p>'+
