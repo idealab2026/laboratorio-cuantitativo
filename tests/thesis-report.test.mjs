@@ -8,9 +8,9 @@ const published=JSON.parse(readFileSync(new URL("../data/thesis-reports.json",im
 const allowed=new Set(theses.records.map(r=>r.ticker));
 const full=verifyFullReports(published,allowed);
 
-test("Canonical website has 26 same-layout thesis routes with exactly 5 full research documents",()=>{
+test("Canonical website has 26 same-layout thesis routes with exactly 6 full research documents",()=>{
  assert.equal(theses.records.length,26);
- assert.deepEqual([...full.keys()].sort(),["ADBE","CAT","META","MSFT","PLTR"]);
+ assert.deepEqual([...full.keys()].sort(),["ADBE","CAT","META","MSFT","PLTR","SYM"]);
  const site=readFileSync(new URL("../src/site.mjs",import.meta.url),"utf8");
  assert.match(site,/renderThesisReport\(state\.publicTheses\.get\(ticker\),state\.fullReports\.get\(ticker\)\|\|null,state\.financialSankeys\.get\(ticker\)\|\|null/);
  assert.match(site,/midas-thesis-mode/);
@@ -167,21 +167,34 @@ test("Executive investment snapshots promote documented scenarios, hurdle prices
 });
 
 
-test("Provisional research remains distinct from approved reports and rejects unsafe disclosure",()=>{
+test("SYM uses the approved report and dated DCF figures after the gates pass",()=>{
  const doc=JSON.parse(readFileSync(new URL("../data/provisional-thesis-reports.json",import.meta.url),"utf8"));
- const provisional=verifyProvisionalReports(doc,theses.records,full);
- assert.deepEqual([...provisional.keys()],["SYM"]);
- const row=theses.records.find(r=>r.ticker==="SYM"),html=renderThesisReport(row,provisional.get("SYM"));
- assert.match(html,/INFORME PROVISIONAL · 2\/5 GATES · NO RATIFICADO/);
- assert.match(html,/G03, G04 y G05 permanecen pendientes/);
- assert.match(html,/Exol como cliente/);
- assert.match(html,/Texto provisional editado para lectura en la web/);
- assert.doesNotMatch(html,/Texto canónico editado para lectura en la web/);
- assert.doesNotMatch(html,/Contenido íntegro conservado del expediente canónico/);
- for(const field of ["bearTarget","baseTarget","bullTarget","bearCagr","baseCagr","bullCagr","priceFor15"])assert.equal(row[field],null);
- const clone=()=>structuredClone(doc);
- let bad=clone();bad.reports[0].publication_gate="approved";assert.throws(()=>verifyProvisionalReports(bad,theses.records,full));
- bad=clone();bad.reports[0].source_text+=" https://example.com/private";assert.throws(()=>verifyProvisionalReports(bad,theses.records,full));
- bad=clone();bad.reports[0].ticker="MSFT";assert.throws(()=>verifyProvisionalReports(bad,theses.records,full));
- assert.throws(()=>verifyProvisionalReports(doc,theses.records.map(r=>r.ticker==="SYM"?{...r,baseTarget:100}:r),full));
+ assert.equal(verifyProvisionalReports(doc,theses.records,full).has("SYM"),false);
+ const row=theses.records.find(r=>r.ticker==="SYM");
+ const report=full.get("SYM");
+ const html=renderThesisReport(row,report);
+ assert.match(html,/INFORME EJECUTIVO · EDICIÓN WEB ÍNTEGRA/);
+ assert.match(html,/5\/5 gates/);
+ assert.match(html,/Exol y el calendario de caja/);
+ assert.match(html,/10,29/);
+ assert.match(html,/5,12/);
+ assert.doesNotMatch(html,/INFORME PROVISIONAL/);
+ assert.equal(row.recordedPrice,null);
+ assert.equal(row.priceDate,"2026-12-04");
+ assert.deepEqual([row.bearTarget,row.baseTarget,row.bullTarget],[.59,10.29,29.44]);
+});
+
+test("The provisional contract still rejects unratified values and unsafe disclosure",()=>{
+ const fields=["bearTarget","baseTarget","bullTarget","bearCagr","baseCagr","bullCagr","priceFor15"];
+ const rows=theses.records.map(r=>r.ticker==="SYM"?{...r,thesisStatus:"INVESTIGACIÓN PROVISIONAL",
+  ...Object.fromEntries(fields.map(k=>[k,null]))}:r);
+ const otherApproved=new Map([...full].filter(([ticker])=>ticker!=="SYM"));
+ const source={schema:"midas_provisional_web_reports_v1",reports:[{ticker:"SYM",publication_gate:"pending",
+  gate_status:"2/5",source_text:"Texto de prueba para validar el catálogo provisional. ".repeat(12)}]};
+ assert.deepEqual([...verifyProvisionalReports(source,rows,otherApproved).keys()],["SYM"]);
+ assert.throws(()=>verifyProvisionalReports(source,rows,full));
+ const clone=()=>structuredClone(source);
+ let bad=clone();bad.reports[0].publication_gate="approved";assert.throws(()=>verifyProvisionalReports(bad,rows,otherApproved));
+ bad=clone();bad.reports[0].source_text+=" https://example.com/private";assert.throws(()=>verifyProvisionalReports(bad,rows,otherApproved));
+ assert.throws(()=>verifyProvisionalReports(source,rows.map(r=>r.ticker==="SYM"?{...r,baseTarget:100}:r),otherApproved));
 });

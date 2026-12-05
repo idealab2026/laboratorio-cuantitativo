@@ -7,7 +7,7 @@ import {sourceFigureAudit,isHistoricalFigure,figureKey} from "../src/thesis-hist
 const report=JSON.parse(readFileSync(new URL("../data/thesis-reports.json",import.meta.url),"utf8"));
 const theses=JSON.parse(readFileSync(new URL("../data/public-theses.json",import.meta.url),"utf8"));
 const byTicker=new Map(theses.records.map(x=>[x.ticker,x]));
-const expected={ADBE:5,MSFT:2,META:4,PLTR:7,CAT:3};
+const expected={ADBE:5,MSFT:2,META:4,PLTR:7,CAT:3,SYM:0};
 
 test("Every historic caption in every approved full thesis has a first-class figure artifact",()=>{
  let total=0,rendered=0,unavailable=0;
@@ -26,7 +26,7 @@ test("Every historic caption in every approved full thesis has a first-class fig
   assert.equal(live+absent,audit.found,ticker);
   assert.ok(!html.includes("NaN")&&!html.includes("Infinity"),ticker);
   assert.ok(!html.includes("La figura original se cita aquí, pero no se reconstruye"),ticker);
-  assert.match(html,/Datos y procedencia:/);
+  if(audit.found>0)assert.match(html,/Datos y procedencia:/);
   rendered+=live;unavailable+=absent;
  }
  assert.equal(total,21);

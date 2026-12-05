@@ -90,7 +90,7 @@ test("Import surface excludes external telemetry and uses an origin-constrained 
 test("Reviewed historical research is rendered without inventing absent values or accepting private links",async()=>{
  const {verifyPublicTheses,publicResearchRows,publicThesisCsv,publicThesisTableRows}=await import("../src/public-theses.mjs");
  const doc=JSON.parse(readFileSync(new URL("../data/public-theses.json",import.meta.url),"utf8"));
- assert.deepEqual(verifyPublicTheses(doc),{count:26,withCagr:9,withPrice:7});
+ assert.deepEqual(verifyPublicTheses(doc),{count:26,withCagr:10,withPrice:7});
  const records=new Map(doc.records.map(r=>[r.ticker,r])),rows=publicResearchRows([],records);
  assert.equal(rows.length,26);assert.equal(publicThesisCsv(rows,records,new Map()).length,27);
  const html=publicThesisTableRows(rows,records,new Map(),"MSFT");

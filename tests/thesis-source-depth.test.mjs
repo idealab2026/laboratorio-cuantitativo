@@ -9,7 +9,7 @@ const record=ticker=>({ticker});
 const html=ticker=>renderCanonicalSource(full.get(ticker).source_text,record(ticker));
 
 test("Full-report editorial quality is checked at the end, not just on the first page",()=>{
- assert.deepEqual([...full.keys()].sort(),["ADBE","CAT","META","MSFT","PLTR"]);
+ assert.deepEqual([...full.keys()].sort(),["ADBE","CAT","META","MSFT","PLTR","SYM"]);
  for(const ticker of full.keys()){
   const source=full.get(ticker).source_text;
   const output=html(ticker);
