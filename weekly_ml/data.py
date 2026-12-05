@@ -97,6 +97,10 @@ def _extract_download(data, ticker):
 
 
 def live_panel(config, universe_path, now=None):
+    import sys
+    root = str(Path(__file__).resolve().parents[1])
+    if root not in sys.path:
+        sys.path.insert(0, root)
     from market_data.revisions import unavailable_symbols
     asof = eligible_session(now)
     if asof is None:

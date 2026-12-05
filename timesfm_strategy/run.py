@@ -362,6 +362,9 @@ def process_day(state, config, date, previous, bars, *, fx_entry, fx_mark, week_
 
 
 def _market_frame(config, date, *, signal):
+    import sys
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
     from market_data.revisions import unavailable_symbols
     start = (datetime.fromisoformat(date) - timedelta(days=1200 if signal else 8)).date().isoformat()
     end = (datetime.fromisoformat(date) + timedelta(days=1)).date().isoformat()
