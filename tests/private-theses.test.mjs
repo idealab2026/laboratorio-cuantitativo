@@ -93,7 +93,9 @@ test("Reviewed historical research is rendered without inventing absent values o
  assert.deepEqual(verifyPublicTheses(doc),{count:26,withCagr:9,withPrice:7});
  const records=new Map(doc.records.map(r=>[r.ticker,r])),rows=publicResearchRows([],records);
  assert.equal(rows.length,26);assert.equal(publicThesisCsv(rows,records,new Map()).length,27);
- assert.equal((publicThesisTableRows(rows,records,new Map(),"MSFT").match(/<tr /g)||[]).length,26);
+ const html=publicThesisTableRows(rows,records,new Map(),"MSFT");
+ assert.equal((html.match(/<tr /g)||[]).length,26);
+ assert.equal((html.match(/href="https:\/\/www\.tradingview\.com\/symbols\//g)||[]).length,26);
  assert.equal(publicResearchRows([],records,{query:"Caterpillar"})[0].issuer.ticker,"CAT");
  for(const edit of [r=>{r.summary="https://invalid.example"},r=>{r.account="secret"}]){const bad=structuredClone(doc);edit(bad.records[0]);assert.throws(()=>verifyPublicTheses(bad));}
  assert.throws(()=>verifyPublicTheses({...doc,records:[...doc.records,doc.records[0]]}));
@@ -115,7 +117,7 @@ test("The public issuer table and CSV keep independently evaluated screens when 
  assert.equal(valued[12],"Screening exploratorio");
  assert.equal(pending[3],"N/D");
  const html=publicThesisTableRows(rows,new Map(),new Map(),"MSFT");
- assert.ok(html.includes("s.tradingview.com/embed-widget/single-quote/"));
+ assert.ok(html.includes('href="https://www.tradingview.com/symbols/NASDAQ-MSFT/"'));
  assert.ok(html.includes("Screening exploratorio"));
  for(const ascending of [true,false]){
   assert.equal(orderedThesisRows([...rows],new Map(),new Map(),"base",ascending)[0].issuer.ticker,"MSFT");
@@ -188,9 +190,10 @@ test("Last-close feed refuses unlicensed or future stock quotes and preserves th
  const rows=[{issuer:{ticker:"MSFT",company:"Microsoft",market:"NASDAQ",currency:"USD",sector:"Software"},screen:null}];
  const records=new Map([["MSFT",record]]);
  const absent=publicThesisTableRows(rows,records,new Map(),null);
- assert.match(absent,/s.tradingview.com\/embed-widget\/single-quote/);
+ assert.match(absent,/https:\/\/www\.tradingview\.com\/symbols\/NASDAQ-MSFT\//);
  assert.doesNotMatch(absent,/526,30/);
  const verified=publicThesisTableRows(rows,records,new Map(),null,accepted.quotes);
+ assert.match(verified,/https:\/\/www\.tradingview\.com\/symbols\/NASDAQ-MSFT\//);
  assert.match(verified,/543,21/);
  assert.match(verified,/Cierre 2026-11-04/);
  assert.doesNotMatch(verified,/526,30/);
@@ -200,8 +203,8 @@ test("Last-close feed refuses unlicensed or future stock quotes and preserves th
  assert.match(css,/\.thesis-public-table \.thesis-earnings\{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis/);
 });
 
-test("A licensed market-price widget supplies a visible quote without scraping or republishing it",async()=>{
- const {tradingViewSymbol,tradingViewPriceWidget,publicThesisTableRows}=await import("../src/public-theses.mjs");
+test("Issuer links use the exchange-specific TradingView symbol",async()=>{
+ const {tradingViewSymbol,publicThesisTableRows}=await import("../src/public-theses.mjs");
  for(const [ticker,market,expected] of [
   ["MSFT","NASDAQ","NASDAQ:MSFT"],["CAT","NYSE","NYSE:CAT"],
   ["6324","Tokyo Stock Exchange","TSE:6324"],["ACS.MC","BME","BME:ACS"],
@@ -210,21 +213,20 @@ test("A licensed market-price widget supplies a visible quote without scraping o
  ])assert.equal(tradingViewSymbol(ticker,market),expected);
  assert.equal(tradingViewSymbol("FROG",""),null);
  assert.equal(tradingViewSymbol("<script>","NASDAQ"),null);
- const sample=tradingViewPriceWidget("MSFT","NASDAQ");
- assert.match(sample,/iframe loading="lazy"/);
- assert.match(sample,/referrerpolicy="no-referrer"/);
- assert.match(sample,/s.tradingview.com\/embed-widget\/single-quote/);
- assert.match(sample,/tradingview.com\/symbols\//);
- assert.doesNotMatch(sample,/526,30/);
+ const row={issuer:{ticker:"FROG",company:"Example & Co.",market:"",currency:"USD"},screen:null};
+ const sample=publicThesisTableRows([row],new Map(),new Map(),null);
+ assert.match(sample,/<strong class="thesis-issuer-ticker">FROG<\/strong><span class="thesis-issuer-name">Example &amp; Co\.</);
+ assert.doesNotMatch(sample,/tradingview\.com|<iframe/);
  const site=readFileSync(new URL("../src/site.mjs",import.meta.url),"utf8");
- assert.match(site,/Cotizaciones mostradas por TradingView/);
+ assert.match(site,/Pulsa el ticker o el nombre de la empresa para abrir su ficha en TradingView/);
  const html=readFileSync(new URL("../index.html",import.meta.url),"utf8");
- assert.match(html,/frame-src https:\/\/s.tradingview.com/);
+ assert.match(html,/frame-src 'self'/);
+ assert.doesNotMatch(html,/s\.tradingview\.com/);
  assert.ok(!html.includes("script-src 'self' https://"));
 });
 
 
-test("The thesis watchlist uses one TradingView issuer column, without redundant ticker/name/quote columns",async()=>{
+test("The thesis watchlist links the ticker and company name in a single issuer cell",async()=>{
  const {publicThesisTableRows}=await import("../src/public-theses.mjs");
  const source=readFileSync(new URL("../src/site.mjs",import.meta.url),"utf8");
  const start=source.indexOf("function theses(){"),end=source.indexOf("function thesisView(){",start);
@@ -238,10 +240,8 @@ test("The thesis watchlist uses one TradingView issuer column, without redundant
  const row={issuer:{ticker:"MSFT",company:"Microsoft",market:"NASDAQ",currency:"USD",sector:"Software"},screen:null};
  const html=publicThesisTableRows([row],new Map([["MSFT",rec]]),new Map(),null);
  assert.equal((html.match(/<td(?:\s|>)/g)||[]).length,9);
- assert.match(html,/<td class="thesis-issuer-cell"><div class="thesis-market-quote">/);
- assert.match(html,/s.tradingview.com\/embed-widget\/single-quote/);
- assert.ok(!html.includes("<td><strong>MSFT</strong></td>"));
- assert.ok(!html.includes("<td><strong>Microsoft</strong>"));
+ assert.match(html,/<td class="thesis-issuer-cell"><a class="thesis-issuer-identity" href="https:\/\/www\.tradingview\.com\/symbols\/NASDAQ-MSFT\/" target="_blank" rel="noopener noreferrer" aria-label="MSFT Microsoft en TradingView \(nueva pestaña\)"><strong class="thesis-issuer-ticker">MSFT<\/strong><span class="thesis-issuer-name">Microsoft<\/span><\/a><\/td>/);
+ assert.doesNotMatch(html,/<iframe|embed-widget/);
  const css=readFileSync(new URL("../styles.css",import.meta.url),"utf8");
  assert.match(css,/\.thesis-public-table table\{table-layout:fixed;width:100%;min-width:1170px/);
  assert.match(css,/\.thesis-issuer-cell\{overflow:hidden;text-align:left/);
