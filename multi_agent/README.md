@@ -65,13 +65,21 @@ reuses the existing state if the close is already recorded. Missing sessions wit
 
 ## Public competition integration gate
 
-`data/strategy-candidates.json` registers this as a **candidate**. The
-existing 64-slot competition is immutable under this PR. To promote it,
-first demonstrate a valid natural scheduled signal and later next-open fill,
-a non-synthetic source and corporate-action reconciliation, loss/risk limits,
-same-session benchmarks and a forward record of sufficient duration. Only
-then add a new comparable roster slot and a dashboard row with independently
-recomputed cumulative return. *No backfill of performance.*
+`data/strategy-candidates.json` registers this research identity separately;
+the 64 existing identities remain unchanged. At the owner's request the paper
+leaderboard may show this strategy as a **provisional, non-comparable** entrant
+without claiming that a cash decision is a trade. A source-checked decision
+issued before the next market opening is shown as pending, with no return. A
+forward curve can start only after an actually recorded, timely non-recovered
+close in the cash state selected by that decision. Previous cash marks remain
+in the journal but never become competition performance. Later purchases and
+sales still require observed opening receipts, source and action controls.
+
+This participation does not certify performance, statistical validity or
+comparability. A comparable roster slot continues to require observed forward
+fills, non-synthetic source and corporate-action reconciliation, risk controls,
+same-session benchmarks and a sufficiently long forward record. Historical
+returns and trades are never backfilled.
 
 ## Next scientific experiment
 
@@ -92,8 +100,8 @@ hosted quota) would be a separately named, explicitly consented variant;
 it cannot be represented by this deterministic baseline.
 
 The public report is a derived, bounded view of the paper ledger. It distinguishes
-recovered close-only marks from observed fills, and remains outside the ranking
-until the documented admission gate is satisfied.
+recovered close-only marks from observed fills. Provisional ranking starts only
+from the first valid forward close and never creates a fill from a cash decision.
 
 The published paper summary also calculates an SPY reference on the same
 recorded sessions and checks each source digest against the ledger. It starts

@@ -12,7 +12,7 @@ import {verifyPublicTheses,publicResearchRows,orderedThesisRows,publicThesisTabl
 import {artificialCampaignComparison} from "./paper-ledger.mjs";
 import {loadRoster as loadCentralRoster} from "./central-roster.mjs?v=830c1cd10c4b";
 import {loadCandidates} from "./central-candidates.mjs?v=2026113001";
-import {verifyFullRoster,filterRoster,technicalStage,technicalCoverage,verifyStrategyCandidates,filterStrategyCandidates,gsCompetitionRows,debatePaperRecord,FULL_SORT_KEYS,sortFullCompetitionRows,COMPETITION_PHASES,strategyCompetitionPhase,partitionCompetitionRows} from "./competition-roster.mjs?v=45801e7edc02";
+import {verifyFullRoster,filterRoster,technicalStage,technicalCoverage,verifyStrategyCandidates,filterStrategyCandidates,gsCompetitionRows,debatePaperRecord,debateCompetitionRow,FULL_SORT_KEYS,sortFullCompetitionRows,COMPETITION_PHASES,strategyCompetitionPhase,partitionCompetitionRows} from "./competition-roster.mjs?v=c955e24e7a00";
 import {verifyPaperFeed} from "./paper-feed.mjs";
 import {verify,simulate,rank,valuation,thesisRank,formatPct,money,finite,verifyIssuerCatalog,filterIssuers,syntheticBarsFromDemo,nextOpenPaper,evaluateIssuerScreen,competitionReadModel,publicIssuerReadModel,verifyOfficialFx,summarizeFxForecastLedger,verifySecFilings,verifyOfficialYield} from "./metrics.mjs";
 const $=id=>document.getElementById(id);
@@ -2215,13 +2215,17 @@ function sortedFullRosterRows(){
  ).map(item=>({id:item.slot,name:originalStrategyName(item),group:item.group,
   item,record:economicPaperRecord(item.slot),candidate:null}));
  const proposals=selected==="development"&&state.strategyCandidates?
-  filterStrategyCandidates(state.strategyCandidates,{group:state.fullRosterGroup,query:state.fullRosterQuery}).map(candidate=>({
+  filterStrategyCandidates(state.strategyCandidates,{group:state.fullRosterGroup,query:state.fullRosterQuery})
+   .filter(candidate=>candidate.id!=="IL-R002"||!state.debatePaper?.forward).map(candidate=>({
    id:candidate.id,name:candidate.name,group:candidate.group,item:null,record:null,candidate
   })):[];
  const gs=selected==="active"?gsCompetitionRows(state.gsQuantPaper).filter(item=>
   (!state.fullRosterGroup||item.group===state.fullRosterGroup)&&
   (!q||[item.id,item.group,item.name].some(x=>x.toLocaleLowerCase("es").includes(q)))):[];
- return sortFullCompetitionRows([...existing,...gs,...proposals],{key:state.fullRosterSort,ascending:state.fullRosterAsc});
+ const debate=selected==="active"?debateCompetitionRow(state.strategyCandidates?.candidates.find(c=>c.id==="IL-R002"),state.debatePaper):null;
+ const debateRows=debate&&(!state.fullRosterGroup||debate.group===state.fullRosterGroup)&&
+  (!q||[debate.id,debate.group,debate.name].some(x=>x.toLocaleLowerCase("es").includes(q)))?[debate]:[];
+ return sortFullCompetitionRows([...existing,...gs,...debateRows,...proposals],{key:state.fullRosterSort,ascending:state.fullRosterAsc});
 }
 const FULL_COMPETITION_COLUMNS=[
  ["name","Estrategia / ID"],["group","Familia"],["activity","Actividad"],
@@ -2264,10 +2268,10 @@ function fullMobileSortControls(){
   comparabilityHelp("competition-comparability-tip-mobile")+'</div>';
 }
 function fullRosterRows(){
- return sortedFullRosterRows().map(({id,name,group,record,candidate,gs,benchmark})=>{
+ return sortedFullRosterRows().map(({id,name,group,record,candidate,gs,benchmark,provisional})=>{
   const identity=compactCell("Estrategia",
    '<strong class="full-strategy-name" title="'+esc(name)+'">'+esc(name)+'</strong>'+
-   '<small class="smallline">'+esc(id)+(candidate?' · Investigación':'')+'</small>');
+   '<small class="smallline">'+esc(id)+(candidate?' · Investigación':provisional?' · Paper provisional':'')+'</small>');
   const familyCell=compactCell("Familia",
    '<span class="clamped-cell">'+esc(compactGroup(group))+'</span>',"family-cell",group);
   const more=compactCell("Detalle",gs?button("Ver detalle","gs-detail",id,"outline-btn"):
@@ -2417,17 +2421,19 @@ function full(){
  const meta=verifyFullRoster(d);
  const phase=COMPETITION_PHASES.includes(state.competitionPhase)?state.competitionPhase:"active";
  const phases=partitionCompetitionRows(d.entries);
- const research=state.strategyCandidates?.candidates||[];
+ const allResearch=state.strategyCandidates?.candidates||[];
+ const debateRow=debateCompetitionRow(allResearch.find(c=>c.id==="IL-R002"),state.debatePaper);
+ const research=allResearch.filter(c=>!debateRow||c.id!=="IL-R002");
  const gsRows=gsCompetitionRows(state.gsQuantPaper);
  const counts={
-  active:phases.active.length+gsRows.length,
+  active:phases.active.length+gsRows.length+(debateRow?1:0),
   obsolete:phases.obsolete.length,
   development:phases.development.length+research.length
  };
  // Current campaigns share a visual ranking; retain their own dates and provenance.
  const leader=phase==="active"?paperLeaderboard(phases.active.map(item=>({
   id:item.slot,name:originalStrategyName(item),record:economicPaperRecord(item.slot)
- })).concat(gsRows).filter(row=>!GENERAL_BENCHMARKS.has(row.id))):null;
+ })).concat(gsRows,debateRow?[debateRow]:[]).filter(row=>!GENERAL_BENCHMARKS.has(row.id))):null;
  const tabs='<div class="competition-lifecycle-tabs" role="tablist" aria-label="Fase de las estrategias">'+
   [["active","Activos"],["obsolete","Obsoletos"],["development","En desarrollo"]].map(([key,label])=>
    '<button type="button" role="tab" data-action="competition-phase" data-value="'+key+
@@ -2444,7 +2450,7 @@ function full(){
   '<div class="paper-leader"><strong>Sin líder verificable</strong><small>No hay resultados actuales con trazabilidad suficiente para una clasificación de rentabilidad.</small></div>';
  const context=phase==="active"?
    '<p class="competition-phase-context">La rentabilidad se calcula sobre capital simulado y precios de mercado registrados en el diario. '+
-   'Todas las estrategias paper aparecen juntas, ordenadas por rentabilidad acumulada. Las referencias SPY y RSP se muestran para contexto, pero no pueden liderar. Las fechas, divisas y métodos pueden diferir; el liderazgo es provisional. '+
+   'Todas las estrategias paper aparecen juntas, ordenadas por rentabilidad acumulada. Debate Alpha participa de forma provisional desde su primer cierre posterior a la señal; antes figura sin rentabilidad. Las referencias SPY y RSP se muestran para contexto, pero no pueden liderar. Las fechas, divisas y métodos pueden diferir; el liderazgo es provisional. '+
    '<a href="./index.html?view=trading">Abrir Sala de trading</a>.</p>':
   phase==="obsolete"?
    '<div class="competition-phase-notice"><strong>Campañas históricas retiradas</strong><span>Sus sesiones y resultados se conservan para consulta. No participan en la clasificación ni en el liderazgo de la competición vigente.</span></div>':
@@ -2528,7 +2534,7 @@ function algorithmFiche(){
  const measured=history.length?
   '<section class="algorithm-section"><h3>Evolución de capital y sesiones</h3>'+
   '<p>Diario paper procedente del archivo de la estrategia; no es dinero real ni prueba de ejecución diaria actual.</p>'+
-  (candidate?.id==="IL-R002"?'<p>'+(record.post_close_opening?"Se registraron operaciones después del último cierre; la valoración sigue siendo la de ese cierre. ":"")+esc(record.fills)+' operaciones observadas; '+esc(record.recovered_sessions)+' cierres recuperados solo como valoración, sin operaciones retrospectivas. El libro aún no está admitido en la clasificación.</p>'+
+  (candidate?.id==="IL-R002"?'<p>La competición provisional comienza con el primer cierre prospectivo posterior a la señal; los cierres anteriores permanecen en el diario pero no cuentan como resultado competitivo. </p><p>'+(record.post_close_opening?"Se registraron operaciones después del último cierre; la valoración sigue siendo la de ese cierre. ":"")+esc(record.fills)+' operaciones observadas; '+esc(record.recovered_sessions)+' cierres recuperados solo como valoración, sin operaciones retrospectivas. La participación no certifica comparabilidad ni ventaja estadística.</p>'+
    (record.benchmark?'<p><strong>Referencia SPY en las mismas sesiones: '+pctText(record.benchmark.return_pct)+'.</strong> Diferencia frente a SPY: '+pctText(record.return_pct-record.benchmark.return_pct)+'. Referencia calculada desde el primer cierre, con dividendos en efectivo y sin costes ni compra ejecutada; no certifica comparabilidad.</p>':
    '<p>Referencia SPY de las mismas sesiones no disponible; no se estima con fuentes distintas.</p>'):'')+
   fullHistoryChart(history)+
@@ -3042,7 +3048,7 @@ async function loadDebatePaper(){
   if(!response.ok)throw Error("Paper report unavailable");
   state.debatePaper=debatePaperRecord(await response.json());
  }catch(_error){state.debatePaper=null;}
- if(state.data&&state.view==="algorithm"&&state.algorithmId==="IL-R002")render();
+ if(state.data&&((state.view==="algorithm"&&state.algorithmId==="IL-R002")||["full","competition"].includes(state.view)))render();
 }
 /* The public snapshot is refreshed in-browser; it never queries a market vendor.
    An authorised EOD publisher must update the canonical JSON independently. */

@@ -326,9 +326,10 @@ def step(prior, session, current, history_frames=(), *, now, target_session=None
             "source_views": views, **result,
         })
     mark = {"session": session, "nav": round(nav, 8),
-            "cash": round(state["cash"], 8), "positions": len(state["holdings"])}
+            "cash": round(state["cash"], 8), "positions": len(state["holdings"]),
+            "recorded_at_utc": now.isoformat()}
     if recovery:
-        mark.update(recovered_close_only=True, recorded_at_utc=now.isoformat())
+        mark.update(recovered_close_only=True)
     state["history"].append(mark)
     state["source_chain"].append({"session": session, "sha256": current["effective_sha256"]})
     state["last_session"] = session
@@ -491,6 +492,84 @@ def benchmark_report(state, root=SNAPSHOT_DIR, loader=load_effective):
             "initial_capital": CAPITAL, "history": marks}
 
 
+def forward_competition_report(state, root=SNAPSHOT_DIR, loader=load_effective, now=None):
+    """Provisional paper participation from a real forward decision and close.
+
+    Holding cash is a valid decision; it does not imply a fill. Past paper marks
+    are not reclassified as prospective competition performance. A first buy
+    still needs a witnessed opening receipt and no prediction is certified.
+    """
+    validate(state)
+    if state["status"] != "prospective_paper" or not state["decisions"]:
+        return None
+    decision = state["decisions"][0]
+    day, target = decision.get("session"), decision.get("target_session")
+    prior = next((h for h in state["history"] if h["session"] == day),None)
+    provenance = next((s for s in state["source_chain"] if s["session"] == day),None)
+    if (not prior or not provenance or prior.get("positions") != 0 or
+            abs(prior.get("cash",0)-CAPITAL)>0.000001 or abs(prior.get("nav",0)-CAPITAL)>0.000001 or
+            decision.get("targets") != [] or decision.get("source_sha256") != provenance.get("sha256") or
+            any(e.get("event") in ("BUY","SELL") and e.get("session", "")<=day for e in state["events"])):
+        return None
+    issued=datetime.fromisoformat(decision["issued_at_utc"].replace("Z", "+00:00"))
+    now=now or datetime.now(timezone.utc)
+    if issued.tzinfo is None or now.tzinfo is None or issued>now:
+        return None
+    schedule=_schedule(day,target)
+    sessions=[i.date().isoformat() for i in schedule.index]
+    if sessions != [day,target]:
+        return None
+    if not schedule.loc[day,"market_close"].to_pydatetime() <= issued < schedule.loc[target,"market_open"].to_pydatetime():
+        return None
+    source=loader(root,day)
+    available=datetime.fromisoformat(source["last_captured_at_utc"].replace("Z", "+00:00"))
+    if (source["effective_sha256"] != decision["source_sha256"] or available.tzinfo is None or available>issued):
+        return None
+    result={"status":"awaiting_first_close","target_session":target,
+            "decision_issued_at_utc":issued.isoformat(),"first_session":None,
+            "history":[],"return_pct":None,"day_return_pct":None,"initial_capital":CAPITAL,
+            "comparison_eligible":False,"scientific_validation":False}
+    # Only a genuinely recorded post-decision close may start a competition
+    # curve. The close-only recovery of a missed session cannot start it.
+    for mark in state["history"]:
+        if mark["session"] < target or mark.get("recovered_close_only") is True or not mark.get("recorded_at_utc"):
+            continue
+        session=mark["session"]
+        schedule=_schedule(session,(datetime.fromisoformat(session)+timedelta(days=10)).date())
+        days=[i.date().isoformat() for i in schedule.index]
+        if len(days)<2 or days[0]!=session:
+            continue
+        stamp=datetime.fromisoformat(mark["recorded_at_utc"].replace("Z", "+00:00"))
+        if stamp.tzinfo is None or stamp>now or not schedule.loc[session,"market_close"].to_pydatetime() <= stamp < schedule.loc[days[1],"market_open"].to_pydatetime():
+            continue
+        if mark.get("positions")!=0 or abs(mark.get("cash",0)-CAPITAL)>0.000001 or abs(mark.get("nav",0)-CAPITAL)>0.000001:
+            # This path starts only with the known cash decision. A future
+            # observed-buy admission requires its own independent proof.
+            return result
+        relevant=[h for h in state["history"] if h["session"]>=session]
+        for later in relevant:
+            recorded=later.get("recorded_at_utc")
+            if not recorded:
+                return result
+            recorded=datetime.fromisoformat(recorded.replace("Z", "+00:00"))
+            later_day=later["session"]
+            later_schedule=_schedule(later_day,later_day)
+            if (recorded.tzinfo is None or recorded>now or later_schedule.empty or
+                    later_schedule.loc[later_day,"market_close"].to_pydatetime()>recorded):
+                return result
+        events=[e for e in state["events"] if e.get("event") in ("BUY","SELL") and e.get("session", "")>=session]
+        for fill in events:
+            if not any(e.get("event")=="OPEN_OBSERVED" and e.get("session")==fill.get("session") and
+                       e.get("lock_sha256")==fill.get("lock_sha256") for e in state["events"]):
+                return result
+        history=[{"date":h["session"],"nav":h["nav"],"recovered_close_only":h.get("recovered_close_only") is True} for h in relevant]
+        last=history[-1]["nav"];previous=history[-2]["nav"] if len(history)>1 else CAPITAL
+        result.update(status="paper_active",first_session=session,history=history,
+                      return_pct=100*(last/CAPITAL-1),day_return_pct=100*(last/previous-1))
+        break
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group(required=True)
@@ -507,6 +586,10 @@ def main():
                     report["benchmark"] = benchmark_report(doc)
                 except (OSError, ValueError, KeyError, TypeError, AttributeError, ImportError):
                     report["benchmark"] = None
+                try:
+                    report["forward_competition"] = forward_competition_report(doc) if report["benchmark"] else None
+                except (OSError, ValueError, KeyError, TypeError, AttributeError, ImportError):
+                    report["forward_competition"] = None
         except (OSError, ValueError, KeyError, TypeError, AttributeError):
             report = {"schema": "idealab_debate_public_v1", "status": "unavailable"}
         print(json.dumps(report, sort_keys=True, allow_nan=False))
