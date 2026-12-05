@@ -2,6 +2,11 @@ name: MIDAS guarded pre-opening clock backup
 
 on:
   workflow_dispatch:
+  schedule:
+    # Independent chances even if the institutional Pages audit is delayed.
+    # The script still checks the exchange clock, sources and active operator.
+    - cron: '14,44 8 * * 1-5'
+      timezone: 'America/New_York'
   workflow_run:
     workflows: ['Auditoria y publicacion institucional']
     types: [completed]
@@ -24,7 +29,7 @@ concurrency:
 
 jobs:
   backup:
-    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') || (github.event.workflow_run.event == 'schedule' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
+    if: github.event_name == 'pull_request' || (contains(fromJSON('["workflow_dispatch", "schedule"]'), github.event_name) && github.ref == 'refs/heads/main') || (github.event.workflow_run.event == 'schedule' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -39,7 +44,7 @@ jobs:
       - name: Verify the backup never creates a late plan or duplicates a running clock
         run: python -m unittest scripts.test_preopen_clock_backup -v
       - name: Wake the existing clock only when the audited pre-opening conditions hold
-        if: github.event_name == 'workflow_run' || github.event_name == 'workflow_dispatch'
+        if: github.event_name != 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
         run: python scripts/preopen_clock_backup.py

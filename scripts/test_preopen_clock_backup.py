@@ -95,9 +95,12 @@ class PreopenClockBackupTests(unittest.TestCase):
         with patch.dict(os.environ, env), patch.object(backup, "market_window", return_value=None), \
              patch.object(backup, "gh_json", side_effect=AssertionError("no GitHub call")):
             self.assertEqual(backup.run()["status"], "exchange_closed")
-            with patch.dict(os.environ, {"GITHUB_REF": "refs/heads/other"}):
-                with self.assertRaisesRegex(ValueError, "main branch"):
-                    backup.run()
+            for name in ("workflow_dispatch", "schedule"):
+                with patch.dict(os.environ, {"GITHUB_EVENT_NAME": name}):
+                    self.assertEqual(backup.run()["status"], "exchange_closed")
+                    with patch.dict(os.environ, {"GITHUB_REF": "refs/heads/other"}):
+                        with self.assertRaisesRegex(ValueError, "main branch"):
+                            backup.run()
             with patch.dict(os.environ, {"GITHUB_REPOSITORY": "other/repo"}):
                 with self.assertRaisesRegex(ValueError, "repository"):
                     backup.run()
@@ -146,6 +149,9 @@ class PreopenClockBackupTests(unittest.TestCase):
                     with patch.object(backup, "active_operator_runs", return_value=[{"status": "queued"}]):
                         self.assertEqual(backup.run()["status"], "operator_already_running")
                         command.assert_not_called()
+                with patch.dict(os.environ, {"GITHUB_EVENT_NAME": "schedule", "GITHUB_REF": "refs/heads/main"}):
+                    self.assertEqual(backup.run()["status"], "operator_dispatched")
+                    command.assert_called_once()
 
     def test_workflows_preserve_auto_operator_and_audited_trigger(self):
         root = Path(__file__).resolve().parents[1] / ".github/workflows"
@@ -156,9 +162,10 @@ class PreopenClockBackupTests(unittest.TestCase):
         self.assertIn("cron: '17 8 * * 1-5'\n      timezone: 'America/New_York'", pages)
         self.assertIn("github.event.workflow_run.event == 'schedule'", wake)
         self.assertIn("github.event.workflow_run.conclusion == 'success'", wake)
-        self.assertIn("if: github.event_name == 'workflow_run'", wake)
+        self.assertIn("if: github.event_name != 'pull_request'", wake)
         self.assertIn("workflow_dispatch:", wake)
-        self.assertIn("github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'", wake)
+        self.assertIn("cron: '14,44 8 * * 1-5'", wake)
+        self.assertIn("github.ref == 'refs/heads/main'", wake)
 
 
 if __name__ == "__main__":

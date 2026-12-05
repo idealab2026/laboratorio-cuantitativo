@@ -91,11 +91,11 @@ def run():
                 parent.get("head_branch") != "main" or
                 parent.get("name") != "Auditoria y publicacion institucional"):
             raise ValueError("Untrusted or unsuccessful parent audit")
-    elif event_name == "workflow_dispatch":
+    elif event_name in ("workflow_dispatch", "schedule"):
         if os.environ.get("GITHUB_REF") != "refs/heads/main":
-            raise ValueError("Manual backup requires the main branch")
+            raise ValueError("Independent backup requires the main branch")
     else:
-        raise ValueError("Backup requires an audited or authorized manual event")
+        raise ValueError("Backup requires an audited, scheduled or authorized manual event")
     now = datetime.now(timezone.utc)
     market = market_window(now)
     if not market:
