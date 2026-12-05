@@ -74,6 +74,21 @@ class ThesisPDFTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             mod.verify(self.theses,broken)
 
+    def test_provisional_is_separate_and_rejects_unratified_values(self):
+        records,approved=mod.verify(self.theses,self.reports)
+        doc=json.loads((ROOT/"data/provisional-thesis-reports.json").read_text("utf8"))
+        provisional=mod.verify_provisional(doc,records,approved)
+        self.assertEqual(set(provisional),{"SYM"})
+        bad=json.loads(json.dumps(doc));bad["reports"][0]["source_text"]+=" https://example.com/private"
+        with self.assertRaises(ValueError):mod.verify_provisional(bad,records,approved)
+        rows=[dict(x) for x in records]
+        next(x for x in rows if x["ticker"]=="SYM")["baseTarget"]=100
+        with self.assertRaises(ValueError):mod.verify_provisional(doc,rows,approved)
+        with tempfile.TemporaryDirectory() as d:
+            output=Path(d)/"SYM.pdf"
+            mod.report_pdf(next(x for x in records if x["ticker"]=="SYM"),provisional["SYM"],output)
+            self.assertTrue(output.read_bytes().startswith(b"%PDF"))
+
     def test_reportlab_generates_valid_pdf(self):
         records,approved=mod.verify(self.theses,self.reports)
         with tempfile.TemporaryDirectory() as d:
