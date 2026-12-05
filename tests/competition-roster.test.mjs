@@ -1,9 +1,26 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {verifyFullRoster,filterRoster,technicalStage,technicalCoverage,verifyStrategyCandidates,filterStrategyCandidates,FULL_SORT_KEYS,sortFullCompetitionRows} from "../src/competition-roster.mjs";
+import {verifyFullRoster,filterRoster,technicalStage,technicalCoverage,verifyStrategyCandidates,filterStrategyCandidates,gsCompetitionRows,FULL_SORT_KEYS,sortFullCompetitionRows} from "../src/competition-roster.mjs";
+import {paperLeaderboard} from "../src/algorithm-detail.mjs";
 
 const doc=JSON.parse(readFileSync(new URL("../data/competition-roster.json",import.meta.url),"utf8"));
+test("GS paper books join the general ranking with their own dates and recorded returns",()=>{
+ const gs=JSON.parse(readFileSync(new URL("../data/gs-quant-paper.json",import.meta.url),"utf8"));
+ const rows=gsCompetitionRows(gs),book=gs.books["GS-02"],row=rows.find(x=>x.id==="GS-02");
+ assert.equal(rows.length,6);
+ assert.equal(row.record.first_session,book.history[0].date);
+ assert.equal(row.record.last_session,book.history.at(-1).date);
+ assert.equal(row.record.return_pct,100*(book.history.at(-1).nav/gs.initial_capital-1));
+ assert.equal(row.record.comparison.eligible,false);
+ assert.equal(rows.find(x=>x.id==="GS-SPY").benchmark,true);
+ const general=sortFullCompetitionRows([{id:"IL-010",name:"Otra",record:{return_pct:0}},...rows],{key:"return",ascending:false});
+ assert.equal(general.length,7);
+ assert.equal(paperLeaderboard([{id:"IL-010",record:{return_pct:-50,first_session:"2026-10-12",session_count:1}},...rows.filter(x=>!x.benchmark)]).gs,true);
+ assert.deepEqual(gsCompetitionRows(null),[]);
+ const broken=structuredClone(gs);broken.books["GS-02"].history.at(-1).nav=NaN;
+ assert.throws(()=>gsCompetitionRows(broken),/Invalid GS paper history/);
+});
 test("Institutional full-coverage manifest has exactly 64 independent functional slots",()=>{
  const result=verifyFullRoster(doc);
  assert.equal(result.count,64);
@@ -151,7 +168,7 @@ test("Competition uses accessible sortable headers, shares ordering with export 
  }
  assert.ok(s.includes('data-action="full-column"'));
  assert.ok(s.includes('aria-sort="'));
- assert.ok(s.includes('sortFullCompetitionRows([...existing,...proposals]'));
+ assert.ok(s.includes('sortFullCompetitionRows([...existing,...gs,...proposals]'));
  assert.ok(s.includes('...sortedFullRosterRows().map('));
  assert.ok(s.includes('document.querySelector("#full-rows")?.closest(".table-scroll")'));
  assert.ok(s.includes('if(e.target.id==="full-query")'));
