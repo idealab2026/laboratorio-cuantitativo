@@ -260,9 +260,20 @@ export function debatePaperRecord(doc){
  }
  const history=doc.history,last=history.at(-1),previous=history.at(-2);
  if(last.date!==doc.last_session||last.positions!==doc.positions)throw Error("Inconsistent Debate Alpha last session");
- return {currency:"USD",first_session:history[0].date,last_session:last.date,
+ let benchmark=null;
+ if(doc.benchmark!==null&&doc.benchmark!==undefined){
+  const b=doc.benchmark;
+  if(b.symbol!=="SPY"||b.method!=="first_close_hold_dividends_cash_no_costs"||
+     b.initial_capital!==doc.initial_capital||!Array.isArray(b.history)||b.history.length!==history.length||
+     b.first_session!==history[0].date||b.last_session!==last.date||
+     b.history.some((p,i)=>p.date!==history[i].date||!Number.isFinite(p.nav)||p.nav<=0)||
+     Math.abs(b.history[0].nav-b.initial_capital)>0.000001)throw Error("Invalid same-session SPY benchmark");
+  benchmark={return_pct:100*(b.history.at(-1).nav/b.initial_capital-1),history:b.history};
+ }
+ return {currency:"USD",first_session:history[0].date,last_session:last.date,benchmark,
   session_count:history.length,initial_capital:doc.initial_capital,last_equity:last.nav,
   return_pct:100*(last.nav/doc.initial_capital-1),day_return_pct:previous?100*(last.nav/previous.nav-1):null,
   positions:doc.positions,pending_orders:doc.pending_targets,fills:doc.fills,history,
+  post_close_opening:doc.post_close_opening===true,
   recovered_sessions:history.filter(p=>p.recovered_close_only).length};
 }

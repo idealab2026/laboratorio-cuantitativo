@@ -5,7 +5,7 @@ from datetime import date, datetime, timedelta, timezone
 from unittest.mock import patch
 
 from multi_agent.run import (advance, blank, validate, committee, freeze_open, settle_open,
-                             step, sha, CONFIG_SHA, public_report)
+                             step, sha, CONFIG_SHA, public_report, benchmark_report)
 from scripts.operational_clock import clock_plan
 
 FRIDAY = "2026-11-06"
@@ -83,6 +83,16 @@ class DebateTests(unittest.TestCase):
         self.assertEqual(status, "settled_native_paper")
         self.assertEqual(second["pending"], None)
         self.assertGreater(second["holdings"]["AAA"], 0)
+        public = public_report(second)
+        self.assertTrue(public["post_close_opening"])
+        self.assertEqual(public["last_session"], FRIDAY)
+        self.assertEqual(public["positions"], 0)
+        self.assertEqual(public["fills"], 1)
+        corrupted = copy.deepcopy(second)
+        corrupted["cash"] += 10
+        corrupted["state_sha256"] = sha(corrupted)
+        with self.assertRaisesRegex(ValueError, "does not reconcile"):
+            public_report(corrupted)
         buy = next(e for e in second["events"] if e["event"] == "BUY")
         self.assertEqual(buy["signal_session"], FRIDAY)
         self.assertAlmostEqual(buy["price"], 125 * 1.0005)
@@ -195,3 +205,26 @@ class PublicReportTests(unittest.TestCase):
 
     def test_unstarted_book_does_not_invent_performance(self):
         self.assertEqual(public_report(blank())["status"], "unavailable")
+
+
+class BenchmarkTests(unittest.TestCase):
+    def test_exact_sessions_include_cash_dividend_without_inventing_fills(self):
+        start = step(blank(), "2026-11-06", frame(0, "2026-11-06"), now=WEEKEND)
+        book = step(start, "2026-11-09", frame(1, "2026-11-09"), now=WEEKEND)
+        sources = {"2026-11-06": frame(0, "2026-11-06"),
+                   "2026-11-09": frame(1, "2026-11-09")}
+        sources["2026-11-06"]["bars"]["SPY"]["close"] = 100
+        sources["2026-11-09"]["bars"]["SPY"]["close"] = 110
+        sources["2026-11-09"]["bars"]["SPY"]["dividend"] = 2
+        result = benchmark_report(book, loader=lambda root, day: sources[day])
+        self.assertEqual([x["date"] for x in result["history"]], ["2026-11-06", "2026-11-09"])
+        self.assertAlmostEqual(result["history"][-1]["nav"], 112000)
+        self.assertEqual(result["method"], "first_close_hold_dividends_cash_no_costs")
+        changed = copy.deepcopy(sources)
+        changed["2026-11-09"]["effective_sha256"] = "f" * 64
+        with self.assertRaisesRegex(ValueError, "differs"):
+            benchmark_report(book, loader=lambda root, day: changed[day])
+        changed = copy.deepcopy(sources)
+        changed["2026-11-09"]["bars"]["SPY"]["split"] = 2
+        with self.assertRaisesRegex(ValueError, "corporate actions"):
+            benchmark_report(book, loader=lambda root, day: changed[day])

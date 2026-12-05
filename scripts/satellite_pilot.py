@@ -20,6 +20,9 @@ HEX = re.compile(r"^[a-f0-9]{64}$")
 STORE = re.compile(r"^[A-Z0-9][A-Z0-9_-]{3,63}$")
 TICKERS = {"WMT", "TGT", "COST"}
 VERSION = re.compile(r"^[A-Za-z0-9._-]{3,80}$")
+# LLNL COWC testing annotations: https://gdo152.llnl.gov/cowc/download/cowc/datasets/testing_scenes/count_ground_truth.txt
+# LLNL data catalogue identifies COWC under CC BY 4.0: https://data-science.llnl.gov/open-data-initiative
+COWC_TRUTH_SHA256 = "a1b734c54bc712091d2661f400544d43f7a3612dc8f75665ec5af4ebbc12da63"
 
 
 def utc(value):
@@ -183,6 +186,58 @@ def point_in_time_series(doc, cutoffs):
             "warning": "Input metadata and vehicle counts are not independently validated."}
 
 
+def cowc_inventory(raw):
+    """Parse LLNL COWC count annotations without importing image/model code."""
+    if not isinstance(raw, bytes) or len(raw) > 100_000:
+        raise ValueError("Invalid COWC annotation file")
+    try:
+        lines = raw.decode("utf8").splitlines()
+    except UnicodeError as exc:
+        raise ValueError("Invalid COWC text encoding") from exc
+    counts = {}
+    for line in lines:
+        if not line.strip():
+            continue
+        columns = line.split()
+        if (len(columns) != 2 or not re.fullmatch(r"[A-Za-z0-9_-]+\.png", columns[0])
+                or not re.fullmatch(r"0|[1-9]\d{0,6}", columns[1]) or columns[0] in counts):
+            raise ValueError("Invalid or duplicated COWC annotation")
+        counts[columns[0]] = int(columns[1])
+    if not counts or len(counts) > 10000:
+        raise ValueError("Empty or excessive COWC annotations")
+    return {"truth_sha256": hashlib.sha256(raw).hexdigest(), "counts": counts}
+
+
+def evaluate_cowc(raw, predictions=None):
+    """Count evaluation only. Independent holdout and image rights require review."""
+    ref = cowc_inventory(raw)
+    if ref["truth_sha256"] != COWC_TRUTH_SHA256:
+        raise ValueError("COWC annotation hash is not the reviewed reference")
+    expected = ref["counts"]
+    output = {"dataset": "LLNL COWC testing scenes", "truth_sha256": ref["truth_sha256"],
+              "scenes": len(expected), "reference_cars": sum(expected.values()),
+              "status": "no_predictions", "metrics": None, "paper_ready": False,
+              "trading_signal": None,
+              "limitations": ["Historical 15 cm aerial scenes, not live retail occupancy or validation at satellite resolution.",
+                              "Holdout independence and model/image rights require separate verification."]}
+    if predictions is None:
+        return output
+    if (not isinstance(predictions, dict) or set(predictions) != {"model_sha256", "counts"}
+            or not isinstance(predictions["model_sha256"], str)
+            or not HEX.fullmatch(predictions["model_sha256"]) or not isinstance(predictions["counts"], dict)
+            or set(predictions["counts"]) != set(expected)
+            or any(type(v) is not int or v < 0 or v > 1000000 for v in predictions["counts"].values())):
+        raise ValueError("Predictions must cover exactly the annotated scenes and bind model weights")
+    errors = [predictions["counts"][key] - count for key, count in sorted(expected.items())]
+    absolute = sum(abs(x) for x in errors)
+    output.update(status="research_count_metrics_unverified", model_sha256=predictions["model_sha256"],
+                  metrics={"mean_absolute_error_cars": round(absolute / len(errors), 4),
+                           "mean_signed_error_cars": round(sum(errors) / len(errors), 4),
+                           "weighted_absolute_error_pct": round(100 * absolute / sum(expected.values()), 4)
+                              if sum(expected.values()) else None})
+    return output
+
+
 NAIP_SEARCH = "https://planetarycomputer.microsoft.com/api/stac/v1/search"
 # Public store surroundings. A tile intersecting the box does not prove the
 # parking area is visible, and multiple tiles can come from a single flight.
@@ -247,7 +302,15 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--input", type=Path)
     mode.add_argument("--naip-coverage", action="store_true", help="Check live NAIP catalogue coverage at three public stores")
+    mode.add_argument("--cowc-truth", type=Path, help="LLNL annotated scene counts, local UTF-8 file")
+    parser.add_argument("--cowc-predictions", type=Path, help="Optional model-bound JSON counts for every COWC scene")
     args = parser.parse_args()
+    if args.cowc_predictions and not args.cowc_truth:
+        parser.error("--cowc-predictions requires --cowc-truth")
+    if args.cowc_truth:
+        predictions = json.loads(args.cowc_predictions.read_text(encoding="utf8")) if args.cowc_predictions else None
+        print(json.dumps(evaluate_cowc(args.cowc_truth.read_bytes(), predictions), ensure_ascii=False, sort_keys=True, indent=2))
+        return
     if args.naip_coverage:
         print(json.dumps(audit_naip_coverage(datetime.now(timezone.utc).date()),
                          ensure_ascii=False, sort_keys=True, indent=2))

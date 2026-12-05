@@ -12,7 +12,7 @@ import {verifyPublicTheses,publicResearchRows,orderedThesisRows,publicThesisTabl
 import {artificialCampaignComparison} from "./paper-ledger.mjs";
 import {loadRoster as loadCentralRoster} from "./central-roster.mjs?v=830c1cd10c4b";
 import {loadCandidates} from "./central-candidates.mjs?v=2026113001";
-import {verifyFullRoster,filterRoster,technicalStage,technicalCoverage,verifyStrategyCandidates,filterStrategyCandidates,gsCompetitionRows,debatePaperRecord,FULL_SORT_KEYS,sortFullCompetitionRows,COMPETITION_PHASES,strategyCompetitionPhase,partitionCompetitionRows} from "./competition-roster.mjs?v=fa220abf67e7";
+import {verifyFullRoster,filterRoster,technicalStage,technicalCoverage,verifyStrategyCandidates,filterStrategyCandidates,gsCompetitionRows,debatePaperRecord,FULL_SORT_KEYS,sortFullCompetitionRows,COMPETITION_PHASES,strategyCompetitionPhase,partitionCompetitionRows} from "./competition-roster.mjs?v=45801e7edc02";
 import {verifyPaperFeed} from "./paper-feed.mjs";
 import {verify,simulate,rank,valuation,thesisRank,formatPct,money,finite,verifyIssuerCatalog,filterIssuers,syntheticBarsFromDemo,nextOpenPaper,evaluateIssuerScreen,competitionReadModel,publicIssuerReadModel,verifyOfficialFx,summarizeFxForecastLedger,verifySecFilings,verifyOfficialYield} from "./metrics.mjs";
 const $=id=>document.getElementById(id);
@@ -2528,7 +2528,9 @@ function algorithmFiche(){
  const measured=history.length?
   '<section class="algorithm-section"><h3>Evolución de capital y sesiones</h3>'+
   '<p>Diario paper procedente del archivo de la estrategia; no es dinero real ni prueba de ejecución diaria actual.</p>'+
-  (candidate?.id==="IL-R002"?'<p>'+esc(record.fills)+' operaciones observadas; '+esc(record.recovered_sessions)+' cierres recuperados solo como valoración, sin operaciones retrospectivas. El libro aún no está admitido en la clasificación.</p>':'')+
+  (candidate?.id==="IL-R002"?'<p>'+(record.post_close_opening?"Se registraron operaciones después del último cierre; la valoración sigue siendo la de ese cierre. ":"")+esc(record.fills)+' operaciones observadas; '+esc(record.recovered_sessions)+' cierres recuperados solo como valoración, sin operaciones retrospectivas. El libro aún no está admitido en la clasificación.</p>'+
+   (record.benchmark?'<p><strong>Referencia SPY en las mismas sesiones: '+pctText(record.benchmark.return_pct)+'.</strong> Diferencia frente a SPY: '+pctText(record.return_pct-record.benchmark.return_pct)+'. Referencia calculada desde el primer cierre, con dividendos en efectivo y sin costes ni compra ejecutada; no certifica comparabilidad.</p>':
+   '<p>Referencia SPY de las mismas sesiones no disponible; no se estima con fuentes distintas.</p>'):'')+
   fullHistoryChart(history)+
   '<details><summary>Consultar las '+history.length+' observaciones del NAV</summary>'+
   '<div class="table-scroll nav-session-table-wrap"><table class="table-compact nav-session-table"><thead><tr>'+
