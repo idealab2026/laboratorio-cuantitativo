@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync,existsSync} from "node:fs";
-import {algorithmTheory,paperLeaderboard} from "../src/algorithm-detail.mjs";
+import {algorithmTheory,paperLeaderboard,economicRecordFor} from "../src/algorithm-detail.mjs";
 import {verifyOriginalPaper} from "../src/original-paper.mjs";
 import {sortFullCompetitionRows} from "../src/competition-roster.mjs";
 
@@ -67,6 +67,27 @@ test("Leader comes only from validated archived paper NAV and is independently s
  assert.equal(ordered.at(-1).record,null);
  assert.equal(paperLeaderboard([{id:"missing",record:null},
   {id:"invalid",record:{return_pct:30,first_session:"",session_count:0}}]),null);
+});
+
+test("Independent institutional campaign cannot override the original IL-012 or other catalogue slots",()=>{
+ const feedDoc=JSON.parse(readFileSync(new URL("../data/institutional-paper-feed.json",import.meta.url),"utf8"));
+ const feed={bySlot:new Map(feedDoc.tracks.map(t=>[t.slot,t]))};
+ const original=archive;
+ for(const [slot,journal] of original.bySlot){
+  assert.strictEqual(economicRecordFor(slot,{feed,original}),journal);
+ }
+ const syntheticFeed={bySlot:new Map([["IL-012",{
+  first_session:"2026-12-02",last_session:"2026-12-02",
+  return_pct:0,history:[{date:"2026-12-02",nav:100000}]
+ }]])};
+ assert.strictEqual(economicRecordFor("IL-012",{feed:syntheticFeed,original}),original.bySlot.get("IL-012"));
+ // Do not display another campaign even temporarily while original data loads.
+ assert.equal(economicRecordFor("IL-012",{feed:syntheticFeed}),null);
+ const active=Array.from({length:35},(_,i)=>"IL-"+String(i+10).padStart(3,"0"));
+ const rows=active.map(id=>({id,record:economicRecordFor(id,{feed,original})}));
+ const expected=paperLeaderboard(active.map(id=>({id,record:original.bySlot.get(id)||null})));
+ assert.equal(paperLeaderboard(rows).id,expected.id);
+ assert.equal(paperLeaderboard(rows).record.return_pct,expected.record.return_pct);
 });
 
 test("Original records preserve verified first dates and all sessions, not market calendar estimates",()=>{
