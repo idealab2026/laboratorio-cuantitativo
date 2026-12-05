@@ -192,10 +192,13 @@ export function paperLeaderboard(entries){
   a.id.localeCompare(b.id))[0]||null;
 }
 
-/** Single economic-record precedence shared by the table and assistant. */
-export function economicRecordFor(slot,{feed=null,original=null,historical=null,curves=null}={}){
- const current=feed?.bySlot.get(slot);
- if(current)return {...current,session_count:current.history.length,sourceId:original?.bySlot.get(slot)?.sourceId||null};
+/** The catalogue's IL-001..064 identities refer to the original campaigns.
+ * The independent institutional feed reuses some of those slots for new books;
+ * its dates, capital and performance must never masquerade as original history.
+ * Keep that feed available to its own operational view, not this leaderboard,
+ * until it has distinct campaign identities. Fail closed even while loading.
+ */
+export function economicRecordFor(slot,{original=null,historical=null,curves=null}={}){
  const journal=original?.bySlot.get(slot);if(journal)return journal;
  const h=historical?.get(slot);if(!h?.active)return null;
  return {activity:"Paper · "+(h.activity==="demo_con_diario"?"Diario registrado":h.activity.replaceAll("_"," ")),currency:h.currency,first_session:h.first,session_count:h.sessions,initial_capital:h.capital,last_equity:h.nav,last_session:h.last,
