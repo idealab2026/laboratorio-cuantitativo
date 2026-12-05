@@ -14,6 +14,8 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+env:
+  PYTHONPATH: scripts:.
 concurrency:
   group: midas-idea-lab-debate-alpha
   cancel-in-progress: false
