@@ -267,3 +267,16 @@ test("Audited reference dates preserve the original valuation anchors",()=>{
  const microsoft=theses.records.find(r=>r.ticker==="MSFT");
  assert.match(renderThesisReport(microsoft,full.get("MSFT")),/cierre de mercado de ese día fue 529,76 USD/);
 });
+
+test("Cloudflare distinguishes study valuations from prices implied by its five-year returns",()=>{
+ const row=theses.records.find(r=>r.ticker==="NET");
+ assert.deepEqual([row.bearTarget,row.baseTarget,row.bullTarget],[54.33,173.91,442.41]);
+ for(const [target,rate] of [[row.bearTarget,row.bearCagr],[row.baseTarget,row.baseCagr],[row.bullTarget,row.bullCagr]]){
+  assert.equal(Number((row.referencePrice*(1+rate/100)**5).toFixed(2)),target);
+ }
+ const html=renderThesisReport(row);
+ assert.match(html,/valoraciones aproximadas por acción de 45 USD .* 140 USD .* 336 USD/);
+ assert.match(html,/estimación ponderada inicial fue de unos 170 USD/);
+ assert.match(html,/Precios implícitos para 2031/);
+ assert.match(html,/173,91 USD/);
+});

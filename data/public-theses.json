@@ -4000,6 +4000,7 @@
       "priceDate": "2026-10-06",
       "referencePrice": 355.01,
       "referenceDate": "2026-10-06",
+      "targetBasis": "implied_from_cagr",
       "bearCagr": -31.3,
       "baseCagr": -13.3,
       "bullCagr": 4.5,
@@ -4008,9 +4009,9 @@
       "bullTarget": 442.41,
       "priceFor15": 86.47,
       "earningsRecord": "2026-10-29",
-      "thesisStatus": "ACTUALIZADA · NO ATRACTIVA A PRECIO ACTUAL",
-      "valuationStatus": "Histórica · escenarios sin conciliar",
-      "summary": "Empresa de altísima calidad y fuerte aceleración operativa, pero la acción alrededor de $355 descuenta un futuro extraordinario. El análisis basado principalmente en 10-K, 10-Q, 8-K, Investor Day y earnings calls estima fair value central ~US$170/acc. (base ~US$140; bull ~US$336). A precio actual, la tesis empresarial es mucho mejor que la tesis de inversión.",
+      "thesisStatus": "HISTÓRICA · NO ATRACTIVA AL PRECIO DE REFERENCIA",
+      "valuationStatus": "Histórica · objetivos implícitos",
+      "summary": "El estudio del 7 de octubre de 2026 estimó un valor ponderado inicial de unos 170 USD por acción. El precio de referencia de 355,01 USD ya exigía un fuerte crecimiento rentable. El seguimiento calculó los precios implícitos a 2031 a partir de las tasas anuales de ese estudio.",
       "drivers": "Revenue Q2 2026 +36% YoY; DBNRR 120%; cRPO/RPO creciendo ~35%+; clientes >$100k 4.698; Workers/AI/Zero Trust/SASE; escala comercial; opcionalidad del Agentic Internet.",
       "risks": "Valoración extrema (~46x FY26 sales sobre base diluida); gross margin GAAP ~71–72% vs 77% histórico; SBC ~20% de revenue y dilución; competencia hyperscalers/security; riesgo de que crecimiento excepcional no se traduzca en retorno por acción.",
       "editorial": {
@@ -4021,7 +4022,7 @@
           "Una cuenta que contrata seguridad, red y ejecución de código puede aumentar el ingreso por cliente. Hay que observar si ese aumento se mantiene tras pagar el coste de servirla.",
           "Workers y los servicios asociados a agentes de IA podrían ampliar el uso y la facturación. Su peso y rentabilidad requieren evidencia por producto."
         ],
-        "valuation": "La referencia de 355,01 USD corresponde al cierre del 6 de octubre de 2026. El estudio se redactó el día 7, cuando la acción cerró a 342,97 USD. El registro de seguimiento conserva objetivos a 2031 de 54,33, 173,91 y 442,41 USD, coherentes con las tasas históricas desde 355,01 USD. El documento original menciona por separado valores aproximados de 45, 140 y 336 USD. Esa diferencia entre ambos registros sigue sin reconciliar.",
+        "valuation": "El apartado «Escenarios y rentabilidad» del estudio original recoge valoraciones aproximadas por acción de 45 USD en el escenario bajista, 140 USD en el base y 336 USD en el alcista. La estimación ponderada inicial fue de unos 170 USD por acción.\n\nLa tabla de abajo muestra los objetivos implícitos a 2031 que figuran en el registro de seguimiento. Se obtienen al aplicar durante cinco años las tasas anuales del estudio (−31,3 %, −13,3 % y +4,5 %) a la referencia de 355,01 USD, el cierre del 6 de octubre de 2026. El estudio se redactó al día siguiente, cuando la acción cerró a 342,97 USD.",
         "risks": [
           "Un coste creciente de infraestructura puede presionar el margen aunque aceleren los ingresos. Además, remunerar en acciones puede reducir el beneficio que corresponde a cada acción.",
           "Si competidores replican la oferta o baja el precio que paga el mercado por el crecimiento, una buena evolución comercial puede resultar insuficiente para alcanzar los escenarios."
