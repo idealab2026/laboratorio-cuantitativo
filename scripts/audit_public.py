@@ -86,7 +86,8 @@ REPOSITORY |= {"scripts/gs_quant_paper.py", "scripts/test_gs_quant_paper.py",
 # Neither file is included in the static Pages release.
 REPOSITORY |= {"market_data/symbol_lifecycle_review.json",
                ".github/workflows/market_data_contract_ci.yml",
-               "market_data/source_quarantine.json"}
+               "market_data/source_quarantine.json",
+               "market_data/tests/test_standalone_entrypoints.py"}
 # Repository-only backup for the pre-opening operator; never a Pages asset.
 REPOSITORY |= {"scripts/preopen_clock_backup.py", "scripts/test_preopen_clock_backup.py",
                ".github/workflows/preopen-clock-backup.yml"}

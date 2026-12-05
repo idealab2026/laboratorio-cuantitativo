@@ -205,6 +205,12 @@ certificado anterior ni se añade riesgo real. El primer cierre válido del
 siguiente que fije el calendario XNYS. Workflow aislado consume la fuente
 común, con dos respaldos nocturnos y exclusión mutua del writer.
 
+Desde la sesión del 4 de diciembre, la cohorte conserva las simulaciones
+históricas ya registradas, pero cancela los rebalanceos sin ejecución de
+apertura observada. Sigue valorando las posiciones existentes y preparando
+señales; la integración de estas órdenes con observaciones prospectivas sigue
+pendiente. No interpretar una señal como operación ejecutada.
+
 ### GS Quant: trazabilidad de apertura y sesión reducida (26/11/2026)
 
 Cada NAV nuevo registra `opening_execution` con resultado explícito de la orden

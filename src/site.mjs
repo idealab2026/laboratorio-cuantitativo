@@ -1111,7 +1111,7 @@ function deskResults(model){
   '<div class="desk-heading"><h3 id="desk-tape-title">'+esc(deskPhases[phase])+' <small>'+esc(dateLabel+open)+'</small></h3>'+
   '<span>'+model.orders.length+' registros</span></div>'+
   (coverage&&phase!=="fills"?'<p class="desk-coverage">'+esc(coverage)+'</p>':"")+
-  (model.orders.some(o=>o.gs_paper)?'<p class="desk-note">GS Quant: los pesos objetivo se muestran como rebalanceos (largos o cortos), no como órdenes de compra/venta con cantidad cerrada. Sus movimientos OHLC se contabilizan al cierre.</p>':"")+
+  (model.orders.some(o=>o.gs_paper)?'<p class="desk-note">GS Quant: los pesos objetivo son rebalanceos previstos, no operaciones. Desde el 4 de diciembre las aperturas sin ejecución observada se cancelan.</p>':"")+
   '<p class="desk-interpretation">'+esc(phase==="signals"?
    "Señales del último cierre acreditado para esta apertura: no son órdenes ni operaciones ejecutadas.":
    phase==="fills"?
@@ -1435,7 +1435,7 @@ function gsTerminalHTML(){
  const fills=deskActivity(feed,day,filter,"fills",slots);
  const next=deskActivity(feed,day,filter,"next",slots);
  return '<section class="btd-health"><h3>'+esc(id+" · "+book.name)+'</h3>'+
-  '<p>Señales y movimientos del diario GS Quant. Simulación OHLC registrada al cierre, no ejecución observada.</p>'+
+  '<p>Señales y movimientos del diario GS Quant. Las operaciones históricas OHLC son simuladas; desde el 4 de diciembre se cancelan las aperturas no observadas.</p>'+
   '<p>'+esc(gsOpeningOutcome(book))+'</p>'+
   '<p>Última valoración: '+esc(book.last_session||"N/D")+' · '+esc(book.history.at(-1)?.nav??"N/D")+' USD · '+Object.keys(book.positions).length+' posiciones.</p></section>'+
   '<h3>Objetivos de apertura · '+esc(shortPaperDate(day))+'</h3>'+
@@ -2299,7 +2299,7 @@ function gsOpeningOutcome(book){
  if(!o)return "Sin resultado de apertura acreditado";
  if(o.status==="cancelled"){
   const missing=o.missing_symbols||[],splits=o.split_symbols||[];
-  const reason=[missing.length?"sin cotización: "+missing.join(", "):"",splits.length?"split: "+splits.join(", "):""].filter(Boolean).join(" · ");
+  const reason=[o.reason==="no_observed_open_execution"?"sin ejecución observada":"",missing.length?"sin cotización: "+missing.join(", "):"",splits.length?"split: "+splits.join(", "):""].filter(Boolean).join(" · ");
   return "Apertura cancelada · "+last.date+(reason?" · "+reason:"");
  }
  if(o.status==="simulated")return "Apertura simulada · "+o.fills+" movimientos · "+last.date;
@@ -2324,7 +2324,7 @@ function gsQuantCohort(){
    (daily===null?"N/D":pctText(daily))+'</td></tr>';
  }).join("");
  return '<section class="competition-phase-notice"><strong>GS Quant · nueva cohorte prospectiva</strong>'+
-  '<span>5 estrategias independientes + SPY. Capital virtual de 100.000 USD cada una; inicio 25/11/2026. Simulación de próxima apertura con OHLC registrado al cierre, no fill observado. Comparación separada por fecha y política de ejecución.</span></section>'+
+  '<span>5 estrategias independientes + SPY. Capital virtual de 100.000 USD cada una; inicio 25/11/2026. Históricamente se simularon aperturas con OHLC; desde el 4/12 las órdenes sin ejecución observada se cancelan. La integración con ejecución observada está pendiente. Comparación separada por fecha y política de ejecución.</span></section>'+
   '<div class="table-scroll table-compact"><table><thead><tr><th>Estrategia</th><th>Actividad</th><th>Último cierre</th><th>Posiciones</th><th>Operaciones</th><th>Rent. acumulada</th><th>Rent. día</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
 }
 let gsQuantRequest=null;

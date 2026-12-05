@@ -1297,6 +1297,7 @@ test("GS Quant keeps cancelled opening separate from the next frozen signal",()=
  assert.match(html,/Apertura cancelada · 2026-11-27 · sin cotización: AAPL/);
  assert.match(render.outcome({history:[{date:"2026-11-25",nav:100000}]}),/Sin resultado de apertura acreditado/);
  assert.match(render.outcome({history:[{date:"2026-11-27",opening_execution:{status:"simulated",fills:10}}]}),/10 movimientos/);
+ assert.match(render.outcome({history:[{date:"2026-12-04",opening_execution:{status:"cancelled",reason:"no_observed_open_execution",fills:0}}]}),/sin ejecución observada/);
  assert.match(render.outcome({history:[{date:"2026-11-27",opening_execution:{status:"no_change",fills:0}}]}),/sin cambios/);
 });
 
