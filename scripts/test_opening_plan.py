@@ -34,6 +34,28 @@ class OpeningPlanTest(unittest.TestCase):
         self.assertEqual(plan["orders"], [])
         self.assertEqual(plan["holdings"], ["OTHER"])
 
+    def test_equal_weight_plan_accepts_only_reconciled_nonspendable_cash_rights(self):
+        from classic_sp500.cash_merger_recovery import AES_STUB, BOOK, EFFECTIVE, LAST_VERIFIED, convert
+        previous, target = "2026-12-04", "2026-12-07"
+        book = {
+            "equity": [{"date": LAST_VERIFIED, "nav": 100000.}],
+            "positions": {ticker: {"shares": 3.75, "cost": 100., "stop": None, "target": None}
+                          for ticker in ("AES", "TECH", "OTHER")},
+            "cash": 10., "pending": {}, "events": [],
+            "outage_control": {"first_trading_session": target},
+        }
+        convert(BOOK, book, EFFECTIVE, recorded_at="2026-12-04T22:00:00+00:00")
+        book["equity"].append({"date": previous, "nav": 99999.})
+        original = copy.deepcopy(book)
+        plan = plan_track("IL-010", book, target, previous)
+        self.assertEqual((plan["status"], plan["orders"], plan["holdings"]), ("recorded", [], ["OTHER"]))
+        self.assertEqual(book, original)
+        book["receivables"][AES_STUB]["fixed_cash"] = "99999.00"
+        self.assertEqual(plan_track("IL-010", book, target, previous)["status"], "paused")
+        book = original
+        book["pending"]["TECH"] = {"side": "buy", "signal_date": previous}
+        self.assertEqual(plan_track("IL-010", book, target, previous)["status"], "paused")
+
     def test_only_orders_for_target_are_admitted_and_missing_days_stay_stale(self):
         previous, target = "2026-11-05", "2026-11-06"
         book = {

@@ -120,16 +120,14 @@ def plan_track(slot, book, target, previous):
     if code in (10, 12):
         # A current NAV alone does not make either classical book executable.
         # Mirror its existing settlement gate before advertising readiness.
-        from classic_forward_settlement import (
-            _claims_actually_settled, _isolated_unsettled_kvue_claim)
+        from classic_forward_settlement import classic_claims_allow_forward
         holdings = sorted(book.get("positions") or {})
         outage = book.get("outage_control")
         boundary = outage.get("first_trading_session") if isinstance(outage, dict) else None
         safe_boundary = (not outage or (
             isinstance(boundary, str) and date(boundary) == boundary
             and target >= boundary))
-        permitted_claim = (_claims_actually_settled(book, previous)
-                           or _isolated_unsettled_kvue_claim(book, previous))
+        permitted_claim = classic_claims_allow_forward(slot, book, previous)
         if (book.get("paused_missing_quotes") or last != previous
                 or not safe_boundary or not permitted_claim):
             return {"status": "paused" if last == previous else "stale",

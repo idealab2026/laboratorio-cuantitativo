@@ -22,4 +22,10 @@ La recuperación explícita `cash_merger` solo admite la cartera equiponderada p
 
 Este procedimiento solo se ejecuta manualmente en el workflow existente `MIDAS classic passive mark-only recovery`, con la opción `cash_merger`. Primero realiza una comprobación sin escritura, aplica el guard de última sesión cerrada antes de publicar y comprueba después que los derechos y el historial sobrevivieron a la publicación. La primera apertura de negociación admitida es futura y depende de un plan y observaciones válidos. La fila provisional queda excluida de la comparación certificada; la reanudación no demuestra continuidad ni capacidad de operar en un broker.
 
-Con estos derechos aún pendientes, el gate de liquidación forward conserva bloqueadas las operaciones de la cartera y el plan de apertura la muestra pausada; actualizar su NAV no constituye una autorización para operar. El gate vigente solo admite la liquidación revisada de KVUE: una liberación posterior de AES y TECH requiere comprobar el cobro y ampliar el gate mediante una revisión específica.
+En IL-010 el plan puede seguir admitiendo las posiciones ordinarias cuando el
+libro conserva los tres derechos de AES y TECH y sus asientos coinciden
+exactamente con el cálculo de las condiciones publicadas. Una discrepancia,
+un derecho desconocido o una orden sobre AES o TECH bloquea el plan. El motor
+limita las compras al efectivo disponible del libro. Los derechos se valoran
+aparte y cualquier abono de AES o TECH requiere evidencia de pago y una
+revisión de su asiento.
