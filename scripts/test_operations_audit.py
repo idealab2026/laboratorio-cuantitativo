@@ -262,6 +262,31 @@ class OperationsAuditTests(unittest.TestCase):
             if track["currency"]=="EUR":
                 self.assertTrue(all(not points for points in track["prices"].values()))
 
+    def test_chart_uses_verified_revisions_and_rejects_suspended_or_tampered_bars(self):
+        import hashlib, json, tempfile
+        from pathlib import Path
+        from market_data.snapshot import make_snapshot, write_immutable
+        from market_data.revisions import append_missing
+        day="2026-12-04"
+        symbols=["AES","TECH","DRI","AAPL"]+[f"T{i:03d}" for i in range(499)]
+        def bar(close):
+            return {"date":day,"open":100.,"high":max(close,101.),"low":99.,
+                    "close":close,"volume":500.,"dividend":0.,"split":0.}
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)/"snapshots"
+            base=make_snapshot(day,symbols,{"AES":bar(100.),"AAPL":bar(100.),"SPY":bar(100.)},
+                               captured_at_utc="2026-12-04T22:00:00+00:00")
+            write_immutable(root,base)
+            rev,_=append_missing(root,day,{"DRI":bar(101.)},captured_at_utc="2026-12-05T00:00:00+00:00")
+            points=price_history(root)
+            self.assertNotIn("AES",points)
+            self.assertEqual(points["DRI"][0]["price"],101.)
+            self.assertEqual(points["DRI"][0]["snapshot_sha256"],hashlib.sha256(rev.read_bytes()).hexdigest())
+            self.assertEqual(len(points["DRI"][0]["view_sha256"]),64)
+            changed=json.loads(rev.read_text()); changed["bars"]["DRI"]["close"]=100.
+            rev.write_text(json.dumps(changed))
+            self.assertEqual(price_history(root),{})
+
 if __name__=="__main__":
     unittest.main()
 
