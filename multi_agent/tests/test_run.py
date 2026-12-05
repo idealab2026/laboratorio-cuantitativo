@@ -1,10 +1,17 @@
 """Offline scientific invariants: no network, no real quotes, no hidden model costs."""
 import copy
-import json
 import unittest
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
+from unittest.mock import patch
 
-from multi_agent.run import blank, validate, committee, step, sha, CONFIG_SHA
+from multi_agent.run import (advance, blank, validate, committee, freeze_open, settle_open,
+                             step, sha, CONFIG_SHA)
+from scripts.operational_clock import clock_plan
+
+FRIDAY = "2026-11-06"
+MONDAY = "2026-11-09"
+WEEKEND = datetime(2026, 11, 7, 11, tzinfo=timezone.utc)
+OPEN = datetime(2026, 11, 9, 14, 30, tzinfo=timezone.utc)
 
 
 def day(n):
@@ -27,7 +34,8 @@ def frame(n, session=None, *, a=1.04, b=0.99, market=1.005):
     bars["BBB"] = bar(100 * b ** n, 100 * b ** n)
     bars["SPY"] = bar(100 * market ** n, 100 * market ** n)
     return {"base": {"session": session}, "effective_sha256": f"{n+1:064x}",
-            "bars": bars}
+            "last_captured_at_utc": f"{session}T22:45:00Z",
+            "view_sha256": "a" * 64, "bars": bars}
 
 
 class DebateTests(unittest.TestCase):
@@ -49,55 +57,86 @@ class DebateTests(unittest.TestCase):
         self.assertEqual(d, committee(copy.deepcopy(days)))
         self.assertEqual(committee(days[:5])["reason"], "WARMUP")
 
-    def test_next_open_and_not_same_day(self):
-        friday = "2026-11-06"
-        mon = "2026-11-09"
+    def friday_plan(self):
         frames = [(day(i), frame(i)) for i in range(5)]
-        friday_snapshot = frame(5, friday)
-        frames.append((friday, friday_snapshot))
-        first = step(blank(), friday, friday_snapshot, frames)
+        snapshot = frame(5, FRIDAY)
+        frames.append((FRIDAY, snapshot))
+        first = step(blank(), FRIDAY, snapshot, frames, now=WEEKEND, target_session=MONDAY)
+        market = {"open": OPEN, "close": OPEN + timedelta(hours=6, minutes=30),
+                  "previous": FRIDAY, "session": MONDAY}
+        preopen = OPEN - timedelta(minutes=5)
+        lane = freeze_open(first, snapshot, market, preopen)
+        lock = clock_plan(preopen, market, {}, "a" * 40, debate_lane=lane)
+        return first, market, lane, lock
+
+    def test_observed_next_open_is_idempotent_and_closes_without_duplicate(self):
+        first, market, lane, lock = self.friday_plan()
         self.assertEqual(first["cash"], 100000)
         self.assertFalse(first["holdings"])
         self.assertEqual(first["pending"]["targets"], ["AAA"])
-        self.assertEqual(first["history"][-1]["nav"], 100000)
-        monday_snapshot = frame(6, mon)
-        monday_snapshot["bars"]["AAA"]["open"] = 80.0
-        monday_snapshot["bars"]["AAA"]["low"] = 79.0
-        monday_snapshot["bars"]["AAA"]["high"] = 140.0
-        second = step(first, mon, monday_snapshot, frames + [(mon, monday_snapshot)])
+        now = OPEN + timedelta(minutes=2)
+        quote = {"price": 125., "quote_at_utc": OPEN.isoformat(), "observed_at_utc": now.isoformat()}
+        quotes = {"AAA": quote}
+        second, status = settle_open(first, first, lane, lock, now, market, quotes)
+        self.assertEqual(status, "settled_native_paper")
         self.assertEqual(second["pending"], None)
         self.assertGreater(second["holdings"]["AAA"], 0)
-        buys = [e for e in second["events"] if e["event"] == "BUY"]
-        self.assertEqual(len(buys), 1)
-        self.assertEqual(buys[0]["signal_session"], friday)
-        self.assertAlmostEqual(buys[0]["price"], 80 * 1.0005)
-        self.assertLess(second["history"][-1]["nav"], 120000)
-        with self.assertRaises(ValueError):
-            step(second, mon, monday_snapshot, frames)
+        buy = next(e for e in second["events"] if e["event"] == "BUY")
+        self.assertEqual(buy["signal_session"], FRIDAY)
+        self.assertAlmostEqual(buy["price"], 125 * 1.0005)
+        self.assertEqual(settle_open(second, first, lane, lock, now, market, quotes),
+                         (second, "already_settled"))
+        snapshot = frame(6, MONDAY)
+        snapshot["bars"]["AAA"]["dividend"] = 1.0
+        closed = step(second, MONDAY, snapshot, now=market["close"] + timedelta(hours=2))
+        self.assertEqual(closed["events"], second["events"])
+        self.assertAlmostEqual(closed["cash"], second["cash"])
+        self.assertEqual(closed["last_session"], MONDAY)
 
-    def test_no_fill_when_pending_target_missing(self):
-        fri = "2026-11-06"
-        frames = [(day(i), frame(i)) for i in range(5)]
-        now = frame(5, fri)
-        frames.append((fri, now))
-        state = step(blank(), fri, now, frames)
-        next_day = frame(6, "2026-11-09")
-        del next_day["bars"]["AAA"]
-        with self.assertRaisesRegex(ValueError, "required"):
-            step(state, "2026-11-09", next_day, frames)
+    def test_missing_and_late_quote_never_fill(self):
+        book, market, lane, lock = self.friday_plan()
+        self.assertEqual(settle_open(book, book, lane, lock, OPEN, market, {}),
+                         (book, "awaiting_fresh_quotes"))
+        late = OPEN + timedelta(minutes=31)
+        self.assertEqual(settle_open(book, book, lane, lock, late, market, {}),
+                         (book, "opening_window_missed"))
+        closed = step(book, MONDAY, frame(6, MONDAY), now=market["close"] + timedelta(hours=2))
+        self.assertEqual([x["event"] for x in closed["events"]], ["OPEN_CANCELLED"])
+        self.assertEqual(closed["cash"], 100000)
+
+    def test_gap_marks_verified_sessions_only_and_does_not_invent_decisions(self):
+        old = step(blank(), "2026-11-02", frame(0, "2026-11-02"), now=WEEKEND)
+        dates = ["2026-10-30", "2026-11-02", "2026-11-03",
+                 "2026-11-04", "2026-11-05", FRIDAY]
+        source = {day: frame(i, day) for i, day in enumerate(dates)}
+        with patch("multi_agent.run.load_effective", side_effect=lambda root, day: source[day]):
+            recovered = advance(old, (FRIDAY, "2026-11-05", MONDAY, True), WEEKEND)
+        self.assertEqual(recovered["history"][:1], old["history"])
+        self.assertEqual([row["session"] for row in recovered["history"]], dates[1:])
+        self.assertTrue(all(row["recovered_close_only"] for row in recovered["history"][1:-1]))
+        self.assertFalse(recovered["events"])
+        self.assertEqual([decision["session"] for decision in recovered["decisions"]], [FRIDAY])
+        self.assertEqual(recovered["pending"]["issued_at_utc"], WEEKEND.isoformat())
 
     def test_no_fill_if_wrong_session_or_weak_coverage(self):
         x = frame(5, "2026-11-06")
         with self.assertRaises(ValueError):
-            step(blank(), "2026-11-09", x, [])
+            step(blank(), MONDAY, x, now=WEEKEND, target_session="2026-11-10")
         x["base"]["session"] = "2026-11-09"
         x["bars"] = {"SPY": bar(100)}
         with self.assertRaisesRegex(ValueError, "coverage"):
-            step(blank(), "2026-11-09", x, [])
+            step(blank(), MONDAY, x, now=WEEKEND, target_session="2026-11-10")
 
     def test_portfolio_risk_abstains_when_market_down(self):
         frames = [(day(i), frame(i, market=.96)) for i in range(6)]
         self.assertEqual(committee(frames)["targets"], [])
+        snapshot = frames[-1][1]
+        snapshot["base"]["session"] = FRIDAY
+        flat = step(blank(), FRIDAY, snapshot, frames, now=WEEKEND, target_session=MONDAY)
+        self.assertEqual(flat["decisions"][-1]["targets"], [])
+        self.assertIsNone(flat["pending"])
+        closed = step(flat, MONDAY, frame(6, MONDAY), now=OPEN + timedelta(hours=9))
+        self.assertEqual(closed["events"], [])
 
     def test_frozen_state_checksum(self):
         x = blank()

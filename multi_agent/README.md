@@ -30,9 +30,7 @@ snapshots form a five-interval signal. Signals are emitted **after** a
 Friday close; full-position sell/reconstitution is queued at the **next
 eligible market session's opening**, never on the signal day's close.
 Execution assumptions: 0.10% commission **and** 0.05% adverse slippage per
-side. State includes SHA-256 checksum, source digests, decisions, open-date
-fills, cash, holdings, dividends, splits and NAV. Missing exact-session
-prices for required held/target securities block settlement. No broker
+side. State includes SHA-256 checksum, source digests, decisions, observed paper opening fills, cash, holdings, dividends, splits and NAV. The shared market clock requires a sealed prior decision and fresh observations for every held or target security. Without these, no paper trade is recorded. Daily prices provide closing marks only. No broker
 connection, margin, borrow, option, capital real or discretionary rewrite.
 
 ## Zero-cost and access controls
@@ -63,8 +61,7 @@ python multi_agent/run.py --check
 
 The `--daily` entry point is reserved for the guarded main-branch workflow.
 It consumes only the **most recently eligible complete XNYS session** and
-rejects duplicate or reverse-date executions. Do not pass synthetic,
-historical or recalled prices to the production ledger.
+reuses the existing state if the close is already recorded. Missing sessions with verified prices can be recovered as close-only marks, without retroactive decisions or fills. A missed opening expires and the next eligible weekly close can issue a fresh decision.
 
 ## Public competition integration gate
 

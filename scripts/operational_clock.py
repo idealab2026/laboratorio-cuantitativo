@@ -56,7 +56,7 @@ def _write(path, doc):
     os.replace(tmp, path)
 
 
-def clock_plan(now, market, tracks, commit, *, fx_reference=None, gs_lanes=None):
+def clock_plan(now, market, tracks, commit, *, fx_reference=None, gs_lanes=None, debate_lane=None):
     if now.tzinfo is None or not market or not (
             market["open"] - PREOPEN_HORIZON <= now < market["open"]):
         raise ValueError("A new opening may only be locked before that opening")
@@ -152,6 +152,8 @@ def clock_plan(now, market, tracks, commit, *, fx_reference=None, gs_lanes=None)
         if not isinstance(gs_lanes, dict) or set(gs_lanes) != set(NAMES):
             raise ValueError("Invalid GS cohort lanes")
         lock["gs_lanes"] = copy.deepcopy(gs_lanes)
+    if debate_lane is not None:
+        lock["debate_lane"] = copy.deepcopy(debate_lane)
     if fx_reference is not None:
         if (not isinstance(fx_reference, dict) or
                 fx_reference.get("source_session") != market["previous"] or
@@ -540,6 +542,17 @@ def budgeted_quote_targets(lock, prior=None, *, limit=LIMIT, now=None, market=No
                                  "additional": len(needed - requested)}
             else:
                 requested |= needed
+    lane = lock.get("debate_lane")
+    if (lane and now is not None and market and market.get("open")
+            and market["open"] <= now <= market["open"] + timedelta(minutes=30)
+            and (prior or {}).get("debate", {}).get("status") not in
+            ("settled_native_paper", "already_settled")):
+        needed = set(lane["required_tickers"])
+        if len(requested | needed) > limit:
+            omitted["IL-R002"] = {"reason": "quota_cap_fail_closed", "required": len(needed),
+                                  "additional": len(needed - requested)}
+        else:
+            requested |= needed
     return requested, omitted
 
 
@@ -615,7 +628,8 @@ def open_rendezvous_target(now, market, lock):
             and (lane.get("orders") or lane.get("monitor_tickers"))
             for lane in lanes.values()) or any(
                 lane.get("ready") and lane.get("required_tickers")
-                for lane in lock.get("gs_lanes", {}).values() if isinstance(lane, dict))):
+                for lane in lock.get("gs_lanes", {}).values() if isinstance(lane, dict))
+            or lock.get("debate_lane")):
         return None
     return opening + OPEN_OBSERVE_OFFSET
 
@@ -821,14 +835,23 @@ def main(argv=None):
         from forward_gs_quant_settlement import freeze_cohort
         from market_data.revisions import load_effective
         from gs_quant_paper import NAMES
+        previous_source = None
         try:
-            gs_lanes = freeze_cohort(_read(ROOT / "data/gs-quant-paper.json"),
-                                     load_effective(ROOT / "market_data/snapshots", market["previous"]),
+            previous_source = load_effective(ROOT / "market_data/snapshots", market["previous"])
+            gs_lanes = freeze_cohort(_read(ROOT / "data/gs-quant-paper.json"), previous_source,
                                      market, now)
         except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
             print("GS preopen source unavailable: " + type(exc).__name__, file=sys.stderr)
             gs_lanes = {slot: {"ready": False, "reason": "source_unavailable"} for slot in NAMES}
-        lock = clock_plan(now, market, sources, sha, fx_reference=fx, gs_lanes=gs_lanes)
+        debate_lane = None
+        if previous_source and os.environ.get("MIDAS_YAHOO_RIGHTS_CONFIRMED") == "true":
+            from multi_agent.run import LEDGER, freeze_open
+            try:
+                debate_lane = freeze_open(_read(ROOT / LEDGER), previous_source, market, now)
+            except (OSError, ValueError, KeyError, TypeError) as exc:
+                print("Debate Alpha preopen source unavailable: " + type(exc).__name__, file=sys.stderr)
+        lock = clock_plan(now, market, sources, sha, fx_reference=fx, gs_lanes=gs_lanes,
+                          debate_lane=debate_lane)
         _write(args.lock, lock)
         report = {"schema": SCHEMA, "session": lock["session"],
                   "previous_session": lock["previous_session"],
@@ -919,10 +942,30 @@ def main(argv=None):
             print("GS observation rejected: " + type(exc).__name__, file=sys.stderr)
             gs_updated, gs_evidence = {}, {slot: {"status": "evidence_error", "fills": 0}
                                           for slot in lock.get("gs_lanes", {})}
-        paths = [updated, ml_updated, classic_updated, ahp_updated, timesfm_updated, genetic_updated, gs_updated]
+        debate_updated = {}
+        if lock.get("debate_lane"):
+            from multi_agent.run import LEDGER, settle_open
+            from native_forward_settlement import _source_at
+            status = "source_rights_gate"
+            if os.environ.get("MIDAS_YAHOO_RIGHTS_CONFIRMED") == "true":
+                status = "quote_capacity_blocked"
+                if "IL-R002" not in quota_omissions:
+                    try:
+                        book = _read(ROOT / LEDGER)
+                        frozen = _source_at(lock["source_commit"], LEDGER)
+                        result, status = settle_open(book, frozen, lock["debate_lane"],
+                                                     lock, now, market, quotes)
+                        if result != book:
+                            debate_updated[LEDGER] = result
+                    except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as exc:
+                        print("Debate Alpha observation rejected: " + type(exc).__name__, file=sys.stderr)
+                        status = "evidence_error"
+            report["debate"] = {"status": status}
+        paths = [updated, ml_updated, classic_updated, ahp_updated, timesfm_updated,
+                 genetic_updated, gs_updated, debate_updated]
         if sum(len(z) for z in paths) != len(set().union(*(set(z) for z in paths))):
             raise ValueError("Two native settlers attempted to own the same canonical book")
-        for ledger_path, book in {**updated, **ml_updated, **classic_updated, **ahp_updated, **timesfm_updated, **genetic_updated, **gs_updated}.items():
+        for ledger_path, book in {**updated, **ml_updated, **classic_updated, **ahp_updated, **timesfm_updated, **genetic_updated, **gs_updated, **debate_updated}.items():
             _write(ROOT / ledger_path, book)
         if "gs_lanes" in lock:
             report["gs_lanes"] = gs_evidence
