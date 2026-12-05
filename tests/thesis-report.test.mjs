@@ -175,6 +175,8 @@ test("Provisional research remains distinct from approved reports and rejects un
  assert.match(html,/INFORME PROVISIONAL · 2\/5 GATES · NO RATIFICADO/);
  assert.match(html,/G03, G04 y G05 permanecen pendientes/);
  assert.match(html,/Exol como cliente/);
+ assert.match(html,/Texto provisional editado para lectura en la web/);
+ assert.doesNotMatch(html,/Texto canónico editado para lectura en la web/);
  assert.doesNotMatch(html,/Contenido íntegro conservado del expediente canónico/);
  for(const field of ["bearTarget","baseTarget","bullTarget","bearCagr","baseCagr","bullCagr","priceFor15"])assert.equal(row[field],null);
  const clone=()=>structuredClone(doc);
