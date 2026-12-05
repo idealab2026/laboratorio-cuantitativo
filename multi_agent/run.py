@@ -3,7 +3,7 @@
 
 NOT a LangGraph/LLM implementation of TauricResearch TradingAgents.
 Consumes only the institution's already captured and verified XNYS snapshots.
-Signals at close, settlements at the NEXT verified session's open. Never a broker.
+Signals after close, paper settlements from the shared opening observer.
 """
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ import hashlib
 import json
 import math
 import sys
-from datetime import date
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -29,7 +29,9 @@ MAX_POSITIONS = 5
 MAX_WEIGHT = 0.18
 LOOKBACK = 6  # six dated closes = five observed close-to-close intervals
 VERSION = "deterministic-debate-v1"
-STATE_PATH = ROOT / "multi_agent_state" / "ledger.json"
+LEDGER = "multi_agent_state/ledger.json"
+STATE_PATH = ROOT / LEDGER
+OPEN_WINDOW = timedelta(minutes=30)
 SNAPSHOT_DIR = ROOT / "market_data" / "snapshots"
 CONFIG = {"version": VERSION, "capital_usd": CAPITAL, "fee_per_side": FEE,
           "slippage_per_side": SLIPPAGE, "max_positions": MAX_POSITIONS,
@@ -85,7 +87,7 @@ def validate(doc):
         raise ValueError("Invalid NAV")
     if doc["pending"] is not None:
         q = doc["pending"]
-        if (set(q) != {"decided_at", "targets"} or q["decided_at"] != doc["last_session"]
+        if (set(q) not in ({"decided_at", "targets"}, {"decided_at", "targets", "issued_at_utc", "target_session"}) or q["decided_at"] != doc["last_session"]
                 or len(q["targets"]) > MAX_POSITIONS or len(set(q["targets"])) != len(q["targets"])):
             raise ValueError("Invalid frozen pending target")
 
@@ -161,88 +163,156 @@ def _price(bar, key):
     return float(value)
 
 
-def step(prior, session, current, history_frames):
-    """Pure, idempotence-rejecting daily settlement and after-close signal."""
+def _opening(state, session):
+    return next((row for row in reversed(state["events"])
+                 if row["session"] == session and row["event"] == "OPEN_OBSERVED"), None)
+
+
+def freeze_open(state, source, market, now):
+    """Freeze only a decision issued before this opening, with known prior prices."""
+    validate(state)
+    pending = state["pending"]
+    previous = market["previous"]
+    if (not pending or pending.get("target_session") != market["session"]
+            or state["last_session"] != previous or source["base"]["session"] != previous):
+        return None
+    if not state["decisions"] or any(state["decisions"][-1].get(key) != pending[pending_key]
+            for key, pending_key in (("session", "decided_at"), ("targets", "targets"),
+                                     ("issued_at_utc", "issued_at_utc"), ("target_session", "target_session"))):
+        raise ValueError("Debate Alpha pending signal does not match the recorded decision")
+    issued = datetime.fromisoformat(pending["issued_at_utc"])
+    available = datetime.fromisoformat(source["last_captured_at_utc"].replace("Z", "+00:00"))
+    schedule = _schedule(previous, market["session"])
+    prior_close = schedule.loc[previous, "market_close"].to_pydatetime()
+    if not prior_close <= issued <= now < market["open"] or available > now:
+        return None
+    required = set(state["holdings"]) | set(pending["targets"])
+    if not required or not required <= source["bars"].keys():
+        return None
+    return {"state_sha256": state["state_sha256"], "required_tickers": sorted(required),
+            "previous_closes": {t: _price(source["bars"][t], "close") for t in sorted(required)},
+            "source_view_sha256": source["view_sha256"]}
+
+
+def settle_open(prior, frozen, lane, lock, now, market, quotes):
+    """Apply the original portfolio rule atomically to contemporaneous prices."""
+    from scripts.operational_clock import _quote_valid, verify_lock
+
+    verify_lock(lock, market, now)
     validate(prior)
-    date.fromisoformat(session)
+    validate(frozen)
+    session = market["session"]
+    receipt = _opening(prior, session)
+    if receipt:
+        if receipt["lock_sha256"] != lock["lock_sha256"]:
+            raise ValueError("Conflicting Debate Alpha opening")
+        return prior, "already_settled"
+    if not market["open"] <= now <= market["open"] + OPEN_WINDOW:
+        return prior, "opening_window_missed"
+    if prior != frozen or prior["state_sha256"] != lane["state_sha256"]:
+        return prior, "source_changed"
+    pending = prior["pending"]
+    if not pending or pending.get("target_session") != session:
+        return prior, "no_frozen_signal"
+    required = set(prior["holdings"]) | set(pending["targets"])
+    if required != set(lane["required_tickers"]) or required != set(lane["previous_closes"]):
+        raise ValueError("Inconsistent frozen Debate Alpha targets")
+    if any(t not in quotes or not _quote_valid(quotes[t], now, market) for t in required):
+        return prior, "awaiting_fresh_quotes"
+    if any(not .70 <= quotes[t]["price"] / lane["previous_closes"][t] <= 1.30 for t in required):
+        return prior, "corporate_action_review_required"
+    state = copy.deepcopy(prior)
+    stamp = now.isoformat()
+
+    def trade(ticker, shares, side):
+        quote = quotes[ticker]
+        price = quote["price"] * (1 + side * SLIPPAGE)
+        fee = shares * price * FEE
+        state["cash"] -= side * shares * price + fee
+        state["events"].append({
+            "session": session, "signal_session": pending["decided_at"],
+            "event": "BUY" if side > 0 else "SELL", "ticker": ticker, "shares": shares,
+            "price": price, "fee": fee, "quote_at_utc": quote["quote_at_utc"],
+            "observed_at_utc": quote["observed_at_utc"], "recorded_at_utc": stamp,
+            "lock_sha256": lock["lock_sha256"], "execution": "forward_observed_paper",
+        })
+
+    for ticker, shares in sorted(state["holdings"].items()):
+        trade(ticker, shares, -1)
+    state["holdings"] = {}
+    per_name = state["cash"] * MAX_WEIGHT
+    for ticker in pending["targets"]:
+        fill = quotes[ticker]["price"] * (1 + SLIPPAGE)
+        shares = math.floor(per_name / (fill * (1 + FEE)) * 1e6) / 1e6
+        if shares <= 0 or shares * fill * (1 + FEE) > state["cash"] + 1e-7:
+            raise ValueError("Infeasible bounded paper purchase")
+        trade(ticker, shares, 1)
+        state["holdings"][ticker] = shares
+    state["events"].append({
+        "session": session, "event": "OPEN_OBSERVED", "recorded_at_utc": stamp,
+        "lock_sha256": lock["lock_sha256"], "source_commit": lock["source_commit"],
+        "source_view_sha256": lane["source_view_sha256"],
+        "prior_close_holdings": prior["holdings"], "prior_cash": prior["cash"],
+    })
+    state["pending"] = None
+    state["state_sha256"] = sha(state)
+    validate(state)
+    return state, "settled_native_paper"
+
+
+def step(prior, session, current, history_frames=(), *, now, target_session=None,
+         recovery=False):
+    """Mark a verified close. Earlier gaps never generate orders or signals."""
+    validate(prior)
     if prior["last_session"] is not None and session <= prior["last_session"]:
         raise ValueError("Duplicate or retroactive paper session")
     if current["base"]["session"] != session or not current["effective_sha256"]:
         raise ValueError("Wrong verified market session")
-    if len(current["bars"]) < 454 or "SPY" not in current["bars"]:
+    bars = current["bars"]
+    if target_session and (len(bars) < 454 or "SPY" not in bars):
         raise ValueError("Insufficient verified common-source coverage")
     state = copy.deepcopy(prior)
-    bars = current["bars"]
-    # Missing held marks or pending targets block the ENTIRE next-open session.
-    required = set(state["holdings"])
+    opening = _opening(state, session)
     if state["pending"]:
-        required.update(state["pending"]["targets"])
-    if not required.issubset(bars):
-        raise ValueError("No paper fill or NAV without all required exact-session prices")
-    if state["pending"]:
-        pending = state["pending"]
-        if pending["decided_at"] >= session:
-            raise ValueError("Cannot execute same-session or future decisions")
-        # Corporate actions credited on the ex-date before opening trades.
-        for symbol, shares in list(state["holdings"].items()):
-            split = float(bars[symbol]["split"])
-            if split:
-                state["holdings"][symbol] *= split
-            dividend = float(bars[symbol]["dividend"])
-            if dividend:
-                state["cash"] += state["holdings"][symbol] * dividend
-                state["events"].append({"session": session, "event": "DIVIDEND",
-                                        "ticker": symbol, "cash": state["holdings"][symbol] * dividend})
-        # Full reconstitution at the next opening, avoiding hidden intraday hindsight.
-        for symbol, shares in sorted(state["holdings"].items()):
-            fill = _price(bars[symbol], "open") * (1 - SLIPPAGE)
-            proceeds = shares * fill * (1 - FEE)
-            state["cash"] += proceeds
-            state["events"].append({"session": session, "signal_session": pending["decided_at"],
-                                   "event": "SELL", "ticker": symbol, "shares": shares,
-                                   "price": fill, "fee": shares * fill * FEE})
-        state["holdings"] = {}
-        targets = pending["targets"]
-        if targets:
-            per_name = state["cash"] * MAX_WEIGHT
-            for symbol in targets:
-                fill = _price(bars[symbol], "open") * (1 + SLIPPAGE)
-                amount = per_name
-                shares = math.floor(amount / (fill * (1 + FEE)) * 1e6) / 1e6
-                gross = shares * fill
-                charge = gross * FEE
-                if shares <= 0 or gross + charge > state["cash"] + 1e-7:
-                    raise ValueError("Infeasible bounded paper purchase")
-                state["cash"] -= gross + charge
-                state["holdings"][symbol] = shares
-                state["events"].append({"session": session, "signal_session": pending["decided_at"],
-                                       "event": "BUY", "ticker": symbol, "shares": shares,
-                                       "price": fill, "fee": charge})
+        state["events"].append({"session": session, "event": "OPEN_CANCELLED",
+                                "signal_session": state["pending"]["decided_at"],
+                                "reason": "no_observed_open_execution"})
         state["pending"] = None
-    else:
-        # Daily corporate actions even when no rebalance occurs.
-        for symbol in sorted(state["holdings"]):
-            bar = bars[symbol]
-            factor = float(bar["split"])
-            if factor:
-                state["holdings"][symbol] *= factor
-            if bar["dividend"]:
-                amount = state["holdings"][symbol] * float(bar["dividend"])
-                state["cash"] += amount
-                state["events"].append({"session": session, "event": "DIVIDEND",
-                                        "ticker": symbol, "cash": amount})
+    prior_positions = opening["prior_close_holdings"] if opening else state["holdings"]
+    required = set(state["holdings"]) | set(prior_positions)
+    if not required.issubset(bars):
+        raise ValueError("Missing required exact-session marks")
+    if opening and any(bars[symbol]["split"] for symbol in required):
+        raise ValueError("Observed opening requires corporate action reconciliation")
+    for symbol, quantity in sorted(prior_positions.items()):
+        factor = float(bars[symbol]["split"])
+        shares = quantity * factor if factor else quantity
+        if factor:
+            state["holdings"][symbol] = shares
+        dividend = float(bars[symbol]["dividend"])
+        if dividend:
+            amount = shares * dividend
+            state["cash"] += amount
+            state["events"].append({"session": session, "event": "DIVIDEND",
+                                    "ticker": symbol, "cash": amount})
     nav = state["cash"] + sum(shares * _price(bars[sym], "close")
                               for sym, shares in state["holdings"].items())
     if not math.isfinite(nav) or nav < 0:
         raise ValueError("Invalid paper capital accounting")
-    if date.fromisoformat(session).weekday() == 4:
+    if target_session:
         result = committee(history_frames)
-        state["pending"] = {"decided_at": session, "targets": result["targets"]}
-        state["decisions"].append({"session": session, "model": VERSION, "llm": False,
-                                   "source_sha256": current["effective_sha256"], **result})
-    state["history"].append({"session": session, "nav": round(nav, 8),
-                             "cash": round(state["cash"], 8),
-                             "positions": len(state["holdings"])})
+        issued = now.isoformat()
+        state["pending"] = {"decided_at": session, "targets": result["targets"],
+                            "issued_at_utc": issued, "target_session": target_session}
+        state["decisions"].append({
+            "session": session, "issued_at_utc": issued, "target_session": target_session,
+            "model": VERSION, "llm": False, "source_sha256": current["effective_sha256"], **result,
+        })
+    mark = {"session": session, "nav": round(nav, 8),
+            "cash": round(state["cash"], 8), "positions": len(state["holdings"])}
+    if recovery:
+        mark.update(recovered_close_only=True, recorded_at_utc=now.isoformat())
+    state["history"].append(mark)
     state["source_chain"].append({"session": session, "sha256": current["effective_sha256"]})
     state["last_session"] = session
     state["status"] = "prospective_paper"
@@ -251,14 +321,60 @@ def step(prior, session, current, history_frames):
     return state
 
 
-def load_history(session, root=SNAPSHOT_DIR):
-    """All reads come from existing hash-validated canonical + revision snapshots."""
-    files = sorted((root / "XNYS").glob("????-??-??.json"))
-    names = [p.stem for p in files if p.stem <= session]
-    if session not in names:
-        raise ValueError("No exact eligible captured session; never use a stale mark")
-    names = names[-LOOKBACK:]
-    return [(day, load_effective(root, day)) for day in names]
+def _schedule(start, end):
+    import pandas_market_calendars as calendars
+
+    return calendars.get_calendar("XNYS").schedule(start_date=start, end_date=end)
+
+
+def advance(prior, eligible, now, root=SNAPSHOT_DIR):
+    """Bring forward close marks in calendar order, then decide only while timely."""
+    session, previous, next_session, week_end = eligible
+    validate(prior)
+    last = prior["last_session"]
+    if last == session:
+        return prior
+    if last and last >= session:
+        raise ValueError("Debate Alpha ledger is ahead of the eligible close")
+    schedule = _schedule(last or session, next_session)
+    if now >= schedule.loc[next_session, "market_open"].to_pydatetime():
+        raise ValueError("Decision window already closed")
+    days = [stamp.date().isoformat() for stamp in schedule.index]
+    if last and (days[0] != last or days[-3] != previous):
+        raise ValueError("Unexpected gap in Debate Alpha trading calendar")
+
+    def snapshot(day):
+        source = load_effective(root, day)
+        if datetime.fromisoformat(source["last_captured_at_utc"].replace("Z", "+00:00")) > now:
+            raise ValueError("Debate Alpha source unavailable at decision time")
+        return source
+
+    state = prior
+    for day in days[1:-2]:
+        state = step(state, day, snapshot(day), now=now, recovery=True)
+    frames = []
+    current = snapshot(session)
+    if week_end:
+        lookback = _schedule((datetime.fromisoformat(session) - timedelta(days=30)).date(), session)
+        days = [stamp.date().isoformat() for stamp in lookback.index[-LOOKBACK:]]
+        frames = [(day, snapshot(day) if day != session else current) for day in days]
+    return step(state, session, current, frames, now=now,
+                target_session=next_session if week_end else None)
+
+
+def verify_published():
+    """Confirm observed fills and their receipts survived publication."""
+    import subprocess
+
+    local = json.loads(STATE_PATH.read_text(encoding="utf-8"))
+    remote = json.loads(subprocess.check_output(
+        ["git", "show", "origin/main:" + LEDGER], cwd=ROOT, text=True))
+    validate(local)
+    validate(remote)
+    evidence = [row for row in local["events"] if "lock_sha256" in row]
+    published = [row for row in remote["events"] if "lock_sha256" in row]
+    if published[:len(evidence)] != evidence:
+        raise ValueError("Published Debate Alpha opening evidence differs")
 
 
 def main():
@@ -276,22 +392,25 @@ def main():
         return
     # An eligible, completed XNYS session is decided by existing MIDAS calendar.
     from timesfm_strategy.run import calendar
-    eligible = calendar()
+    now = datetime.now(timezone.utc)
+    try:
+        eligible = calendar(now)
+    except ValueError as exc:
+        if str(exc) != "Next session already open: refuse hindsight":
+            raise
+        print(json.dumps({"status": "waiting_for_next_eligible_close"}))
+        return
     if not eligible:
         raise ValueError("No newly closed XNYS session")
     session = eligible[0]
     prior = (json.loads(STATE_PATH.read_text(encoding="utf-8"))
              if STATE_PATH.exists() else blank())
-    # A delayed Action must never fill Monday intentions at Tuesday's open.
-    # Existing XNYS calendar independently supplies the immediately previous
-    # trading session, including exchange holidays. No retroactive catch-up.
-    if prior["status"] == "prospective_paper" and prior["last_session"] != eligible[1]:
-        raise ValueError("Missed XNYS session: halt; do not backfill paper fills")
-    frames = load_history(session)
-    state = step(prior, session, frames[-1][1], frames)
-    STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
-    STATE_PATH.write_text(json.dumps(state, ensure_ascii=False, indent=2,
-                                     sort_keys=True, allow_nan=False) + "\n", encoding="utf-8")
+    state = advance(prior, eligible, now)
+    if state != prior:
+        if calendar() != eligible:
+            raise ValueError("Debate Alpha publication window expired")
+        from scripts.operational_clock import _write
+        _write(STATE_PATH, state)
     print(json.dumps({"status": "prospective_paper", "session": session,
                       "nav": state["history"][-1]["nav"],
                       "positions": len(state["holdings"]),
