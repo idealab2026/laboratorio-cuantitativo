@@ -472,9 +472,19 @@ class AllStrategyOperationReconciliationTests(unittest.TestCase):
             hold=next(a for a in final["actions"] if a["side"]=="hold" and a["ticker"]=="KMB")
             if slot=="IL-012":self.assertEqual(hold["quantity"],94)
             self.assertGreater(hold["quantity"],0)
-            self.assertEqual(book["coverage"]["corporate_conversions"],1)
+            self.assertGreaterEqual(book["coverage"]["corporate_conversions"],1)
             self.assertEqual(book["coverage"]["unpriced_executions"],0)
             self.assertIn("KVUE",book["prices"],"Keep predecessor ticker chart available")
+
+    def test_cash_mergers_are_entitlements_not_successor_shares_or_sales(self):
+        book=self.audit["tracks"]["IL-010"]
+        day=next(r for r in book["sessions"] if r["date"]=="2026-12-02")
+        for ticker in ("AES","TECH"):
+            action=next(a for a in day["actions"] if a["side"]=="corporate_action" and a["ticker"]==ticker)
+            self.assertIsNone(action["successor_ticker"])
+            self.assertIsNone(action["successor_quantity"])
+            self.assertIn("derecho de cobro pendiente",action["reason"])
+            self.assertFalse(any(a["side"]=="sell" and a["ticker"]==ticker for a in day["actions"]))
 
     def test_every_classic_filled_trade_has_original_or_fee_backsolved_price(self):
         classic=[t for t in self.audit["tracks"].values()

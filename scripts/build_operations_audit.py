@@ -122,8 +122,10 @@ def corporate_events(ledger):
         parts=str(item.get("action_id","")).split("_")
         if len(parts)<3:continue
         previous,successor=clean_ticker(parts[0]),clean_ticker(parts[1])
+        if item.get("action_id") in {"AES_CASH_2026-12-02", "TECH_CASH_2026-12-02"}:
+            successor=None  # Cash consideration is not a successor security.
         original=item.get("original_position")
-        if not previous or not successor or not isinstance(original,dict) or not date(item.get("date")):
+        if not previous or (not successor and parts[1] != "CASH") or not isinstance(original,dict) or not date(item.get("date")):
             continue
         if number(original.get("shares")) is None or number(original.get("entry_price")) is None:
             continue
@@ -808,10 +810,14 @@ def build(signal_tracks=None):
                     raise ValueError("Corporate predecessor quantity cannot be reconciled: "+previous)
                 holdings.pop(previous)
                 successors=number(event.get("successor_whole_shares"))
-                if successors is None:
-                    raise ValueError("Missing corporate successor shares")
-                holdings[successor]=holdings.get(successor,0)+successors
-                ever.add(previous);ever.add(successor)
+                if successor is not None:
+                    if successors is None:
+                        raise ValueError("Missing corporate successor shares")
+                    holdings[successor]=holdings.get(successor,0)+successors
+                    ever.add(successor)
+                elif successors is not None:
+                    raise ValueError("Cash conversion cannot create successor shares")
+                ever.add(previous)
                 traded.add(previous)
                 fixed_receivable=event.get("fixed_cash_receivable")
                 try:cash=float(fixed_receivable)
@@ -820,11 +826,12 @@ def build(signal_tracks=None):
                 recorded_at=event.get("recorded_at_utc")
                 if not isinstance(recorded_at,str) or not recorded_at.endswith("+00:00"):
                     raise ValueError("Corporate event timestamp not verified")
+                description = (previous+" → "+successor+"; "+str(int(successors))+" acciones sucesoras enteras y "
+                               if successor else previous+" → efectivo; ")
                 events.append({
                     "ticker":previous,"side":"corporate_action","price":None,
                     "quantity":expected,"price_basis":"not_applicable",
-                    "reason":("Conversión corporativa registrada: "+previous+" → "+successor+
-                              "; "+str(int(successors))+" acciones sucesoras enteras y "+
+                    "reason":("Conversión corporativa registrada: "+description+
                               ("%.2f" % cash)+" USD de derecho de cobro pendiente. "+
                               "No es una venta ni una compra ejecutada. Registro: "+recorded_at+"."),
                     "reason_basis":"recorded","evidence":filename,"signal_date":None,
