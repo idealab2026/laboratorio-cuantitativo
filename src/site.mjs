@@ -8,7 +8,7 @@ import {verifyOperationsAudit,renderOperationsAudit,renderTradeLotsTable,summari
 import {parseLocalPaperResults,parseLocalPaperCurves,summarizePrivatePaper} from "./private-paper.mjs?v=4baff08a2202";
 import {signalResearchSummary,methodCatalog} from "./paper-methods.mjs";
 import {parseLocalCagr2031} from "./private-theses.mjs";
-import {verifyPublicTheses,verifyOfficialThesisDocuments,publicResearchRows,orderedThesisRows,publicThesisTableRows,publicThesisDetail,publicThesisCsv,verifyPublicCloseFeed} from "./public-theses.mjs?v=2afe6691c96a";
+import {verifyPublicTheses,verifyOfficialThesisDocuments,publicResearchRows,orderedThesisRows,publicThesisTableRows,publicThesisDetail,publicThesisCsv,verifyPublicCloseFeed} from "./public-theses.mjs?v=4bde10682184";
 import {artificialCampaignComparison} from "./paper-ledger.mjs";
 import {loadRoster as loadCentralRoster} from "./central-roster.mjs?v=830c1cd10c4b";
 import {loadCandidates} from "./central-candidates.mjs?v=2026113001";
@@ -2743,6 +2743,15 @@ function openIssuerRow(id){
  const url="./index.html?view=thesis&ticker="+encodeURIComponent(id);
  window.open(url,"_blank","noopener,noreferrer");
 }
+function selectThesisDocumentTab(tab){
+ const list=tab.closest(".thesis-document-list");
+ for(const option of list.querySelectorAll('[role="tab"]')){
+  option.setAttribute("aria-selected",String(option===tab));
+  option.tabIndex=option===tab?0:-1;
+ }
+ const selectedPanel=tab.getAttribute("aria-controls");
+ for(const panel of list.querySelectorAll('[role="tabpanel"]'))panel.hidden=panel.id!==selectedPanel;
+}
 $("app").addEventListener("click",e=>{
  const b=e.target.closest("button[data-action]");
  if(!b){
@@ -2754,7 +2763,8 @@ $("app").addEventListener("click",e=>{
   return;
  }
  const {action,value}=b.dataset;
- if(action==="navigate"){state.detailOpen=false;go(value);}
+ if(action==="thesis-document-tab")selectThesisDocumentTab(b);
+ else if(action==="navigate"){state.detailOpen=false;go(value);}
  else if(action==="full-detail"){
   if(!state.fullRoster?.entries.some(x=>x.slot===value)&&
      !state.strategyCandidates?.candidates.some(c=>c.id===value))return;
@@ -2910,6 +2920,17 @@ $("app").addEventListener("click",e=>{
  else if(action==="export")exportData(value);
 });
 $("app").addEventListener("keydown",e=>{
+ const documentTab=e.target.closest('.thesis-document-tabs [role="tab"]');
+ if(documentTab&&["ArrowRight","ArrowLeft","Home","End"].includes(e.key)){
+  e.preventDefault();
+  const tabs=[...documentTab.parentElement.querySelectorAll('[role="tab"]')];
+  const index=tabs.indexOf(documentTab);
+  const targetIndex={ArrowRight:(index+1)%tabs.length,ArrowLeft:(index-1+tabs.length)%tabs.length,Home:0,End:tabs.length-1};
+  const next=tabs[targetIndex[e.key]];
+  selectThesisDocumentTab(next);
+  next.focus();
+  return;
+ }
  if(e.key!=="Enter"&&e.key!==" ")return;
  if(e.target.closest("button,select,input,a,textarea,.thesis-document-cell"))return;
  const row=e.target.closest("tr[data-competition-id]");
@@ -3039,7 +3060,7 @@ async function init(){
   for(const [ticker,report] of verifyProvisionalReports(await provisional.json(),publication.records,state.fullReports))state.fullReports.set(ticker,report);
   state.financialSankeys=verifyFinancialSankeys(await financial.json(),new Set(publication.records.map(x=>x.ticker)));
   state.publicTheses=new Map(publication.records.map(x=>[x.ticker,x]));
-  state.officialThesisDocuments=verifyOfficialThesisDocuments(publication.official_documents,new Set(state.publicTheses.keys()));
+  state.officialThesisDocuments=verifyOfficialThesisDocuments(publication.official_documents,new Set(state.publicTheses.keys()),publication.official_document_types);
   state.publicThesesMetadata={...stats,published_as_of:publication.published_as_of};
   state.data=data;state.universe=universe;render();void loadPublicCloses();void loadOfficialFx();void loadForecastLedger();void loadSecFilings();void loadOfficialYield();void loadOriginalPaper();void loadGSQuantPaper();void loadHistoricalPaper();void loadFullRoster();void loadStrategyCandidates();void loadDebatePaper();void loadInstitutionalPaperFeed();void loadOperationsAudit();void loadExecutionHistory().then(()=>{if(tradingRoomActive())paintTradingRoom();});
  }catch(e){$("app").textContent="No se ha podido cargar el catálogo de emisores o el laboratorio sintético; no se muestran datos no verificados.";}
