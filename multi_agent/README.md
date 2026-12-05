@@ -94,3 +94,11 @@ it cannot be represented by this deterministic baseline.
 The public report is a derived, bounded view of the paper ledger. It distinguishes
 recovered close-only marks from observed fills, and remains outside the ranking
 until the documented admission gate is satisfied.
+
+The published paper summary also calculates an SPY reference on the same
+recorded sessions and checks each source digest against the ledger. It starts
+at the first close, holds distributions as cash, excludes dealing costs and
+is a mathematical reference, not a fill or a certification of comparability.
+If any required source or corporate-action review fails, the reference is
+unavailable. Intraday observed fills reconcile to the prior close and do not
+manufacture a new NAV before the next verified close.

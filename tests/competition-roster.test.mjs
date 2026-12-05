@@ -295,4 +295,8 @@ test('Debate Alpha report stays separate from competition and discloses recovere
  assert.equal(debatePaperRecord({schema:d.schema,status:'unavailable'}),null);
  assert.throws(()=>debatePaperRecord({...d,last_session:'2026-12-02'}));
  assert.throws(()=>debatePaperRecord({...d,history:[d.history[1],d.history[0]]}));
+ const b={symbol:'SPY',method:'first_close_hold_dividends_cash_no_costs',initial_capital:100000,
+  first_session:'2026-11-30',last_session:'2026-12-01',history:[{date:'2026-11-30',nav:100000},{date:'2026-12-01',nav:102000}]};
+ assert.ok(Math.abs(debatePaperRecord({...d,benchmark:b}).benchmark.return_pct-2)<1e-8);
+ assert.throws(()=>debatePaperRecord({...d,benchmark:{...b,last_session:'2026-12-02'}}));
 });

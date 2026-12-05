@@ -1,8 +1,10 @@
 """Synthetic fixtures test temporal validation; they are not satellite observations."""
 import unittest
 from copy import deepcopy
+from unittest.mock import patch
+import hashlib
 from datetime import date
-from satellite_pilot import audit_batch, catalog_dates, point_in_time_series, SCHEMA
+from satellite_pilot import audit_batch, catalog_dates, point_in_time_series, evaluate_cowc, SCHEMA
 
 def observation(date, available, cars, mask="a"*64, hashval="b"*64):
     return {
@@ -126,6 +128,27 @@ class SatellitePilotTests(unittest.TestCase):
         self.assertFalse(r["paper_ready"])
         self.assertIsNone(r["trading_signal"])
         self.assertIsNone(r["return_pct"])
+
+class COWCCountEvaluationTests(unittest.TestCase):
+    def test_inventory_and_aligned_model_predictions(self):
+        truth=b"scene1.png 2\nscene2.png 4\n"
+        patcher = patch("satellite_pilot.COWC_TRUTH_SHA256", hashlib.sha256(truth).hexdigest())
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        inventory=evaluate_cowc(truth)
+        self.assertEqual(inventory["status"],"no_predictions")
+        self.assertIsNone(inventory["metrics"])
+        out=evaluate_cowc(truth,{"model_sha256":"a"*64,"counts":{"scene1.png":3,"scene2.png":2}})
+        self.assertEqual(out["metrics"]["mean_absolute_error_cars"],1.5)
+        self.assertEqual(out["metrics"]["weighted_absolute_error_pct"],50.0)
+        self.assertFalse(out["paper_ready"])
+        self.assertIsNone(out["trading_signal"])
+        for counts in ({"scene1.png":3}, {"scene1.png":3,"scene2.png":True},
+                       {"scene1.png":3,"scene2.png":2,"other.png":0}):
+            with self.assertRaises(ValueError):
+                evaluate_cowc(truth,{"model_sha256":"a"*64,"counts":counts})
+        with self.assertRaises(ValueError):
+            evaluate_cowc(b"scene1.png 2\nscene1.png 3\n")
 
 class NAIPCoverageTests(unittest.TestCase):
     def test_distinct_flights_and_quarters_are_not_tile_counts(self):

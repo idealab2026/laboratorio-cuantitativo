@@ -414,17 +414,81 @@ def public_report(state):
                         "positions": mark["positions"],
                         "recovered_close_only": mark.get("recovered_close_only") is True})
     last = history[-1]
-    if (abs(last["cash"] - state["cash"]) > 0.000001
-            or last["positions"] != len(state["holdings"])):
-        raise ValueError("Last paper mark disagrees with ledger")
     fills = [e for e in state["events"] if e.get("event") in ("BUY", "SELL")]
     if any(e.get("execution") != "forward_observed_paper" or not e.get("lock_sha256") for e in fills):
         raise ValueError("Paper fill lacks observed execution evidence")
+    # After an observed opening, today's holdings differ legitimately from the
+    # previous close. Preserve the last close NAV and do not invent a new mark.
+    post_close_fills = [e for e in fills if e.get("session", "") > last["date"]]
+    openings = [e for e in state["events"] if e.get("event") == "OPEN_OBSERVED" and e.get("session", "") > last["date"]]
+    if post_close_fills:
+        if (len(openings) != 1 or any(e.get("session") != openings[0].get("session") or
+            e.get("lock_sha256") != openings[0].get("lock_sha256") for e in post_close_fills)):
+            raise ValueError("Later fills lack a matching opening receipt")
+        opening = openings[0]
+        if (not _finite(opening.get("prior_cash")) or abs(opening["prior_cash"]-last["cash"]) > 0.000001
+                or not isinstance(opening.get("prior_close_holdings"), dict)
+                or len(opening["prior_close_holdings"]) != last["positions"]):
+            raise ValueError("Opening receipt disagrees with last close")
+        expected_cash = opening["prior_cash"]
+        expected_holdings = dict(opening["prior_close_holdings"])
+        for fill in post_close_fills:
+            ticker, quantity, price, fee = (fill.get(k) for k in ("ticker", "shares", "price", "fee"))
+            if (not isinstance(ticker, str) or not all(_finite(v) for v in (quantity, price, fee))
+                    or quantity <= 0 or price <= 0 or fee < 0):
+                raise ValueError("Invalid observed opening fill")
+            direction = 1 if fill["event"] == "BUY" else -1
+            expected_cash -= direction * quantity * price + fee
+            expected_holdings[ticker] = expected_holdings.get(ticker, 0) + direction * quantity
+            if abs(expected_holdings[ticker]) < 0.0000001:
+                del expected_holdings[ticker]
+        if (abs(expected_cash-state["cash"]) > 0.000001 or set(expected_holdings) != set(state["holdings"])
+                or any(abs(v-state["holdings"][k]) > 0.000001 for k,v in expected_holdings.items())):
+            raise ValueError("Observed opening does not reconcile to current ledger")
+    elif (abs(last["cash"] - state["cash"]) > 0.000001
+            or last["positions"] != len(state["holdings"])):
+        raise ValueError("Last paper mark disagrees with ledger")
     return {"schema": "idealab_debate_public_v1", "status": "paper",
             "ledger_sha256": state["state_sha256"], "initial_capital": CAPITAL,
             "last_session": state["last_session"], "history": history,
-            "positions": len(state["holdings"]), "fills": len(fills),
+            "positions": last["positions"], "fills": len(fills),
+            "post_close_opening": bool(post_close_fills),
             "pending_targets": len(state["pending"]["targets"]) if state["pending"] else 0}
+
+
+def benchmark_report(state, root=SNAPSHOT_DIR, loader=load_effective):
+    """Same-session SPY reference, not a trade or a certified comparison.
+
+    Buy-and-hold normalization starts at the first close; distributions after
+    that close are held as cash. No dealing costs, reinvestment or fills are
+    assumed. An unavailable or changed source suppresses the entire reference.
+    """
+    validate(state)
+    if state["status"] != "prospective_paper":
+        return None
+    marks = []
+    cash = 0.0
+    shares = None
+    for mark, identity in zip(state["history"], state["source_chain"]):
+        session = mark["session"]
+        source = loader(root, session)
+        if identity.get("session") != session or source.get("effective_sha256") != identity.get("sha256"):
+            raise ValueError("Benchmark source differs from paper ledger")
+        bar = source.get("bars", {}).get("SPY")
+        if not isinstance(bar, dict):
+            raise ValueError("Missing SPY benchmark mark")
+        close, dividend, split = bar.get("close"), bar.get("dividend"), bar.get("split")
+        if (not _finite(close) or close <= 0 or not _finite(dividend) or dividend < 0
+                or not _finite(split) or split != 0):
+            raise ValueError("SPY benchmark needs reviewed prices and corporate actions")
+        if shares is None:
+            shares = CAPITAL / close
+        else:
+            cash += shares * dividend
+        marks.append({"date": session, "nav": round(shares * close + cash, 8)})
+    return {"symbol": "SPY", "method": "first_close_hold_dividends_cash_no_costs",
+            "first_session": marks[0]["date"], "last_session": marks[-1]["date"],
+            "initial_capital": CAPITAL, "history": marks}
 
 
 def main():
@@ -438,6 +502,11 @@ def main():
         try:
             doc = json.loads(STATE_PATH.read_text(encoding="utf-8"))
             report = public_report(doc)
+            if report["status"] == "paper":
+                try:
+                    report["benchmark"] = benchmark_report(doc)
+                except (OSError, ValueError, KeyError, TypeError, AttributeError, ImportError):
+                    report["benchmark"] = None
         except (OSError, ValueError, KeyError, TypeError, AttributeError):
             report = {"schema": "idealab_debate_public_v1", "status": "unavailable"}
         print(json.dumps(report, sort_keys=True, allow_nan=False))
