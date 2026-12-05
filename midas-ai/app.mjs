@@ -1,5 +1,5 @@
-import {buildCorpus,selectSources,structuredAnswer,technicalAnswer,referenceContext,loadAssistantRoster,assistantStorage} from './retrieval.mjs?v=202612010001';
-import {isCompetitionListQuestion,competitionAnswer,competitionRankingIntent,fetchRankingEvidence,rankingAnswer,rankingEntity,sessionIntent,sessionDate,sessionEvidence,sessionAnswer,sessionPerformance,asksForCertainFuture} from './competition.mjs?v=202611280004';
+import {buildCorpus,selectSources,structuredAnswer,technicalAnswer,referenceContext,loadAssistantRoster,assistantStorage} from './retrieval.mjs?v=472ef20eb3d0';
+import {isCompetitionListQuestion,competitionAnswer,competitionRankingIntent,fetchRankingEvidence,rankingAnswer,rankingEntity,sessionIntent,sessionDate,sessionEvidence,sessionAnswer,sessionPerformance,asksForCertainFuture} from './competition.mjs?v=1ad2b9a26d28';
 import {verifyOriginalPaper} from '../src/original-paper.mjs';
 const $ = id => document.getElementById(id);
 const load = $('load'), input = $('question'), send = $('send'), status = $('status'), messages = $('messages'), badge = $('badge');
