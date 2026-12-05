@@ -11,8 +11,8 @@ const map=verifyFinancialSankeys(doc,new Set(thesis.records.map(x=>x.ticker)));
 test("Every MIDAS company has a traceable audited/official Sankey slot",()=>{
  assert.equal(map.size,26);
  const verified=[...map.values()].filter(c=>c.periods.length).map(c=>c.ticker).sort();
- assert.deepEqual(verified,["ADBE","AMZN","CAT","META","MSFT","NFLX","PLTR"]);
- assert.equal([...map.values()].filter(c=>c.status==="awaiting_official_statement").length,19);
+ assert.deepEqual(verified,["ADBE","AMZN","CAT","META","MSFT","NFLX","PLTR","SYM"]);
+ assert.equal([...map.values()].filter(c=>c.status==="awaiting_official_statement").length,18);
  for(const company of map.values()){
   const out=renderFinancialSankey(company);
   if(company.periods.length){
@@ -52,6 +52,25 @@ test("Annual and quarterly periods stay separate, and no prices or estimates ent
  const small=map.get("PLTR");
  assert.match(renderFinancialSankey(small),/1414,015 M USD/);
  assert.match(renderFinancialSankey(map.get("META")) ,/cargo judicial extraordinario/);
+});
+
+test("SYM renders the audited FY2026 income statement reconciled to its SEC filing",()=>{
+ const sym=map.get("SYM");
+ const [p]=sym.periods;
+ assert.equal(p.period_end,"2026-09-26");
+ assert.equal(p.kind,"annual_audited");
+ assert.equal(p.revenue,2804.909);
+ assert.equal(p.operating_income,100.226);
+ assert.equal(p.net_income,132.788);
+ assert.deepEqual(p.revenue_sources.map(x=>x.value),[2618.237,51.574,135.098]);
+ assert.deepEqual(p.expenses.map(x=>x.value),[2184.875,175.813,335.88,8.115]);
+ assert.match(p.source.url,/\b000183724026000049\/sym-20260926\.htm$/);
+ const html=renderFinancialSankey(sym);
+ assert.match(html,/<svg role="img"/);
+ assert.match(html,/100,226 M USD/);
+ assert.match(html,/Servicios operativos/);
+ assert.match(html,/Reestructuración/);
+ assert.doesNotMatch(html,/Desglose oficial pendiente/);
 });
 
 test("Wrong issuer, bad source, negative expense and nonreconciling figures fail closed",()=>{
