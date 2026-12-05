@@ -1,19 +1,20 @@
 #!/usr/bin/env python3
 """Build institutional MIDAS PDFs from the exact public, dated thesis catalog.
 
-No market data, private Drive links, alternate valuations or interim reports are
-created here. Both the web report and the PDF consume the same two JSON files.
+The report and the website consume the same editorial chapters, dated public
+valuations and verified financial statement data.
 """
 import argparse
 from html import escape
 import json
 import math
 from pathlib import Path
+from urllib.parse import urlsplit
 import re
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
-from reportlab.lib.enums import TA_LEFT
+from reportlab.lib.enums import TA_JUSTIFY, TA_LEFT
 from reportlab.lib.units import mm
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
@@ -46,9 +47,9 @@ def init_fonts():
             return
 
 def numeric(x): return isinstance(x,(int,float)) and not isinstance(x,bool) and math.isfinite(x)
-def amount(x,cc="USD"):
+def amount(x,cc="USD",digits=2):
     if not numeric(x):return "N/D"
-    return f"{x:,.2f}".replace(",","¤").replace(".",",").replace("¤",".")+" "+cc
+    return f"{x:,.{digits}f}".replace(",","¤").replace(".",",").replace("¤",".")+" "+cc
 def percent(x):
     if not numeric(x):return "N/D"
     return ("+" if x>0 else "")+f"{x:.2f}".replace(".",",")+" %"
@@ -333,13 +334,67 @@ def styles():
       "subtitle":ParagraphStyle("MidasSub",parent=base["Normal"],fontName=FONT,fontSize=8,leading=13,textColor=MUTED,spaceAfter=15),
       "heading":ParagraphStyle("MidasHeading",parent=base["Heading2"],fontName=FONT_BOLD,fontSize=14,leading=19,textColor=NAVY,spaceBefore=16,spaceAfter=10,keepWithNext=True),
       "minor":ParagraphStyle("MidasMinor",parent=base["Heading3"],fontName=FONT_BOLD,fontSize=10,leading=15,textColor=NAVY,spaceBefore=14,spaceAfter=6,keepWithNext=True),
-      "text":ParagraphStyle("MidasText",parent=base["BodyText"],fontName=FONT,fontSize=9.2,leading=15.3,textColor=NAVY,spaceAfter=10,splitLongWords=True),
+      "text":ParagraphStyle("MidasText",parent=base["BodyText"],fontName=FONT,fontSize=9.2,leading=15.3,textColor=NAVY,spaceAfter=10,splitLongWords=True,alignment=TA_JUSTIFY),
+      "cell":ParagraphStyle("MidasCell",parent=base["Normal"],fontName=FONT,fontSize=9.2,leading=13,textColor=NAVY,splitLongWords=True),
       "small":ParagraphStyle("MidasSmall",parent=base["Normal"],fontName=FONT,fontSize=7.3,leading=11,textColor=MUTED,spaceAfter=8,splitLongWords=True),
       "meta":ParagraphStyle("MidasMeta",parent=base["Normal"],fontName=FONT_BOLD,fontSize=7.1,leading=10,textColor=MUTED),
       "metric":ParagraphStyle("MidasMetric",parent=base["Normal"],fontName=FONT_BOLD,fontSize=10,leading=15,textColor=NAVY,splitLongWords=True),
     }
 
-def report_pdf(record, extra, target):
+def report_table(columns, rows, s, widths=None):
+    widths = widths or [171/len(columns)]*len(columns)
+    data = [[P(value,s["meta"]) for value in columns]]
+    data.extend([P(value,s["cell"]) for value in row] for row in rows)
+    table = Table(data, colWidths=[w*mm for w in widths], repeatRows=1, hAlign="LEFT")
+    table.setStyle(TableStyle([
+        ("BACKGROUND",(0,0),(-1,0),PALE),
+        ("LINEBELOW",(0,0),(-1,-1),.5,EDGE),
+        ("VALIGN",(0,0),(-1,-1),"TOP"),
+        ("TOPPADDING",(0,0),(-1,-1),7),
+        ("BOTTOMPADDING",(0,0),(-1,-1),6),
+    ]))
+    return table
+
+def reference_link(source, s):
+    href = source["url"]
+    url = urlsplit(href)
+    hosts = {"www.sec.gov","microsoft.com","www.microsoft.com","adobe.com","www.adobe.com",
+             "investor.atmeta.com","investors.palantir.com","investors.caterpillar.com",
+             "ir.netflix.net","ir.aboutamazon.com","www.hds.co.jp","pressroom.grupoacs.com"}
+    if url.scheme != "https" or url.netloc not in hosts:
+        raise ValueError("Fuente financiera no autorizada para PDF")
+    label = source.get("label","Abrir el documento oficial")
+    return Paragraph('<link href="'+escape(href,quote=True)+'" color="#18466b"><u>'+escape(label)+'</u></link>',s["small"])
+
+def financial_summary(period, source, s):
+    if not period:
+        content = [P("Desglose oficial pendiente de verificar para el Sankey.",s["small"])]
+        if source:
+            content.append(reference_link(source,s))
+        return content
+    revenue = period["revenue"]
+    expenses = period["expenses"]
+    sources = period["revenue_sources"]
+    operating = period["operating_income"]
+    if (revenue <= 0 or operating < 0 or
+            abs(sum(row["value"] for row in sources)-revenue) > .006 or
+            abs(sum(row["value"] for row in expenses)+operating-revenue) > .006):
+        raise ValueError("Descuadre financiero en PDF: "+period["id"])
+    rows = [("Origen · "+row["label"],row["value"]) for row in sources]
+    rows.append(("Ingresos consolidados",revenue))
+    rows.extend((row["label"],row["value"]) for row in expenses)
+    rows.append(("Resultado operativo",operating))
+    return [
+        P(period["label"]+" · cierre "+period["period_end"],s["minor"]),
+        reference_link(period["source"],s),
+        report_table(["PARTIDA PUBLICADA","MILLONES USD"],
+                     [(name,amount(value,"",3).strip()) for name,value in rows],s,[121,50]),
+        Spacer(1,8),
+        P("El resultado operativo descuenta los costes del negocio, antes de intereses e impuestos.",s["small"]),
+    ]
+
+
+def report_pdf(record, extra, target, financial=None):
     init_fonts()
     s=styles()
     cc=record.get("currency") or "USD"
@@ -355,71 +410,97 @@ def report_pdf(record, extra, target):
         title="MIDAS · "+record["ticker"]+" · Informe de inversión",
         author="IDEA LAB · MIDAS")
     story=[]
-    def para(text,sty="text"):story.append(P(text,s[sty]))
+    def para(text,sty="text"):
+        for paragraph in text.split("\n\n"):
+            story.append(P(paragraph,s[sty]))
     def heading(text):para(text,"heading")
-    para("IDEA LAB   /   MIDAS   ·   INVESTMENT RESEARCH FY2031","brand")
+    editorial = record.get("editorial",{})
+    approved = (extra or {}).get("publication_gate")=="approved"
+    provisional = (extra or {}).get("publication_gate")=="pending"
+    status = "Informe ejecutivo" if approved else "Informe provisional" if provisional else (
+        "Ficha documental · Estudio histórico" if editorial else "Ficha documental · Investigación abierta"
+    )
+    para("IDEA LAB   /   MIDAS","brand")
     para(record.get("company",record["ticker"])+"  ·  "+record["ticker"],"title")
-    name=extra.get("version","Ficha documental · edición histórica") if extra else "Ficha documental · edición histórica"
-    para(record.get("market","Mercado pendiente")+"  |  "+name+"  |  Corte "+(extra or {}).get("document_date",record.get("studyDate","N/D")),"subtitle")
-    kpis=[
-      ("DICTAMEN",(extra or {}).get("verdict") or record.get("thesisStatus","Pendiente")),
-      ("REFERENCIA HISTÓRICA",amount(record.get("referencePrice"),cc)),
-      ("OBJETIVO CENTRAL FY2031",amount(record.get("baseTarget"),cc)),
-      ("CAGR CENTRAL",percent(record.get("baseCagr"))),
-      ("ENTRADA PARA 15 %",amount(record.get("priceFor15"),cc)),
-      ("ÚLTIMA REVISIÓN",record.get("lastReview","N/D")),
-    ]
-    panels=[]
-    for label,value in kpis:
-        val=str(value)
-        if len(val)>58:val=val[:55]+"…"
-        panels.append([P(label,s["meta"]),P(val,s["metric"])])
-    table=Table([[panels[0],panels[1],panels[2]],[panels[3],panels[4],panels[5]]],
-                colWidths=[57*mm]*3,rowHeights=[29*mm,29*mm])
-    table.setStyle(TableStyle([
-      ("BACKGROUND",(0,0),(-1,-1),PALE),("GRID",(0,0),(-1,-1),.5,EDGE),
-      ("VALIGN",(0,0),(-1,-1),"MIDDLE"),("LEFTPADDING",(0,0),(-1,-1),11),
-      ("RIGHTPADDING",(0,0),(-1,-1),7)
-    ]))
-    story.append(table);story.append(Spacer(1,12))
+    version = (extra or {}).get("version")
+    study_date = record.get("studyDate")
+    edition_date = (extra or {}).get("document_date")
+    para(" · ".join(filter(None,[record.get("market"),status,version,
+                                 "Estudio "+study_date if study_date else None,
+                                 "Edición "+edition_date if edition_date and edition_date!=study_date else None])),"subtitle")
     heading("1. Resumen para el comité")
-    para(record.get("summary") or "No documentado en el expediente")
+    para(editorial.get("opening") or record.get("summary") or "El resumen está pendiente en el expediente público.")
+    kpis = [
+        ("Dictamen",(extra or {}).get("verdict")),
+        ("Referencia histórica",amount(record["referencePrice"],cc) if numeric(record.get("referencePrice")) else None),
+        ("Objetivo central · ejercicio 2031",amount(record["baseTarget"],cc) if numeric(record.get("baseTarget")) else None),
+        ("Tasa anual central",percent(record["baseCagr"]) if numeric(record.get("baseTarget")) and numeric(record.get("baseCagr")) else None),
+        ("Entrada teórica para 15 %",amount(record["priceFor15"],cc) if numeric(record.get("priceFor15")) else None),
+    ]
+    available = [(label,value) for label,value in kpis if value]
+    if available:
+        story.append(report_table(["INDICADOR","DATO DEL ESTUDIO"],available,s,[109,62]))
     heading("2. Negocio y ventajas competitivas")
-    para((extra or {}).get("business") or record.get("summary") or "No documentado")
-    heading("3. Hipótesis y catalizadores")
-    for item in editorial_items((extra or {}).get("drivers") or record.get("drivers") or "No documentado"):
+    para(editorial.get("business") or "El desarrollo del negocio y su posición competitiva sigue pendiente en el expediente público.")
+    has_finance = bool(financial and financial["periods"])
+    heading("3. Mapa financiero oficial" if has_finance else "3. Lectura financiera")
+    if editorial.get("financial"):
+        para(editorial["financial"])
+    period = max(financial["periods"],key=lambda item:item["period_end"]) if has_finance else None
+    story.extend(financial_summary(period,(financial or {}).get("context_source"),s))
+    heading("4. Hipótesis y catalizadores")
+    for item in editorial.get("drivers") or editorial_items((extra or {}).get("drivers") or record.get("drivers") or "Pendiente de documentar"):
         para("• "+item)
-    heading("4. Valoración y escenarios")
-    drawing=chart(record)
-    if drawing:story.append(drawing)
-    for label,figure_fn,footnote in [
-       ("Lectura visual A · Trayectorias matemáticas 2026–2031",trajectory_chart,"Interpolación geométrica ilustrativa; no son previsiones anuales."),
-       ("Lectura visual B · Retorno acumulado del precio en cinco años",accumulated_chart,"Objetivo frente al precio histórico; excluye dividendos."),
-       ("Lectura visual C · Referencia, umbral P15 y Base",entry_chart,"El umbral de entrada es histórico, no una cotización ni instrucción de compra.")
-    ]:
-        graph=figure_fn(record)
-        if graph is not None:
-            para(label,"minor")
-            story.append(graph)
-            para(footnote,"small")
-    rows=[[P(k,s["meta"]) for k in ["ESCENARIO","PRECIO OBJETIVO FY2031","CAGR HISTÓRICO"]]]
-    for title,price,cagr in [("Bajista","bearTarget","bearCagr"),("Central","baseTarget","baseCagr"),("Alcista","bullTarget","bullCagr")]:
-        rows.append([P(title,s["text"]),P(amount(record.get(price),cc),s["text"]),P(percent(record.get(cagr)),s["text"])])
-    t=Table(rows,colWidths=[51*mm,65*mm,55*mm],repeatRows=1)
-    t.setStyle(TableStyle([("BACKGROUND",(0,0),(-1,0),PALE),("LINEBELOW",(0,0),(-1,-1),.5,EDGE),
-      ("VALIGN",(0,0),(-1,-1),"TOP"),("TOPPADDING",(0,0),(-1,-1),7),("BOTTOMPADDING",(0,0),(-1,-1),6)]))
-    story.append(t)
-    para("Umbrales de entrada quinquenales derivados del escenario central; solo el 15 % procede del expediente si consta.","small")
-    for rate in (.10,.12,.15,.20):
-        own=rate==.15 and numeric(record.get("priceFor15"))
-        v=record["priceFor15"] if own else (record.get("baseTarget")/((1+rate)**5) if numeric(record.get("baseTarget")) else None)
-        para(str(int(rate*100))+" % anual: "+amount(v,cc)+(" · Expediente original" if own else " · Cálculo indicativo"),"small")
-    heading("5. Riesgos e invalidación")
-    for item in editorial_items((extra or {}).get("risks") or record.get("risks") or "No documentado"):
+    heading("5. Valoración y escenarios")
+    if editorial.get("valuation"):
+        para(editorial["valuation"])
+    cases = [(label,record.get(target),record.get(rate)) for label,target,rate in
+             [("Bajista","bearTarget","bearCagr"),("Central","baseTarget","baseCagr"),("Alcista","bullTarget","bullCagr")]]
+    cases = [case for case in cases if numeric(case[1]) or numeric(case[2])]
+    has_targets = any(numeric(target) for _,target,_ in cases)
+    if has_targets:
+        para("La tasa anual compuesta (CAGR) es el cambio medio anual equivalente entre la referencia histórica y el objetivo. Los escenarios representan hipótesis del estudio.")
+        story.append(report_table(["ESCENARIO","OBJETIVO POR ACCIÓN","TASA ANUAL"],
+                                  [(label,amount(target,cc),percent(rate)) for label,target,rate in cases],s))
+        drawing=chart(record)
+        if drawing:
+            story.append(drawing)
+        for label,figure_fn,footnote in [
+            ("Trayectorias matemáticas 2026–2031",trajectory_chart,"La interpolación ilustra un camino constante entre los dos extremos."),
+            ("Retorno acumulado del precio en cinco años",accumulated_chart,"Compara el objetivo con el precio histórico y excluye dividendos."),
+            ("Referencia, umbral del 15 % y escenario central",entry_chart,"El umbral indica qué precio de partida daría ese retorno si se alcanza el objetivo."),
+        ]:
+            graph=figure_fn(record)
+            if graph is not None:
+                story.append(KeepTogether([P(label,s["minor"]),graph,P(footnote,s["small"])]))
+        if numeric(record.get("baseTarget")):
+            heading("Umbrales de entrada a cinco años")
+            thresholds = []
+            for rate in (.10,.12,.15,.20):
+                documented = rate==.15 and numeric(record.get("priceFor15"))
+                value = record["priceFor15"] if documented else record["baseTarget"]/((1+rate)**5)
+                thresholds.append((str(int(rate*100))+" %",amount(value,cc),
+                                   "Expediente original" if documented else "Cálculo ilustrativo"))
+            story.append(report_table(["TASA ANUAL","PRECIO TEÓRICO","ORIGEN"],thresholds,s))
+    elif cases:
+        para("Tasas recuperadas del estudio histórico","minor")
+        story.append(report_table(["ESCENARIO","TASA ANUAL"],
+                                  [(label,percent(rate)) for label,_,rate in cases],s))
+    else:
+        para("El expediente público carece de precios objetivo y tasas anuales acreditadas.","small")
+    heading("6. Riesgos e invalidación")
+    for item in editorial.get("risks") or editorial_items((extra or {}).get("risks") or record.get("risks") or "Pendiente de documentar"):
         para("• "+item)
-    heading("6. Resultados y seguimiento")
-    para(record.get("earningsRecord") or "Sin fechas documentales verificadas")
-    heading("7. Investigación provisional · revisión abierta" if extra and extra.get("publication_gate")=="pending" else "7. Investigación íntegra" if extra else "7. Estado documental")
+    heading("7. Seguimiento documental")
+    if editorial.get("monitoring"):
+        para(editorial["monitoring"])
+    if record.get("earningsRecord"):
+        para("Registro del expediente · "+record["earningsRecord"],"small")
+    elif not editorial:
+        para("Sin fechas documentales verificadas.","small")
+    heading("8. Conclusión de inversión")
+    para(editorial.get("conclusion") or "La investigación sigue abierta. El archivo público no aporta una conclusión definitiva para este emisor.")
+    heading("Anexo · Investigación provisional" if provisional else "Anexo · Investigación íntegra" if approved else "9. Estado de documentación")
     source=(extra or {}).get("source_text","")
     if source:
         for kind,value in canonical_source_blocks(source):
@@ -453,10 +534,6 @@ def report_pdf(record, extra, target):
                 para(value)
     else:
         para("No se ha aprobado todavía un informe ejecutivo íntegro para esta compañía. La ficha recoge solo los datos del expediente histórico.","small")
-    heading("8. Conclusión de inversión")
-    para("Estado de la tesis: "+str(record.get("thesisStatus") or "Pendiente"))
-    para("Estado de la valoración: "+str(record.get("valuationStatus") or "Pendiente"))
-    para("Fecha de referencia: "+str(record.get("studyDate") or "N/D")+"; los escenarios no son cotizaciones actuales.","small")
     target.parent.mkdir(parents=True,exist_ok=True)
     doc.build(story,onFirstPage=footer,onLaterPages=footer)
     if target.stat().st_size<2000:raise RuntimeError("PDF vacío o inválido: "+str(target))
@@ -466,13 +543,18 @@ def main():
     arg.add_argument("--theses",required=True)
     arg.add_argument("--reports",required=True)
     arg.add_argument("--provisional",required=True)
+    arg.add_argument("--financial")
     arg.add_argument("--output",required=True)
     opt=arg.parse_args()
     records,reports=verify(json.loads(Path(opt.theses).read_text("utf8")),
         json.loads(Path(opt.reports).read_text("utf8")))
     reports.update(verify_provisional(json.loads(Path(opt.provisional).read_text("utf8")),records,reports))
+    financial_path = Path(opt.financial) if opt.financial else Path(opt.theses).with_name("financial-sankeys.json")
+    financial = {entry["ticker"]:entry for entry in json.loads(financial_path.read_text("utf8"))["companies"]}
     output=Path(opt.output);output.mkdir(parents=True,exist_ok=True)
-    for record in records:report_pdf(record,reports.get(record["ticker"]),output/(record["ticker"]+".pdf"))
+    for record in records:
+        ticker = record["ticker"]
+        report_pdf(record,reports.get(ticker),output/(ticker+".pdf"),financial.get(ticker))
     pdfs=list(output.glob("*.pdf"))
     if len(pdfs)!=26:raise RuntimeError("Se esperaban 26 PDFs; obtenidos "+str(len(pdfs)))
     print("OK:",len(pdfs),"PDFs reproducibles desde el catálogo MIDAS")

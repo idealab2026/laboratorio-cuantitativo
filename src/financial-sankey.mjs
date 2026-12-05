@@ -4,7 +4,7 @@
 const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const finite=x=>typeof x==="number"&&Number.isFinite(x);
 const TICKER=/^[A-Z0-9]{1,8}(?:\.[A-Z]{1,3})?$/;
-const DOMAINS=new Set(["microsoft.com","adobe.com","investor.atmeta.com","investors.palantir.com","investors.caterpillar.com","ir.netflix.net","ir.aboutamazon.com","www.sec.gov"]);
+const DOMAINS=new Set(["microsoft.com","adobe.com","investor.atmeta.com","investors.palantir.com","investors.caterpillar.com","ir.netflix.net","ir.aboutamazon.com","www.sec.gov","www.hds.co.jp","pressroom.grupoacs.com"]);
 const COLORS={cogs:"#b77b59",rnd:"#567bb1",marketing:"#9b75ac",gna:"#b39a63",amort:"#a18e83",finance:"#8e879a",other:"#8c9ba9",tech:"#668ab0",fulfill:"#c39763",result:"#2a8876"};
 const SOURCE_COLORS=["#3f7d91","#6089b5","#8492bb","#4f9b91","#9a8aaf","#718f9b","#c09774"];
 const sourceColor=index=>SOURCE_COLORS[index%SOURCE_COLORS.length];
@@ -12,7 +12,7 @@ const targetColor=code=>COLORS[code]||COLORS.other;
 const allowedSource=url=>{
  try{
   const value=new URL(url);
-  if(value.protocol!=="https:"||value.username||value.password)return false;
+  if(value.protocol!=="https:"||value.username||value.password||value.port)return false;
   const host=value.hostname.toLowerCase();
   return DOMAINS.has(host)||host==="www.adobe.com"||host==="www.microsoft.com";
  }catch{return false;}
@@ -27,6 +27,9 @@ export function verifyFinancialSankeys(document,allowed){
   if(!["verified_official","awaiting_official_statement"].includes(c.status))throw Error("Estado documental inválido");
   if(c.status==="verified_official"&&!c.periods.length)throw Error("Sin respaldo de cifras");
   if(c.status!=="verified_official"&&c.periods.length)throw Error("Cifras no verificadas");
+  if(c.context_source!==undefined&&(!c.context_source||typeof c.context_source.label!=="string"||
+     !c.context_source.label.trim()||c.context_source.label.length>160||!allowedSource(c.context_source.url)))
+   throw Error("Referencia financiera no válida: "+c.ticker);
   const ids=new Set();
   for(const p of c.periods){
    if(!/^\d{4}-\d{2}-\d{2}$/.test(p.period_end||"")||p.period_end>document.as_of||
@@ -102,7 +105,7 @@ function compactDiagram(sources,targets,total,desc){
   <text class="financial-sankey-compact-label" x="160" y="199" text-anchor="middle">Destino de los ingresos</text>
  </svg>`;
 }
-function diagram(period,destinations,responsive){
+function diagram(period,destinations){
  const sources=period.revenue_sources;
  const targets=destinations.filter(item=>item.value>0);
  const total=period.revenue,top=108,totalHeight=356,scale=totalHeight/total,sourceGap=27,targetGap=17;
@@ -130,14 +133,13 @@ function diagram(period,destinations,responsive){
             '<text class="financial-sankey-amount" x="951" y="'+(tgt+Math.max(14,ht/2)+17).toFixed(2)+'">'+esc(value(e.value))+' · '+esc(percent(e.value,total))+'</text>';
  }
  const desc="Origen de ingresos: "+sources.map(s=>s.label+" "+value(s.value)).join("; ")+". Total "+value(total)+". Destino: "+targets.map(t=>t.label+" "+value(t.value)).join("; ")+". Resultado operativo separado del neto.";
- const scrollAttrs=responsive?"":' tabindex="0" aria-label="Sankey completo, desplaza horizontalmente en pantallas pequeñas"';
- return '<div class="financial-sankey-canvas"'+scrollAttrs+'>'+
+ return '<div class="financial-sankey-canvas">'+
  '<svg role="img" aria-label="'+esc(desc)+'" class="financial-sankey-wide" viewBox="0 0 1380 '+graphHeight+'" xmlns="http://www.w3.org/2000/svg">'+
  '<text x="30" y="30" class="financial-sankey-caption">ORIGEN DE LOS INGRESOS</text><text x="560" y="30" class="financial-sankey-caption">INGRESOS TOTALES</text><text x="930" y="30" class="financial-sankey-caption">DESTINO DE LOS INGRESOS</text>'+
  '<text x="'+(midLeft+8)+'" y="61" text-anchor="middle" class="financial-sankey-revenue-amount">'+esc(value(total))+'</text>'+
  pathsIn+pathsOut+rects+
  '<rect x="'+midLeft+'" y="'+top+'" width="17" height="'+totalHeight+'" fill="#153d63" rx="2"></rect>'+
- labelsIn+labelsOut+'</svg>'+(responsive?compactDiagram(sources,targets,total,desc):"")+'</div>';
+ labelsIn+labelsOut+'</svg>'+compactDiagram(sources,targets,total,desc)+'</div>';
 }
 function financialLabel(label,color){
  if(!color)return esc(label);
@@ -151,22 +153,23 @@ function breakdown(title,header,rows,total,colorFor,extraClass=""){
 }
 export function renderFinancialSankey(company,selectedId=null){
  if(!company||!company.periods?.length){
-  return '<div class="financial-sankey-empty"><div class="financial-sankey-empty-graphic" aria-hidden="true"><span>Ingresos</span><i></i><span>Gastos / resultado</span></div><p><strong>Desglose oficial pendiente de verificar.</strong> El gráfico se activará cuando consten ingresos, costes y resultado operativo del mismo periodo y fuente primaria. No se usan estimaciones ni importes procedentes de tesis históricas.</p></div>';
+  const source=company?.context_source;
+  return '<p class="thesis-report-muted">Desglose oficial pendiente de verificar para el Sankey.</p>'+
+   (source?'<p class="financial-sankey-source"><a href="'+esc(source.url)+'" target="_blank" rel="noopener noreferrer">'+esc(source.label)+' ↗</a></p>':"");
  }
  const periods=[...company.periods].sort((a,b)=>b.period_end.localeCompare(a.period_end));
  const p=periods.find(x=>x.id===selectedId)||periods[0];
- const responsive=company.ticker==="SYM";
  const destinations=[...p.expenses,{code:"result",label:"Resultado operativo",value:p.operating_income}];
  const selector=periods.length>1?
  '<label class="financial-sankey-period-label" for="financial-sankey-period">Periodo</label><select id="financial-sankey-period" class="financial-sankey-period">'+periods.map(x=>'<option value="'+esc(x.id)+'"'+(x.id===p.id?" selected":"")+'>'+esc(x.label)+'</option>').join("")+'</select>':
  '<span class="financial-sankey-single">'+esc(p.label)+'</span>';
- return '<div class="financial-sankey-panel'+(responsive?" financial-sankey-responsive":"")+'"><div class="financial-sankey-toolbar">'+selector+
+ return '<div class="financial-sankey-panel"><div class="financial-sankey-toolbar">'+selector+
  '<span class="financial-sankey-kind">'+(p.kind==="annual_audited"?"Anual auditado":p.kind==="quarterly_unaudited"?"Trimestral no auditado":"Anual publicado por emisor")+'</span></div>'+
  '<div class="financial-sankey-metrics">'+metric("Ingresos",p.revenue)+metric("Costes operativos",p.expenses.reduce((s,e)=>s+e.value,0))+metric("Resultado operativo",p.operating_income,percent(p.operating_income,p.revenue)+" de margen")+
  (p.net_income!=null?metric("Resultado neto",p.net_income,"No forma parte de los flujos del Sankey"):"")+'</div>'+
- diagram(p,destinations,responsive)+
- breakdown("Conciliación de ingresos por "+p.revenue_source_basis,"Origen oficial",p.revenue_sources,p.revenue,responsive?(_,index)=>sourceColor(index):null," financial-breakdown-origins")+
- breakdown("Conciliación exacta del resultado operativo","Partida oficial",destinations,p.revenue,responsive?row=>targetColor(row.code):null)+
+ diagram(p,destinations)+
+ breakdown("Conciliación de ingresos por "+p.revenue_source_basis,"Origen oficial",p.revenue_sources,p.revenue,(_,index)=>sourceColor(index)," financial-breakdown-origins")+
+ breakdown("Conciliación exacta del resultado operativo","Partida oficial",destinations,p.revenue,row=>targetColor(row.code))+
  '<p class="financial-sankey-interpretation">El Sankey muestra el origen de ingresos por desglose oficial y su distribución hacia gastos y beneficio operativo, con idéntica masa total a ambos lados. El beneficio neto aparece por separado porque intervienen intereses, partidas no operativas e impuestos. No mezclar con flujos de caja ni con CAGR de las tesis.</p>'+
  '<div class="financial-sankey-source"><strong>Fuente primaria:</strong> <a href="'+esc(p.source.url)+'" target="_blank" rel="noopener noreferrer">Documento oficial ↗</a><span>Periodo: '+esc(p.period_start||"N/D")+' a '+esc(p.period_end)+'</span><span>Unidad: millones de USD · datos GAAP</span></div>'+
  (p.notes?'<p class="financial-sankey-notes">'+esc(p.notes)+'</p>':"")+'</div>';
