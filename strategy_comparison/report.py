@@ -838,10 +838,10 @@ def build(registry, paper_config, paper_state=None, legacy_state=None, now=None,
                 "weekly_ml_demo", "tfg_demo_adaptado", "capital_cycle_demo", "buy_the_dip_demo",
                 "timesfm_demo", "timesfm_daily_demo"}):
             row["source_quarantine_sessions"] = affected
-            row["note"] += (" Fuente común en cuarentena para " + ", ".join(affected) +
+            row["note"] += (" Datos históricos corregidos para " + ", ".join(affected) +
                             "; impacto individual pendiente de revisión.")
             eligible = False
-            reason = "Fuente común en cuarentena; impacto en la cartera pendiente de revisión"
+            reason = "Impacto de datos históricos corregidos pendiente de revisión individual"
         row["comparison_eligible"] = eligible
         row["comparison_universe_id"] = "SP500_2026-09-29_503" if eligible else None
         row["comparison_universe_symbols"] = 503 if eligible else None

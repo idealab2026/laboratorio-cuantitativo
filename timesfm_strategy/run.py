@@ -362,10 +362,12 @@ def process_day(state, config, date, previous, bars, *, fx_entry, fx_mark, week_
 
 
 def _market_frame(config, date, *, signal):
+    from market_data.revisions import unavailable_symbols
     start = (datetime.fromisoformat(date) - timedelta(days=1200 if signal else 8)).date().isoformat()
     end = (datetime.fromisoformat(date) + timedelta(days=1)).date().isoformat()
     tickers = (load_universe(config["universe_file"]) + [config["benchmark"]]) if signal else []
-    return _download(tickers, start, end, allow_missing=True)
+    return _download([ticker for ticker in tickers if ticker not in unavailable_symbols(date)],
+                     start, end, allow_missing=True)
 
 
 def get_forecasts(config, day):

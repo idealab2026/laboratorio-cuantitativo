@@ -105,16 +105,18 @@ def _extract_download(data, ticker):
 
 
 def live_panel(config, universe_path, now=None):
+    from market_data.revisions import unavailable_symbols
     asof = eligible_session(now)
     if asof is None:
         return None
     symbols, meta = load_universe(universe_path)
-    requested = symbols + [x for x in config["benchmark_tickers"] if x not in symbols]
+    suspended = unavailable_symbols(asof)
+    requested = [x for x in symbols if x not in suspended] + [x for x in config["benchmark_tickers"] if x not in symbols]
 
     import yfinance as yf
 
     panel = {}
-    failures = {}
+    failures = {symbol: "listing_suspended_corporate_action" for symbol in symbols if symbol in suspended}
     for start in range(0, len(requested), 60):
         chunk = requested[start:start + 60]
         data = yf.download(

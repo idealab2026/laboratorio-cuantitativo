@@ -18,21 +18,12 @@ SCHEMA = "midas.xnys_missing_revision.v1"
 # AES: https://www.sec.gov/Archives/edgar/data/874761/000114036126046489/ef20086798_8k.htm
 # TECH: https://www.nasdaqtrader.com/TraderNews.aspx?id=ECA2026-890
 SUSPENDED = {"AES": "2026-12-02", "TECH": "2026-12-02"}
+VIEW_POLICY = "midas.xnys_suspension_view.v1"
 
 
-class SuspendedListingConflict(ValueError):
-    def __init__(self, session, symbols):
-        self.session = session
-        self.symbols = tuple(sorted(symbols))
-        super().__init__("Source contains bars after confirmed listing suspension: " +
-                         session + " " + ",".join(self.symbols))
-
-
-class OpenSourceIncident(ValueError):
-    def __init__(self, session, affected):
-        self.session = session
-        self.affected = tuple(sorted(affected))
-        super().__init__("Earlier source sessions remain under review: " + ",".join(self.affected))
+def unavailable_symbols(session):
+    """Symbol-level exclusions; never invent successor prices or trade fills."""
+    return {symbol for symbol, first in SUSPENDED.items() if session >= first}
 
 
 def _timestamp(text):
@@ -119,34 +110,27 @@ def load_effective(root, session):
         used.append(head)
     if len(used) != len(records):
         raise ValueError("Unlinked source revision")
-    conflicts = [symbol for symbol, first_day in SUSPENDED.items()
-                 if session >= first_day and symbol in bars]
-    if conflicts:
-        # Do not silently drop a row or change the meaning of the recorded
-        # source hash. The immutable capture remains available for audit.
-        raise SuspendedListingConflict(session, conflicts)
-    incident_path = Path(root).parent / "source_quarantine.json"
-    if incident_path.is_file():
-        incident = json.loads(incident_path.read_text(encoding="utf-8"))
-        if (incident.get("schema") != "midas.source_quarantine.v1" or
-                incident.get("status") != "open" or
-                not isinstance(incident.get("sessions"), list) or not incident["sessions"]):
-            raise ValueError("Invalid source quarantine incident")
-        days = [entry.get("session") if isinstance(entry, dict) else None
-                for entry in incident["sessions"]]
-        if any(not isinstance(day, str) or len(day) != 10 for day in days):
-            raise ValueError("Invalid source quarantine chronology")
-        if session > max(days):
-            # A clean current quote does not undo the possible influence of
-            # disputed past bars on histories, signals and saved positions.
-            raise OpenSourceIncident(session, days)
+    unavailable = unavailable_symbols(session) & set(base["requested_symbols"])
+    excluded = sorted(unavailable & set(bars))
+    for symbol in unavailable:
+        bars.pop(symbol, None)
+        missing[symbol] = {"provider_symbol": provider_symbol(symbol, session),
+                           "reason": "listing_suspended_corporate_action"}
+    # Bind the derived view separately. The original source SHA remains the
+    # identity of the unchanged provider bytes and revision chain.
+    view_sha = _digest({"schema": VIEW_POLICY, "session": session,
+                        "raw_effective_sha256": head, "unavailable": sorted(unavailable)})
     return {"base": base, "bars": bars, "missing": missing,
             "effective_sha256": head, "revision_hashes": used,
+            "view_policy": VIEW_POLICY, "view_sha256": view_sha,
+            "unavailable_symbols": sorted(unavailable), "excluded_provider_rows": excluded,
             "last_captured_at_utc": timestamp.isoformat(), "observation_methods": methods}
 
 
 def append_missing(root, session, observations, *, captured_at_utc, observation_evidence=None):
     effective = load_effective(root, session)
+    if set(observations) & set(effective["unavailable_symbols"]):
+        raise ValueError("Suspended security cannot be restored as a market quote")
     if not observations or not set(observations) <= set(effective["missing"]):
         raise ValueError("Revision must contain only genuinely missing symbols")
     base = effective["base"]

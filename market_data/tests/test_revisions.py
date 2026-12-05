@@ -7,8 +7,7 @@ from unittest.mock import patch
 
 from market_data import collect
 from market_data.consume import overlay
-from market_data.revisions import (OpenSourceIncident, SuspendedListingConflict, append_missing,
-                                   load_effective, revision_dir)
+from market_data.revisions import append_missing, load_effective, revision_dir
 from market_data.snapshot import _digest, make_snapshot, write_immutable
 
 DAY = "2026-10-27"
@@ -22,7 +21,7 @@ def row():
 
 
 class MissingRevisionTests(unittest.TestCase):
-    def test_clean_future_source_does_not_clear_open_historical_incident(self):
+    def test_clean_future_source_remains_available_during_historical_review(self):
         from datetime import datetime, timezone
         from market_data.health import inspect_source
         with tempfile.TemporaryDirectory() as tmp:
@@ -35,15 +34,13 @@ class MissingRevisionTests(unittest.TestCase):
             (root.parent / "source_quarantine.json").write_text(json.dumps({
                 "schema": "midas.source_quarantine.v1", "status": "open",
                 "sessions": [{"session": "2026-12-02"}, {"session": "2026-12-04"}]}))
-            with self.assertRaises(OpenSourceIncident):
-                load_effective(root, day)
+            effective = load_effective(root, day)
+            self.assertIn("SPY", effective["bars"])
             health = inspect_source(root, day, now=datetime(2026, 12, 8, tzinfo=timezone.utc))
-            self.assertEqual(health["status"], "snapshot_quarantined")
-            self.assertEqual(health["reason"], "earlier_source_sessions_under_review")
-            self.assertEqual(health["affected_sessions"], ["2026-12-02", "2026-12-04"])
+            self.assertEqual(health["status"], "snapshot_verified")
             self.assertEqual(path.read_bytes(), before)
 
-    def test_suspended_listing_rows_quarantine_source_without_rewriting_it(self):
+    def test_suspended_rows_are_excluded_without_blocking_healthy_prices(self):
         from datetime import datetime, timezone
         from market_data.health import inspect_source
         symbols = ["AES", "TECH"] + [f"X{i:03d}" for i in range(501)]
@@ -58,12 +55,18 @@ class MissingRevisionTests(unittest.TestCase):
                 if day == "2026-12-01":
                     self.assertIn("AES", load_effective(root, day)["bars"])
                 else:
-                    with self.assertRaises(SuspendedListingConflict) as error:
-                        load_effective(root, day)
-                    self.assertEqual(error.exception.symbols, ("AES", "TECH"))
+                    usable = load_effective(root, day)
+                    self.assertEqual(usable["excluded_provider_rows"], ["AES", "TECH"])
+                    self.assertNotIn("AES", usable["bars"])
+                    self.assertNotIn("TECH", usable["bars"])
+                    self.assertIn("SPY", usable["bars"])
+                    self.assertEqual(usable["effective_sha256"], doc["sha256"])
+                    self.assertEqual(len(usable["view_sha256"]), 64)
+                    with self.assertRaisesRegex(ValueError, "Suspended security"):
+                        append_missing(root, day, {"AES": bar}, captured_at_utc=day+"T23:10:00+00:00")
                     health = inspect_source(root, day, now=datetime(2026, 12, 5, tzinfo=timezone.utc))
-                    self.assertEqual(health["status"], "snapshot_quarantined")
-                    self.assertEqual(health["conflicting_symbols"], ["AES", "TECH"])
+                    self.assertEqual(health["status"], "snapshot_verified")
+                    self.assertEqual(health["excluded_provider_rows"], ["AES", "TECH"])
                 self.assertEqual(path.read_bytes(), original)
 
     def setUp(self):

@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from market_data.snapshot import load_snapshot, snapshot_path
-from market_data.revisions import OpenSourceIncident, SuspendedListingConflict, load_effective
+from market_data.revisions import load_effective, unavailable_symbols
 
 
 def classify_missing(session, missing):
@@ -23,7 +23,7 @@ def classify_missing(session, missing):
         retired = review["retired"].get(ticker)
         alias = review["same_security_aliases"].get(ticker)
         # Strictly after a closing transaction avoids guessing its last trading day.
-        if retired and session > retired["effective"]:
+        if retired and (session > retired["effective"] or ticker in unavailable_symbols(session)):
             groups["corporate_unavailable"][ticker] = retired
         elif alias and session >= alias["effective"]:
             groups["same_security_alias_pending"][ticker] = alias
@@ -57,19 +57,14 @@ def inspect_source(root: Path, session: str, *, now=None) -> dict:
             raise ValueError("Capture timestamp is in the future")
         if (now - _stamp(effective["last_captured_at_utc"])).total_seconds() < 0:
             raise ValueError("Revision timestamp is in the future")
-    except SuspendedListingConflict as exc:
-        return {**result, "status": "snapshot_quarantined",
-                "reason": "confirmed_listing_suspension_conflicts_with_bar",
-                "conflicting_symbols": list(exc.symbols)}
-    except OpenSourceIncident as exc:
-        return {**result, "status": "snapshot_quarantined",
-                "reason": "earlier_source_sessions_under_review",
-                "affected_sessions": list(exc.affected)}
     except (ValueError, OSError, KeyError, TypeError, AttributeError):
         return {**result, "status": "snapshot_rejected"}
     return {**result, "status": "snapshot_verified",
             "sha256": record["sha256"], "captured_at_utc": record["captured_at_utc"],
             "effective_sha256": effective["effective_sha256"],
+            "view_policy": effective["view_policy"], "view_sha256": effective["view_sha256"],
+            "excluded_provider_rows": effective["excluded_provider_rows"],
+            "unavailable_symbols": effective["unavailable_symbols"],
             "revision_hashes": effective["revision_hashes"],
             "recovered_bar_methods": effective["observation_methods"],
             "age_seconds": int(age), "coverage": {

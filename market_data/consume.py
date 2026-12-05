@@ -5,7 +5,7 @@ import math
 from pathlib import Path
 
 from market_data.snapshot import load_snapshot, snapshot_path
-from market_data.revisions import load_effective
+from market_data.revisions import load_effective, unavailable_symbols
 
 RAW = ("open", "high", "low", "close", "dividend", "split")
 # Allow numeric formatting noise, not economically material vendor revisions.
@@ -27,6 +27,8 @@ def canonical(session: str, requested, root: Path) -> tuple[dict, dict]:
             bars[ticker]["verified_price_source_symbol"] = source
     return bars, {"status": "common_raw_primary", "hash": data["base"]["sha256"],
                   "effective_sha256": data["effective_sha256"],
+                  "view_policy": data["view_policy"], "view_sha256": data["view_sha256"],
+                  "excluded_provider_rows": data["excluded_provider_rows"],
                   "revision_hashes": data["revision_hashes"],
                   "recovered_bar_methods": {s:m for s,m in data["observation_methods"].items() if s in requested},
                   "missing": sorted(requested & set(data["missing"])),
@@ -40,6 +42,7 @@ def overlay(session: str, today: dict, root: Path) -> tuple[dict, dict]:
     the conflict for audit and retain the consumer's established behavior.
     All dates / SHA are checked by load_snapshot before trusting any row.
     """
+    today = {ticker: bar for ticker, bar in today.items() if ticker not in unavailable_symbols(session)}
     path = snapshot_path(root, session)
     if not path.is_file():
         return today.copy(), {"status": "snapshot_absent", "hash": None,
@@ -77,6 +80,8 @@ def overlay(session: str, today: dict, root: Path) -> tuple[dict, dict]:
         "status": "snapshot_read_only",
         "hash": capture["sha256"],
         "effective_sha256": effective["effective_sha256"],
+        "view_sha256": effective["view_sha256"],
+        "excluded_provider_rows": effective["excluded_provider_rows"],
         "revision_hashes": effective["revision_hashes"],
         "reused": sorted(reused),
         "verified": sorted(verified),

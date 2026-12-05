@@ -14,9 +14,9 @@ NOW = datetime(2026, 10, 27, 23, tzinfo=timezone.utc)
 
 
 class SourceHealthTests(unittest.TestCase):
-    def test_completed_cash_mergers_are_classification_only_after_effective_date(self):
+    def test_confirmed_preopen_suspensions_are_classified_on_effective_date(self):
         on_day = classify_missing("2026-12-02", ["AES", "TECH"])
-        self.assertEqual(on_day["unclassified"], ["AES", "TECH"])
+        self.assertEqual(set(on_day["corporate_unavailable"]), {"AES", "TECH"})
         after = classify_missing("2026-12-03", ["AES", "TECH"])
         self.assertEqual(set(after["corporate_unavailable"]), {"AES", "TECH"})
         self.assertEqual(after["unclassified"], [])

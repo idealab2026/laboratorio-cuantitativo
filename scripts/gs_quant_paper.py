@@ -22,6 +22,8 @@ from operational_clock import _write
 
 STATE = ROOT / "data/gs-quant-paper.json"
 START = "2026-11-25"
+# From the incident onward, a close-time source cannot prove an opening fill.
+OBSERVED_OPEN_REQUIRED_FROM = "2026-12-04"
 CAPITAL = 100000.
 FEE = .001
 SLIP = .0005
@@ -230,7 +232,12 @@ def advance_book(slot,old,session,previous,next_session,now,source,history_hashe
         missing=sorted(t for t in required if t not in bars)
         splits=sorted(t for t in required if t in bars and bars[t].get("split"))
         execution.update(signal_sha256=p["sha256"],target_count=len(weights))
-        if missing or splits:
+        if session >= OBSERVED_OPEN_REQUIRED_FROM:
+            # A daily bar proves a mark, not that an order was observed at the
+            # open. Keep the existing position and freeze a fresh decision below.
+            b["diagnostic"]="opening_rebalance_cancelled_no_observed_execution"
+            execution.update(status="cancelled",reason="no_observed_open_execution")
+        elif missing or splits:
             b["diagnostic"]="opening_rebalance_cancelled_missing_exact_bar_or_split"
             execution.update(status="cancelled",missing_symbols=missing,split_symbols=splits)
         else:
@@ -335,7 +342,8 @@ def run(now=None):
     if any(datetime.fromisoformat(s["last_captured_at_utc"].replace("Z","+00:00"))>now
            for s in snapshots): raise ValueError("Snapshot unavailable at decision time")
     panel=panel_from_snapshots(snapshots,universe)
-    hashes=[{"session":d,"sha256":s["effective_sha256"]} for d,s in zip(dates,snapshots)]
+    hashes=[{"session":d,"sha256":s["effective_sha256"],"view_sha256":s["view_sha256"]}
+            for d,s in zip(dates,snapshots)]
     state=json.loads(STATE.read_text())
     validate(state)
     updated=copy.deepcopy(state)

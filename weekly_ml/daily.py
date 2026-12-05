@@ -426,11 +426,13 @@ def run(config_path, forecast_dir, output, phase):
                     # fail closed, while cash books can still mark observed cash.
                     bars = {}
                 historical[date] = (bars, {"snapshot_sha256": info.get("hash"),
-                                            "effective_sha256": info.get("effective_sha256")})
+                                            "effective_sha256": info.get("effective_sha256"),
+                                            "view_sha256": info.get("view_sha256")})
         updated, _ = process_day(config, state, day, prices, previous_session=previous,
                                  week_end=week_end, historical=historical,
                                  quote_identity={"snapshot_sha256": quote_source.get("hash"),
-                                                 "effective_sha256": quote_source.get("effective_sha256")})
+                                                 "effective_sha256": quote_source.get("effective_sha256"),
+                                                 "view_sha256": quote_source.get("view_sha256")})
     else:
         updated = state
     changed = updated != state
