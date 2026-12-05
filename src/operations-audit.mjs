@@ -70,8 +70,11 @@ export function verifyOperationsAudit(doc){
      throw Error("Mantenimiento atribuido como una orden");
     if(a.side==="corporate_action"&&(
       a.price!==null||a.price_basis!=="not_applicable"||
-      !/^[A-Z0-9][A-Z0-9.-]{0,13}$/.test(a.successor_ticker||"")||
-      !num(a.successor_quantity)||a.successor_quantity<=0||
+      !((/^[A-Z0-9][A-Z0-9.-]{0,13}$/.test(a.successor_ticker||"")&&
+         num(a.successor_quantity)&&a.successor_quantity>0)||
+        (a.successor_ticker===null&&a.successor_quantity===null&&
+         t.source_path==="classic_sp500_state/ledger.json"&&
+         num(a.receivable_cash)&&a.receivable_cash>0))||
       !num(a.receivable_cash)||a.receivable_cash<0||
       typeof a.recorded_at_utc!=="string"||!a.recorded_at_utc.endsWith("+00:00")||
       typeof a.action_id!=="string"||a.action_id.length>100))
@@ -215,7 +218,7 @@ function chart(track,ticker){
   const cx=n(x(p.date));
   return '<g class="audit-corporate-marker"><line x1="'+cx+'" x2="'+cx+'" y1="80" y2="220" class="audit-corporate-guide"/>'+
    '<text x="'+cx+'" y="72" text-anchor="'+(cx>790?"end":"middle")+'" class="audit-corporate-label">'+
-   'Conversión → '+esc(p.successor||"sucesora")+'</text>'+
+   'Conversión → '+esc(p.successor||"efectivo")+'</text>'+
    '<title>'+esc(p.date)+' · conversión corporativa, sin compraventa</title></g>';
  }).join("");
  const closeDots=quote.map(q=>'<circle class="audit-close-dot" cx="'+n(x(q.date))+'" cy="'+n(y(q.price))+
@@ -401,6 +404,8 @@ export function buildSessionActionColumns(track){
      holdings.set(action.successor_ticker,num(qty)&&qty>0?
       ((num(old)?old:0)+qty):null);
      corporate.push(ticker+" → "+action.successor_ticker);
+    }else if(action.successor_ticker===null&&action.successor_quantity===null){
+     corporate.push(ticker+" → efectivo");
     }
    }
   }
@@ -478,10 +483,10 @@ export function renderOperationsAudit(doc,id,selectedTicker=null,view={}){
      a.reason_basis==="inferred_position_continuity"?"Posición y unidades reconstruidas de ejecuciones; regla explicada cuando existe":
      "Sin motivo individual conservado";
     return '<tr><td><strong class="audit-action audit-'+a.side+'">'+esc(kind)+'</strong></td>'+
-     '<td>'+esc(a.ticker)+(a.side==="corporate_action"?' → '+esc(a.successor_ticker):"")+
+     '<td>'+esc(a.ticker)+(a.side==="corporate_action"?' → '+esc(a.successor_ticker||"efectivo"):"")+
      '</td><td>'+valueCell(a,track.currency)+'</td><td>'+fmtUnits(a.quantity)+'</td>'+
      '<td>'+esc(a.reason)+(a.side==="corporate_action"?'<small class="smallline">Derecho societario: '+
-       fmtUnits(a.successor_quantity)+' '+esc(a.successor_ticker)+' + '+
+       (a.successor_ticker?fmtUnits(a.successor_quantity)+' '+esc(a.successor_ticker)+' + ':"")+
        fmt(a.receivable_cash)+' '+esc(track.currency||"")+
        ' de cobro pendiente. Registrado: '+esc(a.recorded_at_utc)+
        '. Sin ejecución de compra o venta.</small>':"")+
