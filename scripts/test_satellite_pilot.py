@@ -2,7 +2,7 @@
 import unittest
 from copy import deepcopy
 from datetime import date
-from satellite_pilot import audit_batch, catalog_dates, SCHEMA
+from satellite_pilot import audit_batch, catalog_dates, point_in_time_series, SCHEMA
 
 def observation(date, available, cars, mask="a"*64, hashval="b"*64):
     return {
@@ -90,6 +90,25 @@ class SatellitePilotTests(unittest.TestCase):
         self.assertEqual(row["status"],"exploratory_unverified")
         self.assertIsNone(out["trading_signal"])
         self.assertFalse(out["paper_ready"])
+
+    def test_point_in_time_replays_only_delivered_images_and_stable_lineage(self):
+        obs=[]
+        for i in range(3):
+            a=observation("2025-10-20T13:00:00Z","2025-10-21T15:00:00Z",100)
+            b=observation("2026-10-20T13:00:00Z","2026-10-23T15:00:00Z",140,hashval="c"*64)
+            a["store_ref"]=b["store_ref"]=f"STORE_{i:04d}"
+            obs.extend((a,b))
+        self.doc["observations"]=obs
+        cutoffs=["2026-10-22T00:00:00Z", "2026-10-24T00:00:00Z"]
+        out=point_in_time_series(self.doc,cutoffs)
+        self.assertEqual(out["snapshots"][0]["research_features"],[])
+        feature=out["snapshots"][1]["research_features"][0]
+        self.assertEqual(feature["median_occupancy_change_pp"],20.0)
+        self.doc["observations"]=list(reversed(obs))
+        self.assertEqual(feature["provenance_sha256"], point_in_time_series(self.doc,cutoffs)["snapshots"][1]["research_features"][0]["provenance_sha256"])
+        self.assertIsNone(out["trading_signal"])
+        with self.assertRaises(ValueError):
+            point_in_time_series(self.doc,list(reversed(cutoffs)))
 
     def test_reject_duplicates_corrupted_hash_and_impossible_capacity(self):
         item=observation("2026-10-20T13:00:00Z","2026-10-21T15:00:00Z",120)

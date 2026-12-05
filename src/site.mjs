@@ -12,7 +12,7 @@ import {verifyPublicTheses,publicResearchRows,orderedThesisRows,publicThesisTabl
 import {artificialCampaignComparison} from "./paper-ledger.mjs";
 import {loadRoster as loadCentralRoster} from "./central-roster.mjs?v=830c1cd10c4b";
 import {loadCandidates} from "./central-candidates.mjs?v=2026113001";
-import {verifyFullRoster,filterRoster,technicalStage,technicalCoverage,verifyStrategyCandidates,filterStrategyCandidates,gsCompetitionRows,FULL_SORT_KEYS,sortFullCompetitionRows,COMPETITION_PHASES,strategyCompetitionPhase,partitionCompetitionRows} from "./competition-roster.mjs?v=b1c75b76bbed";
+import {verifyFullRoster,filterRoster,technicalStage,technicalCoverage,verifyStrategyCandidates,filterStrategyCandidates,gsCompetitionRows,debatePaperRecord,FULL_SORT_KEYS,sortFullCompetitionRows,COMPETITION_PHASES,strategyCompetitionPhase,partitionCompetitionRows} from "./competition-roster.mjs?v=fa220abf67e7";
 import {verifyPaperFeed} from "./paper-feed.mjs";
 import {verify,simulate,rank,valuation,thesisRank,formatPct,money,finite,verifyIssuerCatalog,filterIssuers,syntheticBarsFromDemo,nextOpenPaper,evaluateIssuerScreen,competitionReadModel,publicIssuerReadModel,verifyOfficialFx,summarizeFxForecastLedger,verifySecFilings,verifyOfficialYield} from "./metrics.mjs";
 const $=id=>document.getElementById(id);
@@ -2500,7 +2500,7 @@ function algorithmFiche(){
   button("Volver a la competición","navigate","competition","outline-btn");
  const name=candidate?.name||originalStrategyName(item);
  const group=candidate?.group||item.group;
- const record=item?economicPaperRecord(id):null;
+ const record=item?economicPaperRecord(id):id==="IL-R002"?state.debatePaper:null;
  const sourceId=record?.sourceId||state.originalPaper?.bySlot.get(id)?.sourceId||"";
  const method=algorithmTheory(sourceId,group);
  const history=record?.history||[];
@@ -2527,7 +2527,8 @@ function algorithmFiche(){
  };
  const measured=history.length?
   '<section class="algorithm-section"><h3>Evolución de capital y sesiones</h3>'+
-  '<p>Diario paper procedente del archivo contrastado; no es dinero real ni prueba de ejecución diaria actual.</p>'+
+  '<p>Diario paper procedente del archivo de la estrategia; no es dinero real ni prueba de ejecución diaria actual.</p>'+
+  (candidate?.id==="IL-R002"?'<p>'+esc(record.fills)+' operaciones observadas; '+esc(record.recovered_sessions)+' cierres recuperados solo como valoración, sin operaciones retrospectivas. El libro aún no está admitido en la clasificación.</p>':'')+
   fullHistoryChart(history)+
   '<details><summary>Consultar las '+history.length+' observaciones del NAV</summary>'+
   '<div class="table-scroll nav-session-table-wrap"><table class="table-compact nav-session-table"><thead><tr>'+
@@ -2544,7 +2545,7 @@ function algorithmFiche(){
   '<p class="audit-method-note">* Venta parcial registrada: permanecen acciones del mismo ticker. Las ventas modeladas con cierre OHLC retrospectivo no se presentan como ventas ejecutadas en la columna VENTAS; su detalle y limitación están visibles en la auditoría. MANTENER expresa continuidad contable inferida, no una orden. — significa que no hay acción registrada de esa clase; N/D significa que falta desglose para esa fecha.</p>'+
   '</details></section>':
   (candidate?.id==="IL-R002"?
-   '<section class="algorithm-section"><h3>Evolución y sesiones</h3><p>El diario paper está en marcha; su curva todavía no está conectada a esta ficha. Consulta el estado y las limitaciones indicados arriba.</p></section>':
+   '<section class="algorithm-section"><h3>Evolución y sesiones</h3><p>El resumen del diario paper no está disponible o no supera sus comprobaciones. No se muestran resultados sin evidencia.</p></section>':
    '<section class="algorithm-section"><h3>Evolución y sesiones</h3><p>Sin diario verificable: no existen rentabilidades ni operaciones acreditadas para esta línea.</p></section>');
  const theory=candidate?
   '<section class="algorithm-section"><h3>Teoría e hipótesis</h3><p>'+esc(candidate.subject)+'</p>'+
@@ -2575,7 +2576,7 @@ function algorithmFiche(){
   (strategyCompetitionPhase(id)==="active"?
    '<a class="outline-btn" href="./index.html?view=trading&amp;algorithm='+esc(id)+'">Ver señales en Sala de trading</a>':"")+'</div>'+
   '<header class="algorithm-profile-header"><h2>'+esc(name)+'</h2>'+
-  '<p>'+esc(candidate?"Propuesta de investigación · sin operaciones":
+  '<p>'+esc(candidate?(id==="IL-R002"&&record?"Diario paper en evaluación · "+record.fills+" operaciones observadas":"Propuesta de investigación · sin operaciones"):
    "Campaña de capital virtual · "+(record?.historical?"corte histórico":"diario paper registrado"))+
   ' · información disponible, no rentabilidad futura garantizada</p></header>'+
   stats+theory+
@@ -3030,8 +3031,16 @@ async function init(){
   state.financialSankeys=verifyFinancialSankeys(await financial.json(),new Set(publication.records.map(x=>x.ticker)));
   state.publicTheses=new Map(publication.records.map(x=>[x.ticker,x]));
   state.publicThesesMetadata={...stats,published_as_of:publication.published_as_of};
-  state.data=data;state.universe=universe;render();void loadPublicCloses();void loadOfficialFx();void loadForecastLedger();void loadSecFilings();void loadOfficialYield();void loadOriginalPaper();void loadGSQuantPaper();void loadHistoricalPaper();void loadFullRoster();void loadStrategyCandidates();void loadInstitutionalPaperFeed();void loadOperationsAudit();void loadExecutionHistory().then(()=>{if(tradingRoomActive())paintTradingRoom();});
+  state.data=data;state.universe=universe;render();void loadPublicCloses();void loadOfficialFx();void loadForecastLedger();void loadSecFilings();void loadOfficialYield();void loadOriginalPaper();void loadGSQuantPaper();void loadHistoricalPaper();void loadFullRoster();void loadStrategyCandidates();void loadDebatePaper();void loadInstitutionalPaperFeed();void loadOperationsAudit();void loadExecutionHistory().then(()=>{if(tradingRoomActive())paintTradingRoom();});
  }catch(e){$("app").textContent="No se ha podido cargar el catálogo de emisores o el laboratorio sintético; no se muestran datos no verificados.";}
+}
+async function loadDebatePaper(){
+ try{
+  const response=await fetch("./data/debate-alpha-paper.json",{cache:"no-store",credentials:"omit"});
+  if(!response.ok)throw Error("Paper report unavailable");
+  state.debatePaper=debatePaperRecord(await response.json());
+ }catch(_error){state.debatePaper=null;}
+ if(state.data&&state.view==="algorithm"&&state.algorithmId==="IL-R002")render();
 }
 /* The public snapshot is refreshed in-browser; it never queries a market vendor.
    An authorised EOD publisher must update the canonical JSON independently. */

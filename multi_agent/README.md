@@ -80,9 +80,9 @@ six consecutive XNYS source views that were available by its real issue time.
 It checks the last close source identity and requires the production committee
 to reproduce the recorded outcome, then reports individual vote and market-veto
 ablations. These are exploratory counterfactual selections, not trades, profits,
-an out-of-sample test, or a recommendation to change the frozen strategy. The
-original decision did not bind every lookback view hash; a matching replay alone
-cannot prove the exact historic bytes used for all six frames.
+an out-of-sample test, or a recommendation to change the frozen strategy. Older decisions did not bind every lookback view hash; a matching replay alone
+cannot prove their exact historical inputs. Future decisions record the six source
+view hashes and availability times, and the diagnostic rejects mismatches.
 
 Compare this deterministic committee against a single comparable momentum
 rule under the **same** universe, sessions, signal time, costs and NAV
@@ -90,3 +90,7 @@ accounting. Test its vote ablations and OOS regimes without optimizing on
 future data. A true LLM committee (e.g. Ollama locally or a verified free
 hosted quota) would be a separately named, explicitly consented variant;
 it cannot be represented by this deterministic baseline.
+
+The public report is a derived, bounded view of the paper ledger. It distinguishes
+recovered close-only marks from observed fills, and remains outside the ranking
+until the documented admission gate is satisfied.

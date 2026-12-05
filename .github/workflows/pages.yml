@@ -18,6 +18,7 @@ on:
     workflows:
       - MIDAS common XNYS OHLC capture
       - MIDAS GS Quant inspired paper
+      - MIDAS Debate Alpha deterministic paper (zero external inference cost)
       - MIDAS classic S&P500 503 paper
       - MIDAS Weekly ML daily paper
       - MIDAS TimesFM 2.5 EUR daily 1-session signal
@@ -54,6 +55,7 @@ jobs:
       contains(fromJSON('["schedule", "workflow_dispatch"]'), github.event.workflow_run.event) ||
       (github.event.workflow_run.name == 'MIDAS shared market execution clock' && github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success') ||
       (github.event.workflow_run.name == 'MIDAS GS Quant inspired paper' && github.event.workflow_run.conclusion == 'success') ||
+      (github.event.workflow_run.name == 'MIDAS Debate Alpha deterministic paper (zero external inference cost)' && github.event.workflow_run.conclusion == 'success') ||
       (github.event.workflow_run.name == 'MIDAS Buy The Dip paper' && github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     steps:
@@ -187,6 +189,7 @@ jobs:
           cp data/original-track-map.json data/historical-paper-results.csv data/historical-paper-curves.csv dist/data/
           cp data/demo.json data/public-theses.json data/thesis-reports.json data/provisional-thesis-reports.json data/financial-sankeys.json data/public-closes.json data/fx-forecast-ledger.json data/sec-filings.json data/competition-roster.json data/strategy-candidates.json data/institutional-paper-feed.json dist/data/
           cp data/operational-clock.json dist/data/
+          python3 multi_agent/run.py --public-report > dist/data/debate-alpha-paper.json
           python3 scripts/refresh_sec.py --validate dist/data/sec-filings.json
           python3 scripts/build_operations_audit.py --output dist/data/operations-audit.json --signals-output dist/data/execution-signals.json --opening-plans
           test -s dist/data/operations-audit.json
@@ -195,7 +198,7 @@ jobs:
           python3 scripts/build_execution_history.py --validate dist/data/execution-history.json
           test -s dist/data/execution-history.json
           python3 scripts/build_thesis_pdfs.py --theses dist/data/public-theses.json --reports dist/data/thesis-reports.json --provisional dist/data/provisional-thesis-reports.json --output dist/reports
-          test "$(find dist -type f | wc -l)" -eq 89
+          test "$(find dist -type f | wc -l)" -eq 90
       - name: Validate the generated operations audit with the actual browser reader
         run: |
           node --input-type=module <<'NODE'
@@ -222,12 +225,12 @@ jobs:
           python3 scripts/refresh_ecb.py --output dist/data/official-fx.json
           python3 scripts/refresh_ecb.py --validate dist/data/official-fx.json
           python3 -c "import json,sys;sys.path.insert(0,'scripts');from advance_fx import verify_ledger;verify_ledger(json.load(open('dist/data/fx-forecast-ledger.json',encoding='utf8')))"
-          test "$(find dist -type f | wc -l)" -eq 90
+          test "$(find dist -type f | wc -l)" -eq 91
       - name: Acquire independently checked ECB euro area AAA ten-year model yield
         run: |
           python3 scripts/refresh_ecb_yield.py --out dist/data/official-eur-yield.json
           python3 scripts/refresh_ecb_yield.py --validate dist/data/official-eur-yield.json
-          test "$(find dist -type f | wc -l)" -eq 91
+          test "$(find dist -type f | wc -l)" -eq 92
       - uses: actions/upload-artifact@v4
         with:
           name: audited-site

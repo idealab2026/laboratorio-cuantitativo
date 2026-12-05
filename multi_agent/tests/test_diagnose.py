@@ -33,6 +33,17 @@ class DebateAblationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'source identity'):
             diagnose(self.frames,bad)
 
+    def test_new_sealed_lookback_requires_exact_views(self):
+        sealed = [{"session": day, "effective_sha256": src["effective_sha256"],
+                   "view_sha256": src["view_sha256"], "available_at_utc": src["last_captured_at_utc"]}
+                  for day, src in self.frames]
+        decision = {**self.decision, "source_views": sealed}
+        diagnose(self.frames, decision)
+        changed = copy.deepcopy(self.frames)
+        changed[0][1]["view_sha256"] = "f" * 64
+        with self.assertRaisesRegex(ValueError, "lookback view evidence differs"):
+            diagnose(changed, decision)
+
     def test_rejects_nonconsecutive_or_nonmatching_decision(self):
         frames=copy.deepcopy(self.frames)
         frames[1]=('2026-11-26',{**frames[1][1],'base':{'session':'2026-11-26'}})
