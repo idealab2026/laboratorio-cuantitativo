@@ -1,4 +1,4 @@
-import {readPageContext} from '../midas-ai/retrieval.mjs?v=202611280004';
+import {readPageContext} from '../midas-ai/retrieval.mjs?v=472ef20eb3d0';
 const button = document.getElementById('ai-launcher');
 const panel = document.getElementById('ai-panel');
 const close = document.getElementById('ai-close');
@@ -15,7 +15,7 @@ window.addEventListener('popstate',()=>publishContext());
 function startAssistant(){
   if(!frame.getAttribute('src')){
     frame.loading='eager';
-    frame.setAttribute('src','./midas-ai/index.html?v=202612010001');
+    frame.setAttribute('src','./midas-ai/index.html?v=4f121f1a271e');
   }
 }
 function setOpen(open) {
