@@ -16,11 +16,11 @@ class ThesisPDFTests(unittest.TestCase):
         cls.theses=json.loads((ROOT/"data/public-theses.json").read_text("utf8"))
         cls.reports=json.loads((ROOT/"data/thesis-reports.json").read_text("utf8"))
 
-    def test_canonical_five_full_and_twenty_one_summary(self):
+    def test_canonical_six_full_and_twenty_summary(self):
         records,approved=mod.verify(self.theses,self.reports)
         self.assertEqual(len(records),26)
-        self.assertEqual(set(approved),{"ADBE","CAT","MSFT","META","PLTR"})
-        self.assertEqual(len(records)-len(approved),21)
+        self.assertEqual(set(approved),{"ADBE","CAT","MSFT","META","PLTR","SYM"})
+        self.assertEqual(len(records)-len(approved),20)
 
     def test_visual_explainers_and_semantic_source_tables(self):
         rows,approved=mod.verify(self.theses,self.reports)
@@ -78,15 +78,26 @@ class ThesisPDFTests(unittest.TestCase):
         records,approved=mod.verify(self.theses,self.reports)
         doc=json.loads((ROOT/"data/provisional-thesis-reports.json").read_text("utf8"))
         provisional=mod.verify_provisional(doc,records,approved)
-        self.assertEqual(set(provisional),{"SYM"})
-        bad=json.loads(json.dumps(doc));bad["reports"][0]["source_text"]+=" https://example.com/private"
-        with self.assertRaises(ValueError):mod.verify_provisional(bad,records,approved)
-        rows=[dict(x) for x in records]
-        next(x for x in rows if x["ticker"]=="SYM")["baseTarget"]=100
-        with self.assertRaises(ValueError):mod.verify_provisional(doc,rows,approved)
+        self.assertNotIn("SYM",provisional)
+        sym=next(row for row in records if row["ticker"]=="SYM")
+        self.assertEqual(approved["SYM"]["gate_status"],"5/5")
+        self.assertAlmostEqual(sym["baseTarget"],10.29)
+        self.assertAlmostEqual(sym["priceFor15"],5.12)
+        candidate={"schema":doc["schema"],"reports":[{"ticker":"SYM","publication_gate":"pending",
+            "gate_status":"2/5","source_text":"Texto de prueba provisional. "*25}]}
+        rows=[dict(row) for row in records]
+        sample=next(row for row in rows if row["ticker"]=="SYM")
+        sample["thesisStatus"]="INVESTIGACIÓN PROVISIONAL"
+        for field in ("bearTarget","baseTarget","bullTarget","bearCagr","baseCagr","bullCagr","priceFor15"):
+            sample[field]=None
+        other_approved={key:value for key,value in approved.items() if key!="SYM"}
+        self.assertIn("SYM",mod.verify_provisional(candidate,rows,other_approved))
+        with self.assertRaises(ValueError):mod.verify_provisional(candidate,rows,approved)
+        sample["baseTarget"]=100
+        with self.assertRaises(ValueError):mod.verify_provisional(candidate,rows,other_approved)
         with tempfile.TemporaryDirectory() as d:
             output=Path(d)/"SYM.pdf"
-            mod.report_pdf(next(x for x in records if x["ticker"]=="SYM"),provisional["SYM"],output)
+            mod.report_pdf(sym,approved["SYM"],output)
             self.assertTrue(output.read_bytes().startswith(b"%PDF"))
 
     def test_reportlab_generates_valid_pdf(self):
