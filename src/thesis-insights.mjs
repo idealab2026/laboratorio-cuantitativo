@@ -104,7 +104,7 @@ function scenarioTable(lines,start){
  }
  if(body.length<2)return null;
  const rows=body.map(r=>'<tr>'+r.map((cell,j)=>j===0?'<th scope="row">'+esc(cell)+'</th>':'<td>'+esc(cell)+'</td>').join("")+'</tr>').join("");
- return {next:i,html:'<div class="thesis-source-table-wrap"><table class="thesis-source-table"><caption>'+esc(lines[start])+' · tabla del documento original</caption><thead><tr><th>Indicador</th>'+headings.map(x=>'<th>'+esc(x)+'</th>').join("")+'</tr></thead><tbody>'+rows+'</tbody></table></div>'};
+ return {next:i,html:'<div class="thesis-source-table-wrap thesis-scenario-table-wrap"><table class="thesis-source-table"><caption>'+esc(lines[start])+' · tabla del documento original</caption><thead><tr><th scope="col">Indicador</th>'+headings.map(x=>'<th scope="col">'+esc(x)+'</th>').join("")+'</tr></thead><tbody>'+rows+'</tbody></table></div>'};
 }
 function keyValueTable(lines,start){
  if(lines[start]!=="Parámetro"||!/^Referencia del informe$/i.test(lines[start+1]||""))return null;

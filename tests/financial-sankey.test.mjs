@@ -75,6 +75,16 @@ test("SYM renders the audited FY2026 income statement reconciled to its SEC fili
  assert.equal(labels.length,4);
  assert.ok(labels.slice(1).every((y,i)=>y-labels[i]>=34));
  assert.doesNotMatch(html,/Desglose oficial pendiente/);
+ const compact=html.match(/<svg[^>]*class="financial-sankey-compact"[^>]*>([\s\S]*?)<\/svg>/)?.[1];
+ assert.ok(compact,"SYM must render its mobile Sankey");
+ const ribbons=[...compact.matchAll(/<g><title>(.*?)<\/title>[\s\S]*?<rect [^>]*width="([0-9.]+)"/g)];
+ assert.equal(ribbons.length,p.revenue_sources.length+p.expenses.length+1);
+ const inbound=ribbons.slice(0,p.revenue_sources.length);
+ const outbound=ribbons.slice(p.revenue_sources.length);
+ for(const side of [inbound,outbound]){
+  assert.ok(Math.abs(side.reduce((sum,ribbon)=>sum+Number(ribbon[2]),0)-248)<.02);
+ }
+ assert.match(outbound.at(-1)[1],/Resultado operativo · 100,226 M USD/);
 });
 
 test("Wrong issuer, bad source, negative expense and nonreconciling figures fail closed",()=>{
