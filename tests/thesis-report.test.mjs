@@ -210,8 +210,23 @@ test("Thesis editions tell the story through to a reasoned conclusion with the o
   assert.ok(html.indexOf('id="report-conclusion"')<html.indexOf('id="report-original"'));
   if(full.has(row.ticker))assert.match(html,/<summary>Leer informe original completo<\/summary>/);
  }
- const nvec=renderThesisReport(edited.find(r=>r.ticker==="NVEC"));
- for(const rate of ["-6,90","+12,80","+34,30"])assert.ok(nvec.includes(rate));
- assert.match(nvec,/Tasas recuperadas del estudio histórico/);
- assert.doesNotMatch(nvec,/thesis-scenarios-chart|Umbrales de entrada/);
+ const novt=renderThesisReport(edited.find(r=>r.ticker==="NOVT"));
+ assert.match(novt,/Tasas recuperadas del estudio histórico/);
+ assert.doesNotMatch(novt,/thesis-scenarios-chart|Umbrales de entrada/);
+});
+
+test("Historical market observations and study references remain distinct",()=>{
+ const nvec=theses.records.find(r=>r.ticker==="NVEC");
+ assert.deepEqual([nvec.bearTarget,nvec.baseTarget,nvec.bullTarget,nvec.priceFor15],[68,178,427,88.71]);
+ assert.equal(nvec.referencePrice,97.62);
+ assert.equal(nvec.referenceDate,"2026-09-10");
+ const html=renderThesisReport(nvec);
+ assert.match(html,/97,62 USD<\/strong><small>10\/09\/2026/);
+ assert.match(html,/redondeados al dólar/);
+ for(const rate of ["-6,90","+12,80","+34,30"])assert.ok(html.includes(rate));
+ const pltr=theses.records.find(r=>r.ticker==="PLTR");
+ assert.deepEqual([pltr.priceDate,pltr.recordedPrice],["2026-10-08",198.78]);
+ const pltrHtml=renderThesisReport(pltr,full.get("PLTR"));
+ assert.match(pltrHtml,/192,07 USD<\/strong><small>06\/10\/2026/);
+ assert.doesNotMatch(pltrHtml,/192,07 USD<\/strong><small>08\/10\/2026/);
 });

@@ -29,7 +29,7 @@ export function verifyPublicTheses(doc){
   throw Error("Catálogo publicado ausente o alterado");
  const ids=new Set();
  for(const r of doc.records){
-  if(!r||Object.keys(r).filter(key=>key!=="editorial").sort().join("|")!==[...TITLES,...AMOUNTS].sort().join("|")||
+  if(!r||Object.keys(r).filter(key=>key!=="editorial"&&key!=="referenceDate").sort().join("|")!==[...TITLES,...AMOUNTS].sort().join("|")||
      !/^[A-Z0-9]{1,8}(?:\.[A-Z]{1,3})?$/.test(r.ticker||"")||ids.has(r.ticker))
    throw Error("Identidad de tesis no válida");
   ids.add(r.ticker);
@@ -46,6 +46,8 @@ export function verifyPublicTheses(doc){
     throw Error("Cantidad fuera de contrato");
   for(const key of ["recordedPrice","referencePrice","bearTarget","baseTarget","bullTarget","priceFor15"])
    if(r[key]!==null&&r[key]<0)throw Error("Cotización negativa");
+  if(Object.hasOwn(r,"referenceDate")&&(!r.referenceDate||!date(r.referenceDate)||!num(r.referencePrice)||!r.currency))
+   throw Error("Referencia del estudio sin un precio y fecha válidos");
   if(r.recordedPrice!==null&&(!r.priceDate||!r.currency))
    throw Error("Precio histórico sin fecha o divisa");
  }
@@ -233,7 +235,7 @@ export function publicThesisDetail(r,l){
   '<p>'+esc(r.theme)+'</p><div class="metric-strip">'+
   '<div class="metric"><span>CAGR central 2031</span><strong>'+percent(local("base"))+'</strong></div>'+
   '<div class="metric"><span>Precio registrado</span><strong>'+money(r.recordedPrice,r)+'</strong><small>'+esc(r.priceDate||"Sin fecha")+'</small></div>'+
-  '<div class="metric"><span>Precio referencia estudio</span><strong>'+money(r.referencePrice,r)+'</strong></div>'+
+  '<div class="metric"><span>Precio referencia estudio</span><strong>'+money(r.referencePrice,r)+'</strong><small>'+esc(r.referenceDate||r.priceDate||"Sin fecha")+'</small></div>'+
   '<div class="metric"><span>Precio para generar 15 % anual</span><strong>'+money(r.priceFor15,r)+'</strong></div></div>'+
   '<p><strong>Estado de la tesis:</strong> '+esc(r.thesisStatus)+' · <strong>Revisión:</strong> '+esc(r.lastReview||"N/D")+' · <strong>Fecha del escenario:</strong> '+esc(r.studyDate||"N/D")+'</p>'+
   '<h3>Resumen del análisis</h3><p>'+esc(r.summary||"Sin resumen")+'</p></article>'+

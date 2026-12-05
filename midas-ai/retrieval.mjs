@@ -186,6 +186,7 @@ export function structuredAnswer(doc,question=''){
   const t=doc.record;
   if(doc.kind==='thesis'&&t){
     const currency=t.currency||'moneda no indicada';
+    const referenceDate=t.referenceDate||t.priceDate||'fecha no indicada';
     const line=(name,target,cagr)=>name+': '+number(target)+' '+currency+'; CAGR estimado '+number(cagr)+(typeof cagr==='number'?' %':'');
     const q=norm(question);
     if(/\b(riesgos|amenazas)\b/.test(q)&&!(/\b(tesis|resumen|explicame)\b/.test(q)))return 'Riesgos de '+t.company+' según la tesis del '+(t.studyDate||'fecha no indicada')+': '+(Array.isArray(t.risks)?t.risks.join('; '):t.risks||'no indicados')+'.';
@@ -198,10 +199,10 @@ export function structuredAnswer(doc,question=''){
       if(!lines.length)lines.push(line('Bajista',t.bearTarget,t.bearCagr),line('Base',t.baseTarget,t.baseCagr),line('Alcista',t.bullTarget,t.bullCagr));
       return t.company+' · escenarios de la tesis histórica:\n'+lines.join('\n')+'\nSon hipótesis, no resultados realizados.';
     }
-    if(/\bprecio de referencia\b/.test(q)&&!(/\b(tesis|resumen)\b/.test(q)))return t.company+': '+number(t.referencePrice)+' '+currency+' ('+(t.priceDate||'fecha no indicada')+'). No es una cotización actual.';
+    if(/\bprecio de referencia\b/.test(q)&&!(/\b(tesis|resumen)\b/.test(q)))return t.company+': '+number(t.referencePrice)+' '+currency+' ('+referenceDate+'). No es una cotización actual.';
     return [
       'Tesis histórica de '+t.company+' ('+t.ticker+'), estudiada el '+(t.studyDate||'fecha no indicada')+'. Tema: '+(t.theme||'no indicado')+'.',
-      'Precio de referencia: '+number(t.referencePrice)+' '+currency+' ('+(t.priceDate||'fecha no indicada')+').',
+      'Precio de referencia: '+number(t.referencePrice)+' '+currency+' ('+referenceDate+').',
       'Escenarios de valoración:\n'+line('Bajista',t.bearTarget,t.bearCagr)+'\n'+line('Base',t.baseTarget,t.baseCagr)+'\n'+line('Alcista',t.bullTarget,t.bullCagr),
       'Factores de crecimiento: '+(t.drivers||'no indicados')+'.',
       'Riesgos: '+(Array.isArray(t.risks)?t.risks.join('; '):t.risks||'no indicados')+'.',

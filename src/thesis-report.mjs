@@ -124,7 +124,7 @@ export function renderThesisReport(record,full=null,financial=null,financialPeri
  '<p class="thesis-report-subhead">'+h([status,full?.version].filter(Boolean).join(" · "))+dates+'</p></header>';
  const metrics=[
   [full?.verdict,"Dictamen",h(full?.verdict)],
-  [valid(record.referencePrice),"Precio de referencia",money(record.referencePrice,record.currency),formatDate(record.priceDate)],
+  [valid(record.referencePrice),"Precio de referencia",money(record.referencePrice,record.currency),formatDate(record.referenceDate||record.priceDate)],
   [valid(record.baseTarget),"Objetivo central · ejercicio 2031",money(record.baseTarget,record.currency)],
   [valid(record.baseTarget)&&valid(record.baseCagr),"Tasa anual central",pct(record.baseCagr)],
   [valid(record.priceFor15),"Entrada teórica para 15 % anual",money(record.priceFor15,record.currency)]

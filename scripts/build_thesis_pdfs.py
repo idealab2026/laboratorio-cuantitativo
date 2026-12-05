@@ -430,9 +430,14 @@ def report_pdf(record, extra, target, financial=None):
                                  "Edición "+edition_date if edition_date and edition_date!=study_date else None])),"subtitle")
     heading("1. Resumen para el comité")
     para(editorial.get("opening") or record.get("summary") or "El resumen está pendiente en el expediente público.")
+    reference = record.get("referencePrice")
+    reference_date = record.get("referenceDate") or record.get("priceDate")
+    reference_label = "Referencia del estudio"
+    if reference_date:
+        reference_label += " · " + reference_date
     kpis = [
         ("Dictamen",(extra or {}).get("verdict")),
-        ("Referencia histórica",amount(record["referencePrice"],cc) if numeric(record.get("referencePrice")) else None),
+        (reference_label,amount(reference,cc) if numeric(reference) else None),
         ("Objetivo central · ejercicio 2031",amount(record["baseTarget"],cc) if numeric(record.get("baseTarget")) else None),
         ("Tasa anual central",percent(record["baseCagr"]) if numeric(record.get("baseTarget")) and numeric(record.get("baseCagr")) else None),
         ("Entrada teórica para 15 %",amount(record["priceFor15"],cc) if numeric(record.get("priceFor15")) else None),

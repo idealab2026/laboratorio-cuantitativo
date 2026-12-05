@@ -305,3 +305,12 @@ test('el resultado estructurado del ranking conserva la identidad que se ha resp
  assert.equal(rankingEntity(roster,evidence,'day'),null);
  assert.equal(rankingEntity(roster,{}),null);
 });
+
+test('el asistente fecha el precio de referencia del estudio y no la observación de seguimiento',()=>{
+  const palantir=selectSources('tesis Palantir',corpus).exact;
+  const price=structuredAnswer(palantir,'precio de referencia');
+  assert.match(price,/192,07 USD \(2026-10-06\)/);
+  assert.doesNotMatch(price,/2026-10-08/);
+  const nve=selectSources('tesis NVEC',corpus).exact;
+  assert.match(structuredAnswer(nve,'precio de referencia'),/97,62 USD \(2026-09-10\)/);
+});
