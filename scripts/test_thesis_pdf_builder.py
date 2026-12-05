@@ -178,5 +178,54 @@ class ThesisPDFTests(unittest.TestCase):
                     for signature,count in expected.items():
                         self.assertEqual(appendix_tables[signature],count,signature)
 
+    def test_graphics_keep_titles_legends_and_notes_on_their_page(self):
+        records,approved=mod.verify(self.theses,self.reports)
+        financial=json.loads((ROOT/"data/financial-sankeys.json").read_text("utf8"))
+        financial_by_ticker={entry["ticker"]:entry for entry in financial["companies"]}
+        figures=[
+            ("Precios por escenario para 2031",("BAJISTA","CENTRAL","ALCISTA","Referencia histórica"),None),
+            ("Trayectorias matemáticas 2026–2031",("Bajista","Central","Alcista"),
+             "La interpolación ilustra un camino constante entre los dos extremos."),
+            ("Retorno acumulado del precio en cinco años",("Bajista","Central","Alcista"),
+             "Compara el objetivo con el precio histórico y excluye dividendos."),
+            ("Referencia, umbral del 15 % y escenario central",("Referencia histórica","Umbral P15","Base FY2031"),
+             "El umbral indica qué precio de partida daría ese retorno si se alcanza el objetivo."),
+        ]
+        text_pages={}
+        drawings=[]
+        draw_paragraph=mod.Paragraph.drawOn
+        draw_drawing=mod.Drawing.drawOn
+
+        def capture_paragraph(paragraph, canvas, *args, **kwargs):
+            text_pages.setdefault(paragraph.getPlainText(),[]).append(canvas.getPageNumber())
+            return draw_paragraph(paragraph,canvas,*args,**kwargs)
+
+        def capture_drawing(drawing, canvas, *args, **kwargs):
+            labels=[element.text for element in drawing.contents if isinstance(element,mod.String)]
+            drawings.append((canvas.getPageNumber(),labels))
+            return draw_drawing(drawing,canvas,*args,**kwargs)
+
+        with (tempfile.TemporaryDirectory() as d,
+              patch.object(mod.Paragraph,"drawOn",capture_paragraph),
+              patch.object(mod.Drawing,"drawOn",capture_drawing)):
+            for record in records:
+                ticker=record["ticker"]
+                with self.subTest(ticker=ticker):
+                    text_pages.clear()
+                    drawings.clear()
+                    mod.report_pdf(record,approved.get(ticker),Path(d)/(ticker+".pdf"),financial_by_ticker.get(ticker))
+                    has_targets=all(mod.numeric(record.get(key)) for key in ("bearTarget","baseTarget","bullTarget"))
+                    self.assertEqual(len(drawings),len(figures) if has_targets else 0)
+                    for (title,prefixes,note),(page,labels) in zip(figures,drawings):
+                        self.assertEqual(text_pages.get(title),[page],title)
+                        for prefix in prefixes:
+                            self.assertTrue(any(label.startswith(prefix) for label in labels),(title,prefix))
+                        if note:
+                            self.assertEqual(text_pages.get(note),[page],title)
+                    figure_pages=sorted(page for text,pages in text_pages.items()
+                                        if text.startswith("Referencia de ilustración del documento original:") for page in pages)
+                    notes=text_pages.get("Serie original no reconstruida al no disponer de la tabla fuente.",[])
+                    self.assertEqual(sorted(notes),figure_pages)
+
 if __name__=="__main__":
     unittest.main()

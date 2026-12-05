@@ -89,7 +89,9 @@ def chart(record):
     vals=[record.get(key) for _,key,_ in cases if numeric(record.get(key)) and record[key]>=0]
     if not vals:return None
     reference=record.get("referencePrice")
+    currency=record.get("currency") or "USD"
     mx=max(vals+[reference if numeric(reference) else 0,1])*1.15
+    guide=95+reference/mx*310 if numeric(reference) else None
     out=Drawing(485,188)
     for i,(label,key,color) in enumerate(cases):
         y=138-i*49
@@ -98,19 +100,23 @@ def chart(record):
         if numeric(value) and value>=0:
             width=max(2, value/mx*310)
             out.add(Rect(95,y-2,width,23,fillColor=colors.HexColor(color),strokeColor=None,rx=4,ry=4))
-            out.add(String(min(98+width+5,400),y+5,amount(value,record.get("currency","USD")),fontName=FONT,fontSize=8,fillColor=NAVY))
+            label=amount(value,currency)
+            x=min(103+width,400)
+            if guide is not None and x-3<=guide<=x+pdfmetrics.stringWidth(label,FONT,8)+3:
+                x=guide+7
+            out.add(String(x,y+5,label,fontName=FONT,fontSize=8,fillColor=NAVY))
         else:
             out.add(String(95,y+5,"N/D",fontName=FONT,fontSize=8,fillColor=NAVY))
-    if numeric(reference):
-        x=95+reference/mx*310
-        out.add(Line(x,23,x,174,strokeColor=GOLD,strokeWidth=1,strokeDashArray=[4,3]))
-        out.add(String(95,3,"Referencia histórica: "+amount(reference,record.get("currency","USD")),fontName=FONT,fontSize=8,fillColor=GOLD))
+    if guide is not None:
+        out.add(Line(guide,23,guide,174,strokeColor=GOLD,strokeWidth=1,strokeDashArray=[4,3]))
+        out.add(Line(95,6,113,6,strokeColor=GOLD,strokeWidth=1,strokeDashArray=[4,3]))
+        out.add(String(118,3,"Referencia histórica: "+amount(reference,currency),fontName=FONT,fontSize=8,fillColor=GOLD))
     return out
 
 def trajectory_chart(record):
     """Geometric interpolation, not a prediction for intermediate fiscal years."""
     ref=record.get("referencePrice")
-    pairs=[("Bear","bearTarget","#aa5465"),("Base","baseTarget","#1a4674"),("Bull","bullTarget","#168c7b")]
+    pairs=[("Bajista","bearTarget","#aa5465"),("Central","baseTarget","#1a4674"),("Alcista","bullTarget","#168c7b")]
     filtered=[(name,record.get(key),color) for name,key,color in pairs if numeric(record.get(key)) and record[key]>0]
     if not numeric(ref) or ref<=0 or not filtered:return None
     high=max([ref]+[value for _,value,_ in filtered])*1.14
@@ -140,7 +146,7 @@ def trajectory_chart(record):
 def accumulated_chart(record):
     ref=record.get("referencePrice")
     if not numeric(ref) or ref<=0:return None
-    pairs=[("Bear","bearTarget","#aa5465"),("Base","baseTarget","#1a4674"),("Bull","bullTarget","#168c7b")]
+    pairs=[("Bajista","bearTarget","#aa5465"),("Central","baseTarget","#1a4674"),("Alcista","bullTarget","#168c7b")]
     vals=[(name,(record[key]/ref-1)*100,color) for name,key,color in pairs if numeric(record.get(key))]
     if not vals:return None
     lo=min(0,*[v for _,v,_ in vals]);hi=max(0,*[v for _,v,_ in vals])
@@ -479,17 +485,18 @@ def report_pdf(record, extra, target, financial=None):
         para(editorial["valuation"])
     if has_targets:
         para("La tasa anual compuesta (CAGR) es el cambio medio anual equivalente entre la referencia histórica y el objetivo. Los escenarios representan hipótesis del estudio.")
-        drawing=chart(record)
-        if drawing:
-            story.append(drawing)
         for label,figure_fn,footnote in [
+            ("Precios por escenario para 2031",chart,None),
             ("Trayectorias matemáticas 2026–2031",trajectory_chart,"La interpolación ilustra un camino constante entre los dos extremos."),
             ("Retorno acumulado del precio en cinco años",accumulated_chart,"Compara el objetivo con el precio histórico y excluye dividendos."),
             ("Referencia, umbral del 15 % y escenario central",entry_chart,"El umbral indica qué precio de partida daría ese retorno si se alcanza el objetivo."),
         ]:
             graph=figure_fn(record)
             if graph is not None:
-                story.append(KeepTogether([P(label,s["minor"]),graph,P(footnote,s["small"])]))
+                figure=[P(label,s["minor"]),graph]
+                if footnote:
+                    figure.append(P(footnote,s["small"]))
+                story.append(KeepTogether(figure))
         if numeric(record.get("baseTarget")):
             heading("Umbrales de entrada a cinco años")
             thresholds = []
@@ -522,8 +529,10 @@ def report_pdf(record, extra, target, financial=None):
             elif kind=="frontmatter":
                 para(value,"small")
             elif kind=="figure":
-                para("Referencia de ilustración del documento original: "+value,"small")
-                para("Serie original no reconstruida al no disponer de la tabla fuente.","small")
+                story.append(KeepTogether([
+                    P("Referencia de ilustración del documento original: "+value,s["small"]),
+                    P("Serie original no reconstruida al no disponer de la tabla fuente.",s["small"]),
+                ]))
             elif kind=="table":
                 ncol=len(value[0])
                 widths=[(171/ncol)*mm]*ncol
