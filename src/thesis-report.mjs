@@ -1,4 +1,4 @@
-import {renderCanonicalSource,renderExplanatoryCharts,renderFocusList} from "./thesis-insights.mjs?v=b97355d75ce7";
+import {renderCanonicalSource,renderExplanatoryCharts,renderFocusList} from "./thesis-insights.mjs?v=10c9b85b025a";
 import {renderFinancialSankey} from "./financial-sankey.mjs?v=8703c77268d8";
 /* IDEA LAB / MIDAS — one editorial renderer for every public investment thesis.
    Immutable source: data/public-theses.json. Canonical prose is only shown when
@@ -6,7 +6,7 @@ import {renderFinancialSankey} from "./financial-sankey.mjs?v=8703c77268d8";
 const h=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const valid=x=>typeof x==="number"&&Number.isFinite(x);
 const fmt=(n,d=2)=>valid(n)?new Intl.NumberFormat("es-ES",{minimumFractionDigits:d,maximumFractionDigits:d}).format(n):"N/D";
-const money=(n,c)=>valid(n)?fmt(n)+" "+h(c||"USD"):"N/D";
+const money=(n,c)=>valid(n)?fmt(n,c==="JPY"?0:2)+" "+h(c||"USD"):"N/D";
 const pct=n=>valid(n)?(n>0?"+":"")+fmt(n)+" %":"N/D";
 const tickerPattern=/^[A-Z0-9]{1,8}(?:\.[A-Z]{1,3})?$/;
 const SECTIONS=[["summary","Resumen para el comité"],["business","Negocio y ventajas competitivas"],["financial","Mapa financiero oficial · Sankey"],["drivers","Hipótesis y catalizadores"],["valuation","Valoración y escenarios"],["risks","Riesgos e invalidación"],["monitoring","Seguimiento documental"],["conclusion","Conclusión de inversión"],["original","Investigación íntegra"]];
@@ -33,7 +33,7 @@ function scenarioPlot(record){
   if(valid(price)&&price>=0){
    const length=Math.max(2,Math.round(price/max*width));
    out+='<rect x="'+origin+'" y="'+y+'" width="'+length+'" height="28" rx="5" fill="'+color+'"></rect>';
-   out+='<text class="chart-value" x="'+Math.min(origin+length+9,820)+'" y="'+(y+21)+'">'+h(fmt(price))+' · '+h(pct(cagr))+'</text>';
+   out+='<text class="chart-value" x="'+Math.min(origin+length+9,820)+'" y="'+(y+21)+'">'+h(fmt(price,record.currency==="JPY"?0:2))+' · '+h(pct(cagr))+'</text>';
   }else out+='<text class="chart-value" x="'+origin+'" y="'+(y+22)+'">N/D</text>';
  });
  if(valid(record.referencePrice)&&record.referencePrice>=0){
@@ -88,16 +88,17 @@ function scenarioRows(record){
 function valuationBody(record,editorial){
  const cases=scenarioRows(record);
  const hasTargets=cases.some(([,target])=>valid(target));
+ const implied=record.targetBasis==="implied_from_cagr";
  const explanation=editorial?.valuation?paragraphs(editorial.valuation):"";
- if(!cases.length)return explanation+'<p class="thesis-report-muted">El expediente público carece de precios objetivo y tasas anuales acreditadas.</p>';
+ if(!cases.length)return explanation+'<p class="thesis-report-muted">El expediente público carece de precios objetivo y tasas anuales acreditadas para 2031.</p>';
  const table='<table class="thesis-report-table"><thead><tr><th scope="col">Escenario</th>'+
-  (hasTargets?'<th scope="col">Objetivo por acción · ejercicio 2031</th>':'')+
+  (hasTargets?'<th scope="col">'+(implied?'Precio implícito':'Objetivo')+' por acción · ejercicio 2031</th>':'')+
   '<th scope="col">Tasa anual del escenario</th></tr></thead><tbody>'+
   cases.map(([name,target,rate])=>'<tr><th scope="row">'+name+'</th>'+
    (hasTargets?'<td>'+money(target,record.currency)+'</td>':'')+'<td>'+pct(rate)+'</td></tr>').join("")+'</tbody></table>';
  if(!hasTargets)return explanation+'<h3>Tasas recuperadas del estudio histórico</h3>'+table;
  return explanation+'<p>La tasa anual compuesta (CAGR) expresa el cambio del precio como un ritmo anual equivalente entre la referencia histórica y el objetivo. Los escenarios representan hipótesis del estudio.</p>'+
-  '<h3>Comparación de objetivos a 2031</h3>'+table+'<div class="thesis-report-chartbox" tabindex="0" role="region" aria-label="Gráfico de precios objetivo">'+scenarioPlot(record)+'</div>'+
+  '<h3>'+(implied?'Precios implícitos para 2031':'Comparación de objetivos a 2031')+'</h3>'+table+'<div class="thesis-report-chartbox" tabindex="0" role="region" aria-label="Gráfico de precios objetivo">'+scenarioPlot(record)+'</div>'+
   '<h3>Lectura visual de la valoración</h3>'+renderExplanatoryCharts(record)+
   (valid(record.baseTarget)?'<h3>Umbrales de entrada a cinco años</h3>'+entries(record)+
    '<p class="thesis-report-muted">El umbral indica qué precio de partida daría la tasa anual indicada si se alcanza el objetivo central. El umbral del 15 % procede del expediente cuando está documentado. Los demás son cálculos ilustrativos.</p>':'');
@@ -125,7 +126,7 @@ export function renderThesisReport(record,full=null,financial=null,financialPeri
  const metrics=[
   [full?.verdict,"Dictamen",h(full?.verdict)],
   [valid(record.referencePrice),"Precio de referencia",money(record.referencePrice,record.currency),formatDate(record.referenceDate||record.priceDate)],
-  [valid(record.baseTarget),"Objetivo central · ejercicio 2031",money(record.baseTarget,record.currency)],
+  [valid(record.baseTarget),record.targetBasis==="implied_from_cagr"?"Precio central implícito · ejercicio 2031":"Objetivo central · ejercicio 2031",money(record.baseTarget,record.currency)],
   [valid(record.baseTarget)&&valid(record.baseCagr),"Tasa anual central",pct(record.baseCagr)],
   [valid(record.priceFor15),"Entrada teórica para 15 % anual",money(record.priceFor15,record.currency)]
  ].filter(([available])=>available).map(([,label,value,detail])=>stat(label,value,detail)).join("");

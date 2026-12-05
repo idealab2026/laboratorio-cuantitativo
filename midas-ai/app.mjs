@@ -1,4 +1,4 @@
-import {buildCorpus,selectSources,structuredAnswer,technicalAnswer,referenceContext,loadAssistantRoster,assistantStorage} from './retrieval.mjs?v=9dc8676c29dd';
+import {buildCorpus,selectSources,structuredAnswer,technicalAnswer,referenceContext,loadAssistantRoster,assistantStorage} from './retrieval.mjs?v=7db51fdf3352';
 import {isCompetitionListQuestion,competitionAnswer,competitionRankingIntent,fetchRankingEvidence,rankingAnswer,rankingEntity,sessionIntent,sessionDate,sessionEvidence,sessionAnswer,sessionPerformance,asksForCertainFuture} from './competition.mjs?v=1ad2b9a26d28';
 import {verifyOriginalPaper} from '../src/original-paper.mjs';
 const $ = id => document.getElementById(id);

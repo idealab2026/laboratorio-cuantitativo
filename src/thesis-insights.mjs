@@ -7,7 +7,7 @@ const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const number=x=>typeof x==="number"&&Number.isFinite(x);
 const fmt=(x,d=2)=>number(x)?new Intl.NumberFormat("es-ES",{minimumFractionDigits:d,maximumFractionDigits:d}).format(x):"N/D";
 const percent=x=>(number(x)?(x>0?"+":"")+fmt(x):"N/D")+" %";
-const dollar=(x,c)=>number(x)?fmt(x)+" "+esc(c||"USD"):"N/D";
+const money=(x,c)=>number(x)?fmt(x,c==="JPY"?0:2)+" "+esc(c||"USD"):"N/D";
 const cases=r=>[
  {name:"Bajista",target:r.bearTarget,cagr:r.bearCagr,color:"#aa5465"},
  {name:"Central",target:r.baseTarget,cagr:r.baseCagr,color:"#1a4674"},
@@ -36,7 +36,7 @@ function pathsChart(r){
   markup+='<polyline points="'+points.map(p=>p.map(n=>n.toFixed(1)).join(",")).join(" ")+'" stroke="'+c.color+'" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>';
   for(const [xp,yp] of points)markup+='<circle cx="'+xp.toFixed(1)+'" cy="'+yp.toFixed(1)+'" r="3.6" fill="'+c.color+'"/>';
  }
- const legend=ok.map(c=>'<span><i style="background:'+c.color+'"></i>'+esc(c.name)+' · '+esc(dollar(c.target,r.currency))+'</span>').join("");
+ const legend=ok.map(c=>'<span><i style="background:'+c.color+'"></i>'+esc(c.name)+' · '+esc(money(c.target,r.currency))+'</span>').join("");
  return svg("Trayectorias geométricas ilustrativas 2026–2031","Cada curva une el precio de referencia con el objetivo del escenario mediante interpolación geométrica, sin crear estimaciones anuales intermedias.",markup,"0 0 950 340")+'<div class="thesis-insight-legend">'+legend+'</div>';
 }
 function accumulatedChart(r){
@@ -61,11 +61,11 @@ function accumulatedChart(r){
 function entryChart(r){
  if(!number(r.referencePrice)||r.referencePrice<=0||!number(r.priceFor15)||r.priceFor15<=0)
   return '<p class="thesis-report-muted">El expediente no documenta el precio de entrada P15 o el precio de referencia.</p>';
- const data=[["Referencia",r.referencePrice,"#b28d4e"],["Entrada P15",r.priceFor15,"#1a4674"],["Objetivo central",r.baseTarget,"#168c7b"]].filter(x=>number(x[1])&&x[1]>0);
+ const data=[["Referencia",r.referencePrice,"#b28d4e"],["Entrada P15",r.priceFor15,"#1a4674"],[r.targetBasis==="implied_from_cagr"?"Central implícito":"Objetivo central",r.baseTarget,"#168c7b"]].filter(x=>number(x[1])&&x[1]>0);
  const max=Math.max(...data.map(x=>x[1]))*1.15,base=130,width=660;
  const markup=data.map(([label,v,color],i)=>{
   const y=15+i*73,end=base+width*v/max;
-  return '<text x="12" y="'+(y+27)+'" class="insight-label">'+esc(label)+'</text><rect x="'+base+'" y="'+y+'" width="'+(end-base).toFixed(1)+'" height="34" rx="5" fill="'+color+'"/><text x="'+Math.min(end+12,840).toFixed(1)+'" y="'+(y+24)+'" class="insight-value">'+esc(dollar(v,r.currency))+'</text>';
+  return '<text x="12" y="'+(y+27)+'" class="insight-label">'+esc(label)+'</text><rect x="'+base+'" y="'+y+'" width="'+(end-base).toFixed(1)+'" height="34" rx="5" fill="'+color+'"/><text x="'+Math.min(end+12,840).toFixed(1)+'" y="'+(y+24)+'" class="insight-value">'+esc(money(v,r.currency))+'</text>';
  }).join("");
  const variation=(r.priceFor15/r.referencePrice-1)*100;
  return svg("Referencia, umbral P15 y objetivo central","Comparación de tres precios del estudio histórico expresados en la misma moneda.",markup,"0 0 980 235")+
@@ -77,7 +77,7 @@ export function renderExplanatoryCharts(record){
  return '<div class="thesis-insight-grid">'+
  card("1. Evolución ilustrativa 2026–2031","Cómo se conectarían matemáticamente el precio histórico y cada objetivo",pathsChart(record),note,"thesis-insight-wide")+
  card("2. Rentabilidad total del periodo","Cambio de precio acumulado a cinco años, sin dividendos",accumulatedChart(record),note)+
- card("3. Disciplina de entrada","Referencia del estudio frente al precio para 15 % anual",entryChart(record),"El umbral P15 utiliza el objetivo central documentado. No representa una orden de compra.")+
+ card("3. Disciplina de entrada","Referencia del estudio frente al precio para 15 % anual",entryChart(record),"El umbral P15 expresa un precio teórico de partida para aspirar al 15 % anual en el escenario central.")+
  '</div>';
 }
 function heading(line){

@@ -314,3 +314,9 @@ test('el asistente fecha el precio de referencia del estudio y no la observació
   const nve=selectSources('tesis NVEC',corpus).exact;
   assert.match(structuredAnswer(nve,'precio de referencia'),/97,62 USD \(2026-09-10\)/);
 });
+
+test('el asistente identifica los precios implícitos del estudio de actuadores',()=>{
+ const novanta=selectSources('tesis NOVT',corpus).exact;
+ assert.match(structuredAnswer(novanta,'escenario central'),/208,53 USD/);
+ assert.match(structuredAnswer(novanta,'escenario central'),/precios implícitos son aproximados/);
+});

@@ -210,9 +210,9 @@ test("Thesis editions tell the story through to a reasoned conclusion with the o
   assert.ok(html.indexOf('id="report-conclusion"')<html.indexOf('id="report-original"'));
   if(full.has(row.ticker))assert.match(html,/<summary>Leer informe original completo<\/summary>/);
  }
- const novt=renderThesisReport(edited.find(r=>r.ticker==="NOVT"));
- assert.match(novt,/Tasas recuperadas del estudio histórico/);
- assert.doesNotMatch(novt,/thesis-scenarios-chart|Umbrales de entrada/);
+ const nflx=renderThesisReport(edited.find(r=>r.ticker==="NFLX"));
+ assert.match(nflx,/2026–2030 de 4–7 %/);
+ assert.doesNotMatch(nflx,/thesis-scenarios-chart|Umbrales de entrada/);
 });
 
 test("Historical market observations and study references remain distinct",()=>{
@@ -229,4 +229,41 @@ test("Historical market observations and study references remain distinct",()=>{
  const pltrHtml=renderThesisReport(pltr,full.get("PLTR"));
  assert.match(pltrHtml,/192,07 USD<\/strong><small>06\/10\/2026/);
  assert.doesNotMatch(pltrHtml,/192,07 USD<\/strong><small>08\/10\/2026/);
+});
+
+test("Actuator studies show approximate implied prices in the original currency",()=>{
+ const examples=[
+  ["NOVT","10/09/2026","USD",[81.72,208.53,374.81],103.69,.005],
+  ["6324","11/09/2026","JPY",[1726,6712,16974],3336,.5]
+ ];
+ for(const [ticker,date,currency,targets,entry,tolerance] of examples){
+  const row=theses.records.find(r=>r.ticker===ticker);
+  assert.deepEqual([row.bearTarget,row.baseTarget,row.bullTarget],targets);
+  [row.bearCagr,row.baseCagr,row.bullCagr].forEach((rate,index)=>{
+   assert.ok(Math.abs(row.referencePrice*(1+rate/100)**5-targets[index])<tolerance);
+  });
+  assert.equal(row.priceFor15,entry);
+  const html=renderThesisReport(row);
+  assert.ok(html.includes(date));
+  assert.ok(html.includes(currency));
+  assert.match(html,/Precios implícitos para 2031/);
+  assert.match(html,/tasas anuales redondeadas/);
+  if(currency==="JPY")assert.doesNotMatch(html,/5\.790,00 JPY| USD/);
+ }
+});
+
+test("Audited reference dates preserve the original valuation anchors",()=>{
+ const expected={
+  ADBE:[241.05,"2026-10-08"],CAT:[730.76,"2026-10-16"],META:[724.29,"2026-10-07"],
+  MSFT:[526.3,"2026-10-07"],NET:[355.01,"2026-10-06"],SYM:[39.3,"2026-12-04"]
+ };
+ for(const [ticker,values] of Object.entries(expected)){
+  const row=theses.records.find(r=>r.ticker===ticker);
+  assert.deepEqual([row.referencePrice,row.referenceDate],values);
+ }
+ const cloudflare=theses.records.find(r=>r.ticker==="NET");
+ assert.equal(cloudflare.priceDate,"2026-10-06");
+ assert.match(renderThesisReport(cloudflare),/342,97 USD/);
+ const microsoft=theses.records.find(r=>r.ticker==="MSFT");
+ assert.match(renderThesisReport(microsoft,full.get("MSFT")),/cierre de mercado de ese día fue 529,76 USD/);
 });
