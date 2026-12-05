@@ -274,9 +274,10 @@ def step(prior, session, current, history_frames=(), *, now, target_session=None
     state = copy.deepcopy(prior)
     opening = _opening(state, session)
     if state["pending"]:
-        state["events"].append({"session": session, "event": "OPEN_CANCELLED",
-                                "signal_session": state["pending"]["decided_at"],
-                                "reason": "no_observed_open_execution"})
+        if state["pending"]["targets"] or state["holdings"]:
+            state["events"].append({"session": session, "event": "OPEN_CANCELLED",
+                                    "signal_session": state["pending"]["decided_at"],
+                                    "reason": "no_observed_open_execution"})
         state["pending"] = None
     prior_positions = opening["prior_close_holdings"] if opening else state["holdings"]
     required = set(state["holdings"]) | set(prior_positions)
@@ -302,8 +303,9 @@ def step(prior, session, current, history_frames=(), *, now, target_session=None
     if target_session:
         result = committee(history_frames)
         issued = now.isoformat()
-        state["pending"] = {"decided_at": session, "targets": result["targets"],
-                            "issued_at_utc": issued, "target_session": target_session}
+        if result["targets"] or state["holdings"]:
+            state["pending"] = {"decided_at": session, "targets": result["targets"],
+                                "issued_at_utc": issued, "target_session": target_session}
         state["decisions"].append({
             "session": session, "issued_at_utc": issued, "target_session": target_session,
             "model": VERSION, "llm": False, "source_sha256": current["effective_sha256"], **result,

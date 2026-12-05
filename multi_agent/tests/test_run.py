@@ -130,6 +130,13 @@ class DebateTests(unittest.TestCase):
     def test_portfolio_risk_abstains_when_market_down(self):
         frames = [(day(i), frame(i, market=.96)) for i in range(6)]
         self.assertEqual(committee(frames)["targets"], [])
+        snapshot = frames[-1][1]
+        snapshot["base"]["session"] = FRIDAY
+        flat = step(blank(), FRIDAY, snapshot, frames, now=WEEKEND, target_session=MONDAY)
+        self.assertEqual(flat["decisions"][-1]["targets"], [])
+        self.assertIsNone(flat["pending"])
+        closed = step(flat, MONDAY, frame(6, MONDAY), now=OPEN + timedelta(hours=9))
+        self.assertEqual(closed["events"], [])
 
     def test_frozen_state_checksum(self):
         x = blank()
