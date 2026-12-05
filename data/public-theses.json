@@ -3372,6 +3372,7 @@
       "recordedPrice": 730.76,
       "priceDate": "2026-10-16",
       "referencePrice": 730.76,
+      "referenceDate": "2026-10-16",
       "bearCagr": -12.64,
       "baseCagr": -0.27,
       "bullCagr": 10.32,
@@ -3434,7 +3435,7 @@
           "Si los anuncios crecen sin deteriorar el precio medio ni la retención, Netflix puede aumentar el ingreso que obtiene por cliente.",
           "El crecimiento del margen y de la caja permitiría recomprar acciones con recursos propios. El efecto por acción depende de cuánto pague Netflix al recomprarlas."
         ],
-        "valuation": "Las tasas de crecimiento, expansión de margen y beneficio por acción de la nota son hipótesis operativas. La ficha carece de escenarios de precio y de un retorno para 2031 calculado desde una referencia documentada.",
+        "valuation": "El estudio original estimó tasas anuales del precio para 2026–2030 de 4–7 % en el escenario bajista, 11–15 % en el central y 18–23 % en el alcista. La fuente aporta esos rangos sin fijar una cotización inicial. Los objetivos por acción y los escenarios para 2031 siguen pendientes.",
         "risks": [
           "Una mayor competencia por la atención o subidas de precio que eleven las bajas pueden debilitar las suscripciones.",
           "Si el coste de contenido y ventas publicitarias crece más rápido que el ingreso, puede deteriorarse la caja. También puede caer el múltiplo que el mercado paga por cada dólar de beneficio aunque el negocio crezca."
@@ -3454,6 +3455,7 @@
       "recordedPrice": 526.3,
       "priceDate": "2026-10-07",
       "referencePrice": 526.3,
+      "referenceDate": "2026-10-07",
       "bearCagr": -16.5,
       "baseCagr": -0.9,
       "bullCagr": 13.74,
@@ -3464,7 +3466,7 @@
       "earningsRecord": "Q1 FY2027 PUBLICADO 28/10/2026 · Q2 FY2027 fecha oficial POR ANUNCIAR",
       "thesisStatus": "COMPLETA v1.3 · 5/5 QUALITY GATES PASS CON RESERVAS · ESPERAR",
       "valuationStatus": "COMPLETA v1.3 · 5/5 QUALITY GATES PASS · DCF ECONÓMICO · ESPERAR",
-      "summary": "Microsoft, tesis FY2031 v1.3: negocio software/Azure/M365/Copilot de elevada calidad, pero gran intensidad de inversión AI. BASE económico FY2031 $503,14/−0,90% CAGR, 17,28224× EV/FCF IDC implícito desde FCFF sostenible (WACC9%, g3,5%, ROIC incremental22%); Bear$213,61/−16,50%, Bull$1.001,88/+13,74%. Referencia de retorno histórica $526,30 cierre07/10/2026 (NO precio spot). Base P10 $312,41; P12 $285,50; P15 $250,15; P20 $202,20. Postura ESPERAR. Valoración estadística v1.2 $845,50/+9,95% queda LEGACY conservada.",
+      "summary": "Microsoft, tesis FY2031 v1.3: negocio software/Azure/M365/Copilot de elevada calidad, pero gran intensidad de inversión AI. BASE económico FY2031 $503,14/−0,90% CAGR, 17,28224× EV/FCF IDC implícito desde FCFF sostenible (WACC9%, g3,5%, ROIC incremental22%); Bear$213,61/−16,50%, Bull$1.001,88/+13,74%. Referencia de retorno histórica $526,30 (07/10/2026, referencia del informe; cierre de mercado 529,76 USD). Base P10 $312,41; P12 $285,50; P15 $250,15; P20 $202,20. Postura ESPERAR. Valoración estadística v1.2 $845,50/+9,95% queda LEGACY conservada.",
       "drivers": "Azure IA y cloud; Microsoft 365/Copilot/seguridad; switching costs; GitHub y Dynamics; monetización empresarial, retención y capacidad de pricing; directivos e incentivos ligados a resultados.",
       "risks": "CapEx y reposición GPU; finance leases, compromisos aún no iniciados 329,1BUSD, duración de equipos; FCF IDC vs FCFF; 80,15% EV Base en terminal; OpenAI ingresos/acuerdos y cobro; ROIC22% no observado en cohortes; riesgo de dilución/SBC; coste energía y regulación. Red Team PASS con reservas, sin BUY.",
       "editorial": {
@@ -3475,7 +3477,7 @@
           "Medir si Copilot añade ingresos y si los clientes amplían su uso de Azure con contratos que se convierten en ventas y cobros.",
           "Comprobar que la caja adicional obtenida con cada nueva generación de capacidad compensa su coste de instalación, operación y reposición."
         ],
-        "valuation": "La valoración descuenta la caja que podrían generar las operaciones después de reinvertir. El caso central supone un coste de capital del 9 % y un retorno del 22 % sobre la inversión adicional. Con esos supuestos obtiene 503,14 USD en 2031, frente a la referencia histórica de 526,30 USD.",
+        "valuation": "La valoración descuenta la caja que podrían generar las operaciones después de reinvertir. El caso central supone un coste de capital del 9 % y un retorno del 22 % sobre la inversión adicional. Con esos supuestos obtiene 503,14 USD en 2031, frente a los 526,30 USD de referencia que fija el informe el 7 de octubre de 2026. El cierre de mercado de ese día fue 529,76 USD. La tasa del estudio se calculó desde su referencia de 526,30 USD, cuya hora de observación queda por acreditar.",
         "risks": [
           "Si los servidores envejecen antes de lo previsto o tienen menor utilización, aumentará la reinversión por dólar de ingreso.",
           "Gran parte del valor viene de los flujos que el modelo estima para después del periodo explícito. Un menor margen, problemas de cobro de grandes contratos o un mayor coste de capital afectan mucho al resultado."
@@ -3535,17 +3537,19 @@
       "currency": "JPY",
       "recordedPrice": null,
       "priceDate": "",
-      "referencePrice": null,
+      "referencePrice": 5790,
+      "referenceDate": "2026-09-11",
       "bearCagr": -21.5,
       "baseCagr": 3,
       "bullCagr": 24,
-      "bearTarget": null,
-      "baseTarget": null,
-      "bullTarget": null,
-      "priceFor15": null,
+      "bearTarget": 1726,
+      "baseTarget": 6712,
+      "bullTarget": 16974,
+      "priceFor15": 3336,
+      "targetBasis": "implied_from_cagr",
       "earningsRecord": "",
       "thesisStatus": "RECUPERADA · REVISAR ANTES DE COMPRAR",
-      "valuationStatus": "COMPLETO",
+      "valuationStatus": "Histórica · objetivos implícitos",
       "summary": "Exposición muy pura a reductores strain-wave y, por tanto, una de las apuestas más directas a actuadores de robótica/humanoides.",
       "drivers": "Adopción humanoide; volumen de robots; liderazgo en strain-wave.",
       "risks": "Valoración; ciclo industrial; competencia; materialización más lenta del humanoide.",
@@ -3557,13 +3561,13 @@
           "Una recuperación de pedidos de robots industriales podría elevar el uso de fábricas y repartir los costes fijos entre más unidades.",
           "Para valorar la demanda de humanoides hay que seguir la transición de muestras y prototipos a contratos con volumen y precio verificables."
         ],
-        "valuation": "Se recuperaron tres tasas anuales de la nota de septiembre de 2026. Faltan la cotización en yenes que sirvió de punto de partida, los precios objetivo y el puente de ventas y márgenes que explica cada caso.",
+        "valuation": "El estudio de actuadores usó 5.790 JPY por acción, el cierre de Tokio del 11 de septiembre de 2026. Se reconstruyeron precios implícitos en yenes para 2031 capitalizando durante cinco años las tasas anuales redondeadas. Los importes son aproximados. El estudio registró además un umbral teórico de 3.336 JPY para el 15 % anual en el escenario central.",
         "risks": [
           "Menos inversión industrial o más competencia en reductores de precisión puede reducir pedidos o márgenes.",
           "Si la capacidad se amplía antes de recibir demanda sostenida, los costes fijos pueden crecer sin un aumento equivalente de beneficio."
         ],
         "monitoring": "Cotejar pedidos, ventas y utilización de capacidad con el informe integrado y los resultados de la compañía. Buscar el volumen comercial y el margen de la robótica nueva antes de asignarle peso en la valoración.",
-        "conclusion": "Mantener en seguimiento. La empresa sí vende un componente que la robótica necesita. La tesis financiera todavía requiere reconstruir en yenes cuánto crecimiento y margen justifica cada escenario."
+        "conclusion": "Mantener en seguimiento. La demanda de componentes de robótica ya existe. Desde el precio del estudio, el caso central implicaba alrededor del 3 % anual. Actualizar la tesis exige medir en yenes cuánto volumen, margen y caja podrían aportar los nuevos contratos."
       }
     },
     {
@@ -3576,17 +3580,19 @@
       "currency": "USD",
       "recordedPrice": null,
       "priceDate": "",
-      "referencePrice": null,
+      "referencePrice": 143.91,
+      "referenceDate": "2026-09-10",
       "bearCagr": -10.7,
       "baseCagr": 7.7,
       "bullCagr": 21.1,
-      "bearTarget": null,
-      "baseTarget": null,
-      "bullTarget": null,
-      "priceFor15": null,
+      "bearTarget": 81.72,
+      "baseTarget": 208.53,
+      "bullTarget": 374.81,
+      "priceFor15": 103.69,
+      "targetBasis": "implied_from_cagr",
       "earningsRecord": "",
       "thesisStatus": "RECUPERADA · REVISAR ANTES DE COMPRAR",
-      "valuationStatus": "COMPLETO",
+      "valuationStatus": "Histórica · objetivos implícitos",
       "summary": "Exposición diversificada a motores, encoders, motion control y sensores, con robótica y medical como motores potenciales.",
       "drivers": "Diversificación; automatización; medical; motion control.",
       "risks": "Menor pureza humanoide; múltiplo; desaceleración industrial.",
@@ -3598,13 +3604,13 @@
           "Buscar que las ventas de sistemas de movimiento y automatización crezcan por pedidos de producción y que las soluciones médicas sostengan la demanda.",
           "Para que el crecimiento beneficie al accionista tiene que mejorar la caja por acción después de inversiones, costes de integración y financiación."
         ],
-        "valuation": "El expediente recupera las tasas anuales de los tres escenarios del estudio de septiembre de 2026. La ausencia de precios iniciales y objetivos impide reconstruir la valoración o inferir un umbral de entrada.",
+        "valuation": "El estudio de actuadores del 11 de septiembre de 2026 usó 143,91 USD por acción, el cierre del 10 de septiembre publicado por Novanta. Se reconstruyeron precios implícitos para 2031 capitalizando durante cinco años las tasas anuales redondeadas del estudio. Los importes son aproximados. El estudio registró además un umbral teórico de 103,69 USD para el 15 % anual en el escenario central.",
         "risks": [
           "Los fabricantes pueden aplazar lanzamientos y compras si cae la inversión industrial. Un retraso de equipos médicos también desplaza pedidos.",
           "Si el beneficio operativo o la caja por acción se rezagan mientras suben las ventas, se debilita la hipótesis de que la escala de Novanta se traslade al accionista."
         ],
         "monitoring": "Comparar en los próximos informes ingresos por familia de producto, beneficio operativo consolidado y caja libre por acción. Comparar por separado el crecimiento de negocios ya existentes y el aportado por adquisiciones.",
-        "conclusion": "Mantener en seguimiento y reconstruir la valoración. La exposición a automatización es observable y convive con una actividad médica importante. El caso central exige comprobar conversiones a beneficio y caja antes de juzgar la acción."
+        "conclusion": "Mantener en seguimiento. La empresa ya tiene ventas en automatización y medicina. El precio central implícito ayuda a leer el estudio histórico. Para valorar la acción hoy hace falta actualizar los supuestos y comprobar que el crecimiento se convierte en caja por acción."
       }
     },
     {
@@ -3710,6 +3716,7 @@
       "recordedPrice": 241.05,
       "priceDate": "2026-10-08",
       "referencePrice": 241.05,
+      "referenceDate": "2026-10-08",
       "bearCagr": 9.92,
       "baseCagr": 17.26,
       "bullCagr": 29.15,
@@ -3990,8 +3997,9 @@
       "market": "NYSE",
       "currency": "USD",
       "recordedPrice": 355.01,
-      "priceDate": "2026-10-07",
+      "priceDate": "2026-10-06",
       "referencePrice": 355.01,
+      "referenceDate": "2026-10-06",
       "bearCagr": -31.3,
       "baseCagr": -13.3,
       "bullCagr": 4.5,
@@ -4001,7 +4009,7 @@
       "priceFor15": 86.47,
       "earningsRecord": "2026-10-29",
       "thesisStatus": "ACTUALIZADA · NO ATRACTIVA A PRECIO ACTUAL",
-      "valuationStatus": "COMPLETO",
+      "valuationStatus": "Histórica · escenarios sin conciliar",
       "summary": "Empresa de altísima calidad y fuerte aceleración operativa, pero la acción alrededor de $355 descuenta un futuro extraordinario. El análisis basado principalmente en 10-K, 10-Q, 8-K, Investor Day y earnings calls estima fair value central ~US$170/acc. (base ~US$140; bull ~US$336). A precio actual, la tesis empresarial es mucho mejor que la tesis de inversión.",
       "drivers": "Revenue Q2 2026 +36% YoY; DBNRR 120%; cRPO/RPO creciendo ~35%+; clientes >$100k 4.698; Workers/AI/Zero Trust/SASE; escala comercial; opcionalidad del Agentic Internet.",
       "risks": "Valoración extrema (~46x FY26 sales sobre base diluida); gross margin GAAP ~71–72% vs 77% histórico; SBC ~20% de revenue y dilución; competencia hyperscalers/security; riesgo de que crecimiento excepcional no se traduzca en retorno por acción.",
@@ -4013,7 +4021,7 @@
           "Una cuenta que contrata seguridad, red y ejecución de código puede aumentar el ingreso por cliente. Hay que observar si ese aumento se mantiene tras pagar el coste de servirla.",
           "Workers y los servicios asociados a agentes de IA podrían ampliar el uso y la facturación. Su peso y rentabilidad requieren evidencia por producto."
         ],
-        "valuation": "El expediente conserva 173,91 USD como objetivo central de 2031 frente a la referencia fechada de 355,01 USD y un retorno anual central de −13,3 %. Se muestran los escenarios históricos con esa base. La nota de origen también mencionaba estimaciones indicativas de valor razonable con otra base de cálculo.",
+        "valuation": "La referencia de 355,01 USD corresponde al cierre del 6 de octubre de 2026. El estudio se redactó el día 7, cuando la acción cerró a 342,97 USD. El registro de seguimiento conserva objetivos a 2031 de 54,33, 173,91 y 442,41 USD, coherentes con las tasas históricas desde 355,01 USD. El documento original menciona por separado valores aproximados de 45, 140 y 336 USD. Esa diferencia entre ambos registros sigue sin reconciliar.",
         "risks": [
           "Un coste creciente de infraestructura puede presionar el margen aunque aceleren los ingresos. Además, remunerar en acciones puede reducir el beneficio que corresponde a cada acción.",
           "Si competidores replican la oferta o baja el precio que paga el mercado por el crecimiento, una buena evolución comercial puede resultar insuficiente para alcanzar los escenarios."
@@ -4033,6 +4041,7 @@
       "recordedPrice": 721.31,
       "priceDate": "2026-10-07",
       "referencePrice": 724.29,
+      "referenceDate": "2026-10-07",
       "bearCagr": -44.36,
       "baseCagr": -4.16,
       "bullCagr": 9.37,
@@ -4054,7 +4063,7 @@
           "Una mejor recomendación de contenidos y anuncios puede elevar las acciones de compra que obtiene un anunciante por el mismo gasto.",
           "La mensajería para empresas podría ampliar la facturación. Su aportación se sigue por separado del ahorro o el ingreso atribuible a la inversión en IA."
         ],
-        "valuation": "El modelo valora la caja futura descontada y usa un coste de capital central del 9,5 %. Cerca del 76 % del valor operativo central depende de la caja más allá del periodo proyectado en detalle. El escenario adverso extremo representa una hipótesis de cola. El informe no asigna la misma probabilidad a los tres casos.",
+        "valuation": "El modelo valora la caja futura descontada y usa un coste de capital central del 9,5 %. Cerca del 76 % del valor operativo central depende de la caja más allá del periodo proyectado en detalle. El escenario adverso extremo representa una hipótesis de cola. El informe no asigna la misma probabilidad a los tres casos. El modelo usa 724,29 USD de una observación durante la sesión del 7 de octubre de 2026. El cierre de ese día, guardado para seguimiento, fue 721,31 USD.",
         "risks": [
           "Si el gasto en servidores aumenta más que el beneficio adicional de anuncios, baja la caja para el accionista incluso con ingresos crecientes.",
           "Un rápido reemplazo de equipos, restricciones sobre datos o menores precios publicitarios debilitarían el modelo. El control de voto concentrado limita la capacidad de otros accionistas para influir en esas inversiones."
@@ -4124,6 +4133,7 @@
       "recordedPrice": null,
       "priceDate": "2026-12-04",
       "referencePrice": 39.3,
+      "referenceDate": "2026-12-04",
       "bearCagr": -56.87,
       "baseCagr": -23.51,
       "bullCagr": -5.61,

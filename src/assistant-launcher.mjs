@@ -1,4 +1,4 @@
-import {readPageContext} from '../midas-ai/retrieval.mjs?v=9dc8676c29dd';
+import {readPageContext} from '../midas-ai/retrieval.mjs?v=7db51fdf3352';
 const button = document.getElementById('ai-launcher');
 const panel = document.getElementById('ai-panel');
 const close = document.getElementById('ai-close');

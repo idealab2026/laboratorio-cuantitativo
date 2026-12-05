@@ -47,8 +47,9 @@ def init_fonts():
             return
 
 def numeric(x): return isinstance(x,(int,float)) and not isinstance(x,bool) and math.isfinite(x)
-def amount(x,cc="USD",digits=2):
+def amount(x,cc="USD",digits=None):
     if not numeric(x):return "N/D"
+    if digits is None:digits=0 if cc=="JPY" else 2
     return f"{x:,.{digits}f}".replace(",","¤").replace(".",",").replace("¤",".")+" "+cc
 def percent(x):
     if not numeric(x):return "N/D"
@@ -435,10 +436,11 @@ def report_pdf(record, extra, target, financial=None):
     reference_label = "Referencia del estudio"
     if reference_date:
         reference_label += " · " + reference_date
+    implied = record.get("targetBasis")=="implied_from_cagr"
     kpis = [
         ("Dictamen",(extra or {}).get("verdict")),
         (reference_label,amount(reference,cc) if numeric(reference) else None),
-        ("Objetivo central · ejercicio 2031",amount(record["baseTarget"],cc) if numeric(record.get("baseTarget")) else None),
+        ("Precio central implícito · ejercicio 2031" if implied else "Objetivo central · ejercicio 2031",amount(record["baseTarget"],cc) if numeric(record.get("baseTarget")) else None),
         ("Tasa anual central",percent(record["baseCagr"]) if numeric(record.get("baseTarget")) and numeric(record.get("baseCagr")) else None),
         ("Entrada teórica para 15 %",amount(record["priceFor15"],cc) if numeric(record.get("priceFor15")) else None),
     ]
@@ -465,7 +467,7 @@ def report_pdf(record, extra, target, financial=None):
     has_targets = any(numeric(target) for _,target,_ in cases)
     if has_targets:
         para("La tasa anual compuesta (CAGR) es el cambio medio anual equivalente entre la referencia histórica y el objetivo. Los escenarios representan hipótesis del estudio.")
-        story.append(report_table(["ESCENARIO","OBJETIVO POR ACCIÓN","TASA ANUAL"],
+        story.append(report_table(["ESCENARIO","PRECIO IMPLÍCITO POR ACCIÓN" if implied else "OBJETIVO POR ACCIÓN","TASA ANUAL"],
                                   [(label,amount(target,cc),percent(rate)) for label,target,rate in cases],s))
         drawing=chart(record)
         if drawing:
@@ -492,7 +494,7 @@ def report_pdf(record, extra, target, financial=None):
         story.append(report_table(["ESCENARIO","TASA ANUAL"],
                                   [(label,percent(rate)) for label,_,rate in cases],s))
     else:
-        para("El expediente público carece de precios objetivo y tasas anuales acreditadas.","small")
+        para("El expediente público carece de precios objetivo y tasas anuales acreditadas para 2031.","small")
     heading("6. Riesgos e invalidación")
     for item in editorial.get("risks") or editorial_items((extra or {}).get("risks") or record.get("risks") or "Pendiente de documentar"):
         para("• "+item)

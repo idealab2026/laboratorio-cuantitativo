@@ -7,6 +7,7 @@ const money=(v,r)=>num(v)?fmt(v)+(r.currency?" "+esc(r.currency):""):"N/D";
 const date=v=>typeof v==="string"&&(/^\d{4}-\d{2}-\d{2}$/.test(v)||v==="");
 const TITLES=["ticker","company","theme","lastReview","studyDate","market","currency","priceDate","earningsRecord","thesisStatus","valuationStatus","summary","drivers","risks"];
 const AMOUNTS=["recordedPrice","referencePrice","bearCagr","baseCagr","bullCagr","bearTarget","baseTarget","bullTarget","priceFor15"];
+const OPTIONAL_FIELDS=new Set(["editorial","referenceDate","targetBasis"]);
 const PRIVATE=/(?:https?:\/\/|[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}|github_pat_|ghp_|refresh_token|private_key|iban)/i;
 const EDITORIAL_TEXT=["opening","business","financial","valuation","monitoring","conclusion"];
 const EDITORIAL_LISTS=["drivers","risks"];
@@ -29,7 +30,7 @@ export function verifyPublicTheses(doc){
   throw Error("Catálogo publicado ausente o alterado");
  const ids=new Set();
  for(const r of doc.records){
-  if(!r||Object.keys(r).filter(key=>key!=="editorial"&&key!=="referenceDate").sort().join("|")!==[...TITLES,...AMOUNTS].sort().join("|")||
+  if(!r||Object.keys(r).filter(key=>!OPTIONAL_FIELDS.has(key)).sort().join("|")!==[...TITLES,...AMOUNTS].sort().join("|")||
      !/^[A-Z0-9]{1,8}(?:\.[A-Z]{1,3})?$/.test(r.ticker||"")||ids.has(r.ticker))
    throw Error("Identidad de tesis no válida");
   ids.add(r.ticker);
@@ -48,6 +49,9 @@ export function verifyPublicTheses(doc){
    if(r[key]!==null&&r[key]<0)throw Error("Cotización negativa");
   if(Object.hasOwn(r,"referenceDate")&&(!r.referenceDate||!date(r.referenceDate)||!num(r.referencePrice)||!r.currency))
    throw Error("Referencia del estudio sin un precio y fecha válidos");
+  if(Object.hasOwn(r,"targetBasis")&&(r.targetBasis!=="implied_from_cagr"||
+     !r.referenceDate||!["bearTarget","baseTarget","bullTarget","bearCagr","baseCagr","bullCagr"].every(key=>num(r[key]))))
+   throw Error("Objetivos implícitos sin datos de origen completos");
   if(r.recordedPrice!==null&&(!r.priceDate||!r.currency))
    throw Error("Precio histórico sin fecha o divisa");
  }
