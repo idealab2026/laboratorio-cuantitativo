@@ -106,6 +106,19 @@ body.midas-thesis-mode #app{margin-top:26px}
 .thesis-report .thesis-source-body .thesis-source-frontmatter{font:650 12px/1.6 system-ui,-apple-system,sans-serif;color:#69819a;text-transform:none;letter-spacing:.03em;margin:3px 0;white-space:normal}
 .thesis-report .thesis-source-body .thesis-source-frontmatter.thesis-source-cover-title{font:800 19px/1.5 Georgia,"Times New Roman",serif;color:#16385c;margin:7px 0 5px}
 
+.thesis-report[data-thesis="SYM"] .thesis-report-table,
+.thesis-report[data-thesis="SYM"] .thesis-scenario-table-wrap table{min-width:0;table-layout:fixed}
+.thesis-report[data-thesis="SYM"] .thesis-scenario-table-wrap thead th:first-child{width:34%}
+.thesis-report[data-thesis="SYM"] .thesis-scenario-table-wrap thead th:not(:first-child),
+.thesis-report[data-thesis="SYM"] .thesis-scenario-table-wrap td{text-align:right;font-variant-numeric:tabular-nums}
+.thesis-report[data-thesis="SYM"] .thesis-scenario-table-wrap tr>:nth-child(3){background:#eaf1f7}
+@media(max-width:600px){
+ .thesis-report[data-thesis="SYM"] .thesis-report-table th,.thesis-report[data-thesis="SYM"] .thesis-report-table td,
+ .thesis-report[data-thesis="SYM"] .thesis-scenario-table-wrap th,.thesis-report[data-thesis="SYM"] .thesis-scenario-table-wrap td{padding:8px 6px}
+ .thesis-report[data-thesis="SYM"] .thesis-report-table th{text-transform:none;letter-spacing:normal}
+ .thesis-report[data-thesis="SYM"] .thesis-report-table th:nth-child(3){width:46%}
+ .thesis-report[data-thesis="SYM"] .thesis-scenario-table-wrap caption{padding:10px 9px}
+}
 
 /* Structured editorial facts: scenario matrices, investment merits, risks and
    catalysts extracted only from explicitly labelled source paragraphs. */
