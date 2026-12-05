@@ -168,7 +168,7 @@ test("Competition uses accessible sortable headers, shares ordering with export 
  }
  assert.ok(s.includes('data-action="full-column"'));
  assert.ok(s.includes('aria-sort="'));
- assert.ok(s.includes('sortFullCompetitionRows([...existing,...gs,...proposals]'));
+ assert.ok(s.includes('sortFullCompetitionRows([...existing,...gs,...debateRows,...proposals]'));
  assert.ok(s.includes('...sortedFullRosterRows().map('));
  assert.ok(s.includes('document.querySelector("#full-rows")?.closest(".table-scroll")'));
  assert.ok(s.includes('if(e.target.id==="full-query")'));
@@ -284,7 +284,7 @@ test("Comparability explanation opens on hover, keyboard focus and in mobile sor
  assert.ok(css.includes(".full-competition-table{overflow:visible}"));
 });
 
-test('Debate Alpha report stays separate from competition and discloses recovered closes', async()=>{
+test('Debate Alpha report discloses recovered closes and validates its benchmark', async()=>{
  const {debatePaperRecord}=await import('../src/competition-roster.mjs');
  const d={schema:'idealab_debate_public_v1',status:'paper',ledger_sha256:'a'.repeat(64),
   initial_capital:100000,last_session:'2026-12-01',positions:0,fills:0,pending_targets:0,
@@ -299,4 +299,31 @@ test('Debate Alpha report stays separate from competition and discloses recovere
   first_session:'2026-11-30',last_session:'2026-12-01',history:[{date:'2026-11-30',nav:100000},{date:'2026-12-01',nav:102000}]};
  assert.ok(Math.abs(debatePaperRecord({...d,benchmark:b}).benchmark.return_pct-2)<1e-8);
  assert.throws(()=>debatePaperRecord({...d,benchmark:{...b,last_session:'2026-12-02'}}));
+});
+
+
+test('Debate waits for a verified forward close and never ranks historical cash marks', async()=>{
+ const {debatePaperRecord,debateCompetitionRow}=await import('../src/competition-roster.mjs');
+ const candidate={id:'IL-R002',name:'Debate Alpha',group:'Comité'};
+ const base={schema:'idealab_debate_public_v1',status:'paper',ledger_sha256:'a'.repeat(64),
+  initial_capital:100000,last_session:'2026-12-04',positions:0,fills:0,pending_targets:0,
+  history:[{date:'2026-12-04',nav:100000,cash:100000,positions:0,recovered_close_only:false}]};
+ const plan={status:'awaiting_first_close',target_session:'2026-12-07',decision_issued_at_utc:'2026-12-05T13:26:15Z',
+  first_session:null,history:[],return_pct:null,day_return_pct:null,initial_capital:100000,
+  comparison_eligible:false,scientific_validation:false};
+ const pending=debateCompetitionRow(candidate,debatePaperRecord({...base,forward_competition:plan}));
+ assert.ok(pending.record.activity.includes('2026-12-07'));
+ assert.equal(pending.record.return_pct,null);
+ assert.equal(paperLeaderboard([pending]),null);
+ assert.throws(()=>debatePaperRecord({...base,forward_competition:{...plan,return_pct:0}}));
+ const close={date:'2026-12-07',nav:100000,cash:100000,positions:0,recovered_close_only:false};
+ const actual={...base,last_session:close.date,history:[...base.history,close]};
+ const proof={...plan,status:'paper_active',first_session:close.date,history:[{date:close.date,nav:100000,recovered_close_only:false}],return_pct:0,day_return_pct:0};
+ const active=debateCompetitionRow(candidate,debatePaperRecord({...actual,forward_competition:proof}));
+ assert.equal(active.record.return_pct,0);
+ assert.equal(active.record.first_session,'2026-12-07');
+ assert.equal(active.record.comparison.eligible,false);
+ assert.equal(paperLeaderboard([active]).id,'IL-R002');
+ assert.throws(()=>debatePaperRecord({...actual,forward_competition:{...proof,history:[{...proof.history[0],nav:100001}]}}));
+ assert.throws(()=>debatePaperRecord({...actual,forward_competition:{...proof,history:[{...proof.history[0],recovered_close_only:true}]}}));
 });

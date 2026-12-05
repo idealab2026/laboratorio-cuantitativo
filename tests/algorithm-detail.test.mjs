@@ -766,7 +766,7 @@ test("Competition view defaults to active lifecycle tab with three filtered, ord
  ])assert.ok(site.includes(expected),"Missing lifecycle functionality: "+expected);
  assert.ok(css.includes(".competition-lifecycle-tabs"));
  assert.ok(css.includes(".competition-phase-notice"));
- assert.ok(site.includes("sortFullCompetitionRows([...existing,...gs,...proposals]"),
+ assert.ok(site.includes("sortFullCompetitionRows([...existing,...gs,...debateRows,...proposals]"),
   "Sorting still applies only to the current filtered rows");
  assert.ok(site.includes("fullRosterRows()"),"Keep existing columns and profile links");
 });

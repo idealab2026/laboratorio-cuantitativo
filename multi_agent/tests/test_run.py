@@ -5,7 +5,7 @@ from datetime import date, datetime, timedelta, timezone
 from unittest.mock import patch
 
 from multi_agent.run import (advance, blank, validate, committee, freeze_open, settle_open,
-                             step, sha, CONFIG_SHA, public_report, benchmark_report)
+                             step, sha, CONFIG_SHA, public_report, benchmark_report, forward_competition_report)
 from scripts.operational_clock import clock_plan
 
 FRIDAY = "2026-11-06"
@@ -228,3 +228,48 @@ class BenchmarkTests(unittest.TestCase):
         changed["2026-11-09"]["bars"]["SPY"]["split"] = 2
         with self.assertRaisesRegex(ValueError, "corporate actions"):
             benchmark_report(book, loader=lambda root, day: changed[day])
+
+
+class ProspectiveCashParticipationTests(unittest.TestCase):
+    def setUp(self):
+        frames=[(day(i),frame(i,market=.96)) for i in range(5)]
+        self.source=frame(5,FRIDAY,market=.96)
+        frames.append((FRIDAY,self.source))
+        self.book=step(blank(),FRIDAY,self.source,frames,now=WEEKEND,target_session=MONDAY)
+        self.loader=lambda root,day:self.source
+        self.close_time=OPEN+timedelta(hours=9)
+
+    def test_waits_until_a_genuine_close_then_enters_at_cash_nav(self):
+        waiting=forward_competition_report(self.book,loader=self.loader)
+        self.assertEqual(waiting['status'],'awaiting_first_close')
+        self.assertIsNone(waiting['return_pct'])
+        self.assertEqual(waiting['target_session'],MONDAY)
+        self.assertEqual(waiting['history'],[])
+        marked=step(self.book,MONDAY,frame(6,MONDAY),now=self.close_time)
+        out=forward_competition_report(marked,loader=self.loader)
+        self.assertEqual(out['status'],'paper_active')
+        self.assertEqual(out['first_session'],MONDAY)
+        self.assertEqual(out['return_pct'],0)
+        self.assertEqual(len(out['history']),1)
+        self.assertEqual(marked['events'],[])
+        self.assertFalse(out['comparison_eligible'])
+        self.assertFalse(out['scientific_validation'])
+
+    def test_recovered_or_early_close_cannot_start_competition(self):
+        recovered=step(self.book,MONDAY,frame(6,MONDAY),now=self.close_time,recovery=True)
+        self.assertEqual(forward_competition_report(recovered,loader=self.loader)['status'],'awaiting_first_close')
+        early=step(self.book,MONDAY,frame(6,MONDAY),now=OPEN+timedelta(hours=1))
+        self.assertEqual(forward_competition_report(early,loader=self.loader)['status'],'awaiting_first_close')
+        bad=copy.deepcopy(self.source);bad['last_captured_at_utc']='2026-11-08T12:00:00+00:00'
+        self.assertIsNone(forward_competition_report(self.book,loader=lambda root,day:bad))
+        future=step(self.book,MONDAY,frame(6,MONDAY),now=self.close_time)
+        prior=OPEN-timedelta(minutes=1)
+        self.assertEqual(forward_competition_report(future,loader=self.loader,now=prior)['status'],'awaiting_first_close')
+
+    def test_no_fake_cash_admission_after_an_unrecorded_change(self):
+        marked=step(self.book,MONDAY,frame(6,MONDAY),now=self.close_time)
+        marked['history'][-1]['nav']=100001
+        marked['state_sha256']=sha(marked)
+        out=forward_competition_report(marked,loader=self.loader)
+        self.assertEqual(out['status'],'awaiting_first_close')
+        self.assertIsNone(out['return_pct'])
