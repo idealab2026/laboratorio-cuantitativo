@@ -177,8 +177,27 @@ if publication.exists():
             issues.append("Unapproved thesis publication contract")
         if re.search(r"https?://|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}|personal_[a-z0-9_]+",text,re.I):
             issues.append("Private links or origins in thesis publication")
-    except (OSError, ValueError, TypeError):
-        issues.append("Unreadable thesis publication")
+        # Only the owner-authorized document titles and individual Drive file IDs may
+        # sit in this inventory. The research records keep their existing link ban.
+        inventory = doc["official_documents"]
+        if set(inventory) != {"as_of", "records"} or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", inventory["as_of"]):
+            raise ValueError("Invalid archive date")
+        by_issuer = inventory["records"]
+        if not isinstance(by_issuer, dict) or set(by_issuer) - {row["ticker"] for row in doc["records"]}:
+            raise ValueError("Unknown issuer in official document inventory")
+        for documents in by_issuer.values():
+            if not isinstance(documents, list) or len(documents) > 250:
+                raise ValueError("Invalid document list")
+            seen = set()
+            for item in documents:
+                if set(item) != {"title", "drive_id"} or not re.fullmatch(r"[^@<>\x00-\x1f]{1,180}", item["title"]) or not item["title"].strip():
+                    raise ValueError("Invalid title or fields in official document inventory")
+                document_id = item["drive_id"]
+                if not re.fullmatch(r"[A-Za-z0-9_-]{20,100}", document_id) or document_id in seen:
+                    raise ValueError("Invalid or duplicate Drive file ID")
+                seen.add(document_id)
+    except (OSError, ValueError, TypeError, KeyError):
+        issues.append("Unreadable thesis publication or unsafe official document inventory")
 report_manifest=ROOT/"data/thesis-reports.json"
 if report_manifest.exists():
     try:

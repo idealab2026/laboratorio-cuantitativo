@@ -235,11 +235,11 @@ test("The thesis watchlist links the ticker and company name in a single issuer 
  const match=section.match(/const columns=\[([\s\S]*?)\];/);
  assert.ok(match);
  const names=[...match[1].matchAll(/\["([^"]+)","([^"]+)"\]/g)].map(x=>x[1]);
- assert.deepEqual(names,["company","market","bull","bear","base","entry","target","earnings","report"]);
+ assert.deepEqual(names,["company","market","bull","bear","base","entry","target","earnings","documents","report"]);
  const rec={ticker:"MSFT",company:"Microsoft",market:"NASDAQ",currency:"USD",theme:"Software"};
  const row={issuer:{ticker:"MSFT",company:"Microsoft",market:"NASDAQ",currency:"USD",sector:"Software"},screen:null};
  const html=publicThesisTableRows([row],new Map([["MSFT",rec]]),new Map(),null);
- assert.equal((html.match(/<td(?:\s|>)/g)||[]).length,9);
+ assert.equal((html.match(/<td(?:\s|>)/g)||[]).length,10);
  assert.match(html,/<td class="thesis-issuer-cell"><a class="thesis-issuer-identity" href="https:\/\/www\.tradingview\.com\/symbols\/NASDAQ-MSFT\/" target="_blank" rel="noopener noreferrer" aria-label="MSFT Microsoft en TradingView \(nueva pestaña\)"><strong class="thesis-issuer-ticker">MSFT<\/strong><span class="thesis-issuer-name">Microsoft<\/span><\/a><\/td>/);
  assert.doesNotMatch(html,/<iframe|embed-widget/);
  const css=readFileSync(new URL("../styles.css",import.meta.url),"utf8");
@@ -247,7 +247,7 @@ test("The thesis watchlist links the ticker and company name in a single issuer 
  assert.match(css,/\.thesis-issuer-cell\{overflow:hidden;text-align:left/);
  const withClose=publicThesisTableRows([row],new Map([["MSFT",rec]]),new Map(),null,
    new Map([["MSFT",{close:512.8,currency:"USD",session:"2026-11-04"}]]));
- assert.equal((withClose.match(/<td(?:\s|>)/g)||[]).length,9);
+ assert.equal((withClose.match(/<td(?:\s|>)/g)||[]).length,10);
  assert.match(withClose,/Cierre 2026-11-04/);
  assert.match(withClose,/Microsoft/);
 });
@@ -266,4 +266,22 @@ test("MIDAS displays IDEA LAB identity beside the title in a responsive one-row 
  assert.match(css,/\.midas-header-identity\{display:inline-flex;align-items:center/);
  assert.match(css,/@media\(max-width:650px\)\{\.midas-header-parent span\{display:none\}/);
  assert.doesNotMatch(part,/<button/);
+});
+
+test("Official document column matches the admitted issuers and builds individual restricted Drive links",async()=>{
+ const {verifyOfficialThesisDocuments,publicThesisTableRows}=await import("../src/public-theses.mjs");
+ const publication=JSON.parse(readFileSync(new URL("../data/public-theses.json",import.meta.url),"utf8"));
+ const records=new Map(publication.records.map(r=>[r.ticker,r]));
+ const allowed=new Set(records.keys());
+ const documents=verifyOfficialThesisDocuments(publication.official_documents,allowed);
+ assert.deepEqual(new Set(documents.keys()),allowed);
+ const sample=records.get("NAUT");
+ const row={issuer:sample,screen:null};
+ const html=publicThesisTableRows([row],records,new Map(),null,new Map(),documents);
+ assert.match(html,/class="thesis-document-cell"><details/);
+ assert.equal((html.match(/https:\/\/drive\.google\.com\/file\/d\//g)||[]).length,documents.get("NAUT").length);
+ assert.match(html,/Transcripción oficial de la presentación de la combinación ARYA/);
+ const corrupted=structuredClone(publication.official_documents);
+ corrupted.records.NAUT[0].drive_id+="?resourcekey=unexpected";
+ assert.throws(()=>verifyOfficialThesisDocuments(corrupted,allowed),/enlace de Drive no autorizado/);
 });
