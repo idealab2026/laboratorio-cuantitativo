@@ -379,6 +379,28 @@ test("KVUE entry survives corporate conversion and displays at price/date on cha
  assert.ok(!html.includes("audit-sell-dot"),"Merger is not a sale");
  const invalid=structuredClone(doc);invalid.tracks["IL-012"].sessions[2].actions[0].price=25;
  assert.throws(()=>verifyOperationsAudit(withAuditCoverage(invalid)),"Corporate action must never have sell price");
+ const cash=structuredClone(doc);
+ const cashSession=cash.tracks["IL-012"].sessions[2];
+ cashSession.actions=[{...cashSession.actions[0],successor_ticker:null,
+  successor_quantity:null,receivable_cash:2257.90,reason:"Conversión íntegra en efectivo"}];
+ assert.equal(verifyOperationsAudit(withAuditCoverage(cash)).count,64);
+ const cashHtml=renderOperationsAudit(cash,"IL-012","KVUE");
+ assert.ok(cashHtml.includes("KVUE → efectivo"));
+ assert.ok(cashHtml.includes("Conversión → efectivo"));
+ assert.ok(!cashHtml.includes("audit-sell-dot"));
+ const {buildSessionActionColumns}=await import("../src/operations-audit.mjs");
+ const column=buildSessionActionColumns(cash.tracks["IL-012"]).at(-1);
+ assert.deepEqual(column.corporate,["KVUE → efectivo"]);
+ assert.deepEqual(column.sells,[]);
+ for(const mutation of [
+  a=>a.successor_quantity=10,
+  a=>a.successor_ticker="KMB",
+  a=>a.receivable_cash=0
+ ]){
+  const bad=structuredClone(cash);
+  mutation(bad.tracks["IL-012"].sessions[2].actions[0]);
+  assert.throws(()=>verifyOperationsAudit(withAuditCoverage(bad)));
+ }
 });
 test("Every recorded order without recoverable fill price is still visible on its execution date",async()=>{
  const {renderOperationsAudit}=await import("../src/operations-audit.mjs");
