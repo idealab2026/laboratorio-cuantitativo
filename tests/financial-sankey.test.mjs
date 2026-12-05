@@ -63,13 +63,17 @@ test("SYM renders the audited FY2026 income statement reconciled to its SEC fili
  assert.equal(p.operating_income,100.226);
  assert.equal(p.net_income,132.788);
  assert.deepEqual(p.revenue_sources.map(x=>x.value),[2618.237,51.574,135.098]);
- assert.deepEqual(p.expenses.map(x=>x.value),[2184.875,175.813,335.88,8.115]);
+ assert.deepEqual(p.expenses.map(x=>x.value),[2184.875,175.813,343.995]);
  assert.match(p.source.url,/\b000183724026000049\/sym-20260926\.htm$/);
  const html=renderFinancialSankey(sym);
  assert.match(html,/<svg role="img"/);
  assert.match(html,/100,226 M USD/);
  assert.match(html,/Servicios operativos/);
- assert.match(html,/Reestructuración/);
+ assert.match(html,/reestructuración/);
+ const labels=[...html.matchAll(/class="financial-sankey-name" x="951" y="([0-9.]+)"/g)]
+  .map(match=>Number(match[1]));
+ assert.equal(labels.length,4);
+ assert.ok(labels.slice(1).every((y,i)=>y-labels[i]>=34));
  assert.doesNotMatch(html,/Desglose oficial pendiente/);
 });
 
