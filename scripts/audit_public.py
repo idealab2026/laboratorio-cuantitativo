@@ -185,6 +185,7 @@ if publication.exists():
         by_issuer = inventory["records"]
         if not isinstance(by_issuer, dict) or set(by_issuer) - {row["ticker"] for row in doc["records"]}:
             raise ValueError("Unknown issuer in official document inventory")
+        archive_ids = set()
         for documents in by_issuer.values():
             if not isinstance(documents, list) or len(documents) > 250:
                 raise ValueError("Invalid document list")
@@ -196,6 +197,11 @@ if publication.exists():
                 if not re.fullmatch(r"[A-Za-z0-9_-]{20,100}", document_id) or document_id in seen:
                     raise ValueError("Invalid or duplicate Drive file ID")
                 seen.add(document_id)
+                archive_ids.add(document_id)
+        types = doc["official_document_types"]
+        document_types = {"quarterly", "annual", "half-year", "transcript", "earnings", "presentation", "other"}
+        if not isinstance(types, dict) or set(types) != archive_ids or any(t not in document_types for t in types.values()):
+            raise ValueError("Invalid official document categories")
     except (OSError, ValueError, TypeError, KeyError):
         issues.append("Unreadable thesis publication or unsafe official document inventory")
 report_manifest=ROOT/"data/thesis-reports.json"

@@ -37,27 +37,47 @@ export function verifyPublicTheses(doc){
  return {count:doc.records.length,withCagr:doc.records.filter(r=>r.baseCagr!==null).length,withPrice:doc.records.filter(r=>r.recordedPrice!==null).length};
 }
 
-export function verifyOfficialThesisDocuments(doc,allowedTickers){
+const DOCUMENT_TYPES=[
+ ["quarterly","Trimestrales","10-Q e informes trimestrales equivalentes"],
+ ["annual","Anuales","10-K e informes anuales equivalentes"],
+ ["half-year","Semestrales","Informes semestrales"],
+ ["transcript","Transcripciones","Transcripciones y preguntas y respuestas"],
+ ["earnings","Resultados","Comunicados de resultados"],
+ ["presentation","Presentaciones","Presentaciones oficiales"],
+ ["other","Otros","Otros documentos oficiales"]
+];
+const DOCUMENT_TYPE_IDS=new Set(DOCUMENT_TYPES.map(([type])=>type));
+
+export function verifyOfficialThesisDocuments(doc,allowedTickers,types){
  if(doc===undefined)return new Map();
  if(!doc||Object.keys(doc).sort().join("|")!=="as_of|records"||
     !/^\d{4}-\d{2}-\d{2}$/.test(doc.as_of)||!doc.records||
     typeof doc.records!=="object"||Array.isArray(doc.records))
   throw Error("Inventario de documentación oficial no válido");
+ if(types!==undefined&&(!types||typeof types!=="object"||Array.isArray(types)))
+  throw Error("Clasificación documental no válida");
  const inventory=new Map();
+ const classifiedIds=new Set();
  for(const [ticker,files] of Object.entries(doc.records)){
   if(!allowedTickers.has(ticker)||!Array.isArray(files)||files.length>250)
    throw Error("Emisor o inventario documental no autorizado");
   const ids=new Set();
-  for(const file of files){
+  const classified=files.map(file=>{
    if(!file||Object.keys(file).sort().join("|")!=="drive_id|title"||
       typeof file.title!=="string"||!file.title.trim()||file.title.length>180||
       PRIVATE.test(file.title)||/[@<>\u0000-\u001f]/.test(file.title)||
       typeof file.drive_id!=="string"||!/^[A-Za-z0-9_-]{20,100}$/.test(file.drive_id)||ids.has(file.drive_id))
     throw Error("Documento oficial o enlace de Drive no autorizado");
    ids.add(file.drive_id);
-  }
-  inventory.set(ticker,files);
+   const type=types===undefined?"other":types[file.drive_id];
+   if(!DOCUMENT_TYPE_IDS.has(type))throw Error("Tipo documental no válido");
+   classifiedIds.add(file.drive_id);
+   return {...file,type};
+  });
+  inventory.set(ticker,classified);
  }
+ if(types!==undefined&&Object.keys(types).length!==classifiedIds.size)
+  throw Error("Clasificación con documentos ajenos al inventario");
  return inventory;
 }
 
@@ -155,12 +175,22 @@ function thesisIssuerIdentity({ticker,company,market}){
 }
 
 function thesisDocumentList(ticker,files){
- if(!files?.length)return "Sin archivos";
- return '<details class="thesis-document-list"><summary aria-label="Documentación oficial de '+esc(ticker)+
-  '">Ver '+files.length+(files.length===1?" archivo":" archivos")+'</summary>'+
-  '<p>Acceso según tus permisos de Drive.</p><ul>'+
-  files.map(({title,drive_id})=>'<li><a href="https://drive.google.com/file/d/'+encodeURIComponent(drive_id)+
-   '/view" target="_blank" rel="noopener noreferrer">'+esc(title)+'</a></li>').join("")+'</ul></details>';
+ if(!files?.length)return "Sin enlaces";
+ const groups=DOCUMENT_TYPES.map(([type,label,description])=>({
+  id:"thesis-documents-"+esc(ticker)+"-"+type,label,description,
+  files:files.filter(file=>file.type===type)
+ })).filter(group=>group.files.length);
+ const tabs=groups.map(({id,label,description},i)=>
+  '<button type="button" role="tab" data-action="thesis-document-tab" id="'+id+'-tab" aria-controls="'+id+
+  '" aria-selected="'+(i===0)+'" tabindex="'+(i===0?0:-1)+'" title="'+esc(description)+'">'+esc(label)+'</button>').join("");
+ const panels=groups.map(({id,files:documents},i)=>
+  '<div role="tabpanel" id="'+id+'" aria-labelledby="'+id+'-tab"'+(i===0?"":" hidden")+'><ul>'+
+  documents.map(({title,drive_id})=>'<li><a href="https://drive.google.com/file/d/'+encodeURIComponent(drive_id)+
+   '/view" target="_blank" rel="noopener noreferrer">'+esc(title)+'</a></li>').join("")+'</ul></div>').join("");
+ const count=files.length+(files.length===1?" archivo":" archivos");
+ return '<details class="thesis-document-list"><summary aria-label="Documentación oficial de '+esc(ticker)+', '+count+'">Ver '+count+'</summary>'+
+  '<p>Acceso según tus permisos de Drive.</p><div class="thesis-document-tabs" role="tablist" aria-label="Tipo de documento de '+
+  esc(ticker)+'">'+tabs+'</div>'+panels+'</details>';
 }
 
 export function publicThesisTableRows(rows,records,local,selected,verifiedCloses=new Map(),officialDocuments=new Map()){

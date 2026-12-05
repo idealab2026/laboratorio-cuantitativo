@@ -835,8 +835,12 @@ p{line-height:1.6;text-align:justify;text-align-last:left;hyphens:auto}p.lead{co
 .thesis-document-list summary{cursor:pointer;color:var(--navy);font-weight:750}
 .thesis-document-list summary:hover{text-decoration:underline}
 .thesis-document-list summary:focus-visible{outline:2px solid #285e91;outline-offset:3px}
-.thesis-document-list p{margin:6px 0;color:#586b82;font-size:.67rem}
-.thesis-document-list ul{margin:0;padding:0;list-style:none;max-height:14rem;overflow:auto;overscroll-behavior:contain}
+.thesis-document-list p{margin:6px 0;color:#586b82;font-size:.67rem;text-align:left}
+.thesis-document-tabs{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 8px}
+.thesis-document-tabs button{border:1px solid var(--line);border-radius:4px;background:var(--white);color:var(--text);cursor:pointer;padding:4px 6px;max-width:100%;line-height:1.2;font-size:.67rem;font-weight:650}
+.thesis-document-tabs button:hover{border-color:#7294b5}
+.thesis-document-tabs button[aria-selected="true"]{background:var(--paper);border-color:#285e91;color:var(--navy);font-weight:750}
+.thesis-document-list ul{margin:0;padding:0;list-style:none;max-height:10rem;overflow:auto;overscroll-behavior:contain}
 .thesis-document-list li+li{margin-top:5px}
 .thesis-document-list a{display:block;color:#154674;overflow-wrap:anywhere}
 .thesis-public-table th .table-sort{white-space:normal;line-height:1.3;overflow-wrap:normal}

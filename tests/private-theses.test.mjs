@@ -273,7 +273,8 @@ test("Official document column matches the admitted issuers and builds individua
  const publication=JSON.parse(readFileSync(new URL("../data/public-theses.json",import.meta.url),"utf8"));
  const records=new Map(publication.records.map(r=>[r.ticker,r]));
  const allowed=new Set(records.keys());
- const documents=verifyOfficialThesisDocuments(publication.official_documents,allowed);
+ const types=publication.official_document_types;
+ const documents=verifyOfficialThesisDocuments(publication.official_documents,allowed,types);
  assert.deepEqual(new Set(documents.keys()),allowed);
  const sample=records.get("NAUT");
  const row={issuer:sample,screen:null};
@@ -281,6 +282,17 @@ test("Official document column matches the admitted issuers and builds individua
  assert.match(html,/class="thesis-document-cell"><details/);
  assert.equal((html.match(/https:\/\/drive\.google\.com\/file\/d\//g)||[]).length,documents.get("NAUT").length);
  assert.match(html,/Transcripción oficial de la presentación de la combinación ARYA/);
+ const counts=entries=>Object.fromEntries([...new Set(entries.map(file=>file.type))].map(type=>[type,entries.filter(file=>file.type===type).length]));
+ assert.deepEqual(counts(documents.get("NAUT")),{other:18,quarterly:20,annual:6,earnings:22,presentation:1,transcript:1});
+ assert.deepEqual(counts(documents.get("ADBE")),{quarterly:12,annual:3,transcript:15});
+ assert.match(html,/id="thesis-documents-NAUT-quarterly-tab" aria-controls="thesis-documents-NAUT-quarterly" aria-selected="true"/);
+ assert.match(html,/id="thesis-documents-NAUT-annual" aria-labelledby="thesis-documents-NAUT-annual-tab" hidden/);
+ assert.equal((html.match(/role="tab"/g)||[]).length,6);
+ assert.doesNotMatch(html,/aria-label="Tipo de documento de NAUT"[^]*>Semestrales</);
+ const anonymousDoc=publication.official_documents.records.NAUT[0];
+ assert.equal(verifyOfficialThesisDocuments(publication.official_documents,allowed).get("NAUT")[0].type,"other");
+ assert.throws(()=>verifyOfficialThesisDocuments(publication.official_documents,allowed,{...types,[anonymousDoc.drive_id]:"unknown"}),/Tipo documental/);
+ assert.throws(()=>verifyOfficialThesisDocuments(publication.official_documents,allowed,{...types,unknown:"other"}),/ajenos al inventario/);
  const corrupted=structuredClone(publication.official_documents);
  corrupted.records.NAUT[0].drive_id+="?resourcekey=unexpected";
  assert.throws(()=>verifyOfficialThesisDocuments(corrupted,allowed),/enlace de Drive no autorizado/);
