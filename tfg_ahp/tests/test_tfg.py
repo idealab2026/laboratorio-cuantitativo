@@ -26,6 +26,22 @@ def price_frame(dates, opens, closes):
 
 
 class TfgSignalTests(unittest.TestCase):
+    def test_tfg_live_panel_excludes_only_suspended_symbols(self):
+        symbols = ["AES", "TECH"] + [f"X{i:03d}" for i in range(350)]
+        dates = pd.bdate_range(end="2026-12-04", periods=280)
+        frame = price_frame(dates, np.ones(280), np.ones(280))
+        with patch.object(data, "eligible_session", return_value="2026-12-04"), \
+             patch.object(data, "load_universe", return_value=(symbols, {})), \
+             patch.object(data, "_extract_download", return_value=frame), \
+             patch("yfinance.download", return_value=None) as vendor:
+            panel, _, usable, failures, _ = data.live_panel({"benchmark_tickers": ["SPY"]}, "unused")
+        requested = {ticker for call in vendor.call_args_list for ticker in call.args[0]}
+        self.assertNotIn("AES", requested)
+        self.assertNotIn("TECH", requested)
+        self.assertIn("SPY", panel)
+        self.assertEqual(len(usable), 350)
+        self.assertEqual(failures["TECH"], "listing_suspended_corporate_action")
+
     def test_literal_tfg_rsi_counts_up_days_not_return_magnitude(self):
         up = pd.Series(np.arange(1.0, 31.0))
         down = pd.Series(np.arange(31.0, 1.0, -1.0))

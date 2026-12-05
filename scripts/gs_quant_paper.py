@@ -335,7 +335,8 @@ def run(now=None):
     if any(datetime.fromisoformat(s["last_captured_at_utc"].replace("Z","+00:00"))>now
            for s in snapshots): raise ValueError("Snapshot unavailable at decision time")
     panel=panel_from_snapshots(snapshots,universe)
-    hashes=[{"session":d,"sha256":s["effective_sha256"]} for d,s in zip(dates,snapshots)]
+    hashes=[{"session":d,"sha256":s["effective_sha256"],"view_sha256":s["view_sha256"]}
+            for d,s in zip(dates,snapshots)]
     state=json.loads(STATE.read_text())
     validate(state)
     updated=copy.deepcopy(state)

@@ -19,6 +19,24 @@ import run as weekly_runner
 
 
 class WeeklyFeatureTests(unittest.TestCase):
+    def test_weekly_live_panel_excludes_only_suspended_symbols(self):
+        import data as source
+        symbols = ["AES", "TECH"] + [f"X{i:03d}" for i in range(350)]
+        index = pd.bdate_range(end="2026-12-04", periods=280)
+        frame = pd.DataFrame({"open": 1., "high": 1., "low": 1., "close": 1., "volume": 1.}, index=index)
+        config = {"benchmark_tickers": ["SPY"], "feature_min_history_days": 1}
+        with patch.object(source, "eligible_session", return_value="2026-12-04"), \
+             patch.object(source, "load_universe", return_value=(symbols, {})), \
+             patch.object(source, "_extract_download", return_value=frame), \
+             patch("yfinance.download", return_value=None) as vendor:
+            panel, _, usable, failures, _ = source.live_panel(config, "unused")
+        requested = {ticker for call in vendor.call_args_list for ticker in call.args[0]}
+        self.assertNotIn("AES", requested)
+        self.assertNotIn("TECH", requested)
+        self.assertIn("SPY", panel)
+        self.assertEqual(len(usable), 350)
+        self.assertEqual(failures["AES"], "listing_suspended_corporate_action")
+
     def test_features_never_use_future_target(self):
         dates = pd.bdate_range("2023-01-02", periods=650)
         panel = {}

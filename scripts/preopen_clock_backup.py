@@ -34,14 +34,17 @@ def decision(now, market, source, health, lock, runs):
     missing = source.get("missing_symbols")
     base = source.get("sha256")
     effective = source.get("effective_sha256")
+    view = source.get("view_sha256")
     if (source.get("status") != "snapshot_verified" or
             source.get("expected_session") != previous or
             not isinstance(missing, list) or "SPY" in missing or
             not isinstance(base, str) or len(base) != 64 or
-            not isinstance(effective, str) or len(effective) != 64):
+            not isinstance(effective, str) or len(effective) != 64 or
+            not isinstance(view, str) or len(view) != 64):
         return "source_not_verified"
     if (health.get("status") != "snapshot_verified" or health.get("expected_session") != previous or
-            health.get("sha256") != base or health.get("effective_sha256") != effective):
+            health.get("sha256") != base or health.get("effective_sha256") != effective or
+            health.get("view_sha256") != view):
         return "pipeline_health_not_current"
     if lock is not None:
         if not isinstance(lock, dict) or not isinstance(lock.get("session"), str):

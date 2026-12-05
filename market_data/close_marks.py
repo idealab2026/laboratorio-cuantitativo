@@ -18,7 +18,7 @@ def directory(root,day):
 
 def load_marks(root,day):
     effective=load_effective(root,day)
-    result={};hashes=[]
+    result={};hashes=[];seen=set()
     for path in sorted(directory(root,day).glob("*.json")):
         doc=json.loads(path.read_text())
         if (set(doc)!={"schema","session","base_sha256","captured_at_utc","marks","evidence","sha256"} or
@@ -32,10 +32,13 @@ def load_marks(root,day):
             raise ValueError("Passive mark predates source capture")
         for symbol,mark in doc["marks"].items():
             receipt=doc["evidence"][symbol]
-            if (symbol not in effective["base"]["requested_symbols"] or symbol in result or
+            if (symbol not in effective["base"]["requested_symbols"] or symbol in seen or
                 receipt.get("method")!=CLOSE or receipt.get("session")!=day or
                 receipt.get("provider_symbol")!=provider_symbol(symbol,day) or reconstruct(receipt)!=mark):
                 raise ValueError("Unverified or duplicate passive mark")
+            seen.add(symbol)
+            if symbol in effective["unavailable_symbols"]:
+                continue
             result[symbol]=mark
         hashes.append(doc["sha256"])
     return result,hashes,effective
@@ -43,6 +46,8 @@ def load_marks(root,day):
 
 def append_marks(root,day,marks,evidence,*,captured_at_utc):
     existing,_,effective=load_marks(root,day)
+    if set(marks) & set(effective["unavailable_symbols"]):
+        raise ValueError("Suspended security cannot be restored as a closing mark")
     if not marks or set(marks)!=set(evidence) or not set(marks)<=set(effective["missing"])-set(existing):
         raise ValueError("Close marks must address genuinely missing observations")
     for symbol,mark in marks.items():
@@ -74,5 +79,5 @@ def passive_marks(root,day):
     """Only this explicitly passive API merges close marks; canonical OHLC does not."""
     marks,hashes,effective=load_marks(root,day)
     return {**marks,**effective["bars"]},{"snapshot_sha256":effective["base"]["sha256"],
-        "effective_sha256":effective["effective_sha256"],"closing_mark_hashes":hashes,
+        "effective_sha256":effective["effective_sha256"],"view_sha256":effective["view_sha256"],"closing_mark_hashes":hashes,
         "closing_mark_scope":"passive_nav_only"}

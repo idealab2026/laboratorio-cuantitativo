@@ -14,9 +14,9 @@ class PreopenClockBackupTests(unittest.TestCase):
         self.opening = datetime(2026, 12, 4, 14, 30, tzinfo=timezone.utc)
         self.market = {"session": "2026-12-04", "previous": "2026-12-03", "open": self.opening}
         self.source = {"status": "snapshot_verified", "expected_session": "2026-12-03", "missing_symbols": ["AES"],
-                       "sha256": "a" * 64, "effective_sha256": "b" * 64}
+                       "sha256": "a" * 64, "effective_sha256": "b" * 64, "view_sha256": "c" * 64}
         self.health = {"status": "snapshot_verified", "expected_session": "2026-12-03",
-                       "sha256": "a" * 64, "effective_sha256": "b" * 64}
+                       "sha256": "a" * 64, "effective_sha256": "b" * 64, "view_sha256": "c" * 64}
         self.now = self.opening - timedelta(minutes=70)
 
     def evaluate(self, *, now=None, market=None, source=None, health=None, lock=None, runs=None):
@@ -27,6 +27,7 @@ class PreopenClockBackupTests(unittest.TestCase):
 
     def test_only_verified_preopen_with_no_plan_or_active_clock_wakes(self):
         self.assertEqual(self.evaluate(), "wake")
+        self.assertEqual(self.evaluate(health={**self.health, "view_sha256": "d" * 64}), "pipeline_health_not_current")
         self.assertEqual(self.evaluate(lock={"session": "2026-12-04"}), "preopen_lock_exists")
         for status in ("queued", "in_progress", "waiting", "pending", "requested", "unknown"):
             with self.subTest(status=status):

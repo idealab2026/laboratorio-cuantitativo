@@ -643,9 +643,12 @@ def _dated_bar(frame, session, ticker):
 
 
 def fetch_live(config, session, previous, symbols, required=()):
+    from market_data.revisions import unavailable_symbols
     start = (datetime.fromisoformat(session) - timedelta(days=config["execution"]["history_calendar_days"])).date().isoformat()
     end = (datetime.fromisoformat(session) + timedelta(days=1)).date().isoformat()
     frames = market._download(symbols + [config["benchmark_ticker"]], start, end, allow_missing=True)
+    frames = {ticker: frame for ticker, frame in frames.items()
+              if ticker not in unavailable_symbols(session)}
     # Historical signal panels remain independent; all RAW daily marks share
     # exactly the same persisted source, without a consumer-side re-extraction.
     today, _common_diagnostic = canonical_ohlc(

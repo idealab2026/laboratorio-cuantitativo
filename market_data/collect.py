@@ -164,7 +164,7 @@ def recover_missing(session=None):
             return {"status": "session_not_eligible"}
         session = when[0]
     effective = load_effective(SNAPSHOTS, session)
-    missing = sorted(effective["missing"])
+    missing = sorted(set(effective["missing"]) - set(effective["unavailable_symbols"]))
     if not missing:
         return {"status": "no_missing_bars", "session": session}
     found, failures = collect(session, missing, include_benchmark=False,
