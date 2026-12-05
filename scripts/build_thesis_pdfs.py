@@ -387,10 +387,10 @@ def financial_summary(period, source, s):
     rows.append(("Resultado operativo",operating))
     return [
         P(period["label"]+" · cierre "+period["period_end"],s["minor"]),
-        reference_link(period["source"],s),
         report_table(["PARTIDA PUBLICADA","MILLONES USD"],
                      [(name,amount(value,"",3).strip()) for name,value in rows],s,[121,50]),
         Spacer(1,8),
+        reference_link(period["source"],s),
         P("El resultado operativo descuenta los costes del negocio, antes de intereses e impuestos.",s["small"]),
     ]
 
@@ -449,12 +449,16 @@ def report_pdf(record, extra, target, financial=None):
         story.append(report_table(["INDICADOR","DATO DEL ESTUDIO"],available,s,[109,62]))
     heading("2. Negocio y ventajas competitivas")
     para(editorial.get("business") or "El desarrollo del negocio y su posición competitiva sigue pendiente en el expediente público.")
-    has_finance = bool(financial and financial["periods"])
-    heading("3. Mapa financiero oficial" if has_finance else "3. Lectura financiera")
+    period = max((financial or {}).get("periods",[]),key=lambda item:item["period_end"],default=None)
+    financial_items = financial_summary(period,(financial or {}).get("context_source"),s)
+    heading("3. Mapa financiero oficial" if period else "3. Lectura financiera")
+    if period:
+        # Keep the section heading and the period label adjacent to the table.
+        story.extend(financial_items)
     if editorial.get("financial"):
         para(editorial["financial"])
-    period = max(financial["periods"],key=lambda item:item["period_end"]) if has_finance else None
-    story.extend(financial_summary(period,(financial or {}).get("context_source"),s))
+    if not period:
+        story.extend(financial_items)
     heading("4. Hipótesis y catalizadores")
     for item in editorial.get("drivers") or editorial_items((extra or {}).get("drivers") or record.get("drivers") or "Pendiente de documentar"):
         para("• "+item)
@@ -535,7 +539,8 @@ def report_pdf(record, extra, target, financial=None):
                     ("TOPPADDING",(0,0),(-1,-1),7),
                     ("BOTTOMPADDING",(0,0),(-1,-1),7),
                 ]))
-                story.append(table)
+                # A preceding heading already keeps with the table; untitled tables need their own group.
+                story.append(table if story[-1].getKeepWithNext() else KeepTogether([table]))
                 story.append(Spacer(1,8))
             elif kind=="bullets":
                 for item in value:

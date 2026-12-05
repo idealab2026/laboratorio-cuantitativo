@@ -1,4 +1,5 @@
 """Quality gate for all publicly reproducible corporate thesis PDFs."""
+from collections import Counter
 import importlib.util
 import json
 from pathlib import Path
@@ -110,12 +111,19 @@ class ThesisPDFTests(unittest.TestCase):
             self.assertTrue(output.read_bytes().startswith(b"%PDF"))
             self.assertGreater(output.stat().st_size,8000)
 
-    def test_valuation_heading_and_objective_scenarios_share_a_page(self):
+    def test_compact_report_tables_stay_with_their_headings(self):
         records,approved=mod.verify(self.theses,self.reports)
         financial=json.loads((ROOT/"data/financial-sankeys.json").read_text("utf8"))
         financial_by_ticker={entry["ticker"]:entry for entry in financial["companies"]}
         drawn=[]
-        heading_pages=[]
+        heading_pages={}
+        body_tables={
+            "DATO DEL ESTUDIO":"1. Resumen para el comité",
+            "MILLONES USD":"3. Mapa financiero oficial",
+            "PRECIO TEÓRICO":"Umbrales de entrada a cinco años",
+        }
+        body_pages={}
+        appendix_tables=Counter()
         draw_table=mod.Table.drawOn
         draw_paragraph=mod.Paragraph.drawOn
 
@@ -125,31 +133,50 @@ class ThesisPDFTests(unittest.TestCase):
 
         def capture_table(table, canvas, *args, **kwargs):
             header=table._cellvalues[0]
+            appendix_tables[(tuple(map(cell_text,header)),len(table._cellvalues))]+=1
+            section=body_tables.get(cell_text(header[1]))
+            if section:
+                names=[cell_text(row[0]) for row in table._cellvalues[1:]]
+                body_pages.setdefault(section,[]).append((canvas.getPageNumber(),names))
             if cell_text(header[0]).lower()=="escenario" and cell_text(header[1]).lower().startswith(("objetivo","precio implícito")):
                 names=[cell_text(row[0]) for row in table._cellvalues[1:]]
                 drawn.append((canvas.getPageNumber(),names))
             return draw_table(table,canvas,*args,**kwargs)
 
         def capture_heading(paragraph, canvas, *args, **kwargs):
-            if paragraph.getPlainText()=="5. Valoración y escenarios":
-                heading_pages.append(canvas.getPageNumber())
+            heading_pages.setdefault(paragraph.getPlainText(),canvas.getPageNumber())
             return draw_paragraph(paragraph,canvas,*args,**kwargs)
 
         with (tempfile.TemporaryDirectory() as d,
               patch.object(mod.Table,"drawOn",capture_table),
               patch.object(mod.Paragraph,"drawOn",capture_heading)):
             for record in records:
-                if not any(mod.numeric(record.get(key)) for key in ("bearTarget","baseTarget","bullTarget")):
-                    continue
                 ticker=record["ticker"]
                 with self.subTest(ticker=ticker):
                     drawn.clear()
                     heading_pages.clear()
-                    mod.report_pdf(record,approved.get(ticker),Path(d)/(ticker+".pdf"),financial_by_ticker.get(ticker))
-                    self.assertTrue(drawn)
-                    self.assertEqual(heading_pages,[drawn[0][0]])
-                    self.assertEqual(drawn[0][1],["Bajista","Central","Alcista"])
-                    self.assertTrue(all(len(names)==3 for _,names in drawn),drawn)
+                    body_pages.clear()
+                    appendix_tables.clear()
+                    original=approved.get(ticker,{})
+                    mod.report_pdf(record,original,Path(d)/(ticker+".pdf"),financial_by_ticker.get(ticker))
+                    for title,tables in body_pages.items():
+                        self.assertEqual([page for page,_ in tables],[heading_pages[title]],title)
+                    periods=financial_by_ticker.get(ticker,{}).get("periods",[])
+                    if periods:
+                        period=max(periods,key=lambda entry:entry["period_end"])
+                        page,names=body_pages["3. Mapa financiero oficial"][0]
+                        self.assertEqual(heading_pages[period["label"]+" · cierre "+period["period_end"]],page)
+                        self.assertEqual(len(names),len(period["revenue_sources"])+len(period["expenses"])+2)
+                        self.assertEqual(names[-1],"Resultado operativo")
+                    if any(mod.numeric(record.get(key)) for key in ("bearTarget","baseTarget","bullTarget")):
+                        self.assertTrue(drawn)
+                        self.assertEqual(heading_pages["5. Valoración y escenarios"],drawn[0][0])
+                        self.assertEqual(drawn[0][1],["Bajista","Central","Alcista"])
+                        self.assertTrue(all(len(names)==3 for _,names in drawn),drawn)
+                    tables=mod.canonical_source_blocks(original.get("source_text",""))
+                    expected=Counter((tuple(rows[0]),len(rows)) for kind,rows in tables if kind=="table")
+                    for signature,count in expected.items():
+                        self.assertEqual(appendix_tables[signature],count,signature)
 
 if __name__=="__main__":
     unittest.main()
