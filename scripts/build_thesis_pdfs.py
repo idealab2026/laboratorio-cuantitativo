@@ -458,17 +458,23 @@ def report_pdf(record, extra, target, financial=None):
     heading("4. Hipótesis y catalizadores")
     for item in editorial.get("drivers") or editorial_items((extra or {}).get("drivers") or record.get("drivers") or "Pendiente de documentar"):
         para("• "+item)
-    heading("5. Valoración y escenarios")
-    if editorial.get("valuation"):
-        para(editorial["valuation"])
     cases = [(label,record.get(target),record.get(rate)) for label,target,rate in
              [("Bajista","bearTarget","bearCagr"),("Central","baseTarget","baseCagr"),("Alcista","bullTarget","bullCagr")]]
     cases = [case for case in cases if numeric(case[1]) or numeric(case[2])]
     has_targets = any(numeric(target) for _,target,_ in cases)
+    # The heading's keepWithNext holds it with the complete table that follows.
+    heading("5. Valoración y escenarios")
     if has_targets:
-        para("La tasa anual compuesta (CAGR) es el cambio medio anual equivalente entre la referencia histórica y el objetivo. Los escenarios representan hipótesis del estudio.")
         story.append(report_table(["ESCENARIO","PRECIO IMPLÍCITO POR ACCIÓN" if implied else "OBJETIVO POR ACCIÓN","TASA ANUAL"],
                                   [(label,amount(target,cc),percent(rate)) for label,target,rate in cases],s,split_rows=False))
+    elif cases:
+        para("Tasas recuperadas del estudio histórico","minor")
+        story.append(report_table(["ESCENARIO","TASA ANUAL"],
+                                  [(label,percent(rate)) for label,_,rate in cases],s,split_rows=False))
+    if editorial.get("valuation"):
+        para(editorial["valuation"])
+    if has_targets:
+        para("La tasa anual compuesta (CAGR) es el cambio medio anual equivalente entre la referencia histórica y el objetivo. Los escenarios representan hipótesis del estudio.")
         drawing=chart(record)
         if drawing:
             story.append(drawing)
@@ -489,11 +495,7 @@ def report_pdf(record, extra, target, financial=None):
                 thresholds.append((str(int(rate*100))+" %",amount(value,cc),
                                    "Expediente original" if documented else "Cálculo ilustrativo"))
             story.append(report_table(["TASA ANUAL","PRECIO TEÓRICO","ORIGEN"],thresholds,s))
-    elif cases:
-        para("Tasas recuperadas del estudio histórico","minor")
-        story.append(report_table(["ESCENARIO","TASA ANUAL"],
-                                  [(label,percent(rate)) for label,_,rate in cases],s))
-    else:
+    elif not cases:
         para("El expediente público carece de precios objetivo y tasas anuales acreditadas para 2031.","small")
     heading("6. Riesgos e invalidación")
     for item in editorial.get("risks") or editorial_items((extra or {}).get("risks") or record.get("risks") or "Pendiente de documentar"):

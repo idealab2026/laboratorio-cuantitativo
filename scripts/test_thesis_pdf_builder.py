@@ -110,33 +110,44 @@ class ThesisPDFTests(unittest.TestCase):
             self.assertTrue(output.read_bytes().startswith(b"%PDF"))
             self.assertGreater(output.stat().st_size,8000)
 
-    def test_objective_scenarios_share_a_page(self):
+    def test_valuation_heading_and_objective_scenarios_share_a_page(self):
         records,approved=mod.verify(self.theses,self.reports)
         financial=json.loads((ROOT/"data/financial-sankeys.json").read_text("utf8"))
         financial_by_ticker={entry["ticker"]:entry for entry in financial["companies"]}
         drawn=[]
-        original_draw=mod.Table.drawOn
+        heading_pages=[]
+        draw_table=mod.Table.drawOn
+        draw_paragraph=mod.Paragraph.drawOn
 
         def cell_text(cell):
             paragraph=cell[0] if isinstance(cell,tuple) else cell
             return paragraph.getPlainText()
 
-        def capture(table, canvas, *args, **kwargs):
+        def capture_table(table, canvas, *args, **kwargs):
             header=table._cellvalues[0]
             if cell_text(header[0]).lower()=="escenario" and cell_text(header[1]).lower().startswith(("objetivo","precio implícito")):
                 names=[cell_text(row[0]) for row in table._cellvalues[1:]]
                 drawn.append((canvas.getPageNumber(),names))
-            return original_draw(table,canvas,*args,**kwargs)
+            return draw_table(table,canvas,*args,**kwargs)
 
-        with tempfile.TemporaryDirectory() as d, patch.object(mod.Table,"drawOn",capture):
+        def capture_heading(paragraph, canvas, *args, **kwargs):
+            if paragraph.getPlainText()=="5. Valoración y escenarios":
+                heading_pages.append(canvas.getPageNumber())
+            return draw_paragraph(paragraph,canvas,*args,**kwargs)
+
+        with (tempfile.TemporaryDirectory() as d,
+              patch.object(mod.Table,"drawOn",capture_table),
+              patch.object(mod.Paragraph,"drawOn",capture_heading)):
             for record in records:
                 if not any(mod.numeric(record.get(key)) for key in ("bearTarget","baseTarget","bullTarget")):
                     continue
                 ticker=record["ticker"]
                 with self.subTest(ticker=ticker):
                     drawn.clear()
+                    heading_pages.clear()
                     mod.report_pdf(record,approved.get(ticker),Path(d)/(ticker+".pdf"),financial_by_ticker.get(ticker))
                     self.assertTrue(drawn)
+                    self.assertEqual(heading_pages,[drawn[0][0]])
                     self.assertEqual(drawn[0][1],["Bajista","Central","Alcista"])
                     self.assertTrue(all(len(names)==3 for _,names in drawn),drawn)
 
