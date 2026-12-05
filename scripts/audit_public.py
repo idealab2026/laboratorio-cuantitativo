@@ -92,6 +92,9 @@ REPOSITORY |= {"market_data/symbol_lifecycle_review.json",
                ".github/workflows/market_data_contract_ci.yml",
                "market_data/source_quarantine.json",
                "market_data/tests/test_standalone_entrypoints.py"}
+# Exploratory free Sentinel-2 measurements; outputs are not signals or a Pages asset.
+REPOSITORY |= {"scripts/sentinel_port_pilot.py", "scripts/test_sentinel_port_pilot.py",
+               "scripts/sentinel_port_evaluation.py", "scripts/test_sentinel_port_evaluation.py"}
 # Repository-only backup for the pre-opening operator; never a Pages asset.
 REPOSITORY |= {"scripts/preopen_clock_backup.py", "scripts/test_preopen_clock_backup.py",
                ".github/workflows/preopen-clock-backup.yml"}
