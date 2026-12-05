@@ -1401,7 +1401,7 @@
       ]
     },
     "buy_hold_equal_weight": {
-      "cash": 7510.02934065857,
+      "cash": 7521.091655063569,
       "equity": [
         {
           "date": "2026-10-12",
@@ -1827,6 +1827,86 @@
             "KVUE_KMB_2026-11-02"
           ],
           "valuation_reference_url": "https://infomemo.theocc.com/infomemos?number=60113"
+        },
+        {
+          "date": "2026-12-02",
+          "late_mark_only": true,
+          "nav": 102785.24887739745,
+          "provisional_corporate_valuation": true,
+          "quote_identity": {
+            "closing_mark_hashes": [],
+            "closing_mark_scope": "passive_nav_only",
+            "effective_sha256": "364b1f69fa02bbaa5384c2bbaec7b46285da319f6f44f4a79e779aef1de71669",
+            "snapshot_sha256": "364b1f69fa02bbaa5384c2bbaec7b46285da319f6f44f4a79e779aef1de71669",
+            "view_sha256": "c47830b083a32afadc2ef14baeae834632d3ac98bd13012c15d81eb8afb86361"
+          },
+          "recorded_at_utc": "2026-12-05T10:44:07+00:00",
+          "unsettled_receivables": [
+            "KVUE_KMB_2026-11-02",
+            "AES_CASH_2026-12-02",
+            "AES_STUB_DIVIDEND_2026-12-02",
+            "TECH_CASH_2026-12-02"
+          ],
+          "valuation_reference_url": "https://infomemo.theocc.com/infomemos?number=60113",
+          "valuation_reference_urls": [
+            "https://infomemo.theocc.com/infomemos?number=60113",
+            "https://www.sec.gov/Archives/edgar/data/842023/000114036126046493/ef20086889_8k.htm",
+            "https://www.sec.gov/Archives/edgar/data/874761/000114036126046489/ef20086798_8k.htm"
+          ]
+        },
+        {
+          "date": "2026-12-03",
+          "late_mark_only": true,
+          "nav": 102937.0011962527,
+          "provisional_corporate_valuation": true,
+          "quote_identity": {
+            "closing_mark_hashes": [],
+            "closing_mark_scope": "passive_nav_only",
+            "effective_sha256": "46a286b475e296f2f1bf2a024e5836102419c39e9d9dc7002b822a108be0fd01",
+            "snapshot_sha256": "46a286b475e296f2f1bf2a024e5836102419c39e9d9dc7002b822a108be0fd01",
+            "view_sha256": "cb0f2ca5caab508d3950aefad4a414637c3959755f2a4a6a35f3a882654aad53"
+          },
+          "recorded_at_utc": "2026-12-05T10:44:07+00:00",
+          "unsettled_receivables": [
+            "KVUE_KMB_2026-11-02",
+            "AES_CASH_2026-12-02",
+            "AES_STUB_DIVIDEND_2026-12-02",
+            "TECH_CASH_2026-12-02"
+          ],
+          "valuation_reference_url": "https://infomemo.theocc.com/infomemos?number=60113",
+          "valuation_reference_urls": [
+            "https://infomemo.theocc.com/infomemos?number=60113",
+            "https://www.sec.gov/Archives/edgar/data/842023/000114036126046493/ef20086889_8k.htm",
+            "https://www.sec.gov/Archives/edgar/data/874761/000114036126046489/ef20086798_8k.htm"
+          ]
+        },
+        {
+          "date": "2026-12-04",
+          "late_mark_only": true,
+          "nav": 102964.43953692265,
+          "provisional_corporate_valuation": true,
+          "quote_identity": {
+            "closing_mark_hashes": [
+              "1a58c7a5af1daa61d54d0be0c617e25fcc1b6cbcd8fbc6dd05d2a624376b6389"
+            ],
+            "closing_mark_scope": "passive_nav_only",
+            "effective_sha256": "6d5ab5c5a47bd90a304297473d3456919023fc471b3e90849d7080b0b7bb87cf",
+            "snapshot_sha256": "a5fe2e5020504efe8a329306c5112ad04e8043687bcefc002afb3736bad8b432",
+            "view_sha256": "eee3e8ece2b81944407bb38bdf7094035ee0c97d9d8768f52e12d117c10cc819"
+          },
+          "recorded_at_utc": "2026-12-05T10:44:07+00:00",
+          "unsettled_receivables": [
+            "KVUE_KMB_2026-11-02",
+            "AES_CASH_2026-12-02",
+            "AES_STUB_DIVIDEND_2026-12-02",
+            "TECH_CASH_2026-12-02"
+          ],
+          "valuation_reference_url": "https://infomemo.theocc.com/infomemos?number=60113",
+          "valuation_reference_urls": [
+            "https://infomemo.theocc.com/infomemos?number=60113",
+            "https://www.sec.gov/Archives/edgar/data/842023/000114036126046493/ef20086889_8k.htm",
+            "https://www.sec.gov/Archives/edgar/data/874761/000114036126046489/ef20086798_8k.htm"
+          ]
         }
       ],
       "events": [
@@ -6021,20 +6101,213 @@
             "AES"
           ],
           "type": "book_quarantined_missing_held_bar"
+        },
+        {
+          "action_id": "AES_CASH_2026-12-02",
+          "cash_credited": 0.0,
+          "date": "2026-12-02",
+          "fixed_cash_receivable": "188.84",
+          "original_position": {
+            "cost": 188.86679845173433,
+            "dividends": 2.21504176395,
+            "entry_date": "2026-10-15",
+            "entry_price": 14.987489542007445,
+            "shares": 12.589041,
+            "stop": null,
+            "target": null
+          },
+          "recorded_at_utc": "2026-12-05T10:44:07+00:00",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/874761/000114036126046489/ef20086798_8k.htm",
+          "trades_executed": 0,
+          "type": "corporate_merger_entitlement"
+        },
+        {
+          "action_id": "AES_STUB_DIVIDEND_2026-12-02",
+          "cash_credited": 0.0,
+          "date": "2026-12-02",
+          "fixed_cash_receivable": "0.80",
+          "recorded_at_utc": "2026-12-05T10:44:07+00:00",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/874761/000114036126046489/ef20086798_8k.htm",
+          "type": "corporate_dividend_entitlement"
+        },
+        {
+          "action_id": "TECH_CASH_2026-12-02",
+          "cash_credited": 0.0,
+          "date": "2026-12-02",
+          "fixed_cash_receivable": "189.81",
+          "original_position": {
+            "cost": 188.8667692168129,
+            "dividends": 0.0,
+            "entry_date": "2026-10-15",
+            "entry_price": 72.56626377868652,
+            "shares": 2.60008,
+            "stop": null,
+            "target": null
+          },
+          "recorded_at_utc": "2026-12-05T10:44:07+00:00",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/842023/000114036126046493/ef20086889_8k.htm",
+          "trades_executed": 0,
+          "type": "corporate_merger_entitlement"
+        },
+        {
+          "amount": 1.078793,
+          "date": "2026-12-02",
+          "issuer_dividend_per_share": 1.0,
+          "recognition": "existing_paper_ex_session_model",
+          "recorded_at_utc": "2026-12-05T10:44:07+00:00",
+          "source_url": "https://averydennison.gcs-web.com/stock-information/dividend-history",
+          "ticker": "AVY",
+          "type": "dividend",
+          "vendor_dividend_per_share": 1.0
+        },
+        {
+          "amount": 1.072715,
+          "date": "2026-12-02",
+          "issuer_dividend_per_share": 5.0,
+          "recognition": "existing_paper_ex_session_model",
+          "recorded_at_utc": "2026-12-05T10:44:07+00:00",
+          "source_url": "https://www.goldmansachs.com/investor-relations/financials/8k/2026/8k-10-13-26.pdf",
+          "ticker": "GS",
+          "type": "dividend",
+          "vendor_dividend_per_share": 5.0
+        },
+        {
+          "amount": 0.9786095900000001,
+          "date": "2026-12-02",
+          "issuer_dividend_per_share": 0.17,
+          "recognition": "existing_paper_ex_session_model",
+          "recorded_at_utc": "2026-12-05T10:44:07+00:00",
+          "source_url": "https://ir.halliburton.com/node/36706/pdf",
+          "ticker": "HAL",
+          "type": "dividend",
+          "vendor_dividend_per_share": 0.17
+        },
+        {
+          "amount": 0.22614405,
+          "date": "2026-12-02",
+          "issuer_dividend_per_share": 0.33,
+          "recognition": "existing_paper_ex_session_model",
+          "recorded_at_utc": "2026-12-05T10:44:07+00:00",
+          "source_url": "https://investor.lamresearch.com/dividend-history/",
+          "ticker": "LRCX",
+          "type": "dividend",
+          "vendor_dividend_per_share": 0.33
+        },
+        {
+          "amount": 0.21897775,
+          "date": "2026-12-02",
+          "issuer_dividend_per_share": 0.25,
+          "recognition": "existing_paper_ex_session_model",
+          "recorded_at_utc": "2026-12-05T10:44:07+00:00",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm",
+          "ticker": "NVDA",
+          "type": "dividend",
+          "vendor_dividend_per_share": 0.25
+        },
+        {
+          "amount": 0.29357077,
+          "date": "2026-12-02",
+          "issuer_dividend_per_share": 0.29,
+          "recognition": "existing_paper_ex_session_model",
+          "recorded_at_utc": "2026-12-05T10:44:07+00:00",
+          "source_url": "https://ir.odfl.com/sec-filings/all-sec-filings/content/0000878927-26-000033/odfl-20260930.htm",
+          "ticker": "ODFL",
+          "type": "dividend",
+          "vendor_dividend_per_share": 0.29
+        },
+        {
+          "amount": 1.4934891000000001,
+          "date": "2026-12-02",
+          "issuer_dividend_per_share": 0.85,
+          "recognition": "existing_paper_ex_session_model",
+          "recorded_at_utc": "2026-12-05T10:44:07+00:00",
+          "source_url": "https://principal.gcs-web.com/stock/dividend-history",
+          "ticker": "PFG",
+          "type": "dividend",
+          "vendor_dividend_per_share": 0.85
+        },
+        {
+          "amount": 1.1525216349999998,
+          "date": "2026-12-02",
+          "issuer_dividend_per_share": 0.295,
+          "recognition": "existing_paper_ex_session_model",
+          "recorded_at_utc": "2026-12-05T10:44:07+00:00",
+          "source_url": "https://investorcenter.slb.com/stock/dividends/",
+          "ticker": "SLB",
+          "type": "dividend",
+          "vendor_dividend_per_share": 0.295
+        },
+        {
+          "amount": 1.00235304,
+          "date": "2026-12-03",
+          "issuer_dividend_per_share": 1.56,
+          "recognition": "existing_paper_ex_session_model",
+          "recorded_at_utc": "2026-12-05T10:44:07+00:00",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1739940/000173994026000071/ci-20260930.htm",
+          "ticker": "CI",
+          "type": "dividend",
+          "vendor_dividend_per_share": 1.56
+        },
+        {
+          "amount": 1.4382507500000001,
+          "date": "2026-12-03",
+          "issuer_dividend_per_share": 2.33,
+          "recognition": "existing_paper_ex_session_model",
+          "recorded_at_utc": "2026-12-05T10:44:07+00:00",
+          "source_url": "https://ir.homedepot.com/news-releases/2026/11-19-2026-211556176",
+          "ticker": "HD",
+          "type": "dividend",
+          "vendor_dividend_per_share": 2.33
+        },
+        {
+          "amount": 0.47475648,
+          "date": "2026-12-03",
+          "issuer_dividend_per_share": 0.36,
+          "recognition": "existing_paper_ex_session_model",
+          "recorded_at_utc": "2026-12-05T10:44:07+00:00",
+          "source_url": "https://www.jacobs.com/newsroom/press-release/jacobs-declares-quarterly-dividend-13",
+          "ticker": "J",
+          "type": "dividend",
+          "vendor_dividend_per_share": 0.36
+        },
+        {
+          "amount": 0.6074032,
+          "date": "2026-12-03",
+          "issuer_dividend_per_share": 1.6,
+          "recognition": "existing_paper_ex_session_model",
+          "recorded_at_utc": "2026-12-05T10:44:07+00:00",
+          "source_url": "https://www.linde.com/news-and-media/2026/linde-declares-dividend-in-fourth-quarter-2026",
+          "ticker": "LIN",
+          "type": "dividend",
+          "vendor_dividend_per_share": 1.6
+        },
+        {
+          "amount": 1.0247300400000001,
+          "date": "2026-12-03",
+          "issuer_dividend_per_share": 0.92,
+          "recognition": "existing_paper_ex_session_model",
+          "recorded_at_utc": "2026-12-05T10:44:07+00:00",
+          "source_url": "https://www.qualcomm.com/news/releases/2026/10/qualcomm-announces-quarterly-cash-dividend-",
+          "ticker": "QCOM",
+          "type": "dividend",
+          "vendor_dividend_per_share": 0.92
+        },
+        {
+          "date": "2026-12-04",
+          "expired_unfilled_buys": [],
+          "recorded_at_utc": "2026-12-05T10:44:07+00:00",
+          "sessions": [
+            "2026-12-02",
+            "2026-12-03",
+            "2026-12-04"
+          ],
+          "type": "passive_marks_recovered_no_fills"
         }
       ],
-      "nav": 102394.13828578973,
+      "nav": 102964.43953692265,
       "outage_control": {
-        "first_trading_session": "2026-11-05",
-        "registered_at_utc": "2026-11-04T18:03:08+00:00"
-      },
-      "paused_missing_quotes": {
-        "last_valued_session": "2026-12-01",
-        "missing_tickers": [
-          "AES"
-        ],
-        "reason": "required same-session bar unavailable",
-        "since": "2026-12-02"
+        "first_trading_session": "2026-12-07",
+        "registered_at_utc": "2026-12-05T10:44:07+00:00"
       },
       "pending": {},
       "positions": {
@@ -6161,15 +6434,6 @@
           "entry_date": "2026-10-15",
           "entry_price": 128.20406938934326,
           "shares": 1.471701,
-          "stop": null,
-          "target": null
-        },
-        "AES": {
-          "cost": 188.86679845173433,
-          "dividends": 2.21504176395,
-          "entry_date": "2026-10-15",
-          "entry_price": 14.987489542007445,
-          "shares": 12.589041,
           "stop": null,
           "target": null
         },
@@ -6427,7 +6691,7 @@
         },
         "AVY": {
           "cost": 188.86677169067315,
-          "dividends": 0.0,
+          "dividends": 1.078793,
           "entry_date": "2026-10-15",
           "entry_price": 174.89740255737303,
           "shares": 1.078793,
@@ -6823,7 +7087,7 @@
         },
         "CI": {
           "cost": 188.86669888536449,
-          "dividends": 0.0,
+          "dividends": 1.00235304,
           "entry_date": "2026-10-15",
           "entry_price": 293.64675,
           "shares": 0.642534,
@@ -7894,7 +8158,7 @@
         },
         "GS": {
           "cost": 188.8662662371485,
-          "dividends": 0.0,
+          "dividends": 1.072715,
           "entry_date": "2026-10-15",
           "entry_price": 879.4395,
           "shares": 0.214543,
@@ -7912,7 +8176,7 @@
         },
         "HAL": {
           "cost": 188.86678487205475,
-          "dividends": 0.0,
+          "dividends": 0.9786095900000001,
           "entry_date": "2026-10-15",
           "entry_price": 32.776378320693965,
           "shares": 5.756527,
@@ -7948,7 +8212,7 @@
         },
         "HD": {
           "cost": 188.8666611068389,
-          "dividends": 0.0,
+          "dividends": 1.4382507500000001,
           "entry_date": "2026-10-15",
           "entry_price": 305.6627647705078,
           "shares": 0.617275,
@@ -8227,7 +8491,7 @@
         },
         "J": {
           "cost": 188.86679402791196,
-          "dividends": 0.0,
+          "dividends": 0.47475648,
           "entry_date": "2026-10-15",
           "entry_price": 143.0715,
           "shares": 1.318768,
@@ -8454,7 +8718,7 @@
         },
         "LIN": {
           "cost": 188.86648178739193,
-          "dividends": 0.0,
+          "dividends": 0.6074032,
           "entry_date": "2026-10-15",
           "entry_price": 497.0083897705078,
           "shares": 0.379627,
@@ -8508,7 +8772,7 @@
         },
         "LRCX": {
           "cost": 188.86655048608407,
-          "dividends": 0.0,
+          "dividends": 0.22614405,
           "entry_date": "2026-10-15",
           "entry_price": 275.32759744262694,
           "shares": 0.685285,
@@ -9012,7 +9276,7 @@
         },
         "NVDA": {
           "cost": 188.86661072634828,
-          "dividends": 0.0,
+          "dividends": 0.21897775,
           "entry_date": "2026-10-15",
           "entry_price": 215.40765305328367,
           "shares": 0.875911,
@@ -9066,7 +9330,7 @@
         },
         "ODFL": {
           "cost": 188.8667519383161,
-          "dividends": 0.0,
+          "dividends": 0.29357077,
           "entry_date": "2026-10-15",
           "entry_price": 186.38313828277586,
           "shares": 1.012313,
@@ -9210,7 +9474,7 @@
         },
         "PFG": {
           "cost": 188.86672031471835,
-          "dividends": 0.0,
+          "dividends": 1.4934891000000001,
           "entry_date": "2026-10-15",
           "entry_price": 107.3836668319702,
           "shares": 1.757046,
@@ -9417,7 +9681,7 @@
         },
         "QCOM": {
           "cost": 188.86670965216723,
-          "dividends": 0.0,
+          "dividends": 1.0247300400000001,
           "entry_date": "2026-10-15",
           "entry_price": 169.39465255737304,
           "shares": 1.113837,
@@ -9597,7 +9861,7 @@
         },
         "SLB": {
           "cost": 188.866766084461,
-          "dividends": 0.0,
+          "dividends": 1.1525216349999998,
           "entry_date": "2026-10-15",
           "entry_price": 48.29413545799255,
           "shares": 3.906853,
@@ -9808,15 +10072,6 @@
           "entry_date": "2026-10-15",
           "entry_price": 608.053875,
           "shares": 0.310298,
-          "stop": null,
-          "target": null
-        },
-        "TECH": {
-          "cost": 188.8667692168129,
-          "dividends": 0.0,
-          "entry_date": "2026-10-15",
-          "entry_price": 72.56626377868652,
-          "shares": 2.60008,
           "stop": null,
           "target": null
         },
@@ -10443,6 +10698,34 @@
         }
       },
       "receivables": {
+        "AES_CASH_2026-12-02": {
+          "action_id": "AES_CASH_2026-12-02",
+          "allocated_cost": 188.86679845173433,
+          "effective_session": "2026-12-02",
+          "fixed_cash": "188.84",
+          "fractional_shares": "0",
+          "recorded_at_utc": "2026-12-05T10:44:07+00:00",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/874761/000114036126046489/ef20086798_8k.htm",
+          "status": "unsettled",
+          "symbol": "AES",
+          "valuation_policy": "contract_cash_right_not_spendable_until_payment_verified",
+          "valuation_reference_url": "https://www.sec.gov/Archives/edgar/data/874761/000114036126046489/ef20086798_8k.htm"
+        },
+        "AES_STUB_DIVIDEND_2026-12-02": {
+          "action_id": "AES_STUB_DIVIDEND_2026-12-02",
+          "allocated_cost": 0.0,
+          "announced_payment_date": "2026-12-07",
+          "effective_session": "2026-12-02",
+          "fixed_cash": "0.80",
+          "fractional_shares": "0",
+          "record_date": "2026-12-01",
+          "recorded_at_utc": "2026-12-05T10:44:07+00:00",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/874761/000114036126046489/ef20086798_8k.htm",
+          "status": "unsettled",
+          "symbol": "AES",
+          "valuation_policy": "issuer_declared_stub_dividend_not_spendable_until_payment_verified",
+          "valuation_reference_url": "https://www.sec.gov/Archives/edgar/data/874761/000114036126046489/ef20086798_8k.htm"
+        },
         "KVUE_KMB_2026-11-02": {
           "action_id": "KVUE_KMB_2026-11-02",
           "allocated_cost": 85.62088637582957,
@@ -10455,6 +10738,19 @@
           "symbol": "KMB",
           "valuation_policy": "occ_temporary_reference_applied_to_paper_claim",
           "valuation_reference_url": "https://infomemo.theocc.com/infomemos?number=60113"
+        },
+        "TECH_CASH_2026-12-02": {
+          "action_id": "TECH_CASH_2026-12-02",
+          "allocated_cost": 188.8667692168129,
+          "effective_session": "2026-12-02",
+          "fixed_cash": "189.81",
+          "fractional_shares": "0",
+          "recorded_at_utc": "2026-12-05T10:44:07+00:00",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/842023/000114036126046493/ef20086889_8k.htm",
+          "status": "unsettled",
+          "symbol": "TECH",
+          "valuation_policy": "contract_cash_right_not_spendable_until_payment_verified",
+          "valuation_reference_url": "https://www.sec.gov/Archives/edgar/data/842023/000114036126046493/ef20086889_8k.htm"
         }
       },
       "signal_counts": [
