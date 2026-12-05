@@ -1,4 +1,4 @@
-"""Wake the existing operator only after an audited, source-ready pre-open.
+"""Wake the existing operator only during a verified, source-ready pre-open.
 
 No prices, orders, ledgers or locks are written here. The original operator
 remains the only writer and independently enforces the exchange clock.
@@ -81,16 +81,21 @@ def active_operator_runs():
 
 
 def run():
-    if os.environ.get("GITHUB_EVENT_NAME") != "workflow_run":
-        raise ValueError("Backup requires the scheduled-audit completion event")
-    event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))
-    parent = event.get("workflow_run") or {}
-    if (parent.get("event") != "schedule" or parent.get("conclusion") != "success" or
-            parent.get("head_branch") != "main" or
-            parent.get("name") != "Auditoria y publicacion institucional"):
-        raise ValueError("Untrusted or unsuccessful parent audit")
     if os.environ.get("GITHUB_REPOSITORY") != "idealab2026/laboratorio-cuantitativo":
         raise ValueError("Unexpected repository")
+    event_name = os.environ.get("GITHUB_EVENT_NAME")
+    if event_name == "workflow_run":
+        event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))
+        parent = event.get("workflow_run") or {}
+        if (parent.get("event") != "schedule" or parent.get("conclusion") != "success" or
+                parent.get("head_branch") != "main" or
+                parent.get("name") != "Auditoria y publicacion institucional"):
+            raise ValueError("Untrusted or unsuccessful parent audit")
+    elif event_name == "workflow_dispatch":
+        if os.environ.get("GITHUB_REF") != "refs/heads/main":
+            raise ValueError("Manual backup requires the main branch")
+    else:
+        raise ValueError("Backup requires an audited or authorized manual event")
     now = datetime.now(timezone.utc)
     market = market_window(now)
     if not market:
