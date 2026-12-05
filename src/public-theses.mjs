@@ -108,8 +108,7 @@ export function orderedThesisRows(rows,records,local,sort,ascending,verifiedClos
   return (ascending?delta:-delta)||a.issuer.ticker.localeCompare(b.issuer.ticker,"es");
  });
 }
-/* TradingView embeds its own delayed quotes. No vendor prices are copied to MIDAS.
-   Exact market identity is needed: ticker alone can represent another instrument. */
+/* Use the exact exchange to distinguish instruments that share a ticker. */
 export function tradingViewSymbol(ticker,market){
  if(typeof ticker!=="string"||!/^[A-Z0-9]{1,8}(?:\.[A-Z]{1,3})?$/.test(ticker))return null;
  const exchange=market==="NASDAQ"?"NASDAQ":market==="NYSE"?"NYSE":
@@ -121,26 +120,23 @@ export function tradingViewSymbol(ticker,market){
  const symbol=prefix==="BME"?ticker.replace(/\.MC$/,""):prefix==="LSE"?ticker.replace(/\.L$/,""):ticker;
  return prefix+":"+symbol;
 }
-export function tradingViewPriceWidget(ticker,market){
+function thesisIssuerIdentity({ticker,company,market}){
+ const name=esc(company);
+ const label='<strong class="thesis-issuer-ticker">'+esc(ticker)+'</strong><span class="thesis-issuer-name">'+name+'</span>';
  const symbol=tradingViewSymbol(ticker,market);
- if(!symbol)return '<span class="thesis-close">N/D</span><small class="thesis-quote-date">Mercado pendiente de verificar</small>';
- const config={symbol,width:"100%",locale:"es",colorTheme:"light",isTransparent:true};
- const source="https://s.tradingview.com/embed-widget/single-quote/?locale=es#"+encodeURIComponent(JSON.stringify(config));
+ if(!symbol)return '<div class="thesis-issuer-identity">'+label+'</div>';
  const link="https://www.tradingview.com/symbols/"+encodeURIComponent(symbol.replace(":","-"))+"/";
- return '<div class="thesis-market-quote"><iframe loading="lazy" title="Cotización externa de '+esc(ticker)+' (TradingView)" src="'+esc(source)+'" referrerpolicy="no-referrer" width="180" height="90"></iframe>'+
-  '<small class="thesis-quote-date"><a href="'+esc(link)+'" rel="noopener noreferrer" target="_blank">TradingView</a> · cotización externa</small></div>';
+ return '<a class="thesis-issuer-identity" href="'+link+'" target="_blank" rel="noopener noreferrer" aria-label="'+
+  esc(ticker)+' '+name+' en TradingView (nueva pestaña)">'+label+'</a>';
 }
 
 export function publicThesisTableRows(rows,records,local,selected,verifiedCloses=new Map()){
  return rows.map(row=>{
   const v=thesisValues(row,records,local);
   const q=verifiedCloses.get(v.ticker);
-  const identity=q?
-   '<div class="thesis-issuer-fallback"><strong>'+esc(v.company)+'</strong><small>'+esc(v.ticker)+'</small><span class="thesis-close">'+money(q.close,q)+'</span><small class="thesis-quote-date">Cierre '+esc(q.session)+'</small></div>':
-   tradingViewSymbol(v.ticker,v.market)?tradingViewPriceWidget(v.ticker,v.market):
-   '<div class="thesis-issuer-fallback"><strong>'+esc(v.company)+'</strong><small>'+esc(v.ticker)+'</small><span class="thesis-quote-date">Cotización no disponible para este mercado</span></div>';
+  const close=q?'<span class="thesis-close">'+money(q.close,q)+'</span><small class="thesis-quote-date">Cierre '+esc(q.session)+'</small>':"";
   return '<tr class="interactive-table-row '+(selected===v.ticker?"is-selected":"")+'" data-issuer-id="'+esc(v.ticker)+'" tabindex="0">'+
-   '<td class="thesis-issuer-cell">'+identity+'</td><td>'+esc(v.market||"N/D")+'</td>'+
+   '<td class="thesis-issuer-cell">'+thesisIssuerIdentity(v)+close+'</td><td>'+esc(v.market||"N/D")+'</td>'+
    '<td class="number">'+percent(v.bull)+'</td><td class="number">'+percent(v.bear)+'</td><td class="number">'+percent(v.base)+'</td>'+
    '<td class="number">'+money(v.entry,v)+'</td><td class="number">'+money(v.target,v)+'</td>'+
    '<td><span class="thesis-earnings" title="'+esc(v.earnings||"N/D")+'">'+esc(v.earnings||"N/D")+'</span></td>'+
