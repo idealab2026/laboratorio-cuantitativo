@@ -16,6 +16,7 @@ function paragraphs(value){
  if(!text)return '<p class="thesis-report-muted">Aún no documentado en el expediente publicado.</p>';
  return text.split(/\n\s*\n/).filter(Boolean).map(p=>'<p>'+h(p).replace(/\n/g,'<span class="thesis-line-break"></span>')+'</p>').join("");
 }
+const reportCopy=value=>'<div class="thesis-report-copy">'+paragraphs(value)+'</div>';
 function sourceBody(source,record,provisional=false){const html=renderCanonicalSource(source,record);return provisional?html.replace("Texto canónico editado para lectura en la web","Texto provisional editado para lectura en la web"):html;}
 function stat(title,value,detail){
  return '<div class="thesis-stat"><span>'+h(title)+'</span><strong>'+value+'</strong>'+(detail?'<small>'+h(detail)+'</small>':'')+'</div>';
@@ -89,7 +90,7 @@ function valuationBody(record,editorial){
  const cases=scenarioRows(record);
  const hasTargets=cases.some(([,target])=>valid(target));
  const implied=record.targetBasis==="implied_from_cagr";
- const explanation=editorial?.valuation?paragraphs(editorial.valuation):"";
+ const explanation=editorial?.valuation?reportCopy(editorial.valuation):"";
  if(!cases.length)return explanation+'<p class="thesis-report-muted">El expediente público carece de precios objetivo y tasas anuales acreditadas para 2031.</p>';
  const table='<table class="thesis-report-table"><thead><tr><th scope="col">Escenario</th>'+
   (hasTargets?'<th scope="col">'+(implied?'Precio implícito':'Objetivo')+' por acción · ejercicio 2031</th>':'')+
@@ -98,7 +99,8 @@ function valuationBody(record,editorial){
    (hasTargets?'<td>'+money(target,record.currency)+'</td>':'')+'<td>'+pct(rate)+'</td></tr>').join("")+'</tbody></table>';
  if(!hasTargets)return explanation+'<h3>Tasas recuperadas del estudio histórico</h3>'+table;
  return explanation+'<p>La tasa anual compuesta (CAGR) expresa el cambio del precio como un ritmo anual equivalente entre la referencia histórica y el objetivo. Los escenarios representan hipótesis del estudio.</p>'+
-  '<h3>'+(implied?'Precios implícitos para 2031':'Comparación de objetivos a 2031')+'</h3>'+table+'<div class="thesis-report-chartbox" tabindex="0" role="region" aria-label="Gráfico de precios objetivo">'+scenarioPlot(record)+'</div>'+
+  '<h3>'+(implied?'Precios implícitos para 2031':'Comparación de objetivos a 2031')+'</h3>'+
+  '<div class="thesis-report-scenario-grid">'+table+'<div class="thesis-report-chartbox" tabindex="0" role="region" aria-label="Gráfico de precios objetivo">'+scenarioPlot(record)+'</div></div>'+
   '<h3>Lectura visual de la valoración</h3>'+renderExplanatoryCharts(record)+
   (valid(record.baseTarget)?'<h3>Umbrales de entrada a cinco años</h3>'+entries(record)+
    '<p class="thesis-report-muted">El umbral indica qué precio de partida daría la tasa anual indicada si se alcanza el objetivo central. El umbral del 15 % procede del expediente cuando está documentado. Los demás son cálculos ilustrativos.</p>':'');
@@ -132,19 +134,19 @@ export function renderThesisReport(record,full=null,financial=null,financialPeri
  ].filter(([available])=>available).map(([,label,value,detail])=>stat(label,value,detail)).join("");
  const snapshot='<div class="thesis-report-lead">'+paragraphs(editorial?.opening||record.summary)+'</div>'+
   (metrics?'<div class="thesis-report-kpis">'+metrics+'</div>':'');
- const monitoring=(editorial?.monitoring?paragraphs(editorial.monitoring):paragraphs(record.earningsRecord||"Resultados pendientes"))+
+ const monitoring=(editorial?.monitoring?reportCopy(editorial.monitoring):paragraphs(record.earningsRecord||"Resultados pendientes"))+
   (editorial?.monitoring&&record.earningsRecord?'<p class="thesis-report-muted">Registro del expediente · '+h(record.earningsRecord)+'</p>':'');
- const original=approved||provisional?'<details class="thesis-report-source-toggle"><summary>'+h(approved?"Leer informe original completo":"Leer informe provisional")+'</summary>'+
+ const original=approved||provisional?'<details class="thesis-report-source-toggle"'+(approved?' open':'')+'><summary>'+h(approved?"Leer informe original completo":"Leer informe provisional")+'</summary>'+
   '<p class="thesis-source-intro">'+(approved?'Texto del expediente canónico con sus supuestos, tablas y reservas.':'Informe con dos de cinco validaciones ratificadas con reservas. La valoración sigue pendiente.')+'</p>'+
   sourceBody(full.source_text,record,provisional)+'</details>':
   '<p class="thesis-report-muted">El informe íntegro no está disponible en la edición pública. La ficha recoge la evidencia publicada y las preguntas que siguen abiertas.</p>';
- const conclusion=editorial?.conclusion?'<div class="thesis-report-decision">'+paragraphs(editorial.conclusion)+'</div>':
+ const conclusion=editorial?.conclusion?'<div class="thesis-report-decision">'+reportCopy(editorial.conclusion)+'</div>':
   '<p>La investigación sigue abierta. El archivo público no aporta una conclusión definitiva para este emisor.</p>'+
   '<p class="thesis-report-muted">Estado registrado · '+h(record.thesisStatus||"Pendiente")+'</p>';
  return '<article class="thesis-report" data-thesis="'+h(record.ticker)+'">'+cover+'<nav class="thesis-report-nav" aria-label="Apartados del informe">'+nav+'</nav>'+
  sec("summary","Resumen para el comité",snapshot)+
- sec("business","Negocio y ventajas competitivas",editorial?.business?paragraphs(editorial.business):'<p class="thesis-report-muted">El desarrollo del negocio y su posición competitiva sigue pendiente en el expediente público.</p>')+
- sec("financial",financial?.periods?.length?"Mapa financiero oficial · Sankey":"Lectura financiera",(editorial?.financial?paragraphs(editorial.financial):"")+
+ sec("business","Negocio y ventajas competitivas",editorial?.business?reportCopy(editorial.business):'<p class="thesis-report-muted">El desarrollo del negocio y su posición competitiva sigue pendiente en el expediente público.</p>')+
+ sec("financial",financial?.periods?.length?"Mapa financiero oficial · Sankey":"Lectura financiera",(editorial?.financial?reportCopy(editorial.financial):"")+
   renderFinancialSankey(financial,financialPeriod))+
  sec("drivers","Hipótesis y catalizadores",editorialList(editorial?.drivers,full?.drivers||record.drivers,"Catalizadores documentados"))+
  sec("valuation","Valoración y escenarios",valuationBody(record,editorial))+
