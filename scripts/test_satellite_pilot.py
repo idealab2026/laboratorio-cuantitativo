@@ -58,6 +58,39 @@ class SatellitePilotTests(unittest.TestCase):
             self.doc["observations"]=[original,changed]
             self.assertEqual(audit_batch(self.doc)["comparable_store_pairs"],0)
 
+    def test_detector_change_prevents_a_false_year_on_year_pair(self):
+        older=observation("2025-10-20T13:00:00Z","2025-10-21T15:00:00Z",100)
+        newer=observation("2026-10-20T13:00:00Z","2026-10-21T15:00:00Z",140)
+        newer["detector_version"]="cv-research-v1"
+        self.doc["observations"]=[older,newer]
+        self.assertEqual(audit_batch(self.doc)["comparable_store_pairs"],0)
+
+    def test_same_source_bytes_cannot_be_counted_as_two_annual_images(self):
+        older=observation("2025-10-20T13:00:00Z","2025-10-21T15:00:00Z",100)
+        newer=observation("2026-10-20T13:00:00Z","2026-10-21T15:00:00Z",140)
+        self.doc["observations"]=[older,newer]
+        self.assertEqual(audit_batch(self.doc)["comparable_store_pairs"],0)
+
+    def test_exploratory_features_require_three_distinct_stores_and_track_delivery(self):
+        obs=[]
+        for i,count in enumerate((120,140,160)):
+            old=observation("2025-10-20T13:00:00Z","2025-10-21T15:00:00Z",100)
+            new=observation("2026-10-20T13:00:00Z",f"2026-10-2{i+1}T15:00:00Z",count,hashval="c"*64)
+            old["store_ref"]=new["store_ref"]=f"STORE_{i:04d}"
+            obs.extend((old,new))
+        self.doc["observations"]=obs[:4]
+        partial=audit_batch(self.doc)["research_features"][0]
+        self.assertEqual(partial["comparable_stores"],2)
+        self.assertIsNone(partial["median_occupancy_change_pp"])
+        self.doc["observations"]=obs
+        out=audit_batch(self.doc)
+        row=out["research_features"][0]
+        self.assertEqual(row["median_occupancy_change_pp"],20.0)
+        self.assertEqual(row["available_at_utc"],"2026-10-23T15:00:00Z")
+        self.assertEqual(row["status"],"exploratory_unverified")
+        self.assertIsNone(out["trading_signal"])
+        self.assertFalse(out["paper_ready"])
+
     def test_reject_duplicates_corrupted_hash_and_impossible_capacity(self):
         item=observation("2026-10-20T13:00:00Z","2026-10-21T15:00:00Z",120)
         for pair in [[item,item], [{**item,"source_sha256":"bad"}],

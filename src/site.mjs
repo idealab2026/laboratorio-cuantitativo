@@ -12,7 +12,7 @@ import {verifyPublicTheses,publicResearchRows,orderedThesisRows,publicThesisTabl
 import {artificialCampaignComparison} from "./paper-ledger.mjs";
 import {loadRoster as loadCentralRoster} from "./central-roster.mjs?v=830c1cd10c4b";
 import {loadCandidates} from "./central-candidates.mjs?v=2026113001";
-import {verifyFullRoster,filterRoster,technicalStage,technicalCoverage,verifyStrategyCandidates,filterStrategyCandidates,FULL_SORT_KEYS,sortFullCompetitionRows,COMPETITION_PHASES,strategyCompetitionPhase,partitionCompetitionRows} from "./competition-roster.mjs?v=0e6d86112171";
+import {verifyFullRoster,filterRoster,technicalStage,technicalCoverage,verifyStrategyCandidates,filterStrategyCandidates,gsCompetitionRows,FULL_SORT_KEYS,sortFullCompetitionRows,COMPETITION_PHASES,strategyCompetitionPhase,partitionCompetitionRows} from "./competition-roster.mjs?v=b1c75b76bbed";
 import {verifyPaperFeed} from "./paper-feed.mjs";
 import {verify,simulate,rank,valuation,thesisRank,formatPct,money,finite,verifyIssuerCatalog,filterIssuers,syntheticBarsFromDemo,nextOpenPaper,evaluateIssuerScreen,competitionReadModel,publicIssuerReadModel,verifyOfficialFx,summarizeFxForecastLedger,verifySecFilings,verifyOfficialYield} from "./metrics.mjs";
 const $=id=>document.getElementById(id);
@@ -1430,16 +1430,18 @@ function btdUniverseHTML(){
 function gsTerminalHTML(){
  const feed=tradingFeed(),day=tradingDay(),id=tradingFilter.slot;
  const book=state.gsQuantPaper?.books?.[id];
- if(!book||!feed)return '<p class="trading-empty">Diario GS Quant no disponible.</p>';
+ if(!book)return '<p class="trading-empty">Diario GS Quant no disponible.</p>';
+ const summary='<section class="btd-health"><h3>'+esc(id+" · "+book.name)+'</h3>'+
+  '<p>Señales y movimientos del diario GS Quant. Las operaciones históricas OHLC son simuladas; las nuevas ejecuciones paper requieren una cotización observada.</p>'+
+  '<p>'+esc(gsOpeningOutcome(book))+'</p>'+
+  '<p>Última valoración: '+esc(book.last_session||"N/D")+' · '+esc(book.history.at(-1)?.nav??"N/D")+' USD · '+Object.keys(book.positions).length+' posiciones.</p></section>';
+ if(!feed)return summary+'<p class="trading-empty">El detalle de señales no está disponible en este momento.</p>';
  const slots=new Set([id]),plan=feed.opening_plans?.[day];
  const filter={...tradingFilter,side:"all"};
  const targets=deskActivity(feed,day,filter,"opening",slots);
  const fills=deskActivity(feed,day,filter,"fills",slots);
  const next=deskActivity(feed,day,filter,"next",slots);
- return '<section class="btd-health"><h3>'+esc(id+" · "+book.name)+'</h3>'+
-  '<p>Señales y movimientos del diario GS Quant. Las operaciones históricas OHLC son simuladas; las nuevas ejecuciones paper requieren una cotización observada.</p>'+
-  '<p>'+esc(gsOpeningOutcome(book))+'</p>'+
-  '<p>Última valoración: '+esc(book.last_session||"N/D")+' · '+esc(book.history.at(-1)?.nav??"N/D")+' USD · '+Object.keys(book.positions).length+' posiciones.</p></section>'+
+ return summary+
   '<h3>Objetivos de apertura · '+esc(shortPaperDate(day))+'</h3>'+
   (targets.orders.length?deskSignalTable(targets.orders,"opening",plan,day,plan?.previous_session||day):'<p>Sin objetivos publicados.</p>')+
   '<h3>Operaciones paper de la sesión</h3>'+
@@ -2202,6 +2204,7 @@ function compactCell(label,html,cls="",tooltip=""){
  return '<td data-label="'+esc(label)+'"'+(cls?' class="'+esc(cls)+'"':"")+
   (tooltip?' title="'+esc(tooltip)+'"':"")+'>'+display+'</td>';
 }
+const GENERAL_BENCHMARKS=new Set(["IL-018","IL-019","IL-020","IL-041","IL-043","GS-SPY"]);
 function sortedFullRosterRows(){
  if(!state.fullRoster)return [];
  const q=state.fullRosterQuery.trim().toLocaleLowerCase("es");
@@ -2215,7 +2218,10 @@ function sortedFullRosterRows(){
   filterStrategyCandidates(state.strategyCandidates,{group:state.fullRosterGroup,query:state.fullRosterQuery}).map(candidate=>({
    id:candidate.id,name:candidate.name,group:candidate.group,item:null,record:null,candidate
   })):[];
- return sortFullCompetitionRows([...existing,...proposals],{key:state.fullRosterSort,ascending:state.fullRosterAsc});
+ const gs=selected==="active"?gsCompetitionRows(state.gsQuantPaper).filter(item=>
+  (!state.fullRosterGroup||item.group===state.fullRosterGroup)&&
+  (!q||[item.id,item.group,item.name].some(x=>x.toLocaleLowerCase("es").includes(q)))):[];
+ return sortFullCompetitionRows([...existing,...gs,...proposals],{key:state.fullRosterSort,ascending:state.fullRosterAsc});
 }
 const FULL_COMPETITION_COLUMNS=[
  ["name","Estrategia / ID"],["group","Familia"],["activity","Actividad"],
@@ -2258,13 +2264,14 @@ function fullMobileSortControls(){
   comparabilityHelp("competition-comparability-tip-mobile")+'</div>';
 }
 function fullRosterRows(){
- return sortedFullRosterRows().map(({id,name,group,record,candidate})=>{
+ return sortedFullRosterRows().map(({id,name,group,record,candidate,gs,benchmark})=>{
   const identity=compactCell("Estrategia",
    '<strong class="full-strategy-name" title="'+esc(name)+'">'+esc(name)+'</strong>'+
    '<small class="smallline">'+esc(id)+(candidate?' · Investigación':'')+'</small>');
   const familyCell=compactCell("Familia",
    '<span class="clamped-cell">'+esc(compactGroup(group))+'</span>',"family-cell",group);
-  const more=compactCell("Detalle",button("Ver detalle","full-detail",id,"outline-btn"),"detail-cell");
+  const more=compactCell("Detalle",gs?button("Ver detalle","gs-detail",id,"outline-btn"):
+   button("Ver detalle","full-detail",id,"outline-btn"),"detail-cell");
   if(candidate)return '<tr class="competition-row">'+identity+familyCell+
    compactCell("Actividad",'<span class="clamped-cell">En investigación</span>',"activity-cell",candidate.status)+
    compactCell("Inicio","N/D","date-cell")+compactCell("Sesiones","N/D","number")+
@@ -2277,13 +2284,15 @@ function fullRosterRows(){
    more+'</tr>';
   const activity=record?.activity??"Sin diario institucional";
   const risk=record?.risk||{},last=record?.last_session||"";
-  const compare=record?.historical?"Archivo":record?.comparison?.eligible?"Mismo grupo":"No comparable";
+  const compare=benchmark||GENERAL_BENCHMARKS.has(id)?"Referencia":record?.historical?"Archivo":record?.comparison?.eligible?"Mismo grupo":"No comparable";
   const compareExplanation=record?.historical?"Corte histórico · grupos de comparación separados":
-   record?.comparison?.eligible?"Solo comparable dentro del grupo de comparación verificado":"Sin evidencia comparable";
+   record?.comparison_note|| (record?.comparison?.eligible?"Solo comparable dentro del grupo de comparación verificado":"Sin evidencia comparable");
   const start=record?.first_session||null;
   const sessions=record?.session_count;
+  const activityHTML='<span class="clamped-cell">'+esc(activity.replace(/^Paper\s*·\s*/,""))+'</span>'+
+   (gs&&state.gsQuantPaper?.books?.[id]?'<small class="smallline">'+esc(gsOpeningOutcome(state.gsQuantPaper.books[id]))+'</small>':"");
   return '<tr class="competition-row">'+identity+familyCell+
-   compactCell("Actividad",'<span class="clamped-cell">'+esc(activity.replace(/^Paper\s*·\s*/,""))+'</span>',"activity-cell",activity)+
+   compactCell("Actividad",activityHTML,"activity-cell",activity)+
    compactCell("Inicio",esc(shortPaperDate(start)),"date-cell",start||"Sin fecha acreditada")+
    compactCell("Sesiones",Number.isInteger(sessions)&&sessions>0?esc(sessions):"N/D","number")+
    compactCell("Último cierre",esc(shortPaperDate(last)),"date-cell",last)+
@@ -2409,16 +2418,16 @@ function full(){
  const phase=COMPETITION_PHASES.includes(state.competitionPhase)?state.competitionPhase:"active";
  const phases=partitionCompetitionRows(d.entries);
  const research=state.strategyCandidates?.candidates||[];
+ const gsRows=gsCompetitionRows(state.gsQuantPaper);
  const counts={
-  active:phases.active.length,
+  active:phases.active.length+gsRows.length,
   obsolete:phases.obsolete.length,
   development:phases.development.length+research.length
  };
- // Only source-admitted CURRENT paper slots may lead the active leaderboard.
- // The historical campaigns are never ranked against active paper campaigns.
+ // Current campaigns share a visual ranking; retain their own dates and provenance.
  const leader=phase==="active"?paperLeaderboard(phases.active.map(item=>({
   id:item.slot,name:originalStrategyName(item),record:economicPaperRecord(item.slot)
- }))):null;
+ })).concat(gsRows).filter(row=>!GENERAL_BENCHMARKS.has(row.id))):null;
  const tabs='<div class="competition-lifecycle-tabs" role="tablist" aria-label="Fase de las estrategias">'+
   [["active","Activos"],["obsolete","Obsoletos"],["development","En desarrollo"]].map(([key,label])=>
    '<button type="button" role="tab" data-action="competition-phase" data-value="'+key+
@@ -2426,16 +2435,16 @@ function full(){
    esc(label)+' <span class="competition-phase-count">'+counts[key]+'</span></button>').join("")+
   '</div>';
  const leaderBlock=leader?'<div class="paper-leader" role="status" aria-label="Líder de la cohorte paper activa">'+
-  '<div><span class="paper-leader-label">LÍDER PROVISIONAL · RENTABILIDAD ACUMULADA PAPER</span>'+
+  '<div><span class="paper-leader-label">LÍDER GENERAL PROVISIONAL · DATOS DISPONIBLES</span>'+
   '<strong>'+esc(leader.name)+'</strong>'+
   '<small>'+esc(leader.id)+' · inicio '+esc(shortPaperDate(leader.record.first_session))+
   ' · '+esc(leader.record.session_count)+' sesiones · último cierre '+esc(shortPaperDate(leader.record.last_session))+'</small></div>'+
   '<div class="paper-leader-return">'+pctText(leader.record.return_pct)+'</div>'+
-  button("Ver ficha","full-detail",leader.id,"outline-btn")+'</div>':
+  button("Ver ficha",leader.gs?"gs-detail":"full-detail",leader.id,"outline-btn")+'</div>':
   '<div class="paper-leader"><strong>Sin líder verificable</strong><small>No hay resultados actuales con trazabilidad suficiente para una clasificación de rentabilidad.</small></div>';
  const context=phase==="active"?
    '<p class="competition-phase-context">La rentabilidad se calcula sobre capital simulado y precios de mercado registrados en el diario. '+
-   'Consulta el inicio, el último cierre y la divisa de cada cartera antes de comparar. '+
+   'Todas las estrategias paper aparecen juntas, ordenadas por rentabilidad acumulada. Las referencias SPY y RSP se muestran para contexto, pero no pueden liderar. Las fechas, divisas y métodos pueden diferir; el liderazgo es provisional. '+
    '<a href="./index.html?view=trading">Abrir Sala de trading</a>.</p>':
   phase==="obsolete"?
    '<div class="competition-phase-notice"><strong>Campañas históricas retiradas</strong><span>Sus sesiones y resultados se conservan para consulta. No participan en la clasificación ni en el liderazgo de la competición vigente.</span></div>':
@@ -2452,12 +2461,16 @@ function full(){
   research.map(candidate=>'<a href="./index.html?view=algorithm&amp;algorithm='+esc(candidate.id)+'">'+
    esc(candidate.name)+' <small>('+esc(candidate.id)+')</small></a>').join("")+
   '</aside>':"";
+ const gsNotice=phase==="active"&&state.gsQuantError?
+  '<p class="competition-phase-context" role="status">'+(state.gsQuantPaper?
+  'No se pudo actualizar GS Quant; se conserva el último diario cargado.':
+  'No se pudo cargar GS Quant: la clasificación está incompleta.')+'</p>':"";
  return '<div class="competition-heading"><h2>Clasificación de algoritmos</h2>'+
   '<span>'+esc(summary)+' · '+meta.count+' fichas catalogadas</span></div>'+
   rosterSourceNotice()+tabs+'<section id="competition-lifecycle-panel" role="tabpanel" aria-label="'+
    esc(phase==="active"?"Activos":phase==="obsolete"?"Obsoletos":"En desarrollo")+'">'+
   (phase==="active"?leaderBlock:context)+
-  (phase==="active"?context+gsQuantCohort():"")+candidatesBlock+
+  (phase==="active"?context:"")+gsNotice+candidatesBlock+
   fullMobileSortControls()+
   '<div class="table-scroll table-compact full-competition-table"><table><thead><tr>'+
   fullRosterHeaders()+'</tr></thead><tbody id="full-rows">'+fullRosterRows()+
@@ -2736,6 +2749,11 @@ $("app").addEventListener("click",e=>{
   state.auditTab="sessions";state.auditSort="recent";state.auditDesc=true;
   state.algorithmId=value;go("algorithm");
  }
+ else if(action==="gs-detail"){
+  if(!gsSlot(value)||!state.gsQuantPaper?.books?.[value])return;
+  go("trading");selectTerminalAlgorithm(value);terminalState.mode="terminal";
+  const u=new URL(location.href);u.searchParams.set("panel","terminal");history.replaceState(history.state,"",u);render();
+ }
  else if(action==="select")openCompetitionRow(value);
  else if(action==="journal"){state.strategy=value;state.detailOpen=false;go("monitoring");}
  else if(action==="group"){state.group=value;state.detailOpen=false;go("synthetic");}
@@ -2779,9 +2797,9 @@ $("app").addEventListener("click",e=>{
   if(state.fullRoster){
    download("midas-competicion-64-y-propuestas.csv",[
     ["ID","Nombre","Familia","Fase técnica","Estado económico","Actividad","Rentabilidad","Riesgo","Comparabilidad"],
-    ...sortedFullRosterRows().map(({id,name,group,record,candidate})=>candidate?
+    ...sortedFullRosterRows().map(({id,name,group,record,candidate,gs})=>candidate?
      [candidate.id,candidate.name,candidate.group,"Investigación sin feed satelital","No iniciado",candidate.status,"N/D","N/D","no comparable"]:
-     [id,name,group,technicalStage(id).label,record?.historical?"archivo_historico":record?"diario_paper":"sin_diario",record?.activity||"N/D",record?.return_pct??"N/D",record?.risk?.max_drawdown_pct??"N/D",record?.comparison?.eligible?"misma referencia":"no comparable"])
+     [id,name,group,gs?"Diario paper GS":technicalStage(id).label,record?.historical?"archivo_historico":record?"diario_paper":"sin_diario",record?.activity||"N/D",record?.return_pct??"N/D",record?.risk?.max_drawdown_pct??"N/D",record?.comparison?.eligible?"misma referencia":"no comparable"])
    ]);
   }
  }

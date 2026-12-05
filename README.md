@@ -280,18 +280,22 @@ submétricas recurrentes; normalizar por tienda, día y hora y estimar sorpresa
 de ventas con pruebas walk-forward. Piloto WMT, TGT y COST.
 Fuente: Katona et al., Journal of Financial and Quantitative Analysis, 2025,
 doi:10.1017/S0022109023001448.
-Sentinel-2 a 10 m no distingue coches. El piloto de cobertura del 05/11/2026
+Sentinel-2 a 10 m no distingue coches. El piloto de cobertura del 05/12/2026
 consultó el catálogo abierto [USDA NAIP](https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip)
 a través de Microsoft Planetary Computer en tres ubicaciones comerciales públicas:
 
 | Muestra | Fechas con resolución < 1 m | Trimestres distintos | Última captura | Mayor intervalo |
 | --- | ---: | ---: | --- | ---: |
-| WMT · Bentonville, AR | 3 | 3 | 2023-09-30 | 781 días |
-| TGT · Richfield, MN | 4 | 3 | 2023-08-03 | 764 días |
+| WMT · Bentonville, AR | 4 | 4 | 2025-07-11 | 781 días |
+| TGT · Richfield, MN | 5 | 4 | 2025-09-16 | 775 días |
 | COST · Issaquah, WA | 2 | 2 | 2023-10-07 | 1457 días |
 
 `python3 scripts/satellite_pilot.py --naip-coverage` repite la consulta, agrupa
 teselas por fecha de adquisición e identifica cada respuesta con su SHA-256.
+El módulo también resume experimentalmente cambios interanuales por trimestre
+solo con al menos tres tiendas comparables, máscaras y versión del detector
+coincidentes y fecha de disponibilidad anterior al corte. Las observaciones de
+prueba no son imágenes verificadas ni producen señal u operativa paper.
 El resultado comprueba la cadencia del catálogo en una muestra, no demuestra
 que un aparcamiento sea visible ni cuándo llegó la imagen al investigador.
 NAIP es útil para ensayar el detector con recortes históricos. La competición

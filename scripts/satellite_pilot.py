@@ -9,6 +9,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import statistics
 from datetime import date, datetime, timezone
 from pathlib import Path
 from urllib.parse import urlencode
@@ -92,11 +93,16 @@ def audit_batch(doc):
                         and prior["cloud_cover_pct"] <= 10
                         and abs(prior["local_capture_hour"] - current["local_capture_hour"]) <= 1
                         and prior["parking_mask_sha256"] == current["parking_mask_sha256"]
+                        and prior["source_sha256"] != current["source_sha256"]
+                        and prior["detector_version"] == current["detector_version"]
                         and prior["parking_capacity"] == current["parking_capacity"]]
             if not eligible:
                 continue
             _, previous = min(eligible, key=lambda entry: abs((current_time - entry[0]).days - 365))
             pairs.append({"ticker": ticker, "store_ref": store, "date": current_time.date().isoformat(),
+                          "captured_at_utc": current["captured_at_utc"],
+                          "available_at_utc": max(utc(previous["available_at_utc"]),
+                                                  utc(current["available_at_utc"])).isoformat().replace("+00:00", "Z"),
                           "year_on_year_occupancy_change_pp": round(
                               100 * (current["cars_detected"] - previous["cars_detected"])
                               / current["parking_capacity"], 4)})
@@ -107,10 +113,43 @@ def audit_batch(doc):
         "image_count": len(observations),
         "comparable_store_pairs": len(pairs),
         "pairs_by_ticker": {t: sum(p["ticker"] == t for p in pairs) for t in sorted(TICKERS)},
+        "research_features": aggregate_research_features(pairs),
         "trading_signal": None, "nav": None, "return_pct": None,
         "paper_ready": False,
         "warning": "Unverified source metadata only. No out-of-sample alpha validation or signed prospective paper ledger.",
     }
+
+
+def aggregate_research_features(pairs, *, min_stores=3):
+    """Exploratory quarterly summaries, never a signal or paper return.
+
+    Each store contributes only its latest comparable pair in a quarter; the
+    feature cannot be available before the latest underlying image delivery.
+    Inputs must first pass audit_batch's chronology and metadata checks.
+    """
+    if not isinstance(min_stores, int) or isinstance(min_stores, bool) or min_stores < 3:
+        raise ValueError("At least three stores are required for an exploratory feature")
+    latest = {}
+    for pair in pairs:
+        captured = utc(pair["captured_at_utc"])
+        available = utc(pair["available_at_utc"])
+        if available < captured:
+            raise ValueError("Feature availability precedes capture")
+        quarter = f"{captured.year}-Q{(captured.month - 1) // 3 + 1}"
+        key = pair["ticker"], quarter, pair["store_ref"]
+        if key not in latest or captured > latest[key][0]:
+            latest[key] = (captured, available, pair["year_on_year_occupancy_change_pp"])
+    groups = {}
+    for (ticker, quarter, _store), value in latest.items():
+        groups.setdefault((ticker, quarter), []).append(value)
+    result = []
+    for (ticker, quarter), values in sorted(groups.items()):
+        enough = len(values) >= min_stores
+        result.append({"ticker": ticker, "quarter": quarter, "comparable_stores": len(values),
+                       "available_at_utc": max(v[1] for v in values).isoformat().replace("+00:00", "Z"),
+                       "median_occupancy_change_pp": round(statistics.median(v[2] for v in values), 4) if enough else None,
+                       "status": "exploratory_unverified" if enough else "insufficient_comparable_stores"})
+    return result
 
 
 NAIP_SEARCH = "https://planetarycomputer.microsoft.com/api/stac/v1/search"
