@@ -37,6 +37,30 @@ export function verifyPublicTheses(doc){
  return {count:doc.records.length,withCagr:doc.records.filter(r=>r.baseCagr!==null).length,withPrice:doc.records.filter(r=>r.recordedPrice!==null).length};
 }
 
+export function verifyOfficialThesisDocuments(doc,allowedTickers){
+ if(doc===undefined)return new Map();
+ if(!doc||Object.keys(doc).sort().join("|")!=="as_of|records"||
+    !/^\d{4}-\d{2}-\d{2}$/.test(doc.as_of)||!doc.records||
+    typeof doc.records!=="object"||Array.isArray(doc.records))
+  throw Error("Inventario de documentación oficial no válido");
+ const inventory=new Map();
+ for(const [ticker,files] of Object.entries(doc.records)){
+  if(!allowedTickers.has(ticker)||!Array.isArray(files)||files.length>250)
+   throw Error("Emisor o inventario documental no autorizado");
+  const ids=new Set();
+  for(const file of files){
+   if(!file||Object.keys(file).sort().join("|")!=="drive_id|title"||
+      typeof file.title!=="string"||!file.title.trim()||file.title.length>180||
+      PRIVATE.test(file.title)||/[@<>\u0000-\u001f]/.test(file.title)||
+      typeof file.drive_id!=="string"||!/^[A-Za-z0-9_-]{20,100}$/.test(file.drive_id)||ids.has(file.drive_id))
+    throw Error("Documento oficial o enlace de Drive no autorizado");
+   ids.add(file.drive_id);
+  }
+  inventory.set(ticker,files);
+ }
+ return inventory;
+}
+
 /* Only independently licensed, already-closed public quotes may replace the table's
    last-close column; historical thesis anchors are never recalculated here. */
 export function verifyPublicCloseFeed(doc,allowedTickers,now=Date.now()){
@@ -130,7 +154,16 @@ function thesisIssuerIdentity({ticker,company,market}){
   esc(ticker)+' '+name+' en TradingView (nueva pestaña)">'+label+'</a>';
 }
 
-export function publicThesisTableRows(rows,records,local,selected,verifiedCloses=new Map()){
+function thesisDocumentList(ticker,files){
+ if(!files?.length)return "Sin archivos";
+ return '<details class="thesis-document-list"><summary aria-label="Documentación oficial de '+esc(ticker)+
+  '">Ver '+files.length+(files.length===1?" archivo":" archivos")+'</summary>'+
+  '<p>Acceso según tus permisos de Drive.</p><ul>'+
+  files.map(({title,drive_id})=>'<li><a href="https://drive.google.com/file/d/'+encodeURIComponent(drive_id)+
+   '/view" target="_blank" rel="noopener noreferrer">'+esc(title)+'</a></li>').join("")+'</ul></details>';
+}
+
+export function publicThesisTableRows(rows,records,local,selected,verifiedCloses=new Map(),officialDocuments=new Map()){
  return rows.map(row=>{
   const v=thesisValues(row,records,local);
   const q=verifiedCloses.get(v.ticker);
@@ -140,6 +173,7 @@ export function publicThesisTableRows(rows,records,local,selected,verifiedCloses
    '<td class="number">'+percent(v.bull)+'</td><td class="number">'+percent(v.bear)+'</td><td class="number">'+percent(v.base)+'</td>'+
    '<td class="number">'+money(v.entry,v)+'</td><td class="number">'+money(v.target,v)+'</td>'+
    '<td><span class="thesis-earnings" title="'+esc(v.earnings||"N/D")+'">'+esc(v.earnings||"N/D")+'</span></td>'+
+   '<td class="thesis-document-cell">'+thesisDocumentList(v.ticker,officialDocuments.get(v.ticker))+'</td>'+
    '<td><a class="smallbtn" href="./index.html?view=thesis&amp;ticker='+encodeURIComponent(v.ticker)+'" target="_blank" rel="noopener noreferrer" aria-label="Abrir análisis de '+esc(v.ticker)+' en nueva pestaña">'+(v.record?"Abrir análisis":row.screen?"Ver modelo":"Ver ficha")+'</a>'+
    '<small class="smallline" title="'+esc(v.status)+'">'+esc(v.status)+'</small></td></tr>';
  }).join("");
