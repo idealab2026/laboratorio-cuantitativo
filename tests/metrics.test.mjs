@@ -561,5 +561,5 @@ test("La vista pública de tesis mantiene la tabla pero no muestra herramientas 
  assert.ok(view.includes("thesis-public-table"));
  assert.ok(view.includes("issuerTableRows()"));
  assert.ok(view.includes('data-action="issuer-column"'));
- assert.ok(view.includes("renderThesisReport(state.publicTheses.get(ticker),state.fullReports.get(ticker)||null,state.financialSankeys.get(ticker)||null,state.financialPeriodByTicker.get(ticker)||null)"));
+ assert.ok(view.includes("renderThesisReport(state.publicTheses.get(ticker),state.fullReports.get(ticker)||null,state.financialSankeys.get(ticker)||null,state.financialPeriodByTicker.get(ticker)||null,state.officialThesisDocuments.get(ticker)||[])"));
 });
