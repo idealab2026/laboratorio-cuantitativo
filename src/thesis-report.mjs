@@ -1,4 +1,4 @@
-import {renderCanonicalSource,renderExplanatoryCharts,renderFocusList} from "./thesis-insights.mjs?v=10c9b85b025a";
+import {renderCanonicalSource,renderExplanatoryCharts,renderFocusList} from "./thesis-insights.mjs?v=7184e91073c5";
 import {renderFinancialSankey} from "./financial-sankey.mjs?v=8703c77268d8";
 /* IDEA LAB / MIDAS — one editorial renderer for every public investment thesis.
    Immutable source: data/public-theses.json. Canonical prose is only shown when
@@ -83,8 +83,8 @@ function documentDate(label,date){
  return date?' · '+label+' <time datetime="'+h(date)+'">'+h(formatDate(date))+'</time>':"";
 }
 function scenarioRows(record){
- return [["Bajista",record.bearTarget,record.bearCagr],["Central",record.baseTarget,record.baseCagr],["Alcista",record.bullTarget,record.bullCagr]]
-  .filter(([,target,rate])=>valid(target)||valid(rate));
+ const rows=[["Bajista",record.bearTarget,record.bearCagr],["Central",record.baseTarget,record.baseCagr],["Alcista",record.bullTarget,record.bullCagr]];
+ return rows.some(([,target])=>valid(target))?rows:rows.filter(([,target,rate])=>valid(target)||valid(rate));
 }
 function valuationBody(record,editorial){
  const cases=scenarioRows(record);
@@ -101,7 +101,7 @@ function valuationBody(record,editorial){
  return explanation+'<p>La tasa anual compuesta (CAGR) expresa el cambio del precio como un ritmo anual equivalente entre la referencia histórica y el objetivo. Los escenarios representan hipótesis del estudio.</p>'+
   '<h3>'+(implied?'Precios implícitos para 2031':'Comparación de objetivos a 2031')+'</h3>'+
   '<div class="thesis-report-scenario-grid">'+table+'<div class="thesis-report-chartbox" tabindex="0" role="region" aria-label="Gráfico de precios objetivo">'+scenarioPlot(record)+'</div></div>'+
-  '<h3>Lectura visual de la valoración</h3>'+renderExplanatoryCharts(record)+
+  (cases.every(([,target])=>valid(target))?'<h3>Lectura visual de la valoración</h3>'+renderExplanatoryCharts(record):"")+
   (valid(record.baseTarget)?'<h3>Umbrales de entrada a cinco años</h3>'+entries(record)+
    '<p class="thesis-report-muted">El umbral indica qué precio de partida daría la tasa anual indicada si se alcanza el objetivo central. El umbral del 15 % procede del expediente cuando está documentado. Los demás son cálculos ilustrativos.</p>':'');
 }
