@@ -387,7 +387,7 @@ test("All complete reports distribute every source line and preserve every origi
   assert.doesNotMatch(html,/id="report-original"|thesis-report-source-toggle/);
  }
  const row=theses.records.find(r=>r.ticker==="NAUT"),html=renderThesisReport(row,full.get("NAUT"));
- const section=id=>html.match(new RegExp('<section class="thesis-report-section" id="report-'+id+'">([\\s\\S]*?)</section>'))?.[1]||"";
+ const section=id=>{const start=html.indexOf('id="report-'+id+'">');const end=html.indexOf('<section class="thesis-report-section"',start+1);return html.slice(start,end<0?undefined:end);};
  assert.match(section("business"),/Quantum-Si/);
  assert.match(section("management"),/Perceptive/);
  assert.match(section("valuation"),/5,807/);
