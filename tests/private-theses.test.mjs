@@ -336,3 +336,36 @@ test("Watchlist keeps numeric values on one line while descriptive fields can wr
  assert.match(css,/\.thesis-public-table \.thesis-brief-comment,.*\{white-space:normal;overflow-wrap:break-word/);
  assert.doesNotMatch(css,/\.thesis-public-table\{[^}]*overflow:clip/);
 });
+
+
+test("All 26 watchlist companies have independent dated market closes and reviewed earnings dates",async()=>{
+ const {verifyPublicTheses,publicThesisTableRows,publicThesisCsv}=await import("../src/public-theses.mjs");
+ const doc=JSON.parse(readFileSync(new URL("../data/public-theses.json",import.meta.url),"utf8"));
+ verifyPublicTheses(doc);
+ const records=new Map(doc.records.map(r=>[r.ticker,r]));
+ assert.equal(records.size,26);
+ assert.equal(doc.records.filter(r=>r.nextEarningsStatus==="confirmed").length,1);
+ for(const row of doc.records){
+  assert.ok(row.currentClose>0,row.ticker);
+  assert.equal(row.currentCloseDate,"2026-12-04");
+  assert.equal(row.priceReviewedDate,"2026-12-06");
+  assert.equal(row.nextEarningsReviewedDate,"2026-12-06");
+  assert.ok(row.nextEarningsDate>=row.nextEarningsReviewedDate&&row.nextEarningsSource&&row.currentCloseSource,row.ticker);
+  const html=publicThesisTableRows([{issuer:row,screen:null}],records,new Map(),null);
+  assert.match(html,/class="thesis-close"/,row.ticker);
+  assert.match(html,/Cierre 2026-12-04/,row.ticker);
+  assert.doesNotMatch(html,/N\/D · ver ticker/,row.ticker);
+ }
+ assert.equal(records.get("ZEG.L").currentClose,17.98);
+ assert.equal(records.get("ZEG.L").currentCloseCurrency,"GBP");
+ const msft=records.get("MSFT"),rows=[{issuer:msft,screen:null}];
+ const csv=publicThesisCsv(rows,records,new Map());
+ assert.equal(csv[1][csv[0].indexOf("ultimo_cierre_verificado")],450);
+ assert.equal(msft.currentClose,450);
+ assert.equal(msft.referencePrice,526.3);
+ const staleFeed=new Map([["MSFT",{close:123,currency:"USD",session:"2026-12-03"}]]);
+ assert.match(publicThesisTableRows(rows,records,new Map(),null,staleFeed),/450,00 USD/);
+ const newFeed=new Map([["MSFT",{close:451,currency:"USD",session:"2026-12-07"}]]);
+ assert.match(publicThesisTableRows(rows,records,new Map(),null,newFeed),/451,00 USD/);
+ for(const change of [r=>delete r.currentCloseSource,r=>r.currentClose=-1,r=>r.currentCloseDate="2026-12-07",r=>r.currentCloseDate="2026-02-31"]){const bad=structuredClone(doc);change(bad.records[0]);assert.throws(()=>verifyPublicTheses(bad));}
+});
