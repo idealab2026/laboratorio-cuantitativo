@@ -8,7 +8,7 @@ import {verifyOperationsAudit,renderOperationsAudit,renderTradeLotsTable,summari
 import {parseLocalPaperResults,parseLocalPaperCurves,summarizePrivatePaper} from "./private-paper.mjs?v=4baff08a2202";
 import {signalResearchSummary,methodCatalog} from "./paper-methods.mjs";
 import {parseLocalCagr2031} from "./private-theses.mjs";
-import {verifyPublicTheses,verifyOfficialThesisDocuments,publicResearchRows,orderedThesisRows,publicThesisTableRows,publicThesisDetail,publicThesisCsv,verifyPublicCloseFeed} from "./public-theses.mjs?v=2be54e36f9c6";
+import {verifyPublicTheses,verifyOfficialThesisDocuments,publicResearchRows,orderedThesisRows,publicThesisTableRows,publicThesisDetail,publicThesisCsv,verifyPublicCloseFeed} from "./public-theses.mjs?v=f38341cba0e9";
 import {artificialCampaignComparison} from "./paper-ledger.mjs";
 import {loadRoster as loadCentralRoster} from "./central-roster.mjs?v=830c1cd10c4b";
 import {loadCandidates} from "./central-candidates.mjs?v=2026113001";
@@ -195,9 +195,9 @@ function issuerDetail(ticker){
 
 function theses(){
  if(state.issuerMode==="demo")return syntheticTheses();
- const columns=[["company","Empresa"],["market","Mercado"],
+ const columns=[["company","Empresa"],["market","Mercado"],["price","Precio actual (cierre)"],
  ["bull","Bull 5a"],["bear","Bear 5a"],["base","Central 5a"],["entry","Precio 15 %"],
- ["target","Objetivo 5a"],["earnings","Resultados (registro)"],["documents","Documentación oficial"],["report","Ficha pública"]];
+ ["target","Objetivo 5a"],["classification","Clasificación"],["comment","Comentario breve"],["nextEarnings","Próximos resultados"],["earnings","Resultados (registro)"],["documents","Documentación oficial"],["report","Ficha pública"]];
  const headers=columns.map(([key,label])=>key==="documents"?'<th scope="col">Documentación oficial</th>':
   '<th scope="col" aria-sort="'+(state.issuerSort===key?(state.issuerAsc?"ascending":"descending"):"none")+'"><button class="table-sort" type="button" data-action="issuer-column" data-value="'+key+'" aria-label="Ordenar por '+esc(label)+'">'+esc(label)+' <span aria-hidden="true">'+(state.issuerSort===key?(state.issuerAsc?"↑":"↓"):"↕")+'</span></button></th>').join("");
  const found=issuerReadRows().length;
@@ -209,7 +209,7 @@ function theses(){
  '<div><span class="label">Corte documental</span><strong>'+esc(state.publicThesesMetadata?.published_as_of||"N/D")+'</strong><small>Los datos no se recalculan en tiempo real</small></div></div>'+
  '<p class="thesis-quotes-status" id="thesis-quotes-status" role="status">'+(state.closeFeedStatus==="verified"?
    'Cierres públicos verificados: '+state.publicCloses.size+' empresas · fuente: '+esc(state.closeFeedSource?.name||"no indicada")+' · última ingestión '+esc(state.closeFeedUpdatedAt||"N/D")+'. Actualización del feed público cada 24 horas, si está habilitado.':
-   'Pulsa el ticker o el nombre de la empresa para abrir su ficha en TradingView.')+'</p>'+
+   'Fuente de cierres públicos no habilitada o no disponible. Pulsa el ticker o el nombre de la empresa para abrir su ficha en TradingView.')+'</p>'+
  '<div class="table-scroll table-compact thesis-public-table" tabindex="0" role="region" aria-label="Tabla de seguimiento de tesis"><table><thead><tr>'+headers+'</tr></thead><tbody id="issuer-rows">'+issuerTableRows()+'</tbody></table></div>'+
  '<p id="issuer-empty" class="table-note" '+(found?'hidden':'')+'>No hay empresas coincidentes.</p>';
 }
@@ -2764,7 +2764,7 @@ function exportData(what){
  if(what==="journal"){download("midas-diario-sintetico.csv",[["sesion","activo","accion","precio","unidades","nocional","coste"],...active().orders.map(x=>[x.session,x.symbol,x.action,x.referencePrice,x.units,x.notional,x.cost])]);}
  if(what==="issuers"){
   download(state.localCagr.size?"midas-tesis-publicas-comparacion-local.csv":"midas-tesis-publicas-historicas.csv",
-   publicThesisCsv(issuerReadRows(),state.publicTheses,state.localCagr));
+   publicThesisCsv(issuerReadRows(),state.publicTheses,state.localCagr,state.publicCloses));
  }
  if(what==="theses"){download("midas-tesis-sinteticas.csv",[["entidad","sector","metodo","estado","cagr_central","valor_bajista","valor_central","valor_alcista"],...thesisRank(state.data).map(x=>[x.company,x.sector,x.method,x.status,x.central,x.valuation.bear.fair,x.valuation.base.fair,x.valuation.bull.fair])]);}
 }
@@ -2947,7 +2947,7 @@ $("app").addEventListener("click",e=>{
  }
  else if(action==="issuer-column"){
   if(state.issuerSort===value)state.issuerAsc=!state.issuerAsc;
-  else{state.issuerSort=value;state.issuerAsc=["ticker","company","market"].includes(value);}
+  else{state.issuerSort=value;state.issuerAsc=["ticker","company","market","classification","comment","nextEarnings"].includes(value);}
   render();
  }
  else if(action==="thesis"){state.thesis=value;state.issuerMode="demo";go("theses");}

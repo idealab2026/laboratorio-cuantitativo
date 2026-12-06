@@ -238,19 +238,19 @@ test("The thesis watchlist links the ticker and company name in a single issuer 
  const match=section.match(/const columns=\[([\s\S]*?)\];/);
  assert.ok(match);
  const names=[...match[1].matchAll(/\["([^"]+)","([^"]+)"\]/g)].map(x=>x[1]);
- assert.deepEqual(names,["company","market","bull","bear","base","entry","target","earnings","documents","report"]);
+ assert.deepEqual(names,["company","market","price","bull","bear","base","entry","target","classification","comment","nextEarnings","earnings","documents","report"]);
  const rec={ticker:"MSFT",company:"Microsoft",market:"NASDAQ",currency:"USD",theme:"Software"};
  const row={issuer:{ticker:"MSFT",company:"Microsoft",market:"NASDAQ",currency:"USD",sector:"Software"},screen:null};
  const html=publicThesisTableRows([row],new Map([["MSFT",rec]]),new Map(),null);
- assert.equal((html.match(/<td(?:\s|>)/g)||[]).length,10);
+ assert.equal((html.match(/<td(?:\s|>)/g)||[]).length,14);
  assert.match(html,/<td class="thesis-issuer-cell"><a class="thesis-issuer-identity" href="https:\/\/www\.tradingview\.com\/symbols\/NASDAQ-MSFT\/" target="_blank" rel="noopener noreferrer" aria-label="MSFT Microsoft en TradingView \(nueva pestaña\)"><strong class="thesis-issuer-ticker">MSFT<\/strong><span class="thesis-issuer-name">Microsoft<\/span><\/a><\/td>/);
  assert.doesNotMatch(html,/<iframe|embed-widget/);
  const css=readFileSync(new URL("../styles.css",import.meta.url),"utf8");
- assert.match(css,/\.thesis-public-table table\{table-layout:fixed;width:100%;min-width:1170px/);
+ assert.match(css,/\.thesis-public-table table\{table-layout:fixed;width:100%;min-width:1830px/);
  assert.match(css,/\.thesis-issuer-cell\{overflow:hidden;text-align:left/);
  const withClose=publicThesisTableRows([row],new Map([["MSFT",rec]]),new Map(),null,
    new Map([["MSFT",{close:512.8,currency:"USD",session:"2026-11-04"}]]));
- assert.equal((withClose.match(/<td(?:\s|>)/g)||[]).length,10);
+ assert.equal((withClose.match(/<td(?:\s|>)/g)||[]).length,14);
  assert.match(withClose,/Cierre 2026-11-04/);
  assert.match(withClose,/Microsoft/);
 });
@@ -299,4 +299,23 @@ test("Official document column matches the admitted issuers and builds individua
  const corrupted=structuredClone(publication.official_documents);
  corrupted.records.NAUT[0].drive_id+="?resourcekey=unexpected";
  assert.throws(()=>verifyOfficialThesisDocuments(corrupted,allowed),/enlace de Drive no autorizado/);
+});
+
+
+test("Watchlist shows classification and current-price column without using historical price as current",async()=>{
+ const {verifyPublicTheses,publicThesisTableRows,publicThesisCsv}=await import("../src/public-theses.mjs");
+ const doc=JSON.parse(readFileSync(new URL("../data/public-theses.json",import.meta.url),"utf8"));
+ verifyPublicTheses(doc);
+ const records=new Map(doc.records.map(r=>[r.ticker,r]));
+ assert.ok(doc.records.every(r=>r.classification&&r.briefComment));
+ const row={issuer:{ticker:"NAUT",company:"Nautilus",market:"NASDAQ",currency:"USD"},screen:null};
+ const html=publicThesisTableRows([row],records,new Map(),null);
+ assert.match(html,/PRECOMERCIAL · VALORACIÓN DE BAJA CONFIANZA · VIGILANCIA TECNOLÓGICA/);
+ assert.match(html,/thesis-current-price[^>]*>.*N\/D · ver ticker/);
+ assert.match(html,/thesis-next-results[^>]*>Por verificar/);
+ assert.equal(records.get("ADBE").nextEarningsDate,"2026-12-09");
+ const csv=publicThesisCsv([row],records,new Map());
+ assert.equal(csv[1][csv[0].indexOf("ultimo_cierre_verificado")],"N/D");
+ assert.equal(csv[1][csv[0].indexOf("clasificacion")],records.get("NAUT").classification);
+ const bad=structuredClone(doc);bad.records[0].nextEarningsDate="2027-02-31";assert.throws(()=>verifyPublicTheses(bad));
 });
