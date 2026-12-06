@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {buildOperationLots,sortOperationLots} from "../src/operation-lots.mjs";
-import {buildSessionActionColumns,renderOperationsAudit,summarizeOperationsAudit,
+import {buildSessionActionColumns,renderOperationsAudit,renderSessionSales,summarizeOperationsAudit,
  verifyOperationsAudit} from "../src/operations-audit.mjs";
 const entry=(ticker,side,price,quantity,fee=null)=>({ticker,side,price,quantity,fee});
 const track=(sessions,prices={},splits=[])=>({currency:"USD",sessions,prices,splits});
@@ -167,6 +167,11 @@ test("public audit never counts simulated Friday OHLC as a verified execution",(
  assert.equal(report.latestTrade,"2026-11-13");
  assert.deepEqual(buildSessionActionColumns(tracks["IL-023"])[0].sells,[]);
  assert.deepEqual(buildSessionActionColumns(tracks["IL-023"])[0].modelledSells,["AAA"]);
+ const session=buildSessionActionColumns(tracks["IL-023"])[0];
+ assert.match(renderSessionSales(session),/Venta simulada al cierre<\/small><span class="audit-session-ticker">AAA/);
+ assert.doesNotMatch(renderSessionSales(session),/audit-empty-session|audit-partial-star/);
+ const mixed=renderSessionSales({...session,sells:["BBB"],partialSells:["BBB"]});
+ assert.match(mixed,/BBB<span class="audit-partial-star".*audit-modelled-sales.*AAA/);
  const html=renderOperationsAudit(doc,"IL-023");
  assert.match(html,/VENTA SIMULADA · OHLC/);
  assert.match(html,/NO observadas/);

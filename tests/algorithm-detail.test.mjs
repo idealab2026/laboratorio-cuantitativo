@@ -577,8 +577,8 @@ test("NAV observations have the three action columns in the same six-column tabl
  for(const field of ["buys","sells","holds"])assert.ok(src.includes('navActionCell(p.date,"'+field+'")'));
  assert.ok(src.includes('const navActions=new Map(buildSessionActionColumns(auditTrack).map(row=>[row.date,row]));'),
   "No inference from NAV shape: join audited execution sessions by their own dates");
- assert.ok(src.includes('renderSessionTickerList(row[key],key==="sells"?row.partialSells:[])'),
-  "The star is only in sale cells when source-backed evidence reports a partial sale");
+ assert.ok(src.includes('key==="sells"?renderSessionSales(row):renderSessionTickerList(row[key])'),
+  "The NAV table uses the same labelled sale summary as the detailed audit");
  assert.ok(src.includes('state.operationsAuditStatus==="pending"?"Cargando…":"N/D"'),
   "No audit yet must not appear as empty execution");
  assert.ok(src.includes('if(!row)return'),"Unknown audited dates cannot become confirmed no-action dates");
@@ -597,6 +597,7 @@ test("NAV row renderer and per-session accordion use the exact same ticker and p
  assert.deepEqual(buildSessionActionColumns(null),[]);
  const src=readFileSync(new URL("../src/operations-audit.mjs",import.meta.url),"utf8");
  assert.ok(src.includes("const sessionTickers=renderSessionTickerList;"));
+ assert.ok(src.includes("renderSessionSales(group)"));
 });
 
 

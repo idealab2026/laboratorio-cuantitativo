@@ -430,6 +430,14 @@ export function renderSessionTickerList(tickers,partial=[]){
   '</span>').join(" ");
 }
 
+export function renderSessionSales(row){
+ const documented=renderSessionTickerList(row.sells,row.partialSells);
+ if(!row.modelledSells.length)return documented;
+ return (row.sells.length?documented:"")+
+  '<span class="audit-modelled-sales"><small>Venta simulada al cierre</small>'+
+  renderSessionTickerList(row.modelledSells)+'</span>';
+}
+
 export function renderOperationsAudit(doc,id,selectedTicker=null,view={}){
 
  const heading='<section class="algorithm-section audit-section" id="operations-audit"><h3>Operaciones por sesión y motivos</h3>';
@@ -498,17 +506,14 @@ export function renderOperationsAudit(doc,id,selectedTicker=null,view={}){
   const group=sessionColumns[sessions.length-1-i];
   const conversions=group.corporate.length?
    '<small class="audit-session-conversion">Conversión societaria: '+esc(group.corporate.join(", "))+' (no venta)</small>':"";
-  const estimated=group.modelledSells.length?
-   '<small class="audit-session-conversion">Venta OHLC simulada (NO observada): '+
-   esc(group.modelledSells.join(", "))+'</small>':"";
   return '<details class="audit-session"'+(i===0?' open':'')+'><summary class="audit-session-summary">'+
    '<span class="audit-session-title"><strong>Sesión '+n+' · '+date+'</strong>'+
    '<small>'+actions.length+' acciones registradas, modeladas o inferidas</small>'+
-   conversions+estimated+'</span>'+
+   conversions+'</span>'+
    '<span class="audit-session-column audit-session-column-buy"><span class="audit-sr-only">Compras: </span>'+
     sessionTickers(group.buys)+'</span>'+
    '<span class="audit-session-column audit-session-column-sell"><span class="audit-sr-only">Ventas: </span>'+
-    sessionTickers(group.sells,group.partialSells)+'</span>'+
+    renderSessionSales(group)+'</span>'+
    '<span class="audit-session-column audit-session-column-hold"><span class="audit-sr-only">Mantener, inferido: </span>'+
     sessionTickers(group.holds)+'</span>'+
    '</summary>'+body+'</details>';

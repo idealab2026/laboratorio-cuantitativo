@@ -2,9 +2,9 @@ import {LIVE_REFRESH_MS, readLiveAttempts, renderLiveSession, sessionToday} from
 import {renderThesisReport,verifyFullReports,verifyProvisionalReports} from "./thesis-report.mjs?v=986bcdf6fbb4";
 import {verifyFinancialSankeys} from "./financial-sankey.mjs?v=8703c77268d8";
 import {verifyOriginalPaper} from "./original-paper.mjs?v=b4ab52ea9863";
-import {algorithmIntroduction,algorithmTheory,paperLeaderboard,economicRecordFor} from "./algorithm-detail.mjs?v=3255a1237cd4";
+import {algorithmIntroduction,algorithmTheory,paperLeaderboard,economicRecordFor} from "./algorithm-detail.mjs?v=ccf1b8fc4b88";
 import {glossaryGroups,searchGlossary,verifyGlossary} from "./glossary.mjs";
-import {verifyOperationsAudit,renderOperationsAudit,renderTradeLotsTable,summarizeOperationsAudit,buildSessionActionColumns,renderSessionTickerList} from "./operations-audit.mjs?v=dff513dc5d65";
+import {verifyOperationsAudit,renderOperationsAudit,renderTradeLotsTable,summarizeOperationsAudit,buildSessionActionColumns,renderSessionTickerList,renderSessionSales} from "./operations-audit.mjs?v=eeefd2d58b18";
 import {parseLocalPaperResults,parseLocalPaperCurves,summarizePrivatePaper} from "./private-paper.mjs?v=4baff08a2202";
 import {signalResearchSummary,methodCatalog} from "./paper-methods.mjs";
 import {parseLocalCagr2031} from "./private-theses.mjs";
@@ -2550,7 +2550,7 @@ function algorithmFiche(){
     (state.operationsAuditStatus==="pending"?"Cargando…":"N/D")+'</span>';
   const row=navActions.get(day);
   if(!row)return '<span class="audit-no-data" title="Sin registro individual acreditado para esta fecha">N/D</span>';
-  return renderSessionTickerList(row[key],key==="sells"?row.partialSells:[]);
+  return key==="sells"?renderSessionSales(row):renderSessionTickerList(row[key]);
  };
  const measured=history.length?
   '<section class="algorithm-section"><h3>Evolución de capital y sesiones</h3>'+
@@ -2560,6 +2560,9 @@ function algorithmFiche(){
    '<p>Referencia SPY de las mismas sesiones no disponible; no se estima con fuentes distintas.</p>'):'')+
   fullHistoryChart(history)+
   '<details><summary>Consultar las '+history.length+' observaciones del NAV</summary>'+
+  '<p class="audit-method-note"><strong>MANTENER</strong> indica que la posición seguía abierta según el diario. '+
+  (auditTrack?.coverage.modelled_week_close_sales?'Una <strong>venta simulada al cierre</strong> se calcula después con el precio de cierre archivado y retira la posición de la cartera simulada. ':"")+
+  'El asterisco (*) marca una venta parcial. — indica que el diario no tiene una acción de ese tipo y N/D que falta el desglose de la sesión.</p>'+
   '<div class="table-scroll nav-session-table-wrap"><table class="table-compact nav-session-table"><thead><tr>'+
   '<th scope="col">Sesión</th><th scope="col">NAV</th>'+
   '<th scope="col">Rentabilidad desde el inicio</th>'+
@@ -2571,7 +2574,6 @@ function algorithmFiche(){
    '<td>'+navActionCell(p.date,"sells")+'</td>'+
    '<td>'+navActionCell(p.date,"holds")+'</td></tr>').join("")+
   '</tbody></table></div>'+
-  '<p class="audit-method-note">* Venta parcial registrada: permanecen acciones del mismo ticker. Las ventas modeladas con cierre OHLC retrospectivo no se presentan como ventas ejecutadas en la columna VENTAS; su detalle y limitación están visibles en la auditoría. MANTENER expresa continuidad contable inferida, no una orden. — significa que no hay acción registrada de esa clase; N/D significa que falta desglose para esa fecha.</p>'+
   '</details></section>':
   (candidate?.id==="IL-R002"?
    '<section class="algorithm-section"><h3>Evolución y sesiones</h3><p>El resumen del diario paper no está disponible o no supera sus comprobaciones. No se muestran resultados sin evidencia.</p></section>':

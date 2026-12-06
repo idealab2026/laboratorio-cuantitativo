@@ -228,7 +228,8 @@ const weeklyReturnIntroduction = [
 ];
 const weeklyDirectionIntroduction = [
  "Intenta calcular qué probabilidad tiene cada acción de terminar la próxima semana por encima del precio al que abrió esa misma semana. Aprende de semanas anteriores en las que ya se sabe si cada acción acabó subiendo o bajando.",
- "Por ejemplo, puede estimar una probabilidad de subida del 65 % para una acción y del 50 % para otra. Da prioridad a la primera si supera el mínimo exigido."
+ "Por ejemplo, puede estimar una probabilidad de subida del 65 % para una acción y del 50 % para otra. Da prioridad a la primera si supera el mínimo exigido.",
+ "La estrategia busca comprar al abrir la semana y vender todas esas posiciones cuando termina el último día de bolsa de esa semana. Elige la cartera de la semana siguiente con una previsión nueva."
 ];
 const weeklyRankIntroduction = [
  "Busca qué acciones tienen más opciones de quedar por delante de las demás la próxima semana. Para aprender, mira quién quedó arriba y quién quedó abajo en semanas anteriores y estudia qué tenían en común.",

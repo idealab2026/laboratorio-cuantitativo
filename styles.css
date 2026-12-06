@@ -666,6 +666,10 @@ p{line-height:1.6;text-align:justify;text-align-last:left;hyphens:auto}p.lead{co
 .nav-session-table td:nth-child(4) .audit-session-ticker{background:#eaf5f0;border-color:#cde5d8;color:#16654c}
 .nav-session-table td:nth-child(5) .audit-session-ticker{background:#fbf0ef;border-color:#efd5d2;color:#a34040}
 .nav-session-table td:nth-child(6) .audit-session-ticker{background:#f2f5f9;border-color:#dee6ee;color:#556c82}
+.audit-modelled-sales{display:block;flex-basis:100%}
+.audit-modelled-sales small{display:block;margin:2px 0 4px;color:#6b5228;font-weight:650;font-size:.67rem;line-height:1.35}
+.audit-session-column-sell .audit-modelled-sales .audit-session-ticker,
+.nav-session-table td:nth-child(5) .audit-modelled-sales .audit-session-ticker{background:#fbf5e8;border-color:#eadbbd;color:#6b5228}
 @media(max-width:750px){
  .nav-session-table-wrap .nav-session-table{min-width:960px}
  .nav-session-table th,.nav-session-table td{padding:7px;font-size:.69rem}
