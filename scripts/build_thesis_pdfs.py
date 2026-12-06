@@ -56,6 +56,49 @@ def percent(x):
     return ("+" if x>0 else "")+f"{x:.2f}".replace(".",",")+" %"
 def P(text,style):
     return Paragraph(escape(str(text if text is not None else "N/D")).replace("\n","<br/>"),style)
+SECTION_IDS={"summary","business","financial","management","drivers","valuation","risks","monitoring","conclusion"}
+SUMMARY_LABEL=re.compile(r"^(?:\d{1,2}[.)]\s*)?(?:resumen(?: ejecutivo(?: de inversión)?| para el comité)?|investment committee snapshot|investment conclusion|executive summary)$",re.I)
+CONCLUSION_LABEL=re.compile(r"^(?:\d{1,2}[.)]\s*)?conclusión(?: de inversión| (?:del|para) comité(?: de inversión)?)?$",re.I)
+
+def partition_thesis_research(report):
+    """Assign every immutable source line to one chapter, using the same anchors as the web."""
+    source=(report or {}).get("source_text","")
+    if not source:
+        return []
+    layout=report.get("section_layout")
+    if layout is None and report.get("publication_gate")=="pending":
+        return [("business",0,source)]
+    if not isinstance(layout,list) or not 1<=len(layout)<=100:
+        raise ValueError("Missing or invalid thematic thesis layout")
+    lines=source.split("\n")
+    bounds=[("summary",0)]
+    for item in layout:
+        if not isinstance(item,list) or len(item)!=2 or item[0] not in SECTION_IDS or not isinstance(item[1],str) or not item[1].strip():
+            raise ValueError("Invalid thematic thesis anchor")
+        hits=[i for i,line in enumerate(lines) if line.strip()==item[1]]
+        if len(hits)!=1 or hits[0]<=bounds[-1][1]:
+            raise ValueError("Missing, duplicated or unordered thesis anchor: "+item[1])
+        bounds.append((item[0],hits[0]))
+    cover=report.get("source_cover_lines",0)
+    if type(cover) is not int or not 0<=cover<=10 or cover>=bounds[1][1]:
+        raise ValueError("Invalid source cover")
+    notes=report.get("section_notes",{})
+    if not isinstance(notes,dict) or any(key not in SECTION_IDS or not isinstance(values,list) or len(values)>10 or any(not isinstance(v,str) or not v.strip() or len(v)>1800 or BAD_SOURCE.search(v) for v in values) for key,values in notes.items()):
+        raise ValueError("Invalid integration notes")
+    return [(section,start,"\n".join(lines[start:bounds[i+1][1] if i+1<len(bounds) else len(lines)])) for i,(section,start) in enumerate(bounds)]
+
+def integrated_source_parts(report,chunks,section):
+    for group,start,text in chunks:
+        if group!=section:
+            continue
+        lines=text.split("\n")
+        if start==0:
+            lines=lines[(report or {}).get("source_cover_lines",0):]
+        # Omit only repeated presentation labels; preserve substantive text/tables.
+        source="\n".join("" if SUMMARY_LABEL.fullmatch(line.strip()) or (section=="conclusion" and CONCLUSION_LABEL.fullmatch(line.strip())) else line for line in lines).strip()
+        if source:
+            yield source
+
 def verify(theses,reports):
     records=theses.get("records",[])
     if len(records)!=26 or len({r.get("ticker") for r in records})!=26:
@@ -69,6 +112,7 @@ def verify(theses,reports):
         source=item.get("source_text","")
         if t not in tickers or not TICKER.fullmatch(t) or t in by_ticker or item.get("publication_gate")!="approved" or not isinstance(source,str) or len(source)<500 or len(source)>180000 or BAD_SOURCE.search(source):
             raise ValueError("Unreviewed or unsafe canonical report: "+t)
+        partition_thesis_research(item)
         by_ticker[t]=item
     return records,by_ticker
 
@@ -459,9 +503,50 @@ def report_pdf(record, extra, target, financial=None, document_groups=None):
     editorial = record.get("editorial",{})
     approved = (extra or {}).get("publication_gate")=="approved"
     provisional = (extra or {}).get("publication_gate")=="pending"
-    status = "Informe ejecutivo" if approved else "Informe provisional" if provisional else (
+    status = "Tesis de inversión · Contenido integrado" if approved else "Informe provisional" if provisional else (
         "Ficha documental · Estudio histórico" if editorial else "Ficha documental · Investigación abierta"
     )
+    chunks=partition_thesis_research(extra) if (approved or provisional) else []
+    def emit_integrated(section):
+        parts=list(integrated_source_parts(extra,chunks,section))
+        notes=(extra or {}).get("section_notes",{}).get(section,[])
+        for part in parts:
+            for kind,value in canonical_source_blocks(part):
+                if kind=="heading":
+                    para(re.sub(r"^\d{1,2}[A-Z]?(?:\.\d+)?[.)]\s+","",value,flags=re.I),"minor")
+                elif kind=="frontmatter":
+                    para(value,"small")
+                elif kind=="figure":
+                    story.append(KeepTogether([
+                        P("Referencia de ilustración del documento original: "+value,s["small"]),
+                        P("Serie original no reconstruida al no disponer de la tabla fuente.",s["small"]),
+                    ]))
+                elif kind=="table":
+                    ncol=len(value[0])
+                    widths=[(171/ncol)*mm]*ncol
+                    matrix=[[P(str(v),s["meta" if i==0 else "small"]) for i,v in enumerate(row)] for row in value]
+                    scenario_prices=value[0][0]=="Escenario" and value[0][1].startswith("Objetivo")
+                    table=Table(matrix,colWidths=widths,repeatRows=1,hAlign="LEFT",splitByRow=not scenario_prices)
+                    table.setStyle(TableStyle([
+                        ("BACKGROUND",(0,0),(-1,0),PALE),
+                        ("LINEBELOW",(0,0),(-1,-1),.45,EDGE),
+                        ("VALIGN",(0,0),(-1,-1),"TOP"),
+                        ("LEFTPADDING",(0,0),(-1,-1),9),
+                        ("RIGHTPADDING",(0,0),(-1,-1),9),
+                        ("TOPPADDING",(0,0),(-1,-1),7),
+                        ("BOTTOMPADDING",(0,0),(-1,-1),7),
+                    ]))
+                    # A preceding heading already keeps with the table; untitled tables need their own group.
+                    story.append(table if story[-1].getKeepWithNext() else KeepTogether([table]))
+                    story.append(Spacer(1,8))
+                elif kind=="bullets":
+                    for item in value:
+                        para("• "+item)
+                elif kind=="paragraph":
+                    para(value)
+        for note in notes:
+            para(note)
+        return bool(parts or notes)
     para("IDEA LAB   /   MIDAS","brand")
     para(record.get("company",record["ticker"])+"  ·  "+record["ticker"],"title")
     version = (extra or {}).get("version")
@@ -471,7 +556,9 @@ def report_pdf(record, extra, target, financial=None, document_groups=None):
     para("Fecha de realización: "+date_label if date_label else "Fecha de realización no documentada","subtitle")
     heading("Resumen")
     summary_text=editorial.get("opening") or record.get("summary") or record.get("businessActivity") or "El resumen está pendiente en el expediente público."
-    para(summary_text)
+    has_summary=any(integrated_source_parts(extra,chunks,"summary"))
+    if not has_summary:
+        para(summary_text)
     reference = record.get("referencePrice")
     reference_date = record.get("referenceDate") or record.get("priceDate")
     reference_label = "Referencia del estudio"
@@ -488,16 +575,26 @@ def report_pdf(record, extra, target, financial=None, document_groups=None):
     available = [(label,value) for label,value in kpis if value]
     if available:
         story.append(report_table(["INDICADOR","DATO DEL ESTUDIO"],available,s,[109,62]))
-    heading("2. Negocio y ventajas competitivas")
-    business_text="\n\n".join(filter(None,[record.get("businessActivity") if record.get("businessActivity")!=summary_text else None,editorial.get("business")]))
-    para(business_text or "El desarrollo del negocio y su posición competitiva sigue pendiente en el expediente público.")
+    if has_summary:
+        emit_integrated("summary")
+    heading("Negocio y ventajas competitivas")
+    business_activity=record.get("businessActivity")
+    has_business=any(integrated_source_parts(extra,chunks,"business"))
+    business_intro=business_activity if business_activity and business_activity!=summary_text and business_activity not in (extra or {}).get("source_text","") else None
+    if business_intro:
+        para(business_intro)
+    if not emit_integrated("business"):
+        if editorial.get("business"):
+            para(editorial["business"])
+        elif not business_intro:
+            para("El desarrollo del negocio y su posición competitiva sigue pendiente en el expediente público.")
     period = max((financial or {}).get("periods",[]),key=lambda item:item["period_end"],default=None)
     financial_items = financial_summary(period,(financial or {}).get("context_source"),s)
-    heading("3. Mapa financiero oficial" if period else "3. Lectura financiera")
+    heading("Mapa financiero oficial" if period else "Lectura financiera")
     if period:
         # Keep the section heading and the period label adjacent to the table.
         story.extend(financial_items)
-    if editorial.get("financial"):
+    if not emit_integrated("financial") and editorial.get("financial"):
         para(editorial["financial"])
     official_filings = (extra or {}).get("official_filings", [])
     if official_filings:
@@ -505,9 +602,13 @@ def report_pdf(record, extra, target, financial=None, document_groups=None):
         story.extend(reference_link(source, s) for source in official_filings)
     elif not period:
         story.extend(financial_items)
-    heading("4. Hipótesis y catalizadores")
-    for item in editorial.get("drivers") or editorial_items((extra or {}).get("drivers") or record.get("drivers") or "Pendiente de documentar"):
-        para("• "+item)
+    heading("Dirección y asignación de capital")
+    if not emit_integrated("management"):
+        para("Aún no documentado en el expediente publicado.","small")
+    heading("Hipótesis y catalizadores")
+    if not emit_integrated("drivers"):
+        for item in editorial.get("drivers") or editorial_items((extra or {}).get("drivers") or record.get("drivers") or "Pendiente de documentar"):
+            para("• "+item)
     cases = [(label,record.get(target),record.get(rate)) for label,target,rate in
              [("Bajista","bearTarget","bearCagr"),("Central","baseTarget","baseCagr"),("Alcista","bullTarget","bullCagr")]]
     has_targets = any(numeric(target) for _,target,_ in cases)
@@ -515,7 +616,7 @@ def report_pdf(record, extra, target, financial=None, document_groups=None):
     if not has_targets:
         cases = [case for case in cases if numeric(case[2])]
     # The heading's keepWithNext holds it with the complete table that follows.
-    heading("5. Valoración y escenarios")
+    heading("Valoración y escenarios")
     if has_targets:
         story.append(report_table(["ESCENARIO","PRECIO IMPLÍCITO POR ACCIÓN" if implied else "OBJETIVO POR ACCIÓN","TASA ANUAL"],
                                   [(label,amount(target,cc),percent(rate)) for label,target,rate in cases],s,split_rows=False))
@@ -523,7 +624,7 @@ def report_pdf(record, extra, target, financial=None, document_groups=None):
         para("Tasas recuperadas del estudio histórico","minor")
         story.append(report_table(["ESCENARIO","TASA ANUAL"],
                                   [(label,percent(rate)) for label,_,rate in cases],s,split_rows=False))
-    if editorial.get("valuation"):
+    if not any(integrated_source_parts(extra,chunks,"valuation")) and editorial.get("valuation"):
         para(editorial["valuation"])
     if has_targets:
         para("La tasa anual compuesta (CAGR) es el cambio medio anual equivalente entre la referencia histórica y el objetivo. Los escenarios representan hipótesis del estudio.")
@@ -555,59 +656,23 @@ def report_pdf(record, extra, target, financial=None, document_groups=None):
             story.append(report_table(["TASA ANUAL","PRECIO TEÓRICO","ORIGEN"],thresholds,s))
     elif not cases:
         para("El expediente público carece de precios objetivo y tasas anuales acreditadas para 2031.","small")
-    heading("6. Riesgos e invalidación")
-    for item in editorial.get("risks") or editorial_items((extra or {}).get("risks") or record.get("risks") or "Pendiente de documentar"):
-        para("• "+item)
-    heading("7. Seguimiento documental")
-    if editorial.get("monitoring"):
+    emit_integrated("valuation")
+    heading("Riesgos e invalidación")
+    if not emit_integrated("risks"):
+        for item in editorial.get("risks") or editorial_items((extra or {}).get("risks") or record.get("risks") or "Pendiente de documentar"):
+            para("• "+item)
+    heading("Seguimiento documental")
+    if not emit_integrated("monitoring") and editorial.get("monitoring"):
         para(editorial["monitoring"])
     if record.get("earningsRecord"):
         para("Registro del expediente · "+record["earningsRecord"],"small")
     elif not editorial:
         para("Sin fechas documentales verificadas.","small")
     para("Estado documental · "+" · ".join(filter(None,[status,version])),"small")
-    heading("8. Conclusión de inversión")
-    para(editorial.get("conclusion") or "La investigación sigue abierta. El archivo público no aporta una conclusión definitiva para este emisor.")
-    heading("Anexo · Investigación provisional" if provisional else "Anexo · Investigación íntegra" if approved else "9. Estado de documentación")
-    source=re.sub(r"Resumen para el comité","Resumen",(extra or {}).get("source_text",""),flags=re.I)
-    if source:
-        for kind,value in canonical_source_blocks(source):
-            if kind=="heading":
-                para(value,"minor")
-            elif kind=="frontmatter":
-                para(value,"small")
-            elif kind=="figure":
-                story.append(KeepTogether([
-                    P("Referencia de ilustración del documento original: "+value,s["small"]),
-                    P("Serie original no reconstruida al no disponer de la tabla fuente.",s["small"]),
-                ]))
-            elif kind=="table":
-                ncol=len(value[0])
-                widths=[(171/ncol)*mm]*ncol
-                matrix=[[P(str(v),s["meta" if i==0 else "small"]) for i,v in enumerate(row)] for row in value]
-                scenario_prices=value[0][0]=="Escenario" and value[0][1].startswith("Objetivo")
-                table=Table(matrix,colWidths=widths,repeatRows=1,hAlign="LEFT",splitByRow=not scenario_prices)
-                table.setStyle(TableStyle([
-                    ("BACKGROUND",(0,0),(-1,0),PALE),
-                    ("LINEBELOW",(0,0),(-1,-1),.45,EDGE),
-                    ("VALIGN",(0,0),(-1,-1),"TOP"),
-                    ("LEFTPADDING",(0,0),(-1,-1),9),
-                    ("RIGHTPADDING",(0,0),(-1,-1),9),
-                    ("TOPPADDING",(0,0),(-1,-1),7),
-                    ("BOTTOMPADDING",(0,0),(-1,-1),7),
-                ]))
-                # A preceding heading already keeps with the table; untitled tables need their own group.
-                story.append(table if story[-1].getKeepWithNext() else KeepTogether([table]))
-                story.append(Spacer(1,8))
-            elif kind=="bullets":
-                for item in value:
-                    para("• "+item)
-            elif kind=="paragraph":
-                para(value)
-    else:
-        para("No se ha aprobado todavía un informe ejecutivo íntegro para esta compañía. La ficha recoge solo los datos del expediente histórico.","small")
+    if not approved and not provisional:
+        para("El informe íntegro no está disponible en la edición pública. Esta tesis recoge únicamente la evidencia publicada y las preguntas abiertas.","small")
     if document_groups is not None:
-        heading("Anexo · Documentación oficial archivada")
+        para("Documentación oficial archivada","minor")
         para("Los enlaces corresponden al inventario de la tabla de seguimiento. El acceso depende de tus permisos de Drive.","small")
         if not document_groups:
             para("No hay documentos oficiales enlazados en el inventario.","small")
@@ -616,6 +681,10 @@ def report_pdf(record, extra, target, financial=None, document_groups=None):
             for item in documents:
                 href="https://drive.google.com/file/d/"+item["drive_id"]+"/view"
                 story.append(Paragraph('<link href="'+escape(href,quote=True)+'" color="#18466b"><u>'+escape(item["title"])+'</u></link>',s["small"]))
+    heading("Conclusión de inversión")
+    if not emit_integrated("conclusion"):
+        para(editorial.get("conclusion") or "La investigación sigue abierta. El archivo público no aporta una conclusión definitiva para este emisor.")
+    para("Estado registrado · "+str(record.get("thesisStatus") or "Pendiente"),"small")
     target.parent.mkdir(parents=True,exist_ok=True)
     doc.build(story,onFirstPage=footer,onLaterPages=footer)
     if target.stat().st_size<2000:raise RuntimeError("PDF vacío o inválido: "+str(target))
