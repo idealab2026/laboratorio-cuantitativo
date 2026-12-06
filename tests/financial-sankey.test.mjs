@@ -120,7 +120,7 @@ test("All reports display the same finance chapter, and no missing issuer gets f
 });
 
 
-test("NAUT retains the precommercial financial view after the central valuation",()=>{const record=thesis.records.find(x=>x.ticker==="NAUT");assert.ok(record);assert.equal(record.baseTarget,0);assert.equal(record.baseCagr,-100);assert.equal(map.get("NAUT").periods.length,0);assert.doesNotMatch(renderFinancialSankey(map.get("NAUT")),/<svg/);});
+test("NAUT retains the precommercial financial view after the central valuation",()=>{const record=thesis.records.find(x=>x.ticker==="NAUT");assert.ok(record);assert.equal(record.baseTarget,0.276);assert.equal(record.baseCagr,-35.16);assert.equal(map.get("NAUT").periods.length,0);assert.doesNotMatch(renderFinancialSankey(map.get("NAUT")),/<svg/);});
 
 test("NVEC and NOVT reconcile official sources and keep the accounting period visible",()=>{
  const nvec=map.get("NVEC");

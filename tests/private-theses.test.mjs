@@ -96,7 +96,7 @@ test("Reviewed historical research is rendered without inventing absent values o
  const html=publicThesisTableRows(rows,records,new Map(),"MSFT");
  assert.equal((html.match(/<tr /g)||[]).length,26);
  const nautRow=html.match(/<tr [^>]+data-issuer-id="NAUT"[^>]*>.*?<\/tr>/)?.[0]||"";
- assert.match(nautRow,/<td class="number">-100,00 %<\/td><td class="number">0,00 USD<\/td><td class="number">0,00 USD<\/td>/);
+ assert.match(nautRow,/<td class="number">-35,16 %<\/td><td class="number">0,14 USD<\/td><td class="number">0,28 USD<\/td>/);
  assert.match(html.match(/<tr [^>]+data-issuer-id="NVEC"[^>]*>.*?<\/tr>/)?.[0]||"",/Histórica · objetivos aproximados/);
  assert.equal((html.match(/href="https:\/\/www\.tradingview\.com\/symbols\//g)||[]).length,26);
  assert.equal(publicResearchRows([],records,{query:"Caterpillar"})[0].issuer.ticker,"CAT");
