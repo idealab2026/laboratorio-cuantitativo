@@ -408,6 +408,10 @@ const INTRODUCTIONS = {
   "Cada semana busca acciones que estén subiendo más que el conjunto del S&P 500. Aplica varias reglas a cada acción. Unas miran cuánto ha subido, otra compara esa subida con la del índice y otras descartan precios demasiado inestables o frenan las compras cuando el mercado va mal.",
   "Las acciones que superan las comprobaciones pueden entrar en la cartera. Elige hasta cinco y deja en efectivo el dinero para el que no encuentra una compra."
  ],
+ "IL-R003": [
+  "Busca empresas cíclicas que estén baratas cuando su sector empieza a recuperarse. No se limita a mirar cuánto ha caído la acción: estudiará si cambian la oferta, la demanda, los inventarios, la capacidad productiva y los precios de los productos.",
+  "Por ejemplo, si una industria reduce su producción durante años y luego aumenta la demanda, estudiará qué empresas pueden beneficiarse sin problemas de solvencia. Es una propuesta en desarrollo, sin operaciones ni resultados; falta validar las fuentes y las reglas."
+ ],
  "GS-01": [
   "Busca acciones que hayan subido con cierta regularidad. Primero comprueba que hayan ganado valor en el periodo que estudia. Luego compara esa ganancia con lo bruscos que suelen ser sus cambios de precio.",
   "Si dos acciones han subido lo mismo, da prioridad a la que ha llegado hasta ahí con menos altibajos."
