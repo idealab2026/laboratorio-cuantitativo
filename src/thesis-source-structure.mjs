@@ -83,7 +83,21 @@ function adobeAuditedSeries(lines,i,ticker){
  return {next:i+rows.length,kind:"matrix",rows:rows.length,html:table(
   "Serie FY2021–FY2025 auditada · QA-09",["Ejercicio","EV (MUSD)","FCF IDC (MUSD)","EV/FCF IDC"],rows)};
 }
-export const semanticBlock=(lines,i,ticker)=>matrix(lines,i,ticker)||adobeAuditedSeries(lines,i,ticker)||pltrConclusion(lines,i,ticker)||metaRisks(lines,i,ticker)||catRisks(lines,i,ticker);
+function pipeTable(lines,i){
+ const rows=[];
+ let j=i;
+ while(j<lines.length&&rows.length<30){
+  const line=val(lines[j]);
+  if(!line.startsWith("|")||!line.endsWith("|"))break;
+  const cells=line.slice(1,-1).split("|").map(val);
+  if(cells.length<2||cells.length>6||cells.some(cell=>!cell)||(rows.length&&cells.length!==rows[0].length))break;
+  rows.push(cells);
+  j++;
+ }
+ if(rows.length<2)return null;
+ return {next:j,kind:"matrix",rows:rows.length-1,html:table("Tabla del informe original",rows[0],rows.slice(1))};
+}
+export const semanticBlock=(lines,i,ticker)=>pipeTable(lines,i)||matrix(lines,i,ticker)||adobeAuditedSeries(lines,i,ticker)||pltrConclusion(lines,i,ticker)||metaRisks(lines,i,ticker)||catRisks(lines,i,ticker);
 const exact={
  META:["Publicidad como motor de caja","Opcionalidad, no flujo asegurado","Reality Labs y capacidad de reinversión","IDC: referencia histórica, no target automático","Por qué el valor terminal domina","Fuentes y trazabilidad principal"],
  PLTR:["U.S. Commercial","U.S. Government","Escenarios FY2031","Umbrales de precio desde el Target Base"],
