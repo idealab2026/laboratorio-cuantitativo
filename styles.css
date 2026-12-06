@@ -827,33 +827,28 @@ p{line-height:1.6;text-align:justify;text-align-last:left;hyphens:auto}p.lead{co
 /* Keep the thesis header visible while the table scrolls horizontally on narrow screens. */
 .thesis-public-table{max-width:100%;max-height:70vh;max-height:70dvh;overflow:auto}
 .thesis-public-table thead th{box-shadow:inset 0 -1px var(--line)}
-/* When all columns fit, use page scrolling and pin the header below the navigation. */
-@media(min-width:2000px){
-  @supports(overflow:clip){
-    .thesis-public-table{max-height:none;overflow:clip}
-    .thesis-public-table thead th{top:calc(var(--midas-nav-inner-height) + 1px)}
-  }
-}
-.thesis-public-table table{table-layout:fixed;width:100%;min-width:1720px;font:500 .73rem/1.4 system-ui,sans-serif}
+/* Keep horizontal scrolling available at every viewport width. */
+body:has(.thesis-public-table) main.shell{max-width:none;padding-inline:clamp(12px,2.4vw,48px)}
+.thesis-public-table table{table-layout:fixed;width:100%;min-width:2390px;font:500 .73rem/1.4 system-ui,sans-serif}
 .thesis-public-table td,.thesis-public-table th{
  padding:8px 8px;min-width:0;max-width:none;vertical-align:middle;
  white-space:normal;overflow-wrap:break-word
 }
-.table-compact.thesis-public-table td:nth-child(1),.thesis-public-table th:nth-child(1){width:11%;min-width:0}
-.table-compact.thesis-public-table td:nth-child(2),.thesis-public-table th:nth-child(2){width:5%;min-width:0}
-.table-compact.thesis-public-table td:nth-child(3),.thesis-public-table th:nth-child(3){width:7%;min-width:0}
-.table-compact.thesis-public-table td:nth-child(4),.thesis-public-table th:nth-child(4){width:8%;min-width:0}
-.table-compact.thesis-public-table td:nth-child(5),.thesis-public-table th:nth-child(5){width:4%;min-width:0}
-.table-compact.thesis-public-table td:nth-child(6),.thesis-public-table th:nth-child(6){width:4%;min-width:0}
-.table-compact.thesis-public-table td:nth-child(7),.thesis-public-table th:nth-child(7){width:4%;min-width:0}
-.table-compact.thesis-public-table td:nth-child(8),.thesis-public-table th:nth-child(8){width:7%;min-width:0}
-.table-compact.thesis-public-table td:nth-child(9),.thesis-public-table th:nth-child(9){width:6%;min-width:0}
-.table-compact.thesis-public-table td:nth-child(10),.thesis-public-table th:nth-child(10){width:6%;min-width:0}
-.table-compact.thesis-public-table td:nth-child(11),.thesis-public-table th:nth-child(11){width:11%;min-width:0}
-.table-compact.thesis-public-table td:nth-child(12),.thesis-public-table th:nth-child(12){width:12%;min-width:0}
-.table-compact.thesis-public-table td:nth-child(13),.thesis-public-table th:nth-child(13){width:5%;min-width:0}
-.table-compact.thesis-public-table td:nth-child(14),.thesis-public-table th:nth-child(14){width:5%;min-width:0}
-.table-compact.thesis-public-table td:nth-child(15),.thesis-public-table th:nth-child(15){width:5%;min-width:0}
+.table-compact.thesis-public-table td:nth-child(1),.thesis-public-table th:nth-child(1){width:220px;min-width:220px}
+.table-compact.thesis-public-table td:nth-child(2),.thesis-public-table th:nth-child(2){width:125px;min-width:125px}
+.table-compact.thesis-public-table td:nth-child(3),.thesis-public-table th:nth-child(3){width:155px;min-width:155px}
+.table-compact.thesis-public-table td:nth-child(4),.thesis-public-table th:nth-child(4){width:170px;min-width:170px}
+.table-compact.thesis-public-table td:nth-child(5),.thesis-public-table th:nth-child(5){width:105px;min-width:105px}
+.table-compact.thesis-public-table td:nth-child(6),.thesis-public-table th:nth-child(6){width:105px;min-width:105px}
+.table-compact.thesis-public-table td:nth-child(7),.thesis-public-table th:nth-child(7){width:105px;min-width:105px}
+.table-compact.thesis-public-table td:nth-child(8),.thesis-public-table th:nth-child(8){width:155px;min-width:155px}
+.table-compact.thesis-public-table td:nth-child(9),.thesis-public-table th:nth-child(9){width:130px;min-width:130px}
+.table-compact.thesis-public-table td:nth-child(10),.thesis-public-table th:nth-child(10){width:130px;min-width:130px}
+.table-compact.thesis-public-table td:nth-child(11),.thesis-public-table th:nth-child(11){width:240px;min-width:240px}
+.table-compact.thesis-public-table td:nth-child(12),.thesis-public-table th:nth-child(12){width:290px;min-width:290px}
+.table-compact.thesis-public-table td:nth-child(13),.thesis-public-table th:nth-child(13){width:180px;min-width:180px}
+.table-compact.thesis-public-table td:nth-child(14),.thesis-public-table th:nth-child(14){width:135px;min-width:135px}
+.table-compact.thesis-public-table td:nth-child(15),.thesis-public-table th:nth-child(15){width:145px;min-width:145px}
 .thesis-document-list summary{cursor:pointer;color:var(--navy);font-weight:750}
 .thesis-document-list summary:hover{text-decoration:underline}
 .thesis-document-list summary:focus-visible{outline:2px solid #285e91;outline-offset:3px}
@@ -880,7 +875,7 @@ a.thesis-issuer-identity{text-decoration:none}
 a.thesis-issuer-identity .thesis-issuer-ticker{color:inherit;text-decoration:underline}
 a.thesis-issuer-identity:hover .thesis-issuer-name{text-decoration:underline}
 .thesis-quotes-status{font:500 .73rem/1.5 system-ui,sans-serif;color:#60738a;margin:0 0 9px}
-@media(max-width:720px){.thesis-public-table table{min-width:1720px}}
+@media(max-width:720px){.thesis-public-table table{min-width:2390px}}
 .thesis-public-table .thesis-classification{font-weight:650;color:#284a69}
 .thesis-public-table .thesis-brief-comment{text-align:justify;hyphens:auto}
 .thesis-public-table .thesis-next-results time{font-weight:750;white-space:nowrap}
@@ -1426,3 +1421,12 @@ a.thesis-issuer-identity:hover .thesis-issuer-name{text-decoration:underline}
 /* Dated watchlist observations and exceptional sensitivity. */
 .thesis-public-table .thesis-extraordinary .thesis-quote-date{white-space:normal}
 .thesis-public-table .thesis-next-results .thesis-quote-date,.thesis-public-table .thesis-current-price .thesis-quote-date{font-size:.64rem;line-height:1.35;margin-top:3px}
+
+/* Keep values indivisible; only descriptive text and notes may wrap. */
+.table-compact.thesis-public-table td.number,
+.table-compact.thesis-public-table td .thesis-close,
+.table-compact.thesis-public-table td .thesis-next-results time,
+.table-compact.thesis-public-table td.thesis-next-results time{white-space:nowrap;overflow-wrap:normal;word-break:normal;hyphens:none}
+.table-compact.thesis-public-table td.number .thesis-quote-date{white-space:normal;overflow-wrap:break-word}
+.thesis-public-table .thesis-brief-comment,.thesis-public-table .thesis-classification,.thesis-public-table .thesis-issuer-name{white-space:normal;overflow-wrap:break-word;word-break:normal}
+.thesis-public-table .thesis-earnings{white-space:normal;overflow-wrap:break-word;overflow:visible;text-overflow:clip}

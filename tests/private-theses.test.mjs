@@ -246,7 +246,7 @@ test("The thesis watchlist links the ticker and company name in a single issuer 
  assert.match(html,/<td class="thesis-issuer-cell"><a class="thesis-issuer-identity" href="https:\/\/www\.tradingview\.com\/symbols\/NASDAQ-MSFT\/" target="_blank" rel="noopener noreferrer" aria-label="MSFT Microsoft en TradingView \(nueva pestaña\)"><strong class="thesis-issuer-ticker">MSFT<\/strong><span class="thesis-issuer-name">Microsoft<\/span><\/a><\/td>/);
  assert.doesNotMatch(html,/<iframe|embed-widget/);
  const css=readFileSync(new URL("../styles.css",import.meta.url),"utf8");
- assert.match(css,/\.thesis-public-table table\{table-layout:fixed;width:100%;min-width:1720px/);
+ assert.match(css,/\.thesis-public-table table\{table-layout:fixed;width:100%;min-width:2390px/);
  assert.match(css,/\.thesis-issuer-cell\{overflow:hidden;text-align:left/);
  const withClose=publicThesisTableRows([row],new Map([["MSFT",rec]]),new Map(),null,
    new Map([["MSFT",{close:512.8,currency:"USD",session:"2026-11-04"}]]));
@@ -325,4 +325,14 @@ test("Watchlist shows classification and current-price column without using hist
  assert.equal(csv[1][csv[0].indexOf("revision_precio")],"2026-12-06");
  assert.equal(csv[1][csv[0].indexOf("clasificacion")],records.get("NAUT").classification);
  const bad=structuredClone(doc);bad.records[0].nextEarningsDate="2027-02-31";assert.throws(()=>verifyPublicTheses(bad));
+});
+
+
+test("Watchlist keeps numeric values on one line while descriptive fields can wrap",()=>{
+ const css=readFileSync(new URL("../styles.css",import.meta.url),"utf8");
+ assert.match(css,/\.table-compact\.thesis-public-table td\.number,[\s\S]*?white-space:nowrap;overflow-wrap:normal;word-break:normal;hyphens:none/);
+ assert.match(css,/thesis-public-table th:nth-child\(5\)\{width:105px;min-width:105px\}/);
+ assert.match(css,/thesis-public-table th:nth-child\(12\)\{width:290px;min-width:290px\}/);
+ assert.match(css,/\.thesis-public-table \.thesis-brief-comment,.*\{white-space:normal;overflow-wrap:break-word/);
+ assert.doesNotMatch(css,/\.thesis-public-table\{[^}]*overflow:clip/);
 });
