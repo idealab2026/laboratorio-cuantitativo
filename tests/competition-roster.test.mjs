@@ -108,7 +108,7 @@ test("Readiness taxonomy counts only code and never declares economic activity",
 
 test("Satellite Alternative Data registers as research-only 65th candidate, not a 65th signed paper slot",()=>{
  const candidate=JSON.parse(readFileSync(new URL("../data/strategy-candidates.json",import.meta.url),"utf8"));
- assert.deepEqual(verifyStrategyCandidates(candidate),{candidates:2,registeredPaperSlots:64});
+ assert.deepEqual(verifyStrategyCandidates(candidate),{candidates:3,registeredPaperSlots:64});
  assert.equal(verifyFullRoster(doc).count,64);
  assert.equal(candidate.candidates[0].ordinal,65);
  assert.equal(candidate.candidates[0].id,"IL-R001");
@@ -116,6 +116,16 @@ test("Satellite Alternative Data registers as research-only 65th candidate, not 
  assert.equal(candidate.candidates[1].ordinal,66);
  assert.equal(candidate.candidates[1].id,"IL-R002");
  assert.equal(candidate.candidates[1].return_pct,null);
+ assert.equal(candidate.candidates[2].ordinal,67);
+ assert.equal(candidate.candidates[2].id,"IL-R003");
+ assert.equal(candidate.candidates[2].return_pct,null);
+ assert.equal(filterStrategyCandidates(candidate,{query:"Global Cyclical Value"}).length,1);
+ const legacy=structuredClone(candidate);legacy.candidates.pop();
+ assert.equal(verifyStrategyCandidates(legacy).candidates,2);
+ const invalid=structuredClone(candidate);invalid.candidates[2].source="https://example.com";
+ assert.throws(()=>verifyStrategyCandidates(invalid));
+ const active=structuredClone(candidate);active.candidates[2].positions=1;
+ assert.throws(()=>verifyStrategyCandidates(active));
  assert.equal(filterStrategyCandidates(candidate,{query:"Debate Alpha"}).length,1);
  assert.equal(filterStrategyCandidates(candidate,{query:"satellite"}).length,1);
  assert.equal(filterStrategyCandidates(candidate,{query:"WMT"}).length,1);

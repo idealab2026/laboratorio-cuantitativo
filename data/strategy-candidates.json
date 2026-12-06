@@ -1,7 +1,7 @@
 {
   "schema": "idea_lab_research_candidate_register_v1",
   "data_class": "research_proposals_without_market_results",
-  "as_of": "2026-12-05",
+  "as_of": "2026-12-06",
   "candidates": [
     {
       "id": "IL-R001",
@@ -53,6 +53,30 @@
       "source": "https://github.com/TauricResearch/TradingAgents",
       "source_name": "Xiao et al. · TradingAgents, arquitectura de agentes LLM (solo inspiración conceptual)",
       "data_reference": "https://github.com/idealab2026/laboratorio-cuantitativo/tree/main/multi_agent"
+    },
+    {
+      "id": "IL-R003",
+      "ordinal": 67,
+      "name": "Buy The Dip v1 · Global Cyclical Value",
+      "group": "Ciclos sectoriales · valor contrarian",
+      "subject": "Evaluar empresas cíclicas y fase real del ciclo sectorial: oferta, demanda, inventarios, capacidad y precios.",
+      "status": "Planificado · evolutivo #219 tras la PR en curso; fuentes point-in-time y motor pendientes",
+      "universe": [
+        "Global small/mid caps (pendiente)"
+      ],
+      "first_signal_at": null,
+      "last_session": null,
+      "return_pct": null,
+      "day_return_pct": null,
+      "positions": null,
+      "method": "Combinar indicadores sectoriales de oferta/demanda, inventarios, capacidad instalada y utilización, inversión, precios de materias primas y costes marginales con valoración normalizada al ciclo, solvencia, asignación de capital y catalizadores. Consolidar reglas del corpus Buy The Dip mediante evidencia contrastada.",
+      "rule": "Definir fases de contracción, suelo, recuperación y expansión; abstenerse sin evidencia suficiente. Congelar scoring, entradas, salidas, sizing, universo global y política causal antes de la primera señal. Campaña paper nueva e independiente de IL-038 e IL-039.",
+      "research_requirements": "Datos sectoriales y fundamentales point-in-time con fecha de disponibilidad, revisiones y licencias; universo global líquido, divisas, calendarios y costes. Validación cruzada de los episodios del pódcast con timestamps.",
+      "validation": "Validar walk-forward si existen históricos point-in-time, o forward-only. Comparar contra Buy The Dip v0, Capital Cycle y referencias equivalentes; ablación de la capa sectorial. Sin cambios en diarios existentes.",
+      "limitations": "Propuesta sin implementación, señales, posiciones ni rentabilidad. Cobertura de datos sectoriales y reglas definitivas aún no demostradas.",
+      "source": "https://www.youtube.com/@Buy_The_Dip",
+      "source_name": "Buy The Dip · canal oficial; inspiración y corpus metodológico",
+      "data_reference": "https://github.com/idealab2026/laboratorio-cuantitativo/blob/main/buy_the_dip_strategy/README.md"
     }
   ]
 }
