@@ -18,11 +18,11 @@ class ThesisPDFTests(unittest.TestCase):
         cls.theses=json.loads((ROOT/"data/public-theses.json").read_text("utf8"))
         cls.reports=json.loads((ROOT/"data/thesis-reports.json").read_text("utf8"))
 
-    def test_canonical_six_full_and_twenty_summary(self):
+    def test_canonical_seven_full_and_nineteen_summary(self):
         records,approved=mod.verify(self.theses,self.reports)
         self.assertEqual(len(records),26)
-        self.assertEqual(set(approved),{"ADBE","CAT","MSFT","META","PLTR","SYM"})
-        self.assertEqual(len(records)-len(approved),20)
+        self.assertEqual(set(approved),{"ADBE","CAT","MSFT","META","NAUT","PLTR","SYM"})
+        self.assertEqual(len(records)-len(approved),19)
 
     def test_visual_explainers_and_semantic_source_tables(self):
         rows,approved=mod.verify(self.theses,self.reports)
@@ -214,9 +214,10 @@ class ThesisPDFTests(unittest.TestCase):
                     text_pages.clear()
                     drawings.clear()
                     mod.report_pdf(record,approved.get(ticker),Path(d)/(ticker+".pdf"),financial_by_ticker.get(ticker))
-                    has_targets=all(mod.numeric(record.get(key)) for key in ("bearTarget","baseTarget","bullTarget"))
-                    self.assertEqual(len(drawings),len(figures) if has_targets else 0)
-                    for (title,prefixes,note),(page,labels) in zip(figures,drawings):
+                    targets=[mod.numeric(record.get(key)) for key in ("bearTarget","baseTarget","bullTarget")]
+                    expected_figures=figures if all(targets) else figures[:1] if any(targets) else []
+                    self.assertEqual(len(drawings),len(expected_figures))
+                    for (title,prefixes,note),(page,labels) in zip(expected_figures,drawings):
                         self.assertEqual(text_pages.get(title),[page],title)
                         for prefix in prefixes:
                             self.assertTrue(any(label.startswith(prefix) for label in labels),(title,prefix))
