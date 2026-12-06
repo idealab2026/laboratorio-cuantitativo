@@ -2,7 +2,7 @@ import {LIVE_REFRESH_MS, readLiveAttempts, renderLiveSession, sessionToday} from
 import {renderThesisReport,verifyFullReports,verifyProvisionalReports} from "./thesis-report.mjs?v=154f0360fcc5";
 import {verifyFinancialSankeys} from "./financial-sankey.mjs?v=8703c77268d8";
 import {verifyOriginalPaper} from "./original-paper.mjs?v=b4ab52ea9863";
-import {algorithmIntroduction,algorithmTheory,paperLeaderboard,economicRecordFor} from "./algorithm-detail.mjs?v=ccf1b8fc4b88";
+import {algorithmIntroduction,algorithmTheory,paperLeaderboard,economicRecordFor} from "./algorithm-detail.mjs?v=20261206-ilr003";
 import {glossaryGroups,searchGlossary,verifyGlossary} from "./glossary.mjs";
 import {verifyOperationsAudit,renderOperationsAudit,renderTradeLotsTable,summarizeOperationsAudit,buildSessionActionColumns,renderSessionTickerList,renderSessionSales,gsExitHistory} from "./operations-audit.mjs?v=94acb5efe97e";
 import {parseLocalPaperResults,parseLocalPaperCurves,summarizePrivatePaper} from "./private-paper.mjs?v=4baff08a2202";
@@ -11,8 +11,8 @@ import {parseLocalCagr2031} from "./private-theses.mjs";
 import {verifyPublicTheses,verifyOfficialThesisDocuments,publicResearchRows,orderedThesisRows,publicThesisTableRows,publicThesisDetail,publicThesisCsv,verifyPublicCloseFeed} from "./public-theses.mjs?v=9445c405b3ba";
 import {artificialCampaignComparison} from "./paper-ledger.mjs";
 import {loadRoster as loadCentralRoster} from "./central-roster.mjs?v=830c1cd10c4b";
-import {loadCandidates} from "./central-candidates.mjs?v=2026113001";
-import {verifyFullRoster,filterRoster,technicalStage,technicalCoverage,verifyStrategyCandidates,filterStrategyCandidates,gsCompetitionRows,debatePaperRecord,debateCompetitionRow,FULL_SORT_KEYS,sortFullCompetitionRows,COMPETITION_PHASES,strategyCompetitionPhase,partitionCompetitionRows} from "./competition-roster.mjs?v=c955e24e7a00";
+import {loadCandidates} from "./central-candidates.mjs?v=20261206-ilr003";
+import {verifyFullRoster,filterRoster,technicalStage,technicalCoverage,verifyStrategyCandidates,filterStrategyCandidates,gsCompetitionRows,debatePaperRecord,debateCompetitionRow,FULL_SORT_KEYS,sortFullCompetitionRows,COMPETITION_PHASES,strategyCompetitionPhase,partitionCompetitionRows} from "./competition-roster.mjs?v=20261206-ilr003";
 import {verifyPaperFeed} from "./paper-feed.mjs";
 import {verify,simulate,rank,valuation,thesisRank,formatPct,money,finite,verifyIssuerCatalog,filterIssuers,syntheticBarsFromDemo,nextOpenPaper,evaluateIssuerScreen,competitionReadModel,publicIssuerReadModel,verifyOfficialFx,summarizeFxForecastLedger,verifySecFilings,verifyOfficialYield} from "./metrics.mjs";
 const $=id=>document.getElementById(id);
@@ -2489,12 +2489,6 @@ function full(){
  const summary=phase==="active"?counts.active+' estrategias con seguimiento vigente':
   phase==="obsolete"?counts.obsolete+' campañas históricas retiradas':
   phases.development.length+' estrategias en desarrollo'+(state.strategyCandidates?' · '+research.length+' propuesta adicional':" · propuestas sin verificar");
- const candidatesBlock=phase==="active"&&research.length?
-  '<aside class="competition-phase-notice" aria-label="Candidatas de la competición">'+
-  '<strong>Candidatas en desarrollo</strong>'+
-  research.map(candidate=>'<a href="./index.html?view=algorithm&amp;algorithm='+esc(candidate.id)+'">'+
-   esc(candidate.name)+' <small>('+esc(candidate.id)+')</small></a>').join("")+
-  '</aside>':"";
  const gsNotice=phase==="active"&&state.gsQuantError?
   '<p class="competition-phase-context" role="status">'+(state.gsQuantPaper?
   'No se pudo actualizar GS Quant; se conserva el último diario cargado.':
@@ -2504,7 +2498,7 @@ function full(){
   rosterSourceNotice()+tabs+'<section id="competition-lifecycle-panel" role="tabpanel" aria-label="'+
    esc(phase==="active"?"Activos":phase==="obsolete"?"Obsoletos":"En desarrollo")+'">'+
   (phase==="active"?leaderBlock:context)+
-  (phase==="active"?context:"")+gsNotice+candidatesBlock+
+  (phase==="active"?context:"")+gsNotice+
   fullMobileSortControls()+
   '<div class="table-scroll table-compact full-competition-table"><table><thead><tr>'+
   fullRosterHeaders()+'</tr></thead><tbody id="full-rows">'+fullRosterRows()+

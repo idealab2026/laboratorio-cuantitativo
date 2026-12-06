@@ -796,6 +796,8 @@ test("Competition view defaults to active lifecycle tab with three filtered, ord
  assert.ok(site.includes("sortFullCompetitionRows([...existing,...gs,...debateRows,...proposals]"),
   "Sorting still applies only to the current filtered rows");
  assert.ok(site.includes("fullRosterRows()"),"Keep existing columns and profile links");
+ assert.ok(!site.includes("Candidatas en desarrollo"),"Research candidates must not be repeated in an active-tab banner");
+ assert.ok(!site.includes("candidatesBlock"),"Remove redundant active-tab strip, not the development rows");
 });
 
 
