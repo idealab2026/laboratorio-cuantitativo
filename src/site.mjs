@@ -2,7 +2,7 @@ import {LIVE_REFRESH_MS, readLiveAttempts, renderLiveSession, sessionToday} from
 import {renderThesisReport,verifyFullReports,verifyProvisionalReports} from "./thesis-report.mjs?v=436c1f15a474";
 import {verifyFinancialSankeys} from "./financial-sankey.mjs?v=8703c77268d8";
 import {verifyOriginalPaper} from "./original-paper.mjs?v=b4ab52ea9863";
-import {algorithmTheory,paperLeaderboard,economicRecordFor} from "./algorithm-detail.mjs?v=81fce5f6db30";
+import {algorithmIntroduction,algorithmTheory,paperLeaderboard,economicRecordFor} from "./algorithm-detail.mjs?v=497ac93e7766";
 import {glossaryGroups,searchGlossary,verifyGlossary} from "./glossary.mjs";
 import {verifyOperationsAudit,renderOperationsAudit,renderTradeLotsTable,summarizeOperationsAudit,buildSessionActionColumns,renderSessionTickerList} from "./operations-audit.mjs?v=dff513dc5d65";
 import {parseLocalPaperResults,parseLocalPaperCurves,summarizePrivatePaper} from "./private-paper.mjs?v=4baff08a2202";
@@ -1448,6 +1448,7 @@ function gsTerminalHTML(){
  const book=state.gsQuantPaper?.books?.[id];
  if(!book)return '<p class="trading-empty">Diario GS Quant no disponible.</p>';
  const summary='<section class="btd-health"><h3>'+esc(id+" · "+book.name)+'</h3>'+
+  '<p class="algorithm-intro">'+esc(algorithmIntroduction(id))+'</p>'+
   '<p>Señales y movimientos del diario GS Quant. Las operaciones históricas OHLC son simuladas; las nuevas ejecuciones paper requieren una cotización observada.</p>'+
   '<p>'+esc(gsOpeningOutcome(book))+'</p>'+
   '<p>Última valoración: '+esc(book.last_session||"N/D")+' · '+esc(book.history.at(-1)?.nav??"N/D")+' USD · '+Object.keys(book.positions).length+' posiciones.</p></section>';
@@ -2522,6 +2523,7 @@ function algorithmFiche(){
   button("Volver a la competición","navigate","competition","outline-btn");
  const name=candidate?.name||originalStrategyName(item);
  const group=candidate?.group||item.group;
+ const introduction=algorithmIntroduction(id);
  const record=item?economicPaperRecord(id):id==="IL-R002"?state.debatePaper:null;
  const sourceId=record?.sourceId||state.originalPaper?.bySlot.get(id)?.sourceId||"";
  const method=algorithmTheory(sourceId,group);
@@ -2600,6 +2602,7 @@ function algorithmFiche(){
   (strategyCompetitionPhase(id)==="active"?
    '<a class="outline-btn" href="./index.html?view=trading&amp;algorithm='+esc(id)+'">Ver señales en Sala de trading</a>':"")+'</div>'+
   '<header class="algorithm-profile-header"><h2>'+esc(name)+'</h2>'+
+  (introduction?'<p class="algorithm-intro">'+esc(introduction)+'</p>':"")+
   '<p>'+esc(candidate?(id==="IL-R002"&&record?"Diario paper en evaluación · "+record.fills+" operaciones observadas":"Propuesta de investigación · sin operaciones"):
    "Campaña de capital virtual · "+(record?.historical?"corte histórico":"diario paper registrado"))+
   ' · información disponible, no rentabilidad futura garantizada</p></header>'+
