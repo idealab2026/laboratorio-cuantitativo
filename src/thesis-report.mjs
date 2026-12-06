@@ -124,6 +124,7 @@ export function renderThesisReport(record,full=null,financial=null,financialPeri
  const cover='<header class="thesis-report-cover"><div class="thesis-report-topline"><span class="thesis-report-brand">IDEA LAB / MIDAS</span><div class="thesis-report-actions"><a class="thesis-report-back" href="./index.html?view=theses">← Seguimiento</a><a class="thesis-report-pdf" href="./reports/'+encodeURIComponent(record.ticker)+'.pdf" target="_blank" rel="noopener noreferrer">Ver PDF ↗</a></div></div>'+
  '<p class="thesis-report-kicker">'+h([record.market,record.theme].filter(Boolean).join(" · "))+'</p>'+
  '<h1>'+h(record.company||record.ticker)+' <em>'+h(record.ticker)+'</em></h1>'+
+ (record.businessActivity?'<p class="thesis-report-activity">'+h(record.businessActivity)+'</p>':"")+
  '<p class="thesis-report-subhead">'+h([status,full?.version].filter(Boolean).join(" · "))+dates+'</p></header>';
  const metrics=[
   [full?.verdict,"Dictamen",h(full?.verdict)],

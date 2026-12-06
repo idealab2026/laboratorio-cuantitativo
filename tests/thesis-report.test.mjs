@@ -18,6 +18,10 @@ test("Canonical website has 26 same-layout thesis routes with exactly 6 full res
  for(const row of theses.records){
   const html=renderThesisReport(row,full.get(row.ticker)||null);
   assert.equal((html.match(/class="thesis-report-section"/g)||[]).length,9);
+  assert.ok(row.businessActivity?.trim(),row.ticker);
+  const title=html.indexOf("</h1>");
+  const activity=html.indexOf('<p class="thesis-report-activity">');
+  assert.ok(title>=0&&activity>title&&activity<html.indexOf("</header>"),row.ticker);
   assert.ok(html.includes('href="./reports/'+row.ticker+'.pdf"'));
   assert.ok(html.includes('target="_blank" rel="noopener noreferrer"'));
   assert.ok(html.includes("Valoración y escenarios"));
