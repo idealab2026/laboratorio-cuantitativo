@@ -1,3 +1,4 @@
+import {renderThesisDocumentArchive} from "./public-theses.mjs?v=4b723e9113be";
 import {renderCanonicalSource,renderExplanatoryCharts,renderFocusList} from "./thesis-insights.mjs?v=7184e91073c5";
 import {renderFinancialSankey} from "./financial-sankey.mjs?v=8703c77268d8";
 /* IDEA LAB / MIDAS — one editorial renderer for every public investment thesis.
@@ -9,7 +10,7 @@ const fmt=(n,d=2)=>valid(n)?new Intl.NumberFormat("es-ES",{minimumFractionDigits
 const money=(n,c)=>valid(n)?fmt(n,c==="JPY"?0:2)+" "+h(c||"USD"):"N/D";
 const pct=n=>valid(n)?(n>0?"+":"")+fmt(n)+" %":"N/D";
 const tickerPattern=/^[A-Z0-9]{1,8}(?:\.[A-Z]{1,3})?$/;
-const SECTIONS=[["summary","Resumen para el comité"],["business","Negocio y ventajas competitivas"],["financial","Mapa financiero oficial · Sankey"],["drivers","Hipótesis y catalizadores"],["valuation","Valoración y escenarios"],["risks","Riesgos e invalidación"],["monitoring","Seguimiento documental"],["conclusion","Conclusión de inversión"],["original","Investigación íntegra"]];
+const SECTIONS=[["summary","Resumen"],["business","Negocio y ventajas competitivas"],["financial","Mapa financiero oficial · Sankey"],["drivers","Hipótesis y catalizadores"],["valuation","Valoración y escenarios"],["risks","Riesgos e invalidación"],["monitoring","Seguimiento documental"],["conclusion","Conclusión de inversión"],["original","Investigación íntegra"]];
 const sec=(id,title,body)=>'<section class="thesis-report-section" id="report-'+id+'"><h2>'+h(title)+'</h2>'+body+'</section>';
 function paragraphs(value){
  const text=String(value??"").trim();
@@ -108,7 +109,7 @@ function valuationBody(record,editorial){
 function editorialList(items,source,title){
  return items?'<ul class="thesis-editorial-list">'+items.map(item=>'<li>'+h(item)+'</li>').join("")+'</ul>':renderFocusList(source,title);
 }
-export function renderThesisReport(record,full=null,financial=null,financialPeriod=null){
+export function renderThesisReport(record,full=null,financial=null,financialPeriod=null,officialDocuments=[]){
  if(!record||!tickerPattern.test(record.ticker||""))return '<p class="thesis-report-muted">No existe informe para el ticker solicitado.</p>';
  const approved=full?.publication_gate==="approved"&&typeof full?.source_text==="string"&&full.source_text.length>500;
  const provisional=full?.publication_gate==="pending"&&full?.gate_status==="2/5"&&typeof full?.source_text==="string";
@@ -119,13 +120,12 @@ export function renderThesisReport(record,full=null,financial=null,financialPeri
   const label=id==="original"?origLabel:id==="financial"&&!financial?.periods?.length?"Lectura financiera":name;
   return '<a href="#report-'+id+'">'+h(label)+'</a>';
  }).join("");
- const dates=documentDate("Estudio",record.studyDate)+
-  (full?.document_date!==record.studyDate?documentDate("Edición",full?.document_date):"");
+ const studyDate=record.studyDate;
+ const dates=studyDate?'Fecha de realización: <time datetime="'+h(studyDate)+'">'+h(formatDate(studyDate))+'</time>':"Fecha de realización no documentada";
  const cover='<header class="thesis-report-cover"><div class="thesis-report-topline"><span class="thesis-report-brand">IDEA LAB / MIDAS</span><div class="thesis-report-actions"><a class="thesis-report-back" href="./index.html?view=theses">← Seguimiento</a><a class="thesis-report-pdf" href="./reports/'+encodeURIComponent(record.ticker)+'.pdf" target="_blank" rel="noopener noreferrer">Ver PDF ↗</a></div></div>'+
  '<p class="thesis-report-kicker">'+h([record.market,record.theme].filter(Boolean).join(" · "))+'</p>'+
  '<h1>'+h(record.company||record.ticker)+' <em>'+h(record.ticker)+'</em></h1>'+
- (record.businessActivity?'<p class="thesis-report-activity">'+h(record.businessActivity)+'</p>':"")+
- '<p class="thesis-report-subhead">'+h([status,full?.version].filter(Boolean).join(" · "))+dates+'</p></header>';
+ '<p class="thesis-report-subhead">'+dates+'</p></header>';
  const metrics=[
   [full?.verdict,"Dictamen",h(full?.verdict)],
   [valid(record.referencePrice),"Precio de referencia",money(record.referencePrice,record.currency),formatDate(record.referenceDate||record.priceDate)],
@@ -133,20 +133,23 @@ export function renderThesisReport(record,full=null,financial=null,financialPeri
   [valid(record.baseTarget)&&valid(record.baseCagr),"Tasa anual central",pct(record.baseCagr)],
   [valid(record.priceFor15),"Entrada teórica para 15 % anual",money(record.priceFor15,record.currency)]
  ].filter(([available])=>available).map(([,label,value,detail])=>stat(label,value,detail)).join("");
- const snapshot='<div class="thesis-report-lead">'+paragraphs(editorial?.opening||record.summary)+'</div>'+
+ const summaryText=editorial?.opening||record.summary||record.businessActivity;
+ const snapshot='<div class="thesis-report-lead">'+paragraphs(summaryText)+'</div>'+
   (metrics?'<div class="thesis-report-kpis">'+metrics+'</div>':'');
  const monitoring=(editorial?.monitoring?reportCopy(editorial.monitoring):paragraphs(record.earningsRecord||"Resultados pendientes"))+
-  (editorial?.monitoring&&record.earningsRecord?'<p class="thesis-report-muted">Registro del expediente · '+h(record.earningsRecord)+'</p>':'');
- const original=approved||provisional?'<details class="thesis-report-source-toggle"'+(approved?' open':'')+'><summary>'+h(approved?"Leer informe original completo":"Leer informe provisional")+'</summary>'+
+  (editorial?.monitoring&&record.earningsRecord?'<p class="thesis-report-muted">Registro del expediente · '+h(record.earningsRecord)+'</p>':'')+
+  '<p class="thesis-report-muted">Estado documental · '+h([status,full?.version].filter(Boolean).join(" · "))+'</p>';
+ const original=approved||provisional?'<details class="thesis-report-source-toggle"><summary>'+h(approved?"Leer informe original completo":"Leer informe provisional")+'</summary>'+
   '<p class="thesis-source-intro">'+(approved?'Texto del expediente canónico con sus supuestos, tablas y reservas.':'Informe con dos de cinco validaciones ratificadas con reservas. La valoración sigue pendiente.')+'</p>'+
-  sourceBody(full.source_text,record,provisional)+'</details>':
+  sourceBody(full.source_text.replace(/Resumen para el comité/gi,"Resumen"),record,provisional)+'</details>':
   '<p class="thesis-report-muted">El informe íntegro no está disponible en la edición pública. La ficha recoge la evidencia publicada y las preguntas que siguen abiertas.</p>';
  const conclusion=editorial?.conclusion?'<div class="thesis-report-decision">'+reportCopy(editorial.conclusion)+'</div>':
   '<p>La investigación sigue abierta. El archivo público no aporta una conclusión definitiva para este emisor.</p>'+
   '<p class="thesis-report-muted">Estado registrado · '+h(record.thesisStatus||"Pendiente")+'</p>';
- return '<article class="thesis-report" data-thesis="'+h(record.ticker)+'">'+cover+'<nav class="thesis-report-nav" aria-label="Apartados del informe">'+nav+'</nav>'+
- sec("summary","Resumen para el comité",snapshot)+
- sec("business","Negocio y ventajas competitivas",editorial?.business?reportCopy(editorial.business):'<p class="thesis-report-muted">El desarrollo del negocio y su posición competitiva sigue pendiente en el expediente público.</p>')+
+ const businessText=[record.businessActivity!==summaryText?record.businessActivity:null,editorial?.business].filter(Boolean).join("\n\n");
+ return '<article class="thesis-report" data-thesis="'+h(record.ticker)+'">'+cover+renderThesisDocumentArchive(record.ticker,officialDocuments)+'<nav class="thesis-report-nav" aria-label="Apartados del informe">'+nav+'</nav>'+
+ sec("summary","Resumen",snapshot)+
+ sec("business","Negocio y ventajas competitivas",businessText?reportCopy(businessText):'<p class="thesis-report-muted">El desarrollo del negocio y su posición competitiva sigue pendiente en el expediente público.</p>')+
  sec("financial",financial?.periods?.length?"Mapa financiero oficial · Sankey":"Lectura financiera",(editorial?.financial?reportCopy(editorial.financial):"")+
   renderFinancialSankey(financial,financialPeriod))+
  sec("drivers","Hipótesis y catalizadores",editorialList(editorial?.drivers,full?.drivers||record.drivers,"Catalizadores documentados"))+

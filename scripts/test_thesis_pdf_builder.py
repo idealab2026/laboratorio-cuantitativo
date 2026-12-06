@@ -118,7 +118,7 @@ class ThesisPDFTests(unittest.TestCase):
         drawn=[]
         heading_pages={}
         body_tables={
-            "DATO DEL ESTUDIO":"1. Resumen para el comité",
+            "DATO DEL ESTUDIO":"Resumen",
             "MILLONES USD":"3. Mapa financiero oficial",
             "PRECIO TEÓRICO":"Umbrales de entrada a cinco años",
         }
@@ -253,6 +253,31 @@ class ThesisPDFTests(unittest.TestCase):
             mod.report_pdf(record,report,output)
             self.assertTrue(output.read_bytes().startswith(b"%PDF"))
             self.assertGreater(output.stat().st_size,8000)
+
+    def test_unified_summary_date_and_grouped_archive_for_all_issuers(self):
+        records,approved=mod.verify(self.theses,self.reports)
+        inventory=self.theses["official_documents"]["records"]
+        for record in records:
+            groups=mod.official_document_groups(self.theses,record["ticker"])
+            self.assertEqual(sorted(x["drive_id"] for _,docs in groups for x in docs),
+                             sorted(x["drive_id"] for x in inventory.get(record["ticker"],[])))
+        record=next(x for x in records if x["ticker"]=="NAUT")
+        drawn=[]
+        draw=mod.Paragraph.drawOn
+        def capture(paragraph,canvas,*args,**kwargs):
+            drawn.append(paragraph.getPlainText())
+            return draw(paragraph,canvas,*args,**kwargs)
+        with tempfile.TemporaryDirectory() as d,patch.object(mod.Paragraph,"drawOn",capture):
+            output=Path(d)/"NAUT.pdf"
+            mod.report_pdf(record,approved["NAUT"],output,document_groups=mod.official_document_groups(self.theses,"NAUT"))
+            self.assertTrue(output.read_bytes().startswith(b"%PDF"))
+        summary=drawn.index("Resumen")
+        self.assertIn("Fecha de realización: 06/12/2026",drawn[:summary])
+        self.assertNotIn(record["businessActivity"],drawn[:summary])
+        self.assertFalse(any("Resumen para el comité" in text for text in drawn))
+        self.assertIn("Anexo · Documentación oficial archivada",drawn)
+        for item in inventory["NAUT"]:
+            self.assertIn(item["title"],drawn)
 
 if __name__=="__main__":
     unittest.main()
