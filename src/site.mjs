@@ -612,8 +612,7 @@ async function refreshOperationalClock(force=false){
  }catch{operationClockError=true;}
  finally{
   operationClockRequest=null;
-  const node=$("trading-operational-clock");
-  if(node)node.innerHTML=operationalClockHTML();
+  paintOperationalClock();
  }
 }
 function operationalClockStatus(doc, session, now, fetchFailed=false){
@@ -631,12 +630,27 @@ function operationalClockStatus(doc, session, now, fetchFailed=false){
  if(session.phase==="unavailable")return {label:"Control registrado · calendario sin verificar",age};
  return {label:"Último control registrado",age};
 }
-function operationalClockHTML(){
+function paintOperationalClock(day=tradingDay()){
+ const node=$("trading-operational-clock");
+ if(!node)return;
+ const html=operationalClockHTML(day);
+ if(node.dataset.content===html)return;
+ node.innerHTML=html;
+ node.dataset.content=html;
+}
+function operationalClockHTML(day){
  const doc=operationClock;
- if(!doc)return '<section class="midas-clock"><h3>Reloj operativo de MIDAS</h3><p>'+
-  (operationClockError?"Sin acceso a la actividad forward verificada.":"Consultando actividad de los motores…")+
+ if(!day)return "";
+ const clockTitle='<h3>Reloj operativo de MIDAS · '+esc(shortPaperDate(day))+'</h3>';
+ if(!doc||doc.session!==day)return '<section class="midas-clock">'+clockTitle+'<p>'+
+  (operationClockError?"No se pudo consultar el control operativo.":
+   !doc?"Consultando el control operativo…":"Aún no hay un control publicado para esta sesión.")+
+  (doc?.session?' Último control disponible: '+esc(shortPaperDate(doc.session))+'.':'')+
   '</p></section>';
- const health=operationalClockStatus(doc,currentSession(),Date.now(),operationClockError);
+ const session=currentSession();
+ const isToday=session.date===day;
+ const health=operationalClockStatus(doc,isToday?session:{date:day,phase:"closed"},
+  Date.now(),operationClockError);
  const labels={before_open:"Apertura pendiente",source_stale_or_unavailable:"Sin libro vigente",
   exit_only_waiting_preclose:"Posiciones abiertas · salida pendiente",
   active_no_orders:"Operativo · sin operaciones previstas",partial_data:"Esperando cotizaciones",
@@ -746,9 +760,9 @@ function operationalClockHTML(){
     esc(lane.source_session||"Libro de origen no acreditado")+'.</p>'))+fillDetails+'</details>';
  }).join("");
  return '<section class="midas-clock" aria-label="Reloj operativo para todos los algoritmos">'+
-  '<div class="midas-clock-title"><h3>Reloj operativo de MIDAS · '+esc(doc.session||"sin sesión")+'</h3>'+
+  '<div class="midas-clock-title">'+clockTitle+
   '<span>'+esc(health.label)+'</span></div>'+
-  '<p>Última comprobación: '+esc(clock)+(health.age===null?'':' · Hace '+health.age+' min')+' · <strong>'+fresh+'</strong> motores con libro válido · '+
+  '<p>Última comprobación: '+esc(clock)+(isToday&&health.age!==null?' · Hace '+health.age+' min':'')+' · <strong>'+fresh+'</strong> motores con libro válido · '+
   '<strong>'+observations+'/'+planned+'</strong> señales con cotización observada.</p>'+
   coverage+
   '<p>Las decisiones se congelan antes de abrir. Cada algoritmo actúa solo cuando sus reglas generan órdenes. '+
@@ -1114,6 +1128,8 @@ function deskResults(model){
   '<div class="desk-layout"><section class="desk-tape" aria-labelledby="desk-tape-title">'+
   '<div class="desk-heading"><h3 id="desk-tape-title">'+esc(deskPhases[phase])+' <small>'+esc(dateLabel+open)+'</small></h3>'+
   '<span>'+model.orders.length+' registros</span></div>'+
+  (model.orders.length?deskSignalTable(model.orders,phase,model.plan,model.target||day,chartCutoff):'<p class="trading-empty">'+
+   (phase==="fills"&&!model.journals?"Sin diario de ejecuciones para esta selección.":"Sin registros publicados para esta selección.")+'</p>')+
   (coverage&&phase!=="fills"?'<p class="desk-coverage">'+esc(coverage)+'</p>':"")+
   (model.orders.some(o=>o.gs_paper)?'<p class="desk-note">GS Quant: los pesos objetivo son rebalanceos previstos, no operaciones. Desde el 4 de diciembre las aperturas sin ejecución observada se cancelan.</p>':"")+
   '<p class="desk-interpretation">'+esc(phase==="signals"?
@@ -1123,8 +1139,6 @@ function deskResults(model){
    "Órdenes previstas en los diarios anteriores a la apertura, sujetas a datos, reglas y ejecución. No equivalen a compras realizadas.")+'</p>'+
   (phase!=="fills"&&model.orders.some(order=>order.id==="IL-042")?
    '<p class="desk-note">TimesFM diario prevé cerrar al final de la sesión las posiciones que llegue a abrir.</p>':"")+
-  (model.orders.length?deskSignalTable(model.orders,phase,model.plan,model.target||day,chartCutoff):'<p class="trading-empty">'+
-   (phase==="fills"&&!model.journals?"Sin diario de ejecuciones para esta selección.":"Sin registros publicados para esta selección.")+'</p>')+
   '</section></div>';
 }
 
@@ -1742,9 +1756,8 @@ function tradingRoom(){
   '<div class="trading-filters" role="group" aria-label="Tipo de señal">'+
   Object.entries(tradingSides).map(([key,label])=>'<button type="button" data-action="trading-side" data-value="'+key+
    '" aria-pressed="'+(tradingFilter.side===key)+'">'+label+' <span>—</span></button>').join("")+'</div>'+
-  '<div id="trading-operational-clock">'+operationalClockHTML()+'</div>'+
   '<section id="terminal-map" class="terminal-map" aria-labelledby="terminal-map-title" hidden></section>'+
-  '<div id="trading-results"></div></div></section>';
+  '<div id="trading-results"></div><div id="trading-operational-clock"></div></div></section>';
 }
 function paintTradingRoom(){
  if(!tradingRoomActive())return;
@@ -1784,6 +1797,7 @@ function paintTradingRoom(){
   tab.setAttribute("aria-pressed",String(tab.dataset.value===terminalState.mode));
  }
  document.querySelector(".trading-filters").hidden=terminal;
+ paintOperationalClock();
  const hideOriginalMap=tradingFilter.slot==="IL-039";
  $("terminal-map").hidden=!terminal||!signalFeed||hideOriginalMap||gsSlot(tradingFilter.slot);
  if(terminal){

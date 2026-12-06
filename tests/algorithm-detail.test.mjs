@@ -1270,7 +1270,7 @@ test("Buy The Dip daily status describes last completed month and daily marks, n
 test("clock status distinguishes stale polls, provider limits and unavailable calendar",()=>{
  const site=readFileSync(new URL("../src/site.mjs",import.meta.url),"utf8");
  const start=site.indexOf("function operationalClockStatus(");
- const end=site.indexOf("function operationalClockHTML()",start);
+ const end=site.indexOf("function paintOperationalClock(",start);
  assert.ok(start>=0&&end>start);
  const status=new Function(site.slice(start,end)+"\nreturn operationalClockStatus;")();
  const now=Date.parse("2026-11-24T19:00:00Z");
@@ -1285,6 +1285,25 @@ test("clock status distinguishes stale polls, provider limits and unavailable ca
  assert.equal(status(fresh,{...session,phase:"unavailable"},now).label,"Control registrado · calendario sin verificar");
  assert.equal(status({...fresh,checked_at_utc:"2026-11-24T19:01:00Z"},session,now).label,"Hora del control no acreditada");
  assert.equal(status({...fresh,session:"2026-11-23"},session,now).label,"Sin actividad acreditada hoy");
+});
+
+test("the trading panel puts orders first and shows clock detail only for the selected session",()=>{
+ const site=readFileSync(new URL("../src/site.mjs",import.meta.url),"utf8");
+ const room=site.slice(site.indexOf("function tradingRoom()"),site.indexOf("function paintTradingRoom()"));
+ assert.ok(room.indexOf('id="trading-results"')<room.indexOf('id="trading-operational-clock"'));
+ const render=new Function("operationClock","operationClockError","esc","shortPaperDate","currentSession",
+  "tradingFilter","signalFeed","madridDateTime",
+  site.slice(site.indexOf("function operationalClockStatus("),site.indexOf("const tradingRoomActive="))+
+  ";return operationalClockHTML;")(
+   {session:"2026-12-02",checked_at_utc:"2026-12-02T18:00:00Z",slots:{
+    "IL-010":{status:"source_stale_or_unavailable",planned:0,observed:0,orders:[]}
+   }},false,String,String,()=>({date:"2026-12-06",phase:"closed"}),{},null,{format:()=>"02/12"});
+ const monday=render("2026-12-07");
+ assert.match(monday,/2026-12-07.*Aún no hay un control publicado.*Último control disponible: 2026-12-02/);
+ assert.doesNotMatch(monday,/Sin libro vigente|0\/0 señales/);
+ const historical=render("2026-12-02");
+ assert.match(historical,/Sin libro vigente/);
+ assert.doesNotMatch(historical,/Sin actividad acreditada hoy|Hace \d+ min/);
 });
 
 test("one shared market-clock display covers every active slot and never calls prices fills",()=>{
