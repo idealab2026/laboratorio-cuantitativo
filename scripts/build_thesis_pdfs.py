@@ -417,7 +417,26 @@ def financial_summary(period, source, s):
     ]
 
 
-def report_pdf(record, extra, target, financial=None):
+DOCUMENT_CATEGORIES = (("quarterly","Trimestrales"),("annual","Anuales"),("half-year","Semestrales"),("transcript","Transcripciones"),("earnings","Resultados"),("presentation","Presentaciones"),("other","Otros"))
+
+def official_document_groups(theses,ticker):
+    """Use only the same approved file identifiers and types as the web table."""
+    entries=theses.get("official_documents",{}).get("records",{}).get(ticker,[])
+    types=theses.get("official_document_types",{})
+    grouped={key:[] for key,_ in DOCUMENT_CATEGORIES}
+    seen=set()
+    if not isinstance(entries,list) or len(entries)>250:
+        raise ValueError("Invalid document inventory")
+    for item in entries:
+        title=item.get("title","")
+        file_id=item.get("drive_id","")
+        if set(item)!={"title","drive_id"} or not isinstance(title,str) or not title.strip() or len(title)>180 or BAD_SOURCE.search(title) or re.search(r"[@<>\x00-\x1f]",title) or not isinstance(file_id,str) or not re.fullmatch(r"[A-Za-z0-9_-]{20,100}",file_id) or file_id in seen or types.get(file_id) not in grouped:
+            raise ValueError("Unsafe document inventory")
+        seen.add(file_id)
+        grouped[types[file_id]].append(item)
+    return [(label,grouped[key]) for key,label in DOCUMENT_CATEGORIES if grouped[key]]
+
+def report_pdf(record, extra, target, financial=None, document_groups=None):
     init_fonts()
     s=styles()
     cc=record.get("currency") or "USD"
@@ -448,13 +467,11 @@ def report_pdf(record, extra, target, financial=None):
     version = (extra or {}).get("version")
     study_date = record.get("studyDate")
     edition_date = (extra or {}).get("document_date")
-    para(" · ".join(filter(None,[record.get("market"),status,version,
-                                 "Estudio "+study_date if study_date else None,
-                                 "Edición "+edition_date if edition_date and edition_date!=study_date else None])),"subtitle")
-    if record.get("businessActivity"):
-        para(record["businessActivity"])
-    heading("1. Resumen para el comité")
-    para(editorial.get("opening") or record.get("summary") or "El resumen está pendiente en el expediente público.")
+    date_label="/".join(reversed(study_date.split("-"))) if study_date and re.fullmatch(r"\d{4}-\d{2}-\d{2}",study_date) else study_date
+    para("Fecha de realización: "+date_label if date_label else "Fecha de realización no documentada","subtitle")
+    heading("Resumen")
+    summary_text=editorial.get("opening") or record.get("summary") or record.get("businessActivity") or "El resumen está pendiente en el expediente público."
+    para(summary_text)
     reference = record.get("referencePrice")
     reference_date = record.get("referenceDate") or record.get("priceDate")
     reference_label = "Referencia del estudio"
@@ -472,7 +489,8 @@ def report_pdf(record, extra, target, financial=None):
     if available:
         story.append(report_table(["INDICADOR","DATO DEL ESTUDIO"],available,s,[109,62]))
     heading("2. Negocio y ventajas competitivas")
-    para(editorial.get("business") or "El desarrollo del negocio y su posición competitiva sigue pendiente en el expediente público.")
+    business_text="\n\n".join(filter(None,[record.get("businessActivity") if record.get("businessActivity")!=summary_text else None,editorial.get("business")]))
+    para(business_text or "El desarrollo del negocio y su posición competitiva sigue pendiente en el expediente público.")
     period = max((financial or {}).get("periods",[]),key=lambda item:item["period_end"],default=None)
     financial_items = financial_summary(period,(financial or {}).get("context_source"),s)
     heading("3. Mapa financiero oficial" if period else "3. Lectura financiera")
@@ -547,10 +565,11 @@ def report_pdf(record, extra, target, financial=None):
         para("Registro del expediente · "+record["earningsRecord"],"small")
     elif not editorial:
         para("Sin fechas documentales verificadas.","small")
+    para("Estado documental · "+" · ".join(filter(None,[status,version])),"small")
     heading("8. Conclusión de inversión")
     para(editorial.get("conclusion") or "La investigación sigue abierta. El archivo público no aporta una conclusión definitiva para este emisor.")
     heading("Anexo · Investigación provisional" if provisional else "Anexo · Investigación íntegra" if approved else "9. Estado de documentación")
-    source=(extra or {}).get("source_text","")
+    source=re.sub(r"Resumen para el comité","Resumen",(extra or {}).get("source_text",""),flags=re.I)
     if source:
         for kind,value in canonical_source_blocks(source):
             if kind=="heading":
@@ -587,6 +606,16 @@ def report_pdf(record, extra, target, financial=None):
                 para(value)
     else:
         para("No se ha aprobado todavía un informe ejecutivo íntegro para esta compañía. La ficha recoge solo los datos del expediente histórico.","small")
+    if document_groups is not None:
+        heading("Anexo · Documentación oficial archivada")
+        para("Los enlaces corresponden al inventario de la tabla de seguimiento. El acceso depende de tus permisos de Drive.","small")
+        if not document_groups:
+            para("No hay documentos oficiales enlazados en el inventario.","small")
+        for label,documents in document_groups:
+            para(label+" · "+str(len(documents)),"minor")
+            for item in documents:
+                href="https://drive.google.com/file/d/"+item["drive_id"]+"/view"
+                story.append(Paragraph('<link href="'+escape(href,quote=True)+'" color="#18466b"><u>'+escape(item["title"])+'</u></link>',s["small"]))
     target.parent.mkdir(parents=True,exist_ok=True)
     doc.build(story,onFirstPage=footer,onLaterPages=footer)
     if target.stat().st_size<2000:raise RuntimeError("PDF vacío o inválido: "+str(target))
@@ -599,15 +628,15 @@ def main():
     arg.add_argument("--financial")
     arg.add_argument("--output",required=True)
     opt=arg.parse_args()
-    records,reports=verify(json.loads(Path(opt.theses).read_text("utf8")),
-        json.loads(Path(opt.reports).read_text("utf8")))
+    thesis_catalog=json.loads(Path(opt.theses).read_text("utf8"))
+    records,reports=verify(thesis_catalog,json.loads(Path(opt.reports).read_text("utf8")))
     reports.update(verify_provisional(json.loads(Path(opt.provisional).read_text("utf8")),records,reports))
     financial_path = Path(opt.financial) if opt.financial else Path(opt.theses).with_name("financial-sankeys.json")
     financial = {entry["ticker"]:entry for entry in json.loads(financial_path.read_text("utf8"))["companies"]}
     output=Path(opt.output);output.mkdir(parents=True,exist_ok=True)
     for record in records:
         ticker = record["ticker"]
-        report_pdf(record,reports.get(ticker),output/(ticker+".pdf"),financial.get(ticker))
+        report_pdf(record,reports.get(ticker),output/(ticker+".pdf"),financial.get(ticker),official_document_groups(thesis_catalog,ticker))
     pdfs=list(output.glob("*.pdf"))
     if len(pdfs)!=26:raise RuntimeError("Se esperaban 26 PDFs; obtenidos "+str(len(pdfs)))
     print("OK:",len(pdfs),"PDFs reproducibles desde el catálogo MIDAS")
