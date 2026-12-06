@@ -119,7 +119,7 @@ class ThesisPDFTests(unittest.TestCase):
         heading_pages={}
         body_tables={
             "DATO DEL ESTUDIO":"Resumen",
-            "MILLONES USD":"3. Mapa financiero oficial",
+            "MILLONES USD":"Mapa financiero oficial",
             "PRECIO TEÓRICO":"Umbrales de entrada a cinco años",
         }
         body_pages={}
@@ -164,13 +164,13 @@ class ThesisPDFTests(unittest.TestCase):
                     periods=financial_by_ticker.get(ticker,{}).get("periods",[])
                     if periods:
                         period=max(periods,key=lambda entry:entry["period_end"])
-                        page,names=body_pages["3. Mapa financiero oficial"][0]
+                        page,names=body_pages["Mapa financiero oficial"][0]
                         self.assertEqual(heading_pages[period["label"]+" · cierre "+period["period_end"]],page)
                         self.assertEqual(len(names),len(period["revenue_sources"])+len(period["expenses"])+2)
                         self.assertEqual(names[-1],"Resultado operativo")
                     if any(mod.numeric(record.get(key)) for key in ("bearTarget","baseTarget","bullTarget")):
                         self.assertTrue(drawn)
-                        self.assertEqual(heading_pages["5. Valoración y escenarios"],drawn[0][0])
+                        self.assertEqual(heading_pages["Valoración y escenarios"],drawn[0][0])
                         self.assertEqual(drawn[0][1],["Bajista","Central","Alcista"])
                         self.assertTrue(all(len(names)==3 for _,names in drawn),drawn)
                     tables=mod.canonical_source_blocks(original.get("source_text",""))
@@ -275,9 +275,31 @@ class ThesisPDFTests(unittest.TestCase):
         self.assertIn("Fecha de realización: 06/12/2026",drawn[:summary])
         self.assertNotIn(record["businessActivity"],drawn[:summary])
         self.assertFalse(any("Resumen para el comité" in text for text in drawn))
-        self.assertIn("Anexo · Documentación oficial archivada",drawn)
+        self.assertIn("Documentación oficial archivada",drawn)
         for item in inventory["NAUT"]:
             self.assertIn(item["title"],drawn)
+
+    def test_integrated_research_preserves_original_source_and_all_matrices(self):
+        records,approved=mod.verify(self.theses,self.reports)
+        for ticker,report in approved.items():
+            chunks=mod.partition_thesis_research(report)
+            self.assertEqual("\n".join(text for _,_,text in chunks),report["source_text"],ticker)
+            original=Counter((tuple(tuple(row) for row in value)) for kind,value in mod.canonical_source_blocks(report["source_text"]) if kind=="table")
+            actual=Counter(tuple(tuple(row) for row in value) for section in mod.SECTION_IDS for part in mod.integrated_source_parts(report,chunks,section) for kind,value in mod.canonical_source_blocks(part) if kind=="table")
+            self.assertEqual(original,actual,ticker)
+        record=next(x for x in records if x["ticker"]=="NAUT")
+        drawn=[]
+        draw=mod.Paragraph.drawOn
+        def capture(paragraph,canvas,*args,**kwargs):
+            drawn.append(paragraph.getPlainText())
+            return draw(paragraph,canvas,*args,**kwargs)
+        with tempfile.TemporaryDirectory() as d,patch.object(mod.Paragraph,"drawOn",capture):
+            mod.report_pdf(record,approved["NAUT"],Path(d)/"NAUT.pdf")
+        self.assertEqual(drawn.count("Resumen"),1)
+        self.assertFalse(any("Anexo · Investigación" in text for text in drawn))
+        self.assertLess(drawn.index("Dirección y asignación de capital"),drawn.index("Valoración y escenarios"))
+        self.assertLess(drawn.index("Valoración y escenarios"),drawn.index("Conclusión de inversión"))
+        self.assertTrue(any("772,471" in text for text in drawn))
 
 if __name__=="__main__":
     unittest.main()
