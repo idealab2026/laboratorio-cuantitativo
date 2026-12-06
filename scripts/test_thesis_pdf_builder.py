@@ -138,7 +138,7 @@ class ThesisPDFTests(unittest.TestCase):
             if section:
                 names=[cell_text(row[0]) for row in table._cellvalues[1:]]
                 body_pages.setdefault(section,[]).append((canvas.getPageNumber(),names))
-            if cell_text(header[0]).lower()=="escenario" and cell_text(header[1]).lower().startswith(("objetivo","precio implícito")):
+            if cell_text(header[0])=="ESCENARIO" and cell_text(header[1]) in ("OBJETIVO POR ACCIÓN","PRECIO IMPLÍCITO POR ACCIÓN"):
                 names=[cell_text(row[0]) for row in table._cellvalues[1:]]
                 drawn.append((canvas.getPageNumber(),names))
             return draw_table(table,canvas,*args,**kwargs)
@@ -169,7 +169,7 @@ class ThesisPDFTests(unittest.TestCase):
                         self.assertEqual(len(names),len(period["revenue_sources"])+len(period["expenses"])+2)
                         self.assertEqual(names[-1],"Resultado operativo")
                     if any(mod.numeric(record.get(key)) for key in ("bearTarget","baseTarget","bullTarget")):
-                        self.assertTrue(drawn)
+                        self.assertEqual(len(drawn),1,"One generated valuation table, regardless of research tables in Resumen")
                         self.assertEqual(heading_pages["Valoración y escenarios"],drawn[0][0])
                         self.assertEqual(drawn[0][1],["Bajista","Central","Alcista"])
                         self.assertTrue(all(len(names)==3 for _,names in drawn),drawn)
