@@ -285,19 +285,20 @@ test("Cloudflare distinguishes study valuations from prices implied by its five-
  assert.match(html,/173,91 USD/);
 });
 
-test("Nautilus preserves the conditional valuation and links the approved full report",()=>{
+test("Nautilus shows a numeric central scenario and an approved full report",()=>{
  const record=theses.records.find(row=>row.ticker==="NAUT");
  assert.match(record.thesisStatus,/5\/5 GATES APROBADAS CON RESERVAS/);
- assert.equal(record.baseTarget,null);
- assert.equal(record.priceFor15,null);
+ assert.equal(record.baseTarget,0);
+ assert.equal(record.baseCagr,-100);
+ assert.equal(record.priceFor15,0);
  assert.equal(record.bullTarget,1.022);
  assert.equal(full.get("NAUT").gate_status,"5/5");
  assert.equal(theses.official_documents.records.NAUT.length,68);
  const html=renderThesisReport(record,full.get("NAUT"));
  assert.match(html,/INFORME EJECUTIVO · EDICIÓN WEB ÍNTEGRA/);
- assert.match(html,/5\/5 gates aprobadas con reservas/);
- assert.match(html,/P10, P12, P15 y P20 quedan N\/D/);
- assert.match(html,/<th scope="row">Central<\/th><td>N\/D<\/td><td>N\/D<\/td>/);
- assert.doesNotMatch(html,/Trayectorias geométricas|Umbrales de entrada/);
+ assert.match(html,/P10, P12, P15 y P20 son límites matemáticos de 0,000 USD/);
+ assert.match(html,/<th scope="row">Central<\/th><td>0,00 USD<\/td><td>-100,00 %<\/td>/);
+ assert.match(html,/Umbrales de entrada/);
+ assert.equal(full.get("NAUT").official_filings.length,3);
  assert.match(html,/<th scope="col">Salida FY2031, USD por acción<\/th>/);
 });
