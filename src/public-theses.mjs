@@ -210,19 +210,35 @@ function thesisIssuerIdentity({ticker,company,market}){
   esc(ticker)+' '+name+' en TradingView (nueva pestaña)">'+label+'</a>';
 }
 
-function thesisDocumentList(ticker,files){
- if(!files?.length)return "Sin enlaces";
- const groups=DOCUMENT_TYPES.map(([type,label,description])=>({
+function thesisDocumentGroups(ticker,files=[]){
+ return DOCUMENT_TYPES.map(([type,label,description])=>({
   id:"thesis-documents-"+esc(ticker)+"-"+type,label,description,
   files:files.filter(file=>file.type===type)
  })).filter(group=>group.files.length);
+}
+function thesisDocumentLinks(documents){
+ return documents.map(({title,drive_id})=>'<li><a href="https://drive.google.com/file/d/'+encodeURIComponent(drive_id)+
+  '/view" target="_blank" rel="noopener noreferrer">'+esc(title)+'</a></li>').join("");
+}
+export function renderThesisDocumentArchive(ticker,files=[]){
+ const groups=thesisDocumentGroups(ticker,files);
+ const label=files.length+" "+(files.length===1?"documento":"documentos");
+ return '<details class="thesis-report-documents" id="report-documents"><summary>Documentación oficial <small>'+esc(label)+'</small></summary>'+
+  '<p>Acceso según tus permisos de Drive.</p>'+
+  (groups.length?'<div class="thesis-report-document-grid">'+groups.map(group=>
+   '<section class="thesis-report-document-group"><h3>'+esc(group.label)+' <small>'+group.files.length+'</small></h3>'+
+   '<p>'+esc(group.description)+'</p><ul>'+thesisDocumentLinks(group.files)+'</ul></section>').join("")+'</div>':
+   '<p>No hay documentos oficiales enlazados en el inventario.</p>')+'</details>';
+}
+function thesisDocumentList(ticker,files){
+ if(!files?.length)return "Sin enlaces";
+ const groups=thesisDocumentGroups(ticker,files);
  const tabs=groups.map(({id,label,description},i)=>
   '<button type="button" role="tab" data-action="thesis-document-tab" id="'+id+'-tab" aria-controls="'+id+
   '" aria-selected="'+(i===0)+'" tabindex="'+(i===0?0:-1)+'" title="'+esc(description)+'">'+esc(label)+'</button>').join("");
  const panels=groups.map(({id,files:documents},i)=>
   '<div role="tabpanel" id="'+id+'" aria-labelledby="'+id+'-tab"'+(i===0?"":" hidden")+'><ul>'+
-  documents.map(({title,drive_id})=>'<li><a href="https://drive.google.com/file/d/'+encodeURIComponent(drive_id)+
-   '/view" target="_blank" rel="noopener noreferrer">'+esc(title)+'</a></li>').join("")+'</ul></div>').join("");
+  thesisDocumentLinks(documents)+'</ul></div>').join("");
  const count=files.length+(files.length===1?" archivo":" archivos");
  return '<details class="thesis-document-list"><summary aria-label="Documentación oficial de '+esc(ticker)+', '+count+'">Ver '+count+'</summary>'+
   '<p>Acceso según tus permisos de Drive.</p><div class="thesis-document-tabs" role="tablist" aria-label="Tipo de documento de '+
