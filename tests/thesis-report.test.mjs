@@ -19,9 +19,14 @@ test("Canonical website has 26 same-layout thesis routes with exactly 7 full res
   const html=renderThesisReport(row,full.get(row.ticker)||null);
   assert.equal((html.match(/class="thesis-report-section"/g)||[]).length,9);
   assert.ok(row.businessActivity?.trim(),row.ticker);
-  const title=html.indexOf("</h1>");
-  const activity=html.indexOf('<p class="thesis-report-activity">');
-  assert.ok(title>=0&&activity>title&&activity<html.indexOf("</header>"),row.ticker);
+  const cover=html.slice(0,html.indexOf("</header>"));
+  assert.ok(!cover.includes(row.businessActivity),row.ticker);
+  assert.match(cover,/Fecha de realización/);
+  assert.doesNotMatch(cover,/EDICIÓN WEB ÍNTEGRA|FICHA DOCUMENTAL|gates/i);
+  assert.match(html,/<section class="thesis-report-section" id="report-summary"><h2>Resumen<\/h2>/);
+  assert.doesNotMatch(html,/Resumen para el comité/i);
+  assert.ok(html.indexOf('id="report-documents"')<html.indexOf('id="report-summary"'));
+  assert.ok(html.includes(row.businessActivity),row.ticker);
   assert.ok(html.includes('href="./reports/'+row.ticker+'.pdf"'));
   assert.ok(html.includes('target="_blank" rel="noopener noreferrer"'));
   assert.ok(html.includes("Valoración y escenarios"));
@@ -344,4 +349,23 @@ test("NAUT competitive and AI appendix preserves audited cases and reproduces ex
  assert.equal(Number(((price/record.referencePrice)**(1/t)*100-100).toFixed(2)),record.extraordinaryCagr);
  assert.deepEqual([record.bearTarget,record.baseTarget,record.bullTarget],[0,0.276,1.022]);
  assert.match(report.source_text,/no ha pasado una nueva auditoría independiente/);
+});
+
+
+test("All 26 reports share the verified table document links and parallel categories",async()=>{
+ const {verifyOfficialThesisDocuments,publicThesisTableRows}=await import("../src/public-theses.mjs");
+ const docs=verifyOfficialThesisDocuments(theses.official_documents,allowed,theses.official_document_types);
+ const links=html=>[...html.matchAll(/href="(https:\/\/drive\.google\.com\/file\/d\/[^"]+\/view)"/g)].map(x=>x[1]).sort();
+ for(const row of theses.records){
+  const files=docs.get(row.ticker)||[];
+  const html=renderThesisReport(row,full.get(row.ticker),null,null,files);
+  const archive=html.slice(html.indexOf('<details class="thesis-report-documents"'),html.indexOf('</details>')+10);
+  const table=publicThesisTableRows([{issuer:row,screen:null}],new Map([[row.ticker,row]]),new Map(),null,new Map(),docs);
+  assert.deepEqual(links(archive),links(table),row.ticker);
+  assert.equal(links(archive).length,files.length);
+  assert.equal((archive.match(/class="thesis-report-document-group"/g)||[]).length,new Set(files.map(x=>x.type)).size);
+  assert.match(archive,/^<details class="thesis-report-documents" id="report-documents">/);
+  const cover=html.slice(0,html.indexOf("</header>"));
+  assert.match(cover,/class="thesis-report-subhead">Fecha de realización/);
+ }
 });
