@@ -259,8 +259,9 @@ class ThesisPDFTests(unittest.TestCase):
         inventory=self.theses["official_documents"]["records"]
         for record in records:
             groups=mod.official_document_groups(self.theses,record["ticker"])
-            self.assertEqual(sorted(x["drive_id"] for _,docs in groups for x in docs),
-                             sorted(x["drive_id"] for x in inventory.get(record["ticker"],[])))
+            originals=inventory.get(record["ticker"],[])
+            expected=[item["drive_id"] for item in originals]+[item["pdf_drive_id"] for item in originals if "pdf_drive_id" in item]
+            self.assertEqual(sorted(x["drive_id"] for _,docs in groups for x in docs),sorted(expected))
         record=next(x for x in records if x["ticker"]=="NAUT")
         drawn=[]
         draw=mod.Paragraph.drawOn
@@ -278,6 +279,24 @@ class ThesisPDFTests(unittest.TestCase):
         self.assertIn("Documentación oficial archivada",drawn)
         for item in inventory["NAUT"]:
             self.assertIn(item["title"],drawn)
+
+    def test_hims_pdf_archive_includes_both_formats_without_duplicate_originals(self):
+        inventory=self.theses["official_documents"]["records"]["HIMS"]
+        self.assertEqual(len(inventory),247)
+        groups=mod.official_document_groups(self.theses,"HIMS")
+        counts=Counter()
+        for label,documents in groups:
+            counts[label.split(" / ")[0]]+=len(documents)
+        self.assertEqual(counts,{"PDF · lectura":176,"HTML · originales":115,"TXT · anexos y envíos completos":69})
+        for label,documents in groups:
+            if label.startswith("PDF ·"):
+                self.assertTrue(all(item["format"]=="pdf" for item in documents))
+        for value in ("bad",next(x["drive_id"] for x in inventory if x["format"]=="html")):
+            corrupted=json.loads(json.dumps(self.theses))
+            item=next(x for x in corrupted["official_documents"]["records"]["HIMS"] if "pdf_drive_id" in x)
+            item["pdf_drive_id"]=value
+            with self.assertRaisesRegex(ValueError,"Unsafe PDF representation"):
+                mod.official_document_groups(corrupted,"HIMS")
 
     def test_integrated_research_preserves_original_source_and_all_matrices(self):
         records,approved=mod.verify(self.theses,self.reports)
