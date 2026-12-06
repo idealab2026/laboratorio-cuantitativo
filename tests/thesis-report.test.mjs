@@ -365,8 +365,12 @@ test("All 27 reports share the verified table document links and parallel catego
   const archive=html.slice(html.indexOf('<details class="thesis-report-documents"'),html.indexOf('</details>')+10);
   const table=publicThesisTableRows([{issuer:row,screen:null}],new Map([[row.ticker,row]]),new Map(),null,new Map(),docs);
   assert.deepEqual(links(archive),links(table),row.ticker);
-  assert.equal(links(archive).length,files.length);
-  assert.equal((archive.match(/class="thesis-report-document-group"/g)||[]).length,new Set(files.map(x=>x.type)).size);
+  assert.equal(links(archive).length,files.length+files.filter(x=>x.pdf_drive_id).length);
+  if(files.some(x=>x.format)){
+   const formats=["pdf","html","txt",undefined];
+   const categories=formats.reduce((n,fmt)=>n+new Set(files.filter(f=>f.format===fmt||(fmt==="pdf"&&f.pdf_drive_id)).map(f=>f.type)).size,0);
+   assert.equal((archive.match(/class="thesis-report-document-group"/g)||[]).length,categories);
+  }else assert.equal((archive.match(/class="thesis-report-document-group"/g)||[]).length,new Set(files.map(x=>x.type)).size);
   assert.match(archive,/^<details class="thesis-report-documents" id="report-documents">/);
   const cover=html.slice(0,html.indexOf("</header>"));
   assert.match(cover,/class="thesis-report-subhead">Fecha de realización/);
@@ -403,4 +407,25 @@ test("NAUT summary and final conclusion retain the extraordinary sensitivity aft
  for(const id of ["summary","conclusion"]){for(const term of ["5,807 USD","+18,16 %","500 MUSD","37,75 %"])assert.ok(section(id).includes(term),id+" missing "+term);}
  for(const term of ["SEEDS","Quantum-Si","Portal Biotech","29,322","2,858 USD","772,471","reórdenes","2028–2029","no previsiones estadísticas"])assert.ok(section("conclusion").includes(term),term);
  assert.deepEqual([row.bearTarget,row.baseTarget,row.bullTarget,row.extraordinaryTarget],[0,0.276,1.022,5.807]);
+});
+
+
+test("HIMS keeps both representations without counting PDF copies as new documents",async()=>{
+ const {verifyOfficialThesisDocuments,renderThesisDocumentArchive}=await import("../src/public-theses.mjs");
+ const docs=verifyOfficialThesisDocuments(theses.official_documents,allowed,theses.official_document_types);
+ const files=docs.get("HIMS");
+ assert.equal(files.length,247);
+ assert.equal(files.filter(f=>f.format==="html").length,115);
+ assert.equal(files.filter(f=>f.format==="pdf").length,63);
+ assert.equal(files.filter(f=>f.format==="txt").length,69);
+ assert.equal(files.filter(f=>f.pdf_drive_id).length,113);
+ assert.equal(files.filter(f=>["annual","quarterly"].includes(f.type)&&f.format==="html"&&f.pdf_drive_id).length,23);
+ const html=renderThesisDocumentArchive("HIMS",files);
+ assert.match(html,/PDF · lectura/);
+ assert.match(html,/HTML · originales/);
+ assert.match(html,/2 HTML sin PDF validado/);
+ for(const f of files){assert.ok(html.includes("/"+f.drive_id+"/view"));if(f.pdf_drive_id)assert.ok(html.includes("/"+f.pdf_drive_id+"/view"));}
+ const invalid=structuredClone(theses.official_documents);const entry=invalid.records.HIMS.find(f=>f.pdf_drive_id);
+ entry.pdf_drive_id=entry.drive_id;
+ assert.throws(()=>verifyOfficialThesisDocuments(invalid,allowed,theses.official_document_types),/Variante PDF duplicada/);
 });
