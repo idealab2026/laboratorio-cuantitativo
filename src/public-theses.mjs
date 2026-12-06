@@ -7,7 +7,7 @@ const money=(v,r)=>num(v)?fmt(v)+(r.currency?" "+esc(r.currency):""):"N/D";
 const date=v=>typeof v==="string"&&(/^\d{4}-\d{2}-\d{2}$/.test(v)||v==="");
 const TITLES=["ticker","company","theme","lastReview","studyDate","market","currency","priceDate","earningsRecord","thesisStatus","valuationStatus","summary","drivers","risks"];
 const AMOUNTS=["recordedPrice","referencePrice","bearCagr","baseCagr","bullCagr","bearTarget","baseTarget","bullTarget","priceFor15"];
-const OPTIONAL_FIELDS=new Set(["editorial","referenceDate","targetBasis"]);
+const OPTIONAL_FIELDS=new Set(["editorial","referenceDate","targetBasis","businessActivity"]);
 const PRIVATE=/(?:https?:\/\/|[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}|github_pat_|ghp_|refresh_token|private_key|iban)/i;
 const EDITORIAL_TEXT=["opening","business","financial","valuation","monitoring","conclusion"];
 const EDITORIAL_LISTS=["drivers","risks"];
@@ -35,6 +35,9 @@ export function verifyPublicTheses(doc){
    throw Error("Identidad de tesis no válida");
   ids.add(r.ticker);
   if(Object.hasOwn(r,"editorial"))verifyEditorial(r.editorial);
+  if(Object.hasOwn(r,"businessActivity")&&(typeof r.businessActivity!=="string"||
+     !r.businessActivity.trim()||r.businessActivity.length>500||PRIVATE.test(r.businessActivity)))
+   throw Error("Actividad de la empresa no válida");
   for(const key of TITLES)
    if(r[key]!==null&&(typeof r[key]!=="string"||r[key].length>1100||PRIVATE.test(r[key])))
     throw Error("Contenido de ficha no autorizado");
@@ -236,6 +239,7 @@ export function publicThesisDetail(r,l){
   '<strong>'+money(r[key+"Target"],r)+'</strong><span>CAGR '+percent(local(key))+'</span></div>').join("");
  return '<article class="panel"><div class="panel-top"><div><span class="label">'+esc(r.ticker)+' · '+esc(r.market||"Mercado sin verificar")+'</span><h3>'+esc(r.company)+'</h3></div>'+
   '<span class="status-chip">Ficha pública · '+esc(publicValuationLabel(r))+'</span></div>'+
+  (r.businessActivity?'<p>'+esc(r.businessActivity)+'</p>':"")+
   '<p>'+esc(r.theme)+'</p><div class="metric-strip">'+
   '<div class="metric"><span>CAGR central 2031</span><strong>'+percent(local("base"))+'</strong></div>'+
   '<div class="metric"><span>Precio registrado</span><strong>'+money(r.recordedPrice,r)+'</strong><small>'+esc(r.priceDate||"Sin fecha")+'</small></div>'+
