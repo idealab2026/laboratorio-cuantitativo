@@ -94,10 +94,10 @@ test("No part of the source matrix is reconstructed when a required cell is miss
  assert.equal(semanticBlock(broken,0,"META"),null);
 });
 
-test("NAUT preserves the four original tables and missing Base prices",()=>{
+test("NAUT preserves the four original tables and publishes a numeric central scenario",()=>{
  const output=html("NAUT");
  assert.equal((output.match(/thesis-source-semantic-table/g)||[]).length,4);
- assert.match(output,/<th scope="row">Base<\/th><td>N\/D<\/td><td>N\/D<\/td><td>N\/D<\/td>/);
+ assert.match(output,/<th scope="row">Central<\/th><td>0,000<\/td><td>−100,00 %<\/td><td>0,000<\/td>/);
  assert.match(output,/<td>1,022<\/td>/);
  assert.match(output,/Tecnología|Capacidad de suministro/);
 });
