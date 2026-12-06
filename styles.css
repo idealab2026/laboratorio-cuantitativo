@@ -669,6 +669,9 @@ p{line-height:1.6;text-align:justify;text-align-last:left;hyphens:auto}p.lead{co
 .audit-modelled-sales small{display:block;margin:2px 0 4px;color:#6b5228;font-weight:650;font-size:.67rem;line-height:1.35}
 .audit-session-column-sell .audit-modelled-sales .audit-session-ticker,
 .nav-session-table td:nth-child(5) .audit-modelled-sales .audit-session-ticker{background:#fbf5e8;border-color:#eadbbd;color:#6b5228}
+.algorithm-section .audit-exit-reasons{margin:4px 0;font-size:.72rem;line-height:1.45}
+.audit-exit-reasons ul{margin:4px 0;padding-inline-start:1rem}
+.audit-exit-reasons li+li{margin-top:5px}
 @media(max-width:750px){
  .nav-session-table-wrap .nav-session-table{min-width:960px}
  .nav-session-table th,.nav-session-table td{padding:7px;font-size:.69rem}

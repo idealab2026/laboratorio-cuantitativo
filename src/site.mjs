@@ -4,7 +4,7 @@ import {verifyFinancialSankeys} from "./financial-sankey.mjs?v=8703c77268d8";
 import {verifyOriginalPaper} from "./original-paper.mjs?v=b4ab52ea9863";
 import {algorithmIntroduction,algorithmTheory,paperLeaderboard,economicRecordFor} from "./algorithm-detail.mjs?v=ccf1b8fc4b88";
 import {glossaryGroups,searchGlossary,verifyGlossary} from "./glossary.mjs";
-import {verifyOperationsAudit,renderOperationsAudit,renderTradeLotsTable,summarizeOperationsAudit,buildSessionActionColumns,renderSessionTickerList,renderSessionSales} from "./operations-audit.mjs?v=eeefd2d58b18";
+import {verifyOperationsAudit,renderOperationsAudit,renderTradeLotsTable,summarizeOperationsAudit,buildSessionActionColumns,renderSessionTickerList,renderSessionSales,gsExitHistory} from "./operations-audit.mjs?v=94acb5efe97e";
 import {parseLocalPaperResults,parseLocalPaperCurves,summarizePrivatePaper} from "./private-paper.mjs?v=4baff08a2202";
 import {signalResearchSummary,methodCatalog} from "./paper-methods.mjs";
 import {parseLocalCagr2031} from "./private-theses.mjs";
@@ -1443,6 +1443,16 @@ function btdUniverseHTML(){
   '</section>';
 }
 
+function gsExitJournal(book){
+ const exits=gsExitHistory(book);
+ return '<section class="algorithm-section"><h3>Salidas de cartera</h3>'+
+  (exits===null?'<p>La posición final y los movimientos conservados no permiten conciliar el historial de salidas.</p>':
+   !exits.length?'<p>El diario no registra cierres completos de posición en esta campaña.</p>':
+   '<div class="table-scroll"><table class="table-compact"><thead><tr><th>Sesión</th><th>Acción</th><th>Registro</th><th>Motivo</th></tr></thead><tbody>'+
+    exits.map(exit=>'<tr><td>'+esc(shortPaperDate(exit.date))+'</td><td>'+esc(exit.ticker)+
+     '</td><td>'+esc(exit.kind)+'</td><td>'+esc(exit.reason)+'</td></tr>').join("")+'</tbody></table></div>')+'</section>';
+}
+
 function gsTerminalHTML(){
  const feed=tradingFeed(),day=tradingDay(),id=tradingFilter.slot;
  const book=state.gsQuantPaper?.books?.[id];
@@ -1452,7 +1462,8 @@ function gsTerminalHTML(){
   '<p>Señales y movimientos del diario GS Quant. Las operaciones históricas OHLC son simuladas; las nuevas ejecuciones paper requieren una cotización observada.</p>'+
   '<p>'+esc(gsOpeningOutcome(book))+'</p>'+
   '<p>Última valoración: '+esc(book.last_session||"N/D")+' · '+esc(book.history.at(-1)?.nav??"N/D")+' USD · '+Object.keys(book.positions).length+' posiciones.</p></section>';
- if(!feed)return summary+'<p class="trading-empty">El detalle de señales no está disponible en este momento.</p>';
+ const exits=gsExitJournal(book);
+ if(!feed)return summary+exits+'<p class="trading-empty">El detalle de señales no está disponible en este momento.</p>';
  const slots=new Set([id]),plan=feed.opening_plans?.[day];
  const filter={...tradingFilter,side:"all"};
  const targets=deskActivity(feed,day,filter,"opening",slots);
@@ -1464,7 +1475,7 @@ function gsTerminalHTML(){
   '<h3>Operaciones paper de la sesión</h3>'+
   (fills.orders.length?deskSignalTable(fills.orders,"fills",plan,day,day):'<p>Sin movimientos registrados para esta sesión.</p>')+
   '<h3>Objetivos de la siguiente apertura</h3>'+
-  (next.orders.length?deskSignalTable(next.orders,"next",next.plan,next.target,day):'<p>Sin próxima señal publicada.</p>');
+  (next.orders.length?deskSignalTable(next.orders,"next",next.plan,next.target,day):'<p>Sin próxima señal publicada.</p>')+exits;
 }
 function terminalHTML(){
  if(gsSlot(tradingFilter.slot))return gsTerminalHTML();
@@ -2091,7 +2102,7 @@ function monitoring(){
     '<span>Sin compraventas reconstruibles: '+number(summary?.withoutExecutions)+'</span></div>'+
    '<p class="monitoring-explanation">Diarios históricos de estrategias paper; no acreditan ejecución actual. '+
    (summary?'Acciones de compraventa registradas, excluidos cierres OHLC modelados: '+number(summary.executions)+
-   '. Ventas a cierre OHLC retrospectivo (NO observadas): '+number(summary.modelledSales)+
+   '. Ventas simuladas con precios históricos: '+number(summary.modelledSales)+
    '. Conversiones corporativas: '+number(summary.conversions)+'.':'Cargando libro de operaciones.')+
    '</p></section>'+
   '<p class="monitoring-caveat">«Productivo» exige un motor institucional con registro independiente verificable. Un algoritmo con resultados paper archivados no se clasifica automáticamente como productivo. Si falla la fuente de verificación, se muestra N/D en lugar de atribuirle actividad.</p>'+
@@ -2550,8 +2561,13 @@ function algorithmFiche(){
     (state.operationsAuditStatus==="pending"?"Cargando…":"N/D")+'</span>';
   const row=navActions.get(day);
   if(!row)return '<span class="audit-no-data" title="Sin registro individual acreditado para esta fecha">N/D</span>';
-  return key==="sells"?renderSessionSales(row):renderSessionTickerList(row[key]);
+  return key==="sells"?renderSessionSales(row,true):renderSessionTickerList(row[key]);
  };
+ const navDates=new Map(history.map(p=>[p.date,p]));
+ for(const [date,row] of navActions){
+  if(row.exits.length&&!navDates.has(date))navDates.set(date,{date,nav:null});
+ }
+ const navRows=[...navDates.values()].sort((a,b)=>a.date.localeCompare(b.date));
  const measured=history.length?
   '<section class="algorithm-section"><h3>Evolución de capital y sesiones</h3>'+
   '<p>Diario paper procedente del archivo de la estrategia; no es dinero real ni prueba de ejecución diaria actual.</p>'+
@@ -2561,15 +2577,15 @@ function algorithmFiche(){
   fullHistoryChart(history)+
   '<details><summary>Consultar las '+history.length+' observaciones del NAV</summary>'+
   '<p class="audit-method-note"><strong>MANTENER</strong> indica que la posición seguía abierta según el diario. '+
-  (auditTrack?.coverage.modelled_week_close_sales?'Una <strong>venta simulada al cierre</strong> se calcula después con el precio de cierre archivado y retira la posición de la cartera simulada. ':"")+
+  '<strong>Motivos de salida</strong> reúne el motivo disponible en el diario o la regla que produjo la salida. '+
   'El asterisco (*) marca una venta parcial. — indica que el diario no tiene una acción de ese tipo y N/D que falta el desglose de la sesión.</p>'+
   '<div class="table-scroll nav-session-table-wrap"><table class="table-compact nav-session-table"><thead><tr>'+
   '<th scope="col">Sesión</th><th scope="col">NAV</th>'+
   '<th scope="col">Rentabilidad desde el inicio</th>'+
   '<th scope="col">COMPRAS</th><th scope="col">VENTAS</th><th scope="col">MANTENER</th>'+
   '</tr></thead><tbody>'+
-  history.map(p=>'<tr><td>'+esc(p.date)+'</td><td>'+fmtMoney(p.nav)+'</td><td>'+
-   (finite(record?.initial_capital)&&record.initial_capital>0?pctText(100*(p.nav/record.initial_capital-1)):"N/D")+
+  navRows.map(p=>'<tr><td>'+esc(p.date)+'</td><td>'+fmtMoney(p.nav)+'</td><td>'+
+   (finite(p.nav)&&finite(record?.initial_capital)&&record.initial_capital>0?pctText(100*(p.nav/record.initial_capital-1)):"N/D")+
    '</td><td>'+navActionCell(p.date,"buys")+'</td>'+
    '<td>'+navActionCell(p.date,"sells")+'</td>'+
    '<td>'+navActionCell(p.date,"holds")+'</td></tr>').join("")+

@@ -6,6 +6,8 @@ const validFee = value => typeof value === "number" && Number.isFinite(value) &&
 const epsilon = 1e-7;
 const safeReturn = (pnl, invested) => pnl !== null && positive(invested) ? 100 * pnl / invested : null;
 const goodNumber = value => typeof value === "number" && Number.isFinite(value) ? value : null;
+export const isModelledExit = action => action.side === "sell" &&
+ ["historical_week_close_proxy", "historical_day_close_proxy", "historical_simulation"].includes(action.price_basis);
 
 export function buildOperationLots(track) {
  if (!track || !Array.isArray(track.sessions)) return [];
@@ -82,7 +84,7 @@ export function buildOperationLots(track) {
     lot.saleQuantity += filled;
     // Retain historical modeled sale quantity/price for reconciliation but
     // never convert a retrospective OHLC proxy into certified realized P/L.
-    if (a.price_basis === "historical_week_close_proxy") lot.modelledSale = true;
+    if (isModelledExit(a)) lot.modelledSale = true;
     if (salePrice === null) lot.salePriceMissing = true;
     else lot.saleNotional += filled * salePrice;
     if (salePrice === null || lot.basisUnit === null) lot.saleEvidenceMissing = true;
@@ -102,7 +104,7 @@ export function buildOperationLots(track) {
     splitFactor:1,boughtCost:null,basisUnit:null,saleQuantity:0,saleNotional:0,
     realised:0,feeComplete:false,converted:false,convertedTo:null,uncertain:true,
     saleEvidenceMissing:true,salePriceMissing:salePrice===null,
-    modelledSale:a.price_basis==="historical_week_close_proxy",
+    modelledSale:isModelledExit(a),
     source:"unmatched_sale"
    });
   }

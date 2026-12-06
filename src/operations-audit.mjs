@@ -1,5 +1,5 @@
 // Read-only audit UI. No unrecorded fills, reasons or quote history are invented.
-import {buildOperationLots,sortOperationLots} from "./operation-lots.mjs?v=c4d46d9848ce";
+import {buildOperationLots,sortOperationLots,isModelledExit} from "./operation-lots.mjs?v=ab051d929f0d";
 const esc=s=>String(s??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");
 const num=v=>typeof v==="number"&&Number.isFinite(v);
 const day=v=>typeof v==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v);
@@ -10,11 +10,11 @@ function valueCell(a,currency){
  const unit=esc(currency||"");
  if(a.side==="corporate_action")return '<span class="audit-corporate-note">Conversión corporativa; no hubo precio de compraventa</span>';
  if(num(a.price))return '<span class="'+
-  (a.price_basis==="historical_week_close_proxy"?"audit-price-market":"audit-price-execution")+
+  (isModelledExit(a)?"audit-price-market":"audit-price-execution")+
   '">'+esc(fmt(a.price))+' '+unit+
   '<small class="smallline">'+
-  (a.price_basis==="historical_week_close_proxy"?
-   "CIERRE SEMANAL SIMULADO: precio OHLC retrospectivo; NO es una venta observada en directo":
+  (isModelledExit(a)?
+   "Precio utilizado en una simulación histórica":
    a.price_basis==="corporate_original_entry"?"Precio de compra original acreditado por la conversión":
    a.price_basis==="trade_entry_cost_derived"?"Precio reconstruido: coste registrado / unidades / (1 + comisión)":
    a.price_basis==="trade_net_proceeds_derived"?"Precio reconstruido: cobro registrado / unidades / (1 − comisión)":
@@ -28,6 +28,11 @@ function valueCell(a,currency){
  return '<span class="audit-missing-source">No se conserva el precio de esta sesión</span>';
 }
 const safePath=v=>v===null||typeof v==="string"&&v.length<170&&!/https?:|[<>@]|\.\./.test(v);
+const ruleSources=new Set(["classic_sp500/run.py","weekly_ml/daily.py","weekly_ml/paper.py",
+ "scripts/forward_weekly_ml_settlement.py","timesfm_strategy/run.py","timesfm_strategy/daily_run.py",
+ "timesfm_strategy/forward_execution.py","tfm_shadow/paper.py"]);
+const weeklyProxySources=new Set(["weekly_ml_daily_state/ledger.json","weekly_ml_state/ledger.json","timesfm_state/ledger.json"]);
+const dailyProxySources=new Set(["timesfm_daily_state/ledger.json","tfm_state/ledger.json"]);
 export function verifyOperationsAudit(doc){
  if(doc?.schema!=="midas_operations_audit_v1"||doc.purpose!=="read_only_paper_decision_evidence"||
     !doc.tracks||Object.keys(doc.tracks).length!==64||!day(doc.asof))
@@ -57,15 +62,18 @@ export function verifyOperationsAudit(doc){
        a.entry_date!==undefined&&!day(a.entry_date)||
        a.reference_close!==undefined&&(!num(a.reference_close)||a.reference_close<=0)||
        a.reference_sha256!==undefined&&!/^[a-f0-9]{64}$/.test(a.reference_sha256)||
-       a.rule_source!==undefined&&a.rule_source!=="classic_sp500/run.py"||
+       a.rule_source!==undefined&&!ruleSources.has(a.rule_source)||
        a.price_basis!==undefined&&
         !["book_fill","position_entry","corporate_original_entry","trade_entry_cost_derived",
-          "trade_net_proceeds_derived","historical_week_close_proxy",
+          "trade_net_proceeds_derived","historical_week_close_proxy","historical_day_close_proxy","historical_simulation",
           "not_recorded","not_applicable"].includes(a.price_basis))
      throw Error("Fila de operación inválida");
     if(a.price_basis==="historical_week_close_proxy"&&
-       (a.side!=="sell"||!num(a.price)||t.source_path!=="weekly_ml_daily_state/ledger.json"))
+       (a.side!=="sell"||!weeklyProxySources.has(t.source_path)))
       throw Error("Weekly OHLC proxy misattributed as an executable price");
+    if(a.price_basis==="historical_day_close_proxy"&&(a.side!=="sell"||!dailyProxySources.has(t.source_path)) ||
+       a.price_basis==="historical_simulation"&&(a.side!=="sell"||!(t.source_path==="tfg_state/ledger.json"||t.source_path?.endsWith("/diario_portfolio_forward_2026-10-12.json"))))
+      throw Error("Historical simulation has no compatible ledger");
     if(a.side==="hold"&&(a.price!==null||a.reason_basis!=="inferred_position_continuity"))
      throw Error("Mantenimiento atribuido como una orden");
     if(a.side==="corporate_action"&&(
@@ -89,7 +97,8 @@ export function verifyOperationsAudit(doc){
   if(!cov||!Number.isInteger(cov.executions)||cov.executions!==economic.length||
      !Number.isInteger(cov.modelled_week_close_sales)||cov.modelled_week_close_sales!==estimated||
      !Number.isInteger(cov.ledger_actions_excluding_week_close_proxy)||
-     cov.ledger_actions_excluding_week_close_proxy!==economic.length-estimated)
+     cov.ledger_actions_excluding_week_close_proxy!==economic.length-estimated||
+     cov.modelled_exit_sales!==undefined&&cov.modelled_exit_sales!==economic.filter(isModelledExit).length)
     throw Error("Conteo de cierres OHLC simulados no conciliado");
   if(t.splits!==undefined&&(!Array.isArray(t.splits)||t.splits.some(s=>
      !day(s.date)||!/^[A-Z0-9][A-Z0-9.-]{0,13}$/.test(s.ticker||"")||
@@ -153,7 +162,7 @@ function chart(track,ticker){
  const trades=track.sessions.flatMap(s=>s.actions.filter(a=>a.ticker===ticker&&
   (a.side==="buy"||a.side==="sell")&&num(a.price)).map(a=>({
    date:s.date,price:a.price,
-   kind:a.price_basis==="historical_week_close_proxy"?"modelled":a.side
+   kind:isModelledExit(a)?"modelled":a.side
   })));
  const other=track.sessions.flatMap(session=>session.actions.filter(a=>a.ticker===ticker&&
   (a.side==="corporate_action"||
@@ -336,7 +345,7 @@ export function summarizeOperationsAudit(doc){
   for(const session of track.sessions||[]){
    if(!latestSession||session.date>latestSession)latestSession=session.date;
    for(const a of session.actions||[]){
-    if(a.side==="sell"&&a.price_basis==="historical_week_close_proxy"){
+    if(isModelledExit(a)){
      modelledSales++;
     }else if(a.side==="buy"||a.side==="sell"){
      found=true;executions++;
@@ -367,7 +376,7 @@ export function buildSessionActionColumns(track){
  const summary=[];
  for(const session of track.sessions){
   const buy=new Set(),sell=new Set(),modelledSell=new Set(),
-        hold=new Set(),partial=new Set(),corporate=[];
+        hold=new Set(),partial=new Set(),corporate=[],exits=[];
   // Apply every split known before this session, even if its effective
   // date had no separately archived session in the paper ledger.
   while(nextSplit<splits.length&&splits[nextSplit].date<=session.date){
@@ -385,18 +394,20 @@ export function buildSessionActionColumns(track){
     holdings.set(ticker,num(qty)&&qty>0?
       ((holdings.has(ticker)&&holdings.get(ticker)!==null?holdings.get(ticker):0)+qty):null);
    }else if(action.side==="sell"){
-    if(action.price_basis==="historical_week_close_proxy")modelledSell.add(ticker);
+    exits.push(action);
+    if(isModelledExit(action))modelledSell.add(ticker);
     else sell.add(ticker);
     const qty=action.quantity,previous=holdings.get(ticker);
     if(num(qty)&&qty>0&&num(previous)&&previous>epsilon){
      const remaining=previous-qty;
-     if(remaining>epsilon&&action.price_basis!=="historical_week_close_proxy")
+     if(remaining>epsilon&&!isModelledExit(action))
       partial.add(ticker);
      holdings.set(ticker,remaining>epsilon?remaining:0);
     }else holdings.set(ticker,null);
    }else if(action.side==="hold"){
     hold.add(ticker); // Recorded source marks this explicitly as inferred continuity.
    }else if(action.side==="corporate_action"){
+    exits.push(action);
     holdings.delete(ticker);
     if(action.successor_ticker){
      const old=holdings.get(action.successor_ticker);
@@ -413,7 +424,7 @@ export function buildSessionActionColumns(track){
   summary.push({
    date:session.date, buys:sorted(buy),sells:sorted(sell),
    modelledSells:sorted(modelledSell),
-   holds:sorted(hold),partialSells:sorted(partial),corporate
+   holds:sorted(hold),partialSells:sorted(partial),corporate,exits
   });
  }
  return summary;
@@ -430,12 +441,59 @@ export function renderSessionTickerList(tickers,partial=[]){
   '</span>').join(" ");
 }
 
-export function renderSessionSales(row){
+export function renderSessionSales(row,showReasons=false){
  const documented=renderSessionTickerList(row.sells,row.partialSells);
- if(!row.modelledSells.length)return documented;
- return (row.sells.length?documented:"")+
-  '<span class="audit-modelled-sales"><small>Venta simulada al cierre</small>'+
-  renderSessionTickerList(row.modelledSells)+'</span>';
+ const simulated=row.exits.filter(isModelledExit);
+ const closeSales=[...new Set(simulated.filter(a=>a.price_basis!=="historical_simulation").map(a=>a.ticker))].sort();
+ const otherSales=[...new Set(simulated.filter(a=>a.price_basis==="historical_simulation").map(a=>a.ticker))].sort();
+ const group=(tickers,label)=>tickers.length?'<span class="audit-modelled-sales"><small>'+label+'</small>'+
+  renderSessionTickerList(tickers)+'</span>':"";
+ const conversions=showReasons?group(row.corporate,"Cambio societario"):"";
+ const reasons=showReasons&&row.exits.length?renderExitReasons(row.exits):"";
+ return (row.sells.length||!row.modelledSells.length&&!conversions?documented:"")+
+  group(closeSales,"Venta simulada al cierre")+group(otherSales,"Venta simulada")+conversions+reasons;
+}
+
+function renderExitReasons(exits){
+ const byReason=new Map();
+ for(const {ticker,reason} of exits){
+  if(!byReason.has(reason))byReason.set(reason,new Set());
+  byReason.get(reason).add(ticker);
+ }
+ const explanation=byReason.size===1?'<p>'+esc(byReason.keys().next().value)+'</p>':
+  '<ul>'+[...byReason].map(([reason,tickers])=>'<li><strong>'+esc([...tickers].join(", "))+
+   '</strong> · '+esc(reason)+'</li>').join("")+'</ul>';
+ return '<details class="audit-exit-reasons"><summary>Motivos de salida</summary>'+explanation+'</details>';
+}
+
+export function gsExitHistory(book){
+ if(!Array.isArray(book.signals)||!Array.isArray(book.trades)||!book.positions)return null;
+ const shares=new Map();
+ const signals=new Map(book.signals.map(signal=>[signal.sha256,signal]));
+ const exits=[];
+ const epsilon=1e-6;
+ for(const trade of book.trades){
+  if(!day(trade.date)||!num(trade.shares)||!trade.shares||typeof trade.ticker!=="string")return null;
+  const before=shares.get(trade.ticker)||0;
+  const after=before+trade.shares;
+  shares.set(trade.ticker,Math.abs(after)>epsilon?after:0);
+  if(Math.abs(before)<=epsilon || Math.abs(after)>epsilon&&Math.sign(after)===Math.sign(before))continue;
+  const signal=signals.get(trade.signal_sha256);
+  const weight=signal?.weights?.[trade.ticker]||0;
+  const reason=signal?.target_session===trade.date&&signal.weights?
+   (Math.abs(after)>epsilon?"El rebalanceo cerró la posición anterior y abrió una de signo contrario.":
+    weight===0?"El valor quedó fuera de la cartera objetivo del rebalanceo.":
+    "El rebalanceo cerró la posición según el movimiento registrado."):
+   "Hay una salida registrada, con motivo sin confirmar en el diario de señales.";
+  exits.push({date:trade.date,ticker:trade.ticker,reason,
+   kind:trade.execution==="next_open_ohlc_paper_not_observed"?"Apertura simulada":
+    trade.execution==="forward_observed_paper"?"Cotización observada":"Registro histórico"});
+ }
+ const tickers=new Set([...shares.keys(),...Object.keys(book.positions)]);
+ for(const ticker of tickers){
+  if(Math.abs((shares.get(ticker)||0)-(book.positions[ticker]||0))>epsilon)return null;
+ }
+ return exits.reverse();
 }
 
 export function renderOperationsAudit(doc,id,selectedTicker=null,view={}){
@@ -450,7 +508,7 @@ export function renderOperationsAudit(doc,id,selectedTicker=null,view={}){
   symbols.find(t=>sessions.some(s=>s.actions.some(a=>a.ticker===t&&a.side!=="hold")))||symbols[0];
  const totals=sessions.reduce((out,s)=>{for(const a of s.actions)out[a.side]++;return out},{buy:0,sell:0,hold:0,corporate_action:0});
  const modelledSales=sessions.reduce((n,s)=>n+s.actions.filter(a=>
-  a.side==="sell"&&a.price_basis==="historical_week_close_proxy").length,0);
+  isModelledExit(a)).length,0);
  const missingExecutionPrices=sessions.reduce((n,session)=>n+session.actions.filter(a=>
   (a.side==="buy"||a.side==="sell")&&!num(a.price)).length,0);
  const intro=heading+
@@ -458,7 +516,7 @@ export function renderOperationsAudit(doc,id,selectedTicker=null,view={}){
   '<div class="audit-counts"><span>'+sessions.length+' sesiones</span><span>'+totals.buy+' compras</span>'+
   '<span>'+(totals.sell-modelledSales)+' ventas sin proxy OHLC</span>'+
   (modelledSales?'<span class="audit-warning">'+modelledSales+
-   ' ventas calculadas con cierre OHLC (NO observadas)</span>':"")+
+   ' ventas simuladas con precios históricos (NO observadas)</span>':"")+
   '<span>'+totals.hold+' mantenimientos inferidos</span>'+
   (totals.corporate_action?'<span>'+totals.corporate_action+' conversiones corporativas (no ventas)</span>':"")+
   (missingExecutionPrices?'<span class="audit-warning">'+missingExecutionPrices+
@@ -479,15 +537,15 @@ export function renderOperationsAudit(doc,id,selectedTicker=null,view={}){
    '<div class="table-scroll audit-table-wrap"><table class="table-compact audit-operation-table"><thead><tr>'+
    '<th>Acción</th><th>Activo</th><th>Precio / referencia</th><th>Unidades</th><th>Motivo y evidencia</th></tr></thead><tbody>'+
    actions.map(a=>{
-    const kind=a.price_basis==="historical_week_close_proxy"?
-     "VENTA SIMULADA · OHLC":{buy:"COMPRA",sell:"VENTA",hold:"MANTENER · INFERIDO",
+    const kind=isModelledExit(a)?
+     (a.price_basis==="historical_week_close_proxy"?"VENTA SIMULADA · OHLC":"VENTA SIMULADA"):{buy:"COMPRA",sell:"VENTA",hold:"MANTENER · INFERIDO",
       corporate_action:"CONVERSIÓN CORPORATIVA"}[a.side];
-    const evidence=a.price_basis==="historical_week_close_proxy"?
-      "Cierre OHLC retrospectivo; NO es ejecución paper observada":
+    const evidence=isModelledExit(a)?
+      "Precio histórico usado para simular la salida.":
      a.side==="corporate_action"?
       "Transformación societaria acreditada; NO es una compraventa ni mantenimiento de la acción anterior":
      a.reason_basis==="recorded"?"Motivo guardado en libro de órdenes":
-     a.reason_basis==="engine_rule"?"Regla acreditada por código; indicador individual no archivado":
+     a.reason_basis==="engine_rule"?"Regla comprobada en el código de la estrategia":
      a.reason_basis==="inferred_position_continuity"?"Posición y unidades reconstruidas de ejecuciones; regla explicada cuando existe":
      "Sin motivo individual conservado";
     return '<tr><td><strong class="audit-action audit-'+a.side+'">'+esc(kind)+'</strong></td>'+

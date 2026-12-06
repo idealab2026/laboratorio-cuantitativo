@@ -86,6 +86,18 @@ def rule_reason(event, score=None):
         "signal_next_open":"Orden ejecutada tras señal al cierre anterior.",
         "stop":"Salida por nivel stop registrado.",
         "target":"Salida por objetivo de precio registrado.",
+        "STOP":"Salida al alcanzar el límite de pérdida.",
+        "TARGET":"Salida al alcanzar el objetivo de precio.",
+        "STOP_OBSERVED":"La cotización observada alcanzó el límite de pérdida.",
+        "TARGET_OBSERVED":"La cotización observada alcanzó el objetivo de precio.",
+        "SIGNAL_NEXT_OPEN":"Salida en la siguiente apertura tras una señal de venta.",
+        "stop_forward_observed":"La cotización observada alcanzó el límite de pérdida.",
+        "target_forward_observed":"La cotización observada alcanzó el objetivo de precio.",
+        "portfolio_stop_next_open":"La cartera alcanzó su límite de pérdida y se cerró en la siguiente apertura.",
+        "portfolio_stop_at_week_end":"La cartera alcanzó su límite de pérdida al terminar la semana.",
+        "week_end":"Salida programada para el último día de bolsa de la semana.",
+        "week_end_observed_preclose":"Salida semanal programada con cotización observada antes del cierre.",
+        "outage_recovery_next_open":"Salida en la primera apertura habilitada después de quedar pendiente por falta de cotización.",
     }
     if isinstance(code, str) and code:
         phrase = signals.get(code, "Motivo literal del registro: "+code[:80])
@@ -212,12 +224,55 @@ def classic_execution_prices(ledger):
         out[(exit_day,ticker,"sell")]=(proceeds/qty/(1-commission),"trade_net_proceeds_derived")
     return out
 
+GENETIC_LEDGER = "AGENTE/genetic_invest_agent/registro_historico/diario_portfolio_forward_2026-10-12.json"
+MODELLED_EXIT_BASES = {"historical_week_close_proxy", "historical_day_close_proxy", "historical_simulation"}
+
+
 def normalize_ledger(ledger, source):
     """Return dated executed actions; do not present unfilled signals as purchases."""
     out=defaultdict(list)
     score_map=selected_scores(ledger)
     classic_prices=classic_execution_prices(ledger) if source=="classic_sp500_state/ledger.json" else {}
-    events=ledger.get("events",[])
+    events=ledger.get("events") or []
+    monthly=source in {"capital_cycle_state/ledger.json","buy_the_dip_state/ledger.json"}
+    monthly_signals={signal.get("date"):signal for signal in (ledger.get("signals") or [])
+                     if monthly and isinstance(signal,dict) and date(signal.get("date"))}
+    monthly_fills={event.get("date"):monthly_signals.get(event.get("signal_date")) for event in events
+                   if monthly and isinstance(event,dict) and event.get("type")=="rebalance_filled"}
+    timed_sources={
+        "weekly_ml_state/ledger.json":"weekly_ml/paper.py",
+        "timesfm_state/ledger.json":"timesfm_strategy/run.py",
+        "timesfm_daily_state/ledger.json":"timesfm_strategy/daily_run.py",
+        "tfm_state/ledger.json":"tfm_shadow/paper.py",
+    }
+    daily=source in {"timesfm_daily_state/ledger.json","tfm_state/ledger.json"}
+
+    def exit_policy(item, event):
+        if item["side"]!="sell":return
+        execution=event.get("execution")
+        if source=="weekly_ml_daily_state/ledger.json" and execution=="simulated_week_close":
+            item["price_basis"]="historical_week_close_proxy"
+        if item["reason_basis"]!="not_recorded":return
+        if source=="weekly_ml_daily_state/ledger.json":
+            if execution=="simulated_week_close":
+                item.update(reason="La regla cerró todas las posiciones al terminar la semana. "
+                                   "La venta se calculó con el precio de cierre archivado.",
+                            reason_basis="engine_rule",rule_source="weekly_ml/daily.py")
+            elif execution=="observed_preclose_paper":
+                item.update(reason="Liquidación de la cartera semanal con cotización observada. "
+                                   "Las posiciones pendientes salen en la primera sesión habilitada con precio válido.",
+                            reason_basis="engine_rule",rule_source="scripts/forward_weekly_ml_settlement.py")
+            return
+        if source not in timed_sources:return
+        observed=execution=="forward_observed_preclose"
+        period="sesión en que se abrió la posición" if daily else "semana bursátil"
+        item.update(reason="Salida programada al final de la "+period+". "+
+                           ("Se usó una cotización observada antes del cierre." if observed else
+                            "La venta se calculó con el precio de cierre archivado."),
+                    reason_basis="engine_rule",
+                    rule_source="timesfm_strategy/forward_execution.py" if observed else timed_sources[source])
+        if not observed:
+            item["price_basis"]="historical_day_close_proxy" if daily else "historical_week_close_proxy"
     if isinstance(events,list):
         for event in events:
             if not isinstance(event,dict):continue
@@ -231,15 +286,15 @@ def normalize_ledger(ledger, source):
                 reason,basis=rule_reason(event,score)
                 qty=event.get("quantity",event.get("shares"))
                 pr=event.get("price",event.get("price_eur",event.get("entry_eur")))
+                signal_date=event.get("signal_date")
+                rebalance=monthly_fills.get(day)
+                if action=="sell" and rebalance and event.get("reason") in {"monthly_rebalance","monthly_rotation"}:
+                    targets=rebalance.get("target_weights")
+                    if isinstance(targets,dict):
+                        reason=("El rebalanceo mensual redujo el peso previsto de la acción." if targets.get(ticker,0)>0
+                                else "La acción quedó fuera de la cartera elegida en el rebalanceo mensual.")
+                        signal_date=rebalance["date"]
                 price_basis="book_fill" if number(pr) else "not_recorded"
-                # A historical Friday OHLC settlement is a MODELLED closing
-                # reference, NOT an observed minute quote or prospective fill.
-                # Preserve the ledger price, quantity and cash unchanged.
-                if (source == "weekly_ml_daily_state/ledger.json" and action == "sell"
-                        and event.get("execution") == "simulated_week_close"):
-                    price_basis = "historical_week_close_proxy" if number(pr) else "not_recorded"
-                    reason += (" Cierre semanal estimado con OHLC histórico;"
-                               " no existe evidencia de una venta paper observada en directo.")
                 recovered=classic_prices.get((day,ticker,action))
                 if pr is None and recovered:
                     pr,price_basis=recovered
@@ -249,35 +304,63 @@ def normalize_ledger(ledger, source):
                         pr=holding.get("entry_price",holding.get("entry_price_eur"))
                         if number(pr):price_basis="position_entry"
                 add_event(out,day,action,ticker,pr,qty,reason,basis,source,
-                          event.get("signal_date"),price_basis=price_basis,fee=event.get("fee"))
+                          signal_date,price_basis=price_basis,fee=event.get("fee"))
+                if day and ticker:exit_policy(out[day][-1],event)
     # Closed trades with explicit entry/exit prices are a separate, verifiable
     # representation; skip them if corresponding event rows already exist.
-    trades=ledger.get("trades",[])
+    trades=ledger.get("trades") or []
+    if source=="tfg_state/ledger.json":
+        trades=[{**pos,"exit_reason":trade.get("exit_reason"),"signal_date":trade.get("signal_date"),
+                 "execution":"historical_ahp_simulation",
+                 "buy_commission":pos.get("buy_fee"),"sell_commission":pos.get("sell_fee")}
+                for trade in trades if isinstance(trade,dict) and trade.get("status")=="settled"
+                for pos in trade.get("positions",[]) if isinstance(pos,dict)]
     if isinstance(trades,list):
         for trade in trades:
             if not isinstance(trade,dict):continue
             ticker=clean_ticker(trade.get("ticker"))
-            entry=date(trade.get("entry_date",trade.get("first_session")))
-            leave=date(trade.get("exit_date",trade.get("last_session")))
+            if source==GENETIC_LEDGER:
+                when=date(trade.get("session"));side=str(trade.get("side", "")).lower()
+                if ticker and when and side in SIDES and number(trade.get("fill")) and number(trade.get("shares")):
+                    reason,basis=rule_reason(trade)
+                    add_event(out,when,side,ticker,trade["fill"],trade["shares"],reason,basis,source,
+                              fee=trade.get("fee"),price_basis="historical_simulation" if side=="sell" and
+                              trade.get("execution")!="forward_observed_paper" else None)
+                continue
+            same_day=trade.get("date") if source=="tfm_state/ledger.json" else None
+            entry=date(trade.get("entry_date") or trade.get("first_session") or same_day)
+            leave=date(trade.get("exit_date") or trade.get("last_session") or same_day)
             if ticker is None:continue
             for when,side,price in ((entry,"buy",trade.get("buy_price",trade.get("entry_price"))),
                                     (leave,"sell",trade.get("sell_price",trade.get("exit_price")))):
-                if not when or any(x["ticker"]==ticker and x["side"]==side for x in out[when]):
+                if not when:
                     continue
-                note=trade.get("reason") or trade.get("exit_reason")
+                qty=number(trade.get("quantity") or trade.get("shares") or trade.get("shares_at_exit"))
+                existing=[x for x in out[when] if x["ticker"]==ticker and x["side"]==side]
+                if existing:
+                    if len(existing)==1 and side=="sell" and source in timed_sources and existing[0]["quantity"] is None:
+                        existing[0]["quantity"]=qty
+                        if existing[0]["signal_date"] is None:existing[0]["signal_date"]=date(trade.get("signal_date"))
+                    continue
+                note=(trade.get("reason") or trade.get("exit_reason")) if side=="sell" else trade.get("entry_reason")
                 entry_score=trade.get("score") or trade.get("predicted_return")
                 reason,basis=rule_reason({"reason":note})
                 if side=="buy" and isinstance(entry_score,(int,float)):
                     reason += " Señal guardada: puntuación de selección "+str(round(float(entry_score),6))+"."
-                add_event(out,when,side,ticker,price,
-                          trade.get("quantity",trade.get("shares")),reason,basis,
+                add_event(out,when,side,ticker,price,qty,reason,basis,
                           source+"/closed_trade",trade.get("signal_date"),
-                          fee=trade.get("buy_commission" if side=="buy" else "sell_commission"))
+                          fee=trade.get("buy_commission" if side=="buy" else "sell_commission"),
+                          price_basis="historical_simulation" if side=="sell" and
+                          trade.get("execution")=="historical_ahp_simulation" else None)
+                exit_policy(out[when][-1],trade)
     # AHP native paper fills are kept in forward_book, intentionally separate
     # from the historical TFG equity/trades. The public operations audit must
     # consume their actual observed journal, not guess trades from NAV changes.
     if source == "tfg_state/ledger.json":
         forward = ledger.get("forward_book")
+        observed_books = [(trade.get("source_evidence"), trade, "/trades/source_evidence")
+                          for trade in (ledger.get("trades") or [])
+                          if isinstance(trade, dict) and trade.get("status")=="settled_forward_observed"]
         if isinstance(forward, dict) and forward.get("status") in ("open", "closed"):
             observed = forward.get("operations")
             if not isinstance(observed, list):
@@ -288,6 +371,10 @@ def normalize_ledger(ledger, source):
                         or closed.get("status") != "settled_forward_observed"
                         or closed.get("source_evidence") != observed):
                     raise ValueError("AHP closed trade and native observations disagree")
+            observed_books.append((observed, {**forward, **(forward.get("closed_trade") or {})},
+                                   "/forward_book/operations"))
+        for observed, trade, evidence_path in observed_books:
+            if not isinstance(observed,list):raise ValueError("AHP forward operations journal missing")
             for fill in observed:
                 if not isinstance(fill, dict) or fill.get("execution") != "forward_observed_paper":
                     continue
@@ -315,15 +402,10 @@ def normalize_ledger(ledger, source):
                             match.get("fee") != fee):
                         raise ValueError("Conflicting historical and observed AHP transaction")
                     continue
-                exit_reason = (forward.get("closed_trade") or {}).get("exit_reason")
-                reason = ("Compra paper observada desde la selección AHP congelada."
-                          if side == "buy" else
-                          "Venta paper observada; motivo de salida: " +
-                          ("stop global en próxima apertura" if exit_reason == "portfolio_stop_next_open"
-                           else "cierre semanal observado" if exit_reason == "week_end_observed_preclose"
-                           else "motivo no identificado") + ".")
-                add_event(out, day, side, ticker, price, qty, reason, "recorded",
-                          source + "/forward_book/operations", forward.get("signal_date"),
+                reason,basis = (("Compra paper observada desde la selección AHP congelada.", "recorded")
+                                if side=="buy" else rule_reason({"reason":trade.get("exit_reason")}))
+                add_event(out, day, side, ticker, price, qty, reason, basis,
+                          source + evidence_path, trade.get("signal_date"),
                           price_basis="book_fill", fee=fee)
     return out
 
@@ -407,6 +489,10 @@ def source_for(source_id):
         return "weekly_ml_daily_state/ledger.json",weekly_aliases.get(suffix,suffix)
     if source_id in ("timesfm_2p5_eur_paper","timesfm_spy_eur"):
         return "timesfm_state/ledger.json",("timesfm" if source_id=="timesfm_2p5_eur_paper" else "benchmark_spy")
+    if source_id in ("timesfm_2p5_daily_eur_paper","timesfm_daily_spy_eur"):
+        return "timesfm_daily_state/ledger.json",("timesfm_daily" if source_id=="timesfm_2p5_daily_eur_paper" else "benchmark_spy")
+    if source_id=="genetic_sp500_legacy":
+        return GENETIC_LEDGER,None
     if source_id=="tfg_corrected_2026":
         return "tfg_state/ledger.json",None
     if source_id.startswith("tfm_") and source_id.endswith("_2023"):
@@ -421,7 +507,7 @@ def source_book(doc,source,key):
     if not isinstance(doc,dict):return None
     if source=="paper_state/state.json":return (doc.get("strategies") or {}).get(key)
     if source=="classic_sp500_state/ledger.json":return (doc.get("books") or {}).get(key)
-    if source=="timesfm_state/ledger.json":return (doc.get("books") or {}).get(key)
+    if source in ("timesfm_state/ledger.json","timesfm_daily_state/ledger.json"):return (doc.get("books") or {}).get(key)
     if source=="weekly_ml_state/ledger.json":return (doc.get("strategies") or {}).get(key)
     if source=="weekly_ml_daily_state/ledger.json":return (doc.get("strategies") or {}).get(key)
     if source=="tfm_state/ledger.json":return (doc.get("models") or {}).get(key)
@@ -435,7 +521,7 @@ def signal_book(source_id, book, source, parent, *, read_source=read):
         key = "timesfm_daily" if source_id == "timesfm_2p5_daily_eur_paper" else "benchmark_spy"
         book = (parent or {}).get("books", {}).get(key)
     elif source_id == "genetic_sp500_legacy":
-        source = "AGENTE/genetic_invest_agent/registro_historico/diario_portfolio_forward_2026-10-12.json"
+        source = GENETIC_LEDGER
         book, _ = read_source(source)
         parent = book
     return book, source, parent
@@ -820,7 +906,12 @@ def build(signal_tracks=None):
                     if classic and item.get("quantity") is None and ticker in holdings:
                         # The classic engine always liquidates entire positions.
                         item["quantity"]=holdings[ticker]
-                    holdings.pop(ticker,None)
+                    qty=item.get("quantity")
+                    held=holdings.get(ticker)
+                    if held is not None and qty is not None and held-qty>1e-7:
+                        holdings[ticker]=held-qty
+                    else:
+                        holdings.pop(ticker,None)
                 ever.add(ticker)
             for previous,successor,event in mergers_by_day.get(day,[]):
                 original_position=event["original_position"]
@@ -883,7 +974,7 @@ def build(signal_tracks=None):
                                                           price_point,day==latest)
                     record["rule_source"]="classic_sp500/run.py"
                 events.append(record)
-            if day in journal_days or day in actions:
+            if day in journal_days or day in actions or day in mergers_by_day:
                 session_rows.append({"date":day,"actions":events,
                                      "audit_note":None if events else
                                      "Sin operaciones ni posiciones reconstruibles del libro en esta sesión."})
@@ -906,6 +997,7 @@ def build(signal_tracks=None):
                   "unpriced_executions":sum(number(a.get("price")) is None for a in executed),
                   "modelled_week_close_sales":modelled,
                   "ledger_actions_excluding_week_close_proxy":len(executed)-modelled,
+                  "modelled_exit_sales":sum(a.get("price_basis") in MODELLED_EXIT_BASES for a in executed),
                   "corporate_conversions":len(conversions)}
         # Preserve split events as adjustments, not as simulated orders.
         split_adjustments = [

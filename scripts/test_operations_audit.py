@@ -1,7 +1,7 @@
 """Offline regression for the audited operations evidence exporter."""
 import unittest
 from collections import Counter
-from build_operations_audit import build, normalize_ledger, rule_reason, price_history, pending_signals, live_book, buy_the_dip_monitor, buy_dip_universe, read
+from build_operations_audit import MODELLED_EXIT_BASES, build, normalize_ledger, rule_reason, price_history, pending_signals, live_book, buy_the_dip_monitor, buy_dip_universe, read
 
 class OperationsAuditTests(unittest.TestCase):
     @classmethod
@@ -213,7 +213,8 @@ class OperationsAuditTests(unittest.TestCase):
         self.assertEqual((a["ticker"], a["price"], a["quantity"]),
                          ("AAA", 104.5, 2.0))
         self.assertEqual(a["price_basis"], "historical_week_close_proxy")
-        self.assertIn("no existe evidencia de una venta paper observada", a["reason"])
+        self.assertIn("cerró todas las posiciones al terminar la semana", a["reason"])
+        self.assertEqual(a["rule_source"], "weekly_ml/daily.py")
         self.assertEqual(b["price_basis"], "book_fill")
         original = normalize_ledger(historical, "classic_sp500_state/ledger.json")
         self.assertEqual(original["2026-11-13"][0]["price_basis"], "book_fill")
@@ -233,12 +234,24 @@ class OperationsAuditTests(unittest.TestCase):
                              len(actions) - len(modelled), slot)
             self.assertTrue(all(a["side"] == "sell" and a["price"] is not None
                                 for a in modelled), slot)
-            if track["source_path"] != "weekly_ml_daily_state/ledger.json":
+            if track["source_path"] not in {"weekly_ml_daily_state/ledger.json", "weekly_ml_state/ledger.json", "timesfm_state/ledger.json"}:
                 self.assertEqual(modelled, [], slot)
-            actual += sum(session["date"] == "2026-11-13" and
-                          action.get("price_basis") == "historical_week_close_proxy"
-                          for session in track["sessions"] for action in session["actions"])
+            if track["source_path"] == "weekly_ml_daily_state/ledger.json":
+                actual += sum(session["date"] == "2026-11-13" and
+                              action.get("price_basis") == "historical_week_close_proxy"
+                              for session in track["sessions"] for action in session["actions"])
         self.assertEqual(actual, 34)
+
+    def test_archived_exits_have_their_original_dates_and_explanations(self):
+        cases = [("IL-022", "2026-10-16", "JCI", "terminar la semana"),
+                 ("IL-037", "2026-11-18", "AEE", "límite de pérdida"),
+                 ("IL-042", "2026-10-13", "TMUS", "al final de la sesión")]
+        for slot, day, ticker, reason in cases:
+            track = self.doc["tracks"][slot]
+            row = next(s for s in track["sessions"] if s["date"] == day)
+            action = next(a for a in row["actions"] if a["ticker"] == ticker and a["side"] == "sell")
+            self.assertIn(reason, action["reason"], slot)
+            self.assertNotEqual(action["reason_basis"], "not_recorded", slot)
 
     def test_no_invention_if_book_has_no_execution_events(self):
         fixture={"events":[{"date":"2026-11-02","type":"signal",
@@ -287,10 +300,6 @@ class OperationsAuditTests(unittest.TestCase):
             rev.write_text(json.dumps(changed))
             self.assertEqual(price_history(root),{})
 
-if __name__=="__main__":
-    unittest.main()
-
-
     def test_tfg_forward_native_open_and_exit_are_exported_without_invented_orders(self):
         def fill(day, side, price, fee):
             return {
@@ -325,7 +334,7 @@ if __name__=="__main__":
                          (95.0, 2.0, 0.19))
         self.assertEqual(sells[0]["price_basis"], "book_fill")
         self.assertEqual(sells[0]["reason_basis"], "recorded")
-        self.assertIn("stop global", sells[0]["reason"])
+        self.assertIn("límite de pérdida", sells[0]["reason"])
         self.assertIn("forward_book/operations", sells[0]["evidence"])
         self.assertEqual(sells[0]["signal_date"], "2026-11-13")
         # The historical ledger and frozen NAV are never modified by the exporter.
@@ -443,7 +452,7 @@ class AllStrategyOperationReconciliationTests(unittest.TestCase):
                         self.assertIn(a["price_basis"],
                            {"book_fill","position_entry","corporate_original_entry",
                             "trade_entry_cost_derived","trade_net_proceeds_derived",
-                            "historical_week_close_proxy","not_recorded"})
+                            "not_recorded"}|MODELLED_EXIT_BASES)
                         if a["price"] is None:
                             unpriced.append((slot,row["date"],a["ticker"],a["side"]))
         self.assertGreaterEqual(count_with_events,30)

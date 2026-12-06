@@ -577,7 +577,7 @@ test("NAV observations have the three action columns in the same six-column tabl
  for(const field of ["buys","sells","holds"])assert.ok(src.includes('navActionCell(p.date,"'+field+'")'));
  assert.ok(src.includes('const navActions=new Map(buildSessionActionColumns(auditTrack).map(row=>[row.date,row]));'),
   "No inference from NAV shape: join audited execution sessions by their own dates");
- assert.ok(src.includes('key==="sells"?renderSessionSales(row):renderSessionTickerList(row[key])'),
+ assert.ok(src.includes('key==="sells"?renderSessionSales(row,true):renderSessionTickerList(row[key])'),
   "The NAV table uses the same labelled sale summary as the detailed audit");
  assert.ok(src.includes('state.operationsAuditStatus==="pending"?"Cargando…":"N/D"'),
   "No audit yet must not appear as empty execution");
@@ -598,6 +598,17 @@ test("NAV row renderer and per-session accordion use the exact same ticker and p
  const src=readFileSync(new URL("../src/operations-audit.mjs",import.meta.url),"utf8");
  assert.ok(src.includes("const sessionTickers=renderSessionTickerList;"));
  assert.ok(src.includes("renderSessionSales(group)"));
+});
+
+test("GS Quant reconciles signed trades and explains the closing purchase of a short position",async()=>{
+ const {gsExitHistory}=await import("../src/operations-audit.mjs");
+ const gs=JSON.parse(readFileSync(new URL("../data/gs-quant-paper.json",import.meta.url),"utf8"));
+ for(const book of Object.values(gs.books))assert.ok(Array.isArray(gsExitHistory(book)));
+ const paperback=gs.books["GS-04"];
+ const pg=gsExitHistory(paperback).find(exit=>exit.date==="2026-11-30"&&exit.ticker==="PG");
+ assert.match(pg.reason,/fuera de la cartera objetivo/);
+ assert.equal(pg.kind,"Apertura simulada");
+ assert.equal(gsExitHistory({...paperback,positions:{PG:1}}),null);
 });
 
 
