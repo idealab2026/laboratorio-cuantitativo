@@ -541,8 +541,9 @@ p{line-height:1.6;text-align:justify;text-align-last:left;hyphens:auto}p.lead{co
 
 
 /* MIDAS: one sticky product navigation at the top, without the former corporate bar. */
+:root{--midas-nav-inner-height:68px}
 .midas-topbar{border-bottom:1px solid #dce5ed;background:rgba(255,255,255,.98)}
-.midas-topbar .midas-header-inner{min-height:68px;display:flex;align-items:center;gap:25px;flex-wrap:nowrap}
+.midas-topbar .midas-header-inner{min-height:var(--midas-nav-inner-height);display:flex;align-items:center;gap:25px;flex-wrap:nowrap}
 .midas-header-brand{flex:0 0 auto;text-decoration:none;color:#0b2447;font:850 1.2rem/1 system-ui,sans-serif;letter-spacing:-.04em;white-space:nowrap}
 .midas-header-brand:hover{color:#345e86}
 .midas-topbar .midas-header-menu{flex:1;min-width:0;display:flex;justify-content:flex-end;gap:4px;margin:0;padding:7px 0;border:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;white-space:nowrap}
@@ -823,8 +824,16 @@ p{line-height:1.6;text-align:justify;text-align-last:left;hyphens:auto}p.lead{co
 }
 
 
-/* Thesis table with a compact issuer column and horizontal scrolling on mobile. */
-.thesis-public-table{max-width:100%;overflow-x:auto}
+/* Keep the thesis header visible while the table scrolls horizontally on narrow screens. */
+.thesis-public-table{max-width:100%;max-height:70vh;max-height:70dvh;overflow:auto}
+.thesis-public-table thead th{box-shadow:inset 0 -1px var(--line)}
+/* When all columns fit, use page scrolling and pin the header below the navigation. */
+@media(min-width:1280px){
+  @supports(overflow:clip){
+    .thesis-public-table{max-height:none;overflow:clip}
+    .thesis-public-table thead th{top:calc(var(--midas-nav-inner-height) + 1px)}
+  }
+}
 .thesis-public-table table{table-layout:fixed;width:100%;min-width:1170px;font:500 .73rem/1.4 system-ui,sans-serif}
 .thesis-public-table td,.thesis-public-table th{
  padding:8px 8px;min-width:0;max-width:none;vertical-align:middle;
