@@ -1,4 +1,4 @@
-import {renderThesisDocumentArchive} from "./public-theses.mjs?v=9445c405b3ba";
+import {renderThesisDocumentArchive} from "./public-theses.mjs?v=20261206a113";
 import {renderCanonicalSource,renderExplanatoryCharts,renderFocusList} from "./thesis-insights.mjs?v=7184e91073c5";
 import {renderFinancialSankey} from "./financial-sankey.mjs?v=8703c77268d8";
 /* IDEA LAB / MIDAS — one editorial renderer for every public investment thesis.
