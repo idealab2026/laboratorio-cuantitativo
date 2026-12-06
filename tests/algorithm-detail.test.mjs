@@ -1445,3 +1445,14 @@ test("GS Quant journal URL is explicitly permitted by the production CSP",()=>{
  assert.ok(connect.includes(url),"GS Quant journal blocked by production CSP");
  assert.ok(!connect.includes("*")&&!connect.includes("https://raw.githubusercontent.com"),"Do not broaden CSP to arbitrary raw content");
 });
+
+test("Competition table keeps a desktop sticky header and the thesis zebra pattern",()=>{
+ const css=readFileSync(new URL("../styles.css",import.meta.url),"utf8");
+ const index=readFileSync(new URL("../index.html",import.meta.url),"utf8");
+ assert.ok(css.includes(".full-competition-table tbody tr:nth-child(odd)>td{background:#edf2f7}"));
+ assert.ok(css.includes(".full-competition-table tbody tr:nth-child(even)>td{background:#fff}"));
+ assert.ok(css.includes(".full-competition-table thead th{position:sticky;top:calc(var(--midas-nav-inner-height,68px) + 1px)"));
+ assert.ok(css.includes(".full-competition-table{overflow:visible}"));
+ assert.ok(css.includes(".full-competition-table thead{display:none}"),"Preserve narrow-screen cards");
+ assert.ok(index.includes("./styles.css?v=20261206-competition-sticky"));
+});

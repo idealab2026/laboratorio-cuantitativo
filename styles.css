@@ -1475,3 +1475,20 @@ a.thesis-issuer-identity:hover .thesis-issuer-name{text-decoration:underline}
 @media(max-width:700px){.thesis-public-table tbody tr{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* Experimental assistant intentionally disabled until validation is complete. */
 .ai-launcher[hidden],.ai-panel[hidden]{display:none!important}
+
+/* Competition: match the thesis zebra pattern, keeping page-scroll headers below the sticky navigation. */
+.full-competition-table tbody tr:nth-child(odd)>td{background:#edf2f7}
+.full-competition-table tbody tr:nth-child(even)>td{background:#fff}
+.full-competition-table tbody tr:hover>td,.full-competition-table tbody tr:focus-within>td{background:#e2ebf5}
+@media(min-width:1051px){
+ .full-competition-table{overflow:visible}
+ .full-competition-table table{min-width:0;border-collapse:separate;border-spacing:0}
+ .full-competition-table thead th{position:sticky;top:calc(var(--midas-nav-inner-height,68px) + 1px);z-index:5;background:#f5f8fa;box-shadow:0 1px 0 var(--line)}
+ .full-competition-table thead th.comparison-header:hover,.full-competition-table thead th.comparison-header:focus-within{z-index:8}
+}
+@media(max-width:1050px){
+ .full-competition-table .competition-row:nth-child(odd){background:#edf2f7}
+ .full-competition-table .competition-row:nth-child(even){background:#fff}
+ .full-competition-table .competition-row>td{background:transparent}
+ .full-competition-table .competition-row:hover,.full-competition-table .competition-row:focus-within{background:#e2ebf5}
+}
