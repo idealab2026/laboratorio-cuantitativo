@@ -435,6 +435,8 @@ def report_pdf(record, extra, target, financial=None):
     para(" · ".join(filter(None,[record.get("market"),status,version,
                                  "Estudio "+study_date if study_date else None,
                                  "Edición "+edition_date if edition_date and edition_date!=study_date else None])),"subtitle")
+    if record.get("businessActivity"):
+        para(record["businessActivity"])
     heading("1. Resumen para el comité")
     para(editorial.get("opening") or record.get("summary") or "El resumen está pendiente en el expediente público.")
     reference = record.get("referencePrice")
