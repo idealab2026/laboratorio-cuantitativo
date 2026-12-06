@@ -464,20 +464,40 @@ def financial_summary(period, source, s):
 DOCUMENT_CATEGORIES = (("quarterly","Trimestrales"),("annual","Anuales"),("half-year","Semestrales"),("transcript","Transcripciones"),("earnings","Resultados"),("presentation","Presentaciones"),("other","Otros"))
 
 def official_document_groups(theses,ticker):
-    """Use only the same approved file identifiers and types as the web table."""
-    entries=theses.get("official_documents",{}).get("records",{}).get(ticker,[])
+    """Use the same approved documents and representations as the web renderer."""
+    inventory=theses.get("official_documents",{}).get("records",{})
+    entries=inventory.get(ticker,[])
     types=theses.get("official_document_types",{})
     grouped={key:[] for key,_ in DOCUMENT_CATEGORIES}
     seen=set()
+    variants=set()
+    original_ids={item["drive_id"] for docs in inventory.values() for item in docs}
+    valid_fields=({"title","drive_id"},{"title","drive_id","format"},{"title","drive_id","format","pdf_drive_id"})
+    formats=(("pdf","PDF · lectura"),("html","HTML · originales"),("txt","TXT · anexos y envíos completos"),(None,"Formato no identificado"))
+    by_format={fmt:{key:[] for key,_ in DOCUMENT_CATEGORIES} for fmt,_ in formats}
     if not isinstance(entries,list) or len(entries)>250:
         raise ValueError("Invalid document inventory")
     for item in entries:
         title=item.get("title","")
         file_id=item.get("drive_id","")
-        if set(item)!={"title","drive_id"} or not isinstance(title,str) or not title.strip() or len(title)>180 or BAD_SOURCE.search(title) or re.search(r"[@<>\x00-\x1f]",title) or not isinstance(file_id,str) or not re.fullmatch(r"[A-Za-z0-9_-]{20,100}",file_id) or file_id in seen or types.get(file_id) not in grouped:
+        if set(item) not in valid_fields or not isinstance(title,str) or not title.strip() or len(title)>180 or BAD_SOURCE.search(title) or re.search(r"[@<>\x00-\x1f]",title) or not isinstance(file_id,str) or not re.fullmatch(r"[A-Za-z0-9_-]{20,100}",file_id) or file_id in seen or types.get(file_id) not in grouped:
             raise ValueError("Unsafe document inventory")
+        fmt=item.get("format")
+        if "format" in item and fmt not in ("pdf","html","txt"):
+            raise ValueError("Unsafe document format")
         seen.add(file_id)
-        grouped[types[file_id]].append(item)
+        category=types[file_id]
+        grouped[category].append(item)
+        by_format[fmt][category].append(item)
+        if "pdf_drive_id" in item:
+            variant=item["pdf_drive_id"]
+            if fmt!="html" or not isinstance(variant,str) or not re.fullmatch(r"[A-Za-z0-9_-]{20,100}",variant) or variant in original_ids or variant in variants:
+                raise ValueError("Unsafe PDF representation")
+            variants.add(variant)
+            by_format["pdf"][category].append({**item,"drive_id":variant,"format":"pdf"})
+    if any("format" in item for item in entries):
+        return [(label+" / "+category_label,by_format[fmt][key]) for fmt,label in formats
+                for key,category_label in DOCUMENT_CATEGORIES if by_format[fmt][key]]
     return [(label,grouped[key]) for key,label in DOCUMENT_CATEGORIES if grouped[key]]
 
 def report_pdf(record, extra, target, financial=None, document_groups=None):
