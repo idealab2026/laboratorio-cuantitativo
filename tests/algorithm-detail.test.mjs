@@ -57,8 +57,13 @@ test("All catalogue entries, research proposals and GS details have a plain-lang
  const proposals=JSON.parse(readFileSync(new URL("../data/strategy-candidates.json",import.meta.url),"utf8"));
  const gs=JSON.parse(readFileSync(new URL("../data/gs-quant-paper.json",import.meta.url),"utf8"));
  const slots=[...roster.entries.map(row=>row.slot),...proposals.candidates.map(row=>row.id),...Object.keys(gs.books)];
- for(const slot of slots)assert.notEqual(algorithmIntroduction(slot),"",slot);
- assert.equal(algorithmIntroduction("IL-999"),"");
+ for(const slot of slots){
+  const paragraphs=algorithmIntroduction(slot);
+  assert.ok(paragraphs.length>0,slot);
+  assert.ok(paragraphs.every(paragraph=>typeof paragraph==="string"&&paragraph.trim()),slot);
+ }
+ assert.equal(algorithmIntroduction("IL-012").length,3);
+ assert.deepEqual(algorithmIntroduction("IL-999"),[]);
 });
 
 test("Leader comes only from validated archived paper NAV and is independently sorted descending",()=>{
