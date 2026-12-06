@@ -314,3 +314,19 @@ test("Shared thesis typography uses full-width justified prose and preserves exp
  assert.match(css,/\.thesis-report-scenario-grid\{display:grid;grid-template-columns:minmax\(0,5fr\) minmax\(0,6fr\)/);
  assert.match(css,/\.thesis-source-risk-cards>:last-child:nth-child\(odd\)\{grid-column:1\/-1\}/);
 });
+
+
+test("NAUT distinguishes instrument development, current analysis services and planned recurring consumables",()=>{
+ const record=theses.records.find(row=>row.ticker==="NAUT");
+ const report=full.get("NAUT");
+ for(const source of [record.businessActivity,report.source_text]){
+  assert.match(source,/desarrolla instrumentos y reactivos/);
+  assert.match(source,/en fase precomercial, realiza análisis para terceros/);
+  assert.match(source,/venta de instrumentos Voyager con ingresos recurrentes/);
+ }
+ assert.match(record.editorial.business,/Actividad actual:/);
+ assert.match(record.editorial.business,/Modelo comercial previsto:/);
+ const html=renderThesisReport(record,report);
+ assert.match(html,/Actividad actual:/);
+ assert.match(html,/Modelo comercial previsto:/);
+});
