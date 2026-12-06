@@ -90,11 +90,13 @@ test("Import surface excludes external telemetry and uses an origin-constrained 
 test("Reviewed historical research is rendered without inventing absent values or accepting private links",async()=>{
  const {verifyPublicTheses,publicResearchRows,publicThesisCsv,publicThesisTableRows}=await import("../src/public-theses.mjs");
  const doc=JSON.parse(readFileSync(new URL("../data/public-theses.json",import.meta.url),"utf8"));
- assert.deepEqual(verifyPublicTheses(doc),{count:26,withCagr:10,withPrice:7});
+ assert.deepEqual(verifyPublicTheses(doc),{count:26,withCagr:11,withPrice:7});
  const records=new Map(doc.records.map(r=>[r.ticker,r])),rows=publicResearchRows([],records);
  assert.equal(rows.length,26);assert.equal(publicThesisCsv(rows,records,new Map()).length,27);
  const html=publicThesisTableRows(rows,records,new Map(),"MSFT");
  assert.equal((html.match(/<tr /g)||[]).length,26);
+ const nautRow=html.match(/<tr [^>]+data-issuer-id="NAUT"[^>]*>.*?<\/tr>/)?.[0]||"";
+ assert.match(nautRow,/<td class="number">-100,00 %<\/td><td class="number">0,00 USD<\/td><td class="number">0,00 USD<\/td>/);
  assert.match(html.match(/<tr [^>]+data-issuer-id="NVEC"[^>]*>.*?<\/tr>/)?.[0]||"",/Histórica · objetivos aproximados/);
  assert.equal((html.match(/href="https:\/\/www\.tradingview\.com\/symbols\//g)||[]).length,26);
  assert.equal(publicResearchRows([],records,{query:"Caterpillar"})[0].issuer.ticker,"CAT");

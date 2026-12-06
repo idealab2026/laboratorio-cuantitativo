@@ -215,7 +215,18 @@ class ThesisPDFTests(unittest.TestCase):
                     drawings.clear()
                     mod.report_pdf(record,approved.get(ticker),Path(d)/(ticker+".pdf"),financial_by_ticker.get(ticker))
                     targets=[mod.numeric(record.get(key)) for key in ("bearTarget","baseTarget","bullTarget")]
-                    expected_figures=figures if all(targets) else figures[:1] if any(targets) else []
+                    expected_figures=figures[:1] if any(targets) else []
+                    if all(targets):
+                        positive=[label for label,key in (("Bajista","bearTarget"),("Central","baseTarget"),("Alcista","bullTarget"))
+                                  if record[key]>0]
+                        if positive:
+                            title,_,note=figures[1]
+                            expected_figures.append((title,positive,note))
+                        expected_figures.append(figures[2])
+                        title,labels,note=figures[3]
+                        if record["priceFor15"]==0:
+                            note="Si el objetivo central es cero, ningún precio positivo permite alcanzar el 15 % anual."
+                        expected_figures.append((title,labels,note))
                     self.assertEqual(len(drawings),len(expected_figures))
                     for (title,prefixes,note),(page,labels) in zip(expected_figures,drawings):
                         self.assertEqual(text_pages.get(title),[page],title)

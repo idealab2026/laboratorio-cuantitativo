@@ -166,17 +166,18 @@ def accumulated_chart(record):
 
 def entry_chart(record):
     ref,threshold=record.get("referencePrice"),record.get("priceFor15")
-    if not numeric(ref) or ref<=0 or not numeric(threshold) or threshold<=0:return None
+    if not numeric(ref) or ref<=0 or not numeric(threshold) or threshold<0:return None
     vals=[("Referencia histórica",ref,"#b28d4e"),("Umbral P15",threshold,"#1a4674")]
     base=record.get("baseTarget")
-    if numeric(base) and base>0:vals.append(("Base FY2031",base,"#168c7b"))
+    if numeric(base) and base>=0:vals.append(("Base FY2031",base,"#168c7b"))
     mx=max(x for _,x,_ in vals)*1.15
     dr=Drawing(485,150)
     for i,(label,value,color) in enumerate(vals):
         y=109-i*45
         dr.add(String(9,y+8,label,fontName=FONT_BOLD,fontSize=7.8,fillColor=NAVY))
         right=125+270*value/mx
-        dr.add(Rect(125,y,270*value/mx,25,fillColor=colors.HexColor(color),strokeColor=None,rx=3,ry=3))
+        if value>0:
+            dr.add(Rect(125,y,270*value/mx,25,fillColor=colors.HexColor(color),strokeColor=None,rx=3,ry=3))
         dr.add(String(min(right+9,460),y+9,amount(value,record.get("currency") or "USD"),
                       fontName=FONT,fontSize=7.8,fillColor=NAVY))
     return dr
@@ -284,7 +285,8 @@ def pipe_table_tokens(lines, start):
         cells = [cell.strip() for cell in line[1:-1].split("|")]
         if not 2 <= len(cells) <= 6 or not all(cells) or (rows and len(cells) != len(rows[0])):
             break
-        rows.append(cells)
+        if not (len(rows) == 1 and all(re.fullmatch(r":?-{3,}:?", cell) for cell in cells)):
+            rows.append(cells)
         end += 1
     return (end, [("table", rows)]) if len(rows) >= 2 else None
 
@@ -479,7 +481,11 @@ def report_pdf(record, extra, target, financial=None):
         story.extend(financial_items)
     if editorial.get("financial"):
         para(editorial["financial"])
-    if not period:
+    official_filings = (extra or {}).get("official_filings", [])
+    if official_filings:
+        para("Documentación oficial", "minor")
+        story.extend(reference_link(source, s) for source in official_filings)
+    elif not period:
         story.extend(financial_items)
     heading("4. Hipótesis y catalizadores")
     for item in editorial.get("drivers") or editorial_items((extra or {}).get("drivers") or record.get("drivers") or "Pendiente de documentar"):
@@ -503,11 +509,14 @@ def report_pdf(record, extra, target, financial=None):
         para(editorial["valuation"])
     if has_targets:
         para("La tasa anual compuesta (CAGR) es el cambio medio anual equivalente entre la referencia histórica y el objetivo. Los escenarios representan hipótesis del estudio.")
+        entry_note = "El umbral indica qué precio de partida daría ese retorno si se alcanza el objetivo."
+        if record.get("priceFor15") == 0:
+            entry_note = "Si el objetivo central es cero, ningún precio positivo permite alcanzar el 15 % anual."
         figures = [
             ("Precios por escenario para 2031",chart,None),
             ("Trayectorias matemáticas 2026–2031",trajectory_chart,"La interpolación ilustra un camino constante entre los dos extremos."),
             ("Retorno acumulado del precio en cinco años",accumulated_chart,"Compara el objetivo con el precio histórico y excluye dividendos."),
-            ("Referencia, umbral del 15 % y escenario central",entry_chart,"El umbral indica qué precio de partida daría ese retorno si se alcanza el objetivo."),
+            ("Referencia, umbral del 15 % y escenario central",entry_chart,entry_note),
         ]
         for label,figure_fn,footnote in figures if complete_targets else figures[:1]:
             graph=figure_fn(record)
@@ -523,7 +532,8 @@ def report_pdf(record, extra, target, financial=None):
                 documented = rate==.15 and numeric(record.get("priceFor15"))
                 value = record["priceFor15"] if documented else record["baseTarget"]/((1+rate)**5)
                 thresholds.append((str(int(rate*100))+" %",amount(value,cc),
-                                   "Expediente original" if documented else "Cálculo ilustrativo"))
+                                   "Límite matemático" if value == 0 else
+                                   "Umbral del estudio" if documented else "Cálculo ilustrativo"))
             story.append(report_table(["TASA ANUAL","PRECIO TEÓRICO","ORIGEN"],thresholds,s))
     elif not cases:
         para("El expediente público carece de precios objetivo y tasas anuales acreditadas para 2031.","small")
