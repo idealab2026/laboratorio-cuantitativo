@@ -395,3 +395,12 @@ test("All complete reports distribute every source line and preserve every origi
  assert.match(section("monitoring"),/Validación económica/);
  assert.throws(()=>partitionThesisResearch({...full.get("NAUT"),section_layout:[["business","nonexistent"]]}));
 });
+
+
+test("NAUT summary and final conclusion retain the extraordinary sensitivity after research integration",()=>{
+ const row=theses.records.find(r=>r.ticker==="NAUT"),html=renderThesisReport(row,full.get("NAUT"));
+ const section=id=>{const start=html.indexOf('id="report-'+id+'">');const end=html.indexOf('<section class="thesis-report-section"',start+1);return html.slice(start,end<0?undefined:end);};
+ for(const id of ["summary","conclusion"]){for(const term of ["5,807 USD","+18,16 %","500 MUSD","37,75 %"])assert.ok(section(id).includes(term),id+" missing "+term);}
+ for(const term of ["SEEDS","Quantum-Si","Portal Biotech","29,322","2,858 USD","772,471","reórdenes","2028–2029","no previsiones estadísticas"])assert.ok(section("conclusion").includes(term),term);
+ assert.deepEqual([row.bearTarget,row.baseTarget,row.bullTarget,row.extraordinaryTarget],[0,0.276,1.022,5.807]);
+});

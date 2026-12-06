@@ -301,5 +301,24 @@ class ThesisPDFTests(unittest.TestCase):
         self.assertLess(drawn.index("Valoración y escenarios"),drawn.index("Conclusión de inversión"))
         self.assertTrue(any("772,471" in text for text in drawn))
 
+    def test_naut_summary_and_final_conclusion_include_extraordinary_case(self):
+        records,approved=mod.verify(self.theses,self.reports)
+        row=next(x for x in records if x["ticker"]=="NAUT")
+        drawn=[]
+        draw=mod.Paragraph.drawOn
+        def capture(paragraph,canvas,*args,**kwargs):
+            drawn.append(paragraph.getPlainText())
+            return draw(paragraph,canvas,*args,**kwargs)
+        with tempfile.TemporaryDirectory() as d,patch.object(mod.Paragraph,"drawOn",capture):
+            mod.report_pdf(row,approved["NAUT"],Path(d)/"NAUT.pdf")
+        summary=" ".join(drawn[drawn.index("Resumen"):drawn.index("Negocio y ventajas competitivas")])
+        conclusion=" ".join(drawn[drawn.index("Conclusión de inversión"):])
+        for section in (summary,conclusion):
+            for term in ("5,807 USD","+18,16 %","500 MUSD","37,75 %"):
+                self.assertIn(term,section)
+        for term in ("SEEDS","Quantum-Si","Portal Biotech","29,322","2,858 USD","772,471","reórdenes"):
+            self.assertIn(term,conclusion)
+        self.assertEqual((row["bearTarget"],row["baseTarget"],row["bullTarget"],row["extraordinaryTarget"]),(0,0.276,1.022,5.807))
+
 if __name__=="__main__":
     unittest.main()
