@@ -166,17 +166,18 @@ def accumulated_chart(record):
 
 def entry_chart(record):
     ref,threshold=record.get("referencePrice"),record.get("priceFor15")
-    if not numeric(ref) or ref<=0 or not numeric(threshold) or threshold<=0:return None
+    if not numeric(ref) or ref<=0 or not numeric(threshold) or threshold<0:return None
     vals=[("Referencia histórica",ref,"#b28d4e"),("Umbral P15",threshold,"#1a4674")]
     base=record.get("baseTarget")
-    if numeric(base) and base>0:vals.append(("Base FY2031",base,"#168c7b"))
+    if numeric(base) and base>=0:vals.append(("Base FY2031",base,"#168c7b"))
     mx=max(x for _,x,_ in vals)*1.15
     dr=Drawing(485,150)
     for i,(label,value,color) in enumerate(vals):
         y=109-i*45
         dr.add(String(9,y+8,label,fontName=FONT_BOLD,fontSize=7.8,fillColor=NAVY))
         right=125+270*value/mx
-        dr.add(Rect(125,y,270*value/mx,25,fillColor=colors.HexColor(color),strokeColor=None,rx=3,ry=3))
+        if value>0:
+            dr.add(Rect(125,y,270*value/mx,25,fillColor=colors.HexColor(color),strokeColor=None,rx=3,ry=3))
         dr.add(String(min(right+9,460),y+9,amount(value,record.get("currency") or "USD"),
                       fontName=FONT,fontSize=7.8,fillColor=NAVY))
     return dr
@@ -508,11 +509,14 @@ def report_pdf(record, extra, target, financial=None):
         para(editorial["valuation"])
     if has_targets:
         para("La tasa anual compuesta (CAGR) es el cambio medio anual equivalente entre la referencia histórica y el objetivo. Los escenarios representan hipótesis del estudio.")
+        entry_note = "El umbral indica qué precio de partida daría ese retorno si se alcanza el objetivo."
+        if record.get("priceFor15") == 0:
+            entry_note = "Si el objetivo central es cero, ningún precio positivo permite alcanzar el 15 % anual."
         figures = [
             ("Precios por escenario para 2031",chart,None),
             ("Trayectorias matemáticas 2026–2031",trajectory_chart,"La interpolación ilustra un camino constante entre los dos extremos."),
             ("Retorno acumulado del precio en cinco años",accumulated_chart,"Compara el objetivo con el precio histórico y excluye dividendos."),
-            ("Referencia, umbral del 15 % y escenario central",entry_chart,"El umbral indica qué precio de partida daría ese retorno si se alcanza el objetivo."),
+            ("Referencia, umbral del 15 % y escenario central",entry_chart,entry_note),
         ]
         for label,figure_fn,footnote in figures if complete_targets else figures[:1]:
             graph=figure_fn(record)
