@@ -1,0 +1,265 @@
+{
+  "schema_version": 1,
+  "status": "machine_first_pass",
+  "reviewed_at_utc": "2026-12-06T22:43:36.149308+00:00",
+  "source_identity": "Buy The Dip YouTube channel",
+  "transport": {
+    "kind": "official_podcast_mirror",
+    "provider": "iVoox",
+    "guid": "https://www.ivoox.com/148455026",
+    "published_date": "2025-05-25",
+    "youtube_video_id": "y-YiTA6ZApA",
+    "match_score": 1.0,
+    "audio_bytes_processed_transiently": 26899017
+  },
+  "models": {
+    "asr": {
+      "language": "es",
+      "language_probability": 1.0,
+      "duration_seconds": 3362.2726875,
+      "word_count": 8865,
+      "segment_count": 526,
+      "model": "small"
+    },
+    "semantic": {
+      "repo": "Qwen/Qwen3-4B-GGUF",
+      "file": "Qwen3-4B-Q4_K_M.gguf"
+    }
+  },
+  "metadata": {
+    "video_id": "y-YiTA6ZApA",
+    "youtube_url": "https://www.youtube.com/watch?v=y-YiTA6ZApA",
+    "title": "¿En qué PAÍSES INVERTIR? | BUY THE DIP PODCAST",
+    "category": "company_or_theme",
+    "guest_likely": false,
+    "podcast_guid": "https://www.ivoox.com/148455026",
+    "published_date": "2025-05-25",
+    "source": "official_podcast_mirror",
+    "match_score": 1.0
+  },
+  "analysis": {
+    "episode_summary": "El episodio discute la importancia de los índices de libertad económica y corrupción en la toma de decisiones de inversión, analizando países como Singapur, Suiza, Irlanda, Nueva Zelanda, Estonia, Luxemburgo, Países Bajos, Dinamarca, Suecia, Finlandia, Noruega, Alemania, Corea del Sur y otros, destacando su impacto en la rentabilidad y el riesgo. Se sugiere una diversificación geográfica y sectorial, enfocándose en países con altos niveles de libertad económica y corrupción para maximizar el potencial de retorno. Se menciona que España ocupa el puesto 51 en el índice de libertad económica, lo que sugiere un alto nivel de riesgo para inversiones en ese país. El análisis también aborda la tasa de ahorro, la inversión en fondos de pensiones y la percepción de felicidad, resaltando diferencias significativas entre Estados Unidos, Suecia, Finlandia y España. Se destaca Suiza como un país seguro, con un sistema político eficiente, una economía libre y una neutralidad internacional, resaltando su estabilidad y estabilidad financiera. Se menciona la alta densidad de empresas cotizadas por cápita y su atractivo para inversiones a largo plazo, aunque se señalan desafíos como la burocracia, la adaptación cultural y la necesidad de integración. También se describe cómo decisiones políticas en América Latina, como la paralización de una mina de cobre en Panamá en 2023, pueden tener un impacto inmediato en la valoración de empresas y la percepción de los inversores, afectando el PIB, los puestos de trabajo y la confianza en el gobierno. La región muestra una tendencia hacia políticas que pueden mejorar la atracción de capital, aunque con riesgos significativos para la estabilidad económica y social.",
+    "process": {
+      "idea_generation": [],
+      "quality": [],
+      "balance_sheet": [],
+      "valuation": [
+        "El análisis de la tasa de ahorro y la inversión en diferentes países revela diferencias significativas, con Estados Unidos mostrando una tasa de ahorro baja y un menor ahorro comparado con países como Suecia, Finlandia y otros nórdicos, que tienen sistemas más robustos de ahorro y inversión en fondos de pensiones.",
+        "El país tiene una alta densidad de empresas cotizadas por cápita, superando a Estados Unidos, lo que sugiere un atractivo para inversiones a largo plazo.",
+        "El país tiene una alta tasa de ahorro, generando riqueza y estabilidad financiera."
+      ],
+      "cycle_macro": [
+        "El speaker señala que Suiza es neutral en política internacional, ha sobrevivido a dos guerras mundiales, y mantiene una neutralidad que le permite no tomar parte en conflictos, lo que refuerza su estabilidad y seguridad.",
+        "La percepción del gobierno y las políticas económicas influyen en la atracción de capital, como se vio en Panamá y Argentina, donde cambios de gobierno afectaron la valoración de empresas."
+      ],
+      "entry": [
+        "Se sugiere que los inversores deben considerar la diversificación geográfica y sectorial, enfocándose en países con altos niveles de libertad económica y corrupción, como Singapur, Suiza, Irlanda, Nueva Zelanda, Estonia, Luxemburgo, Países Bajos, Dinamarca, Suecia, Finlandia, Noruega, Alemania, Corea del Sur, y otros, para maximizar el potencial de retorno.",
+        "La discusión sobre la corrupción y la percepción de la felicidad en diferentes países sugiere que factores como el ahorro, la inversión y la cultura local son claves para evaluar la viabilidad de una inversión en un país específico."
+      ],
+      "sizing": [
+        "La alta concentración de empresas cotizadas y la cultura de ahorro del país sugieren un mercado estable y atractivo para inversiones."
+      ],
+      "add_hold": [],
+      "exit": [
+        "La mina de cobre en Panamá representaba el 2% del PIB del país, y su cierre afectó a 20-30 mil personas directa e indirectamente."
+      ],
+      "risk": [
+        "Se menciona que España ocupa el puesto 51 en el índice de libertad económica, lo que sugiere un alto nivel de riesgo para inversiones en ese país.",
+        "Cambios políticos en América Latina pueden tener un impacto rápido y significativo en la percepción de los inversores, afectando la valoración de empresas y países."
+      ],
+      "technical": [],
+      "management": [],
+      "mistakes": []
+    },
+    "candidate_rules": [
+      {
+        "rule": "paráfrasis compacta",
+        "scope": "hosts|uncertain_or_guest",
+        "confidence": 0.0,
+        "evidence_timestamps": [],
+        "automation_proxy": "variable/cálculo posible o null",
+        "cross_video_confirmation_required": true
+      }
+    ],
+    "contradictions_or_uncertainties": [],
+    "named_examples": [],
+    "automation_readiness": "medium"
+  },
+  "chunk_evidence": [
+    {
+      "chunk": 1,
+      "evidence": [
+        {
+          "stage": "valuation",
+          "paraphrase": "El podcast discute la importancia de los índices de libertad económica y corrupción en la toma de decisiones de inversión, destacando países como Singapur, Suiza, Irlanda, Nueva Zelanda, Estonia, Luxemburgo, Países Bajos, Dinamarca, Suecia, Finlandia, Noruega, Alemania, Corea del Sur y otros, analizando su impacto en la rentabilidad y el riesgo.",
+          "timestamp": "00:00:44",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Se menciona que España ocupa el puesto 51 en el índice de libertad económica, lo que sugiere un alto nivel de riesgo para inversiones en ese país, mientras que otros países como Corea del Norte, aunque con un ranking bajo, son considerados potenciales oportunidades de inversión debido a su régimen político.",
+          "timestamp": "00:05:02",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Se sugiere que los inversores deben considerar la diversificación geográfica y sectorial, enfocándose en países con altos niveles de libertad económica y corrupción, como Singapur, Suiza, Irlanda, Nueva Zelanda, Estonia, Luxemburgo, Países Bajos, Dinamarca, Suecia, Finlandia, Noruega, Alemania, Corea del Sur, y otros, para maximizar el potencial de retorno.",
+          "timestamp": "00:00:44",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El programa de inversión discute la importancia de los índices de libertad económica y corrupción en la toma de decisiones de inversión, analizando países con altos niveles de libertad económica como Singapur, Suiza, Irlanda, Nueva Zelanda, Estonia, Luxemburgo, Países Bajos, Dinamarca, Suecia, Finlandia, Noruega, Alemania, Corea del Sur y otros, destacando su impacto en la rentabilidad y el riesgo. Se sugiere una diversificación geográfica y sectorial, enfocándose en países con altos niveles de libertad económica y corrupción para maximizar el potencial de retorno, aunque se menciona que España ocupa el puesto 51 en el índice de libertad económica, lo que sugiere un alto nivel de riesgo para inversiones en ese país."
+    },
+    {
+      "chunk": 2,
+      "evidence": [
+        {
+          "stage": "valuation",
+          "paraphrase": "El análisis de la tasa de ahorro y la inversión en diferentes países revela diferencias significativas, con Estados Unidos mostrando una tasa de ahorro baja y un menor ahorro comparado con países como Suecia, Finlandia y otros nórdicos, que tienen sistemas más robustos de ahorro y inversión en fondos de pensiones.",
+          "timestamp": "00:14:07",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "El índice de felicidad sugiere que países como Suecia, Dinamarca y Finlandia están en el top 5, mientras que España ocupa el puesto 36, lo que refleja diferencias culturales y sociales que podrían influir en la percepción de riesgo y bienestar.",
+          "timestamp": "00:19:14",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "La discusión sobre la corrupción y la percepción de la felicidad en diferentes países sugiere que factores como el ahorro, la inversión y la cultura local son claves para evaluar la viabilidad de una inversión en un país específico.",
+          "timestamp": "00:23:22",
+          "scope": "hosts",
+          "confidence": 0.0
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento analiza la tasa de ahorro, la inversión en fondos de pensiones y la percepción de felicidad en diferentes países, destacando diferencias significativas entre Estados Unidos, Suecia, Finlandia y España. Se menciona que países nórdicos tienen sistemas más robustos de ahorro y inversión, mientras que España ocupa una posición relativamente baja en el índice de felicidad. Estas diferencias se atribuyen a factores culturales, económicos y sociales que influyen en la viabilidad y el riesgo de una inversión en un país específico."
+    },
+    {
+      "chunk": 3,
+      "evidence": [
+        {
+          "stage": "risk",
+          "paraphrase": "El speaker menciona que Suiza es un país extremadamente seguro, con un sistema de justicia y seguridad que parece patio de colegio, y que no tiene colapso demográfico, con población en aumento por inmigración controlada.",
+          "timestamp": "00:30:00",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "El speaker destaca que Suiza es la segunda economía más libre del mundo, con impuestos federales y cantonales al cero por ciento, y una tasa de ahorro muy alta, generando riqueza y estabilidad financiera.",
+          "timestamp": "00:29:40",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "El speaker señala que Suiza es neutral en política internacional, ha sobrevivido a dos guerras mundiales, y mantiene una neutralidad que le permite no tomar parte en conflictos, lo que refuerza su estabilidad y seguridad.",
+          "timestamp": "00:34:33",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento destaca características clave de Suiza como un país seguro, con un sistema político eficiente, una economía libre y una neutralidad internacional, resaltando su estabilidad y estabilidad financiera. Se mencionan aspectos como la baja corrupción, la alta tasa de ahorro, la neutralidad política y la seguridad del país, lo que contribuye a su valoración como un destino de inversión y residencia."
+    },
+    {
+      "chunk": 4,
+      "evidence": [
+        {
+          "stage": "valuation",
+          "paraphrase": "El país tiene una alta densidad de empresas cotizadas por cápita, superando a Estados Unidos, lo que sugiere un atractivo para inversiones a largo plazo.",
+          "timestamp": "00:36:34",
+          "scope": "hosts",
+          "confidence": 0.8
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "La falta de recursos naturales y la necesidad de adaptación cultural pueden ser desafíos para inversores extranjeros.",
+          "timestamp": "00:36:45",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.6
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "La burocracia y la dificultad para obtener la nacionalidad son barreras para la integración de inversores extranjeros.",
+          "timestamp": "00:39:43",
+          "scope": "hosts",
+          "confidence": 0.7
+        },
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "El cambio de tendencia en Argentina y otros países latinoamericanos puede atraer capital extranjero, creando oportunidades de inversión.",
+          "timestamp": "00:42:03",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.5
+        },
+        {
+          "stage": "sizing",
+          "paraphrase": "La alta concentración de empresas cotizadas y la cultura de ahorro del país sugieren un mercado estable y atractivo para inversiones.",
+          "timestamp": "00:36:34",
+          "scope": "hosts",
+          "confidence": 0.7
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis destaca la alta densidad de empresas cotizadas por cápita y su atractivo para inversiones a largo plazo, aunque menciona desafíos como la burocracia, la adaptación cultural y la necesidad de integración. También se señala un posible cambio de tendencia en países latinoamericanos que podría atraer capital extranjero, lo que sugiere oportunidades de inversión, aunque con barreras para inversores extranjeros."
+    },
+    {
+      "chunk": 5,
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "Una empresa de Panamá cerró una mina de cobre en 2023 por problemas constitucionales, lo que provocó una caída del 70% en su valoración.",
+          "timestamp": "00:48:14",
+          "scope": "hosts",
+          "confidence": 0.8
+        },
+        {
+          "stage": "exit",
+          "paraphrase": "La mina de cobre en Panamá representaba el 2% del PIB del país, y su cierre afectó a 20-30 mil personas directa e indirectamente.",
+          "timestamp": "00:49:42",
+          "scope": "hosts",
+          "confidence": 0.7
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "La decisión política de cerrar la mina provocó una reacción inmediata en los mercados, con una recuperación del 100% de la acción de la empresa en un año.",
+          "timestamp": "00:51:00",
+          "scope": "hosts",
+          "confidence": 0.6
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Cambios políticos en América Latina pueden tener un impacto rápido y significativo en la percepción de los inversores, afectando la valoración de empresas y países.",
+          "timestamp": "00:52:05",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.5
+        },
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "La percepción del gobierno y las políticas económicas influyen en la atracción de capital, como se vio en Panamá y Argentina, donde cambios de gobierno afectaron la valoración de empresas.",
+          "timestamp": "00:52:16",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.4
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento describe cómo decisiones políticas en América Latina, como la paralización de una mina de cobre en Panamá en 2023, pueden tener un impacto inmediato en la valoración de empresas y la percepción de los inversores. Estas decisiones, aunque inicialmente perjudiciales, pueden llevar a cambios políticos y recuperaciones económicas, afectando el PIB, los puestos de trabajo y la confianza en el gobierno. La región muestra una tendencia hacia políticas que pueden mejorar la atracción de capital, aunque con riesgos significativos para la estabilidad económica y social."
+    }
+  ],
+  "copyright_note": "No audio or verbatim transcript is persisted; only derived paraphrases."
+}
