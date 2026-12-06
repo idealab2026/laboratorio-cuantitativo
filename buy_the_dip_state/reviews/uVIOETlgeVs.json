@@ -1,0 +1,502 @@
+{
+  "schema_version": 1,
+  "status": "machine_first_pass",
+  "reviewed_at_utc": "2026-12-06T12:15:07.901863+00:00",
+  "source_identity": "Buy The Dip YouTube channel",
+  "transport": {
+    "kind": "official_podcast_mirror",
+    "provider": "iVoox",
+    "guid": "https://www.ivoox.com/81170532",
+    "published_date": "2022-01-21",
+    "youtube_video_id": "uVIOETlgeVs",
+    "match_score": 1.0,
+    "audio_bytes_processed_transiently": 46858702
+  },
+  "models": {
+    "asr": {
+      "language": "es",
+      "language_probability": 1.0,
+      "duration_seconds": 5857.33225,
+      "word_count": 16200,
+      "segment_count": 2392,
+      "model": "small"
+    },
+    "semantic": {
+      "repo": "Qwen/Qwen3-4B-GGUF",
+      "file": "Qwen3-4B-Q4_K_M.gguf"
+    }
+  },
+  "metadata": {
+    "video_id": "uVIOETlgeVs",
+    "youtube_url": "https://www.youtube.com/watch?v=uVIOETlgeVs",
+    "title": "Invertir en renovables de una manera diferente  | BUY THE DIP PODCAST",
+    "category": "company_or_theme",
+    "guest_likely": false,
+    "podcast_guid": "https://www.ivoox.com/81170532",
+    "published_date": "2022-01-21",
+    "source": "official_podcast_mirror",
+    "match_score": 1.0
+  },
+  "analysis": {
+    "episode_summary": "El episodio discute estrategias de inversión en energías renovables, destacando la importancia de la gestión de proyectos, la rentabilidad a largo plazo, y la diversificación entre activos tangibles y financieros. Se analizan riesgos asociados a la dependencia del gas, la volatilidad de precios energéticos, y la necesidad de una estrategia equilibrada de apalancamiento. Se mencionan oportunidades de inversión en proyectos con rentabilidad del 7%, con garantía real, y la importancia de la sostenibilidad económica y la eficiencia tecnológica. También se aborda el autoconsumo como una solución para reducir dependencia energética, aunque con limitaciones en la disponibilidad de tejados. Se sugiere una diversificación entre renovables, bolsa, cripto y otros, enfocada en activos con impacto local y rentabilidad previsible.",
+    "process": {
+      "idea_generation": [],
+      "quality": [
+        "Se enfatiza la importancia de la ejecución y el manejo del proyecto por parte del promotor, destacando que una buena gestión puede generar una rentabilidad superior a la media del sector."
+      ],
+      "balance_sheet": [],
+      "valuation": [
+        "La rentabilidad esperada para proyectos financiados a 100% equity es del 7%, aunque con deuda se busca una rentabilidad entre el 5% y el 5.5% para inversores, con plazos de 15 años.",
+        "La energía solar es ahora más barata y rentable que hace 15 años, lo que indica una oportunidad de entrada viable en el mercado energético."
+      ],
+      "cycle_macro": [
+        "La integración de renovables y la mejora de la gestión de la demanda permiten una transición hacia un sistema energético más sostenible y eficiente."
+      ],
+      "entry": [
+        "Se sugiere invertir directamente en activos reales, no en promotores, con opciones de inversión local en baleares y proyectos en operación que ya generan ingresos estables durante 3 años."
+      ],
+      "sizing": [
+        "Los proyectos de renovables requieren grandes inversiones, pero la rotación tecnológica y la repotenciación de activos antiguos permiten mantener la sostenibilidad sin sobrecargar el sistema energético."
+      ],
+      "add_hold": [],
+      "exit": [
+        "La tendencia sostenible en renovables implica que empresas grandes podrían adquirir proyectos existentes, asegurando la continuidad de la inversión en activos con tecnología actualizada y eficiencia mejorada."
+      ],
+      "risk": [
+        "Los proyectos de renovables tienen una vida útil de 30 años según el Plan General Contable, pero se considera una hipótesis de inversión de 35 años para mejorar la rentabilidad.",
+        "La dependencia del gas y la limitación de las renovables generan coyunturas de alta volatilidad en el precio de la energía."
+      ],
+      "technical": [],
+      "management": [
+        "La estrategia se enfoca en activos reales con previsibilidad, con un enfoque en proyectos en operación y una rotación tecnológica que mejora la eficiencia y la sostenibilidad del sistema energético."
+      ],
+      "mistakes": [
+        "La inversión en proyectos de renovables puede ser costosa y exige un análisis cuidadoso de múltiplos y tecnología, evitando inversiones en empresas sin un enfoque claro en activos reales y sostenibilidad."
+      ]
+    },
+    "candidate_rules": [
+      {
+        "rule": "paráfrasis compacta",
+        "scope": "hosts|uncertain_or_guest",
+        "confidence": 0.0,
+        "evidence_timestamps": [],
+        "automation_proxy": "variable/cálculo posible o null",
+        "cross_video_confirmation_required": true
+      }
+    ],
+    "contradictions_or_uncertainties": [],
+    "named_examples": [],
+    "automation_readiness": "medium"
+  },
+  "chunk_evidence": [
+    {
+      "chunk": 1,
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "Los ingenieros civiles fundaron FanDin en 2017, cinco años después de constituir la empresa, con un enfoque en renovables y financiación participativa.",
+          "timestamp": "00:00:29",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "FanDin ha financiado 12 operaciones, recaudando 4 millones de euros, con más de 1.000 inversores y 10.000 usuarios, destacando su enfoque en energías renovables y certeza de rentabilidad.",
+          "timestamp": "00:04:44",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "La plataforma destaca en la certeza de rentabilidad de los proyectos renovables, con cobertura de riesgos como fallos técnicos y fluctuaciones del precio de la energía, asegurando estabilidad a largo plazo.",
+          "timestamp": "00:06:18",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El podcast presenta a los fundadores de FanDin, una plataforma de inversión en renovables, que ha operado durante cinco años, recaudando 4 millones de euros con más de 1.000 inversores. Destaca su enfoque en energías renovables, con certeza de rentabilidad y cobertura de riesgos, destacando su enfoque en proyectos con alta estabilidad a largo plazo."
+    },
+    {
+      "chunk": 2,
+      "evidence": [
+        {
+          "stage": "valuation",
+          "paraphrase": "El precio de la energía está ligado al costo del gas, que es la principal variable en la rentabilidad de proyectos de energía renovable.",
+          "timestamp": "00:17:52",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "La escasez de gas y los costos elevados de transporte afectan el precio de la energía, influyendo en la rentabilidad de proyectos de energía renovable.",
+          "timestamp": "00:18:00",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Los proyectos de energía renovable dependen de factores coyunturales como el precio de la energía, que varía según la disponibilidad de recursos como el gas.",
+          "timestamp": "00:18:13",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento discute cómo el precio de la energía en el mercado eléctrico español está influenciado por factores coyunturales, especialmente la disponibilidad y costo del gas, lo que afecta la rentabilidad de proyectos de energía renovable. Se destacan los riesgos asociados a la dependencia del gas y la importancia de la escasez de recursos en la determinación de precios energéticos, lo que impacta en la inversión en tecnologías como la solar y la eólica."
+    },
+    {
+      "chunk": 3,
+      "evidence": [
+        {
+          "stage": "valuation",
+          "paraphrase": "El precio de la energía tiende a ser bajista a largo plazo debido a la creciente integración de renovables, que reducen los costos de generación.",
+          "timestamp": "00:22:00",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "La dependencia del gas y la limitación de las renovables generan coyunturas de alta volatilidad en el precio de la energía.",
+          "timestamp": "00:21:11",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "La integración de renovables y la mejora de la gestión de la demanda permiten una transición hacia un sistema energético más sostenible y eficiente.",
+          "timestamp": "00:27:02",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento analiza la tendencia a largo plazo del precio de la energía, la volatilidad coyuntural causada por la dependencia del gas y la integración de renovables, y la necesidad de innovación en almacenamiento y gestión de demanda para lograr un sistema energético sostenible."
+    },
+    {
+      "chunk": 4,
+      "evidence": [
+        {
+          "stage": "valuation",
+          "paraphrase": "La energía renovable es rentable sin subsidios y su costo ha disminuido significativamente en los últimos años.",
+          "timestamp": "00:31:03",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "La subvención a la energía renovable ha permitido su descenso de costos y aumento de rentabilidad, lo que sugiere un ciclo macro favorable para su desarrollo.",
+          "timestamp": "00:32:01",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "La energía solar es ahora más barata y rentable que hace 15 años, lo que indica una oportunidad de entrada viable en el mercado energético.",
+          "timestamp": "00:31:03",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento destaca la rentabilidad actual de la energía solar sin subsidios, el descenso de costos en los últimos años y el impacto de las subvenciones históricas en su desarrollo. Sugiere que la energía solar es una oportunidad viable para inversiones, con un ciclo macro favorable debido a su reducido costo y alta rentabilidad, lo que apoya una estrategia de entrada en el mercado energético."
+    },
+    {
+      "chunk": 5,
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "Se discuten los costos de reciclaje de palas de aerogeneradores y la rentabilidad de las empresas que lo realizan, destacando que el revalorizar los materiales puede ser más costoso que desecharlos, lo que afecta la sostenibilidad económica de las empresas.",
+          "timestamp": "00:40:05",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Se menciona que las empresas que valorizan los materiales de las palas pueden tener costos elevados que no son rentables, lo que sugiere que la sostenibilidad económica depende de la eficiencia en el reciclaje y la subvención gubernamental.",
+          "timestamp": "00:40:45",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Se señala que las empresas enfrentan riesgos de pérdida de dinero si no pueden hacer el reciclaje rentable, lo que implica que la sostenibilidad económica depende de factores como la subvención, la eficiencia tecnológica y la regulación del mercado.",
+          "timestamp": "00:41:01",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento discute la viabilidad económica del reciclaje de palas de aerogeneradores, destacando que el revalorizar los materiales puede ser más costoso que desecharlos, lo que afecta la sostenibilidad económica de las empresas. Se menciona que la rentabilidad depende de factores como la eficiencia tecnológica, la subvención gubernamental y la regulación del mercado, lo que sugiere que la sostenibilidad económica no es solo un asunto ambiental, sino también financiero."
+    },
+    {
+      "chunk": 6,
+      "evidence": [
+        {
+          "stage": "risk",
+          "paraphrase": "El apalancamiento de los activos en el sector energético implica riesgos de cobertura de deuda y exposición a fluctuaciones de precios de energía, especialmente en proyectos con contratos a largo plazo (PPA) que pueden volverse ineficaces si los precios de mercado caen abruptamente.",
+          "timestamp": "00:51:00",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "La valoración de proyectos energéticos depende de la capacidad de gestión del activo, la eficiencia en la venta de energía y la capacidad de cubrir riesgos financieros, especialmente en contextos donde los contratos a largo plazo (PPA) pueden no ser suficientemente robustos frente a cambios en el mercado eléctrico.",
+          "timestamp": "00:53:10",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "La entrada en el sector energético requiere una estrategia de apalancamiento equilibrada, considerando la exposición a riesgos de mercado, la necesidad de cobertura de deuda a largo plazo (PPA) y la importancia de la gestión de activos para minimizar riesgos de liquidez y deuda no amortizada en los años posteriores a la financiación inicial.",
+          "timestamp": "00:51:40",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento discute la importancia del apalancamiento en proyectos energéticos, destacando riesgos de cobertura de deuda, exposición a fluctuaciones de precios de energía y la necesidad de una gestión eficiente del activo para minimizar riesgos financieros. Se enfatiza la complejidad de los contratos a largo plazo (PPA) y la importancia de una estrategia de apalancamiento equilibrada que considere tanto la valoración de proyectos como la entrada en el mercado energético."
+    },
+    {
+      "chunk": 7,
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "Discusión sobre la importancia de la gestión del desarrollo de proyectos en la rentabilidad y el éxito en el sector energético.",
+          "timestamp": "01:04:34",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Mencionan riesgos asociados a la localización de proyectos, como la falta de infraestructura, el desacuerdo de las comunidades locales y la existencia de yacimientos arqueológicos bajo el terreno.",
+          "timestamp": "01:05:54",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Se destaca que los proyectos financiados por bancos tienen un análisis previo más riguroso, lo que asegura un nivel de viabilidad y rendimiento más estable.",
+          "timestamp": "01:00:40",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "quality",
+          "paraphrase": "Se enfatiza la importancia de la ejecución y el manejo del proyecto por parte del promotor, destacando que una buena gestión puede generar una rentabilidad superior a la media del sector.",
+          "timestamp": "01:01:14",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "sizing",
+          "paraphrase": "Se menciona que los proyectos con activos bancables y financiados por bancos suelen tener un tamaño más grande y un análisis más profundo, lo que contribuye a su éxito.",
+          "timestamp": "01:00:50",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "Se señala que el sector energético renovable es un juego de copy paste, lo que sugiere que la replicación de modelos no garantiza el éxito, y que la calidad del proyecto es más determinante que la replicación.",
+          "timestamp": "01:00:34",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento discute la importancia de la gestión del desarrollo de proyectos en el sector energético, destacando la relación entre la calidad del proyecto, el riesgo asociado a la localización, la financiación bancaria y la rentabilidad. Se menciona que los proyectos financiados por bancos tienen un análisis más riguroso, lo que asegura un nivel de viabilidad más estable. También se resalta la importancia de la ejecución y el manejo del proyecto por parte del promotor, y se señala que el sector energético renovable no es un juego de copy paste, sino que la calidad del proyecto es más determinante que la replicación. Además, se mencionan riesgos asociados a la localización, como la falta de infraestructura, el desacuerdo de las comunidades locales y la existencia de yacimientos arqueológicos bajo el terreno."
+    },
+    {
+      "chunk": 8,
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "El inversor busca proyectos con una rentabilidad de 7% a 100% equity, aunque no puede encontrar palancamiento bancario debido a la tamaño de los proyectos y las normas de los bancos.",
+          "timestamp": "01:08:14",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "La rentabilidad esperada para proyectos financiados a 100% equity es del 7%, pero con deuda se busca una rentabilidad entre el 5% y el 5.5% para inversores, con plazos de 15 años.",
+          "timestamp": "01:08:50",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Los proyectos de renovables tienen una vida útil de 30 años según el Plan General Contable, pero se considera una hipótesis de inversión de 35 años para mejorar la rentabilidad.",
+          "timestamp": "01:13:50",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis de inversión se centra en la rentabilidad de proyectos de renovables, con un enfoque en 100% equity a 7% y posibilidad de deuda con rentabilidades entre el 5% y 5.5%, considerando plazos de 15 años y una vida útil de 30 años según normativas contables, aunque se sugiere una hipótesis de 35 años para optimizar la rentabilidad."
+    },
+    {
+      "chunk": 9,
+      "evidence": [
+        {
+          "stage": "idea_generation",
+          "paraphrase": "La hipótesis de inversión se basa en tres tipos de productos, incluyendo inversiones locales en equity con dividendos privilegiados, bonos a deuda, y proyectos en operación con menor riesgo de construcción.",
+          "timestamp": "01:15:20",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "El sector de renovables está en auge, con activos que se pagan a precios altos, aunque algunos múltiplos son excesivos, pero los proyectos en operación ofrecen rendimientos estables y previsibles.",
+          "timestamp": "01:16:10",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Se sugiere invertir directamente en activos reales, no en promotores, con opciones de inversión local en baleares y proyectos en operación que ya generan ingresos estables durante 3 años.",
+          "timestamp": "01:17:50",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "sizing",
+          "paraphrase": "Los proyectos de renovables requieren grandes inversiones, pero la rotación tecnológica y la repotenciación de activos antiguos permiten mantener la sostenibilidad sin sobrecargar el sistema energético.",
+          "timestamp": "01:21:10",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "exit",
+          "paraphrase": "La tendencia sostenible en renovables implica que empresas grandes podrían adquirir proyectos existentes, asegurando la continuidad de la inversión en activos con tecnología actualizada y eficiencia mejorada.",
+          "timestamp": "01:21:40",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Los activos en operación tienen flujos de caja estables, aunque existen riesgos de pagos anuales inesperados, pero la previsibilidad y la calidad del activo reducen el riesgo general.",
+          "timestamp": "01:17:30",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "technical",
+          "paraphrase": "La inversión en proyectos de renovables requiere análisis de múltiplos, tecnología de almacenamiento, hidrógeno y eficiencia en la demanda, con un enfoque en optimización de la cadena de valor y reducción de costos.",
+          "timestamp": "01:23:20",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "management",
+          "paraphrase": "La estrategia se enfoca en activos reales con previsibilidad, con un enfoque en proyectos en operación y una rotación tecnológica que mejora la eficiencia y la sostenibilidad del sistema energético.",
+          "timestamp": "01:22:10",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "mistake",
+          "paraphrase": "La inversión en proyectos de renovables puede ser costosa y exige un análisis cuidadoso de múltiplos y tecnología, evitando inversiones en empresas sin un enfoque claro en activos reales y sostenibilidad.",
+          "timestamp": "01:23:10",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "other",
+          "paraphrase": "La tendencia de inversión en renovables implica un ciclo de sostenibilidad con rotación tecnológica, optimización de la cadena de valor y un enfoque en proyectos con tecnología actualizada y eficiencia mejorada.",
+          "timestamp": "01:23:30",
+          "scope": "hosts",
+          "confidence": 0.0
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "La estrategia de inversión se basa en tres tipos de productos: inversiones locales en equity con dividendos privilegiados, bonos a deuda, y proyectos en operación con menor riesgo. El sector de renovables está en auge, con activos que se pagan a precios altos, aunque algunos múltiplos son excesivos. Se sugiere invertir directamente en activos reales, no en promotores, con opciones de inversión local en baleares y proyectos en operación que ya generan ingresos estables. Los proyectos requieren grandes inversiones, pero la rotación tecnológica y la repotenciación de activos antiguos permiten mantener la sostenibilidad sin sobrecargar el sistema energético. La tendencia sostenible en renovables implica que empresas grandes podrían adquirir proyectos existentes, asegurando la continuidad de la inversión en activos con tecnología actualizada y eficiencia mejorada. La inversión en proyectos de renovables requiere análisis de múltiplos, tecnología de almacenamiento, hidrógeno y eficiencia en la demanda, con un enfoque en optimización de la cadena de valor y reducción de costos."
+    },
+    {
+      "chunk": 10,
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "Se menciona la importancia del autoconsumo y la necesidad de inversiones a largo plazo, destacando la rentabilidad económica y la independencia energética.",
+          "timestamp": "01:25:00",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        },
+        {
+          "stage": "sizing",
+          "paraphrase": "Se señala que el autoconsumo es una solución viable para reducir dependencia energética y costos, aunque existen limitaciones en la disponibilidad de tejados para su instalación.",
+          "timestamp": "01:26:54",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Se sugiere que el autoconsumo tiene un futuro prometedor debido a su rentabilidad económica y su capacidad para ahorro, aunque se menciona la necesidad de repotenciación de instalaciones existentes.",
+          "timestamp": "01:30:00",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento aborda la importancia del autoconsumo como una solución para la independencia energética y la reducción de costos, destacando su rentabilidad a largo plazo. Se menciona la necesidad de inversiones en infraestructura y repotenciación de instalaciones existentes, así como las limitaciones en la disponibilidad de tejados para su implementación. Se sugiere que el autoconsumo tiene un futuro prometedor, aunque se deben considerar factores como la vida útil de las instalaciones y la regulación del mercado energético."
+    },
+    {
+      "chunk": 11,
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "Decidir qué activos invertir y cuáles no, diversificando entre renovables, bolsa, cripto y otros.",
+          "timestamp": "01:33:20",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Inversión en proyectos con rendimiento anual del 7%, con garantía real y posibilidad de tocar el activo.",
+          "timestamp": "01:34:33",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "sizing",
+          "paraphrase": "Inversión en proyectos con retorno de 5-7% anual, con plazo de 1-2 años, enfocada en activos tangibles y con impacto local.",
+          "timestamp": "01:34:33",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El episodio discute la diversificación en inversiones, destacando proyectos con rendimiento anual del 7%, con garantía real y posibilidad de tocar el activo. Se menciona la importancia de elegir activos tangibles y con impacto local, así como la necesidad de diversificar entre renovables, bolsa, cripto y otros. Se sugiere una segunda parte para explorar proyectos concretos y analizar su viabilidad financiera."
+    }
+  ],
+  "copyright_note": "No audio or verbatim transcript is persisted; only derived paraphrases."
+}
