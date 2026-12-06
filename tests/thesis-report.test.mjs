@@ -330,3 +330,18 @@ test("NAUT distinguishes instrument development, current analysis services and p
  assert.match(html,/Actividad actual:/);
  assert.match(html,/Modelo comercial previsto:/);
 });
+
+
+test("NAUT competitive and AI appendix preserves audited cases and reproduces exceptional sensitivity",()=>{
+ const record=theses.records.find(row=>row.ticker==="NAUT");
+ const report=full.get("NAUT"),html=renderThesisReport(record,report);
+ for(const term of ["130 grupos de proteoformas","Quantum-Si","Portal Biotech","Glyphic","SEEDS","Perceptive","LR-21210","5,807","18,16 %","772,471","29,322","Validación económica"])assert.ok(html.includes(term),term);
+ assert.equal(record.extraordinaryTarget,5.807);
+ assert.equal(record.extraordinaryCagr,18.16);
+ const t=(Date.UTC(2031,11,31)-Date.UTC(2026,11,4))/(86400000*365.2425);
+ const price=(1093.3436611753787-170.26664641912308)/158.9665319264069;
+ assert.equal(Number(price.toFixed(3)),record.extraordinaryTarget);
+ assert.equal(Number(((price/record.referencePrice)**(1/t)*100-100).toFixed(2)),record.extraordinaryCagr);
+ assert.deepEqual([record.bearTarget,record.baseTarget,record.bullTarget],[0,0.276,1.022]);
+ assert.match(report.source_text,/no ha pasado una nueva auditoría independiente/);
+});
