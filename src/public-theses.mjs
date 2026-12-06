@@ -7,7 +7,7 @@ const money=(v,r)=>num(v)?fmt(v)+(r.currency?" "+esc(r.currency):""):"N/D";
 const date=v=>typeof v==="string"&&(/^\d{4}-\d{2}-\d{2}$/.test(v)||v==="");
 const TITLES=["ticker","company","theme","lastReview","studyDate","market","currency","priceDate","earningsRecord","thesisStatus","valuationStatus","summary","drivers","risks"];
 const AMOUNTS=["recordedPrice","referencePrice","bearCagr","baseCagr","bullCagr","bearTarget","baseTarget","bullTarget","priceFor15"];
-const OPTIONAL_FIELDS=new Set(["editorial","referenceDate","targetBasis","businessActivity","classification","briefComment","nextEarningsDate"]);
+const OPTIONAL_FIELDS=new Set(["editorial","referenceDate","targetBasis","businessActivity","classification","briefComment","nextEarningsDate","nextEarningsStatus","nextEarningsReviewedDate","nextEarningsSource","priceReviewedDate","extraordinaryCagr","extraordinaryTarget","extraordinaryNote"]);
 const PRIVATE=/(?:https?:\/\/|[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}|github_pat_|ghp_|refresh_token|private_key|iban)/i;
 const EDITORIAL_TEXT=["opening","business","financial","valuation","monitoring","conclusion"];
 const EDITORIAL_LISTS=["drivers","risks"];
@@ -40,6 +40,11 @@ export function verifyPublicTheses(doc){
    throw Error("Actividad de la empresa no válida");
   for(const key of ["classification","briefComment"]){if(Object.hasOwn(r,key)&&(typeof r[key]!=="string"||!r[key].trim()||r[key].length>220||PRIVATE.test(r[key])))throw Error("Seguimiento no válido");}
   if(Object.hasOwn(r,"nextEarningsDate")&&r.nextEarningsDate!==null&&(!date(r.nextEarningsDate)||!r.nextEarningsDate||!Number.isFinite(Date.parse(r.nextEarningsDate+"T00:00:00Z"))||new Date(r.nextEarningsDate+"T00:00:00Z").toISOString().slice(0,10)!==r.nextEarningsDate))throw Error("Fecha de próximos resultados no válida");
+  for(const key of ["priceReviewedDate","nextEarningsReviewedDate"]){if(Object.hasOwn(r,key)&&(!date(r[key])||!r[key]||!Number.isFinite(Date.parse(r[key]+"T00:00:00Z"))||new Date(r[key]+"T00:00:00Z").toISOString().slice(0,10)!==r[key]))throw Error("Fecha de revisión no válida");}
+  if(Object.hasOwn(r,"priceReviewedDate")&&(!r.referenceDate||!num(r.referencePrice)||r.referenceDate>r.priceReviewedDate||!r.currency))throw Error("Cierre revisado sin referencia válida");
+  if(Object.hasOwn(r,"nextEarningsStatus")&&(!["confirmed","estimated"].includes(r.nextEarningsStatus)||!r.nextEarningsDate||!r.nextEarningsReviewedDate))throw Error("Estado del próximo resultado no válido");
+  for(const key of ["nextEarningsSource","extraordinaryNote"]){if(Object.hasOwn(r,key)&&(typeof r[key]!=="string"||!r[key].trim()||r[key].length>300||PRIVATE.test(r[key])))throw Error("Nota de seguimiento no válida");}
+  if(Object.hasOwn(r,"extraordinaryCagr")&&(!num(r.extraordinaryCagr)||r.extraordinaryCagr< -100||!num(r.extraordinaryTarget)||r.extraordinaryTarget<0||!r.extraordinaryNote))throw Error("Sensibilidad extraordinaria no válida");
   for(const key of TITLES)
    if(r[key]!==null&&(typeof r[key]!=="string"||r[key].length>1100||PRIVATE.test(r[key])))
     throw Error("Contenido de ficha no autorizado");
@@ -142,12 +147,14 @@ export function verifyPublicCloseFeed(doc,allowedTickers,now=Date.now()){
      !Number.isFinite(q.close)||q.close<=0||q.close>1e9||
      !["USD","EUR","GBP","JPY"].includes(q.currency))
    throw Error("Cotización sin fecha, símbolo o valor admisibles");
-  quotes.set(q.ticker,{close:q.close,currency:q.currency,session:q.session});
+  quotes.set(q.ticker,{close:q.close,currency:q.currency,session:q.session,reviewed:doc.collected_at.slice(0,10)});
  }
  return {status:"verified",quotes,source,updatedAt:doc.collected_at};
 }
 
 function nextEarnings(r,day=new Date().toISOString().slice(0,10)){return r?.nextEarningsDate&&r.nextEarningsDate>=day?r.nextEarningsDate:null;}
+const shortDate=d=>d?d.split("-").reverse().join("/"):"";
+function observedPrice(v,verifiedCloses){const q=verifiedCloses.get(v.ticker);if(q)return {...q,kind:"feed"};const r=v.record;if(r?.priceReviewedDate&&num(r.referencePrice)&&r.referenceDate&&r.currency)return {close:r.referencePrice,currency:r.currency,session:r.referenceDate,reviewed:r.priceReviewedDate,kind:"reviewed"};return null;}
 function thesisValues(row,records,local){
  const i=row.issuer,r=records.get(i.ticker),l=local.get(i.ticker),s=row.screen;
  return {ticker:i.ticker,company:r?.company||i.company,market:r?.market||i.market,
@@ -162,13 +169,14 @@ function thesisValues(row,records,local){
   bull:l?l.bull??null:r?r.bullCagr:s?.scenarios.bull.cagrPct??null,
   entry:l?null:r?r.priceFor15:s?.buyPrice15??null,
   target:l?null:r?r.baseTarget:s?.scenarios.base.target??null,
+  extraordinary:r?.extraordinaryCagr??null,
   classification:r?.classification||(l?"Archivo local":s?"Screening exploratorio":"Pendiente de investigación"),comment:r?.briefComment||null,nextEarnings:nextEarnings(r),
   earnings:r?.earningsRecord||null,report:r?.summary?"Sí":s?"Modelo exploratorio":null};
 }
 export function orderedThesisRows(rows,records,local,sort,ascending,verifiedCloses=new Map()){
  const values=new Map(rows.map(row=>{
   const values=thesisValues(row,records,local);
-  if(sort==="price")values.price=verifiedCloses.get(row.issuer.ticker)?.close??null;
+  if(sort==="price")values.price=observedPrice(values,verifiedCloses)?.close??null;
   return [row.issuer.ticker,values];
  }));
  const texts=new Set(["ticker","company","market","earnings","report","classification","comment","nextEarnings"]);
@@ -224,14 +232,15 @@ function thesisDocumentList(ticker,files){
 export function publicThesisTableRows(rows,records,local,selected,verifiedCloses=new Map(),officialDocuments=new Map()){
  return rows.map(row=>{
   const v=thesisValues(row,records,local);
-  const q=verifiedCloses.get(v.ticker);
-  const close=q?'<span class="thesis-close">'+money(q.close,q)+'</span><small class="thesis-quote-date">Cierre '+esc(q.session)+'</small>':'<span class="thesis-quote-date">N/D · ver ticker</span>';
+  const q=observedPrice(v,verifiedCloses);
+  const close=q?'<span class="thesis-close">'+money(q.close,q)+'</span><small class="thesis-quote-date">Cierre '+esc(q.session)+'</small>'+(q.kind==="reviewed"?'<small class="thesis-quote-date">Revisión manual '+esc(shortDate(q.reviewed))+'</small>':q.reviewed?'<small class="thesis-quote-date">Revisión '+esc(shortDate(q.reviewed))+'</small>':''):'<span class="thesis-quote-date">N/D · ver ticker</span>';
   return '<tr class="interactive-table-row '+(selected===v.ticker?"is-selected":"")+'" data-issuer-id="'+esc(v.ticker)+'" tabindex="0">'+
    '<td class="thesis-issuer-cell">'+thesisIssuerIdentity(v)+'</td><td>'+esc(v.market||"N/D")+'</td><td class="number thesis-current-price">'+close+'</td>'+
    '<td class="number">'+percent(v.bull)+'</td><td class="number">'+percent(v.bear)+'</td><td class="number">'+percent(v.base)+'</td>'+
+   '<td class="number thesis-extraordinary" title="'+esc(v.record?.extraordinaryNote||"Sin sensibilidad documentada")+'">'+percent(v.extraordinary)+(num(v.extraordinary)?'<small class="thesis-quote-date">Sensibilidad · '+money(v.record.extraordinaryTarget,v)+'</small>':'')+'</td>'+
    '<td class="number">'+money(v.entry,v)+'</td><td class="number">'+money(v.target,v)+'</td>'+
    '<td class="thesis-classification">'+esc(v.classification)+'</td><td class="thesis-brief-comment">'+esc(v.comment||"Sin comentario")+'</td>'+
-   '<td class="thesis-next-results">'+(v.nextEarnings?'<time datetime="'+esc(v.nextEarnings)+'">'+esc(v.nextEarnings.split("-").reverse().join("/"))+'</time><small class="thesis-quote-date">Confirmada</small>':'Por verificar')+'</td>'+
+   '<td class="thesis-next-results" title="'+esc(v.record?.nextEarningsSource||"Sin fuente verificada")+'">'+(v.nextEarnings?'<time datetime="'+esc(v.nextEarnings)+'">'+esc(shortDate(v.nextEarnings))+'</time><small class="thesis-quote-date">'+(v.record?.nextEarningsStatus==="estimated"?"Estimada · no confirmada":"Confirmada")+'</small>':'Por verificar')+(v.record?.nextEarningsReviewedDate?'<small class="thesis-quote-date">Revisión '+esc(shortDate(v.record.nextEarningsReviewedDate))+'</small>':'')+'</td>'+
    '<td><span class="thesis-earnings" title="'+esc(v.earnings||"N/D")+'">'+esc(v.earnings||"N/D")+'</span></td>'+
    '<td class="thesis-document-cell">'+thesisDocumentList(v.ticker,officialDocuments.get(v.ticker))+'</td>'+
    '<td><a class="smallbtn" href="./index.html?view=thesis&amp;ticker='+encodeURIComponent(v.ticker)+'" target="_blank" rel="noopener noreferrer" aria-label="Abrir análisis de '+esc(v.ticker)+' en nueva pestaña">'+(v.record?"Abrir análisis":row.screen?"Ver modelo":"Ver ficha")+'</a>'+
@@ -260,9 +269,9 @@ export function publicThesisDetail(r,l){
   '<p class="small-note">Esta vista es un extracto de la tesis original. El informe ejecutivo completo, con sus gráficas y anexos, todavía no está incorporado a esta web. CAGR, hipótesis y precios conservan sus fechas históricas; no hay actualización bursátil en tiempo real.</p></article>';
 }
 export function publicThesisCsv(rows,records,local,verifiedCloses=new Map()){
- return [["ticker","empresa","mercado","precio_registrado","fecha_precio","divisa","precio_referencia_estudio","bull_2031_cagr","bear_2031_cagr","central_2031_cagr","precio_15pct","objetivo_central_2031","estado","fecha_estudio","resultados_registrados","clasificacion","comentario_breve","ultimo_cierre_verificado","fecha_cierre_verificado","divisa_cierre","proximos_resultados_confirmados"],
-  ...rows.map(row=>{const v=thesisValues(row,records,local);
-   return [v.ticker,v.company,v.market,v.price??"N/D",v.priceDate||"N/D",v.currency||"N/D",v.reference??"N/D",v.bull??"N/D",v.bear??"N/D",v.base??"N/D",v.entry??"N/D",v.target??"N/D",v.status,v.date||"N/D",v.earnings||"N/D",v.classification,v.comment||"N/D",verifiedCloses.get(v.ticker)?.close??"N/D",verifiedCloses.get(v.ticker)?.session||"N/D",verifiedCloses.get(v.ticker)?.currency||"N/D",v.nextEarnings||"N/D"];
+ return [["ticker","empresa","mercado","precio_registrado","fecha_precio","divisa","precio_referencia_estudio","bull_2031_cagr","bear_2031_cagr","central_2031_cagr","precio_15pct","objetivo_central_2031","estado","fecha_estudio","resultados_registrados","clasificacion","comentario_breve","ultimo_cierre_verificado","fecha_cierre_verificado","divisa_cierre","proximos_resultados_fecha","cagr_exito_extraordinario","objetivo_exito_extraordinario","revision_precio","revision_resultados","estado_fecha_resultados","tipo_observacion_precio"],
+  ...rows.map(row=>{const v=thesisValues(row,records,local),q=observedPrice(v,verifiedCloses);
+   return [v.ticker,v.company,v.market,v.price??"N/D",v.priceDate||"N/D",v.currency||"N/D",v.reference??"N/D",v.bull??"N/D",v.bear??"N/D",v.base??"N/D",v.entry??"N/D",v.target??"N/D",v.status,v.date||"N/D",v.earnings||"N/D",v.classification,v.comment||"N/D",q?.close??"N/D",q?.session||"N/D",q?.currency||"N/D",v.nextEarnings||"N/D",v.extraordinary??"N/D",v.record?.extraordinaryTarget??"N/D",q?.reviewed||"N/D",v.record?.nextEarningsReviewedDate||"N/D",v.nextEarnings?(v.record?.nextEarningsStatus||"confirmed"):"N/D",q?.kind||"N/D"];
   })];
 }
 
