@@ -246,7 +246,7 @@ test("The thesis watchlist links the ticker and company name in a single issuer 
  assert.match(html,/<td class="thesis-issuer-cell"><a class="thesis-issuer-identity" href="https:\/\/www\.tradingview\.com\/symbols\/NASDAQ-MSFT\/" target="_blank" rel="noopener noreferrer" aria-label="MSFT Microsoft en TradingView \(nueva pestaña\)"><strong class="thesis-issuer-ticker">MSFT<\/strong><span class="thesis-issuer-name">Microsoft<\/span><\/a><\/td>/);
  assert.doesNotMatch(html,/<iframe|embed-widget/);
  const css=readFileSync(new URL("../styles.css",import.meta.url),"utf8");
- assert.match(css,/\.thesis-public-table table\{table-layout:fixed;width:100%;min-width:2390px/);
+ assert.match(css,/\.thesis-public-table table\{table-layout:fixed;width:100%;min-width:0/);
  assert.match(css,/\.thesis-issuer-cell\{overflow:hidden;text-align:left/);
  const withClose=publicThesisTableRows([row],new Map([["MSFT",rec]]),new Map(),null,
    new Map([["MSFT",{close:512.8,currency:"USD",session:"2026-11-04"}]]));
@@ -331,8 +331,8 @@ test("Watchlist shows classification and current-price column without using hist
 test("Watchlist keeps numeric values on one line while descriptive fields can wrap",()=>{
  const css=readFileSync(new URL("../styles.css",import.meta.url),"utf8");
  assert.match(css,/\.table-compact\.thesis-public-table td\.number,[\s\S]*?white-space:nowrap;overflow-wrap:normal;word-break:normal;hyphens:none/);
- assert.match(css,/thesis-public-table th:nth-child\(5\)\{width:105px;min-width:105px\}/);
- assert.match(css,/thesis-public-table th:nth-child\(12\)\{width:290px;min-width:290px\}/);
+ assert.match(css,/thesis-public-table th:nth-child\(5\)\{width:4\.7%;min-width:0\}/);
+ assert.match(css,/thesis-public-table th:nth-child\(12\)\{width:10\.5%;min-width:0\}/);
  assert.match(css,/\.thesis-public-table \.thesis-brief-comment,.*\{white-space:normal;overflow-wrap:break-word/);
  assert.doesNotMatch(css,/\.thesis-public-table\{[^}]*overflow:clip/);
 });
@@ -368,4 +368,27 @@ test("All 26 watchlist companies have independent dated market closes and review
  const newFeed=new Map([["MSFT",{close:451,currency:"USD",session:"2026-12-07"}]]);
  assert.match(publicThesisTableRows(rows,records,new Map(),null,newFeed),/451,00 USD/);
  for(const change of [r=>delete r.currentCloseSource,r=>r.currentClose=-1,r=>r.currentCloseDate="2026-12-07",r=>r.currentCloseDate="2026-02-31"]){const bad=structuredClone(doc);change(bad.records[0]);assert.throws(()=>verifyPublicTheses(bad));}
+});
+
+
+test("Watchlist fits desktop width, preserves all columns on narrow screens and shades odd rows",()=>{
+ const css=readFileSync(new URL("../styles.css",import.meta.url),"utf8");
+ const widths=[...css.matchAll(/\.thesis-public-table th:nth-child\(\d+\)\{width:([\d.]+)%;min-width:0\}/g)].map(m=>Number(m[1]));
+ assert.equal(widths.length,15);
+ assert.ok(Math.abs(widths.reduce((a,b)=>a+b,0)-100)<1e-8);
+ assert.match(css,/\.thesis-public-table tbody tr:nth-child\(odd\)>td\{background:#edf2f7\}/);
+ assert.match(css,/\.thesis-public-table tbody tr:nth-child\(even\)>td\{background:#fff\}/);
+ assert.match(css,/\.thesis-public-table\{max-height:none;overflow:visible\}/);
+ assert.equal((css.match(/\.thesis-public-table td:nth-child\(\d+\)::before\{content:/g)||[]).length,15);
+ assert.doesNotMatch(css,/min-width:2390px/);
+});
+
+test("Experimental MIDAS assistant is paused without loading an iframe or launcher module",()=>{
+ const html=readFileSync(new URL("../index.html",import.meta.url),"utf8");
+ const css=readFileSync(new URL("../styles.css",import.meta.url),"utf8");
+ assert.match(html,/id="ai-launcher" hidden>/);
+ assert.match(html,/id="ai-panel"[^>]*hidden>/);
+ assert.doesNotMatch(html,/<script[^>]+src="\.\/src\/assistant-launcher\.mjs/);
+ assert.doesNotMatch(html,/<iframe[^>]+\ssrc=/);
+ assert.match(css,/\.ai-launcher\[hidden\],\.ai-panel\[hidden\]\{display:none!important\}/);
 });
