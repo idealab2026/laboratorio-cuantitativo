@@ -8,8 +8,8 @@ const published=JSON.parse(readFileSync(new URL("../data/thesis-reports.json",im
 const allowed=new Set(theses.records.map(r=>r.ticker));
 const full=verifyFullReports(published,allowed);
 
-test("Canonical website has 26 same-layout thesis routes with exactly 7 full research documents",()=>{
- assert.equal(theses.records.length,26);
+test("Canonical website has 27 same-layout thesis routes with exactly 7 full research documents",()=>{
+ assert.equal(theses.records.length,27);
  assert.deepEqual([...full.keys()].sort(),["ADBE","CAT","META","MSFT","NAUT","PLTR","SYM"]);
  const site=readFileSync(new URL("../src/site.mjs",import.meta.url),"utf8");
  assert.match(site,/renderThesisReport\(state\.publicTheses\.get\(ticker\),state\.fullReports\.get\(ticker\)\|\|null,state\.financialSankeys\.get\(ticker\)\|\|null/);
@@ -355,7 +355,7 @@ test("NAUT competitive and AI appendix preserves audited cases and reproduces ex
 });
 
 
-test("All 26 reports share the verified table document links and parallel categories",async()=>{
+test("All 27 reports share the verified table document links and parallel categories",async()=>{
  const {verifyOfficialThesisDocuments,publicThesisTableRows}=await import("../src/public-theses.mjs");
  const docs=verifyOfficialThesisDocuments(theses.official_documents,allowed,theses.official_document_types);
  const links=html=>[...html.matchAll(/href="(https:\/\/drive\.google\.com\/file\/d\/[^"]+\/view)"/g)].map(x=>x[1]).sort();
