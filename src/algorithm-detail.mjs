@@ -180,6 +180,105 @@ export function algorithmTheory(sourceId,group=""){
  return Object.freeze({...detail,familyId,scope:
   "Formulación teórica de referencia; los parámetros, pesos y reglas exactas solo se consideran verificados si constan en el protocolo y código de la campaña."});
 }
+
+const spyIntroduction = "Compra y mantiene SPY, un fondo que sigue al S&P 500. Sirve de referencia para ver cómo habría ido invertir en el índice durante la misma campaña.";
+const rspIntroduction = "Compra y mantiene RSP, un fondo que da un peso parecido a cada empresa del S&P 500. Sirve de referencia para las estrategias semanales que eligen sus propias acciones.";
+const euroSpyIntroduction = "Compra y mantiene SPY, un fondo que sigue al S&P 500, y calcula el valor de la cartera en euros. El resultado refleja tanto los movimientos del índice como los cambios en el valor del dólar frente al euro.";
+const emaIntroduction = "Compara el precio medio reciente de cada acción con una media que mira más atrás. Compra cuando la media rápida cruza por encima de la lenta y el indicador de subidas y bajadas recientes (RSI) permite la entrada. Vende si ese indicador cae por debajo del límite de debilidad.";
+const geneticIntroduction = "Antes de empezar, el algoritmo probó y combinó varias reglas con precios históricos y dejó fijos los ajustes elegidos. Compra cuando la media de precio a corto plazo alcanza a la de largo plazo desde abajo, si la acción aún no ha subido demasiado. Vende si su indicador detecta suficiente debilidad en los últimos movimientos.";
+const macdIntroduction = "Mide cuánto se separan dos medias del precio, una rápida y otra lenta. Compra cuando esa diferencia cruza hacia arriba su propia media reciente, señal de que la tendencia gana fuerza. Si la cruza hacia abajo, genera una señal de venta.";
+const rsiIntroduction = "Busca un rebote en acciones que acaban de sufrir una caída intensa. Compra cuando el RSI, que compara subidas y bajadas recientes, baja de 30. Si el indicador se recupera y supera 55, genera una señal de venta.";
+const bollingerIntroduction = "Compra cuando una acción sube por encima del rango que suele marcar su precio en las últimas 20 sesiones. Ese rango se ensancha si el precio oscila más. Si la acción vuelve a caer por debajo de su media de 20 sesiones, genera una señal de venta.";
+const turtle20Introduction = "Compra si una acción cierra por encima del máximo de las 20 sesiones anteriores, con la idea de que la subida continúe. Vende si cierra por debajo del mínimo de las 10 sesiones anteriores.";
+const turtle55Introduction = "Busca tendencias más largas. Compra si una acción cierra por encima del máximo de las 55 sesiones anteriores y vende si cierra por debajo del mínimo de las 20 anteriores.";
+const weeklyReturnIntroduction = "Aprende de semanas anteriores a partir de datos como los cambios de precio y el volumen. Estima cuánto podría subir o bajar cada acción en la semana siguiente y selecciona las que tienen mayor subida prevista, siempre que superen el mínimo exigido.";
+const weeklyDirectionIntroduction = "Usa datos históricos para calcular la probabilidad de que cada acción termine la próxima semana por encima de su apertura semanal. Selecciona las acciones con mayor probabilidad de subir que superan su umbral de entrada.";
+const weeklyRankIntroduction = "Aprende qué patrones han distinguido a las acciones que mejor se comportaron frente a las demás en cada semana. Usa ese aprendizaje para ordenar las candidatas de la próxima semana y elegir las primeras de la lista.";
+const weeklyMlpIntroduction = "Una red neuronal combina datos como la evolución reciente del precio y el volumen para estimar la subida o caída de cada acción en la próxima semana. La cartera se queda con las mayores subidas previstas que superen el mínimo exigido.";
+const weeklyLstmIntroduction = "Una red neuronal lee en orden las últimas 26 variaciones semanales de cada acción. Busca patrones en esa secuencia para estimar la rentabilidad de la próxima semana y elige las acciones con las mejores previsiones que superan su mínimo de entrada.";
+const weeklyArimaIntroduction = "Para cada acción, calcula cuánto ayuda el rendimiento de una semana a explicar el de la siguiente. Usa esa relación y el nivel habitual de sus rendimientos para pronosticar la próxima semana y seleccionar las mejores subidas previstas que pasen el filtro de entrada.";
+const weeklyEnsembleIntroduction = "Pide a varios modelos que ordenen las acciones para la semana siguiente y combina sus listas. Elige las mejor situadas si suficientes modelos esperan que suban y la subida prevista supera el mínimo exigido.";
+
+// Slot IDs identify the strategy even when its journal is loading or unavailable.
+const INTRODUCTIONS = {
+ "IL-001": spyIntroduction,
+ "IL-002": "Reparte el dinero inicialmente a partes iguales entre ocho acciones y las mantiene. Así se puede comparar la selección activa con una cartera que partió de las mismas acciones sin intentar anticipar sus movimientos.",
+ "IL-003": emaIntroduction,
+ "IL-004": geneticIntroduction,
+ "IL-005": macdIntroduction,
+ "IL-006": rsiIntroduction,
+ "IL-007": bollingerIntroduction,
+ "IL-008": turtle20Introduction,
+ "IL-009": turtle55Introduction,
+ "IL-010": "Da el mismo peso inicial a cada acción de su universo del S&P 500 y mantiene la cesta. Cada empresa recibe la misma asignación de partida, sea grande o pequeña. Después, su peso cambia según evolucione su precio.",
+ "IL-011": emaIntroduction,
+ "IL-012": geneticIntroduction,
+ "IL-013": macdIntroduction,
+ "IL-014": rsiIntroduction,
+ "IL-015": bollingerIntroduction,
+ "IL-016": turtle20Introduction,
+ "IL-017": turtle55Introduction,
+ "IL-018": spyIntroduction,
+ "IL-019": spyIntroduction,
+ "IL-020": rspIntroduction,
+ "IL-021": weeklyReturnIntroduction,
+ "IL-022": weeklyDirectionIntroduction,
+ "IL-023": weeklyRankIntroduction,
+ "IL-024": weeklyMlpIntroduction,
+ "IL-025": weeklyLstmIntroduction,
+ "IL-026": weeklyArimaIntroduction,
+ "IL-027": weeklyEnsembleIntroduction,
+ "IL-028": spyIntroduction,
+ "IL-029": rspIntroduction,
+ "IL-030": weeklyReturnIntroduction,
+ "IL-031": weeklyDirectionIntroduction,
+ "IL-032": weeklyRankIntroduction,
+ "IL-033": weeklyMlpIntroduction,
+ "IL-034": weeklyLstmIntroduction,
+ "IL-035": weeklyArimaIntroduction,
+ "IL-036": weeklyEnsembleIntroduction,
+ "IL-037": "Primero filtra acciones por su comportamiento en bolsa. Después favorece a las que han rendido más, fluctúan menos y dependen menos del movimiento general del mercado. Con las finalistas forma una cartera de hasta 15 acciones, dando más peso a las que ofrecen mejor equilibrio entre rendimiento y riesgo recientes.",
+ "IL-038": "Busca sectores donde las empresas llevan tiempo invirtiendo poco, porque una oferta limitada puede ayudar a que se recuperen sus márgenes. Dentro de ellos elige compañías capaces de resistir y cuyo precio empieza a recuperarse. Revisa la selección cada mes y sale si se debilita el negocio, la tendencia o la escasez de inversión que motivó la entrada.",
+ "IL-039": "Busca empresas castigadas en bolsa que sigan ganando dinero o generando caja y tengan motivos para recuperarse. Solo considera comprar si el precio es bajo frente a lo que genera el negocio y aparece alguna señal de mejora. Guarda efectivo si hay pocas oportunidades y puede vender si el negocio se deteriora o el precio ya recoge la mejora.",
+ "IL-040": "TimesFM usa los cierres de cada acción para proyectar su precio a cinco sesiones. Favorece las mayores subidas previstas con menores oscilaciones y puede quedarse en efectivo si el mercado está débil. La cartera se valora en euros.",
+ "IL-041": euroSpyIntroduction,
+ "IL-042": "TimesFM analiza los cierres de cada acción y estima cómo podría moverse hasta el próximo cierre. Si la subida prevista compensa el riesgo y el mercado acompaña, la estrategia busca comprar en la apertura y vender al cierre de esa misma sesión. La cartera se valora en euros.",
+ "IL-043": euroSpyIntroduction,
+ "IL-044": "Prueba distintas combinaciones de reglas sobre el historial de acciones del S&P 500. Conserva y combina las que mejor cumplen el criterio de evaluación para producir una nueva ronda de reglas. Los ajustes elegidos se usan para generar señales de compra y venta.",
+ "IL-045": "LightGBM aprende varias reglas sencillas sobre las subidas y bajadas recientes de acciones españolas. Las combina para estimar el cambio hasta el próximo cierre y la cartera busca operar durante esa sesión las acciones con mayor subida prevista que pasan el filtro de entrada.",
+ "IL-046": "Una red neuronal combina las variaciones diarias recientes de cada acción española para detectar patrones y estimar el cambio hasta el próximo cierre. La cartera busca comprar en la apertura las mejores candidatas que superan el mínimo de subida prevista y vender al cierre.",
+ "IL-047": "Una red neuronal lee las subidas y bajadas diarias de cada acción española en el orden en que ocurrieron. Con esa secuencia estima su cambio hasta el próximo cierre y la cartera busca operar ese día las acciones con las mejores previsiones que pasan el filtro de entrada.",
+ "IL-048": "Ajusta una regla estadística a cada acción española para medir cuánto del último movimiento podría repetirse en la sesión siguiente. La cartera busca operar entre apertura y cierre las acciones con las mayores subidas previstas que pasan el filtro de entrada.",
+ "IL-049": "Parte de las señales del gráfico de cada acción. Luego compara las candidatas por varios criterios, entre ellos su rendimiento y su riesgo. Con las mejor situadas construye la cartera, favoreciendo las que ofrecieron más rentabilidad en relación con sus oscilaciones.",
+ "IL-050": "Este proyecto histórico en R estudiaba cómo automatizar decisiones sobre criptomonedas. La documentación de la ficha solo identifica ese mercado y deja sin confirmar qué señal usaba para abrir o cerrar posiciones.",
+ "IL-051": "Entrena LightGBM con ejemplos de semanas anteriores para estimar qué porcentaje podría ganar o perder cada acción la semana siguiente. Una previsión mayor sitúa a la acción más arriba entre las candidatas.",
+ "IL-052": "Entrena LightGBM con ejemplos históricos para estimar la probabilidad de que cada acción suba durante la próxima semana. Una probabilidad mayor hace que la acción sea mejor candidata.",
+ "IL-053": "Usa los datos históricos de cada acción para estimar a qué precio podría llegar la semana siguiente. El resultado del modelo es un precio previsto, expresado en la moneda de la acción.",
+ "IL-054": "LightGBM estima cuánto podría variar cada acción, qué probabilidad tiene de subir y qué precio podría alcanzar la próxima semana. El algoritmo combina esas tres previsiones con filtros sobre la evolución del precio para seleccionar hasta 30 empresas.",
+ "IL-055": "Prueba distintas combinaciones de reglas de compra y venta sobre el historial de un solo activo. Va combinando y ajustando las reglas mejor puntuadas para elegir con cuáles generar las señales de ese activo.",
+ "IL-056": "Sigue Inditex con el RSI, un indicador que compara las subidas y las bajadas recientes. Usa los niveles 30 y 70 para detectar movimientos extremos y buscar un giro tras una caída o una subida intensa.",
+ "IL-057": "Compara el precio de Apple con varias líneas que resumen sus máximos y mínimos recientes. La zona entre dos de esas líneas, llamada nube, ayuda a distinguir una tendencia alcista, bajista o sin dirección clara.",
+ "IL-058": "Busca acciones que abren por encima del cierre anterior. La idea es aprovechar una posible continuación de esa subida durante el día y cerrar la posición al final de la misma sesión.",
+ "IL-059": "Abre una posición corta para beneficiarse de una caída cuando el precio rompe el mínimo de las 20 sesiones anteriores. Cierra la posición si el precio supera el máximo de las últimas 10 sesiones.",
+ "IL-060": "Busca caídas más prolongadas. Abre una posición corta si el precio rompe el mínimo de las 55 sesiones anteriores y la cierra si supera el máximo de las últimas 20 sesiones.",
+ "IL-061": "Cada mes ordena las acciones del S&P 500 según cuánto habían subido en los meses anteriores. Da prioridad a las que venían comportándose mejor con la idea de que parte de esa fortaleza pueda continuar.",
+ "IL-062": "Este bot histórico estaba diseñado para operar con bitcoin en Coinbase. La documentación de la ficha identifica el activo y la plataforma, pero deja sin confirmar qué disparaba las compras o las ventas.",
+ "IL-063": "Reparte el dinero entre activos teniendo en cuenta cuánto se espera ganar, cuánto cambia de precio cada uno y si suelen moverse juntos. Da a cada activo el peso que mejor encaja con el equilibrio buscado entre rentabilidad y riesgo de toda la cartera.",
+ "IL-064": "Examina las cuentas de las empresas para buscar negocios rentables a un precio atractivo. Compara, por ejemplo, lo que gana o genera en caja una empresa con lo que cuesta comprarla, y usa ese análisis para decidir cuáles pasan a la lista de candidatas.",
+ "IL-R001": "La idea es contar coches en imágenes de aparcamientos de grandes tiendas y comparar la ocupación con la habitual para esa tienda y esa época. Si más visitas anticipan mejores ventas, el dato podría ayudar a elegir acciones antes de que se publiquen las cuentas. El piloto aún necesita imágenes suficientemente detalladas y frecuentes para comprobarlo.",
+ "IL-R002": "Un grupo de reglas revisa cada semana qué acciones han subido, cuáles han batido al S&P 500 y cuáles fluctúan demasiado. El filtro de riesgo puede descartar una acción o frenar las compras si el mercado está débil. La estrategia propone hasta cinco compras y deja el resto en efectivo.",
+ "GS-01": "Busca acciones que hayan subido recientemente y compara esa subida con lo mucho o poco que suele oscilar su precio. Elige las mejores en esa relación para favorecer subidas más regulares.",
+ "GS-02": "Busca acciones cuyo precio haya caído muy por debajo de su nivel habitual, teniendo en cuenta cuánto suele fluctuar cada una. Compra las que más se han alejado por debajo, con la idea de que puedan recuperar parte de la caída.",
+ "GS-03": "Ajusta el dinero que asigna a cada acción para que todas aporten una parte parecida al riesgo total de la cartera. Para calcularlo mira cuánto fluctúa cada una y cuánto tienden a moverse juntas.",
+ "GS-04": "Busca parejas de acciones que suelen moverse juntas. Si sus precios se separan mucho de su relación habitual, compra la que ha quedado relativamente barata y toma una posición corta en la otra, esperando que la distancia vuelva a reducirse.",
+ "GS-05": "Da una puntuación a cada acción según cuánto ha subido en el periodo de referencia, cuánto fluctúa y si ha retrocedido en los últimos días. Combina esas tres notas y elige las acciones con mayor puntuación.",
+ "GS-SPY": "Invierte el 90 % de la cartera en SPY, un fondo que sigue al S&P 500, y deja el resto en efectivo. Sirve para comparar las decisiones de GS Quant con una inversión sencilla en el índice."
+};
+
+export function algorithmIntroduction(slot){
+ return Object.hasOwn(INTRODUCTIONS,slot)?INTRODUCTIONS[slot]:"";
+}
+
 export function paperLeaderboard(entries){
  if(!Array.isArray(entries))throw Error("Invalid paper leaderboard source");
  const rows=entries.filter(row=>row&&!row.candidate&&

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync,existsSync} from "node:fs";
-import {algorithmTheory,paperLeaderboard,economicRecordFor} from "../src/algorithm-detail.mjs";
+import {algorithmIntroduction,algorithmTheory,paperLeaderboard,economicRecordFor} from "../src/algorithm-detail.mjs";
 import {verifyOriginalPaper} from "../src/original-paper.mjs";
 import {sortFullCompetitionRows} from "../src/competition-roster.mjs";
 
@@ -50,6 +50,15 @@ test("64 algorithm fiches expose noninvented reference theory and mathematics",(
   ["timesfm_2p5_daily_eur_paper","timesfm"],
   ["markowitz_weights","markowitz"]
  ])assert.equal(algorithmTheory(sourceId).familyId,expected);
+});
+
+test("All catalogue entries, research proposals and GS details have a plain-language introduction",()=>{
+ const roster=JSON.parse(readFileSync(new URL("../data/competition-roster.json",import.meta.url),"utf8"));
+ const proposals=JSON.parse(readFileSync(new URL("../data/strategy-candidates.json",import.meta.url),"utf8"));
+ const gs=JSON.parse(readFileSync(new URL("../data/gs-quant-paper.json",import.meta.url),"utf8"));
+ const slots=[...roster.entries.map(row=>row.slot),...proposals.candidates.map(row=>row.id),...Object.keys(gs.books)];
+ for(const slot of slots)assert.notEqual(algorithmIntroduction(slot),"",slot);
+ assert.equal(algorithmIntroduction("IL-999"),"");
 });
 
 test("Leader comes only from validated archived paper NAV and is independently sorted descending",()=>{
