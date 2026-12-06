@@ -274,6 +274,20 @@ def snapshot_run_tokens(lines,i):
             return i+2,[("heading","Precios de entrada Caterpillar"),("table",rows)]
     return None
 
+def pipe_table_tokens(lines, start):
+    rows = []
+    end = start
+    while end < len(lines) and len(rows) < 30:
+        line = lines[end]
+        if not (line.startswith("|") and line.endswith("|")):
+            break
+        cells = [cell.strip() for cell in line[1:-1].split("|")]
+        if not 2 <= len(cells) <= 6 or not all(cells) or (rows and len(cells) != len(rows[0])):
+            break
+        rows.append(cells)
+        end += 1
+    return (end, [("table", rows)]) if len(rows) >= 2 else None
+
 def canonical_source_blocks(text):
     """Preserve source order and meaning while repairing flattened text layout."""
     lines=[x.strip().replace("\t"," ") for x in text.replace("\r","").split("\n")]
@@ -290,7 +304,7 @@ def canonical_source_blocks(text):
         line=lines[i]
         if not line or separator.fullmatch(line):i+=1;continue
         if cat_front and i<5:tokens.append(("frontmatter",line));i+=1;continue
-        structured=snapshot_run_tokens(lines,i)
+        structured=pipe_table_tokens(lines,i) or snapshot_run_tokens(lines,i)
         if structured:
             i,blocks=structured
             tokens.extend(blocks)
@@ -472,8 +486,10 @@ def report_pdf(record, extra, target, financial=None):
         para("• "+item)
     cases = [(label,record.get(target),record.get(rate)) for label,target,rate in
              [("Bajista","bearTarget","bearCagr"),("Central","baseTarget","baseCagr"),("Alcista","bullTarget","bullCagr")]]
-    cases = [case for case in cases if numeric(case[1]) or numeric(case[2])]
     has_targets = any(numeric(target) for _,target,_ in cases)
+    complete_targets = all(numeric(target) for _,target,_ in cases)
+    if not has_targets:
+        cases = [case for case in cases if numeric(case[2])]
     # The heading's keepWithNext holds it with the complete table that follows.
     heading("5. Valoración y escenarios")
     if has_targets:
@@ -487,12 +503,13 @@ def report_pdf(record, extra, target, financial=None):
         para(editorial["valuation"])
     if has_targets:
         para("La tasa anual compuesta (CAGR) es el cambio medio anual equivalente entre la referencia histórica y el objetivo. Los escenarios representan hipótesis del estudio.")
-        for label,figure_fn,footnote in [
+        figures = [
             ("Precios por escenario para 2031",chart,None),
             ("Trayectorias matemáticas 2026–2031",trajectory_chart,"La interpolación ilustra un camino constante entre los dos extremos."),
             ("Retorno acumulado del precio en cinco años",accumulated_chart,"Compara el objetivo con el precio histórico y excluye dividendos."),
             ("Referencia, umbral del 15 % y escenario central",entry_chart,"El umbral indica qué precio de partida daría ese retorno si se alcanza el objetivo."),
-        ]:
+        ]
+        for label,figure_fn,footnote in figures if complete_targets else figures[:1]:
             graph=figure_fn(record)
             if graph is not None:
                 figure=[P(label,s["minor"]),graph]

@@ -8,9 +8,9 @@ const published=JSON.parse(readFileSync(new URL("../data/thesis-reports.json",im
 const allowed=new Set(theses.records.map(r=>r.ticker));
 const full=verifyFullReports(published,allowed);
 
-test("Canonical website has 26 same-layout thesis routes with exactly 6 full research documents",()=>{
+test("Canonical website has 26 same-layout thesis routes with exactly 7 full research documents",()=>{
  assert.equal(theses.records.length,26);
- assert.deepEqual([...full.keys()].sort(),["ADBE","CAT","META","MSFT","PLTR","SYM"]);
+ assert.deepEqual([...full.keys()].sort(),["ADBE","CAT","META","MSFT","NAUT","PLTR","SYM"]);
  const site=readFileSync(new URL("../src/site.mjs",import.meta.url),"utf8");
  assert.match(site,/renderThesisReport\(state\.publicTheses\.get\(ticker\),state\.fullReports\.get\(ticker\)\|\|null,state\.financialSankeys\.get\(ticker\)\|\|null/);
  assert.match(site,/midas-thesis-mode/);
@@ -206,7 +206,7 @@ test("The provisional contract still rejects unratified values and unsafe disclo
 
 test("Thesis editions tell the story through to a reasoned conclusion with the original as an appendix",()=>{
  const edited=theses.records.filter(r=>r.editorial);
- assert.deepEqual(edited.map(r=>r.ticker).sort(),["6324","ACS.MC","ADBE","ASTS","CAT","META","MSFT","NET","NFLX","NOVT","NVEC","PLTR","SYM"]);
+ assert.deepEqual(edited.map(r=>r.ticker).sort(),["6324","ACS.MC","ADBE","ASTS","CAT","META","MSFT","NAUT","NET","NFLX","NOVT","NVEC","PLTR","SYM"]);
  for(const row of edited){
   const html=renderThesisReport(row,full.get(row.ticker));
   assert.ok(html.includes(row.editorial.opening));
@@ -283,4 +283,21 @@ test("Cloudflare distinguishes study valuations from prices implied by its five-
  assert.match(html,/estimación ponderada inicial fue de unos 170 USD/);
  assert.match(html,/Precios implícitos para 2031/);
  assert.match(html,/173,91 USD/);
+});
+
+test("Nautilus preserves the conditional valuation and links the approved full report",()=>{
+ const record=theses.records.find(row=>row.ticker==="NAUT");
+ assert.match(record.thesisStatus,/5\/5 GATES APROBADAS CON RESERVAS/);
+ assert.equal(record.baseTarget,null);
+ assert.equal(record.priceFor15,null);
+ assert.equal(record.bullTarget,1.022);
+ assert.equal(full.get("NAUT").gate_status,"5/5");
+ assert.equal(theses.official_documents.records.NAUT.length,68);
+ const html=renderThesisReport(record,full.get("NAUT"));
+ assert.match(html,/INFORME EJECUTIVO · EDICIÓN WEB ÍNTEGRA/);
+ assert.match(html,/5\/5 gates aprobadas con reservas/);
+ assert.match(html,/P10, P12, P15 y P20 quedan N\/D/);
+ assert.match(html,/<th scope="row">Central<\/th><td>N\/D<\/td><td>N\/D<\/td>/);
+ assert.doesNotMatch(html,/Trayectorias geométricas|Umbrales de entrada/);
+ assert.match(html,/<th scope="col">Salida FY2031, USD por acción<\/th>/);
 });

@@ -9,7 +9,7 @@ const record=ticker=>({ticker});
 const html=ticker=>renderCanonicalSource(full.get(ticker).source_text,record(ticker));
 
 test("Full-report editorial quality is checked at the end, not just on the first page",()=>{
- assert.deepEqual([...full.keys()].sort(),["ADBE","CAT","META","MSFT","PLTR","SYM"]);
+ assert.deepEqual([...full.keys()].sort(),["ADBE","CAT","META","MSFT","NAUT","PLTR","SYM"]);
  for(const ticker of full.keys()){
   const source=full.get(ticker).source_text;
   const output=html(ticker);
@@ -92,4 +92,12 @@ test("MSFT heading hierarchy reaches section 10, while approving no fabricated v
 test("No part of the source matrix is reconstructed when a required cell is missing",()=>{
  const broken=["Proyección/escenario","Bear C","Base B","Bull A","Ingresos FY2031 · BUSD","488,61","","580,62"];
  assert.equal(semanticBlock(broken,0,"META"),null);
+});
+
+test("NAUT preserves the four original tables and missing Base prices",()=>{
+ const output=html("NAUT");
+ assert.equal((output.match(/thesis-source-semantic-table/g)||[]).length,4);
+ assert.match(output,/<th scope="row">Base<\/th><td>N\/D<\/td><td>N\/D<\/td><td>N\/D<\/td>/);
+ assert.match(output,/<td>1,022<\/td>/);
+ assert.match(output,/Tecnología|Capacidad de suministro/);
 });
