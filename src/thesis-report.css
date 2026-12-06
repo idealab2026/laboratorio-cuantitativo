@@ -15,7 +15,7 @@ body.midas-thesis-mode #app{margin-top:26px}
 .thesis-report-kicker{margin:38px 0 8px!important;color:#c6d5e6!important;letter-spacing:.08em;font-size:11px;line-height:1.6}
 .thesis-report-cover h1{font-family:Georgia,"Times New Roman",serif;color:#fff;font-size:clamp(31px,4.3vw,55px);margin:0 0 10px;line-height:1.1}
 .thesis-report-cover h1 em{font:600 .40em/1 system-ui,sans-serif;font-style:normal;vertical-align:middle;display:inline-block;background:#ffffff23;padding:8px 12px;border-radius:8px;letter-spacing:.03em}
-.thesis-report-cover .thesis-report-activity{max-width:64ch;margin:12px 0;font:400 15px/1.55 system-ui,sans-serif;color:#f0f5fa}
+.thesis-report-cover .thesis-report-activity{max-width:none;margin:12px 0;font:400 15px/1.55 system-ui,sans-serif;color:#f0f5fa}
 .thesis-report-subhead{font-size:12px;letter-spacing:.02em;color:#dbe3ef!important;margin:0!important}
 .thesis-report-nav{display:flex;gap:16px;overflow-x:auto;white-space:nowrap;background:#eaf0f6;padding:13px 22px;border:1px solid var(--edge);border-top:0;position:sticky;top:69px;z-index:10}
 .thesis-report-nav a{font:650 11px/1.5 system-ui,sans-serif;text-decoration:none;color:#32516f}
@@ -23,7 +23,7 @@ body.midas-thesis-mode #app{margin-top:26px}
 .thesis-report-section{background:#fff;border:1px solid var(--edge);border-top:none;padding:30px 35px;scroll-margin-top:145px}
 .thesis-report-section>h2{font-family:Georgia,"Times New Roman",serif;color:var(--ink);font-size:24px;margin:0 0 22px;padding-bottom:12px;border-bottom:1px solid var(--edge)}
 .thesis-report-section h3{font-family:Georgia,"Times New Roman",serif;font-size:18px;color:var(--ink);margin:22px 0 11px}
-.thesis-report-section p{font:400 13px/1.85 system-ui,sans-serif;color:#41556d;margin:0 0 16px;text-align:left;hyphens:none}
+.thesis-report-section p{font:400 13px/1.85 system-ui,sans-serif;color:#41556d;margin:0 0 16px;text-align:justify;text-align-last:left;hyphens:auto}
 .thesis-report-section strong{color:#193d66}
 .thesis-report-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .thesis-stat{background:#f5f8fb;border:1px solid var(--edge);border-radius:9px;padding:17px;min-width:0}
@@ -43,8 +43,8 @@ body.midas-thesis-mode #app{margin-top:26px}
 .thesis-report-table th{background:var(--light);color:#526d89;font-size:11px;text-transform:uppercase;letter-spacing:.04em}
 .thesis-report-muted{color:#687d91!important;font-size:11px!important}
 .thesis-line-break{display:block;height:4px}
-.thesis-source-body{max-width:950px;margin:0 auto}
-.thesis-source-body p{max-width:950px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12.5px;line-height:1.8}
+.thesis-source-body{max-width:none;margin:0}
+.thesis-source-body p{max-width:none;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12.5px;line-height:1.8}
 .thesis-source-body h3{padding-top:6px}
 .thesis-report-footer{background:#0d2b4e;color:#cdd9e9;text-align:center;font-size:11px;line-height:1.7;padding:20px 26px;border-radius:0 0 12px 12px}
 @media(max-width:880px){.thesis-report-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.thesis-report-section{padding:24px 20px}}
@@ -222,7 +222,7 @@ body.midas-thesis-mode #app{margin-top:26px}
  break-after:avoid;page-break-after:avoid
 }
 .thesis-report .thesis-source-paragraph{
- line-height:1.78;color:#273e5b;max-width:92ch;
+ line-height:1.78;color:#273e5b;max-width:none;
  margin-bottom:17px;white-space:normal
 }
 .thesis-report .thesis-source-labelled{
@@ -317,7 +317,7 @@ body.midas-thesis-mode #app{margin-top:26px}
  .thesis-report .thesis-source-risk-set{break-inside:avoid}
 }
 
-.thesis-report-lead p{margin:0;max-width:84ch;font-size:17px;line-height:1.65}
+.thesis-report-lead p{margin:0;max-width:none;font-size:17px;line-height:1.65}
 .thesis-report-section>p,.thesis-report-copy p,.thesis-editorial-list{font-size:16px;line-height:1.7}
 .thesis-report-copy p:last-child{margin-bottom:0}
 .thesis-report-copy:has(+*){margin-bottom:20px}
@@ -337,15 +337,32 @@ body.midas-thesis-mode #app{margin-top:26px}
  .thesis-report-nav{flex-wrap:wrap;row-gap:7px}
  .thesis-report-nav a{font-size:12px}
  .thesis-report-kpis{grid-template-columns:repeat(auto-fit,minmax(158px,1fr))}
- .thesis-report-copy,.thesis-editorial-list,.thesis-report .thesis-source-body{
-  columns:2;column-gap:clamp(32px,4vw,80px)
- }
- .thesis-report-copy p,.thesis-editorial-list>li,.thesis-source-body>.thesis-source-list>li{break-inside:avoid}
- .thesis-report-copy p,.thesis-editorial-list li,.thesis-report .thesis-source-body .thesis-source-paragraph{max-width:85ch}
- .thesis-report .thesis-source-body>:not(.thesis-source-paragraph,.thesis-source-list){column-span:all}
  .thesis-report-scenario-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px;align-items:start}
 }
 @media screen and (min-width:1200px){
  .thesis-insight-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .thesis-insight-grid>.thesis-insight-card:first-child{grid-column:1/-1}
+}
+
+/* Shared editorial contract: prose occupies the available container width.
+   Only explicit grids retain columns; tables and numerical labels keep their alignment. */
+.thesis-report p,
+.thesis-report .thesis-editorial-list li,
+.thesis-report .thesis-source-list li,
+.thesis-report .thesis-source-fact li,
+.thesis-report .thesis-source-risk-set li,
+.thesis-report .thesis-source-verdict-grid dd{
+ max-width:none;text-align:justify;text-align-last:left;hyphens:auto;overflow-wrap:break-word;
+}
+.thesis-report .thesis-report-copy,
+.thesis-report .thesis-editorial-list,
+.thesis-report .thesis-source-body{columns:auto;max-width:none;min-width:0}
+.thesis-report .thesis-source-body .thesis-source-paragraph{max-width:none}
+/* An unpaired item should not reserve a nonexistent second column. */
+.thesis-report .thesis-source-fact-grid>:last-child:nth-child(odd),
+.thesis-report .thesis-source-verdict-grid>:last-child:nth-child(odd),
+.thesis-report .thesis-source-risk-set ol>:last-child:nth-child(odd),
+.thesis-report .thesis-source-risk-cards>:last-child:nth-child(odd){grid-column:1/-1}
+@media screen and (min-width:1200px){
+ .thesis-report .thesis-insight-grid>:last-child:nth-child(even){grid-column:1/-1}
 }

@@ -303,3 +303,14 @@ test("Nautilus shows a numeric central scenario and an approved full report",()=
  assert.equal(full.get("NAUT").official_filings.length,3);
  assert.match(html,/<th scope="col">Salida FY2031, USD por acción<\/th>/);
 });
+
+
+test("Shared thesis typography uses full-width justified prose and preserves explicit grids",()=>{
+ const css=readFileSync(new URL("../src/thesis-report.css",import.meta.url),"utf8");
+ assert.doesNotMatch(css,/max-width:\s*\d+(?:ch|950px)\b/);
+ assert.doesNotMatch(css,/\bcolumns:\s*2\b/);
+ assert.match(css,/\.thesis-report p,[\s\S]*?max-width:none;text-align:justify;text-align-last:left;hyphens:auto/);
+ assert.match(css,/\.thesis-report \.thesis-source-body\{columns:auto;max-width:none;min-width:0\}/);
+ assert.match(css,/\.thesis-report-scenario-grid\{display:grid;grid-template-columns:minmax\(0,5fr\) minmax\(0,6fr\)/);
+ assert.match(css,/\.thesis-source-risk-cards>:last-child:nth-child\(odd\)\{grid-column:1\/-1\}/);
+});
