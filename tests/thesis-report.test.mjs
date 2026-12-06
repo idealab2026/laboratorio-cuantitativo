@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {renderThesisReport,verifyFullReports,verifyProvisionalReports} from "../src/thesis-report.mjs";
+import {renderThesisReport,verifyFullReports,verifyProvisionalReports,partitionThesisResearch} from "../src/thesis-report.mjs";
 
 const theses=JSON.parse(readFileSync(new URL("../data/public-theses.json",import.meta.url),"utf8"));
 const published=JSON.parse(readFileSync(new URL("../data/thesis-reports.json",import.meta.url),"utf8"));
@@ -22,7 +22,7 @@ test("Canonical website has 26 same-layout thesis routes with exactly 7 full res
   const cover=html.slice(0,html.indexOf("</header>"));
   assert.ok(!cover.includes(row.businessActivity),row.ticker);
   assert.match(cover,/Fecha de realización/);
-  assert.doesNotMatch(cover,/EDICIÓN WEB ÍNTEGRA|FICHA DOCUMENTAL|gates/i);
+  assert.doesNotMatch(cover,/CONTENIDO INTEGRADO|FICHA DOCUMENTAL|gates/i);
   assert.match(html,/<section class="thesis-report-section" id="report-summary"><h2>Resumen<\/h2>/);
   assert.doesNotMatch(html,/Resumen para el comité/i);
   assert.ok(html.indexOf('id="report-documents"')<html.indexOf('id="report-summary"'));
@@ -32,7 +32,7 @@ test("Canonical website has 26 same-layout thesis routes with exactly 7 full res
   assert.ok(html.includes("Valoración y escenarios"));
   assert.ok(html.includes("IDEA LAB / MIDAS"));
   if(full.has(row.ticker)){
-   assert.match(html,/EDICIÓN WEB ÍNTEGRA/);
+   assert.match(html,/CONTENIDO INTEGRADO/);
    assert.ok(html.length>7000);
   }else{
    assert.match(html,/FICHA DOCUMENTAL/);
@@ -166,8 +166,8 @@ test("Executive investment snapshots promote documented scenarios, hurdle prices
   const html=renderThesisReport(issuer,full.get(issuer.ticker)||null);
   assert.match(html,/Hipótesis y catalizadores/);
   assert.match(html,/Riesgos e invalidación/);
-  if(issuer.editorial) assert.match(html,/class="thesis-editorial-list"/);
-  else if(issuer.drivers?.includes(";")) assert.match(html,/class="thesis-source-fact"/);
+  if(issuer.editorial&&!full.has(issuer.ticker)) assert.match(html,/class="thesis-editorial-list"/);
+  else if(!issuer.editorial&&issuer.drivers?.includes(";")) assert.match(html,/class="thesis-source-fact"/);
  }
  const list=renderFocusList("Azure; Copilot; GitHub","Catalizadores");
  assert.match(list,/<li>Azure<\/li><li>Copilot<\/li><li>GitHub<\/li>/);
@@ -183,7 +183,7 @@ test("SYM uses the approved report and dated DCF figures after the gates pass",(
  const row=theses.records.find(r=>r.ticker==="SYM");
  const report=full.get("SYM");
  const html=renderThesisReport(row,report);
- assert.match(html,/INFORME EJECUTIVO · EDICIÓN WEB ÍNTEGRA/);
+ assert.match(html,/TESIS DE INVERSIÓN · CONTENIDO INTEGRADO/);
  assert.match(html,/5\/5 gates/);
  assert.match(html,/Exol y el calendario de caja/);
  assert.match(html,/10,29/);
@@ -209,15 +209,18 @@ test("The provisional contract still rejects unratified values and unsafe disclo
  assert.throws(()=>verifyProvisionalReports(source,rows.map(r=>r.ticker==="SYM"?{...r,baseTarget:100}:r),otherApproved));
 });
 
-test("Thesis editions tell the story through to a reasoned conclusion with the original as an appendix",()=>{
+test("Every thesis is a single continuous report with a final conclusion",()=>{
  const edited=theses.records.filter(r=>r.editorial);
  assert.deepEqual(edited.map(r=>r.ticker).sort(),["6324","ACS.MC","ADBE","ASTS","CAT","META","MSFT","NAUT","NET","NFLX","NOVT","NVEC","PLTR","SYM"]);
  for(const row of edited){
   const html=renderThesisReport(row,full.get(row.ticker));
-  assert.ok(html.includes(row.editorial.opening));
-  assert.ok(html.includes(row.editorial.conclusion));
-  assert.ok(html.indexOf('id="report-conclusion"')<html.indexOf('id="report-original"'));
-  if(full.has(row.ticker))assert.match(html,/<summary>Leer informe original completo<\/summary>/);
+  if(!full.has(row.ticker)){
+   assert.ok(html.includes(row.editorial.opening));
+   assert.ok(html.includes(row.editorial.conclusion));
+  }
+  assert.ok(html.indexOf('id="report-monitoring"')<html.indexOf('id="report-conclusion"'));
+  assert.doesNotMatch(html,/id="report-original"|href="#report-original"|thesis-report-source-toggle|Leer informe original completo|Anexo · Investigación íntegra/);
+  assert.equal((html.match(/<h2>Resumen<\/h2>/g)||[]).length,1);
  }
  const nflx=renderThesisReport(edited.find(r=>r.ticker==="NFLX"));
  assert.match(nflx,/2026–2030 de 4–7 %/);
@@ -301,7 +304,7 @@ test("Nautilus shows a numeric central scenario and an approved full report",()=
  assert.equal(full.get("NAUT").gate_status,"5/5");
  assert.equal(theses.official_documents.records.NAUT.length,68);
  const html=renderThesisReport(record,full.get("NAUT"));
- assert.match(html,/INFORME EJECUTIVO · EDICIÓN WEB ÍNTEGRA/);
+ assert.match(html,/TESIS DE INVERSIÓN · CONTENIDO INTEGRADO/);
  assert.match(html,/P10, P12, P15 y P20 del central son 0,170, 0,156, 0,136 y 0,110 USD/);
  assert.match(html,/<th scope="row">Central<\/th><td>0,28 USD<\/td><td>-35,16 %<\/td>/);
  assert.match(html,/Umbrales de entrada/);
@@ -332,8 +335,8 @@ test("NAUT distinguishes instrument development, current analysis services and p
  assert.match(record.editorial.business,/Actividad actual:/);
  assert.match(record.editorial.business,/Modelo comercial previsto:/);
  const html=renderThesisReport(record,report);
- assert.match(html,/Actividad actual:/);
- assert.match(html,/Modelo comercial previsto:/);
+ assert.match(html,/En la fase precomercial, su primer canal es Early Access/);
+ assert.match(html,/Con Voyager, Nautilus aspira a ofrecer el instrumento y los consumibles/);
 });
 
 
@@ -368,4 +371,27 @@ test("All 26 reports share the verified table document links and parallel catego
   const cover=html.slice(0,html.indexOf("</header>"));
   assert.match(cover,/class="thesis-report-subhead">Fecha de realización/);
  }
+});
+
+
+test("All complete reports distribute every source line and preserve every original research table in the integrated document",async()=>{
+ const {renderCanonicalSource}=await import("../src/thesis-insights.mjs");
+ const tableList=html=>[...html.matchAll(/<table(?:\s[^>]*)?>[\s\S]*?<\/table>/g)].map(m=>m[0]);
+ for(const row of theses.records.filter(row=>full.has(row.ticker))){
+  const report=full.get(row.ticker),chunks=partitionThesisResearch(report);
+  assert.equal(chunks.map(x=>x.text).join("\n"),report.source_text,row.ticker);
+  assert.ok(chunks.some(x=>x.section==="management"),row.ticker);
+  assert.ok(chunks.some(x=>x.section==="valuation"),row.ticker);
+  const html=renderThesisReport(row,report);
+  for(const table of tableList(renderCanonicalSource(report.source_text,row)))assert.ok(html.includes(table),row.ticker+" original table lost: "+table.slice(0,160));
+  assert.doesNotMatch(html,/id="report-original"|thesis-report-source-toggle/);
+ }
+ const row=theses.records.find(r=>r.ticker==="NAUT"),html=renderThesisReport(row,full.get("NAUT"));
+ const section=id=>html.match(new RegExp('<section class="thesis-report-section" id="report-'+id+'">([\\s\\S]*?)</section>'))?.[1]||"";
+ assert.match(section("business"),/Quantum-Si/);
+ assert.match(section("management"),/Perceptive/);
+ assert.match(section("valuation"),/5,807/);
+ assert.match(section("valuation"),/772,471/);
+ assert.match(section("monitoring"),/Validación económica/);
+ assert.throws(()=>partitionThesisResearch({...full.get("NAUT"),section_layout:[["business","nonexistent"]]}));
 });
