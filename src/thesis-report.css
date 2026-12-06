@@ -381,3 +381,8 @@ body.midas-thesis-mode #app{margin-top:26px}
 .thesis-report-document-group a{color:#235783;text-decoration:underline;text-underline-offset:2px}
 .thesis-report .thesis-report-subhead{text-align:left}
 @media(max-width:600px){.thesis-report-document-grid{grid-template-columns:1fr}.thesis-report-document-group ul{max-height:230px}}
+
+/* Document representations are separated without inflating the logical inventory. */
+.thesis-document-format{margin-top:18px;padding-top:12px;border-top:1px solid var(--edge)}
+.thesis-document-format>h3{margin:0;color:var(--ink);font:750 15px/1.5 system-ui,sans-serif}
+.thesis-document-format>h3 small{font-weight:550;color:var(--muted);margin-left:8px}
