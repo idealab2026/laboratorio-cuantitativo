@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
 import {readFileSync,existsSync} from "node:fs";
 import {algorithmIntroduction,algorithmTheory,paperLeaderboard,economicRecordFor} from "../src/algorithm-detail.mjs";
 import {verifyOriginalPaper} from "../src/original-paper.mjs";
@@ -1454,5 +1455,6 @@ test("Competition table keeps a desktop sticky header and the thesis zebra patte
  assert.ok(css.includes(".full-competition-table thead th{position:sticky;top:calc(var(--midas-nav-inner-height,68px) + 1px)"));
  assert.ok(css.includes(".full-competition-table{overflow:visible}"));
  assert.ok(css.includes(".full-competition-table thead{display:none}"),"Preserve narrow-screen cards");
- assert.ok(index.includes("./styles.css?v=20261206-competition-sticky"));
+ const digest=createHash("sha256").update(css).digest("hex").slice(0,12);
+ assert.ok(index.includes("./styles.css?v="+digest));
 });
