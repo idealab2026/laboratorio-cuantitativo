@@ -239,5 +239,20 @@ class ThesisPDFTests(unittest.TestCase):
                     notes=text_pages.get("Serie original no reconstruida al no disponer de la tabla fuente.",[])
                     self.assertEqual(sorted(notes),figure_pages)
 
+    def test_naut_competitive_appendix_pdf(self):
+        records,approved=mod.verify(self.theses,self.reports)
+        record=next(x for x in records if x["ticker"]=="NAUT")
+        report=approved["NAUT"]
+        blocks=mod.canonical_source_blocks(report["source_text"])
+        flattened=str(blocks)
+        for term in ("Quantum-Si","Portal Biotech","Glyphic","SEEDS","Perceptive","5,807","18,16 %","772,471","29,322","Validación económica"):
+            self.assertIn(term,flattened)
+        self.assertEqual((record["bearTarget"],record["baseTarget"],record["bullTarget"]),(0,0.276,1.022))
+        with tempfile.TemporaryDirectory() as d:
+            output=Path(d)/"NAUT.pdf"
+            mod.report_pdf(record,report,output)
+            self.assertTrue(output.read_bytes().startswith(b"%PDF"))
+            self.assertGreater(output.stat().st_size,8000)
+
 if __name__=="__main__":
     unittest.main()
