@@ -26,7 +26,7 @@ jobs:
       github.event_name != 'workflow_run' ||
       (github.event.workflow_run.conclusion == 'success' &&
        !contains(fromJSON('["MIDAS XNYS preflight","MIDAS XNYS source-only recovery"]'), github.event.workflow_run.display_title))
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON(github.repository == 'idealab2026/laboratorio-cuantitativo' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && github.event_name != 'pull_request_target' && vars.MIDAS_EXECUTION_RUNNER == 'mac' && '["self-hosted","macOS","midas"]' || '["ubuntu-latest"]') }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -35,6 +35,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Isolate Python packages on the Mac runner
+        if: runner.environment == 'self-hosted' && runner.os == 'macOS'
+        shell: bash
+        run: |
+          set -euo pipefail
+          MIDAS_JOB_VENV="$(mktemp -d "$RUNNER_TEMP/midas-python-$GITHUB_JOB-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.XXXXXX")"
+          python -m venv "$MIDAS_JOB_VENV"
+          printf '%s\n' "$MIDAS_JOB_VENV/bin" >> "$GITHUB_PATH"
+          printf 'VIRTUAL_ENV=%s\n' "$MIDAS_JOB_VENV" >> "$GITHUB_ENV"
       - name: Install numerical and exchange-calendar dependencies
         run: python -m pip install -r timesfm_strategy/requirements-daily.txt
       - name: Verify isolated cohort

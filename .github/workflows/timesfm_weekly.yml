@@ -23,7 +23,7 @@ concurrency:
 
 jobs:
   timesfm-weekly:
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON(github.repository == 'idealab2026/laboratorio-cuantitativo' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && github.event_name != 'pull_request_target' && vars.MIDAS_EXECUTION_RUNNER == 'mac' && '["self-hosted","macOS","midas"]' || '["ubuntu-latest"]') }}
     timeout-minutes: 65
     env:
       HF_HOME: ${{ github.workspace }}/.hf-cache
@@ -38,6 +38,15 @@ jobs:
           cache-dependency-path: |
             timesfm_strategy/requirements-daily.txt
             timesfm_strategy/requirements-weekly.txt
+      - name: Isolate Python packages on the Mac runner
+        if: runner.environment == 'self-hosted' && runner.os == 'macOS'
+        shell: bash
+        run: |
+          set -euo pipefail
+          MIDAS_JOB_VENV="$(mktemp -d "$RUNNER_TEMP/midas-python-$GITHUB_JOB-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.XXXXXX")"
+          python -m venv "$MIDAS_JOB_VENV"
+          printf '%s\n' "$MIDAS_JOB_VENV/bin" >> "$GITHUB_PATH"
+          printf 'VIRTUAL_ENV=%s\n' "$MIDAS_JOB_VENV" >> "$GITHUB_ENV"
       - name: Install lightweight test dependencies
         run: python -m pip install -r timesfm_strategy/requirements-daily.txt
       - name: Test no-backfill and signal contract (no model download)

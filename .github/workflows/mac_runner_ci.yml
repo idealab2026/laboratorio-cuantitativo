@@ -1,0 +1,35 @@
+name: MIDAS Mac runner contract CI
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/**'
+      - 'scripts/install_macos_runner.py'
+      - 'scripts/test_install_macos_runner.py'
+      - 'scripts/test_mac_runner_routing.py'
+      - 'weekly_ml/requirements-live.txt'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/**'
+      - 'scripts/install_macos_runner.py'
+      - 'scripts/test_install_macos_runner.py'
+      - 'scripts/test_mac_runner_routing.py'
+      - 'weekly_ml/requirements-live.txt'
+
+permissions:
+  contents: read
+
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install workflow parser
+        run: python -m pip install PyYAML==6.0.3
+      - name: Verify routing, installation boundaries and environment isolation
+        run: python -m unittest scripts.test_mac_runner_routing scripts.test_install_macos_runner -v

@@ -6,6 +6,39 @@ en el mismo repositorio institucional. Arquitectura: GitHub público, Actions y
 Pages; coste cero siempre. Credenciales de Actions en GitHub Secrets. El respaldo
 local usa la sesión institucional de `gh` guardada en el llavero del usuario.
 
+## Ejecución de los motores en el Mac
+
+Los workflows de ejecución permiten seleccionar un runner propio con la variable
+de repositorio `MIDAS_EXECUTION_RUNNER=mac`. La selección exige el repositorio
+institucional y `main`; las comprobaciones de PR y otras referencias conservan
+Ubuntu. Con la variable ausente o en `hosted`, se conservan los runners alojados.
+El Mac utiliza las etiquetas `self-hosted`, `macOS` y `midas`.
+
+La captura, el reloj y sus consumidores mantienen los mismos grupos de
+concurrencia, controles de sesión y libros. Cada job del Mac crea un entorno
+Python independiente. El paquete completo requiere Apple Silicon nativo;
+Weekly ML conserva TensorFlow 2.21.0 con la distribución disponible para macOS.
+No se ejecuta un segundo motor directo fuera de los bloqueos de Actions.
+
+El procedimiento verificable está en [MAC_RUNNER.md](MAC_RUNNER.md), con
+instalador `scripts/install_macos_runner.py`. Este verifica la identidad
+institucional, el paquete oficial, la aprobación obligatoria de contribuciones
+externas, el runner conectado y la ausencia de trabajos pendientes antes de
+cambiar el destino. Los trabajos ya en cola no se trasladan al cambiar la
+variable. La opción explícita `--cancel-unstarted` permite retirar intentos de
+`main` cuyo intento y jobs se hayan comprobado sin inicio, y exige confirmar su
+cancelación. Si se observa un trabajo iniciado o un estado incierto, bloquea el
+cambio. El instalador no vuelve a ejecutar órdenes antiguas.
+
+`mac-runner-check.yml` permite comprobar el host, Python y las dependencias de
+observación sin escribir en los libros. Un runner conectado o una comprobación
+correcta no acredita operaciones económicas: se necesitan los recibos y la
+lectura posterior de los libros publicados.
+
+El Mac aporta la ejecución, pero Actions sigue coordinando los jobs. Esta
+opción no sustituye el servicio de GitHub cuando este falla antes de crear o
+entregar un job. Tampoco crea un plan previo a una apertura que ya pasó.
+
 ## Respaldo del arranque desde el Mac
 
 `scripts/clock_wakeup.py --state ruta_local/estado.json` permite que un LaunchAgent
