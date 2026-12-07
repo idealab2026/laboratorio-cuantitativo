@@ -25,6 +25,11 @@ captura común con sus consumidores si falta la salud publicada de esa sesión.
 La captura conserva su propio control de calendario y sus comprobaciones de
 fuente. Se inspeccionan todos los estados no terminales antes de cada despacho.
 
+Los pases de comprobación previa y recuperación exclusiva de fuente llevan un
+título de ejecución propio. La selección multicriterio, GS Quant y el runtime público comprueban ese
+título antes de aceptar un evento dependiente de captura. La cadena económica
+continúa después de las capturas normales verificadas.
+
 El registro local guarda la intención antes de solicitar el arranque. Un timeout
 ambiguo queda pendiente de conciliación en ese registro. Cada preparación,
 precierre y captura dispone de una solicitud por sesión. La tarea de vigilancia

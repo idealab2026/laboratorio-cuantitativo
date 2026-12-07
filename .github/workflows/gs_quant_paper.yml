@@ -22,7 +22,10 @@ concurrency:
   cancel-in-progress: false
 jobs:
   cohort:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       !contains(fromJSON('["MIDAS XNYS preflight","MIDAS XNYS source-only recovery"]'), github.event.workflow_run.display_title))
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

@@ -1,4 +1,8 @@
 name: MIDAS common XNYS OHLC capture
+run-name: >-
+  ${{ github.event_name == 'workflow_dispatch' && !inputs.capture_session && 'MIDAS XNYS preflight'
+      || github.event_name == 'push' && 'MIDAS XNYS source-only recovery'
+      || github.workflow }}
 
 on:
   # Push recovery is source-only; never launches yesterday's consumers.
