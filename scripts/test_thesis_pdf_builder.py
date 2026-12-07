@@ -21,11 +21,23 @@ class ThesisPDFTests(unittest.TestCase):
         cls.theses=json.loads((ROOT/"data/public-theses.json").read_text("utf8"))
         cls.reports=json.loads((ROOT/"data/thesis-reports.json").read_text("utf8"))
 
-    def test_canonical_seven_full_and_twenty_one_summary(self):
+    def test_canonical_eight_full_and_twenty_summary(self):
         records,approved=mod.verify(self.theses,self.reports)
         self.assertEqual(len(records),28)
-        self.assertEqual(set(approved),{"ADBE","CAT","MSFT","META","NAUT","PLTR","SYM"})
-        self.assertEqual(len(records)-len(approved),21)
+        self.assertEqual(set(approved),{"ADBE","CAT","HIMS","MSFT","META","NAUT","PLTR","SYM"})
+        self.assertEqual(len(records)-len(approved),20)
+
+    def test_hims_dated_horizon_and_ten_source_tables(self):
+        records,approved=mod.verify(self.theses,self.reports)
+        row=next(r for r in records if r["ticker"]=="HIMS")
+        self.assertEqual(mod.valuation_horizon_years(row),1853/365.25)
+        self.assertEqual(mod.valuation_horizon_years({}),5)
+        self.assertEqual(row["priceFor15"],row["baseTarget"]/1.15**mod.valuation_horizon_years(row))
+        blocks=mod.canonical_source_blocks(approved["HIMS"]["source_text"])
+        self.assertEqual(sum(kind=="table" for kind,value in blocks),10)
+        self.assertEqual(sum(kind=="figure" for kind,value in blocks),3)
+        script=(ROOT/"scripts/build_thesis_pdfs.py").read_text()
+        self.assertIn('if ticker in {"ADBE", "HIMS"}:',script)
 
     def test_visual_explainers_and_semantic_source_tables(self):
         rows,approved=mod.verify(self.theses,self.reports)
@@ -163,6 +175,8 @@ class ThesisPDFTests(unittest.TestCase):
                     original=approved.get(ticker,{})
                     mod.report_pdf(record,original,Path(d)/(ticker+".pdf"),financial_by_ticker.get(ticker))
                     for title,tables in body_pages.items():
+                        if record.get("targetDate") and title=="Umbrales de entrada a cinco años":
+                            title="Umbrales de entrada hasta "+record["targetDate"]
                         self.assertEqual([page for page,_ in tables],[heading_pages[title]],title)
                     periods=financial_by_ticker.get(ticker,{}).get("periods",[])
                     if periods:
@@ -232,6 +246,8 @@ class ThesisPDFTests(unittest.TestCase):
                         expected_figures.append((title,labels,note))
                     self.assertEqual(len(drawings),len(expected_figures))
                     for (title,prefixes,note),(page,labels) in zip(expected_figures,drawings):
+                        if record.get("targetDate") and title=="Retorno acumulado del precio en cinco años":
+                            title="Retorno acumulado del precio hasta "+record["targetDate"]
                         self.assertEqual(text_pages.get(title),[page],title)
                         for prefix in prefixes:
                             self.assertTrue(any(label.startswith(prefix) for label in labels),(title,prefix))
@@ -283,18 +299,18 @@ class ThesisPDFTests(unittest.TestCase):
         for item in inventory["NAUT"]:
             self.assertIn(item["title"],drawn)
 
-    def test_hims_pdf_archive_includes_all_formats_and_407_unique_links(self):
+    def test_hims_pdf_archive_includes_all_formats_and_408_unique_links(self):
         inventory=self.theses["official_documents"]["records"]["HIMS"]
-        self.assertEqual(len(inventory),276)
+        self.assertEqual(len(inventory),277)
         groups=mod.official_document_groups(self.theses,"HIMS")
         counts=Counter()
         for label,documents in groups:
             counts[label.split(" / ")[0]]+=len(documents)
-        self.assertEqual(counts,{"PDF · lectura":196,"HTML · originales":130,"TXT · anexos y envíos completos":71,"JSON · datos oficiales":9,"CSV · tablas de consulta":1})
+        self.assertEqual(counts,{"PDF · lectura":197,"HTML · originales":130,"TXT · anexos y envíos completos":71,"JSON · datos oficiales":9,"CSV · tablas de consulta":1})
         documents=[item for _,items in groups for item in items]
-        self.assertEqual(len(documents),407)
-        self.assertEqual(len({item["drive_id"] for item in documents}),407)
-        self.assertEqual(len({item.get("source_drive_id",item["drive_id"]) for item in documents}),276)
+        self.assertEqual(len(documents),408)
+        self.assertEqual(len({item["drive_id"] for item in documents}),408)
+        self.assertEqual(len({item.get("source_drive_id",item["drive_id"]) for item in documents}),277)
         self.assertEqual(groups[0][0],"PDF · lectura / Contratos y anexos")
         self.assertTrue(any(label.endswith(" / Mercado y cotización") for label,_ in groups))
         self.assertTrue(any(label.endswith(" / Comparables") for label,_ in groups))
@@ -415,10 +431,10 @@ process.stdout.write(renderThesisDocumentArchive("HIMS",documents.get("HIMS")));
         groups=mod.official_document_groups(self.theses,"HIMS")
         expected=[("https://drive.google.com/file/d/"+item["drive_id"]+"/view",item["title"]) for _,documents in groups for item in documents]
         self.assertEqual(parser.links,expected)
-        self.assertIn("276 registros documentales",result.stdout)
+        self.assertIn("277 registros documentales",result.stdout)
         self.assertIn("Los formatos agrupados se muestran bajo el mismo registro.",result.stdout)
         self.assertNotIn("Las distintas versiones de un documento se cuentan una sola vez.",result.stdout)
-        self.assertEqual(len(parser.links),407)
+        self.assertEqual(len(parser.links),408)
 
     def test_hims_rendered_pdf_contains_all_links_and_the_record_count(self):
         groups=mod.official_document_groups(self.theses,"HIMS")
@@ -437,7 +453,7 @@ process.stdout.write(renderThesisDocumentArchive("HIMS",documents.get("HIMS")));
             mod.report_pdf(record,None,output,document_groups=groups)
             self.assertTrue(output.read_bytes().startswith(b"%PDF"))
         self.assertEqual(urls,expected)
-        self.assertIn("276 registros documentales. Los formatos agrupados se muestran bajo el mismo registro. Los extractos PDF y las tablas derivadas se identifican en sus enlaces.",drawn)
+        self.assertIn("277 registros documentales. Los formatos agrupados se muestran bajo el mismo registro. Los extractos PDF y las tablas derivadas se identifican en sus enlaces.",drawn)
         self.assertFalse(any("Las distintas versiones de un documento se cuentan una sola vez." in text for text in drawn))
 
     def test_integrated_research_preserves_original_source_and_all_matrices(self):

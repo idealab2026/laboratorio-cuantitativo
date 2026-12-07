@@ -7,7 +7,7 @@ const money=(v,r)=>num(v)?fmt(v)+(r.currency?" "+esc(r.currency):""):"N/D";
 const date=v=>typeof v==="string"&&(/^\d{4}-\d{2}-\d{2}$/.test(v)||v==="");
 const TITLES=["ticker","company","theme","lastReview","studyDate","market","currency","priceDate","earningsRecord","thesisStatus","valuationStatus","summary","drivers","risks"];
 const AMOUNTS=["recordedPrice","referencePrice","bearCagr","baseCagr","bullCagr","bearTarget","baseTarget","bullTarget","priceFor15"];
-const OPTIONAL_FIELDS=new Set(["editorial","referenceDate","targetBasis","businessActivity","classification","briefComment","nextEarningsDate","nextEarningsStatus","nextEarningsReviewedDate","nextEarningsSource","priceReviewedDate","currentClose","currentCloseDate","currentCloseCurrency","currentCloseSource","extraordinaryCagr","extraordinaryTarget","extraordinaryNote"]);
+const OPTIONAL_FIELDS=new Set(["editorial","referenceDate","targetDate","targetBasis","businessActivity","classification","briefComment","nextEarningsDate","nextEarningsStatus","nextEarningsReviewedDate","nextEarningsSource","priceReviewedDate","currentClose","currentCloseDate","currentCloseCurrency","currentCloseSource","extraordinaryCagr","extraordinaryTarget","extraordinaryNote"]);
 const PRIVATE=/(?:https?:\/\/|[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}|github_pat_|ghp_|refresh_token|private_key|iban)/i;
 const EDITORIAL_TEXT=["opening","business","financial","valuation","monitoring","conclusion"];
 const EDITORIAL_LISTS=["drivers","risks"];
@@ -22,6 +22,12 @@ export function publicValuationLabel(record){
  if(!num(record.baseTarget)&&num(record.baseCagr))return "Histórica · solo tasas anuales";
  if(!num(record.baseTarget)&&record.valuationStatus==="COMPLETO")return "Valoración pendiente de reconstruir";
  return record.valuationStatus||record.thesisStatus||"Pendiente";
+}
+// Existing studies retain their documented five-year convention. An explicitly
+// dated target uses elapsed calendar days / 365.25, never an inferred duration.
+export function valuationHorizonYears(record){
+ if(!record?.targetDate)return 5;
+ return (Date.parse(record.targetDate+"T00:00:00Z")-Date.parse(record.referenceDate+"T00:00:00Z"))/(86400000*365.25);
 }
 export function verifyPublicTheses(doc){
  if(!doc||doc.schema!=="midas_public_theses_v1"||
@@ -67,6 +73,12 @@ export function verifyPublicTheses(doc){
    if(r[key]!==null&&r[key]<0)throw Error("Cotización negativa");
   if(Object.hasOwn(r,"referenceDate")&&(!r.referenceDate||!date(r.referenceDate)||!num(r.referencePrice)||!r.currency))
    throw Error("Referencia del estudio sin un precio y fecha válidos");
+  if(Object.hasOwn(r,"targetDate")){
+   const validDate=value=>typeof value==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&Number.isFinite(Date.parse(value+"T00:00:00Z"))&&new Date(value+"T00:00:00Z").toISOString().slice(0,10)===value;
+   const years=valuationHorizonYears(r);
+   if(!validDate(r.targetDate)||!validDate(r.referenceDate)||!num(r.referencePrice)||r.referencePrice<=0||!num(years)||years<=0||years>50)
+    throw Error("Horizonte de valoración fechado no válido");
+  }
   if(Object.hasOwn(r,"targetBasis")&&(r.targetBasis!=="implied_from_cagr"||
      !r.referenceDate||!["bearTarget","baseTarget","bullTarget","bearCagr","baseCagr","bullCagr"].every(key=>num(r[key]))))
    throw Error("Objetivos implícitos sin datos de origen completos");

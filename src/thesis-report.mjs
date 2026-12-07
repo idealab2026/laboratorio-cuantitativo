@@ -1,5 +1,5 @@
-import {renderThesisDocumentArchive} from "./public-theses.mjs?v=681f486b1475";
-import {renderCanonicalSource,renderExplanatoryCharts,renderFocusList} from "./thesis-insights.mjs?v=7184e91073c5";
+import {renderThesisDocumentArchive,valuationHorizonYears} from "./public-theses.mjs?v=ececc47c82df";
+import {renderCanonicalSource,renderExplanatoryCharts,renderFocusList} from "./thesis-insights.mjs?v=86da2c8cb03c";
 import {renderFinancialSankey} from "./financial-sankey.mjs?v=8703c77268d8";
 /* IDEA LAB / MIDAS — one editorial renderer for every public investment thesis.
    Immutable source: data/public-theses.json. Canonical prose is only shown when
@@ -67,7 +67,7 @@ function scenarioPlot(record){
  if(!amounts.length)return '<p class="thesis-report-muted">No existen objetivos verificables.</p>';
  const max=Math.max(...amounts,valid(record.referencePrice)?record.referencePrice:0,1)*1.13;
  const origin=120,width=680;
- let out='<svg class="thesis-scenarios-chart" viewBox="0 0 990 295" role="img" aria-label="Comparación de escenarios de precio objetivo y CAGR en cinco años">';
+ let out='<svg class="thesis-scenarios-chart" viewBox="0 0 990 295" role="img" aria-label="Comparación de escenarios de precio objetivo y CAGR '+(record.targetDate?'hasta '+h(formatDate(record.targetDate)):'en cinco años')+'">';
  points.forEach(([name,price,cagr,color],index)=>{
   const y=30+index*78;
   out+='<text x="12" y="'+(y+22)+'" class="chart-label">'+name+'</text>';
@@ -90,7 +90,7 @@ function entries(record){
  return '<table class="thesis-report-table"><thead><tr><th>Rentabilidad anual</th><th>Precio máximo teórico</th><th>Naturaleza</th></tr></thead><tbody>'+
  rates.map(r=>{
  const fromRecord=r===.15&&valid(record.priceFor15);
- const value=fromRecord?record.priceFor15:record.baseTarget/Math.pow(1+r,5);
+ const value=fromRecord?record.priceFor15:record.baseTarget/Math.pow(1+r,valuationHorizonYears(record));
  return '<tr><td>'+fmt(r*100,0)+' %</td><td>'+money(value,record.currency)+'</td><td>'+(fromRecord?'Umbral documentado':'Derivado matemático; no estimación aprobada')+'</td></tr>';
  }).join("")+'</tbody></table>';
 }
@@ -143,7 +143,8 @@ function valuationBody(record,editorial){
   '<h3>'+(implied?'Precios implícitos para 2031':'Comparación de objetivos a 2031')+'</h3>'+
   '<div class="thesis-report-scenario-grid">'+table+'<div class="thesis-report-chartbox" tabindex="0" role="region" aria-label="Gráfico de precios objetivo">'+scenarioPlot(record)+'</div></div>'+
   (cases.every(([,target])=>valid(target))?'<h3>Lectura visual de la valoración</h3>'+renderExplanatoryCharts(record):"")+
-  (valid(record.baseTarget)?'<h3>Umbrales de entrada a cinco años</h3>'+entries(record)+
+  (valid(record.baseTarget)?'<h3>Umbrales de entrada '+(record.targetDate?'hasta '+h(formatDate(record.targetDate)):'a cinco años')+'</h3>'+entries(record)+
+   (record.targetDate?'<p class="thesis-report-muted">Horizonte desde '+h(formatDate(record.referenceDate))+' hasta '+h(formatDate(record.targetDate))+': '+fmt(valuationHorizonYears(record),4)+' años, calculados como días naturales / 365,25.</p>':'')+
    '<p class="thesis-report-muted">El umbral indica qué precio de partida daría la tasa anual indicada si se alcanza el objetivo central. El umbral del 15 % procede del expediente cuando está documentado. Los demás son cálculos ilustrativos.</p>':'');
 }
 function editorialList(items,source,title){

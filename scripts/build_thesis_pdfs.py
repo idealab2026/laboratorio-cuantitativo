@@ -8,6 +8,7 @@ import argparse
 from html import escape
 import json
 import math
+from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
 import re
@@ -47,6 +48,13 @@ def init_fonts():
             return
 
 def numeric(x): return isinstance(x,(int,float)) and not isinstance(x,bool) and math.isfinite(x)
+def valuation_horizon_years(record):
+    if not record.get("targetDate"):
+        return 5
+    days=(date.fromisoformat(record["targetDate"])-date.fromisoformat(record["referenceDate"])).days
+    if not 0 < days / 365.25 <= 50:
+        raise ValueError("Invalid dated valuation horizon")
+    return days / 365.25
 def amount(x,cc="USD",digits=None):
     if not numeric(x):return "N/D"
     if digits is None:digits=0 if cc=="JPY" else 2
@@ -172,7 +180,8 @@ def trajectory_chart(record):
         dr.add(String(l-5,yy-2,amount(high*i/4,"").strip(),fontName=FONT,fontSize=6.7,fillColor=MUTED,textAnchor="end"))
     for yr in range(6):
         xx=l+(r-l)*yr/5
-        dr.add(String(xx,21,str(2026+yr),fontName=FONT,fontSize=7,fillColor=MUTED,textAnchor="middle"))
+        label = (date.fromisoformat(record["referenceDate"])+(date.fromisoformat(record["targetDate"])-date.fromisoformat(record["referenceDate"]))*yr/5).strftime("%d/%m/%Y") if record.get("targetDate") else str(2026+yr)
+        dr.add(String(xx,21,label,fontName=FONT,fontSize=7,fillColor=MUTED,textAnchor="middle"))
     for idx,(name,target,color) in enumerate(filtered):
         points=[]
         for yr in range(6):
@@ -689,7 +698,7 @@ def report_pdf(record, extra, target, financial=None, document_groups=None):
         figures = [
             ("Precios por escenario para 2031",chart,None),
             ("Trayectorias matemáticas 2026–2031",trajectory_chart,"La interpolación ilustra un camino constante entre los dos extremos."),
-            ("Retorno acumulado del precio en cinco años",accumulated_chart,"Compara el objetivo con el precio histórico y excluye dividendos."),
+            ("Retorno acumulado del precio "+("hasta "+record["targetDate"] if record.get("targetDate") else "en cinco años"),accumulated_chart,"Compara el objetivo con el precio histórico y excluye dividendos."),
             ("Referencia, umbral del 15 % y escenario central",entry_chart,entry_note),
         ]
         for label,figure_fn,footnote in figures if complete_targets else figures[:1]:
@@ -700,11 +709,11 @@ def report_pdf(record, extra, target, financial=None, document_groups=None):
                     figure.append(P(footnote,s["small"]))
                 story.append(KeepTogether(figure))
         if numeric(record.get("baseTarget")):
-            heading("Umbrales de entrada a cinco años")
+            heading("Umbrales de entrada "+("hasta "+record["targetDate"] if record.get("targetDate") else "a cinco años"))
             thresholds = []
             for rate in (.10,.12,.15,.20):
                 documented = rate==.15 and numeric(record.get("priceFor15"))
-                value = record["priceFor15"] if documented else record["baseTarget"]/((1+rate)**5)
+                value = record["priceFor15"] if documented else record["baseTarget"]/((1+rate)**valuation_horizon_years(record))
                 thresholds.append((str(int(rate*100))+" %",amount(value,cc),
                                    "Límite matemático" if value == 0 else
                                    "Umbral del estudio" if documented else "Cálculo ilustrativo"))
@@ -860,7 +869,7 @@ def main():
     output=Path(opt.output);output.mkdir(parents=True,exist_ok=True)
     for record in records:
         ticker = record["ticker"]
-        if ticker == "ADBE":
+        if ticker in {"ADBE", "HIMS"}:
             mirror_web_report(ticker,opt.theses,opt.reports,opt.provisional,financial_path,output/(ticker+".pdf"))
         else:
             report_pdf(record,reports.get(ticker),output/(ticker+".pdf"),financial.get(ticker),official_document_groups(thesis_catalog,ticker))
