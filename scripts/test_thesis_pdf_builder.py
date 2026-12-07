@@ -1,11 +1,14 @@
 """Quality gate for all publicly reproducible corporate thesis PDFs."""
 from collections import Counter
+from html.parser import HTMLParser
 import importlib.util
 import json
 from pathlib import Path
+import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
+from reportlab.pdfgen.canvas import Canvas
 
 ROOT=Path(__file__).resolve().parents[1]
 spec=importlib.util.spec_from_file_location("build_thesis_pdfs",ROOT/"scripts/build_thesis_pdfs.py")
@@ -260,7 +263,7 @@ class ThesisPDFTests(unittest.TestCase):
         for record in records:
             groups=mod.official_document_groups(self.theses,record["ticker"])
             originals=inventory.get(record["ticker"],[])
-            expected=[item["drive_id"] for item in originals]+[item["pdf_drive_id"] for item in originals if "pdf_drive_id" in item]
+            expected=[item["drive_id"] for item in originals]+[item[key] for item in originals for key in ("pdf_drive_id","txt_drive_id","csv_drive_id") if key in item]
             self.assertEqual(sorted(x["drive_id"] for _,docs in groups for x in docs),sorted(expected))
         record=next(x for x in records if x["ticker"]=="NAUT")
         drawn=[]
@@ -280,14 +283,25 @@ class ThesisPDFTests(unittest.TestCase):
         for item in inventory["NAUT"]:
             self.assertIn(item["title"],drawn)
 
-    def test_hims_pdf_archive_includes_both_formats_without_duplicate_originals(self):
+    def test_hims_pdf_archive_includes_all_formats_and_382_unique_links(self):
         inventory=self.theses["official_documents"]["records"]["HIMS"]
-        self.assertEqual(len(inventory),247)
+        self.assertEqual(len(inventory),260)
         groups=mod.official_document_groups(self.theses,"HIMS")
         counts=Counter()
         for label,documents in groups:
             counts[label.split(" / ")[0]]+=len(documents)
-        self.assertEqual(counts,{"PDF · lectura":176,"HTML · originales":115,"TXT · anexos y envíos completos":69})
+        self.assertEqual(counts,{"PDF · lectura":186,"HTML · originales":121,"TXT · anexos y envíos completos":71,"JSON · datos oficiales":3,"CSV · tablas de consulta":1})
+        documents=[item for _,items in groups for item in items]
+        self.assertEqual(len(documents),382)
+        self.assertEqual(len({item["drive_id"] for item in documents}),382)
+        self.assertEqual(len({item.get("source_drive_id",item["drive_id"]) for item in documents}),260)
+        self.assertEqual(groups[0][0],"PDF · lectura / Contratos y anexos")
+        self.assertTrue(any(label.endswith(" / Mercado y cotización") for label,_ in groups))
+        self.assertTrue(any(label.endswith(" / Comparables") for label,_ in groups))
+        self.assertEqual(sum(item["title"].endswith(" · extracto del PDF oficial") for item in documents),3)
+        self.assertEqual(sum(item["title"].endswith(" · completo con anexos") for item in documents),2)
+        self.assertEqual(sum(item["title"].endswith(" · envío SEC completo") for item in documents),2)
+        self.assertEqual(sum(item["title"].endswith(" · tabla derivada del JSON oficial") for item in documents),1)
         for label,documents in groups:
             if label.startswith("PDF ·"):
                 self.assertTrue(all(item["format"]=="pdf" for item in documents))
@@ -297,6 +311,134 @@ class ThesisPDFTests(unittest.TestCase):
             item["pdf_drive_id"]=value
             with self.assertRaisesRegex(ValueError,"Unsafe PDF representation"):
                 mod.official_document_groups(corrupted,"HIMS")
+
+    @staticmethod
+    def document_catalog(documents,other=None,categories=None):
+        records={"HIMS":documents}
+        if other is not None:
+            records["OTHER"]=other
+        return {"records":[{"ticker":ticker} for ticker in records],
+                "official_documents":{"as_of":"2026-12-06","records":records},
+                "official_document_types":categories or {item["drive_id"]:"other" for items in records.values() for item in items}}
+
+    def test_document_schema_supports_native_formats_and_unformatted_legacy(self):
+        documents=[{"title":"Documento "+fmt,"drive_id":str(i)*24,"format":fmt}
+                   for i,fmt in enumerate(("pdf","html","txt","json","csv"),1)]
+        documents.append({"title":"Documento sin formato","drive_id":"6"*24})
+        catalog=self.document_catalog(documents)
+        before=json.dumps(catalog,sort_keys=True)
+        groups=mod.official_document_groups(catalog,"HIMS")
+        self.assertEqual([label.split(" / ")[0] for label,_ in groups],
+                         ["PDF · lectura","HTML · originales","TXT · anexos y envíos completos","JSON · datos oficiales","CSV · tablas de consulta","Formato no identificado"])
+        self.assertEqual(json.dumps(catalog,sort_keys=True),before)
+        legacy=self.document_catalog([documents[-1]])
+        self.assertEqual(mod.official_document_groups(legacy,"HIMS"),[("Otros",[documents[-1]])])
+        del legacy["official_document_types"]
+        self.assertEqual(mod.official_document_groups(legacy,"HIMS"),[("Otros",[documents[-1]])])
+
+    def test_document_variants_reject_wrong_bases_invalid_ids_and_unknown_fields(self):
+        for field,base in (("pdf_drive_id","html"),("txt_drive_id","html"),("csv_drive_id","json")):
+            for fmt in (None,"pdf","html","txt","json","csv"):
+                if fmt==base:
+                    continue
+                item={"title":"Documento","drive_id":"a"*24,field:"v"*24}
+                if fmt is not None:
+                    item["format"]=fmt
+                with self.subTest(field=field,format=fmt),self.assertRaises(ValueError):
+                    mod.official_document_groups(self.document_catalog([item]),"HIMS")
+            for variant in (None,42,"short","x"*101,"https://example.com/"):
+                item={"title":"Documento","drive_id":"a"*24,"format":base,field:variant}
+                with self.subTest(field=field,variant=variant),self.assertRaises(ValueError):
+                    mod.official_document_groups(self.document_catalog([item]),"HIMS")
+        base={"title":"Documento","drive_id":"a"*24,"format":"html"}
+        for changes in ({"pdf_kind":"extract"},{"pdf_kind":"full","pdf_drive_id":"p"*24},
+                        {"pdf_kind":None,"pdf_drive_id":"p"*24},{"unknown":"value"},{"format":"xml"}):
+            with self.subTest(changes=changes),self.assertRaises(ValueError):
+                mod.official_document_groups(self.document_catalog([{**base,**changes}]),"HIMS")
+        item={**base,"pdf_drive_id":"p"*24,"txt_drive_id":"t"*24,"pdf_kind":"extract"}
+        groups=mod.official_document_groups(self.document_catalog([item]),"HIMS")
+        pdf=next(docs[0] for label,docs in groups if label.startswith("PDF ·"))
+        self.assertEqual(pdf["title"],"Documento · extracto del PDF oficial")
+        self.assertEqual(item["title"],"Documento")
+
+    def test_document_variant_collisions_are_checked_across_issuers_and_formats(self):
+        original={"title":"Informe","drive_id":"a"*24,"format":"html","pdf_drive_id":"p"*24}
+        cases=[
+            ([{**original,"pdf_drive_id":"a"*24}],None),
+            ([original,{"title":"Duplicado","drive_id":"p"*24,"format":"pdf"}],None),
+            ([{**original,"txt_drive_id":"p"*24}],None),
+            ([original,{"title":"Datos","drive_id":"j"*24,"format":"json","csv_drive_id":"p"*24}],None),
+            ([original],[{"title":"Otro original","drive_id":"p"*24,"format":"pdf"}]),
+            ([original],[{"title":"Otro informe","drive_id":"b"*24,"format":"html","txt_drive_id":"p"*24}]),
+            ([original,dict(original)],None),
+        ]
+        for documents,other in cases:
+            with self.subTest(documents=documents,other=other),self.assertRaises(ValueError):
+                mod.official_document_groups(self.document_catalog(documents,other),"HIMS")
+        shared={"title":"Mismo original","drive_id":"s"*24,"format":"pdf"}
+        self.assertEqual(len(mod.official_document_groups(self.document_catalog([shared],[shared]),"HIMS")[0][1]),1)
+
+    def test_document_limit_is_500_inventory_records_not_representations(self):
+        documents=[{"title":"Informe "+str(i),"drive_id":f"base_{i:024d}","format":"html", "pdf_drive_id":f"pdf_{i:024d}"} for i in range(500)]
+        catalog=self.document_catalog(documents)
+        groups=mod.official_document_groups(catalog,"HIMS")
+        self.assertEqual(sum(len(items) for _,items in groups),1000)
+        documents.append({"title":"Informe adicional","drive_id":"extra_"+"0"*24,"format":"pdf"})
+        with self.assertRaisesRegex(ValueError,"Invalid document inventory"):
+            mod.official_document_groups(self.document_catalog(documents),"HIMS")
+
+    def test_hims_pdf_document_links_and_titles_match_the_web_archive(self):
+        class DocumentLinks(HTMLParser):
+            def __init__(self):
+                super().__init__();self.links=[];self.href=None;self.title=[]
+            def handle_starttag(self,tag,attrs):
+                href=dict(attrs).get("href","")
+                if tag=="a" and href.startswith("https://drive.google.com/file/d/"):
+                    self.href=href;self.title=[]
+            def handle_data(self,text):
+                if self.href is not None:
+                    self.title.append(text)
+            def handle_endtag(self,tag):
+                if tag=="a" and self.href is not None:
+                    self.links.append((self.href,"".join(self.title)));self.href=None
+        script=r'''
+import {readFileSync} from "node:fs";
+import {join} from "node:path";
+import {pathToFileURL} from "node:url";
+const {verifyOfficialThesisDocuments,renderThesisDocumentArchive}=await import(pathToFileURL(join(process.argv[1],"src/public-theses.mjs")).href);
+const catalog=JSON.parse(readFileSync(0,"utf8"));
+const documents=verifyOfficialThesisDocuments(catalog.official_documents,new Set(catalog.records.map(r=>r.ticker)),catalog.official_document_types);
+process.stdout.write(renderThesisDocumentArchive("HIMS",documents.get("HIMS")));
+'''
+        result=subprocess.run(["node","--input-type=module","-e",script,str(ROOT)],input=json.dumps(self.theses),text=True,capture_output=True,check=True,timeout=30)
+        parser=DocumentLinks();parser.feed(result.stdout)
+        groups=mod.official_document_groups(self.theses,"HIMS")
+        expected=[("https://drive.google.com/file/d/"+item["drive_id"]+"/view",item["title"]) for _,documents in groups for item in documents]
+        self.assertEqual(parser.links,expected)
+        self.assertIn("260 registros documentales",result.stdout)
+        self.assertIn("Los formatos agrupados se muestran bajo el mismo registro.",result.stdout)
+        self.assertNotIn("Las distintas versiones de un documento se cuentan una sola vez.",result.stdout)
+        self.assertEqual(len(parser.links),382)
+
+    def test_hims_rendered_pdf_contains_all_links_and_the_record_count(self):
+        groups=mod.official_document_groups(self.theses,"HIMS")
+        expected={"https://drive.google.com/file/d/"+item["drive_id"]+"/view" for _,documents in groups for item in documents}
+        record=next(item for item in self.theses["records"] if item["ticker"]=="HIMS")
+        urls=set();drawn=[]
+        link=Canvas.linkURL;draw=mod.Paragraph.drawOn
+        def capture_link(canvas,url,*args,**kwargs):
+            urls.add(url)
+            return link(canvas,url,*args,**kwargs)
+        def capture_text(paragraph,canvas,*args,**kwargs):
+            drawn.append(paragraph.getPlainText())
+            return draw(paragraph,canvas,*args,**kwargs)
+        with tempfile.TemporaryDirectory() as d,patch.object(Canvas,"linkURL",capture_link),patch.object(mod.Paragraph,"drawOn",capture_text):
+            output=Path(d)/"HIMS.pdf"
+            mod.report_pdf(record,None,output,document_groups=groups)
+            self.assertTrue(output.read_bytes().startswith(b"%PDF"))
+        self.assertEqual(urls,expected)
+        self.assertIn("260 registros documentales. Los formatos agrupados se muestran bajo el mismo registro. Los extractos PDF y las tablas derivadas se identifican en sus enlaces.",drawn)
+        self.assertFalse(any("Las distintas versiones de un documento se cuentan una sola vez." in text for text in drawn))
 
     def test_integrated_research_preserves_original_source_and_all_matrices(self):
         records,approved=mod.verify(self.theses,self.reports)

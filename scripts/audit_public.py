@@ -188,28 +188,32 @@ if publication.exists():
         archive_ids = set()
         variant_ids = set()
         for documents in by_issuer.values():
-            if not isinstance(documents, list) or len(documents) > 250:
+            if not isinstance(documents, list) or len(documents) > 500:
                 raise ValueError("Invalid document list")
             seen = set()
             for item in documents:
-                if set(item) not in ({"title", "drive_id"}, {"title", "drive_id", "format"}, {"title", "drive_id", "format", "pdf_drive_id"}) or not re.fullmatch(r"[^@<>\x00-\x1f]{1,180}", item["title"]) or not item["title"].strip():
+                if not {"title", "drive_id"} <= set(item) or set(item) - {"title", "drive_id", "format", "pdf_drive_id", "txt_drive_id", "csv_drive_id", "pdf_kind"} or not re.fullmatch(r"[^@<>\x00-\x1f]{1,180}", item["title"]) or not item["title"].strip():
                     raise ValueError("Invalid title or fields in official document inventory")
                 document_id = item["drive_id"]
                 if not re.fullmatch(r"[A-Za-z0-9_-]{20,100}", document_id) or document_id in seen:
                     raise ValueError("Invalid or duplicate Drive file ID")
-                if "format" in item and item["format"] not in ("pdf", "html", "txt"):
+                if "format" in item and item["format"] not in ("pdf", "html", "txt", "json", "csv"):
                     raise ValueError("Invalid document format")
-                if "pdf_drive_id" in item:
-                    variant = item["pdf_drive_id"]
-                    if item.get("format") != "html" or not re.fullmatch(r"[A-Za-z0-9_-]{20,100}", variant) or variant in variant_ids:
-                        raise ValueError("Invalid PDF representation")
+                for field, base_format in (("pdf_drive_id", "html"), ("txt_drive_id", "html"), ("csv_drive_id", "json")):
+                    if field not in item:
+                        continue
+                    variant = item[field]
+                    if item.get("format") != base_format or not re.fullmatch(r"[A-Za-z0-9_-]{20,100}", variant) or variant in variant_ids:
+                        raise ValueError("Invalid document representation")
                     variant_ids.add(variant)
+                if "pdf_kind" in item and (item["pdf_kind"] != "extract" or "pdf_drive_id" not in item):
+                    raise ValueError("Invalid PDF provenance")
                 seen.add(document_id)
                 archive_ids.add(document_id)
         if variant_ids & archive_ids:
-            raise ValueError("PDF representation duplicates an original")
+            raise ValueError("Document representation duplicates an original")
         types = doc["official_document_types"]
-        document_types = {"quarterly", "annual", "half-year", "transcript", "earnings", "presentation", "other"}
+        document_types = {"quarterly", "annual", "half-year", "transcript", "earnings", "presentation", "contract", "market", "peer", "other"}
         if not isinstance(types, dict) or set(types) != archive_ids or any(t not in document_types for t in types.values()):
             raise ValueError("Invalid official document categories")
     except (OSError, ValueError, TypeError, KeyError):

@@ -77,12 +77,15 @@ export function verifyPublicTheses(doc){
 }
 
 const DOCUMENT_TYPES=[
+ ["contract","Contratos y anexos","Anexos contractuales de los informes oficiales"],
  ["quarterly","Trimestrales","10-Q e informes trimestrales equivalentes"],
  ["annual","Anuales","10-K e informes anuales equivalentes"],
  ["half-year","Semestrales","Informes semestrales"],
  ["transcript","Transcripciones","Transcripciones y preguntas y respuestas"],
  ["earnings","Resultados","Comunicados de resultados"],
  ["presentation","Presentaciones","Presentaciones oficiales"],
+ ["market","Mercado y cotización","Fuentes oficiales de mercado, cotización y operaciones societarias"],
+ ["peer","Comparables","Informes oficiales de otras compañías para comparación"],
  ["other","Otros","Otros documentos oficiales"]
 ];
 const DOCUMENT_TYPE_IDS=new Set(DOCUMENT_TYPES.map(([type])=>type));
@@ -99,20 +102,22 @@ export function verifyOfficialThesisDocuments(doc,allowedTickers,types){
  const classifiedIds=new Set();
  const variantIds=new Set();
  for(const [ticker,files] of Object.entries(doc.records)){
-  if(!allowedTickers.has(ticker)||!Array.isArray(files)||files.length>250)
+  if(!allowedTickers.has(ticker)||!Array.isArray(files)||files.length>500)
    throw Error("Emisor o inventario documental no autorizado");
   const ids=new Set();
   const classified=files.map(file=>{
-   if(!file||!["drive_id|title","drive_id|format|title","drive_id|format|pdf_drive_id|title"].includes(Object.keys(file).sort().join("|"))||
+   if(!file||Object.keys(file).some(key=>!["title","drive_id","format","pdf_drive_id","txt_drive_id","csv_drive_id","pdf_kind"].includes(key))||
       typeof file.title!=="string"||!file.title.trim()||file.title.length>180||
       PRIVATE.test(file.title)||/[@<>\u0000-\u001f]/.test(file.title)||
       typeof file.drive_id!=="string"||!/^[A-Za-z0-9_-]{20,100}$/.test(file.drive_id)||ids.has(file.drive_id))
     throw Error("Documento oficial o enlace de Drive no autorizado");
-   if(Object.hasOwn(file,"format")&&!['pdf','html','txt'].includes(file.format))throw Error("Formato documental no válido");
-   if(Object.hasOwn(file,"pdf_drive_id")){
-    if(file.format!=="html"||typeof file.pdf_drive_id!=="string"||!/^[A-Za-z0-9_-]{20,100}$/.test(file.pdf_drive_id)||variantIds.has(file.pdf_drive_id))throw Error("Variante PDF no válida");
-    variantIds.add(file.pdf_drive_id);
+   if(Object.hasOwn(file,"format")&&!['pdf','html','txt','json','csv'].includes(file.format))throw Error("Formato documental no válido");
+   for(const [key,base,format] of [["pdf_drive_id","html","PDF"],["txt_drive_id","html","TXT"],["csv_drive_id","json","CSV"]]){
+    if(!Object.hasOwn(file,key))continue;
+    if(file.format!==base||typeof file[key]!=="string"||!/^[A-Za-z0-9_-]{20,100}$/.test(file[key])||variantIds.has(file[key]))throw Error("Variante "+format+" no válida");
+    variantIds.add(file[key]);
    }
+   if(Object.hasOwn(file,"pdf_kind")&&(file.pdf_kind!=="extract"||!file.pdf_drive_id))throw Error("Procedencia PDF no válida");
    ids.add(file.drive_id);
    const type=types===undefined?"other":types[file.drive_id];
    if(!DOCUMENT_TYPE_IDS.has(type))throw Error("Tipo documental no válido");
@@ -121,7 +126,7 @@ export function verifyOfficialThesisDocuments(doc,allowedTickers,types){
   });
   inventory.set(ticker,classified);
  }
- if([...variantIds].some(id=>classifiedIds.has(id)))throw Error("Variante PDF duplicada en inventario");
+ if([...variantIds].some(id=>classifiedIds.has(id)))throw Error("Variante PDF, TXT o CSV duplicada en inventario");
  if(types!==undefined&&Object.keys(types).length!==classifiedIds.size)
   throw Error("Clasificación con documentos ajenos al inventario");
  return inventory;
@@ -244,9 +249,11 @@ function thesisDocumentLinks(documents){
 }
 function thesisDocumentFormats(files){
  const formats=[
-  {label:"PDF · lectura",files:files.flatMap(f=>f.format==="pdf"?[f]:f.pdf_drive_id?[{...f,drive_id:f.pdf_drive_id}]:[])},
+  {label:"PDF · lectura",files:files.flatMap(f=>f.format==="pdf"?[f]:f.pdf_drive_id?[{...f,drive_id:f.pdf_drive_id,title:f.title+(f.pdf_kind==="extract"?" · extracto del PDF oficial":f.txt_drive_id?" · completo con anexos":"")}]:[])},
   {label:"HTML · originales",files:files.filter(f=>f.format==="html")},
-  {label:"TXT · anexos y envíos completos",files:files.filter(f=>f.format==="txt")},
+  {label:"TXT · anexos y envíos completos",files:files.flatMap(f=>f.format==="txt"?[f]:f.txt_drive_id?[{...f,drive_id:f.txt_drive_id,title:f.title+" · envío SEC completo"}]:[])},
+  {label:"JSON · datos oficiales",files:files.filter(f=>f.format==="json")},
+  {label:"CSV · tablas de consulta",files:files.flatMap(f=>f.format==="csv"?[f]:f.csv_drive_id?[{...f,drive_id:f.csv_drive_id,title:f.title+" · tabla derivada del JSON oficial"}]:[])},
   {label:"Formato no identificado",files:files.filter(f=>!f.format)}
  ];
  return formats.filter(f=>f.files.length);
@@ -260,11 +267,11 @@ function reportDocumentGrid(groups){
 export function renderThesisDocumentArchive(ticker,files=[]){
  const formatted=files.some(f=>f.format);
  const groups=thesisDocumentGroups(ticker,files);
- const label=files.length+" "+(files.length===1?"documento":"documentos");
+ const label=files.length+" "+(files.length===1?"registro documental":"registros documentales");
  const formats=formatted?thesisDocumentFormats(files):[];
  const pending=files.filter(f=>f.format==="html"&&!f.pdf_drive_id).length;
  return '<details class="thesis-report-documents" id="report-documents"><summary>Documentación oficial <small>'+esc(label)+'</small></summary>'+
-  '<p>Acceso según tus permisos de Drive.'+(formatted?' Las versiones PDF y HTML del mismo documento no se cuentan dos veces. '+(pending?pending+' HTML sin PDF validado.':''):'')+'</p>'+
+  '<p>Acceso según tus permisos de Drive.'+(formatted?' Los formatos agrupados se muestran bajo el mismo registro. Los extractos PDF y las tablas derivadas se identifican en sus enlaces. '+(pending?pending+' HTML sin PDF validado.':''):'')+'</p>'+
   (formatted?formats.map(f=>'<section class="thesis-document-format"><h3>'+esc(f.label)+' <small>'+f.files.length+' archivos</small></h3>'+reportDocumentGrid(thesisDocumentGroups(ticker,f.files))+'</section>').join(""):reportDocumentGrid(groups))+'</details>';
 }
 function thesisDocumentList(ticker,files){
@@ -276,7 +283,7 @@ function thesisDocumentList(ticker,files){
  const panels=groups.map(({id,files:documents},i)=>
   '<div role="tabpanel" id="'+id+'" aria-labelledby="'+id+'-tab"'+(i===0?"":" hidden")+'>'+
   (documents.some(f=>f.format)?thesisDocumentFormats(documents).map(f=>'<p><strong>'+esc(f.label)+' ('+f.files.length+')</strong></p><ul>'+thesisDocumentLinks(f.files)+'</ul>').join(""):'<ul>'+thesisDocumentLinks(documents)+'</ul>')+'</div>').join("");
- const count=files.length+(files.length===1?" archivo":" archivos");
+ const count=files.length+(files.length===1?" registro":" registros");
  return '<details class="thesis-document-list"><summary aria-label="Documentación oficial de '+esc(ticker)+', '+count+'">Ver '+count+'</summary>'+
   '<p>Acceso según tus permisos de Drive.</p><div class="thesis-document-tabs" role="tablist" aria-label="Tipo de documento de '+
   esc(ticker)+'">'+tabs+'</div>'+panels+'</details>';

@@ -461,42 +461,77 @@ def financial_summary(period, source, s):
     ]
 
 
-DOCUMENT_CATEGORIES = (("quarterly","Trimestrales"),("annual","Anuales"),("half-year","Semestrales"),("transcript","Transcripciones"),("earnings","Resultados"),("presentation","Presentaciones"),("other","Otros"))
+DOCUMENT_CATEGORIES = (("contract","Contratos y anexos"),("quarterly","Trimestrales"),("annual","Anuales"),("half-year","Semestrales"),("transcript","Transcripciones"),("earnings","Resultados"),("presentation","Presentaciones"),("market","Mercado y cotización"),("peer","Comparables"),("other","Otros"))
+DOCUMENT_FORMATS = (("pdf","PDF · lectura"),("html","HTML · originales"),("txt","TXT · anexos y envíos completos"),("json","JSON · datos oficiales"),("csv","CSV · tablas de consulta"),(None,"Formato no identificado"))
+DOCUMENT_VARIANTS = (("pdf_drive_id","html","pdf"),("txt_drive_id","html","txt"),("csv_drive_id","json","csv"))
 
 def official_document_groups(theses,ticker):
     """Use the same approved documents and representations as the web renderer."""
-    inventory=theses.get("official_documents",{}).get("records",{})
-    entries=inventory.get(ticker,[])
-    types=theses.get("official_document_types",{})
-    grouped={key:[] for key,_ in DOCUMENT_CATEGORIES}
-    seen=set()
-    variants=set()
-    original_ids={item["drive_id"] for docs in inventory.values() for item in docs}
-    valid_fields=({"title","drive_id"},{"title","drive_id","format"},{"title","drive_id","format","pdf_drive_id"})
-    formats=(("pdf","PDF · lectura"),("html","HTML · originales"),("txt","TXT · anexos y envíos completos"),(None,"Formato no identificado"))
-    by_format={fmt:{key:[] for key,_ in DOCUMENT_CATEGORIES} for fmt,_ in formats}
-    if not isinstance(entries,list) or len(entries)>250:
+    if "official_documents" not in theses:
+        return []
+    archive=theses["official_documents"]
+    if not isinstance(archive,dict) or set(archive)!={"as_of","records"} or not isinstance(archive["as_of"],str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}",archive["as_of"]) or not isinstance(archive["records"],dict):
         raise ValueError("Invalid document inventory")
+    inventory=archive["records"]
+    types=theses.get("official_document_types")
+    if "official_document_types" in theses and not isinstance(types,dict):
+        raise ValueError("Invalid document categories")
+    grouped={key:[] for key,_ in DOCUMENT_CATEGORIES}
+    by_format={fmt:{key:[] for key,_ in DOCUMENT_CATEGORIES} for fmt,_ in DOCUMENT_FORMATS}
+    original_ids=set()
+    variants={}
+    allowed_fields={"title","drive_id","format","pdf_drive_id","txt_drive_id","csv_drive_id","pdf_kind"}
+    allowed_tickers={row["ticker"] for row in theses.get("records",[])}
+    # Validate the whole inventory so another issuer cannot reuse a variant or
+    # disguise it as an original. Originals may be referenced by several issuers.
+    for owner,documents in inventory.items():
+        if (allowed_tickers and owner not in allowed_tickers) or not isinstance(documents,list) or len(documents)>500:
+            raise ValueError("Invalid document inventory")
+        seen=set()
+        for item in documents:
+            if not isinstance(item,dict) or not {"title","drive_id"}<=set(item) or set(item)-allowed_fields:
+                raise ValueError("Unsafe document inventory")
+            title=item["title"]
+            file_id=item["drive_id"]
+            if not isinstance(title,str) or not title.strip() or len(title)>180 or BAD_SOURCE.search(title) or re.search(r"[@<>\x00-\x1f]",title) or not isinstance(file_id,str) or not re.fullmatch(r"[A-Za-z0-9_-]{20,100}",file_id) or file_id in seen:
+                raise ValueError("Unsafe document inventory")
+            fmt=item.get("format")
+            if "format" in item and fmt not in ("pdf","html","txt","json","csv"):
+                raise ValueError("Unsafe document format")
+            category=types.get(file_id) if types is not None else "other"
+            if category not in grouped:
+                raise ValueError("Invalid document categories")
+            for field,base_format,variant_format in DOCUMENT_VARIANTS:
+                if field not in item:
+                    continue
+                variant=item[field]
+                if fmt!=base_format or not isinstance(variant,str) or not re.fullmatch(r"[A-Za-z0-9_-]{20,100}",variant) or variant in variants:
+                    raise ValueError("Unsafe "+variant_format.upper()+" representation")
+                variants[variant]=variant_format
+            if "pdf_kind" in item and (item["pdf_kind"]!="extract" or "pdf_drive_id" not in item):
+                raise ValueError("Unsafe PDF provenance")
+            seen.add(file_id)
+            original_ids.add(file_id)
+    for variant,fmt in variants.items():
+        if variant in original_ids:
+            raise ValueError("Unsafe "+fmt.upper()+" representation")
+    if types is not None and set(types)!=original_ids:
+        raise ValueError("Invalid document categories")
+    entries=inventory.get(ticker,[])
     for item in entries:
-        title=item.get("title","")
-        file_id=item.get("drive_id","")
-        if set(item) not in valid_fields or not isinstance(title,str) or not title.strip() or len(title)>180 or BAD_SOURCE.search(title) or re.search(r"[@<>\x00-\x1f]",title) or not isinstance(file_id,str) or not re.fullmatch(r"[A-Za-z0-9_-]{20,100}",file_id) or file_id in seen or types.get(file_id) not in grouped:
-            raise ValueError("Unsafe document inventory")
         fmt=item.get("format")
-        if "format" in item and fmt not in ("pdf","html","txt"):
-            raise ValueError("Unsafe document format")
-        seen.add(file_id)
-        category=types[file_id]
+        category=types[item["drive_id"]] if types is not None else "other"
         grouped[category].append(item)
         by_format[fmt][category].append(item)
-        if "pdf_drive_id" in item:
-            variant=item["pdf_drive_id"]
-            if fmt!="html" or not isinstance(variant,str) or not re.fullmatch(r"[A-Za-z0-9_-]{20,100}",variant) or variant in original_ids or variant in variants:
-                raise ValueError("Unsafe PDF representation")
-            variants.add(variant)
-            by_format["pdf"][category].append({**item,"drive_id":variant,"format":"pdf"})
+        for field,_,variant_format in DOCUMENT_VARIANTS:
+            if field not in item:
+                continue
+            suffix={"txt":" · envío SEC completo","csv":" · tabla derivada del JSON oficial"}.get(variant_format,"")
+            if variant_format=="pdf":
+                suffix=" · extracto del PDF oficial" if item.get("pdf_kind")=="extract" else " · completo con anexos" if "txt_drive_id" in item else ""
+            by_format[variant_format][category].append({**item,"drive_id":item[field],"format":variant_format,"title":item["title"]+suffix,"source_drive_id":item["drive_id"]})
     if any("format" in item for item in entries):
-        return [(label+" / "+category_label,by_format[fmt][key]) for fmt,label in formats
+        return [(label+" / "+category_label,by_format[fmt][key]) for fmt,label in DOCUMENT_FORMATS
                 for key,category_label in DOCUMENT_CATEGORIES if by_format[fmt][key]]
     return [(label,grouped[key]) for key,label in DOCUMENT_CATEGORIES if grouped[key]]
 
@@ -696,6 +731,9 @@ def report_pdf(record, extra, target, financial=None, document_groups=None):
         para("Los enlaces corresponden al inventario de la tabla de seguimiento. El acceso depende de tus permisos de Drive.","small")
         if not document_groups:
             para("No hay documentos oficiales enlazados en el inventario.","small")
+        else:
+            record_count=len({item.get("source_drive_id",item["drive_id"]) for _,documents in document_groups for item in documents})
+            para(str(record_count)+(" registro documental." if record_count==1 else " registros documentales.")+" Los formatos agrupados se muestran bajo el mismo registro. Los extractos PDF y las tablas derivadas se identifican en sus enlaces.","small")
         for label,documents in document_groups:
             para(label+" · "+str(len(documents)),"minor")
             for item in documents:

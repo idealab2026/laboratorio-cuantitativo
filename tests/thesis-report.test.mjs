@@ -365,10 +365,10 @@ test("All 27 reports share the verified table document links and parallel catego
   const archive=html.slice(html.indexOf('<details class="thesis-report-documents"'),html.indexOf('</details>')+10);
   const table=publicThesisTableRows([{issuer:row,screen:null}],new Map([[row.ticker,row]]),new Map(),null,new Map(),docs);
   assert.deepEqual(links(archive),links(table),row.ticker);
-  assert.equal(links(archive).length,files.length+files.filter(x=>x.pdf_drive_id).length);
+  assert.equal(links(archive).length,files.length+["pdf_drive_id","txt_drive_id","csv_drive_id"].reduce((n,key)=>n+files.filter(x=>x[key]).length,0));
   if(files.some(x=>x.format)){
-   const formats=["pdf","html","txt",undefined];
-   const categories=formats.reduce((n,fmt)=>n+new Set(files.filter(f=>f.format===fmt||(fmt==="pdf"&&f.pdf_drive_id)).map(f=>f.type)).size,0);
+   const formats=["pdf","html","txt","json","csv",undefined];
+   const categories=formats.reduce((n,fmt)=>n+new Set(files.filter(f=>f.format===fmt||(["pdf","txt","csv"].includes(fmt)&&f[fmt+"_drive_id"])).map(f=>f.type)).size,0);
    assert.equal((archive.match(/class="thesis-report-document-group"/g)||[]).length,categories);
   }else assert.equal((archive.match(/class="thesis-report-document-group"/g)||[]).length,new Set(files.map(x=>x.type)).size);
   assert.match(archive,/^<details class="thesis-report-documents" id="report-documents">/);
@@ -410,22 +410,151 @@ test("NAUT summary and final conclusion retain the extraordinary sensitivity aft
 });
 
 
-test("HIMS keeps both representations without counting PDF copies as new documents",async()=>{
- const {verifyOfficialThesisDocuments,renderThesisDocumentArchive}=await import("../src/public-theses.mjs");
+test("HIMS exposes 260 inventory records and the newly grouped source variants",async()=>{
+ const {verifyOfficialThesisDocuments,renderThesisDocumentArchive,publicThesisTableRows}=await import("../src/public-theses.mjs");
  const docs=verifyOfficialThesisDocuments(theses.official_documents,allowed,theses.official_document_types);
  const files=docs.get("HIMS");
- assert.equal(files.length,247);
- assert.equal(files.filter(f=>f.format==="html").length,115);
- assert.equal(files.filter(f=>f.format==="pdf").length,63);
+ assert.equal(files.length,260);
+ assert.equal(files.filter(f=>f.format==="html").length,121);
+ assert.equal(files.filter(f=>f.format==="pdf").length,67);
  assert.equal(files.filter(f=>f.format==="txt").length,69);
- assert.equal(files.filter(f=>f.pdf_drive_id).length,113);
+ assert.equal(files.filter(f=>f.format==="json").length,3);
+ assert.equal(files.filter(f=>f.pdf_drive_id).length,119);
+ assert.equal(files.filter(f=>f.txt_drive_id).length,2);
+ assert.equal(files.filter(f=>f.csv_drive_id).length,1);
+ assert.equal(files.filter(f=>f.pdf_kind==="extract").length,3);
  assert.equal(files.filter(f=>["annual","quarterly"].includes(f.type)&&f.format==="html"&&f.pdf_drive_id).length,23);
- const html=renderThesisDocumentArchive("HIMS",files);
- assert.match(html,/PDF · lectura/);
- assert.match(html,/HTML · originales/);
- assert.match(html,/2 HTML sin PDF validado/);
- for(const f of files){assert.ok(html.includes("/"+f.drive_id+"/view"));if(f.pdf_drive_id)assert.ok(html.includes("/"+f.pdf_drive_id+"/view"));}
+ for(const [type,count] of [["contract",3],["market",6],["peer",4]])assert.equal(files.filter(f=>f.type===type).length,count,type);
+ const row=theses.records.find(r=>r.ticker==="HIMS");
+ const archive=renderThesisDocumentArchive("HIMS",files);
+ const table=publicThesisTableRows([{issuer:row,screen:null}],new Map([["HIMS",row]]),new Map(),null,new Map(),docs);
+ const ids=html=>[...html.matchAll(/href="https:\/\/drive\.google\.com\/file\/d\/([^"/]+)\/view"/g)].map(m=>m[1]);
+ const allIds=files.flatMap(f=>[f.drive_id,f.pdf_drive_id,f.txt_drive_id,f.csv_drive_id].filter(Boolean));
+ assert.equal(allIds.length,382);
+ assert.equal(new Set(allIds).size,382);
+ assert.match(archive,/<summary>Documentación oficial <small>260 registros documentales<\/small>/);
+ assert.match(table,/Ver 260 registros/);
+ assert.match(archive,/Los formatos agrupados se muestran bajo el mismo registro/);
+ // IDs from the 24 successful official-source archive receipts, including the
+ // complete Q2/Q3 PDFs that replace the old consultation PDFs on existing rows.
+ const additions=[
+  ["12oakWfTLytwzVHOKNyUjFDby763VnO92","contract"],
+  ["1h__Wggn6nS0hVs_pPTnEgwOIritTcnpK","contract"],
+  ["16rDgty2dNVfsNjVxsRfiUcI61L0rKXIn","quarterly"],
+  ["1KZsFLmaJPmmkGK97uA0TnnVtlvmVbN5Q","contract"],
+  ["1EBtIoWuaEGWePJO3QEb2xJoSQavp6eZC","quarterly"],
+  ["1RU-Q05Iuo87yOp4jysPdHrTEI7Fqykik","market"],
+  ["1kMkhDDiiCcotHV8OQOkpE9OKW6-b7PVB","market"],
+  ["1zV_pgyOODEoTUvphQTCa0VtXe2YFgc_I","market"],
+  ["1OlQGQjmr4fDiwmzV1VO0dyYXTMyMr1WP","market"],
+  ["1eOOKWYnu1FSXoUfCpNVE3Qd3oTYJDhIs","peer"],
+  ["1dz6JSLvy8FFEaWRsimculRKjohHCtQFw","peer"],
+  ["1Sq2brE5dC3VXr9CXxLRN2p68-bdmxEOU","peer"],
+  ["1tPqaJODryv21rc7Twiek2GNlxL-P0hbC","peer"],
+  ["1ya0USIDplU75ujnYVwzS7UkkhZaHEi31","market"],
+  ["11abwI-Y7tqp3SSwhGmKYTgpUyPcc0eFQ","market"],
+  ["1zBn76koC64glI75emsPgYU9GTPq--4SV","peer"],
+  ["1YnjSHeflNoQsiia5GBV4AZtY8khtHxwM","market"],
+  ["1ee1B0wKrz32qE1HvMs4ObeuMHvbb4uiA","peer"],
+  ["1Ch8FF5i_C40R0fs2FKRDXUSlQ_DXvM2s","peer"],
+  ["1UfhYc51cDx9THG8qEuE3ViktqCkYiC6a","quarterly"],
+  ["1iqax6-JtmFsdpgeWWv2cLDLcyq-TS4IA","quarterly"],
+  ["1b8soKOUAPTcNmhwuy4JS-Wi-gIY3gMbg","contract"],
+  ["17igj5jWde2TEcyCjQO-0_iiMhE1t7mad","contract"],
+  ["1XD-llXfum5ItR3eOQJETe4qOKHzh0X1w","contract"]
+ ];
+ assert.equal(additions.length,24);
+ for(const [id,type] of additions){
+  const owners=files.filter(f=>[f.drive_id,f.pdf_drive_id,f.txt_drive_id,f.csv_drive_id].includes(id));
+  assert.equal(owners.length,1,id+" must belong to one inventory record");
+  assert.equal(owners[0].type,type,id);
+ }
+ for(const html of [archive,table]){
+  assert.deepEqual(ids(html).sort(),[...allIds].sort());
+  for(const label of ["PDF · lectura","HTML · originales","JSON ·","CSV ·","Contratos y anexos","Mercado y cotización","Comparables"])assert.ok(html.includes(label),label);
+  assert.match(html,/extracto/i);
+ }
+ assert.match(archive,/2 HTML sin PDF validado/);
+ const expectedVariants=[
+  ["12oakWfTLytwzVHOKNyUjFDby763VnO92",{pdf_drive_id:"17igj5jWde2TEcyCjQO-0_iiMhE1t7mad",pdf_kind:"extract"}],
+  ["1h__Wggn6nS0hVs_pPTnEgwOIritTcnpK",{pdf_drive_id:"1XD-llXfum5ItR3eOQJETe4qOKHzh0X1w",pdf_kind:"extract"}],
+  ["1KZsFLmaJPmmkGK97uA0TnnVtlvmVbN5Q",{pdf_drive_id:"1b8soKOUAPTcNmhwuy4JS-Wi-gIY3gMbg",pdf_kind:"extract"}],
+  ["1V5Xx60hT4E12OomYsmiB3wyJx2BUcL8A",{pdf_drive_id:"1UfhYc51cDx9THG8qEuE3ViktqCkYiC6a",txt_drive_id:"1EBtIoWuaEGWePJO3QEb2xJoSQavp6eZC"}],
+  ["13rJKYcQQu3CeDLudx_yL2Y7aAsp9z_Xq",{pdf_drive_id:"1iqax6-JtmFsdpgeWWv2cLDLcyq-TS4IA",txt_drive_id:"16rDgty2dNVfsNjVxsRfiUcI61L0rKXIn"}],
+  ["1eOOKWYnu1FSXoUfCpNVE3Qd3oTYJDhIs",{pdf_drive_id:"1Ch8FF5i_C40R0fs2FKRDXUSlQ_DXvM2s"}],
+  ["1dz6JSLvy8FFEaWRsimculRKjohHCtQFw",{pdf_drive_id:"1ee1B0wKrz32qE1HvMs4ObeuMHvbb4uiA"}],
+  ["1Sq2brE5dC3VXr9CXxLRN2p68-bdmxEOU",{pdf_drive_id:"1zBn76koC64glI75emsPgYU9GTPq--4SV"}],
+  ["1RU-Q05Iuo87yOp4jysPdHrTEI7Fqykik",{csv_drive_id:"1YnjSHeflNoQsiia5GBV4AZtY8khtHxwM"}]
+ ];
+ for(const [primary,variants] of expectedVariants){
+  const source=files.find(f=>f.drive_id===primary);
+  assert.ok(source,primary);
+  for(const [key,value] of Object.entries(variants)){
+   assert.equal(source[key],value,primary+" "+key);
+   if(key.endsWith("_drive_id"))assert.ok(!files.some(f=>f.drive_id===value),value+" must remain a variant");
+  }
+ }
  const invalid=structuredClone(theses.official_documents);const entry=invalid.records.HIMS.find(f=>f.pdf_drive_id);
  entry.pdf_drive_id=entry.drive_id;
- assert.throws(()=>verifyOfficialThesisDocuments(invalid,allowed,theses.official_document_types),/Variante PDF duplicada/);
+ assert.throws(()=>verifyOfficialThesisDocuments(invalid,allowed,theses.official_document_types));
+});
+
+test("Official source schema accepts five native formats and binds TXT, CSV and extracted PDF variants to their source",async()=>{
+ const {verifyOfficialThesisDocuments,renderThesisDocumentArchive}=await import("../src/public-theses.mjs");
+ const id=n=>"source_"+String(n).padStart(24,"0");
+ const records=[
+  {title:"Quarterly filing",drive_id:id(1),format:"html",pdf_drive_id:id(6),txt_drive_id:id(7),pdf_kind:"extract"},
+  {title:"Historical market data",drive_id:id(2),format:"json",csv_drive_id:id(8)},
+  {title:"Official PDF",drive_id:id(3),format:"pdf"},
+  {title:"Official submission",drive_id:id(4),format:"txt"},
+  {title:"Official table",drive_id:id(5),format:"csv"}
+ ];
+ const doc={as_of:"2026-12-07",records:{HIMS:records}};
+ const verified=verifyOfficialThesisDocuments(doc,new Set(["HIMS"])).get("HIMS");
+ assert.equal(verified.length,5);
+ assert.deepEqual(verified.map(f=>f.format),["html","json","pdf","txt","csv"]);
+ assert.equal(verified[0].txt_drive_id,id(7));
+ assert.equal(verified[0].pdf_kind,"extract");
+ assert.equal(verified[1].csv_drive_id,id(8));
+ const html=renderThesisDocumentArchive("HIMS",verified);
+ const links=[...html.matchAll(/href="https:\/\/drive\.google\.com\/file\/d\/([^"/]+)\/view"/g)].map(m=>m[1]);
+ assert.deepEqual(links.sort(),Array.from({length:8},(_,i)=>id(i+1)).sort());
+ assert.match(html,/<small>5 registros documentales<\/small>/);
+ assert.match(html,/extracto/i);
+});
+
+test("Official source schema rejects incompatible variants, unsafe IDs and duplicated representations",async()=>{
+ const {verifyOfficialThesisDocuments}=await import("../src/public-theses.mjs");
+ const id=n=>"source_"+String(n).padStart(24,"0");
+ const check=files=>verifyOfficialThesisDocuments({as_of:"2026-12-07",records:{HIMS:files}},new Set(["HIMS"]));
+ for(const [key,format] of [["pdf_drive_id","html"],["txt_drive_id","html"],["csv_drive_id","json"]]){
+  const source={title:"Official source",drive_id:id(1),format,[key]:id(2)};
+  assert.doesNotThrow(()=>check([source]),key);
+  for(const wrong of [undefined,"pdf","html","txt","json","csv"].filter(f=>f!==format)){
+   const invalid={...source};if(wrong===undefined)delete invalid.format;else invalid.format=wrong;
+   assert.throws(()=>check([invalid]),key+" on "+wrong);
+  }
+  for(const badId of [null,"","https://drive.google.com/file/d/"+id(2),id(2)+"?resourcekey=unexpected","A".repeat(101)]){
+   assert.throws(()=>check([{...source,[key]:badId}]),key+" invalid ID");
+  }
+  assert.throws(()=>check([{...source,[key]:source.drive_id}]),key+" repeats primary");
+  assert.throws(()=>check([source,{...source,drive_id:id(3)}]),key+" shared by two sources");
+  assert.throws(()=>check([source,{title:"Separate source",drive_id:id(2),format}]),key+" also listed as primary");
+ }
+ assert.throws(()=>check([{title:"Source",drive_id:id(1),format:"html",pdf_drive_id:id(2),txt_drive_id:id(2)}]),"PDF and TXT share an ID");
+ for(const source of [
+  {title:"Source",drive_id:id(1),format:"html",pdf_kind:"extract"},
+  {title:"Source",drive_id:id(1),format:"html",pdf_drive_id:id(2),pdf_kind:"full"},
+  {title:"Source",drive_id:id(1),format:"html",pdf_drive_id:id(2),pdf_kind:null},
+  {title:"Source",drive_id:id(1),format:"xml"},
+  {title:"Source",drive_id:id(1),format:"json",url:"https://example.org/unreviewed"}
+ ])assert.throws(()=>check([source]));
+});
+
+test("Official source inventory admits 500 records per issuer and rejects 501",async()=>{
+ const {verifyOfficialThesisDocuments}=await import("../src/public-theses.mjs");
+ const files=Array.from({length:501},(_,i)=>({title:"Official source "+i,drive_id:"source_"+String(i).padStart(24,"0"),format:"pdf"}));
+ const check=entries=>verifyOfficialThesisDocuments({as_of:"2026-12-07",records:{HIMS:entries}},new Set(["HIMS"]));
+ assert.equal(check(files.slice(0,500)).get("HIMS").length,500);
+ assert.throws(()=>check(files),/inventario documental/);
 });
