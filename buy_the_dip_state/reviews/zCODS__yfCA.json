@@ -1,0 +1,380 @@
+{
+  "schema_version": 1,
+  "status": "machine_first_pass",
+  "reviewed_at_utc": "2026-12-07T12:23:36.341214+00:00",
+  "source_identity": "Buy The Dip YouTube channel",
+  "transport": {
+    "kind": "official_podcast_mirror",
+    "provider": "iVoox",
+    "guid": "https://www.ivoox.com/102776041",
+    "published_date": "2023-02-08",
+    "youtube_video_id": "zCODS__yfCA",
+    "match_score": 1.0,
+    "audio_bytes_processed_transiently": 39271698
+  },
+  "models": {
+    "asr": {
+      "language": "es",
+      "language_probability": 1.0,
+      "duration_seconds": 4908.95675,
+      "word_count": 13030,
+      "segment_count": 751,
+      "model": "small"
+    },
+    "semantic": {
+      "repo": "Qwen/Qwen3-4B-GGUF",
+      "file": "Qwen3-4B-Q4_K_M.gguf"
+    }
+  },
+  "metadata": {
+    "video_id": "zCODS__yfCA",
+    "youtube_url": "https://www.youtube.com/watch?v=zCODS__yfCA",
+    "title": "Resultados de Meta Platforms $META | BUY THE DIP PODCAST",
+    "category": "company_or_theme",
+    "guest_likely": false,
+    "podcast_guid": "https://www.ivoox.com/102776041",
+    "published_date": "2023-02-08",
+    "source": "official_podcast_mirror",
+    "match_score": 1.0
+  },
+  "analysis": {
+    "episode_summary": "El episodio analiza la estrategia de inversión en Meta Platforms, destacando la compra inicial a 19.5 PERS, la caída en los beneficios netos del 41%, y la necesidad de controlar costes operativos. Se menciona la valoración basada en recompras de acciones, el impacto de Reality Labs en los beneficios, y el riesgo de pérdida de valoración. El analista sugiere que la entrada en Meta podría ser riesgosa debido a su historial de problemas, incluyendo escándalos y una narrativa sin un modelo de negocio sólido. También se discuten la valoración de activos de Meta, la descontación de pérdidas, y el riesgo de recesión. Se analizan otras empresas como Water Intelligence, Eurofins Scientific, Fentra, Fairfax Financial y ASOS, destacando su calidad, potencial de crecimiento, y riesgos. Finalmente, se menciona una inversión a largo plazo con un tipo de interés de 1,65% a 30 años, considerada rentable a pesar de la inflación.",
+    "process": {
+      "idea_generation": [],
+      "quality": [],
+      "balance_sheet": [],
+      "valuation": [
+        "Las recompras de acciones representan un 6% del market cap, indicando una estrategia de valoración basada en la reducción de la circulación."
+      ],
+      "cycle_macro": [
+        "La empresa opera en un entorno macroeconómico complicado, donde los anunciantes demandan mayor retorno, influyendo en los precios de los anuncios y la estrategia de valoración."
+      ],
+      "entry": [
+        "El inversor menciona la compra inicial de Meta Platforms a 19.5 PERS y beneficios por acción 14, indicando una empresa con un modelo de negocio ligero de activos y una alta recompensa de acciones."
+      ],
+      "sizing": [],
+      "add_hold": [],
+      "exit": [
+        "La empresa está en recuperación con un margen de beneficio del 3,4%, pero con riesgos de retraso en el crecimiento y dilución de acciones."
+      ],
+      "risk": [
+        "El inversor destaca la necesidad de controlar los costes operativos, destacando que empresas tecnológicas como Meta han enfrentado un desafío significativo en la gestión de costes y la sostenibilidad de sus modelos de negocio."
+      ],
+      "technical": [
+        "El análisis técnico muestra que las ventas de Reality Labs han caído un 4% en 2023, influenciado por el dólar y la inflación, afectando el margen operativo."
+      ],
+      "management": [
+        "Zuckerberg ha implementado recortes de personal y optimización de estructura, reflejando una gestión eficiente para mejorar la eficiencia operativa."
+      ],
+      "mistakes": []
+    },
+    "candidate_rules": [
+      {
+        "rule": "paráfrasis compacta",
+        "scope": "hosts|uncertain_or_guest",
+        "confidence": 0.0,
+        "evidence_timestamps": [],
+        "automation_proxy": "variable/cálculo posible o null",
+        "cross_video_confirmation_required": true
+      }
+    ],
+    "contradictions_or_uncertainties": [],
+    "named_examples": [],
+    "automation_readiness": "medium"
+  },
+  "chunk_evidence": [
+    {
+      "chunk": 1,
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "El inversor menciona la compra inicial de Meta Platforms a 19.5 PERS y beneficios por acción 14, indicando una empresa con un modelo de negocio ligero de activos y una alta recompensa de acciones.",
+          "timestamp": "00:02:29",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "El inversor observa una caída significativa en los beneficios netos del 41% y un aumento en los costes operativos, lo que refleja un cambio fundamental en la estrategia de la empresa.",
+          "timestamp": "00:05:13",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "El inversor destaca la necesidad de controlar los costes operativos, destacando que empresas tecnológicas como Meta han enfrentado un desafío significativo en la gestión de costes y la sostenibilidad de sus modelos de negocio.",
+          "timestamp": "00:09:28",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El inversor analiza la estrategia de inversión en Meta Platforms, destacando la compra inicial, la caída en los beneficios netos y la importancia del control de costes operativos. Menciona la necesidad de adaptación en la estrategia de inversión ante cambios fundamentales en el modelo de negocio de la empresa."
+    },
+    {
+      "chunk": 2,
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "La empresa ha iniciado recompras de acciones, reduciendo su circulación y aumentando los beneficios por acción.",
+          "timestamp": "00:11:42",
+          "scope": "hosts",
+          "confidence": 0.9
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Las recompras de acciones representan un 6% del market cap, indicando una estrategia de valoración basada en la reducción de la circulación.",
+          "timestamp": "00:12:35",
+          "scope": "hosts",
+          "confidence": 0.8
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "La empresa enfrenta riesgos de pérdida de beneficios por Reality Labs, financiados por operaciones de apps familiares, lo que afecta su valoración.",
+          "timestamp": "00:14:49",
+          "scope": "hosts",
+          "confidence": 0.7
+        },
+        {
+          "stage": "technical",
+          "paraphrase": "El análisis técnico muestra que las ventas de Reality Labs han caído un 4% en 2023, influenciado por el dólar y la inflación, afectando el margen operativo.",
+          "timestamp": "00:16:16",
+          "scope": "hosts",
+          "confidence": 0.6
+        },
+        {
+          "stage": "management",
+          "paraphrase": "Zuckerberg ha implementado recortes de personal y optimización de estructura, reflejando una gestión eficiente para mejorar la eficiencia operativa.",
+          "timestamp": "00:16:00",
+          "scope": "hosts",
+          "confidence": 0.5
+        },
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "La empresa opera en un entorno macroeconómico complicado, donde los anunciantes demandan mayor retorno, influyendo en los precios de los anuncios y la estrategia de valoración.",
+          "timestamp": "00:21:01",
+          "scope": "hosts",
+          "confidence": 0.4
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis de la empresa muestra una estrategia de recompras de acciones para mejorar los beneficios por acción, aunque enfrenta riesgos de pérdida de beneficios por Reality Labs y un entorno macroeconómico complicado. La gestión de la empresa, liderada por Zuckerberg, implica optimización de estructura y eficiencia operativa, con un impacto en las ventas y el margen operativo. Aunque hay potencial para crecimiento a largo plazo, los desafíos actuales incluyen la dependencia de la inflación y la eficiencia de la empresa."
+    },
+    {
+      "chunk": 3,
+      "evidence": [
+        {
+          "stage": "risk",
+          "paraphrase": "El analista menciona que Meta ha tenido múltiples problemas, como compras costosas de Instagram y WhatsApp, escándalos legales, y una narrativa de metaverso sin un modelo de negocio sólido, lo que genera riesgos significativos para la empresa.",
+          "timestamp": "00:23:22",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "El analista señala que la valoración de Meta depende de su narrativa de metaverso, pero que este no tiene un modelo de negocio sólido, lo que sugiere que su valoración podría ser sobreestimada.",
+          "timestamp": "00:27:20",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "El analista sugiere que la entrada en Meta podría ser riesgosa debido a su historial de problemas, incluyendo escándalos, gastos innecesarios y una narrativa sin un plan claro, lo que podría afectar su valoración futura.",
+          "timestamp": "00:32:28",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento analiza los riesgos y la valoración de Meta, destacando su historial de problemas, como compras costosas, escándalos legales y una narrativa de metaverso sin un modelo de negocio sólido, lo que genera incertidumbre sobre su futuro y su valoración. El analista sugiere que la entrada en Meta podría ser riesgosa debido a su historial de problemas, y que su valoración depende de su narrativa sin un plan claro, lo que podría afectar su valoración futura."
+    },
+    {
+      "chunk": 4,
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "El análisis de costes y valoración de WhatsApp y Messenger se basa en el cálculo de 70 billones de valor actualizado y 40 billones de valor presente, con un múltiplo conservador de 15 veces.",
+          "timestamp": "00:38:14",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "La valoración de la familia de aplicaciones se calcula con un múltiplo de 15 veces el EBIT, resultando en 630 billones, con una descontación de 10 billones por pérdidas de Reality Labs, llevando el total a 640 billones.",
+          "timestamp": "00:40:11",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "El riesgo de recesión y la eficiencia de costes en empresas como Google y Amazon se discuten, destacando la dificultad de controlar gastos en grandes organizaciones con incentivos desproporcionados.",
+          "timestamp": "00:43:05",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento analiza la valoración de activos de Meta, discutiendo el potencial de WhatsApp y Messenger, la descontación de pérdidas, y el riesgo de recesión. También aborda la eficiencia de costes en grandes empresas, destacando la dificultad de controlar gastos con incentivos desproporcionados."
+    },
+    {
+      "chunk": 5,
+      "evidence": [
+        {
+          "stage": "valuation",
+          "paraphrase": "El análisis de valoración muestra que la empresa tiene un ARPU significativamente más alto en Estados Unidos y Canadá comparado con Europa y otros regiones, lo que refleja una ventaja de precios y potencial de crecimiento.",
+          "timestamp": "00:47:13",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "El análisis de riesgo indica que la empresa enfrenta desafíos de regulación y posibles caídas en el valor de sus activos debido a políticas gubernamentales y la volatilidad del mercado.",
+          "timestamp": "00:47:49",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "El análisis de entrada sugiere que la empresa tiene una estrategia de inversión basada en la valoración de activos y el potencial de crecimiento a largo plazo, aunque con una alta volatilidad y riesgos de mercado.",
+          "timestamp": "00:50:17",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento analiza la valoración de una empresa, destacando diferencias regionales en el ARPU y el potencial de crecimiento, mientras menciona riesgos de regulación y volatilidad del mercado. Se sugiere una estrategia de inversión basada en la valoración de activos y el potencial de crecimiento a largo plazo, aunque con altos riesgos y volatilidad."
+    },
+    {
+      "chunk": 6,
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "El analista menciona la compra de acciones de empresas como Water Intelligence y Eurofins Scientific, destacando la calidad del negocio y el potencial de crecimiento.",
+          "timestamp": "00:57:12",
+          "scope": "hosts",
+          "confidence": 0.9
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "El analista analiza el valor de la acción de Water Intelligence, señalando que está a 25 veces los beneficios, pero con un free cash flow que la hace más barata.",
+          "timestamp": "00:59:02",
+          "scope": "hosts",
+          "confidence": 0.8
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "El analista menciona el riesgo asociado a la empresa Fentra, que tiene un activo en Angola y depende de la tesis del petróleo, lo que implica un alto nivel de riesgo.",
+          "timestamp": "01:04:20",
+          "scope": "hosts",
+          "confidence": 0.7
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "El analista compra acciones de Fairfax Financial, una aseguradora con un book value deprimido y un potencial de crecimiento con los tipos de interés actuales.",
+          "timestamp": "01:05:56",
+          "scope": "hosts",
+          "confidence": 0.8
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "El analista compara el valor de Fairfax Financial con otras aseguradoras, destacando que está a 1 vez el book value, lo que sugiere un buen valoración.",
+          "timestamp": "01:06:18",
+          "scope": "hosts",
+          "confidence": 0.7
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "El analista menciona el riesgo de ASOS, una empresa de e-commerce con un margen de beneficio muy bajo debido a su modelo de negocio de ropa barata y expansión internacional.",
+          "timestamp": "01:07:47",
+          "scope": "hosts",
+          "confidence": 0.6
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El analista reconstruye una estrategia de inversión analizando empresas como Water Intelligence, Eurofins Scientific, Fentra, Fairfax Financial y ASOS, destacando la calidad del negocio, el potencial de crecimiento, el riesgo y la valoración de cada acción."
+    },
+    {
+      "chunk": 7,
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "La empresa de retail tiene un margen operativo negativo y se enfrenta a una crisis de costes y expansión.",
+          "timestamp": "01:08:42",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "La empresa fue valorada a 30 veces los beneficios, pero con un margen de seguridad bajo y un EBIT negativo en EE. UU.",
+          "timestamp": "01:11:22",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "La empresa enfrenta riesgos de quiebra, dilución de acciones y pérdida de directivos, con un CEO que tiene patrimonio en juego.",
+          "timestamp": "01:15:23",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "La empresa compró negocios a 5 veces EBITDA con ingeniería financiera, pero ahora se enfrenta a un crecimiento orgánico y control de costes.",
+          "timestamp": "01:14:10",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "exit",
+          "paraphrase": "La empresa está en recuperación con un margen de beneficio del 3,4%, pero con riesgos de retraso en el crecimiento y dilución de acciones.",
+          "timestamp": "01:10:00",
+          "scope": "hosts",
+          "confidence": 0.0
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis de una empresa de retail enfrenta crisis de costes, quiebra, y riesgos de dilución, con un CEO con patrimonio en juego. La empresa fue valorada a 30 veces los beneficios, pero con un margen de seguridad bajo y un EBIT negativo en EE. UU. Se enfrenta a un crecimiento orgánico y control de costes, con un margen de beneficio del 3,4%, pero con riesgos de retraso en el crecimiento y dilución de acciones."
+    },
+    {
+      "chunk": 8,
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "El hablante menciona una inversión con un tipo de interés de 1,65% a 30 años, considerado una de las mejores inversiones que ha visto.",
+          "timestamp": "01:20:31",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "El hablante compara su inversión de 1,65% con otras que han alcanzado 1% o 1,5% a 30 años, destacando que su inversión es considerada más rentable.",
+          "timestamp": "01:20:45",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "El hablante explica que, a pesar de la inflación del 6%, su inversión de 1,65% es rentable porque no paga un alquiler, lo que lo convierte en una estrategia de bajo riesgo.",
+          "timestamp": "01:20:52",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El hablante comparte una experiencia personal sobre una inversión a largo plazo con un tipo de interés de 1,65% a 30 años, considerada una de las mejores inversiones que ha visto. Destaca que, aunque hay otras inversiones con tipos más bajos, su estrategia de inversión se basa en un tipo de interés moderado que, a pesar de la inflación, resulta rentable debido a la no pagación de un alquiler. La estrategia se describe como una inversión de bajo riesgo, enfocada en la conservación del capital y la rentabilidad a largo plazo."
+    }
+  ],
+  "copyright_note": "No audio or verbatim transcript is persisted; only derived paraphrases."
+}
