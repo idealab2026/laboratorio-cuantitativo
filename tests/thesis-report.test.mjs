@@ -8,9 +8,45 @@ const published=JSON.parse(readFileSync(new URL("../data/thesis-reports.json",im
 const allowed=new Set(theses.records.map(r=>r.ticker));
 const full=verifyFullReports(published,allowed);
 
-test("Canonical website has 28 same-layout thesis routes with exactly 7 full research documents",()=>{
+test("HIMS QA10 retains exact dated economics, three original figures and ten source tables",async()=>{
+ const {verifyPublicTheses,valuationHorizonYears}=await import("../src/public-theses.mjs");
+ const row=theses.records.find(r=>r.ticker==="HIMS"),report=full.get("HIMS");
+ verifyPublicTheses(theses);
+ assert.equal(report.publication_gate,"approved");
+ assert.equal(row.targetDate,"2031-12-31");assert.equal(row.referenceDate,"2026-12-04");
+ const years=1853/365.25;
+ assert.equal(valuationHorizonYears(row),years);
+ assert.equal(valuationHorizonYears(theses.records.find(r=>r.ticker==="MSFT")),5);
+ assert.equal(row.bearTarget,0);assert.equal(row.bearCagr,-100);
+ assert.equal(row.baseTarget,13.765475921153598);assert.equal(row.bullTarget,46.43403937520034);
+ assert.ok(Math.abs((Math.pow(row.baseTarget/row.referencePrice,1/years)-1)*100-row.baseCagr)<1e-12);
+ assert.ok(Math.abs((Math.pow(row.bullTarget/row.referencePrice,1/years)-1)*100-row.bullCagr)<1e-12);
+ assert.equal(row.priceFor15,row.baseTarget/Math.pow(1.15,years));
+ const html=renderThesisReport(row,report);
+ assert.equal((html.match(/thesis-source-semantic-table/g)||[]).length,10);
+ assert.equal((html.match(/class="thesis-restored-svg"/g)||[]).length,3);
+ assert.equal((html.match(/class="thesis-restored-figure"/g)||[]).length,3);
+ assert.doesNotMatch(html,/is-unavailable|NaN|Infinity|undefined/);
+ for(const price of ["8,49 USD","7,75 USD","6,77 USD","5,46 USD"])assert.ok(html.includes(price),price);
+ assert.match(html,/Umbrales de entrada hasta 31\/12\/2031/);
+ assert.match(html,/5,0732 años, calculados como días naturales \/ 365,25/);
+ assert.equal((html.match(/cinco años/g)||[]).length,1); // The thesis explicitly contrasts its 6.77 P15 with 6.84 at exactly five years.
+ for(const phrase of ["solo dos observaciones históricas positivas","no una estimación estadística robusta","no se estima de una regresión","no es una predicción de insolvencia","sin estimar valor temporal","No se promedian ambos valores","sin probabilidades asignadas"])
+  assert.ok(report.source_text.includes(phrase),phrase);
+ assert.match(html,/id="report-drivers"[\s\S]*no es crecimiento orgánico/);
+ const followup=html.match(/<ol class="thesis-source-list">([\s\S]*?)<\/ol>/)?.[1];
+ assert.ok(followup);assert.equal((followup.match(/<li>/g)||[]).length,6);
+ assert.match(followup,/<li>Regulador y proveedores:/);
+ assert.doesNotMatch(html,/<h[34][^>]*>Regulador y proveedores:/);
+ for(const invalid of ["2031-02-29","2026-12-04","2026-12-03","not-a-date"]){
+  const bad=structuredClone(theses);bad.records.find(r=>r.ticker==="HIMS").targetDate=invalid;
+  assert.throws(()=>verifyPublicTheses(bad),/Horizonte/);
+ }
+});
+
+test("Canonical website has 28 same-layout thesis routes with exactly 8 full research documents",()=>{
  assert.equal(theses.records.length,28);
- assert.deepEqual([...full.keys()].sort(),["ADBE","CAT","META","MSFT","NAUT","PLTR","SYM"]);
+ assert.deepEqual([...full.keys()].sort(),["ADBE","CAT","HIMS","META","MSFT","NAUT","PLTR","SYM"]);
  const site=readFileSync(new URL("../src/site.mjs",import.meta.url),"utf8");
  assert.match(site,/renderThesisReport\(state\.publicTheses\.get\(ticker\),state\.fullReports\.get\(ticker\)\|\|null,state\.financialSankeys\.get\(ticker\)\|\|null/);
  assert.match(site,/midas-thesis-mode/);
@@ -167,7 +203,7 @@ test("Executive investment snapshots promote documented scenarios, hurdle prices
   assert.match(html,/Hipótesis y catalizadores/);
   assert.match(html,/Riesgos e invalidación/);
   if(issuer.editorial&&!full.has(issuer.ticker)) assert.match(html,/class="thesis-editorial-list"/);
-  else if(!issuer.editorial&&issuer.drivers?.includes(";")) assert.match(html,/class="thesis-source-fact"/);
+  else if(!full.has(issuer.ticker)&&!issuer.editorial&&issuer.drivers?.includes(";")) assert.match(html,/class="thesis-source-fact"/);
  }
  const list=renderFocusList("Azure; Copilot; GitHub","Catalizadores");
  assert.match(list,/<li>Azure<\/li><li>Copilot<\/li><li>GitHub<\/li>/);
@@ -410,13 +446,13 @@ test("NAUT summary and final conclusion retain the extraordinary sensitivity aft
 });
 
 
-test("HIMS exposes 276 inventory records and the newly grouped source variants",async()=>{
+test("HIMS exposes 277 inventory records and the newly grouped source variants",async()=>{
  const {verifyOfficialThesisDocuments,renderThesisDocumentArchive,publicThesisTableRows}=await import("../src/public-theses.mjs");
  const docs=verifyOfficialThesisDocuments(theses.official_documents,allowed,theses.official_document_types);
  const files=docs.get("HIMS");
- assert.equal(files.length,276);
+ assert.equal(files.length,277);
  assert.equal(files.filter(f=>f.format==="html").length,130);
- assert.equal(files.filter(f=>f.format==="pdf").length,68);
+ assert.equal(files.filter(f=>f.format==="pdf").length,69);
  assert.equal(files.filter(f=>f.format==="txt").length,69);
  assert.equal(files.filter(f=>f.format==="json").length,9);
  assert.equal(files.filter(f=>f.pdf_drive_id).length,128);
@@ -430,10 +466,10 @@ test("HIMS exposes 276 inventory records and the newly grouped source variants",
  const table=publicThesisTableRows([{issuer:row,screen:null}],new Map([["HIMS",row]]),new Map(),null,new Map(),docs);
  const ids=html=>[...html.matchAll(/href="https:\/\/drive\.google\.com\/file\/d\/([^"/]+)\/view"/g)].map(m=>m[1]);
  const allIds=files.flatMap(f=>[f.drive_id,f.pdf_drive_id,f.txt_drive_id,f.csv_drive_id].filter(Boolean));
- assert.equal(allIds.length,407);
- assert.equal(new Set(allIds).size,407);
- assert.match(archive,/<summary>Documentación oficial <small>276 registros documentales<\/small>/);
- assert.match(table,/Ver 276 registros/);
+ assert.equal(allIds.length,408);
+ assert.equal(new Set(allIds).size,408);
+ assert.match(archive,/<summary>Documentación oficial <small>277 registros documentales<\/small>/);
+ assert.match(table,/Ver 277 registros/);
  assert.match(archive,/Los formatos agrupados se muestran bajo el mismo registro/);
  // IDs from the 48 successful archive receipts (including four reading derivatives), including the
  // complete Q2/Q3 PDFs that replace the old consultation PDFs on existing rows.

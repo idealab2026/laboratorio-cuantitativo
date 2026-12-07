@@ -90,7 +90,7 @@ test("Import surface excludes external telemetry and uses an origin-constrained 
 test("Reviewed historical research is rendered without inventing absent values or accepting private links",async()=>{
  const {verifyPublicTheses,publicResearchRows,publicThesisCsv,publicThesisTableRows}=await import("../src/public-theses.mjs");
  const doc=JSON.parse(readFileSync(new URL("../data/public-theses.json",import.meta.url),"utf8"));
- assert.deepEqual(verifyPublicTheses(doc),{count:28,withCagr:11,withPrice:7});
+ assert.deepEqual(verifyPublicTheses(doc),{count:28,withCagr:12,withPrice:8});
  const records=new Map(doc.records.map(r=>[r.ticker,r])),rows=publicResearchRows([],records);
  assert.equal(rows.length,28);assert.equal(publicThesisCsv(rows,records,new Map()).length,29);
  const html=publicThesisTableRows(rows,records,new Map(),"MSFT");
@@ -338,21 +338,24 @@ test("Watchlist keeps numeric values on one line while descriptive fields can wr
 });
 
 
-test("Previously reviewed 26 companies retain independent market closes; HIMS and NVDA valuations remain pending",async()=>{
+test("Previously reviewed 26 companies retain independent market closes; HIMS carries approved dated targets while NVDA valuation remains pending",async()=>{
  const {verifyPublicTheses,publicThesisTableRows,publicThesisCsv}=await import("../src/public-theses.mjs");
  const doc=JSON.parse(readFileSync(new URL("../data/public-theses.json",import.meta.url),"utf8"));
  verifyPublicTheses(doc);
  const records=new Map(doc.records.map(r=>[r.ticker,r]));
  assert.equal(records.size,28);
  assert.equal(doc.records.filter(r=>r.nextEarningsStatus==="confirmed").length,1);
- const pending=records.get("HIMS");
- assert.ok(pending);
- assert.equal(pending.market,"NYSE");
- assert.match(pending.thesisStatus,/GATES DOCUMENTAL Y CUALITATIVO RATIFICADOS · 2\/5/);
- for(const field of ["referencePrice","bearCagr","baseCagr","bullCagr","bearTarget","baseTarget","bullTarget","priceFor15"])assert.equal(pending[field],null,field);
- assert.equal(pending.currentClose,undefined);
- assert.equal(pending.nextEarningsDate,null);
- assert.match(publicThesisTableRows([{issuer:pending,screen:null}],records,new Map(),null),/N\/D · ver ticker/);
+ const hims=records.get("HIMS");
+ assert.ok(hims);
+ assert.equal(hims.market,"NYSE");
+ assert.equal(hims.thesisStatus,"COMPLETA · 5/5 RATIFICADAS · QA10 · ESPERAR");
+ const approvedHims={referencePrice:14.87,bearCagr:-100,baseCagr:-1.5098427081898236,bullCagr:25.16338513219025,bearTarget:0,baseTarget:13.765475921153598,bullTarget:46.43403937520034,priceFor15:6.77417903921769};
+ for(const [field,value] of Object.entries(approvedHims))assert.equal(hims[field],value,field);
+ assert.equal(hims.referenceDate,"2026-12-04");
+ assert.equal(hims.targetDate,"2031-12-31");
+ assert.equal(hims.currentClose,undefined);
+ assert.equal(hims.nextEarningsDate,null);
+ assert.match(publicThesisTableRows([{issuer:hims,screen:null}],records,new Map(),null),/N\/D · ver ticker/);
  const nvda=records.get("NVDA");
  assert.ok(nvda);
  assert.equal(nvda.market,"NASDAQ");

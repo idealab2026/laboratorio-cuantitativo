@@ -1,5 +1,6 @@
-import {semanticBlock,semanticHeading,semanticParagraph,runningHeader} from "./thesis-source-structure.mjs?v=1aade1560682";
-import {isHistoricalFigure,renderHistoricalFigure} from "./thesis-historical-figures.mjs?v=3462e534f6e8";
+import {semanticBlock,semanticHeading,semanticParagraph,runningHeader} from "./thesis-source-structure.mjs?v=663faa6cffde";
+import {isHistoricalFigure,renderHistoricalFigure} from "./thesis-historical-figures.mjs?v=135963308688";
+import {valuationHorizonYears} from "./public-theses.mjs?v=8a47125c1fc9";
 /* Structured public research appendix and explanatory SVG figures.
    Data are taken from the dated MIDAS thesis record, not current prices.
    Historical source prose is kept verbatim apart from visual grouping. */
@@ -22,17 +23,20 @@ function pathsChart(r){
  if(!number(reference)||reference<=0||!ok.length)return '<p class="thesis-report-muted">Sin datos suficientes para construir la trayectoria matemática.</p>';
  const x0=75,x1=910,y0=38,y1=295;
  const max=Math.max(reference,...ok.map(z=>z.target))*1.13;
- const y=v=>y1-(v/max)*(y1-y0),x=t=>x0+t*(x1-x0)/5;
+ const y=v=>y1-(v/max)*(y1-y0),x=t=>x0+t*(x1-x0);
+ const start=r.targetDate?Date.parse(r.referenceDate+"T00:00:00Z"):null;
+ const elapsed=r.targetDate?valuationHorizonYears(r)*365.25*86400000:null;
+ const ticks=Array.from({length:6},(_,i)=>({fraction:i/5,label:r.targetDate?new Date(start+elapsed*i/5).toISOString().slice(0,10).split("-").reverse().join("/"):(2026+i)}));
  let markup='';
  for(let i=0;i<=4;i++){
   const amount=max*i/4,yy=y(amount);
   markup+='<line x1="'+x0+'" x2="'+x1+'" y1="'+yy.toFixed(2)+'" y2="'+yy.toFixed(2)+'" class="insight-grid"/><text x="66" y="'+(yy+4).toFixed(2)+'" text-anchor="end" class="insight-tick">'+esc(fmt(amount,0))+'</text>';
  }
- for(let i=0;i<=5;i++){
-  markup+='<text x="'+x(i)+'" y="319" text-anchor="middle" class="insight-tick">'+(2026+i)+'</text>';
+ for(const tick of ticks){
+  markup+='<text x="'+x(tick.fraction)+'" y="319" text-anchor="middle" class="insight-tick">'+tick.label+'</text>';
  }
  for(const c of ok){
-  const points=Array.from({length:6},(_,i)=>[x(i),y(reference*Math.pow(c.target/reference,i/5))]);
+  const points=ticks.map(tick=>[x(tick.fraction),y(reference*Math.pow(c.target/reference,tick.fraction))]);
   markup+='<polyline points="'+points.map(p=>p.map(n=>n.toFixed(1)).join(",")).join(" ")+'" stroke="'+c.color+'" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>';
   for(const [xp,yp] of points)markup+='<circle cx="'+xp.toFixed(1)+'" cy="'+yp.toFixed(1)+'" r="3.6" fill="'+c.color+'"/>';
  }
@@ -56,13 +60,13 @@ function accumulatedChart(r){
    markup+='<text x="'+labelX.toFixed(1)+'" y="'+(yy+23)+'" text-anchor="'+(v.total>=0?"start":"end")+'" class="insight-value">'+esc(percent(v.total))+'</text>';
   }else markup+='<text x="230" y="'+(yy+23)+'" class="insight-value">N/D</text>';
  });
- return svg("Rentabilidad acumulada por escenario en cinco años","Diferencia porcentual entre el objetivo de cada escenario para 2031 y el precio histórico de referencia, sin dividendos.",markup,"0 0 960 255");
+ return svg("Rentabilidad acumulada por escenario "+(r.targetDate?"hasta "+r.targetDate:"en cinco años"),"Diferencia porcentual entre el objetivo de cada escenario para 2031 y el precio histórico de referencia, sin dividendos.",markup,"0 0 960 255");
 }
 function entryChart(r){
  if(!number(r.referencePrice)||r.referencePrice<=0||!number(r.priceFor15)||r.priceFor15<=0)
   return '<p class="thesis-report-muted">El expediente no documenta el precio de entrada P15 o el precio de referencia.</p>';
  const data=[["Referencia",r.referencePrice,"#b28d4e"],["Entrada P15",r.priceFor15,"#1a4674"],[r.targetBasis==="implied_from_cagr"?"Central implícito":"Objetivo central",r.baseTarget,"#168c7b"]].filter(x=>number(x[1])&&x[1]>0);
- const max=Math.max(...data.map(x=>x[1]))*1.15,base=130,width=660;
+ const max=Math.max(...data.map(x=>x[1]))*1.15,base=r.ticker==="HIMS"?210:130,width=r.ticker==="HIMS"?580:660;
  const markup=data.map(([label,v,color],i)=>{
   const y=15+i*73,end=base+width*v/max;
   return '<text x="12" y="'+(y+27)+'" class="insight-label">'+esc(label)+'</text><rect x="'+base+'" y="'+y+'" width="'+(end-base).toFixed(1)+'" height="34" rx="5" fill="'+color+'"/><text x="'+Math.min(end+12,840).toFixed(1)+'" y="'+(y+24)+'" class="insight-value">'+esc(money(v,r.currency))+'</text>';
@@ -76,7 +80,7 @@ export function renderExplanatoryCharts(record){
  if(!rows.length)return '<p class="thesis-report-muted">No hay escenarios fechados suficientes para construir gráficos.</p>';
  return '<div class="thesis-insight-grid">'+
  card("1. Evolución ilustrativa 2026–2031","Cómo se conectarían matemáticamente el precio histórico y cada objetivo",pathsChart(record),note,"thesis-insight-wide")+
- card("2. Rentabilidad total del periodo","Cambio de precio acumulado a cinco años, sin dividendos",accumulatedChart(record),note)+
+ card("2. Rentabilidad total del periodo","Cambio de precio acumulado "+(record.targetDate?"hasta "+record.targetDate:"a cinco años")+", sin dividendos",accumulatedChart(record),note)+
  card("3. Disciplina de entrada","Referencia del estudio frente al precio para 15 % anual",entryChart(record),"El umbral P15 expresa un precio teórico de partida para aspirar al 15 % anual en el escenario central.")+
  '</div>';
 }
