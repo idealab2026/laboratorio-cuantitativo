@@ -3,7 +3,35 @@
 La producción canónica reside en `idealab2026/laboratorio-cuantitativo` y su
 GitHub Pages. Código, diarios impersonales, pruebas y automatismos se conservan
 en el mismo repositorio institucional. Arquitectura: GitHub público, Actions y
-Pages; coste cero siempre. Credenciales exclusivamente en GitHub Secrets.
+Pages; coste cero siempre. Credenciales de Actions en GitHub Secrets. El respaldo
+local usa la sesión institucional de `gh` guardada en el llavero del usuario.
+
+## Respaldo del arranque desde el Mac
+
+`scripts/clock_wakeup.py --state ruta_local/estado.json` permite que un LaunchAgent
+del propietario compruebe el arranque cada tres minutos. El equipo debe estar
+encendido, con sesión iniciada y conexión. Selecciona `idealab2026` para ese
+proceso y verifica su identidad antes de consultar o despachar un workflow.
+
+El calendario XNYS limita la preparación a la franja entre 75 y 15 minutos antes
+de abrir. Si falta el lock de la sesión y la salud de la fuente previa está
+verificada, despierta `preopen-clock-backup.yml` de main, que vuelve a validar los
+datos y despacha el operador existente. Con un lock válido, puede despertar ese
+operador durante la preparación, cada quince minutos durante la sesión y una vez
+entre 65 y 10 minutos antes del cierre para armar su observador de precierre.
+
+Después de los 90 minutos de margen exigidos tras el cierre, puede despachar la
+captura común con sus consumidores si falta la salud publicada de esa sesión.
+La captura conserva su propio control de calendario y sus comprobaciones de
+fuente. Se inspeccionan todos los estados no terminales antes de cada despacho.
+
+El registro local guarda la intención antes de solicitar el arranque. Un timeout
+ambiguo queda pendiente de conciliación en ese registro. Cada preparación,
+precierre y captura dispone de una solicitud por sesión. La tarea de vigilancia
+debe consultar ese registro y los trabajos remotos antes de decidir una
+recuperación. El motor conserva la responsabilidad de validar el lock, observar
+cotizaciones y escribir los diarios canónicos. Confirmar su ejecución económica
+mediante los recibos y la lectura posterior de los libros publicados.
 
 ## Captura y contabilidad diaria originales
 
