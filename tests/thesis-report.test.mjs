@@ -410,16 +410,16 @@ test("NAUT summary and final conclusion retain the extraordinary sensitivity aft
 });
 
 
-test("HIMS exposes 271 inventory records and the newly grouped source variants",async()=>{
+test("HIMS exposes 276 inventory records and the newly grouped source variants",async()=>{
  const {verifyOfficialThesisDocuments,renderThesisDocumentArchive,publicThesisTableRows}=await import("../src/public-theses.mjs");
  const docs=verifyOfficialThesisDocuments(theses.official_documents,allowed,theses.official_document_types);
  const files=docs.get("HIMS");
- assert.equal(files.length,271);
- assert.equal(files.filter(f=>f.format==="html").length,126);
- assert.equal(files.filter(f=>f.format==="pdf").length,67);
+ assert.equal(files.length,276);
+ assert.equal(files.filter(f=>f.format==="html").length,130);
+ assert.equal(files.filter(f=>f.format==="pdf").length,68);
  assert.equal(files.filter(f=>f.format==="txt").length,69);
  assert.equal(files.filter(f=>f.format==="json").length,9);
- assert.equal(files.filter(f=>f.pdf_drive_id).length,123);
+ assert.equal(files.filter(f=>f.pdf_drive_id).length,127);
  assert.equal(files.filter(f=>f.txt_drive_id).length,2);
  assert.equal(files.filter(f=>f.csv_drive_id).length,1);
  assert.equal(files.filter(f=>f.pdf_kind==="extract").length,3);
@@ -430,12 +430,12 @@ test("HIMS exposes 271 inventory records and the newly grouped source variants",
  const table=publicThesisTableRows([{issuer:row,screen:null}],new Map([["HIMS",row]]),new Map(),null,new Map(),docs);
  const ids=html=>[...html.matchAll(/href="https:\/\/drive\.google\.com\/file\/d\/([^"/]+)\/view"/g)].map(m=>m[1]);
  const allIds=files.flatMap(f=>[f.drive_id,f.pdf_drive_id,f.txt_drive_id,f.csv_drive_id].filter(Boolean));
- assert.equal(allIds.length,397);
- assert.equal(new Set(allIds).size,397);
- assert.match(archive,/<summary>Documentación oficial <small>271 registros documentales<\/small>/);
- assert.match(table,/Ver 271 registros/);
+ assert.equal(allIds.length,406);
+ assert.equal(new Set(allIds).size,406);
+ assert.match(archive,/<summary>Documentación oficial <small>276 registros documentales<\/small>/);
+ assert.match(table,/Ver 276 registros/);
  assert.match(archive,/Los formatos agrupados se muestran bajo el mismo registro/);
- // IDs from the 39 successful official-source archive receipts, including the
+ // IDs from the 48 successful archive receipts (including four reading derivatives), including the
  // complete Q2/Q3 PDFs that replace the old consultation PDFs on existing rows.
  const additions=[
   ["12oakWfTLytwzVHOKNyUjFDby763VnO92","contract"],
@@ -476,9 +476,18 @@ test("HIMS exposes 271 inventory records and the newly grouped source variants",
   ["1J1c9VHcgW4Zbj9_R4-w66xn98ER91Q7_", "market"],
   ["1psVHYXGg4XRZqp8MHlRCcC8bI8AaE8GK", "other"],
   ["1fc6J-VCmIOK0qWfdMkSFSiFCQrMmCnyt", "other"],
-  ["1ObV-gODg3IK5eqrpDKmPMozK5I81BMd-", "other"]
+  ["1ObV-gODg3IK5eqrpDKmPMozK5I81BMd-", "other"],
+  ["1BVK24XaTa2HVyV552G7OGmwnqOhwgZTU","other"],
+  ["1_rerA0Plq3pKH4ofYiXJ8V12X7jt7qQU","other"],
+  ["1iAYDJJ5ETwBpDf29ntGTnykOjeKS2aW8","other"],
+  ["1s3SeNEEwSdxgUuMq_uknTVnebie96-Ed","other"],
+  ["1K5DjdR4OyYXZGuYBehXjbfbfwjOYNudH","other"],
+  ["1ZSRrqcbVHVazZpEEduN0U7OhucdISiQo","other"],
+  ["1Xs0cy4K1FtbwcBG9oAb7qJuSfsEBo1Jf","other"],
+  ["1W55OyaWusn1U_RtgrfK0mGKj35oygWvU","other"],
+  ["13NKeT-gjrVIoUuzd5p_lWumWgOxkGxk2","other"]
  ];
- assert.equal(additions.length,39);
+ assert.equal(additions.length,48);
  for(const [id,type] of additions){
   const owners=files.filter(f=>[f.drive_id,f.pdf_drive_id,f.txt_drive_id,f.csv_drive_id].includes(id));
   assert.equal(owners.length,1,id+" must belong to one inventory record");
