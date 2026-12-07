@@ -419,7 +419,7 @@ test("HIMS exposes 276 inventory records and the newly grouped source variants",
  assert.equal(files.filter(f=>f.format==="pdf").length,68);
  assert.equal(files.filter(f=>f.format==="txt").length,69);
  assert.equal(files.filter(f=>f.format==="json").length,9);
- assert.equal(files.filter(f=>f.pdf_drive_id).length,127);
+ assert.equal(files.filter(f=>f.pdf_drive_id).length,128);
  assert.equal(files.filter(f=>f.txt_drive_id).length,2);
  assert.equal(files.filter(f=>f.csv_drive_id).length,1);
  assert.equal(files.filter(f=>f.pdf_kind==="extract").length,3);
@@ -430,8 +430,8 @@ test("HIMS exposes 276 inventory records and the newly grouped source variants",
  const table=publicThesisTableRows([{issuer:row,screen:null}],new Map([["HIMS",row]]),new Map(),null,new Map(),docs);
  const ids=html=>[...html.matchAll(/href="https:\/\/drive\.google\.com\/file\/d\/([^"/]+)\/view"/g)].map(m=>m[1]);
  const allIds=files.flatMap(f=>[f.drive_id,f.pdf_drive_id,f.txt_drive_id,f.csv_drive_id].filter(Boolean));
- assert.equal(allIds.length,406);
- assert.equal(new Set(allIds).size,406);
+ assert.equal(allIds.length,407);
+ assert.equal(new Set(allIds).size,407);
  assert.match(archive,/<summary>Documentación oficial <small>276 registros documentales<\/small>/);
  assert.match(table,/Ver 276 registros/);
  assert.match(archive,/Los formatos agrupados se muestran bajo el mismo registro/);
@@ -498,7 +498,7 @@ test("HIMS exposes 276 inventory records and the newly grouped source variants",
   for(const label of ["PDF · lectura","HTML · originales","JSON ·","CSV ·","Contratos y anexos","Mercado y cotización","Comparables"])assert.ok(html.includes(label),label);
   assert.match(html,/extracto/i);
  }
- assert.match(archive,/3 HTML sin PDF validado/);
+ assert.match(archive,/2 HTML sin PDF validado/);
  const expectedVariants=[
   ["12oakWfTLytwzVHOKNyUjFDby763VnO92",{pdf_drive_id:"17igj5jWde2TEcyCjQO-0_iiMhE1t7mad",pdf_kind:"extract"}],
   ["1h__Wggn6nS0hVs_pPTnEgwOIritTcnpK",{pdf_drive_id:"1XD-llXfum5ItR3eOQJETe4qOKHzh0X1w",pdf_kind:"extract"}],

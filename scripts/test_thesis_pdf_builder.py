@@ -283,17 +283,17 @@ class ThesisPDFTests(unittest.TestCase):
         for item in inventory["NAUT"]:
             self.assertIn(item["title"],drawn)
 
-    def test_hims_pdf_archive_includes_all_formats_and_406_unique_links(self):
+    def test_hims_pdf_archive_includes_all_formats_and_407_unique_links(self):
         inventory=self.theses["official_documents"]["records"]["HIMS"]
         self.assertEqual(len(inventory),276)
         groups=mod.official_document_groups(self.theses,"HIMS")
         counts=Counter()
         for label,documents in groups:
             counts[label.split(" / ")[0]]+=len(documents)
-        self.assertEqual(counts,{"PDF · lectura":195,"HTML · originales":130,"TXT · anexos y envíos completos":71,"JSON · datos oficiales":9,"CSV · tablas de consulta":1})
+        self.assertEqual(counts,{"PDF · lectura":196,"HTML · originales":130,"TXT · anexos y envíos completos":71,"JSON · datos oficiales":9,"CSV · tablas de consulta":1})
         documents=[item for _,items in groups for item in items]
-        self.assertEqual(len(documents),406)
-        self.assertEqual(len({item["drive_id"] for item in documents}),406)
+        self.assertEqual(len(documents),407)
+        self.assertEqual(len({item["drive_id"] for item in documents}),407)
         self.assertEqual(len({item.get("source_drive_id",item["drive_id"]) for item in documents}),276)
         self.assertEqual(groups[0][0],"PDF · lectura / Contratos y anexos")
         self.assertTrue(any(label.endswith(" / Mercado y cotización") for label,_ in groups))
@@ -418,7 +418,7 @@ process.stdout.write(renderThesisDocumentArchive("HIMS",documents.get("HIMS")));
         self.assertIn("276 registros documentales",result.stdout)
         self.assertIn("Los formatos agrupados se muestran bajo el mismo registro.",result.stdout)
         self.assertNotIn("Las distintas versiones de un documento se cuentan una sola vez.",result.stdout)
-        self.assertEqual(len(parser.links),406)
+        self.assertEqual(len(parser.links),407)
 
     def test_hims_rendered_pdf_contains_all_links_and_the_record_count(self):
         groups=mod.official_document_groups(self.theses,"HIMS")
