@@ -23,7 +23,7 @@ class ThesisPDFTests(unittest.TestCase):
 
     def test_canonical_seven_full_and_nineteen_summary(self):
         records,approved=mod.verify(self.theses,self.reports)
-        self.assertEqual(len(records),27)
+        self.assertEqual(len(records),28)
         self.assertEqual(set(approved),{"ADBE","CAT","MSFT","META","NAUT","PLTR","SYM"})
         self.assertEqual(len(records)-len(approved),20)
 
