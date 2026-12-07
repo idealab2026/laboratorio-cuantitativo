@@ -129,7 +129,7 @@ class InstallerSafetyTests(unittest.TestCase):
         self.assertFalse(any("switch" in call.args[0] for call in cmd.call_args_list))
 
     def test_wrong_identity_fails_before_any_installation(self):
-        with mock.patch.object(runner, "command", side_effect=["saved-secret", '{"login":"mamg97"}']):
+        with mock.patch.object(runner, "command", side_effect=["saved-secret", '{"login":"unrelated-owner"}']):
             with self.assertRaises(runner.RunnerError):
                 runner.institutional_github({})
 
@@ -212,7 +212,7 @@ class InstallerSafetyTests(unittest.TestCase):
             with self.assertRaises(runner.RunnerError):
                 runner.read_installation(directory)
             (directory / runner.MARKER).write_text(json.dumps({"repository": runner.REPO, "name": "midas-mac-test"}))
-            (directory / ".runner").write_text(json.dumps({"gitHubUrl": "https://github.com/mamg97/segundo-cerebro",
+            (directory / ".runner").write_text(json.dumps({"gitHubUrl": "https://github.com/unrelated-owner/example-repository",
                                                           "agentName": "midas-mac-test", "agentId": 71}))
             with self.assertRaises(runner.RunnerError):
                 runner.read_installation(directory)
