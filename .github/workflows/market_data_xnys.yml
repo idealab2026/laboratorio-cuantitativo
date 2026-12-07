@@ -49,7 +49,7 @@ concurrency:
 jobs:
   capture:
     if: github.event_name != 'workflow_run' || (github.event.workflow_run.event == 'schedule' && github.event.workflow_run.conclusion == 'success')
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON(github.repository == 'idealab2026/laboratorio-cuantitativo' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && github.event_name != 'pull_request_target' && vars.MIDAS_EXECUTION_RUNNER == 'mac' && '["self-hosted","macOS","midas"]' || '["ubuntu-latest"]') }}
     timeout-minutes: 45
     outputs:
       published: ${{ steps.publish.outcome }}
@@ -64,6 +64,15 @@ jobs:
           python-version: '3.12'
           cache: pip
           cache-dependency-path: timesfm_strategy/requirements-daily.txt
+      - name: Isolate Python packages on the Mac runner
+        if: runner.environment == 'self-hosted' && runner.os == 'macOS'
+        shell: bash
+        run: |
+          set -euo pipefail
+          MIDAS_JOB_VENV="$(mktemp -d "$RUNNER_TEMP/midas-python-$GITHUB_JOB-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.XXXXXX")"
+          python -m venv "$MIDAS_JOB_VENV"
+          printf '%s\n' "$MIDAS_JOB_VENV/bin" >> "$GITHUB_PATH"
+          printf 'VIRTUAL_ENV=%s\n' "$MIDAS_JOB_VENV" >> "$GITHUB_ENV"
       - name: Install existing daily Yahoo dependencies
         run: python -m pip install -r timesfm_strategy/requirements-daily.txt
       - name: Verify snapshot contract and frozen universe
@@ -131,7 +140,7 @@ jobs:
   recover-expired-marks:
     needs: capture
     if: github.event_name == 'push' && needs.capture.outputs.published == 'success'
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON(github.repository == 'idealab2026/laboratorio-cuantitativo' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && github.event_name != 'pull_request_target' && vars.MIDAS_EXECUTION_RUNNER == 'mac' && '["self-hosted","macOS","midas"]' || '["ubuntu-latest"]') }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -140,6 +149,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Isolate Python packages on the Mac runner
+        if: runner.environment == 'self-hosted' && runner.os == 'macOS'
+        shell: bash
+        run: |
+          set -euo pipefail
+          MIDAS_JOB_VENV="$(mktemp -d "$RUNNER_TEMP/midas-python-$GITHUB_JOB-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.XXXXXX")"
+          python -m venv "$MIDAS_JOB_VENV"
+          printf '%s\n' "$MIDAS_JOB_VENV/bin" >> "$GITHUB_PATH"
+          printf 'VIRTUAL_ENV=%s\n' "$MIDAS_JOB_VENV" >> "$GITHUB_ENV"
       - run: python -m pip install -r timesfm_strategy/requirements-daily.txt
       - name: Reconcile prior session without creating or changing any fill or signal
         env:
@@ -310,7 +328,7 @@ jobs:
   source-health:
     needs: [capture, consume-classic_sp500, consume-buy_the_dip_strategy, consume-capital_cycle, consume-weekly_ml_daily, consume-timesfm_daily, consume-timesfm_one_day]
     if: ${{ always() && needs.capture.outputs.published == 'success' && (github.event_name == 'schedule' || github.event_name == 'workflow_run' || inputs.run_consumers) }}
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON(github.repository == 'idealab2026/laboratorio-cuantitativo' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && github.event_name != 'pull_request_target' && vars.MIDAS_EXECUTION_RUNNER == 'mac' && '["self-hosted","macOS","midas"]' || '["ubuntu-latest"]') }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -318,6 +336,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Isolate Python packages on the Mac runner
+        if: runner.environment == 'self-hosted' && runner.os == 'macOS'
+        shell: bash
+        run: |
+          set -euo pipefail
+          MIDAS_JOB_VENV="$(mktemp -d "$RUNNER_TEMP/midas-python-$GITHUB_JOB-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.XXXXXX")"
+          python -m venv "$MIDAS_JOB_VENV"
+          printf '%s\n' "$MIDAS_JOB_VENV/bin" >> "$GITHUB_PATH"
+          printf 'VIRTUAL_ENV=%s\n' "$MIDAS_JOB_VENV" >> "$GITHUB_ENV"
       - name: Install shared calendar verification dependencies
         run: python -m pip install -r timesfm_strategy/requirements-daily.txt
       - name: Record source identity and consumer outcomes independently

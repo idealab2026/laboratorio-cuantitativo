@@ -21,7 +21,7 @@ concurrency:
 
 jobs:
   weekly:
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON(github.repository == 'idealab2026/laboratorio-cuantitativo' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && github.event_name != 'pull_request_target' && vars.MIDAS_EXECUTION_RUNNER == 'mac' && '["self-hosted","macOS","midas"]' || '["ubuntu-latest"]') }}
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
@@ -30,11 +30,36 @@ jobs:
           python-version: '3.12'
           cache: pip
           cache-dependency-path: weekly_ml/requirements-live.txt
-      - name: Install OpenMP and ML libraries
+      - name: Isolate Python packages on the Mac runner
+        if: runner.environment == 'self-hosted' && runner.os == 'macOS'
+        shell: bash
+        run: |
+          set -euo pipefail
+          MIDAS_JOB_VENV="$(mktemp -d "$RUNNER_TEMP/midas-python-$GITHUB_JOB-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.XXXXXX")"
+          python -m venv "$MIDAS_JOB_VENV"
+          printf '%s\n' "$MIDAS_JOB_VENV/bin" >> "$GITHUB_PATH"
+          printf 'VIRTUAL_ENV=%s\n' "$MIDAS_JOB_VENV" >> "$GITHUB_ENV"
+      - name: Install Linux OpenMP runtime
+        if: runner.os == 'Linux'
         run: |
           sudo apt-get update
           sudo apt-get install -y libgomp1
-          python -m pip install -r weekly_ml/requirements-live.txt
+      - name: Verify native Mac ML prerequisites
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "$(uname -m)" != arm64 ]; then
+            echo "::error::Weekly ML TensorFlow 2.21 requires a native Apple Silicon Mac runner."
+            exit 1
+          fi
+          command -v brew >/dev/null
+          if [ ! -r "$(brew --prefix libomp)/lib/libomp.dylib" ]; then
+            echo "::error::Install the libomp prerequisite with the MIDAS Mac runner installer."
+            exit 1
+          fi
+      - name: Install ML libraries
+        run: python -m pip install -r weekly_ml/requirements-live.txt
       - name: Verify chronology, accounting and dashboard integration
         run: |
           python -m py_compile weekly_ml/*.py strategy_comparison/report.py

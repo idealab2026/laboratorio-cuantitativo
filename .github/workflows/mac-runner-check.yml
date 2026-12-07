@@ -1,0 +1,61 @@
+name: MIDAS Mac runner verification
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: midas-mac-runner-verification
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.repository == 'idealab2026/laboratorio-cuantitativo' && github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, macOS, midas]
+    timeout-minutes: 15
+    steps:
+      - name: Verify actual host and system dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -s)" = Darwin
+          test "$(uname -m)" = arm64
+          command -v gh
+          command -v git
+          command -v jq
+          command -v brew
+          test -f "$(brew --prefix libomp)/lib/libomp.dylib"
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Create isolated verification environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          midas_check_venv="$(mktemp -d "${RUNNER_TEMP}/midas-mac-check-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.XXXXXX")"
+          python -m venv "$midas_check_venv"
+          echo "$midas_check_venv/bin" >> "$GITHUB_PATH"
+          echo "VIRTUAL_ENV=$midas_check_venv" >> "$GITHUB_ENV"
+      - name: Install the existing observation dependencies
+        run: python -m pip install -r buy_the_dip_strategy/requirements-live.txt
+      - name: Verify calendar and Python runtime without placing or settling orders
+        run: |
+          python - <<'PY'
+          import json, platform, sys
+          import numpy, pandas, yfinance
+          import pandas_market_calendars as calendars
+          assert platform.system() == 'Darwin' and platform.machine() == 'arm64'
+          assert sys.version_info[:2] == (3, 12)
+          calendar = calendars.get_calendar('NYSE')
+          assert not calendar.schedule(start_date='2026-12-07', end_date='2026-12-07').empty
+          print(json.dumps({'status': 'mac_runtime_verified', 'platform': platform.system(),
+                            'architecture': platform.machine(), 'python': platform.python_version(),
+                            'yfinance': yfinance.__version__, 'numpy': numpy.__version__,
+                            'scope': 'runtime_only_no_orders_no_ledger_writes'}))
+          PY
