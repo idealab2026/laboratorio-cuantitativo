@@ -360,9 +360,11 @@ test("Previously reviewed 26 companies retain independent market closes; HIMS an
  for(const field of ["referencePrice","bearCagr","baseCagr","bullCagr","bearTarget","baseTarget","bullTarget","priceFor15"])assert.equal(nvda[field],null,field);
  assert.equal(nvda.currentClose,undefined);
  assert.equal(nvda.nextEarningsDate,null);
- assert.equal(doc.official_documents.records.NVDA.length,6);
+ assert.equal(doc.official_documents.records.NVDA.length,43);
  assert.equal(doc.official_documents.records.NVDA.filter(x=>x.format==="pdf"&&doc.official_document_types[x.drive_id]==="annual").length,5);
- assert.equal(doc.official_documents.records.NVDA.filter(x=>x.format==="html"&&doc.official_document_types[x.drive_id]==="earnings").length,1);
+ assert.equal(doc.official_documents.records.NVDA.filter(x=>x.format==="html"&&doc.official_document_types[x.drive_id]==="earnings").length,23);
+ assert.equal(doc.official_documents.records.NVDA.filter(x=>x.format==="pdf"&&doc.official_document_types[x.drive_id]==="quarterly").length,2);
+ assert.equal(doc.official_documents.records.NVDA.filter(x=>doc.official_document_types[x.drive_id]==="transcript").length,1);
  for(const row of doc.records.filter(r=>!["HIMS","NVDA"].includes(r.ticker))){
   assert.ok(row.currentClose>0,row.ticker);
   assert.equal(row.currentCloseDate,"2026-12-04");
