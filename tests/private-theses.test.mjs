@@ -90,15 +90,15 @@ test("Import surface excludes external telemetry and uses an origin-constrained 
 test("Reviewed historical research is rendered without inventing absent values or accepting private links",async()=>{
  const {verifyPublicTheses,publicResearchRows,publicThesisCsv,publicThesisTableRows}=await import("../src/public-theses.mjs");
  const doc=JSON.parse(readFileSync(new URL("../data/public-theses.json",import.meta.url),"utf8"));
- assert.deepEqual(verifyPublicTheses(doc),{count:27,withCagr:11,withPrice:7});
+ assert.deepEqual(verifyPublicTheses(doc),{count:28,withCagr:11,withPrice:7});
  const records=new Map(doc.records.map(r=>[r.ticker,r])),rows=publicResearchRows([],records);
- assert.equal(rows.length,27);assert.equal(publicThesisCsv(rows,records,new Map()).length,28);
+ assert.equal(rows.length,28);assert.equal(publicThesisCsv(rows,records,new Map()).length,29);
  const html=publicThesisTableRows(rows,records,new Map(),"MSFT");
- assert.equal((html.match(/<tr /g)||[]).length,27);
+ assert.equal((html.match(/<tr /g)||[]).length,28);
  const nautRow=html.match(/<tr [^>]+data-issuer-id="NAUT"[^>]*>.*?<\/tr>/)?.[0]||"";
  assert.match(nautRow,/<td class="number">-35,16 %<\/td><td class="number thesis-extraordinary"[^>]*>\+18,16 %.*?<\/td><td class="number">0,14 USD<\/td><td class="number">0,28 USD<\/td>/);
  assert.match(html.match(/<tr [^>]+data-issuer-id="NVEC"[^>]*>.*?<\/tr>/)?.[0]||"",/Histórica · objetivos aproximados/);
- assert.equal((html.match(/href="https:\/\/www\.tradingview\.com\/symbols\//g)||[]).length,27);
+ assert.equal((html.match(/href="https:\/\/www\.tradingview\.com\/symbols\//g)||[]).length,28);
  assert.equal(publicResearchRows([],records,{query:"Caterpillar"})[0].issuer.ticker,"CAT");
  for(const edit of [r=>{r.summary="https://invalid.example"},r=>{r.account="secret"},r=>{r.editorial.drivers[0]="https://drive.google.com/private"},r=>{r.referenceDate="sin fecha"},r=>{r.targetBasis="inferred"}]){const bad=structuredClone(doc);edit(bad.records[0]);assert.throws(()=>verifyPublicTheses(bad));}
  assert.throws(()=>verifyPublicTheses({...doc,records:[...doc.records,doc.records[0]]}));
@@ -338,12 +338,12 @@ test("Watchlist keeps numeric values on one line while descriptive fields can wr
 });
 
 
-test("Previously reviewed 26 companies retain independent market closes; HIMS remains explicitly pending",async()=>{
+test("Previously reviewed 26 companies retain independent market closes; HIMS and NVDA remain explicitly pending",async()=>{
  const {verifyPublicTheses,publicThesisTableRows,publicThesisCsv}=await import("../src/public-theses.mjs");
  const doc=JSON.parse(readFileSync(new URL("../data/public-theses.json",import.meta.url),"utf8"));
  verifyPublicTheses(doc);
  const records=new Map(doc.records.map(r=>[r.ticker,r]));
- assert.equal(records.size,27);
+ assert.equal(records.size,28);
  assert.equal(doc.records.filter(r=>r.nextEarningsStatus==="confirmed").length,1);
  const pending=records.get("HIMS");
  assert.ok(pending);
@@ -353,7 +353,15 @@ test("Previously reviewed 26 companies retain independent market closes; HIMS re
  assert.equal(pending.currentClose,undefined);
  assert.equal(pending.nextEarningsDate,null);
  assert.match(publicThesisTableRows([{issuer:pending,screen:null}],records,new Map(),null),/N\/D · ver ticker/);
- for(const row of doc.records.filter(r=>r.ticker!=="HIMS")){
+ const nvda=records.get("NVDA");
+ assert.ok(nvda);
+ assert.equal(nvda.market,"NASDAQ");
+ assert.match(nvda.thesisStatus,/0\/5/);
+ for(const field of ["referencePrice","bearCagr","baseCagr","bullCagr","bearTarget","baseTarget","bullTarget","priceFor15"])assert.equal(nvda[field],null,field);
+ assert.equal(nvda.currentClose,undefined);
+ assert.equal(nvda.nextEarningsDate,null);
+ assert.deepEqual(doc.official_documents.records.NVDA,[]);
+ for(const row of doc.records.filter(r=>!["HIMS","NVDA"].includes(r.ticker))){
   assert.ok(row.currentClose>0,row.ticker);
   assert.equal(row.currentCloseDate,"2026-12-04");
   assert.equal(row.priceReviewedDate,"2026-12-06");

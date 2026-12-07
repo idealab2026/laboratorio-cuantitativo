@@ -9,10 +9,12 @@ const thesis=JSON.parse(readFileSync(new URL("../data/public-theses.json",import
 const map=verifyFinancialSankeys(doc,new Set(thesis.records.map(x=>x.ticker)));
 
 test("Every MIDAS company has a traceable audited/official Sankey slot",()=>{
- assert.equal(map.size,27);
+ assert.equal(map.size,28);
+ assert.equal(map.get("NVDA").status,"awaiting_official_statement");
+ assert.deepEqual(map.get("NVDA").periods,[]);
  const verified=[...map.values()].filter(c=>c.periods.length).map(c=>c.ticker).sort();
  assert.deepEqual(verified,["ADBE","AMZN","CAT","META","MSFT","NFLX","NOVT","NVEC","PLTR","SYM"]);
- assert.equal([...map.values()].filter(c=>c.status==="awaiting_official_statement").length,17);
+ assert.equal([...map.values()].filter(c=>c.status==="awaiting_official_statement").length,18);
  for(const company of map.values()){
   const out=renderFinancialSankey(company);
   if(company.periods.length){
