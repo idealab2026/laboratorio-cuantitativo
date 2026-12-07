@@ -40,7 +40,7 @@ mediante los recibos y la lectura posterior de los libros publicados.
 
 La respuesta del despacho conserva el ID y la URL del trabajo real. Para la
 captura, el respaldo concilia ese recibo y permite hasta dos reintentos del mismo
-workflow cuando GitHub confirma un fallo o timeout terminal. Exige ausencia de
+workflow cuando GitHub confirma un fallo, timeout o error interno de arranque terminal. Exige ausencia de
 otra captura activa, espera al menos quince minutos entre solicitudes y vuelve
 a comprobar la ventana causal. Cada reintento repite la verificación de la fuente
 inmutable y la recuperación de barras antes de los consumidores. Las cancelaciones,

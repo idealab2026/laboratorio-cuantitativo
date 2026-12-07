@@ -151,6 +151,7 @@ class ClockWakeupTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 wakeup.tick(self.capture_request(), Path("unused"), clock=lambda: now)
             sent.assert_not_called()
+
         before = datetime(2026, 12, 8, 14, 29, tzinfo=timezone.utc)
         times = iter([before, before + timedelta(minutes=2)])
         with patch.object(wakeup, "api", return_value=run), \
@@ -160,6 +161,18 @@ class ClockWakeupTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 wakeup.tick(self.capture_request(), Path("unused"), clock=lambda: next(times))
             sent.assert_not_called()
+
+    def test_confirmed_github_startup_failure_uses_the_same_guarded_retry(self):
+        now = datetime(2026, 12, 7, 23, 0, tzinfo=timezone.utc)
+        with tempfile.TemporaryDirectory() as tmp, \
+             patch.object(wakeup, "api", return_value=self.capture_run("startup_failure")), \
+             patch.object(wakeup, "active", return_value=False), \
+             patch.object(wakeup, "remote_file", return_value={}), \
+             patch.object(wakeup, "command", return_value="") as sent:
+            state = self.capture_request()
+            result = wakeup.tick(state, Path(tmp) / "state.json", clock=lambda: now)
+            self.assertEqual(result["status"], "capture_pipeline_retried")
+            sent.assert_called_once_with("gh", "run", "rerun", "123", "--repo", wakeup.REPO)
 
     def test_capture_retry_is_bounded_and_preserves_cancellations(self):
         now = datetime(2026, 12, 7, 23, 30, tzinfo=timezone.utc)
