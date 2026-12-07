@@ -338,7 +338,7 @@ test("Watchlist keeps numeric values on one line while descriptive fields can wr
 });
 
 
-test("Previously reviewed 26 companies retain independent market closes; HIMS and NVDA remain explicitly pending",async()=>{
+test("Previously reviewed 26 companies retain independent market closes; HIMS and NVDA valuations remain pending",async()=>{
  const {verifyPublicTheses,publicThesisTableRows,publicThesisCsv}=await import("../src/public-theses.mjs");
  const doc=JSON.parse(readFileSync(new URL("../data/public-theses.json",import.meta.url),"utf8"));
  verifyPublicTheses(doc);
@@ -348,7 +348,7 @@ test("Previously reviewed 26 companies retain independent market closes; HIMS an
  const pending=records.get("HIMS");
  assert.ok(pending);
  assert.equal(pending.market,"NYSE");
- assert.match(pending.thesisStatus,/0\/5/);
+ assert.match(pending.thesisStatus,/GATES DOCUMENTAL Y CUALITATIVO RATIFICADOS · 2\/5/);
  for(const field of ["referencePrice","bearCagr","baseCagr","bullCagr","bearTarget","baseTarget","bullTarget","priceFor15"])assert.equal(pending[field],null,field);
  assert.equal(pending.currentClose,undefined);
  assert.equal(pending.nextEarningsDate,null);
