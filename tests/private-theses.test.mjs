@@ -360,10 +360,14 @@ test("Previously reviewed 26 companies retain independent market closes; HIMS an
  for(const field of ["referencePrice","bearCagr","baseCagr","bullCagr","bearTarget","baseTarget","bullTarget","priceFor15"])assert.equal(nvda[field],null,field);
  assert.equal(nvda.currentClose,undefined);
  assert.equal(nvda.nextEarningsDate,null);
- assert.equal(doc.official_documents.records.NVDA.length,128);
- assert.equal(doc.official_documents.records.NVDA.filter(x=>x.format==="pdf"&&doc.official_document_types[x.drive_id]==="annual").length,5);
- assert.equal(doc.official_documents.records.NVDA.filter(x=>x.format==="html"&&doc.official_document_types[x.drive_id]==="earnings").length,23);
- assert.equal(doc.official_documents.records.NVDA.filter(x=>x.format==="pdf"&&doc.official_document_types[x.drive_id]==="quarterly").length,17);
+ assert.equal(doc.official_documents.records.NVDA.length,200);
+ assert.equal(doc.official_documents.records.NVDA.filter(x=>x.format==="html"&&doc.official_document_types[x.drive_id]==="annual").length,6);
+ assert.equal(doc.official_documents.records.NVDA.filter(x=>x.pdf_drive_id&&doc.official_document_types[x.drive_id]==="annual").length,5);
+ assert.equal(doc.official_documents.records.NVDA.filter(x=>x.format==="html"&&x.title.includes("Earnings Release oficial")).length,23);
+ assert.equal(doc.official_documents.records.NVDA.filter(x=>x.title.includes("CFO Commentary")).length,23);
+ assert.equal(doc.official_documents.records.NVDA.filter(x=>x.txt_drive_id).length,99);
+ assert.equal(doc.official_documents.records.NVDA.filter(x=>x.pdf_kind==="ir").length,32);
+ assert.equal(doc.official_documents.records.NVDA.filter(x=>x.format==="html"&&x.pdf_drive_id&&doc.official_document_types[x.drive_id]==="quarterly").length,17);
  assert.equal(doc.official_documents.records.NVDA.filter(x=>doc.official_document_types[x.drive_id]==="transcript").length,7);
  assert.equal(doc.official_documents.records.NVDA.filter(x=>doc.official_document_types[x.drive_id]==="presentation").length,46);
  for(const row of doc.records.filter(r=>!["HIMS","NVDA"].includes(r.ticker))){
