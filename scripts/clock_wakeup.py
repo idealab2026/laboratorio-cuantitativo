@@ -10,6 +10,7 @@ import base64
 import fcntl
 import json
 import os
+import re
 import subprocess
 import sys
 from datetime import datetime, timedelta, timezone
@@ -88,10 +89,78 @@ def dispatch(state, path, key, workflow, fields, now):
     args = ["gh", "workflow", "run", workflow, "--repo", REPO, "--ref", "main"]
     for field, value in fields.items():
         args.extend(["-f", field + "=" + value])
-    command(*args)
+    output = command(*args)
     requests[key]["status"] = "dispatched"
+    receipt = re.search(r"^https://github\.com/idealab2026/laboratorio-cuantitativo/actions/runs/([0-9]+)\s*$",
+                        output, re.MULTILINE)
+    if receipt:
+        requests[key].update(run_id=int(receipt[1]), run_url=receipt[0].strip())
     save(path, state)
     return {"status": "workflow_dispatched", "key": key, "workflow": workflow}
+
+
+def reconcile_request(request):
+    run_id = request.get("run_id")
+    if type(run_id) is not int or run_id <= 0:
+        return None
+    run = api("actions/runs/" + str(run_id))
+    if (run.get("id") != run_id or run.get("head_branch") != "main" or
+            run.get("event") != "workflow_dispatch" or
+            run.get("path") != ".github/workflows/" + request["workflow"] or
+            type(run.get("run_attempt")) is not int or run["run_attempt"] < 1):
+        raise ValueError("Workflow receipt does not match local request")
+    request.update(run_status=run["status"], conclusion=run.get("conclusion"),
+                   run_attempt=run["run_attempt"])
+    return run
+
+
+def retry_capture(state, path, key, run, now):
+    request = state["requests"][key]
+    retries = request.setdefault("retries", [])
+    if any(item["run_attempt"] == run["run_attempt"] for item in retries):
+        return {"status": "capture_retry_already_requested", "key": key}
+    if len(retries) >= 2 or run["run_attempt"] >= 3:
+        return {"status": "capture_retry_limit", "run_id": run["id"]}
+    last_request = retries[-1]["requested_at_utc"] if retries else request["requested_at_utc"]
+    if now - datetime.fromisoformat(last_request.replace("Z", "+00:00")) < timedelta(minutes=15):
+        return {"status": "capture_retry_cooldown", "run_id": run["id"]}
+    retry = {"run_attempt": run["run_attempt"], "requested_at_utc": timestamp(now), "status": "intent"}
+    retries.append(retry)
+    save(path, state)
+    # Repeat the same pipeline so immutable-source validation and recovery of
+    # still-missing bars precede every consumer, even if capture passed before.
+    command("gh", "run", "rerun", str(run["id"]), "--repo", REPO)
+    retry["status"] = "submitted"
+    save(path, state)
+    return {"status": "capture_pipeline_retried", "run_id": run["id"], "session": key[:10]}
+
+
+def capture_tick(state, path, now, clock):
+    # Reuse the production calendar, including its close+90min and next-open
+    # bounds. A retry concerns this exact, failed capture run and its inputs.
+    eligible = calendar(now)
+    if eligible is None:
+        return {"status": "no_eligible_close"}
+    session = eligible[0]
+    key = session + ":capture"
+    request = state.get("requests", {}).get(key)
+    if request and request.get("workflow") != CAPTURE:
+        raise ValueError("Capture request belongs to another workflow")
+    run = reconcile_request(request) if request else None
+    if active(CAPTURE):
+        return {"status": "capture_active", "session": session}
+    health = remote_file("market_data/source_health.json")
+    retryable = (run is not None and run["status"] == "completed" and
+                 run.get("conclusion") in ("failure", "timed_out"))
+    if not retryable and health.get("expected_session") == session and health.get("status") == "snapshot_verified":
+        return {"status": "source_current", "session": session}
+    again = clock()
+    if calendar(again) != eligible:
+        return {"status": "capture_window_elapsed"}
+    if retryable:
+        return retry_capture(state, path, key, run, again)
+    return dispatch(state, path, key, CAPTURE,
+                    {"capture_session": "true", "run_consumers": "true"}, again)
 
 
 def tick(state, path, *, clock=lambda: datetime.now(timezone.utc)):
@@ -112,6 +181,8 @@ def tick(state, path, *, clock=lambda: datetime.now(timezone.utc)):
             health = remote_file("market_data/source_health.json")
             verdict = decision(now, market, health, health, lock, [])
             if verdict != "wake":
+                if verdict in ("source_not_verified", "pipeline_health_not_current"):
+                    return capture_tick(state, path, now, clock)
                 return {"status": verdict, "session": market["session"]}
         # A network delay must not move this request to a different phase.
         again = clock()
@@ -126,21 +197,7 @@ def tick(state, path, *, clock=lambda: datetime.now(timezone.utc)):
     # During an open session its expected ValueError is avoided explicitly.
     if market and market["open"] <= now < market["close"] + timedelta(minutes=90):
         return {"status": "outside_dispatch_window"}
-    eligible = calendar(now)
-    if eligible is None:
-        return {"status": "no_eligible_close"}
-    session = eligible[0]
-    health = remote_file("market_data/source_health.json")
-    if health.get("expected_session") == session and health.get("status") == "snapshot_verified":
-        return {"status": "source_current", "session": session}
-    if active(CAPTURE):
-        return {"status": "capture_active", "session": session}
-    # Use the same calendar again after all network operations, before dispatch.
-    again = clock()
-    if calendar(again) != eligible:
-        return {"status": "capture_window_elapsed"}
-    return dispatch(state, path, session + ":capture", CAPTURE,
-                    {"capture_session": "true", "run_consumers": "true"}, again)
+    return capture_tick(state, path, now, clock)
 
 
 def main():
