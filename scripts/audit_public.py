@@ -207,7 +207,7 @@ if publication.exists():
                     if item.get("format") != base_format or not re.fullmatch(r"[A-Za-z0-9_-]{20,100}", variant) or variant in variant_ids:
                         raise ValueError("Invalid document representation")
                     variant_ids.add(variant)
-                if "pdf_kind" in item and (item["pdf_kind"] != "extract" or "pdf_drive_id" not in item):
+                if "pdf_kind" in item and (item["pdf_kind"] not in ("extract", "ir") or "pdf_drive_id" not in item):
                     raise ValueError("Invalid PDF provenance")
                 seen.add(document_id)
                 archive_ids.add(document_id)

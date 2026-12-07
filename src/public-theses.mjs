@@ -117,7 +117,7 @@ export function verifyOfficialThesisDocuments(doc,allowedTickers,types){
     if(file.format!==base||typeof file[key]!=="string"||!/^[A-Za-z0-9_-]{20,100}$/.test(file[key])||variantIds.has(file[key]))throw Error("Variante "+format+" no válida");
     variantIds.add(file[key]);
    }
-   if(Object.hasOwn(file,"pdf_kind")&&(file.pdf_kind!=="extract"||!file.pdf_drive_id))throw Error("Procedencia PDF no válida");
+   if(Object.hasOwn(file,"pdf_kind")&&(!["extract","ir"].includes(file.pdf_kind)||!file.pdf_drive_id))throw Error("Procedencia PDF no válida");
    ids.add(file.drive_id);
    const type=types===undefined?"other":types[file.drive_id];
    if(!DOCUMENT_TYPE_IDS.has(type))throw Error("Tipo documental no válido");
@@ -249,7 +249,7 @@ function thesisDocumentLinks(documents){
 }
 function thesisDocumentFormats(files){
  const formats=[
-  {label:"PDF · lectura",files:files.flatMap(f=>f.format==="pdf"?[f]:f.pdf_drive_id?[{...f,drive_id:f.pdf_drive_id,title:f.title+(f.pdf_kind==="extract"?" · extracto del PDF oficial":f.txt_drive_id?" · completo con anexos":"")}]:[])},
+  {label:"PDF · lectura",files:files.flatMap(f=>f.format==="pdf"?[f]:f.pdf_drive_id?[{...f,drive_id:f.pdf_drive_id,title:f.title+(f.pdf_kind==="extract"?" · extracto del PDF oficial":f.pdf_kind==="ir"?" · PDF publicado por Investor Relations":f.txt_drive_id?" · completo con anexos":"")}]:[])},
   {label:"HTML · originales",files:files.filter(f=>f.format==="html")},
   {label:"TXT · anexos y envíos completos",files:files.flatMap(f=>f.format==="txt"?[f]:f.txt_drive_id?[{...f,drive_id:f.txt_drive_id,title:f.title+" · envío SEC completo"}]:[])},
   {label:"JSON · datos oficiales",files:files.filter(f=>f.format==="json")},
