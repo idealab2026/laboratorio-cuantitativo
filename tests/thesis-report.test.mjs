@@ -410,32 +410,32 @@ test("NAUT summary and final conclusion retain the extraordinary sensitivity aft
 });
 
 
-test("HIMS exposes 260 inventory records and the newly grouped source variants",async()=>{
+test("HIMS exposes 271 inventory records and the newly grouped source variants",async()=>{
  const {verifyOfficialThesisDocuments,renderThesisDocumentArchive,publicThesisTableRows}=await import("../src/public-theses.mjs");
  const docs=verifyOfficialThesisDocuments(theses.official_documents,allowed,theses.official_document_types);
  const files=docs.get("HIMS");
- assert.equal(files.length,260);
- assert.equal(files.filter(f=>f.format==="html").length,121);
+ assert.equal(files.length,271);
+ assert.equal(files.filter(f=>f.format==="html").length,126);
  assert.equal(files.filter(f=>f.format==="pdf").length,67);
  assert.equal(files.filter(f=>f.format==="txt").length,69);
- assert.equal(files.filter(f=>f.format==="json").length,3);
- assert.equal(files.filter(f=>f.pdf_drive_id).length,119);
+ assert.equal(files.filter(f=>f.format==="json").length,9);
+ assert.equal(files.filter(f=>f.pdf_drive_id).length,123);
  assert.equal(files.filter(f=>f.txt_drive_id).length,2);
  assert.equal(files.filter(f=>f.csv_drive_id).length,1);
  assert.equal(files.filter(f=>f.pdf_kind==="extract").length,3);
  assert.equal(files.filter(f=>["annual","quarterly"].includes(f.type)&&f.format==="html"&&f.pdf_drive_id).length,23);
- for(const [type,count] of [["contract",3],["market",6],["peer",4]])assert.equal(files.filter(f=>f.type===type).length,count,type);
+ for(const [type,count] of [["contract",3],["market",10],["peer",8]])assert.equal(files.filter(f=>f.type===type).length,count,type);
  const row=theses.records.find(r=>r.ticker==="HIMS");
  const archive=renderThesisDocumentArchive("HIMS",files);
  const table=publicThesisTableRows([{issuer:row,screen:null}],new Map([["HIMS",row]]),new Map(),null,new Map(),docs);
  const ids=html=>[...html.matchAll(/href="https:\/\/drive\.google\.com\/file\/d\/([^"/]+)\/view"/g)].map(m=>m[1]);
  const allIds=files.flatMap(f=>[f.drive_id,f.pdf_drive_id,f.txt_drive_id,f.csv_drive_id].filter(Boolean));
- assert.equal(allIds.length,382);
- assert.equal(new Set(allIds).size,382);
- assert.match(archive,/<summary>Documentación oficial <small>260 registros documentales<\/small>/);
- assert.match(table,/Ver 260 registros/);
+ assert.equal(allIds.length,397);
+ assert.equal(new Set(allIds).size,397);
+ assert.match(archive,/<summary>Documentación oficial <small>271 registros documentales<\/small>/);
+ assert.match(table,/Ver 271 registros/);
  assert.match(archive,/Los formatos agrupados se muestran bajo el mismo registro/);
- // IDs from the 24 successful official-source archive receipts, including the
+ // IDs from the 39 successful official-source archive receipts, including the
  // complete Q2/Q3 PDFs that replace the old consultation PDFs on existing rows.
  const additions=[
   ["12oakWfTLytwzVHOKNyUjFDby763VnO92","contract"],
@@ -461,9 +461,24 @@ test("HIMS exposes 260 inventory records and the newly grouped source variants",
   ["1iqax6-JtmFsdpgeWWv2cLDLcyq-TS4IA","quarterly"],
   ["1b8soKOUAPTcNmhwuy4JS-Wi-gIY3gMbg","contract"],
   ["17igj5jWde2TEcyCjQO-0_iiMhE1t7mad","contract"],
-  ["1XD-llXfum5ItR3eOQJETe4qOKHzh0X1w","contract"]
+  ["1XD-llXfum5ItR3eOQJETe4qOKHzh0X1w","contract"],
+  ["1uYliIR_Tzb3UzmB5-Eq8YDkD1R_U_Lna", "peer"],
+  ["1pbTTpQCdfiyzSo9rIIoU4uLDX22xd0G8", "peer"],
+  ["1qCJMmzlTmr03AHOZV3TieOo_2vYZxD6K", "peer"],
+  ["1rIMcbiy5B1JAPXsA37eNwZ3Bd_UfBdZ0", "peer"],
+  ["1wAcL1HbhyybSU_ujl-1RFp8KbS78Vfo6", "peer"],
+  ["1sdgMelIj2hk5aVJGTlrQ1vVBXBNymwM2", "peer"],
+  ["1c_HJVZucUb29nJilpO2oV_5lKjeZqdsN", "peer"],
+  ["1QZ9Ma8XDkH2vTe1E8q12Z2b59gHpUJ3A", "peer"],
+  ["1VxhjcUmOQXj-nrllLcxoGBFM5g_QkXR0", "market"],
+  ["1G6NkDADk1PjHk0gvOIXwc-zwYTI2wWRT", "market"],
+  ["17TDxSEVE00SoYEGS39P83156qGqHwGLV", "market"],
+  ["1J1c9VHcgW4Zbj9_R4-w66xn98ER91Q7_", "market"],
+  ["1psVHYXGg4XRZqp8MHlRCcC8bI8AaE8GK", "other"],
+  ["1fc6J-VCmIOK0qWfdMkSFSiFCQrMmCnyt", "other"],
+  ["1ObV-gODg3IK5eqrpDKmPMozK5I81BMd-", "other"]
  ];
- assert.equal(additions.length,24);
+ assert.equal(additions.length,39);
  for(const [id,type] of additions){
   const owners=files.filter(f=>[f.drive_id,f.pdf_drive_id,f.txt_drive_id,f.csv_drive_id].includes(id));
   assert.equal(owners.length,1,id+" must belong to one inventory record");
@@ -474,7 +489,7 @@ test("HIMS exposes 260 inventory records and the newly grouped source variants",
   for(const label of ["PDF · lectura","HTML · originales","JSON ·","CSV ·","Contratos y anexos","Mercado y cotización","Comparables"])assert.ok(html.includes(label),label);
   assert.match(html,/extracto/i);
  }
- assert.match(archive,/2 HTML sin PDF validado/);
+ assert.match(archive,/3 HTML sin PDF validado/);
  const expectedVariants=[
   ["12oakWfTLytwzVHOKNyUjFDby763VnO92",{pdf_drive_id:"17igj5jWde2TEcyCjQO-0_iiMhE1t7mad",pdf_kind:"extract"}],
   ["1h__Wggn6nS0hVs_pPTnEgwOIritTcnpK",{pdf_drive_id:"1XD-llXfum5ItR3eOQJETe4qOKHzh0X1w",pdf_kind:"extract"}],
