@@ -517,7 +517,7 @@ def official_document_groups(theses,ticker):
                 if fmt!=base_format or not isinstance(variant,str) or not re.fullmatch(r"[A-Za-z0-9_-]{20,100}",variant) or variant in variants:
                     raise ValueError("Unsafe "+variant_format.upper()+" representation")
                 variants[variant]=variant_format
-            if "pdf_kind" in item and (item["pdf_kind"]!="extract" or "pdf_drive_id" not in item):
+            if "pdf_kind" in item and (item["pdf_kind"] not in ("extract","ir") or "pdf_drive_id" not in item):
                 raise ValueError("Unsafe PDF provenance")
             seen.add(file_id)
             original_ids.add(file_id)
@@ -537,7 +537,7 @@ def official_document_groups(theses,ticker):
                 continue
             suffix={"txt":" · envío SEC completo","csv":" · tabla derivada del JSON oficial"}.get(variant_format,"")
             if variant_format=="pdf":
-                suffix=" · extracto del PDF oficial" if item.get("pdf_kind")=="extract" else " · completo con anexos" if "txt_drive_id" in item else ""
+                suffix=" · extracto del PDF oficial" if item.get("pdf_kind")=="extract" else " · PDF publicado por Investor Relations" if item.get("pdf_kind")=="ir" else " · completo con anexos" if "txt_drive_id" in item else ""
             by_format[variant_format][category].append({**item,"drive_id":item[field],"format":variant_format,"title":item["title"]+suffix,"source_drive_id":item["drive_id"]})
     if any("format" in item for item in entries):
         return [(label+" / "+category_label,by_format[fmt][key]) for fmt,label in DOCUMENT_FORMATS

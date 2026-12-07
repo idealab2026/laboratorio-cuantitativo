@@ -1,5 +1,5 @@
-import {renderThesisDocumentArchive,valuationHorizonYears} from "./public-theses.mjs?v=ececc47c82df";
-import {renderCanonicalSource,renderExplanatoryCharts,renderFocusList} from "./thesis-insights.mjs?v=86da2c8cb03c";
+import {renderThesisDocumentArchive,valuationHorizonYears} from "./public-theses.mjs?v=8a47125c1fc9";
+import {renderCanonicalSource,renderExplanatoryCharts,renderFocusList} from "./thesis-insights.mjs?v=f614cc6abe3b";
 import {renderFinancialSankey} from "./financial-sankey.mjs?v=8703c77268d8";
 /* IDEA LAB / MIDAS — one editorial renderer for every public investment thesis.
    Immutable source: data/public-theses.json. Canonical prose is only shown when
