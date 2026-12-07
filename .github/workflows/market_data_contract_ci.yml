@@ -18,6 +18,9 @@ on:
       - '.github/workflows/weekly_ml_daily.yml'
       - '.github/workflows/timesfm_daily.yml'
       - '.github/workflows/timesfm_one_day.yml'
+      - '.github/workflows/tfg_ahp_forward_daily.yml'
+      - '.github/workflows/gs_quant_paper.yml'
+      - '.github/workflows/public-market.yml'
 
 permissions:
   contents: read

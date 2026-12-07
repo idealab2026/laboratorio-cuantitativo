@@ -25,6 +25,11 @@ captura común con sus consumidores si falta la salud publicada de esa sesión.
 La captura conserva su propio control de calendario y sus comprobaciones de
 fuente. Se inspeccionan todos los estados no terminales antes de cada despacho.
 
+Los pases de comprobación previa y recuperación exclusiva de fuente llevan un
+título de ejecución propio. La selección multicriterio, GS Quant y el runtime público comprueban ese
+título antes de aceptar un evento dependiente de captura. La cadena económica
+continúa después de las capturas normales verificadas.
+
 El registro local guarda la intención antes de solicitar el arranque. Un timeout
 ambiguo queda pendiente de conciliación en ese registro. Cada preparación,
 precierre y captura dispone de una solicitud por sesión. La tarea de vigilancia
@@ -32,6 +37,16 @@ debe consultar ese registro y los trabajos remotos antes de decidir una
 recuperación. El motor conserva la responsabilidad de validar el lock, observar
 cotizaciones y escribir los diarios canónicos. Confirmar su ejecución económica
 mediante los recibos y la lectura posterior de los libros publicados.
+
+La respuesta del despacho conserva el ID y la URL del trabajo real. Para la
+captura, el respaldo concilia ese recibo y permite hasta dos reintentos del mismo
+workflow cuando GitHub confirma un fallo o timeout terminal. Exige ausencia de
+otra captura activa, espera al menos quince minutos entre solicitudes y vuelve
+a comprobar la ventana causal. Cada reintento repite la verificación de la fuente
+inmutable y la recuperación de barras antes de los consumidores. Las cancelaciones,
+las solicitudes ambiguas y los recibos que no coinciden quedan pendientes de
+revisión. La recuperación de fuente puede continuar durante la preapertura
+mientras el calendario la admita. El arranque del reloj exige su salud verificada.
 
 ## Captura y contabilidad diaria originales
 

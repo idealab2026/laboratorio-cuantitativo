@@ -1,4 +1,5 @@
 import json
+import re
 import tempfile
 import unittest
 from datetime import datetime, timezone
@@ -94,7 +95,25 @@ class PipelineHealthTests(unittest.TestCase):
         ci = (root / ".github/workflows/market_data_contract_ci.yml").read_text()
         self.assertIn("pull_request:", ci)
         self.assertIn("python -m unittest discover -s market_data/tests -v", ci)
-        for name in ["market_data_xnys", "classic_sp500", "buy_the_dip_strategy", "capital_cycle", "weekly_ml_daily", "timesfm_daily", "timesfm_one_day"]:
+        for name in ["market_data_xnys", "classic_sp500", "buy_the_dip_strategy", "capital_cycle", "weekly_ml_daily", "timesfm_daily", "timesfm_one_day", "tfg_ahp_forward_daily", "gs_quant_paper", "public-market"]:
             self.assertIn(".github/workflows/" + name + ".yml", ci)
         for directory in ["market_data", "classic_sp500", "buy_the_dip_strategy", "capital_cycle", "weekly_ml", "timesfm_strategy", "strategy_comparison"]:
             self.assertIn(directory + "/**", ci)
+
+    def test_external_consumers_reject_preflight_and_source_only_parent_runs(self):
+        root = Path(__file__).resolve().parents[2]
+        workflow = (root / ".github/workflows/market_data_xnys.yml").read_text()
+        run_name = workflow.split("\non:", 1)[0]
+        self.assertIn("github.event_name == 'workflow_dispatch' && !inputs.capture_session", run_name)
+        self.assertIn("github.event_name == 'push'", run_name)
+        markers = '["MIDAS XNYS preflight","MIDAS XNYS source-only recovery"]'
+        for marker in json.loads(markers):
+            self.assertIn(marker, run_name)
+        for filename, job in [("tfg_ahp_forward_daily", "ahp-forward"),
+                              ("gs_quant_paper", "cohort"), ("public-market", "validate")]:
+            target = (root / (".github/workflows/" + filename + ".yml")).read_text()
+            condition = re.search(r"\n  " + job + r":\n    if: >-\n(.*?)    runs-on:", target, re.S)
+            self.assertIsNotNone(condition, filename)
+            self.assertIn("github.event_name != 'workflow_run'", condition[1])
+            self.assertIn("github.event.workflow_run.conclusion == 'success'", condition[1])
+            self.assertIn("!contains(fromJSON('" + markers + "'), github.event.workflow_run.display_title)", condition[1])
