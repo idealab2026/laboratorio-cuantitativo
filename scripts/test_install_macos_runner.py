@@ -216,7 +216,7 @@ class InstallerSafetyTests(unittest.TestCase):
                                                           "agentName": "midas-mac-test", "agentId": 71}))
             with self.assertRaises(runner.RunnerError):
                 runner.read_installation(directory)
-            self.assertIn("segundo-cerebro", (directory / ".runner").read_text())
+            self.assertIn("example-repository", (directory / ".runner").read_text())
 
     def test_policy_is_tightened_and_re_read(self):
         self.gh.policy = "first_time_contributors"
