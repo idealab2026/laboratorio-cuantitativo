@@ -66,7 +66,7 @@ function entryChart(r){
  if(!number(r.referencePrice)||r.referencePrice<=0||!number(r.priceFor15)||r.priceFor15<=0)
   return '<p class="thesis-report-muted">El expediente no documenta el precio de entrada P15 o el precio de referencia.</p>';
  const data=[["Referencia",r.referencePrice,"#b28d4e"],["Entrada P15",r.priceFor15,"#1a4674"],[r.targetBasis==="implied_from_cagr"?"Central implícito":"Objetivo central",r.baseTarget,"#168c7b"]].filter(x=>number(x[1])&&x[1]>0);
- const max=Math.max(...data.map(x=>x[1]))*1.15,base=130,width=660;
+ const max=Math.max(...data.map(x=>x[1]))*1.15,base=r.ticker==="HIMS"?210:130,width=r.ticker==="HIMS"?580:660;
  const markup=data.map(([label,v,color],i)=>{
   const y=15+i*73,end=base+width*v/max;
   return '<text x="12" y="'+(y+27)+'" class="insight-label">'+esc(label)+'</text><rect x="'+base+'" y="'+y+'" width="'+(end-base).toFixed(1)+'" height="34" rx="5" fill="'+color+'"/><text x="'+Math.min(end+12,840).toFixed(1)+'" y="'+(y+24)+'" class="insight-value">'+esc(money(v,r.currency))+'</text>';

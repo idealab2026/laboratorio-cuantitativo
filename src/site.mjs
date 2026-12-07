@@ -1,5 +1,5 @@
 import {LIVE_REFRESH_MS, readLiveAttempts, renderLiveSession, sessionToday} from "./live-session.mjs?v=cd967e9570c1";
-import {renderThesisReport,verifyFullReports,verifyProvisionalReports} from "./thesis-report.mjs?v=ab60c974cb20";
+import {renderThesisReport,verifyFullReports,verifyProvisionalReports} from "./thesis-report.mjs?v=965f02f5ee39";
 import {verifyFinancialSankeys} from "./financial-sankey.mjs?v=8703c77268d8";
 import {verifyOriginalPaper} from "./original-paper.mjs?v=09d1682e1f33";
 import {algorithmIntroduction,algorithmTheory,paperLeaderboard,economicRecordFor} from "./algorithm-detail.mjs?v=bd00226de8e0";

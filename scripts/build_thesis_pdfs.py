@@ -818,6 +818,9 @@ const printCss = "@page {size:A4;margin:16mm 13mm 16mm} @media print {"+
 ".thesis-report .thesis-report-documents{break-inside:auto!important;page-break-inside:auto!important;}"+
 ".thesis-report .thesis-report-nav,.thesis-report .thesis-report-actions{display:none!important;}"+
 ".thesis-report .thesis-report-kpis{grid-template-columns:repeat(2,minmax(0,1fr));}"+
+".thesis-report[data-thesis='HIMS'] #report-summary{break-before:page;page-break-before:always;}"+
+".thesis-report[data-thesis='HIMS'] .thesis-report-kpis,.thesis-report[data-thesis='HIMS'] .thesis-stat,.thesis-report[data-thesis='HIMS'] .thesis-source-semantic-table,.thesis-report[data-thesis='HIMS'] .thesis-report-table{break-inside:avoid!important;page-break-inside:avoid!important;}"+
+".thesis-report[data-thesis='HIMS'] thead{break-after:avoid;page-break-after:avoid;}"+
 "}";
 const expanded = article.replace(/<details(?=\s|>)/g,"<details open");
 process.stdout.write('<!doctype html><html lang="es"><head><meta charset="utf-8"><title>MIDAS - '+ticker+'</title><style>'+css+"\n"+printCss+'</style></head><body class="midas-thesis-mode"><main class="shell" id="app">'+expanded+'</main></body></html>');
