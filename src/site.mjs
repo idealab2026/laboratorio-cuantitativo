@@ -1039,8 +1039,14 @@ function deskSignalTable(orders,phase,plan,day,chartCutoff){
     Number.isFinite(audited.price)&&audited.price>0?
     monetary(audited.quantity*audited.price,item.currency):null;
    const weight=Number.isFinite(item.target_weight)&&(item.target_weight>=0||item.gs_paper)?
-    percentage.format(item.target_weight):"N/D";
-   const amount=gross||"N/D";
+    percentage.format(item.target_weight):null;
+   const capital=phase==="fills"?(gross?"Bruto paper · "+gross:"Importe sin acreditar"):
+    weight!==null?"Peso objetivo · "+weight:
+    item.action==="sell"?"Importe pendiente de la venta":"Importe pendiente de cálculo";
+   const capitalNote=phase==="fills"?
+    (gross?"Cantidad × precio auditados, antes de comisiones":"Faltan precio y cantidad auditados de forma única"):
+    weight!==null?"El importe depende de la valoración de la cartera":
+    "El plan registra la señal sin fijar un importe";
    const price=phase==="fills"?monetary(item.price,item.currency):
     monetary(item.limit_price,item.currency);
    const moment=phase==="fills"?"Operación paper · "+(day?shortPaperDate(day):"fecha no disponible"):
@@ -1055,14 +1061,11 @@ function deskSignalTable(orders,phase,plan,day,chartCutoff){
     '<td><strong class="desk-algorithm-name">'+esc(item.label)+'</strong>'+
     '<small class="desk-cell-note">Identificador: '+esc(item.id)+'</small>'+
     '<small class="desk-cell-note">'+esc(reason)+'</small></td>'+
-    '<td><strong>'+esc(phase==="fills"?"Bruto paper: ":"Importe orden: ")+esc(amount)+'</strong>'+
-    '<small class="desk-cell-note">'+esc(phase==="fills"?
-      (gross?"Cantidad × precio auditados; antes de comisiones":"No constan precio y cantidad auditados de forma única"):
-      "No se publica cantidad ni importe de la orden")+'</small>'+
-    '<small class="desk-cell-note">Peso objetivo: '+esc(phase==="fills"?"N/D":weight)+'</small></td>'+
-    '<td>'+esc(price||"N/D")+
+    '<td><strong>'+esc(capital)+'</strong>'+
+    '<small class="desk-cell-note">'+esc(capitalNote)+'</small></td>'+
+    '<td>'+esc(price||(phase==="fills"?"Precio sin acreditar":"Pendiente de ejecución"))+
     '<small class="desk-cell-note">'+esc(phase==="fills"?"Precio de ejecución paper":
-      item.limit_price!=null?"Precio límite registrado":"Sin precio límite registrado")+'</small></td>'+
+      price?"Precio límite registrado":"Sin precio límite fijado en el plan")+'</small></td>'+
     '<td class="desk-chart-cell">'+deskRowChart(item.ticker,chartCutoff)+'</td></tr>';
   }).join("")+'</tbody></table></div>';
 }

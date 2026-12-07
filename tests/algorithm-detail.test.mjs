@@ -933,8 +933,9 @@ test("trading desk never fabricates order notional, validates unique audited fil
   limit_price:null,currency:"USD",book_status:"recorded"};
  const pending=context.ui.deskSignalTable([planned],"opening",null,"2026-11-09","2026-11-06");
  assert.match(pending,/Orden prevista/);
- assert.match(pending,/No se publica cantidad ni importe de la orden/);
- assert.match(pending,/Peso objetivo:/);
+ assert.match(pending,/Peso objetivo · 12\s?%/);
+ assert.match(pending,/Pendiente de ejecución/);
+ assert.doesNotMatch(pending,/N\/D|Importe orden:/);
  assert.match(pending,/Evaluación documentada/);
  assert.doesNotMatch(pending,/1000\.00 USD/,"Do not borrow later fill quantity for an order");
  assert.equal(context.ui.deskRowState({...planned,book_status:"stale"},"opening").tone,"warning");
@@ -942,12 +943,27 @@ test("trading desk never fabricates order notional, validates unique audited fil
  const fill={...planned,source:"paper_fill",price:100};
  const recorded=context.ui.deskSignalTable([fill],"fills",null,"2026-11-09","2026-11-09");
  assert.match(recorded,/Ejecutada en paper/);
- assert.match(recorded,/Bruto paper: 1000\.00 USD/);
+ assert.match(recorded,/Bruto paper · 1000\.00 USD/);
+ assert.doesNotMatch(recorded,/Peso objetivo|N\/D/);
  assert.match(recorded,/Motivo registrado: Registro verificado/);
  const wrongPrice=context.ui.deskSignalTable([{...fill,price:101}],"fills",null,"2026-11-09","2026-11-09");
- assert.match(wrongPrice,/Bruto paper: N\/D/);
+ assert.match(wrongPrice,/Importe sin acreditar/);
  const otherDay=context.ui.deskSignalTable([fill],"fills",null,"2026-11-10","2026-11-10");
- assert.match(otherDay,/Bruto paper: N\/D/);
+ assert.match(otherDay,/Importe sin acreditar/);
+ const unsized={...planned,target_weight:null};
+ const classic=context.ui.deskSignalTable([unsized],"opening",null,"2026-11-09","2026-11-06");
+ assert.match(classic,/Importe pendiente de cálculo/);
+ assert.match(classic,/El plan registra la señal sin fijar un importe/);
+ assert.doesNotMatch(classic,/Peso objetivo|N\/D|1000\.00 USD/);
+ const sale=context.ui.deskSignalTable([{...unsized,action:"sell"}],"opening",null,"2026-11-09","2026-11-06");
+ assert.match(sale,/Importe pendiente de la venta/);
+ const zeroTarget=context.ui.deskSignalTable([{...planned,action:"rebalance",target_weight:0}],"opening",null,"2026-11-09","2026-11-06");
+ assert.match(zeroTarget,/Peso objetivo · 0\s?%/);
+ const shortTarget=context.ui.deskSignalTable([{...planned,gs_paper:true,target_weight:-.2}],"opening",null,"2026-11-09","2026-11-06");
+ assert.match(shortTarget,/Peso objetivo · -20\s?%/);
+ const limited=context.ui.deskSignalTable([{...unsized,limit_price:95}],"opening",null,"2026-11-09","2026-11-06");
+ assert.match(limited,/95\.00 USD/);
+ assert.match(limited,/Precio límite registrado/);
  context.state.operationsAudit.tracks["IL-011"].sessions[0].actions.push(
   {ticker:"AAPL",side:"buy",price:100,quantity:10,reason:"Duplicada",reason_basis:"recorded"});
  assert.equal(context.ui.deskAuditedFill(fill,"2026-11-09"),null,
@@ -959,7 +975,7 @@ test("trading UI explicitly separates decisions, pre-open plans and completed pa
  const css=readFileSync(new URL("../styles.css",import.meta.url),"utf8");
  for(const keyword of ['signals:"Señales del cierre"','opening:"Órdenes previstas"',
    'fills:"Ejecuciones simuladas"',"No equivale a una orden de compra",
-   "No se publica cantidad ni importe de la orden","No hay órdenes enviadas a un bróker real",
+   "El plan registra la señal sin fijar un importe","No hay órdenes enviadas a un bróker real",
    "Motivo individual no publicado","book_status:plan?.tracks[id]?.status"])
   assert.ok(site.includes(keyword),"Missing plan/fill separation or evidence label: "+keyword);
  assert.ok(css.includes('.desk-evidence[data-evidence="warning"]'));
