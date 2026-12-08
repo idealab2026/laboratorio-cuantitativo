@@ -80,6 +80,15 @@ export const THESIS_FRAMEWORK = Object.freeze({
       "Productos y servicios",
       "Segmentos de actividad y distribución geográfica",
       "Business Model Canvas",
+      "Canvas — Alianzas y socios clave",
+      "Canvas — Segmentos de clientes",
+      "Canvas — Propuesta de valor",
+      "Canvas — Canales",
+      "Canvas — Relaciones con los clientes",
+      "Canvas — Fuentes de ingresos",
+      "Canvas — Recursos clave",
+      "Canvas — Actividades clave",
+      "Canvas — Estructura de costes",
       "Misión, visión y valores"
     ],
     "competition": [
@@ -478,13 +487,13 @@ function revisionHistory(full){
 }
 function integratedSource(full,record,chunks,section){
  const parts=chunks.filter(c=>c.section===section).map(c=>{
-  const lines=c.text.split("\n").slice(c.start===0?(full.source_cover_lines??0):0);
+  const migrated=full.framework_version===THESIS_FRAMEWORK.version;
+  const lines=c.text.split("\n").slice(c.start===0?(full.source_cover_lines??0):migrated?1:0);
   // A single visible Resumen/Conclusión heading; never repeat the legacy cover
   // or its separate snapshot labels. Preserve all substantive text and tables.
   const source=lines.map(line=>SUMMARY_LABEL.test(line.trim())||(section==="conclusion"&&CONCLUSION_LABEL.test(line.trim()))?"":line).join("\n").trim();
   if(!source)return "";
-  const migrated=full.framework_version===THESIS_FRAMEWORK.version;
-  const content=migrated?source.replace(new RegExp("^"+(THESIS_SECTIONS.find(([id])=>id===section)?.[1]||"").replace(/[.*+?^${}()|[\]\\]/g,"\\return renderCanonicalSource(currentThesisProse(record.ticker,source),record)")+"\\s*\\n","u"),""):currentThesisProse(record.ticker,source);
+  const content=migrated?source:currentThesisProse(record.ticker,source);
   const rendered=migrated?content.split(/^###\s+(.+)$/gm).map((part,i)=>i%2?'<h3 class="thesis-source-subheading">'+h(part.trim())+'</h3>':part.trim()?renderCanonicalSource(part,record):"").join(""):renderCanonicalSource(content,record);
   return rendered
     .replace(/(<h[34] class="thesis-source-(?:sub)?heading">)\s*\d{1,2}[A-Z]?(?:\.\d+)?[.)]\s+/gu,"$1")
