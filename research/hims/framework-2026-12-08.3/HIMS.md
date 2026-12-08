@@ -99,7 +99,7 @@ Cronología de hitos documentados; no representa todos los cambios societarios. 
 | Fecha | Hito | Tipo | Impacto en el negocio | Fuente |
 | --- | --- | --- | --- | --- |
 | 2016-09 | Inicio del mandato de Dudum como CEO y director | Gobierno | Continuidad fundador | [NEW-HIMS-TEAM] |
-| 2021-01-20 | Combinación empresarial con Oaktree Acquisition Corp.; cotización NYSE | SPAC | No IPO convencional; rompe comparabilidad de capital inicial | https://www.sec.gov/Archives/edgar/data/1773751/000177375124000025/hims-20231231.htm |
+| 2021-01-20 / 2021-01-21 | Cierre SPAC 20/01; inicio negociación pública 21/01 | SPAC | No IPO convencional; rompe comparabilidad de capital inicial | https://www.sec.gov/Archives/edgar/data/1773751/000177375124000025/hims-20231231.htm; https://www.sec.gov/Archives/edgar/data/1773751/000177375126000060/hims-20260428.htm |
 | 2021-06 | Adquisición Honest Health (HHL) | M&A | Expansión internacional | https://www.sec.gov/Archives/edgar/data/1773751/000177375124000025/hims-20231231.htm |
 | 2021-07 | Adquisición Apostrophe | M&A | Ampliación dermatología | https://www.sec.gov/Archives/edgar/data/1773751/000177375124000025/hims-20231231.htm |
 | 2026 | Adquisición Eucalyptus | M&A | Mayor perímetro y compromisos de financiación | [EUC] |
@@ -906,15 +906,15 @@ La rotación también importa. El proxy registra la salida de Melissa Baird el 2
 
 #### Equipo directivo de la empresa
 
-Cargo/fecha según directorio y anuncios a 08/12/2026. Nombramiento no se deduce de entrada. Pendiente completar fechas, consejo y antecedentes de todos los cargos materiales.
+Mandatos verificados con directorio, DEF14A de 28/04/2026 y 8-K de 28/09/2025. Diferenciar fecha de entrada y cargo. Consejo y funciones menores requieren contrastar vigencia y antecedentes; no atribución individual de resultados sin evidencia.
 
 | Directivo | Cargo | Fecha de nombramiento | Antigüedad | Trayectoria y empresas anteriores | Experiencia sectorial | Responsabilidades | Hitos y resultados verificables | Riesgos o incidencias acreditadas | Fuente y fecha |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Andrew Dudum | CEO; presidente del consejo | 2016-09 CEO | Desde 2016 | Atomic Labs; fundador de Hims | Consumo digital y emprendimiento | Estrategia y capital | Expansión multiespecialidad; resultado corporativo no atribuible exclusivamente | Control de voto concentrado | [NEW-HIMS-TEAM] [H01] |
-| Yemi Okupe | CFO | N/D fecha exacta | N/D | Uber, Braintree/PayPal, Google | Finanzas de plataformas B2C | Finanzas, contabilidad, liquidez | Gestionar integración y obligaciones; prueba pendiente | Financiación y dilución | [NEW-HIMS-TEAM] [Q3] |
-| Mike Chi | COO | N/D nombramiento COO; entrada 2021-04 | Desde 2021 en HIMS | Zola, INTERMIX, Gilt | Marketing y operaciones de consumo | Captación y prestación | No atribuir crecimiento aislado a COO | Retención, coste por paciente, sucesión | [NEW-HIMS-TEAM] [H01] |
-| Mo Elshenawy | CTO | 2025-05 incorporación | Desde 2025 | Cruise, Amazon | IA e ingeniería | Tecnología y seguridad | Experiencia de escalado; retorno de inversión HIMS pendiente | Antecedentes corporativos Cruise sin imputación personal | [NEW-HIMS-TEAM] [MGT-CRUISE] [MGT-OIG] [MGT-GM] |
-| Soleil Boughton | CLO y secretaria | N/D nombramiento; entrada 2018-10 | Desde 2018 en HIMS | Google Cloud Healthcare, Jones Day | Derecho sanitario | Cumplimiento y jurídico | Integración de política prevista | Regulación multijurisdiccional | [NEW-HIMS-TEAM] [H04] |
+| Yemi Okupe | CFO | 2022-01 CFO | Desde enero 2022 | Hipcamp CFO; Uber Mobility/Uber Eats CFO divisional; Braintree/PayPal, Google | Finanzas de plataformas B2C | Finanzas, contabilidad, liquidez | Gestionar integración y obligaciones; prueba pendiente | Financiación y dilución | [NEW-HIMS-TEAM] [Q3]; https://www.sec.gov/Archives/edgar/data/1773751/000177375126000060/hims-20260428.htm |
+| Mike Chi | COO | 2025-11-02 COO; entrada 2021-04 | Desde noviembre 2025 COO | Zola, INTERMIX, Gilt | Marketing y operaciones de consumo | Captación y prestación | No atribuir crecimiento aislado a COO | Retención, coste por paciente, sucesión | [NEW-HIMS-TEAM] [H01]; https://www.sec.gov/Archives/edgar/data/1773751/000177375125000331/hims-20250928.htm |
+| Mo Elshenawy | CTO | 2025-05-05 CTO | Desde 2025 | Cruise, Amazon | IA e ingeniería | Tecnología y seguridad | Experiencia de escalado; retorno de inversión HIMS pendiente | Antecedentes corporativos Cruise sin imputación personal | [NEW-HIMS-TEAM] [MGT-CRUISE] [MGT-OIG] [MGT-GM]; https://www.sec.gov/Archives/edgar/data/1773751/000177375126000060/hims-20260428.htm |
+| Soleil Boughton | CLO y secretaria | 2021-01 CLO/secretaria; entrada 2018-10 | Desde enero 2021 cargo | Google Cloud Healthcare, Jones Day | Derecho sanitario | Cumplimiento y jurídico | Integración de política prevista | Regulación multijurisdiccional | [NEW-HIMS-TEAM] [H04]; https://www.sec.gov/Archives/edgar/data/1773751/000177375126000060/hims-20260428.htm |
 | Patrick Carroll | Global CMO | Reincorporación 2022-12 | Desde 2022 segundo mandato | Walgreens, Vida, WHOOP | Dirección clínica | Calidad, seguridad y prestación | Responsabilidad de supervisión clínica | Medir incidentes y resultados sin inferir ausencia | [NEW-HIMS-TEAM] |
 | Ajay Mittal | CBO | 2026-11-02 anuncio | Reciente | Rappi, DoorDash | Estrategia y crecimiento | Negocio EE.UU. | Resultados en HIMS aún no evaluables | Ejecución tras integración | [H03] |
 | Deb Autor | Chief Policy Officer | 2025-11 cargo | Desde 2025 cargo | FDA, Mylan, AstraZeneca | Política y regulación | Estrategia regulatoria | Transición anunciada enero 2027; permanece consejo/asesoría | Comprobar relevo efectivo | [NEW-HIMS-TEAM] [H04] |
@@ -926,32 +926,32 @@ Cargo/fecha según directorio y anuncios a 08/12/2026. Nombramiento no se deduce
 
 #### Comparación de equipos directivos de competidores
 
-Cargos y perfiles comprobados cuando existe fuente; varias filas se mantienen pendientes. No se afirma que la cobertura de todos los directivos de competidores esté completa. Compensación, propiedad y ejecución homogéneas requieren proxies y resultados.
+Perfil y mandatos según fuentes con fecha. Comparación de incentivos en SCT FY25 (DOCS FY marzo 2026), beneficios de propiedad y votos a fechas de proxy, no patrimonio actual. Transición CFO TDOC/DOCS explícita; privados y directivos de unidades sin fuente permanecen N/D. No confundir dirección del proveedor con la de la actividad competidora.
 
 | Empresa | Directivo | Cargo equivalente | Fecha de nombramiento y antigüedad | Experiencia sectorial y trayectoria | Resultados durante su mandato | Incentivos y propiedad divulgados | Fortalezas y riesgos comparables | Fuente y fecha |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | HIMS | Andrew Dudum | CEO; presidente del consejo | 2016-09 CEO; Desde 2016 | Atomic Labs; fundador de Hims; Consumo digital y emprendimiento | Expansión multiespecialidad; resultado corporativo no atribuible exclusivamente | Ver remuneración/propiedad 6.4–6.5 | Control de voto concentrado | [NEW-HIMS-TEAM] [H01] |
-| HIMS | Yemi Okupe | CFO | N/D fecha exacta; N/D | Uber, Braintree/PayPal, Google; Finanzas de plataformas B2C | Gestionar integración y obligaciones; prueba pendiente | Ver remuneración/propiedad 6.4–6.5 | Financiación y dilución | [NEW-HIMS-TEAM] [Q3] |
-| HIMS | Mike Chi | COO | N/D nombramiento COO; entrada 2021-04; Desde 2021 en HIMS | Zola, INTERMIX, Gilt; Marketing y operaciones de consumo | No atribuir crecimiento aislado a COO | Ver remuneración/propiedad 6.4–6.5 | Retención, coste por paciente, sucesión | [NEW-HIMS-TEAM] [H01] |
+| HIMS | Yemi Okupe | CFO | 2022-01 CFO | Hipcamp CFO; Uber Mobility/Uber Eats CFO divisional; Braintree/PayPal, Google | Gestionar integración y obligaciones; prueba pendiente | Ver remuneración/propiedad 6.4–6.5 | Financiación y dilución | [NEW-HIMS-TEAM] [Q3]; https://www.sec.gov/Archives/edgar/data/1773751/000177375126000060/hims-20260428.htm |
+| HIMS | Mike Chi | COO | 2025-11-02 COO; entrada 2021-04 | Zola, INTERMIX, Gilt; Marketing y operaciones de consumo | No atribuir crecimiento aislado a COO | Ver remuneración/propiedad 6.4–6.5 | Retención, coste por paciente, sucesión | [NEW-HIMS-TEAM] [H01]; https://www.sec.gov/Archives/edgar/data/1773751/000177375125000331/hims-20250928.htm |
 | HIMS | Mo Elshenawy | CTO | 2025-05 incorporación; Desde 2025 | Cruise, Amazon; IA e ingeniería | Experiencia de escalado; retorno de inversión HIMS pendiente | Ver remuneración/propiedad 6.4–6.5 | Antecedentes corporativos Cruise sin imputación personal | [NEW-HIMS-TEAM] [MGT-CRUISE] [MGT-OIG] [MGT-GM] |
 | HIMS | Patrick Carroll | Global CMO | Reincorporación 2022-12; Desde 2022 segundo mandato | Walgreens, Vida, WHOOP; Dirección clínica | Responsabilidad de supervisión clínica | Ver remuneración/propiedad 6.4–6.5 | Medir incidentes y resultados sin inferir ausencia | [NEW-HIMS-TEAM] |
 | Ro | Zachariah Reitano | Cofundador y CEO | Cargo histórico confirmado; fecha exacta actual pendiente | Emprendimiento salud directa; artículo de estrategia comercial 2026 | Expansión de salud sexual a peso; datos financieros privados N/D | N/D | Comparable directo en captación/servicio; sin ranking | [NEW-RO-CEO] [NEW-RO-CEO2] |
 | Ro | Melynda Barnes | CMO | Entrada 2018; fecha CMO N/D | Dirección clínica, seguridad y producto | Investigación GLP-1 y ampliación clínica; no ROI atribuible | N/D | Competencia por relación clínica y evidencia | [NEW-RO-CMO] [NEW-RO-RD] |
 | Ro | N/D | CFO/COO/CTO | N/D | Directorio completo no localizado en fuente primaria | N/D | N/D | No inferir de agregadores privados | Pendiente de fuente primaria |
-| Teladoc | Chuck Divita | CEO | 2024-06 | GuideWell, FPIC, finanzas y seguros | Orientación a eficiencia y salud virtual; mandato no comparable sin KPIs | Proxy y concesiones pendientes | Experiencia sanitaria y financiera institucional | [NEW-TDOC-CEO] |
-| Teladoc | Michael Grasher | CFO | 2026-08-31 | IFG, Fortegra, AMERISAFE; análisis financiero previo | Mandato reciente; N/D resultado atribuible | Concesiones y proxy pendientes | Experiencia CFO en seguros; distinto modelo HIMS | [NEW-TDOC-CFO] |
+| Teladoc | Chuck Divita | CEO | 2024-06 | GuideWell, FPIC, finanzas y seguros | 2025 bonus 73% objetivo; consejo redujo objetivo equity 2026 de 9,7 a 8 MUSD tras resultados y volatilidad | SCT 11,203 MUSD FY25; 364784 acciones existentes al 26/03/26, <1% | Experiencia sanitaria y financiera institucional | [NEW-TDOC-CEO]; https://www.sec.gov/Archives/edgar/data/1477449/000147744926000020/tdoc-20260406.htm |
+| Teladoc | Michael Grasher | CFO | 2026-08-31 | IFG, Fortegra, AMERISAFE; análisis financiero previo | Mandato reciente; N/D resultado atribuible | CFO desde 31/08/26; no trasladar SCT de Mala Murthy FY25 | Experiencia CFO en seguros; distinto modelo HIMS | [NEW-TDOC-CFO]; https://www.sec.gov/Archives/edgar/data/1477449/000147744926000044/tdoc-20260827.htm |
 | Teladoc | Dave Ross | CTO | Entrada 2025 | Health Catalyst, Twistle, Albany Medical Center | Experiencia health IT e IA; resultado atribuible pendiente | N/D | Especialización sanitaria frente a experiencia movilidad/e-commerce HIMS | [NEW-TDOC-CTO] |
 | Teladoc | Ethan Berke | CMO | N/D | Cargo confirmado en directorio | N/D | N/D | Comparación clínica pendiente | [NEW-TDOC-TEAM] |
-| LifeMD | Justin Schreiber | CEO y presidente | N/D fecha en directorio | Cargo confirmado; trayectoria por extraer | N/D | N/D | Competidor directo; no atribuir superioridad por cargo | [NEW-LFMD-TEAM] |
+| LifeMD | Justin Schreiber | CEO y presidente | CEO desde 2022; chairman desde 2019; director desde 2018 | JLS Ventures; Red Star Capital Partners; presidente LifeMD 2018–21 | Bonus performance FY25 0; bonus transacción WorkSimpli y discrecional | SCT 777075 USD FY25; beneficial 2703715 (5,68%) al 22/04/26 | Competidor directo; no atribuir superioridad por cargo | [NEW-LFMD-TEAM]; https://www.sec.gov/Archives/edgar/data/948320/000149315226020419/formdef14a.htm |
 | LifeMD | Atul Kavthekar | CFO | N/D fecha en directorio | Cargo confirmado; trayectoria por extraer | N/D | N/D | Competidor directo; no atribuir superioridad por cargo | [NEW-LFMD-TEAM] |
-| LifeMD | Shayna Webb Dray | COO | N/D fecha en directorio | Cargo confirmado; trayectoria por extraer | N/D | N/D | Competidor directo; no atribuir superioridad por cargo | [NEW-LFMD-TEAM] |
+| LifeMD | Shayna Webb Dray | COO | N/D fecha en directorio | Cargo confirmado; trayectoria por extraer | N/D | SCT 1934292 USD FY25; 240000 acciones al 22/04/26 (<1%) | Competidor directo; no atribuir superioridad por cargo | [NEW-LFMD-TEAM]; https://www.sec.gov/Archives/edgar/data/948320/000149315226020419/formdef14a.htm |
 | LifeMD | Umesh Sripad | CTO | N/D fecha en directorio | Cargo confirmado; trayectoria por extraer | N/D | N/D | Competidor directo; no atribuir superioridad por cargo | [NEW-LFMD-TEAM] |
-| LifeMD | Stefan Galluppi | Chief Innovation Officer | N/D fecha en directorio | Cargo confirmado; trayectoria por extraer | N/D | N/D | Competidor directo; no atribuir superioridad por cargo | [NEW-LFMD-TEAM] |
+| LifeMD | Stefan Galluppi | Chief Innovation Officer | N/D fecha en directorio | Cargo confirmado; trayectoria por extraer | N/D | SCT 1169075 USD FY25; 1810249 acciones atribuibles (3,80%) al 22/04/26 | Competidor directo; no atribuir superioridad por cargo | [NEW-LFMD-TEAM]; https://www.sec.gov/Archives/edgar/data/948320/000149315226020419/formdef14a.htm |
 | LifeMD | Anthony Puopolo | Presidente de P.C. afiliadas | N/D fecha en directorio | Cargo confirmado; trayectoria por extraer | N/D | N/D | Competidor directo; no atribuir superioridad por cargo | [NEW-LFMD-TEAM] |
-| GoodRx | Wendy Barnes | CEO | 2025-01 | RxBenefits, Express Scripts y farmacia/beneficios | Mandato y economía de acceso a fármacos; métricas atribuibles pendientes | Proxy pendiente | Experiencia farmacéutica/beneficios frente a emprendimiento de consumo | [NEW-GDRX-TEAM] |
+| GoodRx | Wendy Barnes | CEO | CEO/presidenta desde 2025-01-01 | CEO RxBenefits 2022–24; funciones en Express Scripts 2013–22 | SCT con alta y retención; incentivo anual no-equity cero FY25 | SCT 23367483 USD FY25; 584825 acciones existentes +2828232 opciones ejercitables/60d al 20/04/26 | Experiencia farmacéutica/beneficios frente a emprendimiento de consumo | [NEW-GDRX-TEAM]; https://www.sec.gov/Archives/edgar/data/1809519/000180951926000091/gdrx-20260429.htm |
 | GoodRx | Justin Fengler | CFO y estrategia/operaciones | 2026-08 CFO; 2025-09 estrategia | GoodRx, TripleTree, Oliver Wyman | Mandato CFO reciente | N/D | Experiencia interna y M&A; no equiparar doble cargo a COO separado | [NEW-GDRX-TEAM] |
 | GoodRx | Nitin Shingate | CTO | 2022-12 | SingleCare, Raise y tecnología de plataformas | N/D resultado atribuible | N/D | Tecnología farmacéutica y marketplace | [NEW-GDRX-TEAM] |
-| Doximity | Jeff Tangney | CEO fundador | Desde lanzamiento; fecha exacta por proxy | Epocrates, tecnología para médicos | Red profesional; modelo publicitario/servicios distinto | N/D | Comparable financiero, no rival directo por paciente | [NEW-DOCS-TEAM] |
+| Doximity | Jeff Tangney | CEO fundador | Desde lanzamiento; fecha exacta por proxy | Epocrates, tecnología para médicos | FY marzo 2026 ventas 644,9 MUSD vs 570,4 FY25; neto 196,1 vs 223,2; retorno proxy base 100 pasó 109,49 a 43,96; no atribución causal individual | SCT 19586169 USD FY26; beneficial 30,1% y voto 77,1% publicados al 10/06/26, incluye opciones y trusts | Comparable financiero, no rival directo por paciente | [NEW-DOCS-TEAM]; https://www.sec.gov/Archives/edgar/data/1516513/000151651326000032/docs-20260715.htm |
 | Amazon One Medical | N/D | Dirección de la unidad competidora | Pendiente | Pendiente de fuente primaria | N/D | N/D | Comparación de funciones relevantes pendiente; no usar CEO grupo como sustituto de dirección de unidad | Diligencia abierta |
 | Novo Nordisk | N/D | Dirección de la unidad competidora | Pendiente | Pendiente de fuente primaria | N/D | N/D | Comparación de funciones relevantes pendiente; no usar CEO grupo como sustituto de dirección de unidad | Diligencia abierta |
 | Eli Lilly | N/D | Dirección de la unidad competidora | Pendiente | Pendiente de fuente primaria | N/D | N/D | Comparación de funciones relevantes pendiente; no usar CEO grupo como sustituto de dirección de unidad | Diligencia abierta |
@@ -960,6 +960,7 @@ Cargos y perfiles comprobados cuando existe fuente; varias filas se mantienen pe
 | Function Health | N/D | Dirección de la unidad competidora | Pendiente | Pendiente de fuente primaria | N/D | N/D | Comparación de funciones relevantes pendiente; no usar CEO grupo como sustituto de dirección de unidad | Diligencia abierta |
 | Maximus | N/D | Dirección de la unidad competidora | Pendiente | Pendiente de fuente primaria | N/D | N/D | Comparación de funciones relevantes pendiente; no usar CEO grupo como sustituto de dirección de unidad | Diligencia abierta |
 | Superpower | N/D | Dirección de la unidad competidora | Pendiente | Pendiente de fuente primaria | N/D | N/D | Comparación de funciones relevantes pendiente; no usar CEO grupo como sustituto de dirección de unidad | Diligencia abierta |
+| Doximity | Matthew Sonefeldt | CFO | Nombrado efectivo 13/05/2026; PFO junio | Docusign IR; Atlassian IR/estrategia | Mandato reciente; N/D atribución | Sin SCT FY marzo 2026; no era empleado en ese FY | Experiencia software/mercados; riesgo transición CFO | [DOCS-PROXY] https://www.sec.gov/Archives/edgar/data/1516513/000151651326000032/docs-20260715.htm |
 
 La comparación distingue rivales directos, sustitutos y pares financieros. HIMS tiene perfiles de plataformas y consumo; Teladoc aporta experiencia de seguros y sistemas sanitarios; GoodRx especialización en farmacia y beneficios. LifeMD presenta el solapamiento de funciones más directo con la telemedicina de consumo, pero todavía faltan los perfiles históricos y las compensaciones comparables. No se extrae una puntuación numérica de gestión ni se confunde nombramiento con ejecución.
 
@@ -971,15 +972,15 @@ El proxy sitúa a Elshenawy en puestos directivos de ingeniería de Cruise y des
 
 #### Trayectoria y ejecución directiva
 
-Contrastar retrospectivamente cada mandato con resultados y controles; la trayectoria corporativa no establece responsabilidad individual.
+Mandatos contrastados con proxy y 8-K; hitos de organizaciones anteriores no acreditan desempeño individual. Seguimiento de controles, retorno del capital y resultados de cada función, no ranking subjetivo.
 
 | Directivo | Empresa o mandato | Período | Decisión o hito | Resultado verificable | Contexto y atribución | Fuente |
 | --- | --- | --- | --- | --- | --- | --- |
 | Andrew Dudum | Atomic Labs; fundador de Hims | 2016-09 CEO | Estrategia y capital | Expansión multiespecialidad; resultado corporativo no atribuible exclusivamente | Control de voto concentrado | [NEW-HIMS-TEAM] [H01] |
-| Yemi Okupe | Uber, Braintree/PayPal, Google | N/D fecha exacta | Finanzas, contabilidad, liquidez | Gestionar integración y obligaciones; prueba pendiente | Financiación y dilución | [NEW-HIMS-TEAM] [Q3] |
-| Mike Chi | Zola, INTERMIX, Gilt | N/D nombramiento COO; entrada 2021-04 | Captación y prestación | No atribuir crecimiento aislado a COO | Retención, coste por paciente, sucesión | [NEW-HIMS-TEAM] [H01] |
+| Yemi Okupe | Hipcamp CFO; Uber Mobility/Uber Eats CFO divisional; Braintree/PayPal, Google | CFO HIMS desde 2022-01 | Finanzas, contabilidad, liquidez | Gestionar integración y obligaciones; prueba pendiente | Financiación y dilución | [NEW-HIMS-TEAM] [Q3]; https://www.sec.gov/Archives/edgar/data/1773751/000177375126000060/hims-20260428.htm |
+| Mike Chi | Zola, INTERMIX, Gilt | COO desde 2025-11-02; entrada 2021-04 | Captación y prestación | No atribuir crecimiento aislado a COO | Retención, coste por paciente, sucesión | [NEW-HIMS-TEAM] [H01]; https://www.sec.gov/Archives/edgar/data/1773751/000177375125000331/hims-20250928.htm |
 | Mo Elshenawy | Cruise, Amazon | 2025-05 incorporación | Tecnología y seguridad | Experiencia de escalado; retorno de inversión HIMS pendiente | Antecedentes corporativos Cruise sin imputación personal | [NEW-HIMS-TEAM] [MGT-CRUISE] [MGT-OIG] [MGT-GM] |
-| Soleil Boughton | Google Cloud Healthcare, Jones Day | N/D nombramiento; entrada 2018-10 | Cumplimiento y jurídico | Integración de política prevista | Regulación multijurisdiccional | [NEW-HIMS-TEAM] [H04] |
+| Soleil Boughton | Google Cloud Healthcare, Jones Day | CLO/secretaria desde 2021-01 | Cumplimiento y jurídico | Integración de política prevista | Regulación multijurisdiccional | [NEW-HIMS-TEAM] [H04]; https://www.sec.gov/Archives/edgar/data/1773751/000177375126000060/hims-20260428.htm |
 | Patrick Carroll | Walgreens, Vida, WHOOP | Reincorporación 2022-12 | Calidad, seguridad y prestación | Responsabilidad de supervisión clínica | Medir incidentes y resultados sin inferir ausencia | [NEW-HIMS-TEAM] |
 | Ajay Mittal | Rappi, DoorDash | 2026-11-02 anuncio | Negocio EE.UU. | Resultados en HIMS aún no evaluables | Ejecución tras integración | [H03] |
 | Deb Autor | FDA, Mylan, AstraZeneca | 2025-11 cargo | Estrategia regulatoria | Transición anunciada enero 2027; permanece consejo/asesoría | Comprobar relevo efectivo | [NEW-HIMS-TEAM] [H04] |
@@ -1015,7 +1016,7 @@ El caso del CTO requiere especial atención: 60,870 MUSD de remuneración declar
 
 #### Remuneración e incentivos
 
-USD a valor de concesión, no cobro. La columna bonus recoge incentivo anual divulgado; pares pendientes de extracción.
+USD. SCT a valor de concesión; se separan bonus discrecionales/alta/retención/transacción e incentivo no-equity cuando disponibles. Total incluye otros conceptos. DOCS cierra en marzo, no año calendario. No atribuir remuneración FY anterior al CFO actual. N/D no es cero. Ro privada sin proxy comparable. Comparación de 14 filas nuevas con reconciliación de componentes en management_extension_inputs.json; no ranking por retribución.
 
 | Empresa | Directivo | Ejercicio | Salario | Bonus | Equity y opciones | Retribución total | KPIs y condiciones | Vesting | Fuente |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1024,8 +1025,22 @@ USD a valor de concesión, no cobro. La columna bonus recoge incentivo anual div
 | HIMS | Elshenawy | 2025 | 375000 | 278470 | 57216276 | 60869746 | Ver proxy/condiciones por concesión | RSU: 25% primer tramo; resto sujeto a servicio | [MGT-PAY] |
 | HIMS | Chi | 2025 | 485000 | 340914 | 6898799 | 7727713 | Ver proxy/condiciones por concesión | Ver proxy | [MGT-PAY] |
 | HIMS | Boughton | 2025 | 464375 | 305065 | 4024269 | 4796709 | Ver proxy/condiciones por concesión | Ver proxy | [MGT-PAY] |
-| HIMS | Carroll | 2025 | N/D | N/D | 0 | N/D | Ver proxy/condiciones por concesión | Ver proxy | [MGT-PAY] |
-| HIMS | Autor | 2025 | N/D | N/D | 0 | N/D | Ver proxy/condiciones por concesión | Ver proxy | [MGT-PAY] |
+| HIMS | Carroll | 2025 | N/D | N/D | N/D (no fila SCT) | N/D | Ver proxy/condiciones por concesión | Ver proxy | [MGT-PAY] |
+| HIMS | Autor | 2025 | N/D | N/D | N/D (no fila SCT) | N/D | Ver proxy/condiciones por concesión | Ver proxy | [MGT-PAY] |
+| TDOC | Charles Divita III | 2025 | 800000 | 0 bonus; 584000 incentivo no-equity | 9699996 | 11202996 | Bonus anual 73% de objetivo; 2026 objetivo equity reducido | Ver concesiones y condiciones; no confundir valor inicial con cobro | https://www.sec.gov/Archives/edgar/data/1477449/000147744926000020/tdoc-20260406.htm |
+| TDOC | Mala Murthy (ex CFO) | 2025 | 489375 | 0 bonus; 0 incentivo no-equity | 3299998 | 3803373 | Salida 21/11/2025; no retribución del CFO actual | Ver concesiones y condiciones; no confundir valor inicial con cobro | https://www.sec.gov/Archives/edgar/data/1477449/000147744926000020/tdoc-20260406.htm |
+| TDOC | Carlos Nueno | 2025 | 589552 | 0 bonus; 564201 incentivo no-equity | 2000000 | 3249126 | Presidente internacional; conversión EUR/USD en proxy | Ver concesiones y condiciones; no confundir valor inicial con cobro | https://www.sec.gov/Archives/edgar/data/1477449/000147744926000020/tdoc-20260406.htm |
+| TDOC | Kelly Bliss | 2025 | 516667 | 0 bonus; 331500 incentivo no-equity | 2099997 | 2962164 | Presidente U.S. group health | Ver concesiones y condiciones; no confundir valor inicial con cobro | https://www.sec.gov/Archives/edgar/data/1477449/000147744926000020/tdoc-20260406.htm |
+| TDOC | Adam Vandervoort | 2025 | 495000 | 0 bonus; 247000 incentivo no-equity | 2099997 | 2855997 | CLO | Ver concesiones y condiciones; no confundir valor inicial con cobro | https://www.sec.gov/Archives/edgar/data/1477449/000147744926000020/tdoc-20260406.htm |
+| LFMD | Justin Schreiber | 2025 | 500000 | 265000 bonus; 0 incentivo no-equity | 0 | 777075 | Bonus incluye 240000 transacción WorkSimpli y 25000 discrecional; payout performance 0 | Ver concesiones y condiciones; no confundir valor inicial con cobro | https://www.sec.gov/Archives/edgar/data/948320/000149315226020419/formdef14a.htm |
+| LFMD | Shayna Webb Dray | 2025 | 366667 | 25000 bonus; 0 incentivo no-equity | 1530550 | 1934292 | COO; bonus discrecional | Ver concesiones y condiciones; no confundir valor inicial con cobro | https://www.sec.gov/Archives/edgar/data/948320/000149315226020419/formdef14a.htm |
+| LFMD | Stefan Galluppi | 2025 | 407500 | 25000 bonus; 0 incentivo no-equity | 724500 | 1169075 | Chief Innovation Officer; bonus discrecional | Ver concesiones y condiciones; no confundir valor inicial con cobro | https://www.sec.gov/Archives/edgar/data/948320/000149315226020419/formdef14a.htm |
+| GDRX | Wendy Barnes | 2025 | 825000 | 2550000 bonus; 0 incentivo no-equity | 19921182 | 23367483 | 550000 alta + 2000000 retención; incentivo no-equity 0 | Ver concesiones y condiciones; no confundir valor inicial con cobro | https://www.sec.gov/Archives/edgar/data/1809519/000180951926000091/gdrx-20260429.htm |
+| GDRX | Christopher McGinnis | 2025 | 454808 | 1250000 bonus; 0 incentivo no-equity | 6974920 | 8698916 | 250000 alta + 1000000 retención; CFO desde febrero 2025 según proxy | Ver concesiones y condiciones; no confundir valor inicial con cobro | https://www.sec.gov/Archives/edgar/data/1809519/000180951926000091/gdrx-20260429.htm |
+| DOCS | Jeff Tangney | 2026 | 627000 | 0 bonus; 0 incentivo no-equity | 18955899 | 19586169 | FY a 31/03/2026; no incentivo no-equity | Ver concesiones y condiciones; no confundir valor inicial con cobro | https://www.sec.gov/Archives/edgar/data/1516513/000151651326000032/docs-20260715.htm |
+| DOCS | Anna Bryson (ex CFO) | 2026 | 369792 | 0 bonus; 176616 incentivo no-equity | 2000000 | 2549081 | Salió 13/04/2026; FY a marzo | Ver concesiones y condiciones; no confundir valor inicial con cobro | https://www.sec.gov/Archives/edgar/data/1516513/000151651326000032/docs-20260715.htm |
+| DOCS | Sid Sitaram | 2026 | 328334 | 0 bonus; 70000 incentivo no-equity | 512031 | 917680 | Chief Accounting Officer; FY a marzo | Ver concesiones y condiciones; no confundir valor inicial con cobro | https://www.sec.gov/Archives/edgar/data/1516513/000151651326000032/docs-20260715.htm |
+| DOCS | John T. Vaughan | 2026 | 225379 | 0 bonus; 0 incentivo no-equity | 3214231 | 3445790 | GC/CCO; incorporación agosto 2025; FY a marzo | Ver concesiones y condiciones; no confundir valor inicial con cobro | https://www.sec.gov/Archives/edgar/data/1516513/000151651326000032/docs-20260715.htm |
 
 ### 6.5. Skin in the game y estructura accionarial
 
@@ -1041,7 +1056,7 @@ El proxy identifica a HIMS como controlled company de NYSE. Aunque declara mayor
 
 #### Propiedad, voto y gobierno
 
-Acciones existentes atribuibles en fecha del proxy; no riqueza neta actual ni derechos no consolidados.
+HIMS y CEOs/ejecutivos de pares a fechas específicas de proxies. Acciones existentes, titularidad atribuible y beneficial SEC no equivalen a patrimonio neto; porcentajes de distintas clases y opciones no son homogéneos. No sumar trusts compartidos como riqueza personal ni inferir votos desde acciones económicas.
 
 | Titular | Cargo o tipo de accionista | Acciones económicas | Porcentaje económico | Derechos de voto | Opciones o instrumentos | Fecha | Fuente |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1052,6 +1067,12 @@ Acciones existentes atribuibles en fecha del proxy; no riqueza neta actual ni de
 | Boughton | CLO | 308831 | 0,13% | N/D | 529954 | 2026-04-16 | [MGT-OWN] [H01] |
 | Carroll | CMO | 182440 | 0,08% | N/D | 29582 | 2026-04-16 | [MGT-OWN] [H01] |
 | Autor | CPO | 27782 | 0,01% | N/D | 36575 | 2026-04-16 | [MGT-OWN] [H01] |
+| Divita · TDOC | CEO | 364784 | <1% publicado | Sin control mayoritario declarado en esta fila | 0 opciones/RSU en tabla | 2026-03-26 | https://www.sec.gov/Archives/edgar/data/1477449/000147744926000020/tdoc-20260406.htm |
+| Schreiber · LFMD | CEO | N/D separado; beneficial 2703715 | 5,68% beneficial publicado | Ver notas de control compartido | Ver notas proxy | 2026-04-22 | https://www.sec.gov/Archives/edgar/data/948320/000149315226020419/formdef14a.htm |
+| Webb Dray · LFMD | COO | 240000 | <1% publicado | Sujeto a titularidad | N/D otros no incluidos | 2026-04-22 | https://www.sec.gov/Archives/edgar/data/948320/000149315226020419/formdef14a.htm |
+| Galluppi · LFMD | CIO | 1810249 atribuibles, incluye entidad controlada | 3,80% publicado | Control de acciones American Nutra Tech LLC | N/D otros no incluidos | 2026-04-22 | https://www.sec.gov/Archives/edgar/data/948320/000149315226020419/formdef14a.htm |
+| Barnes · GDRX | CEO | 584825 existentes | N/D económico total; <1% beneficial sobre clase A convertida publicado | <1% publicado | 2828232 opciones ejercitables/60d | 2026-04-20 | https://www.sec.gov/Archives/edgar/data/1809519/000180951926000091/gdrx-20260429.htm |
+| Tangney · DOCS | CEO | 49827978 atribuibles, incluye trusts | 30,1% beneficial publicado (incluye opciones); no propiedad económica directa | 77,1% publicado | 5818000 opciones clase B ejercitables/60d | 2026-06-10 | https://www.sec.gov/Archives/edgar/data/1516513/000151651326000032/docs-20260715.htm |
 
 ### 6.6. Cumplimiento histórico de objetivos y guidance
 
@@ -2677,7 +2698,7 @@ REFERENCIAS
 
 #### Índice documental y de fuentes
 
-Índice de fuentes conocidas; no equivale a auditoría del corpus de Drive completo.
+Índice ampliado con proxies de pares y 8-K; fuentes históricas y mensuales en el registro complementario. Enlaces/localizadores sustentan las extracciones de autor; no equivale a auditoría del corpus de Drive completo.
 
 | ID | Documento o fuente | Tipo | Ejercicio o fecha | Localizador | Estado de revisión | Enlace |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -2749,6 +2770,13 @@ REFERENCIAS
 | NEW-RO-CEO2 | AP — entrevista a cofundador y CEO de Ro | Fuente primaria/corporativa | Ver fecha en documento | Entrevista publicada en 2023; confirma identidad histórica y evolución de oferta; no sustituye un directorio completo. | Fuente del expediente o consulta de autor; revisión independiente pendiente | https://apnews.com/article/e3ec6a6246917e08af1f28a213945e86 |
 | NEW-RO-RD | Ro — estudios ObesityWeek | Fuente primaria/corporativa | Ver fecha en documento | Comunicado 14/11/2026, investigación clínica y cita de Chief Medical Officer. | Fuente del expediente o consulta de autor; revisión independiente pendiente | https://ro.co/press/obesity-week-2026/ |
 | NEW-HIMS-MISSION | HIMS — misión | Fuente primaria/corporativa | Ver fecha en documento | Misión y calendario de próximos resultados, consultado 08/12/2026. | Fuente del expediente o consulta de autor; revisión independiente pendiente | https://investors.hims.com/overview/default.aspx |
+| EXT-MGT-HIMS | HIMS proxy 2026 | DEF 14A | 2026 | SCT / beneficial ownership / executive biographies | Consultado; autor, pendiente revisión independiente | https://www.sec.gov/Archives/edgar/data/1773751/000177375126000060/hims-20260428.htm |
+| EXT-MGT-TDOC | TDOC proxy 2026 | DEF 14A | 2026 | SCT / beneficial ownership / executive biographies | Consultado; autor, pendiente revisión independiente | https://www.sec.gov/Archives/edgar/data/1477449/000147744926000020/tdoc-20260406.htm |
+| EXT-MGT-LFMD | LFMD proxy 2026 | DEF 14A | 2026 | SCT / beneficial ownership / executive biographies | Consultado; autor, pendiente revisión independiente | https://www.sec.gov/Archives/edgar/data/948320/000149315226020419/formdef14a.htm |
+| EXT-MGT-GDRX | GDRX proxy 2026 | DEF 14A | 2026 | SCT / beneficial ownership / executive biographies | Consultado; autor, pendiente revisión independiente | https://www.sec.gov/Archives/edgar/data/1809519/000180951926000091/gdrx-20260429.htm |
+| EXT-MGT-DOCS | DOCS proxy 2026 | DEF 14A | 2026 | SCT / beneficial ownership / executive biographies | Consultado; autor, pendiente revisión independiente | https://www.sec.gov/Archives/edgar/data/1516513/000151651326000032/docs-20260715.htm |
+| EXT-MGT-CHi | HIMS 8-K COO | 8-K | 2025-09-28 | SCT / beneficial ownership / executive biographies | Consultado; autor, pendiente revisión independiente | https://www.sec.gov/Archives/edgar/data/1773751/000177375125000331/hims-20250928.htm |
+| EXT-MGT-TDOC8K | TDOC 8-K CFO | 8-K | 2026-08-27 | SCT / beneficial ownership / executive biographies | Consultado; autor, pendiente revisión independiente | https://www.sec.gov/Archives/edgar/data/1477449/000147744926000044/tdoc-20260827.htm |
 
 ### 12.2. Conferencias de resultados
 
