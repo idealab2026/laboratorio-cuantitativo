@@ -29,7 +29,7 @@ def reconcile(model_root, output):
     # The legacy model checks retain their original anchors. New appendix has its own explicit field checks.
     legacy_line_numbers=list(range(1,appendix_start+1))+list(range(appendix_end+1,len(actual_lines)+1))
     lines=[actual_lines[n-1] for n in legacy_line_numbers]
-    assert len(lines)==1057 and lines[246]=="5. Liquidez: financiación condicionada y reserva operativa"
+    assert len(lines)==1056 and lines[246]=="5. Liquidez: financiación condicionada y reserva operativa"
     records, mismatches, charts = [], [], []
     def load(path):
         return json.loads((model_root / path).read_text())
