@@ -2,56 +2,267 @@
 
 Versión: 2026-12-08. Se aplica a todas las tesis de empresas, completas o parciales, y a sus representaciones web y PDF. La profundidad depende del negocio y la evidencia; los capítulos y su orden permanecen fijos.
 
-## 1. Un informe, once capítulos
+## 1. Un informe, trece capítulos
 
-La cabecera identifica empresa, ticker y fecha. No crear dos tesis sucesivas, un segundo resumen ejecutivo o una investigación oculta. Publicar una única tesis vigente, autocontenida y redactada como análisis actual, sin bloques de informes anteriores ni rótulos como «tabla del informe original». Las actualizaciones sustituyen el contenido que corresponda dentro de sus capítulos; no se acumulan como apéndices de versiones superadas. Reservar un breve «Historial de actualizaciones» al final del último capítulo, Conclusión de inversión, con fechas, cambios materiales, razones y consecuencias. Mantener el versionado, las actas de aprobación y los deltas técnicos en el expediente de auditoría. Conservar en el cuerpo las series históricas del negocio, referencias de fuentes, cálculos, escenarios, limitaciones y cualquier incertidumbre material de la tesis vigente; no confundirlos con el historial editorial. Integrar narración, tablas, gráficas, fórmulas y fuentes en un único documento continuo. Los detalles de auditoría internos pueden conservarse aparte, pero no los cálculos o evidencias que el lector necesita para entender y reproducir las cifras publicadas.
+El marco 2026-12-08.2, autorizado expresamente por el propietario el 08/12/2026, sustituye el índice de once capítulos. Se aplica a la tesis completa, expediente maestro del análisis. La futura tesis resumida será una vista derivada de esa misma tesis y no una segunda investigación ni una valoración distinta. Las ediciones existentes mantienen su contenido y presentación aprobados hasta su revisión individual: HIMS primero y, una vez validada, las demás empresas. No se declaran conformes al marco nuevo por herencia. No crear un informe original separado ni acumular versiones en el cuerpo. El historial breve de cambios figura al final de Conclusión de inversión. El expediente de auditoría conserva la trazabilidad completa.
 
-| Orden | ID estable | Título obligatorio | Contenido mínimo |
-|---|---|---|---|
-| 1 | `summary` | Resumen | Qué hace la compañía, postura, controversia, referencia fechada, horizonte, escenarios y condiciones para cambiar de opinión |
-| 2 | `business` | Negocio y ventajas competitivas | Clientes, productos, segmentos, geografías, cobro, recurrencia, costes, capital y causalidad del moat |
-| 3 | `competition` | Mercado y competidores | Mapa sectorial y comparación nominal de rivales/sustitutos por vertical, cliente y canal; posición, evidencia y efectos sobre el modelo |
-| 4 | `financial` | Lectura financiera | Historia, crecimiento, márgenes, caja, ROIC, reinversión, balance y conciliaciones contables |
-| 5 | `management` | Equipo directivo, gobierno y asignación de capital | Personas y funciones, trayectoria verificable, incentivos, propiedad/voto, ejecución, guidance, financiación y decisiones de inversión |
-| 6 | `drivers` | Hipótesis y catalizadores | Motores actuales y opcionales, evidencia, mecanismo, capital requerido, KPI y entrada en cada escenario |
-| 7 | `valuation` | Valoración y escenarios | Método, supuestos, trayectorias Bear/Base/Bull, valoración principal, controles, diferencias y sensibilidades |
-| 8 | `calculations` | Cálculos y trazabilidad numérica | Registro completo de cifras, fuentes, hipótesis, fórmulas, inputs, resultados intermedios y modelo público reproducible |
-| 9 | `risks` | Riesgos e invalidación | Riesgos priorizados, indicadores, escenarios afectados y condiciones observables que invalidarían la tesis |
-| 10 | `monitoring` | Fuentes y seguimiento documental | Índice público de fuentes, períodos, lagunas, próxima evidencia y calendario |
-| 11 | `conclusion` | Conclusión de inversión | Calidad del negocio y oportunidad bursátil, retorno condicionado, postura, razón principal para estar equivocados y breve historial de actualizaciones al final |
+### 1. Resumen ejecutivo (`summary`)
 
-Los anclajes pueden anteponer `report-` a estos IDs para navegación. No cambiar el título principal de Lectura financiera cuando exista un Sankey: el Sankey es una subsección o figura dentro de ese capítulo. Las especialidades sectoriales se añaden como subsecciones; no sustituyen capítulos ni alteran su orden.
+1.1. Descripción breve de la empresa
 
-## 1A. Marco común obligatorio · 2026-12-08.1
+1.2. Principales magnitudes financieras
 
-La lista canónica de epígrafes y gráficas está en `THESIS_FRAMEWORK`, en `src/thesis-report.mjs`, y es la que muestra Metodología en el portal. El propietario es quien puede autorizar cambios. Las tesis existentes no adquieren cumplimiento por adoptar el índice; deben contrastarse individualmente con el catálogo.
+1.3. Precio, valoración y rentabilidad esperada
+
+1.4. Conclusión preliminar
+
+### 2. Descripción y modelo de negocio (`business`)
+
+2.1. Diagrama Sankey del modelo de negocio
+
+2.2. Historia y evolución de la compañía
+
+2.3. Productos y servicios
+
+2.4. Segmentos de actividad y distribución geográfica
+
+2.5. Business Model Canvas
+
+2.6. Canvas — Alianzas y socios clave
+
+2.7. Canvas — Segmentos de clientes
+
+2.8. Canvas — Propuesta de valor
+
+2.9. Canvas — Canales
+
+2.10. Canvas — Relaciones con los clientes
+
+2.11. Canvas — Fuentes de ingresos
+
+2.12. Canvas — Recursos clave
+
+2.13. Canvas — Actividades clave
+
+2.14. Canvas — Estructura de costes
+
+2.15. Misión, visión y valores
+
+### 3. Análisis externo (`competition`)
+
+3.1. PESTEL — entorno político
+
+3.2. PESTEL — entorno económico
+
+3.3. PESTEL — entorno sociocultural
+
+3.4. PESTEL — entorno tecnológico
+
+3.5. PESTEL — entorno ecológico
+
+3.6. PESTEL — entorno legal
+
+3.7. Tamaño de mercado: TAM, SAM y SOM
+
+3.8. Evolución y perspectivas del sector
+
+3.9. Porter — rivalidad entre competidores
+
+3.10. Porter — poder de negociación de los clientes
+
+3.11. Porter — amenaza de nuevos competidores
+
+3.12. Porter — amenaza de productos sustitutivos
+
+3.13. Porter — poder de negociación de los proveedores
+
+3.14. Análisis individualizado de competidores
+
+3.15. Cuotas de mercado y posicionamiento competitivo
+
+### 4. Análisis interno (`internal`)
+
+4.1. Capacidades comerciales
+
+4.2. Capacidades técnicas y productivas
+
+4.3. Capacidad de innovación e I+D
+
+4.4. Recursos humanos y organizativos
+
+4.5. Ventajas competitivas (moat)
+
+4.6. Escalabilidad y poder de fijación de precios
+
+4.7. Análisis VRIO
+
+### 5. Análisis económico-financiero (`financial`)
+
+5.1. Diagrama Sankey de la cuenta de resultados
+
+5.2. Evolución histórica de ingresos y beneficios
+
+5.3. Estructura de costes y márgenes
+
+5.4. Generación de flujo de caja libre
+
+5.5. Balance y endeudamiento
+
+5.6. ROIC y tasa de reinversión
+
+5.7. Capital circulante
+
+5.8. Dilución y evolución del beneficio por acción
+
+5.9. Banderas rojas contables
+
+### 6. Equipo directivo y gobierno corporativo (`management`)
+
+6.1. Análisis individual de los principales directivos
+
+6.2. Trayectoria profesional y reputación
+
+6.3. Remuneración e incentivos
+
+6.4. Skin in the game y estructura accionarial
+
+6.5. Cumplimiento histórico de objetivos y guidance
+
+6.6. Política de asignación de capital
+
+### 7. Síntesis y análisis estratégico (`strategy`)
+
+7.1. Debilidades
+
+7.2. Amenazas
+
+7.3. Fortalezas
+
+7.4. Oportunidades
+
+7.5. Matriz DAFO
+
+7.6. Matriz CAME — corregir, afrontar, mantener y explotar
+
+7.7. Estrategia empresarial y objetivos
+
+7.8. Evaluación crítica de la estrategia de la dirección
+
+### 8. Hipótesis, crecimiento y catalizadores (`drivers`)
+
+8.1. Motores de crecimiento
+
+8.2. Crecimiento orgánico e inorgánico
+
+8.3. Nuevas oportunidades de negocio
+
+8.4. Opcionalidades futuras
+
+8.5. Catalizadores e indicadores de seguimiento
+
+### 9. Proyecciones financieras y valoración (`valuation`)
+
+9.1. Hipótesis de partida
+
+9.2. Proyecciones financieras a cinco años
+
+9.3. Necesidades de inversión y financiación
+
+9.4. Análisis histórico de múltiplos
+
+9.5. Valoración por múltiplos
+
+9.6. Descuento de flujos de caja (DCF)
+
+9.7. Escenarios Bear, Base y Bull
+
+9.8. Precios objetivos y CAGR
+
+9.9. Margen de seguridad y precios de entrada
+
+9.10. Análisis de sensibilidad
+
+### 10. Cálculos y trazabilidad numérica (`calculations`)
+
+10.1. Datos de partida y fuentes
+
+10.2. Fórmulas utilizadas
+
+10.3. Justificación de hipótesis
+
+10.4. Desarrollo reproducible de los cálculos
+
+### 11. Riesgos e invalidación de la tesis (`risks`)
+
+11.1. Riesgos estructurales y coyunturales
+
+11.2. Tesis bajista y argumentos contrarios
+
+11.3. Indicadores de alerta
+
+11.4. Condiciones de invalidación
+
+### 12. Fuentes y seguimiento documental (`monitoring`)
+
+12.1. Informes oficiales
+
+12.2. Conferencias de resultados
+
+12.3. Presentaciones a inversores
+
+12.4. Fuentes sectoriales
+
+12.5. Calendario de próximos acontecimientos
+
+### 13. Conclusión de inversión (`conclusion`)
+
+13.1. Evaluación de la calidad del negocio
+
+13.2. Evaluación de la oportunidad bursátil
+
+13.3. Conclusión definitiva
+
+13.4. Historial de actualizaciones
+
+## 1A. Gráficas y herramientas visuales obligatorias
 
 | Orden | ID de gráfica | Epígrafe | Gráfica obligatoria |
 |---|---|---|---|
-| 1 | `revenue_mix` | Negocio y ventajas competitivas | Distribución de ingresos por segmentos y geografías |
-| 2 | `competitive_position` | Mercado y competidores | Cuotas de mercado y comparativa de competidores |
-| 3 | `income_sankey` | Lectura financiera | Diagrama Sankey de la cuenta de resultados |
-| 4 | `revenue_growth` | Lectura financiera | Evolución de ingresos y crecimiento interanual |
-| 5 | `profit_margins` | Lectura financiera | Evolución de beneficios y márgenes bruto, EBITDA, EBIT y neto |
-| 6 | `cash_conversion` | Lectura financiera | Flujo operativo, CapEx, FCF de caja y FCF normalizado |
-| 7 | `per_share` | Lectura financiera | Evolución del BPA y FCF por acción |
-| 8 | `roic_reinvestment` | Lectura financiera | ROIC y tasa de reinversión |
-| 9 | `leverage` | Lectura financiera | Caja, deuda neta, deuda neta/EBITDA y vencimientos |
-| 10 | `capital_allocation` | Equipo directivo, gobierno y asignación de capital | Asignación de capital: reinversión, adquisiciones, recompras, deuda y dividendos |
-| 11 | `dilution` | Equipo directivo, gobierno y asignación de capital | Evolución de acciones diluidas, SBC y recompras |
-| 12 | `guidance_actual` | Equipo directivo, gobierno y asignación de capital | Guidance de la dirección frente a resultados realizados |
-| 13 | `operating_kpis` | Hipótesis y catalizadores | Evolución de los principales indicadores operativos del negocio |
-| 14 | `historical_multiples` | Valoración y escenarios | Múltiplos históricos, actuales y comparables |
-| 15 | `scenario_fundamentals` | Valoración y escenarios | Proyección de ingresos, márgenes y FCF por escenario a cinco años |
-| 16 | `scenario_targets` | Valoración y escenarios | Precios objetivo y CAGR de los escenarios bajista, central y alcista |
-| 17 | `scenario_paths` | Valoración y escenarios | Trayectorias ilustrativas del precio por escenario |
-| 18 | `scenario_total_return` | Valoración y escenarios | Rentabilidad acumulada por escenario |
-| 19 | `entry_price` | Valoración y escenarios | Precio de referencia frente al precio de entrada para obtener un 15 % anual |
-| 20 | `valuation_sensitivity` | Valoración y escenarios | Sensibilidad de la valoración a las hipótesis y al múltiplo de salida |
+| 1 | `business_sankey` | Descripción y modelo de negocio | Diagrama Sankey del modelo de negocio: clientes, productos, segmentos y monetización |
+| 2 | `revenue_mix` | Descripción y modelo de negocio | Distribución de ingresos por segmentos y geografías |
+| 3 | `business_canvas` | Descripción y modelo de negocio | Business Model Canvas — nueve bloques |
+| 4 | `competitive_position` | Análisis externo | Cuotas de mercado y comparativa de competidores |
+| 5 | `pestel` | Análisis externo | Matriz PESTEL — seis dimensiones y efectos materiales |
+| 6 | `porter` | Análisis externo | Diagrama de las cinco fuerzas de Porter |
+| 7 | `vrio` | Análisis interno | Matriz VRIO de recursos y capacidades |
+| 8 | `income_sankey` | Análisis económico-financiero | Diagrama Sankey de la cuenta de resultados |
+| 9 | `revenue_growth` | Análisis económico-financiero | Evolución de ingresos y crecimiento interanual |
+| 10 | `profit_margins` | Análisis económico-financiero | Evolución de beneficios y márgenes bruto, EBITDA, EBIT y neto |
+| 11 | `cash_conversion` | Análisis económico-financiero | Flujo operativo, CapEx, FCF de caja y FCF normalizado |
+| 12 | `per_share` | Análisis económico-financiero | Evolución del BPA y FCF por acción |
+| 13 | `roic_reinvestment` | Análisis económico-financiero | ROIC y tasa de reinversión |
+| 14 | `leverage` | Análisis económico-financiero | Caja, deuda neta, deuda neta/EBITDA y vencimientos |
+| 15 | `capital_allocation` | Equipo directivo y gobierno corporativo | Asignación de capital: reinversión, adquisiciones, recompras, deuda y dividendos |
+| 16 | `dilution` | Equipo directivo y gobierno corporativo | Evolución de acciones diluidas, SBC y recompras |
+| 17 | `guidance_actual` | Equipo directivo y gobierno corporativo | Guidance de la dirección frente a resultados realizados |
+| 18 | `swot` | Síntesis y análisis estratégico | Matriz gráfica DAFO — cuatro cuadrantes |
+| 19 | `came` | Síntesis y análisis estratégico | Matriz CAME — respuestas estratégicas |
+| 20 | `operating_kpis` | Hipótesis, crecimiento y catalizadores | Evolución de los principales indicadores operativos del negocio |
+| 21 | `historical_multiples` | Proyecciones financieras y valoración | Múltiplos históricos, actuales y comparables |
+| 22 | `scenario_fundamentals` | Proyecciones financieras y valoración | Proyección de ingresos, márgenes y FCF por escenario a cinco años |
+| 23 | `scenario_targets` | Proyecciones financieras y valoración | Precios objetivo y CAGR de los escenarios bajista, central y alcista |
+| 24 | `scenario_paths` | Proyecciones financieras y valoración | Trayectorias ilustrativas del precio por escenario |
+| 25 | `scenario_total_return` | Proyecciones financieras y valoración | Rentabilidad acumulada por escenario |
+| 26 | `entry_price` | Proyecciones financieras y valoración | Precio de referencia frente al precio de entrada para obtener un 15 % anual |
+| 27 | `valuation_sensitivity` | Proyecciones financieras y valoración | Sensibilidad de la valoración a las hipótesis y al múltiplo de salida |
 
-Cada familia gráfica puede ocupar varios paneles con datos homogéneos. Usar al menos cinco ejercicios históricos cuando estén disponibles y distinguir periodos observados de proyecciones. Los sectores especiales adaptan las métricas a su economía (p. ej., capital regulatorio en vez de deuda neta/EBITDA si procede) sin omitir la función analítica. Si no existen datos verificables, declarar la gráfica pendiente; no fabricarla ni certificar el marco como completo. Una excepción requiere autorización explícita del propietario, con motivo y evidencia. Los gráficos adicionales se permiten sin sustituir el catálogo obligatorio.
+El primer epígrafe de Descripción y modelo de negocio incluye un Sankey de actividad y monetización: clientes, productos/servicios, segmentos e ingresos. Es distinto del Sankey de cuenta de resultados (ingresos, costes y beneficios). Si se conocen magnitudes comparables, usar anchos proporcionales con unidades y período; si no, representar únicamente conexiones verificadas de modo esquemático, con anchos no cuantitativos claramente identificados. No imputar ingresos no publicados a productos o clientes ni confundir una estimación con un dato.
 
-G05 exige `framework_coverage` en el acta de revisión: versión exacta, IDs de los once capítulos en orden y una entrada por cada gráfica con estado, localizador web y PDF y referencias de datos; o excepción expresa documentada. La revisión independiente comprueba que las figuras efectivamente existen, contienen las series exigidas y son legibles en ambos formatos. El control de campos por sí solo no acredita revisión visual.
+Canvas, PESTEL, Porter, VRIO, DAFO y CAME deben contener hallazgos específicos de la empresa y las fuentes de sus afirmaciones. No son adornos ni escalas numéricas arbitrarias. El DAFO sintetiza factores internos y externos; el CAME distingue acciones anunciadas por la dirección, acciones ejecutadas y propuestas del analista. Relacionar hallazgos materiales con ingresos, costes, margen, reinversión, financiación, múltiplo o riesgo. Las métricas se adaptan al sector conservando su función analítica; no inventar datos ausentes. Si una gráfica o una sección carece de evidencia, declarar su carencia. Una excepción al catálogo requiere autorización expresa del propietario.
+
+### Contrato de migración y revisión
+
+La fuente canónica de la lista es `THESIS_FRAMEWORK` en `src/thesis-report.mjs`, utilizada por Metodología y la validación. Cada tesis migrada declara `framework_version: "2026-12-08.2"`. El mapa `section_layout` identifica los doce capítulos posteriores al resumen, en el orden fijo, mediante anclas exactas y únicas del texto. Los subepígrafes se escriben como líneas `### Título exacto` dentro de su capítulo. Los PDF migrados usan el mismo render que la web. El G05 requiere `framework_coverage` con versión, capítulos, subepígrafes y cada gráfica: localizadores web/PDF y referencias a los datos o hechos que la sustentan, o excepción expresamente autorizada. Un control de campos no sustituye la verificación independiente del contenido y del render. Las valoraciones y fuentes anteriores se preservan hasta que una revisión justifique cambios.
 
 ## 2. Cobertura sustantiva
 
@@ -120,10 +331,10 @@ No incluir en el cuerpo etiquetas internas de auditoría, instrucciones a agente
 
 ## 6. Migración de tesis existentes
 
-Todas las empresas muestran los mismos once capítulos. Un capítulo sin análisis suficiente conserva el título y declara la carencia concreta y el estado pendiente. No rellenarlo con una descripción genérica para pasar un test.
+Las empresas migradas muestran los mismos trece capítulos; las anteriores conservan su estructura de publicación hasta su revisión. Un capítulo sin análisis suficiente conserva el título y declara la carencia concreta y el estado pendiente. No rellenarlo con una descripción genérica para pasar un test.
 
 Registrar separadamente la versión y ratificación históricas y la cobertura del estándar vigente. «Cinco puertas ratificadas» en una versión anterior no equivale automáticamente a auditoría de todos los requisitos nuevos. La migración de estructura, la incorporación de contenido, la revisión independiente y la publicación comprobada son hitos diferentes.
 
 ## 7. Aceptación editorial
 
-G05 debe comprobar contenido sustantivo de los once capítulos; correspondencia de todas las cifras con fuentes o fórmulas; modelo público ejecutable o equivalente; consistencia de redondeo; ausencia de inputs ocultos; paridad web/PDF; revisión completa del render y enlaces; y estado honesto de las lagunas. Las comprobaciones automáticas que implemente el repositorio apoyan estas tareas, sin sustituir el dictamen independiente.
+G05 debe comprobar contenido sustantivo de los trece capítulos; correspondencia de todas las cifras con fuentes o fórmulas; modelo público ejecutable o equivalente; consistencia de redondeo; ausencia de inputs ocultos; paridad web/PDF; revisión completa del render y enlaces; y estado honesto de las lagunas. Las comprobaciones automáticas que implemente el repositorio apoyan estas tareas, sin sustituir el dictamen independiente.
