@@ -55,7 +55,9 @@ Explicar clientes, productos, cobro, recurrencia, segmentos, geografías, precio
 
 Entregables mínimos: mapa causal del negocio, matriz de competidores, evaluación del equipo directivo, historial de guidance, mapa de asignación de capital y registro de drivers/limitaciones. Un apartado genérico que solo enumere sectores o nombres no cumple el requisito.
 
-#### Cobertura mínima explícita, transversal a los once capítulos
+#### Cobertura mínima explícita, transversal a los trece capítulos
+
+- Marco estratégico: PESTEL y cinco fuerzas de Porter para el entorno externo; Canvas y Sankey de actividad para comprender el modelo; recursos, capacidades y VRIO para el análisis interno; DAFO y CAME como síntesis que conecte los hallazgos materiales con las hipótesis financieras. Evaluar la estrategia real de la dirección sin atribuirle propuestas del analista.
 
 Antes de ratificar G02 y volver a comprobar en G04, el revisor deja constancia de la cobertura material de los siguientes puntos. La profundidad se adapta al sector y a la antigüedad de cotización, no se elimina un punto sin explicar su inaplicabilidad o laguna.
 
@@ -112,7 +114,7 @@ Clasificar cada hallazgo como material pendiente, limitación explícita de segu
 
 ### G05 · Informe y publicación
 
-Comprobar los once capítulos fijos, contenido sustantivo, legibilidad, fuentes, registro numérico íntegro, modelo reproducible público y equivalencia de web/PDF. Auditar todas las apariciones de cifras, incluidos gráficos y destacados, contra el registro de evidencia y cálculo. No basta verificar los tres precios objetivo.
+Comprobar los trece capítulos fijos, contenido sustantivo, legibilidad, fuentes, registro numérico íntegro, modelo reproducible público y equivalencia de web/PDF. Auditar todas las apariciones de cifras, incluidos gráficos y destacados, contra el registro de evidencia y cálculo. No basta verificar los tres precios objetivo.
 
 Revisar el documento renderizado completo, sus tablas, fórmulas, escalas, cortes, enlaces y advertencias. El dictamen identifica los archivos aprobados. Tras publicar con la autorización aplicable, comprobar los bytes/datos servidos y la navegación del lector. Un despliegue exitoso no sustituye esa comprobación.
 
