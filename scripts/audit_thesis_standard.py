@@ -50,6 +50,9 @@ def load_thesis_framework() -> dict[str, Any]:
     chart_ids = [item[0] for item in charts]
     if not framework["version"] or len(set(section_ids)) != len(section_ids) or len(set(chart_ids)) != len(chart_ids) or not charts or any(item[1] not in section_ids for item in charts):
         raise ValueError("Invalid canonical thesis framework")
+    sub = framework.get("subsections")
+    if not isinstance(sub, dict) or set(sub) != set(section_ids) or any(not isinstance(items, list) or not items or len(set(items)) != len(items) or any(not isinstance(s, str) or not s.strip() for s in items) for items in sub.values()):
+        raise ValueError("Invalid canonical thesis subheadings")
     return framework
 
 
@@ -316,6 +319,31 @@ class Audit:
             if extract_numeric_tokens(line) and covered[line_no] != 1:
                 self.fail(ticker, f"line {line_no}: numeric coverage count {covered[line_no]}, expected 1")
 
+    def framework_content(self, ticker: str, report: dict[str, Any]) -> None:
+        """Check exact current chapter anchors and subsection titles in the report itself."""
+        framework = load_thesis_framework()
+        if report.get("framework_version") != framework["version"]:
+            self.fail(ticker, "G05: report does not declare the current framework_version")
+            return
+        expected = [item[0] for item in framework["sections"]]
+        layout = report.get("section_layout")
+        if not isinstance(layout, list) or any(not isinstance(item, list) or len(item) != 2 or not isinstance(item[1], str) or not item[1].strip() for item in layout) or [item[0] for item in layout] != expected[1:]:
+            self.fail(ticker, "G05: current source chapter anchors absent or out of order")
+            return
+        lines = report["source_text"].splitlines()
+        bounds = [0]
+        for _, anchor in layout:
+            hits = [i for i, line in enumerate(lines) if line.strip() == anchor]
+            if len(hits) != 1 or hits[0] <= bounds[-1]:
+                self.fail(ticker, "G05: invalid or ambiguous current chapter anchor: " + anchor)
+                return
+            bounds.append(hits[0])
+        bounds.append(len(lines))
+        for i, sid in enumerate(expected):
+            headings = [line.strip()[4:].strip() for line in lines[bounds[i]:bounds[i+1]] if line.strip().startswith("### ")]
+            if headings != framework["subsections"][sid]:
+                self.fail(ticker, f"G05: current source subheadings absent or out of order in {sid}")
+
     def framework_coverage(self, ticker: str, coverage: Any) -> None:
         """Check the G05 declaration; the independent reviewer verifies the actual renders."""
         framework = load_thesis_framework()
@@ -324,6 +352,8 @@ class Audit:
             return
         if coverage.get("sections") != [section[0] for section in framework["sections"]]:
             self.fail(ticker, "G05: required thesis chapters absent or out of order")
+        if coverage.get("subsections") != framework["subsections"]:
+            self.fail(ticker, "G05: required thesis subheadings absent or out of order")
         charts = coverage.get("charts")
         expected = [chart[0] for chart in framework["charts"]]
         if not isinstance(charts, list) or [chart.get("id") for chart in charts if isinstance(chart, dict)] != expected or any(not isinstance(chart, dict) for chart in charts):
@@ -441,6 +471,7 @@ class Audit:
                 continue
             if standard.get("status") not in {"reviewed", "reviewed_with_exceptions"}:
                 self.fail(ticker, "approved report lacks a reviewed current-standard status")
+            self.framework_content(ticker, report)
             registry, registry_hash = self.read(standard.get("numeric_registry"), ticker)
             coverage, coverage_hash = self.read(standard.get("numeric_coverage"), ticker)
             quality, _ = self.read(standard.get("audit"), ticker)
