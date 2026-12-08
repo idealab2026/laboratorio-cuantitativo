@@ -10,7 +10,166 @@ const fmt=(n,d=2)=>valid(n)?new Intl.NumberFormat("es-ES",{minimumFractionDigits
 const money=(n,c)=>valid(n)?fmt(n,c==="JPY"?0:2)+" "+h(c||"USD"):"N/D";
 const pct=n=>valid(n)?(n>0?"+":"")+fmt(n)+" %":"N/D";
 const tickerPattern=/^[A-Z0-9]{1,8}(?:\.[A-Z]{1,3})?$/;
-export const THESIS_SECTIONS=[["summary","Resumen"],["business","Negocio y ventajas competitivas"],["competition","Mercado y competidores"],["financial","Lectura financiera"],["management","Equipo directivo, gobierno y asignación de capital"],["drivers","Hipótesis y catalizadores"],["valuation","Valoración y escenarios"],["calculations","Cálculos y trazabilidad numérica"],["risks","Riesgos e invalidación"],["monitoring","Fuentes y seguimiento documental"],["conclusion","Conclusión de inversión"]];
+// Canonical common framework. Amend only on express owner instruction.
+export const THESIS_FRAMEWORK = Object.freeze({
+  "version": "2026-12-08.1",
+  "sections": [
+    [
+      "summary",
+      "Resumen"
+    ],
+    [
+      "business",
+      "Negocio y ventajas competitivas"
+    ],
+    [
+      "competition",
+      "Mercado y competidores"
+    ],
+    [
+      "financial",
+      "Lectura financiera"
+    ],
+    [
+      "management",
+      "Equipo directivo, gobierno y asignación de capital"
+    ],
+    [
+      "drivers",
+      "Hipótesis y catalizadores"
+    ],
+    [
+      "valuation",
+      "Valoración y escenarios"
+    ],
+    [
+      "calculations",
+      "Cálculos y trazabilidad numérica"
+    ],
+    [
+      "risks",
+      "Riesgos e invalidación"
+    ],
+    [
+      "monitoring",
+      "Fuentes y seguimiento documental"
+    ],
+    [
+      "conclusion",
+      "Conclusión de inversión"
+    ]
+  ],
+  "charts": [
+    [
+      "revenue_mix",
+      "business",
+      "Distribución de ingresos por segmentos y geografías"
+    ],
+    [
+      "competitive_position",
+      "competition",
+      "Cuotas de mercado y comparativa de competidores"
+    ],
+    [
+      "income_sankey",
+      "financial",
+      "Diagrama Sankey de la cuenta de resultados"
+    ],
+    [
+      "revenue_growth",
+      "financial",
+      "Evolución de ingresos y crecimiento interanual"
+    ],
+    [
+      "profit_margins",
+      "financial",
+      "Evolución de beneficios y márgenes bruto, EBITDA, EBIT y neto"
+    ],
+    [
+      "cash_conversion",
+      "financial",
+      "Flujo operativo, CapEx, FCF de caja y FCF normalizado"
+    ],
+    [
+      "per_share",
+      "financial",
+      "Evolución del BPA y FCF por acción"
+    ],
+    [
+      "roic_reinvestment",
+      "financial",
+      "ROIC y tasa de reinversión"
+    ],
+    [
+      "leverage",
+      "financial",
+      "Caja, deuda neta, deuda neta/EBITDA y vencimientos"
+    ],
+    [
+      "capital_allocation",
+      "management",
+      "Asignación de capital: reinversión, adquisiciones, recompras, deuda y dividendos"
+    ],
+    [
+      "dilution",
+      "management",
+      "Evolución de acciones diluidas, SBC y recompras"
+    ],
+    [
+      "guidance_actual",
+      "management",
+      "Guidance de la dirección frente a resultados realizados"
+    ],
+    [
+      "operating_kpis",
+      "drivers",
+      "Evolución de los principales indicadores operativos del negocio"
+    ],
+    [
+      "historical_multiples",
+      "valuation",
+      "Múltiplos históricos, actuales y comparables"
+    ],
+    [
+      "scenario_fundamentals",
+      "valuation",
+      "Proyección de ingresos, márgenes y FCF por escenario a cinco años"
+    ],
+    [
+      "scenario_targets",
+      "valuation",
+      "Precios objetivo y CAGR de los escenarios bajista, central y alcista"
+    ],
+    [
+      "scenario_paths",
+      "valuation",
+      "Trayectorias ilustrativas del precio por escenario"
+    ],
+    [
+      "scenario_total_return",
+      "valuation",
+      "Rentabilidad acumulada por escenario"
+    ],
+    [
+      "entry_price",
+      "valuation",
+      "Precio de referencia frente al precio de entrada para obtener un 15 % anual"
+    ],
+    [
+      "valuation_sensitivity",
+      "valuation",
+      "Sensibilidad de la valoración a las hipótesis y al múltiplo de salida"
+    ]
+  ]
+});
+export const THESIS_SECTIONS=THESIS_FRAMEWORK.sections;
+export function renderThesisFramework(){
+ const title=new Map(THESIS_FRAMEWORK.sections);
+ return '<section class="midas-method-section" id="method-thesis-framework" aria-labelledby="method-framework-heading"><div class="midas-method-intro"><span class="kicker">ESTRUCTURA OBLIGATORIA</span><h2 id="method-framework-heading">Marco común de las tesis</h2><p>Un único informe vigente. Mismo índice y catálogo de gráficas para todas las empresas; cambios únicamente por autorización expresa del propietario.</p></div>'+
+ '<div class="method-grid"><section class="panel"><h3>Epígrafes</h3><ol>'+THESIS_FRAMEWORK.sections.map(([id,name])=>'<li data-framework-section="'+h(id)+'">'+h(name)+(id==="conclusion"?' <small>· Historial de actualizaciones al final</small>':'')+'</li>').join("")+'</ol></section>'+
+ '<section class="panel"><h3>Gráficas obligatorias</h3><ol>'+THESIS_FRAMEWORK.charts.map(([id,section,name])=>'<li data-framework-chart="'+h(id)+'">'+h(name)+' <small>· '+h(title.get(section))+'</small></li>').join("")+'</ol></section></div>'+
+ '<p class="midas-method-status">Una gráfica sin datos verificables se declara pendiente; no se inventan series. Los indicadores pueden adaptarse al sector sin perder su función. Las excepciones necesitan autorización expresa. Las tesis existentes deben revisarse antes de certificarse conforme a este marco.</p></section>';
+}
 const SECTIONS=THESIS_SECTIONS;
 const SECTION_IDS=new Set(SECTIONS.map(([id])=>id));
 const SUMMARY_LABEL=/^(?:\d{1,2}[.)]\s*)?(?:resumen(?: ejecutivo(?: de inversión)?| para el comité)?|investment committee snapshot|investment conclusion|executive summary)$/iu;
