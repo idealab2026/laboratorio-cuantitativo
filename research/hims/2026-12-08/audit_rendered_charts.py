@@ -30,6 +30,12 @@ def spans(line):
 # economic quantities. Match only explicit syntactic context, never a naked
 # number by magnitude. These classifications are NOT factual date verification.
 META_CONTEXTS=[
+    ("fiscal_year_with_explicit_context",re.compile(r"(?<![\d.,])(?:FY|EBITDA|NOPAT|EBITA|FCFF|EBIT|TV|EV|Precio|precio|ventas|amortización|octubre|diciembre|desde|año|en|de|entre|hasta|septiembre|junio|marzo|enero|por|Proxy|proxy|durante|\bQ[1-4]\s+)(?:\s*|\s+de\s+)20(?:2[0-9]|3[0-9])(?![\d.,%])",re.I)),
+    ("figure_heading",re.compile(r"^Figura\s+\d+\.")),
+    ("chapter_heading",re.compile(r"^\d+[A-Z]?\.\s+")), 
+    ("regulatory_identifier",re.compile(r"\b2026-24421\b|\b340B\b|\bX260029\b|\b3:26-cv-07871-VC\b")), 
+    ("document_reference",re.compile(r"\b(?:anexo|Anexo|Deed|Exhibit)\s+\d+(?:\.\d+)?\b|\b(?:páginas físicas|pp?\.)\s+\d+[-–]\d+\b")),
+    ("short_dated_announcement",re.compile(r"(?:\bdel\s+|\bel\s+|publicadas\s+)\d{1,2}/\d{1,2}(?![/\d])",re.I)),
     ("calendar_date",re.compile(r"(?<!\d)(?:\d{1,2}/\d{1,2}/20\d{2}|20\d{2}-\d{2}-\d{2})(?!\d)")),
     ("calendar_date",re.compile(r"(?<!\d)\d{1,2}\s+de\s+(?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)(?:\s+de\s+20\d{2})?",re.I)),
     ("fiscal_period",re.compile(r"\b(?:FY\s*20\d{2}|Q[1-4](?:\s*(?:de\s+)?20\d{2})?|[369]M\s*20\d{2}|20\d{2}Q[1-4])\b",re.I)),

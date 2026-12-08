@@ -180,3 +180,95 @@ def audit_remaining(package, model_root, lines, check):
     seq(909,[*[op("growth",100,"percent",i) for i in range(5)],*[sp("Base","growth",100,"percent",i) for i in range(5)],*[sp("Bull","growth",100,"percent",i) for i in range(5)]])
     seq(910,[op("cash_capex_pct",100,"percent",0),op("cash_capex_pct",100,"percent",4),sp("Base","cash_capex_pct",100,"percent",0),sp("Base","cash_capex_pct",100,"percent",4),sp("Bull","cash_capex_pct",100,"percent",0),sp("Bull","cash_capex_pct",100,"percent",4),co("maintenance_revenue_pct",100,"percent")])
     lit(920,"63",bs("completed_months",1,"months"))
+
+
+    # Final author pass: exact model occurrences, calendar semantics and
+    # formula operands. No assignment by numeric coincidence across paragraphs.
+    import copy, importlib.util
+    spec=importlib.util.spec_from_file_location("hims_model_review_extra",root/Q/"basis/model.py")
+    mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
+    def draw(s,floor,policy=POL):
+        cfg=copy.deepcopy(model);cfg["common"]["liquidity_floor"]=floor
+        run=mod.run_capital(cfg,s,policy)
+        return calc(sum(x["new_financing"] for x in run["months"] if str(x["date"]).startswith("2027")),Q+"basis/model.py",{"scenario":s,"policy":policy,"cash_floor":floor,"year":2027},"gross_draws_2027","Sum new financing by month in 2027, holding all other model inputs fixed")
+    def floor(v):return ev(v,qi,"/common/liquidity_floor","sensitivity_cash_floor","Explicit tested operating cash floor","USD millions","analyst_assumption")
+    for n,v in [(301,0),(302,100),(303,200)]:batch(n,{1:floor(v),2:draw("Base",v)})
+    batch(298,{1:draw("Base",200),3:floor(200)})
+    batch(305,{1:floor(200),2:draw("Bull",200),4:draw("Base",200,"economic_neutralization")})
+    figure=json.loads((package/"figure_source_inputs.json").read_text())
+    bc=figure["base_2031_cost_percent"];be=bear["operating"]["terminal_cost_bridge"]
+    # Bull bridge is an explicit author scenario in the source itself, not a reported segment margin.
+    bull_cost={"gross_profit":60,"marketing":24,"operations_support":9.5,"technology_development":6,"general_admin":7.5}
+    assert abs(bull_cost["gross_profit"]-sum(v for k,v in bull_cost.items() if k!="gross_profit")-100*model["scenarios"]["Bull"]["ebit_margin"][-1])<1e-10
+    def bcost(k):return ev(bc[k],"figure_source_inputs.json","/base_2031_cost_percent/"+k,k,"Explicit Base terminal cost assumption","percent","analyst_assumption")
+    def ucost(k):return ev(bull_cost[k],"data/thesis-reports.json","HIMS source line 911, Bull cost bridge",k,"Explicit Bull terminal cost assumption; arithmetic sum reconciled to selected model EBIT margin","percent","analyst_assumption")
+    def ecost(k):return inp(be,bi,"/operating/terminal_cost_bridge",k,100,"percent")
+    batch(323,{1:ecost("gross_margin"),2:bcost("gross_profit"),3:ucost("gross_profit")})
+    lit(161,"26,5%",calc(bull_cost["gross_profit"]-bull_cost["marketing"]-bull_cost["operations_support"],"data/thesis-reports.json","HIMS source line 911","bull_contribution_proxy","Gross margin - marketing - operations","percent"))
+    seq(911,[op("ebit_margin_before_incremental_adjustment_cost",100,"percent",4),sp("Base","ebit_margin",100,"percent",4),sp("Bull","ebit_margin",100,"percent",4),*[ecost(k) for k in ("gross_margin","marketing_pct","operations_pct","technology_pct","general_admin_pct")],*[bcost(k) for k in ("gross_profit","marketing","operations_support","technology_development","general_admin")],*[ucost(k) for k in ("gross_profit","marketing","operations_support","technology_development","general_admin")]])
+    fq=[x for x in figure["quarterly"] if x["period"].startswith("2025")]
+    assert len(fq)==4
+    fy_revenue=sum(x["revenue_musd"] for x in fq)
+    fy_marketing=sum(x["marketing_musd"] for x in fq)
+    fy_ga=sum(x["general_admin_musd"] for x in fq)
+    fy_ebit=sum(x["ebit_musd"] for x in fq)
+    endrev=cont["continuation"]["operating"][-1]["revenue"]
+    endmarketing=endrev*be["marketing_pct"];endga=endrev*be["general_admin_pct"]
+    def bridgecalc(v,key,formula,unit="USD millions"):
+        return calc(v,"figure_source_inputs.json",{"period":"FY2025","other_model":"QA11 continuity operating and terminal cost bridge"},key,formula,unit)
+    batch(339,{7:bridgecalc(100*fy_ebit/fy_revenue,"fy2025_ebit_margin","100*sum(EBIT)/sum(revenue)","percent"),10:bridgecalc(endmarketing,"bear_marketing_2031","Bear terminal revenue * marketing_pct"),11:bridgecalc(100*(endmarketing/fy_marketing-1),"marketing_growth","100*(terminal marketing/FY2025 marketing-1)","percent"),12:bridgecalc(fy_marketing,"fy2025_marketing","Sum quarterly marketing"),14:bridgecalc(100*(endrev/fy_revenue-1),"revenue_growth","100*(terminal revenue/FY2025 revenue-1)","percent"),15:bridgecalc(endga,"bear_ga_2031","Bear terminal revenue * general_admin_pct"),16:bridgecalc(fy_ga,"fy2025_ga","Sum quarterly G&A")})
+    balance=fromrow(model["metadata"],qi,"/metadata","balance_shares",unit="million shares",kind="reported_fact")
+    datedshares=fromrow(model["metadata"],qi,"/metadata","reference_shares",unit="million shares",kind="reported_fact")
+    batch(569,{3:balance,8:datedshares})
+    lit(243,"234,40",balance)
+    lit(573,"60%",calc(100*(1-common["net_settlement_withholding_fraction"]),qi,"/common/net_settlement_withholding_fraction","net_award_share_fraction","100*(1-cash withholding fraction)","percent"))
+    batch(583,{8:balance,9:calc(model["metadata"]["balance_shares"]*bear["capital"]["max_rescue_shares_fraction_opening"],bi,"/capital/max_rescue_shares_fraction_opening","rescue_share_budget","Opening economic shares times conditional rescue budget","million shares")})
+    batch(585,{2:calc(100*(bear["sensitivities"]["euc_obligation_multipliers"][1]-1),bi,"/sensitivities/euc_obligation_multipliers/1","uplift","100*(factor-1)","percent"),3:calc(100*(bear["sensitivities"]["euc_obligation_multipliers"][2]-1),bi,"/sensitivities/euc_obligation_multipliers/2","uplift","100*(factor-1)","percent")})
+    batch(587,{6:opening("convertible_2032_face")})
+    lit(479,"30",op("incremental_adjustment_cash_expense",1,"USD millions",0));lit(479,"15",op("incremental_adjustment_cash_expense",1,"USD millions",1))
+    # Three chronological stock settlement paths: each annual value has its own pointer.
+    paths=bear["sensitivities"]["annual_market_price_paths"]
+    for first,label in [(3,"LATE_DECLINE_8_7_6_4"),(12,"LATE_DECLINE_8_6_4_2"),(17,"LATE_DECLINE_6_4_2_1")]:
+        for i,y in enumerate(range(2028,2032)):
+            at(351,first+i,ev(paths[label][str(y)],bi,"/sensitivities/annual_market_price_paths/"+label+"/"+str(y),"annual_stock_price","Conditional issue price path","USD/share","analyst_assumption"))
+    batch(351,{1:cap("market_price_assumption",1,"USD/share"),2:calc(bear["capital"]["market_price_assumption"]*(1-bear["capital"]["placement_discount"]),bi,"/capital","placement_price","Market price*(1-discount)","USD/share"),9:cap("placement_discount",100,"percent"),10:fromrow(select(sr,label="LATE_DECLINE_8_7_6_4"),B+"sensitivity_results.csv",{"label":"LATE_DECLINE_8_7_6_4"},"shares",unit="million shares"),11:fromrow(select(sr,label="LATE_DECLINE_8_7_6_4"),B+"sensitivity_results.csv",{"label":"LATE_DECLINE_8_7_6_4"},"price",unit="USD/share")})
+    # Valuation values and independent DCF assumptions.
+    for n in (11,1095):lit(n,"14,87",refe)
+    for n in (369,672):lit(n,"25%",co("tax_rate",100,"percent"))
+    lit(373,"3%",co("maintenance_revenue_pct",100,"percent"))
+    lit(382,"16,9962",sc("Base","multiple",1,"times"))
+    br=rows(Q+"candidate_multiple_selection_bridge.csv")
+    rb=select(br,scenario="Base",policy=POL)
+    lit(404,"0,50",fromrow(rb,Q+"candidate_multiple_selection_bridge.csv",{"scenario":"Base","policy":POL},"maturity_persistence_factor",unit="fraction",kind="analyst_assumption"))
+    lit(405,"0,70294",fromrow(rb,Q+"candidate_multiple_selection_bridge.csv",{"scenario":"Base","policy":POL},"cash_realization_ratio",unit="fraction"))
+    for n in (400,424):lit(n,"17",sc("Base","multiple",1,"times"))
+    
+    # Repeated equation constants are not financial observations.
+    for n,raw,reason in [(19,"15","Required annual return percent"),(450,"15%","Required annual return percent"),(1062,"15%","Required annual return percent")]:lit(n,raw,const(15,reason,"percent"))
+    for n in (16,456,729):
+        for v in (10,12,15,20):lit(n,str(v),const(v,"Required annual return label","percent"))
+    for n in (890,808):
+        for raw,v in (("0",0),("200",200)):
+            if any(m.group().strip()==raw for m in toks(n)): 
+                for i,m in enumerate(toks(n),1):
+                    if m.group().strip()==raw:at(n,i,floor(v))
+    # Convertible contractual inputs and finite amortisation DCF.
+    cvinfo={"reported_conversion_price":1000/33.859}
+    def cv(k,u="USD millions"):return fromrow(cvinfo,Q+"build_qa10_convertible_controls.py","1000/CONVERSION_RATE",k,unit=u,kind="reported_fact")
+    face=opening("convertible_2032_face")
+    conv=ev(33.859,Q+"build_qa10_convertible_controls.py","CONVERSION_RATE","conversion_rate","Disclosed initial conversion rate per $1,000; Q3 debt note","shares per USD1000","reported_fact")
+    und=calc(402.5/1000*33.859,Q+"build_qa10_convertible_controls.py","FACE/1000*CONVERSION_RATE","underlying_shares_m","Principal/1000 * conversion rate","million shares")
+    batch(416,{2:face,3:cv("reported_conversion_price","USD/share")})
+    batch(708,{2:face,3:face,4:const(1000,"Note face denomination","USD"),5:conv,6:und,7:und,8:neg(face),9:zero})
+    amort=co("existing_intangible_amortization",1,"USD millions",4)
+    remaining=calc(f("amort_2031_plus")-common["existing_intangible_amortization"][-1],fp,{"operand":"amort_2031_plus","model":"2031 amortization"},"remaining_amortization","2031 and thereafter amortization less 2031 allocated amortization")
+    batch(741,{7:amort,8:fact("amort_2031_plus"),9:amort,10:remaining,11:amort,12:amort,13:amort,14:amort,15:amort,16:calc(f("amort_2031_plus")-6*common["existing_intangible_amortization"][-1],fp,{"operand":"amort_2031_plus","model":"2031 amortization"},"last_amortization","Remaining amortization after six annual allocations"),17:co("tax_rate",100,"percent")})
+    dcfi=bear["valuation"]["dcf_control"]
+    def di(k,scale=100,index=None):return inp(dcfi,bi,"/valuation/dcf_control",k,scale,"percent",index)
+    batch(743,{11:di("wacc"),12:di("growth"),13:di("wacc_grid",100,0),14:di("wacc_grid",100,1),15:di("wacc_grid",100,2),16:di("growth_grid",100,0),17:di("growth_grid",100,1),18:di("growth_grid",100,2)})
+    batch(771,{4:d("Base","steady_growth",100,"percent"),5:d("Base","steady_incremental_roic",100,"percent"),6:d("Base","asset_discount_rate",100,"percent")})
+    for i,k in [(6,"Bear"),(7,"Base"),(8,"Bull")]:
+        at(905,i,op("growth",100,"percent",4) if k=="Bear" else sp(k,"growth",100,"percent",4))
+    lit(999,"0,35",inp(bear["valuation"],bi,"/valuation","maturity_factor",1,"fraction"))
+    for raw,s in (("0,50","Base"),("0,75","Bull")):lit(999,raw,fromrow(select(br,scenario=s,policy=POL),Q+"candidate_multiple_selection_bridge.csv",{"scenario":s,"policy":POL},"maturity_persistence_factor",unit="fraction",kind="analyst_assumption"))
+    lit(1043,"62,5",fact("legal_9m"))
