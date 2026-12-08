@@ -146,7 +146,7 @@ La ratificación debe ser secuencial y estar vinculada a contenido concreto. Un 
 | Versión aprobada y versión servida | |
 | Datos / modelo público accesibles | |
 | Trece capítulos y subepígrafes, orden y contenido | |
-| Marco común: dos Sankey, herramientas estratégicas y todas las gráficas, localizadores web/PDF, datos y excepciones autorizadas (`framework_coverage`) | |
+| Marco común: dos Sankey, herramientas estratégicas, MOAT, alfa, tablas mínimas (incluidas las dos de dirección), gráficas, ubicación exacta, columnas, localizadores web/PDF, datos y excepciones autorizadas (`framework_coverage`) | |
 | Registro numérico y apariciones conciliados | |
 | PDF completo revisado y paridad con web | |
 | Enlaces de fuentes y descargas | |
