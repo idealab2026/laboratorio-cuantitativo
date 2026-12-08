@@ -1540,7 +1540,7 @@ Cada celda anterior se identifica como `D/operating/Bull/AÑO/CAMPO` y remite a 
 
 #### Cuenta de resultados proyectada
 
-MUSD. EBITDA operativo = EBIT+D&A; impuesto operativo normalizado no equivale a gasto fiscal GAAP. Completar P&L sin inventar beneficios netos.
+MUSD. EBITDA operativo = EBIT+D&A. Bruto 2031 según margen terminal QA11; no interpolación anual sin hipótesis. Impuesto operativo normalizado no equivale a gasto GAAP. Intereses P&L, beneficio neto y BPA quedan N/D: modelo no proyecta esos estados contables completos.
 
 | Escenario | Ejercicio | Ingresos | Crecimiento | Beneficio bruto | EBITDA | D&A | EBIT | Intereses | Impuestos | Beneficio neto | BPA |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1548,43 +1548,43 @@ MUSD. EBITDA operativo = EBIT+D&A; impuesto operativo normalizado no equivale a 
 | Bear | 2028 | 3.450,512 | 4% | N/D bruto anual | 103,076 | 152,581264 | -49,50512 | N/D intereses P&L completo | 0 | N/D beneficio neto proyectado | N/D BPA |
 | Bear | 2029 | 3.554,02736 | 3% | N/D bruto anual | 169,15 | 133,609657 | 35,540274 | N/D intereses P&L completo | 8,885068 | N/D beneficio neto proyectado | N/D BPA |
 | Bear | 2030 | 3.660,648181 | 3% | N/D bruto anual | 226,619 | 116,799205 | 109,819445 | N/D intereses P&L completo | 27,454861 | N/D beneficio neto proyectado | N/D BPA |
-| Bear | 2031 | 3.770,467626 | 3% | N/D bruto anual | 268,851 | 118,032158 | 150,818705 | N/D intereses P&L completo | 37,704676 | N/D beneficio neto proyectado | N/D BPA |
+| Bear | 2031 | 3.770,467626 | 3% | 2149,167 (margen terminal 57%) | 268,851 | 118,032158 | 150,818705 | N/D intereses P&L completo | 37,704676 | N/D beneficio neto proyectado | N/D BPA |
 | Base | 2027 | 3.705,2 | 18% | N/D bruto anual | 60,637 | 171,793 | -111,156 | N/D intereses P&L completo | 0 | N/D beneficio neto proyectado | N/D BPA |
 | Base | 2028 | 4.298,032 | 16% | N/D bruto anual | 192,717 | 171,226704 | 21,49016 | N/D intereses P&L completo | 5,37254 | N/D beneficio neto proyectado | N/D BPA |
 | Base | 2029 | 4.899,75648 | 14% | N/D bruto anual | 337,399 | 165,907156 | 171,491477 | N/D intereses P&L completo | 42,872869 | N/D beneficio neto proyectado | N/D BPA |
 | Base | 2030 | 5.487,727258 | 12% | N/D bruto anual | 491,74 | 162,476181 | 329,263635 | N/D intereses P&L completo | 82,315909 | N/D beneficio neto proyectado | N/D BPA |
-| Base | 2031 | 6.036,499983 | 10% | N/D bruto anual | 659,869 | 176,949 | 482,919999 | N/D intereses P&L completo | 120,73 | N/D beneficio neto proyectado | N/D BPA |
+| Base | 2031 | 6.036,499983 | 10% | 3501,17 (margen terminal 58%) | 659,869 | 176,949 | 482,919999 | N/D intereses P&L completo | 120,73 | N/D beneficio neto proyectado | N/D BPA |
 | Bull | 2027 | 4.032 | 28% | N/D bruto anual | 138,009 | 178,329 | -40,32 | N/D intereses P&L completo | 0 | N/D beneficio neto proyectado | N/D BPA |
 | Bull | 2028 | 4.999,68 | 24% | N/D bruto anual | 336,653 | 186,66296 | 149,9904 | N/D intereses P&L completo | 37,4976 | N/D beneficio neto proyectado | N/D BPA |
 | Bull | 2029 | 6.099,6096 | 22% | N/D bruto anual | 591,178 | 194,70363 | 396,474624 | N/D intereses P&L completo | 99,118656 | N/D beneficio neto proyectado | N/D BPA |
 | Bull | 2030 | 7.319,53152 | 20% | N/D bruto anual | 940,224 | 208,271288 | 731,953152 | N/D intereses P&L completo | 182,988288 | N/D beneficio neto proyectado | N/D BPA |
-| Bull | 2031 | 8.637,047194 | 18% | N/D bruto anual | 1367,379 | 244,563227 | 1.122,816135 | N/D intereses P&L completo | 280,704034 | N/D beneficio neto proyectado | N/D BPA |
+| Bull | 2031 | 8.637,047194 | 18% | 5182,228 (margen terminal 60%) | 1367,379 | 244,563227 | 1.122,816135 | N/D intereses P&L completo | 280,704034 | N/D beneficio neto proyectado | N/D BPA |
 
 #### Flujo de caja y balance proyectados
 
-MUSD y millones de acciones; FCFF económico no cash FCF reportado. Las filas de capital son las de ledger congelado. Completar denominador diluido y estados proyectados.
+MUSD y millones de acciones. FCFF económico, no CFO ni cash FCF contable. Las acciones son ordinarias al cierre del ledger, NO medias diluidas GAAP. Derechos de opciones/convertible tratados en puente terminal. No inventar CFO, EPS diluido ni estados contables completos.
 
 | Escenario | Ejercicio | CFO | CapEx mantenimiento | CapEx crecimiento | Variación circulante | FCF | Caja | Deuda | Acciones diluidas |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Bear | 2027 | N/D CFO contable | 99,534 | 33,178 | 28,17 | -169,5024 | 200 | 1.402,5 | 288,412099 |
-| Bear | 2028 | N/D CFO contable | 103,51536 | 27,604 | 19,9068 | -58,301648 | 283,291724 | 1.402,5 | 308,892161 |
-| Bear | 2029 | N/D CFO contable | 106,620821 | 21,324 | 15,527304 | 6,130491 | 413,302454 | 1.402,5 | 323,392593 |
-| Bear | 2030 | N/D CFO contable | 109,819445 | 18,303 | 15,993123 | 44,066035 | 200 | 693,268967 | 383,513862 |
-| Bear | 2031 | N/D CFO contable | 113,114029 | 18,852 | 16,472917 | 71,3955 | 200 | 489,75614 | 397,766229 |
-| Base | 2027 | N/D CFO contable | 111,156 | 111,156 | 42,39 | -215,1806 | 200 | 1.730,47247 | 246,463202 |
-| Base | 2028 | N/D CFO contable | 128,94096 | 107,451 | 44,4624 | -104,254916 | 200 | 1.760,840106 | 256,348676 |
-| Base | 2029 | N/D CFO contable | 146,992694 | 97,995 | 45,129336 | -5,39091 | 200 | 1.657,377857 | 266,540169 |
-| Base | 2030 | N/D CFO contable | 164,631818 | 98,779 | 44,097808 | 90,939737 | 200 | 1.477,854186 | 276,857096 |
-| Base | 2031 | N/D CFO contable | 181,095 | 90,547 | 41,157954 | 214,265545 | 200 | 1.162,923071 | 286,998416 |
-| Bull | 2027 | N/D CFO contable | 120,96 | 161,28 | 26,46 | -182,787 | 200 | 1.631,996794 | 241,522642 |
-| Bull | 2028 | N/D CFO contable | 149,9904 | 174,989 | 29,0304 | -67,35304 | 200 | 1.614,603247 | 247,582254 |
-| Bull | 2029 | N/D CFO contable | 182,988288 | 182,988 | 32,997888 | 80,885915 | 200 | 1.405,046602 | 254,023442 |
-| Bull | 2030 | N/D CFO contable | 219,585946 | 182,988 | 36,597658 | 304,889104 | 200 | 980,429336 | 260,488052 |
-| Bull | 2031 | N/D CFO contable | 259,111416 | 172,741 | 39,52547 | 602,341928 | 377,534467 | 402,5 | 267,01766 |
+| Bear | 2027 | N/D CFO contable | 99,534 | 33,178 | 28,17 | -169,5024 | 200 | 1.402,5 | 288,412099 M ordinarias al cierre; no EPS diluido GAAP |
+| Bear | 2028 | N/D CFO contable | 103,51536 | 27,604 | 19,9068 | -58,301648 | 283,291724 | 1.402,5 | 308,892161 M ordinarias al cierre; no EPS diluido GAAP |
+| Bear | 2029 | N/D CFO contable | 106,620821 | 21,324 | 15,527304 | 6,130491 | 413,302454 | 1.402,5 | 323,392593 M ordinarias al cierre; no EPS diluido GAAP |
+| Bear | 2030 | N/D CFO contable | 109,819445 | 18,303 | 15,993123 | 44,066035 | 200 | 693,268967 | 383,513862 M ordinarias al cierre; no EPS diluido GAAP |
+| Bear | 2031 | N/D CFO contable | 113,114029 | 18,852 | 16,472917 | 71,3955 | 200 | 489,75614 | 397,766229 M ordinarias al cierre; no EPS diluido GAAP |
+| Base | 2027 | N/D CFO contable | 111,156 | 111,156 | 42,39 | -215,1806 | 200 | 1.730,47247 | 246,463202 M ordinarias al cierre; no EPS diluido GAAP |
+| Base | 2028 | N/D CFO contable | 128,94096 | 107,451 | 44,4624 | -104,254916 | 200 | 1.760,840106 | 256,348676 M ordinarias al cierre; no EPS diluido GAAP |
+| Base | 2029 | N/D CFO contable | 146,992694 | 97,995 | 45,129336 | -5,39091 | 200 | 1.657,377857 | 266,540169 M ordinarias al cierre; no EPS diluido GAAP |
+| Base | 2030 | N/D CFO contable | 164,631818 | 98,779 | 44,097808 | 90,939737 | 200 | 1.477,854186 | 276,857096 M ordinarias al cierre; no EPS diluido GAAP |
+| Base | 2031 | N/D CFO contable | 181,095 | 90,547 | 41,157954 | 214,265545 | 200 | 1.162,923071 | 286,998416 M ordinarias al cierre; no EPS diluido GAAP |
+| Bull | 2027 | N/D CFO contable | 120,96 | 161,28 | 26,46 | -182,787 | 200 | 1.631,996794 | 241,522642 M ordinarias al cierre; no EPS diluido GAAP |
+| Bull | 2028 | N/D CFO contable | 149,9904 | 174,989 | 29,0304 | -67,35304 | 200 | 1.614,603247 | 247,582254 M ordinarias al cierre; no EPS diluido GAAP |
+| Bull | 2029 | N/D CFO contable | 182,988288 | 182,988 | 32,997888 | 80,885915 | 200 | 1.405,046602 | 254,023442 M ordinarias al cierre; no EPS diluido GAAP |
+| Bull | 2030 | N/D CFO contable | 219,585946 | 182,988 | 36,597658 | 304,889104 | 200 | 980,429336 | 260,488052 M ordinarias al cierre; no EPS diluido GAAP |
+| Bull | 2031 | N/D CFO contable | 259,111416 | 172,741 | 39,52547 | 602,341928 | 377,534467 | 402,5 | 267,01766 M ordinarias al cierre; no EPS diluido GAAP |
 
 #### Proyección de ingresos, márgenes y FCF por escenario a cinco años
 
-Panel de ventas; faltan paneles de margen y FCF en el render institucional.
+Tres paneles: ingresos, margen EBIT y FCFF económico de escenarios congelados QA11 (Bear continuidad). FCFF no FCF caja reportado. Las trayectorias dependen de financiación, margen, inversión y dilución; no son probabilidades.
 
 Figura SVG incluida en HIMS-review.html, en este mismo subepígrafe.
 
@@ -1849,15 +1849,16 @@ EV=M×IDC. En Bear y Base, al sustituir M, EV=ancla×factor×FCFF económico: el
 
 #### Múltiplos históricos, actuales y pares
 
-MUSD salvo precio, BPA y múltiplos. Los EV históricos son proxies con saldos de cierre; no son pruebas point-in-time. El TTM de los pares utiliza EV de balance con precio de referencia del 04/12/2026; LFMD no incluye el efecto posterior del préstamo de noviembre. Cash FCF de pares e IDC normalizado de HIMS no constituyen una muestra homogénea. No se calcula media de múltiplos incompatibles. BPA y PER y fila TTM propia pendientes de conciliación. Fuente: research/hims/2026-12-08/model/qa10/basis/history_inputs.json y peer_ttm_comparison.json; control normalizado del modelo.
+MUSD salvo precio, BPA y múltiplos. PER histórico = precio cierre / BPA diluido publicado si positivo; no prueba point-in-time. EV proxy de balance/fechas mixtas. Histórico HIMS IDC normalizado y TTM cash FCF no son el mismo denominador; no usar media de ambos ni pares como benchmark seleccionado. LFMD no incluye préstamo posterior de noviembre. N/M para denominadores negativos. No se recalibra QA11.
 
 | Empresa | Fecha o ejercicio | Precio | Capitalización | EV | BPA | EBITDA | EBIT | FCF pertinente | PER | EV/EBITDA | EV/EBIT | EV/FCF | Fuente |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| HIMS | 2021 | 6,550 | 1341,388 | 1094,114 | N/D | -110,967 | -115,042 | N/D (IDC normalizado) | N/D | N/M | N/M | No aplicable | history_inputs.json; control normalizado QA11 |
-| HIMS | 2022 | 6,410 | 1336,032 | 1156,407 | N/D | -61,223 | -68,697 | N/D (IDC normalizado) | N/D | N/M | N/M | No aplicable | history_inputs.json; control normalizado QA11 |
-| HIMS | 2023 | 8,900 | 1899,988 | 1679,007 | N/D | -19,938 | -29,453 | -23.692 (IDC normalizado) | N/D | N/M | N/M | No aplicable | history_inputs.json; control normalizado QA11 |
-| HIMS | 2024 | 24,180 | 5339,844 | 5039,593 | N/D | 78,991 | 61,903 | 111.18725 (IDC normalizado) | N/D | 63,80 | 81,41 | 45.32527528111362 | history_inputs.json; control normalizado QA11 |
-| HIMS | 2025 | 32,470 | 7378,662 | 7449,907 | N/D | 160,115 | 105,613 | 144.96875 (IDC normalizado) | N/D | 46,53 | 70,54 | 51.38974480362147 | history_inputs.json; control normalizado QA11 |
+| HIMS | 2021 | 6,550 | 1341,388 | 1094,114 | -0,58 | -110,967 | -115,042 | N/D (IDC normalizado) | N/M | N/M | N/M | No aplicable | history_inputs.json; control normalizado QA11 |
+| HIMS | 2022 | 6,410 | 1336,032 | 1156,407 | -0,32 | -61,223 | -68,697 | N/D (IDC normalizado) | N/M | N/M | N/M | No aplicable | history_inputs.json; control normalizado QA11 |
+| HIMS | 2023 | 8,900 | 1899,988 | 1679,007 | -0,11 | -19,938 | -29,453 | -23.692 (IDC normalizado) | N/M | N/M | N/M | No aplicable | history_inputs.json; control normalizado QA11 |
+| HIMS | 2024 | 24,180 | 5339,844 | 5039,593 | 0,53 | 78,991 | 61,903 | 111.18725 (IDC normalizado) | 45,62 | 63,80 | 81,41 | 45.32527528111362 | history_inputs.json; control normalizado QA11 |
+| HIMS | 2025 | 32,470 | 7378,662 | 7449,907 | 0,51 | 160,115 | 105,613 | 144.96875 (IDC normalizado) | 63,67 | 46,53 | 70,54 | 51.38974480362147 | history_inputs.json; control normalizado QA11 |
+| HIMS | TTM Q3 2026 / precio 04/12/26 | 14,87 | 3485,713 | 4175,992 | N/D EPS TTM diluido homogéneo | -124,743 | -232,475 | 8,244 (FCF caja) | N/M pérdida TTM | N/M | N/M | 506,55 | historical_extension_inputs.json; balance 30/09, acciones 06/11, precio 04/12 |
 | TDOC | TTM 30/09/26; precio 04/12/26 | 7,84 | 1429,182 | 1579,273 | N/D | 205,552 | -162,956 | 138,797 (FCF caja) | N/D | 7,68 | N/M | 11,38 | peer_ttm_comparison.json |
 | LFMD | TTM 30/09/26; precio 04/12/26 | 1,54 | 74,434 | 88,312 | N/D | -14,342 | -22,387 | -16,668 (FCF caja) | N/D | N/M | N/M | N/M | peer_ttm_comparison.json |
 | GDRX | TTM 30/09/26; precio 04/12/26 | 2,18 | 750,665 | 870,131 | N/D | 204,184 | 116,458 | 154,764 (FCF caja) | N/D | 4,26 | 7,47 | 5,62 | peer_ttm_comparison.json |
@@ -2216,7 +2217,7 @@ Los casos sin financiación suficiente presentan precio N/D, no un cero automát
 
 #### Sensibilidades de valoración
 
-Matriz WACC/g completa del control Bear; controles de financiación, madurez, margen e inversión del modelo seleccionado. No financiado ≠ precio cero automático. Pendientes cuadrículas equivalentes Base/Bull y cruce múltiplo × FCF terminal con puente de derechos por celda.
+Conserva DCF Bear y sensibilidades de continuidad. Añade 27 celdas estáticas IDC FCF×múltiplo, ±20% por escenario; no reconstruye financiación ni pronostica probabilidades. Derechos por bisección con principal ya deducido y prima intrínseca. Celdas centrales coinciden con QA11 dentro del redondeo de los operandos (≤0,00002 USD). No financiado ≠ precio cero automático. DCF Base/Bull se conserva como control; cuadrículas adicionales DCF no regeneradas.
 
 | Escenario | Variable A | Variable B | Rango A | Rango B | Precio o CAGR resultante | Supuestos fijos |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -2272,10 +2273,37 @@ Matriz WACC/g completa del control Bear; controles de financiación, madurez, ma
 | Bear continuidad | Caso de sensibilidad QA11 | — | RCF_EXIT_COLLATERAL_14.42 | — | N/D (ruta no financiada) | UNFUNDED_PATH_NOT_AUTOMATIC_ZERO; fallo 2028-03-31 |
 | Bear continuidad | Caso de sensibilidad QA11 | — | NO_EXTERNAL_EQUITY | — | N/D (ruta no financiada) | UNFUNDED_PATH_NOT_AUTOMATIC_ZERO; fallo 2027-09-01 |
 | Bear continuidad | Caso de sensibilidad QA11 | — | NO_SELLER_OR_EXTERNAL_EQUITY | — | N/D (ruta no financiada) | UNFUNDED_PATH_NOT_AUTOMATIC_ZERO; fallo 2027-06-01 |
+| Bear IDC | FCF normalizado terminal | Múltiplo terminal | 72,198271 MUSD (0,8×) | 9,761758× | 0,540584 USD | Deuda neta, acciones, reserva y ruta financiación fijas; bisección derechos legacy + prima convertible, sin hedge |
+| Bear IDC | FCF normalizado terminal | Múltiplo terminal | 72,198271 MUSD (0,8×) | 12,202198× | 0,983546 USD | Deuda neta, acciones, reserva y ruta financiación fijas; bisección derechos legacy + prima convertible, sin hedge |
+| Bear IDC | FCF normalizado terminal | Múltiplo terminal | 72,198271 MUSD (0,8×) | 14,642638× | 1,426509 USD | Deuda neta, acciones, reserva y ruta financiación fijas; bisección derechos legacy + prima convertible, sin hedge |
+| Bear IDC | FCF normalizado terminal | Múltiplo terminal | 90,247839 MUSD (1×) | 9,761758× | 0,983546 USD | Deuda neta, acciones, reserva y ruta financiación fijas; bisección derechos legacy + prima convertible, sin hedge |
+| Bear IDC | FCF normalizado terminal | Múltiplo terminal | 90,247839 MUSD (1×) | 12,202198× | 1,537249 USD | Deuda neta, acciones, reserva y ruta financiación fijas; bisección derechos legacy + prima convertible, sin hedge |
+| Bear IDC | FCF normalizado terminal | Múltiplo terminal | 90,247839 MUSD (1×) | 14,642638× | 2,090952 USD | Deuda neta, acciones, reserva y ruta financiación fijas; bisección derechos legacy + prima convertible, sin hedge |
+| Bear IDC | FCF normalizado terminal | Múltiplo terminal | 108,297407 MUSD (1,2×) | 9,761758× | 1,426509 USD | Deuda neta, acciones, reserva y ruta financiación fijas; bisección derechos legacy + prima convertible, sin hedge |
+| Bear IDC | FCF normalizado terminal | Múltiplo terminal | 108,297407 MUSD (1,2×) | 12,202198× | 2,090952 USD | Deuda neta, acciones, reserva y ruta financiación fijas; bisección derechos legacy + prima convertible, sin hedge |
+| Bear IDC | FCF normalizado terminal | Múltiplo terminal | 108,297407 MUSD (1,2×) | 14,642638× | 2,75406 USD | Deuda neta, acciones, reserva y ruta financiación fijas; bisección derechos legacy + prima convertible, sin hedge |
+| Base IDC | FCF normalizado terminal | Múltiplo terminal | 243,850436 MUSD (0,8×) | 13,596988× | 7,437401 USD | Deuda neta, acciones, reserva y ruta financiación fijas; bisección derechos legacy + prima convertible, sin hedge |
+| Base IDC | FCF normalizado terminal | Múltiplo terminal | 243,850436 MUSD (0,8×) | 16,996235× | 10,249879 USD | Deuda neta, acciones, reserva y ruta financiación fijas; bisección derechos legacy + prima convertible, sin hedge |
+| Base IDC | FCF normalizado terminal | Múltiplo terminal | 243,850436 MUSD (0,8×) | 20,395482× | 13,062357 USD | Deuda neta, acciones, reserva y ruta financiación fijas; bisección derechos legacy + prima convertible, sin hedge |
+| Base IDC | FCF normalizado terminal | Múltiplo terminal | 304,813045 MUSD (1×) | 13,596988× | 10,249879 USD | Deuda neta, acciones, reserva y ruta financiación fijas; bisección derechos legacy + prima convertible, sin hedge |
+| Base IDC | FCF normalizado terminal | Múltiplo terminal | 304,813045 MUSD (1×) | 16,996235× | 13,765476 USD | Deuda neta, acciones, reserva y ruta financiación fijas; bisección derechos legacy + prima convertible, sin hedge |
+| Base IDC | FCF normalizado terminal | Múltiplo terminal | 304,813045 MUSD (1×) | 20,395482× | 17,281073 USD | Deuda neta, acciones, reserva y ruta financiación fijas; bisección derechos legacy + prima convertible, sin hedge |
+| Base IDC | FCF normalizado terminal | Múltiplo terminal | 365,775654 MUSD (1,2×) | 13,596988× | 13,062357 USD | Deuda neta, acciones, reserva y ruta financiación fijas; bisección derechos legacy + prima convertible, sin hedge |
+| Base IDC | FCF normalizado terminal | Múltiplo terminal | 365,775654 MUSD (1,2×) | 16,996235× | 17,281073 USD | Deuda neta, acciones, reserva y ruta financiación fijas; bisección derechos legacy + prima convertible, sin hedge |
+| Base IDC | FCF normalizado terminal | Múltiplo terminal | 365,775654 MUSD (1,2×) | 20,395482× | 21,49979 USD | Deuda neta, acciones, reserva y ruta financiación fijas; bisección derechos legacy + prima convertible, sin hedge |
+| Bull IDC | FCF normalizado terminal | Múltiplo terminal | 620,066298 MUSD (0,8×) | 13,596988× | 29,988454 USD | Deuda neta, acciones, reserva y ruta financiación fijas; bisección derechos legacy + prima convertible, sin hedge |
+| Bull IDC | FCF normalizado terminal | Múltiplo terminal | 620,066298 MUSD (0,8×) | 16,996235× | 37,297603 USD | Deuda neta, acciones, reserva y ruta financiación fijas; bisección derechos legacy + prima convertible, sin hedge |
+| Bull IDC | FCF normalizado terminal | Múltiplo terminal | 620,066298 MUSD (0,8×) | 20,395482× | 44,606752 USD | Deuda neta, acciones, reserva y ruta financiación fijas; bisección derechos legacy + prima convertible, sin hedge |
+| Bull IDC | FCF normalizado terminal | Múltiplo terminal | 775,082872 MUSD (1×) | 13,596988× | 37,297603 USD | Deuda neta, acciones, reserva y ruta financiación fijas; bisección derechos legacy + prima convertible, sin hedge |
+| Bull IDC | FCF normalizado terminal | Múltiplo terminal | 775,082872 MUSD (1×) | 16,996235× | 46,43404 USD | Deuda neta, acciones, reserva y ruta financiación fijas; bisección derechos legacy + prima convertible, sin hedge |
+| Bull IDC | FCF normalizado terminal | Múltiplo terminal | 775,082872 MUSD (1×) | 20,395482× | 55,570476 USD | Deuda neta, acciones, reserva y ruta financiación fijas; bisección derechos legacy + prima convertible, sin hedge |
+| Bull IDC | FCF normalizado terminal | Múltiplo terminal | 930,099446 MUSD (1,2×) | 13,596988× | 44,606752 USD | Deuda neta, acciones, reserva y ruta financiación fijas; bisección derechos legacy + prima convertible, sin hedge |
+| Bull IDC | FCF normalizado terminal | Múltiplo terminal | 930,099446 MUSD (1,2×) | 16,996235× | 55,570476 USD | Deuda neta, acciones, reserva y ruta financiación fijas; bisección derechos legacy + prima convertible, sin hedge |
+| Bull IDC | FCF normalizado terminal | Múltiplo terminal | 930,099446 MUSD (1,2×) | 20,395482× | 66,5342 USD | Deuda neta, acciones, reserva y ruta financiación fijas; bisección derechos legacy + prima convertible, sin hedge |
 
 #### Sensibilidad de la valoración a las hipótesis y al múltiplo de salida
 
-Cuadrícula 3×3 del control DCF Bear QA11, a 31/12/2031. No es el precio del escenario seleccionado por múltiplos; otras matrices pendientes.
+Se preserva panel 3×3 DCF Bear; 27 celdas IDC estáticas ±20% del flujo y múltiplo, bisección derechos y centro QA11 conservado. No se recalculan rutas de capital ni cuadrículas DCF Base/Bull.
 
 [Ver gráfica](HIMS-review.html#chart-valuation_sensitivity)
 
@@ -2352,7 +2380,7 @@ Fecha de análisis: 8 de diciembre de 2026. Horizonte: 31 de diciembre de 2031. 
 
 #### Registro numérico de datos e hipótesis
 
-Muestra del registro de nuevos inputs: 468 identificadores de histórico, extracción y retornos en historical_extension_inputs.json (registry). El inventario previo QA12 y los workpapers QA11 permanecen sin alteración. No equivale al mapa de cada literal y cada dependencia de la tesis; quedan pendientes registro exhaustivo del modelo, cambios de perímetro y conciliación independiente.
+Registro de 468 inputs nuevos del histórico y retornos en historical_extension_inputs.json (registry). Registro complementario de 289 operandos numéricos de los dos JSON de configuración congelada en model_operand_registry.json. Cada input retiene puntero y valor sin redondeo. La tabla es muestra; el anexo no pretende capturar cada literal de código o dependencia de todas las salidas. Se preserva inventario QA12 y no se cambian supuestos.
 
 | ID | Variable | Valor | Unidad | Período | Tipo de dato | Fuente y localizador | Limitación |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -2778,6 +2806,24 @@ REFERENCIAS
 | EXT-MGT-CHi | HIMS 8-K COO | 8-K | 2025-09-28 | SCT / beneficial ownership / executive biographies | Consultado; autor, pendiente revisión independiente | https://www.sec.gov/Archives/edgar/data/1773751/000177375125000331/hims-20250928.htm |
 | EXT-MGT-TDOC8K | TDOC 8-K CFO | 8-K | 2026-08-27 | SCT / beneficial ownership / executive biographies | Consultado; autor, pendiente revisión independiente | https://www.sec.gov/Archives/edgar/data/1477449/000147744926000044/tdoc-20260827.htm |
 
+#### Fuentes adicionales de la ampliación histórica
+
+- [EXT-A21] https://www.sec.gov/Archives/edgar/data/1773751/000177375122000039/hims-20211231.htm — 10-K, estados consolidados / Human Capital / Key Business Metrics; consulta 08/12/2026.
+- [EXT-A22] https://www.sec.gov/Archives/edgar/data/1773751/000177375123000029/hims-20221231.htm — 10-K, estados consolidados / Human Capital / Key Business Metrics; consulta 08/12/2026.
+- [EXT-A23] https://www.sec.gov/Archives/edgar/data/1773751/000177375124000025/hims-20231231.htm — 10-K, estados consolidados / Human Capital / Key Business Metrics; consulta 08/12/2026.
+- [EXT-A24] https://www.sec.gov/Archives/edgar/data/1773751/000177375125000062/hims-20241231.htm — 10-K, estados consolidados / Human Capital / Key Business Metrics; consulta 08/12/2026.
+- [EXT-A25] https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm — 10-K, estados consolidados / Human Capital / Key Business Metrics; consulta 08/12/2026.
+- [EXT-Q3] https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/hims-20260930.htm — 10-Q o release, estados/indicadores; consulta 08/12/2026.
+- [EXT-Q1] https://www.sec.gov/Archives/edgar/data/1773751/000177375126000076/hims-20260331.htm — 10-Q o release, estados/indicadores; consulta 08/12/2026.
+- [EXT-Q2] https://www.sec.gov/Archives/edgar/data/1773751/000177375126000163/hims-20260630.htm — 10-Q o release, estados/indicadores; consulta 08/12/2026.
+- [EXT-Q3R] https://investors.hims.com/news/news-details/2026/Hims--Hers-Health-Inc--Reports-Third-Quarter-2026-Financial-Results/ — 10-Q o release, estados/indicadores; consulta 08/12/2026.
+- [EXT-CDC] https://www.cdc.gov/nchs/products/databriefs/db445.htm — Uso de telemedicina, alcance distinto del TAM privado; consulta 08/12/2026.
+- [EXT-CMS] https://data.cms.gov/summary-statistics-on-use-and-payments/medicare-medicaid-service-type-reports/medicare-telehealth-trends — Uso de telemedicina, alcance distinto del TAM privado; consulta 08/12/2026.
+
+- Series mensuales secundarias: https://portfolioslab.com/symbol/HIMS ; https://portfolioslab.com/symbol/SPY ; https://portfolioslab.com/symbol/BIL ; https://portfolioslab.com/symbol/XLV. Datos transcritos a alpha_monthly_inputs.json, cálculos en alpha_results.json.
+
+- Registro de inputs y controles: historical_extension_inputs.json. El registro no sustituye los archivos QA11 ni la validación independiente.
+
 ### 12.2. Conferencias de resultados
 
 La llamada de Q3 2026 es una fuente de explicaciones de mezcla, adquisiciones y guía. Se conserva [CALL] y las referencias históricas. Completar índice de las llamadas de los últimos dos años y sus fechas, localizadores y comprobación de cobertura.
@@ -2820,24 +2866,6 @@ El central de 13,77 USD en 2031 equivale a -1,51% anual desde 14,87 USD; su prec
 La postura es esperar evidencia antes de considerar acreditada una oportunidad de compra a la referencia. La principal razón para estar equivocados sería una mejora duradera de la contribución y G&A con poco capital adicional, acompañada de financiación efectiva y disciplina de dilución. Las próximas publicaciones deben comprobar esa combinación. La precisión de los decimales permite auditar el cálculo; la escasez del benchmark y la diferencia frente al DCF impiden confundirla con certeza económica.
 
 
-### Fuentes adicionales de la ampliación histórica
-
-- [EXT-A21] https://www.sec.gov/Archives/edgar/data/1773751/000177375122000039/hims-20211231.htm — 10-K, estados consolidados / Human Capital / Key Business Metrics; consulta 08/12/2026.
-- [EXT-A22] https://www.sec.gov/Archives/edgar/data/1773751/000177375123000029/hims-20221231.htm — 10-K, estados consolidados / Human Capital / Key Business Metrics; consulta 08/12/2026.
-- [EXT-A23] https://www.sec.gov/Archives/edgar/data/1773751/000177375124000025/hims-20231231.htm — 10-K, estados consolidados / Human Capital / Key Business Metrics; consulta 08/12/2026.
-- [EXT-A24] https://www.sec.gov/Archives/edgar/data/1773751/000177375125000062/hims-20241231.htm — 10-K, estados consolidados / Human Capital / Key Business Metrics; consulta 08/12/2026.
-- [EXT-A25] https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm — 10-K, estados consolidados / Human Capital / Key Business Metrics; consulta 08/12/2026.
-- [EXT-Q3] https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/hims-20260930.htm — 10-Q o release, estados/indicadores; consulta 08/12/2026.
-- [EXT-Q1] https://www.sec.gov/Archives/edgar/data/1773751/000177375126000076/hims-20260331.htm — 10-Q o release, estados/indicadores; consulta 08/12/2026.
-- [EXT-Q2] https://www.sec.gov/Archives/edgar/data/1773751/000177375126000163/hims-20260630.htm — 10-Q o release, estados/indicadores; consulta 08/12/2026.
-- [EXT-Q3R] https://investors.hims.com/news/news-details/2026/Hims--Hers-Health-Inc--Reports-Third-Quarter-2026-Financial-Results/ — 10-Q o release, estados/indicadores; consulta 08/12/2026.
-- [EXT-CDC] https://www.cdc.gov/nchs/products/databriefs/db445.htm — Uso de telemedicina, alcance distinto del TAM privado; consulta 08/12/2026.
-- [EXT-CMS] https://data.cms.gov/summary-statistics-on-use-and-payments/medicare-medicaid-service-type-reports/medicare-telehealth-trends — Uso de telemedicina, alcance distinto del TAM privado; consulta 08/12/2026.
-
-- Series mensuales secundarias: https://portfolioslab.com/symbol/HIMS ; https://portfolioslab.com/symbol/SPY ; https://portfolioslab.com/symbol/BIL ; https://portfolioslab.com/symbol/XLV. Datos transcritos a alpha_monthly_inputs.json, cálculos en alpha_results.json.
-
-- Registro de inputs y controles: historical_extension_inputs.json. El registro no sustituye los archivos QA11 ni la validación independiente.
-
 ### 13.4. Historial de actualizaciones
 
 #### Historial de actualizaciones
@@ -2849,5 +2877,6 @@ Historial de actualizaciones exclusivamente al final.
 | 2026-12-07 | Cierre de investigación y contraste de valoración | Evidencia QA10 y QA11 archivada | La reestructuración se separó posteriormente del Bear de continuidad |
 | 2026-12-08 | Revisión de dirección, competencia y trazabilidad | QA12, autorización humana delimitada por hash | Valoración QA11 preservada; certificación íntegra pendiente |
 | 2026-12-08 | Migración al marco 2026-12-08.3 | Marco aprobado y fuentes adicionales | Se conserva la valoración; se amplía cobertura, pendiente ratificar |
+| 2026-12-08 | Ampliación histórico, ROIC, alfa, comparables de dirección y sensibilidad terminal | Inputs financieros, series mensuales, proxies SEC y registros de cálculo complementarios | Valoración congelada QA11 sin modificación; revisión independiente pendiente |
 
 Se conserva una sola tesis maestra en construcción; el registro de versiones y dictámenes queda en el expediente de auditoría.
