@@ -160,6 +160,10 @@
         {
           "date": "2026-12-04",
           "nav": 95132.42563406739
+        },
+        {
+          "date": "2026-12-07",
+          "nav": 94273.2903220343
         }
       ],
       "events": [
@@ -179,7 +183,7 @@
           "type": "buy"
         }
       ],
-      "nav": 95132.42563406739,
+      "nav": 94273.2903220343,
       "pending": {},
       "positions": {
         "SPY": {
@@ -340,6 +344,10 @@
         {
           "buys": 0,
           "date": "2026-12-04"
+        },
+        {
+          "buys": 0,
+          "date": "2026-12-07"
         }
       ],
       "trades": []
@@ -519,6 +527,10 @@
         {
           "date": "2026-12-04",
           "nav": 104145.55681844654
+        },
+        {
+          "date": "2026-12-07",
+          "nav": 103083.45295467095
         }
       ],
       "events": [
@@ -952,6 +964,15 @@
             "FFIV"
           ],
           "type": "missed_forward_open"
+        },
+        {
+          "date": "2026-12-07",
+          "reason": "no_verified_opening_execution",
+          "tickers": [
+            "CDW",
+            "TRGP"
+          ],
+          "type": "missed_forward_open"
         }
       ],
       "forward_executions": {
@@ -1062,19 +1083,19 @@
           "source_commit": "185eae9c64f3ef473472b5aa7efaaf28d5cf7e04"
         }
       },
-      "nav": 104145.55681844654,
+      "nav": 103083.45295467095,
       "outage_control": {
         "first_trading_session": "2026-11-30",
         "registered_at_utc": "2026-11-29T09:43:16+00:00"
       },
       "pending": {
-        "CDW": {
+        "CBOE": {
           "side": "buy",
-          "signal_date": "2026-12-04"
+          "signal_date": "2026-12-07"
         },
-        "TRGP": {
+        "REGN": {
           "side": "buy",
-          "signal_date": "2026-12-04"
+          "signal_date": "2026-12-07"
         }
       },
       "positions": {
@@ -1275,6 +1296,10 @@
         {
           "buys": 2,
           "date": "2026-12-04"
+        },
+        {
+          "buys": 2,
+          "date": "2026-12-07"
         }
       ],
       "trades": [
@@ -1401,7 +1426,7 @@
       ]
     },
     "buy_hold_equal_weight": {
-      "cash": 7521.091655063569,
+      "cash": 7525.691174899571,
       "equity": [
         {
           "date": "2026-10-12",
@@ -1899,6 +1924,23 @@
             "KVUE_KMB_2026-11-02",
             "AES_CASH_2026-12-02",
             "AES_STUB_DIVIDEND_2026-12-02",
+            "TECH_CASH_2026-12-02"
+          ],
+          "valuation_reference_url": "https://infomemo.theocc.com/infomemos?number=60113",
+          "valuation_reference_urls": [
+            "https://infomemo.theocc.com/infomemos?number=60113",
+            "https://www.sec.gov/Archives/edgar/data/842023/000114036126046493/ef20086889_8k.htm",
+            "https://www.sec.gov/Archives/edgar/data/874761/000114036126046489/ef20086798_8k.htm"
+          ]
+        },
+        {
+          "date": "2026-12-07",
+          "nav": 102090.65976840827,
+          "provisional_corporate_valuation": true,
+          "unsettled_receivables": [
+            "AES_CASH_2026-12-02",
+            "AES_STUB_DIVIDEND_2026-12-02",
+            "KVUE_KMB_2026-11-02",
             "TECH_CASH_2026-12-02"
           ],
           "valuation_reference_url": "https://infomemo.theocc.com/infomemos?number=60113",
@@ -6304,7 +6346,7 @@
           "type": "passive_marks_recovered_no_fills"
         }
       ],
-      "nav": 102964.43953692265,
+      "nav": 102090.65976840827,
       "outage_control": {
         "first_trading_session": "2026-12-07",
         "registered_at_utc": "2026-12-05T10:44:07+00:00"
@@ -6385,7 +6427,7 @@
         },
         "ADI": {
           "cost": 188.86665492371637,
-          "dividends": 0.0,
+          "dividends": 0.5243865000000001,
           "entry_date": "2026-10-15",
           "entry_price": 395.78779133605957,
           "shares": 0.476715,
@@ -6457,7 +6499,7 @@
         },
         "AIZ": {
           "cost": 188.866535569876,
-          "dividends": 0.0,
+          "dividends": 0.64608768,
           "entry_date": "2026-10-15",
           "entry_price": 280.35009645080567,
           "shares": 0.673008,
@@ -6466,7 +6508,7 @@
         },
         "AJG": {
           "cost": 188.86669118868275,
-          "dividends": 0.0,
+          "dividends": 0.5419295,
           "entry_date": "2026-10-15",
           "entry_price": 243.71179133605955,
           "shares": 0.774185,
@@ -6799,7 +6841,7 @@
         },
         "BF-B": {
           "cost": 188.86679903744502,
-          "dividends": 0.0,
+          "dividends": 1.5545157159999998,
           "entry_date": "2026-10-15",
           "entry_price": 28.644314160346983,
           "shares": 6.586931,
@@ -8113,7 +8155,7 @@
         },
         "GOOG": {
           "cost": 188.866780681897,
-          "dividends": 0.0,
+          "dividends": 0.12183490000000001,
           "entry_date": "2026-10-15",
           "entry_price": 340.7002637786865,
           "shares": 0.553795,
@@ -8122,7 +8164,7 @@
         },
         "GOOGL": {
           "cost": 188.86662294999994,
-          "dividends": 0.0,
+          "dividends": 0.1203609,
           "entry_date": "2026-10-15",
           "entry_price": 344.87236221313475,
           "shares": 0.547095,
@@ -10329,7 +10371,7 @@
         },
         "UNH": {
           "cost": 188.86656757877086,
-          "dividends": 0.0,
+          "dividends": 1.0904046399999998,
           "entry_date": "2026-10-15",
           "entry_price": 401.44061022949217,
           "shares": 0.470002,
@@ -10853,12 +10895,16 @@
         {
           "buys": 0,
           "date": "2026-11-25"
+        },
+        {
+          "buys": 0,
+          "date": "2026-12-07"
         }
       ],
       "trades": []
     },
     "ema_rsi_fixed": {
-      "cash": 4802.141428563919,
+      "cash": 4899.8816040599195,
       "equity": [
         {
           "date": "2026-10-12",
@@ -11062,6 +11108,10 @@
         {
           "date": "2026-12-04",
           "nav": 103448.6928853303
+        },
+        {
+          "date": "2026-12-07",
+          "nav": 102911.58906955198
         }
       ],
       "events": [
@@ -11506,6 +11556,14 @@
             "ANET"
           ],
           "type": "missed_forward_open"
+        },
+        {
+          "date": "2026-12-07",
+          "reason": "no_verified_opening_execution",
+          "tickers": [
+            "CSCO"
+          ],
+          "type": "missed_forward_open"
         }
       ],
       "forward_executions": {
@@ -11617,21 +11675,21 @@
           "source_commit": "185eae9c64f3ef473472b5aa7efaaf28d5cf7e04"
         }
       },
-      "nav": 103448.6928853303,
+      "nav": 102911.58906955198,
       "outage_control": {
         "first_trading_session": "2026-11-23",
         "registered_at_utc": "2026-11-23T09:05:40+00:00"
       },
       "pending": {
-        "CSCO": {
+        "FFIV": {
           "side": "buy",
-          "signal_date": "2026-12-04"
+          "signal_date": "2026-12-07"
         }
       },
       "positions": {
         "BF-B": {
           "cost": 11874.999971558756,
-          "dividends": 0.0,
+          "dividends": 97.74017549599999,
           "entry_date": "2026-10-15",
           "entry_price": 28.644314160346983,
           "shares": 414.153286,
@@ -11828,6 +11886,10 @@
         {
           "buys": 1,
           "date": "2026-12-04"
+        },
+        {
+          "buys": 1,
+          "date": "2026-12-07"
         }
       ],
       "trades": [
@@ -12266,6 +12328,18 @@
           "valuation_reference_urls": [
             "https://infomemo.theocc.com/infomemos?number=60113"
           ]
+        },
+        {
+          "date": "2026-12-07",
+          "nav": 108949.35768225444,
+          "provisional_corporate_valuation": true,
+          "unsettled_receivables": [
+            "KVUE_KMB_2026-11-02"
+          ],
+          "valuation_reference_url": "https://infomemo.theocc.com/infomemos?number=60113",
+          "valuation_reference_urls": [
+            "https://infomemo.theocc.com/infomemos?number=60113"
+          ]
         }
       ],
       "events": [
@@ -12661,6 +12735,14 @@
             "MOH"
           ],
           "type": "missed_forward_open"
+        },
+        {
+          "date": "2026-12-07",
+          "reason": "no_verified_opening_execution",
+          "tickers": [
+            "CVS"
+          ],
+          "type": "missed_forward_open"
         }
       ],
       "forward_executions": {
@@ -12721,15 +12803,15 @@
           "source_commit": "185eae9c64f3ef473472b5aa7efaaf28d5cf7e04"
         }
       },
-      "nav": 109115.29601025823,
+      "nav": 108949.35768225444,
       "outage_control": {
         "first_trading_session": "2026-11-30",
         "registered_at_utc": "2026-11-29T09:43:16+00:00"
       },
       "pending": {
-        "CVS": {
+        "INCY": {
           "side": "buy",
-          "signal_date": "2026-12-04"
+          "signal_date": "2026-12-07"
         }
       },
       "positions": {
@@ -12916,6 +12998,10 @@
         {
           "buys": 1,
           "date": "2026-12-04"
+        },
+        {
+          "buys": 1,
+          "date": "2026-12-07"
         }
       ],
       "trades": [
@@ -13179,6 +13265,10 @@
         {
           "date": "2026-12-04",
           "nav": 100328.58538580469
+        },
+        {
+          "date": "2026-12-07",
+          "nav": 99977.9782156969
         }
       ],
       "events": [
@@ -13982,6 +14072,15 @@
             "CDW"
           ],
           "type": "missed_forward_open"
+        },
+        {
+          "date": "2026-12-07",
+          "reason": "no_verified_opening_execution",
+          "tickers": [
+            "CPAY",
+            "REGN"
+          ],
+          "type": "missed_forward_open"
         }
       ],
       "forward_executions": {
@@ -14106,19 +14205,19 @@
           "source_commit": "185eae9c64f3ef473472b5aa7efaaf28d5cf7e04"
         }
       },
-      "nav": 100328.58538580469,
+      "nav": 99977.9782156969,
       "outage_control": {
         "first_trading_session": "2026-11-30",
         "registered_at_utc": "2026-11-29T09:43:17+00:00"
       },
       "pending": {
-        "CPAY": {
+        "HSY": {
           "side": "buy",
-          "signal_date": "2026-12-04"
+          "signal_date": "2026-12-07"
         },
-        "REGN": {
+        "PG": {
           "side": "buy",
-          "signal_date": "2026-12-04"
+          "signal_date": "2026-12-07"
         }
       },
       "positions": {
@@ -14305,6 +14404,10 @@
         {
           "buys": 2,
           "date": "2026-12-04"
+        },
+        {
+          "buys": 2,
+          "date": "2026-12-07"
         }
       ],
       "trades": [
@@ -14545,7 +14648,7 @@
       ]
     },
     "rsi_reversion_14": {
-      "cash": 5607.441376950035,
+      "cash": 5619.852202630035,
       "equity": [
         {
           "date": "2026-10-12",
@@ -14704,6 +14807,10 @@
         {
           "date": "2026-12-04",
           "nav": 104567.39861107456
+        },
+        {
+          "date": "2026-12-07",
+          "nav": 103927.89652641275
         }
       ],
       "events": [
@@ -15068,6 +15175,14 @@
             "HRL"
           ],
           "type": "missed_forward_open"
+        },
+        {
+          "date": "2026-12-07",
+          "reason": "no_verified_opening_execution",
+          "tickers": [
+            "COF"
+          ],
+          "type": "missed_forward_open"
         }
       ],
       "forward_executions": {
@@ -15223,11 +15338,11 @@
           "source_commit": "185eae9c64f3ef473472b5aa7efaaf28d5cf7e04"
         }
       },
-      "nav": 104567.39861107456,
+      "nav": 103927.89652641275,
       "pending": {
-        "COF": {
-          "side": "buy",
-          "signal_date": "2026-12-04"
+        "CZR": {
+          "side": "sell",
+          "signal_date": "2026-12-07"
         }
       },
       "positions": {
@@ -15269,7 +15384,7 @@
         },
         "GOOG": {
           "cost": 15801.783527855036,
-          "dividends": 0.0,
+          "dividends": 12.41082568,
           "entry_date": "2026-10-30",
           "entry_price": 279.82984744262694,
           "shares": 56.412844,
@@ -15445,6 +15560,10 @@
         {
           "buys": 1,
           "date": "2026-12-04"
+        },
+        {
+          "buys": 0,
+          "date": "2026-12-07"
         }
       ],
       "trades": [
@@ -15727,6 +15846,10 @@
         {
           "date": "2026-12-04",
           "nav": 93153.30129683897
+        },
+        {
+          "date": "2026-12-07",
+          "nav": 92326.70146273889
         }
       ],
       "events": [
@@ -16221,6 +16344,15 @@
             "PANW"
           ],
           "type": "missed_forward_open"
+        },
+        {
+          "date": "2026-12-07",
+          "reason": "no_verified_opening_execution",
+          "tickers": [
+            "AKAM",
+            "FTNT"
+          ],
+          "type": "missed_forward_open"
         }
       ],
       "forward_executions": {
@@ -16295,19 +16427,19 @@
           "source_commit": "185eae9c64f3ef473472b5aa7efaaf28d5cf7e04"
         }
       },
-      "nav": 93153.30129683897,
+      "nav": 92326.70146273889,
       "outage_control": {
         "first_trading_session": "2026-11-05",
         "registered_at_utc": "2026-11-04T18:03:08+00:00"
       },
       "pending": {
-        "AKAM": {
+        "CHTR": {
           "side": "buy",
-          "signal_date": "2026-12-04"
+          "signal_date": "2026-12-07"
         },
-        "FTNT": {
+        "REGN": {
           "side": "buy",
-          "signal_date": "2026-12-04"
+          "signal_date": "2026-12-07"
         }
       },
       "positions": {
@@ -16512,6 +16644,10 @@
         {
           "buys": 2,
           "date": "2026-12-04"
+        },
+        {
+          "buys": 2,
+          "date": "2026-12-07"
         }
       ],
       "trades": [
@@ -16801,6 +16937,10 @@
         {
           "date": "2026-12-04",
           "nav": 94705.32415463378
+        },
+        {
+          "date": "2026-12-07",
+          "nav": 94969.18911362381
         }
       ],
       "events": [
@@ -17063,6 +17203,14 @@
             "PANW"
           ],
           "type": "missed_forward_open"
+        },
+        {
+          "date": "2026-12-07",
+          "reason": "no_verified_opening_execution",
+          "tickers": [
+            "MSI"
+          ],
+          "type": "missed_forward_open"
         }
       ],
       "forward_executions": {
@@ -17180,11 +17328,11 @@
           "source_commit": "185eae9c64f3ef473472b5aa7efaaf28d5cf7e04"
         }
       },
-      "nav": 94705.32415463378,
+      "nav": 94969.18911362381,
       "pending": {
-        "MSI": {
+        "CHTR": {
           "side": "buy",
-          "signal_date": "2026-12-04"
+          "signal_date": "2026-12-07"
         }
       },
       "positions": {
@@ -17402,6 +17550,10 @@
         {
           "buys": 1,
           "date": "2026-12-04"
+        },
+        {
+          "buys": 1,
+          "date": "2026-12-07"
         }
       ],
       "trades": [
@@ -40898,13 +41050,1206 @@
         "MMC": "MRSH",
         "PSKY": "SKYD"
       }
+    },
+    {
+      "date": "2026-12-07",
+      "eligible": 486,
+      "missing": {
+        "AES": "short_or_absent_history",
+        "AVB": "invalid_current_ohlc",
+        "BK": "invalid_current_ohlc",
+        "CTRA": "invalid_current_ohlc",
+        "DAY": "invalid_current_ohlc",
+        "EA": "invalid_current_ohlc",
+        "EQR": "invalid_current_ohlc",
+        "FI": "invalid_current_ohlc",
+        "HOLX": "invalid_current_ohlc",
+        "IPG": "invalid_current_ohlc",
+        "K": "invalid_current_ohlc",
+        "KVUE": "invalid_current_ohlc",
+        "MMC": "invalid_current_ohlc",
+        "PSKY": "invalid_current_ohlc",
+        "TECH": "short_or_absent_history",
+        "WBA": "invalid_current_ohlc",
+        "WBD": "invalid_current_ohlc"
+      },
+      "paused_books_missing_held_quotes": {},
+      "rule_trace": {
+        "evaluated": [
+          "A",
+          "AAPL",
+          "ABBV",
+          "ABNB",
+          "ABT",
+          "ACGL",
+          "ACN",
+          "ADBE",
+          "ADI",
+          "ADM",
+          "ADP",
+          "ADSK",
+          "AEE",
+          "AEP",
+          "AFL",
+          "AIG",
+          "AIZ",
+          "AJG",
+          "AKAM",
+          "ALB",
+          "ALGN",
+          "ALL",
+          "ALLE",
+          "AMAT",
+          "AMCR",
+          "AMD",
+          "AME",
+          "AMGN",
+          "AMP",
+          "AMT",
+          "AMZN",
+          "ANET",
+          "AON",
+          "AOS",
+          "APA",
+          "APD",
+          "APH",
+          "APO",
+          "APTV",
+          "ARE",
+          "ATO",
+          "AVGO",
+          "AVY",
+          "AWK",
+          "AXON",
+          "AXP",
+          "AZO",
+          "BA",
+          "BAC",
+          "BALL",
+          "BAX",
+          "BBY",
+          "BDX",
+          "BEN",
+          "BF-B",
+          "BG",
+          "BIIB",
+          "BKNG",
+          "BKR",
+          "BLDR",
+          "BLK",
+          "BMY",
+          "BR",
+          "BRK-B",
+          "BRO",
+          "BSX",
+          "BX",
+          "BXP",
+          "C",
+          "CAG",
+          "CAH",
+          "CARR",
+          "CAT",
+          "CB",
+          "CBOE",
+          "CBRE",
+          "CCI",
+          "CCL",
+          "CDNS",
+          "CDW",
+          "CEG",
+          "CF",
+          "CFG",
+          "CHD",
+          "CHRW",
+          "CHTR",
+          "CI",
+          "CINF",
+          "CL",
+          "CLX",
+          "CMCSA",
+          "CME",
+          "CMG",
+          "CMI",
+          "CMS",
+          "CNC",
+          "CNP",
+          "COF",
+          "COIN",
+          "COO",
+          "COP",
+          "COR",
+          "COST",
+          "CPAY",
+          "CPB",
+          "CPRT",
+          "CPT",
+          "CRL",
+          "CRM",
+          "CRWD",
+          "CSCO",
+          "CSGP",
+          "CSX",
+          "CTAS",
+          "CTSH",
+          "CTVA",
+          "CVS",
+          "CVX",
+          "CZR",
+          "D",
+          "DAL",
+          "DASH",
+          "DD",
+          "DDOG",
+          "DE",
+          "DECK",
+          "DELL",
+          "DG",
+          "DGX",
+          "DHI",
+          "DHR",
+          "DIS",
+          "DLR",
+          "DLTR",
+          "DOC",
+          "DOV",
+          "DOW",
+          "DPZ",
+          "DRI",
+          "DTE",
+          "DUK",
+          "DVA",
+          "DVN",
+          "DXCM",
+          "EBAY",
+          "ECL",
+          "ED",
+          "EFX",
+          "EG",
+          "EIX",
+          "EL",
+          "ELV",
+          "EMN",
+          "EMR",
+          "ENPH",
+          "EOG",
+          "EPAM",
+          "EQIX",
+          "EQT",
+          "ERIE",
+          "ES",
+          "ESS",
+          "ETN",
+          "ETR",
+          "EVRG",
+          "EW",
+          "EXC",
+          "EXE",
+          "EXPD",
+          "EXPE",
+          "EXR",
+          "F",
+          "FANG",
+          "FAST",
+          "FCX",
+          "FDS",
+          "FDX",
+          "FE",
+          "FFIV",
+          "FICO",
+          "FIS",
+          "FITB",
+          "FOX",
+          "FOXA",
+          "FRT",
+          "FSLR",
+          "FTNT",
+          "FTV",
+          "GD",
+          "GDDY",
+          "GE",
+          "GEHC",
+          "GEN",
+          "GEV",
+          "GILD",
+          "GIS",
+          "GL",
+          "GLW",
+          "GM",
+          "GNRC",
+          "GOOG",
+          "GOOGL",
+          "GPC",
+          "GPN",
+          "GRMN",
+          "GS",
+          "GWW",
+          "HAL",
+          "HAS",
+          "HBAN",
+          "HCA",
+          "HD",
+          "HIG",
+          "HII",
+          "HLT",
+          "HON",
+          "HPE",
+          "HPQ",
+          "HRL",
+          "HSIC",
+          "HST",
+          "HSY",
+          "HUBB",
+          "HUM",
+          "HWM",
+          "IBM",
+          "ICE",
+          "IDXX",
+          "IEX",
+          "IFF",
+          "INCY",
+          "INTC",
+          "INTU",
+          "INVH",
+          "IP",
+          "IQV",
+          "IR",
+          "IRM",
+          "ISRG",
+          "IT",
+          "ITW",
+          "IVZ",
+          "J",
+          "JBHT",
+          "JBL",
+          "JCI",
+          "JKHY",
+          "JNJ",
+          "JPM",
+          "KDP",
+          "KEY",
+          "KEYS",
+          "KHC",
+          "KIM",
+          "KKR",
+          "KLAC",
+          "KMB",
+          "KMI",
+          "KMX",
+          "KO",
+          "KR",
+          "L",
+          "LDOS",
+          "LEN",
+          "LH",
+          "LHX",
+          "LII",
+          "LIN",
+          "LKQ",
+          "LLY",
+          "LMT",
+          "LNT",
+          "LOW",
+          "LRCX",
+          "LULU",
+          "LUV",
+          "LVS",
+          "LW",
+          "LYB",
+          "LYV",
+          "MA",
+          "MAA",
+          "MAR",
+          "MAS",
+          "MCD",
+          "MCHP",
+          "MCK",
+          "MCO",
+          "MDLZ",
+          "MDT",
+          "MET",
+          "META",
+          "MGM",
+          "MHK",
+          "MKC",
+          "MKTX",
+          "MLM",
+          "MMM",
+          "MNST",
+          "MO",
+          "MOH",
+          "MOS",
+          "MPC",
+          "MPWR",
+          "MRK",
+          "MRNA",
+          "MS",
+          "MSCI",
+          "MSFT",
+          "MSI",
+          "MTB",
+          "MTCH",
+          "MTD",
+          "MU",
+          "NCLH",
+          "NDAQ",
+          "NDSN",
+          "NEE",
+          "NEM",
+          "NFLX",
+          "NI",
+          "NKE",
+          "NOC",
+          "NOW",
+          "NRG",
+          "NSC",
+          "NTAP",
+          "NTRS",
+          "NUE",
+          "NVDA",
+          "NVR",
+          "NWS",
+          "NWSA",
+          "NXPI",
+          "O",
+          "ODFL",
+          "OKE",
+          "OMC",
+          "ON",
+          "ORCL",
+          "ORLY",
+          "OTIS",
+          "OXY",
+          "PANW",
+          "PAYC",
+          "PAYX",
+          "PCAR",
+          "PCG",
+          "PEG",
+          "PEP",
+          "PFE",
+          "PFG",
+          "PG",
+          "PGR",
+          "PH",
+          "PHM",
+          "PKG",
+          "PLD",
+          "PLTR",
+          "PM",
+          "PNC",
+          "PNR",
+          "PNW",
+          "PODD",
+          "POOL",
+          "PPG",
+          "PPL",
+          "PRU",
+          "PSA",
+          "PSX",
+          "PTC",
+          "PWR",
+          "PYPL",
+          "QCOM",
+          "RCL",
+          "REG",
+          "REGN",
+          "RF",
+          "RJF",
+          "RL",
+          "RMD",
+          "ROK",
+          "ROL",
+          "ROP",
+          "ROST",
+          "RSG",
+          "RTX",
+          "RVTY",
+          "SBAC",
+          "SBUX",
+          "SCHW",
+          "SHW",
+          "SJM",
+          "SLB",
+          "SMCI",
+          "SNA",
+          "SNPS",
+          "SO",
+          "SOLV",
+          "SPG",
+          "SPGI",
+          "SRE",
+          "STE",
+          "STLD",
+          "STT",
+          "STX",
+          "STZ",
+          "SW",
+          "SWK",
+          "SWKS",
+          "SYF",
+          "SYK",
+          "SYY",
+          "T",
+          "TAP",
+          "TDG",
+          "TDY",
+          "TEL",
+          "TER",
+          "TFC",
+          "TGT",
+          "TJX",
+          "TKO",
+          "TMO",
+          "TMUS",
+          "TPL",
+          "TPR",
+          "TRGP",
+          "TRMB",
+          "TROW",
+          "TRV",
+          "TSCO",
+          "TSLA",
+          "TSN",
+          "TT",
+          "TTD",
+          "TTWO",
+          "TXN",
+          "TXT",
+          "TYL",
+          "UAL",
+          "UBER",
+          "UDR",
+          "UHS",
+          "ULTA",
+          "UNH",
+          "UNP",
+          "UPS",
+          "URI",
+          "USB",
+          "V",
+          "VICI",
+          "VLO",
+          "VLTO",
+          "VMC",
+          "VRSK",
+          "VRSN",
+          "VRTX",
+          "VST",
+          "VTR",
+          "VTRS",
+          "VZ",
+          "WAB",
+          "WAT",
+          "WDAY",
+          "WDC",
+          "WEC",
+          "WELL",
+          "WFC",
+          "WM",
+          "WMB",
+          "WMT",
+          "WRB",
+          "WSM",
+          "WST",
+          "WTW",
+          "WY",
+          "WYNN",
+          "XEL",
+          "XOM",
+          "XYL",
+          "XYZ",
+          "YUM",
+          "ZBH",
+          "ZBRA",
+          "ZTS"
+        ],
+        "hits": {
+          "bollinger_breakout_20": {
+            "AEE": "sell",
+            "AME": "sell",
+            "APH": "sell",
+            "APO": "sell",
+            "BA": "sell",
+            "BF-B": "sell",
+            "BKR": "sell",
+            "BRK-B": "sell",
+            "CAT": "sell",
+            "CBOE": "buy",
+            "CCL": "sell",
+            "CF": "sell",
+            "CL": "sell",
+            "CMI": "sell",
+            "COP": "sell",
+            "CPT": "sell",
+            "CVS": "sell",
+            "CVX": "sell",
+            "DDOG": "sell",
+            "DOV": "sell",
+            "DVN": "sell",
+            "EMR": "sell",
+            "ETN": "sell",
+            "ETR": "sell",
+            "EVRG": "sell",
+            "FAST": "sell",
+            "FDX": "sell",
+            "FE": "sell",
+            "FRT": "sell",
+            "GEV": "sell",
+            "GLW": "sell",
+            "HPE": "sell",
+            "INTC": "sell",
+            "ITW": "sell",
+            "IVZ": "sell",
+            "J": "sell",
+            "JCI": "sell",
+            "LHX": "sell",
+            "LUV": "sell",
+            "MCHP": "sell",
+            "MOS": "sell",
+            "MPWR": "sell",
+            "MU": "sell",
+            "OTIS": "sell",
+            "PKG": "sell",
+            "PM": "sell",
+            "PNW": "sell",
+            "PTC": "sell",
+            "REGN": "buy",
+            "RL": "sell",
+            "ROK": "sell",
+            "SPG": "sell",
+            "STX": "sell",
+            "SW": "sell",
+            "TEL": "sell",
+            "TJX": "sell",
+            "TPL": "sell",
+            "TSLA": "sell",
+            "TT": "sell",
+            "TTD": "sell",
+            "TXT": "sell",
+            "VMC": "sell",
+            "XEL": "sell"
+          },
+          "buy_hold_equal_weight": {
+            "A": "buy",
+            "AAPL": "buy",
+            "ABBV": "buy",
+            "ABNB": "buy",
+            "ABT": "buy",
+            "ACGL": "buy",
+            "ACN": "buy",
+            "ADBE": "buy",
+            "ADI": "buy",
+            "ADM": "buy",
+            "ADP": "buy",
+            "ADSK": "buy",
+            "AEE": "buy",
+            "AEP": "buy",
+            "AFL": "buy",
+            "AIG": "buy",
+            "AIZ": "buy",
+            "AJG": "buy",
+            "AKAM": "buy",
+            "ALB": "buy",
+            "ALGN": "buy",
+            "ALL": "buy",
+            "ALLE": "buy",
+            "AMAT": "buy",
+            "AMCR": "buy",
+            "AMD": "buy",
+            "AME": "buy",
+            "AMGN": "buy",
+            "AMP": "buy",
+            "AMT": "buy",
+            "AMZN": "buy",
+            "ANET": "buy",
+            "AON": "buy",
+            "AOS": "buy",
+            "APA": "buy",
+            "APD": "buy",
+            "APH": "buy",
+            "APO": "buy",
+            "APTV": "buy",
+            "ARE": "buy",
+            "ATO": "buy",
+            "AVGO": "buy",
+            "AVY": "buy",
+            "AWK": "buy",
+            "AXON": "buy",
+            "AXP": "buy",
+            "AZO": "buy",
+            "BA": "buy",
+            "BAC": "buy",
+            "BALL": "buy",
+            "BAX": "buy",
+            "BBY": "buy",
+            "BDX": "buy",
+            "BEN": "buy",
+            "BF-B": "buy",
+            "BG": "buy",
+            "BIIB": "buy",
+            "BKNG": "buy",
+            "BKR": "buy",
+            "BLDR": "buy",
+            "BLK": "buy",
+            "BMY": "buy",
+            "BR": "buy",
+            "BRK-B": "buy",
+            "BRO": "buy",
+            "BSX": "buy",
+            "BX": "buy",
+            "BXP": "buy",
+            "C": "buy",
+            "CAG": "buy",
+            "CAH": "buy",
+            "CARR": "buy",
+            "CAT": "buy",
+            "CB": "buy",
+            "CBOE": "buy",
+            "CBRE": "buy",
+            "CCI": "buy",
+            "CCL": "buy",
+            "CDNS": "buy",
+            "CDW": "buy",
+            "CEG": "buy",
+            "CF": "buy",
+            "CFG": "buy",
+            "CHD": "buy",
+            "CHRW": "buy",
+            "CHTR": "buy",
+            "CI": "buy",
+            "CINF": "buy",
+            "CL": "buy",
+            "CLX": "buy",
+            "CMCSA": "buy",
+            "CME": "buy",
+            "CMG": "buy",
+            "CMI": "buy",
+            "CMS": "buy",
+            "CNC": "buy",
+            "CNP": "buy",
+            "COF": "buy",
+            "COIN": "buy",
+            "COO": "buy",
+            "COP": "buy",
+            "COR": "buy",
+            "COST": "buy",
+            "CPAY": "buy",
+            "CPB": "buy",
+            "CPRT": "buy",
+            "CPT": "buy",
+            "CRL": "buy",
+            "CRM": "buy",
+            "CRWD": "buy",
+            "CSCO": "buy",
+            "CSGP": "buy",
+            "CSX": "buy",
+            "CTAS": "buy",
+            "CTSH": "buy",
+            "CTVA": "buy",
+            "CVS": "buy",
+            "CVX": "buy",
+            "CZR": "buy",
+            "D": "buy",
+            "DAL": "buy",
+            "DASH": "buy",
+            "DD": "buy",
+            "DDOG": "buy",
+            "DE": "buy",
+            "DECK": "buy",
+            "DELL": "buy",
+            "DG": "buy",
+            "DGX": "buy",
+            "DHI": "buy",
+            "DHR": "buy",
+            "DIS": "buy",
+            "DLR": "buy",
+            "DLTR": "buy",
+            "DOC": "buy",
+            "DOV": "buy",
+            "DOW": "buy",
+            "DPZ": "buy",
+            "DRI": "buy",
+            "DTE": "buy",
+            "DUK": "buy",
+            "DVA": "buy",
+            "DVN": "buy",
+            "DXCM": "buy",
+            "EBAY": "buy",
+            "ECL": "buy",
+            "ED": "buy",
+            "EFX": "buy",
+            "EG": "buy",
+            "EIX": "buy",
+            "EL": "buy",
+            "ELV": "buy",
+            "EMN": "buy",
+            "EMR": "buy",
+            "ENPH": "buy",
+            "EOG": "buy",
+            "EPAM": "buy",
+            "EQIX": "buy",
+            "EQT": "buy",
+            "ERIE": "buy",
+            "ES": "buy",
+            "ESS": "buy",
+            "ETN": "buy",
+            "ETR": "buy",
+            "EVRG": "buy",
+            "EW": "buy",
+            "EXC": "buy",
+            "EXE": "buy",
+            "EXPD": "buy",
+            "EXPE": "buy",
+            "EXR": "buy",
+            "F": "buy",
+            "FANG": "buy",
+            "FAST": "buy",
+            "FCX": "buy",
+            "FDS": "buy",
+            "FDX": "buy",
+            "FE": "buy",
+            "FFIV": "buy",
+            "FICO": "buy",
+            "FIS": "buy",
+            "FITB": "buy",
+            "FOX": "buy",
+            "FOXA": "buy",
+            "FRT": "buy",
+            "FSLR": "buy",
+            "FTNT": "buy",
+            "FTV": "buy",
+            "GD": "buy",
+            "GDDY": "buy",
+            "GE": "buy",
+            "GEHC": "buy",
+            "GEN": "buy",
+            "GEV": "buy",
+            "GILD": "buy",
+            "GIS": "buy",
+            "GL": "buy",
+            "GLW": "buy",
+            "GM": "buy",
+            "GNRC": "buy",
+            "GOOG": "buy",
+            "GOOGL": "buy",
+            "GPC": "buy",
+            "GPN": "buy",
+            "GRMN": "buy",
+            "GS": "buy",
+            "GWW": "buy",
+            "HAL": "buy",
+            "HAS": "buy",
+            "HBAN": "buy",
+            "HCA": "buy",
+            "HD": "buy",
+            "HIG": "buy",
+            "HII": "buy",
+            "HLT": "buy",
+            "HON": "buy",
+            "HPE": "buy",
+            "HPQ": "buy",
+            "HRL": "buy",
+            "HSIC": "buy",
+            "HST": "buy",
+            "HSY": "buy",
+            "HUBB": "buy",
+            "HUM": "buy",
+            "HWM": "buy",
+            "IBM": "buy",
+            "ICE": "buy",
+            "IDXX": "buy",
+            "IEX": "buy",
+            "IFF": "buy",
+            "INCY": "buy",
+            "INTC": "buy",
+            "INTU": "buy",
+            "INVH": "buy",
+            "IP": "buy",
+            "IQV": "buy",
+            "IR": "buy",
+            "IRM": "buy",
+            "ISRG": "buy",
+            "IT": "buy",
+            "ITW": "buy",
+            "IVZ": "buy",
+            "J": "buy",
+            "JBHT": "buy",
+            "JBL": "buy",
+            "JCI": "buy",
+            "JKHY": "buy",
+            "JNJ": "buy",
+            "JPM": "buy",
+            "KDP": "buy",
+            "KEY": "buy",
+            "KEYS": "buy",
+            "KHC": "buy",
+            "KIM": "buy",
+            "KKR": "buy",
+            "KLAC": "buy",
+            "KMB": "buy",
+            "KMI": "buy",
+            "KMX": "buy",
+            "KO": "buy",
+            "KR": "buy",
+            "L": "buy",
+            "LDOS": "buy",
+            "LEN": "buy",
+            "LH": "buy",
+            "LHX": "buy",
+            "LII": "buy",
+            "LIN": "buy",
+            "LKQ": "buy",
+            "LLY": "buy",
+            "LMT": "buy",
+            "LNT": "buy",
+            "LOW": "buy",
+            "LRCX": "buy",
+            "LULU": "buy",
+            "LUV": "buy",
+            "LVS": "buy",
+            "LW": "buy",
+            "LYB": "buy",
+            "LYV": "buy",
+            "MA": "buy",
+            "MAA": "buy",
+            "MAR": "buy",
+            "MAS": "buy",
+            "MCD": "buy",
+            "MCHP": "buy",
+            "MCK": "buy",
+            "MCO": "buy",
+            "MDLZ": "buy",
+            "MDT": "buy",
+            "MET": "buy",
+            "META": "buy",
+            "MGM": "buy",
+            "MHK": "buy",
+            "MKC": "buy",
+            "MKTX": "buy",
+            "MLM": "buy",
+            "MMM": "buy",
+            "MNST": "buy",
+            "MO": "buy",
+            "MOH": "buy",
+            "MOS": "buy",
+            "MPC": "buy",
+            "MPWR": "buy",
+            "MRK": "buy",
+            "MRNA": "buy",
+            "MS": "buy",
+            "MSCI": "buy",
+            "MSFT": "buy",
+            "MSI": "buy",
+            "MTB": "buy",
+            "MTCH": "buy",
+            "MTD": "buy",
+            "MU": "buy",
+            "NCLH": "buy",
+            "NDAQ": "buy",
+            "NDSN": "buy",
+            "NEE": "buy",
+            "NEM": "buy",
+            "NFLX": "buy",
+            "NI": "buy",
+            "NKE": "buy",
+            "NOC": "buy",
+            "NOW": "buy",
+            "NRG": "buy",
+            "NSC": "buy",
+            "NTAP": "buy",
+            "NTRS": "buy",
+            "NUE": "buy",
+            "NVDA": "buy",
+            "NVR": "buy",
+            "NWS": "buy",
+            "NWSA": "buy",
+            "NXPI": "buy",
+            "O": "buy",
+            "ODFL": "buy",
+            "OKE": "buy",
+            "OMC": "buy",
+            "ON": "buy",
+            "ORCL": "buy",
+            "ORLY": "buy",
+            "OTIS": "buy",
+            "OXY": "buy",
+            "PANW": "buy",
+            "PAYC": "buy",
+            "PAYX": "buy",
+            "PCAR": "buy",
+            "PCG": "buy",
+            "PEG": "buy",
+            "PEP": "buy",
+            "PFE": "buy",
+            "PFG": "buy",
+            "PG": "buy",
+            "PGR": "buy",
+            "PH": "buy",
+            "PHM": "buy",
+            "PKG": "buy",
+            "PLD": "buy",
+            "PLTR": "buy",
+            "PM": "buy",
+            "PNC": "buy",
+            "PNR": "buy",
+            "PNW": "buy",
+            "PODD": "buy",
+            "POOL": "buy",
+            "PPG": "buy",
+            "PPL": "buy",
+            "PRU": "buy",
+            "PSA": "buy",
+            "PSX": "buy",
+            "PTC": "buy",
+            "PWR": "buy",
+            "PYPL": "buy",
+            "QCOM": "buy",
+            "RCL": "buy",
+            "REG": "buy",
+            "REGN": "buy",
+            "RF": "buy",
+            "RJF": "buy",
+            "RL": "buy",
+            "RMD": "buy",
+            "ROK": "buy",
+            "ROL": "buy",
+            "ROP": "buy",
+            "ROST": "buy",
+            "RSG": "buy",
+            "RTX": "buy",
+            "RVTY": "buy",
+            "SBAC": "buy",
+            "SBUX": "buy",
+            "SCHW": "buy",
+            "SHW": "buy",
+            "SJM": "buy",
+            "SLB": "buy",
+            "SMCI": "buy",
+            "SNA": "buy",
+            "SNPS": "buy",
+            "SO": "buy",
+            "SOLV": "buy",
+            "SPG": "buy",
+            "SPGI": "buy",
+            "SRE": "buy",
+            "STE": "buy",
+            "STLD": "buy",
+            "STT": "buy",
+            "STX": "buy",
+            "STZ": "buy",
+            "SW": "buy",
+            "SWK": "buy",
+            "SWKS": "buy",
+            "SYF": "buy",
+            "SYK": "buy",
+            "SYY": "buy",
+            "T": "buy",
+            "TAP": "buy",
+            "TDG": "buy",
+            "TDY": "buy",
+            "TEL": "buy",
+            "TER": "buy",
+            "TFC": "buy",
+            "TGT": "buy",
+            "TJX": "buy",
+            "TKO": "buy",
+            "TMO": "buy",
+            "TMUS": "buy",
+            "TPL": "buy",
+            "TPR": "buy",
+            "TRGP": "buy",
+            "TRMB": "buy",
+            "TROW": "buy",
+            "TRV": "buy",
+            "TSCO": "buy",
+            "TSLA": "buy",
+            "TSN": "buy",
+            "TT": "buy",
+            "TTD": "buy",
+            "TTWO": "buy",
+            "TXN": "buy",
+            "TXT": "buy",
+            "TYL": "buy",
+            "UAL": "buy",
+            "UBER": "buy",
+            "UDR": "buy",
+            "UHS": "buy",
+            "ULTA": "buy",
+            "UNH": "buy",
+            "UNP": "buy",
+            "UPS": "buy",
+            "URI": "buy",
+            "USB": "buy",
+            "V": "buy",
+            "VICI": "buy",
+            "VLO": "buy",
+            "VLTO": "buy",
+            "VMC": "buy",
+            "VRSK": "buy",
+            "VRSN": "buy",
+            "VRTX": "buy",
+            "VST": "buy",
+            "VTR": "buy",
+            "VTRS": "buy",
+            "VZ": "buy",
+            "WAB": "buy",
+            "WAT": "buy",
+            "WDAY": "buy",
+            "WDC": "buy",
+            "WEC": "buy",
+            "WELL": "buy",
+            "WFC": "buy",
+            "WM": "buy",
+            "WMB": "buy",
+            "WMT": "buy",
+            "WRB": "buy",
+            "WSM": "buy",
+            "WST": "buy",
+            "WTW": "buy",
+            "WY": "buy",
+            "WYNN": "buy",
+            "XEL": "buy",
+            "XOM": "buy",
+            "XYL": "buy",
+            "XYZ": "buy",
+            "YUM": "buy",
+            "ZBH": "buy",
+            "ZBRA": "buy",
+            "ZTS": "buy"
+          },
+          "ema_rsi_fixed": {
+            "CRM": "sell",
+            "CTVA": "sell",
+            "DE": "buy",
+            "FFIV": "buy",
+            "HAS": "buy",
+            "NOW": "sell",
+            "OKE": "buy",
+            "PLTR": "buy",
+            "SRE": "buy",
+            "WSM": "sell"
+          },
+          "genetic_frozen": {
+            "CCI": "buy",
+            "HBAN": "sell",
+            "INCY": "buy",
+            "MCO": "buy",
+            "NOW": "sell",
+            "PFE": "buy",
+            "ROL": "buy",
+            "ROST": "sell",
+            "SBAC": "buy",
+            "SOLV": "buy",
+            "TSCO": "sell",
+            "WSM": "sell",
+            "ZTS": "buy"
+          },
+          "macd_12_26_9": {
+            "APA": "sell",
+            "BBY": "sell",
+            "DRI": "sell",
+            "ECL": "sell",
+            "EOG": "sell",
+            "ETR": "sell",
+            "FDX": "sell",
+            "GPN": "sell",
+            "GS": "sell",
+            "GWW": "buy",
+            "HSY": "buy",
+            "ITW": "sell",
+            "KKR": "sell",
+            "LIN": "sell",
+            "LOW": "sell",
+            "MCO": "buy",
+            "PG": "buy",
+            "QCOM": "sell",
+            "REG": "buy",
+            "RL": "sell",
+            "SJM": "buy",
+            "SOLV": "buy",
+            "SPGI": "buy",
+            "TMUS": "sell",
+            "VMC": "sell"
+          },
+          "rsi_reversion_14": {
+            "ABNB": "sell",
+            "AON": "sell",
+            "AXON": "sell",
+            "CBRE": "sell",
+            "CMCSA": "sell",
+            "CPB": "sell",
+            "CZR": "sell",
+            "DASH": "sell",
+            "KHC": "sell",
+            "MCO": "sell",
+            "META": "sell",
+            "MNST": "sell",
+            "ZTS": "sell"
+          },
+          "turtle_20_10_long": {
+            "AIG": "sell",
+            "ARE": "sell",
+            "AWK": "buy",
+            "AXON": "buy",
+            "CBOE": "buy",
+            "CFG": "sell",
+            "CHTR": "buy",
+            "DECK": "sell",
+            "DIS": "buy",
+            "HBAN": "sell",
+            "KEY": "sell",
+            "LULU": "sell",
+            "LYB": "sell",
+            "MTB": "sell",
+            "NOW": "sell",
+            "ORCL": "sell",
+            "PNC": "sell",
+            "REGN": "buy",
+            "ROST": "sell",
+            "TKO": "buy",
+            "TSCO": "sell",
+            "WSM": "sell"
+          },
+          "turtle_55_20_long": {
+            "ARE": "sell",
+            "AWK": "buy",
+            "CBOE": "buy",
+            "CFG": "sell",
+            "CHTR": "buy",
+            "DECK": "sell",
+            "DIS": "buy",
+            "HBAN": "sell",
+            "KEY": "sell",
+            "LULU": "sell",
+            "LYB": "sell",
+            "MTB": "sell",
+            "NOW": "sell",
+            "ORCL": "sell",
+            "PNC": "sell",
+            "REGN": "buy",
+            "ROST": "sell",
+            "TKO": "buy",
+            "TSCO": "sell",
+            "WSM": "sell"
+          }
+        }
+      },
+      "ticker_coverage_pct": 96.62,
+      "total": 503,
+      "unfilled_pending_buys_missing_bar": [],
+      "verified_price_source_aliases": {
+        "BK": "BNY",
+        "FI": "FISV",
+        "MMC": "MRSH",
+        "PSKY": "SKYD"
+      }
     }
   ],
   "currency": "USD",
   "engine": "classic_sp500_next_open_v2",
   "first_session": "2026-10-12",
   "initial_capital": 100000,
-  "last_session": "2026-12-04",
+  "last_session": "2026-12-07",
   "late_recorded_sessions": [
     "2026-10-19",
     "2026-10-20"
