@@ -394,15 +394,19 @@ test("Previously reviewed 26 companies retain independent market closes; HIMS ca
  assert.equal(doc.official_documents.records.NVDA.filter(x=>doc.official_document_types[x.drive_id]==="presentation").length,46);
  for(const row of doc.records.filter(r=>!["HIMS","NVDA"].includes(r.ticker))){
   assert.ok(row.currentClose>0,row.ticker);
-  assert.equal(row.currentCloseDate,"2026-12-04");
-  assert.equal(row.priceReviewedDate,"2026-12-06");
-  assert.equal(row.nextEarningsReviewedDate,"2026-12-06");
+  const closeDate=row.ticker==="ADBE"?"2026-12-07":"2026-12-04";
+  const reviewDate=row.ticker==="ADBE"?"2026-12-08":"2026-12-06";
+  assert.equal(row.currentCloseDate,closeDate);
+  assert.equal(row.priceReviewedDate,reviewDate);
+  assert.equal(row.nextEarningsReviewedDate,reviewDate);
   assert.ok(row.nextEarningsDate>=row.nextEarningsReviewedDate&&row.nextEarningsSource&&row.currentCloseSource,row.ticker);
   const html=publicThesisTableRows([{issuer:row,screen:null}],records,new Map(),null);
   assert.match(html,/class="thesis-close"/,row.ticker);
-  assert.match(html,/Cierre 2026-12-04/,row.ticker);
+  assert.ok(html.includes("Cierre "+closeDate),row.ticker);
   assert.doesNotMatch(html,/N\/D · ver ticker/,row.ticker);
  }
+ assert.equal(records.get("ADBE").currentClose,214.91);
+ assert.match(records.get("ADBE").valuationStatus,/BAJO REVISIÓN/);
  assert.equal(records.get("ZEG.L").currentClose,17.98);
  assert.equal(records.get("ZEG.L").currentCloseCurrency,"GBP");
  const msft=records.get("MSFT"),rows=[{issuer:msft,screen:null}];
