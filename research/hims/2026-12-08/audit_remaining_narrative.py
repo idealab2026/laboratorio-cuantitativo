@@ -99,7 +99,7 @@ def audit_remaining(package, model_root, lines, check):
     lit(157,"64,806",calc(p26["general_admin_musd"]-f("ga_personnel")-f("ga_sbc"),fp,{"operands":["ga_personnel","ga_sbc","figure_source_inputs.json:2026Q3/general_admin_musd"]},"ga_other","G&A less employee compensation and SBC"))
     lit(245,"238,9",fact("assets_not_in_service"));lit(307,"433,3",fact("rpa_proceeds"))
     for raw,k in [("193,4","lease_liabilities"),("1.077,3","contractual_commitments"),("607,0","commitments_next_12m")]:lit(311,raw,fact(k))
-    batch(66,{1:fact("ro_monthly"),2:fact("ro_annual")});batch(86,{3:fact("ro_intro"),4:fact("ro_monthly"),5:fact("ro_annual")})
+    batch(66,{1:fact("ro_monthly"),2:fact("ro_annual")});batch(86,{4:fact("ro_intro"),5:fact("ro_monthly"),6:fact("ro_annual")})
     batch(317,{2:sp("Base","revenue_2026",1,"USD millions"),3:sp("Base","growth",100,"percent",0),5:sp("Base","growth",100,"percent",4),6:yr(2031),7:sp("Base","ebit_margin",100,"percent",0),8:sp("Base","ebit_margin",100,"percent",4),9:sp("Bull","revenue_2026",1,"USD millions"),10:sp("Bull","growth",100,"percent",0),11:sp("Bull","growth",100,"percent",4),12:sp("Bull","ebit_margin",100,"percent",4)})
     batch(328,{1:bs("refinance_debt"),2:sc("Base","new_debt_2031"),3:sc("Bull","new_debt_2031")})
     fr=rows(Q+"qa10_candidate_financing_rate_sensitivity.csv");aw=rows(Q+"future_award_issue_price_sensitivity.csv")
