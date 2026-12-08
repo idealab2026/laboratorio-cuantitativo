@@ -1,13 +1,13 @@
 {
-  "checked_at_utc": "2026-12-08T14:36:56.150296Z",
+  "checked_at_utc": "2026-12-08T14:49:41.226758Z",
   "gs_lanes": {
     "GS-01": {
       "fills": 19,
-      "status": "settled_native_paper"
+      "status": "already_settled"
     },
     "GS-02": {
       "fills": 20,
-      "status": "settled_native_paper"
+      "status": "already_settled"
     },
     "GS-03": {
       "fills": 12,
@@ -19,7 +19,7 @@
     },
     "GS-05": {
       "fills": 18,
-      "status": "settled_native_paper"
+      "status": "already_settled"
     },
     "GS-SPY": {
       "fills": 1,
@@ -34,14 +34,12 @@
   "previous_session": "2026-12-07",
   "quote_budget": {
     "hard_symbol_limit": 250,
-    "missing_symbols": [
-      "BG"
-    ],
-    "observed_symbols": 94,
+    "missing_symbols": [],
+    "observed_symbols": 48,
     "omitted_algorithm_lanes": {},
-    "requested_symbols": 95
+    "requested_symbols": 48
   },
-  "run_id": 48083122003,
+  "run_id": 48085656152,
   "schema": "midas.operational_clock.v1",
   "session": "2026-12-08",
   "settlement": "native_forward_010_through_027_037_through_044",
@@ -835,7 +833,7 @@
         "session": "2026-12-08",
         "source_commit": "4a715cb6a2c720966f4d3fd8a985b406522e4e0f"
       },
-      "native_settlement": "settled_native_paper",
+      "native_settlement": "already_settled",
       "observed": 15,
       "orders": [
         {
