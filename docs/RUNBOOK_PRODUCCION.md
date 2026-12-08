@@ -325,3 +325,26 @@ Comprobar después los libros publicados: una valoración recuperada conserva
 las pausas y no acredita ventas no observadas. Completar estas correcciones
 antes del primer plan congelado de la nueva sesión; nunca sustituir un plan
 válido ni reconstruir cotizaciones de apertura o precierre a posteriori.
+
+
+## Política de ejecución paper contemporánea — decisión 08/12/2026
+
+La competición activa no admite nuevas compraventas reconstruidas al cierre con
+precios OHLC históricos. Las señales deben quedar fijadas antes de su ventana de
+ejecución y los fills paper se registran con cotizaciones verificadas disponibles
+en esa ventana, incluyendo costes, hora y trazabilidad. Si no hay observación
+válida, no se inventa el fill ni se contabiliza después como si hubiese ocurrido.
+
+Se retiran de la competición activa las nueve carteras Weekly ML de liquidación
+diferida (IL-028 a IL-036). Su ledger `weekly_ml_state/ledger.json` queda
+congelado en su último cierre publicado (04/12/2026). Las instrucciones todavía
+pendientes en dicho archivo se conservan como evidencia y quedan sin efecto
+operativo. No se transfieren operaciones, NAV ni rentabilidad a otros libros.
+
+El workflow semanal conserva el entrenamiento, los forecasts congelados y su
+evaluación diagnóstica. No modifica el ledger de liquidación diferida. Las nueve
+carteras IL-019 a IL-027 conservan su propio ledger y su ejecución paper observada.
+El uso de OHLC para entrenamiento, evaluación y valoración contable de
+posiciones existentes no equivale a simular nuevos fills con información posterior.
+La exclusión de la cohorte diferida no certifica por sí sola el resto de motores;
+cada mecanismo de ejecución debe verificarse por separado.
