@@ -53,6 +53,20 @@ def load_thesis_framework() -> dict[str, Any]:
     sub = framework.get("subsections")
     if not isinstance(sub, dict) or set(sub) != set(section_ids) or any(not isinstance(items, list) or not items or len(set(items)) != len(items) or any(not isinstance(s, str) or not s.strip() for s in items) for items in sub.values()):
         raise ValueError("Invalid canonical thesis subheadings")
+    for kind in ("charts", "tables"):
+        rows = framework.get(kind)
+        if not isinstance(rows, list) or not rows or any(not isinstance(row, list) or len(row) != 6 for row in rows):
+            raise ValueError("Invalid canonical " + kind + " catalogue")
+        if len({row[0] for row in rows}) != len(rows):
+            raise ValueError("Duplicate canonical " + kind + " ID")
+        for cid, section, title, subsection, spec, scope in rows:
+            if not all(isinstance(value, str) and value.strip() for value in (cid, section, title, subsection, scope)) or section not in sub or subsection not in sub[section]:
+                raise ValueError("Invalid canonical " + kind + " location")
+            if kind == "tables":
+                if not isinstance(spec, list) or not spec or any(not isinstance(column, str) or not column.strip() for column in spec) or len(set(spec)) != len(spec):
+                    raise ValueError("Invalid canonical table columns")
+            elif not isinstance(spec, str) or not spec.strip():
+                raise ValueError("Invalid canonical chart format")
     return framework
 
 
@@ -354,26 +368,39 @@ class Audit:
             self.fail(ticker, "G05: required thesis chapters absent or out of order")
         if coverage.get("subsections") != framework["subsections"]:
             self.fail(ticker, "G05: required thesis subheadings absent or out of order")
-        charts = coverage.get("charts")
-        expected = [chart[0] for chart in framework["charts"]]
-        if not isinstance(charts, list) or [chart.get("id") for chart in charts if isinstance(chart, dict)] != expected or any(not isinstance(chart, dict) for chart in charts):
-            self.fail(ticker, "G05: required chart catalogue missing, duplicated or out of order")
-            return
         def evidence(value: Any) -> bool:
             return isinstance(value, list) and bool(value) and all(_nonempty(item) for item in value)
-        for chart in charts:
-            cid = chart["id"]
-            if chart.get("status") == "rendered":
-                if not all(_nonempty(chart.get(key)) for key in ("web_locator", "pdf_locator")) or not evidence(chart.get("source_refs")):
-                    self.fail(ticker, f"G05: chart {cid} requires web/PDF locators and data references")
-            elif chart.get("status") == "owner_exception":
-                approval = chart.get("owner_approval")
-                if not _nonempty(chart.get("reason")) or not _nonempty(approval) or not evidence(chart.get("source_refs")):
-                    self.fail(ticker, f"G05: chart {cid} exception requires express owner authorization and evidence")
-                elif not re.fullmatch(r"https://[^\s]+", approval):
-                    self.path(approval.split("#", 1)[0], ticker)
-            else:
-                self.fail(ticker, f"G05: required chart {cid} unresolved; no certification")
+        for kind, singular in (("tables", "table"), ("charts", "chart")):
+            expected = {row[0]: row for row in framework[kind]}
+            supplied = coverage.get(kind)
+            if not isinstance(supplied, list) or any(not isinstance(row, dict) or not _nonempty(row.get("id")) for row in supplied):
+                self.fail(ticker, f"G05: required {singular} catalogue missing or invalid")
+                continue
+            ids = [row["id"] for row in supplied]
+            if len(set(ids)) != len(ids) or [cid for cid in ids if cid in expected] != list(expected):
+                self.fail(ticker, f"G05: required {singular} catalogue missing, duplicated or out of order")
+                continue
+            for item in supplied:
+                cid = item["id"]
+                required = expected.get(cid)
+                section, subsection = item.get("section"), item.get("subsection")
+                if not isinstance(section, str) or section not in framework["subsections"] or subsection not in framework["subsections"][section] or (required is not None and (section, subsection) != (required[1], required[3])):
+                    self.fail(ticker, f"G05: {singular} {cid} has incorrect chapter or subsection")
+                if item.get("status") == "rendered":
+                    if not all(_nonempty(item.get(key)) for key in ("web_locator", "pdf_locator")) or not evidence(item.get("source_refs")):
+                        self.fail(ticker, f"G05: {singular} {cid} requires web/PDF locators and data references")
+                    if kind == "tables":
+                        columns = item.get("columns")
+                        if not evidence(columns) or len(set(columns)) != len(columns) or (required is not None and any(column not in columns for column in required[4])):
+                            self.fail(ticker, f"G05: table {cid} lacks required columns")
+                elif item.get("status") == "owner_exception" and required is not None:
+                    approval = item.get("owner_approval")
+                    if not _nonempty(item.get("reason")) or not _nonempty(approval) or not evidence(item.get("source_refs")):
+                        self.fail(ticker, f"G05: {singular} {cid} exception requires express owner authorization and evidence")
+                    elif not re.fullmatch(r"https://[^\s]+", approval):
+                        self.path(approval.split("#", 1)[0], ticker)
+                else:
+                    self.fail(ticker, f"G05: required {singular} {cid} unresolved; no certification")
 
     def quality(self, ticker: str, source: str, quality: Any, registry_hash: str, coverage_hash: str) -> None:
         if not isinstance(quality, dict):
