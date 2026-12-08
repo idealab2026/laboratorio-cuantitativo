@@ -471,13 +471,37 @@ El escenario bajista de continuidad y el estrés de pérdida total se separan si
 
 Distinguir precio futuro, valor presente, retorno anual y pérdida acumulada. Conservar la fecha de referencia del modelo aunque el tablero muestre un cierre posterior. Citar las fechas y el número de años efectivo en cada cálculo de rentabilidad. Los umbrales de entrada son resultados condicionados al escenario, no garantías.
 
-## 5. Presentación
+## 5. Estándar editorial y visual obligatorio · 2026-12-08.1
 
-Usar prosa profesional y directa, encabezados consistentes, unidades visibles, redondeo homogéneo y tablas que permitan comparar. Los gráficos deben aportar información, partir de datos trazables y declarar unidad, período, fuente y transformación. No fabricar imágenes de gráficos para representar cifras exactas.
+La tesis es un único informe vigente; la identidad visual de MIDAS se aplica en todas las empresas, sin alterar sus datos, modelos ni dictámenes. El catálogo de epígrafes, tablas y gráficas conserva su versión analítica. La revisión editorial es transversal e independiente.
 
-Mantener la identidad institucional, tipografía legible, contraste, texto narrativo justificado cuando el formato lo permita, tablas sin cortes que oculten datos y enlaces funcionales. El número de páginas no es objetivo ni límite de la investigación. No sacrificar evidencia por compactar ni duplicar el mismo contenido para aparentar profundidad.
+### Identidad institucional
 
-No incluir en el cuerpo etiquetas internas de auditoría, instrucciones a agentes o logs. Las reservas analíticas sí deben aparecer donde afecten a la decisión. Los identificadores de fuente y cálculo pueden usarse como referencias legibles.
+Azul marino #0B2447 y #193F65, acento dorado #AA8544, fondo blanco y grises azulados. Verde y rojo únicamente con significado financiero; leyendas y etiquetas no dependen solo del color.
+
+### Tipografía y composición
+
+Párrafos narrativos siempre justificados, última línea a la izquierda; jerarquía clara, márgenes y espaciado uniformes. Títulos, tablas y etiquetas mantienen alineación semántica. Evitar encabezados huérfanos y texto sin estructura.
+
+### Tablas de datos
+
+Markdown GFM válido: encabezado, separador de tres guiones por columna, filas de igual anchura; sin tuberías visibles ni datos truncados. Cabecera azul, detalle dorado, filas alternas suaves, cifras comparables alineadas y unidades visibles. Web: desplazamiento horizontal solo en tablas. PDF: paneles de hasta cinco columnas, claves y cabeceras repetidas, saltos entre filas.
+
+### Gráficas y Sankey
+
+SVG reales trazables e insertados como imágenes en su subepígrafe. Archivos locales versionados; mismas figuras en GitHub, web y PDF. Título, leyenda, período, unidades, fuente y límites; sin referencias vacías, ejes solapados, leyendas cortadas ni ancho cuantitativo inventado.
+
+### Control de publicación G05
+
+Revisar Markdown renderizado, navegador de escritorio y móvil, y todas las páginas del PDF generado. Verificar tablas, gráficos, enlaces, márgenes, legibilidad, cortes y paridad. Conservar evidencia visual y hashes; un test de presencia no equivale a revisión visual.
+
+#### Contrato de archivos y renderizado
+
+- Fuente maestra Markdown con tablas GitHub Flavored Markdown (GFM). Toda tabla, incluida una tabla recuperada de otro formato, empieza en un bloque independiente, con encabezado, línea separadora de tres guiones por columna, filas del mismo número de celdas y pipes literales escapados. No truncar filas o columnas, no introducir celdas ni separadores como datos. Tablas de más de cinco columnas se presentan completas en web y por paneles de hasta cinco columnas en PDF, repitiendo las claves y manteniendo todos los datos. No partir una fila salvo imposibilidad material que deba resolverse editorialmente. Las unidades y períodos se explicitan; enlaces largos se envuelven sin recortes.
+- Cada panel gráfico se conserva como SVG local versionado con viewBox y dimensiones intrínsecas, título/alternativa, datos y pie. En GitHub el Markdown usa `![Título](figures/identificador.svg)` (no solo enlace a HTML). No se emplean capturas de gráficas ajenas como sustituto de datos. El informe institucional migrado incorpora exactamente estos SVG por ruta en `framework_figures` (mapa ruta → contenido SVG); el renderizador los resuelve como imágenes autocontenidas y falla si falta un activo. En conjuntos de varios paneles se conserva cada uno en su ubicación y se puede imprimir por separado. Sin descargas remotas necesarias para ver o imprimir una figura.
+- Párrafos de narrativa justificados siempre en las representaciones propias web y PDF; GitHub controla su propio CSS y no se puede obligar a justificar allí. En tablas, texto a izquierda, cifras comparables a derecha; no justificar títulos, rótulos ni celdas. A4 con márgenes consistentes, paginación, cabeceras repetidas, control de viudas/huérfanas. La legibilidad prima sobre el número de páginas. No reducir texto indiscriminadamente para encajar. Usar notas y subtítulos de capítulo, no bloques de versiones superadas.
+- La vista de revisión, la web y el PDF comparten fuente y datos/figuras. En cada entrega comprobar dimensiones y legibilidad de SVG, cabeceras y filas visibles, ausencia de barras de tubería, desbordes horizontales de página y recortes, y equivalencia de texto y números. Guardar previsualización PDF real y capturas representativas más revisión visual de todas sus páginas. No afirmar que una figura está bien renderizada solo porque existe un elemento SVG. Un estado de autor no ratifica G05.
+- En `editorial_review` del acta de calidad G05 se registran versión editorial exacta, un revisor independiente, los ocho controles `markdown_tables`, `figures_visible`, `justified_prose`, `navy_gold`, `responsive_web`, `pdf_pagination`, `web_pdf_parity` y `visual_review` y referencias de evidencia, incluyendo HTML, PDF y revisión/capturas asociados a la edición exacta. La validación automática verifica que la declaración exista y el formato de la fuente; no sustituye al examen visual ni a la verificación económica.
 
 ## 6. Migración de tesis existentes
 

@@ -1587,3 +1587,9 @@ a.thesis-issuer-identity:hover .thesis-issuer-name{text-decoration:underline}
 #method-thesis-framework .framework-deliverables li{padding:4px 0 7px;font-size:.81rem;line-height:1.45}
 #method-thesis-framework .framework-deliverables small{display:block;color:#607185;font-size:.76rem;overflow-wrap:anywhere}
 @media(max-width:700px){#method-thesis-framework .framework-chapters>li{padding:10px 12px}}
+
+#method-thesis-framework .framework-editorial{border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:8px;background:#fff;margin:14px 0 18px;padding:14px 18px}
+#method-thesis-framework .framework-editorial h3{margin:0 0 8px;color:var(--navy);font-size:1.05rem}
+#method-thesis-framework .framework-editorial ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+#method-thesis-framework .framework-editorial li{border-top:1px solid var(--line);padding-top:8px;font-size:.86rem}
+#method-thesis-framework .framework-editorial p{margin:3px 0;color:var(--text);font-size:.82rem;line-height:1.5;text-align:justify;text-align-last:left}

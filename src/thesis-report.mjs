@@ -1,5 +1,5 @@
 import {renderThesisDocumentArchive,valuationHorizonYears,isValuationUnderReview} from "./public-theses.mjs?v=abb588e74ed9";
-import {renderCanonicalSource,renderExplanatoryCharts,renderFocusList} from "./thesis-insights.mjs?v=c940f7f2659e";
+import {renderCanonicalSource,renderExplanatoryCharts,renderFocusList} from "./thesis-insights.mjs?v=21cf88acbab4";
 import {renderFinancialSankey} from "./financial-sankey.mjs?v=8703c77268d8";
 /* IDEA LAB / MIDAS — one editorial renderer for every public investment thesis.
    Immutable source: data/public-theses.json. Canonical prose is only shown when
@@ -1619,6 +1619,29 @@ export const THESIS_FRAMEWORK = Object.freeze({
   ]
 });
 export const THESIS_SECTIONS=THESIS_FRAMEWORK.sections;
+export const THESIS_EDITORIAL_VERSION="2026-12-08.1";
+export const THESIS_EDITORIAL_RULES=Object.freeze([
+  [
+    "Identidad institucional",
+    "Azul marino #0B2447 y #193F65, acento dorado #AA8544, fondo blanco y grises azulados. Verde y rojo únicamente con significado financiero; leyendas y etiquetas no dependen solo del color."
+  ],
+  [
+    "Tipografía y composición",
+    "Párrafos narrativos siempre justificados, última línea a la izquierda; jerarquía clara, márgenes y espaciado uniformes. Títulos, tablas y etiquetas mantienen alineación semántica. Evitar encabezados huérfanos y texto sin estructura."
+  ],
+  [
+    "Tablas de datos",
+    "Markdown GFM válido: encabezado, separador de tres guiones por columna, filas de igual anchura; sin tuberías visibles ni datos truncados. Cabecera azul, detalle dorado, filas alternas suaves, cifras comparables alineadas y unidades visibles. Web: desplazamiento horizontal solo en tablas. PDF: paneles de hasta cinco columnas, claves y cabeceras repetidas, saltos entre filas."
+  ],
+  [
+    "Gráficas y Sankey",
+    "SVG reales trazables e insertados como imágenes en su subepígrafe. Archivos locales versionados; mismas figuras en GitHub, web y PDF. Título, leyenda, período, unidades, fuente y límites; sin referencias vacías, ejes solapados, leyendas cortadas ni ancho cuantitativo inventado."
+  ],
+  [
+    "Control de publicación G05",
+    "Revisar Markdown renderizado, navegador de escritorio y móvil, y todas las páginas del PDF generado. Verificar tablas, gráficos, enlaces, márgenes, legibilidad, cortes y paridad. Conservar evidencia visual y hashes; un test de presencia no equivale a revisión visual."
+  ]
+]);
 export function renderThesisFramework(){
  const f=THESIS_FRAMEWORK;
  const list=(kind,s,sub)=>f[kind].filter(row=>row[1]===s&&row[3]===sub).map(row=>{
@@ -1627,6 +1650,7 @@ export function renderThesisFramework(){
   return '<li data-framework-'+(table?'table':'chart')+'="'+h(id)+'"><strong>'+ (table?'Tabla · ':'Gráfica · ')+h(title)+'</strong><small>'+(table?'Columnas mínimas: '+h(spec.join(' · ')):'Formato: '+h(spec))+'</small><small>'+h(scope)+'</small></li>';
  }).join("");
  return '<section class="midas-method-section" id="method-thesis-framework" aria-labelledby="method-framework-heading"><div class="midas-method-intro"><span class="kicker">ESTRUCTURA OBLIGATORIA · '+h(f.version)+'</span><h2 id="method-framework-heading">Marco común de las tesis</h2><p>'+f.sections.length+' capítulos · '+Object.values(f.subsections).flat().length+' subepígrafes · '+f.tables.length+' tablas · '+f.charts.length+' gráficas y herramientas visuales. Catálogo mínimo; se admiten tablas y gráficas adicionales cuando la empresa lo requiera. Los cambios al mínimo necesitan autorización expresa del propietario.</p></div>'+
+ '<section class="framework-editorial" aria-label="Estándar editorial obligatorio"><h3>Estándar editorial y visual · '+h(THESIS_EDITORIAL_VERSION)+'</h3><ul>'+THESIS_EDITORIAL_RULES.map(([title,rule])=>'<li><strong>'+h(title)+'</strong><p>'+h(rule)+'</p></li>').join("")+'</ul></section>'+
  '<ol class="framework-chapters">'+f.sections.map(([s,name],i)=>'<li data-framework-section="'+h(s)+'"><h3>'+(i+1)+'. '+h(name)+'</h3><ol class="framework-subsections">'+f.subsections[s].map((sub,j)=>{
   const items=list("tables",s,sub)+list("charts",s,sub);
   return '<li data-framework-subsection="'+h(s)+'-'+(j+1)+'"><span class="framework-subtitle">'+(i+1)+'.'+(j+1)+'. '+h(sub)+'</span>'+(items?'<ul class="framework-deliverables">'+items+'</ul>':'')+'</li>';
@@ -1790,7 +1814,7 @@ function integratedSource(full,record,chunks,section){
   const source=lines.map(line=>SUMMARY_LABEL.test(line.trim())||(section==="conclusion"&&CONCLUSION_LABEL.test(line.trim()))?"":line).join("\n").trim();
   if(!source)return "";
   const content=migrated?source:currentThesisProse(record.ticker,source);
-  const rendered=migrated?content.split(/^###\s+(.+)$/gm).map((part,i)=>i%2?'<h3 class="thesis-source-subheading">'+h(part.trim())+'</h3>':part.trim()?renderCanonicalSource(part,record):"").join(""):renderCanonicalSource(content,record);
+  const rendered=migrated?content.split(/^###\s+(.+)$/gm).map((part,i)=>i%2?'<h3 class="thesis-source-subheading">'+h(part.trim())+'</h3>':part.trim()?renderCanonicalSource(part,record,full.framework_figures):"").join(""):renderCanonicalSource(content,record);
   return rendered
     .replace(/(<h[34] class="thesis-source-(?:sub)?heading">)\s*\d{1,2}[A-Z]?(?:\.\d+)?[.)]\s+/gu,"$1")
     .replace("Texto canónico editado para lectura en la web","Desarrollo de la tesis");

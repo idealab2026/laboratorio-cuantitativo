@@ -27,6 +27,8 @@ Este repositorio, `idealab2026/laboratorio-cuantitativo`, es la fuente de verdad
 
 ## Cierre
 
+- Aplicar el estándar editorial 2026-12-08.1 de Metodología a todas las tesis: narrativa justificada; azul marino y dorado; GFM válido sin límites artificiales de filas/columnas; SVG locales visibles en Markdown, web y PDF; tablas anchas por paneles de impresión con claves repetidas; revisión visual de páginas reales y evidencia en G05. No publicar una tesis con formato roto ni confundir una prueba de presencia con revisión visual.
+
 Una tarea de publicación acaba con comprobación del contenido servido, enlaces, paridad web/PDF, datos y versión; un commit o un despliegue verde por sí solos no prueban el resultado visible. Registrar dictámenes y reservas, cambios respecto a la versión anterior, evidencias de publicación y siguiente revisión analítica.
 
 Los documentos metodológicos definen requisitos. Su presencia en Git no demuestra que todos los validadores estén implementados ni que las tesis históricas ya los cumplan. Toda afirmación de automatización operativa debe apoyarse en código, pruebas y una ejecución observada.

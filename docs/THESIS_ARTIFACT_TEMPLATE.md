@@ -149,6 +149,7 @@ La ratificación debe ser secuencial y estar vinculada a contenido concreto. Un 
 | Marco común: dos Sankey, herramientas estratégicas, MOAT, alfa, tablas mínimas (incluidas las dos de dirección), gráficas, ubicación exacta, columnas, localizadores web/PDF, datos y excepciones autorizadas (`framework_coverage`) | |
 | Registro numérico y apariciones conciliados | |
 | PDF completo revisado y paridad con web | |
+| Estándar editorial 2026-12-08.1: GFM válido, SVG visibles, justificación, azul/dorado, responsive, paginación, paridad y examen visual (`editorial_review`, revisor, evidencias) | |
 | Enlaces de fuentes y descargas | |
 | Fecha, reservas y estado visibles | |
 | Navegación desde tabla a tesis | |

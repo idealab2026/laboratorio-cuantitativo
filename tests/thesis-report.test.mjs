@@ -751,3 +751,25 @@ test("A migrated thesis renders the 13 current chapters and explicit subsections
  assert.throws(()=>renderThesisReport(record,{...migrated,framework_version:"unknown"}),/Versión de marco/);
  assert.ok(!html.includes("6–7 de diciembre de 2026."),"do not append the old HIMS history to a migrated source");
 });
+
+test("editorial GFM renderer retains all 14 columns and 45 rows, with print panels",async()=>{
+ const {gfmTable}=await import("../src/thesis-source-structure.mjs");
+ const cols=Array.from({length:14},(_,i)=>"Col "+i);
+ const pipe=a=>"| "+a.join(" | ")+" |";
+ const rows=Array.from({length:45},(_,i)=>cols.map((_,j)=>"row"+i+"-cell"+j));
+ const lines=["#### Tabla ancha","",pipe(cols),pipe(cols.map(()=> "---")),...rows.map(pipe)];
+ const result=gfmTable(lines,2);
+ assert.equal(result.rows,45);assert.equal(result.next,lines.length);
+ assert.match(result.html,/thesis-gfm-print-panels/);
+ assert.ok(result.html.includes("row44-cell13"));
+ assert.ok(!result.html.includes("<td>---</td>"));
+ assert.throws(()=>gfmTable([pipe(["A","B"]),pipe(["---","---"]),pipe(["x"])],0),/fila/);
+ assert.match(gfmTable(["| A | B |","| --- | --- |","| valor \\| literal | dato |"],0).html,/valor \| literal/);
+ const {renderCanonicalSource}=await import("../src/thesis-insights.mjs");
+ const f=renderCanonicalSource("#### Figura\n\n![Panel de prueba](figures/panel.svg)",{ticker:"HIMS"},{"figures/panel.svg":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"></svg>'});
+ assert.match(f,/data:image\/svg\+xml/);
+ assert.throws(()=>renderCanonicalSource("![Panel](figures/missing.svg)",{ticker:"HIMS"},{}),/no incorporada/);
+ const {renderThesisFramework}=await import("../src/thesis-report.mjs");
+ assert.match(renderThesisFramework(),/Estándar editorial y visual/);
+ assert.match(renderThesisFramework(),/siempre justificados/);
+});
