@@ -301,3 +301,27 @@ la apertura real de destino, según XNYS. No se modifican las seis señales ya
 congeladas el 25/11 ni el NAV inicial. La sesión del 27/11 cierra a las 18:00 UTC;
 la liquidación OHLC sigue registrándose tras el cierre, sin certificar fill
 observado ni disponibilidad real de préstamo.
+
+## Dividendos durante salidas semanales pendientes — 08/12/2026
+
+Una cartera Weekly ML pausada por `unobserved_weekly_exit` sigue conservando
+sus posiciones. El motor diario puede recuperar su siguiente cierre con un
+dividendo en efectivo únicamente cuando la revisión del emisor identifica
+exactamente el importe, la fecha ex, el registro y el pago, y las posiciones
+son anteriores a la fecha ex. Los splits siguen requiriendo otro tratamiento.
+La revisión se registra en `market_data/corporate_action_reviews.json`.
+
+El dividendo y la valoración se escriben conjuntamente, con un recibo por
+cartera, símbolo y sesión. Se conserva el modelo paper de reconocimiento en
+la fecha ex; no representa un pago real anterior al día anunciado. Repetir
+el cierre no duplica el ingreso. La salida observada posterior incluye este
+ingreso en el P&L de la posición, sin volver a sumarlo al efectivo.
+
+Para recuperar el cierre del 7 de diciembre, ejecutar en `main` el workflow
+`tfg_ahp_forward_daily.yml` con `preflight_only=false` y `recover_gap=false`, y Weekly ML
+diario con `preflight_only=false` y `recover_inactive=false`. Primero deben
+estar integradas las revisiones AIZ/ADI y el soporte contable de Weekly ML.
+Comprobar después los libros publicados: una valoración recuperada conserva
+las pausas y no acredita ventas no observadas. Completar estas correcciones
+antes del primer plan congelado de la nueva sesión; nunca sustituir un plan
+válido ni reconstruir cotizaciones de apertura o precierre a posteriori.

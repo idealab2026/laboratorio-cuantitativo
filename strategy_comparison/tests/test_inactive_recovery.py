@@ -306,3 +306,98 @@ class InactiveRecoveryTests(unittest.TestCase):
             self.assertEqual(got["positions"], state["strategies"][n]["positions"])
             self.assertEqual(got["trades"], state["strategies"][n]["trades"])
             self.assertTrue(got["equity"][-1]["inactive_no_fills"])
+
+
+class ReviewedWeeklyDividendTests(unittest.TestCase):
+    def setUp(self):
+        self.day = "2026-12-07"
+        self.stamp = "2026-12-08T11:00:00+00:00"
+        self.book = {
+            "cash": 50., "nav": 250., "positions": {"ADI": {
+                "shares": 2., "entry_price": 100., "entry_fee": .2,
+                "entry_date": "2026-11-30", "signal_date": "2026-11-27"}},
+            "pending": [], "trades": [], "events": [],
+            "equity": [{"date": "2026-12-04", "nav": 250.}],
+            "paused_missing_quotes": {"date": "2026-12-04",
+                "reason": "unobserved_weekly_exit", "missing_tickers": [],
+                "missed_exit_sessions": ["2026-12-04"]}}
+        self.bars = {"ADI": {**bar(self.day), "dividend": 1.1}}
+        self.review = {"ticker": "ADI", "vendor_ex_session": self.day,
+            "kind": "cash_dividend", "currency": "USD", "amount": 1.1,
+            "issuer_ex_date": self.day, "issuer_record_date": self.day,
+            "issuer_payment_date": "2026-12-21", "announced_on": "2026-11-24",
+            "verified_on": "2026-12-08", "source_url": "https://issuer.example/dividend"}
+
+    def mark(self, **kwargs):
+        options = dict(stamp=self.stamp, identity=IDENTITY,
+                       dividend_reviews={"reviews": [self.review]})
+        options.update(kwargs)
+        return weekly_mark(self.book, self.day, self.bars, **options)
+
+    def test_exact_review_credits_once_preserving_holdings_pause_and_historical_fills(self):
+        before = copy.deepcopy(self.book)
+        self.mark()
+        self.assertAlmostEqual(self.book["cash"], 52.2)
+        self.assertAlmostEqual(self.book["nav"], 262.2)
+        self.assertEqual(self.book["positions"]["ADI"],
+                         {**before["positions"]["ADI"], "dividends": 2.2})
+        self.assertEqual(self.book["trades"], before["trades"])
+        self.assertEqual(self.book["pending"], before["pending"])
+        self.assertEqual(self.book["paused_missing_quotes"], before["paused_missing_quotes"])
+        self.assertEqual(self.book["equity"][:-1], before["equity"])
+        event = self.book["events"][0]
+        self.assertEqual(event["idempotency_key"], "weekly_cash_dividend:ADI:2026-12-07")
+        self.assertEqual(event["source_url"], self.review["source_url"])
+        self.assertEqual(event["quote_identity"], IDENTITY)
+        self.assertEqual(event["issuer_payment_date"], "2026-12-21")
+        self.assertEqual(event["recognition"], "existing_paper_ex_session_model")
+        once = copy.deepcopy(self.book)
+        with self.assertRaisesRegex(ValueError, "already recorded"):
+            self.mark()
+        self.assertEqual(self.book, once)
+
+    def test_missing_inexact_ambiguous_or_future_review_fails_without_mutation(self):
+        bad = [None, {"reviews": []}, {"reviews": [self.review, self.review]}]
+        for key, value in [("amount", 1.11), ("issuer_amount", 1.10001),
+                           ("issuer_ex_date", "2026-12-08"),
+                           ("issuer_record_date", "2026-12-08"),
+                           ("issuer_payment_date", "2026-12-06"),
+                           ("announced_on", "2026-12-09"),
+                           ("verified_on", "2026-12-09"),
+                           ("currency", "EUR"), ("source_url", "http://issuer.example")]:
+            bad.append({"reviews": [{**self.review, key: value}]})
+        before = copy.deepcopy(self.book)
+        for reviews in bad:
+            with self.subTest(reviews=reviews):
+                with self.assertRaises(ValueError):
+                    self.mark(dividend_reviews=reviews)
+                self.assertEqual(self.book, before)
+        with self.assertRaisesRegex(ValueError, "immutable"):
+            self.mark(identity={})
+        self.assertEqual(self.book, before)
+
+    def test_same_day_purchase_split_and_second_invalid_quote_cannot_credit_dividend(self):
+        self.book["positions"]["ADI"]["entry_date"] = self.day
+        before = copy.deepcopy(self.book)
+        with self.assertRaisesRegex(ValueError, "ineligible"):
+            self.mark()
+        self.assertEqual(self.book, before)
+        self.book["positions"]["ADI"]["entry_date"] = "2026-11-30"
+        self.bars["ADI"]["split"] = 2
+        before = copy.deepcopy(self.book)
+        with self.assertRaisesRegex(ValueError, "corporate action"):
+            self.mark()
+        self.assertEqual(self.book, before)
+        self.bars["ADI"]["split"] = 0
+        self.book["positions"]["MSFT"] = copy.deepcopy(self.book["positions"]["ADI"])
+        before = copy.deepcopy(self.book)
+        with self.assertRaisesRegex(ValueError, "Missing exact"):
+            self.mark()
+        self.assertEqual(self.book, before, "ADI income must roll back with any invalid held bar")
+
+    def test_partial_or_existing_dividend_receipt_cannot_be_credited_twice(self):
+        self.book["events"].append({"date": self.day, "type": "dividend", "ticker": "ADI"})
+        before = copy.deepcopy(self.book)
+        with self.assertRaisesRegex(ValueError, "already recorded"):
+            self.mark()
+        self.assertEqual(self.book, before)

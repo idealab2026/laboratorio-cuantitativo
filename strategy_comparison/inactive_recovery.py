@@ -10,7 +10,7 @@ import hashlib
 import json
 import math
 import sys
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -91,9 +91,71 @@ def reconcile_classic(state, loader, *, now, reviews=None, only_book=None,
     return updated, names
 
 
-def weekly_mark(book, day, bars, *, stamp, identity):
+def _weekly_dividend_receipt(book, ticker, day, row, *, stamp, identity, reviews):
+    """Admit one exact issuer-reviewed cash entitlement, never a trade.
+
+    This is opt-in for the paused daily book. Generic outage recovery keeps
+    rejecting corporate actions and its unchanged-cash invariant.
+    """
+    from classic_sp500.recovery import reviewed_dividend_action
+    identity_check(identity)
+    if not isinstance(reviews, dict):
+        raise ValueError("Weekly inactive corporate action needs separate review")
+    matches = [item for item in reviews.get("reviews", [])
+               if isinstance(item, dict) and item.get("ticker") == ticker
+               and item.get("vendor_ex_session") == day
+               and item.get("kind") == "cash_dividend"]
+    action = reviewed_dividend_action({"reviews": matches}, ticker, day, row["dividend"])
+    if len(matches) != 1 or action is None:
+        raise ValueError("Weekly dividend requires one exact issuer review: " + ticker)
+    try:
+        ex_day = date.fromisoformat(day)
+        recorded = datetime.fromisoformat(stamp)
+        verified = date.fromisoformat(action["verified_on"])
+        announced = date.fromisoformat(action["announced_on"])
+        paid = date.fromisoformat(action["issuer_payment_date"])
+        entry = date.fromisoformat(book["positions"][ticker]["entry_date"])
+        issuer = float(action.get("issuer_amount", row["dividend"]))
+        shares = float(book["positions"][ticker]["shares"])
+        prior_income = float(book["positions"][ticker].get("dividends", 0))
+    except (KeyError, TypeError, ValueError, OverflowError) as exc:
+        raise ValueError("Invalid weekly dividend evidence: " + ticker) from exc
+    if (recorded.tzinfo is None or recorded.utcoffset() != timedelta(0)
+            or recorded.date() < ex_day or verified > recorded.date()
+            or announced > ex_day or paid < ex_day or entry >= ex_day
+            or action.get("issuer_ex_date") != day
+            or action.get("issuer_record_date") != day
+            or issuer != row["dividend"]
+            or not all(math.isfinite(v) for v in (issuer, shares, prior_income))
+            or issuer <= 0 or shares <= 0 or prior_income < 0
+            or book.get("paused_missing_quotes", {}).get("reason") != "unobserved_weekly_exit"
+            or book.get("pending")):
+        raise ValueError("Weekly dividend evidence or held entitlement is ineligible: " + ticker)
+    key = f"weekly_cash_dividend:{ticker}:{day}"
+    if any(event.get("idempotency_key") == key
+           or (event.get("type") == "dividend" and event.get("ticker") == ticker
+               and event.get("date") == day) for event in book.get("events", [])):
+        raise ValueError("Weekly dividend already recorded without its daily mark: " + ticker)
+    amount = shares * issuer
+    if not math.isfinite(amount) or not math.isfinite(prior_income + amount):
+        raise ValueError("Invalid weekly dividend amount: " + ticker)
+    return {"date": day, "type": "dividend", "ticker": ticker,
+            "shares": shares, "amount": amount,
+            "vendor_dividend_per_share": row["dividend"],
+            "issuer_dividend_per_share": issuer,
+            "source_url": action["source_url"], "verified_on": action["verified_on"],
+            "issuer_ex_date": day, "issuer_payment_date": paid.isoformat(),
+            "idempotency_key": key, "recorded_at_utc": stamp,
+            "quote_identity": copy.deepcopy(identity),
+            "recognition": "existing_paper_ex_session_model"}
+
+
+def weekly_mark(book, day, bars, *, stamp, identity, dividend_reviews=None):
     from market_data.snapshot import normalize_bar
+    if book.get("equity") and book["equity"][-1]["date"] >= day:
+        raise ValueError("Weekly mark session already recorded or out of order")
     marks = {}
+    dividends = []
     for ticker in book["positions"]:
         raw = bars.get(ticker)
         if not isinstance(raw, dict):
@@ -121,14 +183,26 @@ def weekly_mark(book, day, bars, *, stamp, identity):
             marks[ticker] = close
         else:
             row = normalize_bar({**raw, "date": raw.get("date", day)}, day, ticker)
-            # The weekly engine has no corporate-action entitlement accounting.
-            if row["dividend"] or row["split"]:
+            if row["split"] or (row["dividend"] and dividend_reviews is None):
                 raise ValueError("Weekly inactive corporate action needs separate review")
+            if row["dividend"]:
+                dividends.append(_weekly_dividend_receipt(
+                    book, ticker, day, row, stamp=stamp, identity=identity,
+                    reviews=dividend_reviews))
             marks[ticker] = row["close"]
-    nav = float(book["cash"]) + sum(float(pos["shares"]) * marks[t]
-                                     for t, pos in book["positions"].items())
+    cash = float(book["cash"]) + sum(item["amount"] for item in dividends)
+    nav = cash + sum(float(pos["shares"]) * marks[t]
+                     for t, pos in book["positions"].items())
     if not math.isfinite(nav) or nav < 0:
         raise ValueError("Invalid inactive weekly NAV")
+    # Validate all held bars, reviews and final economics before any mutation.
+    # The daily mark and entitlement are persisted in the same ledger write.
+    if dividends:
+        book["cash"] = cash
+        for item in dividends:
+            position = book["positions"][item["ticker"]]
+            position["dividends"] = float(position.get("dividends", 0)) + item["amount"]
+        book["events"].extend(dividends)
     expired = copy.deepcopy(book["pending"])
     book["pending"] = []
     book["nav"] = nav
