@@ -4,7 +4,7 @@ Versión: 2026-12-08. Se aplica a todas las tesis de empresas, completas o parci
 
 ## 1. Un informe, once capítulos
 
-La cabecera identifica empresa, ticker y fecha. No crear dos tesis sucesivas, un segundo resumen ejecutivo o una investigación oculta. Integrar narración, tablas, gráficas, fórmulas y fuentes en un único documento continuo. Los detalles de auditoría internos pueden conservarse aparte, pero no los cálculos o evidencias que el lector necesita para entender y reproducir las cifras publicadas.
+La cabecera identifica empresa, ticker y fecha. No crear dos tesis sucesivas, un segundo resumen ejecutivo o una investigación oculta. Publicar una única tesis vigente, autocontenida y redactada como análisis actual, sin bloques de informes anteriores ni rótulos como «tabla del informe original». Las actualizaciones sustituyen el contenido que corresponda dentro de sus capítulos; no se acumulan como apéndices de versiones superadas. Reservar un breve «Historial de actualizaciones» al final del último capítulo, Conclusión de inversión, con fechas, cambios materiales, razones y consecuencias. Mantener el versionado, las actas de aprobación y los deltas técnicos en el expediente de auditoría. Conservar en el cuerpo las series históricas del negocio, referencias de fuentes, cálculos, escenarios, limitaciones y cualquier incertidumbre material de la tesis vigente; no confundirlos con el historial editorial. Integrar narración, tablas, gráficas, fórmulas y fuentes en un único documento continuo. Los detalles de auditoría internos pueden conservarse aparte, pero no los cálculos o evidencias que el lector necesita para entender y reproducir las cifras publicadas.
 
 | Orden | ID estable | Título obligatorio | Contenido mínimo |
 |---|---|---|---|
@@ -17,8 +17,8 @@ La cabecera identifica empresa, ticker y fecha. No crear dos tesis sucesivas, un
 | 7 | `valuation` | Valoración y escenarios | Método, supuestos, trayectorias Bear/Base/Bull, valoración principal, controles, diferencias y sensibilidades |
 | 8 | `calculations` | Cálculos y trazabilidad numérica | Registro completo de cifras, fuentes, hipótesis, fórmulas, inputs, resultados intermedios y modelo público reproducible |
 | 9 | `risks` | Riesgos e invalidación | Riesgos priorizados, indicadores, escenarios afectados y condiciones observables que invalidarían la tesis |
-| 10 | `monitoring` | Fuentes y seguimiento documental | Índice público de fuentes, períodos, lagunas, próxima evidencia, calendario y registro de cambios |
-| 11 | `conclusion` | Conclusión de inversión | Calidad del negocio y oportunidad bursátil, retorno condicionado, postura y razón principal para estar equivocados |
+| 10 | `monitoring` | Fuentes y seguimiento documental | Índice público de fuentes, períodos, lagunas, próxima evidencia y calendario |
+| 11 | `conclusion` | Conclusión de inversión | Calidad del negocio y oportunidad bursátil, retorno condicionado, postura, razón principal para estar equivocados y breve historial de actualizaciones al final |
 
 Los anclajes pueden anteponer `report-` a estos IDs para navegación. No cambiar el título principal de Lectura financiera cuando exista un Sankey: el Sankey es una subsección o figura dentro de ese capítulo. Las especialidades sectoriales se añaden como subsecciones; no sustituyen capítulos ni alteran su orden.
 
