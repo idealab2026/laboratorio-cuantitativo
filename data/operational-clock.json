@@ -1,39 +1,29 @@
 {
-  "checked_at_utc": "2026-12-08T14:34:23.545962Z",
+  "checked_at_utc": "2026-12-08T14:36:56.150296Z",
   "gs_lanes": {
     "GS-01": {
-      "fills": 0,
-      "missing": [
-        "AIZ"
-      ],
-      "status": "awaiting_fresh_quotes"
+      "fills": 19,
+      "status": "settled_native_paper"
     },
     "GS-02": {
-      "fills": 0,
-      "missing": [
-        "J",
-        "MTB"
-      ],
-      "status": "awaiting_fresh_quotes"
+      "fills": 20,
+      "status": "settled_native_paper"
     },
     "GS-03": {
       "fills": 12,
-      "status": "settled_native_paper"
+      "status": "already_settled"
     },
     "GS-04": {
       "fills": 8,
-      "status": "settled_native_paper"
+      "status": "already_settled"
     },
     "GS-05": {
-      "fills": 0,
-      "missing": [
-        "AIZ"
-      ],
-      "status": "awaiting_fresh_quotes"
+      "fills": 18,
+      "status": "settled_native_paper"
     },
     "GS-SPY": {
       "fills": 1,
-      "status": "settled_native_paper"
+      "status": "already_settled"
     }
   },
   "lock_sha256": "530482d754b5247a4f855450efbf3269a21ae6634b853ba036aeb28dfa83773c",
@@ -45,16 +35,13 @@
   "quote_budget": {
     "hard_symbol_limit": 250,
     "missing_symbols": [
-      "AIZ",
-      "J",
-      "MTB",
-      "RSG"
+      "BG"
     ],
-    "observed_symbols": 108,
+    "observed_symbols": 94,
     "omitted_algorithm_lanes": {},
-    "requested_symbols": 112
+    "requested_symbols": 95
   },
-  "run_id": 48068640207,
+  "run_id": 48083122003,
   "schema": "midas.operational_clock.v1",
   "session": "2026-12-08",
   "settlement": "native_forward_010_through_027_037_through_044",
@@ -92,7 +79,7 @@
           "recorded_at_utc": "2026-12-08T14:34:23.545962Z"
         }
       ],
-      "native_settlement": "settled_native_paper",
+      "native_settlement": "already_settled",
       "observed": 1,
       "opening_quote_isolation": {
         "checked_at_utc": "2026-12-08T14:34:23.545962Z",
@@ -147,7 +134,7 @@
           "recorded_at_utc": "2026-12-08T14:34:23.545962Z"
         }
       ],
-      "native_settlement": "settled_native_paper",
+      "native_settlement": "already_settled",
       "observed": 1,
       "opening_quote_isolation": {
         "checked_at_utc": "2026-12-08T14:34:23.545962Z",
@@ -200,7 +187,7 @@
           "recorded_at_utc": "2026-12-08T14:34:23.545962Z"
         }
       ],
-      "native_settlement": "settled_native_paper",
+      "native_settlement": "already_settled",
       "observed": 2,
       "opening_quote_isolation": {
         "checked_at_utc": "2026-12-08T14:34:23.545962Z",
@@ -278,7 +265,7 @@
           "recorded_at_utc": "2026-12-08T14:34:23.545962Z"
         }
       ],
-      "native_settlement": "settled_native_paper",
+      "native_settlement": "already_settled",
       "observed": 1,
       "opening_quote_isolation": {
         "checked_at_utc": "2026-12-08T14:34:23.545962Z",
@@ -331,7 +318,7 @@
           "recorded_at_utc": "2026-12-08T14:34:23.545962Z"
         }
       ],
-      "native_settlement": "settled_native_paper",
+      "native_settlement": "already_settled",
       "observed": 2,
       "opening_quote_isolation": {
         "checked_at_utc": "2026-12-08T14:34:23.545962Z",
@@ -398,7 +385,7 @@
           "recorded_at_utc": "2026-12-08T14:34:23.545962Z"
         }
       ],
-      "native_settlement": "settled_native_paper",
+      "native_settlement": "already_settled",
       "observed": 2,
       "opening_quote_isolation": {
         "checked_at_utc": "2026-12-08T14:34:23.545962Z",
@@ -465,7 +452,7 @@
           "recorded_at_utc": "2026-12-08T14:34:23.545962Z"
         }
       ],
-      "native_settlement": "settled_native_paper",
+      "native_settlement": "already_settled",
       "observed": 1,
       "opening_quote_isolation": {
         "checked_at_utc": "2026-12-08T14:34:23.545962Z",
@@ -608,21 +595,260 @@
     },
     "IL-037": {
       "exit_only_ready": false,
+      "fills": [
+        {
+          "date": "2026-12-08",
+          "execution": "forward_observed_paper",
+          "fee": 9.742844383607762,
+          "idempotency_key": "IL-037:2026-12-08:outage_recovery:tfg_ahp_forward_v1:AIZ",
+          "lock_sha256": "530482d754b5247a4f855450efbf3269a21ae6634b853ba036aeb28dfa83773c",
+          "observed_at_utc": "2026-12-08T14:36:37.168355Z",
+          "price": 314.22531607055663,
+          "quantity": 31.005918,
+          "quote_at_utc": "2026-12-08T14:36:00Z",
+          "side": "sell",
+          "source_commit": "4a715cb6a2c720966f4d3fd8a985b406522e4e0f",
+          "ticker": "AIZ"
+        },
+        {
+          "date": "2026-12-08",
+          "execution": "forward_observed_paper",
+          "fee": 0.5725623778471058,
+          "idempotency_key": "IL-037:2026-12-08:outage_recovery:tfg_ahp_forward_v1:ALL",
+          "lock_sha256": "530482d754b5247a4f855450efbf3269a21ae6634b853ba036aeb28dfa83773c",
+          "observed_at_utc": "2026-12-08T14:36:38.677393Z",
+          "price": 266.6765925598145,
+          "quantity": 2.147029,
+          "quote_at_utc": "2026-12-08T14:36:00Z",
+          "side": "sell",
+          "source_commit": "4a715cb6a2c720966f4d3fd8a985b406522e4e0f",
+          "ticker": "ALL"
+        },
+        {
+          "date": "2026-12-08",
+          "execution": "forward_observed_paper",
+          "fee": 5.249415569298185,
+          "idempotency_key": "IL-037:2026-12-08:outage_recovery:tfg_ahp_forward_v1:BDX",
+          "lock_sha256": "530482d754b5247a4f855450efbf3269a21ae6634b853ba036aeb28dfa83773c",
+          "observed_at_utc": "2026-12-08T14:36:39.352740Z",
+          "price": 218.6306354904175,
+          "quantity": 24.01043,
+          "quote_at_utc": "2026-12-08T14:36:00Z",
+          "side": "sell",
+          "source_commit": "4a715cb6a2c720966f4d3fd8a985b406522e4e0f",
+          "ticker": "BDX"
+        },
+        {
+          "date": "2026-12-08",
+          "execution": "forward_observed_paper",
+          "fee": 12.348477848141872,
+          "idempotency_key": "IL-037:2026-12-08:outage_recovery:tfg_ahp_forward_v1:COST",
+          "lock_sha256": "530482d754b5247a4f855450efbf3269a21ae6634b853ba036aeb28dfa83773c",
+          "observed_at_utc": "2026-12-08T14:36:41.749893Z",
+          "price": 1089.5216170654298,
+          "quantity": 11.333853,
+          "quote_at_utc": "2026-12-08T14:36:00Z",
+          "side": "sell",
+          "source_commit": "4a715cb6a2c720966f4d3fd8a985b406522e4e0f",
+          "ticker": "COST"
+        },
+        {
+          "date": "2026-12-08",
+          "execution": "forward_observed_paper",
+          "fee": 6.471347994644717,
+          "idempotency_key": "IL-037:2026-12-08:outage_recovery:tfg_ahp_forward_v1:DIS",
+          "lock_sha256": "530482d754b5247a4f855450efbf3269a21ae6634b853ba036aeb28dfa83773c",
+          "observed_at_utc": "2026-12-08T14:36:42.773857Z",
+          "price": 132.7036192703247,
+          "quantity": 48.765422,
+          "quote_at_utc": "2026-12-08T14:36:00Z",
+          "side": "sell",
+          "source_commit": "4a715cb6a2c720966f4d3fd8a985b406522e4e0f",
+          "ticker": "DIS"
+        },
+        {
+          "date": "2026-12-08",
+          "execution": "forward_observed_paper",
+          "fee": 9.976431097588826,
+          "idempotency_key": "IL-037:2026-12-08:outage_recovery:tfg_ahp_forward_v1:DUK",
+          "lock_sha256": "530482d754b5247a4f855450efbf3269a21ae6634b853ba036aeb28dfa83773c",
+          "observed_at_utc": "2026-12-08T14:36:43.762693Z",
+          "price": 130.83454389953613,
+          "quantity": 76.252271,
+          "quote_at_utc": "2026-12-08T14:36:00Z",
+          "side": "sell",
+          "source_commit": "4a715cb6a2c720966f4d3fd8a985b406522e4e0f",
+          "ticker": "DUK"
+        },
+        {
+          "date": "2026-12-08",
+          "execution": "forward_observed_paper",
+          "fee": 4.07465790959773,
+          "idempotency_key": "IL-037:2026-12-08:outage_recovery:tfg_ahp_forward_v1:ES",
+          "lock_sha256": "530482d754b5247a4f855450efbf3269a21ae6634b853ba036aeb28dfa83773c",
+          "observed_at_utc": "2026-12-08T14:36:44.807357Z",
+          "price": 71.70412786483764,
+          "quantity": 56.825988,
+          "quote_at_utc": "2026-12-08T14:36:00Z",
+          "side": "sell",
+          "source_commit": "4a715cb6a2c720966f4d3fd8a985b406522e4e0f",
+          "ticker": "ES"
+        },
+        {
+          "date": "2026-12-08",
+          "execution": "forward_observed_paper",
+          "fee": 12.929101797027094,
+          "idempotency_key": "IL-037:2026-12-08:outage_recovery:tfg_ahp_forward_v1:FE",
+          "lock_sha256": "530482d754b5247a4f855450efbf3269a21ae6634b853ba036aeb28dfa83773c",
+          "observed_at_utc": "2026-12-08T14:36:45.563617Z",
+          "price": 46.636669847488406,
+          "quantity": 277.230382,
+          "quote_at_utc": "2026-12-08T14:36:00Z",
+          "side": "sell",
+          "source_commit": "4a715cb6a2c720966f4d3fd8a985b406522e4e0f",
+          "ticker": "FE"
+        },
+        {
+          "date": "2026-12-08",
+          "execution": "forward_observed_paper",
+          "fee": 2.3309113682492977,
+          "idempotency_key": "IL-037:2026-12-08:outage_recovery:tfg_ahp_forward_v1:HIG",
+          "lock_sha256": "530482d754b5247a4f855450efbf3269a21ae6634b853ba036aeb28dfa83773c",
+          "observed_at_utc": "2026-12-08T14:36:47.354924Z",
+          "price": 133.82705019378662,
+          "quantity": 17.417341,
+          "quote_at_utc": "2026-12-08T14:36:00Z",
+          "side": "sell",
+          "source_commit": "4a715cb6a2c720966f4d3fd8a985b406522e4e0f",
+          "ticker": "HIG"
+        },
+        {
+          "date": "2026-12-08",
+          "execution": "forward_observed_paper",
+          "fee": 8.019644507952226,
+          "idempotency_key": "IL-037:2026-12-08:outage_recovery:tfg_ahp_forward_v1:O",
+          "lock_sha256": "530482d754b5247a4f855450efbf3269a21ae6634b853ba036aeb28dfa83773c",
+          "observed_at_utc": "2026-12-08T14:36:50.294594Z",
+          "price": 59.5010344657898,
+          "quantity": 134.781598,
+          "quote_at_utc": "2026-12-08T14:36:00Z",
+          "side": "sell",
+          "source_commit": "4a715cb6a2c720966f4d3fd8a985b406522e4e0f",
+          "ticker": "O"
+        },
+        {
+          "date": "2026-12-08",
+          "execution": "forward_observed_paper",
+          "fee": 4.320632995711072,
+          "idempotency_key": "IL-037:2026-12-08:outage_recovery:tfg_ahp_forward_v1:PEG",
+          "lock_sha256": "530482d754b5247a4f855450efbf3269a21ae6634b853ba036aeb28dfa83773c",
+          "observed_at_utc": "2026-12-08T14:36:51.068353Z",
+          "price": 75.58219274520874,
+          "quantity": 57.164695,
+          "quote_at_utc": "2026-12-08T14:36:00Z",
+          "side": "sell",
+          "source_commit": "4a715cb6a2c720966f4d3fd8a985b406522e4e0f",
+          "ticker": "PEG"
+        },
+        {
+          "date": "2026-12-08",
+          "execution": "forward_observed_paper",
+          "fee": 5.624909452543828,
+          "idempotency_key": "IL-037:2026-12-08:outage_recovery:tfg_ahp_forward_v1:PG",
+          "lock_sha256": "530482d754b5247a4f855450efbf3269a21ae6634b853ba036aeb28dfa83773c",
+          "observed_at_utc": "2026-12-08T14:36:51.473882Z",
+          "price": 175.97196755981446,
+          "quantity": 31.964804,
+          "quote_at_utc": "2026-12-08T14:36:00Z",
+          "side": "sell",
+          "source_commit": "4a715cb6a2c720966f4d3fd8a985b406522e4e0f",
+          "ticker": "PG"
+        },
+        {
+          "date": "2026-12-08",
+          "execution": "forward_observed_paper",
+          "fee": 5.410021560070272,
+          "idempotency_key": "IL-037:2026-12-08:outage_recovery:tfg_ahp_forward_v1:SPG",
+          "lock_sha256": "530482d754b5247a4f855450efbf3269a21ae6634b853ba036aeb28dfa83773c",
+          "observed_at_utc": "2026-12-08T14:36:53.081399Z",
+          "price": 229.81502767944338,
+          "quantity": 23.540765,
+          "quote_at_utc": "2026-12-08T14:35:00Z",
+          "side": "sell",
+          "source_commit": "4a715cb6a2c720966f4d3fd8a985b406522e4e0f",
+          "ticker": "SPG"
+        },
+        {
+          "date": "2026-12-08",
+          "execution": "forward_observed_paper",
+          "fee": 3.5639625607219103,
+          "idempotency_key": "IL-037:2026-12-08:outage_recovery:tfg_ahp_forward_v1:WRB",
+          "lock_sha256": "530482d754b5247a4f855450efbf3269a21ae6634b853ba036aeb28dfa83773c",
+          "observed_at_utc": "2026-12-08T14:36:55.523337Z",
+          "price": 76.88153816986085,
+          "quantity": 46.356546,
+          "quote_at_utc": "2026-12-08T14:35:00Z",
+          "side": "sell",
+          "source_commit": "4a715cb6a2c720966f4d3fd8a985b406522e4e0f",
+          "ticker": "WRB"
+        },
+        {
+          "date": "2026-12-08",
+          "execution": "forward_observed_paper",
+          "fee": 0.17280253969516224,
+          "idempotency_key": "IL-037:2026-12-08:outage_recovery:tfg_ahp_forward_v1:WTW",
+          "lock_sha256": "530482d754b5247a4f855450efbf3269a21ae6634b853ba036aeb28dfa83773c",
+          "observed_at_utc": "2026-12-08T14:36:55.969463Z",
+          "price": 355.4371827392578,
+          "quantity": 0.486169,
+          "quote_at_utc": "2026-12-08T14:36:00Z",
+          "side": "sell",
+          "source_commit": "4a715cb6a2c720966f4d3fd8a985b406522e4e0f",
+          "ticker": "WTW"
+        }
+      ],
+      "fills_count": 15,
       "holdings_count": 15,
-      "native_settlement": "awaiting_fresh_quotes",
-      "observed": 14,
+      "native_marker": {
+        "fill_tickers": [
+          "AIZ",
+          "ALL",
+          "BDX",
+          "COST",
+          "DIS",
+          "DUK",
+          "ES",
+          "FE",
+          "HIG",
+          "O",
+          "PEG",
+          "PG",
+          "SPG",
+          "WRB",
+          "WTW"
+        ],
+        "fills_count": 15,
+        "lock_sha256": "530482d754b5247a4f855450efbf3269a21ae6634b853ba036aeb28dfa83773c",
+        "mode": "outage_recovery",
+        "quotes_sha256": "d8512d9457a4ff058452029733ec7e04c72c90c45b93e29a4ee9d16148df8101",
+        "recorded_at_utc": "2026-12-08T14:36:56.150296Z",
+        "session": "2026-12-08",
+        "source_commit": "4a715cb6a2c720966f4d3fd8a985b406522e4e0f"
+      },
+      "native_settlement": "settled_native_paper",
+      "observed": 15,
       "orders": [
         {
           "action": "sell",
           "limit_price": null,
-          "observed_at_utc": null,
-          "observed_price": null,
-          "quote_at_utc": null,
+          "observed_at_utc": "2026-12-08T14:36:37.168355Z",
+          "observed_price": 314.38250732421875,
+          "quote_at_utc": "2026-12-08T14:36:00Z",
           "recovery_decided_at_utc": "2026-12-04T15:11:37.401291+00:00",
           "scheduled_at_utc": "2026-12-08T14:30:00Z",
           "signal_session": "2026-12-04",
-          "source": null,
-          "status": "waiting_fresh_quote",
+          "source": "yfinance_1m",
+          "status": "price_observed",
           "target_session": "2026-12-08",
           "target_weight": 0,
           "ticker": "AIZ"
@@ -840,8 +1066,8 @@
       ],
       "planned": 15,
       "source_session": "2026-12-07",
-      "status": "partial_data",
-      "waiting": 1
+      "status": "native_forward_settled",
+      "waiting": 0
     },
     "IL-038": {
       "exit_only_ready": false,
@@ -962,7 +1188,7 @@
           "ticker": null
         }
       ],
-      "native_settlement": "settled_native_paper",
+      "native_settlement": "already_settled",
       "observed": 2,
       "orders": [
         {
