@@ -14,11 +14,17 @@
           "alt": "Diagrama Sankey del modelo de negocio: clientes, productos, segmentos y monetización",
           "width": 1200,
           "height": 724
+        },
+        {
+          "path": "figures/business_revenue_detail.svg",
+          "alt": "Ingresos por canal, geografía y evidencia comercial",
+          "width": 1200,
+          "height": 754
         }
       ],
       "section": "business",
       "subsection": "Diagrama Sankey del modelo de negocio",
-      "note": "Cadena de actividad cualitativa, separada del Sankey monetario geográfico [A25] [Q3]. No se imputa ingreso a tratamientos. Pesos y variaciones interanuales calculados con las cifras de Q3 2026 y Q3 2025; ver 2.4 y sankey_inputs.json."
+      "note": "Cadena de actividad cualitativa, separada del Sankey monetario geográfico [A25] [Q3]. No se imputa ingreso a tratamientos. Pesos y variaciones interanuales calculados con las cifras de Q3 2026 y Q3 2025; ver 2.4 y sankey_inputs.json. Incluye también FY2025 por canal y geografía, y evidencia comercial [SL25]."
     },
     {
       "id": "chart-revenue_mix",
@@ -134,11 +140,29 @@
           "alt": "Diagrama Sankey de la cuenta de resultados",
           "width": 1200,
           "height": 908
+        },
+        {
+          "path": "figures/income_sankey_fy2025.svg",
+          "alt": "Cuenta de resultados GAAP FY2025",
+          "width": 1200,
+          "height": 780
+        },
+        {
+          "path": "figures/income_sankey_nature.svg",
+          "alt": "Gastos operativos por naturaleza — FY2025 y Q3 2026",
+          "width": 1200,
+          "height": 748
+        },
+        {
+          "path": "figures/income_sankey_nonop.svg",
+          "alt": "Puentes firmados del EBIT al resultado neto",
+          "width": 1200,
+          "height": 780
         }
       ],
       "section": "financial",
       "subsection": "Diagrama Sankey de la cuenta de resultados",
-      "note": "Conciliación GAAP [Q3], estados consolidados y geografía. Fuentes a la izquierda; costes y gastos en rojo, beneficio bruto en verde. El déficit contable se incorpora solo al agregado de gastos operativos, sin imputarlo a partidas ni presentarlo como financiación. El segundo puente muestra la reducción de la pérdida por otros ingresos y beneficio fiscal; utiliza su propia escala proporcional. Importes exactos en 5.1 y sankey_inputs.json; presentación redondeada."
+      "note": "Conciliación GAAP [Q3], estados consolidados y geografía. Fuentes a la izquierda; costes y gastos en rojo, beneficio bruto en verde. El déficit contable se incorpora solo al agregado de gastos operativos, sin imputarlo a partidas ni presentarlo como financiación. El segundo puente muestra la reducción de la pérdida por otros ingresos y beneficio fiscal; utiliza su propia escala proporcional. Importes exactos en 5.1 y sankey_inputs.json; presentación redondeada. Incluye también FY2025, descomposición alternativa de OPEX por naturaleza y puente firmado de partidas no operativas."
     },
     {
       "id": "chart-revenue_growth",

@@ -45,6 +45,8 @@ for path in assets:
 check("All local SVG panels present, valid XML, identical to inline SVG",Counter(refs)==Counter(assets) and not invalid,{"panels":len(refs),"families":len(manifest["families"]),"invalid":invalid})
 receipt=subprocess.run(["node",str(ROOT/"render_sankeys.mjs"),"--check"],capture_output=True,text=True)
 check("Sankey reconciliation and deterministic SVG generation",receipt.returncode==0,receipt.stdout+receipt.stderr)
+receipt_detail=subprocess.run(["node",str(ROOT/"render_sankey_details.mjs"),"--check"],capture_output=True,text=True)
+check("Sankey detail: FY2025/Q3 source and Note 18 reconciliation",receipt_detail.returncode==0,receipt_detail.stdout+receipt_detail.stderr)
 chrome=next((x for x in (os.getenv("MIDAS_PDF_BROWSER"),shutil.which("google-chrome"),shutil.which("google-chrome-stable"),shutil.which("chromium"),shutil.which("chromium-browser")) if x),None)
 if not chrome: raise SystemExit("No Chromium browser")
 desktop_js=r"""() => {
@@ -73,7 +75,7 @@ with sync_playwright() as pw:
     check("SVG labels within graphic bounds (desktop)",not desktop["clipped"],{"clipped":desktop["clipped"]})
     sankey_labels=page.evaluate(r"""() => {
       const bad=[];let count=0;
-      for(const id of ["chart-business_sankey","chart-income_sankey"]){
+      for(const id of ["chart-business_sankey","chart-income_sankey","chart-business_sankey-detail","chart-income_sankey-fy2025","chart-income_sankey-nature","chart-income_sankey-nonop"]){
         const nodes=[...document.querySelectorAll("#"+id+" svg text")];
         const bounds=nodes.map(n=>({label:n.textContent,b:n.getBoundingClientRect()}));
         count+=nodes.length;
@@ -123,7 +125,7 @@ with sync_playwright() as pw:
     }""")
     check("Every wide table preserved in print panels",not panel["bad"],panel)
     page.screenshot(path=str(OUT/"desktop-cover.png"))
-    for id in ["chart-business_sankey","chart-income_sankey","chart-relative_total_return"]:
+    for id in ["chart-business_sankey","chart-income_sankey","chart-relative_total_return","chart-business_sankey-detail","chart-income_sankey-fy2025","chart-income_sankey-nature","chart-income_sankey-nonop"]:
         loc=page.locator("#"+id)
         loc.screenshot(path=str(OUT/(id+".png")))
     page.locator("#table-management_peers").scroll_into_view_if_needed()

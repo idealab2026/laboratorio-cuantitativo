@@ -73,7 +73,7 @@ El flujo operativo es de intermediación clínica, suministro y atención contin
 
 #### Flujos del modelo de negocio
 
-Esquema de actividad con enlaces no cuantitativos; solo el desglose geográfico concilia cuantitativamente.
+Esquema de actividad con enlaces no cuantitativos; este panel recoge Q3 2026 por geografía. Los desgloses exactos FY2025 por canal y geografía y la evidencia comercial se amplían a continuación.
 
 | Origen | Destino | Actividad o flujo monetario | Valor | Unidad | Período | Fuente | Límite |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -89,6 +89,43 @@ Esquema de actividad con enlaces no cuantitativos; solo el desglose geográfico 
 Cadena de actividad cualitativa, separada del Sankey monetario geográfico [A25] [Q3]. No se imputa ingreso a tratamientos. Pesos y variaciones interanuales calculados con las cifras de Q3 2026 y Q3 2025; ver 2.4 y sankey_inputs.json.
 
 ![Diagrama Sankey del modelo de negocio: clientes, productos, segmentos y monetización](figures/business_sankey.svg)
+
+El 10-K FY2025 publica tanto las ventas por canal comercial como las ventas por geografía. En Q3 2026 solo se mantiene el desglose geográfico. El informe complementa ambas particiones con los indicadores de especialidades y marcas divulgados, sin convertir umbrales ni aproximaciones en ventas observadas.
+
+#### Origen cuantitativo de ingresos: canal y geografía
+
+Importes exactos en MUSD; pesos = importe / ventas consolidadas; YoY = importe / importe comparable anterior − 1. FY2025 y Q3 2026 no son períodos de igual duración. [A25], MD&A, tabla HTML 6; [Q3], nota 2, tabla HTML 10 y MD&A tabla 39 (índices desde cero). Canal y geografía son dos particiones distintas: no se agregan entre sí. El canal no se desglosa desde Q1 2026.
+
+| Período | Criterio | Origen | MUSD | Peso | YoY |
+| --- | --- | --- | --- | --- | --- |
+| FY2025 | Canal | Online | 2311,449 | 98,46% | +60,75% |
+| FY2025 | Canal | Mayorista | 36,188 | 1,54% | -6,19% |
+| FY2025 | Geografía | Estados Unidos | 2213,648 | 94,29% | +52,70% |
+| FY2025 | Geografía | Resto del mundo | 133,989 | 5,71% | +399,16% |
+| Q3 2026 | Geografía | Estados Unidos | 657,089 | 73,80% | +20,89% |
+| Q3 2026 | Geografía | Resto del mundo | 233,284 | 26,20% | +320,69% |
+
+#### Información comercial publicada por especialidad y marca
+
+Declaraciones de dirección y MD&A. Los umbrales de facturación anual comunicados en febrero de 2026 no equivalen a importes auditados de FY2025; no se usan como anchos monetarios. No sumar marcas, especialidades, geografía o personalización. [SL25]: https://www.sec.gov/Archives/edgar/data/1773751/000177375126000019/finalq42025shareholderle.htm
+
+| Período o fecha | Dimensión | Importe o proporción publicada | Fuente |
+| --- | --- | --- | --- |
+| 23/02/2026 | Control de peso | >100 MUSD de ingresos anuales | [SL25] · carta FY2025, 23/02/2026 |
+| 23/02/2026 | Dermatología masculina | >100 MUSD de ingresos anuales | [SL25] · carta FY2025, 23/02/2026 |
+| 23/02/2026 | Salud sexual | >100 MUSD de ingresos anuales | [SL25] · carta FY2025, 23/02/2026 |
+| 23/02/2026 | Dermatología femenina | >100 MUSD de ingresos anuales | [SL25] · carta FY2025, 23/02/2026 |
+| FY2025 | Hers en EE.UU. | Cerca del 40% de ingresos de EE.UU. | [A25] · MD&A |
+| Q3 2026 | Hers en EE.UU. | Aproximadamente 45% de ingresos de EE.UU. | [Q3] · MD&A |
+| FY2025 | Ofertas personalizadas en EE.UU. | Más del 70% de ingresos de EE.UU. | [A25] · MD&A |
+| FY2025 | Ofertas no GLP-1 en EE.UU. | Mayoría de ingresos de EE.UU. | [A25] · MD&A |
+| Q3 2026 | Ofertas no GLP-1 en EE.UU. | Mayoría de ingresos de EE.UU. | [Q3] · MD&A |
+
+#### Ingresos por canal, geografía y evidencia comercial
+
+FY2025: desgloses exactos de canal y geografía, alternativos. Evidencia por especialidad y marca: umbrales y aproximaciones publicados, no distribución monetaria completa. [A25] [Q3] [SL25].
+
+![Ingresos por canal, geografía y evidencia comercial](figures/business_revenue_detail.svg)
 
 ### 2.2. Historia y evolución de la compañía
 
@@ -618,6 +655,83 @@ El puente financiero usa Q3 2026, mismo perímetro y período; los gastos operat
 Conciliación GAAP [Q3], estados consolidados y geografía. Fuentes a la izquierda; costes y gastos en rojo, beneficio bruto en verde. El déficit contable se incorpora solo al agregado de gastos operativos, sin imputarlo a partidas ni presentarlo como financiación. El segundo puente muestra la reducción de la pérdida por otros ingresos y beneficio fiscal; utiliza su propia escala proporcional. Importes exactos en 5.1 y sankey_inputs.json; presentación redondeada.
 
 ![Diagrama Sankey de la cuenta de resultados](figures/income_sankey.svg)
+
+#### Conciliación comparativa de resultados GAAP
+
+Todos los importes proceden de estados consolidados: [A25], Item 8, tabla HTML 15; [Q3], Item 1, tabla HTML 6. Se conserva el signo de cada partida. Los subtotales no se vuelven a sumar. MUSD, escala original en miles de USD. Porcentaje = partida / ingresos del período.
+
+| Partida | FY2025 MUSD | % de ingresos FY | Q3 2026 MUSD | % de ingresos Q3 |
+| --- | --- | --- | --- | --- |
+| Ingresos | 2347,637 | 100,00% | 890,373 | 100,00% |
+| Coste de ventas | -614,259 | -26,16% | -381,174 | -42,81% |
+| Beneficio bruto | 1733,378 | 73,84% | 509,199 | 57,19% |
+| Marketing | -919,296 | -39,16% | -247,280 | -27,77% |
+| Operaciones y soporte | -286,444 | -12,20% | -107,196 | -12,04% |
+| Tecnología y desarrollo | -149,301 | -6,36% | -69,387 | -7,79% |
+| Administración (G&A) | -272,724 | -11,62% | -151,482 | -17,01% |
+| Gastos operativos (subtotal) | -1627,765 | -69,34% | -575,345 | -64,62% |
+| EBIT | 105,613 | 4,50% | -66,146 | -7,43% |
+| Cambio de valor razonable de inversiones | 4,437 | 0,19% | 21,112 | 2,37% |
+| Cambio de valor razonable de pasivos | -9,255 | -0,39% | 3,821 | 0,43% |
+| Otros ingresos/gastos netos | 23,129 | 0,99% | -5,037 | -0,57% |
+| Total otros ingresos netos (subtotal) | 18,311 | 0,78% | 19,896 | 2,23% |
+| Resultado antes de impuestos | 123,924 | 5,28% | -46,250 | -5,19% |
+| Beneficio fiscal | 4,441 | 0,19% | 13,210 | 1,48% |
+| Resultado neto | 128,365 | 5,47% | -33,040 | -3,71% |
+
+#### Cuenta de resultados GAAP FY2025
+
+Ejercicio FY2025; ingresos por canal, beneficio bruto, gastos funcionales, EBIT y puente al resultado neto. [A25].
+
+![Cuenta de resultados GAAP FY2025](figures/income_sankey_fy2025.svg)
+
+#### Descomposición alternativa de los gastos operativos
+
+Nota 18 Segments: [A25] tabla HTML 47; [Q3] tabla HTML 38. Remuneraciones y SBC = suma de cuatro funciones reportadas; D&A limitada a gastos operativos. Resto = gastos operativos − captación − remuneraciones − SBC − D&A. En la nota 18, Other segment items también recoge otras partidas no operativas; no se usa directamente como residual de OPEX. No sumar esta tabla al desglose funcional.
+
+| Partida | FY2025 MUSD | % OPEX FY | Q3 2026 MUSD | % OPEX Q3 |
+| --- | --- | --- | --- | --- |
+| Captación de clientes | 798,477 | 49,05% | 214,137 | 37,22% |
+| Remuneraciones de empleados | 291,285 | 17,89% | 110,893 | 19,27% |
+| Compensación en acciones (SBC) | 135,244 | 8,31% | 64,477 | 11,21% |
+| Depreciación y amortización operativa | 51,194 | 3,15% | 36,334 | 6,32% |
+| Otros gastos operativos (residual calculado) | 351,565 | 21,60% | 149,504 | 25,99% |
+| Total gastos operativos | 1627,765 | 100,00% | 575,345 | 100,00% |
+
+#### Remuneraciones y SBC incluidas en cada función
+
+Importes de nota 18; MUSD. No atribuir D&A ni otros gastos a funciones sin desglose publicado. Las remuneraciones de empleados y SBC ya están dentro de cada gasto funcional.
+
+| Función | Remuneración FY2025 | SBC FY2025 | Remuneración Q3 2026 | SBC Q3 2026 |
+| --- | --- | --- | --- | --- |
+| Marketing | 42,406 | 12,510 | 10,182 | 4,135 |
+| Operaciones y soporte | 113,417 | 18,910 | 36,314 | 10,864 |
+| Tecnología y desarrollo | 60,948 | 19,240 | 14,644 | 12,555 |
+| Administración (G&A) | 74,514 | 84,584 | 49,753 | 36,923 |
+
+#### Gastos operativos por naturaleza — FY2025 y Q3 2026
+
+Desglose alternativo de los mismos gastos operativos, no sumable a marketing, operaciones, tecnología y G&A. Participaciones sobre los gastos operativos; escalas independientes. Residual calculado, no igual a Other segment items. [A25] [Q3], nota 18.
+
+![Gastos operativos por naturaleza — FY2025 y Q3 2026](figures/income_sankey_nature.svg)
+
+Conciliación del residual: FY2025, 351,565 + 23,526 de intereses netos − 18,311 de otros ingresos netos = 356,780 MUSD de Other segment items. Q3 2026, 149,504 + (−0,702) de intereses netos − (−5,037) de otros gastos netos = 153,839 MUSD; los dos cambios de valor razonable se presentan aparte en la nota 18 de Q3. Estos puentes demuestran que los costes por naturaleza no duplican las funciones ni absorben el resultado no operativo. [A25] [Q3].
+
+#### Componentes del coste de ventas: información publicada
+
+MD&A de [A25] y [Q3], Cost of revenue and gross profit. Tasas interanuales comunicadas por la dirección; no se conocen importes absolutos de cada componente. Las tasas no se suman ni se utilizan como pesos del Sankey.
+
+| Componente | FY2025 YoY | Q3 2026 YoY | Importe absoluto |
+| --- | --- | --- | --- |
+| Productos y embalajes | Aproximadamente +135% | +176% | N/D |
+| Transporte y envíos | +59% | +64% | N/D |
+| Consultas médicas | +39% | +32% | N/D |
+
+#### Puentes firmados del EBIT al resultado neto
+
+Partidas no operativas individuales de los estados GAAP, con signos y subtotales. Las dos escalas son independientes; los beneficios fiscales y cambios de valor razonable no se interpretan como cobros. [A25] [Q3].
+
+![Puentes firmados del EBIT al resultado neto](figures/income_sankey_nonop.svg)
 
 ### 5.2. Evolución histórica de ingresos y beneficios
 

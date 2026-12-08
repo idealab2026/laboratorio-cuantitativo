@@ -452,7 +452,7 @@
         "Límite"
       ],
       "status": "populated_review_pending",
-      "note": "Esquema de actividad con enlaces no cuantitativos; solo el desglose geográfico concilia cuantitativamente.",
+      "note": "Esquema de actividad con enlaces no cuantitativos; este panel recoge Q3 2026 por geografía. Los desgloses exactos FY2025 por canal y geografía y la evidencia comercial se amplían a continuación.",
       "row_count": 6
     },
     {
@@ -2147,6 +2147,12 @@
       "title": "HIMS — misión",
       "url": "https://investors.hims.com/overview/default.aspx",
       "locator": "Misión y calendario de próximos resultados, consultado 08/12/2026."
+    },
+    {
+      "id": "SL25",
+      "title": "HIMS — carta a accionistas FY2025",
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000019/finalq42025shareholderle.htm",
+      "locator": "23/02/2026, sección de expansión de especialidades; escala anual comunicada, no importes exactos por tratamiento."
     }
   ],
   "limitations": [
@@ -2213,15 +2219,15 @@
     "version": "2026-12-08.1",
     "scope": "Formatting only; no change to economic figures or gates",
     "tables": {
-      "blocks": 119,
+      "blocks": 125,
       "repaired": 50,
-      "data_rows": 1117
+      "data_rows": 1161
     },
     "figures": {
       "families": 33,
       "required": 30,
       "prior_preserved": 3,
-      "panels": 53,
+      "panels": 57,
       "manifest": "FIGURES.json"
     },
     "checks": "Markdown structure and exact asset extraction checked by author; actual browser/PDF preview and independent visual review required",
@@ -2262,6 +2268,66 @@
       "input": "sankey_inputs.json",
       "generator": "render_sankeys.mjs",
       "formal_review": "Pending rerender, independent review and institutional integration. G01 receipt refers to earlier exact MD/HTML."
+    },
+    "sankey_disclosure_extension": {
+      "date": "2026-12-08",
+      "base_commit": "253b87b95aa92ea26f79528e9b6865bd362667d8",
+      "scope": "Additional source-derived observed figures, no changes to historical valuation QA11 or its assumptions. Existing tables preserved, new supplemental tables/panels in 2.1 and 5.1.",
+      "raw_inputs": "sankey_detail_inputs.json",
+      "generator": "render_sankey_details.mjs",
+      "source_locators": [
+        {
+          "income": "Part II Item 8, Consolidated Statements of Operations, HTML table 15",
+          "mix": "Part II Item 7, Revenue and Key Business Metrics, table 6",
+          "nature": "Note 18 Segments, table 47",
+          "drivers": "MD&A, Cost of revenue and gross profit; tables numbered zero-based in archived HTML"
+        },
+        {
+          "income": "Part I Item 1, Condensed Consolidated Statements of Operations, HTML table 6",
+          "mix": "Note 2, Revenue, table 10; MD&A table 39",
+          "nature": "Note 18 Segments, table 38",
+          "drivers": "MD&A, Cost of revenue and gross profit; tables numbered zero-based in archived HTML"
+        }
+      ],
+      "tables": [
+        {
+          "id": "table-sankey-revenue-detail",
+          "rows": 6,
+          "title": "Origen cuantitativo de ingresos: canal y geografía"
+        },
+        {
+          "id": "table-sankey-commercial",
+          "rows": 9,
+          "title": "Información comercial publicada por especialidad y marca"
+        },
+        {
+          "id": "table-sankey-income-comparative",
+          "rows": 16,
+          "title": "Conciliación comparativa de resultados GAAP"
+        },
+        {
+          "id": "table-sankey-nature",
+          "rows": 6,
+          "title": "Descomposición alternativa de los gastos operativos"
+        },
+        {
+          "id": "table-sankey-payroll-crosswalk",
+          "rows": 4,
+          "title": "Remuneraciones y SBC incluidas en cada función"
+        },
+        {
+          "id": "table-sankey-cogs-drivers",
+          "rows": 3,
+          "title": "Componentes del coste de ventas: información publicada"
+        }
+      ],
+      "panels": [
+        "figures/business_revenue_detail.svg",
+        "figures/income_sankey_fy2025.svg",
+        "figures/income_sankey_nature.svg",
+        "figures/income_sankey_nonop.svg"
+      ],
+      "notes": "Separate alternative partitions and period scales; signed residual reconciliation. Review pending; all gates remain pending."
     }
   }
 }
