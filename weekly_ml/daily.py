@@ -137,10 +137,13 @@ def weekly_close_contingency(book, day, prices, source, stamp):
     observed sale is not evidence that the broker actually traded. Never replay
     entries, older cycles, suspended books, missing data or corporate actions.
     """
+    pause = book.get("paused_missing_quotes")
+    # A same-session missing-close retry is still eligible before next open;
+    # a previously missed weekly exit, stale mark, or other pause is not.
     if (day < CONTINGENCY_POLICY_FROM or not isinstance(source, dict)
             or source.get("status") != "common_raw_primary" or source.get("session") != day
-            or book.get("pending") or book.get("paused_missing_quotes")
-            or not book.get("positions")):
+            or book.get("pending") or not book.get("positions")
+            or (pause and not (pause.get("date") == day and pause.get("reason") == "missing_ohlc"))):
         return None
     def sha(v):
         return isinstance(v, str) and len(v) == 64 and all(ch in "0123456789abcdef" for ch in v)
@@ -169,7 +172,7 @@ def weekly_close_contingency(book, day, prices, source, stamp):
             return None
         try:
             close = _price(prices, ticker, "close")
-        except ValueError:
+        except (ValueError, TypeError, OverflowError):
             return None
         evidence[ticker] = {
             "policy": "weekly_exit_contingency_v1",
