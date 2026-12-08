@@ -690,7 +690,7 @@ test("HIMS publishes one current investment report with editorial history only a
 
 
 test("Metodología displays the canonical common thesis framework and ordered chart catalogue",async()=>{
- const {THESIS_FRAMEWORK,THESIS_SECTIONS,renderThesisFramework}=await import("../src/thesis-report.mjs");
+ const {THESIS_FRAMEWORK,THESIS_SECTIONS,LEGACY_THESIS_SECTIONS,renderThesisFramework}=await import("../src/thesis-report.mjs");
  const html=renderThesisFramework();
  assert.match(html,/Marco común de las tesis/);
  assert.equal(THESIS_SECTIONS,THESIS_FRAMEWORK.sections);
@@ -698,12 +698,32 @@ test("Metodología displays the canonical common thesis framework and ordered ch
  assert.deepEqual([...html.matchAll(/data-framework-chart="([^"]+)"/g)].map(m=>m[1]),THESIS_FRAMEWORK.charts.map(c=>c[0]));
  assert.equal(new Set(THESIS_FRAMEWORK.charts.map(c=>c[0])).size,THESIS_FRAMEWORK.charts.length);
  assert.ok(THESIS_FRAMEWORK.charts.every(c=>THESIS_SECTIONS.some(s=>s[0]===c[1])));
- assert.match(html,/Historial de actualizaciones al final/);
+ assert.match(html,/Historial de actualizaciones/);
+ assert.equal(THESIS_SECTIONS.length,13);
+ assert.equal(THESIS_FRAMEWORK.charts.length,27);
+ assert.equal(THESIS_FRAMEWORK.subsections.business[0],"Diagrama Sankey del modelo de negocio");
+ assert.equal(THESIS_FRAMEWORK.subsections.business.filter(s=>s.startsWith("Canvas — ")).length,9);
+ assert.ok(["business_sankey","income_sankey","business_canvas","pestel","porter","vrio","swot","came"].every(id=>THESIS_FRAMEWORK.charts.some(c=>c[0]===id)));
  assert.match(html,/autorización expresa/);
  const source=readFileSync(new URL("../src/site.mjs",import.meta.url),"utf8");
  assert.match(source,/renderThesisFramework\(\)\+/);
  for(const row of theses.records){
   const report=renderThesisReport(row,full.get(row.ticker));
-  assert.deepEqual([...report.matchAll(/<section class="thesis-report-section" id="report-([^"]+)"><h2>([^<]+)<\/h2>/g)].map(m=>[m[1],m[2]]),THESIS_SECTIONS,row.ticker);
+  assert.deepEqual([...report.matchAll(/<section class="thesis-report-section" id="report-([^"]+)"><h2>([^<]+)<\/h2>/g)].map(m=>[m[1],m[2]]),LEGACY_THESIS_SECTIONS,row.ticker);
  }
+});
+
+
+test("A migrated thesis renders the 13 current chapters and explicit subsections without touching legacy data",async()=>{
+ const {THESIS_FRAMEWORK,THESIS_SECTIONS}=await import("../src/thesis-report.mjs");
+ const record=theses.records.find(row=>row.ticker==="HIMS");
+ const source=THESIS_SECTIONS.map(([id,title])=>title+"\n\n"+THESIS_FRAMEWORK.subsections[id].map(s=>"### "+s+"\nContenido de prueba, sin afirmaciones económicas.\n").join("\n")).join("\n\n");
+ const migrated={ticker:"HIMS",publication_gate:"approved",source_text:source,framework_version:THESIS_FRAMEWORK.version,section_layout:THESIS_SECTIONS.slice(1)};
+ const html=renderThesisReport(record,migrated);
+ assert.deepEqual([...html.matchAll(/<section class="thesis-report-section" id="report-([^"]+)"><h2>([^<]+)<\/h2>/g)].map(m=>[m[1],m[2]]),THESIS_SECTIONS);
+ for(const label of ["Diagrama Sankey del modelo de negocio","Análisis VRIO","Matriz DAFO","Historial de actualizaciones"]){
+  assert.ok(html.includes('<h3 class="thesis-source-subheading">'+label+'</h3>'),label);
+ }
+ assert.throws(()=>renderThesisReport(record,{...migrated,framework_version:"unknown"}),/Versión de marco/);
+ assert.ok(!html.includes("6–7 de diciembre de 2026."),"do not append the old HIMS history to a migrated source");
 });
