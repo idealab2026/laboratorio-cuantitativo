@@ -2,6 +2,7 @@ const REPOSITORY = "idealab2026/laboratorio-cuantitativo";
 const ACTIONS_API = "https://api.github.com/repos/" + REPOSITORY + "/actions/runs";
 const ACTIONS_WEB = "https://github.com/" + REPOSITORY + "/actions/runs/";
 const CAPTURE = "market_data_xnys.yml";
+const EXTRA_FLOWS = {"gs_quant_paper.yml":"6 carteras GS (incluye referencia)", "multi_agent_paper.yml":"1 motor independiente · IL-R002"};
 export const LIVE_REFRESH_MS = 180_000;
 const labels = {
   [CAPTURE]: "Captura de mercado",
@@ -16,6 +17,8 @@ const labels = {
   timesfm_weekly: "TimesFM · señal semanal",
   timesfm_one_day: "TimesFM · 1 día",
   genetic_sp500: "Genético S&P 500",
+  gs_quant_paper: "GS Quant · cierre y señal",
+  multi_agent_paper: "Debate Alpha · cierre y señal",
 };
 const statuses = {
   waiting: "Previsto",
@@ -102,7 +105,22 @@ export async function readLiveAttempts(session, fetcher = fetch, finishedJobs = 
   await Promise.all(runs.map(async run => {
     const workflow = run.path.split("/").at(-1);
     if (workflow !== CAPTURE) {
-      add(workflow, run, run);
+      // A green validation-only job is not a completed paper accounting flow.
+      if (Object.hasOwn(EXTRA_FLOWS, workflow) && run.status === "completed" &&
+          run.conclusion === "success") {
+        try {
+          const result = await getJSON(ACTIONS_API + "/" + run.id + "/jobs?per_page=100", fetcher);
+          if (!Array.isArray(result.jobs) || result.total_count > result.jobs.length)
+            throw new Error("Incomplete job list");
+          const job = result.jobs.find(j => j.steps?.some(step =>
+            step.name === lanes.get(workflow)?.accounting_step));
+          if (job && Number.isSafeInteger(job.id) && job.id > 0) add(workflow, job, run, true);
+          else attempts.push({workflow, status:"unknown", time:Date.parse(run.created_at), url:ACTIONS_WEB+run.id});
+        } catch {
+          partial = true;
+          attempts.push({workflow, status:"unknown", time:Date.parse(run.created_at), url:ACTIONS_WEB+run.id});
+        }
+      } else add(workflow, run, run);
       return;
     }
     try {
@@ -153,7 +171,256 @@ function clock(time, session) {
   return madrid.format(time) + (next ? " (+1)" : "");
 }
 
-export function renderLiveSession(session, live, now = Date.now(), loadingPlan = false, competingStrategies = null) {
+
+const nonnegative = n => Number.isSafeInteger(n) && n >= 0;
+const clockLink = "https://github.com/" + REPOSITORY + "/actions/workflows/operational-clock.yml";
+const operationalLabels = {
+  before_open:"Apertura pendiente", source_stale_or_unavailable:"Libro no vigente",
+  exit_only_waiting_preclose:"Solo salida en precierre", active_no_orders:"Sin órdenes de apertura",
+  partial_data:"Cotizaciones incompletas", prices_observed_not_settled:"Precio observado, no liquidado",
+  native_forward_settled:"Liquidación paper registrada", opening_window_missed:"Apertura vencida · sin ejecución",
+  not_ready:"No preparado", evidence_error:"Evidencia insuficiente", settled_native_paper:"Liquidación paper registrada",
+  already_settled:"Liquidación previamente registrada", awaiting_quotes:"Esperando cotizaciones"
+};
+const operationalLabel = code => operationalLabels[code] || "Consultar estado en el diario";
+function detailTable(key, title, rows, heads) {
+  if (!rows.length) return "";
+  return '<details class="session-phase-detail" data-session-detail="'+escape(key)+'"><summary>'+
+    escape(title)+'</summary><div class="session-phase-tablewrap"><table><thead><tr>'+
+    heads.map(h=>'<th>'+escape(h)+'</th>').join("")+'</tr></thead><tbody>'+
+    rows.map(row=>'<tr>'+row.map(value=>'<td>'+escape(value)+'</td>').join("")+'</tr>').join("")+
+    '</tbody></table></div></details>';
+}
+
+/** Plans, price observations and journal-confirmed fills have separate units.
+ * The current clock journal is never borrowed from a different session.
+ */
+export function renderOperationalOverview(session, context = {}, now = Date.now()) {
+  const {clock:doc, clockError, roster, debate}=context;
+  const heading='<h4 class="session-phase-heading">1 · Apertura y seguimiento intradía</h4>';
+  if (!doc || doc.session !== session.date || doc.schema !== "midas.operational_clock.v1" ||
+      !Number.isFinite(Date.parse(doc.checked_at_utc)) || Date.parse(doc.checked_at_utc)>now ||
+      !doc.slots || Array.isArray(doc.slots)) return heading+
+    '<p class="session-live-note">'+(clockError?"No se pudo consultar el reloj operativo.":"Sin control publicado para esta sesión.")+
+    (doc?.session?' Último control: '+escape(doc.session)+'.':'')+
+    ' Las órdenes y liquidaciones de hoy no se pueden confirmar.</p>'+
+    '<p><a href="'+clockLink+'" target="_blank" rel="noopener noreferrer">Abrir reloj operativo</a></p>';
+  const entries=Object.entries(doc.slots).sort(([a],[b])=>a.localeCompare(b));
+  const names=new Map((Array.isArray(roster)?roster:[]).map(r=>[r.slot,r.name]));
+  const name=id=>id+(names.has(id)?" · "+names.get(id):"");
+  const valid=entries.length>0&&entries.every(([id,lane])=>/^IL-\d{3}$/.test(id)&&lane&&
+    nonnegative(lane.planned)&&nonnegative(lane.observed)&&Array.isArray(lane.orders)&&
+    lane.orders.length===lane.planned&&lane.orders.every(o=>o.target_session===session.date&&
+      Date.parse(o.scheduled_at_utc)===session.open&&["buy","sell","rebalance"].includes(o.action)));
+  const planned=valid?entries.reduce((n,[,l])=>n+l.planned,0):null;
+  const observed=valid?entries.reduce((n,[,l])=>n+l.observed,0):null;
+  const count=action=>entries.reduce((n,[,l])=>n+l.orders.filter(o=>o.action===action).length,0);
+  const fills=lane=>lane.status==="native_forward_settled"?
+    (nonnegative(lane.fills_count)?lane.fills_count:null):0;
+  const confirmed=entries.every(([,l])=>fills(l)!==null)?entries.reduce((n,[,l])=>n+fills(l),0):null;
+  const gs=Object.entries(doc.gs_lanes||{}).filter(([id])=>/^GS-(0[1-5]|SPY)$/.test(id));
+  const gsReady=gs.filter(([,l])=>l?.status==="before_open").length;
+  const gsFills=gs.length===6&&gs.every(([,l])=>nonnegative(l?.fills))?
+    gs.reduce((n,[,l])=>n+l.fills,0):null;
+  const closing=entries.filter(([,l])=>l.exit_only_ready===true||l.weekly_exit_progress);
+  const exitRemaining=l=>Array.isArray(l.weekly_exit_progress?.remaining_tickers)?
+    l.weekly_exit_progress.remaining_tickers.length:nonnegative(l.holdings_count)?l.holdings_count:null;
+  const exitDone=l=>Array.isArray(l.weekly_exit_progress?.closed_tickers)?l.weekly_exit_progress.closed_tickers.length:0;
+  const pending=closing.every(([,l])=>exitRemaining(l)!==null)?
+    closing.reduce((n,[,l])=>n+exitRemaining(l),0):null;
+  const closed=closing.reduce((n,[,l])=>n+exitDone(l),0);
+  const n=v=>v===null||v===undefined?"N/D":String(v);
+  const ago=Math.floor((now-Date.parse(doc.checked_at_utc))/60000);
+  const health=clockError?"No se pudo actualizar; último control conservado":
+    session.phase==="open"&&ago>=30?"Control retrasado":
+    session.phase==="before"?"Plan de preapertura publicado":"Último control publicado";
+  const opening=entries.filter(([,l])=>l.planned>0);
+  const openingRows=opening.map(([id,l])=>[name(id),l.planned,
+    l.orders.map(o=>(o.action==="buy"?"C ":o.action==="sell"?"V ":"R ")+o.ticker).join(", "),
+    l.observed,operationalLabel(l.status)]);
+  const allRows=entries.map(([id,l])=>[name(id),n(l.holdings_count),n(l.planned),
+    n(fills(l)),operationalLabel(l.status)]);
+  const gsRows=gs.map(([id,l])=>[id,operationalLabel(l.status),n(nonnegative(l.fills)?l.fills:null)]);
+  const exitRows=closing.map(([id,l])=>[name(id),n(exitRemaining(l)),exitDone(l),operationalLabel(l.status)]);
+  const debateText=debate?'<p class="session-live-note">Debate Alpha (IL-R002) · último cierre '+
+    escape(debate.last_session)+' · '+n(debate.positions)+' posiciones · '+n(debate.pending_orders)+
+    ' objetivos pendientes en ese diario (no equivale a órdenes de hoy).</p>':
+    '<p class="session-live-note">Debate Alpha (IL-R002) · diario no disponible en esta lectura.</p>';
+  return heading+'<p class="session-live-freshness">'+escape(health)+' · '+escape(madrid.format(Date.parse(doc.checked_at_utc)))+
+    ' (Madrid) · <a href="'+clockLink+'" target="_blank" rel="noopener noreferrer">Reloj compartido</a></p>'+
+    '<div class="session-phase-grid"><div><small>Órdenes fijadas para las '+clock(session.open,session)+'</small><strong>'+n(planned)+
+    '</strong><span>'+(valid?count("buy")+' compras · '+count("sell")+' ventas'+(count("rebalance")?' · '+count("rebalance")+' rebalanceos':''):'Plan no conciliado')+
+    '</span></div><div><small>Órdenes con precio observado</small><strong>'+n(observed)+' / '+n(planned)+
+    '</strong><span>No equivale a ejecución.</span></div><div><small>Operaciones paper confirmadas en el control</small><strong>'+n(confirmed)+
+    '</strong><span>Incluye apertura, stops y salidas; excluye GS.</span></div><div><small>GS Quant · cohorte separada</small><strong>'+
+    (gs.length===6?gs.length:"N/D")+'</strong><span>'+(gs.length===6?gsReady+' pendientes de apertura · '+n(gsFills)+' liquidaciones registradas':'Sin cobertura completa')+
+    '</span></div></div>'+
+    detailTable("opening","Desglose de órdenes de apertura · "+opening.length+" algoritmos",openingRows,["Algoritmo","Órdenes","C = compra · V = venta · R = rebalanceo","Con precio","Estado"])+
+    detailTable("gs","GS Quant · estado por cartera",gsRows,["Cartera","Estado","Operaciones paper registradas"])+
+    debateText+detailTable("intraday","Todos los algoritmos del reloj · incluyendo los que mantienen posiciones",allRows,
+      ["Algoritmo","Posiciones de origen","Órdenes de apertura","Operaciones paper confirmadas","Estado"])+
+    '<h4 class="session-phase-heading">2 · Precierre · '+clock(session.close,session)+'</h4>'+
+    '<p><strong>'+n(pending)+'</strong> posiciones pendientes en '+closing.length+
+    ' carteras habilitadas para salida condicionada · <strong>'+closed+'</strong> salidas documentadas en este control. '+
+    'Solo se liquidan dentro de la ventana permitida, con cotizaciones verificadas.</p>'+
+    detailTable("preclose","Desglose de salidas de precierre",exitRows,["Algoritmo","Posiciones pendientes","Salidas registradas","Estado"]);
+}
+
+
+const gsIds=["GS-01","GS-02","GS-03","GS-04","GS-05","GS-SPY"];
+const goodClock=(session,doc,now)=>doc?.schema==="midas.operational_clock.v1"&&
+  doc.session===session.date&&Number.isFinite(Date.parse(doc.checked_at_utc))&&
+  Date.parse(doc.checked_at_utc)<=now&&doc.slots&&!Array.isArray(doc.slots);
+const validTime=(t,session,now)=>Number.isFinite(t)&&t>=session.open&&t<session.close&&t<=now;
+const fmtCount=n=>nonnegative(n)?String(n):"N/D";
+const gsSettled=l=>["settled_native_paper","already_settled"].includes(l?.status);
+
+function portfolioActivity(lane) {
+  if(!lane)return {text:"Sin control individual de hoy",tone:"unknown"};
+  const planned=nonnegative(lane.planned)?lane.planned:null;
+  const count=lane.status==="native_forward_settled"&&nonnegative(lane.fills_count)?lane.fills_count:null;
+  const pending=Array.isArray(lane.weekly_exit_progress?.remaining_tickers)?
+    lane.weekly_exit_progress.remaining_tickers.length:
+    lane.exit_only_ready&&nonnegative(lane.holdings_count)?lane.holdings_count:null;
+  if(lane.status==="source_stale_or_unavailable")
+    return {text:"Libro no vigente",tone:"failure"};
+  if(pending!==null&&pending>0)return {text:pending+" posiciones por cerrar · precierre",tone:"waiting",
+    sub:count!==null?count+" operaciones registradas":""};
+  if(count!==null)return {text:count>0?count+" operaciones paper":"Plan procesado · 0 operaciones",
+    tone:count>0?"success":planned>0?"unknown":"waiting",
+    sub:planned>0?planned+" órdenes fijadas para apertura":""};
+  if(lane.status==="opening_window_missed")return {text:"Apertura vencida · no ejecutada",tone:"failure"};
+  if(lane.status==="partial_data")return {text:"Cotizaciones incompletas",tone:"unknown",
+    sub:fmtCount(lane.observed)+"/"+fmtCount(planned)+" órdenes con precio"};
+  if(lane.status==="prices_observed_not_settled")return {text:"Precios observados · sin liquidar",tone:"unknown",
+    sub:fmtCount(lane.observed)+"/"+fmtCount(planned)+" órdenes con precio"};
+  if(planned>0)return {text:planned+" órdenes de apertura · pendientes",tone:"waiting"};
+  if(planned===0)return {text:nonnegative(lane.holdings_count)&&lane.holdings_count===0?
+    "Sin órdenes · en efectivo":"Sin órdenes de apertura",tone:"waiting",
+    sub:nonnegative(lane.holdings_count)&&lane.holdings_count>0?lane.holdings_count+" posiciones de origen":""};
+  return {text:"Actividad no acreditada",tone:"unknown"};
+}
+
+/** One row per participating portfolio. Shared workflow attempts are not
+ * individual executions; only dated native fills draw operation markers. */
+export function buildIndividualTimelineRows(session, lanes, context={}, now=Date.now()) {
+  const doc=goodClock(session,context.clock,now)?context.clock:null;
+  const gs=context.gs?.books||{};
+  const tracks=context.signals?.tracks||{};
+  const catalogue=new Map();
+  for(const entry of Array.isArray(context.roster)?context.roster:[])
+    if(/^IL-\d{3}$/.test(entry.slot))catalogue.set(entry.slot,{id:entry.slot,name:entry.name,group:entry.group});
+  for(const id of new Set([...lanes.flatMap(l=>l.slots),...Object.keys(doc?.slots||{})]))
+    if(/^IL-\d{3}$/.test(id)&&!catalogue.has(id))
+      catalogue.set(id,{id,name:tracks[id]?.label||id,group:"Catálogo original"});
+  if(lanes.some(l=>l.workflow==="gs_quant_paper.yml")||Object.keys(gs).length||doc?.gs_lanes)
+    for(const id of gsIds)catalogue.set(id,{id,name:gs[id]?.name||id,group:"GS Quant · cohorte independiente"});
+  if(lanes.some(l=>l.workflow==="multi_agent_paper.yml")||context.debate||doc?.debate)
+    catalogue.set("IL-R002",{id:"IL-R002",name:"Debate Alpha",group:"Participación experimental"});
+  return [...catalogue.values()].sort((a,b)=>{
+    const rank=id=>id.startsWith("GS-")?1:id==="IL-R002"?2:0;
+    return rank(a.id)-rank(b.id)||a.id.localeCompare(b.id);
+  }).map(entry=>{
+    const id=entry.id,isGS=gsIds.includes(id),isDebate=id==="IL-R002";
+    const related=lanes.filter(l=>l.slots.includes(id)||
+      isGS&&l.workflow==="gs_quant_paper.yml"||isDebate&&l.workflow==="multi_agent_paper.yml");
+    const lane=doc?.slots?.[id],gsLane=doc?.gs_lanes?.[id],book=gs[id],track=tracks[id];
+    let activity=portfolioActivity(lane), planned=[],fills=[];
+    const normalized=(f,side,quantity)=>({
+      time:Date.parse(f.observed_at_utc),label:(side==="buy"?"Compra ":"Venta ")+f.ticker,
+      ticker:f.ticker,side,price:f.price,quantity,fee:f.fee
+    });
+    if(lane){
+      if(nonnegative(lane.planned)&&lane.planned>0)
+        planned.push({time:session.open,label:lane.planned+" órdenes fijadas · apertura"});
+      if(lane.exit_only_ready||lane.weekly_exit_progress)
+        planned.push({time:session.close-270000,label:"Salida condicionada · ventana de precierre"});
+      if(lane.status==="native_forward_settled"&&nonnegative(lane.fills_count)&&lane.fills_count>0&&Array.isArray(lane.fills))
+        fills=lane.fills.filter(f=>validTime(Date.parse(f.observed_at_utc),session,now)&&
+          (f.date===undefined||f.date===session.date)&&
+          ["buy","sell"].includes(f.side)&&typeof f.ticker==="string")
+          .map(f=>normalized(f,f.side,f.quantity));
+    }else if(isGS){
+      if((gsLane&&["before_open","awaiting_fresh_quotes","settled_native_paper","already_settled"].includes(gsLane.status))||
+         book?.pending?.target_session===session.date)
+        planned.push({time:session.open,label:"Plan de apertura GS"});
+      if(gsSettled(gsLane)){
+        activity={text:fmtCount(gsLane.fills)+" operaciones paper · rebalanceo procesado",tone:gsLane.fills>0?"success":"unknown"};
+        const marker=book?.forward_executions?.[session.date];
+        if(marker&&marker.lock_sha256===doc.lock_sha256&&marker.fills_count===gsLane.fills&&
+            /^[a-f0-9]{64}$/.test(marker.signal_sha256||"")&&Array.isArray(book.trades)){
+          const dated=book.trades.filter(f=>f.date===session.date&&f.execution==="forward_observed_paper"&&
+            f.lock_sha256===marker.lock_sha256&&f.signal_sha256===marker.signal_sha256&&
+            validTime(Date.parse(f.observed_at_utc),session,now)&&Number.isFinite(f.shares)&&f.shares!==0);
+          if(dated.length===marker.fills_count)fills=dated.map(f=>normalized(f,f.shares>0?"buy":"sell",Math.abs(f.shares)));
+        }
+      }else if(gsLane)activity={text:gsLane.status==="awaiting_fresh_quotes"?"Esperando cotizaciones":
+        gsLane.status==="before_open"?"Apertura GS pendiente":operationalLabel(gsLane.status),
+        tone:gsLane.status==="before_open"?"waiting":"unknown",
+        sub:Array.isArray(gsLane.missing)?gsLane.missing.join(", "):""};
+    }else if(isDebate){
+      const report=doc?.debate;
+      activity=report?{text:"Control: "+operationalLabel(report.status),tone:"unknown"}:
+        {text:"Sin liquidación individual acreditada hoy",tone:"unknown"};
+      if(context.debate&&doc&&context.debate.last_session===doc.previous_session)
+        activity.sub=fmtCount(context.debate.positions)+" posiciones al cierre anterior · "+
+          fmtCount(context.debate.pending_orders)+" objetivos en el diario";
+    }else if(entry.group==="ML semanal · legado")
+      activity={text:"ML legado · sin control intradía",tone:"waiting",
+        sub:"Sin flujo diario en el calendario"};
+    const last=isGS?book?.last_session:isDebate?context.debate?.last_session:track?.session;
+    const mark=last===session.date?"Cierre de hoy registrado"+(track?.status==="paused"?" · entradas pausadas":""):
+      typeof last==="string"&&datePattern.test(last)?"Últ. cierre "+last.slice(8,10)+"/"+last.slice(5,7):"Cierre no acreditado";
+    const flow=!related.length?"Sin flujo poscierre previsto":
+      related.map(l=>(l.slots.length>1||isGS?"Motor compartido: ":"")+
+        labelFor(l.workflow)+" · "+statuses[l.status]).join(" / ");
+    const control=doc&&(lane||gsLane||isDebate&&doc.debate)&&
+      validTime(Date.parse(doc.checked_at_utc),session,now)?Date.parse(doc.checked_at_utc):null;
+    // The verified signal feed contains executions for its own dated session,
+    // but does not attest an intraday timestamp or quantity. Never plot these
+    // date-only journal records as timed markers or add them to clock fills.
+    const datedJournal=!isGS&&!isDebate&&track?.session===session.date&&Array.isArray(track.executions)?
+      track.executions.filter(f=>["buy","sell"].includes(f.action)&&typeof f.ticker==="string")
+        .map(f=>({time:null,ticker:f.ticker,side:f.action,price:f.price,quantity:null,fee:null})):null;
+    const confirmedCount=lane?.status==="native_forward_settled"&&nonnegative(lane.fills_count)?lane.fills_count:
+      isGS&&gsSettled(gsLane)&&nonnegative(gsLane.fills)?gsLane.fills:null;
+    return {...entry,activity,planned,fills,related,control,mark,flow,marked:last===session.date,
+      datedJournal,confirmedCount,currency:isGS?context.gs?.currency:track?.currency};
+  });
+}
+
+const operationNumber=(value,digits=2)=>Number.isFinite(value)&&value>=0?
+  new Intl.NumberFormat("es-ES",{minimumFractionDigits:0,maximumFractionDigits:digits}).format(value):"N/D";
+function renderSessionTrades(row,session){
+  const journal=row.datedJournal;
+  // Prefer dated, individually reconciled fills. If the end-of-session journal
+  // has wider coverage, show that source separately, never add both counts.
+  const useJournal=journal!==null&&journal!==undefined&&journal.length>row.fills.length;
+  const trades=useJournal?journal:[...row.fills].sort((a,b)=>a.time-b.time);
+  const knownZero=journal?.length===0||row.confirmedCount===0;
+  const currency=["USD","EUR"].includes(row.currency)?row.currency:"moneda N/D";
+  const source=useJournal?"Diario de la sesión · sin hora individual publicada":"Control operativo · operaciones paper verificadas";
+  const title='<div class="session-trade-content"><strong>Operaciones de esta sesión · '+escape(row.id)+'</strong>';
+  if(!trades.length)return title+'<p class="session-live-note">'+
+    (row.confirmedCount>0?"El control acredita "+row.confirmedCount+" operaciones, pero su detalle individual todavía no está verificado.":
+      knownZero?"No hay compras ni ventas registradas en la fuente disponible para esta sesión.":
+      "Sin operaciones individuales acreditadas para esta sesión en las fuentes disponibles. No equivale a cero operaciones.")+
+    '</p></div>';
+  const partial=!useJournal&&row.confirmedCount!==null&&trades.length<row.confirmedCount;
+  return title+'<p class="session-live-note">'+escape(source)+' · '+trades.length+' operaciones'+
+    (partial?' de '+row.confirmedCount+' acreditadas (detalle parcial)':'')+
+    (useJournal&&row.fills.length?' · El diario tiene mayor cobertura; no se suma al control intradía.':'')+
+    '</p><table class="session-trade-table"><thead><tr>'+
+    ["Hora observada (Madrid)","Ticker","Operación","Cantidad","Precio ("+currency+")","Importe bruto ("+currency+")","Comisión ("+currency+")"]
+      .map(h=>'<th scope="col">'+escape(h)+'</th>').join("")+'</tr></thead><tbody>'+
+    trades.map(f=>'<tr><td>'+escape(Number.isFinite(f.time)?clock(f.time,session):"N/D")+
+      '</td><th scope="row">'+escape(f.ticker)+'</th><td><strong class="audit-'+escape(f.side)+'">'+
+      (f.side==="buy"?"Compra":"Venta")+'</strong></td><td>'+operationNumber(f.quantity,6)+'</td><td>'+
+      operationNumber(f.price,4)+'</td><td>'+operationNumber(Number.isFinite(f.quantity)&&Number.isFinite(f.price)?f.quantity*f.price:null)+
+      '</td><td>'+operationNumber(f.fee)+'</td></tr>').join("")+'</tbody></table></div>';
+}
+
+export function renderLiveSession(session, live, now = Date.now(), loadingPlan = false, competingStrategies = null, context = {}) {
   const date = longDate.format(new Date(session.date + "T12:00:00Z"));
   const phase = {before: "Antes de la apertura", open: "Mercado abierto",
     after: "Mercado cerrado", closed: "Sin sesión bursátil", unavailable: "Calendario pendiente"};
@@ -178,13 +445,7 @@ export function renderLiveSession(session, live, now = Date.now(), loadingPlan =
     const due = lane.due.map(Date.parse);
     return {...lane, observed, due, status: laneStatus(observed, due, now, verified)};
   });
-  const slots = new Set(rows.flatMap(row => row.slots));
-  const active = rows.filter(row => row.slots.length);
-  const done = [...slots].filter(slot => active.filter(row => row.slots.includes(slot))
-    .every(row => row.status === "success")).length;
-  const running = new Set(active.filter(row => ["queued", "running"].includes(row.status)).flatMap(row => row.slots)).size;
-  const failures = active.filter(row => row.status === "failure").length;
-  const end = Math.max(session.close, ...rows.flatMap(row => row.due), ...attempts.map(a => a.time));
+   const end = Math.max(session.close, ...rows.flatMap(row => row.due), ...attempts.map(a => a.time));
   const position = time => Math.max(0, Math.min(100, 100 * (time - session.open) / (end - session.open)));
   const style = time => "left:" + position(time).toFixed(2) + "%";
   const statusText = latest?.status === "error" ? (latest.checked ?
@@ -193,44 +454,69 @@ export function renderLiveSession(session, live, now = Date.now(), loadingPlan =
     latest?.checked ? "Última consulta " + madrid.format(latest.checked) + " (Madrid)." : "Consultando GitHub Actions…";
   const marketWidth = position(session.close).toFixed(2);
   const nowMarker = now >= session.open && now <= end ? '<i class="session-live-now" style="' + style(now) + '" aria-hidden="true"></i>' : "";
-  const chartRows = rows.map(row => {
-    const planned = row.due.map(time => '<i class="session-live-marker planned" style="' + style(time) +
-      '" title="Previsto ' + clock(time, session) + '" aria-hidden="true"></i>').join("");
-    const observed = row.observed.map(a => '<a class="session-live-marker ' + a.status + '" style="' + style(a.time) +
-      '" href="' + escape(a.url) + '" target="_blank" rel="noopener noreferrer" title="' + statuses[a.status] + ' · ' +
-      clock(a.time, session) + '" aria-label="' + labelFor(row.workflow) + ', ' + statuses[a.status] + ', ' +
-      clock(a.time, session) + '"></a>').join("");
-    return '<div class="session-live-lane"><div class="session-live-lane-name"><strong>' + labelFor(row.workflow) +
-      '</strong><small>' + (row.slots.length ? row.slots.length + (row.slots.length === 1 ? " algoritmo" : " algoritmos") : "Fuente compartida") +
-      '</small></div><div class="session-live-track" style="--market-width:' + marketWidth + '%">' +
-      nowMarker + planned + observed + '</div><span class="session-live-status ' + row.status + '">' +
-      statuses[row.status] + '<small>' + clock(row.observed.at(-1)?.time ?? row.due[0], session) + '</small></span></div>';
+  const individual=buildIndividualTimelineRows(session,rows,context,now);
+  const marker=(time,kind,label,url=null)=> {
+    if(!Number.isFinite(time))return "";
+    const title=escape(label+" · "+clock(time,session));
+    const attrs=' class="session-live-marker '+kind+'" style="'+style(time)+'" title="'+title+'" aria-label="'+title+'"';
+    return url?'<a'+attrs+' href="'+escape(url)+'" target="_blank" rel="noopener noreferrer"></a>':
+      '<i'+attrs+' role="img"></i>';
+  };
+  const sharedMarks=lane=>lane.due.map(t=>marker(t,"planned","Horario del motor: "+labelFor(lane.workflow))).join("")+
+    lane.observed.map(a=>marker(a.time,"shared-"+a.status,"Motor: "+labelFor(lane.workflow)+" · "+statuses[a.status],a.url)).join("");
+  const chartRows=individual.map(row=>{
+    // Multiple fills in the same minute are one readable marker, not a single trade.
+    const buckets=new Map();
+    for(const fill of row.fills){
+      const key=Math.floor(fill.time/60000);
+      if(!buckets.has(key))buckets.set(key,{time:fill.time,labels:[]});
+      buckets.get(key).labels.push(fill.label);
+    }
+    const trades=[...buckets.values()].map(b=>marker(b.time,"trade",
+      b.labels.length+" operaciones paper: "+b.labels.join(", "))).join("");
+    const name=row.name===row.id||row.name?.startsWith(row.id+" ")?row.name:row.id+" · "+row.name;
+    return '<details class="session-individual-lane session-trade-disclosure" data-session-detail="'+escape(session.date+":"+row.id)+'" data-session-algorithm="'+escape(row.id)+'">'+
+      '<summary class="session-live-lane session-row-toggle" aria-label="'+escape("Ver operaciones de hoy de "+name)+'">'+
+      '<span class="session-live-lane-name"><strong>'+escape(name)+'</strong><small>'+escape(row.group||"")+'</small></span>'+
+      '<span class="session-live-track" style="--market-width:'+marketWidth+'%">'+nowMarker+
+      row.planned.map(p=>marker(p.time,"planned",p.label)).join("")+
+      row.related.map(sharedMarks).join("")+
+      (row.control!==null&&!trades?marker(row.control,"control","Control del reloj publicado; no acredita una operación"):"")+trades+'</span>'+
+      '<span class="session-live-status '+row.activity.tone+'">'+escape(row.activity.text)+
+      (row.activity.sub?'<small>'+escape(row.activity.sub)+'</small>':"")+
+      '<small class="session-book-mark'+(row.marked?' recorded':'')+'">'+escape(row.mark)+'</small>'+
+      '<small class="session-flow-note">'+escape(row.flow)+'</small></span></summary>'+renderSessionTrades(row,session)+'</details>';
   }).join("");
-  const counts = latest?.checked ? '<strong>' + done + ' / ' + slots.size +
-    '</strong><span>algoritmos con sus flujos completados</span><span>' + running + ' en cola o en curso</span>' :
-    '<strong>' + slots.size + '</strong><span>algoritmos previstos</span>';
-  // The comparison cohort is defined by the verified roster. The plan alone
-  // cannot prove how many strategies are active but not scheduled today.
-  const hasCohort = Number.isInteger(competingStrategies) && competingStrategies >= slots.size;
-  const unscheduled = hasCohort ? competingStrategies - slots.size : null;
-  const cohortLine = hasCohort ?
-    '<div class="session-live-cohort" role="note" aria-label="Desglose de estrategias en competición para esta sesión">' +
-    '<span><strong>' + competingStrategies + '</strong> en competición</span>' +
-    '<span class="session-live-cohort-equals">=</span>' +
-    '<span><strong>' + slots.size + '</strong> programadas hoy</span>' +
-    '<span class="session-live-cohort-equals">+</span>' +
-    '<span><strong>' + unscheduled + '</strong> sin ejecución prevista hoy</span></div>' :
-    '<p class="session-live-cohort-pending">Mostrando solo las programadas para esta sesión; comprobando el catálogo activo.</p>';
-  return header + '<div class="session-live-summary">' + counts +
-    (failures ? '<span class="session-live-status failure">' + failures + (failures === 1 ? ' flujo con incidencias' : ' flujos con incidencias') + '</span>' : "") +
-    '</div>' + cohortLine + '<p class="session-live-freshness" role="status">' + statusText + ' Actualización cada 3 min.</p>' +
+  const sharedCapture=rows.filter(r=>r.workflow===CAPTURE).map(row=>
+    '<div class="session-live-lane session-source-lane"><div class="session-live-lane-name"><strong>Captura de mercado</strong><small>Infraestructura común · no es algoritmo</small></div>'+
+    '<div class="session-live-track" style="--market-width:'+marketWidth+'%">'+nowMarker+sharedMarks(row)+'</div>'+
+    '<span class="session-live-status '+row.status+'">'+statuses[row.status]+'<small>'+
+    clock(row.observed.at(-1)?.time??row.due[0],session)+'</small></span></div>').join("");
+  const clockDoc=goodClock(session,context.clock,now)?context.clock:null;
+  const clockAge=clockDoc?Math.floor((now-Date.parse(clockDoc.checked_at_utc))/60000):null;
+  const clockText=clockDoc?
+    "Control operativo: "+madrid.format(Date.parse(clockDoc.checked_at_utc))+" (Madrid)"+
+      (context.clockError?" · última copia; fallo de consulta":session.phase==="open"&&clockAge>=30?" · retrasado":""):
+    "Sin control operativo publicado para esta sesión";
+  return header+
+    '<p class="session-live-freshness" role="status">'+escape(statusText)+' '+escape(clockText)+
+    ' · Actualización cada 3 min. Pulsa una fila para ver sus operaciones de hoy.</p>'+
     '<div class="session-live-scroll" tabindex="0" role="region" aria-label="Cronología de ejecuciones">' +
-    '<div class="session-live-chart"><div class="session-live-lane session-live-axis"><span>Motor</span><div class="session-live-track">' +
+    '<div class="session-live-chart"><div class="session-live-sticky">' +
+    '<div class="session-live-legend" aria-label="Significado de los marcadores de la cronología">' +
+    '<span><i class="legend-planned" aria-hidden="true"></i>Orden o proceso previsto</span>' +
+    '<span><i class="legend-control" aria-hidden="true"></i>Control del reloj (no es una operación)</span>' +
+    '<span><i class="legend-run" aria-hidden="true"></i>Operaciones paper verificadas</span>' +
+    '<span><i class="legend-shared" aria-hidden="true"></i>Motor completado</span>' +
+    '<span><i class="legend-shared legend-shared-active" aria-hidden="true"></i>Motor en cola/en curso</span>' +
+    '<span><i class="legend-shared legend-shared-failure" aria-hidden="true"></i>Motor con incidencias</span>' +
+    '<span><i class="legend-shared legend-shared-unknown" aria-hidden="true"></i>Motor sin confirmar</span>' +
+    '<span><i class="legend-market" aria-hidden="true"></i>Mercado abierto</span>' +
+    '<span><i class="legend-now" aria-hidden="true"></i>Hora actual</span><span>Madrid · (+1) día siguiente</span></div>' +
+    '<div class="session-live-lane session-live-axis"><span>Algoritmo</span><div class="session-live-track">' +
     '<span class="session-live-open">Apertura ' + clock(session.open, session) + '</span>' +
     '<span class="session-live-close" style="' + style(session.close) + '">Cierre ' + clock(session.close, session) + '</span>' +
-    '<span class="session-live-end">' + clock(end, session) + '</span></div><span>Estado</span></div>' + chartRows + '</div></div>' +
-    '<div class="session-live-legend"><span><i class="legend-planned"></i>Horario previsto</span>' +
-    '<span><i class="legend-run"></i>Ejecución observada</span><span><i class="legend-market"></i>Mercado abierto</span>' +
-    '<span><i class="legend-now"></i>Ahora</span><span>Hora de Madrid · (+1) día siguiente</span></div>' +
-    '<p class="session-live-note">El gráfico sigue los procesos programados de GitHub Actions. Las valoraciones y las operaciones se verifican en sus diarios.</p>';
+    '<span class="session-live-end">' + clock(end, session) + '</span></div><span>Actividad individual / poscierre</span></div></div>' +
+    '<div class="session-live-body">' + chartRows + '</div>' + sharedCapture + '</div></div>' +
+    '<p class="session-live-note">Los marcadores de motores no acreditan operaciones individuales. La cronología solo sitúa operaciones con hora verificada; el desplegable muestra también las operaciones fechadas sin hora cuando el diario de hoy las publica.</p>';
 }

@@ -551,10 +551,17 @@ def build(registry, paper_config, paper_state=None, legacy_state=None, now=None,
                 "note": "Libro semanal prospectivo desde 02/10/2026: liquidación al final de "
                         "la siguiente semana, sin NAV diario ni fills registrados lunes-jueves. "
                         "Resultado semanal separado; NO participa en la competición diaria ni "
-                        "se suma a la rentabilidad de la campaña diaria."
+                        "se suma a la rentabilidad de la campaña diaria. Desde el 08/12/2026 "
+                        "queda archivado: las instrucciones pendientes se conservan únicamente como evidencia histórica."
             }
-            legacy.update(_activity(None, book.get("pending"),
-                                    pending_label="señales congeladas · liquidación semanal pendiente"))
+            legacy.update({
+                "activity_state": "unknown",
+                "activity_label": "Archivo · liquidación diferida retirada",
+                "activity_tickers": [],
+                "open_positions_count": 0,
+                "pending_orders_count": 0,
+                "archived_pending_orders_count": len(book.get("pending") or []),
+            })
             rows.append(legacy)
     for strategy_key, item in tfg_tracks.items():
         capital_tfg = None if tfg_config is None else _equity(

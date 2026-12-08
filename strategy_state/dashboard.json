@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-08T13:29:32.379259+00:00",
+  "generated_at_utc": "2026-12-08T17:29:28.528671+00:00",
   "principle": "Comparar rentabilidad acumulada y riesgo observado; no ordenar carteras con distintas fechas de inicio o supuestos de ejecución.",
   "counts": {
     "paper_with_diary": 18,
@@ -1089,8 +1089,8 @@
       "note": "Nueva campaña S&P500 503 símbolos; las carteras originales de 8 títulos se conservan históricas y no transfieren NAV ni operaciones. Reconciliación registrada con retraso sobre órdenes previamente fijadas y OHLC común exacto; no acredita una ejecución puntual. Datos históricos corregidos para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
       "evaluated_universe_symbols": 486,
       "eligible_universe_symbols": 503,
-      "activity_state": "active_pending",
-      "activity_label": "7 posiciones · 1 orden paper para próxima apertura · Inactividad sin operaciones: 2026-11-03, 2026-11-04, 2026-11-18, 2026-11-19, 2026-11-20 · Primera apertura posible (condicionada): 2026-11-23 · Cálculo tardío: 2026-11-04",
+      "activity_state": "active",
+      "activity_label": "7 posiciones abiertas · Inactividad sin operaciones: 2026-11-03, 2026-11-04, 2026-11-18, 2026-11-19, 2026-11-20 · Primera apertura posible (condicionada): 2026-11-23 · Cálculo tardío: 2026-11-04",
       "activity_tickers": [
         "BF-B",
         "CNP",
@@ -1098,11 +1098,10 @@
         "DOC",
         "EXPD",
         "RSG",
-        "YUM",
-        "FFIV"
+        "YUM"
       ],
       "open_positions_count": 7,
-      "pending_orders_count": 1,
+      "pending_orders_count": 0,
       "inactive_sessions": [
         "2026-11-03",
         "2026-11-04",
@@ -1306,8 +1305,8 @@
       "note": "Nueva campaña S&P500 503 símbolos; las carteras originales de 8 títulos se conservan históricas y no transfieren NAV ni operaciones. Derecho de cobro pendiente, separado del efectivo disponible. Para KVUE se usa una referencia temporal OCC, no el importe final de liquidación. Datos históricos corregidos para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
       "evaluated_universe_symbols": 486,
       "eligible_universe_symbols": 503,
-      "activity_state": "active_pending",
-      "activity_label": "7 posiciones · 1 orden paper para próxima apertura · Inactividad sin operaciones: 2026-11-02, 2026-11-03, 2026-11-04, 2026-11-05, 2026-11-06, 2026-11-09, 2026-11-10, 2026-11-11, 2026-11-12, 2026-11-13, 2026-11-16, 2026-11-17, 2026-11-18, 2026-11-27 · Primera apertura posible (condicionada): 2026-11-30 · CANJE CON VALORACIÓN PROVISIONAL; cobro separado del efectivo",
+      "activity_state": "active",
+      "activity_label": "7 posiciones abiertas · Inactividad sin operaciones: 2026-11-02, 2026-11-03, 2026-11-04, 2026-11-05, 2026-11-06, 2026-11-09, 2026-11-10, 2026-11-11, 2026-11-12, 2026-11-13, 2026-11-16, 2026-11-17, 2026-11-18, 2026-11-27 · Primera apertura posible (condicionada): 2026-11-30 · CANJE CON VALORACIÓN PROVISIONAL; cobro separado del efectivo",
       "activity_tickers": [
         "ABT",
         "DRI",
@@ -1315,11 +1314,10 @@
         "LH",
         "SJM",
         "TJX",
-        "WELL",
-        "INCY"
+        "WELL"
       ],
       "open_positions_count": 7,
-      "pending_orders_count": 1,
+      "pending_orders_count": 0,
       "inactive_sessions": [
         "2026-11-02",
         "2026-11-03",
@@ -1557,20 +1555,18 @@
       "note": "Nueva campaña S&P500 503 símbolos; las carteras originales de 8 títulos se conservan históricas y no transfieren NAV ni operaciones. Reconciliación registrada con retraso sobre órdenes previamente fijadas y OHLC común exacto; no acredita una ejecución puntual. Datos históricos corregidos para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
       "evaluated_universe_symbols": 486,
       "eligible_universe_symbols": 503,
-      "activity_state": "active_pending",
-      "activity_label": "6 posiciones · 2 órdenes paper para próxima apertura · Inactividad sin operaciones: 2026-11-12, 2026-11-13, 2026-11-16, 2026-11-17, 2026-11-19, 2026-11-20, 2026-11-27 · Primera apertura posible (condicionada): 2026-11-30 · Cálculo tardío: 2026-11-02, 2026-11-04",
+      "activity_state": "active",
+      "activity_label": "6 posiciones abiertas · Inactividad sin operaciones: 2026-11-12, 2026-11-13, 2026-11-16, 2026-11-17, 2026-11-19, 2026-11-20, 2026-11-27 · Primera apertura posible (condicionada): 2026-11-30 · Cálculo tardío: 2026-11-02, 2026-11-04",
       "activity_tickers": [
         "CMCSA",
         "DLTR",
         "ESS",
         "FE",
         "GILD",
-        "TRGP",
-        "HSY",
-        "PG"
+        "TRGP"
       ],
       "open_positions_count": 6,
-      "pending_orders_count": 2,
+      "pending_orders_count": 0,
       "inactive_sessions": [
         "2026-11-12",
         "2026-11-13",
@@ -1777,19 +1773,18 @@
       "note": "Nueva campaña S&P500 503 símbolos; las carteras originales de 8 títulos se conservan históricas y no transfieren NAV ni operaciones. Datos históricos corregidos para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
       "evaluated_universe_symbols": 486,
       "eligible_universe_symbols": 503,
-      "activity_state": "active_pending",
-      "activity_label": "7 posiciones · 1 orden paper para próxima apertura",
+      "activity_state": "active",
+      "activity_label": "6 posiciones abiertas",
       "activity_tickers": [
         "ALB",
         "BAC",
         "BG",
-        "CZR",
         "GOOG",
         "IVZ",
         "STT"
       ],
-      "open_positions_count": 7,
-      "pending_orders_count": 1,
+      "open_positions_count": 6,
+      "pending_orders_count": 0,
       "source_quarantine_sessions": [
         "2026-12-02",
         "2026-12-03",
@@ -1979,20 +1974,18 @@
       "note": "Nueva campaña S&P500 503 símbolos; las carteras originales de 8 títulos se conservan históricas y no transfieren NAV ni operaciones. Datos históricos corregidos para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
       "evaluated_universe_symbols": 486,
       "eligible_universe_symbols": 503,
-      "activity_state": "active_pending",
-      "activity_label": "6 posiciones · 2 órdenes paper para próxima apertura · Inactividad sin operaciones: 2026-11-03, 2026-11-04, 2026-11-27 · Primera apertura posible (condicionada): 2026-11-30",
+      "activity_state": "active",
+      "activity_label": "6 posiciones abiertas · Inactividad sin operaciones: 2026-11-03, 2026-11-04, 2026-11-27 · Primera apertura posible (condicionada): 2026-11-30",
       "activity_tickers": [
         "CAH",
         "DLTR",
         "DRI",
         "EPAM",
         "PCG",
-        "WMT",
-        "CBOE",
-        "REGN"
+        "WMT"
       ],
       "open_positions_count": 6,
-      "pending_orders_count": 2,
+      "pending_orders_count": 0,
       "inactive_sessions": [
         "2026-11-03",
         "2026-11-04",
@@ -2191,20 +2184,18 @@
       "note": "Nueva campaña S&P500 503 símbolos; las carteras originales de 8 títulos se conservan históricas y no transfieren NAV ni operaciones. Datos históricos corregidos para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
       "evaluated_universe_symbols": 486,
       "eligible_universe_symbols": 503,
-      "activity_state": "active_pending",
-      "activity_label": "6 posiciones · 2 órdenes paper para próxima apertura · Inactividad sin operaciones: 2026-11-03, 2026-11-04 · Primera apertura posible (condicionada): 2026-11-05",
+      "activity_state": "active",
+      "activity_label": "6 posiciones abiertas · Inactividad sin operaciones: 2026-11-03, 2026-11-04 · Primera apertura posible (condicionada): 2026-11-05",
       "activity_tickers": [
         "COST",
         "DLTR",
         "ERIE",
         "HRL",
         "LW",
-        "PCG",
-        "CHTR",
-        "REGN"
+        "PCG"
       ],
       "open_positions_count": 6,
-      "pending_orders_count": 2,
+      "pending_orders_count": 0,
       "inactive_sessions": [
         "2026-11-03",
         "2026-11-04"
@@ -2402,8 +2393,8 @@
       "note": "Nueva campaña S&P500 503 símbolos; las carteras originales de 8 títulos se conservan históricas y no transfieren NAV ni operaciones. Datos históricos corregidos para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
       "evaluated_universe_symbols": 486,
       "eligible_universe_symbols": 503,
-      "activity_state": "active_pending",
-      "activity_label": "7 posiciones · 1 orden paper para próxima apertura",
+      "activity_state": "active",
+      "activity_label": "7 posiciones abiertas",
       "activity_tickers": [
         "ABBV",
         "CPB",
@@ -2411,11 +2402,10 @@
         "MCK",
         "MRNA",
         "MTD",
-        "ULTA",
-        "CHTR"
+        "ULTA"
       ],
       "open_positions_count": 7,
-      "pending_orders_count": 1,
+      "pending_orders_count": 0,
       "source_quarantine_sessions": [
         "2026-12-02",
         "2026-12-03",
@@ -2901,14 +2891,13 @@
           "nav": 92707.96574244468
         }
       ],
-      "note": "Libro semanal prospectivo desde 02/10/2026: liquidación al final de la siguiente semana, sin NAV diario ni fills registrados lunes-jueves. Resultado semanal separado; NO participa en la competición diaria ni se suma a la rentabilidad de la campaña diaria.",
-      "activity_state": "pending",
-      "activity_label": "1 señal congelada · liquidación semanal pendiente",
-      "activity_tickers": [
-        "SPY"
-      ],
+      "note": "Libro semanal prospectivo desde 02/10/2026: liquidación al final de la siguiente semana, sin NAV diario ni fills registrados lunes-jueves. Resultado semanal separado; NO participa en la competición diaria ni se suma a la rentabilidad de la campaña diaria. Desde el 08/12/2026 queda archivado: las instrucciones pendientes se conservan únicamente como evidencia histórica.",
+      "activity_state": "unknown",
+      "activity_label": "Archivo · liquidación diferida retirada",
+      "activity_tickers": [],
       "open_positions_count": 0,
-      "pending_orders_count": 1,
+      "pending_orders_count": 0,
+      "archived_pending_orders_count": 1,
       "comparison_eligible": false,
       "comparison_universe_id": null,
       "comparison_universe_symbols": null,
@@ -3193,14 +3182,13 @@
           "nav": 103019.1849939832
         }
       ],
-      "note": "Libro semanal prospectivo desde 02/10/2026: liquidación al final de la siguiente semana, sin NAV diario ni fills registrados lunes-jueves. Resultado semanal separado; NO participa en la competición diaria ni se suma a la rentabilidad de la campaña diaria.",
-      "activity_state": "pending",
-      "activity_label": "1 señal congelada · liquidación semanal pendiente",
-      "activity_tickers": [
-        "RSP"
-      ],
+      "note": "Libro semanal prospectivo desde 02/10/2026: liquidación al final de la siguiente semana, sin NAV diario ni fills registrados lunes-jueves. Resultado semanal separado; NO participa en la competición diaria ni se suma a la rentabilidad de la campaña diaria. Desde el 08/12/2026 queda archivado: las instrucciones pendientes se conservan únicamente como evidencia histórica.",
+      "activity_state": "unknown",
+      "activity_label": "Archivo · liquidación diferida retirada",
+      "activity_tickers": [],
       "open_positions_count": 0,
-      "pending_orders_count": 1,
+      "pending_orders_count": 0,
+      "archived_pending_orders_count": 1,
       "comparison_eligible": false,
       "comparison_universe_id": null,
       "comparison_universe_symbols": null,
@@ -3477,12 +3465,13 @@
           "nav": 80012.1578731149
         }
       ],
-      "note": "Libro semanal prospectivo desde 02/10/2026: liquidación al final de la siguiente semana, sin NAV diario ni fills registrados lunes-jueves. Resultado semanal separado; NO participa en la competición diaria ni se suma a la rentabilidad de la campaña diaria.",
-      "activity_state": "cash",
-      "activity_label": "Sin compras · en efectivo",
+      "note": "Libro semanal prospectivo desde 02/10/2026: liquidación al final de la siguiente semana, sin NAV diario ni fills registrados lunes-jueves. Resultado semanal separado; NO participa en la competición diaria ni se suma a la rentabilidad de la campaña diaria. Desde el 08/12/2026 queda archivado: las instrucciones pendientes se conservan únicamente como evidencia histórica.",
+      "activity_state": "unknown",
+      "activity_label": "Archivo · liquidación diferida retirada",
       "activity_tickers": [],
       "open_positions_count": 0,
       "pending_orders_count": 0,
+      "archived_pending_orders_count": 0,
       "comparison_eligible": false,
       "comparison_universe_id": null,
       "comparison_universe_symbols": null,
@@ -3759,12 +3748,13 @@
           "nav": 103057.69661336142
         }
       ],
-      "note": "Libro semanal prospectivo desde 02/10/2026: liquidación al final de la siguiente semana, sin NAV diario ni fills registrados lunes-jueves. Resultado semanal separado; NO participa en la competición diaria ni se suma a la rentabilidad de la campaña diaria.",
-      "activity_state": "cash",
-      "activity_label": "Sin compras · en efectivo",
+      "note": "Libro semanal prospectivo desde 02/10/2026: liquidación al final de la siguiente semana, sin NAV diario ni fills registrados lunes-jueves. Resultado semanal separado; NO participa en la competición diaria ni se suma a la rentabilidad de la campaña diaria. Desde el 08/12/2026 queda archivado: las instrucciones pendientes se conservan únicamente como evidencia histórica.",
+      "activity_state": "unknown",
+      "activity_label": "Archivo · liquidación diferida retirada",
       "activity_tickers": [],
       "open_positions_count": 0,
       "pending_orders_count": 0,
+      "archived_pending_orders_count": 0,
       "comparison_eligible": false,
       "comparison_universe_id": null,
       "comparison_universe_symbols": null,
@@ -4100,23 +4090,13 @@
           "nav": 83179.88838322769
         }
       ],
-      "note": "Libro semanal prospectivo desde 02/10/2026: liquidación al final de la siguiente semana, sin NAV diario ni fills registrados lunes-jueves. Resultado semanal separado; NO participa en la competición diaria ni se suma a la rentabilidad de la campaña diaria.",
-      "activity_state": "pending",
-      "activity_label": "10 señales congeladas · liquidación semanal pendiente",
-      "activity_tickers": [
-        "ORCL",
-        "FSLR",
-        "ENPH",
-        "COIN",
-        "NVDA",
-        "PANW",
-        "MRNA",
-        "STX",
-        "VTRS",
-        "SWKS"
-      ],
+      "note": "Libro semanal prospectivo desde 02/10/2026: liquidación al final de la siguiente semana, sin NAV diario ni fills registrados lunes-jueves. Resultado semanal separado; NO participa en la competición diaria ni se suma a la rentabilidad de la campaña diaria. Desde el 08/12/2026 queda archivado: las instrucciones pendientes se conservan únicamente como evidencia histórica.",
+      "activity_state": "unknown",
+      "activity_label": "Archivo · liquidación diferida retirada",
+      "activity_tickers": [],
       "open_positions_count": 0,
-      "pending_orders_count": 10,
+      "pending_orders_count": 0,
+      "archived_pending_orders_count": 10,
       "comparison_eligible": false,
       "comparison_universe_id": null,
       "comparison_universe_symbols": null,
@@ -4452,23 +4432,13 @@
           "nav": 82496.3765516093
         }
       ],
-      "note": "Libro semanal prospectivo desde 02/10/2026: liquidación al final de la siguiente semana, sin NAV diario ni fills registrados lunes-jueves. Resultado semanal separado; NO participa en la competición diaria ni se suma a la rentabilidad de la campaña diaria.",
-      "activity_state": "pending",
-      "activity_label": "10 señales congeladas · liquidación semanal pendiente",
-      "activity_tickers": [
-        "ADI",
-        "MCHP",
-        "FICO",
-        "WDC",
-        "ORCL",
-        "STX",
-        "BLDR",
-        "HRL",
-        "LKQ",
-        "PCG"
-      ],
+      "note": "Libro semanal prospectivo desde 02/10/2026: liquidación al final de la siguiente semana, sin NAV diario ni fills registrados lunes-jueves. Resultado semanal separado; NO participa en la competición diaria ni se suma a la rentabilidad de la campaña diaria. Desde el 08/12/2026 queda archivado: las instrucciones pendientes se conservan únicamente como evidencia histórica.",
+      "activity_state": "unknown",
+      "activity_label": "Archivo · liquidación diferida retirada",
+      "activity_tickers": [],
       "open_positions_count": 0,
-      "pending_orders_count": 10,
+      "pending_orders_count": 0,
+      "archived_pending_orders_count": 10,
       "comparison_eligible": false,
       "comparison_universe_id": null,
       "comparison_universe_symbols": null,
@@ -4798,23 +4768,13 @@
           "nav": 88439.49190814377
         }
       ],
-      "note": "Libro semanal prospectivo desde 02/10/2026: liquidación al final de la siguiente semana, sin NAV diario ni fills registrados lunes-jueves. Resultado semanal separado; NO participa en la competición diaria ni se suma a la rentabilidad de la campaña diaria.",
-      "activity_state": "pending",
-      "activity_label": "10 señales congeladas · liquidación semanal pendiente",
-      "activity_tickers": [
-        "AXON",
-        "SMCI",
-        "COIN",
-        "NVDA",
-        "CTVA",
-        "FIS",
-        "TPL",
-        "ORCL",
-        "NRG",
-        "BKNG"
-      ],
+      "note": "Libro semanal prospectivo desde 02/10/2026: liquidación al final de la siguiente semana, sin NAV diario ni fills registrados lunes-jueves. Resultado semanal separado; NO participa en la competición diaria ni se suma a la rentabilidad de la campaña diaria. Desde el 08/12/2026 queda archivado: las instrucciones pendientes se conservan únicamente como evidencia histórica.",
+      "activity_state": "unknown",
+      "activity_label": "Archivo · liquidación diferida retirada",
+      "activity_tickers": [],
       "open_positions_count": 0,
-      "pending_orders_count": 10,
+      "pending_orders_count": 0,
+      "archived_pending_orders_count": 10,
       "comparison_eligible": false,
       "comparison_universe_id": null,
       "comparison_universe_symbols": null,
@@ -5150,23 +5110,13 @@
           "nav": 88369.59794066875
         }
       ],
-      "note": "Libro semanal prospectivo desde 02/10/2026: liquidación al final de la siguiente semana, sin NAV diario ni fills registrados lunes-jueves. Resultado semanal separado; NO participa en la competición diaria ni se suma a la rentabilidad de la campaña diaria.",
-      "activity_state": "pending",
-      "activity_label": "10 señales congeladas · liquidación semanal pendiente",
-      "activity_tickers": [
-        "DXCM",
-        "MRNA",
-        "UHS",
-        "FFIV",
-        "HCA",
-        "HSIC",
-        "QCOM",
-        "PAYC",
-        "CRL",
-        "ARE"
-      ],
+      "note": "Libro semanal prospectivo desde 02/10/2026: liquidación al final de la siguiente semana, sin NAV diario ni fills registrados lunes-jueves. Resultado semanal separado; NO participa en la competición diaria ni se suma a la rentabilidad de la campaña diaria. Desde el 08/12/2026 queda archivado: las instrucciones pendientes se conservan únicamente como evidencia histórica.",
+      "activity_state": "unknown",
+      "activity_label": "Archivo · liquidación diferida retirada",
+      "activity_tickers": [],
       "open_positions_count": 0,
-      "pending_orders_count": 10,
+      "pending_orders_count": 0,
+      "archived_pending_orders_count": 10,
       "comparison_eligible": false,
       "comparison_universe_id": null,
       "comparison_universe_symbols": null,
@@ -5496,23 +5446,13 @@
           "nav": 79093.91228641063
         }
       ],
-      "note": "Libro semanal prospectivo desde 02/10/2026: liquidación al final de la siguiente semana, sin NAV diario ni fills registrados lunes-jueves. Resultado semanal separado; NO participa en la competición diaria ni se suma a la rentabilidad de la campaña diaria.",
-      "activity_state": "pending",
-      "activity_label": "10 señales congeladas · liquidación semanal pendiente",
-      "activity_tickers": [
-        "HRL",
-        "GDDY",
-        "GPN",
-        "EXPE",
-        "KMX",
-        "NVR",
-        "META",
-        "LEN",
-        "SW",
-        "IP"
-      ],
+      "note": "Libro semanal prospectivo desde 02/10/2026: liquidación al final de la siguiente semana, sin NAV diario ni fills registrados lunes-jueves. Resultado semanal separado; NO participa en la competición diaria ni se suma a la rentabilidad de la campaña diaria. Desde el 08/12/2026 queda archivado: las instrucciones pendientes se conservan únicamente como evidencia histórica.",
+      "activity_state": "unknown",
+      "activity_label": "Archivo · liquidación diferida retirada",
+      "activity_tickers": [],
       "open_positions_count": 0,
-      "pending_orders_count": 10,
+      "pending_orders_count": 0,
+      "archived_pending_orders_count": 10,
       "comparison_eligible": false,
       "comparison_universe_id": null,
       "comparison_universe_symbols": null,
@@ -5529,11 +5469,11 @@
       "group": "tfg_demo_adaptado",
       "status": "demo_con_diario",
       "first_session": "2026-10-02",
-      "last_session": "2026-12-07",
+      "last_session": "2026-12-08",
       "initial_capital": 100000.0,
-      "last_equity": 96196.49244784437,
-      "return_pct": -3.803508,
-      "day_return_pct": -0.077619,
+      "last_equity": 95589.90930213981,
+      "return_pct": -4.410091,
+      "day_return_pct": -0.630567,
       "currency": "USD",
       "equity_history": [
         {
@@ -5595,26 +5535,17 @@
         {
           "date": "2026-12-07",
           "nav": 96196.49244784437
+        },
+        {
+          "date": "2026-12-08",
+          "nav": 95589.90930213981
         }
       ],
-      "note": "TFG/AHP USD: posiciones paper observadas a la apertura; NAV solo desde cierres exactos verificados; stop semanal ejecutable en próxima apertura. Datos históricos corregidos para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
-      "activity_state": "active",
-      "activity_label": "15 posiciones abiertas",
-      "activity_tickers": [
-        "AIZ",
-        "ALL",
-        "BDX",
-        "COST",
-        "DIS",
-        "DUK",
-        "ES",
-        "FE",
-        "HIG",
-        "O",
-        "PEG",
-        "PG"
-      ],
-      "open_positions_count": 15,
+      "note": "TFG/AHP USD: semana cerrada con operaciones paper observadas y conciliación pendiente de la siguiente señal semanal. Datos históricos corregidos para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
+      "activity_state": "cash",
+      "activity_label": "Semana liquidada · sin posiciones",
+      "activity_tickers": [],
+      "open_positions_count": 0,
       "pending_orders_count": 0,
       "source_quarantine_sessions": [
         "2026-12-02",
@@ -5625,10 +5556,10 @@
       "comparison_universe_id": null,
       "comparison_universe_symbols": null,
       "comparison_exclusion_reason": "Impacto de datos históricos corregidos pendiente de revisión individual",
-      "risk_observations": 15,
-      "annualized_volatility_pct": 7.568164,
+      "risk_observations": 16,
+      "annualized_volatility_pct": 7.323455,
       "max_drawdown_pct": -4.741695,
-      "sharpe_0rf": -1.865009
+      "sharpe_0rf": -2.097327
     },
     {
       "id": "capital_cycle_inflection_2026",
@@ -7136,19 +7067,18 @@
         }
       ],
       "note": "Diario y ejecución propios; observar por separado hasta reconciliar horarios y contabilidad.",
-      "activity_state": "active_pending",
-      "activity_label": "5 posiciones · 2 órdenes para próxima apertura · Inactividad sin operaciones: 2026-10-29, 2026-10-30, 2026-11-02, 2026-11-03, 2026-12-01, 2026-12-02 · Reanudación desde apertura: 2026-12-03",
+      "activity_state": "active",
+      "activity_label": "6 posiciones abiertas · Inactividad sin operaciones: 2026-10-29, 2026-10-30, 2026-11-02, 2026-11-03, 2026-12-01, 2026-12-02 · Reanudación desde apertura: 2026-12-03",
       "activity_tickers": [
+        "DE",
+        "GM",
         "MAS",
-        "NDAQ",
         "PRU",
         "ROL",
-        "SHW",
-        "DE",
-        "GM"
+        "SHW"
       ],
-      "open_positions_count": 5,
-      "pending_orders_count": 2,
+      "open_positions_count": 6,
+      "pending_orders_count": 0,
       "inactive_sessions": [
         "2026-10-29",
         "2026-10-30",
@@ -7158,10 +7088,10 @@
         "2026-12-02"
       ],
       "outage_control": {
-        "previous_last_session": "2026-11-30",
-        "registered_at_utc": "2026-12-03T14:29:03+00:00",
         "first_trading_session": "2026-12-03",
-        "policy": "retain_holdings_no_outage_fills_resume_at_future_open"
+        "policy": "retain_holdings_no_outage_fills_resume_at_future_open",
+        "previous_last_session": "2026-11-30",
+        "registered_at_utc": "2026-12-03T14:29:03+00:00"
       },
       "comparison_eligible": false,
       "comparison_universe_id": null,
@@ -8561,7 +8491,7 @@
       "label": "Prospectivo activo",
       "active": true,
       "source_path": "AGENTE/genetic_invest_agent/registro_historico/diario_portfolio_forward_2026-10-12.json",
-      "source_sha256": "5267d12e9cf7f14428b0cbddc223cb4b330026ed03b0f5aa298646cd84e668f2",
+      "source_sha256": "2fc78de3c759f7ce9584b38b3225a540ec5b25965b2625556f8a4e6a55976841",
       "first_session": "2026-10-12",
       "last_session": "2026-12-07",
       "initial_capital": 100000.0,

@@ -1,5 +1,5 @@
 {
-  "cash": 40776.74699049225,
+  "cash": 26725.06386488212,
   "equity_history": {
     "2026-10-12": 100000.0,
     "2026-10-13": 99740.79683014771,
@@ -86,9 +86,9 @@
     "2026-12-01": {
       "kind": "inactive_holding_mark_only",
       "quote_identity": {
+        "effective_sha256": "5a9356153af8b214f7704ba5bd3b891a199e0b78a042cb52d5631b654b2362fb",
         "session": "2026-12-01",
-        "snapshot_sha256": "5a9356153af8b214f7704ba5bd3b891a199e0b78a042cb52d5631b654b2362fb",
-        "effective_sha256": "5a9356153af8b214f7704ba5bd3b891a199e0b78a042cb52d5631b654b2362fb"
+        "snapshot_sha256": "5a9356153af8b214f7704ba5bd3b891a199e0b78a042cb52d5631b654b2362fb"
       },
       "recorded_at_utc": "2026-12-03T14:29:03+00:00",
       "trades_executed": 0
@@ -96,9 +96,9 @@
     "2026-12-02": {
       "kind": "inactive_holding_mark_only",
       "quote_identity": {
+        "effective_sha256": "364b1f69fa02bbaa5384c2bbaec7b46285da319f6f44f4a79e779aef1de71669",
         "session": "2026-12-02",
-        "snapshot_sha256": "364b1f69fa02bbaa5384c2bbaec7b46285da319f6f44f4a79e779aef1de71669",
-        "effective_sha256": "364b1f69fa02bbaa5384c2bbaec7b46285da319f6f44f4a79e779aef1de71669"
+        "snapshot_sha256": "364b1f69fa02bbaa5384c2bbaec7b46285da319f6f44f4a79e779aef1de71669"
       },
       "recorded_at_utc": "2026-12-03T14:29:03+00:00",
       "trades_executed": 0
@@ -187,6 +187,20 @@
       "recorded_at_utc": "2026-11-20T14:34:06.599692Z",
       "session": "2026-11-20",
       "source_commit": "cf9cebe218d2e9bda2b5b82ca68f98153b846a7f"
+    },
+    "IL-044:2026-12-08:open:all:genetic_forward_v1": {
+      "fill_tickers": [
+        "DE",
+        "GM",
+        "NDAQ"
+      ],
+      "fills_count": 3,
+      "lock_sha256": "530482d754b5247a4f855450efbf3269a21ae6634b853ba036aeb28dfa83773c",
+      "mode": "open",
+      "quotes_sha256": "292370a5dd43a814893a101f658c7fba1383e6e9f437100dfbb98361ac80d051",
+      "recorded_at_utc": "2026-12-08T14:34:23.545962Z",
+      "session": "2026-12-08",
+      "source_commit": "4a715cb6a2c720966f4d3fd8a985b406522e4e0f"
     }
   },
   "inactive_sessions": [
@@ -201,10 +215,10 @@
   "last_session": "2026-12-07",
   "model": "next_open_raw_ohlc_v1",
   "outage_control": {
-    "previous_last_session": "2026-11-30",
-    "registered_at_utc": "2026-12-03T14:29:03+00:00",
     "first_trading_session": "2026-12-03",
-    "policy": "retain_holdings_no_outage_fills_resume_at_future_open"
+    "policy": "retain_holdings_no_outage_fills_resume_at_future_open",
+    "previous_last_session": "2026-11-30",
+    "registered_at_utc": "2026-12-03T14:29:03+00:00"
   },
   "outage_events": [
     {
@@ -253,101 +267,98 @@
     },
     {
       "date": "2026-12-01",
-      "type": "unexecuted_during_outage",
-      "ticker": "NDAQ",
-      "trigger": "target",
-      "stop": 88.76102678911757,
-      "target": 111.55546269906839,
-      "low": 109.80000305175781,
       "high": 111.79000091552734,
+      "low": 109.80000305175781,
       "quote_identity": {
+        "effective_sha256": "5a9356153af8b214f7704ba5bd3b891a199e0b78a042cb52d5631b654b2362fb",
         "session": "2026-12-01",
-        "snapshot_sha256": "5a9356153af8b214f7704ba5bd3b891a199e0b78a042cb52d5631b654b2362fb",
-        "effective_sha256": "5a9356153af8b214f7704ba5bd3b891a199e0b78a042cb52d5631b654b2362fb"
+        "snapshot_sha256": "5a9356153af8b214f7704ba5bd3b891a199e0b78a042cb52d5631b654b2362fb"
       },
-      "recorded_at_utc": "2026-12-03T14:29:03+00:00"
-    },
-    {
-      "date": "2026-12-02",
-      "type": "unexecuted_during_outage",
-      "ticker": "NDAQ",
-      "trigger": "target",
+      "recorded_at_utc": "2026-12-03T14:29:03+00:00",
       "stop": 88.76102678911757,
       "target": 111.55546269906839,
-      "low": 111.77999877929688,
-      "high": 113.62999725341797,
-      "quote_identity": {
-        "session": "2026-12-02",
-        "snapshot_sha256": "364b1f69fa02bbaa5384c2bbaec7b46285da319f6f44f4a79e779aef1de71669",
-        "effective_sha256": "364b1f69fa02bbaa5384c2bbaec7b46285da319f6f44f4a79e779aef1de71669"
-      },
-      "recorded_at_utc": "2026-12-03T14:29:03+00:00"
+      "ticker": "NDAQ",
+      "trigger": "target",
+      "type": "unexecuted_during_outage"
     },
     {
       "date": "2026-12-02",
-      "type": "outage_valuations_reconciled_no_trades",
-      "sessions": [
-        "2026-12-01",
-        "2026-12-02"
-      ],
+      "high": 113.62999725341797,
+      "low": 111.77999877929688,
+      "quote_identity": {
+        "effective_sha256": "364b1f69fa02bbaa5384c2bbaec7b46285da319f6f44f4a79e779aef1de71669",
+        "session": "2026-12-02",
+        "snapshot_sha256": "364b1f69fa02bbaa5384c2bbaec7b46285da319f6f44f4a79e779aef1de71669"
+      },
+      "recorded_at_utc": "2026-12-03T14:29:03+00:00",
+      "stop": 88.76102678911757,
+      "target": 111.55546269906839,
+      "ticker": "NDAQ",
+      "trigger": "target",
+      "type": "unexecuted_during_outage"
+    },
+    {
+      "date": "2026-12-02",
       "expired_unfilled_orders": {
         "buys": {},
         "sells": []
       },
-      "recorded_at_utc": "2026-12-03T14:29:03+00:00"
+      "recorded_at_utc": "2026-12-03T14:29:03+00:00",
+      "sessions": [
+        "2026-12-01",
+        "2026-12-02"
+      ],
+      "type": "outage_valuations_reconciled_no_trades"
     },
     {
       "date": "2026-12-03",
-      "type": "unexecuted_intraday_level",
+      "reason": "daily_extreme_not_a_causal_fill",
       "ticker": "NDAQ",
-      "reason": "daily_extreme_not_a_causal_fill"
+      "type": "unexecuted_intraday_level"
     },
     {
       "date": "2026-12-04",
-      "type": "observed_dividend",
+      "gross_usd": 48.69901011,
       "ticker": "NDAQ",
-      "gross_usd": 48.69901011
+      "type": "observed_dividend"
     },
     {
       "date": "2026-12-04",
-      "type": "unexecuted_intraday_level",
+      "reason": "daily_extreme_not_a_causal_fill",
       "ticker": "NDAQ",
-      "reason": "daily_extreme_not_a_causal_fill"
+      "type": "unexecuted_intraday_level"
     },
     {
       "date": "2026-12-07",
-      "type": "unexecuted_intraday_level",
+      "reason": "daily_extreme_not_a_causal_fill",
       "ticker": "NDAQ",
-      "reason": "daily_extreme_not_a_causal_fill"
+      "type": "unexecuted_intraday_level"
     }
   ],
   "pending": {
-    "buys": {
-      "DE": {
-        "weight": 0.15,
-        "stop_pct": 0.07689253913588028,
-        "target_pct": 0.15546214017167984
-      },
-      "GM": {
-        "weight": 0.15,
-        "stop_pct": 0.07689253913588028,
-        "target_pct": 0.15546214017167984
-      }
-    },
+    "buys": {},
     "sells": []
   },
   "positions": {
+    "DE": {
+      "entry": 653.0563454589843,
+      "entry_date": "2026-12-08",
+      "shares": 24.355856,
+      "sl": 602.8411848578444,
+      "tp": 754.5818825767338
+    },
+    "GM": {
+      "entry": 84.12204183197021,
+      "entry_date": "2026-12-08",
+      "shares": 189.079417,
+      "sl": 77.65368443821528,
+      "tp": 97.19983449077988
+    },
     "MAS": {
       "entry": 75.20758316802979,
       "shares": 198.105208,
       "sl": 71.16860637162416,
       "tp": 89.4306559515078
-    },
-    "NDAQ": {
-      "entry": 94.28711786270141,
-      "shares": 157.093581,
-      "sl": 88.76102678911757,
-      "tp": 111.55546269906839
     },
     "PRU": {
       "entry": 115.70782652664184,
@@ -414,6 +425,13 @@
       "MCO": 15.11458,
       "NDAQ": 157.093581,
       "PRU": 127.763735,
+      "SHW": 0.058721
+    },
+    "2026-12-08": {
+      "MAS": 198.105208,
+      "NDAQ": 157.093581,
+      "PRU": 127.763735,
+      "ROL": 409.672133,
       "SHW": 0.058721
     }
   },
@@ -775,6 +793,51 @@
       "side": "BUY",
       "source_commit": "cf9cebe218d2e9bda2b5b82ca68f98153b846a7f",
       "ticker": "ROL"
+    },
+    {
+      "execution": "forward_observed_paper",
+      "fee": 17.809430734384396,
+      "fill": 113.36829055023193,
+      "idempotency_key": "IL-044:2026-12-08:open:all:genetic_forward_v1:NDAQ",
+      "lock_sha256": "530482d754b5247a4f855450efbf3269a21ae6634b853ba036aeb28dfa83773c",
+      "observed_at_utc": "2026-12-08T14:34:16.725788Z",
+      "quote_at_utc": "2026-12-08T14:34:00Z",
+      "reason": "TARGET_GAP_OBSERVED",
+      "session": "2026-12-08",
+      "shares": 157.093581,
+      "side": "SELL",
+      "source_commit": "4a715cb6a2c720966f4d3fd8a985b406522e4e0f",
+      "ticker": "NDAQ"
+    },
+    {
+      "execution": "forward_observed_paper",
+      "fee": 15.905746309885275,
+      "fill": 653.0563454589843,
+      "idempotency_key": "IL-044:2026-12-08:open:all:genetic_forward_v1:DE",
+      "lock_sha256": "530482d754b5247a4f855450efbf3269a21ae6634b853ba036aeb28dfa83773c",
+      "observed_at_utc": "2026-12-08T14:34:07.148554Z",
+      "quote_at_utc": "2026-12-08T14:34:00Z",
+      "reason": "SIGNAL_NEXT_OPEN",
+      "session": "2026-12-08",
+      "shares": 24.355856,
+      "side": "BUY",
+      "source_commit": "4a715cb6a2c720966f4d3fd8a985b406522e4e0f",
+      "ticker": "DE"
+    },
+    {
+      "execution": "forward_observed_paper",
+      "fee": 15.90574662643854,
+      "fill": 84.12204183197021,
+      "idempotency_key": "IL-044:2026-12-08:open:all:genetic_forward_v1:GM",
+      "lock_sha256": "530482d754b5247a4f855450efbf3269a21ae6634b853ba036aeb28dfa83773c",
+      "observed_at_utc": "2026-12-08T14:34:11.311435Z",
+      "quote_at_utc": "2026-12-08T14:34:00Z",
+      "reason": "SIGNAL_NEXT_OPEN",
+      "session": "2026-12-08",
+      "shares": 189.079417,
+      "side": "BUY",
+      "source_commit": "4a715cb6a2c720966f4d3fd8a985b406522e4e0f",
+      "ticker": "GM"
     }
   ]
 }

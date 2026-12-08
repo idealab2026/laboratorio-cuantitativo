@@ -219,7 +219,8 @@ export function sortFullCompetitionRows(rows,{key="name",ascending=true}={}){
  *
  * These ranges are versioned against the audited 64-slot public roster:
  *  - IL-001..009: retired 8-asset campaign
- *  - IL-010..044: current paper cohort (daily/weekly/genetic, benchmarks too)
+ *  - IL-010..027, IL-037..044: current paper cohort (benchmarks too)
+ *  - IL-028..036: deferred weekly settlement archive, retired 2026-12-08
  *  - IL-045..048: retired four-model historical campaign
  *  - IL-049..064: unfunded/unadmitted historical ideas or development
  */
@@ -229,8 +230,8 @@ export function strategyCompetitionPhase(id){
  if(!IDENTIFIER.test(id))throw Error("Unknown competition strategy ID");
  const n=Number(id.slice(3));
  if(!Number.isInteger(n)||n<1||n>64)throw Error("Strategy slot outside signed catalogue");
- if(n>=10&&n<=44)return "active";
- if(n<=9||(n>=45&&n<=48))return "obsolete";
+ if((n>=10&&n<=27)||(n>=37&&n<=44))return "active";
+ if(n<=9||(n>=28&&n<=36)||(n>=45&&n<=48))return "obsolete";
  return "development";
 }
 export function partitionCompetitionRows(rows){

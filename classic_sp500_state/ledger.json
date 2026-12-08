@@ -973,6 +973,36 @@
             "TRGP"
           ],
           "type": "missed_forward_open"
+        },
+        {
+          "available_cash": 15258.406359269351,
+          "date": "2026-12-08",
+          "minimum_notional": 10,
+          "reason": "insufficient_cash",
+          "reasons": [
+            "insufficient_cash"
+          ],
+          "required_cash": 15463.989406711327,
+          "side": "buy",
+          "sizing_reference": "observed_open_nav",
+          "target_budget": 15463.98974486406,
+          "ticker": "CBOE",
+          "type": "unfilled"
+        },
+        {
+          "available_cash": 15258.406359269351,
+          "date": "2026-12-08",
+          "minimum_notional": 10,
+          "reason": "insufficient_cash",
+          "reasons": [
+            "insufficient_cash"
+          ],
+          "required_cash": 15463.989524925795,
+          "side": "buy",
+          "sizing_reference": "observed_open_nav",
+          "target_budget": 15463.98974486406,
+          "ticker": "REGN",
+          "type": "unfilled"
         }
       ],
       "forward_executions": {
@@ -1081,6 +1111,16 @@
           "recorded_at_utc": "2026-12-01T14:34:19.479298Z",
           "session": "2026-12-01",
           "source_commit": "185eae9c64f3ef473472b5aa7efaaf28d5cf7e04"
+        },
+        "IL-015:2026-12-08:open:classic_forward_v1": {
+          "fill_tickers": [],
+          "fills_count": 0,
+          "lock_sha256": "530482d754b5247a4f855450efbf3269a21ae6634b853ba036aeb28dfa83773c",
+          "mode": "forward_observed_paper",
+          "quotes_sha256": "8645e6040c976a3376d373038b05995fe337c4ac5ee4eb73cb8658869af5cf34",
+          "recorded_at_utc": "2026-12-08T14:34:23.545962Z",
+          "session": "2026-12-08",
+          "source_commit": "4a715cb6a2c720966f4d3fd8a985b406522e4e0f"
         }
       },
       "nav": 103083.45295467095,
@@ -1088,16 +1128,7 @@
         "first_trading_session": "2026-11-30",
         "registered_at_utc": "2026-11-29T09:43:16+00:00"
       },
-      "pending": {
-        "CBOE": {
-          "side": "buy",
-          "signal_date": "2026-12-07"
-        },
-        "REGN": {
-          "side": "buy",
-          "signal_date": "2026-12-07"
-        }
-      },
+      "pending": {},
       "positions": {
         "CAH": {
           "cost": 11874.999816718037,
@@ -11564,6 +11595,21 @@
             "CSCO"
           ],
           "type": "missed_forward_open"
+        },
+        {
+          "available_cash": 4899.8816040599195,
+          "date": "2026-12-08",
+          "minimum_notional": 10,
+          "reason": "insufficient_cash",
+          "reasons": [
+            "insufficient_cash"
+          ],
+          "required_cash": 15436.738100588824,
+          "side": "buy",
+          "sizing_reference": "previous_verified_close_nav",
+          "target_budget": 15436.738360432795,
+          "ticker": "FFIV",
+          "type": "unfilled"
         }
       ],
       "forward_executions": {
@@ -11673,6 +11719,16 @@
           "recorded_at_utc": "2026-12-01T14:34:19.479298Z",
           "session": "2026-12-01",
           "source_commit": "185eae9c64f3ef473472b5aa7efaaf28d5cf7e04"
+        },
+        "IL-011:2026-12-08:open:classic_forward_v1": {
+          "fill_tickers": [],
+          "fills_count": 0,
+          "lock_sha256": "530482d754b5247a4f855450efbf3269a21ae6634b853ba036aeb28dfa83773c",
+          "mode": "forward_observed_paper",
+          "quotes_sha256": "a5fa925c97ea1c5b4a25314ae4cb7b67241f4b6c8057605ea28169237cce106f",
+          "recorded_at_utc": "2026-12-08T14:34:23.545962Z",
+          "session": "2026-12-08",
+          "source_commit": "4a715cb6a2c720966f4d3fd8a985b406522e4e0f"
         }
       },
       "nav": 102911.58906955198,
@@ -11680,12 +11736,7 @@
         "first_trading_session": "2026-11-23",
         "registered_at_utc": "2026-11-23T09:05:40+00:00"
       },
-      "pending": {
-        "FFIV": {
-          "side": "buy",
-          "signal_date": "2026-12-07"
-        }
-      },
+      "pending": {},
       "positions": {
         "BF-B": {
           "cost": 11874.999971558756,
@@ -12743,6 +12794,21 @@
             "CVS"
           ],
           "type": "missed_forward_open"
+        },
+        {
+          "available_cash": 15444.354531701549,
+          "date": "2026-12-08",
+          "minimum_notional": 10,
+          "reason": "insufficient_cash",
+          "reasons": [
+            "insufficient_cash"
+          ],
+          "required_cash": 16310.085428932225,
+          "side": "buy",
+          "sizing_reference": "observed_open_nav",
+          "target_budget": 16310.085439998511,
+          "ticker": "INCY",
+          "type": "unfilled"
         }
       ],
       "forward_executions": {
@@ -12801,6 +12867,16 @@
           "recorded_at_utc": "2026-12-01T14:34:19.479298Z",
           "session": "2026-12-01",
           "source_commit": "185eae9c64f3ef473472b5aa7efaaf28d5cf7e04"
+        },
+        "IL-012:2026-12-08:open:classic_forward_v1": {
+          "fill_tickers": [],
+          "fills_count": 0,
+          "lock_sha256": "530482d754b5247a4f855450efbf3269a21ae6634b853ba036aeb28dfa83773c",
+          "mode": "forward_observed_paper",
+          "quotes_sha256": "55779dc933c6eced8bb57853d51646bc1b6451b3f65c5d37da23786536478cfa",
+          "recorded_at_utc": "2026-12-08T14:34:23.545962Z",
+          "session": "2026-12-08",
+          "source_commit": "4a715cb6a2c720966f4d3fd8a985b406522e4e0f"
         }
       },
       "nav": 108949.35768225444,
@@ -12808,12 +12884,7 @@
         "first_trading_session": "2026-11-30",
         "registered_at_utc": "2026-11-29T09:43:16+00:00"
       },
-      "pending": {
-        "INCY": {
-          "side": "buy",
-          "signal_date": "2026-12-07"
-        }
-      },
+      "pending": {},
       "positions": {
         "ABT": {
           "cost": 11874.99990084408,
@@ -14081,6 +14152,36 @@
             "REGN"
           ],
           "type": "missed_forward_open"
+        },
+        {
+          "available_cash": 10042.568573790477,
+          "date": "2026-12-08",
+          "minimum_notional": 10,
+          "reason": "insufficient_cash",
+          "reasons": [
+            "insufficient_cash"
+          ],
+          "required_cash": 15107.85640325258,
+          "side": "buy",
+          "sizing_reference": "observed_open_nav",
+          "target_budget": 15107.856412815809,
+          "ticker": "HSY",
+          "type": "unfilled"
+        },
+        {
+          "available_cash": 10042.568573790477,
+          "date": "2026-12-08",
+          "minimum_notional": 10,
+          "reason": "insufficient_cash",
+          "reasons": [
+            "insufficient_cash"
+          ],
+          "required_cash": 15107.856344055763,
+          "side": "buy",
+          "sizing_reference": "observed_open_nav",
+          "target_budget": 15107.856412815809,
+          "ticker": "PG",
+          "type": "unfilled"
         }
       ],
       "forward_executions": {
@@ -14203,6 +14304,16 @@
           "recorded_at_utc": "2026-12-01T14:34:19.479298Z",
           "session": "2026-12-01",
           "source_commit": "185eae9c64f3ef473472b5aa7efaaf28d5cf7e04"
+        },
+        "IL-013:2026-12-08:open:classic_forward_v1": {
+          "fill_tickers": [],
+          "fills_count": 0,
+          "lock_sha256": "530482d754b5247a4f855450efbf3269a21ae6634b853ba036aeb28dfa83773c",
+          "mode": "forward_observed_paper",
+          "quotes_sha256": "0c3f4dab94e4a4e8ccbb8f68fd05e141ff088818ff12b5b90f128798eacd8aab",
+          "recorded_at_utc": "2026-12-08T14:34:23.545962Z",
+          "session": "2026-12-08",
+          "source_commit": "4a715cb6a2c720966f4d3fd8a985b406522e4e0f"
         }
       },
       "nav": 99977.9782156969,
@@ -14210,16 +14321,7 @@
         "first_trading_session": "2026-11-30",
         "registered_at_utc": "2026-11-29T09:43:17+00:00"
       },
-      "pending": {
-        "HSY": {
-          "side": "buy",
-          "signal_date": "2026-12-07"
-        },
-        "PG": {
-          "side": "buy",
-          "signal_date": "2026-12-07"
-        }
-      },
+      "pending": {},
       "positions": {
         "CMCSA": {
           "cost": 14960.42836148586,
@@ -14648,7 +14750,7 @@
       ]
     },
     "rsi_reversion_14": {
-      "cash": 5619.852202630035,
+      "cash": 17528.020429204284,
       "equity": [
         {
           "date": "2026-10-12",
@@ -15183,6 +15285,21 @@
             "COF"
           ],
           "type": "missed_forward_open"
+        },
+        {
+          "date": "2026-12-08",
+          "execution": "forward_observed_paper",
+          "fee": 11.920088314889139,
+          "idempotency_key": "IL-014:2026-12-08:open:classic_forward_v1:CZR",
+          "lock_sha256": "530482d754b5247a4f855450efbf3269a21ae6634b853ba036aeb28dfa83773c",
+          "observed_at_utc": "2026-12-08T14:34:06.949129Z",
+          "price": 29.435275762557986,
+          "quote_at_utc": "2026-12-08T14:34:00Z",
+          "reason": "signal_next_open",
+          "shares": 404.959288,
+          "source_commit": "4a715cb6a2c720966f4d3fd8a985b406522e4e0f",
+          "ticker": "CZR",
+          "type": "sell"
         }
       ],
       "forward_executions": {
@@ -15336,15 +15453,22 @@
           "recorded_at_utc": "2026-12-01T14:34:19.479298Z",
           "session": "2026-12-01",
           "source_commit": "185eae9c64f3ef473472b5aa7efaaf28d5cf7e04"
+        },
+        "IL-014:2026-12-08:open:classic_forward_v1": {
+          "fill_tickers": [
+            "CZR"
+          ],
+          "fills_count": 1,
+          "lock_sha256": "530482d754b5247a4f855450efbf3269a21ae6634b853ba036aeb28dfa83773c",
+          "mode": "forward_observed_paper",
+          "quotes_sha256": "08206a0827a2c36d34d83ed5e99dfb8d43d5ebc6d288967c93a1dae79b8c7317",
+          "recorded_at_utc": "2026-12-08T14:34:23.545962Z",
+          "session": "2026-12-08",
+          "source_commit": "4a715cb6a2c720966f4d3fd8a985b406522e4e0f"
         }
       },
       "nav": 103927.89652641275,
-      "pending": {
-        "CZR": {
-          "side": "sell",
-          "signal_date": "2026-12-07"
-        }
-      },
+      "pending": {},
       "positions": {
         "ALB": {
           "cost": 14998.048786186213,
@@ -15372,15 +15496,6 @@
           "shares": 173.958449,
           "stop": 79.23972945922851,
           "target": 99.04966182403564
-        },
-        "CZR": {
-          "cost": 11874.999971653644,
-          "dividends": 0.0,
-          "entry_date": "2026-10-15",
-          "entry_price": 29.294640686988828,
-          "shares": 404.959288,
-          "stop": 26.951069432029723,
-          "target": 33.68883679003715
         },
         "GOOG": {
           "cost": 15801.783527855036,
@@ -15674,6 +15789,22 @@
           "reason": "stop_forward_observed",
           "source_commit": "30e312b5b93e1efbc25d3afc41e16ae8b453f6aa",
           "ticker": "ADM"
+        },
+        {
+          "dividends": 0.0,
+          "entry_cost": 11874.999971653644,
+          "entry_date": "2026-10-15",
+          "execution": "forward_observed_paper",
+          "exit_date": "2026-12-08",
+          "idempotency_key": "IL-014:2026-12-08:open:classic_forward_v1:CZR",
+          "lock_sha256": "530482d754b5247a4f855450efbf3269a21ae6634b853ba036aeb28dfa83773c",
+          "net_pnl": 33.16825492060525,
+          "observed_at_utc": "2026-12-08T14:34:06.949129Z",
+          "proceeds": 11908.16822657425,
+          "quote_at_utc": "2026-12-08T14:34:00Z",
+          "reason": "signal_next_open",
+          "source_commit": "4a715cb6a2c720966f4d3fd8a985b406522e4e0f",
+          "ticker": "CZR"
         }
       ]
     },
@@ -16353,6 +16484,36 @@
             "FTNT"
           ],
           "type": "missed_forward_open"
+        },
+        {
+          "available_cash": 13103.152657329592,
+          "date": "2026-12-08",
+          "minimum_notional": 10,
+          "reason": "insufficient_cash",
+          "reasons": [
+            "insufficient_cash"
+          ],
+          "required_cash": 13803.992343829059,
+          "side": "buy",
+          "sizing_reference": "observed_open_nav",
+          "target_budget": 13803.992436138327,
+          "ticker": "CHTR",
+          "type": "unfilled"
+        },
+        {
+          "available_cash": 13103.152657329592,
+          "date": "2026-12-08",
+          "minimum_notional": 10,
+          "reason": "insufficient_cash",
+          "reasons": [
+            "insufficient_cash"
+          ],
+          "required_cash": 13803.99153973877,
+          "side": "buy",
+          "sizing_reference": "observed_open_nav",
+          "target_budget": 13803.992436138327,
+          "ticker": "REGN",
+          "type": "unfilled"
         }
       ],
       "forward_executions": {
@@ -16425,6 +16586,16 @@
           "recorded_at_utc": "2026-12-01T14:34:19.479298Z",
           "session": "2026-12-01",
           "source_commit": "185eae9c64f3ef473472b5aa7efaaf28d5cf7e04"
+        },
+        "IL-016:2026-12-08:open:classic_forward_v1": {
+          "fill_tickers": [],
+          "fills_count": 0,
+          "lock_sha256": "530482d754b5247a4f855450efbf3269a21ae6634b853ba036aeb28dfa83773c",
+          "mode": "forward_observed_paper",
+          "quotes_sha256": "5ca396087d1f5106d86972b711efef8775524335784b320e69dd023f2fcc7142",
+          "recorded_at_utc": "2026-12-08T14:34:23.545962Z",
+          "session": "2026-12-08",
+          "source_commit": "4a715cb6a2c720966f4d3fd8a985b406522e4e0f"
         }
       },
       "nav": 92326.70146273889,
@@ -16432,16 +16603,7 @@
         "first_trading_session": "2026-11-05",
         "registered_at_utc": "2026-11-04T18:03:08+00:00"
       },
-      "pending": {
-        "CHTR": {
-          "side": "buy",
-          "signal_date": "2026-12-07"
-        },
-        "REGN": {
-          "side": "buy",
-          "signal_date": "2026-12-07"
-        }
-      },
+      "pending": {},
       "positions": {
         "COST": {
           "cost": 11874.999008088047,
@@ -17211,6 +17373,21 @@
             "MSI"
           ],
           "type": "missed_forward_open"
+        },
+        {
+          "available_cash": 4011.539416158621,
+          "date": "2026-12-08",
+          "minimum_notional": 10,
+          "reason": "insufficient_cash",
+          "reasons": [
+            "insufficient_cash"
+          ],
+          "required_cash": 14169.488184398291,
+          "side": "buy",
+          "sizing_reference": "observed_open_nav",
+          "target_budget": 14169.48823860386,
+          "ticker": "CHTR",
+          "type": "unfilled"
         }
       ],
       "forward_executions": {
@@ -17326,15 +17503,20 @@
           "recorded_at_utc": "2026-12-01T14:34:19.479298Z",
           "session": "2026-12-01",
           "source_commit": "185eae9c64f3ef473472b5aa7efaaf28d5cf7e04"
+        },
+        "IL-017:2026-12-08:open:classic_forward_v1": {
+          "fill_tickers": [],
+          "fills_count": 0,
+          "lock_sha256": "530482d754b5247a4f855450efbf3269a21ae6634b853ba036aeb28dfa83773c",
+          "mode": "forward_observed_paper",
+          "quotes_sha256": "ccc2aca20f5fc4d4fa500ae58b6aa954824e8149d3c782ddd47083c2d69d6923",
+          "recorded_at_utc": "2026-12-08T14:34:23.545962Z",
+          "session": "2026-12-08",
+          "source_commit": "4a715cb6a2c720966f4d3fd8a985b406522e4e0f"
         }
       },
       "nav": 94969.18911362381,
-      "pending": {
-        "CHTR": {
-          "side": "buy",
-          "signal_date": "2026-12-07"
-        }
-      },
+      "pending": {},
       "positions": {
         "ABBV": {
           "cost": 11874.999758862768,
