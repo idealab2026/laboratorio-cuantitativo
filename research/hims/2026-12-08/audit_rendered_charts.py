@@ -1,0 +1,143 @@
+#!/usr/bin/env python3
+"""Check exact HTML chart geometry and produce occurrence-level partial coverage.
+
+No automatic approval. A matched occurrence binds to a checked field selector;
+remaining tokens are explicitly listed, not presumed to be economic facts.
+"""
+from pathlib import Path
+import json, hashlib, re, sys, math
+import xml.etree.ElementTree as ET
+ROOT=Path(__file__).resolve().parents[3]
+PACKAGE=Path(__file__).resolve().parent
+sys.path.insert(0,str(ROOT/"scripts"))
+from audit_thesis_standard import NUMBER_RE, LEXICAL_MASKS, structural_line_allowed
+OUT=ROOT/"thesis-preview"
+report=next(r for r in json.loads((ROOT/"data/thesis-reports.json").read_text())["reports"] if r["ticker"]=="HIMS")
+source=report["source_text"]
+lines=source.splitlines()
+partial=json.loads((OUT/"numeric_review_partial.json").read_text())
+assert hashlib.sha256(source.encode()).hexdigest()==partial["source_sha256"]
+by_line={}
+for i,r in enumerate(partial["records"]):
+    if r["status"]=="reconciled_to_model":
+        r=dict(r);r["id"]=f"C{i+1}"
+        by_line.setdefault(r["line"],[]).append(r)
+def spans(line):
+    masked=line
+    for rx in LEXICAL_MASKS:masked=rx.sub(lambda m:" "*len(m.group()),masked)
+    return list(NUMBER_RE.finditer(masked))
+blocks=[];bound=0;pending=0;metadata=0
+for n,line in enumerate(lines,1):
+    tokens=spans(line)
+    if not tokens:continue
+    checked=by_line.get(n,[])
+    ranges=[]
+    if line.startswith("|"):
+        bars=[m.start() for m in re.finditer(r"\|",line)]
+        ranges=list(zip(bars[:-1],bars[1:]))
+    nums=[]
+    for j,m in enumerate(tokens,1):
+        raw=m.group().strip()
+        match=[]
+        for r in checked:
+            c=r["cell"]
+            if c>=0 and c<len(ranges):
+                left,right=ranges[c];left+=1
+            elif c==-1:
+                left,right=0,len(line)
+            else:continue
+            # Explicit selected cell (or uniquely named prose literal), not a
+            # whole-document numeric-equality lookup. Dates may have multiple tokens.
+            if not (left<=m.start() and m.end()<=right):continue
+            literal=str(r["displayed"])
+            for hit in re.finditer(re.escape(literal),line[left:right]):
+                a,b=left+hit.start(),left+hit.end()
+                if a<=m.start() and m.end()<=b:
+                    if raw==literal.strip() or r["kind"]=="structural_metadata":
+                        match.append(r["id"])
+                        break
+        # Fiscal years in the leading cell can be matched to an explicit row key
+        # already selected by the numerical auditor, without treating years as money.
+        year_key=None
+        if not match and ranges and ranges[0][0]<m.start()<ranges[0][1] and re.fullmatch(r"20\d{2}",raw):
+            for r in checked:
+                sel=r.get("selector")
+                if isinstance(sel,dict) and str(sel.get("year"))==raw:
+                    year_key=r["id"];break
+        state="checked_field_binding" if match else "verified_fiscal_row_key" if year_key else "structural_metadata" if structural_line_allowed(line) else "semantic_review_pending"
+        if match:bound+=1
+        elif year_key or state=="structural_metadata":metadata+=1
+        else:pending+=1
+        nums.append({"id":f"N{n}.{j}","raw":raw,"column":m.start()+1,"status":state,"checked_record_ids":sorted(set(match+([year_key] if year_key else [])))})
+    blocks.append({"line":n,"numbers":nums})
+result={"status":"PARTIAL_NOT_GATE_APPROVAL","source_sha256":partial["source_sha256"],"occurrences":bound+metadata+pending,"checked_field_occurrences":bound,"structural_occurrences":metadata,"unresolved_occurrences":pending,"blocks":blocks,"scope":"Checked cell/literal positions only. Fact source locators, formula operands and reviewer ratification still require semantic completion. Not the final thesis-standard registry."}
+(OUT/"report_numeric_coverage.partial.json").write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n")
+print(json.dumps({k:v for k,v in result.items() if k!="blocks"},ensure_ascii=False,indent=2))
+# Exact rendered SVGs, including price labels and geometry. Recomputed from
+# the already reconciled catalogue, not from observed coordinates.
+html=(OUT/"HIMS.html").read_text()
+watch=next(x for x in json.loads((ROOT/"data/public-theses.json").read_text())["records"] if x["ticker"]=="HIMS")
+ref=watch["referencePrice"];prices=[watch[s+"Target"] for s in ("bear","base","bull")]
+returns=[100*(v/ref-1) for v in prices];p15=watch["priceFor15"]
+svgs=[]
+for match in re.finditer(r"<svg\b[^>]*>.*?</svg>",html,re.S):
+    s=match.group()
+    if 'class="thesis-explainer-svg"' in s or 'class="thesis-scenarios-chart"' in s:
+        svgs.append(ET.fromstring(s))
+def select(view):
+    found=[s for s in svgs if s.get("viewBox")==view]
+    assert found, "Required rendered SVG missing: "+view
+    return found
+checks=[]
+def verify(label,actual,expected,tol=.051):
+    actual=float(actual);expected=float(expected)
+    assert abs(actual-expected)<=tol,(label,actual,expected)
+    checks.append({"label":label,"actual":actual,"expected":expected,"tolerance":tol})
+def local(root,tag):return [e for e in root.iter() if e.tag.split("}")[-1]==tag]
+def num(s):
+    m=re.search(r"[-+−]?\d+(?:[.,]\d+)*",s)
+    assert m,s
+    return float(m.group().replace("−","-").replace(".","").replace(",","."))
+mx=max(ref,*prices)*1.13
+for s in select("0 0 950 340"):
+    paths=local(s,"polyline")
+    assert len(paths)==3
+    for i,poly in enumerate(paths):
+        pts=[tuple(map(float,p.split(","))) for p in poly.get("points").split()]
+        assert len(pts)==6
+        for j,(x,y) in enumerate(pts):
+            frac=j/5;v=ref*(prices[i]/ref)**frac
+            verify(f"trajectory/{i}/{j}/x",x,75+835*frac)
+            verify(f"trajectory/{i}/{j}/y",y,295-v/mx*257)
+for s in select("0 0 960 255"):
+    rects=local(s,"rect"); assert len(rects)==3
+    neg=min(0,*returns);pos=max(0,*returns);zero=220+(-neg)/(pos-neg)*640
+    for i,(r,v) in enumerate(zip(rects,returns)):
+        end=zero+v/(pos-neg)*640
+        verify(f"cumulative/{i}/x",r.get("x"),min(zero,end))
+        verify(f"cumulative/{i}/width",r.get("width"),max(2,abs(end-zero)))
+    labels=[t for t in local(s,"text") if t.get("class")=="insight-value"]
+    assert len(labels)==3
+    for i,t in enumerate(labels):verify(f"cumulative/{i}/label",num("".join(t.itertext())),returns[i],.00501)
+for s in select("0 0 980 235"):
+    rects=local(s,"rect");values=[ref,p15,prices[1]];assert len(rects)==3
+    mx2=max(values)*1.15
+    for i,(r,v) in enumerate(zip(rects,values)):
+        verify(f"entry/{i}/x",r.get("x"),210)
+        verify(f"entry/{i}/width",r.get("width"),580*v/mx2)
+    labels=[t for t in local(s,"text") if t.get("class")=="insight-value"]
+    assert len(labels)==3
+    for i,t in enumerate(labels):verify(f"entry/{i}/label",num("".join(t.itertext())),values[i],.00501)
+for s in select("0 0 990 295"):
+    rects=local(s,"rect");assert len(rects)==3
+    for i,(r,v) in enumerate(zip(rects,prices)):
+        verify(f"scenario/{i}/width",r.get("width"),max(2,math.floor(v/mx*680+.5)),0)
+    for i,t in enumerate([t for t in local(s,"text") if t.get("class")=="chart-value"]):
+        label="".join(t.itertext()).split("·")
+        verify(f"scenario/{i}/price",num(label[0]),prices[i],.00501)
+        verify(f"scenario/{i}/cagr",num(label[1]),watch[("bear","base","bull")[i]+"Cagr"],.00501)
+    line=next(e for e in local(s,"line") if e.get("stroke-dasharray"))
+    verify("scenario/reference",line.get("x1"),120+math.floor(ref/mx*680+.5),0)
+receipt={"status":"RENDERED_CHART_ARITHMETIC_PASS_NOT_GATE_APPROVAL","html_sha256":hashlib.sha256(html.encode()).hexdigest(),"checked":len(checks),"checks":checks,"scope":"Four computed chart types in exact HTML; original figures checked separately. PDF visual review and independent gates still pending."}
+(OUT/"rendered_chart_review.json").write_text(json.dumps(receipt,indent=2)+"\n")
+print(json.dumps({k:v for k,v in receipt.items() if k!="checks"},indent=2))

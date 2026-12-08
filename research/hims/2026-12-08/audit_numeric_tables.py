@@ -266,6 +266,63 @@ def reconcile(model_root, output):
         v=p25[key] if sign==0 else p26[key] if sign==2 else sign*(p26[key]-p25[key])
         c=[x.strip() for x in lines[n-1].strip("|").split("|")]
         cell(n,c,1,v,"figure_source_inputs.json",{"periods":["2025Q3","2026Q3"]},key,"reported EBIT" if sign in (0,2) else "signed Q3 year-on-year change","USD millions","reported_fact" if sign in (0,2) else "calculated")
+    # Explicit checks of the summary and independent DCF transition tables.
+    def row_cells(n):
+        return [x.strip() for x in lines[n-1].strip("|").split("|")]
+    bridge=rows(Q+"candidate_multiple_selection_bridge.csv")
+    for s,start in zip(scenarios,(654,655,656)):
+        c=row_cells(start)
+        if s=="Bear":
+            vals=[bearval[k] for k in ("anchor","maturity_factor","cash_realization","multiple","multiple")]
+            path=B+"continuity_results.json";sel="/valuation"
+            keys=["anchor","maturity_factor","cash_realization","multiple","multiple"]
+        else:
+            r=select(bridge,scenario=s,policy=POLICY)
+            keys=["anchor_normalized","maturity_persistence_factor","cash_realization_ratio","initial_multiple_before_no_premium_rule","final_multiple"]
+            vals=[r[k] for k in keys];path=Q+"candidate_multiple_selection_bridge.csv";sel={"scenario":s,"policy":POLICY}
+        for j,(k,v) in enumerate(zip(keys,vals),1):
+            cell(start,c,j,v,path,sel,k,["historical normalized anchor","analyst maturity factor","economic FCFF / maintenance FCFF","anchor*maturity*cash realization","selected multiple after premium cap"][j-1],"times" if j in (1,4,5) else "decimal","analyst_assumption" if j==2 else "calculated")
+    base_bridge=select(bridge,scenario="Base",policy=POLICY)
+    for n,key,formula in [(358,"anchor_normalized","normalized historic mean"),(359,"delta_maturity_and_post_2031_duration","anchor*(factor-1)"),(360,"delta_future_growth_reinvestment","anchor*factor*(realization_ratio-1)"),(361,"final_multiple","anchor*factor*realization_ratio")]:
+        cell(n,row_cells(n),1,base_bridge[key],Q+"candidate_multiple_selection_bridge.csv",{"scenario":"Base","policy":POLICY},key,formula,"times")
+    for j,s in enumerate(scenarios,1):
+        if s=="Bear":
+            op=select(ops_bear,year=2031); path=B+"operating_path.csv"; sel={"year":2031}; cfg=bear["operating"]
+        else:
+            sel={"year":2031,"scenario":s,"policy":POLICY};op=select(ops_legacy,**sel);path=Q+"annual_operating_capital_bridge.csv";cfg=model["scenarios"][s]
+        for n,key,scale,unit,formula in [(275,"revenue",1,"USD millions","final operating revenue"),(279,"ebit_margin",100,"percent","final EBIT / revenue"),(280,"cash_capex",1,"USD millions","revenue*capex ratio"),(281,"maintenance_fcff",1,"USD millions","normalized maintenance FCFF"),(282,"economic_fcff",1,"USD millions","economic FCFF after all capex")]:
+            cell(n,row_cells(n),j,float(op[key])*scale,path,sel,key,formula,unit)
+        # 2026 base revenue is a selected guidance point; use the actual operating
+        # model input key for annualized growth rather than price horizon.
+        base_key=next((k for k in ("revenue_2026","revenue_2026_musd","fy2026_revenue") if k in cfg),None)
+        if base_key:
+            cell(276,row_cells(276),j,100*((float(op["revenue"])/float(cfg[base_key]))**.2-1),path,sel,"revenue_cagr","100*((revenue_2031/revenue_2026)**(1/5)-1)","percent")
+        cell(277,row_cells(277),j,100*cfg["growth"][-1],B+"continuity_inputs.json" if s=="Bear" else Q+"basis/model_inputs.json",{"scenario":s},"growth[-1]","terminal growth assumption","percent","analyst_assumption")
+        tgt(284,row_cells(284),j,s,"shares",unit="million shares",formula="closing common shares from capital ledger")
+    base_op=select(ops_legacy,year=2031,scenario="Base",policy=POLICY)
+    for n,v,key,formula in [(331,float(base_op["ebit"]),"ebit","revenue*margin"),(332,-float(base_op["operating_tax"]),"operating_tax","-max(EBIT,0)*tax"),(333,sum(float(base_op[k])*sgn for k,sgn in [("da",1),("maintenance_capex",-1),("delta_wc",-1),("sbc_capitalized",-1)]),"net_normalization","DA-maintenance-WC-capitalized SBC"),(334,float(base_op["maintenance_fcff"]),"maintenance_fcff","EBIT-tax+net normalization"),(335,-(float(base_op["cash_capex"])-float(base_op["maintenance_capex"])),"growth_capex","-(total capex-maintenance capex)"),(336,float(base_op["economic_fcff"]),"economic_fcff","maintenance FCFF-growth capex")]:
+        cell(n,row_cells(n),1,v,Q+"annual_operating_capital_bridge.csv",{"scenario":"Base","policy":POLICY,"year":2031},key,formula)
+    tgt(337,row_cells(337),1,"Base","enterprise_value",unit="USD millions",formula="maintenance FCFF*multiple")
+    tgt(338,row_cells(338),1,"Base","net_debt",-1,"USD millions","-net debt")
+    tgt(339,row_cells(339),1,"Base","price")
+    # DCF transition in annual rows: use the frozen independently derived control
+    # already reconciled to regenerated reverse_results.json by reproduce_all.py.
+    control=load(Q+"basis/independent_dcf_control.json")["central"]
+    for s,start in [("Base",737),("Bull",748)]:
+        r=select(control,scenario=s,policy=POLICY);rev=r["revenue_2031"]
+        for n in range(start,start+5):
+            c=row_cells(n);yr=int(c[0]);f=(yr-2031)/5
+            g=r["growth_2031"]+(r["steady_growth"]-r["growth_2031"])*f
+            rr=r["reinvestratio_2031"]+(r["reinvestratio_2036"]-r["reinvestratio_2031"])*f
+            rev*=1+g;nopat=rev*r["ebit_margin_2031"]*.75;reinvest=nopat*rr
+            for j,(key,value,formula) in enumerate(zip(["growth","revenue","nopat","reinvestment","fcff"],[g,rev,nopat,reinvest,nopat-reinvest],["linear growth fade","prior revenue*(1+growth)","revenue*EBIT margin*(1-tax)","NOPAT*linear reinvestment ratio fade","NOPAT-reinvestment"]),1):
+                cell(n,c,j,value,Q+"basis/independent_dcf_control.json",{"scenario":s,"policy":POLICY,"year":yr},key,formula,"decimal" if j==1 else "USD millions")
+    stresses=load(Q+"bear_unfunded_residual.json")
+    for n in range(770,774):
+        c=row_cells(n)
+        st=next(x for x in stresses if x["policy"]==c[0] and float(x["liquidity_floor"])==float(c[1]))
+        for j,key,value in [(1,"liquidity_floor",st["liquidity_floor"]),(2,"failure.date",st["failure"]["date"]),(3,"recoverable_assets",st["recoverable_assets"]),(4,"senior_and_nondebt_claims_proxy",st["senior_and_nondebt_claims_proxy"]),(5,"common_equity_residual",st["common_equity_residual"])]:
+            cell(n,c,j,value,Q+"bear_unfunded_residual.json",{"policy":c[0],"floor":c[1]},key,"conditional unfunded restructuring model","date" if j==2 else "USD millions","structural_metadata" if j==2 else "analyst_assumption" if j==1 else "calculated")
     # Figures: parse exact embedded SVG paths. Tick calibration comes from the actual
     # axis tick marks and labels, not guessed pixel sizes or labels alone.
     data=json.loads((PACKAGE/"figure_source_inputs.json").read_text())

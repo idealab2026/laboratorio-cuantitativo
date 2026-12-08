@@ -46,6 +46,8 @@ jobs:
           (out/'HIMS.html').write_text(render_web_report_html(*args),encoding='utf8')
           mirror_web_report(*args,out/'HIMS.pdf')
           PY
+      - name: Verify rendered charts and occurrence-level coverage
+        run: python3 research/hims/2026-12-08/audit_rendered_charts.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
