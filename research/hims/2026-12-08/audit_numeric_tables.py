@@ -332,6 +332,214 @@ def reconcile(model_root, output):
             cell(n,c,j,value,Q+"bear_unfunded_residual.json",{"policy":c[0],"floor":c[1]},key,"conditional unfunded restructuring model","date" if j==2 else "USD millions","structural_metadata" if j==2 else "analyst_assumption" if j==1 else "calculated")
     from audit_management_detail import check_detail
     check_detail(PACKAGE,actual_lines,appendix_start,appendix_end,check)
+
+    # Narrative bindings, based on the same typed inputs used in the model.
+    # Each tuple fixes a line, a printed literal, a source selector, and a field.
+    # Repeated occurrences are bound only within that line/cell; dates are not
+    # treated as financial quantities. No global numeric-value matching.
+    def bind(n,raw,v,path,sel,key,formula,unit="USD millions",kind="calculated",col=-1):
+        segment=lines[n-1] if col==-1 else row_cells(n)[col]
+        if raw not in segment:
+            raise ValueError(f"Narrative literal changed: {n} {raw}")
+        check(n,col,raw,v,path,sel,key,formula,unit,kind)
+    def fact(n,raw,section,key,scale=1,unit="USD millions",col=-1):
+        bind(n,raw,mg[section][key]*scale,mp,{"block":section,"source_ref":mg[section]["source_ref"]},key,"reported source value; indicated unit scale",unit,"reported_fact",col)
+    def assumed(n,raw,path,sel,key,value,scale=1,unit="percent"):
+        bind(n,raw,value*scale,path,sel,key,"explicit scenario input; not company guidance",unit,"analyst_assumption")
+    def target_text(n,raw,s,key,scale=1,unit="USD/share"):
+        v,p,sel=target(s,key)
+        bind(n,raw,float(v)*scale,p,sel,key,"reproduced selected valuation; see scenario price bridge",unit)
+    qpath="figure_source_inputs.json"
+    bi=B+"continuity_inputs.json"
+    qi=Q+"basis/model_inputs.json"
+    cp=B+"continuity_results.json"
+    hpath=Q+"basis/history_inputs.json"
+    statpath=B+"basis/normalized_historical_statistics.json"
+    bcap=bear["capital"]
+    bop=bear["operating"]
+    mc=model["common"]
+    def qvalue(n,raw,period,key):
+        row=select(fq,period=period)
+        bind(n,raw,row[key],qpath,{"period":period},key,"quarterly SEC statement line","USD millions","reported_fact")
+    def qcalc(n,raw,v,key,formula,unit="percent"):
+        bind(n,raw,v,qpath,{"periods":["2025Q3","2026Q3"]},key,formula,unit)
+    rev25,rev26=p25["revenue_musd"],p26["revenue_musd"]
+    gp25,gp26=p25["gross_profit_musd"],p26["gross_profit_musd"]
+    rev_growth=100*(rev26/rev25-1)
+    gm25,gm26=100*gp25/rev25,100*gp26/rev26
+    for n in (7,399,1017):
+        bind(n,"14,87",reference,bi,"/metadata/reference_price","reference_price","dated frozen Nasdaq observation; not current price","USD/share","market_observation")
+    for n,raw in [(9,"5,0732"),(399,"5,0732375086"),(839,"5,0732375086")]:
+        bind(n,raw,years,bi,"/metadata","exact_years","calendar days from reference to valuation_horizon / 365.25","years")
+    for n in (9,399):
+        bind(n,"1.853",years*365.25,bi,"/metadata","elapsed_days","valuation horizon date - reference date","days")
+    bind(399,"365,25",365.25,bi,"/metadata","day_count_basis","explicit ACT/365.25 annualization convention","days/year","method_constant")
+    for n,rr,ga,gb in [(21,"49%","74%","57%"),(199,"48,65%","73,80%","57,19%")]:
+        qcalc(n,rr,rev_growth,"revenue_yoy","100*(Q3 2026 revenue/Q3 2025 revenue-1)")
+        qcalc(n,ga,gm25,"gross_margin_2025","100*gross_profit/revenue")
+        qcalc(n,gb,gm26,"gross_margin_2026","100*gross_profit/revenue")
+    qcalc(199,"16,61",gm25-gm26,"gross_margin_decline","2025 margin - 2026 margin","percentage points")
+    qcalc(120,"48,65%",rev_growth,"revenue_yoy","100*(current/prior-1)")
+    for raw,period,key in [("598,976","2025Q3","revenue_musd"),("890,373","2026Q3","revenue_musd"),("442,058","2025Q3","gross_profit_musd"),("509,199","2026Q3","gross_profit_musd")]:
+        qvalue(120,raw,period,key)
+    qcalc(120,"15,19%",100*(gp26/gp25-1),"gross_profit_yoy","100*(current GP/prior GP-1)")
+    qcalc(120,"23,04%",100*(gp26-gp25)/(rev26-rev25),"incremental_gross_profit_ratio","100*change GP/change revenue")
+    for raw,v in [("209,9",gp25-p25["marketing_musd"]),("261,9",gp26-p26["marketing_musd"])]:
+        qcalc(140,raw,v,"gross_less_marketing","gross profit minus marketing","USD millions")
+    detail=json.loads((PACKAGE/"management_detail_inputs.json").read_text())
+    c26=next(x for x in detail["cash_periods"] if x["period"]=="9M2026")
+    for raw,key,v,formula in [("118,8","cfo",c26["cfo"],"operating cash flow"),("108,0","capex_total",c26["capex_assets"]+c26["capex_software"],"cash capex assets + software"),("10,8","reported_fcf",c26["reported_fcf"],"CFO - cash capex")]:
+        bind(138,raw,v,"management_detail_inputs.json",{"period":"9M2026"},key,formula)
+    ebit9=sum(x["ebit_musd"] for x in fq if x["period"] in ("2026Q1","2026Q2","2026Q3"))
+    bind(138,"-241,7",ebit9,qpath,{"periods":["2026Q1","2026Q2","2026Q3"]},"ebit_9m","sum GAAP quarterly EBIT")
+    basecost=json.loads((PACKAGE/qpath).read_text())["base_2031_cost_percent"]
+    for raw,key in [("58%","gross_profit"),("26%","marketing"),("10%","operations_support"),("6,5%","technology_development"),("7,5%","general_admin")]:
+        assumed(153,raw,qpath,"/base_2031_cost_percent",key,basecost[key])
+    for n in (21,153,292):
+        assumed(n,"8%",qi,"/scenarios/Base/ebit_margin/4","terminal EBIT margin",model["scenarios"]["Base"]["ebit_margin"][-1],100)
+    delta=8-100*p26["ebit_musd"]/rev26
+    gadelta=100*p26["general_admin_musd"]/rev26-basecost["general_admin"]
+    for raw,v,key,f,u0 in [("9,51",gadelta,"ga_delta","Q3 G&A/revenue*100 - Base G&A target","percentage points"),("15,43",delta,"margin_delta","Base terminal EBIT margin - Q3 EBIT margin","percentage points"),("61,7%",100*gadelta/delta,"ga_share","100*G&A improvement/total improvement","percent"),("0,81",basecost["gross_profit"]-gm26,"gross_delta","Base gross margin - Q3 gross margin","percentage points")]:
+        qcalc(153,raw,v,key,f,u0)
+    bind(159,"452,7",float(base_op["revenue"])*basecost["general_admin"]/100,Q+"annual_operating_capital_bridge.csv",{"scenario":"Base","year":2031,"policy":POLICY},"general_admin","Base revenue * terminal G&A ratio")
+    qcalc(159,"605,9",4*p26["general_admin_musd"],"q3_annualization","4*Q3 G&A; not forecast","USD millions")
+    for raw,r0 in [("17,38%",p26),("22,21%",p25)]:
+        qcalc(161,raw,100*(r0["gross_profit_musd"]-r0["marketing_musd"]-r0["operations_support_musd"])/r0["revenue_musd"],"gross_less_marketing_operations","100*(gross profit-marketing-operations)/revenue")
+    assumed(161,"22%",qpath,"/base_2031_cost_percent","contribution_before_technology_ga",basecost["gross_profit"]-basecost["marketing"]-basecost["operations_support"])
+    # All market-size operands, exactly as defined by issuer period and adjustment convention.
+    tdata=load("tweet_calculations.json")
+    ti=tdata["inputs"]
+    def market(n,raw,keys,col=-1):
+        v=tdata
+        for k in keys:v=v[k]
+        bind(n,raw,v,"tweet_calculations.json","/"+"/".join(keys),keys[-1],"issuer extraction or reproduced aggregation (see formulas)","USD billions" if keys[0]=="outputs" else "DKK millions" if keys[1]=="novo" else "DKK/USD" if keys[1]=="dkk_per_usd" else "USD millions","calculated" if keys[0]=="outputs" else "reported_fact",col)
+    market(100,"254.098",["inputs","apple","iPhone"],2)
+    for raw,drug,k in [("29.328","Mounjaro","nine_months"),("14.440","Zepbound","nine_months"),("10.723","Mounjaro","q3"),("5.352","Zepbound","q3")]:
+        market(102,raw,["inputs","lilly",drug,k],2)
+    for n,variant in [(103,"adjusted"),(104,"reported")]:
+        for drug in ("Wegovy_injection","Wegovy_pill","Ozempic","Rybelsus"):
+            for k in ("nine_months_"+variant,"q3"):
+                raw=f'{ti["novo"][drug][k]:,}'.replace(",",".")
+                market(n,raw,["inputs","novo",drug,k],2)
+        market(n,"6,43",["inputs","dkk_per_usd"],2)
+    for raw,key in [("59,843","tirzepatide"),("36,2493","semaglutide"),("3,946","dulaglutide"),("0,3555","liraglutide")]:
+        market(105,raw,["outputs","adjusted",key],2)
+    for raw,drug,k in [("3.042","Trulicity","nine_months"),("904","Trulicity","q3")]:
+        market(107,raw,["inputs","lilly",drug,k])
+    for raw,drug,k in [("1.216","Saxenda","nine_months_adjusted"),("620","Victoza","nine_months_adjusted"),("345","Saxenda","q3"),("105","Victoza","q3")]:
+        market(107,raw,["inputs","novo",drug,k])
+    market(107,"6,43",["inputs","dkk_per_usd"])
+    market(107,"100,3938",["outputs","adjusted","aggregate"])
+    market(107,"51,1",["outputs","netflix_usd_bn"])
+    for n,col in [(100,2),(102,2),(103,2),(104,2),(107,-1),(236,2)]:
+        bind(n,"1.000",1000,"tweet_calculations.json","/units","unit_conversion","thousands to millions or millions to billions as stated","unit factor","method_constant",col)
+    # Management narrative: issued ownership, rights, compensation, and guidance.
+    for n,col in [(183,-1),(232,1)]:
+        for raw,key in [("87,73%","vote_control_pct"),("175","class_v_votes")]:
+            fact(n,raw,"ownership",key,unit="percent" if key.endswith("pct") else "votes/share",col=col)
+    fact(232,"1","ownership","class_a_votes",unit="votes/share",col=1)
+    for n,col in [(183,-1),(233,1)]:
+        for raw,key in [("154.991","rsu_acquirable"),("5.709.169","options_acquirable"),("60","acquirable_days")]:
+            fact(n,raw,"ownership",key,unit="days" if key=="acquirable_days" else "shares",col=col)
+        bind(n,"17.906.177",owned,mp,"/ownership","existing_owned","direct A + trust A + trust V","shares",col=col)
+        bind(n,"7,75%",100*owned/issued,mp,"/ownership","economic_fraction","100*existing A and V / issued A and V","percent",col=col)
+    for raw,key in [("887.684","direct_a"),("8.640.870","trust_a"),("8.377.623","trust_v"),("222.693.408","issued_a")]:
+        fact(233,raw,"ownership",key,unit="shares",col=1)
+    bind(233,"231.071.031",issued,mp,"/ownership","issued","issued A+V shares","shares",col=1)
+    for n,col in [(185,-1),(234,1)]:
+        fact(n,"2.836.791","sale_plan","shares",unit="shares",col=col)
+    score=m["bonus_weight_revenue"]*m["bonus_achievement_revenue_pct"]+m["bonus_weight_ebitda"]*m["bonus_achievement_ebitda_pct"]
+    equitypct=100*(m["stock"]+m["options"])/m["total"]
+    for n,col in [(187,-1),(226,1)]:
+        for raw,key in [("60%","bonus_weight_revenue"),("40%","bonus_weight_ebitda")]:
+            fact(n,raw,"compensation",key,100,"percent",col)
+        bind(n,"93,72%",score,mp,"/compensation","bonus_score","revenue weight*revenue achievement+EBITDA weight*EBITDA achievement","percent",col=col)
+    for raw,key,unit in [("0,60","bonus_weight_revenue","fraction"),("0,40","bonus_weight_ebitda","fraction"),("91,54%","bonus_achievement_revenue_pct","percent"),("97,00%","bonus_achievement_ebitda_pct","percent")]:
+        fact(226,raw,"compensation",key,unit=unit,col=1)
+    fact(187,"22,958907","compensation","total",1e-6)
+    for n,col in [(187,-1),(227,1)]:
+        bind(n,"94,24%",equitypct,mp,"/compensation","equity_award_fraction","100*(stock+options)/total","percent",col=col)
+    for n,col in [(191,-1),(228,1)]:
+        bind(n,"8,55",cash,mp,"/huberman","annual_cash","director cash + advisory + advertising",col=col)
+        bind(n,"9,55",cash+u["optional_videos"],mp,"/huberman","cash_plus_optional","annual_cash + optional videos",col=col)
+        fact(n,"0,25","huberman","director_stock",col=col)
+    for raw,key in [("0,05","director_cash"),("3,5","advisory"),("5","advertising"),("1","optional_videos")]:
+        fact(228,raw,"huberman",key,col=1)
+    for n in (229,230):
+        fact(n,"890,373","q3","revenue_2026",col=1)
+        fact(n,"598,976","q3","revenue_2025",col=1)
+    for raw,key in [("381,174","cost_revenue_2026"),("156,918","cost_revenue_2025")]:
+        fact(230,raw,"q3",key,col=1)
+    bind(229,"48,65%",rev_growth,mp,"/q3","revenue_yoy","100*(current/prior-1)","percent",col=1)
+    bind(230,"−16,6129",gm26-gm25,mp,"/q3","gross_margin_change","current minus prior gross margin","percentage points",col=1)
+    for raw,key in [("143,455","sbc_9m_2026"),("2.251,691","revenue_9m_2026")]:
+        fact(231,raw,"q3",key,col=1)
+    for n,col in [(199,-1),(231,1)]:
+        bind(n,"6,37%",100*q3["sbc_9m_2026"]/q3["revenue_9m_2026"],mp,"/q3","sbc_ratio","100*expensed SBC/revenue","percent",col=col)
+    for n,col in [(219,-1),(237,1)]:
+        for obj,section,raws in [(gi,"initial",["2.700","2.900","300","375"]),(gr,"revised",["3.130","3.150","257","277"])]:
+            for raw,key in zip(raws,("revenue_low","revenue_high","ebitda_low","ebitda_high")):
+                bind(n,raw,obj[key],mp,{"block":"guidance_2026","period":section,"source_ref":obj["source_ref"]},key,"issuer guidance bound","USD millions","management_guidance_point",col)
+    for n,col in [(219,-1),(237,1),(241,-1)]:
+        for obj,section,raws in [(gi,"initial",["2.800","337,5"]),(gr,"revised",["3.140","267"])]:
+            for raw,key in zip(raws,("revenue","ebitda")):
+                bind(n,raw,(obj[key+"_low"]+obj[key+"_high"])/2,mp,{"block":"guidance_2026","period":section},key+"_mid","(low+high)/2",col=col)
+    bind(219,"12,14%",100*((gr["revenue_low"]+gr["revenue_high"])/(gi["revenue_low"]+gi["revenue_high"])-1),mp,"/guidance_2026","revenue_revision","100*(revised midpoint/initial midpoint-1)","percent")
+    bind(219,"20,89%",100*(1-(gr["ebitda_low"]+gr["ebitda_high"])/(gi["ebitda_low"]+gi["ebitda_high"])),mp,"/guidance_2026","ebitda_decline","100*(1-revised midpoint/initial midpoint)","percent")
+    bind(243,"220,84",history["years"]["2024"]["class_a_plus_v_shares"]/1e6,hpath,"/years/2024","issued_A_plus_V","issued A and V shares / million","million shares","reported_fact")
+    bind(245,"242,6",history["years"]["2025"]["capex_total_paid"],hpath,"/years/2025","capex_total_paid","cash capex assets plus capitalized software")
+    # Starting liquidity, financing parameters and restated valuation results.
+    opening=model["opening"]
+    for n,raw,key in [(249,"712,2","liquidity"),(524,"712,221","liquidity"),(249,"1.000","convertible_2030_face"),(524,"1.000","convertible_2030_face"),(249,"402,5","convertible_2032_face"),(524,"402,5","convertible_2032_face")]:
+        bind(n,raw,opening[key],qi,"/opening",key,"frozen reported opening balance; see input evidence","USD millions","reported_fact")
+    bind(249,"1.402,5",opening["convertible_2030_face"]+opening["convertible_2032_face"],qi,"/opening","convertible_total","sum contractual note principals")
+    bind(249,"733,9",opening["deferred_book"]+opening["earnout_book"],qi,"/opening","acquisition_liabilities","deferred plus contingent book amounts")
+    for n,raw,k in [(251,"8%","new_financing_rate"),(251,"2%","new_financing_fee"),(251,"40%","net_settlement_withholding_fraction"),(286,"25%","tax_rate"),(286,"40%","net_settlement_withholding_fraction"),(415,"25%","tax_rate"),(528,"40%","net_settlement_withholding_fraction"),(530,"25%","tax_rate"),(530,"3%","cash_yield"),(534,"2%","new_financing_fee"),(534,"8%","new_financing_rate"),(844,"25%","tax_rate"),(846,"3%","cash_yield"),(848,"3%","maintenance_revenue_pct"),(858,"8%","new_financing_rate"),(859,"8%","new_financing_rate"),(859,"3%","cash_yield"),(865,"3%","maintenance_revenue_pct")]:
+        assumed(n,raw,qi,"/common",k,mc[k],100)
+    for n in (524,845,347,310):
+        assumed(n,"200",bi,"/capital","cash_floor",bcap["cash_floor"],1,"USD millions")
+    for n in (251,528):
+        for raw,s in [("15","Base"),("25","Bull")]:
+            assumed(n,raw,qi,"/scenarios/"+s,"stock_settlement_price",model["scenarios"][s]["stock_settlement_price"],1,"USD/share")
+        assumed(n,"10",bi,"/capital","market_price_assumption",bcap["market_price_assumption"],1,"USD/share")
+    for n,raw,k,scale,unit in [(292,"3.130","revenue_2026",1,"USD millions"),(292,"3%","maintenance_revenue_pct",100,"percent"),(292,"15%","wc_on_incremental_revenue",100,"percent"),(434,"3130","revenue_2026",1,"USD millions"),(434,"0,15","wc_on_incremental_revenue",1,"fraction"),(434,"0,03","maintenance_revenue_pct",1,"fraction"),(863,"15%","wc_on_incremental_revenue",100,"percent")]:
+        assumed(n,raw,bi,"/operating",k,bop[k],scale,unit)
+    for n,s,revraw,wcraw in [(467,"Base","3140","0,075"),(500,"Bull","3150","0,03")]:
+        cfg=model["scenarios"][s]
+        assumed(n,revraw,qi,"/scenarios/"+s,"revenue_2026",cfg["revenue_2026"],1,"USD millions")
+        assumed(n,wcraw,qi,"/scenarios/"+s,"wc_on_incremental_revenue",cfg["wc_on_incremental_revenue"],1,"fraction")
+        assumed(n,"0,03",qi,"/common","maintenance_revenue_pct",mc["maintenance_revenue_pct"],1,"fraction")
+    for raw,key in [("57%","gross_margin"),("27%","marketing_pct"),("10,5%","operations_pct"),("7%","technology_pct"),("8,5%","general_admin_pct"),("4%","ebit_margin")]:
+        assumed(294,raw,bi,"/operating/terminal_cost_bridge",key,bop["terminal_cost_bridge"][key],100)
+    for n,raw,key,scale,unit in [(296,"3%","placement_fee",100,"percent"),(296,"25%","placement_discount",100,"percent"),(296,"10","market_price_assumption",1,"USD/share"),(296,"20","euc_free_share_capacity_m",1,"million shares"),(538,"10","market_price_assumption",1,"USD/share"),(538,"25%","placement_discount",100,"percent"),(538,"3%","placement_fee",100,"percent"),(538,"50%","max_rescue_shares_fraction_opening",100,"percent"),(538,"20","euc_free_share_capacity_m",1,"million shares"),(538,"40","acquisition_aggregate_share_cap_assumption_m",1,"million shares"),(540,"50%","euc_eligible_fraction",100,"percent"),(542,"50%","refinance_fraction_2030",100,"percent"),(542,"2","refinance_gross_ebitda_limit",1,"times"),(542,"3%","refinance_fee",100,"percent"),(542,"10%","refinance_rate",100,"percent"),(850,"25%","placement_discount",100,"percent"),(850,"10","market_price_assumption",1,"USD/share"),(851,"10","market_price_assumption",1,"USD/share"),(852,"50%","max_rescue_shares_fraction_opening",100,"percent"),(853,"20","euc_free_share_capacity_m",1,"million shares"),(854,"40","acquisition_aggregate_share_cap_assumption_m",1,"million shares"),(855,"50%","euc_eligible_fraction",100,"percent"),(855,"20","euc_free_share_capacity_m",1,"million shares"),(856,"50%","refinance_fraction_2030",100,"percent"),(856,"2","refinance_gross_ebitda_limit",1,"times"),(857,"2","refinance_gross_ebitda_limit",1,"times"),(858,"10%","refinance_rate",100,"percent")]:
+        assumed(n,raw,bi,"/capital",key,bcap[key],scale,unit)
+    for n,raw in [(296,"7,50"),(538,"7,5"),(850,"7,5")]:
+        bind(n,raw,bcap["market_price_assumption"]*(1-bcap["placement_discount"]),bi,"/capital","placement_price","market price*(1-placement discount)","USD/share")
+    for n,raw in [(7,"14,87"),(851,"14,87")]:
+        if n!=7:bind(n,raw,reference,bi,"/metadata/reference_price","reference_price","frozen reference observation","USD/share","market_observation")
+    for n,raw,s,key,scale,unit in [(21,"17","Base","multiple",1,"times"),(345,"90,25","Bear","fcf_idc_normalized_unlevered",1,"USD millions"),(345,"71,40","Bear","economic_fcff",1,"USD millions"),(345,"12,2022","Bear","multiple",1,"times"),(347,"1.101,22","Bear","enterprise_value",1,"USD millions"),(347,"489,76","Bear","net_debt",1,"USD millions"),(347,"611,47","Bear","equity_before_legacy_options",1,"USD millions"),(347,"397,766","Bear","shares",1,"million shares"),(347,"1,54","Bear","price",1,"USD/share"),(347,"-36,07%","Bear","cagr_exact_dates",100,"percent"),(310,"397,766","Bear","shares",1,"million shares"),(310,"489,76","Bear","net_debt",1,"USD millions"),(365,"13,77","Base","price",1,"USD/share"),(377,"13,77","Base","price",1,"USD/share"),(383,"1,54","Bear","price",1,"USD/share"),(1017,"13,77","Base","price",1,"USD/share"),(1017,"-1,51%","Base","cagr_exact_dates",100,"percent"),(1017,"6,77","Base","entry_15_exact_dates",1,"USD/share"),(1017,"46,43","Bull","price",1,"USD/share"),(1017,"1,54","Bear","price",1,"USD/share"),(1017,"-36,07%","Bear","cagr_exact_dates",100,"percent")]:
+        target_text(n,raw,s,key,scale,unit)
+    for raw,k in [("45,33","minimum"),("51,39","maximum"),("48,36","mean"),("4,29","sigma_sample"),("46,84","p25"),("49,87","p75"),("44,07","mu_minus_sigma"),("52,65","mu_plus_sigma")]:
+        bind(351,raw,stat[k],statpath,"/"+k,k,"sample statistic of normalized eligible EV/FCF observations","times")
+    for raw,k in [("45,325275","minimum"),("51,389745","maximum"),("48,35751","mean"),("4,288228","sigma_sample"),("44,069283","mu_minus_sigma"),("52,645738","mu_plus_sigma")]:
+        bind(648,raw,stat[k],statpath,"/"+k,k,"sample statistic of normalized eligible EV/FCF observations","times")
+    bind(345,"44,0693",stat["mu_minus_sigma"],statpath,"/mu_minus_sigma","anchor","mean-sample SD","times")
+    bind(345,"0,7911",bearval["cash_realization"],cp,"/valuation/cash_realization","cash_realization","FCFF after all capex / IDC maintenance FCF","fraction")
+    for n in (345,650,860):
+        assumed(n,"0,35",bi,"/valuation","maturity_factor",bear["valuation"]["maturity_factor"],1,"fraction")
+    for n in (363,650,860):
+        assumed(n,"0,50",Q+"candidate_multiple_selection_bridge.csv",{"scenario":"Base","policy":POLICY},"maturity_persistence_factor",float(base_bridge["maturity_persistence_factor"]),1,"fraction")
+    for n in (650,860):
+        assumed(n,"0,75",Q+"candidate_multiple_selection_bridge.csv",{"scenario":"Bull","policy":POLICY},"maturity_persistence_factor",float(select(bridge,scenario="Bull",policy=POLICY)["maturity_persistence_factor"]),1,"fraction")
+    for n in (383,861):
+        assumed(n,"12%",bi,"/valuation/dcf_control","wacc",bear["valuation"]["dcf_control"]["wacc"],100)
+    for n in (383,862):
+        assumed(n,"2%",bi,"/valuation/dcf_control","growth",bear["valuation"]["dcf_control"]["growth"],100)
+    for raw,key,v in [("4,001","shares_m",mc["existing_vested_options"][0]["shares_m"]),("6,21","strike",mc["existing_vested_options"][0]["strike"]),("1,640075","shares_m",mc["existing_vested_options"][1]["shares_m"]),("2,43","strike",mc["existing_vested_options"][1]["strike"]),("2,08564","shares_m",mc["existing_vested_options"][2]["shares_m"]),("5,01","strike",mc["existing_vested_options"][2]["strike"])]:
+        bind(665,raw,v,qi,"/common/existing_vested_options",key,"reported vested share and strike proxy","million shares" if key=="shares_m" else "USD/share","reported_fact")
+    for n in (345,347,1017):
+        pass
+
     # Figures: parse exact embedded SVG paths. Tick calibration comes from the actual
     # axis tick marks and labels, not guessed pixel sizes or labels alone.
     data=json.loads((PACKAGE/"figure_source_inputs.json").read_text())
