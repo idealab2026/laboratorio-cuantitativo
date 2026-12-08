@@ -500,7 +500,8 @@ def build(registry, paper_config, paper_state=None, legacy_state=None, now=None,
                 row["data_quality_status"] = "unobserved_weekly_sales_in_nav"
                 contingencies = [event for event in unobserved_sales
                                  if isinstance(event.get("contingency"), dict)
-                                 and event["contingency"].get("policy") == "weekly_exit_contingency_v1"]
+                                 and event["contingency"].get("policy") == "weekly_exit_contingency_v1"
+                                 and event["contingency"].get("scheduled_session") == event["date"]]
                 if contingencies:
                     row["contingency_weekly_sales_count"] = len(contingencies)
                     row["contingency_weekly_sales_sessions"] = sorted({e["date"] for e in contingencies})
@@ -515,18 +516,6 @@ def build(registry, paper_config, paper_state=None, legacy_state=None, now=None,
                     " NAV histórico conservado; rentabilidad NO certificada como"
                     " operativa prospectiva observada."
                 )
-            # An authorized contingency is still a non-observed proxy. Keep
-            # the strict execution quality warning, and disclose its separate count.
-            contingency_sales = [event for event in unobserved_sales
-                if isinstance(event.get("contingency"), dict)
-                and event["contingency"].get("policy") == "weekly_exit_contingency_v1"
-                and event["contingency"].get("scheduled_session") == event["date"]]
-            if contingency_sales:
-                row["contingency_weekly_sales_count"] = len(contingency_sales)
-                row["contingency_weekly_sales_sessions"] = sorted({e["date"] for e in contingency_sales})
-                row["note"] += (" CONTINGENCIA: " + str(len(contingency_sales))
-                    + " de esas ventas corresponden a la excepción semanal autorizada;"
-                      " no son fills observados en tiempo real.")
             if paused:
                 row["day_return_pct"] = None
                 row["data_quality_status"] = ("held_quote_unavailable" if paused["missing_tickers"]
