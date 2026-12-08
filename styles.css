@@ -1526,3 +1526,17 @@ a.thesis-issuer-identity:hover .thesis-issuer-name{text-decoration:underline}
 .session-live-legend .legend-control{background:#17669d;border-radius:50%}
 .session-live-legend .legend-shared{background:#546f86;border-radius:2px}
 .session-source-lane{background:#f4f7fa;border-top:2px solid #dce4eb}
+
+/* MIDAS timeline: fixed heading/legend during the internal table scroll. */
+.session-live-scroll{overflow:auto;max-height:min(76vh,760px)}
+.session-live-sticky{position:sticky;top:0;z-index:6;background:#f4f7fa;box-shadow:0 1px 0 #cbd9e3}
+.session-live-sticky .session-live-legend{margin:0;padding:10px 16px 8px;gap:6px 15px;border-bottom:1px solid #dce4eb;background:#fff;font-size:.73rem}
+.session-live-sticky .session-live-axis{background:#f4f7fa}
+.session-live-body>.session-individual-lane:nth-child(odd){background:#f2f6fa}
+.session-live-body>.session-individual-lane:nth-child(even){background:#fff}
+.session-live-body>.session-individual-lane:hover{background:#e8f0f7}
+.session-live-legend .legend-shared-active{background:#17669d}
+.session-live-legend .legend-shared-failure{background:#a73739}
+.session-live-legend .legend-shared-unknown{background:#675b76}
+.session-live-legend .legend-planned{background:#fff}
+@media(max-height:500px){.session-live-scroll{max-height:85vh}}
