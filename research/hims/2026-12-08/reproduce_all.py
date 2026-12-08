@@ -77,6 +77,9 @@ with tempfile.TemporaryDirectory(prefix="midas-hims-model-") as temp:
     if len(result["continuation"]["months"]) != 63:
         raise AssertionError("The Bear ledger must cover Oct 2026 through Dec 2031")
     checks.append("bear/monthly_coverage")
+    if "--numeric-review" in sys.argv:
+        from audit_numeric_tables import reconcile
+        reconcile(root, ROOT.parents[2] / "thesis-preview" / "numeric_review_partial.json")
     print(json.dumps({"status":"ARITHMETIC_PASS_NOT_GATE_APPROVAL",
                       "checks":len(checks), "verified":checks[-15:],
                       "targets":{s:EXPECTED[s]["price"] for s in ("bear","base","bull")},

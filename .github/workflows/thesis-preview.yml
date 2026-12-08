@@ -33,7 +33,7 @@ jobs:
             sudo apt-get install -y --no-install-recommends poppler-utils
           fi
       - name: Reproduce HIMS model (arithmetic only)
-        run: python3 research/hims/2026-12-08/reproduce_all.py
+        run: python3 research/hims/2026-12-08/reproduce_all.py --numeric-review
       - name: Build exact website and PDF preview
         run: |
           python3 - <<'PY'
@@ -41,7 +41,7 @@ jobs:
           import sys
           sys.path.insert(0,'scripts')
           from build_thesis_pdfs import render_web_report_html,mirror_web_report
-          out=Path('thesis-preview');out.mkdir()
+          out=Path('thesis-preview');out.mkdir(exist_ok=True)
           args=('HIMS','data/public-theses.json','data/thesis-reports.json','data/provisional-thesis-reports.json','data/financial-sankeys.json')
           (out/'HIMS.html').write_text(render_web_report_html(*args),encoding='utf8')
           mirror_web_report(*args,out/'HIMS.pdf')

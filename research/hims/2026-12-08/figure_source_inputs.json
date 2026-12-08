@@ -1,0 +1,205 @@
+{
+  "schema": "hims_qa12_figure_source_inputs_v1",
+  "status": "extracted_from_archived_primary_statements_pending_independent_review",
+  "units": "USD millions and percent",
+  "sources": {
+    "Q1_2025": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375125000154/hims-20250331.htm",
+      "locator": "Condensed consolidated statements of operations, quarterly columns; Q4 = full year less nine months."
+    },
+    "Q2_2025": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375125000250/hims-20250630.htm",
+      "locator": "Condensed consolidated statements of operations, quarterly columns; Q4 = full year less nine months."
+    },
+    "Q3_2025": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375125000354/hims-20250930.htm",
+      "locator": "Condensed consolidated statements of operations, quarterly columns; Q4 = full year less nine months."
+    },
+    "Q1_2026": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000076/hims-20260331.htm",
+      "locator": "Condensed consolidated statements of operations, quarterly columns; Q4 = full year less nine months."
+    },
+    "Q2_2026": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000163/hims-20260630.htm",
+      "locator": "Condensed consolidated statements of operations, quarterly columns; Q4 = full year less nine months."
+    },
+    "Q3_2026": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/hims-20260930.htm",
+      "locator": "Condensed consolidated statements of operations, quarterly columns; Q4 = full year less nine months."
+    },
+    "FY2025": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm",
+      "locator": "Condensed consolidated statements of operations, quarterly columns; Q4 = full year less nine months."
+    },
+    "CALL_Q3_2026": {
+      "url": "https://drive.google.com/file/d/1FhC1saHu-GwboAKWsPvXvhOfmZCEUbDc/view",
+      "locator": "Condensed consolidated statements of operations, quarterly columns; Q4 = full year less nine months."
+    }
+  },
+  "quarterly": [
+    {
+      "period": "2024Q1",
+      "kind": "observed_official_filing",
+      "source_refs": [
+        "Q1_2025"
+      ],
+      "revenue_musd": 278.171,
+      "gross_profit_musd": 229.095,
+      "marketing_musd": 130.553,
+      "operations_support_musd": 38.747,
+      "technology_development_musd": 15.324,
+      "general_admin_musd": 34.568,
+      "ebit_musd": 9.903
+    },
+    {
+      "period": "2024Q2",
+      "kind": "observed_official_filing",
+      "source_refs": [
+        "Q2_2025"
+      ],
+      "revenue_musd": 315.648,
+      "gross_profit_musd": 256.613,
+      "marketing_musd": 144.922,
+      "operations_support_musd": 41.453,
+      "technology_development_musd": 18.654,
+      "general_admin_musd": 40.554,
+      "ebit_musd": 11.03
+    },
+    {
+      "period": "2024Q3",
+      "kind": "observed_official_filing",
+      "source_refs": [
+        "Q3_2025"
+      ],
+      "revenue_musd": 401.556,
+      "gross_profit_musd": 317.886,
+      "marketing_musd": 182.284,
+      "operations_support_musd": 47.519,
+      "technology_development_musd": 21.092,
+      "general_admin_musd": 44.617,
+      "ebit_musd": 22.374
+    },
+    {
+      "period": "2024Q4",
+      "kind": "calculated_FY_minus_9M",
+      "source_refs": [
+        "FY2025",
+        "Q3_2025"
+      ],
+      "revenue_musd": 481.139,
+      "gross_profit_musd": 369.541,
+      "marketing_musd": 221.085,
+      "operations_support_musd": 58.083,
+      "technology_development_musd": 23.749,
+      "general_admin_musd": 48.028,
+      "ebit_musd": 18.596
+    },
+    {
+      "period": "2025Q1",
+      "kind": "observed_official_filing",
+      "source_refs": [
+        "Q1_2025"
+      ],
+      "revenue_musd": 586.01,
+      "gross_profit_musd": 430.689,
+      "marketing_musd": 231.235,
+      "operations_support_musd": 63.033,
+      "technology_development_musd": 29.914,
+      "general_admin_musd": 48.61,
+      "ebit_musd": 57.897
+    },
+    {
+      "period": "2025Q2",
+      "kind": "observed_official_filing",
+      "source_refs": [
+        "Q2_2025"
+      ],
+      "revenue_musd": 544.833,
+      "gross_profit_musd": 416.196,
+      "marketing_musd": 217.862,
+      "operations_support_musd": 66.49,
+      "technology_development_musd": 37.848,
+      "general_admin_musd": 67.273,
+      "ebit_musd": 26.723
+    },
+    {
+      "period": "2025Q3",
+      "kind": "observed_official_filing",
+      "source_refs": [
+        "Q3_2025"
+      ],
+      "revenue_musd": 598.976,
+      "gross_profit_musd": 442.058,
+      "marketing_musd": 232.15,
+      "operations_support_musd": 76.848,
+      "technology_development_musd": 40.577,
+      "general_admin_musd": 80.676,
+      "ebit_musd": 11.807
+    },
+    {
+      "period": "2025Q4",
+      "kind": "calculated_FY_minus_9M",
+      "source_refs": [
+        "FY2025",
+        "Q3_2025"
+      ],
+      "revenue_musd": 617.818,
+      "gross_profit_musd": 444.435,
+      "marketing_musd": 238.049,
+      "operations_support_musd": 80.073,
+      "technology_development_musd": 40.962,
+      "general_admin_musd": 76.165,
+      "ebit_musd": 9.186
+    },
+    {
+      "period": "2026Q1",
+      "kind": "observed_official_filing",
+      "source_refs": [
+        "Q1_2026"
+      ],
+      "revenue_musd": 608.104,
+      "gross_profit_musd": 396.787,
+      "marketing_musd": 222.003,
+      "operations_support_musd": 96.503,
+      "technology_development_musd": 46.936,
+      "general_admin_musd": 109.668,
+      "ebit_musd": -78.323
+    },
+    {
+      "period": "2026Q2",
+      "kind": "observed_official_filing",
+      "source_refs": [
+        "Q2_2026"
+      ],
+      "revenue_musd": 753.214,
+      "gross_profit_musd": 480.803,
+      "marketing_musd": 262.236,
+      "operations_support_musd": 95.481,
+      "technology_development_musd": 54.901,
+      "general_admin_musd": 165.377,
+      "ebit_musd": -97.192
+    },
+    {
+      "period": "2026Q3",
+      "kind": "observed_official_filing",
+      "source_refs": [
+        "Q3_2026"
+      ],
+      "revenue_musd": 890.373,
+      "gross_profit_musd": 509.199,
+      "marketing_musd": 247.28,
+      "operations_support_musd": 107.196,
+      "technology_development_musd": 69.387,
+      "general_admin_musd": 151.482,
+      "ebit_musd": -66.146
+    }
+  ],
+  "base_2031_cost_percent": {
+    "gross_profit": 58,
+    "marketing": 26,
+    "operations_support": 10,
+    "technology_development": 6.5,
+    "general_admin": 7.5
+  },
+  "base_2031_assumption_reason": "QA10 central cost bridge assumes gross margin recovery and cost scaling; these are analyst hypotheses, not company guidance. Terminal EBIT must reconcile with model's selected Base margin. See report sections 3 and 6."
+}

@@ -1,6 +1,6 @@
 # MIDAS · instrucciones de investigación y publicación
 
-Este repositorio, `idealab2026/laboratorio-cuantitativo`, es la fuente de verdad institucional del método y de la publicación de tesis MIDAS en IDEA LAB. Las instrucciones expresas del propietario prevalecen sobre estas reglas. No dirigir publicaciones a Segundo Cerebro, Cloudflare Access ni hojas personales. Los archivos privados de investigación pueden conservar evidencia de trabajo; no son una dependencia que deba abrir el lector para entender o reproducir una tesis pública.
+Este repositorio, `idealab2026/laboratorio-cuantitativo`, es la fuente de verdad institucional del método y de la publicación de tesis MIDAS en IDEA LAB. Las instrucciones expresas del propietario prevalecen sobre estas reglas. Publicar exclusivamente en el repositorio y portal institucionales. No usar sistemas externos ni hojas personales como destino. Los archivos privados de investigación pueden conservar evidencia de trabajo; no son una dependencia que deba abrir el lector para entender o reproducir una tesis pública.
 
 ## Lectura antes de trabajar una tesis
 
