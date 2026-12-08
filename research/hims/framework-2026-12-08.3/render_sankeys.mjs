@@ -22,7 +22,7 @@ function renderSankeys(p){
  };
  const node=(x,y,v,k,color)=>rect(x,y,18,v*k,color,1);
  const header=(name,sub)=>T(24,43,name,{size:35,bold:true,color:C.navy})+T(26,74,sub,{size:18,color:C.muted})+`<path d="M24 91H1176" stroke="${C.gold}" stroke-width="2"/>`;
- const label=(x,y,name,value,detail,o={})=>T(x,y,name,{...o,bold:true,size:o.size||20})+T(x,y+24,value,{...o,bold:true,size:o.vsize||22})+(detail?T(x,y+45,detail,{anchor:o.anchor,size:17,color:C.muted}):"");
+ const label=(x,y,name,value,detail,o={})=>T(x,y,name,{...o,bold:true,size:o.size||20})+T(x,y+28,value,{...o,bold:true,size:o.vsize||22})+(detail?T(x,y+50,detail,{anchor:o.anchor,size:17,color:C.muted}):"");
  // Use a single monetary scale for the operating panel. The explicitly identified
  // shortfall enters the aggregate, never an invented attribution to expenses.
  const k=.00032,sx=204,rx=365,gx=562,ox=787,tx=961,ry=174,gy=165,cy=434,dy=355;
