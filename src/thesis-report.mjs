@@ -1,5 +1,5 @@
 import {renderThesisDocumentArchive,valuationHorizonYears} from "./public-theses.mjs?v=44676f946469";
-import {renderCanonicalSource,renderExplanatoryCharts,renderFocusList} from "./thesis-insights.mjs?v=7fb3055b92e2";
+import {renderCanonicalSource,renderExplanatoryCharts,renderFocusList} from "./thesis-insights.mjs?v=4277fe3dc372";
 import {renderFinancialSankey} from "./financial-sankey.mjs?v=8703c77268d8";
 /* IDEA LAB / MIDAS — one editorial renderer for every public investment thesis.
    Immutable source: data/public-theses.json. Canonical prose is only shown when
@@ -48,7 +48,8 @@ function integratedSource(full,record,chunks,section){
     .replace("Texto canónico editado para lectura en la web","Desarrollo de la tesis");
  }).join("");
  const notes=full?.section_notes?.[section]||[];
- return parts+(notes.length?reportCopy(notes.join("\n\n")):"");
+ const linked=parts.replace(/\[([A-Z]\d{1,2})\]/g,(tag,id)=>(full?.evidence_sources||[]).some(s=>s.id===id)?'<a class="thesis-source-citation" href="#report-source-'+id+'">'+tag+'</a>':tag);
+ return linked+(notes.length?reportCopy(notes.join("\n\n")):"");
 }
 const sec=(id,title,body)=>'<section class="thesis-report-section" id="report-'+id+'"><h2>'+h(title)+'</h2>'+body+'</section>';
 function paragraphs(value){
@@ -102,6 +103,18 @@ export function verifyFullReports(doc,allowed){
      typeof r.source_text!=="string"||r.source_text.length<500||r.source_text.length>180000||
      /https?:\/\/|[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}|\bpersonal_[a-z0-9_]+/i.test(r.source_text))throw Error("Informe no aprobado o no redactado: "+(r?.ticker||"?"));
   partitionThesisResearch(r);
+  if(r.valuation_presentation!==undefined&&r.valuation_presentation!=="historical_under_review")throw Error("Presentación de valoración inválida");
+  if(r.evidence_sources!==undefined){
+   const hosts=new Set(["www.sec.gov","www.adobe.com","news.adobe.com","blog.adobe.com","helpx.adobe.com","business.adobe.com","www.businesswire.com","www.canva.com","www.figma.com","help.figma.com","investor.figma.com","www.blackmagicdesign.com","runway.com","runwayml.com","blog.google","www.salesforce.com","investor.docusign.com","help.openai.com","stockanalysis.com","github.com"]);
+   const seen=new Set();
+   if(!Array.isArray(r.evidence_sources)||r.evidence_sources.length>45)throw Error("Fuentes de tesis inválidas");
+   for(const s of r.evidence_sources){
+    let url;try{url=new URL(s.url);}catch{throw Error("URL de evidencia inválida");}
+    if(!/^[A-Z]\d{1,2}$/.test(s.id)||seen.has(s.id)||url.protocol!=="https:"||url.username||url.password||url.port||!hosts.has(url.hostname)||typeof s.title!=="string"||!s.title.trim()||s.title.length>250||typeof s.locator!=="string"||s.locator.length>650)throw Error("Evidencia no pública o inválida");
+    if(url.hostname==="github.com"&&!url.pathname.startsWith("/idealab2026/laboratorio-cuantitativo/"))throw Error("Repositorio de evidencia no institucional");
+    seen.add(s.id);
+   }
+  }
   out.set(r.ticker,r);
  }
  return out;
@@ -127,7 +140,7 @@ function scenarioRows(record){
  const rows=[["Bajista",record.bearTarget,record.bearCagr],["Central",record.baseTarget,record.baseCagr],["Alcista",record.bullTarget,record.bullCagr]];
  return rows.some(([,target])=>valid(target))?rows:rows.filter(([,target,rate])=>valid(target)||valid(rate));
 }
-function valuationBody(record,editorial){
+function valuationBody(record,editorial,historicalReview=false){
  const cases=scenarioRows(record);
  const hasTargets=cases.some(([,target])=>valid(target));
  const implied=record.targetBasis==="implied_from_cagr";
@@ -139,13 +152,18 @@ function valuationBody(record,editorial){
   cases.map(([name,target,rate])=>'<tr><th scope="row">'+name+'</th>'+
    (hasTargets?'<td>'+money(target,record.currency)+'</td>':'')+'<td>'+pct(rate)+'</td></tr>').join("")+'</tbody></table>';
  if(!hasTargets)return explanation+'<h3>Tasas recuperadas del estudio histórico</h3>'+table;
- return explanation+'<p>La tasa anual compuesta (CAGR) expresa el cambio del precio como un ritmo anual equivalente entre la referencia histórica y el objetivo. Los escenarios representan hipótesis del estudio.</p>'+
-  '<h3>'+(implied?'Precios implícitos para 2031':'Comparación de objetivos a 2031')+'</h3>'+
+ return explanation+(historicalReview?'<p class="thesis-report-decision">Valoración histórica bajo revisión. Esta tabla conserva las hipótesis de octubre y su referencia de 241,05 USD del 08/10/2026. La revisión crítica, los cálculos y las pruebas de pérdida de capital se desarrollan a continuación. El escenario denominado bajista en aquel estudio no constituye un suelo de valoración.</p>':'')+'<p>La tasa anual compuesta (CAGR) expresa el cambio del precio como un ritmo anual equivalente entre la referencia histórica y el objetivo. Los escenarios representan hipótesis del estudio.</p>'+
+  '<h3>'+(historicalReview?'Escenarios históricos de octubre de 2026':implied?'Precios implícitos para 2031':'Comparación de objetivos a 2031')+'</h3>'+
   '<div class="thesis-report-scenario-grid">'+table+'<div class="thesis-report-chartbox" tabindex="0" role="region" aria-label="Gráfico de precios objetivo">'+scenarioPlot(record)+'</div></div>'+
-  (cases.every(([,target])=>valid(target))?'<h3>Lectura visual de la valoración</h3>'+renderExplanatoryCharts(record):"")+
-  (valid(record.baseTarget)?'<h3>Umbrales de entrada '+(record.targetDate?'hasta '+h(formatDate(record.targetDate)):'a cinco años')+'</h3>'+entries(record)+
+  (!historicalReview&&cases.every(([,target])=>valid(target))?'<h3>Lectura visual de la valoración</h3>'+renderExplanatoryCharts(record):"")+
+  (!historicalReview&&valid(record.baseTarget)?'<h3>Umbrales de entrada '+(record.targetDate?'hasta '+h(formatDate(record.targetDate)):'a cinco años')+'</h3>'+entries(record)+
    (record.targetDate?'<p class="thesis-report-muted">Horizonte desde '+h(formatDate(record.referenceDate))+' hasta '+h(formatDate(record.targetDate))+': '+fmt(valuationHorizonYears(record),4)+' años, calculados como días naturales / 365,25.</p>':'')+
    '<p class="thesis-report-muted">El umbral indica qué precio de partida daría la tasa anual indicada si se alcanza el objetivo central. El umbral del 15 % procede del expediente cuando está documentado. Los demás son cálculos ilustrativos.</p>':'');
+}
+function evidenceList(full){
+ const sources=full?.evidence_sources||[];
+ if(!sources.length)return "";
+ return '<h3>Fuentes y localizadores verificables</h3><div class="thesis-evidence-sources">'+sources.map(s=>'<p class="thesis-source-paragraph" id="report-source-'+h(s.id)+'"><strong>['+h(s.id)+']</strong> <a href="'+h(s.url)+'" target="_blank" rel="noopener noreferrer">'+h(s.title)+'</a>. '+h(s.locator)+'</p>').join("")+'</div>';
 }
 function editorialList(items,source,title){
  return items?'<ul class="thesis-editorial-list">'+items.map(item=>'<li>'+h(item)+'</li>').join("")+'</ul>':renderFocusList(source,title);
@@ -155,6 +173,7 @@ export function renderThesisReport(record,full=null,financial=null,financialPeri
  const approved=full?.publication_gate==="approved"&&typeof full?.source_text==="string"&&full.source_text.length>500;
  const provisional=full?.publication_gate==="pending"&&full?.gate_status==="2/5"&&typeof full?.source_text==="string";
  const editorial=record.editorial;
+ const historicalReview=full?.valuation_presentation==="historical_under_review";
  const status=approved?"TESIS DE INVERSIÓN · CONTENIDO INTEGRADO":provisional?"INFORME PROVISIONAL · 2/5 VALIDACIONES CON RESERVAS":editorial?"FICHA DOCUMENTAL · ESTUDIO HISTÓRICO":"FICHA DOCUMENTAL · INVESTIGACIÓN ABIERTA";
  const chunks=(approved||provisional)?partitionThesisResearch(full):[];
  const source=id=>integratedSource(full,record,chunks,id);
@@ -162,19 +181,23 @@ export function renderThesisReport(record,full=null,financial=null,financialPeri
   const label=id==="financial"&&!financial?.periods?.length?"Lectura financiera":name;
   return '<a href="#report-'+id+'">'+h(label)+'</a>';
  }).join("");
- const studyDate=record.studyDate;
+ const studyDate=historicalReview?full.document_date:record.studyDate;
  const dates=studyDate?'Fecha de realización: <time datetime="'+h(studyDate)+'">'+h(formatDate(studyDate))+'</time>':"Fecha de realización no documentada";
  const cover='<header class="thesis-report-cover"><div class="thesis-report-topline"><span class="thesis-report-brand">IDEA LAB / MIDAS</span><div class="thesis-report-actions"><a class="thesis-report-back" href="./index.html?view=theses">← Seguimiento</a><a class="thesis-report-pdf" href="./reports/'+encodeURIComponent(record.ticker)+'.pdf" target="_blank" rel="noopener noreferrer">Ver PDF ↗</a></div></div>'+
  '<p class="thesis-report-kicker">'+h([record.market,record.theme].filter(Boolean).join(" · "))+'</p>'+
  '<h1>'+h(record.company||record.ticker)+' <em>'+h(record.ticker)+'</em></h1>'+
  '<p class="thesis-report-subhead">'+dates+'</p></header>';
- const metrics=[
+ const metrics=(historicalReview?[
+  [full?.verdict,"Dictamen",h(full?.verdict)],
+  [valid(record.currentClose),"Cierre de referencia de la revisión",money(record.currentClose,record.currency),formatDate(record.currentCloseDate)],
+  [true,"Estado de la valoración","Bajo revisión","Los escenarios de octubre se conservan como históricos"]
+ ]:[
   [full?.verdict,"Dictamen",h(full?.verdict)],
   [valid(record.referencePrice),"Precio de referencia",money(record.referencePrice,record.currency),formatDate(record.referenceDate||record.priceDate)],
   [valid(record.baseTarget),record.targetBasis==="implied_from_cagr"?"Precio central implícito · ejercicio 2031":"Objetivo central · ejercicio 2031",money(record.baseTarget,record.currency)],
   [valid(record.baseTarget)&&valid(record.baseCagr),"Tasa anual central",pct(record.baseCagr)],
   [valid(record.priceFor15),"Entrada teórica para 15 % anual",money(record.priceFor15,record.currency)]
- ].filter(([available])=>available).map(([,label,value,detail])=>stat(label,value,detail)).join("");
+ ]).filter(([available])=>available).map(([,label,value,detail])=>stat(label,value,detail)).join("");
  const summaryText=editorial?.opening||record.summary||record.businessActivity;
  const summarySource=source("summary");
  const snapshot=(summarySource?(metrics?'<div class="thesis-report-kpis">'+metrics+'</div>':'')+summarySource:
@@ -187,7 +210,7 @@ export function renderThesisReport(record,full=null,financial=null,financialPeri
  const risks=source("risks")||editorialList(editorial?.risks,full?.risks||record.risks,"Riesgos documentados");
  const valuationSource=source("valuation");
  const monitoringSource=source("monitoring");
- const monitoring=(monitoringSource||(editorial?.monitoring?reportCopy(editorial.monitoring):""))+
+ const monitoring=(monitoringSource||(editorial?.monitoring?reportCopy(editorial.monitoring):""))+evidenceList(full)+
   paragraphs(record.earningsRecord||"Resultados pendientes")+
   '<p class="thesis-report-muted">Estado documental · '+h([status,full?.version].filter(Boolean).join(" · "))+'</p>'+
   (!approved&&!provisional?'<p class="thesis-report-muted">El informe íntegro no está disponible en la edición pública. Esta tesis recoge únicamente la evidencia publicada y las preguntas abiertas.</p>':'');
@@ -200,7 +223,7 @@ export function renderThesisReport(record,full=null,financial=null,financialPeri
  sec("financial",financial?.periods?.length?"Mapa financiero oficial · Sankey":"Lectura financiera",financialBody)+
  sec("management","Dirección y asignación de capital",managementSource||'<p class="thesis-report-muted">Aún no documentado en el expediente publicado.</p>')+
  sec("drivers","Hipótesis y catalizadores",drivers)+
- sec("valuation","Valoración y escenarios",valuationBody(record,valuationSource?null:editorial)+valuationSource)+
+ sec("valuation","Valoración y escenarios",valuationBody(record,valuationSource?null:editorial,historicalReview)+valuationSource)+
  sec("risks","Riesgos e invalidación",risks)+
  sec("monitoring","Seguimiento documental",monitoring)+
  sec("conclusion","Conclusión de inversión",conclusion)+

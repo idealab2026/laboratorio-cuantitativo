@@ -188,14 +188,14 @@ test("Executive investment snapshots promote documented scenarios, hurdle prices
  assert.match(msft,/Riesgos prioritarios/);
  assert.match(msft,/Indicadores a vigilar/);
  assert.match(msft,/paid Copilot seats y RPO excluyendo OpenAI/);
- const adbe=renderCanonicalSource(research.get("ADBE"));
- assert.match(adbe,/Escenarios canónicos FY2031/);
+ const adbe=renderCanonicalSource(research.get("ADBE"),{ticker:"ADBE"});
+ assert.match(adbe,/OBJETIVOS DE OCTUBRE: ARCHIVO COMPARABLE/);
  assert.match(adbe,/386,86 USD/);
  assert.match(adbe,/17,87880995×/);
- assert.match(adbe,/Umbrales de entrada a cinco años/);
- assert.match(adbe,/<td>331,80 USD<\/td>/);
- assert.match(adbe,/Catalizadores/);
- assert.match(adbe,/<ul><li>workflows Creative\/Acrobat\/PDF/);
+ assert.match(adbe,/Rentabilidad exigida durante cinco años/);
+ assert.match(adbe,/<td>331,80<\/td>/);
+ assert.match(adbe,/MOTORES DE CRECIMIENTO Y CONDICIONES NECESARIAS/);
+ assert.match(adbe,/MAPA COMPETITIVO POR TRABAJO Y EFECTO ECONÓMICO/);
  const pltr=renderCanonicalSource(research.get("PLTR"));
  assert.match(pltr,/Valoración canónica de Palantir/);
  assert.match(pltr,/Sensibilidad de valoración/);
@@ -426,13 +426,14 @@ test("All 28 reports share the verified table document links and parallel catego
 test("All complete reports distribute every source line and preserve every original research table in the integrated document",async()=>{
  const {renderCanonicalSource}=await import("../src/thesis-insights.mjs");
  const tableList=html=>[...html.matchAll(/<table(?:\s[^>]*)?>[\s\S]*?<\/table>/g)].map(m=>m[0]);
+ const citationText=html=>html.replace(/<a class="thesis-source-citation" href="#[^"]+">(\[[A-Z]\d{1,2}\])<\/a>/g,"$1");
  for(const row of theses.records.filter(row=>full.has(row.ticker))){
   const report=full.get(row.ticker),chunks=partitionThesisResearch(report);
   assert.equal(chunks.map(x=>x.text).join("\n"),report.source_text,row.ticker);
   assert.ok(chunks.some(x=>x.section==="management"),row.ticker);
   assert.ok(chunks.some(x=>x.section==="valuation"),row.ticker);
   const html=renderThesisReport(row,report);
-  for(const table of tableList(renderCanonicalSource(report.source_text,row)))assert.ok(html.includes(table),row.ticker+" original table lost: "+table.slice(0,160));
+  for(const table of tableList(renderCanonicalSource(report.source_text,row)))assert.ok(citationText(html).includes(table),row.ticker+" original table lost: "+table.slice(0,160));
   assert.doesNotMatch(html,/id="report-original"|thesis-report-source-toggle/);
  }
  const row=theses.records.find(r=>r.ticker==="NAUT"),html=renderThesisReport(row,full.get("NAUT"));
@@ -443,6 +444,36 @@ test("All complete reports distribute every source line and preserve every origi
  assert.match(section("valuation"),/772,471/);
  assert.match(section("monitoring"),/Validación económica/);
  assert.throws(()=>partitionThesisResearch({...full.get("NAUT"),section_layout:[["business","nonexistent"]]}));
+});
+
+test("Adobe critical review separates historical targets from the current decision and links each source",()=>{
+ const row=theses.records.find(r=>r.ticker==="ADBE"),report=full.get("ADBE");
+ const html=renderThesisReport(row,report);
+ const summary=html.slice(html.indexOf('id="report-summary"'),html.indexOf('id="report-business"'));
+ assert.match(summary,/Estado de la valoración/);
+ assert.match(summary,/Bajo revisión/);
+ assert.match(summary,/214,91 USD/);
+ assert.doesNotMatch(summary,/Objetivo central · ejercicio 2031|Entrada teórica para 15/);
+ assert.match(html,/Escenarios históricos de octubre de 2026/);
+ assert.doesNotMatch(html,/Lectura visual de la valoración/);
+ const ids=new Set(report.evidence_sources.map(s=>s.id));
+ for(const [,id] of report.source_text.matchAll(/\[([A-Z]\d{1,2})\]/g))assert.ok(ids.has(id),"unresolved citation "+id);
+ for(const id of ids){
+  assert.equal((html.match(new RegExp('id="report-source-'+id+'"','g'))||[]).length,1,id);
+  assert.ok(html.includes('href="#report-source-'+id+'"'),"unused source "+id);
+ }
+ assert.match(html,/href="https:\/\/github.com\/idealab2026\/laboratorio-cuantitativo\/blob\/main\/scripts\/adbe_review_math.py"/);
+});
+
+test("Evidence links reject unsafe protocols, private repository paths and duplicate identifiers",()=>{
+ const report=full.get("ADBE");
+ const document=sources=>({schema:published.schema,reports:[{...report,evidence_sources:sources}]});
+ const one=report.evidence_sources[0];
+ for(const url of ["javascript:alert(1)","https://evil.example/filing","https://github.com/private-owner/private-research/a","https://user:password@www.sec.gov/a"]){
+  assert.throws(()=>verifyFullReports(document([{...one,url}]),allowed));
+ }
+ assert.throws(()=>verifyFullReports(document([one,one]),allowed));
+ assert.throws(()=>verifyFullReports({...document([one]),reports:[{...report,valuation_presentation:"approved_new_target"}]},allowed));
 });
 
 

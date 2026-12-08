@@ -54,10 +54,13 @@ test("Figure recognizer includes Adobe GRAPH labels, CAT labels without dots and
  assert.equal(figureKey("MSFT","Figura 1. EV/FCF IDC"),"1");
 });
 
-test("Figures cannot claim a complete annual series from sparse disclosed endpoints",()=>{
+test("Figures distinguish verified annual observations, model stresses and sparse historical endpoints",()=>{
  const html=renderThesisReport(byTicker.get("ADBE"),report.reports.find(x=>x.ticker==="ADBE"));
- assert.match(html,/No son observaciones anuales/);
- assert.match(html,/No es una serie anual homogénea/);
+ assert.match(html,/FCF IDC normalizado · serie anual FY2021–FY2025/);
+ assert.match(html,/Acciones ordinarias al cierre fiscal · observaciones puntuales/);
+ assert.match(html,/183,76/);
+ assert.match(html,/159,97/);
+ assert.doesNotMatch(html,/CAGR 13,84|Índice FY2016=100/);
  const pltr=renderThesisReport(byTicker.get("PLTR"),report.reports.find(x=>x.ticker==="PLTR"));
  assert.match(pltr,/faltan datos de origen/);
  assert.match(pltr,/No constan cotizaciones e ingresos anuales/);

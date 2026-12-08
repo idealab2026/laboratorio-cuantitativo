@@ -20,14 +20,13 @@ test("Full-report editorial quality is checked at the end, not just on the first
   assert.match(output,/class="thesis-source-body"/);
  }
 });
-test("ADBE late historical archive and approved target matrices remain distinct tables",()=>{
+test("ADBE preserves observed history, old targets and new loss stresses as separate auditable tables",()=>{
  const output=html("ADBE");
- assert.match(output,/7A\. ARCHIVO DE LA REVISIÓN IA v1\.2/);
- assert.match(output,/7B\. ESCENARIOS FY2031 v1\.3\.4/);
- assert.match(output,/7C\. SERIE FY2021–FY2025 REEXPRESADA/);
- const series=output.match(/<caption>Serie FY2021–FY2025 auditada · QA-09<\/caption>[\s\S]*?<\/table>/)?.[0];
- assert.ok(series,"the audited series should render as a table");
- const rows=[...series.matchAll(/<tr><th scope="row">(FY202[1-5])<\/th><td>([^<]+)<\/td><td>([^<]+)<\/td><td>([^<]+)<\/td><\/tr>/g)]
+ for(const heading of ["HISTÓRICO REPRODUCIBLE Y SUS CONVENCIONES","OBJETIVOS DE OCTUBRE: ARCHIVO COMPARABLE","ESCENARIO DE PÉRDIDA: NEGOCIO RENTABLE SIN RECUPERACIÓN","DCF: CONTROL DE MÉTODO"])assert.ok(output.includes(heading),heading);
+ const tables=[...output.matchAll(/<table[^>]*>[\s\S]*?<\/table>/g)].map(m=>m[0]);
+ const series=tables.find(t=>t.includes("EV / FCF IDC")&&t.includes("CFO − CapEx"));
+ assert.ok(series,"the verified series must remain a table");
+ const rows=[...series.matchAll(/<tr><th scope="row">(FY202[1-5])<\/th><td>([^<]+)<\/td><td>([^<]+)<\/td><td>([^<]+)<\/td><td>[^<]+<\/td><\/tr>/g)]
   .map(([,year,ev,fcf,multiple])=>[year,ev,fcf,multiple]);
  assert.deepEqual(rows,[
   ["FY2021","291.176,75","5.031,68","57,868694×"],
@@ -36,13 +35,13 @@ test("ADBE late historical archive and approved target matrices remain distinct 
   ["FY2024","225.267,13","6.790,14","33,175624×"],
   ["FY2025","131.828,69","7.373,46","17,878810×"]
  ]);
- assert.doesNotMatch(output,/<p[^>]*>FY202[1-5] · EV /);
- assert.match(output,/Archivo v1\.2 · LEGACY, no valoración vigente/);
- assert.match(output,/Escenarios canónicos FY2031 · v1\.3\.4/);
- assert.match(output,/<td>386,86 USD<\/td>/);
- assert.match(output,/<td>534,36 USD<\/td>/);
- assert.match(output,/<td>265,67 USD<\/td>/);
- assert.match(output,/FUENTES PRINCIPALES Y WORKPAPERS/);
+ const targets=tables.find(t=>t.includes("Escenario histórico"));
+ assert.ok(targets&&targets.includes("386,86")&&targets.includes("534,36")&&targets.includes("866,02"));
+ const stress=tables.find(t=>t.includes("Hipótesis de salida"));
+ assert.ok(stress&&stress.includes("183,76")&&stress.includes("159,97")&&stress.includes("−3,08%")&&stress.includes("−5,73%"));
+ assert.ok(!targets.includes("183,76")&&!stress.includes("534,36"));
+ assert.ok(tables.some(t=>t.includes("Rentabilidad exigida durante cinco años")&&t.includes("265,67")));
+ assert.match(output,/SEGUIMIENTO Y TRAZABILIDAD/);
 });
 test("META late source matrices are converted into 6 legible tables with original values",()=>{
  const output=html("META");

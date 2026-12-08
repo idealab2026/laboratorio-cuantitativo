@@ -69,8 +69,9 @@ class ThesisPDFTests(unittest.TestCase):
         self.assertTrue(any("132,63 USD" in str(t) for t in msft))
         self.assertTrue(any("106,20 USD" in str(t) for t in msft))
         adobe=matrices["ADBE"]
-        self.assertTrue(any("386,86 USD" in str(t) and "866,02 USD" in str(t) for t in adobe))
-        self.assertTrue(any("331,80 USD" in str(t) for t in adobe))
+        self.assertTrue(any("Escenario histórico" in str(t[0]) and "386,86" in str(t) and "866,02" in str(t) for t in adobe))
+        self.assertTrue(any("Rentabilidad exigida durante cinco años" in str(t[0]) and "331,80" in str(t) for t in adobe))
+        self.assertTrue(any("Hipótesis de salida" in str(t[0]) and "183,76" in str(t) and "−5,73%" in str(t) for t in adobe))
         pltr=matrices["PLTR"]
         self.assertTrue(any("107,59 USD" in str(t) for t in pltr))
         cat=matrices["CAT"]

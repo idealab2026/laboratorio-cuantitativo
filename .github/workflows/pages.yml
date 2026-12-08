@@ -122,7 +122,12 @@ jobs:
       - name: Install genetic native quote model interface for offline unit tests
         run: python3 -m pip install --disable-pip-version-check "yfinance==1.1.0"
       - name: Install PDF builder
-        run: python3 -m pip install --disable-pip-version-check "reportlab>=4.2,<5"
+        run: |
+          python3 -m pip install --disable-pip-version-check "reportlab>=4.2,<5"
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends poppler-utils
+          fi
       - name: Verify published central roster and fallbacks
         if: github.event_name == 'pull_request'
         run: |
