@@ -1062,6 +1062,7 @@ test("manual trading refresh gives a visible outcome even if the published snaps
   verifyLiveSignals:doc=>doc,
   paintTradingRoom:()=>paints.push("room"),
   paintTradingRefresh:()=>paints.push("refresh"),
+  paintLiveSession:()=>paints.push("live"),
   refreshOperationalClock:async()=>{},
   loadGSQuantPaper:async()=>{},
   tradingDay:()=>null,
@@ -1076,6 +1077,7 @@ test("manual trading refresh gives a visible outcome even if the published snaps
  assert.ok(Number.isFinite(context.signalRefresh.at));
  assert.equal(context.signalFeed.published_at_utc,published,
   "Checking a file must not forge a new publication time");
+ assert.ok(paints.includes("live"),"Refresh must also update the individual monitoring rows");
  assert.ok(paints.length>=1);
  // The auxiliary journal must not replace the canonical refresh status.
  assert.equal(context.signalFeedError,false);
