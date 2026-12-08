@@ -559,6 +559,8 @@ def reconcile(model_root, output):
     for n in (345,347,1017):
         pass
 
+    from audit_remaining_narrative import audit_remaining
+    audit_remaining(PACKAGE,model_root,actual_lines,check)
     # Figures: parse exact embedded SVG paths. Tick calibration comes from the actual
     # axis tick marks and labels, not guessed pixel sizes or labels alone.
     data=json.loads((PACKAGE/"figure_source_inputs.json").read_text())

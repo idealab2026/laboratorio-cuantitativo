@@ -61,6 +61,8 @@ for n,line in enumerate(lines,1):
         raw=m.group().strip()
         match=[]
         for r in checked:
+            if isinstance(r.get("selector"),dict) and r["selector"].get("source_column") is not None and r["selector"]["source_column"]!=m.start()+1:
+                continue
             c=r["cell"]
             if c>=0 and c<len(ranges):
                 left,right=ranges[c];left+=1

@@ -1,0 +1,264 @@
+{
+  "schema": "hims_additional_primary_input_extraction_v1",
+  "status": "author_checked_primary_filings_not_independently_ratified",
+  "as_of": "2026-12-08",
+  "sources": {
+    "A25": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm",
+      "locator": "MD&A, Revenue and Key Business Metrics, pp.66–68; annual table and personalized offering discussion."
+    },
+    "Q1": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000076/hims-20260331.htm",
+      "locator": "MD&A Revenue and Key Business Metrics, Q1 2026/2025."
+    },
+    "Q2": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000163/hims-20260630.htm",
+      "locator": "MD&A Revenue and Key Business Metrics, pp.40–41, Q2 2026/2025."
+    },
+    "Q3": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/hims-20260930.htm",
+      "locator": "Statements of operations and cash flows; Notes 2,7,8,10,15,18; MD&A pp.40–45,55."
+    },
+    "RO": {
+      "url": "https://ro.co/weight-loss/pricing/",
+      "locator": "Ro Body membership FAQ; medication excluded."
+    }
+  },
+  "facts": {
+    "online_2025": {
+      "value": 2311.449,
+      "unit": "USD millions",
+      "period": "FY2025",
+      "source": "A25",
+      "locator": "Online Revenue annual row"
+    },
+    "revenue_2025": {
+      "value": 2347.637,
+      "unit": "USD millions",
+      "period": "FY2025",
+      "source": "A25",
+      "locator": "Total Revenue annual row"
+    },
+    "personalized_us_lower_bound": {
+      "value": 70,
+      "unit": "percent",
+      "period": "FY2025",
+      "source": "A25",
+      "locator": "MD&A: over 70% of US revenue; lower bound not point estimate"
+    },
+    "hers_us_approx": {
+      "value": 45,
+      "unit": "percent",
+      "period": "Q3 2026",
+      "source": "Q3",
+      "locator": "MD&A: approximately 45% of US revenue"
+    },
+    "us_q1_26": {
+      "value": 529.909,
+      "unit": "USD millions",
+      "period": "Q1 2026",
+      "source": "Q1",
+      "locator": "United States Revenue"
+    },
+    "us_q1_25": {
+      "value": 578.692,
+      "unit": "USD millions",
+      "period": "Q1 2025",
+      "source": "Q1",
+      "locator": "United States Revenue"
+    },
+    "us_q2_26": {
+      "value": 621.83,
+      "unit": "USD millions",
+      "period": "Q2 2026",
+      "source": "Q2",
+      "locator": "United States Revenue"
+    },
+    "us_q2_25": {
+      "value": 537.286,
+      "unit": "USD millions",
+      "period": "Q2 2025",
+      "source": "Q2",
+      "locator": "United States Revenue"
+    },
+    "us_q3_26": {
+      "value": 657.089,
+      "unit": "USD millions",
+      "period": "Q3 2026",
+      "source": "Q3",
+      "locator": "United States Revenue"
+    },
+    "us_q3_25": {
+      "value": 543.523,
+      "unit": "USD millions",
+      "period": "Q3 2025",
+      "source": "Q3",
+      "locator": "United States Revenue"
+    },
+    "sub_q2_25": {
+      "value": 2.439,
+      "unit": "million subscribers",
+      "period": "Q2 2025",
+      "source": "Q2",
+      "locator": "Subscribers end of period"
+    },
+    "sub_q3_25": {
+      "value": 2.471,
+      "unit": "million subscribers",
+      "period": "Q3 2025",
+      "source": "Q3",
+      "locator": "Subscribers end of period"
+    },
+    "sub_q2_26": {
+      "value": 2.891,
+      "unit": "million subscribers",
+      "period": "Q2 2026",
+      "source": "Q2",
+      "locator": "Subscribers end of period"
+    },
+    "sub_q3_26": {
+      "value": 2.788,
+      "unit": "million subscribers",
+      "period": "Q3 2026",
+      "source": "Q3",
+      "locator": "Subscribers end of period"
+    },
+    "arpu_q3": {
+      "value": 105,
+      "unit": "USD/month",
+      "period": "Q3 2026",
+      "source": "Q3",
+      "locator": "Monthly Revenue per Average Subscriber"
+    },
+    "arpu_one_time_effect": {
+      "value": 10,
+      "unit": "USD/month",
+      "period": "Q3 2026",
+      "source": "Q3",
+      "locator": "MD&A: approximately $10 lower excluding one-time purchase sales"
+    },
+    "legal_9m": {
+      "value": 62.5,
+      "unit": "USD millions",
+      "period": "9M2026",
+      "source": "Q3",
+      "locator": "Adjusted EBITDA reconciliation, Legal contingencies"
+    },
+    "restructuring_9m": {
+      "value": 41.939,
+      "unit": "USD millions",
+      "period": "9M2026",
+      "source": "Q3",
+      "locator": "Adjusted EBITDA reconciliation, restructuring charges"
+    },
+    "intangible_amort_9m": {
+      "value": 58.5,
+      "unit": "USD millions",
+      "period": "9M2026",
+      "source": "Q3",
+      "locator": "Note8, intangible asset amortization"
+    },
+    "intangible_amort_q3": {
+      "value": 27.3,
+      "unit": "USD millions",
+      "period": "Q3 2026",
+      "source": "Q3",
+      "locator": "Note8, intangible asset amortization"
+    },
+    "adjusted_ebitda_9m": {
+      "value": 186.991,
+      "unit": "USD millions",
+      "period": "9M2026",
+      "source": "Q3",
+      "locator": "Adjusted EBITDA reconciliation"
+    },
+    "ga_personnel": {
+      "value": 49.753,
+      "unit": "USD millions",
+      "period": "Q3 2026",
+      "source": "Q3",
+      "locator": "Note18, employee compensation within G&A, excluding SBC"
+    },
+    "ga_sbc": {
+      "value": 36.923,
+      "unit": "USD millions",
+      "period": "Q3 2026",
+      "source": "Q3",
+      "locator": "Note15/18, SBC within G&A"
+    },
+    "acquisition_adjustment": {
+      "value": 35.417,
+      "unit": "USD millions",
+      "period": "Q3 2026",
+      "source": "Q3",
+      "locator": "Adjusted EBITDA reconciliation, acquisition transaction and investment earn-out costs, consolidated"
+    },
+    "assets_not_in_service": {
+      "value": 238.925,
+      "unit": "USD millions",
+      "period": "2026-09-30",
+      "source": "Q3",
+      "locator": "Note7, Assets not placed in service"
+    },
+    "rpa_proceeds": {
+      "value": 433.3,
+      "unit": "USD millions",
+      "period": "Q3/9M2026",
+      "source": "Q3",
+      "locator": "Note2, net cash proceeds from sale of receivables"
+    },
+    "lease_liabilities": {
+      "value": 193.363,
+      "unit": "USD millions",
+      "period": "2026-09-30",
+      "source": "Q3",
+      "locator": "Note10, present value of net future minimum lease payments"
+    },
+    "contractual_commitments": {
+      "value": 1077.3,
+      "unit": "USD millions",
+      "period": "2026-09-30",
+      "source": "Q3",
+      "locator": "MD&A Contractual Obligations and Commitments, p.55"
+    },
+    "commitments_next_12m": {
+      "value": 607,
+      "unit": "USD millions",
+      "period": "next 12 months from 2026-09-30",
+      "source": "Q3",
+      "locator": "MD&A Contractual Obligations and Commitments, p.55"
+    },
+    "amort_2031_plus": {
+      "value": 123.808,
+      "unit": "USD millions",
+      "period": "2031 and thereafter",
+      "source": "Q3",
+      "locator": "Note8, future intangible amortization schedule"
+    },
+    "ro_intro": {
+      "value": 39,
+      "unit": "USD first month",
+      "period": "retrieved 2026-12-08",
+      "source": "RO",
+      "locator": "Membership FAQ"
+    },
+    "ro_annual": {
+      "value": 74,
+      "unit": "USD/month annual prepayment equivalent",
+      "period": "retrieved 2026-12-08",
+      "source": "RO",
+      "locator": "Membership FAQ"
+    },
+    "ro_monthly": {
+      "value": 149,
+      "unit": "USD/month flexible",
+      "period": "retrieved 2026-12-08",
+      "source": "RO",
+      "locator": "Membership FAQ"
+    }
+  },
+  "limitations": [
+    "Website pricing is mutable. Hims page could not be reopened in this session; those numeric claims remain pending unless verified through a dated archive. Approximate/over statements retain qualifiers.",
+    "Statements of results and extracted operating facts do not validate forecast assumptions."
+  ]
+}
