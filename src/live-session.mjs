@@ -379,9 +379,16 @@ export function buildIndividualTimelineRows(session, lanes, context={}, now=Date
     // The verified signal feed contains executions for its own dated session,
     // but does not attest an intraday timestamp or quantity. Never plot these
     // date-only journal records as timed markers or add them to clock fills.
-    const datedJournal=!isGS&&!isDebate&&track?.session===session.date&&Array.isArray(track.executions)?
-      track.executions.filter(f=>["buy","sell"].includes(f.action)&&typeof f.ticker==="string")
+    const sessionJournal=!isGS&&!isDebate&&track?.session===session.date&&Array.isArray(track.executions)?track.executions:null;
+    const contingencySales=(sessionJournal||[]).filter(f=>f.action==="sell"&&
+      f.contingency?.policy==="weekly_exit_contingency_v1"&&f.contingency.scheduled_session===session.date&&
+      Number.isFinite(Date.parse(f.contingency.recorded_at_utc))&&Date.parse(f.contingency.recorded_at_utc)<=now);
+    const datedJournal=sessionJournal?
+      sessionJournal.filter(f=>!f.contingency&&["buy","sell"].includes(f.action)&&typeof f.ticker==="string")
         .map(f=>({time:null,ticker:f.ticker,side:f.action,price:f.price,quantity:null,fee:null})):null;
+    if(contingencySales.length&&track.status==="recorded")
+      activity={text:"Cierre contabilizado · contingencia",tone:"unknown",
+        sub:contingencySales.length+" ventas OHLC no observadas"};
     // Incidents are explicitly recorded rejections, not an inference from
     // planned orders minus fills. Their date can be newer than the NAV mark.
     const incidents=Array.isArray(track?.order_incidents)?track.order_incidents.filter(o=>
@@ -389,7 +396,7 @@ export function buildIndividualTimelineRows(session, lanes, context={}, now=Date
     const confirmedCount=lane?.status==="native_forward_settled"&&nonnegative(lane.fills_count)?lane.fills_count:
       isGS&&gsSettled(gsLane)&&nonnegative(gsLane.fills)?gsLane.fills:null;
     return {...entry,activity,planned,fills,related,control,mark,flow,marked:last===session.date,
-      datedJournal,confirmedCount,incidents,currency:isGS?context.gs?.currency:track?.currency};
+      datedJournal,confirmedCount,incidents,contingencySales,currency:isGS?context.gs?.currency:track?.currency};
   });
 }
 
@@ -425,6 +432,19 @@ function renderSessionIncidents(row,session,currency){
         operationNumber(deficit)+'</td></tr>';
     }).join("")+'</tbody></table></div>';
 }
+function renderSessionContingencies(row,currency){
+  if(!row.contingencySales?.length)return "";
+  const time=new Intl.DateTimeFormat("es-ES",{timeZone:"Europe/Madrid",dateStyle:"short",timeStyle:"short"});
+  return '<div class="session-incidents"><strong>Ventas de contingencia · '+row.contingencySales.length+
+    '</strong><p class="session-live-note">Cierre OHLC de la sesión prevista, registrado después de la ventana operativa. Incluido en NAV paper; no es un fill contemporáneo.</p>'+
+    '<table class="session-trade-table"><thead><tr>'+
+    ["Ticker","Sesión prevista","Registro (Madrid)","Cantidad","Cierre RAW ("+currency+")","Precio paper ("+currency+")","Comisión ("+currency+")"]
+      .map(h=>'<th scope="col">'+escape(h)+'</th>').join("")+'</tr></thead><tbody>'+
+    row.contingencySales.map(f=>'<tr><th scope="row">'+escape(f.ticker)+'</th><td>'+escape(f.contingency.scheduled_session)+
+      '</td><td>'+escape(time.format(new Date(f.contingency.recorded_at_utc)))+'</td><td>'+operationNumber(f.quantity,6)+
+      '</td><td>'+operationNumber(f.contingency.raw_close,4)+'</td><td>'+operationNumber(f.price,4)+
+      '</td><td>'+operationNumber(f.fee)+'</td></tr>').join("")+'</tbody></table></div>';
+}
 function renderSessionTrades(row,session){
   const journal=row.datedJournal;
   // Prefer dated, individually reconciled fills. If the end-of-session journal
@@ -437,9 +457,10 @@ function renderSessionTrades(row,session){
   const title='<div class="session-trade-content"><strong>Operaciones de esta sesión · '+escape(row.id)+'</strong>';
   if(!trades.length)return title+'<p class="session-live-note">'+
     (row.confirmedCount>0?"El control acredita "+row.confirmedCount+" operaciones, pero su detalle individual todavía no está verificado.":
+      row.contingencySales?.length?"No hay fills contemporáneos individuales acreditados; las ventas de contingencia figuran abajo.":
       knownZero?"No hay compras ni ventas registradas en la fuente disponible para esta sesión.":
       "Sin operaciones individuales acreditadas para esta sesión en las fuentes disponibles. No equivale a cero operaciones.")+
-    '</p>'+renderSessionIncidents(row,session,currency)+'</div>';
+    '</p>'+renderSessionContingencies(row,currency)+renderSessionIncidents(row,session,currency)+'</div>';
   const partial=!useJournal&&row.confirmedCount!==null&&trades.length<row.confirmedCount;
   return title+'<p class="session-live-note">'+escape(source)+' · '+trades.length+' operaciones'+
     (partial?' de '+row.confirmedCount+' acreditadas (detalle parcial)':'')+
@@ -451,7 +472,7 @@ function renderSessionTrades(row,session){
       '</td><th scope="row">'+escape(f.ticker)+'</th><td><strong class="audit-'+escape(f.side)+'">'+
       (f.side==="buy"?"Compra":"Venta")+'</strong></td><td>'+operationNumber(f.quantity,6)+'</td><td>'+
       operationNumber(f.price,4)+'</td><td>'+operationNumber(Number.isFinite(f.quantity)&&Number.isFinite(f.price)?f.quantity*f.price:null)+
-      '</td><td>'+operationNumber(f.fee)+'</td></tr>').join("")+'</tbody></table>'+renderSessionIncidents(row,session,currency)+'</div>';
+      '</td><td>'+operationNumber(f.fee)+'</td></tr>').join("")+'</tbody></table>'+renderSessionContingencies(row,currency)+renderSessionIncidents(row,session,currency)+'</div>';
 }
 
 // Classify by signal/selection cadence, not by daily mark-to-market or
