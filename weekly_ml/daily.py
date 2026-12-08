@@ -127,6 +127,58 @@ def _book_symbols(book):
 # The nightly engine and the pre-opening clock share exactly one cost/quantity
 # calculation. The clock supplies contemporary prices and dated evidence.
 FORWARD_CUTOVER_SESSION = "2026-11-10"
+CONTINGENCY_POLICY_FROM = "2026-12-08"
+
+
+def weekly_close_contingency(book, day, prices, source, stamp):
+    """Allow only an unrecorded, unconditional weekly exit in its own session.
+
+    The caller has reached the verified close after the live window; a missing
+    observed sale is not evidence that the broker actually traded. Never replay
+    entries, older cycles, suspended books, missing data or corporate actions.
+    """
+    if (day < CONTINGENCY_POLICY_FROM or not isinstance(source, dict)
+            or source.get("status") != "common_raw_primary" or source.get("session") != day
+            or book.get("pending") or book.get("paused_missing_quotes")
+            or not book.get("positions")):
+        return None
+    def sha(v):
+        return isinstance(v, str) and len(v) == 64 and all(ch in "0123456789abcdef" for ch in v)
+    if not all(sha(source.get(k)) for k in ("hash", "effective_sha256", "view_sha256")):
+        return None
+    independent = set(source.get("independent_symbols", []))
+    missing = set(source.get("missing", [])) | set(source.get("independent_missing", []))
+    already_sold = {e.get("ticker") for e in book.get("events", [])
+                    if e.get("date") == day and e.get("type") == "sell"}
+    evidence = {}
+    for ticker, position in book["positions"].items():
+        row = prices.get(ticker)
+        entry = position.get("entry_date")
+        if (ticker in missing or ticker in already_sold or not isinstance(entry, str)
+                or entry >= day or _week(entry) != _week(day)
+                or not isinstance(row, dict) or row.get("split") != 0
+                or row.get("dividend") != 0
+                or type(row.get("volume")) not in (int, float)
+                or not math.isfinite(row["volume"]) or row["volume"] <= 0):
+            return None
+        if ticker in independent and row.get("date") != day:
+            return None
+        if ticker not in independent and row.get("date", day) != day:
+            return None
+        try:
+            close = _price(prices, ticker, "close")
+        except ValueError:
+            return None
+        evidence[ticker] = {
+            "policy": "weekly_exit_contingency_v1",
+            "reason": "scheduled_weekly_exit_not_observed",
+            "scheduled_session": day, "recorded_at_utc": stamp,
+            "source": "independent_exact_raw_close" if ticker in independent else "verified_common_raw_close",
+            "raw_close": close, "bar_sha256": digest(row), "raw_bar": dict(row),
+            "snapshot_sha256": source["hash"], "effective_sha256": source["effective_sha256"],
+            "view_sha256": source["view_sha256"],
+        }
+    return evidence
 
 
 def fill_pending_at_observed_open(name, book, day, prices, policy, *,
@@ -185,7 +237,7 @@ def fill_pending_at_observed_open(name, book, day, prices, policy, *,
     return operations
 
 
-def _advance_book(name, book, day, prices, policy, *, week_end):
+def _advance_book(name, book, day, prices, policy, *, week_end, contingency=None):
     if book["pending"]:
         fill_pending_at_observed_open(name, book, day, prices, policy)
     # Mark with observed prices for the exact session.
@@ -212,6 +264,12 @@ def _advance_book(name, book, day, prices, policy, *, week_end):
             book["events"].append({"date": day, "type": "sell",
                 "ticker": ticker, "shares": shares, "price": exit_price,
                 "fee": fee, "execution": "simulated_week_close"})
+            if contingency is not None:
+                # The mode remains an OHLC proxy, never a forward observed fill.
+                receipt = contingency[ticker]
+                book["events"][-1]["contingency"] = receipt
+                book["trades"][-1]["contingency"] = receipt
+                book["trades"][-1]["execution"] = "simulated_week_close"
         book["positions"] = {}
     nav = book["cash"] + sum(float(pos["shares"]) * marks[ticker]
                               for ticker, pos in book["positions"].items())
@@ -249,7 +307,8 @@ def _recover_book(name, book, historical, previous, policy, stamp):
 
 
 def process_day(config, state, day, prices, *, previous_session, week_end,
-                quote_identity=None, historical=None, corporate_reviews=None):
+                quote_identity=None, historical=None, corporate_reviews=None,
+                contingency_source=None):
     """Settle each independent book once, even when a peer lacks a quote."""
     _check_config(state, config)
     if day < state["last_session"]:
@@ -311,6 +370,7 @@ def process_day(config, state, day, prices, *, previous_session, week_end,
                 any(order["signal_date"] != previous_session for order in book["pending"])):
             _pause_book(book, day, (), "expired_open")
             continue
+        had_pending = bool(book["pending"])
         if not inactive and day >= FORWARD_CUTOVER_SESSION and book["pending"]:
             # From cutover onwards a missing contemporary opening is a missed
             # paper order, NEVER a simulated 09:30 fill reconstructed at night.
@@ -325,13 +385,22 @@ def process_day(config, state, day, prices, *, previous_session, week_end,
             from strategy_comparison.inactive_recovery import weekly_mark
             weekly_mark(book, day, prices, stamp=stamp, identity=quote_identity)
         else:
-            # Since the prospective cutover, a night-time OHLC close is NOT an
-            # executable sell. Only an observed preclose paper fill can sell.
+            # First priority: observed preclose fills from the canonical book.
+            # Contingency is a distinctly labelled, same-session close proxy
+            # for the remaining unconditional weekly exits, never a live fill.
             missing_forward_exit = bool(week_end and day >= FORWARD_CUTOVER_SESSION
                                         and book["positions"])
+            contingency = (weekly_close_contingency(book, day, prices, contingency_source, stamp)
+                           if missing_forward_exit and last == previous_session and not had_pending else None)
             _advance_book(name, book, day, prices, policy,
-                          week_end=week_end and day < FORWARD_CUTOVER_SESSION)
-            if missing_forward_exit:
+                          week_end=week_end and (day < FORWARD_CUTOVER_SESSION or contingency is not None),
+                          contingency=contingency)
+            if contingency:
+                book["events"].append({"date": day, "type": "weekly_exit_contingency",
+                                       "reason": "scheduled_weekly_exit_not_observed",
+                                       "tickers": sorted(contingency), "recorded_at_utc": stamp})
+                book["equity"][-1]["contingency_exit_count"] = len(contingency)
+            if missing_forward_exit and contingency is None:
                 _pause_book(book, day, (), "unobserved_weekly_exit")
                 book["paused_missing_quotes"]["missed_exit_sessions"] = [day]
                 book["events"].append({"date": day, "type": "weekly_exit_unobserved_during_outage",
@@ -443,6 +512,7 @@ def run(config_path, forecast_dir, output, phase):
         updated, _ = process_day(config, state, day, prices, previous_session=previous,
                                  week_end=week_end, historical=historical,
                                  corporate_reviews=reviews,
+                                 contingency_source={**quote_source, "session": day},
                                  quote_identity={"snapshot_sha256": quote_source.get("hash"),
                                                  "effective_sha256": quote_source.get("effective_sha256"),
                                                  "view_sha256": quote_source.get("view_sha256")})
