@@ -16,7 +16,14 @@ class ThesisEvidenceContractTests(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name)
+        framework = load_thesis_framework()
         self.source = "Dato: 10. Resultado: 20.\n"
+        for sid, title in framework["sections"]:
+            if sid != "summary":
+                self.source += "\n" + title + "\n"
+            for subtitle in framework["subsections"][sid]:
+                self.source += "### " + subtitle + "\nContenido documentado.\n"
+
         self.registry = {
             "schema_version": 1, "units": "USD millions unless stated",
             "sources": [{"id": "S", "url": "https://example.test/filing", "locator": "Table: income statement"}],
@@ -36,11 +43,13 @@ class ThesisEvidenceContractTests(unittest.TestCase):
                                              "numeric_registry": "research/numbers.json", "numeric_coverage": "research/coverage.json", "audit": "research/review.json"}}
         self.watch = {"ticker": "EX", "referencePrice": 10, "currency": "USD"}
         self.legacy = {"schema": "midas_thesis_standard_legacy_v1", "reports": {}}
-        framework = load_thesis_framework()
+        self.report["framework_version"] = framework["version"]
+        self.report["section_layout"] = framework["sections"][1:]
         self.quality = {
             "framework_coverage": {
                 "version": framework["version"],
                 "sections": [row[0] for row in framework["sections"]],
+                "subsections": copy.deepcopy(framework["subsections"]),
                 "charts": [{"id": row[0], "status": "rendered", "web_locator": "#chart-"+row[0],
                             "pdf_locator": "p. 1", "source_refs": ["S"]} for row in framework["charts"]],
             },
@@ -111,7 +120,7 @@ class ThesisEvidenceContractTests(unittest.TestCase):
         self.assert_rejected("orphan numeric occurrence")
 
     def test_uncovered_numeric_line_is_rejected(self):
-        self.report["source_text"] += "Otra cifra: 30.\n"
+        self.report["source_text"] = self.report["source_text"].replace("Dato: 10. Resultado: 20.\n", "Dato: 10. Resultado: 20.\nOtra cifra: 30.\n", 1)
         self.coverage["source_sha256"] = source_sha256(self.report["source_text"])
         self.quality["source_sha256"] = self.coverage["source_sha256"]
         self.assert_rejected("line 2: numeric coverage count 0")
@@ -195,6 +204,24 @@ class ThesisEvidenceContractTests(unittest.TestCase):
     def test_unauthorized_chart_exception_is_rejected(self):
         self.quality["framework_coverage"]["charts"][0].update(status="owner_exception", reason="No reported segment data")
         self.assert_rejected("express owner authorization")
+
+    def test_current_report_version_is_required(self):
+        del self.report["framework_version"]
+        self.assert_rejected("does not declare the current framework_version")
+
+    def test_missing_actual_chapter_is_rejected(self):
+        self.report["section_layout"].pop()
+        self.assert_rejected("current source chapter anchors")
+
+    def test_missing_actual_subheading_is_rejected(self):
+        self.report["source_text"] = self.report["source_text"].replace("### Análisis VRIO\n", "", 1)
+        self.coverage["source_sha256"] = source_sha256(self.report["source_text"])
+        self.quality["source_sha256"] = self.coverage["source_sha256"]
+        self.assert_rejected("current source subheadings absent or out of order in internal")
+
+    def test_missing_declared_subheadings_is_rejected(self):
+        self.quality["framework_coverage"]["subsections"]["strategy"].pop()
+        self.assert_rejected("required thesis subheadings absent")
 
     def test_chapter_order_is_required(self):
         self.quality["framework_coverage"]["sections"].reverse()
