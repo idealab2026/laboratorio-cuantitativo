@@ -12,35 +12,43 @@ const pct=n=>valid(n)?(n>0?"+":"")+fmt(n)+" %":"N/D";
 const tickerPattern=/^[A-Z0-9]{1,8}(?:\.[A-Z]{1,3})?$/;
 // Canonical common framework. Amend only on express owner instruction.
 export const THESIS_FRAMEWORK = Object.freeze({
-  "version": "2026-12-08.1",
+  "version": "2026-12-08.2",
   "sections": [
     [
       "summary",
-      "Resumen"
+      "Resumen ejecutivo"
     ],
     [
       "business",
-      "Negocio y ventajas competitivas"
+      "Descripción y modelo de negocio"
     ],
     [
       "competition",
-      "Mercado y competidores"
+      "Análisis externo"
+    ],
+    [
+      "internal",
+      "Análisis interno"
     ],
     [
       "financial",
-      "Lectura financiera"
+      "Análisis económico-financiero"
     ],
     [
       "management",
-      "Equipo directivo, gobierno y asignación de capital"
+      "Equipo directivo y gobierno corporativo"
+    ],
+    [
+      "strategy",
+      "Síntesis y análisis estratégico"
     ],
     [
       "drivers",
-      "Hipótesis y catalizadores"
+      "Hipótesis, crecimiento y catalizadores"
     ],
     [
       "valuation",
-      "Valoración y escenarios"
+      "Proyecciones financieras y valoración"
     ],
     [
       "calculations",
@@ -48,7 +56,7 @@ export const THESIS_FRAMEWORK = Object.freeze({
     ],
     [
       "risks",
-      "Riesgos e invalidación"
+      "Riesgos e invalidación de la tesis"
     ],
     [
       "monitoring",
@@ -59,16 +67,156 @@ export const THESIS_FRAMEWORK = Object.freeze({
       "Conclusión de inversión"
     ]
   ],
+  "subsections": {
+    "summary": [
+      "Descripción breve de la empresa",
+      "Principales magnitudes financieras",
+      "Precio, valoración y rentabilidad esperada",
+      "Conclusión preliminar"
+    ],
+    "business": [
+      "Diagrama Sankey del modelo de negocio",
+      "Historia y evolución de la compañía",
+      "Productos y servicios",
+      "Segmentos de actividad y distribución geográfica",
+      "Business Model Canvas",
+      "Misión, visión y valores"
+    ],
+    "competition": [
+      "PESTEL — entorno político",
+      "PESTEL — entorno económico",
+      "PESTEL — entorno sociocultural",
+      "PESTEL — entorno tecnológico",
+      "PESTEL — entorno ecológico",
+      "PESTEL — entorno legal",
+      "Tamaño de mercado: TAM, SAM y SOM",
+      "Evolución y perspectivas del sector",
+      "Porter — rivalidad entre competidores",
+      "Porter — poder de negociación de los clientes",
+      "Porter — amenaza de nuevos competidores",
+      "Porter — amenaza de productos sustitutivos",
+      "Porter — poder de negociación de los proveedores",
+      "Análisis individualizado de competidores",
+      "Cuotas de mercado y posicionamiento competitivo"
+    ],
+    "internal": [
+      "Capacidades comerciales",
+      "Capacidades técnicas y productivas",
+      "Capacidad de innovación e I+D",
+      "Recursos humanos y organizativos",
+      "Ventajas competitivas (moat)",
+      "Escalabilidad y poder de fijación de precios",
+      "Análisis VRIO"
+    ],
+    "financial": [
+      "Diagrama Sankey de la cuenta de resultados",
+      "Evolución histórica de ingresos y beneficios",
+      "Estructura de costes y márgenes",
+      "Generación de flujo de caja libre",
+      "Balance y endeudamiento",
+      "ROIC y tasa de reinversión",
+      "Capital circulante",
+      "Dilución y evolución del beneficio por acción",
+      "Banderas rojas contables"
+    ],
+    "management": [
+      "Análisis individual de los principales directivos",
+      "Trayectoria profesional y reputación",
+      "Remuneración e incentivos",
+      "Skin in the game y estructura accionarial",
+      "Cumplimiento histórico de objetivos y guidance",
+      "Política de asignación de capital"
+    ],
+    "strategy": [
+      "Debilidades",
+      "Amenazas",
+      "Fortalezas",
+      "Oportunidades",
+      "Matriz DAFO",
+      "Matriz CAME — corregir, afrontar, mantener y explotar",
+      "Estrategia empresarial y objetivos",
+      "Evaluación crítica de la estrategia de la dirección"
+    ],
+    "drivers": [
+      "Motores de crecimiento",
+      "Crecimiento orgánico e inorgánico",
+      "Nuevas oportunidades de negocio",
+      "Opcionalidades futuras",
+      "Catalizadores e indicadores de seguimiento"
+    ],
+    "valuation": [
+      "Hipótesis de partida",
+      "Proyecciones financieras a cinco años",
+      "Necesidades de inversión y financiación",
+      "Análisis histórico de múltiplos",
+      "Valoración por múltiplos",
+      "Descuento de flujos de caja (DCF)",
+      "Escenarios Bear, Base y Bull",
+      "Precios objetivos y CAGR",
+      "Margen de seguridad y precios de entrada",
+      "Análisis de sensibilidad"
+    ],
+    "calculations": [
+      "Datos de partida y fuentes",
+      "Fórmulas utilizadas",
+      "Justificación de hipótesis",
+      "Desarrollo reproducible de los cálculos"
+    ],
+    "risks": [
+      "Riesgos estructurales y coyunturales",
+      "Tesis bajista y argumentos contrarios",
+      "Indicadores de alerta",
+      "Condiciones de invalidación"
+    ],
+    "monitoring": [
+      "Informes oficiales",
+      "Conferencias de resultados",
+      "Presentaciones a inversores",
+      "Fuentes sectoriales",
+      "Calendario de próximos acontecimientos"
+    ],
+    "conclusion": [
+      "Evaluación de la calidad del negocio",
+      "Evaluación de la oportunidad bursátil",
+      "Conclusión definitiva",
+      "Historial de actualizaciones"
+    ]
+  },
   "charts": [
+    [
+      "business_sankey",
+      "business",
+      "Diagrama Sankey del modelo de negocio: clientes, productos, segmentos y monetización"
+    ],
     [
       "revenue_mix",
       "business",
       "Distribución de ingresos por segmentos y geografías"
     ],
     [
+      "business_canvas",
+      "business",
+      "Business Model Canvas — nueve bloques"
+    ],
+    [
       "competitive_position",
       "competition",
       "Cuotas de mercado y comparativa de competidores"
+    ],
+    [
+      "pestel",
+      "competition",
+      "Matriz PESTEL — seis dimensiones y efectos materiales"
+    ],
+    [
+      "porter",
+      "competition",
+      "Diagrama de las cinco fuerzas de Porter"
+    ],
+    [
+      "vrio",
+      "internal",
+      "Matriz VRIO de recursos y capacidades"
     ],
     [
       "income_sankey",
@@ -121,6 +269,16 @@ export const THESIS_FRAMEWORK = Object.freeze({
       "Guidance de la dirección frente a resultados realizados"
     ],
     [
+      "swot",
+      "strategy",
+      "Matriz gráfica DAFO — cuatro cuadrantes"
+    ],
+    [
+      "came",
+      "strategy",
+      "Matriz CAME — respuestas estratégicas"
+    ],
+    [
       "operating_kpis",
       "drivers",
       "Evolución de los principales indicadores operativos del negocio"
@@ -166,12 +324,17 @@ export const THESIS_SECTIONS=THESIS_FRAMEWORK.sections;
 export function renderThesisFramework(){
  const title=new Map(THESIS_FRAMEWORK.sections);
  return '<section class="midas-method-section" id="method-thesis-framework" aria-labelledby="method-framework-heading"><div class="midas-method-intro"><span class="kicker">ESTRUCTURA OBLIGATORIA</span><h2 id="method-framework-heading">Marco común de las tesis</h2><p>Un único informe vigente. Mismo índice y catálogo de gráficas para todas las empresas; cambios únicamente por autorización expresa del propietario.</p></div>'+
- '<div class="method-grid"><section class="panel"><h3>Epígrafes</h3><ol>'+THESIS_FRAMEWORK.sections.map(([id,name])=>'<li data-framework-section="'+h(id)+'">'+h(name)+(id==="conclusion"?' <small>· Historial de actualizaciones al final</small>':'')+'</li>').join("")+'</ol></section>'+
+ '<div class="method-grid"><section class="panel"><h3>Epígrafes</h3><ol>'+THESIS_FRAMEWORK.sections.map(([id,name])=>'<li data-framework-section="'+h(id)+'">'+'<strong>'+h(name)+'</strong><ol class="framework-subsections">'+THESIS_FRAMEWORK.subsections[id].map((label,i)=>'<li data-framework-subsection="'+h(id)+'-'+(i+1)+'">'+h(label)+'</li>').join("")+'</ol></li>').join("")+'</ol></section>'+
  '<section class="panel"><h3>Gráficas obligatorias</h3><ol>'+THESIS_FRAMEWORK.charts.map(([id,section,name])=>'<li data-framework-chart="'+h(id)+'">'+h(name)+' <small>· '+h(title.get(section))+'</small></li>').join("")+'</ol></section></div>'+
- '<p class="midas-method-status">Una gráfica sin datos verificables se declara pendiente; no se inventan series. Los indicadores pueden adaptarse al sector sin perder su función. Las excepciones necesitan autorización expresa. Las tesis existentes deben revisarse antes de certificarse conforme a este marco.</p></section>';
+ '<p class="midas-method-status">Una gráfica sin datos verificables se declara pendiente; no se inventan series. Los indicadores pueden adaptarse al sector sin perder su función. Las excepciones necesitan autorización expresa. Migración: primero HIMS; después, las demás tesis. Las ediciones existentes mantienen su estructura y análisis hasta su revisión individual.</p></section>';
 }
-const SECTIONS=THESIS_SECTIONS;
-const SECTION_IDS=new Set(SECTIONS.map(([id])=>id));
+// Preserve the previously released layout until each issuer is substantively migrated.
+export const LEGACY_THESIS_SECTIONS=Object.freeze([["summary","Resumen"],["business","Negocio y ventajas competitivas"],["competition","Mercado y competidores"],["financial","Lectura financiera"],["management","Equipo directivo, gobierno y asignación de capital"],["drivers","Hipótesis y catalizadores"],["valuation","Valoración y escenarios"],["calculations","Cálculos y trazabilidad numérica"],["risks","Riesgos e invalidación"],["monitoring","Fuentes y seguimiento documental"],["conclusion","Conclusión de inversión"]]);
+export function thesisSectionsFor(full){
+ if(full?.framework_version===undefined)return LEGACY_THESIS_SECTIONS;
+ if(full.framework_version!==THESIS_FRAMEWORK.version)throw Error("Versión de marco de tesis inválida");
+ return THESIS_SECTIONS;
+}
 const SUMMARY_LABEL=/^(?:\d{1,2}[.)]\s*)?(?:resumen(?: ejecutivo(?: de inversión)?| para el comité)?|investment committee snapshot|investment conclusion|executive summary)$/iu;
 const CONCLUSION_LABEL=/^(?:\d{1,2}[.)]\s*)?conclusión(?: de inversión| (?:del|para) comité(?: de inversión)?)?$/iu;
 
@@ -181,6 +344,7 @@ export function partitionThesisResearch(full){
  if(!full?.source_text)return [];
  const lines=full.source_text.split("\n");
  const layout=full.section_layout;
+ const SECTION_IDS=new Set(thesisSectionsFor(full).map(([id])=>id));
  if(layout===undefined&&full.publication_gate==="pending")return [{section:"business",start:0,text:full.source_text}];
  if(!Array.isArray(layout)||!layout.length||layout.length>100)throw Error("Mapa temático de tesis ausente o inválido: "+full.ticker);
  const bounds=[{section:"summary",start:0}];
@@ -306,7 +470,7 @@ function currentThesisProse(ticker,text){
  return changes.reduce((value,[before,after])=>value.replaceAll(before,after),text);
 }
 function revisionHistory(full){
- if(full?.ticker!=="HIMS")return "";
+ if(full?.ticker!=="HIMS"||full.framework_version===THESIS_FRAMEWORK.version)return "";
  return '<h3>Historial de actualizaciones</h3><div class="thesis-report-copy">'+
  '<p><strong>6–7 de diciembre de 2026.</strong> Corte documental inicial y contraste de la regla DEA; revisión de la valoración, financiación y derechos del convertible. El control de conversión corrigió la interpretación del resultado con cobertura completa.</p>'+
  '<p><strong>8 de diciembre de 2026.</strong> El escenario bajista de continuidad condicionada se distingue del estrés de pérdida total. Se amplían el análisis directivo y competitivo y los cálculos reproducibles. La valoración central y alcista permanece sin cambios. Edición autorizada para publicación por el propietario; certificación íntegra pendiente. Se integra la presentación editorial en un único informe vigente.</p>'+
@@ -319,7 +483,10 @@ function integratedSource(full,record,chunks,section){
   // or its separate snapshot labels. Preserve all substantive text and tables.
   const source=lines.map(line=>SUMMARY_LABEL.test(line.trim())||(section==="conclusion"&&CONCLUSION_LABEL.test(line.trim()))?"":line).join("\n").trim();
   if(!source)return "";
-  return renderCanonicalSource(currentThesisProse(record.ticker,source),record)
+  const migrated=full.framework_version===THESIS_FRAMEWORK.version;
+  const content=migrated?source.replace(new RegExp("^"+(THESIS_SECTIONS.find(([id])=>id===section)?.[1]||"").replace(/[.*+?^${}()|[\]\\]/g,"\\return renderCanonicalSource(currentThesisProse(record.ticker,source),record)")+"\\s*\\n","u"),""):currentThesisProse(record.ticker,source);
+  const rendered=migrated?content.split(/^###\s+(.+)$/gm).map((part,i)=>i%2?'<h3 class="thesis-source-subheading">'+h(part.trim())+'</h3>':part.trim()?renderCanonicalSource(part,record):"").join(""):renderCanonicalSource(content,record);
+  return rendered
     .replace(/(<h[34] class="thesis-source-(?:sub)?heading">)\s*\d{1,2}[A-Z]?(?:\.\d+)?[.)]\s+/gu,"$1")
     .replace("Texto canónico editado para lectura en la web","Desarrollo de la tesis");
  }).join("");
@@ -455,7 +622,8 @@ export function renderThesisReport(record,full=null,financial=null,financialPeri
  const status=ownerAuthorized?"PUBLICACIÓN AUTORIZADA POR REVISOR HUMANO · CERTIFICACIÓN PENDIENTE":approved?"TESIS DE INVERSIÓN · CONTENIDO INTEGRADO":provisional?"INFORME PROVISIONAL · 2/5 VALIDACIONES CON RESERVAS":editorial?"FICHA DOCUMENTAL · ESTUDIO HISTÓRICO":"FICHA DOCUMENTAL · INVESTIGACIÓN ABIERTA";
  const chunks=(approved||provisional)?partitionThesisResearch(full):[];
  const source=id=>integratedSource(full,record,chunks,id);
- const nav=SECTIONS.map(([id,name])=>'<a href="#report-'+id+'">'+h(name)+'</a>').join("");
+ const activeSections=thesisSectionsFor(full);
+ const nav=activeSections.map(([id,name])=>'<a href="#report-'+id+'">'+h(name)+'</a>').join("");
  const studyDate=historicalReview?(full?.document_date||record.lastReview||record.studyDate):record.studyDate;
  const dates=studyDate?'Fecha de realización: <time datetime="'+h(studyDate)+'">'+h(formatDate(studyDate))+'</time>':"Fecha de realización no documentada";
  const cover='<header class="thesis-report-cover"><div class="thesis-report-topline"><span class="thesis-report-brand">IDEA LAB / MIDAS</span><div class="thesis-report-actions"><a class="thesis-report-back" href="./index.html?view=theses">← Seguimiento</a><a class="thesis-report-pdf" href="./reports/'+encodeURIComponent(record.ticker)+'.pdf" target="_blank" rel="noopener noreferrer">Ver PDF ↗</a></div></div>'+
@@ -495,18 +663,20 @@ export function renderThesisReport(record,full=null,financial=null,financialPeri
  const conclusion=(source("conclusion")||(editorial?.conclusion?'<div class="thesis-report-decision">'+reportCopy(editorial.conclusion)+'</div>':
   '<p>La investigación sigue abierta. El archivo público no aporta una conclusión definitiva para este emisor.</p>'))+
   '<p class="thesis-report-muted">Estado registrado · '+h(record.thesisStatus||"Pendiente")+'</p>';
+ const bodies={
+   summary:snapshot,
+   business:business||'<p class="thesis-report-muted">El desarrollo del negocio y su posición competitiva sigue pendiente en el expediente público.</p>',
+   competition,
+   internal:source("internal")||'<p class="thesis-report-muted">Análisis interno pendiente de investigación documentada.</p>',
+   financial:financialBody,
+   management:managementSource||'<p class="thesis-report-muted">Aún no documentado en el expediente publicado.</p>',
+   strategy:source("strategy")||'<p class="thesis-report-muted">Síntesis DAFO y CAME pendiente de investigación documentada.</p>',
+   drivers,
+   valuation:valuationBody(record,valuationSource?null:editorial,historicalReview)+valuationSource,
+   calculations,risks,monitoring,conclusion:conclusion+revisionHistory(full)
+  };
  return '<article class="thesis-report" data-thesis="'+h(record.ticker)+'">'+cover+renderThesisDocumentArchive(record.ticker,officialDocuments)+'<nav class="thesis-report-nav" aria-label="Apartados del informe">'+nav+'</nav>'+
- sec("summary","Resumen",snapshot)+
- sec("business","Negocio y ventajas competitivas",business||'<p class="thesis-report-muted">El desarrollo del negocio y su posición competitiva sigue pendiente en el expediente público.</p>')+
- sec("competition","Mercado y competidores",competition)+
- sec("financial","Lectura financiera",financialBody)+
- sec("management","Equipo directivo, gobierno y asignación de capital",managementSource||'<p class="thesis-report-muted">Aún no documentado en el expediente publicado.</p>')+
- sec("drivers","Hipótesis y catalizadores",drivers)+
- sec("valuation","Valoración y escenarios",valuationBody(record,valuationSource?null:editorial,historicalReview)+valuationSource)+
- sec("calculations","Cálculos y trazabilidad numérica",calculations)+
- sec("risks","Riesgos e invalidación",risks)+
- sec("monitoring","Fuentes y seguimiento documental",monitoring)+
- sec("conclusion","Conclusión de inversión",conclusion+revisionHistory(full))+
+ activeSections.map(([id,title])=>sec(id,title,bodies[id])).join("")+
  '<footer class="thesis-report-footer">IDEA LAB · MIDAS · Investigación histórica · Edición pública · No es asesoramiento financiero</footer></article>';
 }
 
