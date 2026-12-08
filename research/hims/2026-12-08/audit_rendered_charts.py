@@ -104,6 +104,36 @@ print(json.dumps({k:v for k,v in result.items() if k!="blocks"},ensure_ascii=Fal
 # Exact rendered SVGs, including price labels and geometry. Recomputed from
 # the already reconciled catalogue, not from observed coordinates.
 html=(OUT/"HIMS.html").read_text()
+# Assert the new executive compensation and FCF/share matrices are rendered
+# as true tables, preserving every header and source cell, not raw pipe prose.
+from html.parser import HTMLParser
+class TableReader(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True); self.tables=[];self.table=None;self.row=None;self.cell=None
+    def handle_starttag(self,tag,attrs):
+        if tag=="table":self.table=[]
+        elif self.table is not None and tag=="tr":self.row=[]
+        elif self.row is not None and tag in ("td","th"):self.cell=[]
+    def handle_data(self,data):
+        if self.cell is not None:self.cell.append(data)
+    def handle_endtag(self,tag):
+        if tag in ("td","th") and self.cell is not None:self.row.append("".join(self.cell).strip());self.cell=None
+        elif tag=="tr" and self.row is not None:self.table.append(self.row);self.row=None
+        elif tag=="table" and self.table is not None:self.tables.append(self.table);self.table=None
+reader=TableReader();reader.feed(html)
+management_matrices=0
+for prefix in ("| Ejecutivo | Salario USD |","| Período | CFO MUSD |"):
+    starts=[i for i,line in enumerate(lines) if line.startswith(prefix)]
+    assert len(starts)==1,("missing matrix source",prefix)
+    expected=[]
+    for line in lines[starts[0]:]:
+        if not line.startswith("|"):break
+        expected.append([v.strip() for v in line.strip("|").split("|")])
+    matches=[table for table in reader.tables if table and table[0]==expected[0]]
+    assert matches==[expected],("management matrix did not retain all exact rows",prefix)
+    management_matrices+=1
+print(json.dumps({"management_matrices_rendered_exactly":management_matrices},ensure_ascii=False))
+
 watch=next(x for x in json.loads((ROOT/"data/public-theses.json").read_text())["records"] if x["ticker"]=="HIMS")
 ref=watch["referencePrice"];prices=[watch[s+"Target"] for s in ("bear","base","bull")]
 returns=[100*(v/ref-1) for v in prices];p15=watch["priceFor15"]

@@ -83,14 +83,18 @@ function adobeAuditedSeries(lines,i,ticker){
  return {next:i+rows.length,kind:"matrix",rows:rows.length,html:table(
   "Serie FY2021–FY2025 auditada · QA-09",["Ejercicio","EV (MUSD)","FCF IDC (MUSD)","EV/FCF IDC"],rows)};
 }
-function pipeTable(lines,i){
+function pipeTable(lines,i,ticker){
+ // The two reviewed HIMS management matrices require 7/8 columns.
+ // Do not widen unrelated source tables or infer cells.
+ const managementWide=ticker==="HIMS"&&(/^\| Ejecutivo \| Salario USD \| Acciones\/opciones concedidas USD \|/.test(val(lines[i]))||/^\| Período \| CFO MUSD \| CapEx total MUSD \|/.test(val(lines[i])));
+ const maxCols=managementWide?8:6;
  const rows=[];
  let j=i;
  while(j<lines.length&&rows.length<30){
   const line=val(lines[j]);
   if(!line.startsWith("|")||!line.endsWith("|"))break;
   const cells=line.slice(1,-1).split("|").map(val);
-  if(cells.length<2||cells.length>6||cells.some(cell=>!cell)||(rows.length&&cells.length!==rows[0].length))break;
+  if(cells.length<2||cells.length>maxCols||cells.some(cell=>!cell)||(rows.length&&cells.length!==rows[0].length))break;
   rows.push(cells);
   j++;
  }
@@ -104,9 +108,9 @@ function himsMonitoring(lines,i,ticker){
  if(items.length!==labels.length||items.some((line,k)=>!line.startsWith((k+1)+". "+labels[k])))return null;
  return {next:i+items.length,kind:"sequence",html:'<ol class="thesis-source-list">'+items.map(line=>'<li>'+esc(line.replace(/^\d+\.\s+/,""))+'</li>').join("")+'</ol>'};
 }
-export const semanticBlock=(lines,i,ticker)=>himsMonitoring(lines,i,ticker)||pipeTable(lines,i)||matrix(lines,i,ticker)||adobeAuditedSeries(lines,i,ticker)||pltrConclusion(lines,i,ticker)||metaRisks(lines,i,ticker)||catRisks(lines,i,ticker);
+export const semanticBlock=(lines,i,ticker)=>himsMonitoring(lines,i,ticker)||pipeTable(lines,i,ticker)||matrix(lines,i,ticker)||adobeAuditedSeries(lines,i,ticker)||pltrConclusion(lines,i,ticker)||metaRisks(lines,i,ticker)||catRisks(lines,i,ticker);
 const exact={
- HIMS:["Equipo directivo: capacidad relevante y prueba pendiente", "Gobierno e incentivos", "Huberman: separar consejero, asesor y proveedor de publicidad", "Ejecución y asignación de capital", "Cálculos y datos del análisis directivo", "Cálculos y alcance de las comparaciones de precio", "Límites de comparabilidad", "Ventaja competitiva que debe demostrarse", "Competencia y motores que pueden crear valor", "Hormonas: actualización regulatoria del 2 de diciembre", "Lo que el ARPU no permite concluir", "G&A es la principal exigencia del escenario central", "Compromisos, arrendamientos y divisas", "Bajista: el residual requiere una trayectoria de financiación", "Definición del flujo y puente al valor del accionista", "Historia y comparables: dos observaciones no definen una normalidad", "Cómo se llega a aproximadamente 17 veces", "Derecho convertible y cobertura del alcista", "Contraste DCF: la discrepancia reduce la convicción", "Tesis contraria: qué tendría que demostrar el caso favorable", "Fuentes y evidencia reproducible"],
+ HIMS:["Retribución comparada y exposición económica de la dirección","Trayectoria del CTO: comprobar también los resultados desfavorables","Contrapesos de gobierno y sucesión","Prueba de ejecución financiera: caja por acción antes y después de SBC","Asignación de capital: Eucalyptus como prueba verificable","Evaluación conjunta y diligencia pendiente","Equipo directivo: capacidad relevante y prueba pendiente", "Gobierno e incentivos", "Huberman: separar consejero, asesor y proveedor de publicidad", "Ejecución y asignación de capital", "Cálculos y datos del análisis directivo", "Cálculos y alcance de las comparaciones de precio", "Límites de comparabilidad", "Ventaja competitiva que debe demostrarse", "Competencia y motores que pueden crear valor", "Hormonas: actualización regulatoria del 2 de diciembre", "Lo que el ARPU no permite concluir", "G&A es la principal exigencia del escenario central", "Compromisos, arrendamientos y divisas", "Bajista: el residual requiere una trayectoria de financiación", "Definición del flujo y puente al valor del accionista", "Historia y comparables: dos observaciones no definen una normalidad", "Cómo se llega a aproximadamente 17 veces", "Derecho convertible y cobertura del alcista", "Contraste DCF: la discrepancia reduce la convicción", "Tesis contraria: qué tendría que demostrar el caso favorable", "Fuentes y evidencia reproducible"],
  META:["Publicidad como motor de caja","Opcionalidad, no flujo asegurado","Reality Labs y capacidad de reinversión","IDC: referencia histórica, no target automático","Por qué el valor terminal domina","Fuentes y trazabilidad principal"],
  PLTR:["U.S. Commercial","U.S. Government","Escenarios FY2031","Umbrales de precio desde el Target Base"],
  CAT:["Calidad financiera y ciclo industrial","Conversión de beneficios en caja","Management y asignación de capital","Valoración IDC y estructura financiera","Escenarios y control de reinversión","Riesgos y señales que cambiarían la tesis"],
