@@ -154,7 +154,9 @@ def weekly_close_contingency(book, day, prices, source, stamp):
     for ticker, position in book["positions"].items():
         row = prices.get(ticker)
         entry = position.get("entry_date")
+        signal = position.get("signal_date")
         if (ticker in missing or ticker in already_sold or not isinstance(entry, str)
+                or not isinstance(signal, str) or signal >= entry
                 or entry >= day or _week(entry) != _week(day)
                 or not isinstance(row, dict) or row.get("split") != 0
                 or row.get("dividend") != 0
@@ -267,7 +269,7 @@ def _advance_book(name, book, day, prices, policy, *, week_end, contingency=None
             if contingency is not None:
                 # The mode remains an OHLC proxy, never a forward observed fill.
                 receipt = contingency[ticker]
-                book["events"][-1]["contingency"] = receipt
+                book["events"][-1].update(contingency=receipt, signal_date=position["signal_date"])
                 book["trades"][-1]["contingency"] = receipt
                 book["trades"][-1]["execution"] = "simulated_week_close"
         book["positions"] = {}
