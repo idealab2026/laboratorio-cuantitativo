@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {readLiveAttempts, renderLiveSession, sessionToday} from "../src/live-session.mjs";
+import {readLiveAttempts, renderLiveSession, renderOperationalOverview, sessionToday, buildIndividualTimelineRows} from "../src/live-session.mjs";
 
 const date = "2026-11-05";
 const capture = "market_data_xnys.yml";
@@ -57,16 +57,16 @@ test("Today's headline explains active cohort versus scheduled and unscheduled s
  const sample={date,status:"ok",checked:now,attempts:[],partial:false};
  const html=renderLiveSession(session,sample,now,false,35);
  assert.match(html,/0 \/ 1/);
- assert.match(html,/<strong>35<\/strong> en competición/);
- assert.match(html,/<strong>1<\/strong> programadas hoy/);
- assert.match(html,/<strong>34<\/strong> sin ejecución prevista hoy/);
+ assert.match(html,/<strong>35<\/strong> en el catálogo original activo/);
+ assert.match(html,/<strong>1<\/strong> con flujo poscierre/);
+ assert.match(html,/<strong>34<\/strong> sin flujo poscierre en este calendario/);
  assert.match(html,/class="session-live-cohort"/);
- assert.match(html,/algoritmos con sus flujos completados/);
+ assert.match(html,/algoritmos del catálogo original con flujos poscierre completados/);
  const withoutRoster=renderLiveSession(session,sample,now,false,null);
- assert.doesNotMatch(withoutRoster,/<strong>35<\/strong> en competición/);
+ assert.doesNotMatch(withoutRoster,/<strong>35<\/strong> en el catálogo original activo/);
  assert.match(withoutRoster,/comprobando el catálogo activo/);
  const badRoster=renderLiveSession(session,sample,now,false,0);
- assert.doesNotMatch(badRoster,/sin ejecución prevista hoy/);
+ assert.doesNotMatch(badRoster,/sin flujo poscierre en este calendario/);
 });
 
 test("The session count is calculated from the actual slots, not hardcoded at 25", () => {
@@ -76,7 +76,107 @@ test("The session count is calculated from the actual slots, not hardcoded at 25
  const now=Date.parse("2026-11-05T14:00:00Z");
  const html=renderLiveSession(session,{date,status:"ok",checked:now,attempts:[],partial:false},now,false,35);
  assert.match(html,/0 \/ 25/);
- assert.match(html,/<strong>35<\/strong> en competición/);
- assert.match(html,/<strong>25<\/strong> programadas hoy/);
- assert.match(html,/<strong>10<\/strong> sin ejecución prevista hoy/);
+ assert.match(html,/<strong>35<\/strong> en el catálogo original activo/);
+ assert.match(html,/<strong>25<\/strong> con flujo poscierre/);
+ assert.match(html,/<strong>10<\/strong> sin flujo poscierre en este calendario/);
+});
+
+test("Opening orders, observed prices, GS fills and preclose exits are not conflated", () => {
+ const now=Date.parse(date+"T14:10:00Z");
+ const session=sessionToday(plan,now);
+ const order=(ticker,action)=>({ticker,action,target_session:date,scheduled_at_utc:date+"T14:30:00Z"});
+ const doc={schema:"midas.operational_clock.v1",session:date,checked_at_utc:date+"T14:00:00Z",slots:{
+  "IL-011":{planned:2,observed:1,orders:[order("ABC","buy"),order("XYZ","sell")],holdings_count:3,status:"prices_observed_not_settled"},
+  "IL-023":{planned:0,observed:0,orders:[],holdings_count:10,exit_only_ready:true,status:"exit_only_waiting_preclose"},
+  "IL-038":{planned:0,observed:0,orders:[],holdings_count:12,status:"before_open"}
+ },gs_lanes:Object.fromEntries(["GS-01","GS-02","GS-03","GS-04","GS-05","GS-SPY"].map(id=>[id,{status:"before_open",fills:0}]))};
+ const html=renderOperationalOverview(session,{clock:doc},now);
+ assert.match(html,/1 compras · 1 ventas/);
+ assert.match(html,/1 \/ 2/);
+ assert.match(html,/6 pendientes de apertura · 0 liquidaciones registradas/);
+ assert.match(html,/<strong>10<\/strong> posiciones pendientes en 1 carteras/);
+ assert.match(html,/IL-038<\/td><td>12/);
+ assert.match(html,/No equivale a ejecución/);
+ const missing=renderOperationalOverview(session,{clock:{...doc,session:"2026-11-04"}},now);
+ assert.match(missing,/no se pueden confirmar/);
+ assert.doesNotMatch(missing,/Órdenes fijadas para las/);
+ const partial=structuredClone(doc);
+ partial.slots["IL-023"].weekly_exit_progress={closed_tickers:["ABC"],remaining_tickers:["XYZ"]};
+ partial.slots["IL-023"].status="native_forward_settled";
+ partial.slots["IL-023"].fills_count=1;
+ assert.match(renderOperationalOverview(session,{clock:partial},now),/<strong>1<\/strong> posiciones pendientes en 1 carteras habilitadas para salida condicionada · <strong>1<\/strong> salidas/);
+});
+
+test("Extra scheduled flows do not inflate original roster or certify validation-only jobs", async () => {
+ const now=Date.parse("2026-11-06T04:50:00Z");
+ const extra=structuredClone(plan);
+ extra.days[date].lanes.push({workflow:"gs_quant_paper.yml",slots:[],due:["2026-11-06T03:53:00Z"],accounting_step:"Consume verified common close"});
+ extra.days[date].lanes.push({workflow:"multi_agent_paper.yml",slots:[],due:["2026-11-06T03:31:00Z"],accounting_step:"Recover verified marks"});
+ const session=sessionToday(extra,now);
+ const run={id:73,run_attempt:1,event:"schedule",head_branch:"main",path:".github/workflows/gs_quant_paper.yml",created_at:"2026-11-06T03:53:00Z",status:"completed",conclusion:"success"};
+ const fetcher=async url=>({ok:true,json:async()=>String(url).includes("/jobs")?
+  {total_count:1,jobs:[{id:83,started_at:run.created_at,status:"completed",conclusion:"success",steps:[{name:"Consume verified common close",conclusion:"skipped"}]}]}:
+  {total_count:1,workflow_runs:[run]}});
+ const live=await readLiveAttempts(session,fetcher);
+ assert.equal(live.attempts[0].status,"unknown");
+ const html=renderLiveSession(session,{date,checked:now,status:"ok",...live},now,false,2,
+  {roster:[{slot:"IL-010",name:"Clásico"},{slot:"IL-028",name:"ML diferido",group:"ML semanal · legado"}]});
+ assert.match(html,/0 \/ 1/);
+ assert.match(html,/GS Quant · cierre y señal/);
+ assert.match(html,/Debate Alpha · cierre y señal/);
+ assert.match(html,/IL-028<\/td><td>ML diferido/);
+ assert.match(html,/sin flujo diario en este calendario/);
+});
+
+
+test("Every active portfolio has one row; a shared job does not create fills or individual closes",()=>{
+ const now=Date.parse(date+"T14:37:00Z");
+ const session=sessionToday(plan,now);
+ const roster=Array.from({length:35},(_,i)=>({slot:"IL-"+String(10+i).padStart(3,"0"),name:"Cartera "+(10+i),
+  group:i>=18&&i<=26?"ML semanal · legado":"Original"}));
+ const t=date+"T14:34:00Z";
+ const slots={
+  "IL-011":{planned:1,observed:1,status:"native_forward_settled",fills_count:0,fills:[],holdings_count:7,orders:[]},
+  "IL-012":{planned:1,observed:1,status:"native_forward_settled",fills_count:1,fills:[{side:"buy",ticker:"ABC",observed_at_utc:t}],orders:[]},
+  "IL-023":{planned:0,observed:0,exit_only_ready:true,holdings_count:10,status:"exit_only_waiting_preclose",orders:[]}
+ };
+ const gs_lanes=Object.fromEntries(["GS-01","GS-02","GS-03","GS-04","GS-05","GS-SPY"].map(id=>[id,{status:"before_open",fills:0}]));
+ const doc={schema:"midas.operational_clock.v1",session:date,checked_at_utc:t,lock_sha256:"a".repeat(64),slots,gs_lanes};
+ const lanes=[{workflow:classic,slots:["IL-011","IL-012"],due:[Date.parse("2026-11-06T00:30:00Z")],status:"success",observed:[]},
+  {workflow:"gs_quant_paper.yml",slots:[],due:[Date.parse("2026-11-06T03:53:00Z")],status:"waiting",observed:[]},
+  {workflow:"multi_agent_paper.yml",slots:[],due:[Date.parse("2026-11-06T03:31:00Z")],status:"waiting",observed:[]}];
+ const context={clock:doc,roster,signals:{tracks:{"IL-012":{session:date,status:"recorded"}}},debate:{last_session:"2026-11-04"}};
+ const rows=buildIndividualTimelineRows(session,lanes,context,now);
+ assert.equal(rows.length,42);
+ assert.equal(new Set(rows.map(r=>r.id)).size,42);
+ const row=id=>rows.find(r=>r.id===id);
+ assert.equal(row("IL-011").fills.length,0);
+ assert.match(row("IL-011").activity.text,/0 operaciones/);
+ assert.equal(row("IL-011").marked,false);
+ assert.equal(row("IL-012").fills.length,1);
+ assert.equal(row("IL-012").marked,true);
+ assert.match(row("IL-023").activity.text,/10 posiciones por cerrar/);
+ assert.match(row("IL-028").activity.text,/ML legado/);
+ assert.ok(row("GS-01"));
+ assert.ok(row("IL-R002"));
+ const html=renderLiveSession(session,{date,checked:now,status:"ok",attempts:[]},now,false,35,context);
+ assert.equal((html.match(/data-session-algorithm="/g)||[]).length,42);
+ assert.match(html,/data-session-algorithm="IL-012"/);
+ assert.match(html,/Operaciones paper verificadas/);
+ const stale=buildIndividualTimelineRows(session,lanes,{...context,clock:{...doc,session:"2026-11-04"}},now);
+ assert.equal(stale.find(r=>r.id==="IL-012").fills.length,0);
+});
+
+test("GS fill dots require a matching native receipt and dated per-book trades",()=>{
+ const now=Date.parse(date+"T14:37:00Z"),session=sessionToday(plan,now);
+ const time=date+"T14:34:00Z", lock="a".repeat(64),signal="b".repeat(64);
+ const doc={schema:"midas.operational_clock.v1",session:date,checked_at_utc:time,lock_sha256:lock,slots:{},
+  gs_lanes:{"GS-01":{status:"already_settled",fills:1}}};
+ const book={name:"Momentum",last_session:"2026-11-04",
+  forward_executions:{[date]:{lock_sha256:lock,signal_sha256:signal,fills_count:1}},
+  trades:[{ticker:"ABC",date,observed_at_utc:time,execution:"forward_observed_paper",lock_sha256:lock,signal_sha256:signal,shares:1}]};
+ const get=b=>buildIndividualTimelineRows(session,[],{clock:doc,gs:{books:{"GS-01":b}}},now).find(r=>r.id==="GS-01");
+ assert.equal(get(book).fills.length,1);
+ assert.equal(get({...book,trades:[]}).fills.length,0);
+ assert.equal(get({...book,forward_executions:{[date]:{...book.forward_executions[date],lock_sha256:"c".repeat(64)}}}).fills.length,0);
 });
