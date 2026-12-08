@@ -650,9 +650,9 @@ El EBIT y el neto negativos se representan como déficit, no como flujo positivo
 
 El puente financiero usa Q3 2026, mismo perímetro y período; los gastos operativos exceden el beneficio bruto. Los flujos de pérdida se señalan en rojo, y otros ingresos y beneficio fiscal reducen la pérdida neta. Los subtotales no se suman entre sí. [NEW-Q3]
 
-#### Diagrama Sankey de la cuenta de resultados
+#### Sankey principal — Q3 2026
 
-Conciliación GAAP [Q3], estados consolidados y geografía. Fuentes a la izquierda; costes y gastos en rojo, beneficio bruto en verde. El déficit contable se incorpora solo al agregado de gastos operativos, sin imputarlo a partidas ni presentarlo como financiación. El segundo puente muestra la reducción de la pérdida por otros ingresos y beneficio fiscal; utiliza su propia escala proporcional. Importes exactos en 5.1 y sankey_inputs.json; presentación redondeada.
+Vista principal del último trimestre: ingresos geográficos, coste de ventas, beneficio bruto, cuatro gastos funcionales y captación incluida en marketing. El exceso contable de gastos no representa financiación. La figura incorpora el puente firmado con todas las partidas no operativas y fiscales hasta el resultado neto, con escala independiente. [Q3], notas 2 y 18 y MD&A; importes exactos en las tablas de 5.1. Los paneles FY2025, gastos por naturaleza y puente comparativo que siguen son vistas complementarias, no sumables.
 
 ![Diagrama Sankey de la cuenta de resultados](figures/income_sankey.svg)
 

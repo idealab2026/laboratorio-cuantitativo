@@ -1,6 +1,8 @@
 // Reproducible HIMS SVG from exact GAAP integers. No network.
 import {readFileSync,writeFileSync} from "node:fs";
 import assert from "node:assert/strict";
+import {renderPrimary} from "./render_primary_sankey.mjs";
+const detail=JSON.parse(readFileSync(new URL("./sankey_detail_inputs.json",import.meta.url),"utf8")).periods.find(p=>p.id==="2026Q3");
 function renderSankeys(p){
  const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[c]));
  const sum=xs=>xs.reduce((a,x)=>a+x.value,0),check=(v,m)=>{if(!v)throw Error(m)};
@@ -23,30 +25,7 @@ function renderSankeys(p){
  const node=(x,y,v,k,color)=>rect(x,y,18,v*k,color,1);
  const header=(name,sub)=>T(24,43,name,{size:35,bold:true,color:C.navy})+T(26,74,sub,{size:18,color:C.muted})+`<path d="M24 91H1176" stroke="${C.gold}" stroke-width="2"/>`;
  const label=(x,y,name,value,detail,o={})=>T(x,y,name,{...o,bold:true,size:o.size||20})+T(x,y+28,value,{...o,bold:true,size:o.vsize||22})+(detail?T(x,y+50,detail,{anchor:o.anchor,size:17,color:C.muted}):"");
- // Use a single monetary scale for the operating panel. The explicitly identified
- // shortfall enters the aggregate, never an invented attribution to expenses.
- const k=.00032,sx=204,rx=365,gx=562,ox=787,tx=961,ry=174,gy=165,cy=434,dy=355;
- let b=header(`${p.company} · ${p.period}`,"Cuenta de resultados GAAP · millones de USD · trimestre, no anualizado");
- b+=T(24,119,"ORIGEN DE INGRESOS",{size:16,bold:true,color:C.muted})+T(1190,119,"DESTINO DEL INGRESO Y GASTOS",{size:16,bold:true,color:C.muted,anchor:"end"});
- let paths="",nodes="",labels="",cursor=ry;
- p.sources.forEach((s,i)=>{const y=i===0?ry:ry+p.sources[0].value*k+34;
-  paths+=band(sx+18,y,rx,cursor,s.value,k,C.bf,s.label);nodes+=node(sx,y,s.value,k,i?C.blue2:C.blue);
-  labels+=label(sx-13,y+s.value*k/2-22,s.label,money(s.value)+" · "+share(s.value),yoy(s.value,s.prior),{anchor:"end",color:C.navy,size:19,vsize:21});cursor+=s.value*k;
- });
- paths+=band(rx+18,ry,gx,gy,p.gross,k,C.gf,"Beneficio bruto")+band(rx+18,ry+p.gross*k,gx,cy,p.cogs,k,C.rf,"Coste de ventas")+band(gx+18,gy,ox,gy,p.gross,k,C.rf,"Beneficio bruto consumido por gastos")+band(gx+18,dy,ox,gy+p.gross*k,-p.ebit,k,C.rf,"Déficit contable (no financiación)",true);
- nodes+=node(rx,ry,p.revenue,k,C.navy)+node(gx,gy,p.gross,k,C.green)+node(gx,cy,p.cogs,k,C.red)+node(gx,dy,-p.ebit,k,C.red)+node(ox,gy,p.opex_total,k,C.red);
- labels+=label(rx+9,136,"Ingresos",money(p.revenue),null,{anchor:"middle",color:C.navy,vsize:24})+label(gx+9,111,"Beneficio bruto",money(p.gross)+" · "+share(p.gross),null,{anchor:"middle",color:C.green})+T(rx+9,ry+p.revenue*k+28,yoy(p.revenue,p.prior_revenue),{anchor:"middle",size:17,color:C.muted});
- labels+=label(gx+30,cy+p.cogs*k/2-6,"Coste de ventas",money(p.cogs)+" · "+share(p.cogs),null,{color:C.red})+label(gx+3,dy+(-p.ebit)*k+24,"Déficit operativo",money(p.ebit)+" · −"+share(-p.ebit),null,{color:C.red,size:18,vsize:20})+label(ox+9,111,"Gastos operativos",money(p.opex_total)+" · "+share(p.opex_total),null,{anchor:"middle",color:C.red});
- let ty=160,oc=gy;
- p.opex.forEach(e=>{const h=e.value*k;paths+=band(ox+18,oc,tx,ty,e.value,k,C.rf,e.label);nodes+=node(tx,ty,e.value,k,C.red);labels+=label(tx+29,ty+h/2-8,e.label,money(e.value)+" · "+share(e.value),null,{color:C.red,size:18,vsize:20});oc+=h;ty+=h+32;});
- b+=paths+nodes+labels+T(24,572,"El déficit es un ajuste contable para conciliar los gastos, no una fuente de financiación.",{size:18,color:C.muted});
- b+=rule(588)+T(24,620,"DEL RESULTADO OPERATIVO AL RESULTADO NETO",{size:20,bold:true,color:C.navy})+T(24,646,"Puente de reducción de la pérdida · escala ampliada independiente",{size:17,color:C.muted});
- const k2=.00135,lx=204,px=513,nx=916,ly=681,py=731,oy=664,ty2=705,ny=759;
- b+=band(lx+18,ly,px,oy,p.other_income,k2,C.gf,"Otros ingresos netos: reducción de la pérdida")+band(lx+18,ly+p.other_income*k2,px,py,-p.pretax,k2,C.rf,"Pérdida antes de impuestos")+band(px+18,py,nx,ty2,p.tax_benefit,k2,C.gf,"Beneficio fiscal: reducción de la pérdida")+band(px+18,py+p.tax_benefit*k2,nx,ny,-p.net,k2,C.rf,"Pérdida neta");
- b+=node(lx,ly,-p.ebit,k2,C.red)+node(px,oy,p.other_income,k2,C.green)+node(px,py,-p.pretax,k2,C.red)+node(nx,ty2,p.tax_benefit,k2,C.green)+node(nx,ny,-p.net,k2,C.red);
- b+=label(lx-13,ly+(-p.ebit)*k2/2-16,"Pérdida operativa",money(p.ebit)+" · −"+share(-p.ebit),null,{anchor:"end",color:C.red,size:19,vsize:20})+label(px+29,oy+3,"Otros ingresos netos","+"+money(p.other_income),null,{color:C.green,size:19,vsize:21})+label(px+9,py+(-p.pretax)*k2+25,"Pérdida antes de impuestos",money(p.pretax),null,{anchor:"middle",color:C.red,size:19})+label(nx+28,ty2+4,"Beneficio fiscal","+"+money(p.tax_benefit),null,{color:C.green,size:19,vsize:21})+label(nx+28,ny+(-p.net)*k2/2-8,"Pérdida neta",money(p.net)+" · −"+share(-p.net),null,{color:C.red,size:21,vsize:23});
- b+=rule(861)+T(24,887,"Fuente: 10-Q Q3 2026 · estados consolidados y geografía · cifras redondeadas; conciliación exacta en 5.1.",{size:16,color:C.muted});
- const income=svg(908,"Hims & Hers · Q3 2026: ingresos, gastos y pérdida neta","Origen geográfico, ingresos, coste de ventas, beneficio bruto, gastos operativos y déficit. Segundo puente de reducción de la pérdida; escala propia.",b);
+ const income=renderPrimary(p,detail);
  let c=header(`${p.company} · Modelo de negocio`,"Actividad y monetización · no se divulga un reparto completo de ingresos por especialidad")+T(24,125,"CÓMO SE GENERAN LOS INGRESOS",{size:17,bold:true,color:C.muted});
  const card=(x,y,w,h,title,lines)=>{let v=rect(x,y,w,h,"#F1F5F9",10)+rect(x,y,w,6,C.blue,2)+T(x+15,y+35,title,{size:21,bold:true,color:C.navy});lines.forEach((s,i)=>v+=T(x+15,y+67+i*28,s,{size:19,color:C.ink}));return v;};
  const arrow=(x1,x2,y)=>`<path d="M${x1} ${y}H${x2-10}" stroke="${C.blue}" stroke-width="3" stroke-dasharray="5 4"/><path d="M${x2-10} ${y-7}L${x2} ${y}L${x2-10} ${y+7}Z" fill="${C.blue}"/>`;
