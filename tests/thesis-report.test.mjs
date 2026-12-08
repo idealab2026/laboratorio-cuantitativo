@@ -687,3 +687,23 @@ test("HIMS publishes one current investment report with editorial history only a
  assert.match(report.source_text,/La tabla recupera el contraste empírico del historial/);
  assert.match(report.source_text,/La revisión del 8 de diciembre reconstruye el bajista/);
 });
+
+
+test("Metodología displays the canonical common thesis framework and ordered chart catalogue",async()=>{
+ const {THESIS_FRAMEWORK,THESIS_SECTIONS,renderThesisFramework}=await import("../src/thesis-report.mjs");
+ const html=renderThesisFramework();
+ assert.match(html,/Marco común de las tesis/);
+ assert.equal(THESIS_SECTIONS,THESIS_FRAMEWORK.sections);
+ assert.deepEqual([...html.matchAll(/data-framework-section="([^"]+)"/g)].map(m=>m[1]),THESIS_SECTIONS.map(s=>s[0]));
+ assert.deepEqual([...html.matchAll(/data-framework-chart="([^"]+)"/g)].map(m=>m[1]),THESIS_FRAMEWORK.charts.map(c=>c[0]));
+ assert.equal(new Set(THESIS_FRAMEWORK.charts.map(c=>c[0])).size,THESIS_FRAMEWORK.charts.length);
+ assert.ok(THESIS_FRAMEWORK.charts.every(c=>THESIS_SECTIONS.some(s=>s[0]===c[1])));
+ assert.match(html,/Historial de actualizaciones al final/);
+ assert.match(html,/autorización expresa/);
+ const source=readFileSync(new URL("../src/site.mjs",import.meta.url),"utf8");
+ assert.match(source,/renderThesisFramework\(\)\+/);
+ for(const row of theses.records){
+  const report=renderThesisReport(row,full.get(row.ticker));
+  assert.deepEqual([...report.matchAll(/<section class="thesis-report-section" id="report-([^"]+)"><h2>([^<]+)<\/h2>/g)].map(m=>[m[1],m[2]]),THESIS_SECTIONS,row.ticker);
+ }
+});
