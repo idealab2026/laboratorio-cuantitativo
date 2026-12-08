@@ -808,7 +808,7 @@ const printCss = "@page {size:A4;margin:16mm 13mm 16mm} @media print {"+
 ".thesis-report{width:100%!important;max-width:none!important;print-color-adjust:exact;-webkit-print-color-adjust:exact;}"+
 ".thesis-report-section{break-inside:auto!important;page-break-inside:auto!important;padding:14px 0!important;border:none!important;}"+
 ".thesis-report-cover{break-inside:avoid;page-break-inside:avoid;}"+
-".thesis-report h2,.thesis-report h3,.thesis-report h4{break-after:avoid;page-break-after:avoid;}"+
+".thesis-report h2,.thesis-report h3,.thesis-report h4{break-after:avoid;page-break-after:avoid;break-inside:avoid!important;page-break-inside:avoid!important;}"+
 ".thesis-report p{orphans:3;widows:3;} .thesis-report p,.thesis-report li{hyphens:none!important;}"+
 ".thesis-report .thesis-source-body .thesis-source-paragraph{font-size:10.5pt;line-height:1.55;}"+
 ".thesis-report table{max-width:100%!important;min-width:0!important;}"+
