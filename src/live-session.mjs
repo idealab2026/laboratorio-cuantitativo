@@ -326,6 +326,10 @@ export function buildIndividualTimelineRows(session, lanes, context={}, now=Date
       isGS&&l.workflow==="gs_quant_paper.yml"||isDebate&&l.workflow==="multi_agent_paper.yml");
     const lane=doc?.slots?.[id],gsLane=doc?.gs_lanes?.[id],book=gs[id],track=tracks[id];
     let activity=portfolioActivity(lane), planned=[],fills=[];
+    const normalized=(f,side,quantity)=>({
+      time:Date.parse(f.observed_at_utc),label:(side==="buy"?"Compra ":"Venta ")+f.ticker,
+      ticker:f.ticker,side,price:f.price,quantity,fee:f.fee
+    });
     if(lane){
       if(nonnegative(lane.planned)&&lane.planned>0)
         planned.push({time:session.open,label:lane.planned+" órdenes fijadas · apertura"});
@@ -333,9 +337,9 @@ export function buildIndividualTimelineRows(session, lanes, context={}, now=Date
         planned.push({time:session.close-270000,label:"Salida condicionada · ventana de precierre"});
       if(lane.status==="native_forward_settled"&&nonnegative(lane.fills_count)&&lane.fills_count>0&&Array.isArray(lane.fills))
         fills=lane.fills.filter(f=>validTime(Date.parse(f.observed_at_utc),session,now)&&
-          ["buy","sell"].includes(f.side)&&typeof f.ticker==="string").map(f=>({
-          time:Date.parse(f.observed_at_utc),label:(f.side==="buy"?"Compra ":"Venta ")+f.ticker
-        }));
+          (f.date===undefined||f.date===session.date)&&
+          ["buy","sell"].includes(f.side)&&typeof f.ticker==="string")
+          .map(f=>normalized(f,f.side,f.quantity));
     }else if(isGS){
       if((gsLane&&["before_open","awaiting_fresh_quotes","settled_native_paper","already_settled"].includes(gsLane.status))||
          book?.pending?.target_session===session.date)
@@ -348,8 +352,7 @@ export function buildIndividualTimelineRows(session, lanes, context={}, now=Date
           const dated=book.trades.filter(f=>f.date===session.date&&f.execution==="forward_observed_paper"&&
             f.lock_sha256===marker.lock_sha256&&f.signal_sha256===marker.signal_sha256&&
             validTime(Date.parse(f.observed_at_utc),session,now)&&Number.isFinite(f.shares)&&f.shares!==0);
-          if(dated.length===marker.fills_count)fills=dated.map(f=>({time:Date.parse(f.observed_at_utc),
-            label:(f.shares>0?"Compra ":"Venta ")+f.ticker}));
+          if(dated.length===marker.fills_count)fills=dated.map(f=>normalized(f,f.shares>0?"buy":"sell",Math.abs(f.shares)));
         }
       }else if(gsLane)activity={text:gsLane.status==="awaiting_fresh_quotes"?"Esperando cotizaciones":
         gsLane.status==="before_open"?"Apertura GS pendiente":operationalLabel(gsLane.status),
@@ -373,8 +376,48 @@ export function buildIndividualTimelineRows(session, lanes, context={}, now=Date
         labelFor(l.workflow)+" · "+statuses[l.status]).join(" / ");
     const control=doc&&(lane||gsLane||isDebate&&doc.debate)&&
       validTime(Date.parse(doc.checked_at_utc),session,now)?Date.parse(doc.checked_at_utc):null;
-    return {...entry,activity,planned,fills,related,control,mark,flow,marked:last===session.date};
+    // The verified signal feed contains executions for its own dated session,
+    // but does not attest an intraday timestamp or quantity. Never plot these
+    // date-only journal records as timed markers or add them to clock fills.
+    const datedJournal=!isGS&&!isDebate&&track?.session===session.date&&Array.isArray(track.executions)?
+      track.executions.filter(f=>["buy","sell"].includes(f.action)&&typeof f.ticker==="string")
+        .map(f=>({time:null,ticker:f.ticker,side:f.action,price:f.price,quantity:null,fee:null})):null;
+    const confirmedCount=lane?.status==="native_forward_settled"&&nonnegative(lane.fills_count)?lane.fills_count:
+      isGS&&gsSettled(gsLane)&&nonnegative(gsLane.fills)?gsLane.fills:null;
+    return {...entry,activity,planned,fills,related,control,mark,flow,marked:last===session.date,
+      datedJournal,confirmedCount,currency:isGS?context.gs?.currency:track?.currency};
   });
+}
+
+const operationNumber=(value,digits=2)=>Number.isFinite(value)&&value>=0?
+  new Intl.NumberFormat("es-ES",{minimumFractionDigits:0,maximumFractionDigits:digits}).format(value):"N/D";
+function renderSessionTrades(row,session){
+  const journal=row.datedJournal;
+  // Prefer dated, individually reconciled fills. If the end-of-session journal
+  // has wider coverage, show that source separately, never add both counts.
+  const useJournal=journal!==null&&journal!==undefined&&journal.length>row.fills.length;
+  const trades=useJournal?journal:[...row.fills].sort((a,b)=>a.time-b.time);
+  const knownZero=journal?.length===0||row.confirmedCount===0;
+  const currency=["USD","EUR"].includes(row.currency)?row.currency:"moneda N/D";
+  const source=useJournal?"Diario de la sesión · sin hora individual publicada":"Control operativo · operaciones paper verificadas";
+  const title='<div class="session-trade-content"><strong>Operaciones de esta sesión · '+escape(row.id)+'</strong>';
+  if(!trades.length)return title+'<p class="session-live-note">'+
+    (row.confirmedCount>0?"El control acredita "+row.confirmedCount+" operaciones, pero su detalle individual todavía no está verificado.":
+      knownZero?"No hay compras ni ventas registradas en la fuente disponible para esta sesión.":
+      "Sin operaciones individuales acreditadas para esta sesión en las fuentes disponibles. No equivale a cero operaciones.")+
+    '</p></div>';
+  const partial=!useJournal&&row.confirmedCount!==null&&trades.length<row.confirmedCount;
+  return title+'<p class="session-live-note">'+escape(source)+' · '+trades.length+' operaciones'+
+    (partial?' de '+row.confirmedCount+' acreditadas (detalle parcial)':'')+
+    (useJournal&&row.fills.length?' · El diario tiene mayor cobertura; no se suma al control intradía.':'')+
+    '</p><table class="session-trade-table"><thead><tr>'+
+    ["Hora observada (Madrid)","Ticker","Operación","Cantidad","Precio ("+currency+")","Importe bruto ("+currency+")","Comisión ("+currency+")"]
+      .map(h=>'<th scope="col">'+escape(h)+'</th>').join("")+'</tr></thead><tbody>'+
+    trades.map(f=>'<tr><td>'+escape(Number.isFinite(f.time)?clock(f.time,session):"N/D")+
+      '</td><th scope="row">'+escape(f.ticker)+'</th><td><strong class="audit-'+escape(f.side)+'">'+
+      (f.side==="buy"?"Compra":"Venta")+'</strong></td><td>'+operationNumber(f.quantity,6)+'</td><td>'+
+      operationNumber(f.price,4)+'</td><td>'+operationNumber(Number.isFinite(f.quantity)&&Number.isFinite(f.price)?f.quantity*f.price:null)+
+      '</td><td>'+operationNumber(f.fee)+'</td></tr>').join("")+'</tbody></table></div>';
 }
 
 export function renderLiveSession(session, live, now = Date.now(), loadingPlan = false, competingStrategies = null, context = {}) {
@@ -402,13 +445,7 @@ export function renderLiveSession(session, live, now = Date.now(), loadingPlan =
     const due = lane.due.map(Date.parse);
     return {...lane, observed, due, status: laneStatus(observed, due, now, verified)};
   });
-  const slots = new Set(rows.flatMap(row => row.slots));
-  const active = rows.filter(row => row.slots.length);
-  const done = [...slots].filter(slot => active.filter(row => row.slots.includes(slot))
-    .every(row => row.status === "success")).length;
-  const running = new Set(active.filter(row => ["queued", "running"].includes(row.status)).flatMap(row => row.slots)).size;
-  const failures = active.filter(row => row.status === "failure").length;
-  const end = Math.max(session.close, ...rows.flatMap(row => row.due), ...attempts.map(a => a.time));
+   const end = Math.max(session.close, ...rows.flatMap(row => row.due), ...attempts.map(a => a.time));
   const position = time => Math.max(0, Math.min(100, 100 * (time - session.open) / (end - session.open)));
   const style = time => "left:" + position(time).toFixed(2) + "%";
   const statusText = latest?.status === "error" ? (latest.checked ?
@@ -438,51 +475,32 @@ export function renderLiveSession(session, live, now = Date.now(), loadingPlan =
     const trades=[...buckets.values()].map(b=>marker(b.time,"trade",
       b.labels.length+" operaciones paper: "+b.labels.join(", "))).join("");
     const name=row.name===row.id||row.name?.startsWith(row.id+" ")?row.name:row.id+" · "+row.name;
-    return '<div class="session-live-lane session-individual-lane" data-session-algorithm="'+escape(row.id)+'">'+
-      '<div class="session-live-lane-name"><strong>'+escape(name)+'</strong><small>'+escape(row.group||"")+'</small></div>'+
-      '<div class="session-live-track" style="--market-width:'+marketWidth+'%">'+nowMarker+
+    return '<details class="session-individual-lane session-trade-disclosure" data-session-detail="'+escape(session.date+":"+row.id)+'" data-session-algorithm="'+escape(row.id)+'">'+
+      '<summary class="session-live-lane session-row-toggle" aria-label="'+escape("Ver operaciones de hoy de "+name)+'">'+
+      '<span class="session-live-lane-name"><strong>'+escape(name)+'</strong><small>'+escape(row.group||"")+'</small></span>'+
+      '<span class="session-live-track" style="--market-width:'+marketWidth+'%">'+nowMarker+
       row.planned.map(p=>marker(p.time,"planned",p.label)).join("")+
       row.related.map(sharedMarks).join("")+
-      (row.control!==null&&!trades?marker(row.control,"control","Control del reloj publicado; no acredita una operación"):"")+trades+'</div>'+
+      (row.control!==null&&!trades?marker(row.control,"control","Control del reloj publicado; no acredita una operación"):"")+trades+'</span>'+
       '<span class="session-live-status '+row.activity.tone+'">'+escape(row.activity.text)+
       (row.activity.sub?'<small>'+escape(row.activity.sub)+'</small>':"")+
       '<small class="session-book-mark'+(row.marked?' recorded':'')+'">'+escape(row.mark)+'</small>'+
-      '<small class="session-flow-note">'+escape(row.flow)+'</small></span></div>';
+      '<small class="session-flow-note">'+escape(row.flow)+'</small></span></summary>'+renderSessionTrades(row,session)+'</details>';
   }).join("");
   const sharedCapture=rows.filter(r=>r.workflow===CAPTURE).map(row=>
     '<div class="session-live-lane session-source-lane"><div class="session-live-lane-name"><strong>Captura de mercado</strong><small>Infraestructura común · no es algoritmo</small></div>'+
     '<div class="session-live-track" style="--market-width:'+marketWidth+'%">'+nowMarker+sharedMarks(row)+'</div>'+
     '<span class="session-live-status '+row.status+'">'+statuses[row.status]+'<small>'+
     clock(row.observed.at(-1)?.time??row.due[0],session)+'</small></span></div>').join("");
-  const counts = latest?.checked ? '<strong>' + done + ' / ' + slots.size +
-    '</strong><span>algoritmos del catálogo original con flujos poscierre completados (estado del motor, no del libro)</span><span>' + running + ' en cola o en curso</span>' :
-    '<strong>' + slots.size + '</strong><span>algoritmos previstos en el calendario poscierre</span>';
-  // The comparison cohort is defined by the verified roster. The plan alone
-  // cannot prove how many strategies are active but not scheduled today.
-  const hasCohort = Number.isInteger(competingStrategies) && competingStrategies >= slots.size;
-  const unscheduled = hasCohort ? competingStrategies - slots.size : null;
-  const cohortLine = hasCohort ?
-    '<div class="session-live-cohort" role="note" aria-label="Desglose de estrategias en competición para esta sesión">' +
-    '<span><strong>' + competingStrategies + '</strong> en el catálogo original activo</span>' +
-    '<span class="session-live-cohort-equals">=</span>' +
-    '<span><strong>' + slots.size + '</strong> con flujo poscierre</span>' +
-    '<span class="session-live-cohort-equals">+</span>' +
-    '<span><strong>' + unscheduled + '</strong> sin flujo poscierre en este calendario</span></div>' :
-    '<p class="session-live-cohort-pending">Mostrando solo las programadas para esta sesión; comprobando el catálogo activo.</p>';
-
-  const absent=Array.isArray(context.roster)?context.roster.filter(r=>!slots.has(r.slot)):[];
-  const absentRows=absent.map(r=>[r.slot,r.name,
-    r.group==="ML semanal · legado"?"ML legado · valoración semanal, sin flujo diario en este calendario":
-    "Sin flujo poscierre en el calendario publicado; no acredita inactividad"]);
-  const absentDetails=detailTable("unscheduled","Algoritmos originales sin flujo poscierre · "+absent.length,
-    absentRows,["Código","Algoritmo","Motivo"]);
-  return header + renderOperationalOverview(session,context,now)+
-    '<h4 class="session-phase-heading">3 · Cronología individual · apertura, intradía y poscierre</h4>'+
-    '<div class="session-live-summary">' + counts +
-    (failures ? '<span class="session-live-status failure">' + failures + (failures === 1 ? ' flujo con incidencias' : ' flujos con incidencias') + '</span>' : "") +
-    '</div>' + cohortLine + absentDetails +
-    '<p class="session-live-note"><strong>'+individual.length+' algoritmos/carteras en la cronología</strong> · '+individual.filter(r=>r.marked).length+' cierres de hoy acreditados en sus diarios. GS Quant (6 carteras, incluida su referencia) y Debate Alpha (1 motor independiente) están fuera del contador del catálogo original. El estado de un motor compartido no confirma el cierre de cada cartera.</p>'+
-    '<p class="session-live-freshness" role="status">' + statusText + ' Actualización cada 3 min.</p>' +
+  const clockDoc=goodClock(session,context.clock,now)?context.clock:null;
+  const clockAge=clockDoc?Math.floor((now-Date.parse(clockDoc.checked_at_utc))/60000):null;
+  const clockText=clockDoc?
+    "Control operativo: "+madrid.format(Date.parse(clockDoc.checked_at_utc))+" (Madrid)"+
+      (context.clockError?" · última copia; fallo de consulta":session.phase==="open"&&clockAge>=30?" · retrasado":""):
+    "Sin control operativo publicado para esta sesión";
+  return header+
+    '<p class="session-live-freshness" role="status">'+escape(statusText)+' '+escape(clockText)+
+    ' · Actualización cada 3 min. Pulsa una fila para ver sus operaciones de hoy.</p>'+
     '<div class="session-live-scroll" tabindex="0" role="region" aria-label="Cronología de ejecuciones">' +
     '<div class="session-live-chart"><div class="session-live-sticky">' +
     '<div class="session-live-legend" aria-label="Significado de los marcadores de la cronología">' +
@@ -500,5 +518,5 @@ export function renderLiveSession(session, live, now = Date.now(), loadingPlan =
     '<span class="session-live-close" style="' + style(session.close) + '">Cierre ' + clock(session.close, session) + '</span>' +
     '<span class="session-live-end">' + clock(end, session) + '</span></div><span>Actividad individual / poscierre</span></div></div>' +
     '<div class="session-live-body">' + chartRows + '</div>' + sharedCapture + '</div></div>' +
-    '<p class="session-live-note">Los círculos verdes corresponden a operaciones fechadas del diario o del reloj; si coinciden varias en un minuto, se agrupan en un solo marcador. El círculo azul indica el último control publicado, no una compra o venta. Pasa el cursor por los marcadores para consultar la hora y el detalle. Los puntos de flujo poscierre corresponden a GitHub Actions y no acreditan operaciones individuales; los lanzamientos manuales y otros encadenamientos pueden no aparecer como puntos de flujo. Las horas y los resultados se actualizan cuando las fuentes publican nueva evidencia.</p>';
+    '<p class="session-live-note">Los marcadores de motores no acreditan operaciones individuales. La cronología solo sitúa operaciones con hora verificada; el desplegable muestra también las operaciones fechadas sin hora cuando el diario de hoy las publica.</p>';
 }
