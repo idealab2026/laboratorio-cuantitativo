@@ -26,6 +26,27 @@ def spans(line):
     masked=line
     for rx in LEXICAL_MASKS:masked=rx.sub(lambda m:" "*len(m.group()),masked)
     return list(NUMBER_RE.finditer(masked))
+# Preserve fiscal/calendar and source-locator occurrences separately from
+# economic quantities. Match only explicit syntactic context, never a naked
+# number by magnitude. These classifications are NOT factual date verification.
+META_CONTEXTS=[
+    ("calendar_date",re.compile(r"(?<!\d)(?:\d{1,2}/\d{1,2}/20\d{2}|20\d{2}-\d{2}-\d{2})(?!\d)")),
+    ("calendar_date",re.compile(r"(?<!\d)\d{1,2}\s+de\s+(?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)(?:\s+de\s+20\d{2})?",re.I)),
+    ("fiscal_period",re.compile(r"\b(?:FY\s*20\d{2}|Q[1-4](?:\s*(?:de\s+)?20\d{2})?|[369]M\s*20\d{2}|20\d{2}Q[1-4])\b",re.I)),
+    ("source_page",re.compile(r"\b(?:pp?\.|pág(?:ina)?s?\.?)\s*\d+(?:[–-]\d+)?(?:\s+y\s+\d+(?:[–-]\d+)?)*",re.I)),
+    ("source_item",re.compile(r"\b(?:Item|nota|notas|tabla|Table)\s*\d+(?:\.\d+)?(?:\s*,\s*\d+)*(?:\s+y\s+\d+)?\b",re.I)),
+    ("source_identifier",re.compile(r"(?<![A-Za-z0-9])(?:MC\d{2}|H\d{2}|T\d{2})(?![A-Za-z0-9])")),
+    ("sec_accession",re.compile(r"\b\d{10}-\d{2}-\d{6}\b")),
+    ("form_rule_identifier",re.compile(r"\b10b5-1\b",re.I)),
+    ("time_horizon",re.compile(r"\b(?:en|hasta|desde|de|durante|para|cierre de|corte de|mayo de|junio de|septiembre de|diciembre de)\s+20\d{2}(?![\d.,%])",re.I)),
+]
+def contextual_metadata(line,token):
+    for reason,rx in META_CONTEXTS:
+        for span in rx.finditer(line):
+            if span.start()<=token.start() and token.end()<=span.end():
+                return {"kind":reason,"context":span.group(),"status":"context_classified_not_source_verified"}
+    return None
+
 blocks=[];bound=0;pending=0;metadata=0
 for n,line in enumerate(lines,1):
     tokens=spans(line)
@@ -70,13 +91,14 @@ for n,line in enumerate(lines,1):
                 sel=r.get("selector")
                 if isinstance(sel,dict) and str(sel.get("year"))==raw:
                     year_key=r["id"];break
-        state="checked_field_binding" if match else "verified_fiscal_row_key" if year_key else "structural_metadata" if structural_line_allowed(line) else "semantic_review_pending"
+        meta=contextual_metadata(line,m) if not match and not year_key else None
+        state="checked_field_binding" if match else "verified_fiscal_row_key" if year_key else "structural_metadata" if structural_line_allowed(line) else "contextual_metadata" if meta else "semantic_review_pending"
         if match:bound+=1
-        elif year_key or state=="structural_metadata":metadata+=1
+        elif year_key or state in ("structural_metadata","contextual_metadata"):metadata+=1
         else:pending+=1
-        nums.append({"id":f"N{n}.{j}","raw":raw,"column":m.start()+1,"status":state,"checked_record_ids":sorted(set(match+([year_key] if year_key else [])))})
+        nums.append({"id":f"N{n}.{j}","raw":raw,"column":m.start()+1,"status":state,"checked_record_ids":sorted(set(match+([year_key] if year_key else []))),"metadata_context":meta})
     blocks.append({"line":n,"numbers":nums})
-result={"status":"PARTIAL_NOT_GATE_APPROVAL","source_sha256":partial["source_sha256"],"occurrences":bound+metadata+pending,"checked_field_occurrences":bound,"structural_occurrences":metadata,"unresolved_occurrences":pending,"blocks":blocks,"scope":"Checked cell/literal positions only. Fact source locators, formula operands and reviewer ratification still require semantic completion. Not the final thesis-standard registry."}
+result={"status":"PARTIAL_NOT_GATE_APPROVAL","source_sha256":partial["source_sha256"],"occurrences":bound+metadata+pending,"checked_field_occurrences":bound,"structural_occurrences":metadata,"unresolved_occurrences":pending,"blocks":blocks,"scope":"Checked cell/literal positions plus explicitly contextual calendar, fiscal and citation classifications. Metadata classification does not verify dates or source truth. Fact source locators, formula operands and reviewer ratification still require semantic completion. Not the final thesis-standard registry."}
 (OUT/"report_numeric_coverage.partial.json").write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n")
 print(json.dumps({k:v for k,v in result.items() if k!="blocks"},ensure_ascii=False,indent=2))
 # Exact rendered SVGs, including price labels and geometry. Recomputed from

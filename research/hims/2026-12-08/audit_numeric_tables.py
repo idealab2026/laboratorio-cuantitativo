@@ -341,6 +341,25 @@ def reconcile(model_root, output):
         segment=lines[n-1] if col==-1 else row_cells(n)[col]
         if raw not in segment:
             raise ValueError(f"Narrative literal changed: {n} {raw}")
+        # Repeated identical literals can denote different economic fields.
+        # In these cases retain only the explicit surrounding context.
+        anchors={
+            (292,"3%","maintenance_revenue_pct"):"mantenimiento del 3%",
+            (500,"0,03","wc_on_incremental_revenue"):"Factor ΔWC: 0,03",
+            (500,"0,03","maintenance_revenue_pct"):"Mantenimiento/ventas: 0,03",
+            (850,"10","market_price_assumption"):"mercado10",
+            (851,"10","market_price_assumption"):"liquidación10USD",
+            (855,"20","euc_free_share_capacity_m"):"límite20M",
+            (858,"10%","refinance_rate"):"Interés10%",
+            (859,"8%","new_financing_rate"):"Coste8%",
+            (862,"2%","growth"):"estable2%",
+            (845,"200","cash_floor"):"Reserva analítica de200",
+        }
+        anchor=anchors.get((n,raw,key))
+        if anchor:
+            if anchor not in segment:raise ValueError(f"Narrative context changed: {n} {anchor}")
+            sel=({**sel} if isinstance(sel,dict) else {"pointer":sel})
+            sel["anchor"]=anchor
         check(n,col,raw,v,path,sel,key,formula,unit,kind)
     def fact(n,raw,section,key,scale=1,unit="USD millions",col=-1):
         bind(n,raw,mg[section][key]*scale,mp,{"block":section,"source_ref":mg[section]["source_ref"]},key,"reported source value; indicated unit scale",unit,"reported_fact",col)
@@ -432,7 +451,7 @@ def reconcile(model_root, output):
     market(107,"100,3938",["outputs","adjusted","aggregate"])
     market(107,"51,1",["outputs","netflix_usd_bn"])
     for n,col in [(100,2),(102,2),(103,2),(104,2),(107,-1),(236,2)]:
-        bind(n,"1.000",1000,"tweet_calculations.json","/units","unit_conversion","thousands to millions or millions to billions as stated","unit factor","method_constant",col)
+        bind(n,"1.000",1000,mp if n==236 else "tweet_calculations.json","/units","unit_conversion","thousands to millions or millions to billions as stated","unit factor","method_constant",col)
     # Management narrative: issued ownership, rights, compensation, and guidance.
     for n,col in [(183,-1),(232,1)]:
         for raw,key in [("87,73%","vote_control_pct"),("175","class_v_votes")]:
