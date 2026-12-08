@@ -1507,3 +1507,22 @@ a.thesis-issuer-identity:hover .thesis-issuer-name{text-decoration:underline}
 .session-phase-detail table{width:100%;border-collapse:collapse;font: .76rem/1.4 system-ui,sans-serif;text-align:left}
 .session-phase-detail th,.session-phase-detail td{padding:7px 10px;border-top:1px solid #e6edf2;vertical-align:top}
 .session-phase-detail th{color:#526980;background:#f8fafc}
+
+/* Individual portfolio timeline: separate paper evidence from shared job activity. */
+.session-live-chart{min-width:880px}
+.session-live-lane{grid-template-columns:minmax(220px,1.5fr) minmax(340px,3.8fr) minmax(205px,1.25fr);gap:14px}
+.session-individual-lane{min-height:54px;padding-top:5px;padding-bottom:5px}
+.session-individual-lane .session-live-lane-name strong{overflow-wrap:anywhere}
+.session-individual-lane .session-live-status small{font-size:.68rem;line-height:1.35}
+.session-individual-lane .session-book-mark.recorded{color:#126555;font-weight:650}
+.session-individual-lane .session-flow-note{color:#667c91}
+.session-live-marker.trade{background:#157462;top:69%;width:13px;height:13px}
+.session-live-marker.control{background:#17669d;top:68%;width:9px;height:9px;border-width:1px}
+.session-live-marker[class*="shared-"]{top:68%;background:#a1adba;border:1px solid white;width:10px;height:10px;border-radius:3px}
+.session-live-marker.shared-running,.session-live-marker.shared-queued{background:#17669d}
+.session-live-marker.shared-failure{background:#a73739}
+.session-live-marker.shared-unknown{background:#675b76}
+.session-live-marker.shared-success{background:#546f86}
+.session-live-legend .legend-control{background:#17669d;border-radius:50%}
+.session-live-legend .legend-shared{background:#546f86;border-radius:2px}
+.session-source-lane{background:#f4f7fa;border-top:2px solid #dce4eb}

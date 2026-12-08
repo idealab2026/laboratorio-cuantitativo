@@ -1,4 +1,4 @@
-import {LIVE_REFRESH_MS, readLiveAttempts, renderLiveSession, sessionToday} from "./live-session.mjs?v=6ba69d74cdcd";
+import {LIVE_REFRESH_MS, readLiveAttempts, renderLiveSession, sessionToday} from "./live-session.mjs?v=15db077e7ba5";
 import {renderThesisReport,verifyFullReports,verifyProvisionalReports} from "./thesis-report.mjs?v=0ba1b3829da0";
 import {verifyFinancialSankeys} from "./financial-sankey.mjs?v=8703c77268d8";
 import {verifyOriginalPaper} from "./original-paper.mjs?v=09d1682e1f33";
@@ -564,6 +564,7 @@ async function refreshLiveSignals(force=false){
   signalRefresh.at=Date.now();
   void refreshOperationalClock(force);
   if(room)void loadGSQuantPaper();
+  if(liveSessionActive())paintLiveSession();
   if(previous!==signalFeed||failed!==signalFeedError||$("trading-date")?.value!==tradingDay())paintTradingRoom();
   paintTradingRefresh();
   const picker=$("live-signal-algorithm"),content=$("midas-signal-content");
@@ -1850,7 +1851,7 @@ function liveSessionHTML(){
    .map(entry=>({slot:entry.slot,name:originalStrategyName(entry),group:entry.group})):null;
  return renderLiveSession(currentSession(),liveSessionData,Date.now(),
   state.executionHistoryStatus==="pending",roster?.length??null,
-  {clock:operationClock,clockError:operationClockError,roster,debate:state.debatePaper});
+  {clock:operationClock,clockError:operationClockError,roster,debate:state.debatePaper,gs:state.gsQuantPaper,signals:signalFeed});
 }
 function paintLiveSession(){
  const panel=$("monitoring-live-status");
@@ -1879,6 +1880,8 @@ async function refreshLiveSession(force=false){
  if(liveSessionData?.date===session.date&&now-liveLastRequest<(force?30_000:LIVE_REFRESH_MS))return;
  liveLastRequest=now;
  void loadDebatePaper();
+ void loadGSQuantPaper();
+ void refreshLiveSignals(force);
  liveSessionRequest=readLiveAttempts(session,fetch,liveJobCache);
  try{
   const result=await liveSessionRequest;
@@ -2436,6 +2439,7 @@ async function loadGSQuantPaper(){
  }catch(_error){state.gsQuantError=true;}
  finally{gsQuantRequest=null;}
  if(tradingRoomActive())paintTradingRoom();
+ else if(liveSessionActive())paintLiveSession();
  else if(["full","competition"].includes(state.view)&&state.data)render();
  })();
  return gsQuantRequest;
