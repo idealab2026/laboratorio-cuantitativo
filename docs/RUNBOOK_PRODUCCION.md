@@ -325,3 +325,12 @@ Comprobar después los libros publicados: una valoración recuperada conserva
 las pausas y no acredita ventas no observadas. Completar estas correcciones
 antes del primer plan congelado de la nueva sesión; nunca sustituir un plan
 válido ni reconstruir cotizaciones de apertura o precierre a posteriori.
+
+
+## Admisión de órdenes y efectivo (decisiones desde el cierre del 8 de diciembre de 2026)
+
+Una señal de indicador o un objetivo de cartera no es todavía una compra financiada. Los clásicos reservan su presupuesto completo calculado sobre el NAV del cierre verificado, con el mismo límite de peso y denominador originales; las señales inviables se registran como `signal_discarded`. Las ventas pendientes aportan solo una estimación a partir del cierre, nunca efectivo gastable. Una compra que requiere esas ventas o liberar un hueco se identifica como condicionada. En apertura se repiten las comprobaciones con precios observados, caja efectiva y límites de posiciones. No se recorta una posición clásica ni se reasigna el presupuesto de una señal descartada. Los derechos de cobro no son caja. No se altera ninguna orden previamente congelada ni ningún diario histórico.
+
+Revisión por familia: Weekly ML y TimesFM operan ciclos con cartera previa liquidada y fracciones del NAV; AHP abre un ciclo nuevo con pesos acotados al capital disponible. Capital Cycle y Buy The Dip validan pesos, venden reducciones primero y limitan cada compra al efectivo neto disponible. El genético original dimensiona con el mínimo de su peso objetivo y el 95 % de la caja restante. GS valida exposición bruta (90 %) y caja final en un rebalanceo atómico; Debate Alpha liquida primero y asigna desde la caja liberada. No se impone el tamaño completo de los clásicos a estas políticas distintas. Los objetivos de rotación y las compras dependientes de ventas no son garantías de ejecución.
+
+El diagnóstico público de efectivo se extrae de eventos del libro, separados de las compraventas registradas. Una comprobación de financiación no acredita un precio ni una operación.

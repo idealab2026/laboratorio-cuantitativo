@@ -1,4 +1,4 @@
-import {LIVE_REFRESH_MS, readLiveAttempts, renderLiveSession, sessionToday} from "./live-session.mjs?v=c03e01ee3eb2";
+import {LIVE_REFRESH_MS, readLiveAttempts, renderLiveSession, sessionToday} from "./live-session.mjs?v=4000a8a376d3";
 import {renderThesisReport,verifyFullReports,verifyProvisionalReports} from "./thesis-report.mjs?v=0ba1b3829da0";
 import {verifyFinancialSankeys} from "./financial-sankey.mjs?v=8703c77268d8";
 import {verifyOriginalPaper} from "./original-paper.mjs?v=09d1682e1f33";
@@ -315,6 +315,9 @@ const signalDate=d=>typeof d==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(d);
 function verifyLiveSignals(doc){
  const validDate=d=>d===null||signalDate(d);
  const validPrice=p=>p===null||typeof p==="number"&&Number.isFinite(p)&&p>0;
+ const validFunding=o=>(o.funding===undefined||["cash_reserved","conditional_on_sales","rebalance_cash","available_at_execution"].includes(o.funding))&&
+   (o.estimated_budget===undefined||Number.isFinite(o.estimated_budget)&&o.estimated_budget>0);
+ const validCash=v=>typeof v==="number"&&Number.isFinite(v)&&v>=0&&v<1e8;
  if(doc?.schema!=="midas_execution_signals_v1"||!Number.isFinite(Date.parse(doc.published_at_utc))||
     !doc.tracks||Object.keys(doc.tracks).length!==35)throw Error("Registro de señales incompleto");
  for(const [id,track] of Object.entries(doc.tracks)){
@@ -324,10 +327,17 @@ function verifyLiveSignals(doc){
      !Array.isArray(track.signals)||!Array.isArray(track.executions))throw Error("Cartera de señales no verificable");
   for(const signal of track.signals){
    if(!/^[A-Z0-9.-]{1,14}$/.test(signal.ticker)||!Object.hasOwn(signalNames,signal.action)||
-      !validDate(signal.decision_session)||!validDate(signal.target_session)||!validPrice(signal.limit_price)||
+      !validDate(signal.decision_session)||!validDate(signal.target_session)||!validPrice(signal.limit_price)||!validFunding(signal)||
       !(signal.target_weight===null||Number.isFinite(signal.target_weight)&&signal.target_weight>=0&&signal.target_weight<=1))
     throw Error("Señal no verificable");
   }
+  if(track.cash_decisions!==undefined&&(!Array.isArray(track.cash_decisions)||track.cash_decisions.length>512||
+     track.cash_decisions.some(r=>!r||!signalDate(r.date)||!validSignalTicker(r.ticker)||
+       !["execution","preflight"].includes(r.stage)||!["insufficient_cash","below_minimum_notional",
+       "insufficient_cash_preflight","below_minimum_notional_preflight","no_verified_sale_to_free_slot_preflight"].includes(r.reason)||
+       !validCash(r.required_cash)||!validCash(r.available_cash)||
+       r.estimated_sale_proceeds!==undefined&&!validCash(r.estimated_sale_proceeds))))
+   throw Error("Diagnóstico de efectivo no verificable");
   if((track.pause_date!==undefined&&!validDate(track.pause_date))||
      (track.pause_reason!==undefined&&![null,"missing_ohlc","unreconciled_session","expired_open"].includes(track.pause_reason)))
    throw Error("Pausa de la cartera no verificable");
@@ -433,7 +443,7 @@ function verifyLiveSignals(doc){
       !Number.isSafeInteger(track.undated)||track.undated<0||
       track.holdings.some(t=>!validSignalTicker(t))||track.orders.some(o=>!validSignalTicker(o.ticker)||
        !["buy","sell","rebalance"].includes(o.action)||!signalDate(o.decision_session)||
-       o.decision_session>=day||o.target_session!==day||!validPrice(o.limit_price)||
+       o.decision_session>=day||o.target_session!==day||!validPrice(o.limit_price)||!validFunding(o)||
        !(o.target_weight===null||Number.isFinite(o.target_weight)&&o.target_weight>=0&&o.target_weight<=1)))
     throw Error("Plan de apertura no verificable");
   }
@@ -453,11 +463,18 @@ function renderSignalRows(rows,currency,executed){
     row.action==="hold"?"Posición abierta sin orden pendiente":
     (row.decision_session?"Señal del "+shortPaperDate(row.decision_session)+" · ":"")+
     (row.target_session?"Apertura prevista del "+shortPaperDate(row.target_session):"Orden pendiente en el diario");
+   const funding=executed?"":({
+    cash_reserved:"Efectivo reservado al cierre",
+    conditional_on_sales:"Condicionada a ventas o liquidez efectiva",
+    rebalance_cash:"Objetivo de rebalanceo · dimensionado tras ventas",
+    available_at_execution:"Dimensionado con efectivo disponible al ejecutar"
+   })[row.funding]||"";
    const value=executed?money(row.price):row.limit_price!==null?money(row.limit_price):
+    Number.isFinite(row.estimated_budget)?money(row.estimated_budget):
     row.target_weight!==null?percent.format(row.target_weight):
     row.action==="hold"?"—":"Por determinar";
    return '<tr><th scope="row">'+esc(row.ticker)+'</th><td><strong class="audit-'+esc(row.action)+'">'+esc(label)+'</strong><small>'+
-    esc(timing)+'</small></td><td>'+esc(value)+'</td></tr>';
+    esc(timing)+(funding?' · '+esc(funding):'')+'</small></td><td>'+esc(value)+'</td></tr>';
   }).join("")+'</tbody></table>';
 }
 function openingPlanDay(){
@@ -470,6 +487,20 @@ function openingPlanOptions(){
  const selected=openingPlanDay();
  return Object.keys(signalFeed?.opening_plans||{}).sort().reverse().map(day=>
   '<option value="'+esc(day)+'"'+(day===selected?' selected':'')+'>'+esc(shortPaperDate(day))+'</option>').join("");
+}
+function cashDecisionsHTML(track,day,previous){
+ const rows=(track.cash_decisions||[]).filter(r=>r.stage==="execution"?r.date===day:r.date===previous);
+ if(!rows.length)return "";
+ const money=n=>new Intl.NumberFormat("es-ES",{style:"currency",currency:track.currency||"USD",currencyDisplay:"code"}).format(n);
+ const label={insufficient_cash:"Efectivo insuficiente al ejecutar",
+  insufficient_cash_preflight:"Efectivo insuficiente antes de ordenar",
+  below_minimum_notional:"Importe inferior al mínimo",
+  below_minimum_notional_preflight:"Importe inferior al mínimo antes de ordenar",
+  no_verified_sale_to_free_slot_preflight:"Sin venta verificable para liberar posición"};
+ return '<h4>Señales descartadas y órdenes no ejecutadas</h4><table class="midas-signal-table"><thead><tr><th>Activo</th><th>Motivo</th><th>Necesario</th><th>Efectivo disponible</th></tr></thead><tbody>'+
+  rows.map(r=>'<tr><th scope="row">'+esc(r.ticker)+'</th><td>'+esc(r.stage==="preflight"?"Señal descartada":"Orden rechazada")+'<small>'+esc(label[r.reason]||r.reason)+
+    (r.estimated_sale_proceeds>0?' · Ventas estimadas: '+esc(money(r.estimated_sale_proceeds)):'')+
+    '</small></td><td>'+esc(money(r.required_cash))+'</td><td>'+esc(money(r.available_cash))+'</td></tr>').join("")+'</tbody></table>';
 }
 function openingPlanContent(track){
  const day=openingPlanDay(), plan=signalFeed.opening_plans[day];
@@ -493,6 +524,7 @@ function openingPlanContent(track){
    !note&&!entry?.undated?'<p class="monitoring-explanation">Sin órdenes previstas para esta apertura.</p>':"")+
   (signalSlot==="IL-042"&&entry?.orders.length?'<p class="monitoring-explanation">TimesFM diario prevé cerrar al final de la sesión las posiciones que consiga abrir.</p>':"")+
   (entry?.undated?'<p class="monitoring-explanation">Hay órdenes pendientes sin una fecha de ejecución verificable para esta apertura.</p>':"")+
+  cashDecisionsHTML(track,day,plan.previous_session)+
   (entry?.holdings.length&&!["archived","unavailable"].includes(entry.status)?
    '<details class="midas-signal-holdings"><summary>Posiciones del diario sin orden pendiente · '+entry.holdings.length+'</summary>'+
    renderSignalRows(entry.holdings.map(ticker=>({ticker,action:"hold",limit_price:null,target_weight:null})),

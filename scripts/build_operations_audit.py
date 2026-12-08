@@ -532,13 +532,21 @@ def pending_signals(book):
     pending = book.get("pending")
     output = []
 
-    def add(ticker, action, order, *, weight=None):
+    def add(ticker, action, order, *, weight=None, funding=None):
         if not clean_ticker(ticker) or action not in ("buy", "sell", "rebalance", "hold"):
             return
-        output.append({"ticker": ticker, "action": action,
-                       "decision_session": date(order.get("signal_date") or order.get("asof")),
-                       "target_session": date(order.get("expected_fill_session")),
-                       "limit_price": number(order.get("limit_price")), "target_weight": weight})
+        row = {"ticker": ticker, "action": action,
+               "decision_session": date(order.get("signal_date") or order.get("asof")),
+               "target_session": date(order.get("expected_fill_session")),
+               "limit_price": number(order.get("limit_price")), "target_weight": weight}
+        preflight = order.get("cash_preflight")
+        if (action == "buy" and isinstance(preflight, dict)
+                and preflight.get("mode") in ("cash_reserved", "conditional_on_sales")
+                and number(preflight.get("estimated_budget")) is not None):
+            row.update(funding=preflight["mode"], estimated_budget=float(preflight["estimated_budget"]))
+        elif funding:
+            row["funding"] = funding
+        output.append(row)
 
     if isinstance(pending, dict) and isinstance(pending.get("target_weights"), dict):
         targets = {t: w for t, w in pending["target_weights"].items()
@@ -546,10 +554,12 @@ def pending_signals(book):
         for ticker in sorted(positions - targets.keys()):
             add(ticker, "sell", pending, weight=0)
         for ticker, weight in sorted(targets.items()):
-            add(ticker, "rebalance" if ticker in positions else "buy", pending, weight=weight)
+            add(ticker, "rebalance" if ticker in positions else "buy", pending, weight=weight,
+                funding="rebalance_cash")
     elif isinstance(pending, dict) and ("buys" in pending or "sells" in pending):
         for ticker, order in sorted(pending.get("buys", {}).items()):
-            add(ticker, "buy", order if isinstance(order, dict) else pending)
+            add(ticker, "buy", order if isinstance(order, dict) else pending,
+                funding="conditional_on_sales" if pending.get("sells") else "available_at_execution")
         for ticker in sorted(pending.get("sells", [])):
             add(ticker, "sell", pending)
     elif isinstance(pending, dict):
@@ -797,6 +807,33 @@ def buy_dip_universe(book, *, read_review=read):
     }
 
 
+def cash_decisions(book):
+    """Read actual ledger diagnostics, including same-day rejections before NAV mark.
+
+    A discarded signal or an unfilled order is never an execution.
+    """
+    reasons = {"insufficient_cash", "below_minimum_notional",
+               "insufficient_cash_preflight", "below_minimum_notional_preflight",
+               "no_verified_sale_to_free_slot_preflight"}
+    rows = []
+    for event in book.get("events", []):
+        if (not isinstance(event, dict) or event.get("type") not in ("signal_discarded", "unfilled")
+                or event.get("side") != "buy" or event.get("reason") not in reasons
+                or not date(event.get("date")) or not clean_ticker(event.get("ticker"))):
+            continue
+        required, available = event.get("required_cash"), event.get("available_cash")
+        if any(type(x) not in (int, float) or not 0 <= x < 10**8 for x in (required, available)):
+            continue
+        row = {"date": event["date"], "ticker": event["ticker"], "reason": event["reason"],
+               "stage": "preflight" if event["type"] == "signal_discarded" else "execution",
+               "required_cash": required, "available_cash": available}
+        estimate = event.get("estimated_sale_proceeds")
+        if type(estimate) in (int, float) and 0 <= estimate < 10**8:
+            row["estimated_sale_proceeds"] = estimate
+        rows.append(row)
+    return rows[-512:]
+
+
 def live_book(original, book, source, parent, key=None):
     latest = date(original.get("last_session"))
     base = {"label": original["label"], "currency": original.get("currency"),
@@ -829,6 +866,7 @@ def live_book(original, book, source, parent, key=None):
             "pause_reason": pause_reason if pause_reason in
             ("missing_ohlc", "unreconciled_session", "expired_open") else None,
             "executions": executions,
+            **({"cash_decisions": cash_decisions(book)} if source == "classic_sp500_state/ledger.json" else {}),
             "analysis": analysis_trace(book, source, parent, key),
             "analysis_coverage": analysis_coverage(book, source, parent, key or "", decision)}
 

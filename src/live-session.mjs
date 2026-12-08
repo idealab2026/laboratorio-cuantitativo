@@ -365,6 +365,17 @@ export function buildIndividualTimelineRows(session, lanes, context={}, now=Date
     }else if(entry.group==="ML semanal · legado")
       activity={text:"ML legado · sin control intradía",tone:"waiting",
         sub:"Sin flujo diario en el calendario"};
+    // Cash decisions are dated ledger events, not inferred from a zero fill count.
+    if(lane&&Array.isArray(track?.cash_decisions)){
+      const failed=track.cash_decisions.filter(r=>r.stage==="execution"&&r.date===session.date&&r.reason==="insufficient_cash");
+      const discarded=track.cash_decisions.filter(r=>r.stage==="preflight"&&r.date===doc.previous_session);
+      const note=failed.length?failed.length+" compras rechazadas · efectivo insuficiente ("+failed.map(r=>r.ticker).join(", ")+")":
+        discarded.length?discarded.length+" señales descartadas antes de ordenar":"";
+      if(note){
+        if(lane.fills_count===0||lane.planned===0)activity={text:note,tone:failed.length?"failure":"waiting",sub:activity.sub||""};
+        else activity={...activity,sub:[activity.sub,note].filter(Boolean).join(" · ")};
+      }
+    }
     const last=isGS?book?.last_session:isDebate?context.debate?.last_session:track?.session;
     const mark=last===session.date?"Cierre de hoy registrado"+(track?.status==="paused"?" · entradas pausadas":""):
       typeof last==="string"&&datePattern.test(last)?"Últ. cierre "+last.slice(8,10)+"/"+last.slice(5,7):"Cierre no acreditado";

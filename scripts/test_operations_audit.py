@@ -124,6 +124,25 @@ class OperationsAuditTests(unittest.TestCase):
         self.assertEqual(signals["KEEP"]["action"], "hold")
         self.assertIsNone(signals["KEEP"]["decision_session"])
 
+    def test_cash_diagnostics_are_dated_and_separate_from_fills(self):
+        from build_operations_audit import cash_decisions
+        book = {"events": [
+            {"date":"2026-12-08","type":"unfilled","side":"buy","ticker":"CBOE",
+             "reason":"insufficient_cash","required_cash":15464,"available_cash":15258},
+            {"date":"2026-12-08","type":"signal_discarded","side":"buy","ticker":"REGN",
+             "reason":"insufficient_cash_preflight","required_cash":15464,"available_cash":0,
+             "estimated_sale_proceeds":0},
+            {"date":"2026-12-08","type":"buy","side":"buy","ticker":"SPY",
+             "required_cash":10,"available_cash":20}],
+            "pending":{"MSFT":{"side":"buy","signal_date":"2026-12-08","cash_preflight":{
+                 "mode":"conditional_on_sales","allocation_count":2,"estimated_budget":15000}}}}
+        rows = cash_decisions(book)
+        self.assertEqual([(r["ticker"],r["stage"]) for r in rows],
+                         [("CBOE","execution"),("REGN","preflight")])
+        signal = pending_signals(book)[0]
+        self.assertEqual(signal["funding"], "conditional_on_sales")
+        self.assertEqual(signal["estimated_budget"], 15000)
+
     def test_paused_book_keeps_its_signal_date_when_peers_advance(self):
         book = {"equity": [{"date": "2026-11-04"}], "last_signal_session": "2026-10-30",
                 "paused_missing_quotes": {"date": "2026-11-06", "reason": "unreconciled_session"}}
