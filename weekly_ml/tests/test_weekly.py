@@ -285,7 +285,7 @@ class WeeklyForecastWindowTests(unittest.TestCase):
 
 
 class WeeklyRunnerIdempotencyTests(unittest.TestCase):
-    def test_failed_ledger_or_late_model_never_publishes_new_forecast(self):
+    def test_late_model_never_publishes_and_valid_forecast_preserves_archived_ledger(self):
         config = {"schema_version": 1, "calendar": "XNYS", "currency": "USD",
                   "universe_file": "weekly_ml/universe.json", "models": ["lgbm_return"],
                   "version": "test", "paper_policy": {}}
@@ -307,22 +307,26 @@ class WeeklyRunnerIdempotencyTests(unittest.TestCase):
                  patch.object(weekly_runner, "evaluate", return_value={"evaluated_at_session": "2026-11-20"}), \
                  patch.object(weekly_runner, "fit_predict", return_value=({"lgbm_return": {}}, {}, {})), \
                  patch.object(weekly_runner, "_installed_version", return_value="test"), \
-                 patch.object(weekly_runner, "eligible_session", return_value="2026-11-20"), \
-                 patch.object(weekly_runner, "advance", side_effect=ValueError("blocked ledger")):
-                with self.assertRaisesRegex(ValueError, "blocked ledger"):
-                    weekly_runner.run(config_path, out)
-                self.assertFalse(forecast_file.exists())
-                self.assertEqual(json.loads((out / "ledger.json").read_text()), ledger)
-            with patch.object(weekly_runner, "live_panel", return_value=snapshot), \
-                 patch.object(weekly_runner, "build_dataset", return_value=(data, data, {})), \
-                 patch.object(weekly_runner, "evaluate", return_value={"evaluated_at_session": "2026-11-20"}), \
-                 patch.object(weekly_runner, "fit_predict", return_value=({"lgbm_return": {}}, {}, {})), \
-                 patch.object(weekly_runner, "_installed_version", return_value="test"), \
                  patch.object(weekly_runner, "eligible_session", side_effect=ValueError("opening already passed")):
                 with self.assertRaisesRegex(ValueError, "opening already passed"):
                     weekly_runner.run(config_path, out)
                 self.assertFalse(forecast_file.exists())
                 self.assertEqual(json.loads((out / "ledger.json").read_text()), ledger)
+            archived_bytes = (out / "ledger.json").read_bytes()
+            with patch.object(weekly_runner, "live_panel", return_value=snapshot), \
+                 patch.object(weekly_runner, "build_dataset", return_value=(data, data, {})), \
+                 patch.object(weekly_runner, "evaluate", return_value={"evaluated_at_session": "2026-11-20"}), \
+                 patch.object(weekly_runner, "fit_predict", return_value=({"lgbm_return": {}}, {}, {})), \
+                 patch.object(weekly_runner, "_installed_version", return_value="test"), \
+                 patch.object(weekly_runner, "eligible_session", return_value="2026-11-20"):
+                result = weekly_runner.run(config_path, out)
+                self.assertEqual(result["execution_policy"], "forward_observed_paper_only")
+                self.assertEqual(result["legacy_settlement"], "archived")
+                self.assertTrue(forecast_file.exists())
+                self.assertEqual((out / "ledger.json").read_bytes(), archived_bytes)
+                backup = weekly_runner.run(config_path, out)
+                self.assertEqual(backup["status"], "already_recorded")
+                self.assertEqual((out / "ledger.json").read_bytes(), archived_bytes)
 
     def test_backup_does_not_recompute_a_frozen_weekly_forecast(self):
         with tempfile.TemporaryDirectory() as temporary:

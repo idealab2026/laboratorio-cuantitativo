@@ -15,7 +15,7 @@ import pandas as pd
 
 from data import build_dataset, live_panel, eligible_session
 from models import fit_predict
-from paper import advance, digest
+from paper import digest
 
 
 def _read(path):
@@ -166,23 +166,14 @@ def run(config_path, output_dir, now=None):
         previous = _read(existing[-1])
         if previous.get("config_hash") != digest(config):
             raise ValueError("Forecast previo pertenece a otra configuración")
-        state_path = out / "ledger.json"
-        if not state_path.exists():
-            raise ValueError("Forecast semanal registrado sin ledger")
-        state = _read(state_path)
-        if state.get("config_hash") != digest(config) or state.get("last_session") != asof:
-            raise ValueError("Ledger semanal desalineado con forecast ya registrado")
-        if state.get("forecast_hash") != digest(previous):
-            raise ValueError("Ledger semanal apunta a otro forecast")
+        if previous.get("asof") != asof:
+            raise ValueError("Fecha de forecast semanal desalineada")
+        # The historical deferred book is frozen. A new signal must not
+        # depend on updating or liquidating that archival portfolio.
         return {"status": "already_recorded", "session": asof, "changed": False}
 
     labelled, live, feature_exclusions = build_dataset(panel, sectors, usable, asof)
     input_digest = _frame_digest(labelled, live)
-
-    state_path = out / "ledger.json"
-    state = _read(state_path) if state_path.exists() else None
-    if state is not None and state.get("config_hash") != digest(config):
-        raise ValueError("Ledger semanal pertenece a otra configuración")
 
     if existing:
         previous = _read(existing[-1])
@@ -233,18 +224,20 @@ def run(config_path, output_dir, now=None):
     # persist a freshly computed signal once its prospective window has passed.
     if eligible_session(now) != asof:
         raise ValueError("La ventana prospectiva del forecast ya no está disponible")
-    # Compute both artifacts before writing: a rejected ledger transition must
-    # never leave a forecast that causes retries to mistake the run for complete.
-    state, _ = advance(config, panel, forecast, state)
+    # As of 2026-12-08, only the prospective daily accounting engine may
+    # execute this forecast. Never settle or update the deferred weekly book.
+    # Historical OHLC remains admissible for model training/evaluation only.
+    if set(predictions) != set(config["models"]):
+        raise ValueError("Forecast semanal incompleto")
     _write(forecast_dir / (asof + ".json"), forecast)
-    _write(state_path, state)
     return {
         "status": "forecast_recorded",
         "session": asof,
         "configured_universe": len(sectors),
         "live_tickers": len(live),
         "models": list(predictions),
-        "paper_tracks": len(state["strategies"]),
+        "execution_policy": "forward_observed_paper_only",
+        "legacy_settlement": "archived",
         "changed": True,
     }
 

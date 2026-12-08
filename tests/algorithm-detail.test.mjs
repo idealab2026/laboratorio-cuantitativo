@@ -98,7 +98,7 @@ test("Independent institutional campaign cannot override the original IL-012 or 
  assert.strictEqual(economicRecordFor("IL-012",{feed:syntheticFeed,original}),original.bySlot.get("IL-012"));
  // Do not display another campaign even temporarily while original data loads.
  assert.equal(economicRecordFor("IL-012",{feed:syntheticFeed}),null);
- const active=Array.from({length:35},(_,i)=>"IL-"+String(i+10).padStart(3,"0"));
+ const active=Array.from({length:35},(_,i)=>i+10).filter(n=>n<28||n>36).map(n=>"IL-"+String(n).padStart(3,"0"));
  const rows=active.map(id=>({id,record:economicRecordFor(id,{feed,original})}));
  const expected=paperLeaderboard(active.map(id=>({id,record:original.bySlot.get(id)||null})));
  assert.equal(paperLeaderboard(rows).id,expected.id);
@@ -733,8 +733,8 @@ test("Three lifecycle cohorts exhaust the 64 validated slots with no overlap",as
  verifyFullRoster(roster);
  const all=roster.entries.map(e=>({id:e.slot,record:null,group:e.group}));
  const parts=partitionCompetitionRows([...all,...candidates.candidates.map(e=>({id:e.id,candidate:e,group:e.group}))]);
- assert.equal(parts.active.length,35);
- assert.equal(parts.obsolete.length,13);
+ assert.equal(parts.active.length,26);
+ assert.equal(parts.obsolete.length,22);
  assert.equal(parts.development.length,19);
  assert.equal(parts.development.filter(r=>r.candidate).length,3);
  assert.equal(parts.active.length+parts.obsolete.length+parts.development.length,67);
@@ -746,6 +746,8 @@ test("Three lifecycle cohorts exhaust the 64 validated slots with no overlap",as
  assert.equal(parts.development[15].id,"IL-064");
  assert.equal(parts.development[16].id,"IL-R001");
  assert.equal(parts.development[18].id,"IL-R003");
+ for(let n=28;n<=36;n++)assert.equal(strategyCompetitionPhase("IL-"+String(n).padStart(3,"0")),"obsolete");
+ assert.equal(strategyCompetitionPhase("IL-027"),"active");
  assert.equal(strategyCompetitionPhase("IL-037"),"active");
  assert.equal(strategyCompetitionPhase("IL-044"),"active");
  assert.equal(strategyCompetitionPhase("IL-045"),"obsolete");
@@ -1059,7 +1061,7 @@ test("manual trading refresh gives a visible outcome even if the published snaps
   tradingRoomActive:()=>true,liveSessionActive:()=>true,
   fetch:async(path,opts)=>{assert.equal(path,"./data/execution-signals.json");assert.equal(opts.cache,"no-store");
    return {ok:true,json:async()=>same};},
-  verifyLiveSignals:doc=>doc,
+  verifyLiveSignals:doc=>doc,activeSignalsOnly:doc=>doc,
   paintTradingRoom:()=>paints.push("room"),
   paintTradingRefresh:()=>paints.push("refresh"),
   paintLiveSession:()=>paints.push("live"),
@@ -1512,4 +1514,27 @@ test("The trading room owns all six tabs and legacy monitoring bookmarks resolve
  assert.match(site,/url\.searchParams\.set\("view","trading"\);url\.searchParams\.set\("panel",value\)/);
  assert.match(site,/const liveSessionActive=\(\)=>state\.view==="monitoring"&&state\.monitoringTab==="today"/);
  assert.match(site,/const dailyHistoryActive=\(\)=>state\.view==="monitoring"&&state\.monitoringTab==="daily"/);
+});
+
+
+test("Deferred weekly archive is excluded from active signals and terminal without losing historical transport",async()=>{
+ const {runInNewContext}=await import("node:vm");
+ const {strategyCompetitionPhase}=await import("../src/competition-roster.mjs");
+ const block=source.slice(source.indexOf("function activeSignalsOnly(doc)"),source.indexOf("const validSignalTicker="));
+ const ctx={strategyCompetitionPhase};
+ runInNewContext(block+";this.filter=activeSignalsOnly;",ctx);
+ const entries=Array.from({length:35},(_,i)=>["IL-"+String(i+10).padStart(3,"0"),{label:"Book"}]);
+ const tracks=Object.fromEntries(entries);
+ const raw={tracks,opening_plans:{"2026-12-08":{tracks}}};
+ const current=ctx.filter(raw);
+ assert.equal(Object.keys(raw.tracks).length,35);
+ assert.equal(Object.keys(current.tracks).length,26);
+ assert.equal(Object.keys(current.opening_plans["2026-12-08"].tracks).length,26);
+ for(let n=28;n<=36;n++){
+  const id="IL-"+String(n).padStart(3,"0");
+  assert.ok(raw.tracks[id]);assert.equal(current.tracks[id],undefined);
+ }
+ assert.match(source,/activeSignalsOnly\(verifyLiveSignals\(await response\.json\(\)\)\)/);
+ assert.match(source,/first:19,last:27/);
+ assert.match(source,/Archivo · liquidación diferida retirada/);
 });
