@@ -424,8 +424,8 @@
       "partial": 50
     },
     "charts": {
-      "populated_review_pending": 16,
-      "partial": 14
+      "populated_review_pending": 17,
+      "partial": 13
     }
   },
   "gates": {
@@ -1269,8 +1269,9 @@
         "BPA"
       ],
       "status": "partial",
-      "note": "MUSD. EBITDA operativo = EBIT+D&A; impuesto operativo normalizado no equivale a gasto fiscal GAAP. Completar P&L sin inventar beneficios netos.",
-      "row_count": 15
+      "note": "MUSD. EBITDA operativo = EBIT+D&A. Bruto 2031 según margen terminal QA11; no interpolación anual sin hipótesis. Impuesto operativo normalizado no equivale a gasto GAAP. Intereses P&L, beneficio neto y BPA quedan N/D: modelo no proyecta esos estados contables completos.",
+      "row_count": 15,
+      "updated_in": "author_review_2026-12-08"
     },
     {
       "id": "projected_cash_balance",
@@ -1290,8 +1291,9 @@
         "Acciones diluidas"
       ],
       "status": "partial",
-      "note": "MUSD y millones de acciones; FCFF económico no cash FCF reportado. Las filas de capital son las de ledger congelado. Completar denominador diluido y estados proyectados.",
-      "row_count": 15
+      "note": "MUSD y millones de acciones. FCFF económico, no CFO ni cash FCF contable. Las acciones son ordinarias al cierre del ledger, NO medias diluidas GAAP. Derechos de opciones/convertible tratados en puente terminal. No inventar CFO, EPS diluido ni estados contables completos.",
+      "row_count": 15,
+      "updated_in": "author_review_2026-12-08"
     },
     {
       "id": "scenario_comparison",
@@ -1496,7 +1498,8 @@
       ],
       "status": "populated_review_pending",
       "note": "Historial de actualizaciones exclusivamente al final.",
-      "row_count": 3
+      "row_count": 4,
+      "updated_in": "author_review_2026-12-08"
     },
     {
       "id": "industry_history",
@@ -1642,8 +1645,9 @@
         "Fuente"
       ],
       "status": "partial",
-      "note": "MUSD salvo precio, BPA y múltiplos. Los EV históricos son proxies con saldos de cierre; no son pruebas point-in-time. El TTM de los pares utiliza EV de balance con precio de referencia del 04/12/2026; LFMD no incluye el efecto posterior del préstamo de noviembre. Cash FCF de pares e IDC normalizado de HIMS no constituyen una muestra homogénea. No se calcula media de múltiplos incompatibles. BPA y PER y fila TTM propia pendientes de conciliación. Fuente: research/hims/2026-12-08/model/qa10/basis/history_inputs.json y peer_ttm_comparison.json; control normalizado del modelo.",
-      "row_count": 9
+      "note": "MUSD salvo precio, BPA y múltiplos. PER histórico = precio cierre / BPA diluido publicado si positivo; no prueba point-in-time. EV proxy de balance/fechas mixtas. Histórico HIMS IDC normalizado y TTM cash FCF no son el mismo denominador; no usar media de ambos ni pares como benchmark seleccionado. LFMD no incluye préstamo posterior de noviembre. N/M para denominadores negativos. No se recalibra QA11.",
+      "row_count": 10,
+      "updated_in": "author_review_2026-12-08"
     },
     {
       "id": "multiple_valuation",
@@ -1701,8 +1705,9 @@
         "Supuestos fijos"
       ],
       "status": "partial",
-      "note": "Matriz WACC/g completa del control Bear; controles de financiación, madurez, margen e inversión del modelo seleccionado. No financiado ≠ precio cero automático. Pendientes cuadrículas equivalentes Base/Bull y cruce múltiplo × FCF terminal con puente de derechos por celda.",
-      "row_count": 52
+      "note": "Conserva DCF Bear y sensibilidades de continuidad. Añade 27 celdas estáticas IDC FCF×múltiplo, ±20% por escenario; no reconstruye financiación ni pronostica probabilidades. Derechos por bisección con principal ya deducido y prima intrínseca. Celdas centrales coinciden con QA11 dentro del redondeo de los operandos (≤0,00002 USD). No financiado ≠ precio cero automático. DCF Base/Bull se conserva como control; cuadrículas adicionales DCF no regeneradas.",
+      "row_count": 79,
+      "updated_in": "author_review_2026-12-08"
     },
     {
       "id": "input_registry",
@@ -1720,9 +1725,9 @@
         "Limitación"
       ],
       "status": "partial",
-      "note": "Muestra del registro de nuevos inputs: 468 identificadores de histórico, extracción y retornos en historical_extension_inputs.json (registry). El inventario previo QA12 y los workpapers QA11 permanecen sin alteración. No equivale al mapa de cada literal y cada dependencia de la tesis; quedan pendientes registro exhaustivo del modelo, cambios de perímetro y conciliación independiente.",
+      "note": "Registro de 468 inputs nuevos del histórico y retornos en historical_extension_inputs.json (registry). Registro complementario de 289 operandos numéricos de los dos JSON de configuración congelada en model_operand_registry.json. Cada input retiene puntero y valor sin redondeo. La tabla es muestra; el anexo no pretende capturar cada literal de código o dependencia de todas las salidas. Se preserva inventario QA12 y no se cambian supuestos.",
       "row_count": 35,
-      "updated_in": "historical_extension"
+      "updated_in": "author_review_2026-12-08"
     },
     {
       "id": "formula_registry",
@@ -1929,8 +1934,9 @@
       "subsection": "Proyecciones financieras a cinco años",
       "title": "Proyección de ingresos, márgenes y FCF por escenario a cinco años",
       "format": "Líneas por escenario",
-      "note": "Panel de ventas; faltan paneles de margen y FCF en el render institucional.",
-      "status": "partial"
+      "note": "Tres paneles: ingresos, margen EBIT y FCFF económico de escenarios congelados QA11 (Bear continuidad). FCFF no FCF caja reportado. Las trayectorias dependen de financiación, margen, inversión y dilución; no son probabilidades.",
+      "status": "populated_review_pending",
+      "updated_in": "author_review_2026-12-08"
     },
     {
       "id": "scenario_targets",
@@ -2035,7 +2041,8 @@
       "subsection": "Análisis de sensibilidad",
       "title": "Sensibilidad de la valoración a las hipótesis y al múltiplo de salida",
       "status": "partial",
-      "note": "Cuadrícula 3×3 del control DCF Bear QA11, a 31/12/2031. No es el precio del escenario seleccionado por múltiplos; otras matrices pendientes."
+      "note": "Se preserva panel 3×3 DCF Bear; 27 celdas IDC estáticas ±20% del flujo y múltiplo, bisección derechos y centro QA11 conservado. No se recalculan rutas de capital ni cuadrículas DCF Base/Bull.",
+      "updated_in": "author_review_2026-12-08"
     },
     {
       "id": "relative_total_return",
@@ -2146,8 +2153,8 @@
     "No publication authorization for changed edition. Existing QA12 source, model and prior approval untouched.",
     "Mapped source ranges exhaust all lines; editorial cover/headings replaced, targeted prose adaptations reuse previously published editorial presentation. No independent review of content equivalence.",
     "Tables marked populated are author-populated, not verified or certified; partial/blocked/pending explicitly open.",
-    "Review HTML includes new authored SVGs and historical figure references. Institutional web/PDF migration, preservation of existing SVGs and full numerical evidence registry remain pending.",
-    "Historical alpha requires verified total-return series. Do not infer it from targets.",
+    "Review HTML includes author SVGs and restored prior figures; institutional web/PDF migration, visual and numeric evidence verification remain pending.",
+    "Historical alpha calculated using rounded monthly secondary total returns; independent series validation remains pending. Do not infer persistence or future alpha.",
     "Management comparisons not yet complete for all competitors/roles, dates, pay, ownership, performance and prior-company diligence.",
     "The extracted historical data are derived from existing author workpapers, not a new independent reread of the entire corpus.",
     "Segunda iteración: cuadros de financiación, múltiplos, puente IDC, DCF, sensibilidades y tres visualizaciones incorporados; tres SVG del expediente previo restaurados. No implica revisión independiente ni cobertura completa."
@@ -2176,5 +2183,30 @@
     "peer_compensation_rows": 14,
     "arithmetic_checks": true,
     "limitations": "No independent review; disclosure and fiscal calendar differences."
+  },
+  "quantitative_extension": {
+    "model_operand_count": 289,
+    "terminal_sensitivity_cells": 27,
+    "central_reconciliation": [
+      {
+        "scenario": "Bear",
+        "computed": 1.5372493086891046,
+        "expected": 1.5372492262158297,
+        "difference": 8.247327487609368e-8
+      },
+      {
+        "scenario": "Base",
+        "computed": 13.765476014108799,
+        "expected": 13.765475921153598,
+        "difference": 9.295520086993747e-8
+      },
+      {
+        "scenario": "Bull",
+        "computed": 46.43403953035424,
+        "expected": 46.43403937520034,
+        "difference": 1.5515389861775475e-7
+      }
+    ],
+    "scope": "static terminal sensitivity, not a financing-path test"
   }
 }
