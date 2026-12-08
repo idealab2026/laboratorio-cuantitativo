@@ -38,6 +38,21 @@ LEXICAL_MASKS = (
 )
 
 
+def load_thesis_framework() -> dict[str, Any]:
+    """Read the exact catalogue used by the portal, without executing JS."""
+    path = Path(__file__).resolve().parents[1] / "src/thesis-report.mjs"
+    match = re.search(r"export const THESIS_FRAMEWORK = Object\.freeze\((\{[\s\S]*?\})\);", path.read_text(encoding="utf-8"))
+    if not match:
+        raise ValueError("Missing canonical thesis framework")
+    framework = json.loads(match.group(1))
+    sections, charts = framework["sections"], framework["charts"]
+    section_ids = [item[0] for item in sections]
+    chart_ids = [item[0] for item in charts]
+    if not framework["version"] or len(set(section_ids)) != len(section_ids) or len(set(chart_ids)) != len(chart_ids) or not charts or any(item[1] not in section_ids for item in charts):
+        raise ValueError("Invalid canonical thesis framework")
+    return framework
+
+
 def sha256_bytes(value: bytes) -> str:
     return hashlib.sha256(value).hexdigest()
 
@@ -301,6 +316,35 @@ class Audit:
             if extract_numeric_tokens(line) and covered[line_no] != 1:
                 self.fail(ticker, f"line {line_no}: numeric coverage count {covered[line_no]}, expected 1")
 
+    def framework_coverage(self, ticker: str, coverage: Any) -> None:
+        """Check the G05 declaration; the independent reviewer verifies the actual renders."""
+        framework = load_thesis_framework()
+        if not isinstance(coverage, dict) or coverage.get("version") != framework["version"]:
+            self.fail(ticker, "G05: missing or mismatched framework_coverage version")
+            return
+        if coverage.get("sections") != [section[0] for section in framework["sections"]]:
+            self.fail(ticker, "G05: required thesis chapters absent or out of order")
+        charts = coverage.get("charts")
+        expected = [chart[0] for chart in framework["charts"]]
+        if not isinstance(charts, list) or [chart.get("id") for chart in charts if isinstance(chart, dict)] != expected or any(not isinstance(chart, dict) for chart in charts):
+            self.fail(ticker, "G05: required chart catalogue missing, duplicated or out of order")
+            return
+        def evidence(value: Any) -> bool:
+            return isinstance(value, list) and bool(value) and all(_nonempty(item) for item in value)
+        for chart in charts:
+            cid = chart["id"]
+            if chart.get("status") == "rendered":
+                if not all(_nonempty(chart.get(key)) for key in ("web_locator", "pdf_locator")) or not evidence(chart.get("source_refs")):
+                    self.fail(ticker, f"G05: chart {cid} requires web/PDF locators and data references")
+            elif chart.get("status") == "owner_exception":
+                approval = chart.get("owner_approval")
+                if not _nonempty(chart.get("reason")) or not _nonempty(approval) or not evidence(chart.get("source_refs")):
+                    self.fail(ticker, f"G05: chart {cid} exception requires express owner authorization and evidence")
+                elif not re.fullmatch(r"https://[^\s]+", approval):
+                    self.path(approval.split("#", 1)[0], ticker)
+            else:
+                self.fail(ticker, f"G05: required chart {cid} unresolved; no certification")
+
     def quality(self, ticker: str, source: str, quality: Any, registry_hash: str, coverage_hash: str) -> None:
         if not isinstance(quality, dict):
             self.fail(ticker, "quality review must be an object")
@@ -313,6 +357,7 @@ class Audit:
         ):
             if quality.get(key) != expected:
                 self.fail(ticker, f"quality review {key} mismatch")
+        self.framework_coverage(ticker, quality.get("framework_coverage"))
         author = quality.get("report_author")
         if not _nonempty(author):
             self.fail(ticker, "quality review requires report_author")
