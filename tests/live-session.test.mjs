@@ -33,10 +33,10 @@ test("Shared capture success and skipped accounting do not certify an algorithm"
     {total_count: 2, workflow_runs: [run, {...run, id: 8, created_at: date + "T02:00:00Z"}]}});
   const live = await readLiveAttempts(session, fetcher);
   assert.deepEqual(live.attempts.map(a => [a.workflow, a.status]), [[capture, "success"], [classic, "unknown"]]);
-  assert.match(renderLiveSession(session, {date, status:"ok", checked:now, ...live}, now), /0 \/ 1/);
+  assert.match(renderLiveSession(session, {date, status:"ok", checked:now, ...live}, now), /Clásicos S&amp;P 500 · Sin confirmar/);
   job.steps[0].conclusion = "success";
   const verified = await readLiveAttempts(session, fetcher);
-  assert.match(renderLiveSession(session, {date, status:"ok", checked:now, ...verified}, now), /1 \/ 1/);
+  assert.match(renderLiveSession(session, {date, status:"ok", checked:now, ...verified}, now), /Clásicos S&amp;P 500 · Completado/);
 });
 
 test("Unavailable and truncated data show the plan without a fabricated execution count", async () => {
@@ -45,28 +45,23 @@ test("Unavailable and truncated data show the plan without a fabricated executio
   await assert.rejects(readLiveAttempts(session, async () => ({ok:true, json:async () =>
     ({total_count:101, workflow_runs:[]})})), /Incomplete/);
   const html = renderLiveSession(session, {date, status:"error"}, now);
-  assert.match(html, /algoritmos previstos/);
+  assert.match(html, /data-session-algorithm="IL-010"/);
   assert.doesNotMatch(html, /0 \/ 1/);
   assert.match(html, /GitHub no responde/);
 });
 
 
-test("Today's headline explains active cohort versus scheduled and unscheduled strategies", () => {
+test("Today displays only the live chronology, including unscheduled roster rows", () => {
  const now=Date.parse("2026-11-05T14:10:00Z");
  const session=sessionToday(plan,now);
  const sample={date,status:"ok",checked:now,attempts:[],partial:false};
- const html=renderLiveSession(session,sample,now,false,35);
- assert.match(html,/0 \/ 1/);
- assert.match(html,/<strong>35<\/strong> en el catálogo original activo/);
- assert.match(html,/<strong>1<\/strong> con flujo poscierre/);
- assert.match(html,/<strong>34<\/strong> sin flujo poscierre en este calendario/);
- assert.match(html,/class="session-live-cohort"/);
- assert.match(html,/algoritmos del catálogo original con flujos poscierre completados/);
- const withoutRoster=renderLiveSession(session,sample,now,false,null);
- assert.doesNotMatch(withoutRoster,/<strong>35<\/strong> en el catálogo original activo/);
- assert.match(withoutRoster,/comprobando el catálogo activo/);
- const badRoster=renderLiveSession(session,sample,now,false,0);
- assert.doesNotMatch(badRoster,/sin flujo poscierre en este calendario/);
+ const html=renderLiveSession(session,sample,now,false,2,{roster:[
+   {slot:"IL-010",name:"Clásico"},{slot:"IL-028",name:"ML diferido",group:"ML semanal · legado"}]});
+ assert.equal((html.match(/data-session-algorithm="/g)||[]).length,2);
+ assert.match(html,/ML diferido/);
+ assert.match(html,/Sin flujo diario en el calendario/);
+ assert.doesNotMatch(html,/Apertura y seguimiento intradía|Desglose de salidas de precierre|session-live-cohort|session-live-summary/);
+ assert.match(html,/session-live-scroll/);
 });
 
 test("The session count is calculated from the actual slots, not hardcoded at 25", () => {
@@ -75,10 +70,8 @@ test("The session count is calculated from the actual slots, not hardcoded at 25
  const session=sessionToday(many,Date.parse("2026-11-05T14:00:00Z"));
  const now=Date.parse("2026-11-05T14:00:00Z");
  const html=renderLiveSession(session,{date,status:"ok",checked:now,attempts:[],partial:false},now,false,35);
- assert.match(html,/0 \/ 25/);
- assert.match(html,/<strong>35<\/strong> en el catálogo original activo/);
- assert.match(html,/<strong>25<\/strong> con flujo poscierre/);
- assert.match(html,/<strong>10<\/strong> sin flujo poscierre en este calendario/);
+ assert.equal((html.match(/data-session-algorithm="/g)||[]).length,25);
+ assert.doesNotMatch(html,/session-live-cohort|session-live-summary/);
 });
 
 test("Opening orders, observed prices, GS fills and preclose exits are not conflated", () => {
@@ -121,11 +114,11 @@ test("Extra scheduled flows do not inflate original roster or certify validation
  assert.equal(live.attempts[0].status,"unknown");
  const html=renderLiveSession(session,{date,checked:now,status:"ok",...live},now,false,2,
   {roster:[{slot:"IL-010",name:"Clásico"},{slot:"IL-028",name:"ML diferido",group:"ML semanal · legado"}]});
- assert.match(html,/0 \/ 1/);
  assert.match(html,/GS Quant · cierre y señal/);
  assert.match(html,/Debate Alpha · cierre y señal/);
- assert.match(html,/IL-028<\/td><td>ML diferido/);
- assert.match(html,/sin flujo diario en este calendario/);
+ assert.match(html,/data-session-algorithm="IL-028"/);
+ assert.match(html,/ML diferido/);
+ assert.match(html,/Sin flujo diario en el calendario/);
 });
 
 
@@ -205,4 +198,47 @@ test("The timeline keeps the legend with its sticky header and stripes only indi
  const site=readFileSync(new URL("../src/site.mjs",import.meta.url),"utf8");
  assert.match(site,/scrollTop=previousChart\?\.scrollTop\?\?0/);
  assert.match(site,/chart\.scrollTop=scrollTop/);
+});
+
+
+test("Expandable rows show the same session's paper fills, with no synthetic times or duplicate counts",()=>{
+ const now=Date.parse(date+"T14:37:00Z"),session=sessionToday(plan,now);
+ const time=date+"T14:34:00Z";
+ const lane={planned:1,observed:1,status:"native_forward_settled",fills_count:1,holdings_count:0,orders:[],
+  fills:[{ticker:"ABC",side:"buy",observed_at_utc:time,price:25,quantity:4,fee:0.1},
+         {ticker:"OLD",side:"sell",observed_at_utc:"2026-11-04T14:34:00Z",price:30,quantity:1},
+         {ticker:"FUTURE",side:"sell",observed_at_utc:date+"T14:38:00Z",price:30,quantity:1}]};
+ const clock={schema:"midas.operational_clock.v1",session:date,checked_at_utc:time,slots:{"IL-010":lane}};
+ const live={date,checked:now,status:"ok",attempts:[]};
+ const context={clock,signals:{tracks:{"IL-010":{session:date,currency:"USD",executions:[{ticker:"ABC",action:"buy",price:25}]}}}};
+ const html=renderLiveSession(session,live,now,false,1,context);
+ assert.match(html,new RegExp('data-session-detail="'+date+':IL-010"'));
+ assert.match(html,/<summary class="session-live-lane session-row-toggle"/);
+ assert.match(html,/Hora observada \(Madrid\)/);
+ assert.match(html,/Precio \(USD\)/);
+ assert.match(html,/<td>15:34<\/td><th scope="row">ABC<\/th>/);
+ assert.match(html,/<td>4<\/td><td>25<\/td><td>100<\/td>/);
+ assert.equal((html.match(/<th scope="row">ABC<\/th>/g)||[]).length,1);
+ assert.doesNotMatch(html,/\bOLD\b|\bFUTURE\b/);
+ const datedOnly=renderLiveSession(session,live,now,false,1,{...context,clock:null});
+ assert.match(datedOnly,/Diario de la sesión · sin hora individual publicada/);
+ assert.match(datedOnly,/<td>N\/D<\/td><th scope="row">ABC<\/th>/);
+ assert.doesNotMatch(datedOnly,/class="session-live-marker trade"/);
+ const stale=renderLiveSession(session,live,now,false,1,{...context,clock:null,signals:{tracks:{
+  "IL-010":{session:"2026-11-04",currency:"USD",executions:[{ticker:"OLD",action:"buy",price:25}]}}}});
+ assert.doesNotMatch(stale,/scope="row">OLD/);
+ assert.match(stale,/No equivale a cero operaciones/);
+ const empty=renderLiveSession(session,live,now,false,1,{clock:{...clock,slots:{
+  "IL-010":{...lane,fills_count:0,fills:[]}}}});
+ assert.match(empty,/No hay compras ni ventas registradas/);
+});
+
+test("Today's panel excludes the legacy signals block and retains expanded rows across both render paths",async()=>{
+ const {readFileSync}=await import("node:fs");
+ const site=readFileSync(new URL("../src/site.mjs",import.meta.url),"utf8");
+ const monitoring=site.slice(site.indexOf("function monitoring(){"),site.indexOf("function syntheticMonitoring(){"));
+ assert.doesNotMatch(monitoring,/liveSignalsPanel\(|Abrir Sala de trading para filtrar las señales/);
+ assert.match(monitoring,/monitoring-live-status/);
+ assert.match(site,/savedLive\.open\.has\(d\.dataset\.sessionDetail\)/);
+ assert.match(site,/openDetails\.has\(details\.dataset\.sessionDetail\)/);
 });
