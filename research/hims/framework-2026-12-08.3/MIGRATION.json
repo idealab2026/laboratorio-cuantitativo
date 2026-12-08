@@ -2225,6 +2225,12 @@
       "manifest": "FIGURES.json"
     },
     "checks": "Markdown structure and exact asset extraction checked by author; actual browser/PDF preview and independent visual review required",
-    "web_pdf_state": "candidate only; not institutional publication"
+    "web_pdf_state": "candidate only; not institutional publication",
+    "svg_xml_repaired": {
+      "files": 15,
+      "duplicate_attributes": 107,
+      "policy": "Remove duplicate XML attributes keeping last explicit style; no graphical data or labels changed."
+    },
+    "mobile": "viewport=device-width; overflow allowed only within tables and figures"
   }
 }

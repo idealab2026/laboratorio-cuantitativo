@@ -100,7 +100,7 @@ with sync_playwright() as pw:
     mobile.goto((ROOT/"HIMS-review.html").as_uri(),wait_until="load")
     mobile.wait_for_function("document.documentElement.dataset.editorialReady === 'true'")
     mobile_geometry=mobile.evaluate(desktop_js)
-    check("Mobile viewport does not overflow",mobile_geometry["width"]<=mobile_geometry["viewport"]+2 and mobile_geometry["zero"]==0, {k:v for k,v in mobile_geometry.items() if k!="clipped"})
+    check("Mobile viewport does not overflow",mobile_geometry["viewport"]==390 and mobile_geometry["width"]<=mobile_geometry["viewport"]+2 and mobile_geometry["zero"]==0, {k:v for k,v in mobile_geometry.items() if k!="clipped"})
     mobile.screenshot(path=str(OUT/"mobile-cover.png"))
     mobile.close()
     # Print the same HTML, with screen-only wide tables replaced by identical
