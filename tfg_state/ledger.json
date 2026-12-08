@@ -58,7 +58,7 @@
   },
   "first_signal_session": "2026-10-02",
   "forward_book": {
-    "cash": 4843.227382125446,
+    "cash": 4872.993063405445,
     "closed_trade": null,
     "engine": "tfg_ahp_forward_observed_v1",
     "entry_date": "2026-11-30",
@@ -160,9 +160,32 @@
           "view_policy": "midas.xnys_suspension_view.v1",
           "view_sha256": "eee3e8ece2b81944407bb38bdf7094035ee0c97d9d8768f52e12d117c10cc819"
         }
+      },
+      {
+        "date": "2026-12-07",
+        "nav": 96196.49244784437,
+        "recovery_action_reviews": {
+          "AIZ": {
+            "amount": 0.96,
+            "source_url": "https://www.assurant.com/news-insights/news_releases/quarterly-dividend-4Q26"
+          }
+        },
+        "return_pct": -0.4497788307904371,
+        "source_identity": {
+          "effective_sha256": "a21d30222c704b14a1531b5f6a124da348a97f910f1b1c3073e500f99d3711a9",
+          "excluded_provider_rows": [],
+          "hash": "a21d30222c704b14a1531b5f6a124da348a97f910f1b1c3073e500f99d3711a9",
+          "independent_symbols": [],
+          "missing": [],
+          "recovered_bar_methods": {},
+          "revision_hashes": [],
+          "status": "common_raw_primary",
+          "view_policy": "midas.xnys_suspension_view.v1",
+          "view_sha256": "7e5513ac9eba15218e50f63da32bb4bcccf58ef6f2ec652b72d5d6be2f3152ac"
+        }
       }
     ],
-    "last_mark_session": "2026-12-04",
+    "last_mark_session": "2026-12-07",
     "nav_before": 96631.11876400081,
     "operations": [
       {
@@ -382,6 +405,12 @@
         "recovery_source": "verified_historical_action",
         "ticker": "HIG",
         "type": "dividend"
+      },
+      {
+        "amount": 29.76568128,
+        "date": "2026-12-07",
+        "ticker": "AIZ",
+        "type": "dividend"
       }
     ],
     "positions": {
@@ -389,7 +418,7 @@
         "buy_fee": 10.199688520761805,
         "buy_price": 328.9594109344482,
         "cost_basis": 10209.888209282566,
-        "dividends": 0.0,
+        "dividends": 29.76568128,
         "entry_date": "2026-11-30",
         "quantity": 31.005918,
         "raw_open": 328.7950134277344,

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-08T11:31:14.503315+00:00",
+  "generated_at_utc": "2026-12-08T11:31:44.756827+00:00",
   "principle": "Comparar rentabilidad acumulada y riesgo observado; no ordenar carteras con distintas fechas de inicio o supuestos de ejecución.",
   "counts": {
     "paper_with_diary": 18,
@@ -5524,11 +5524,11 @@
       "group": "tfg_demo_adaptado",
       "status": "demo_con_diario",
       "first_session": "2026-10-02",
-      "last_session": "2026-12-04",
+      "last_session": "2026-12-07",
       "initial_capital": 100000.0,
-      "last_equity": 96271.2168718702,
-      "return_pct": -3.728783,
-      "day_return_pct": 0.602583,
+      "last_equity": 96196.49244784437,
+      "return_pct": -3.803508,
+      "day_return_pct": -0.077619,
       "currency": "USD",
       "equity_history": [
         {
@@ -5586,6 +5586,10 @@
         {
           "date": "2026-12-04",
           "nav": 96271.2168718702
+        },
+        {
+          "date": "2026-12-07",
+          "nav": 96196.49244784437
         }
       ],
       "note": "TFG/AHP USD: posiciones paper observadas a la apertura; NAV solo desde cierres exactos verificados; stop semanal ejecutable en próxima apertura. Datos históricos corregidos para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
@@ -5616,10 +5620,10 @@
       "comparison_universe_id": null,
       "comparison_universe_symbols": null,
       "comparison_exclusion_reason": "Impacto de datos históricos corregidos pendiente de revisión individual",
-      "risk_observations": 14,
-      "annualized_volatility_pct": 7.86606,
+      "risk_observations": 15,
+      "annualized_volatility_pct": 7.568164,
       "max_drawdown_pct": -4.741695,
-      "sharpe_0rf": -1.892938
+      "sharpe_0rf": -1.865009
     },
     {
       "id": "capital_cycle_inflection_2026",
