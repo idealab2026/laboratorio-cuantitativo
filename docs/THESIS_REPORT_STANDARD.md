@@ -22,6 +22,37 @@ La cabecera identifica empresa, ticker y fecha. No crear dos tesis sucesivas, un
 
 Los anclajes pueden anteponer `report-` a estos IDs para navegación. No cambiar el título principal de Lectura financiera cuando exista un Sankey: el Sankey es una subsección o figura dentro de ese capítulo. Las especialidades sectoriales se añaden como subsecciones; no sustituyen capítulos ni alteran su orden.
 
+## 1A. Marco común obligatorio · 2026-12-08.1
+
+La lista canónica de epígrafes y gráficas está en `THESIS_FRAMEWORK`, en `src/thesis-report.mjs`, y es la que muestra Metodología en el portal. El propietario es quien puede autorizar cambios. Las tesis existentes no adquieren cumplimiento por adoptar el índice; deben contrastarse individualmente con el catálogo.
+
+| Orden | ID de gráfica | Epígrafe | Gráfica obligatoria |
+|---|---|---|---|
+| 1 | `revenue_mix` | Negocio y ventajas competitivas | Distribución de ingresos por segmentos y geografías |
+| 2 | `competitive_position` | Mercado y competidores | Cuotas de mercado y comparativa de competidores |
+| 3 | `income_sankey` | Lectura financiera | Diagrama Sankey de la cuenta de resultados |
+| 4 | `revenue_growth` | Lectura financiera | Evolución de ingresos y crecimiento interanual |
+| 5 | `profit_margins` | Lectura financiera | Evolución de beneficios y márgenes bruto, EBITDA, EBIT y neto |
+| 6 | `cash_conversion` | Lectura financiera | Flujo operativo, CapEx, FCF de caja y FCF normalizado |
+| 7 | `per_share` | Lectura financiera | Evolución del BPA y FCF por acción |
+| 8 | `roic_reinvestment` | Lectura financiera | ROIC y tasa de reinversión |
+| 9 | `leverage` | Lectura financiera | Caja, deuda neta, deuda neta/EBITDA y vencimientos |
+| 10 | `capital_allocation` | Equipo directivo, gobierno y asignación de capital | Asignación de capital: reinversión, adquisiciones, recompras, deuda y dividendos |
+| 11 | `dilution` | Equipo directivo, gobierno y asignación de capital | Evolución de acciones diluidas, SBC y recompras |
+| 12 | `guidance_actual` | Equipo directivo, gobierno y asignación de capital | Guidance de la dirección frente a resultados realizados |
+| 13 | `operating_kpis` | Hipótesis y catalizadores | Evolución de los principales indicadores operativos del negocio |
+| 14 | `historical_multiples` | Valoración y escenarios | Múltiplos históricos, actuales y comparables |
+| 15 | `scenario_fundamentals` | Valoración y escenarios | Proyección de ingresos, márgenes y FCF por escenario a cinco años |
+| 16 | `scenario_targets` | Valoración y escenarios | Precios objetivo y CAGR de los escenarios bajista, central y alcista |
+| 17 | `scenario_paths` | Valoración y escenarios | Trayectorias ilustrativas del precio por escenario |
+| 18 | `scenario_total_return` | Valoración y escenarios | Rentabilidad acumulada por escenario |
+| 19 | `entry_price` | Valoración y escenarios | Precio de referencia frente al precio de entrada para obtener un 15 % anual |
+| 20 | `valuation_sensitivity` | Valoración y escenarios | Sensibilidad de la valoración a las hipótesis y al múltiplo de salida |
+
+Cada familia gráfica puede ocupar varios paneles con datos homogéneos. Usar al menos cinco ejercicios históricos cuando estén disponibles y distinguir periodos observados de proyecciones. Los sectores especiales adaptan las métricas a su economía (p. ej., capital regulatorio en vez de deuda neta/EBITDA si procede) sin omitir la función analítica. Si no existen datos verificables, declarar la gráfica pendiente; no fabricarla ni certificar el marco como completo. Una excepción requiere autorización explícita del propietario, con motivo y evidencia. Los gráficos adicionales se permiten sin sustituir el catálogo obligatorio.
+
+G05 exige `framework_coverage` en el acta de revisión: versión exacta, IDs de los once capítulos en orden y una entrada por cada gráfica con estado, localizador web y PDF y referencias de datos; o excepción expresa documentada. La revisión independiente comprueba que las figuras efectivamente existen, contienen las series exigidas y son legibles en ambos formatos. El control de campos por sí solo no acredita revisión visual.
+
 ## 2. Cobertura sustantiva
 
 ### Mercado y competidores
