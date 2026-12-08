@@ -420,15 +420,15 @@
     "sections": 13,
     "subsections": 99,
     "tables": {
-      "populated_review_pending": 13,
-      "partial": 41,
+      "populated_review_pending": 15,
+      "partial": 44,
       "blocked_data": 1,
-      "pending": 14
+      "pending": 9
     },
     "charts": {
       "populated_review_pending": 10,
-      "partial": 11,
-      "pending": 9
+      "partial": 14,
+      "pending": 6
     }
   },
   "gates": {
@@ -1595,9 +1595,9 @@
         "Caja final",
         "Acciones finales"
       ],
-      "status": "pending",
-      "note": "Los ledgers completos se conservan en 9.3; falta convertirlos en tabla común con las columnas exigidas y reconciliar emisiones y vencimientos.",
-      "row_count": 0
+      "status": "partial",
+      "note": "MUSD y millones de acciones. Saldos y flujos extraídos de los cuadros anuales QA11; 2026 corresponde a Q4. La inversión es CapEx total anual cuando está disponible. Caja inicial Q4: liquidez de 712,221 MUSD (incluye inversiones disponibles). Obligaciones y principal antiguo se muestran por separado. Faltan conciliación homogénea del flujo disponible y detalle Q4; no se usa el FCFF económico como sustituto del flujo del ledger.",
+      "row_count": 18
     },
     {
       "id": "multiples_history",
@@ -1620,9 +1620,9 @@
         "EV/FCF",
         "Fuente"
       ],
-      "status": "pending",
-      "note": "El detalle de EV/FCF está conservado en 9.4; falta cuadro homogéneo de todos los múltiplos y pares.",
-      "row_count": 0
+      "status": "partial",
+      "note": "MUSD salvo precio, BPA y múltiplos. Los EV históricos son proxies con saldos de cierre; no son pruebas point-in-time. El TTM de los pares utiliza EV de balance con precio de referencia del 04/12/2026; LFMD no incluye el efecto posterior del préstamo de noviembre. Cash FCF de pares e IDC normalizado de HIMS no constituyen una muestra homogénea. No se calcula media de múltiplos incompatibles. BPA y PER y fila TTM propia pendientes de conciliación. Fuente: research/hims/2026-12-08/model/qa10/basis/history_inputs.json y peer_ttm_comparison.json; control normalizado del modelo.",
+      "row_count": 9
     },
     {
       "id": "multiple_valuation",
@@ -1641,9 +1641,9 @@
         "Precio por acción",
         "Justificación"
       ],
-      "status": "pending",
-      "note": "El puente IDC está conservado en 9.5; falta normalizar sus columnas y derechos económicos.",
-      "row_count": 0
+      "status": "populated_review_pending",
+      "note": "MUSD y millones de acciones; precio USD/acción. Equity de la columna es el importe tras la prima intrínseca del convertible, si procede, y los cobros de ejercicio; acciones incluyen opciones intrínsecamente positivas. El principal del convertible permanece en la deuda neta. El precio seleccionado se resuelve por bisección; no se altera ningún escenario. Fuente: QA12 líneas 698–723 y modelo QA11.",
+      "row_count": 3
     },
     {
       "id": "dcf_valuation",
@@ -1661,9 +1661,9 @@
         "EV o equity",
         "Precio por acción"
       ],
-      "status": "pending",
-      "note": "Los flujos y ecuaciones están conservados en 9.6; falta matriz común completa, con fecha de valoración homogénea.",
-      "row_count": 0
+      "status": "populated_review_pending",
+      "note": "Valores a 31/12/2031, NO valores presentes a 04/12/2026. FCFF y valor en MUSD; precio en USD/acción. PV anual = FCFF/(1+0,12)^(año−2031), calculado con los flujos publicados redondeados. Las sumas y valores de perpetuidad proceden del modelo QA11; crecimiento estable Bear 2%, Base/Bull 3%. El control de reinversión adicional se conserva en el texto. No sustituye el método de múltiplos seleccionado.",
+      "row_count": 19
     },
     {
       "id": "sensitivity_grid",
@@ -1679,9 +1679,9 @@
         "Precio o CAGR resultante",
         "Supuestos fijos"
       ],
-      "status": "pending",
-      "note": "Las sensibilidades completas se conservan en 9.10; falta matriz común de dos variables y mapa de calor.",
-      "row_count": 0
+      "status": "partial",
+      "note": "Matriz WACC/g completa del control Bear; controles de financiación, madurez, margen e inversión del modelo seleccionado. No financiado ≠ precio cero automático. Pendientes cuadrículas equivalentes Base/Bull y cruce múltiplo × FCF terminal con puente de derechos por celda.",
+      "row_count": 52
     },
     {
       "id": "input_registry",
@@ -1952,16 +1952,16 @@
       "section": "business",
       "subsection": "Segmentos de actividad y distribución geográfica",
       "title": "Distribución de ingresos por segmentos y geografías",
-      "status": "pending",
-      "note": "Pendiente de datos/transformación y validación del gráfico común; conservar gráficas y análisis existentes."
+      "status": "partial",
+      "note": "Distribución geográfica extraída de la tabla 2.4; trimestres comparables disponibles. No hay porcentajes conciliados por especialidades independientes. Q4 no representado."
     },
     {
       "id": "competitive_position",
       "section": "competition",
       "subsection": "Cuotas de mercado y posicionamiento competitivo",
       "title": "Cuotas de mercado y comparativa de competidores",
-      "status": "pending",
-      "note": "Pendiente de datos/transformación y validación del gráfico común; conservar gráficas y análisis existentes."
+      "status": "partial",
+      "note": "Ventas consolidadas de TDOC, LFMD, GDRX y DOCS; no representan cuotas de mercado ni un mismo mercado de producto. Fuente: peer_ttm_comparison.json. Falta serie de cuotas homogénea y comparación completa por vertical."
     },
     {
       "id": "roic_reinvestment",
@@ -2000,8 +2000,8 @@
       "section": "valuation",
       "subsection": "Análisis de sensibilidad",
       "title": "Sensibilidad de la valoración a las hipótesis y al múltiplo de salida",
-      "status": "pending",
-      "note": "Pendiente de datos/transformación y validación del gráfico común; conservar gráficas y análisis existentes."
+      "status": "partial",
+      "note": "Cuadrícula 3×3 del control DCF Bear QA11, a 31/12/2031. No es el precio del escenario seleccionado por múltiplos; otras matrices pendientes."
     },
     {
       "id": "relative_total_return",
@@ -2113,6 +2113,7 @@
     "Review HTML includes new authored SVGs and historical figure references. Institutional web/PDF migration, preservation of existing SVGs and full numerical evidence registry remain pending.",
     "Historical alpha requires verified total-return series. Do not infer it from targets.",
     "Management comparisons not yet complete for all competitors/roles, dates, pay, ownership, performance and prior-company diligence.",
-    "The extracted historical data are derived from existing author workpapers, not a new independent reread of the entire corpus."
+    "The extracted historical data are derived from existing author workpapers, not a new independent reread of the entire corpus.",
+    "Segunda iteración: cuadros de financiación, múltiplos, puente IDC, DCF, sensibilidades y tres visualizaciones incorporados; tres SVG del expediente previo restaurados. No implica revisión independiente ni cobertura completa."
   ]
 }
