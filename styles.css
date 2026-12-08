@@ -1557,3 +1557,14 @@ a.thesis-issuer-identity:hover .thesis-issuer-name{text-decoration:underline}
 .session-trade-table thead th{background:#f4f7fa;color:#526980}
 .session-trade-table tbody tr:last-child>*{border-bottom:0}
 .session-trade-table td:nth-child(n+4),.session-trade-table th:nth-child(n+4){text-align:right}
+
+
+/* Session tabs group by signal cadence; hidden rows retain their disclosure state. */
+.session-frequency-tabs{margin-top:8px;margin-bottom:10px}
+.session-frequency-tabs .outline-btn{display:inline-flex;align-items:center;gap:7px}
+.session-frequency-count{font-variant-numeric:tabular-nums;opacity:.8;font-weight:650}
+.session-live-body>.session-trade-disclosure[hidden]{display:none!important}
+.session-live-body>.session-individual-lane:nth-child(odd of :not([hidden])){background:#f2f6fa}
+.session-live-body>.session-individual-lane:nth-child(even of :not([hidden])){background:#fff}
+.session-live-body>.session-individual-lane:hover{background:#e8f0f7}
+.session-frequency-empty{padding:10px 16px}
