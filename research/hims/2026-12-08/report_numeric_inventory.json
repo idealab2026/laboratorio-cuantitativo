@@ -3,9 +3,8 @@
   "standard_version": "2026-12-08",
   "report_version": "QA12 · dirección, competencia y trazabilidad · 08/12/2026 · modelo QA11",
   "source_file": "data/thesis-reports.json",
-  "source_blob_sha": "ecfb4ac53bba703251a31a96606993f69e30b0a2",
-  "occurrences": 3129,
-  "lines_with_candidates": 508,
+  "occurrences": 3131,
+  "lines_with_candidates": 510,
   "scope": "Text-only lexical candidates, not semantic source validation; figure data and computed render metrics are additional pending checks.",
   "blocks": [
     {
@@ -6951,16 +6950,6 @@
           "id": "N467.5",
           "raw": "2026",
           "column": 144
-        },
-        {
-          "id": "N467.6",
-          "raw": "30",
-          "column": 249
-        },
-        {
-          "id": "N467.7",
-          "raw": "15",
-          "column": 254
         }
       ],
       "status": "semantic_binding_pending"
@@ -7532,16 +7521,6 @@
           "id": "N500.5",
           "raw": "2026",
           "column": 143
-        },
-        {
-          "id": "N500.6",
-          "raw": "30",
-          "column": 248
-        },
-        {
-          "id": "N500.7",
-          "raw": "15",
-          "column": 253
         }
       ],
       "status": "semantic_binding_pending"
@@ -10369,6 +10348,37 @@
           "id": "N676.5",
           "raw": "46,434039",
           "column": 67
+        }
+      ],
+      "status": "semantic_binding_pending"
+    },
+    {
+      "line": 678,
+      "numbers": [
+        {
+          "id": "N678.1",
+          "raw": "12.948,525051",
+          "column": 53
+        },
+        {
+          "id": "N678.2",
+          "raw": "230,314581",
+          "column": 107
+        },
+        {
+          "id": "N678.3",
+          "raw": "12.718,210470",
+          "column": 129
+        },
+        {
+          "id": "N678.4",
+          "raw": "39,28064865",
+          "column": 201
+        },
+        {
+          "id": "N678.5",
+          "raw": "7,726715",
+          "column": 224
         }
       ],
       "status": "semantic_binding_pending"
@@ -17853,6 +17863,17 @@
       "status": "semantic_binding_pending"
     },
     {
+      "line": 980,
+      "numbers": [
+        {
+          "id": "N980.1",
+          "raw": "3",
+          "column": 17
+        }
+      ],
+      "status": "semantic_binding_pending"
+    },
+    {
       "line": 982,
       "numbers": [
         {
@@ -18701,5 +18722,6 @@
       ],
       "status": "semantic_binding_pending"
     }
-  ]
+  ],
+  "source_revision": "Reconciled source text in same commit; exact SHA256 verified by CI reconciliation"
 }

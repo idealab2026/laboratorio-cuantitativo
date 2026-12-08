@@ -88,6 +88,7 @@ def reconcile(model_root, output):
         if s=="Bear":
             m={"price":"price","cagr_exact_dates":"cagr","entry_10_exact_dates":"price_for_10","entry_12_exact_dates":"price_for_12","entry_15_exact_dates":"price_for_15","entry_20_exact_dates":"price_for_20","enterprise_value":"enterprise_value","net_debt":"net_debt","equity_before_legacy_options":"equity_before_legacy_and_note_options","shares":"ordinary_shares","multiple":"multiple","fcf_idc_normalized_unlevered":"fcf_idc","economic_fcff":"economic_fcff"}
             return bearval[m[key]],B+"continuity_results.json","/valuation/"+m[key]
+        key = "equity_after_nominal_before_legacy_and_note_options" if key == "equity_before_legacy_options" else key
         return legacy[s][key],Q+"final_candidate_complete_scenarios.csv",f"scenario={s};policy={POLICY};column={key}"
     # The reference and exact time interval are also tested against the published catalogue.
     reference=float(bear["metadata"]["reference_price"])
@@ -175,7 +176,7 @@ def reconcile(model_root, output):
         cell(n,c,1,hist["da_total"],Q+"basis/history_inputs.json",{"year":y},"da_total","reported depreciation and amortization","USD millions","reported_fact")
         fields(n,c,nr,Q+"normalized_historical_denominators.csv",{"year":y},["fcf_normalized_unlevered","ev","multiple"],["EBIT-normalized tax+DA-maintenance-WC-capitalized SBC","dated market cap+financial debt-cash/AFS","EV/positive normalized FCF"],["USD millions","USD millions","times"],style="mixed",offset=2)
     # End-of-horizon bridge and hurdle rates.
-    for n,c in table(673,"| Escenario | EV | Deuda neta | Equity antes opciones | Acciones ordinarias | Precio |"):
+    for n,c in table(673,"| Escenario | EV | Deuda neta | Equity antes opciones y convertible | Acciones ordinarias | Precio |"):
         s=c[0]
         for j,(key,unit,formula) in enumerate(zip(["enterprise_value","net_debt","equity_before_legacy_options","shares","price"],["USD millions","USD millions","USD millions","million shares","USD/share"],["normalized FCF*multiple","debt-excess cash","EV-net debt","closing common shares from capital ledger","solve option and convertible intrinsic claims once"]),1):
             tgt(n,c,j,s,key,unit=unit,formula=formula)
@@ -200,6 +201,71 @@ def reconcile(model_root, output):
             sel={"label":c[0]}
             for j,key,formula,unit in [(1,"status","model continuation condition","status"),(2,"price","conditional valuation, never zero by default","USD/share"),(3,"external_equity_gross","sum gross placements","USD millions"),(4,"rescue_shares","sum financing shares","million shares"),(5,"fail_date","first unfunded modeled event date","date")]:
                 cell(n,c,j,r[key],B+"sensitivity_results.csv",sel,key,formula,unit)
+    # Management facts rechecked against dated SEC statements and issuer guidance.
+    mg=json.loads((PACKAGE/"management_source_inputs.json").read_text())
+    mp="management_source_inputs.json"
+    def prose(n,raw,value,path,sel,key,formula,unit,kind="calculated",style="es"):
+        # Exact literal must occur once, or caller must disambiguate its cell.
+        if lines[n-1].count(raw)!=1:
+            raise ValueError(f"Ambiguous or missing prose literal at {n}: {raw}")
+        check(n,-1,raw,value,path,sel,key,formula,unit,kind,style)
+    for n,r in zip(range(213,218),mg["guidance"]):
+        c=[x.strip() for x in lines[n-1].strip("|").split("|")]
+        lowhigh,dt=c[1].split("; ")
+        lo,hi=lowhigh.split(" a ")
+        mid=(r["low"]+r["high"])/2
+        for raw,key in [(lo,"low"),(hi,"high")]:
+            check(n,1,raw,r[key],mp,{"year":r["year"],"source_ref":r["guide_ref"]},key,"published guidance bound","USD millions","management_guidance_point")
+        d=date.fromisoformat(r["date"])
+        assert dt==f"{d.day}/{d.month}/{d.year}"
+        cell(n,c,0,r["year"],mp,{"year":r["year"]},"year","fiscal period","year","structural_metadata")
+        cell(n,c,2,mid,mp,{"year":r["year"]},"midpoint","(low+high)/2")
+        cell(n,c,3,r["actual"],mp,{"year":r["year"],"source_ref":r["actual_ref"]},"actual","reported adjusted EBITDA reconciliation","USD millions","reported_fact")
+        cell(n,c,4,r["actual"]-mid,mp,{"year":r["year"]},"beat","reported adjusted EBITDA - guidance midpoint")
+    m=mg["compensation"]
+    for raw,key in [("494.792","salary"),("10.635.352","stock"),("11.000.000","options"),("585.763","incentive"),("243.000","other"),("22.958.907","total")]:
+        # Some compensation inputs appear again in the explicit formula; validate both occurrences via this source row.
+        assert raw in lines[226]
+        check(227,1,raw,m[key],mp,{"block":"compensation","source_ref":"H01"},key,"proxy summary compensation table","USD","reported_fact")
+    comp_total=sum(m[k] for k in ("salary","stock","options","incentive","other"))
+    assert comp_total==m["total"]
+    prose(227,"94,2351%",100*(m["stock"]+m["options"])/comp_total,mp,"/compensation","equity_award_fraction","100*(stock+options)/total","percent")
+    prose(226,"93,724%",m["bonus_weight_revenue"]*m["bonus_achievement_revenue_pct"]+m["bonus_weight_ebitda"]*m["bonus_achievement_ebitda_pct"],mp,"/compensation","bonus_score","weighted achievement","percent")
+    q3=mg["q3"]
+    prose(229,"48,6492%",100*(q3["revenue_2026"]/q3["revenue_2025"]-1),mp,"/q3","revenue_yoy","100*(revenue_2026/revenue_2025-1)","percent")
+    for raw,yr in [("57,1894%",2026),("73,8023%",2025)]:
+        rev=q3[f"revenue_{yr}"];cost=q3[f"cost_revenue_{yr}"]
+        prose(230,raw,100*(rev-cost)/rev,mp,"/q3",f"gross_margin_{yr}","100*(revenue-cost)/revenue","percent")
+    prose(231,"6,37099%",100*q3["sbc_9m_2026"]/q3["revenue_9m_2026"],mp,"/q3","sbc_ratio","100*SBC/revenue","percent")
+    o=mg["ownership"]
+    owned=o["direct_a"]+o["trust_a"]+o["trust_v"]; issued=o["issued_a"]+o["issued_v"]
+    prose(233,"7,749208943%",100*owned/issued,mp,"/ownership","economic_fraction","100*existing A and V / issued A and V","percent")
+    u=mg["huberman"];cash=u["director_cash"]+u["advisory"]+u["advertising"]
+    check(228,1,"8,55",cash,mp,"/huberman","annual_cash","director+advisory+advertising","USD millions")
+    check(228,1,"9,55",cash+u["optional_videos"],mp,"/huberman","annual_optional_cash","annual_cash+optional_videos","USD millions")
+    gi,gr=mg["guidance_2026"]["initial"],mg["guidance_2026"]["revised"]
+    for field,raw in [("revenue","+12,142857%"),("ebitda","−20,888889%")]:
+        v=(gr[field+"_low"]+gr[field+"_high"])/(gi[field+"_low"]+gi[field+"_high"])-1
+        prose(237,raw,100*v,mp,"/guidance_2026",field+"_revision","100*(new midpoint / initial midpoint -1)","percent")
+    # Market-size reconstruction with explicit output keys, no equal-value search.
+    tw=load("tweet_calculations.json")["outputs"]
+    for n,path in [(100,("apple_usd_bn","iPhone")),(101,("netflix_usd_bn",)),(102,("adjusted","tirzepatide")),(103,("adjusted","semaglutide")),(104,("reported","semaglutide")),(105,("adjusted","aggregate"))]:
+        v=tw
+        for k in path:v=v[k]
+        c=[x.strip() for x in lines[n-1].strip("|").split("|")]
+        cell(n,c,1,v,"tweet_calculations.json","/outputs/"+"/".join(path),path[-1],"issuer facts and specified Q4=Q3 extrapolation; see tweet_calculations.py","USD billions","management_guidance_point" if n==101 else "calculated")
+    prose(107,"1,9647",tw["adjusted"]["ratio_to_netflix"],"tweet_calculations.json","/outputs/adjusted","ratio_to_netflix","aggregate adjusted / Netflix guidance","times")
+    prose(109,"103,2515",tw["reported"]["aggregate"],"tweet_calculations.json","/outputs/reported","aggregate","sum included molecules after FX conversion","USD billions")
+    # Distinguish the pre-claim equity bridge from equity after the convertible.
+    for raw,key in [("12.948,525051","equity_after_nominal_before_legacy_and_note_options"),("230,314581","terminal_convertible_intrinsic_net_claim"),("12.718,210470","equity_before_legacy_options"),("39,28064865","legacy_option_exercise_proceeds"),("7,726715","vested_legacy_itm_option_shares")]:
+        prose(678,raw,legacy["Bull"][key],Q+"final_candidate_complete_scenarios.csv",{"scenario":"Bull","policy":POLICY},key,"conditional convertible and vested options bridge","million shares" if "shares" in key else "USD millions")
+    # EBIT quarterly bridge, source records retained in the figure inputs.
+    fq=json.loads((PACKAGE/"figure_source_inputs.json").read_text())["quarterly"]
+    p25=select(fq,period="2025Q3");p26=select(fq,period="2026Q3")
+    for n,key,sign in [(143,"ebit_musd",0),(144,"gross_profit_musd",1),(145,"marketing_musd",-1),(146,"operations_support_musd",-1),(147,"technology_development_musd",-1),(148,"general_admin_musd",-1),(149,"ebit_musd",2)]:
+        v=p25[key] if sign==0 else p26[key] if sign==2 else sign*(p26[key]-p25[key])
+        c=[x.strip() for x in lines[n-1].strip("|").split("|")]
+        cell(n,c,1,v,"figure_source_inputs.json",{"periods":["2025Q3","2026Q3"]},key,"reported EBIT" if sign in (0,2) else "signed Q3 year-on-year change","USD millions","reported_fact" if sign in (0,2) else "calculated")
     # Figures: parse exact embedded SVG paths. Tick calibration comes from the actual
     # axis tick marks and labels, not guessed pixel sizes or labels alone.
     data=json.loads((PACKAGE/"figure_source_inputs.json").read_text())

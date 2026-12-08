@@ -47,6 +47,7 @@ jobs:
           mirror_web_report(*args,out/'HIMS.pdf')
           PY
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: thesis-review-preview
           path: thesis-preview/
