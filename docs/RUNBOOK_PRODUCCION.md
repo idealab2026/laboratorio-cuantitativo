@@ -329,11 +329,11 @@ válido ni reconstruir cotizaciones de apertura o precierre a posteriori.
 
 ## Política de ejecución paper contemporánea — decisión 08/12/2026
 
-La competición activa no admite nuevas compraventas reconstruidas al cierre con
-precios OHLC históricos. Las señales deben quedar fijadas antes de su ventana de
-ejecución y los fills paper se registran con cotizaciones verificadas disponibles
-en esa ventana, incluyendo costes, hora y trazabilidad. Si no hay observación
-válida, no se inventa el fill ni se contabiliza después como si hubiese ocurrido.
+La ejecución paper contemporánea es la regla de la competición activa. Las
+señales deben quedar fijadas antes de su ventana de ejecución y los fills paper
+se registran con cotizaciones verificadas disponibles en esa ventana, incluyendo
+costes, hora y trazabilidad. No se inventan fills observados a posteriori.
+La excepción de contingencia para ventas obligatorias se especifica abajo.
 
 Se retiran de la competición activa las nueve carteras Weekly ML de liquidación
 diferida (IL-028 a IL-036). Su ledger `weekly_ml_state/ledger.json` queda
@@ -348,3 +348,33 @@ El uso de OHLC para entrenamiento, evaluación y valoración contable de
 posiciones existentes no equivale a simular nuevos fills con información posterior.
 La exclusión de la cohorte diferida no certifica por sí sola el resto de motores;
 cada mecanismo de ejecución debe verificarse por separado.
+
+
+### Excepción controlada de contingencia — 08/12/2026
+
+El objetivo del NAV paper es medir la estrategia, no penalizarla por la falta
+puntual de observación del reloj de GitHub. El cierre semanal obligatorio de
+Weekly ML (IL-019–027) tiene una contingencia en el proceso contable posterior
+al cierre: si todavía quedan posiciones del ciclo vigente y falta su venta
+observada, puede venderlas a la cotización RAW exacta del último día bursátil
+de la semana, con el deslizamiento y la comisión congelados. Se exige el
+snapshot común verificado, una barra válida y volumen positivo para cada
+posición; RSP usa su fuente independiente de fecha exacta. La excepción
+no sustituye ventas ya contabilizadas, no reabre compras fallidas ni revisa
+señales, precios límite, efectivo insuficiente u otros rechazos económicos.
+Posiciones de otros ciclos, libros suspendidos, datos ausentes y operaciones
+corporativas sin reconciliación permanecen excluidos de este automatismo.
+
+Cada venta de contingencia conserva fecha prevista, fecha real de registro,
+precio RAW, hash de barra/snapshot y motivo. Se contabiliza como
+`simulated_week_close` con recibo `weekly_exit_contingency_v1`; nunca como
+`observed_preclose_paper`. El NAV de la simulación incluye este resultado y
+la auditoría lo distingue del número de fills observados y de la comparación
+certificada de ejecución. La contingencia no altera ningún modelo, regla de
+selección ni política de riesgo. Una extensión a otros motores necesita un
+adaptador y pruebas propios.
+
+El 08/12/2026 se ejecutaron con cotizaciones observadas las 52 salidas
+pendientes desde el 04/12/2026. Se conservan dichas ventas y sus fechas, sin
+reconstruir ni duplicar el cierre anterior. No se reescriben los dividendos,
+valoraciones ni operaciones históricas.

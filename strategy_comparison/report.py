@@ -498,6 +498,16 @@ def build(registry, paper_config, paper_state=None, legacy_state=None, now=None,
                 row["unobserved_weekly_sales_count"] = len(unobserved_sales)
                 row["unobserved_weekly_sales_sessions"] = sessions
                 row["data_quality_status"] = "unobserved_weekly_sales_in_nav"
+                contingencies = [event for event in unobserved_sales
+                                 if isinstance(event.get("contingency"), dict)
+                                 and event["contingency"].get("policy") == "weekly_exit_contingency_v1"
+                                 and event["contingency"].get("scheduled_session") == event["date"]]
+                if contingencies:
+                    row["contingency_weekly_sales_count"] = len(contingencies)
+                    row["contingency_weekly_sales_sessions"] = sorted({e["date"] for e in contingencies})
+                    row["note"] += (" Contingencia autorizada: " + str(len(contingencies))
+                                    + " ventas obligatorias valoradas al cierre previsto; incluidas en el NAV paper, "
+                                    "no acreditadas como ejecución contemporánea.")
                 row["note"] += (
                     " AVISO AUDITORÍA: " + str(len(unobserved_sales))
                     + " ventas semanales estimadas con cierre histórico ("

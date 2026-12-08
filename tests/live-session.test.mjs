@@ -321,3 +321,25 @@ test("The timeline exposes insufficient cash rejections before daily NAV is mark
  assert.match(mixed,/<th scope="row">INCY<\/th>/);
  assert.match(mixed,/1 orden no ejecutada/);
 });
+
+
+test("Weekly contingency sales retain scheduled and recorded dates without intraday markers",()=>{
+ const now=Date.parse(date+"T23:45:00Z");
+ const session=sessionToday(plan,now);
+ const contingency={policy:"weekly_exit_contingency_v1",scheduled_session:date,
+   recorded_at_utc:date+"T23:30:00Z",raw_close:110,
+   source:"verified_common_raw_close",bar_sha256:"a".repeat(64)};
+ const context={frequency:"weekly",roster:[{slot:"IL-021",name:"Weekly ML"}],
+   signals:{tracks:{"IL-021":{session:date,currency:"USD",status:"recorded",
+     executions:[{ticker:"AAA",action:"sell",price:109.945,quantity:2,fee:.21989,contingency}]}}}};
+ const live={date,status:"ok",checked:now,attempts:[],partial:false};
+ const html=renderLiveSession(session,live,now,false,1,context);
+ assert.match(html,/Cierre contabilizado · contingencia/);
+ assert.match(html,/Ventas de contingencia · 1/);
+ assert.match(html,/No hay fills contemporáneos individuales acreditados/);
+ assert.match(html,/<th scope="row">AAA<\/th>/);
+ assert.match(html,/Registro \(Madrid\)/);
+ assert.match(html,/no es un fill contemporáneo/);
+ assert.doesNotMatch(html,/class="session-live-marker trade"/);
+ assert.equal((html.match(/<th scope="row">AAA<\/th>/g)||[]).length,1);
+});

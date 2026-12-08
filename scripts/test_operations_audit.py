@@ -250,6 +250,29 @@ class OperationsAuditTests(unittest.TestCase):
         original = normalize_ledger(historical, "classic_sp500_state/ledger.json")
         self.assertEqual(original["2026-11-13"][0]["price_basis"], "book_fill")
 
+    def test_weekly_contingency_is_auditable_and_not_an_observed_fill(self):
+        day = "2026-12-11"
+        receipt = {"policy": "weekly_exit_contingency_v1", "scheduled_session": day,
+                   "recorded_at_utc": "2026-12-11T23:30:00+00:00",
+                   "raw_close": 110., "source": "verified_common_raw_close",
+                   "bar_sha256": "a"*64}
+        event = {"date": day, "ticker": "AAA", "type": "sell",
+                 "shares": 2., "price": 109.945, "fee": .21989,
+                 "signal_date": "2026-12-04", "execution": "simulated_week_close",
+                 "contingency": receipt}
+        book = {"events": [event], "trades": [], "positions": {}, "pending": [],
+                "equity": [{"date": day, "nav": 100000}]}
+        action = normalize_ledger(book, "weekly_ml_daily_state/ledger.json")[day][0]
+        self.assertEqual(action["price_basis"], "historical_week_close_proxy")
+        self.assertEqual(action["contingency"], receipt)
+        self.assertIn("Contingencia", action["reason"])
+        self.assertIn("No es un fill contemporáneo", action["reason"])
+        track = live_book({"label": "Weekly ML", "currency": "USD"}, book,
+                          "weekly_ml_daily_state/ledger.json", {}, key="lgbm_return")
+        self.assertEqual(track["executions"][0]["contingency"], receipt)
+        self.assertEqual(track["executions"][0]["quantity"], 2.)
+        self.assertEqual(track["executions"][0]["fee"], .21989)
+
     def test_friday_week_close_proxies_are_not_counted_as_verified_fills(self):
         # Official 2026-11-13 paper history includes 34 retrospectively
         # modeled weekly closes across six affected strategy slots.

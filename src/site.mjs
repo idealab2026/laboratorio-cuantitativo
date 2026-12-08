@@ -1,4 +1,4 @@
-import {LIVE_REFRESH_MS, readLiveAttempts, renderLiveSession, sessionToday} from "./live-session.mjs?v=01fd1911c158";
+import {LIVE_REFRESH_MS, readLiveAttempts, renderLiveSession, sessionToday} from "./live-session.mjs?v=9e70f6cf0ee1";
 import {renderThesisReport,verifyFullReports,verifyProvisionalReports,renderThesisFramework} from "./thesis-report.mjs?v=41ac38973a60";
 import {verifyFinancialSankeys} from "./financial-sankey.mjs?v=8703c77268d8";
 import {verifyOriginalPaper} from "./original-paper.mjs?v=09d1682e1f33";
@@ -435,6 +435,16 @@ function verifyLiveSignals(doc){
   for(const fill of track.executions){
    if(!/^[A-Z0-9.-]{1,14}$/.test(fill.ticker)||!["buy","sell"].includes(fill.action)||
       !validPrice(fill.price)||!validDate(fill.decision_session))throw Error("Operación no verificable");
+   if(fill.contingency!==undefined){
+    const c=fill.contingency;
+    if(!/^IL-0(?:19|2[0-7])$/.test(id)||fill.action!=="sell"||!c||
+       c.policy!=="weekly_exit_contingency_v1"||c.scheduled_session!==track.session||
+       !signalDate(c.scheduled_session)||!Number.isFinite(Date.parse(c.recorded_at_utc))||
+       !["verified_common_raw_close","independent_exact_raw_close"].includes(c.source)||
+       !/^[a-f0-9]{64}$/.test(c.bar_sha256)||!validPrice(c.raw_close)||c.raw_close===null||
+       !Number.isFinite(fill.quantity)||fill.quantity<=0||!Number.isFinite(fill.fee)||fill.fee<0||
+       fill.price===null||fill.price>c.raw_close)throw Error("Contingencia semanal no verificable");
+   }
   }
  }
  for(const [day,plan] of Object.entries(doc.opening_plans||{})){
@@ -468,7 +478,7 @@ function renderSignalRows(rows,currency,executed){
  return '<table class="midas-signal-table"><thead><tr><th scope="col">Activo</th><th scope="col">Decisión</th><th scope="col">'+
   (executed?'Precio simulado':'Precio o peso objetivo')+'</th></tr></thead><tbody>'+
   rows.map(row=>{
-   const label=executed?(row.action==="buy"?"Compra registrada":"Venta registrada"):signalNames[row.action];
+   const label=executed?(row.contingency?"Venta de contingencia · OHLC":row.action==="buy"?"Compra registrada":"Venta registrada"):signalNames[row.action];
    const timing=executed?(row.decision_session?"Señal del "+shortPaperDate(row.decision_session):"Operación del diario paper"):
     row.action==="hold"?"Posición abierta sin orden pendiente":
     (row.decision_session?"Señal del "+shortPaperDate(row.decision_session)+" · ":"")+
@@ -1017,6 +1027,7 @@ function deskRowState(item,phase){
    {label:"Ejecutada en paper",tone:"recorded",detail:"Cotización observada durante la ventana de apertura; no es una operación de bróker"}:
    {label:"Apertura OHLC simulada",tone:"recorded",detail:"Registrada al cierre; no fill observado ni operación de bróker"}):
   {label:"Peso objetivo GS Quant",tone:"info",detail:"Objetivo firmado; no cantidad, precio ni orden ejecutada"};
+ if(phase==="fills"&&item.contingency)return {label:"Venta de contingencia · OHLC",tone:"warning",detail:"Salida obligatoria simulada al cierre de la sesión prevista; no observada en tiempo real"};
  if(phase==="fills")return {label:"Ejecutada en paper",tone:"recorded",detail:"No es una operación en un bróker"};
  if(phase==="signals")return {label:"Señal registrada",tone:"info",
   detail:item.book_status==="paused"?"Cartera pausada; no confirma orden":
@@ -1213,7 +1224,7 @@ function terminalRows(){
   [order.ticker,signalNames[order.action],["Señal del "+shortPaperDate(order.decision_session)]]);
  for(const fill of fills.filter(fill=>fill.ticker.includes(search))){
   const price=fill.price!=null&&track.currency?" · "+fmt(fill.price)+" "+track.currency:"";
-  rows.push([fill.ticker,"recorded_"+fill.action,["Ejecución simulada del "+shortPaperDate(day)+price]]);
+  rows.push([fill.ticker,"recorded_"+fill.action,[(fill.contingency?"Venta de contingencia (OHLC) del ":"Ejecución simulada del ")+shortPaperDate(day)+price]]);
  }
  for(const order of next.filter(order=>order.ticker.includes(search)))
   rows.push([order.ticker,"next_"+order.action,["Decisión del "+shortPaperDate(day)+" · apertura del "+shortPaperDate(nextDay)]]);
