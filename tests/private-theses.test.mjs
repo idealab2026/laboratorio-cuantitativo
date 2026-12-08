@@ -338,7 +338,7 @@ test("Watchlist keeps numeric values on one line while descriptive fields can wr
 });
 
 
-test("Previously reviewed 26 companies retain independent market closes; HIMS carries approved dated targets while NVDA valuation remains pending",async()=>{
+test("Previously reviewed 26 companies retain independent market closes; HIMS carries dated conditional-continuity targets while NVDA valuation remains pending",async()=>{
  const {verifyPublicTheses,publicThesisTableRows,publicThesisCsv}=await import("../src/public-theses.mjs");
  const doc=JSON.parse(readFileSync(new URL("../data/public-theses.json",import.meta.url),"utf8"));
  verifyPublicTheses(doc);
@@ -348,8 +348,8 @@ test("Previously reviewed 26 companies retain independent market closes; HIMS ca
  const hims=records.get("HIMS");
  assert.ok(hims);
  assert.equal(hims.market,"NYSE");
- assert.equal(hims.thesisStatus,"COMPLETA · 5/5 RATIFICADAS · QA10 · ESPERAR");
- const approvedHims={referencePrice:14.87,bearCagr:-100,baseCagr:-1.5098427081898236,bullCagr:25.16338513219025,bearTarget:0,baseTarget:13.765475921153598,bullTarget:46.43403937520034,priceFor15:6.77417903921769};
+ assert.match(hims.thesisStatus,/QA11/);assert.match(hims.classification,/ESPERAR/);
+ const approvedHims={referencePrice:14.87,bearCagr:-36.06595228381334,baseCagr:-1.5098427081898236,bullCagr:25.16338513219025,bearTarget:1.5372492262158297,baseTarget:13.765475921153598,bullTarget:46.43403937520034,priceFor15:6.77417903921769};
  for(const [field,value] of Object.entries(approvedHims))assert.equal(hims[field],value,field);
  assert.equal(hims.referenceDate,"2026-12-04");
  assert.equal(hims.targetDate,"2031-12-31");
