@@ -53,6 +53,7 @@ def contextual_metadata(line,token):
                 return {"kind":reason,"context":span.group(),"status":"context_classified_not_source_verified"}
     return None
 
+EXPLICIT_META={"9":[8],"69":[1],"122":[6],"138":[1],"159":[1],"161":[6],"210":[2],"229":[13],"231":[2,9,10],"237":[31,32,33,34],"243":[4],"249":[2],"266":[1],"305":[3],"321":[1],"339":[9],"349":[4,5],"351":[8,21],"375":[1],"390":[3],"396":[1,2,4],"416":[1],"426":[3,7],"428":[5,6],"472":[1],"473":[1],"474":[1],"475":[1],"476":[1],"505":[1],"506":[1],"507":[1],"508":[1],"509":[1],"538":[1],"539":[1],"540":[1],"541":[1],"542":[1],"569":[7],"571":[3],"666":[15,24,29,30,34,35],"693":[1,2],"695":[4,5],"708":[1],"741":[4,6],"743":[6],"771":[1,2,3],"773":[1,4,7,8,9,10,14,19],"775":[1,3,4,6],"902":[4],"907":[2],"920":[2,3],"1025":[1],"1045":[1],"1049":[3],"1089":[1],"1098":[1]}
 blocks=[];bound=0;pending=0;metadata=0
 for n,line in enumerate(lines,1):
     tokens=spans(line)
@@ -100,6 +101,8 @@ for n,line in enumerate(lines,1):
                 if isinstance(sel,dict) and str(sel.get("year"))==raw:
                     year_key=r["id"];break
         meta=contextual_metadata(line,m) if not match and not year_key else None
+        if not match and not year_key and not meta and j in EXPLICIT_META.get(str(n),[]):
+            meta={"kind":"explicit_period_or_locator","context":line,"status":"context_classified_not_source_verified"}
         state="checked_field_binding" if match else "verified_fiscal_row_key" if year_key else "structural_metadata" if structural_line_allowed(line) else "contextual_metadata" if meta else "semantic_review_pending"
         if match:bound+=1
         elif year_key or state in ("structural_metadata","contextual_metadata"):metadata+=1

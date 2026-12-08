@@ -272,3 +272,68 @@ def audit_remaining(package, model_root, lines, check):
     lit(999,"0,35",inp(bear["valuation"],bi,"/valuation","maturity_factor",1,"fraction"))
     for raw,s in (("0,50","Base"),("0,75","Bull")):lit(999,raw,fromrow(select(br,scenario=s,policy=POL),Q+"candidate_multiple_selection_bridge.csv",{"scenario":s,"policy":POL},"maturity_persistence_factor",unit="fraction",kind="analyst_assumption"))
     lit(1043,"62,5",fact("legal_9m"))
+
+
+    # Re-opened issuer / SEC sources, with explicit dated facts.
+    batch(66,{3:fact("hims_monthly"),4:fact("hims_intro")})
+    batch(67,{1:fact("amazon_message_start"),2:fact("amazon_video_start")})
+    batch(86,{2:fact("hims_intro"),3:fact("hims_monthly")})
+    batch(87,{2:fact("amazon_message_start"),3:fact("amazon_video_start")})
+    batch(122,{1:fact("euc_q3_approx_revenue"),2:fc(100*((f("q3_total_revenue")-f("euc_q3_approx_revenue"))/f("prior_q3_total_revenue")-1),["q3_total_revenue","euc_q3_approx_revenue","prior_q3_total_revenue"],"growth_ex_euc","100*((current revenue-approximate Eucalyptus contribution)/prior revenue-1); not organic growth","percent")})
+    lit(109,"36",calc(json.loads((package/"tweet_calculations.json").read_text())["outputs"]["adjusted"]["semaglutide"],"tweet_calculations.json","/outputs/adjusted/semaglutide","adjusted_semaglutide","Rounded adjusted sales estimate","USD billions"))
+    lit(132,"11",calc(len(figure["quarterly"]),"figure_source_inputs.json","/quarterly","count_quarters","Number of quarters in operative evidence","quarters"))
+    mg=json.loads((package/"management_source_inputs.json").read_text())
+    m0=mg["guidance"][0];mid=(m0["low"]+m0["high"])/2
+    def mgv(k,sign=1):return fromrow(m0,"management_source_inputs.json","/guidance/0",k,sign,kind="management_guidance_point" if k in ("low","high") else "reported_fact")
+    def mcalc(v,k,formula):return calc(v,"management_source_inputs.json","/guidance/0",k,formula)
+    batch(236,{2:const(2,"Two guidance endpoints"),4:mgv("low"),5:mgv("high",-1),6:const(2,"Two guidance endpoints"),7:mcalc(mid,"midpoint","(low+high)/2"),8:mgv("actual"),9:mcalc(mid,"midpoint","(low+high)/2"),10:mcalc(m0["actual"]-mid,"beat","actual-midpoint")})
+    # Collateral example is a sensitivity, not a quoted bank undertaking.
+    lc= f("letters_credit")
+    collat=ev(103,B+"build_continuity.py","sensitivity_set/RCF_EXIT_COLLATERAL_14.42","collateral_percentage","Explicit collateral stress ratio; 103% of disclosed historical letters of credit","percent","analyst_assumption")
+    restricted=fc(lc*1.03,["letters_credit"],"restricted_collateral","Historical letters of credit * 1.03 sensitivity")
+    for n,ids in [(349,(1,2,3)),(587,(11,13,12))]:batch(n,{ids[0]:restricted,ids[1]:collat,ids[2]:fact("letters_credit")})
+    lit(353,"50%",cap("max_rescue_shares_fraction_opening",100,"percent"))
+    # Reproduce the earlier no-refinancing comparison at May 2030 under
+    # identical operating inputs. Only the exact prior horizon-specific
+    # diagnostic is accepted; a changed result remains a visible gap.
+    spec2=importlib.util.spec_from_file_location("hims_continuity_author_review",root/B/"build_continuity.py")
+    m2=importlib.util.module_from_spec(spec2);spec2.loader.exec_module(m2)
+    prior_cfg=copy.deepcopy(bear);prior_cfg["capital"]["refinance_fraction_2030"]=0
+    prev=m2.continuation(prior_cfg,unlimited=True)
+    may=[x for x in prev["months"] if str(x["date"]).startswith("2030-05")]
+    if may:
+        need=float(may[-1]["cumulative_rescue_shares"])
+        budget=model["metadata"]["balance_shares"]*bear["capital"]["max_rescue_shares_fraction_opening"]
+        # The prior-version diagnostic may differ by event vs month-end.
+        # If not equal at stated precision do not bind this historical output.
+        if abs(need-119.77)<.005000001:
+            sel={"scenario":"Bear","refinance_fraction_2030":0,"unlimited":True,"month":"2030-05"}
+            def eqdiag(v,k,form,u="million shares"):return calc(v,B+"build_continuity.py",sel,k,form,u)
+            batch(353,{3:eqdiag(need,"required_rescue_shares","Cumulative rescue issuance in May 2030"),4:eqdiag(budget,"rescue_budget","Opening shares*rescue cap fraction"),5:eqdiag(need-budget,"share_shortfall","Required shares-budget"),6:eqdiag((need-budget)*bear["capital"]["market_price_assumption"]*(1-bear["capital"]["placement_discount"]),"gross_shortfall","Share shortfall * conditional issue price","USD millions")})
+    # Exact day-count and the five-year alternative, which is not the selected horizon.
+    batch(386,{1:calc(float(base["equity_before_legacy_options"])/float(base["shares"]),Q+"final_candidate_complete_scenarios.csv",{"scenario":"Base","policy":POL},"simple_price_before_options","Pre-option equity / common shares","USD/share"),3:refe,5:yrse,8:yrse,9:const(15,"Required annual return percent","percent"),10:calc(float(base["price"])/(1.15**5),Q+"final_candidate_complete_scenarios.csv",{"scenario":"Base","policy":POL},"five_year_entry_15","Selected price / (1.15)^5, diagnostic not exact-date result","USD/share")})
+    lit(398,"32,01",fromrow(select(rows(Q+"normalized_annual_peer_control.csv"),ticker="DOCS"),Q+"normalized_annual_peer_control.csv",{"ticker":"DOCS"},"multiple",unit="times"))
+    # Opening acquisition amounts and the explicit ledger proxy schedule.
+    o=model["opening"]
+    led=mod.obligation_ledger(model)
+    def le(key):
+        row=select(led,key=key)
+        return fromrow(row,Q+"basis/model.py",{"ledger_key":key},"amount",kind="analyst_assumption")
+    euc=fc(f("euc_deferred_original")-f("euc_deferred_paid"),["euc_deferred_original","euc_deferred_paid"],"euc_deferred_proxy","Original deferred consideration - paid cash; accounting proxy")
+    batch(666,{1:fact("euc_deferred_original"),2:fact("euc_deferred_paid"),3:euc,16:opening("deferred_book"),17:euc,18:calc(o["deferred_book"]-o["eucalyptus_deferred_proxy"],qi,"/opening","other_deferred","Book deferred consideration - Euc proxy"),19:le("OTHER_DEFERRED_2026"),20:le("OTHER_DEFERRED_2027"),21:le("ZAVA_FIXED_2027-03-31"),22:le("ZAVA_FIXED_2028-03-31"),25:le("RESIDUAL_EARNOUT_CARRYING_PROXY_2027-03-31"),26:le("RESIDUAL_EARNOUT_CARRYING_PROXY_2028-03-31"),27:le("RESIDUAL_EARNOUT_CARRYING_PROXY_2029-03-31"),31:le("LEGAL_OPENING_PROVISION_PROXY"),32:le("PEPTIDE_UNPAID_MILESTONE_PROXY"),33:le("RPA_UNWIND_STRESS"),36:le("CONVERTIBLE_2030_PRINCIPAL")})
+    dates=["2026-12-01","2027-03-01","2027-06-01","2027-09-01","2027-12-01"]
+    for i,day in enumerate(dates):
+        w=select(led,key="EUC_DEFERRED_"+day)["amount"]*65/o["eucalyptus_deferred_proxy"]
+        at(666,4+2*i,calc(w,Q+"basis/model.py",{"ledger_key":"EUC_DEFERRED_"+day},"schedule_weight","Ledger amount * total weights / deferred proxy","weight"))
+        at(666,5+2*i,const(65,"Sum of five explicitly stated deferred installment weights","weight"))
+    batch(710,{7:fc(f("ceo_june2020_grant1")+f("ceo_june2020_grant2"),["ceo_june2020_grant1","ceo_june2020_grant2"],"ceo_total_granted","Sum both CEO performance option tranches","million options"),8:fact("ceo_june2020_exercised")})
+    # Stress source inputs and recovery ratios, never a forecast of actual sale proceeds.
+    def rec(k):return ev(stress["liquidation_recovery_assumptions"][k]*100,Q+"bear_unfunded_residual.json",{"policy":POL,"floor":0,"field":"liquidation_recovery_assumptions"},k,"Conditional asset recovery ratio","percent","analyst_assumption")
+    batch(810,{1:rec("receivables"),2:fact("receivables"),3:rec("inventory"),4:fact("inventory"),5:rec("ppe_software"),6:fact("ppe_software"),7:calc(o["convertible_2030_face"]+o["convertible_2032_face"],qi,"/opening","financial_principal","Sum outstanding convertible principal"),8:fact("accounts_payable"),9:fact("accrued_liabilities"),10:fact("deferred_revenue"),11:fc(f("deferred_current")+f("deferred_noncurrent"),["deferred_current","deferred_noncurrent"],"deferred_book","Sum current and noncurrent deferred acquisition payable"),12:fc(f("earnout_current")+f("earnout_noncurrent"),["earnout_current","earnout_noncurrent"],"earnout_book","Sum current and noncurrent earn-out consideration"),13:fc(f("lease_current")+f("lease_noncurrent"),["lease_current","lease_noncurrent"],"lease_book","Sum current and noncurrent operating lease liabilities"),14:fact("other_noncurrent_liabilities"),15:fact("rou_assets"),16:fact("dta")})
+    lit(898,"19,9%",fact("euc_contract_share_cap"))
+    for idx,year in [(4,2024),(5,2025)]:
+        at(905,idx,calc(100*(hist[str(year)]["revenue"]/hist[str(year-1)]["revenue"]-1),hp,{"year":year,"previous_year":year-1},"historical_sales_growth","100*(FY revenue/prior FY revenue-1)","percent"))
+    lit(1043,"60",fact("ftc_accrual_approx"))
+    # Mathematical constants in the explicitly named equation positions.
+    for n,indices,v,reason in [(229,[5],1,"Subtract one for relative change"),(229,[6],100,"Decimal to percent"),(231,[5],100,"Decimal to percent"),(233,[11],100,"Decimal to percent"),(237,[4,8,17,21],2,"Two guidance endpoints"),(237,[12,25],1,"Subtract one for relative change"),(237,[13,26],100,"Decimal to percent"),(386,[4,6,7],1,"Exponent numerator, subtraction and compounding identity"),(460,[1],-1,"Prior annual time index t-1"),(460,[2],1,"One plus growth"),(462,[1],-1,"Prior annual time index t-1"),(579,[1],1,"Gross financing denominator identity"),(583,[2,5],1,"Discount and fee denominator identity"),(589,[1],1,"Ownership complement"),(589,[2],-1,"Relative increase minus one"),(672,[2],1000000,"Shares to million shares"),(693,[5,11],2,"Two eligible positive observations"),(693,[7],-1,"Sample variance denominator n-1"),(726,[1,3],1,"Return formula identity"),(726,[2],-1,"Subtract one for CAGR"),(743,[7,9,19],1,"Discount/reinvestment formula identity"),(743,[10],6,"Six explicit annual periods"),(773,[5,11,12,13,16,17,20,22],1,"Transition, discount and reinvestment formula identity"),(773,[6,23],5,"Five explicit annual transition periods"),(775,[5],0,"Nonnegative incremental capital expenditure floor"),(775,[7],1,"One-period forward NOPAT index"),(821,[1],100,"Explicit warning against certainty, not assigned probability"),(905,[9],2,"Two eligible historical multiple observations")]:
+        for idx in indices:at(n,idx,const(v,reason))

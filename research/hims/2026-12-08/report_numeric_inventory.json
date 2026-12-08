@@ -3,7 +3,7 @@
   "standard_version": "2026-12-08",
   "report_version": "QA12 · dirección, competencia y trazabilidad · 08/12/2026 · modelo QA11",
   "source_file": "data/thesis-reports.json",
-  "occurrences": 3213,
+  "occurrences": 3212,
   "lines_with_candidates": 523,
   "scope": "Text-only lexical candidates, not semantic source validation; figure data and computed render metrics are additional pending checks.",
   "blocks": [
@@ -18700,11 +18700,6 @@
           "id": "N1080.3",
           "raw": "3",
           "column": 186
-        },
-        {
-          "id": "N1080.4",
-          "raw": "201",
-          "column": 229
         }
       ],
       "status": "semantic_binding_pending"
@@ -19211,5 +19206,5 @@
       "status": "semantic_binding_pending"
     }
   ],
-  "source_revision": "Clarified formula punctuation; exact source hash recorded in CI"
+  "source_revision": "Author recheck; exact source hash recorded in CI"
 }
