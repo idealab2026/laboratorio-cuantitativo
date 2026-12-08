@@ -1,0 +1,50 @@
+name: Thesis review preview
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'data/thesis-reports.json'
+      - 'data/public-theses.json'
+      - 'src/thesis-*.mjs'
+      - 'scripts/build_thesis_pdfs.py'
+      - '.github/workflows/thesis-preview.yml'
+permissions:
+  contents: read
+concurrency:
+  group: thesis-preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install PDF runtime
+        run: |
+          python3 -m pip install --disable-pip-version-check 'reportlab>=4.2,<5'
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends poppler-utils
+          fi
+      - name: Build exact website and PDF preview
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import sys
+          sys.path.insert(0,'scripts')
+          from build_thesis_pdfs import render_web_report_html,mirror_web_report
+          out=Path('thesis-preview');out.mkdir()
+          args=('HIMS','data/public-theses.json','data/thesis-reports.json','data/provisional-thesis-reports.json','data/financial-sankeys.json')
+          (out/'HIMS.html').write_text(render_web_report_html(*args),encoding='utf8')
+          mirror_web_report(*args,out/'HIMS.pdf')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: thesis-review-preview
+          path: thesis-preview/
+          retention-days: 7

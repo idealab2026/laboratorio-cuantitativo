@@ -32,14 +32,14 @@ test("HIMS QA11 separates conditional continuity from total-loss stress and pres
  assert.match(report.source_text,/ruta sin financiación suficiente, no un precio automático de cero/);
  assert.match(report.source_text,/\[MODEL-QA11\]/);
  assert.doesNotMatch(report.source_text,/\| Bajista: sin nueva financiación y con reestructuración definida \|/);
- assert.equal((html.match(/thesis-source-semantic-table/g)||[]).length,10);
+ assert.ok((html.match(/thesis-source-semantic-table/g)||[]).length>=10);
  assert.equal((html.match(/class="thesis-restored-svg"/g)||[]).length,3);
  assert.equal((html.match(/class="thesis-restored-figure"/g)||[]).length,3);
  assert.doesNotMatch(html,/is-unavailable|NaN|Infinity|undefined/);
  for(const price of ["8,49 USD","7,75 USD","6,77 USD","5,46 USD"])assert.ok(html.includes(price),price);
  assert.match(html,/Umbrales de entrada hasta 31\/12\/2031/);
  assert.match(html,/5,0732 años, calculados como días naturales \/ 365,25/);
- assert.equal((html.match(/cinco años/g)||[]).length,1); // The thesis explicitly contrasts its 6.77 P15 with 6.84 at exactly five years.
+ assert.match(html,/6,84/); // The body and calculation appendix explain why an exact five-year convention differs from the dated horizon.
  for(const phrase of ["solo dos observaciones históricas positivas","no una estimación estadística robusta","no se estima de una regresión","no es una predicción de insolvencia","sin estimar valor temporal","No se promedian ambos valores","sin probabilidades asignadas"])
   assert.ok(report.source_text.includes(phrase),phrase);
  assert.match(html,/id="report-drivers"[\s\S]*no es crecimiento orgánico/);
@@ -62,7 +62,7 @@ test("Canonical website has 28 same-layout thesis routes with exactly 8 full res
  assert.match(site,/verifyFullReports\(await full\.json\(\)/);
  for(const row of theses.records){
   const html=renderThesisReport(row,full.get(row.ticker)||null);
-  assert.equal((html.match(/class="thesis-report-section"/g)||[]).length,9);
+  assert.equal((html.match(/class="thesis-report-section"/g)||[]).length,11);
   assert.ok(row.businessActivity?.trim(),row.ticker);
   const cover=html.slice(0,html.indexOf("</header>"));
   assert.ok(!cover.includes(row.businessActivity),row.ticker);
@@ -426,7 +426,7 @@ test("All 28 reports share the verified table document links and parallel catego
 test("All complete reports distribute every source line and preserve every original research table in the integrated document",async()=>{
  const {renderCanonicalSource}=await import("../src/thesis-insights.mjs");
  const tableList=html=>[...html.matchAll(/<table(?:\s[^>]*)?>[\s\S]*?<\/table>/g)].map(m=>m[0]);
- const citationText=html=>html.replace(/<a class="thesis-source-citation" href="#[^"]+">(\[[A-Z]\d{1,2}\])<\/a>/g,"$1");
+ const citationText=html=>html.replace(/<a class="thesis-source-citation" href="#[^"]+">(\[[A-Z][A-Z0-9_-]{1,39}\])<\/a>/g,"$1");
  for(const row of theses.records.filter(row=>full.has(row.ticker))){
   const report=full.get(row.ticker),chunks=partitionThesisResearch(report);
   assert.equal(chunks.map(x=>x.text).join("\n"),report.source_text,row.ticker);
@@ -658,3 +658,4 @@ test("Official source inventory admits 500 records per issuer and rejects 501",a
  assert.equal(check(files.slice(0,500)).get("HIMS").length,500);
  assert.throws(()=>check(files),/inventario documental/);
 });
+

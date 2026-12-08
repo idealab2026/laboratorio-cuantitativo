@@ -1,0 +1,415 @@
+#!/usr/bin/env python3
+"""Structural and evidence-contract checks for MIDAS thesis publication.
+
+This verifies declared bindings, coverage and reviewer separation. It does not
+certify economic assumptions, source truth, review quality or investment merit.
+Run: python3 scripts/audit_thesis_standard.py --root .
+"""
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+import hashlib
+import json
+import math
+from pathlib import Path
+import re
+from typing import Any
+
+STANDARD_VERSION = "2026-12-08"
+VALUATION_FIELDS = (
+    "referencePrice", "referenceDate", "targetDate", "bearTarget", "baseTarget",
+    "bullTarget", "bearCagr", "baseCagr", "bullCagr", "priceFor15", "currency",
+)
+KINDS = {
+    "reported_fact", "archived_market_observation", "analyst_assumption",
+    "management_guidance_point", "calculated", "method_constant", "structural_metadata",
+}
+APPROVED = {"approved", "approved_with_exceptions"}
+HASH_RE = re.compile(r"^[0-9a-f]{64}$")
+NUMBER_RE = re.compile(r"(?<![\d.,])[-+−]?\d+(?:[.,]\d+)*(?:[ \t]*%)?")
+LEXICAL_MASKS = (
+    re.compile(r"https?://[^\s)>]+"),
+    re.compile(r"\[(?:[A-Z][A-Z0-9_.-]*)(?:[;, ]+[A-Z][A-Z0-9_.-]*)*\]"),
+    re.compile(r"\bGLP[-‑–]?\d+\b", re.I),
+    re.compile(r"\bQA\d+(?:\.\d+)*\b", re.I),
+    re.compile(r"\b(?:10[-‑–]?[KQ]|8[-‑–]?K)\b", re.I),
+    re.compile(r"\b(?:research|data)/[^\s`)>]+"),
+)
+
+
+def sha256_bytes(value: bytes) -> str:
+    return hashlib.sha256(value).hexdigest()
+
+
+def source_sha256(source_text: str) -> str:
+    return sha256_bytes(source_text.encode("utf-8"))
+
+
+def valuation_snapshot(record: dict[str, Any]) -> dict[str, Any]:
+    """The fixed financial fields protected for legacy reports."""
+    return {key: record.get(key) for key in VALUATION_FIELDS}
+
+
+def extract_numeric_tokens(text: str) -> list[str]:
+    """Return visible numeric tokens, with order and multiplicity preserved.
+
+    Omit URL paths, bracketed source IDs and lexical product/form/version names
+    (GLP-1, 10-Q, QA11). Dates, fiscal years, quantities and formula constants
+    remain candidates. Use this same function to generate coverage records.
+    """
+    masked = text
+    for pattern in LEXICAL_MASKS:
+        masked = pattern.sub(lambda match: " " * len(match.group()), masked)
+    return [match.group().strip() for match in NUMBER_RE.finditer(masked)]
+
+
+def structural_line_allowed(line: str) -> bool:
+    """Narrow allowlist for a whole-line metadata exemption.
+
+    Other metadata mixed with prose can use economic blocks whose numeric
+    occurrences point to explicit structural_metadata records instead.
+    """
+    value = line.strip()
+    if not extract_numeric_tokens(value):
+        return True
+    if re.fullmatch(r"(?:#{1,6}\s*)?\d{1,2}[.)]\s+[^\d]+", value):
+        return True
+    if re.fullmatch(r"(?:Página|Pág\.?|Page)\s+\d+(?:\s+(?:de|of)\s+\d+)?", value, re.I):
+        return True
+    date = r"(?:\d{4}-\d{2}-\d{2}|\d{1,2}/\d{1,2}/\d{4})"
+    if re.fullmatch(rf"(?:Fecha(?: de (?:corte|publicación|realización))?|Corte documental|As of)\s*[:·]?\s*{date}\.?", value, re.I):
+        return True
+    if re.fullmatch(date, value):
+        return True
+    return False
+
+
+def _finite(value: Any) -> bool:
+    if isinstance(value, float):
+        return math.isfinite(value)
+    if isinstance(value, dict):
+        return all(_finite(v) for v in value.values())
+    if isinstance(value, list):
+        return all(_finite(v) for v in value)
+    return True
+
+
+def _nonempty(value: Any) -> bool:
+    return isinstance(value, str) and bool(value.strip())
+
+
+class Audit:
+    def __init__(self, root: Path):
+        self.root = root.resolve()
+        self.errors: list[str] = []
+        self.warnings: list[str] = []
+        self.legacy: list[str] = []
+        self.current: list[str] = []
+
+    def fail(self, ticker: str, message: str) -> None:
+        self.errors.append(f"{ticker}: {message}")
+
+    def path(self, relative: Any, ticker: str) -> Path | None:
+        if not _nonempty(relative):
+            self.fail(ticker, "missing repository-relative evidence path")
+            return None
+        path = (self.root / relative).resolve()
+        if Path(relative).is_absolute() or not path.is_relative_to(self.root):
+            self.fail(ticker, f"evidence path escapes repository: {relative}")
+            return None
+        if not path.is_file():
+            self.fail(ticker, f"evidence file missing: {relative}")
+            return None
+        return path
+
+    def read(self, relative: str, ticker: str) -> tuple[Any, str] | tuple[None, None]:
+        path = self.path(relative, ticker)
+        if path is None:
+            return None, None
+        raw = path.read_bytes()
+        try:
+            result = json.loads(raw)
+        except (ValueError, UnicodeDecodeError) as exc:
+            self.fail(ticker, f"invalid JSON {relative}: {exc}")
+            return None, None
+        if not _finite(result):
+            self.fail(ticker, f"non-finite number in {relative}")
+        return result, sha256_bytes(raw)
+
+    def registry(self, ticker: str, registry: Any) -> dict[str, dict[str, Any]]:
+        if not isinstance(registry, dict):
+            self.fail(ticker, "numeric registry must be an object")
+            return {}
+        if not registry.get("schema_version") or not registry.get("units"):
+            self.fail(ticker, "registry requires schema_version and units")
+        sources = registry.get("sources")
+        if not isinstance(sources, list):
+            self.fail(ticker, "registry sources must be a list")
+            sources = []
+        source_map = {}
+        for src in sources:
+            if not isinstance(src, dict) or not _nonempty(src.get("id")):
+                self.fail(ticker, "source requires a stable id")
+                continue
+            sid = src["id"]
+            if sid in source_map:
+                self.fail(ticker, f"duplicate source id {sid}")
+            source_map[sid] = src
+            if not isinstance(src.get("url"), str) or not re.match(r"^https://[^\s]+$", src["url"]):
+                self.fail(ticker, f"source {sid} lacks a public HTTPS URL")
+            if not _nonempty(src.get("locator")):
+                self.fail(ticker, f"source {sid} lacks a precise locator")
+        rows = registry.get("records")
+        if not isinstance(rows, list) or not rows:
+            self.fail(ticker, "numeric registry records must be a nonempty list")
+            return {}
+        record_map = {}
+        for row in rows:
+            if not isinstance(row, dict) or not _nonempty(row.get("id")):
+                self.fail(ticker, "numeric record requires a stable id")
+                continue
+            rid = row["id"]
+            if rid in record_map:
+                self.fail(ticker, f"duplicate numeric id {rid}")
+            record_map[rid] = row
+            kind = row.get("kind")
+            if kind not in KINDS:
+                self.fail(ticker, f"{rid}: unknown numeric kind {kind!r}")
+            if "value" not in row or not _finite(row.get("value")):
+                self.fail(ticker, f"{rid}: missing or non-finite value")
+            if kind != "structural_metadata" and type(row.get("value")) not in (int, float):
+                self.fail(ticker, f"{rid}: expected a finite numeric value, not text, Boolean or container")
+            for name in ("unit", "status"):
+                if not _nonempty(row.get(name)):
+                    self.fail(ticker, f"{rid}: missing {name}")
+            pointer = row.get("json_pointer")
+            if pointer is not None and (not isinstance(pointer, str) or not pointer.startswith("/")):
+                self.fail(ticker, f"{rid}: invalid json_pointer")
+            refs = row.get("source_refs", [])
+            if not isinstance(refs, list) or any(not isinstance(ref, str) for ref in refs):
+                self.fail(ticker, f"{rid}: source_refs must contain source IDs")
+                refs = []
+            for ref in refs:
+                if ref not in source_map:
+                    self.fail(ticker, f"{rid}: unresolved source {ref}")
+            if kind in {"reported_fact", "archived_market_observation", "management_guidance_point"} and not refs:
+                self.fail(ticker, f"{rid}: fact, market observation or management guidance lacks source")
+            if kind in {"analyst_assumption", "method_constant", "structural_metadata"} and not _nonempty(row.get("reason")):
+                self.fail(ticker, f"{rid}: {kind} lacks reason")
+            if kind == "analyst_assumption" and not row.get("limitations"):
+                self.fail(ticker, f"{rid}: assumption lacks limitations/range discussion")
+            if kind == "calculated":
+                if not _nonempty(row.get("formula")):
+                    self.fail(ticker, f"{rid}: calculated value lacks formula")
+                if not isinstance(row.get("operands"), list) or not row["operands"]:
+                    self.fail(ticker, f"{rid}: calculated formula lacks operand IDs")
+        for rid, row in record_map.items():
+            for operand in row.get("operands", []) if isinstance(row.get("operands", []), list) else []:
+                if not isinstance(operand, str) or operand not in record_map:
+                    self.fail(ticker, f"{rid}: unresolved operand {operand!r}")
+        visiting, visited = set(), set()
+
+        def visit(rid: str) -> None:
+            if rid in visiting:
+                self.fail(ticker, f"cyclic numeric dependency at {rid}")
+                return
+            if rid in visited:
+                return
+            visiting.add(rid)
+            operands = record_map[rid].get("operands", [])
+            for dep in operands if isinstance(operands, list) else []:
+                if isinstance(dep, str) and dep in record_map:
+                    visit(dep)
+            visiting.remove(rid)
+            visited.add(rid)
+
+        for rid in record_map:
+            visit(rid)
+        gaps = registry.get("gaps")
+        if not isinstance(gaps, list):
+            self.fail(ticker, "registry requires an explicit gaps list")
+        else:
+            for gap in gaps:
+                if not isinstance(gap, dict) or gap.get("blocking", gap.get("material", True)):
+                    self.fail(ticker, f"unresolved blocking numeric gap: {gap}")
+                else:
+                    self.warnings.append(f"{ticker}: declared nonblocking numeric limitation: {gap}")
+        return record_map
+
+    def coverage(self, ticker: str, source: str, coverage: Any, records: dict[str, Any]) -> None:
+        if not isinstance(coverage, dict):
+            self.fail(ticker, "numeric coverage must be an object")
+            return
+        if coverage.get("source_sha256") != source_sha256(source):
+            self.fail(ticker, "numeric coverage is not bound to current source_text")
+        lines = source.splitlines()
+        blocks = coverage.get("blocks")
+        if not isinstance(blocks, list):
+            self.fail(ticker, "numeric coverage blocks must be a list")
+            return
+        covered = Counter()
+        for i, block in enumerate(blocks):
+            if not isinstance(block, dict):
+                self.fail(ticker, f"coverage block {i} must be an object")
+                continue
+            start, end = block.get("start_line"), block.get("end_line")
+            if type(start) is not int or type(end) is not int or not (1 <= start <= end <= len(lines)):
+                self.fail(ticker, f"coverage block {i} has invalid 1-based line range")
+                continue
+            text = "\n".join(lines[start - 1:end])
+            tokens = extract_numeric_tokens(text)
+            for line_no in range(start, end + 1):
+                if extract_numeric_tokens(lines[line_no - 1]):
+                    covered[line_no] += 1
+            if not _nonempty(block.get("reason")):
+                self.fail(ticker, f"coverage block {i} lacks reason")
+            if block.get("kind") == "structural_metadata":
+                if any(not structural_line_allowed(line) for line in lines[start - 1:end]):
+                    self.fail(ticker, f"coverage block {i} improperly exempts economic prose as metadata")
+                continue
+            if block.get("kind") != "economic":
+                self.fail(ticker, f"coverage block {i} has unknown kind")
+            refs = block.get("record_ids")
+            if not isinstance(refs, list) or not refs:
+                self.fail(ticker, f"coverage block {i} lacks record_ids")
+                refs = []
+            for ref in refs:
+                if ref not in records:
+                    self.fail(ticker, f"coverage block {i} unresolved numeric record {ref}")
+            numbers = block.get("numbers")
+            if not isinstance(numbers, list):
+                self.fail(ticker, f"coverage block {i} requires occurrence-level numbers")
+                continue
+            actual = []
+            for number in numbers:
+                if not isinstance(number, dict) or not _nonempty(number.get("raw")):
+                    self.fail(ticker, f"coverage block {i} invalid number occurrence")
+                    continue
+                actual.append(number["raw"])
+                targets = number.get("record_ids")
+                if not isinstance(targets, list) or not targets:
+                    self.fail(ticker, f"coverage block {i} orphan numeric occurrence {number['raw']}")
+                    continue
+                for target in targets:
+                    if target not in records or target not in refs:
+                        self.fail(ticker, f"coverage block {i} unresolved occurrence binding {target}")
+            if Counter(actual) != Counter(tokens):
+                self.fail(ticker, f"coverage block {i} numeric tokens/multiplicities do not match source")
+        for line_no, line in enumerate(lines, start=1):
+            if extract_numeric_tokens(line) and covered[line_no] != 1:
+                self.fail(ticker, f"line {line_no}: numeric coverage count {covered[line_no]}, expected 1")
+
+    def quality(self, ticker: str, source: str, quality: Any, registry_hash: str, coverage_hash: str) -> None:
+        if not isinstance(quality, dict):
+            self.fail(ticker, "quality review must be an object")
+            return
+        for key, expected in (
+            ("ticker", ticker), ("standard_version", STANDARD_VERSION),
+            ("source_sha256", source_sha256(source)),
+            ("numeric_registry_sha256", registry_hash),
+            ("numeric_coverage_sha256", coverage_hash),
+        ):
+            if quality.get(key) != expected:
+                self.fail(ticker, f"quality review {key} mismatch")
+        author = quality.get("report_author")
+        if not _nonempty(author):
+            self.fail(ticker, "quality review requires report_author")
+        manifest = quality.get("model_manifest")
+        if not isinstance(manifest, dict) or not HASH_RE.fullmatch(str(manifest.get("sha256", ""))):
+            self.fail(ticker, "quality review requires model_manifest path and SHA-256")
+        else:
+            path = self.path(manifest.get("path"), ticker)
+            if path and sha256_bytes(path.read_bytes()) != manifest["sha256"]:
+                self.fail(ticker, "quality review model_manifest SHA-256 mismatch")
+        if quality.get("material_gaps") != []:
+            self.fail(ticker, "quality review must explicitly declare no unresolved material_gaps")
+        gates = quality.get("gates")
+        if not isinstance(gates, list) or [g.get("id") for g in gates if isinstance(g, dict)] != [f"G0{i}" for i in range(1, 6)]:
+            self.fail(ticker, "quality review requires five sequential G01..G05 gate records")
+            return
+        for gate in gates:
+            gid = gate["id"]
+            if gate.get("status") not in APPROVED:
+                self.fail(ticker, f"{gid}: no independent approved verdict")
+            reviewer, gate_author = gate.get("reviewer"), gate.get("author")
+            if not _nonempty(reviewer) or not _nonempty(gate_author):
+                self.fail(ticker, f"{gid}: reviewer and author must be named")
+            elif reviewer.strip().casefold() in {gate_author.strip().casefold(), str(author).strip().casefold()}:
+                self.fail(ticker, f"{gid}: self approval is not independent review")
+            for field in ("scope", "reviewed_at"):
+                if not _nonempty(gate.get(field)):
+                    self.fail(ticker, f"{gid}: missing {field}")
+            if not isinstance(gate.get("evidence"), list) or not gate["evidence"] or any(not _nonempty(e) for e in gate["evidence"]):
+                self.fail(ticker, f"{gid}: review evidence is required")
+            else:
+                for evidence in gate["evidence"]:
+                    if re.match(r"^https://[^\s]+$", evidence):
+                        continue
+                    self.path(evidence.split("#", 1)[0], ticker)
+
+    def run(self) -> dict[str, Any]:
+        reports_data, _ = self.read("data/thesis-reports.json", "repository")
+        records_data, _ = self.read("data/public-theses.json", "repository")
+        legacy_data, _ = self.read("data/thesis-standard-legacy.json", "repository")
+        if not all(isinstance(d, dict) for d in (reports_data, records_data, legacy_data)):
+            return self.result()
+        records = {r["ticker"]: r for r in records_data.get("records", []) if isinstance(r, dict) and "ticker" in r}
+        legacy = legacy_data.get("reports", {})
+        if not isinstance(legacy, dict):
+            self.fail("repository", "legacy reports must be a mapping")
+            legacy = {}
+        for report in reports_data.get("reports", []):
+            ticker = report.get("ticker", "UNKNOWN")
+            if report.get("publication_gate") != "approved":
+                continue
+            source = report.get("source_text")
+            if not isinstance(source, str) or not source.strip():
+                self.fail(ticker, "approved report lacks source_text")
+                continue
+            standard = report.get("research_standard")
+            if standard is None:
+                old = legacy.get(ticker)
+                if not isinstance(old, dict) or old.get("source_sha256") != source_sha256(source):
+                    self.fail(ticker, "new or changed approved report requires current research_standard")
+                elif old.get("valuation") != valuation_snapshot(records.get(ticker, {})):
+                    self.fail(ticker, "legacy valuation changed without current-standard review")
+                else:
+                    self.legacy.append(ticker)
+                    self.warnings.append(f"{ticker}: unchanged legacy; current-standard compliance NOT certified")
+                continue
+            if not isinstance(standard, dict) or standard.get("version") != STANDARD_VERSION:
+                self.fail(ticker, "invalid research_standard version/object")
+                continue
+            if standard.get("status") not in {"reviewed", "reviewed_with_exceptions"}:
+                self.fail(ticker, "approved report lacks a reviewed current-standard status")
+            registry, registry_hash = self.read(standard.get("numeric_registry"), ticker)
+            coverage, coverage_hash = self.read(standard.get("numeric_coverage"), ticker)
+            quality, _ = self.read(standard.get("audit"), ticker)
+            record_map = self.registry(ticker, registry)
+            self.coverage(ticker, source, coverage, record_map)
+            self.quality(ticker, source, quality, registry_hash, coverage_hash)
+            self.current.append(ticker)
+        return self.result()
+
+    def result(self) -> dict[str, Any]:
+        return {
+            "check": "midas_thesis_evidence_contract", "standard_version": STANDARD_VERSION,
+            "passed": not self.errors, "current_contract_checked": self.current,
+            "legacy_preserved_not_certified": self.legacy,
+            "errors": self.errors, "warnings": self.warnings,
+            "scope": "Structural bindings, numeric occurrence coverage, evidence fields and declared independent-review records; not an automated scientific or investment opinion.",
+        }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
+    args = parser.parse_args()
+    result = Audit(args.root).run()
+    print(json.dumps(result, indent=2, ensure_ascii=False))
+    return 0 if result["passed"] else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
