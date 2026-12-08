@@ -14,21 +14,26 @@ La controversia decisiva es cuánto beneficio y caja conservará la compañía a
 
 #### Ficha financiera y bursátil
 
-Resumen inicial; TTM completo y múltiplos de referencia pendientes de conciliación.
+Métricas TTM calculadas FY2025+9M2026−9M2025. EV proxy de fechas mixtas: no EV contemporáneo, omite arrendamientos y pagos diferidos. No es el múltiplo de salida de la valoración.
 
 | Métrica | Valor | Unidad o moneda | Período o fecha | Fuente |
 | --- | --- | --- | --- | --- |
 | Ingresos | 2347,637 | MUSD | FY2025 | [A25] |
-| EBITDA operativo (EBIT+D&A) | 160,115 | MUSD | FY2025 | [A25] y history_inputs.json |
-| EBIT | 105,613 | MUSD | FY2025 | [A25] |
-| Beneficio neto | 128,365 | MUSD | FY2025 | [A25] |
-| FCF de caja | 57,415 | MUSD | FY2025 | CFO−CapEx; [A25] |
-| Caja e inversiones líquidas | 928,755 | MUSD | 31/12/2025 | [A25] |
-| Deuda principal | 1000 | MUSD | 31/12/2025 | [A25] |
-| Acciones A+V emitidas | 227,245521 | millones | 31/12/2025 | [A25] |
-| Precio de referencia | 14,87 | USD | 04/12/2026 | [PRECIO] modelo congelado |
-| ROIC | N/D homogéneo | % | FY2025 | Capital invertido medio pendiente |
-| Capitalización/EV | N/D al corte de cotización | MUSD | 04/12/2026 | No mezclar saldo de acciones de septiembre con fecha de referencia sin explicitarlo |
+| Ingresos TTM | 2869,509 | MUSD | TTM Q3 2026 | FY25+9M26−9M25 |
+| EBITDA operativo | -124,743 | MUSD | TTM Q3 2026 | EBIT+D&A |
+| EBIT | -232,475 | MUSD | TTM Q3 2026 | [A25] [Q3] |
+| Beneficio neto | -190,844 | MUSD | TTM Q3 2026 | [A25] [Q3] |
+| FCF de caja | 8,244 | MUSD | TTM Q3 2026 | CFO−CapEx |
+| Caja e inversiones | 712,221 | MUSD | 30/09/2026 | [Q3] |
+| Deuda principal | 1402,5 | MUSD | 30/09/2026 | [Q3] |
+| Deuda neta proxy | 690,279 | MUSD | 30/09/2026 | principal−liquidez |
+| ROIC proxy FY2025 | 20,09% | % | FY2025 | 10.3; IC medio; limitaciones 5.6 |
+| Precio referencia | 14,87 | USD | 04/12/2026 | [PRECIO] modelo congelado |
+| Capitalización proxy | 3485,713 | MUSD | precio 04/12; acciones 06/11 | 14,87 ×234,412422 M |
+| EV proxy | 4175,992 | MUSD | balance 30/09; precio 04/12; acciones 06/11 | capitalización + deuda principal − liquidez |
+| EV/ventas proxy | 1,46 | veces | TTM Q3 2026 | EV proxy / ingresos TTM |
+| EV/EBIT y EV/EBITDA | N/M | veces | TTM Q3 2026 | denominadores negativos |
+| EV/FCF caja proxy | 506,55 | veces | TTM Q3 2026 | FCF de caja positivo muy reducido; no comparable IDC |
 
 ### 1.3. Precio, valoración y rentabilidad esperada
 
@@ -89,12 +94,15 @@ El fundador y director general ha ejercido desde septiembre de 2016 según el di
 
 #### Hitos corporativos
 
-Cronología inicial; comprobar fecha IPO y otras adquisiciones con documentos de cierre.
+Cronología de hitos documentados; no representa todos los cambios societarios. Fechas de cierre y condiciones exactas de adquisiciones más recientes en disclosures respectivos.
 
 | Fecha | Hito | Tipo | Impacto en el negocio | Fuente |
 | --- | --- | --- | --- | --- |
-| 2016-09 | Inicio del mandato de Dudum como CEO y director | Gobierno | Continuidad del fundador | [NEW-HIMS-TEAM] |
-| 2026 | Adquisición de Eucalyptus | M&A | Aumenta perímetro y compromisos de financiación | [EUC] |
+| 2016-09 | Inicio del mandato de Dudum como CEO y director | Gobierno | Continuidad fundador | [NEW-HIMS-TEAM] |
+| 2021-01-20 | Combinación empresarial con Oaktree Acquisition Corp.; cotización NYSE | SPAC | No IPO convencional; rompe comparabilidad de capital inicial | https://www.sec.gov/Archives/edgar/data/1773751/000177375124000025/hims-20231231.htm |
+| 2021-06 | Adquisición Honest Health (HHL) | M&A | Expansión internacional | https://www.sec.gov/Archives/edgar/data/1773751/000177375124000025/hims-20231231.htm |
+| 2021-07 | Adquisición Apostrophe | M&A | Ampliación dermatología | https://www.sec.gov/Archives/edgar/data/1773751/000177375124000025/hims-20231231.htm |
+| 2026 | Adquisición Eucalyptus | M&A | Mayor perímetro y compromisos de financiación | [EUC] |
 | 2026-11-18 | Lanzamiento Peptides+ | Oferta | Opcionalidad, sin imputar ventas adicionales | [PEPTIDES] |
 
 ### 2.3. Productos y servicios
@@ -124,16 +132,24 @@ Las especialidades establecidas aportan la base comercial. La empresa indica que
 
 #### Ingresos por geografía
 
-MUSD; los porcentajes y variaciones son cálculo de autor. La geografía no es una especialidad. Completar serie anual y trimestres faltantes.
+MUSD. FY2023–25 y trimestres 2025–Q3 2026; Q4 2025=FY−9M. Peso y YoY calculados con el mismo perímetro. No se dispone de desglose por especialidad y no se extrapola a 2021–22.
 
 | Ejercicio o trimestre | País o región | Ingresos | Peso en ventas | Crecimiento | Fuente |
 | --- | --- | --- | --- | --- | --- |
+| 2023 | EE.UU. | 854,494 | 97,99% | N/D | [A23] · https://www.sec.gov/Archives/edgar/data/1773751/000177375124000025/hims-20231231.htm |
+| 2023 | Resto del mundo | 17,506 | 2,01% | N/D | [A23] · https://www.sec.gov/Archives/edgar/data/1773751/000177375124000025/hims-20231231.htm |
+| 2024 | EE.UU. | 1449,671 | 98,18% | 69,65% | [A24] · https://www.sec.gov/Archives/edgar/data/1773751/000177375125000062/hims-20241231.htm |
+| 2024 | Resto del mundo | 26,843 | 1,82% | 53,34% | [A24] · https://www.sec.gov/Archives/edgar/data/1773751/000177375125000062/hims-20241231.htm |
+| 2025 | EE.UU. | 2213,648 | 94,29% | 52,7% | [A25] · https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm |
+| 2025 | Resto del mundo | 133,989 | 5,71% | 399,16% | [A25] · https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm |
 | Q1 2025 | EE.UU. | 578,692 | 98,75% | N/D comparable previo | [Q1/Q2/Q3] y supplemental_source_inputs.json |
 | Q1 2025 | Resto del mundo | 7,318 | 1,25% | N/D comparable previo | Total menos EE.UU.; misma fuente |
 | Q2 2025 | EE.UU. | 537,286 | 98,61% | N/D comparable previo | [Q1/Q2/Q3] y supplemental_source_inputs.json |
 | Q2 2025 | Resto del mundo | 7,547 | 1,39% | N/D comparable previo | Total menos EE.UU.; misma fuente |
 | Q3 2025 | EE.UU. | 543,523 | 90,74% | N/D comparable previo | [Q1/Q2/Q3] y supplemental_source_inputs.json |
 | Q3 2025 | Resto del mundo | 55,453 | 9,26% | N/D comparable previo | Total menos EE.UU.; misma fuente |
+| Q4 2025 | EE.UU. | 554,147 | 89,69% | N/D comparable previo | [A25] [Q3] FY25−9M25 |
+| Q4 2025 | Resto del mundo | 63,671 | 10,31% | N/D comparable previo | [A25] [Q3] FY25−9M25 |
 | Q1 2026 | EE.UU. | 529,909 | 87,14% | -8,43% | [Q1/Q2/Q3] y supplemental_source_inputs.json |
 | Q1 2026 | Resto del mundo | 78,195 | 12,86% | 968,53% | Total menos EE.UU.; misma fuente |
 | Q2 2026 | EE.UU. | 621,83 | 82,56% | 15,74% | [Q1/Q2/Q3] y supplemental_source_inputs.json |
@@ -143,12 +159,20 @@ MUSD; los porcentajes y variaciones son cálculo de autor. La geografía no es u
 
 #### Ingresos y resultados por segmento
 
-Canales, no segmentos contables separados. El emisor no ofrece el P&L completo por especialidad. Revisar nota de segmentos y desgloses anuales.
+Canales de FY2021–25, no segmentos operativos independientes. Un segmento operativo reportado; no se inventa P&L por especialidad. Desde Q1 2026 cambio de reporting; no se prolonga la serie online/wholesale sin disclosure. Otras ventas = consolidado−online.
 
 | Ejercicio o trimestre | Segmento | Ingresos | Peso en ventas | Crecimiento | Margen o beneficio segmentario | Fuente |
 | --- | --- | --- | --- | --- | --- | --- |
-| FY2025 | Canal online | 2311,449 | 98,46% | N/D | N/D | [A25] |
-| FY2025 | Otros canales | 36,188 | 1,54% | N/D | N/D | Total menos online [A25] |
+| 2021 | Online | 259,17 | 95,33% | N/D | N/D P&L canal | [A21] · https://www.sec.gov/Archives/edgar/data/1773751/000177375122000039/hims-20211231.htm |
+| 2021 | Otros canales | 12,708 | 4,67% | N/D | N/D P&L canal | [A21] · https://www.sec.gov/Archives/edgar/data/1773751/000177375122000039/hims-20211231.htm |
+| 2022 | Online | 502,507 | 95,37% | 93,89% | N/D P&L canal | [A22] · https://www.sec.gov/Archives/edgar/data/1773751/000177375123000029/hims-20221231.htm |
+| 2022 | Otros canales | 24,409 | 4,63% | 92,08% | N/D P&L canal | [A22] · https://www.sec.gov/Archives/edgar/data/1773751/000177375123000029/hims-20221231.htm |
+| 2023 | Online | 842,381 | 96,6% | 67,64% | N/D P&L canal | [A23] · https://www.sec.gov/Archives/edgar/data/1773751/000177375124000025/hims-20231231.htm |
+| 2023 | Otros canales | 29,619 | 3,4% | 21,34% | N/D P&L canal | [A23] · https://www.sec.gov/Archives/edgar/data/1773751/000177375124000025/hims-20231231.htm |
+| 2024 | Online | 1437,937 | 97,39% | 70,7% | N/D P&L canal | [A24] · https://www.sec.gov/Archives/edgar/data/1773751/000177375125000062/hims-20241231.htm |
+| 2024 | Otros canales | 38,577 | 2,61% | 30,24% | N/D P&L canal | [A24] · https://www.sec.gov/Archives/edgar/data/1773751/000177375125000062/hims-20241231.htm |
+| 2025 | Online | 2311,449 | 98,46% | 60,75% | N/D P&L canal | [A25] · https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm |
+| 2025 | Otros canales | 36,188 | 1,54% | -6,19% | N/D P&L canal | [A25] · https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm |
 
 #### Distribución de ingresos por segmentos y geografías
 
@@ -312,7 +336,15 @@ No equiparar TAM farmacéutico con ingreso accesible de HIMS.
 
 La expansión de GLP-1 y alternativas de acceso amplía el mercado potencial a la vez que refuerza la competencia de fabricantes y plataformas. No existe aún una serie homogénea del mercado de intermediación de HIMS ni un forecast independiente contrastado; no se construye un CAGR sectorial a partir de ventas de fabricantes. [T03] [T04] [H10] [H11]
 
-**Pendiente:** Tabla pendiente — Historia y previsión sectorial: Falta serie primaria homogénea de tamaño del mercado de intermediación, distinta de ventas de GLP-1.
+#### Historia y previsión sectorial
+
+Separa adopción de telemedicina, reembolso Medicare y mercado privado de pago directo. No se convierte prevalencia o uso en dólares sin conversión, frecuencia y ticket comparables. Falta serie de tamaño, crecimiento y concentración del mercado DTC; gap de evidencia real.
+
+| Período | Mercado | Tamaño | Crecimiento | Concentración | Observado o estimado | Fuente |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2021 | Uso de telemedicina; adultos EE.UU. | 37,0% declaró uso en últimos 12 meses | N/D | N/D | Observado, encuesta poblacional; no ingresos ni TAM | CDC NCHS Data Brief 445: https://www.cdc.gov/nchs/products/databriefs/db445.htm |
+| Hasta Q4 2025 | Telehealth Medicare fee-for-service | Serie de uso publicada; no se ha trasladado el total de beneficiarios a este TAM | N/D comparabilidad DTC | N/D | Observado/preliminar según período; no equivale a clientes HIMS | CMS Medicare Telehealth Trends: https://data.cms.gov/summary-statistics-on-use-and-payments/medicare-medicaid-service-type-reports/medicare-telehealth-trends |
+| 2026 | Intermediación directa multiespecialidad | N/D; no existe denominador de ingresos homogéneo recuperado | N/D | N/D | No estimado: no usar ventas de GLP-1 de fabricantes como tamaño de plataforma | [A25] [Q3]; disclosures de competidores |
 
 ### 3.9. Porter — rivalidad entre competidores
 
@@ -375,21 +407,17 @@ Las comparaciones de precios son observaciones de páginas comerciales al corte,
 
 #### Comparativa de competidores
 
-Matriz ampliada de perímetros; falta extracción y reconciliación financiera por par y cuota comparable. No se asigna a un segmento la cifra total de su grupo.
+MUSD; comparación consolidada TTM y EV proxies de balance/fechas mixtas. No atribuir ventas totales de pares a la vertical DTC; ROIC no homogéneo. FCF caja, no IDC. Ro y Amazon sin denominador comparable. Matriz de fabricantes/proveedores y sustitutos permanece en el texto y demás tablas.
 
 | Empresa o ticker | Mercado y segmento | Productos y canales | Precio comparable | Ingresos | Crecimiento | Margen EBIT | FCF | ROIC | EV y múltiplos | Período | Fuente |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| HIMS | Pago directo multiespecialidad | Plataforma + farmacia + atención | 149 USD/mes peso, tras promo; fármaco aparte | 890,373 Q3 2026 | 48,65% YoY Q3 | -7,43% Q3 | 26,0 Q3 | N/D | N/D comparables actuales | Q3 2026 | [NEW-Q3] [H07] |
+| HIMS | Pago directo multiespecialidad | Plataforma + farmacia + atención | 149 USD/mes peso tras promo; fármaco aparte | 2869,509 | N/D TTM previo | -8,1% | 8,244 | 20,09% FY25 proxy | 4175,992 MUSD; EV/ventas 1,46×; EV/EBIT N/M | TTM Q3 2026; fechas mixtas | [A25] [Q3] [H07] |
+| TDOC | Atención virtual / BetterHelp | Perímetro consolidado | N/D comparable | 2468,143 | N/D | -6,6% | 138,797 | N/D homogéneo | 1579,273 MUSD; EV/ventas 0,64×; EV/FCF 11,38× | TTM 30/09/26; precio 04/12/26 | peer_ttm_comparison.json |
+| LFMD | Telemedicina peso | Perímetro consolidado | N/D comparable | 189,005 | N/D | -11,84% | -16,668 | N/D homogéneo | 88,312 MUSD; EV/ventas 0,47×; EV/FCF N/M | TTM 30/09/26; precio 04/12/26 | peer_ttm_comparison.json |
+| GDRX | Acceso farmacia | Perímetro consolidado | N/D comparable | 837,373 | N/D | 13,91% | 154,764 | N/D homogéneo | 870,131 MUSD; EV/ventas 1,04×; EV/FCF 5,62× | TTM 30/09/26; precio 04/12/26 | peer_ttm_comparison.json |
+| DOCS | Red profesional | Perímetro consolidado | N/D comparable | 661,58 | N/D | 26,34% | 296,72 | N/D homogéneo | 4515,952 MUSD; EV/ventas 6,83×; EV/FCF 15,22× | TTM 30/09/26; precio 04/12/26 | peer_ttm_comparison.json |
 | Ro (privada) | Competidor directo | Peso, sexual/capilar y farmacia | 149 USD/mes flexible; equivalente 74 USD prepago anual | N/D | N/D | N/D | N/D | N/D | N/D | Oferta al corte | [H08] [H13] |
-| Amazon One Medical | Atención primaria y farmacia | Consulta virtual puntual y otros programas | 39 USD mensajería / 59 USD vídeo en modalidad citada | N/D vertical | N/D | N/D | N/D | N/D | N/D vertical | Oferta al corte | [H09] |
-| LifeMD (LFMD) | Competidor telemedicina | Atención virtual y control de peso | N/D comparable | Ver peer_inputs.json | N/D | N/D | N/D | N/D | N/D | TTM Q3 2026 pendiente de volcado | [NEW-LFMD-TEAM] [MODEL] |
-| Teladoc (TDOC) | Comparable telemedicina; sustituto en ciertas necesidades | Atención virtual y BetterHelp | N/D comparable | Ver peer_inputs.json | N/D | N/D | N/D | N/D | N/D | TTM Q3 2026 pendiente de volcado | [NEW-TDOC-TEAM] [MODEL] |
-| GoodRx (GDRX) | Comparable farmacia/acceso | Mercado de acceso y programas farmacéuticos | N/D comparable | Ver peer_inputs.json | N/D | N/D | N/D | N/D | N/D | TTM Q3 2026 pendiente de volcado | [NEW-GDRX-TEAM] [MODEL] |
-| Doximity (DOCS) | Comparable financiero no rival directo | Herramientas a profesionales sanitarios | N/D comparable | Ver peer_inputs.json | N/D | N/D | N/D | N/D | N/D | TTM Q3 2026 pendiente de volcado | [NEW-DOCS-TEAM] [MODEL] |
-| Novo Nordisk / Lilly | Fabricantes y canales alternativos | Molécula, suministro y acceso directo | N/D comparable | N/D vertical | N/D | N/D | N/D | N/D | N/D | Corte | [H10] [H11] [H12] |
-| Curology | Dermatología | Formulación personalizada | N/D comparable | N/D vertical | N/D | N/D | N/D | N/D | N/D | Corte | [H14] |
-| Talkiatry | Salud mental | Psiquiatría con aseguradoras | N/D comparable | N/D vertical | N/D | N/D | N/D | N/D | N/D | Corte | [H15] |
-| Function / Maximus / Superpower | Diagnóstico, hormonas y péptidos | Servicios especializados | N/D comparable | N/D vertical | N/D | N/D | N/D | N/D | N/D | Corte | [H16] [H17] [T05] |
+| Amazon One Medical | Atención primaria y farmacia | Consulta virtual puntual y otros programas | 39 USD mensajería /59 USD vídeo en modalidad citada | N/D vertical | N/D | N/D | N/D | N/D | N/D vertical | Oferta al corte | [H09] |
 
 ### 3.15. Cuotas de mercado y posicionamiento competitivo
 
@@ -399,7 +427,18 @@ No se dispone de CAC, LTV, churn, margen de contribución ni cuota por vertical 
 
 La información disponible no proporciona cuotas homogéneas por especialidad. Una posición comercial documentada se describe cualitativamente; no se deduce cuota de suscriptores ni de ventas globales de fármacos. [A25] [Q3]
 
-**Pendiente:** Tabla pendiente — Cuotas y posicionamiento: No hay cuotas comparables por vertical; falta extracción de fuentes y denominadores.
+#### Cuotas y posicionamiento
+
+No se atribuyen cuotas a partir de ventas de grupos con negocios y perímetros diferentes. La posición documentada cumple la descripción competitiva, pero cuota y concentración comparables siguen N/D.
+
+| Empresa | Mercado delimitado | Período | Cuota o posición documentada | Variación | Unidad | Fuente |
+| --- | --- | --- | --- | --- | --- | --- |
+| HIMS | Pago directo multiespecialidad | Q3 2026 | 2,788 M suscriptores globales; cuota N/D | 48,65% YoY ventas Q3, no cuota | clientes / ventas | [Q3] https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/hims-20260930.htm |
+| Ro | Pago directo peso y salud masculina | Corte de análisis | Oferta y cuota de suscripción comparable; denominador de pacientes N/D | N/D | posición cualitativa | [H08] [H13] |
+| LFMD | Telemedicina y control de peso | TTM Q3 2026 | Ingresos consolidados 189,005 MUSD; cuota N/D | N/D | ventas consolidadas | peer_ttm_comparison.json |
+| TDOC | Atención virtual / BetterHelp | TTM Q3 2026 | Ingresos 2468,143 MUSD; cuota DTC N/D | N/D | ventas consolidadas | peer_ttm_comparison.json |
+| GDRX | Ahorro y acceso farmacia | TTM Q3 2026 | Ingresos 837,373 MUSD; cuota N/D | N/D | ventas consolidadas | peer_ttm_comparison.json |
+| DOCS | Red profesional sanitaria | TTM Q3 2026 | Ingresos 661,58 MUSD; no mismo mercado DTC | N/D | ventas consolidadas | peer_ttm_comparison.json |
 
 #### Cuotas de mercado y comparativa de competidores
 
@@ -421,13 +460,18 @@ Como diagnóstico agregado, el beneficio bruto dividido por ese mismo promedio y
 
 #### Capacidad comercial y economía unitaria
 
-Definición de ARPU y suscriptores en 4.1; completar cohortes y serie comparables.
+Suscriptores a cierre. ARPU online histórico y total no son intercambiables; series y frecuencias separadas. Cambio neto de suscriptores no es churn. Cohortes CAC/LTV y contribución homogéneas no divulgadas; no se fabrican ratios.
 
 | Período | Segmento | Clientes o usuarios | Retención o churn | ARPU o ticket | CAC | LTV | Canal | Fuente |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Q3 2025 | Consolidado | 2,471 M suscriptores | N/D | 81 USD mensual | N/D | N/D | Online predominante | [NEW-Q3] |
-| Q2 2026 | Consolidado | 2,891 M suscriptores | N/D | N/D | N/D | N/D | Online predominante | [Q3] [Q2] |
-| Q3 2026 | Consolidado | 2,788 M suscriptores | N/D (variación neta no churn) | 105 USD mensual; incluye compras no suscritas | N/D | N/D | Online predominante | [NEW-Q3] [Q3] |
+| 2021 | Consolidado | 0,554 M suscriptores | N/D cohortes | 51 USD mensual online | N/D | N/D | Online histórico | [A21] · https://www.sec.gov/Archives/edgar/data/1773751/000177375122000039/hims-20211231.htm Key Business Metrics |
+| 2022 | Consolidado | 1,04 M suscriptores | N/D cohortes | 53 USD mensual online | N/D | N/D | Online histórico | [A22] · https://www.sec.gov/Archives/edgar/data/1773751/000177375123000029/hims-20221231.htm Key Business Metrics |
+| 2023 | Consolidado | 1,537 M suscriptores | N/D cohortes | 54 USD mensual online / 56 total | N/D | N/D | Online histórico | [A23] · https://www.sec.gov/Archives/edgar/data/1773751/000177375124000025/hims-20231231.htm Key Business Metrics |
+| 2024 | Consolidado | 2,229 M suscriptores | N/D cohortes | 64 USD mensual online / 65 total | N/D | N/D | Online histórico | [A24] · https://www.sec.gov/Archives/edgar/data/1773751/000177375125000062/hims-20241231.htm Key Business Metrics |
+| 2025 | Consolidado | 2,511 M suscriptores | N/D cohortes | 81 USD mensual online / 83 total | N/D | N/D | Online histórico | [A25] · https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm Key Business Metrics |
+| Q3 2025 | Consolidado | 2,471 M | N/D | 81 USD mensual total | N/D | N/D | Total | [Q3] |
+| Q2 2026 | Consolidado | 2,891 M | N/D | N/D | N/D | N/D | Total | [Q2] |
+| Q3 2026 | Consolidado | 2,788 M | N/D churn; −3,56% suscriptores netos vs Q2 | 105 USD mensual; incluye compras no suscritas | N/D | N/D | Total | [Q3] |
 
 ### 4.2. Capacidades técnicas y productivas
 
@@ -468,7 +512,17 @@ Serie de tecnología, no I+D puro. Completar proyectos y resultados.
 
 La capacidad humana combina tecnología, marketing, atención, farmacia, regulación y seguridad. La rotación de responsables operativos y la transición de política elevan la necesidad de comprobar continuidad y control; no atribuir un motivo personal a las salidas. Plantilla, rotación y productividad por función requieren extracción de los 10-K. [H01] [H04] [NEW-HIMS-TEAM]
 
-**Pendiente:** Tabla pendiente — Recursos humanos y organizativos: Extraer plantilla histórica, rotación y productividad de informes oficiales; no se ha verificado serie.
+#### Recursos humanos y organizativos
+
+Plantilla a cierre según 10-K: los primeros años indican full-time; posteriores empleados reportados. Ventas/plantilla de cierre es ratio de escala, no productividad laboral ni FTE medio. La adquisición y subcontratación cambian el perímetro. No imputar rotación a partir del aumento de plantilla.
+
+| Período | Plantilla | Función o geografía | Rotación publicada | Productividad | Dependencia crítica | Fuente |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2021 | 398 | full-time | N/D rotación homogénea | 683111 USD ventas / empleado cierre | Capacidad clínica, farmacia, tecnología y control; empleados excluyen parte de red profesional externa | [A21] · https://www.sec.gov/Archives/edgar/data/1773751/000177375122000039/hims-20211231.htm Human Capital |
+| 2022 | 651 | full-time | N/D rotación homogénea | 809395 USD ventas / empleado cierre | Capacidad clínica, farmacia, tecnología y control; empleados excluyen parte de red profesional externa | [A22] · https://www.sec.gov/Archives/edgar/data/1773751/000177375123000029/hims-20221231.htm Human Capital |
+| 2023 | 1046 | reported employees; end-of-year | N/D rotación homogénea | 833652 USD ventas / empleado cierre | Capacidad clínica, farmacia, tecnología y control; empleados excluyen parte de red profesional externa | [A23] · https://www.sec.gov/Archives/edgar/data/1773751/000177375124000025/hims-20231231.htm Human Capital |
+| 2024 | 1637 | reported employees; end-of-year | N/D rotación homogénea | 901963 USD ventas / empleado cierre | Capacidad clínica, farmacia, tecnología y control; empleados excluyen parte de red profesional externa | [A24] · https://www.sec.gov/Archives/edgar/data/1773751/000177375125000062/hims-20241231.htm Human Capital |
+| 2025 | 2442 | reported employees; end-of-year | N/D rotación homogénea | 961358 USD ventas / empleado cierre | Capacidad clínica, farmacia, tecnología y control; empleados excluyen parte de red profesional externa | [A25] · https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm Human Capital |
 
 ### 4.5. Ventajas competitivas (MOAT)
 
@@ -565,21 +619,33 @@ Figura SVG incluida en HIMS-review.html, en este mismo subepígrafe.
 
 #### Cuenta de resultados histórica
 
-MUSD; EBITDA operativo = EBIT+D&A, no EBITDA ajustado. Beneficio bruto anual reconstruido únicamente si hay cuatro trimestres. La columna resultado financiero usa otros ingresos netos, no solo intereses. Completar históricos faltantes.
+MUSD; EBITDA operativo = EBIT+D&A, no ajustado. Cifras GAAP, impuestos negativos son beneficios fiscales; resultado financiero anual recoge otros ingresos netos, no solo intereses. 2024–26 trimestre de cierre reconstruido por diferencias cuando corresponde; D&A y resultado financiero/impuesto trimestral se dejan N/D donde no se extrajeron. TTM Q3 2026 en base homogénea de 12 meses.
 
 | Período | Ingresos | Crecimiento interanual | Coste de ventas | Beneficio bruto | EBITDA | D&A | EBIT | Resultado financiero | Impuestos | Beneficio neto | Fuente |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2021 | 271,878 | N/D | N/D | N/D | -110,967 | 4,075 | -115,042 | 4,247 | -3,136 | -107,659 | research/hims/2026-12-08/model/qa10/basis/history_inputs.json, years.2021; FY2021; FY2021 |
-| 2022 | 526,916 | 93,81% | N/D | N/D | -61,223 | 7,474 | -68,697 | 2,988 | -0,031 | -65,678 | research/hims/2026-12-08/model/qa10/basis/history_inputs.json, years.2022; FY2022; FY2022 |
-| 2023 | 872 | 65,49% | N/D | N/D | -19,938 | 9,515 | -29,453 | 7,882 | 1,975 | -23,546 | research/hims/2026-12-08/model/qa10/basis/history_inputs.json, years.2023; FY2025 comparative statements; FY2024 comparative balance |
-| 2024 | 1476,514 | 69,32% | 303,379 | 1173,135 | 78,991 | 17,088 | 61,903 | 9,808 | -54,327 | 126,038 | research/hims/2026-12-08/model/qa10/basis/history_inputs.json, years.2024; FY2025 comparative statements; FY2025 balance |
-| 2025 | 2347,637 | 59% | 614,259 | 1733,378 | 160,115 | 54,502 | 105,613 | 18,311 | -4,441 | 128,365 | research/hims/2026-12-08/model/qa10/basis/history_inputs.json, years.2025; FY2025 comparative statements; FY2025 balance |
+| 2021 | 271,878 | N/D base 2020 | 67,384 | 204,494 | -110,967 | 4,075 | -115,042 | 4,247 | -3,136 | -107,659 | [A21] · https://www.sec.gov/Archives/edgar/data/1773751/000177375122000039/hims-20211231.htm |
+| 2022 | 526,916 | 93,81% | 118,194 | 408,722 | -61,223 | 7,474 | -68,697 | 2,988 | -0,031 | -65,678 | [A22] · https://www.sec.gov/Archives/edgar/data/1773751/000177375123000029/hims-20221231.htm |
+| 2023 | 872 | 65,49% | 157,051 | 714,949 | -19,938 | 9,515 | -29,453 | 7,882 | 1,975 | -23,546 | [A23] · https://www.sec.gov/Archives/edgar/data/1773751/000177375124000025/hims-20231231.htm |
+| 2024 | 1476,514 | 69,32% | 303,379 | 1173,135 | 78,991 | 17,088 | 61,903 | 9,808 | -54,327 | 126,038 | [A24] · https://www.sec.gov/Archives/edgar/data/1773751/000177375125000062/hims-20241231.htm |
+| 2025 | 2347,637 | 59% | 614,259 | 1733,378 | 160,115 | 54,502 | 105,613 | 18,311 | -4,441 | 128,365 | [A25] · https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm |
+| 2024Q1 | 278,171 | N/D | 49,076 | 229,095 | N/D | N/D | 9,903 | N/D | N/D | 11,128 | A24, comparative quarterly statements; difference H1-Q2 |
+| 2024Q2 | 315,648 | N/D | 59,035 | 256,613 | N/D | N/D | 11,03 | N/D | N/D | 13,297 | comparative Q2 2025 |
+| 2024Q3 | 401,556 | N/D | 83,67 | 317,886 | N/D | N/D | 22,374 | N/D | N/D | 75,588 | comparative Q3 2025; 9M-H1 |
+| 2024Q4 | 481,139 | N/D | 111,598 | 369,541 | 24,657 | 6,061 | 18,596 | N/D | N/D | 26,025 | FY2024 less 9M2024 |
+| 2025Q1 | 586,01 | 110,67% | 155,321 | 430,689 | 66,173 | 8,276 | 57,897 | N/D | N/D | 49,485 | Q1 comparative |
+| 2025Q2 | 544,833 | 72,61% | 128,637 | 416,196 | 37,188 | 10,465 | 26,723 | N/D | N/D | 42,505 | Q2 comparative |
+| 2025Q3 | 598,976 | 49,16% | 156,918 | 442,058 | 29,476 | 17,669 | 11,807 | N/D | N/D | 15,774 | Q3 comparative |
+| 2025Q4 | 617,818 | 28,41% | 173,383 | 444,435 | 27,278 | 18,092 | 9,186 | N/D | N/D | 20,601 | FY2025 less 9M2025 |
+| 2026Q1 | 608,104 | 3,77% | 211,317 | 396,787 | -56,37 | 21,953 | -78,323 | N/D | N/D | -92,115 | Q1 |
+| 2026Q2 | 753,214 | 38,25% | 272,411 | 480,803 | -67,715 | 29,477 | -97,192 | N/D | N/D | -86,29 | Q2 / Q3 9M minus Q1 and Q3 |
+| 2026Q3 | 890,373 | 48,65% | 381,174 | 509,199 | -27,936 | 38,21 | -66,146 | N/D | N/D | -33,04 | Q3 |
+| TTM Q3 2026 | 2869,509 | N/D TTM previo no conciliado | 1038,285 | 1831,224 | -124,743 | 107,732 | -232,475 | N/D | N/D | -190,844 | FY25 + 9M26 − 9M25 [A25] [Q3] |
 
 #### Evolución de ingresos y crecimiento interanual
 
-Falta panel de crecimiento interanual y trimestres; serie anual observada.
+FY2021–25 y Q1 2024–Q3 2026; 2021/primeros trimestres sin comparable dentro del extracto. Crecimiento consolidado incluye M&A, no orgánico.
 
-Figura SVG incluida en HIMS-review.html, en este mismo subepígrafe.
+[Ver gráfica](HIMS-review.html#chart-revenue_growth)
 
 ### 5.3. Estructura de costes y márgenes
 
@@ -616,27 +682,32 @@ El indicador de seguimiento prioritario es beneficio bruto menos marketing y ope
 
 #### Costes y márgenes históricos
 
-MUSD para gastos; márgenes calculados sobre ingresos. No se usa tecnología como sinónimo de I+D.
+MUSD para gastos; márgenes calculados sobre ingresos y EBITDA operativo = EBIT+D&A. Tecnología no equivale a I+D. Totales anuales extraídos de estados; trimestres faltantes quedan N/D, no se inventan.
 
 | Período | Margen bruto | Margen EBITDA | Margen EBIT | Margen neto | I+D | Ventas y marketing | G&A | Otros costes | Fuente |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2024Q1 | 82,36% | N/D | 3,56% | N/D | N/D I+D separada | 130,553 | 34,568 | Operaciones 38,747; tecnología 15,324 | figure_source_inputs.json; Q1_2025 |
-| 2024Q2 | 81,3% | N/D | 3,49% | N/D | N/D I+D separada | 144,922 | 40,554 | Operaciones 41,453; tecnología 18,654 | figure_source_inputs.json; Q2_2025 |
-| 2024Q3 | 79,16% | N/D | 5,57% | N/D | N/D I+D separada | 182,284 | 44,617 | Operaciones 47,519; tecnología 21,092 | figure_source_inputs.json; Q3_2025 |
-| 2024Q4 | 76,81% | N/D | 3,86% | N/D | N/D I+D separada | 221,085 | 48,028 | Operaciones 58,083; tecnología 23,749 | figure_source_inputs.json; FY2025, Q3_2025 |
-| 2025Q1 | 73,5% | N/D | 9,88% | N/D | N/D I+D separada | 231,235 | 48,61 | Operaciones 63,033; tecnología 29,914 | figure_source_inputs.json; Q1_2025 |
-| 2025Q2 | 76,39% | N/D | 4,9% | N/D | N/D I+D separada | 217,862 | 67,273 | Operaciones 66,49; tecnología 37,848 | figure_source_inputs.json; Q2_2025 |
-| 2025Q3 | 73,8% | N/D | 1,97% | 2,63% | N/D I+D separada | 232,15 | 80,676 | Operaciones 76,848; tecnología 40,577 | figure_source_inputs.json; Q3_2025 |
-| 2025Q4 | 71,94% | N/D | 1,49% | N/D | N/D I+D separada | 238,049 | 76,165 | Operaciones 80,073; tecnología 40,962 | figure_source_inputs.json; FY2025, Q3_2025 |
-| 2026Q1 | 65,25% | N/D | -12,88% | N/D | N/D I+D separada | 222,003 | 109,668 | Operaciones 96,503; tecnología 46,936 | figure_source_inputs.json; Q1_2026 |
-| 2026Q2 | 63,83% | N/D | -12,9% | N/D | N/D I+D separada | 262,236 | 165,377 | Operaciones 95,481; tecnología 54,901 | figure_source_inputs.json; Q2_2026 |
-| 2026Q3 | 57,19% | N/D | -7,43% | -3,71% | N/D I+D separada | 247,28 | 151,482 | Operaciones 107,196; tecnología 69,387 | figure_source_inputs.json; Q3_2026 |
+| 2021 | 75,22% | -40,81% | -42,31% | -39,6% | N/D separada | 135,902 | 113,662 | Operaciones 47,593; tecnología 22,379 | [A21] · https://www.sec.gov/Archives/edgar/data/1773751/000177375122000039/hims-20211231.htm |
+| 2022 | 77,57% | -11,62% | -13,04% | -12,46% | N/D separada | 272,587 | 98,192 | Operaciones 77,403; tecnología 29,237 | [A22] · https://www.sec.gov/Archives/edgar/data/1773751/000177375123000029/hims-20221231.htm |
+| 2023 | 81,99% | -2,29% | -3,38% | -2,7% | N/D separada | 446,435 | 129,883 | Operaciones 119,857; tecnología 48,227 | [A23] · https://www.sec.gov/Archives/edgar/data/1773751/000177375124000025/hims-20231231.htm |
+| 2024 | 79,45% | 5,35% | 4,19% | 8,54% | N/D separada | 678,844 | 167,767 | Operaciones 185,802; tecnología 78,819 | [A24] · https://www.sec.gov/Archives/edgar/data/1773751/000177375125000062/hims-20241231.htm |
+| 2025 | 73,84% | 6,82% | 4,5% | 5,47% | N/D separada | 919,296 | 272,724 | Operaciones 286,444; tecnología 149,301 | [A25] · https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm |
+| 2024Q1 | 82,36% | N/D | 3,56% | 4% | N/D I+D separada | 130,553 | 34,568 | Ver figure_source_inputs.json; operaciones/tecnología | A24, comparative quarterly statements; difference H1-Q2 |
+| 2024Q2 | 81,3% | N/D | 3,49% | 4,21% | N/D I+D separada | 144,922 | 40,554 | Ver figure_source_inputs.json; operaciones/tecnología | comparative Q2 2025 |
+| 2024Q3 | 79,16% | N/D | 5,57% | 18,82% | N/D I+D separada | 182,284 | 44,617 | Ver figure_source_inputs.json; operaciones/tecnología | comparative Q3 2025; 9M-H1 |
+| 2024Q4 | 76,81% | 5,12% | 3,86% | 5,41% | N/D I+D separada | 221,085 | 48,028 | Ver figure_source_inputs.json; operaciones/tecnología | FY2024 less 9M2024 |
+| 2025Q1 | 73,5% | 11,29% | 9,88% | 8,44% | N/D I+D separada | 231,235 | 48,61 | Ver figure_source_inputs.json; operaciones/tecnología | Q1 comparative |
+| 2025Q2 | 76,39% | 6,83% | 4,9% | 7,8% | N/D I+D separada | 217,862 | 67,273 | Ver figure_source_inputs.json; operaciones/tecnología | Q2 comparative |
+| 2025Q3 | 73,8% | 4,92% | 1,97% | 2,63% | N/D I+D separada | 232,15 | 80,676 | Ver figure_source_inputs.json; operaciones/tecnología | Q3 comparative |
+| 2025Q4 | 71,94% | 4,42% | 1,49% | 3,33% | N/D I+D separada | 238,049 | 76,165 | Ver figure_source_inputs.json; operaciones/tecnología | FY2025 less 9M2025 |
+| 2026Q1 | 65,25% | -9,27% | -12,88% | -15,15% | N/D I+D separada | 222,003 | 109,668 | Ver figure_source_inputs.json; operaciones/tecnología | Q1 |
+| 2026Q2 | 63,83% | -8,99% | -12,9% | -11,46% | N/D I+D separada | 262,236 | 165,377 | Ver figure_source_inputs.json; operaciones/tecnología | Q2 / Q3 9M minus Q1 and Q3 |
+| 2026Q3 | 57,19% | -3,14% | -7,43% | -3,71% | N/D I+D separada | 247,28 | 151,482 | Ver figure_source_inputs.json; operaciones/tecnología | Q3 |
 
 #### Evolución de beneficios y márgenes bruto, EBITDA, EBIT y neto
 
-Series bruta y EBIT, faltan EBITDA/neto y beneficios absolutos.
+EBITDA operativo=EBIT+D&A, no EBITDA ajustado. Trimestres faltantes de D&A no se imputan. Beneficio neto afectado por fiscalidad y financieros. Figuras originales preservadas en su apartado.
 
-Figura SVG incluida en HIMS-review.html, en este mismo subepígrafe.
+[Ver gráfica](HIMS-review.html#chart-profit_margins)
 
 ### 5.4. Generación de flujo de caja libre
 
@@ -644,21 +715,26 @@ En los nueve meses de 2026, el EBIT GAAP fue -241,7, el flujo de caja operativo 
 
 #### Flujos de caja y conciliación FCF
 
-MUSD. Mantenimiento histórico: proxy del modelo, no divulgación. FCF normalizado antes de financiación, distinto de IDC literal.
+MUSD. FCF caja=CFO−CapEx caja total; normalizado IDC prefinanciación del modelo anterior, distinto de IDC literal. Mantenimiento es proxy anterior, no divulgado. No se estima FCFF histórico homogéneo sin clasificación de impuestos/intereses/cambios de perímetro; no se sustituye por FCF normalizado.
 
 | Período | CFO | CapEx total | CapEx mantenimiento | CapEx crecimiento | FCF de caja | FCF normalizado | FCFF | SBC | Ajustes | Fuente |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2021 | -34,412 | 5,007 | 5,007 | 0 | -39,419 | N/D | N/D FCFF histórico homogéneo | 67,211 | Mantenimiento es proxy, SBC capitalizada no siempre disponible | research/hims/2026-12-08/model/qa10/basis/history_inputs.json, years.2021; FY2021; FY2021 |
-| 2022 | -26,531 | 7,247 | 7,247 | 0 | -33,778 | N/D | N/D FCFF histórico homogéneo | 42,817 | Mantenimiento es proxy, SBC capitalizada no siempre disponible | research/hims/2026-12-08/model/qa10/basis/history_inputs.json, years.2022; FY2022; FY2022 |
-| 2023 | 73,483 | 26,492 | 15,272 | 11,22 | 46,991 | -23,692 | N/D FCFF histórico homogéneo | 66,08 | Mantenimiento es proxy, SBC capitalizada no siempre disponible | research/hims/2026-12-08/model/qa10/basis/history_inputs.json, years.2023; FY2025 comparative statements; FY2024 comparative balance |
-| 2024 | 251,084 | 52,75 | 24,395 | 28,355 | 198,334 | 111,187 | N/D FCFF histórico homogéneo | 92,322 | Mantenimiento es proxy, SBC capitalizada no siempre disponible | research/hims/2026-12-08/model/qa10/basis/history_inputs.json, years.2024; FY2025 comparative statements; FY2025 balance |
-| 2025 | 300,006 | 242,591 | 47,346 | 195,245 | 57,415 | 144,969 | N/D FCFF histórico homogéneo | 135,244 | Mantenimiento es proxy, SBC capitalizada no siempre disponible | research/hims/2026-12-08/model/qa10/basis/history_inputs.json, years.2025; FY2025 comparative statements; FY2025 balance |
+| 2021 | -34,412 | 5,007 | 5,007 | 0 | -39,419 | N/D | N/D FCFF histórico homogéneo | 67,211 | Mantenimiento proxy previo; SBC capitalizada no siempre disponible | [A21] · https://www.sec.gov/Archives/edgar/data/1773751/000177375122000039/hims-20211231.htm |
+| 2022 | -26,531 | 7,247 | 7,247 | 0 | -33,778 | N/D | N/D FCFF histórico homogéneo | 42,817 | Mantenimiento proxy previo; SBC capitalizada no siempre disponible | [A22] · https://www.sec.gov/Archives/edgar/data/1773751/000177375123000029/hims-20221231.htm |
+| 2023 | 73,483 | 26,492 | 15,272 | 11,22 | 46,991 | -23,692 | N/D FCFF histórico homogéneo | 66,08 | Mantenimiento proxy previo; SBC capitalizada no siempre disponible | [A23] · https://www.sec.gov/Archives/edgar/data/1773751/000177375124000025/hims-20231231.htm |
+| 2024 | 251,084 | 52,75 | 24,395 | 28,355 | 198,334 | 111,187 | N/D FCFF histórico homogéneo | 92,322 | Mantenimiento proxy previo; SBC capitalizada no siempre disponible | [A24] · https://www.sec.gov/Archives/edgar/data/1773751/000177375125000062/hims-20241231.htm |
+| 2025 | 300,006 | 242,591 | 47,346 | 195,245 | 57,415 | 144,969 | N/D FCFF histórico homogéneo | 135,244 | Mantenimiento proxy previo; SBC capitalizada no siempre disponible | [A25] · https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm |
+| 9M2025 | 238,694 | 178,71 | N/D | N/D | 59,984 | N/D | N/D | 100,756 | No extrapolar maintenance ni FCFF | [Q3] https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/hims-20260930.htm |
+| 9M2026 | 118,81 | 107,997 | N/D | N/D | 10,813 | N/D | N/D | 143,455 | No extrapolar maintenance ni FCFF | [Q3] https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/hims-20260930.htm |
+| Q3 2025 | 148,721 | 69,357 | N/D | N/D | 79,364 | N/D | N/D | N/D | No extrapolar maintenance ni FCFF | [Q3] https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/hims-20260930.htm |
+| Q3 2026 | 65,393 | 39,419 | N/D | N/D | 25,974 | N/D | N/D | N/D | No extrapolar maintenance ni FCFF | [Q3] https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/hims-20260930.htm |
+| TTM Q3 2026 | 180,122 | 171,878 | N/D | N/D | 8,244 | N/D | N/D | 177,943 | FY25+9M26−9M25 | [A25] [Q3] |
 
 #### Flujo operativo, CapEx, FCF de caja y FCF normalizado
 
-Falta serie FCFF, mantenimiento vs crecimiento en paneles; no sustituir por FCF normalizado.
+Mantenimiento histórico proxy QA11; no dato divulgado. FCFF homogéneo sigue N/D por clasificación, no sustituir por FCF normalizado. Ver conciliación 5.4 y 10.4.
 
-Figura SVG incluida en HIMS-review.html, en este mismo subepígrafe.
+[Ver gráfica](HIMS-review.html#chart-cash_conversion)
 
 ### 5.5. Balance y endeudamiento
 
@@ -687,40 +763,55 @@ La expansión internacional incorpora riesgo de divisas y de ejecución local. E
 
 #### Balance y endeudamiento histórico
 
-MUSD y veces; deuda principal menos caja/AFS, sin pasivos de adquisición; no es EV completo.
+MUSD, ratio en veces. Deuda financiera a principal, resta caja e inversiones líquidas AFS. No incorpora arrendamientos ni contraprestación de adquisición a deuda neta. Los ratios 2021–23 y TTM negativo no son significativos; la fila septiembre 2026 usa EBITDA TTM.
 
 | Período | Activos | Caja e inversiones líquidas | Deuda financiera | Arrendamientos | Deuda neta | Patrimonio | Deuda neta sobre EBITDA | Fuente |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2021 | N/D activos totales en extracción | 247,274 | 0 | N/D | -247,274 | N/D | N/M | research/hims/2026-12-08/model/qa10/basis/history_inputs.json, years.2021; FY2021; FY2021 |
-| 2022 | N/D activos totales en extracción | 179,625 | 0 | N/D | -179,625 | N/D | N/M | research/hims/2026-12-08/model/qa10/basis/history_inputs.json, years.2022; FY2022; FY2022 |
-| 2023 | N/D activos totales en extracción | 220,981 | 0 | N/D | -220,981 | N/D | N/M | research/hims/2026-12-08/model/qa10/basis/history_inputs.json, years.2023; FY2025 comparative statements; FY2024 comparative balance |
-| 2024 | N/D activos totales en extracción | 300,251 | 0 | N/D | -300,251 | N/D | -3,8 | research/hims/2026-12-08/model/qa10/basis/history_inputs.json, years.2024; FY2025 comparative statements; FY2025 balance |
-| 2025 | N/D activos totales en extracción | 928,755 | 1000 | N/D | 71,245 | N/D | 0,44 | research/hims/2026-12-08/model/qa10/basis/history_inputs.json, years.2025; FY2025 comparative statements; FY2025 balance |
+| 2021 | 420,585 | 247,274 | 0 | 5,482 | -247,274 | 334,619 | N/M | [A21] · https://www.sec.gov/Archives/edgar/data/1773751/000177375122000039/hims-20211231.htm |
+| 2022 | 366,341 | 179,625 | 0 | 5,307 | -179,625 | 311,741 | N/M | [A22] · https://www.sec.gov/Archives/edgar/data/1773751/000177375123000029/hims-20221231.htm |
+| 2023 | 441,186 | 220,981 | 0 | 9,948 | -220,981 | 344,029 | N/M | [A23] · https://www.sec.gov/Archives/edgar/data/1773751/000177375124000025/hims-20231231.htm |
+| 2024 | 707,539 | 300,251 | 0 | 11,345 | -300,251 | 476,716 | -3,8 | [A24] · https://www.sec.gov/Archives/edgar/data/1773751/000177375125000062/hims-20241231.htm |
+| 2025 | 2154,705 | 928,755 | 1000 | 148,01 | 71,245 | 540,928 | 0,44 | [A25] · https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm |
+| 30/09/2026 | 3546,862 | 712,221 | 1402,5 | 193,363 | 690,279 | 355,297 | N/M EBITDA TTM negativo | [Q3] https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/hims-20260930.htm |
 
 #### Calendario de deuda y compromisos
 
-MUSD; conservar calendario completo de 9.3; faltan términos contractuales extraídos por instrumento.
+MUSD. Cupón no equivale a coste efectivo. No sumar compromiso revolver como deuda dispuesta. Pagos de adquisición sujetos a calendario y términos; modelo de liquidez 9.3.
 
 | Instrumento | Principal | Moneda | Tipo de interés | Vencimiento | Garantías o covenants | Conversión o dilución | Fuente |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Convertible 2030 | 1000 | USD | Ver contrato | Mayo 2030 | Ver nota de deuda y covenants | No duplicar principal y conversión | [Q3] [MODEL] |
-| Convertible 2032 | 402,5 | USD | Ver contrato | Junio 2032 | Ver nota de deuda | Derecho intrínseco al horizonte; prima de conversión separada | [Q3] [MODEL] |
+| Convertible 2030 | 1000 | USD | 0% cupón | 15/05/2030 | Ver indenture; principal no duplicado | Conversión según términos; modelo amortiza principal | [Q3] [MODEL] |
+| Convertible 2032 | 402,5 | USD | 0% cupón | 01/06/2032 | Ver indenture | 33,859 acciones/1000 USD; precio inicial aprox. 29,53; separar prima intrínseca | [Q3] [MODEL] |
 | Eucalyptus diferido y contingente | 683,9 diferido inicial; 59,6 VR contingente | USD | N/D | Calendario proxy del modelo | Límite contractual emisión 19,9% clase A | Posible pago en acciones condicionado | [MGT-EUC] [EUC] |
-| Revolver | N/D saldo/condiciones finales | USD | Ver contrato | Febrero 2028 | Condiciones y posible dispensa; no financiación permanente | N/A | [Q3] [MODEL-QA11] |
+| Revolver | 175 compromiso; 161 disponible al 30/09; 14 cartas crédito | USD | SOFR + 0,10% + 1,50–2,00% | 18/02/2028 | Garantizado por sustancialmente todos los activos; sujeto a covenants | No presume disponibilidad futura ni renovación | [Q3] [MODEL-QA11] |
 
 #### Caja, deuda neta, deuda neta/EBITDA y vencimientos
 
-Pendiente panel vencimientos y ratio de deuda/EBITDA.
+Deuda a principal, no carrying. Sep26 ratio N/M por EBITDA TTM negativo; vencimientos no son amortización garantizada. No sumar revolver no dispuesto.
 
-Figura SVG incluida en HIMS-review.html, en este mismo subepígrafe.
+[Ver gráfica](HIMS-review.html#chart-leverage)
 
 ### 5.6. ROIC y tasa de reinversión
 
 No se publica una serie homogénea de capital invertido medio ajustado por adquisiciones y activos intangibles en la extracción disponible. El retorno incremental implícito de DCF es una hipótesis de transición, no ROIC histórico. Antes de concluir sobre reinversión, reconstruir capital operativo con los balances anuales y tratar goodwill, arrendamientos y caja excedentaria de forma consistente. [A25] [Q3] [MODEL]
 
-**Pendiente:** Tabla pendiente — Rentabilidad del capital y reinversión: Reconstruir NOPAT y capital operativo medio con tratamiento consistente de goodwill y adquisiciones.
+#### Rentabilidad del capital y reinversión
 
-**Pendiente:** Gráfica pendiente — ROIC y tasa de reinversión: Pendiente de datos/transformación y validación del gráfico común; conservar gráficas y análisis existentes.
+MUSD. ROIC analítico sobre IC medio, no ROIC reportado ni orgánico. 2021 sin capital inicial comparable tras SPAC. Incluye efectos adquiridos, excluye obligaciones de adquisición no clasificadas como deuda financiera, y usa caja total como no operativa; puede sobreestimar ROIC. Reinversión proxy = CapEx caja−D&A+ΔWC del balance; ΔWC incorpora cambios de perímetro; no sumar M&A de nuevo a esta cifra. Tasa no significativa cuando NOPAT ≤0. ROIC incremental ΔNOPAT/ΔIC de cierre solo con ΔIC positivo. No altera ROIC terminal seleccionado.
+
+| Período | NOPAT | Capital invertido medio | ROIC | Reinversión | Tasa de reinversión | ROIC incremental | Definición y ajustes | Fuente |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2021 | -115,042 | N/D inicio no homogéneo | N/D | 0,457 | N/M NOPAT ≤ 0 | N/M variación capital ≤ 0 o sin base | Proxy IC = patrimonio + principal deuda − caja/AFS; incluye goodwill en patrimonio; no añade leases ni pagos diferidos; 25% sobre EBIT positivo | [A21] · https://www.sec.gov/Archives/edgar/data/1773751/000177375122000039/hims-20211231.htm; historical_extension_inputs.json; history_inputs.json |
+| 2022 | -68,697 | 109,731 | -62,61% | -3,43 | N/M NOPAT ≤ 0 | 103,52% | Proxy IC = patrimonio + principal deuda − caja/AFS; incluye goodwill en patrimonio; no añade leases ni pagos diferidos; 25% sobre EBIT positivo | [A22] · https://www.sec.gov/Archives/edgar/data/1773751/000177375123000029/hims-20221231.htm; historical_extension_inputs.json; history_inputs.json |
+| 2023 | -29,453 | 127,582 | -23,09% | 3,759 | N/M NOPAT ≤ 0 | N/M variación capital ≤ 0 o sin base | Proxy IC = patrimonio + principal deuda − caja/AFS; incluye goodwill en patrimonio; no añade leases ni pagos diferidos; 25% sobre EBIT positivo | [A23] · https://www.sec.gov/Archives/edgar/data/1773751/000177375124000025/hims-20231231.htm; historical_extension_inputs.json; history_inputs.json |
+| 2024 | 46,427 | 149,757 | 31% | -38,705 | -83,37% | 142,05% | Proxy IC = patrimonio + principal deuda − caja/AFS; incluye goodwill en patrimonio; no añade leases ni pagos diferidos; 25% sobre EBIT positivo | [A24] · https://www.sec.gov/Archives/edgar/data/1773751/000177375125000062/hims-20241231.htm; historical_extension_inputs.json; history_inputs.json |
+| 2025 | 79,21 | 394,319 | 20,09% | 125,886 | 158,93% | 7,52% | Proxy IC = patrimonio + principal deuda − caja/AFS; incluye goodwill en patrimonio; no añade leases ni pagos diferidos; 25% sobre EBIT positivo | [A25] · https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm; historical_extension_inputs.json; history_inputs.json |
+
+#### ROIC y tasa de reinversión
+
+Capital invertido proxy, impuesto operativo 25% y reinversión de balance; no orgánico, incorpora efectos M&A. 2021 sin capital inicial comparable y N/M no se conectan como cero. Ver 5.6.
+
+[Ver gráfica](HIMS-review.html#chart-roic_reinvestment)
 
 ### 5.7. Capital circulante
 
@@ -750,25 +841,31 @@ La reducción de la caja por acción pese al aumento de ingresos refuerza el cri
 
 #### Acciones, BPA y FCF por acción
 
-Acciones en millones, SBC/FCF en MUSD; FCF/acción usa media básica A+V, no diluida. Completar BPA y medias anuales.
+Acciones millones, SBC y recompra MUSD, BPA y FCF/acción USD. FCF/acción usa acciones básicas medias, no fin de período; BPA GAAP publicado diluido. Recompras brutas standalone; no netas. Emisiones/ejercicios/RSU requieren puente de movimientos, no se imputan a cambio neto de acciones.
 
 | Período | Acciones básicas | Acciones diluidas | Acciones al cierre | SBC | Emisiones | Recompras | BPA diluido | FCF por acción | Fuente |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2021 | N/D medias básicas | N/D medias diluidas | 204,791986 | 67,211 | N/D | N/D | N/D | N/D (no dividir por saldo fin de año como si fuera media) | research/hims/2026-12-08/model/qa10/basis/history_inputs.json, years.2021; FY2021; FY2021 |
-| 2022 | N/D medias básicas | N/D medias diluidas | 208,429312 | 42,817 | N/D | N/D | N/D | N/D (no dividir por saldo fin de año como si fuera media) | research/hims/2026-12-08/model/qa10/basis/history_inputs.json, years.2022; FY2022; FY2022 |
-| 2023 | N/D medias básicas | N/D medias diluidas | 213,481743 | 66,08 | N/D | N/D | N/D | N/D (no dividir por saldo fin de año como si fuera media) | research/hims/2026-12-08/model/qa10/basis/history_inputs.json, years.2023; FY2025 comparative statements; FY2024 comparative balance |
-| 2024 | N/D medias básicas | N/D medias diluidas | 220,837209 | 92,322 | N/D | N/D | N/D | N/D (no dividir por saldo fin de año como si fuera media) | research/hims/2026-12-08/model/qa10/basis/history_inputs.json, years.2024; FY2025 comparative statements; FY2025 balance |
-| 2025 | N/D medias básicas | N/D medias diluidas | 227,245521 | 135,244 | N/D | N/D | N/D | N/D (no dividir por saldo fin de año como si fuera media) | research/hims/2026-12-08/model/qa10/basis/history_inputs.json, years.2025; FY2025 comparative statements; FY2025 balance |
-| 9M2025 | 224,252467 | N/D | N/D | 100,756 | N/D | N/D | N/D | 0,2675 | [MGT-CASH] |
-| 9M2026 | 231,328459 | N/D | N/D | 143,455 | N/D | N/D | N/D | 0,0467 | [MGT-CASH] |
+| 2021 | 186,781537 | 186,781537 | 204,791986 | 67,211 | N/D desglosado | 22,027 MUSD bruto | -0,58 | -0,211 | [A21] · https://www.sec.gov/Archives/edgar/data/1773751/000177375122000039/hims-20211231.htm |
+| 2022 | 204,51612 | 204,51612 | 208,429312 | 42,817 | N/D desglosado | 0 MUSD bruto | -0,32 | -0,1652 | [A22] · https://www.sec.gov/Archives/edgar/data/1773751/000177375123000029/hims-20221231.htm |
+| 2023 | 209,344712 | 209,344712 | 213,481743 | 66,08 | N/D desglosado | 1,999 MUSD bruto | -0,11 | 0,2245 | [A23] · https://www.sec.gov/Archives/edgar/data/1773751/000177375124000025/hims-20231231.htm |
+| 2024 | 215,939037 | 236,808876 | 220,837209 | 92,322 | N/D desglosado | 83,039 MUSD bruto | 0,53 | 0,9185 | [A24] · https://www.sec.gov/Archives/edgar/data/1773751/000177375125000062/hims-20241231.htm |
+| 2025 | 224,959268 | 258,230547 | 227,245521 | 135,244 | N/D desglosado | 89,96 MUSD bruto | 0,51 | 0,2552 | [A25] · https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm |
+| 9M2025 | 224,252467 | 255,552952 | N/D | 100,756 | N/D | N/D | 0,43 | 0,2675 | [Q3] https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/hims-20260930.htm |
+| 9M2026 | 231,328459 | 231,328459 | N/D | 143,455 | N/D | 0 MUSD | -0,91 | 0,0467 | [Q3] https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/hims-20260930.htm |
+| Q3 2025 | 226,346815 | 248,67571 | N/D | N/D | N/D | N/D | 0,06 | 0,3506 | [Q3] https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/hims-20260930.htm |
+| Q3 2026 | 233,821898 | 233,821898 | 234,398098 | N/D | N/D | N/D | -0,14 | 0,1111 | [Q3] https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/hims-20260930.htm |
 
 #### Evolución de acciones diluidas, SBC y recompras
 
-Pendiente separar emisiones, SBC y recompras en paneles.
+Las diferencias de acciones medias reflejan instrumentos dilutivos y pérdidas antidilutivas, no solo emisión. Falta puente por tipo de emisión/ejercicio y recompra neta.
 
-Figura SVG incluida en HIMS-review.html, en este mismo subepígrafe.
+[Ver gráfica](HIMS-review.html#chart-dilution)
 
-**Pendiente:** Gráfica pendiente — Evolución del BPA y FCF por acción: Pendiente de datos/transformación y validación del gráfico común; conservar gráficas y análisis existentes.
+#### Evolución del BPA y FCF por acción
+
+FY2021–25. BPA GAAP publicado; FCF caja / media ponderada básica A+V. Distintas bases accionarias explícitas, no FCF diluido. Fuentes 10-K.
+
+[Ver gráfica](HIMS-review.html#chart-per_share)
 
 ### 5.9. Banderas rojas contables
 
@@ -1032,9 +1129,24 @@ No sumar valor razonable y máximo nominal del mismo earn-out; completar ROIC de
 | Eucalyptus | 2026 | 968,5 MUSD valor contable inicial | Expansión e integración internacional | N/D retorno incremental; aportación de ventas no es retorno | Pagos diferidos y earn-out; riesgo financiación | [MGT-EUC] [EUC] |
 | ZAVA | N/D fecha exacta | N/D desembolso y coste total | Expansión internacional | N/D retorno independiente | Obligaciones en modelo | [Q3] [MODEL-QA11] |
 
-**Pendiente:** Tabla pendiente — Asignación de capital: Extraer fuentes/usos de caja históricos, recompras, deuda, M&A y dividendos sin doble contabilizar.
+#### Asignación de capital
 
-**Pendiente:** Gráfica pendiente — Asignación de capital: reinversión, adquisiciones, recompras, deuda y dividendos: Pendiente de datos/transformación y validación del gráfico común; conservar gráficas y análisis existentes.
+MUSD; FCF ya deduce TODO CapEx. Crecimiento = total−proxy mantenimiento anterior, no uso adicional al FCF; compras de activos pueden estar incluidas en CapEx 2025. M&A de negocios suma pagos identificados en inversión/financiación sin doble cómputo; recompra standalone bruta no es recompra neta de emisión; financiación es CFF total no una fuente adicional a sus componentes. 2021 incluye recompra precombinación; 2022 sin línea standalone. Cuadro de conciliación CFO+CFI+CFF+FX = variación caja y restringida en 10.4. No confundir caja con cartera líquida. Falta reconciliación de neto de emisión/recompras y amortizaciones por instrumento.
+
+| Período | FCF de caja | CapEx crecimiento | Adquisiciones | Recompras netas | Dividendos | Amortización de deuda | Financiación o emisión | Variación de caja | Fuente |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2021 | -39,419 | 0 proxy | 46,468 (negocios; incluye pagos diferidos identificados) | 22,027 bruto separado; neto N/D | 0 declarado en histórico | N/D separado / ver CFF | 235,043 neto financiación | 44,29 | [A21] · https://www.sec.gov/Archives/edgar/data/1773751/000177375122000039/hims-20211231.htm; CFO+CFI+CFF+FX |
+| 2022 | -33,778 | 0 proxy | 33,109 (negocios; incluye pagos diferidos identificados) | 0 bruto separado; neto N/D | 0 declarado en histórico | N/D separado / ver CFF | -33,127 neto financiación | -25,012 | [A22] · https://www.sec.gov/Archives/edgar/data/1773751/000177375123000029/hims-20221231.htm; CFO+CFI+CFF+FX |
+| 2023 | 46,991 | 11,22 proxy | 0 (negocios; incluye pagos diferidos identificados) | 1,999 bruto separado; neto N/D | 0 declarado en histórico | N/D separado / ver CFF | -11,475 neto financiación | 49,891 | [A23] · https://www.sec.gov/Archives/edgar/data/1773751/000177375124000025/hims-20231231.htm; CFO+CFI+CFF+FX |
+| 2024 | 198,334 | 28,355 proxy | 18,589 (negocios; incluye pagos diferidos identificados) | 83,039 bruto separado; neto N/D | 0 declarado en histórico | N/D separado / ver CFF | -107,845 neto financiación | 123,921 | [A24] · https://www.sec.gov/Archives/edgar/data/1773751/000177375125000062/hims-20241231.htm; CFO+CFI+CFF+FX |
+| 2025 | 57,415 | 195,245 proxy | 145,227 (negocios; incluye pagos diferidos identificados) | 89,96 bruto separado; neto N/D | 0 declarado en histórico | N/D separado / ver CFF | 729,62 neto financiación | 7,176 | [A25] · https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm; CFO+CFI+CFF+FX |
+| 9M2026 | 10,813 | N/D | 492,136 (negocios, diferidos y contingentes) | 0 línea standalone; neto N/D | N/D separado | N/D separado / ver CFF | 244,952 neto financiación | 376,988 | [Q3] https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/hims-20260930.htm |
+
+#### Asignación de capital: reinversión, adquisiciones, recompras, deuda y dividendos
+
+Los usos son subconjuntos de los flujos reportados, no sumarlos de nuevo al FCF. No hay serie homogénea de recompras netas de emisión ni amortización por instrumento; ver tabla 6.7.
+
+[Ver gráfica](HIMS-review.html#chart-capital_allocation)
 
 ## 7. Síntesis y análisis estratégico
 
@@ -1210,7 +1322,11 @@ Criterios analíticos, no alertas automatizadas ni probabilidades.
 | Margen bruto | 57,19% | Q3 2026 | Estabilización y recuperación explicada | Q4/FY2026 | Base/Bull | [NEW-Q3] |
 | Liquidez | Ver caja y obligaciones | 30/09/2026 | Financiación efectiva suficiente | Q4/FY2026 y 2027 | Bear/Base | [Q3] [MODEL-QA11] |
 
-**Pendiente:** Gráfica pendiente — Evolución de los principales indicadores operativos del negocio: Pendiente de datos/transformación y validación del gráfico común; conservar gráficas y análisis existentes.
+#### Evolución de los principales indicadores operativos del negocio
+
+Suscriptores no son pacientes únicos ni churn; ARPU online y total tienen bases diferentes; Q3 2026 ARPU 105 USD incluye compras no suscritas. CAC/LTV homogéneos no publicados.
+
+[Ver gráfica](HIMS-review.html#chart-operating_kpis)
 
 ## 9. Proyecciones financieras y valoración
 
@@ -2144,19 +2260,29 @@ Cuadrícula 3×3 del control DCF Bear QA11, a 31/12/2031. No es el precio del es
 
 ### 9.11. Alfa histórico y rentabilidad relativa
 
-No se calcula alfa de Jensen con cierres fiscales aislados. El archivo histórico indica que el método de ajuste de precios no está verificado y conserva solo observaciones puntuales. Se necesitan retornos totales mensuales coincidentes de HIMS, benchmark de mercado en USD (p. ej. índice amplio) y contraste sectorial, más tasa libre de riesgo compatible; comprobar splits, dividendos, fechas y muestra. El alfa histórico y beta quedan pendientes. No inferir alfa a partir del CAGR objetivo. [MODEL], history_inputs.json, market_source.
+Se han incorporado 60 rentabilidades totales mensuales de HIMS, SPY y BIL desde diciembre de 2021 a noviembre de 2026, y 58 de XLV hasta septiembre de 2026. La regresión de Jensen frente a SPY estima beta 2,64 y alfa anualizado 34,52%, pero el intervalo clásico al 95% abarca −45,54% a +114,58%. R² 0,179. La hipótesis de alfa cero no se rechaza; una rentabilidad realizada superior no prueba habilidad persistente. XLV explica prácticamente cero variación en la muestra común y no es un benchmark suficiente por sí solo. Fuente secundaria con redondeos a dos decimales; contrastar serie ajustada y usar errores robustos antes de ratificación. No inferir alfa futuro ni sustituir el CAGR objetivo. Ver alpha_monthly_inputs.json, alpha_results.json y reproduce_alpha.py.
 
 #### Rentabilidad relativa, alfa y riesgo
 
-No hay observaciones suficientes verificadas. No se certifica el alfa ni se grafica una serie ficticia.
+OLS de retornos totales mensuales redondeados, BIL como proxy libre de riesgo. Alfa anualizado = 12 × intercepto mensual, no CAGR. IC clásico no robusto a heterocedasticidad; SPY ventana completa 60 meses y contraste de 58 meses para XLV; octubre/noviembre sectorial no validado. IC incluye cero en las tres regresiones. No implica capacidad persistente ni alfa futuro.
 
 | Ventana y frecuencia | Índice de referencia | Moneda | Observaciones | Rentabilidad total anualizada acción | Rentabilidad total anualizada índice | Exceso anualizado | Beta | Alfa Jensen anualizado | R² | Intervalo de confianza del alfa | Fuente |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Cinco años objetivo; mensual | Índice amplio USD + sectorial por validar | USD | N/D serie total return | N/D | N/D | N/D | N/D | N/D | N/D | N/D | history_inputs.json market_source; datos puntuales insuficientes |
+| 2021-12 a 2026-11 mensual | SPY | USD | 60 | 18,68% | 11,46% | 7,22 pp | 2,642 | 34,52% | 0,1785 | -45,54% a 114,58% | alpha_monthly_inputs.json; alpha_results.json; reproduce_alpha.py; PortfoliosLab |
+| 2021-12 a 2026-09 mensual | SPY | USD | 58 | 36,81% | 12,8% | 24,01 pp | 2,492 | 45,41% | 0,1655 | -36,02% a 126,85% | alpha_monthly_inputs.json; alpha_results.json; reproduce_alpha.py; PortfoliosLab |
+| 2021-12 a 2026-09 mensual | XLV | USD | 58 | 36,81% | 7,34% | 29,47 pp | 0,007 | 69,26% | 0 | -18,83% a 157,34% | alpha_monthly_inputs.json; alpha_results.json; reproduce_alpha.py; PortfoliosLab |
 
-**Pendiente:** Gráfica pendiente — Rentabilidad total histórica frente al benchmark: Falta serie ajustada de retornos totales y benchmark coincidente; no se dibuja una serie ficticia.
+#### Rentabilidad total histórica frente al benchmark
 
-**Pendiente:** Gráfica pendiente — Evolución histórica del alfa y la beta: Falta serie ajustada de retornos totales y benchmark coincidente; no se dibuja una serie ficticia.
+Reinversión de rentabilidades mensuales totales; 60 meses HIMS/SPY, 58 XLV, base 100 en noviembre 2021. No completar XLV con ceros. Fuente y reproducción en alpha_monthly_inputs.json y alpha_results.json; verificación independiente pendiente.
+
+[Ver gráfica](HIMS-review.html#chart-relative_total_return)
+
+#### Evolución histórica del alfa y la beta
+
+OLS móvil con 36 observaciones mensuales y BIL proxy. Ventanas solapadas, alfa anualizado aritmético; no señales independientes ni prueba de estabilidad.
+
+[Ver gráfica](HIMS-review.html#chart-rolling_alpha_beta)
 
 ### 9.12. Fuentes de alfa potencial
 
@@ -2203,7 +2329,47 @@ HIMS — Cálculos íntegros y evidencia numérica
 
 Fecha de análisis: 8 de diciembre de 2026. Horizonte: 31 de diciembre de 2031. Se publican supuestos, operaciones y resultados; la certificación íntegra del análisis está pendiente.
 
-**Pendiente:** Tabla pendiente — Registro numérico de datos e hipótesis: Conservar inventario de autor QA12; falta registro formal de todos los operandos para el marco nuevo.
+#### Registro numérico de datos e hipótesis
+
+Muestra del registro de nuevos inputs: 468 identificadores de histórico, extracción y retornos en historical_extension_inputs.json (registry). El inventario previo QA12 y los workpapers QA11 permanecen sin alteración. No equivale al mapa de cada literal y cada dependencia de la tesis; quedan pendientes registro exhaustivo del modelo, cambios de perímetro y conciliación independiente.
+
+| ID | Variable | Valor | Unidad | Período | Tipo de dato | Fuente y localizador | Limitación |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| H.2025.revenue | revenue | 2347,637 | MUSD | 2025 | Dato previo / mapeo | history_inputs.json#/years/2025/revenue | Véase metodología del archivo anterior |
+| H.2025.ebit | ebit | 105,613 | MUSD | 2025 | Dato previo / mapeo | history_inputs.json#/years/2025/ebit | Véase metodología del archivo anterior |
+| H.2025.da_total | da_total | 54,502 | MUSD | 2025 | Dato previo / mapeo | history_inputs.json#/years/2025/da_total | Véase metodología del archivo anterior |
+| H.2025.cfo | cfo | 300,006 | MUSD | 2025 | Dato previo / mapeo | history_inputs.json#/years/2025/cfo | Véase metodología del archivo anterior |
+| H.2025.capex_total_paid | capex_total_paid | 242,591 | MUSD | 2025 | Dato previo / mapeo | history_inputs.json#/years/2025/capex_total_paid | Véase metodología del archivo anterior |
+| H.2025.cash_fcf_reported_basis | cash_fcf_reported_basis | 57,415 | MUSD | 2025 | Dato previo / mapeo | history_inputs.json#/years/2025/cash_fcf_reported_basis | Véase metodología del archivo anterior |
+| H.2025.liquid_cash_and_afs | liquid_cash_and_afs | 928,755 | MUSD | 2025 | Dato previo / mapeo | history_inputs.json#/years/2025/liquid_cash_and_afs | Véase metodología del archivo anterior |
+| H.2025.financial_debt_principal | financial_debt_principal | 1000 | MUSD | 2025 | Dato previo / mapeo | history_inputs.json#/years/2025/financial_debt_principal | Véase metodología del archivo anterior |
+| H.2025.change_in_working_capital_idc_mapping | change_in_working_capital_idc_mapping | -62,203 | MUSD | 2025 | Dato previo / mapeo | history_inputs.json#/years/2025/change_in_working_capital_idc_mapping | Véase metodología del archivo anterior |
+| H.2025.sbc_expensed | sbc_expensed | 135,244 | MUSD | 2025 | Dato previo / mapeo | history_inputs.json#/years/2025/sbc_expensed | Véase metodología del archivo anterior |
+| X.2025.gross_profit | gross_profit | 1733,378 | MUSD | 2025 | Dato extraído | historical_extension_inputs.json#/annual/2025/gross_profit; https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm | No ratificado independiente |
+| X.2025.marketing | marketing | 919,296 | MUSD | 2025 | Dato extraído | historical_extension_inputs.json#/annual/2025/marketing; https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm | No ratificado independiente |
+| X.2025.operations | operations | 286,444 | MUSD | 2025 | Dato extraído | historical_extension_inputs.json#/annual/2025/operations; https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm | No ratificado independiente |
+| X.2025.technology | technology | 149,301 | MUSD | 2025 | Dato extraído | historical_extension_inputs.json#/annual/2025/technology; https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm | No ratificado independiente |
+| X.2025.ga | ga | 272,724 | MUSD | 2025 | Dato extraído | historical_extension_inputs.json#/annual/2025/ga; https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm | No ratificado independiente |
+| X.2025.assets | assets | 2154,705 | MUSD | 2025 | Dato extraído | historical_extension_inputs.json#/annual/2025/assets; https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm | No ratificado independiente |
+| X.2025.equity | equity | 540,928 | MUSD | 2025 | Dato extraído | historical_extension_inputs.json#/annual/2025/equity; https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm | No ratificado independiente |
+| X.2025.lease_liabilities | lease_liabilities | 148,01 | MUSD | 2025 | Dato extraído | historical_extension_inputs.json#/annual/2025/lease_liabilities; https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm | No ratificado independiente |
+| X.2025.basic_avg_shares | basic_avg_shares | 224959268 | unidades | 2025 | Dato extraído | historical_extension_inputs.json#/annual/2025/basic_avg_shares; https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm | No ratificado independiente |
+| X.2025.diluted_avg_shares | diluted_avg_shares | 258230547 | unidades | 2025 | Dato extraído | historical_extension_inputs.json#/annual/2025/diluted_avg_shares; https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm | No ratificado independiente |
+| X.2025.diluted_eps | diluted_eps | 0,51 | USD | 2025 | Dato extraído | historical_extension_inputs.json#/annual/2025/diluted_eps; https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm | No ratificado independiente |
+| X.2025.employees | employees | 2442 | unidades | 2025 | Dato extraído | historical_extension_inputs.json#/annual/2025/employees; https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm | No ratificado independiente |
+| X.2025.online_revenue | online_revenue | 2311,449 | MUSD | 2025 | Dato extraído | historical_extension_inputs.json#/annual/2025/online_revenue; https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm | No ratificado independiente |
+| X.2025.subscribers_thousands | subscribers_thousands | 2511 | miles | 2025 | Dato extraído | historical_extension_inputs.json#/annual/2025/subscribers_thousands; https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm | No ratificado independiente |
+| X.2025.online_arpu | online_arpu | 81 | USD | 2025 | Dato extraído | historical_extension_inputs.json#/annual/2025/online_arpu; https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm | No ratificado independiente |
+| X.2025.acquisitions_investing | acquisitions_investing | 145,227 | MUSD | 2025 | Dato extraído | historical_extension_inputs.json#/annual/2025/acquisitions_investing; https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm | No ratificado independiente |
+| X.2025.deferred_acquisition_financing | deferred_acquisition_financing | 0 | MUSD | 2025 | Dato extraído | historical_extension_inputs.json#/annual/2025/deferred_acquisition_financing; https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm | No ratificado independiente |
+| X.2025.cash_repurchases_disclosed | cash_repurchases_disclosed | 89,96 | MUSD | 2025 | Dato extraído | historical_extension_inputs.json#/annual/2025/cash_repurchases_disclosed; https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm | No ratificado independiente |
+| X.2025.cff | cff | 729,62 | MUSD | 2025 | Dato extraído | historical_extension_inputs.json#/annual/2025/cff; https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm | No ratificado independiente |
+| X.2025.cfi | cfi | -1024,958 | MUSD | 2025 | Dato extraído | historical_extension_inputs.json#/annual/2025/cfi; https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm | No ratificado independiente |
+| X.2025.fx | fx | 2,508 | MUSD | 2025 | Dato extraído | historical_extension_inputs.json#/annual/2025/fx; https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm | No ratificado independiente |
+| X.2025.cash_change | cash_change | 7,176 | MUSD | 2025 | Dato extraído | historical_extension_inputs.json#/annual/2025/cash_change; https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm | No ratificado independiente |
+| R.2026-11.HIMS | Total return HIMS | -44,29 | % mensual | 2026-11 | Fuente secundaria | alpha_monthly_inputs.json#/observations/59/HIMS; https://portfolioslab.com/symbol/HIMS | Redondeo fuente, sin validación independiente |
+| R.2026-11.SPY | Total return SPY | -3,02 | % mensual | 2026-11 | Fuente secundaria | alpha_monthly_inputs.json#/observations/59/SPY; https://portfolioslab.com/symbol/SPY | Redondeo fuente, sin validación independiente |
+| R.2026-11.BIL | Total return BIL | 0,3 | % mensual | 2026-11 | Fuente secundaria | alpha_monthly_inputs.json#/observations/59/BIL; https://portfolioslab.com/symbol/BIL | Redondeo fuente, sin validación independiente |
 
 ### 10.2. Fórmulas utilizadas
 
@@ -2217,7 +2383,26 @@ Caja antes de liquidar remuneración=EBIT−impuesto operativo+D&A+SBC de gasto�
 
 Este IDC es la adaptación normalizada prefinanciación documentada. No se confunde con el IDC literal postintereses e impuesto contable de la plantilla histórica ni con el cash FCF que reportará la compañía después de liquidar obligaciones previas.
 
-**Pendiente:** Tabla pendiente — Registro de fórmulas: Ecuaciones preservadas en 10.2; falta registro formal completo de dependencias.
+#### Registro de fórmulas
+
+Registro operativo de fórmulas nuevas y dos puentes del modelo congelado. Los operandos con IDs se resuelven en el inventario; los símbolos y fórmulas adicionales de QA11 permanecen en 10.2. No es aún grafo completo de dependencias del modelo ni prueba de ejecución integral.
+
+| ID | Resultado | Fórmula | Operandos con ID | Convención | Unidad | Resultado reproducido |
+| --- | --- | --- | --- | --- | --- | --- |
+| F01 | FCF caja | CFO − CapEx caja total | H.y.cfo; H.y.capex_total_paid | No descontar CapEx otra vez | MUSD | 57,415 FY25 |
+| F02 | EBITDA operativo | EBIT + D&A | H.y.ebit; H.y.da_total | No ajustado | MUSD | 160,115 FY25 |
+| F03 | IC proxy | patrimonio + principal deuda − caja/AFS | X.y.equity; H.y.financial_debt_principal; H.y.liquid_cash_and_afs | Goodwill incluido; excluye deuda adquisición y leases | MUSD | 612,173 |
+| F04 | NOPAT | EBIT − 25% × max(EBIT,0) | H.y.ebit; A01 | No beneficio fiscal proyectado con EBIT negativo | MUSD | 79,21 |
+| F05 | ROIC | NOPAT / media IC cierre y anterior | F03(y−1); F03(y); F04(y) | 2021 sin inicio comparable | % | 20,09% |
+| F06 | Reinversión proxy | CapEx − D&A + ΔWC | H.y.capex_total_paid; H.y.da_total; H.y.change_in_working_capital_idc_mapping | Perímetro adquirido; no orgánica | MUSD | 125,886 |
+| F07 | FCF/acción | FCF caja / acciones básicas medias en M | F01; X.y.basic_avg_shares | USD/acción | USD | 0,2552 |
+| F08 | TTM | FY25+9M26−9M25 | H.2025.*; X.9M2026.*; X.9M2025.* | Mismo período 12 meses | MUSD | Ventas 2869,509; FCF 8,244 |
+| F09 | Alfa Jensen | OLS (R_HIMS−R_BIL)=α+β(R_SPY−R_BIL)+ε; anual=12α | R.m.HIMS; R.m.SPY; R.m.BIL | 60 meses; CI clásico, no robusto | % | 34,52% |
+| F10 | CAGR histórico | producto(1+r_m)^(12/n)−1 | R.m.HIMS; R.m.SPY | Retornos mensuales /100 | % | 18,68% HIMS |
+| F11 | CAGR de tesis | (objetivo/precio)^(365,25/días)−1 | [PRECIO]; targets QA11 | Sin dividendos; fecha efectiva | % | Valores QA11, sin cambios |
+| F12 | Entrada P15 | objetivo Base/(1+0,15)^(días/365,25) | target Base QA11; horizonte | No valor intrínseco de mercado | USD | Ver 9.9 |
+| F13 | Caja | CFO+CFI+CFF+FX | H.y.cfo; X.y.cfi; X.y.cff; X.y.fx | Incluye restringida | MUSD | 7,176 FY25 |
+| F14 | EV proxy | precio×acciones + deuda principal − liquidez | valuation_snapshot; X.Q3 2026.debt_principal; X.Q3 2026.liquid | Fechas mixtas; excluye otras obligaciones | MUSD | 4175,992 |
 
 ### 10.3. Justificación de hipótesis
 
@@ -2251,7 +2436,19 @@ Justificación y acceso al detalle completo
 
 El modelo, su documentación de inputs y los CSV reproducibles enlazan las cifras calculadas con sus hipótesis. El registro de conciliación identifica las celdas verificadas y las apariciones aún pendientes; no equivale a aprobación independiente. Los supuestos exactos no se presentan como deducidos de datos que no existen: crecer, recortar costes u obtener capital son condiciones que deben verificarse.
 
-**Pendiente:** Tabla pendiente — Justificación de hipótesis: Justificaciones preservadas en 10.3; falta normalizar evidencias a favor/en contra y sensibilidad por hipótesis.
+#### Justificación de hipótesis
+
+Matriz de supuestos principales con evidencia contraria; conserva supuestos, tensiones y análisis previos. Falta vincular todos los supuestos operativos de cada celda a identificadores y completar evidencia independiente.
+
+| ID | Hipótesis | Ancla | Evidencia favorable | Evidencia contraria | Sensibilidad | Juicio |
+| --- | --- | --- | --- | --- | --- | --- |
+| A01 | Tasa operativa 25% solo EBIT positivo | QA11 | Normaliza beneficios fiscales extraordinarios | NOL, jurisdicciones y cash tax difieren | 20–30% como sensibilidad analítica; no nuevo escenario | Conservar supuesto, no impuesto reportado |
+| A02 | Reserva liquidez operativa 200 MUSD | QA11 | Desfases de caja y compromisos | No es mínimo validado; estrés mayor posible | Suelos 0/200 del modelo anterior | Conservar; no disponible para accionista |
+| A03 | Mantenimiento 3% ventas sujeto a CapEx total | QA11 | Farmacia, software e infraestructura requieren reposición | Desglose no publicado; mix cambia | 2,5/3/3,5% anteriores | Proxy, no hecho |
+| A04 | Crecimiento/margen terminal de cada escenario | QA11 | Demanda, distribución y escala | Compresión margen Q3, CAC/retención no comparables | Cuadros 9.2, 9.10 | No reoptimizar a posteriori |
+| A05 | Deuda/refinanciación o emisión condicionadas | QA11 | Activos y capacidad de financiación potencial | No aseguradas; covenants, conversión y obligaciones | Continuidad o ruta no financiada | Bear continuidad, estrés separado |
+| A06 | Múltiplo seleccionado prefinanciación | QA11 | Ancla histórica normalizada | Solo pocos años elegibles; pares heterogéneos | Cuadrículas 9.10 | No confundir con EV/FCF caja ni recalibrar |
+| A07 | BIL proxy libre de riesgo | Alpha mensual | Exposición corta a letras del Tesoro USD | ETF con gastos, desviación precio, no spot libre de riesgo | SPY y XLV; muestra común | Alpha histórico no modifica valoración |
 
 ### 10.4. Desarrollo reproducible de los cálculos
 
@@ -2295,7 +2492,30 @@ Limitaciones que la reproducibilidad no elimina
 
 - **G-OPTIONS**: Modelo intrínseco, strikes medios y fechas de ejercicio no previstas; omite valor temporal y no afirma conversión automática.
 
-**Pendiente:** Tabla pendiente — Conciliación de cálculos y modelo: Conciliaciones existentes preservadas en 10.4; falta auditoría de las nuevas apariciones numéricas.
+#### Conciliación de cálculos y modelo
+
+Comprobaciones aritméticas de autor sobre cifras extraídas y redondeadas, no certificación. Las diferencias de EBIT requieren comprobar partidas excepcionales y clasificación antes de ratificar. Los 69 cuadros y 30 familias aún deben conciliarse con todas las apariciones numéricas y el modelo QA11.
+
+| ID | Resultado publicado | Resultado reproducido | Diferencia | Tolerancia | Ruta del modelo | Estado |
+| --- | --- | --- | --- | --- | --- | --- |
+| CASH-2021 | 44,29 | 44,29 | 0 | 0,002 MUSD | historical_extension_inputs.json#/annual/2021 | Autor: coincide |
+| FCF-2021 | -39,419 | -39,419 | 0 | 0,002 MUSD | history_inputs.json#/years/2021 | Autor: coincide |
+| EBIT-2021 | -115,042 | -115,042 | 0 | 0,002 MUSD | historical_extension_inputs.json#/annual/2021 | Autor: coincide |
+| CASH-2022 | -25,012 | -25,012 | -0 | 0,002 MUSD | historical_extension_inputs.json#/annual/2022 | Autor: coincide |
+| FCF-2022 | -33,778 | -33,778 | 0 | 0,002 MUSD | history_inputs.json#/years/2022 | Autor: coincide |
+| EBIT-2022 | -68,697 | -68,697 | 0 | 0,002 MUSD | historical_extension_inputs.json#/annual/2022 | Autor: coincide |
+| CASH-2023 | 49,891 | 49,891 | 0 | 0,002 MUSD | historical_extension_inputs.json#/annual/2023 | Autor: coincide |
+| FCF-2023 | 46,991 | 46,991 | 0 | 0,002 MUSD | history_inputs.json#/years/2023 | Autor: coincide |
+| EBIT-2023 | -29,453 | -29,453 | -0 | 0,002 MUSD | historical_extension_inputs.json#/annual/2023 | Autor: coincide |
+| CASH-2024 | 123,921 | 123,921 | 0 | 0,002 MUSD | historical_extension_inputs.json#/annual/2024 | Autor: coincide |
+| FCF-2024 | 198,334 | 198,334 | 0 | 0,002 MUSD | history_inputs.json#/years/2024 | Autor: coincide |
+| EBIT-2024 | 61,903 | 61,903 | -0 | 0,002 MUSD | historical_extension_inputs.json#/annual/2024 | Autor: coincide |
+| CASH-2025 | 7,176 | 7,176 | -0 | 0,002 MUSD | historical_extension_inputs.json#/annual/2025 | Autor: coincide |
+| FCF-2025 | 57,415 | 57,415 | -0 | 0,002 MUSD | history_inputs.json#/years/2025 | Autor: coincide |
+| EBIT-2025 | 105,613 | 105,613 | -0 | 0,002 MUSD | historical_extension_inputs.json#/annual/2025 | Autor: coincide |
+| CASH-9M26 | 376,988 | 376,988 | 0 | 0,002 MUSD | historical_extension_inputs.json#/interim/9M2026 | Autor: coincide |
+| FCF-TTM | 8,244 | 8,244 | -0 | 0,002 MUSD | historical_extension_inputs.json#/derived/ttm | Autor: coincide |
+| ALPHA-SPY | 34,52% | 34,52% | 0 | 1e−10 decimal | alpha_results.json; reproduce_alpha.py | Autor: coincide; validación externa pendiente |
 
 ## 11. Riesgos e invalidación de la tesis
 
@@ -2570,6 +2790,25 @@ El central de 13,77 USD en 2031 equivale a -1,51% anual desde 14,87 USD; su prec
 ### 13.3. Conclusión definitiva
 
 La postura es esperar evidencia antes de considerar acreditada una oportunidad de compra a la referencia. La principal razón para estar equivocados sería una mejora duradera de la contribución y G&A con poco capital adicional, acompañada de financiación efectiva y disciplina de dilución. Las próximas publicaciones deben comprobar esa combinación. La precisión de los decimales permite auditar el cálculo; la escasez del benchmark y la diferencia frente al DCF impiden confundirla con certeza económica.
+
+
+### Fuentes adicionales de la ampliación histórica
+
+- [EXT-A21] https://www.sec.gov/Archives/edgar/data/1773751/000177375122000039/hims-20211231.htm — 10-K, estados consolidados / Human Capital / Key Business Metrics; consulta 08/12/2026.
+- [EXT-A22] https://www.sec.gov/Archives/edgar/data/1773751/000177375123000029/hims-20221231.htm — 10-K, estados consolidados / Human Capital / Key Business Metrics; consulta 08/12/2026.
+- [EXT-A23] https://www.sec.gov/Archives/edgar/data/1773751/000177375124000025/hims-20231231.htm — 10-K, estados consolidados / Human Capital / Key Business Metrics; consulta 08/12/2026.
+- [EXT-A24] https://www.sec.gov/Archives/edgar/data/1773751/000177375125000062/hims-20241231.htm — 10-K, estados consolidados / Human Capital / Key Business Metrics; consulta 08/12/2026.
+- [EXT-A25] https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm — 10-K, estados consolidados / Human Capital / Key Business Metrics; consulta 08/12/2026.
+- [EXT-Q3] https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/hims-20260930.htm — 10-Q o release, estados/indicadores; consulta 08/12/2026.
+- [EXT-Q1] https://www.sec.gov/Archives/edgar/data/1773751/000177375126000076/hims-20260331.htm — 10-Q o release, estados/indicadores; consulta 08/12/2026.
+- [EXT-Q2] https://www.sec.gov/Archives/edgar/data/1773751/000177375126000163/hims-20260630.htm — 10-Q o release, estados/indicadores; consulta 08/12/2026.
+- [EXT-Q3R] https://investors.hims.com/news/news-details/2026/Hims--Hers-Health-Inc--Reports-Third-Quarter-2026-Financial-Results/ — 10-Q o release, estados/indicadores; consulta 08/12/2026.
+- [EXT-CDC] https://www.cdc.gov/nchs/products/databriefs/db445.htm — Uso de telemedicina, alcance distinto del TAM privado; consulta 08/12/2026.
+- [EXT-CMS] https://data.cms.gov/summary-statistics-on-use-and-payments/medicare-medicaid-service-type-reports/medicare-telehealth-trends — Uso de telemedicina, alcance distinto del TAM privado; consulta 08/12/2026.
+
+- Series mensuales secundarias: https://portfolioslab.com/symbol/HIMS ; https://portfolioslab.com/symbol/SPY ; https://portfolioslab.com/symbol/BIL ; https://portfolioslab.com/symbol/XLV. Datos transcritos a alpha_monthly_inputs.json, cálculos en alpha_results.json.
+
+- Registro de inputs y controles: historical_extension_inputs.json. El registro no sustituye los archivos QA11 ni la validación independiente.
 
 ### 13.4. Historial de actualizaciones
 
