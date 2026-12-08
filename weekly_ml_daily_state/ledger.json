@@ -9,7 +9,7 @@
     "2026-11-04"
   ],
   "initial_capital": 100000.0,
-  "last_session": "2026-12-04",
+  "last_session": "2026-12-07",
   "last_signal_session": "2026-12-04",
   "outage_control": {
     "first_trading_session": "2026-11-05",
@@ -327,6 +327,18 @@
           "date": "2026-12-04",
           "decision_recorded": false,
           "nav": 82375.10197080528
+        },
+        {
+          "date": "2026-12-07",
+          "decision_recorded": false,
+          "inactive_no_fills": true,
+          "nav": 80628.1799491343,
+          "quote_identity": {
+            "effective_sha256": "a21d30222c704b14a1531b5f6a124da348a97f910f1b1c3073e500f99d3711a9",
+            "snapshot_sha256": "a21d30222c704b14a1531b5f6a124da348a97f910f1b1c3073e500f99d3711a9",
+            "view_sha256": "7e5513ac9eba15218e50f63da32bb4bcccf58ef6f2ec652b72d5d6be2f3152ac"
+          },
+          "recorded_at_utc": "2026-12-08T08:10:50+00:00"
         }
       ],
       "events": [
@@ -1743,6 +1755,12 @@
           ],
           "recorded_at_utc": "2026-12-04T22:34:58+00:00",
           "type": "weekly_exit_unobserved_during_outage"
+        },
+        {
+          "date": "2026-12-07",
+          "expired_unfilled_orders": [],
+          "recorded_at_utc": "2026-12-08T08:10:50+00:00",
+          "type": "inactive_mark_no_trades"
         }
       ],
       "forward_executions": {
@@ -2074,14 +2092,14 @@
         }
       },
       "last_signal_session": "2026-11-27",
-      "nav": 82375.10197080528,
+      "nav": 80628.1799491343,
       "outage_control": {
         "first_trading_session": "2026-11-18",
         "held_exits_require_future_observed_quote": true,
         "historical_fills_created": 0
       },
       "paused_missing_quotes": {
-        "date": "2026-12-04",
+        "date": "2026-12-07",
         "missed_exit_sessions": [
           "2026-12-04"
         ],
@@ -3014,6 +3032,18 @@
           "date": "2026-12-04",
           "decision_recorded": false,
           "nav": 103309.52823714234
+        },
+        {
+          "date": "2026-12-07",
+          "decision_recorded": false,
+          "inactive_no_fills": true,
+          "nav": 102416.15781714233,
+          "quote_identity": {
+            "effective_sha256": "a21d30222c704b14a1531b5f6a124da348a97f910f1b1c3073e500f99d3711a9",
+            "snapshot_sha256": "a21d30222c704b14a1531b5f6a124da348a97f910f1b1c3073e500f99d3711a9",
+            "view_sha256": "7e5513ac9eba15218e50f63da32bb4bcccf58ef6f2ec652b72d5d6be2f3152ac"
+          },
+          "recorded_at_utc": "2026-12-08T08:10:50+00:00"
         }
       ],
       "events": [
@@ -3209,6 +3239,12 @@
           ],
           "recorded_at_utc": "2026-12-04T22:34:58+00:00",
           "type": "weekly_exit_unobserved_during_outage"
+        },
+        {
+          "date": "2026-12-07",
+          "expired_unfilled_orders": [],
+          "recorded_at_utc": "2026-12-08T08:10:50+00:00",
+          "type": "inactive_mark_no_trades"
         }
       ],
       "forward_executions": {
@@ -3264,9 +3300,9 @@
         }
       },
       "last_signal_session": "2026-11-27",
-      "nav": 103309.52823714234,
+      "nav": 102416.15781714233,
       "paused_missing_quotes": {
-        "date": "2026-12-04",
+        "date": "2026-12-07",
         "missed_exit_sessions": [
           "2026-12-04"
         ],
@@ -3598,6 +3634,18 @@
           "date": "2026-12-04",
           "decision_recorded": false,
           "nav": 93475.86300317592
+        },
+        {
+          "date": "2026-12-07",
+          "decision_recorded": false,
+          "inactive_no_fills": true,
+          "nav": 92629.72167979396,
+          "quote_identity": {
+            "effective_sha256": "a21d30222c704b14a1531b5f6a124da348a97f910f1b1c3073e500f99d3711a9",
+            "snapshot_sha256": "a21d30222c704b14a1531b5f6a124da348a97f910f1b1c3073e500f99d3711a9",
+            "view_sha256": "7e5513ac9eba15218e50f63da32bb4bcccf58ef6f2ec652b72d5d6be2f3152ac"
+          },
+          "recorded_at_utc": "2026-12-08T08:10:50+00:00"
         }
       ],
       "events": [
@@ -3793,6 +3841,12 @@
           ],
           "recorded_at_utc": "2026-12-04T22:34:58+00:00",
           "type": "weekly_exit_unobserved_during_outage"
+        },
+        {
+          "date": "2026-12-07",
+          "expired_unfilled_orders": [],
+          "recorded_at_utc": "2026-12-08T08:10:50+00:00",
+          "type": "inactive_mark_no_trades"
         }
       ],
       "forward_executions": {
@@ -3848,9 +3902,9 @@
         }
       },
       "last_signal_session": "2026-11-27",
-      "nav": 93475.86300317592,
+      "nav": 92629.72167979396,
       "paused_missing_quotes": {
-        "date": "2026-12-04",
+        "date": "2026-12-07",
         "missed_exit_sessions": [
           "2026-12-04"
         ],
@@ -4182,6 +4236,18 @@
           "date": "2026-12-04",
           "decision_recorded": false,
           "nav": 85193.65861486265
+        },
+        {
+          "date": "2026-12-07",
+          "decision_recorded": false,
+          "inactive_no_fills": true,
+          "nav": 83404.14020329941,
+          "quote_identity": {
+            "effective_sha256": "a21d30222c704b14a1531b5f6a124da348a97f910f1b1c3073e500f99d3711a9",
+            "snapshot_sha256": "a21d30222c704b14a1531b5f6a124da348a97f910f1b1c3073e500f99d3711a9",
+            "view_sha256": "7e5513ac9eba15218e50f63da32bb4bcccf58ef6f2ec652b72d5d6be2f3152ac"
+          },
+          "recorded_at_utc": "2026-12-08T08:10:50+00:00"
         }
       ],
       "events": [
@@ -5574,6 +5640,12 @@
           ],
           "recorded_at_utc": "2026-12-04T22:34:58+00:00",
           "type": "weekly_exit_unobserved_during_outage"
+        },
+        {
+          "date": "2026-12-07",
+          "expired_unfilled_orders": [],
+          "recorded_at_utc": "2026-12-08T08:10:50+00:00",
+          "type": "inactive_mark_no_trades"
         }
       ],
       "forward_executions": {
@@ -5764,9 +5836,9 @@
         }
       },
       "last_signal_session": "2026-11-27",
-      "nav": 85193.65861486265,
+      "nav": 83404.14020329941,
       "paused_missing_quotes": {
-        "date": "2026-12-04",
+        "date": "2026-12-07",
         "missed_exit_sessions": [
           "2026-12-04"
         ],
@@ -6807,6 +6879,11 @@
         },
         {
           "date": "2026-12-04",
+          "decision_recorded": false,
+          "nav": 105774.09443412113
+        },
+        {
+          "date": "2026-12-07",
           "decision_recorded": false,
           "nav": 105774.09443412113
         }
@@ -11615,6 +11692,11 @@
           "date": "2026-12-04",
           "decision_recorded": false,
           "nav": 80911.6748414605
+        },
+        {
+          "date": "2026-12-07",
+          "decision_recorded": false,
+          "nav": 80911.6748414605
         }
       ],
       "events": [
@@ -13155,6 +13237,18 @@
           "date": "2026-12-04",
           "decision_recorded": false,
           "nav": 94593.96531247371
+        },
+        {
+          "date": "2026-12-07",
+          "decision_recorded": false,
+          "inactive_no_fills": true,
+          "nav": 91595.10162259538,
+          "quote_identity": {
+            "effective_sha256": "a21d30222c704b14a1531b5f6a124da348a97f910f1b1c3073e500f99d3711a9",
+            "snapshot_sha256": "a21d30222c704b14a1531b5f6a124da348a97f910f1b1c3073e500f99d3711a9",
+            "view_sha256": "7e5513ac9eba15218e50f63da32bb4bcccf58ef6f2ec652b72d5d6be2f3152ac"
+          },
+          "recorded_at_utc": "2026-12-08T08:10:50+00:00"
         }
       ],
       "events": [
@@ -14541,6 +14635,12 @@
           ],
           "recorded_at_utc": "2026-12-04T22:34:58+00:00",
           "type": "weekly_exit_unobserved_during_outage"
+        },
+        {
+          "date": "2026-12-07",
+          "expired_unfilled_orders": [],
+          "recorded_at_utc": "2026-12-08T08:10:50+00:00",
+          "type": "inactive_mark_no_trades"
         }
       ],
       "forward_executions": {
@@ -14717,9 +14817,9 @@
         }
       },
       "last_signal_session": "2026-11-27",
-      "nav": 94593.96531247371,
+      "nav": 91595.10162259538,
       "paused_missing_quotes": {
-        "date": "2026-12-04",
+        "date": "2026-12-07",
         "missed_exit_sessions": [
           "2026-12-04"
         ],
@@ -15819,6 +15919,18 @@
           "date": "2026-12-04",
           "decision_recorded": false,
           "nav": 78411.99358318685
+        },
+        {
+          "date": "2026-12-07",
+          "decision_recorded": false,
+          "inactive_no_fills": true,
+          "nav": 77040.33859068484,
+          "quote_identity": {
+            "effective_sha256": "a21d30222c704b14a1531b5f6a124da348a97f910f1b1c3073e500f99d3711a9",
+            "snapshot_sha256": "a21d30222c704b14a1531b5f6a124da348a97f910f1b1c3073e500f99d3711a9",
+            "view_sha256": "7e5513ac9eba15218e50f63da32bb4bcccf58ef6f2ec652b72d5d6be2f3152ac"
+          },
+          "recorded_at_utc": "2026-12-08T08:10:50+00:00"
         }
       ],
       "events": [
@@ -17227,6 +17339,12 @@
           ],
           "recorded_at_utc": "2026-12-04T22:34:58+00:00",
           "type": "weekly_exit_unobserved_during_outage"
+        },
+        {
+          "date": "2026-12-07",
+          "expired_unfilled_orders": [],
+          "recorded_at_utc": "2026-12-08T08:10:50+00:00",
+          "type": "inactive_mark_no_trades"
         }
       ],
       "forward_executions": {
@@ -17558,14 +17676,14 @@
         }
       },
       "last_signal_session": "2026-11-27",
-      "nav": 78411.99358318685,
+      "nav": 77040.33859068484,
       "outage_control": {
         "first_trading_session": "2026-11-18",
         "held_exits_require_future_observed_quote": true,
         "historical_fills_created": 0
       },
       "paused_missing_quotes": {
-        "date": "2026-12-04",
+        "date": "2026-12-07",
         "missed_exit_sessions": [
           "2026-12-04"
         ],
