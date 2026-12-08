@@ -287,3 +287,37 @@ test("The selected cadence survives both redraw paths and switching preserves tr
  assert.match(site,/frequencyFocus/);
  assert.match(css,/\.session-trade-disclosure\[hidden\]\{display:none!important\}/);
 });
+
+
+test("The timeline exposes insufficient cash rejections before daily NAV is marked, without counting fills",()=>{
+ const now=Date.parse(date+"T14:40:00Z");
+ const session=sessionToday(plan,now);
+ const rejection={date,ticker:"INCY",side:"buy",reason:"insufficient_cash",
+   recorded_at_utc:date+"T14:34:23Z",required_cash:16310.085428932225,
+   available_cash:15444.354531701549,minimum_notional:10};
+ const context={roster:[{slot:"IL-010",name:"Clásico"}],
+   signals:{tracks:{"IL-010":{session:"2026-11-04",currency:"USD",executions:[],
+     order_incidents:[rejection,{...rejection,ticker:"OLD",date:"2026-11-04"},
+       {...rejection,ticker:"FUTURE",recorded_at_utc:date+"T15:00:00Z"}]}}},
+   clock:{schema:"midas.operational_clock.v1",session:date,checked_at_utc:date+"T14:35:00Z",
+     slots:{"IL-010":{status:"native_forward_settled",planned:1,observed:1,fills_count:0,fills:[],holdings_count:7}}}};
+ const live={date,status:"ok",checked:now,attempts:[],partial:false};
+ const html=renderLiveSession(session,live,now,false,1,context);
+ assert.match(html,/Plan procesado · 0 operaciones/);
+ assert.match(html,/1 orden no ejecutada · efectivo insuficiente/);
+ assert.match(html,/Incidencias de apertura · 1/);
+ assert.match(html,/<th scope="row">INCY<\/th>/);
+ assert.match(html,/Efectivo insuficiente/);
+ assert.match(html,/865,73/);
+ assert.match(html,/Hora de registro \(Madrid\)/);
+ assert.doesNotMatch(html,/<th scope="row">(?:OLD|FUTURE)<\/th>/);
+ assert.doesNotMatch(html,/class="session-live-marker trade"/);
+ const withFill=structuredClone(context);
+ withFill.clock.slots["IL-010"].fills_count=1;
+ withFill.clock.slots["IL-010"].fills=[{ticker:"ABC",side:"buy",price:10,quantity:1,fee:.01,
+   observed_at_utc:date+"T14:34:00Z"}];
+ const mixed=renderLiveSession(session,live,now,false,1,withFill);
+ assert.match(mixed,/<th scope="row">ABC<\/th>/);
+ assert.match(mixed,/<th scope="row">INCY<\/th>/);
+ assert.match(mixed,/1 orden no ejecutada/);
+});
