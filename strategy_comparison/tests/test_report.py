@@ -611,5 +611,28 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(state, original)
 
 
+        # Approved contingency is reported separately, but is still not an
+        # observed execution and does not qualify as certified performance.
+        future = copy.deepcopy(state)
+        future["last_session"] = "2026-12-11"
+        for book in future["strategies"].values():
+            book["equity"][-1]["date"] = "2026-12-11"
+        future["strategies"]["lgbm_direction"]["events"].append({
+            "date": "2026-12-11", "type": "sell", "ticker": "DDD",
+            "execution": "simulated_week_close",
+            "contingency": {"policy": "weekly_exit_contingency_v1",
+                            "scheduled_session": "2026-12-11"}})
+        future_before = copy.deepcopy(future)
+        out = build(self.registry, self.config, now=self.now,
+                    weekly_config=config, weekly_daily_state=future)
+        row = next(r for r in out["tracks"] if r["id"] == "weekly_ml_lgbm_direction_2026")
+        self.assertEqual(row["unobserved_weekly_sales_count"], 3)
+        self.assertEqual(row["contingency_weekly_sales_count"], 1)
+        self.assertEqual(row["contingency_weekly_sales_sessions"], ["2026-12-11"])
+        self.assertFalse(row["comparison_eligible"])
+        self.assertIn("CONTINGENCIA:", row["note"])
+        self.assertEqual(future, future_before)
+
+
 if __name__ == "__main__":
     unittest.main()
