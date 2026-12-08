@@ -1575,3 +1575,11 @@ a.thesis-issuer-identity:hover .thesis-issuer-name{text-decoration:underline}
 .session-incidents{margin-top:10px;padding-top:10px;border-top:1px solid #dce5ed}
 .session-incident-reason{color:#8f4125}
 .session-incidents .session-trade-table small{display:block;color:#546879;font-weight:400}
+
+/* Shared thesis framework: compact index and chart catalogue. */
+#method-thesis-framework .method-grid{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);align-items:start}
+#method-thesis-framework .panel ol{margin:8px 0 0;padding-left:1.55rem;font-size:.88rem;line-height:1.55;color:var(--navy)}
+#method-thesis-framework .panel li{padding:5px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+#method-thesis-framework .panel li:last-child{border-bottom:0}
+#method-thesis-framework .panel li small{display:block;color:#607185;font-size:.75rem;line-height:1.3}
+@media(max-width:700px){#method-thesis-framework .method-grid{grid-template-columns:1fr}}
