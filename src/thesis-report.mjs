@@ -1,5 +1,5 @@
 import {renderThesisDocumentArchive,valuationHorizonYears,isValuationUnderReview} from "./public-theses.mjs?v=abb588e74ed9";
-import {renderCanonicalSource,renderExplanatoryCharts,renderFocusList} from "./thesis-insights.mjs?v=06a6b40e4098";
+import {renderCanonicalSource,renderExplanatoryCharts,renderFocusList} from "./thesis-insights.mjs?v=cd2d7d091025";
 import {renderFinancialSankey} from "./financial-sankey.mjs?v=8703c77268d8";
 /* IDEA LAB / MIDAS — one editorial renderer for every public investment thesis.
    Immutable source: data/public-theses.json. Canonical prose is only shown when
@@ -37,6 +37,122 @@ export function partitionThesisResearch(full){
  if(typeof notes!=="object"||notes===null||Array.isArray(notes)||Object.entries(notes).some(([key,values])=>!SECTION_IDS.has(key)||!Array.isArray(values)||values.length>10||values.some(v=>typeof v!=="string"||!v.trim()||v.length>1800||/https?:\/\/|[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}/i.test(v))))throw Error("Notas de integración inválidas");
  return bounds.map((b,i)=>({...b,text:lines.slice(b.start,bounds[i+1]?.start??lines.length).join("\n")}));
 }
+/* Public editorial presentation only. The exact approved HIMS source_text and
+   financial workpapers remain immutable; no scenario, source ID or table cell is
+   recomputed here. Version history belongs at the end of the report. */
+function currentThesisProse(ticker,text){
+ if(ticker!=="HIMS")return text;
+ const changes=[
+ [
+  "El corte documental original es el 6 de diciembre, revisado el día 7, incluyendo la regla DEA publicada el 2 de diciembre. La revisión del 8 de diciembre reconstruye el bajista con continuidad condicionada y conserva las hipótesis centrales y alcistas QA10.",
+  "El análisis incorpora la regla DEA publicada el 2 de diciembre. El caso bajista principal es de continuidad condicionada y se distingue del estrés de reestructuración."
+ ],
+ [
+  "El estrés separado conserva 0,00 USD",
+  "El estrés separado resulta en 0,00 USD"
+ ],
+ [
+  "Modelo y conciliaciones [MODEL]; revisión bajista [MODEL-QA11]",
+  "Modelos y conciliaciones [MODEL]; [MODEL-QA11]"
+ ],
+ [
+  "ni se cambian automáticamente las hipótesis numéricas QA11.",
+  "ni se modifican automáticamente las hipótesis de valoración."
+ ],
+ [
+  "Superpower se añade a los competidores",
+  "Superpower figura entre los competidores"
+ ],
+ [
+  "La tabla recupera el contraste empírico del historial:",
+  "El historial de ejecución muestra que,"
+ ],
+ [
+  "La financiación adicional central y alcista conserva el coste del 8% y comisión del 2% de QA10.",
+  "La financiación adicional central y alcista presupone un coste del 8% y una comisión del 2%."
+ ],
+ [
+  "bajista revisado",
+  "bajista de continuidad"
+ ],
+ [
+  "Los importes y fechas de Eucalyptus conservan aproximaciones del calendario previo:",
+  "Los importes y fechas de Eucalyptus son aproximaciones:"
+ ],
+ [
+  "El estrés legado de QA10 conserva su presupuesto operativo más deteriorado y la ausencia de nueva deuda o equity de rescate.",
+  "El estrés de reestructuración supone un presupuesto operativo más deteriorado y la ausencia de nueva deuda o equity de rescate."
+ ],
+ [
+  "Su pérdida total se mantiene como desenlace condicionado",
+  "La pérdida total es un desenlace condicionado"
+ ],
+ [
+  "El informe conserva el contraste sin cobertura frente al anterior resultado próximo a 47,27 USD, que económicamente se asemejaba a compensación completa aunque el texto anterior decía no incluir coberturas. El central queda por debajo del umbral y no cambia por esta corrección. Control y delta de conversión [MODEL]",
+  "El caso alcista sin cobertura da 46,43 USD; la compensación completa da aproximadamente 47,27 USD. El central queda por debajo del umbral de conversión. Control de conversión [MODEL]"
+ ],
+ [
+  "La transición original implica retornos incrementales",
+  "La transición del DCF sin desfase implica retornos incrementales"
+ ],
+ [
+  "La comparación actual incorpora los mismos derechos del convertible en ambos métodos; el análisis de cambios conserva los resultados anteriores para explicar la corrección.",
+  "La comparación incorpora los mismos derechos del convertible en ambos métodos."
+ ],
+ [
+  "Fecha de revisión: 8 de diciembre de 2026. Modelo congelado QA11; horizonte 31 de diciembre de 2031. Esta entrega publica supuestos, operaciones y resultados, conserva las hipótesis económicas y no constituye una ratificación de puertas.",
+  "Fecha de análisis: 8 de diciembre de 2026. Horizonte: 31 de diciembre de 2031. Se publican supuestos, operaciones y resultados; la certificación íntegra del análisis está pendiente."
+ ],
+ [
+  "Escenarios QA10 conservados [MODEL]; revisión de continuidad [MODEL-QA11]",
+  "Modelos y conciliaciones [MODEL]; [MODEL-QA11]"
+ ],
+ [
+  "en los enlaces de evidencia de esta edición.",
+  "en los enlaces de evidencia de la tesis."
+ ],
+ [
+  "La actualización regulatoria incorpora la regla DEA",
+  "El análisis regulatorio incorpora la regla DEA"
+ ],
+ [
+  "El corpus original conserva su organización e historial. El soporte de cálculo contiene las excepciones, revisión independiente, cambios entre versiones y tablas de cálculo; el informe concentra la interpretación de inversión.",
+  "El soporte de cálculo contiene excepciones, controles y tablas de cálculo. Los documentos oficiales y los registros de análisis permanecen diferenciados."
+ ],
+ [
+  "REFERENCIAS DE ESTA EDICIÓN",
+  "REFERENCIAS"
+ ],
+ [
+  "Modelo del analista QA10: central, alcista y estrés de reestructuración conservados, hasta 2031, con sus conciliaciones.",
+  "Modelo del analista: central, alcista y estrés de reestructuración hasta 2031, con sus conciliaciones."
+ ],
+ [
+  "Revisión del analista de 08/12/2026: bajista de continuidad condicionada, operación, pagos, financiación, acciones, valoración y sensibilidades; Base y Bull QA10 conservados.",
+  "Modelo del analista: bajista de continuidad condicionada, operación, pagos, financiación, acciones, valoración y sensibilidades."
+ ],
+ [
+  "Evidencia y revisión independiente del analista QA10.",
+  "Evidencia de cálculo y revisión independiente histórica."
+ ],
+ [
+  "Modelo QA11, edición pública QA12.",
+  "Modelo reproducible de la valoración vigente."
+ ],
+ [
+  "Escenarios QA10 preservados y reproducidos.",
+  "Escenarios central, alcista y de estrés reproducidos."
+ ]
+];
+ return changes.reduce((value,[before,after])=>value.replaceAll(before,after),text);
+}
+function revisionHistory(full){
+ if(full?.ticker!=="HIMS")return "";
+ return '<h3>Historial de actualizaciones</h3><div class="thesis-report-copy">'+
+ '<p><strong>6–7 de diciembre de 2026.</strong> Corte documental inicial y contraste de la regla DEA; revisión de la valoración, financiación y derechos del convertible. El control de conversión corrigió la interpretación del resultado con cobertura completa.</p>'+
+ '<p><strong>8 de diciembre de 2026.</strong> El escenario bajista de continuidad condicionada se distingue del estrés de pérdida total. Se amplían el análisis directivo y competitivo y los cálculos reproducibles. La valoración central y alcista permanece sin cambios. Edición autorizada para publicación por el propietario; certificación íntegra pendiente. Se integra la presentación editorial en un único informe vigente.</p>'+
+ '</div>';
+}
 function integratedSource(full,record,chunks,section){
  const parts=chunks.filter(c=>c.section===section).map(c=>{
   const lines=c.text.split("\n").slice(c.start===0?(full.source_cover_lines??0):0);
@@ -44,7 +160,7 @@ function integratedSource(full,record,chunks,section){
   // or its separate snapshot labels. Preserve all substantive text and tables.
   const source=lines.map(line=>SUMMARY_LABEL.test(line.trim())||(section==="conclusion"&&CONCLUSION_LABEL.test(line.trim()))?"":line).join("\n").trim();
   if(!source)return "";
-  return renderCanonicalSource(source,record)
+  return renderCanonicalSource(currentThesisProse(record.ticker,source),record)
     .replace(/(<h[34] class="thesis-source-(?:sub)?heading">)\s*\d{1,2}[A-Z]?(?:\.\d+)?[.)]\s+/gu,"$1")
     .replace("Texto canónico editado para lectura en la web","Desarrollo de la tesis");
  }).join("");
@@ -165,7 +281,7 @@ function valuationBody(record,editorial,historicalReview=false){
 function evidenceList(full){
  const sources=full?.evidence_sources||[];
  if(!sources.length)return "";
- return '<h3>Fuentes y localizadores verificables</h3><div class="thesis-evidence-sources">'+sources.map(s=>'<p class="thesis-source-paragraph" id="report-source-'+h(s.id)+'"><strong>['+h(s.id)+']</strong> <a href="'+h(s.url)+'" target="_blank" rel="noopener noreferrer">'+h(s.title)+'</a>. '+h(s.locator)+'</p>').join("")+'</div>';
+ return '<h3>Fuentes y localizadores verificables</h3><div class="thesis-evidence-sources">'+sources.map(s=>'<p class="thesis-source-paragraph" id="report-source-'+h(s.id)+'"><strong>['+h(s.id)+']</strong> <a href="'+h(s.url)+'" target="_blank" rel="noopener noreferrer">'+h(s.title)+'</a>. '+h(currentThesisProse(full.ticker,s.locator))+'</p>').join("")+'</div>';
 }
 function editorialList(items,source,title){
  return items?'<ul class="thesis-editorial-list">'+items.map(item=>'<li>'+h(item)+'</li>').join("")+'</ul>':renderFocusList(source,title);
@@ -186,7 +302,7 @@ export function renderThesisReport(record,full=null,financial=null,financialPeri
  const cover='<header class="thesis-report-cover"><div class="thesis-report-topline"><span class="thesis-report-brand">IDEA LAB / MIDAS</span><div class="thesis-report-actions"><a class="thesis-report-back" href="./index.html?view=theses">← Seguimiento</a><a class="thesis-report-pdf" href="./reports/'+encodeURIComponent(record.ticker)+'.pdf" target="_blank" rel="noopener noreferrer">Ver PDF ↗</a></div></div>'+
  '<p class="thesis-report-kicker">'+h([record.market,record.theme].filter(Boolean).join(" · "))+'</p>'+
  '<h1>'+h(record.company||record.ticker)+' <em>'+h(record.ticker)+'</em></h1>'+
- '<p class="thesis-report-subhead">'+dates+'</p>'+(ownerAuthorized?'<p class="thesis-report-subhead"><strong>QA12 · Publicación autorizada por el revisor humano propietario.</strong> Conciliación de autor completada; certificación íntegra del estándar de las cinco puertas y registro formal de operandos pendientes. Se mantiene la valoración QA11.</p>':'')+'</header>';
+ '<p class="thesis-report-subhead">'+dates+'</p>'+(ownerAuthorized?'<p class="thesis-report-subhead"><strong>Publicación autorizada por el revisor humano propietario.</strong> Conciliación de autor completada; certificación íntegra del estándar de las cinco puertas y registro formal de operandos pendientes.</p>':'')+'</header>';
  const metrics=(historicalReview?[
   [full?.verdict,"Dictamen",h(full?.verdict)],
   [valid(record.currentClose),"Cierre de referencia de la revisión",money(record.currentClose,record.currency),formatDate(record.currentCloseDate)],
@@ -231,7 +347,7 @@ export function renderThesisReport(record,full=null,financial=null,financialPeri
  sec("calculations","Cálculos y trazabilidad numérica",calculations)+
  sec("risks","Riesgos e invalidación",risks)+
  sec("monitoring","Fuentes y seguimiento documental",monitoring)+
- sec("conclusion","Conclusión de inversión",conclusion)+
+ sec("conclusion","Conclusión de inversión",conclusion+revisionHistory(full))+
  '<footer class="thesis-report-footer">IDEA LAB · MIDAS · Investigación histórica · Edición pública · No es asesoramiento financiero</footer></article>';
 }
 
