@@ -8715,7 +8715,7 @@
       ]
     },
     "lgbm_ranker": {
-      "cash": 3709.2641462894517,
+      "cash": 3731.1470358894517,
       "equity": [
         {
           "date": "2026-10-09",
@@ -9023,6 +9023,18 @@
           "date": "2026-12-04",
           "decision_recorded": false,
           "nav": 78399.13592403529
+        },
+        {
+          "date": "2026-12-07",
+          "decision_recorded": false,
+          "inactive_no_fills": true,
+          "nav": 75314.75368701416,
+          "quote_identity": {
+            "effective_sha256": "a21d30222c704b14a1531b5f6a124da348a97f910f1b1c3073e500f99d3711a9",
+            "snapshot_sha256": "a21d30222c704b14a1531b5f6a124da348a97f910f1b1c3073e500f99d3711a9",
+            "view_sha256": "7e5513ac9eba15218e50f63da32bb4bcccf58ef6f2ec652b72d5d6be2f3152ac"
+          },
+          "recorded_at_utc": "2026-12-08T11:32:27+00:00"
         }
       ],
       "events": [
@@ -10431,6 +10443,33 @@
           ],
           "recorded_at_utc": "2026-12-04T22:34:58+00:00",
           "type": "weekly_exit_unobserved_during_outage"
+        },
+        {
+          "amount": 21.882889600000002,
+          "date": "2026-12-07",
+          "idempotency_key": "weekly_cash_dividend:ADI:2026-12-07",
+          "issuer_dividend_per_share": 1.1,
+          "issuer_ex_date": "2026-12-07",
+          "issuer_payment_date": "2026-12-21",
+          "quote_identity": {
+            "effective_sha256": "a21d30222c704b14a1531b5f6a124da348a97f910f1b1c3073e500f99d3711a9",
+            "snapshot_sha256": "a21d30222c704b14a1531b5f6a124da348a97f910f1b1c3073e500f99d3711a9",
+            "view_sha256": "7e5513ac9eba15218e50f63da32bb4bcccf58ef6f2ec652b72d5d6be2f3152ac"
+          },
+          "recognition": "existing_paper_ex_session_model",
+          "recorded_at_utc": "2026-12-08T11:32:27+00:00",
+          "shares": 19.893536,
+          "source_url": "https://investor.analog.com/stock-info/dividends-splits",
+          "ticker": "ADI",
+          "type": "dividend",
+          "vendor_dividend_per_share": 1.1,
+          "verified_on": "2026-12-08"
+        },
+        {
+          "date": "2026-12-07",
+          "expired_unfilled_orders": [],
+          "recorded_at_utc": "2026-12-08T11:32:27+00:00",
+          "type": "inactive_mark_no_trades"
         }
       ],
       "forward_executions": {
@@ -10762,14 +10801,14 @@
         }
       },
       "last_signal_session": "2026-11-27",
-      "nav": 78399.13592403529,
+      "nav": 75314.75368701416,
       "outage_control": {
         "first_trading_session": "2026-11-18",
         "held_exits_require_future_observed_quote": true,
         "historical_fills_created": 0
       },
       "paused_missing_quotes": {
-        "date": "2026-12-04",
+        "date": "2026-12-07",
         "missed_exit_sessions": [
           "2026-12-04"
         ],
@@ -10779,6 +10818,7 @@
       "pending": [],
       "positions": {
         "ADI": {
+          "dividends": 21.882889600000002,
           "entry_date": "2026-11-30",
           "entry_fee": 7.040558185383556,
           "entry_price": 353.91185284423824,
