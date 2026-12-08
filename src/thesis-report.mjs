@@ -1,5 +1,5 @@
-import {renderThesisDocumentArchive,valuationHorizonYears} from "./public-theses.mjs?v=44676f946469";
-import {renderCanonicalSource,renderExplanatoryCharts,renderFocusList} from "./thesis-insights.mjs?v=4277fe3dc372";
+import {renderThesisDocumentArchive,valuationHorizonYears,isValuationUnderReview} from "./public-theses.mjs?v=abb588e74ed9";
+import {renderCanonicalSource,renderExplanatoryCharts,renderFocusList} from "./thesis-insights.mjs?v=48eb45725ca5";
 import {renderFinancialSankey} from "./financial-sankey.mjs?v=8703c77268d8";
 /* IDEA LAB / MIDAS — one editorial renderer for every public investment thesis.
    Immutable source: data/public-theses.json. Canonical prose is only shown when
@@ -173,7 +173,7 @@ export function renderThesisReport(record,full=null,financial=null,financialPeri
  const approved=full?.publication_gate==="approved"&&typeof full?.source_text==="string"&&full.source_text.length>500;
  const provisional=full?.publication_gate==="pending"&&full?.gate_status==="2/5"&&typeof full?.source_text==="string";
  const editorial=record.editorial;
- const historicalReview=full?.valuation_presentation==="historical_under_review";
+ const historicalReview=isValuationUnderReview(record)||full?.valuation_presentation==="historical_under_review";
  const status=approved?"TESIS DE INVERSIÓN · CONTENIDO INTEGRADO":provisional?"INFORME PROVISIONAL · 2/5 VALIDACIONES CON RESERVAS":editorial?"FICHA DOCUMENTAL · ESTUDIO HISTÓRICO":"FICHA DOCUMENTAL · INVESTIGACIÓN ABIERTA";
  const chunks=(approved||provisional)?partitionThesisResearch(full):[];
  const source=id=>integratedSource(full,record,chunks,id);
@@ -181,7 +181,7 @@ export function renderThesisReport(record,full=null,financial=null,financialPeri
   const label=id==="financial"&&!financial?.periods?.length?"Lectura financiera":name;
   return '<a href="#report-'+id+'">'+h(label)+'</a>';
  }).join("");
- const studyDate=historicalReview?full.document_date:record.studyDate;
+ const studyDate=historicalReview?(full?.document_date||record.lastReview||record.studyDate):record.studyDate;
  const dates=studyDate?'Fecha de realización: <time datetime="'+h(studyDate)+'">'+h(formatDate(studyDate))+'</time>':"Fecha de realización no documentada";
  const cover='<header class="thesis-report-cover"><div class="thesis-report-topline"><span class="thesis-report-brand">IDEA LAB / MIDAS</span><div class="thesis-report-actions"><a class="thesis-report-back" href="./index.html?view=theses">← Seguimiento</a><a class="thesis-report-pdf" href="./reports/'+encodeURIComponent(record.ticker)+'.pdf" target="_blank" rel="noopener noreferrer">Ver PDF ↗</a></div></div>'+
  '<p class="thesis-report-kicker">'+h([record.market,record.theme].filter(Boolean).join(" · "))+'</p>'+

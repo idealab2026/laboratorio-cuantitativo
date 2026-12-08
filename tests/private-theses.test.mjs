@@ -145,6 +145,40 @@ test("The served module URLs change with the exact issuer-rendering code",async(
  assert.ok(site.includes('"./central-roster.mjs?v='+digest("../src/central-roster.mjs")+'"'));
 });
 
+test("Under-review valuations remain historical in the report and cannot appear as current dashboard, CSV or ranking results",async()=>{
+ const {verifyPublicTheses,publicThesisTableRows,publicThesisCsv,orderedThesisRows,publicThesisDetail}=await import("../src/public-theses.mjs");
+ const {renderThesisReport}=await import("../src/thesis-report.mjs");
+ const doc=JSON.parse(readFileSync(new URL("../data/public-theses.json",import.meta.url),"utf8"));
+ verifyPublicTheses(doc);
+ const records=new Map(doc.records.map(r=>[r.ticker,r]));
+ const adbe=records.get("ADBE"),hims=records.get("HIMS");
+ assert.equal(adbe.valuationPresentation,"historical_under_review");
+ assert.deepEqual([adbe.bullCagr,adbe.bearCagr,adbe.baseCagr,adbe.priceFor15,adbe.baseTarget],[29.15,9.92,17.26,265.67,534.36]);
+ const rows=[adbe,hims].map(issuer=>({issuer,screen:null}));
+ for(const local of [new Map(),new Map([["ADBE",{base:99,bear:98,bull:100,date:"2026-12-08"}]])]){
+  const html=publicThesisTableRows([rows[0]],records,local,null);
+  assert.equal((html.match(/>En revisión<\/span>/g)||[]).length,5);
+  assert.match(html,/214,91 USD/);
+  assert.doesNotMatch(html,/29,15 %|9,92 %|17,26 %|265,67 USD|534,36 USD|99,00 %/);
+  assert.match(html,/Abrir análisis de ADBE/);
+  const csv=publicThesisCsv([rows[0]],records,local);
+  for(const key of ["bull_2031_cagr","bear_2031_cagr","central_2031_cagr","precio_15pct","objetivo_central_2031"])
+   assert.equal(csv[1][csv[0].indexOf(key)],"N/D",key);
+  assert.equal(csv[1][csv[0].indexOf("estado")],"Valoración bajo revisión");
+  for(const sort of ["base","bear","bull","entry","target"])for(const ascending of [true,false])
+   assert.deepEqual(orderedThesisRows([...rows],records,local,sort,ascending).map(row=>row.issuer.ticker),["HIMS","ADBE"]);
+ }
+ const detail=publicThesisDetail(adbe);
+ assert.match(detail,/CAGR central 2031<\/span><strong>En revisión/);
+ assert.match(detail,/Escenarios históricos a 2031 · bajo revisión/);
+ assert.match(detail,/no son objetivos vigentes/);
+ const fallback=renderThesisReport(adbe);
+ assert.match(fallback,/Valoración histórica bajo revisión/);
+ assert.match(fallback,/Escenarios históricos de octubre de 2026/);
+ const invalid=structuredClone(doc);invalid.records.find(r=>r.ticker==="ADBE").valuationPresentation="current";
+ assert.throws(()=>verifyPublicTheses(invalid));
+});
+
 test("Thesis tracking never embeds a company fiche and supports independent ticker navigation",async()=>{
  const site=readFileSync(new URL("../src/site.mjs",import.meta.url),"utf8");
  const from=site.indexOf("function theses(){"),to=site.indexOf("function thesisView(){",from);

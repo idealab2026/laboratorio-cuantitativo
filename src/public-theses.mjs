@@ -7,7 +7,7 @@ const money=(v,r)=>num(v)?fmt(v)+(r.currency?" "+esc(r.currency):""):"N/D";
 const date=v=>typeof v==="string"&&(/^\d{4}-\d{2}-\d{2}$/.test(v)||v==="");
 const TITLES=["ticker","company","theme","lastReview","studyDate","market","currency","priceDate","earningsRecord","thesisStatus","valuationStatus","summary","drivers","risks"];
 const AMOUNTS=["recordedPrice","referencePrice","bearCagr","baseCagr","bullCagr","bearTarget","baseTarget","bullTarget","priceFor15"];
-const OPTIONAL_FIELDS=new Set(["editorial","referenceDate","targetDate","targetBasis","businessActivity","classification","briefComment","nextEarningsDate","nextEarningsStatus","nextEarningsReviewedDate","nextEarningsSource","priceReviewedDate","currentClose","currentCloseDate","currentCloseCurrency","currentCloseSource","extraordinaryCagr","extraordinaryTarget","extraordinaryNote"]);
+const OPTIONAL_FIELDS=new Set(["editorial","referenceDate","targetDate","targetBasis","valuationPresentation","businessActivity","classification","briefComment","nextEarningsDate","nextEarningsStatus","nextEarningsReviewedDate","nextEarningsSource","priceReviewedDate","currentClose","currentCloseDate","currentCloseCurrency","currentCloseSource","extraordinaryCagr","extraordinaryTarget","extraordinaryNote"]);
 const PRIVATE=/(?:https?:\/\/|[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}|github_pat_|ghp_|refresh_token|private_key|iban)/i;
 const EDITORIAL_TEXT=["opening","business","financial","valuation","monitoring","conclusion"];
 const EDITORIAL_LISTS=["drivers","risks"];
@@ -18,7 +18,9 @@ function verifyEditorial(entry){
     !EDITORIAL_LISTS.every(key=>Array.isArray(entry[key])&&entry[key].length>=2&&entry[key].length<=5&&entry[key].every(isText)))
   throw Error("Edición de tesis no válida");
 }
+export function isValuationUnderReview(record){return record?.valuationPresentation==="historical_under_review";}
 export function publicValuationLabel(record){
+ if(isValuationUnderReview(record))return "Valoración bajo revisión";
  if(!num(record.baseTarget)&&num(record.baseCagr))return "Histórica · solo tasas anuales";
  if(!num(record.baseTarget)&&record.valuationStatus==="COMPLETO")return "Valoración pendiente de reconstruir";
  return record.valuationStatus||record.thesisStatus||"Pendiente";
@@ -40,6 +42,7 @@ export function verifyPublicTheses(doc){
      !/^[A-Z0-9]{1,8}(?:\.[A-Z]{1,3})?$/.test(r.ticker||"")||ids.has(r.ticker))
    throw Error("Identidad de tesis no válida");
   ids.add(r.ticker);
+  if(Object.hasOwn(r,"valuationPresentation")&&r.valuationPresentation!=="historical_under_review")throw Error("Presentación de valoración inválida");
   if(Object.hasOwn(r,"editorial"))verifyEditorial(r.editorial);
   if(Object.hasOwn(r,"businessActivity")&&(typeof r.businessActivity!=="string"||
      !r.businessActivity.trim()||r.businessActivity.length>500||PRIVATE.test(r.businessActivity)))
@@ -196,19 +199,20 @@ function observedPrice(v,verifiedCloses){
 }
 function thesisValues(row,records,local){
  const i=row.issuer,r=records.get(i.ticker),l=local.get(i.ticker),s=row.screen;
+ const historicalReview=isValuationUnderReview(r);
  return {ticker:i.ticker,company:r?.company||i.company,market:r?.market||i.market,
-  theme:r?.theme||i.sector,currency:r?.currency||i.currency,record:r,
-  status:l?"Archivo local":r?publicValuationLabel(r):s?"Screening exploratorio":"Sin tesis pública",
+  theme:r?.theme||i.sector,currency:r?.currency||i.currency,record:r,historicalReview,
+  status:historicalReview?publicValuationLabel(r):l?"Archivo local":r?publicValuationLabel(r):s?"Screening exploratorio":"Sin tesis pública",
   date:l?l.date||"":r?r.studyDate:s?.asOf||"",
   price:l?null:r?r.recordedPrice:s?.quote.close??null,
   priceDate:l?l.date||"":r?r.priceDate:s?.quote.closeDate||"",
   reference:l?null:r?r.referencePrice:s?.quote.close??null,
-  base:l?l.base??null:r?r.baseCagr:s?.scenarios.base.cagrPct??null,
-  bear:l?l.bear??null:r?r.bearCagr:s?.scenarios.bear.cagrPct??null,
-  bull:l?l.bull??null:r?r.bullCagr:s?.scenarios.bull.cagrPct??null,
-  entry:l?null:r?r.priceFor15:s?.buyPrice15??null,
-  target:l?null:r?r.baseTarget:s?.scenarios.base.target??null,
-  extraordinary:r?.extraordinaryCagr??null,
+  base:historicalReview?null:l?l.base??null:r?r.baseCagr:s?.scenarios.base.cagrPct??null,
+  bear:historicalReview?null:l?l.bear??null:r?r.bearCagr:s?.scenarios.bear.cagrPct??null,
+  bull:historicalReview?null:l?l.bull??null:r?r.bullCagr:s?.scenarios.bull.cagrPct??null,
+  entry:historicalReview?null:l?null:r?r.priceFor15:s?.buyPrice15??null,
+  target:historicalReview?null:l?null:r?r.baseTarget:s?.scenarios.base.target??null,
+  extraordinary:historicalReview?null:r?.extraordinaryCagr??null,
   classification:r?.classification||(l?"Archivo local":s?"Screening exploratorio":"Pendiente de investigación"),comment:r?.briefComment||null,nextEarnings:nextEarnings(r),
   earnings:r?.earningsRecord||null,report:r?.summary?"Sí":s?"Modelo exploratorio":null};
 }
@@ -307,12 +311,13 @@ export function publicThesisTableRows(rows,records,local,selected,verifiedCloses
   const q=observedPrice(v,verifiedCloses);
   const close=q?'<span class="thesis-close">'+money(q.close,q)+'</span><small class="thesis-quote-date">Cierre '+esc(q.session)+'</small>'+(q.kind==="reviewed"?'<small class="thesis-quote-date">Revisión manual '+esc(shortDate(q.reviewed))+(Date.now()-Date.parse(q.session+"T00:00:00Z")>7*86400000?" · histórico":"")+'</small>':q.reviewed?'<small class="thesis-quote-date">Revisión '+esc(shortDate(q.reviewed))+'</small>':''):'<span class="thesis-quote-date">Sin cierre verificado</span>';
   const pendingEarnings=v.record?.nextEarningsDate===null&&v.record?.nextEarningsReviewedDate&&v.record?.nextEarningsSource?"Sin fecha confirmada":"Por verificar";
+  const valuationCell=(value,format)=>v.historicalReview?'<span class="thesis-valuation-review" title="Valoración bajo revisión. Escenarios históricos y cálculos disponibles en el análisis.">En revisión</span>':format(value);
   return '<tr class="interactive-table-row '+(selected===v.ticker?"is-selected":"")+'" data-issuer-id="'+esc(v.ticker)+'" tabindex="0">'+
    '<td class="thesis-issuer-cell">'+thesisIssuerIdentity(v)+'</td><td>'+esc(v.market||"N/D")+'</td><td class="number thesis-current-price"'+(q?.source?' title="'+esc(q.source)+'"':'')+'>'+close+'</td>'+
    '<td class="thesis-next-results" title="'+esc(v.record?.nextEarningsSource||"Sin fuente verificada")+'">'+(v.nextEarnings?'<time datetime="'+esc(v.nextEarnings)+'">'+esc(shortDate(v.nextEarnings))+'</time><small class="thesis-quote-date">'+(v.record?.nextEarningsStatus==="estimated"?"Estimada · no confirmada":"Confirmada")+'</small>':pendingEarnings)+(v.record?.nextEarningsReviewedDate?'<small class="thesis-quote-date">Revisión '+esc(shortDate(v.record.nextEarningsReviewedDate))+'</small>':'')+'</td>'+
-   '<td class="number">'+percent(v.bull)+'</td><td class="number">'+percent(v.bear)+'</td><td class="number">'+percent(v.base)+'</td>'+
+   '<td class="number">'+valuationCell(v.bull,percent)+'</td><td class="number">'+valuationCell(v.bear,percent)+'</td><td class="number">'+valuationCell(v.base,percent)+'</td>'+
    '<td class="number thesis-extraordinary" title="'+esc(v.record?.extraordinaryNote||"Sin sensibilidad documentada")+'">'+percent(v.extraordinary)+(num(v.extraordinary)?'<small class="thesis-quote-date">Sensibilidad · '+money(v.record.extraordinaryTarget,v)+'</small>':'')+'</td>'+
-   '<td class="number">'+money(v.entry,v)+'</td><td class="number">'+money(v.target,v)+'</td>'+
+   '<td class="number">'+valuationCell(v.entry,value=>money(value,v))+'</td><td class="number">'+valuationCell(v.target,value=>money(value,v))+'</td>'+
    '<td class="thesis-classification">'+esc(v.classification)+'</td><td class="thesis-brief-comment">'+esc(v.comment||"Sin comentario")+'</td>'+
    '<td><span class="thesis-earnings" title="'+esc(v.earnings||"N/D")+'">'+esc(v.earnings||"N/D")+'</span></td>'+
    '<td class="thesis-document-cell">'+thesisDocumentList(v.ticker,officialDocuments.get(v.ticker))+'</td>'+
@@ -321,7 +326,8 @@ export function publicThesisTableRows(rows,records,local,selected,verifiedCloses
  }).join("");
 }
 export function publicThesisDetail(r,l){
- const local=k=>l?.[k]??r[k+"Cagr"];
+ const historicalReview=isValuationUnderReview(r);
+ const local=k=>historicalReview?r[k+"Cagr"]:l?.[k]??r[k+"Cagr"];
  const scenarios=["bear","base","bull"].map((key,index)=>
   '<div class="scenario-tile"><span class="label">'+["Bajista","Central","Alcista"][index]+'</span>'+
   '<strong>'+money(r[key+"Target"],r)+'</strong><span>CAGR '+percent(local(key))+'</span></div>').join("");
@@ -329,13 +335,13 @@ export function publicThesisDetail(r,l){
   '<span class="status-chip">Ficha pública · '+esc(publicValuationLabel(r))+'</span></div>'+
   (r.businessActivity?'<p>'+esc(r.businessActivity)+'</p>':"")+
   '<p>'+esc(r.theme)+'</p><div class="metric-strip">'+
-  '<div class="metric"><span>CAGR central 2031</span><strong>'+percent(local("base"))+'</strong></div>'+
+  '<div class="metric"><span>CAGR central 2031</span><strong>'+(historicalReview?'En revisión':percent(local("base")))+'</strong></div>'+
   '<div class="metric"><span>Precio registrado</span><strong>'+money(r.recordedPrice,r)+'</strong><small>'+esc(r.priceDate||"Sin fecha")+'</small></div>'+
   '<div class="metric"><span>Precio referencia estudio</span><strong>'+money(r.referencePrice,r)+'</strong><small>'+esc(r.referenceDate||r.priceDate||"Sin fecha")+'</small></div>'+
-  '<div class="metric"><span>Precio para generar 15 % anual</span><strong>'+money(r.priceFor15,r)+'</strong></div></div>'+
+  '<div class="metric"><span>Precio para generar 15 % anual</span><strong>'+(historicalReview?'En revisión':money(r.priceFor15,r))+'</strong></div></div>'+
   '<p><strong>Estado de la tesis:</strong> '+esc(r.thesisStatus)+' · <strong>Revisión:</strong> '+esc(r.lastReview||"N/D")+' · <strong>Fecha del escenario:</strong> '+esc(r.studyDate||"N/D")+'</p>'+
   '<h3>Resumen del análisis</h3><p>'+esc(r.summary||"Sin resumen")+'</p></article>'+
-  '<article class="panel"><h3>Escenarios documentados a 2031</h3><div class="scenario-grid">'+scenarios+'</div>'+
+  '<article class="panel"><h3>'+(historicalReview?'Escenarios históricos a 2031 · bajo revisión':'Escenarios documentados a 2031')+'</h3>'+(historicalReview?'<p>La valoración está bajo revisión. Estos escenarios se conservan como antecedentes y no son objetivos vigentes.</p>':'')+'<div class="scenario-grid">'+scenarios+'</div>'+
   (r.drivers?'<h3>Hipótesis y catalizadores</h3><p>'+esc(r.drivers)+'</p>':"")+
   (r.risks?'<h3>Riesgos</h3><p>'+esc(r.risks)+'</p>':"")+
   '<p><strong>Resultados (registro documental):</strong> '+esc(r.earningsRecord||"No documentados")+'</p>'+
@@ -344,7 +350,7 @@ export function publicThesisDetail(r,l){
 export function publicThesisCsv(rows,records,local,verifiedCloses=new Map()){
  return [["ticker","empresa","mercado","precio_registrado","fecha_precio","divisa","precio_referencia_estudio","bull_2031_cagr","bear_2031_cagr","central_2031_cagr","precio_15pct","objetivo_central_2031","estado","fecha_estudio","resultados_registrados","clasificacion","comentario_breve","ultimo_cierre_verificado","fecha_cierre_verificado","divisa_cierre","proximos_resultados_fecha","cagr_exito_extraordinario","objetivo_exito_extraordinario","revision_precio","revision_resultados","estado_fecha_resultados","tipo_observacion_precio"],
   ...rows.map(row=>{const v=thesisValues(row,records,local),q=observedPrice(v,verifiedCloses);
-   return [v.ticker,v.company,v.market,v.price??"N/D",v.priceDate||"N/D",v.currency||"N/D",v.reference??"N/D",v.bull??"N/D",v.bear??"N/D",v.base??"N/D",v.entry??"N/D",v.target??"N/D",v.status,v.date||"N/D",v.earnings||"N/D",v.classification,v.comment||"N/D",q?.close??"N/D",q?.session||"N/D",q?.currency||"N/D",v.nextEarnings||"N/D",v.extraordinary??"N/D",v.record?.extraordinaryTarget??"N/D",q?.reviewed||"N/D",v.record?.nextEarningsReviewedDate||"N/D",v.nextEarnings?(v.record?.nextEarningsStatus||"confirmed"):"N/D",q?.kind||"N/D"];
+   return [v.ticker,v.company,v.market,v.price??"N/D",v.priceDate||"N/D",v.currency||"N/D",v.reference??"N/D",v.bull??"N/D",v.bear??"N/D",v.base??"N/D",v.entry??"N/D",v.target??"N/D",v.status,v.date||"N/D",v.earnings||"N/D",v.classification,v.comment||"N/D",q?.close??"N/D",q?.session||"N/D",q?.currency||"N/D",v.nextEarnings||"N/D",v.extraordinary??"N/D",v.historicalReview?"N/D":v.record?.extraordinaryTarget??"N/D",q?.reviewed||"N/D",v.record?.nextEarningsReviewedDate||"N/D",v.nextEarnings?(v.record?.nextEarningsStatus||"confirmed"):"N/D",q?.kind||"N/D"];
   })];
 }
 
