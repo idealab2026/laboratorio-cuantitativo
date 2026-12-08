@@ -1540,3 +1540,20 @@ a.thesis-issuer-identity:hover .thesis-issuer-name{text-decoration:underline}
 .session-live-legend .legend-shared-unknown{background:#675b76}
 .session-live-legend .legend-planned{background:#fff}
 @media(max-height:500px){.session-live-scroll{max-height:85vh}}
+
+/* Today's session: each portfolio row is a native, keyboard-accessible disclosure. */
+.session-trade-disclosure{padding:0;min-height:0}
+.session-row-toggle{cursor:pointer;list-style:none;min-height:54px;padding-top:5px;padding-bottom:5px}
+.session-row-toggle::-webkit-details-marker{display:none}
+.session-row-toggle::marker{content:""}
+.session-row-toggle:focus-visible{outline:2px solid #17669d;outline-offset:-2px}
+.session-row-toggle .session-live-lane-name{position:relative;padding-left:17px}
+.session-row-toggle .session-live-lane-name::before{content:"";position:absolute;left:1px;top:5px;width:7px;height:7px;border-right:2px solid #526980;border-bottom:2px solid #526980;transform:rotate(-45deg)}
+.session-trade-disclosure[open]>.session-row-toggle .session-live-lane-name::before{transform:rotate(45deg);top:3px}
+.session-trade-content{padding:12px 16px 16px 33px;border-top:1px solid #dce4eb;background:#fff;color:#173854;font-family:system-ui,sans-serif;font-size:.81rem}
+.session-trade-content .session-live-note{margin:5px 0 8px}
+.session-trade-table{width:100%;border-collapse:collapse;font-size:.76rem;font-variant-numeric:tabular-nums}
+.session-trade-table th,.session-trade-table td{padding:6px 9px;border-bottom:1px solid #e6edf2;text-align:left;white-space:nowrap}
+.session-trade-table thead th{background:#f4f7fa;color:#526980}
+.session-trade-table tbody tr:last-child>*{border-bottom:0}
+.session-trade-table td:nth-child(n+4),.session-trade-table th:nth-child(n+4){text-align:right}
