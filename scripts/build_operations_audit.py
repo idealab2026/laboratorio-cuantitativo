@@ -797,6 +797,64 @@ def buy_dip_universe(book, *, read_review=read):
     }
 
 
+def classic_open_incidents(book, latest):
+    """Project actual rejected opening orders; do not infer them from missing fills.
+
+    The canonical opening marker establishes the session and recording time,
+    including when no fills occurred. A rejection may precede the next NAV mark.
+    """
+    if not latest or not isinstance(book.get("forward_executions"), dict):
+        return []
+    markers = {}
+    for key, marker in book["forward_executions"].items():
+        if not isinstance(marker, dict) or not isinstance(key, str):
+            continue
+        day = date(marker.get("session"))
+        stamp = marker.get("recorded_at_utc")
+        if (not day or day < latest or not key.endswith(":" + day + ":open:classic_forward_v1")
+                or marker.get("mode") != "forward_observed_paper"
+                or not isinstance(marker.get("fill_tickers"), list)
+                or not isinstance(stamp, str)):
+            continue
+        try:
+            if datetime.fromisoformat(stamp.replace("Z", "+00:00")).utcoffset() is None:
+                continue
+        except ValueError:
+            continue
+        markers[day] = marker
+    def cash(value):
+        return float(value) if type(value) in (int, float) and 0 <= value < 10**8 else None
+    incidents = {}
+    for event in book.get("events", []):
+        if not isinstance(event, dict):
+            continue
+        day, ticker, side = date(event.get("date")), clean_ticker(event.get("ticker")), event.get("side")
+        marker = markers.get(day)
+        if not marker or not ticker or side not in SIDES or ticker in marker["fill_tickers"]:
+            continue
+        reason = event.get("reason")
+        if event.get("type") == "unfilled" and reason in ("insufficient_cash", "below_minimum_notional"):
+            if "insufficient_cash" in (event.get("reasons") or []):
+                reason = "insufficient_cash"
+            required, available = cash(event.get("required_cash")), cash(event.get("available_cash"))
+            minimum = cash(event.get("minimum_notional"))
+            if reason == "insufficient_cash" and (required is None or available is None or required <= available):
+                continue
+            if reason == "below_minimum_notional" and (required is None or minimum is None or required >= minimum):
+                continue
+        elif event.get("type") == "unfilled_missing_open_quote" and reason == "unavailable_observed_quote":
+            required = available = minimum = None
+        else:
+            continue
+        incidents[(day, ticker, side)] = {
+            "date": day, "ticker": ticker, "side": side, "reason": reason,
+            "recorded_at_utc": marker["recorded_at_utc"],
+            "required_cash": required, "available_cash": available,
+            "minimum_notional": minimum,
+        }
+    return [incidents[k] for k in sorted(incidents)]
+
+
 def live_book(original, book, source, parent, key=None):
     latest = date(original.get("last_session"))
     base = {"label": original["label"], "currency": original.get("currency"),
@@ -829,6 +887,8 @@ def live_book(original, book, source, parent, key=None):
             "pause_reason": pause_reason if pause_reason in
             ("missing_ohlc", "unreconciled_session", "expired_open") else None,
             "executions": executions,
+            **({"order_incidents": classic_open_incidents(book, latest)}
+               if source == "classic_sp500_state/ledger.json" else {}),
             "analysis": analysis_trace(book, source, parent, key),
             "analysis_coverage": analysis_coverage(book, source, parent, key or "", decision)}
 

@@ -1,4 +1,4 @@
-import {LIVE_REFRESH_MS, readLiveAttempts, renderLiveSession, sessionToday} from "./live-session.mjs?v=459a7f8f1d7b";
+import {LIVE_REFRESH_MS, readLiveAttempts, renderLiveSession, sessionToday} from "./live-session.mjs?v=01fd1911c158";
 import {renderThesisReport,verifyFullReports,verifyProvisionalReports} from "./thesis-report.mjs?v=2ba9affa2f1d";
 import {verifyFinancialSankeys} from "./financial-sankey.mjs?v=8703c77268d8";
 import {verifyOriginalPaper} from "./original-paper.mjs?v=09d1682e1f33";
@@ -421,6 +421,17 @@ function verifyLiveSignals(doc){
       Object.entries(values).some(([key,value])=>!Object.hasOwn(terminalRules,key)||
        !Number.isFinite(value)||value<0||value>1))))
    throw Error("Indicadores del análisis no verificables");
+  if(track.order_incidents!==undefined){
+   const amount=n=>n===null||Number.isFinite(n)&&n>=0&&n<1e8;
+   if(!Array.isArray(track.order_incidents)||track.order_incidents.length>2000||
+      track.order_incidents.some(o=>!o||!signalDate(o.date)||!validSignalTicker(o.ticker)||
+       !["buy","sell"].includes(o.side)||!["insufficient_cash","below_minimum_notional","unavailable_observed_quote"].includes(o.reason)||
+       !Number.isFinite(Date.parse(o.recorded_at_utc))||
+       ![o.required_cash,o.available_cash,o.minimum_notional].every(amount)||
+       o.reason==="insufficient_cash"&&(o.required_cash===null||o.available_cash===null||o.required_cash<=o.available_cash)||
+       o.reason==="below_minimum_notional"&&(o.required_cash===null||o.minimum_notional===null||o.required_cash>=o.minimum_notional)))
+    throw Error("Incidencias de apertura no verificables");
+  }
   for(const fill of track.executions){
    if(!/^[A-Z0-9.-]{1,14}$/.test(fill.ticker)||!["buy","sell"].includes(fill.action)||
       !validPrice(fill.price)||!validDate(fill.decision_session))throw Error("Operación no verificable");

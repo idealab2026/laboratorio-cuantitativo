@@ -382,15 +382,49 @@ export function buildIndividualTimelineRows(session, lanes, context={}, now=Date
     const datedJournal=!isGS&&!isDebate&&track?.session===session.date&&Array.isArray(track.executions)?
       track.executions.filter(f=>["buy","sell"].includes(f.action)&&typeof f.ticker==="string")
         .map(f=>({time:null,ticker:f.ticker,side:f.action,price:f.price,quantity:null,fee:null})):null;
+    // Incidents are explicitly recorded rejections, not an inference from
+    // planned orders minus fills. Their date can be newer than the NAV mark.
+    const incidents=Array.isArray(track?.order_incidents)?track.order_incidents.filter(o=>
+      o.date===session.date&&validTime(Date.parse(o.recorded_at_utc),session,now)):[];
     const confirmedCount=lane?.status==="native_forward_settled"&&nonnegative(lane.fills_count)?lane.fills_count:
       isGS&&gsSettled(gsLane)&&nonnegative(gsLane.fills)?gsLane.fills:null;
     return {...entry,activity,planned,fills,related,control,mark,flow,marked:last===session.date,
-      datedJournal,confirmedCount,currency:isGS?context.gs?.currency:track?.currency};
+      datedJournal,confirmedCount,incidents,currency:isGS?context.gs?.currency:track?.currency};
   });
 }
 
 const operationNumber=(value,digits=2)=>Number.isFinite(value)&&value>=0?
   new Intl.NumberFormat("es-ES",{minimumFractionDigits:0,maximumFractionDigits:digits}).format(value):"N/D";
+const incidentReasons={
+  insufficient_cash:"Efectivo insuficiente",
+  below_minimum_notional:"Importe inferior al mínimo",
+  unavailable_observed_quote:"Sin cotización válida de apertura"
+};
+function incidentSummary(incidents){
+  const count=incidents.length;
+  const reasons=new Set(incidents.map(o=>o.reason));
+  return count+" "+(count===1?"orden no ejecutada":"órdenes no ejecutadas")+" · "+
+    (reasons.size===1?(incidentReasons[incidents[0].reason]||"Motivo registrado").toLowerCase():"varios motivos");
+}
+function renderSessionIncidents(row,session,currency){
+  if(!row.incidents?.length)return "";
+  return '<div class="session-incidents"><strong>Incidencias de apertura · '+row.incidents.length+
+    '</strong><p class="session-live-note">Órdenes rechazadas por el motor; no son operaciones realizadas.</p>'+
+    '<table class="session-trade-table"><thead><tr>'+
+    ["Hora de registro (Madrid)","Ticker","Orden","Motivo","Capital requerido ("+currency+")",
+      "Efectivo disponible ("+currency+")","Déficit ("+currency+")"].map(h=>'<th scope="col">'+escape(h)+'</th>').join("")+
+    '</tr></thead><tbody>'+row.incidents.map(o=>{
+      const deficit=o.reason==="insufficient_cash"&&Number.isFinite(o.required_cash)&&Number.isFinite(o.available_cash)?
+        Math.max(0,o.required_cash-o.available_cash):null;
+      return '<tr><td>'+escape(clock(Date.parse(o.recorded_at_utc),session))+
+        '</td><th scope="row">'+escape(o.ticker)+'</th><td>'+escape(o.side==="buy"?"Compra":"Venta")+
+        '</td><td><strong class="session-incident-reason">'+escape(incidentReasons[o.reason]||"Motivo no disponible")+
+        '</strong>'+(o.reason==="below_minimum_notional"&&Number.isFinite(o.minimum_notional)?
+          '<small> Mínimo: '+operationNumber(o.minimum_notional)+' '+escape(currency)+'</small>':"")+
+        '</td><td>'+operationNumber(o.required_cash)+'</td><td>'+operationNumber(o.available_cash)+'</td><td>'+
+        operationNumber(deficit)+'</td></tr>';
+    }).join("")+'</tbody></table></div>';
+}
 function renderSessionTrades(row,session){
   const journal=row.datedJournal;
   // Prefer dated, individually reconciled fills. If the end-of-session journal
@@ -405,7 +439,7 @@ function renderSessionTrades(row,session){
     (row.confirmedCount>0?"El control acredita "+row.confirmedCount+" operaciones, pero su detalle individual todavía no está verificado.":
       knownZero?"No hay compras ni ventas registradas en la fuente disponible para esta sesión.":
       "Sin operaciones individuales acreditadas para esta sesión en las fuentes disponibles. No equivale a cero operaciones.")+
-    '</p></div>';
+    '</p>'+renderSessionIncidents(row,session,currency)+'</div>';
   const partial=!useJournal&&row.confirmedCount!==null&&trades.length<row.confirmedCount;
   return title+'<p class="session-live-note">'+escape(source)+' · '+trades.length+' operaciones'+
     (partial?' de '+row.confirmedCount+' acreditadas (detalle parcial)':'')+
@@ -417,7 +451,7 @@ function renderSessionTrades(row,session){
       '</td><th scope="row">'+escape(f.ticker)+'</th><td><strong class="audit-'+escape(f.side)+'">'+
       (f.side==="buy"?"Compra":"Venta")+'</strong></td><td>'+operationNumber(f.quantity,6)+'</td><td>'+
       operationNumber(f.price,4)+'</td><td>'+operationNumber(Number.isFinite(f.quantity)&&Number.isFinite(f.price)?f.quantity*f.price:null)+
-      '</td><td>'+operationNumber(f.fee)+'</td></tr>').join("")+'</tbody></table></div>';
+      '</td><td>'+operationNumber(f.fee)+'</td></tr>').join("")+'</tbody></table>'+renderSessionIncidents(row,session,currency)+'</div>';
 }
 
 // Classify by signal/selection cadence, not by daily mark-to-market or
@@ -507,6 +541,7 @@ export function renderLiveSession(session, live, now = Date.now(), loadingPlan =
       (row.control!==null&&!trades?marker(row.control,"control","Control del reloj publicado; no acredita una operación"):"")+trades+'</span>'+
       '<span class="session-live-status '+row.activity.tone+'">'+escape(row.activity.text)+
       (row.activity.sub?'<small>'+escape(row.activity.sub)+'</small>':"")+
+      (row.incidents.length?'<small class="session-order-incident">'+escape(incidentSummary(row.incidents))+'</small>':"")+
       '<small class="session-book-mark'+(row.marked?' recorded':'')+'">'+escape(row.mark)+'</small>'+
       '<small class="session-flow-note">'+escape(row.flow)+'</small></span></summary>'+renderSessionTrades(row,session)+'</details>';
   }).join("");
