@@ -36,8 +36,10 @@ class ThesisPDFTests(unittest.TestCase):
         blocks=mod.canonical_source_blocks(approved["HIMS"]["source_text"])
         self.assertGreaterEqual(sum(kind=="table" for kind,value in blocks),10)
         self.assertEqual(sum(kind=="figure" for kind,value in blocks),3)
-        script=(ROOT/"scripts/build_thesis_pdfs.py").read_text()
-        self.assertIn('if ticker in {"ADBE", "HIMS"}:',script)
+        self.assertTrue(mod.uses_web_mirror("HIMS", approved["HIMS"]))
+        self.assertTrue(mod.uses_web_mirror("ADBE", approved["ADBE"]))
+        self.assertFalse(mod.uses_web_mirror("MSFT", approved["MSFT"]))
+        self.assertTrue(mod.uses_web_mirror("MSFT", dict(approved["MSFT"], framework_version="current")))
 
     def test_visual_explainers_and_semantic_source_tables(self):
         rows,approved=mod.verify(self.theses,self.reports)

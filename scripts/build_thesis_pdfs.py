@@ -64,7 +64,8 @@ def percent(x):
     return ("+" if x>0 else "")+f"{x:.2f}".replace(".",",")+" %"
 def P(text,style):
     return Paragraph(escape(str(text if text is not None else "N/D")).replace("\n","<br/>"),style)
-SECTION_IDS={"summary","business","competition","financial","management","drivers","valuation","calculations","risks","monitoring","conclusion"}
+LEGACY_SECTION_IDS={"summary","business","competition","financial","management","drivers","valuation","calculations","risks","monitoring","conclusion"}
+SECTION_IDS=LEGACY_SECTION_IDS|{"internal","strategy"}
 SUMMARY_LABEL=re.compile(r"^(?:\d{1,2}[.)]\s*)?(?:resumen(?: ejecutivo(?: de inversión)?| para el comité)?|investment committee snapshot|investment conclusion|executive summary)$",re.I)
 CONCLUSION_LABEL=re.compile(r"^(?:\d{1,2}[.)]\s*)?conclusión(?: de inversión| (?:del|para) comité(?: de inversión)?)?$",re.I)
 
@@ -968,6 +969,11 @@ def mirror_web_report(ticker, theses_path, reports_path, provisional_path, finan
     print("OK: browser mirror generated from renderThesisReport:", ticker, "-", count, "article blocks verified")
 
 
+def uses_web_mirror(ticker, report=None):
+    """Existing mirrored reports and migrated current-framework reports share the web renderer."""
+    return ticker in {"ADBE", "HIMS"} or (report or {}).get("framework_version") is not None
+
+
 def main():
     arg=argparse.ArgumentParser()
     arg.add_argument("--theses",required=True)
@@ -984,7 +990,7 @@ def main():
     output=Path(opt.output);output.mkdir(parents=True,exist_ok=True)
     for record in records:
         ticker = record["ticker"]
-        if ticker in {"ADBE", "HIMS"}:
+        if uses_web_mirror(ticker, reports.get(ticker)):
             mirror_web_report(ticker,opt.theses,opt.reports,opt.provisional,financial_path,output/(ticker+".pdf"))
         else:
             report_pdf(record,reports.get(ticker),output/(ticker+".pdf"),financial.get(ticker),official_document_groups(thesis_catalog,ticker))

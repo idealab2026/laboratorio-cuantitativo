@@ -52,8 +52,10 @@ class WebMirrorTests(unittest.TestCase):
                 "ADBE", ROOT / "data/public-theses.json", path,
                 ROOT / "data/provisional-thesis-reports.json", ROOT / "data/financial-sankeys.json")
         self.assertIn('data-thesis="ADBE"', html)
-        for section in builder.SECTION_IDS:
+        for section in builder.LEGACY_SECTION_IDS:
             self.assertIn('id="report-' + section + '"', html)
+        for section in builder.SECTION_IDS - builder.LEGACY_SECTION_IDS:
+            self.assertNotIn('id="report-' + section + '"', html)
         self.assertIn("financial-sankey-wide", html)
         self.assertIn("report-documents", html)
         self.assertNotIn("<details open open", html)

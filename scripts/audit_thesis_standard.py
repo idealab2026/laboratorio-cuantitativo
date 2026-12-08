@@ -38,6 +38,38 @@ LEXICAL_MASKS = (
 )
 
 
+def load_thesis_framework() -> dict[str, Any]:
+    """Read the exact catalogue used by the portal, without executing JS."""
+    path = Path(__file__).resolve().parents[1] / "src/thesis-report.mjs"
+    match = re.search(r"export const THESIS_FRAMEWORK = Object\.freeze\((\{[\s\S]*?\})\);", path.read_text(encoding="utf-8"))
+    if not match:
+        raise ValueError("Missing canonical thesis framework")
+    framework = json.loads(match.group(1))
+    sections, charts = framework["sections"], framework["charts"]
+    section_ids = [item[0] for item in sections]
+    chart_ids = [item[0] for item in charts]
+    if not framework["version"] or len(set(section_ids)) != len(section_ids) or len(set(chart_ids)) != len(chart_ids) or not charts or any(item[1] not in section_ids for item in charts):
+        raise ValueError("Invalid canonical thesis framework")
+    sub = framework.get("subsections")
+    if not isinstance(sub, dict) or set(sub) != set(section_ids) or any(not isinstance(items, list) or not items or len(set(items)) != len(items) or any(not isinstance(s, str) or not s.strip() for s in items) for items in sub.values()):
+        raise ValueError("Invalid canonical thesis subheadings")
+    for kind in ("charts", "tables"):
+        rows = framework.get(kind)
+        if not isinstance(rows, list) or not rows or any(not isinstance(row, list) or len(row) != 6 for row in rows):
+            raise ValueError("Invalid canonical " + kind + " catalogue")
+        if len({row[0] for row in rows}) != len(rows):
+            raise ValueError("Duplicate canonical " + kind + " ID")
+        for cid, section, title, subsection, spec, scope in rows:
+            if not all(isinstance(value, str) and value.strip() for value in (cid, section, title, subsection, scope)) or section not in sub or subsection not in sub[section]:
+                raise ValueError("Invalid canonical " + kind + " location")
+            if kind == "tables":
+                if not isinstance(spec, list) or not spec or any(not isinstance(column, str) or not column.strip() for column in spec) or len(set(spec)) != len(spec):
+                    raise ValueError("Invalid canonical table columns")
+            elif not isinstance(spec, str) or not spec.strip():
+                raise ValueError("Invalid canonical chart format")
+    return framework
+
+
 def sha256_bytes(value: bytes) -> str:
     return hashlib.sha256(value).hexdigest()
 
@@ -301,6 +333,75 @@ class Audit:
             if extract_numeric_tokens(line) and covered[line_no] != 1:
                 self.fail(ticker, f"line {line_no}: numeric coverage count {covered[line_no]}, expected 1")
 
+    def framework_content(self, ticker: str, report: dict[str, Any]) -> None:
+        """Check exact current chapter anchors and subsection titles in the report itself."""
+        framework = load_thesis_framework()
+        if report.get("framework_version") != framework["version"]:
+            self.fail(ticker, "G05: report does not declare the current framework_version")
+            return
+        expected = [item[0] for item in framework["sections"]]
+        layout = report.get("section_layout")
+        if not isinstance(layout, list) or any(not isinstance(item, list) or len(item) != 2 or not isinstance(item[1], str) or not item[1].strip() for item in layout) or [item[0] for item in layout] != expected[1:]:
+            self.fail(ticker, "G05: current source chapter anchors absent or out of order")
+            return
+        lines = report["source_text"].splitlines()
+        bounds = [0]
+        for _, anchor in layout:
+            hits = [i for i, line in enumerate(lines) if line.strip() == anchor]
+            if len(hits) != 1 or hits[0] <= bounds[-1]:
+                self.fail(ticker, "G05: invalid or ambiguous current chapter anchor: " + anchor)
+                return
+            bounds.append(hits[0])
+        bounds.append(len(lines))
+        for i, sid in enumerate(expected):
+            headings = [line.strip()[4:].strip() for line in lines[bounds[i]:bounds[i+1]] if line.strip().startswith("### ")]
+            if headings != framework["subsections"][sid]:
+                self.fail(ticker, f"G05: current source subheadings absent or out of order in {sid}")
+
+    def framework_coverage(self, ticker: str, coverage: Any) -> None:
+        """Check the G05 declaration; the independent reviewer verifies the actual renders."""
+        framework = load_thesis_framework()
+        if not isinstance(coverage, dict) or coverage.get("version") != framework["version"]:
+            self.fail(ticker, "G05: missing or mismatched framework_coverage version")
+            return
+        if coverage.get("sections") != [section[0] for section in framework["sections"]]:
+            self.fail(ticker, "G05: required thesis chapters absent or out of order")
+        if coverage.get("subsections") != framework["subsections"]:
+            self.fail(ticker, "G05: required thesis subheadings absent or out of order")
+        def evidence(value: Any) -> bool:
+            return isinstance(value, list) and bool(value) and all(_nonempty(item) for item in value)
+        for kind, singular in (("tables", "table"), ("charts", "chart")):
+            expected = {row[0]: row for row in framework[kind]}
+            supplied = coverage.get(kind)
+            if not isinstance(supplied, list) or any(not isinstance(row, dict) or not _nonempty(row.get("id")) for row in supplied):
+                self.fail(ticker, f"G05: required {singular} catalogue missing or invalid")
+                continue
+            ids = [row["id"] for row in supplied]
+            if len(set(ids)) != len(ids) or [cid for cid in ids if cid in expected] != list(expected):
+                self.fail(ticker, f"G05: required {singular} catalogue missing, duplicated or out of order")
+                continue
+            for item in supplied:
+                cid = item["id"]
+                required = expected.get(cid)
+                section, subsection = item.get("section"), item.get("subsection")
+                if not isinstance(section, str) or section not in framework["subsections"] or subsection not in framework["subsections"][section] or (required is not None and (section, subsection) != (required[1], required[3])):
+                    self.fail(ticker, f"G05: {singular} {cid} has incorrect chapter or subsection")
+                if item.get("status") == "rendered":
+                    if not all(_nonempty(item.get(key)) for key in ("web_locator", "pdf_locator")) or not evidence(item.get("source_refs")):
+                        self.fail(ticker, f"G05: {singular} {cid} requires web/PDF locators and data references")
+                    if kind == "tables":
+                        columns = item.get("columns")
+                        if not evidence(columns) or len(set(columns)) != len(columns) or (required is not None and any(column not in columns for column in required[4])):
+                            self.fail(ticker, f"G05: table {cid} lacks required columns")
+                elif item.get("status") == "owner_exception" and required is not None:
+                    approval = item.get("owner_approval")
+                    if not _nonempty(item.get("reason")) or not _nonempty(approval) or not evidence(item.get("source_refs")):
+                        self.fail(ticker, f"G05: {singular} {cid} exception requires express owner authorization and evidence")
+                    elif not re.fullmatch(r"https://[^\s]+", approval):
+                        self.path(approval.split("#", 1)[0], ticker)
+                else:
+                    self.fail(ticker, f"G05: required {singular} {cid} unresolved; no certification")
+
     def quality(self, ticker: str, source: str, quality: Any, registry_hash: str, coverage_hash: str) -> None:
         if not isinstance(quality, dict):
             self.fail(ticker, "quality review must be an object")
@@ -313,6 +414,7 @@ class Audit:
         ):
             if quality.get(key) != expected:
                 self.fail(ticker, f"quality review {key} mismatch")
+        self.framework_coverage(ticker, quality.get("framework_coverage"))
         author = quality.get("report_author")
         if not _nonempty(author):
             self.fail(ticker, "quality review requires report_author")
@@ -396,6 +498,7 @@ class Audit:
                 continue
             if standard.get("status") not in {"reviewed", "reviewed_with_exceptions"}:
                 self.fail(ticker, "approved report lacks a reviewed current-standard status")
+            self.framework_content(ticker, report)
             registry, registry_hash = self.read(standard.get("numeric_registry"), ticker)
             coverage, coverage_hash = self.read(standard.get("numeric_coverage"), ticker)
             quality, _ = self.read(standard.get("audit"), ticker)
