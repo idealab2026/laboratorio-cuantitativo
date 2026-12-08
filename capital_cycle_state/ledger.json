@@ -1,7 +1,7 @@
 {
   "benchmark_first_close": 762.6300048828125,
-  "benchmark_last_close": 728.0800170898438,
-  "cash": 5164.584635651772,
+  "benchmark_last_close": 721.1400146484375,
+  "cash": 5189.528506153641,
   "config_hash": "bc315edf86812951eee7cd9d925332c32a5b8b7160111d4d72cb24fdcf8f7e6d",
   "currency": "USD",
   "equity": [
@@ -338,6 +338,13 @@
       "cash": 5164.584635651772,
       "date": "2026-12-04",
       "nav": 101886.98838855575,
+      "positions": 12
+    },
+    {
+      "benchmark_close": 721.1400146484375,
+      "cash": 5189.528506153641,
+      "date": "2026-12-07",
+      "nav": 100449.85679853467,
       "positions": 12
     }
   ],
@@ -839,6 +846,13 @@
       "per_share": 0.92,
       "ticker": "QCOM",
       "type": "dividend"
+    },
+    {
+      "amount": 24.94387050186839,
+      "date": "2026-12-07",
+      "per_share": 1.1,
+      "ticker": "ADI",
+      "type": "dividend"
     }
   ],
   "first_session": "2026-09-30",
@@ -869,7 +883,7 @@
       "source_commit": "185eae9c64f3ef473472b5aa7efaaf28d5cf7e04"
     }
   },
-  "last_session": "2026-12-04",
+  "last_session": "2026-12-07",
   "last_signal_session": "2026-11-30",
   "market_hashes": {
     "2026-09-30": "51f8326ab8e0311408d2f438d440aecbd2c4ecb6558ac86c45d43fd83cccbd65",
@@ -918,9 +932,10 @@
     "2026-12-01": "72eab768b85b087a485a066a66cd27c73f3b5c59b33bf411c9ecea3cf2117f39",
     "2026-12-02": "7acad61453c32bdacbe07c69540c19898315927aef0016169a5c9b44efa197d1",
     "2026-12-03": "bebc79cf94d5257769e0726b606a0c67c1fedb5a759c6b46a2f2db7f8d7090ff",
-    "2026-12-04": "2a1b0a208da4b79a4cf4a4f9a6dbe1d57b0da2edd030c939508fbe5507d9e26e"
+    "2026-12-04": "2a1b0a208da4b79a4cf4a4f9a6dbe1d57b0da2edd030c939508fbe5507d9e26e",
+    "2026-12-07": "5fff0a278d3efa2bc407cff23020cfede1ea5a27cf1c79cec83e205e3455fb53"
   },
-  "nav": 101886.98838855575,
+  "nav": 100449.85679853467,
   "pending": null,
   "positions": {
     "ADI": {

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-08T08:10:52.577559+00:00",
+  "generated_at_utc": "2026-12-08T08:11:24.721680+00:00",
   "principle": "Comparar rentabilidad acumulada y riesgo observado; no ordenar carteras con distintas fechas de inicio o supuestos de ejecución.",
   "counts": {
     "paper_with_diary": 18,
@@ -5591,11 +5591,11 @@
       "group": "capital_cycle_demo",
       "status": "demo_con_diario",
       "first_session": "2026-09-30",
-      "last_session": "2026-12-04",
+      "last_session": "2026-12-07",
       "initial_capital": 100000.0,
-      "last_equity": 101886.98838855575,
-      "return_pct": 1.886988,
-      "day_return_pct": -0.608396,
+      "last_equity": 100449.85679853467,
+      "return_pct": 0.449857,
+      "day_return_pct": -1.410515,
       "currency": "USD",
       "equity_history": [
         {
@@ -5785,6 +5785,10 @@
         {
           "date": "2026-12-04",
           "nav": 101886.98838855575
+        },
+        {
+          "date": "2026-12-07",
+          "nav": 100449.85679853467
         }
       ],
       "note": "Capital Cycle v1: underinvestment multianual + calidad + valoración normalizada + confirmación 6/12 meses; rebalance mensual y fills next-open. Datos históricos corregidos para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
@@ -5815,10 +5819,10 @@
       "comparison_universe_id": null,
       "comparison_universe_symbols": null,
       "comparison_exclusion_reason": "Impacto de datos históricos corregidos pendiente de revisión individual",
-      "risk_observations": 47,
-      "annualized_volatility_pct": 20.148529,
+      "risk_observations": 48,
+      "annualized_volatility_pct": 20.212672,
       "max_drawdown_pct": -9.306956,
-      "sharpe_0rf": 0.607038
+      "sharpe_0rf": 0.218077
     },
     {
       "id": "buy_the_dip_corpus_2026_v0",
