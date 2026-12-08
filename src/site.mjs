@@ -1,4 +1,4 @@
-import {LIVE_REFRESH_MS, readLiveAttempts, renderLiveSession, sessionToday} from "./live-session.mjs?v=15db077e7ba5";
+import {LIVE_REFRESH_MS, readLiveAttempts, renderLiveSession, sessionToday} from "./live-session.mjs?v=c03e01ee3eb2";
 import {renderThesisReport,verifyFullReports,verifyProvisionalReports} from "./thesis-report.mjs?v=0ba1b3829da0";
 import {verifyFinancialSankeys} from "./financial-sankey.mjs?v=8703c77268d8";
 import {verifyOriginalPaper} from "./original-paper.mjs?v=09d1682e1f33";
@@ -1856,14 +1856,15 @@ function liveSessionHTML(){
 function paintLiveSession(){
  const panel=$("monitoring-live-status");
  if(!panel||!liveSessionActive())return;
- const scroll=panel.querySelector(".session-live-scroll")?.scrollLeft??0;
+ const previousChart=panel.querySelector(".session-live-scroll");
+ const scroll=previousChart?.scrollLeft??0,scrollTop=previousChart?.scrollTop??0;
  const focused=panel.contains(document.activeElement)?document.activeElement:null;
  const openDetails=new Set([...panel.querySelectorAll("details[data-session-detail][open]")].map(d=>d.dataset.sessionDetail));
  panel.innerHTML=liveSessionHTML();
  for(const details of panel.querySelectorAll("details[data-session-detail]"))
   if(openDetails.has(details.dataset.sessionDetail))details.open=true;
  const chart=panel.querySelector(".session-live-scroll");
- if(chart)chart.scrollLeft=scroll;
+ if(chart){chart.scrollLeft=scroll;chart.scrollTop=scrollTop;}
  if(focused?.dataset.action==="live-session-refresh"){
   panel.querySelector("[data-action='live-session-refresh']")?.focus({preventScroll:true});
  }else if(focused?.href){

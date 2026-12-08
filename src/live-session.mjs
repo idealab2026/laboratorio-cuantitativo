@@ -484,12 +484,21 @@ export function renderLiveSession(session, live, now = Date.now(), loadingPlan =
     '<p class="session-live-note"><strong>'+individual.length+' algoritmos/carteras en la cronología</strong> · '+individual.filter(r=>r.marked).length+' cierres de hoy acreditados en sus diarios. GS Quant (6 carteras, incluida su referencia) y Debate Alpha (1 motor independiente) están fuera del contador del catálogo original. El estado de un motor compartido no confirma el cierre de cada cartera.</p>'+
     '<p class="session-live-freshness" role="status">' + statusText + ' Actualización cada 3 min.</p>' +
     '<div class="session-live-scroll" tabindex="0" role="region" aria-label="Cronología de ejecuciones">' +
-    '<div class="session-live-chart"><div class="session-live-lane session-live-axis"><span>Algoritmo</span><div class="session-live-track">' +
+    '<div class="session-live-chart"><div class="session-live-sticky">' +
+    '<div class="session-live-legend" aria-label="Significado de los marcadores de la cronología">' +
+    '<span><i class="legend-planned" aria-hidden="true"></i>Orden o proceso previsto</span>' +
+    '<span><i class="legend-control" aria-hidden="true"></i>Control del reloj (no es una operación)</span>' +
+    '<span><i class="legend-run" aria-hidden="true"></i>Operaciones paper verificadas</span>' +
+    '<span><i class="legend-shared" aria-hidden="true"></i>Motor completado</span>' +
+    '<span><i class="legend-shared legend-shared-active" aria-hidden="true"></i>Motor en cola/en curso</span>' +
+    '<span><i class="legend-shared legend-shared-failure" aria-hidden="true"></i>Motor con incidencias</span>' +
+    '<span><i class="legend-shared legend-shared-unknown" aria-hidden="true"></i>Motor sin confirmar</span>' +
+    '<span><i class="legend-market" aria-hidden="true"></i>Mercado abierto</span>' +
+    '<span><i class="legend-now" aria-hidden="true"></i>Hora actual</span><span>Madrid · (+1) día siguiente</span></div>' +
+    '<div class="session-live-lane session-live-axis"><span>Algoritmo</span><div class="session-live-track">' +
     '<span class="session-live-open">Apertura ' + clock(session.open, session) + '</span>' +
     '<span class="session-live-close" style="' + style(session.close) + '">Cierre ' + clock(session.close, session) + '</span>' +
-    '<span class="session-live-end">' + clock(end, session) + '</span></div><span>Actividad individual / poscierre</span></div>' + chartRows + sharedCapture + '</div></div>' +
-    '<div class="session-live-legend"><span><i class="legend-planned"></i>Horario previsto</span>' +
-    '<span><i class="legend-run"></i>Operaciones paper verificadas</span><span><i class="legend-control"></i>Control del reloj</span><span><i class="legend-shared"></i>Actividad del motor (compartida cuando procede)</span><span><i class="legend-market"></i>Mercado abierto</span>' +
-    '<span><i class="legend-now"></i>Ahora</span><span>Hora de Madrid · (+1) día siguiente</span></div>' +
-    '<p class="session-live-note">Los puntos de operación corresponden a observaciones fechadas del diario o del reloj. Los puntos de flujo poscierre corresponden a GitHub Actions y no acreditan operaciones individuales; los lanzamientos manuales y otros encadenamientos pueden no aparecer como puntos de flujo. Las horas y los resultados se actualizan cuando las fuentes publican nueva evidencia.</p>';
+    '<span class="session-live-end">' + clock(end, session) + '</span></div><span>Actividad individual / poscierre</span></div></div>' +
+    '<div class="session-live-body">' + chartRows + '</div>' + sharedCapture + '</div></div>' +
+    '<p class="session-live-note">Los círculos verdes corresponden a operaciones fechadas del diario o del reloj; si coinciden varias en un minuto, se agrupan en un solo marcador. El círculo azul indica el último control publicado, no una compra o venta. Pasa el cursor por los marcadores para consultar la hora y el detalle. Los puntos de flujo poscierre corresponden a GitHub Actions y no acreditan operaciones individuales; los lanzamientos manuales y otros encadenamientos pueden no aparecer como puntos de flujo. Las horas y los resultados se actualizan cuando las fuentes publican nueva evidencia.</p>';
 }

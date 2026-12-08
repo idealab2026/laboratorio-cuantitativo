@@ -180,3 +180,29 @@ test("GS fill dots require a matching native receipt and dated per-book trades",
  assert.equal(get({...book,trades:[]}).fills.length,0);
  assert.equal(get({...book,forward_executions:{[date]:{...book.forward_executions[date],lock_sha256:"c".repeat(64)}}}).fills.length,0);
 });
+
+
+test("The timeline keeps the legend with its sticky header and stripes only individual rows",async()=>{
+ const {readFileSync}=await import("node:fs");
+ const now=Date.parse(date+"T14:37:00Z");
+ const session=sessionToday(plan,now);
+ const html=renderLiveSession(session,{date,checked:now,status:"ok",attempts:[]},now,false,1,
+  {roster:[{slot:"IL-010",name:"Cartera clásica"}]});
+ const start=html.indexOf('class="session-live-sticky"');
+ const legend=html.indexOf('class="session-live-legend"');
+ const axis=html.indexOf('class="session-live-lane session-live-axis"');
+ const body=html.indexOf('class="session-live-body"');
+ assert.ok(start>=0&&start<legend&&legend<axis&&axis<body);
+ assert.ok(html.indexOf('data-session-algorithm="IL-010"',body)>body);
+ assert.match(html,/Control del reloj \(no es una operación\)/);
+ assert.match(html,/Operaciones paper verificadas/);
+ assert.match(html,/Motor en cola\/en curso/);
+ assert.match(html,/Motor con incidencias/);
+ const css=readFileSync(new URL("../styles.css",import.meta.url),"utf8");
+ assert.match(css,/\.session-live-sticky\{position:sticky;top:0;/);
+ assert.match(css,/\.session-live-scroll\{overflow:auto;max-height:/);
+ assert.match(css,/\.session-live-body>\.session-individual-lane:nth-child\(odd\)\{background:/);
+ const site=readFileSync(new URL("../src/site.mjs",import.meta.url),"utf8");
+ assert.match(site,/scrollTop=previousChart\?\.scrollTop\?\?0/);
+ assert.match(site,/chart\.scrollTop=scrollTop/);
+});
