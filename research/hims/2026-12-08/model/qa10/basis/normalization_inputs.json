@@ -1,0 +1,88 @@
+{
+  "status": "FACTS_AND_EXPLICIT_ANALYST_POLICY_FOR_INDEPENDENT_REVIEW_NOT_APPROVED",
+  "normalized_fcf_definition": "EBIT-max(EBIT,0)*25%+total_DA-maintenance_normalized-delta_WC-capitalized_SBC; financing interest excluded; expensed SBC stays in EBIT",
+  "normalized_maintenance_history_and_peers": "min(total_cash_capex,maintenance_literal); literal diagnosis preserved separately; sensitivity with separately disclosed PP&E depreciation plus software and HIMS unreported-PPE mapping bounds",
+  "hims_capitalized_sbc": {
+    "2023": 1.7,
+    "2024": 2.3,
+    "2025": 3.6
+  },
+  "hims_capitalized_sbc_source": {
+    "locator": "lines 5190-5191; Note 15, amounts rounded to USD0.1m",
+    "primary_url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm"
+  },
+  "peer_annual_wc": {
+    "TDOC": {
+      "closing": {
+        "receivables": 192.826,
+        "inventory": 38.203,
+        "accounts_payable": 47.967,
+        "deferred_revenue": 71.444
+      },
+      "opening": {
+        "receivables": 214.146,
+        "inventory": 38.138,
+        "accounts_payable": 33.13,
+        "deferred_revenue": 89.082
+      },
+      "source": "peers/raw/TDOC_FY2025_10K_SEC.html, table24 zero-based; current+noncurrent deferred revenue included consistently",
+      "limitation": "Annual 2025 FCF; Dec4 2026 EV proxy. Literal maintenance mapping exceeds cash CapEx; no positive eligible multiple. Acquisition impairment remains in GAAP EBIT; not silently removed."
+    },
+    "GDRX": {
+      "closing": {
+        "receivables": 235.746,
+        "inventory": 0,
+        "accounts_payable": 19.405,
+        "deferred_revenue": 6.705
+      },
+      "opening": {
+        "receivables": 145.934,
+        "inventory": 0,
+        "accounts_payable": 14.137,
+        "deferred_revenue": 6.036
+      },
+      "source": "peers/raw/GDRX_FY2025_10KA_SEC.html, table14 balance and Note9 accrued expenses",
+      "limitation": "Annual 2025 FCF; Dec4 2026 EV proxy. No inventory line in this service model. Narrow course WC omits prescription reimbursement pass-through assets/liabilities, whose annual net movement is -38.954m. No positive eligible multiple; cash peer cannot be imported."
+    },
+    "DOCS": {
+      "closing": {
+        "receivables": 144.783,
+        "inventory": 0,
+        "accounts_payable": 4.009,
+        "deferred_revenue": 106.45
+      },
+      "opening": {
+        "receivables": 128.354,
+        "inventory": 0,
+        "accounts_payable": 1.356,
+        "deferred_revenue": 114.565
+      },
+      "source": "peers/raw/DOCS_FY2026_10K_SEC.html, table30 zero-based; March31 2026/2025; current+noncurrent deferred revenue included",
+      "limitation": "Annual March2026 FCF with Dec4 EV proxy; not contemporaneous HIMS annual or TTM peer. No inventory line. D&A components rounded. Same denominator formula gives one informative positive cross-check, not a sector mean."
+    }
+  },
+  "candidate_multiple_policy": {
+    "status": "ANALYST_ESTIMATE_PENDING_INDEPENDENT_RATIFICATION",
+    "formula": "Initial M=normalized_history_anchor * maturity_persistence_factor * terminal_economic_FCFF / terminal_normalized_maintenance_FCF; selected-candidate M_Bull=min(initial M_Bull,M_Base)",
+    "bull_no_premium_rule": "After independent economic review, do not reward the Bull operating case with an additional terminal multiple premium over Base: superior post2031 incremental ROIC or durable competitive economics are not documented. This equality cap is an explicit conservative analyst policy, not solved from a DCF. Initial 30.6845269849x Bull is retained as rejected candidate history, not silently deleted.",
+    "maturity_persistence_factor": {
+      "Base": 0.5,
+      "Bull": 0.75
+    },
+    "maturity_factor_sensitivity": {
+      "Base": [
+        0.35,
+        0.5,
+        0.65
+      ],
+      "Bull": [
+        0.6,
+        0.75,
+        0.9
+      ]
+    },
+    "reason": "Historical positive years grew approximately 69% and 59%; forecast terminal growth is10% Base/18% Bull. Factor represents analyst judgment on persistence of the historical growth/quality premium AFTER2031; it is not a regression or inferred probability. Base retains half, Bull three-quarters. No price, required return or DCF input. Maintenance-to-economic-cash ratio separately funds future growth CapEx; it does not re-charge pre2031 capex already in debt.",
+    "no_extra_premiums": "No incremental moat, ROIC, margin or regulatory adjustment without extra evidence. Zero additional adjustment is not an assumption of zero risk or zero ROIC: quantified operating outcomes already bear the modeled costs and margins.",
+    "weakness": "Two positive years and only one positive same-formula annual peer cannot identify the maturity factors. The factors are a finite auditable judgment proposal, not established fair multiples; independent review may reject the level or request a bounded replacement."
+  }
+}

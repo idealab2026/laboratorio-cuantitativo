@@ -7,6 +7,7 @@ on:
       - 'data/public-theses.json'
       - 'src/thesis-*.mjs'
       - 'scripts/build_thesis_pdfs.py'
+      - 'research/hims/2026-12-08/**'
       - '.github/workflows/thesis-preview.yml'
 permissions:
   contents: read
@@ -31,6 +32,8 @@ jobs:
             sudo apt-get update -qq
             sudo apt-get install -y --no-install-recommends poppler-utils
           fi
+      - name: Reproduce HIMS model (arithmetic only)
+        run: python3 research/hims/2026-12-08/reproduce_all.py
       - name: Build exact website and PDF preview
         run: |
           python3 - <<'PY'
