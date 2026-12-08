@@ -1794,7 +1794,7 @@
       "subsection": "Diagrama Sankey del modelo de negocio",
       "title": "Diagrama Sankey del modelo de negocio: clientes, productos, segmentos y monetización",
       "format": "Sankey de izquierda a derecha",
-      "note": "Conexiones [A25]; importe y geografía [NEW-Q3]. El tramo superior no está cuantificado; el inferior sí.",
+      "note": "Cadena de actividad cualitativa, separada del Sankey monetario geográfico [A25] [Q3]. No se imputa ingreso a tratamientos. Pesos y variaciones interanuales calculados con las cifras de Q3 2026 y Q3 2025; ver 2.4 y sankey_inputs.json.",
       "status": "populated_review_pending"
     },
     {
@@ -1848,7 +1848,7 @@
       "subsection": "Diagrama Sankey de la cuenta de resultados",
       "title": "Diagrama Sankey de la cuenta de resultados",
       "format": "Sankey financiero",
-      "note": "Conciliación exacta [NEW-Q3]. El déficit rojo equilibra los gastos operativos, no representa una fuente real de financiación; reparto del déficit entre gastos solo para geometría proporcional, no atribución contable. El puente final muestra el neto. Revisar render institucional.",
+      "note": "Conciliación GAAP [Q3], estados consolidados y geografía. Fuentes a la izquierda; costes y gastos en rojo, beneficio bruto en verde. El déficit contable se incorpora solo al agregado de gastos operativos, sin imputarlo a partidas ni presentarlo como financiación. El segundo puente muestra la reducción de la pérdida por otros ingresos y beneficio fiscal; utiliza su propia escala proporcional. Importes exactos en 5.1 y sankey_inputs.json; presentación redondeada.",
       "status": "partial"
     },
     {
@@ -2254,6 +2254,14 @@
         "Protect standalone decimal literals in table cells and linkify existing source URLs, preserving visible text."
       ],
       "validation": "Targeted Chromium pagination fixture tested in ten configurations (two failures before, none after). Full new candidate Chromium preview and repeat visual check pending."
+    },
+    "sankey_revision": {
+      "date": "2026-12-08",
+      "base_commit": "b8c179f7fb64d63843a40853ef1c31a8093ffdf6",
+      "scope": "Visual redesign; source accounting figures, existing tables, all model assumptions and gates unchanged",
+      "input": "sankey_inputs.json",
+      "generator": "render_sankeys.mjs",
+      "formal_review": "Pending rerender, independent review and institutional integration. G01 receipt refers to earlier exact MD/HTML."
     }
   }
 }

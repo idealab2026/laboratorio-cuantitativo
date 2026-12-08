@@ -86,7 +86,7 @@ Esquema de actividad con enlaces no cuantitativos; solo el desglose geográfico 
 
 #### Diagrama Sankey del modelo de negocio: clientes, productos, segmentos y monetización
 
-Conexiones [A25]; importe y geografía [NEW-Q3]. El tramo superior no está cuantificado; el inferior sí.
+Cadena de actividad cualitativa, separada del Sankey monetario geográfico [A25] [Q3]. No se imputa ingreso a tratamientos. Pesos y variaciones interanuales calculados con las cifras de Q3 2026 y Q3 2025; ver 2.4 y sankey_inputs.json.
 
 ![Diagrama Sankey del modelo de negocio: clientes, productos, segmentos y monetización](figures/business_sankey.svg)
 
@@ -615,7 +615,7 @@ El puente financiero usa Q3 2026, mismo perímetro y período; los gastos operat
 
 #### Diagrama Sankey de la cuenta de resultados
 
-Conciliación exacta [NEW-Q3]. El déficit rojo equilibra los gastos operativos, no representa una fuente real de financiación; reparto del déficit entre gastos solo para geometría proporcional, no atribución contable. El puente final muestra el neto. Revisar render institucional.
+Conciliación GAAP [Q3], estados consolidados y geografía. Fuentes a la izquierda; costes y gastos en rojo, beneficio bruto en verde. El déficit contable se incorpora solo al agregado de gastos operativos, sin imputarlo a partidas ni presentarlo como financiación. El segundo puente muestra la reducción de la pérdida por otros ingresos y beneficio fiscal; utiliza su propia escala proporcional. Importes exactos en 5.1 y sankey_inputs.json; presentación redondeada.
 
 ![Diagrama Sankey de la cuenta de resultados](figures/income_sankey.svg)
 

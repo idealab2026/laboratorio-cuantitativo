@@ -43,6 +43,8 @@ for path in assets:
         if content not in html: invalid.append(path+" differs from inline SVG")
     except (OSError,ET.ParseError) as e: invalid.append(path+" "+str(e))
 check("All local SVG panels present, valid XML, identical to inline SVG",Counter(refs)==Counter(assets) and not invalid,{"panels":len(refs),"families":len(manifest["families"]),"invalid":invalid})
+receipt=subprocess.run(["node",str(ROOT/"render_sankeys.mjs"),"--check"],capture_output=True,text=True)
+check("Sankey reconciliation and deterministic SVG generation",receipt.returncode==0,receipt.stdout+receipt.stderr)
 chrome=next((x for x in (os.getenv("MIDAS_PDF_BROWSER"),shutil.which("google-chrome"),shutil.which("google-chrome-stable"),shutil.which("chromium"),shutil.which("chromium-browser")) if x),None)
 if not chrome: raise SystemExit("No Chromium browser")
 desktop_js=r"""() => {
@@ -69,6 +71,21 @@ with sync_playwright() as pw:
     desktop=page.evaluate(desktop_js)
     check("Desktop width, justified paragraphs and all SVG panels",desktop["width"]<=desktop["viewport"]+2 and desktop["badParagraphs"]==0 and desktop["zero"]==0 and desktop["figures"]==len(assets),{k:v for k,v in desktop.items() if k!="clipped"})
     check("SVG labels within graphic bounds (desktop)",not desktop["clipped"],{"clipped":desktop["clipped"]})
+    sankey_labels=page.evaluate(r"""() => {
+      const bad=[];let count=0;
+      for(const id of ["chart-business_sankey","chart-income_sankey"]){
+        const nodes=[...document.querySelectorAll("#"+id+" svg text")];
+        const bounds=nodes.map(n=>({label:n.textContent,b:n.getBoundingClientRect()}));
+        count+=nodes.length;
+        for(let i=0;i<bounds.length;i++)for(let j=i+1;j<bounds.length;j++){
+          const a=bounds[i],b=bounds[j];
+          const w=Math.min(a.b.right,b.b.right)-Math.max(a.b.left,b.b.left),h=Math.min(a.b.bottom,b.b.bottom)-Math.max(a.b.top,b.b.top);
+          if(w>1&&h>1)bad.push([id,a.label,b.label]);
+        }
+      }
+      return {labels:count,overlaps:bad};
+    }""")
+    check("Sankey labels do not overlap",sankey_labels["labels"]>0 and not sankey_labels["overlaps"],sankey_labels)
     originals=page.evaluate(r"""() => [...document.querySelectorAll(".table-wrap")].filter(w=>!w.closest(".print-panels")).map(w=>[...w.querySelectorAll("tr")].map(r=>[...r.cells].map(c=>c.textContent.trim())))""")
     mismatch=[i+1 for i,(a,b) in enumerate(zip(tables,originals)) if a!=b]
     check("Markdown vs HTML table cells and headers",len(tables)==len(originals) and not mismatch,{"markdown":len(tables),"html":len(originals),"mismatches":mismatch})
