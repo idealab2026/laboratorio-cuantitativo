@@ -99,7 +99,45 @@ function pipeTable(lines,i,ticker){
   j++;
  }
  if(rows.length<2)return null;
- return {next:j,kind:"matrix",rows:rows.length-1,html:table("Tabla del informe original",rows[0],rows.slice(1))};
+ const [first,second]=rows[0];
+ const titles={
+  "Escenario|Valor por acción en 2031":"Valoración por escenarios",
+  "Entrada compatible con el escenario central|P10":"Precios de entrada por retorno exigido",
+  "Motor|Evidencia actual y mecanismo":"Motores de crecimiento y evidencia",
+  "Ámbito|Alternativa documentada":"Comparación competitiva",
+  "ID|Naturaleza, dato y cálculo":"Datos, cálculos y fuentes",
+  "Comparación|Cifra reproducida":"Comparación de tamaño de mercado",
+  "Puente Q3 2025 a Q3 2026|Cambio, MUSD":"Variación interanual de resultados",
+  "Responsable|Hecho documentado":"Equipo directivo y criterios de evaluación",
+  "Ejercicio|Guía anual de referencia y fecha, MUSD":"Cumplimiento histórico del guidance de EBITDA ajustado",
+  "Ejecutivo|Salario USD":"Remuneración y propiedad accionarial",
+  "Período|CFO MUSD":"Conversión de caja y remuneración por acción",
+  "Caja mínima supuesta|Financiación bruta Base/A en 2027":"Liquidez y financiación",
+  "Hipótesis o resultado en 2031|Bajista condicionado":"Hipótesis y resultados por escenario",
+  "Puente central a 2031|MUSD, salvo precio":"Puente de valoración central",
+  "Puente del múltiplo central|Veces":"Construcción del múltiplo central",
+  "Escenario|Precio 2031 USD":"Objetivos, rentabilidad y precio de entrada",
+  "Año|Crecimiento":"Trayectoria operativa",
+  "Año|Ventas":"Proyección de resultados y flujos",
+  "Año|CapEx total":"Inversión y flujo de caja",
+  "Año|Caja final":"Caja, deuda y acciones",
+  "Año|Equity bruto":"Financiación mediante capital",
+  "Año|Deuda nueva bruta":"Financiación mediante deuda",
+  "Año|EBIT":"Conciliación del flujo normalizado",
+  "Año|D&A":"Flujo histórico y múltiplos",
+  "Escenario|Ancla":"Múltiplos por escenario",
+  "Escenario|EV":"Puente de valor de empresa a precio por acción",
+  "Escenario|P10":"Precios de entrada",
+  "WACC|g":"Sensibilidad del DCF",
+  "Escenario|PV transición":"Contraste DCF por escenario",
+  "Política|Suelo caja":"Estrés de reestructuración",
+  "Caso|Estado":"Sensibilidad de financiación",
+  "Mes|Caja cierre":"Calendario mensual de liquidez",
+  "Riesgo material|Probabilidad cualitativa / severidad":"Riesgos e indicadores de invalidación",
+  "Grupo|Documentos principales":"Fuentes documentales"
+ };
+ const title=ticker==="HIMS"?(titles[first+"|"+second]||"Datos y métricas"):"Datos y métricas";
+ return {next:j,kind:"matrix",rows:rows.length-1,html:table(title,rows[0],rows.slice(1))};
 }
 function himsMonitoring(lines,i,ticker){
  if(ticker!=="HIMS"||!val(lines[i]).startsWith("1. Margen y mezcla:"))return null;

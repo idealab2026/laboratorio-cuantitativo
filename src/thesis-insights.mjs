@@ -1,5 +1,5 @@
-import {semanticBlock,semanticHeading,semanticParagraph,runningHeader} from "./thesis-source-structure.mjs?v=a2203c31b6a5";
-import {isHistoricalFigure,renderHistoricalFigure} from "./thesis-historical-figures.mjs?v=7f341d2c78e5";
+import {semanticBlock,semanticHeading,semanticParagraph,runningHeader} from "./thesis-source-structure.mjs?v=2225dd4fb602";
+import {isHistoricalFigure,renderHistoricalFigure} from "./thesis-historical-figures.mjs?v=1d655f03a647";
 import {valuationHorizonYears} from "./public-theses.mjs?v=abb588e74ed9";
 /* Structured public research appendix and explanatory SVG figures.
    Data are taken from the dated MIDAS thesis record, not current prices.
@@ -108,7 +108,7 @@ function scenarioTable(lines,start){
  }
  if(body.length<2)return null;
  const rows=body.map(r=>'<tr>'+r.map((cell,j)=>j===0?'<th scope="row">'+esc(cell)+'</th>':'<td>'+esc(cell)+'</td>').join("")+'</tr>').join("");
- return {next:i,html:'<div class="thesis-source-table-wrap thesis-scenario-table-wrap"><table class="thesis-source-table"><caption>'+esc(lines[start])+' · tabla del documento original</caption><thead><tr><th scope="col">Indicador</th>'+headings.map(x=>'<th scope="col">'+esc(x)+'</th>').join("")+'</tr></thead><tbody>'+rows+'</tbody></table></div>'};
+ return {next:i,html:'<div class="thesis-source-table-wrap thesis-scenario-table-wrap"><table class="thesis-source-table"><caption>'+esc(lines[start])+' · escenarios</caption><thead><tr><th scope="col">Indicador</th>'+headings.map(x=>'<th scope="col">'+esc(x)+'</th>').join("")+'</tr></thead><tbody>'+rows+'</tbody></table></div>'};
 }
 function keyValueTable(lines,start){
  if(lines[start]!=="Parámetro"||!/^Referencia del informe$/i.test(lines[start+1]||""))return null;
@@ -119,7 +119,7 @@ function keyValueTable(lines,start){
   body.push([k,v]);i+=2;
  }
  if(body.length<3)return null;
- return {next:i,html:'<div class="thesis-source-table-wrap"><table class="thesis-source-table"><caption>Ficha de parámetros del informe original</caption><thead><tr><th>Parámetro</th><th>Referencia del informe</th></tr></thead><tbody>'+body.map(([k,v])=>'<tr><th scope="row">'+esc(k)+'</th><td>'+esc(v)+'</td></tr>').join("")+'</tbody></table></div>'};
+ return {next:i,html:'<div class="thesis-source-table-wrap"><table class="thesis-source-table"><caption>Parámetros de valoración</caption><thead><tr><th>Parámetro</th><th>Referencia del informe</th></tr></thead><tbody>'+body.map(([k,v])=>'<tr><th scope="row">'+esc(k)+'</th><td>'+esc(v)+'</td></tr>').join("")+'</tbody></table></div>'};
 }
 
 /* The public source documents have several flattened committee-snapshot blocks.
@@ -161,7 +161,7 @@ function structuredInline(line){
   const hits=[...t.matchAll(/(?:del|para)\s+(\d{1,2})\s*%:\s*([\d.,]+)\s*\/\s*([\d.,]+)\s*\/\s*([\d.,]+)\s*USD/giu)];
   if(hits.length>=2){
    const last=hits[hits.length-1],tail=t.slice(last.index+last[0].length).replace(/^[.\s]+/u,"");
-   return escTable("Precios de entrada por retorno exigido · documento original",["Retorno anual","Bajista","Central","Alcista"],hits.map(m=>[m[1]+" %",m[2]+" USD",m[3]+" USD",m[4]+" USD"]),tail);
+   return escTable("Precios de entrada por retorno exigido",["Retorno anual","Bajista","Central","Alcista"],hits.map(m=>[m[1]+" %",m[2]+" USD",m[3]+" USD",m[4]+" USD"]),tail);
   }
  }
  // MSFT: deliberately separate supporting reasons from the red-team objections.
@@ -214,7 +214,7 @@ function structuredRun(lines,i){
  const adobe=/^(Bear|Base|Bull)\s+FY2031\b[^:]*:\s*[\d.,]+\s*USD\s*\|/iu;
  if(adobe.test(t)&&i+2<lines.length&&adobe.test(lines[i+1])&&adobe.test(lines[i+2])){
   const hits=lines.slice(i,i+3).map(line=>line.match(/^(Bear|Base|Bull)\s+FY2031[^:]*:\s*([\d.,]+)\s*USD\s*\|\s*([−\-+]?\d[\d.,]*)%\s*CAGR\s*\|\s*([\d.,]+)×\s*(.*)$/iu));
-  if(hits.every(Boolean))return {next:i+3,html:escTable("Escenarios canónicos FY2031 · con reservas originales",["Escenario","Objetivo","CAGR","EV/FCF","Reserva documental"],hits.map(m=>[m[1],m[2]+" USD",m[3]+" %",m[4]+"×",m[5]]))};
+  if(hits.every(Boolean))return {next:i+3,html:escTable("Escenarios FY2031 · reservas analíticas",["Escenario","Objetivo","CAGR","EV/FCF","Reserva documental"],hits.map(m=>[m[1],m[2]+" USD",m[3]+" %",m[4]+"×",m[5]]))};
  }
  const cat=/^Escenario\s+Objetivo 2031 USD\s+CAGR precio\s+Múltiplo IDC$/iu;
  if(cat.test(t)&&i+3<lines.length){
@@ -255,7 +255,7 @@ export function renderCanonicalSource(source,record=null){
   const tab=scenarioTable(lines,i)||keyValueTable(lines,i);
   if(tab){closeList();out.push(tab.html);i=tab.next;continue;}
   if(record?.ticker&&isHistoricalFigure(t)){closeList();out.push(renderHistoricalFigure(record.ticker,t,record));i++;continue;}
-  if(figure(t)){closeList();out.push('<aside class="thesis-source-figure-reference"><span>REFERENCIA DEL DOCUMENTO ORIGINAL</span><p>'+esc(t)+'</p><small>La figura original se cita aquí, pero no se reconstruye sin su serie de datos verificable.</small></aside>');i++;continue;}
+  if(figure(t)){closeList();out.push('<aside class="thesis-source-figure-reference"><span>REFERENCIA DE FIGURA</span><p>'+esc(t)+'</p><small>La figura se cita, pero no se reconstruye sin su serie de datos verificable.</small></aside>');i++;continue;}
   const level=semanticHeading(t,record?.ticker||"");
   if(level){closeList();out.push(level===3?'<h3 class="thesis-source-heading">'+esc(t)+'</h3>':'<h4 class="thesis-source-subheading">'+esc(t)+'</h4>');i++;continue;}
   if(runningHeader(t,record?.ticker)){closeList();out.push('<p class="thesis-source-running-header">'+esc(t)+'</p>');i++;continue;}

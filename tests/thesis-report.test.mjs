@@ -133,12 +133,12 @@ test("Canonical research documents restore typographic hierarchy, tables and bul
  const msft=renderCanonicalSource(records.get("MSFT").source_text);
  assert.ok(msft.includes('class="thesis-source-body"'));
  assert.match(msft,/<table class="thesis-source-table">/);
- assert.match(msft,/<caption>FY2031 · tabla del documento original<\/caption>/);
+ assert.match(msft,/<caption>FY2031 · escenarios<\/caption>/);
  assert.match(msft,/<td>213,61<\/td>/);
  assert.match(msft,/class="thesis-source-heading">1\. Resumen ejecutivo de inversión<\/h3>/);
  assert.doesNotMatch(msft,/<span class="thesis-line-break">/);
  const meta=renderCanonicalSource(records.get("META").source_text);
- assert.match(meta,/Ficha de parámetros del informe original/);
+ assert.match(meta,/Parámetros de valoración/);
  assert.match(meta,/META \| FY2031 \| ESCENARIOS ECONÓMICOS/);
  assert.match(meta,/<td>724,29 USD/);
  const pltr=renderCanonicalSource(records.get("PLTR").source_text);
@@ -207,7 +207,7 @@ test("Executive investment snapshots promote documented scenarios, hurdle prices
  assert.match(cat,/Entrada condicionada al caso Base/);
  assert.match(cat,/Riesgos decisivos/);
  const meta=renderCanonicalSource(research.get("META"));
- assert.match(meta,/Ficha de parámetros del informe original/);
+ assert.match(meta,/Parámetros de valoración/);
  for(const issuer of theses.records){
   const html=renderThesisReport(issuer,full.get(issuer.ticker)||null);
   assert.match(html,/Hipótesis y catalizadores/);
@@ -670,4 +670,20 @@ test("HIMS QA12 owner approval is visibly distinguished from complete independen
  assert.match(html,/Publicación autorizada por el revisor humano propietario/);
  assert.match(html,/registro formal de operandos pendientes/);
  assert.match(html,/HIMS-approval\.json/);
+});
+
+
+test("HIMS publishes one current investment report with editorial history only at the end",()=>{
+ const report=full.get("HIMS"),record=theses.records.find(r=>r.ticker==="HIMS");
+ const html=renderThesisReport(record,report);
+ const history=html.indexOf("<h3>Historial de actualizaciones</h3>");
+ assert.ok(history>html.indexOf('id="report-conclusion"'));
+ assert.equal(html.match(/<h3>Historial de actualizaciones<\/h3>/g)?.length,1);
+ assert.match(html,/Cumplimiento histórico del guidance de EBITDA ajustado/);
+ assert.doesNotMatch(html,/Tabla del informe original|Ficha de parámetros del informe original|tabla del documento original|El informe conserva el contraste sin cobertura frente al anterior resultado|Se mantiene la valoración QA11/);
+ assert.doesNotMatch(html.slice(0,history),/El corte documental original|bajista revisado|estrés legado de QA10|texto anterior decía/);
+ assert.match(html,/certificación íntegra del estándar de las cinco puertas y registro formal de operandos pendientes/i);
+ assert.match(html,/Historial de actualizaciones[\s\S]*escenario bajista de continuidad condicionada/);
+ assert.match(report.source_text,/La tabla recupera el contraste empírico del historial/);
+ assert.match(report.source_text,/La revisión del 8 de diciembre reconstruye el bajista/);
 });
