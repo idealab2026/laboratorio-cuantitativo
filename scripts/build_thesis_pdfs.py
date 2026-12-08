@@ -64,7 +64,7 @@ def percent(x):
     return ("+" if x>0 else "")+f"{x:.2f}".replace(".",",")+" %"
 def P(text,style):
     return Paragraph(escape(str(text if text is not None else "N/D")).replace("\n","<br/>"),style)
-SECTION_IDS={"summary","business","competition","financial","management","drivers","valuation","calculations","risks","monitoring","conclusion"}
+SECTION_IDS={"summary","business","competition","internal","financial","management","strategy","drivers","valuation","calculations","risks","monitoring","conclusion"}
 SUMMARY_LABEL=re.compile(r"^(?:\d{1,2}[.)]\s*)?(?:resumen(?: ejecutivo(?: de inversión)?| para el comité)?|investment committee snapshot|investment conclusion|executive summary)$",re.I)
 CONCLUSION_LABEL=re.compile(r"^(?:\d{1,2}[.)]\s*)?conclusión(?: de inversión| (?:del|para) comité(?: de inversión)?)?$",re.I)
 
@@ -984,7 +984,7 @@ def main():
     output=Path(opt.output);output.mkdir(parents=True,exist_ok=True)
     for record in records:
         ticker = record["ticker"]
-        if ticker in {"ADBE", "HIMS"}:
+        if ticker in {"ADBE", "HIMS"} or (reports.get(ticker) or {}).get("framework_version") is not None:
             mirror_web_report(ticker,opt.theses,opt.reports,opt.provisional,financial_path,output/(ticker+".pdf"))
         else:
             report_pdf(record,reports.get(ticker),output/(ticker+".pdf"),financial.get(ticker),official_document_groups(thesis_catalog,ticker))
