@@ -146,6 +146,7 @@ La ratificación debe ser secuencial y estar vinculada a contenido concreto. Un 
 | Versión aprobada y versión servida | |
 | Datos / modelo público accesibles | |
 | Once capítulos, orden y contenido | |
+| Marco común: todas las gráficas, localizadores web/PDF, datos y excepciones autorizadas (`framework_coverage`) | |
 | Registro numérico y apariciones conciliados | |
 | PDF completo revisado y paridad con web | |
 | Enlaces de fuentes y descargas | |
