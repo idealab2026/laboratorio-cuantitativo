@@ -318,7 +318,9 @@ function verifyLiveSignals(doc){
  if(doc?.schema!=="midas_execution_signals_v1"||!Number.isFinite(Date.parse(doc.published_at_utc))||
     !doc.tracks||Object.keys(doc.tracks).length!==35)throw Error("Registro de señales incompleto");
  for(const [id,track] of Object.entries(doc.tracks)){
-  if(strategyCompetitionPhase(id)!=="active"||typeof track.label!=="string"||track.label.length>160||
+  // The transport still includes the nine archived books for historical
+  // compatibility. They are never exposed to the current trading workspace.
+  if((strategyCompetitionPhase(id)!=="active"&&!/^IL-0(?:2[89]|3[0-6])$/.test(id))||typeof track.label!=="string"||track.label.length>160||
      !["recorded","paused","unavailable"].includes(track.status)||![null,"USD","EUR"].includes(track.currency)||
      !validDate(track.session)||!validDate(track.decision_session)||
      !Array.isArray(track.signals)||!Array.isArray(track.executions))throw Error("Cartera de señales no verificable");
@@ -440,6 +442,12 @@ function verifyLiveSignals(doc){
  }
  return doc;
 }
+function activeSignalsOnly(doc){
+ const active=([id])=>strategyCompetitionPhase(id)==="active";
+ return {...doc,tracks:Object.fromEntries(Object.entries(doc.tracks).filter(active)),
+  opening_plans:Object.fromEntries(Object.entries(doc.opening_plans||{}).map(([day,plan])=>
+   [day,{...plan,tracks:Object.fromEntries(Object.entries(plan.tracks).filter(active))}]))};
+}
 const validSignalTicker=t=>typeof t==="string"&&/^[A-Z0-9.-]{1,14}$/.test(t);
 function renderSignalRows(rows,currency,executed){
  const money=value=>value===null||!currency?"N/D":
@@ -526,7 +534,7 @@ function liveSignalsPanel(){
  return '<section class="midas-live-signals" aria-labelledby="midas-signal-title">'+
   '<div class="daily-ledger-header"><h3 id="midas-signal-title">Señales de los algoritmos</h3>'+
   '<button type="button" class="outline-btn" data-action="live-signals-refresh">Actualizar señales</button></div>'+
-  '<p class="monitoring-explanation">Consulta qué tenía previsto cada estrategia para una apertura y qué operaciones simuladas se registraron después. El diario se consulta cada minuto con esta vista abierta. La vista cubre 35 carteras con diario; las demás estrategias del catálogo no tienen plan disponible aquí.</p>'+
+  '<p class="monitoring-explanation">Consulta qué tenía previsto cada estrategia para una apertura y qué operaciones simuladas se registraron después. El diario se consulta cada minuto con esta vista abierta. La vista cubre 26 carteras activas del catálogo con diario; las demás estrategias del catálogo no tienen plan disponible aquí.</p>'+
   '<div id="midas-opening-date-control" class="monitoring-operation-controls"'+(openingPlanDay()?"":' hidden')+'>'+
   '<label for="midas-opening-date">Sesión prevista</label><select id="midas-opening-date">'+openingPlanOptions()+'</select></div>'+
   '<div class="monitoring-operation-controls"><label for="live-signal-algorithm">Algoritmo</label>'+
@@ -551,7 +559,7 @@ async function refreshLiveSignals(force=false){
   signalRequest=fetch("./data/execution-signals.json",{cache:"no-store"});
   const response=await signalRequest;
   if(!response.ok)throw Error("Registro no publicado");
-  const next=verifyLiveSignals(await response.json());
+  const next=activeSignalsOnly(verifyLiveSignals(await response.json()));
   const newer=!previous||Date.parse(next.published_at_utc)>Date.parse(previous.published_at_utc);
   if(newer)signalFeed=next;
   signalFeedError=false;
@@ -1657,7 +1665,7 @@ function runTerminalPlayback(action){
 
 const terminalFamilies=[
  {id:"classic",label:"Clásicos S&P 500",note:"Indicadores técnicos",first:10,last:18},
- {id:"weekly",label:"Machine learning",note:"Selección semanal y archivo",first:19,last:36},
+ {id:"weekly",label:"Machine learning",note:"Selección semanal · ejecución observada",first:19,last:27},
  {id:"ahp",label:"Multicriterio",note:"Filtros técnicos y selección",first:37,last:37},
  {id:"fundamental",label:"Fundamental",note:"Capital Cycle y Buy The Dip",first:38,last:39},
  {id:"timesfm",label:"TimesFM",note:"Modelos de series temporales",first:40,last:43},
@@ -2234,7 +2242,13 @@ function ported(){
 }
 
 function economicPaperRecord(slot){
- return economicRecordFor(slot,{feed:state.paperFeedRead,original:state.originalPaper,historical:state.historicalPaper,curves:state.historicalCurves});
+ const record=economicRecordFor(slot,{feed:state.paperFeedRead,original:state.originalPaper,historical:state.historicalPaper,curves:state.historicalCurves});
+ if(record&&/^IL-0(?:2[89]|3[0-6])$/.test(slot)){
+  return {...record,activity:"Archivo · liquidación diferida retirada",pending_orders:0,
+   sourceNote:"Histórico conservado hasta el último cierre registrado. Desde el 08/12/2026 no se ejecutan las instrucciones archivadas; las carteras IL-019 a IL-027 mantienen el motor semanal con ejecución paper observada.",
+   comparison:{...record.comparison,eligible:false,universe_id:null}};
+ }
+ return record;
 }
 function originalStrategyName(item){
  return state.originalPaper?.labels?.get(item.slot)||item.name;
@@ -3134,7 +3148,7 @@ function readViewFromURL(){
   terminalState.mode=new URLSearchParams(location.search).get("panel")==="terminal"?"terminal":"signals";
   resetTerminal();terminalState.useLatest=false;expandedFamily=null;
   const slot=Number(id.slice(3));
-  tradingFilter.slot=(/^IL-\d{3}$/.test(id)&&slot>=10&&slot<=44)||gsSlot(id)?id:"";
+  tradingFilter.slot=(/^IL-\d{3}$/.test(id)&&slot>=10&&slot<=44&&strategyCompetitionPhase(id)==="active")||gsSlot(id)?id:"";
   tradingDesk.slots=new Set(tradingFilter.slot&&terminalState.mode!=="terminal"?[tradingFilter.slot]:[]);
  }
 }
