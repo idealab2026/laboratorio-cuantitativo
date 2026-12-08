@@ -24,14 +24,63 @@ Versión: 2026-12-08. Usar con el protocolo y el estándar editorial institucion
 | 1 | summary | Pendiente | |
 | 2 | business | Pendiente | |
 | 3 | competition | Pendiente | |
-| 4 | financial | Pendiente | |
-| 5 | management | Pendiente | |
-| 6 | drivers | Pendiente | |
-| 7 | valuation | Pendiente | |
-| 8 | calculations | Pendiente | |
-| 9 | risks | Pendiente | |
-| 10 | monitoring | Pendiente | |
-| 11 | conclusion | Pendiente | |
+| 4 | internal | Pendiente | |
+| 5 | financial | Pendiente | |
+| 6 | management | Pendiente | |
+| 7 | strategy | Pendiente | |
+| 8 | drivers | Pendiente | |
+| 9 | valuation | Pendiente | |
+| 10 | calculations | Pendiente | |
+| 11 | risks | Pendiente | |
+| 12 | monitoring | Pendiente | |
+| 13 | conclusion | Pendiente | |
+
+### B1. Sankey — patrón editorial obligatorio (2.1 y 5.1)
+
+Referencia visual aprobada por el propietario el 09/12/2026: [Sankey principal HIMS Q3 2026](https://github.com/idealab2026/laboratorio-cuantitativo/blob/3a0ee32fb425f3e8b84d2be365f58779bb8d1e6d/research/hims/framework-2026-12-08.3/figures/income_sankey.svg). Referencia fijada a un commit exacto, no una valoración aprobada. El estilo se adapta a la contabilidad y moneda de cada emisor; no copiar cifras, geometría rígida, datos ni partidas de HIMS a otra empresa. El [generador de referencia](https://github.com/idealab2026/laboratorio-cuantitativo/blob/3a0ee32fb425f3e8b84d2be365f58779bb8d1e6d/research/hims/framework-2026-12-08.3/render_primary_sankey.mjs) es un ejemplo de pérdida GAAP, no un motor universal.
+
+**Composición principal (5.1).** Una figura dominante del último trimestre/semestre disponible (o último FY si solo hay datos anuales), seguida de una figura del último ejercicio completo y paneles de apoyo. Debe entenderse sin leer el resto de la tesis:
+
+1. Cabecera blanca: nombre de la compañía, ticker si aporta claridad, período fiscal exacto, moneda/escala, GAAP/IFRS u otra base; indicar si realizado, no anualizado. Línea fina dorada de separación.
+2. Cuerpo horizontal: a la izquierda, los orígenes exhaustivos y excluyentes de ingresos por actividad/producto/segmento, preferidos cuando estén publicados. Canal o geografía si no existe reparto por actividad verificable; rotularlo. Cada origen lleva nombre, importe, peso (%) y YoY comparable; N/D si no se publica. No atribuir márgenes de grupo a líneas.
+3. Ingresos consolidados → coste de ventas (rojo) y beneficio bruto (verde) → OPEX y EBIT. A la derecha, ramas individuales de costes y gastos funcionales, con importe y porcentaje de ingresos. Rótulos exteriores, nunca encima de cintas. Puede anotarse un subcomponente de gasto material debajo de su partida (p. ej., captación dentro de marketing), sin crear un segundo flujo ni contabilizarlo dos veces.
+4. Debajo o en continuidad horizontal si hay espacio: puente firmado del EBIT a resultado neto con cada partida no operativa material, resultado antes de impuestos, impuesto/beneficio fiscal y neto. Para pérdidas/cambio de signo, preferir puente firmado tipo cascada integrado en la misma figura, escala independiente declarada. Resaltar el neto y su margen, con signo. El déficit de OPEX puede conciliarse mediante una banda discontinua explícitamente contable; jamás como financiación, caja o ingreso.
+5. Pie: documento oficial, período, nota/tabla/localizador y vínculo al registro de importes exactos; explicar redondeos, exclusiones y dimensiones no publicadas. El Sankey representa resultados devengados, no flujos de caja.
+
+**Identidad visual:** fondo #FFFFFF; título y nodo de ingresos #0B2447; ingresos #28558C / #538CB2 y cintas #849BC1; beneficio y mejoras del resultado #167A50 y cintas #83BC9C; costes/pérdidas #B42534 y cintas #D9949C; textos auxiliares #52677A; reglas #D8E1EA; dorado editorial #AA8544. Usar SVG vectorial determinista, bandas Bézier cerradas proporcionales a importes exactos (ancho en px = |importe| × escala del panel), transparencia moderada, nodos rectangulares estrechos. No añadir anchuras mínimas que alteren proporciones, ni cruces que oculten partidas. Fuente sans serif (Arial/Helvetica o equivalente). El piloto usa lienzo 1200×936, título 35 unidades, etiquetas 18–24; estas son referencias de composición, no dimensiones obligatorias. Ajustar lienzo, espaciado y paneles a la densidad; objetivo de lectura final de etiquetas ≥9 pt en PDF, sin recortes; versión vectorial ampliable y tabla accesible. No reducir toda la figura para encajar. Web móvil: desplazamiento interno o reflujo legible; no desbordamiento de la página.
+
+**2.1 — modelo de negocio:** cadena de clientes → oferta → prestación/cobro → monetización, flechas cualitativas de grosor constante si no hay cantidades observadas. Separar visualmente el Sankey monetario de ingresos. Evidencia por especialidad/marca, umbrales, tasas y aproximaciones en tarjetas o tablas; nunca como anchos exactos. No sumar geografía, marca, canal, personalización o tratamientos superpuestos.
+
+**Paneles de apoyo obligatorios cuando haya información material:** FY completo; particiones alternativas de ingresos; gastos por naturaleza y cruce función/naturaleza según notas; partidas no operativas detalladas cuando no quepan en principal. No repetir una figura sin aportar información. La dimensión de cada panel, unidad, período, escala y denominador de los porcentajes deben ser inequívocos. Para bancos/seguros y otros sectores adaptar la secuencia contable sin inventar coste de ventas o EBIT.
+
+**Extracción G01:** leer estados consolidados, notas de ingresos/segmentos y gastos significativos, MD&A, cartas y presentaciones y llamadas relevantes. Registrar observados, aproximados, umbrales, crecimientos, guidance, cálculos, N/D; residual calculado con fórmula y conciliación con la nota. Diferenciar resultados atribuibles, operaciones discontinuadas y ajustes. No sustituir la documentación por agregadores ni confundir run-rate con ventas realizadas.
+
+| Entregable Sankey | Identificador / localizador | Período / unidad | Fuente exacta / fórmula | Estado / reserva |
+|---|---|---|---|---|
+| 2.1 modelo de negocio | business_sankey | | | Pendiente |
+| 5.1 figura principal | income_sankey | | | Pendiente |
+| Comparativa FY | panel FY | | | Pendiente |
+| Ingresos: otras particiones y evidencia comercial | paneles de apoyo | | | Pendiente |
+| Gastos: naturaleza y cruces publicados | paneles de apoyo | | | Pendiente |
+| Puente firmado al neto | integrado o panel | | | Pendiente |
+
+| flow_id | Origen | Destino | Importe exacto y signo | Unidad / período | Partición | Fuente / localizador | numeric_id / calc_id |
+|---|---|---|---|---|---|---|---|
+
+| Control obligatorio | Evidencia reproducible |
+|---|---|
+| Suma de ingresos por cada partición = consolidado | |
+| Coste de ventas + bruto = ingresos (si aplica) | |
+| Bruto − OPEX = EBIT; suma de funciones = OPEX | |
+| Naturaleza: conciliación independiente y no doble cómputo | |
+| EBIT + partidas no operativas − impuesto = resultado neto (signo explícito) | |
+| Anchos proporcionales y conservación de nodos antes de redondear | |
+| Registro de cada etiqueta, porcentaje y YoY con numerador/denominador | |
+| Pruebas negativas: descuadre, mezcla de períodos, partición incompleta | |
+| Identidad de SVG en Markdown, web y PDF; cero etiquetas recortadas o superpuestas | |
+| Revisión visual en escritorio, móvil y PDF a tamaño efectivo; captura y versión exacta | |
+
+La falta de datos materiales obliga a documentar alcance, búsqueda, limitación y efecto en confianza; no simular reparto. En G02 evaluar implicaciones de la transparencia del reporting; en G05 revisar el render exacto y la correspondencia numérica. Ningún test geométrico equivale a aprobación independiente.
 
 ## C. Índice de fuentes
 
@@ -148,6 +197,7 @@ La ratificación debe ser secuencial y estar vinculada a contenido concreto. Un 
 | Trece capítulos y subepígrafes, orden y contenido | |
 | Marco común: dos Sankey, herramientas estratégicas, MOAT, alfa, tablas mínimas (incluidas las dos de dirección), gráficas, ubicación exacta, columnas, localizadores web/PDF, datos y excepciones autorizadas (`framework_coverage`) | |
 | Registro numérico y apariciones conciliados | |
+| Sankey principal y comparativo FY según B1; SVG, fuentes, registro, reconciliaciones y revisión visual | |
 | PDF completo revisado y paridad con web | |
 | Estándar editorial 2026-12-08.1: GFM válido, SVG visibles, justificación, azul/dorado, responsive, paginación, paridad y examen visual (`editorial_review`, revisor, evidencias) | |
 | Enlaces de fuentes y descargas | |

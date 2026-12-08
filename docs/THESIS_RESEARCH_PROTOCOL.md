@@ -43,7 +43,7 @@ Cada dictamen incluye alcance, versión del informe/modelo, fuentes consultadas,
 
 Comprobar identidad y corpus suficiente para el negocio analizado: historia anual, trimestres recientes, llamadas relevantes, presentaciones, gobierno y compensación, estructura de capital y contratos materiales. La cobertura se evalúa por relevancia y períodos, no por contar archivos duplicados.
 
-Todo dato publicado tendrá una fuente localizable. Registrar denominación, período, unidad, página, tabla o sección, URL pública y fecha de acceso; conservar hash cuando se archive una copia. Para una serie calculada, conservar además transformación y observaciones de partida. La falta de un documento crítico impide cerrar la puerta; una ausencia no crítica se documenta con su efecto.
+La extracción de ingresos y gastos para los Sankey de 2.1 y 5.1 seguirá la lista obligatoria de fuentes y el registro de flujos de la plantilla B1 (notas de ingresos/segmentos, MD&A y materiales IR), distinguiendo particiones alternativas y cifras no divulgadas. Todo dato publicado tendrá una fuente localizable. Registrar denominación, período, unidad, página, tabla o sección, URL pública y fecha de acceso; conservar hash cuando se archive una copia. Para una serie calculada, conservar además transformación y observaciones de partida. La falta de un documento crítico impide cerrar la puerta; una ausencia no crítica se documenta con su efecto.
 
 ### G02 · Negocio, equipo directivo y competencia
 
@@ -68,7 +68,7 @@ Antes de ratificar G02 y volver a comprobar en G04, el revisor deja constancia d
 - Mercado: definir perímetro y crecimiento histórico/esperado de cada mercado pertinente, concentración, cuotas y su evolución cuando haya evidencia comparable. Separar mercado total, mercado accesible y captura económica de la empresa; no fabricar cuotas de rivales privados. Comparar crecimiento, márgenes, retorno sobre capital, deuda, múltiplos y capacidades de distribución cuando la contabilidad y el período sean comparables. Evaluar durabilidad de intangibles, costes, escala, costes de cambio, efecto red y posibilidad de sustitución o réplica.
 - Riesgos: concentración de clientes y proveedores, regulación, disrupción, litigios, fraude y calidad contable, exposición geográfica y de divisas, incluida hiperinflación si procede. Conectar riesgos con variables del modelo y condiciones verificables de invalidación.
 
-Cada punto debe llevar evidencia localizada, una conclusión condicionada o una declaración de ausencia con efecto sobre la confianza. La etiqueta «no disponible» no acredita automáticamente la cobertura de una cuestión material. Ninguna omisión material puede aprobarse por el mero hecho de aparecer en un índice.
+Evaluar también la transparencia de la información financiera: granularidad divulgada por producto, canal y geografía, cambios de reporting y consecuencias para los drivers. Un único segmento no demuestra por sí solo infracción contable; separar hechos, limitaciones analíticas y juicio. Cada punto debe llevar evidencia localizada, una conclusión condicionada o una declaración de ausencia con efecto sobre la confianza. La etiqueta «no disponible» no acredita automáticamente la cobertura de una cuestión material. Ninguna omisión material puede aprobarse por el mero hecho de aparecer en un índice.
 
 ### G03 · Valoración, financiación y trazabilidad numérica
 
