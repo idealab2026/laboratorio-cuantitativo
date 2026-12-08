@@ -2231,6 +2231,29 @@
       "duplicate_attributes": 107,
       "policy": "Remove duplicate XML attributes keeping last explicit style; no graphical data or labels changed."
     },
-    "mobile": "viewport=device-width; overflow allowed only within tables and figures"
+    "mobile": "viewport=device-width; overflow allowed only within tables and figures",
+    "followup": {
+      "date": "2026-12-08",
+      "base_commit": "6d2453b158e5fca44a4be0b5bf9dc24bb31031c5",
+      "base_artifact_id": 16221197171,
+      "scope": "Editorial candidate only; no economic inputs, model, figures, or gates changed.",
+      "legacy_labels_removed": [
+        "2. Competencia y posición en la cadena de valor",
+        "3. Calidad financiera y recuperación necesaria",
+        "5. Liquidez: financiación condicionada y reserva operativa",
+        "4. Dirección, incentivos y asignación de capital",
+        "2. Crecimiento: distinguir ventas, compras y beneficio bruto",
+        "9. Qué resultados cambiarían la decisión",
+        "7. Valoración: un múltiplo explícito, con incertidumbre visible",
+        "6. Escenarios: la operación y el capital deben ser coherentes",
+        "8. Riesgos y condiciones de revisión"
+      ],
+      "changes": [
+        "Remove obsolete section numbers from nine preserved narrative labels in Markdown and HTML; retain wording and line mapping.",
+        "Keep table introduction with its first printable table rows where space permits.",
+        "Protect standalone decimal literals in table cells and linkify existing source URLs, preserving visible text."
+      ],
+      "validation": "Targeted Chromium pagination fixture tested in ten configurations (two failures before, none after). Full new candidate Chromium preview and repeat visual check pending."
+    }
   }
 }

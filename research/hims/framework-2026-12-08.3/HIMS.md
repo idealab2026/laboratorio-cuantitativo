@@ -393,7 +393,7 @@ Cinco fuerzas con juicios cualitativos, no puntuaciones.
 
 ### 3.14. Análisis individualizado de competidores
 
-2. Competencia y posición en la cadena de valor
+Competencia y posición en la cadena de valor
 
 La competencia debe compararse por necesidad del paciente y por función económica. Los fabricantes pueden ser simultáneamente proveedores y promotores de canales alternativos. La compañía que prescribe o distribuye no retiene automáticamente el margen del propietario del medicamento.
 
@@ -659,7 +659,7 @@ FY2021–25 y Q1 2024–Q3 2026; 2021/primeros trimestres sin comparable dentro 
 
 ### 5.3. Estructura de costes y márgenes
 
-3. Calidad financiera y recuperación necesaria
+Calidad financiera y recuperación necesaria
 
 Figura 1. Márgenes históricos de HIMS
 
@@ -755,7 +755,7 @@ Mantenimiento histórico proxy QA11; no dato divulgado. FCFF homogéneo sigue N/
 
 ### 5.5. Balance y endeudamiento
 
-5. Liquidez: financiación condicionada y reserva operativa
+Liquidez: financiación condicionada y reserva operativa
 
 El punto de partida contiene 712,2 de caja e inversiones AFS y 1.402,5 de principal convertible. Los pagos diferidos y contingentes de adquisiciones suman 733,9 a valor contable; no son un máximo contractual. Se conserva un calendario explícito, con aproximaciones identificadas para importes y fechas no observados. El vencimiento de 1.000 de principal en mayo de 2030 se paga una sola vez; los 402,5 de junio de 2032 permanecen al horizonte; su derecho de conversión se incorpora al puente por acción cuando tiene valor económico. 10-Q, notas 3 y 13 [Q3]
 
@@ -915,7 +915,7 @@ Las banderas rojas son señales de diligencia, no evidencia de fraude. El crecim
 
 ### 6.1. Análisis individual de los principales directivos
 
-4. Dirección, incentivos y asignación de capital
+Dirección, incentivos y asignación de capital
 
 Equipo directivo: capacidad relevante y prueba pendiente
 
@@ -1317,7 +1317,7 @@ Ver matriz de motores integrada y supuestos por escenario.
 
 ### 8.2. Crecimiento orgánico e inorgánico
 
-2. Crecimiento: distinguir ventas, compras y beneficio bruto
+Crecimiento: distinguir ventas, compras y beneficio bruto
 
 En Q3 de 2026 las ventas aumentaron un 48,65%, de 598,976 a 890,373; el beneficio bruto aumentó un 15,19%, de 442,058 a 509,199. El cociente entre ambos incrementos fue un 23,04%. Es una descripción agregada de la mezcla de cambios, no el margen de un producto o de Eucalyptus. 10-Q, resultados y MD&A [Q3]
 
@@ -1356,7 +1356,7 @@ Consecuencia para los escenarios
 
 El tamaño del mercado de GLP-1 no determina el mercado económico retenido por Hims. Para justificar ingresos propios harían falta pacientes atendidos, permanencia, facturación reconocida, costes del fármaco y servicio y mezcla. Para justificar beneficio por acción se añaden captación, costes corporativos, inversión, impuestos, financiación y acciones. En ausencia de desglose no se inventa una cuota o un margen privado.
 
-9. Qué resultados cambiarían la decisión
+Qué resultados cambiarían la decisión
 
 La próxima prueba es Q4/FY2026 y el primer tramo de 2027. La fecha de anuncio no se fija sin confirmación oficial. Los siguientes criterios son hipótesis de seguimiento, no alertas automatizadas ni umbrales estadísticos:
 
@@ -1937,7 +1937,7 @@ Faltan múltiplos actuales y pares comparables. No conectar N/M como cero.
 
 ### 9.5. Valoración por múltiplos
 
-7. Valoración: un múltiplo explícito, con incertidumbre visible
+Valoración: un múltiplo explícito, con incertidumbre visible
 
 Definición del flujo y puente al valor del accionista
 
@@ -2112,7 +2112,7 @@ Valores a 31/12/2031, NO valores presentes a 04/12/2026. FCFF y valor en MUSD; p
 
 ### 9.7. Escenarios Bear, Base y Bull
 
-6. Escenarios: la operación y el capital deben ser coherentes
+Escenarios: la operación y el capital deben ser coherentes
 
 El central es una trayectoria conjunta conservadora respecto al alcista, pero exige mejoras sustanciales sobre el presente. Parte del punto medio de guidance FY2026, 3.140, y modera el crecimiento anual del 18% en 2027 al 10% en 2031. El EBIT avanza desde -3% a 8%. La reducción de G&A exige desaparición de costes finitos y escala; no se presupone que todo ajuste de EBITDA desaparezca. El alcista parte de 3.150, crece del 28% al 18% y llega al 13% de EBIT. No se asigna a estas trayectorias una frecuencia estadística. Guidance [CALL]; Hipótesis anuales [MODEL]
 
@@ -2657,7 +2657,7 @@ Comprobaciones aritméticas de autor sobre cifras extraídas y redondeadas, no c
 
 ### 11.1. Riesgos estructurales y coyunturales
 
-8. Riesgos y condiciones de revisión
+Riesgos y condiciones de revisión
 
 Las valoraciones cualitativas siguientes son juicios del analista, no probabilidades calibradas. Un efecto ya observado se distingue de la incertidumbre sobre su persistencia o resolución.
 

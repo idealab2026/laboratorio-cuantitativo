@@ -72,6 +72,21 @@ with sync_playwright() as pw:
     originals=page.evaluate(r"""() => [...document.querySelectorAll(".table-wrap")].filter(w=>!w.closest(".print-panels")).map(w=>[...w.querySelectorAll("tr")].map(r=>[...r.cells].map(c=>c.textContent.trim())))""")
     mismatch=[i+1 for i,(a,b) in enumerate(zip(tables,originals)) if a!=b]
     check("Markdown vs HTML table cells and headers",len(tables)==len(originals) and not mismatch,{"markdown":len(tables),"html":len(originals),"mismatches":mismatch})
+    literal_links=page.evaluate(r"""() => {
+      const bad=[]; const links=new Set();
+      const roots=[...document.querySelectorAll("p,li,td")].filter(e=>!e.closest(".print-panels,svg,script,style,pre,code"));
+      for(const root of roots){
+        const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+        while(walker.nextNode()){
+          const t=walker.currentNode;
+          if(t.parentElement.closest("a,pre,code,svg"))continue;
+          if(/https?:\/\/[^\s<>"']+/.test(t.nodeValue))bad.push(t.nodeValue.slice(0,160));
+        }
+      }
+      for(const a of document.querySelectorAll("a[href^='https://'],a[href^='http://']"))if(!a.closest(".print-panels"))links.add(a.getAttribute("href"));
+      return {uniqueLinks:links.size,unlinked:bad.slice(0,30),unlinkedCount:bad.length};
+    }""")
+    check("Literal source URLs are clickable without changing cells",literal_links["unlinkedCount"]==0 and literal_links["uniqueLinks"]>=11,literal_links)
     panel=page.evaluate(r"""() => {
       const bad=[];let total=0;
       for(const w of document.querySelectorAll(".table-wide-screen")){
@@ -112,6 +127,15 @@ with sync_playwright() as pw:
       return {visibleTables:visible.length,overflows:visible.filter(w=>w.scrollWidth>w.clientWidth+3).map(w=>w.querySelector("th")?.textContent),panels:document.querySelectorAll(".print-panels").length};
     }""")
     check("Print tables fit page content width",not print_geometry["overflows"],print_geometry)
+    numeric_geometry=page.evaluate(r"""() => {
+      const spans=[...document.querySelectorAll("td .midas-number")].filter(s=>s.getClientRects().length);
+      const bad=spans.filter(s=>{
+        const b=s.getBoundingClientRect(),c=s.closest("td").getBoundingClientRect();
+        return b.left<c.left-1||b.right>c.right+1||s.getClientRects().length!==1;
+      }).map(s=>s.textContent);
+      return {visible:spans.length,overflow:bad.slice(0,30),overflowCount:bad.length};
+    }""")
+    check("Print standalone decimal literals are contained",numeric_geometry["visible"]>0 and numeric_geometry["overflowCount"]==0,numeric_geometry)
     target=OUT/"HIMS-review.pdf"
     page.pdf(path=str(target),prefer_css_page_size=True,print_background=True,display_header_footer=True,
              header_template="<div></div>",
