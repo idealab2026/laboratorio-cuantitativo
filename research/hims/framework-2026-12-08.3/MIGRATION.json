@@ -2208,5 +2208,23 @@
       }
     ],
     "scope": "static terminal sensitivity, not a financing-path test"
+  },
+  "editorial": {
+    "version": "2026-12-08.1",
+    "scope": "Formatting only; no change to economic figures or gates",
+    "tables": {
+      "blocks": 119,
+      "repaired": 50,
+      "data_rows": 1117
+    },
+    "figures": {
+      "families": 33,
+      "required": 30,
+      "prior_preserved": 3,
+      "panels": 53,
+      "manifest": "FIGURES.json"
+    },
+    "checks": "Markdown structure and exact asset extraction checked by author; actual browser/PDF preview and independent visual review required",
+    "web_pdf_state": "candidate only; not institutional publication"
   }
 }

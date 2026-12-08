@@ -1,0 +1,624 @@
+{
+  "schema": "MIDAS_figure_assets_v1",
+  "ticker": "HIMS",
+  "framework_version": "2026-12-08.3",
+  "editorial_version": "2026-12-08.1",
+  "source": "HIMS-review.html original SVG panels; root dimensions and accessible title normalized, data unchanged",
+  "families": [
+    {
+      "id": "chart-business_sankey",
+      "title": "Diagrama Sankey del modelo de negocio: clientes, productos, segmentos y monetización",
+      "panels": [
+        {
+          "path": "figures/business_sankey.svg",
+          "alt": "Diagrama Sankey del modelo de negocio: clientes, productos, segmentos y monetización",
+          "width": 900,
+          "height": 352
+        }
+      ],
+      "section": "business",
+      "subsection": "Diagrama Sankey del modelo de negocio",
+      "note": "Conexiones [A25]; importe y geografía [NEW-Q3]. El tramo superior no está cuantificado; el inferior sí."
+    },
+    {
+      "id": "chart-revenue_mix",
+      "title": "Distribución de ingresos por segmentos y geografías",
+      "panels": [
+        {
+          "path": "figures/revenue_mix.svg",
+          "alt": "Distribución de ingresos por segmentos y geografías",
+          "width": 760,
+          "height": 338
+        }
+      ],
+      "section": "business",
+      "subsection": "Segmentos de actividad y distribución geográfica",
+      "note": "Distribución geográfica extraída de la tabla 2.4; trimestres comparables disponibles. No hay porcentajes conciliados por especialidades independientes. Q4 no representado."
+    },
+    {
+      "id": "chart-business_canvas",
+      "title": "Business Model Canvas — nueve bloques",
+      "panels": [
+        {
+          "path": "figures/business_canvas.svg",
+          "alt": "Business Model Canvas — nueve bloques",
+          "width": 900,
+          "height": 366
+        }
+      ],
+      "section": "business",
+      "subsection": "Business Model Canvas",
+      "note": "Nueve bloques del Canvas; detalle y fuentes en tabla 2.5."
+    },
+    {
+      "id": "chart-pestel",
+      "title": "Matriz PESTEL — seis dimensiones y efectos materiales",
+      "panels": [
+        {
+          "path": "figures/pestel.svg",
+          "alt": "Matriz PESTEL — seis dimensiones y efectos materiales",
+          "width": 900,
+          "height": 248
+        }
+      ],
+      "section": "competition",
+      "subsection": "PESTEL — entorno legal",
+      "note": "Mapa cualitativo de exposición; dimensión ecológica pendiente de evidencia específica."
+    },
+    {
+      "id": "chart-porter",
+      "title": "Diagrama de las cinco fuerzas de Porter",
+      "panels": [
+        {
+          "path": "figures/porter.svg",
+          "alt": "Diagrama de las cinco fuerzas de Porter",
+          "width": 900,
+          "height": 366
+        }
+      ],
+      "section": "competition",
+      "subsection": "Porter — poder de negociación de los proveedores",
+      "note": "Cinco fuerzas con juicios cualitativos, no puntuaciones."
+    },
+    {
+      "id": "chart-competitive_position",
+      "title": "Cuotas de mercado y comparativa de competidores",
+      "panels": [
+        {
+          "path": "figures/competitive_position.svg",
+          "alt": "Cuotas de mercado y comparativa de competidores",
+          "width": 760,
+          "height": 288
+        }
+      ],
+      "section": "competition",
+      "subsection": "Cuotas de mercado y posicionamiento competitivo",
+      "note": "Ventas consolidadas de TDOC, LFMD, GDRX y DOCS; no representan cuotas de mercado ni un mismo mercado de producto. Fuente: peer_ttm_comparison.json. Falta serie de cuotas homogénea y comparación completa por vertical."
+    },
+    {
+      "id": "chart-moat_map",
+      "title": "Mapa comparativo de ventajas competitivas (MOAT)",
+      "panels": [
+        {
+          "path": "figures/moat_map.svg",
+          "alt": "Mapa comparativo de ventajas competitivas (MOAT)",
+          "width": 900,
+          "height": 366
+        }
+      ],
+      "section": "internal",
+      "subsection": "Ventajas competitivas (MOAT)",
+      "note": "Mecanismos y erosión; el diferencial cuantitativo frente a rivales sigue pendiente."
+    },
+    {
+      "id": "chart-vrio",
+      "title": "Matriz VRIO de recursos y capacidades",
+      "panels": [
+        {
+          "path": "figures/vrio.svg",
+          "alt": "Matriz VRIO de recursos y capacidades",
+          "width": 900,
+          "height": 248
+        }
+      ],
+      "section": "internal",
+      "subsection": "Análisis VRIO",
+      "note": "Resultados VRIO cualitativos; leer tabla de evidencia."
+    },
+    {
+      "id": "chart-income_sankey",
+      "title": "Diagrama Sankey de la cuenta de resultados",
+      "panels": [
+        {
+          "path": "figures/income_sankey.svg",
+          "alt": "Diagrama Sankey de la cuenta de resultados",
+          "width": 900,
+          "height": 384
+        }
+      ],
+      "section": "financial",
+      "subsection": "Diagrama Sankey de la cuenta de resultados",
+      "note": "Conciliación exacta [NEW-Q3]. El déficit rojo equilibra los gastos operativos, no representa una fuente real de financiación; reparto del déficit entre gastos solo para geometría proporcional, no atribución contable. El puente final muestra el neto. Revisar render institucional."
+    },
+    {
+      "id": "chart-revenue_growth",
+      "title": "Evolución de ingresos y crecimiento interanual",
+      "panels": [
+        {
+          "path": "figures/revenue_growth-01.svg",
+          "alt": "Ingresos anuales",
+          "width": 760,
+          "height": 280
+        },
+        {
+          "path": "figures/revenue_growth-02.svg",
+          "alt": "Crecimiento anual de ingresos",
+          "width": 760,
+          "height": 280
+        },
+        {
+          "path": "figures/revenue_growth-03.svg",
+          "alt": "Ingresos trimestrales",
+          "width": 760,
+          "height": 280
+        },
+        {
+          "path": "figures/revenue_growth-04.svg",
+          "alt": "Crecimiento trimestral interanual",
+          "width": 760,
+          "height": 280
+        }
+      ],
+      "section": "financial",
+      "subsection": "Evolución histórica de ingresos y beneficios",
+      "note": "FY2021–25 y Q1 2024–Q3 2026; 2021/primeros trimestres sin comparable dentro del extracto. Crecimiento consolidado incluye M&A, no orgánico."
+    },
+    {
+      "id": "qa12-figure-1",
+      "title": "Figura 1. Márgenes históricos de HIMS",
+      "panels": [
+        {
+          "path": "figures/qa12-figure-1.svg",
+          "alt": "Figura 1. Márgenes históricos de HIMS",
+          "width": 700.056,
+          "height": 324.413875
+        }
+      ],
+      "section": "legacy_preserved",
+      "subsection": null,
+      "note": "Figura preservada; datos y contenido gráfico conservados."
+    },
+    {
+      "id": "qa12-figure-2",
+      "title": "Figura 2. Puente al margen operativo central",
+      "panels": [
+        {
+          "path": "figures/qa12-figure-2.svg",
+          "alt": "Figura 2. Puente al margen operativo central",
+          "width": 700.056,
+          "height": 318.365875
+        }
+      ],
+      "section": "legacy_preserved",
+      "subsection": null,
+      "note": "Figura preservada; datos y contenido gráfico conservados."
+    },
+    {
+      "id": "chart-profit_margins",
+      "title": "Evolución de beneficios y márgenes bruto, EBITDA, EBIT y neto",
+      "panels": [
+        {
+          "path": "figures/profit_margins-01.svg",
+          "alt": "Beneficios anuales",
+          "width": 760,
+          "height": 280
+        },
+        {
+          "path": "figures/profit_margins-02.svg",
+          "alt": "Márgenes anuales GAAP / EBITDA operativo",
+          "width": 760,
+          "height": 280
+        },
+        {
+          "path": "figures/profit_margins-03.svg",
+          "alt": "Márgenes trimestrales",
+          "width": 760,
+          "height": 280
+        }
+      ],
+      "section": "financial",
+      "subsection": "Estructura de costes y márgenes",
+      "note": "EBITDA operativo=EBIT+D&A, no EBITDA ajustado. Trimestres faltantes de D&A no se imputan. Beneficio neto afectado por fiscalidad y financieros. Figuras originales preservadas en su apartado."
+    },
+    {
+      "id": "chart-cash_conversion",
+      "title": "Flujo operativo, CapEx, FCF de caja y FCF normalizado",
+      "panels": [
+        {
+          "path": "figures/cash_conversion-01.svg",
+          "alt": "Flujo operativo, CapEx y FCF caja",
+          "width": 760,
+          "height": 280
+        },
+        {
+          "path": "figures/cash_conversion-02.svg",
+          "alt": "CapEx: separación analítica mantenimiento/crecimiento",
+          "width": 760,
+          "height": 280
+        }
+      ],
+      "section": "financial",
+      "subsection": "Generación de flujo de caja libre",
+      "note": "Mantenimiento histórico proxy QA11; no dato divulgado. FCFF homogéneo sigue N/D por clasificación, no sustituir por FCF normalizado. Ver conciliación 5.4 y 10.4."
+    },
+    {
+      "id": "chart-leverage",
+      "title": "Caja, deuda neta, deuda neta/EBITDA y vencimientos",
+      "panels": [
+        {
+          "path": "figures/leverage-01.svg",
+          "alt": "Caja/inversiones, deuda principal y deuda neta",
+          "width": 760,
+          "height": 280
+        },
+        {
+          "path": "figures/leverage-02.svg",
+          "alt": "Deuda neta / EBITDA operativo",
+          "width": 760,
+          "height": 280
+        },
+        {
+          "path": "figures/leverage-03.svg",
+          "alt": "Principal convertible por vencimiento",
+          "width": 760,
+          "height": 280
+        }
+      ],
+      "section": "financial",
+      "subsection": "Balance y endeudamiento",
+      "note": "Deuda a principal, no carrying. Sep26 ratio N/M por EBITDA TTM negativo; vencimientos no son amortización garantizada. No sumar revolver no dispuesto."
+    },
+    {
+      "id": "chart-roic_reinvestment",
+      "title": "ROIC y tasa de reinversión",
+      "panels": [
+        {
+          "path": "figures/roic_reinvestment-01.svg",
+          "alt": "ROIC sobre capital invertido medio (proxy)",
+          "width": 760,
+          "height": 280
+        },
+        {
+          "path": "figures/roic_reinvestment-02.svg",
+          "alt": "Reinversión proxy",
+          "width": 760,
+          "height": 280
+        },
+        {
+          "path": "figures/roic_reinvestment-03.svg",
+          "alt": "Tasa de reinversión (NOPAT positivo)",
+          "width": 760,
+          "height": 280
+        }
+      ],
+      "section": "financial",
+      "subsection": "ROIC y tasa de reinversión",
+      "note": "Capital invertido proxy, impuesto operativo 25% y reinversión de balance; no orgánico, incorpora efectos M&A. 2021 sin capital inicial comparable y N/M no se conectan como cero. Ver 5.6."
+    },
+    {
+      "id": "chart-dilution",
+      "title": "Evolución de acciones diluidas, SBC y recompras",
+      "panels": [
+        {
+          "path": "figures/dilution-01.svg",
+          "alt": "Acciones medias y a cierre",
+          "width": 760,
+          "height": 280
+        },
+        {
+          "path": "figures/dilution-02.svg",
+          "alt": "SBC y recompras brutas identificadas",
+          "width": 760,
+          "height": 280
+        }
+      ],
+      "section": "financial",
+      "subsection": "Dilución y evolución del beneficio por acción",
+      "note": "Las diferencias de acciones medias reflejan instrumentos dilutivos y pérdidas antidilutivas, no solo emisión. Falta puente por tipo de emisión/ejercicio y recompra neta."
+    },
+    {
+      "id": "chart-per_share",
+      "title": "Evolución del BPA y FCF por acción",
+      "panels": [
+        {
+          "path": "figures/per_share.svg",
+          "alt": "BPA diluido GAAP y FCF por acción básica",
+          "width": 760,
+          "height": 280
+        }
+      ],
+      "section": "financial",
+      "subsection": "Dilución y evolución del beneficio por acción",
+      "note": "FY2021–25. BPA GAAP publicado; FCF caja / media ponderada básica A+V. Distintas bases accionarias explícitas, no FCF diluido. Fuentes 10-K."
+    },
+    {
+      "id": "chart-guidance_actual",
+      "title": "Guidance de la dirección frente a resultados realizados",
+      "panels": [
+        {
+          "path": "figures/guidance_actual.svg",
+          "alt": "Guidance de la dirección frente a resultados realizados",
+          "width": 900,
+          "height": 310
+        }
+      ],
+      "section": "management",
+      "subsection": "Cumplimiento histórico de objetivos y guidance",
+      "note": "Guía inicial frente a realizado; revisar guías intermedias."
+    },
+    {
+      "id": "chart-capital_allocation",
+      "title": "Asignación de capital: reinversión, adquisiciones, recompras, deuda y dividendos",
+      "panels": [
+        {
+          "path": "figures/capital_allocation-01.svg",
+          "alt": "Usos identificados de capital",
+          "width": 760,
+          "height": 280
+        },
+        {
+          "path": "figures/capital_allocation-02.svg",
+          "alt": "Flujos de caja y variación",
+          "width": 760,
+          "height": 280
+        }
+      ],
+      "section": "management",
+      "subsection": "Política de asignación de capital",
+      "note": "Los usos son subconjuntos de los flujos reportados, no sumarlos de nuevo al FCF. No hay serie homogénea de recompras netas de emisión ni amortización por instrumento; ver tabla 6.7."
+    },
+    {
+      "id": "chart-swot",
+      "title": "Matriz gráfica DAFO — cuatro cuadrantes",
+      "panels": [
+        {
+          "path": "figures/swot.svg",
+          "alt": "Matriz gráfica DAFO — cuatro cuadrantes",
+          "width": 900,
+          "height": 248
+        }
+      ],
+      "section": "strategy",
+      "subsection": "Matriz DAFO",
+      "note": "Cuadrantes y evidencia en tabla 7.5."
+    },
+    {
+      "id": "chart-came",
+      "title": "Matriz CAME — respuestas estratégicas",
+      "panels": [
+        {
+          "path": "figures/came.svg",
+          "alt": "Matriz CAME — respuestas estratégicas",
+          "width": 900,
+          "height": 248
+        }
+      ],
+      "section": "strategy",
+      "subsection": "Matriz CAME — corregir, afrontar, mantener y explotar",
+      "note": "Propuestas del analista; estado y KPI en tabla 7.6."
+    },
+    {
+      "id": "chart-operating_kpis",
+      "title": "Evolución de los principales indicadores operativos del negocio",
+      "panels": [
+        {
+          "path": "figures/operating_kpis-01.svg",
+          "alt": "Suscriptores a cierre de ejercicio",
+          "width": 760,
+          "height": 280
+        },
+        {
+          "path": "figures/operating_kpis-02.svg",
+          "alt": "Ingresos mensuales por suscriptor: definiciones separadas",
+          "width": 760,
+          "height": 280
+        },
+        {
+          "path": "figures/operating_kpis-03.svg",
+          "alt": "Suscriptores recientes (trimestres disponibles)",
+          "width": 760,
+          "height": 280
+        }
+      ],
+      "section": "drivers",
+      "subsection": "Catalizadores e indicadores de seguimiento",
+      "note": "Suscriptores no son pacientes únicos ni churn; ARPU online y total tienen bases diferentes; Q3 2026 ARPU 105 USD incluye compras no suscritas. CAC/LTV homogéneos no publicados."
+    },
+    {
+      "id": "chart-scenario_fundamentals",
+      "title": "Proyección de ingresos, márgenes y FCF por escenario a cinco años",
+      "panels": [
+        {
+          "path": "figures/scenario_fundamentals-01.svg",
+          "alt": "Proyección de ingresos, márgenes y FCF por escenario a cinco años — panel 1",
+          "width": 900,
+          "height": 310
+        },
+        {
+          "path": "figures/scenario_fundamentals-02.svg",
+          "alt": "Margen EBIT proyectado",
+          "width": 760,
+          "height": 265
+        },
+        {
+          "path": "figures/scenario_fundamentals-03.svg",
+          "alt": "FCFF económico tras toda inversión",
+          "width": 760,
+          "height": 265
+        }
+      ],
+      "section": "valuation",
+      "subsection": "Proyecciones financieras a cinco años",
+      "note": "Tres paneles: ingresos, margen EBIT y FCFF económico de escenarios congelados QA11 (Bear continuidad). FCFF no FCF caja reportado. Las trayectorias dependen de financiación, margen, inversión y dilución; no son probabilidades."
+    },
+    {
+      "id": "chart-historical_multiples",
+      "title": "Múltiplos históricos, actuales y comparables",
+      "panels": [
+        {
+          "path": "figures/historical_multiples.svg",
+          "alt": "Múltiplos históricos, actuales y comparables",
+          "width": 900,
+          "height": 310
+        }
+      ],
+      "section": "valuation",
+      "subsection": "Análisis histórico de múltiplos",
+      "note": "Faltan múltiplos actuales y pares comparables. No conectar N/M como cero."
+    },
+    {
+      "id": "chart-scenario_targets",
+      "title": "Precios objetivo y CAGR de los escenarios bajista, central y alcista",
+      "panels": [
+        {
+          "path": "figures/scenario_targets.svg",
+          "alt": "Precios objetivo y CAGR de los escenarios bajista, central y alcista",
+          "width": 900,
+          "height": 178
+        }
+      ],
+      "section": "valuation",
+      "subsection": "Precios objetivos y CAGR",
+      "note": "CAGR en tabla 9.8; no cotización actual."
+    },
+    {
+      "id": "chart-scenario_paths",
+      "title": "Trayectorias ilustrativas del precio por escenario",
+      "panels": [
+        {
+          "path": "figures/scenario_paths.svg",
+          "alt": "Trayectorias ilustrativas del precio por escenario",
+          "width": 900,
+          "height": 310
+        }
+      ],
+      "section": "valuation",
+      "subsection": "Precios objetivos y CAGR",
+      "note": "Modelo QA11; tramos equidistantes del horizonte, no ejercicios reales."
+    },
+    {
+      "id": "chart-scenario_total_return",
+      "title": "Rentabilidad acumulada por escenario",
+      "panels": [
+        {
+          "path": "figures/scenario_total_return.svg",
+          "alt": "Rentabilidad acumulada por escenario",
+          "width": 900,
+          "height": 178
+        }
+      ],
+      "section": "valuation",
+      "subsection": "Precios objetivos y CAGR",
+      "note": "Retorno de precio desde referencia 04/12/2026; no total return."
+    },
+    {
+      "id": "chart-entry_price",
+      "title": "Precio de referencia frente al precio de entrada para obtener un 15 % anual",
+      "panels": [
+        {
+          "path": "figures/entry_price.svg",
+          "alt": "Precio de referencia frente al precio de entrada para obtener un 15 % anual",
+          "width": 900,
+          "height": 246
+        }
+      ],
+      "section": "valuation",
+      "subsection": "Margen de seguridad y precios de entrada",
+      "note": "Fórmula y resultados en 9.9."
+    },
+    {
+      "id": "qa12-figure-3",
+      "title": "Figura 3. Sensibilidad de la valoración central a madurez y reinversión",
+      "panels": [
+        {
+          "path": "figures/qa12-figure-3.svg",
+          "alt": "Figura 3. Sensibilidad de la valoración central a madurez y reinversión",
+          "width": 626.425,
+          "height": 327.75175
+        }
+      ],
+      "section": "legacy_preserved",
+      "subsection": null,
+      "note": "Figura preservada; datos y contenido gráfico conservados."
+    },
+    {
+      "id": "chart-valuation_sensitivity",
+      "title": "Sensibilidad de la valoración a las hipótesis y al múltiplo de salida",
+      "panels": [
+        {
+          "path": "figures/valuation_sensitivity-01.svg",
+          "alt": "Sensibilidad de la valoración a las hipótesis y al múltiplo de salida — panel 1",
+          "width": 760,
+          "height": 285
+        },
+        {
+          "path": "figures/valuation_sensitivity-02.svg",
+          "alt": "Bear sensibilidad estática IDC",
+          "width": 760,
+          "height": 220
+        },
+        {
+          "path": "figures/valuation_sensitivity-03.svg",
+          "alt": "Base sensibilidad estática IDC",
+          "width": 760,
+          "height": 220
+        },
+        {
+          "path": "figures/valuation_sensitivity-04.svg",
+          "alt": "Bull sensibilidad estática IDC",
+          "width": 760,
+          "height": 220
+        }
+      ],
+      "section": "valuation",
+      "subsection": "Análisis de sensibilidad",
+      "note": "Se preserva panel 3×3 DCF Bear; 27 celdas IDC estáticas ±20% del flujo y múltiplo, bisección derechos y centro QA11 conservado. No se recalculan rutas de capital ni cuadrículas DCF Base/Bull."
+    },
+    {
+      "id": "chart-relative_total_return",
+      "title": "Rentabilidad total histórica frente al benchmark",
+      "panels": [
+        {
+          "path": "figures/relative_total_return.svg",
+          "alt": "Índice de riqueza total, inicio = 100",
+          "width": 760,
+          "height": 280
+        }
+      ],
+      "section": "valuation",
+      "subsection": "Alfa histórico y rentabilidad relativa",
+      "note": "Reinversión de rentabilidades mensuales totales; 60 meses HIMS/SPY, 58 XLV, base 100 en noviembre 2021. No completar XLV con ceros. Fuente y reproducción en alpha_monthly_inputs.json y alpha_results.json; verificación independiente pendiente."
+    },
+    {
+      "id": "chart-rolling_alpha_beta",
+      "title": "Evolución histórica del alfa y la beta",
+      "panels": [
+        {
+          "path": "figures/rolling_alpha_beta-01.svg",
+          "alt": "Alfa Jensen móvil 36 meses frente a SPY",
+          "width": 760,
+          "height": 280
+        },
+        {
+          "path": "figures/rolling_alpha_beta-02.svg",
+          "alt": "Beta móvil 36 meses frente a SPY",
+          "width": 760,
+          "height": 280
+        }
+      ],
+      "section": "valuation",
+      "subsection": "Alfa histórico y rentabilidad relativa",
+      "note": "OLS móvil con 36 observaciones mensuales y BIL proxy. Ventanas solapadas, alfa anualizado aritmético; no señales independientes ni prueba de estabilidad."
+    }
+  ]
+}

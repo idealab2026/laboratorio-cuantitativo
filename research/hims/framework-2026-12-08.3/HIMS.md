@@ -40,11 +40,13 @@ Métricas TTM calculadas FY2025+9M2026−9M2025. EV proxy de fechas mixtas: no E
 La referencia es el cierre histórico del 4 de diciembre de 2026, no una cotización en tiempo real. El horizonte es el 31 de diciembre de 2031: 1.853 días, equivalentes a 5,0732 años. El análisis incorpora la regla DEA publicada el 2 de diciembre. El caso bajista principal es de continuidad condicionada y se distingue del estrés de reestructuración. Los estados de partida son FY2025 y septiembre de 2026; FY2026 es estimado. Los importes son millones de USD salvo precios por acción. Precio archivado [PRECIO]; modelo [MODEL-QA11]
 
 | Escenario | Valor por acción en 2031 | Retorno anual desde 14,87 USD |
+| --- | --- | --- |
 | Bajista de continuidad condicionada | 1,54 USD | -36,07% |
 | Central: recuperación operativa y financiación condicionada | 13,77 USD | -1,51% |
 | Alcista: mayor margen y productividad del capital | 46,43 USD | 25,16% |
 
 | Entrada compatible con el escenario central | P10 | P12 | P15 | P20 |
+| --- | --- | --- | --- | --- |
 | Precio para obtener el retorno anual indicado | 8,49 | 7,75 | 6,77 | 5,46 |
 
 Son resultados de hipótesis del analista, sin probabilidades asignadas, dividendos intermedios, impuestos personales, comisiones ni EUR/USD. El bajista principal es severo y permite sobrevivir si llegan capital y refinanciación en las condiciones descritas; no representa un percentil ni el desenlace adverso más probable. El estrés separado resulta en 0,00 USD y pérdida total (-100%) bajo falta de financiación y recuperaciones específicas; no es una predicción de insolvencia ni deriva automáticamente de un flujo negativo. Los umbrales de entrada mantienen el modelo central fijo: P15 de 6,77 USD es una condición matemática, no una orden de compra ni una garantía de retorno. Modelos y conciliaciones [MODEL]; [MODEL-QA11]
@@ -86,7 +88,7 @@ Esquema de actividad con enlaces no cuantitativos; solo el desglose geográfico 
 
 Conexiones [A25]; importe y geografía [NEW-Q3]. El tramo superior no está cuantificado; el inferior sí.
 
-Figura SVG incluida en HIMS-review.html, en este mismo subepígrafe.
+![Diagrama Sankey del modelo de negocio: clientes, productos, segmentos y monetización](figures/business_sankey.svg)
 
 ### 2.2. Historia y evolución de la compañía
 
@@ -178,7 +180,7 @@ Canales de FY2021–25, no segmentos operativos independientes. Un segmento oper
 
 Distribución geográfica extraída de la tabla 2.4; trimestres comparables disponibles. No hay porcentajes conciliados por especialidades independientes. Q4 no representado.
 
-[Ver gráfica](HIMS-review.html#chart-revenue_mix)
+![Distribución de ingresos por segmentos y geografías](figures/revenue_mix.svg)
 
 ### 2.5. Business Model Canvas
 
@@ -204,7 +206,7 @@ El Canvas distingue la prestación clínica de la función comercial. Los víncu
 
 Nueve bloques del Canvas; detalle y fuentes en tabla 2.5.
 
-Figura SVG incluida en HIMS-review.html, en este mismo subepígrafe.
+![Business Model Canvas — nueve bloques](figures/business_canvas.svg)
 
 ### 2.6. Canvas — Alianzas y socios clave
 
@@ -295,7 +297,7 @@ FDA, DEA, litigio FTC, normas estatales y contratos de compra. Exposición: Lice
 
 Mapa cualitativo de exposición; dimensión ecológica pendiente de evidencia específica.
 
-Figura SVG incluida en HIMS-review.html, en este mismo subepígrafe.
+![Matriz PESTEL — seis dimensiones y efectos materiales](figures/pestel.svg)
 
 ### 3.7. Tamaño de mercado: TAM, SAM y SOM
 
@@ -306,6 +308,7 @@ El comentario de Max Marchione del 7 de diciembre compara las ventas de medicame
 Las cifras siguientes se expresan en miles de millones de USD. En medicamentos se reproduce la convención del gráfico: nueve meses realizados más un trimestre igual al tercero. Ese último trimestre es una hipótesis; no son ventas anuales realizadas ni guidance de HIMS.
 
 | Comparación | Cifra reproducida | Naturaleza y cálculo |
+| --- | --- | --- |
 | iPhone | 254,098 | 254.098 millones / 1.000; ejercicio fiscal cerrado en septiembre. [T01] |
 | Netflix | 51,1 | Previsión anual de la empresa; incluye el cuarto trimestre pendiente. [T02] |
 | Tirzepatida: Mounjaro y Zepbound | 59,843 | (29.328 + 14.440 + 10.723 + 5.352) / 1.000; nueve meses más Q3 repetido. [T03] |
@@ -386,7 +389,7 @@ Fabricantes de marca, clínicos, farmacias y laboratorios: Acuerdos de acceso no
 
 Cinco fuerzas con juicios cualitativos, no puntuaciones.
 
-Figura SVG incluida en HIMS-review.html, en este mismo subepígrafe.
+![Diagrama de las cinco fuerzas de Porter](figures/porter.svg)
 
 ### 3.14. Análisis individualizado de competidores
 
@@ -395,6 +398,7 @@ Figura SVG incluida en HIMS-review.html, en este mismo subepígrafe.
 La competencia debe compararse por necesidad del paciente y por función económica. Los fabricantes pueden ser simultáneamente proveedores y promotores de canales alternativos. La compañía que prescribe o distribuye no retiene automáticamente el margen del propietario del medicamento.
 
 | Ámbito | Alternativa documentada | Qué puede presionar a HIMS | Prueba necesaria para sostener una ventaja de HIMS |
+| --- | --- | --- | --- |
 | Peso: plataforma de atención | Ro ofrece seguimiento, medicamentos separados e intermediación con aseguradoras. La cuota mensual continua publicada es 149 USD; anuncia 74 USD/mes con prepago anual. Hims publica 149 USD/mes tras la promoción inicial de 39 USD. [H07] [H08] | Las cuotas similares dificultan atribuir diferenciación al mero acceso. El prepago, las prestaciones y el seguro cambian la comparación. | Retención comparable, contribución después de captación y servicio y valor real de la atención adicional. No se compara una tarifa anualizada con una mensual flexible como si fueran idénticas. |
 | Peso: atención y farmacia generalista | Amazon combina One Medical con la farmacia elegida por el paciente. Su oferta puntual virtual publica 39 USD por mensajería o 59 por vídeo; medicación aparte y sin gestión de autorización previa en esa modalidad. [H09] | Un servicio puntual y la relación de atención primaria ofrecen alternativas a una suscripción especializada. | Ventaja demostrada en continuidad, experiencia o resultado económico. Una consulta no es un mes de seguimiento: no se calcula un ahorro anual sin fijar número de consultas y servicios. |
 | Peso: fabricantes y canales directos | Novo acordó con Hims el mismo precio de pago directo que otras plataformas; Lilly anunció acceso por Hims a Zepbound y Foundayo con el mismo precio disponible para otros pacientes. LillyDirect también ofrece acceso directo. [H10] [H11] [H12] | Los fabricantes controlan molécula, suministro y condiciones comerciales; varios canales ofrecen los mismos medicamentos. | Coste de captación, retención y contribución propia. Los acuerdos no publican exclusividad ni margen mayorista de HIMS. Acceso a un fármaco no prueba poder de fijación de precios. |
@@ -444,7 +448,7 @@ No se atribuyen cuotas a partir de ventas de grupos con negocios y perímetros d
 
 Ventas consolidadas de TDOC, LFMD, GDRX y DOCS; no representan cuotas de mercado ni un mismo mercado de producto. Fuente: peer_ttm_comparison.json. Falta serie de cuotas homogénea y comparación completa por vertical.
 
-[Ver gráfica](HIMS-review.html#chart-competitive_position)
+![Cuotas de mercado y comparativa de competidores](figures/competitive_position.svg)
 
 ## 4. Análisis interno
 
@@ -548,7 +552,7 @@ Conclusión: candidatos a ventajas, no moat amplio demostrado. No se incorpora p
 
 Mecanismos y erosión; el diferencial cuantitativo frente a rivales sigue pendiente.
 
-Figura SVG incluida en HIMS-review.html, en este mismo subepígrafe.
+![Mapa comparativo de ventajas competitivas (MOAT)](figures/moat_map.svg)
 
 ### 4.6. Escalabilidad y poder de fijación de precios
 
@@ -582,7 +586,7 @@ VRIO obliga a separar un recurso comercial útil de una ventaja durable. La rare
 
 Resultados VRIO cualitativos; leer tabla de evidencia.
 
-Figura SVG incluida en HIMS-review.html, en este mismo subepígrafe.
+![Matriz VRIO de recursos y capacidades](figures/vrio.svg)
 
 ## 5. Análisis económico-financiero
 
@@ -613,7 +617,7 @@ El puente financiero usa Q3 2026, mismo perímetro y período; los gastos operat
 
 Conciliación exacta [NEW-Q3]. El déficit rojo equilibra los gastos operativos, no representa una fuente real de financiación; reparto del déficit entre gastos solo para geometría proporcional, no atribución contable. El puente final muestra el neto. Revisar render institucional.
 
-Figura SVG incluida en HIMS-review.html, en este mismo subepígrafe.
+![Diagrama Sankey de la cuenta de resultados](figures/income_sankey.svg)
 
 ### 5.2. Evolución histórica de ingresos y beneficios
 
@@ -645,7 +649,13 @@ MUSD; EBITDA operativo = EBIT+D&A, no ajustado. Cifras GAAP, impuestos negativos
 
 FY2021–25 y Q1 2024–Q3 2026; 2021/primeros trimestres sin comparable dentro del extracto. Crecimiento consolidado incluye M&A, no orgánico.
 
-[Ver gráfica](HIMS-review.html#chart-revenue_growth)
+![Ingresos anuales](figures/revenue_growth-01.svg)
+
+![Crecimiento anual de ingresos](figures/revenue_growth-02.svg)
+
+![Ingresos trimestrales](figures/revenue_growth-03.svg)
+
+![Crecimiento trimestral interanual](figures/revenue_growth-04.svg)
 
 ### 5.3. Estructura de costes y márgenes
 
@@ -653,11 +663,12 @@ FY2021–25 y Q1 2024–Q3 2026; 2021/primeros trimestres sin comparable dentro 
 
 Figura 1. Márgenes históricos de HIMS
 
-[Ver gráfica preservada](HIMS-review.html#qa12-figure-1)
+![Figura 1. Márgenes históricos de HIMS](figures/qa12-figure-1.svg)
 
 El beneficio bruto menos marketing mejoró de 209,9 a 261,9 entre Q3 de 2025 y Q3 de 2026. Esa mejora fue absorbida por operaciones, tecnología y G&A. El puente de EBIT lo muestra sin atribuir causalidad a categorías que no están desglosadas:
 
 | Puente Q3 2025 a Q3 2026 | Cambio, MUSD |
+| --- | --- |
 | EBIT inicial | 11,807 |
 | Mayor beneficio bruto | +67,141 |
 | Mayor marketing | -15,130 |
@@ -672,7 +683,7 @@ El Base de 2031 supone margen bruto del 58%, marketing del 26%, operaciones del 
 
 Figura 2. Puente al margen operativo central
 
-[Ver gráfica preservada](HIMS-review.html#qa12-figure-2)
+![Figura 2. Puente al margen operativo central](figures/qa12-figure-2.svg)
 
 G&A Q3 ascendió a 151,482: personal sin SBC 49,753, SBC 36,923 y otros costes calculados por diferencia 64,806. No hubo cargo legal en ese trimestre. Los 35,417 de ajustes consolidados por adquisiciones, transacciones y earn-outs se solapan con categorías de gasto; retirarlos completos de G&A sería incorrecto. La amortización de intangibles de 27,3 también es consolidada, sin atribución completa por función. 10-Q, notas 3, 8 y 18; MD&A [Q3]
 
@@ -707,7 +718,11 @@ MUSD para gastos; márgenes calculados sobre ingresos y EBITDA operativo = EBIT+
 
 EBITDA operativo=EBIT+D&A, no EBITDA ajustado. Trimestres faltantes de D&A no se imputan. Beneficio neto afectado por fiscalidad y financieros. Figuras originales preservadas en su apartado.
 
-[Ver gráfica](HIMS-review.html#chart-profit_margins)
+![Beneficios anuales](figures/profit_margins-01.svg)
+
+![Márgenes anuales GAAP / EBITDA operativo](figures/profit_margins-02.svg)
+
+![Márgenes trimestrales](figures/profit_margins-03.svg)
 
 ### 5.4. Generación de flujo de caja libre
 
@@ -734,7 +749,9 @@ MUSD. FCF caja=CFO−CapEx caja total; normalizado IDC prefinanciación del mode
 
 Mantenimiento histórico proxy QA11; no dato divulgado. FCFF homogéneo sigue N/D por clasificación, no sustituir por FCF normalizado. Ver conciliación 5.4 y 10.4.
 
-[Ver gráfica](HIMS-review.html#chart-cash_conversion)
+![Flujo operativo, CapEx y FCF caja](figures/cash_conversion-01.svg)
+
+![CapEx: separación analítica mantenimiento/crecimiento](figures/cash_conversion-02.svg)
 
 ### 5.5. Balance y endeudamiento
 
@@ -747,6 +764,7 @@ La financiación adicional central y alcista presupone un coste del 8% y una com
 Los 328 millones calculados para 2027 en el Base mantienen una reserva de caja de 200; no son el mínimo que evita una caja negativa. La sensibilidad cambia solo esa reserva:
 
 | Caja mínima supuesta | Financiación bruta Base/A en 2027 | Primera disposición en la aproximación |
+| --- | --- | --- |
 | 0 | 118,9 | Septiembre de 2027 |
 | 100 | 222,8 | Junio de 2027 |
 | 200 | 328,0 | Junio de 2027 |
@@ -789,7 +807,11 @@ MUSD. Cupón no equivale a coste efectivo. No sumar compromiso revolver como deu
 
 Deuda a principal, no carrying. Sep26 ratio N/M por EBITDA TTM negativo; vencimientos no son amortización garantizada. No sumar revolver no dispuesto.
 
-[Ver gráfica](HIMS-review.html#chart-leverage)
+![Caja/inversiones, deuda principal y deuda neta](figures/leverage-01.svg)
+
+![Deuda neta / EBITDA operativo](figures/leverage-02.svg)
+
+![Principal convertible por vencimiento](figures/leverage-03.svg)
 
 ### 5.6. ROIC y tasa de reinversión
 
@@ -811,7 +833,11 @@ MUSD. ROIC analítico sobre IC medio, no ROIC reportado ni orgánico. 2021 sin c
 
 Capital invertido proxy, impuesto operativo 25% y reinversión de balance; no orgánico, incorpora efectos M&A. 2021 sin capital inicial comparable y N/M no se conectan como cero. Ver 5.6.
 
-[Ver gráfica](HIMS-review.html#chart-roic_reinvestment)
+![ROIC sobre capital invertido medio (proxy)](figures/roic_reinvestment-01.svg)
+
+![Reinversión proxy](figures/roic_reinvestment-02.svg)
+
+![Tasa de reinversión (NOPAT positivo)](figures/roic_reinvestment-03.svg)
 
 ### 5.7. Capital circulante
 
@@ -834,6 +860,7 @@ Prueba de ejecución financiera: caja por acción antes y después de SBC
 Se usan períodos de nueve meses homogéneos. Denominador: media ponderada básica de acciones ordinarias A+V, no acciones diluidas ni saldo al cierre. Cash FCF es el comunicado por HIMS; el diagnóstico FCF menos SBC expensada trata ese coste como económico, sin convertirlo en flujo de caja efectivo ni incluir dos veces la emisión de acciones. No se restan aquí todos los pagos por adquisiciones o SBC capitalizada. [MGT-CASH]
 
 | Período | CFO MUSD | CapEx total MUSD | FCF MUSD | SBC MUSD | Acciones medias A+V, millones | FCF/acción USD | (FCF-SBC)/acción USD |
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | 9M2025 | 238,694 | 178,710 | 59,984 | 100,756 | 224,252467 | 0,2675 | -0,1818 |
 | 9M2026 | 118,810 | 107,997 | 10,813 | 143,455 | 231,328459 | 0,0467 | -0,5734 |
 
@@ -859,13 +886,15 @@ Acciones millones, SBC y recompra MUSD, BPA y FCF/acción USD. FCF/acción usa a
 
 Las diferencias de acciones medias reflejan instrumentos dilutivos y pérdidas antidilutivas, no solo emisión. Falta puente por tipo de emisión/ejercicio y recompra neta.
 
-[Ver gráfica](HIMS-review.html#chart-dilution)
+![Acciones medias y a cierre](figures/dilution-01.svg)
+
+![SBC y recompras brutas identificadas](figures/dilution-02.svg)
 
 #### Evolución del BPA y FCF por acción
 
 FY2021–25. BPA GAAP publicado; FCF caja / media ponderada básica A+V. Distintas bases accionarias explícitas, no FCF diluido. Fuentes 10-K.
 
-[Ver gráfica](HIMS-review.html#chart-per_share)
+![BPA diluido GAAP y FCF por acción básica](figures/per_share.svg)
 
 ### 5.9. Banderas rojas contables
 
@@ -893,6 +922,7 @@ Equipo directivo: capacidad relevante y prueba pendiente
 Los currículos acreditan experiencia; el juicio sobre su utilidad para HIMS es del analista. Haber trabajado en una empresa conocida no demuestra por sí solo creación de valor en esta compañía.
 
 | Responsable | Hecho documentado | Evaluación y criterio para contrastarla |
+| --- | --- | --- |
 | Andrew Dudum, CEO y presidente | Cofundador de Hims; previamente cofundó Atomic. [H01]; [H02] | Aporta continuidad de producto y marca. La concentración de decisiones obliga a valorar disciplina de capital y mecanismos de contradicción. El criterio es caja y valor por acción, además de crecimiento. |
 | Yemi Okupe, CFO | Procede de finanzas de Uber, Braintree/PayPal y Google. [H02] | Experiencia pertinente en negocios de consumo y plataformas. Debe acreditarla en integración contable, liquidez, compromisos de adquisiciones, coste de financiación y dilución; la expansión de ingresos no basta. |
 | Mike Chi, COO | Ha dirigido crecimiento, marketing y actividad comercial en Hims; fue CMO de Zola. [H02] | Su perfil ayuda a unir captación y operación. La prueba es contribución después de marketing, calidad de servicio y coste por relación retenida, sin sustituirlos por ingresos por suscriptor. |
@@ -1002,6 +1032,7 @@ Retribución comparada y exposición económica de la dirección
 La tabla de remuneración corresponde a FY2025 y al valor contable de las concesiones, no a cobros ni al valor actual de la cartera. La participación existente tiene el corte del proxy de abril de 2026. Se excluyen opciones ejercitables y RSU adquiribles del capital emitido; se presentan aparte para no confundir propiedad y expectativa de cobro. La comparación usa las mismas acciones A+V emitidas para todos. [MGT-PAY] [MGT-OWN]
 
 | Ejecutivo | Salario USD | Acciones/opciones concedidas USD | Remuneración total USD | Acciones existentes atribuidas | Derechos adquiribles | Participación económica existente |
+| --- | --- | --- | --- | --- | --- | --- |
 | Dudum (CEO) | 494.792 | 21.635.352 | 22.958.907 | 17.906.177 | 5.864.160 | 7,749% |
 | Okupe (CFO) | 530.875 | 7.473.689 | 8.398.808 | 289.720 | 229.400 | 0,125% |
 | Elshenawy (CTO) | 375.000 | 57.216.276 | 60.869.746 | 0 | 282.597 | 0,000% |
@@ -1083,6 +1114,7 @@ La titularidad y el poder de voto citados tienen corte del 16 de abril de 2026: 
 El historial de ejecución muestra que, en los cinco ejercicios cerrados de 2021 a 2025, el EBITDA ajustado realizado superó el punto medio de la guía anual comunicada junto a los resultados Q4 del ejercicio previo. Esa es la referencia uniforme de esta tabla; no se presenta como la primera previsión formulada en toda la historia, pues el comunicado de marzo de 2021 ya elevaba una previsión anterior. Cada realizado corresponde al ejercicio indicado y a la definición no GAAP publicada. [H18–H23; MC13]
 
 | Ejercicio | Guía anual de referencia y fecha, MUSD | Punto medio, MUSD | Realizado, MUSD | Realizado menos punto medio, MUSD | Fuentes |
+| --- | --- | --- | --- | --- | --- |
 | 2021 | −45 a −35; 18/3/2021 | −40 | −30,079 | +9,921 | H18–H20 |
 | 2022 | −30 a −20; 22/2/2022 | −25 | −15,779 | +9,221 | H19–H20 |
 | 2023 | 20 a 30; 27/2/2023 | 25 | 49,515 | +24,515 | H20–H22 |
@@ -1111,7 +1143,7 @@ Desviación contra punto medio de guía inicial uniforme según expediente; no p
 
 Guía inicial frente a realizado; revisar guías intermedias.
 
-Figura SVG incluida en HIMS-review.html, en este mismo subepígrafe.
+![Guidance de la dirección frente a resultados realizados](figures/guidance_actual.svg)
 
 ### 6.7. Política de asignación de capital
 
@@ -1167,7 +1199,9 @@ MUSD; FCF ya deduce TODO CapEx. Crecimiento = total−proxy mantenimiento anteri
 
 Los usos son subconjuntos de los flujos reportados, no sumarlos de nuevo al FCF. No hay serie homogénea de recompras netas de emisión ni amortización por instrumento; ver tabla 6.7.
 
-[Ver gráfica](HIMS-review.html#chart-capital_allocation)
+![Usos identificados de capital](figures/capital_allocation-01.svg)
+
+![Flujos de caja y variación](figures/capital_allocation-02.svg)
 
 ## 7. Síntesis y análisis estratégico
 
@@ -1216,7 +1250,7 @@ Síntesis de evidencia previa, no ratings ni probabilidades.
 
 Cuadrantes y evidencia en tabla 7.5.
 
-Figura SVG incluida en HIMS-review.html, en este mismo subepígrafe.
+![Matriz gráfica DAFO — cuatro cuadrantes](figures/swot.svg)
 
 ### 7.6. Matriz CAME — corregir, afrontar, mantener y explotar
 
@@ -1235,7 +1269,7 @@ Acciones de evaluación, no se atribuyen a la dirección planes no anunciados.
 
 Propuestas del analista; estado y KPI en tabla 7.6.
 
-Figura SVG incluida en HIMS-review.html, en este mismo subepígrafe.
+![Matriz CAME — respuestas estratégicas](figures/came.svg)
 
 ### 7.7. Estrategia empresarial y objetivos
 
@@ -1260,6 +1294,7 @@ No tratar guía revisada como incumplimiento anual ni atribuir causalidad indivi
 ### 8.1. Motores de crecimiento
 
 | Motor | Evidencia actual y mecanismo | Papel en los escenarios y prueba siguiente |
+| --- | --- | --- |
 | Especialidades establecidas, Hers y personalización | Tratamientos recurrentes y venta cruzada pueden mejorar frecuencia y contribución; los márgenes por especialidad no se publican de forma completa. | Base: parte del crecimiento consolidado. Bull: repetición y captación más eficiente. Bear: menor contribución. Exigir cohortes comparables y beneficio tras prestación y marketing. |
 | Peso y GLP-1 | Demanda elevada y acceso a marcas, con presión de mezcla; el precio minorista compartido entre plataformas no prueba exclusividad ni margen mayorista. | La mezcla entra en el margen bruto agregado. La prueba es contribución por paciente, retención y condiciones del proveedor; no sumar otra prima por el mismo acceso. |
 | Hormonas y diagnóstico | Nuevas ofertas y activos de laboratorio pueden ampliar la relación clínica; un run-rate anunciado no es ingreso anual realizado y capacidad adquirida no es utilización. | Base: gastos e inversión dentro del presupuesto consolidado, sin ingreso adicional duplicado. Bull: utilización y ventas reales. Bear: costes previos a la adopción. Medir contribución, utilización y capital. |
@@ -1347,7 +1382,11 @@ Criterios analíticos, no alertas automatizadas ni probabilidades.
 
 Suscriptores no son pacientes únicos ni churn; ARPU online y total tienen bases diferentes; Q3 2026 ARPU 105 USD incluye compras no suscritas. CAC/LTV homogéneos no publicados.
 
-[Ver gráfica](HIMS-review.html#chart-operating_kpis)
+![Suscriptores a cierre de ejercicio](figures/operating_kpis-01.svg)
+
+![Ingresos mensuales por suscriptor: definiciones separadas](figures/operating_kpis-02.svg)
+
+![Suscriptores recientes (trimestres disponibles)](figures/operating_kpis-03.svg)
 
 ## 9. Proyecciones financieras y valoración
 
@@ -1443,6 +1482,7 @@ Bear: parámetros por ejercicio
 
 
 | Año | Crecimiento | Margen antes ajuste | CapEx/ventas | SBC/ventas | SBC cap./ventas |
+| --- | --- | --- | --- | --- | --- |
 | 2027 | 0,06 | -0,04 | 0,04 | 0,07 | 0,003 |
 | 2028 | 0,04 | -0,01 | 0,038 | 0,07 | 0,003 |
 | 2029 | 0,03 | 0,01 | 0,036 | 0,065 | 0,003 |
@@ -1454,6 +1494,7 @@ Ventas de partida FY2026: 3130. Factor ΔWC: 0,15. Mantenimiento/ventas: 0,03. E
 
 
 | Año | Ventas | EBIT | Impuesto operativo | D&A | ΔWC |
+| --- | --- | --- | --- | --- | --- |
 | 2027 | 3.317,8 | -162,712 | 0 | 164,045 | 28,17 |
 | 2028 | 3.450,512 | -49,50512 | 0 | 152,581264 | 19,9068 |
 | 2029 | 3.554,02736 | 35,540274 | 8,885068 | 133,609657 | 15,527304 |
@@ -1463,6 +1504,7 @@ Ventas de partida FY2026: 3130. Factor ΔWC: 0,15. Mantenimiento/ventas: 0,03. E
 
 
 | Año | CapEx total | Mantenimiento | SBC capitalizada | FCFF económico | IDC normalizado |
+| --- | --- | --- | --- | --- | --- |
 | 2027 | 132,712 | 99,534 | 9,9534 | -169,5024 | -136,3244 |
 | 2028 | 131,119456 | 103,51536 | 10,351536 | -58,301648 | -30,697552 |
 | 2029 | 127,944985 | 106,620821 | 10,662082 | 6,130491 | 27,454655 |
@@ -1476,6 +1518,7 @@ Base: parámetros por ejercicio
 
 
 | Año | Crecimiento | Margen antes ajuste | CapEx/ventas | SBC/ventas | SBC cap./ventas |
+| --- | --- | --- | --- | --- | --- |
 | 2027 | 0,18 | -0,03 | 0,06 | 0,06 | 0,003 |
 | 2028 | 0,16 | 0,005 | 0,055 | 0,055 | 0,0025 |
 | 2029 | 0,14 | 0,035 | 0,05 | 0,05 | 0,002 |
@@ -1487,6 +1530,7 @@ Ventas de partida FY2026: 3140. Factor ΔWC: 0,075. Mantenimiento/ventas: 0,03. 
 
 
 | Año | Ventas | EBIT | Impuesto operativo | D&A | ΔWC |
+| --- | --- | --- | --- | --- | --- |
 | 2027 | 3.705,2 | -111,156 | 0 | 171,793 | 42,39 |
 | 2028 | 4.298,032 | 21,49016 | 5,37254 | 171,226704 | 44,4624 |
 | 2029 | 4.899,75648 | 171,491477 | 42,872869 | 165,907156 | 45,129336 |
@@ -1496,6 +1540,7 @@ Ventas de partida FY2026: 3140. Factor ΔWC: 0,075. Mantenimiento/ventas: 0,03. 
 
 
 | Año | CapEx total | Mantenimiento | SBC capitalizada | FCFF económico | IDC normalizado |
+| --- | --- | --- | --- | --- | --- |
 | 2027 | 222,312 | 111,156 | 11,1156 | -215,1806 | -104,0246 |
 | 2028 | 236,39176 | 128,94096 | 10,74508 | -104,254916 | 3,195884 |
 | 2029 | 244,987824 | 146,992694 | 9,799513 | -5,39091 | 92,60422 |
@@ -1509,6 +1554,7 @@ Bull: parámetros por ejercicio
 
 
 | Año | Crecimiento | Margen antes ajuste | CapEx/ventas | SBC/ventas | SBC cap./ventas |
+| --- | --- | --- | --- | --- | --- |
 | 2027 | 0,28 | -0,01 | 0,07 | 0,055 | 0,003 |
 | 2028 | 0,24 | 0,03 | 0,065 | 0,048 | 0,0025 |
 | 2029 | 0,22 | 0,065 | 0,06 | 0,042 | 0,002 |
@@ -1520,6 +1566,7 @@ Ventas de partida FY2026: 3150. Factor ΔWC: 0,03. Mantenimiento/ventas: 0,03. E
 
 
 | Año | Ventas | EBIT | Impuesto operativo | D&A | ΔWC |
+| --- | --- | --- | --- | --- | --- |
 | 2027 | 4.032 | -40,32 | 0 | 178,329 | 26,46 |
 | 2028 | 4.999,68 | 149,9904 | 37,4976 | 186,66296 | 29,0304 |
 | 2029 | 6.099,6096 | 396,474624 | 99,118656 | 194,70363 | 32,997888 |
@@ -1529,6 +1576,7 @@ Ventas de partida FY2026: 3150. Factor ΔWC: 0,03. Mantenimiento/ventas: 0,03. E
 
 
 | Año | CapEx total | Mantenimiento | SBC capitalizada | FCFF económico | IDC normalizado |
+| --- | --- | --- | --- | --- | --- |
 | 2027 | 282,24 | 120,96 | 12,096 | -182,787 | -21,507 |
 | 2028 | 324,9792 | 149,9904 | 12,4992 | -67,35304 | 107,63576 |
 | 2029 | 365,976576 | 182,988288 | 12,199219 | 80,885915 | 263,874203 |
@@ -1586,7 +1634,11 @@ MUSD y millones de acciones. FCFF económico, no CFO ni cash FCF contable. Las a
 
 Tres paneles: ingresos, margen EBIT y FCFF económico de escenarios congelados QA11 (Bear continuidad). FCFF no FCF caja reportado. Las trayectorias dependen de financiación, margen, inversión y dilución; no son probabilidades.
 
-Figura SVG incluida en HIMS-review.html, en este mismo subepígrafe.
+![Proyección de ingresos, márgenes y FCF por escenario a cinco años — panel 1](figures/scenario_fundamentals-01.svg)
+
+![Margen EBIT proyectado](figures/scenario_fundamentals-02.svg)
+
+![FCFF económico tras toda inversión](figures/scenario_fundamentals-03.svg)
 
 ### 9.3. Necesidades de inversión y financiación
 
@@ -1619,6 +1671,7 @@ Bear: puente anual de capital
 
 
 | Año | Caja final | Deuda final | Acciones finales | Caja obligaciones | Remuneración caja |
+| --- | --- | --- | --- | --- | --- |
 | 2026 | 570,944077 | 1.402,5 | 245,19579 | 65,876923 | 29,4 |
 | 2027 | 200 | 1.402,5 | 288,412099 | 466,359077 | 96,87976 |
 | 2028 | 283,291724 | 1.402,5 | 308,892161 | 55,536 | 100,75495 |
@@ -1629,6 +1682,7 @@ Bear: puente anual de capital
 
 
 | Año | Equity bruto | Comisión equity | Acciones rescate | Acciones vendedores | Acciones empleados |
+| --- | --- | --- | --- | --- | --- |
 | 2026 | 0 | 0 | 0 | 6,387692 | 4,41 |
 | 2027 | 113,040275 | 3,391208 | 15,072037 | 13,612308 | 14,531964 |
 | 2028 | 40,251148 | 1,207534 | 5,36682 | 0 | 15,113243 |
@@ -1643,6 +1697,7 @@ Base: puente anual de capital
 
 
 | Año | Caja final | Deuda final | Acciones finales | Caja obligaciones | Remuneración caja |
+| --- | --- | --- | --- | --- | --- |
 | 2026 | 556,187154 | 1.402,5 | 237,126098 | 129,753846 | 27,28 |
 | 2027 | 200 | 1.730,47247 | 246,463202 | 602,482154 | 93,37104 |
 | 2028 | 200 | 1.760,840106 | 256,348676 | 55,536 | 98,854736 |
@@ -1653,6 +1708,7 @@ Base: puente anual de capital
 
 
 | Año | Deuda nueva bruta | Comisiones | Deuda nueva amortizada | Principal antiguo pagado | Acciones empleados |
+| --- | --- | --- | --- | --- | --- |
 | 2026 | 0 | 0 | 0 | 0 | 2,728 |
 | 2027 | 327,97247 | 6,559449 | 0 | 0 | 9,337104 |
 | 2028 | 56,669388 | 1,133388 | 26,301752 | 0 | 9,885474 |
@@ -1667,6 +1723,7 @@ Bull: puente anual de capital
 
 
 | Año | Caja final | Deuda final | Acciones finales | Caja obligaciones | Remuneración caja |
+| --- | --- | --- | --- | --- | --- |
 | 2026 | 615,267154 | 1.402,5 | 235,910098 | 129,753846 | 25,2 |
 | 2027 | 200 | 1.631,996794 | 241,522642 | 602,482154 | 93,5424 |
 | 2028 | 200 | 1.614,603247 | 247,582254 | 55,536 | 100,993536 |
@@ -1677,6 +1734,7 @@ Bull: puente anual de capital
 
 
 | Año | Deuda nueva bruta | Comisiones | Deuda nueva amortizada | Principal antiguo pagado | Acciones empleados |
+| --- | --- | --- | --- | --- | --- |
 | 2026 | 0 | 0 | 0 | 0 | 1,512 |
 | 2027 | 229,496794 | 4,589936 | 0 | 0 | 5,612544 |
 | 2028 | 56,669388 | 1,133388 | 74,062935 | 0 | 6,059612 |
@@ -1696,6 +1754,7 @@ Ledger mensual del Bear: los meses completos
 Los63meses se reproducen sin interpolar saldos; apertura en octubre2026, último mes diciembre2031. Son saldos después de pagos y operaciones. El detalle de conceptos está en el CSV; Base/Bull tienen sus propios CSV mensuales públicos.
 
 | Mes | Caja cierre | Deuda cierre | Acciones cierre | Equity bruto | Caja obligaciones |
+| --- | --- | --- | --- | --- | --- |
 | 2026-10-31 | 687,087667 | 1.402,5 | 235,868098 | 0 | 0 |
 | 2026-11-30 | 661,954333 | 1.402,5 | 237,338098 | 0 | 0 |
 | 2026-12-31 | 570,944077 | 1.402,5 | 245,19579 | 0 | 65,876923 |
@@ -1723,6 +1782,7 @@ Los63meses se reproducen sin interpolar saldos; apertura en octubre2026, último
 | 2028-10-31 | 266,46659 | 1.402,5 | 306,373287 | 0 | 0 |
 
 | Mes | Caja cierre | Deuda cierre | Acciones cierre | Equity bruto | Caja obligaciones |
+| --- | --- | --- | --- | --- | --- |
 | 2028-11-30 | 274,868654 | 1.402,5 | 307,632724 | 0 | 0 |
 | 2028-12-31 | 283,291724 | 1.402,5 | 308,892161 | 0 | 0 |
 | 2029-01-31 | 296,417463 | 1.402,5 | 310,10053 | 0 | 0 |
@@ -1750,6 +1810,7 @@ Los63meses se reproducen sin interpolar saldos; apertura en octubre2026, último
 | 2030-11-30 | 200 | 706,944401 | 382,360758 | 0 | 0 |
 
 | Mes | Caja cierre | Deuda cierre | Acciones cierre | Equity bruto | Caja obligaciones |
+| --- | --- | --- | --- | --- | --- |
 | 2030-12-31 | 200 | 693,268967 | 383,513862 | 0 | 0 |
 | 2031-01-31 | 200 | 676,884675 | 384,701559 | 0 | 0 |
 | 2031-02-28 | 200 | 660,397981 | 385,889256 | 0 | 0 |
@@ -1800,6 +1861,7 @@ La revisión de TDOC, LFMD, GDRX y DOCS conserva diferencias de negocio, periodo
 Cómo se llega a aproximadamente 17 veces
 
 | Puente del múltiplo central | Veces |
+| --- | --- |
 | Media histórica normalizada | 48,36 |
 | Ajuste de madurez y duración: factor explícito de 0,50 | -24,18 |
 | Ajuste por inversión de crecimiento: factor de realización de caja 0,70294 | -7,18 |
@@ -1818,6 +1880,7 @@ FCF histórico normalizado=EBIT−max(EBIT,0)×25%+D&A−mantenimiento normaliza
 
 
 | Año | EBIT | Impuesto normalizado | Mantenimiento | ΔWC | SBC capitalizada |
+| --- | --- | --- | --- | --- | --- |
 | 2021 | -115,042 | 0 | 5,007 | -0,475 | No divulgado |
 | 2022 | -68,697 | 0 | 7,247 | -3,203 | No divulgado |
 | 2023 | -29,453 | 0 | 15,272 | -13,218 | 1,7 |
@@ -1827,6 +1890,7 @@ FCF histórico normalizado=EBIT−max(EBIT,0)×25%+D&A−mantenimiento normaliza
 
 
 | Año | D&A | FCF normalizado | EV histórico | EV/FCF | Criterio |
+| --- | --- | --- | --- | --- | --- |
 | 2021 | 4,075 | N/D | 1094.113508 | No aplicable | Solo denominador positivo con SBC conocida |
 | 2022 | 7,474 | N/D | 1156.40689 | No aplicable | Solo denominador positivo con SBC conocida |
 | 2023 | 9,515 | -23.692 | 1679.006513 | No aplicable | Solo denominador positivo con SBC conocida |
@@ -1840,6 +1904,7 @@ La política terminal parte de μ−σ en Bear, μ en Base y μ+σ en Bull. Fact
 
 
 | Escenario | Ancla | Factor | FCFF/IDC | M inicial | M aplicado |
+| --- | --- | --- | --- | --- | --- |
 | Bear | 44,069283 | 0,35 | 0,791105 | 12,202198 | 12,202198 |
 | Base | 48,35751 | 0,5 | 0,702941 | 16,996235 | 16,996235 |
 | Bull | 52,645738 | 0,75 | 0,777132 | 30,684527 | 16,996235 |
@@ -1868,7 +1933,7 @@ MUSD salvo precio, BPA y múltiplos. PER histórico = precio cierre / BPA diluid
 
 Faltan múltiplos actuales y pares comparables. No conectar N/M como cero.
 
-Figura SVG incluida en HIMS-review.html, en este mismo subepígrafe.
+![Múltiplos históricos, actuales y comparables](figures/historical_multiples.svg)
 
 ### 9.5. Valoración por múltiplos
 
@@ -1883,6 +1948,7 @@ El literal de la plantilla del curso incluye interés e impuesto contable. Trasl
 El mantenimiento proyectado es el menor entre cash CapEx y el 3% de ventas. En historia se limita el proxy de la plantilla al total de cash CapEx. La separación mantenimiento/crecimiento no está divulgada de forma completa. La banda de mapeo de PPE/software se conserva; no se presupone que toda inversión calificada hoy como expansión lo sea para siempre.
 
 | Puente central a 2031 | MUSD, salvo precio |
+| --- | --- |
 | EBIT después de remuneración | 482,92 |
 | Menos impuesto operativo | -120,73 |
 | Más D&A, menos mantenimiento, circulante y SBC capitalizada | -57,38 |
@@ -1914,6 +1980,7 @@ Es valoración intrínseca, no valor razonable con volatilidad y plazo. Las opci
 
 
 | Escenario | EV | Deuda neta | Equity antes opciones y convertible | Acciones ordinarias | Precio |
+| --- | --- | --- | --- | --- | --- |
 | Bear | 1.101,221968 | 489,75614 | 611,465828 | 397,766229 | 1,537249 |
 | Base | 5.180,67412 | 1.162,923071 | 4.017,75105 | 286,998416 | 13,765476 |
 | Bull | 13.173,490584 | 224,965533 | 12.948,525051 | 267,01766 | 46,434039 |
@@ -1955,6 +2022,7 @@ En2038 la amortización adquirida es cero; FCFF2038 surge de esas mismas ratios 
 
 
 | Año | Ventas | NOPAT | Amortización adquirida | CapEx | FCFF |
+| --- | --- | --- | --- | --- | --- |
 | 2032 | 3.845,876979 | 115,676309 | 20 | 134,605694 | 78,214383 |
 | 2033 | 3.922,794518 | 118,289836 | 20 | 137,297808 | 79,67867 |
 | 2034 | 4.001,250409 | 120,955632 | 20 | 140,043764 | 81,172244 |
@@ -1965,6 +2033,7 @@ En2038 la amortización adquirida es cero; FCFF2038 surge de esas mismas ratios 
 
 
 | WACC | g | PV explícito | PV perpetuidad | EV | Precio |
+| --- | --- | --- | --- | --- | --- |
 | 0,1 | 0,01 | 367,03529 | 519,58269 | 886,61798 | 0,997726 |
 | 0,1 | 0,02 | 352,901076 | 581,770021 | 934,671097 | 1,118534 |
 | 0,1 | 0,03 | 337,969914 | 658,483763 | 996,453677 | 1,273858 |
@@ -1989,6 +2058,7 @@ Base: transición explícita del DCF central
 
 
 | Año | Crecimiento | Ventas | NOPAT | Reinversión neta | FCFF |
+| --- | --- | --- | --- | --- | --- |
 | 2032 | 0,086 | 6.555,638982 | 393,338339 | 143,266953 | 250,071385 |
 | 2033 | 0,072 | 7.027,644989 | 421,658699 | 134,951882 | 286,706817 |
 | 2034 | 0,058 | 7.435,248398 | 446,114904 | 123,068242 | 323,046662 |
@@ -2000,6 +2070,7 @@ Bull: transición explícita del DCF central
 
 
 | Año | Crecimiento | Ventas | NOPAT | Reinversión neta | FCFF |
+| --- | --- | --- | --- | --- | --- |
 | 2032 | 0,15 | 9.932,604273 | 968,428917 | 256,904644 | 711,524272 |
 | 2033 | 0,12 | 11.124,516785 | 1.084,640387 | 266,642419 | 817,997967 |
 | 2034 | 0,09 | 12.125,723296 | 1.182,258021 | 267,651284 | 914,606737 |
@@ -2009,6 +2080,7 @@ Bull: transición explícita del DCF central
 
 
 | Escenario | PV transición | PV perpetuidad | EV2031 | Deuda neta | Precio2031 |
+| --- | --- | --- | --- | --- | --- |
 | Base | 1.130,355896 | 2.531,118204 | 3.661,4741 | 1.162,923071 | 8,610842 |
 | Bull | 3.165,100233 | 6.810,567958 | 9.975,668191 | 224,965533 | 35,344837 |
 
@@ -2045,6 +2117,7 @@ Valores a 31/12/2031, NO valores presentes a 04/12/2026. FCFF y valor en MUSD; p
 El central es una trayectoria conjunta conservadora respecto al alcista, pero exige mejoras sustanciales sobre el presente. Parte del punto medio de guidance FY2026, 3.140, y modera el crecimiento anual del 18% en 2027 al 10% en 2031. El EBIT avanza desde -3% a 8%. La reducción de G&A exige desaparición de costes finitos y escala; no se presupone que todo ajuste de EBITDA desaparezca. El alcista parte de 3.150, crece del 28% al 18% y llega al 13% de EBIT. No se asigna a estas trayectorias una frecuencia estadística. Guidance [CALL]; Hipótesis anuales [MODEL]
 
 | Hipótesis o resultado en 2031 | Bajista condicionado | Central | Alcista |
+| --- | --- | --- | --- |
 | Ingresos | 3.770,5 | 6.036,5 | 8.637,0 |
 | Crecimiento anualizado 2026-2031 | 3,8% | 14,0% | 22,4% |
 | Crecimiento del último año | 3% | 10% | 18% |
@@ -2108,19 +2181,19 @@ USD. CAGR=(precio objetivo/precio referencia)^(1/años)−1; 1853/365,25 años. 
 
 CAGR en tabla 9.8; no cotización actual.
 
-Figura SVG incluida en HIMS-review.html, en este mismo subepígrafe.
+![Precios objetivo y CAGR de los escenarios bajista, central y alcista](figures/scenario_targets.svg)
 
 #### Trayectorias ilustrativas del precio por escenario
 
 Modelo QA11; tramos equidistantes del horizonte, no ejercicios reales.
 
-Figura SVG incluida en HIMS-review.html, en este mismo subepígrafe.
+![Trayectorias ilustrativas del precio por escenario](figures/scenario_paths.svg)
 
 #### Rentabilidad acumulada por escenario
 
 Retorno de precio desde referencia 04/12/2026; no total return.
 
-Figura SVG incluida en HIMS-review.html, en este mismo subepígrafe.
+![Rentabilidad acumulada por escenario](figures/scenario_total_return.svg)
 
 ### 9.9. Margen de seguridad y precios de entrada
 
@@ -2130,6 +2203,7 @@ CAGR=(precio final/precio referencia)^(1/años)−1. Precio de entrada para reto
 
 
 | Escenario | P10 | P12 | P15 | P20 |
+| --- | --- | --- | --- | --- |
 | Bear | 0,947871 | 0,865067 | 0,756501 | 0,609592 |
 | Base | 8,487823 | 7,746339 | 6,774179 | 5,458659 |
 | Bull | 28,631331 | 26,130141 | 22,850826 | 18,413282 |
@@ -2148,13 +2222,13 @@ USD. Se define margen respecto al precio de entrada P15, no descuento a valor in
 
 Fórmula y resultados en 9.9.
 
-Figura SVG incluida en HIMS-review.html, en este mismo subepígrafe.
+![Precio de referencia frente al precio de entrada para obtener un 15 % anual](figures/entry_price.svg)
 
 ### 9.10. Análisis de sensibilidad
 
 Figura 3. Sensibilidad de la valoración central a madurez y reinversión
 
-[Ver gráfica preservada](HIMS-review.html#qa12-figure-3)
+![Figura 3. Sensibilidad de la valoración central a madurez y reinversión](figures/qa12-figure-3.svg)
 
 Derecho convertible y cobertura del alcista
 
@@ -2166,6 +2240,7 @@ Sensibilidades y condiciones de continuidad
 
 
 | Caso | Estado | Precio2031 | Equity bruto | Acciones rescate | Fallo |
+| --- | --- | --- | --- | --- | --- |
 | JOINT_MARKET_5 | UNFUNDED_PATH_NOT_AUTOMATIC_ZERO | N/D | 34,965641 | 9,324171 | 2027-09-01 |
 | JOINT_MARKET_7.5 | UNFUNDED_PATH_NOT_AUTOMATIC_ZERO | N/D | 75,543936 | 13,430033 | 2027-12-01 |
 | JOINT_MARKET_10 | CONDITIONAL_CONTINUATION | 1,537249 | 500,421567 | 66,722876 | N/D |
@@ -2193,6 +2268,7 @@ Sensibilidades y condiciones de continuidad
 | EUC_OBLIGATION_1 | CONDITIONAL_CONTINUATION | 1,537249 | 500,421567 | 66,722876 | N/D |
 
 | Caso | Estado | Precio2031 | Equity bruto | Acciones rescate | Fallo |
+| --- | --- | --- | --- | --- | --- |
 | EUC_OBLIGATION_1.1 | UNFUNDED_PATH_NOT_AUTOMATIC_ZERO | N/D | 72,332124 | 9,644283 | 2027-12-01 |
 | EUC_OBLIGATION_1.2 | UNFUNDED_PATH_NOT_AUTOMATIC_ZERO | N/D | 120,995485 | 16,132731 | 2027-12-01 |
 | MAINTENANCE_0.025 | CONDITIONAL_CONTINUATION | 1,537249 | 500,421567 | 66,722876 | N/D |
@@ -2305,7 +2381,13 @@ Conserva DCF Bear y sensibilidades de continuidad. Añade 27 celdas estáticas I
 
 Se preserva panel 3×3 DCF Bear; 27 celdas IDC estáticas ±20% del flujo y múltiplo, bisección derechos y centro QA11 conservado. No se recalculan rutas de capital ni cuadrículas DCF Base/Bull.
 
-[Ver gráfica](HIMS-review.html#chart-valuation_sensitivity)
+![Sensibilidad de la valoración a las hipótesis y al múltiplo de salida — panel 1](figures/valuation_sensitivity-01.svg)
+
+![Bear sensibilidad estática IDC](figures/valuation_sensitivity-02.svg)
+
+![Base sensibilidad estática IDC](figures/valuation_sensitivity-03.svg)
+
+![Bull sensibilidad estática IDC](figures/valuation_sensitivity-04.svg)
 
 ### 9.11. Alfa histórico y rentabilidad relativa
 
@@ -2325,13 +2407,15 @@ OLS de retornos totales mensuales redondeados, BIL como proxy libre de riesgo. A
 
 Reinversión de rentabilidades mensuales totales; 60 meses HIMS/SPY, 58 XLV, base 100 en noviembre 2021. No completar XLV con ceros. Fuente y reproducción en alpha_monthly_inputs.json y alpha_results.json; verificación independiente pendiente.
 
-[Ver gráfica](HIMS-review.html#chart-relative_total_return)
+![Índice de riqueza total, inicio = 100](figures/relative_total_return.svg)
 
 #### Evolución histórica del alfa y la beta
 
 OLS móvil con 36 observaciones mensuales y BIL proxy. Ventanas solapadas, alfa anualizado aritmético; no señales independientes ni prueba de estabilidad.
 
-[Ver gráfica](HIMS-review.html#chart-rolling_alpha_beta)
+![Alfa Jensen móvil 36 meses frente a SPY](figures/rolling_alpha_beta-01.svg)
+
+![Beta móvil 36 meses frente a SPY](figures/rolling_alpha_beta-02.svg)
 
 ### 9.12. Fuentes de alfa potencial
 
@@ -2353,12 +2437,14 @@ La divergencia investigable es que un crecimiento consolidado elevado no necesar
 Cálculos y alcance de las comparaciones de precio
 
 | ID | Naturaleza, dato y cálculo | Fuente, periodo y límite |
+| --- | --- | --- |
 | MC08 | Hims39USDprimer mes/149posteriores; Ro39inicial/149mensual o74mensual equivalente de prepago anual: precios publicados. | H07–H08, observados8/12/2026. Cuotas separadas de medicación; sin convertirlos en ticket medio, margen o ingreso reconocido. |
 | MC09 | Amazon39USDmensajería/59vídeo: precios publicados por consulta. | H09, modalidad cash-pay puntual; no mensualidad, medicación y autorización previa excluidas. |
 
 Cálculos y datos del análisis directivo
 
 | ID | Naturaleza, dato y cálculo | Fuente, periodo y límite |
+| --- | --- | --- |
 | MC01 | Observado: pesos 60%/40%; cumplimiento publicado 91,54%/97,00%. Calculado: 0,60×91,54% + 0,40×97,00% = 93,724%, redondeado 93,72%. | H01, pp.40–41, bonus FY2025. Los porcentajes de cumplimiento son los publicados; no equivalen a dividir sin más ventas reales entre objetivo porque existe una curva de pago. |
 | MC02 | Observado en USD: salario 494.792; acciones 10.635.352; opciones 11.000.000; incentivo 585.763; otros 243.000. Suma = 22.958.907. Proporción acciones/opciones = (10.635.352+11.000.000)/22.958.907 = 94,2351%, redondeado 94,24%. | H01, p.48, Summary Compensation Table FY2025. Valor de concesión, no efectivo recibido ni valor actual de las acciones. |
 | MC03 | Anualización en MUSD: caja = 0,05 consejero + 3,5 asesoría + 5 publicidad = 8,55. Con vídeos opcionales: 8,55+1 = 9,55. Acciones 0,25 separadas. | H05, Item5.02. No gasto real del ejercicio, ni todo ingreso personal de Huberman, ni obligación irrevocable por toda la duración. Las cifras de consejero tienen prorrateo inicial. |
@@ -2512,6 +2598,7 @@ Resultado reproducido
 
 
 | Escenario | Precio 2031 USD | CAGR decimal | Entrada para 15% USD |
+| --- | --- | --- | --- |
 | Bear | 1,537249 | -0,36066 | 0,756501 |
 | Base | 13,765476 | -0,015098 | 6,774179 |
 | Bull | 46,434039 | 0,251634 | 22,850826 |
@@ -2575,6 +2662,7 @@ Comprobaciones aritméticas de autor sobre cifras extraídas y redondeadas, no c
 Las valoraciones cualitativas siguientes son juicios del analista, no probabilidades calibradas. Un efecto ya observado se distingue de la incertidumbre sobre su persistencia o resolución.
 
 | Riesgo material | Probabilidad cualitativa / severidad | Señal de alerta y efecto sobre la valoración |
+| --- | --- | --- |
 | Mezcla de GLP-1 y suministro | Presión ya observada; persistencia relevante. Severidad alta. | Menor contribución por paciente o restricción vinculante: revisar margen, crecimiento y capital; no aplicar dos penalizaciones al mismo efecto. |
 | Captación y recurrencia | Deterioro posible; falta información de cohortes actuales para estimar persistencia. Severidad alta. | Crecimiento que exige más captación y reduce contribución tras prestación: retirar ahorro comercial. ARPU y bajas netas no sustituyen cohortes. |
 | Regulación, litigios, privacidad y seguridad clínica | Exposición acreditada; resultado procesal o clínico no estimable. Severidad potencial alta. | Remedio efectivo, incidente relevante o pago superior al presupuesto: ajustar operación y caja según evidencia; distinguir alegación, decisión y efecto observado. |
@@ -2625,6 +2713,7 @@ Recuperación conservadora=caja en la interrupción+75%×cuentas a cobrar427,847
 
 
 | Política | Suelo caja | Interrupción | Activos recuperables | Claims proxy | Equity residual |
+| --- | --- | --- | --- | --- | --- |
 | net_stock_settlement | 0 | 2027-08-31 | 632,380589 | 2.656,813462 | 0 |
 | net_stock_settlement | 200 | 2027-06-01 | 862,880614 | 2.854,565308 | 0 |
 | economic_neutralization | 0 | 2027-06-30 | 622,121397 | 2.719,313462 | 0 |
@@ -2692,6 +2781,7 @@ Fuentes y evidencia reproducible
 Los documentos de consulta se agrupan por función en «Documentación oficial», al inicio de esta página. Cada copia conserva la identidad y periodo del original; los PDF creados a partir de HTML se identifican como derivados. Las referencias entre corchetes identifican las fuentes citadas. El modelo, sus inputs, fórmulas, resultados intermedios y registro numérico están disponibles públicamente en los enlaces de evidencia de la tesis. Las fuentes oficiales se distinguen de los cálculos del analista. [MODEL-QA11] [NUMERIC-REGISTER]
 
 | Grupo | Documentos principales | Consulta archivada |
+| --- | --- | --- |
 | Estados financieros y resultados | 10-K FY2025 [A25]; 10-Q Q1 [Q1], Q2 [Q2] y Q3 FY2026 [Q3] | Anual FY2025; Q3 FY2026; periodos anteriores en «Documentación oficial». |
 | Llamadas y lanzamientos | Call Q3 FY2026 [CALL]; Peptides+ 18/11/2026 [PEPTIDES] | Transcripción Q3 [CALL]; Peptides+ PDF derivado. |
 | Gobierno y financiación | Proxy 2026 [PROXY]; contratos de crédito y RPA citados en 10-Q [Q3]; Eucalyptus y sus enmiendas [EUC] | Proxy; cadena contractual y anexos en «Documentación oficial». |
