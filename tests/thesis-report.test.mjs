@@ -8,7 +8,7 @@ const published=JSON.parse(readFileSync(new URL("../data/thesis-reports.json",im
 const allowed=new Set(theses.records.map(r=>r.ticker));
 const full=verifyFullReports(published,allowed);
 
-test("HIMS QA10 retains exact dated economics, three original figures and ten source tables",async()=>{
+test("HIMS QA11 separates conditional continuity from total-loss stress and preserves dated economics",async()=>{
  const {verifyPublicTheses,valuationHorizonYears}=await import("../src/public-theses.mjs");
  const row=theses.records.find(r=>r.ticker==="HIMS"),report=full.get("HIMS");
  verifyPublicTheses(theses);
@@ -17,12 +17,21 @@ test("HIMS QA10 retains exact dated economics, three original figures and ten so
  const years=1853/365.25;
  assert.equal(valuationHorizonYears(row),years);
  assert.equal(valuationHorizonYears(theses.records.find(r=>r.ticker==="MSFT")),5);
- assert.equal(row.bearTarget,0);assert.equal(row.bearCagr,-100);
+ assert.equal(row.bearTarget,1.5372492262158297);assert.equal(row.bearCagr,-36.06595228381334);
+ assert.ok(row.bearTarget>0&&row.bearTarget<row.baseTarget);
+ assert.ok(Math.abs((Math.pow(row.bearTarget/row.referencePrice,1/years)-1)*100-row.bearCagr)<1e-12);
  assert.equal(row.baseTarget,13.765475921153598);assert.equal(row.bullTarget,46.43403937520034);
  assert.ok(Math.abs((Math.pow(row.baseTarget/row.referencePrice,1/years)-1)*100-row.baseCagr)<1e-12);
  assert.ok(Math.abs((Math.pow(row.bullTarget/row.referencePrice,1/years)-1)*100-row.bullCagr)<1e-12);
  assert.equal(row.priceFor15,row.baseTarget/Math.pow(1.15,years));
  const html=renderThesisReport(row,report);
+ assert.match(report.version,/QA11/);
+ assert.match(report.source_text,/Bajista de continuidad condicionada/);
+ assert.match(report.source_text,/Estrés separado: reestructuración sin financiación/);
+ assert.match(report.source_text,/pérdida total \(-100%\)/);
+ assert.match(report.source_text,/ruta sin financiación suficiente, no un precio automático de cero/);
+ assert.match(report.source_text,/\[MODEL-QA11\]/);
+ assert.doesNotMatch(report.source_text,/\| Bajista: sin nueva financiación y con reestructuración definida \|/);
  assert.equal((html.match(/thesis-source-semantic-table/g)||[]).length,10);
  assert.equal((html.match(/class="thesis-restored-svg"/g)||[]).length,3);
  assert.equal((html.match(/class="thesis-restored-figure"/g)||[]).length,3);

@@ -1,0 +1,203 @@
+name: MIDAS HIMS candidate PDF (no publication)
+
+# Temporary reviewer artifact only. Remove this workflow before final merge.
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+    paths:
+      - .github/workflows/hims-candidate-preview.yml
+      - data/public-theses.json
+      - data/thesis-reports.json
+      - tests/private-theses.test.mjs
+      - tests/thesis-report.test.mjs
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hims-candidate-preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  candidate-pdf:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the production PDF dependency
+        run: python3 -m pip install --disable-pip-version-check 'reportlab>=4.2,<5'
+      - name: Build candidate and proposed-release copies with the exact production renderer
+        env:
+          CANDIDATE_COMMIT: ${{ github.event.pull_request.head.sha }}
+          CANDIDATE_PR: ${{ github.event.pull_request.number }}
+        run: |
+          python3 - <<'PY'
+          import ast
+          import hashlib
+          import importlib.util
+          import json
+          import os
+          from pathlib import Path
+          import shutil
+          import subprocess
+
+          root = Path.cwd()
+          temp = Path(os.environ['RUNNER_TEMP']) / 'hims-candidate-preview'
+          copy = temp / 'repo'
+          out = temp / 'artifact'
+          out.mkdir(parents=True)
+          digest = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+          protected = [
+              root/'data/public-theses.json', root/'data/thesis-reports.json',
+              root/'scripts/build_thesis_pdfs.py', root/'.github/workflows/pages.yml',
+          ]
+          original_hashes = {str(p.relative_to(root)): digest(p) for p in protected}
+          original_reports = json.loads(protected[1].read_text())
+          original_report = next(r for r in original_reports['reports'] if r['ticker']=='HIMS')
+          assert original_report['publication_gate']=='pending', 'Real candidate must remain unapproved'
+          assert 'QA11' in original_report['version']
+          assert 'candidata' in original_report['version'].lower()
+          original_catalog = json.loads(protected[0].read_text())
+          original_row = next(r for r in original_catalog['records'] if r['ticker']=='HIMS')
+          assert 'CANDIDATA' in original_row['thesisStatus']
+          assert 0 < original_row['bearTarget'] < original_row['baseTarget']
+          chrome = next((p for n in ('google-chrome','google-chrome-stable','chromium','chromium-browser')
+                         if (p:=shutil.which(n))), None)
+          assert chrome, 'Hosted runner has no Chromium/Chrome: do not substitute the renderer'
+          chrome_version = subprocess.run([chrome,'--version'],check=True,capture_output=True,text=True).stdout.strip()
+
+          shutil.copytree(root, copy, ignore=shutil.ignore_patterns('.git','node_modules','dist','__pycache__'))
+          data = copy/'data'
+          reports_path = data/'thesis-reports.json'
+          reports = json.loads(reports_path.read_text())
+          preview = next(r for r in reports['reports'] if r['ticker']=='HIMS')
+          # Renderer switch in an isolated temporary copy, not a gate decision.
+          # The prominent verdict and existing version identify the PDF as a candidate.
+          preview['publication_gate'] = 'approved'
+          preview['verdict'] = 'CANDIDATO G05 · ' + original_report['verdict']
+          assert preview['source_text'] == original_report['source_text']
+          assert [r for r in reports['reports'] if r['ticker']!='HIMS'] == [
+              r for r in original_reports['reports'] if r['ticker']!='HIMS']
+          reports_path.write_text(json.dumps(reports,ensure_ascii=False,indent=2)+'\n')
+          script = copy/'scripts/build_thesis_pdfs.py'
+          tree = ast.parse(script.read_text())
+          function = next(x for x in tree.body if isinstance(x,ast.FunctionDef) and x.name=='mirror_web_report')
+          js = next(x.value.value for x in function.body if isinstance(x,ast.Assign)
+                    and any(isinstance(t,ast.Name) and t.id=='js' for t in x.targets))
+          files = [data/'public-theses.json',reports_path,data/'provisional-thesis-reports.json',data/'financial-sankeys.json']
+          (out/'HIMS-QA11-CANDIDATE-source.txt').write_text(original_report['source_text'])
+          spec = importlib.util.spec_from_file_location('candidate_pdf_builder',script)
+          module = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(module)
+          editions = {}
+          def render_edition(name, changes):
+              for command in [
+                  ['node','--test','tests/private-theses.test.mjs','tests/thesis-report.test.mjs'],
+                  ['python3','-m','unittest','scripts.test_thesis_pdf_builder.ThesisPDFTests.test_hims_dated_horizon_and_ten_source_tables'],
+              ]:
+                  subprocess.run(command,cwd=copy,check=True,timeout=120)
+              rendered_report = next(r for r in json.loads(reports_path.read_text())['reports'] if r['ticker']=='HIMS')
+              assert rendered_report['source_text'] == original_report['source_text']
+              html = subprocess.run(['node','--input-type=module','-e',js,str(copy),'HIMS',*map(str,files)],
+                                    check=True,capture_output=True,timeout=60).stdout
+              if name=='CANDIDATE':
+                  assert b'CANDIDATO G05' in html
+              else:
+                  assert b'CANDIDATO G05' not in html
+              stem = 'HIMS-QA11-'+name
+              (out/(stem+'.html')).write_bytes(html)
+              module.mirror_web_report('HIMS',*files,out/(stem+'.pdf'))
+              editions[name] = {
+                  'external_approval_status':'NOT_APPROVED',
+                  'temporary_metadata_changes':changes,
+                  'source_text_unchanged':True,
+                  'input_sha256':{p.name:digest(p) for p in files},
+                  'html_sha256':digest(out/(stem+'.html')),
+                  'pdf_sha256':digest(out/(stem+'.pdf')),
+              }
+          render_edition('CANDIDATE',{
+              'report':{
+                  'publication_gate':'approved (temporary renderer switch only)',
+                  'verdict':preview['verdict'],
+              },
+              'catalogue':{},
+          })
+
+          # Final-layout preview only. These proposed metadata are not a decision
+          # or a claim that G05 passed; the actual repository remains pending.
+          proposed_catalogue_updates = {
+              'thesisStatus':'COMPLETO_CON_EXCEPCIONES_QA11',
+              'valuationStatus':'COMPLETO_CON_EXCEPCIONES_QA11',
+              'briefComment':'5/5 ratificadas; excepciones acotadas. Bear continuidad 1,54 USD (-36,07% anual); estrés separado 0 USD. Base 13,77; Bull 46,43; P15 6,77. Referencia 04/12/2026; horizonte 31/12/2031. Sin probabilidades.',
+          }
+          proposed_report_updates = {
+              'publication_gate':'approved',
+              'version':'QA11 · continuidad condicionada · 08/12/2026',
+              'verdict':original_report['verdict'],
+          }
+          catalog_path = data/'public-theses.json'
+          catalog = json.loads(catalog_path.read_text())
+          release_row = next(r for r in catalog['records'] if r['ticker']=='HIMS')
+          release_row.update(proposed_catalogue_updates)
+          preview.update(proposed_report_updates)
+          assert preview['source_text']==original_report['source_text']
+          assert {k:v for k,v in release_row.items() if k not in proposed_catalogue_updates} == {
+              k:v for k,v in original_row.items() if k not in proposed_catalogue_updates}
+          catalog_path.write_text(json.dumps(catalog,ensure_ascii=False,indent=2)+'\n')
+          reports_path.write_text(json.dumps(reports,ensure_ascii=False,indent=2)+'\n')
+          render_edition('RELEASE-PREVIEW',{
+              'catalogue':proposed_catalogue_updates,
+              'report':proposed_report_updates,
+          })
+          assert original_hashes == {str(p.relative_to(root)):digest(p) for p in protected}
+          assert json.loads(protected[1].read_text()) == original_reports
+          manifest = {
+              'status':'CANDIDATE_FOR_INDEPENDENT_G05_REVIEW_NOT_APPROVED_NOT_PUBLISHED',
+              'source_commit':os.environ['CANDIDATE_COMMIT'],
+              'pull_request':os.environ['CANDIDATE_PR'],
+              'original_publication_gate':'pending',
+              'temporary_preview_changes':'See editions: only isolated RUNNER_TEMP copies change; real repository unchanged.',
+              'editions':editions,
+              'proposed_release_metadata_status':'NOT_APPROVED; proposed for independent review only',
+              'source_text_unchanged':True,
+              'source_text_sha256':hashlib.sha256(original_report['source_text'].encode()).hexdigest(),
+              'original_files_sha256':original_hashes,
+              'renderer_files_sha256':{p:digest(root/p) for p in [
+                  'scripts/build_thesis_pdfs.py','src/thesis-report.mjs','src/thesis-insights.mjs',
+                  'src/thesis-source-structure.mjs','src/thesis-historical-figures.mjs',
+                  'src/thesis-report.css','src/financial-sankey.css','styles.css']},
+              'chrome_version':chrome_version,
+              'artifact_sha256':{p.name:digest(p) for p in out.iterdir() if p.is_file()},
+              'human_or_independent_visual_review':'NOT_PERFORMED_BY_THIS_WORKFLOW',
+          }
+          (out/'candidate-manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
+          (out/'README.txt').write_text(
+              'HIMS QA11 candidate for independent G05 review.\n'
+              'This workflow neither ratifies a gate nor publishes a thesis.\n'
+              'The real repository report remains pending. The renderer switch applies only to a temporary copy.\n'
+              'CANDIDATE has a prominent reviewer label. RELEASE-PREVIEW shows proposed final metadata and layout.\n'
+              'Any approval wording in RELEASE-PREVIEW is proposed text only: external status remains NOT_APPROVED.\n'
+              'PDF and HTML use the unchanged production renderer and the same candidate source text.\n'
+              'Inspect every PDF page, numerical parity and source identity before any G05 decision.\n'
+          )
+          print('Created a candidate review artifact. No approval or deployment occurred.')
+          PY
+      - name: Upload the HIMS reviewer artifact only
+        uses: actions/upload-artifact@v4
+        with:
+          name: hims-qa11-candidate-${{ github.event.pull_request.head.sha }}
+          path: ${{ runner.temp }}/hims-candidate-preview/artifact/
+          if-no-files-found: error
+          retention-days: 7
