@@ -630,7 +630,7 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(row["contingency_weekly_sales_count"], 1)
         self.assertEqual(row["contingency_weekly_sales_sessions"], ["2026-12-11"])
         self.assertFalse(row["comparison_eligible"])
-        self.assertIn("CONTINGENCIA:", row["note"])
+        self.assertIn("Contingencia autorizada:", row["note"])
         self.assertEqual(future, future_before)
 
 
