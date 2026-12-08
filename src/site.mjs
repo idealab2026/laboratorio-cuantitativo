@@ -218,7 +218,8 @@ function thesisView(){
  const ticker=(new URLSearchParams(location.search).get("ticker")||"").toUpperCase();
  if(!/^[A-Z0-9]{1,8}(?:\.[A-Z]{1,3})?$/.test(ticker)||!state.publicTheses.has(ticker))
   return head("TESIS · CONSULTA","Informe no disponible","No existe una tesis pública validada para el símbolo solicitado.")+'<p><a href="./index.html?view=theses">← Volver al seguimiento</a></p>';
- return renderThesisReport(state.publicTheses.get(ticker),state.fullReports.get(ticker)||null,state.financialSankeys.get(ticker)||null,state.financialPeriodByTicker.get(ticker)||null,state.officialThesisDocuments.get(ticker)||[]);
+ const review=ticker==="HIMS"?card('<div class="panel-top"><div><span class="label">REVISIÓN QA12 · NO RATIFICADA</span><h3>Versión ampliada de HIMS disponible para lectura</h3></div><span class="status-chip">En revisión</span></div><p>Incluye el análisis ampliado de dirección, competidores y cálculos. La tesis oficial que aparece a continuación sigue siendo QA11.</p><p><a class="smallbtn" href="./review/hims-qa12.html">Abrir revisión QA12</a> <a class="smallbtn" href="./review/hims-qa12.html#report-management">Equipo directivo</a></p>'):"";
+ return review+renderThesisReport(state.publicTheses.get(ticker),state.fullReports.get(ticker)||null,state.financialSankeys.get(ticker)||null,state.financialPeriodByTicker.get(ticker)||null,state.officialThesisDocuments.get(ticker)||[]);
 }
 
 function officialFxPanel(){

@@ -113,6 +113,11 @@ REPOSITORY |= {"scripts/preopen_clock_backup.py", "scripts/test_preopen_clock_ba
 # Reviewed cash-merger reconciliation and its tests are repository-only.
 REPOSITORY |= {"classic_sp500/cash_merger_recovery.py",
                "classic_sp500/tests/test_cash_merger_recovery.py"}
+# Owner-authorized static reading copy. This is NOT a canonical or approved
+# provisional thesis record. All existing thesis and privacy checks are unchanged.
+RELEASE.add("review/hims-qa12.html")
+REPOSITORY.add("review/hims-qa12.html")
+
 issues = []
 try:
     private_terms = configured_terms()
@@ -260,6 +265,44 @@ try:
         seen.add(symbol)
 except (OSError,ValueError,TypeError,AttributeError,KeyError):
     issues.append("Unsafe provisional research manifest")
+
+# Explicitly restrict the QA12 reading copy to static, clearly unratified content.
+# It cannot enter the canonical report manifest or receive an approved status.
+from urllib.parse import urlsplit
+class HimsReviewGuard(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.pending=False
+        self.sections=set()
+        self.bad=False
+    def handle_starttag(self,tag,attrs):
+        a=dict(attrs)
+        if tag in {"script","iframe","frame","object","embed","form","input","foreignobject","base"} or any(k.lower().startswith("on") for k,v in attrs):
+            self.bad=True
+        if tag=="meta" and a.get("name")=="midas-review-status":
+            self.pending=a.get("content")=="pending"
+        if tag=="section":
+            self.sections.add(a.get("id"))
+        if tag=="a":
+            u=a.get("href","")
+            if u.startswith("#") or u=="../index.html?view=thesis&ticker=HIMS":
+                return
+            p=urlsplit(u)
+            if p.scheme!="https" or p.hostname not in ["curology.com","github.com","images.apple.com","investor.lilly.com","investors.hims.com","ir.netflix.net","ml-eu.globenewswire.com","news.hims.com","ro.co","www.aboutamazon.com","www.functionhealth.com","www.govinfo.gov","www.hims.com","www.lilly.com","www.maximustribe.com","www.novonordisk.com","www.prnewswire.com","www.sec.gov","www.talkiatry.com"] or p.username or p.password:
+                self.bad=True
+            if p.hostname=="github.com" and not p.path.startswith("/idealab2026/laboratorio-cuantitativo/"):
+                self.bad=True
+        if tag=="use" and not (a.get("xlink:href") or a.get("href") or "").startswith("#"):
+            self.bad=True
+try:
+    review=(ROOT/"review/hims-qa12.html").read_text(encoding="utf8")
+    rg=HimsReviewGuard()
+    rg.feed(review)
+    if not rg.pending or rg.bad or rg.sections!={"report-summary","report-business","report-competition","report-financial","report-management","report-drivers","report-valuation","report-calculations","report-risks","report-monitoring","report-conclusion"} or "NO RATIFICADO" not in review or "no sustituye la tesis oficial QA11" not in review:
+        issues.append("Unsafe HIMS review reading copy")
+except (OSError,ValueError):
+    issues.append("Unreadable HIMS review reading copy")
+
 if issues:
     print("PUBLIC RELEASE REJECTED:",*sorted(set(issues)),sep="\n- ")
     sys.exit(1)
