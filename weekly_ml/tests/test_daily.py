@@ -301,6 +301,107 @@ class DailyPaperTests(unittest.TestCase):
         self.assertFalse(changed)
         self.assertEqual(again, closed)
 
+    def contingency_fixture(self):
+        # A future weekly close, not the already reconciled 4-Dec incident.
+        state = self.monday()
+        day = "2026-12-11"
+        state["last_session"] = "2026-12-10"
+        state["last_signal_session"] = "2026-12-04"
+        for book in state["strategies"].values():
+            book["equity"][-1]["date"] = "2026-12-10"
+            book["last_signal_session"] = "2026-12-04"
+            for pos in book["positions"].values():
+                pos.update(entry_date="2026-12-07", signal_date="2026-12-04")
+        prices = {t: {"date": day, "open": p, "high": p+1, "low": p-1,
+                      "close": p, "volume": 5000, "split": 0, "dividend": 0}
+                  for t, p in {"AAA": 110, "SPY": 710, "RSP": 205}.items()}
+        source = {"status": "common_raw_primary", "session": day,
+                  "hash": "a"*64, "effective_sha256": "b"*64,
+                  "view_sha256": "c"*64, "independent_symbols": ["RSP"]}
+        return state, day, prices, source
+
+    def test_weekly_contingency_sells_only_at_scheduled_verified_close_with_costs(self):
+        state, day, prices, source = self.contingency_fixture()
+        original = copy.deepcopy(state)
+        before = state["strategies"]["lgbm_return"]
+        shares = before["positions"]["AAA"]["shares"]
+        price = 110*(1-self.config["paper_policy"]["slippage"])
+        fee = shares*price*self.config["paper_policy"]["commission"]
+        closed, changed = process_day(self.config, state, day, prices,
+                                      previous_session="2026-12-10", week_end=True,
+                                      contingency_source=source)
+        self.assertTrue(changed)
+        self.assertEqual(state, original)
+        for book in closed["strategies"].values():
+            self.assertFalse(book["positions"])
+            self.assertNotIn("paused_missing_quotes", book)
+            self.assertEqual(book["equity"][-1]["contingency_exit_count"], 1)
+        book = closed["strategies"]["lgbm_return"]
+        self.assertAlmostEqual(book["cash"], before["cash"]+shares*price-fee)
+        self.assertAlmostEqual(book["nav"], book["cash"])
+        trade = book["trades"][-1]
+        self.assertEqual(trade["execution"], "simulated_week_close")
+        self.assertEqual(trade["exit_date"], day)
+        self.assertAlmostEqual(trade["sell_price"], price)
+        self.assertAlmostEqual(trade["sell_commission"], fee)
+        receipt = trade["contingency"]
+        self.assertEqual(receipt["scheduled_session"], day)
+        self.assertEqual(receipt["raw_close"], 110)
+        self.assertEqual(receipt["bar_sha256"], digest(prices["AAA"]))
+        self.assertEqual(receipt["snapshot_sha256"], "a"*64)
+        self.assertEqual(receipt["source"], "verified_common_raw_close")
+        self.assertEqual(closed["strategies"]["benchmark_rsp"]["trades"][-1]["contingency"]["source"],
+                         "independent_exact_raw_close")
+        event = next(e for e in book["events"] if e.get("contingency"))
+        self.assertEqual(event["signal_date"], "2026-12-04")
+        self.assertNotIn("observed_at_utc", event)
+        self.assertEqual(process_day(self.config, closed, day, prices,
+                                     previous_session="2026-12-10", week_end=True,
+                                     contingency_source=source), (closed, False))
+        frozen, _ = freeze_signal(self.config, self.signal(day), closed)
+        self.assertEqual(frozen["strategies"]["lgbm_return"]["pending"][0]["signal_date"], day)
+
+    def test_weekly_contingency_does_not_replace_observed_fills_or_economic_rejections(self):
+        state, day, prices, source = self.contingency_fixture()
+        before = state["strategies"]["lgbm_return"]
+        # Represent an already settled observed sale, with the proceeds recorded.
+        before["positions"] = {}
+        before["cash"] = 101000
+        before["events"].append({"date": day, "type": "sell", "ticker": "AAA",
+                                 "execution": "observed_preclose_paper"})
+        before["trades"].append({"ticker": "AAA", "exit_date": day, "execution": "observed_preclose_paper"})
+        observed = copy.deepcopy(before["trades"])
+        closed, _ = process_day(self.config, state, day, prices,
+                                previous_session="2026-12-10", week_end=True, contingency_source=source)
+        self.assertEqual(closed["strategies"]["lgbm_return"]["trades"], observed)
+        self.assertEqual(closed["strategies"]["lgbm_return"]["nav"], 101000)
+        self.assertNotIn("contingency_exit_count", closed["strategies"]["lgbm_return"]["equity"][-1])
+
+    def test_weekly_contingency_refuses_missing_or_wrong_session_data_and_old_positions(self):
+        state, day, prices, source = self.contingency_fixture()
+        for bad in (None, {**source, "session": "2026-12-10"},
+                    {**source, "hash": "not-a-hash"},
+                    {**source, "missing": ["AAA"]}):
+            closed, _ = process_day(self.config, state, day, prices,
+                                    previous_session="2026-12-10", week_end=True, contingency_source=bad)
+            self.assertTrue(closed["strategies"]["lgbm_return"]["positions"])
+            self.assertNotIn("contingency_exit_count", closed["strategies"]["lgbm_return"]["equity"][-1])
+        for bad_bar in ({**prices["AAA"], "date": "2026-12-10"},
+                        {**prices["AAA"], "volume": 0},
+                        {**prices["AAA"], "split": 2},
+                        {**prices["AAA"], "dividend": 1}):
+            closed, _ = process_day(self.config, state, day, {**prices, "AAA": bad_bar},
+                                    previous_session="2026-12-10", week_end=True, contingency_source=source)
+            self.assertTrue(closed["strategies"]["lgbm_return"]["positions"])
+        older = copy.deepcopy(state)
+        older["strategies"]["lgbm_return"]["positions"]["AAA"]["entry_date"] = "2026-11-30"
+        closed, _ = process_day(self.config, older, day, prices,
+                                previous_session="2026-12-10", week_end=True, contingency_source=source)
+        self.assertTrue(closed["strategies"]["lgbm_return"]["positions"])
+        not_due, _ = process_day(self.config, state, day, prices,
+                                 previous_session="2026-12-10", week_end=False, contingency_source=source)
+        self.assertTrue(not_due["strategies"]["lgbm_return"]["positions"])
+
     def test_paused_weekly_positions_keep_passive_nav_without_sales(self):
         state = self.monday()
         state["last_session"] = "2026-11-16"
