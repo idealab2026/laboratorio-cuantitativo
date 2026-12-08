@@ -16,9 +16,9 @@ const HIMS_ORIGINAL_SVG = {
 };
 const FIXED={
  HIMS:{
-  "1":{title:"Márgenes históricos de HIMS · once trimestres",unit:"Porcentaje de ingresos",svg:HIMS_ORIGINAL_SVG["1"],note:"Serie trimestral oficial de Q1 2024 a Q3 2026. Q4 calculado como anual menos nueve meses; sin normalizar partidas extraordinarias. Se conserva la figura íntegra aprobada QA10.",source:"Estados oficiales HIMS y evidencia operativa del informe QA10; márgenes bruto, bruto menos marketing y operaciones, y EBIT GAAP."},
-  "2":{title:"Puente al margen operativo central",unit:"Margen EBIT y puntos porcentuales",svg:HIMS_ORIGINAL_SVG["2"],note:"Q3 2026 observado (−7,43 %) frente a Base 2031 supuesto (8 %). G&A explica 9,51 de 15,43 puntos de mejora (61,7 %). Q3 no es un gasto normalizado; la mejora combina escala y desaparición potencial de costes.",source:"Form 10-Q Q3 FY2026 y modelo QA10. Bruto +0,81 pp; marketing +1,77 pp; operaciones +2,04 pp; tecnología +1,29 pp; G&A +9,51 pp."},
-  "3":{title:"Sensibilidad de la valoración central a madurez y reinversión",unit:"USD por acción al 31/12/2031",svg:HIMS_ORIGINAL_SVG["3"],note:"Misma operación con factores de madurez 0,35/0,50/0,65: 8,49/13,77/19,04 USD. DCF central 8,61 USD. Referencia histórica 14,87 USD del 04/12/2026. No son probabilidades; no se promedian IDC y DCF.",source:"Escenarios y controles independientes QA10 congelados; figura 3 final aprobada."}
+  "1":{title:"Márgenes históricos de HIMS · once trimestres",unit:"Porcentaje de ingresos",svg:HIMS_ORIGINAL_SVG["1"],note:"Serie trimestral oficial de Q1 2024 a Q3 2026. Q4 calculado como anual menos nueve meses; sin normalizar partidas extraordinarias.",source:"Estados oficiales HIMS y evidencia operativa; márgenes bruto, bruto menos marketing y operaciones, y EBIT GAAP."},
+  "2":{title:"Puente al margen operativo central",unit:"Margen EBIT y puntos porcentuales",svg:HIMS_ORIGINAL_SVG["2"],note:"Q3 2026 observado (−7,43 %) frente a Base 2031 supuesto (8 %). G&A explica 9,51 de 15,43 puntos de mejora (61,7 %). Q3 no es un gasto normalizado; la mejora combina escala y desaparición potencial de costes.",source:"Form 10-Q Q3 FY2026 y modelo de valoración. Bruto +0,81 pp; marketing +1,77 pp; operaciones +2,04 pp; tecnología +1,29 pp; G&A +9,51 pp."},
+  "3":{title:"Sensibilidad de la valoración central a madurez y reinversión",unit:"USD por acción al 31/12/2031",svg:HIMS_ORIGINAL_SVG["3"],note:"Misma operación con factores de madurez 0,35/0,50/0,65: 8,49/13,77/19,04 USD. DCF central 8,61 USD. Referencia histórica 14,87 USD del 04/12/2026. No son probabilidades; no se promedian IDC y DCF.",source:"Escenarios de valoración y controles independientes; véase el modelo reproducible."}
  },
  ADBE:{
   "MAIN":{title:"FCF IDC normalizado · serie anual FY2021–FY2025",unit:"Millones USD · cálculo analítico",rows:indices([["FY2021",5031.68],["FY2022",5383.66],["FY2023",5945.68],["FY2024",6790.14],["FY2025",7373.46]],"FY2021–2025"),note:"FCF IDC = (EBIT ajustado − intereses netos) × (1 − 22%) + D&A − depreciación PP&E. ΔWC normalizado = 0. FY2024 excluye la comisión Figma de 1.000 MUSD. La tasa normalizada y el mantenimiento son convenciones analíticas; no es cash FCF.",source:"[M1] cálculo público reproducible; [F1]–[F5] Adobe SEC Forms 10-K FY2021–FY2025, estados financieros y notas de depreciación."},
@@ -105,5 +105,5 @@ export function renderHistoricalFigure(ticker,caption,record){
  '<div class="thesis-restored-chart-box">'+svg+'</div>'+
  '<p class="thesis-restored-note"><b>Alcance:</b> '+esc(actual.note)+'</p>'+
  '<p class="thesis-restored-source"><b>Datos y procedencia:</b> '+esc(actual.source)+'</p>'+
- '<details><summary>Referencia de la figura en el documento original</summary><p>'+esc(title)+'</p></details></figure>';
+ '<details><summary>Referencia de la figura</summary><p>'+esc(title)+'</p></details></figure>';
 }
