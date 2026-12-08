@@ -159,6 +159,8 @@ REPOSITORY |= {
     "research/hims/2026-12-08/tweet_calculations.json",
     "research/hims/2026-12-08/tweet_calculations.py",
     "scripts/audit_thesis_standard.py",
+    "scripts/audit_hims_owner_release.py",
+    "research/hims/2026-12-08/OWNER_RELEASE.json",
     "scripts/test_thesis_standard.py",
 }
 

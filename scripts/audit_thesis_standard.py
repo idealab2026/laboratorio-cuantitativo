@@ -106,6 +106,7 @@ class Audit:
         self.warnings: list[str] = []
         self.legacy: list[str] = []
         self.current: list[str] = []
+        self.owner_authorized: list[str] = []
 
     def fail(self, ticker: str, message: str) -> None:
         self.errors.append(f"{ticker}: {message}")
@@ -381,6 +382,18 @@ class Audit:
             if not isinstance(standard, dict) or standard.get("version") != STANDARD_VERSION:
                 self.fail(ticker, "invalid research_standard version/object")
                 continue
+            if standard.get("status") == "owner_authorized_uncertified":
+                # A separately identified, exact owner-authorized publication.
+                # Never report it as compliance with the complete standard.
+                try:
+                    from audit_hims_owner_release import validate_owner_release
+                    validate_owner_release(self.root, report, records.get(ticker, {}))
+                except (ValueError, KeyError, OSError, TypeError) as exc:
+                    self.fail(ticker, "owner-authorized release rejected: " + str(exc))
+                else:
+                    self.owner_authorized.append(ticker)
+                    self.warnings.append(f"{ticker}: exact owner-authorized publication; formal current-standard certification remains pending")
+                continue
             if standard.get("status") not in {"reviewed", "reviewed_with_exceptions"}:
                 self.fail(ticker, "approved report lacks a reviewed current-standard status")
             registry, registry_hash = self.read(standard.get("numeric_registry"), ticker)
@@ -397,6 +410,7 @@ class Audit:
             "check": "midas_thesis_evidence_contract", "standard_version": STANDARD_VERSION,
             "passed": not self.errors, "current_contract_checked": self.current,
             "legacy_preserved_not_certified": self.legacy,
+            "owner_authorized_not_certified": self.owner_authorized,
             "errors": self.errors, "warnings": self.warnings,
             "scope": "Structural bindings, numeric occurrence coverage, evidence fields and declared independent-review records; not an automated scientific or investment opinion.",
         }

@@ -106,13 +106,14 @@ export function verifyFullReports(doc,allowed){
   partitionThesisResearch(r);
   if(r.valuation_presentation!==undefined&&r.valuation_presentation!=="historical_under_review")throw Error("Presentación de valoración inválida");
   if(r.evidence_sources!==undefined){
-   const hosts=new Set(["www.sec.gov","www.adobe.com","news.adobe.com","blog.adobe.com","helpx.adobe.com","business.adobe.com","www.businesswire.com","www.canva.com","www.figma.com","help.figma.com","investor.figma.com","www.blackmagicdesign.com","runway.com","runwayml.com","blog.google","www.salesforce.com","investor.docusign.com","help.openai.com","stockanalysis.com","github.com","investors.hims.com","news.hims.com","www.hims.com","ro.co","www.aboutamazon.com","www.novonordisk.com","www.lilly.com","curology.com","www.talkiatry.com","www.functionhealth.com","www.maximustribe.com","images.apple.com","ir.netflix.net","s22.q4cdn.com","investor.lilly.com","ml-eu.globenewswire.com","www.prnewswire.com","superpower.com","www.hhs.gov","www.govinfo.gov","www.fda.gov","www.ftc.gov","www.nasdaq.com","www.federalregister.gov","www.nhtsa.gov","www.oig.dot.gov","www.novomedlink.com","s27.q4cdn.com","s203.q4cdn.com"]);
+   const hosts=new Set(["www.sec.gov","www.adobe.com","news.adobe.com","blog.adobe.com","helpx.adobe.com","business.adobe.com","www.businesswire.com","www.canva.com","www.figma.com","help.figma.com","investor.figma.com","www.blackmagicdesign.com","runway.com","runwayml.com","blog.google","www.salesforce.com","investor.docusign.com","help.openai.com","stockanalysis.com","github.com","investors.hims.com","news.hims.com","www.hims.com","ro.co","www.aboutamazon.com","www.novonordisk.com","www.lilly.com","curology.com","www.talkiatry.com","www.functionhealth.com","www.maximustribe.com","images.apple.com","ir.netflix.net","s22.q4cdn.com","investor.lilly.com","ml-eu.globenewswire.com","www.prnewswire.com","superpower.com","www.hhs.gov","www.govinfo.gov","www.fda.gov","www.ftc.gov","www.nasdaq.com","www.federalregister.gov","www.nhtsa.gov","www.oig.dot.gov","www.novomedlink.com","idealab2026.github.io","s27.q4cdn.com","s203.q4cdn.com"]);
    const seen=new Set();
    if(!Array.isArray(r.evidence_sources)||r.evidence_sources.length>120)throw Error("Fuentes de tesis inválidas");
    for(const s of r.evidence_sources){
     let url;try{url=new URL(s.url);}catch{throw Error("URL de evidencia inválida");}
     if(!/^[A-Z][A-Z0-9_-]{1,39}$/.test(s.id)||seen.has(s.id)||url.protocol!=="https:"||url.username||url.password||url.port||!hosts.has(url.hostname)||typeof s.title!=="string"||!s.title.trim()||s.title.length>250||typeof s.locator!=="string"||s.locator.length>650)throw Error("Evidencia no pública o inválida");
     if(url.hostname==="github.com"&&!url.pathname.startsWith("/idealab2026/laboratorio-cuantitativo/"))throw Error("Repositorio de evidencia no institucional");
+    if(url.hostname==="idealab2026.github.io"&&!(r.ticker==="HIMS"&&r.research_standard?.status==="owner_authorized_uncertified"&&/^\/laboratorio-cuantitativo\/reports\/HIMS-(?:numeric-evidence|numeric-coverage|chart-review|approval)\.json$/.test(url.pathname)&&!url.search&&!url.hash))throw Error("Enlace de evidencia institucional no autorizado");
     seen.add(s.id);
    }
   }
@@ -175,7 +176,8 @@ export function renderThesisReport(record,full=null,financial=null,financialPeri
  const provisional=full?.publication_gate==="pending"&&full?.gate_status==="2/5"&&typeof full?.source_text==="string";
  const editorial=record.editorial;
  const historicalReview=isValuationUnderReview(record)||full?.valuation_presentation==="historical_under_review";
- const status=approved?"TESIS DE INVERSIÓN · CONTENIDO INTEGRADO":provisional?"INFORME PROVISIONAL · 2/5 VALIDACIONES CON RESERVAS":editorial?"FICHA DOCUMENTAL · ESTUDIO HISTÓRICO":"FICHA DOCUMENTAL · INVESTIGACIÓN ABIERTA";
+ const ownerAuthorized=approved&&full?.research_standard?.status==="owner_authorized_uncertified";
+ const status=ownerAuthorized?"QA12 · PUBLICACIÓN AUTORIZADA POR REVISOR HUMANO · CERTIFICACIÓN PENDIENTE":approved?"TESIS DE INVERSIÓN · CONTENIDO INTEGRADO":provisional?"INFORME PROVISIONAL · 2/5 VALIDACIONES CON RESERVAS":editorial?"FICHA DOCUMENTAL · ESTUDIO HISTÓRICO":"FICHA DOCUMENTAL · INVESTIGACIÓN ABIERTA";
  const chunks=(approved||provisional)?partitionThesisResearch(full):[];
  const source=id=>integratedSource(full,record,chunks,id);
  const nav=SECTIONS.map(([id,name])=>'<a href="#report-'+id+'">'+h(name)+'</a>').join("");
@@ -184,7 +186,7 @@ export function renderThesisReport(record,full=null,financial=null,financialPeri
  const cover='<header class="thesis-report-cover"><div class="thesis-report-topline"><span class="thesis-report-brand">IDEA LAB / MIDAS</span><div class="thesis-report-actions"><a class="thesis-report-back" href="./index.html?view=theses">← Seguimiento</a><a class="thesis-report-pdf" href="./reports/'+encodeURIComponent(record.ticker)+'.pdf" target="_blank" rel="noopener noreferrer">Ver PDF ↗</a></div></div>'+
  '<p class="thesis-report-kicker">'+h([record.market,record.theme].filter(Boolean).join(" · "))+'</p>'+
  '<h1>'+h(record.company||record.ticker)+' <em>'+h(record.ticker)+'</em></h1>'+
- '<p class="thesis-report-subhead">'+dates+'</p></header>';
+ '<p class="thesis-report-subhead">'+dates+'</p>'+(ownerAuthorized?'<p class="thesis-report-subhead"><strong>QA12 · Publicación autorizada por el revisor humano propietario.</strong> Conciliación de autor completada; certificación íntegra del estándar de las cinco puertas y registro formal de operandos pendientes. Se mantiene la valoración QA11.</p>':'')+'</header>';
  const metrics=(historicalReview?[
   [full?.verdict,"Dictamen",h(full?.verdict)],
   [valid(record.currentClose),"Cierre de referencia de la revisión",money(record.currentClose,record.currency),formatDate(record.currentCloseDate)],

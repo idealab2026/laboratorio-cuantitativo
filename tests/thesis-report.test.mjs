@@ -659,3 +659,14 @@ test("Official source inventory admits 500 records per issuer and rejects 501",a
  assert.throws(()=>check(files),/inventario documental/);
 });
 
+
+
+test("HIMS QA12 owner approval is visibly distinguished from complete independent certification",()=>{
+ const report=full.get("HIMS"),record=theses.records.find(r=>r.ticker==="HIMS");
+ assert.equal(report.research_standard.status,"owner_authorized_uncertified");
+ assert.match(record.thesisStatus,/CERTIFICACIÓN PENDIENTE/);
+ const html=renderThesisReport(record,report);
+ assert.match(html,/Publicación autorizada por el revisor humano propietario/);
+ assert.match(html,/registro formal de operandos pendientes/);
+ assert.match(html,/HIMS-approval\.json/);
+});

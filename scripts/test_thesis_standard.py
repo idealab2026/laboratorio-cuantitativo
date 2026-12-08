@@ -143,6 +143,10 @@ class ThesisEvidenceContractTests(unittest.TestCase):
         self.report.pop("research_standard")
         self.assert_rejected("new or changed approved report")
 
+    def test_owner_authorization_cannot_be_used_for_arbitrary_report(self):
+        self.report["research_standard"]["status"] = "owner_authorized_uncertified"
+        self.assert_rejected("Only the exact HIMS owner-authorized edition")
+
     def test_legacy_is_preserved_without_certifying_new_standard(self):
         self.report.pop("research_standard")
         self.legacy["reports"]["EX"] = {"source_sha256": source_sha256(self.source), "valuation": valuation_snapshot(self.watch)}

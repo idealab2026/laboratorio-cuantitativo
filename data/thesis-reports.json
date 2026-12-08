@@ -646,10 +646,11 @@
       "section_notes": {},
       "research_standard": {
         "version": "2026-12-08",
-        "status": "pending",
+        "status": "owner_authorized_uncertified",
         "numeric_registry": "research/hims/2026-12-08/numeric_evidence.json",
         "numeric_coverage": "research/hims/2026-12-08/report_numeric_coverage.json",
-        "audit": "research/hims/2026-12-08/QUALITY_REVIEW.json"
+        "audit": "research/hims/2026-12-08/QUALITY_REVIEW.json",
+        "owner_release": "research/hims/2026-12-08/OWNER_RELEASE.json"
       },
       "evidence_sources": [
         {
@@ -921,9 +922,9 @@
         },
         {
           "id": "NUMERIC-REGISTER",
-          "title": "Registro numérico de HIMS",
-          "url": "https://github.com/idealab2026/laboratorio-cuantitativo/blob/main/research/hims/2026-12-08/numeric_evidence.json",
-          "locator": "Cada cifra se distingue como dato, hipótesis, constante de método o resultado calculado; fuentes, rutas y limitaciones."
+          "title": "HIMS — conciliación numérica de autor",
+          "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS-numeric-evidence.json",
+          "locator": "Celdas y literales del informe conciliados con el modelo; campo, selector, unidad, fórmula y tolerancia. No equivale al registro formal de todos los operandos."
         },
         {
           "id": "WORKPAPERS",
@@ -933,9 +934,9 @@
         },
         {
           "id": "QA03",
-          "title": "Evidencia de negocio, cohortes y guidance",
-          "url": "https://github.com/idealab2026/laboratorio-cuantitativo/blob/main/research/hims/2026-12-08/numeric_evidence.json",
-          "locator": "Registros numéricos y fuentes históricas de guidance; distinguir evidencia publicada de juicio del analista."
+          "title": "HIMS — evidencia de cálculos y datos del análisis",
+          "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS-numeric-evidence.json",
+          "locator": "Celdas y literales del informe conciliados con el modelo; campo, selector, unidad, fórmula y tolerancia. No equivale al registro formal de todos los operandos."
         },
         {
           "id": "Q3",
@@ -1043,6 +1044,30 @@
           "url": "https://s27.q4cdn.com/787306631/files/doc_financials/2026/q3/2026_Q3_Earnings_Transcript-docx.pdf#page=13",
           "locator": "CFO prepared remarks, Q3 earnings call of 2026-11-09, page 13; extracted publisher transcript. Screenshot unavailable.",
           "date": "2026-11-09",
+          "retrieved_at": "2026-12-08"
+        },
+        {
+          "id": "NUMERIC-COVERAGE",
+          "title": "Inventario de todas las apariciones numéricas",
+          "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS-numeric-coverage.json",
+          "locator": "Posición en el texto exacto, referencia al control de campo o clasificación contextual; no sustituye comprobación de cada fuente.",
+          "date": "2026-12-08",
+          "retrieved_at": "2026-12-08"
+        },
+        {
+          "id": "CHART-REVIEW",
+          "title": "Conciliación de gráficos renderizados",
+          "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS-chart-review.json",
+          "locator": "Comprobaciones de geometría, etiquetas y datos del HTML publicado.",
+          "date": "2026-12-08",
+          "retrieved_at": "2026-12-08"
+        },
+        {
+          "id": "OWNER-APPROVAL",
+          "title": "Acta de autorización humana y reservas",
+          "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS-approval.json",
+          "locator": "Versión y hashes revisados, aprobación global del propietario y límites de certificación.",
+          "date": "2026-12-08",
           "retrieved_at": "2026-12-08"
         }
       ]
