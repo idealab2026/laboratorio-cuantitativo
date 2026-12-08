@@ -150,7 +150,11 @@ Canales, no segmentos contables separados. El emisor no ofrece el P&L completo p
 | FY2025 | Canal online | 2311,449 | 98,46% | N/D | N/D | [A25] |
 | FY2025 | Otros canales | 36,188 | 1,54% | N/D | N/D | Total menos online [A25] |
 
-**Pendiente:** Gráfica pendiente — Distribución de ingresos por segmentos y geografías: Pendiente de datos/transformación y validación del gráfico común; conservar gráficas y análisis existentes.
+#### Distribución de ingresos por segmentos y geografías
+
+Distribución geográfica extraída de la tabla 2.4; trimestres comparables disponibles. No hay porcentajes conciliados por especialidades independientes. Q4 no representado.
+
+[Ver gráfica](HIMS-review.html#chart-revenue_mix)
 
 ### 2.5. Business Model Canvas
 
@@ -397,7 +401,11 @@ La información disponible no proporciona cuotas homogéneas por especialidad. U
 
 **Pendiente:** Tabla pendiente — Cuotas y posicionamiento: No hay cuotas comparables por vertical; falta extracción de fuentes y denominadores.
 
-**Pendiente:** Gráfica pendiente — Cuotas de mercado y comparativa de competidores: Pendiente de datos/transformación y validación del gráfico común; conservar gráficas y análisis existentes.
+#### Cuotas de mercado y comparativa de competidores
+
+Ventas consolidadas de TDOC, LFMD, GDRX y DOCS; no representan cuotas de mercado ni un mismo mercado de producto. Fuente: peer_ttm_comparison.json. Falta serie de cuotas homogénea y comparación completa por vertical.
+
+[Ver gráfica](HIMS-review.html#chart-competitive_position)
 
 ## 4. Análisis interno
 
@@ -579,6 +587,8 @@ Figura SVG incluida en HIMS-review.html, en este mismo subepígrafe.
 
 Figura 1. Márgenes históricos de HIMS
 
+[Ver gráfica preservada](HIMS-review.html#qa12-figure-1)
+
 El beneficio bruto menos marketing mejoró de 209,9 a 261,9 entre Q3 de 2025 y Q3 de 2026. Esa mejora fue absorbida por operaciones, tecnología y G&A. El puente de EBIT lo muestra sin atribuir causalidad a categorías que no están desglosadas:
 
 | Puente Q3 2025 a Q3 2026 | Cambio, MUSD |
@@ -595,6 +605,8 @@ G&A es la principal exigencia del escenario central
 El Base de 2031 supone margen bruto del 58%, marketing del 26%, operaciones del 10%, tecnología del 6,5% y G&A del 7,5%. El EBIT resultante es 8%. Frente al Q3 observado, G&A explica 9,51 de los 15,43 puntos de mejora, un 61,7% del total. La mejora del margen bruto aporta solo 0,81 puntos.
 
 Figura 2. Puente al margen operativo central
+
+[Ver gráfica preservada](HIMS-review.html#qa12-figure-2)
 
 G&A Q3 ascendió a 151,482: personal sin SBC 49,753, SBC 36,923 y otros costes calculados por diferencia 64,806. No hubo cargo legal en ese trimestre. Los 35,417 de ajustes consolidados por adquisiciones, transacciones y earn-outs se solapan con categorías de gasto; retirarlos completos de G&A sería incorrecto. La amortización de intangibles de 27,3 también es consolidada, sin atribución completa por función. 10-Q, notas 3, 8 y 18; MD&A [Q3]
 
@@ -1615,7 +1627,30 @@ Los63meses se reproducen sin interpolar saldos; apertura en octubre2026, último
 | 2031-11-30 | 200 | 507,302721 | 396,578532 | 0 | 0 |
 | 2031-12-31 | 200 | 489,75614 | 397,766229 | 0 | 0 |
 
-**Pendiente:** Tabla pendiente — Inversión, financiación y dilución: Los ledgers completos se conservan en 9.3; falta convertirlos en tabla común con las columnas exigidas y reconciliar emisiones y vencimientos.
+#### Inversión, financiación y dilución
+
+MUSD y millones de acciones. Saldos y flujos extraídos de los cuadros anuales QA11; 2026 corresponde a Q4. La inversión es CapEx total anual cuando está disponible. Caja inicial Q4: liquidez de 712,221 MUSD (incluye inversiones disponibles). Obligaciones y principal antiguo se muestran por separado. Faltan conciliación homogénea del flujo disponible y detalle Q4; no se usa el FCFF económico como sustituto del flujo del ledger.
+
+| Escenario | Período | Caja inicial | Flujo disponible | Inversión | Vencimientos | Deuda nueva | Emisión | Recompras | Caja final | Acciones finales |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Bear | 2026 Q4 | 712,221 | N/D (ver ledger mensual) | N/D (Q4) | 65,876923 obligaciones; principal antiguo 0 | 0 | 0 equity bruto; 0 M rescate; 6,387692 M vendedores; 4,41 M empleados | No modeladas | 570,944077 | 245,19579 |
+| Bear | 2027 | 570,944077 | N/D (ver ledger mensual) | 132,712 | 466,359077 obligaciones; principal antiguo 0 | 0 | 113,040275 equity bruto; 15,072037 M rescate; 13,612308 M vendedores; 14,531964 M empleados | No modeladas | 200 | 288,412099 |
+| Bear | 2028 | 200 | N/D (ver ledger mensual) | 131,119456 | 55,536 obligaciones; principal antiguo 0 | 0 | 40,251148 equity bruto; 5,36682 M rescate; 0 M vendedores; 15,113243 M empleados | No modeladas | 283,291724 | 308,892161 |
+| Bear | 2029 | 283,291724 | N/D (ver ledger mensual) | 127,944985 | 28,592 obligaciones; principal antiguo 0 | 0 | 0 equity bruto; 0 M rescate; 0 M vendedores; 14,500432 M empleados | No modeladas | 413,302454 | 323,392593 |
+| Bear | 2030 | 413,302454 | N/D (ver ledger mensual) | 128,122686 | 0 obligaciones; principal antiguo 1.000 | 397,823 | 347,130143 equity bruto; 46,284019 M rescate; 0 M vendedores; 13,83725 M empleados | No modeladas | 200 | 383,513862 |
+| Bear | 2031 | 200 | N/D (ver ledger mensual) | 131,966367 | 0 obligaciones; principal antiguo 0 | 0 | 0 equity bruto; 0 M rescate; 0 M vendedores; 14,252368 M empleados | No modeladas | 200 | 397,766229 |
+| Base | 2026 Q4 | 712,221 | N/D (ver ledger mensual) | N/D (Q4) | 129,753846 obligaciones; principal antiguo 0 | 0 | 2,728 M empleados | No modeladas | 556,187154 | 237,126098 |
+| Base | 2027 | 556,187154 | N/D (ver ledger mensual) | 222,312 | 602,482154 obligaciones; principal antiguo 0 | 327,97247 | 9,337104 M empleados | No modeladas | 200 | 246,463202 |
+| Base | 2028 | 200 | N/D (ver ledger mensual) | 236,39176 | 55,536 obligaciones; principal antiguo 0 | 56,669388 | 9,885474 M empleados | No modeladas | 200 | 256,348676 |
+| Base | 2029 | 200 | N/D (ver ledger mensual) | 244,987824 | 28,592 obligaciones; principal antiguo 0 | 29,17551 | 10,191493 M empleados | No modeladas | 200 | 266,540169 |
+| Base | 2030 | 200 | N/D (ver ledger mensual) | 263,410908 | 0 obligaciones; principal antiguo 1.000 | 1.020,408163 | 10,316927 M empleados | No modeladas | 200 | 276,857096 |
+| Base | 2031 | 200 | N/D (ver ledger mensual) | 271,642499 | 0 obligaciones; principal antiguo 0 | 0 | 10,14132 M empleados | No modeladas | 200 | 286,998416 |
+| Bull | 2026 Q4 | 712,221 | N/D (ver ledger mensual) | N/D (Q4) | 129,753846 obligaciones; principal antiguo 0 | 0 | 1,512 M empleados | No modeladas | 615,267154 | 235,910098 |
+| Bull | 2027 | 615,267154 | N/D (ver ledger mensual) | 282,24 | 602,482154 obligaciones; principal antiguo 0 | 229,496794 | 5,612544 M empleados | No modeladas | 200 | 241,522642 |
+| Bull | 2028 | 200 | N/D (ver ledger mensual) | 324,9792 | 55,536 obligaciones; principal antiguo 0 | 56,669388 | 6,059612 M empleados | No modeladas | 200 | 247,582254 |
+| Bull | 2029 | 200 | N/D (ver ledger mensual) | 365,976576 | 28,592 obligaciones; principal antiguo 0 | 29,17551 | 6,441188 M empleados | No modeladas | 200 | 254,023442 |
+| Bull | 2030 | 200 | N/D (ver ledger mensual) | 402,574234 | 0 obligaciones; principal antiguo 1.000 | 862,377741 | 6,46461 M empleados | No modeladas | 200 | 260,488052 |
+| Bull | 2031 | 200 | N/D (ver ledger mensual) | 431,85236 | 0 obligaciones; principal antiguo 0 | 0 | 6,529608 M empleados | No modeladas | 377,534467 | 267,01766 |
 
 ### 9.4. Análisis histórico de múltiplos
 
@@ -1675,7 +1710,21 @@ La política terminal parte de μ−σ en Bear, μ en Base y μ+σ en Bull. Fact
 
 EV=M×IDC. En Bear y Base, al sustituir M, EV=ancla×factor×FCFF económico: el mantenimiento se cancela algebraicamente. Que una sensibilidad del reparto mantenimiento/crecimiento no cambie EV es una identidad, no validación independiente. En Bull el cap al múltiplo Base modifica esa cancelación simple. No se promedian resultados IDC y DCF.
 
-**Pendiente:** Tabla pendiente — Múltiplos históricos, actuales y pares: El detalle de EV/FCF está conservado en 9.4; falta cuadro homogéneo de todos los múltiplos y pares.
+#### Múltiplos históricos, actuales y pares
+
+MUSD salvo precio, BPA y múltiplos. Los EV históricos son proxies con saldos de cierre; no son pruebas point-in-time. El TTM de los pares utiliza EV de balance con precio de referencia del 04/12/2026; LFMD no incluye el efecto posterior del préstamo de noviembre. Cash FCF de pares e IDC normalizado de HIMS no constituyen una muestra homogénea. No se calcula media de múltiplos incompatibles. BPA y PER y fila TTM propia pendientes de conciliación. Fuente: research/hims/2026-12-08/model/qa10/basis/history_inputs.json y peer_ttm_comparison.json; control normalizado del modelo.
+
+| Empresa | Fecha o ejercicio | Precio | Capitalización | EV | BPA | EBITDA | EBIT | FCF pertinente | PER | EV/EBITDA | EV/EBIT | EV/FCF | Fuente |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| HIMS | 2021 | 6,550 | 1341,388 | 1094,114 | N/D | -110,967 | -115,042 | N/D (IDC normalizado) | N/D | N/M | N/M | No aplicable | history_inputs.json; control normalizado QA11 |
+| HIMS | 2022 | 6,410 | 1336,032 | 1156,407 | N/D | -61,223 | -68,697 | N/D (IDC normalizado) | N/D | N/M | N/M | No aplicable | history_inputs.json; control normalizado QA11 |
+| HIMS | 2023 | 8,900 | 1899,988 | 1679,007 | N/D | -19,938 | -29,453 | -23.692 (IDC normalizado) | N/D | N/M | N/M | No aplicable | history_inputs.json; control normalizado QA11 |
+| HIMS | 2024 | 24,180 | 5339,844 | 5039,593 | N/D | 78,991 | 61,903 | 111.18725 (IDC normalizado) | N/D | 63,80 | 81,41 | 45.32527528111362 | history_inputs.json; control normalizado QA11 |
+| HIMS | 2025 | 32,470 | 7378,662 | 7449,907 | N/D | 160,115 | 105,613 | 144.96875 (IDC normalizado) | N/D | 46,53 | 70,54 | 51.38974480362147 | history_inputs.json; control normalizado QA11 |
+| TDOC | TTM 30/09/26; precio 04/12/26 | 7,84 | 1429,182 | 1579,273 | N/D | 205,552 | -162,956 | 138,797 (FCF caja) | N/D | 7,68 | N/M | 11,38 | peer_ttm_comparison.json |
+| LFMD | TTM 30/09/26; precio 04/12/26 | 1,54 | 74,434 | 88,312 | N/D | -14,342 | -22,387 | -16,668 (FCF caja) | N/D | N/M | N/M | N/M | peer_ttm_comparison.json |
+| GDRX | TTM 30/09/26; precio 04/12/26 | 2,18 | 750,665 | 870,131 | N/D | 204,184 | 116,458 | 154,764 (FCF caja) | N/D | 4,26 | 7,47 | 5,62 | peer_ttm_comparison.json |
+| DOCS | TTM 30/09/26; precio 04/12/26 | 29,31 | 5229,181 | 4515,952 | N/D | 191,047 | 174,287 | 296,720 (FCF caja) | N/D | 23,64 | 25,91 | 15,22 | peer_ttm_comparison.json |
 
 #### Múltiplos históricos, actuales y comparables
 
@@ -1733,7 +1782,15 @@ Es valoración intrínseca, no valor razonable con volatilidad y plazo. Las opci
 
 En Bull, el equity antes de derechos intrínsecos es 12.948,525051 MUSD; menos la prima del convertible de 230,314581 MUSD queda 12.718,210470 MUSD antes de opciones legacy. Los cobros de ejercicio de 39,28064865 MUSD y las 7,726715 millones de acciones legacy se incorporan una sola vez. El precio seleccionado ya incluye estos ajustes.
 
-**Pendiente:** Tabla pendiente — Puente IDC y valoración por múltiplos: El puente IDC está conservado en 9.5; falta normalizar sus columnas y derechos económicos.
+#### Puente IDC y valoración por múltiplos
+
+MUSD y millones de acciones; precio USD/acción. Equity de la columna es el importe tras la prima intrínseca del convertible, si procede, y los cobros de ejercicio; acciones incluyen opciones intrínsecamente positivas. El principal del convertible permanece en la deuda neta. El precio seleccionado se resuelve por bisección; no se altera ningún escenario. Fuente: QA12 líneas 698–723 y modelo QA11.
+
+| Escenario | Métrica terminal | Múltiplo terminal | EV | Caja y deuda | Otros derechos | Equity | Acciones diluidas | Precio por acción | Justificación |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Bear | 90,247839 IDC normalizado | 12,202198 | 1.101,221968 | 489,75614 deuda neta económica; reserva no distribuible | Opciones y prima sin valor intrínseco | 611,465828 | 397,766229 | 1,537249 | EV = IDC × múltiplo; derechos tratados una sola vez. QA11 |
+| Base | 304,813045 IDC normalizado | 16,996235 | 5.180,67412 | 1.162,923071 deuda neta económica; reserva no distribuible | Opciones +7,726715 M; cobros +39,280649 MUSD; prima convertible −0,000000 MUSD | 4057,031699 | 294,725131 | 13,765476 | EV = IDC × múltiplo; derechos tratados una sola vez. QA11 |
+| Bull | 775,082872 IDC normalizado | 16,996235 | 13.173,490584 | 224,965533 deuda neta económica; reserva no distribuible | Opciones +7,726715 M; cobros +39,280649 MUSD; prima convertible −230,314581 MUSD | 12757,491119 | 274,744375 | 46,434039 | EV = IDC × múltiplo; derechos tratados una sola vez. QA11 |
 
 ### 9.6. Descuento de flujos de caja (DCF)
 
@@ -1817,7 +1874,31 @@ Bull: transición explícita del DCF central
 | Base | 1.130,355896 | 2.531,118204 | 3.661,4741 | 1.162,923071 | 8,610842 |
 | Bull | 3.165,100233 | 6.810,567958 | 9.975,668191 | 224,965533 | 35,344837 |
 
-**Pendiente:** Tabla pendiente — Descuento de flujos de caja: Los flujos y ecuaciones están conservados en 9.6; falta matriz común completa, con fecha de valoración homogénea.
+#### Descuento de flujos de caja
+
+Valores a 31/12/2031, NO valores presentes a 04/12/2026. FCFF y valor en MUSD; precio en USD/acción. PV anual = FCFF/(1+0,12)^(año−2031), calculado con los flujos publicados redondeados. Las sumas y valores de perpetuidad proceden del modelo QA11; crecimiento estable Bear 2%, Base/Bull 3%. El control de reinversión adicional se conserva en el texto. No sustituye el método de múltiplos seleccionado.
+
+| Escenario | Ejercicio | FCFF o FCFE | Tasa de descuento | Factor descuento | Valor presente | Valor terminal | EV o equity | Precio por acción |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Bear | 2032 | 78,214383 | 12% | 0,892857 | 69,834271 | — | — | — |
+| Bear | 2033 | 79,67867 | 12% | 0,797194 | 63,519348 | — | — | — |
+| Bear | 2034 | 81,172244 | 12% | 0,711780 | 57,776800 | — | — | — |
+| Bear | 2035 | 82,695689 | 12% | 0,635518 | 52,554605 | — | — | — |
+| Bear | 2036 | 84,249602 | 12% | 0,567427 | 47,805487 | — | — | — |
+| Bear | 2037 | 81,786595 | 12% | 0,506631 | 41,435634 | — | — | — |
+| Bear | 31/12/2031 (total) | — | 12% | — | Ver suma anual | PV perpetuidad 417,723877; g=2% | 750,650021 | 0,655898 |
+| Base | 2032 | 250,071385 | 12% | 0,892857 | 223,278022 | — | — | — |
+| Base | 2033 | 286,706817 | 12% | 0,797194 | 228,560919 | — | — | — |
+| Base | 2034 | 323,046662 | 12% | 0,711780 | 229,938233 | — | — | — |
+| Base | 2035 | 357,838841 | 12% | 0,635518 | 227,413053 | — | — | — |
+| Base | 2036 | 389,769476 | 12% | 0,567427 | 221,165668 | — | — | — |
+| Base | 31/12/2031 (total) | — | 12% | — | Ver suma anual | PV perpetuidad 2.531,118204; g=3% | 3.661,4741 | 8,610842 |
+| Bull | 2032 | 711,524272 | 12% | 0,892857 | 635,289529 | — | — | — |
+| Bull | 2033 | 817,997967 | 12% | 0,797194 | 652,102971 | — | — | — |
+| Bull | 2034 | 914,606737 | 12% | 0,711780 | 650,999010 | — | — | — |
+| Bull | 2035 | 993,851431 | 12% | 0,635518 | 631,610552 | — | — | — |
+| Bull | 2036 | 1.048,766313 | 12% | 0,567427 | 595,098171 | — | — | — |
+| Bull | 31/12/2031 (total) | — | 12% | — | Ver suma anual | PV perpetuidad 6.810,567958; g=3% | 9.975,668191 | 35,344837 |
 
 ### 9.7. Escenarios Bear, Base y Bull
 
@@ -1935,6 +2016,8 @@ Figura SVG incluida en HIMS-review.html, en este mismo subepígrafe.
 
 Figura 3. Sensibilidad de la valoración central a madurez y reinversión
 
+[Ver gráfica preservada](HIMS-review.html#qa12-figure-3)
+
 Derecho convertible y cobertura del alcista
 
 El convertible 2032 tiene principal de 402,5 y un precio inicial de conversión próximo a 29,53 USD. Un precio alcista superior hace material el derecho del tenedor aunque el vencimiento sea posterior al horizonte. La valoración principal incorpora su exposición económica por conversión sin contar simultáneamente todo el principal como deuda y todas las acciones como dilución. No afirma que la conversión se produzca automáticamente en 2031: distingue ese control económico de los requisitos y modos de liquidación contractuales. 10-Q, nota de deuda [Q3]; Puente convertible [MODEL]
@@ -1994,9 +2077,70 @@ Sensibilidades y condiciones de continuidad
 
 Los casos sin financiación suficiente presentan precio N/D, no un cero automático. La sensibilidad de liquidación separada necesita además un waterfall. No se cambia más de un eje salvo los casos explícitos de precio conjunto/decreciente; ninguna fila es una probabilidad.
 
-**Pendiente:** Tabla pendiente — Sensibilidades de valoración: Las sensibilidades completas se conservan en 9.10; falta matriz común de dos variables y mapa de calor.
+#### Sensibilidades de valoración
 
-**Pendiente:** Gráfica pendiente — Sensibilidad de la valoración a las hipótesis y al múltiplo de salida: Pendiente de datos/transformación y validación del gráfico común; conservar gráficas y análisis existentes.
+Matriz WACC/g completa del control Bear; controles de financiación, madurez, margen e inversión del modelo seleccionado. No financiado ≠ precio cero automático. Pendientes cuadrículas equivalentes Base/Bull y cruce múltiplo × FCF terminal con puente de derechos por celda.
+
+| Escenario | Variable A | Variable B | Rango A | Rango B | Precio o CAGR resultante | Supuestos fijos |
+| --- | --- | --- | --- | --- | --- | --- |
+| Bear DCF | WACC | g estable | 10% | 1% | 0,997726 USD | Valor a 2031; mismo puente de deuda y derechos |
+| Bear DCF | WACC | g estable | 10% | 2% | 1,118534 USD | Valor a 2031; mismo puente de deuda y derechos |
+| Bear DCF | WACC | g estable | 10% | 3% | 1,273858 USD | Valor a 2031; mismo puente de deuda y derechos |
+| Bear DCF | WACC | g estable | 12% | 1% | 0,598888 USD | Valor a 2031; mismo puente de deuda y derechos |
+| Bear DCF | WACC | g estable | 12% | 2% | 0,655898 USD | Valor a 2031; mismo puente de deuda y derechos |
+| Bear DCF | WACC | g estable | 12% | 3% | 0,725576 USD | Valor a 2031; mismo puente de deuda y derechos |
+| Bear DCF | WACC | g estable | 14% | 1% | 0,322203 USD | Valor a 2031; mismo puente de deuda y derechos |
+| Bear DCF | WACC | g estable | 14% | 2% | 0,346844 USD | Valor a 2031; mismo puente de deuda y derechos |
+| Bear DCF | WACC | g estable | 14% | 3% | 0,375965 USD | Valor a 2031; mismo puente de deuda y derechos |
+| Bear continuidad | Caso de sensibilidad QA11 | — | JOINT_MARKET_5 | — | N/D (ruta no financiada) | UNFUNDED_PATH_NOT_AUTOMATIC_ZERO; fallo 2027-09-01 |
+| Bear continuidad | Caso de sensibilidad QA11 | — | JOINT_MARKET_7.5 | — | N/D (ruta no financiada) | UNFUNDED_PATH_NOT_AUTOMATIC_ZERO; fallo 2027-12-01 |
+| Bear continuidad | Caso de sensibilidad QA11 | — | JOINT_MARKET_10 | — | 1,537249 USD | CONDITIONAL_CONTINUATION |
+| Bear continuidad | Caso de sensibilidad QA11 | — | JOINT_MARKET_15 | — | 1,791146 USD | CONDITIONAL_CONTINUATION |
+| Bear continuidad | Caso de sensibilidad QA11 | — | LATE_DECLINE_8_7_6_4 | — | 1,299443 USD | CONDITIONAL_CONTINUATION |
+| Bear continuidad | Caso de sensibilidad QA11 | — | LATE_DECLINE_8_6_4_2 | — | N/D (ruta no financiada) | UNFUNDED_PATH_NOT_AUTOMATIC_ZERO; fallo 2030-05-15 |
+| Bear continuidad | Caso de sensibilidad QA11 | — | LATE_DECLINE_6_4_2_1 | — | N/D (ruta no financiada) | UNFUNDED_PATH_NOT_AUTOMATIC_ZERO; fallo 2028-03-31 |
+| Bear continuidad | Caso de sensibilidad QA11 | — | RESCUE_BUDGET_0.25 | — | N/D (ruta no financiada) | UNFUNDED_PATH_NOT_AUTOMATIC_ZERO; fallo 2030-05-15 |
+| Bear continuidad | Caso de sensibilidad QA11 | — | RESCUE_BUDGET_0.5 | — | 1,537249 USD | CONDITIONAL_CONTINUATION |
+| Bear continuidad | Caso de sensibilidad QA11 | — | RESCUE_BUDGET_0.75 | — | 1,537249 USD | CONDITIONAL_CONTINUATION |
+| Bear continuidad | Caso de sensibilidad QA11 | — | EUC_ELIGIBLE_0 | — | N/D (ruta no financiada) | UNFUNDED_PATH_NOT_AUTOMATIC_ZERO; fallo 2027-12-01 |
+| Bear continuidad | Caso de sensibilidad QA11 | — | EUC_ELIGIBLE_0.5 | — | 1,537249 USD | CONDITIONAL_CONTINUATION |
+| Bear continuidad | Caso de sensibilidad QA11 | — | EUC_ELIGIBLE_0.7 | — | 1,537557 USD | CONDITIONAL_CONTINUATION |
+| Bear continuidad | Caso de sensibilidad QA11 | — | EUC_ELIGIBLE_0.9 | — | 1,537711 USD | CONDITIONAL_CONTINUATION |
+| Bear continuidad | Caso de sensibilidad QA11 | — | EUC_CAP_0 | — | N/D (ruta no financiada) | UNFUNDED_PATH_NOT_AUTOMATIC_ZERO; fallo 2027-12-01 |
+| Bear continuidad | Caso de sensibilidad QA11 | — | EUC_CAP_10 | — | N/D (ruta no financiada) | UNFUNDED_PATH_NOT_AUTOMATIC_ZERO; fallo 2028-03-31 |
+| Bear continuidad | Caso de sensibilidad QA11 | — | EUC_CAP_20 | — | 1,537249 USD | CONDITIONAL_CONTINUATION |
+| Bear continuidad | Caso de sensibilidad QA11 | — | EUC_CAP_40 | — | 1,548506 USD | CONDITIONAL_CONTINUATION |
+| Bear continuidad | Caso de sensibilidad QA11 | — | MATURITY_0.25 | — | 0,746245 USD | CONDITIONAL_CONTINUATION |
+| Bear continuidad | Caso de sensibilidad QA11 | — | MATURITY_0.35 | — | 1,537249 USD | CONDITIONAL_CONTINUATION |
+| Bear continuidad | Caso de sensibilidad QA11 | — | MATURITY_0.45 | — | 2,328254 USD | CONDITIONAL_CONTINUATION |
+| Bear continuidad | Caso de sensibilidad QA11 | — | TERMINAL_MARGIN_DELTA_-1 | — | 0,3671 USD | CONDITIONAL_CONTINUATION |
+| Bear continuidad | Caso de sensibilidad QA11 | — | TERMINAL_MARGIN_DELTA_0 | — | 1,537249 USD | CONDITIONAL_CONTINUATION |
+| Bear continuidad | Caso de sensibilidad QA11 | — | TERMINAL_MARGIN_DELTA_1 | — | 2,706259 USD | CONDITIONAL_CONTINUATION |
+| Bear continuidad | Caso de sensibilidad QA11 | — | EUC_OBLIGATION_1 | — | 1,537249 USD | CONDITIONAL_CONTINUATION |
+| Bear continuidad | Caso de sensibilidad QA11 | — | EUC_OBLIGATION_1.1 | — | N/D (ruta no financiada) | UNFUNDED_PATH_NOT_AUTOMATIC_ZERO; fallo 2027-12-01 |
+| Bear continuidad | Caso de sensibilidad QA11 | — | EUC_OBLIGATION_1.2 | — | N/D (ruta no financiada) | UNFUNDED_PATH_NOT_AUTOMATIC_ZERO; fallo 2027-12-01 |
+| Bear continuidad | Caso de sensibilidad QA11 | — | MAINTENANCE_0.025 | — | 1,537249 USD | CONDITIONAL_CONTINUATION |
+| Bear continuidad | Caso de sensibilidad QA11 | — | MAINTENANCE_0.03 | — | 1,537249 USD | CONDITIONAL_CONTINUATION |
+| Bear continuidad | Caso de sensibilidad QA11 | — | MAINTENANCE_0.035 | — | 1,537249 USD | CONDITIONAL_CONTINUATION |
+| Bear continuidad | Caso de sensibilidad QA11 | — | ADJUSTMENT_COST_0 | — | 1,561933 USD | CONDITIONAL_CONTINUATION |
+| Bear continuidad | Caso de sensibilidad QA11 | — | ADJUSTMENT_COST_1 | — | 1,537249 USD | CONDITIONAL_CONTINUATION |
+| Bear continuidad | Caso de sensibilidad QA11 | — | ADJUSTMENT_COST_2 | — | N/D (ruta no financiada) | UNFUNDED_PATH_NOT_AUTOMATIC_ZERO; fallo 2028-03-31 |
+| Bear continuidad | Caso de sensibilidad QA11 | — | REFINANCE_FRACTION_0 | — | N/D (ruta no financiada) | UNFUNDED_PATH_NOT_AUTOMATIC_ZERO; fallo 2030-05-15 |
+| Bear continuidad | Caso de sensibilidad QA11 | — | REFINANCE_FRACTION_0.25 | — | 1,864324 USD | CONDITIONAL_CONTINUATION |
+| Bear continuidad | Caso de sensibilidad QA11 | — | REFINANCE_FRACTION_0.5 | — | 1,537249 USD | CONDITIONAL_CONTINUATION |
+| Bear continuidad | Caso de sensibilidad QA11 | — | REFINANCE_FRACTION_0.75 | — | 1,537249 USD | CONDITIONAL_CONTINUATION |
+| Bear continuidad | Caso de sensibilidad QA11 | — | REFINANCE_RATE_0.08 | — | 1,554548 USD | CONDITIONAL_CONTINUATION |
+| Bear continuidad | Caso de sensibilidad QA11 | — | REFINANCE_RATE_0.1 | — | 1,537249 USD | CONDITIONAL_CONTINUATION |
+| Bear continuidad | Caso de sensibilidad QA11 | — | REFINANCE_RATE_0.12 | — | 1,519442 USD | CONDITIONAL_CONTINUATION |
+| Bear continuidad | Caso de sensibilidad QA11 | — | RCF_EXIT_COLLATERAL_14.42 | — | N/D (ruta no financiada) | UNFUNDED_PATH_NOT_AUTOMATIC_ZERO; fallo 2028-03-31 |
+| Bear continuidad | Caso de sensibilidad QA11 | — | NO_EXTERNAL_EQUITY | — | N/D (ruta no financiada) | UNFUNDED_PATH_NOT_AUTOMATIC_ZERO; fallo 2027-09-01 |
+| Bear continuidad | Caso de sensibilidad QA11 | — | NO_SELLER_OR_EXTERNAL_EQUITY | — | N/D (ruta no financiada) | UNFUNDED_PATH_NOT_AUTOMATIC_ZERO; fallo 2027-06-01 |
+
+#### Sensibilidad de la valoración a las hipótesis y al múltiplo de salida
+
+Cuadrícula 3×3 del control DCF Bear QA11, a 31/12/2031. No es el precio del escenario seleccionado por múltiplos; otras matrices pendientes.
+
+[Ver gráfica](HIMS-review.html#chart-valuation_sensitivity)
 
 ### 9.11. Alfa histórico y rentabilidad relativa
 
