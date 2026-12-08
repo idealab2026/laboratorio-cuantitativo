@@ -420,6 +420,27 @@ function renderSessionTrades(row,session){
       '</td><td>'+operationNumber(f.fee)+'</td></tr>').join("")+'</tbody></table></div>';
 }
 
+// Classify by signal/selection cadence, not by daily mark-to-market or
+// workflow execution frequency. Passive references follow their own cohort.
+const sessionFrequencies=[["daily","Diarios"],["weekly","Semanales"],["other","Otros"]];
+export function sessionFrequency(id){
+  if(gsIds.includes(id))return "daily";
+  if(id==="IL-R002")return "weekly"; // Debate Alpha: weekly rebalance, daily valuation.
+  if(!/^IL-\d{3}$/.test(id))return "other";
+  const n=Number(id.slice(3));
+  if((n>=10&&n<=18)||[42,43,44].includes(n))return "daily";
+  if((n>=19&&n<=36)||[37,40,41].includes(n))return "weekly";
+  return "other"; // Monthly Capital Cycle/Buy The Dip and unclassified cadences.
+}
+function sessionFrequencyTabs(rows,selected){
+  const counts={daily:0,weekly:0,other:0};
+  for(const row of rows)counts[sessionFrequency(row.id)]++;
+  return '<div class="terminal-mode session-frequency-tabs" role="group" aria-label="Frecuencia de selección de los algoritmos">'+
+    sessionFrequencies.map(([key,label])=>'<button type="button" class="outline-btn" data-action="session-frequency" data-value="'+key+
+      '" aria-pressed="'+(selected===key)+'" aria-controls="session-frequency-rows">'+label+' <span class="session-frequency-count">'+counts[key]+'</span></button>').join("")+
+    '</div>';
+}
+
 export function renderLiveSession(session, live, now = Date.now(), loadingPlan = false, competingStrategies = null, context = {}) {
   const date = longDate.format(new Date(session.date + "T12:00:00Z"));
   const phase = {before: "Antes de la apertura", open: "Mercado abierto",
@@ -455,6 +476,7 @@ export function renderLiveSession(session, live, now = Date.now(), loadingPlan =
   const marketWidth = position(session.close).toFixed(2);
   const nowMarker = now >= session.open && now <= end ? '<i class="session-live-now" style="' + style(now) + '" aria-hidden="true"></i>' : "";
   const individual=buildIndividualTimelineRows(session,rows,context,now);
+  const selectedFrequency=sessionFrequencies.some(([key])=>key===context.frequency)?context.frequency:"daily";
   const marker=(time,kind,label,url=null)=> {
     if(!Number.isFinite(time))return "";
     const title=escape(label+" · "+clock(time,session));
@@ -475,7 +497,8 @@ export function renderLiveSession(session, live, now = Date.now(), loadingPlan =
     const trades=[...buckets.values()].map(b=>marker(b.time,"trade",
       b.labels.length+" operaciones paper: "+b.labels.join(", "))).join("");
     const name=row.name===row.id||row.name?.startsWith(row.id+" ")?row.name:row.id+" · "+row.name;
-    return '<details class="session-individual-lane session-trade-disclosure" data-session-detail="'+escape(session.date+":"+row.id)+'" data-session-algorithm="'+escape(row.id)+'">'+
+    const frequency=sessionFrequency(row.id);
+    return '<details class="session-individual-lane session-trade-disclosure" data-session-detail="'+escape(session.date+":"+row.id)+'" data-session-algorithm="'+escape(row.id)+'" data-session-frequency="'+frequency+'"'+(frequency===selectedFrequency?"":" hidden")+'>'+
       '<summary class="session-live-lane session-row-toggle" aria-label="'+escape("Ver operaciones de hoy de "+name)+'">'+
       '<span class="session-live-lane-name"><strong>'+escape(name)+'</strong><small>'+escape(row.group||"")+'</small></span>'+
       '<span class="session-live-track" style="--market-width:'+marketWidth+'%">'+nowMarker+
@@ -501,6 +524,7 @@ export function renderLiveSession(session, live, now = Date.now(), loadingPlan =
   return header+
     '<p class="session-live-freshness" role="status">'+escape(statusText)+' '+escape(clockText)+
     ' · Actualización cada 3 min. Pulsa una fila para ver sus operaciones de hoy.</p>'+
+    sessionFrequencyTabs(individual,selectedFrequency)+
     '<div class="session-live-scroll" tabindex="0" role="region" aria-label="Cronología de ejecuciones">' +
     '<div class="session-live-chart"><div class="session-live-sticky">' +
     '<div class="session-live-legend" aria-label="Significado de los marcadores de la cronología">' +
@@ -517,6 +541,8 @@ export function renderLiveSession(session, live, now = Date.now(), loadingPlan =
     '<span class="session-live-open">Apertura ' + clock(session.open, session) + '</span>' +
     '<span class="session-live-close" style="' + style(session.close) + '">Cierre ' + clock(session.close, session) + '</span>' +
     '<span class="session-live-end">' + clock(end, session) + '</span></div><span>Actividad individual / poscierre</span></div></div>' +
-    '<div class="session-live-body">' + chartRows + '</div>' + sharedCapture + '</div></div>' +
+    '<div class="session-live-body" id="session-frequency-rows">' + chartRows +
+    (individual.some(row=>sessionFrequency(row.id)===selectedFrequency)?"":'<p class="session-live-note session-frequency-empty">No hay carteras disponibles en esta categoría.</p>')+
+    '</div>' + sharedCapture + '</div></div>' +
     '<p class="session-live-note">Los marcadores de motores no acreditan operaciones individuales. La cronología solo sitúa operaciones con hora verificada; el desplegable muestra también las operaciones fechadas sin hora cuando el diario de hoy las publica.</p>';
 }
