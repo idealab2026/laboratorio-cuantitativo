@@ -1,5 +1,11 @@
 # MIDAS · Laboratorio cuantitativo de IDEA LAB
 
+## Guía institucional de tesis · 8 de diciembre de 2026
+
+El método vigente se encuentra en [Protocolo de análisis y cinco puertas](docs/THESIS_RESEARCH_PROTOCOL.md), [Estructura fija del informe](docs/THESIS_REPORT_STANDARD.md) y [Plantilla de evidencia y cálculos](docs/THESIS_ARTIFACT_TEMPLATE.md). [AGENTS.md](AGENTS.md) establece la lectura y aplicación obligatorias.
+
+Todas las fichas comparten once capítulos, con análisis directivo, competidores y cálculos en apartados propios. Una edición histórica conserva su alcance y muestra sus lagunas; la nueva estructura no implica que se haya vuelto a auditar su contenido. Cada cifra económica de una edición revisada debe enlazar datos o hipótesis con fuentes, fórmulas e inputs públicos. La reproducción del cálculo no certifica el cumplimiento de los supuestos.
+
 Laboratorio público e independiente para comparar estrategias de inversión **paper** (ficticias), investigar modelos y formalizar tesis verificables. La aplicación se ejecuta completamente en el navegador y no utiliza datos personales ni infraestructura privada.
 
 **Estado científico: competición sintética y fuentes primarias separadas.** Los 23 resultados paper siguen basándose en activos ficticios. El piloto independiente del BCE ofrece observaciones oficiales de EUR/USD (referencias, no precios de operaciones), y existe un primer screening público fechado de una empresa. No se importan historiales ni modelos personales.
@@ -350,3 +356,4 @@ necesariamente al cierre previo**. Si no carga el widget, permanece el enlace
 al proveedor para consultar el precio. El frontend solo admite marcos de
 `s.tradingview.com`, aplica carga perezosa y mantiene referencia visible a
 TradingView. Los escenarios y CAGR son los originales, fechados y separados.
+

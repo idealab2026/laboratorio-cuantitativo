@@ -1,0 +1,172 @@
+#!/usr/bin/env python3
+"""Meaningful rejection tests for the publication evidence contract."""
+from __future__ import annotations
+
+import copy
+import json
+from pathlib import Path
+import tempfile
+import unittest
+
+from audit_thesis_standard import Audit, extract_numeric_tokens, sha256_bytes, source_sha256, valuation_snapshot
+
+
+class ThesisEvidenceContractTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        self.source = "Dato: 10. Resultado: 20.\n"
+        self.registry = {
+            "schema_version": 1, "units": "USD millions unless stated",
+            "sources": [{"id": "S", "url": "https://example.test/filing", "locator": "Table: income statement"}],
+            "records": [
+                {"id": "F", "kind": "reported_fact", "value": 10, "unit": "USDm", "status": "sourced", "source_refs": ["S"]},
+                {"id": "TWO", "kind": "method_constant", "value": 2, "unit": "factor", "status": "documented", "reason": "Explicit test scaling factor"},
+                {"id": "C", "kind": "calculated", "value": 20, "unit": "USDm", "status": "reproduced", "formula": "F * TWO", "operands": ["F", "TWO"]},
+            ], "gaps": [],
+        }
+        self.coverage = {
+            "schema_version": 1, "source_sha256": source_sha256(self.source),
+            "blocks": [{"start_line": 1, "end_line": 1, "kind": "economic", "record_ids": ["F", "C"],
+                        "reason": "Fact and derived result", "numbers": [{"raw": "10", "record_ids": ["F"]}, {"raw": "20", "record_ids": ["C"]}]}],
+        }
+        self.report = {"ticker": "EX", "publication_gate": "approved", "source_text": self.source,
+                       "research_standard": {"version": "2026-12-08", "status": "reviewed_with_exceptions",
+                                             "numeric_registry": "research/numbers.json", "numeric_coverage": "research/coverage.json", "audit": "research/review.json"}}
+        self.watch = {"ticker": "EX", "referencePrice": 10, "currency": "USD"}
+        self.legacy = {"schema": "midas_thesis_standard_legacy_v1", "reports": {}}
+        self.quality = {
+            "schema_version": 1, "ticker": "EX", "standard_version": "2026-12-08", "report_author": "analyst",
+            "source_sha256": source_sha256(self.source), "material_gaps": [],
+            "gates": [{"id": f"G0{i}", "status": "approved", "reviewer": "reviewer", "author": "analyst",
+                       "scope": "Explicit candidate review", "reviewed_at": "2026-12-08T13:00:00Z", "evidence": ["research/review-evidence.md"]} for i in range(1, 6)],
+        }
+
+    def write(self, name, value):
+        path = self.root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        content = (json.dumps(value, ensure_ascii=False) + "\n").encode()
+        path.write_bytes(content)
+        return sha256_bytes(content)
+
+    def run_audit(self):
+        self.quality["numeric_registry_sha256"] = self.write("research/numbers.json", self.registry)
+        self.quality["numeric_coverage_sha256"] = self.write("research/coverage.json", self.coverage)
+        mh = self.write("research/manifest.json", {"files": []})
+        self.quality["model_manifest"] = {"path": "research/manifest.json", "sha256": mh}
+        self.write("research/review.json", self.quality)
+        evidence = self.root / "research/review-evidence.md"
+        evidence.write_text("Independent fixture review of the declared candidate.\n")
+        self.write("data/thesis-reports.json", {"reports": [self.report]})
+        self.write("data/public-theses.json", {"records": [self.watch]})
+        self.write("data/thesis-standard-legacy.json", self.legacy)
+        return Audit(self.root).run()
+
+    def assert_rejected(self, fragment):
+        result = self.run_audit()
+        self.assertFalse(result["passed"])
+        self.assertTrue(any(fragment in error for error in result["errors"]), result["errors"])
+
+    def test_valid_contract_is_not_claimed_scientific_validation(self):
+        result = self.run_audit()
+        self.assertTrue(result["passed"], result["errors"])
+        self.assertIn("not an automated scientific", result["scope"])
+
+    def test_fact_without_source_is_rejected(self):
+        self.registry["records"][0]["source_refs"] = []
+        self.assert_rejected("lacks source")
+
+    def test_external_guidance_requires_source_and_keeps_forecast_kind(self):
+        self.registry["records"][0]["kind"] = "management_guidance_point"
+        self.assertTrue(self.run_audit()["passed"])
+        self.registry["records"][0]["source_refs"] = []
+        self.assert_rejected("management guidance lacks source")
+
+    def test_calculation_without_operands_is_rejected(self):
+        self.registry["records"][2]["operands"] = []
+        self.assert_rejected("lacks operand IDs")
+
+    def test_unknown_dependency_is_rejected(self):
+        self.registry["records"][2]["operands"] = ["MISSING"]
+        self.assert_rejected("unresolved operand")
+
+    def test_cycle_is_rejected(self):
+        self.registry["records"][2]["operands"] = ["C"]
+        self.assert_rejected("cyclic numeric dependency")
+
+    def test_nonfinite_number_is_rejected(self):
+        self.registry["records"][0]["value"] = float("nan")
+        self.assert_rejected("non-finite")
+
+    def test_orphan_numeric_occurrence_is_rejected(self):
+        self.coverage["blocks"][0]["numbers"][1]["record_ids"] = []
+        self.assert_rejected("orphan numeric occurrence")
+
+    def test_uncovered_numeric_line_is_rejected(self):
+        self.report["source_text"] += "Otra cifra: 30.\n"
+        self.coverage["source_sha256"] = source_sha256(self.report["source_text"])
+        self.quality["source_sha256"] = self.coverage["source_sha256"]
+        self.assert_rejected("line 2: numeric coverage count 0")
+
+    def test_duplicate_occurrence_cannot_be_omitted(self):
+        self.report["source_text"] = "Dato: 10. Otra aparición: 10. Resultado: 20.\n"
+        self.coverage["source_sha256"] = source_sha256(self.report["source_text"])
+        self.quality["source_sha256"] = self.coverage["source_sha256"]
+        self.assert_rejected("multiplicities")
+
+    def test_economic_text_cannot_be_exempted_as_metadata(self):
+        self.coverage["blocks"][0]["kind"] = "structural_metadata"
+        self.assert_rejected("improperly exempts economic prose")
+
+    def test_author_cannot_approve_own_gate(self):
+        self.quality["gates"][2]["reviewer"] = "analyst"
+        self.assert_rejected("self approval")
+
+    def test_anonymous_automatic_pass_is_rejected(self):
+        del self.quality["gates"][2]["reviewer"]
+        self.assert_rejected("reviewer and author must be named")
+
+    def test_missing_review_evidence_is_rejected(self):
+        self.quality["gates"][2]["evidence"] = ["research/nonexistent-review.md"]
+        self.assert_rejected("evidence file missing")
+
+    def test_gate_order_is_enforced(self):
+        self.quality["gates"][0], self.quality["gates"][1] = self.quality["gates"][1], self.quality["gates"][0]
+        self.assert_rejected("sequential G01..G05")
+
+    def test_changed_source_requires_new_bound_review(self):
+        self.quality["source_sha256"] = "a" * 64
+        self.assert_rejected("source_sha256 mismatch")
+
+    def test_new_approved_report_cannot_omit_standard(self):
+        self.report.pop("research_standard")
+        self.assert_rejected("new or changed approved report")
+
+    def test_owner_authorization_cannot_be_used_for_arbitrary_report(self):
+        self.report["research_standard"]["status"] = "owner_authorized_uncertified"
+        self.assert_rejected("Only the exact HIMS owner-authorized edition")
+
+    def test_legacy_is_preserved_without_certifying_new_standard(self):
+        self.report.pop("research_standard")
+        self.legacy["reports"]["EX"] = {"source_sha256": source_sha256(self.source), "valuation": valuation_snapshot(self.watch)}
+        result = self.run_audit()
+        self.assertTrue(result["passed"], result["errors"])
+        self.assertEqual(result["legacy_preserved_not_certified"], ["EX"])
+        self.assertEqual(result["current_contract_checked"], [])
+
+    def test_legacy_valuation_mutation_is_rejected(self):
+        self.report.pop("research_standard")
+        self.legacy["reports"]["EX"] = {"source_sha256": source_sha256(self.source), "valuation": valuation_snapshot(self.watch)}
+        self.watch["referencePrice"] = 11
+        self.assert_rejected("legacy valuation changed")
+
+    def test_lexical_ids_are_not_financial_numbers(self):
+        self.assertEqual(extract_numeric_tokens("GLP-1; Form 10-Q; QA11 [Q3] [A25]. Ingresos: 100; FY2026; 2,5%."), ["100", "2026", "2,5%"])
+
+    def test_full_decimal_precision_is_not_truncated(self):
+        self.assertEqual(extract_numeric_tokens("14.8700, 1.5372492262158297 y 500.4215666"), ["14.8700", "1.5372492262158297", "500.4215666"])
+
+
+if __name__ == "__main__":
+    unittest.main()

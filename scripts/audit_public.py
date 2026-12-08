@@ -113,6 +113,57 @@ REPOSITORY |= {"scripts/preopen_clock_backup.py", "scripts/test_preopen_clock_ba
 # Reviewed cash-merger reconciliation and its tests are repository-only.
 REPOSITORY |= {"classic_sp500/cash_merger_recovery.py",
                "classic_sp500/tests/test_cash_merger_recovery.py"}
+# Exact thesis-standard review files, repository-only. The privacy scan still
+# applies to every file; none are added to RELEASE or exempted from review.
+REPOSITORY |= {
+    ".github/workflows/thesis-preview.yml",
+    "AGENTS.md",
+    "data/thesis-standard-legacy.json",
+    "docs/THESIS_ARTIFACT_TEMPLATE.md",
+    "docs/THESIS_REPORT_STANDARD.md",
+    "docs/THESIS_RESEARCH_PROTOCOL.md",
+    "research/hims/2026-12-08/ARITHMETIC_REVIEW_RECEIPT.json",
+    "research/hims/2026-12-08/README.md",
+    "research/hims/2026-12-08/audit_numeric_tables.py",
+    "research/hims/2026-12-08/audit_rendered_charts.py",
+    "research/hims/2026-12-08/management_source_inputs.json",
+    "research/hims/2026-12-08/management_detail_inputs.json",
+    "research/hims/2026-12-08/audit_management_detail.py",
+    "research/hims/2026-12-08/audit_remaining_narrative.py",
+    "research/hims/2026-12-08/supplemental_source_inputs.json",
+    "research/hims/2026-12-08/figure_source_inputs.json",
+    "research/hims/2026-12-08/expected_valuation.json",
+    "research/hims/2026-12-08/model/dcf/basis/dcf_fade.py",
+    "research/hims/2026-12-08/model/dcf/basis/model.py",
+    "research/hims/2026-12-08/model/dcf/basis/model_inputs.json",
+    "research/hims/2026-12-08/model/dcf/reverse_model.py",
+    "research/hims/2026-12-08/model/qa10/basis/history_inputs.json",
+    "research/hims/2026-12-08/model/qa10/basis/independent_dcf_control.json",
+    "research/hims/2026-12-08/model/qa10/basis/model.py",
+    "research/hims/2026-12-08/model/qa10/basis/model_inputs.json",
+    "research/hims/2026-12-08/model/qa10/basis/normalization_inputs.json",
+    "research/hims/2026-12-08/model/qa10/basis/peer_inputs.json",
+    "research/hims/2026-12-08/model/qa10/basis/peer_ttm_comparison.json",
+    "research/hims/2026-12-08/model/qa10/build_qa10_convertible_controls.py",
+    "research/hims/2026-12-08/model/qa10/build_quantitative_closure.py",
+    "research/hims/2026-12-08/model/qa11/INPUT_EVIDENCE.md",
+    "research/hims/2026-12-08/model/qa11/basis/bear_unfunded_residual.json",
+    "research/hims/2026-12-08/model/qa11/basis/final_candidate_complete_scenarios.csv",
+    "research/hims/2026-12-08/model/qa11/basis/model_inputs.json",
+    "research/hims/2026-12-08/model/qa11/basis/normalized_historical_statistics.json",
+    "research/hims/2026-12-08/model/qa11/basis/qa10_model.py",
+    "research/hims/2026-12-08/model/qa11/build_continuity.py",
+    "research/hims/2026-12-08/model/qa11/continuity_inputs.json",
+    "research/hims/2026-12-08/report_numeric_inventory.json",
+    "research/hims/2026-12-08/reproduce_all.py",
+    "research/hims/2026-12-08/tweet_calculations.json",
+    "research/hims/2026-12-08/tweet_calculations.py",
+    "scripts/audit_thesis_standard.py",
+    "scripts/audit_hims_owner_release.py",
+    "research/hims/2026-12-08/OWNER_RELEASE.json",
+    "scripts/test_thesis_standard.py",
+}
+
 issues = []
 try:
     private_terms = configured_terms()

@@ -1,0 +1,222 @@
+{
+  "metadata": {
+    "company_id": "Hims & Hers Health, Inc.; CIK0001773751",
+    "ticker": "HIMS",
+    "as_of_date": "2026-12-08",
+    "last_reported_fy": 2025,
+    "forecast_base_year": 2026,
+    "valuation_horizon": "2031-12-31",
+    "canonical_method": "HIMS normalized pre-financing IDC; QA10 E01/E02 preserved, new E03/E04 review required",
+    "reference_price": 14.87,
+    "reference_date": "2026-12-04",
+    "currency": "USD",
+    "units": "USD millions and million shares; per-share USD",
+    "status": "ANALYST_INPUTS_AWAIT_INDEPENDENT_REVIEW",
+    "revision": "QA11.4_PRIOR_FY_REFINANCE_CONSTANT_EBITA_AGGREGATION_RCF"
+  },
+  "operating": {
+    "revenue_2026": 3130,
+    "growth": [
+      0.06,
+      0.04,
+      0.03,
+      0.03,
+      0.03
+    ],
+    "ebit_margin_before_incremental_adjustment_cost": [
+      -0.04,
+      -0.01,
+      0.01,
+      0.03,
+      0.04
+    ],
+    "incremental_adjustment_cash_expense": [
+      30,
+      15,
+      0,
+      0,
+      0
+    ],
+    "cash_capex_pct": [
+      0.04,
+      0.038,
+      0.036,
+      0.035,
+      0.035
+    ],
+    "maintenance_revenue_pct": 0.03,
+    "sbc_pct": [
+      0.07,
+      0.07,
+      0.065,
+      0.06,
+      0.06
+    ],
+    "capitalized_sbc_pct": [
+      0.003,
+      0.003,
+      0.003,
+      0.003,
+      0.003
+    ],
+    "wc_on_incremental_revenue": 0.15,
+    "terminal_cost_bridge": {
+      "gross_margin": 0.57,
+      "marketing_pct": 0.27,
+      "operations_pct": 0.105,
+      "technology_pct": 0.07,
+      "general_admin_pct": 0.085,
+      "ebit_margin": 0.04
+    }
+  },
+  "capital": {
+    "cash_floor": 200,
+    "market_price_assumption": 10,
+    "placement_discount": 0.25,
+    "placement_fee": 0.03,
+    "max_rescue_shares_fraction_opening": 0.5,
+    "euc_eligible_fraction": 0.5,
+    "euc_free_share_capacity_m": 20,
+    "acquisition_aggregate_share_cap_assumption_m": 40,
+    "early_rescue_issuance_aggregation_end": "2027-12-31",
+    "euc_nominal_obligation_multiplier": 1,
+    "euc_payment_date_policy": "QA10 June-close anniversary proxy retained; no exact closing day asserted",
+    "use_revolver": false,
+    "revolver_available_historical": 161,
+    "revolver_maturity": "2028-02-18",
+    "new_debt_policy": "Conditional May2030 refinancing: lesser of 50% of 1000 principal and 2x FY2029 EBITDA proxy less 402.5 remaining note; fee 3%, interest 10%, maturity May2035; monthly cash sweep. No2028 revolver.",
+    "funding_policy": "Pre-fund each shortfall via conditional equity; stop and report UNFUNDED_PATH if share-budget exhausted, never auto-label0",
+    "cash_yield": 0.03,
+    "net_settlement_withholding_fraction": 0.4,
+    "refinance_fraction_2030": 0.5,
+    "refinance_gross_ebitda_limit": 2.0,
+    "refinance_rate": 0.1,
+    "refinance_fee": 0.03,
+    "refinance_maturity": "2035-05-15",
+    "refinance_capacity_fiscal_year": 2029,
+    "acquisition_linked_rescue_reason_prefixes": [
+      "RESIDUAL_EARNOUT_"
+    ],
+    "rcf_exit_collateral": 0,
+    "rcf_exit_collateral_date": "2027-01-01",
+    "existing_rcf_condition": "No new drawings. Continued facility/LC exposure still requires contractual compliance, waiver/amendment or orderly termination. Future compliance is not certified. Maincase is conditional on waiver/amendment if required; alternative tests restricted cash collateral103% of historical14M LC."
+  },
+  "valuation": {
+    "maturity_factor": 0.35,
+    "anchor": "QA10 normalized historical mean minus sample sigma, n=2; not percentile",
+    "cash_realization": "economic full-capex FCFF / normalized maintenance FCF at2031; no further risk discount",
+    "dcf_control": {
+      "wacc": 0.12,
+      "growth": 0.02,
+      "method": "Explicit FCFF2032-2037 preserves2031 EBITA margin; finite acquired amortization is deducted in EBIT and added back in cash flow.2038 perpetuity has zero acquired amortization. PPE D&A/cashCapEx/SBC/working-capital ratios retained. No calibration to IDC.",
+      "wacc_grid": [
+        0.1,
+        0.12,
+        0.14
+      ],
+      "growth_grid": [
+        0.01,
+        0.02,
+        0.03
+      ],
+      "roic_policy": "Implied from terminal reinvestment; not an input or assumption of10percent."
+    },
+    "probabilities": null
+  },
+  "sensitivities": {
+    "market_prices": [
+      5,
+      7.5,
+      10,
+      15
+    ],
+    "rescue_share_budgets": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "euc_eligible_fractions": [
+      0,
+      0.5,
+      0.7,
+      0.9
+    ],
+    "euc_free_share_capacities_m": [
+      0,
+      10,
+      20,
+      40
+    ],
+    "maturity_factors": [
+      0.25,
+      0.35,
+      0.45
+    ],
+    "terminal_margin_changes_pp": [
+      -1,
+      0,
+      1
+    ],
+    "euc_obligation_multipliers": [
+      1,
+      1.1,
+      1.2
+    ],
+    "maintenance_pct": [
+      0.025,
+      0.03,
+      0.035
+    ],
+    "operating_adjustment_cost_multiplier": [
+      0,
+      1,
+      2
+    ],
+    "refinance_fractions": [
+      0,
+      0.25,
+      0.5,
+      0.75
+    ],
+    "refinance_rates": [
+      0.08,
+      0.1,
+      0.12
+    ],
+    "annual_market_price_paths": {
+      "LATE_DECLINE_8_7_6_4": {
+        "2028": 8,
+        "2029": 7,
+        "2030": 6,
+        "2031": 4
+      },
+      "LATE_DECLINE_8_6_4_2": {
+        "2028": 8,
+        "2029": 6,
+        "2030": 4,
+        "2031": 2
+      },
+      "LATE_DECLINE_6_4_2_1": {
+        "2028": 6,
+        "2029": 4,
+        "2030": 2,
+        "2031": 1
+      }
+    }
+  },
+  "limitations": [
+    "Future external equity is an explicit scenario condition, not an available offer or probability.",
+    "Exact remaining vendor eligibility and free19.9%sharecap undisclosed;20m seller allowance and40m combined acquisition-linked allowance are conservative analyst budgets, conditional on actual legal capacity.",
+    "All early rescue issues and all later residual-earnout funding (mixed acquisitions conservatively included) are counted against combined acquisition allowance;2030convertible-refinancing equity is assumed unrelated to acquisition; legal aggregation not certified.",
+    "QA10 acquisition values are carrying-value payment proxies, not observed nominal schedules;10/20%higherpayment sensitivities retained.",
+    "Monthly uniform operations and early-month obligations are budget approximations, not default-date forecasts.",
+    "All three ordinary scenarios remain conditional; stresszero is separately preserved, not assignedprobability.",
+    "Future services cost remains in terminal EBIT; earlier award dilution represents prior-period settlement, with no second cash-neutralization charge.",
+    "Refinance2xgrossEBITDA andcoverage are analystcapacitydiagnostics, not acovenantcertificate nor acommittedloan. EBITDAincludesSBC; EBITcoverage is separatelyreported. Equity-onlybudget50%failed2030andisretainedunaltered.",
+    "Refinance capacity uses FY2029, the last complete forecast year before May2030; future lenders may use other definitions or deny funding. EBITDA includes expensed SBC; alternative EBITDA and EBIT coverage reported separately.",
+    "Maincase market10 and placement7.5 are conditional transaction-price assumptions, not supported committed offers or a price floor; late declining-price sensitivities explicitly test the2030 raise.",
+    "The historical anchor uses only two positive normalized annual observations. The factor0.35 is analyst judgment; IDC and DCF differ materially and no probability or precision is claimed.",
+    "Multiple algebraically equals historical anchor times maturity factor times full-capex FCFF divided by maintenance IDC. EV therefore reduces to anchor times maturity factor times full-capex FCFF; invariance to maintenance split is an identity, not independent validation.",
+    "Not drawing the existing RCF does not extinguish covenants. Maincase requires compliance or waiver/amendment/ordered exit, not assumed future compliance. Sensitivity locks14.42M restricted collateral on2027-01-01 with no assumed release through2031; it is a liquidity use, not recurring expense or excess distributable cash. Exact future LC balance/expiry and bank response unknown."
+  ]
+}

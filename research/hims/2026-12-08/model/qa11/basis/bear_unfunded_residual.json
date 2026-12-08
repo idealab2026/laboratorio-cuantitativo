@@ -1,0 +1,634 @@
+[
+  {
+    "scenario": "Bear_unfunded_restructuring",
+    "policy": "net_stock_settlement",
+    "liquidity_floor": 0,
+    "failure": {
+      "date": "2027-08-31",
+      "event": "MONTHLY_OPERATING_CASH_BUDGET",
+      "cash_before": 5.501089117913864,
+      "scheduled_payment": 10.560810610538553,
+      "external_funding_needed": 5.059721492624689,
+      "residual_unpaid_obligation": 10.560810610538553,
+      "shares": 247.28507699999994
+    },
+    "events": [
+      {
+        "date": "2026-10-31",
+        "event": "MONTHLY_OPERATING_CASH_BUDGET",
+        "opening_cash": 712.221,
+        "amount": -25.133333333333333,
+        "closing_cash": 687.0876666666667,
+        "shares": 235.868098
+      },
+      {
+        "date": "2026-11-30",
+        "event": "MONTHLY_OPERATING_CASH_BUDGET",
+        "opening_cash": 687.0876666666667,
+        "amount": -25.133333333333333,
+        "closing_cash": 661.9543333333334,
+        "shares": 237.338098
+      },
+      {
+        "date": "2026-12-01",
+        "event": "EUC_DEFERRED_2026-12-01",
+        "opening_cash": 661.9543333333334,
+        "amount": -127.75384615384615,
+        "closing_cash": 534.2004871794873,
+        "shares": 237.338098
+      },
+      {
+        "date": "2026-12-01",
+        "event": "OTHER_DEFERRED_2026",
+        "opening_cash": 534.2004871794873,
+        "amount": -2,
+        "closing_cash": 532.2004871794873,
+        "shares": 237.338098
+      },
+      {
+        "date": "2026-12-31",
+        "event": "MONTHLY_OPERATING_CASH_BUDGET",
+        "opening_cash": 532.2004871794873,
+        "amount": -25.133333333333333,
+        "closing_cash": 507.06715384615393,
+        "shares": 238.808098
+      },
+      {
+        "date": "2027-01-31",
+        "event": "MONTHLY_OPERATING_CASH_BUDGET",
+        "opening_cash": 507.06715384615393,
+        "amount": -9.306895448717952,
+        "closing_cash": 497.76025839743596,
+        "shares": 240.019095
+      },
+      {
+        "date": "2027-02-28",
+        "event": "MONTHLY_OPERATING_CASH_BUDGET",
+        "opening_cash": 497.76025839743596,
+        "amount": -9.330162687339747,
+        "closing_cash": 488.4300957100962,
+        "shares": 241.23009199999998
+      },
+      {
+        "date": "2027-03-01",
+        "event": "EUC_DEFERRED_2027-03-01",
+        "opening_cash": 488.4300957100962,
+        "amount": -127.75384615384615,
+        "closing_cash": 360.67624955625007,
+        "shares": 241.23009199999998
+      },
+      {
+        "date": "2027-03-31",
+        "event": "ZAVA_FIXED_2027-03-31",
+        "opening_cash": 360.67624955625007,
+        "amount": -40.096,
+        "closing_cash": 320.58024955625007,
+        "shares": 241.23009199999998
+      },
+      {
+        "date": "2027-03-31",
+        "event": "RESIDUAL_EARNOUT_CARRYING_PROXY_2027-03-31",
+        "opening_cash": 320.58024955625007,
+        "amount": -46.542,
+        "closing_cash": 274.0382495562501,
+        "shares": 241.23009199999998
+      },
+      {
+        "date": "2027-03-31",
+        "event": "MONTHLY_OPERATING_CASH_BUDGET",
+        "opening_cash": 274.0382495562501,
+        "amount": -9.889467709442712,
+        "closing_cash": 264.14878184680737,
+        "shares": 242.44108899999998
+      },
+      {
+        "date": "2027-04-30",
+        "event": "MONTHLY_OPERATING_CASH_BUDGET",
+        "opening_cash": 264.14878184680737,
+        "amount": -9.91419137871632,
+        "closing_cash": 254.23459046809106,
+        "shares": 243.65208599999997
+      },
+      {
+        "date": "2027-05-31",
+        "event": "MONTHLY_OPERATING_CASH_BUDGET",
+        "opening_cash": 254.23459046809106,
+        "amount": -9.93897685716311,
+        "closing_cash": 244.29561361092794,
+        "shares": 244.86308299999996
+      },
+      {
+        "date": "2027-06-01",
+        "event": "EUC_DEFERRED_2027-06-01",
+        "opening_cash": 244.29561361092794,
+        "amount": -127.75384615384615,
+        "closing_cash": 116.54176745708179,
+        "shares": 244.86308299999996
+      },
+      {
+        "date": "2027-06-01",
+        "event": "OTHER_DEFERRED_2027",
+        "opening_cash": 116.54176745708179,
+        "amount": -7.497999999999934,
+        "closing_cash": 109.04376745708186,
+        "shares": 244.86308299999996
+      },
+      {
+        "date": "2027-06-30",
+        "event": "LEGAL_OPENING_PROVISION_PROXY",
+        "opening_cash": 109.04376745708186,
+        "amount": -62.5,
+        "closing_cash": 46.543767457081856,
+        "shares": 244.86308299999996
+      },
+      {
+        "date": "2027-06-30",
+        "event": "PEPTIDE_UNPAID_MILESTONE_PROXY",
+        "opening_cash": 46.543767457081856,
+        "amount": -20,
+        "closing_cash": 26.543767457081856,
+        "shares": 244.86308299999996
+      },
+      {
+        "date": "2027-06-30",
+        "event": "RPA_UNWIND_STRESS",
+        "opening_cash": 26.543767457081856,
+        "amount": 0,
+        "closing_cash": 26.543767457081856,
+        "shares": 244.86308299999996
+      },
+      {
+        "date": "2027-06-30",
+        "event": "MONTHLY_OPERATING_CASH_BUDGET",
+        "opening_cash": 26.543767457081856,
+        "amount": -10.508203914690633,
+        "closing_cash": 16.035563542391223,
+        "shares": 246.07407999999995
+      },
+      {
+        "date": "2027-07-31",
+        "event": "MONTHLY_OPERATING_CASH_BUDGET",
+        "opening_cash": 16.035563542391223,
+        "amount": -10.53447442447736,
+        "closing_cash": 5.501089117913864,
+        "shares": 247.28507699999994
+      }
+    ],
+    "paid_opening_claims": 541.8975384615384,
+    "projected_ppe_investment_less_depreciation_proxy": 113.0615,
+    "liquidation_recovery_assumptions": {
+      "cash": 1,
+      "receivables": 0.75,
+      "inventory": 0.5,
+      "ppe_software": 0.5,
+      "prepaid": 0,
+      "intangibles": 0,
+      "goodwill": 0,
+      "deferred_tax_assets": 0,
+      "other_long_term": 0
+    },
+    "recoverable_assets": 632.3805891179138,
+    "senior_and_nondebt_claims_proxy": 2656.813461538462,
+    "asset_recovery_shortfall": 2024.4328724205482,
+    "common_equity_residual": 0,
+    "common_price_residual": 0.0,
+    "all_assets_at_book_except_goodwill": 1842.5195891179137,
+    "excess_goodwill_or_franchise_realization_required": 814.2938724205483,
+    "zero_equity_claim": "CONDITIONAL_STRESS_NOT_UNCONDITIONAL_COMPANY_VALUE",
+    "future_balance_limitation": "Noncash balance frozen except PPE proxy; creditor ranking, sale costs, new WC, goodwill and sale value are not forecast facts.",
+    "no_new_financing": true,
+    "new_debt": 0,
+    "cagr_if_no_interim_distribution": -1.0,
+    "positive_required_return_entry_ceiling": 0
+  },
+  {
+    "scenario": "Bear_unfunded_restructuring",
+    "policy": "net_stock_settlement",
+    "liquidity_floor": 200,
+    "failure": {
+      "date": "2027-06-01",
+      "event": "EUC_DEFERRED_2027-06-01",
+      "cash_before": 244.29561361092794,
+      "scheduled_payment": 127.75384615384615,
+      "external_funding_needed": 83.45823254291821,
+      "residual_unpaid_obligation": 127.75384615384615,
+      "shares": 244.86308299999996
+    },
+    "events": [
+      {
+        "date": "2026-10-31",
+        "event": "MONTHLY_OPERATING_CASH_BUDGET",
+        "opening_cash": 712.221,
+        "amount": -25.133333333333333,
+        "closing_cash": 687.0876666666667,
+        "shares": 235.868098
+      },
+      {
+        "date": "2026-11-30",
+        "event": "MONTHLY_OPERATING_CASH_BUDGET",
+        "opening_cash": 687.0876666666667,
+        "amount": -25.133333333333333,
+        "closing_cash": 661.9543333333334,
+        "shares": 237.338098
+      },
+      {
+        "date": "2026-12-01",
+        "event": "EUC_DEFERRED_2026-12-01",
+        "opening_cash": 661.9543333333334,
+        "amount": -127.75384615384615,
+        "closing_cash": 534.2004871794873,
+        "shares": 237.338098
+      },
+      {
+        "date": "2026-12-01",
+        "event": "OTHER_DEFERRED_2026",
+        "opening_cash": 534.2004871794873,
+        "amount": -2,
+        "closing_cash": 532.2004871794873,
+        "shares": 237.338098
+      },
+      {
+        "date": "2026-12-31",
+        "event": "MONTHLY_OPERATING_CASH_BUDGET",
+        "opening_cash": 532.2004871794873,
+        "amount": -25.133333333333333,
+        "closing_cash": 507.06715384615393,
+        "shares": 238.808098
+      },
+      {
+        "date": "2027-01-31",
+        "event": "MONTHLY_OPERATING_CASH_BUDGET",
+        "opening_cash": 507.06715384615393,
+        "amount": -9.306895448717952,
+        "closing_cash": 497.76025839743596,
+        "shares": 240.019095
+      },
+      {
+        "date": "2027-02-28",
+        "event": "MONTHLY_OPERATING_CASH_BUDGET",
+        "opening_cash": 497.76025839743596,
+        "amount": -9.330162687339747,
+        "closing_cash": 488.4300957100962,
+        "shares": 241.23009199999998
+      },
+      {
+        "date": "2027-03-01",
+        "event": "EUC_DEFERRED_2027-03-01",
+        "opening_cash": 488.4300957100962,
+        "amount": -127.75384615384615,
+        "closing_cash": 360.67624955625007,
+        "shares": 241.23009199999998
+      },
+      {
+        "date": "2027-03-31",
+        "event": "ZAVA_FIXED_2027-03-31",
+        "opening_cash": 360.67624955625007,
+        "amount": -40.096,
+        "closing_cash": 320.58024955625007,
+        "shares": 241.23009199999998
+      },
+      {
+        "date": "2027-03-31",
+        "event": "RESIDUAL_EARNOUT_CARRYING_PROXY_2027-03-31",
+        "opening_cash": 320.58024955625007,
+        "amount": -46.542,
+        "closing_cash": 274.0382495562501,
+        "shares": 241.23009199999998
+      },
+      {
+        "date": "2027-03-31",
+        "event": "MONTHLY_OPERATING_CASH_BUDGET",
+        "opening_cash": 274.0382495562501,
+        "amount": -9.889467709442712,
+        "closing_cash": 264.14878184680737,
+        "shares": 242.44108899999998
+      },
+      {
+        "date": "2027-04-30",
+        "event": "MONTHLY_OPERATING_CASH_BUDGET",
+        "opening_cash": 264.14878184680737,
+        "amount": -9.91419137871632,
+        "closing_cash": 254.23459046809106,
+        "shares": 243.65208599999997
+      },
+      {
+        "date": "2027-05-31",
+        "event": "MONTHLY_OPERATING_CASH_BUDGET",
+        "opening_cash": 254.23459046809106,
+        "amount": -9.93897685716311,
+        "closing_cash": 244.29561361092794,
+        "shares": 244.86308299999996
+      }
+    ],
+    "paid_opening_claims": 344.1456923076923,
+    "projected_ppe_investment_less_depreciation_proxy": 96.4725,
+    "liquidation_recovery_assumptions": {
+      "cash": 1,
+      "receivables": 0.75,
+      "inventory": 0.5,
+      "ppe_software": 0.5,
+      "prepaid": 0,
+      "intangibles": 0,
+      "goodwill": 0,
+      "deferred_tax_assets": 0,
+      "other_long_term": 0
+    },
+    "recoverable_assets": 862.8806136109279,
+    "senior_and_nondebt_claims_proxy": 2854.565307692308,
+    "asset_recovery_shortfall": 1991.6846940813803,
+    "common_equity_residual": 0,
+    "common_price_residual": 0.0,
+    "all_assets_at_book_except_goodwill": 2064.725113610928,
+    "excess_goodwill_or_franchise_realization_required": 789.8401940813801,
+    "zero_equity_claim": "CONDITIONAL_STRESS_NOT_UNCONDITIONAL_COMPANY_VALUE",
+    "future_balance_limitation": "Noncash balance frozen except PPE proxy; creditor ranking, sale costs, new WC, goodwill and sale value are not forecast facts.",
+    "no_new_financing": true,
+    "new_debt": 0,
+    "cagr_if_no_interim_distribution": -1.0,
+    "positive_required_return_entry_ceiling": 0
+  },
+  {
+    "scenario": "Bear_unfunded_restructuring",
+    "policy": "economic_neutralization",
+    "liquidity_floor": 0,
+    "failure": {
+      "date": "2027-06-30",
+      "event": "LEGAL_OPENING_PROVISION_PROXY",
+      "cash_before": 3.5363972381496183,
+      "scheduled_payment": 62.5,
+      "external_funding_needed": 58.96360276185038,
+      "residual_unpaid_obligation": 62.5,
+      "shares": 234.398098
+    },
+    "events": [
+      {
+        "date": "2026-10-31",
+        "event": "MONTHLY_OPERATING_CASH_BUDGET",
+        "opening_cash": 712.221,
+        "amount": -39.833333333333336,
+        "closing_cash": 672.3876666666666,
+        "shares": 234.398098
+      },
+      {
+        "date": "2026-11-30",
+        "event": "MONTHLY_OPERATING_CASH_BUDGET",
+        "opening_cash": 672.3876666666666,
+        "amount": -39.833333333333336,
+        "closing_cash": 632.5543333333333,
+        "shares": 234.398098
+      },
+      {
+        "date": "2026-12-01",
+        "event": "EUC_DEFERRED_2026-12-01",
+        "opening_cash": 632.5543333333333,
+        "amount": -127.75384615384615,
+        "closing_cash": 504.8004871794871,
+        "shares": 234.398098
+      },
+      {
+        "date": "2026-12-01",
+        "event": "OTHER_DEFERRED_2026",
+        "opening_cash": 504.8004871794871,
+        "amount": -2,
+        "closing_cash": 502.8004871794871,
+        "shares": 234.398098
+      },
+      {
+        "date": "2026-12-31",
+        "event": "MONTHLY_OPERATING_CASH_BUDGET",
+        "opening_cash": 502.8004871794871,
+        "amount": -39.833333333333336,
+        "closing_cash": 462.9671538461538,
+        "shares": 234.398098
+      },
+      {
+        "date": "2027-01-31",
+        "event": "MONTHLY_OPERATING_CASH_BUDGET",
+        "opening_cash": 462.9671538461538,
+        "amount": -21.527115448717954,
+        "closing_cash": 441.44003839743584,
+        "shares": 234.398098
+      },
+      {
+        "date": "2027-02-28",
+        "event": "MONTHLY_OPERATING_CASH_BUDGET",
+        "opening_cash": 441.44003839743584,
+        "amount": -21.58093323733975,
+        "closing_cash": 419.8591051600961,
+        "shares": 234.398098
+      },
+      {
+        "date": "2027-03-01",
+        "event": "EUC_DEFERRED_2027-03-01",
+        "opening_cash": 419.8591051600961,
+        "amount": -127.75384615384615,
+        "closing_cash": 292.1052590062499,
+        "shares": 234.398098
+      },
+      {
+        "date": "2027-03-31",
+        "event": "ZAVA_FIXED_2027-03-31",
+        "opening_cash": 292.1052590062499,
+        "amount": -40.096,
+        "closing_cash": 252.00925900624992,
+        "shares": 234.398098
+      },
+      {
+        "date": "2027-03-31",
+        "event": "RESIDUAL_EARNOUT_CARRYING_PROXY_2027-03-31",
+        "opening_cash": 252.00925900624992,
+        "amount": -46.542,
+        "closing_cash": 205.46725900624992,
+        "shares": 234.398098
+      },
+      {
+        "date": "2027-03-31",
+        "event": "MONTHLY_OPERATING_CASH_BUDGET",
+        "opening_cash": 205.46725900624992,
+        "amount": -22.170865185817714,
+        "closing_cash": 183.2963938204322,
+        "shares": 234.398098
+      },
+      {
+        "date": "2027-04-30",
+        "event": "MONTHLY_OPERATING_CASH_BUDGET",
+        "opening_cash": 183.2963938204322,
+        "amount": -22.22629234878226,
+        "closing_cash": 161.07010147164993,
+        "shares": 234.398098
+      },
+      {
+        "date": "2027-05-31",
+        "event": "MONTHLY_OPERATING_CASH_BUDGET",
+        "opening_cash": 161.07010147164993,
+        "amount": -22.281858079654214,
+        "closing_cash": 138.7882433919957,
+        "shares": 234.398098
+      },
+      {
+        "date": "2027-06-01",
+        "event": "EUC_DEFERRED_2027-06-01",
+        "opening_cash": 138.7882433919957,
+        "amount": -127.75384615384615,
+        "closing_cash": 11.034397238149552,
+        "shares": 234.398098
+      },
+      {
+        "date": "2027-06-01",
+        "event": "OTHER_DEFERRED_2027",
+        "opening_cash": 11.034397238149552,
+        "amount": -7.497999999999934,
+        "closing_cash": 3.5363972381496183,
+        "shares": 234.398098
+      }
+    ],
+    "paid_opening_claims": 479.3975384615384,
+    "projected_ppe_investment_less_depreciation_proxy": 96.4725,
+    "liquidation_recovery_assumptions": {
+      "cash": 1,
+      "receivables": 0.75,
+      "inventory": 0.5,
+      "ppe_software": 0.5,
+      "prepaid": 0,
+      "intangibles": 0,
+      "goodwill": 0,
+      "deferred_tax_assets": 0,
+      "other_long_term": 0
+    },
+    "recoverable_assets": 622.1213972381496,
+    "senior_and_nondebt_claims_proxy": 2719.313461538462,
+    "asset_recovery_shortfall": 2097.1920643003123,
+    "common_equity_residual": 0,
+    "common_price_residual": 0.0,
+    "all_assets_at_book_except_goodwill": 1823.9658972381499,
+    "excess_goodwill_or_franchise_realization_required": 895.3475643003121,
+    "zero_equity_claim": "CONDITIONAL_STRESS_NOT_UNCONDITIONAL_COMPANY_VALUE",
+    "future_balance_limitation": "Noncash balance frozen except PPE proxy; creditor ranking, sale costs, new WC, goodwill and sale value are not forecast facts.",
+    "no_new_financing": true,
+    "new_debt": 0,
+    "cagr_if_no_interim_distribution": -1.0,
+    "positive_required_return_entry_ceiling": 0
+  },
+  {
+    "scenario": "Bear_unfunded_restructuring",
+    "policy": "economic_neutralization",
+    "liquidity_floor": 200,
+    "failure": {
+      "date": "2027-03-31",
+      "event": "MONTHLY_OPERATING_CASH_BUDGET",
+      "cash_before": 205.46725900624992,
+      "scheduled_payment": 22.170865185817714,
+      "external_funding_needed": 16.703606179567796,
+      "residual_unpaid_obligation": 22.170865185817714,
+      "shares": 234.398098
+    },
+    "events": [
+      {
+        "date": "2026-10-31",
+        "event": "MONTHLY_OPERATING_CASH_BUDGET",
+        "opening_cash": 712.221,
+        "amount": -39.833333333333336,
+        "closing_cash": 672.3876666666666,
+        "shares": 234.398098
+      },
+      {
+        "date": "2026-11-30",
+        "event": "MONTHLY_OPERATING_CASH_BUDGET",
+        "opening_cash": 672.3876666666666,
+        "amount": -39.833333333333336,
+        "closing_cash": 632.5543333333333,
+        "shares": 234.398098
+      },
+      {
+        "date": "2026-12-01",
+        "event": "EUC_DEFERRED_2026-12-01",
+        "opening_cash": 632.5543333333333,
+        "amount": -127.75384615384615,
+        "closing_cash": 504.8004871794871,
+        "shares": 234.398098
+      },
+      {
+        "date": "2026-12-01",
+        "event": "OTHER_DEFERRED_2026",
+        "opening_cash": 504.8004871794871,
+        "amount": -2,
+        "closing_cash": 502.8004871794871,
+        "shares": 234.398098
+      },
+      {
+        "date": "2026-12-31",
+        "event": "MONTHLY_OPERATING_CASH_BUDGET",
+        "opening_cash": 502.8004871794871,
+        "amount": -39.833333333333336,
+        "closing_cash": 462.9671538461538,
+        "shares": 234.398098
+      },
+      {
+        "date": "2027-01-31",
+        "event": "MONTHLY_OPERATING_CASH_BUDGET",
+        "opening_cash": 462.9671538461538,
+        "amount": -21.527115448717954,
+        "closing_cash": 441.44003839743584,
+        "shares": 234.398098
+      },
+      {
+        "date": "2027-02-28",
+        "event": "MONTHLY_OPERATING_CASH_BUDGET",
+        "opening_cash": 441.44003839743584,
+        "amount": -21.58093323733975,
+        "closing_cash": 419.8591051600961,
+        "shares": 234.398098
+      },
+      {
+        "date": "2027-03-01",
+        "event": "EUC_DEFERRED_2027-03-01",
+        "opening_cash": 419.8591051600961,
+        "amount": -127.75384615384615,
+        "closing_cash": 292.1052590062499,
+        "shares": 234.398098
+      },
+      {
+        "date": "2027-03-31",
+        "event": "ZAVA_FIXED_2027-03-31",
+        "opening_cash": 292.1052590062499,
+        "amount": -40.096,
+        "closing_cash": 252.00925900624992,
+        "shares": 234.398098
+      },
+      {
+        "date": "2027-03-31",
+        "event": "RESIDUAL_EARNOUT_CARRYING_PROXY_2027-03-31",
+        "opening_cash": 252.00925900624992,
+        "amount": -46.542,
+        "closing_cash": 205.46725900624992,
+        "shares": 234.398098
+      }
+    ],
+    "paid_opening_claims": 344.1456923076923,
+    "projected_ppe_investment_less_depreciation_proxy": 71.589,
+    "liquidation_recovery_assumptions": {
+      "cash": 1,
+      "receivables": 0.75,
+      "inventory": 0.5,
+      "ppe_software": 0.5,
+      "prepaid": 0,
+      "intangibles": 0,
+      "goodwill": 0,
+      "deferred_tax_assets": 0,
+      "other_long_term": 0
+    },
+    "recoverable_assets": 811.6105090062499,
+    "senior_and_nondebt_claims_proxy": 2854.565307692308,
+    "asset_recovery_shortfall": 2042.9547986860582,
+    "common_equity_residual": 0,
+    "common_price_residual": 0.0,
+    "all_assets_at_book_except_goodwill": 2001.0132590062499,
+    "excess_goodwill_or_franchise_realization_required": 853.5520486860582,
+    "zero_equity_claim": "CONDITIONAL_STRESS_NOT_UNCONDITIONAL_COMPANY_VALUE",
+    "future_balance_limitation": "Noncash balance frozen except PPE proxy; creditor ranking, sale costs, new WC, goodwill and sale value are not forecast facts.",
+    "no_new_financing": true,
+    "new_debt": 0,
+    "cagr_if_no_interim_distribution": -1.0,
+    "positive_required_return_entry_ceiling": 0
+  }
+]

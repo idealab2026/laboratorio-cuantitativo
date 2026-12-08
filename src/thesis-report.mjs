@@ -1,5 +1,5 @@
 import {renderThesisDocumentArchive,valuationHorizonYears,isValuationUnderReview} from "./public-theses.mjs?v=abb588e74ed9";
-import {renderCanonicalSource,renderExplanatoryCharts,renderFocusList} from "./thesis-insights.mjs?v=48eb45725ca5";
+import {renderCanonicalSource,renderExplanatoryCharts,renderFocusList} from "./thesis-insights.mjs?v=06a6b40e4098";
 import {renderFinancialSankey} from "./financial-sankey.mjs?v=8703c77268d8";
 /* IDEA LAB / MIDAS — one editorial renderer for every public investment thesis.
    Immutable source: data/public-theses.json. Canonical prose is only shown when
@@ -10,7 +10,8 @@ const fmt=(n,d=2)=>valid(n)?new Intl.NumberFormat("es-ES",{minimumFractionDigits
 const money=(n,c)=>valid(n)?fmt(n,c==="JPY"?0:2)+" "+h(c||"USD"):"N/D";
 const pct=n=>valid(n)?(n>0?"+":"")+fmt(n)+" %":"N/D";
 const tickerPattern=/^[A-Z0-9]{1,8}(?:\.[A-Z]{1,3})?$/;
-const SECTIONS=[["summary","Resumen"],["business","Negocio y ventajas competitivas"],["financial","Mapa financiero oficial · Sankey"],["management","Dirección y asignación de capital"],["drivers","Hipótesis y catalizadores"],["valuation","Valoración y escenarios"],["risks","Riesgos e invalidación"],["monitoring","Seguimiento documental"],["conclusion","Conclusión de inversión"]];
+export const THESIS_SECTIONS=[["summary","Resumen"],["business","Negocio y ventajas competitivas"],["competition","Mercado y competidores"],["financial","Lectura financiera"],["management","Equipo directivo, gobierno y asignación de capital"],["drivers","Hipótesis y catalizadores"],["valuation","Valoración y escenarios"],["calculations","Cálculos y trazabilidad numérica"],["risks","Riesgos e invalidación"],["monitoring","Fuentes y seguimiento documental"],["conclusion","Conclusión de inversión"]];
+const SECTIONS=THESIS_SECTIONS;
 const SECTION_IDS=new Set(SECTIONS.map(([id])=>id));
 const SUMMARY_LABEL=/^(?:\d{1,2}[.)]\s*)?(?:resumen(?: ejecutivo(?: de inversión)?| para el comité)?|investment committee snapshot|investment conclusion|executive summary)$/iu;
 const CONCLUSION_LABEL=/^(?:\d{1,2}[.)]\s*)?conclusión(?: de inversión| (?:del|para) comité(?: de inversión)?)?$/iu;
@@ -48,7 +49,7 @@ function integratedSource(full,record,chunks,section){
     .replace("Texto canónico editado para lectura en la web","Desarrollo de la tesis");
  }).join("");
  const notes=full?.section_notes?.[section]||[];
- const linked=parts.replace(/\[([A-Z]\d{1,2})\]/g,(tag,id)=>(full?.evidence_sources||[]).some(s=>s.id===id)?'<a class="thesis-source-citation" href="#report-source-'+id+'">'+tag+'</a>':tag);
+ const linked=parts.replace(/\[([A-Z][A-Z0-9_-]{1,39})\]/g,(tag,id)=>(full?.evidence_sources||[]).some(s=>s.id===id)?'<a class="thesis-source-citation" href="#report-source-'+id+'">'+tag+'</a>':tag);
  return linked+(notes.length?reportCopy(notes.join("\n\n")):"");
 }
 const sec=(id,title,body)=>'<section class="thesis-report-section" id="report-'+id+'"><h2>'+h(title)+'</h2>'+body+'</section>';
@@ -105,13 +106,14 @@ export function verifyFullReports(doc,allowed){
   partitionThesisResearch(r);
   if(r.valuation_presentation!==undefined&&r.valuation_presentation!=="historical_under_review")throw Error("Presentación de valoración inválida");
   if(r.evidence_sources!==undefined){
-   const hosts=new Set(["www.sec.gov","www.adobe.com","news.adobe.com","blog.adobe.com","helpx.adobe.com","business.adobe.com","www.businesswire.com","www.canva.com","www.figma.com","help.figma.com","investor.figma.com","www.blackmagicdesign.com","runway.com","runwayml.com","blog.google","www.salesforce.com","investor.docusign.com","help.openai.com","stockanalysis.com","github.com"]);
+   const hosts=new Set(["www.sec.gov","www.adobe.com","news.adobe.com","blog.adobe.com","helpx.adobe.com","business.adobe.com","www.businesswire.com","www.canva.com","www.figma.com","help.figma.com","investor.figma.com","www.blackmagicdesign.com","runway.com","runwayml.com","blog.google","www.salesforce.com","investor.docusign.com","help.openai.com","stockanalysis.com","github.com","investors.hims.com","news.hims.com","www.hims.com","ro.co","www.aboutamazon.com","www.novonordisk.com","www.lilly.com","curology.com","www.talkiatry.com","www.functionhealth.com","www.maximustribe.com","images.apple.com","ir.netflix.net","s22.q4cdn.com","investor.lilly.com","ml-eu.globenewswire.com","www.prnewswire.com","superpower.com","www.hhs.gov","www.govinfo.gov","www.fda.gov","www.ftc.gov","www.nasdaq.com","www.federalregister.gov","www.nhtsa.gov","www.oig.dot.gov","www.novomedlink.com","idealab2026.github.io","s27.q4cdn.com","s203.q4cdn.com"]);
    const seen=new Set();
-   if(!Array.isArray(r.evidence_sources)||r.evidence_sources.length>45)throw Error("Fuentes de tesis inválidas");
+   if(!Array.isArray(r.evidence_sources)||r.evidence_sources.length>120)throw Error("Fuentes de tesis inválidas");
    for(const s of r.evidence_sources){
     let url;try{url=new URL(s.url);}catch{throw Error("URL de evidencia inválida");}
-    if(!/^[A-Z]\d{1,2}$/.test(s.id)||seen.has(s.id)||url.protocol!=="https:"||url.username||url.password||url.port||!hosts.has(url.hostname)||typeof s.title!=="string"||!s.title.trim()||s.title.length>250||typeof s.locator!=="string"||s.locator.length>650)throw Error("Evidencia no pública o inválida");
+    if(!/^[A-Z][A-Z0-9_-]{1,39}$/.test(s.id)||seen.has(s.id)||url.protocol!=="https:"||url.username||url.password||url.port||!hosts.has(url.hostname)||typeof s.title!=="string"||!s.title.trim()||s.title.length>250||typeof s.locator!=="string"||s.locator.length>650)throw Error("Evidencia no pública o inválida");
     if(url.hostname==="github.com"&&!url.pathname.startsWith("/idealab2026/laboratorio-cuantitativo/"))throw Error("Repositorio de evidencia no institucional");
+    if(url.hostname==="idealab2026.github.io"&&!(r.ticker==="HIMS"&&r.research_standard?.status==="owner_authorized_uncertified"&&/^\/laboratorio-cuantitativo\/reports\/HIMS-(?:numeric-evidence|numeric-coverage|chart-review|approval)\.json$/.test(url.pathname)&&!url.search&&!url.hash))throw Error("Enlace de evidencia institucional no autorizado");
     seen.add(s.id);
    }
   }
@@ -174,19 +176,17 @@ export function renderThesisReport(record,full=null,financial=null,financialPeri
  const provisional=full?.publication_gate==="pending"&&full?.gate_status==="2/5"&&typeof full?.source_text==="string";
  const editorial=record.editorial;
  const historicalReview=isValuationUnderReview(record)||full?.valuation_presentation==="historical_under_review";
- const status=approved?"TESIS DE INVERSIÓN · CONTENIDO INTEGRADO":provisional?"INFORME PROVISIONAL · 2/5 VALIDACIONES CON RESERVAS":editorial?"FICHA DOCUMENTAL · ESTUDIO HISTÓRICO":"FICHA DOCUMENTAL · INVESTIGACIÓN ABIERTA";
+ const ownerAuthorized=approved&&full?.research_standard?.status==="owner_authorized_uncertified";
+ const status=ownerAuthorized?"QA12 · PUBLICACIÓN AUTORIZADA POR REVISOR HUMANO · CERTIFICACIÓN PENDIENTE":approved?"TESIS DE INVERSIÓN · CONTENIDO INTEGRADO":provisional?"INFORME PROVISIONAL · 2/5 VALIDACIONES CON RESERVAS":editorial?"FICHA DOCUMENTAL · ESTUDIO HISTÓRICO":"FICHA DOCUMENTAL · INVESTIGACIÓN ABIERTA";
  const chunks=(approved||provisional)?partitionThesisResearch(full):[];
  const source=id=>integratedSource(full,record,chunks,id);
- const nav=SECTIONS.map(([id,name])=>{
-  const label=id==="financial"&&!financial?.periods?.length?"Lectura financiera":name;
-  return '<a href="#report-'+id+'">'+h(label)+'</a>';
- }).join("");
+ const nav=SECTIONS.map(([id,name])=>'<a href="#report-'+id+'">'+h(name)+'</a>').join("");
  const studyDate=historicalReview?(full?.document_date||record.lastReview||record.studyDate):record.studyDate;
  const dates=studyDate?'Fecha de realización: <time datetime="'+h(studyDate)+'">'+h(formatDate(studyDate))+'</time>':"Fecha de realización no documentada";
  const cover='<header class="thesis-report-cover"><div class="thesis-report-topline"><span class="thesis-report-brand">IDEA LAB / MIDAS</span><div class="thesis-report-actions"><a class="thesis-report-back" href="./index.html?view=theses">← Seguimiento</a><a class="thesis-report-pdf" href="./reports/'+encodeURIComponent(record.ticker)+'.pdf" target="_blank" rel="noopener noreferrer">Ver PDF ↗</a></div></div>'+
  '<p class="thesis-report-kicker">'+h([record.market,record.theme].filter(Boolean).join(" · "))+'</p>'+
  '<h1>'+h(record.company||record.ticker)+' <em>'+h(record.ticker)+'</em></h1>'+
- '<p class="thesis-report-subhead">'+dates+'</p></header>';
+ '<p class="thesis-report-subhead">'+dates+'</p>'+(ownerAuthorized?'<p class="thesis-report-subhead"><strong>QA12 · Publicación autorizada por el revisor humano propietario.</strong> Conciliación de autor completada; certificación íntegra del estándar de las cinco puertas y registro formal de operandos pendientes. Se mantiene la valoración QA11.</p>':'')+'</header>';
  const metrics=(historicalReview?[
   [full?.verdict,"Dictamen",h(full?.verdict)],
   [valid(record.currentClose),"Cierre de referencia de la revisión",money(record.currentClose,record.currency),formatDate(record.currentCloseDate)],
@@ -205,12 +205,15 @@ export function renderThesisReport(record,full=null,financial=null,financialPeri
  const businessSource=source("business"),financialSource=source("financial"),managementSource=source("management");
  const businessText=[record.businessActivity!==summaryText&&!full?.source_text?.includes(record.businessActivity||"")?record.businessActivity:null,!businessSource?editorial?.business:null].filter(Boolean).join("\n\n");
  const business=(businessText?reportCopy(businessText):"")+businessSource;
+ const competition=source("competition")||'<p class="thesis-report-muted">La comparación nominal de competidores no está desarrollada en un capítulo propio de esta edición. Las referencias históricas que existan se conservan en su contexto; queda pendiente la revisión completa de posición competitiva.</p>';
+ const calculations=source("calculations")||'<p class="thesis-report-muted">Esta edición todavía no publica un registro íntegro que enlace cada cifra con su fuente, hipótesis o fórmula y todos sus inputs. Los cálculos históricos existentes se conservan en Valoración; la trazabilidad completa del estándar vigente está pendiente de revisión.</p>';
  const financialBody=renderFinancialSankey(financial,financialPeriod)+(financialSource||(editorial?.financial?reportCopy(editorial.financial):""));
  const drivers=source("drivers")||editorialList(editorial?.drivers,full?.drivers||record.drivers,"Catalizadores documentados");
  const risks=source("risks")||editorialList(editorial?.risks,full?.risks||record.risks,"Riesgos documentados");
  const valuationSource=source("valuation");
  const monitoringSource=source("monitoring");
  const monitoring=(monitoringSource||(editorial?.monitoring?reportCopy(editorial.monitoring):""))+evidenceList(full)+
+  '<p class="thesis-report-muted"><a href="https://github.com/idealab2026/laboratorio-cuantitativo/blob/main/docs/THESIS_RESEARCH_PROTOCOL.md" target="_blank" rel="noopener noreferrer">Guía de análisis y cinco puertas</a> · <a href="https://github.com/idealab2026/laboratorio-cuantitativo/blob/main/docs/THESIS_REPORT_STANDARD.md" target="_blank" rel="noopener noreferrer">Estructura y trazabilidad obligatorias</a>. '+(full?.research_standard?.status==="reviewed_with_exceptions"?'Edición revisada conforme al estándar de 08/12/2026, con las limitaciones expuestas en el informe.':'La validación histórica conserva su alcance original; esta edición no acredita todavía el cumplimiento íntegro del estándar de 08/12/2026.')+'</p>'+
   paragraphs(record.earningsRecord||"Resultados pendientes")+
   '<p class="thesis-report-muted">Estado documental · '+h([status,full?.version].filter(Boolean).join(" · "))+'</p>'+
   (!approved&&!provisional?'<p class="thesis-report-muted">El informe íntegro no está disponible en la edición pública. Esta tesis recoge únicamente la evidencia publicada y las preguntas abiertas.</p>':'');
@@ -220,12 +223,15 @@ export function renderThesisReport(record,full=null,financial=null,financialPeri
  return '<article class="thesis-report" data-thesis="'+h(record.ticker)+'">'+cover+renderThesisDocumentArchive(record.ticker,officialDocuments)+'<nav class="thesis-report-nav" aria-label="Apartados del informe">'+nav+'</nav>'+
  sec("summary","Resumen",snapshot)+
  sec("business","Negocio y ventajas competitivas",business||'<p class="thesis-report-muted">El desarrollo del negocio y su posición competitiva sigue pendiente en el expediente público.</p>')+
- sec("financial",financial?.periods?.length?"Mapa financiero oficial · Sankey":"Lectura financiera",financialBody)+
- sec("management","Dirección y asignación de capital",managementSource||'<p class="thesis-report-muted">Aún no documentado en el expediente publicado.</p>')+
+ sec("competition","Mercado y competidores",competition)+
+ sec("financial","Lectura financiera",financialBody)+
+ sec("management","Equipo directivo, gobierno y asignación de capital",managementSource||'<p class="thesis-report-muted">Aún no documentado en el expediente publicado.</p>')+
  sec("drivers","Hipótesis y catalizadores",drivers)+
  sec("valuation","Valoración y escenarios",valuationBody(record,valuationSource?null:editorial,historicalReview)+valuationSource)+
+ sec("calculations","Cálculos y trazabilidad numérica",calculations)+
  sec("risks","Riesgos e invalidación",risks)+
- sec("monitoring","Seguimiento documental",monitoring)+
+ sec("monitoring","Fuentes y seguimiento documental",monitoring)+
  sec("conclusion","Conclusión de inversión",conclusion)+
  '<footer class="thesis-report-footer">IDEA LAB · MIDAS · Investigación histórica · Edición pública · No es asesoramiento financiero</footer></article>';
 }
+

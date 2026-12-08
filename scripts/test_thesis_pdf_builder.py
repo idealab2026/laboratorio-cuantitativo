@@ -27,14 +27,14 @@ class ThesisPDFTests(unittest.TestCase):
         self.assertEqual(set(approved),{"ADBE","CAT","HIMS","MSFT","META","NAUT","PLTR","SYM"})
         self.assertEqual(len(records)-len(approved),20)
 
-    def test_hims_dated_horizon_and_ten_source_tables(self):
+    def test_hims_dated_horizon_and_complete_source_tables(self):
         records,approved=mod.verify(self.theses,self.reports)
         row=next(r for r in records if r["ticker"]=="HIMS")
         self.assertEqual(mod.valuation_horizon_years(row),1853/365.25)
         self.assertEqual(mod.valuation_horizon_years({}),5)
         self.assertEqual(row["priceFor15"],row["baseTarget"]/1.15**mod.valuation_horizon_years(row))
         blocks=mod.canonical_source_blocks(approved["HIMS"]["source_text"])
-        self.assertEqual(sum(kind=="table" for kind,value in blocks),10)
+        self.assertGreaterEqual(sum(kind=="table" for kind,value in blocks),10)
         self.assertEqual(sum(kind=="figure" for kind,value in blocks),3)
         script=(ROOT/"scripts/build_thesis_pdfs.py").read_text()
         self.assertIn('if ticker in {"ADBE", "HIMS"}:',script)
@@ -135,11 +135,12 @@ class ThesisPDFTests(unittest.TestCase):
         heading_pages={}
         body_tables={
             "DATO DEL ESTUDIO":"Resumen",
-            "MILLONES USD":"Mapa financiero oficial",
+            "MILLONES USD":"Lectura financiera",
             "PRECIO TEÓRICO":"Umbrales de entrada a cinco años",
         }
         body_pages={}
         appendix_tables=Counter()
+        appendix_rows=Counter()
         draw_table=mod.Table.drawOn
         draw_paragraph=mod.Paragraph.drawOn
 
@@ -150,6 +151,8 @@ class ThesisPDFTests(unittest.TestCase):
         def capture_table(table, canvas, *args, **kwargs):
             header=table._cellvalues[0]
             appendix_tables[(tuple(map(cell_text,header)),len(table._cellvalues))]+=1
+            for row in table._cellvalues[1:]:
+                appendix_rows[(tuple(map(cell_text,header)),tuple(map(cell_text,row)))]+=1
             section=body_tables.get(cell_text(header[1]))
             if section:
                 names=[cell_text(row[0]) for row in table._cellvalues[1:]]
@@ -173,6 +176,7 @@ class ThesisPDFTests(unittest.TestCase):
                     heading_pages.clear()
                     body_pages.clear()
                     appendix_tables.clear()
+                    appendix_rows.clear()
                     original=approved.get(ticker,{})
                     mod.report_pdf(record,original,Path(d)/(ticker+".pdf"),financial_by_ticker.get(ticker))
                     for title,tables in body_pages.items():
@@ -182,7 +186,7 @@ class ThesisPDFTests(unittest.TestCase):
                     periods=financial_by_ticker.get(ticker,{}).get("periods",[])
                     if periods:
                         period=max(periods,key=lambda entry:entry["period_end"])
-                        page,names=body_pages["Mapa financiero oficial"][0]
+                        page,names=body_pages["Lectura financiera"][0]
                         self.assertEqual(heading_pages[period["label"]+" · cierre "+period["period_end"]],page)
                         self.assertEqual(len(names),len(period["revenue_sources"])+len(period["expenses"])+2)
                         self.assertEqual(names[-1],"Resultado operativo")
@@ -192,9 +196,9 @@ class ThesisPDFTests(unittest.TestCase):
                         self.assertEqual(drawn[0][1],["Bajista","Central","Alcista"])
                         self.assertTrue(all(len(names)==3 for _,names in drawn),drawn)
                     tables=mod.canonical_source_blocks(original.get("source_text",""))
-                    expected=Counter((tuple(rows[0]),len(rows)) for kind,rows in tables if kind=="table")
+                    expected=Counter((tuple(rows[0]),tuple(row)) for kind,rows in tables if kind=="table" for row in rows[1:])
                     for signature,count in expected.items():
-                        self.assertEqual(appendix_tables[signature],count,signature)
+                        self.assertEqual(appendix_rows[signature],count,signature)
 
     def test_graphics_keep_titles_legends_and_notes_on_their_page(self):
         records,approved=mod.verify(self.theses,self.reports)
@@ -500,3 +504,4 @@ process.stdout.write(renderThesisDocumentArchive("HIMS",documents.get("HIMS")));
 
 if __name__=="__main__":
     unittest.main()
+

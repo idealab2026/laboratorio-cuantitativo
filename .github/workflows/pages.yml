@@ -84,6 +84,10 @@ jobs:
           IDEALAB_PUBLIC_DENY_TERMS_JSON: ${{ secrets.IDEALAB_PUBLIC_DENY_TERMS_JSON }}
           IDEALAB_REQUIRE_PRIVATE_DENY_TERMS: 'true'
         run: python3 scripts/audit_public.py
+      - name: Validate thesis structure, numerical trace and independent reviews
+        run: |
+          python3 scripts/audit_thesis_standard.py --root .
+          python3 research/hims/2026-12-08/reproduce_all.py --numeric-review
       - name: Check client and engine syntax
         run: |
           node --check src/site.mjs
@@ -205,6 +209,22 @@ jobs:
           test -s dist/data/execution-history.json
           python3 scripts/build_thesis_pdfs.py --theses dist/data/public-theses.json --reports dist/data/thesis-reports.json --provisional dist/data/provisional-thesis-reports.json --financial dist/data/financial-sankeys.json --output dist/reports
           test "$(find dist -type f | wc -l)" -eq 92
+      - name: Validate and package the exact owner-authorized HIMS edition
+        env:
+          IDEALAB_PUBLIC_DENY_TERMS_JSON: ${{ secrets.IDEALAB_PUBLIC_DENY_TERMS_JSON }}
+          IDEALAB_REQUIRE_PRIVATE_DENY_TERMS: 'true'
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import sys
+          sys.path.insert(0,'scripts')
+          from build_thesis_pdfs import render_web_report_html
+          args=('HIMS','dist/data/public-theses.json','dist/data/thesis-reports.json','dist/data/provisional-thesis-reports.json','dist/data/financial-sankeys.json')
+          (Path('thesis-preview')/'HIMS.html').write_text(render_web_report_html(*args),encoding='utf8')
+          PY
+          python3 research/hims/2026-12-08/audit_rendered_charts.py
+          python3 scripts/audit_hims_owner_release.py --package dist
+          test "$(find dist -type f | wc -l)" -eq 96
       - name: Validate the generated operations audit with the actual browser reader
         run: |
           node --input-type=module <<'NODE'
@@ -231,12 +251,12 @@ jobs:
           python3 scripts/refresh_ecb.py --output dist/data/official-fx.json
           python3 scripts/refresh_ecb.py --validate dist/data/official-fx.json
           python3 -c "import json,sys;sys.path.insert(0,'scripts');from advance_fx import verify_ledger;verify_ledger(json.load(open('dist/data/fx-forecast-ledger.json',encoding='utf8')))"
-          test "$(find dist -type f | wc -l)" -eq 93
+          test "$(find dist -type f | wc -l)" -eq 97
       - name: Acquire independently checked ECB euro area AAA ten-year model yield
         run: |
           python3 scripts/refresh_ecb_yield.py --out dist/data/official-eur-yield.json
           python3 scripts/refresh_ecb_yield.py --validate dist/data/official-eur-yield.json
-          test "$(find dist -type f | wc -l)" -eq 94
+          test "$(find dist -type f | wc -l)" -eq 98
       - uses: actions/upload-artifact@v4
         with:
           name: audited-site
@@ -294,3 +314,4 @@ jobs:
         uses: actions/deploy-pages@v4
         with:
           artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+

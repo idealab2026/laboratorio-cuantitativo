@@ -1,0 +1,26 @@
+{
+  "schema": "midas_arithmetic_review_receipt_v1",
+  "ticker": "HIMS",
+  "revision": "QA12",
+  "review_date": "2026-12-08",
+  "tested_commit": "330c5601c2bc0e183db6659af0c4b7e94eaae574",
+  "workflow_run": "https://github.com/idealab2026/laboratorio-cuantitativo/actions/runs/48086498094",
+  "status": "ARITHMETIC_PASS_NOT_GATE_APPROVAL",
+  "checks_passed": 234,
+  "targets_usd": {
+    "bear": 1.5372492262158297,
+    "base": 13.765475921153598,
+    "bull": 46.43403937520034
+  },
+  "reference_price_usd": 14.87,
+  "reference_date": "2026-12-04",
+  "target_date": "2031-12-31",
+  "independent_ratification": false,
+  "publication_authorized": false,
+  "remaining": [
+    "semantic evidence bindings for numeric occurrences",
+    "numeric chart reconciliation",
+    "complete source validation and independent gates",
+    "production CI approval"
+  ]
+}
