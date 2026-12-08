@@ -77,7 +77,8 @@ test("Canonical website has 28 same-layout thesis routes with exactly 8 full res
   assert.ok(html.includes("Valoración y escenarios"));
   assert.ok(html.includes("IDEA LAB / MIDAS"));
   if(full.has(row.ticker)){
-   assert.match(html,/CONTENIDO INTEGRADO/);
+   if(row.ticker==="HIMS")assert.match(html,/PUBLICACIÓN AUTORIZADA POR REVISOR HUMANO · CERTIFICACIÓN PENDIENTE/);
+   else assert.match(html,/CONTENIDO INTEGRADO/);
    assert.ok(html.length>7000);
   }else{
    assert.match(html,/FICHA DOCUMENTAL/);
