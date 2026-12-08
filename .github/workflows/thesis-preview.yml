@@ -8,6 +8,7 @@ on:
       - 'src/thesis-*.mjs'
       - 'scripts/build_thesis_pdfs.py'
       - 'research/hims/2026-12-08/**'
+      - 'research/hims/framework-2026-12-08.3/**'
       - '.github/workflows/thesis-preview.yml'
 permissions:
   contents: read
@@ -53,4 +54,28 @@ jobs:
         with:
           name: thesis-review-preview
           path: thesis-preview/
+          retention-days: 7
+
+  editorial-candidate:
+    if: github.event.pull_request.number == 252
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Install Chromium preview dependencies
+        run: |
+          python3 -m pip install --disable-pip-version-check 'playwright>=1.50,<2'
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends poppler-utils
+          fi
+      - name: Render actual HIMS candidate and check web/PDF
+        run: python3 research/hims/framework-2026-12-08.3/preview_editorial.py thesis-editorial-preview
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: HIMS-editorial-review
+          path: thesis-editorial-preview/
           retention-days: 7
