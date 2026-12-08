@@ -12,7 +12,7 @@ const pct=n=>valid(n)?(n>0?"+":"")+fmt(n)+" %":"N/D";
 const tickerPattern=/^[A-Z0-9]{1,8}(?:\.[A-Z]{1,3})?$/;
 // Canonical common framework. Amend only on express owner instruction.
 export const THESIS_FRAMEWORK = Object.freeze({
-  "version": "2026-12-08.2",
+  "version": "2026-12-08.3",
   "sections": [
     [
       "summary",
@@ -113,7 +113,7 @@ export const THESIS_FRAMEWORK = Object.freeze({
       "Capacidades técnicas y productivas",
       "Capacidad de innovación e I+D",
       "Recursos humanos y organizativos",
-      "Ventajas competitivas (moat)",
+      "Ventajas competitivas (MOAT)",
       "Escalabilidad y poder de fijación de precios",
       "Análisis VRIO"
     ],
@@ -130,6 +130,7 @@ export const THESIS_FRAMEWORK = Object.freeze({
     ],
     "management": [
       "Análisis individual de los principales directivos",
+      "Comparación de equipos directivos con competidores",
       "Trayectoria profesional y reputación",
       "Remuneración e incentivos",
       "Skin in the game y estructura accionarial",
@@ -163,7 +164,9 @@ export const THESIS_FRAMEWORK = Object.freeze({
       "Escenarios Bear, Base y Bull",
       "Precios objetivos y CAGR",
       "Margen de seguridad y precios de entrada",
-      "Análisis de sensibilidad"
+      "Análisis de sensibilidad",
+      "Alfa histórico y rentabilidad relativa",
+      "Fuentes de alfa potencial"
     ],
     "calculations": [
       "Datos de partida y fuentes",
@@ -195,147 +198,1440 @@ export const THESIS_FRAMEWORK = Object.freeze({
     [
       "business_sankey",
       "business",
-      "Diagrama Sankey del modelo de negocio: clientes, productos, segmentos y monetización"
+      "Diagrama Sankey del modelo de negocio: clientes, productos, segmentos y monetización",
+      "Diagrama Sankey del modelo de negocio",
+      "Sankey de izquierda a derecha",
+      "Clientes → productos/servicios → monetización → ingresos. Anchos monetarios solo con desglose verificable; de lo contrario esquema explícitamente no cuantitativo."
     ],
     [
       "revenue_mix",
       "business",
-      "Distribución de ingresos por segmentos y geografías"
+      "Distribución de ingresos por segmentos y geografías",
+      "Segmentos de actividad y distribución geográfica",
+      "Barras apiladas o paneles de composición",
+      "Ingresos y peso por segmento y geografía, en paneles separados; serie comparable."
     ],
     [
       "business_canvas",
       "business",
-      "Business Model Canvas — nueve bloques"
-    ],
-    [
-      "competitive_position",
-      "competition",
-      "Cuotas de mercado y comparativa de competidores"
+      "Business Model Canvas — nueve bloques",
+      "Business Model Canvas",
+      "Lienzo de nueve bloques",
+      "Socios, actividades, recursos, propuesta, clientes, relaciones, canales, ingresos y costes; hechos y referencias."
     ],
     [
       "pestel",
       "competition",
-      "Matriz PESTEL — seis dimensiones y efectos materiales"
+      "Matriz PESTEL — seis dimensiones y efectos materiales",
+      "PESTEL — entorno legal",
+      "Matriz de seis dimensiones",
+      "Factor, evidencia, exposición y consecuencia económica; sin scores artificiales."
     ],
     [
       "porter",
       "competition",
-      "Diagrama de las cinco fuerzas de Porter"
+      "Diagrama de las cinco fuerzas de Porter",
+      "Porter — poder de negociación de los proveedores",
+      "Diagrama de cinco fuerzas",
+      "Rivalidad, clientes, entrantes, sustitutos y proveedores con intensidad cualitativa justificada."
+    ],
+    [
+      "competitive_position",
+      "competition",
+      "Cuotas de mercado y comparativa de competidores",
+      "Cuotas de mercado y posicionamiento competitivo",
+      "Barras comparativas",
+      "Cuotas en el mismo mercado y período; si faltan, posición documentada no cuantificada."
+    ],
+    [
+      "moat_map",
+      "internal",
+      "Mapa comparativo de ventajas competitivas (MOAT)",
+      "Ventajas competitivas (MOAT)",
+      "Matriz cualitativa comparada",
+      "Mecanismos de moat del emisor y competidores con evidencia, límites y señales de erosión; sin ratings inventados."
     ],
     [
       "vrio",
       "internal",
-      "Matriz VRIO de recursos y capacidades"
+      "Matriz VRIO de recursos y capacidades",
+      "Análisis VRIO",
+      "Matriz cualitativa",
+      "Recursos frente a V/R/I/O con conclusión y evidencia."
     ],
     [
       "income_sankey",
       "financial",
-      "Diagrama Sankey de la cuenta de resultados"
+      "Diagrama Sankey de la cuenta de resultados",
+      "Diagrama Sankey de la cuenta de resultados",
+      "Sankey financiero",
+      "Ingresos → coste de ventas → beneficio bruto → gastos operativos → EBIT → resultado financiero e impuestos → beneficio neto; mismo período, signos y conciliación."
     ],
     [
       "revenue_growth",
       "financial",
-      "Evolución de ingresos y crecimiento interanual"
+      "Evolución de ingresos y crecimiento interanual",
+      "Evolución histórica de ingresos y beneficios",
+      "Barras y línea en paneles",
+      "Ventas nominales y crecimiento interanual, cinco a diez ejercicios y últimos trimestres disponibles."
     ],
     [
       "profit_margins",
       "financial",
-      "Evolución de beneficios y márgenes bruto, EBITDA, EBIT y neto"
+      "Evolución de beneficios y márgenes bruto, EBITDA, EBIT y neto",
+      "Estructura de costes y márgenes",
+      "Líneas y barras",
+      "Beneficios absolutos y márgenes bruto, EBITDA, EBIT y neto; evitar doble eje confuso."
     ],
     [
       "cash_conversion",
       "financial",
-      "Flujo operativo, CapEx, FCF de caja y FCF normalizado"
-    ],
-    [
-      "per_share",
-      "financial",
-      "Evolución del BPA y FCF por acción"
-    ],
-    [
-      "roic_reinvestment",
-      "financial",
-      "ROIC y tasa de reinversión"
+      "Flujo operativo, CapEx, FCF de caja y FCF normalizado",
+      "Generación de flujo de caja libre",
+      "Barras agrupadas y puente",
+      "CFO, CapEx total/mantenimiento/crecimiento, FCF de caja, FCF normalizado y FCFF."
     ],
     [
       "leverage",
       "financial",
-      "Caja, deuda neta, deuda neta/EBITDA y vencimientos"
+      "Caja, deuda neta, deuda neta/EBITDA y vencimientos",
+      "Balance y endeudamiento",
+      "Barras y líneas en paneles",
+      "Caja, deuda, deuda neta, deuda neta/EBITDA y vencimientos por año."
     ],
     [
-      "capital_allocation",
-      "management",
-      "Asignación de capital: reinversión, adquisiciones, recompras, deuda y dividendos"
+      "roic_reinvestment",
+      "financial",
+      "ROIC y tasa de reinversión",
+      "ROIC y tasa de reinversión",
+      "Líneas en paneles",
+      "ROIC, tasa de reinversión y ROIC incremental cuando sea calculable."
+    ],
+    [
+      "per_share",
+      "financial",
+      "Evolución del BPA y FCF por acción",
+      "Dilución y evolución del beneficio por acción",
+      "Líneas",
+      "BPA diluido y FCF por acción, histórico comparable y ajustado por splits."
     ],
     [
       "dilution",
-      "management",
-      "Evolución de acciones diluidas, SBC y recompras"
+      "financial",
+      "Evolución de acciones diluidas, SBC y recompras",
+      "Dilución y evolución del beneficio por acción",
+      "Barras y línea",
+      "SBC, emisiones, recompras y evolución del número de acciones, en paneles separados."
     ],
     [
       "guidance_actual",
       "management",
-      "Guidance de la dirección frente a resultados realizados"
+      "Guidance de la dirección frente a resultados realizados",
+      "Cumplimiento histórico de objetivos y guidance",
+      "Barras comparativas o puntos con rangos",
+      "Guía inicial/revisada frente a resultado, por ejercicio y métrica."
+    ],
+    [
+      "capital_allocation",
+      "management",
+      "Asignación de capital: reinversión, adquisiciones, recompras, deuda y dividendos",
+      "Política de asignación de capital",
+      "Barras apiladas o puente",
+      "Fuentes y usos de capital, CapEx expansión, M&A, recompras, deuda y dividendos, sin doble conteo."
     ],
     [
       "swot",
       "strategy",
-      "Matriz gráfica DAFO — cuatro cuadrantes"
+      "Matriz gráfica DAFO — cuatro cuadrantes",
+      "Matriz DAFO",
+      "Matriz 2 × 2",
+      "Debilidades, amenazas, fortalezas y oportunidades; factores priorizados y referencias."
     ],
     [
       "came",
       "strategy",
-      "Matriz CAME — respuestas estratégicas"
+      "Matriz CAME — respuestas estratégicas",
+      "Matriz CAME — corregir, afrontar, mantener y explotar",
+      "Matriz 2 × 2",
+      "Corregir, afrontar, mantener, explotar; separar acciones observadas y propuestas."
     ],
     [
       "operating_kpis",
       "drivers",
-      "Evolución de los principales indicadores operativos del negocio"
-    ],
-    [
-      "historical_multiples",
-      "valuation",
-      "Múltiplos históricos, actuales y comparables"
+      "Evolución de los principales indicadores operativos del negocio",
+      "Catalizadores e indicadores de seguimiento",
+      "Series temporales por KPI",
+      "Clientes, retención, ARPU, volumen, ARR, backlog u otros indicadores sectoriales publicados."
     ],
     [
       "scenario_fundamentals",
       "valuation",
-      "Proyección de ingresos, márgenes y FCF por escenario a cinco años"
+      "Proyección de ingresos, márgenes y FCF por escenario a cinco años",
+      "Proyecciones financieras a cinco años",
+      "Líneas por escenario",
+      "Ingresos, margen EBIT y FCF, un panel por magnitud; observar frontera histórico/proyección."
+    ],
+    [
+      "historical_multiples",
+      "valuation",
+      "Múltiplos históricos, actuales y comparables",
+      "Análisis histórico de múltiplos",
+      "Líneas y barras comparativas",
+      "Múltiplos históricos, actuales y pares, con denominadores coherentes."
     ],
     [
       "scenario_targets",
       "valuation",
-      "Precios objetivo y CAGR de los escenarios bajista, central y alcista"
+      "Precios objetivo y CAGR de los escenarios bajista, central y alcista",
+      "Precios objetivos y CAGR",
+      "Barras horizontales",
+      "Precios objetivo Bear/Base/Bull, referencia y CAGR; sin mezclar escalas."
     ],
     [
       "scenario_paths",
       "valuation",
-      "Trayectorias ilustrativas del precio por escenario"
+      "Trayectorias ilustrativas del precio por escenario",
+      "Precios objetivos y CAGR",
+      "Trayectorias ilustrativas",
+      "Interpolación geométrica entre referencia y objetivos; no predicciones intermedias."
     ],
     [
       "scenario_total_return",
       "valuation",
-      "Rentabilidad acumulada por escenario"
+      "Rentabilidad acumulada por escenario",
+      "Precios objetivos y CAGR",
+      "Barras divergentes",
+      "Retorno acumulado por escenario y horizonte; distinguir precio y total return."
     ],
     [
       "entry_price",
       "valuation",
-      "Precio de referencia frente al precio de entrada para obtener un 15 % anual"
+      "Precio de referencia frente al precio de entrada para obtener un 15 % anual",
+      "Margen de seguridad y precios de entrada",
+      "Barras o umbrales",
+      "Precio de referencia frente a P15 y, si procede, P10/P12/P20."
     ],
     [
       "valuation_sensitivity",
       "valuation",
-      "Sensibilidad de la valoración a las hipótesis y al múltiplo de salida"
+      "Sensibilidad de la valoración a las hipótesis y al múltiplo de salida",
+      "Análisis de sensibilidad",
+      "Mapa de calor y tornado",
+      "Precio o CAGR en rejilla de múltiplo y métrica; DCF WACC/g y variables materiales."
+    ],
+    [
+      "relative_total_return",
+      "valuation",
+      "Rentabilidad total histórica frente al benchmark",
+      "Alfa histórico y rentabilidad relativa",
+      "Líneas de rentabilidad total indexada",
+      "Acción e índice de mercado y sectorial cuando haya datos, base 100 en fecha común, misma moneda y dividendos."
+    ],
+    [
+      "rolling_alpha_beta",
+      "valuation",
+      "Evolución histórica del alfa y la beta",
+      "Alfa histórico y rentabilidad relativa",
+      "Líneas en paneles",
+      "Alfa de Jensen anualizado y beta móvil sobre 36 meses si hay historia suficiente; mostrar período, incertidumbre y tasa libre de riesgo."
+    ]
+  ],
+  "tables": [
+    [
+      "summary_metrics",
+      "summary",
+      "Ficha financiera y bursátil",
+      "Principales magnitudes financieras",
+      [
+        "Métrica",
+        "Valor",
+        "Unidad o moneda",
+        "Período o fecha",
+        "Fuente"
+      ],
+      "Último ejercicio, TTM y fecha de referencia según métrica: ventas, EBITDA, EBIT, beneficio neto, FCF, caja, deuda, ROIC, acciones, precio, capitalización, EV y múltiplos."
+    ],
+    [
+      "summary_cases",
+      "summary",
+      "Resumen de valoración",
+      "Precio, valoración y rentabilidad esperada",
+      [
+        "Escenario",
+        "Precio objetivo",
+        "Fecha objetivo",
+        "CAGR precio",
+        "P15",
+        "Supuestos decisivos"
+      ],
+      "Bear, Base y Bull; exactamente los resultados de 9.8–9.9."
+    ],
+    [
+      "business_flows",
+      "business",
+      "Flujos del modelo de negocio",
+      "Diagrama Sankey del modelo de negocio",
+      [
+        "Origen",
+        "Destino",
+        "Actividad o flujo monetario",
+        "Valor",
+        "Unidad",
+        "Período",
+        "Fuente",
+        "Límite"
+      ],
+      "Todas las conexiones representadas; distinguir flujos de actividad de ingresos; N/D si no se publica el importe."
+    ],
+    [
+      "company_milestones",
+      "business",
+      "Hitos corporativos",
+      "Historia y evolución de la compañía",
+      [
+        "Fecha",
+        "Hito",
+        "Tipo",
+        "Impacto en el negocio",
+        "Fuente"
+      ],
+      "Fundación, salida a bolsa, expansiones, adquisiciones y cambios estratégicos materiales."
+    ],
+    [
+      "products_economics",
+      "business",
+      "Productos y servicios",
+      "Productos y servicios",
+      [
+        "Producto o servicio",
+        "Segmento",
+        "Cliente",
+        "Necesidad",
+        "Precio y condiciones",
+        "Monetización",
+        "Ingreso o contribución publicada",
+        "Fuente"
+      ],
+      "Ofertas materiales; no inventar ingresos por producto cuando no se desglosen."
+    ],
+    [
+      "segment_mix",
+      "business",
+      "Ingresos y resultados por segmento",
+      "Segmentos de actividad y distribución geográfica",
+      [
+        "Ejercicio o trimestre",
+        "Segmento",
+        "Ingresos",
+        "Peso en ventas",
+        "Crecimiento",
+        "Margen o beneficio segmentario",
+        "Fuente"
+      ],
+      "Cinco ejercicios y ocho trimestres si existen; conciliación con el consolidado."
+    ],
+    [
+      "geography_mix",
+      "business",
+      "Ingresos por geografía",
+      "Segmentos de actividad y distribución geográfica",
+      [
+        "Ejercicio o trimestre",
+        "País o región",
+        "Ingresos",
+        "Peso en ventas",
+        "Crecimiento",
+        "Fuente"
+      ],
+      "Último desglose oficial y evolución comparable; separar geografía de segmento, sin doble conteo."
+    ],
+    [
+      "canvas_evidence",
+      "business",
+      "Canvas documentado",
+      "Business Model Canvas",
+      [
+        "Bloque Canvas",
+        "Contenido específico de la empresa",
+        "Evidencia",
+        "Implicación económica"
+      ],
+      "Nueve bloques del Canvas."
+    ],
+    [
+      "pestel_factors",
+      "competition",
+      "Matriz de factores PESTEL",
+      "PESTEL — entorno legal",
+      [
+        "Dimensión",
+        "Hecho o tendencia",
+        "Exposición",
+        "Impacto potencial",
+        "Horizonte",
+        "Variable afectada",
+        "Fuente"
+      ],
+      "Las seis dimensiones; separar hechos, escenarios y juicios."
+    ],
+    [
+      "market_sizing",
+      "competition",
+      "Mercado total, accesible y obtenible",
+      "Tamaño de mercado: TAM, SAM y SOM",
+      [
+        "Mercado y geografía",
+        "Período",
+        "TAM",
+        "SAM",
+        "SOM o cuota actual",
+        "Unidad",
+        "Método y supuestos",
+        "Fuente"
+      ],
+      "Separar tamaño observado, estimación y capacidad de captura; SOM no se presupone."
+    ],
+    [
+      "industry_history",
+      "competition",
+      "Historia y previsión sectorial",
+      "Evolución y perspectivas del sector",
+      [
+        "Período",
+        "Mercado",
+        "Tamaño",
+        "Crecimiento",
+        "Concentración",
+        "Observado o estimado",
+        "Fuente"
+      ],
+      "Serie histórica y proyección sectorial verificable; rangos si procede."
+    ],
+    [
+      "porter_forces",
+      "competition",
+      "Cinco fuerzas de Porter",
+      "Porter — poder de negociación de los proveedores",
+      [
+        "Fuerza",
+        "Agentes o mecanismo",
+        "Evidencia",
+        "Intensidad cualitativa",
+        "Efecto sobre márgenes o crecimiento",
+        "Fuente"
+      ],
+      "Cinco fuerzas; justificar intensidad sin asignar puntuación arbitraria."
+    ],
+    [
+      "peer_comparison",
+      "competition",
+      "Comparativa de competidores",
+      "Análisis individualizado de competidores",
+      [
+        "Empresa o ticker",
+        "Mercado y segmento",
+        "Productos y canales",
+        "Precio comparable",
+        "Ingresos",
+        "Crecimiento",
+        "Margen EBIT",
+        "FCF",
+        "ROIC",
+        "EV y múltiplos",
+        "Período",
+        "Fuente"
+      ],
+      "Emisor y todos los rivales materiales, pares financieros diferenciados de competidores comerciales; comparabilidad explícita."
+    ],
+    [
+      "market_share",
+      "competition",
+      "Cuotas y posicionamiento",
+      "Cuotas de mercado y posicionamiento competitivo",
+      [
+        "Empresa",
+        "Mercado delimitado",
+        "Período",
+        "Cuota o posición documentada",
+        "Variación",
+        "Unidad",
+        "Fuente"
+      ],
+      "Denominador común; N/D cuando no haya cuota verificable."
+    ],
+    [
+      "commercial_kpis",
+      "internal",
+      "Capacidad comercial y economía unitaria",
+      "Capacidades comerciales",
+      [
+        "Período",
+        "Segmento",
+        "Clientes o usuarios",
+        "Retención o churn",
+        "ARPU o ticket",
+        "CAC",
+        "LTV",
+        "Canal",
+        "Fuente"
+      ],
+      "KPIs publicados o calculables según sector; separar CAC/LTV de proxies."
+    ],
+    [
+      "productive_capacity",
+      "internal",
+      "Capacidades técnicas y productivas",
+      "Capacidades técnicas y productivas",
+      [
+        "Activo o proceso",
+        "Capacidad",
+        "Utilización",
+        "Coste unitario",
+        "Dependencia o cuello de botella",
+        "Período",
+        "Fuente"
+      ],
+      "Instalaciones, tecnología, escala y calidad materialmente relevantes."
+    ],
+    [
+      "innovation_investment",
+      "internal",
+      "Innovación e I+D",
+      "Capacidad de innovación e I+D",
+      [
+        "Período",
+        "Gasto I+D",
+        "I+D sobre ventas",
+        "Proyecto o producto",
+        "Hito",
+        "Resultado o monetización",
+        "Fuente"
+      ],
+      "Serie anual y proyectos materiales; no confundir anuncios con ejecución."
+    ],
+    [
+      "human_capital",
+      "internal",
+      "Recursos humanos y organizativos",
+      "Recursos humanos y organizativos",
+      [
+        "Período",
+        "Plantilla",
+        "Función o geografía",
+        "Rotación publicada",
+        "Productividad",
+        "Dependencia crítica",
+        "Fuente"
+      ],
+      "Datos disponibles y riesgos de organización; métricas sectoriales equivalentes."
+    ],
+    [
+      "moat_evidence",
+      "internal",
+      "MOAT: evidencia, resistencia y comparación",
+      "Ventajas competitivas (MOAT)",
+      [
+        "Mecanismo de ventaja",
+        "Evidencia y KPI",
+        "Emisor",
+        "Competidor de referencia",
+        "Diferencial observable",
+        "Durabilidad y erosión",
+        "Prueba de invalidación",
+        "Fuente"
+      ],
+      "Marca, costes, escala, intangibles, red, costes de cambio, barreras regulatorias y distribución según aplicabilidad. Separar ausencia de evidencia de ausencia de moat."
+    ],
+    [
+      "pricing_power",
+      "internal",
+      "Escala y poder de fijación de precios",
+      "Escalabilidad y poder de fijación de precios",
+      [
+        "Período",
+        "Producto o segmento",
+        "Precio o mix",
+        "Volumen",
+        "Margen o coste unitario",
+        "Retención",
+        "Evidencia de elasticidad",
+        "Fuente"
+      ],
+      "Comparaciones homogéneas; no inferir causalidad de una sola correlación."
+    ],
+    [
+      "vrio_resources",
+      "internal",
+      "Recursos y capacidades VRIO",
+      "Análisis VRIO",
+      [
+        "Recurso",
+        "Valioso",
+        "Raro",
+        "Difícil de imitar",
+        "Organización para explotarlo",
+        "Conclusión",
+        "Evidencia"
+      ],
+      "Una fila por recurso material, juicio cualitativo sustentado."
+    ],
+    [
+      "income_bridge",
+      "financial",
+      "Conciliación de la cuenta de resultados",
+      "Diagrama Sankey de la cuenta de resultados",
+      [
+        "Partida",
+        "Importe",
+        "Signo",
+        "Porcentaje de ingresos",
+        "Período",
+        "Moneda",
+        "Fuente"
+      ],
+      "Último ejercicio y/o TTM homogéneo; cada flujo del Sankey conciliado con estados oficiales."
+    ],
+    [
+      "income_history",
+      "financial",
+      "Cuenta de resultados histórica",
+      "Evolución histórica de ingresos y beneficios",
+      [
+        "Período",
+        "Ingresos",
+        "Crecimiento interanual",
+        "Coste de ventas",
+        "Beneficio bruto",
+        "EBITDA",
+        "D&A",
+        "EBIT",
+        "Resultado financiero",
+        "Impuestos",
+        "Beneficio neto",
+        "Fuente"
+      ],
+      "Cinco a diez ejercicios según disponibilidad y ocho trimestres; reportado frente a ajustado separado."
+    ],
+    [
+      "margin_cost_history",
+      "financial",
+      "Costes y márgenes históricos",
+      "Estructura de costes y márgenes",
+      [
+        "Período",
+        "Margen bruto",
+        "Margen EBITDA",
+        "Margen EBIT",
+        "Margen neto",
+        "I+D",
+        "Ventas y marketing",
+        "G&A",
+        "Otros costes",
+        "Fuente"
+      ],
+      "Costes absolutos y sobre ventas; explicar variaciones y reclasificaciones."
+    ],
+    [
+      "cash_flow_history",
+      "financial",
+      "Flujos de caja y conciliación FCF",
+      "Generación de flujo de caja libre",
+      [
+        "Período",
+        "CFO",
+        "CapEx total",
+        "CapEx mantenimiento",
+        "CapEx crecimiento",
+        "FCF de caja",
+        "FCF normalizado",
+        "FCFF",
+        "SBC",
+        "Ajustes",
+        "Fuente"
+      ],
+      "Separar definiciones y conciliarlas; no estimar mantenimiento como hecho."
+    ],
+    [
+      "balance_history",
+      "financial",
+      "Balance y endeudamiento histórico",
+      "Balance y endeudamiento",
+      [
+        "Período",
+        "Activos",
+        "Caja e inversiones líquidas",
+        "Deuda financiera",
+        "Arrendamientos",
+        "Deuda neta",
+        "Patrimonio",
+        "Deuda neta sobre EBITDA",
+        "Fuente"
+      ],
+      "Último balance y serie histórica; definición de deuda coherente con EV."
+    ],
+    [
+      "debt_schedule",
+      "financial",
+      "Calendario de deuda y compromisos",
+      "Balance y endeudamiento",
+      [
+        "Instrumento",
+        "Principal",
+        "Moneda",
+        "Tipo de interés",
+        "Vencimiento",
+        "Garantías o covenants",
+        "Conversión o dilución",
+        "Fuente"
+      ],
+      "Todos los vencimientos y obligaciones materiales; liquidez y límites de refinanciación."
+    ],
+    [
+      "roic_history",
+      "financial",
+      "Rentabilidad del capital y reinversión",
+      "ROIC y tasa de reinversión",
+      [
+        "Período",
+        "NOPAT",
+        "Capital invertido medio",
+        "ROIC",
+        "Reinversión",
+        "Tasa de reinversión",
+        "ROIC incremental",
+        "Definición y ajustes",
+        "Fuente"
+      ],
+      "Series homogéneas; distinguir ROIC histórico de retorno incremental supuesto."
+    ],
+    [
+      "working_capital",
+      "financial",
+      "Capital circulante y conversión",
+      "Capital circulante",
+      [
+        "Período",
+        "Clientes",
+        "Inventarios",
+        "Proveedores",
+        "Otros saldos operativos",
+        "Capital circulante",
+        "Variación",
+        "DSO",
+        "DIO",
+        "DPO",
+        "Fuente"
+      ],
+      "Separar efectivo operativo de pasivos financieros; métricas equivalentes por sector."
+    ],
+    [
+      "per_share_history",
+      "financial",
+      "Acciones, BPA y FCF por acción",
+      "Dilución y evolución del beneficio por acción",
+      [
+        "Período",
+        "Acciones básicas",
+        "Acciones diluidas",
+        "Acciones al cierre",
+        "SBC",
+        "Emisiones",
+        "Recompras",
+        "BPA diluido",
+        "FCF por acción",
+        "Fuente"
+      ],
+      "Conciliar acciones de fin de período con medias ponderadas; splits y derechos de conversión."
+    ],
+    [
+      "accounting_flags",
+      "financial",
+      "Banderas rojas contables",
+      "Banderas rojas contables",
+      [
+        "Hallazgo",
+        "Período",
+        "Importe o métrica",
+        "Conciliación",
+        "Materialidad",
+        "Explicación alternativa",
+        "Fuente",
+        "Estado"
+      ],
+      "Devengos, ajustes no GAAP, SBC, partes relacionadas, auditor, capitalización y demás señales materiales."
+    ],
+    [
+      "management_individual",
+      "management",
+      "Equipo directivo de la empresa",
+      "Análisis individual de los principales directivos",
+      [
+        "Directivo",
+        "Cargo",
+        "Fecha de nombramiento",
+        "Antigüedad",
+        "Trayectoria y empresas anteriores",
+        "Experiencia sectorial",
+        "Responsabilidades",
+        "Hitos y resultados verificables",
+        "Riesgos o incidencias acreditadas",
+        "Fuente y fecha"
+      ],
+      "Una fila por CEO, CFO, COO, CTO y restantes cargos materiales; fundador, presidente o consejeros clave cuando proceda."
+    ],
+    [
+      "management_peers",
+      "management",
+      "Comparación de equipos directivos de competidores",
+      "Comparación de equipos directivos con competidores",
+      [
+        "Empresa",
+        "Directivo",
+        "Cargo equivalente",
+        "Fecha de nombramiento y antigüedad",
+        "Experiencia sectorial y trayectoria",
+        "Resultados durante su mandato",
+        "Incentivos y propiedad divulgados",
+        "Fortalezas y riesgos comparables",
+        "Fuente y fecha"
+      ],
+      "Emisor y todos los competidores materiales de 3.14; una fila por directivo/función equivalente. Distinguir N/D y cargos no equivalentes; no inventar retribución privada ni ratings."
+    ],
+    [
+      "executive_track_record",
+      "management",
+      "Trayectoria y ejecución directiva",
+      "Trayectoria profesional y reputación",
+      [
+        "Directivo",
+        "Empresa o mandato",
+        "Período",
+        "Decisión o hito",
+        "Resultado verificable",
+        "Contexto y atribución",
+        "Fuente"
+      ],
+      "Logros, fallos y cambios de rol materiales; no atribuir resultados de empresa sin evidencia."
+    ],
+    [
+      "executive_pay",
+      "management",
+      "Remuneración e incentivos",
+      "Remuneración e incentivos",
+      [
+        "Empresa",
+        "Directivo",
+        "Ejercicio",
+        "Salario",
+        "Bonus",
+        "Equity y opciones",
+        "Retribución total",
+        "KPIs y condiciones",
+        "Vesting",
+        "Fuente"
+      ],
+      "Emisor y pares cuando se divulgue; misma moneda y convención o señalar diferencias."
+    ],
+    [
+      "ownership_governance",
+      "management",
+      "Propiedad, voto y gobierno",
+      "Skin in the game y estructura accionarial",
+      [
+        "Titular",
+        "Cargo o tipo de accionista",
+        "Acciones económicas",
+        "Porcentaje económico",
+        "Derechos de voto",
+        "Opciones o instrumentos",
+        "Fecha",
+        "Fuente"
+      ],
+      "Insiders, titulares relevantes y clases de acción; distinguir beneficiario y poder de voto."
+    ],
+    [
+      "guidance_record",
+      "management",
+      "Guidance frente a ejecución",
+      "Cumplimiento histórico de objetivos y guidance",
+      [
+        "Fecha del anuncio",
+        "Ejercicio objetivo",
+        "Métrica",
+        "Guía inicial",
+        "Revisiones",
+        "Resultado",
+        "Desviación",
+        "Fuente"
+      ],
+      "Al menos cinco ejercicios cuando haya guidance; mismo denominador GAAP/no GAAP."
+    ],
+    [
+      "capital_allocation",
+      "management",
+      "Asignación de capital",
+      "Política de asignación de capital",
+      [
+        "Período",
+        "FCF de caja",
+        "CapEx crecimiento",
+        "Adquisiciones",
+        "Recompras netas",
+        "Dividendos",
+        "Amortización de deuda",
+        "Financiación o emisión",
+        "Variación de caja",
+        "Fuente"
+      ],
+      "Cinco ejercicios y últimos trimestres; conciliación de fuentes y usos sin doble contar."
+    ],
+    [
+      "acquisition_returns",
+      "management",
+      "Adquisiciones e inversiones materiales",
+      "Política de asignación de capital",
+      [
+        "Operación",
+        "Fecha",
+        "Capital comprometido",
+        "Objetivo declarado",
+        "Retorno o resultado observado",
+        "Deterioro o desviación",
+        "Fuente"
+      ],
+      "Operaciones materiales, compromisos pendientes y seguimiento de retorno cuando se divulgue."
+    ],
+    [
+      "swot_evidence",
+      "strategy",
+      "DAFO: síntesis documentada",
+      "Matriz DAFO",
+      [
+        "Cuadrante",
+        "Factor",
+        "Evidencia",
+        "Impacto",
+        "Variable financiera",
+        "Fuente"
+      ],
+      "Los cuatro cuadrantes, factores concretos y trazables."
+    ],
+    [
+      "came_actions",
+      "strategy",
+      "CAME: acciones estratégicas",
+      "Matriz CAME — corregir, afrontar, mantener y explotar",
+      [
+        "Categoría CAME",
+        "Factor DAFO",
+        "Acción",
+        "Dirección o propuesta del analista",
+        "Estado",
+        "KPI",
+        "Impacto",
+        "Fuente"
+      ],
+      "Corregir, afrontar, mantener y explotar; distinguir acciones reales de recomendaciones analíticas."
+    ],
+    [
+      "strategic_execution",
+      "strategy",
+      "Estrategia y objetivos frente a ejecución",
+      "Evaluación crítica de la estrategia de la dirección",
+      [
+        "Objetivo",
+        "Fecha y horizonte",
+        "KPI objetivo",
+        "Ejecución observada",
+        "Desviación",
+        "Implicación",
+        "Fuente"
+      ],
+      "Objetivos materiales publicados y análisis crítico."
+    ],
+    [
+      "growth_drivers",
+      "drivers",
+      "Motores de crecimiento",
+      "Motores de crecimiento",
+      [
+        "Driver",
+        "Segmento",
+        "Mecanismo",
+        "Base observada",
+        "Hipótesis",
+        "Capital requerido",
+        "Riesgo",
+        "Fuente"
+      ],
+      "Motores actuales y futuros, sin doble contar ingresos."
+    ],
+    [
+      "growth_bridge",
+      "drivers",
+      "Puente de crecimiento orgánico e inorgánico",
+      "Crecimiento orgánico e inorgánico",
+      [
+        "Período",
+        "Crecimiento reportado",
+        "Volumen",
+        "Precio y mix",
+        "Adquisiciones",
+        "Divisas",
+        "Residual",
+        "Fuente"
+      ],
+      "Conciliar con ventas reportadas; N/D si no hay descomposición."
+    ],
+    [
+      "optionality",
+      "drivers",
+      "Opcionalidades y nuevos negocios",
+      "Opcionalidades futuras",
+      [
+        "Oportunidad",
+        "Evidencia",
+        "TAM accesible",
+        "Hitos",
+        "Inversión requerida",
+        "Escenario que la incorpora",
+        "Límite",
+        "Fuente"
+      ],
+      "Separar opciones no incorporadas de flujos ya proyectados."
+    ],
+    [
+      "operating_kpi_watch",
+      "drivers",
+      "KPIs, catalizadores e hitos",
+      "Catalizadores e indicadores de seguimiento",
+      [
+        "KPI o evento",
+        "Último dato",
+        "Período",
+        "Objetivo o umbral",
+        "Próxima fecha",
+        "Escenario afectado",
+        "Fuente"
+      ],
+      "Seguimiento verificable y condiciones de cambio de tesis."
+    ],
+    [
+      "valuation_inputs",
+      "valuation",
+      "Hipótesis del modelo por escenario",
+      "Hipótesis de partida",
+      [
+        "Escenario",
+        "Ejercicio",
+        "Variable",
+        "Hipótesis",
+        "Unidad",
+        "Dato ancla",
+        "Justificación",
+        "Rango o sensibilidad",
+        "Fuente"
+      ],
+      "Bear, Base y Bull año a año; distinguir estimación propia, consenso y dato."
+    ],
+    [
+      "projected_income",
+      "valuation",
+      "Cuenta de resultados proyectada",
+      "Proyecciones financieras a cinco años",
+      [
+        "Escenario",
+        "Ejercicio",
+        "Ingresos",
+        "Crecimiento",
+        "Beneficio bruto",
+        "EBITDA",
+        "D&A",
+        "EBIT",
+        "Intereses",
+        "Impuestos",
+        "Beneficio neto",
+        "BPA"
+      ],
+      "Cinco ejercicios por escenario, conectados al último dato observado."
+    ],
+    [
+      "projected_cash_balance",
+      "valuation",
+      "Flujo de caja y balance proyectados",
+      "Proyecciones financieras a cinco años",
+      [
+        "Escenario",
+        "Ejercicio",
+        "CFO",
+        "CapEx mantenimiento",
+        "CapEx crecimiento",
+        "Variación circulante",
+        "FCF",
+        "Caja",
+        "Deuda",
+        "Acciones diluidas"
+      ],
+      "Cinco ejercicios por escenario; conciliación de FCF y financiación."
+    ],
+    [
+      "financing_projection",
+      "valuation",
+      "Inversión, financiación y dilución",
+      "Necesidades de inversión y financiación",
+      [
+        "Escenario",
+        "Período",
+        "Caja inicial",
+        "Flujo disponible",
+        "Inversión",
+        "Vencimientos",
+        "Deuda nueva",
+        "Emisión",
+        "Recompras",
+        "Caja final",
+        "Acciones finales"
+      ],
+      "Anual o mensual cuando el riesgo de liquidez lo exija; comprobar capacidad de financiación."
+    ],
+    [
+      "multiples_history",
+      "valuation",
+      "Múltiplos históricos, actuales y pares",
+      "Análisis histórico de múltiplos",
+      [
+        "Empresa",
+        "Fecha o ejercicio",
+        "Precio",
+        "Capitalización",
+        "EV",
+        "BPA",
+        "EBITDA",
+        "EBIT",
+        "FCF pertinente",
+        "PER",
+        "EV/EBITDA",
+        "EV/EBIT",
+        "EV/FCF",
+        "Fuente"
+      ],
+      "Cinco a diez ejercicios y múltiplo actual; períodos homogéneos, denominadores negativos N/M, comparables sectoriales."
+    ],
+    [
+      "multiple_valuation",
+      "valuation",
+      "Puente IDC y valoración por múltiplos",
+      "Valoración por múltiplos",
+      [
+        "Escenario",
+        "Métrica terminal",
+        "Múltiplo terminal",
+        "EV",
+        "Caja y deuda",
+        "Otros derechos",
+        "Equity",
+        "Acciones diluidas",
+        "Precio por acción",
+        "Justificación"
+      ],
+      "Tres escenarios; cálculo completo y múltiplo sustentado."
+    ],
+    [
+      "dcf_valuation",
+      "valuation",
+      "Descuento de flujos de caja",
+      "Descuento de flujos de caja (DCF)",
+      [
+        "Escenario",
+        "Ejercicio",
+        "FCFF o FCFE",
+        "Tasa de descuento",
+        "Factor descuento",
+        "Valor presente",
+        "Valor terminal",
+        "EV o equity",
+        "Precio por acción"
+      ],
+      "WACC o coste del equity, crecimiento terminal, reinversión y fecha de valoración explícitos."
+    ],
+    [
+      "scenario_comparison",
+      "valuation",
+      "Contraste económico de escenarios",
+      "Escenarios Bear, Base y Bull",
+      [
+        "Escenario",
+        "Crecimiento",
+        "Margen",
+        "Reinversión",
+        "Financiación",
+        "Múltiplo",
+        "Supuestos diferenciadores",
+        "Condiciones de invalidación"
+      ],
+      "Bear, Base y Bull; estrés separado cuando corresponda; sin probabilidades inventadas."
+    ],
+    [
+      "price_cagr",
+      "valuation",
+      "Objetivos y CAGR",
+      "Precios objetivos y CAGR",
+      [
+        "Escenario",
+        "Precio de referencia",
+        "Fecha de referencia",
+        "Precio objetivo",
+        "Fecha objetivo",
+        "Años efectivos",
+        "CAGR precio",
+        "Retorno total si procede"
+      ],
+      "Tres escenarios; dividendos, divisa e impuestos tratados explícitamente."
+    ],
+    [
+      "entry_thresholds",
+      "valuation",
+      "Precios de entrada y margen de seguridad",
+      "Margen de seguridad y precios de entrada",
+      [
+        "Escenario",
+        "Objetivo",
+        "P10",
+        "P12",
+        "P15",
+        "P20",
+        "Precio de referencia",
+        "Margen de seguridad",
+        "Fórmula"
+      ],
+      "Retornos anuales requeridos; comparar precios de la misma fecha y moneda."
+    ],
+    [
+      "sensitivity_grid",
+      "valuation",
+      "Sensibilidades de valoración",
+      "Análisis de sensibilidad",
+      [
+        "Escenario",
+        "Variable A",
+        "Variable B",
+        "Rango A",
+        "Rango B",
+        "Precio o CAGR resultante",
+        "Supuestos fijos"
+      ],
+      "Matriz de múltiplo/métrica terminal; WACC/g para DCF y variables operativas o financiación materiales."
+    ],
+    [
+      "alpha_history",
+      "valuation",
+      "Rentabilidad relativa, alfa y riesgo",
+      "Alfa histórico y rentabilidad relativa",
+      [
+        "Ventana y frecuencia",
+        "Índice de referencia",
+        "Moneda",
+        "Observaciones",
+        "Rentabilidad total anualizada acción",
+        "Rentabilidad total anualizada índice",
+        "Exceso anualizado",
+        "Beta",
+        "Alfa Jensen anualizado",
+        "R²",
+        "Intervalo de confianza del alfa",
+        "Fuente"
+      ],
+      "Ventana objetivo cinco años, retornos mensuales coincidentes, dividendos y splits; índice principal de mercado y contraste sectorial; mínimo 36 meses para regresión, tasa libre de riesgo compatible; no confundir exceso con alfa."
+    ],
+    [
+      "alpha_thesis",
+      "valuation",
+      "Fuentes de alfa potencial",
+      "Fuentes de alfa potencial",
+      [
+        "Expectativa del mercado y evidencia",
+        "Hipótesis propia",
+        "Diferencia",
+        "Mecanismo de reconocimiento",
+        "Efecto en flujo o múltiplo",
+        "Catalizador",
+        "Riesgo e invalidación",
+        "Fuente"
+      ],
+      "Identificar la visión diferencial verificable; no prometer alfa ni atribuir probabilidad; retorno futuro relativo solo si se modela benchmark comparable."
+    ],
+    [
+      "input_registry",
+      "calculations",
+      "Registro numérico de datos e hipótesis",
+      "Datos de partida y fuentes",
+      [
+        "ID",
+        "Variable",
+        "Valor",
+        "Unidad",
+        "Período",
+        "Tipo de dato",
+        "Fuente y localizador",
+        "Limitación"
+      ],
+      "Todas las magnitudes económicas materiales, sin números huérfanos."
+    ],
+    [
+      "formula_registry",
+      "calculations",
+      "Registro de fórmulas",
+      "Fórmulas utilizadas",
+      [
+        "ID",
+        "Resultado",
+        "Fórmula",
+        "Operandos con ID",
+        "Convención",
+        "Unidad",
+        "Resultado reproducido"
+      ],
+      "Fórmulas de históricos, proyecciones, valoración y alfa."
+    ],
+    [
+      "assumption_register",
+      "calculations",
+      "Justificación de hipótesis",
+      "Justificación de hipótesis",
+      [
+        "ID",
+        "Hipótesis",
+        "Ancla",
+        "Evidencia favorable",
+        "Evidencia contraria",
+        "Sensibilidad",
+        "Juicio"
+      ],
+      "Cada hipótesis material."
+    ],
+    [
+      "calculation_reconciliation",
+      "calculations",
+      "Conciliación de cálculos y modelo",
+      "Desarrollo reproducible de los cálculos",
+      [
+        "ID",
+        "Resultado publicado",
+        "Resultado reproducido",
+        "Diferencia",
+        "Tolerancia",
+        "Ruta del modelo",
+        "Estado"
+      ],
+      "Incluir resultados intermedios y control de todos los outputs."
+    ],
+    [
+      "risk_register",
+      "risks",
+      "Matriz de riesgos",
+      "Riesgos estructurales y coyunturales",
+      [
+        "Riesgo",
+        "Origen",
+        "Impacto",
+        "Horizonte",
+        "Probabilidad cualitativa justificada",
+        "Escenario o variable",
+        "Mitigación",
+        "Fuente"
+      ],
+      "Riesgos específicos y materiales; no inventar probabilidades."
+    ],
+    [
+      "contrarian_case",
+      "risks",
+      "Argumentos contrarios a la tesis",
+      "Tesis bajista y argumentos contrarios",
+      [
+        "Afirmación",
+        "Evidencia contraria",
+        "Mecanismo",
+        "Implicación",
+        "Respuesta o reserva",
+        "Fuente"
+      ],
+      "Principal caso contrario y escenarios de deterioro."
+    ],
+    [
+      "invalidation_rules",
+      "risks",
+      "Condiciones de invalidación",
+      "Condiciones de invalidación",
+      [
+        "Hipótesis",
+        "Indicador",
+        "Umbral o condición verificable",
+        "Fuente",
+        "Acción analítica",
+        "Puerta afectada"
+      ],
+      "Distinguir alerta, revisión e invalidación."
+    ],
+    [
+      "document_index",
+      "monitoring",
+      "Índice documental y de fuentes",
+      "Informes oficiales",
+      [
+        "ID",
+        "Documento o fuente",
+        "Tipo",
+        "Ejercicio o fecha",
+        "Localizador",
+        "Estado de revisión",
+        "Enlace"
+      ],
+      "Incluir informes, llamadas, presentaciones y estudios sectoriales; conciliar corpus."
+    ],
+    [
+      "event_calendar",
+      "monitoring",
+      "Calendario de seguimiento",
+      "Calendario de próximos acontecimientos",
+      [
+        "Fecha",
+        "Evento",
+        "Confirmado o estimado",
+        "KPI o documento esperado",
+        "Implicación",
+        "Fuente"
+      ],
+      "Resultados, vencimientos, decisiones regulatorias y otros hitos."
+    ],
+    [
+      "revision_history",
+      "conclusion",
+      "Historial de actualizaciones",
+      "Historial de actualizaciones",
+      [
+        "Fecha",
+        "Cambio material",
+        "Evidencia o motivo",
+        "Efecto en supuestos o conclusión"
+      ],
+      "Únicamente al final; no reproducir informes anteriores."
     ]
   ]
 });
 export const THESIS_SECTIONS=THESIS_FRAMEWORK.sections;
 export function renderThesisFramework(){
- const title=new Map(THESIS_FRAMEWORK.sections);
- return '<section class="midas-method-section" id="method-thesis-framework" aria-labelledby="method-framework-heading"><div class="midas-method-intro"><span class="kicker">ESTRUCTURA OBLIGATORIA</span><h2 id="method-framework-heading">Marco común de las tesis</h2><p>Un único informe vigente. Mismo índice y catálogo de gráficas para todas las empresas; cambios únicamente por autorización expresa del propietario.</p></div>'+
- '<div class="method-grid"><section class="panel"><h3>Epígrafes</h3><ol>'+THESIS_FRAMEWORK.sections.map(([id,name])=>'<li data-framework-section="'+h(id)+'">'+'<strong>'+h(name)+'</strong><ol class="framework-subsections">'+THESIS_FRAMEWORK.subsections[id].map((label,i)=>'<li data-framework-subsection="'+h(id)+'-'+(i+1)+'">'+h(label)+'</li>').join("")+'</ol></li>').join("")+'</ol></section>'+
- '<section class="panel"><h3>Gráficas obligatorias</h3><ol>'+THESIS_FRAMEWORK.charts.map(([id,section,name])=>'<li data-framework-chart="'+h(id)+'">'+h(name)+' <small>· '+h(title.get(section))+'</small></li>').join("")+'</ol></section></div>'+
- '<p class="midas-method-status">Una gráfica sin datos verificables se declara pendiente; no se inventan series. Los indicadores pueden adaptarse al sector sin perder su función. Las excepciones necesitan autorización expresa. Migración: primero HIMS; después, las demás tesis. Las ediciones existentes mantienen su estructura y análisis hasta su revisión individual.</p></section>';
+ const f=THESIS_FRAMEWORK;
+ const list=(kind,s,sub)=>f[kind].filter(row=>row[1]===s&&row[3]===sub).map(row=>{
+  const [id,,title,,spec,scope]=row;
+  const table=kind==="tables";
+  return '<li data-framework-'+(table?'table':'chart')+'="'+h(id)+'"><strong>'+ (table?'Tabla · ':'Gráfica · ')+h(title)+'</strong><small>'+(table?'Columnas mínimas: '+h(spec.join(' · ')):'Formato: '+h(spec))+'</small><small>'+h(scope)+'</small></li>';
+ }).join("");
+ return '<section class="midas-method-section" id="method-thesis-framework" aria-labelledby="method-framework-heading"><div class="midas-method-intro"><span class="kicker">ESTRUCTURA OBLIGATORIA · '+h(f.version)+'</span><h2 id="method-framework-heading">Marco común de las tesis</h2><p>'+f.sections.length+' capítulos · '+Object.values(f.subsections).flat().length+' subepígrafes · '+f.tables.length+' tablas · '+f.charts.length+' gráficas y herramientas visuales. Catálogo mínimo; se admiten tablas y gráficas adicionales cuando la empresa lo requiera. Los cambios al mínimo necesitan autorización expresa del propietario.</p></div>'+
+ '<ol class="framework-chapters">'+f.sections.map(([s,name],i)=>'<li data-framework-section="'+h(s)+'"><h3>'+(i+1)+'. '+h(name)+'</h3><ol class="framework-subsections">'+f.subsections[s].map((sub,j)=>{
+  const items=list("tables",s,sub)+list("charts",s,sub);
+  return '<li data-framework-subsection="'+h(s)+'-'+(j+1)+'"><span class="framework-subtitle">'+(i+1)+'.'+(j+1)+'. '+h(sub)+'</span>'+(items?'<ul class="framework-deliverables">'+items+'</ul>':'')+'</li>';
+ }).join("")+'</ol></li>').join("")+'</ol>'+
+ '<p class="midas-method-status">Las cifras, columnas y gráficos deben tener fuentes, fechas y unidades verificables. Un dato no publicado se declara N/D y se explica; una entrega ausente no se certifica sin excepción autorizada. Migración: primero HIMS; después, las demás tesis. Historial de actualizaciones al final de la conclusión.</p></section>';
 }
 // Preserve the previously released layout until each issuer is substantively migrated.
 export const LEGACY_THESIS_SECTIONS=Object.freeze([["summary","Resumen"],["business","Negocio y ventajas competitivas"],["competition","Mercado y competidores"],["financial","Lectura financiera"],["management","Equipo directivo, gobierno y asignación de capital"],["drivers","Hipótesis y catalizadores"],["valuation","Valoración y escenarios"],["calculations","Cálculos y trazabilidad numérica"],["risks","Riesgos e invalidación"],["monitoring","Fuentes y seguimiento documental"],["conclusion","Conclusión de inversión"]]);
