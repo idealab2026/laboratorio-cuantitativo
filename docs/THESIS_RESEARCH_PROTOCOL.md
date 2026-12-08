@@ -55,6 +55,19 @@ Explicar clientes, productos, cobro, recurrencia, segmentos, geografías, precio
 
 Entregables mínimos: mapa causal del negocio, matriz de competidores, evaluación del equipo directivo, historial de guidance, mapa de asignación de capital y registro de drivers/limitaciones. Un apartado genérico que solo enumere sectores o nombres no cumple el requisito.
 
+#### Cobertura mínima explícita, transversal a los once capítulos
+
+Antes de ratificar G02 y volver a comprobar en G04, el revisor deja constancia de la cobertura material de los siguientes puntos. La profundidad se adapta al sector y a la antigüedad de cotización, no se elimina un punto sin explicar su inaplicabilidad o laguna.
+
+- Negocio e ingresos: historia y modelo, crecimiento comparable y adquirido (incluidas aperturas cuando sean materiales), precios frente a volúmenes, mix de productos/geografías, recurrencia, estacionalidad, sensibilidad al ciclo y episodios de deterioro histórico. Diferenciar crecimiento orgánico publicado de estimaciones de analista y conciliar adquisiciones y moneda.
+- Rentabilidad y caja: evolución de márgenes y apalancamiento operativo; causas de contracción relevante; comparación sectorial sobre denominadores compatibles; rentabilidad por segmento si se divulga; conversión de caja, capital circulante, mantenimiento frente a expansión, ROIC y retorno incremental del capital. Analizar deterioros contables materiales e inversiones que no han alcanzado su objetivo.
+- Fortaleza financiera: caja disponible y restringida, deuda neta, apalancamiento, coste y tipo de interés, vencimientos, covenants, finalidad de deuda y capacidad de cubrir obligaciones con caja y flujos. No calcular ratios sin significado económico cuando el denominador sea negativo o inapropiado.
+- Dirección: evaluar ejecutivos y consejo materialmente relevantes, verificando trayectoria, decisiones anteriores, rotación, sucesión, operaciones vinculadas y posibles conflictos. Contrastar registros públicos de sanciones, fraude, litigios o insolvencias de compañías anteriormente gestionadas; distinguir acusación, hecho probado, responsabilidad individual y resultado. Registrar fuentes y límites de búsqueda, no inferir ausencia absoluta de antecedentes. Comparar remuneración anual, valor de participación económica, derechos de voto e incentivos de largo plazo cuando existan datos compatibles; explicitar fecha, precio, acciones y tratamiento de opciones. Evaluar estrategia y ejecución contra resultados.
+- Mercado: definir perímetro y crecimiento histórico/esperado de cada mercado pertinente, concentración, cuotas y su evolución cuando haya evidencia comparable. Separar mercado total, mercado accesible y captura económica de la empresa; no fabricar cuotas de rivales privados. Comparar crecimiento, márgenes, retorno sobre capital, deuda, múltiplos y capacidades de distribución cuando la contabilidad y el período sean comparables. Evaluar durabilidad de intangibles, costes, escala, costes de cambio, efecto red y posibilidad de sustitución o réplica.
+- Riesgos: concentración de clientes y proveedores, regulación, disrupción, litigios, fraude y calidad contable, exposición geográfica y de divisas, incluida hiperinflación si procede. Conectar riesgos con variables del modelo y condiciones verificables de invalidación.
+
+Cada punto debe llevar evidencia localizada, una conclusión condicionada o una declaración de ausencia con efecto sobre la confianza. La etiqueta «no disponible» no acredita automáticamente la cobertura de una cuestión material. Ninguna omisión material puede aprobarse por el mero hecho de aparecer en un índice.
+
 ### G03 · Valoración, financiación y trazabilidad numérica
 
 Para cada hipótesis anual, explicar historia, guidance o consenso si existe, criterio causal, rango defendible, valor elegido y sensibilidad. Una extrapolación no se convierte en hecho por figurar en una hoja de cálculo.
