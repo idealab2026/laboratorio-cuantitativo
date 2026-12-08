@@ -485,7 +485,7 @@ Párrafos narrativos siempre justificados, última línea a la izquierda; jerarq
 
 ### Tablas de datos
 
-Markdown GFM válido: encabezado, separador de tres guiones por columna, filas de igual anchura; sin tuberías visibles ni datos truncados. Cabecera azul, detalle dorado, filas alternas suaves, cifras comparables alineadas y unidades visibles. Web: desplazamiento horizontal solo en tablas. PDF: paneles de hasta cinco columnas, claves y cabeceras repetidas, saltos entre filas.
+Markdown GFM válido: encabezado, separador de tres guiones por columna, filas de igual anchura; sin tuberías visibles ni datos truncados. Cabecera azul, detalle dorado, filas alternas suaves, cifras comparables alineadas y unidades visibles. Web: desplazamiento horizontal solo dentro de tablas o gráficas anchas en pantallas pequeñas; nunca en la página completa. PDF: paneles de hasta cinco columnas, claves y cabeceras repetidas, saltos entre filas.
 
 ### Gráficas y Sankey
 

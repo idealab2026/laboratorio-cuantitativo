@@ -415,3 +415,6 @@ body.midas-thesis-mode #app{margin-top:26px}
  .thesis-report .thesis-framework-figure img{max-height:225mm;object-fit:contain}
  .thesis-report table,.thesis-report figure{print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
+
+@media screen and (max-width:640px){.thesis-report .thesis-framework-figure{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}.thesis-report .thesis-framework-figure img{min-width:560px;max-width:none}}
+@media print{.thesis-report .thesis-framework-figure{overflow:visible!important}.thesis-report .thesis-framework-figure img{min-width:0!important;max-width:100%!important}}

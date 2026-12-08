@@ -1,5 +1,5 @@
 import {renderThesisDocumentArchive,valuationHorizonYears,isValuationUnderReview} from "./public-theses.mjs?v=abb588e74ed9";
-import {renderCanonicalSource,renderExplanatoryCharts,renderFocusList} from "./thesis-insights.mjs?v=21cf88acbab4";
+import {renderCanonicalSource,renderExplanatoryCharts,renderFocusList} from "./thesis-insights.mjs?v=73b1071ee1ae";
 import {renderFinancialSankey} from "./financial-sankey.mjs?v=8703c77268d8";
 /* IDEA LAB / MIDAS — one editorial renderer for every public investment thesis.
    Immutable source: data/public-theses.json. Canonical prose is only shown when
@@ -1631,7 +1631,7 @@ export const THESIS_EDITORIAL_RULES=Object.freeze([
   ],
   [
     "Tablas de datos",
-    "Markdown GFM válido: encabezado, separador de tres guiones por columna, filas de igual anchura; sin tuberías visibles ni datos truncados. Cabecera azul, detalle dorado, filas alternas suaves, cifras comparables alineadas y unidades visibles. Web: desplazamiento horizontal solo en tablas. PDF: paneles de hasta cinco columnas, claves y cabeceras repetidas, saltos entre filas."
+    "Markdown GFM válido: encabezado, separador de tres guiones por columna, filas de igual anchura; sin tuberías visibles ni datos truncados. Cabecera azul, detalle dorado, filas alternas suaves, cifras comparables alineadas y unidades visibles. Web: desplazamiento horizontal solo dentro de tablas o gráficas anchas en pantallas pequeñas; nunca en la página completa. PDF: paneles de hasta cinco columnas, claves y cabeceras repetidas, saltos entre filas."
   ],
   [
     "Gráficas y Sankey",
@@ -1814,7 +1814,7 @@ function integratedSource(full,record,chunks,section){
   const source=lines.map(line=>SUMMARY_LABEL.test(line.trim())||(section==="conclusion"&&CONCLUSION_LABEL.test(line.trim()))?"":line).join("\n").trim();
   if(!source)return "";
   const content=migrated?source:currentThesisProse(record.ticker,source);
-  const rendered=migrated?content.split(/^###\s+(.+)$/gm).map((part,i)=>i%2?'<h3 class="thesis-source-subheading">'+h(part.trim())+'</h3>':part.trim()?renderCanonicalSource(part,record,full.framework_figures):"").join(""):renderCanonicalSource(content,record);
+  const rendered=migrated?content.split(/^###\s+(.+)$/gm).map((part,i)=>i%2?'<h3 class="thesis-source-subheading">'+h(part.trim())+'</h3>':part.trim()?renderCanonicalSource(part,record,full.framework_figures??{}):"").join(""):renderCanonicalSource(content,record);
   return rendered
     .replace(/(<h[34] class="thesis-source-(?:sub)?heading">)\s*\d{1,2}[A-Z]?(?:\.\d+)?[.)]\s+/gu,"$1")
     .replace("Texto canónico editado para lectura en la web","Desarrollo de la tesis");
