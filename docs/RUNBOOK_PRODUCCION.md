@@ -318,7 +318,7 @@ el cierre no duplica el ingreso. La salida observada posterior incluye este
 ingreso en el P&L de la posición, sin volver a sumarlo al efectivo.
 
 Para recuperar el cierre del 7 de diciembre, ejecutar en `main` el workflow
-TFG/AHP diario con `preflight_only=false` y `recover_gap=false`, y Weekly ML
+`tfg_ahp_forward_daily.yml` con `preflight_only=false` y `recover_gap=false`, y Weekly ML
 diario con `preflight_only=false` y `recover_inactive=false`. Primero deben
 estar integradas las revisiones AIZ/ADI y el soporte contable de Weekly ML.
 Comprobar después los libros publicados: una valoración recuperada conserva
