@@ -1,4 +1,4 @@
-import {LIVE_REFRESH_MS, readLiveAttempts, renderLiveSession, sessionToday} from "./live-session.mjs?v=01fd1911c158";
+import {LIVE_REFRESH_MS, readLiveAttempts, renderLiveSession, sessionToday} from "./live-session.mjs?v=9e70f6cf0ee1";
 import {renderThesisReport,verifyFullReports,verifyProvisionalReports,renderThesisFramework} from "./thesis-report.mjs?v=41ac38973a60";
 import {verifyFinancialSankeys} from "./financial-sankey.mjs?v=8703c77268d8";
 import {verifyOriginalPaper} from "./original-paper.mjs?v=09d1682e1f33";
