@@ -470,7 +470,7 @@
       "status": "partial",
       "note": "Cronología de hitos documentados; no representa todos los cambios societarios. Fechas de cierre y condiciones exactas de adquisiciones más recientes en disclosures respectivos.",
       "row_count": 6,
-      "updated_in": "historical_extension"
+      "updated_in": "author_review_2026-12-08"
     },
     {
       "id": "products_economics",
@@ -977,8 +977,9 @@
         "Fuente y fecha"
       ],
       "status": "partial",
-      "note": "Cargo/fecha según directorio y anuncios a 08/12/2026. Nombramiento no se deduce de entrada. Pendiente completar fechas, consejo y antecedentes de todos los cargos materiales.",
-      "row_count": 11
+      "note": "Mandatos verificados con directorio, DEF14A de 28/04/2026 y 8-K de 28/09/2025. Diferenciar fecha de entrada y cargo. Consejo y funciones menores requieren contrastar vigencia y antecedentes; no atribución individual de resultados sin evidencia.",
+      "row_count": 11,
+      "updated_in": "author_review_2026-12-08"
     },
     {
       "id": "management_peers",
@@ -997,8 +998,9 @@
         "Fuente y fecha"
       ],
       "status": "partial",
-      "note": "Cargos y perfiles comprobados cuando existe fuente; varias filas se mantienen pendientes. No se afirma que la cobertura de todos los directivos de competidores esté completa. Compensación, propiedad y ejecución homogéneas requieren proxies y resultados.",
-      "row_count": 30
+      "note": "Perfil y mandatos según fuentes con fecha. Comparación de incentivos en SCT FY25 (DOCS FY marzo 2026), beneficios de propiedad y votos a fechas de proxy, no patrimonio actual. Transición CFO TDOC/DOCS explícita; privados y directivos de unidades sin fuente permanecen N/D. No confundir dirección del proveedor con la de la actividad competidora.",
+      "row_count": 31,
+      "updated_in": "author_review_2026-12-08"
     },
     {
       "id": "executive_track_record",
@@ -1015,8 +1017,9 @@
         "Fuente"
       ],
       "status": "partial",
-      "note": "Contrastar retrospectivamente cada mandato con resultados y controles; la trayectoria corporativa no establece responsabilidad individual.",
-      "row_count": 8
+      "note": "Mandatos contrastados con proxy y 8-K; hitos de organizaciones anteriores no acreditan desempeño individual. Seguimiento de controles, retorno del capital y resultados de cada función, no ranking subjetivo.",
+      "row_count": 8,
+      "updated_in": "author_review_2026-12-08"
     },
     {
       "id": "executive_pay",
@@ -1036,8 +1039,9 @@
         "Fuente"
       ],
       "status": "partial",
-      "note": "USD a valor de concesión, no cobro. La columna bonus recoge incentivo anual divulgado; pares pendientes de extracción.",
-      "row_count": 7
+      "note": "USD. SCT a valor de concesión; se separan bonus discrecionales/alta/retención/transacción e incentivo no-equity cuando disponibles. Total incluye otros conceptos. DOCS cierra en marzo, no año calendario. No atribuir remuneración FY anterior al CFO actual. N/D no es cero. Ro privada sin proxy comparable. Comparación de 14 filas nuevas con reconciliación de componentes en management_extension_inputs.json; no ranking por retribución.",
+      "row_count": 21,
+      "updated_in": "author_review_2026-12-08"
     },
     {
       "id": "ownership_governance",
@@ -1055,8 +1059,9 @@
         "Fuente"
       ],
       "status": "partial",
-      "note": "Acciones existentes atribuibles en fecha del proxy; no riqueza neta actual ni derechos no consolidados.",
-      "row_count": 7
+      "note": "HIMS y CEOs/ejecutivos de pares a fechas específicas de proxies. Acciones existentes, titularidad atribuible y beneficial SEC no equivalen a patrimonio neto; porcentajes de distintas clases y opciones no son homogéneos. No sumar trusts compartidos como riqueza personal ni inferir votos desde acciones económicas.",
+      "row_count": 13,
+      "updated_in": "author_review_2026-12-08"
     },
     {
       "id": "guidance_record",
@@ -1457,8 +1462,9 @@
         "Enlace"
       ],
       "status": "partial",
-      "note": "Índice de fuentes conocidas; no equivale a auditoría del corpus de Drive completo.",
-      "row_count": 68
+      "note": "Índice ampliado con proxies de pares y 8-K; fuentes históricas y mensuales en el registro complementario. Enlaces/localizadores sustentan las extracciones de autor; no equivale a auditoría del corpus de Drive completo.",
+      "row_count": 75,
+      "updated_in": "author_review_2026-12-08"
     },
     {
       "id": "event_calendar",
@@ -2164,5 +2170,11 @@
       "Remaining partial tables/charts, especially management and complete numeric dependencies",
       "Independent G01–G05 reviews"
     ]
+  },
+  "management_extension": {
+    "source_count": 7,
+    "peer_compensation_rows": 14,
+    "arithmetic_checks": true,
+    "limitations": "No independent review; disclosure and fiscal calendar differences."
   }
 }
