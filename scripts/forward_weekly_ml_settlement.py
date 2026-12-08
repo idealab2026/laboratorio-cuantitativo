@@ -137,13 +137,17 @@ def _verified_partial_exit(original, book, slot, market, lock, policy):
             return False
         try:
             shares, price, fee = (float(event[x]) for x in ("shares", "price", "fee"))
+            dividends = float(old.get("dividends", 0))
             if (not all(math.isfinite(x) for x in (shares, price, fee))
+                    or not math.isfinite(dividends) or dividends < 0
                     or shares <= 0 or price <= 0 or fee < 0
                     or not math.isclose(shares, float(old["shares"]), rel_tol=1e-12)
                     or not math.isclose(price, float(trade["sell_price"]), rel_tol=1e-12)
                     or not math.isclose(fee, float(trade["sell_commission"]), rel_tol=1e-12)
+                    or not math.isclose(float(trade.get("dividends", 0)), dividends,
+                                        rel_tol=1e-12, abs_tol=1e-10)
                     or not math.isclose(float(trade["net_pnl"]),
-                        shares * price - fee - float(old["entry_price"]) * shares
+                        shares * price - fee + dividends - float(old["entry_price"]) * shares
                         - float(old["entry_fee"]), rel_tol=1e-10, abs_tol=1e-6)):
                 return False
             time_mark = datetime.fromisoformat(event["quote_at_utc"].replace("Z", "+00:00"))
@@ -187,7 +191,9 @@ def _weekly_exit(book, slot, lock, now, market, quotes, policy):
         shares = float(pos["shares"])
         price = float(fresh[ticker]["price"]) * (1 - float(policy["slippage"]))
         fee = shares * price * float(policy["commission"])
-        if not all(math.isfinite(v) for v in (shares, price, fee)) or shares <= 0 or price <= 0 or fee < 0:
+        dividends = float(pos.get("dividends", 0))
+        if (not all(math.isfinite(v) for v in (shares, price, fee, dividends))
+                or shares <= 0 or price <= 0 or fee < 0 or dividends < 0):
             raise ValueError("Invalid observed weekly exit economics")
         key = _exit_key(slot, market["session"]) + ":" + ticker
         if key in markers:
@@ -196,7 +202,11 @@ def _weekly_exit(book, slot, lock, now, market, quotes, policy):
         book["trades"].append({"ticker": ticker, "signal_date": pos["signal_date"],
             "entry_date": pos["entry_date"], "exit_date": market["session"], "shares": shares,
             "buy_price": pos["entry_price"], "sell_price": price, "buy_commission": pos["entry_fee"],
-            "sell_commission": fee, "net_pnl": shares * price - fee - pos["entry_price"] * shares - pos["entry_fee"]})
+            "sell_commission": fee, "net_pnl": shares * price - fee + dividends - pos["entry_price"] * shares - pos["entry_fee"]})
+        if dividends:
+            # Income was credited by the reviewed ex-session mark; include it
+            # in trade P&L without crediting the same cash a second time.
+            book["trades"][-1]["dividends"] = dividends
         event = {"date": market["session"], "type": "sell", "ticker": ticker, "shares": shares,
                  "price": price, "fee": fee, "execution": "observed_preclose_paper",
                  "quote_at_utc": fresh[ticker]["quote_at_utc"], "observed_at_utc": fresh[ticker]["observed_at_utc"],

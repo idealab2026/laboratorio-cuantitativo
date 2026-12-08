@@ -505,6 +505,38 @@
       "date_basis": "The vendor amount and session agree with the issuer record date and amount. Normal ex-date inferred under FINRA 11140(b)(1); no contrary exchange designation admitted.",
       "date_rule_source": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/11140",
       "recognition": "Existing paper ex-session dividend model; not actual cash payment on the declared payment date."
+    },
+    {
+      "ticker": "AIZ",
+      "kind": "cash_dividend",
+      "currency": "USD",
+      "amount": 0.96,
+      "vendor_ex_session": "2026-12-07",
+      "announced_on": "2026-11-19",
+      "issuer_record_date": "2026-12-07",
+      "issuer_payment_date": "2026-12-28",
+      "verified_on": "2026-12-08",
+      "source_url": "https://www.assurant.com/news-insights/news_releases/quarterly-dividend-4Q26",
+      "date_basis": "The vendor amount and session agree with the issuer record date and amount. Normal ex-date inferred under FINRA 11140(b)(1); no contrary exchange designation admitted.",
+      "date_rule_source": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/11140",
+      "recognition": "Existing paper ex-session dividend model; not actual cash payment on the declared payment date."
+    },
+    {
+      "ticker": "ADI",
+      "kind": "cash_dividend",
+      "currency": "USD",
+      "amount": 1.1,
+      "vendor_ex_session": "2026-12-07",
+      "announced_on": "2026-11-24",
+      "issuer_declared_date": "2026-11-23",
+      "issuer_ex_date": "2026-12-07",
+      "issuer_record_date": "2026-12-07",
+      "issuer_payment_date": "2026-12-21",
+      "verified_on": "2026-12-08",
+      "source_url": "https://investor.analog.com/stock-info/dividends-splits",
+      "corroborating_source_url": "https://www.sec.gov/Archives/edgar/data/6281/000000628126000087/adiq426exhibit991.htm",
+      "date_basis": "The issuer dividend-history table explicitly reports the declaration, ex-date, record date, payment date and amount. The public earnings release dated 2026-11-24 independently confirms the amount, record date and payment date.",
+      "recognition": "Existing paper ex-session dividend model; not actual cash payment on the declared payment date."
     }
   ]
 }

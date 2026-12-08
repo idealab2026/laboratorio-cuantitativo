@@ -425,6 +425,62 @@ class ForwardWeeklyMLTests(unittest.TestCase):
         self.assertTrue(all(x["status"] == "settled_native_paper" for x in evidence.values()))
         self.assertEqual(output[LEDGER]["strategies"]["mlp_return"]["trades"][-1]["exit_date"], "2026-11-27")
 
+    def test_reviewed_income_survives_partial_exit_without_double_cash_or_forged_pnl(self):
+        from build_opening_plan import plan_track
+        self.open = datetime(2026, 12, 8, 14, 30, tzinfo=UTC)
+        self.market = {"session": "2026-12-08", "previous": "2026-12-07",
+                       "open": self.open, "close": self.open + timedelta(hours=6, minutes=30)}
+        self.now = self.market["close"] - timedelta(minutes=2)
+        self.state["last_session"] = "2026-12-07"
+        slot, name = "IL-026", SLOTS["IL-026"]
+        for lane, strategy in SLOTS.items():
+            book = self.state["strategies"][strategy]
+            book.update(cash=80000., nav=100000., positions={}, pending=[], events=[], trades=[],
+                        equity=[{"date": "2026-12-07", "nav": 100000.}])
+            if lane == slot:
+                position = {"shares": 100., "entry_price": 100., "entry_fee": 10.,
+                            "entry_date": "2026-11-30", "signal_date": "2026-11-27"}
+                book["positions"] = {"ADI": {**position, "dividends": 110.},
+                                     "MSFT": copy.deepcopy(position)}
+                book["cash"] += 110.  # Already credited once by the ex-session mark.
+                book["events"] = [{"date": "2026-12-07", "type": "dividend",
+                                   "ticker": "ADI", "amount": 110.}]
+                book["paused_missing_quotes"] = {"date": "2026-12-07",
+                    "reason": "unobserved_weekly_exit", "missing_tickers": [],
+                    "missed_exit_sessions": ["2026-12-04"]}
+            self.tracks[lane] = plan_track(lane, book, "2026-12-08", "2026-12-07")
+        self.frozen_state = copy.deepcopy(self.state)
+        self.lock = clock_plan(self.open - timedelta(minutes=10), self.market, self.tracks, "b" * 40)
+        self.quotes = {"ADI": {"price": 110., "quote_at_utc": self.now.isoformat(),
+                                "observed_at_utc": self.now.isoformat()}}
+        first, evidence = self.settle()
+        book = first[LEDGER]["strategies"][name]
+        trade = book["trades"][0]
+        proceeds = 100 * 110 * (1 - self.config["paper_policy"]["slippage"]) * (1 - self.config["paper_policy"]["commission"])
+        self.assertAlmostEqual(book["cash"], 80110. + proceeds)
+        self.assertAlmostEqual(trade["net_pnl"], proceeds + 110. - 10000. - 10.)
+        self.assertEqual(trade["dividends"], 110.)
+        self.assertEqual(trade["exit_date"], "2026-12-08")
+        self.assertEqual(set(book["positions"]), {"MSFT"})
+        self.assertIn("paused_missing_quotes", book)
+        self.state = copy.deepcopy(first[LEDGER])
+        self.quotes = {"MSFT": {"price": 120., "quote_at_utc": self.now.isoformat(),
+                                 "observed_at_utc": self.now.isoformat()}}
+        self.state["strategies"][name]["trades"][0]["dividends"] += 1.
+        blocked, evidence = self.settle()
+        self.assertEqual(blocked, {})
+        self.assertEqual(evidence[slot]["status"], "exit_source_changed_or_stale")
+        self.state = copy.deepcopy(first[LEDGER])
+        second, evidence = self.settle()
+        final = second[LEDGER]["strategies"][name]
+        self.assertFalse(final["positions"])
+        self.assertNotIn("paused_missing_quotes", final)
+        self.assertEqual(sum(event.get("amount", 0) for event in final["events"]
+                             if event["type"] == "dividend"), 110.)
+        self.state = copy.deepcopy(second[LEDGER])
+        again, _ = self.settle()
+        self.assertEqual(again, {})
+
     def test_nightly_marks_forward_buy_once(self):
         output, _ = self.settle()
         after = output[LEDGER]

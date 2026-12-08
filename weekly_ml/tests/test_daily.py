@@ -338,6 +338,95 @@ class DailyPaperTests(unittest.TestCase):
         self.assertFalse(changed)
         self.assertEqual(again, state)
 
+    def test_paused_exact_dividend_mark_is_atomic_repeatable_and_keeps_missed_exit(self):
+        from datetime import datetime, timezone
+        state = self.monday()
+        state["last_session"] = "2026-12-07"
+        for b in state["strategies"].values():
+            b["equity"][-1]["date"] = "2026-12-07"
+        book = state["strategies"]["lgbm_return"]
+        book["equity"][-1]["date"] = "2026-12-04"
+        book["paused_missing_quotes"] = {"date": "2026-12-04",
+            "reason": "unobserved_weekly_exit", "missing_tickers": [],
+            "missed_exit_sessions": ["2026-12-04"]}
+        before = copy.deepcopy(state)
+        prices = {"AAA": {"date": "2026-12-07", "open": 104., "high": 111.,
+            "low": 103., "close": 109., "volume": 1000., "dividend": 1.1, "split": 0.}}
+        review = {"ticker": "AAA", "vendor_ex_session": "2026-12-07",
+            "kind": "cash_dividend", "currency": "USD", "amount": 1.1,
+            "issuer_ex_date": "2026-12-07", "issuer_record_date": "2026-12-07",
+            "issuer_payment_date": "2026-12-21", "announced_on": "2026-11-24",
+            "verified_on": "2026-12-08", "source_url": "https://issuer.example/dividend"}
+        identity = {"snapshot_sha256": "a" * 64, "effective_sha256": "b" * 64}
+        with patch.object(daily, "datetime", wraps=datetime) as clock:
+            clock.now.return_value = datetime(2026, 12, 8, 11, tzinfo=timezone.utc)
+            rejected, changed = process_day(self.config, state, "2026-12-07", prices,
+                previous_session="2026-12-04", week_end=False, quote_identity=identity)
+            self.assertFalse(changed)
+            self.assertEqual(rejected, state)
+            result, changed = process_day(self.config, state, "2026-12-07", prices,
+                previous_session="2026-12-04", week_end=False, quote_identity=identity,
+                corporate_reviews={"reviews": [review]})
+        self.assertTrue(changed)
+        self.assertEqual(state, before)
+        repaired = result["strategies"]["lgbm_return"]
+        amount = book["positions"]["AAA"]["shares"] * 1.1
+        self.assertAlmostEqual(repaired["cash"], book["cash"] + amount)
+        self.assertEqual(repaired["positions"]["AAA"],
+                         {**book["positions"]["AAA"], "dividends": amount})
+        self.assertEqual(repaired["trades"], book["trades"])
+        self.assertEqual(repaired["pending"], [])
+        self.assertEqual(repaired["equity"][-1]["date"], "2026-12-07")
+        self.assertEqual(repaired["paused_missing_quotes"],
+                         {**book["paused_missing_quotes"], "date": "2026-12-07"})
+        for name in ("benchmark_spy", "benchmark_rsp"):
+            self.assertEqual(result["strategies"][name], state["strategies"][name])
+        again, changed = process_day(self.config, result, "2026-12-07", prices,
+            previous_session="2026-12-04", week_end=False, quote_identity=identity,
+            corporate_reviews={"reviews": [review]})
+        self.assertFalse(changed)
+        self.assertEqual(again, result)
+
+    def test_daily_run_loads_reviewed_dividend_without_manual_ledger_edit(self):
+        from datetime import datetime, timezone
+        state = self.monday()
+        state["last_session"] = "2026-12-07"
+        for b in state["strategies"].values():
+            b["equity"][-1]["date"] = "2026-12-07"
+        b = state["strategies"]["lgbm_return"]
+        b["equity"][-1]["date"] = "2026-12-04"
+        b["paused_missing_quotes"] = {"date": "2026-12-04",
+            "reason": "unobserved_weekly_exit", "missing_tickers": [],
+            "missed_exit_sessions": ["2026-12-04"]}
+        review = {"ticker": "AAA", "vendor_ex_session": "2026-12-07",
+            "kind": "cash_dividend", "currency": "USD", "amount": 1.1,
+            "issuer_ex_date": "2026-12-07", "issuer_record_date": "2026-12-07",
+            "issuer_payment_date": "2026-12-21", "announced_on": "2026-11-24",
+            "verified_on": "2026-12-08", "source_url": "https://issuer.example/dividend"}
+        prices = {"AAA": {"date": "2026-12-07", "open": 104., "high": 111.,
+            "low": 103., "close": 109., "volume": 1000., "dividend": 1.1, "split": 0.}}
+        def download(_symbols, _day, **kwargs):
+            kwargs["diagnostics"].update(hash="a" * 64, effective_sha256="b" * 64)
+            return prices
+        with tempfile.TemporaryDirectory() as path:
+            root = Path(path)
+            config, output = root / "config.json", root / "ledger.json"
+            daily.write(config, self.config)
+            daily.write(output, state)
+            daily.write(root / "market_data/corporate_action_reviews.json", {"reviews": [review]})
+            with patch.object(daily, "ROOT", root), patch.object(daily, "datetime", wraps=datetime) as clock, \
+                    patch.object(daily, "live_calendar", return_value=("2026-12-07", "2026-12-04", "2026-12-08", False)), \
+                    patch.object(daily, "download_bars", side_effect=download):
+                clock.now.return_value = datetime(2026, 12, 8, 11, tzinfo=timezone.utc)
+                first = daily.run(config, path, output, "daily")
+                self.assertTrue(first["changed"])
+                saved = daily.read(output)
+                self.assertEqual(saved["strategies"]["lgbm_return"]["equity"][-1]["date"], "2026-12-07")
+                self.assertEqual(first["status"], "paper_recorded_partial", "Missed exit remains paused")
+                second = daily.run(config, path, output, "daily")
+                self.assertFalse(second["changed"])
+                self.assertEqual(daily.read(output), saved)
+
     def test_refuse_old_signal(self):
         forecast = self.signal("2026-10-02")
         result, changed = freeze_signal(self.config, forecast)

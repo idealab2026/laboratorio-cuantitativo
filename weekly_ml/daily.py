@@ -198,7 +198,8 @@ def _advance_book(name, book, day, prices, policy, *, week_end):
             fee = exit_price * shares * float(policy["commission"])
             received = shares * exit_price - fee
             book["cash"] += received
-            net_pnl = received - position["entry_price"] * shares - position["entry_fee"]
+            dividends = float(position.get("dividends", 0))
+            net_pnl = received + dividends - position["entry_price"] * shares - position["entry_fee"]
             book["trades"].append({
                 "ticker": ticker, "signal_date": position["signal_date"],
                 "entry_date": position["entry_date"], "exit_date": day,
@@ -206,6 +207,8 @@ def _advance_book(name, book, day, prices, policy, *, week_end):
                 "sell_price": exit_price, "buy_commission": position["entry_fee"],
                 "sell_commission": fee, "net_pnl": net_pnl
             })
+            if dividends:
+                book["trades"][-1]["dividends"] = dividends
             book["events"].append({"date": day, "type": "sell",
                 "ticker": ticker, "shares": shares, "price": exit_price,
                 "fee": fee, "execution": "simulated_week_close"})
@@ -246,7 +249,7 @@ def _recover_book(name, book, historical, previous, policy, stamp):
 
 
 def process_day(config, state, day, prices, *, previous_session, week_end,
-                quote_identity=None, historical=None):
+                quote_identity=None, historical=None, corporate_reviews=None):
     """Settle each independent book once, even when a peer lacks a quote."""
     _check_config(state, config)
     if day < state["last_session"]:
@@ -269,11 +272,18 @@ def process_day(config, state, day, prices, *, previous_session, week_end,
                 continue
             held = set(book["positions"])
             if any(t not in prices or not isinstance(prices[t], dict)
-                   or prices[t].get("split") or prices[t].get("dividend")
+                   or prices[t].get("split")
                    for t in held):
                 continue  # fail closed: missing quotes/corporate action
             from strategy_comparison.inactive_recovery import weekly_mark
-            weekly_mark(book, day, prices, stamp=stamp, identity=quote_identity or {})
+            try:
+                weekly_mark(book, day, prices, stamp=stamp, identity=quote_identity or {},
+                            dividend_reviews=corporate_reviews)
+            except ValueError as exc:
+                # The helper validates the whole book before mutation. A missing
+                # review keeps this portfolio paused without delaying its peers.
+                print(f"Weekly passive mark blocked: {name}: {exc}", file=sys.stderr)
+                continue
             if week_end and held:
                 missed = book["paused_missing_quotes"].setdefault("missed_exit_sessions", [])
                 if day not in missed:
@@ -428,8 +438,11 @@ def run(config_path, forecast_dir, output, phase):
                 historical[date] = (bars, {"snapshot_sha256": info.get("hash"),
                                             "effective_sha256": info.get("effective_sha256"),
                                             "view_sha256": info.get("view_sha256")})
+        reviews_path = ROOT / "market_data/corporate_action_reviews.json"
+        reviews = read(reviews_path) if reviews_path.is_file() else None
         updated, _ = process_day(config, state, day, prices, previous_session=previous,
                                  week_end=week_end, historical=historical,
+                                 corporate_reviews=reviews,
                                  quote_identity={"snapshot_sha256": quote_source.get("hash"),
                                                  "effective_sha256": quote_source.get("effective_sha256"),
                                                  "view_sha256": quote_source.get("view_sha256")})
