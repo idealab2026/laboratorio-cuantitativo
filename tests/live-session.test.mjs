@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {readLiveAttempts, renderLiveSession, renderOperationalOverview, sessionToday, buildIndividualTimelineRows} from "../src/live-session.mjs";
+import {readLiveAttempts, renderLiveSession, renderOperationalOverview, sessionToday, buildIndividualTimelineRows, sessionFrequency} from "../src/live-session.mjs";
 
 const date = "2026-11-05";
 const capture = "market_data_xnys.yml";
@@ -241,4 +241,49 @@ test("Today's panel excludes the legacy signals block and retains expanded rows 
  assert.match(monitoring,/monitoring-live-status/);
  assert.match(site,/savedLive\.open\.has\(d\.dataset\.sessionDetail\)/);
  assert.match(site,/openDetails\.has\(details\.dataset\.sessionDetail\)/);
+});
+
+
+test("Session tabs classify the active portfolio catalogue by signal cadence, not accounting cadence",async()=>{
+ const {readFileSync}=await import("node:fs");
+ const {strategyCompetitionPhase}=await import("../src/competition-roster.mjs");
+ const roster=JSON.parse(readFileSync(new URL("../data/competition-roster.json",import.meta.url),"utf8"))
+  .entries.filter(e=>strategyCompetitionPhase(e.slot)==="active");
+ const gs=["GS-01","GS-02","GS-03","GS-04","GS-05","GS-SPY"];
+ const ids=[...roster.map(e=>e.slot),...gs,"IL-R002"];
+ assert.equal(ids.length,33);
+ assert.deepEqual(ids.filter(id=>sessionFrequency(id)==="daily"),
+  ["IL-010","IL-011","IL-012","IL-013","IL-014","IL-015","IL-016","IL-017","IL-018","IL-042","IL-043","IL-044",...gs]);
+ assert.deepEqual(ids.filter(id=>sessionFrequency(id)==="weekly"),
+  ["IL-019","IL-020","IL-021","IL-022","IL-023","IL-024","IL-025","IL-026","IL-027","IL-037","IL-040","IL-041","IL-R002"]);
+ assert.deepEqual(ids.filter(id=>sessionFrequency(id)==="other"),["IL-038","IL-039"]);
+ const now=Date.parse(date+"T14:37:00Z");
+ const session=sessionToday(plan,now),live={date,status:"ok",checked:now,attempts:[],partial:false};
+ const context={roster,gs:{books:Object.fromEntries(gs.map(id=>[id,{name:id}]))},debate:{last_session:date}};
+ for(const frequency of ["daily","weekly","other"]){
+  const html=renderLiveSession(session,live,now,false,26,{...context,frequency});
+  assert.match(html,/Diarios <span class="session-frequency-count">18<\/span>/);
+  assert.match(html,/Semanales <span class="session-frequency-count">13<\/span>/);
+  assert.match(html,/Otros <span class="session-frequency-count">2<\/span>/);
+  assert.match(html,new RegExp('data-action="session-frequency" data-value="'+frequency+'" aria-pressed="true"'));
+  const all=[...html.matchAll(/data-session-algorithm="([^"]+)" data-session-frequency="([^"]+)"( hidden)?>/g)];
+  assert.equal(all.length,33);
+  assert.equal(new Set(all.map(m=>m[1])).size,33);
+  assert.deepEqual(all.filter(m=>!m[3]).map(m=>m[1]),ids.filter(id=>sessionFrequency(id)===frequency));
+  assert.ok(all.every(m=>m[2]===frequency?!m[3]:!!m[3]));
+  assert.match(html,/Captura de mercado/);
+ }
+});
+
+test("The selected cadence survives both redraw paths and switching preserves trade disclosures",async()=>{
+ const {readFileSync}=await import("node:fs");
+ const site=readFileSync(new URL("../src/site.mjs",import.meta.url),"utf8");
+ const css=readFileSync(new URL("../styles.css",import.meta.url),"utf8");
+ assert.match(site,/let liveSessionFrequency="daily"/);
+ assert.match(site,/frequency:liveSessionFrequency/);
+ assert.match(site,/liveSessionFrequency=value;\s*paintLiveSession\(\)/);
+ assert.match(site,/openDetails\.has\(details\.dataset\.sessionDetail\)/);
+ assert.match(site,/savedLive\.open\.has\(d\.dataset\.sessionDetail\)/);
+ assert.match(site,/frequencyFocus/);
+ assert.match(css,/\.session-trade-disclosure\[hidden\]\{display:none!important\}/);
 });
