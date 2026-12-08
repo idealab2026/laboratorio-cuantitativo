@@ -1571,7 +1571,7 @@ a.thesis-issuer-identity:hover .thesis-issuer-name{text-decoration:underline}
 
 
 /* Recorded order rejections are separate from paper fills and engine failures. */
-.session-live-status .session-order-incident{color:#8f4125;font-weight:700}
+.session-live-status small.session-order-incident{color:#8f4125;font-weight:700}
 .session-incidents{margin-top:10px;padding-top:10px;border-top:1px solid #dce5ed}
 .session-incident-reason{color:#8f4125}
 .session-incidents .session-trade-table small{display:block;color:#546879;font-weight:400}
