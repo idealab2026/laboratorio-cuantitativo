@@ -23,7 +23,13 @@ def reconcile(model_root, output):
     model_root = Path(model_root)
     report = next(x for x in json.loads((ROOT / "data/thesis-reports.json").read_text())["reports"] if x["ticker"] == "HIMS")
     watch = next(x for x in json.loads((ROOT / "data/public-theses.json").read_text())["records"] if x["ticker"] == "HIMS")
-    lines = report["source_text"].splitlines()
+    actual_lines = report["source_text"].splitlines()
+    appendix_start=actual_lines.index("Retribución comparada y exposición económica de la dirección")
+    appendix_end=actual_lines.index("5. Liquidez: financiación condicionada y reserva operativa")
+    # The legacy model checks retain their original anchors. New appendix has its own explicit field checks.
+    legacy_line_numbers=list(range(1,appendix_start+1))+list(range(appendix_end+1,len(actual_lines)+1))
+    lines=[actual_lines[n-1] for n in legacy_line_numbers]
+    assert len(lines)==1057 and lines[246]=="5. Liquidez: financiación condicionada y reserva operativa"
     records, mismatches, charts = [], [], []
     def load(path):
         return json.loads((model_root / path).read_text())
@@ -46,7 +52,8 @@ def reconcile(model_root, output):
             raise ValueError("Non-numeric cell: " + raw)
         return float(s), len(s.split(".")[1]) if "." in s else 0
     def check(line, col, raw, expected, path, selector, field, formula, unit, kind="calculated", style="es"):
-        row = dict(line=line, cell=col, displayed=raw, exact=expected, model_file=path, selector=selector, field=field, formula=formula, unit=unit, kind=kind)
+        actual_line = legacy_line_numbers[line-1] if line>0 else -line
+        row = dict(line=actual_line, cell=col, displayed=raw, exact=expected, model_file=path, selector=selector, field=field, formula=formula, unit=unit, kind=kind)
         if expected in (None,""):
             ok = raw.strip() in {"N/D","No divulgado","No aplicable",""}
             row["tolerance"]=None
@@ -323,6 +330,8 @@ def reconcile(model_root, output):
         st=next(x for x in stresses if x["policy"]==c[0] and float(x["liquidity_floor"])==float(c[1]))
         for j,key,value in [(1,"liquidity_floor",st["liquidity_floor"]),(2,"failure.date",st["failure"]["date"]),(3,"recoverable_assets",st["recoverable_assets"]),(4,"senior_and_nondebt_claims_proxy",st["senior_and_nondebt_claims_proxy"]),(5,"common_equity_residual",st["common_equity_residual"])]:
             cell(n,c,j,value,Q+"bear_unfunded_residual.json",{"policy":c[0],"floor":c[1]},key,"conditional unfunded restructuring model","date" if j==2 else "USD millions","structural_metadata" if j==2 else "analyst_assumption" if j==1 else "calculated")
+    from audit_management_detail import check_detail
+    check_detail(PACKAGE,actual_lines,appendix_start,appendix_end,check)
     # Figures: parse exact embedded SVG paths. Tick calibration comes from the actual
     # axis tick marks and labels, not guessed pixel sizes or labels alone.
     data=json.loads((PACKAGE/"figure_source_inputs.json").read_text())

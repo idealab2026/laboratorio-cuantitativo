@@ -53,7 +53,13 @@ for n,line in enumerate(lines,1):
             for hit in re.finditer(re.escape(literal),line[left:right]):
                 a,b=left+hit.start(),left+hit.end()
                 if a<=m.start() and m.end()<=b:
-                    if raw==literal.strip() or r["kind"]=="structural_metadata":
+                    if isinstance(r.get("selector"),dict) and r["selector"].get("anchor"):
+                        anchor=r["selector"]["anchor"]
+                        if not any(z.start()<=a and b<=z.end() for z in re.finditer(re.escape(anchor),line)):
+                            continue
+                    lt=spans(literal)
+                    single=(len(lt)==1 and a+lt[0].start()==m.start() and a+lt[0].end()==m.end())
+                    if single or r["kind"]=="structural_metadata":
                         match.append(r["id"])
                         break
         # Fiscal years in the leading cell can be matched to an explicit row key

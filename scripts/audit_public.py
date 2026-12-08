@@ -127,6 +127,8 @@ REPOSITORY |= {
     "research/hims/2026-12-08/audit_numeric_tables.py",
     "research/hims/2026-12-08/audit_rendered_charts.py",
     "research/hims/2026-12-08/management_source_inputs.json",
+    "research/hims/2026-12-08/management_detail_inputs.json",
+    "research/hims/2026-12-08/audit_management_detail.py",
     "research/hims/2026-12-08/figure_source_inputs.json",
     "research/hims/2026-12-08/expected_valuation.json",
     "research/hims/2026-12-08/model/dcf/basis/dcf_fade.py",
