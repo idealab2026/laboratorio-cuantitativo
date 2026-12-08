@@ -8,7 +8,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from audit_thesis_standard import Audit, extract_numeric_tokens, sha256_bytes, source_sha256, valuation_snapshot
+from audit_thesis_standard import Audit, extract_numeric_tokens, sha256_bytes, source_sha256, valuation_snapshot, load_thesis_framework
 
 
 class ThesisEvidenceContractTests(unittest.TestCase):
@@ -36,7 +36,14 @@ class ThesisEvidenceContractTests(unittest.TestCase):
                                              "numeric_registry": "research/numbers.json", "numeric_coverage": "research/coverage.json", "audit": "research/review.json"}}
         self.watch = {"ticker": "EX", "referencePrice": 10, "currency": "USD"}
         self.legacy = {"schema": "midas_thesis_standard_legacy_v1", "reports": {}}
+        framework = load_thesis_framework()
         self.quality = {
+            "framework_coverage": {
+                "version": framework["version"],
+                "sections": [row[0] for row in framework["sections"]],
+                "charts": [{"id": row[0], "status": "rendered", "web_locator": "#chart-"+row[0],
+                            "pdf_locator": "p. 1", "source_refs": ["S"]} for row in framework["charts"]],
+            },
             "schema_version": 1, "ticker": "EX", "standard_version": "2026-12-08", "report_author": "analyst",
             "source_sha256": source_sha256(self.source), "material_gaps": [],
             "gates": [{"id": f"G0{i}", "status": "approved", "reviewer": "reviewer", "author": "analyst",
@@ -166,6 +173,32 @@ class ThesisEvidenceContractTests(unittest.TestCase):
 
     def test_full_decimal_precision_is_not_truncated(self):
         self.assertEqual(extract_numeric_tokens("14.8700, 1.5372492262158297 y 500.4215666"), ["14.8700", "1.5372492262158297", "500.4215666"])
+
+
+
+    def test_missing_framework_is_rejected(self):
+        del self.quality["framework_coverage"]
+        self.assert_rejected("framework_coverage version")
+
+    def test_missing_required_chart_is_rejected(self):
+        self.quality["framework_coverage"]["charts"].pop()
+        self.assert_rejected("required chart catalogue")
+
+    def test_missing_chart_data_is_not_a_pass(self):
+        self.quality["framework_coverage"]["charts"][0]["status"] = "missing_data"
+        self.assert_rejected("unresolved; no certification")
+
+    def test_missing_pdf_locator_is_rejected(self):
+        del self.quality["framework_coverage"]["charts"][0]["pdf_locator"]
+        self.assert_rejected("web/PDF locators")
+
+    def test_unauthorized_chart_exception_is_rejected(self):
+        self.quality["framework_coverage"]["charts"][0].update(status="owner_exception", reason="No reported segment data")
+        self.assert_rejected("express owner authorization")
+
+    def test_chapter_order_is_required(self):
+        self.quality["framework_coverage"]["sections"].reverse()
+        self.assert_rejected("chapters absent or out of order")
 
 
 if __name__ == "__main__":
