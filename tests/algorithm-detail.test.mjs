@@ -448,7 +448,7 @@ test("MIDAS header replaces corporate links and retires the catalogue view",()=>
  assert.ok(html.includes('<header class="topbar midas-topbar">'));
  assert.ok(html.includes('<nav class="product-tabs midas-header-menu"'));
  assert.ok(html.includes('data-view="competition"'));
- assert.ok(html.includes('data-view="monitoring"'));
+ assert.ok(!html.includes('data-view="monitoring"'),"Operational health belongs inside the trading room");
  assert.ok(!html.includes('class="global-nav"'));
  assert.ok(!html.includes('data-view="archive"'));
  assert.ok(!site.includes("function archive(){"));
@@ -457,7 +457,7 @@ test("MIDAS header replaces corporate links and retires the catalogue view",()=>
    "Historic bookmarks should resolve to the main competition");
  assert.ok(css.includes(".midas-topbar .midas-header-menu"));
 });
-test("Monitoring has two tabs, a real audit selector and the SAME trade table as each algorithm",()=>{
+test("Integrated monitoring preserves the real audit selector and SAME trade table as each algorithm",()=>{
  const site=readFileSync(new URL("../src/site.mjs",import.meta.url),"utf8");
  for(const text of [
    "function monitoring(){",'data-action="monitoring-tab"',"monitoring-panel-summary",
@@ -1475,4 +1475,41 @@ test("Competition table keeps a desktop sticky header and the thesis zebra patte
  assert.ok(css.includes(".full-competition-table thead{display:none}"),"Preserve narrow-screen cards");
  const digest=createHash("sha256").update(css).digest("hex").slice(0,12);
  assert.ok(index.includes("./styles.css?v="+digest));
+});
+
+
+test("The trading room owns all six tabs and legacy monitoring bookmarks resolve to it",async()=>{
+ const {runInNewContext}=await import("node:vm");
+ const site=readFileSync(new URL("../src/site.mjs",import.meta.url),"utf8");
+ const html=readFileSync(new URL("../index.html",import.meta.url),"utf8");
+ assert.doesNotMatch(html,/data-view="monitoring"/);
+ const tabs=site.slice(site.indexOf("function tradingTabs(){"),site.indexOf("function tradingRoom(){"));
+ const definitions=site.match(/const monitoringTabs=\[\[.*?\]\];/)[0];
+ const ctx={state:{view:"monitoring",monitoringTab:"today"},terminalState:{mode:"terminal"}};
+ runInNewContext(definitions+tabs+";globalThis.tabs=tradingTabs;",ctx);
+ const rendered=ctx.tabs();
+ assert.equal((rendered.match(/<button /g)||[]).length,6);
+ for(const label of ["Panel","Terminal de análisis","Sesión de hoy","Indicadores","Operaciones","Histórico de sesiones"])assert.ok(rendered.includes(label));
+ assert.match(rendered,/data-value="today" aria-pressed="true"/);
+ assert.equal((rendered.match(/aria-pressed="true"/g)||[]).length,1);
+ ctx.state.view="trading";
+ assert.match(ctx.tabs(),/data-value="terminal" aria-pressed="true"/);
+ const route=site.slice(site.indexOf("function resolveMidasView(){"),site.indexOf("function go(view){"));
+ const routes={state:{},URL,URLSearchParams,viewNames:["home","competition","trading","monitoring"],location:{href:"https://example.test/?view=monitoring",search:"?view=monitoring"},history:{replaceState:(_s,_t,u)=>{routes.location.href=String(u);routes.location.search=u.search;}}};
+ runInNewContext(definitions+route+";globalThis.resolve=resolveMidasView;",routes);
+ assert.equal(routes.resolve(),"monitoring");
+ assert.equal(routes.state.monitoringTab,"today");
+ assert.equal(routes.location.search,"?view=trading&panel=today");
+ for(const panel of ["today","summary","operations","daily","terminal"]){
+  routes.location.href="https://example.test/?view=trading&panel="+panel;
+  routes.location.search="?view=trading&panel="+panel;
+  assert.equal(routes.resolve(),panel==="terminal"?"trading":"monitoring");
+  if(panel!=="terminal")assert.equal(routes.state.monitoringTab,panel);
+ }
+ assert.match(site,/monitoring:tradingRoom/);
+ assert.match(site,/if\(health\)return header\+monitoring\(\)/);
+ assert.match(site,/state\.view==="monitoring"&&b\.dataset\.view==="trading"/);
+ assert.match(site,/url\.searchParams\.set\("view","trading"\);url\.searchParams\.set\("panel",value\)/);
+ assert.match(site,/const liveSessionActive=\(\)=>state\.view==="monitoring"&&state\.monitoringTab==="today"/);
+ assert.match(site,/const dailyHistoryActive=\(\)=>state\.view==="monitoring"&&state\.monitoringTab==="daily"/);
 });
