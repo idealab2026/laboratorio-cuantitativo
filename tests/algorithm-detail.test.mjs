@@ -1061,7 +1061,7 @@ test("manual trading refresh gives a visible outcome even if the published snaps
   tradingRoomActive:()=>true,liveSessionActive:()=>true,
   fetch:async(path,opts)=>{assert.equal(path,"./data/execution-signals.json");assert.equal(opts.cache,"no-store");
    return {ok:true,json:async()=>same};},
-  verifyLiveSignals:doc=>doc,
+  verifyLiveSignals:doc=>doc,activeSignalsOnly:doc=>doc,
   paintTradingRoom:()=>paints.push("room"),
   paintTradingRefresh:()=>paints.push("refresh"),
   paintLiveSession:()=>paints.push("live"),
