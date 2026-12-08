@@ -1,7 +1,7 @@
 """Offline regression for the audited operations evidence exporter."""
 import unittest
 from collections import Counter
-from build_operations_audit import MODELLED_EXIT_BASES, build, normalize_ledger, rule_reason, price_history, pending_signals, live_book, buy_the_dip_monitor, buy_dip_universe, read
+from build_operations_audit import MODELLED_EXIT_BASES, build, normalize_ledger, rule_reason, price_history, pending_signals, live_book, buy_the_dip_monitor, buy_dip_universe, classic_open_incidents, read
 
 class OperationsAuditTests(unittest.TestCase):
     @classmethod
@@ -133,6 +133,37 @@ class OperationsAuditTests(unittest.TestCase):
         self.assertEqual(track["session"], "2026-11-04")
         self.assertEqual(track["pause_date"], "2026-11-06")
         self.assertEqual(track["pause_reason"], "unreconciled_session")
+
+    def test_classic_rejected_orders_are_exported_before_daily_nav_without_fabricated_fills(self):
+        day = "2026-12-08"
+        stamp = day + "T14:34:23Z"
+        marker = {"session": day, "mode": "forward_observed_paper",
+                  "recorded_at_utc": stamp, "fills_count": 1, "fill_tickers": ["FILLED"]}
+        rejection = {"date": day, "type": "unfilled", "ticker": "INCY", "side": "buy",
+                     "reason": "insufficient_cash", "required_cash": 16310.085428932225,
+                     "available_cash": 15444.354531701549, "minimum_notional": 10}
+        book = {
+            "equity": [{"date": "2026-12-07", "nav": 100000}],
+            "positions": {}, "pending": {},
+            "forward_executions": {"IL-012:" + day + ":open:classic_forward_v1": marker},
+            "events": [rejection, dict(rejection, date="2026-12-04"), dict(rejection, ticker="FILLED"),
+                       dict(rejection, ticker="INVALID", required_cash=1),
+                       dict(rejection, ticker="ZERO", available_cash=0),
+                       {"date": day, "type": "unfilled_missing_open_quote", "ticker": "NOQUOTE",
+                        "side": "sell", "reason": "unavailable_observed_quote"}],
+        }
+        incidents = classic_open_incidents(book, "2026-12-07")
+        self.assertEqual([x["ticker"] for x in incidents], ["INCY", "NOQUOTE", "ZERO"])
+        self.assertEqual(incidents[0]["recorded_at_utc"], stamp)
+        self.assertEqual(incidents[0]["available_cash"], rejection["available_cash"])
+        self.assertEqual(incidents[2]["available_cash"], 0)
+        self.assertEqual(classic_open_incidents(book, "2026-12-09"), [])
+        self.assertEqual(classic_open_incidents(dict(book, forward_executions={}), "2026-12-07"), [])
+        track = live_book({"label": "Classic", "currency": "USD"}, book,
+                          "classic_sp500_state/ledger.json", {}, key="genetic_frozen")
+        self.assertEqual(track["session"], "2026-12-07")
+        self.assertEqual(track["order_incidents"], incidents)
+        self.assertEqual(track["executions"], [])
 
     def test_live_feed_covers_active_tracks_and_uses_dated_fills(self):
         signal_tracks = {}
