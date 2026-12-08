@@ -1,4 +1,4 @@
-import {LIVE_REFRESH_MS, readLiveAttempts, renderLiveSession, sessionToday} from "./live-session.mjs?v=cd967e9570c1";
+import {LIVE_REFRESH_MS, readLiveAttempts, renderLiveSession, sessionToday} from "./live-session.mjs?v=6ba69d74cdcd";
 import {renderThesisReport,verifyFullReports,verifyProvisionalReports} from "./thesis-report.mjs?v=0ba1b3829da0";
 import {verifyFinancialSankeys} from "./financial-sankey.mjs?v=8703c77268d8";
 import {verifyOriginalPaper} from "./original-paper.mjs?v=09d1682e1f33";
@@ -587,7 +587,7 @@ async function refreshLiveSignals(force=false){
 const TRADING_REFRESH_MS=30_000;
 let operationClock=null,operationClockChecked=0,operationClockError=false,operationClockRequest=null;
 async function refreshOperationalClock(force=false){
- if(!tradingRoomActive()||document.hidden||operationClockRequest||
+ if((!tradingRoomActive()&&!liveSessionActive())||document.hidden||operationClockRequest||
     !force&&Date.now()-operationClockChecked<TRADING_REFRESH_MS)return;
  operationClockChecked=Date.now();
  try{
@@ -613,6 +613,7 @@ async function refreshOperationalClock(force=false){
  finally{
   operationClockRequest=null;
   paintOperationalClock();
+  if(liveSessionActive())paintLiveSession();
  }
 }
 function operationalClockStatus(doc, session, now, fetchFailed=false){
@@ -1844,17 +1845,22 @@ function paintTradingRoom(){
 
 function liveSessionHTML(){
  // Verified public lifecycle roster, not the daily workflow denominator.
- const competing=Array.isArray(state.fullRoster?.entries)?
-  state.fullRoster.entries.filter(entry=>strategyCompetitionPhase(entry.slot)==="active").length:null;
+ const roster=Array.isArray(state.fullRoster?.entries)?
+  state.fullRoster.entries.filter(entry=>strategyCompetitionPhase(entry.slot)==="active")
+   .map(entry=>({slot:entry.slot,name:originalStrategyName(entry),group:entry.group})):null;
  return renderLiveSession(currentSession(),liveSessionData,Date.now(),
-  state.executionHistoryStatus==="pending",competing);
+  state.executionHistoryStatus==="pending",roster?.length??null,
+  {clock:operationClock,clockError:operationClockError,roster,debate:state.debatePaper});
 }
 function paintLiveSession(){
  const panel=$("monitoring-live-status");
  if(!panel||!liveSessionActive())return;
  const scroll=panel.querySelector(".session-live-scroll")?.scrollLeft??0;
  const focused=panel.contains(document.activeElement)?document.activeElement:null;
+ const openDetails=new Set([...panel.querySelectorAll("details[data-session-detail][open]")].map(d=>d.dataset.sessionDetail));
  panel.innerHTML=liveSessionHTML();
+ for(const details of panel.querySelectorAll("details[data-session-detail]"))
+  if(openDetails.has(details.dataset.sessionDetail))details.open=true;
  const chart=panel.querySelector(".session-live-scroll");
  if(chart)chart.scrollLeft=scroll;
  if(focused?.dataset.action==="live-session-refresh"){
@@ -1864,12 +1870,15 @@ function paintLiveSession(){
  }else if(focused?.classList.contains("session-live-scroll"))chart?.focus({preventScroll:true});
 }
 async function refreshLiveSession(force=false){
- if(!liveSessionActive()||document.hidden||liveSessionRequest)return;
+ if(!liveSessionActive()||document.hidden)return;
+ void refreshOperationalClock(force);
+ if(liveSessionRequest)return;
  const session=currentSession();
  if(!session.lanes){paintLiveSession();return;}
  const now=Date.now();
  if(liveSessionData?.date===session.date&&now-liveLastRequest<(force?30_000:LIVE_REFRESH_MS))return;
  liveLastRequest=now;
+ void loadDebatePaper();
  liveSessionRequest=readLiveAttempts(session,fetch,liveJobCache);
  try{
   const result=await liveSessionRequest;
@@ -3107,7 +3116,8 @@ async function loadDebatePaper(){
   if(!response.ok)throw Error("Paper report unavailable");
   state.debatePaper=debatePaperRecord(await response.json());
  }catch(_error){state.debatePaper=null;}
- if(state.data&&((state.view==="algorithm"&&state.algorithmId==="IL-R002")||["full","competition"].includes(state.view)))render();
+ if(liveSessionActive())paintLiveSession();
+ else if(state.data&&((state.view==="algorithm"&&state.algorithmId==="IL-R002")||["full","competition"].includes(state.view)))render();
 }
 /* The public snapshot is refreshed in-browser; it never queries a market vendor.
    An authorised EOD publisher must update the canonical JSON independently. */

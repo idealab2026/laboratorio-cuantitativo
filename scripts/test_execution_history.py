@@ -141,6 +141,15 @@ class ExecutionHistoryTests(unittest.TestCase):
         self.assertEqual(status, "success")
         self.assertEqual(last["id"], 12)
 
+    def test_live_calendar_includes_independent_flows_without_changing_original_slots(self):
+        plan = h.live_session_plan(dt.datetime(2026, 12, 8, 14, tzinfo=U), self.schedules)
+        lanes = {lane["workflow"]: lane for lane in plan["days"]["2026-12-08"]["lanes"]}
+        for name in ("gs_quant_paper.yml", "multi_agent_paper.yml"):
+            self.assertEqual(lanes[name]["slots"], [])
+            self.assertTrue(lanes[name]["due"])
+            self.assertTrue(lanes[name]["accounting_step"])
+        self.assertEqual(len({s for lane in lanes.values() for s in lane["slots"]}), 26)
+
     def test_weekly_slots_are_scheduled_on_friday_session_only(self):
         date = dt.date(2026, 11, 6)
         self.assertTrue(h.due_times_for_session(date, self.schedules["tfg_ahp.yml"]))

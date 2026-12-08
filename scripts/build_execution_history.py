@@ -147,7 +147,10 @@ def live_session_plan(now, schedules):
     end = today + dt.timedelta(days=21)
     calendar = calendars.get_calendar("XNYS").schedule(start_date=start, end_date=end)
     source = "market_data_xnys.yml"
-    schedule_map = {**schedules, **workflow_schedule(workflows=(source,))}
+    # Additional independently identified flows are shown without inventing IL
+    # slots or changing the historical denominator of 26 original books.
+    schedule_map = {**schedules, **workflow_schedule(workflows=(
+        source, "gs_quant_paper.yml", "multi_agent_paper.yml"))}
     days = {}
     for index, row in calendar.iterrows():
         day = index.date()
@@ -159,7 +162,7 @@ def live_session_plan(now, schedules):
                     "workflow": name,
                     "slots": [slot(number) for number in WORKFLOWS.get(name, [])],
                     "due": [time.isoformat() for time in due],
-                    "accounting_step": COMMON_ACCOUNTING_STEPS.get(name),
+                    "accounting_step": LIVE_EXTRA_ACCOUNTING_STEPS.get(name, COMMON_ACCOUNTING_STEPS.get(name)),
                 })
         days[day.isoformat()] = {
             "open": row["market_open"].isoformat(),
@@ -173,6 +176,11 @@ def session_of_run(run):
     started = dt.datetime.fromisoformat(run["created_at"].replace("Z", "+00:00"))
     return (started - dt.timedelta(days=1)).date() if started.hour < 12 else started.date()
 
+
+LIVE_EXTRA_ACCOUNTING_STEPS = {
+    "gs_quant_paper.yml": "Consume verified common close without creating retrospective decisions",
+    "multi_agent_paper.yml": "Recover verified marks and issue a timely after-close decision",
+}
 
 COMMON_ACCOUNTING_STEPS = {
     "classic_sp500.yml": "Record next-open paper ledger",
