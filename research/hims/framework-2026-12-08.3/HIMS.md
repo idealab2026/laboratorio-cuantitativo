@@ -462,11 +462,13 @@ MUSD; comparación consolidada TTM y EV proxies de balance/fechas mixtas. No atr
 
 ### 3.15. Cuotas de mercado y posicionamiento competitivo
 
+La presentación de noviembre de 2026 sí permite un contraste adicional de posicionamiento dentro de una muestra de Bloomberg Second Measure de seis operadores estadounidenses seleccionados. Se trata de ventas y clientes observados, no de una cuota del mercado completo. La serie y sus límites se documentan en el [expediente de trabajo G02](G02_DISCLOSURE_DRIVERS_2026-12-09.json). No se utiliza para estimar TAM ni ventas por especialidad. La ausencia de una cuenta de resultados por producto sigue siendo una limitación material de transparencia.
+
 Límites de comparabilidad
 
 No se dispone de CAC, LTV, churn, margen de contribución ni cuota por vertical que sean homogéneos entre Hims y las empresas privadas citadas. Tampoco de los márgenes mayoristas de los acuerdos Novo y Lilly. No se estima superioridad económica con esas variables ausentes. La matriz describe principalmente el mercado estadounidense; una conclusión global exige comparar ofertas, regulación y aseguramiento país a país. Function y Maximus se incluyen como alternativas parciales, no como réplicas completas de Hims. Eucalyptus y ZAVA, integradas en el grupo, no deben contarse como competidores independientes. [H06]
 
-La información disponible no proporciona cuotas homogéneas por especialidad. Una posición comercial documentada se describe cualitativamente; no se deduce cuota de suscriptores ni de ventas globales de fármacos. [A25] [Q3]
+No se dispone de cuotas exhaustivas y homogéneas por especialidad. La muestra seleccionada de la presentación es evidencia de posicionamiento relativo, no cuota total; no se deduce cuota global de suscriptores ni de ventas de fármacos. [A25] [Q3] [PRES-NOV26]
 
 #### Cuotas y posicionamiento
 
@@ -2505,6 +2507,8 @@ Se preserva panel 3×3 DCF Bear; 27 celdas IDC estáticas ±20% del flujo y múl
 
 ### 9.11. Alfa histórico y rentabilidad relativa
 
+Contraste adicional de fuentes y errores robustos: [registro G01 de rentabilidades mensuales](G01_ALPHA_CROSSCHECK_2026-12-09.json) y [reproducción](reproduce_alpha_crosscheck.py). Se conserva la estimación y ventana originales; las diferencias de proveedores son compatibles con redondeo, pero la independencia de los datos subyacentes y los ajustes corporativos completos requieren revisión. La inferencia robusta HC3 tampoco acredita alfa persistente.
+
 Se han incorporado 60 rentabilidades totales mensuales de HIMS, SPY y BIL desde diciembre de 2021 a noviembre de 2026, y 58 de XLV hasta septiembre de 2026. La regresión de Jensen frente a SPY estima beta 2,64 y alfa anualizado 34,52%, pero el intervalo clásico al 95% abarca −45,54% a +114,58%. R² 0,179. La hipótesis de alfa cero no se rechaza; una rentabilidad realizada superior no prueba habilidad persistente. XLV explica prácticamente cero variación en la muestra común y no es un benchmark suficiente por sí solo. Fuente secundaria con redondeos a dos decimales; contrastar serie ajustada y usar errores robustos antes de ratificación. No inferir alfa futuro ni sustituir el CAGR objetivo. Ver alpha_monthly_inputs.json, alpha_results.json y reproduce_alpha.py.
 
 #### Rentabilidad relativa, alfa y riesgo
@@ -2865,6 +2869,8 @@ Criterios verificables, sin umbrales numéricos arbitrarios.
 ## 12. Fuentes y seguimiento documental
 
 ### 12.1. Informes oficiales
+
+Revisión documental actualizada: [registro de fuentes G01](G01_DOCUMENT_REGISTER.json), [acta de avance G01](G01_FOLLOWUP_2026-12-09.md), [contraste de series](G01_ALPHA_CROSSCHECK_2026-12-09.json) y [expediente de drivers G02](G02_DISCLOSURE_DRIVERS_2026-12-09.json). [PRES-NOV26] corresponde a la presentación suplementaria de noviembre de 2026, accesible desde [resultados trimestrales](https://investors.hims.com/financials/quarterly-results/). Los registros G01/G02 son cálculos y actas derivados, no fuentes corporativas ni ratificaciones independientes.
 
 Fuentes primarias públicas
 

@@ -882,7 +882,7 @@
       "title": "FY2026 Q3 EARNINGS PRESENTATION",
       "period": "FY2026 Q3",
       "url": "https://investors.hims.com/financials/quarterly-results/",
-      "verification": "original archived PDF opened; November 2026 supplemental investor presentation cover; predominantly raster slides; full slide-level review pending",
+      "verification": "All 39 pages rendered and surveyed; material slides 13,18,28,33 expanded for direct reading; footnotes inspected on 18,28,33. Other pages inspected at overview scale, not every number certified.",
       "archive_file": "HIMS_FY2026_Q3_EARNINGS_PRESENTATION.pdf",
       "pages": 39,
       "sha256": "5bac4cf737e580621f5b729708aef893f822c80ffe564142b330b8c350360e98"
@@ -1148,5 +1148,28 @@
       "status": "identified by two secondary indexes; direct SEC access unavailable; proposed sale not confirmed execution; retain pending primary verification"
     }
   },
-  "status": "technical_core_document_coverage_established; formal_G01_pending"
+  "status": "technical_core_document_coverage_established; formal_G01_pending",
+  "followup_2026_12_09": {
+    "candidate_reviewed": "3a0ee32fb425f3e8b84d2be365f58779bb8d1e6d",
+    "alpha": "G01_ALPHA_CROSSCHECK_2026-12-09.json",
+    "technical_review": "G01_FOLLOWUP_2026-12-09.md",
+    "deck": {
+      "url": "https://investors.hims.com/financials/quarterly-results/",
+      "file": "HIMS_FY2026_Q3_EARNINGS_PRESENTATION.pdf",
+      "title": "Supplemental Investor Presentation — November 2026",
+      "sha256": "5bac4cf737e580621f5b729708aef893f822c80ffe564142b330b8c350360e98",
+      "pages": 39,
+      "review": "All 39 pages rendered and surveyed; material slides 13,18,28,33 expanded for direct reading; footnotes inspected on 18,28,33. Other pages inspected at overview scale, not every number certified.",
+      "retrieved": "existing archive; reviewed 2026-12-09"
+    },
+    "source_freshness": {
+      "sec_status": "SEC original submissions and Form 144 direct index/XML inaccessible; latest secondary listings identify 2026-12-07 accession 0001959173-26-008643, proposed sale, not proof of executed sale. Completeness not certified.",
+      "secondary_urls": [
+        "https://www.argusfa.com/en/stocks/hims/filings/",
+        "https://www.edgar-atlas.com/filings?from=company&ticker=HIMS",
+        "https://s6y.io/c/hims/144-20261207/list"
+      ]
+    },
+    "status": "G01 technical advance only; formal pending"
+  }
 }

@@ -2153,6 +2153,12 @@
       "title": "HIMS — carta a accionistas FY2025",
       "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000019/finalq42025shareholderle.htm",
       "locator": "23/02/2026, sección de expansión de especialidades; escala anual comunicada, no importes exactos por tratamiento."
+    },
+    {
+      "id": "PRES-NOV26",
+      "title": "Supplemental Investor Presentation — November 2026",
+      "url": "https://investors.hims.com/financials/quarterly-results/",
+      "locator": "Slides 13, 18, 28, 33; original archived PDF SHA-256 5bac4cf737e580621f5b729708aef893f822c80ffe564142b330b8c350360e98; issuer presentation and attributed third-party market sample."
     }
   ],
   "limitations": [
@@ -2339,5 +2345,15 @@
       "generator": "render_primary_sankey.mjs",
       "scope": "Layout only plus already archived detail annotations; no changes to tables, assumptions, valuation or gates; candidate publication pending."
     }
+  },
+  "documentary_followup": {
+    "date": "2026-12-09",
+    "base_commit": "3a0ee32fb425f3e8b84d2be365f58779bb8d1e6d",
+    "alpha": "G01_ALPHA_CROSSCHECK_2026-12-09.json",
+    "register": "G01_DOCUMENT_REGISTER.json",
+    "review": "G01_FOLLOWUP_2026-12-09.md",
+    "g02_work": "G02_DISCLOSURE_DRIVERS_2026-12-09.json",
+    "scope": "technical evidence and chapter links only; not independent gate approval",
+    "limits": "SEC original, corporate action completeness, further source reviews, numerical occurrences and independent reviewer pending"
   }
 }
