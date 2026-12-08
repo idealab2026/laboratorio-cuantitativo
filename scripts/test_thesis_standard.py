@@ -50,8 +50,10 @@ class ThesisEvidenceContractTests(unittest.TestCase):
                 "version": framework["version"],
                 "sections": [row[0] for row in framework["sections"]],
                 "subsections": copy.deepcopy(framework["subsections"]),
-                "charts": [{"id": row[0], "status": "rendered", "web_locator": "#chart-"+row[0],
-                            "pdf_locator": "p. 1", "source_refs": ["S"]} for row in framework["charts"]],
+                "tables": [{"id": row[0], "section": row[1], "subsection": row[3], "columns": list(row[4]),
+                            "status": "rendered", "web_locator": "#table-"+row[0], "pdf_locator": "p. 1", "source_refs": ["S"]} for row in framework["tables"]],
+                "charts": [{"id": row[0], "section": row[1], "subsection": row[3], "status": "rendered",
+                            "web_locator": "#chart-"+row[0], "pdf_locator": "p. 1", "source_refs": ["S"]} for row in framework["charts"]],
             },
             "schema_version": 1, "ticker": "EX", "standard_version": "2026-12-08", "report_author": "analyst",
             "source_sha256": source_sha256(self.source), "material_gaps": [],
@@ -222,6 +224,36 @@ class ThesisEvidenceContractTests(unittest.TestCase):
     def test_missing_declared_subheadings_is_rejected(self):
         self.quality["framework_coverage"]["subsections"]["strategy"].pop()
         self.assert_rejected("required thesis subheadings absent")
+
+    def test_missing_peer_management_table_is_rejected(self):
+        tables = self.quality["framework_coverage"]["tables"]
+        tables[:] = [row for row in tables if row["id"] != "management_peers"]
+        self.assert_rejected("required table catalogue")
+
+    def test_missing_individual_management_column_is_rejected(self):
+        row = next(row for row in self.quality["framework_coverage"]["tables"] if row["id"] == "management_individual")
+        row["columns"].remove("Fecha de nombramiento")
+        self.assert_rejected("table management_individual lacks required columns")
+
+    def test_wrong_sankey_subsection_is_rejected(self):
+        row = next(row for row in self.quality["framework_coverage"]["charts"] if row["id"] == "business_sankey")
+        row["subsection"] = "Productos y servicios"
+        self.assert_rejected("chart business_sankey has incorrect chapter or subsection")
+
+    def test_wrong_peer_management_subsection_is_rejected(self):
+        row = next(row for row in self.quality["framework_coverage"]["tables"] if row["id"] == "management_peers")
+        row["subsection"] = "Análisis individual de los principales directivos"
+        self.assert_rejected("table management_peers has incorrect chapter or subsection")
+
+    def test_extra_columns_tables_and_charts_are_allowed(self):
+        coverage = self.quality["framework_coverage"]
+        coverage["tables"][0]["columns"].append("Métrica sectorial adicional")
+        location = {"section": "internal", "subsection": "Capacidades técnicas y productivas",
+                    "status": "rendered", "web_locator": "#extra", "pdf_locator": "p. 2", "source_refs": ["S"]}
+        coverage["tables"].append(dict(location, id="extra_capacity_table", columns=["Capacidad"]))
+        coverage["charts"].append(dict(location, id="extra_capacity_chart"))
+        result = self.run_audit()
+        self.assertTrue(result["passed"], result["errors"])
 
     def test_chapter_order_is_required(self):
         self.quality["framework_coverage"]["sections"].reverse()
