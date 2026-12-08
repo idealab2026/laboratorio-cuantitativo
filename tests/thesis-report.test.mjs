@@ -700,10 +700,34 @@ test("Metodología displays the canonical common thesis framework and ordered ch
  assert.ok(THESIS_FRAMEWORK.charts.every(c=>THESIS_SECTIONS.some(s=>s[0]===c[1])));
  assert.match(html,/Historial de actualizaciones/);
  assert.equal(THESIS_SECTIONS.length,13);
- assert.equal(THESIS_FRAMEWORK.charts.length,27);
+ assert.equal(THESIS_FRAMEWORK.charts.length,30);
+ assert.equal(THESIS_FRAMEWORK.tables.length,69);
+ assert.deepEqual([...html.matchAll(/data-framework-table="([^"]+)"/g)].map(m=>m[1]),THESIS_FRAMEWORK.tables.map(t=>t[0]));
  assert.equal(THESIS_FRAMEWORK.subsections.business[0],"Diagrama Sankey del modelo de negocio");
  assert.equal(THESIS_FRAMEWORK.subsections.business.filter(s=>s.startsWith("Canvas — ")).length,9);
- assert.ok(["business_sankey","income_sankey","business_canvas","pestel","porter","vrio","swot","came"].every(id=>THESIS_FRAMEWORK.charts.some(c=>c[0]===id)));
+ assert.ok(["business_sankey","income_sankey","business_canvas","pestel","porter","vrio","swot","came","moat_map","relative_total_return","rolling_alpha_beta"].every(id=>THESIS_FRAMEWORK.charts.some(c=>c[0]===id)));
+ const expectedLocations=[
+  ["charts","business_sankey","business",1],
+  ["charts","income_sankey","financial",1],
+  ["tables","moat_evidence","internal",5],
+  ["charts","moat_map","internal",5],
+  ["tables","management_individual","management",1],
+  ["tables","management_peers","management",2],
+  ["tables","alpha_history","valuation",11],
+  ["tables","alpha_thesis","valuation",12]
+ ];
+ for(const [kind,id,section,n] of expectedLocations){
+  const item=THESIS_FRAMEWORK[kind].find(t=>t[0]===id);
+  assert.deepEqual([item[1],item[3]],[section,THESIS_FRAMEWORK.subsections[section][n-1]],id);
+  const marker='data-framework-subsection="'+section+'-'+n+'"';
+  const at=html.indexOf(marker);
+  const next=html.indexOf("data-framework-subsection=",at+marker.length);
+  assert.ok(at>=0);
+  assert.ok(html.slice(at,next<0?undefined:next).includes('data-framework-'+(kind==="tables"?"table":"chart")+'="'+id+'"'),id);
+ }
+ assert.match(html,/2\.1\. Diagrama Sankey del modelo de negocio/);
+ assert.match(html,/5\.1\. Diagrama Sankey de la cuenta de resultados/);
+ assert.match(html,/6\.2\. Comparación de equipos directivos con competidores/);
  assert.match(html,/autorización expresa/);
  const source=readFileSync(new URL("../src/site.mjs",import.meta.url),"utf8");
  assert.match(source,/renderThesisFramework\(\)\+/);
