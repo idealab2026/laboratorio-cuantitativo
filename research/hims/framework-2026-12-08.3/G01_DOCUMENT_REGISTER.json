@@ -1300,5 +1300,36 @@
       "R5": "separate independent review pending"
     },
     "gate": "pending"
+  },
+  "followup_amendments_2026_12_09": {
+    "candidate_base": "f688cb99553d0e94b1ce647a74a0e161107c6896",
+    "record": "G01_AMENDMENTS_RECONCILIATION_2026-12-09.json",
+    "source_receipts": 5,
+    "archive_hash_matches": 5,
+    "scope": "Reopened historical archive and verified exact hash identity; targeted current amendment clauses integrated.",
+    "checks": {
+      "table_lines_equal": true,
+      "heading_lines_equal": true,
+      "svg_refs_equal": true,
+      "html_table_blocks_equal": true,
+      "valuation_unchanged": true,
+      "gates_unchanged": true,
+      "changed_paragraphs_parity": true,
+      "archive_hash_matches": 5
+    },
+    "material_g03_controls": [
+      "EUC-OPTION-CASH-ONLY",
+      "EUC-ANNIVERSARY-CALENDAR",
+      "EUC-ACCOUNTING-CONTRACTUAL-BRIDGE",
+      "RCF-FILIAL-AND-EXIT"
+    ],
+    "reserves": {
+      "R1": "unchanged; incomplete full primary adjusted series and corporate actions",
+      "R2": "unchanged; original Form144 bytes and live completeness pending",
+      "R3": "The specific inability to open EUC1/EUC2/RCF5 is resolved via five hash-matched originals. Material targeted clause review advanced; remaining confidential schedules, full consolidated RCF, legal docket and actual post-quarter settlements not established. Economic reconciliation belongs to G03.",
+      "R4": "Candidate paragraphs and chapter 12 linked; previous validation historical; G03 semantic coverage and render pending",
+      "R5": "Independent review pending"
+    },
+    "gate": "pending"
   }
 }

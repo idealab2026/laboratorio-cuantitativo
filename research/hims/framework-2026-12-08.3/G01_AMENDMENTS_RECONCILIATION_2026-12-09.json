@@ -1,0 +1,291 @@
+{
+  "schema": "midas_g01_amendments_reconciliation_v1",
+  "date": "2026-12-09",
+  "ticker": "HIMS",
+  "candidate_base": "f688cb99553d0e94b1ce647a74a0e161107c6896",
+  "scope": "Author-side G01 R3/R4 targeted clause-level review of three original archived amendment files, base SSD and Q3 disclosure. Five exact ASCII archive hash matches; old archive reused read-only. No private Drive IDs or original text copies published. No new legal opinion or independent verdict.",
+  "sources": [
+    {
+      "id": "RCF5",
+      "file": "HIMS_2026-11-09_10-Q_0001773751-26-000246_EX10.2_AMENDMENT5_2026-08-25.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/exhibit102-rcfamendmentno5.htm",
+      "date": "2026-08-25",
+      "bytes": 192763,
+      "sha256": "14e20d327e6754afac2e14e7aa217b53ebfbe0ee97bc665eec3bf94c1184d2b6",
+      "locator": "Amendment §§2–7 and Exhibit A: Excluded Subsidiary (e), §§1.5, 1.8, 2.4, 10.9(e), 10.18(d),(e); clause on designation of subsidiary borrowers (a)(ii); Schedule 1.1(b)",
+      "finding": "Reviewed all available nonempty added/deleted text markers, selected effective clauses and disclosed signature blocks. New designated-subsidiary exclusion until its four-quarter consolidated gross revenue reaches at least 5% of group consolidated gross revenue; EU subsidiary borrower requires prior written consent from each Lender, Issuing Bank, Swing Line Lender and Administrative Agent, documentation and foreign collateral requirements. Letters of credit use USD equivalent and maximum contractual automatic increases. Section 10.18(e) explicitly retains cash collateral at 103% of LC usage, acceptable backstop or reissuance alternatives on exit. Guarantees/security reaffirmed and no novation. Schedule 1.1(b) has heading but no subsidiary names visible.",
+      "limits": "Exhibit A omits unchanged pages (printed pagination jumps e.g. 26 to 43, 64 to 172); not a complete consolidated agreement. The identities of excluded subsidiaries, future compliance, access and full legal enforceability are not certified.",
+      "archive_integrity": {
+        "retrieved_ascii_characters": 192763,
+        "computed_sha256": "14e20d327e6754afac2e14e7aa217b53ebfbe0ee97bc665eec3bf94c1184d2b6",
+        "previous_registered_sha256": "14e20d327e6754afac2e14e7aa217b53ebfbe0ee97bc665eec3bf94c1184d2b6",
+        "match": true,
+        "method": "Retrieved archived ASCII content (character count equals file byte count); SHA-256 recomputed before HTML parsing; matches prior registered bytes. No live SEC download claimed."
+      },
+      "review_date": "2026-12-09"
+    },
+    {
+      "id": "EUC2",
+      "file": "HIMS_2026-11-09_10-Q_0001773751-26-000246_EX10.3_AMENDINGDEED2_2026-09-29.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/exhibit103-ssdamendingdeed.htm",
+      "date": "2026-09-29",
+      "bytes": 30552,
+      "sha256": "7dc181fd84c81f0ae93938b93bb5f1c2de6a30e0a2a17cb6768dcc5230cceec2",
+      "locator": "Background A–D; §2.1–2.3; printed pp.2–4",
+      "finding": "Section 2.1 deletes the clause delaying installment payment to the first business day of the following calendar month from SSD §4.2(b). Other terms unchanged by this amendment. Signed September 29.",
+      "limits": "No retroactive payment date or payment confirmation inferred. Only future remaining installments mapped; payment mechanics, applicable interpretation provisions and undisclosed adjustments remain.",
+      "archive_integrity": {
+        "retrieved_ascii_characters": 30552,
+        "computed_sha256": "7dc181fd84c81f0ae93938b93bb5f1c2de6a30e0a2a17cb6768dcc5230cceec2",
+        "previous_registered_sha256": "7dc181fd84c81f0ae93938b93bb5f1c2de6a30e0a2a17cb6768dcc5230cceec2",
+        "match": true,
+        "method": "Retrieved archived ASCII content (character count equals file byte count); SHA-256 recomputed before HTML parsing; matches prior registered bytes. No live SEC download claimed."
+      },
+      "review_date": "2026-12-09"
+    },
+    {
+      "id": "EUC1",
+      "file": "HIMS_2026-08-10_10-Q_0001773751-26-000163_EX10.1_AMENDINGDEED1_2026-06-01.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000163/hims-20260630xxex101eucame.htm",
+      "date": "2026-06-01",
+      "bytes": 266957,
+      "sha256": "eaef24b219bf01a2b619fd5bf1b4f20e7a9b6fcce63d578081fa80456d4063c8",
+      "locator": "§2.1–2.6; Attachment A §§1.6(c), 4.2–4.3, 4.5(g), 4.8, 15.4, Schedule 13",
+      "finding": "Acquisition-specific amendment: FX true-up conversion reference; employment tax on-cost reductions, true-up and offsets; §4.5(g) explicitly excludes deferred/earnout amounts attributable to Cancelled Options of Equity Settled Vendors from parent-share settlement. §4.8 provides registered vendor notes and reasonable efforts for portfolio-interest treatment, not guaranteed exemption. Tax/adjustment offsets can change exact remaining amounts.",
+      "limits": "Selected operative clauses reviewed, not every provision. Schedules include redactions and omitted material; no seller-level eligible amount, withholding, earnout or cash-adjustment schedule certified.",
+      "archive_integrity": {
+        "retrieved_ascii_characters": 266957,
+        "computed_sha256": "eaef24b219bf01a2b619fd5bf1b4f20e7a9b6fcce63d578081fa80456d4063c8",
+        "previous_registered_sha256": "eaef24b219bf01a2b619fd5bf1b4f20e7a9b6fcce63d578081fa80456d4063c8",
+        "match": true,
+        "method": "Retrieved archived ASCII content (character count equals file byte count); SHA-256 recomputed before HTML parsing; matches prior registered bytes. No live SEC download claimed."
+      },
+      "review_date": "2026-12-09"
+    },
+    {
+      "id": "EUC_BASE",
+      "file": "HIMS_2026-02-19_8-K_0001773751-26-000010_FULL_SUBMISSION.txt",
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000010/projecteagle-securitiessal.htm",
+      "date": "2026-02-19",
+      "bytes": 1799950,
+      "sha256": "a29301c496e9e0bbdf3f6e200dca9097b4a9ec237e418c083940782cf22c7ee4",
+      "locator": "EX-2.1 §1.1 Deferred Payment 1–6, Completion Date; §4.2(b)(i)–(vi), §4.5(d)–(e)",
+      "finding": "Original dates three, six, nine, twelve, fifteen and eighteen month anniversaries followed by first business day of following month; latter modifier deleted by EUC2. For specified non-earnout classes the six weights are 15,15,15,15,10,10%; option exercise adjustments and additional Schedule 13 payments apply. Cap is pre-completion share count and voting power basis, with aggregation and cash fallback.",
+      "limits": "Review exact selected clauses, not a reconstruction of redacted economics or graphic formulas. Weights apply to specified classes' Non-Earnout Amount, not all consolidated purchase consideration.",
+      "archive_integrity": {
+        "retrieved_ascii_characters": 1799950,
+        "computed_sha256": "a29301c496e9e0bbdf3f6e200dca9097b4a9ec237e418c083940782cf22c7ee4",
+        "previous_registered_sha256": "a29301c496e9e0bbdf3f6e200dca9097b4a9ec237e418c083940782cf22c7ee4",
+        "match": true,
+        "method": "Retrieved archived ASCII content (character count equals file byte count); SHA-256 recomputed before HTML parsing; matches prior registered bytes. No live SEC download claimed."
+      },
+      "review_date": "2026-12-09"
+    },
+    {
+      "id": "Q3",
+      "file": "HIMS_FY2026_Q3_10-Q_0001773751-26-000246.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/hims-20260930.htm",
+      "date": "2026-11-09",
+      "bytes": 2243736,
+      "sha256": "8578fd543febfdb7fbed7c528ce3bafb86acfa83176bc134d27ddf5482cd48c2",
+      "locator": "Note 3 Eucalyptus; Note 12 Fair Value; MD&A Liquidity and Capital Resources; risk factor 'Our plans for funding the Eucalyptus acquisition...'",
+      "finding": "Closing June 1 2026; remaining deferred payments through December 1 2027, potential earnouts through early 2029; aggregate consideration up to USD 1.15bn subject to adjustments, separate from initial acquisition accounting value USD 968.5m. USD 130.3m deferred cash paid by September 30. Notes distinguish contingent fair value from continued-service compensation.",
+      "limits": "As-of-date disclosure; December 1 installment payment not evidenced by this filing. No later settlement or waiver inferred.",
+      "archive_integrity": {
+        "retrieved_ascii_characters": 2243736,
+        "computed_sha256": "8578fd543febfdb7fbed7c528ce3bafb86acfa83176bc134d27ddf5482cd48c2",
+        "previous_registered_sha256": "8578fd543febfdb7fbed7c528ce3bafb86acfa83176bc134d27ddf5482cd48c2",
+        "match": true,
+        "method": "Retrieved archived ASCII content (character count equals file byte count); SHA-256 recomputed before HTML parsing; matches prior registered bytes. No live SEC download claimed."
+      },
+      "review_date": "2026-12-09"
+    }
+  ],
+  "acquisition_calendar": {
+    "unit": "MUSD unless otherwise stated",
+    "acquisition_close": "2026-06-01",
+    "remaining_dates": [
+      {
+        "installment": 2,
+        "months_after_close": 6,
+        "contract_anniversary": "2026-12-01",
+        "weight_pct_of_applicable_non_earnout_amount": 15,
+        "status": "Scheduled anniversary passed; settlement not verified"
+      },
+      {
+        "installment": 3,
+        "months_after_close": 9,
+        "contract_anniversary": "2027-03-01",
+        "weight_pct_of_applicable_non_earnout_amount": 15,
+        "status": "Future contractual anniversary subject to conditions"
+      },
+      {
+        "installment": 4,
+        "months_after_close": 12,
+        "contract_anniversary": "2027-06-01",
+        "weight_pct_of_applicable_non_earnout_amount": 15,
+        "status": "Future contractual anniversary subject to conditions"
+      },
+      {
+        "installment": 5,
+        "months_after_close": 15,
+        "contract_anniversary": "2027-09-01",
+        "weight_pct_of_applicable_non_earnout_amount": 10,
+        "status": "Future contractual anniversary subject to conditions"
+      },
+      {
+        "installment": 6,
+        "months_after_close": 18,
+        "contract_anniversary": "2027-12-01",
+        "weight_pct_of_applicable_non_earnout_amount": 10,
+        "status": "Future contractual anniversary subject to conditions"
+      }
+    ],
+    "all_anniversary_calculations": [
+      {
+        "installment": 1,
+        "months_after_close": 3,
+        "contract_anniversary": "2026-09-01",
+        "weight_pct_of_applicable_non_earnout_amount": 15,
+        "status": "Past anniversary predating amendment; 130.3m aggregate deferred payments reported by Q3, no specific payment date or amount attribution asserted"
+      },
+      {
+        "installment": 2,
+        "months_after_close": 6,
+        "contract_anniversary": "2026-12-01",
+        "weight_pct_of_applicable_non_earnout_amount": 15,
+        "status": "Scheduled anniversary passed; settlement not verified"
+      },
+      {
+        "installment": 3,
+        "months_after_close": 9,
+        "contract_anniversary": "2027-03-01",
+        "weight_pct_of_applicable_non_earnout_amount": 15,
+        "status": "Future contractual anniversary subject to conditions"
+      },
+      {
+        "installment": 4,
+        "months_after_close": 12,
+        "contract_anniversary": "2027-06-01",
+        "weight_pct_of_applicable_non_earnout_amount": 15,
+        "status": "Future contractual anniversary subject to conditions"
+      },
+      {
+        "installment": 5,
+        "months_after_close": 15,
+        "contract_anniversary": "2027-09-01",
+        "weight_pct_of_applicable_non_earnout_amount": 10,
+        "status": "Future contractual anniversary subject to conditions"
+      },
+      {
+        "installment": 6,
+        "months_after_close": 18,
+        "contract_anniversary": "2027-12-01",
+        "weight_pct_of_applicable_non_earnout_amount": 10,
+        "status": "Future contractual anniversary subject to conditions"
+      }
+    ],
+    "relative_weights_remaining": [
+      15,
+      15,
+      15,
+      10,
+      10
+    ],
+    "relative_weight_denominator": 65,
+    "initial_accounting_deferred": 683.9,
+    "reported_cash_deferred_paid_9m": 130.3,
+    "remaining_proxy": 553.5999999999999,
+    "formula_remaining": "683.9-130.3",
+    "initial_accounting_consideration": 968.5,
+    "aggregate_consideration_up_to_subject_to_adjustments": 1150,
+    "initial_fair_value_contingent": 59.6,
+    "performance_contingent_max": 96.6,
+    "qualification": "Different measurement bases and categories. Do not subtract aggregate cap from GAAP purchase price or add that difference mechanically as a claim. Ledger remains frozen; amounts by seller, tax, continued service and future settlement not certified."
+  },
+  "rcf_terms": {
+    "designated_exclusion_revenue_threshold_pct": 5,
+    "test_period_quarters": 4,
+    "lc_exit_cash_collateral_pct": 103,
+    "rounded_q3_lc_musd": 14,
+    "illustrative_collateral_musd": 14.42,
+    "formula": "14*1.03",
+    "exclusion_threshold_formula": "subsidiary consolidated gross revenue / group consolidated gross revenue >= 0.05 over most recent four fiscal quarters",
+    "qualification": "USD equivalent, future LC usage, automatic increases, other exit conditions, and actual issuer bank approval not known. Existing sensitivity 14.42 uses rounded historical 14 and is not a forecast or actual restricted cash."
+  },
+  "issues_for_g03": [
+    {
+      "id": "EUC-OPTION-CASH-ONLY",
+      "materiality": "material",
+      "finding": "June deed §4.5(g) expressly excludes Cancelled Options-based deferred/earnout payments from equity settlement even for otherwise eligible vendors. Reconcile this with aggregate eligible percentage assumption; unknown vendor-level amounts justify stress testing, not claiming precise capacity. Preserve cap and zero-eligibility tests.",
+      "sources": [
+        "EUC1",
+        "EUC_BASE",
+        "Q3"
+      ]
+    },
+    {
+      "id": "EUC-ANNIVERSARY-CALENDAR",
+      "materiality": "material",
+      "finding": "September deed and Q3 confirm remaining scheduled dates; compare monthly ledger to exact anniversaries, recognize due December 1 without assuming payment or default. Updated period boundary requires actual cash/stock settlement evidence, not merely calendar.",
+      "sources": [
+        "EUC_BASE",
+        "EUC2",
+        "Q3"
+      ]
+    },
+    {
+      "id": "EUC-ACCOUNTING-CONTRACTUAL-BRIDGE",
+      "materiality": "material",
+      "finding": "Reconcile aggregate stated consideration up to 1150 subject to adjustments, initial GAAP 968.5, service-related earnout, tax and true-up. No automatic 181.5 additional cash claim, no double-counted SBC. Amounts and eligible composition undisclosed.",
+      "sources": [
+        "EUC1",
+        "Q3"
+      ]
+    },
+    {
+      "id": "RCF-FILIAL-AND-EXIT",
+      "materiality": "material",
+      "finding": "Amendment 5 new subsidiary guarantee exclusion/test and EU borrower consent conditions, LC maximum automatic increase and 103% collateral exit. Do not infer universal consolidated liquidity access, identify unknown subsidiary schedule and keep alternative conditional financing stress.",
+      "sources": [
+        "RCF5",
+        "Q3"
+      ]
+    }
+  ],
+  "report_changes": [
+    {
+      "before": "La contraprestación contable inicial de Eucalyptus se concilia como 225,0 MUSD de caja inicial + 683,9 de pagos diferidos + 59,6 de contraprestación contingente a valor razonable = 968,5 MUSD. El máximo nominal del earn-out es 96,6 MUSD y los pagos diferidos ya efectuados al corte ascienden a 130,3 MUSD. El límite contractual de emisión vinculado a la compra se expresa como 19,9% de las acciones clase A conforme a sus términos, no como permiso ilimitado de financiación. No deben sumarse el valor razonable y el máximo de la misma obligación. La calidad de la adquisición se juzgará por caja incremental, inversión posterior, costes de integración, dilución y pagos pendientes; el aumento de ingresos adquirido no demuestra un retorno satisfactorio. [MGT-EUC] La cláusula 4.5(c)–(e) del contrato base también limita las emisiones agregables por acciones y poder de voto inmediatamente antes del cierre, según las reglas de la bolsa. Si no se cumplen las condiciones de reventa/registro o el límite reduce las acciones, procede liquidar en efectivo la obligación o el déficit correspondiente. El contrato base utiliza proporciones de determinados vendedores, no un calendario consolidado exacto. La nota 12 del Q3 distingue la parte del earn-out condicionada a permanencia laboral, que es gasto posterior a la adquisición, de la contraprestación contingente. G03 deberá conciliar este componente con el presupuesto de remuneración y el ledger de pagos para evitar duplicidades. Las enmiendas posteriores requieren cotejo de cláusulas antes de certificar condiciones definitivas. [G01-CONTRACT-LEGAL]",
+      "after": "La contraprestación contable inicial de Eucalyptus se concilia como 225,0 MUSD de caja inicial + 683,9 de pagos diferidos + 59,6 de contraprestación contingente a valor razonable = 968,5 MUSD. El máximo nominal del earn-out es 96,6 MUSD y los pagos diferidos ya efectuados al corte ascienden a 130,3 MUSD. El límite contractual de emisión vinculado a la compra se expresa como 19,9% de las acciones clase A conforme a sus términos, no como permiso ilimitado de financiación. No deben sumarse el valor razonable y el máximo de la misma obligación. La calidad de la adquisición se juzgará por caja incremental, inversión posterior, costes de integración, dilución y pagos pendientes; el aumento de ingresos adquirido no demuestra un retorno satisfactorio. [MGT-EUC] La cláusula 4.5(c)–(e) del contrato base también limita las emisiones agregables por acciones y poder de voto inmediatamente antes del cierre, según las reglas de la bolsa. Si no se cumplen las condiciones de reventa/registro o el límite reduce las acciones, procede liquidar en efectivo la obligación o el déficit correspondiente. El contrato base utiliza proporciones de determinados vendedores, no un calendario consolidado exacto. La nota 12 del Q3 distingue la parte del earn-out condicionada a permanencia laboral, que es gasto posterior a la adquisición, de la contraprestación contingente. G03 deberá conciliar este componente con el presupuesto de remuneración y el ledger de pagos para evitar duplicidades. Las enmiendas de 1/6/2026 y 29/9/2026 se han recuperado del archivo original y cotejado con las cláusulas pertinentes. La primera, en §4.5(g), excluye de la liquidación en acciones los pagos diferidos o contingentes originados por opciones canceladas de los vendedores correspondientes, incluso si pertenecen a la categoría de vendedores elegibles para acciones. También contempla ajustes de circulante, impuestos de empleo y tratamiento fiscal condicionado de las obligaciones. No se puede calcular la proporción exacta elegible sin los anexos y datos individuales. El 10-Q describe hasta 1.150 MUSD de contraprestación agregada sujeta a ajustes, una magnitud distinta de los 968,5 MUSD de precio contable inicial. No se suma la diferencia mecánicamente al pasivo. [G01-CONTRACT-LEGAL] [G01-AMENDMENTS]"
+    },
+    {
+      "before": "Eucalyptus diferido=683,9−130,3=553,6. Se reparte con pesos 15/65; 15/65; 15/65; 10/65; 10/65 en diciembre de 2026 y marzo/junio/septiembre/diciembre de 2027. El calendario usa un aniversario aproximado y el valor contable como proxy, no asegura el nominal contractual ni el día exacto de cierre. Otro diferido=563,098−553,6=9,498: 2 en diciembre y 7,498 en junio siguiente. Zava: 40,096 y 26,944 en marzo de 2027/2028. Earn-out residual: 46,542;28,592;28,592 en marzo de 2027/2028/2029. Legal: 62,5; hito péptidos:20; unwind RPA principal:0, en junio de 2027. El cero de RPA no afirma saldo real cero. Principal 2030:1.000 en mayo. Importe, fecha, elegibilidad y tratamiento contable no se intercambian. Fuentes [Q3-2026, EUC-CONTRACT, EUC-AMENDMENT]; fechas futuras y conversiones de saldo a pago son hipótesis.",
+      "after": "Eucalyptus diferido=683,9−130,3=553,6. Se reparte con pesos 15/65; 15/65; 15/65; 10/65; 10/65 en diciembre de 2026 y marzo/junio/septiembre/diciembre de 2027. El cierre del 1/6/2026 está confirmado en el 10-Q. La enmienda de 29/9 elimina el desplazamiento al primer día hábil del mes siguiente: las fechas de aniversario de las cinco cuotas restantes son 1/12/2026, 1/3/2027, 1/6/2027, 1/9/2027 y 1/12/2027. Se ha superado la fecha de diciembre de 2026, sin confirmación documental de liquidación efectiva en el expediente revisado. La distribución mensual del ledger sigue siendo una aproximación; 553,6 y los pesos relativos no reconstruyen el nominal contractual de cada vendedor ni sus ajustes. [G01-AMENDMENTS] Otro diferido=563,098−553,6=9,498: 2 en diciembre y 7,498 en junio siguiente. Zava: 40,096 y 26,944 en marzo de 2027/2028. Earn-out residual: 46,542;28,592;28,592 en marzo de 2027/2028/2029. Legal: 62,5; hito péptidos:20; unwind RPA principal:0, en junio de 2027. El cero de RPA no afirma saldo real cero. Principal 2030:1.000 en mayo. Importe, fecha, elegibilidad y tratamiento contable no se intercambian. Fuentes [Q3-2026, EUC-CONTRACT, EUC-AMENDMENT]; fechas futuras y conversiones de saldo a pago son hipótesis."
+    },
+    {
+      "before": "Refinanciación en mayo de 2030=min(50%×1.000; 2×EBITDA proxy FY2029−402,5), con suelo cero. EBITDA proxy=EBIT+DA+SBC de gasto; no equivale a EBITDA normalizado demostrado ni a definición del banco. Se usa FY2029, último ejercicio completo anterior. La nueva financiación tiene comisión del 3%, interés del 10%, vencimiento supuesto en 2035 y barrido de caja mensual. No se usa un revolver futuro como tapón de liquidez. La ausencia de nueva disposición no extingue las obligaciones del revolver existente; el caso principal requiere cumplimiento o waiver/modificación/salida ordenada si procede. La sensibilidad de salida inmoviliza 14,42 (=14×103%) de colateral, sin devolución supuesta en el horizonte.",
+      "after": "Refinanciación en mayo de 2030=min(50%×1.000; 2×EBITDA proxy FY2029−402,5), con suelo cero. EBITDA proxy=EBIT+DA+SBC de gasto; no equivale a EBITDA normalizado demostrado ni a definición del banco. Se usa FY2029, último ejercicio completo anterior. La nueva financiación tiene comisión del 3%, interés del 10%, vencimiento supuesto en 2035 y barrido de caja mensual. No se usa un revolver futuro como tapón de liquidez. La ausencia de nueva disposición no extingue las obligaciones del revolver existente; el caso principal requiere cumplimiento o waiver/modificación/salida ordenada si procede. La sensibilidad de salida inmoviliza 14,42 (=14×103%) de colateral, sin devolución supuesta en el horizonte. La enmienda 5 del revolver, de 25/8/2026, mantiene la alternativa de garantía líquida del 103% del uso de cartas de crédito al cancelar la línea (también admite respaldo o reemisión aceptable). Modifica el perímetro de subsidiarias excluidas de garantía: las incluidas en Schedule 1.1(b) dejan de acogerse a esa exclusión cuando su ingreso bruto consolidado de cuatro trimestres alcanza el 5% del grupo. La designación de una subsidiaria de la UE como prestataria exige consentimiento escrito previo de todas las entidades financieras indicadas y requisitos documentales y de garantías extranjeras. No se conocen los nombres en el Schedule 1.1(b) publicado ni la elegibilidad futura. El anexo contiene páginas modificadas, no un texto consolidado íntegro; no inferir cumplimiento de covenants ni acceso de todas las filiales. [G01-AMENDMENTS]"
+    }
+  ],
+  "checks": {
+    "table_lines_equal": true,
+    "heading_lines_equal": true,
+    "svg_refs_equal": true,
+    "html_table_blocks_equal": true,
+    "valuation_unchanged": true,
+    "gates_unchanged": true,
+    "changed_paragraphs_parity": true,
+    "archive_hash_matches": 5
+  },
+  "reserves": {
+    "R1": "unchanged; incomplete full primary adjusted series and corporate actions",
+    "R2": "unchanged; original Form144 bytes and live completeness pending",
+    "R3": "The specific inability to open EUC1/EUC2/RCF5 is resolved via five hash-matched originals. Material targeted clause review advanced; remaining confidential schedules, full consolidated RCF, legal docket and actual post-quarter settlements not established. Economic reconciliation belongs to G03.",
+    "R4": "Candidate paragraphs and chapter 12 linked; previous validation historical; G03 semantic coverage and render pending",
+    "R5": "Independent review pending"
+  },
+  "gate": "pending",
+  "other_gates": "unchanged",
+  "valuation": "unchanged",
+  "published_edition": "unchanged"
+}
