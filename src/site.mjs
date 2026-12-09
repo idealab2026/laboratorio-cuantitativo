@@ -1,4 +1,4 @@
-import {LIVE_REFRESH_MS, readLiveAttempts, renderLiveSession, sessionToday} from "./live-session.mjs?v=52099683f406";
+import {LIVE_REFRESH_MS, readLiveAttempts, readOperationalClock, renderLiveSession, sessionToday} from "./live-session.mjs?v=8cb61ba27c9d";
 import {renderThesisReport,verifyFullReports,verifyProvisionalReports,renderThesisFramework} from "./thesis-report.mjs?v=41ac38973a60";
 import {verifyFinancialSankeys} from "./financial-sankey.mjs?v=8703c77268d8";
 import {verifyOriginalPaper} from "./original-paper.mjs?v=09d1682e1f33";
@@ -654,24 +654,8 @@ async function refreshOperationalClock(force=false){
     !force&&Date.now()-operationClockChecked<TRADING_REFRESH_MS)return;
  operationClockChecked=Date.now();
  try{
-  operationClockRequest=fetch("./data/operational-clock.json",{cache:"no-store"});
-  const response=await operationClockRequest;
-  if(!response.ok)throw Error("Operational clock not published");
-  const doc=await response.json();
-  if(doc?.schema!=="midas.operational_clock.v1"||
-     doc.mode!=="single_midas_operator_monitor_no_broker"||
-     !doc.slots||typeof doc.slots!=="object"||Array.isArray(doc.slots)||
-     !(doc.session===null||/^\d{4}-\d{2}-\d{2}$/.test(doc.session))||
-     Object.entries(doc.slots).some(([slot,lane])=>
-      !/^IL-\d{3}$/.test(slot)||!lane||
-      !["before_open","source_stale_or_unavailable","exit_only_waiting_preclose","active_no_orders",
-        "partial_data","prices_observed_not_settled","native_forward_settled",
-        "opening_window_missed"].includes(lane.status)||
-      !Number.isInteger(lane.planned)||lane.planned<0||
-      !Number.isInteger(lane.observed)||lane.observed<0||
-      !Array.isArray(lane.orders)||lane.orders.length>800))
-   throw Error("Invalid operator journal");
-  operationClock=doc;operationClockError=false;
+  operationClockRequest=readOperationalClock(fetch,operationClock);
+  operationClock=await operationClockRequest;operationClockError=false;
  }catch{operationClockError=true;}
  finally{
   operationClockRequest=null;
@@ -1988,6 +1972,7 @@ document.addEventListener("visibilitychange",()=>{
 setInterval(refreshActiveMonitoring,LIVE_REFRESH_MS);
 setInterval(()=>{void refreshTerminalActivity();},LIVE_REFRESH_MS);
 setInterval(()=>{void refreshLiveSignals();},TRADING_REFRESH_MS);
+setInterval(()=>{void refreshOperationalClock();},TRADING_REFRESH_MS);
 
 function verifyExecutionHistory(doc){
  if(!doc||doc.schema!=="midas_daily_execution_health_v1"||

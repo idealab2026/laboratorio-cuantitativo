@@ -45,6 +45,43 @@ const labelFor = workflow => {
 };
 const dayAfter = day => new Date(Date.parse(day) + dayMs).toISOString().slice(0, 10);
 
+
+/** The allowlisted public operator journal in main is the live source.
+ * Pages publishes the identical file, but only after its full site build.
+ * Choose the freshest valid copy, never invent a control or regress a timestamp.
+ */
+const CLOCK_RAW = "https://raw.githubusercontent.com/" + REPOSITORY + "/main/data/operational-clock.json";
+function verifyOperationalClock(doc, now) {
+  if(!Number.isFinite(Date.parse(doc?.checked_at_utc))||Date.parse(doc.checked_at_utc)>now||
+     doc?.schema!=="midas.operational_clock.v1"||
+     doc.mode!=="single_midas_operator_monitor_no_broker"||
+     !doc.slots||typeof doc.slots!=="object"||Array.isArray(doc.slots)||
+     !(doc.session===null||/^\d{4}-\d{2}-\d{2}$/.test(doc.session))||
+     Object.entries(doc.slots).some(([slot,lane])=>
+      !/^IL-\d{3}$/.test(slot)||!lane||
+      !["before_open","source_stale_or_unavailable","exit_only_waiting_preclose","active_no_orders",
+        "partial_data","prices_observed_not_settled","native_forward_settled",
+        "opening_window_missed"].includes(lane.status)||
+      !Number.isInteger(lane.planned)||lane.planned<0||
+      !Number.isInteger(lane.observed)||lane.observed<0||
+      !Array.isArray(lane.orders)||lane.orders.length>800))
+   throw Error("Invalid operator journal");
+  return doc;
+}
+export async function readOperationalClock(fetcher = fetch, previous = null, now = Date.now()) {
+  const sources = [CLOCK_RAW+"?tick="+Math.floor(now/30000), "./data/operational-clock.json"];
+  const results = await Promise.allSettled(sources.map(async url => {
+    const response = await fetcher(url, {cache:"no-store", credentials:"omit", signal:AbortSignal.timeout(8000)});
+    if(!response.ok)throw Error("Operational clock unavailable");
+    return verifyOperationalClock(await response.json(), now);
+  }));
+  const candidates = results.filter(r=>r.status==="fulfilled").map(r=>r.value);
+  if(!candidates.length)throw Error("No verified public operator journal");
+  if(previous)try{candidates.push(verifyOperationalClock(previous,now));}catch{}
+  candidates.sort((a,b)=>Date.parse(b.checked_at_utc)-Date.parse(a.checked_at_utc));
+  return candidates[0];
+}
+
 export function sessionToday(plan, now = Date.now()) {
   const date = newYorkDate.format(now);
   if (!plan || !datePattern.test(plan.from) || !datePattern.test(plan.through) ||
@@ -581,10 +618,10 @@ export function renderLiveSession(session, live, now = Date.now(), loadingPlan =
   const clockText=clockDoc?
     "Control operativo: "+madrid.format(Date.parse(clockDoc.checked_at_utc))+" (Madrid)"+
       (context.clockError?" · última copia; fallo de consulta":session.phase==="open"&&clockAge>=30?" · retrasado":""):
-    "Sin control operativo publicado para esta sesión";
+    context.clockError?"No se pudo consultar el reloj operativo":"Sin control operativo publicado para esta sesión";
   return header+
     '<p class="session-live-freshness" role="status">'+escape(statusText)+' '+escape(clockText)+
-    ' · Actualización cada 3 min. Pulsa una fila para ver sus operaciones de hoy.</p>'+
+    ' · Reloj cada 30 s; motores cada 3 min. Pulsa una fila para ver sus operaciones de hoy.</p>'+
     sessionFrequencyTabs(individual,selectedFrequency)+
     '<div class="session-live-scroll" tabindex="0" role="region" aria-label="Cronología de ejecuciones">' +
     '<div class="session-live-chart"><div class="session-live-sticky">' +

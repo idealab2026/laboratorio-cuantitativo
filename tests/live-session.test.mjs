@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {readLiveAttempts, renderLiveSession, renderOperationalOverview, sessionToday, buildIndividualTimelineRows, sessionFrequency} from "../src/live-session.mjs";
+import {readLiveAttempts, readOperationalClock, renderLiveSession, renderOperationalOverview, sessionToday, buildIndividualTimelineRows, sessionFrequency} from "../src/live-session.mjs";
 
 const date = "2026-11-05";
 const capture = "market_data_xnys.yml";
@@ -357,4 +357,28 @@ test("Weekly contingency sales retain scheduled and recorded dates without intra
  assert.match(html,/no es un fill contemporáneo/);
  assert.doesNotMatch(html,/class="session-live-marker trade"/);
  assert.equal((html.match(/<th scope="row">AAA<\/th>/g)||[]).length,1);
+});
+
+test("The operational clock reads the current public journal without waiting for Pages",async()=>{
+ const now=Date.parse(date+"T14:40:00Z");
+ const doc=stamp=>({schema:"midas.operational_clock.v1",mode:"single_midas_operator_monitor_no_broker",
+  session:date,checked_at_utc:date+"T"+stamp+"Z",
+  slots:{"IL-010":{status:"active_no_orders",planned:0,observed:0,orders:[]}}});
+ const current=doc("14:39:00"),old=doc("13:19:00"),future=doc("14:41:00");
+ const calls=[];
+ const reply=value=>({ok:true,json:async()=>value});
+ const fetcher=async(url,options)=>{
+   calls.push(url);assert.equal(options.cache,"no-store");assert.equal(options.credentials,"omit");
+   return reply(url.startsWith("https://raw.githubusercontent.com/")?current:old);
+ };
+ assert.equal(await readOperationalClock(fetcher,null,now),current);
+ assert.equal(calls.length,2);
+ assert.equal(await readOperationalClock(async url=>reply(url.startsWith("https://")?old:current),null,now),current);
+ assert.equal(await readOperationalClock(async url=>{if(url.startsWith("https://"))throw Error("raw unavailable");return reply(old);},null,now),old);
+ assert.equal(await readOperationalClock(async()=>reply(old),current,now),current);
+ assert.equal(await readOperationalClock(async url=>reply(url.startsWith("https://")?future:old),null,now),old);
+ await assert.rejects(readOperationalClock(async()=>reply({}),null,now),/No verified public operator journal/);
+ const session=sessionToday(plan,now),live={date,status:"ok",checked:now,attempts:[],partial:false};
+ assert.match(renderLiveSession(session,live,now,false,1,{clock:current}),/Control operativo:/);
+ assert.match(renderLiveSession(session,live,now,false,1,{clockError:true}),/No se pudo consultar el reloj operativo/);
 });
