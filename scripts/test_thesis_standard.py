@@ -8,7 +8,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from audit_thesis_standard import Audit, extract_numeric_tokens, sha256_bytes, source_sha256, valuation_snapshot, load_thesis_framework
+from audit_thesis_standard import Audit, extract_numeric_tokens, sha256_bytes, source_sha256, valuation_snapshot, load_thesis_framework, EDITORIAL_VERSION, EDITORIAL_CHECKS, markdown_editorial_errors
 
 
 class ThesisEvidenceContractTests(unittest.TestCase):
@@ -55,6 +55,9 @@ class ThesisEvidenceContractTests(unittest.TestCase):
                 "charts": [{"id": row[0], "section": row[1], "subsection": row[3], "status": "rendered",
                             "web_locator": "#chart-"+row[0], "pdf_locator": "p. 1", "source_refs": ["S"]} for row in framework["charts"]],
             },
+            "editorial_review": {"version": EDITORIAL_VERSION, "reviewer": "reviewer",
+                                 "checks": dict.fromkeys(EDITORIAL_CHECKS, True),
+                                 "evidence": {"web": "research/review-evidence.md#web", "pdf": "research/review-evidence.md#pdf", "visual": "research/review-evidence.md#visual"}},
             "schema_version": 1, "ticker": "EX", "standard_version": "2026-12-08", "report_author": "analyst",
             "source_sha256": source_sha256(self.source), "material_gaps": [],
             "gates": [{"id": f"G0{i}", "status": "approved", "reviewer": "reviewer", "author": "analyst",
@@ -90,6 +93,20 @@ class ThesisEvidenceContractTests(unittest.TestCase):
         result = self.run_audit()
         self.assertTrue(result["passed"], result["errors"])
         self.assertIn("not an automated scientific", result["scope"])
+
+    def test_editorial_review_required(self):
+        del self.quality["editorial_review"]
+        self.assert_rejected("missing current editorial_review")
+
+    def test_visual_check_required(self):
+        self.quality["editorial_review"]["checks"]["visual_review"] = False
+        self.assert_rejected("incomplete editorial checks")
+
+    def test_markdown_table_header_separator(self):
+        self.assertEqual(markdown_editorial_errors("| A | B |\n| --- | --- |\n| uno | dos |"), [])
+        self.assertTrue(markdown_editorial_errors("| A | B |\n| uno | dos |"))
+        self.assertTrue(markdown_editorial_errors("| A | B |\n| --- | --- |\n| uno |"))
+        self.assertEqual(markdown_editorial_errors("| A | B |\n| --- | --- |\n| uno \\| dos | tres |"), [])
 
     def test_fact_without_source_is_rejected(self):
         self.registry["records"][0]["source_refs"] = []

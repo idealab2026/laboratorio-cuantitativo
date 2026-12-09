@@ -17,6 +17,8 @@ import re
 from typing import Any
 
 STANDARD_VERSION = "2026-12-08"
+EDITORIAL_VERSION = "2026-12-08.1"
+EDITORIAL_CHECKS = ("markdown_tables", "figures_visible", "justified_prose", "navy_gold", "responsive_web", "pdf_pagination", "web_pdf_parity", "visual_review")
 VALUATION_FIELDS = (
     "referencePrice", "referenceDate", "targetDate", "bearTarget", "baseTarget",
     "bullTarget", "bearCagr", "baseCagr", "bullCagr", "priceFor15", "currency",
@@ -36,6 +38,49 @@ LEXICAL_MASKS = (
     re.compile(r"\b(?:10[-‑–]?[KQ]|8[-‑–]?K)\b", re.I),
     re.compile(r"\b(?:research|data)/[^\s`)>]+"),
 )
+
+
+def gfm_cells(line: str) -> list[str] | None:
+    line = line.strip()
+    if not line.startswith("|") or not line.endswith("|"):
+        return None
+    cells, cell, i = [], "", 1
+    while i < len(line)-1:
+        ch = line[i]
+        if ch == "\\" and i < len(line)-2 and line[i+1] in ("|", "\\"):
+            i += 1
+            cell += line[i]
+        elif ch == "|":
+            cells.append(cell.strip())
+            cell = ""
+        else:
+            cell += ch
+        i += 1
+    return cells + [cell.strip()]
+
+
+def markdown_editorial_errors(source: str) -> list[str]:
+    """Strict GFM tables, without treating fenced examples as report tables."""
+    lines = source.splitlines()
+    errors, i, fenced = [], 0, False
+    while i < len(lines):
+        if lines[i].lstrip().startswith((chr(96)*3, "~~~")):
+            fenced = not fenced
+            i += 1
+            continue
+        header = None if fenced else gfm_cells(lines[i])
+        if header is None:
+            i += 1
+            continue
+        start = i
+        while i < len(lines) and gfm_cells(lines[i]) is not None:
+            i += 1
+        block = [gfm_cells(line) for line in lines[start:i]]
+        if (len(header) < 2 or len(block) < 3 or len(block[1]) != len(header)
+                or not all(re.fullmatch(r":?-{3,}:?", cell) for cell in block[1])
+                or any(len(row) != len(header) for row in block[2:])):
+            errors.append(f"G05: malformed Markdown table at line {start+1}")
+    return errors
 
 
 def load_thesis_framework() -> dict[str, Any]:
@@ -344,6 +389,13 @@ class Audit:
         if not isinstance(layout, list) or any(not isinstance(item, list) or len(item) != 2 or not isinstance(item[1], str) or not item[1].strip() for item in layout) or [item[0] for item in layout] != expected[1:]:
             self.fail(ticker, "G05: current source chapter anchors absent or out of order")
             return
+        for error in markdown_editorial_errors(report["source_text"]):
+            self.fail(ticker, error)
+        figures = report.get("framework_figures", {})
+        image_paths = re.findall(r"^!\[[^\]]+\]\((figures/[A-Za-z0-9_.-]+\.svg)\)$", report["source_text"], re.M)
+        for path in image_paths:
+            if not isinstance(figures, dict) or not isinstance(figures.get(path), str) or not figures[path].lstrip().startswith("<svg") or not figures[path].rstrip().endswith("</svg>"):
+                self.fail(ticker, "G05: missing embedded figure asset " + path)
         lines = report["source_text"].splitlines()
         bounds = [0]
         for _, anchor in layout:
@@ -415,6 +467,25 @@ class Audit:
             if quality.get(key) != expected:
                 self.fail(ticker, f"quality review {key} mismatch")
         self.framework_coverage(ticker, quality.get("framework_coverage"))
+        editorial = quality.get("editorial_review")
+        if not isinstance(editorial, dict) or editorial.get("version") != EDITORIAL_VERSION:
+            self.fail(ticker, "G05: missing current editorial_review")
+        else:
+            reviewer = editorial.get("reviewer")
+            if not _nonempty(reviewer) or str(reviewer).strip().casefold() == str(quality.get("report_author")).strip().casefold():
+                self.fail(ticker, "G05: editorial visual reviewer must be independent")
+            checks = editorial.get("checks")
+            if not isinstance(checks, dict) or any(checks.get(key) is not True for key in EDITORIAL_CHECKS):
+                self.fail(ticker, "G05: incomplete editorial checks")
+            evidence = editorial.get("evidence")
+            if not isinstance(evidence, dict) or any(not _nonempty(evidence.get(key)) for key in ("web", "pdf", "visual")):
+                self.fail(ticker, "G05: missing editorial web/PDF/visual evidence")
+            else:
+                for locator in evidence.values():
+                    if not _nonempty(locator):
+                        self.fail(ticker, "G05: empty editorial evidence locator")
+                    elif not re.fullmatch(r"https://[^\s]+", locator):
+                        self.path(locator.split("#", 1)[0], ticker)
         author = quality.get("report_author")
         if not _nonempty(author):
             self.fail(ticker, "quality review requires report_author")

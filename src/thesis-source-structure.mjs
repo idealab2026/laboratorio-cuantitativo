@@ -83,6 +83,45 @@ function adobeAuditedSeries(lines,i,ticker){
  return {next:i+rows.length,kind:"matrix",rows:rows.length,html:table(
   "Serie FY2021–FY2025 auditada · QA-09",["Ejercicio","EV (MUSD)","FCF IDC (MUSD)","EV/FCF IDC"],rows)};
 }
+// Current-framework tables use strict GFM. No artificial row/column cap.
+export function markdownPipeCells(line){
+ const t=val(line);if(!t.startsWith("|")||!t.endsWith("|"))return null;
+ const cells=[];let cell="";
+ for(let i=1;i<t.length-1;i++){
+  const ch=t[i];
+  if(ch==="\\"&&i<t.length-2&&(t[i+1]==="|"||t[i+1]==="\\")){cell+=t[++i];continue;}
+  if(ch==="|"){cells.push(cell.trim());cell="";}else cell+=ch;
+ }
+ cells.push(cell.trim());return cells;
+}
+export function gfmTable(lines,i){
+ const heads=markdownPipeCells(lines[i]),rule=markdownPipeCells(lines[i+1]);
+ if(!heads||heads.length<2||!rule||!rule.every(v=>/^:?-{3,}:?$/.test(v)))return null;
+ if(rule.length!==heads.length)throw Error("Tabla Markdown: separador con anchura incorrecta");
+ let j=i+2,rows=[];
+ while(j<lines.length){
+  const cells=markdownPipeCells(lines[j]);if(!cells)break;
+  if(cells.length!==heads.length)throw Error("Tabla Markdown: fila "+(j+1)+" con "+cells.length+" celdas; se esperaban "+heads.length);
+  rows.push(cells);j++;
+ }
+ if(!rows.length)throw Error("Tabla Markdown sin filas de datos");
+ let title="Datos y métricas";
+ for(let k=i-1;k>=Math.max(0,i-8);k--){
+  if(/^####\s+/.test(val(lines[k]))){title=val(lines[k]).replace(/^####\s+/,"");break;}
+  if(markdownPipeCells(lines[k])||/^#{1,3}\s/.test(val(lines[k])))break;
+ }
+ const colNumeric=heads.map((_,k)=>k>0&&rows.some(r=>num(r[k]))&&rows.every(r=>num(r[k])||/^(?:N\/D|N\/M|—|-)?$/.test(r[k])));
+ const make=(indices,caption,extra="")=>'<div class="thesis-source-table-wrap thesis-gfm-table '+extra+'"><table class="thesis-source-table"><caption>'+esc(caption)+'</caption><thead><tr>'+indices.map(k=>'<th scope="col">'+esc(heads[k])+'</th>').join("")+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+indices.map((k,p)=>p===0?'<th scope="row">'+esc(row[k])+'</th>':'<td'+(colNumeric[k]?' class="thesis-numeric"':'')+'>'+esc(row[k])+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';
+ const all=heads.map((_,k)=>k);
+ let html=make(all,title,heads.length>5?"thesis-gfm-wide":"");
+ // Print panels repeat two identifier columns; every original cell survives.
+ if(heads.length>5){
+  const panels=[];for(let k=2;k<heads.length;k+=3)panels.push([0,1,...all.slice(k,k+3)]);
+  html+='<div class="thesis-gfm-print-panels">'+panels.map((ks,k)=>make(ks,title+" · Panel "+(k+1)+"/"+panels.length,"thesis-gfm-print-panel")).join("")+'</div>';
+ }
+ return {next:j,kind:"gfm",rows:rows.length,html};
+}
+
 function pipeTable(lines,i,ticker){
  // The two reviewed HIMS management matrices require 7/8 columns.
  // Do not widen unrelated source tables or infer cells.

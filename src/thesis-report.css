@@ -386,3 +386,35 @@ body.midas-thesis-mode #app{margin-top:26px}
 .thesis-document-format{margin-top:18px;padding-top:12px;border-top:1px solid var(--edge)}
 .thesis-document-format>h3{margin:0;color:var(--ink);font:750 15px/1.5 system-ui,sans-serif}
 .thesis-document-format>h3 small{font-weight:550;color:var(--muted);margin-left:8px}
+
+/* Editorial standard 2026-12-08.1 — consistent navy/gold and complete GFM. */
+.thesis-report{--midas-editorial-navy:#0b2447;--midas-editorial-blue:#193f65;--midas-editorial-gold:#aa8544}
+.thesis-report .thesis-report-section>h2{border-bottom:2px solid var(--midas-editorial-gold)}
+.thesis-report .thesis-source-paragraph,.thesis-report .thesis-report-copy p,.thesis-report .thesis-report-section>p{text-align:justify;text-align-last:left}
+.thesis-report .thesis-source-table thead th{background:var(--midas-editorial-blue);color:#fff;border-bottom:2px solid var(--midas-editorial-gold);text-align:left}
+.thesis-report .thesis-source-table caption{background:#e8eff6;color:#0b2447}
+.thesis-report .thesis-source-table tbody tr:nth-child(even){background:#f5f8fb}
+.thesis-report .thesis-source-table th,.thesis-report .thesis-source-table td{overflow-wrap:anywhere;word-break:normal;vertical-align:top}
+.thesis-report .thesis-source-table td.thesis-numeric{text-align:right;font-variant-numeric:tabular-nums}
+.thesis-report .thesis-gfm-table{max-width:100%;overflow-x:auto;min-width:0}
+.thesis-report .thesis-gfm-table table{min-width:0;table-layout:auto}
+.thesis-report .thesis-gfm-wide table{min-width:900px}
+.thesis-report .thesis-gfm-print-panels{display:none}
+.thesis-report .thesis-framework-figure{margin:18px 0 24px;padding:12px 0;border-bottom:1px solid var(--midas-editorial-gold);min-width:0}
+.thesis-report .thesis-framework-figure img{display:block;width:100%;max-width:100%;height:auto;object-fit:contain}
+.thesis-report .thesis-framework-figure figcaption{font-size:.84rem;line-height:1.55;color:#30465f;text-align:left;padding-top:8px}
+@media print{
+ .thesis-report .thesis-gfm-wide{display:none!important}
+ .thesis-report .thesis-gfm-print-panels{display:block!important}
+ .thesis-report .thesis-gfm-table,.thesis-report .thesis-gfm-table table{overflow:visible!important;min-width:0!important;max-width:100%!important;break-inside:auto!important;page-break-inside:auto!important}
+ .thesis-report .thesis-gfm-table table{table-layout:fixed;font-size:9pt;line-height:1.4}
+ .thesis-report .thesis-gfm-table th,.thesis-report .thesis-gfm-table td{padding:5px 6px;overflow-wrap:anywhere}
+ .thesis-report .thesis-gfm-table thead{display:table-header-group}
+ .thesis-report .thesis-gfm-table tr{break-inside:avoid;page-break-inside:avoid}
+ .thesis-report .thesis-framework-figure{break-inside:avoid;page-break-inside:avoid}
+ .thesis-report .thesis-framework-figure img{max-height:225mm;object-fit:contain}
+ .thesis-report table,.thesis-report figure{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+
+@media screen and (max-width:640px){.thesis-report .thesis-framework-figure{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}.thesis-report .thesis-framework-figure img{min-width:560px;max-width:none}}
+@media print{.thesis-report .thesis-framework-figure{overflow:visible!important}.thesis-report .thesis-framework-figure img{min-width:0!important;max-width:100%!important}}

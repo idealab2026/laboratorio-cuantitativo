@@ -1,4 +1,4 @@
-import {semanticBlock,semanticHeading,semanticParagraph,runningHeader} from "./thesis-source-structure.mjs?v=2225dd4fb602";
+import {gfmTable,semanticBlock,semanticHeading,semanticParagraph,runningHeader} from "./thesis-source-structure.mjs?v=fb41ca63ac4c";
 import {isHistoricalFigure,renderHistoricalFigure} from "./thesis-historical-figures.mjs?v=1d655f03a647";
 import {valuationHorizonYears} from "./public-theses.mjs?v=abb588e74ed9";
 /* Structured public research appendix and explanatory SVG figures.
@@ -236,7 +236,7 @@ export function renderFocusList(value,label){
 }
 
 function dataParagraph(text){return semanticParagraph(text);}
-export function renderCanonicalSource(source,record=null){
+export function renderCanonicalSource(source,record=null,frameworkFigures=null){
  if(!source)return '<p class="thesis-report-muted">El informe ejecutivo íntegro no está disponible en la edición pública. Esta vista conserva exclusivamente las hipótesis documentadas.</p>';
  const lines=sanitizeLines(String(source).normalize("NFC"));
  const firstPageCover=/^MIDAS\s*\|\s*CAT\s*\|/i.test(lines[0]||"");
@@ -248,9 +248,18 @@ export function renderCanonicalSource(source,record=null){
    out.push('<p class="thesis-source-frontmatter'+(i===1?' thesis-source-cover-title':'')+'">'+esc(t)+'</p>');
    i++;continue;
   }
+  // Resolve only exact versioned local assets. A data URI isolates SVG markup
+  // as an image and makes Chromium/PDF independent of remote image servers.
+  const image=t.match(/^!\[([^\]]+)\]\((figures\/[A-Za-z0-9_.-]+\.svg)\)$/);
+  if(image&&frameworkFigures!==null){
+   const svg=frameworkFigures?.[image[2]];
+   if(typeof svg!=="string"||!/^<svg[\s>]/.test(svg.trim())||!/<\/svg>\s*$/.test(svg))throw Error("Figura local no incorporada: "+image[2]);
+   closeList();out.push('<figure class="thesis-framework-figure"><img src="data:image/svg+xml,'+esc(encodeURIComponent(svg))+'" alt="'+esc(image[1])+'"><figcaption>'+esc(image[1])+'</figcaption></figure>');i++;continue;
+  }
+  if(frameworkFigures!==null&&/^####\s+/.test(t)){closeList();out.push('<h4 class="thesis-source-subheading">'+esc(t.replace(/^####\s+/,""))+'</h4>');i++;continue;}
   const structured=structuredRun(lines,i);
   if(structured){closeList();out.push(structured.html);i=structured.next;continue;}
-  const semantic=record?.ticker?semanticBlock(lines,i,record.ticker):null;
+  const semantic=record?.ticker?((frameworkFigures!==null?gfmTable(lines,i):null)||semanticBlock(lines,i,record.ticker)):null;
   if(semantic){closeList();out.push(semantic.html);i=semantic.next;continue;}
   const tab=scenarioTable(lines,i)||keyValueTable(lines,i);
   if(tab){closeList();out.push(tab.html);i=tab.next;continue;}
@@ -265,7 +274,7 @@ export function renderCanonicalSource(source,record=null){
   let paragraph=t,lastLine=t;
   while(i+1<lines.length){
     const next=lines[i+1];
-    if(!next||decoration(next)||heading(next)||semanticHeading(next,record?.ticker||"")||runningHeader(next,record?.ticker)||(record?.ticker&&semanticBlock(lines,i+1,record.ticker))||figure(next)||(record?.ticker&&isHistoricalFigure(next))||bullet(next)||startsScenario(lines,i+1)||next==="Parámetro"||/^Hurdle anual\b|^Entrada USD\b/iu.test(next))break;
+    if(!next||(frameworkFigures!==null&&/^####\s+|^!\[/.test(next))||decoration(next)||heading(next)||semanticHeading(next,record?.ticker||"")||runningHeader(next,record?.ticker)||(record?.ticker&&((frameworkFigures!==null?gfmTable(lines,i+1):null)||semanticBlock(lines,i+1,record.ticker)))||figure(next)||(record?.ticker&&isHistoricalFigure(next))||bullet(next)||startsScenario(lines,i+1)||next==="Parámetro"||/^Hurdle anual\b|^Entrada USD\b/iu.test(next))break;
     // Merge hard-wrapped PDF lines to the next sentence boundary, not an
     // arbitrary number of characters; leave pre-formatted long lines alone.
     if(lastLine.includes("Referencia externa omitida en edición pública")||next.includes("Referencia externa omitida en edición pública"))break;
