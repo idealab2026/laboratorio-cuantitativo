@@ -79,8 +79,8 @@ def build(forecast=None, ledger=None, bootstrap=None):
     else:
         lines += ["> Campaña preparada, todavía sin forecast ni bootstrap disponible.", ""]
 
-    lines += ["## Progreso", "",
-              "| Modelo | Función | Estado | NAV | Retorno acumulado | Posiciones/órdenes | Trades cerrados |",
+    lines += ["## Histórico de liquidación diferida (archivado; no operativo)", "",
+              "| Modelo | Función | Estado | NAV | Retorno acumulado | Instrucciones históricas (no ejecutables) | Trades cerrados |",
               "| --- | --- | --- | ---: | ---: | ---: | ---: |"]
 
     for key in ORDER:
@@ -91,7 +91,7 @@ def build(forecast=None, ledger=None, bootstrap=None):
             first = float(book["equity"][0]["nav"]) if book.get("equity") else nav
             ret = 100 * (nav / first - 1) if first else 0.0
             lines.append(
-                f"| **{label}** | {desc} | forward | {nav:,.2f} USD | {ret:.3f}% | "
+                f"| **{label}** | {desc} | archivo diferido | {nav:,.2f} USD | {ret:.3f}% | "
                 f"{len(book.get('pending', []))} | {len(book.get('trades', []))} |"
             )
         elif bootstrap and key in bootstrap.get("strategies", {}):
@@ -184,12 +184,14 @@ def build(forecast=None, ledger=None, bootstrap=None):
         "- **Predicción ≠ rentabilidad realizada.**",
         "- La validación cronológica sirve para diagnóstico; no se suma al track record demo.",
         "- El bootstrap está excluido del forward y fue generado antes de activar el sizing fraccionado; no se reescribe retrospectivamente.",
-        "- Cuando exista ledger forward, el NAV y los trades cerrados de cada experto se acumularán aquí.",
+        "- Desde el 08/12/2026, la liquidación diferida queda archivada; sus instrucciones no se ejecutan y su NAV no se actualiza.",
+        "- La competición vigente usa exclusivamente el libro diario con cotizaciones observadas en la ventana operativa.",
         "- SPY y RSP son referencias, no modelos.",
         "",
         "## Fuentes", "",
         "- weekly_ml_state/forecasts/: forecasts forward inmutables.",
-        "- weekly_ml_state/ledger.json: NAV, órdenes y trades forward.",
+        "- weekly_ml_state/ledger.json: archivo inmutable de liquidación diferida.",
+        "- weekly_ml_daily_state/ledger.json: libro paper vigente, con ejecución contemporánea.",
         "- weekly_ml_bootstrap_state/: bootstrap técnico inicial.",
         "- strategy_state/dashboard.md: comparador global de todas las estrategias MIDAS.",
         "",

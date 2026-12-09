@@ -382,7 +382,7 @@ test("Previously reviewed 26 companies retain independent market closes; HIMS ca
  const hims=records.get("HIMS");
  assert.ok(hims);
  assert.equal(hims.market,"NYSE");
- assert.match(hims.thesisStatus,/QA11/);assert.match(hims.classification,/ESPERAR/);
+ assert.match(hims.thesisStatus,/QA12.*CERTIFICACIÓN PENDIENTE/);assert.match(hims.valuationStatus,/QA11/);assert.match(hims.classification,/ESPERAR/);
  const approvedHims={referencePrice:14.87,bearCagr:-36.06595228381334,baseCagr:-1.5098427081898236,bullCagr:25.16338513219025,bearTarget:1.5372492262158297,baseTarget:13.765475921153598,bullTarget:46.43403937520034,priceFor15:6.77417903921769};
  for(const [field,value] of Object.entries(approvedHims))assert.equal(hims[field],value,field);
  assert.equal(hims.referenceDate,"2026-12-04");

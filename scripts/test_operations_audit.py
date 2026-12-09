@@ -1,7 +1,7 @@
 """Offline regression for the audited operations evidence exporter."""
 import unittest
 from collections import Counter
-from build_operations_audit import MODELLED_EXIT_BASES, build, normalize_ledger, rule_reason, price_history, pending_signals, live_book, buy_the_dip_monitor, buy_dip_universe, read
+from build_operations_audit import MODELLED_EXIT_BASES, build, normalize_ledger, rule_reason, price_history, pending_signals, live_book, buy_the_dip_monitor, buy_dip_universe, classic_open_incidents, read
 
 class OperationsAuditTests(unittest.TestCase):
     @classmethod
@@ -153,6 +153,37 @@ class OperationsAuditTests(unittest.TestCase):
         self.assertEqual(track["pause_date"], "2026-11-06")
         self.assertEqual(track["pause_reason"], "unreconciled_session")
 
+    def test_classic_rejected_orders_are_exported_before_daily_nav_without_fabricated_fills(self):
+        day = "2026-12-08"
+        stamp = day + "T14:34:23Z"
+        marker = {"session": day, "mode": "forward_observed_paper",
+                  "recorded_at_utc": stamp, "fills_count": 1, "fill_tickers": ["FILLED"]}
+        rejection = {"date": day, "type": "unfilled", "ticker": "INCY", "side": "buy",
+                     "reason": "insufficient_cash", "required_cash": 16310.085428932225,
+                     "available_cash": 15444.354531701549, "minimum_notional": 10}
+        book = {
+            "equity": [{"date": "2026-12-07", "nav": 100000}],
+            "positions": {}, "pending": {},
+            "forward_executions": {"IL-012:" + day + ":open:classic_forward_v1": marker},
+            "events": [rejection, dict(rejection, date="2026-12-04"), dict(rejection, ticker="FILLED"),
+                       dict(rejection, ticker="INVALID", required_cash=1),
+                       dict(rejection, ticker="ZERO", available_cash=0),
+                       {"date": day, "type": "unfilled_missing_open_quote", "ticker": "NOQUOTE",
+                        "side": "sell", "reason": "unavailable_observed_quote"}],
+        }
+        incidents = classic_open_incidents(book, "2026-12-07")
+        self.assertEqual([x["ticker"] for x in incidents], ["INCY", "NOQUOTE", "ZERO"])
+        self.assertEqual(incidents[0]["recorded_at_utc"], stamp)
+        self.assertEqual(incidents[0]["available_cash"], rejection["available_cash"])
+        self.assertEqual(incidents[2]["available_cash"], 0)
+        self.assertEqual(classic_open_incidents(book, "2026-12-09"), [])
+        self.assertEqual(classic_open_incidents(dict(book, forward_executions={}), "2026-12-07"), [])
+        track = live_book({"label": "Classic", "currency": "USD"}, book,
+                          "classic_sp500_state/ledger.json", {}, key="genetic_frozen")
+        self.assertEqual(track["session"], "2026-12-07")
+        self.assertEqual(track["order_incidents"], incidents)
+        self.assertEqual(track["executions"], [])
+
     def test_live_feed_covers_active_tracks_and_uses_dated_fills(self):
         signal_tracks = {}
         audit = build(signal_tracks)
@@ -237,6 +268,29 @@ class OperationsAuditTests(unittest.TestCase):
         self.assertEqual(b["price_basis"], "book_fill")
         original = normalize_ledger(historical, "classic_sp500_state/ledger.json")
         self.assertEqual(original["2026-11-13"][0]["price_basis"], "book_fill")
+
+    def test_weekly_contingency_is_auditable_and_not_an_observed_fill(self):
+        day = "2026-12-11"
+        receipt = {"policy": "weekly_exit_contingency_v1", "scheduled_session": day,
+                   "recorded_at_utc": "2026-12-11T23:30:00+00:00",
+                   "raw_close": 110., "source": "verified_common_raw_close",
+                   "bar_sha256": "a"*64}
+        event = {"date": day, "ticker": "AAA", "type": "sell",
+                 "shares": 2., "price": 109.945, "fee": .21989,
+                 "signal_date": "2026-12-04", "execution": "simulated_week_close",
+                 "contingency": receipt}
+        book = {"events": [event], "trades": [], "positions": {}, "pending": [],
+                "equity": [{"date": day, "nav": 100000}]}
+        action = normalize_ledger(book, "weekly_ml_daily_state/ledger.json")[day][0]
+        self.assertEqual(action["price_basis"], "historical_week_close_proxy")
+        self.assertEqual(action["contingency"], receipt)
+        self.assertIn("Contingencia", action["reason"])
+        self.assertIn("No es un fill contemporáneo", action["reason"])
+        track = live_book({"label": "Weekly ML", "currency": "USD"}, book,
+                          "weekly_ml_daily_state/ledger.json", {}, key="lgbm_return")
+        self.assertEqual(track["executions"][0]["contingency"], receipt)
+        self.assertEqual(track["executions"][0]["quantity"], 2.)
+        self.assertEqual(track["executions"][0]["fee"], .21989)
 
     def test_friday_week_close_proxies_are_not_counted_as_verified_fills(self):
         # Official 2026-11-13 paper history includes 34 retrospectively

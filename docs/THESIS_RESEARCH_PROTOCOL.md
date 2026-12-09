@@ -1,0 +1,133 @@
+# MIDAS · protocolo institucional de investigación de empresas
+
+Versión: 2026-12-08. Ámbito: tesis fundamentales publicadas por MIDAS / IDEA LAB. Redacción institucional original. Este protocolo gobierna el trabajo en `idealab2026/laboratorio-cuantitativo` junto con `THESIS_REPORT_STANDARD.md` y `THESIS_ARTIFACT_TEMPLATE.md`.
+
+## 1. Qué acredita una tesis
+
+Una tesis explica un negocio, una oportunidad bursátil y las condiciones bajo las cuales su valoración podría cumplirse o fallar. No se acredita por extensión, por número de archivos ni por reproducir aritméticamente un precio. Debe demostrar cobertura de los asuntos materiales, procedencia de los hechos, coherencia económica de las hipótesis, cálculos reproducibles y una publicación que conserve todo ello.
+
+Los datos observados, las declaraciones de la dirección, las hipótesis del analista y los resultados de cálculo son categorías diferentes. Deben reconocerse como tales en el informe. Un supuesto razonado puede ser útil sin estar probado; una fórmula correcta no prueba el supuesto al que se aplica.
+
+## 2. Gobierno, fuentes y continuidad
+
+El método y la publicación institucional viven en este repositorio. Drive conserva originales y corpus de investigación por empresa cuando estén disponibles. El trabajo privado puede mantener actas, copias, exploraciones y controles internos, pero una tesis pública no puede depender de una consulta privada para justificar sus cifras.
+
+Antes de investigar, localizar la tesis vigente, sus modelos y versiones anteriores. Preparar un registro de afirmaciones históricas que identifique qué se conserva, cambia, invalida o continúa sin verificar. No repetir toda la investigación cuando existe evidencia reutilizable. La revisión de un resultado nuevo, un comentario externo o un error material puede reabrir solo las puertas afectadas y las posteriores.
+
+Identificar de forma inequívoca:
+
+| Campo | Contenido necesario |
+|---|---|
+| Empresa e instrumento | Nombre legal, ticker, mercado y clase de acciones |
+| Corte | Fecha de investigación y último período financiero publicado |
+| Modelo | Año base estimado o realizado, horizonte, método y versión |
+| Convenciones | Moneda, unidad, calendario fiscal, split y acciones básicas/diluidas |
+| Referencia bursátil | Precio, fecha, fuente y ajuste pertinente |
+| Evidencia | Fuentes primarias identificadas y fechas de acceso |
+
+El precio de referencia de la tesis y la última cotización de seguimiento son objetos distintos. Actualizar una cotización no recalcula silenciosamente los CAGR de un modelo histórico.
+
+### Jerarquía documental
+
+Preferir estados oficiales y documentos del regulador; después relaciones con inversores, comunicados, llamadas de resultados, documentación contractual y de producto. Las fuentes secundarias sirven para localizar o cuestionar afirmaciones. Una publicación en redes sociales es una señal a investigar, no una prueba financiera.
+
+Leer primero los originales archivados en el corpus. Las actualizaciones autorizadas se contrastan con sus fuentes oficiales y se incorporan al índice con fecha y localizador. Una captura, resultado de buscador o resumen no sustituye el documento que contiene el dato. Si falta evidencia, registrar la laguna y su materialidad. No inventar una precisión que la fuente no ofrece.
+
+## 3. Cinco puertas secuenciales e independientes
+
+El analista produce un candidato; otro revisor comprueba el contenido y registra un dictamen sobre una versión exacta. La investigación puede avanzar en paralelo, pero la ratificación y la promoción siguen el orden G01 → G02 → G03 → G04 → G05. Los revisores deben poder acceder a la evidencia, reproducir los cálculos materiales y cuestionar las hipótesis, no limitarse a aceptar el resumen del autor.
+
+Cada dictamen incluye alcance, versión del informe/modelo, fuentes consultadas, comprobaciones realizadas, hallazgos, reservas, estado y motivo de la decisión. Estados de puerta: pendiente; rechazada; aprobada con reservas delimitadas; aprobada. Una reserva no dispensa de una omisión material sin explicar por qué su resolución es compatible con el dictamen.
+
+### G01 · Documentación
+
+Comprobar identidad y corpus suficiente para el negocio analizado: historia anual, trimestres recientes, llamadas relevantes, presentaciones, gobierno y compensación, estructura de capital y contratos materiales. La cobertura se evalúa por relevancia y períodos, no por contar archivos duplicados.
+
+Todo dato publicado tendrá una fuente localizable. Registrar denominación, período, unidad, página, tabla o sección, URL pública y fecha de acceso; conservar hash cuando se archive una copia. Para una serie calculada, conservar además transformación y observaciones de partida. La falta de un documento crítico impide cerrar la puerta; una ausencia no crítica se documenta con su efecto.
+
+### G02 · Negocio, equipo directivo y competencia
+
+Explicar clientes, productos, cobro, recurrencia, segmentos, geografías, precios y volúmenes, adquisición de clientes y uso de capital, distinguiendo lo divulgado de lo inferido. Cada motor material debe conectar una causa observable con ingresos, márgenes, reinversión, financiación o valor por acción.
+
+**Equipo directivo y gobierno son obligatorios:** nombres y cargos actuales con fecha; antigüedad y experiencia verificable; responsabilidades; control accionarial y derechos de voto; compensación e incentivos; dilución; historial de guidance frente a resultados; decisiones de inversión, adquisiciones, recompras y financiación; sucesión y riesgos de gobierno. Comparar incentivos con creación de valor por acción, sin asumir que una participación elevada garantiza buena gestión. Distinguir valor de concesión, remuneración realizada, opciones no ejercidas, participación económica y poder de voto. No fabricar puntuaciones personales ni deducir fraude de una acusación no probada.
+
+**Mercado y competidores son obligatorios:** identificar rivales y sustitutos pertinentes por producto, cliente, geografía y canal; comparar propuesta, distribución, acceso a insumos, precio cuando sea comparable, integración, escala y ventajas demostradas. Separar proveedores, distribuidores y competidores; una empresa puede desempeñar varios papeles. No sumar mercados que se solapan ni confundir ventas del fabricante con ingresos del intermediario. Las cuotas, TAM, márgenes y unit economics solo se cuantifican con una definición y evidencia adecuadas. Cuando no se publiquen, explicar la limitación y qué señal observable permite evaluar la posición competitiva.
+
+Entregables mínimos: mapa causal del negocio, matriz de competidores, evaluación del equipo directivo, historial de guidance, mapa de asignación de capital y registro de drivers/limitaciones. Un apartado genérico que solo enumere sectores o nombres no cumple el requisito.
+
+#### Cobertura mínima explícita, transversal a los trece capítulos
+
+- Marco estratégico: PESTEL y cinco fuerzas de Porter para el entorno externo; Canvas y Sankey de actividad (2.1) para comprender el modelo; MOAT y VRIO para el análisis interno; DAFO y CAME como síntesis que conecte los hallazgos materiales con las hipótesis financieras. Evaluar la estrategia real de la dirección sin atribuirle propuestas del analista. Exigir tabla por directivo (6.1) y tabla por empresa/directivo comparable (6.2) para los rivales materiales, con fuentes, fechas y N/D cuando corresponda. En 9.11 calcular alfa de Jensen, beta y exceso de rentabilidad histórica con benchmark y tasa libre de riesgo compatibles; en 9.12 evaluar la fuente de alfa potencial sin convertir el retorno absoluto en alfa.
+
+Antes de ratificar G02 y volver a comprobar en G04, el revisor deja constancia de la cobertura material de los siguientes puntos. La profundidad se adapta al sector y a la antigüedad de cotización, no se elimina un punto sin explicar su inaplicabilidad o laguna.
+
+- Negocio e ingresos: historia y modelo, crecimiento comparable y adquirido (incluidas aperturas cuando sean materiales), precios frente a volúmenes, mix de productos/geografías, recurrencia, estacionalidad, sensibilidad al ciclo y episodios de deterioro histórico. Diferenciar crecimiento orgánico publicado de estimaciones de analista y conciliar adquisiciones y moneda.
+- Rentabilidad y caja: evolución de márgenes y apalancamiento operativo; causas de contracción relevante; comparación sectorial sobre denominadores compatibles; rentabilidad por segmento si se divulga; conversión de caja, capital circulante, mantenimiento frente a expansión, ROIC y retorno incremental del capital. Analizar deterioros contables materiales e inversiones que no han alcanzado su objetivo.
+- Fortaleza financiera: caja disponible y restringida, deuda neta, apalancamiento, coste y tipo de interés, vencimientos, covenants, finalidad de deuda y capacidad de cubrir obligaciones con caja y flujos. No calcular ratios sin significado económico cuando el denominador sea negativo o inapropiado.
+- Dirección: evaluar ejecutivos y consejo materialmente relevantes, verificando trayectoria, decisiones anteriores, rotación, sucesión, operaciones vinculadas y posibles conflictos. Contrastar registros públicos de sanciones, fraude, litigios o insolvencias de compañías anteriormente gestionadas; distinguir acusación, hecho probado, responsabilidad individual y resultado. Registrar fuentes y límites de búsqueda, no inferir ausencia absoluta de antecedentes. Comparar remuneración anual, valor de participación económica, derechos de voto e incentivos de largo plazo cuando existan datos compatibles; explicitar fecha, precio, acciones y tratamiento de opciones. Evaluar estrategia y ejecución contra resultados.
+- Mercado: definir perímetro y crecimiento histórico/esperado de cada mercado pertinente, concentración, cuotas y su evolución cuando haya evidencia comparable. Separar mercado total, mercado accesible y captura económica de la empresa; no fabricar cuotas de rivales privados. Comparar crecimiento, márgenes, retorno sobre capital, deuda, múltiplos y capacidades de distribución cuando la contabilidad y el período sean comparables. Evaluar durabilidad de intangibles, costes, escala, costes de cambio, efecto red y posibilidad de sustitución o réplica.
+- Riesgos: concentración de clientes y proveedores, regulación, disrupción, litigios, fraude y calidad contable, exposición geográfica y de divisas, incluida hiperinflación si procede. Conectar riesgos con variables del modelo y condiciones verificables de invalidación.
+
+Cada punto debe llevar evidencia localizada, una conclusión condicionada o una declaración de ausencia con efecto sobre la confianza. La etiqueta «no disponible» no acredita automáticamente la cobertura de una cuestión material. Ninguna omisión material puede aprobarse por el mero hecho de aparecer en un índice.
+
+### G03 · Valoración, financiación y trazabilidad numérica
+
+Para cada hipótesis anual, explicar historia, guidance o consenso si existe, criterio causal, rango defendible, valor elegido y sensibilidad. Una extrapolación no se convierte en hecho por figurar en una hoja de cálculo.
+
+El método principal es IDC cuando sea adecuado al sector: flujo normalizado, múltiplo de salida, puente de valor de empresa a capital y valor por acción. Bancos, aseguradoras, REITs u otros sectores con una estructura económica diferente requieren adaptación explícita antes de aplicar fórmulas industriales.
+
+Controles obligatorios:
+
+- Reconstruir ingresos, EBIT, impuestos, amortización, inversión, capital circulante, FCF y financiación con tablas anuales y fórmulas explícitas.
+- Conciliar FCF normalizado IDC, flujo de caja operativo menos inversión en efectivo y FCFF económico, indicando diferencias de definición y alcance.
+- Separar coste de SBC, emisión de acciones, recompra y liquidación de instrumentos. No aplicar dos veces el mismo coste o contabilizar simultáneamente deuda y conversión de una obligación.
+- Cuando sea material, proyectar caja, vencimientos, restricciones, nueva deuda, capital, comisiones y acciones por fecha. Un déficit sin financiación disponible es una trayectoria no financiada; una pérdida total exige una hipótesis específica sobre reestructuración y recuperación del accionista.
+- Mostrar los datos históricos de múltiplos sobre denominadores homogéneos, observaciones válidas y excluidas, dispersión y limitaciones. Las anclas estadísticas son una referencia, no probabilidades ni escenarios completos. Una muestra de dos años no permite fingir calibración robusta.
+- Contrastar pares realmente comparables. Si no existen datos homogéneos, documentar una excepción limitada y sostener el juicio económico; no rellenar comparables ficticios.
+- Justificar cada ajuste desde el ancla histórica o sectorial hasta el múltiplo terminal; no retrocalcularlo desde el precio deseado. Separar sensibilidad del múltiplo y escenarios operativos completos.
+- Contrastar con descuento de flujos u otro control independiente. Comparar métodos en la misma fecha y con caja/deuda/acciones coherentes; no promediar precios presentes y futuros. Una discrepancia material permanece visible.
+- Reproducir resultados con precisión completa y redondeo de presentación separado. Comprobar moneda, unidad, fiscalidad, split, acciones, fecha y horizonte efectivo.
+
+Fórmulas mínimas, adaptadas a la convención explícita del modelo:
+
+`Ingresos_t = Ingresos_(t−1) × (1 + crecimiento_t)`
+
+`EBIT_t = Ingresos_t × margen_EBIT_t`
+
+`Valor_capital = Valor_empresa + caja_excedentaria − deuda − otros_derechos_prioritarios`
+
+`Precio_objetivo = Valor_capital / acciones_compatibles_con_el_escenario`
+
+`CAGR = (Precio_objetivo / precio_referencia)^(1/N) − 1`
+
+`Precio_para_r = Precio_objetivo_base / (1 + r)^N`
+
+Definir `N` mediante las fechas y la convención temporal; no imponer cinco años exactos cuando el intervalo sea distinto. Explicar dividendos y distribuciones si forman parte del retorno. Los cálculos de capitalización y descuento no sustituyen un modelo de caja si hay restricciones de liquidez.
+
+Todos los resultados públicos deben formar parte de un modelo o registro reproducible accesible públicamente. Incluye inputs y cálculos intermedios suficientes, no solo el target final. Cada número del informe debe quedar clasificado y localizado conforme al estándar editorial.
+
+### G04 · Revisión adversarial y omisiones
+
+Un revisor independiente intenta refutar la tesis: comprueba omisiones de productos, competidores, directivos, riesgos, contratos y capital; contrasta afirmaciones antiguas; busca doble conteo, mezcla de períodos, comparables sesgados y supuestos que sostengan artificialmente el resultado. Revisa expresamente las diferencias entre valoración principal y controles, la viabilidad financiera y las reservas de las puertas anteriores.
+
+Clasificar cada hallazgo como material pendiente, limitación explícita de seguimiento, no material con motivo o ya cubierto. Una omisión material sin resolver impide certificar completitud. La falta de datos privados que la empresa no publica no exige inventarlos: puede resolverse mediante una limitación transparente, un rango o una conclusión más restringida si el juicio resultante es defendible.
+
+### G05 · Informe y publicación
+
+Comprobar los trece capítulos fijos y sus subepígrafes, todas las tablas con las columnas mínimas, las gráficas y su ubicación exacta conforme a Metodología, contenido sustantivo, legibilidad, fuentes, registro numérico íntegro, modelo reproducible público y equivalencia de web/PDF. Auditar todas las apariciones de cifras, incluidos gráficos y destacados, contra el registro de evidencia y cálculo. No basta verificar los tres precios objetivo.
+
+Revisar el documento renderizado completo, sus tablas, fórmulas, escalas, cortes, enlaces y advertencias. El dictamen identifica los archivos aprobados. Tras publicar con la autorización aplicable, comprobar los bytes/datos servidos y la navegación del lector. Un despliegue exitoso no sustituye esa comprobación.
+
+## 4. Estados y revisiones
+
+La investigación iniciada, una valoración reproducible, la ratificación de cinco puertas y una publicación verificada son estados distintos. Toda etiqueta debe indicar versión, fecha y reservas. Completa no significa compra, acierto futuro ni ausencia de incertidumbre.
+
+Una tesis histórica conserva su fecha y su auditoría anterior. Al adoptar este estándar, evaluar de nuevo su cobertura: pendiente de evaluar, con lagunas o conforme a la nueva versión. Un encabezado añadido, un campo booleano o un test de estructura no certifican contenido. Cuando falte un capítulo, conservar el epígrafe con una explicación visible y el estado pendiente; no otorgar cumplimiento nuevo por herencia.
+
+Reabrir G02 si aparece una omisión material de dirección o competencia; G03 si faltan cálculos o cambia una hipótesis decisiva; G04 y G05 cuando el cambio afecte sus conclusiones o la entrega. Conservar actas previas como historia, sin reescribir lo que se conocía entonces.
+
+## 5. Qué puede automatizarse
+
+Un validador puede comprobar IDs y orden de capítulos, campos requeridos, existencia de fuentes y fórmulas, integridad de referencias, unidades, reproducción de resultados, tolerancias de redondeo y correspondencia de tablas/gráficas. No puede decidir por sí solo si un competidor es pertinente, una directiva ejecuta bien o una hipótesis es económicamente razonable.
+
+El contrato de validación descrito debe implementarse y probarse en código. Hasta que exista esa evidencia, se trata de un requisito metodológico y una revisión manual; no afirmar que un bloqueo automático está operativo por haber escrito estas reglas.

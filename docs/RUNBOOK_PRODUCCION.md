@@ -334,3 +334,56 @@ Una señal de indicador o un objetivo de cartera no es todavía una compra finan
 Revisión por familia: Weekly ML y TimesFM operan ciclos con cartera previa liquidada y fracciones del NAV; AHP abre un ciclo nuevo con pesos acotados al capital disponible. Capital Cycle y Buy The Dip validan pesos, venden reducciones primero y limitan cada compra al efectivo neto disponible. El genético original dimensiona con el mínimo de su peso objetivo y el 95 % de la caja restante. GS valida exposición bruta (90 %) y caja final en un rebalanceo atómico; Debate Alpha liquida primero y asigna desde la caja liberada. No se impone el tamaño completo de los clásicos a estas políticas distintas. Los objetivos de rotación y las compras dependientes de ventas no son garantías de ejecución.
 
 El diagnóstico público de efectivo se extrae de eventos del libro, separados de las compraventas registradas. Una comprobación de financiación no acredita un precio ni una operación.
+
+
+## Política de ejecución paper contemporánea — decisión 08/12/2026
+
+La ejecución paper contemporánea es la regla de la competición activa. Las
+señales deben quedar fijadas antes de su ventana de ejecución y los fills paper
+se registran con cotizaciones verificadas disponibles en esa ventana, incluyendo
+costes, hora y trazabilidad. No se inventan fills observados a posteriori.
+La excepción de contingencia para ventas obligatorias se especifica abajo.
+
+Se retiran de la competición activa las nueve carteras Weekly ML de liquidación
+diferida (IL-028 a IL-036). Su ledger `weekly_ml_state/ledger.json` queda
+congelado en su último cierre publicado (04/12/2026). Las instrucciones todavía
+pendientes en dicho archivo se conservan como evidencia y quedan sin efecto
+operativo. No se transfieren operaciones, NAV ni rentabilidad a otros libros.
+
+El workflow semanal conserva el entrenamiento, los forecasts congelados y su
+evaluación diagnóstica. No modifica el ledger de liquidación diferida. Las nueve
+carteras IL-019 a IL-027 conservan su propio ledger y su ejecución paper observada.
+El uso de OHLC para entrenamiento, evaluación y valoración contable de
+posiciones existentes no equivale a simular nuevos fills con información posterior.
+La exclusión de la cohorte diferida no certifica por sí sola el resto de motores;
+cada mecanismo de ejecución debe verificarse por separado.
+
+
+### Excepción controlada de contingencia — 08/12/2026
+
+El objetivo del NAV paper es medir la estrategia, no penalizarla por la falta
+puntual de observación del reloj de GitHub. El cierre semanal obligatorio de
+Weekly ML (IL-019–027) tiene una contingencia en el proceso contable posterior
+al cierre: si todavía quedan posiciones del ciclo vigente y falta su venta
+observada, puede venderlas a la cotización RAW exacta del último día bursátil
+de la semana, con el deslizamiento y la comisión congelados. Se exige el
+snapshot común verificado, una barra válida y volumen positivo para cada
+posición; RSP usa su fuente independiente de fecha exacta. La excepción
+no sustituye ventas ya contabilizadas, no reabre compras fallidas ni revisa
+señales, precios límite, efectivo insuficiente u otros rechazos económicos.
+Posiciones de otros ciclos, libros suspendidos, datos ausentes y operaciones
+corporativas sin reconciliación permanecen excluidos de este automatismo.
+
+Cada venta de contingencia conserva fecha prevista, fecha real de registro,
+precio RAW, hash de barra/snapshot y motivo. Se contabiliza como
+`simulated_week_close` con recibo `weekly_exit_contingency_v1`; nunca como
+`observed_preclose_paper`. El NAV de la simulación incluye este resultado y
+la auditoría lo distingue del número de fills observados y de la comparación
+certificada de ejecución. La contingencia no altera ningún modelo, regla de
+selección ni política de riesgo. Una extensión a otros motores necesita un
+adaptador y pruebas propios.
+
+El 08/12/2026 se ejecutaron con cotizaciones observadas las 52 salidas
+pendientes desde el 04/12/2026. Se conservan dichas ventas y sus fechas, sin
+reconstruir ni duplicar el cierre anterior. No se reescriben los dividendos,
+valoraciones ni operaciones históricas.

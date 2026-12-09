@@ -1,0 +1,218 @@
+{
+  "schema": "hims_management_primary_inputs_v1",
+  "status": "author_source_recheck_pending_independent_review",
+  "as_of": "2026-12-08",
+  "units": "as declared per block",
+  "sources": [
+    {
+      "id": "H01",
+      "title": "Hims & Hers — Proxy 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000060/hims-20260428.htm",
+      "locator": "p14 Board Leadership; pp22–24 Security ownership as of2026-04-16, footnote4; pp40–41 Annual incentive bonus; pp43–44 Equity/2025 CEO Performance Option Awards; p48 Summary Compensation Table",
+      "date": "2026-04-28",
+      "retrieved_at": "2026-12-08",
+      "original_id": "M1"
+    },
+    {
+      "id": "H05",
+      "title": "Hims & Hers — Form 8-K, Huberman appointment and agreements",
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000245/hims-20261104.htm",
+      "locator": "Item5.02 paragraphs1–6",
+      "date": "2026-11-09",
+      "retrieved_at": "2026-12-08",
+      "original_id": "M5"
+    },
+    {
+      "id": "H06",
+      "title": "Hims & Hers — Form 10-Q Q3 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/hims-20260930.htm",
+      "locator": "Condensed statements of operations and cash flows; Notes15 and18; Item5 p103 trading arrangements",
+      "date": "2026-11-09",
+      "retrieved_at": "2026-12-08",
+      "original_id": "M6",
+      "period": "2026-09-30",
+      "filing_date": "2026-11-09"
+    },
+    {
+      "id": "H18",
+      "title": "Hims & Hers — Q4/FY2020 results and FY2021 outlook",
+      "url": "https://investors.hims.com/news/news-details/2021/Hims--Hers-Health-Inc.-Reports-Fourth-Quarter-and-Full-Year-2020-Financial-Results/default.aspx",
+      "date": "2021-03-18",
+      "locator": "Financial Outlook, full-year2021; CEO discussion of revised prior forecast",
+      "retrieved_at": "2026-12-08"
+    },
+    {
+      "id": "H19",
+      "title": "Hims & Hers — Q4/FY2021 results and FY2022 outlook",
+      "url": "https://investors.hims.com/news/news-details/2022/Hims--Hers-Health-Inc.-Reports-Fourth-Quarter-and-Full-Year-2021-Financial-Results-and-Provides-First-Quarter-and-Full-Year-2022-Outlook/default.aspx",
+      "date": "2022-02-22",
+      "locator": "Financial Outlook, full-year2022; Adjusted EBITDA reconciliation FY2021",
+      "retrieved_at": "2026-12-08"
+    },
+    {
+      "id": "H20",
+      "title": "Hims & Hers — Q4/FY2022 results and FY2023 outlook",
+      "url": "https://investors.hims.com/news/news-details/2023/Hims--Hers-Health-Inc.-Reports-Record-Fourth-Quarter-and-Full-Year-2022-Financial-Results/default.aspx",
+      "date": "2023-02-27",
+      "locator": "2023 Financial Outlook; Adjusted EBITDA reconciliation FY2022/FY2021",
+      "retrieved_at": "2026-12-08"
+    },
+    {
+      "id": "H21",
+      "title": "Hims & Hers — Q4/FY2023 results and FY2024 outlook",
+      "url": "https://investors.hims.com/news/news-details/2024/Hims--Hers-Health-Inc.-Reports-Fourth-Quarter-and-Full-Year-2023-Financial-Results/",
+      "date": "2024-02-26",
+      "locator": "Financial Outlook, full-year2024; Adjusted EBITDA reconciliation FY2023",
+      "retrieved_at": "2026-12-08"
+    },
+    {
+      "id": "H22",
+      "title": "Hims & Hers — Q4/FY2024 results and FY2025 outlook",
+      "url": "https://investors.hims.com/news/news-details/2025/Hims--Hers-Health-Inc.-Reports-Fourth-Quarter-and-Full-Year-2024-Financial-Results/default.aspx",
+      "date": "2025-02-24",
+      "locator": "Financial Outlook, full-year2025; Net income(loss) to Adjusted EBITDA reconciliation FY2024/FY2023",
+      "retrieved_at": "2026-12-08"
+    },
+    {
+      "id": "H23",
+      "title": "Hims & Hers — Q4/FY2025 results and FY2026 outlook",
+      "url": "https://investors.hims.com/news/news-details/2026/Hims--Hers-Health-Inc--Reports-Fourth-Quarter-and-Full-Year-2025-Financial-Results/default.aspx",
+      "date": "2026-02-23",
+      "locator": "Financial Outlook and footnote1/2 on excluded Eucalyptus and compounded semaglutide; Net income to Adjusted EBITDA reconciliation FY2025",
+      "retrieved_at": "2026-12-08"
+    },
+    {
+      "id": "H24",
+      "title": "Hims & Hers — Q3/FY2026 results and revised FY2026 outlook",
+      "url": "https://investors.hims.com/news/news-details/2026/Hims--Hers-Health-Inc--Reports-Third-Quarter-2026-Financial-Results/default.aspx",
+      "date": "2026-11-09",
+      "locator": "Financial Outlook, full-year2026 and Q42026",
+      "retrieved_at": "2026-12-08"
+    }
+  ],
+  "compensation": {
+    "source_ref": "H01",
+    "period": "FY2025",
+    "unit": "USD",
+    "salary": 494792,
+    "stock": 10635352,
+    "options": 11000000,
+    "incentive": 585763,
+    "other": 243000,
+    "total": 22958907,
+    "bonus_weight_revenue": 0.6,
+    "bonus_weight_ebitda": 0.4,
+    "bonus_achievement_revenue_pct": 91.54,
+    "bonus_achievement_ebitda_pct": 97
+  },
+  "ownership": {
+    "source_ref": "H01",
+    "date": "2026-04-16",
+    "unit": "shares and votes",
+    "direct_a": 887684,
+    "trust_a": 8640870,
+    "trust_v": 8377623,
+    "issued_a": 222693408,
+    "issued_v": 8377623,
+    "rsu_acquirable": 154991,
+    "options_acquirable": 5709169,
+    "acquirable_days": 60,
+    "vote_control_pct": 87.73,
+    "class_v_votes": 175,
+    "class_a_votes": 1
+  },
+  "huberman": {
+    "source_ref": "H05",
+    "unit": "USD millions annual stated contractual rates",
+    "director_cash": 0.05,
+    "advisory": 3.5,
+    "advertising": 5,
+    "optional_videos": 1,
+    "director_stock": 0.25,
+    "limitations": "Not realized annual expense or exclusively direct individual receipts; optional videos and proration kept separate."
+  },
+  "q3": {
+    "source_ref": "H06",
+    "unit": "USD millions",
+    "revenue_2026": 890.373,
+    "revenue_2025": 598.976,
+    "cost_revenue_2026": 381.174,
+    "cost_revenue_2025": 156.918,
+    "sbc_9m_2026": 143.455,
+    "revenue_9m_2026": 2251.691
+  },
+  "sale_plan": {
+    "source_ref": "H06",
+    "date_adopted": "2026-09-01",
+    "shares": 2836791,
+    "start": "2026-12-15",
+    "end": "2027-09-08",
+    "limitations": "Plan disclosed; not actual sales."
+  },
+  "guidance": [
+    {
+      "year": 2021,
+      "low": -45,
+      "high": -35,
+      "date": "2021-03-18",
+      "actual": -30.079,
+      "guide_ref": "H18",
+      "actual_ref": "H20"
+    },
+    {
+      "year": 2022,
+      "low": -30,
+      "high": -20,
+      "date": "2022-02-22",
+      "actual": -15.779,
+      "guide_ref": "H19",
+      "actual_ref": "H20"
+    },
+    {
+      "year": 2023,
+      "low": 20,
+      "high": 30,
+      "date": "2023-02-27",
+      "actual": 49.515,
+      "guide_ref": "H20",
+      "actual_ref": "H22"
+    },
+    {
+      "year": 2024,
+      "low": 100,
+      "high": 120,
+      "date": "2024-02-26",
+      "actual": 176.873,
+      "guide_ref": "H21",
+      "actual_ref": "H22"
+    },
+    {
+      "year": 2025,
+      "low": 270,
+      "high": 320,
+      "date": "2025-02-24",
+      "actual": 317.984,
+      "guide_ref": "H22",
+      "actual_ref": "H23"
+    }
+  ],
+  "guidance_2026": {
+    "unit": "USD millions",
+    "initial": {
+      "source_ref": "H23",
+      "date": "2026-02-23",
+      "revenue_low": 2700,
+      "revenue_high": 2900,
+      "ebitda_low": 300,
+      "ebitda_high": 375
+    },
+    "revised": {
+      "source_ref": "H24",
+      "date": "2026-11-09",
+      "revenue_low": 3130,
+      "revenue_high": 3150,
+      "ebitda_low": 257,
+      "ebitda_high": 277
+    }
+  }
+}

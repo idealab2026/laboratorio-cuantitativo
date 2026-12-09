@@ -1,0 +1,145 @@
+{
+  "status": "analyst_reconstruction_pending_independent_review",
+  "as_of": "2026-12-08",
+  "units": {
+    "lilly": "USD millions",
+    "novo": "DKK millions",
+    "apple": "USD millions",
+    "netflix": "USD billions",
+    "outputs": "USD billions"
+  },
+  "sources": {
+    "lilly": {
+      "url": "https://lilly.gcs-web.com/news-releases/news-release-details/lilly-reports-third-quarter-2026-financial-results-raises-full",
+      "locator": "Selected Revenue Highlights (Mounjaro, Zepbound); Form 10-Q Q3 2026 for Trulicity; nine months and Q3 ended September 30, 2026",
+      "filing": "https://investor.lilly.com/node/55201/xbrl-viewer"
+    },
+    "novo": {
+      "url": "https://www.sec.gov/Archives/edgar/data/353278/000162828026069805/caq32026.htm",
+      "locator": "Adjusted sales split per therapy, Appendix 6 Sales IFRS reconciliation, and FX average rates for 9M2026"
+    },
+    "apple": {
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/R27.htm",
+      "locator": "Revenue tables, fiscal year ended September 26, 2026"
+    },
+    "netflix": {
+      "url": "https://ir.netflix.net/files/doc_financials/2026/q3/FINAL-Q3-26-Shareholder-Letter.pdf",
+      "locator": "Page 1, October 20 2026, FY2026 guidance"
+    }
+  },
+  "conventions": {
+    "q4": "Set Q4 equal to actual Q3 for each included drug; this is an analyst extrapolation, not management guidance or actual FY2026 sales.",
+    "fx": "DKK per USD 6.43, the nine-month Novo average (643 DKK per 100 USD); also used for projected Q4, not a forecast of the actual Q4 rate.",
+    "scope": "Selected major peptide GLP-1 drugs across indications, not the entire peptide market. Excludes nonpeptide GLP-1 and other manufacturers; manufacturer sales are not HIMS revenue. Components overlap with aggregate.",
+    "comparison": "Apple fiscal-year realized revenue and Netflix annual guidance are not identical reporting periods or categories."
+  },
+  "inputs": {
+    "lilly": {
+      "Mounjaro": {
+        "nine_months": 29328,
+        "q3": 10723
+      },
+      "Zepbound": {
+        "nine_months": 14440,
+        "q3": 5352
+      },
+      "Trulicity": {
+        "nine_months": 3042,
+        "q3": 904
+      }
+    },
+    "novo": {
+      "Wegovy_injection": {
+        "nine_months_adjusted": 58126,
+        "nine_months_reported": 60404,
+        "q3": 20407
+      },
+      "Wegovy_pill": {
+        "nine_months_adjusted": 10868,
+        "nine_months_reported": 10868,
+        "q3": 5394
+      },
+      "Ozempic": {
+        "nine_months_adjusted": 88906,
+        "nine_months_reported": 101561,
+        "q3": 29706
+      },
+      "Rybelsus": {
+        "nine_months_adjusted": 14738,
+        "nine_months_reported": 15281,
+        "q3": 4938
+      },
+      "Saxenda": {
+        "nine_months_adjusted": 1216,
+        "nine_months_reported": 1369,
+        "q3": 345
+      },
+      "Victoza": {
+        "nine_months_adjusted": 620,
+        "nine_months_reported": 3366,
+        "q3": 105
+      }
+    },
+    "dkk_per_usd": 6.43,
+    "apple": {
+      "iPhone": 254098,
+      "Mac": 37929,
+      "iPad": 27929
+    },
+    "netflix_fy_guidance": 51.1
+  },
+  "formulas": {
+    "lilly": "(nine_months + q3)/1000",
+    "novo": "(nine_months_adjusted OR nine_months_reported + q3)/dkk_per_usd/1000; parentheses around the sum",
+    "tirzepatide": "Mounjaro + Zepbound",
+    "semaglutide": "Wegovy_injection + Wegovy_pill + Ozempic + Rybelsus",
+    "liraglutide": "Saxenda + Victoza",
+    "aggregate": "tirzepatide + semaglutide + Trulicity + liraglutide",
+    "netflix_ratio": "aggregate_adjusted / netflix_fy_guidance"
+  },
+  "outputs": {
+    "lilly_by_drug": {
+      "Mounjaro": 40.051,
+      "Zepbound": 19.792,
+      "Trulicity": 3.946
+    },
+    "adjusted": {
+      "by_drug": {
+        "Wegovy_injection": 12.2135303266,
+        "Wegovy_pill": 2.5290824261,
+        "Ozempic": 18.4466562986,
+        "Rybelsus": 3.0600311042,
+        "Saxenda": 0.2427682737,
+        "Victoza": 0.1127527216
+      },
+      "tirzepatide": 59.843,
+      "semaglutide": 36.2493001555,
+      "dulaglutide": 3.946,
+      "liraglutide": 0.3555209953,
+      "aggregate": 100.3938211509,
+      "ratio_to_netflix": 1.9646540343
+    },
+    "reported": {
+      "by_drug": {
+        "Wegovy_injection": 12.567807154,
+        "Wegovy_pill": 2.5290824261,
+        "Ozempic": 20.4147744946,
+        "Rybelsus": 3.1444790047,
+        "Saxenda": 0.266562986,
+        "Victoza": 0.5398133748
+      },
+      "tirzepatide": 59.843,
+      "semaglutide": 38.6561430793,
+      "dulaglutide": 3.946,
+      "liraglutide": 0.8063763608,
+      "aggregate": 103.2515194401,
+      "ratio_to_netflix": 2.0205776798
+    },
+    "apple_usd_bn": {
+      "iPhone": 254.098,
+      "Mac": 37.929,
+      "iPad": 27.929
+    },
+    "netflix_usd_bn": 51.1
+  }
+}

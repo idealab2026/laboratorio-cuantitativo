@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {readLiveAttempts, renderLiveSession, renderOperationalOverview, sessionToday, buildIndividualTimelineRows} from "../src/live-session.mjs";
+import {readLiveAttempts, renderLiveSession, renderOperationalOverview, sessionToday, buildIndividualTimelineRows, sessionFrequency} from "../src/live-session.mjs";
 
 const date = "2026-11-05";
 const capture = "market_data_xnys.yml";
@@ -33,10 +33,10 @@ test("Shared capture success and skipped accounting do not certify an algorithm"
     {total_count: 2, workflow_runs: [run, {...run, id: 8, created_at: date + "T02:00:00Z"}]}});
   const live = await readLiveAttempts(session, fetcher);
   assert.deepEqual(live.attempts.map(a => [a.workflow, a.status]), [[capture, "success"], [classic, "unknown"]]);
-  assert.match(renderLiveSession(session, {date, status:"ok", checked:now, ...live}, now), /0 \/ 1/);
+  assert.match(renderLiveSession(session, {date, status:"ok", checked:now, ...live}, now), /Clásicos S&amp;P 500 · Sin confirmar/);
   job.steps[0].conclusion = "success";
   const verified = await readLiveAttempts(session, fetcher);
-  assert.match(renderLiveSession(session, {date, status:"ok", checked:now, ...verified}, now), /1 \/ 1/);
+  assert.match(renderLiveSession(session, {date, status:"ok", checked:now, ...verified}, now), /Clásicos S&amp;P 500 · Completado/);
 });
 
 test("Unavailable and truncated data show the plan without a fabricated execution count", async () => {
@@ -45,28 +45,23 @@ test("Unavailable and truncated data show the plan without a fabricated executio
   await assert.rejects(readLiveAttempts(session, async () => ({ok:true, json:async () =>
     ({total_count:101, workflow_runs:[]})})), /Incomplete/);
   const html = renderLiveSession(session, {date, status:"error"}, now);
-  assert.match(html, /algoritmos previstos/);
+  assert.match(html, /data-session-algorithm="IL-010"/);
   assert.doesNotMatch(html, /0 \/ 1/);
   assert.match(html, /GitHub no responde/);
 });
 
 
-test("Today's headline explains active cohort versus scheduled and unscheduled strategies", () => {
+test("Today displays only the live chronology, including unscheduled roster rows", () => {
  const now=Date.parse("2026-11-05T14:10:00Z");
  const session=sessionToday(plan,now);
  const sample={date,status:"ok",checked:now,attempts:[],partial:false};
- const html=renderLiveSession(session,sample,now,false,35);
- assert.match(html,/0 \/ 1/);
- assert.match(html,/<strong>35<\/strong> en el catálogo original activo/);
- assert.match(html,/<strong>1<\/strong> con flujo poscierre/);
- assert.match(html,/<strong>34<\/strong> sin flujo poscierre en este calendario/);
- assert.match(html,/class="session-live-cohort"/);
- assert.match(html,/algoritmos del catálogo original con flujos poscierre completados/);
- const withoutRoster=renderLiveSession(session,sample,now,false,null);
- assert.doesNotMatch(withoutRoster,/<strong>35<\/strong> en el catálogo original activo/);
- assert.match(withoutRoster,/comprobando el catálogo activo/);
- const badRoster=renderLiveSession(session,sample,now,false,0);
- assert.doesNotMatch(badRoster,/sin flujo poscierre en este calendario/);
+ const html=renderLiveSession(session,sample,now,false,2,{roster:[
+   {slot:"IL-010",name:"Clásico"},{slot:"IL-028",name:"ML diferido",group:"ML semanal · legado"}]});
+ assert.equal((html.match(/data-session-algorithm="/g)||[]).length,2);
+ assert.match(html,/ML diferido/);
+ assert.match(html,/Sin flujo diario en el calendario/);
+ assert.doesNotMatch(html,/Apertura y seguimiento intradía|Desglose de salidas de precierre|session-live-cohort|session-live-summary/);
+ assert.match(html,/session-live-scroll/);
 });
 
 test("The session count is calculated from the actual slots, not hardcoded at 25", () => {
@@ -75,10 +70,8 @@ test("The session count is calculated from the actual slots, not hardcoded at 25
  const session=sessionToday(many,Date.parse("2026-11-05T14:00:00Z"));
  const now=Date.parse("2026-11-05T14:00:00Z");
  const html=renderLiveSession(session,{date,status:"ok",checked:now,attempts:[],partial:false},now,false,35);
- assert.match(html,/0 \/ 25/);
- assert.match(html,/<strong>35<\/strong> en el catálogo original activo/);
- assert.match(html,/<strong>25<\/strong> con flujo poscierre/);
- assert.match(html,/<strong>10<\/strong> sin flujo poscierre en este calendario/);
+ assert.equal((html.match(/data-session-algorithm="/g)||[]).length,25);
+ assert.doesNotMatch(html,/session-live-cohort|session-live-summary/);
 });
 
 test("Opening orders, observed prices, GS fills and preclose exits are not conflated", () => {
@@ -121,11 +114,11 @@ test("Extra scheduled flows do not inflate original roster or certify validation
  assert.equal(live.attempts[0].status,"unknown");
  const html=renderLiveSession(session,{date,checked:now,status:"ok",...live},now,false,2,
   {roster:[{slot:"IL-010",name:"Clásico"},{slot:"IL-028",name:"ML diferido",group:"ML semanal · legado"}]});
- assert.match(html,/0 \/ 1/);
  assert.match(html,/GS Quant · cierre y señal/);
  assert.match(html,/Debate Alpha · cierre y señal/);
- assert.match(html,/IL-028<\/td><td>ML diferido/);
- assert.match(html,/sin flujo diario en este calendario/);
+ assert.match(html,/data-session-algorithm="IL-028"/);
+ assert.match(html,/ML diferido/);
+ assert.match(html,/Sin flujo diario en el calendario/);
 });
 
 
@@ -208,16 +201,160 @@ test("The timeline keeps the legend with its sticky header and stripes only indi
 });
 
 
-test("Zero fills show actual dated cash rejections, not invented trades or failures",()=>{
+test("Preflight cash discards are distinct from opening fills and older decisions",()=>{
  const now=Date.parse(date+"T14:37:00Z"), session=sessionToday(plan,now);
  const lane={planned:1,observed:1,status:"native_forward_settled",fills_count:0,fills:[],holdings_count:7,orders:[]};
  const clock={schema:"midas.operational_clock.v1",session:date,previous_session:"2026-11-04",
   checked_at_utc:date+"T14:34:00Z",slots:{"IL-010":lane}};
- const tracks={"IL-010":{cash_decisions:[{stage:"execution",date,ticker:"FFIV",reason:"insufficient_cash",required_cash:15000,available_cash:1000},
-   {stage:"execution",date:"2026-11-04",ticker:"OLD",reason:"insufficient_cash"}]}};
+ const tracks={"IL-010":{cash_decisions:[{stage:"preflight",date:"2026-11-04",ticker:"FFIV",reason:"insufficient_cash_preflight",required_cash:15000,available_cash:1000},
+   {stage:"preflight",date:"2026-11-03",ticker:"OLD",reason:"insufficient_cash_preflight"}]}};
  const rows=buildIndividualTimelineRows(session,[],{clock,signals:{tracks}},now);
  const row=rows.find(r=>r.id==="IL-010");
- assert.match(row.activity.text,/1 compras rechazadas · efectivo insuficiente \(FFIV\)/);
- assert.doesNotMatch(row.activity.text,/OLD/);
+ assert.match(row.activity.sub,/1 señales descartadas antes de ordenar/);
+ assert.doesNotMatch(row.activity.sub,/2 señales descartadas/);
  assert.equal(row.fills.length,0);
+});
+
+
+test("Expandable rows show the same session's paper fills, with no synthetic times or duplicate counts",()=>{
+ const now=Date.parse(date+"T14:37:00Z"),session=sessionToday(plan,now);
+ const time=date+"T14:34:00Z";
+ const lane={planned:1,observed:1,status:"native_forward_settled",fills_count:1,holdings_count:0,orders:[],
+  fills:[{ticker:"ABC",side:"buy",observed_at_utc:time,price:25,quantity:4,fee:0.1},
+         {ticker:"OLD",side:"sell",observed_at_utc:"2026-11-04T14:34:00Z",price:30,quantity:1},
+         {ticker:"FUTURE",side:"sell",observed_at_utc:date+"T14:38:00Z",price:30,quantity:1}]};
+ const clock={schema:"midas.operational_clock.v1",session:date,checked_at_utc:time,slots:{"IL-010":lane}};
+ const live={date,checked:now,status:"ok",attempts:[]};
+ const context={clock,signals:{tracks:{"IL-010":{session:date,currency:"USD",executions:[{ticker:"ABC",action:"buy",price:25}]}}}};
+ const html=renderLiveSession(session,live,now,false,1,context);
+ assert.match(html,new RegExp('data-session-detail="'+date+':IL-010"'));
+ assert.match(html,/<summary class="session-live-lane session-row-toggle"/);
+ assert.match(html,/Hora observada \(Madrid\)/);
+ assert.match(html,/Precio \(USD\)/);
+ assert.match(html,/<td>15:34<\/td><th scope="row">ABC<\/th>/);
+ assert.match(html,/<td>4<\/td><td>25<\/td><td>100<\/td>/);
+ assert.equal((html.match(/<th scope="row">ABC<\/th>/g)||[]).length,1);
+ assert.doesNotMatch(html,/\bOLD\b|\bFUTURE\b/);
+ const datedOnly=renderLiveSession(session,live,now,false,1,{...context,clock:null});
+ assert.match(datedOnly,/Diario de la sesión · sin hora individual publicada/);
+ assert.match(datedOnly,/<td>N\/D<\/td><th scope="row">ABC<\/th>/);
+ assert.doesNotMatch(datedOnly,/class="session-live-marker trade"/);
+ const stale=renderLiveSession(session,live,now,false,1,{...context,clock:null,signals:{tracks:{
+  "IL-010":{session:"2026-11-04",currency:"USD",executions:[{ticker:"OLD",action:"buy",price:25}]}}}});
+ assert.doesNotMatch(stale,/scope="row">OLD/);
+ assert.match(stale,/No equivale a cero operaciones/);
+ const empty=renderLiveSession(session,live,now,false,1,{clock:{...clock,slots:{
+  "IL-010":{...lane,fills_count:0,fills:[]}}}});
+ assert.match(empty,/No hay compras ni ventas registradas/);
+});
+
+test("Today's panel excludes the legacy signals block and retains expanded rows across both render paths",async()=>{
+ const {readFileSync}=await import("node:fs");
+ const site=readFileSync(new URL("../src/site.mjs",import.meta.url),"utf8");
+ const monitoring=site.slice(site.indexOf("function monitoring(){"),site.indexOf("function syntheticMonitoring(){"));
+ assert.doesNotMatch(monitoring,/liveSignalsPanel\(|Abrir Sala de trading para filtrar las señales/);
+ assert.match(monitoring,/monitoring-live-status/);
+ assert.match(site,/savedLive\.open\.has\(d\.dataset\.sessionDetail\)/);
+ assert.match(site,/openDetails\.has\(details\.dataset\.sessionDetail\)/);
+});
+
+
+test("Session tabs classify the active portfolio catalogue by signal cadence, not accounting cadence",async()=>{
+ const {readFileSync}=await import("node:fs");
+ const {strategyCompetitionPhase}=await import("../src/competition-roster.mjs");
+ const roster=JSON.parse(readFileSync(new URL("../data/competition-roster.json",import.meta.url),"utf8"))
+  .entries.filter(e=>strategyCompetitionPhase(e.slot)==="active");
+ const gs=["GS-01","GS-02","GS-03","GS-04","GS-05","GS-SPY"];
+ const ids=[...roster.map(e=>e.slot),...gs,"IL-R002"];
+ assert.equal(ids.length,33);
+ assert.deepEqual(ids.filter(id=>sessionFrequency(id)==="daily"),
+  ["IL-010","IL-011","IL-012","IL-013","IL-014","IL-015","IL-016","IL-017","IL-018","IL-042","IL-043","IL-044",...gs]);
+ assert.deepEqual(ids.filter(id=>sessionFrequency(id)==="weekly"),
+  ["IL-019","IL-020","IL-021","IL-022","IL-023","IL-024","IL-025","IL-026","IL-027","IL-037","IL-040","IL-041","IL-R002"]);
+ assert.deepEqual(ids.filter(id=>sessionFrequency(id)==="other"),["IL-038","IL-039"]);
+ const now=Date.parse(date+"T14:37:00Z");
+ const session=sessionToday(plan,now),live={date,status:"ok",checked:now,attempts:[],partial:false};
+ const context={roster,gs:{books:Object.fromEntries(gs.map(id=>[id,{name:id}]))},debate:{last_session:date}};
+ for(const frequency of ["daily","weekly","other"]){
+  const html=renderLiveSession(session,live,now,false,26,{...context,frequency});
+  assert.match(html,/Diarios <span class="session-frequency-count">18<\/span>/);
+  assert.match(html,/Semanales <span class="session-frequency-count">13<\/span>/);
+  assert.match(html,/Otros <span class="session-frequency-count">2<\/span>/);
+  assert.match(html,new RegExp('data-action="session-frequency" data-value="'+frequency+'" aria-pressed="true"'));
+  const all=[...html.matchAll(/data-session-algorithm="([^"]+)" data-session-frequency="([^"]+)"( hidden)?>/g)];
+  assert.equal(all.length,33);
+  assert.equal(new Set(all.map(m=>m[1])).size,33);
+  assert.deepEqual(all.filter(m=>!m[3]).map(m=>m[1]),ids.filter(id=>sessionFrequency(id)===frequency));
+  assert.ok(all.every(m=>m[2]===frequency?!m[3]:!!m[3]));
+  assert.match(html,/Captura de mercado/);
+ }
+});
+
+test("The selected cadence survives both redraw paths and switching preserves trade disclosures",async()=>{
+ const {readFileSync}=await import("node:fs");
+ const site=readFileSync(new URL("../src/site.mjs",import.meta.url),"utf8");
+ const css=readFileSync(new URL("../styles.css",import.meta.url),"utf8");
+ assert.match(site,/let liveSessionFrequency="daily"/);
+ assert.match(site,/frequency:liveSessionFrequency/);
+ assert.match(site,/liveSessionFrequency=value;\s*paintLiveSession\(\)/);
+ assert.match(site,/openDetails\.has\(details\.dataset\.sessionDetail\)/);
+ assert.match(site,/savedLive\.open\.has\(d\.dataset\.sessionDetail\)/);
+ assert.match(site,/frequencyFocus/);
+ assert.match(css,/\.session-trade-disclosure\[hidden\]\{display:none!important\}/);
+});
+
+
+test("The timeline exposes insufficient cash rejections before daily NAV is marked, without counting fills",()=>{
+ const now=Date.parse(date+"T14:40:00Z");
+ const session=sessionToday(plan,now);
+ const rejection={date,ticker:"INCY",side:"buy",reason:"insufficient_cash",
+   recorded_at_utc:date+"T14:34:23Z",required_cash:16310.085428932225,
+   available_cash:15444.354531701549,minimum_notional:10};
+ const context={roster:[{slot:"IL-010",name:"Clásico"}],
+   signals:{tracks:{"IL-010":{session:"2026-11-04",currency:"USD",executions:[],
+     order_incidents:[rejection,{...rejection,ticker:"OLD",date:"2026-11-04"},
+       {...rejection,ticker:"FUTURE",recorded_at_utc:date+"T15:00:00Z"}]}}},
+   clock:{schema:"midas.operational_clock.v1",session:date,checked_at_utc:date+"T14:35:00Z",
+     slots:{"IL-010":{status:"native_forward_settled",planned:1,observed:1,fills_count:0,fills:[],holdings_count:7}}}};
+ const live={date,status:"ok",checked:now,attempts:[],partial:false};
+ const html=renderLiveSession(session,live,now,false,1,context);
+ assert.match(html,/Plan procesado · 0 operaciones/);
+ assert.match(html,/1 orden no ejecutada · efectivo insuficiente/);
+ assert.match(html,/Incidencias de apertura · 1/);
+ assert.match(html,/<th scope="row">INCY<\/th>/);
+ assert.match(html,/Efectivo insuficiente/);
+ assert.match(html,/865,73/);
+ assert.match(html,/Hora de registro \(Madrid\)/);
+ assert.doesNotMatch(html,/<th scope="row">(?:OLD|FUTURE)<\/th>/);
+ assert.doesNotMatch(html,/class="session-live-marker trade"/);
+ const withFill=structuredClone(context);
+ withFill.clock.slots["IL-010"].fills_count=1;
+ withFill.clock.slots["IL-010"].fills=[{ticker:"ABC",side:"buy",price:10,quantity:1,fee:.01,
+   observed_at_utc:date+"T14:34:00Z"}];
+ const mixed=renderLiveSession(session,live,now,false,1,withFill);
+ assert.match(mixed,/<th scope="row">ABC<\/th>/);
+ assert.match(mixed,/<th scope="row">INCY<\/th>/);
+ assert.match(mixed,/1 orden no ejecutada/);
+});
+
+
+test("Weekly contingency sales retain scheduled and recorded dates without intraday markers",()=>{
+ const now=Date.parse(date+"T23:45:00Z");
+ const session=sessionToday(plan,now);
+ const contingency={policy:"weekly_exit_contingency_v1",scheduled_session:date,
+   recorded_at_utc:date+"T23:30:00Z",raw_close:110,
+   source:"verified_common_raw_close",bar_sha256:"a".repeat(64)};
+ const context={frequency:"weekly",roster:[{slot:"IL-021",name:"Weekly ML"}],
+   signals:{tracks:{"IL-021":{session:date,currency:"USD",status:"recorded",
+     executions:[{ticker:"AAA",action:"sell",price:109.945,quantity:2,fee:.21989,contingency}]}}}};
+ const live={date,status:"ok",checked:now,attempts:[],partial:false};
+ const html=renderLiveSession(session,live,now,false,1,context);
+ assert.match(html,/Cierre contabilizado · contingencia/);
+ assert.match(html,/Ventas de contingencia · 1/);
+ assert.match(html,/No hay fills contemporáneos individuales acreditados/);
+ assert.match(html,/<th scope="row">AAA<\/th>/);
+ assert.match(html,/Registro \(Madrid\)/);
+ assert.match(html,/no es un fill contemporáneo/);
+ assert.doesNotMatch(html,/class="session-live-marker trade"/);
+ assert.equal((html.match(/<th scope="row">AAA<\/th>/g)||[]).length,1);
 });

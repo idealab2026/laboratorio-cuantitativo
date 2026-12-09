@@ -1,0 +1,32 @@
+# MIDAS · instrucciones de investigación y publicación
+
+Este repositorio, `idealab2026/laboratorio-cuantitativo`, es la fuente de verdad institucional del método y de la publicación de tesis MIDAS en IDEA LAB. Las instrucciones expresas del propietario prevalecen sobre estas reglas. Publicar exclusivamente en el repositorio y portal institucionales. No usar sistemas externos ni hojas personales como destino. Los archivos privados de investigación pueden conservar evidencia de trabajo; no son una dependencia que deba abrir el lector para entender o reproducir una tesis pública.
+
+## Lectura antes de trabajar una tesis
+
+1. `docs/THESIS_RESEARCH_PROTOCOL.md`: método, cinco puertas y criterios de decisión.
+2. `docs/THESIS_REPORT_STANDARD.md`: trece capítulos fijos y requisitos del informe público.
+3. `docs/THESIS_ARTIFACT_TEMPLATE.md`: registros de evidencia, números y auditoría.
+4. La versión publicada de la empresa, sus fuentes primarias y el último dictamen independiente, con fecha y versión exactas.
+5. El corpus original de la empresa archivado en Drive y los materiales metodológicos autorizados del proyecto. Reutilizar originales antes de repetir búsquedas; contrastar actualizaciones externas cuando la tarea lo autorice o lo exijan las instrucciones aplicables.
+
+## Reglas de ejecución
+
+- Trabajar una empresa por investigación profunda. Los competidores se estudian como comparables explícitos, no como una segunda tesis mezclada con los inputs de la primera.
+- Identificar empresa, ticker, moneda, ejercicio fiscal, fecha de corte, referencia bursátil fechada, horizonte y versión del modelo. La conversación ayuda a localizar evidencia; no es una fuente numérica.
+- Recuperar primero lo ya investigado. Preservar versiones anteriores y registrar qué cambia y por qué en el expediente de auditoría. La tesis pública es un único análisis vigente, sin rótulos ni bloques de informes anteriores. Las actualizaciones se integran en su capítulo correspondiente; el historial editorial breve se sitúa al final de Conclusión de inversión. No retirar evidencia, cálculos ni reservas materiales.
+- Mantener los trece capítulos, en el mismo orden, tanto en web como en PDF, y todas las familias gráficas del marco común de Metodología (`THESIS_FRAMEWORK` en `src/thesis-report.mjs`). Solo el propietario puede autorizar cambios o excepciones. En G05 registrar `framework_coverage` para todas las tablas y gráficas, con capítulo, subepígrafe exacto, columnas mínimas, localizadores web/PDF y evidencia. Se admiten entregas adicionales justificadas; no sustituyen las obligatorias. Sankey de negocio 2.1, Sankey financiero 5.1, MOAT 4.5, dirección individual 6.1 y comparación de equipos 6.2, alfa histórico 9.11 y potencial 9.12. Una ausencia es una laguna, no cumplimiento. Equipo directivo, análisis externo, análisis interno y síntesis estratégica tienen capítulos propios. Incluir PESTEL, Porter, Canvas, VRIO, DAFO y CAME, más los dos Sankey diferenciados. Migrar primero HIMS conservando todo el análisis previo y añadiendo lo que falte; después, las demás tesis, una por una. La versión resumida se definirá posteriormente por el propietario y derivará de la tesis maestra. Un capítulo pendiente debe declarar su laguna; nunca simular cobertura con texto genérico.
+- Toda cifra económica, financiera o estadística publicada debe tener trazabilidad completa como dato, hipótesis o resultado calculado. El mismo control se aplica a tablas, gráficas, destacados y métricas de seguimiento. Una fuente genérica al final no basta.
+- El lector debe disponer de fuentes públicas localizables y de todos los inputs, fórmulas, cálculos intermedios y supuestos necesarios para reproducir los resultados. Publicar un modelo reproducible o un registro equivalente junto al informe. No ocultar los cálculos necesarios en un repositorio privado.
+- La valoración principal sigue el método IDC aplicable al sector; el descuento de flujos y otros métodos son controles diferenciados. No ajustar parámetros para obtener un precio deseado.
+- Separar una caída operativa con continuidad de un estrés de reestructuración. Si la financiación no es viable en un escenario, describir la consecuencia; no convertir cualquier déficit en una valoración de cero.
+- No inventar cuotas, márgenes por producto, probabilidades, ratings de directivos ni datos de competidores no publicados. Registrar la ausencia y su efecto sobre la conclusión.
+- El analista no ratifica su propio trabajo. Las cinco puertas se aprueban secuencialmente mediante revisión independiente sobre evidencia y versiones identificadas. Un control automático no sustituye el juicio del revisor.
+- Una aprobación histórica sigue describiendo su alcance histórico. No convertirla automáticamente en cumplimiento del estándar actualizado. Mostrar la versión evaluada y las lagunas de migración.
+- Publicar o modificar únicamente el alcance autorizado. Mantener intactos otros emisores, motores, fuentes y resultados ajenos a la tarea. No hacer operaciones financieras reales ni crear comunicaciones o automatizaciones ajenas al encargo.
+
+## Cierre
+
+Una tarea de publicación acaba con comprobación del contenido servido, enlaces, paridad web/PDF, datos y versión; un commit o un despliegue verde por sí solos no prueban el resultado visible. Registrar dictámenes y reservas, cambios respecto a la versión anterior, evidencias de publicación y siguiente revisión analítica.
+
+Los documentos metodológicos definen requisitos. Su presencia en Git no demuestra que todos los validadores estén implementados ni que las tesis históricas ya los cumplan. Toda afirmación de automatización operativa debe apoyarse en código, pruebas y una ejecución observada.

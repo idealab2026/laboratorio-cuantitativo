@@ -83,19 +83,61 @@ function adobeAuditedSeries(lines,i,ticker){
  return {next:i+rows.length,kind:"matrix",rows:rows.length,html:table(
   "Serie FY2021–FY2025 auditada · QA-09",["Ejercicio","EV (MUSD)","FCF IDC (MUSD)","EV/FCF IDC"],rows)};
 }
-function pipeTable(lines,i){
+function pipeTable(lines,i,ticker){
+ // The two reviewed HIMS management matrices require 7/8 columns.
+ // Do not widen unrelated source tables or infer cells.
+ const managementWide=ticker==="HIMS"&&(/^\| Ejecutivo \| Salario USD \| Acciones\/opciones concedidas USD \|/.test(val(lines[i]))||/^\| Período \| CFO MUSD \| CapEx total MUSD \|/.test(val(lines[i])));
+ const maxCols=managementWide?8:6;
  const rows=[];
  let j=i;
  while(j<lines.length&&rows.length<30){
   const line=val(lines[j]);
   if(!line.startsWith("|")||!line.endsWith("|"))break;
   const cells=line.slice(1,-1).split("|").map(val);
-  if(cells.length<2||cells.length>6||cells.some(cell=>!cell)||(rows.length&&cells.length!==rows[0].length))break;
+  if(cells.length<2||cells.length>maxCols||cells.some(cell=>!cell)||(rows.length&&cells.length!==rows[0].length))break;
   rows.push(cells);
   j++;
  }
  if(rows.length<2)return null;
- return {next:j,kind:"matrix",rows:rows.length-1,html:table("Tabla del informe original",rows[0],rows.slice(1))};
+ const [first,second]=rows[0];
+ const titles={
+  "Escenario|Valor por acción en 2031":"Valoración por escenarios",
+  "Entrada compatible con el escenario central|P10":"Precios de entrada por retorno exigido",
+  "Motor|Evidencia actual y mecanismo":"Motores de crecimiento y evidencia",
+  "Ámbito|Alternativa documentada":"Comparación competitiva",
+  "ID|Naturaleza, dato y cálculo":"Datos, cálculos y fuentes",
+  "Comparación|Cifra reproducida":"Comparación de tamaño de mercado",
+  "Puente Q3 2025 a Q3 2026|Cambio, MUSD":"Variación interanual de resultados",
+  "Responsable|Hecho documentado":"Equipo directivo y criterios de evaluación",
+  "Ejercicio|Guía anual de referencia y fecha, MUSD":"Cumplimiento histórico del guidance de EBITDA ajustado",
+  "Ejecutivo|Salario USD":"Remuneración y propiedad accionarial",
+  "Período|CFO MUSD":"Conversión de caja y remuneración por acción",
+  "Caja mínima supuesta|Financiación bruta Base/A en 2027":"Liquidez y financiación",
+  "Hipótesis o resultado en 2031|Bajista condicionado":"Hipótesis y resultados por escenario",
+  "Puente central a 2031|MUSD, salvo precio":"Puente de valoración central",
+  "Puente del múltiplo central|Veces":"Construcción del múltiplo central",
+  "Escenario|Precio 2031 USD":"Objetivos, rentabilidad y precio de entrada",
+  "Año|Crecimiento":"Trayectoria operativa",
+  "Año|Ventas":"Proyección de resultados y flujos",
+  "Año|CapEx total":"Inversión y flujo de caja",
+  "Año|Caja final":"Caja, deuda y acciones",
+  "Año|Equity bruto":"Financiación mediante capital",
+  "Año|Deuda nueva bruta":"Financiación mediante deuda",
+  "Año|EBIT":"Conciliación del flujo normalizado",
+  "Año|D&A":"Flujo histórico y múltiplos",
+  "Escenario|Ancla":"Múltiplos por escenario",
+  "Escenario|EV":"Puente de valor de empresa a precio por acción",
+  "Escenario|P10":"Precios de entrada",
+  "WACC|g":"Sensibilidad del DCF",
+  "Escenario|PV transición":"Contraste DCF por escenario",
+  "Política|Suelo caja":"Estrés de reestructuración",
+  "Caso|Estado":"Sensibilidad de financiación",
+  "Mes|Caja cierre":"Calendario mensual de liquidez",
+  "Riesgo material|Probabilidad cualitativa / severidad":"Riesgos e indicadores de invalidación",
+  "Grupo|Documentos principales":"Fuentes documentales"
+ };
+ const title=ticker==="HIMS"?(titles[first+"|"+second]||"Datos y métricas"):"Datos y métricas";
+ return {next:j,kind:"matrix",rows:rows.length-1,html:table(title,rows[0],rows.slice(1))};
 }
 function himsMonitoring(lines,i,ticker){
  if(ticker!=="HIMS"||!val(lines[i]).startsWith("1. Margen y mezcla:"))return null;
@@ -104,9 +146,9 @@ function himsMonitoring(lines,i,ticker){
  if(items.length!==labels.length||items.some((line,k)=>!line.startsWith((k+1)+". "+labels[k])))return null;
  return {next:i+items.length,kind:"sequence",html:'<ol class="thesis-source-list">'+items.map(line=>'<li>'+esc(line.replace(/^\d+\.\s+/,""))+'</li>').join("")+'</ol>'};
 }
-export const semanticBlock=(lines,i,ticker)=>himsMonitoring(lines,i,ticker)||pipeTable(lines,i)||matrix(lines,i,ticker)||adobeAuditedSeries(lines,i,ticker)||pltrConclusion(lines,i,ticker)||metaRisks(lines,i,ticker)||catRisks(lines,i,ticker);
+export const semanticBlock=(lines,i,ticker)=>himsMonitoring(lines,i,ticker)||pipeTable(lines,i,ticker)||matrix(lines,i,ticker)||adobeAuditedSeries(lines,i,ticker)||pltrConclusion(lines,i,ticker)||metaRisks(lines,i,ticker)||catRisks(lines,i,ticker);
 const exact={
- HIMS:["Ventaja competitiva que debe demostrarse", "Competencia y motores que pueden crear valor", "Hormonas: actualización regulatoria del 2 de diciembre", "Lo que el ARPU no permite concluir", "G&A es la principal exigencia del escenario central", "Compromisos, arrendamientos y divisas", "Bajista: el residual requiere una trayectoria de financiación", "Definición del flujo y puente al valor del accionista", "Historia y comparables: dos observaciones no definen una normalidad", "Cómo se llega a aproximadamente 17 veces", "Derecho convertible y cobertura del alcista", "Contraste DCF: la discrepancia reduce la convicción", "Tesis contraria: qué tendría que demostrar el caso favorable", "Fuentes y evidencia reproducible"],
+ HIMS:["Retribución comparada y exposición económica de la dirección","Trayectoria del CTO: comprobar también los resultados desfavorables","Contrapesos de gobierno y sucesión","Prueba de ejecución financiera: caja por acción antes y después de SBC","Asignación de capital: Eucalyptus como prueba verificable","Evaluación conjunta y diligencia pendiente","Equipo directivo: capacidad relevante y prueba pendiente", "Gobierno e incentivos", "Huberman: separar consejero, asesor y proveedor de publicidad", "Ejecución y asignación de capital", "Cálculos y datos del análisis directivo", "Cálculos y alcance de las comparaciones de precio", "Límites de comparabilidad", "Ventaja competitiva que debe demostrarse", "Competencia y motores que pueden crear valor", "Hormonas: actualización regulatoria del 2 de diciembre", "Lo que el ARPU no permite concluir", "G&A es la principal exigencia del escenario central", "Compromisos, arrendamientos y divisas", "Bajista: el residual requiere una trayectoria de financiación", "Definición del flujo y puente al valor del accionista", "Historia y comparables: dos observaciones no definen una normalidad", "Cómo se llega a aproximadamente 17 veces", "Derecho convertible y cobertura del alcista", "Contraste DCF: la discrepancia reduce la convicción", "Tesis contraria: qué tendría que demostrar el caso favorable", "Fuentes y evidencia reproducible"],
  META:["Publicidad como motor de caja","Opcionalidad, no flujo asegurado","Reality Labs y capacidad de reinversión","IDC: referencia histórica, no target automático","Por qué el valor terminal domina","Fuentes y trazabilidad principal"],
  PLTR:["U.S. Commercial","U.S. Government","Escenarios FY2031","Umbrales de precio desde el Target Base"],
  CAT:["Calidad financiera y ciclo industrial","Conversión de beneficios en caja","Management y asignación de capital","Valoración IDC y estructura financiera","Escenarios y control de reinversión","Riesgos y señales que cambiarían la tesis"],
@@ -127,3 +169,4 @@ export function semanticParagraph(source){
  if(t.includes("Referencia externa omitida en edición pública")&&t.length<210)return '<p class="thesis-source-reference">'+esc(t)+'</p>';
  return '<p class="thesis-source-paragraph">'+esc(t)+'</p>';
 }
+

@@ -1,0 +1,237 @@
+{
+  "schema": "hims_qa12_owner_authorized_edition_v1",
+  "ticker": "HIMS",
+  "version": "QA12 · dirección, competencia y trazabilidad · 08/12/2026 · modelo QA11",
+  "review_date": "2026-12-08",
+  "reviewed_commit": "d7c5f226193fbc4d49a427ae092d2d3f4952d82a",
+  "source_sha256": "293e11401d4a011b263ac59bc7178836d4dd5b4af31807a0065d340c8c34004f",
+  "reviewer_role": "Propietario del proyecto, que se declara revisor independiente",
+  "report_author": "Agente analista",
+  "owner_statement": "Yo la apruebo como revisor independiente, publicala",
+  "authorization": "approved_for_publication",
+  "certification_status": "owner_authorized_uncertified",
+  "independent_gate_verdicts_documented": 0,
+  "material_semantic_registry_complete": false,
+  "limitations": [
+    "Aprobación humana global de esta edición exacta; no se atribuyen al revisor pruebas que no ha documentado ni cinco dictámenes separados.",
+    "El control de autor verifica todas las apariciones numéricas y reproduce cálculos; no sustituye el registro formal de cada operando, la verificación independiente de cada fuente ni el estándar íntegro de las cinco puertas.",
+    "Se conserva la valoración histórica QA11, sin cambios de hipótesis. No se asignan probabilidades y la financiación futura sigue condicionada.",
+    "Autorización individual y cerrada por hash para HIMS QA12; no constituye precedente ni certificación de otra tesis."
+  ],
+  "prior_author_review": {
+    "run_id": 48116396706,
+    "artifact_id": 16192179924,
+    "pdf_sha256": "e9ee55f86e9376146314e96750df88b0d18aea94fc5756987b02f1ddf5897bc7",
+    "numeric_receipt_sha256": "9514c1116a1270ad90cef39602a141527aa96b2de2d499ebe869455ae2a01e31",
+    "coverage_receipt_sha256": "33c3993c143387dee655d316cfeccd238704ada7ec7d4b54d00e422c827375d2",
+    "numeric_checks": 2458,
+    "occurrences": 3212,
+    "checked_field_occurrences": 2493,
+    "structural_occurrences": 719,
+    "unresolved_occurrences": 0,
+    "original_figure_checks": 84,
+    "rendered_chart_checks": 64
+  },
+  "valuation": {
+    "referencePrice": 14.87,
+    "referenceDate": "2026-12-04",
+    "targetDate": "2031-12-31",
+    "bearTarget": 1.5372492262158297,
+    "baseTarget": 13.765475921153598,
+    "bullTarget": 46.43403937520034,
+    "bearCagr": -36.06595228381334,
+    "baseCagr": -1.5098427081898236,
+    "bullCagr": 25.16338513219025,
+    "priceFor15": 6.77417903921769,
+    "currency": "USD"
+  },
+  "reviewed_model_tree": "f4f1af4f779accbdf42238f8226c8625e79c9149",
+  "reviewed_model_files": [
+    {
+      "path": "ARITHMETIC_REVIEW_RECEIPT.json",
+      "mode": "100644",
+      "blob_sha": "27872ae4959df06ca02d7aeffc0ba9f6103a5a8c"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "blob_sha": "792a162b82d4616ca51286d55775632c80bc3c40"
+    },
+    {
+      "path": "audit_management_detail.py",
+      "mode": "100644",
+      "blob_sha": "fe5961183bb67254d558ea3db02cd69f14a47778"
+    },
+    {
+      "path": "audit_numeric_tables.py",
+      "mode": "100644",
+      "blob_sha": "53a5483a9106349dbf2c600ddfb62c5e61ba4b0c"
+    },
+    {
+      "path": "audit_remaining_narrative.py",
+      "mode": "100644",
+      "blob_sha": "9cdbf974800445d31e1553d9853c66d4f268c26a"
+    },
+    {
+      "path": "audit_rendered_charts.py",
+      "mode": "100644",
+      "blob_sha": "3439eb116c47edbf46a47faae7a7cce038af28e6"
+    },
+    {
+      "path": "expected_valuation.json",
+      "mode": "100644",
+      "blob_sha": "522f7f2dab22ca51fb70560817a198040cb192d9"
+    },
+    {
+      "path": "figure_source_inputs.json",
+      "mode": "100644",
+      "blob_sha": "05a3754a9172c3ec3414ceb17aae3dd08bb47b88"
+    },
+    {
+      "path": "management_detail_inputs.json",
+      "mode": "100644",
+      "blob_sha": "e2a93cde35faa400787db0e9a0457c25eecf37d9"
+    },
+    {
+      "path": "management_source_inputs.json",
+      "mode": "100644",
+      "blob_sha": "22805547e5eccd7fadc19366fc11b167757eace0"
+    },
+    {
+      "path": "model/dcf/basis/dcf_fade.py",
+      "mode": "100644",
+      "blob_sha": "dceb67bcd81a86492eab0e14ea172946a9409ae2"
+    },
+    {
+      "path": "model/dcf/basis/model.py",
+      "mode": "100644",
+      "blob_sha": "075ea8ea15e1323059137fec4ee25a3f43dbf034"
+    },
+    {
+      "path": "model/dcf/basis/model_inputs.json",
+      "mode": "100644",
+      "blob_sha": "5e4d12bc6f3bb75b417bb6b83d22bd340a850670"
+    },
+    {
+      "path": "model/dcf/reverse_model.py",
+      "mode": "100644",
+      "blob_sha": "7d36d8b096d4e6538574ab076701bb86937a46ca"
+    },
+    {
+      "path": "model/qa10/basis/history_inputs.json",
+      "mode": "100644",
+      "blob_sha": "565be91c1ff2c2a7b054aa47ef67e82a0f29ebb9"
+    },
+    {
+      "path": "model/qa10/basis/independent_dcf_control.json",
+      "mode": "100644",
+      "blob_sha": "23baf7d4bad0e5bb6918f39e886a01291d5a52f5"
+    },
+    {
+      "path": "model/qa10/basis/model.py",
+      "mode": "100644",
+      "blob_sha": "075ea8ea15e1323059137fec4ee25a3f43dbf034"
+    },
+    {
+      "path": "model/qa10/basis/model_inputs.json",
+      "mode": "100644",
+      "blob_sha": "5e4d12bc6f3bb75b417bb6b83d22bd340a850670"
+    },
+    {
+      "path": "model/qa10/basis/normalization_inputs.json",
+      "mode": "100644",
+      "blob_sha": "00cdb2b6ab05242a0f9b507be0d275e21ffd9a22"
+    },
+    {
+      "path": "model/qa10/basis/peer_inputs.json",
+      "mode": "100644",
+      "blob_sha": "76160b071f9842135295a624e2a539b476589bbc"
+    },
+    {
+      "path": "model/qa10/basis/peer_ttm_comparison.json",
+      "mode": "100644",
+      "blob_sha": "fac7d4323ddf82bffec276167ef16345f9ba6d0c"
+    },
+    {
+      "path": "model/qa10/build_qa10_convertible_controls.py",
+      "mode": "100644",
+      "blob_sha": "968572d95ca9579c42c38f1826c82855db0d03a0"
+    },
+    {
+      "path": "model/qa10/build_quantitative_closure.py",
+      "mode": "100644",
+      "blob_sha": "08fa59eb160031cb93a0a39ec394c91bf74b873a"
+    },
+    {
+      "path": "model/qa11/INPUT_EVIDENCE.md",
+      "mode": "100644",
+      "blob_sha": "0bbed620ae3035190831796f92ad0ba9fbb93bd0"
+    },
+    {
+      "path": "model/qa11/basis/bear_unfunded_residual.json",
+      "mode": "100644",
+      "blob_sha": "abbd294471755f08bb2345f01d6a3954615839ca"
+    },
+    {
+      "path": "model/qa11/basis/final_candidate_complete_scenarios.csv",
+      "mode": "100644",
+      "blob_sha": "f9b6e7d80b785a4167f14a75091abdfb0be5e842"
+    },
+    {
+      "path": "model/qa11/basis/model_inputs.json",
+      "mode": "100644",
+      "blob_sha": "5e4d12bc6f3bb75b417bb6b83d22bd340a850670"
+    },
+    {
+      "path": "model/qa11/basis/normalized_historical_statistics.json",
+      "mode": "100644",
+      "blob_sha": "be10a00e89b5185c27f0990f8d0061a344b50d14"
+    },
+    {
+      "path": "model/qa11/basis/qa10_model.py",
+      "mode": "100644",
+      "blob_sha": "075ea8ea15e1323059137fec4ee25a3f43dbf034"
+    },
+    {
+      "path": "model/qa11/build_continuity.py",
+      "mode": "100644",
+      "blob_sha": "93982a7a5c6517c39e733e26ad2921f5a8ceb242"
+    },
+    {
+      "path": "model/qa11/continuity_inputs.json",
+      "mode": "100644",
+      "blob_sha": "1b69f2c477324b899665c0d2d73444a47eee2603"
+    },
+    {
+      "path": "report_numeric_inventory.json",
+      "mode": "100644",
+      "blob_sha": "f3e3e023ec429dc3cade0de3f527d2592d8a931b"
+    },
+    {
+      "path": "reproduce_all.py",
+      "mode": "100644",
+      "blob_sha": "938e2f79709cfc9063e3a05865f23ea5276bf656"
+    },
+    {
+      "path": "supplemental_source_inputs.json",
+      "mode": "100644",
+      "blob_sha": "22193d8450caf70f37b136cf004a42d5f23f5dfc"
+    },
+    {
+      "path": "tweet_calculations.json",
+      "mode": "100644",
+      "blob_sha": "b847e3b1b6749c1ca4091d3854ec80d28ec069db"
+    },
+    {
+      "path": "tweet_calculations.py",
+      "mode": "100644",
+      "blob_sha": "e72a26d84a5808bc1587efdbaeb6244714fac7a3"
+    }
+  ],
+  "publication_evidence": {
+    "numeric_receipt": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS-numeric-evidence.json",
+    "coverage_receipt": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS-numeric-coverage.json",
+    "charts": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS-chart-review.json",
+    "approval": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS-approval.json"
+  }
+}

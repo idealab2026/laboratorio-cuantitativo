@@ -1,5 +1,5 @@
-import {LIVE_REFRESH_MS, readLiveAttempts, renderLiveSession, sessionToday} from "./live-session.mjs?v=4000a8a376d3";
-import {renderThesisReport,verifyFullReports,verifyProvisionalReports} from "./thesis-report.mjs?v=0ba1b3829da0";
+import {LIVE_REFRESH_MS, readLiveAttempts, renderLiveSession, sessionToday} from "./live-session.mjs?v=52099683f406";
+import {renderThesisReport,verifyFullReports,verifyProvisionalReports,renderThesisFramework} from "./thesis-report.mjs?v=41ac38973a60";
 import {verifyFinancialSankeys} from "./financial-sankey.mjs?v=8703c77268d8";
 import {verifyOriginalPaper} from "./original-paper.mjs?v=09d1682e1f33";
 import {algorithmIntroduction,algorithmTheory,paperLeaderboard,economicRecordFor} from "./algorithm-detail.mjs?v=bd00226de8e0";
@@ -12,7 +12,7 @@ import {verifyPublicTheses,verifyOfficialThesisDocuments,publicResearchRows,orde
 import {artificialCampaignComparison} from "./paper-ledger.mjs";
 import {loadRoster as loadCentralRoster} from "./central-roster.mjs?v=830c1cd10c4b";
 import {loadCandidates} from "./central-candidates.mjs?v=a71d72b02386";
-import {verifyFullRoster,filterRoster,technicalStage,technicalCoverage,verifyStrategyCandidates,filterStrategyCandidates,gsCompetitionRows,debatePaperRecord,debateCompetitionRow,FULL_SORT_KEYS,sortFullCompetitionRows,COMPETITION_PHASES,strategyCompetitionPhase,partitionCompetitionRows} from "./competition-roster.mjs?v=ae23a71b0e4d";
+import {verifyFullRoster,filterRoster,technicalStage,technicalCoverage,verifyStrategyCandidates,filterStrategyCandidates,gsCompetitionRows,debatePaperRecord,debateCompetitionRow,FULL_SORT_KEYS,sortFullCompetitionRows,COMPETITION_PHASES,strategyCompetitionPhase,partitionCompetitionRows} from "./competition-roster.mjs?v=f532f6abb555";
 import {verifyPaperFeed} from "./paper-feed.mjs";
 import {verify,simulate,rank,valuation,thesisRank,formatPct,money,finite,verifyIssuerCatalog,filterIssuers,syntheticBarsFromDemo,nextOpenPaper,evaluateIssuerScreen,competitionReadModel,publicIssuerReadModel,verifyOfficialFx,summarizeFxForecastLedger,verifySecFilings,verifyOfficialYield} from "./metrics.mjs";
 const $=id=>document.getElementById(id);
@@ -301,6 +301,7 @@ function prospectiveForecastPanel(){
 const monitoringTabs=[["today","Sesión de hoy"],["summary","Indicadores"],["operations","Operaciones"],["daily","Histórico de sesiones"]];
 const liveJobCache=new Map();
 let liveSessionData=null, liveSessionRequest=null, liveLastRequest=0;
+let liveSessionFrequency="daily";
 const liveSessionActive=()=>state.view==="monitoring"&&state.monitoringTab==="today";
 const dailyHistoryActive=()=>state.view==="monitoring"&&state.monitoringTab==="daily";
 const currentSession=()=>sessionToday(state.executionHistory?.live_plan);
@@ -321,7 +322,9 @@ function verifyLiveSignals(doc){
  if(doc?.schema!=="midas_execution_signals_v1"||!Number.isFinite(Date.parse(doc.published_at_utc))||
     !doc.tracks||Object.keys(doc.tracks).length!==35)throw Error("Registro de señales incompleto");
  for(const [id,track] of Object.entries(doc.tracks)){
-  if(strategyCompetitionPhase(id)!=="active"||typeof track.label!=="string"||track.label.length>160||
+  // The transport still includes the nine archived books for historical
+  // compatibility. They are never exposed to the current trading workspace.
+  if((strategyCompetitionPhase(id)!=="active"&&!/^IL-0(?:2[89]|3[0-6])$/.test(id))||typeof track.label!=="string"||track.label.length>160||
      !["recorded","paused","unavailable"].includes(track.status)||![null,"USD","EUR"].includes(track.currency)||
      !validDate(track.session)||!validDate(track.decision_session)||
      !Array.isArray(track.signals)||!Array.isArray(track.executions))throw Error("Cartera de señales no verificable");
@@ -428,9 +431,30 @@ function verifyLiveSignals(doc){
       Object.entries(values).some(([key,value])=>!Object.hasOwn(terminalRules,key)||
        !Number.isFinite(value)||value<0||value>1))))
    throw Error("Indicadores del análisis no verificables");
+  if(track.order_incidents!==undefined){
+   const amount=n=>n===null||Number.isFinite(n)&&n>=0&&n<1e8;
+   if(!Array.isArray(track.order_incidents)||track.order_incidents.length>2000||
+      track.order_incidents.some(o=>!o||!signalDate(o.date)||!validSignalTicker(o.ticker)||
+       !["buy","sell"].includes(o.side)||!["insufficient_cash","below_minimum_notional","unavailable_observed_quote"].includes(o.reason)||
+       !Number.isFinite(Date.parse(o.recorded_at_utc))||
+       ![o.required_cash,o.available_cash,o.minimum_notional].every(amount)||
+       o.reason==="insufficient_cash"&&(o.required_cash===null||o.available_cash===null||o.required_cash<=o.available_cash)||
+       o.reason==="below_minimum_notional"&&(o.required_cash===null||o.minimum_notional===null||o.required_cash>=o.minimum_notional)))
+    throw Error("Incidencias de apertura no verificables");
+  }
   for(const fill of track.executions){
    if(!/^[A-Z0-9.-]{1,14}$/.test(fill.ticker)||!["buy","sell"].includes(fill.action)||
       !validPrice(fill.price)||!validDate(fill.decision_session))throw Error("Operación no verificable");
+   if(fill.contingency!==undefined){
+    const c=fill.contingency;
+    if(!/^IL-0(?:19|2[0-7])$/.test(id)||fill.action!=="sell"||!c||
+       c.policy!=="weekly_exit_contingency_v1"||c.scheduled_session!==track.session||
+       !signalDate(c.scheduled_session)||!Number.isFinite(Date.parse(c.recorded_at_utc))||
+       !["verified_common_raw_close","independent_exact_raw_close"].includes(c.source)||
+       !/^[a-f0-9]{64}$/.test(c.bar_sha256)||!validPrice(c.raw_close)||c.raw_close===null||
+       !Number.isFinite(fill.quantity)||fill.quantity<=0||!Number.isFinite(fill.fee)||fill.fee<0||
+       fill.price===null||fill.price>c.raw_close)throw Error("Contingencia semanal no verificable");
+   }
   }
  }
  for(const [day,plan] of Object.entries(doc.opening_plans||{})){
@@ -450,6 +474,12 @@ function verifyLiveSignals(doc){
  }
  return doc;
 }
+function activeSignalsOnly(doc){
+ const active=([id])=>strategyCompetitionPhase(id)==="active";
+ return {...doc,tracks:Object.fromEntries(Object.entries(doc.tracks).filter(active)),
+  opening_plans:Object.fromEntries(Object.entries(doc.opening_plans||{}).map(([day,plan])=>
+   [day,{...plan,tracks:Object.fromEntries(Object.entries(plan.tracks).filter(active))}]))};
+}
 const validSignalTicker=t=>typeof t==="string"&&/^[A-Z0-9.-]{1,14}$/.test(t);
 function renderSignalRows(rows,currency,executed){
  const money=value=>value===null||!currency?"N/D":
@@ -458,7 +488,7 @@ function renderSignalRows(rows,currency,executed){
  return '<table class="midas-signal-table"><thead><tr><th scope="col">Activo</th><th scope="col">Decisión</th><th scope="col">'+
   (executed?'Precio simulado':'Precio o peso objetivo')+'</th></tr></thead><tbody>'+
   rows.map(row=>{
-   const label=executed?(row.action==="buy"?"Compra registrada":"Venta registrada"):signalNames[row.action];
+   const label=executed?(row.contingency?"Venta de contingencia · OHLC":row.action==="buy"?"Compra registrada":"Venta registrada"):signalNames[row.action];
    const timing=executed?(row.decision_session?"Señal del "+shortPaperDate(row.decision_session):"Operación del diario paper"):
     row.action==="hold"?"Posición abierta sin orden pendiente":
     (row.decision_session?"Señal del "+shortPaperDate(row.decision_session)+" · ":"")+
@@ -558,7 +588,7 @@ function liveSignalsPanel(){
  return '<section class="midas-live-signals" aria-labelledby="midas-signal-title">'+
   '<div class="daily-ledger-header"><h3 id="midas-signal-title">Señales de los algoritmos</h3>'+
   '<button type="button" class="outline-btn" data-action="live-signals-refresh">Actualizar señales</button></div>'+
-  '<p class="monitoring-explanation">Consulta qué tenía previsto cada estrategia para una apertura y qué operaciones simuladas se registraron después. El diario se consulta cada minuto con esta vista abierta. La vista cubre 35 carteras con diario; las demás estrategias del catálogo no tienen plan disponible aquí.</p>'+
+  '<p class="monitoring-explanation">Consulta qué tenía previsto cada estrategia para una apertura y qué operaciones simuladas se registraron después. El diario se consulta cada minuto con esta vista abierta. La vista cubre 26 carteras activas del catálogo con diario; las demás estrategias del catálogo no tienen plan disponible aquí.</p>'+
   '<div id="midas-opening-date-control" class="monitoring-operation-controls"'+(openingPlanDay()?"":' hidden')+'>'+
   '<label for="midas-opening-date">Sesión prevista</label><select id="midas-opening-date">'+openingPlanOptions()+'</select></div>'+
   '<div class="monitoring-operation-controls"><label for="live-signal-algorithm">Algoritmo</label>'+
@@ -583,7 +613,7 @@ async function refreshLiveSignals(force=false){
   signalRequest=fetch("./data/execution-signals.json",{cache:"no-store"});
   const response=await signalRequest;
   if(!response.ok)throw Error("Registro no publicado");
-  const next=verifyLiveSignals(await response.json());
+  const next=activeSignalsOnly(verifyLiveSignals(await response.json()));
   const newer=!previous||Date.parse(next.published_at_utc)>Date.parse(previous.published_at_utc);
   if(newer)signalFeed=next;
   signalFeedError=false;
@@ -1029,6 +1059,7 @@ function deskRowState(item,phase){
    {label:"Ejecutada en paper",tone:"recorded",detail:"Cotización observada durante la ventana de apertura; no es una operación de bróker"}:
    {label:"Apertura OHLC simulada",tone:"recorded",detail:"Registrada al cierre; no fill observado ni operación de bróker"}):
   {label:"Peso objetivo GS Quant",tone:"info",detail:"Objetivo firmado; no cantidad, precio ni orden ejecutada"};
+ if(phase==="fills"&&item.contingency)return {label:"Venta de contingencia · OHLC",tone:"warning",detail:"Salida obligatoria simulada al cierre de la sesión prevista; no observada en tiempo real"};
  if(phase==="fills")return {label:"Ejecutada en paper",tone:"recorded",detail:"No es una operación en un bróker"};
  if(phase==="signals")return {label:"Señal registrada",tone:"info",
   detail:item.book_status==="paused"?"Cartera pausada; no confirma orden":
@@ -1225,7 +1256,7 @@ function terminalRows(){
   [order.ticker,signalNames[order.action],["Señal del "+shortPaperDate(order.decision_session)]]);
  for(const fill of fills.filter(fill=>fill.ticker.includes(search))){
   const price=fill.price!=null&&track.currency?" · "+fmt(fill.price)+" "+track.currency:"";
-  rows.push([fill.ticker,"recorded_"+fill.action,["Ejecución simulada del "+shortPaperDate(day)+price]]);
+  rows.push([fill.ticker,"recorded_"+fill.action,[(fill.contingency?"Venta de contingencia (OHLC) del ":"Ejecución simulada del ")+shortPaperDate(day)+price]]);
  }
  for(const order of next.filter(order=>order.ticker.includes(search)))
   rows.push([order.ticker,"next_"+order.action,["Decisión del "+shortPaperDate(day)+" · apertura del "+shortPaperDate(nextDay)]]);
@@ -1689,7 +1720,7 @@ function runTerminalPlayback(action){
 
 const terminalFamilies=[
  {id:"classic",label:"Clásicos S&P 500",note:"Indicadores técnicos",first:10,last:18},
- {id:"weekly",label:"Machine learning",note:"Selección semanal y archivo",first:19,last:36},
+ {id:"weekly",label:"Machine learning",note:"Selección semanal · ejecución observada",first:19,last:27},
  {id:"ahp",label:"Multicriterio",note:"Filtros técnicos y selección",first:37,last:37},
  {id:"fundamental",label:"Fundamental",note:"Capital Cycle y Buy The Dip",first:38,last:39},
  {id:"timesfm",label:"TimesFM",note:"Modelos de series temporales",first:40,last:43},
@@ -1782,18 +1813,29 @@ function paintTerminalMapFrame(rows=[],trace=null){
  if(events.dataset.content!==html){events.innerHTML=html;events.dataset.content=html;}
 }
 
+function tradingTabs(){
+ const health=state.view==="monitoring";
+ return '<div class="terminal-mode" role="group" aria-label="Apartados de la sala de trading">'+
+  [["signals","Panel"],["terminal","Terminal de análisis"]].map(([key,label])=>
+   '<button type="button" class="outline-btn" data-action="trading-mode" data-value="'+key+
+   '" aria-pressed="'+(!health&&terminalState.mode===key)+'">'+label+'</button>').join("")+
+  monitoringTabs.map(([key,label])=>
+   '<button type="button" class="outline-btn" data-action="monitoring-tab" data-value="'+key+
+   '" aria-pressed="'+(health&&state.monitoringTab===key)+'">'+label+'</button>').join("")+'</div>';
+}
 function tradingRoom(){
- return '<section class="trading-room" aria-labelledby="trading-title">'+
+ const health=state.view==="monitoring";
+ const header='<section class="trading-room" aria-labelledby="trading-title">'+
   '<header class="trading-mast"><div><h2 id="trading-title">Sala de trading</h2>'+
-  '<p>Señales y órdenes previstas de carteras simuladas. No envía órdenes reales.</p></div>'+
-  '<div class="trading-feed"><div class="trading-feed-status"><span id="trading-published">'+esc(tradingStatus())+'</span>'+
+  '<p>Señales, seguimiento operativo y órdenes de carteras simuladas. No envía órdenes reales.</p></div>'+
+  (health?"":'<div class="trading-feed"><div class="trading-feed-status"><span id="trading-published">'+esc(tradingStatus())+'</span>'+
   '<small id="trading-refresh-result" role="status" aria-live="polite" data-refresh-state="'+esc(signalRefresh.state)+'">'+
   esc(tradingRefreshFeedback())+'</small></div>'+
   '<button id="trading-refresh-button" type="button" data-action="live-signals-refresh"'+
-  (signalRequest?' disabled':'')+'>'+(signalRequest?'Comprobando…':'Actualizar')+'</button></div></header>'+
-  '<div class="trading-workspace"><div class="terminal-mode" role="group" aria-label="Vista de la sala">'+
-  button("Panel","trading-mode","signals","outline-btn")+button("Terminal de análisis","trading-mode","terminal","outline-btn")+
-  '</div><p class="trading-cadence">El diario se consulta cada 30 segundos. Los gráficos muestran cierres auditados.</p>'+
+  (signalRequest?' disabled':'')+'>'+(signalRequest?'Comprobando…':'Actualizar')+'</button></div>')+'</header>'+
+  '<div class="trading-workspace">'+tradingTabs();
+ if(health)return header+monitoring()+'</div></section>';
+ return header+'<p class="trading-cadence">El diario se consulta cada 30 segundos. Los gráficos muestran cierres auditados.</p>'+
   '<div class="trading-controls"><div><label for="trading-date">Sesión</label><select id="trading-date"'+
    (tradingDay()?"":" disabled")+'>'+tradingDates()+'</select></div>'+
   '<div id="desk-algorithm-picker"><span class="desk-control-label">Algoritmos</span><div id="desk-algorithm-filters"></div></div>'+
@@ -1883,7 +1925,7 @@ function liveSessionHTML(){
    .map(entry=>({slot:entry.slot,name:originalStrategyName(entry),group:entry.group})):null;
  return renderLiveSession(currentSession(),liveSessionData,Date.now(),
   state.executionHistoryStatus==="pending",roster?.length??null,
-  {clock:operationClock,clockError:operationClockError,roster,debate:state.debatePaper,gs:state.gsQuantPaper,signals:signalFeed});
+  {clock:operationClock,clockError:operationClockError,roster,debate:state.debatePaper,gs:state.gsQuantPaper,signals:signalFeed,frequency:liveSessionFrequency});
 }
 function paintLiveSession(){
  const panel=$("monitoring-live-status");
@@ -1899,8 +1941,14 @@ function paintLiveSession(){
  if(chart){chart.scrollLeft=scroll;chart.scrollTop=scrollTop;}
  if(focused?.dataset.action==="live-session-refresh"){
   panel.querySelector("[data-action='live-session-refresh']")?.focus({preventScroll:true});
+ }else if(focused?.dataset.action==="session-frequency"){
+  [...panel.querySelectorAll("[data-action='session-frequency']")].find(b=>b.dataset.value===focused.dataset.value)?.focus({preventScroll:true});
  }else if(focused?.href){
   [...panel.querySelectorAll("a")].find(link=>link.href===focused.href)?.focus({preventScroll:true});
+ }else if(focused?.classList.contains("session-row-toggle")){
+  const key=focused.closest("details")?.dataset.sessionDetail;
+  [...panel.querySelectorAll("details[data-session-detail]")].find(d=>d.dataset.sessionDetail===key)
+   ?.querySelector("summary")?.focus({preventScroll:true});
  }else if(focused?.classList.contains("session-live-scroll"))chart?.focus({preventScroll:true});
 }
 async function refreshLiveSession(force=false){
@@ -2123,10 +2171,6 @@ function monitoring(){
  const latestPaper=summary?.latestSession||state.originalPaper?.latest||null;
  const latestTrade=summary?.latestTrade||null;
  const selectedTab=["summary","operations","daily"].includes(state.monitoringTab)?state.monitoringTab:"today";
- const tabs='<div class="monitoring-tabs" id="monitoring-tab-strip" role="tablist" aria-label="Paneles de salud operativa">'+
-  monitoringTabs.map(([key,label])=>
-   '<button type="button" role="tab" data-action="monitoring-tab" data-value="'+key+
-   '" aria-selected="'+(selectedTab===key)+'" aria-controls="monitoring-panel-'+key+'">'+label+'</button>').join("")+'</div>';
  const health=summary?summary.withExecutions:null;
  const totalPaper=summary?.slots||rosterCount;
  const percent=totalPaper?Math.min(100,Math.max(0,100*(health||0)/totalPaper)):0;
@@ -2176,10 +2220,11 @@ function monitoring(){
   picker+'<div id="monitoring-trade-table">'+table+'</div></div>';
  const dailyPanel='<div id="monitoring-panel-daily" role="tabpanel"'+(selectedTab!=="daily"?' hidden':'')+'>'+
   renderDailyExecutionTable(state.executionHistory,state.executionHistoryStatus,roster)+'</div>';
- return head("SALUD OPERATIVA","Estado del laboratorio MIDAS",
-  "Propuestas, actividad paper documentada y evidencia de producción, separadas para no confundir simulaciones con ejecución automática.")+
-  tabs+'<div id="monitoring-panel-today" role="tabpanel"'+(selectedTab!=="today"?' hidden':'')+'>'+
-  '<p><a href="./index.html?view=trading">Abrir Sala de trading para filtrar las señales</a></p>'+liveSignalsPanel()+'<div id="monitoring-live-status">'+liveSessionHTML()+'</div></div>'+summaryPanel+operationPanel+dailyPanel;
+ if(selectedTab==="summary")return summaryPanel;
+ if(selectedTab==="operations")return operationPanel;
+ if(selectedTab==="daily")return dailyPanel;
+ return '<div id="monitoring-panel-today" role="tabpanel">'+
+  '<div id="monitoring-live-status">'+liveSessionHTML()+'</div></div>';
 }
 function syntheticMonitoring(){
  const s=active(),audit=causalLedger();
@@ -2254,7 +2299,13 @@ function ported(){
 }
 
 function economicPaperRecord(slot){
- return economicRecordFor(slot,{feed:state.paperFeedRead,original:state.originalPaper,historical:state.historicalPaper,curves:state.historicalCurves});
+ const record=economicRecordFor(slot,{feed:state.paperFeedRead,original:state.originalPaper,historical:state.historicalPaper,curves:state.historicalCurves});
+ if(record&&/^IL-0(?:2[89]|3[0-6])$/.test(slot)){
+  return {...record,activity:"Archivo · liquidación diferida retirada",pending_orders:0,
+   sourceNote:"Histórico conservado hasta el último cierre registrado. Desde el 08/12/2026 no se ejecutan las instrucciones archivadas; las carteras IL-019 a IL-027 mantienen el motor semanal con ejecución paper observada.",
+   comparison:{...record.comparison,eligible:false,universe_id:null}};
+ }
+ return record;
 }
 function originalStrategyName(item){
  return state.originalPaper?.labels?.get(item.slot)||item.name;
@@ -2702,8 +2753,8 @@ function glossary(){
 function methodology(){
  const gates=[
   ["01","Documental","Recopilar los originales financieros, resultados, llamadas con analistas y presentaciones; contrastar fuentes, fechas y estudios previos.","Condición: corpus suficiente, fuentes trazables y ausencia de documentos materiales sin revisar."],
-  ["02","Cualitativa","Comprender segmentos, motores de crecimiento, ventajas competitivas, sector, dirección, asignación de capital y riesgos.","Condición: hipótesis y motores materiales identificados, con evidencia y argumentos contrarios."],
-  ["03","Cuantitativa","Construir hipótesis verificables, proyecciones a cinco años y tres escenarios; validar la definición de FCF, múltiplos, acciones y deuda.","Condición: inputs documentados, precios objetivo y CAGR reproducibles matemáticamente."],
+  ["02","Cualitativa","Analizar el negocio, comparar competidores por vertical y evaluar a los responsables de ejecutarlo: trayectoria, incentivos, propiedad, gobierno, decisiones y resultados.","Condición: análisis directivo y matriz competitiva concretos, con fuentes, argumentos contrarios y lagunas explícitas."],
+  ["03","Cuantitativa","Documentar cada cifra como dato, hipótesis o cálculo. Publicar inputs, fórmulas, resultados intermedios, unidades, fechas y un modelo reproducible; reconciliar flujos, financiación, acciones y valoración.","Condición: ninguna cifra económica sin fuente o justificación; cálculos reproducibles y supuestos diferenciados de hechos."],
   ["04","Red Team y omisiones","Intentar refutar la conclusión: buscar riesgos subestimados, catalizadores omitidos, errores, inconsistencias y contaminación entre empresas.","Condición: ninguna omisión material abierta y controles de coherencia superados."],
   ["05","Editorial y publicación","Convertir el análisis en un informe ejecutivo legible, reconciliado con sus cálculos y registros, con fecha y límites explícitos.","Condición: versión final coherente, verificable y apta para revisión profesional."]
  ];
@@ -2717,6 +2768,8 @@ function methodology(){
   ["Auditar, publicar y actualizar","Verificar aritmética, fechas, moneda, número de acciones y supuestos; someter la tesis a revisión crítica. Tras aprobar las cinco puertas, publicar el informe y revisarlo ante resultados o hechos materiales."]
  ];
  return head("MÉTODO Y LÍMITES","Metodología de MIDAS","Dos líneas independientes: análisis fundamental de empresas y evaluación de estrategias automatizadas con capital ficticio. Una valoración es una hipótesis documentada, no una certeza sobre la cotización futura.")+
+  renderThesisFramework()+
+  '<section class="midas-method-section" aria-labelledby="method-standard-heading"><h2 id="method-standard-heading">Guía institucional</h2><p>El método vigente está versionado en IDEA LAB: <a href="https://github.com/idealab2026/laboratorio-cuantitativo/blob/main/docs/THESIS_RESEARCH_PROTOCOL.md" target="_blank" rel="noopener noreferrer">protocolo de análisis y cinco puertas</a>, <a href="https://github.com/idealab2026/laboratorio-cuantitativo/blob/main/docs/THESIS_REPORT_STANDARD.md" target="_blank" rel="noopener noreferrer">estructura fija de la tesis</a> y <a href="https://github.com/idealab2026/laboratorio-cuantitativo/blob/main/docs/THESIS_ARTIFACT_TEMPLATE.md" target="_blank" rel="noopener noreferrer">plantilla de evidencia y cálculos</a>.</p><p>Un dato lleva fuente pública, localizador, período y unidad. Una hipótesis lleva criterio, rango o limitación y sensibilidad. Un resultado lleva fórmula y valores de todos sus inputs. Esto se aplica también a tablas, gráficas y destacados. La reproducción aritmética no demuestra que una hipótesis vaya a cumplirse.</p><p>Las ediciones anteriores conservan sus aprobaciones históricas y muestran las lagunas pendientes. Una plantilla uniforme o un test automático no equivale a una nueva revisión independiente del contenido.</p></section>'+
   '<section class="midas-method-section" aria-labelledby="method-gates-heading">'+
   '<div class="midas-method-intro"><span class="kicker">CONTROL DE CALIDAD</span><h2 id="method-gates-heading">La metodología de las cinco puertas</h2><p>Una tesis no se considera completa por tener una valoración o un informe extenso. Debe superar cinco controles independientes y secuenciales, cada uno con evidencia y condiciones de aprobación.</p></div>'+
   '<ol class="midas-gates-list">'+gates.map(([number,title,body,criterion])=>
@@ -2761,11 +2814,32 @@ function render(){
  $("midas-home").hidden=!home;
  $("app").hidden=home;
  document.body.classList.toggle("midas-thesis-mode",state.view==="thesis");
- document.body.classList.toggle("midas-trading-mode",tradingRoomActive());
- const pages={competition,algorithm:algorithmFiche,synthetic:syntheticCompetition,algorithms,theses,thesis:thesisView,monitoring,ported,full,method:methodology,glossary,trading:tradingRoom};
- document.querySelectorAll(".product-tabs [data-view]").forEach(b=>{const active=b.dataset.view===state.view||(state.view==="algorithm"&&b.dataset.view==="competition")||(state.view==="thesis"&&b.dataset.view==="theses");b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));});
+ document.body.classList.toggle("midas-trading-mode",tradingRoomActive()||state.view==="monitoring");
+ const pages={competition,algorithm:algorithmFiche,synthetic:syntheticCompetition,algorithms,theses,thesis:thesisView,monitoring:tradingRoom,ported,full,method:methodology,glossary,trading:tradingRoom};
+ document.querySelectorAll(".product-tabs [data-view]").forEach(b=>{const active=b.dataset.view===state.view||(state.view==="monitoring"&&b.dataset.view==="trading")||(state.view==="algorithm"&&b.dataset.view==="competition")||(state.view==="thesis"&&b.dataset.view==="theses");b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));});
  if(home||!state.data)return;
+ // Full renders (roster, audit or GS journal refresh) must preserve the
+ // user's expanded portfolio rows and scroll, just like paintLiveSession.
+ const oldLive=liveSessionActive()?$("monitoring-live-status"):null;
+ const oldChart=oldLive?.querySelector(".session-live-scroll");
+ const savedLive=oldLive?{
+  open:new Set([...oldLive.querySelectorAll("details[data-session-detail][open]")].map(d=>d.dataset.sessionDetail)),
+  left:oldChart?.scrollLeft??0,top:oldChart?.scrollTop??0,
+  focus:oldLive.contains(document.activeElement)?document.activeElement?.closest("summary.session-row-toggle")?.closest("details")?.dataset.sessionDetail:null,
+  frequencyFocus:oldLive.contains(document.activeElement)&&document.activeElement?.dataset.action==="session-frequency"?document.activeElement.dataset.value:null
+ }:null;
  $("app").innerHTML=(pages[state.view]||competition)();
+ if(savedLive){
+  const nextLive=$("monitoring-live-status");
+  for(const d of nextLive?.querySelectorAll("details[data-session-detail]")||[]){
+   if(savedLive.open.has(d.dataset.sessionDetail))d.open=true;
+   if(savedLive.focus===d.dataset.sessionDetail)d.querySelector("summary")?.focus({preventScroll:true});
+  }
+  if(savedLive.frequencyFocus)[...nextLive?.querySelectorAll("[data-action='session-frequency']")||[]]
+   .find(b=>b.dataset.value===savedLive.frequencyFocus)?.focus({preventScroll:true});
+  const nextChart=nextLive?.querySelector(".session-live-scroll");
+  if(nextChart){nextChart.scrollLeft=savedLive.left;nextChart.scrollTop=savedLive.top;}
+ }
  const financialPicker=document.getElementById("financial-sankey-period");
  if(financialPicker)financialPicker.addEventListener("change",()=>{
   const ticker=(new URLSearchParams(location.search).get("ticker")||"").toUpperCase();
@@ -2785,13 +2859,26 @@ function resolveMidasView(){
   history.replaceState({view:"competition"},"",u);
   return "competition";
  }
+ // Health is an internal rendering mode; all six panels share one public route.
+ const u=new URL(location.href);
+ const panel=u.searchParams.get("panel");
+ if(requested==="monitoring"||requested==="trading"&&monitoringTabs.some(([key])=>key===panel)){
+  state.monitoringTab=monitoringTabs.some(([key])=>key===panel)?panel:"today";
+  if(requested==="monitoring"){
+   u.searchParams.set("view","trading");u.searchParams.set("panel",state.monitoringTab);
+   history.replaceState({view:"trading",panel:state.monitoringTab},"",u);
+  }
+  return "monitoring";
+ }
  return viewNames.includes(requested)?requested:"home";
 }
 function go(view){
  if(!viewNames.includes(view))return;
  state.view=view;
  const u=new URL(location.href);
- u.searchParams.set("view",view);
+ u.searchParams.set("view",view==="monitoring"?"trading":view);
+ if(view==="monitoring"){state.monitoringTab="today";u.searchParams.set("panel","today");resetTerminal();}
+ else {u.searchParams.delete("panel");if(view==="trading"){resetTerminal();terminalState.mode="signals";}}
  if(view==="algorithm"&&state.algorithmId)u.searchParams.set("algorithm",state.algorithmId);
  else u.searchParams.delete("algorithm");
  if(view!=="thesis")u.searchParams.delete("ticker");
@@ -2907,16 +2994,26 @@ $("app").addEventListener("click",e=>{
    ]);
   }
  }
+ else if(action==="session-frequency"&&["daily","weekly","other"].includes(value)&&liveSessionActive()){
+  if(liveSessionFrequency!==value){
+   liveSessionFrequency=value;
+   paintLiveSession();
+   const chart=$("monitoring-live-status")?.querySelector(".session-live-scroll");
+   if(chart)chart.scrollTop=0;
+  }
+ }
  else if(action==="live-session-refresh"){void refreshLiveSession(true);}
  else if(action==="live-signals-refresh"){void refreshLiveSignals(true);void refreshTerminalActivity(true);}
  else if(action==="trading-mode"&&["signals","terminal"].includes(value)){
   resetTerminal();
-  terminalState.mode=value;
-  const url=new URL(location.href);
+  const fromHealth=state.view==="monitoring";
+  state.view="trading";terminalState.mode=value;
+  const url=new URL(location.href);url.searchParams.set("view","trading");
   if(value==="terminal")url.searchParams.set("panel","terminal");
   else url.searchParams.delete("panel");
-  history.replaceState(history.state,"",url);
-  paintTradingRoom();
+  history.pushState({view:"trading",panel:value},"",url);
+  if(fromHealth){render();document.querySelector('[data-action="trading-mode"][data-value="'+value+'"]')?.focus({preventScroll:true});}
+  else paintTradingRoom();
  }
  else if(action==="terminal-family"&&terminalFamilies.some(family=>family.id===value)){
   if(mapFamily(tradingFilter.slot)?.id!==value)selectTerminalAlgorithm("");
@@ -2943,19 +3040,13 @@ $("app").addEventListener("click",e=>{
  else if(action==="trading-side"&&Object.hasOwn(tradingSides,value)){
   tradingFilter.side=value;paintTradingRoom();
  }
- else if(action==="monitoring-tab"){
-  state.monitoringTab=monitoringTabs.some(([key])=>key===value)?value:"today";
-  const tabs=document.querySelector("#monitoring-tab-strip");
-  if(tabs){
-   for(const tab of tabs.querySelectorAll("[data-action='monitoring-tab']"))
-    tab.setAttribute("aria-selected",String(tab.dataset.value===state.monitoringTab));
-   for(const [key] of monitoringTabs){
-    const el=document.querySelector("#monitoring-panel-"+key);
-    if(el)el.hidden=key!==state.monitoringTab;
-   }
-  }
-  if(liveSessionActive()){paintLiveSession();void refreshLiveSession();void refreshLiveSignals();}
-  else if(dailyHistoryActive())void loadExecutionHistory();
+ else if(action==="monitoring-tab"&&monitoringTabs.some(([key])=>key===value)){
+  resetTerminal();state.view="monitoring";state.monitoringTab=value;
+  const url=new URL(location.href);url.searchParams.set("view","trading");url.searchParams.set("panel",value);
+  history.pushState({view:"trading",panel:value},"",url);
+  render();
+  document.querySelector('[data-action="monitoring-tab"][data-value="'+value+'"]')?.focus({preventScroll:true});
+  if(dailyHistoryActive())void loadExecutionHistory();
  }
  else if(action==="audit-tab"){
   state.auditTab=value==="operations"?"operations":"sessions";
@@ -3119,6 +3210,7 @@ function selectTerminalAlgorithm(slot){
  history.replaceState(history.state,"",url);
 }
 function readViewFromURL(){
+ resetTerminal();
  state.view=resolveMidasView();
  state.algorithmId=new URLSearchParams(location.search).get("algorithm");
  if(tradingRoomActive()){
@@ -3126,7 +3218,7 @@ function readViewFromURL(){
   terminalState.mode=new URLSearchParams(location.search).get("panel")==="terminal"?"terminal":"signals";
   resetTerminal();terminalState.useLatest=false;expandedFamily=null;
   const slot=Number(id.slice(3));
-  tradingFilter.slot=(/^IL-\d{3}$/.test(id)&&slot>=10&&slot<=44)||gsSlot(id)?id:"";
+  tradingFilter.slot=(/^IL-\d{3}$/.test(id)&&slot>=10&&slot<=44&&strategyCompetitionPhase(id)==="active")||gsSlot(id)?id:"";
   tradingDesk.slots=new Set(tradingFilter.slot&&terminalState.mode!=="terminal"?[tradingFilter.slot]:[]);
  }
 }

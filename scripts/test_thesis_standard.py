@@ -1,0 +1,264 @@
+#!/usr/bin/env python3
+"""Meaningful rejection tests for the publication evidence contract."""
+from __future__ import annotations
+
+import copy
+import json
+from pathlib import Path
+import tempfile
+import unittest
+
+from audit_thesis_standard import Audit, extract_numeric_tokens, sha256_bytes, source_sha256, valuation_snapshot, load_thesis_framework
+
+
+class ThesisEvidenceContractTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        framework = load_thesis_framework()
+        self.source = "Dato: 10. Resultado: 20.\n"
+        for sid, title in framework["sections"]:
+            if sid != "summary":
+                self.source += "\n" + title + "\n"
+            for subtitle in framework["subsections"][sid]:
+                self.source += "### " + subtitle + "\nContenido documentado.\n"
+
+        self.registry = {
+            "schema_version": 1, "units": "USD millions unless stated",
+            "sources": [{"id": "S", "url": "https://example.test/filing", "locator": "Table: income statement"}],
+            "records": [
+                {"id": "F", "kind": "reported_fact", "value": 10, "unit": "USDm", "status": "sourced", "source_refs": ["S"]},
+                {"id": "TWO", "kind": "method_constant", "value": 2, "unit": "factor", "status": "documented", "reason": "Explicit test scaling factor"},
+                {"id": "C", "kind": "calculated", "value": 20, "unit": "USDm", "status": "reproduced", "formula": "F * TWO", "operands": ["F", "TWO"]},
+            ], "gaps": [],
+        }
+        self.coverage = {
+            "schema_version": 1, "source_sha256": source_sha256(self.source),
+            "blocks": [{"start_line": 1, "end_line": 1, "kind": "economic", "record_ids": ["F", "C"],
+                        "reason": "Fact and derived result", "numbers": [{"raw": "10", "record_ids": ["F"]}, {"raw": "20", "record_ids": ["C"]}]}],
+        }
+        self.report = {"ticker": "EX", "publication_gate": "approved", "source_text": self.source,
+                       "research_standard": {"version": "2026-12-08", "status": "reviewed_with_exceptions",
+                                             "numeric_registry": "research/numbers.json", "numeric_coverage": "research/coverage.json", "audit": "research/review.json"}}
+        self.watch = {"ticker": "EX", "referencePrice": 10, "currency": "USD"}
+        self.legacy = {"schema": "midas_thesis_standard_legacy_v1", "reports": {}}
+        self.report["framework_version"] = framework["version"]
+        self.report["section_layout"] = framework["sections"][1:]
+        self.quality = {
+            "framework_coverage": {
+                "version": framework["version"],
+                "sections": [row[0] for row in framework["sections"]],
+                "subsections": copy.deepcopy(framework["subsections"]),
+                "tables": [{"id": row[0], "section": row[1], "subsection": row[3], "columns": list(row[4]),
+                            "status": "rendered", "web_locator": "#table-"+row[0], "pdf_locator": "p. 1", "source_refs": ["S"]} for row in framework["tables"]],
+                "charts": [{"id": row[0], "section": row[1], "subsection": row[3], "status": "rendered",
+                            "web_locator": "#chart-"+row[0], "pdf_locator": "p. 1", "source_refs": ["S"]} for row in framework["charts"]],
+            },
+            "schema_version": 1, "ticker": "EX", "standard_version": "2026-12-08", "report_author": "analyst",
+            "source_sha256": source_sha256(self.source), "material_gaps": [],
+            "gates": [{"id": f"G0{i}", "status": "approved", "reviewer": "reviewer", "author": "analyst",
+                       "scope": "Explicit candidate review", "reviewed_at": "2026-12-08T13:00:00Z", "evidence": ["research/review-evidence.md"]} for i in range(1, 6)],
+        }
+
+    def write(self, name, value):
+        path = self.root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        content = (json.dumps(value, ensure_ascii=False) + "\n").encode()
+        path.write_bytes(content)
+        return sha256_bytes(content)
+
+    def run_audit(self):
+        self.quality["numeric_registry_sha256"] = self.write("research/numbers.json", self.registry)
+        self.quality["numeric_coverage_sha256"] = self.write("research/coverage.json", self.coverage)
+        mh = self.write("research/manifest.json", {"files": []})
+        self.quality["model_manifest"] = {"path": "research/manifest.json", "sha256": mh}
+        self.write("research/review.json", self.quality)
+        evidence = self.root / "research/review-evidence.md"
+        evidence.write_text("Independent fixture review of the declared candidate.\n")
+        self.write("data/thesis-reports.json", {"reports": [self.report]})
+        self.write("data/public-theses.json", {"records": [self.watch]})
+        self.write("data/thesis-standard-legacy.json", self.legacy)
+        return Audit(self.root).run()
+
+    def assert_rejected(self, fragment):
+        result = self.run_audit()
+        self.assertFalse(result["passed"])
+        self.assertTrue(any(fragment in error for error in result["errors"]), result["errors"])
+
+    def test_valid_contract_is_not_claimed_scientific_validation(self):
+        result = self.run_audit()
+        self.assertTrue(result["passed"], result["errors"])
+        self.assertIn("not an automated scientific", result["scope"])
+
+    def test_fact_without_source_is_rejected(self):
+        self.registry["records"][0]["source_refs"] = []
+        self.assert_rejected("lacks source")
+
+    def test_external_guidance_requires_source_and_keeps_forecast_kind(self):
+        self.registry["records"][0]["kind"] = "management_guidance_point"
+        self.assertTrue(self.run_audit()["passed"])
+        self.registry["records"][0]["source_refs"] = []
+        self.assert_rejected("management guidance lacks source")
+
+    def test_calculation_without_operands_is_rejected(self):
+        self.registry["records"][2]["operands"] = []
+        self.assert_rejected("lacks operand IDs")
+
+    def test_unknown_dependency_is_rejected(self):
+        self.registry["records"][2]["operands"] = ["MISSING"]
+        self.assert_rejected("unresolved operand")
+
+    def test_cycle_is_rejected(self):
+        self.registry["records"][2]["operands"] = ["C"]
+        self.assert_rejected("cyclic numeric dependency")
+
+    def test_nonfinite_number_is_rejected(self):
+        self.registry["records"][0]["value"] = float("nan")
+        self.assert_rejected("non-finite")
+
+    def test_orphan_numeric_occurrence_is_rejected(self):
+        self.coverage["blocks"][0]["numbers"][1]["record_ids"] = []
+        self.assert_rejected("orphan numeric occurrence")
+
+    def test_uncovered_numeric_line_is_rejected(self):
+        self.report["source_text"] = self.report["source_text"].replace("Dato: 10. Resultado: 20.\n", "Dato: 10. Resultado: 20.\nOtra cifra: 30.\n", 1)
+        self.coverage["source_sha256"] = source_sha256(self.report["source_text"])
+        self.quality["source_sha256"] = self.coverage["source_sha256"]
+        self.assert_rejected("line 2: numeric coverage count 0")
+
+    def test_duplicate_occurrence_cannot_be_omitted(self):
+        self.report["source_text"] = "Dato: 10. Otra aparición: 10. Resultado: 20.\n"
+        self.coverage["source_sha256"] = source_sha256(self.report["source_text"])
+        self.quality["source_sha256"] = self.coverage["source_sha256"]
+        self.assert_rejected("multiplicities")
+
+    def test_economic_text_cannot_be_exempted_as_metadata(self):
+        self.coverage["blocks"][0]["kind"] = "structural_metadata"
+        self.assert_rejected("improperly exempts economic prose")
+
+    def test_author_cannot_approve_own_gate(self):
+        self.quality["gates"][2]["reviewer"] = "analyst"
+        self.assert_rejected("self approval")
+
+    def test_anonymous_automatic_pass_is_rejected(self):
+        del self.quality["gates"][2]["reviewer"]
+        self.assert_rejected("reviewer and author must be named")
+
+    def test_missing_review_evidence_is_rejected(self):
+        self.quality["gates"][2]["evidence"] = ["research/nonexistent-review.md"]
+        self.assert_rejected("evidence file missing")
+
+    def test_gate_order_is_enforced(self):
+        self.quality["gates"][0], self.quality["gates"][1] = self.quality["gates"][1], self.quality["gates"][0]
+        self.assert_rejected("sequential G01..G05")
+
+    def test_changed_source_requires_new_bound_review(self):
+        self.quality["source_sha256"] = "a" * 64
+        self.assert_rejected("source_sha256 mismatch")
+
+    def test_new_approved_report_cannot_omit_standard(self):
+        self.report.pop("research_standard")
+        self.assert_rejected("new or changed approved report")
+
+    def test_owner_authorization_cannot_be_used_for_arbitrary_report(self):
+        self.report["research_standard"]["status"] = "owner_authorized_uncertified"
+        self.assert_rejected("Only the exact HIMS owner-authorized edition")
+
+    def test_legacy_is_preserved_without_certifying_new_standard(self):
+        self.report.pop("research_standard")
+        self.legacy["reports"]["EX"] = {"source_sha256": source_sha256(self.source), "valuation": valuation_snapshot(self.watch)}
+        result = self.run_audit()
+        self.assertTrue(result["passed"], result["errors"])
+        self.assertEqual(result["legacy_preserved_not_certified"], ["EX"])
+        self.assertEqual(result["current_contract_checked"], [])
+
+    def test_legacy_valuation_mutation_is_rejected(self):
+        self.report.pop("research_standard")
+        self.legacy["reports"]["EX"] = {"source_sha256": source_sha256(self.source), "valuation": valuation_snapshot(self.watch)}
+        self.watch["referencePrice"] = 11
+        self.assert_rejected("legacy valuation changed")
+
+    def test_lexical_ids_are_not_financial_numbers(self):
+        self.assertEqual(extract_numeric_tokens("GLP-1; Form 10-Q; QA11 [Q3] [A25]. Ingresos: 100; FY2026; 2,5%."), ["100", "2026", "2,5%"])
+
+    def test_full_decimal_precision_is_not_truncated(self):
+        self.assertEqual(extract_numeric_tokens("14.8700, 1.5372492262158297 y 500.4215666"), ["14.8700", "1.5372492262158297", "500.4215666"])
+
+
+
+    def test_missing_framework_is_rejected(self):
+        del self.quality["framework_coverage"]
+        self.assert_rejected("framework_coverage version")
+
+    def test_missing_required_chart_is_rejected(self):
+        self.quality["framework_coverage"]["charts"].pop()
+        self.assert_rejected("required chart catalogue")
+
+    def test_missing_chart_data_is_not_a_pass(self):
+        self.quality["framework_coverage"]["charts"][0]["status"] = "missing_data"
+        self.assert_rejected("unresolved; no certification")
+
+    def test_missing_pdf_locator_is_rejected(self):
+        del self.quality["framework_coverage"]["charts"][0]["pdf_locator"]
+        self.assert_rejected("web/PDF locators")
+
+    def test_unauthorized_chart_exception_is_rejected(self):
+        self.quality["framework_coverage"]["charts"][0].update(status="owner_exception", reason="No reported segment data")
+        self.assert_rejected("express owner authorization")
+
+    def test_current_report_version_is_required(self):
+        del self.report["framework_version"]
+        self.assert_rejected("does not declare the current framework_version")
+
+    def test_missing_actual_chapter_is_rejected(self):
+        self.report["section_layout"].pop()
+        self.assert_rejected("current source chapter anchors")
+
+    def test_missing_actual_subheading_is_rejected(self):
+        self.report["source_text"] = self.report["source_text"].replace("### Análisis VRIO\n", "", 1)
+        self.coverage["source_sha256"] = source_sha256(self.report["source_text"])
+        self.quality["source_sha256"] = self.coverage["source_sha256"]
+        self.assert_rejected("current source subheadings absent or out of order in internal")
+
+    def test_missing_declared_subheadings_is_rejected(self):
+        self.quality["framework_coverage"]["subsections"]["strategy"].pop()
+        self.assert_rejected("required thesis subheadings absent")
+
+    def test_missing_peer_management_table_is_rejected(self):
+        tables = self.quality["framework_coverage"]["tables"]
+        tables[:] = [row for row in tables if row["id"] != "management_peers"]
+        self.assert_rejected("required table catalogue")
+
+    def test_missing_individual_management_column_is_rejected(self):
+        row = next(row for row in self.quality["framework_coverage"]["tables"] if row["id"] == "management_individual")
+        row["columns"].remove("Fecha de nombramiento")
+        self.assert_rejected("table management_individual lacks required columns")
+
+    def test_wrong_sankey_subsection_is_rejected(self):
+        row = next(row for row in self.quality["framework_coverage"]["charts"] if row["id"] == "business_sankey")
+        row["subsection"] = "Productos y servicios"
+        self.assert_rejected("chart business_sankey has incorrect chapter or subsection")
+
+    def test_wrong_peer_management_subsection_is_rejected(self):
+        row = next(row for row in self.quality["framework_coverage"]["tables"] if row["id"] == "management_peers")
+        row["subsection"] = "Análisis individual de los principales directivos"
+        self.assert_rejected("table management_peers has incorrect chapter or subsection")
+
+    def test_extra_columns_tables_and_charts_are_allowed(self):
+        coverage = self.quality["framework_coverage"]
+        coverage["tables"][0]["columns"].append("Métrica sectorial adicional")
+        location = {"section": "internal", "subsection": "Capacidades técnicas y productivas",
+                    "status": "rendered", "web_locator": "#extra", "pdf_locator": "p. 2", "source_refs": ["S"]}
+        coverage["tables"].append(dict(location, id="extra_capacity_table", columns=["Capacidad"]))
+        coverage["charts"].append(dict(location, id="extra_capacity_chart"))
+        result = self.run_audit()
+        self.assertTrue(result["passed"], result["errors"])
+
+    def test_chapter_order_is_required(self):
+        self.quality["framework_coverage"]["sections"].reverse()
+        self.assert_rejected("chapters absent or out of order")
+
+
+if __name__ == "__main__":
+    unittest.main()

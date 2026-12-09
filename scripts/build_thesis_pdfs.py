@@ -64,7 +64,8 @@ def percent(x):
     return ("+" if x>0 else "")+f"{x:.2f}".replace(".",",")+" %"
 def P(text,style):
     return Paragraph(escape(str(text if text is not None else "N/D")).replace("\n","<br/>"),style)
-SECTION_IDS={"summary","business","financial","management","drivers","valuation","risks","monitoring","conclusion"}
+LEGACY_SECTION_IDS={"summary","business","competition","financial","management","drivers","valuation","calculations","risks","monitoring","conclusion"}
+SECTION_IDS=LEGACY_SECTION_IDS|{"internal","strategy"}
 SUMMARY_LABEL=re.compile(r"^(?:\d{1,2}[.)]\s*)?(?:resumen(?: ejecutivo(?: de inversión)?| para el comité)?|investment committee snapshot|investment conclusion|executive summary)$",re.I)
 CONCLUSION_LABEL=re.compile(r"^(?:\d{1,2}[.)]\s*)?conclusión(?: de inversión| (?:del|para) comité(?: de inversión)?)?$",re.I)
 
@@ -652,9 +653,12 @@ def report_pdf(record, extra, target, financial=None, document_groups=None):
             para(editorial["business"])
         elif not business_intro:
             para("El desarrollo del negocio y su posición competitiva sigue pendiente en el expediente público.")
+    heading("Mercado y competidores")
+    if not emit_integrated("competition"):
+        para("Comparación nominal de competidores pendiente de revisión en esta edición.","small")
     period = max((financial or {}).get("periods",[]),key=lambda item:item["period_end"],default=None)
     financial_items = financial_summary(period,(financial or {}).get("context_source"),s)
-    heading("Mapa financiero oficial" if period else "Lectura financiera")
+    heading("Lectura financiera")
     if period:
         # Keep the section heading and the period label adjacent to the table.
         story.extend(financial_items)
@@ -666,7 +670,7 @@ def report_pdf(record, extra, target, financial=None, document_groups=None):
         story.extend(reference_link(source, s) for source in official_filings)
     elif not period:
         story.extend(financial_items)
-    heading("Dirección y asignación de capital")
+    heading("Equipo directivo, gobierno y asignación de capital")
     if not emit_integrated("management"):
         para("Aún no documentado en el expediente publicado.","small")
     heading("Hipótesis y catalizadores")
@@ -721,11 +725,14 @@ def report_pdf(record, extra, target, financial=None, document_groups=None):
     elif not cases:
         para("El expediente público carece de precios objetivo y tasas anuales acreditadas para 2031.","small")
     emit_integrated("valuation")
+    heading("Cálculos y trazabilidad numérica")
+    if not emit_integrated("calculations"):
+        para("Trazabilidad numérica completa pendiente de revisión en esta edición; se conservan los cálculos históricos disponibles.","small")
     heading("Riesgos e invalidación")
     if not emit_integrated("risks"):
         for item in editorial.get("risks") or editorial_items((extra or {}).get("risks") or record.get("risks") or "Pendiente de documentar"):
             para("• "+item)
-    heading("Seguimiento documental")
+    heading("Fuentes y seguimiento documental")
     if not emit_integrated("monitoring") and editorial.get("monitoring"):
         para(editorial["monitoring"])
     if record.get("earningsRecord"):
@@ -787,7 +794,7 @@ const record = catalog.records.find(r=>r.ticker===ticker);
 if (!record || !reports.get(ticker)) throw Error("No validated web report");
 const article = renderThesisReport(record,reports.get(ticker),financial.get(ticker)||null,null,docs.get(ticker)||[]);
 if (!article.includes('data-thesis="'+ticker+'"')) throw Error("Wrong web article");
-for (const section of ["summary","business","financial","management","drivers","valuation","risks","monitoring","conclusion"])
+for (const section of ["summary","business","competition","financial","management","drivers","valuation","calculations","risks","monitoring","conclusion"])
   if (!article.includes('id="report-'+section+'"')) throw Error("Incomplete web article: "+section);
 // Read the page's actual stylesheet order; the printed article must not use a
 // second, manually maintained CSS cascade.
@@ -827,7 +834,7 @@ const printCss = "@page {size:A4;margin:16mm 13mm 16mm} @media print {"+
 ".thesis-report .thesis-report-nav,.thesis-report .thesis-report-actions{display:none!important;}"+
 ".thesis-report .thesis-report-kpis{grid-template-columns:repeat(2,minmax(0,1fr));}"+
 ".thesis-report[data-thesis='HIMS'] #report-summary{break-before:page;page-break-before:always;}"+
-".thesis-report[data-thesis='HIMS'] .thesis-report-kpis,.thesis-report[data-thesis='HIMS'] .thesis-stat,.thesis-report[data-thesis='HIMS'] .thesis-source-semantic-table,.thesis-report[data-thesis='HIMS'] .thesis-report-table{break-inside:avoid!important;page-break-inside:avoid!important;}"+
+".thesis-report[data-thesis='HIMS'] .thesis-report-kpis,.thesis-report[data-thesis='HIMS'] .thesis-stat,.thesis-report[data-thesis='HIMS'] .thesis-report-table{break-inside:avoid!important;page-break-inside:avoid!important;}.thesis-report[data-thesis='HIMS'] .thesis-source-table-wrap,.thesis-report[data-thesis='HIMS'] .thesis-source-semantic-table,.thesis-report[data-thesis='HIMS'] .thesis-source-table{break-inside:auto!important;page-break-inside:auto!important;}"+
 ".thesis-report[data-thesis='HIMS'] thead{break-after:avoid;page-break-after:avoid;}"+
 "}";
 const expanded = article.replace(/<details\b([^>]*)>/g,(tag,attrs)=>/\bopen(?:\s|=|$)/.test(attrs)?tag:"<details open"+attrs+">");
@@ -962,6 +969,11 @@ def mirror_web_report(ticker, theses_path, reports_path, provisional_path, finan
     print("OK: browser mirror generated from renderThesisReport:", ticker, "-", count, "article blocks verified")
 
 
+def uses_web_mirror(ticker, report=None):
+    """Existing mirrored reports and migrated current-framework reports share the web renderer."""
+    return ticker in {"ADBE", "HIMS"} or (report or {}).get("framework_version") is not None
+
+
 def main():
     arg=argparse.ArgumentParser()
     arg.add_argument("--theses",required=True)
@@ -978,7 +990,7 @@ def main():
     output=Path(opt.output);output.mkdir(parents=True,exist_ok=True)
     for record in records:
         ticker = record["ticker"]
-        if ticker in {"ADBE", "HIMS"}:
+        if uses_web_mirror(ticker, reports.get(ticker)):
             mirror_web_report(ticker,opt.theses,opt.reports,opt.provisional,financial_path,output/(ticker+".pdf"))
         else:
             report_pdf(record,reports.get(ticker),output/(ticker+".pdf"),financial.get(ticker),official_document_groups(thesis_catalog,ticker))
@@ -987,3 +999,4 @@ def main():
     print("OK:",len(pdfs),"PDFs reproducibles desde el catálogo MIDAS")
 
 if __name__=="__main__":main()
+

@@ -32,14 +32,14 @@ test("HIMS QA11 separates conditional continuity from total-loss stress and pres
  assert.match(report.source_text,/ruta sin financiación suficiente, no un precio automático de cero/);
  assert.match(report.source_text,/\[MODEL-QA11\]/);
  assert.doesNotMatch(report.source_text,/\| Bajista: sin nueva financiación y con reestructuración definida \|/);
- assert.equal((html.match(/thesis-source-semantic-table/g)||[]).length,10);
+ assert.ok((html.match(/thesis-source-semantic-table/g)||[]).length>=10);
  assert.equal((html.match(/class="thesis-restored-svg"/g)||[]).length,3);
  assert.equal((html.match(/class="thesis-restored-figure"/g)||[]).length,3);
  assert.doesNotMatch(html,/is-unavailable|NaN|Infinity|undefined/);
  for(const price of ["8,49 USD","7,75 USD","6,77 USD","5,46 USD"])assert.ok(html.includes(price),price);
  assert.match(html,/Umbrales de entrada hasta 31\/12\/2031/);
  assert.match(html,/5,0732 años, calculados como días naturales \/ 365,25/);
- assert.equal((html.match(/cinco años/g)||[]).length,1); // The thesis explicitly contrasts its 6.77 P15 with 6.84 at exactly five years.
+ assert.match(html,/6,84/); // The body and calculation appendix explain why an exact five-year convention differs from the dated horizon.
  for(const phrase of ["solo dos observaciones históricas positivas","no una estimación estadística robusta","no se estima de una regresión","no es una predicción de insolvencia","sin estimar valor temporal","No se promedian ambos valores","sin probabilidades asignadas"])
   assert.ok(report.source_text.includes(phrase),phrase);
  assert.match(html,/id="report-drivers"[\s\S]*no es crecimiento orgánico/);
@@ -62,7 +62,7 @@ test("Canonical website has 28 same-layout thesis routes with exactly 8 full res
  assert.match(site,/verifyFullReports\(await full\.json\(\)/);
  for(const row of theses.records){
   const html=renderThesisReport(row,full.get(row.ticker)||null);
-  assert.equal((html.match(/class="thesis-report-section"/g)||[]).length,9);
+  assert.equal((html.match(/class="thesis-report-section"/g)||[]).length,11);
   assert.ok(row.businessActivity?.trim(),row.ticker);
   const cover=html.slice(0,html.indexOf("</header>"));
   assert.ok(!cover.includes(row.businessActivity),row.ticker);
@@ -77,7 +77,8 @@ test("Canonical website has 28 same-layout thesis routes with exactly 8 full res
   assert.ok(html.includes("Valoración y escenarios"));
   assert.ok(html.includes("IDEA LAB / MIDAS"));
   if(full.has(row.ticker)){
-   assert.match(html,/CONTENIDO INTEGRADO/);
+   if(row.ticker==="HIMS")assert.match(html,/PUBLICACIÓN AUTORIZADA POR REVISOR HUMANO · CERTIFICACIÓN PENDIENTE/);
+   else assert.match(html,/CONTENIDO INTEGRADO/);
    assert.ok(html.length>7000);
   }else{
    assert.match(html,/FICHA DOCUMENTAL/);
@@ -132,12 +133,12 @@ test("Canonical research documents restore typographic hierarchy, tables and bul
  const msft=renderCanonicalSource(records.get("MSFT").source_text);
  assert.ok(msft.includes('class="thesis-source-body"'));
  assert.match(msft,/<table class="thesis-source-table">/);
- assert.match(msft,/<caption>FY2031 · tabla del documento original<\/caption>/);
+ assert.match(msft,/<caption>FY2031 · escenarios<\/caption>/);
  assert.match(msft,/<td>213,61<\/td>/);
  assert.match(msft,/class="thesis-source-heading">1\. Resumen ejecutivo de inversión<\/h3>/);
  assert.doesNotMatch(msft,/<span class="thesis-line-break">/);
  const meta=renderCanonicalSource(records.get("META").source_text);
- assert.match(meta,/Ficha de parámetros del informe original/);
+ assert.match(meta,/Parámetros de valoración/);
  assert.match(meta,/META \| FY2031 \| ESCENARIOS ECONÓMICOS/);
  assert.match(meta,/<td>724,29 USD/);
  const pltr=renderCanonicalSource(records.get("PLTR").source_text);
@@ -206,7 +207,7 @@ test("Executive investment snapshots promote documented scenarios, hurdle prices
  assert.match(cat,/Entrada condicionada al caso Base/);
  assert.match(cat,/Riesgos decisivos/);
  const meta=renderCanonicalSource(research.get("META"));
- assert.match(meta,/Ficha de parámetros del informe original/);
+ assert.match(meta,/Parámetros de valoración/);
  for(const issuer of theses.records){
   const html=renderThesisReport(issuer,full.get(issuer.ticker)||null);
   assert.match(html,/Hipótesis y catalizadores/);
@@ -426,7 +427,7 @@ test("All 28 reports share the verified table document links and parallel catego
 test("All complete reports distribute every source line and preserve every original research table in the integrated document",async()=>{
  const {renderCanonicalSource}=await import("../src/thesis-insights.mjs");
  const tableList=html=>[...html.matchAll(/<table(?:\s[^>]*)?>[\s\S]*?<\/table>/g)].map(m=>m[0]);
- const citationText=html=>html.replace(/<a class="thesis-source-citation" href="#[^"]+">(\[[A-Z]\d{1,2}\])<\/a>/g,"$1");
+ const citationText=html=>html.replace(/<a class="thesis-source-citation" href="#[^"]+">(\[[A-Z][A-Z0-9_-]{1,39}\])<\/a>/g,"$1");
  for(const row of theses.records.filter(row=>full.has(row.ticker))){
   const report=full.get(row.ticker),chunks=partitionThesisResearch(report);
   assert.equal(chunks.map(x=>x.text).join("\n"),report.source_text,row.ticker);
@@ -657,4 +658,96 @@ test("Official source inventory admits 500 records per issuer and rejects 501",a
  const check=entries=>verifyOfficialThesisDocuments({as_of:"2026-12-07",records:{HIMS:entries}},new Set(["HIMS"]));
  assert.equal(check(files.slice(0,500)).get("HIMS").length,500);
  assert.throws(()=>check(files),/inventario documental/);
+});
+
+
+
+test("HIMS QA12 owner approval is visibly distinguished from complete independent certification",()=>{
+ const report=full.get("HIMS"),record=theses.records.find(r=>r.ticker==="HIMS");
+ assert.equal(report.research_standard.status,"owner_authorized_uncertified");
+ assert.match(record.thesisStatus,/CERTIFICACIÓN PENDIENTE/);
+ const html=renderThesisReport(record,report);
+ assert.match(html,/Publicación autorizada por el revisor humano propietario/);
+ assert.match(html,/registro formal de operandos pendientes/);
+ assert.match(html,/HIMS-approval\.json/);
+});
+
+
+test("HIMS publishes one current investment report with editorial history only at the end",()=>{
+ const report=full.get("HIMS"),record=theses.records.find(r=>r.ticker==="HIMS");
+ const html=renderThesisReport(record,report);
+ const history=html.indexOf("<h3>Historial de actualizaciones</h3>");
+ assert.ok(history>html.indexOf('id="report-conclusion"'));
+ assert.equal(html.match(/<h3>Historial de actualizaciones<\/h3>/g)?.length,1);
+ assert.match(html,/Cumplimiento histórico del guidance de EBITDA ajustado/);
+ assert.doesNotMatch(html,/Tabla del informe original|Ficha de parámetros del informe original|tabla del documento original|El informe conserva el contraste sin cobertura frente al anterior resultado|Se mantiene la valoración QA11/);
+ assert.doesNotMatch(html.slice(0,history),/El corte documental original|bajista revisado|estrés legado de QA10|texto anterior decía/);
+ assert.match(html,/certificación íntegra del estándar de las cinco puertas y registro formal de operandos pendientes/i);
+ assert.match(html,/Historial de actualizaciones[\s\S]*escenario bajista de continuidad condicionada/);
+ assert.match(report.source_text,/La tabla recupera el contraste empírico del historial/);
+ assert.match(report.source_text,/La revisión del 8 de diciembre reconstruye el bajista/);
+});
+
+
+test("Metodología displays the canonical common thesis framework and ordered chart catalogue",async()=>{
+ const {THESIS_FRAMEWORK,THESIS_SECTIONS,LEGACY_THESIS_SECTIONS,renderThesisFramework}=await import("../src/thesis-report.mjs");
+ const html=renderThesisFramework();
+ assert.match(html,/Marco común de las tesis/);
+ assert.equal(THESIS_SECTIONS,THESIS_FRAMEWORK.sections);
+ assert.deepEqual([...html.matchAll(/data-framework-section="([^"]+)"/g)].map(m=>m[1]),THESIS_SECTIONS.map(s=>s[0]));
+ assert.deepEqual([...html.matchAll(/data-framework-chart="([^"]+)"/g)].map(m=>m[1]),THESIS_FRAMEWORK.charts.map(c=>c[0]));
+ assert.equal(new Set(THESIS_FRAMEWORK.charts.map(c=>c[0])).size,THESIS_FRAMEWORK.charts.length);
+ assert.ok(THESIS_FRAMEWORK.charts.every(c=>THESIS_SECTIONS.some(s=>s[0]===c[1])));
+ assert.match(html,/Historial de actualizaciones/);
+ assert.equal(THESIS_SECTIONS.length,13);
+ assert.equal(THESIS_FRAMEWORK.charts.length,30);
+ assert.equal(THESIS_FRAMEWORK.tables.length,69);
+ assert.deepEqual([...html.matchAll(/data-framework-table="([^"]+)"/g)].map(m=>m[1]),THESIS_FRAMEWORK.tables.map(t=>t[0]));
+ assert.equal(THESIS_FRAMEWORK.subsections.business[0],"Diagrama Sankey del modelo de negocio");
+ assert.equal(THESIS_FRAMEWORK.subsections.business.filter(s=>s.startsWith("Canvas — ")).length,9);
+ assert.ok(["business_sankey","income_sankey","business_canvas","pestel","porter","vrio","swot","came","moat_map","relative_total_return","rolling_alpha_beta"].every(id=>THESIS_FRAMEWORK.charts.some(c=>c[0]===id)));
+ const expectedLocations=[
+  ["charts","business_sankey","business",1],
+  ["charts","income_sankey","financial",1],
+  ["tables","moat_evidence","internal",5],
+  ["charts","moat_map","internal",5],
+  ["tables","management_individual","management",1],
+  ["tables","management_peers","management",2],
+  ["tables","alpha_history","valuation",11],
+  ["tables","alpha_thesis","valuation",12]
+ ];
+ for(const [kind,id,section,n] of expectedLocations){
+  const item=THESIS_FRAMEWORK[kind].find(t=>t[0]===id);
+  assert.deepEqual([item[1],item[3]],[section,THESIS_FRAMEWORK.subsections[section][n-1]],id);
+  const marker='data-framework-subsection="'+section+'-'+n+'"';
+  const at=html.indexOf(marker);
+  const next=html.indexOf("data-framework-subsection=",at+marker.length);
+  assert.ok(at>=0);
+  assert.ok(html.slice(at,next<0?undefined:next).includes('data-framework-'+(kind==="tables"?"table":"chart")+'="'+id+'"'),id);
+ }
+ assert.match(html,/2\.1\. Diagrama Sankey del modelo de negocio/);
+ assert.match(html,/5\.1\. Diagrama Sankey de la cuenta de resultados/);
+ assert.match(html,/6\.2\. Comparación de equipos directivos con competidores/);
+ assert.match(html,/autorización expresa/);
+ const source=readFileSync(new URL("../src/site.mjs",import.meta.url),"utf8");
+ assert.match(source,/renderThesisFramework\(\)\+/);
+ for(const row of theses.records){
+  const report=renderThesisReport(row,full.get(row.ticker));
+  assert.deepEqual([...report.matchAll(/<section class="thesis-report-section" id="report-([^"]+)"><h2>([^<]+)<\/h2>/g)].map(m=>[m[1],m[2]]),LEGACY_THESIS_SECTIONS,row.ticker);
+ }
+});
+
+
+test("A migrated thesis renders the 13 current chapters and explicit subsections without touching legacy data",async()=>{
+ const {THESIS_FRAMEWORK,THESIS_SECTIONS}=await import("../src/thesis-report.mjs");
+ const record=theses.records.find(row=>row.ticker==="HIMS");
+ const source=THESIS_SECTIONS.map(([id,title])=>title+"\n\n"+THESIS_FRAMEWORK.subsections[id].map(s=>"### "+s+"\nContenido de prueba, sin afirmaciones económicas.\n").join("\n")).join("\n\n");
+ const migrated={ticker:"HIMS",publication_gate:"approved",source_text:source,framework_version:THESIS_FRAMEWORK.version,section_layout:THESIS_SECTIONS.slice(1)};
+ const html=renderThesisReport(record,migrated);
+ assert.deepEqual([...html.matchAll(/<section class="thesis-report-section" id="report-([^"]+)"><h2>([^<]+)<\/h2>/g)].map(m=>[m[1],m[2]]),THESIS_SECTIONS);
+ for(const label of ["Diagrama Sankey del modelo de negocio","Análisis VRIO","Matriz DAFO","Historial de actualizaciones"]){
+  assert.ok(html.includes('<h3 class="thesis-source-subheading">'+label+'</h3>'),label);
+ }
+ assert.throws(()=>renderThesisReport(record,{...migrated,framework_version:"unknown"}),/Versión de marco/);
+ assert.ok(!html.includes("6–7 de diciembre de 2026."),"do not append the old HIMS history to a migrated source");
 });

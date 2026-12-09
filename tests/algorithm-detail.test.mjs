@@ -98,7 +98,7 @@ test("Independent institutional campaign cannot override the original IL-012 or 
  assert.strictEqual(economicRecordFor("IL-012",{feed:syntheticFeed,original}),original.bySlot.get("IL-012"));
  // Do not display another campaign even temporarily while original data loads.
  assert.equal(economicRecordFor("IL-012",{feed:syntheticFeed}),null);
- const active=Array.from({length:35},(_,i)=>"IL-"+String(i+10).padStart(3,"0"));
+ const active=Array.from({length:35},(_,i)=>i+10).filter(n=>n<28||n>36).map(n=>"IL-"+String(n).padStart(3,"0"));
  const rows=active.map(id=>({id,record:economicRecordFor(id,{feed,original})}));
  const expected=paperLeaderboard(active.map(id=>({id,record:original.bySlot.get(id)||null})));
  assert.equal(paperLeaderboard(rows).id,expected.id);
@@ -448,7 +448,7 @@ test("MIDAS header replaces corporate links and retires the catalogue view",()=>
  assert.ok(html.includes('<header class="topbar midas-topbar">'));
  assert.ok(html.includes('<nav class="product-tabs midas-header-menu"'));
  assert.ok(html.includes('data-view="competition"'));
- assert.ok(html.includes('data-view="monitoring"'));
+ assert.ok(!html.includes('data-view="monitoring"'),"Operational health belongs inside the trading room");
  assert.ok(!html.includes('class="global-nav"'));
  assert.ok(!html.includes('data-view="archive"'));
  assert.ok(!site.includes("function archive(){"));
@@ -457,7 +457,7 @@ test("MIDAS header replaces corporate links and retires the catalogue view",()=>
    "Historic bookmarks should resolve to the main competition");
  assert.ok(css.includes(".midas-topbar .midas-header-menu"));
 });
-test("Monitoring has two tabs, a real audit selector and the SAME trade table as each algorithm",()=>{
+test("Integrated monitoring preserves the real audit selector and SAME trade table as each algorithm",()=>{
  const site=readFileSync(new URL("../src/site.mjs",import.meta.url),"utf8");
  for(const text of [
    "function monitoring(){",'data-action="monitoring-tab"',"monitoring-panel-summary",
@@ -733,8 +733,8 @@ test("Three lifecycle cohorts exhaust the 64 validated slots with no overlap",as
  verifyFullRoster(roster);
  const all=roster.entries.map(e=>({id:e.slot,record:null,group:e.group}));
  const parts=partitionCompetitionRows([...all,...candidates.candidates.map(e=>({id:e.id,candidate:e,group:e.group}))]);
- assert.equal(parts.active.length,35);
- assert.equal(parts.obsolete.length,13);
+ assert.equal(parts.active.length,26);
+ assert.equal(parts.obsolete.length,22);
  assert.equal(parts.development.length,19);
  assert.equal(parts.development.filter(r=>r.candidate).length,3);
  assert.equal(parts.active.length+parts.obsolete.length+parts.development.length,67);
@@ -746,6 +746,8 @@ test("Three lifecycle cohorts exhaust the 64 validated slots with no overlap",as
  assert.equal(parts.development[15].id,"IL-064");
  assert.equal(parts.development[16].id,"IL-R001");
  assert.equal(parts.development[18].id,"IL-R003");
+ for(let n=28;n<=36;n++)assert.equal(strategyCompetitionPhase("IL-"+String(n).padStart(3,"0")),"obsolete");
+ assert.equal(strategyCompetitionPhase("IL-027"),"active");
  assert.equal(strategyCompetitionPhase("IL-037"),"active");
  assert.equal(strategyCompetitionPhase("IL-044"),"active");
  assert.equal(strategyCompetitionPhase("IL-045"),"obsolete");
@@ -1059,7 +1061,7 @@ test("manual trading refresh gives a visible outcome even if the published snaps
   tradingRoomActive:()=>true,liveSessionActive:()=>true,
   fetch:async(path,opts)=>{assert.equal(path,"./data/execution-signals.json");assert.equal(opts.cache,"no-store");
    return {ok:true,json:async()=>same};},
-  verifyLiveSignals:doc=>doc,
+  verifyLiveSignals:doc=>doc,activeSignalsOnly:doc=>doc,
   paintTradingRoom:()=>paints.push("room"),
   paintTradingRefresh:()=>paints.push("refresh"),
   paintLiveSession:()=>paints.push("live"),
@@ -1475,4 +1477,64 @@ test("Competition table keeps a desktop sticky header and the thesis zebra patte
  assert.ok(css.includes(".full-competition-table thead{display:none}"),"Preserve narrow-screen cards");
  const digest=createHash("sha256").update(css).digest("hex").slice(0,12);
  assert.ok(index.includes("./styles.css?v="+digest));
+});
+
+
+test("The trading room owns all six tabs and legacy monitoring bookmarks resolve to it",async()=>{
+ const {runInNewContext}=await import("node:vm");
+ const site=readFileSync(new URL("../src/site.mjs",import.meta.url),"utf8");
+ const html=readFileSync(new URL("../index.html",import.meta.url),"utf8");
+ assert.doesNotMatch(html,/data-view="monitoring"/);
+ const tabs=site.slice(site.indexOf("function tradingTabs(){"),site.indexOf("function tradingRoom(){"));
+ const definitions=site.match(/const monitoringTabs=\[\[.*?\]\];/)[0];
+ const ctx={state:{view:"monitoring",monitoringTab:"today"},terminalState:{mode:"terminal"}};
+ runInNewContext(definitions+tabs+";globalThis.tabs=tradingTabs;",ctx);
+ const rendered=ctx.tabs();
+ assert.equal((rendered.match(/<button /g)||[]).length,6);
+ for(const label of ["Panel","Terminal de análisis","Sesión de hoy","Indicadores","Operaciones","Histórico de sesiones"])assert.ok(rendered.includes(label));
+ assert.match(rendered,/data-value="today" aria-pressed="true"/);
+ assert.equal((rendered.match(/aria-pressed="true"/g)||[]).length,1);
+ ctx.state.view="trading";
+ assert.match(ctx.tabs(),/data-value="terminal" aria-pressed="true"/);
+ const route=site.slice(site.indexOf("function resolveMidasView(){"),site.indexOf("function go(view){"));
+ const routes={state:{},URL,URLSearchParams,viewNames:["home","competition","trading","monitoring"],location:{href:"https://example.test/?view=monitoring",search:"?view=monitoring"},history:{replaceState:(_s,_t,u)=>{routes.location.href=String(u);routes.location.search=u.search;}}};
+ runInNewContext(definitions+route+";globalThis.resolve=resolveMidasView;",routes);
+ assert.equal(routes.resolve(),"monitoring");
+ assert.equal(routes.state.monitoringTab,"today");
+ assert.equal(routes.location.search,"?view=trading&panel=today");
+ for(const panel of ["today","summary","operations","daily","terminal"]){
+  routes.location.href="https://example.test/?view=trading&panel="+panel;
+  routes.location.search="?view=trading&panel="+panel;
+  assert.equal(routes.resolve(),panel==="terminal"?"trading":"monitoring");
+  if(panel!=="terminal")assert.equal(routes.state.monitoringTab,panel);
+ }
+ assert.match(site,/monitoring:tradingRoom/);
+ assert.match(site,/if\(health\)return header\+monitoring\(\)/);
+ assert.match(site,/state\.view==="monitoring"&&b\.dataset\.view==="trading"/);
+ assert.match(site,/url\.searchParams\.set\("view","trading"\);url\.searchParams\.set\("panel",value\)/);
+ assert.match(site,/const liveSessionActive=\(\)=>state\.view==="monitoring"&&state\.monitoringTab==="today"/);
+ assert.match(site,/const dailyHistoryActive=\(\)=>state\.view==="monitoring"&&state\.monitoringTab==="daily"/);
+});
+
+
+test("Deferred weekly archive is excluded from active signals and terminal without losing historical transport",async()=>{
+ const {runInNewContext}=await import("node:vm");
+ const {strategyCompetitionPhase}=await import("../src/competition-roster.mjs");
+ const block=source.slice(source.indexOf("function activeSignalsOnly(doc)"),source.indexOf("const validSignalTicker="));
+ const ctx={strategyCompetitionPhase};
+ runInNewContext(block+";this.filter=activeSignalsOnly;",ctx);
+ const entries=Array.from({length:35},(_,i)=>["IL-"+String(i+10).padStart(3,"0"),{label:"Book"}]);
+ const tracks=Object.fromEntries(entries);
+ const raw={tracks,opening_plans:{"2026-12-08":{tracks}}};
+ const current=ctx.filter(raw);
+ assert.equal(Object.keys(raw.tracks).length,35);
+ assert.equal(Object.keys(current.tracks).length,26);
+ assert.equal(Object.keys(current.opening_plans["2026-12-08"].tracks).length,26);
+ for(let n=28;n<=36;n++){
+  const id="IL-"+String(n).padStart(3,"0");
+  assert.ok(raw.tracks[id]);assert.equal(current.tracks[id],undefined);
+ }
+ assert.match(source,/activeSignalsOnly\(verifyLiveSignals\(await response\.json\(\)\)\)/);
+ assert.match(source,/first:19,last:27/);
+ assert.match(source,/Archivo · liquidación diferida retirada/);
 });

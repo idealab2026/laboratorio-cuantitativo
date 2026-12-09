@@ -218,10 +218,12 @@ class ReportTests(unittest.TestCase):
         self.assertIsNone(old["day_return_pct"])
         self.assertEqual(old["currency"], "USD")
         self.assertEqual(old["equity_history"][-1], {"date": "2026-10-09", "nav": 101000.0})
-        self.assertEqual(old["activity_state"], "pending")
-        self.assertEqual(old["activity_label"], "2 señales congeladas · liquidación semanal pendiente")
+        self.assertEqual(old["activity_state"], "unknown")
+        self.assertEqual(old["activity_label"], "Archivo · liquidación diferida retirada")
+        self.assertEqual(old["pending_orders_count"], 0)
+        self.assertEqual(old["archived_pending_orders_count"], 2)
         self.assertIn("NO participa en la competición diaria", old["note"])
-        self.assertEqual(old["activity_tickers"], ["AMD", "INTC"])
+        self.assertEqual(old["activity_tickers"], [])
         self.assertEqual(len(set(row["id"] for row in result["tracks"])), len(result["tracks"]))
 
 
@@ -607,6 +609,29 @@ class ReportTests(unittest.TestCase):
         self.assertTrue(intact["comparison_eligible"])
         self.assertNotIn("unobserved_weekly_sales_count", intact)
         self.assertEqual(state, original)
+
+
+        # Approved contingency is reported separately, but is still not an
+        # observed execution and does not qualify as certified performance.
+        future = copy.deepcopy(state)
+        future["last_session"] = "2026-12-11"
+        for book in future["strategies"].values():
+            book["equity"][-1]["date"] = "2026-12-11"
+        future["strategies"]["lgbm_direction"]["events"].append({
+            "date": "2026-12-11", "type": "sell", "ticker": "DDD",
+            "execution": "simulated_week_close",
+            "contingency": {"policy": "weekly_exit_contingency_v1",
+                            "scheduled_session": "2026-12-11"}})
+        future_before = copy.deepcopy(future)
+        out = build(self.registry, self.config, now=self.now,
+                    weekly_config=config, weekly_daily_state=future)
+        row = next(r for r in out["tracks"] if r["id"] == "weekly_ml_lgbm_direction_2026")
+        self.assertEqual(row["unobserved_weekly_sales_count"], 3)
+        self.assertEqual(row["contingency_weekly_sales_count"], 1)
+        self.assertEqual(row["contingency_weekly_sales_sessions"], ["2026-12-11"])
+        self.assertFalse(row["comparison_eligible"])
+        self.assertIn("Contingencia autorizada:", row["note"])
+        self.assertEqual(future, future_before)
 
 
 if __name__ == "__main__":

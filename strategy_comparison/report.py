@@ -498,6 +498,16 @@ def build(registry, paper_config, paper_state=None, legacy_state=None, now=None,
                 row["unobserved_weekly_sales_count"] = len(unobserved_sales)
                 row["unobserved_weekly_sales_sessions"] = sessions
                 row["data_quality_status"] = "unobserved_weekly_sales_in_nav"
+                contingencies = [event for event in unobserved_sales
+                                 if isinstance(event.get("contingency"), dict)
+                                 and event["contingency"].get("policy") == "weekly_exit_contingency_v1"
+                                 and event["contingency"].get("scheduled_session") == event["date"]]
+                if contingencies:
+                    row["contingency_weekly_sales_count"] = len(contingencies)
+                    row["contingency_weekly_sales_sessions"] = sorted({e["date"] for e in contingencies})
+                    row["note"] += (" Contingencia autorizada: " + str(len(contingencies))
+                                    + " ventas obligatorias valoradas al cierre previsto; incluidas en el NAV paper, "
+                                    "no acreditadas como ejecución contemporánea.")
                 row["note"] += (
                     " AVISO AUDITORÍA: " + str(len(unobserved_sales))
                     + " ventas semanales estimadas con cierre histórico ("
@@ -551,10 +561,17 @@ def build(registry, paper_config, paper_state=None, legacy_state=None, now=None,
                 "note": "Libro semanal prospectivo desde 02/10/2026: liquidación al final de "
                         "la siguiente semana, sin NAV diario ni fills registrados lunes-jueves. "
                         "Resultado semanal separado; NO participa en la competición diaria ni "
-                        "se suma a la rentabilidad de la campaña diaria."
+                        "se suma a la rentabilidad de la campaña diaria. Desde el 08/12/2026 "
+                        "queda archivado: las instrucciones pendientes se conservan únicamente como evidencia histórica."
             }
-            legacy.update(_activity(None, book.get("pending"),
-                                    pending_label="señales congeladas · liquidación semanal pendiente"))
+            legacy.update({
+                "activity_state": "unknown",
+                "activity_label": "Archivo · liquidación diferida retirada",
+                "activity_tickers": [],
+                "open_positions_count": 0,
+                "pending_orders_count": 0,
+                "archived_pending_orders_count": len(book.get("pending") or []),
+            })
             rows.append(legacy)
     for strategy_key, item in tfg_tracks.items():
         capital_tfg = None if tfg_config is None else _equity(

@@ -1540,3 +1540,50 @@ a.thesis-issuer-identity:hover .thesis-issuer-name{text-decoration:underline}
 .session-live-legend .legend-shared-unknown{background:#675b76}
 .session-live-legend .legend-planned{background:#fff}
 @media(max-height:500px){.session-live-scroll{max-height:85vh}}
+
+/* Today's session: each portfolio row is a native, keyboard-accessible disclosure. */
+.session-trade-disclosure{padding:0;min-height:0}
+.session-row-toggle{cursor:pointer;list-style:none;min-height:54px;padding-top:5px;padding-bottom:5px}
+.session-row-toggle::-webkit-details-marker{display:none}
+.session-row-toggle::marker{content:""}
+.session-row-toggle:focus-visible{outline:2px solid #17669d;outline-offset:-2px}
+.session-row-toggle .session-live-lane-name{position:relative;padding-left:17px}
+.session-row-toggle .session-live-lane-name::before{content:"";position:absolute;left:1px;top:5px;width:7px;height:7px;border-right:2px solid #526980;border-bottom:2px solid #526980;transform:rotate(-45deg)}
+.session-trade-disclosure[open]>.session-row-toggle .session-live-lane-name::before{transform:rotate(45deg);top:3px}
+.session-trade-content{padding:12px 16px 16px 33px;border-top:1px solid #dce4eb;background:#fff;color:#173854;font-family:system-ui,sans-serif;font-size:.81rem}
+.session-trade-content .session-live-note{margin:5px 0 8px}
+.session-trade-table{width:100%;border-collapse:collapse;font-size:.76rem;font-variant-numeric:tabular-nums}
+.session-trade-table th,.session-trade-table td{padding:6px 9px;border-bottom:1px solid #e6edf2;text-align:left;white-space:nowrap}
+.session-trade-table thead th{background:#f4f7fa;color:#526980}
+.session-trade-table tbody tr:last-child>*{border-bottom:0}
+.session-trade-table td:nth-child(n+4),.session-trade-table th:nth-child(n+4){text-align:right}
+
+
+/* Session tabs group by signal cadence; hidden rows retain their disclosure state. */
+.session-frequency-tabs{margin-top:8px;margin-bottom:10px}
+.session-frequency-tabs .outline-btn{display:inline-flex;align-items:center;gap:7px}
+.session-frequency-count{font-variant-numeric:tabular-nums;opacity:.8;font-weight:650}
+.session-live-body>.session-trade-disclosure[hidden]{display:none!important}
+.session-live-body>.session-individual-lane:nth-child(odd of :not([hidden])){background:#f2f6fa}
+.session-live-body>.session-individual-lane:nth-child(even of :not([hidden])){background:#fff}
+.session-live-body>.session-individual-lane:hover{background:#e8f0f7}
+.session-frequency-empty{padding:10px 16px}
+
+
+/* Recorded order rejections are separate from paper fills and engine failures. */
+.session-live-status small.session-order-incident{color:#8f4125;font-weight:700}
+.session-incidents{margin-top:10px;padding-top:10px;border-top:1px solid #dce5ed}
+.session-incident-reason{color:#8f4125}
+.session-incidents .session-trade-table small{display:block;color:#546879;font-weight:400}
+
+/* Shared thesis framework: compact index and chart catalogue. */
+#method-thesis-framework .framework-chapters,#method-thesis-framework .framework-subsections{list-style:none;padding:0;margin:0}
+#method-thesis-framework .framework-chapters{display:grid;gap:14px}
+#method-thesis-framework .framework-chapters>li{border:1px solid var(--line);border-radius:8px;padding:14px 18px;background:var(--panel,#fff)}
+#method-thesis-framework .framework-chapters h3{margin:0 0 8px;font-size:1.04rem;color:var(--navy)}
+#method-thesis-framework .framework-subsections>li{border-top:1px solid var(--line);padding:7px 0}
+#method-thesis-framework .framework-subtitle{font-size:.88rem;font-weight:600;color:var(--navy)}
+#method-thesis-framework .framework-deliverables{list-style:none;margin:5px 0 0;padding-left:14px;border-left:2px solid var(--line)}
+#method-thesis-framework .framework-deliverables li{padding:4px 0 7px;font-size:.81rem;line-height:1.45}
+#method-thesis-framework .framework-deliverables small{display:block;color:#607185;font-size:.76rem;overflow-wrap:anywhere}
+@media(max-width:700px){#method-thesis-framework .framework-chapters>li{padding:10px 12px}}

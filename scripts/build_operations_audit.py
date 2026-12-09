@@ -252,6 +252,12 @@ def normalize_ledger(ledger, source):
         execution=event.get("execution")
         if source=="weekly_ml_daily_state/ledger.json" and execution=="simulated_week_close":
             item["price_basis"]="historical_week_close_proxy"
+            receipt=event.get("contingency")
+            if isinstance(receipt,dict) and receipt.get("policy")=="weekly_exit_contingency_v1":
+                item.update(reason="Contingencia: salida semanal obligatoria no observada; cierre OHLC de la sesión prevista, con costes. No es un fill contemporáneo.",
+                            reason_basis="engine_rule",rule_source="weekly_ml/daily.py",
+                            contingency={k:receipt[k] for k in ("policy","scheduled_session","recorded_at_utc","raw_close","source","bar_sha256")})
+                return
         if item["reason_basis"]!="not_recorded":return
         if source=="weekly_ml_daily_state/ledger.json":
             if execution=="simulated_week_close":
@@ -807,6 +813,64 @@ def buy_dip_universe(book, *, read_review=read):
     }
 
 
+def classic_open_incidents(book, latest):
+    """Project actual rejected opening orders; do not infer them from missing fills.
+
+    The canonical opening marker establishes the session and recording time,
+    including when no fills occurred. A rejection may precede the next NAV mark.
+    """
+    if not latest or not isinstance(book.get("forward_executions"), dict):
+        return []
+    markers = {}
+    for key, marker in book["forward_executions"].items():
+        if not isinstance(marker, dict) or not isinstance(key, str):
+            continue
+        day = date(marker.get("session"))
+        stamp = marker.get("recorded_at_utc")
+        if (not day or day < latest or not key.endswith(":" + day + ":open:classic_forward_v1")
+                or marker.get("mode") != "forward_observed_paper"
+                or not isinstance(marker.get("fill_tickers"), list)
+                or not isinstance(stamp, str)):
+            continue
+        try:
+            if datetime.fromisoformat(stamp.replace("Z", "+00:00")).utcoffset() is None:
+                continue
+        except ValueError:
+            continue
+        markers[day] = marker
+    def cash(value):
+        return float(value) if type(value) in (int, float) and 0 <= value < 10**8 else None
+    incidents = {}
+    for event in book.get("events", []):
+        if not isinstance(event, dict):
+            continue
+        day, ticker, side = date(event.get("date")), clean_ticker(event.get("ticker")), event.get("side")
+        marker = markers.get(day)
+        if not marker or not ticker or side not in SIDES or ticker in marker["fill_tickers"]:
+            continue
+        reason = event.get("reason")
+        if event.get("type") == "unfilled" and reason in ("insufficient_cash", "below_minimum_notional"):
+            if "insufficient_cash" in (event.get("reasons") or []):
+                reason = "insufficient_cash"
+            required, available = cash(event.get("required_cash")), cash(event.get("available_cash"))
+            minimum = cash(event.get("minimum_notional"))
+            if reason == "insufficient_cash" and (required is None or available is None or required <= available):
+                continue
+            if reason == "below_minimum_notional" and (required is None or minimum is None or required >= minimum):
+                continue
+        elif event.get("type") == "unfilled_missing_open_quote" and reason == "unavailable_observed_quote":
+            required = available = minimum = None
+        else:
+            continue
+        incidents[(day, ticker, side)] = {
+            "date": day, "ticker": ticker, "side": side, "reason": reason,
+            "recorded_at_utc": marker["recorded_at_utc"],
+            "required_cash": required, "available_cash": available,
+            "minimum_notional": minimum,
+        }
+    return [incidents[k] for k in sorted(incidents)]
+
+
 def cash_decisions(book):
     """Read actual ledger diagnostics, including same-day rejections before NAV mark.
 
@@ -856,7 +920,9 @@ def live_book(original, book, source, parent, key=None):
                    for trade in book.get("trades", []) if trade.get("session") == latest
                    and clean_ticker(trade.get("ticker")) and str(trade.get("side")).lower() in SIDES]
     executions = [{"ticker": item["ticker"], "action": item["side"], "price": item["price"],
-                   "decision_session": item["signal_date"]} for item in actions]
+                   "decision_session": item["signal_date"],
+                   **({"contingency": item["contingency"], "quantity":item["quantity"], "fee":item["fee"]}
+                      if "contingency" in item else {})} for item in actions]
     return {**base, "session": latest, "decision_session": decision, "signals": signals,
             **({"monitor": buy_the_dip_monitor(book),
                 "universe_review": buy_dip_universe(book)}
@@ -867,6 +933,8 @@ def live_book(original, book, source, parent, key=None):
             ("missing_ohlc", "unreconciled_session", "expired_open") else None,
             "executions": executions,
             **({"cash_decisions": cash_decisions(book)} if source == "classic_sp500_state/ledger.json" else {}),
+            **({"order_incidents": classic_open_incidents(book, latest)}
+               if source == "classic_sp500_state/ledger.json" else {}),
             "analysis": analysis_trace(book, source, parent, key),
             "analysis_coverage": analysis_coverage(book, source, parent, key or "", decision)}
 

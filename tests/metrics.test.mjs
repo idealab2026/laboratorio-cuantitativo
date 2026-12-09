@@ -240,7 +240,7 @@ test("Institutional UI offers row inspection, column sorting, historic isolation
  for(const text of ["data-competition-id","data-issuer-id","rank-column","issuer-column","openCompetitionRow","openIssuerRow","close-detail","function monitoring()","summarizeOperationsAudit(audit)","renderTradeLotsTable(audit.tracks[chosen]","Sin alimentación real","Última sesión ficticia","Paper bursátil no activado"]){
   assert.ok(src.includes(text),text);
  }
- for(const label of ["Competición de algoritmos","Seguimiento de tesis","Salud operativa","Metodología","Glosario"]){
+ for(const label of ["Competición de algoritmos","Seguimiento de tesis","Sala de trading","Metodología","Glosario"]){
   assert.ok(html.includes(label),label);
  }
  assert.ok(css.includes(".interactive-table-row:focus-visible"));
