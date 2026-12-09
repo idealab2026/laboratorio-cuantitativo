@@ -1272,5 +1272,33 @@
       "R5": "Independent review pending"
     },
     "gate": "pending"
+  },
+  "followup_contract_legal_2026_12_09": {
+    "candidate_base": "0e61eb6236146b4acf59fe5c291d98a274cce255",
+    "record": "G01_CONTRACT_LEGAL_RECONCILIATION_2026-12-09.json",
+    "source_receipts": 13,
+    "checks": {
+      "table_lines_equal": true,
+      "heading_lines_equal": true,
+      "svg_refs_equal": true,
+      "html_table_blocks_equal": true,
+      "valuation_unchanged": true,
+      "gates_unchanged": true,
+      "changed_paragraphs_parity": true
+    },
+    "material_g03_controls": [
+      "EUC-SERVICE-EARNOUT",
+      "EUC-ISSUANCE-FALLBACK",
+      "RCF-FEES-AND-RPA",
+      "FTC-ACCRUAL-EXPENSE-CASH"
+    ],
+    "reserves": {
+      "R1": "unchanged",
+      "R2": "unchanged; primary indexed XML confirmed earlier, raw archive and live coverage pending",
+      "R3": "Contract base clauses and RPA/RCF amendment4 checked; litigation accounting and procedural leads clarified; later amendments and current judicial documents remain unverified at clause/text level",
+      "R4": "Report paragraphs and chapter12 evidence link integrated; numerical occurrence mapping/G03 checks and render pending",
+      "R5": "separate independent review pending"
+    },
+    "gate": "pending"
   }
 }
