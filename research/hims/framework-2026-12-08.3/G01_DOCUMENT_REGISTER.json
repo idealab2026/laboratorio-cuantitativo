@@ -1187,5 +1187,21 @@
     },
     "market_return_checks": 5,
     "status": "pending"
+  },
+  "followup_sec_proxy_2026_12_09": {
+    "candidate_reviewed": "d59083d5978e09e0cd1beddbcda26bda09dbe139",
+    "record": "G01_SEC_PROXY_RECONCILIATION_2026-12-09.json",
+    "record_blob_sha": "5764776c73fe2f127f621ca017111b46b647ca17",
+    "primary_form144_url": "https://www.sec.gov/Archives/edgar/data/1894602/000195917326008643/primary_doc.xml",
+    "status": "Targeted author-side checks, not independent approval",
+    "reserves": {
+      "R1": "Primary Q3 Note 17 confirms no dividends declared or paid in nine months to 2026-09-30; full primary corporate actions/ETF series pending.",
+      "R2": "Corrected Form 144 filing path to reporting-owner CIK 0001894602. Primary SEC-indexed XML content corroborated; direct byte retrieval and completeness of live index still pending. Supersedes earlier secondary-only content check, not original-byte archival.",
+      "R3": "All 14 existing SCT rows matched primary data; 19 source NEO rows fully reconciled; 5 additional not in existing selection, detailed in new record. Remaining ownership/incentives/regulatory review open.",
+      "R4": "Linked supplementary evidence with precise source locators, no private archive IDs. Final chapter 12 integration and G03 numeric occurrence mapping pending.",
+      "R5": "Independent review pending."
+    },
+    "gate": "pending",
+    "valuation": "unchanged"
   }
 }
