@@ -998,9 +998,9 @@
         "Fuente y fecha"
       ],
       "status": "partial",
-      "note": "Perfil y mandatos según fuentes con fecha. Comparación de incentivos en SCT FY25 (DOCS FY marzo 2026), beneficios de propiedad y votos a fechas de proxy, no patrimonio actual. Transición CFO TDOC/DOCS explícita; privados y directivos de unidades sin fuente permanecen N/D. No confundir dirección del proveedor con la de la actividad competidora.",
+      "note": "Dated appointments and profile evidence expanded. Eight previous company-level placeholders replaced with relevant disclosed personnel, with source-quality and role-date qualifications. Full private-company ownership/compensation, history, and Ro CFO/COO/CTO remain incomplete. No individual result attribution.",
       "row_count": 31,
-      "updated_in": "author_review_2026-12-08"
+      "updated_in": "author_review_2026-12-09_competitor_leadership"
     },
     {
       "id": "executive_track_record",
@@ -2532,5 +2532,17 @@
     },
     "gate": "pending",
     "scope": "Supplementary documentary checks and links; no valuation change; no independent approval"
+  },
+  "documentary_followup_leadership": {
+    "date": "2026-12-09",
+    "base_candidate": "179bcb9297906de9c72fe31f95d21dad3fb9b1d4",
+    "record": "G01_COMPETITOR_LEADERSHIP_2026-12-09.json",
+    "changed_rows": 17,
+    "prior_evidence_links": [
+      "G01_SEC_PROXY_RECONCILIATION_2026-12-09.json",
+      "G01_OWNERSHIP_INCENTIVES_2026-12-09.json"
+    ],
+    "scope": "Targeted candidate MD/HTML integration, no new tables, rows, figures, valuation assumptions or gate verdicts.",
+    "remaining": "Rendered preview and independent review, G03 numeric occurrence mapping, remaining R1/R2 and legal/regulatory evidence. AUTHOR_VALIDATION is historical."
   }
 }

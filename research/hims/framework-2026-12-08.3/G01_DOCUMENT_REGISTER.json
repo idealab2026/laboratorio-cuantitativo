@@ -1241,5 +1241,36 @@
     },
     "gate": "pending",
     "valuation": "unchanged"
+  },
+  "followup_competitor_leadership_2026_12_09": {
+    "candidate_base": "179bcb9297906de9c72fe31f95d21dad3fb9b1d4",
+    "record": "G01_COMPETITOR_LEADERSHIP_2026-12-09.json",
+    "source_receipts": 25,
+    "changed_rows": 17,
+    "scope": "Candidate MD/HTML integration, no change to frozen model or published QA12.",
+    "checks": {
+      "table_lines_before": 1411,
+      "table_lines_after": 1411,
+      "numbered_headings_unchanged": true,
+      "svg_refs_unchanged": true,
+      "html_tr_count_unchanged": true,
+      "valuation_unchanged": true,
+      "gates_unchanged": true,
+      "targeted_row_parity_checked": 17
+    },
+    "source_conflicts": [
+      "LFMD-CFO-DATE",
+      "LFMD-CEO-DATE",
+      "LFMD-CTO-STALE",
+      "AMZN-OM-STALE"
+    ],
+    "reserves": {
+      "R1": "unchanged",
+      "R2": "Primary indexed XML evidence reflected; original bytes/live index pending",
+      "R3": "Leadership gaps reduced; private roles and remaining material legal/regulatory sources remain",
+      "R4": "Three new evidence links in chapter 12; full G03 occurrence mapping and render review pending",
+      "R5": "Independent review pending"
+    },
+    "gate": "pending"
   }
 }

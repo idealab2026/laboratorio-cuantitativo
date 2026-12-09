@@ -1,0 +1,897 @@
+{
+  "schema": "midas_g01_competitor_leadership_v1",
+  "date": "2026-12-09",
+  "ticker": "HIMS",
+  "candidate_base": "179bcb9297906de9c72fe31f95d21dad3fb9b1d4",
+  "scope": "Author-side G01 R3 evidence and candidate integration in 6.2 and 12.1. Not independent gate ratification.",
+  "sources": [
+    {
+      "id": "LFMD-PROXY26",
+      "issuer": "LifeMD/SEC",
+      "url": "https://www.sec.gov/Archives/edgar/data/948320/000149315226020419/formdef14a.htm",
+      "document_date": "2026-04-29",
+      "locator": "Proposal 1 Schreiber; Executive Officers pp.13–15",
+      "finding": "Proxy: CEO since 2022, chair since 2019, COO effective 2025-07-31; Galluppi innovation/marketing since 2020; CFO biography says April 2026; older CTO Wijnker.",
+      "retrieval": "opened",
+      "access_date": "2026-12-09",
+      "archive_status": "URL/text locator only; no original-byte archival asserted"
+    },
+    {
+      "id": "LFMD-CFO8K",
+      "issuer": "LifeMD/SEC",
+      "url": "https://www.sec.gov/Archives/edgar/data/948320/000149315226011228/form8-k.htm",
+      "document_date": "2026-03-18",
+      "locator": "Item 5.02 CFO Appointment; report date 2026-03-16",
+      "finding": "Kavthekar effective March 16; Smile America Partners, P3 Health Partners, EyeCare Partners. Base 500000 USD, bonus target 50%, announced grant 675000 RSU split 337500 service and 337500 performance.",
+      "retrieval": "opened",
+      "access_date": "2026-12-09",
+      "archive_status": "URL/text locator only; no original-byte archival asserted"
+    },
+    {
+      "id": "LFMD-CTO26",
+      "issuer": "LifeMD issuer release",
+      "url": "https://www.globenewswire.com/news-release/2026/06/01/3304337/0/en/LifeMD-Appoints-Umesh-Sripad-as-Chief-Technology-Officer.html",
+      "document_date": "2026-06-01",
+      "locator": "Opening and biography",
+      "finding": "Sripad CTO effective June 1; PetMeds, PureRED, IKEA USA and Bed Bath & Beyond; AI, security and scalability remit.",
+      "retrieval": "opened",
+      "access_date": "2026-12-09",
+      "archive_status": "URL/text locator only; no original-byte archival asserted"
+    },
+    {
+      "id": "LFMD-TEAM26",
+      "issuer": "LifeMD",
+      "url": "https://ir.lifemd.com/about-us.php",
+      "document_date": null,
+      "locator": "Management Team and Board Members biographies",
+      "finding": "Current accessible roster; Puopolo president of affiliated P.C.s, previous SwiftMD regional medical director; biography mentions CMO since 2021; CEO/chair chronology conflicts with proxy.",
+      "retrieval": "opened",
+      "access_date": "2026-12-09",
+      "archive_status": "URL/text locator only; no original-byte archival asserted"
+    },
+    {
+      "id": "RO-CEO26",
+      "issuer": "Ro",
+      "url": "https://ro.co/press/mindy-kaling/",
+      "document_date": "2026-12-07",
+      "locator": "Opening; Reitano statement",
+      "finding": "Reitano identified as cofounder and CEO; new marketing campaign.",
+      "retrieval": "indexed",
+      "access_date": "2026-12-09",
+      "archive_status": "URL/text locator only; no original-byte archival asserted"
+    },
+    {
+      "id": "RO-RESEARCH26",
+      "issuer": "Ro",
+      "url": "https://ro.co/press/novo-easd-research/",
+      "document_date": "2026-09-30",
+      "locator": "Opening and study cohort",
+      "finding": "Novo research collaboration on branded Wegovy; selected persistent patients, not market share or proof of superior outcomes.",
+      "retrieval": "indexed",
+      "access_date": "2026-12-09",
+      "archive_status": "URL/text locator only; no original-byte archival asserted"
+    },
+    {
+      "id": "RO-CMO26",
+      "issuer": "Ro",
+      "url": "https://ro.co/dr-melynda-barnes/",
+      "document_date": null,
+      "locator": "Official CMO biography",
+      "finding": "Barnes joined 2018; clinical quality, safety, product and provider tools.",
+      "retrieval": "indexed",
+      "access_date": "2026-12-09",
+      "archive_status": "URL/text locator only; no original-byte archival asserted"
+    },
+    {
+      "id": "RO-ROSTER-LEAD",
+      "issuer": "The Org",
+      "url": "https://theorg.com/org/ro?p=max-kerwick",
+      "document_date": null,
+      "locator": "Organization chart",
+      "finding": "Third-party chart names Todd Levy and Aron Susman. Not primary-confirmed current appointments.",
+      "retrieval": "secondary_indexed",
+      "access_date": "2026-12-09",
+      "archive_status": "URL/text locator only; no original-byte archival asserted"
+    },
+    {
+      "id": "AMZN-AHS26",
+      "issuer": "Amazon",
+      "url": "https://www.aboutamazon.com/news/company-news/neil-lindsay-amazon-health-services-roy-schoenberg",
+      "document_date": "2026-05-27",
+      "locator": "Note from Doug Herrington",
+      "finding": "Schoenberg named Amazon Health Services leader effective July 1; physician and Amwell cofounder.",
+      "retrieval": "indexed",
+      "access_date": "2026-12-09",
+      "archive_status": "URL/text locator only; no original-byte archival asserted"
+    },
+    {
+      "id": "AMZN-OM26",
+      "issuer": "Amazon",
+      "url": "https://www.aboutamazon.com/news/retail/amazon-health-ai-agent-one-medical",
+      "document_date": "2026-11-27",
+      "locator": "Byline and last update",
+      "finding": "Andrew Diamond One Medical CMO; integrated Health AI and virtual care.",
+      "retrieval": "indexed",
+      "access_date": "2026-12-09",
+      "archive_status": "URL/text locator only; no original-byte archival asserted"
+    },
+    {
+      "id": "AMZN-OM-HIST",
+      "issuer": "NRC/SEC",
+      "url": "https://www.sec.gov/Archives/edgar/data/70487/000143774926013688/nrc20260410_pre14a.htm",
+      "document_date": "2026-04-10",
+      "locator": "Trent Green biography",
+      "finding": "Former One Medical CEO now NRC CEO since June 2025 according to proxy.",
+      "retrieval": "indexed",
+      "access_date": "2026-12-09",
+      "archive_status": "URL/text locator only; no original-byte archival asserted"
+    },
+    {
+      "id": "NVO-MKT26",
+      "issuer": "Novo Nordisk US",
+      "url": "https://www.novonordisk-us.com/about/our-executive-team/ed-cinca.html",
+      "document_date": null,
+      "locator": "Executive role and biography",
+      "finding": "Cinca SVP Marketing & Patient Solutions since September 2025; cardiometabolic US commercialization; former Radius CCO.",
+      "retrieval": "indexed",
+      "access_date": "2026-12-09",
+      "archive_status": "URL/text locator only; no original-byte archival asserted"
+    },
+    {
+      "id": "NVO-ACCESS26",
+      "issuer": "Novo Nordisk US",
+      "url": "https://www.novonordisk-us.com/about/our-executive-team/tom-scales.html",
+      "document_date": null,
+      "locator": "Executive role and biography",
+      "finding": "Scales SVP Market Access and Patient Support since March 2026; prior Omada payer access.",
+      "retrieval": "indexed",
+      "access_date": "2026-12-09",
+      "archive_status": "URL/text locator only; no original-byte archival asserted"
+    },
+    {
+      "id": "LLY-USA26",
+      "issuer": "Eli Lilly",
+      "url": "https://investor.lilly.com/news-releases/news-release-details/patrik-jonsson-retire-after-36-years-ilya-yuffa-named-president",
+      "document_date": "2026-10-27",
+      "locator": "Key highlights and executive biography",
+      "finding": "Yuffa current USA and Global Customer Capabilities president; Yuffa Global Markets and Laura Steele USA roles effective January 1 2027, not yet effective.",
+      "retrieval": "indexed",
+      "access_date": "2026-12-09",
+      "archive_status": "URL/text locator only; no original-byte archival asserted"
+    },
+    {
+      "id": "LLY-DIRECT-BIO",
+      "issuer": "Aspen Ideas",
+      "url": "https://www.aspenideas.org/index.php/speakers/jennifer-mazur",
+      "document_date": null,
+      "locator": "Speaker biography",
+      "finding": "Mazur identified as SVP U.S. LillyDirect and Consumer Services; event bio not issuer filing.",
+      "retrieval": "external_indexed",
+      "access_date": "2026-12-09",
+      "archive_status": "URL/text locator only; no original-byte archival asserted"
+    },
+    {
+      "id": "LLY-DIRECT-INT",
+      "issuer": "Fierce Healthcare",
+      "url": "https://www.fiercehealthcare.com/digital-health/insiders-look-lillydirect",
+      "document_date": null,
+      "locator": "Interview introduction",
+      "finding": "Mazur identified as SVP and GM U.S. LillyDirect and Consumer Services; current corporate mandate not independently confirmed.",
+      "retrieval": "external_indexed",
+      "access_date": "2026-12-09",
+      "archive_status": "URL/text locator only; no original-byte archival asserted"
+    },
+    {
+      "id": "CURO-CEO26",
+      "issuer": "Curology",
+      "url": "https://curology.com/blog/dove-cameron-and-curology-partner-to-launch-new-skincare-line/",
+      "document_date": null,
+      "locator": "CEO quotation in launch announcement",
+      "finding": "Kathy Savitt CEO; product launch. Exact appointment date unavailable.",
+      "retrieval": "indexed",
+      "access_date": "2026-12-09",
+      "archive_status": "URL/text locator only; no original-byte archival asserted"
+    },
+    {
+      "id": "CURO-SCI",
+      "issuer": "Curology",
+      "url": "https://curology.com/blog/meet-dr-felipe-jimenez/",
+      "document_date": null,
+      "locator": "Scientific strategy and formulation",
+      "finding": "Felipe Jimenez leads scientific innovation; not necessarily CTO.",
+      "retrieval": "indexed",
+      "access_date": "2026-12-09",
+      "archive_status": "URL/text locator only; no original-byte archival asserted"
+    },
+    {
+      "id": "TALK-CEO-HIST",
+      "issuer": "Talkiatry",
+      "url": "https://www.talkiatry.com/press",
+      "document_date": null,
+      "locator": "Newsroom entry 2024-10-24",
+      "finding": "Robert Krayn identified as cofounder and CEO historically, not confirmation of current office.",
+      "retrieval": "opened_index",
+      "access_date": "2026-12-09",
+      "archive_status": "URL/text locator only; no original-byte archival asserted"
+    },
+    {
+      "id": "TALK-CMO26",
+      "issuer": "Talkiatry",
+      "url": "https://www.talkiatry.com/clinical-leadership",
+      "document_date": null,
+      "locator": "Georgia Gaveras and Allison Holt biographies",
+      "finding": "Gaveras cofounder and CMO, psychiatrist; Holt Chief Clinical Officer.",
+      "retrieval": "opened",
+      "access_date": "2026-12-09",
+      "archive_status": "URL/text locator only; no original-byte archival asserted"
+    },
+    {
+      "id": "FUNC-TEAM26",
+      "issuer": "Function Health",
+      "url": "https://www.functionhealth.com/about",
+      "document_date": null,
+      "locator": "Leadership roster and footer",
+      "finding": "Swerdlin cofounder/CEO; Hyman cofounder/CMO; Sultan chief product and technology officer; Shah COO. Company not medical provider; services by third parties.",
+      "retrieval": "opened",
+      "access_date": "2026-12-09",
+      "archive_status": "URL/text locator only; no original-byte archival asserted"
+    },
+    {
+      "id": "FUNC-ANN",
+      "issuer": "Function Health",
+      "url": "https://www.functionhealth.com/article/function-announcement",
+      "document_date": null,
+      "locator": "Leadership announcement",
+      "finding": "Confirms Swerdlin and Hyman roles, announces Neil Shah COO and Daniel Sodickson Chief Medical Scientist.",
+      "retrieval": "indexed",
+      "access_date": "2026-12-09",
+      "archive_status": "URL/text locator only; no original-byte archival asserted"
+    },
+    {
+      "id": "MAX-CEO",
+      "issuer": "Maximus",
+      "url": "https://www.maximustribe.com/authors/dr-cam-sepah",
+      "document_date": null,
+      "locator": "Founder biography and scope",
+      "finding": "Cameron Sepah founder/CEO; clinical psychologist and prior Omada role; not medical doctor or prescriber. Direct open failed.",
+      "retrieval": "indexed_direct_open_failed",
+      "access_date": "2026-12-09",
+      "archive_status": "URL/text locator only; no original-byte archival asserted"
+    },
+    {
+      "id": "MAX-BUS",
+      "issuer": "Maximus",
+      "url": "https://www.maximustribe.com/about-us",
+      "document_date": null,
+      "locator": "History and services",
+      "finding": "Founded 2020; weight, hormones, hair and wellness offerings.",
+      "retrieval": "indexed",
+      "access_date": "2026-12-09",
+      "archive_status": "URL/text locator only; no original-byte archival asserted"
+    },
+    {
+      "id": "SUPER-TEAM",
+      "issuer": "Superpower",
+      "url": "https://superpower.com/series-a",
+      "document_date": null,
+      "locator": "Signatures and clinical section",
+      "finding": "Max Marchione CEO, Jacob Peters executive chairman, Anant Vinjamoori chief longevity officer at announcement; later tenure not verified.",
+      "retrieval": "opened",
+      "access_date": "2026-12-09",
+      "archive_status": "URL/text locator only; no original-byte archival asserted"
+    }
+  ],
+  "source_conflicts": [
+    {
+      "id": "LFMD-CFO-DATE",
+      "sources": [
+        "LFMD-CFO8K",
+        "LFMD-PROXY26"
+      ],
+      "issue": "8-K and contract effective March 16; proxy says April 2026.",
+      "resolution": "Use dated 8-K, retain conflicting source."
+    },
+    {
+      "id": "LFMD-CEO-DATE",
+      "sources": [
+        "LFMD-PROXY26",
+        "LFMD-TEAM26"
+      ],
+      "issue": "Directory says CEO/chair since 2018; proxy says chair since 2019, CEO since 2022.",
+      "resolution": "Use SEC proxy chronology; no allegation."
+    },
+    {
+      "id": "LFMD-CTO-STALE",
+      "sources": [
+        "LFMD-PROXY26",
+        "LFMD-CTO26"
+      ],
+      "issue": "April proxy lists Wijnker, June appointment Sripad.",
+      "resolution": "Sequential change, use later announcement."
+    },
+    {
+      "id": "AMZN-OM-STALE",
+      "sources": [
+        "AMZN-OM-HIST",
+        "AMZN-OM26",
+        "AMZN-AHS26"
+      ],
+      "issue": "Former One Medical CEO biography no longer current; parent AHS head not unit CEO.",
+      "resolution": "Use unit CMO and distinct group health leader."
+    }
+  ],
+  "numeric_inputs": {
+    "LFMD_CFO_CONTRACT": {
+      "source_id": "LFMD-CFO8K",
+      "locator": "Item 5.02 CFO Appointment",
+      "currency": "USD",
+      "base_salary": 500000,
+      "target_bonus_rate": 0.5,
+      "target_bonus_derived": 250000,
+      "bonus_formula": "500000*0.5",
+      "announced_RSU": 675000,
+      "time_based_RSU": 337500,
+      "performance_based_RSU": 337500,
+      "grant_formula": "337500+337500=675000",
+      "qualification": "Target contractual terms, not realized pay or issued shares."
+    }
+  },
+  "changes": [
+    {
+      "company": "LifeMD",
+      "prior_person": "Justin Schreiber",
+      "new_person": "Justin Schreiber",
+      "before": [
+        "LifeMD",
+        "Justin Schreiber",
+        "CEO y presidente",
+        "CEO desde 2022; chairman desde 2019; director desde 2018",
+        "JLS Ventures; Red Star Capital Partners; presidente LifeMD 2018–21",
+        "Bonus performance FY25 0; bonus transacción WorkSimpli y discrecional",
+        "SCT 777075 USD FY25; beneficial 2703715 (5,68%) al 22/04/26",
+        "Competidor directo; no atribuir superioridad por cargo",
+        "[NEW-LFMD-TEAM]; https://www.sec.gov/Archives/edgar/data/948320/000149315226020419/formdef14a.htm"
+      ],
+      "after": [
+        "LifeMD",
+        "Justin Schreiber",
+        "CEO y presidente",
+        "CEO desde 2022; chairman desde 2019; director desde 2018 (proxy); bio web difiere",
+        "JLS Ventures; Red Star Capital Partners; presidente LifeMD 2018–21",
+        "Bonus performance FY25 0; bonus transacción WorkSimpli y discrecional",
+        "SCT 777075 USD FY25; beneficial 2703715 (5,68%) al 22/04/26",
+        "Competidor directo; no atribuir superioridad por cargo",
+        "[LFMD-PROXY26] https://www.sec.gov/Archives/edgar/data/948320/000149315226020419/formdef14a.htm; [LFMD-TEAM26] https://ir.lifemd.com/about-us.php"
+      ],
+      "source_ids": [
+        "LFMD-PROXY26",
+        "LFMD-TEAM26"
+      ]
+    },
+    {
+      "company": "LifeMD",
+      "prior_person": "Atul Kavthekar",
+      "new_person": "Atul Kavthekar",
+      "before": [
+        "LifeMD",
+        "Atul Kavthekar",
+        "CFO",
+        "N/D fecha en directorio",
+        "Cargo confirmado; trayectoria por extraer",
+        "N/D",
+        "N/D",
+        "Competidor directo; no atribuir superioridad por cargo",
+        "[NEW-LFMD-TEAM]"
+      ],
+      "after": [
+        "LifeMD",
+        "Atul Kavthekar",
+        "CFO",
+        "2026-03-16 efectivo (8-K); proxy dice abril",
+        "Smile America Partners, P3 Health Partners, EyeCare Partners; M&A y financiación sanitaria",
+        "Relevo reciente; sin rentabilidad individual atribuible",
+        "Contrato: salario 500000 USD; bonus objetivo 50%; 675000 RSU anunciadas, mitad por servicio y mitad por desempeño; no SCT FY26",
+        "Experiencia financiera sanitaria e integración; comprobar conversión a caja y disciplina de capital",
+        "[LFMD-CFO8K] https://www.sec.gov/Archives/edgar/data/948320/000149315226011228/form8-k.htm; [LFMD-PROXY26] https://www.sec.gov/Archives/edgar/data/948320/000149315226020419/formdef14a.htm"
+      ],
+      "source_ids": [
+        "LFMD-CFO8K",
+        "LFMD-PROXY26"
+      ]
+    },
+    {
+      "company": "LifeMD",
+      "prior_person": "Shayna Webb Dray",
+      "new_person": "Shayna Webb Dray",
+      "before": [
+        "LifeMD",
+        "Shayna Webb Dray",
+        "COO",
+        "N/D fecha en directorio",
+        "Cargo confirmado; trayectoria por extraer",
+        "N/D",
+        "SCT 1934292 USD FY25; 240000 acciones al 22/04/26 (<1%)",
+        "Competidor directo; no atribuir superioridad por cargo",
+        "[NEW-LFMD-TEAM]; https://www.sec.gov/Archives/edgar/data/948320/000149315226020419/formdef14a.htm"
+      ],
+      "after": [
+        "LifeMD",
+        "Shayna Webb Dray",
+        "COO",
+        "2025-07-31 COO; operaciones desde 2023; cadena de suministro desde 2021",
+        "Operaciones, farmacia, cadena de suministro y lanzamiento de control de peso; Kaplan Publishing",
+        "Lideró lanzamiento y escalado del programa de peso según proxy; sin ROI individual",
+        "SCT 1934292 USD FY25; 240000 acciones al 22/04/26 (<1%)",
+        "Experiencia comparable en prestación y costes; medir retención y contribución",
+        "[LFMD-PROXY26] https://www.sec.gov/Archives/edgar/data/948320/000149315226020419/formdef14a.htm; [LFMD-TEAM26] https://ir.lifemd.com/about-us.php"
+      ],
+      "source_ids": [
+        "LFMD-PROXY26",
+        "LFMD-TEAM26"
+      ]
+    },
+    {
+      "company": "LifeMD",
+      "prior_person": "Umesh Sripad",
+      "new_person": "Umesh Sripad",
+      "before": [
+        "LifeMD",
+        "Umesh Sripad",
+        "CTO",
+        "N/D fecha en directorio",
+        "Cargo confirmado; trayectoria por extraer",
+        "N/D",
+        "N/D",
+        "Competidor directo; no atribuir superioridad por cargo",
+        "[NEW-LFMD-TEAM]"
+      ],
+      "after": [
+        "LifeMD",
+        "Umesh Sripad",
+        "CTO",
+        "2026-06-01 CTO efectivo",
+        "PetMeds, PureRED, IKEA USA y Bed Bath & Beyond; comercio digital, tecnología de farmacia y datos",
+        "Mandato reciente; responsabilidad de IA, seguridad y plataforma; sin ROI atribuible",
+        "N/D",
+        "Solapamiento tecnología/consumo con HIMS; prueba futura de eficiencia, seguridad y escala",
+        "[LFMD-CTO26] https://www.globenewswire.com/news-release/2026/06/01/3304337/0/en/LifeMD-Appoints-Umesh-Sripad-as-Chief-Technology-Officer.html; [LFMD-TEAM26] https://ir.lifemd.com/about-us.php"
+      ],
+      "source_ids": [
+        "LFMD-CTO26",
+        "LFMD-TEAM26"
+      ]
+    },
+    {
+      "company": "LifeMD",
+      "prior_person": "Stefan Galluppi",
+      "new_person": "Stefan Galluppi",
+      "before": [
+        "LifeMD",
+        "Stefan Galluppi",
+        "Chief Innovation Officer",
+        "N/D fecha en directorio",
+        "Cargo confirmado; trayectoria por extraer",
+        "N/D",
+        "SCT 1169075 USD FY25; 1810249 acciones atribuibles (3,80%) al 22/04/26",
+        "Competidor directo; no atribuir superioridad por cargo",
+        "[NEW-LFMD-TEAM]; https://www.sec.gov/Archives/edgar/data/948320/000149315226020419/formdef14a.htm"
+      ],
+      "after": [
+        "LifeMD",
+        "Stefan Galluppi",
+        "Chief Innovation Officer",
+        "Innovación y marketing desde 2020; CTO 2016–2020 y COO 2019–2020",
+        "Runaway Products y plataformas digitales de marketing directo",
+        "Trayectoria interna de producto y adquisición; resultado individual no separado",
+        "SCT 1169075 USD FY25; 1810249 acciones atribuibles (3,80%) al 22/04/26",
+        "Experiencia DTC comparable a HIMS; no equivale a ventaja clínica",
+        "[LFMD-PROXY26] https://www.sec.gov/Archives/edgar/data/948320/000149315226020419/formdef14a.htm; [LFMD-TEAM26] https://ir.lifemd.com/about-us.php"
+      ],
+      "source_ids": [
+        "LFMD-PROXY26",
+        "LFMD-TEAM26"
+      ]
+    },
+    {
+      "company": "LifeMD",
+      "prior_person": "Anthony Puopolo",
+      "new_person": "Anthony Puopolo",
+      "before": [
+        "LifeMD",
+        "Anthony Puopolo",
+        "Presidente de P.C. afiliadas",
+        "N/D fecha en directorio",
+        "Cargo confirmado; trayectoria por extraer",
+        "N/D",
+        "N/D",
+        "Competidor directo; no atribuir superioridad por cargo",
+        "[NEW-LFMD-TEAM]"
+      ],
+      "after": [
+        "LifeMD",
+        "Anthony Puopolo",
+        "Presidente de P.C. afiliadas",
+        "Bio menciona CMO desde 2021; fecha de presidencia P.C. afiliadas N/D",
+        "Médico; dirección regional de telemedicina SwiftMD y experiencia asistencial",
+        "Responsabilidad de unidades clínicas afiliadas; resultado individual N/D",
+        "N/D",
+        "Separar gobierno de entidades clínicas de operaciones de plataforma",
+        "[LFMD-TEAM26] https://ir.lifemd.com/about-us.php"
+      ],
+      "source_ids": [
+        "LFMD-TEAM26"
+      ]
+    },
+    {
+      "company": "Ro",
+      "prior_person": "Zachariah Reitano",
+      "new_person": "Zachariah Reitano",
+      "before": [
+        "Ro",
+        "Zachariah Reitano",
+        "Cofundador y CEO",
+        "Cargo histórico confirmado; fecha exacta actual pendiente",
+        "Emprendimiento salud directa; artículo de estrategia comercial 2026",
+        "Expansión de salud sexual a peso; datos financieros privados N/D",
+        "N/D",
+        "Comparable directo en captación/servicio; sin ranking",
+        "[NEW-RO-CEO] [NEW-RO-CEO2]"
+      ],
+      "after": [
+        "Ro",
+        "Zachariah Reitano",
+        "Cofundador y CEO",
+        "CEO/cofundador confirmado en comunicado 2026-12-07; fecha exacta de nombramiento N/D",
+        "Emprendimiento salud directa; artículo de estrategia comercial 2026",
+        "Colaboración de investigación con Novo 2026-09-30 y campaña de marca 2026-12-07; sin CAC/ROI verificado",
+        "N/D",
+        "Competidor directo en acceso a GLP-1, captación y experiencia; no prueba de superioridad",
+        "[RO-CEO26] https://ro.co/press/mindy-kaling/; [RO-RESEARCH26] https://ro.co/press/novo-easd-research/"
+      ],
+      "source_ids": [
+        "RO-CEO26",
+        "RO-RESEARCH26"
+      ]
+    },
+    {
+      "company": "Ro",
+      "prior_person": "Melynda Barnes",
+      "new_person": "Melynda Barnes",
+      "before": [
+        "Ro",
+        "Melynda Barnes",
+        "CMO",
+        "Entrada 2018; fecha CMO N/D",
+        "Dirección clínica, seguridad y producto",
+        "Investigación GLP-1 y ampliación clínica; no ROI atribuible",
+        "N/D",
+        "Competencia por relación clínica y evidencia",
+        "[NEW-RO-CMO] [NEW-RO-RD]"
+      ],
+      "after": [
+        "Ro",
+        "Melynda Barnes",
+        "CMO",
+        "Entrada 2018; fecha CMO N/D",
+        "Dirección clínica, seguridad, estrategia de producto y herramientas para proveedores",
+        "Supervisión de plataforma clínica; no ROI atribuible",
+        "N/D",
+        "Competencia por relación clínica y evidencia",
+        "[RO-CMO26] https://ro.co/dr-melynda-barnes/"
+      ],
+      "source_ids": [
+        "RO-CMO26"
+      ]
+    },
+    {
+      "company": "Ro",
+      "prior_person": "N/D",
+      "new_person": "N/D",
+      "before": [
+        "Ro",
+        "N/D",
+        "CFO/COO/CTO",
+        "N/D",
+        "Directorio completo no localizado en fuente primaria",
+        "N/D",
+        "N/D",
+        "No inferir de agregadores privados",
+        "Pendiente de fuente primaria"
+      ],
+      "after": [
+        "Ro",
+        "N/D",
+        "CFO/COO/CTO",
+        "N/D",
+        "Pistas de terceros para CTO/CFO; sin confirmación corporativa vigente",
+        "N/D",
+        "N/D",
+        "No utilizar organigrama de terceros como evidencia primaria de nombramientos",
+        "[RO-ROSTER-LEAD] https://theorg.com/org/ro?p=max-kerwick"
+      ],
+      "source_ids": [
+        "RO-ROSTER-LEAD"
+      ]
+    },
+    {
+      "company": "Amazon One Medical",
+      "prior_person": "N/D",
+      "new_person": "Andrew Diamond; Roy Schoenberg",
+      "before": [
+        "Amazon One Medical",
+        "N/D",
+        "Dirección de la unidad competidora",
+        "Pendiente",
+        "Pendiente de fuente primaria",
+        "N/D",
+        "N/D",
+        "Comparación de funciones relevantes pendiente; no usar CEO grupo como sustituto de dirección de unidad",
+        "Diligencia abierta"
+      ],
+      "after": [
+        "Amazon One Medical",
+        "Andrew Diamond; Roy Schoenberg",
+        "CMO One Medical; responsable Amazon Health Services",
+        "CMO confirmado por artículo actualizado 2026-11-27; Schoenberg efectivo 2026-07-01",
+        "Dirección clínica; Schoenberg médico y cofundador de Amwell",
+        "Integración de atención virtual y Health AI; no resultado individual atribuido",
+        "N/D remuneración de unidad",
+        "Competencia en atención y distribución; Schoenberg dirige salud del grupo, no CEO One Medical",
+        "[AMZN-OM26] https://www.aboutamazon.com/news/retail/amazon-health-ai-agent-one-medical; [AMZN-AHS26] https://www.aboutamazon.com/news/company-news/neil-lindsay-amazon-health-services-roy-schoenberg; [AMZN-OM-HIST] https://www.sec.gov/Archives/edgar/data/70487/000143774926013688/nrc20260410_pre14a.htm"
+      ],
+      "source_ids": [
+        "AMZN-OM26",
+        "AMZN-AHS26",
+        "AMZN-OM-HIST"
+      ]
+    },
+    {
+      "company": "Novo Nordisk",
+      "prior_person": "N/D",
+      "new_person": "Ed Cinca; Tom Scales",
+      "before": [
+        "Novo Nordisk",
+        "N/D",
+        "Dirección de la unidad competidora",
+        "Pendiente",
+        "Pendiente de fuente primaria",
+        "N/D",
+        "N/D",
+        "Comparación de funciones relevantes pendiente; no usar CEO grupo como sustituto de dirección de unidad",
+        "Diligencia abierta"
+      ],
+      "after": [
+        "Novo Nordisk",
+        "Ed Cinca; Tom Scales",
+        "SVP Marketing y Patient Solutions; SVP Market Access y Patient Support",
+        "2025-09 y 2026-03, respectivamente, según bios",
+        "Comercialización cardiometabólica; acceso y pagadores, experiencia Omada y farmacéutica",
+        "Trayectoria de lanzamiento y acceso; resultado separado NovoCare N/D",
+        "N/D de unidad",
+        "Proveedor y competidor de canal directo; no identificarlos como únicos responsables NovoCare",
+        "[NVO-MKT26] https://www.novonordisk-us.com/about/our-executive-team/ed-cinca.html; [NVO-ACCESS26] https://www.novonordisk-us.com/about/our-executive-team/tom-scales.html"
+      ],
+      "source_ids": [
+        "NVO-MKT26",
+        "NVO-ACCESS26"
+      ]
+    },
+    {
+      "company": "Eli Lilly",
+      "prior_person": "N/D",
+      "new_person": "Ilya Yuffa; Jennifer Mazur (unidad, evidencia externa)",
+      "before": [
+        "Eli Lilly",
+        "N/D",
+        "Dirección de la unidad competidora",
+        "Pendiente",
+        "Pendiente de fuente primaria",
+        "N/D",
+        "N/D",
+        "Comparación de funciones relevantes pendiente; no usar CEO grupo como sustituto de dirección de unidad",
+        "Diligencia abierta"
+      ],
+      "after": [
+        "Eli Lilly",
+        "Ilya Yuffa; Jennifer Mazur (unidad, evidencia externa)",
+        "Presidente Lilly USA y Global Customer Capabilities; SVP/GM LillyDirect según entrevista y bio externa",
+        "Transición Yuffa a Global Markets y Laura Steele a Lilly USA anunciada para 2027-01-01; fecha efectiva Mazur N/D",
+        "Comercialización, acceso y servicios directos al consumidor",
+        "Estructura y canal directo documentados, no rentabilidad de unidad",
+        "N/D de unidad",
+        "Proveedor y competidor de distribución; cargo funcional de Mazur pendiente de confirmación por Lilly",
+        "[LLY-USA26] https://investor.lilly.com/news-releases/news-release-details/patrik-jonsson-retire-after-36-years-ilya-yuffa-named-president; [LLY-DIRECT-BIO] https://www.aspenideas.org/index.php/speakers/jennifer-mazur; [LLY-DIRECT-INT] https://www.fiercehealthcare.com/digital-health/insiders-look-lillydirect"
+      ],
+      "source_ids": [
+        "LLY-USA26",
+        "LLY-DIRECT-BIO",
+        "LLY-DIRECT-INT"
+      ]
+    },
+    {
+      "company": "Curology",
+      "prior_person": "N/D",
+      "new_person": "Kathy Savitt; Felipe Jimenez",
+      "before": [
+        "Curology",
+        "N/D",
+        "Dirección de la unidad competidora",
+        "Pendiente",
+        "Pendiente de fuente primaria",
+        "N/D",
+        "N/D",
+        "Comparación de funciones relevantes pendiente; no usar CEO grupo como sustituto de dirección de unidad",
+        "Diligencia abierta"
+      ],
+      "after": [
+        "Curology",
+        "Kathy Savitt; Felipe Jimenez",
+        "CEO; dirección de innovación científica",
+        "Comunicaciones corporativas; nombramientos exactos N/D",
+        "Dermatología personalizada y desarrollo de formulaciones",
+        "Lanzamientos comerciales y estrategia científica comunicados; sin resultado financiero individual",
+        "N/D",
+        "Competidor de dermatología y piel; no equiparar innovación científica con CTO",
+        "[CURO-CEO26] https://curology.com/blog/dove-cameron-and-curology-partner-to-launch-new-skincare-line/; [CURO-SCI] https://curology.com/blog/meet-dr-felipe-jimenez/"
+      ],
+      "source_ids": [
+        "CURO-CEO26",
+        "CURO-SCI"
+      ]
+    },
+    {
+      "company": "Talkiatry",
+      "prior_person": "N/D",
+      "new_person": "Georgia Gaveras; Allison Holt; Robert Krayn (histórico)",
+      "before": [
+        "Talkiatry",
+        "N/D",
+        "Dirección de la unidad competidora",
+        "Pendiente",
+        "Pendiente de fuente primaria",
+        "N/D",
+        "N/D",
+        "Comparación de funciones relevantes pendiente; no usar CEO grupo como sustituto de dirección de unidad",
+        "Diligencia abierta"
+      ],
+      "after": [
+        "Talkiatry",
+        "Georgia Gaveras; Allison Holt; Robert Krayn (histórico)",
+        "CMO/cofundadora; Chief Clinical Officer; CEO histórico",
+        "Gaveras cofundación 2019; fechas exactas de cargos N/D; Krayn identificado en archivo de 2024",
+        "Psiquiatría y supervisión clínica",
+        "Liderazgo de estándares clínicos, sin resultados financieros atribuibles",
+        "N/D",
+        "Sustituto especializado en psiquiatría; vigencia exacta del CEO no acreditada",
+        "[TALK-CMO26] https://www.talkiatry.com/clinical-leadership; [TALK-CEO-HIST] https://www.talkiatry.com/press"
+      ],
+      "source_ids": [
+        "TALK-CMO26",
+        "TALK-CEO-HIST"
+      ]
+    },
+    {
+      "company": "Function Health",
+      "prior_person": "N/D",
+      "new_person": "Jonathan Swerdlin; Mark Hyman; Ziad Sultan; Neil Shah",
+      "before": [
+        "Function Health",
+        "N/D",
+        "Dirección de la unidad competidora",
+        "Pendiente",
+        "Pendiente de fuente primaria",
+        "N/D",
+        "N/D",
+        "Comparación de funciones relevantes pendiente; no usar CEO grupo como sustituto de dirección de unidad",
+        "Diligencia abierta"
+      ],
+      "after": [
+        "Function Health",
+        "Jonathan Swerdlin; Mark Hyman; Ziad Sultan; Neil Shah",
+        "CEO/cofundador; CMO/cofundador; Chief Product and Technology Officer; COO",
+        "Directorio y anuncio corporativos; fechas exactas N/D",
+        "Diagnóstico preventivo, producto, tecnología y operaciones",
+        "Plataforma de pruebas e imagen; no resultado individual atribuible",
+        "N/D",
+        "Solapamiento en diagnóstico y prevención; no confundir plataforma con proveedor médico",
+        "[FUNC-TEAM26] https://www.functionhealth.com/about; [FUNC-ANN] https://www.functionhealth.com/article/function-announcement"
+      ],
+      "source_ids": [
+        "FUNC-TEAM26",
+        "FUNC-ANN"
+      ]
+    },
+    {
+      "company": "Maximus",
+      "prior_person": "N/D",
+      "new_person": "Cameron Sepah",
+      "before": [
+        "Maximus",
+        "N/D",
+        "Dirección de la unidad competidora",
+        "Pendiente",
+        "Pendiente de fuente primaria",
+        "N/D",
+        "N/D",
+        "Comparación de funciones relevantes pendiente; no usar CEO grupo como sustituto de dirección de unidad",
+        "Diligencia abierta"
+      ],
+      "after": [
+        "Maximus",
+        "Cameron Sepah",
+        "Fundador y CEO",
+        "Fundación 2020 según empresa; fecha exacta de nombramiento N/D",
+        "Psicólogo clínico, antiguo cargo en Omada; no médico prescriptor",
+        "Oferta en salud hormonal y metabólica; resultados individuales N/D",
+        "N/D",
+        "Solapamiento en hormonas, peso y bienestar; no confundir rol CEO con autoridad clínica prescriptora",
+        "[MAX-CEO] https://www.maximustribe.com/authors/dr-cam-sepah; [MAX-BUS] https://www.maximustribe.com/about-us"
+      ],
+      "source_ids": [
+        "MAX-CEO",
+        "MAX-BUS"
+      ]
+    },
+    {
+      "company": "Superpower",
+      "prior_person": "N/D",
+      "new_person": "Max Marchione; Jacob Peters; Anant Vinjamoori",
+      "before": [
+        "Superpower",
+        "N/D",
+        "Dirección de la unidad competidora",
+        "Pendiente",
+        "Pendiente de fuente primaria",
+        "N/D",
+        "N/D",
+        "Comparación de funciones relevantes pendiente; no usar CEO grupo como sustituto de dirección de unidad",
+        "Diligencia abierta"
+      ],
+      "after": [
+        "Superpower",
+        "Max Marchione; Jacob Peters; Anant Vinjamoori",
+        "CEO; executive chairman; Chief Longevity Officer",
+        "Roles en anuncio Series A; vigencia posterior no certificada",
+        "Plataforma de salud preventiva; función clínica y dirección empresarial",
+        "Financiación y lanzamiento comunicados; resultado individual N/D",
+        "N/D",
+        "Competencia en pruebas y prevención, no comparable financiero directo",
+        "[SUPER-TEAM] https://superpower.com/series-a"
+      ],
+      "source_ids": [
+        "SUPER-TEAM"
+      ]
+    }
+  ],
+  "prior_evidence_links": [
+    [
+      "conciliación SEC y remuneración de pares",
+      "G01_SEC_PROXY_RECONCILIATION_2026-12-09.json"
+    ],
+    [
+      "titularidad, voto e incentivos",
+      "G01_OWNERSHIP_INCENTIVES_2026-12-09.json"
+    ]
+  ],
+  "structural_checks": {
+    "table_lines_before": 1411,
+    "table_lines_after": 1411,
+    "numbered_headings_unchanged": true,
+    "svg_refs_unchanged": true,
+    "html_tr_count_unchanged": true,
+    "valuation_unchanged": true,
+    "gates_unchanged": true,
+    "targeted_row_parity_checked": 17
+  },
+  "limits": "Actual source locators and indexed text distinguished. No raw-byte archival. Private financial terms, exact dates and some current rosters remain unavailable. LillyDirect external role corroboration only. No clinical superiority or financial result attributable to individuals. New full render and numeric verification not yet performed; historical validation not carried forward.",
+  "reserves": {
+    "R1": "unchanged",
+    "R2": "Primary indexed XML evidence reflected; original bytes/live index pending",
+    "R3": "Leadership gaps reduced; private roles and remaining material legal/regulatory sources remain",
+    "R4": "Three new evidence links in chapter 12; full G03 occurrence mapping and render review pending",
+    "R5": "Independent review pending"
+  },
+  "gate": "pending",
+  "valuation": "unchanged",
+  "publication": "unchanged"
+}
