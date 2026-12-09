@@ -22,3 +22,7 @@
 ## Condición de entrega
 
 El analista no afirma que todas las fuentes materiales estén leídas ni que las reservas sean automáticamente no bloqueantes. El revisor debe abrir evidencia primaria suficiente, fijar versión exacta, reproducir cálculos documentales, revisar una muestra fundada de afirmaciones materiales y emitir su propio dictamen, con motivo para cada reserva. El corpus histórico en Drive se ha reutilizado sin duplicar, sin publicar identificadores privados. Los registros derivados no son originales. R2 no acredita ausencia exhaustiva de nuevas comunicaciones. R1 no acredita serie primaria completa. R3 no garantiza financiación ni resultados jurídicos. Se puede trabajar G02 en paralelo, pero la ratificación sigue el orden institucional. El informe publicado y sus targets no se han promovido ni cambiado.
+
+## Comprobación técnica posterior — candidato exacto
+
+[Acta técnica del autor](G01_AUTHOR_READINESS_2026-12-09.json): revisión fijada a `9f68c617c8da575d91923b594dc6aa752c40f482`, 14 magnitudes materiales conciliadas con el 10-K, 10-Q y proxy, mapa histórico de 66 rangos sin huecos para las 1.102 líneas del informe anterior, previsualización CI superada. El juicio del autor propone reservas delimitadas y solicita decisión independiente, no ratificación propia. El informe y el modelo quedan intactos. [Trabajo G02 de calidad del crecimiento](G02_GROWTH_QUALITY_2026-12-09.json) se conserva por separado hasta revisión e integración.
