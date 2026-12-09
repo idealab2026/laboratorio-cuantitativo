@@ -1362,8 +1362,12 @@ test("one shared market-clock display covers every active slot and never calls p
  const script=readFileSync(new URL("../scripts/operational_clock.py",import.meta.url),"utf8");
  const pages=readFileSync(new URL("../.github/workflows/pages.yml",import.meta.url),"utf8");
  const audit=readFileSync(new URL("../scripts/audit_public.py",import.meta.url),"utf8");
- assert.ok(site.includes('fetch("./data/operational-clock.json",{cache:"no-store"})'));
- assert.ok(site.includes('doc.mode!=="single_midas_operator_monitor_no_broker"'));
+ const liveReader=readFileSync(new URL("../src/live-session.mjs",import.meta.url),"utf8");
+ assert.ok(site.includes("readOperationalClock(fetch,operationClock)"));
+ assert.ok(liveReader.includes('/main/data/operational-clock.json'));
+ assert.ok(liveReader.includes('"./data/operational-clock.json"'));
+ assert.ok(liveReader.includes('cache:"no-store"'));
+ assert.ok(liveReader.includes('doc.mode!=="single_midas_operator_monitor_no_broker"'));
  assert.ok(site.includes("Reloj operativo de MIDAS"));
  assert.ok(site.includes("26")===false || site.includes("IL-039"));
  assert.ok(site.includes("Un precio observado no es una compra contabilizada"));
