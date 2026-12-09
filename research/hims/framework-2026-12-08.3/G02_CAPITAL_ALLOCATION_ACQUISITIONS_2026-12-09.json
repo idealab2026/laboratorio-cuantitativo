@@ -1,0 +1,1495 @@
+{
+  "schema": "midas_g02_capital_allocation_acquisitions_v1",
+  "company": "Hims & Hers Health, Inc.",
+  "ticker": "HIMS",
+  "as_of_date": "2026-12-09",
+  "status": "author_work_in_progress",
+  "candidate_commit": "69b7e3f7cba3756fc41f6a05702a32e10f814e89",
+  "report_blob": "b45706eb4a87fc6f58b94ae3434dcc6aeb6c3898",
+  "scope": "Supplementary G02 workpaper. No modification of frozen QA11 valuation, reviewed candidate Markdown/HTML, gate status or publication.",
+  "sources": [
+    {
+      "id": "Q3_2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/hims-20260930.htm",
+      "form": "10-Q",
+      "period": "2026-09-30",
+      "locators": [
+        "p.1 balance sheet; p.2 statements of operations; p.5 cash flows; Note 3 pp.12–16 acquisition-date allocation, costs, and pro forma limitations; Note 8 pp.19–20 goodwill and intangibles; MD&A liquidity, 2030/2032 convertible principal"
+      ],
+      "review": "SEC HTML opened in this iteration; exact material tables and narrative read. No new archive-byte hash asserted."
+    },
+    {
+      "id": "FY2025",
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm",
+      "form": "10-K",
+      "period": "2025-12-31",
+      "locators": [
+        "pp.85–87 critical audit matter, balance sheet and statements of operations; Note 3 p.101 preliminary Zava PPA; Note 13 debt principal"
+      ],
+      "review": "Official SEC HTML opened; prior ZAVA goodwill and FY25 EBIT inspected."
+    },
+    {
+      "id": "Q3_2025",
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375125000354/hims-20250930.htm",
+      "form": "10-Q",
+      "period": "2025-09-30",
+      "locators": [
+        "p.1 consolidated balance sheet; p.2 statements of operations; debt note and liquidity disclosure"
+      ],
+      "review": "Official SEC HTML opened; period-end balances and EBIT inspected."
+    }
+  ],
+  "units": "USD thousands unless indicated; PPA totals exact to reported thousand; amounts labeled rounded retain disclosed precision.",
+  "inputs": {
+    "ppa": {
+      "ZAVA": {
+        "date": "2025-07",
+        "price": 257986,
+        "goodwill": 140932,
+        "intangibles": {
+          "partnerships": 100168,
+          "technology": 23777,
+          "customer_relationships": 12477,
+          "trade_name": 7416
+        },
+        "other_net_liabilities": -26784,
+        "direct_costs_rounded": 8000,
+        "status": "PPA incorporating measurement-period adjustments at Q3 2026"
+      },
+      "Medici": {
+        "date": "2025-11",
+        "price": 27752,
+        "goodwill": 18360,
+        "intangibles": {
+          "customer_relationships": 5390,
+          "technology": 3475,
+          "trade_name": 1419
+        },
+        "other_net_liabilities": -892,
+        "direct_costs_rounded": 1800,
+        "status": "Q3 2026 Note 3"
+      },
+      "YourBio": {
+        "date": "2026-01",
+        "price": 152979,
+        "goodwill": 69507,
+        "intangibles": {
+          "developed_ip": 89300
+        },
+        "other_net_liabilities": -5828,
+        "direct_costs_rounded": 1800,
+        "status": "Q3 2026 Note 3"
+      },
+      "Eucalyptus": {
+        "date": "2026-06-01",
+        "price": 968539,
+        "goodwill": 790333,
+        "intangibles": {
+          "trade_name": 93796,
+          "technology": 56564,
+          "customer_relationships": 35084
+        },
+        "other_net_liabilities": -7238,
+        "direct_costs_rounded": 11400,
+        "status": "Preliminary PPA expected to be finalized by Q2 2027; use exact PPA total rather than rounded narrative price"
+      }
+    },
+    "balance": {
+      "2024-12-31": {
+        "equity": 476716,
+        "principal": 0,
+        "cash": 220584,
+        "st_invest": 79667,
+        "lt_invest": 0,
+        "deferred_current": 0,
+        "deferred_long": 0,
+        "earnout_current": 0,
+        "earnout_long": 0,
+        "goodwill": 112728,
+        "intangibles": 43410,
+        "assets": 707539
+      },
+      "2025-09-30": {
+        "equity": 580982,
+        "principal": 1000000,
+        "cash": 345778,
+        "st_invest": 283966,
+        "lt_invest": 438340,
+        "deferred_current": 0,
+        "deferred_long": 0,
+        "earnout_current": 50361,
+        "earnout_long": 49623,
+        "goodwill": 259236,
+        "intangibles": 194931,
+        "assets": 2233304
+      },
+      "2025-12-31": {
+        "equity": 540928,
+        "principal": 1000000,
+        "cash": 228616,
+        "st_invest": 348876,
+        "lt_invest": 351263,
+        "deferred_current": 1479,
+        "deferred_long": 5484,
+        "earnout_current": 50632,
+        "earnout_long": 53009,
+        "goodwill": 278325,
+        "intangibles": 196116,
+        "assets": 2154705
+      },
+      "2026-09-30": {
+        "equity": 355297,
+        "principal": 1402500,
+        "cash": 605604,
+        "st_invest": 106617,
+        "lt_invest": 0,
+        "deferred_current": 478595,
+        "deferred_long": 84503,
+        "earnout_current": 86638,
+        "earnout_long": 84128,
+        "goodwill": 1110684,
+        "intangibles": 397261,
+        "assets": 3546862
+      }
+    },
+    "goodwill_rollforward": {
+      "opening": 278325,
+      "acquisition_additions": 858813,
+      "fx": -26454,
+      "closing": 1110684,
+      "zava_prior_ppa": 141959
+    },
+    "cashflow": {
+      "M9_2026": {
+        "cfo": 118810,
+        "capex_assets": 89050,
+        "capex_software": 18947,
+        "acquisitions_net_cash": 318108,
+        "deferred_acquisition_investing": 130346,
+        "acquisition_earnout_financing": 43682,
+        "operating_earnout": 12058,
+        "operating_deferred_acquisition": 9089,
+        "convertible_proceeds": 390425,
+        "capped_calls": 36748,
+        "debt_issuance_costs": 939
+      }
+    },
+    "earnings": {
+      "FY2025_ebit": 105613,
+      "M9_2025_ebit": 96427,
+      "M9_2026_ebit": -241661,
+      "Q3_2026_revenue": 890373,
+      "eucalyptus_revenue_share_rounded": 0.15
+    },
+    "acquisition_terms": {
+      "Eucalyptus": {
+        "cash_upfront_rounded": 225000,
+        "deferred_rounded": 683900,
+        "contingent_fv_rounded": 59600,
+        "contingent_max_rounded": 96600,
+        "closing_compensation_rounded": 6000,
+        "remaining_service_linked_compensation_max_rounded": 131300,
+        "source": "Q3_2026 Note 3 pp.12–14",
+        "note": "Service-linked compensation distinct from purchase consideration; future expense/payment timing conditioned. Do not add all components to maximum headline or count again in modeled SBC/operating costs."
+      },
+      "ZAVA": {
+        "cash_upfront_rounded": 167300,
+        "contingent_fv_rounded": 90700,
+        "contingent_max_rounded": 117700,
+        "source": "Q3_2026 Note 3 pp.15–16",
+        "note": "Closing-date FX conversion; not current cash obligation."
+      },
+      "YourBio": {
+        "cash_upfront_rounded": 142400,
+        "contingent_fv_rounded": 10600,
+        "source": "Q3_2026 Note 3 p.14"
+      },
+      "Medici": {
+        "cash_upfront_rounded": 23200,
+        "deferred_rounded": 4600,
+        "service_linked_max_rounded": 28400,
+        "source": "Q3_2026 Note 3 pp.14–15"
+      }
+    }
+  },
+  "assumptions": {
+    "positive_nopat_tax_rate": 0.25,
+    "negative_nopat_tax_benefit": 0,
+    "annualization_quarters": 4,
+    "return_hurdles": [
+      0.1,
+      0.13,
+      0.15
+    ],
+    "extra_capital_sensitivity": [
+      0,
+      100000,
+      200000
+    ],
+    "eucalyptus_max_aggregate_disclosed_rounded": 1150000
+  },
+  "calculations": [
+    {
+      "id": "ZAVA.identifiable_intangibles",
+      "type": "calculated",
+      "formula": "sum(intangible classes)",
+      "operands": {
+        "partnerships": 100168,
+        "technology": 23777,
+        "customer_relationships": 12477,
+        "trade_name": 7416
+      },
+      "result": 143838,
+      "unit": "USD thousands",
+      "period": "2025-07",
+      "limit": "Acquisition-date fair value; not current carrying amount."
+    },
+    {
+      "id": "ZAVA.net_identifiable_assets",
+      "type": "calculated",
+      "formula": "identifiable_intangibles+other_net_liabilities",
+      "operands": {
+        "identifiable_intangibles": 143838,
+        "other_net_liabilities": -26784
+      },
+      "result": 117054,
+      "unit": "USD thousands",
+      "period": "2025-07",
+      "limit": "Net identifiable assets according to PPA."
+    },
+    {
+      "id": "ZAVA.ppa_total",
+      "type": "calculated",
+      "formula": "goodwill+net_identifiable_assets",
+      "operands": {
+        "goodwill": 140932,
+        "net_identifiable_assets": 117054
+      },
+      "result": 257986,
+      "unit": "USD thousands",
+      "period": "2025-07",
+      "limit": "Must agree with total consideration in PPA."
+    },
+    {
+      "id": "ZAVA.goodwill_share",
+      "type": "calculated",
+      "formula": "100*goodwill/price",
+      "operands": {
+        "goodwill": 140932,
+        "price": 257986
+      },
+      "result": 54.627770499174375,
+      "unit": "percent",
+      "period": "2025-07",
+      "limit": "Accounting allocation, not proof of overpayment, recoverability or impairment."
+    },
+    {
+      "id": "Medici.identifiable_intangibles",
+      "type": "calculated",
+      "formula": "sum(intangible classes)",
+      "operands": {
+        "customer_relationships": 5390,
+        "technology": 3475,
+        "trade_name": 1419
+      },
+      "result": 10284,
+      "unit": "USD thousands",
+      "period": "2025-11",
+      "limit": "Acquisition-date fair value; not current carrying amount."
+    },
+    {
+      "id": "Medici.net_identifiable_assets",
+      "type": "calculated",
+      "formula": "identifiable_intangibles+other_net_liabilities",
+      "operands": {
+        "identifiable_intangibles": 10284,
+        "other_net_liabilities": -892
+      },
+      "result": 9392,
+      "unit": "USD thousands",
+      "period": "2025-11",
+      "limit": "Net identifiable assets according to PPA."
+    },
+    {
+      "id": "Medici.ppa_total",
+      "type": "calculated",
+      "formula": "goodwill+net_identifiable_assets",
+      "operands": {
+        "goodwill": 18360,
+        "net_identifiable_assets": 9392
+      },
+      "result": 27752,
+      "unit": "USD thousands",
+      "period": "2025-11",
+      "limit": "Must agree with total consideration in PPA."
+    },
+    {
+      "id": "Medici.goodwill_share",
+      "type": "calculated",
+      "formula": "100*goodwill/price",
+      "operands": {
+        "goodwill": 18360,
+        "price": 27752
+      },
+      "result": 66.15739406168925,
+      "unit": "percent",
+      "period": "2025-11",
+      "limit": "Accounting allocation, not proof of overpayment, recoverability or impairment."
+    },
+    {
+      "id": "YourBio.identifiable_intangibles",
+      "type": "calculated",
+      "formula": "sum(intangible classes)",
+      "operands": {
+        "developed_ip": 89300
+      },
+      "result": 89300,
+      "unit": "USD thousands",
+      "period": "2026-01",
+      "limit": "Acquisition-date fair value; not current carrying amount."
+    },
+    {
+      "id": "YourBio.net_identifiable_assets",
+      "type": "calculated",
+      "formula": "identifiable_intangibles+other_net_liabilities",
+      "operands": {
+        "identifiable_intangibles": 89300,
+        "other_net_liabilities": -5828
+      },
+      "result": 83472,
+      "unit": "USD thousands",
+      "period": "2026-01",
+      "limit": "Net identifiable assets according to PPA."
+    },
+    {
+      "id": "YourBio.ppa_total",
+      "type": "calculated",
+      "formula": "goodwill+net_identifiable_assets",
+      "operands": {
+        "goodwill": 69507,
+        "net_identifiable_assets": 83472
+      },
+      "result": 152979,
+      "unit": "USD thousands",
+      "period": "2026-01",
+      "limit": "Must agree with total consideration in PPA."
+    },
+    {
+      "id": "YourBio.goodwill_share",
+      "type": "calculated",
+      "formula": "100*goodwill/price",
+      "operands": {
+        "goodwill": 69507,
+        "price": 152979
+      },
+      "result": 45.43564803012178,
+      "unit": "percent",
+      "period": "2026-01",
+      "limit": "Accounting allocation, not proof of overpayment, recoverability or impairment."
+    },
+    {
+      "id": "Eucalyptus.identifiable_intangibles",
+      "type": "calculated",
+      "formula": "sum(intangible classes)",
+      "operands": {
+        "trade_name": 93796,
+        "technology": 56564,
+        "customer_relationships": 35084
+      },
+      "result": 185444,
+      "unit": "USD thousands",
+      "period": "2026-06-01",
+      "limit": "Acquisition-date fair value; not current carrying amount."
+    },
+    {
+      "id": "Eucalyptus.net_identifiable_assets",
+      "type": "calculated",
+      "formula": "identifiable_intangibles+other_net_liabilities",
+      "operands": {
+        "identifiable_intangibles": 185444,
+        "other_net_liabilities": -7238
+      },
+      "result": 178206,
+      "unit": "USD thousands",
+      "period": "2026-06-01",
+      "limit": "Net identifiable assets according to PPA."
+    },
+    {
+      "id": "Eucalyptus.ppa_total",
+      "type": "calculated",
+      "formula": "goodwill+net_identifiable_assets",
+      "operands": {
+        "goodwill": 790333,
+        "net_identifiable_assets": 178206
+      },
+      "result": 968539,
+      "unit": "USD thousands",
+      "period": "2026-06-01",
+      "limit": "Must agree with total consideration in PPA."
+    },
+    {
+      "id": "Eucalyptus.goodwill_share",
+      "type": "calculated",
+      "formula": "100*goodwill/price",
+      "operands": {
+        "goodwill": 790333,
+        "price": 968539
+      },
+      "result": 81.60053441317282,
+      "unit": "percent",
+      "period": "2026-06-01",
+      "limit": "Accounting allocation, not proof of overpayment, recoverability or impairment."
+    },
+    {
+      "id": "four_acquisitions.price",
+      "type": "calculated",
+      "formula": "sum(four acquisition-date values)",
+      "operands": {
+        "ZAVA": 257986,
+        "Medici": 27752,
+        "YourBio": 152979,
+        "Eucalyptus": 968539
+      },
+      "result": 1407256,
+      "unit": "USD thousands",
+      "period": "2025-07 to 2026-06",
+      "limit": "Four named business combinations in Q3 Note 3 only; exclude asset purchases, historical M&A and future capital. Not all cash paid in this period. Direct acquisition costs rounded and expensed, not PPA consideration."
+    },
+    {
+      "id": "four_acquisitions.goodwill",
+      "type": "calculated",
+      "formula": "sum(four acquisition-date values)",
+      "operands": {
+        "ZAVA": 140932,
+        "Medici": 18360,
+        "YourBio": 69507,
+        "Eucalyptus": 790333
+      },
+      "result": 1019132,
+      "unit": "USD thousands",
+      "period": "2025-07 to 2026-06",
+      "limit": "Four named business combinations in Q3 Note 3 only; exclude asset purchases, historical M&A and future capital. Not all cash paid in this period. Direct acquisition costs rounded and expensed, not PPA consideration."
+    },
+    {
+      "id": "four_acquisitions.direct_costs_rounded",
+      "type": "calculated",
+      "formula": "sum(four acquisition-date values)",
+      "operands": {
+        "ZAVA": 8000,
+        "Medici": 1800,
+        "YourBio": 1800,
+        "Eucalyptus": 11400
+      },
+      "result": 23000,
+      "unit": "USD thousands",
+      "period": "2025-07 to 2026-06",
+      "limit": "Four named business combinations in Q3 Note 3 only; exclude asset purchases, historical M&A and future capital. Not all cash paid in this period. Direct acquisition costs rounded and expensed, not PPA consideration."
+    },
+    {
+      "id": "four_acquisitions.goodwill_share",
+      "type": "calculated",
+      "formula": "100*total_goodwill/total_price",
+      "operands": {
+        "total_goodwill": 1019132,
+        "total_price": 1407256
+      },
+      "result": 72.41980137231606,
+      "unit": "percent",
+      "period": "2025-07 to 2026-06",
+      "limit": "Sum acquisition-date values at transaction FX, not current carrying balances."
+    },
+    {
+      "id": "zava.measurement_period_goodwill_delta",
+      "type": "calculated",
+      "formula": "latest_ppa_goodwill-prior_ppa_goodwill",
+      "operands": {
+        "latest": 140932,
+        "prior": 141959
+      },
+      "result": -1027,
+      "unit": "USD thousands",
+      "period": "9M2026",
+      "limit": "Measurement-period PPA adjustment, not impairment."
+    },
+    {
+      "id": "goodwill.reconstructed_additions",
+      "type": "calculated",
+      "formula": "eucalyptus_goodwill+yourbio_goodwill+zava_delta",
+      "operands": {
+        "eucalyptus_goodwill": 790333,
+        "yourbio_goodwill": 69507,
+        "zava_delta": -1027
+      },
+      "result": 858813,
+      "unit": "USD thousands",
+      "period": "9M2026",
+      "limit": "Note 8 acquisition additions and adjustments."
+    },
+    {
+      "id": "goodwill.rollforward",
+      "type": "calculated",
+      "formula": "opening+additions+fx",
+      "operands": {
+        "opening": 278325,
+        "additions": 858813,
+        "fx": -26454
+      },
+      "result": 1110684,
+      "unit": "USD thousands",
+      "period": "9M2026",
+      "limit": "No separate impairment in this goodwill rollforward; no assurance of future recoverability."
+    },
+    {
+      "id": "2024-12-31.liquidity",
+      "type": "calculated",
+      "formula": "cash+st_invest+lt_invest",
+      "operands": {
+        "cash": 220584,
+        "st_invest": 79667,
+        "lt_invest": 0
+      },
+      "result": 300251,
+      "unit": "USD thousands",
+      "period": "2024-12-31",
+      "limit": "Unrestricted cash plus balance-sheet investment categories; no assumption all cash is excess for operations."
+    },
+    {
+      "id": "2024-12-31.acquisition_payables",
+      "type": "calculated",
+      "formula": "deferred_current+deferred_long+earnout_current+earnout_long",
+      "operands": {
+        "deferred_current": 0,
+        "deferred_long": 0,
+        "earnout_current": 0,
+        "earnout_long": 0
+      },
+      "result": 0,
+      "unit": "USD thousands",
+      "period": "2024-12-31",
+      "limit": "Only separately identified amounts; 2024 and Sep2025 zero deferred lines mean not separately presented, not proven absence of any contractual obligation. Some balances may relate to employee compensation; broad sensitivity not pure debt classification."
+    },
+    {
+      "id": "2024-12-31.ic_narrow",
+      "type": "calculated",
+      "formula": "equity+debt_principal-liquidity",
+      "operands": {
+        "equity": 476716,
+        "debt_principal": 0,
+        "liquidity": 300251
+      },
+      "result": 176465,
+      "unit": "USD thousands",
+      "period": "2024-12-31",
+      "limit": "Preserves existing candidate convention (principal, not carrying debt; excludes lease liabilities with operating lease expense retained). Gross goodwill embedded, no adjustment to non-operating equity investments or minimum operating cash."
+    },
+    {
+      "id": "2024-12-31.ic_broad",
+      "type": "calculated",
+      "formula": "ic_narrow+acquisition_payables",
+      "operands": {
+        "ic_narrow": 176465,
+        "acquisition_payables": 0
+      },
+      "result": 176465,
+      "unit": "USD thousands",
+      "period": "2024-12-31",
+      "limit": "Sensitivity that includes identified deferred and contingent purchase-related balances; not certified economic invested capital and may include service-linked compensation liabilities."
+    },
+    {
+      "id": "2024-12-31.goodwill_intangible_share_assets",
+      "type": "calculated",
+      "formula": "100*(goodwill+intangibles)/assets",
+      "operands": {
+        "goodwill": 112728,
+        "intangibles": 43410,
+        "assets": 707539
+      },
+      "result": 22.06775880905505,
+      "unit": "percent",
+      "period": "2024-12-31",
+      "limit": "Balance-sheet concentration in acquired and other intangible values, not impairment probability."
+    },
+    {
+      "id": "2025-09-30.liquidity",
+      "type": "calculated",
+      "formula": "cash+st_invest+lt_invest",
+      "operands": {
+        "cash": 345778,
+        "st_invest": 283966,
+        "lt_invest": 438340
+      },
+      "result": 1068084,
+      "unit": "USD thousands",
+      "period": "2025-09-30",
+      "limit": "Unrestricted cash plus balance-sheet investment categories; no assumption all cash is excess for operations."
+    },
+    {
+      "id": "2025-09-30.acquisition_payables",
+      "type": "calculated",
+      "formula": "deferred_current+deferred_long+earnout_current+earnout_long",
+      "operands": {
+        "deferred_current": 0,
+        "deferred_long": 0,
+        "earnout_current": 50361,
+        "earnout_long": 49623
+      },
+      "result": 99984,
+      "unit": "USD thousands",
+      "period": "2025-09-30",
+      "limit": "Only separately identified amounts; 2024 and Sep2025 zero deferred lines mean not separately presented, not proven absence of any contractual obligation. Some balances may relate to employee compensation; broad sensitivity not pure debt classification."
+    },
+    {
+      "id": "2025-09-30.ic_narrow",
+      "type": "calculated",
+      "formula": "equity+debt_principal-liquidity",
+      "operands": {
+        "equity": 580982,
+        "debt_principal": 1000000,
+        "liquidity": 1068084
+      },
+      "result": 512898,
+      "unit": "USD thousands",
+      "period": "2025-09-30",
+      "limit": "Preserves existing candidate convention (principal, not carrying debt; excludes lease liabilities with operating lease expense retained). Gross goodwill embedded, no adjustment to non-operating equity investments or minimum operating cash."
+    },
+    {
+      "id": "2025-09-30.ic_broad",
+      "type": "calculated",
+      "formula": "ic_narrow+acquisition_payables",
+      "operands": {
+        "ic_narrow": 512898,
+        "acquisition_payables": 99984
+      },
+      "result": 612882,
+      "unit": "USD thousands",
+      "period": "2025-09-30",
+      "limit": "Sensitivity that includes identified deferred and contingent purchase-related balances; not certified economic invested capital and may include service-linked compensation liabilities."
+    },
+    {
+      "id": "2025-09-30.goodwill_intangible_share_assets",
+      "type": "calculated",
+      "formula": "100*(goodwill+intangibles)/assets",
+      "operands": {
+        "goodwill": 259236,
+        "intangibles": 194931,
+        "assets": 2233304
+      },
+      "result": 20.336102921948825,
+      "unit": "percent",
+      "period": "2025-09-30",
+      "limit": "Balance-sheet concentration in acquired and other intangible values, not impairment probability."
+    },
+    {
+      "id": "2025-12-31.liquidity",
+      "type": "calculated",
+      "formula": "cash+st_invest+lt_invest",
+      "operands": {
+        "cash": 228616,
+        "st_invest": 348876,
+        "lt_invest": 351263
+      },
+      "result": 928755,
+      "unit": "USD thousands",
+      "period": "2025-12-31",
+      "limit": "Unrestricted cash plus balance-sheet investment categories; no assumption all cash is excess for operations."
+    },
+    {
+      "id": "2025-12-31.acquisition_payables",
+      "type": "calculated",
+      "formula": "deferred_current+deferred_long+earnout_current+earnout_long",
+      "operands": {
+        "deferred_current": 1479,
+        "deferred_long": 5484,
+        "earnout_current": 50632,
+        "earnout_long": 53009
+      },
+      "result": 110604,
+      "unit": "USD thousands",
+      "period": "2025-12-31",
+      "limit": "Only separately identified amounts; 2024 and Sep2025 zero deferred lines mean not separately presented, not proven absence of any contractual obligation. Some balances may relate to employee compensation; broad sensitivity not pure debt classification."
+    },
+    {
+      "id": "2025-12-31.ic_narrow",
+      "type": "calculated",
+      "formula": "equity+debt_principal-liquidity",
+      "operands": {
+        "equity": 540928,
+        "debt_principal": 1000000,
+        "liquidity": 928755
+      },
+      "result": 612173,
+      "unit": "USD thousands",
+      "period": "2025-12-31",
+      "limit": "Preserves existing candidate convention (principal, not carrying debt; excludes lease liabilities with operating lease expense retained). Gross goodwill embedded, no adjustment to non-operating equity investments or minimum operating cash."
+    },
+    {
+      "id": "2025-12-31.ic_broad",
+      "type": "calculated",
+      "formula": "ic_narrow+acquisition_payables",
+      "operands": {
+        "ic_narrow": 612173,
+        "acquisition_payables": 110604
+      },
+      "result": 722777,
+      "unit": "USD thousands",
+      "period": "2025-12-31",
+      "limit": "Sensitivity that includes identified deferred and contingent purchase-related balances; not certified economic invested capital and may include service-linked compensation liabilities."
+    },
+    {
+      "id": "2025-12-31.goodwill_intangible_share_assets",
+      "type": "calculated",
+      "formula": "100*(goodwill+intangibles)/assets",
+      "operands": {
+        "goodwill": 278325,
+        "intangibles": 196116,
+        "assets": 2154705
+      },
+      "result": 22.018837845551943,
+      "unit": "percent",
+      "period": "2025-12-31",
+      "limit": "Balance-sheet concentration in acquired and other intangible values, not impairment probability."
+    },
+    {
+      "id": "2026-09-30.liquidity",
+      "type": "calculated",
+      "formula": "cash+st_invest+lt_invest",
+      "operands": {
+        "cash": 605604,
+        "st_invest": 106617,
+        "lt_invest": 0
+      },
+      "result": 712221,
+      "unit": "USD thousands",
+      "period": "2026-09-30",
+      "limit": "Unrestricted cash plus balance-sheet investment categories; no assumption all cash is excess for operations."
+    },
+    {
+      "id": "2026-09-30.acquisition_payables",
+      "type": "calculated",
+      "formula": "deferred_current+deferred_long+earnout_current+earnout_long",
+      "operands": {
+        "deferred_current": 478595,
+        "deferred_long": 84503,
+        "earnout_current": 86638,
+        "earnout_long": 84128
+      },
+      "result": 733864,
+      "unit": "USD thousands",
+      "period": "2026-09-30",
+      "limit": "Only separately identified amounts; 2024 and Sep2025 zero deferred lines mean not separately presented, not proven absence of any contractual obligation. Some balances may relate to employee compensation; broad sensitivity not pure debt classification."
+    },
+    {
+      "id": "2026-09-30.ic_narrow",
+      "type": "calculated",
+      "formula": "equity+debt_principal-liquidity",
+      "operands": {
+        "equity": 355297,
+        "debt_principal": 1402500,
+        "liquidity": 712221
+      },
+      "result": 1045576,
+      "unit": "USD thousands",
+      "period": "2026-09-30",
+      "limit": "Preserves existing candidate convention (principal, not carrying debt; excludes lease liabilities with operating lease expense retained). Gross goodwill embedded, no adjustment to non-operating equity investments or minimum operating cash."
+    },
+    {
+      "id": "2026-09-30.ic_broad",
+      "type": "calculated",
+      "formula": "ic_narrow+acquisition_payables",
+      "operands": {
+        "ic_narrow": 1045576,
+        "acquisition_payables": 733864
+      },
+      "result": 1779440,
+      "unit": "USD thousands",
+      "period": "2026-09-30",
+      "limit": "Sensitivity that includes identified deferred and contingent purchase-related balances; not certified economic invested capital and may include service-linked compensation liabilities."
+    },
+    {
+      "id": "2026-09-30.goodwill_intangible_share_assets",
+      "type": "calculated",
+      "formula": "100*(goodwill+intangibles)/assets",
+      "operands": {
+        "goodwill": 1110684,
+        "intangibles": 397261,
+        "assets": 3546862
+      },
+      "result": 42.514904724232295,
+      "unit": "percent",
+      "period": "2026-09-30",
+      "limit": "Balance-sheet concentration in acquired and other intangible values, not impairment probability."
+    },
+    {
+      "id": "TTM2026.ebit",
+      "type": "calculated",
+      "formula": "FY2025_ebit+M9_2026_ebit-M9_2025_ebit",
+      "operands": {
+        "FY2025_ebit": 105613,
+        "M9_2026_ebit": -241661,
+        "M9_2025_ebit": 96427
+      },
+      "result": -232475,
+      "unit": "USD thousands",
+      "period": "TTM Q3 2026",
+      "limit": "GAAP operating result; not normalized."
+    },
+    {
+      "id": "FY2025.nopat",
+      "type": "calculated",
+      "formula": "EBIT*(1-tax_rate)",
+      "operands": {
+        "EBIT": 105613,
+        "tax_rate": 0.25
+      },
+      "result": 79209.75,
+      "unit": "USD thousands",
+      "period": "FY2025",
+      "limit": "Analyst convention from candidate: 25% on positive EBIT, no assumed tax benefit on loss; not actual cash taxes."
+    },
+    {
+      "id": "FY2025.ic_mean_narrow",
+      "type": "calculated",
+      "formula": "(opening+closing)/2",
+      "operands": {
+        "opening": 176465,
+        "closing": 612173
+      },
+      "result": 394319,
+      "unit": "USD thousands",
+      "period": "FY2025",
+      "limit": "Two endpoint average; not time-weighted; M&A timing can distort."
+    },
+    {
+      "id": "FY2025.roic_narrow",
+      "type": "calculated",
+      "formula": "100*NOPAT/mean_IC",
+      "operands": {
+        "NOPAT": 79209.75,
+        "mean_IC": 394319
+      },
+      "result": 20.087733535538487,
+      "unit": "percent",
+      "period": "FY2025",
+      "limit": "Consolidated diagnostic; not standalone or organic ROIC. A larger denominator makes a negative ratio less negative, not an economic improvement."
+    },
+    {
+      "id": "FY2025.ic_mean_broad",
+      "type": "calculated",
+      "formula": "(opening+closing)/2",
+      "operands": {
+        "opening": 176465,
+        "closing": 722777
+      },
+      "result": 449621,
+      "unit": "USD thousands",
+      "period": "FY2025",
+      "limit": "Two endpoint average; not time-weighted; M&A timing can distort."
+    },
+    {
+      "id": "FY2025.roic_broad",
+      "type": "calculated",
+      "formula": "100*NOPAT/mean_IC",
+      "operands": {
+        "NOPAT": 79209.75,
+        "mean_IC": 449621
+      },
+      "result": 17.617004099007833,
+      "unit": "percent",
+      "period": "FY2025",
+      "limit": "Consolidated diagnostic; not standalone or organic ROIC. A larger denominator makes a negative ratio less negative, not an economic improvement."
+    },
+    {
+      "id": "TTM2026.nopat",
+      "type": "calculated",
+      "formula": "EBIT*(1-tax_rate)",
+      "operands": {
+        "EBIT": -232475,
+        "tax_rate": 0
+      },
+      "result": -232475,
+      "unit": "USD thousands",
+      "period": "TTM2026",
+      "limit": "Analyst convention from candidate: 25% on positive EBIT, no assumed tax benefit on loss; not actual cash taxes."
+    },
+    {
+      "id": "TTM2026.ic_mean_narrow",
+      "type": "calculated",
+      "formula": "(opening+closing)/2",
+      "operands": {
+        "opening": 512898,
+        "closing": 1045576
+      },
+      "result": 779237,
+      "unit": "USD thousands",
+      "period": "TTM2026",
+      "limit": "Two endpoint average; not time-weighted; M&A timing can distort."
+    },
+    {
+      "id": "TTM2026.roic_narrow",
+      "type": "calculated",
+      "formula": "100*NOPAT/mean_IC",
+      "operands": {
+        "NOPAT": -232475,
+        "mean_IC": 779237
+      },
+      "result": -29.833670629089738,
+      "unit": "percent",
+      "period": "TTM2026",
+      "limit": "Consolidated diagnostic; not standalone or organic ROIC. A larger denominator makes a negative ratio less negative, not an economic improvement."
+    },
+    {
+      "id": "TTM2026.ic_mean_broad",
+      "type": "calculated",
+      "formula": "(opening+closing)/2",
+      "operands": {
+        "opening": 612882,
+        "closing": 1779440
+      },
+      "result": 1196161,
+      "unit": "USD thousands",
+      "period": "TTM2026",
+      "limit": "Two endpoint average; not time-weighted; M&A timing can distort."
+    },
+    {
+      "id": "TTM2026.roic_broad",
+      "type": "calculated",
+      "formula": "100*NOPAT/mean_IC",
+      "operands": {
+        "NOPAT": -232475,
+        "mean_IC": 1196161
+      },
+      "result": -19.435092767612385,
+      "unit": "percent",
+      "period": "TTM2026",
+      "limit": "Consolidated diagnostic; not standalone or organic ROIC. A larger denominator makes a negative ratio less negative, not an economic improvement."
+    },
+    {
+      "id": "Eucalyptus.q3_revenue_proxy",
+      "type": "calculated",
+      "formula": "consolidated_Q3_revenue*reported_approx_share",
+      "operands": {
+        "consolidated_Q3_revenue": 890373,
+        "reported_approx_share": 0.15
+      },
+      "result": 133555.94999999998,
+      "unit": "USD thousands",
+      "period": "Q3 2026",
+      "limit": "Rounded issuer share, approximate; not standalone reported revenue."
+    },
+    {
+      "id": "Eucalyptus.annualized_revenue_proxy",
+      "type": "calculated",
+      "formula": "q3_revenue_proxy*quarters",
+      "operands": {
+        "q3_revenue_proxy": 133555.94999999998,
+        "quarters": 4
+      },
+      "result": 534223.7999999999,
+      "unit": "USD thousands",
+      "period": "Q3 2026 run-rate",
+      "limit": "Mechanical annualization, not actual annual sales, not forecast, ignores seasonality, growth, FX and synergies."
+    },
+    {
+      "id": "Eucalyptus.purchase_price_to_runrate",
+      "type": "calculated",
+      "formula": "PPA_price/annualized_revenue_proxy",
+      "operands": {
+        "PPA_price": 968539,
+        "annualized_revenue_proxy": 534223.7999999999
+      },
+      "result": 1.8129836222197515,
+      "unit": "times",
+      "period": "Q3 2026 run-rate",
+      "limit": "Equity acquisition price / approximate revenue, not conventional EV/sales."
+    },
+    {
+      "id": "Eucalyptus.hurdle_10pct_extra_0.required_nopat",
+      "type": "calculated",
+      "formula": "(PPA_price+illustrative_extra_capital)*hurdle",
+      "operands": {
+        "PPA_price": 968539,
+        "illustrative_extra_capital": 0,
+        "hurdle": 0.1
+      },
+      "result": 96853.90000000001,
+      "unit": "USD thousands per year",
+      "period": "Illustrative steady-state",
+      "limit": "Simple required annual after-tax operating profit on price-based capital proxy; hurdle and extra capital analyst-selected sensitivities, not calibrated WACC, true capital invested, target, forecast or IRR."
+    },
+    {
+      "id": "Eucalyptus.hurdle_10pct_extra_0.required_ebit",
+      "type": "calculated",
+      "formula": "required_NOPAT/(1-tax_rate)",
+      "operands": {
+        "required_NOPAT": 96853.90000000001,
+        "tax_rate": 0.25
+      },
+      "result": 129138.53333333334,
+      "unit": "USD thousands per year",
+      "period": "Illustrative steady-state",
+      "limit": "Assumes positive taxable EBIT and 25% illustrative rate, consistent with existing proxy; ignore specific tax election until quantified."
+    },
+    {
+      "id": "Eucalyptus.hurdle_10pct_extra_0.required_margin",
+      "type": "calculated",
+      "formula": "100*required_EBIT/annualized_revenue_proxy",
+      "operands": {
+        "required_EBIT": 129138.53333333334,
+        "annualized_revenue_proxy": 534223.7999999999
+      },
+      "result": 24.173114962930022,
+      "unit": "percent",
+      "period": "Illustrative steady-state",
+      "limit": "Sensitivity to revenue base and capital; not current margin or forecast."
+    },
+    {
+      "id": "Eucalyptus.hurdle_13pct_extra_0.required_nopat",
+      "type": "calculated",
+      "formula": "(PPA_price+illustrative_extra_capital)*hurdle",
+      "operands": {
+        "PPA_price": 968539,
+        "illustrative_extra_capital": 0,
+        "hurdle": 0.13
+      },
+      "result": 125910.07,
+      "unit": "USD thousands per year",
+      "period": "Illustrative steady-state",
+      "limit": "Simple required annual after-tax operating profit on price-based capital proxy; hurdle and extra capital analyst-selected sensitivities, not calibrated WACC, true capital invested, target, forecast or IRR."
+    },
+    {
+      "id": "Eucalyptus.hurdle_13pct_extra_0.required_ebit",
+      "type": "calculated",
+      "formula": "required_NOPAT/(1-tax_rate)",
+      "operands": {
+        "required_NOPAT": 125910.07,
+        "tax_rate": 0.25
+      },
+      "result": 167880.09333333335,
+      "unit": "USD thousands per year",
+      "period": "Illustrative steady-state",
+      "limit": "Assumes positive taxable EBIT and 25% illustrative rate, consistent with existing proxy; ignore specific tax election until quantified."
+    },
+    {
+      "id": "Eucalyptus.hurdle_13pct_extra_0.required_margin",
+      "type": "calculated",
+      "formula": "100*required_EBIT/annualized_revenue_proxy",
+      "operands": {
+        "required_EBIT": 167880.09333333335,
+        "annualized_revenue_proxy": 534223.7999999999
+      },
+      "result": 31.42504945180903,
+      "unit": "percent",
+      "period": "Illustrative steady-state",
+      "limit": "Sensitivity to revenue base and capital; not current margin or forecast."
+    },
+    {
+      "id": "Eucalyptus.hurdle_15pct_extra_0.required_nopat",
+      "type": "calculated",
+      "formula": "(PPA_price+illustrative_extra_capital)*hurdle",
+      "operands": {
+        "PPA_price": 968539,
+        "illustrative_extra_capital": 0,
+        "hurdle": 0.15
+      },
+      "result": 145280.85,
+      "unit": "USD thousands per year",
+      "period": "Illustrative steady-state",
+      "limit": "Simple required annual after-tax operating profit on price-based capital proxy; hurdle and extra capital analyst-selected sensitivities, not calibrated WACC, true capital invested, target, forecast or IRR."
+    },
+    {
+      "id": "Eucalyptus.hurdle_15pct_extra_0.required_ebit",
+      "type": "calculated",
+      "formula": "required_NOPAT/(1-tax_rate)",
+      "operands": {
+        "required_NOPAT": 145280.85,
+        "tax_rate": 0.25
+      },
+      "result": 193707.80000000002,
+      "unit": "USD thousands per year",
+      "period": "Illustrative steady-state",
+      "limit": "Assumes positive taxable EBIT and 25% illustrative rate, consistent with existing proxy; ignore specific tax election until quantified."
+    },
+    {
+      "id": "Eucalyptus.hurdle_15pct_extra_0.required_margin",
+      "type": "calculated",
+      "formula": "100*required_EBIT/annualized_revenue_proxy",
+      "operands": {
+        "required_EBIT": 193707.80000000002,
+        "annualized_revenue_proxy": 534223.7999999999
+      },
+      "result": 36.25967244439503,
+      "unit": "percent",
+      "period": "Illustrative steady-state",
+      "limit": "Sensitivity to revenue base and capital; not current margin or forecast."
+    },
+    {
+      "id": "Eucalyptus.hurdle_10pct_extra_100000.required_nopat",
+      "type": "calculated",
+      "formula": "(PPA_price+illustrative_extra_capital)*hurdle",
+      "operands": {
+        "PPA_price": 968539,
+        "illustrative_extra_capital": 100000,
+        "hurdle": 0.1
+      },
+      "result": 106853.90000000001,
+      "unit": "USD thousands per year",
+      "period": "Illustrative steady-state",
+      "limit": "Simple required annual after-tax operating profit on price-based capital proxy; hurdle and extra capital analyst-selected sensitivities, not calibrated WACC, true capital invested, target, forecast or IRR."
+    },
+    {
+      "id": "Eucalyptus.hurdle_10pct_extra_100000.required_ebit",
+      "type": "calculated",
+      "formula": "required_NOPAT/(1-tax_rate)",
+      "operands": {
+        "required_NOPAT": 106853.90000000001,
+        "tax_rate": 0.25
+      },
+      "result": 142471.86666666667,
+      "unit": "USD thousands per year",
+      "period": "Illustrative steady-state",
+      "limit": "Assumes positive taxable EBIT and 25% illustrative rate, consistent with existing proxy; ignore specific tax election until quantified."
+    },
+    {
+      "id": "Eucalyptus.hurdle_10pct_extra_100000.required_margin",
+      "type": "calculated",
+      "formula": "100*required_EBIT/annualized_revenue_proxy",
+      "operands": {
+        "required_EBIT": 142471.86666666667,
+        "annualized_revenue_proxy": 534223.7999999999
+      },
+      "result": 26.6689478579327,
+      "unit": "percent",
+      "period": "Illustrative steady-state",
+      "limit": "Sensitivity to revenue base and capital; not current margin or forecast."
+    },
+    {
+      "id": "Eucalyptus.hurdle_13pct_extra_100000.required_nopat",
+      "type": "calculated",
+      "formula": "(PPA_price+illustrative_extra_capital)*hurdle",
+      "operands": {
+        "PPA_price": 968539,
+        "illustrative_extra_capital": 100000,
+        "hurdle": 0.13
+      },
+      "result": 138910.07,
+      "unit": "USD thousands per year",
+      "period": "Illustrative steady-state",
+      "limit": "Simple required annual after-tax operating profit on price-based capital proxy; hurdle and extra capital analyst-selected sensitivities, not calibrated WACC, true capital invested, target, forecast or IRR."
+    },
+    {
+      "id": "Eucalyptus.hurdle_13pct_extra_100000.required_ebit",
+      "type": "calculated",
+      "formula": "required_NOPAT/(1-tax_rate)",
+      "operands": {
+        "required_NOPAT": 138910.07,
+        "tax_rate": 0.25
+      },
+      "result": 185213.42666666667,
+      "unit": "USD thousands per year",
+      "period": "Illustrative steady-state",
+      "limit": "Assumes positive taxable EBIT and 25% illustrative rate, consistent with existing proxy; ignore specific tax election until quantified."
+    },
+    {
+      "id": "Eucalyptus.hurdle_13pct_extra_100000.required_margin",
+      "type": "calculated",
+      "formula": "100*required_EBIT/annualized_revenue_proxy",
+      "operands": {
+        "required_EBIT": 185213.42666666667,
+        "annualized_revenue_proxy": 534223.7999999999
+      },
+      "result": 34.66963221531252,
+      "unit": "percent",
+      "period": "Illustrative steady-state",
+      "limit": "Sensitivity to revenue base and capital; not current margin or forecast."
+    },
+    {
+      "id": "Eucalyptus.hurdle_15pct_extra_100000.required_nopat",
+      "type": "calculated",
+      "formula": "(PPA_price+illustrative_extra_capital)*hurdle",
+      "operands": {
+        "PPA_price": 968539,
+        "illustrative_extra_capital": 100000,
+        "hurdle": 0.15
+      },
+      "result": 160280.85,
+      "unit": "USD thousands per year",
+      "period": "Illustrative steady-state",
+      "limit": "Simple required annual after-tax operating profit on price-based capital proxy; hurdle and extra capital analyst-selected sensitivities, not calibrated WACC, true capital invested, target, forecast or IRR."
+    },
+    {
+      "id": "Eucalyptus.hurdle_15pct_extra_100000.required_ebit",
+      "type": "calculated",
+      "formula": "required_NOPAT/(1-tax_rate)",
+      "operands": {
+        "required_NOPAT": 160280.85,
+        "tax_rate": 0.25
+      },
+      "result": 213707.80000000002,
+      "unit": "USD thousands per year",
+      "period": "Illustrative steady-state",
+      "limit": "Assumes positive taxable EBIT and 25% illustrative rate, consistent with existing proxy; ignore specific tax election until quantified."
+    },
+    {
+      "id": "Eucalyptus.hurdle_15pct_extra_100000.required_margin",
+      "type": "calculated",
+      "formula": "100*required_EBIT/annualized_revenue_proxy",
+      "operands": {
+        "required_EBIT": 213707.80000000002,
+        "annualized_revenue_proxy": 534223.7999999999
+      },
+      "result": 40.003421786899054,
+      "unit": "percent",
+      "period": "Illustrative steady-state",
+      "limit": "Sensitivity to revenue base and capital; not current margin or forecast."
+    },
+    {
+      "id": "Eucalyptus.hurdle_10pct_extra_200000.required_nopat",
+      "type": "calculated",
+      "formula": "(PPA_price+illustrative_extra_capital)*hurdle",
+      "operands": {
+        "PPA_price": 968539,
+        "illustrative_extra_capital": 200000,
+        "hurdle": 0.1
+      },
+      "result": 116853.90000000001,
+      "unit": "USD thousands per year",
+      "period": "Illustrative steady-state",
+      "limit": "Simple required annual after-tax operating profit on price-based capital proxy; hurdle and extra capital analyst-selected sensitivities, not calibrated WACC, true capital invested, target, forecast or IRR."
+    },
+    {
+      "id": "Eucalyptus.hurdle_10pct_extra_200000.required_ebit",
+      "type": "calculated",
+      "formula": "required_NOPAT/(1-tax_rate)",
+      "operands": {
+        "required_NOPAT": 116853.90000000001,
+        "tax_rate": 0.25
+      },
+      "result": 155805.2,
+      "unit": "USD thousands per year",
+      "period": "Illustrative steady-state",
+      "limit": "Assumes positive taxable EBIT and 25% illustrative rate, consistent with existing proxy; ignore specific tax election until quantified."
+    },
+    {
+      "id": "Eucalyptus.hurdle_10pct_extra_200000.required_margin",
+      "type": "calculated",
+      "formula": "100*required_EBIT/annualized_revenue_proxy",
+      "operands": {
+        "required_EBIT": 155805.2,
+        "annualized_revenue_proxy": 534223.7999999999
+      },
+      "result": 29.16478075293539,
+      "unit": "percent",
+      "period": "Illustrative steady-state",
+      "limit": "Sensitivity to revenue base and capital; not current margin or forecast."
+    },
+    {
+      "id": "Eucalyptus.hurdle_13pct_extra_200000.required_nopat",
+      "type": "calculated",
+      "formula": "(PPA_price+illustrative_extra_capital)*hurdle",
+      "operands": {
+        "PPA_price": 968539,
+        "illustrative_extra_capital": 200000,
+        "hurdle": 0.13
+      },
+      "result": 151910.07,
+      "unit": "USD thousands per year",
+      "period": "Illustrative steady-state",
+      "limit": "Simple required annual after-tax operating profit on price-based capital proxy; hurdle and extra capital analyst-selected sensitivities, not calibrated WACC, true capital invested, target, forecast or IRR."
+    },
+    {
+      "id": "Eucalyptus.hurdle_13pct_extra_200000.required_ebit",
+      "type": "calculated",
+      "formula": "required_NOPAT/(1-tax_rate)",
+      "operands": {
+        "required_NOPAT": 151910.07,
+        "tax_rate": 0.25
+      },
+      "result": 202546.76,
+      "unit": "USD thousands per year",
+      "period": "Illustrative steady-state",
+      "limit": "Assumes positive taxable EBIT and 25% illustrative rate, consistent with existing proxy; ignore specific tax election until quantified."
+    },
+    {
+      "id": "Eucalyptus.hurdle_13pct_extra_200000.required_margin",
+      "type": "calculated",
+      "formula": "100*required_EBIT/annualized_revenue_proxy",
+      "operands": {
+        "required_EBIT": 202546.76,
+        "annualized_revenue_proxy": 534223.7999999999
+      },
+      "result": 37.914214978816,
+      "unit": "percent",
+      "period": "Illustrative steady-state",
+      "limit": "Sensitivity to revenue base and capital; not current margin or forecast."
+    },
+    {
+      "id": "Eucalyptus.hurdle_15pct_extra_200000.required_nopat",
+      "type": "calculated",
+      "formula": "(PPA_price+illustrative_extra_capital)*hurdle",
+      "operands": {
+        "PPA_price": 968539,
+        "illustrative_extra_capital": 200000,
+        "hurdle": 0.15
+      },
+      "result": 175280.85,
+      "unit": "USD thousands per year",
+      "period": "Illustrative steady-state",
+      "limit": "Simple required annual after-tax operating profit on price-based capital proxy; hurdle and extra capital analyst-selected sensitivities, not calibrated WACC, true capital invested, target, forecast or IRR."
+    },
+    {
+      "id": "Eucalyptus.hurdle_15pct_extra_200000.required_ebit",
+      "type": "calculated",
+      "formula": "required_NOPAT/(1-tax_rate)",
+      "operands": {
+        "required_NOPAT": 175280.85,
+        "tax_rate": 0.25
+      },
+      "result": 233707.80000000002,
+      "unit": "USD thousands per year",
+      "period": "Illustrative steady-state",
+      "limit": "Assumes positive taxable EBIT and 25% illustrative rate, consistent with existing proxy; ignore specific tax election until quantified."
+    },
+    {
+      "id": "Eucalyptus.hurdle_15pct_extra_200000.required_margin",
+      "type": "calculated",
+      "formula": "100*required_EBIT/annualized_revenue_proxy",
+      "operands": {
+        "required_EBIT": 233707.80000000002,
+        "annualized_revenue_proxy": 534223.7999999999
+      },
+      "result": 43.74717112940308,
+      "unit": "percent",
+      "period": "Illustrative steady-state",
+      "limit": "Sensitivity to revenue base and capital; not current margin or forecast."
+    },
+    {
+      "id": "9M2026.cash_fcf",
+      "type": "calculated",
+      "formula": "CFO-capex_assets-capex_software",
+      "operands": {
+        "CFO": 118810,
+        "capex_assets": 89050,
+        "capex_software": 18947
+      },
+      "result": 10813,
+      "unit": "USD thousands",
+      "period": "9M2026",
+      "limit": "GAAP-derived cash FCF, already includes operating acquisition-related payments."
+    },
+    {
+      "id": "9M2026.acquisition_cash_outside_cfo",
+      "type": "calculated",
+      "formula": "acquisitions_net_cash+deferred_acquisition_investing+acquisition_earnout_financing",
+      "operands": {
+        "acquisitions_net_cash": 318108,
+        "deferred_acquisition_investing": 130346,
+        "acquisition_earnout_financing": 43682
+      },
+      "result": 492136,
+      "unit": "USD thousands",
+      "period": "9M2026",
+      "limit": "Separate investing/financing acquisition cash flows; no duplicate subtraction of operating classified earn-out/deferred payments already in CFO. Not deal-level consideration and does not include investment earn-outs."
+    },
+    {
+      "id": "9M2026.fcf_after_acquisition_cash",
+      "type": "calculated",
+      "formula": "cash_fcf-acquisition_cash_outside_cfo",
+      "operands": {
+        "cash_fcf": 10813,
+        "acquisition_cash_outside_cfo": 492136
+      },
+      "result": -481323,
+      "unit": "USD thousands",
+      "period": "9M2026",
+      "limit": "Cash-use diagnostic before other investing/financing; not normal cash FCF/FCFF."
+    },
+    {
+      "id": "9M2026.net_convertible_cash",
+      "type": "calculated",
+      "formula": "convertible_proceeds-capped_calls-debt_issuance_costs",
+      "operands": {
+        "convertible_proceeds": 390425,
+        "capped_calls": 36748,
+        "debt_issuance_costs": 939
+      },
+      "result": 352738,
+      "unit": "USD thousands",
+      "period": "9M2026",
+      "limit": "Cash from note issuance net of separately shown capped calls and issuance costs; no assertion that all proceeds were directly earmarked for purchases."
+    }
+  ],
+  "checks": {
+    "ZAVA_ppa_reconciles": true,
+    "Medici_ppa_reconciles": true,
+    "YourBio_ppa_reconciles": true,
+    "Eucalyptus_ppa_reconciles": true,
+    "goodwill_additions": true,
+    "goodwill_rollforward": true,
+    "cash_fcf_matches_prior_workpaper": true,
+    "acquisition_cash_matches_prior_table": true,
+    "acquisition_liabilities_sep26": true,
+    "ttm_ebit_matches_prior": true,
+    "fy25_narrow_ic_mean_matches_prior": true
+  },
+  "findings": [
+    {
+      "id": "G02-CAP-01",
+      "chapters": [
+        "5.6",
+        "6.7",
+        "10.4"
+      ],
+      "severity": "material",
+      "finding": "The prior ROIC proxy excludes acquisition obligations. Adding their separately disclosed balances gives a broader denominator sensitivity; neither version is a complete invested-capital reconstruction. FY25 and TTM use proper twelve-month endpoint balances. The deterioration of EBIT dominates the result. Negative ROIC magnitudes are denominator-sensitive, not improved performance.",
+      "action": "Preserve prior proxy as comparison; add sensitivity and disclose use of principal debt, all cash/AFS and two-point averaging. Review purchase-date weights, operating cash requirement, nonoperating assets and service-linked payable classification before final ROIC."
+    },
+    {
+      "id": "G02-MA-02",
+      "chapters": [
+        "5.9",
+        "6.7",
+        "8.1",
+        "11.1"
+      ],
+      "severity": "material",
+      "finding": "Four acquisitions now have exact PPA allocations and price; ZAVA price/date no longer N/D as in candidate table. Goodwill-heavy Eucalyptus allocation is preliminary; no evidence by itself of impairment or overpayment. The FY25 auditor identified valuation of ZAVA platform partnerships as a critical audit matter, not an adverse audit opinion. ZAVA goodwill update reconciles measurement-period adjustments.",
+      "action": "Replace N/D with grounded acquisition month and exact PPA values in §6.7 when integrated; add YourBio and Medici. Separate acquired capital from integration expenses, contingent purchase consideration and continuing-employee compensation."
+    },
+    {
+      "id": "G02-MA-03",
+      "chapters": [
+        "6.7",
+        "8.1",
+        "9.3"
+      ],
+      "severity": "material",
+      "finding": "Eucalyptus post-close earnings were not considered material by the issuer; standalone historic/pro forma profit was not provided. Required annual NOPAT/EBIT under hypothetical price-based returns and annualized Q3 revenue illustrate burden of proof, not a demonstrated return or full valuation. Additional capital sensitivities are not forecasts.",
+      "action": "Monitor disclosed contribution, capital, realized synergies, compensation and payments; do not infer actual ROIC or reverse-engineer scenario inputs from hurdle diagnostics."
+    },
+    {
+      "id": "G02-CAP-04",
+      "chapters": [
+        "5.4",
+        "6.7",
+        "9.3"
+      ],
+      "severity": "material",
+      "finding": "9M acquisition cash outside CFO dwarfs cash FCF. Correct classification: 130346 deferred acquisition payment is INVESTING, not financing, despite label 'deferred_acquisition_financing' in prior historical_extension_inputs.json (value itself correct). Earn-out 43682 is financing. Additional operating classified payments already reduce CFO.",
+      "action": "Correct classification label at integration and reconcile cash-use bridge without double count or treating purchase-price fair value as paid cash."
+    }
+  ],
+  "g03_handoff": [
+    "Reconcile Eucalyptus service-conditioned amounts and other deal earn-outs against operating forecasts and dated ledger. Preserve distinction between PPA 968539, reported maximum aggregate rounded 1150000 and actual payments; no mechanical addition of difference.",
+    "Do not infer WACC from illustrative hurdles or compare 13% business return to target stock CAGR. Evaluate true acquisition IRR only when dated cash flows and standalone returns available.",
+    "Review whether prior ROIC proxy should remain principal-based or use GAAP carrying debt; align capital measure with earnings and leases. Do not overwrite model from this diagnostic."
+  ],
+  "limitations": [
+    "Eucalyptus standalone earnings, acquired cash/debt breakout, subsequent investment and synergies not sufficiently disclosed to certify investment return or standalone ROIC.",
+    "Acquisition obligations can contain compensation-related balances; broad denominator explicitly a sensitivity, not accounting recategorization.",
+    "Current asset market values and impairment are not independently evaluated. All values relate to dated financial cutoffs, not actual December settlements. No independent gate decision."
+  ],
+  "gate": "pending",
+  "report": "unchanged",
+  "valuation": "unchanged",
+  "publication": "unchanged"
+}
