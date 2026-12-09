@@ -47,6 +47,8 @@ receipt=subprocess.run(["node",str(ROOT/"render_sankeys.mjs"),"--check"],capture
 check("Sankey reconciliation and deterministic SVG generation",receipt.returncode==0,receipt.stdout+receipt.stderr)
 receipt_detail=subprocess.run(["node",str(ROOT/"render_sankey_details.mjs"),"--check"],capture_output=True,text=True)
 check("Sankey detail: FY2025/Q3 source and Note 18 reconciliation",receipt_detail.returncode==0,receipt_detail.stdout+receipt_detail.stderr)
+receipt_g01=subprocess.run(["python3",str(ROOT/"reproduce_g01_primary_checks.py")],capture_output=True,text=True)
+check("G01 issuer-return comparisons and source register",receipt_g01.returncode==0,receipt_g01.stdout+receipt_g01.stderr)
 chrome=next((x for x in (os.getenv("MIDAS_PDF_BROWSER"),shutil.which("google-chrome"),shutil.which("google-chrome-stable"),shutil.which("chromium"),shutil.which("chromium-browser")) if x),None)
 if not chrome: raise SystemExit("No Chromium browser")
 desktop_js=r"""() => {
