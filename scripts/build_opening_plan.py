@@ -109,7 +109,8 @@ def plan_track(slot, book, target, previous):
                             "holdings":holdings, "undated":0}
                 orders.append({"ticker":ticker, "action":"buy",
                                "decision_session":source_day,"target_session":target,
-                               "target_weight":order["weight"], "limit_price":None})
+                               "target_weight":order["weight"], "limit_price":None,
+                               "funding":"conditional_on_sales" if sells else "available_at_execution"})
             for ticker in sorted(sells):
                 orders.append({"ticker":ticker, "action":"sell",
                                "decision_session":source_day,"target_session":target,

@@ -368,6 +368,11 @@ export function buildIndividualTimelineRows(session, lanes, context={}, now=Date
     }else if(entry.group==="ML semanal · legado")
       activity={text:"ML legado · sin control intradía",tone:"waiting",
         sub:"Sin flujo diario en el calendario"};
+    // Preflight discards are signals, never rejected opening fills.
+    if(doc&&Array.isArray(track?.cash_decisions)){
+      const discarded=track.cash_decisions.filter(r=>r.stage==="preflight"&&r.date===doc.previous_session);
+      if(discarded.length)activity={...activity,sub:[activity.sub,discarded.length+" señales descartadas antes de ordenar"].filter(Boolean).join(" · ")};
+    }
     const last=isGS?book?.last_session:isDebate?context.debate?.last_session:track?.session;
     const mark=last===session.date?"Cierre de hoy registrado"+(track?.status==="paused"?" · entradas pausadas":""):
       typeof last==="string"&&datePattern.test(last)?"Últ. cierre "+last.slice(8,10)+"/"+last.slice(5,7):"Cierre no acreditado";

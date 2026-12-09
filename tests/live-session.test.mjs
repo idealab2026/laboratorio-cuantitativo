@@ -201,6 +201,21 @@ test("The timeline keeps the legend with its sticky header and stripes only indi
 });
 
 
+test("Preflight cash discards are distinct from opening fills and older decisions",()=>{
+ const now=Date.parse(date+"T14:37:00Z"), session=sessionToday(plan,now);
+ const lane={planned:1,observed:1,status:"native_forward_settled",fills_count:0,fills:[],holdings_count:7,orders:[]};
+ const clock={schema:"midas.operational_clock.v1",session:date,previous_session:"2026-11-04",
+  checked_at_utc:date+"T14:34:00Z",slots:{"IL-010":lane}};
+ const tracks={"IL-010":{cash_decisions:[{stage:"preflight",date:"2026-11-04",ticker:"FFIV",reason:"insufficient_cash_preflight",required_cash:15000,available_cash:1000},
+   {stage:"preflight",date:"2026-11-03",ticker:"OLD",reason:"insufficient_cash_preflight"}]}};
+ const rows=buildIndividualTimelineRows(session,[],{clock,signals:{tracks}},now);
+ const row=rows.find(r=>r.id==="IL-010");
+ assert.match(row.activity.sub,/1 señales descartadas antes de ordenar/);
+ assert.doesNotMatch(row.activity.sub,/2 señales descartadas/);
+ assert.equal(row.fills.length,0);
+});
+
+
 test("Expandable rows show the same session's paper fills, with no synthetic times or duplicate counts",()=>{
  const now=Date.parse(date+"T14:37:00Z"),session=sessionToday(plan,now);
  const time=date+"T14:34:00Z";

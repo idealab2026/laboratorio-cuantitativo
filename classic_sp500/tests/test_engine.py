@@ -34,6 +34,78 @@ class SAndP500ClassicTests(unittest.TestCase):
         return {"date": day, "open": 101., "high": 103., "low": 99., "close": close,
                 "volume": 500., "dividend": 0., "split": 0.}
 
+    def test_cash_preflight_filters_unfunded_candidates_and_never_uses_receivables(self):
+        book = classic.new_book(100000.0)
+        book.update(cash=14999.0, receivables={"claim": {"cash": 100000}})
+        before = copy.deepcopy(book)
+        signals = [("AAPL", "buy", .3), ("MSFT", "buy", .2)]
+        pending = classic.funded_orders(self.config, "ema_rsi_fixed", signals, book, "2026-12-08")
+        self.assertEqual(pending, {})
+        self.assertEqual([x["reason"] for x in book["events"]], ["insufficient_cash_preflight"] * 2)
+        self.assertEqual(book["cash"], before["cash"])
+        self.assertEqual(book["receivables"], before["receivables"])
+        self.assertEqual(book["trades"], [])
+        self.assertEqual(book["positions"], {})
+
+    def test_cash_preflight_reserves_once_and_preserves_original_batch_denominator(self):
+        book = classic.new_book(100000.0)
+        book["cash"] = 20000.0
+        # The old 8-candidate batch allocated 11,875 per entry. Removing seven
+        # unfunded orders must not raise the surviving budget to 15,000.
+        signals = [(chr(65+i), "buy", .9-i*.01) for i in range(8)]
+        book["pending"] = classic.funded_orders(self.config, "ema_rsi_fixed", signals,
+                                               book, "2026-12-08")
+        self.assertEqual(list(book["pending"]), ["A"])
+        self.assertEqual(book["pending"]["A"]["cash_preflight"],
+                         {"mode": "cash_reserved", "allocation_count": 8, "estimated_budget": 11875.0})
+        self.assertEqual(len(book["events"]), 7)
+        # Use the actual opening NAV of this synthetic cash+holding book,
+        # not the close estimate: original count still determines the cap.
+        book["positions"] = {"HELD": {"shares": 800.0, "entry_date": "2026-12-07",
+                                     "entry_price": 100.0, "cost": 80000.0,
+                                     "stop": None, "target": None, "dividends": 0.0}}
+        classic.execute_frozen_open(self.config, "ema_rsi_fixed", book, "2026-12-09",
+                                    {"A": {"open": 100.0}, "HELD": {"open": 100.0}})
+        self.assertAlmostEqual(book["positions"]["A"]["cost"], 11875.0, places=3)
+        self.assertGreaterEqual(book["cash"], 0)
+
+    def test_sale_funding_is_conditional_not_cash_until_observed(self):
+        book = classic.new_book(100000.0)
+        book["cash"] = 1000.0
+        book["positions"] = {"EXIT": {"shares": 990.0, "entry_date": "2026-12-07",
+                                     "entry_price": 100.0, "cost": 99000.0,
+                                     "stop": None, "target": None, "dividends": 0.0}}
+        signals = [("EXIT", "sell", .4), ("AAPL", "buy", .3)]
+        pending = classic.funded_orders(self.config, "ema_rsi_fixed", signals, book,
+                                        "2026-12-08", close_bars={"EXIT": {"close": 100.0}})
+        self.assertEqual(pending["AAPL"]["cash_preflight"]["mode"], "conditional_on_sales")
+        missing_sale = copy.deepcopy(book)
+        missing_sale["pending"] = copy.deepcopy(pending)
+        missing_sale["equity"] = [{"date": "2026-12-08", "nav": 100000.0}]
+        classic.execute_frozen_open(self.config, "ema_rsi_fixed", missing_sale, "2026-12-09",
+                                    {"AAPL": {"open": 100.0}}, provenance={"AAPL": {}},
+                                    allow_missing_orders=True, sizing_nav_override=100000.0)
+        self.assertEqual(missing_sale["cash"], 1000.0)
+        self.assertNotIn("AAPL", missing_sale["positions"])
+        book["pending"] = pending
+        classic.execute_frozen_open(self.config, "ema_rsi_fixed", book, "2026-12-09",
+                                    {"AAPL": {"open": 100.0}, "EXIT": {"open": 100.0}})
+        self.assertIn("AAPL", book["positions"])
+        self.assertNotIn("EXIT", book["positions"])
+        self.assertGreaterEqual(book["cash"], 0)
+
+    def test_unverified_sale_estimate_does_not_fund_a_new_buy_and_old_decisions_are_unchanged(self):
+        book = classic.new_book(100000.0)
+        book["cash"] = 0.0
+        book["positions"] = {"EXIT": {"shares": 1000.0}}
+        signals = [("EXIT", "sell", .2), ("AAPL", "buy", .1)]
+        old = classic.funded_orders(self.config, "ema_rsi_fixed", signals, book, "2026-12-07")
+        self.assertEqual(set(old), {"EXIT", "AAPL"})
+        self.assertEqual(book["events"], [])
+        new = classic.funded_orders(self.config, "ema_rsi_fixed", signals, book, "2026-12-08")
+        self.assertEqual(set(new), {"EXIT"})
+        self.assertEqual(book["events"][-1]["reason"], "insufficient_cash_preflight")
+
     def test_universe_matches_existing_canonical_503(self):
         self.assertEqual(len(self.symbols), 503)
         self.assertIn("AAPL", self.symbols)

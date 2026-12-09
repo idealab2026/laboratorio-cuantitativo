@@ -165,12 +165,94 @@ def frozen_orders(config, name, signal_rows, positions, date):
     return pending
 
 
+# The cash-admission gate applies only to NEW decisions at or after this
+# close. Older decisions and their execution policy remain immutable.
+CASH_PREFLIGHT_SESSION = "2026-12-08"
+
+
+def entry_budget(config, name, nav, count):
+    p = config["execution"]
+    if name == "buy_hold_equal_weight":
+        return nav * p["capital_fraction"] / 503
+    return min(nav * p["capital_fraction"] / count,
+               nav * (p["capital_fraction"] if name == BENCHMARK else p["max_weight"]))
+
+
+def funded_orders(config, name, signal_rows, book, day, *, close_bars=None):
+    """Distinguish raw rule hits from new full-budget paper orders.
+
+    Reserve the actual spendable cash once across the original candidate set.
+    Pending sells can provide estimated, NOT spendable, cash; purchases
+    depending on these proceeds/slots are conditional. Never use receivables
+    or a subsequent market price. Preserve the existing full-budget sizing
+    policy (including its original denominator); recheck at observed open.
+    """
+    pending = frozen_orders(config, name, signal_rows, book["positions"], day)
+    if day < CASH_PREFLIGHT_SESSION:
+        return pending
+    buys = sorted(t for t, order in pending.items() if order["side"] == "buy")
+    if not buys:
+        return pending
+    p = config["execution"]
+    cash, nav = float(book["cash"]), float(book["nav"])
+    if not all(math.isfinite(x) and x >= 0 for x in (cash, nav)):
+        raise ValueError("Invalid cash or NAV at signal admission")
+    count = len(buys)
+    budget = entry_budget(config, name, nav, count)
+    estimates = {}
+    for ticker, order in pending.items():
+        if order["side"] != "sell":
+            continue
+        row = (close_bars or {}).get(ticker, {})
+        px = row.get("close")
+        qty = book["positions"][ticker].get("shares")
+        if (type(px) in (int, float) and math.isfinite(px) and px > 0
+                and type(qty) in (int, float) and math.isfinite(qty) and qty > 0):
+            estimates[ticker] = qty * px * (1 - p["slippage"]) * (1 - p["commission"])
+    # Cash is reserved cumulatively in the existing alphabetical execution
+    # order. A skipped symbol never increases another symbol's allocation.
+    remaining_cash = cash
+    remaining_sale_estimate = sum(estimates.values())
+    free_slots = (503 if name == "buy_hold_equal_weight" else
+                  1 if name == BENCHMARK else max(0, p["max_positions"] - len(book["positions"])))
+    funded = 0
+    for ticker in buys:
+        slot_depends_on_sale = funded >= free_slots
+        total = remaining_cash + remaining_sale_estimate
+        reason = None
+        if budget < p["minimum_notional"]:
+            reason = "below_minimum_notional_preflight"
+        elif budget > total + 1e-7:
+            reason = "insufficient_cash_preflight"
+        elif slot_depends_on_sale and funded >= free_slots + len(estimates):
+            reason = "no_verified_sale_to_free_slot_preflight"
+        if reason:
+            del pending[ticker]
+            event = {"date": day, "ticker": ticker, "type": "signal_discarded",
+                     "side": "buy", "reason": reason, "required_cash": budget,
+                     "available_cash": remaining_cash,
+                     "estimated_sale_proceeds": remaining_sale_estimate,
+                     "allocation_count": count}
+            book["events"].append(event)
+            continue
+        from_cash = min(remaining_cash, budget)
+        conditional = slot_depends_on_sale or from_cash + 1e-7 < budget
+        pending[ticker]["cash_preflight"] = {
+            "mode": "conditional_on_sales" if conditional else "cash_reserved",
+            "allocation_count": count, "estimated_budget": budget,
+        }
+        remaining_cash = max(0.0, remaining_cash - from_cash)
+        remaining_sale_estimate = max(0.0, remaining_sale_estimate - (budget - from_cash))
+        funded += 1
+    return pending
+
+
 def initialize(config, date, orders, diagnostic):
     verify_config(config)
     books = {}
     for name in [*config["strategies"], BENCHMARK]:
         book = new_book(float(config["initial_capital"]))
-        book["pending"] = frozen_orders(config, name, orders.get(name, []), {}, date)
+        book["pending"] = funded_orders(config, name, orders.get(name, []), book, date)
         book["equity"] = [{"date": date, "nav": book["nav"]}]
         book["signal_counts"].append({"date": date, "buys": sum(o["side"] == "buy" for o in book["pending"].values())})
         books[name] = book
@@ -248,13 +330,29 @@ def execute_frozen_open(config, name, book, day, today, *, provenance=None,
     nav_at_open = (sizing_nav_override if sizing_nav_override is not None else
                    portfolio_nav(book, today, "open"))
     if buy_list:
-        if name == "buy_hold_equal_weight":
-            budget = nav_at_open * p["capital_fraction"] / 503
-        else:
-            budget = min(nav_at_open * p["capital_fraction"] / len(buy_list),
-                         nav_at_open * (p["capital_fraction"] if name == BENCHMARK else p["max_weight"]))
+        allocation_count = len(buy_list)
+        metadata = [book["pending"][t].get("cash_preflight") for t in buy_list]
+        funded = any(m is not None for m in metadata)
+        if funded:
+            counts = {m["allocation_count"] for m in metadata
+                      if isinstance(m, dict) and type(m.get("allocation_count")) is int
+                      and m.get("mode") in ("cash_reserved", "conditional_on_sales")}
+            if (len(counts) != 1 or any(not isinstance(m, dict) or
+                    m.get("allocation_count") not in counts or
+                    m.get("mode") not in ("cash_reserved", "conditional_on_sales") for m in metadata)):
+                raise ValueError("Inconsistent frozen cash admission metadata")
+            allocation_count = counts.pop()
+            if not len(buy_list) <= allocation_count <= 503:
+                raise ValueError("Invalid original allocation count")
+        budget = entry_budget(config, name, nav_at_open, allocation_count)
         for ticker in buy_list:
             if ticker in book["positions"]:
+                continue
+            if (funded and name not in ("buy_hold_equal_weight", BENCHMARK)
+                    and len(book["positions"]) >= p["max_positions"]):
+                book["events"].append({
+                    "date": day, "ticker": ticker, "type": "unfilled", "side": "buy",
+                    "reason": "position_limit_after_unfilled_sale"})
                 continue
             if ticker not in today:
                 # No same-session OHLC => no evidence of an executable fill.
@@ -419,7 +517,7 @@ def settle(config, state, day, previous, today, *, allow_partial=False):
     return result, True
 
 
-def freeze(config, state, day, decisions, coverage):
+def freeze(config, state, day, decisions, coverage, *, close_bars=None):
     validate_state(state, config)
     if state["last_session"] != day:
         raise ValueError("Current market close not marked")
@@ -428,7 +526,8 @@ def freeze(config, state, day, decisions, coverage):
         if book.get("paused_missing_quotes"):
             # No next-session orders from a session we could not value.
             continue
-        book["pending"] = frozen_orders(config, name, decisions.get(name, []), book["positions"], day)
+        book["pending"] = funded_orders(config, name, decisions.get(name, []), book, day,
+                                          close_bars=close_bars)
         book["signal_counts"].append({"date": day, "buys": sum(o["side"] == "buy" for o in book["pending"].values())})
     new["coverage"].append({"date": day, **coverage})
     return new
@@ -489,8 +588,8 @@ def recover_one_session_books(config, state, day, previous, today, decisions, co
                 row.update(disclosure)
             # This NEW decision is made before the next opening, using only
             # the completed session. No intermediate historic signal is made.
-            book["pending"] = frozen_orders(config, name, decisions.get(name, []),
-                                             book["positions"], day)
+            book["pending"] = funded_orders(config, name, decisions.get(name, []), book, day,
+                                              close_bars=today)
             book["signal_counts"].append({"date": day,
                 "buys": sum(o["side"] == "buy" for o in book["pending"].values()),
                 "recorded_at_utc": recorded_at})
@@ -621,7 +720,7 @@ def reconcile_invested_gap(config, state, day, previous, symbols):
             settled["coverage"].append({"date":session,**coverage})
             result = settled
         else:
-            result = freeze(config, settled, session, decisions, coverage)
+            result = freeze(config, settled, session, decisions, coverage, close_bars=today)
         late.append(session)
     result.setdefault("late_recorded_sessions", []).extend(late)
     result["reconciliation_note"] = (
@@ -779,7 +878,7 @@ def run(config_path, state_path):
     coverage["paused_books_missing_held_quotes"] = {
         name: info["missing_tickers"] for name, info in paused.items()}
     if changed:
-        updated = freeze(config, updated, day, decisions, coverage)
+        updated = freeze(config, updated, day, decisions, coverage, close_bars=today)
         write_prospective_state(state_path, updated, day)
     return {"status": "paper_recorded_partial" if paused else "paper_recorded",
             "date": day, "eligible": coverage["eligible"],
