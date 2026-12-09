@@ -1146,6 +1146,16 @@
       "secondary_confirmation": "https://www.marketbeat.com/stocks/NYSE/HIMS/sec-filings/",
       "official_index": "https://www.sec.gov/Archives/edgar/data/1773751/000195917326008643/0001959173-26-008643-index.htm",
       "status": "identified by two secondary indexes; direct SEC access unavailable; proposed sale not confirmed execution; retain pending primary verification"
+    },
+    "current_followup_2026_12_09": {
+      "record": "G01_MARKET_FRESHNESS_CLOSURE_2026-12-09.json",
+      "correct_reporting_owner_cik": "0001894602",
+      "correct_primary_index": "https://www.sec.gov/Archives/edgar/data/1894602/000195917326008643/0001959173-26-008643-index.htm",
+      "correct_xml": "https://www.sec.gov/Archives/edgar/data/1894602/000195917326008643/primary_doc.xml",
+      "latest_located": "2026-12-07 Form144",
+      "live_index_complete": false,
+      "original_archived": false,
+      "status": "Prior indexed confirmation plus current secondary cross-check; old official_index above used issuer path and is historical."
     }
   },
   "status": "technical_core_document_coverage_established; formal_G01_pending",
@@ -1330,6 +1340,23 @@
       "R4": "Candidate paragraphs and chapter 12 linked; previous validation historical; G03 semantic coverage and render pending",
       "R5": "Independent review pending"
     },
+    "gate": "pending"
+  },
+  "followup_market_handoff_2026_12_09": {
+    "candidate_base": "9669cd9f251a9b7cbe10736ba97ce56c2392318a",
+    "record": "G01_MARKET_FRESHNESS_CLOSURE_2026-12-09.json",
+    "handoff": "G01_REVIEWER_HANDOFF_2026-12-09.md",
+    "issuer_comparisons": 22,
+    "max_abs_delta_pp": 0.049783939562683344,
+    "local_link_check": {
+      "md_occurrences": 75,
+      "html_occurrences": 18,
+      "md_unique": 71,
+      "html_unique": 14,
+      "missing": [],
+      "scope": "Markdown explicit local links and image references; HTML relative hrefs. Tree membership, not semantic claim trace or full external-link reachability."
+    },
+    "review_status": "author-side evidence package prepared; G01 pending independent decision",
     "gate": "pending"
   }
 }

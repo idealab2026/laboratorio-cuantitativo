@@ -2558,5 +2558,13 @@
     "record": "G01_AMENDMENTS_RECONCILIATION_2026-12-09.json",
     "scope": "Targeted integration of archived amendment reconciliation; no valuation assumptions, numeric table, figure or gate changes.",
     "remaining": "Material model checks in G03 (cash-only options/eligible amount, service consideration, contractual vs GAAP and day timing; fees/exit), R1/R2 and legal docket residual, independent ratification and rendered preview."
+  },
+  "documentary_followup_market_handoff": {
+    "date": "2026-12-09",
+    "base_candidate": "9669cd9f251a9b7cbe10736ba97ce56c2392318a",
+    "record": "G01_MARKET_FRESHNESS_CLOSURE_2026-12-09.json",
+    "reviewer_handoff": "G01_REVIEWER_HANDOFF_2026-12-09.md",
+    "scope": "12 issuer horizon windows / 22 comparisons; fresh index attempts; local link inventory and candidate integration. No valuation, table, figure or gate changes.",
+    "remaining": "Independent reviewer must determine materiality and bounded reservations; full primary daily series/SEC direct access remain gaps; G03 semantic coverage, G05 render."
   }
 }
