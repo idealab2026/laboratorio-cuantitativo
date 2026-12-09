@@ -1203,5 +1203,43 @@
     },
     "gate": "pending",
     "valuation": "unchanged"
+  },
+  "followup_ownership_incentives_2026_12_09": {
+    "candidate_reviewed": "65bbdd8e9be24a053525f21c03aab651ce0f52ca",
+    "record": "G01_OWNERSHIP_INCENTIVES_2026-12-09.json",
+    "record_blob_sha": "bd7bde68f499b95002c68cfa3ea4fd7362d4e0d4",
+    "checks": {
+      "source_documents": 5,
+      "ownership_rows": 13,
+      "beneficial_sum_matches": 13,
+      "existing_issued_values_matched": 12,
+      "existing_rights_matched": 10,
+      "unavailable_candidate_fields_preserved": 3
+    },
+    "source_definition_issues": [
+      {
+        "id": "G01-OWN-HIMS-VOTE",
+        "severity": "qualification, not an allegation or valuation change"
+      },
+      {
+        "id": "G01-OWN-GDRX-DENOM",
+        "severity": "unresolved definition/source inconsistency"
+      },
+      {
+        "id": "G01-OWN-DOCS-DENOM",
+        "severity": "unresolved definition/source inconsistency"
+      }
+    ],
+    "incentive_designs_checked": 5,
+    "status": "Author-side technical work, not independent ratification",
+    "reserves": {
+      "R1": "unchanged; historical adjusted prices/corporate actions residual",
+      "R2": "unchanged; indexed primary content, raw bytes/live completeness pending",
+      "R3": "Ownership table targeted check completed, 13/13 beneficial totals reconcile, all 12 available issued and 10 available rights fields reconcile. CEO incentive design/payout mapped for 5 firms. Source definition caveats three, further private-peer/regulatory material review remains.",
+      "R4": "This record provides source and derivation localizers; report integration and G03 occurrence coverage pending",
+      "R5": "separate review pending"
+    },
+    "gate": "pending",
+    "valuation": "unchanged"
   }
 }
