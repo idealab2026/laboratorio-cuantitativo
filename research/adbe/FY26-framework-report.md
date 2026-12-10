@@ -466,14 +466,14 @@ Datos o matriz preparados en [CHARTS], aún no renderizados ni comprobados en we
 ### Generación de flujo de caja libre
 CFO FY26 = 7.646 + 2.802 = 10.448; CapEx = 180 + 50 = 230; cash FCF = 10.218. SBC = 1.582 + 520 = 2.102. La medida orientativa después de SBC es 8.116 MUSD, no GAAP ni IDC. La remuneración en acciones ya está incluida en EBIT. El modelo añade SBC exclusivamente para conciliar caja y registra emisión aproximada. [F6] [E26] [MODEL]
 #### Flujos de caja y conciliación FCF
-CapEx crecimiento histórico no divulgado; mantenimiento es proxy. Falta desglosar ajustes y SBC históricos completos.
+CapEx crecimiento histórico no divulgado; mantenimiento es proxy. SBC de flujo de caja FY21–26 conciliada en [HIST]; otros ajustes no son reinversión.
 | Período | CFO | CapEx total | CapEx mantenimiento | CapEx crecimiento | FCF de caja | FCF normalizado | FCFF | SBC | Ajustes | Fuente |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2021 | 7230 | 348 | 207 proxy | N/D | 6882 | 5031,68 | 5106,56 | N/D | D&A 788; circulante normalizado 0; ajuste EBIT 0 | [F1] [M1] |
-| 2022 | 7838 | 442 | 189 proxy | N/D | 7396 | 5383,66 | 5423,44 | N/D | D&A 856; circulante normalizado 0; ajuste EBIT 0 | [F2] [M1] |
-| 2023 | 7302 | 360 | 235 proxy | N/D | 6942 | 5945,68 | 5824,00 | N/D | D&A 872; circulante normalizado 0; ajuste EBIT 0 | [F3] [M1] |
-| 2024 | 8056 | 183 | 239 proxy | N/D | 7873 | 6790,14 | 6655,98 | N/D | D&A 857; circulante normalizado 0; ajuste EBIT 1000 | [F4] [M1] |
-| 2025 | 10.031 | 179 | 236 proxy | N/D | 9852 | 7373,46 | 7372,68 | 1942 | D&A 818; circulante normalizado 0; ajuste EBIT 0 | [F5] [M1] |
+| 2021 | 7230 | 348 | 207 proxy | N/D | 6882 | 5031,68 | 5106,56 | 1069 | D&A 788; circulante normalizado 0; ajuste EBIT 0 | [F1] [M1] [HIST] |
+| 2022 | 7838 | 442 | 189 proxy | N/D | 7396 | 5383,66 | 5423,44 | 1440 | D&A 856; circulante normalizado 0; ajuste EBIT 0 | [F2] [M1] [HIST] |
+| 2023 | 7302 | 360 | 235 proxy | N/D | 6942 | 5945,68 | 5824,00 | 1718 | D&A 872; circulante normalizado 0; ajuste EBIT 0 | [F3] [M1] [HIST] |
+| 2024 | 8056 | 183 | 239 proxy | N/D | 7873 | 6790,14 | 6655,98 | 1833 | D&A 857; circulante normalizado 0; ajuste EBIT 1000 | [F4] [M1] [HIST] |
+| 2025 | 10.031 | 179 | 236 proxy | N/D | 9852 | 7373,46 | 7372,68 | 1942 | D&A 818; circulante normalizado 0; ajuste EBIT 0 | [F5] [M1] [HIST] |
 | FY26 | 10448 | 230 | 239,78 proxy | N/D | 10218 | 7846,06 | 7924,06 | 2102 | Interés normalizado 100; WC normalizado 0; otros CFO +243 | [E26] [F6] [MODEL] |
 Fuentes: [F1] [F2] [F3] [F4] [F5] [F6] [E26] [MODEL] [M1].
 #### Flujo operativo, CapEx, FCF de caja y FCF normalizado
@@ -482,16 +482,16 @@ Datos o matriz preparados en [CHARTS], aún no renderizados ni comprobados en we
 ### Balance y endeudamiento
 Deuda contable 6.092 MUSD, caja e inversiones líquidas 5.947: deuda neta 145. Principal sénior Q3 = 6.150, frente a valor contable FY26 6.092; diferencia 58 MUSD, no una emisión nueva. El escenario asume calendario a la par Q3 sin cambios tras Q4, sin refinanciación, pese a intención comunicada de refinanciar parte del vencimiento. Verificar con 10-K FY26. [F6] [E26] [MODEL]
 #### Balance y endeudamiento histórico
-Pasivos de arrendamiento excluidos de EV manteniendo gasto en EBIT; faltan activos/patrimonio históricos.
+Capital contable auditado FY21–25; FY26 del 8-K. Arrendamientos excluidos de EV manteniendo sus gastos en EBIT; EBITDA proxy = EBIT + D&A/acreción. [HIST]
 | Período | Activos | Caja e inversiones líquidas | Deuda financiera | Arrendamientos | Deuda neta | Patrimonio | Deuda neta sobre EBITDA | Fuente |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2021 | N/D | 5798 | 4123 | 550 | -1675 | N/D | -0,25× proxy | [F1] [M1] |
-| 2022 | N/D | 6096 | 4129 | 504 | -1967 | N/D | -0,28× proxy | [F2] [M1] |
-| 2023 | N/D | 7842 | 3634 | 446 | -4208 | N/D | -0,56× proxy | [F3] [M1] |
-| 2024 | N/D | 7886 | 5628 | 428 | -2258 | N/D | -0,30× proxy | [F4] [M1] |
-| 2025 | 29496 | 6595 | 6210 | 438 | -385 | 11623 | -0,04× proxy | [F5] [M1] |
-| FY26 | 31001 | 5947 | 6092 | 451 = 92 + 359 | 145 | 12161 | 0,01× proxy | [E26] [MODEL] |
-Fuentes: [F1] [F2] [F3] [F4] [F5] [E26] [M1].
+| 2021 | 27.241 | 5798 | 4123 | 550 | -1675 | 14.797 | -0,25× proxy | [F2] |
+| 2022 | 27.165 | 6096 | 4129 | 504 | -1967 | 14.051 | -0,28× proxy | [F2] |
+| 2023 | 29.779 | 7842 | 3634 | 446 | -4208 | 16.518 | -0,56× proxy | [F3] |
+| 2024 | 30.230 | 7886 | 5628 | 428 | -2258 | 14.105 | -0,30× proxy | [F5] |
+| 2025 | 29.496 | 6595 | 6210 | 438 | -385 | 11.623 | -0,04× proxy | [F5] |
+| 2026 | 31.001 | 5947 | 6092 | 451 | 145 | 12.161 | 0,01× proxy | [E26] |
+Fuentes: [F1] [F2] [F3] [F5] [E26] [HIST].
 #### Calendario de deuda y compromisos
 Calendario de bonos a fecha Q3; faltan importes contractuales actualizados de hosting y otros compromisos. No duplicar hosting ya en EBIT.
 | Instrumento | Principal | Moneda | Tipo de interés | Vencimiento | Garantías o covenants | Conversión o dilución | Fuente |
@@ -510,15 +510,19 @@ Fuentes: [F5] [F6] [E26].
 Datos o matriz preparados en [CHARTS], aún no renderizados ni comprobados en web/PDF. Importes y múltiplo en paneles distintos.
 
 ### ROIC y tasa de reinversión
-ROIC proxy incluyendo goodwill: NOPAT normalizado = 9.428 × (1 − 22%) = 7353,84; capital invertido inicial 11.623 − 385 = 11.238, final 12.161 + 145 = 12.306. ROIC = 62,47 %. La definición usa toda la caja líquida contra deuda y puede elevar la tasa; no separa efectivo operativo ni capitaliza I+D. No extrapolar a ROIC incremental de IA. [E26] [F5] [MODEL]
+Capital invertido = patrimonio + deuda financiera − caja e inversiones corrientes; NOPAT = EBIT GAAP × (1 − 22% normalizado). Se utiliza media de capital inicial/final; incluye goodwill, no capitaliza I+D y excluye arrendamientos conservando el gasto. En FY26: 9.428 × 0,78 / [(11.623 − 385 + 12.161 + 145)/2] = 62,47%. La variación de capital contable/NOPAT es un proxy de reinversión, no reinversión económica; recompras, adquisiciones y moneda alteran el denominador. El retorno incremental ΔNOPAT/Δcapital solo se muestra con Δcapital positivo y no mide causalmente el rendimiento de nuevas inversiones. FY24 incluye penalización Figma, no se elimina en esta serie GAAP. [HIST]
 #### Rentabilidad del capital y reinversión
-ROIC histórico e incremental homogéneos pendientes, no dibujar tendencia.
 | Período | NOPAT | Capital invertido medio | ROIC | Reinversión | Tasa de reinversión | ROIC incremental | Definición y ajustes | Fuente |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| FY26 | 7353,84 | 11.772,00 | 62,47 % | 1068 | Variación capital invertido / NOPAT = 14,52 % | N/D | Proxy equity + deuda neta; no tasa de reinversión económica pura | [F5] [E26] |
-Fuentes: [F5] [E26].
+| 2021 | 4525,56 | 12.255,50 | 36,93 % | 1733 | 38,29 % | 70,44 % proxy | Patrimonio + deuda − caja líquida; EBIT × 0,78 | [HIST] |
+| 2022 | 4756,44 | 12.603,00 | 37,74 % | -1038 | -21,82 % | N/M (Δ capital ≤ 0) | Patrimonio + deuda − caja líquida; EBIT × 0,78 | [HIST] |
+| 2023 | 5187,00 | 12.197,00 | 42,53 % | 226 | 4,36 % | 190,51 % proxy | Patrimonio + deuda − caja líquida; EBIT × 0,78 | [HIST] |
+| 2024 | 5257,98 | 12.078,50 | 43,53 % | -463 | -8,81 % | N/M (Δ capital ≤ 0) | Patrimonio + deuda − caja líquida; EBIT × 0,78 | [HIST] |
+| 2025 | 6790,68 | 11.542,50 | 58,83 % | -609 | -8,97 % | N/M (Δ capital ≤ 0) | Patrimonio + deuda − caja líquida; EBIT × 0,78 | [HIST] |
+| 2026 | 7353,84 | 11.772,00 | 62,47 % | 1068 | 14,52 % | 52,73 % proxy | Patrimonio + deuda − caja líquida; EBIT × 0,78 | [HIST] |
+Fuentes: [F1] [F2] [F3] [F5] [E26] [HIST].
 #### ROIC y tasa de reinversión
-Pendiente: serie comparable no reconstruida; no se inventa una figura.
+Serie FY21–26 de ROIC contable y variación de capital/NOPAT en [CHARTS], aún pendiente de render web/PDF.
 
 ### Capital circulante
 Capital circulante operativo parcial = clientes + prepagos corrientes − proveedores − accrued expenses − ingresos diferidos corrientes. El cambio no reproduce por sí solo el cash-flow statement (adquisiciones, FX, otros).
@@ -536,11 +540,11 @@ Los 399 M de acciones diluidas medias FY26 y 388 M Q4 no son acciones puntuales.
 Emisión real y acciones spot exactas pendientes. FCF/acción usa media diluida.
 | Período | Acciones básicas | Acciones diluidas | Acciones al cierre | SBC | Emisiones | Recompras | BPA diluido | FCF por acción | Fuente |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2021 | 477 | 481 | 475 | N/D | N/D | N/D | 10,02 | 14,31 | [F2] [M1] |
-| 2022 | 470 | 471 | 462 | N/D | N/D | N/D | 10,10 | 15,70 | [F2] [M1] |
-| 2023 | 457 | 459 | 455 | N/D | N/D | N/D | 11,82 | 15,12 | [F5] [M1] |
-| 2024 | 447 | 450 | 441 | N/D | N/D | N/D | 12,36 | 17,50 | [F5] [M1] |
-| 2025 | 426 | 427 | 413 | 1942 | N/D | 11281 | 16,70 | 23,07 | [F5] [M1] |
+| 2021 | 477 | 481 | 475 | 1069 | N/D | 3950 MUSD brutas | 10,02 | 14,31 | [F2] [M1] [HIST] |
+| 2022 | 470 | 471 | 462 | 1440 | N/D | 6550 MUSD brutas | 10,10 | 15,70 | [F2] [M1] [HIST] |
+| 2023 | 457 | 459 | 455 | 1718 | N/D | 4400 MUSD brutas | 11,82 | 15,12 | [F5] [M1] [HIST] |
+| 2024 | 447 | 450 | 441 | 1833 | N/D | 9500 MUSD brutas | 12,36 | 17,50 | [F5] [M1] [HIST] |
+| 2025 | 426 | 427 | 413 | 1942 | N/D | 11.281 MUSD brutas | 16,70 | 23,07 | [F5] [M1] [HIST] |
 | FY26 | 399 | 399 | 384,09 proxy | 2102 | N/D | 8.845 MUSD; 34,2 M acciones | 18.27 | 25,61 | [E26] [F6] [R26] |
 Fuentes: [F1] [F2] [F3] [F4] [F5] [E26] [F6] [R26].
 #### Evolución del BPA y FCF por acción
@@ -667,13 +671,16 @@ Datos o matriz preparados en [CHARTS], aún no renderizados ni comprobados en we
 ### Política de asignación de capital
 FY26 FCF de caja 10.218, recompras 8.845, M&A neta 1.856: resto −483; tras liquidación neta de equity 150, −633 antes del resto de flujos. El balance no permite tratar recompras futuras, compras y deuda como beneficios independientes. [F6] [E26]
 #### Asignación de capital
-Conciliación parcial de usos; falta estado anual completo, cinco ejercicios y emisión real.
+Importes MUSD. Recompras brutas y salida de equity tras cobros de reemisión/impuestos se distinguen; CapEx ya deducido del FCF. El residual = variación de caja − (FCF − M&A − salida equity + deuda emitida − deuda pagada), incluye inversiones, otros flujos y FX; no es error ni flujo disponible. FY26 suma 9M+Q4; no separar reemisiones/impuestos brutos Q4. [HIST]
 | Período | FCF de caja | CapEx crecimiento | Adquisiciones | Recompras netas | Dividendos | Amortización de deuda | Financiación o emisión | Variación de caja | Fuente |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| FY25 | 9852 | N/D | N/D | 11.281 brutas; netas N/D | N/D | N/D | N/D | N/D | [F5] |
-| 9M FY26 | 7466 | N/D | 1560 | 6.821 brutas; netas N/D | N/D | N/D | 44 liquidación neta equity | N/D | [F6] |
-| FY26 | 10218 | N/D | 1856 | 8.845 brutas; netas N/D | N/D | N/D | 150 liquidación neta equity | -705 | [E26] [F6] [M1]; variación solo caja y equivalentes |
-Fuentes: [F5] [F6] [E26] [M1].
+| FY21 | 6882 | N/D | 2682 | 3950 brutas; 4378 salida neta incl. liquidación equity | Sin pagos separados declarados | 0 | 0 deuda nueva; 428 liquidación neta | -634 | [HIST] |
+| FY22 | 7396 | N/D | 126 | 6550 brutas; 6790 salida neta incl. liquidación equity | Sin pagos separados declarados | 0 | 0 deuda nueva; 240 liquidación neta | 392 | [HIST] |
+| FY23 | 6942 | N/D | 0 | 4400 brutas; 4675 salida neta incl. liquidación equity | Sin pagos separados declarados | 500 | 0 deuda nueva; 275 liquidación neta | 2905 | [HIST] |
+| FY24 | 7873 | N/D | 0 | 9500 brutas; 9816 salida neta incl. liquidación equity | Sin pagos separados declarados | 0 | 1997 deuda nueva; 316 liquidación neta | 472 | [HIST] |
+| FY25 | 9852 | N/D | 17 | 11.281 brutas; 11.408 salida neta incl. liquidación equity | Sin pagos separados declarados | 1500 | 1997 deuda nueva; 127 liquidación neta | -2182 | [HIST] |
+| FY26 | 10.218 | N/D | 1856 | 8845 brutas; 8995 salida neta incl. liquidación equity | Sin pagos separados declarados | 500 | 493 deuda nueva; 150 liquidación neta | -705 | [HIST] |
+Fuentes: [F2] [F5] [F6] [E26] [HIST].
 #### Adquisiciones e inversiones materiales
 ROIC por adquisición no verificable todavía.
 | Operación | Fecha | Capital comprometido | Objetivo declarado | Retorno o resultado observado | Deterioro o desviación | Fuente |
@@ -1045,149 +1052,149 @@ Fuentes: [MODEL] [DATA] [P3].
 Datos o matriz preparados en [CHARTS], aún no renderizados ni comprobados en web/PDF. Precio de entrada vs cierre.
 
 ### Análisis de sensibilidad
-El precio de recompra y los derechos sobre caja cambian el valor por acción. En central el saldo terminal de acciones es 285,15 M frente a 384,09 M iniciales; reducción aproximada 25,76 %. Sin reducción neta (solo compensación de SBC) el central es 304,56 USD; ver JSON. Sin crédito a caja excedente: 283,32 USD; Bear 102,03 USD. Las sensibilidades no se suman.
+El precio de recompra y los derechos sobre caja cambian el valor por acción. La autorización de abril de 2026 vence el 30/04/2030 [F6]. El central prevé 21.130 MUSD FY27–29 y 15.317 MUSD FY30–31; restan 1400 de la autorización inicial 22.530 MUSD y se necesita autorización adicional mínima 13.917 MUSD si se usa toda la anterior antes del vencimiento. No consta aprobada. [HIST] [DATA] En central el saldo terminal de acciones es 285,15 M frente a 384,09 M iniciales; reducción aproximada 25,76 %. Sin reducción neta (solo compensación de SBC) el central es 304,56 USD; ver JSON. Sin crédito a caja excedente: 283,32 USD; Bear 102,03 USD. Las sensibilidades no se suman.
 #### Sensibilidades de valoración
-Registros sin redondear conservados; falta rejilla conjunta explícita flujo×múltiplo y tornado de variables.
+Rejilla conjunta central flujo 80–120% × múltiplo 6/8/10/12/14, acciones, deuda y excedente fijos, resultados completos en [HIST] y [CHARTS]. Sensibilidad parcial, no escenarios financiados completos; tornado pendiente de render.
 | Escenario | Variable A | Variable B | Rango A | Rango B | Precio o CAGR resultante | Supuestos fijos |
 | --- | --- | --- | --- | --- | --- | --- |
-| Bear | Múltiplo | FCF terminal fijo | 6,00× | 5410,94 MUSD | 150,67 USD / -6,25 % | Acciones, caja y flujo fijos [DATA] |
-| Bear | Múltiplo | FCF terminal fijo | 8,00× | 5410,94 MUSD | 178,75 USD / -3,00 % | Acciones, caja y flujo fijos [DATA] |
-| Bear | Múltiplo | FCF terminal fijo | 10,00× | 5410,94 MUSD | 206,82 USD / -0,12 % | Acciones, caja y flujo fijos [DATA] |
-| Bear | Múltiplo | FCF terminal fijo | 12,00× | 5410,94 MUSD | 234,89 USD / 2,45 % | Acciones, caja y flujo fijos [DATA] |
-| Bear | Múltiplo | FCF terminal fijo | 14,00× | 5410,94 MUSD | 262,96 USD / 4,79 % | Acciones, caja y flujo fijos [DATA] |
-| Bear | Múltiplo | FCF terminal fijo | 16,00× | 5410,94 MUSD | 291,04 USD / 6,94 % | Acciones, caja y flujo fijos [DATA] |
-| Bear | Múltiplo | FCF terminal fijo | 18,00× | 5410,94 MUSD | 319,11 USD / 8,93 % | Acciones, caja y flujo fijos [DATA] |
-| Bear | Crecimiento precio de recompra | Acciones y caja | -5,00 % | 386,24 M; 26.867,62 MUSD excedente | 171,39 USD | Supuestos operativos fijos [DATA] |
-| Bear | Crecimiento precio de recompra | Acciones y caja | 0,00 % | 383,54 M; 26.867,62 MUSD excedente | 172,60 USD | Supuestos operativos fijos [DATA] |
-| Bear | Crecimiento precio de recompra | Acciones y caja | 5,00 % | 381,58 M; 26.867,62 MUSD excedente | 173,49 USD | Supuestos operativos fijos [DATA] |
-| Bear | Crecimiento precio de recompra | Acciones y caja | 10,00 % | 380,15 M; 26.867,62 MUSD excedente | 174,14 USD | Supuestos operativos fijos [DATA] |
-| Bear | Crecimiento precio de recompra | Acciones y caja | 15,00 % | 379,12 M; 26.867,62 MUSD excedente | 174,62 USD | Supuestos operativos fijos [DATA] |
-| Bear | Crecimiento precio de recompra | Acciones y caja | 20,00 % | 378,36 M; 26.867,62 MUSD excedente | 174,96 USD | Supuestos operativos fijos [DATA] |
-| Bear | WACC | g | 8,00 % | 0,00 % | 173,05 USD presente | FCFF y caja inicial fijos [DATA] |
-| Bear | WACC | g | 8,00 % | 1,00 % | 191,81 USD presente | FCFF y caja inicial fijos [DATA] |
-| Bear | WACC | g | 8,00 % | 2,00 % | 216,82 USD presente | FCFF y caja inicial fijos [DATA] |
-| Bear | WACC | g | 8,00 % | 3,00 % | 251,83 USD presente | FCFF y caja inicial fijos [DATA] |
-| Bear | WACC | g | 9,00 % | 0,00 % | 153,10 USD presente | FCFF y caja inicial fijos [DATA] |
-| Bear | WACC | g | 9,00 % | 1,00 % | 167,16 USD presente | FCFF y caja inicial fijos [DATA] |
-| Bear | WACC | g | 9,00 % | 2,00 % | 185,24 USD presente | FCFF y caja inicial fijos [DATA] |
-| Bear | WACC | g | 9,00 % | 3,00 % | 209,35 USD presente | FCFF y caja inicial fijos [DATA] |
-| Bear | WACC | g | 10,00 % | 0,00 % | 137,13 USD presente | FCFF y caja inicial fijos [DATA] |
-| Bear | WACC | g | 10,00 % | 1,00 % | 147,97 USD presente | FCFF y caja inicial fijos [DATA] |
-| Bear | WACC | g | 10,00 % | 2,00 % | 161,53 USD presente | FCFF y caja inicial fijos [DATA] |
-| Bear | WACC | g | 10,00 % | 3,00 % | 178,96 USD presente | FCFF y caja inicial fijos [DATA] |
-| Bear | WACC | g | 11,00 % | 0,00 % | 124,04 USD presente | FCFF y caja inicial fijos [DATA] |
-| Bear | WACC | g | 11,00 % | 1,00 % | 132,60 USD presente | FCFF y caja inicial fijos [DATA] |
-| Bear | WACC | g | 11,00 % | 2,00 % | 143,06 USD presente | FCFF y caja inicial fijos [DATA] |
-| Bear | WACC | g | 11,00 % | 3,00 % | 156,14 USD presente | FCFF y caja inicial fijos [DATA] |
-| Bear | WACC | g | 12,00 % | 0,00 % | 113,13 USD presente | FCFF y caja inicial fijos [DATA] |
-| Bear | WACC | g | 12,00 % | 1,00 % | 120,01 USD presente | FCFF y caja inicial fijos [DATA] |
-| Bear | WACC | g | 12,00 % | 2,00 % | 128,26 USD presente | FCFF y caja inicial fijos [DATA] |
-| Bear | WACC | g | 12,00 % | 3,00 % | 138,35 USD presente | FCFF y caja inicial fijos [DATA] |
+| Bear | Múltiplo | FCF terminal fijo | 6,00× | 5410,94 MUSD | 150,67 USD / -6,25 % | Fijos [DATA] |
+| Bear | Múltiplo | FCF terminal fijo | 8,00× | 5410,94 MUSD | 178,75 USD / -3,00 % | Fijos [DATA] |
+| Bear | Múltiplo | FCF terminal fijo | 10,00× | 5410,94 MUSD | 206,82 USD / -0,12 % | Fijos [DATA] |
+| Bear | Múltiplo | FCF terminal fijo | 12,00× | 5410,94 MUSD | 234,89 USD / 2,45 % | Fijos [DATA] |
+| Bear | Múltiplo | FCF terminal fijo | 14,00× | 5410,94 MUSD | 262,96 USD / 4,79 % | Fijos [DATA] |
+| Bear | Múltiplo | FCF terminal fijo | 16,00× | 5410,94 MUSD | 291,04 USD / 6,94 % | Fijos [DATA] |
+| Bear | Múltiplo | FCF terminal fijo | 18,00× | 5410,94 MUSD | 319,11 USD / 8,93 % | Fijos [DATA] |
+| Bear | Crecimiento precio de recompra | Acciones y caja | -5,00 % | 386,24 M; 26.867,62 MUSD excedente | 171,39 USD | [DATA] |
+| Bear | Crecimiento precio de recompra | Acciones y caja | 0,00 % | 383,54 M; 26.867,62 MUSD excedente | 172,60 USD | [DATA] |
+| Bear | Crecimiento precio de recompra | Acciones y caja | 5,00 % | 381,58 M; 26.867,62 MUSD excedente | 173,49 USD | [DATA] |
+| Bear | Crecimiento precio de recompra | Acciones y caja | 10,00 % | 380,15 M; 26.867,62 MUSD excedente | 174,14 USD | [DATA] |
+| Bear | Crecimiento precio de recompra | Acciones y caja | 15,00 % | 379,12 M; 26.867,62 MUSD excedente | 174,62 USD | [DATA] |
+| Bear | Crecimiento precio de recompra | Acciones y caja | 20,00 % | 378,36 M; 26.867,62 MUSD excedente | 174,96 USD | [DATA] |
+| Bear | WACC | g | 8,00 % | 0,00 % | 173,05 USD presente | FCFF/caja fijos [DATA] |
+| Bear | WACC | g | 8,00 % | 1,00 % | 191,81 USD presente | FCFF/caja fijos [DATA] |
+| Bear | WACC | g | 8,00 % | 2,00 % | 216,82 USD presente | FCFF/caja fijos [DATA] |
+| Bear | WACC | g | 8,00 % | 3,00 % | 251,83 USD presente | FCFF/caja fijos [DATA] |
+| Bear | WACC | g | 9,00 % | 0,00 % | 153,10 USD presente | FCFF/caja fijos [DATA] |
+| Bear | WACC | g | 9,00 % | 1,00 % | 167,16 USD presente | FCFF/caja fijos [DATA] |
+| Bear | WACC | g | 9,00 % | 2,00 % | 185,24 USD presente | FCFF/caja fijos [DATA] |
+| Bear | WACC | g | 9,00 % | 3,00 % | 209,35 USD presente | FCFF/caja fijos [DATA] |
+| Bear | WACC | g | 10,00 % | 0,00 % | 137,13 USD presente | FCFF/caja fijos [DATA] |
+| Bear | WACC | g | 10,00 % | 1,00 % | 147,97 USD presente | FCFF/caja fijos [DATA] |
+| Bear | WACC | g | 10,00 % | 2,00 % | 161,53 USD presente | FCFF/caja fijos [DATA] |
+| Bear | WACC | g | 10,00 % | 3,00 % | 178,96 USD presente | FCFF/caja fijos [DATA] |
+| Bear | WACC | g | 11,00 % | 0,00 % | 124,04 USD presente | FCFF/caja fijos [DATA] |
+| Bear | WACC | g | 11,00 % | 1,00 % | 132,60 USD presente | FCFF/caja fijos [DATA] |
+| Bear | WACC | g | 11,00 % | 2,00 % | 143,06 USD presente | FCFF/caja fijos [DATA] |
+| Bear | WACC | g | 11,00 % | 3,00 % | 156,14 USD presente | FCFF/caja fijos [DATA] |
+| Bear | WACC | g | 12,00 % | 0,00 % | 113,13 USD presente | FCFF/caja fijos [DATA] |
+| Bear | WACC | g | 12,00 % | 1,00 % | 120,01 USD presente | FCFF/caja fijos [DATA] |
+| Bear | WACC | g | 12,00 % | 2,00 % | 128,26 USD presente | FCFF/caja fijos [DATA] |
+| Bear | WACC | g | 12,00 % | 3,00 % | 138,35 USD presente | FCFF/caja fijos [DATA] |
 | Bear | Crédito caja excedente | Precio objetivo | 0 | Caja base excluida | 102,03 | Flujo, múltiplo y acciones base fijos |
 | Bear | CapEx crecimiento y M&A | IDC terminal | Sin provisión adicional | N/D | 180,63 | Caja/acciones base fijos |
-| Central | Múltiplo | FCF terminal fijo | 6,00× | 8203,87 MUSD | 202,98 USD / -0,50 % | Acciones, caja y flujo fijos [DATA] |
-| Central | Múltiplo | FCF terminal fijo | 8,00× | 8203,87 MUSD | 260,52 USD / 4,60 % | Acciones, caja y flujo fijos [DATA] |
-| Central | Múltiplo | FCF terminal fijo | 10,00× | 8203,87 MUSD | 318,06 USD / 8,86 % | Acciones, caja y flujo fijos [DATA] |
-| Central | Múltiplo | FCF terminal fijo | 12,00× | 8203,87 MUSD | 375,61 USD / 12,54 % | Acciones, caja y flujo fijos [DATA] |
-| Central | Múltiplo | FCF terminal fijo | 14,00× | 8203,87 MUSD | 433,15 USD / 15,79 % | Acciones, caja y flujo fijos [DATA] |
-| Central | Múltiplo | FCF terminal fijo | 16,00× | 8203,87 MUSD | 490,69 USD / 18,72 % | Acciones, caja y flujo fijos [DATA] |
-| Central | Múltiplo | FCF terminal fijo | 18,00× | 8203,87 MUSD | 548,23 USD / 21,38 % | Acciones, caja y flujo fijos [DATA] |
-| Central | Crecimiento precio de recompra | Acciones y caja | -5,00 % | 243,46 M; 9905,86 MUSD excedente | 372,53 USD | Supuestos operativos fijos [DATA] |
-| Central | Crecimiento precio de recompra | Acciones y caja | 0,00 % | 261,45 M; 9905,86 MUSD excedente | 346,89 USD | Supuestos operativos fijos [DATA] |
-| Central | Crecimiento precio de recompra | Acciones y caja | 5,00 % | 275,89 M; 9905,86 MUSD excedente | 328,73 USD | Supuestos operativos fijos [DATA] |
-| Central | Crecimiento precio de recompra | Acciones y caja | 10,00 % | 287,63 M; 9905,86 MUSD excedente | 315,32 USD | Supuestos operativos fijos [DATA] |
-| Central | Crecimiento precio de recompra | Acciones y caja | 15,00 % | 297,30 M; 9905,86 MUSD excedente | 305,06 USD | Supuestos operativos fijos [DATA] |
-| Central | Crecimiento precio de recompra | Acciones y caja | 20,00 % | 305,36 M; 9905,86 MUSD excedente | 297,01 USD | Supuestos operativos fijos [DATA] |
-| Central | WACC | g | 8,00 % | 0,00 % | 253,24 USD presente | FCFF y caja inicial fijos [DATA] |
-| Central | WACC | g | 8,00 % | 1,00 % | 281,54 USD presente | FCFF y caja inicial fijos [DATA] |
-| Central | WACC | g | 8,00 % | 2,00 % | 319,28 USD presente | FCFF y caja inicial fijos [DATA] |
-| Central | WACC | g | 8,00 % | 3,00 % | 372,11 USD presente | FCFF y caja inicial fijos [DATA] |
-| Central | WACC | g | 9,00 % | 0,00 % | 223,38 USD presente | FCFF y caja inicial fijos [DATA] |
-| Central | WACC | g | 9,00 % | 1,00 % | 244,59 USD presente | FCFF y caja inicial fijos [DATA] |
-| Central | WACC | g | 9,00 % | 2,00 % | 271,87 USD presente | FCFF y caja inicial fijos [DATA] |
-| Central | WACC | g | 9,00 % | 3,00 % | 308,24 USD presente | FCFF y caja inicial fijos [DATA] |
-| Central | WACC | g | 10,00 % | 0,00 % | 199,50 USD presente | FCFF y caja inicial fijos [DATA] |
-| Central | WACC | g | 10,00 % | 1,00 % | 215,86 USD presente | FCFF y caja inicial fijos [DATA] |
-| Central | WACC | g | 10,00 % | 2,00 % | 236,32 USD presente | FCFF y caja inicial fijos [DATA] |
-| Central | WACC | g | 10,00 % | 3,00 % | 262,62 USD presente | FCFF y caja inicial fijos [DATA] |
-| Central | WACC | g | 11,00 % | 0,00 % | 179,98 USD presente | FCFF y caja inicial fijos [DATA] |
-| Central | WACC | g | 11,00 % | 1,00 % | 192,89 USD presente | FCFF y caja inicial fijos [DATA] |
-| Central | WACC | g | 11,00 % | 2,00 % | 208,67 USD presente | FCFF y caja inicial fijos [DATA] |
-| Central | WACC | g | 11,00 % | 3,00 % | 228,40 USD presente | FCFF y caja inicial fijos [DATA] |
-| Central | WACC | g | 12,00 % | 0,00 % | 163,72 USD presente | FCFF y caja inicial fijos [DATA] |
-| Central | WACC | g | 12,00 % | 1,00 % | 174,10 USD presente | FCFF y caja inicial fijos [DATA] |
-| Central | WACC | g | 12,00 % | 2,00 % | 186,56 USD presente | FCFF y caja inicial fijos [DATA] |
-| Central | WACC | g | 12,00 % | 3,00 % | 201,78 USD presente | FCFF y caja inicial fijos [DATA] |
+| Central | Múltiplo | FCF terminal fijo | 6,00× | 8203,87 MUSD | 202,98 USD / -0,50 % | Fijos [DATA] |
+| Central | Múltiplo | FCF terminal fijo | 8,00× | 8203,87 MUSD | 260,52 USD / 4,60 % | Fijos [DATA] |
+| Central | Múltiplo | FCF terminal fijo | 10,00× | 8203,87 MUSD | 318,06 USD / 8,86 % | Fijos [DATA] |
+| Central | Múltiplo | FCF terminal fijo | 12,00× | 8203,87 MUSD | 375,61 USD / 12,54 % | Fijos [DATA] |
+| Central | Múltiplo | FCF terminal fijo | 14,00× | 8203,87 MUSD | 433,15 USD / 15,79 % | Fijos [DATA] |
+| Central | Múltiplo | FCF terminal fijo | 16,00× | 8203,87 MUSD | 490,69 USD / 18,72 % | Fijos [DATA] |
+| Central | Múltiplo | FCF terminal fijo | 18,00× | 8203,87 MUSD | 548,23 USD / 21,38 % | Fijos [DATA] |
+| Central | Crecimiento precio de recompra | Acciones y caja | -5,00 % | 243,46 M; 9905,86 MUSD excedente | 372,53 USD | [DATA] |
+| Central | Crecimiento precio de recompra | Acciones y caja | 0,00 % | 261,45 M; 9905,86 MUSD excedente | 346,89 USD | [DATA] |
+| Central | Crecimiento precio de recompra | Acciones y caja | 5,00 % | 275,89 M; 9905,86 MUSD excedente | 328,73 USD | [DATA] |
+| Central | Crecimiento precio de recompra | Acciones y caja | 10,00 % | 287,63 M; 9905,86 MUSD excedente | 315,32 USD | [DATA] |
+| Central | Crecimiento precio de recompra | Acciones y caja | 15,00 % | 297,30 M; 9905,86 MUSD excedente | 305,06 USD | [DATA] |
+| Central | Crecimiento precio de recompra | Acciones y caja | 20,00 % | 305,36 M; 9905,86 MUSD excedente | 297,01 USD | [DATA] |
+| Central | WACC | g | 8,00 % | 0,00 % | 253,24 USD presente | FCFF/caja fijos [DATA] |
+| Central | WACC | g | 8,00 % | 1,00 % | 281,54 USD presente | FCFF/caja fijos [DATA] |
+| Central | WACC | g | 8,00 % | 2,00 % | 319,28 USD presente | FCFF/caja fijos [DATA] |
+| Central | WACC | g | 8,00 % | 3,00 % | 372,11 USD presente | FCFF/caja fijos [DATA] |
+| Central | WACC | g | 9,00 % | 0,00 % | 223,38 USD presente | FCFF/caja fijos [DATA] |
+| Central | WACC | g | 9,00 % | 1,00 % | 244,59 USD presente | FCFF/caja fijos [DATA] |
+| Central | WACC | g | 9,00 % | 2,00 % | 271,87 USD presente | FCFF/caja fijos [DATA] |
+| Central | WACC | g | 9,00 % | 3,00 % | 308,24 USD presente | FCFF/caja fijos [DATA] |
+| Central | WACC | g | 10,00 % | 0,00 % | 199,50 USD presente | FCFF/caja fijos [DATA] |
+| Central | WACC | g | 10,00 % | 1,00 % | 215,86 USD presente | FCFF/caja fijos [DATA] |
+| Central | WACC | g | 10,00 % | 2,00 % | 236,32 USD presente | FCFF/caja fijos [DATA] |
+| Central | WACC | g | 10,00 % | 3,00 % | 262,62 USD presente | FCFF/caja fijos [DATA] |
+| Central | WACC | g | 11,00 % | 0,00 % | 179,98 USD presente | FCFF/caja fijos [DATA] |
+| Central | WACC | g | 11,00 % | 1,00 % | 192,89 USD presente | FCFF/caja fijos [DATA] |
+| Central | WACC | g | 11,00 % | 2,00 % | 208,67 USD presente | FCFF/caja fijos [DATA] |
+| Central | WACC | g | 11,00 % | 3,00 % | 228,40 USD presente | FCFF/caja fijos [DATA] |
+| Central | WACC | g | 12,00 % | 0,00 % | 163,72 USD presente | FCFF/caja fijos [DATA] |
+| Central | WACC | g | 12,00 % | 1,00 % | 174,10 USD presente | FCFF/caja fijos [DATA] |
+| Central | WACC | g | 12,00 % | 2,00 % | 186,56 USD presente | FCFF/caja fijos [DATA] |
+| Central | WACC | g | 12,00 % | 3,00 % | 201,78 USD presente | FCFF/caja fijos [DATA] |
 | Central | Crédito caja excedente | Precio objetivo | 0 | Caja base excluida | 283,32 | Flujo, múltiplo y acciones base fijos |
 | Central | CapEx crecimiento y M&A | IDC terminal | Sin provisión adicional | N/D | 338,89 | Caja/acciones base fijos |
-| Bull | Múltiplo | FCF terminal fijo | 6,00× | 9666,74 MUSD | 223,33 USD / 1,42 % | Acciones, caja y flujo fijos [DATA] |
-| Bull | Múltiplo | FCF terminal fijo | 8,00× | 9666,74 MUSD | 289,62 USD / 6,83 % | Acciones, caja y flujo fijos [DATA] |
-| Bull | Múltiplo | FCF terminal fijo | 10,00× | 9666,74 MUSD | 355,92 USD / 11,33 % | Acciones, caja y flujo fijos [DATA] |
-| Bull | Múltiplo | FCF terminal fijo | 12,00× | 9666,74 MUSD | 422,21 USD / 15,20 % | Acciones, caja y flujo fijos [DATA] |
-| Bull | Múltiplo | FCF terminal fijo | 14,00× | 9666,74 MUSD | 488,50 USD / 18,61 % | Acciones, caja y flujo fijos [DATA] |
-| Bull | Múltiplo | FCF terminal fijo | 16,00× | 9666,74 MUSD | 554,80 USD / 21,67 % | Acciones, caja y flujo fijos [DATA] |
-| Bull | Múltiplo | FCF terminal fijo | 18,00× | 9666,74 MUSD | 621,09 USD / 24,44 % | Acciones, caja y flujo fijos [DATA] |
-| Bull | Crecimiento precio de recompra | Acciones y caja | -5,00 % | 219,56 M; 8380,25 MUSD excedente | 648,86 USD | Supuestos operativos fijos [DATA] |
-| Bull | Crecimiento precio de recompra | Acciones y caja | 0,00 % | 241,38 M; 8380,25 MUSD excedente | 590,22 USD | Supuestos operativos fijos [DATA] |
-| Bull | Crecimiento precio de recompra | Acciones y caja | 5,00 % | 258,81 M; 8380,25 MUSD excedente | 550,46 USD | Supuestos operativos fijos [DATA] |
-| Bull | Crecimiento precio de recompra | Acciones y caja | 10,00 % | 272,93 M; 8380,25 MUSD excedente | 521,98 USD | Supuestos operativos fijos [DATA] |
-| Bull | Crecimiento precio de recompra | Acciones y caja | 15,00 % | 284,52 M; 8380,25 MUSD excedente | 500,72 USD | Supuestos operativos fijos [DATA] |
-| Bull | Crecimiento precio de recompra | Acciones y caja | 20,00 % | 294,14 M; 8380,25 MUSD excedente | 484,35 USD | Supuestos operativos fijos [DATA] |
-| Bull | WACC | g | 8,00 % | 0,00 % | 291,67 USD presente | FCFF y caja inicial fijos [DATA] |
-| Bull | WACC | g | 8,00 % | 1,00 % | 324,97 USD presente | FCFF y caja inicial fijos [DATA] |
-| Bull | WACC | g | 8,00 % | 2,00 % | 369,37 USD presente | FCFF y caja inicial fijos [DATA] |
-| Bull | WACC | g | 8,00 % | 3,00 % | 431,54 USD presente | FCFF y caja inicial fijos [DATA] |
-| Bull | WACC | g | 9,00 % | 0,00 % | 256,68 USD presente | FCFF y caja inicial fijos [DATA] |
-| Bull | WACC | g | 9,00 % | 1,00 % | 281,64 USD presente | FCFF y caja inicial fijos [DATA] |
-| Bull | WACC | g | 9,00 % | 2,00 % | 313,74 USD presente | FCFF y caja inicial fijos [DATA] |
-| Bull | WACC | g | 9,00 % | 3,00 % | 356,53 USD presente | FCFF y caja inicial fijos [DATA] |
-| Bull | WACC | g | 10,00 % | 0,00 % | 228,73 USD presente | FCFF y caja inicial fijos [DATA] |
-| Bull | WACC | g | 10,00 % | 1,00 % | 247,98 USD presente | FCFF y caja inicial fijos [DATA] |
-| Bull | WACC | g | 10,00 % | 2,00 % | 272,05 USD presente | FCFF y caja inicial fijos [DATA] |
-| Bull | WACC | g | 10,00 % | 3,00 % | 303,00 USD presente | FCFF y caja inicial fijos [DATA] |
-| Bull | WACC | g | 11,00 % | 0,00 % | 205,90 USD presente | FCFF y caja inicial fijos [DATA] |
-| Bull | WACC | g | 11,00 % | 1,00 % | 221,09 USD presente | FCFF y caja inicial fijos [DATA] |
-| Bull | WACC | g | 11,00 % | 2,00 % | 239,66 USD presente | FCFF y caja inicial fijos [DATA] |
-| Bull | WACC | g | 11,00 % | 3,00 % | 262,87 USD presente | FCFF y caja inicial fijos [DATA] |
-| Bull | WACC | g | 12,00 % | 0,00 % | 186,90 USD presente | FCFF y caja inicial fijos [DATA] |
-| Bull | WACC | g | 12,00 % | 1,00 % | 199,12 USD presente | FCFF y caja inicial fijos [DATA] |
-| Bull | WACC | g | 12,00 % | 2,00 % | 213,77 USD presente | FCFF y caja inicial fijos [DATA] |
-| Bull | WACC | g | 12,00 % | 3,00 % | 231,69 USD presente | FCFF y caja inicial fijos [DATA] |
+| Bull | Múltiplo | FCF terminal fijo | 6,00× | 9666,74 MUSD | 223,33 USD / 1,42 % | Fijos [DATA] |
+| Bull | Múltiplo | FCF terminal fijo | 8,00× | 9666,74 MUSD | 289,62 USD / 6,83 % | Fijos [DATA] |
+| Bull | Múltiplo | FCF terminal fijo | 10,00× | 9666,74 MUSD | 355,92 USD / 11,33 % | Fijos [DATA] |
+| Bull | Múltiplo | FCF terminal fijo | 12,00× | 9666,74 MUSD | 422,21 USD / 15,20 % | Fijos [DATA] |
+| Bull | Múltiplo | FCF terminal fijo | 14,00× | 9666,74 MUSD | 488,50 USD / 18,61 % | Fijos [DATA] |
+| Bull | Múltiplo | FCF terminal fijo | 16,00× | 9666,74 MUSD | 554,80 USD / 21,67 % | Fijos [DATA] |
+| Bull | Múltiplo | FCF terminal fijo | 18,00× | 9666,74 MUSD | 621,09 USD / 24,44 % | Fijos [DATA] |
+| Bull | Crecimiento precio de recompra | Acciones y caja | -5,00 % | 219,56 M; 8380,25 MUSD excedente | 648,86 USD | [DATA] |
+| Bull | Crecimiento precio de recompra | Acciones y caja | 0,00 % | 241,38 M; 8380,25 MUSD excedente | 590,22 USD | [DATA] |
+| Bull | Crecimiento precio de recompra | Acciones y caja | 5,00 % | 258,81 M; 8380,25 MUSD excedente | 550,46 USD | [DATA] |
+| Bull | Crecimiento precio de recompra | Acciones y caja | 10,00 % | 272,93 M; 8380,25 MUSD excedente | 521,98 USD | [DATA] |
+| Bull | Crecimiento precio de recompra | Acciones y caja | 15,00 % | 284,52 M; 8380,25 MUSD excedente | 500,72 USD | [DATA] |
+| Bull | Crecimiento precio de recompra | Acciones y caja | 20,00 % | 294,14 M; 8380,25 MUSD excedente | 484,35 USD | [DATA] |
+| Bull | WACC | g | 8,00 % | 0,00 % | 291,67 USD presente | FCFF/caja fijos [DATA] |
+| Bull | WACC | g | 8,00 % | 1,00 % | 324,97 USD presente | FCFF/caja fijos [DATA] |
+| Bull | WACC | g | 8,00 % | 2,00 % | 369,37 USD presente | FCFF/caja fijos [DATA] |
+| Bull | WACC | g | 8,00 % | 3,00 % | 431,54 USD presente | FCFF/caja fijos [DATA] |
+| Bull | WACC | g | 9,00 % | 0,00 % | 256,68 USD presente | FCFF/caja fijos [DATA] |
+| Bull | WACC | g | 9,00 % | 1,00 % | 281,64 USD presente | FCFF/caja fijos [DATA] |
+| Bull | WACC | g | 9,00 % | 2,00 % | 313,74 USD presente | FCFF/caja fijos [DATA] |
+| Bull | WACC | g | 9,00 % | 3,00 % | 356,53 USD presente | FCFF/caja fijos [DATA] |
+| Bull | WACC | g | 10,00 % | 0,00 % | 228,73 USD presente | FCFF/caja fijos [DATA] |
+| Bull | WACC | g | 10,00 % | 1,00 % | 247,98 USD presente | FCFF/caja fijos [DATA] |
+| Bull | WACC | g | 10,00 % | 2,00 % | 272,05 USD presente | FCFF/caja fijos [DATA] |
+| Bull | WACC | g | 10,00 % | 3,00 % | 303,00 USD presente | FCFF/caja fijos [DATA] |
+| Bull | WACC | g | 11,00 % | 0,00 % | 205,90 USD presente | FCFF/caja fijos [DATA] |
+| Bull | WACC | g | 11,00 % | 1,00 % | 221,09 USD presente | FCFF/caja fijos [DATA] |
+| Bull | WACC | g | 11,00 % | 2,00 % | 239,66 USD presente | FCFF/caja fijos [DATA] |
+| Bull | WACC | g | 11,00 % | 3,00 % | 262,87 USD presente | FCFF/caja fijos [DATA] |
+| Bull | WACC | g | 12,00 % | 0,00 % | 186,90 USD presente | FCFF/caja fijos [DATA] |
+| Bull | WACC | g | 12,00 % | 1,00 % | 199,12 USD presente | FCFF/caja fijos [DATA] |
+| Bull | WACC | g | 12,00 % | 2,00 % | 213,77 USD presente | FCFF/caja fijos [DATA] |
+| Bull | WACC | g | 12,00 % | 3,00 % | 231,69 USD presente | FCFF/caja fijos [DATA] |
 | Bull | Crédito caja excedente | Precio objetivo | 0 | Caja base excluida | 459,77 | Flujo, múltiplo y acciones base fijos |
 | Bull | CapEx crecimiento y M&A | IDC terminal | Sin provisión adicional | N/D | 531,32 | Caja/acciones base fijos |
-| Extraordinario | Múltiplo | FCF terminal fijo | 6,00× | 11.189,41 MUSD | 247,01 USD / 3,49 % | Acciones, caja y flujo fijos [DATA] |
-| Extraordinario | Múltiplo | FCF terminal fijo | 8,00× | 11.189,41 MUSD | 321,05 USD / 9,06 % | Acciones, caja y flujo fijos [DATA] |
-| Extraordinario | Múltiplo | FCF terminal fijo | 10,00× | 11.189,41 MUSD | 395,09 USD / 13,68 % | Acciones, caja y flujo fijos [DATA] |
-| Extraordinario | Múltiplo | FCF terminal fijo | 12,00× | 11.189,41 MUSD | 469,14 USD / 17,65 % | Acciones, caja y flujo fijos [DATA] |
-| Extraordinario | Múltiplo | FCF terminal fijo | 14,00× | 11.189,41 MUSD | 543,18 USD / 21,15 % | Acciones, caja y flujo fijos [DATA] |
-| Extraordinario | Múltiplo | FCF terminal fijo | 16,00× | 11.189,41 MUSD | 617,22 USD / 24,29 % | Acciones, caja y flujo fijos [DATA] |
-| Extraordinario | Múltiplo | FCF terminal fijo | 18,00× | 11.189,41 MUSD | 691,27 USD / 27,14 % | Acciones, caja y flujo fijos [DATA] |
-| Extraordinario | Crecimiento precio de recompra | Acciones y caja | -5,00 % | 208,36 M; 8768,39 MUSD excedente | 996,21 USD | Supuestos operativos fijos [DATA] |
-| Extraordinario | Crecimiento precio de recompra | Acciones y caja | 0,00 % | 232,49 M; 8768,39 MUSD excedente | 892,82 USD | Supuestos operativos fijos [DATA] |
-| Extraordinario | Crecimiento precio de recompra | Acciones y caja | 5,00 % | 251,71 M; 8768,39 MUSD excedente | 824,66 USD | Supuestos operativos fijos [DATA] |
-| Extraordinario | Crecimiento precio de recompra | Acciones y caja | 10,00 % | 267,22 M; 8768,39 MUSD excedente | 776,78 USD | Supuestos operativos fijos [DATA] |
-| Extraordinario | Crecimiento precio de recompra | Acciones y caja | 15,00 % | 279,91 M; 8768,39 MUSD excedente | 741,57 USD | Supuestos operativos fijos [DATA] |
-| Extraordinario | Crecimiento precio de recompra | Acciones y caja | 20,00 % | 290,40 M; 8768,39 MUSD excedente | 714,77 USD | Supuestos operativos fijos [DATA] |
-| Extraordinario | WACC | g | 8,00 % | 0,00 % | 330,27 USD presente | FCFF y caja inicial fijos [DATA] |
-| Extraordinario | WACC | g | 8,00 % | 1,00 % | 368,77 USD presente | FCFF y caja inicial fijos [DATA] |
-| Extraordinario | WACC | g | 8,00 % | 2,00 % | 420,11 USD presente | FCFF y caja inicial fijos [DATA] |
-| Extraordinario | WACC | g | 8,00 % | 3,00 % | 491,99 USD presente | FCFF y caja inicial fijos [DATA] |
-| Extraordinario | WACC | g | 9,00 % | 0,00 % | 289,97 USD presente | FCFF y caja inicial fijos [DATA] |
-| Extraordinario | WACC | g | 9,00 % | 1,00 % | 318,83 USD presente | FCFF y caja inicial fijos [DATA] |
-| Extraordinario | WACC | g | 9,00 % | 2,00 % | 355,95 USD presente | FCFF y caja inicial fijos [DATA] |
-| Extraordinario | WACC | g | 9,00 % | 3,00 % | 405,43 USD presente | FCFF y caja inicial fijos [DATA] |
-| Extraordinario | WACC | g | 10,00 % | 0,00 % | 257,81 USD presente | FCFF y caja inicial fijos [DATA] |
-| Extraordinario | WACC | g | 10,00 % | 1,00 % | 280,07 USD presente | FCFF y caja inicial fijos [DATA] |
-| Extraordinario | WACC | g | 10,00 % | 2,00 % | 307,90 USD presente | FCFF y caja inicial fijos [DATA] |
-| Extraordinario | WACC | g | 10,00 % | 3,00 % | 343,68 USD presente | FCFF y caja inicial fijos [DATA] |
-| Extraordinario | WACC | g | 11,00 % | 0,00 % | 231,56 USD presente | FCFF y caja inicial fijos [DATA] |
-| Extraordinario | WACC | g | 11,00 % | 1,00 % | 249,12 USD presente | FCFF y caja inicial fijos [DATA] |
-| Extraordinario | WACC | g | 11,00 % | 2,00 % | 270,60 USD presente | FCFF y caja inicial fijos [DATA] |
-| Extraordinario | WACC | g | 11,00 % | 3,00 % | 297,44 USD presente | FCFF y caja inicial fijos [DATA] |
-| Extraordinario | WACC | g | 12,00 % | 0,00 % | 209,74 USD presente | FCFF y caja inicial fijos [DATA] |
-| Extraordinario | WACC | g | 12,00 % | 1,00 % | 223,86 USD presente | FCFF y caja inicial fijos [DATA] |
-| Extraordinario | WACC | g | 12,00 % | 2,00 % | 240,81 USD presente | FCFF y caja inicial fijos [DATA] |
-| Extraordinario | WACC | g | 12,00 % | 3,00 % | 261,53 USD presente | FCFF y caja inicial fijos [DATA] |
+| Extraordinario | Múltiplo | FCF terminal fijo | 6,00× | 11.189,41 MUSD | 247,01 USD / 3,49 % | Fijos [DATA] |
+| Extraordinario | Múltiplo | FCF terminal fijo | 8,00× | 11.189,41 MUSD | 321,05 USD / 9,06 % | Fijos [DATA] |
+| Extraordinario | Múltiplo | FCF terminal fijo | 10,00× | 11.189,41 MUSD | 395,09 USD / 13,68 % | Fijos [DATA] |
+| Extraordinario | Múltiplo | FCF terminal fijo | 12,00× | 11.189,41 MUSD | 469,14 USD / 17,65 % | Fijos [DATA] |
+| Extraordinario | Múltiplo | FCF terminal fijo | 14,00× | 11.189,41 MUSD | 543,18 USD / 21,15 % | Fijos [DATA] |
+| Extraordinario | Múltiplo | FCF terminal fijo | 16,00× | 11.189,41 MUSD | 617,22 USD / 24,29 % | Fijos [DATA] |
+| Extraordinario | Múltiplo | FCF terminal fijo | 18,00× | 11.189,41 MUSD | 691,27 USD / 27,14 % | Fijos [DATA] |
+| Extraordinario | Crecimiento precio de recompra | Acciones y caja | -5,00 % | 208,36 M; 8768,39 MUSD excedente | 996,21 USD | [DATA] |
+| Extraordinario | Crecimiento precio de recompra | Acciones y caja | 0,00 % | 232,49 M; 8768,39 MUSD excedente | 892,82 USD | [DATA] |
+| Extraordinario | Crecimiento precio de recompra | Acciones y caja | 5,00 % | 251,71 M; 8768,39 MUSD excedente | 824,66 USD | [DATA] |
+| Extraordinario | Crecimiento precio de recompra | Acciones y caja | 10,00 % | 267,22 M; 8768,39 MUSD excedente | 776,78 USD | [DATA] |
+| Extraordinario | Crecimiento precio de recompra | Acciones y caja | 15,00 % | 279,91 M; 8768,39 MUSD excedente | 741,57 USD | [DATA] |
+| Extraordinario | Crecimiento precio de recompra | Acciones y caja | 20,00 % | 290,40 M; 8768,39 MUSD excedente | 714,77 USD | [DATA] |
+| Extraordinario | WACC | g | 8,00 % | 0,00 % | 330,27 USD presente | FCFF/caja fijos [DATA] |
+| Extraordinario | WACC | g | 8,00 % | 1,00 % | 368,77 USD presente | FCFF/caja fijos [DATA] |
+| Extraordinario | WACC | g | 8,00 % | 2,00 % | 420,11 USD presente | FCFF/caja fijos [DATA] |
+| Extraordinario | WACC | g | 8,00 % | 3,00 % | 491,99 USD presente | FCFF/caja fijos [DATA] |
+| Extraordinario | WACC | g | 9,00 % | 0,00 % | 289,97 USD presente | FCFF/caja fijos [DATA] |
+| Extraordinario | WACC | g | 9,00 % | 1,00 % | 318,83 USD presente | FCFF/caja fijos [DATA] |
+| Extraordinario | WACC | g | 9,00 % | 2,00 % | 355,95 USD presente | FCFF/caja fijos [DATA] |
+| Extraordinario | WACC | g | 9,00 % | 3,00 % | 405,43 USD presente | FCFF/caja fijos [DATA] |
+| Extraordinario | WACC | g | 10,00 % | 0,00 % | 257,81 USD presente | FCFF/caja fijos [DATA] |
+| Extraordinario | WACC | g | 10,00 % | 1,00 % | 280,07 USD presente | FCFF/caja fijos [DATA] |
+| Extraordinario | WACC | g | 10,00 % | 2,00 % | 307,90 USD presente | FCFF/caja fijos [DATA] |
+| Extraordinario | WACC | g | 10,00 % | 3,00 % | 343,68 USD presente | FCFF/caja fijos [DATA] |
+| Extraordinario | WACC | g | 11,00 % | 0,00 % | 231,56 USD presente | FCFF/caja fijos [DATA] |
+| Extraordinario | WACC | g | 11,00 % | 1,00 % | 249,12 USD presente | FCFF/caja fijos [DATA] |
+| Extraordinario | WACC | g | 11,00 % | 2,00 % | 270,60 USD presente | FCFF/caja fijos [DATA] |
+| Extraordinario | WACC | g | 11,00 % | 3,00 % | 297,44 USD presente | FCFF/caja fijos [DATA] |
+| Extraordinario | WACC | g | 12,00 % | 0,00 % | 209,74 USD presente | FCFF/caja fijos [DATA] |
+| Extraordinario | WACC | g | 12,00 % | 1,00 % | 223,86 USD presente | FCFF/caja fijos [DATA] |
+| Extraordinario | WACC | g | 12,00 % | 2,00 % | 240,81 USD presente | FCFF/caja fijos [DATA] |
+| Extraordinario | WACC | g | 12,00 % | 3,00 % | 261,53 USD presente | FCFF/caja fijos [DATA] |
 | Extraordinario | Crédito caja excedente | Precio objetivo | 0 | Caja base excluida | 657,77 | Flujo, múltiplo y acciones base fijos |
 | Extraordinario | CapEx crecimiento y M&A | IDC terminal | Sin provisión adicional | N/D | 760,01 | Caja/acciones base fijos |
 Fuentes: [MODEL] [DATA].
@@ -1195,17 +1202,16 @@ Fuentes: [MODEL] [DATA].
 Datos o matriz preparados en [CHARTS], aún no renderizados ni comprobados en web/PDF. Datos para sensibilidad; visual de rejilla/tornado pendiente.
 
 ### Alfa histórico y rentabilidad relativa
-Alfa de Jensen no calculado: faltan series mensuales de retorno total ajustado, benchmark y tasa libre de riesgo compatibles y verificadas. No se sustituye por caída de precio o diferencia simple de CAGR. Método requerido: r_ADBE,t − r_f,t = alfa_m + beta × (r_benchmark,t − r_f,t) + error; OLS, alfa anualizado 12 × alfa_m, R², IC y mínimo 36 meses; ventana móvil 36 meses. Benchmark amplio y sectorial deben justificarse con series disponibles. No inventar datos.
+Retorno total mensual aproximado por niveles ajustados, USD, 61 cierres nov21–nov26 y 60 observaciones dic21–nov26. SPY (mercado amplio) e IGV (software, contiene Adobe) son proxies ETF, no índices exactos. Se excluye diciembre parcial. Los cierres de noviembre 2026 de ADBE/SPY/IGV se contrastaron con series diarias: 226,43/732,92/98,75 USD; se rechazaron niveles discrepantes de Digrin. SPY se rebasa por solapamiento julio 745,18/747,03 al enlazar vintages de dividendos. La tasa libre de riesgo es aproximación GS1M del mes previo /1200, no retorno T-bill realizado. Regresión OLS de exceso mensual: beta=Sxy/Sxx; alfa_m=media(y)−beta×media(x); alfa anual=12×alfa_m; IC95% convencional t(58)×SE del intercepto anualizado. Exceso CAGR no es alfa Jensen. Auditoría independiente de todos los cierres pendiente; no extrapolar. [ALPHA] [RF] [PRICEDATA]
 #### Rentabilidad relativa, alfa y riesgo
-No acreditado; no regresión realizada.
 | Ventana y frecuencia | Índice de referencia | Moneda | Observaciones | Rentabilidad total anualizada acción | Rentabilidad total anualizada índice | Exceso anualizado | Beta | Alfa Jensen anualizado | R² | Intervalo de confianza del alfa | Fuente |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Objetivo 5 años, mensual | Índice amplio y sectorial por validar | USD | N/D | N/D | N/D | N/D | N/D | N/D | N/D | N/D | Series totales y tasa libre de riesgo no archivadas |
-Fuentes: [P2].
+| Dic21–nov26; mensual | SPY ETF (proxy) | USD | 60 | -19,50 % | 11,46 % | -30,96 % | 1,386 | -29,34 % | 0,307 | -58,72 % a 0,05 % | [ALPHA] [RF] [PRICEDATA] |
+| Dic21–nov26; mensual | IGV ETF (proxy) | USD | 60 | -19,50 % | 3,63 % | -23,13 % | 1,065 | -21,27 % | 0,530 | -45,20 % a 2,66 % | [ALPHA] [RF] [PRICEDATA] |
 #### Rentabilidad total histórica frente al benchmark
-Pendiente: serie comparable no reconstruida; no se inventa una figura.
+Serie base 100 en nov21, de cierres ajustados alineados. [CHARTS] [ALPHA]
 #### Evolución histórica del alfa y la beta
-Pendiente: serie comparable no reconstruida; no se inventa una figura.
+25 ventanas móviles de 36 observaciones mensuales, IC convencional con t(34). Datos y regresiones reproducibles; figuras pendientes de render. [CHARTS] [ALPHA]
 
 ### Fuentes de alfa potencial
 Alfa potencial no equivale a CAGR absoluto. La hipótesis diferencial es que la cotización podría descontar más erosión de la que finalmente sufra el flujo profesional; el contraste es monetización y retención, no re-rating automático. No se modela un benchmark futuro comparable.
@@ -1284,58 +1290,58 @@ Registro de operandos del modelo; el resto de datos del informe exige inventario
 | H.cashReserveMonths | cashReserveMonths | 3 | Ver convención [DATA] | FY27–31 | Hipótesis | [MODEL] [DATA] | Ver explicación de hipótesis |
 | H.normalizedAnchorInterest | normalizedAnchorInterest | 100 | Ver convención [DATA] | FY27–31 | Hipótesis | [MODEL] [DATA] | Ver explicación de hipótesis |
 | H.normalizedAnchorWC | normalizedAnchorWC | 0 | Ver convención [DATA] | FY27–31 | Hipótesis | [MODEL] [DATA] | Ver explicación de hipótesis |
-| H.Bear.fy27 | fy27 | 27300 | Ver [DATA] | FY27–31 Bear | Hipótesis | [MODEL] [DATA] | Justificación 9.7 y [DATA] |
-| H.Bear.growth | growth | [-0.02,-0.01,0,0.01] | Ver [DATA] | FY27–31 Bear | Hipótesis | [MODEL] [DATA] | Justificación 9.7 y [DATA] |
-| H.Bear.startMargin | startMargin | 0.32 | Ver [DATA] | FY27–31 Bear | Hipótesis | [MODEL] [DATA] | Justificación 9.7 y [DATA] |
-| H.Bear.endMargin | endMargin | 0.27 | Ver [DATA] | FY27–31 Bear | Hipótesis | [MODEL] [DATA] | Justificación 9.7 y [DATA] |
-| H.Bear.growthCapex | growthCapex | 0.006 | Ver [DATA] | FY27–31 Bear | Hipótesis | [MODEL] [DATA] | Justificación 9.7 y [DATA] |
-| H.Bear.wc | wc | 0.005 | Ver [DATA] | FY27–31 Bear | Hipótesis | [MODEL] [DATA] | Justificación 9.7 y [DATA] |
-| H.Bear.mna | mna | 300 | Ver [DATA] | FY27–31 Bear | Hipótesis | [MODEL] [DATA] | Justificación 9.7 y [DATA] |
-| H.Bear.buybackAllocation | buybackAllocation | 0.45 | Ver [DATA] | FY27–31 Bear | Hipótesis | [MODEL] [DATA] | Justificación 9.7 y [DATA] |
-| H.Bear.buybackPriceGrowth | buybackPriceGrowth | -0.04 | Ver [DATA] | FY27–31 Bear | Hipótesis | [MODEL] [DATA] | Justificación 9.7 y [DATA] |
-| H.Bear.renewAuthorization | renewAuthorization | false | Ver [DATA] | FY27–31 Bear | Hipótesis | [MODEL] [DATA] | Justificación 9.7 y [DATA] |
-| H.Bear.exitMultiple | exitMultiple | 7.5 | Ver [DATA] | FY27–31 Bear | Hipótesis | [MODEL] [DATA] | Justificación 9.7 y [DATA] |
-| H.Bear.wacc | wacc | 0.11 | Ver [DATA] | FY27–31 Bear | Hipótesis | [MODEL] [DATA] | Justificación 9.7 y [DATA] |
-| H.Bear.perpetualGrowth | perpetualGrowth | 0 | Ver [DATA] | FY27–31 Bear | Hipótesis | [MODEL] [DATA] | Justificación 9.7 y [DATA] |
-| H.Central.fy27 | fy27 | 28000 | Ver [DATA] | FY27–31 Central | Hipótesis | [MODEL] [DATA] | Justificación 9.7 y [DATA] |
-| H.Central.growth | growth | [0.03,0.03,0.035,0.035] | Ver [DATA] | FY27–31 Central | Hipótesis | [MODEL] [DATA] | Justificación 9.7 y [DATA] |
-| H.Central.startMargin | startMargin | 0.35 | Ver [DATA] | FY27–31 Central | Hipótesis | [MODEL] [DATA] | Justificación 9.7 y [DATA] |
-| H.Central.endMargin | endMargin | 0.34 | Ver [DATA] | FY27–31 Central | Hipótesis | [MODEL] [DATA] | Justificación 9.7 y [DATA] |
-| H.Central.growthCapex | growthCapex | 0.003 | Ver [DATA] | FY27–31 Central | Hipótesis | [MODEL] [DATA] | Justificación 9.7 y [DATA] |
-| H.Central.wc | wc | 0.002 | Ver [DATA] | FY27–31 Central | Hipótesis | [MODEL] [DATA] | Justificación 9.7 y [DATA] |
-| H.Central.mna | mna | 500 | Ver [DATA] | FY27–31 Central | Hipótesis | [MODEL] [DATA] | Justificación 9.7 y [DATA] |
-| H.Central.buybackAllocation | buybackAllocation | 0.8 | Ver [DATA] | FY27–31 Central | Hipótesis | [MODEL] [DATA] | Justificación 9.7 y [DATA] |
-| H.Central.buybackPriceGrowth | buybackPriceGrowth | 0.03 | Ver [DATA] | FY27–31 Central | Hipótesis | [MODEL] [DATA] | Justificación 9.7 y [DATA] |
-| H.Central.renewAuthorization | renewAuthorization | true | Ver [DATA] | FY27–31 Central | Hipótesis | [MODEL] [DATA] | Justificación 9.7 y [DATA] |
-| H.Central.exitMultiple | exitMultiple | 10 | Ver [DATA] | FY27–31 Central | Hipótesis | [MODEL] [DATA] | Justificación 9.7 y [DATA] |
-| H.Central.wacc | wacc | 0.1 | Ver [DATA] | FY27–31 Central | Hipótesis | [MODEL] [DATA] | Justificación 9.7 y [DATA] |
-| H.Central.perpetualGrowth | perpetualGrowth | 0.02 | Ver [DATA] | FY27–31 Central | Hipótesis | [MODEL] [DATA] | Justificación 9.7 y [DATA] |
-| H.Bull.fy27 | fy27 | 28100 | Ver [DATA] | FY27–31 Bull | Hipótesis | [MODEL] [DATA] | Justificación 9.7 y [DATA] |
-| H.Bull.growth | growth | [0.06,0.07,0.07,0.06] | Ver [DATA] | FY27–31 Bull | Hipótesis | [MODEL] [DATA] | Justificación 9.7 y [DATA] |
-| H.Bull.startMargin | startMargin | 0.355 | Ver [DATA] | FY27–31 Bull | Hipótesis | [MODEL] [DATA] | Justificación 9.7 y [DATA] |
-| H.Bull.endMargin | endMargin | 0.36 | Ver [DATA] | FY27–31 Bull | Hipótesis | [MODEL] [DATA] | Justificación 9.7 y [DATA] |
-| H.Bull.growthCapex | growthCapex | 0.004 | Ver [DATA] | FY27–31 Bull | Hipótesis | [MODEL] [DATA] | Justificación 9.7 y [DATA] |
-| H.Bull.wc | wc | 0.002 | Ver [DATA] | FY27–31 Bull | Hipótesis | [MODEL] [DATA] | Justificación 9.7 y [DATA] |
-| H.Bull.mna | mna | 750 | Ver [DATA] | FY27–31 Bull | Hipótesis | [MODEL] [DATA] | Justificación 9.7 y [DATA] |
-| H.Bull.buybackAllocation | buybackAllocation | 0.85 | Ver [DATA] | FY27–31 Bull | Hipótesis | [MODEL] [DATA] | Justificación 9.7 y [DATA] |
-| H.Bull.buybackPriceGrowth | buybackPriceGrowth | 0.08 | Ver [DATA] | FY27–31 Bull | Hipótesis | [MODEL] [DATA] | Justificación 9.7 y [DATA] |
-| H.Bull.renewAuthorization | renewAuthorization | true | Ver [DATA] | FY27–31 Bull | Hipótesis | [MODEL] [DATA] | Justificación 9.7 y [DATA] |
-| H.Bull.exitMultiple | exitMultiple | 14 | Ver [DATA] | FY27–31 Bull | Hipótesis | [MODEL] [DATA] | Justificación 9.7 y [DATA] |
-| H.Bull.wacc | wacc | 0.095 | Ver [DATA] | FY27–31 Bull | Hipótesis | [MODEL] [DATA] | Justificación 9.7 y [DATA] |
-| H.Bull.perpetualGrowth | perpetualGrowth | 0.025 | Ver [DATA] | FY27–31 Bull | Hipótesis | [MODEL] [DATA] | Justificación 9.7 y [DATA] |
-| H.Extraordinario.fy27 | fy27 | 28100 | Ver [DATA] | FY27–31 Extraordinario | Hipótesis | [MODEL] [DATA] | Justificación 9.7 y [DATA] |
-| H.Extraordinario.growth | growth | [0.09,0.1,0.1,0.09] | Ver [DATA] | FY27–31 Extraordinario | Hipótesis | [MODEL] [DATA] | Justificación 9.7 y [DATA] |
-| H.Extraordinario.startMargin | startMargin | 0.355 | Ver [DATA] | FY27–31 Extraordinario | Hipótesis | [MODEL] [DATA] | Justificación 9.7 y [DATA] |
-| H.Extraordinario.endMargin | endMargin | 0.38 | Ver [DATA] | FY27–31 Extraordinario | Hipótesis | [MODEL] [DATA] | Justificación 9.7 y [DATA] |
-| H.Extraordinario.growthCapex | growthCapex | 0.006 | Ver [DATA] | FY27–31 Extraordinario | Hipótesis | [MODEL] [DATA] | Justificación 9.7 y [DATA] |
-| H.Extraordinario.wc | wc | 0.002 | Ver [DATA] | FY27–31 Extraordinario | Hipótesis | [MODEL] [DATA] | Justificación 9.7 y [DATA] |
-| H.Extraordinario.mna | mna | 1000 | Ver [DATA] | FY27–31 Extraordinario | Hipótesis | [MODEL] [DATA] | Justificación 9.7 y [DATA] |
-| H.Extraordinario.buybackAllocation | buybackAllocation | 0.85 | Ver [DATA] | FY27–31 Extraordinario | Hipótesis | [MODEL] [DATA] | Justificación 9.7 y [DATA] |
-| H.Extraordinario.buybackPriceGrowth | buybackPriceGrowth | 0.12 | Ver [DATA] | FY27–31 Extraordinario | Hipótesis | [MODEL] [DATA] | Justificación 9.7 y [DATA] |
-| H.Extraordinario.renewAuthorization | renewAuthorization | true | Ver [DATA] | FY27–31 Extraordinario | Hipótesis | [MODEL] [DATA] | Justificación 9.7 y [DATA] |
-| H.Extraordinario.exitMultiple | exitMultiple | 17.87880995 | Ver [DATA] | FY27–31 Extraordinario | Hipótesis | [MODEL] [DATA] | Justificación 9.7 y [DATA] |
-| H.Extraordinario.wacc | wacc | 0.09 | Ver [DATA] | FY27–31 Extraordinario | Hipótesis | [MODEL] [DATA] | Justificación 9.7 y [DATA] |
-| H.Extraordinario.perpetualGrowth | perpetualGrowth | 0.03 | Ver [DATA] | FY27–31 Extraordinario | Hipótesis | [MODEL] [DATA] | Justificación 9.7 y [DATA] |
+| H.Bear.fy27 | fy27 | 27300 | Ver [DATA] | FY27–31 Bear | Hipótesis | [MODEL] [DATA] | 9.7 [DATA] |
+| H.Bear.growth | growth | [-0.02,-0.01,0,0.01] | Ver [DATA] | FY27–31 Bear | Hipótesis | [MODEL] [DATA] | 9.7 [DATA] |
+| H.Bear.startMargin | startMargin | 0.32 | Ver [DATA] | FY27–31 Bear | Hipótesis | [MODEL] [DATA] | 9.7 [DATA] |
+| H.Bear.endMargin | endMargin | 0.27 | Ver [DATA] | FY27–31 Bear | Hipótesis | [MODEL] [DATA] | 9.7 [DATA] |
+| H.Bear.growthCapex | growthCapex | 0.006 | Ver [DATA] | FY27–31 Bear | Hipótesis | [MODEL] [DATA] | 9.7 [DATA] |
+| H.Bear.wc | wc | 0.005 | Ver [DATA] | FY27–31 Bear | Hipótesis | [MODEL] [DATA] | 9.7 [DATA] |
+| H.Bear.mna | mna | 300 | Ver [DATA] | FY27–31 Bear | Hipótesis | [MODEL] [DATA] | 9.7 [DATA] |
+| H.Bear.buybackAllocation | buybackAllocation | 0.45 | Ver [DATA] | FY27–31 Bear | Hipótesis | [MODEL] [DATA] | 9.7 [DATA] |
+| H.Bear.buybackPriceGrowth | buybackPriceGrowth | -0.04 | Ver [DATA] | FY27–31 Bear | Hipótesis | [MODEL] [DATA] | 9.7 [DATA] |
+| H.Bear.renewAuthorization | renewAuthorization | false | Ver [DATA] | FY27–31 Bear | Hipótesis | [MODEL] [DATA] | 9.7 [DATA] |
+| H.Bear.exitMultiple | exitMultiple | 7.5 | Ver [DATA] | FY27–31 Bear | Hipótesis | [MODEL] [DATA] | 9.7 [DATA] |
+| H.Bear.wacc | wacc | 0.11 | Ver [DATA] | FY27–31 Bear | Hipótesis | [MODEL] [DATA] | 9.7 [DATA] |
+| H.Bear.perpetualGrowth | perpetualGrowth | 0 | Ver [DATA] | FY27–31 Bear | Hipótesis | [MODEL] [DATA] | 9.7 [DATA] |
+| H.Central.fy27 | fy27 | 28000 | Ver [DATA] | FY27–31 Central | Hipótesis | [MODEL] [DATA] | 9.7 [DATA] |
+| H.Central.growth | growth | [0.03,0.03,0.035,0.035] | Ver [DATA] | FY27–31 Central | Hipótesis | [MODEL] [DATA] | 9.7 [DATA] |
+| H.Central.startMargin | startMargin | 0.35 | Ver [DATA] | FY27–31 Central | Hipótesis | [MODEL] [DATA] | 9.7 [DATA] |
+| H.Central.endMargin | endMargin | 0.34 | Ver [DATA] | FY27–31 Central | Hipótesis | [MODEL] [DATA] | 9.7 [DATA] |
+| H.Central.growthCapex | growthCapex | 0.003 | Ver [DATA] | FY27–31 Central | Hipótesis | [MODEL] [DATA] | 9.7 [DATA] |
+| H.Central.wc | wc | 0.002 | Ver [DATA] | FY27–31 Central | Hipótesis | [MODEL] [DATA] | 9.7 [DATA] |
+| H.Central.mna | mna | 500 | Ver [DATA] | FY27–31 Central | Hipótesis | [MODEL] [DATA] | 9.7 [DATA] |
+| H.Central.buybackAllocation | buybackAllocation | 0.8 | Ver [DATA] | FY27–31 Central | Hipótesis | [MODEL] [DATA] | 9.7 [DATA] |
+| H.Central.buybackPriceGrowth | buybackPriceGrowth | 0.03 | Ver [DATA] | FY27–31 Central | Hipótesis | [MODEL] [DATA] | 9.7 [DATA] |
+| H.Central.renewAuthorization | renewAuthorization | true | Ver [DATA] | FY27–31 Central | Hipótesis | [MODEL] [DATA] | 9.7 [DATA] |
+| H.Central.exitMultiple | exitMultiple | 10 | Ver [DATA] | FY27–31 Central | Hipótesis | [MODEL] [DATA] | 9.7 [DATA] |
+| H.Central.wacc | wacc | 0.1 | Ver [DATA] | FY27–31 Central | Hipótesis | [MODEL] [DATA] | 9.7 [DATA] |
+| H.Central.perpetualGrowth | perpetualGrowth | 0.02 | Ver [DATA] | FY27–31 Central | Hipótesis | [MODEL] [DATA] | 9.7 [DATA] |
+| H.Bull.fy27 | fy27 | 28100 | Ver [DATA] | FY27–31 Bull | Hipótesis | [MODEL] [DATA] | 9.7 [DATA] |
+| H.Bull.growth | growth | [0.06,0.07,0.07,0.06] | Ver [DATA] | FY27–31 Bull | Hipótesis | [MODEL] [DATA] | 9.7 [DATA] |
+| H.Bull.startMargin | startMargin | 0.355 | Ver [DATA] | FY27–31 Bull | Hipótesis | [MODEL] [DATA] | 9.7 [DATA] |
+| H.Bull.endMargin | endMargin | 0.36 | Ver [DATA] | FY27–31 Bull | Hipótesis | [MODEL] [DATA] | 9.7 [DATA] |
+| H.Bull.growthCapex | growthCapex | 0.004 | Ver [DATA] | FY27–31 Bull | Hipótesis | [MODEL] [DATA] | 9.7 [DATA] |
+| H.Bull.wc | wc | 0.002 | Ver [DATA] | FY27–31 Bull | Hipótesis | [MODEL] [DATA] | 9.7 [DATA] |
+| H.Bull.mna | mna | 750 | Ver [DATA] | FY27–31 Bull | Hipótesis | [MODEL] [DATA] | 9.7 [DATA] |
+| H.Bull.buybackAllocation | buybackAllocation | 0.85 | Ver [DATA] | FY27–31 Bull | Hipótesis | [MODEL] [DATA] | 9.7 [DATA] |
+| H.Bull.buybackPriceGrowth | buybackPriceGrowth | 0.08 | Ver [DATA] | FY27–31 Bull | Hipótesis | [MODEL] [DATA] | 9.7 [DATA] |
+| H.Bull.renewAuthorization | renewAuthorization | true | Ver [DATA] | FY27–31 Bull | Hipótesis | [MODEL] [DATA] | 9.7 [DATA] |
+| H.Bull.exitMultiple | exitMultiple | 14 | Ver [DATA] | FY27–31 Bull | Hipótesis | [MODEL] [DATA] | 9.7 [DATA] |
+| H.Bull.wacc | wacc | 0.095 | Ver [DATA] | FY27–31 Bull | Hipótesis | [MODEL] [DATA] | 9.7 [DATA] |
+| H.Bull.perpetualGrowth | perpetualGrowth | 0.025 | Ver [DATA] | FY27–31 Bull | Hipótesis | [MODEL] [DATA] | 9.7 [DATA] |
+| H.Extraordinario.fy27 | fy27 | 28100 | Ver [DATA] | FY27–31 Extraordinario | Hipótesis | [MODEL] [DATA] | 9.7 [DATA] |
+| H.Extraordinario.growth | growth | [0.09,0.1,0.1,0.09] | Ver [DATA] | FY27–31 Extraordinario | Hipótesis | [MODEL] [DATA] | 9.7 [DATA] |
+| H.Extraordinario.startMargin | startMargin | 0.355 | Ver [DATA] | FY27–31 Extraordinario | Hipótesis | [MODEL] [DATA] | 9.7 [DATA] |
+| H.Extraordinario.endMargin | endMargin | 0.38 | Ver [DATA] | FY27–31 Extraordinario | Hipótesis | [MODEL] [DATA] | 9.7 [DATA] |
+| H.Extraordinario.growthCapex | growthCapex | 0.006 | Ver [DATA] | FY27–31 Extraordinario | Hipótesis | [MODEL] [DATA] | 9.7 [DATA] |
+| H.Extraordinario.wc | wc | 0.002 | Ver [DATA] | FY27–31 Extraordinario | Hipótesis | [MODEL] [DATA] | 9.7 [DATA] |
+| H.Extraordinario.mna | mna | 1000 | Ver [DATA] | FY27–31 Extraordinario | Hipótesis | [MODEL] [DATA] | 9.7 [DATA] |
+| H.Extraordinario.buybackAllocation | buybackAllocation | 0.85 | Ver [DATA] | FY27–31 Extraordinario | Hipótesis | [MODEL] [DATA] | 9.7 [DATA] |
+| H.Extraordinario.buybackPriceGrowth | buybackPriceGrowth | 0.12 | Ver [DATA] | FY27–31 Extraordinario | Hipótesis | [MODEL] [DATA] | 9.7 [DATA] |
+| H.Extraordinario.renewAuthorization | renewAuthorization | true | Ver [DATA] | FY27–31 Extraordinario | Hipótesis | [MODEL] [DATA] | 9.7 [DATA] |
+| H.Extraordinario.exitMultiple | exitMultiple | 17.87880995 | Ver [DATA] | FY27–31 Extraordinario | Hipótesis | [MODEL] [DATA] | 9.7 [DATA] |
+| H.Extraordinario.wacc | wacc | 0.09 | Ver [DATA] | FY27–31 Extraordinario | Hipótesis | [MODEL] [DATA] | 9.7 [DATA] |
+| H.Extraordinario.perpetualGrowth | perpetualGrowth | 0.03 | Ver [DATA] | FY27–31 Extraordinario | Hipótesis | [MODEL] [DATA] | 9.7 [DATA] |
 Fuentes: [E26] [F5] [F6] [R26] [IR26] [MODEL] [DATA].
 
 ### Fórmulas utilizadas
@@ -1477,53 +1483,53 @@ El 8-K de 9 de diciembre, accession 000079634326000177, y Exhibit 99.1 están lo
 Enlaces en lista de evidencia; no se reproducen documentos íntegros.
 | ID | Documento o fuente | Tipo | Ejercicio o fecha | Localizador | Estado de revisión | Enlace |
 | --- | --- | --- | --- | --- | --- | --- |
-| F1 | Adobe · Form 10-K FY2021 | Regulatorio | Ver documento | Balance, resultados, flujos de caja y notas: deuda, intereses y depreciación de inmovilizado. Ejercicio terminado el 03/12/2021. | Localizado/consultado; archivo y auditoría pendientes | [F1] |
-| F2 | Adobe · Form 10-K FY2022 | Regulatorio | Ver documento | Estados financieros y notas, ejercicio terminado el 02/12/2022; deuda corriente y a largo plazo separadas. | Localizado/consultado; archivo y auditoría pendientes | [F2] |
-| F3 | Adobe · Form 10-K FY2023 | Regulatorio | Ver documento | Estados financieros y notas, ejercicio terminado el 01/12/2023. | Localizado/consultado; archivo y auditoría pendientes | [F3] |
-| F4 | Adobe · Form 10-K FY2024 | Regulatorio | Ver documento | Estados financieros y notas, ejercicio terminado el 29/11/2024; penalización de terminación de Figma. | Localizado/consultado; archivo y auditoría pendientes | [F4] |
-| F5 | Adobe · Form 10-K FY2025 | Regulatorio | Ver documento | Consolidated Balance Sheets, Statements of Income and Cash Flows; acciones, deuda, SBC, depreciación y amortización. Ejercicio terminado el 28/11/2025. | Localizado/consultado; archivo y auditoría pendientes | [F5] |
-| F6 | Adobe · Form 10-Q Q3 FY2026 | Regulatorio | Ver documento | Portada: acciones a 18/09/2026. Estados de Q3 y nueve meses a 28/08/2026; coste de suscripción; notas de adquisiciones, goodwill, SBC, compromisos y hechos posteriores. | Localizado/consultado; archivo y auditoría pendientes | [F6] |
-| F7 | Adobe · Resultados y guía Q3 FY2026 | IR / mercado / producto | Ver documento | Financial Targets: guía de ingresos FY2026 y Q4, y crecimiento de ARR. Los objetivos de dirección no son resultados realizados. | Localizado/consultado; archivo y auditoría pendientes | [F7] |
-| F8 | Adobe · Presentación de resultados Q3 FY2026 | IR / mercado / producto | Ver documento | Declaraciones de dirección sobre AI-first ending ARR, usuarios activos, Creative freemium y monetización. Son métricas corporativas con definiciones propias. | Localizado/consultado; archivo y auditoría pendientes | [F8] |
-| F9 | Adobe · Building the next chapter of Adobe | IR / mercado / producto | Ver documento | Mensaje del CEO de 01/12/2026: estructura de dirección, salidas, responsabilidad interina de Firefly y prioridades de producto, valor y retención. | Localizado/consultado; archivo y auditoría pendientes | [F9] |
-| F10 | Adobe · Anuncio de resultados Q4 y FY2026 | IR / mercado / producto | Ver documento | Comunicado de Adobe distribuido por Business Wire el 30/11/2026: publicación el 09/12/2026 después del cierre estadounidense. | Localizado/consultado; archivo y auditoría pendientes | [F10] |
-| G1 | Adobe · Sucesión del consejero delegado | IR / mercado / producto | Ver documento | Nombramiento de Anil Chakravarthy y transición de Shantanu Narayen a Executive Chair, efectivos el 01/12/2026. | Localizado/consultado; archivo y auditoría pendientes | [G1] |
-| G2 | Adobe · Form 8-K/A: transición e incentivos | Regulatorio | Ver documento | Item 5.02, Chief Executive Officer Transition. Condiciones de salario, bonus y equity de Chakravarthy y Narayen; incentivo extraordinario y condiciones de desempeño. | Localizado/consultado; archivo y auditoría pendientes | [G2] |
-| G3 | Adobe · Form 8-K sobre dirección financiera | Regulatorio | Ver documento | Item 5.02: salida de Daniel Durn, efectiva el 15/06/2026, y designación interina de Steven Day. | Localizado/consultado; archivo y auditoría pendientes | [G3] |
-| G4 | Adobe · Form 8-K: salida de David Wadhwani | Regulatorio | Ver documento | Transición de David Wadhwani desde Creativity & Productivity, efectiva el 27/09/2026, y función de asesor. | Localizado/consultado; archivo y auditoría pendientes | [G4] |
-| G5 | Adobe · Proxy Statement FY2026 | Regulatorio | Ver documento | Compensation Discussion and Analysis: componente TSR relativo del PSP 2023, periodo calendario 01/01/2023–31/12/2025. Beneficial Ownership, páginas 75–76: posiciones a 17/02/2026 y RSU con devengo dentro de 60 días. | Localizado/consultado; archivo y auditoría pendientes | [G5] |
-| G6 | Adobe · Resultados FY2022 y guía inicial FY2023 | IR / mercado / producto | Ver documento | Financial Targets FY2023, 15/12/2022: ingresos 19.100–19.300 MUSD; reiteración de la previsión preliminar de octubre. | Localizado/consultado; archivo y auditoría pendientes | [G6] |
-| G7 | Adobe · Resultados FY2023 y guía inicial FY2024 | IR / mercado / producto | Ver documento | Financial Targets FY2024, 13/12/2023: ingresos 21.300–21.500 MUSD. | Localizado/consultado; archivo y auditoría pendientes | [G7] |
-| G8 | Adobe · Resultados FY2024 y guía inicial FY2025 | IR / mercado / producto | Ver documento | Financial Targets FY2025, 11/12/2024: ingresos 23.300–23.550 MUSD. | Localizado/consultado; archivo y auditoría pendientes | [G8] |
-| G9 | Adobe · Cierre de la adquisición de Topaz Labs | IR / mercado / producto | Ver documento | Fecha de cierre y encaje de producto. El precio aproximado del acuerdo procede de los hechos posteriores de [F6], no de una estimación del analista. | Localizado/consultado; archivo y auditoría pendientes | [G9] |
-| C1 | Canva · All-new Affinity | IR / mercado / producto | Ver documento | Anuncio de la suite gratuita de edición de imagen, vector y maquetación; distinguir sus funciones de IA de las funciones básicas. | Localizado/consultado; archivo y auditoría pendientes | [C1] |
-| C2 | Figma · Notas oficiales de producto | IR / mercado / producto | Ver documento | Funciones de diseño, publicación y generación; entrada de 03/12/2026 relativa a distribución mediante ChatGPT. Oferta de producto, no cuota de mercado. | Localizado/consultado; archivo y auditoría pendientes | [C2] |
-| C3 | Adobe XD · Preguntas frecuentes oficiales | IR / mercado / producto | Ver documento | Estado de mantenimiento: Adobe no invierte en desarrollo continuado de nuevas funciones. | Localizado/consultado; archivo y auditoría pendientes | [C3] |
-| C4 | Blackmagic Design · DaVinci Resolve | IR / mercado / producto | Ver documento | Cobertura funcional de edición, color, efectos y audio; oferta gratuita y Studio. No se asigna cuota de mercado. | Localizado/consultado; archivo y auditoría pendientes | [C4] |
-| C5 | Google · Gemini Notebook | IR / mercado / producto | Ver documento | Evolución y cambio de nombre de NotebookLM a Gemini Notebook; trabajo asistido con documentos e información. | Localizado/consultado; archivo y auditoría pendientes | [C5] |
-| C6 | Docusign · AI Assistant y agentes para acuerdos | IR / mercado / producto | Ver documento | Anuncio corporativo: capacidad y estrategia de producto, no prueba de sustitución de Acrobat ni de retorno financiero. | Localizado/consultado; archivo y auditoría pendientes | [C6] |
-| C7 | Adobe · Condiciones y descripción de Firefly | IR / mercado / producto | Ver documento | Firefly IP Indemnification y Outputs: elegibilidad y límites contractuales de funciones y resultados. | Localizado/consultado; archivo y auditoría pendientes | [C7] |
-| C8 | Runway · Investigación y modelos | IR / mercado / producto | Ver documento | Oferta de generación y edición de vídeo. El efecto sobre Adobe se presenta como hipótesis competitiva. | Localizado/consultado; archivo y auditoría pendientes | [C8] |
-| C9 | Google · Evolución de Flow | IR / mercado / producto | Ver documento | Herramientas de generación, edición y construcción de escenas; competencia por tareas de creación audiovisual. | Localizado/consultado; archivo y auditoría pendientes | [C9] |
-| C10 | Salesforce · Novedades de marketing | IR / mercado / producto | Ver documento | Agentforce, campañas y operaciones de marketing; alcance funcional de la competencia empresarial. | Localizado/consultado; archivo y auditoría pendientes | [C10] |
-| C11 | Adobe · Gobernanza de Creative Cloud para empresas | IR / mercado / producto | Ver documento | Cobertura empresarial condicionada, incluidos determinados resultados de modelos de Google y OpenAI. Revisar elegibilidad y contrato junto con [C7]. | Localizado/consultado; archivo y auditoría pendientes | [C11] |
-| P1 | ADBE · Historial de cotizaciones | IR / mercado / producto | Ver documento | Cierre ordinario del 07/12/2026: 214,91 USD. Precio de mercado, no cotización intradía ni dato de los estados financieros. | Localizado/consultado; archivo y auditoría pendientes | [P1] |
-| P2 | ADBE · Cotizaciones de cierre por ejercicio fiscal | IR / mercado / producto | Ver documento | Fila Last Close Price FY2021–FY2025: 616,53; 341,53; 612,47; 515,93 y 320,13 USD, respectivamente. Las fechas de cierre fiscal se contrastan con los 10-K. | Localizado/consultado; archivo y auditoría pendientes | [P2] |
-| M1 | Modelo público reproducible de la revisión Adobe | Modelo | Ver documento | Python estándar: inputs observados e hipótesis separados, histórico FY2021–FY2025, proyección anual, FCF IDC, FCFF, DCF, precios de entrada y estrés. Ejecutar python3 scripts/adbe_review_math.py; salida JSON con precisión completa. | Localizado/consultado; archivo y auditoría pendientes | [M1] |
-| E26 | Adobe · 8-K Exhibit 99.1: FY2026 / Q4 | Regulatorio | Ver documento | FY2026 release (furnished, unaudited); 2026-12-09; statements of income, balance sheets and Q4 cash flows | Localizado/consultado; archivo y auditoría pendientes | [E26] |
-| R26 | Adobe · Prepared remarks Q4 FY2026 | IR / mercado / producto | Ver documento | prepared remarks, pp 15–20: shares outstanding reduction, ARR, FY27 guidance and extra week | Localizado/consultado; archivo y auditoría pendientes | [R26] |
-| IR26 | Adobe · Q4 FY2026 Financial Results | IR / mercado / producto | Ver documento | FY2026 release pp 2–7: financial targets, GAAP statements | Localizado/consultado; archivo y auditoría pendientes | [IR26] |
-| D26 | Adobe · Investor datasheet 09/12/2026 | IR / mercado / producto | Ver documento | Páginas 1 y 2: customer groups, cuenta GAAP trimestral y anual | Localizado/consultado; archivo y auditoría pendientes | [D26] |
-| P3 | Yahoo Finance · cierre de mercado ADBE 09/12/2026 | IR / mercado / producto | Ver documento | Dec 9 2026 at 16:00 EST regular close, 208.10; proveedor dinámico, requiere archivo verificable | Localizado/consultado; archivo y auditoría pendientes | [P3] |
-| CEO | Adobe · biografía Anil Chakravarthy | IR / mercado / producto | Ver documento | Trayectoria previa y puesto; consulta 10/12/2026 | Localizado/consultado; archivo y auditoría pendientes | [CEO] |
-| CP1 | Canva · Melanie Perkins | IR / mercado / producto | Ver documento | Cargo y lanzamientos; consultado 10/12/2026 | Localizado/consultado; archivo y auditoría pendientes | [CP1] |
-| CP2 | Figma · Q3 2026 financial results | IR / mercado / producto | Ver documento | 04/11/2026, ingresos, crecimiento y declaraciones CEO/CFO | Localizado/consultado; archivo y auditoría pendientes | [CP2] |
-| CP3 | Runway · AI Festival 2026 | IR / mercado / producto | Ver documento | Perfil de Cristobal Valenzuela; consultado 10/12/2026 | Localizado/consultado; archivo y auditoría pendientes | [CP3] |
-| CP4 | Docusign · Q3 FY2027 financial results | IR / mercado / producto | Ver documento | 03/12/2026, ingresos, IAM, CEO | Localizado/consultado; archivo y auditoría pendientes | [CP4] |
-| CP5 | Salesforce · Executive management | IR / mercado / producto | Ver documento | Cargo de Marc Benioff; consulta 10/12/2026 | Localizado/consultado; archivo y auditoría pendientes | [CP5] |
-| CP6 | Salesforce · Quarterly results | IR / mercado / producto | Ver documento | FY2026: ingresos, EBIT GAAP %, FCF; perímetro consolidado diferente | Localizado/consultado; archivo y auditoría pendientes | [CP6] |
-| MODEL | Modelo provisional ADBE v2.0-candidate.2 | Modelo | Ver documento | Node estándar; cálculos completos y supuestos; candidato no ratificado | Localizado/consultado; archivo y auditoría pendientes | [MODEL] |
-| DATA | Modelo: registro de entradas y salidas | Modelo | Ver documento | JSON: data y calculated, precisión completa; fecha de corte 10/12/2026 | Localizado/consultado; archivo y auditoría pendientes | [DATA] |
+| F1 | Adobe · Form 10-K FY2021 | Regulatorio | Ver documento | Balance, resultados, flujos de caja y notas: deuda, intereses y depreciación de inmovilizado. Ejercicio terminado el 03/12/2021. | Archivo/auditoría pendientes | [F1] |
+| F2 | Adobe · Form 10-K FY2022 | Regulatorio | Ver documento | Estados financieros y notas, ejercicio terminado el 02/12/2022; deuda corriente y a largo plazo separadas. | Archivo/auditoría pendientes | [F2] |
+| F3 | Adobe · Form 10-K FY2023 | Regulatorio | Ver documento | Estados financieros y notas, ejercicio terminado el 01/12/2023. | Archivo/auditoría pendientes | [F3] |
+| F4 | Adobe · Form 10-K FY2024 | Regulatorio | Ver documento | Estados financieros y notas, ejercicio terminado el 29/11/2024; penalización de terminación de Figma. | Archivo/auditoría pendientes | [F4] |
+| F5 | Adobe · Form 10-K FY2025 | Regulatorio | Ver documento | Consolidated Balance Sheets, Statements of Income and Cash Flows; acciones, deuda, SBC, depreciación y amortización. Ejercicio terminado el 28/11/2025. | Archivo/auditoría pendientes | [F5] |
+| F6 | Adobe · Form 10-Q Q3 FY2026 | Regulatorio | Ver documento | Portada: acciones a 18/09/2026. Estados de Q3 y nueve meses a 28/08/2026; coste de suscripción; notas de adquisiciones, goodwill, SBC, compromisos y hechos posteriores. | Archivo/auditoría pendientes | [F6] |
+| F7 | Adobe · Resultados y guía Q3 FY2026 | IR / mercado / producto | Ver documento | Financial Targets: guía de ingresos FY2026 y Q4, y crecimiento de ARR. Los objetivos de dirección no son resultados realizados. | Archivo/auditoría pendientes | [F7] |
+| F8 | Adobe · Presentación de resultados Q3 FY2026 | IR / mercado / producto | Ver documento | Declaraciones de dirección sobre AI-first ending ARR, usuarios activos, Creative freemium y monetización. Son métricas corporativas con definiciones propias. | Archivo/auditoría pendientes | [F8] |
+| F9 | Adobe · Building the next chapter of Adobe | IR / mercado / producto | Ver documento | Mensaje del CEO de 01/12/2026: estructura de dirección, salidas, responsabilidad interina de Firefly y prioridades de producto, valor y retención. | Archivo/auditoría pendientes | [F9] |
+| F10 | Adobe · Anuncio de resultados Q4 y FY2026 | IR / mercado / producto | Ver documento | Comunicado de Adobe distribuido por Business Wire el 30/11/2026: publicación el 09/12/2026 después del cierre estadounidense. | Archivo/auditoría pendientes | [F10] |
+| G1 | Adobe · Sucesión del consejero delegado | IR / mercado / producto | Ver documento | Nombramiento de Anil Chakravarthy y transición de Shantanu Narayen a Executive Chair, efectivos el 01/12/2026. | Archivo/auditoría pendientes | [G1] |
+| G2 | Adobe · Form 8-K/A: transición e incentivos | Regulatorio | Ver documento | Item 5.02, Chief Executive Officer Transition. Condiciones de salario, bonus y equity de Chakravarthy y Narayen; incentivo extraordinario y condiciones de desempeño. | Archivo/auditoría pendientes | [G2] |
+| G3 | Adobe · Form 8-K sobre dirección financiera | Regulatorio | Ver documento | Item 5.02: salida de Daniel Durn, efectiva el 15/06/2026, y designación interina de Steven Day. | Archivo/auditoría pendientes | [G3] |
+| G4 | Adobe · Form 8-K: salida de David Wadhwani | Regulatorio | Ver documento | Transición de David Wadhwani desde Creativity & Productivity, efectiva el 27/09/2026, y función de asesor. | Archivo/auditoría pendientes | [G4] |
+| G5 | Adobe · Proxy Statement FY2026 | Regulatorio | Ver documento | Compensation Discussion and Analysis: componente TSR relativo del PSP 2023, periodo calendario 01/01/2023–31/12/2025. Beneficial Ownership, páginas 75–76: posiciones a 17/02/2026 y RSU con devengo dentro de 60 días. | Archivo/auditoría pendientes | [G5] |
+| G6 | Adobe · Resultados FY2022 y guía inicial FY2023 | IR / mercado / producto | Ver documento | Financial Targets FY2023, 15/12/2022: ingresos 19.100–19.300 MUSD; reiteración de la previsión preliminar de octubre. | Archivo/auditoría pendientes | [G6] |
+| G7 | Adobe · Resultados FY2023 y guía inicial FY2024 | IR / mercado / producto | Ver documento | Financial Targets FY2024, 13/12/2023: ingresos 21.300–21.500 MUSD. | Archivo/auditoría pendientes | [G7] |
+| G8 | Adobe · Resultados FY2024 y guía inicial FY2025 | IR / mercado / producto | Ver documento | Financial Targets FY2025, 11/12/2024: ingresos 23.300–23.550 MUSD. | Archivo/auditoría pendientes | [G8] |
+| G9 | Adobe · Cierre de la adquisición de Topaz Labs | IR / mercado / producto | Ver documento | Fecha de cierre y encaje de producto. El precio aproximado del acuerdo procede de los hechos posteriores de [F6], no de una estimación del analista. | Archivo/auditoría pendientes | [G9] |
+| C1 | Canva · All-new Affinity | IR / mercado / producto | Ver documento | Anuncio de la suite gratuita de edición de imagen, vector y maquetación; distinguir sus funciones de IA de las funciones básicas. | Archivo/auditoría pendientes | [C1] |
+| C2 | Figma · Notas oficiales de producto | IR / mercado / producto | Ver documento | Funciones de diseño, publicación y generación; entrada de 03/12/2026 relativa a distribución mediante ChatGPT. Oferta de producto, no cuota de mercado. | Archivo/auditoría pendientes | [C2] |
+| C3 | Adobe XD · Preguntas frecuentes oficiales | IR / mercado / producto | Ver documento | Estado de mantenimiento: Adobe no invierte en desarrollo continuado de nuevas funciones. | Archivo/auditoría pendientes | [C3] |
+| C4 | Blackmagic Design · DaVinci Resolve | IR / mercado / producto | Ver documento | Cobertura funcional de edición, color, efectos y audio; oferta gratuita y Studio. No se asigna cuota de mercado. | Archivo/auditoría pendientes | [C4] |
+| C5 | Google · Gemini Notebook | IR / mercado / producto | Ver documento | Evolución y cambio de nombre de NotebookLM a Gemini Notebook; trabajo asistido con documentos e información. | Archivo/auditoría pendientes | [C5] |
+| C6 | Docusign · AI Assistant y agentes para acuerdos | IR / mercado / producto | Ver documento | Anuncio corporativo: capacidad y estrategia de producto, no prueba de sustitución de Acrobat ni de retorno financiero. | Archivo/auditoría pendientes | [C6] |
+| C7 | Adobe · Condiciones y descripción de Firefly | IR / mercado / producto | Ver documento | Firefly IP Indemnification y Outputs: elegibilidad y límites contractuales de funciones y resultados. | Archivo/auditoría pendientes | [C7] |
+| C8 | Runway · Investigación y modelos | IR / mercado / producto | Ver documento | Oferta de generación y edición de vídeo. El efecto sobre Adobe se presenta como hipótesis competitiva. | Archivo/auditoría pendientes | [C8] |
+| C9 | Google · Evolución de Flow | IR / mercado / producto | Ver documento | Herramientas de generación, edición y construcción de escenas; competencia por tareas de creación audiovisual. | Archivo/auditoría pendientes | [C9] |
+| C10 | Salesforce · Novedades de marketing | IR / mercado / producto | Ver documento | Agentforce, campañas y operaciones de marketing; alcance funcional de la competencia empresarial. | Archivo/auditoría pendientes | [C10] |
+| C11 | Adobe · Gobernanza de Creative Cloud para empresas | IR / mercado / producto | Ver documento | Cobertura empresarial condicionada, incluidos determinados resultados de modelos de Google y OpenAI. Revisar elegibilidad y contrato junto con [C7]. | Archivo/auditoría pendientes | [C11] |
+| P1 | ADBE · Historial de cotizaciones | IR / mercado / producto | Ver documento | Cierre ordinario del 07/12/2026: 214,91 USD. Precio de mercado, no cotización intradía ni dato de los estados financieros. | Archivo/auditoría pendientes | [P1] |
+| P2 | ADBE · Cotizaciones de cierre por ejercicio fiscal | IR / mercado / producto | Ver documento | Fila Last Close Price FY2021–FY2025: 616,53; 341,53; 612,47; 515,93 y 320,13 USD, respectivamente. Las fechas de cierre fiscal se contrastan con los 10-K. | Archivo/auditoría pendientes | [P2] |
+| M1 | Modelo público reproducible de la revisión Adobe | Modelo | Ver documento | Python estándar: inputs observados e hipótesis separados, histórico FY2021–FY2025, proyección anual, FCF IDC, FCFF, DCF, precios de entrada y estrés. Ejecutar python3 scripts/adbe_review_math.py; salida JSON con precisión completa. | Archivo/auditoría pendientes | [M1] |
+| E26 | Adobe · 8-K Exhibit 99.1: FY2026 / Q4 | Regulatorio | Ver documento | FY2026 release (furnished, unaudited); 2026-12-09; statements of income, balance sheets and Q4 cash flows | Archivo/auditoría pendientes | [E26] |
+| R26 | Adobe · Prepared remarks Q4 FY2026 | IR / mercado / producto | Ver documento | prepared remarks, pp 15–20: shares outstanding reduction, ARR, FY27 guidance and extra week | Archivo/auditoría pendientes | [R26] |
+| IR26 | Adobe · Q4 FY2026 Financial Results | IR / mercado / producto | Ver documento | FY2026 release pp 2–7: financial targets, GAAP statements | Archivo/auditoría pendientes | [IR26] |
+| D26 | Adobe · Investor datasheet 09/12/2026 | IR / mercado / producto | Ver documento | Páginas 1 y 2: customer groups, cuenta GAAP trimestral y anual | Archivo/auditoría pendientes | [D26] |
+| P3 | Yahoo Finance · cierre de mercado ADBE 09/12/2026 | IR / mercado / producto | Ver documento | Dec 9 2026 at 16:00 EST regular close, 208.10; proveedor dinámico, requiere archivo verificable | Archivo/auditoría pendientes | [P3] |
+| CEO | Adobe · biografía Anil Chakravarthy | IR / mercado / producto | Ver documento | Trayectoria previa y puesto; consulta 10/12/2026 | Archivo/auditoría pendientes | [CEO] |
+| CP1 | Canva · Melanie Perkins | IR / mercado / producto | Ver documento | Cargo y lanzamientos; consultado 10/12/2026 | Archivo/auditoría pendientes | [CP1] |
+| CP2 | Figma · Q3 2026 financial results | IR / mercado / producto | Ver documento | 04/11/2026, ingresos, crecimiento y declaraciones CEO/CFO | Archivo/auditoría pendientes | [CP2] |
+| CP3 | Runway · AI Festival 2026 | IR / mercado / producto | Ver documento | Perfil de Cristobal Valenzuela; consultado 10/12/2026 | Archivo/auditoría pendientes | [CP3] |
+| CP4 | Docusign · Q3 FY2027 financial results | IR / mercado / producto | Ver documento | 03/12/2026, ingresos, IAM, CEO | Archivo/auditoría pendientes | [CP4] |
+| CP5 | Salesforce · Executive management | IR / mercado / producto | Ver documento | Cargo de Marc Benioff; consulta 10/12/2026 | Archivo/auditoría pendientes | [CP5] |
+| CP6 | Salesforce · Quarterly results | IR / mercado / producto | Ver documento | FY2026: ingresos, EBIT GAAP %, FCF; perímetro consolidado diferente | Archivo/auditoría pendientes | [CP6] |
+| MODEL | Modelo provisional ADBE v2.0-candidate.2 | Modelo | Ver documento | Node estándar; cálculos completos y supuestos; candidato no ratificado | Archivo/auditoría pendientes | [MODEL] |
+| DATA | Modelo: registro de entradas y salidas | Modelo | Ver documento | JSON: data y calculated, precisión completa; fecha de corte 10/12/2026 | Archivo/auditoría pendientes | [DATA] |
 Fuentes: [F1] [F2] [F3] [F4] [F5] [F6] [F7] [F8] [F9] [F10] [G1] [G2] [G3] [G4] [G5] [G6] [G7] [G8] [G9] [C1] [C2] [C3] [C4] [C5] [C6] [C7] [C8] [C9] [C10] [C11] [P1] [P2] [M1] [E26] [R26] [IR26] [D26] [P3] [CEO] [CP1] [CP2] [CP3] [CP4] [CP5] [CP6] [MODEL] [DATA].
 
 ### Conferencias de resultados
@@ -1619,3 +1625,8 @@ Fuentes: [M1] [E26] [R26] [MODEL] [DATA].
 - [MODEL] [Modelo provisional ADBE v2.0-candidate.2](https://github.com/idealab2026/laboratorio-cuantitativo/blob/midas/adbe-fy26-review-20261209/scripts/adbe_framework_candidate.mjs). Node estándar; cálculos completos y supuestos; candidato no ratificado
 - [DATA] [Modelo: registro de entradas y salidas](https://github.com/idealab2026/laboratorio-cuantitativo/blob/midas/adbe-fy26-review-20261209/research/adbe/FY26-framework-model.json). JSON: data y calculated, precisión completa; fecha de corte 10/12/2026
 - [CHARTS] [Datos y matrices para las figuras de la tesis maestra](https://github.com/idealab2026/laboratorio-cuantitativo/blob/midas/adbe-fy26-review-20261209/research/adbe/FY26-framework-figures.json). Datos de figuras y estado de preparación; no prueba de renderizado.
+- [ALPHA] [Adobe: regresiones de alfa y retornos mensuales reproducibles](https://github.com/idealab2026/laboratorio-cuantitativo/blob/midas/adbe-fy26-review-20261209/research/adbe/FY26-framework-supplement.json). alphaInput/alpha, niveles, tasas GS1M previas, OLS, residuos agregados e IC; ventana nov2021–nov2026
+- [RF] [Federal Reserve H.15 / FRED GS1M, tipo a un mes](https://fred.stlouisfed.org/data/GS1M). Observaciones mensuales nov2021–nov2026; % anual; tasa del mes anterior /1200, aproximación
+- [PRICEDATA] [Registro de fuentes y conciliación de cotizaciones ajustadas](https://github.com/idealab2026/laboratorio-cuantitativo/blob/midas/adbe-fy26-review-20261209/research/adbe/FY26-framework-supplement.json). alphaInput.sources y conventions: Digrin, Yahoo Finance, DataCedar, Stock Analysis, Inversionistas; solapamiento y cierres rechazados
+- [HIST] [Histórico financiero, capital y sensibilidad Adobe](https://github.com/idealab2026/laboratorio-cuantitativo/blob/midas/adbe-fy26-review-20261209/research/adbe/FY26-framework-supplement.json). annualInputs, historicalFinance, capitalSensitivity: 10-K FY21–25, 10-Q Q3 y 8-K Q4 FY26; cálculos
+- [SUPMODEL] [Cálculo reproducible de alfa y finanzas históricas](https://github.com/idealab2026/laboratorio-cuantitativo/blob/midas/adbe-fy26-review-20261209/scripts/adbe_framework_supplement.mjs). node scripts/adbe_framework_supplement.mjs; lee registro JSON, recalcula regresiones e histórico y comprueba resultados

@@ -1271,7 +1271,8 @@
         "F6",
         "E26",
         "MODEL",
-        "M1"
+        "M1",
+        "HIST"
       ],
       "columns": [
         "Período",
@@ -1286,14 +1287,14 @@
         "Ajustes",
         "Fuente"
       ],
-      "note": "CapEx crecimiento histórico no divulgado; mantenimiento es proxy. Falta desglosar ajustes y SBC históricos completos."
+      "note": "SBC FY21–26 completada; falta separación de mantenimiento/crecimiento real."
     },
     {
       "id": "balance_history",
       "section": "financial",
       "subsection": "5.5",
       "subsection_title": "Balance y endeudamiento",
-      "status": "partial",
+      "status": "prepared",
       "web_locator": null,
       "pdf_locator": null,
       "draft_locator": "5.5 Balance y endeudamiento",
@@ -1304,7 +1305,8 @@
         "F4",
         "F5",
         "E26",
-        "M1"
+        "M1",
+        "HIST"
       ],
       "columns": [
         "Período",
@@ -1317,7 +1319,7 @@
         "Deuda neta sobre EBITDA",
         "Fuente"
       ],
-      "note": "Pasivos de arrendamiento excluidos de EV manteniendo gasto en EBIT; faltan activos/patrimonio históricos."
+      "note": "Activos, patrimonio, caja, deuda y leases FY21–26 completos según balance; EBITDA proxy; FY26 no auditado."
     },
     {
       "id": "debt_schedule",
@@ -1356,7 +1358,8 @@
       "draft_locator": "5.6 ROIC y tasa de reinversión",
       "source_refs": [
         "F5",
-        "E26"
+        "E26",
+        "HIST"
       ],
       "columns": [
         "Período",
@@ -1369,7 +1372,7 @@
         "Definición y ajustes",
         "Fuente"
       ],
-      "note": "ROIC histórico e incremental homogéneos pendientes, no dibujar tendencia."
+      "note": "Serie FY21–26 NOPAT/capital medio; delta capital proxy de reinversión, incremental solo con delta positivo; falta capitalizar I+D y medir reinversión económica."
     },
     {
       "id": "working_capital",
@@ -1416,7 +1419,8 @@
         "F5",
         "E26",
         "F6",
-        "R26"
+        "R26",
+        "HIST"
       ],
       "columns": [
         "Período",
@@ -1430,7 +1434,7 @@
         "FCF por acción",
         "Fuente"
       ],
-      "note": "Emisión real y acciones spot exactas pendientes. FCF/acción usa media diluida."
+      "note": "SBC/recompras brutas FY21–26; spot FY26 y acciones emitidas exactas pendientes."
     },
     {
       "id": "accounting_flags",
@@ -1656,7 +1660,8 @@
         "F5",
         "F6",
         "E26",
-        "M1"
+        "M1",
+        "HIST"
       ],
       "columns": [
         "Período",
@@ -1670,7 +1675,7 @@
         "Variación de caja",
         "Fuente"
       ],
-      "note": "Conciliación parcial de usos; falta estado anual completo, cinco ejercicios y emisión real."
+      "note": "Seis ejercicios de flujo de caja, M&A, recompras, settlement, deuda y residual conciliados; CapEx crecimiento y gross settlement Q4 N/D."
     },
     {
       "id": "acquisition_returns",
@@ -2187,7 +2192,8 @@
       "draft_locator": "9.10 Análisis de sensibilidad",
       "source_refs": [
         "MODEL",
-        "DATA"
+        "DATA",
+        "HIST"
       ],
       "columns": [
         "Escenario",
@@ -2198,19 +2204,22 @@
         "Precio o CAGR resultante",
         "Supuestos fijos"
       ],
-      "note": "Registros sin redondear conservados; falta rejilla conjunta explícita flujo×múltiplo y tornado de variables."
+      "note": "Rejilla central flujo×múltiplo y autorización adicional; tornado y rangos paramétricos conjuntos pendientes de revisión."
     },
     {
       "id": "alpha_history",
       "section": "valuation",
       "subsection": "9.11",
       "subsection_title": "Alfa histórico y rentabilidad relativa",
-      "status": "missing",
+      "status": "partial",
       "web_locator": null,
       "pdf_locator": null,
       "draft_locator": "9.11 Alfa histórico y rentabilidad relativa",
       "source_refs": [
-        "P2"
+        "P2",
+        "ALPHA",
+        "RF",
+        "PRICEDATA"
       ],
       "columns": [
         "Ventana y frecuencia",
@@ -2226,7 +2235,7 @@
         "Intervalo de confianza del alfa",
         "Fuente"
       ],
-      "note": "No acreditado; no regresión realizada."
+      "note": "60 retornos totales aproximados, OLS frente a SPY e IGV; 25 ventanas móviles. RF aproximada, auditoría independiente de observaciones pendiente."
     },
     {
       "id": "alpha_thesis",
@@ -2795,12 +2804,19 @@
       "section": "financial",
       "subsection": "5.6",
       "subsection_title": "ROIC y tasa de reinversión",
-      "status": "missing",
+      "status": "data_prepared_render_pending",
       "web_locator": null,
       "pdf_locator": null,
       "draft_locator": "5.6 ROIC y tasa de reinversión",
-      "source_refs": [],
-      "note": "No elaborado; evidencia insuficiente."
+      "source_refs": [
+        "HIST",
+        "F1",
+        "F2",
+        "F3",
+        "F5",
+        "E26"
+      ],
+      "note": "ROIC proxy y reinversión contable, N/M si Δcapital no positivo; paneles separados."
     },
     {
       "id": "per_share",
@@ -3034,32 +3050,39 @@
       "section": "valuation",
       "subsection": "9.11",
       "subsection_title": "Alfa histórico y rentabilidad relativa",
-      "status": "missing",
+      "status": "data_prepared_render_pending",
       "web_locator": null,
       "pdf_locator": null,
       "draft_locator": "9.11 Alfa histórico y rentabilidad relativa",
-      "source_refs": [],
-      "note": "No elaborado; evidencia insuficiente."
+      "source_refs": [
+        "ALPHA",
+        "PRICEDATA"
+      ],
+      "note": "Niveles ajustados en USD base 100 nov21; 60 meses."
     },
     {
       "id": "rolling_alpha_beta",
       "section": "valuation",
       "subsection": "9.11",
       "subsection_title": "Alfa histórico y rentabilidad relativa",
-      "status": "missing",
+      "status": "data_prepared_render_pending",
       "web_locator": null,
       "pdf_locator": null,
       "draft_locator": "9.11 Alfa histórico y rentabilidad relativa",
-      "source_refs": [],
-      "note": "No elaborado; evidencia insuficiente."
+      "source_refs": [
+        "ALPHA",
+        "RF"
+      ],
+      "note": "Ventana 36 meses, 25 estimaciones; alfa y beta en paneles separados, IC convencional."
     }
   ],
   "limitations": [
     "No aprobación independiente.",
     "Originales FY26 no archivados ni 10-K FY26 publicado.",
-    "ROIC y múltiplos de pares, alfa histórico, cuotas y TAM incompletos.",
     "Los datos gráficos no equivalen a figuras renderizadas.",
     "No hay verificación web/PDF ni promoción a producción.",
-    "Registro de sensibilidad muestra valores numéricos explícitos; el JSON conserva todos los decimales y rangos."
+    "Registro de sensibilidad muestra valores numéricos explícitos; el JSON conserva todos los decimales y rangos.",
+    "ROIC proxy y alfa Jensen calculados; falta auditarlos independientemente, calibrar comparables/TAM y retorno incremental económico.",
+    "Las 30 familias gráficas tienen datos/matrices preliminares, no figuras verificadas."
   ]
 }
