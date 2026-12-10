@@ -41,7 +41,8 @@
     "2026-12-03": 105866.52717185003,
     "2026-12-04": 106146.64509988886,
     "2026-12-07": 105908.67787384408,
-    "2026-12-08": 105917.61754133184
+    "2026-12-08": 105917.61754133184,
+    "2026-12-09": 105875.34850259087
   },
   "equity_provenance": {
     "2026-10-29": {
@@ -102,6 +103,16 @@
         "snapshot_sha256": "364b1f69fa02bbaa5384c2bbaec7b46285da319f6f44f4a79e779aef1de71669"
       },
       "recorded_at_utc": "2026-12-03T14:29:03+00:00",
+      "trades_executed": 0
+    },
+    "2026-12-09": {
+      "kind": "inactive_holding_mark_only",
+      "quote_identity": {
+        "effective_sha256": "21efcc64c95f776e06fa97723ac0099a02f58bdedad636735ea1bff70290bed7",
+        "session": "2026-12-09",
+        "snapshot_sha256": "21efcc64c95f776e06fa97723ac0099a02f58bdedad636735ea1bff70290bed7"
+      },
+      "recorded_at_utc": "2026-12-10T16:29:43+00:00",
       "trades_executed": 0
     }
   },
@@ -210,16 +221,17 @@
     "2026-11-02",
     "2026-11-03",
     "2026-12-01",
-    "2026-12-02"
+    "2026-12-02",
+    "2026-12-09"
   ],
   "initial_capital": 100000.0,
-  "last_session": "2026-12-08",
+  "last_session": "2026-12-09",
   "model": "next_open_raw_ohlc_v1",
   "outage_control": {
-    "first_trading_session": "2026-12-03",
+    "first_trading_session": "2026-12-11",
     "policy": "retain_holdings_no_outage_fills_resume_at_future_open",
-    "previous_last_session": "2026-11-30",
-    "registered_at_utc": "2026-12-03T14:29:03+00:00"
+    "previous_last_session": "2026-12-08",
+    "registered_at_utc": "2026-12-10T16:29:43+00:00"
   },
   "outage_events": [
     {
@@ -334,6 +346,18 @@
       "reason": "daily_extreme_not_a_causal_fill",
       "ticker": "NDAQ",
       "type": "unexecuted_intraday_level"
+    },
+    {
+      "date": "2026-12-09",
+      "expired_unfilled_orders": {
+        "buys": {},
+        "sells": []
+      },
+      "recorded_at_utc": "2026-12-10T16:29:43+00:00",
+      "sessions": [
+        "2026-12-09"
+      ],
+      "type": "outage_valuations_reconciled_no_trades"
     }
   ],
   "pending": {
