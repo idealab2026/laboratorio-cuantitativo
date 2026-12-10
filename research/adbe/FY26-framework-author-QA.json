@@ -1,0 +1,71 @@
+{
+  "candidate": "ADBE v2.0-candidate.2 / framework 2026-12-08.3",
+  "cutoff": "2026-12-10",
+  "scope": "Adobe only, author controls; not independent gates",
+  "headBeforeQA": "6fd57d59f21653da2b8af530312dbdaa7340c587",
+  "chapters": 13,
+  "subsections": 99,
+  "sourceChars": 179120,
+  "sourceLimit": 180000,
+  "tables": {
+    "partial": 48,
+    "prepared": 19,
+    "missing": 2
+  },
+  "charts": {
+    "data_prepared_render_pending": 27,
+    "missing": 3
+  },
+  "checks": [
+    {
+      "name": "Bear",
+      "price": 171.7272031179157,
+      "cagr": -0.037693535428937164,
+      "p15": 85.37877020807164,
+      "priceIdentity": true,
+      "bridgeIdentity": true
+    },
+    {
+      "name": "Central",
+      "price": 318.0645277402806,
+      "cagr": 0.08855062464659325,
+      "p15": 158.13428351610506,
+      "priceIdentity": true,
+      "bridgeIdentity": true
+    },
+    {
+      "name": "Bull",
+      "price": 488.5046696955468,
+      "cagr": 0.18609459780741688,
+      "p15": 242.8731568572014,
+      "priceIdentity": true,
+      "bridgeIdentity": true
+    },
+    {
+      "name": "Extraordinario",
+      "price": 686.7819296348708,
+      "cagr": 0.2697240797975007,
+      "p15": 341.4519976377249,
+      "priceIdentity": true,
+      "bridgeIdentity": true
+    }
+  ],
+  "officialMain": {
+    "classification": "ESPERAR · VALORACIÓN BAJO REVISIÓN",
+    "lastReview": "2026-12-08",
+    "valuationPresentation": "historical_under_review"
+  },
+  "gates": {
+    "G01": "Pendiente: 10-K FY26 y Q&A, originales Drive no archivados, verificar precio exacto y acciones spot",
+    "G02": "Pendiente: TAM, cuotas, comparables y biografías/incentivos incompletos",
+    "G03": "Pendiente: revisar hipótesis y calibración de recompras, riesgo y WACC; modelo y puentes disponibles",
+    "G04": "Pendiente: red team independiente, alfa, pruebas de deterioro y sensibilidades conjuntas",
+    "G05": "Pendiente: 30 familias gráficas, renderer y paridad visual web/PDF, revisión independiente y promoción"
+  },
+  "notes": [
+    "La previa automatización creó el primer candidato de PR256; no se promovió. El candidato v2.0.2 lo sustituye como trabajo en curso, no como valoración oficial.",
+    "Se conserva el documento público anterior y no se modifica main.",
+    "El reporte contiene 13 capítulos y 99 encabezados, no prueba de cobertura completa. 19 tablas preparadas sin ratificar, 48 parciales, 2 sin dato; 27 figuras con datos/matrices, 3 sin serie; ninguna figura nueva comprobada en web/PDF.",
+    "No se descargaron originales debido a acceso de red/archivado no disponible. No se generó PDF separado ni se afirma paridad. La futura impresión debe utilizar exactamente el renderer web."
+  ]
+}

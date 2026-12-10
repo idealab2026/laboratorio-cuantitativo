@@ -1,3 +1,5 @@
+> **ANTECEDENTE ARCHIVADO (09/12/2026).** Sustituido como candidato de trabajo por [tesis maestra FY26 v2.0.2](../research/adbe/FY26-framework-report.md), bajo marco 2026-12-08.3. No utilizar los objetivos de este antecedente como valoración vigente.
+
 # ADBE — revisión de resultados FY2026, 9 diciembre 2026
 Candidato provisional posterior a v1.4 (08/12/2026). No sustituye la ratificación histórica ni constituye nueva aprobación. Solo Adobe. Moneda USD; importes financieros en millones.
  
