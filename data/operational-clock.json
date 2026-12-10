@@ -1,29 +1,29 @@
 {
-  "checked_at_utc": "2026-12-10T14:34:20.714238Z",
+  "checked_at_utc": "2026-12-10T14:38:09.114325Z",
   "gs_lanes": {
     "GS-01": {
       "fills": 12,
-      "status": "settled_native_paper"
+      "status": "already_settled"
     },
     "GS-02": {
       "fills": 17,
-      "status": "settled_native_paper"
+      "status": "already_settled"
     },
     "GS-03": {
       "fills": 12,
-      "status": "settled_native_paper"
+      "status": "already_settled"
     },
     "GS-04": {
       "fills": 8,
-      "status": "settled_native_paper"
+      "status": "already_settled"
     },
     "GS-05": {
       "fills": 13,
-      "status": "settled_native_paper"
+      "status": "already_settled"
     },
     "GS-SPY": {
       "fills": 1,
-      "status": "settled_native_paper"
+      "status": "already_settled"
     }
   },
   "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
@@ -35,13 +35,14 @@
   "quote_budget": {
     "hard_symbol_limit": 250,
     "missing_symbols": [
+      "BF-B",
       "ERIE"
     ],
-    "observed_symbols": 97,
+    "observed_symbols": 43,
     "omitted_algorithm_lanes": {},
-    "requested_symbols": 98
+    "requested_symbols": 45
   },
-  "run_id": 48557093638,
+  "run_id": 48569774065,
   "schema": "midas.operational_clock.v1",
   "session": "2026-12-10",
   "settlement": "native_forward_010_through_027_037_through_044",
@@ -170,7 +171,7 @@
           "recorded_at_utc": "2026-12-10T14:34:20.714238Z"
         }
       ],
-      "native_settlement": "settled_native_paper",
+      "native_settlement": "already_settled",
       "observed": 5,
       "opening_quote_isolation": {
         "checked_at_utc": "2026-12-10T14:34:20.714238Z",
