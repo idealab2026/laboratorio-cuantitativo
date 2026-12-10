@@ -938,7 +938,11 @@
         "CP6",
         "CP7",
         "CP8",
-        "PEERS"
+        "PEERS",
+        "TTM",
+        "FIGQ3",
+        "DOC26",
+        "CRMQ3"
       ],
       "columns": [
         "Empresa o ticker",
@@ -954,7 +958,7 @@
         "Período",
         "Fuente"
       ],
-      "note": "Últimos trimestres: ingresos, EBIT GAAP, FCF, SBC y ratios; ROIC y múltiplos TTM, precio/acciones spot pendientes."
+      "note": "TTM reconstruido con Q4+9M y precios comunes, ROIC promedio de capital; FIG N/M. Precio de planes/SAM y exactitud de spot pendientes."
     },
     {
       "id": "market_share",
@@ -1585,7 +1589,9 @@
       "draft_locator": "6.4 Remuneración e incentivos",
       "source_refs": [
         "G2",
-        "G5"
+        "G5",
+        "FIGQ3",
+        "TTM"
       ],
       "columns": [
         "Empresa",
@@ -1599,7 +1605,7 @@
         "Vesting",
         "Fuente"
       ],
-      "note": "Falta proxy comparado, pagos efectivos y equity ejecutado."
+      "note": "SCT FY25 de los cinco NEO conciliado; premio y RSU contingentes de Figma. Proxies de otros pares y cobros efectivos pendientes."
     },
     {
       "id": "ownership_governance",
@@ -1611,7 +1617,8 @@
       "pdf_locator": null,
       "draft_locator": "6.5 Skin in the game y estructura accionarial",
       "source_refs": [
-        "G5"
+        "G5",
+        "TTM"
       ],
       "columns": [
         "Titular",
@@ -1623,7 +1630,7 @@
         "Fecha",
         "Fuente"
       ],
-      "note": "No calcular % con denominador de fecha distinta; faltan otros titulares y votos."
+      "note": "Denominador proxy 17/02/26; posiciones fechadas Vanguard/BlackRock y dos ejecutivos; no extrapolar actualidad; otros pares pendientes."
     },
     {
       "id": "guidance_record",
@@ -1644,7 +1651,9 @@
         "F7",
         "E26",
         "R26",
-        "IR26"
+        "IR26",
+        "G10",
+        "TTM"
       ],
       "columns": [
         "Fecha del anuncio",
@@ -1656,7 +1665,7 @@
         "Desviación",
         "Fuente"
       ],
-      "note": "Falta FY22 e inicial FY26; no se confunden guía revisada con inicial."
+      "note": "Guía inicial FY26 y revisión conciliadas; efecto Semrush no separado; guía inicial FY22 pendiente."
     },
     {
       "id": "capital_allocation",
@@ -2024,7 +2033,7 @@
       "section": "valuation",
       "subsection": "9.4",
       "subsection_title": "Análisis histórico de múltiplos",
-      "status": "partial",
+      "status": "prepared",
       "web_locator": null,
       "pdf_locator": null,
       "draft_locator": "9.4 Análisis histórico de múltiplos",
@@ -2039,7 +2048,15 @@
         "E26",
         "F6",
         "P3",
-        "MODEL"
+        "MODEL",
+        "TTM",
+        "P4",
+        "PFIG",
+        "PDOC",
+        "PCRM",
+        "FIGQ3",
+        "CP7",
+        "CRMQ3"
       ],
       "columns": [
         "Empresa",
@@ -2057,7 +2074,7 @@
         "EV/FCF",
         "Fuente"
       ],
-      "note": "BPA anual FY21–26 verificado; pares pendientes."
+      "note": "Histórico IDC y TTM con EV/EBIT, P/FCF y P/(FCF−SBC); definiciones separadas y spot proxy ADBE."
     },
     {
       "id": "multiple_valuation",
@@ -2322,7 +2339,9 @@
         "ALPHA",
         "SUPMODEL",
         "HIST",
-        "PEERS"
+        "PEERS",
+        "TTM",
+        "TTMMODEL"
       ],
       "columns": [
         "ID",
@@ -2333,7 +2352,7 @@
         "Unidad",
         "Resultado reproducido"
       ],
-      "note": "Alfa y ROIC reproducibles; validación externa y auditoría integral pendientes."
+      "note": "TTM, ROIC, CAPM y DCF recalculables; inventario integral y auditoría pendientes."
     },
     {
       "id": "assumption_register",
@@ -2350,7 +2369,11 @@
         "R26",
         "E26",
         "F6",
-        "M1"
+        "M1",
+        "ERP26",
+        "RF10",
+        "ALPHA",
+        "TTM"
       ],
       "columns": [
         "ID",
@@ -2361,7 +2384,7 @@
         "Sensibilidad",
         "Juicio"
       ],
-      "note": "Variables materiales explícitas; falta calibrar rangos con evidencia independiente."
+      "note": "Contraste CAPM con beta SPY provisional y Rf/ERP 01/12; Kd cupón histórico y sensibilidad marginal 6%. Otros rangos y auditoría pendientes."
     },
     {
       "id": "calculation_reconciliation",
@@ -2545,7 +2568,24 @@
         "CP9",
         "CP10",
         "H1",
-        "PEERS"
+        "PEERS",
+        "P4",
+        "PFIG",
+        "PDOC",
+        "PCRM",
+        "FIG25",
+        "FIGQ3",
+        "FIGQ325",
+        "DOC26",
+        "DOCQ325",
+        "CRM26",
+        "CRMQ3",
+        "CRMQ325",
+        "ERP26",
+        "RF10",
+        "G10",
+        "TTM",
+        "TTMMODEL"
       ],
       "columns": [
         "ID",
@@ -2556,7 +2596,7 @@
         "Estado de revisión",
         "Enlace"
       ],
-      "note": "Índice sincronizado con evidencia; archivo de originales y auditoría pendientes."
+      "note": "Índice completo de fuentes; localizadores exactos en evidence_sources; archivo y auditoría de originales pendientes."
     },
     {
       "id": "event_calendar",
@@ -2995,9 +3035,10 @@
       "source_refs": [
         "P2",
         "M1",
-        "MODEL"
+        "MODEL",
+        "TTM"
       ],
-      "note": "Múltiplos de pares pendientes."
+      "note": "Histórico ADBE IDC y panel independiente TTM EV/EBIT, P/FCF, P/(FCF−SBC); no mezclar denominadores, FIG N/M."
     },
     {
       "id": "scenario_targets",
@@ -3070,7 +3111,10 @@
       "draft_locator": "9.10 Análisis de sensibilidad",
       "source_refs": [
         "MODEL",
-        "DATA"
+        "DATA",
+        "TTM",
+        "ERP26",
+        "RF10"
       ],
       "note": "Datos para sensibilidad; visual de rejilla/tornado pendiente."
     },
@@ -3114,6 +3158,7 @@
     "ROIC proxy y alfa Jensen calculados; falta auditarlos independientemente, calibrar comparables/TAM y retorno incremental económico.",
     "Las 30 familias gráficas tienen datos/matrices preliminares, no figuras verificadas.",
     "TAM de dirección 2024 incorporado; no equivale a mercado actual. SAM/SOM/cuotas pendientes.",
-    "Comparativa trimestral GAAP/FCF/SBC completada para ADBE, FIG, DOCU y CRM; múltiplos TTM/ROIC comparables e incentivos de pares pendientes."
+    "Comparables TTM reconstruidos, ROIC contable normalizado y EV/EBIT/P/FCF; no calibración directa IDC; auditoría independiente pendiente.",
+    "CAPM diagnóstico añadido; DCF y valoración objetivo existentes no alterados. Faltan proxies completos de competidores y precios/productos homogéneos."
   ]
 }

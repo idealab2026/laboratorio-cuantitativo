@@ -60,7 +60,7 @@ Dos lecturas no intercambiables: el mapa de clientes a productos es funcional y 
 | Servicios y otros | Ingresos consolidados | Flujo reconocido | 438 | MUSD | FY26 | [E26] | Sin doble conteo |
 Fuentes: [F5] [F9] [R26] [E26].
 #### Diagrama Sankey del modelo de negocio: clientes, productos, segmentos y monetización
-Datos o matriz preparados en [CHARTS], aún no renderizados ni comprobados en web/PDF. Mapa funcional no cuantitativo; segundo tramo monetario exacto.
+Datos en [CHARTS]; render y paridad pendientes. Mapa funcional no cuantitativo; segundo tramo monetario exacto.
 
 ### Historia y evolución de la compañía
 La transición a suscripción convirtió ventas de licencias en ingresos recurrentes. Las compras recientes buscan ampliar edición, generación y marketing; el retorno incremental debe acreditarse por separado.
@@ -141,7 +141,7 @@ FY26 no inferido; pendiente 10-K. Falta FY21–22.
 | 2025 | APAC | 3360 | 14,14 % | 9,80 % | [F5] |
 Fuentes: [F5].
 #### Distribución de ingresos por segmentos y geografías
-Datos o matriz preparados en [CHARTS], aún no renderizados ni comprobados en web/PDF. Paneles no encadenados.
+Datos en [CHARTS]; render y paridad pendientes. Paneles no encadenados.
 
 ### Business Model Canvas
 El Canvas distingue recursos propios y terceros; el valor se captura cuando el ahorro de tiempo se convierte en retención, precio o consumo rentable.
@@ -160,7 +160,7 @@ Juicio analítico conectado a evidencia.
 | Costes | Personal, comercial, infraestructura, amortización | [E26] | SBC, cómputo y reinversión económica |
 Fuentes: [F5] [F6] [F9] [C7] [C11] [E26] [R26].
 #### Business Model Canvas — nueve bloques
-Datos o matriz preparados en [CHARTS], aún no renderizados ni comprobados en web/PDF. Nueve bloques, sin puntuaciones.
+Datos en [CHARTS]; render y paridad pendientes. Nueve bloques, sin puntuaciones.
 
 ### Canvas — Alianzas y socios clave
 Modelos de terceros, ecosistema de extensiones, distribución empresarial. Implicación: Amplía alcance, dependencia de interfaz y coste. [C11] [F9]
@@ -222,7 +222,7 @@ No se cuantifican elasticidades ni impactos regulatorios sin evidencia.
 | Legal | Copyright y condiciones de indemnización; acuerdo cancelación | Contenido y suscripciones | Responsabilidad contractual y cumplimiento | Continuo | Costes, retención | [C7] [C11] [F6] |
 Fuentes: [F5] [R26] [F6] [C1] [C2] [C7] [C8] [C11].
 #### Matriz PESTEL — seis dimensiones y efectos materiales
-Datos o matriz preparados en [CHARTS], aún no renderizados ni comprobados en web/PDF. Factores y mecanismo.
+Datos en [CHARTS]; render y paridad pendientes. Factores y mecanismo.
 
 ### Tamaño de mercado: TAM, SAM y SOM
 Adobe estimó en Summit 2024 un TAM agregado de 205 a 293 BUSD entre 2024 y 2027, no ventas capturadas ni medición vigente. [TAM24] [TAMCHK]
@@ -272,7 +272,7 @@ Intensidad cualitativa y causal, no rating.
 | Proveedores | Modelos, infraestructura cloud, distribución | Modelos de terceros e inferencia | Material; condiciones no públicas | Coste variable y dependencia | [F6] [C11] |
 Fuentes: [C1] [C2] [C4] [C5] [C8] [C9] [C10] [C11] [F6] [R26].
 #### Diagrama de las cinco fuerzas de Porter
-Datos o matriz preparados en [CHARTS], aún no renderizados ni comprobados en web/PDF. Matriz cualitativa.
+Datos en [CHARTS]; render y paridad pendientes. Matriz cualitativa.
 
 ### Análisis individualizado de competidores
 Comparación por trabajo realizado, no por una única etiqueta sectorial.
@@ -288,17 +288,17 @@ La protección comercial de Firefly debe leerse por contrato, función y canal. 
 La defensa más sólida sería que Adobe conserve el proceso completo y cobre por el ahorro obtenido. El riesgo más serio sería que se convierta en una herramienta de ejecución sustituible, detrás de interfaces que controlan otros. Ninguno de estos extremos está demostrado por una demostración de producto.
 Comparación financiera: últimos trimestres publicados, cierres no coincidentes; unidades MUSD. No anualizar caja estacional. Rivales privados sin cuentas verificadas.
 #### Comparativa de competidores
-Ratios trimestrales GAAP y FCF de caja; ROIC y múltiplos de pares pendientes de TTM y balances homogéneos.
+Ratios trimestrales GAAP/FCF. Comparación TTM con ROIC y múltiplos en 9.4 [TTM].
 | Empresa o ticker | Mercado y segmento | Productos y canales | Precio comparable | Ingresos | Crecimiento | Margen EBIT | FCF | ROIC | EV y múltiplos | Período | Fuente |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | ADBE | Creatividad, productividad, CXO | Creative Cloud, Acrobat, Firefly, AEP | N/D homogéneo | 6866,00 | 10,85 % | 35,22 % | 2752,00 | 62,47 % anual proxy (5.6) | 10,21× IDC FY26 (9.5) | Q4 FY26; 2026-11-27 | [E26] [D26] |
 | Canva / Affinity | Diseño | Web, suite Affinity | Oferta gratuita Affinity; tiers IA distintos | N/D | N/D | N/D | N/D | N/D | N/D | 10/12/26 | [C1] [CP1] |
-| FIG | Diseño colaborativo | Figma y AI / créditos | N/D | 391,42 | 42,76 % | -30,44 % | 41,51 | N/D | N/D | Q3 2026; 2026-09-30 | [CP2] |
+| FIG | Diseño colaborativo | Figma y AI / créditos | N/D | 391,42 | 42,76 % | -30,44 % | 41,51 | N/M capital medio negativo | N/M EV/EBIT TTM | Q3 2026; 2026-09-30 | [CP2] [TTM] |
 | Blackmagic Design | Vídeo | DaVinci Resolve gratuito y Studio | Oferta gratis y licencia; precio local no conciliado | N/D | N/D | N/D | N/D | N/D | N/D | 10/12/26 | [C4] |
 | Runway | Generación audiovisual | Modelos y flujo generativo | N/D | N/D | N/D | N/D | N/D | N/D | N/D | 2026 | [C8] [CP3] |
 | Alphabet / Google | Vídeo, documentos y asistentes | Flow, Gemini Notebook; integración | N/D | N/D | N/D | N/D | N/D | N/D | N/D | 2026 | [C5] [C9] |
-| DOCU | Acuerdos | IAM y firma | N/D | 896,91 | 9,60 % | 15,56 % | 330,70 | N/D | N/D | Q3 FY27; 2026-10-31 | [CP4] [CP7] |
-| CRM | Marketing/CRM enterprise | Agentforce, aplicaciones | N/D | 11630,00 | 13,36 % | 22,85 % | 1466,00 | N/D | N/D | Q3 FY27; 2026-10-31 | [CP8] |
+| DOCU | Acuerdos | IAM y firma | N/D | 896,91 | 9,60 % | 15,56 % | 330,70 | 34,88 % TTM proxy | 32,55× EV/EBIT TTM | Q3 FY27; 2026-10-31 | [CP4] [CP7] [TTM] |
+| CRM | Marketing/CRM enterprise | Agentforce, aplicaciones | N/D | 11630,00 | 13,36 % | 22,85 % | 1466,00 | 11,04 % TTM proxy | 18,59× EV/EBIT TTM | Q3 FY27; 2026-10-31 | [CP8] [TTM] |
 Fuentes: [E26] [MODEL] [C1] [C4] [C5] [C8] [C9] [CP1] [CP2] [CP3] [CP4] [CP5] [CP6] [CP7] [CP8] [PEERS].
 
 Contraste de calidad de caja: FCF = CFO − CapEx. SBC/ventas y (FCF − SBC)/ventas son sensibilidades de coste económico, no caja efectiva ni medida de dilución.
@@ -323,7 +323,7 @@ No se asignan cuotas.
 | Docusign / Salesforce | Documentos y marketing empresarial | 2026 | Alternativas en contratos y campañas | N/D | Posición cualitativa | [CP4] [CP6] |
 Fuentes: [F5] [C1] [CP2] [C4] [C8] [C9] [CP4] [CP6].
 #### Cuotas de mercado y comparativa de competidores
-Datos o matriz preparados en [CHARTS], aún no renderizados ni comprobados en web/PDF. Posición cualitativa; no barras de cuotas inventadas.
+Datos en [CHARTS]; render y paridad pendientes. Posición cualitativa; no barras de cuotas inventadas.
 
 4. ANÁLISIS INTERNO
 ### Capacidades comerciales
@@ -385,7 +385,7 @@ Juicio comparado; faltan KPIs homogéneos de erosión.
 | Escala de producto | I+D y suite integrada | Adobe | Especialistas | Amplia cobertura, no coste unitario acreditado | Cómputo aumenta coste variable | Coste de suscripción supera crecimiento | [E26] [F6] |
 Fuentes: [F5] [F6] [F9] [E26] [C1] [C2] [C4] [C7] [C10] [C11].
 #### Mapa comparativo de ventajas competitivas (MOAT)
-Datos o matriz preparados en [CHARTS], aún no renderizados ni comprobados en web/PDF. Matriz cualitativa sin ratings.
+Datos en [CHARTS]; render y paridad pendientes. Matriz cualitativa sin ratings.
 
 ### Escalabilidad y poder de fijación de precios
 La venta de software se beneficia de escala, pero el coste de suscripción pasó de 2.027/22.904 = 8,85 % a 2.440/25.871 = 9,43 %. No se puede inferir elasticidad precio/volumen de esta correlación. [E26]
@@ -411,7 +411,7 @@ Juicio analítico explícito.
 | PDF y gobernanza | Sí | Parcial | Estándar abierto, no exclusividad | Productos y administración | Ventaja de proceso, no de propiedad del formato | [F5] [C6] |
 Fuentes: [F5] [F9] [E26] [G2] [C2] [C4] [C6] [C7] [C11].
 #### Matriz VRIO de recursos y capacidades
-Datos o matriz preparados en [CHARTS], aún no renderizados ni comprobados en web/PDF. Matriz V/R/I/O.
+Datos en [CHARTS]; render y paridad pendientes. Matriz V/R/I/O.
 
 5. ANÁLISIS ECONÓMICO-FINANCIERO
 ### Diagrama Sankey de la cuenta de resultados
@@ -436,7 +436,7 @@ Flujos conciliados; subtotales no se suman entre sí.
 | Beneficio neto | 7293 | + | 27,37 % | FY26 | MUSD | [E26] |
 Fuentes: [E26].
 #### Diagrama Sankey de la cuenta de resultados
-Datos o matriz preparados en [CHARTS], aún no renderizados ni comprobados en web/PDF. Todos los anchos monetarios; resultado no operativo neto negativo.
+Datos en [CHARTS]; render y paridad pendientes. Todos los anchos monetarios; resultado no operativo neto negativo.
 
 ### Evolución histórica de ingresos y beneficios
 Ingresos FY26 crecieron 12,09 %, frente a una caída del margen EBIT de 1,24 puntos. En Q4 los ingresos fueron 6.866 frente a 6.194 MUSD, +10,85 %, con EBIT 2.418 frente a 2.261 MUSD. La comparación anual FY24 incluye el coste de Figma. [E26] [D26] [F4]
@@ -460,7 +460,7 @@ Cuenta anual GAAP FY21–26 conciliada (F2 p.54, F5 p.48, E26); EBITDA trimestra
 | Q4 FY2026 | 6866 | 10,85 % | 813 | 6053 | N/D | N/D | 2418 | -42 | 511 | 1865 | [D26] |
 Fuentes: [F2] [F5] [E26] [D26] [M1].
 #### Evolución de ingresos y crecimiento interanual
-Datos o matriz preparados en [CHARTS], aún no renderizados ni comprobados en web/PDF. Paneles anual y trimestral.
+Datos en [CHARTS]; render y paridad pendientes. Paneles anual y trimestral.
 
 ### Estructura de costes y márgenes
 El margen EBIT FY2026 es 35,39 % frente a 36,63 % en FY25. No se atribuye toda la caída a IA: mezcla, adquisiciones, gastos comerciales y G&A también intervienen. Q4 coste de suscripción / ingresos de suscripción = 681/6.675 = 10,20 % frente a 522/5.989 = 8,72 %. [E26]
@@ -476,7 +476,7 @@ Otros = amortización opex y, FY24, penalización Figma de 1.000 MUSD. EBITDA pr
 | 2026 | 88,91 % | 38,43 % proxy | 35,39 % | 27,37 % | 4829 (18,13 %) | 7309 (27,43 %) | 1971 (7,40 %) | 150 (0,56 %) | [E26] [F6] |
 Fuentes: [F2] [F5] [E26] [M1].
 #### Evolución de beneficios y márgenes bruto, EBITDA, EBIT y neto
-Datos o matriz preparados en [CHARTS], aún no renderizados ni comprobados en web/PDF. Separar beneficios y márgenes; N/D no se interpola.
+Datos en [CHARTS]; render y paridad pendientes. Separar beneficios y márgenes; N/D no se interpola.
 
 ### Generación de flujo de caja libre
 CFO FY26 = 7.646 + 2.802 = 10.448; CapEx = 180 + 50 = 230; cash FCF = 10.218. SBC = 1.582 + 520 = 2.102. La medida orientativa después de SBC es 8.116 MUSD, no GAAP ni IDC. La remuneración en acciones ya está incluida en EBIT. El modelo añade SBC exclusivamente para conciliar caja y registra emisión aproximada. [F6] [E26] [MODEL]
@@ -492,7 +492,7 @@ CapEx crecimiento histórico no divulgado; mantenimiento es proxy. SBC de flujo 
 | FY26 | 10448 | 230 | 239,78 proxy | N/D | 10218 | 7846,06 | 7924,06 | 2102 | Interés normalizado 100; WC normalizado 0; otros CFO +243 | [E26] [F6] [MODEL] |
 Fuentes: [F1] [F2] [F3] [F4] [F5] [F6] [E26] [MODEL] [M1].
 #### Flujo operativo, CapEx, FCF de caja y FCF normalizado
-Datos o matriz preparados en [CHARTS], aún no renderizados ni comprobados en web/PDF. FCF de caja, IDC y FCFF no son equivalentes.
+Datos en [CHARTS]; render y paridad pendientes. FCF de caja, IDC y FCFF no son equivalentes.
 
 ### Balance y endeudamiento
 Deuda contable 6.092 MUSD, caja e inversiones líquidas 5.947: deuda neta 145. Principal sénior Q3 = 6.150, frente a valor contable FY26 6.092; diferencia 58 MUSD, no una emisión nueva. El escenario asume calendario a la par Q3 sin cambios tras Q4, sin refinanciación, pese a intención comunicada de refinanciar parte del vencimiento. Verificar con 10-K FY26. [F6] [E26] [MODEL]
@@ -522,7 +522,7 @@ Calendario de bonos a fecha Q3; faltan importes contractuales actualizados de ho
 | Hosting y centros de datos | 6.821 al cierre FY25 | USD | N/D | 2026–posterior | Compromisos de compra; no deuda | No | [F5] nota 16; [F6] |
 Fuentes: [F5] [F6] [E26].
 #### Caja, deuda neta, deuda neta/EBITDA y vencimientos
-Datos o matriz preparados en [CHARTS], aún no renderizados ni comprobados en web/PDF. Importes y múltiplo en paneles distintos.
+Datos en [CHARTS]; render y paridad pendientes. Importes y múltiplo en paneles distintos.
 
 ### ROIC y tasa de reinversión
 Capital invertido = patrimonio + deuda financiera − caja e inversiones corrientes; NOPAT = EBIT GAAP × (1 − 22% normalizado). Se utiliza media de capital inicial/final; incluye goodwill, no capitaliza I+D y excluye arrendamientos conservando el gasto. En FY26: 9.428 × 0,78 / [(11.623 − 385 + 12.161 + 145)/2] = 62,47%. La variación de capital contable/NOPAT es un proxy de reinversión, no reinversión económica; recompras, adquisiciones y moneda alteran el denominador. El retorno incremental ΔNOPAT/Δcapital solo se muestra con Δcapital positivo y no mide causalmente el rendimiento de nuevas inversiones. FY24 incluye penalización Figma, no se elimina en esta serie GAAP. [HIST]
@@ -563,9 +563,9 @@ Emisión real y acciones spot exactas pendientes. FCF/acción usa media diluida.
 | FY26 | 399 | 399 | 384,09 proxy | 2102 | N/D | 8.845 MUSD; 34,2 M acciones | 18.27 | 25,61 | [E26] [F6] [R26] |
 Fuentes: [F1] [F2] [F3] [F4] [F5] [E26] [F6] [R26].
 #### Evolución del BPA y FCF por acción
-Datos o matriz preparados en [CHARTS], aún no renderizados ni comprobados en web/PDF. Solo dos ejercicios completos para ambas métricas.
+Datos en [CHARTS]; render y paridad pendientes. Solo dos ejercicios completos para ambas métricas.
 #### Evolución de acciones diluidas, SBC y recompras
-Datos o matriz preparados en [CHARTS], aún no renderizados ni comprobados en web/PDF. Spot FY26 proxy y no mezclado con media diluida.
+Datos en [CHARTS]; render y paridad pendientes. Spot FY26 proxy y no mezclado con media diluida.
 
 ### Banderas rojas contables
 No se afirma fraude ni irregularidad. Las siguientes son alertas analíticas sobre calidad, comparabilidad y uso de capital, no acusaciones.
@@ -642,7 +642,7 @@ La concesión extraordinaria por promoción tiene valor objetivo de 20 MUSD y pa
 Para Narayen se contemplan salario de 1 MUSD, bonus objetivo del 200% y RSU por 25 MUSD sujetos a aprobación, en dos tramos. La coexistencia de incentivos relevantes para CEO y Executive Chair exige evaluar coste, responsabilidades y resultados conjuntamente. [G2]
 El proxy informa de un percentil 28 de rentabilidad relativa y pago del 45% del objetivo para el componente de TSR relativo del programa de incentivos de 2023, medido entre el 01/01/2023 y el 31/12/2025. Es el resultado de ese componente, no del programa completo. La retribución ligada a ingresos o BPA ajustado no garantiza creación de valor si se obtiene con adquisiciones costosas o recompras poco rentables. El historial operativo favorable debe contrastarse con el resultado del accionista. [G5]
 #### Remuneración e incentivos
-Falta proxy comparado, pagos efectivos y equity ejecutado.
+Proxy FY25 de Adobe: valores de concesión, no cobros; ver registro histórico y comparación contingente Figma. Proxies de otros pares pendientes.
 | Empresa | Directivo | Ejercicio | Salario | Bonus | Equity y opciones | Retribución total | KPIs y condiciones | Vesting | Fuente |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Adobe | Anil Chakravarthy | FY27 propuesto | 1,35 MUSD | 200% × 1,35 = 2,70 objetivo | 35 MUSD recomendados: 70% desempeño, 30% RSU; premio promoción 20 MUSD | No sumar concesión propuesta a efectivo realizado | Premio 0–300%; umbrales bursátiles 385–730 USD | FY29–31: 50/25/25% | [G2] |
@@ -657,33 +657,45 @@ Falta proxy comparado, pagos efectivos y equity ejecutado.
 | Salesforce | CEO / CFO | Vigente | N/D | N/D | N/D | N/D | N/D | N/D | No conciliado; no estimar |
 Fuentes: [G2] [G5].
 
+Remuneración FY25 (USD; SEC Summary Compensation Table, no ingresos cobrados):
+| Directivo y función FY25 | Salario | Incentivo no equity | Acciones ASC718 | Bonus | Otros | Total | % equity |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Narayen / Chair/CEO FY25 | 1.500.000 | 3.120.000 | 45.376.110 | 0 | 1.177.825 | 51.173.935 | 88,67 % |
+| Durn / CFO FY25; posterior salida | 900.000 | 936.000 | 14.443.742 | 0 | 22.284 | 16.302.026 | 88,60 % |
+| Chakravarthy / President CXO FY25; CEO actual | 800.000 | 1.040.000 | 15.900.898 | 0 | 49.926 | 17.790.824 | 89,38 % |
+| Wadhwani / President C&P FY25; posterior salida | 800.000 | 1.040.000 | 15.900.898 | 0 | 45.686 | 17.786.584 | 89,40 % |
+| Pentland / CLO FY25 | 403.846 | 415.714 | 12.532.771 | 2.000.000 | 236.253 | 15.588.584 | 80,40 % |
+Figma: premio CEO de 14,5 M RSU B condicionado a cotización de 60/70/80/90/100/110/130 USD; primeros 3 tramos cumplidos antes de FY26, restantes no a 30/09/26; además 14,5 M RSU de servicio. No equiparar premios con dilución ya emitida. [G5] [FIGQ3] [TTM]
+
 ### Skin in the game y estructura accionarial
 La propiedad beneficiaria publicada a 17/02/2026 era de 61.788 acciones para Chakravarthy y 438.975 para Narayen; incluía 3.022 y 8.299 RSU, respectivamente, con devengo dentro de los siguientes 60 días. Es una fotografía histórica, no sus posiciones de diciembre ni evidencia de compras con patrimonio propio. No se infiere que un directivo sin fila individual en esa tabla posea cero acciones. [G5]
 No hay evidencia de compra voluntaria de esas posiciones ni de propiedad actual a diciembre. Actualizar con formularios de operaciones y proxy.
 #### Propiedad, voto y gobierno
-No calcular % con denominador de fecha distinta; faltan otros titulares y votos.
+Proxy: 407.636.918 acciones a 17/02/26. Beneficiarias incluyen RSU de próximos 60 días; no equivalen a votos ejercibles. Vanguard/BlackRock: posiciones de 30/01/26 y 31/12/23 respectivamente, publicadas en proxy; no actualidad.
 | Titular | Cargo o tipo de accionista | Acciones económicas | Porcentaje económico | Derechos de voto | Opciones o instrumentos | Fecha | Fuente |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Anil Chakravarthy | CEO actual; cargo histórico diferente | 61788 | N/D | N/D | Incluye 3.022 RSU | 17/02/26 | [G5] pp 75–76 |
-| Narayen | Executive Chair actual | 438975 | N/D | N/D | Incluye 8.299 RSU | 17/02/26 | [G5] pp 75–76 |
-| Accionistas relevantes | Institucionales | N/D | N/D | N/D | N/D | Vigente | Proxy y 13G pendientes |
+| Anil Chakravarthy | CEO actual; cargo histórico diferente | 61.788 | 0,0152 % beneficiario proxy | No equiparar a votos | Incluye 3.022 RSU | 17/02/26 | [G5] [TTM] |
+| Narayen | Executive Chair actual | 438.975 | 0,1077 % beneficiario proxy | No equiparar a votos | Incluye 8.299 RSU | 17/02/26 | [G5] [TTM] |
+| Vanguard | Institucional | 41.472.249 | 10,17 % según proxy | 4.225.772 voto compartido | N/D | 30/01/26 | [G5] nota 5 |
+| BlackRock | Institucional | 37.969.080 | 9,31 % según proxy | 34.333.454 voto exclusivo | N/D | 31/12/23 | [G5] nota 6; obsoleto |
+| Dirección y consejo | 18 personas | 803.767 beneficiarias | <1% según proxy | N/D | Incluye awards próximos | 17/02/26 | [G5] nota 22 |
 Fuentes: [G5].
 
 ### Cumplimiento histórico de objetivos y guidance
 El historial de ingresos debe separarse de ARR, margen y TSR. Un cumplimiento de ingresos no acredita rentabilidad por acción. La guía de ARR FY26 fue incumplida y la guía de FY27 señala menor ritmo.
 #### Guidance frente a ejecución
-Falta FY22 e inicial FY26; no se confunden guía revisada con inicial.
+Guía inicial FY26 excluía Semrush; diferencia frente a realizado no es crecimiento orgánico. FY22 inicial pendiente.
 | Fecha del anuncio | Ejercicio objetivo | Métrica | Guía inicial | Revisiones | Resultado | Desviación | Fuente |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 15/12/22 | FY23 | Ingresos | 19.100–19.300 | Guía reiterada | 19.409 | 1,09 % frente al medio | [G6] [F3] |
 | 13/12/23 | FY24 | Ingresos | 21.300–21.500 | N/D | 21.505 | 0,49 % frente al medio | [G7] [F4] |
 | 11/12/24 | FY25 | Ingresos | 23.300–23.550 | N/D | 23.769 | 1,47 % frente al medio | [G8] [F5] |
-| 10/09/26 | FY26 | Ingresos | N/D | 26.576–26.626 | 26.642 | 0,15 % frente al medio revisado | [F7] [E26] |
-| 10/09/26 | FY26 | ARR | N/D | +10,2% | +9,5% | −0,7 pp | [F7] [R26] |
+| 10/09/26 | FY26 | Ingresos | 25.900–26.100 (dic25; excl. Semrush) | 26.576–26.626 | 26.642 | 2,47 % vs inicial; +0,15% vs revisado | [G10] [F7] [E26] |
+| 10/09/26 | FY26 | ARR | +10,2% | +10,2% | +9,5% | −0,7 pp | [G10] [F7] [R26] |
 | 09/12/26 | FY27 | Ingresos | 27.900–28.100 | No procede | N/D | +5,10% medio; +3,15% sin semana adicional | [IR26] [R26] |
 Fuentes: [G6] [G7] [G8] [F3] [F4] [F5] [F7] [E26] [R26] [IR26].
 #### Guidance de la dirección frente a resultados realizados
-Datos o matriz preparados en [CHARTS], aún no renderizados ni comprobados en web/PDF. FY26 guía revisada; panel con etiqueta.
+Datos en [CHARTS]; render y paridad pendientes. FY26 guía revisada; panel con etiqueta.
 
 ### Política de asignación de capital
 FY26 FCF de caja 10.218, recompras 8.845, M&A neta 1.856: resto −483; tras liquidación neta de equity 150, −633 antes del resto de flujos. El balance no permite tratar recompras futuras, compras y deuda como beneficios independientes. [F6] [E26]
@@ -707,7 +719,7 @@ ROIC por adquisición no verificable todavía.
 | Topaz Labs | 23/09/26 | ≈340 MUSD sujeto a ajuste | Edición audiovisual | N/D | Posterior al Q3 | [F6] [G9] |
 Fuentes: [F4] [F6] [G9].
 #### Asignación de capital: reinversión, adquisiciones, recompras, deuda y dividendos
-Datos o matriz preparados en [CHARTS], aún no renderizados ni comprobados en web/PDF. FCF y usos, no doble contar CapEx.
+Datos en [CHARTS]; render y paridad pendientes. FCF y usos, no doble contar CapEx.
 
 7. SÍNTESIS Y ANÁLISIS ESTRATÉGICO
 ### Debilidades
@@ -746,7 +758,7 @@ Matriz de factores específicos.
 | Oportunidad | Productivity y CXO | Guía crecimiento de grupos | Diversificación de presupuesto | Ventas | [R26] |
 Fuentes: [R26] [E26] [F6] [F5] [F9] [C1] [C2] [C8] [C9] [C11].
 #### Matriz gráfica DAFO — cuatro cuadrantes
-Datos o matriz preparados en [CHARTS], aún no renderizados ni comprobados en web/PDF. Cuatro cuadrantes.
+Datos en [CHARTS]; render y paridad pendientes. Cuatro cuadrantes.
 
 ### Matriz CAME — corregir, afrontar, mantener y explotar
 Las acciones propuestas por el analista no se atribuyen al consejo ni se presentan como compromisos de Adobe.
@@ -760,7 +772,7 @@ Distingue observaciones de propuestas.
 | Explotar | IA y CXO | Convertir uso en ingresos incrementales rentables | Dirección prioriza agentes; KPI propuesto | Sin prueba de contribución incremental neta | AI-first ingresos, margen y FCF/acción | Ventas/caja | [R26] |
 Fuentes: [F9] [R26] [C7] [C11].
 #### Matriz CAME — respuestas estratégicas
-Datos o matriz preparados en [CHARTS], aún no renderizados ni comprobados en web/PDF. Cuatro respuestas.
+Datos en [CHARTS]; render y paridad pendientes. Cuatro respuestas.
 
 ### Estrategia empresarial y objetivos
 La nueva estructura enfatiza Creatividad, Productividad y CXO; simplificación y agentes. Su racionalidad comercial es plausible, pero el mercado puede quedarse con parte de las ganancias de productividad. [F9] [R26]
@@ -829,7 +841,7 @@ Faltan series comparables de cohortes y margen por grupo.
 | Coste suscripciones | 9,43 % | FY26 | Revisar frente a margen y monetización | Próximos resultados | Todos | [E26] |
 Fuentes: [R26] [D26] [E26].
 #### Evolución de los principales indicadores operativos del negocio
-Datos o matriz preparados en [CHARTS], aún no renderizados ni comprobados en web/PDF. No hay serie temporal completa de todos los KPIs.
+Datos en [CHARTS]; render y paridad pendientes. No hay serie temporal completa de todos los KPIs.
 
 9. PROYECCIONES FINANCIERAS Y VALORACIÓN
 ### Hipótesis de partida
@@ -913,7 +925,7 @@ FCF = CFO − ambos CapEx; M&A se registra en financiación, no aquí.
 | Extraordinario | 2031 | 16.183,48 | 356,84 | 237,89 | 79,30 | 15.588,75 | 14.913,99 | 1250,00 | 309,84 proxy |
 Fuentes: [MODEL] [DATA].
 #### Proyección de ingresos, márgenes y FCF por escenario a cinco años
-Datos o matriz preparados en [CHARTS], aún no renderizados ni comprobados en web/PDF. Proyecciones; FCF IDC ajustado, no CFO menos CapEx.
+Datos en [CHARTS]; render y paridad pendientes. Proyecciones; FCF IDC ajustado, no CFO menos CapEx.
 
 ### Necesidades de inversión y financiación
 El capital se asigna dentro de un presupuesto. El efectivo operativo mínimo = (ventas − EBIT)/4; la caja excedente se acredita una vez, al final. No se capitaliza el interés de caja excedente en el IDC terminal. Bonos se pagan a la par, sin deuda nueva; se aplica media anual del cupón para vencimientos. Renovar autorización de recompra desde FY30 es un supuesto para central, bull y extraordinario, no una decisión aprobada; Bear no renueva. La emisión es proxy de SBC neta liquidada dividida por precio de recompra. El precio intraanual se interpola geométricamente entre referencia y objetivo resuelto como punto fijo, no es un objetivo impuesto. [MODEL] [DATA]
@@ -971,7 +983,7 @@ Media = suma de los cinco múltiplos / 5 = 36,805693×. Mediana = observación c
 Existe una limitación metodológica adicional: el FCF IDC histórico descuenta intereses netos y se combina con EV. Es una convención híbrida del modelo, no FCFF puro. Se conserva para comparar el mismo denominador entre años, se muestra íntegramente y se contrasta con un DCF sin intereses. No se promedia con múltiplos de competidores calculados con definiciones distintas.
 Ancla actual: EV = 208,10 × 384,09 + 145 = 80.074,13; IDC = (9.428 − 100) × 0,78 + 810 − 26.642 × 0,009 = 7846,06; cociente 10,21×. El denominador terminal ajustado es inferior al histórico por una provisión adicional de crecimiento/M&A; el múltiplo elegido no se presenta como estadístico homogéneo sobre ese denominador.
 #### Múltiplos históricos, actuales y pares
-EBITDA proxy. No serie homogénea de pares. BPA anual FY21–25 de F2 y F5.
+EBITDA proxy de Adobe; BPA anual FY21–25 en F2/F5. Contraste TTM de pares debajo.
 | Empresa | Fecha o ejercicio | Precio | Capitalización | EV | BPA | EBITDA | EBIT | FCF pertinente | PER | EV/EBITDA | EV/EBIT | EV/FCF | Fuente |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | ADBE | 2021-12-03 | 616,53 | 292.851,75 | 291.176,75 | 10,02 | 6590,00 | 5802,00 | 5031,68 | 61,53× | 44,18× | 50,19× | 57,87× IDC | [F1] [P2] [M1] [F2] |
@@ -981,8 +993,16 @@ EBITDA proxy. No serie homogénea de pares. BPA anual FY21–25 de F2 y F5.
 | ADBE | 2025-11-28 | 320,13 | 132.213,69 | 131.828,69 | 16,70 | 9524,00 | 8706,00 | 7373,46 | 19,17× | 13,84× | 15,14× | 17,88× IDC | [F5] [P2] [M1] [F5] |
 | ADBE | 09/12/26 | 208,10 | 79.929,13 | 80.074,13 | 18.27 | 10.238,00 | 9428 | 7846,06 | 11,39× | 7,82× | 8,49× | 10,21× IDC proxy | [E26] [F6] [P3] [MODEL] |
 Fuentes: [F1] [F2] [F3] [F4] [F5] [P2] [M1] [E26] [F6] [P3] [MODEL].
+Contraste TTM: MUSD salvo precio y acciones. Últimos balances y acciones divulgadas, cierres 09/12/26 comunes; no simultaneidad de datos contables. EV = capitalización + deuda − caja − inversión corriente. FCF = CFO − CapEx pagado (FIG incluye software interno). ROIC = EBIT×0,78 / capital contable medio de los dos cierres anuales; N/M con capital no positivo. No comparar EV/FCF IDC de Adobe con P/FCF ni capitalizar EBIT negativo. [TTM]
+| Emisor / TTM | Precio 09/12 | Acciones M (fecha) | Capitalización | Deuda neta | EV | Ventas | EBIT GAAP | FCF caja | SBC | ROIC proxy | EV/ventas | EV/EBIT | P/FCF | P/(FCF−SBC) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| ADBE / 2026-11-27 | 208,10 | 384,09 (2026-11-27 proxy; 413×(1−7%)) | 79.929,13 | 145,00 | 80.074,13 | 26.642,00 | 9428,00 | 10.218,00 | 2102,00 | 62,47 % | 3,01× | 8,49× | 7,82× | 9,85× |
+| FIG / 2026-09-30 | 17,06 | 535,63 (2026-10-30) | 9137,92 | -1720,28 | 7417,64 | 1398,71 | -569,35 | 221,78 | 693,43 | N/M | 5,30× | N/M | 41,20× | N/M |
+| DOCU / 2026-10-31 | 84,32 | 185,27 (2026-11-30) | 15.622,15 | -773,94 | 14.848,21 | 3439,75 | 456,21 | 1266,09 | 595,20 | 34,88 % | 4,32× | 32,55× | 12,34× | 23,29× |
+| CRM / 2026-10-31 | 174,77 | 796,00 (2026-11-27 (redondeado)) | 139.116,92 | 31.969,00 | 171.085,92 | 45.309,00 | 9204,00 | 14.443,00 | 3836,00 | 11,04 % | 3,78× | 18,59× | 9,63× | 13,12× |
+ADBE tiene EV/EBIT 8,49× y P/FCF 7,82×, frente a 32,55× / 12,34× en DOCU y 18,59× / 9,63× en CRM. Figma: EBIT y FCF−SBC negativos; no múltiplo de beneficio interpretable. Salesforce: deuda contable 39.295 y ASR de 25.000 MUSD financiada en contexto de mayor endeudamiento, no equivalente a Adobe. Los múltiplos de pares son contraste de valoración, no calibración automática del IDC terminal. [TTM] [FIGQ3] [CRMQ3]
 #### Múltiplos históricos, actuales y comparables
-Datos o matriz preparados en [CHARTS], aún no renderizados ni comprobados en web/PDF. Múltiplos de pares pendientes.
+Datos históricos IDC y comparativa TTM en [CHARTS] [TTM]; render pendiente.
 
 ### Valoración por múltiplos
 El múltiplo central de 10× aproxima el actual IDC no ajustado de 10,21×; 7,5× representa estrés de negocio maduro, 14× recuperación parcial y 17,87880995× el ancla FY25. No son resultados calibrados a partir de pares ni del precio que se desea. Se aplica a IDC neto de inversión adicional y compras recurrentes; sensibilidad sin ese ajuste y sin caja excedente visible.
@@ -997,7 +1017,8 @@ MUSD y millones de acciones; precio USD; leases excluidos coherentemente con EBI
 Fuentes: [MODEL] [DATA] [M1].
 
 ### Descuento de flujos de caja (DCF)
-DCF de FCFF económico: EBIT × (1−tasa) + D&A − CapEx mantenimiento − CapEx crecimiento − circulante − provisión M&A. Descuento desde referencia, convención anual de fin de período; la caja excedente inicial se suma y se resta deuda a la par. WACC y g son supuestos de sensibilidad, no CAPM empírico; alfa/beta preliminares históricos en 9.11; no calibran WACC automáticamente. El DCF valora hoy, no en 2031.
+DCF de FCFF económico: EBIT × (1−tasa) + D&A − CapEx mantenimiento − CapEx crecimiento − circulante − provisión M&A. Descuento desde referencia, convención anual de fin de período; la caja excedente inicial se suma y se resta deuda a la par. WACC/g originales son hipótesis. Contraste CAPM de 9.11: beta SPY histórica preliminar, Rf y ERP fechadas; no se recalibran objetivos sin dictamen. El DCF valora hoy, no en 2031.
+Control CAPM: Ke = 4,96 % + 1,3859 × 4,62 % = 11,36 %; RF/ERP Damodaran 01/12/26, FRED 08/12 5,01 % como contraste. Pesos E/D = 92,92 %/7,08 %; Kd histórico = Σ principal×cupón/6.150 = 3,98 % (no coste marginal); impuesto 22%. WACC 10,78 %; con Kd supuesto 6%: 10,89 %. Manteniendo FCFF central y g=2%: DCF 214,27 / 211,42 USD frente a 236,32 con 10%. WACC implícito para 208,10 USD = 11,02 % con flujos/g fijos. No valor objetivo ni tasa observada; dependencia de beta/ERP y terminal. [ERP26] [RF10] [ALPHA] [TTM]
 #### Descuento de flujos de caja
 Terminal = último flujo × (1+g)/(WACC−g); g en 9.7. Sensibilidades WACC/g 9.10. DCF comparte hipótesis operativas; no ratificación independiente.
 | Escenario | Ejercicio | FCFF o FCFE | Tasa de descuento | Factor descuento | Valor presente | Valor terminal | EV o equity | Precio por acción |
@@ -1048,11 +1069,11 @@ CAGR = (precio objetivo/precio inicial)^(1/5)−1.
 | Extraordinario | 208,10 | 09/12/26 | 686,78 | 09/12/31 | 5 | 26,97 % | 230,02 % precio |
 Fuentes: [P3] [MODEL] [DATA].
 #### Precios objetivo y CAGR de los escenarios bajista, central y alcista
-Datos o matriz preparados en [CHARTS], aún no renderizados ni comprobados en web/PDF. Precio y CAGR separados.
+Datos en [CHARTS]; render y paridad pendientes. Precio y CAGR separados.
 #### Trayectorias ilustrativas del precio por escenario
-Datos o matriz preparados en [CHARTS], aún no renderizados ni comprobados en web/PDF. Trayectoria ilustrativa, no previsión anual.
+Datos en [CHARTS]; render y paridad pendientes. Trayectoria ilustrativa, no previsión anual.
 #### Rentabilidad acumulada por escenario
-Datos o matriz preparados en [CHARTS], aún no renderizados ni comprobados en web/PDF. Retorno acumulado de precio.
+Datos en [CHARTS]; render y paridad pendientes. Retorno acumulado de precio.
 
 ### Margen de seguridad y precios de entrada
 P15 es precio máximo teórico del escenario para una tasa exigida del 15%; no es valor intrínseco presente ni garantía. Margen frente a ese umbral = 1 − precio de referencia / P15; signo negativo implica pagar por encima del umbral.
@@ -1066,7 +1087,7 @@ No usar margen sobre precio terminal como descuento presente.
 | Extraordinario | 686,78 | 426,44 | 389,70 | 341,45 | 276,00 | 208,10 | 39,05 % | P_h = P_2031/(1+h)^5 |
 Fuentes: [MODEL] [DATA] [P3].
 #### Precio de referencia frente al precio de entrada para obtener un 15 % anual
-Datos o matriz preparados en [CHARTS], aún no renderizados ni comprobados en web/PDF. Precio de entrada vs cierre.
+Datos en [CHARTS]; render y paridad pendientes. Precio de entrada vs cierre.
 
 ### Análisis de sensibilidad
 El precio de recompra y los derechos sobre caja cambian el valor por acción. La autorización de abril de 2026 vence el 30/04/2030 [F6]. El central prevé 21.130 MUSD FY27–29 y 15.317 MUSD FY30–31; restan 1400 de la autorización inicial 22.530 MUSD y se necesita autorización adicional mínima 13.917 MUSD si se usa toda la anterior antes del vencimiento. No consta aprobada. [HIST] [DATA] En central el saldo terminal de acciones es 285,15 M frente a 384,09 M iniciales; reducción aproximada 25,76 %. Sin reducción neta (solo compensación de SBC) el central es 304,56 USD; ver JSON. Sin crédito a caja excedente: 283,32 USD; Bear 102,03 USD. Las sensibilidades no se suman.
@@ -1216,7 +1237,7 @@ Rejilla conjunta central flujo 80–120% × múltiplo 6/8/10/12/14, acciones, de
 | Extraordinario | CapEx crecimiento y M&A | IDC terminal | Sin provisión adicional | N/D | 760,01 | Caja/acciones base fijos |
 Fuentes: [MODEL] [DATA].
 #### Sensibilidad de la valoración a las hipótesis y al múltiplo de salida
-Datos o matriz preparados en [CHARTS], aún no renderizados ni comprobados en web/PDF. Datos para sensibilidad; visual de rejilla/tornado pendiente.
+Datos en [CHARTS]; render y paridad pendientes. Datos para sensibilidad; visual de rejilla/tornado pendiente.
 
 ### Alfa histórico y rentabilidad relativa
 Retorno total mensual aproximado por niveles ajustados, USD, 61 cierres nov21–nov26 y 60 observaciones dic21–nov26. SPY (mercado amplio) e IGV (software, contiene Adobe) son proxies ETF, no índices exactos. Se excluye diciembre parcial. Los cierres de noviembre 2026 de ADBE/SPY/IGV se contrastaron con series diarias: 226,43/732,92/98,75 USD; se rechazaron niveles discrepantes de Digrin. SPY se rebasa por solapamiento julio 745,18/747,03 al enlazar vintages de dividendos. La tasa libre de riesgo es aproximación GS1M del mes previo /1200, no retorno T-bill realizado. Regresión OLS de exceso mensual: beta=Sxy/Sxx; alfa_m=media(y)−beta×media(x); alfa anual=12×alfa_m; IC95% convencional t(58)×SE del intercepto anualizado. Exceso CAGR no es alfa Jensen. Auditoría independiente de todos los cierres pendiente; no extrapolar. [ALPHA] [RF] [PRICEDATA]
@@ -1497,71 +1518,87 @@ Fuentes: [IR26] [E26] [MODEL] [F6] [R26] [F9] [G2].
 ### Informes oficiales
 El 8-K de 9 de diciembre, accession 000079634326000177, y Exhibit 99.1 están localizados. El 10-K FY26 no estaba disponible en el corte. Originales IR y SEC requieren archivo institucional verificable; el índice de Drive no equivale al corpus descargado. Fuentes históricas se conservan; el índice indica localizador, no certifica revisión exhaustiva.
 #### Índice documental y de fuentes
-Enlaces en lista de evidencia; no se reproducen documentos íntegros.
+Localizadores y URL en evidence_sources. No equivale a archivo de originales ni revisión independiente.
 | ID | Documento o fuente | Tipo | Ejercicio o fecha | Localizador | Estado de revisión | Enlace |
 | --- | --- | --- | --- | --- | --- | --- |
-| F1 | Adobe · Form 10-K FY2021 | Regulatorio | Ver documento | Balance, resultados, flujos de caja y notas: deuda, intereses y depreciación de inmovilizado. Ejercicio terminado el 03/12/2021. | Pendiente | [F1] |
-| F2 | Adobe · Form 10-K FY2022 | Regulatorio | Ver documento | Estados financieros y notas, ejercicio terminado el 02/12/2022; deuda corriente y a largo plazo separadas. | Pendiente | [F2] |
-| F3 | Adobe · Form 10-K FY2023 | Regulatorio | Ver documento | Estados financieros y notas, ejercicio terminado el 01/12/2023. | Pendiente | [F3] |
-| F4 | Adobe · Form 10-K FY2024 | Regulatorio | Ver documento | Estados financieros y notas, ejercicio terminado el 29/11/2024; penalización de terminación de Figma. | Pendiente | [F4] |
-| F5 | Adobe · Form 10-K FY2025 | Regulatorio | Ver documento | Consolidated Balance Sheets, Statements of Income and Cash Flows; acciones, deuda, SBC, depreciación y amortización. Ejercicio terminado el 28/11/2025. | Pendiente | [F5] |
-| F6 | Adobe · Form 10-Q Q3 FY2026 | Regulatorio | Ver documento | Portada: acciones a 18/09/2026. Estados de Q3 y nueve meses a 28/08/2026; coste de suscripción; notas de adquisiciones, goodwill, SBC, compromisos y hechos posteriores. | Pendiente | [F6] |
-| F7 | Adobe · Resultados y guía Q3 FY2026 | IR / mercado / producto | Ver documento | Financial Targets: guía de ingresos FY2026 y Q4, y crecimiento de ARR. Los objetivos de dirección no son resultados realizados. | Pendiente | [F7] |
-| F8 | Adobe · Presentación de resultados Q3 FY2026 | IR / mercado / producto | Ver documento | Declaraciones de dirección sobre AI-first ending ARR, usuarios activos, Creative freemium y monetización. Son métricas corporativas con definiciones propias. | Pendiente | [F8] |
-| F9 | Adobe · Building the next chapter of Adobe | IR / mercado / producto | Ver documento | Mensaje del CEO de 01/12/2026: estructura de dirección, salidas, responsabilidad interina de Firefly y prioridades de producto, valor y retención. | Pendiente | [F9] |
-| F10 | Adobe · Anuncio de resultados Q4 y FY2026 | IR / mercado / producto | Ver documento | Comunicado de Adobe distribuido por Business Wire el 30/11/2026: publicación el 09/12/2026 después del cierre estadounidense. | Pendiente | [F10] |
-| G1 | Adobe · Sucesión del consejero delegado | IR / mercado / producto | Ver documento | Nombramiento de Anil Chakravarthy y transición de Shantanu Narayen a Executive Chair, efectivos el 01/12/2026. | Pendiente | [G1] |
-| G2 | Adobe · Form 8-K/A: transición e incentivos | Regulatorio | Ver documento | Item 5.02, Chief Executive Officer Transition. Condiciones de salario, bonus y equity de Chakravarthy y Narayen; incentivo extraordinario y condiciones de desempeño. | Pendiente | [G2] |
-| G3 | Adobe · Form 8-K sobre dirección financiera | Regulatorio | Ver documento | Item 5.02: salida de Daniel Durn, efectiva el 15/06/2026, y designación interina de Steven Day. | Pendiente | [G3] |
-| G4 | Adobe · Form 8-K: salida de David Wadhwani | Regulatorio | Ver documento | Transición de David Wadhwani desde Creativity & Productivity, efectiva el 27/09/2026, y función de asesor. | Pendiente | [G4] |
-| G5 | Adobe · Proxy Statement FY2026 | Regulatorio | Ver documento | Compensation Discussion and Analysis: componente TSR relativo del PSP 2023, periodo calendario 01/01/2023–31/12/2025. Beneficial Ownership, páginas 75–76: posiciones a 17/02/2026 y RSU con devengo dentro de 60 días. | Pendiente | [G5] |
-| G6 | Adobe · Resultados FY2022 y guía inicial FY2023 | IR / mercado / producto | Ver documento | Financial Targets FY2023, 15/12/2022: ingresos 19.100–19.300 MUSD; reiteración de la previsión preliminar de octubre. | Pendiente | [G6] |
-| G7 | Adobe · Resultados FY2023 y guía inicial FY2024 | IR / mercado / producto | Ver documento | Financial Targets FY2024, 13/12/2023: ingresos 21.300–21.500 MUSD. | Pendiente | [G7] |
-| G8 | Adobe · Resultados FY2024 y guía inicial FY2025 | IR / mercado / producto | Ver documento | Financial Targets FY2025, 11/12/2024: ingresos 23.300–23.550 MUSD. | Pendiente | [G8] |
-| G9 | Adobe · Cierre de la adquisición de Topaz Labs | IR / mercado / producto | Ver documento | Fecha de cierre y encaje de producto. El precio aproximado del acuerdo procede de los hechos posteriores de [F6], no de una estimación del analista. | Pendiente | [G9] |
-| C1 | Canva · All-new Affinity | IR / mercado / producto | Ver documento | Anuncio de la suite gratuita de edición de imagen, vector y maquetación; distinguir sus funciones de IA de las funciones básicas. | Pendiente | [C1] |
-| C2 | Figma · Notas oficiales de producto | IR / mercado / producto | Ver documento | Funciones de diseño, publicación y generación; entrada de 03/12/2026 relativa a distribución mediante ChatGPT. Oferta de producto, no cuota de mercado. | Pendiente | [C2] |
-| C3 | Adobe XD · Preguntas frecuentes oficiales | IR / mercado / producto | Ver documento | Estado de mantenimiento: Adobe no invierte en desarrollo continuado de nuevas funciones. | Pendiente | [C3] |
-| C4 | Blackmagic Design · DaVinci Resolve | IR / mercado / producto | Ver documento | Cobertura funcional de edición, color, efectos y audio; oferta gratuita y Studio. No se asigna cuota de mercado. | Pendiente | [C4] |
-| C5 | Google · Gemini Notebook | IR / mercado / producto | Ver documento | Evolución y cambio de nombre de NotebookLM a Gemini Notebook; trabajo asistido con documentos e información. | Pendiente | [C5] |
-| C6 | Docusign · AI Assistant y agentes para acuerdos | IR / mercado / producto | Ver documento | Anuncio corporativo: capacidad y estrategia de producto, no prueba de sustitución de Acrobat ni de retorno financiero. | Pendiente | [C6] |
-| C7 | Adobe · Condiciones y descripción de Firefly | IR / mercado / producto | Ver documento | Firefly IP Indemnification y Outputs: elegibilidad y límites contractuales de funciones y resultados. | Pendiente | [C7] |
-| C8 | Runway · Investigación y modelos | IR / mercado / producto | Ver documento | Oferta de generación y edición de vídeo. El efecto sobre Adobe se presenta como hipótesis competitiva. | Pendiente | [C8] |
-| C9 | Google · Evolución de Flow | IR / mercado / producto | Ver documento | Herramientas de generación, edición y construcción de escenas; competencia por tareas de creación audiovisual. | Pendiente | [C9] |
-| C10 | Salesforce · Novedades de marketing | IR / mercado / producto | Ver documento | Agentforce, campañas y operaciones de marketing; alcance funcional de la competencia empresarial. | Pendiente | [C10] |
-| C11 | Adobe · Gobernanza de Creative Cloud para empresas | IR / mercado / producto | Ver documento | Cobertura empresarial condicionada, incluidos determinados resultados de modelos de Google y OpenAI. Revisar elegibilidad y contrato junto con [C7]. | Pendiente | [C11] |
-| P1 | ADBE · Historial de cotizaciones | IR / mercado / producto | Ver documento | Cierre ordinario del 07/12/2026: 214,91 USD. Precio de mercado, no cotización intradía ni dato de los estados financieros. | Pendiente | [P1] |
-| P2 | ADBE · Cotizaciones de cierre por ejercicio fiscal | IR / mercado / producto | Ver documento | Fila Last Close Price FY2021–FY2025: 616,53; 341,53; 612,47; 515,93 y 320,13 USD, respectivamente. Las fechas de cierre fiscal se contrastan con los 10-K. | Pendiente | [P2] |
-| M1 | Modelo público reproducible de la revisión Adobe | Modelo | Ver documento | Python estándar: inputs observados e hipótesis separados, histórico FY2021–FY2025, proyección anual, FCF IDC, FCFF, DCF, precios de entrada y estrés. Ejecutar python3 scripts/adbe_review_math.py; salida JSON con precisión completa. | Pendiente | [M1] |
-| E26 | Adobe · 8-K Exhibit 99.1: FY2026 / Q4 | Regulatorio | Ver documento | FY2026 release (furnished, unaudited); 2026-12-09; statements of income, balance sheets and Q4 cash flows | Pendiente | [E26] |
-| R26 | Adobe · Prepared remarks Q4 FY2026 | IR / mercado / producto | Ver documento | prepared remarks, pp 15–20: shares outstanding reduction, ARR, FY27 guidance and extra week | Pendiente | [R26] |
-| IR26 | Adobe · Q4 FY2026 Financial Results | IR / mercado / producto | Ver documento | FY2026 release pp 2–7: financial targets, GAAP statements | Pendiente | [IR26] |
-| D26 | Adobe · Investor datasheet 09/12/2026 | IR / mercado / producto | Ver documento | Páginas 1 y 2: customer groups, cuenta GAAP trimestral y anual | Pendiente | [D26] |
-| P3 | Yahoo Finance · cierre de mercado ADBE 09/12/2026 | IR / mercado / producto | Ver documento | Dec 9 2026 at 16:00 EST regular close, 208.10; proveedor dinámico, requiere archivo verificable | Pendiente | [P3] |
-| CEO | Adobe · biografía Anil Chakravarthy | IR / mercado / producto | Ver documento | Trayectoria previa y puesto; consulta 10/12/2026 | Pendiente | [CEO] |
-| CP1 | Canva · Melanie Perkins | IR / mercado / producto | Ver documento | Cargo y lanzamientos; consultado 10/12/2026 | Pendiente | [CP1] |
-| CP2 | Figma · Q3 2026 financial results | IR / mercado / producto | Ver documento | 04/11/2026, ingresos, crecimiento y declaraciones CEO/CFO | Pendiente | [CP2] |
-| CP3 | Runway · AI Festival 2026 | IR / mercado / producto | Ver documento | Perfil de Cristobal Valenzuela; consultado 10/12/2026 | Pendiente | [CP3] |
-| CP4 | Docusign · Q3 FY2027 financial results | IR / mercado / producto | Ver documento | 03/12/2026, ingresos, IAM, CEO | Pendiente | [CP4] |
-| CP5 | Salesforce · Executive management | IR / mercado / producto | Ver documento | Cargo de Marc Benioff; consulta 10/12/2026 | Pendiente | [CP5] |
-| CP6 | Salesforce · Quarterly results | IR / mercado / producto | Ver documento | FY2026: ingresos, EBIT GAAP %, FCF; perímetro consolidado diferente | Pendiente | [CP6] |
-| MODEL | Modelo provisional ADBE v2.0-candidate.2 | Modelo | Ver documento | Node estándar; cálculos completos y supuestos; candidato no ratificado | Pendiente | [MODEL] |
-| DATA | Modelo: registro de entradas y salidas | Modelo | Ver documento | JSON: data y calculated, precisión completa; fecha de corte 10/12/2026 | Pendiente | [DATA] |
-| CHARTS | Datos y matrices para las figuras de la tesis maestra | Fuente / evidencia | Ver documento | Datos de figuras y estado de preparación; no prueba de renderizado. | Pendiente auditoría | [CHARTS] |
-| ALPHA | Adobe: regresiones de alfa y retornos mensuales reproducibles | Fuente / evidencia | Ver documento | alphaInput/alpha, niveles, tasas GS1M previas, OLS, residuos agregados e IC; ventana nov2021–nov2026 | Pendiente auditoría | [ALPHA] |
-| RF | Federal Reserve H.15 / FRED GS1M, tipo a un mes | Fuente / evidencia | Ver documento | Observaciones mensuales nov2021–nov2026; % anual; tasa del mes anterior /1200, aproximación | Pendiente auditoría | [RF] |
-| PRICEDATA | Registro de fuentes y conciliación de cotizaciones ajustadas | Fuente / evidencia | Ver documento | alphaInput.sources y conventions: Digrin, Yahoo Finance, DataCedar, Stock Analysis, Inversionistas; solapamiento y cierres rechazados | Pendiente auditoría | [PRICEDATA] |
-| HIST | Histórico financiero, capital y sensibilidad Adobe | Fuente / evidencia | Ver documento | annualInputs, historicalFinance, capitalSensitivity: 10-K FY21–25, 10-Q Q3 y 8-K Q4 FY26; cálculos | Pendiente auditoría | [HIST] |
-| SUPMODEL | Cálculo reproducible de alfa y finanzas históricas | Fuente / evidencia | Ver documento | node scripts/adbe_framework_supplement.mjs; lee registro JSON, recalcula regresiones e histórico y comprueba resultados | Pendiente auditoría | [SUPMODEL] |
-| TAM24 | Adobe Summit 2024 · Investor Meeting | Fuente / evidencia | Ver documento | Diapositivas 14, 30, 39 y 49: TAM 2024/2027 por categorías. Texto indexado y corroboración contemporánea; descarga/inspección visual del PDF bloqueada. | Pendiente auditoría | [TAM24] |
-| TAMCHK | Contraste contemporáneo de TAM Summit 2024 | Fuente / evidencia | Ver documento | 26/03/2024: total y desglose por clouds. Contraste secundario. | Pendiente auditoría | [TAMCHK] |
-| CP7 | Docusign · 10-Q Q3 FY2027 | Fuente / evidencia | Ver documento | MD&A, Financial Results for the Three and Nine Months Ended October 31, 2026 and 2025: EBIT, CFO, CapEx y SBC. | Pendiente auditoría | [CP7] |
-| CP8 | Salesforce · Q3 FY2027 earnings release | Fuente / evidencia | Ver documento | 02/12/2026: GAAP results, reconciliation of operating income, supplemental cash flow information, Informatica. | Pendiente auditoría | [CP8] |
-| CP9 | Docusign · equipo directivo | Fuente / evidencia | Ver documento | Biografías CEO y CFO, experiencia anterior; consulta 10/12/2026. | Pendiente auditoría | [CP9] |
-| CP10 | Salesforce · nombramiento Robin Washington | Fuente / evidencia | Ver documento | 05/02/2025: nombramiento efectivo 21/03/2025, experiencia y funciones; corroborado con dirección vigente. | Pendiente auditoría | [CP10] |
-| H1 | Adobe · historia de la compañía | Fuente / evidencia | Ver documento | Cronología corporativa: 1982, 1985, 1987, 1990, 1991, 1993, 1999, 2008. | Pendiente auditoría | [H1] |
-| PEERS | Registro reproducible de mercado y comparables | Fuente / evidencia | Ver documento | Operandos trimestrales, ratios GAAP/caja, TAM histórico y fórmula; límites de comparabilidad. | Pendiente auditoría | [PEERS] |
-Fuentes: [F1] [F2] [F3] [F4] [F5] [F6] [F7] [F8] [F9] [F10] [G1] [G2] [G3] [G4] [G5] [G6] [G7] [G8] [G9] [C1] [C2] [C3] [C4] [C5] [C6] [C7] [C8] [C9] [C10] [C11] [P1] [P2] [M1] [E26] [R26] [IR26] [D26] [P3] [CEO] [CP1] [CP2] [CP3] [CP4] [CP5] [CP6] [MODEL] [DATA].
+| F1 | Adobe · Form 10-K FY2021 | Financiero / gobierno | Ver fuente | F1 | Pendiente | [F1] |
+| F2 | Adobe · Form 10-K FY2022 | Financiero / gobierno | Ver fuente | F2 | Pendiente | [F2] |
+| F3 | Adobe · Form 10-K FY2023 | Financiero / gobierno | Ver fuente | F3 | Pendiente | [F3] |
+| F4 | Adobe · Form 10-K FY2024 | Financiero / gobierno | Ver fuente | F4 | Pendiente | [F4] |
+| F5 | Adobe · Form 10-K FY2025 | Financiero / gobierno | Ver fuente | F5 | Pendiente | [F5] |
+| F6 | Adobe · Form 10-Q Q3 FY2026 | Financiero / gobierno | Ver fuente | F6 | Pendiente | [F6] |
+| F7 | Adobe · Resultados y guía Q3 FY2026 | Financiero / gobierno | Ver fuente | F7 | Pendiente | [F7] |
+| F8 | Adobe · Presentación de resultados Q3 FY2026 | Financiero / gobierno | Ver fuente | F8 | Pendiente | [F8] |
+| F9 | Adobe · Building the next chapter of Adobe | Financiero / gobierno | Ver fuente | F9 | Pendiente | [F9] |
+| F10 | Adobe · Anuncio de resultados Q4 y FY2026 | Financiero / gobierno | Ver fuente | F10 | Pendiente | [F10] |
+| G1 | Adobe · Sucesión del consejero delegado | Financiero / gobierno | Ver fuente | G1 | Pendiente | [G1] |
+| G2 | Adobe · Form 8-K/A: transición e incentivos | Financiero / gobierno | Ver fuente | G2 | Pendiente | [G2] |
+| G3 | Adobe · Form 8-K sobre dirección financiera | Financiero / gobierno | Ver fuente | G3 | Pendiente | [G3] |
+| G4 | Adobe · Form 8-K: salida de David Wadhwani | Financiero / gobierno | Ver fuente | G4 | Pendiente | [G4] |
+| G5 | Adobe · Proxy Statement FY2026 | Financiero / gobierno | Ver fuente | G5 | Pendiente | [G5] |
+| G6 | Adobe · Resultados FY2022 y guía inicial FY2023 | Financiero / gobierno | Ver fuente | G6 | Pendiente | [G6] |
+| G7 | Adobe · Resultados FY2023 y guía inicial FY2024 | Financiero / gobierno | Ver fuente | G7 | Pendiente | [G7] |
+| G8 | Adobe · Resultados FY2024 y guía inicial FY2025 | Financiero / gobierno | Ver fuente | G8 | Pendiente | [G8] |
+| G9 | Adobe · Cierre de la adquisición de Topaz Labs | Financiero / gobierno | Ver fuente | G9 | Pendiente | [G9] |
+| C1 | Canva · All-new Affinity | Evidencia / modelo | Ver fuente | C1 | Pendiente | [C1] |
+| C2 | Figma · Notas oficiales de producto | Evidencia / modelo | Ver fuente | C2 | Pendiente | [C2] |
+| C3 | Adobe XD · Preguntas frecuentes oficiales | Evidencia / modelo | Ver fuente | C3 | Pendiente | [C3] |
+| C4 | Blackmagic Design · DaVinci Resolve | Evidencia / modelo | Ver fuente | C4 | Pendiente | [C4] |
+| C5 | Google · Gemini Notebook | Evidencia / modelo | Ver fuente | C5 | Pendiente | [C5] |
+| C6 | Docusign · AI Assistant y agentes para acuerdos | Evidencia / modelo | Ver fuente | C6 | Pendiente | [C6] |
+| C7 | Adobe · Condiciones y descripción de Firefly | Evidencia / modelo | Ver fuente | C7 | Pendiente | [C7] |
+| C8 | Runway · Investigación y modelos | Evidencia / modelo | Ver fuente | C8 | Pendiente | [C8] |
+| C9 | Google · Evolución de Flow | Evidencia / modelo | Ver fuente | C9 | Pendiente | [C9] |
+| C10 | Salesforce · Novedades de marketing | Evidencia / modelo | Ver fuente | C10 | Pendiente | [C10] |
+| C11 | Adobe · Gobernanza de Creative Cloud para empresas | Evidencia / modelo | Ver fuente | C11 | Pendiente | [C11] |
+| P1 | ADBE · Historial de cotizaciones | Evidencia / modelo | Ver fuente | P1 | Pendiente | [P1] |
+| P2 | ADBE · Cotizaciones de cierre por ejercicio fiscal | Evidencia / modelo | Ver fuente | P2 | Pendiente | [P2] |
+| M1 | Modelo público reproducible de la revisión Adobe | Evidencia / modelo | Ver fuente | M1 | Pendiente | [M1] |
+| E26 | Adobe · 8-K Exhibit 99.1: FY2026 / Q4 | Financiero / gobierno | Ver fuente | E26 | Pendiente | [E26] |
+| R26 | Adobe · Prepared remarks Q4 FY2026 | Evidencia / modelo | Ver fuente | R26 | Pendiente | [R26] |
+| IR26 | Adobe · Q4 FY2026 Financial Results | Evidencia / modelo | Ver fuente | IR26 | Pendiente | [IR26] |
+| D26 | Adobe · Investor datasheet 09/12/2026 | Evidencia / modelo | Ver fuente | D26 | Pendiente | [D26] |
+| P3 | Yahoo Finance · cierre de mercado ADBE 09/12/2026 | Evidencia / modelo | Ver fuente | P3 | Pendiente | [P3] |
+| CEO | Adobe · biografía Anil Chakravarthy | Evidencia / modelo | Ver fuente | CEO | Pendiente | [CEO] |
+| CP1 | Canva · Melanie Perkins | Evidencia / modelo | Ver fuente | CP1 | Pendiente | [CP1] |
+| CP2 | Figma · Q3 2026 financial results | Evidencia / modelo | Ver fuente | CP2 | Pendiente | [CP2] |
+| CP3 | Runway · AI Festival 2026 | Evidencia / modelo | Ver fuente | CP3 | Pendiente | [CP3] |
+| CP4 | Docusign · Q3 FY2027 financial results | Evidencia / modelo | Ver fuente | CP4 | Pendiente | [CP4] |
+| CP5 | Salesforce · Executive management | Evidencia / modelo | Ver fuente | CP5 | Pendiente | [CP5] |
+| CP6 | Salesforce · Quarterly results | Evidencia / modelo | Ver fuente | CP6 | Pendiente | [CP6] |
+| MODEL | Modelo provisional ADBE v2.0-candidate.2 | Evidencia / modelo | Ver fuente | MODEL | Pendiente | [MODEL] |
+| DATA | Modelo: registro de entradas y salidas | Evidencia / modelo | Ver fuente | DATA | Pendiente | [DATA] |
+| CHARTS | Datos y matrices para las figuras de la tesis maestra | Evidencia / modelo | Ver fuente | CHARTS | Pendiente | [CHARTS] |
+| ALPHA | Adobe: regresiones de alfa y retornos mensuales reproducibles | Evidencia / modelo | Ver fuente | ALPHA | Pendiente | [ALPHA] |
+| RF | Federal Reserve H.15 / FRED GS1M, tipo a un mes | Evidencia / modelo | Ver fuente | RF | Pendiente | [RF] |
+| PRICEDATA | Registro de fuentes y conciliación de cotizaciones ajustadas | Evidencia / modelo | Ver fuente | PRICEDATA | Pendiente | [PRICEDATA] |
+| HIST | Histórico financiero, capital y sensibilidad Adobe | Evidencia / modelo | Ver fuente | HIST | Pendiente | [HIST] |
+| SUPMODEL | Cálculo reproducible de alfa y finanzas históricas | Evidencia / modelo | Ver fuente | SUPMODEL | Pendiente | [SUPMODEL] |
+| TAM24 | Adobe Summit 2024 · Investor Meeting | Evidencia / modelo | Ver fuente | TAM24 | Pendiente | [TAM24] |
+| TAMCHK | Contraste contemporáneo de TAM Summit 2024 | Evidencia / modelo | Ver fuente | TAMCHK | Pendiente | [TAMCHK] |
+| CP7 | Docusign · 10-Q Q3 FY2027 | Evidencia / modelo | Ver fuente | CP7 | Pendiente | [CP7] |
+| CP8 | Salesforce · Q3 FY2027 earnings release | Evidencia / modelo | Ver fuente | CP8 | Pendiente | [CP8] |
+| CP9 | Docusign · equipo directivo | Evidencia / modelo | Ver fuente | CP9 | Pendiente | [CP9] |
+| CP10 | Salesforce · nombramiento Robin Washington | Evidencia / modelo | Ver fuente | CP10 | Pendiente | [CP10] |
+| H1 | Adobe · historia de la compañía | Evidencia / modelo | Ver fuente | H1 | Pendiente | [H1] |
+| PEERS | Registro reproducible de mercado y comparables | Evidencia / modelo | Ver fuente | PEERS | Pendiente | [PEERS] |
+| P4 | Stock Analysis · Adobe histórico | Evidencia / modelo | Ver fuente | P4 | Pendiente | [P4] |
+| PFIG | Stock Analysis · Figma histórico | Evidencia / modelo | Ver fuente | PFIG | Pendiente | [PFIG] |
+| PDOC | Stock Analysis · Docusign histórico | Evidencia / modelo | Ver fuente | PDOC | Pendiente | [PDOC] |
+| PCRM | Stock Analysis · Salesforce histórico | Evidencia / modelo | Ver fuente | PCRM | Pendiente | [PCRM] |
+| FIG25 | Figma · Q4 y FY2025 | Evidencia / modelo | Ver fuente | FIG25 | Pendiente | [FIG25] |
+| FIGQ3 | Figma · 10-Q Q3 2026 | Financiero / gobierno | Ver fuente | FIGQ3 | Pendiente | [FIGQ3] |
+| FIGQ325 | Figma · 10-Q Q3 2025 | Financiero / gobierno | Ver fuente | FIGQ325 | Pendiente | [FIGQ325] |
+| DOC26 | Docusign · 10-K FY2026 | Financiero / gobierno | Ver fuente | DOC26 | Pendiente | [DOC26] |
+| DOCQ325 | Docusign · 10-Q Q3 FY2026 | Financiero / gobierno | Ver fuente | DOCQ325 | Pendiente | [DOCQ325] |
+| CRM26 | Salesforce · Q4 y FY2026 | Evidencia / modelo | Ver fuente | CRM26 | Pendiente | [CRM26] |
+| CRMQ3 | Salesforce · 10-Q Q3 FY2027 | Financiero / gobierno | Ver fuente | CRMQ3 | Pendiente | [CRMQ3] |
+| CRMQ325 | Salesforce · 10-Q Q3 FY2026 | Financiero / gobierno | Ver fuente | CRMQ325 | Pendiente | [CRMQ325] |
+| ERP26 | Damodaran · ERP implícita de diciembre 2026 | Evidencia / modelo | Ver fuente | ERP26 | Pendiente | [ERP26] |
+| RF10 | FRED · Treasury 10 años | Evidencia / modelo | Ver fuente | RF10 | Pendiente | [RF10] |
+| G10 | Adobe · guía inicial FY2026 | Financiero / gobierno | Ver fuente | G10 | Pendiente | [G10] |
+| TTM | Registro de comparables TTM, coste de capital y gobierno | Evidencia / modelo | Ver fuente | TTM | Pendiente | [TTM] |
+| TTMMODEL | Modelo reproducible de comparables y CAPM | Evidencia / modelo | Ver fuente | TTMMODEL | Pendiente | [TTMMODEL] |
 
 ### Conferencias de resultados
 Prepared remarks FY26 consultadas. Q&A íntegro pendiente de verificación y archivo; no atribuir a analistas o dirección afirmaciones no contrastadas. [R26]
@@ -1607,3 +1644,82 @@ Historial editorial al final.
 | 10/12/26 | Marco 2026-12-08.3; modelo v2.0-candidate.2 | [MODEL] [DATA] | Nuevas trayectorias y financiación; sin ratificación |
 Fuentes: [M1] [E26] [R26] [MODEL] [DATA].
 
+## Referencias localizables
+- [F1] [Adobe · Form 10-K FY2021](https://www.sec.gov/Archives/edgar/data/796343/000079634322000032/adbe-20211203.htm). Balance, resultados, flujos de caja y notas: deuda, intereses y depreciación de inmovilizado. Ejercicio terminado el 03/12/2021.
+- [F2] [Adobe · Form 10-K FY2022](https://www.sec.gov/Archives/edgar/data/796343/000079634323000007/adbe-20221202.htm). Estados financieros y notas, ejercicio terminado el 02/12/2022; deuda corriente y a largo plazo separadas.
+- [F3] [Adobe · Form 10-K FY2023](https://www.sec.gov/Archives/edgar/data/796343/000079634324000006/adbe-20231201.htm). Estados financieros y notas, ejercicio terminado el 01/12/2023.
+- [F4] [Adobe · Form 10-K FY2024](https://www.sec.gov/Archives/edgar/data/796343/000079634325000004/adbe-20241129.htm). Estados financieros y notas, ejercicio terminado el 29/11/2024; penalización de terminación de Figma.
+- [F5] [Adobe · Form 10-K FY2025](https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/adbe-20251128.htm). Consolidated Balance Sheets, Statements of Income and Cash Flows; acciones, deuda, SBC, depreciación y amortización. Ejercicio terminado el 28/11/2025.
+- [F6] [Adobe · Form 10-Q Q3 FY2026](https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/adbe-20260828.htm). Portada: acciones a 18/09/2026. Estados de Q3 y nueve meses a 28/08/2026; coste de suscripción; notas de adquisiciones, goodwill, SBC, compromisos y hechos posteriores.
+- [F7] [Adobe · Resultados y guía Q3 FY2026](https://www.sec.gov/Archives/edgar/data/796343/000079634326000147/adbeex991q326.htm). Financial Targets: guía de ingresos FY2026 y Q4, y crecimiento de ARR. Los objetivos de dirección no son resultados realizados.
+- [F8] [Adobe · Presentación de resultados Q3 FY2026](https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/01906202/c6yetrerew.pdf). Declaraciones de dirección sobre AI-first ending ARR, usuarios activos, Creative freemium y monetización. Son métricas corporativas con definiciones propias.
+- [F9] [Adobe · Building the next chapter of Adobe](https://blog.adobe.com/en/publish/2026/12/01/building-the-next-chapter-of-adobe). Mensaje del CEO de 01/12/2026: estructura de dirección, salidas, responsabilidad interina de Firefly y prioridades de producto, valor y retención.
+- [F10] [Adobe · Anuncio de resultados Q4 y FY2026](https://www.businesswire.com/news/home/20261130782590/en/Adobe-to-Announce-Q4-FY2026-Earnings-Results-on-Dec.-9-2026). Comunicado de Adobe distribuido por Business Wire el 30/11/2026: publicación el 09/12/2026 después del cierre estadounidense.
+- [G1] [Adobe · Sucesión del consejero delegado](https://news.adobe.com/news/2026/09/adobe-announces-anil-chakravarthy-to-become-president-and-ceo). Nombramiento de Anil Chakravarthy y transición de Shantanu Narayen a Executive Chair, efectivos el 01/12/2026.
+- [G2] [Adobe · Form 8-K/A: transición e incentivos](https://www.sec.gov/Archives/edgar/data/796343/000079634326000175/adbe-20260902.htm). Item 5.02, Chief Executive Officer Transition. Condiciones de salario, bonus y equity de Chakravarthy y Narayen; incentivo extraordinario y condiciones de desempeño.
+- [G3] [Adobe · Form 8-K sobre dirección financiera](https://www.sec.gov/Archives/edgar/data/796343/000079634326000109/adbe-20260608.htm). Item 5.02: salida de Daniel Durn, efectiva el 15/06/2026, y designación interina de Steven Day.
+- [G4] [Adobe · Form 8-K: salida de David Wadhwani](https://www.sec.gov/Archives/edgar/data/796343/000079634326000144/adbe-20260902.htm). Transición de David Wadhwani desde Creativity & Productivity, efectiva el 27/09/2026, y función de asesor.
+- [G5] [Adobe · Proxy Statement FY2026](https://www.sec.gov/Archives/edgar/data/796343/000079634326000043/adbe-20260227.htm). Compensation Discussion and Analysis: componente TSR relativo del PSP 2023, periodo calendario 01/01/2023–31/12/2025. Beneficial Ownership, páginas 75–76: posiciones a 17/02/2026 y RSU con devengo dentro de 60 días.
+- [G6] [Adobe · Resultados FY2022 y guía inicial FY2023](https://www.sec.gov/Archives/edgar/data/796343/000079634322000225/adbeex991q422.htm). Financial Targets FY2023, 15/12/2022: ingresos 19.100–19.300 MUSD; reiteración de la previsión preliminar de octubre.
+- [G7] [Adobe · Resultados FY2023 y guía inicial FY2024](https://www.sec.gov/Archives/edgar/data/796343/000079634323000252/adbeex991q423.htm). Financial Targets FY2024, 13/12/2023: ingresos 21.300–21.500 MUSD.
+- [G8] [Adobe · Resultados FY2024 y guía inicial FY2025](https://www.sec.gov/Archives/edgar/data/796343/000079634324000250/adbeex991q424.htm). Financial Targets FY2025, 11/12/2024: ingresos 23.300–23.550 MUSD.
+- [G9] [Adobe · Cierre de la adquisición de Topaz Labs](https://blog.adobe.com/en/publish/2026/09/23/adobe-completes-acquisition-of-topaz-labs). Fecha de cierre y encaje de producto. El precio aproximado del acuerdo procede de los hechos posteriores de [F6], no de una estimación del analista.
+- [C1] [Canva · All-new Affinity](https://www.canva.com/newsroom/news/all-new-affinity/). Anuncio de la suite gratuita de edición de imagen, vector y maquetación; distinguir sus funciones de IA de las funciones básicas.
+- [C2] [Figma · Notas oficiales de producto](https://www.figma.com/release-notes/). Funciones de diseño, publicación y generación; entrada de 03/12/2026 relativa a distribución mediante ChatGPT. Oferta de producto, no cuota de mercado.
+- [C3] [Adobe XD · Preguntas frecuentes oficiales](https://helpx.adobe.com/xd/desktop/introduction/faq.html). Estado de mantenimiento: Adobe no invierte en desarrollo continuado de nuevas funciones.
+- [C4] [Blackmagic Design · DaVinci Resolve](https://www.blackmagicdesign.com/products/davinciresolve). Cobertura funcional de edición, color, efectos y audio; oferta gratuita y Studio. No se asigna cuota de mercado.
+- [C5] [Google · Gemini Notebook](https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/). Evolución y cambio de nombre de NotebookLM a Gemini Notebook; trabajo asistido con documentos e información.
+- [C6] [Docusign · AI Assistant y agentes para acuerdos](https://investor.docusign.com/news-and-events/press-releases/news-details/2026/Docusign-Unveils-AI-Assistant-and-Agents-to-Power-the-Next-Era-of-Agreement-Work/default.aspx). Anuncio corporativo: capacidad y estrategia de producto, no prueba de sustitución de Acrobat ni de retorno financiero.
+- [C7] [Adobe · Condiciones y descripción de Firefly](https://helpx.adobe.com/legal/product-descriptions/adobe-firefly.html). Firefly IP Indemnification y Outputs: elegibilidad y límites contractuales de funciones y resultados.
+- [C8] [Runway · Investigación y modelos](https://runway.com/Research). Oferta de generación y edición de vídeo. El efecto sobre Adobe se presenta como hipótesis competitiva.
+- [C9] [Google · Evolución de Flow](https://blog.google/innovation-and-ai/models-and-research/google-labs/flow-updates-february-2026/). Herramientas de generación, edición y construcción de escenas; competencia por tareas de creación audiovisual.
+- [C10] [Salesforce · Novedades de marketing](https://www.salesforce.com/marketing/whats-new/). Agentforce, campañas y operaciones de marketing; alcance funcional de la competencia empresarial.
+- [C11] [Adobe · Gobernanza de Creative Cloud para empresas](https://business.adobe.com/products/creativecloud-business/governance.html). Cobertura empresarial condicionada, incluidos determinados resultados de modelos de Google y OpenAI. Revisar elegibilidad y contrato junto con [C7].
+- [P1] [ADBE · Historial de cotizaciones](https://stockanalysis.com/stocks/adbe/history/). Cierre ordinario del 07/12/2026: 214,91 USD. Precio de mercado, no cotización intradía ni dato de los estados financieros.
+- [P2] [ADBE · Cotizaciones de cierre por ejercicio fiscal](https://stockanalysis.com/stocks/adbe/financials/ratios/). Fila Last Close Price FY2021–FY2025: 616,53; 341,53; 612,47; 515,93 y 320,13 USD, respectivamente. Las fechas de cierre fiscal se contrastan con los 10-K.
+- [M1] [Modelo público reproducible de la revisión Adobe](https://github.com/idealab2026/laboratorio-cuantitativo/blob/main/scripts/adbe_review_math.py). Python estándar: inputs observados e hipótesis separados, histórico FY2021–FY2025, proyección anual, FCF IDC, FCFF, DCF, precios de entrada y estrés. Ejecutar python3 scripts/adbe_review_math.py; salida JSON con precisión completa.
+- [E26] [Adobe · 8-K Exhibit 99.1: FY2026 / Q4](https://www.sec.gov/Archives/edgar/data/796343/000079634326000177/adbeex991q426.htm). FY2026 release (furnished, unaudited); 2026-12-09; statements of income, balance sheets and Q4 cash flows
+- [R26] [Adobe · Prepared remarks Q4 FY2026](https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/90216202/c3w546yjthg.pdf). prepared remarks, pp 15–20: shares outstanding reduction, ARR, FY27 guidance and extra week
+- [IR26] [Adobe · Q4 FY2026 Financial Results](https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/90216202/ay5t34tarergf.pdf). FY2026 release pp 2–7: financial targets, GAAP statements
+- [D26] [Adobe · Investor datasheet 09/12/2026](https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/90216202/bsar3w4s5eyth.pdf). Páginas 1 y 2: customer groups, cuenta GAAP trimestral y anual
+- [P3] [Yahoo Finance · cierre de mercado ADBE 09/12/2026](https://finance.yahoo.com/quote/ADBE/?no_link=1). Dec 9 2026 at 16:00 EST regular close, 208.10; proveedor dinámico, requiere archivo verificable
+- [CEO] [Adobe · biografía Anil Chakravarthy](https://www.adobe.com/about-adobe/leaders/anil-chakravarthy.html). Trayectoria previa y puesto; consulta 10/12/2026
+- [CP1] [Canva · Melanie Perkins](https://www.canva.com/newsroom/news/author/melanie-perkins/). Cargo y lanzamientos; consultado 10/12/2026
+- [CP2] [Figma · Q3 2026 financial results](https://investor.figma.com/news-events/news/news-details/2026/Figma-Announces-Third-Quarter-2026-Financial-Results/default.aspx). 04/11/2026, ingresos, crecimiento y declaraciones CEO/CFO
+- [CP3] [Runway · AI Festival 2026](https://aif.runwayml.com/). Perfil de Cristobal Valenzuela; consultado 10/12/2026
+- [CP4] [Docusign · Q3 FY2027 financial results](https://investor.docusign.com/news-and-events/press-releases/news-details/2026/Docusign-Announces-Third-Quarter-Fiscal-2027-Financial-Results-Company-Increases-Fiscal-Year-2027-Guidance-for-Revenue-ARR-and-IAMs-Percentage-of-Total-ARR/default.aspx). 03/12/2026, ingresos, IAM, CEO
+- [CP5] [Salesforce · Executive management](https://investor.salesforce.com/governance/executive-management/default.aspx). Cargo de Marc Benioff; consulta 10/12/2026
+- [CP6] [Salesforce · Quarterly results](https://investor.salesforce.com/financials/quarterly-results/default.aspx). FY2026: ingresos, EBIT GAAP %, FCF; perímetro consolidado diferente
+- [MODEL] [Modelo provisional ADBE v2.0-candidate.2](https://github.com/idealab2026/laboratorio-cuantitativo/blob/midas/adbe-fy26-review-20261209/scripts/adbe_framework_candidate.mjs). Node estándar; cálculos completos y supuestos; candidato no ratificado
+- [DATA] [Modelo: registro de entradas y salidas](https://github.com/idealab2026/laboratorio-cuantitativo/blob/midas/adbe-fy26-review-20261209/research/adbe/FY26-framework-model.json). JSON: data y calculated, precisión completa; fecha de corte 10/12/2026
+- [CHARTS] [Datos y matrices para las figuras de la tesis maestra](https://github.com/idealab2026/laboratorio-cuantitativo/blob/midas/adbe-fy26-review-20261209/research/adbe/FY26-framework-figures.json). Datos de figuras y estado de preparación; no prueba de renderizado.
+- [ALPHA] [Adobe: regresiones de alfa y retornos mensuales reproducibles](https://github.com/idealab2026/laboratorio-cuantitativo/blob/midas/adbe-fy26-review-20261209/research/adbe/FY26-framework-supplement.json). alphaInput/alpha, niveles, tasas GS1M previas, OLS, residuos agregados e IC; ventana nov2021–nov2026
+- [RF] [Federal Reserve H.15 / FRED GS1M, tipo a un mes](https://fred.stlouisfed.org/data/GS1M). Observaciones mensuales nov2021–nov2026; % anual; tasa del mes anterior /1200, aproximación
+- [PRICEDATA] [Registro de fuentes y conciliación de cotizaciones ajustadas](https://github.com/idealab2026/laboratorio-cuantitativo/blob/midas/adbe-fy26-review-20261209/research/adbe/FY26-framework-supplement.json). alphaInput.sources y conventions: Digrin, Yahoo Finance, DataCedar, Stock Analysis, Inversionistas; solapamiento y cierres rechazados
+- [HIST] [Histórico financiero, capital y sensibilidad Adobe](https://github.com/idealab2026/laboratorio-cuantitativo/blob/midas/adbe-fy26-review-20261209/research/adbe/FY26-framework-supplement.json). annualInputs, historicalFinance, capitalSensitivity: 10-K FY21–25, 10-Q Q3 y 8-K Q4 FY26; cálculos
+- [SUPMODEL] [Cálculo reproducible de alfa y finanzas históricas](https://github.com/idealab2026/laboratorio-cuantitativo/blob/midas/adbe-fy26-review-20261209/scripts/adbe_framework_supplement.mjs). node scripts/adbe_framework_supplement.mjs; lee registro JSON, recalcula regresiones e histórico y comprueba resultados
+- [TAM24] [Adobe Summit 2024 · Investor Meeting](https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/amju76er354.pdf). Diapositivas 14, 30, 39 y 49: TAM 2024/2027 por categorías. Texto indexado y corroboración contemporánea; descarga/inspección visual del PDF bloqueada.
+- [TAMCHK] [Contraste contemporáneo de TAM Summit 2024](https://www.barrons.com/articles/adobe-ai-investor-18afe937). 26/03/2024: total y desglose por clouds. Contraste secundario.
+- [CP7] [Docusign · 10-Q Q3 FY2027](https://www.sec.gov/Archives/edgar/data/1261333/000126133326000112/docu-20261031.htm). MD&A, Financial Results for the Three and Nine Months Ended October 31, 2026 and 2025: EBIT, CFO, CapEx y SBC.
+- [CP8] [Salesforce · Q3 FY2027 earnings release](https://investor.salesforce.com/news/news-details/2026/Salesforce-Delivers-Record-Third-Quarter-Fiscal-2027-Results/). 02/12/2026: GAAP results, reconciliation of operating income, supplemental cash flow information, Informatica.
+- [CP9] [Docusign · equipo directivo](https://www.docusign.com/company/leadership). Biografías CEO y CFO, experiencia anterior; consulta 10/12/2026.
+- [CP10] [Salesforce · nombramiento Robin Washington](https://www.salesforce.com/news/press-releases/2025/02/05/salesforce-appoints-robin-washington-as-president-and-chief-operating-and-financial-officer/). 05/02/2025: nombramiento efectivo 21/03/2025, experiencia y funciones; corroborado con dirección vigente.
+- [H1] [Adobe · historia de la compañía](https://www.adobe.com/es/company.html). Cronología corporativa: 1982, 1985, 1987, 1990, 1991, 1993, 1999, 2008.
+- [PEERS] [Registro reproducible de mercado y comparables](https://github.com/idealab2026/laboratorio-cuantitativo/blob/midas/adbe-fy26-review-20261209/research/adbe/FY26-framework-peer-evidence.json). Operandos trimestrales, ratios GAAP/caja, TAM histórico y fórmula; límites de comparabilidad.
+- [P4] [Stock Analysis · Adobe histórico](https://stockanalysis.com/stocks/adbe/history/). Cierre regular 09/12/2026, 208,10 USD; proveedor secundario, corroborado con [P3].
+- [PFIG] [Stock Analysis · Figma histórico](https://stockanalysis.com/stocks/fig/history/). 09/12/2026 cierre regular 17,06 USD; contrastado con Yahoo Finance.
+- [PDOC] [Stock Analysis · Docusign histórico](https://stockanalysis.com/stocks/docu/history/). 09/12/2026 cierre regular 84,32 USD.
+- [PCRM] [Stock Analysis · Salesforce histórico](https://stockanalysis.com/stocks/crm/history/). 09/12/2026 cierre regular 174,77 USD.
+- [FIG25] [Figma · Q4 y FY2025](https://investor.figma.com/news-events/news/news-details/2026/Figma-Announces-Fourth-Quarter-and-Fiscal-Year-2025-Financial-Results/default.aspx). Estados de operaciones y cash flow Q4 2025, filas revenue, operating loss, net loss, D&A, SBC, CFO, CapEx, capitalized internal software.
+- [FIGQ3] [Figma · 10-Q Q3 2026](https://www.sec.gov/Archives/edgar/data/1579878/000162828026070272/fig-20260930.htm). Portada 30/10/2026, clases A/B/C; balance 30/09/2026; nota 9 equity y nota de premios CEO; estados de operaciones y caja 9M.
+- [FIGQ325] [Figma · 10-Q Q3 2025](https://www.sec.gov/Archives/edgar/data/1579878/000162828025049683/fig-20250930.htm). Balance 30/09/2025: equity, cash, marketable securities; no deuda financiera separada.
+- [DOC26] [Docusign · 10-K FY2026](https://www.sec.gov/Archives/edgar/data/1261333/000126133326000021/docu-20260131.htm). FY26: estados de resultados y cash flow, total revenue, EBIT, NI, D&A, SBC, CFO, compras PPE.
+- [DOCQ325] [Docusign · 10-Q Q3 FY2026](https://www.sec.gov/Archives/edgar/data/1261333/000126133325000150/docu-20251031.htm). Balance 31/10/2025; cash, current investments, equity; sin deuda financiera separada.
+- [CRM26] [Salesforce · Q4 y FY2026](https://investor.salesforce.com/news/news-details/2026/Salesforce-Delivers-Record-Fourth-Quarter-Fiscal-2026-Results/). Estados GAAP y cash flow Q4 FY26: revenue, EBIT, NI, D&A, SBC, CFO y capex.
+- [CRMQ3] [Salesforce · 10-Q Q3 FY2027](https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/crm-20261031.htm). Portada 27/11/2026; balance 31/10/2026; cash flow 9M, D&A incluye ROU; ASR de marzo y liquidación octubre.
+- [CRMQ325] [Salesforce · 10-Q Q3 FY2026](https://www.sec.gov/Archives/edgar/data/1108524/000110852425000238/crm-20251031.htm). Balance 31/10/2025: patrimonio, deuda, efectivo y valores negociables.
+- [ERP26] [Damodaran · ERP implícita de diciembre 2026](https://pages.stern.nyu.edu/adamodar/New_Home_Page/home.htm). Snapshot 01/12/2026: ERP TTM adjusted payout 4,62%; Treasury 4,96%; alternativas 3,55–6,08%. Fuente dinámica, dato fechado.
+- [RF10] [FRED · Treasury 10 años](https://fred.stlouisfed.org/series/DGS10). 08/12/2026: 5,01%, publicación 09/12/2026; contraste temporal; no se mezcla silenciosamente con la ERP del 01/12.
+- [G10] [Adobe · guía inicial FY2026](https://www.sec.gov/Archives/edgar/data/796343/000079634325000135/adbeex991q425.htm). Financial Targets diciembre 2025: guía de ingresos 25.900–26.100 MUSD y ARR +10,2%; excluía Semrush.
+- [TTM] [Registro de comparables TTM, coste de capital y gobierno](https://github.com/idealab2026/laboratorio-cuantitativo/blob/midas/adbe-fy26-review-20261209/research/adbe/FY26-framework-ttm-wacc-governance.json). inputs, peers, capmInputs/capm, gov, governanceCalc, guidance; operaciones reproducibles; no ratificación.
+- [TTMMODEL] [Modelo reproducible de comparables y CAPM](https://github.com/idealab2026/laboratorio-cuantitativo/blob/midas/adbe-fy26-review-20261209/scripts/adbe_framework_ttm_wacc.mjs). node scripts/adbe_framework_ttm_wacc.mjs; recalcula TTM, CAPM y DCF; comprueba igualdad con JSON.
