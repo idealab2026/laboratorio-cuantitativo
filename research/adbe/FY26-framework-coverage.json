@@ -683,7 +683,8 @@
         "F6",
         "G9",
         "G1",
-        "F9"
+        "F9",
+        "H1"
       ],
       "columns": [
         "Fecha",
@@ -692,7 +693,7 @@
         "Impacto en el negocio",
         "Fuente"
       ],
-      "note": "Faltan fecha exacta fundación, IPO y cronología completa con fuentes."
+      "note": "Cronología desde 1982 ampliada; IPO exacta pendiente de original."
     },
     {
       "id": "products_economics",
@@ -833,13 +834,16 @@
       "section": "competition",
       "subsection": "3.7",
       "subsection_title": "Tamaño de mercado: TAM, SAM y SOM",
-      "status": "missing",
+      "status": "partial",
       "web_locator": null,
       "pdf_locator": null,
       "draft_locator": "3.7 Tamaño de mercado: TAM, SAM y SOM",
       "source_refs": [
         "F5",
-        "R26"
+        "R26",
+        "TAM24",
+        "TAMCHK",
+        "PEERS"
       ],
       "columns": [
         "Mercado y geografía",
@@ -851,7 +855,7 @@
         "Método y supuestos",
         "Fuente"
       ],
-      "note": "TAM/SAM/SOM no acreditados; no forman parte del cálculo."
+      "note": "TAM de dirección Summit 2024 y CAGR por cloud calculado; SAM/SOM/cuota no acreditados. PDF original pendiente de inspección."
     },
     {
       "id": "industry_history",
@@ -931,7 +935,10 @@
         "CP3",
         "CP4",
         "CP5",
-        "CP6"
+        "CP6",
+        "CP7",
+        "CP8",
+        "PEERS"
       ],
       "columns": [
         "Empresa o ticker",
@@ -947,7 +954,7 @@
         "Período",
         "Fuente"
       ],
-      "note": "Pendiente precio/periodo homogéneo, ROIC y múltiplos de pares. ROIC ADBE ver fórmula."
+      "note": "Últimos trimestres: ingresos, EBIT GAAP, FCF, SBC y ratios; ROIC y múltiplos TTM, precio/acciones spot pendientes."
     },
     {
       "id": "market_share",
@@ -1516,7 +1523,11 @@
         "CP6",
         "C4",
         "C5",
-        "C9"
+        "C9",
+        "CP7",
+        "CP8",
+        "CP9",
+        "CP10"
       ],
       "columns": [
         "Empresa",
@@ -1529,7 +1540,7 @@
         "Fortalezas y riesgos comparables",
         "Fuente y fecha"
       ],
-      "note": "No completada la comparación por todas las funciones equivalentes; faltan proxies y biografías verificadas."
+      "note": "CEO y CFO de Docusign, COFO Salesforce contrastados; proxies y resto de puestos pendientes."
     },
     {
       "id": "executive_track_record",
@@ -2307,7 +2318,11 @@
         "DATA",
         "E26",
         "F5",
-        "F6"
+        "F6",
+        "ALPHA",
+        "SUPMODEL",
+        "HIST",
+        "PEERS"
       ],
       "columns": [
         "ID",
@@ -2318,7 +2333,7 @@
         "Unidad",
         "Resultado reproducido"
       ],
-      "note": "Ver cálculos anuales en 9.2–9.3; faltan series para alfa."
+      "note": "Alfa y ROIC reproducibles; validación externa y auditoría integral pendientes."
     },
     {
       "id": "assumption_register",
@@ -2516,7 +2531,21 @@
         "CP5",
         "CP6",
         "MODEL",
-        "DATA"
+        "DATA",
+        "CHARTS",
+        "ALPHA",
+        "RF",
+        "PRICEDATA",
+        "HIST",
+        "SUPMODEL",
+        "TAM24",
+        "TAMCHK",
+        "CP7",
+        "CP8",
+        "CP9",
+        "CP10",
+        "H1",
+        "PEERS"
       ],
       "columns": [
         "ID",
@@ -2527,7 +2556,7 @@
         "Estado de revisión",
         "Enlace"
       ],
-      "note": "Enlaces en lista de evidencia; no se reproducen documentos íntegros."
+      "note": "Índice sincronizado con evidencia; archivo de originales y auditoría pendientes."
     },
     {
       "id": "event_calendar",
@@ -3083,6 +3112,8 @@
     "No hay verificación web/PDF ni promoción a producción.",
     "Registro de sensibilidad muestra valores numéricos explícitos; el JSON conserva todos los decimales y rangos.",
     "ROIC proxy y alfa Jensen calculados; falta auditarlos independientemente, calibrar comparables/TAM y retorno incremental económico.",
-    "Las 30 familias gráficas tienen datos/matrices preliminares, no figuras verificadas."
+    "Las 30 familias gráficas tienen datos/matrices preliminares, no figuras verificadas.",
+    "TAM de dirección 2024 incorporado; no equivale a mercado actual. SAM/SOM/cuotas pendientes.",
+    "Comparativa trimestral GAAP/FCF/SBC completada para ADBE, FIG, DOCU y CRM; múltiplos TTM/ROIC comparables e incentivos de pares pendientes."
   ]
 }
