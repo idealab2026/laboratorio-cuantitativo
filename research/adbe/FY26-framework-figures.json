@@ -721,7 +721,7 @@
         [
           2021,
           15785,
-          null
+          0.22668635374572577
         ],
         [
           2022,
@@ -809,7 +809,7 @@
         13920,
         6590,
         5802,
-        "N/D"
+        4822
       ],
       [
         2022,
@@ -817,12 +817,12 @@
         15441,
         6954,
         6098,
-        "N/D"
+        4756
       ],
       [
         2023,
         19409,
-        "N/D",
+        17055,
         7522,
         6650,
         5428
@@ -858,7 +858,7 @@
       "E26",
       "M1"
     ],
-    "note": "Separar beneficios y márgenes; N/D no se interpola.",
+    "note": "Beneficios y márgenes anuales FY21–26 completos; EBITDA proxy; no sustituye datos trimestrales.",
     "status": "data_prepared_render_pending"
   },
   "cash_conversion": {
@@ -1055,6 +1055,26 @@
     "type": "lines",
     "data": [
       [
+        2021,
+        10.02,
+        14.307692307692308
+      ],
+      [
+        2022,
+        10.1,
+        15.70276008492569
+      ],
+      [
+        2023,
+        11.82,
+        15.124183006535947
+      ],
+      [
+        2024,
+        12.36,
+        17.495555555555555
+      ],
+      [
         2025,
         16.7,
         23.072599531615925
@@ -1070,7 +1090,7 @@
       "F5",
       "F6"
     ],
-    "note": "Solo dos ejercicios completos para ambas métricas.",
+    "note": "FY21–26: BPA diluido reportado y cash FCF / acciones diluidas medias.",
     "status": "data_prepared_render_pending"
   },
   "dilution": {

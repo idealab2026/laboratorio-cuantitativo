@@ -336,11 +336,13 @@ Fuentes: [C7] [C11] [F6] [F5] [F9].
 ### Capacidad de innovación e I+D
 I+D no es exclusivamente inversión en IA. Su crecimiento debe contrastarse con el valor capturado y con la rentabilidad incremental, no añadirlo otra vez al CapEx si ya figura en EBIT.
 #### Innovación e I+D
-Faltan FY23–24 y retorno por proyecto.
+Serie I+D anual FY21–26; retorno por proyecto no divulgado.
 | Período | Gasto I+D | I+D sobre ventas | Proyecto o producto | Hito | Resultado o monetización | Fuente |
 | --- | --- | --- | --- | --- | --- | --- |
 | 2021 | 2540 | 16,09 % | Plataforma | N/D | N/D | [F2] |
 | 2022 | 2987 | 16,97 % | Plataforma | N/D | N/D | [F2] |
+| 2023 | 3473 | 17,89 % | Plataforma | N/D | N/D | [F5] |
+| 2024 | 3944 | 18,34 % | Plataforma | N/D | N/D | [F5] |
 | 2025 | 4294 | 18,07 % | Creative y CXO | Firefly y aplicaciones | N/D | [E26] |
 | 2026 | 4829 | 18,13 % | Firefly y agentes | AI-first revenue >450 MUSD | No atribuir todo a I+D del ejercicio | [E26] [R26] |
 Fuentes: [F2] [E26] [R26].
@@ -424,15 +426,15 @@ Datos o matriz preparados en [CHARTS], aún no renderizados ni comprobados en we
 ### Evolución histórica de ingresos y beneficios
 Ingresos FY26 crecieron 12,09 %, frente a una caída del margen EBIT de 1,24 puntos. En Q4 los ingresos fueron 6.866 frente a 6.194 MUSD, +10,85 %, con EBIT 2.418 frente a 2.261 MUSD. La comparación anual FY24 incluye el coste de Figma. [E26] [D26] [F4]
 #### Cuenta de resultados histórica
-D&A/acreción histórica según M1; falta completar algunos campos FY21–23 y EBITDA trimestral.
+Cuenta anual GAAP FY21–26 conciliada (F2 p.54, F5 p.48, E26); EBITDA trimestral pendiente. D&A/acreción anual histórica según [M1]. Para crecimiento FY21, FY20 = 12.868 MUSD [F2].
 | Período | Ingresos | Crecimiento interanual | Coste de ventas | Beneficio bruto | EBITDA | D&A | EBIT | Resultado financiero | Impuestos | Beneficio neto | Fuente |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2021 | 15.785 | N/D | 1865 | 13.920 | 6590 proxy | 788 | 5802 | N/D | N/D | N/D | [F2] |
-| 2022 | 17.606 | 11,54 % | 2165 | 15.441 | 6954 proxy | 856 | 6098 | N/D | N/D | N/D | [F2] |
-| 2023 | 19.409 | 10,24 % | N/D | N/D | 7522 proxy | 872 | 6650 | N/D | N/D | 5428 | [F5] |
-| 2024 | 21.505 | 10,80 % | 2358 | 19.147 | 7598 proxy | 857 | 6741 | 190 | 1371 | 5560 | [F5] |
-| 2025 | 23.769 | 10,53 % | 2551 | 21.218 | 9524 proxy | 818 | 8706 | 28 | 1604 | 7130 | [F5] |
-| 2026 | 26.642 | 12,09 % | 2955 | 23.687 | 10.238 proxy | 810 | 9428 | -35 | 2100 | 7293 | [E26] |
+| 2021 | 15.785 | 22,67 % | 1865 | 13.920 | 6590 proxy | 788 | 5802 | -97 | 883 | 4822 | [F2] [M1] |
+| 2022 | 17.606 | 11,54 % | 2165 | 15.441 | 6954 proxy | 856 | 6098 | -90 | 1252 | 4756 | [F2] [M1] |
+| 2023 | 19.409 | 10,24 % | 2354 | 17.055 | 7522 proxy | 872 | 6650 | 149 | 1371 | 5428 | [F5] [M1] |
+| 2024 | 21.505 | 10,80 % | 2358 | 19.147 | 7598 proxy | 857 | 6741 | 190 | 1371 | 5560 | [F5] [M1] |
+| 2025 | 23.769 | 10,53 % | 2551 | 21.218 | 9524 proxy | 818 | 8706 | 28 | 1604 | 7130 | [F5] [M1] |
+| 2026 | 26.642 | 12,09 % | 2955 | 23.687 | 10.238 proxy | 810 | 9428 | -35 | 2100 | 7293 | [E26] [F6] |
 | Q1 FY2025 | 5714 | 10,27 % | 622 | 5092 | N/D | N/D | 2163 | 19 | 371 | 1811 | [D26] |
 | Q2 FY2025 | 5873 | 10,62 % | 638 | 5235 | N/D | N/D | 2109 | -8 | 410 | 1691 | [D26] |
 | Q3 FY2025 | 5988 | 10,72 % | 642 | 5346 | N/D | N/D | 2173 | 14 | 415 | 1772 | [D26] |
@@ -448,15 +450,15 @@ Datos o matriz preparados en [CHARTS], aún no renderizados ni comprobados en we
 ### Estructura de costes y márgenes
 El margen EBIT FY2026 es 35,39 % frente a 36,63 % en FY25. No se atribuye toda la caída a IA: mezcla, adquisiciones, gastos comerciales y G&A también intervienen. Q4 coste de suscripción / ingresos de suscripción = 681/6.675 = 10,20 % frente a 522/5.989 = 8,72 %. [E26]
 #### Costes y márgenes históricos
-Otros = amortización opex cuando verificada. EBITDA proxy no oficial.
+Otros = amortización opex y, FY24, penalización Figma de 1.000 MUSD. EBITDA proxy no oficial.
 | Período | Margen bruto | Margen EBITDA | Margen EBIT | Margen neto | I+D | Ventas y marketing | G&A | Otros costes | Fuente |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2021 | 88,18 % | 41,75 % proxy | 36,76 % | N/D | 2540 (16,09 %) | N/D | N/D | N/D | [F2] [M1] |
-| 2022 | 87,70 % | 39,50 % proxy | 34,64 % | N/D | 2987 (16,97 %) | N/D | N/D | N/D | [F2] [M1] |
-| 2023 | N/D | 38,76 % proxy | 34,26 % | 27,97 % | N/D | N/D | N/D | N/D | [F5] [M1] |
-| 2024 | 89,04 % | 35,33 % proxy | 31,35 % | 25,85 % | N/D | N/D | N/D | N/D | [F5] [M1] |
+| 2021 | 88,18 % | 41,75 % proxy | 36,76 % | 30,55 % | 2540 (16,09 %) | 4321 (27,37 %) | 1085 (6,87 %) | 172 (1,09 %) | [F2] [M1] |
+| 2022 | 87,70 % | 39,50 % proxy | 34,64 % | 27,01 % | 2987 (16,97 %) | 4968 (28,22 %) | 1219 (6,92 %) | 169 (0,96 %) | [F2] [M1] |
+| 2023 | 87,87 % | 38,76 % proxy | 34,26 % | 27,97 % | 3473 (17,89 %) | 5351 (27,57 %) | 1413 (7,28 %) | 168 (0,87 %) | [F5] [M1] |
+| 2024 | 89,04 % | 35,33 % proxy | 31,35 % | 25,85 % | 3944 (18,34 %) | 5764 (26,80 %) | 1529 (7,11 %) | 1169 (5,44 %); incluye Figma 1.000 | [F5] [M1] |
 | 2025 | 89,27 % | 40,07 % proxy | 36,63 % | 30,00 % | 4294 (18,07 %) | 6488 (27,30 %) | 1573 (6,62 %) | 157 (0,66 %) | [F5] [M1] |
-| 2026 | 88,91 % | 38,43 % proxy | 35,39 % | 27,37 % | 4829 (18,13 %) | 7309 (27,43 %) | 1971 (7,40 %) | 150 (0,56 %) | [E26] [M1] |
+| 2026 | 88,91 % | 38,43 % proxy | 35,39 % | 27,37 % | 4829 (18,13 %) | 7309 (27,43 %) | 1971 (7,40 %) | 150 (0,56 %) | [E26] [F6] |
 Fuentes: [F2] [F5] [E26] [M1].
 #### Evolución de beneficios y márgenes bruto, EBITDA, EBIT y neto
 Datos o matriz preparados en [CHARTS], aún no renderizados ni comprobados en web/PDF. Separar beneficios y márgenes; N/D no se interpola.
@@ -534,11 +536,11 @@ Los 399 M de acciones diluidas medias FY26 y 388 M Q4 no son acciones puntuales.
 Emisión real y acciones spot exactas pendientes. FCF/acción usa media diluida.
 | Período | Acciones básicas | Acciones diluidas | Acciones al cierre | SBC | Emisiones | Recompras | BPA diluido | FCF por acción | Fuente |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2021 | N/D | N/D | 475 | N/D | N/D | N/D | N/D | N/D | [F1] [M1] |
-| 2022 | N/D | N/D | 462 | N/D | N/D | N/D | N/D | N/D | [F2] [M1] |
-| 2023 | N/D | N/D | 455 | N/D | N/D | N/D | N/D | N/D | [F3] [M1] |
-| 2024 | N/D | N/D | 441 | N/D | N/D | N/D | N/D | N/D | [F4] [M1] |
-| 2025 | 426 | 427 | 413 | 1942 | N/D | 11281 | 16.7 | 23,07 | [F5] [M1] |
+| 2021 | 477 | 481 | 475 | N/D | N/D | N/D | 10,02 | 14,31 | [F2] [M1] |
+| 2022 | 470 | 471 | 462 | N/D | N/D | N/D | 10,10 | 15,70 | [F2] [M1] |
+| 2023 | 457 | 459 | 455 | N/D | N/D | N/D | 11,82 | 15,12 | [F5] [M1] |
+| 2024 | 447 | 450 | 441 | N/D | N/D | N/D | 12,36 | 17,50 | [F5] [M1] |
+| 2025 | 426 | 427 | 413 | 1942 | N/D | 11281 | 16,70 | 23,07 | [F5] [M1] |
 | FY26 | 399 | 399 | 384,09 proxy | 2102 | N/D | 8.845 MUSD; 34,2 M acciones | 18.27 | 25,61 | [E26] [F6] [R26] |
 Fuentes: [F1] [F2] [F3] [F4] [F5] [E26] [F6] [R26].
 #### Evolución del BPA y FCF por acción
@@ -812,166 +814,26 @@ Punto de partida FY26 observado; FY27 incluye 53 semanas. El modelo usa la guía
 Registro amplio; JSON incluye todos los parámetros e hipótesis; no validación independiente.
 | Escenario | Ejercicio | Variable | Hipótesis | Unidad | Dato ancla | Justificación | Rango o sensibilidad | Fuente |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Bear | 2027 | Ingresos | 27.300,00 | MUSD | FY27 guía 27.900–28.100; Bear inferior | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | Ver trayectorias | [MODEL] |
-| Bear | 2027 | Margen EBIT | 32,00 % | % | 35,39% FY26 | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 27–38% terminal | [MODEL] |
-| Bear | 2027 | CapEx mantenimiento | 245,70 | MUSD | 0,9% ingresos; proxy | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | No desglosado en cuentas | [MODEL] |
-| Bear | 2027 | CapEx crecimiento | 163,80 | MUSD | Provisión adicional | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 0,3–0,6% ingresos | [MODEL] |
-| Bear | 2027 | Circulante | 136,50 | MUSD | Salida explícita; no 0 histórico | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 0,2–0,5% ingresos | [MODEL] |
-| Bear | 2027 | M&A | 300,00 | MUSD | Provisión recurrencia, no obligación | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 300–1.000 anuales | [MODEL] |
-| Bear | 2027 | SBC | 2184,00 | MUSD | 8% ingresos, proxy observado | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | Requiere sensibilidad | [MODEL] |
-| Bear | 2027 | Recompras brutas | 3324,01 | MUSD | Presupuesto de caja y autorización | Calculado con límite de caja y autorización | Precio variable, ver 9.10 | [MODEL] |
-| Bear | 2028 | Ingresos | 26.244,40 | MUSD | FY27 guía 27.900–28.100; Bear inferior | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | Ver trayectorias | [MODEL] |
-| Bear | 2028 | Margen EBIT | 30,75 % | % | 35,39% FY26 | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 27–38% terminal | [MODEL] |
-| Bear | 2028 | CapEx mantenimiento | 236,20 | MUSD | 0,9% ingresos; proxy | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | No desglosado en cuentas | [MODEL] |
-| Bear | 2028 | CapEx crecimiento | 157,47 | MUSD | Provisión adicional | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 0,3–0,6% ingresos | [MODEL] |
-| Bear | 2028 | Circulante | 131,22 | MUSD | Salida explícita; no 0 histórico | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 0,2–0,5% ingresos | [MODEL] |
-| Bear | 2028 | M&A | 300,00 | MUSD | Provisión recurrencia, no obligación | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 300–1.000 anuales | [MODEL] |
-| Bear | 2028 | SBC | 2099,55 | MUSD | 8% ingresos, proxy observado | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | Requiere sensibilidad | [MODEL] |
-| Bear | 2028 | Recompras brutas | 3340,36 | MUSD | Presupuesto de caja y autorización | Calculado con límite de caja y autorización | Precio variable, ver 9.10 | [MODEL] |
-| Bear | 2029 | Ingresos | 25.981,96 | MUSD | FY27 guía 27.900–28.100; Bear inferior | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | Ver trayectorias | [MODEL] |
-| Bear | 2029 | Margen EBIT | 29,50 % | % | 35,39% FY26 | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 27–38% terminal | [MODEL] |
-| Bear | 2029 | CapEx mantenimiento | 233,84 | MUSD | 0,9% ingresos; proxy | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | No desglosado en cuentas | [MODEL] |
-| Bear | 2029 | CapEx crecimiento | 155,89 | MUSD | Provisión adicional | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 0,3–0,6% ingresos | [MODEL] |
-| Bear | 2029 | Circulante | 129,91 | MUSD | Salida explícita; no 0 histórico | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 0,2–0,5% ingresos | [MODEL] |
-| Bear | 2029 | M&A | 300,00 | MUSD | Provisión recurrencia, no obligación | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 300–1.000 anuales | [MODEL] |
-| Bear | 2029 | SBC | 2078,56 | MUSD | 8% ingresos, proxy observado | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | Requiere sensibilidad | [MODEL] |
-| Bear | 2029 | Recompras brutas | 3252,22 | MUSD | Presupuesto de caja y autorización | Calculado con límite de caja y autorización | Precio variable, ver 9.10 | [MODEL] |
-| Bear | 2030 | Ingresos | 25.981,96 | MUSD | FY27 guía 27.900–28.100; Bear inferior | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | Ver trayectorias | [MODEL] |
-| Bear | 2030 | Margen EBIT | 28,25 % | % | 35,39% FY26 | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 27–38% terminal | [MODEL] |
-| Bear | 2030 | CapEx mantenimiento | 233,84 | MUSD | 0,9% ingresos; proxy | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | No desglosado en cuentas | [MODEL] |
-| Bear | 2030 | CapEx crecimiento | 155,89 | MUSD | Provisión adicional | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 0,3–0,6% ingresos | [MODEL] |
-| Bear | 2030 | Circulante | 129,91 | MUSD | Salida explícita; no 0 histórico | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 0,2–0,5% ingresos | [MODEL] |
-| Bear | 2030 | M&A | 300,00 | MUSD | Provisión recurrencia, no obligación | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 300–1.000 anuales | [MODEL] |
-| Bear | 2030 | SBC | 2078,56 | MUSD | 8% ingresos, proxy observado | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | Requiere sensibilidad | [MODEL] |
-| Bear | 2030 | Recompras brutas | 0,00 | MUSD | Presupuesto de caja y autorización | Calculado con límite de caja y autorización | Precio variable, ver 9.10 | [MODEL] |
-| Bear | 2031 | Ingresos | 26.241,78 | MUSD | FY27 guía 27.900–28.100; Bear inferior | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | Ver trayectorias | [MODEL] |
-| Bear | 2031 | Margen EBIT | 27,00 % | % | 35,39% FY26 | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 27–38% terminal | [MODEL] |
-| Bear | 2031 | CapEx mantenimiento | 236,18 | MUSD | 0,9% ingresos; proxy | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | No desglosado en cuentas | [MODEL] |
-| Bear | 2031 | CapEx crecimiento | 157,45 | MUSD | Provisión adicional | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 0,3–0,6% ingresos | [MODEL] |
-| Bear | 2031 | Circulante | 131,21 | MUSD | Salida explícita; no 0 histórico | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 0,2–0,5% ingresos | [MODEL] |
-| Bear | 2031 | M&A | 300,00 | MUSD | Provisión recurrencia, no obligación | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 300–1.000 anuales | [MODEL] |
-| Bear | 2031 | SBC | 2099,34 | MUSD | 8% ingresos, proxy observado | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | Requiere sensibilidad | [MODEL] |
-| Bear | 2031 | Recompras brutas | 0,00 | MUSD | Presupuesto de caja y autorización | Calculado con límite de caja y autorización | Precio variable, ver 9.10 | [MODEL] |
-| Central | 2027 | Ingresos | 28.000,00 | MUSD | FY27 guía 27.900–28.100; Bear inferior | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | Ver trayectorias | [MODEL] |
-| Central | 2027 | Margen EBIT | 35,00 % | % | 35,39% FY26 | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 27–38% terminal | [MODEL] |
-| Central | 2027 | CapEx mantenimiento | 252,00 | MUSD | 0,9% ingresos; proxy | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | No desglosado en cuentas | [MODEL] |
-| Central | 2027 | CapEx crecimiento | 84,00 | MUSD | Provisión adicional | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 0,3–0,6% ingresos | [MODEL] |
-| Central | 2027 | Circulante | 56,00 | MUSD | Salida explícita; no 0 histórico | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 0,2–0,5% ingresos | [MODEL] |
-| Central | 2027 | M&A | 500,00 | MUSD | Provisión recurrencia, no obligación | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 300–1.000 anuales | [MODEL] |
-| Central | 2027 | SBC | 2240,00 | MUSD | 8% ingresos, proxy observado | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | Requiere sensibilidad | [MODEL] |
-| Central | 2027 | Recompras brutas | 6594,95 | MUSD | Presupuesto de caja y autorización | Calculado con límite de caja y autorización | Precio variable, ver 9.10 | [MODEL] |
-| Central | 2028 | Ingresos | 28.304,40 | MUSD | FY27 guía 27.900–28.100; Bear inferior | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | Ver trayectorias | [MODEL] |
-| Central | 2028 | Margen EBIT | 34,75 % | % | 35,39% FY26 | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 27–38% terminal | [MODEL] |
-| Central | 2028 | CapEx mantenimiento | 254,74 | MUSD | 0,9% ingresos; proxy | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | No desglosado en cuentas | [MODEL] |
-| Central | 2028 | CapEx crecimiento | 84,91 | MUSD | Provisión adicional | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 0,3–0,6% ingresos | [MODEL] |
-| Central | 2028 | Circulante | 56,61 | MUSD | Salida explícita; no 0 histórico | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 0,2–0,5% ingresos | [MODEL] |
-| Central | 2028 | M&A | 500,00 | MUSD | Provisión recurrencia, no obligación | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 300–1.000 anuales | [MODEL] |
-| Central | 2028 | SBC | 2264,35 | MUSD | 8% ingresos, proxy observado | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | Requiere sensibilidad | [MODEL] |
-| Central | 2028 | Recompras brutas | 7124,99 | MUSD | Presupuesto de caja y autorización | Calculado con límite de caja y autorización | Precio variable, ver 9.10 | [MODEL] |
-| Central | 2029 | Ingresos | 29.153,53 | MUSD | FY27 guía 27.900–28.100; Bear inferior | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | Ver trayectorias | [MODEL] |
-| Central | 2029 | Margen EBIT | 34,50 % | % | 35,39% FY26 | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 27–38% terminal | [MODEL] |
-| Central | 2029 | CapEx mantenimiento | 262,38 | MUSD | 0,9% ingresos; proxy | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | No desglosado en cuentas | [MODEL] |
-| Central | 2029 | CapEx crecimiento | 87,46 | MUSD | Provisión adicional | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 0,3–0,6% ingresos | [MODEL] |
-| Central | 2029 | Circulante | 58,31 | MUSD | Salida explícita; no 0 histórico | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 0,2–0,5% ingresos | [MODEL] |
-| Central | 2029 | M&A | 500,00 | MUSD | Provisión recurrencia, no obligación | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 300–1.000 anuales | [MODEL] |
-| Central | 2029 | SBC | 2332,28 | MUSD | 8% ingresos, proxy observado | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | Requiere sensibilidad | [MODEL] |
-| Central | 2029 | Recompras brutas | 7410,37 | MUSD | Presupuesto de caja y autorización | Calculado con límite de caja y autorización | Precio variable, ver 9.10 | [MODEL] |
-| Central | 2030 | Ingresos | 30.173,91 | MUSD | FY27 guía 27.900–28.100; Bear inferior | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | Ver trayectorias | [MODEL] |
-| Central | 2030 | Margen EBIT | 34,25 % | % | 35,39% FY26 | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 27–38% terminal | [MODEL] |
-| Central | 2030 | CapEx mantenimiento | 271,57 | MUSD | 0,9% ingresos; proxy | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | No desglosado en cuentas | [MODEL] |
-| Central | 2030 | CapEx crecimiento | 90,52 | MUSD | Provisión adicional | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 0,3–0,6% ingresos | [MODEL] |
-| Central | 2030 | Circulante | 60,35 | MUSD | Salida explícita; no 0 histórico | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 0,2–0,5% ingresos | [MODEL] |
-| Central | 2030 | M&A | 500,00 | MUSD | Provisión recurrencia, no obligación | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 300–1.000 anuales | [MODEL] |
-| Central | 2030 | SBC | 2413,91 | MUSD | 8% ingresos, proxy observado | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | Requiere sensibilidad | [MODEL] |
-| Central | 2030 | Recompras brutas | 6711,25 | MUSD | Presupuesto de caja y autorización | Calculado con límite de caja y autorización | Precio variable, ver 9.10 | [MODEL] |
-| Central | 2031 | Ingresos | 31.229,99 | MUSD | FY27 guía 27.900–28.100; Bear inferior | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | Ver trayectorias | [MODEL] |
-| Central | 2031 | Margen EBIT | 34,00 % | % | 35,39% FY26 | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 27–38% terminal | [MODEL] |
-| Central | 2031 | CapEx mantenimiento | 281,07 | MUSD | 0,9% ingresos; proxy | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | No desglosado en cuentas | [MODEL] |
-| Central | 2031 | CapEx crecimiento | 93,69 | MUSD | Provisión adicional | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 0,3–0,6% ingresos | [MODEL] |
-| Central | 2031 | Circulante | 62,46 | MUSD | Salida explícita; no 0 histórico | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 0,2–0,5% ingresos | [MODEL] |
-| Central | 2031 | M&A | 500,00 | MUSD | Provisión recurrencia, no obligación | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 300–1.000 anuales | [MODEL] |
-| Central | 2031 | SBC | 2498,40 | MUSD | 8% ingresos, proxy observado | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | Requiere sensibilidad | [MODEL] |
-| Central | 2031 | Recompras brutas | 8605,69 | MUSD | Presupuesto de caja y autorización | Calculado con límite de caja y autorización | Precio variable, ver 9.10 | [MODEL] |
-| Bull | 2027 | Ingresos | 28.100,00 | MUSD | FY27 guía 27.900–28.100; Bear inferior | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | Ver trayectorias | [MODEL] |
-| Bull | 2027 | Margen EBIT | 35,50 % | % | 35,39% FY26 | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 27–38% terminal | [MODEL] |
-| Bull | 2027 | CapEx mantenimiento | 252,90 | MUSD | 0,9% ingresos; proxy | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | No desglosado en cuentas | [MODEL] |
-| Bull | 2027 | CapEx crecimiento | 112,40 | MUSD | Provisión adicional | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 0,3–0,6% ingresos | [MODEL] |
-| Bull | 2027 | Circulante | 56,20 | MUSD | Salida explícita; no 0 histórico | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 0,2–0,5% ingresos | [MODEL] |
-| Bull | 2027 | M&A | 750,00 | MUSD | Provisión recurrencia, no obligación | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 300–1.000 anuales | [MODEL] |
-| Bull | 2027 | SBC | 2248,00 | MUSD | 8% ingresos, proxy observado | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | Requiere sensibilidad | [MODEL] |
-| Bull | 2027 | Recompras brutas | 6894,79 | MUSD | Presupuesto de caja y autorización | Calculado con límite de caja y autorización | Precio variable, ver 9.10 | [MODEL] |
-| Bull | 2028 | Ingresos | 29.234,80 | MUSD | FY27 guía 27.900–28.100; Bear inferior | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | Ver trayectorias | [MODEL] |
-| Bull | 2028 | Margen EBIT | 35,62 % | % | 35,39% FY26 | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 27–38% terminal | [MODEL] |
-| Bull | 2028 | CapEx mantenimiento | 263,11 | MUSD | 0,9% ingresos; proxy | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | No desglosado en cuentas | [MODEL] |
-| Bull | 2028 | CapEx crecimiento | 116,94 | MUSD | Provisión adicional | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 0,3–0,6% ingresos | [MODEL] |
-| Bull | 2028 | Circulante | 58,47 | MUSD | Salida explícita; no 0 histórico | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 0,2–0,5% ingresos | [MODEL] |
-| Bull | 2028 | M&A | 750,00 | MUSD | Provisión recurrencia, no obligación | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 300–1.000 anuales | [MODEL] |
-| Bull | 2028 | SBC | 2338,78 | MUSD | 8% ingresos, proxy observado | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | Requiere sensibilidad | [MODEL] |
-| Bull | 2028 | Recompras brutas | 7782,68 | MUSD | Presupuesto de caja y autorización | Calculado con límite de caja y autorización | Precio variable, ver 9.10 | [MODEL] |
-| Bull | 2029 | Ingresos | 31.281,24 | MUSD | FY27 guía 27.900–28.100; Bear inferior | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | Ver trayectorias | [MODEL] |
-| Bull | 2029 | Margen EBIT | 35,75 % | % | 35,39% FY26 | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 27–38% terminal | [MODEL] |
-| Bull | 2029 | CapEx mantenimiento | 281,53 | MUSD | 0,9% ingresos; proxy | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | No desglosado en cuentas | [MODEL] |
-| Bull | 2029 | CapEx crecimiento | 125,12 | MUSD | Provisión adicional | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 0,3–0,6% ingresos | [MODEL] |
-| Bull | 2029 | Circulante | 62,56 | MUSD | Salida explícita; no 0 histórico | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 0,2–0,5% ingresos | [MODEL] |
-| Bull | 2029 | M&A | 750,00 | MUSD | Provisión recurrencia, no obligación | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 300–1.000 anuales | [MODEL] |
-| Bull | 2029 | SBC | 2502,50 | MUSD | 8% ingresos, proxy observado | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | Requiere sensibilidad | [MODEL] |
-| Bull | 2029 | Recompras brutas | 7852,53 | MUSD | Presupuesto de caja y autorización | Calculado con límite de caja y autorización | Precio variable, ver 9.10 | [MODEL] |
-| Bull | 2030 | Ingresos | 33.470,92 | MUSD | FY27 guía 27.900–28.100; Bear inferior | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | Ver trayectorias | [MODEL] |
-| Bull | 2030 | Margen EBIT | 35,88 % | % | 35,39% FY26 | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 27–38% terminal | [MODEL] |
-| Bull | 2030 | CapEx mantenimiento | 301,24 | MUSD | 0,9% ingresos; proxy | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | No desglosado en cuentas | [MODEL] |
-| Bull | 2030 | CapEx crecimiento | 133,88 | MUSD | Provisión adicional | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 0,3–0,6% ingresos | [MODEL] |
-| Bull | 2030 | Circulante | 66,94 | MUSD | Salida explícita; no 0 histórico | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 0,2–0,5% ingresos | [MODEL] |
-| Bull | 2030 | M&A | 750,00 | MUSD | Provisión recurrencia, no obligación | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 300–1.000 anuales | [MODEL] |
-| Bull | 2030 | SBC | 2677,67 | MUSD | 8% ingresos, proxy observado | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | Requiere sensibilidad | [MODEL] |
-| Bull | 2030 | Recompras brutas | 8245,66 | MUSD | Presupuesto de caja y autorización | Calculado con límite de caja y autorización | Precio variable, ver 9.10 | [MODEL] |
-| Bull | 2031 | Ingresos | 35.479,18 | MUSD | FY27 guía 27.900–28.100; Bear inferior | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | Ver trayectorias | [MODEL] |
-| Bull | 2031 | Margen EBIT | 36,00 % | % | 35,39% FY26 | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 27–38% terminal | [MODEL] |
-| Bull | 2031 | CapEx mantenimiento | 319,31 | MUSD | 0,9% ingresos; proxy | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | No desglosado en cuentas | [MODEL] |
-| Bull | 2031 | CapEx crecimiento | 141,92 | MUSD | Provisión adicional | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 0,3–0,6% ingresos | [MODEL] |
-| Bull | 2031 | Circulante | 70,96 | MUSD | Salida explícita; no 0 histórico | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 0,2–0,5% ingresos | [MODEL] |
-| Bull | 2031 | M&A | 750,00 | MUSD | Provisión recurrencia, no obligación | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 300–1.000 anuales | [MODEL] |
-| Bull | 2031 | SBC | 2838,33 | MUSD | 8% ingresos, proxy observado | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | Requiere sensibilidad | [MODEL] |
-| Bull | 2031 | Recompras brutas | 10.646,03 | MUSD | Presupuesto de caja y autorización | Calculado con límite de caja y autorización | Precio variable, ver 9.10 | [MODEL] |
-| Extraordinario | 2027 | Ingresos | 28.100,00 | MUSD | FY27 guía 27.900–28.100; Bear inferior | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | Ver trayectorias | [MODEL] |
-| Extraordinario | 2027 | Margen EBIT | 35,50 % | % | 35,39% FY26 | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 27–38% terminal | [MODEL] |
-| Extraordinario | 2027 | CapEx mantenimiento | 252,90 | MUSD | 0,9% ingresos; proxy | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | No desglosado en cuentas | [MODEL] |
-| Extraordinario | 2027 | CapEx crecimiento | 168,60 | MUSD | Provisión adicional | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 0,3–0,6% ingresos | [MODEL] |
-| Extraordinario | 2027 | Circulante | 56,20 | MUSD | Salida explícita; no 0 histórico | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 0,2–0,5% ingresos | [MODEL] |
-| Extraordinario | 2027 | M&A | 1000,00 | MUSD | Provisión recurrencia, no obligación | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 300–1.000 anuales | [MODEL] |
-| Extraordinario | 2027 | SBC | 2248,00 | MUSD | 8% ingresos, proxy observado | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | Requiere sensibilidad | [MODEL] |
-| Extraordinario | 2027 | Recompras brutas | 6634,52 | MUSD | Presupuesto de caja y autorización | Calculado con límite de caja y autorización | Precio variable, ver 9.10 | [MODEL] |
-| Extraordinario | 2028 | Ingresos | 30.062,20 | MUSD | FY27 guía 27.900–28.100; Bear inferior | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | Ver trayectorias | [MODEL] |
-| Extraordinario | 2028 | Margen EBIT | 36,12 % | % | 35,39% FY26 | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 27–38% terminal | [MODEL] |
-| Extraordinario | 2028 | CapEx mantenimiento | 270,56 | MUSD | 0,9% ingresos; proxy | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | No desglosado en cuentas | [MODEL] |
-| Extraordinario | 2028 | CapEx crecimiento | 180,37 | MUSD | Provisión adicional | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 0,3–0,6% ingresos | [MODEL] |
-| Extraordinario | 2028 | Circulante | 60,12 | MUSD | Salida explícita; no 0 histórico | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 0,2–0,5% ingresos | [MODEL] |
-| Extraordinario | 2028 | M&A | 1000,00 | MUSD | Provisión recurrencia, no obligación | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 300–1.000 anuales | [MODEL] |
-| Extraordinario | 2028 | SBC | 2404,98 | MUSD | 8% ingresos, proxy observado | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | Requiere sensibilidad | [MODEL] |
-| Extraordinario | 2028 | Recompras brutas | 7876,42 | MUSD | Presupuesto de caja y autorización | Calculado con límite de caja y autorización | Precio variable, ver 9.10 | [MODEL] |
-| Extraordinario | 2029 | Ingresos | 33.068,42 | MUSD | FY27 guía 27.900–28.100; Bear inferior | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | Ver trayectorias | [MODEL] |
-| Extraordinario | 2029 | Margen EBIT | 36,75 % | % | 35,39% FY26 | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 27–38% terminal | [MODEL] |
-| Extraordinario | 2029 | CapEx mantenimiento | 297,62 | MUSD | 0,9% ingresos; proxy | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | No desglosado en cuentas | [MODEL] |
-| Extraordinario | 2029 | CapEx crecimiento | 198,41 | MUSD | Provisión adicional | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 0,3–0,6% ingresos | [MODEL] |
-| Extraordinario | 2029 | Circulante | 66,14 | MUSD | Salida explícita; no 0 histórico | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 0,2–0,5% ingresos | [MODEL] |
-| Extraordinario | 2029 | M&A | 1000,00 | MUSD | Provisión recurrencia, no obligación | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 300–1.000 anuales | [MODEL] |
-| Extraordinario | 2029 | SBC | 2645,47 | MUSD | 8% ingresos, proxy observado | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | Requiere sensibilidad | [MODEL] |
-| Extraordinario | 2029 | Recompras brutas | 8019,06 | MUSD | Presupuesto de caja y autorización | Calculado con límite de caja y autorización | Precio variable, ver 9.10 | [MODEL] |
-| Extraordinario | 2030 | Ingresos | 36.375,26 | MUSD | FY27 guía 27.900–28.100; Bear inferior | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | Ver trayectorias | [MODEL] |
-| Extraordinario | 2030 | Margen EBIT | 37,38 % | % | 35,39% FY26 | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 27–38% terminal | [MODEL] |
-| Extraordinario | 2030 | CapEx mantenimiento | 327,38 | MUSD | 0,9% ingresos; proxy | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | No desglosado en cuentas | [MODEL] |
-| Extraordinario | 2030 | CapEx crecimiento | 218,25 | MUSD | Provisión adicional | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 0,3–0,6% ingresos | [MODEL] |
-| Extraordinario | 2030 | Circulante | 72,75 | MUSD | Salida explícita; no 0 histórico | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 0,2–0,5% ingresos | [MODEL] |
-| Extraordinario | 2030 | M&A | 1000,00 | MUSD | Provisión recurrencia, no obligación | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 300–1.000 anuales | [MODEL] |
-| Extraordinario | 2030 | SBC | 2910,02 | MUSD | 8% ingresos, proxy observado | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | Requiere sensibilidad | [MODEL] |
-| Extraordinario | 2030 | Recompras brutas | 9249,93 | MUSD | Presupuesto de caja y autorización | Calculado con límite de caja y autorización | Precio variable, ver 9.10 | [MODEL] |
-| Extraordinario | 2031 | Ingresos | 39.649,04 | MUSD | FY27 guía 27.900–28.100; Bear inferior | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | Ver trayectorias | [MODEL] |
-| Extraordinario | 2031 | Margen EBIT | 38,00 % | % | 35,39% FY26 | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 27–38% terminal | [MODEL] |
-| Extraordinario | 2031 | CapEx mantenimiento | 356,84 | MUSD | 0,9% ingresos; proxy | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | No desglosado en cuentas | [MODEL] |
-| Extraordinario | 2031 | CapEx crecimiento | 237,89 | MUSD | Provisión adicional | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 0,3–0,6% ingresos | [MODEL] |
-| Extraordinario | 2031 | Circulante | 79,30 | MUSD | Salida explícita; no 0 histórico | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 0,2–0,5% ingresos | [MODEL] |
-| Extraordinario | 2031 | M&A | 1000,00 | MUSD | Provisión recurrencia, no obligación | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | 300–1.000 anuales | [MODEL] |
-| Extraordinario | 2031 | SBC | 3171,92 | MUSD | 8% ingresos, proxy observado | Supuestos del escenario en 9.7; ancla de esta fila; registro [DATA] | Requiere sensibilidad | [MODEL] |
-| Extraordinario | 2031 | Recompras brutas | 12.211,71 | MUSD | Presupuesto de caja y autorización | Calculado con límite de caja y autorización | Precio variable, ver 9.10 | [MODEL] |
+| Bear | 2027 | Variables operativas y de financiación | Ventas 27.300,00; EBIT 32,00 %; mant. 245,70; crec. 163,80; WC 136,50; M&A 300,00; SBC 2184,00; recompras 3324,01 | MUSD salvo margen | FY26 [E26]; FY27 [IR26] | Reglas de 9.7 y 10.3; caja 9.3 | Escenarios y sensibilidades 9.10 | [MODEL] [DATA] |
+| Bear | 2028 | Variables operativas y de financiación | Ventas 26.244,40; EBIT 30,75 %; mant. 236,20; crec. 157,47; WC 131,22; M&A 300,00; SBC 2099,55; recompras 3340,36 | MUSD salvo margen | FY26 [E26]; FY27 [IR26] | Reglas de 9.7 y 10.3; caja 9.3 | Escenarios y sensibilidades 9.10 | [MODEL] [DATA] |
+| Bear | 2029 | Variables operativas y de financiación | Ventas 25.981,96; EBIT 29,50 %; mant. 233,84; crec. 155,89; WC 129,91; M&A 300,00; SBC 2078,56; recompras 3252,22 | MUSD salvo margen | FY26 [E26]; FY27 [IR26] | Reglas de 9.7 y 10.3; caja 9.3 | Escenarios y sensibilidades 9.10 | [MODEL] [DATA] |
+| Bear | 2030 | Variables operativas y de financiación | Ventas 25.981,96; EBIT 28,25 %; mant. 233,84; crec. 155,89; WC 129,91; M&A 300,00; SBC 2078,56; recompras 0,00 | MUSD salvo margen | FY26 [E26]; FY27 [IR26] | Reglas de 9.7 y 10.3; caja 9.3 | Escenarios y sensibilidades 9.10 | [MODEL] [DATA] |
+| Bear | 2031 | Variables operativas y de financiación | Ventas 26.241,78; EBIT 27,00 %; mant. 236,18; crec. 157,45; WC 131,21; M&A 300,00; SBC 2099,34; recompras 0,00 | MUSD salvo margen | FY26 [E26]; FY27 [IR26] | Reglas de 9.7 y 10.3; caja 9.3 | Escenarios y sensibilidades 9.10 | [MODEL] [DATA] |
+| Central | 2027 | Variables operativas y de financiación | Ventas 28.000,00; EBIT 35,00 %; mant. 252,00; crec. 84,00; WC 56,00; M&A 500,00; SBC 2240,00; recompras 6594,95 | MUSD salvo margen | FY26 [E26]; FY27 [IR26] | Reglas de 9.7 y 10.3; caja 9.3 | Escenarios y sensibilidades 9.10 | [MODEL] [DATA] |
+| Central | 2028 | Variables operativas y de financiación | Ventas 28.304,40; EBIT 34,75 %; mant. 254,74; crec. 84,91; WC 56,61; M&A 500,00; SBC 2264,35; recompras 7124,99 | MUSD salvo margen | FY26 [E26]; FY27 [IR26] | Reglas de 9.7 y 10.3; caja 9.3 | Escenarios y sensibilidades 9.10 | [MODEL] [DATA] |
+| Central | 2029 | Variables operativas y de financiación | Ventas 29.153,53; EBIT 34,50 %; mant. 262,38; crec. 87,46; WC 58,31; M&A 500,00; SBC 2332,28; recompras 7410,37 | MUSD salvo margen | FY26 [E26]; FY27 [IR26] | Reglas de 9.7 y 10.3; caja 9.3 | Escenarios y sensibilidades 9.10 | [MODEL] [DATA] |
+| Central | 2030 | Variables operativas y de financiación | Ventas 30.173,91; EBIT 34,25 %; mant. 271,57; crec. 90,52; WC 60,35; M&A 500,00; SBC 2413,91; recompras 6711,25 | MUSD salvo margen | FY26 [E26]; FY27 [IR26] | Reglas de 9.7 y 10.3; caja 9.3 | Escenarios y sensibilidades 9.10 | [MODEL] [DATA] |
+| Central | 2031 | Variables operativas y de financiación | Ventas 31.229,99; EBIT 34,00 %; mant. 281,07; crec. 93,69; WC 62,46; M&A 500,00; SBC 2498,40; recompras 8605,69 | MUSD salvo margen | FY26 [E26]; FY27 [IR26] | Reglas de 9.7 y 10.3; caja 9.3 | Escenarios y sensibilidades 9.10 | [MODEL] [DATA] |
+| Bull | 2027 | Variables operativas y de financiación | Ventas 28.100,00; EBIT 35,50 %; mant. 252,90; crec. 112,40; WC 56,20; M&A 750,00; SBC 2248,00; recompras 6894,79 | MUSD salvo margen | FY26 [E26]; FY27 [IR26] | Reglas de 9.7 y 10.3; caja 9.3 | Escenarios y sensibilidades 9.10 | [MODEL] [DATA] |
+| Bull | 2028 | Variables operativas y de financiación | Ventas 29.234,80; EBIT 35,62 %; mant. 263,11; crec. 116,94; WC 58,47; M&A 750,00; SBC 2338,78; recompras 7782,68 | MUSD salvo margen | FY26 [E26]; FY27 [IR26] | Reglas de 9.7 y 10.3; caja 9.3 | Escenarios y sensibilidades 9.10 | [MODEL] [DATA] |
+| Bull | 2029 | Variables operativas y de financiación | Ventas 31.281,24; EBIT 35,75 %; mant. 281,53; crec. 125,12; WC 62,56; M&A 750,00; SBC 2502,50; recompras 7852,53 | MUSD salvo margen | FY26 [E26]; FY27 [IR26] | Reglas de 9.7 y 10.3; caja 9.3 | Escenarios y sensibilidades 9.10 | [MODEL] [DATA] |
+| Bull | 2030 | Variables operativas y de financiación | Ventas 33.470,92; EBIT 35,88 %; mant. 301,24; crec. 133,88; WC 66,94; M&A 750,00; SBC 2677,67; recompras 8245,66 | MUSD salvo margen | FY26 [E26]; FY27 [IR26] | Reglas de 9.7 y 10.3; caja 9.3 | Escenarios y sensibilidades 9.10 | [MODEL] [DATA] |
+| Bull | 2031 | Variables operativas y de financiación | Ventas 35.479,18; EBIT 36,00 %; mant. 319,31; crec. 141,92; WC 70,96; M&A 750,00; SBC 2838,33; recompras 10.646,03 | MUSD salvo margen | FY26 [E26]; FY27 [IR26] | Reglas de 9.7 y 10.3; caja 9.3 | Escenarios y sensibilidades 9.10 | [MODEL] [DATA] |
+| Extraordinario | 2027 | Variables operativas y de financiación | Ventas 28.100,00; EBIT 35,50 %; mant. 252,90; crec. 168,60; WC 56,20; M&A 1000,00; SBC 2248,00; recompras 6634,52 | MUSD salvo margen | FY26 [E26]; FY27 [IR26] | Reglas de 9.7 y 10.3; caja 9.3 | Escenarios y sensibilidades 9.10 | [MODEL] [DATA] |
+| Extraordinario | 2028 | Variables operativas y de financiación | Ventas 30.062,20; EBIT 36,12 %; mant. 270,56; crec. 180,37; WC 60,12; M&A 1000,00; SBC 2404,98; recompras 7876,42 | MUSD salvo margen | FY26 [E26]; FY27 [IR26] | Reglas de 9.7 y 10.3; caja 9.3 | Escenarios y sensibilidades 9.10 | [MODEL] [DATA] |
+| Extraordinario | 2029 | Variables operativas y de financiación | Ventas 33.068,42; EBIT 36,75 %; mant. 297,62; crec. 198,41; WC 66,14; M&A 1000,00; SBC 2645,47; recompras 8019,06 | MUSD salvo margen | FY26 [E26]; FY27 [IR26] | Reglas de 9.7 y 10.3; caja 9.3 | Escenarios y sensibilidades 9.10 | [MODEL] [DATA] |
+| Extraordinario | 2030 | Variables operativas y de financiación | Ventas 36.375,26; EBIT 37,38 %; mant. 327,38; crec. 218,25; WC 72,75; M&A 1000,00; SBC 2910,02; recompras 9249,93 | MUSD salvo margen | FY26 [E26]; FY27 [IR26] | Reglas de 9.7 y 10.3; caja 9.3 | Escenarios y sensibilidades 9.10 | [MODEL] [DATA] |
+| Extraordinario | 2031 | Variables operativas y de financiación | Ventas 39.649,04; EBIT 38,00 %; mant. 356,84; crec. 237,89; WC 79,30; M&A 1000,00; SBC 3171,92; recompras 12.211,71 | MUSD salvo margen | FY26 [E26]; FY27 [IR26] | Reglas de 9.7 y 10.3; caja 9.3 | Escenarios y sensibilidades 9.10 | [MODEL] [DATA] |
 Fuentes: [E26] [F6] [R26] [MODEL] [DATA].
 
 ### Proyecciones financieras a cinco años
@@ -1085,14 +947,14 @@ Media = suma de los cinco múltiplos / 5 = 36,805693×. Mediana = observación c
 Existe una limitación metodológica adicional: el FCF IDC histórico descuenta intereses netos y se combina con EV. Es una convención híbrida del modelo, no FCFF puro. Se conserva para comparar el mismo denominador entre años, se muestra íntegramente y se contrasta con un DCF sin intereses. No se promedia con múltiplos de competidores calculados con definiciones distintas.
 Ancla actual: EV = 208,10 × 384,09 + 145 = 80.074,13; IDC = (9.428 − 100) × 0,78 + 810 − 26.642 × 0,009 = 7846,06; cociente 10,21×. El denominador terminal ajustado es inferior al histórico por una provisión adicional de crecimiento/M&A; el múltiplo elegido no se presenta como estadístico homogéneo sobre ese denominador.
 #### Múltiplos históricos, actuales y pares
-EBITDA proxy. No serie homogénea de pares ni BPA FY21–24.
+EBITDA proxy. No serie homogénea de pares. BPA anual FY21–25 de F2 y F5.
 | Empresa | Fecha o ejercicio | Precio | Capitalización | EV | BPA | EBITDA | EBIT | FCF pertinente | PER | EV/EBITDA | EV/EBIT | EV/FCF | Fuente |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ADBE | 2021-12-03 | 616,53 | 292.851,75 | 291.176,75 | N/D | 6590,00 | 5802,00 | 5031,68 | N/D | 44,18× | 50,19× | 57,87× IDC | [F1] [P2] [M1] |
-| ADBE | 2022-12-02 | 341,53 | 157.786,86 | 155.819,86 | N/D | 6954,00 | 6098,00 | 5383,66 | N/D | 22,41× | 25,55× | 28,94× IDC | [F2] [P2] [M1] |
-| ADBE | 2023-12-01 | 612,47 | 278.673,85 | 274.465,85 | N/D | 7522,00 | 6650,00 | 5945,68 | N/D | 36,49× | 41,27× | 46,16× IDC | [F3] [P2] [M1] |
-| ADBE | 2024-11-29 | 515,93 | 227.525,13 | 225.267,13 | N/D | 7598,00 | 6741,00 | 6790,14 | N/D | 29,65× | 33,42× | 33,18× IDC | [F4] [P2] [M1] |
-| ADBE | 2025-11-28 | 320,13 | 132.213,69 | 131.828,69 | 16.7 | 9524,00 | 8706,00 | 7373,46 | 19,17× | 13,84× | 15,14× | 17,88× IDC | [F5] [P2] [M1] |
+| ADBE | 2021-12-03 | 616,53 | 292.851,75 | 291.176,75 | 10,02 | 6590,00 | 5802,00 | 5031,68 | 61,53× | 44,18× | 50,19× | 57,87× IDC | [F1] [P2] [M1] [F2] |
+| ADBE | 2022-12-02 | 341,53 | 157.786,86 | 155.819,86 | 10,10 | 6954,00 | 6098,00 | 5383,66 | 33,81× | 22,41× | 25,55× | 28,94× IDC | [F2] [P2] [M1] [F2] |
+| ADBE | 2023-12-01 | 612,47 | 278.673,85 | 274.465,85 | 11,82 | 7522,00 | 6650,00 | 5945,68 | 51,82× | 36,49× | 41,27× | 46,16× IDC | [F3] [P2] [M1] [F5] |
+| ADBE | 2024-11-29 | 515,93 | 227.525,13 | 225.267,13 | 12,36 | 7598,00 | 6741,00 | 6790,14 | 41,74× | 29,65× | 33,42× | 33,18× IDC | [F4] [P2] [M1] [F5] |
+| ADBE | 2025-11-28 | 320,13 | 132.213,69 | 131.828,69 | 16,70 | 9524,00 | 8706,00 | 7373,46 | 19,17× | 13,84× | 15,14× | 17,88× IDC | [F5] [P2] [M1] [F5] |
 | ADBE | 09/12/26 | 208,10 | 79.929,13 | 80.074,13 | 18.27 | 10.238,00 | 9428 | 7846,06 | 11,39× | 7,82× | 8,49× | 10,21× IDC proxy | [E26] [F6] [P3] [MODEL] |
 Fuentes: [F1] [F2] [F3] [F4] [F5] [P2] [M1] [E26] [F6] [P3] [MODEL].
 #### Múltiplos históricos, actuales y comparables
