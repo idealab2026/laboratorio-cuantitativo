@@ -1,7 +1,7 @@
 {
-  "age_seconds": 460,
+  "age_seconds": 1470,
   "captured_at_utc": "2026-12-10T11:14:35+00:00",
-  "checked_at_utc": "2026-12-10T11:22:15.375754+00:00",
+  "checked_at_utc": "2026-12-10T11:39:05.590362+00:00",
   "consumers": {
     "buy_the_dip_strategy": {
       "ledger_status": "observed",
@@ -188,11 +188,11 @@
   "policy": "common_raw_daily_primary",
   "recovered_bar_methods": {},
   "revision_hashes": [],
-  "run_id": "48533044525",
+  "run_id": "48536700709",
   "schema": "midas.xnys_source_health.v1",
   "sha256": "21efcc64c95f776e06fa97723ac0099a02f58bdedad636735ea1bff70290bed7",
   "status": "snapshot_verified",
-  "trigger_event": "schedule",
+  "trigger_event": "workflow_run",
   "unavailable_symbols": [
     "AES",
     "TECH"
