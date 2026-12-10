@@ -1,7 +1,7 @@
 // ADBE research candidate; not ratified; Node standard library, no network.
 // Execute: node scripts/adbe_framework_candidate.mjs
 export const data = {
-  "version": "ADBE v2.0-candidate.1 / framework 2026-12-08.3",
+  "version": "ADBE v2.0-candidate.2 / framework 2026-12-08.3",
   "cutoff": "2026-12-10",
   "reference": {
     "price": 208.1,
@@ -164,7 +164,17 @@ export const data = {
     "normalizedAnchorWC": 0,
     "anchorWCRationale": "match historical normalized IDC convention; forecast WC not zero",
     "noteRationale": "Q3 note principal assumed unchanged following Q4 (commercial paper repayment does not verify each note); use principal 6150 rather than FY26 carrying 6092, explain 58 difference; model no refinancing and half-year coupon on maturities, conservative simplification vs actual early dates",
-    "buybackRationale": "cash budget, not imposed terminal shares. Existing 22,530 authorization capped through FY29; any renewal modeled explicitly beginning FY30 (not approved). Allocation share applies to annual cash after capex, acquisitions, tax settlement and note maturities, subject to floor. Assumed repurchase price path is independent of terminal valuation. No dividends assumed. Projected issuance from SBC net of net settlement is a proxy, not exact shares issued; compare guidance weighted average using linear net retirement."
+    "buybackRationale": "Gross buyback budget determined by generated cash, note principal payments, net equity settlement, M&A, reserve and board authorization. Base path solves a fixed point: intra-year repurchase price interpolates geometrically between regular-session reference and resulting terminal price. No exogenous desired target. Compare exogenous price paths and no net retirement as sensitivities. Interim cash yield 2% is recognized in cash, not terminal normalized interest. No dividend, no new debt; renew authorization assumed from FY30 in central/bull/extra, not in bear. SBC divided by scenario repurchase price is proxy for issuance, not measured grant/vesting. FY27 guidance 365 weighted shares is a diagnostic, not imposed end-year share count.",
+    "terminalFlowRationale": "Primary valuation: normalized IDC less incremental growth capex and recurring acquisition provision. Constant normalized net interest of 100 M avoids capitalizing interest income on surplus cash that is separately added in the EV–equity bridge. Same IDC convention and historical/current anchor as a reference, but adjusted flow is lower than the historical unadjusted denominator: explicit conservative haircut, not a statistically calibrated homogeneous multiple. Unadjusted IDC retained as sensitivity.",
+    "repurchasePriceGrowthSensitivity": [
+      -0.05,
+      0,
+      0.05,
+      0.1,
+      0.15,
+      0.2
+    ],
+    "noCreditRationale": "No credit for cash beyond reserve is a capital-allocation stress: cash may be destroyed on acquisitions or otherwise unproductive; not baseline fair value nor automatic discount."
   },
   "cases": {
     "Bear": {
@@ -255,62 +265,68 @@ export const data = {
 };
 export function calculate(data) {
  const o=data.observed,a=data.assumptions,p=data.reference.price,N=data.reference.years;
- const fy26=o.FY26,fy25=o.FY25;
- const cash=fy26.cash+fy26.shortInvestments, carryingDebt=fy26.currentDebt+fy26.longDebt;
- const spotProxy=fy25.spotSharesRounded*(1-fy26.shareReductionRounded), principal=o.notes.reduce((s,n)=>s+n.principal,0);
+ const f=o.FY26,h=o.FY25,cash=f.cash+f.shortInvestments,carry=f.currentDebt+f.longDebt,principal=o.notes.reduce((s,n)=>s+n.principal,0),spot=h.spotSharesRounded*(1-f.shareReductionRounded);
  const agg=Object.fromEntries(Object.keys(o.cash9M).filter(k=>k!=="source").map(k=>[k,o.cash9M[k]+o.cashQ4[k]]));
- const actual={...agg,cashFCF:agg.cfo-agg.capex,cashFCFLessSBC:agg.cfo-agg.capex-agg.sbc,afterMnaRepurchases:agg.cfo-agg.capex-agg.acquisitions-agg.repurchases,afterEquitySettlement:agg.cfo-agg.capex-agg.acquisitions-agg.repurchases-agg.equityNetSettlement,otherCFO:agg.cfo-fy26.netIncome-agg.da-agg.sbc,netDebtCarrying:carryingDebt-cash,principalVsCarrying:principal-carryingDebt,spotProxy,spotReferenceEV:p*spotProxy+carryingDebt-cash,normalizedIDC:(fy26.ebit-a.normalizedAnchorInterest)*(1-a.tax)+agg.da-fy26.revenue*a.maintenance,margin:fy26.ebit/fy26.revenue,priorMargin:fy25.ebit/fy25.revenue,revenueGrowth:fy26.revenue/fy25.revenue-1};
+ const actual={...agg,cashFCF:agg.cfo-agg.capex,cashFCFLessSBC:agg.cfo-agg.capex-agg.sbc,afterMnaRepurchases:agg.cfo-agg.capex-agg.acquisitions-agg.repurchases,afterEquitySettlement:agg.cfo-agg.capex-agg.acquisitions-agg.repurchases-agg.equityNetSettlement,otherCFO:agg.cfo-f.netIncome-agg.da-agg.sbc,netDebtCarrying:carry-cash,principalVsCarrying:principal-carry,spotProxy:spot,spotReferenceEV:p*spot+carry-cash,normalizedIDC:(f.ebit-a.normalizedAnchorInterest)*(1-a.tax)+agg.da-f.revenue*a.maintenance,margin:f.ebit/f.revenue,priorMargin:h.ebit/h.revenue,revenueGrowth:f.revenue/h.revenue-1};
  actual.proxyMultiple=actual.spotReferenceEV/actual.normalizedIDC;
- actual.guidanceGrowth=(o.guidance.revenueLow+o.guidance.revenueHigh)/2/fy26.revenue-1;
- actual.guidanceGrowth52Weeks=((o.guidance.revenueLow+o.guidance.revenueHigh)/2-o.guidance.extraWeek)/fy26.revenue-1;
+ actual.guidanceGrowth=(o.guidance.revenueLow+o.guidance.revenueHigh)/2/f.revenue-1;
+ actual.guidanceGrowth52Weeks=((o.guidance.revenueLow+o.guidance.revenueHigh)/2-o.guidance.extraWeek)/f.revenue-1;
  actual.guidanceImpliedNI=(o.guidance.epsLow+o.guidance.epsHigh)/2*o.guidance.avgDilutedShares;
  actual.guidanceImpliedMargin=(actual.guidanceImpliedNI/(1-o.guidance.gaapTax)+a.normalizedAnchorInterest)/((o.guidance.revenueLow+o.guidance.revenueHigh)/2);
- const results={};
- for(const [name,c] of Object.entries(data.cases)){
-  let liquidity=cash,debt=principal,shares=spotProxy,auth=fy26.authorizationRemaining,revenue=c.fy27;
+ function project(c,priceGrowth,offsetOnly=false){
+  let liquidity=cash,debt=principal,shares=spot,auth=f.authorizationRemaining,revenue=c.fy27;
   const rows=[];
   for(let i=0;i<5;i++){
    const year=2027+i;
    if(i===1)revenue=(revenue-o.guidance.extraWeek)*(1+c.growth[0]);
    if(i>1)revenue*=1+c.growth[i-1];
-   const margin=c.startMargin+(c.endMargin-c.startMargin)*i/4,ebit=revenue*margin;
-   const due=o.notes.filter(n=>n.year===year).reduce((s,n)=>s+n.principal,0);
+   const margin=c.startMargin+(c.endMargin-c.startMargin)*i/4,ebit=revenue*margin,due=o.notes.filter(n=>n.year===year).reduce((s,n)=>s+n.principal,0);
    const grossInterest=o.notes.filter(n=>n.year>=year).reduce((s,n)=>s+n.principal*n.coupon*(n.year===year?.5:1),0);
-   const cashInterest=liquidity*a.cashYield,netInterest=grossInterest-cashInterest;
-   const taxes=(ebit-netInterest)*a.tax,netIncome=ebit-netInterest-taxes,da=revenue*a.da,maintenance=revenue*a.maintenance,growthCapex=revenue*c.growthCapex,wc=revenue*c.wc,sbc=revenue*a.sbc,settlement=sbc*a.netSettlement;
-   const idc=netIncome+da-maintenance-wc;
-   const fcff=ebit*(1-a.tax)+da-maintenance-wc;
-   const fcffEconomic=fcff-growthCapex-c.mna;
-   const cfo=netIncome+da+sbc-wc,cashFCF=cfo-maintenance-growthCapex;
-   const reserve=(revenue-ebit)*a.cashReserveMonths/12;
-   const annualCash=cashFCF-c.mna-settlement-due;
-   const beforeRepurchase=liquidity+annualCash;
-   const financingGap=Math.max(0,reserve-beforeRepurchase);
-   // No assumed new financing; if liquidity falls below floor, report as unfunded.
+   const cashInterest=liquidity*a.cashYield,netInterest=grossInterest-cashInterest,taxes=(ebit-netInterest)*a.tax,netIncome=ebit-netInterest-taxes,da=revenue*a.da,maintenance=revenue*a.maintenance,growthCapex=revenue*c.growthCapex,wc=revenue*c.wc,sbc=revenue*a.sbc,settlement=sbc*a.netSettlement;
+   const idcCash=netIncome+da-maintenance-wc;
+   const idc=(ebit-a.normalizedAnchorInterest)*(1-a.tax)+da-maintenance-wc;
+   const terminalFlow=idc-growthCapex-c.mna;
+   const fcff=ebit*(1-a.tax)+da-maintenance-wc,fcffEconomic=fcff-growthCapex-c.mna;
+   const cfo=netIncome+da+sbc-wc,cashFCF=cfo-maintenance-growthCapex,reserve=(revenue-ebit)*a.cashReserveMonths/12,annualCash=cashFCF-c.mna-settlement-due,beforeRepurchase=liquidity+annualCash,financingGap=Math.max(0,reserve-beforeRepurchase);
    const renewal=i>=3&&c.renewAuthorization;
    if(i>=3&&!c.renewAuthorization)auth=0;
    const limit=renewal?Infinity:auth;
-   const grossRepurchases=Math.min(Math.max(0,annualCash)*c.buybackAllocation,Math.max(0,beforeRepurchase-reserve),limit);
+   const grossRepurchases=Math.min(Math.max(0,annualCash)*c.buybackAllocation,Math.max(0,beforeRepurchase-reserve),limit,offsetOnly?sbc-settlement:Infinity);
    if(!renewal)auth-=grossRepurchases;
-   const repurchasePrice=p*(1+c.buybackPriceGrowth)**(i+.5);
-   const issuanceProxy=(sbc-settlement)/repurchasePrice;
-   const repurchasedShares=grossRepurchases/repurchasePrice;
-   const endShares=shares+issuanceProxy-repurchasedShares,averageShares=(shares+endShares)/2;
-   const endLiquidity=beforeRepurchase-grossRepurchases,endDebt=debt-due;
-   const row={year,revenue,margin,ebit,grossInterest,cashInterest,netInterest,taxes,netIncome,da,maintenance,growthCapex,wc,sbc,settlement,idc,fcff,fcffEconomic,cfo,cashFCF,mna:c.mna,openingLiquidity:liquidity,reserve,due,annualCash,beforeRepurchase,financingGap,grossRepurchases,authorizationRemaining:renewal?null:auth,renewalAssumed:renewal,repurchasePrice,openingShares:shares,issuanceProxy,repurchasedShares,averageShares,endShares,epsProxy:netIncome/averageShares,openingDebt:debt,endDebt,endLiquidity,excessCash:Math.max(0,endLiquidity-reserve)};
-   if(Math.abs(row.endLiquidity-(row.openingLiquidity+row.cashFCF-row.mna-row.settlement-row.due-row.grossRepurchases))>1e-8||Math.abs(row.endShares-(row.openingShares+row.issuanceProxy-row.repurchasedShares))>1e-8||row.endShares<=0||row.endDebt<0)throw Error("Bridge failed");
+   const repurchasePrice=p*(1+priceGrowth)**(i+.5),issuanceProxy=(sbc-settlement)/repurchasePrice,repurchasedShares=grossRepurchases/repurchasePrice,endShares=shares+issuanceProxy-repurchasedShares,averageShares=(shares+endShares)/2,endLiquidity=beforeRepurchase-grossRepurchases,endDebt=debt-due;
+   const row={year,revenue,margin,ebit,grossInterest,cashInterest,netInterest,taxes,netIncome,da,maintenance,growthCapex,wc,sbc,settlement,idcCash,idc,terminalFlow,fcff,fcffEconomic,cfo,cashFCF,mna:c.mna,openingLiquidity:liquidity,reserve,due,annualCash,beforeRepurchase,financingGap,grossRepurchases,authorizationRemaining:renewal?null:auth,renewalAssumed:renewal,repurchasePrice,openingShares:shares,issuanceProxy,repurchasedShares,averageShares,endShares,epsProxy:netIncome/averageShares,openingDebt:debt,endDebt,endLiquidity,excessCash:Math.max(0,endLiquidity-reserve)};
+   if(Math.abs(row.endLiquidity-(row.openingLiquidity+row.cashFCF-row.mna-row.settlement-row.due-row.grossRepurchases))>1e-8||Math.abs(row.endShares-(row.openingShares+row.issuanceProxy-row.repurchasedShares))>1e-8||row.endShares<=0||row.endDebt<0||row.grossRepurchases<0||(!renewal&&auth<-.00001))throw Error("Bridge failed");
    rows.push(row);liquidity=endLiquidity;debt=endDebt;shares=endShares;
   }
   const last=rows.at(-1),financed=rows.every(r=>r.financingGap===0);
-  const enterprise=last.idc*c.exitMultiple, equity=enterprise-last.endDebt+last.excessCash;
-  const terminalPrice=financed?Math.max(0,equity)/last.endShares:null;
-  const noExcessPrice=financed?Math.max(0,enterprise-last.endDebt)/last.endShares:null;
-  const reinvestmentAdjustedPrice=financed?Math.max(0,(last.idc-last.growthCapex-last.mna)*c.exitMultiple-last.endDebt+last.excessCash)/last.endShares:null;
-  const pvFlows=rows.reduce((s,r,i)=>s+r.fcffEconomic/(1+c.wacc)**(i+1),0);
-  const terminalEvDCF=last.fcffEconomic*(1+c.perpetualGrowth)/(c.wacc-c.perpetualGrowth),pvTerminal=terminalEvDCF/(1+c.wacc)**5;
-  const initialReserve=(fy26.revenue-fy26.ebit)*a.cashReserveMonths/12,initialExcess=Math.max(0,cash-initialReserve);
-  const dcfPrice=(pvFlows+pvTerminal-principal+initialExcess)/spotProxy;
-  results[name]={assumptions:c,rows,financed,terminalPrice,enterprise,equity,noExcessPrice,reinvestmentAdjustedPrice,cagr:terminalPrice===null?null:(terminalPrice/p)**(1/N)-1,entryPrices:terminalPrice===null?null:Object.fromEntries([.10,.12,.15,.20].map(x=>[x,terminalPrice/(1+x)**N])),dcf:{pvFlows,terminalEvDCF,pvTerminal,terminalShare:pvTerminal/(pvFlows+pvTerminal),initialReserve,initialExcess,price:dcfPrice},multipleSensitivity:[6,8,10,12,14,16,18].map(x=>({multiple:x,price:(last.idc*x-last.endDebt+last.excessCash)/last.endShares,cagr:(((last.idc*x-last.endDebt+last.excessCash)/last.endShares)/p)**(1/N)-1})),fy27GuideComparison:{avgShares:rows[0].averageShares,guideAvgShares:o.guidance.avgDilutedShares,cfo:rows[0].cfo,guideCFO:o.guidance.cfo,epsProxy:rows[0].epsProxy,guideEPS:(o.guidance.epsLow+o.guidance.epsHigh)/2}};
+  const enterprise=last.terminalFlow*c.exitMultiple,equity=enterprise-last.endDebt+last.excessCash;
+  const terminalPrice=financed&&equity>0?equity/last.endShares:null;
+  const unadjustedPrice=financed?(last.idc*c.exitMultiple-last.endDebt+last.excessCash)/last.endShares:null;
+  const noExcessPrice=financed?(enterprise-last.endDebt)/last.endShares:null;
+  const pvFlows=rows.reduce((s,r,i)=>s+r.fcffEconomic/(1+c.wacc)**(i+1),0),terminalEvDCF=last.fcffEconomic*(1+c.perpetualGrowth)/(c.wacc-c.perpetualGrowth),pvTerminal=terminalEvDCF/(1+c.wacc)**5,initialReserve=(f.revenue-f.ebit)*a.cashReserveMonths/12,initialExcess=Math.max(0,cash-initialReserve),dcfPrice=(pvFlows+pvTerminal-principal+initialExcess)/spot;
+  return {rows,financed,terminalPrice,enterprise,equity,unadjustedPrice,noExcessPrice,dcf:{pvFlows,terminalEvDCF,pvTerminal,terminalShare:pvTerminal/(pvFlows+pvTerminal),initialReserve,initialExcess,price:dcfPrice},priceGrowth};
+ }
+ const results={};
+ for(const [name,c] of Object.entries(data.cases)){
+  let rate=c.buybackPriceGrowth;let v;
+  for(let i=0;i<100;i++){
+   v=project(c,rate);
+   if(v.terminalPrice===null)break;
+   const implied=(v.terminalPrice/p)**(1/N)-1;
+   if(Math.abs(implied-rate)<1e-11){rate=implied;break}
+   rate=(rate+implied)/2;
+  }
+  v=project(c,rate);
+  const cagr=v.terminalPrice===null?null:(v.terminalPrice/p)**(1/N)-1;
+  if(cagr!==null&&Math.abs(cagr-rate)>1e-8)throw Error("Repurchase path did not converge");
+  const last=v.rows.at(-1);
+  const dcfSensitivity=[];
+  for(const wacc of [.08,.09,.10,.11,.12])for(const gg of [0,.01,.02,.03]){
+   const pv=v.rows.reduce((s,q,i)=>s+q.fcffEconomic/(1+wacc)**(i+1),0);
+   const tv=last.fcffEconomic*(1+gg)/(wacc-gg)/(1+wacc)**5;
+   dcfSensitivity.push({wacc,g:gg,price:(pv+tv-principal+v.dcf.initialExcess)/spot});
+  }
+  results[name]={assumptions:c,...v,cagr,entryPrices:v.terminalPrice===null?null:Object.fromEntries([.10,.12,.15,.20].map(x=>[x,v.terminalPrice/(1+x)**N])),multipleSensitivity:[6,8,10,12,14,16,18].map(x=>({multiple:x,price:(last.terminalFlow*x-last.endDebt+last.excessCash)/last.endShares,cagr:(((last.terminalFlow*x-last.endDebt+last.excessCash)/last.endShares)/p)**(1/N)-1,nature:"partial sensitivity; shares and liquidity held fixed"})),buybackSensitivity:a.repurchasePriceGrowthSensitivity.map(x=>{const q=project(c,x);return {priceGrowth:x,target:q.terminalPrice,endShares:q.rows.at(-1).endShares,excessCash:q.rows.at(-1).excessCash}}),offsetOnlySensitivity:(()=>{const q=project(c,rate,true);return{target:q.terminalPrice,endShares:q.rows.at(-1).endShares,excessCash:q.rows.at(-1).excessCash}})(),dcfSensitivity,fy27GuideComparison:{avgShares:v.rows[0].averageShares,guideAvgShares:o.guidance.avgDilutedShares,cfo:v.rows[0].cfo,guideCFO:o.guidance.cfo,epsProxy:v.rows[0].epsProxy,guideEPS:(o.guidance.epsLow+o.guidance.epsHigh)/2}};
  }
  return {version:data.version,reference:data.reference,actual,results};
 }

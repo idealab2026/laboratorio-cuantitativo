@@ -1,6 +1,6 @@
 {
   "data": {
-    "version": "ADBE v2.0-candidate.1 / framework 2026-12-08.3",
+    "version": "ADBE v2.0-candidate.2 / framework 2026-12-08.3",
     "cutoff": "2026-12-10",
     "reference": {
       "price": 208.1,
@@ -163,7 +163,17 @@
       "normalizedAnchorWC": 0,
       "anchorWCRationale": "match historical normalized IDC convention; forecast WC not zero",
       "noteRationale": "Q3 note principal assumed unchanged following Q4 (commercial paper repayment does not verify each note); use principal 6150 rather than FY26 carrying 6092, explain 58 difference; model no refinancing and half-year coupon on maturities, conservative simplification vs actual early dates",
-      "buybackRationale": "cash budget, not imposed terminal shares. Existing 22,530 authorization capped through FY29; any renewal modeled explicitly beginning FY30 (not approved). Allocation share applies to annual cash after capex, acquisitions, tax settlement and note maturities, subject to floor. Assumed repurchase price path is independent of terminal valuation. No dividends assumed. Projected issuance from SBC net of net settlement is a proxy, not exact shares issued; compare guidance weighted average using linear net retirement."
+      "buybackRationale": "Gross buyback budget determined by generated cash, note principal payments, net equity settlement, M&A, reserve and board authorization. Base path solves a fixed point: intra-year repurchase price interpolates geometrically between regular-session reference and resulting terminal price. No exogenous desired target. Compare exogenous price paths and no net retirement as sensitivities. Interim cash yield 2% is recognized in cash, not terminal normalized interest. No dividend, no new debt; renew authorization assumed from FY30 in central/bull/extra, not in bear. SBC divided by scenario repurchase price is proxy for issuance, not measured grant/vesting. FY27 guidance 365 weighted shares is a diagnostic, not imposed end-year share count.",
+      "terminalFlowRationale": "Primary valuation: normalized IDC less incremental growth capex and recurring acquisition provision. Constant normalized net interest of 100 M avoids capitalizing interest income on surplus cash that is separately added in the EV–equity bridge. Same IDC convention and historical/current anchor as a reference, but adjusted flow is lower than the historical unadjusted denominator: explicit conservative haircut, not a statistically calibrated homogeneous multiple. Unadjusted IDC retained as sensitivity.",
+      "repurchasePriceGrowthSensitivity": [
+        -0.05,
+        0,
+        0.05,
+        0.1,
+        0.15,
+        0.2
+      ],
+      "noCreditRationale": "No credit for cash beyond reserve is a capital-allocation stress: cash may be destroyed on acquisitions or otherwise unproductive; not baseline fair value nor automatic discount."
     },
     "cases": {
       "Bear": {
@@ -253,7 +263,7 @@
     }
   },
   "calculated": {
-    "version": "ADBE v2.0-candidate.1 / framework 2026-12-08.3",
+    "version": "ADBE v2.0-candidate.2 / framework 2026-12-08.3",
     "reference": {
       "price": 208.1,
       "date": "2026-12-09",
@@ -330,7 +340,9 @@
             "wc": 136.5,
             "sbc": 2184,
             "settlement": 152.88000000000002,
-            "idc": 7169.371950000001,
+            "idcCash": 7169.371950000001,
+            "idc": 7172.88,
+            "terminalFlow": 6709.08,
             "fcff": 7250.88,
             "fcffEconomic": 6787.08,
             "cfo": 9599.071950000001,
@@ -345,13 +357,13 @@
             "grossRepurchases": 3324.011377500001,
             "authorizationRemaining": 19205.9886225,
             "renewalAssumed": false,
-            "repurchasePrice": 203.89552618927172,
+            "repurchasePrice": 204.14031560468686,
             "openingShares": 384.09,
-            "issuanceProxy": 9.961572173557922,
-            "repurchasedShares": 16.302522373219677,
-            "averageShares": 380.9195249001691,
-            "endShares": 377.7490498003382,
-            "epsProxy": 17.67452574599442,
+            "issuanceProxy": 9.949627019942588,
+            "repurchasedShares": 16.282973638273756,
+            "averageShares": 380.9233266908344,
+            "endShares": 377.7566533816688,
+            "epsProxy": 17.674349346067487,
             "openingDebt": 6150,
             "endDebt": 4800,
             "endLiquidity": 10009.680572500001,
@@ -373,7 +385,9 @@
             "wc": 131.22199999999998,
             "sbc": 2099.5519999999997,
             "settlement": 146.96864,
-            "idc": 6727.904256931,
+            "idcCash": 6727.904256931,
+            "idc": 6636.62974,
+            "terminalFlow": 6179.16334,
             "fcff": 6714.62974,
             "fcffEconomic": 6257.16334,
             "cfo": 9063.655856931,
@@ -388,13 +402,13 @@
             "grossRepurchases": 3340.3595476189507,
             "authorizationRemaining": 15865.62907488105,
             "renewalAssumed": false,
-            "repurchasePrice": 195.73970514170085,
-            "openingShares": 377.7490498003382,
-            "issuanceProxy": 9.97540769046564,
-            "repurchasedShares": 17.065314087403888,
-            "averageShares": 374.2040966018691,
-            "endShares": 370.6591434034,
-            "epsProxy": 16.857094602153246,
+            "repurchasePrice": 196.44554538591007,
+            "openingShares": 377.7566533816688,
+            "issuanceProxy": 9.939565471765833,
+            "repurchasedShares": 17.003997423596125,
+            "averageShares": 374.22443740575363,
+            "endShares": 370.6922214298385,
+            "epsProxy": 16.85617834222714,
             "openingDebt": 4800,
             "endDebt": 4000,
             "endLiquidity": 14092.342241812054,
@@ -416,7 +430,9 @@
             "wc": 129.90977999999998,
             "sbc": 2078.5564799999997,
             "settlement": 145.4989536,
-            "idc": 6499.9834105722675,
+            "idcCash": 6499.9834105722675,
+            "idc": 6316.159371600001,
+            "terminalFlow": 5860.267635600001,
             "fcff": 6394.159371600001,
             "fcffEconomic": 5938.267635600001,
             "cfo": 8812.377494572267,
@@ -431,13 +447,13 @@
             "grossRepurchases": 3252.2171404375204,
             "authorizationRemaining": 12613.41193444353,
             "renewalAssumed": false,
-            "repurchasePrice": 187.91011693603284,
-            "openingShares": 370.6591434034,
-            "issuanceProxy": 10.28713918079269,
-            "repurchasedShares": 17.307301988134142,
-            "averageShares": 367.14906199972927,
-            "endShares": 363.6389805960585,
-            "epsProxy": 16.571667326162892,
+            "repurchasePrice": 189.04081826099446,
+            "openingShares": 370.6922214298385,
+            "issuanceProxy": 10.225609178919086,
+            "repurchasedShares": 17.20378260290552,
+            "averageShares": 367.20313471784533,
+            "endShares": 363.71404800585213,
+            "epsProxy": 16.569227055339145,
             "openingDebt": 4000,
             "endDebt": 3250,
             "endLiquidity": 18067.2743023468,
@@ -459,7 +475,9 @@
             "wc": 129.90977999999998,
             "sbc": 2078.5564799999997,
             "settlement": 145.4989536,
-            "idc": 6347.88277971661,
+            "idcCash": 6347.88277971661,
+            "idc": 6062.8353006,
+            "terminalFlow": 5606.9435646,
             "fcff": 6140.8353006,
             "fcffEconomic": 5684.9435646,
             "cfo": 8660.27686371661,
@@ -474,13 +492,13 @@
             "grossRepurchases": 0,
             "authorizationRemaining": 0,
             "renewalAssumed": false,
-            "repurchasePrice": 180.39371225859148,
-            "openingShares": 363.6389805960585,
-            "issuanceProxy": 10.71576997999239,
+            "repurchasePrice": 181.9152014803055,
+            "openingShares": 363.71404800585213,
+            "issuanceProxy": 10.626146197074554,
             "repurchasedShares": 0,
-            "averageShares": 368.9968655860547,
-            "endShares": 374.3547505760509,
-            "epsProxy": 16.076482043539617,
+            "averageShares": 369.0271211043894,
+            "endShares": 374.3401942029267,
+            "epsProxy": 16.07516397700898,
             "openingDebt": 3250,
             "endDebt": 1250,
             "endLiquidity": 23892.32287246341,
@@ -502,7 +520,9 @@
             "wc": 131.20887779999998,
             "sbc": 2099.3420447999997,
             "settlement": 146.953943136,
-            "idc": 6269.47907870643,
+            "idcCash": 6269.47907870643,
+            "idc": 5868.386341896001,
+            "terminalFlow": 5410.935688536001,
             "fcff": 5946.386341896001,
             "fcffEconomic": 5488.935688536001,
             "cfo": 8604.99710354643,
@@ -517,13 +537,13 @@
             "grossRepurchases": 0,
             "authorizationRemaining": 0,
             "renewalAssumed": false,
-            "repurchasePrice": 173.17796376824785,
-            "openingShares": 374.3547505760509,
-            "issuanceProxy": 11.273882999783659,
+            "repurchasePrice": 175.05817438819452,
+            "openingShares": 374.3401942029267,
+            "issuanceProxy": 11.1527959690391,
             "repurchasedShares": 0,
-            "averageShares": 379.99169207594275,
-            "endShares": 385.62863357583456,
-            "epsProxy": 15.394048848250511,
+            "averageShares": 379.9165921874462,
+            "endShares": 385.4929901719658,
+            "epsProxy": 15.397091861837671,
             "openingDebt": 1250,
             "endDebt": 1250,
             "endLiquidity": 31656.73939947384,
@@ -531,18 +551,11 @@
           }
         ],
         "financed": true,
-        "terminalPrice": 188.36440587025947,
-        "enterprise": 47021.09309029823,
-        "equity": 72638.70845007207,
-        "noExcessPrice": 118.69215381097281,
-        "reinvestmentAdjustedPrice": 179.4675564107514,
-        "cagr": -0.01973081211637262,
-        "entryPrices": {
-          "0.1": 116.95947611021317,
-          "0.12": 106.88302255226337,
-          "0.15": 93.65040035697764,
-          "0.2": 75.69943008546309
-        },
+        "terminalPrice": 171.7272031179157,
+        "enterprise": 40582.01766402001,
+        "equity": 66199.63302379385,
+        "unadjustedPrice": 180.62718311150653,
+        "noExcessPrice": 102.0304354859326,
         "dcf": {
           "pvFlows": 22537.215322969892,
           "terminalEvDCF": 49899.41535032728,
@@ -552,49 +565,209 @@
           "initialExcess": 1643.5,
           "price": 124.04277547441288
         },
+        "priceGrowth": -0.03769353542921683,
+        "cagr": -0.037693535428937164,
+        "entryPrices": {
+          "0.1": 106.62908216522446,
+          "0.12": 97.44262690654813,
+          "0.15": 85.37877020807164,
+          "0.2": 69.01331143820559
+        },
         "multipleSensitivity": [
           {
             "multiple": 6,
-            "price": 163.97768299945818,
-            "cagr": -0.04653987918877778
+            "price": 150.67259579760275,
+            "cagr": -0.06254066499608524,
+            "nature": "partial sensitivity; shares and liquidity held fixed"
           },
           {
             "multiple": 8,
-            "price": 196.4933134938599,
-            "cagr": -0.011412444446929682
+            "price": 178.74540555802002,
+            "cagr": -0.029953481157980688,
+            "nature": "partial sensitivity; shares and liquidity held fixed"
           },
           {
             "multiple": 10,
-            "price": 229.00894398826156,
-            "cagr": 0.019332972879893884
+            "price": 206.8182153184373,
+            "cagr": -0.0012349394006972991,
+            "nature": "partial sensitivity; shares and liquidity held fixed"
           },
           {
             "multiple": 12,
-            "price": 261.5245744826633,
-            "cagr": 0.04676232894146093
+            "price": 234.89102507885457,
+            "cagr": 0.024516291039852423,
+            "nature": "partial sensitivity; shares and liquidity held fixed"
           },
           {
             "multiple": 14,
-            "price": 294.040204977065,
-            "cagr": 0.07158574412220609
+            "price": 262.96383483927184,
+            "cagr": 0.04791194019945988,
+            "nature": "partial sensitivity; shares and liquidity held fixed"
           },
           {
             "multiple": 16,
-            "price": 326.55583547146665,
-            "cagr": 0.09430169959113721
+            "price": 291.0366445996891,
+            "cagr": 0.06938753827757771,
+            "nature": "partial sensitivity; shares and liquidity held fixed"
           },
           {
             "multiple": 18,
-            "price": 359.0714659658683,
-            "cagr": 0.1152744754756101
+            "price": 319.1094543601064,
+            "cagr": 0.08926492229855487,
+            "nature": "partial sensitivity; shares and liquidity held fixed"
+          }
+        ],
+        "buybackSensitivity": [
+          {
+            "priceGrowth": -0.05,
+            "target": 171.39468749570906,
+            "endShares": 386.24086890354283,
+            "excessCash": 26867.61535977384
+          },
+          {
+            "priceGrowth": 0,
+            "target": 172.60148121210477,
+            "endShares": 383.5403529500602,
+            "excessCash": 26867.61535977384
+          },
+          {
+            "priceGrowth": 0.05,
+            "target": 173.48776143817406,
+            "endShares": 381.58099727043543,
+            "excessCash": 26867.61535977384
+          },
+          {
+            "priceGrowth": 0.1,
+            "target": 174.13860764250057,
+            "endShares": 380.1548313725982,
+            "excessCash": 26867.61535977384
+          },
+          {
+            "priceGrowth": 0.15,
+            "target": 174.61539393747498,
+            "endShares": 379.1168208657373,
+            "excessCash": 26867.61535977384
+          },
+          {
+            "priceGrowth": 0.2,
+            "target": 174.96268103234877,
+            "endShares": 378.3643039372164,
+            "excessCash": 26867.61535977384
+          }
+        ],
+        "offsetOnlySensitivity": {
+          "target": 173.42910984992906,
+          "endShares": 405.8689421661137,
+          "excessCash": 31057.471691581435
+        },
+        "dcfSensitivity": [
+          {
+            "wacc": 0.08,
+            "g": 0,
+            "price": 173.04949047227777
+          },
+          {
+            "wacc": 0.08,
+            "g": 0.01,
+            "price": 191.80686686450082
+          },
+          {
+            "wacc": 0.08,
+            "g": 0.02,
+            "price": 216.81670205413155
+          },
+          {
+            "wacc": 0.08,
+            "g": 0.03,
+            "price": 251.83047131961462
+          },
+          {
+            "wacc": 0.09,
+            "g": 0,
+            "price": 153.10228819559887
+          },
+          {
+            "wacc": 0.09,
+            "g": 0.01,
+            "price": 167.16330262680282
+          },
+          {
+            "wacc": 0.09,
+            "g": 0.02,
+            "price": 185.24174975263645
+          },
+          {
+            "wacc": 0.09,
+            "g": 0.03,
+            "price": 209.3463459204146
+          },
+          {
+            "wacc": 0.1,
+            "g": 0,
+            "price": 137.1276334248842
+          },
+          {
+            "wacc": 0.1,
+            "g": 0.01,
+            "price": 147.97294147161986
+          },
+          {
+            "wacc": 0.1,
+            "g": 0.02,
+            "price": 161.52957653003946
+          },
+          {
+            "wacc": 0.1,
+            "g": 0.03,
+            "price": 178.95953589086457
+          },
+          {
+            "wacc": 0.11,
+            "g": 0,
+            "price": 124.04277547441288
+          },
+          {
+            "wacc": 0.11,
+            "g": 0.01,
+            "price": 132.6007411811449
+          },
+          {
+            "wacc": 0.11,
+            "g": 0.02,
+            "price": 143.06047704492852
+          },
+          {
+            "wacc": 0.11,
+            "g": 0.03,
+            "price": 156.13514687465803
+          },
+          {
+            "wacc": 0.12,
+            "g": 0,
+            "price": 113.12584730777317
+          },
+          {
+            "wacc": 0.12,
+            "g": 0.01,
+            "price": 120.00617495601632
+          },
+          {
+            "wacc": 0.12,
+            "g": 0.02,
+            "price": 128.2625681339081
+          },
+          {
+            "wacc": 0.12,
+            "g": 0.03,
+            "price": 138.3537153513314
           }
         ],
         "fy27GuideComparison": {
-          "avgShares": 380.9195249001691,
+          "avgShares": 380.9233266908344,
           "guideAvgShares": 365,
           "cfo": 9599.071950000001,
           "guideCFO": 11000,
-          "epsProxy": 17.67452574599442,
+          "epsProxy": 17.674349346067487,
           "guideEPS": 21.35
         }
       },
@@ -637,7 +810,9 @@
             "wc": 56,
             "sbc": 2240,
             "settlement": 156.8,
-            "idc": 8094.49195,
+            "idcCash": 8094.49195,
+            "idc": 8098,
+            "terminalFlow": 7514,
             "fcff": 8176,
             "fcffEconomic": 7592,
             "cfo": 10586.49195,
@@ -652,13 +827,13 @@
             "grossRepurchases": 6594.953560000001,
             "authorizationRemaining": 15935.046439999998,
             "renewalAssumed": false,
-            "repurchasePrice": 211.1984334695691,
+            "repurchasePrice": 217.1182830078075,
             "openingShares": 384.09,
-            "issuanceProxy": 9.863709525573547,
-            "repurchasedShares": 31.226337485832946,
-            "averageShares": 373.4086860198703,
-            "endShares": 362.72737203974054,
-            "epsProxy": 20.252587133437963,
+            "issuanceProxy": 9.594770054095761,
+            "repurchasedShares": 30.374934200096124,
+            "averageShares": 373.6999179269998,
+            "endShares": 363.30983585399963,
+            "epsProxy": 20.23680388251327,
             "openingDebt": 6150,
             "endDebt": 4800,
             "endLiquidity": 7595.7383899999995,
@@ -680,7 +855,9 @@
             "wc": 56.6088,
             "sbc": 2264.3520000000003,
             "settlement": 158.50464000000002,
-            "idc": 8185.308238883999,
+            "idcCash": 8185.308238883999,
+            "idc": 8131.6912200000015,
+            "terminalFlow": 7546.778020000002,
             "fcff": 8209.69122,
             "fcffEconomic": 7624.778020000001,
             "cfo": 10704.399838884001,
@@ -695,13 +872,13 @@
             "grossRepurchases": 7124.993919107201,
             "authorizationRemaining": 8810.052520892797,
             "renewalAssumed": false,
-            "repurchasePrice": 217.53438647365618,
-            "openingShares": 362.72737203974054,
-            "issuanceProxy": 9.680526348670039,
-            "repurchasedShares": 32.75341445831623,
-            "averageShares": 351.19092798491744,
-            "endShares": 339.65448393009433,
-            "epsProxy": 21.775974347527672,
+            "repurchasePrice": 236.34424259062862,
+            "openingShares": 363.30983585399963,
+            "issuanceProxy": 8.910085293033916,
+            "repurchasedShares": 30.146678594783406,
+            "averageShares": 352.6915392031249,
+            "endShares": 342.0732425522502,
+            "epsProxy": 21.68332321258089,
             "openingDebt": 4800,
             "endDebt": 4000,
             "endLiquidity": 9376.9868697768,
@@ -723,7 +900,9 @@
             "wc": 58.307064000000004,
             "sbc": 2332.28256,
             "settlement": 163.25977920000003,
-            "idc": 8431.397064368517,
+            "idcCash": 8431.397064368517,
+            "idc": 8321.1325692,
+            "terminalFlow": 7733.671973199998,
             "fcff": 8399.1325692,
             "fcffEconomic": 7811.671973199998,
             "cfo": 11026.061412368517,
@@ -738,13 +917,13 @@
             "grossRepurchases": 7410.367399334813,
             "authorizationRemaining": 1399.6851215579845,
             "renewalAssumed": false,
-            "repurchasePrice": 224.06041806786584,
-            "openingShares": 339.65448393009433,
-            "issuanceProxy": 9.68052634867004,
-            "repurchasedShares": 33.07307673187631,
-            "averageShares": 327.9582087384912,
-            "endShares": 316.26193354688803,
-            "epsProxy": 24.019767599870928,
+            "repurchasePrice": 257.27267290396384,
+            "openingShares": 342.0732425522502,
+            "issuanceProxy": 8.430832378414573,
+            "repurchasedShares": 28.803554282273094,
+            "averageShares": 331.8868816003209,
+            "endShares": 321.70052064839166,
+            "epsProxy": 23.73543635826822,
             "openingDebt": 4000,
             "endDebt": 3250,
             "endLiquidity": 11229.578719610501,
@@ -766,7 +945,9 @@
             "wc": 60.347811240000006,
             "sbc": 2413.9124496,
             "settlement": 168.973871472,
-            "idc": 8734.642521188925,
+            "idcCash": 8734.642521188925,
+            "idc": 8556.263093163001,
+            "terminalFlow": 7965.741376303002,
             "fcff": 8634.263093163001,
             "fcffEconomic": 8043.741376303002,
             "cfo": 11420.120121368926,
@@ -781,13 +962,13 @@
             "grossRepurchases": 6711.247505965541,
             "authorizationRemaining": null,
             "renewalAssumed": true,
-            "repurchasePrice": 230.78223060990183,
-            "openingShares": 316.26193354688803,
-            "issuanceProxy": 9.727519195022806,
-            "repurchasedShares": 29.080434348126936,
-            "averageShares": 306.585475970336,
-            "endShares": 296.9090183937839,
-            "epsProxy": 26.620107454792098,
+            "repurchasePrice": 280.054328794445,
+            "openingShares": 321.70052064839166,
+            "issuanceProxy": 8.016082407266577,
+            "repurchasedShares": 23.964091306338922,
+            "averageShares": 313.7265161988555,
+            "endShares": 305.75251174931935,
+            "epsProxy": 26.014180800821638,
             "openingDebt": 3250,
             "endDebt": 1250,
             "endLiquidity": 12907.390596101886,
@@ -809,7 +990,9 @@
             "wc": 62.4599846334,
             "sbc": 2498.399385336,
             "settlement": 174.88795697352,
-            "idc": 9027.291609705328,
+            "idcCash": 9027.291609705328,
+            "idc": 8797.563816406138,
+            "terminalFlow": 8203.873839456039,
             "fcff": 8875.563816406138,
             "fcffEconomic": 8281.873839456039,
             "cfo": 11806.760925891629,
@@ -824,13 +1007,13 @@
             "grossRepurchases": 8605.690448894167,
             "authorizationRemaining": null,
             "renewalAssumed": true,
-            "repurchasePrice": 237.7056975281989,
-            "openingShares": 296.9090183937839,
-            "issuanceProxy": 9.774740161988936,
-            "repurchasedShares": 36.203130755304166,
-            "averageShares": 283.6948230971263,
-            "endShares": 270.48062780046865,
-            "epsProxy": 29.728853221972876,
+            "repurchasePrice": 304.8533145445418,
+            "openingShares": 305.75251174931935,
+            "issuanceProxy": 7.62173582345287,
+            "repurchasedShares": 28.228954839317648,
+            "averageShares": 295.448902241387,
+            "endShares": 285.1452927334546,
+            "epsProxy": 28.54612656098944,
             "openingDebt": 1250,
             "endDebt": 1250,
             "endLiquidity": 15058.81320832543,
@@ -838,18 +1021,11 @@
           }
         ],
         "financed": true,
-        "terminalPrice": 365.75181512112636,
-        "enterprise": 90272.91609705327,
-        "equity": 98928.7805731232,
-        "noExcessPrice": 329.1286212287438,
-        "reinvestmentAdjustedPrice": 343.80236972912365,
-        "cagr": 0.11939376089594456,
-        "entryPrices": {
-          "0.1": 227.10310095629723,
-          "0.12": 207.53740242755111,
-          "0.15": 181.8432933713453,
-          "0.2": 146.98745142149178
-        },
+        "terminalPrice": 318.0645277402806,
+        "enterprise": 82038.73839456038,
+        "equity": 90694.6028706303,
+        "unadjustedPrice": 338.8851406726871,
+        "noExcessPrice": 283.3248187971292,
         "dcf": {
           "pvFlows": 29708.68804638365,
           "terminalEvDCF": 105593.8914530645,
@@ -859,49 +1035,209 @@
           "initialExcess": 1643.5,
           "price": 236.31879724644028
         },
+        "priceGrowth": 0.08855062464790109,
+        "cagr": 0.08855062464659325,
+        "entryPrices": {
+          "0.1": 197.49304738268032,
+          "0.12": 180.47835489128857,
+          "0.15": 158.13428351610506,
+          "0.2": 127.82300015282627
+        },
         "multipleSensitivity": [
           {
             "multiple": 6,
-            "price": 232.25180540708968,
-            "cagr": 0.022203594277075522
+            "price": 202.98110818511685,
+            "cagr": -0.004968778937130436,
+            "nature": "partial sensitivity; shares and liquidity held fixed"
           },
           {
             "multiple": 8,
-            "price": 299.00181026410803,
-            "cagr": 0.07517794581712356
+            "price": 260.52281796269875,
+            "cagr": 0.04595918351057149,
+            "nature": "partial sensitivity; shares and liquidity held fixed"
           },
           {
             "multiple": 10,
-            "price": 365.75181512112636,
-            "cagr": 0.11939376089594456
+            "price": 318.0645277402806,
+            "cagr": 0.08855062464659325,
+            "nature": "partial sensitivity; shares and liquidity held fixed"
           },
           {
             "multiple": 12,
-            "price": 432.5018199781447,
-            "cagr": 0.15755909561393167
+            "price": 375.60623751786255,
+            "cagr": 0.12536173266640005,
+            "nature": "partial sensitivity; shares and liquidity held fixed"
           },
           {
             "multiple": 14,
-            "price": 499.25182483516306,
-            "cagr": 0.19126811049969117
+            "price": 433.14794729544445,
+            "cagr": 0.1579047515055232,
+            "nature": "partial sensitivity; shares and liquidity held fixed"
           },
           {
             "multiple": 16,
-            "price": 566.0018296921814,
-            "cagr": 0.22154410156137283
+            "price": 490.68965707302635,
+            "cagr": 0.18715373914033595,
+            "nature": "partial sensitivity; shares and liquidity held fixed"
           },
           {
             "multiple": 18,
-            "price": 632.7518345491998,
-            "cagr": 0.24908578667186254
+            "price": 548.2313668506082,
+            "cagr": 0.213775480184083,
+            "nature": "partial sensitivity; shares and liquidity held fixed"
+          }
+        ],
+        "buybackSensitivity": [
+          {
+            "priceGrowth": -0.05,
+            "target": 372.52895899479756,
+            "endShares": 243.45651708622435,
+            "excessCash": 9905.86447606993
+          },
+          {
+            "priceGrowth": 0,
+            "target": 346.8866597070728,
+            "endShares": 261.453129812536,
+            "excessCash": 9905.86447606993
+          },
+          {
+            "priceGrowth": 0.05,
+            "target": 328.73471978139946,
+            "endShares": 275.88994229432166,
+            "excessCash": 9905.86447606993
+          },
+          {
+            "priceGrowth": 0.1,
+            "target": 315.31509553077535,
+            "endShares": 287.63165530645625,
+            "excessCash": 9905.86447606993
+          },
+          {
+            "priceGrowth": 0.15,
+            "target": 305.05951870898895,
+            "endShares": 297.30133730771496,
+            "excessCash": 9905.86447606993
+          },
+          {
+            "priceGrowth": 0.2,
+            "target": 297.01309415623973,
+            "endShares": 305.3555706972354,
+            "excessCash": 9905.86447606993
+          }
+        ],
+        "offsetOnlySensitivity": {
+          "target": 304.5551434280902,
+          "endShares": 384.0899999999999,
+          "excessCash": 36187.84664473477
+        },
+        "dcfSensitivity": [
+          {
+            "wacc": 0.08,
+            "g": 0,
+            "price": 253.23882760392888
+          },
+          {
+            "wacc": 0.08,
+            "g": 0.01,
+            "price": 281.5405300931807
+          },
+          {
+            "wacc": 0.08,
+            "g": 0.02,
+            "price": 319.2761334121832
+          },
+          {
+            "wacc": 0.08,
+            "g": 0.03,
+            "price": 372.10597805878655
+          },
+          {
+            "wacc": 0.09,
+            "g": 0,
+            "price": 223.37619594444072
+          },
+          {
+            "wacc": 0.09,
+            "g": 0.01,
+            "price": 244.59188404536314
+          },
+          {
+            "wacc": 0.09,
+            "g": 0.02,
+            "price": 271.8691973179777
+          },
+          {
+            "wacc": 0.09,
+            "g": 0.03,
+            "price": 308.23894834813046
+          },
+          {
+            "wacc": 0.1,
+            "g": 0,
+            "price": 199.5004000740038
+          },
+          {
+            "wacc": 0.1,
+            "g": 0.01,
+            "price": 215.8641321506422
+          },
+          {
+            "wacc": 0.1,
+            "g": 0.02,
+            "price": 236.31879724644028
+          },
+          {
+            "wacc": 0.1,
+            "g": 0.03,
+            "price": 262.61765236960923
+          },
+          {
+            "wacc": 0.11,
+            "g": 0,
+            "price": 179.97804609344516
+          },
+          {
+            "wacc": 0.11,
+            "g": 0.01,
+            "price": 192.89056617517525
+          },
+          {
+            "wacc": 0.11,
+            "g": 0.02,
+            "price": 208.6725351639564
+          },
+          {
+            "wacc": 0.11,
+            "g": 0.03,
+            "price": 228.3999963999329
+          },
+          {
+            "wacc": 0.12,
+            "g": 0,
+            "price": 163.72023716593011
+          },
+          {
+            "wacc": 0.12,
+            "g": 0.01,
+            "price": 174.1014856975683
+          },
+          {
+            "wacc": 0.12,
+            "g": 0.02,
+            "price": 186.55898393553417
+          },
+          {
+            "wacc": 0.12,
+            "g": 0.03,
+            "price": 201.78481511527025
           }
         ],
         "fy27GuideComparison": {
-          "avgShares": 373.4086860198703,
+          "avgShares": 373.6999179269998,
           "guideAvgShares": 365,
           "cfo": 10586.49195,
           "guideCFO": 11000,
-          "epsProxy": 20.252587133437963,
+          "epsProxy": 20.23680388251327,
           "guideEPS": 21.35
         }
       },
@@ -944,7 +1280,9 @@
             "wc": 56.2,
             "sbc": 2248,
             "settlement": 157.36,
-            "idc": 8233.28195,
+            "idcCash": 8233.28195,
+            "idc": 8236.789999999999,
+            "terminalFlow": 7374.389999999999,
             "fcff": 8314.789999999999,
             "fcffEconomic": 7452.389999999999,
             "cfo": 10734.18195,
@@ -959,13 +1297,13 @@
             "grossRepurchases": 6894.7936575,
             "authorizationRemaining": 15635.2063425,
             "renewalAssumed": false,
-            "repurchasePrice": 216.26386383305004,
+            "repurchasePrice": 226.63748603393816,
             "openingShares": 384.09,
-            "issuanceProxy": 9.667079663451858,
-            "repurchasedShares": 31.88139495566674,
-            "averageShares": 372.9828423538925,
-            "endShares": 361.87568470778507,
-            "epsProxy": 20.642724210607778,
+            "issuanceProxy": 9.224599321962714,
+            "repurchasedShares": 30.422123798476697,
+            "averageShares": 373.491237761743,
+            "endShares": 362.892475523486,
+            "epsProxy": 20.614625382220023,
             "openingDebt": 6150,
             "endDebt": 4800,
             "endLiquidity": 7163.7282925,
@@ -987,7 +1325,9 @@
             "wc": 58.46960000000001,
             "sbc": 2338.784,
             "settlement": 163.71488000000002,
-            "idc": 8647.958911362999,
+            "idcCash": 8647.958911362999,
+            "idc": 8601.08125,
+            "terminalFlow": 7734.142049999999,
             "fcff": 8679.08125,
             "fcffEconomic": 7812.142049999999,
             "cfo": 11249.856111362998,
@@ -1002,13 +1342,13 @@
             "grossRepurchases": 7782.675506658548,
             "authorizationRemaining": 7852.530835841451,
             "renewalAssumed": false,
-            "repurchasePrice": 233.56497293969403,
-            "openingShares": 361.87568470778507,
-            "issuanceProxy": 9.31247991778972,
-            "repurchasedShares": 33.321244228979566,
-            "averageShares": 349.8713025521902,
-            "endShares": 337.8669203965952,
-            "epsProxy": 23.12992706841352,
+            "repurchasePrice": 268.8134978456579,
+            "openingShares": 362.892475523486,
+            "issuanceProxy": 8.091368690306018,
+            "repurchasedShares": 28.951952074694752,
+            "averageShares": 352.4621838312916,
+            "endShares": 342.03189213909724,
+            "epsProxy": 22.959903452327605,
             "openingDebt": 4800,
             "endDebt": 4000,
             "endLiquidity": 8537.14161720445,
@@ -1030,7 +1370,9 @@
             "wc": 62.56247200000001,
             "sbc": 2502.4988800000006,
             "settlement": 175.17492160000006,
-            "idc": 9336.279051828391,
+            "idcCash": 9336.279051828391,
+            "idc": 9239.116142600002,
+            "terminalFlow": 8363.991198600002,
             "fcff": 9317.116142600002,
             "fcffEconomic": 8441.991198600002,
             "cfo": 12120.309055828391,
@@ -1045,13 +1387,13 @@
             "grossRepurchases": 7852.530835841451,
             "authorizationRemaining": 0,
             "renewalAssumed": false,
-            "repurchasePrice": 252.2501707748696,
-            "openingShares": 337.8669203965952,
-            "issuanceProxy": 9.226253251884259,
-            "repurchasedShares": 31.129932684365738,
-            "averageShares": 326.9150806803545,
-            "endShares": 315.96324096411377,
-            "epsProxy": 26.740692260617774,
+            "repurchasePrice": 318.83823761262835,
+            "openingShares": 342.03189213909724,
+            "issuanceProxy": 7.299387852054233,
+            "repurchasedShares": 24.628573080314986,
+            "averageShares": 333.3672995249668,
+            "endShares": 324.70270691083647,
+            "epsProxy": 26.223134603439657,
             "openingDebt": 4000,
             "endDebt": 3250,
             "endLiquidity": 10723.088847591393,
@@ -1073,7 +1415,9 @@
             "wc": 66.94184504000002,
             "sbc": 2677.673801600001,
             "settlement": 187.43716611200009,
-            "idc": 10094.426608061427,
+            "idcCash": 10094.426608061427,
+            "idc": 9923.948422039002,
+            "terminalFlow": 9040.064731959003,
             "fcff": 10001.948422039002,
             "fcffEconomic": 9118.064731959003,
             "cfo": 13073.338712341429,
@@ -1088,13 +1432,13 @@
             "grossRepurchases": 8245.662620449015,
             "authorizationRemaining": null,
             "renewalAssumed": true,
-            "repurchasePrice": 272.4301844368591,
-            "openingShares": 315.96324096411377,
-            "issuanceProxy": 9.140824981033482,
-            "repurchasedShares": 30.267066909247365,
-            "averageShares": 305.40012000000684,
-            "endShares": 294.83699903589985,
-            "epsProxy": 30.970777222291908,
+            "repurchasePrice": 378.17231120698705,
+            "openingShares": 324.70270691083647,
+            "issuanceProxy": 6.584925870273476,
+            "repurchasedShares": 21.80398293606396,
+            "averageShares": 317.09317837794123,
+            "endShares": 309.483649845046,
+            "epsProxy": 29.828705645972395,
             "openingDebt": 3250,
             "endDebt": 1250,
             "endLiquidity": 12178.205780611805,
@@ -1116,7 +1460,9 @@
             "wc": 70.95835574240002,
             "sbc": 2838.334229696001,
             "settlement": 198.68339607872008,
-            "idc": 10777.010035963307,
+            "idcCash": 10777.010035963307,
+            "idc": 10558.657525785764,
+            "terminalFlow": 9666.740814300963,
             "fcff": 10636.657525785764,
             "fcffEconomic": 9744.740814300963,
             "cfo": 13934.656866500109,
@@ -1131,13 +1477,13 @@
             "grossRepurchases": 10646.032534381418,
             "authorizationRemaining": null,
             "renewalAssumed": true,
-            "repurchasePrice": 294.2245991918079,
-            "openingShares": 294.83699903589985,
-            "issuanceProxy": 8.971550444347676,
-            "repurchasedShares": 36.18335300183777,
-            "averageShares": 281.23109775715477,
-            "endShares": 267.62519647840975,
-            "epsProxy": 35.92385670355148,
+            "repurchasePrice": 448.5481353632028,
+            "openingShares": 309.483649845046,
+            "issuanceProxy": 5.884877509255227,
+            "repurchasedShares": 23.734426018204285,
+            "averageShares": 300.55887559057146,
+            "endShares": 291.63410133609693,
+            "epsProxy": 33.61373253928767,
             "openingDebt": 1250,
             "endDebt": 1250,
             "endLiquidity": 14056.917404326174,
@@ -1145,18 +1491,11 @@
           }
         ],
         "financed": true,
-        "terminalPrice": 590.4092422073852,
-        "enterprise": 150878.1405034863,
-        "equity": 158008.38944842046,
-        "noExcessPrice": 559.0958641876507,
-        "reinvestmentAdjustedPrice": 543.7513261176549,
-        "cagr": 0.23190215064809117,
-        "entryPrices": {
-          "0.1": 366.5976878177627,
-          "0.12": 335.01405989293744,
-          "0.15": 293.53773953060505,
-          "0.2": 237.2722327543826
-        },
+        "terminalPrice": 488.5046696955468,
+        "enterprise": 135334.37140021348,
+        "equity": 142464.62034514765,
+        "unadjustedPrice": 531.3214524503064,
+        "noExcessPrice": 459.76917920749764,
         "dcf": {
           "pvFlows": 32283.543263523432,
           "terminalEvDCF": 142690.84763797835,
@@ -1166,49 +1505,209 @@
           "initialExcess": 1643.5,
           "price": 308.3085143213472
         },
+        "priceGrowth": 0.18609459780807858,
+        "cagr": 0.18609459780741688,
+        "entryPrices": {
+          "0.1": 303.3229658279344,
+          "0.12": 277.19066872919694,
+          "0.15": 242.8731568572014,
+          "0.2": 196.3190705759496
+        },
         "multipleSensitivity": [
           {
             "multiple": 6,
-            "price": 268.2569134199804,
-            "cagr": 0.052096966993758764
+            "price": 223.33017137690413,
+            "cagr": 0.014226757040093352,
+            "nature": "partial sensitivity; shares and liquidity held fixed"
           },
           {
             "multiple": 8,
-            "price": 348.7949956168316,
-            "cagr": 0.10881638016525974
+            "price": 289.6237959565648,
+            "cagr": 0.06834723961372924,
+            "nature": "partial sensitivity; shares and liquidity held fixed"
           },
           {
             "multiple": 10,
-            "price": 429.3330778136828,
-            "cagr": 0.1558579220415135
+            "price": 355.91742053622545,
+            "cagr": 0.11330826450099196,
+            "nature": "partial sensitivity; shares and liquidity held fixed"
           },
           {
             "multiple": 12,
-            "price": 509.87116001053397,
-            "cagr": 0.1962933083948355
+            "price": 422.2110451158861,
+            "cagr": 0.15199740827152164,
+            "nature": "partial sensitivity; shares and liquidity held fixed"
           },
           {
             "multiple": 14,
-            "price": 590.4092422073852,
-            "cagr": 0.23190215064809117
+            "price": 488.5046696955468,
+            "cagr": 0.18609459780741688,
+            "nature": "partial sensitivity; shares and liquidity held fixed"
           },
           {
             "multiple": 16,
-            "price": 670.9473244042364,
-            "cagr": 0.2638143114991185
+            "price": 554.7982942752075,
+            "cagr": 0.2166694615768292,
+            "nature": "partial sensitivity; shares and liquidity held fixed"
           },
           {
             "multiple": 18,
-            "price": 751.4854066010876,
-            "cagr": 0.29279509064120623
+            "price": 621.0919188548681,
+            "cagr": 0.24444801606383715,
+            "nature": "partial sensitivity; shares and liquidity held fixed"
+          }
+        ],
+        "buybackSensitivity": [
+          {
+            "priceGrowth": -0.05,
+            "target": 648.8618841680124,
+            "endShares": 219.5607783739979,
+            "excessCash": 8380.24894493417
+          },
+          {
+            "priceGrowth": 0,
+            "target": 590.218561112694,
+            "endShares": 241.3760422521616,
+            "excessCash": 8380.24894493417
+          },
+          {
+            "priceGrowth": 0.05,
+            "target": 550.4631789175244,
+            "endShares": 258.8086284450518,
+            "excessCash": 8380.24894493417
+          },
+          {
+            "priceGrowth": 0.1,
+            "target": 521.977061716797,
+            "endShares": 272.9327221326117,
+            "excessCash": 8380.24894493417
+          },
+          {
+            "priceGrowth": 0.15,
+            "target": 500.7181131951307,
+            "endShares": 284.52060468926743,
+            "excessCash": 8380.24894493417
+          },
+          {
+            "priceGrowth": 0.2,
+            "target": 484.34797980808196,
+            "endShares": 294.1369145414787,
+            "excessCash": 8380.24894493417
+          }
+        ],
+        "offsetOnlySensitivity": {
+          "target": 450.4161243347926,
+          "endShares": 384.09,
+          "excessCash": 38915.95779553698
+        },
+        "dcfSensitivity": [
+          {
+            "wacc": 0.08,
+            "g": 0,
+            "price": 291.67260514021694
+          },
+          {
+            "wacc": 0.08,
+            "g": 0.01,
+            "price": 324.973372660642
+          },
+          {
+            "wacc": 0.08,
+            "g": 0.02,
+            "price": 369.3743960212087
+          },
+          {
+            "wacc": 0.08,
+            "g": 0.03,
+            "price": 431.535828726002
+          },
+          {
+            "wacc": 0.09,
+            "g": 0,
+            "price": 256.68145281676226
+          },
+          {
+            "wacc": 0.09,
+            "g": 0.01,
+            "price": 281.64456934669454
+          },
+          {
+            "wacc": 0.09,
+            "g": 0.02,
+            "price": 313.7400048851788
+          },
+          {
+            "wacc": 0.09,
+            "g": 0.03,
+            "price": 356.53391893649115
+          },
+          {
+            "wacc": 0.1,
+            "g": 0,
+            "price": 228.7301427564782
+          },
+          {
+            "wacc": 0.1,
+            "g": 0.01,
+            "price": 247.98427907063117
+          },
+          {
+            "wacc": 0.1,
+            "g": 0.02,
+            "price": 272.0519494633225
+          },
+          {
+            "wacc": 0.1,
+            "g": 0.03,
+            "price": 302.99609711106837
+          },
+          {
+            "wacc": 0.11,
+            "g": 0,
+            "price": 205.89695434596644
+          },
+          {
+            "wacc": 0.11,
+            "g": 0.01,
+            "price": 221.09027458907946
+          },
+          {
+            "wacc": 0.11,
+            "g": 0.02,
+            "price": 239.659888219551
+          },
+          {
+            "wacc": 0.11,
+            "g": 0.03,
+            "price": 262.8719052576403
+          },
+          {
+            "wacc": 0.12,
+            "g": 0,
+            "price": 186.90083138698458
+          },
+          {
+            "wacc": 0.12,
+            "g": 0.01,
+            "price": 199.1157694832043
+          },
+          {
+            "wacc": 0.12,
+            "g": 0.02,
+            "price": 213.77369519866798
+          },
+          {
+            "wacc": 0.12,
+            "g": 0.03,
+            "price": 231.6889377397902
           }
         ],
         "fy27GuideComparison": {
-          "avgShares": 372.9828423538925,
+          "avgShares": 373.491237761743,
           "guideAvgShares": 365,
           "cfo": 10734.18195,
           "guideCFO": 11000,
-          "epsProxy": 20.642724210607778,
+          "epsProxy": 20.614625382220023,
           "guideEPS": 21.35
         }
       },
@@ -1251,7 +1750,9 @@
             "wc": 56.2,
             "sbc": 2248,
             "settlement": 157.36,
-            "idc": 8233.28195,
+            "idcCash": 8233.28195,
+            "idc": 8236.789999999999,
+            "terminalFlow": 7068.189999999999,
             "fcff": 8314.789999999999,
             "fcffEconomic": 7146.189999999999,
             "cfo": 10734.18195,
@@ -1266,13 +1767,13 @@
             "grossRepurchases": 6634.5236575,
             "authorizationRemaining": 15895.4763425,
             "renewalAssumed": false,
-            "repurchasePrice": 220.23233913301652,
+            "repurchasePrice": 234.4913128611604,
             "openingShares": 384.09,
-            "issuanceProxy": 9.492883780057793,
-            "repurchasedShares": 30.1251109787871,
-            "averageShares": 373.7738864006353,
-            "endShares": 363.45777280127066,
-            "epsProxy": 20.5990365569501,
+            "issuanceProxy": 8.915639451589593,
+            "repurchasedShares": 28.29325989329176,
+            "averageShares": 374.4011897791489,
+            "endShares": 364.7123795582978,
+            "epsProxy": 20.564523191130075,
             "openingDebt": 6150,
             "endDebt": 4800,
             "endLiquidity": 7117.7982925,
@@ -1294,7 +1795,9 @@
             "wc": 60.1244,
             "sbc": 2404.976,
             "settlement": 168.34832000000003,
-            "idc": 9010.119358362997,
+            "idcCash": 9010.119358362997,
+            "idc": 8963.958204999999,
+            "terminalFlow": 7783.585004999999,
             "fcff": 9041.958204999999,
             "fcffEconomic": 7861.585004999999,
             "cfo": 11685.655158362999,
@@ -1309,13 +1812,13 @@
             "grossRepurchases": 7876.41776260855,
             "authorizationRemaining": 8019.05857989145,
             "renewalAssumed": false,
-            "repurchasePrice": 246.66021982897854,
-            "openingShares": 363.45777280127066,
-            "issuanceProxy": 9.067646503967126,
-            "repurchasedShares": 31.932257937942534,
-            "averageShares": 352.0254670842829,
-            "endShares": 340.59316136729524,
-            "epsProxy": 23.972520023224696,
+            "repurchasePrice": 297.7392664433134,
+            "openingShares": 364.7123795582978,
+            "issuanceProxy": 7.512034629217546,
+            "repurchasedShares": 26.454077947787724,
+            "averageShares": 355.24135789901277,
+            "endShares": 345.77033623972767,
+            "epsProxy": 23.755504168413864,
             "openingDebt": 4800,
             "endDebt": 4000,
             "endLiquidity": 8507.75436825445,
@@ -1337,7 +1840,9 @@
             "wc": 66.13684,
             "sbc": 2645.4736000000007,
             "settlement": 185.18315200000006,
-            "idc": 10126.067041144774,
+            "idcCash": 10126.067041144774,
+            "idc": 10029.362573000004,
+            "terminalFlow": 8830.952053000005,
             "fcff": 10107.362573000004,
             "fcffEconomic": 8908.952053000005,
             "cfo": 13069.156421144775,
@@ -1352,13 +1857,13 @@
             "grossRepurchases": 8019.05857989145,
             "authorizationRemaining": 0,
             "renewalAssumed": false,
-            "repurchasePrice": 276.259446208456,
-            "openingShares": 340.59316136729524,
-            "issuanceProxy": 8.905724244967715,
-            "repurchasedShares": 29.02727378176434,
-            "averageShares": 330.5323865988969,
-            "endShares": 320.4716118304986,
-            "epsProxy": 28.734754735760195,
+            "repurchasePrice": 378.0467161045331,
+            "openingShares": 345.77033623972767,
+            "issuanceProxy": 6.507900593215864,
+            "repurchasedShares": 21.211819170184544,
+            "averageShares": 338.4183769512433,
+            "endShares": 331.066417662759,
+            "epsProxy": 28.06516344268484,
             "openingDebt": 4000,
             "endDebt": 3250,
             "endLiquidity": 11126.642757507772,
@@ -1380,7 +1885,9 @@
             "wc": 72.75052400000003,
             "sbc": 2910.0209600000007,
             "settlement": 203.70146720000008,
-            "idc": 11394.201859567125,
+            "idcCash": 11394.201859567125,
+            "idc": 11217.428232550004,
+            "terminalFlow": 9999.176660550005,
             "fcff": 11295.428232550004,
             "fcffEconomic": 10077.176660550005,
             "cfo": 14631.600177567125,
@@ -1395,13 +1902,13 @@
             "grossRepurchases": 9249.929313312055,
             "authorizationRemaining": null,
             "renewalAssumed": true,
-            "repurchasePrice": 309.41057975347076,
-            "openingShares": 320.4716118304986,
-            "issuanceProxy": 8.746693454879004,
-            "repurchasedShares": 29.895323297225733,
-            "averageShares": 309.89729690932523,
-            "endShares": 299.32298198815187,
-            "epsProxy": 34.53748060506253,
+            "repurchasePrice": 480.0150187265673,
+            "openingShares": 331.066417662759,
+            "issuanceProxy": 5.637989202878694,
+            "repurchasedShares": 19.27008312750549,
+            "averageShares": 324.2503707004456,
+            "endShares": 317.43432373813226,
+            "epsProxy": 33.00866505856678,
             "openingDebt": 3250,
             "endDebt": 1250,
             "endLiquidity": 12758.983224562842,
@@ -1423,7 +1930,9 @@
             "wc": 79.29807116000002,
             "sbc": 3171.9228464000007,
             "settlement": 222.03459924800006,
-            "idc": 12654.718460235184,
+            "idcCash": 12654.718460235184,
+            "idc": 12427.305821932003,
+            "terminalFlow": 11189.411608452003,
             "fcff": 12505.305821932003,
             "fcffEconomic": 11267.411608452003,
             "cfo": 16183.482626855186,
@@ -1438,13 +1947,13 @@
             "grossRepurchases": 12211.705619821107,
             "authorizationRemaining": null,
             "renewalAssumed": true,
-            "repurchasePrice": 346.53984932388727,
-            "openingShares": 299.32298198815187,
-            "issuanceProxy": 8.512407023051887,
-            "repurchasedShares": 35.238964995358025,
-            "averageShares": 285.95970300199883,
-            "endShares": 272.59642401584574,
-            "epsProxy": 41.619104577584466,
+            "repurchasePrice": 609.486627941916,
+            "openingShares": 317.43432373813226,
+            "issuanceProxy": 4.839955647776942,
+            "repurchasedShares": 20.036051752369012,
+            "averageShares": 309.8362756858362,
+            "endShares": 302.2382276335402,
+            "epsProxy": 38.411857223209076,
             "openingDebt": 1250,
             "endDebt": 1250,
             "endLiquidity": 14913.990098648923,
@@ -1452,18 +1961,11 @@
           }
         ],
         "financed": true,
-        "terminalPrice": 857.5669939509611,
-        "enterprise": 226251.3063213015,
-        "equity": 233769.6959050504,
-        "noExcessPrice": 825.4007994918613,
-        "reinvestmentAdjustedPrice": 776.3770977117972,
-        "cagr": 0.3273919987215519,
-        "entryPrices": {
-          "0.1": 532.4816324958931,
-          "0.12": 486.6065429456448,
-          "0.15": 426.36235835210715,
-          "0.2": 344.63694137046735
-        },
+        "terminalPrice": 686.7819296348708,
+        "enterprise": 200053.36359983718,
+        "equity": 207571.7531835861,
+        "unadjustedPrice": 760.0091833621807,
+        "noExcessPrice": 657.770412288427,
         "dcf": {
           "pvFlows": 34514.39247810118,
           "terminalEvDCF": 193423.89927842605,
@@ -1473,49 +1975,209 @@
           "initialExcess": 1643.5,
           "price": 405.426216458018
         },
+        "priceGrowth": 0.2697240797982201,
+        "cagr": 0.2697240797975007,
+        "entryPrices": {
+          "0.1": 426.4375444020035,
+          "0.12": 389.69851089706697,
+          "0.15": 341.4519976377249,
+          "0.2": 276.00225438644185
+        },
         "multipleSensitivity": [
           {
             "multiple": 6,
-            "price": 306.1181035166821,
-            "cagr": 0.08024779070628929
+            "price": 247.00667357333418,
+            "cagr": 0.034873631688093765,
+            "nature": "partial sensitivity; shares and liquidity held fixed"
           },
           {
             "multiple": 8,
-            "price": 398.9639176605946,
-            "cagr": 0.13902251259108112
+            "price": 321.0503291099794,
+            "cagr": 0.09058672712887761,
+            "nature": "partial sensitivity; shares and liquidity held fixed"
           },
           {
             "multiple": 10,
-            "price": 491.809731804507,
-            "cagr": 0.18769521722032034
+            "price": 395.0939846466246,
+            "cagr": 0.13680419480196004,
+            "nature": "partial sensitivity; shares and liquidity held fixed"
           },
           {
             "multiple": 12,
-            "price": 584.6555459484194,
-            "cagr": 0.22949169271465553
+            "price": 469.1376401832697,
+            "cagr": 0.17653713608743393,
+            "nature": "partial sensitivity; shares and liquidity held fixed"
           },
           {
             "multiple": 14,
-            "price": 677.5013600923319,
-            "cagr": 0.2662737915325992
+            "price": 543.1812957199148,
+            "cagr": 0.2115310396029697,
+            "nature": "partial sensitivity; shares and liquidity held fixed"
           },
           {
             "multiple": 16,
-            "price": 770.3471742362443,
-            "cagr": 0.2992205543742934
+            "price": 617.2249512565601,
+            "cagr": 0.24289453596490818,
+            "nature": "partial sensitivity; shares and liquidity held fixed"
           },
           {
             "multiple": 18,
-            "price": 863.1929883801569,
-            "cagr": 0.3291290944407048
+            "price": 691.2686067932053,
+            "cagr": 0.27137875739156714,
+            "nature": "partial sensitivity; shares and liquidity held fixed"
+          }
+        ],
+        "buybackSensitivity": [
+          {
+            "priceGrowth": -0.05,
+            "target": 996.2069124188464,
+            "endShares": 208.36208883512984,
+            "excessCash": 8768.389583748922
+          },
+          {
+            "priceGrowth": 0,
+            "target": 892.8184568921773,
+            "endShares": 232.4904369765441,
+            "excessCash": 8768.389583748922
+          },
+          {
+            "priceGrowth": 0.05,
+            "target": 824.6591879395334,
+            "endShares": 251.706106254898,
+            "excessCash": 8768.389583748922
+          },
+          {
+            "priceGrowth": 0.1,
+            "target": 776.7760691688648,
+            "endShares": 267.2221267136664,
+            "excessCash": 8768.389583748922
+          },
+          {
+            "priceGrowth": 0.15,
+            "target": 741.5686917295951,
+            "endShares": 279.9090030344415,
+            "excessCash": 8768.389583748922
+          },
+          {
+            "priceGrowth": 0.2,
+            "target": 714.7738388855046,
+            "endShares": 290.4020011521935,
+            "excessCash": 8768.389583748922
+          }
+        ],
+        "offsetOnlySensitivity": {
+          "target": 624.7359014884036,
+          "endShares": 384.09,
+          "excessCash": 41151.44880284375
+        },
+        "dcfSensitivity": [
+          {
+            "wacc": 0.08,
+            "g": 0,
+            "price": 330.2693961226085
+          },
+          {
+            "wacc": 0.08,
+            "g": 0.01,
+            "price": 368.7735966632068
+          },
+          {
+            "wacc": 0.08,
+            "g": 0.02,
+            "price": 420.1125307173381
+          },
+          {
+            "wacc": 0.08,
+            "g": 0.03,
+            "price": 491.9870383931217
+          },
+          {
+            "wacc": 0.09,
+            "g": 0,
+            "price": 289.97123850325545
+          },
+          {
+            "wacc": 0.09,
+            "g": 0.01,
+            "price": 318.8349829919461
+          },
+          {
+            "wacc": 0.09,
+            "g": 0.02,
+            "price": 355.9455116202627
+          },
+          {
+            "wacc": 0.09,
+            "g": 0.03,
+            "price": 405.426216458018
+          },
+          {
+            "wacc": 0.1,
+            "g": 0,
+            "price": 257.80787367544065
+          },
+          {
+            "wacc": 0.1,
+            "g": 0.01,
+            "price": 280.07057754319527
+          },
+          {
+            "wacc": 0.1,
+            "g": 0.02,
+            "price": 307.8989573778887
+          },
+          {
+            "wacc": 0.1,
+            "g": 0.03,
+            "price": 343.6783028796372
+          },
+          {
+            "wacc": 0.11,
+            "g": 0,
+            "price": 231.55751818723974
+          },
+          {
+            "wacc": 0.11,
+            "g": 0.01,
+            "price": 249.12488053585656
+          },
+          {
+            "wacc": 0.11,
+            "g": 0.02,
+            "price": 270.59610118416606
+          },
+          {
+            "wacc": 0.11,
+            "g": 0.03,
+            "price": 297.4351269945529
+          },
+          {
+            "wacc": 0.12,
+            "g": 0,
+            "price": 209.73914894073167
+          },
+          {
+            "wacc": 0.12,
+            "g": 0.01,
+            "price": 223.8627401089942
+          },
+          {
+            "wacc": 0.12,
+            "g": 0.02,
+            "price": 240.81104951090924
+          },
+          {
+            "wacc": 0.12,
+            "g": 0.03,
+            "price": 261.5256498910276
           }
         ],
         "fy27GuideComparison": {
-          "avgShares": 373.7738864006353,
+          "avgShares": 374.4011897791489,
           "guideAvgShares": 365,
           "cfo": 10734.18195,
           "guideCFO": 11000,
-          "epsProxy": 20.5990365569501,
+          "epsProxy": 20.564523191130075,
           "guideEPS": 21.35
         }
       }
