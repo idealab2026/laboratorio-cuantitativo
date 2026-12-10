@@ -2,7 +2,7 @@
   "annual_short_borrow_assumption": 0.03,
   "books": {
     "GS-01": {
-      "cash": 9942.347929440322,
+      "cash": 9943.51240027105,
       "diagnostic": null,
       "forward_executions": {
         "2026-12-08": {
@@ -284,6 +284,119 @@
             "TRGP": 0.09,
             "WTW": 0.09
           }
+        },
+        "2026-12-10": {
+          "execution": "forward_observed_paper",
+          "fees": 36.7478960783152,
+          "fills_count": 12,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:20.714238Z",
+          "opening_nav": 99986.32048541609,
+          "previous_closes": {
+            "AKAM": 113.80000305175781,
+            "AXON": 409.8999938964844,
+            "CHRW": 146.50999450683594,
+            "CHTR": 182.07000732421875,
+            "DIS": 133.1699981689453,
+            "DPZ": 369.9200134277344,
+            "FTNT": 175.80999755859375,
+            "MKTX": 165.99000549316406,
+            "PANW": 455.8699951171875,
+            "REGN": 1052.010009765625,
+            "TRGP": 312.5899963378906,
+            "WTW": 355.5899963378906
+          },
+          "prior_cash": 9942.347929440322,
+          "prior_close_positions": {
+            "AKAM": 79.138979,
+            "AXON": 22.491115,
+            "CHTR": 50.979863,
+            "DIS": 67.941246,
+            "DPZ": 24.707248,
+            "FTNT": 50.083745,
+            "PANW": 19.487051,
+            "REGN": 8.571595,
+            "TRGP": 28.89293,
+            "WTW": 25.241709
+          },
+          "quote_evidence": {
+            "AKAM": {
+              "observed_at_utc": "2026-12-10T14:34:02.382593Z",
+              "price": 112.87000274658203,
+              "quote_at_utc": "2026-12-10T14:34:00Z"
+            },
+            "AXON": {
+              "observed_at_utc": "2026-12-10T14:34:02.747264Z",
+              "price": 404.9100036621094,
+              "quote_at_utc": "2026-12-10T14:34:00Z"
+            },
+            "CHRW": {
+              "observed_at_utc": "2026-12-10T14:34:04.660159Z",
+              "price": 142.7449951171875,
+              "quote_at_utc": "2026-12-10T14:33:00Z"
+            },
+            "CHTR": {
+              "observed_at_utc": "2026-12-10T14:34:04.824459Z",
+              "price": 180.19500732421875,
+              "quote_at_utc": "2026-12-10T14:34:00Z"
+            },
+            "DIS": {
+              "observed_at_utc": "2026-12-10T14:34:06.717908Z",
+              "price": 132.7899932861328,
+              "quote_at_utc": "2026-12-10T14:34:00Z"
+            },
+            "DPZ": {
+              "observed_at_utc": "2026-12-10T14:34:07.380979Z",
+              "price": 369.8900146484375,
+              "quote_at_utc": "2026-12-10T14:34:00Z"
+            },
+            "FTNT": {
+              "observed_at_utc": "2026-12-10T14:34:09.750445Z",
+              "price": 177.69180297851562,
+              "quote_at_utc": "2026-12-10T14:34:00Z"
+            },
+            "MKTX": {
+              "observed_at_utc": "2026-12-10T14:34:14.248640Z",
+              "price": 166.02999877929688,
+              "quote_at_utc": "2026-12-10T14:32:00Z"
+            },
+            "PANW": {
+              "observed_at_utc": "2026-12-10T14:34:16.152109Z",
+              "price": 452.4100036621094,
+              "quote_at_utc": "2026-12-10T14:34:00Z"
+            },
+            "REGN": {
+              "observed_at_utc": "2026-12-10T14:34:17.134447Z",
+              "price": 1050.239990234375,
+              "quote_at_utc": "2026-12-10T14:34:00Z"
+            },
+            "TRGP": {
+              "observed_at_utc": "2026-12-10T14:34:18.735556Z",
+              "price": 313.0249938964844,
+              "quote_at_utc": "2026-12-10T14:34:00Z"
+            },
+            "WTW": {
+              "observed_at_utc": "2026-12-10T14:34:20.239544Z",
+              "price": 352.4100036621094,
+              "quote_at_utc": "2026-12-10T14:34:00Z"
+            }
+          },
+          "signal_sha256": "e155a2aa917c28f187caff1ebc4eec1d61a8ba1e71c1787f9d0f339b14da6cea",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "source_view_sha256": "9565f6e63037580bcb9cca21002480d984e5712df163fb3192269e6b294e7dc3",
+          "target_count": 10,
+          "target_weights": {
+            "AKAM": 0.09,
+            "AXON": 0.09,
+            "CHRW": 0.09,
+            "CHTR": 0.09,
+            "DIS": 0.09,
+            "DPZ": 0.09,
+            "FTNT": 0.09,
+            "MKTX": 0.09,
+            "PANW": 0.09,
+            "REGN": 0.09
+          }
         }
       },
       "history": [
@@ -406,142 +519,18 @@
       ],
       "last_session": "2026-12-09",
       "name": "Momentum ajustado por volatilidad",
-      "pending": {
-        "issued_at_utc": "2026-12-10T11:22:45.594466+00:00",
-        "sha256": "e155a2aa917c28f187caff1ebc4eec1d61a8ba1e71c1787f9d0f339b14da6cea",
-        "signal_session": "2026-12-09",
-        "source_hashes": [
-          {
-            "session": "2026-11-10",
-            "sha256": "74529b48d939f3588c79de31304855abc82bb0c8e847eb2f89d69239e954397c",
-            "view_sha256": "f4620d56a498b6533127d5d44464471ac5d5b343fa47e106b05cc960787f0961"
-          },
-          {
-            "session": "2026-11-11",
-            "sha256": "ebcbb988afbec7a1abd694e2153976218ecdcd1215067ef190dd59584e47955e",
-            "view_sha256": "1511797b9449fa817b62cd9d1cea43001c72d159096b01b4b2e83c6b3f95a7c1"
-          },
-          {
-            "session": "2026-11-12",
-            "sha256": "e6767240da15a78a1a33e8251fae3f19000ce13514d771b5fd03fd01417d4831",
-            "view_sha256": "13701d18278f8285b75bfac8ed9b7f5f974857fe757151a417c0b668ceab1afe"
-          },
-          {
-            "session": "2026-11-13",
-            "sha256": "848489c23800e69ce1edda437a865d7ad5edfb378fde9bb48e7804a143374b15",
-            "view_sha256": "a63b300b7ac0b9d352517081b4c760760094b20d7eb40c7cc703ec055c76c94f"
-          },
-          {
-            "session": "2026-11-16",
-            "sha256": "9d8f9a13262b749e8f28bbb4de124015845a20e9955ed87620e16abd6341bd61",
-            "view_sha256": "91257c4686fbf7ae3729346d497f781e15bc9c20da9cbe7b7426aa69e14d57eb"
-          },
-          {
-            "session": "2026-11-17",
-            "sha256": "9d22076ed0a0b2d21a46d893576826161750cbe9bb92367850f0465ff13e116d",
-            "view_sha256": "4d7c13f315dee500401fe00da6f8782815b948c6c316c3ad1d9e2d5b8d5cc0ed"
-          },
-          {
-            "session": "2026-11-18",
-            "sha256": "10d883d21c20f2c764f468357f0301346c1f41519aeb7e10e778558fd0e26d68",
-            "view_sha256": "57741691a970dfdeea46464d2244e69d83e8e74b9978da9c85fd0eb4e140ec80"
-          },
-          {
-            "session": "2026-11-19",
-            "sha256": "3bce6e959064265876c9af5162509d03af910090e5a80aff0bb2d98bb0b6f33b",
-            "view_sha256": "96ec279fcb0397a6271dc18eb9cbe0a45287615c1b6b19f87f962c1cd91d4e6c"
-          },
-          {
-            "session": "2026-11-20",
-            "sha256": "5af5d4d2e8993471c231c03734d4b96d96acda17656bbadc7f2329fae7aa257d",
-            "view_sha256": "ddd1d9a6eb2fbdf1095146ae0d0f6e989525692a2769cd53d1fbac5b692ca38a"
-          },
-          {
-            "session": "2026-11-23",
-            "sha256": "e93aadf9075cea2afda2b412e2d7b2d7f2475d7927a9d7b287760d7c062b29ad",
-            "view_sha256": "420893437e15e019c2104abb4845c8d2549b199c800b0ab59db3caa0a8c972d5"
-          },
-          {
-            "session": "2026-11-24",
-            "sha256": "d26bd428bbc81615868fddb561e6ed589d8f1a00878502185d5263b5436f43ee",
-            "view_sha256": "a3defd0eca90b6d667bd44db3f189439b5806bb326d7842530a5e75f596945de"
-          },
-          {
-            "session": "2026-11-25",
-            "sha256": "fbcc4f22fb1813de0c9b84bb8eb4b3790879fb21b3a80bb9d4c26a9a818a8a92",
-            "view_sha256": "d9108a6dbeebdba19e919e0a9040937132e6d1e159993957fb956ee08e05d5f1"
-          },
-          {
-            "session": "2026-11-27",
-            "sha256": "b58c14700e85d2a9b67875ba82084094cdceba04e3262baeeb281824f0b9d7ef",
-            "view_sha256": "cf63db1a4410c3c70d240ade8d8e249e29338b7b585993c42e6320b1651774b2"
-          },
-          {
-            "session": "2026-11-30",
-            "sha256": "1d5a3960f84534b7715dd131e751ed736a0844350875497098986927dad0105a",
-            "view_sha256": "b3331f519a58121fa4b8536ecd1b4b1346e75c6a3cbc0559d311559fecd1320f"
-          },
-          {
-            "session": "2026-12-01",
-            "sha256": "5a9356153af8b214f7704ba5bd3b891a199e0b78a042cb52d5631b654b2362fb",
-            "view_sha256": "ebf31b7643bc66b177ff87a91b0f4b419dd18fb7ecf098b6a4f6178daa586c24"
-          },
-          {
-            "session": "2026-12-02",
-            "sha256": "364b1f69fa02bbaa5384c2bbaec7b46285da319f6f44f4a79e779aef1de71669",
-            "view_sha256": "c47830b083a32afadc2ef14baeae834632d3ac98bd13012c15d81eb8afb86361"
-          },
-          {
-            "session": "2026-12-03",
-            "sha256": "46a286b475e296f2f1bf2a024e5836102419c39e9d9dc7002b822a108be0fd01",
-            "view_sha256": "cb0f2ca5caab508d3950aefad4a414637c3959755f2a4a6a35f3a882654aad53"
-          },
-          {
-            "session": "2026-12-04",
-            "sha256": "6d5ab5c5a47bd90a304297473d3456919023fc471b3e90849d7080b0b7bb87cf",
-            "view_sha256": "eee3e8ece2b81944407bb38bdf7094035ee0c97d9d8768f52e12d117c10cc819"
-          },
-          {
-            "session": "2026-12-07",
-            "sha256": "a21d30222c704b14a1531b5f6a124da348a97f910f1b1c3073e500f99d3711a9",
-            "view_sha256": "7e5513ac9eba15218e50f63da32bb4bcccf58ef6f2ec652b72d5d6be2f3152ac"
-          },
-          {
-            "session": "2026-12-08",
-            "sha256": "479d15fa3aa38f4703815bb57396b1f1042d179617c73d8610f5ea7aa49dd16f",
-            "view_sha256": "f24a95fc28601fe24e3c62d21aef03ef3e7280d5ac555c2657287d562e7d3fc8"
-          },
-          {
-            "session": "2026-12-09",
-            "sha256": "21efcc64c95f776e06fa97723ac0099a02f58bdedad636735ea1bff70290bed7",
-            "view_sha256": "9565f6e63037580bcb9cca21002480d984e5712df163fb3192269e6b294e7dc3"
-          }
-        ],
-        "target_session": "2026-12-10",
-        "weights": {
-          "AKAM": 0.09,
-          "AXON": 0.09,
-          "CHRW": 0.09,
-          "CHTR": 0.09,
-          "DIS": 0.09,
-          "DPZ": 0.09,
-          "FTNT": 0.09,
-          "MKTX": 0.09,
-          "PANW": 0.09,
-          "REGN": 0.09
-        }
-      },
+      "pending": null,
       "positions": {
-        "AKAM": 79.138979,
-        "AXON": 22.491115,
-        "CHTR": 50.979863,
-        "DIS": 67.941246,
-        "DPZ": 24.707248,
-        "FTNT": 50.083745,
-        "PANW": 19.487051,
-        "REGN": 8.571595,
-        "TRGP": 28.89293,
-        "WTW": 25.241709
+        "AKAM": 79.726841,
+        "AXON": 22.22412,
+        "CHRW": 63.040871,
+        "CHTR": 49.939057,
+        "DIS": 67.766919,
+        "DPZ": 24.328228,
+        "FTNT": 50.642565,
+        "MKTX": 54.199656,
+        "PANW": 19.890737,
+        "REGN": 8.568297
       },
       "signals": [
         {
@@ -2177,11 +2166,179 @@
           "signal_sha256": "c51640a5451299d78ca6d1cfa8a44673480e3ef76f9049c50149d0847007eaa5",
           "source_commit": "6a868333bdef74564c446302b3dd7ccf6fb90eb3",
           "ticker": "WTW"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 0.06638516154738705,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:02.382593Z",
+          "price": 112.92643774795532,
+          "quote_at_utc": "2026-12-10T14:34:00Z",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "shares": 0.587861999999987,
+          "signal_sha256": "e155a2aa917c28f187caff1ebc4eec1d61a8ba1e71c1787f9d0f339b14da6cea",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "AKAM"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 0.10805489195455159,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:02.747264Z",
+          "price": 404.70754866027835,
+          "quote_at_utc": "2026-12-10T14:34:00Z",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "shares": -0.2669950000000014,
+          "signal_sha256": "e155a2aa917c28f187caff1ebc4eec1d61a8ba1e71c1787f9d0f339b14da6cea",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "AXON"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 9.003268207489787,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:04.660159Z",
+          "price": 142.8163676147461,
+          "quote_at_utc": "2026-12-10T14:33:00Z",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "shares": 63.040871,
+          "signal_sha256": "e155a2aa917c28f187caff1ebc4eec1d61a8ba1e71c1787f9d0f339b14da6cea",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "CHRW"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 0.1874542707706949,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:04.824459Z",
+          "price": 180.10490982055666,
+          "quote_at_utc": "2026-12-10T14:34:00Z",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "shares": -1.0408060000000035,
+          "signal_sha256": "e155a2aa917c28f187caff1ebc4eec1d61a8ba1e71c1787f9d0f339b14da6cea",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "CHTR"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 0.023137306719012575,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:06.717908Z",
+          "price": 132.72359828948976,
+          "quote_at_utc": "2026-12-10T14:34:00Z",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "shares": -0.17432700000000523,
+          "signal_sha256": "e155a2aa917c28f187caff1ebc4eec1d61a8ba1e71c1787f9d0f339b14da6cea",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "DIS"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 0.14012561549537497,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:07.380979Z",
+          "price": 369.7050696411133,
+          "quote_at_utc": "2026-12-10T14:34:00Z",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "shares": -0.3790200000000006,
+          "signal_sha256": "e155a2aa917c28f187caff1ebc4eec1d61a8ba1e71c1787f9d0f339b14da6cea",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "DPZ"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 0.09934738220712382,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:09.750445Z",
+          "price": 177.78064888000486,
+          "quote_at_utc": "2026-12-10T14:34:00Z",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "shares": 0.5588199999999972,
+          "signal_sha256": "e155a2aa917c28f187caff1ebc4eec1d61a8ba1e71c1787f9d0f339b14da6cea",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "FTNT"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 9.003268203928068,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:14.248640Z",
+          "price": 166.1130137786865,
+          "quote_at_utc": "2026-12-10T14:32:00Z",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "shares": 54.199656,
+          "signal_sha256": "e155a2aa917c28f187caff1ebc4eec1d61a8ba1e71c1787f9d0f339b14da6cea",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "MKTX"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 0.18272290053071166,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:16.152109Z",
+          "price": 452.6362086639404,
+          "quote_at_utc": "2026-12-10T14:34:00Z",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "shares": 0.40368600000000043,
+          "signal_sha256": "e155a2aa917c28f187caff1ebc4eec1d61a8ba1e71c1787f9d0f339b14da6cea",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "PANW"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 0.003461959642050029,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:17.134447Z",
+          "price": 1049.7148702392578,
+          "quote_at_utc": "2026-12-10T14:34:00Z",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "shares": -0.0032980000000009113,
+          "signal_sha256": "e155a2aa917c28f187caff1ebc4eec1d61a8ba1e71c1787f9d0f339b14da6cea",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "REGN"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 9.0396871322831,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:18.735556Z",
+          "price": 312.86848139953617,
+          "quote_at_utc": "2026-12-10T14:34:00Z",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "shares": -28.89293,
+          "signal_sha256": "e155a2aa917c28f187caff1ebc4eec1d61a8ba1e71c1787f9d0f339b14da6cea",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "TRGP"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 8.890983045747337,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:20.239544Z",
+          "price": 352.23379866027835,
+          "quote_at_utc": "2026-12-10T14:34:00Z",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "shares": -25.241709,
+          "signal_sha256": "e155a2aa917c28f187caff1ebc4eec1d61a8ba1e71c1787f9d0f339b14da6cea",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "WTW"
         }
       ]
     },
     "GS-02": {
-      "cash": 9908.622726509588,
+      "cash": 9801.369433696891,
       "diagnostic": null,
       "forward_executions": {
         "2026-12-08": {
@@ -2475,6 +2632,149 @@
             "ROST": 0.09,
             "TSCO": 0.09
           }
+        },
+        "2026-12-10": {
+          "execution": "forward_observed_paper",
+          "fees": 126.60770354163428,
+          "fills_count": 17,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:20.714238Z",
+          "opening_nav": 99912.80794927664,
+          "previous_closes": {
+            "AEE": 110.55000305175781,
+            "AZO": 3080.5,
+            "CAG": 13.829999923706055,
+            "CPB": 21.829999923706055,
+            "EVRG": 85.45999908447266,
+            "FICO": 643.1699829101562,
+            "GIS": 32.04999923706055,
+            "HRL": 19.40999984741211,
+            "JKHY": 162.10000610351562,
+            "LEN": 79.22000122070312,
+            "LULU": 99.63999938964844,
+            "LUV": 42.84000015258789,
+            "MTB": 200.52999877929688,
+            "NTRS": 158.2899932861328,
+            "OTIS": 73.76000213623047,
+            "ROST": 194.99000549316406,
+            "TSCO": 35.09000015258789
+          },
+          "prior_cash": 9908.622726509588,
+          "prior_close_positions": {
+            "AZO": 2.970511,
+            "FICO": 13.885949,
+            "HRL": 472.361736,
+            "JKHY": 55.702073,
+            "LEN": 117.308983,
+            "LULU": 95.966494,
+            "LUV": 205.66432,
+            "OTIS": 123.006848,
+            "ROST": 46.50722,
+            "TSCO": 257.35847
+          },
+          "quote_evidence": {
+            "AEE": {
+              "observed_at_utc": "2026-12-10T14:34:02.212093Z",
+              "price": 110.12999725341797,
+              "quote_at_utc": "2026-12-10T14:34:00Z"
+            },
+            "AZO": {
+              "observed_at_utc": "2026-12-10T14:34:02.907087Z",
+              "price": 3077.0400390625,
+              "quote_at_utc": "2026-12-10T14:33:00Z"
+            },
+            "CAG": {
+              "observed_at_utc": "2026-12-10T14:34:03.873212Z",
+              "price": 13.720000267028809,
+              "quote_at_utc": "2026-12-10T14:34:00Z"
+            },
+            "CPB": {
+              "observed_at_utc": "2026-12-10T14:34:06.355838Z",
+              "price": 21.65999984741211,
+              "quote_at_utc": "2026-12-10T14:34:00Z"
+            },
+            "EVRG": {
+              "observed_at_utc": "2026-12-10T14:34:09.046246Z",
+              "price": 85.26000213623047,
+              "quote_at_utc": "2026-12-10T14:34:00Z"
+            },
+            "FICO": {
+              "observed_at_utc": "2026-12-10T14:34:09.580285Z",
+              "price": 637.0499877929688,
+              "quote_at_utc": "2026-12-10T14:34:00Z"
+            },
+            "GIS": {
+              "observed_at_utc": "2026-12-10T14:34:10.167621Z",
+              "price": 31.889999389648438,
+              "quote_at_utc": "2026-12-10T14:34:00Z"
+            },
+            "HRL": {
+              "observed_at_utc": "2026-12-10T14:34:11.091630Z",
+              "price": 19.235000610351562,
+              "quote_at_utc": "2026-12-10T14:34:00Z"
+            },
+            "JKHY": {
+              "observed_at_utc": "2026-12-10T14:34:11.465262Z",
+              "price": 161.16000366210938,
+              "quote_at_utc": "2026-12-10T14:34:00Z"
+            },
+            "LEN": {
+              "observed_at_utc": "2026-12-10T14:34:12.707284Z",
+              "price": 77.51000213623047,
+              "quote_at_utc": "2026-12-10T14:34:00Z"
+            },
+            "LULU": {
+              "observed_at_utc": "2026-12-10T14:34:13.272682Z",
+              "price": 97.02999877929688,
+              "quote_at_utc": "2026-12-10T14:34:00Z"
+            },
+            "LUV": {
+              "observed_at_utc": "2026-12-10T14:34:13.541107Z",
+              "price": 42.4010009765625,
+              "quote_at_utc": "2026-12-10T14:34:00Z"
+            },
+            "MTB": {
+              "observed_at_utc": "2026-12-10T14:34:15.231397Z",
+              "price": 199.5399932861328,
+              "quote_at_utc": "2026-12-10T14:34:00Z"
+            },
+            "NTRS": {
+              "observed_at_utc": "2026-12-10T14:34:15.815491Z",
+              "price": 157.49000549316406,
+              "quote_at_utc": "2026-12-10T14:34:00Z"
+            },
+            "OTIS": {
+              "observed_at_utc": "2026-12-10T14:34:15.986477Z",
+              "price": 72.8550033569336,
+              "quote_at_utc": "2026-12-10T14:34:00Z"
+            },
+            "ROST": {
+              "observed_at_utc": "2026-12-10T14:34:17.320729Z",
+              "price": 193.52000427246094,
+              "quote_at_utc": "2026-12-10T14:34:00Z"
+            },
+            "TSCO": {
+              "observed_at_utc": "2026-12-10T14:34:18.915460Z",
+              "price": 34.459999084472656,
+              "quote_at_utc": "2026-12-10T14:34:00Z"
+            }
+          },
+          "signal_sha256": "63e613ed42f4c0930b7d1d93eb29a892c2657aff5cde7de8db4f01791b59e76e",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "source_view_sha256": "9565f6e63037580bcb9cca21002480d984e5712df163fb3192269e6b294e7dc3",
+          "target_count": 10,
+          "target_weights": {
+            "AEE": 0.09,
+            "CAG": 0.09,
+            "CPB": 0.09,
+            "EVRG": 0.09,
+            "GIS": 0.09,
+            "JKHY": 0.09,
+            "LUV": 0.09,
+            "MTB": 0.09,
+            "NTRS": 0.09,
+            "OTIS": 0.09
+          }
         }
       },
       "history": [
@@ -2597,142 +2897,18 @@
       ],
       "last_session": "2026-12-09",
       "name": "Reversión a la media (z-score)",
-      "pending": {
-        "issued_at_utc": "2026-12-10T11:22:45.594466+00:00",
-        "sha256": "63e613ed42f4c0930b7d1d93eb29a892c2657aff5cde7de8db4f01791b59e76e",
-        "signal_session": "2026-12-09",
-        "source_hashes": [
-          {
-            "session": "2026-11-10",
-            "sha256": "74529b48d939f3588c79de31304855abc82bb0c8e847eb2f89d69239e954397c",
-            "view_sha256": "f4620d56a498b6533127d5d44464471ac5d5b343fa47e106b05cc960787f0961"
-          },
-          {
-            "session": "2026-11-11",
-            "sha256": "ebcbb988afbec7a1abd694e2153976218ecdcd1215067ef190dd59584e47955e",
-            "view_sha256": "1511797b9449fa817b62cd9d1cea43001c72d159096b01b4b2e83c6b3f95a7c1"
-          },
-          {
-            "session": "2026-11-12",
-            "sha256": "e6767240da15a78a1a33e8251fae3f19000ce13514d771b5fd03fd01417d4831",
-            "view_sha256": "13701d18278f8285b75bfac8ed9b7f5f974857fe757151a417c0b668ceab1afe"
-          },
-          {
-            "session": "2026-11-13",
-            "sha256": "848489c23800e69ce1edda437a865d7ad5edfb378fde9bb48e7804a143374b15",
-            "view_sha256": "a63b300b7ac0b9d352517081b4c760760094b20d7eb40c7cc703ec055c76c94f"
-          },
-          {
-            "session": "2026-11-16",
-            "sha256": "9d8f9a13262b749e8f28bbb4de124015845a20e9955ed87620e16abd6341bd61",
-            "view_sha256": "91257c4686fbf7ae3729346d497f781e15bc9c20da9cbe7b7426aa69e14d57eb"
-          },
-          {
-            "session": "2026-11-17",
-            "sha256": "9d22076ed0a0b2d21a46d893576826161750cbe9bb92367850f0465ff13e116d",
-            "view_sha256": "4d7c13f315dee500401fe00da6f8782815b948c6c316c3ad1d9e2d5b8d5cc0ed"
-          },
-          {
-            "session": "2026-11-18",
-            "sha256": "10d883d21c20f2c764f468357f0301346c1f41519aeb7e10e778558fd0e26d68",
-            "view_sha256": "57741691a970dfdeea46464d2244e69d83e8e74b9978da9c85fd0eb4e140ec80"
-          },
-          {
-            "session": "2026-11-19",
-            "sha256": "3bce6e959064265876c9af5162509d03af910090e5a80aff0bb2d98bb0b6f33b",
-            "view_sha256": "96ec279fcb0397a6271dc18eb9cbe0a45287615c1b6b19f87f962c1cd91d4e6c"
-          },
-          {
-            "session": "2026-11-20",
-            "sha256": "5af5d4d2e8993471c231c03734d4b96d96acda17656bbadc7f2329fae7aa257d",
-            "view_sha256": "ddd1d9a6eb2fbdf1095146ae0d0f6e989525692a2769cd53d1fbac5b692ca38a"
-          },
-          {
-            "session": "2026-11-23",
-            "sha256": "e93aadf9075cea2afda2b412e2d7b2d7f2475d7927a9d7b287760d7c062b29ad",
-            "view_sha256": "420893437e15e019c2104abb4845c8d2549b199c800b0ab59db3caa0a8c972d5"
-          },
-          {
-            "session": "2026-11-24",
-            "sha256": "d26bd428bbc81615868fddb561e6ed589d8f1a00878502185d5263b5436f43ee",
-            "view_sha256": "a3defd0eca90b6d667bd44db3f189439b5806bb326d7842530a5e75f596945de"
-          },
-          {
-            "session": "2026-11-25",
-            "sha256": "fbcc4f22fb1813de0c9b84bb8eb4b3790879fb21b3a80bb9d4c26a9a818a8a92",
-            "view_sha256": "d9108a6dbeebdba19e919e0a9040937132e6d1e159993957fb956ee08e05d5f1"
-          },
-          {
-            "session": "2026-11-27",
-            "sha256": "b58c14700e85d2a9b67875ba82084094cdceba04e3262baeeb281824f0b9d7ef",
-            "view_sha256": "cf63db1a4410c3c70d240ade8d8e249e29338b7b585993c42e6320b1651774b2"
-          },
-          {
-            "session": "2026-11-30",
-            "sha256": "1d5a3960f84534b7715dd131e751ed736a0844350875497098986927dad0105a",
-            "view_sha256": "b3331f519a58121fa4b8536ecd1b4b1346e75c6a3cbc0559d311559fecd1320f"
-          },
-          {
-            "session": "2026-12-01",
-            "sha256": "5a9356153af8b214f7704ba5bd3b891a199e0b78a042cb52d5631b654b2362fb",
-            "view_sha256": "ebf31b7643bc66b177ff87a91b0f4b419dd18fb7ecf098b6a4f6178daa586c24"
-          },
-          {
-            "session": "2026-12-02",
-            "sha256": "364b1f69fa02bbaa5384c2bbaec7b46285da319f6f44f4a79e779aef1de71669",
-            "view_sha256": "c47830b083a32afadc2ef14baeae834632d3ac98bd13012c15d81eb8afb86361"
-          },
-          {
-            "session": "2026-12-03",
-            "sha256": "46a286b475e296f2f1bf2a024e5836102419c39e9d9dc7002b822a108be0fd01",
-            "view_sha256": "cb0f2ca5caab508d3950aefad4a414637c3959755f2a4a6a35f3a882654aad53"
-          },
-          {
-            "session": "2026-12-04",
-            "sha256": "6d5ab5c5a47bd90a304297473d3456919023fc471b3e90849d7080b0b7bb87cf",
-            "view_sha256": "eee3e8ece2b81944407bb38bdf7094035ee0c97d9d8768f52e12d117c10cc819"
-          },
-          {
-            "session": "2026-12-07",
-            "sha256": "a21d30222c704b14a1531b5f6a124da348a97f910f1b1c3073e500f99d3711a9",
-            "view_sha256": "7e5513ac9eba15218e50f63da32bb4bcccf58ef6f2ec652b72d5d6be2f3152ac"
-          },
-          {
-            "session": "2026-12-08",
-            "sha256": "479d15fa3aa38f4703815bb57396b1f1042d179617c73d8610f5ea7aa49dd16f",
-            "view_sha256": "f24a95fc28601fe24e3c62d21aef03ef3e7280d5ac555c2657287d562e7d3fc8"
-          },
-          {
-            "session": "2026-12-09",
-            "sha256": "21efcc64c95f776e06fa97723ac0099a02f58bdedad636735ea1bff70290bed7",
-            "view_sha256": "9565f6e63037580bcb9cca21002480d984e5712df163fb3192269e6b294e7dc3"
-          }
-        ],
-        "target_session": "2026-12-10",
-        "weights": {
-          "AEE": 0.09,
-          "CAG": 0.09,
-          "CPB": 0.09,
-          "EVRG": 0.09,
-          "GIS": 0.09,
-          "JKHY": 0.09,
-          "LUV": 0.09,
-          "MTB": 0.09,
-          "NTRS": 0.09,
-          "OTIS": 0.09
-        }
-      },
+      "pending": null,
       "positions": {
-        "AZO": 2.970511,
-        "FICO": 13.885949,
-        "HRL": 472.361736,
-        "JKHY": 55.702073,
-        "LEN": 117.308983,
-        "LULU": 95.966494,
-        "LUV": 205.66432,
-        "OTIS": 123.006848,
-        "ROST": 46.50722,
-        "TSCO": 257.35847
+        "AEE": 81.650349,
+        "CAG": 655.404704,
+        "CPB": 415.150174,
+        "EVRG": 105.467423,
+        "GIS": 281.974063,
+        "JKHY": 55.796429,
+        "LUV": 212.074066,
+        "MTB": 45.064413,
+        "NTRS": 57.096656,
+        "OTIS": 123.425328
       },
       "signals": [
         {
@@ -4407,11 +4583,249 @@
           "signal_sha256": "374cbe5ca2d26130268af1e9552aad4341a7dea47c328dc0ed44c30f84d77c83",
           "source_commit": "6a868333bdef74564c446302b3dd7ccf6fb90eb3",
           "ticker": "TSCO"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 8.996648787466174,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:02.212093Z",
+          "price": 110.18506225204467,
+          "quote_at_utc": "2026-12-10T14:34:00Z",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "shares": 81.650349,
+          "signal_sha256": "63e613ed42f4c0930b7d1d93eb29a892c2657aff5cde7de8db4f01791b59e76e",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "AEE"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 9.135811092833851,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:02.907087Z",
+          "price": 3075.501519042969,
+          "quote_at_utc": "2026-12-10T14:33:00Z",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "shares": -2.970511,
+          "signal_sha256": "63e613ed42f4c0930b7d1d93eb29a892c2657aff5cde7de8db4f01791b59e76e",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "AZO"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 8.996648790248884,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:03.873212Z",
+          "price": 13.726860267162323,
+          "quote_at_utc": "2026-12-10T14:34:00Z",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "shares": 655.404704,
+          "signal_sha256": "63e613ed42f4c0930b7d1d93eb29a892c2657aff5cde7de8db4f01791b59e76e",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "CAG"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 8.996648781845856,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:06.355838Z",
+          "price": 21.670829847335813,
+          "quote_at_utc": "2026-12-10T14:34:00Z",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "shares": 415.150174,
+          "signal_sha256": "63e613ed42f4c0930b7d1d93eb29a892c2657aff5cde7de8db4f01791b59e76e",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "CPB"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 8.996648786637863,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:09.046246Z",
+          "price": 85.30263213729857,
+          "quote_at_utc": "2026-12-10T14:34:00Z",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "shares": 105.467423,
+          "signal_sha256": "63e613ed42f4c0930b7d1d93eb29a892c2657aff5cde7de8db4f01791b59e76e",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "EVRG"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 8.841620619123317,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:09.580285Z",
+          "price": 636.7314627990723,
+          "quote_at_utc": "2026-12-10T14:34:00Z",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "shares": -13.885949,
+          "signal_sha256": "63e613ed42f4c0930b7d1d93eb29a892c2657aff5cde7de8db4f01791b59e76e",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "FICO"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 8.996648773315174,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:10.167621Z",
+          "price": 31.90594438934326,
+          "quote_at_utc": "2026-12-10T14:34:00Z",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "shares": 281.974063,
+          "signal_sha256": "63e613ed42f4c0930b7d1d93eb29a892c2657aff5cde7de8db4f01791b59e76e",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "GIS"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 9.081335341126591,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:11.091630Z",
+          "price": 19.225383110046387,
+          "quote_at_utc": "2026-12-10T14:34:00Z",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "shares": -472.361736,
+          "signal_sha256": "63e613ed42f4c0930b7d1d93eb29a892c2657aff5cde7de8db4f01791b59e76e",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "HRL"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 0.015214016512195531,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:11.465262Z",
+          "price": 161.2405836639404,
+          "quote_at_utc": "2026-12-10T14:34:00Z",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "shares": 0.09435600000000477,
+          "signal_sha256": "63e613ed42f4c0930b7d1d93eb29a892c2657aff5cde7de8db4f01791b59e76e",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "JKHY"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 9.08807321316756,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:12.707284Z",
+          "price": 77.47124713516236,
+          "quote_at_utc": "2026-12-10T14:34:00Z",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "shares": -117.308983,
+          "signal_sha256": "63e613ed42f4c0930b7d1d93eb29a892c2657aff5cde7de8db4f01791b59e76e",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "LEN"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 9.306972981275566,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:13.272682Z",
+          "price": 96.98148377990724,
+          "quote_at_utc": "2026-12-10T14:34:00Z",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "shares": -95.966494,
+          "signal_sha256": "63e613ed42f4c0930b7d1d93eb29a892c2657aff5cde7de8db4f01791b59e76e",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "LULU"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 0.27191553622871967,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:13.541107Z",
+          "price": 42.42220147705078,
+          "quote_at_utc": "2026-12-10T14:34:00Z",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "shares": 6.409745999999984,
+          "signal_sha256": "63e613ed42f4c0930b7d1d93eb29a892c2657aff5cde7de8db4f01791b59e76e",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "LUV"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 8.996648743797248,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:15.231397Z",
+          "price": 199.63976328277587,
+          "quote_at_utc": "2026-12-10T14:34:00Z",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "shares": 45.064413,
+          "signal_sha256": "63e613ed42f4c0930b7d1d93eb29a892c2657aff5cde7de8db4f01791b59e76e",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "MTB"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 8.996648743414841,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:15.815491Z",
+          "price": 157.56875049591065,
+          "quote_at_utc": "2026-12-10T14:34:00Z",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "shares": 57.096656,
+          "signal_sha256": "63e613ed42f4c0930b7d1d93eb29a892c2657aff5cde7de8db4f01791b59e76e",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "NTRS"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 0.030503605985711113,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:15.986477Z",
+          "price": 72.89143085861205,
+          "quote_at_utc": "2026-12-10T14:34:00Z",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "shares": 0.4184799999999882,
+          "signal_sha256": "63e613ed42f4c0930b7d1d93eb29a892c2657aff5cde7de8db4f01791b59e76e",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "OTIS"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 8.99557737439373,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:17.320729Z",
+          "price": 193.42324427032472,
+          "quote_at_utc": "2026-12-10T14:34:00Z",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "shares": -46.50722,
+          "signal_sha256": "63e613ed42f4c0930b7d1d93eb29a892c2657aff5cde7de8db4f01791b59e76e",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "ROST"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 8.864138354260993,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:18.915460Z",
+          "price": 34.44276908493042,
+          "quote_at_utc": "2026-12-10T14:34:00Z",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "shares": -257.35847,
+          "signal_sha256": "63e613ed42f4c0930b7d1d93eb29a892c2657aff5cde7de8db4f01791b59e76e",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "TSCO"
         }
       ]
     },
     "GS-03": {
-      "cash": 9802.555354658132,
+      "cash": 9761.298610941858,
       "diagnostic": null,
       "forward_executions": {
         "2026-12-08": {
@@ -4646,6 +5060,123 @@
             "WMT": 0.06757510331461057,
             "XOM": 0.0721098076859389
           }
+        },
+        "2026-12-10": {
+          "execution": "forward_observed_paper",
+          "fees": 2.6780622784860855,
+          "fills_count": 12,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:20.714238Z",
+          "opening_nav": 97653.14120780387,
+          "previous_closes": {
+            "AAPL": 352.2699890136719,
+            "CAT": 574.8699951171875,
+            "COST": 1081.25,
+            "DUK": 129.77999877929688,
+            "JNJ": 266.5799865722656,
+            "JPM": 312.69000244140625,
+            "MSFT": 457.8900146484375,
+            "NEE": 84.91000366210938,
+            "PG": 176.52999877929688,
+            "UNH": 359.67999267578125,
+            "WMT": 126.22000122070312,
+            "XOM": 163.30999755859375
+          },
+          "prior_cash": 9802.555354658132,
+          "prior_close_positions": {
+            "AAPL": 21.021518,
+            "CAT": 6.499995,
+            "COST": 9.257309,
+            "DUK": 110.627776,
+            "JNJ": 17.903058,
+            "JPM": 16.643584,
+            "MSFT": 13.566935,
+            "NEE": 139.735763,
+            "PG": 49.988092,
+            "UNH": 5.865738,
+            "WMT": 52.859852,
+            "XOM": 43.326158
+          },
+          "quote_evidence": {
+            "AAPL": {
+              "observed_at_utc": "2026-12-10T14:34:01.666869Z",
+              "price": 350.4599914550781,
+              "quote_at_utc": "2026-12-10T14:34:00Z"
+            },
+            "CAT": {
+              "observed_at_utc": "2026-12-10T14:34:04.289252Z",
+              "price": 548.9099731445312,
+              "quote_at_utc": "2026-12-10T14:34:00Z"
+            },
+            "COST": {
+              "observed_at_utc": "2026-12-10T14:34:06.150437Z",
+              "price": 1079.9649658203125,
+              "quote_at_utc": "2026-12-10T14:34:00Z"
+            },
+            "DUK": {
+              "observed_at_utc": "2026-12-10T14:34:07.780751Z",
+              "price": 129.6649932861328,
+              "quote_at_utc": "2026-12-10T14:34:00Z"
+            },
+            "JNJ": {
+              "observed_at_utc": "2026-12-10T14:34:11.694924Z",
+              "price": 264.1449890136719,
+              "quote_at_utc": "2026-12-10T14:34:00Z"
+            },
+            "JPM": {
+              "observed_at_utc": "2026-12-10T14:34:11.896233Z",
+              "price": 311.510009765625,
+              "quote_at_utc": "2026-12-10T14:34:00Z"
+            },
+            "MSFT": {
+              "observed_at_utc": "2026-12-10T14:34:14.615628Z",
+              "price": 459.25,
+              "quote_at_utc": "2026-12-10T14:34:00Z"
+            },
+            "NEE": {
+              "observed_at_utc": "2026-12-10T14:34:15.622355Z",
+              "price": 84.61000061035156,
+              "quote_at_utc": "2026-12-10T14:34:00Z"
+            },
+            "PG": {
+              "observed_at_utc": "2026-12-10T14:34:16.959438Z",
+              "price": 176.02999877929688,
+              "quote_at_utc": "2026-12-10T14:34:00Z"
+            },
+            "UNH": {
+              "observed_at_utc": "2026-12-10T14:34:19.296999Z",
+              "price": 358.0,
+              "quote_at_utc": "2026-12-10T14:34:00Z"
+            },
+            "WMT": {
+              "observed_at_utc": "2026-12-10T14:34:20.061182Z",
+              "price": 125.2750015258789,
+              "quote_at_utc": "2026-12-10T14:34:00Z"
+            },
+            "XOM": {
+              "observed_at_utc": "2026-12-10T14:34:20.461570Z",
+              "price": 163.52000427246094,
+              "quote_at_utc": "2026-12-10T14:34:00Z"
+            }
+          },
+          "signal_sha256": "0a60fd1f3d430e737d4114b70281e12c09cca057e12efd44242bc613f0460678",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "source_view_sha256": "9565f6e63037580bcb9cca21002480d984e5712df163fb3192269e6b294e7dc3",
+          "target_count": 12,
+          "target_weights": {
+            "AAPL": 0.076485440648774,
+            "CAT": 0.040223591975700496,
+            "COST": 0.10083617734893367,
+            "DUK": 0.13870517225118567,
+            "JNJ": 0.04956712817443612,
+            "JPM": 0.05473642477404853,
+            "MSFT": 0.060012069432119584,
+            "NEE": 0.12312650943171391,
+            "PG": 0.09064817756903647,
+            "UNH": 0.021741833228011414,
+            "WMT": 0.06978313326572734,
+            "XOM": 0.07413434190031276
+          }
         }
       },
       "history": [
@@ -4771,146 +5302,20 @@
       ],
       "last_session": "2026-12-09",
       "name": "Risk parity (ERC)",
-      "pending": {
-        "issued_at_utc": "2026-12-10T11:22:45.594466+00:00",
-        "sha256": "0a60fd1f3d430e737d4114b70281e12c09cca057e12efd44242bc613f0460678",
-        "signal_session": "2026-12-09",
-        "source_hashes": [
-          {
-            "session": "2026-11-10",
-            "sha256": "74529b48d939f3588c79de31304855abc82bb0c8e847eb2f89d69239e954397c",
-            "view_sha256": "f4620d56a498b6533127d5d44464471ac5d5b343fa47e106b05cc960787f0961"
-          },
-          {
-            "session": "2026-11-11",
-            "sha256": "ebcbb988afbec7a1abd694e2153976218ecdcd1215067ef190dd59584e47955e",
-            "view_sha256": "1511797b9449fa817b62cd9d1cea43001c72d159096b01b4b2e83c6b3f95a7c1"
-          },
-          {
-            "session": "2026-11-12",
-            "sha256": "e6767240da15a78a1a33e8251fae3f19000ce13514d771b5fd03fd01417d4831",
-            "view_sha256": "13701d18278f8285b75bfac8ed9b7f5f974857fe757151a417c0b668ceab1afe"
-          },
-          {
-            "session": "2026-11-13",
-            "sha256": "848489c23800e69ce1edda437a865d7ad5edfb378fde9bb48e7804a143374b15",
-            "view_sha256": "a63b300b7ac0b9d352517081b4c760760094b20d7eb40c7cc703ec055c76c94f"
-          },
-          {
-            "session": "2026-11-16",
-            "sha256": "9d8f9a13262b749e8f28bbb4de124015845a20e9955ed87620e16abd6341bd61",
-            "view_sha256": "91257c4686fbf7ae3729346d497f781e15bc9c20da9cbe7b7426aa69e14d57eb"
-          },
-          {
-            "session": "2026-11-17",
-            "sha256": "9d22076ed0a0b2d21a46d893576826161750cbe9bb92367850f0465ff13e116d",
-            "view_sha256": "4d7c13f315dee500401fe00da6f8782815b948c6c316c3ad1d9e2d5b8d5cc0ed"
-          },
-          {
-            "session": "2026-11-18",
-            "sha256": "10d883d21c20f2c764f468357f0301346c1f41519aeb7e10e778558fd0e26d68",
-            "view_sha256": "57741691a970dfdeea46464d2244e69d83e8e74b9978da9c85fd0eb4e140ec80"
-          },
-          {
-            "session": "2026-11-19",
-            "sha256": "3bce6e959064265876c9af5162509d03af910090e5a80aff0bb2d98bb0b6f33b",
-            "view_sha256": "96ec279fcb0397a6271dc18eb9cbe0a45287615c1b6b19f87f962c1cd91d4e6c"
-          },
-          {
-            "session": "2026-11-20",
-            "sha256": "5af5d4d2e8993471c231c03734d4b96d96acda17656bbadc7f2329fae7aa257d",
-            "view_sha256": "ddd1d9a6eb2fbdf1095146ae0d0f6e989525692a2769cd53d1fbac5b692ca38a"
-          },
-          {
-            "session": "2026-11-23",
-            "sha256": "e93aadf9075cea2afda2b412e2d7b2d7f2475d7927a9d7b287760d7c062b29ad",
-            "view_sha256": "420893437e15e019c2104abb4845c8d2549b199c800b0ab59db3caa0a8c972d5"
-          },
-          {
-            "session": "2026-11-24",
-            "sha256": "d26bd428bbc81615868fddb561e6ed589d8f1a00878502185d5263b5436f43ee",
-            "view_sha256": "a3defd0eca90b6d667bd44db3f189439b5806bb326d7842530a5e75f596945de"
-          },
-          {
-            "session": "2026-11-25",
-            "sha256": "fbcc4f22fb1813de0c9b84bb8eb4b3790879fb21b3a80bb9d4c26a9a818a8a92",
-            "view_sha256": "d9108a6dbeebdba19e919e0a9040937132e6d1e159993957fb956ee08e05d5f1"
-          },
-          {
-            "session": "2026-11-27",
-            "sha256": "b58c14700e85d2a9b67875ba82084094cdceba04e3262baeeb281824f0b9d7ef",
-            "view_sha256": "cf63db1a4410c3c70d240ade8d8e249e29338b7b585993c42e6320b1651774b2"
-          },
-          {
-            "session": "2026-11-30",
-            "sha256": "1d5a3960f84534b7715dd131e751ed736a0844350875497098986927dad0105a",
-            "view_sha256": "b3331f519a58121fa4b8536ecd1b4b1346e75c6a3cbc0559d311559fecd1320f"
-          },
-          {
-            "session": "2026-12-01",
-            "sha256": "5a9356153af8b214f7704ba5bd3b891a199e0b78a042cb52d5631b654b2362fb",
-            "view_sha256": "ebf31b7643bc66b177ff87a91b0f4b419dd18fb7ecf098b6a4f6178daa586c24"
-          },
-          {
-            "session": "2026-12-02",
-            "sha256": "364b1f69fa02bbaa5384c2bbaec7b46285da319f6f44f4a79e779aef1de71669",
-            "view_sha256": "c47830b083a32afadc2ef14baeae834632d3ac98bd13012c15d81eb8afb86361"
-          },
-          {
-            "session": "2026-12-03",
-            "sha256": "46a286b475e296f2f1bf2a024e5836102419c39e9d9dc7002b822a108be0fd01",
-            "view_sha256": "cb0f2ca5caab508d3950aefad4a414637c3959755f2a4a6a35f3a882654aad53"
-          },
-          {
-            "session": "2026-12-04",
-            "sha256": "6d5ab5c5a47bd90a304297473d3456919023fc471b3e90849d7080b0b7bb87cf",
-            "view_sha256": "eee3e8ece2b81944407bb38bdf7094035ee0c97d9d8768f52e12d117c10cc819"
-          },
-          {
-            "session": "2026-12-07",
-            "sha256": "a21d30222c704b14a1531b5f6a124da348a97f910f1b1c3073e500f99d3711a9",
-            "view_sha256": "7e5513ac9eba15218e50f63da32bb4bcccf58ef6f2ec652b72d5d6be2f3152ac"
-          },
-          {
-            "session": "2026-12-08",
-            "sha256": "479d15fa3aa38f4703815bb57396b1f1042d179617c73d8610f5ea7aa49dd16f",
-            "view_sha256": "f24a95fc28601fe24e3c62d21aef03ef3e7280d5ac555c2657287d562e7d3fc8"
-          },
-          {
-            "session": "2026-12-09",
-            "sha256": "21efcc64c95f776e06fa97723ac0099a02f58bdedad636735ea1bff70290bed7",
-            "view_sha256": "9565f6e63037580bcb9cca21002480d984e5712df163fb3192269e6b294e7dc3"
-          }
-        ],
-        "target_session": "2026-12-10",
-        "weights": {
-          "AAPL": 0.076485440648774,
-          "CAT": 0.040223591975700496,
-          "COST": 0.10083617734893367,
-          "DUK": 0.13870517225118567,
-          "JNJ": 0.04956712817443612,
-          "JPM": 0.05473642477404853,
-          "MSFT": 0.060012069432119584,
-          "NEE": 0.12312650943171391,
-          "PG": 0.09064817756903647,
-          "UNH": 0.021741833228011414,
-          "WMT": 0.06978313326572734,
-          "XOM": 0.07413434190031276
-        }
-      },
+      "pending": null,
       "positions": {
-        "AAPL": 21.021518,
-        "CAT": 6.499995,
-        "COST": 9.257309,
-        "DUK": 110.627776,
-        "JNJ": 17.903058,
-        "JPM": 16.643584,
-        "MSFT": 13.566935,
-        "NEE": 139.735763,
-        "PG": 49.988092,
-        "UNH": 5.865738,
-        "WMT": 52.859852,
-        "XOM": 43.326158
+        "AAPL": 21.312114,
+        "CAT": 7.155927,
+        "COST": 9.11786,
+        "DUK": 104.461469,
+        "JNJ": 18.32473,
+        "JPM": 17.158947,
+        "MSFT": 12.760734,
+        "NEE": 142.107201,
+        "PG": 50.287333,
+        "UNH": 5.930609,
+        "WMT": 54.396664,
+        "XOM": 44.272573
       },
       "signals": [
         {
@@ -6303,11 +6708,179 @@
           "signal_sha256": "bf3bd422a740f7c92464b59fcc343471a548d40d1eea8d0a39539c31a084a391",
           "source_commit": "6a868333bdef74564c446302b3dd7ccf6fb90eb3",
           "ticker": "XOM"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 0.10189319281271858,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:01.666869Z",
+          "price": 350.63522145080566,
+          "quote_at_utc": "2026-12-10T14:34:00Z",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "shares": 0.29059600000000074,
+          "signal_sha256": "0a60fd1f3d430e737d4114b70281e12c09cca057e12efd44242bc613f0460678",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "AAPL"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 0.3602276403128909,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:04.289252Z",
+          "price": 549.1844281311035,
+          "quote_at_utc": "2026-12-10T14:34:00Z",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "shares": 0.655932,
+          "signal_sha256": "0a60fd1f3d430e737d4114b70281e12c09cca057e12efd44242bc613f0460678",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "CAT"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 0.1505247345014164,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:06.150437Z",
+          "price": 1079.4249833374024,
+          "quote_at_utc": "2026-12-10T14:34:00Z",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "shares": -0.13944899999999905,
+          "signal_sha256": "0a60fd1f3d430e737d4114b70281e12c09cca057e12efd44242bc613f0460678",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "COST"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 0.7991543786773567,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:07.780751Z",
+          "price": 129.60016078948976,
+          "quote_at_utc": "2026-12-10T14:34:00Z",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "shares": -6.166307000000003,
+          "signal_sha256": "0a60fd1f3d430e737d4114b70281e12c09cca057e12efd44242bc613f0460678",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "DUK"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 0.11143823708027605,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:11.694924Z",
+          "price": 264.2770615081787,
+          "quote_at_utc": "2026-12-10T14:34:00Z",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "shares": 0.4216719999999974,
+          "signal_sha256": "0a60fd1f3d430e737d4114b70281e12c09cca057e12efd44242bc613f0460678",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "JNJ"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 0.16062100352942343,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:11.896233Z",
+          "price": 311.6657647705078,
+          "quote_at_utc": "2026-12-10T14:34:00Z",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "shares": 0.5153630000000007,
+          "signal_sha256": "0a60fd1f3d430e737d4114b70281e12c09cca057e12efd44242bc613f0460678",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "JPM"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 0.37006268534537573,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:14.615628Z",
+          "price": 459.020375,
+          "quote_at_utc": "2026-12-10T14:34:00Z",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "shares": -0.8062010000000015,
+          "signal_sha256": "0a60fd1f3d430e737d4114b70281e12c09cca057e12efd44242bc613f0460678",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "MSFT"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 0.2007476943127256,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:15.622355Z",
+          "price": 84.65230561065674,
+          "quote_at_utc": "2026-12-10T14:34:00Z",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "shares": 2.371438000000012,
+          "signal_sha256": "0a60fd1f3d430e737d4114b70281e12c09cca057e12efd44242bc613f0460678",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "NEE"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 0.05270173056114705,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:16.959438Z",
+          "price": 176.1180137786865,
+          "quote_at_utc": "2026-12-10T14:34:00Z",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "shares": 0.299240999999995,
+          "signal_sha256": "0a60fd1f3d430e737d4114b70281e12c09cca057e12efd44242bc613f0460678",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "PG"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 0.023235429908999725,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:19.296999Z",
+          "price": 358.179,
+          "quote_at_utc": "2026-12-10T14:34:00Z",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "shares": 0.06487099999999923,
+          "signal_sha256": "0a60fd1f3d430e737d4114b70281e12c09cca057e12efd44242bc613f0460678",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "UNH"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 0.1926203877078121,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:20.061182Z",
+          "price": 125.33763902664184,
+          "quote_at_utc": "2026-12-10T14:34:00Z",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "shares": 1.5368120000000047,
+          "signal_sha256": "0a60fd1f3d430e737d4114b70281e12c09cca057e12efd44242bc613f0460678",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "WMT"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 0.1548351637359432,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:20.461570Z",
+          "price": 163.60176427459717,
+          "quote_at_utc": "2026-12-10T14:34:00Z",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "shares": 0.9464150000000018,
+          "signal_sha256": "0a60fd1f3d430e737d4114b70281e12c09cca057e12efd44242bc613f0460678",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "XOM"
         }
       ]
     },
     "GS-04": {
-      "cash": 99909.3146121451,
+      "cash": 99807.17226925658,
       "diagnostic": null,
       "forward_executions": {
         "2026-12-08": {
@@ -6466,6 +7039,83 @@
             "PEP": 0.09,
             "PG": -0.09
           }
+        },
+        "2026-12-10": {
+          "execution": "forward_observed_paper",
+          "fees": 71.75204957992112,
+          "fills_count": 8,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:20.714238Z",
+          "opening_nav": 99914.80073982007,
+          "previous_closes": {
+            "CL": 99.47000122070312,
+            "HD": 350.6199951171875,
+            "KO": 96.08000183105469,
+            "LOW": 235.14999389648438,
+            "MA": 676.7000122070312,
+            "PEP": 136.4600067138672,
+            "PG": 176.52999877929688,
+            "V": 439.7200012207031
+          },
+          "prior_cash": 99909.3146121451,
+          "prior_close_positions": {
+            "CL": 91.178025,
+            "KO": -93.049867,
+            "PEP": 65.82523,
+            "PG": -51.006247
+          },
+          "quote_evidence": {
+            "CL": {
+              "observed_at_utc": "2026-12-10T14:34:05.034263Z",
+              "price": 98.62999725341797,
+              "quote_at_utc": "2026-12-10T14:34:00Z"
+            },
+            "HD": {
+              "observed_at_utc": "2026-12-10T14:34:10.895982Z",
+              "price": 346.4800109863281,
+              "quote_at_utc": "2026-12-10T14:34:00Z"
+            },
+            "KO": {
+              "observed_at_utc": "2026-12-10T14:34:12.522710Z",
+              "price": 95.75499725341797,
+              "quote_at_utc": "2026-12-10T14:34:00Z"
+            },
+            "LOW": {
+              "observed_at_utc": "2026-12-10T14:34:13.096838Z",
+              "price": 231.0500030517578,
+              "quote_at_utc": "2026-12-10T14:34:00Z"
+            },
+            "MA": {
+              "observed_at_utc": "2026-12-10T14:34:13.895468Z",
+              "price": 674.739990234375,
+              "quote_at_utc": "2026-12-10T14:34:00Z"
+            },
+            "PEP": {
+              "observed_at_utc": "2026-12-10T14:34:16.757235Z",
+              "price": 135.22500610351562,
+              "quote_at_utc": "2026-12-10T14:34:00Z"
+            },
+            "PG": {
+              "observed_at_utc": "2026-12-10T14:34:16.959438Z",
+              "price": 176.02999877929688,
+              "quote_at_utc": "2026-12-10T14:34:00Z"
+            },
+            "V": {
+              "observed_at_utc": "2026-12-10T14:34:19.472423Z",
+              "price": 438.0050048828125,
+              "quote_at_utc": "2026-12-10T14:34:00Z"
+            }
+          },
+          "signal_sha256": "c5c05b6af44c4936e50c3cd153dfb994116ceab6d2db1911a7c9145c8569153e",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "source_view_sha256": "9565f6e63037580bcb9cca21002480d984e5712df163fb3192269e6b294e7dc3",
+          "target_count": 4,
+          "target_weights": {
+            "HD": 0.09,
+            "LOW": -0.09,
+            "MA": 0.09,
+            "V": -0.09
+          }
         }
       },
       "history": [
@@ -6588,130 +7238,12 @@
       ],
       "last_session": "2026-12-09",
       "name": "Pairs trading (OLS long/short)",
-      "pending": {
-        "issued_at_utc": "2026-12-10T11:22:45.594466+00:00",
-        "sha256": "c5c05b6af44c4936e50c3cd153dfb994116ceab6d2db1911a7c9145c8569153e",
-        "signal_session": "2026-12-09",
-        "source_hashes": [
-          {
-            "session": "2026-11-10",
-            "sha256": "74529b48d939f3588c79de31304855abc82bb0c8e847eb2f89d69239e954397c",
-            "view_sha256": "f4620d56a498b6533127d5d44464471ac5d5b343fa47e106b05cc960787f0961"
-          },
-          {
-            "session": "2026-11-11",
-            "sha256": "ebcbb988afbec7a1abd694e2153976218ecdcd1215067ef190dd59584e47955e",
-            "view_sha256": "1511797b9449fa817b62cd9d1cea43001c72d159096b01b4b2e83c6b3f95a7c1"
-          },
-          {
-            "session": "2026-11-12",
-            "sha256": "e6767240da15a78a1a33e8251fae3f19000ce13514d771b5fd03fd01417d4831",
-            "view_sha256": "13701d18278f8285b75bfac8ed9b7f5f974857fe757151a417c0b668ceab1afe"
-          },
-          {
-            "session": "2026-11-13",
-            "sha256": "848489c23800e69ce1edda437a865d7ad5edfb378fde9bb48e7804a143374b15",
-            "view_sha256": "a63b300b7ac0b9d352517081b4c760760094b20d7eb40c7cc703ec055c76c94f"
-          },
-          {
-            "session": "2026-11-16",
-            "sha256": "9d8f9a13262b749e8f28bbb4de124015845a20e9955ed87620e16abd6341bd61",
-            "view_sha256": "91257c4686fbf7ae3729346d497f781e15bc9c20da9cbe7b7426aa69e14d57eb"
-          },
-          {
-            "session": "2026-11-17",
-            "sha256": "9d22076ed0a0b2d21a46d893576826161750cbe9bb92367850f0465ff13e116d",
-            "view_sha256": "4d7c13f315dee500401fe00da6f8782815b948c6c316c3ad1d9e2d5b8d5cc0ed"
-          },
-          {
-            "session": "2026-11-18",
-            "sha256": "10d883d21c20f2c764f468357f0301346c1f41519aeb7e10e778558fd0e26d68",
-            "view_sha256": "57741691a970dfdeea46464d2244e69d83e8e74b9978da9c85fd0eb4e140ec80"
-          },
-          {
-            "session": "2026-11-19",
-            "sha256": "3bce6e959064265876c9af5162509d03af910090e5a80aff0bb2d98bb0b6f33b",
-            "view_sha256": "96ec279fcb0397a6271dc18eb9cbe0a45287615c1b6b19f87f962c1cd91d4e6c"
-          },
-          {
-            "session": "2026-11-20",
-            "sha256": "5af5d4d2e8993471c231c03734d4b96d96acda17656bbadc7f2329fae7aa257d",
-            "view_sha256": "ddd1d9a6eb2fbdf1095146ae0d0f6e989525692a2769cd53d1fbac5b692ca38a"
-          },
-          {
-            "session": "2026-11-23",
-            "sha256": "e93aadf9075cea2afda2b412e2d7b2d7f2475d7927a9d7b287760d7c062b29ad",
-            "view_sha256": "420893437e15e019c2104abb4845c8d2549b199c800b0ab59db3caa0a8c972d5"
-          },
-          {
-            "session": "2026-11-24",
-            "sha256": "d26bd428bbc81615868fddb561e6ed589d8f1a00878502185d5263b5436f43ee",
-            "view_sha256": "a3defd0eca90b6d667bd44db3f189439b5806bb326d7842530a5e75f596945de"
-          },
-          {
-            "session": "2026-11-25",
-            "sha256": "fbcc4f22fb1813de0c9b84bb8eb4b3790879fb21b3a80bb9d4c26a9a818a8a92",
-            "view_sha256": "d9108a6dbeebdba19e919e0a9040937132e6d1e159993957fb956ee08e05d5f1"
-          },
-          {
-            "session": "2026-11-27",
-            "sha256": "b58c14700e85d2a9b67875ba82084094cdceba04e3262baeeb281824f0b9d7ef",
-            "view_sha256": "cf63db1a4410c3c70d240ade8d8e249e29338b7b585993c42e6320b1651774b2"
-          },
-          {
-            "session": "2026-11-30",
-            "sha256": "1d5a3960f84534b7715dd131e751ed736a0844350875497098986927dad0105a",
-            "view_sha256": "b3331f519a58121fa4b8536ecd1b4b1346e75c6a3cbc0559d311559fecd1320f"
-          },
-          {
-            "session": "2026-12-01",
-            "sha256": "5a9356153af8b214f7704ba5bd3b891a199e0b78a042cb52d5631b654b2362fb",
-            "view_sha256": "ebf31b7643bc66b177ff87a91b0f4b419dd18fb7ecf098b6a4f6178daa586c24"
-          },
-          {
-            "session": "2026-12-02",
-            "sha256": "364b1f69fa02bbaa5384c2bbaec7b46285da319f6f44f4a79e779aef1de71669",
-            "view_sha256": "c47830b083a32afadc2ef14baeae834632d3ac98bd13012c15d81eb8afb86361"
-          },
-          {
-            "session": "2026-12-03",
-            "sha256": "46a286b475e296f2f1bf2a024e5836102419c39e9d9dc7002b822a108be0fd01",
-            "view_sha256": "cb0f2ca5caab508d3950aefad4a414637c3959755f2a4a6a35f3a882654aad53"
-          },
-          {
-            "session": "2026-12-04",
-            "sha256": "6d5ab5c5a47bd90a304297473d3456919023fc471b3e90849d7080b0b7bb87cf",
-            "view_sha256": "eee3e8ece2b81944407bb38bdf7094035ee0c97d9d8768f52e12d117c10cc819"
-          },
-          {
-            "session": "2026-12-07",
-            "sha256": "a21d30222c704b14a1531b5f6a124da348a97f910f1b1c3073e500f99d3711a9",
-            "view_sha256": "7e5513ac9eba15218e50f63da32bb4bcccf58ef6f2ec652b72d5d6be2f3152ac"
-          },
-          {
-            "session": "2026-12-08",
-            "sha256": "479d15fa3aa38f4703815bb57396b1f1042d179617c73d8610f5ea7aa49dd16f",
-            "view_sha256": "f24a95fc28601fe24e3c62d21aef03ef3e7280d5ac555c2657287d562e7d3fc8"
-          },
-          {
-            "session": "2026-12-09",
-            "sha256": "21efcc64c95f776e06fa97723ac0099a02f58bdedad636735ea1bff70290bed7",
-            "view_sha256": "9565f6e63037580bcb9cca21002480d984e5712df163fb3192269e6b294e7dc3"
-          }
-        ],
-        "target_session": "2026-12-10",
-        "weights": {
-          "HD": 0.09,
-          "LOW": -0.09,
-          "MA": 0.09,
-          "V": -0.09
-        }
-      },
+      "pending": null,
       "positions": {
-        "CL": 91.178025,
-        "KO": -93.049867,
-        "PEP": 65.82523,
-        "PG": -51.006247
+        "HD": 25.953393,
+        "LOW": -38.919419,
+        "MA": 13.327107,
+        "V": -20.530203
       },
       "signals": [
         {
@@ -7945,11 +8477,123 @@
           "signal_sha256": "5d4cba3357e73d0b0c75ba9f418222b3ba1dec13f2989eeba836c7a31fa59259",
           "source_commit": "6a868333bdef74564c446302b3dd7ccf6fb90eb3",
           "ticker": "V"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 8.988391911144415,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:05.034263Z",
+          "price": 98.58068225479127,
+          "quote_at_utc": "2026-12-10T14:34:00Z",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "shares": -91.178025,
+          "signal_sha256": "c5c05b6af44c4936e50c3cd153dfb994116ceab6d2db1911a7c9145c8569153e",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "CL"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 8.996828057718377,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:10.895982Z",
+          "price": 346.65325099182127,
+          "quote_at_utc": "2026-12-10T14:34:00Z",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "shares": 25.953393,
+          "signal_sha256": "c5c05b6af44c4936e50c3cd153dfb994116ceab6d2db1911a7c9145c8569153e",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "HD"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 8.914444753895415,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:12.522710Z",
+          "price": 95.80287475204467,
+          "quote_at_utc": "2026-12-10T14:34:00Z",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "shares": 93.049867,
+          "signal_sha256": "c5c05b6af44c4936e50c3cd153dfb994116ceab6d2db1911a7c9145c8569153e",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "KO"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 8.987835712783278,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:13.096838Z",
+          "price": 230.93447805023195,
+          "quote_at_utc": "2026-12-10T14:34:00Z",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "shares": -38.919419,
+          "signal_sha256": "c5c05b6af44c4936e50c3cd153dfb994116ceab6d2db1911a7c9145c8569153e",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "LOW"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 8.996828213055986,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:13.895468Z",
+          "price": 675.0773602294921,
+          "quote_at_utc": "2026-12-10T14:34:00Z",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "shares": 13.327107,
+          "signal_sha256": "c5c05b6af44c4936e50c3cd153dfb994116ceab6d2db1911a7c9145c8569153e",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "MA"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 8.896766519951063,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:16.757235Z",
+          "price": 135.15739360046388,
+          "quote_at_utc": "2026-12-10T14:34:00Z",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "shares": -65.82523,
+          "signal_sha256": "c5c05b6af44c4936e50c3cd153dfb994116ceab6d2db1911a7c9145c8569153e",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "PEP"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 8.983118911945088,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:16.959438Z",
+          "price": 176.1180137786865,
+          "quote_at_utc": "2026-12-10T14:34:00Z",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "shares": 51.006247,
+          "signal_sha256": "c5c05b6af44c4936e50c3cd153dfb994116ceab6d2db1911a7c9145c8569153e",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "PG"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 8.987835499427504,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:19.472423Z",
+          "price": 437.78600238037114,
+          "quote_at_utc": "2026-12-10T14:34:00Z",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "shares": -20.530203,
+          "signal_sha256": "c5c05b6af44c4936e50c3cd153dfb994116ceab6d2db1911a7c9145c8569153e",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "V"
         }
       ]
     },
     "GS-05": {
-      "cash": 9768.173207080512,
+      "cash": 9763.006336618582,
       "diagnostic": null,
       "forward_executions": {
         "2026-12-08": {
@@ -8225,6 +8869,125 @@
             "T": 0.09,
             "WM": 0.09
           }
+        },
+        "2026-12-10": {
+          "execution": "forward_observed_paper",
+          "fees": 53.532873287752814,
+          "fills_count": 13,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:20.714238Z",
+          "opening_nav": 98433.04947536632,
+          "previous_closes": {
+            "CB": 372.1199951171875,
+            "CME": 323.3599853515625,
+            "DUK": 129.77999877929688,
+            "EIX": 63.72999954223633,
+            "ES": 71.18000030517578,
+            "EXPD": 203.89999389648438,
+            "KMI": 32.90999984741211,
+            "MSI": 550.510009765625,
+            "PCG": 14.329999923706055,
+            "PEG": 75.66000366210938,
+            "PG": 176.52999877929688,
+            "T": 22.329999923706055,
+            "WM": 244.16000366210938
+          },
+          "prior_cash": 9768.173207080512,
+          "prior_close_positions": {
+            "CB": 23.60719,
+            "CME": 27.68191,
+            "DUK": 68.291262,
+            "EIX": 140.323765,
+            "ES": 124.500734,
+            "EXPD": 43.380957,
+            "PCG": 623.945763,
+            "PG": 50.388952,
+            "T": 393.889081,
+            "WM": 36.786238
+          },
+          "quote_evidence": {
+            "CB": {
+              "observed_at_utc": "2026-12-10T14:34:04.480047Z",
+              "price": 371.9700012207031,
+              "quote_at_utc": "2026-12-10T14:34:00Z"
+            },
+            "CME": {
+              "observed_at_utc": "2026-12-10T14:34:05.409270Z",
+              "price": 322.6549987792969,
+              "quote_at_utc": "2026-12-10T14:34:00Z"
+            },
+            "DUK": {
+              "observed_at_utc": "2026-12-10T14:34:07.780751Z",
+              "price": 129.6649932861328,
+              "quote_at_utc": "2026-12-10T14:34:00Z"
+            },
+            "EIX": {
+              "observed_at_utc": "2026-12-10T14:34:07.982065Z",
+              "price": 63.52899932861328,
+              "quote_at_utc": "2026-12-10T14:33:00Z"
+            },
+            "ES": {
+              "observed_at_utc": "2026-12-10T14:34:08.604532Z",
+              "price": 70.97000122070312,
+              "quote_at_utc": "2026-12-10T14:33:00Z"
+            },
+            "EXPD": {
+              "observed_at_utc": "2026-12-10T14:34:09.228133Z",
+              "price": 201.97999572753906,
+              "quote_at_utc": "2026-12-10T14:32:00Z"
+            },
+            "KMI": {
+              "observed_at_utc": "2026-12-10T14:34:12.258472Z",
+              "price": 32.92499923706055,
+              "quote_at_utc": "2026-12-10T14:34:00Z"
+            },
+            "MSI": {
+              "observed_at_utc": "2026-12-10T14:34:14.955229Z",
+              "price": 552.510009765625,
+              "quote_at_utc": "2026-12-10T14:34:00Z"
+            },
+            "PCG": {
+              "observed_at_utc": "2026-12-10T14:34:16.348447Z",
+              "price": 14.265000343322754,
+              "quote_at_utc": "2026-12-10T14:34:00Z"
+            },
+            "PEG": {
+              "observed_at_utc": "2026-12-10T14:34:16.551333Z",
+              "price": 74.5199966430664,
+              "quote_at_utc": "2026-12-10T14:34:00Z"
+            },
+            "PG": {
+              "observed_at_utc": "2026-12-10T14:34:16.959438Z",
+              "price": 176.02999877929688,
+              "quote_at_utc": "2026-12-10T14:34:00Z"
+            },
+            "T": {
+              "observed_at_utc": "2026-12-10T14:34:18.321137Z",
+              "price": 22.40999984741211,
+              "quote_at_utc": "2026-12-10T14:34:00Z"
+            },
+            "WM": {
+              "observed_at_utc": "2026-12-10T14:34:19.844924Z",
+              "price": 244.3000030517578,
+              "quote_at_utc": "2026-12-10T14:34:00Z"
+            }
+          },
+          "signal_sha256": "2b39cd5ab0d88970ac008d5aa987faac81c1bdf198943a1762b605776e5b1de7",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "source_view_sha256": "9565f6e63037580bcb9cca21002480d984e5712df163fb3192269e6b294e7dc3",
+          "target_count": 10,
+          "target_weights": {
+            "EIX": 0.09,
+            "ES": 0.09,
+            "EXPD": 0.09,
+            "KMI": 0.09,
+            "MSI": 0.09,
+            "PCG": 0.09,
+            "PEG": 0.09,
+            "PG": 0.09,
+            "T": 0.09,
+            "WM": 0.09
+          }
         }
       },
       "history": [
@@ -8347,142 +9110,18 @@
       ],
       "last_session": "2026-12-09",
       "name": "Multifactor cuantitativo",
-      "pending": {
-        "issued_at_utc": "2026-12-10T11:22:45.594466+00:00",
-        "sha256": "2b39cd5ab0d88970ac008d5aa987faac81c1bdf198943a1762b605776e5b1de7",
-        "signal_session": "2026-12-09",
-        "source_hashes": [
-          {
-            "session": "2026-11-10",
-            "sha256": "74529b48d939f3588c79de31304855abc82bb0c8e847eb2f89d69239e954397c",
-            "view_sha256": "f4620d56a498b6533127d5d44464471ac5d5b343fa47e106b05cc960787f0961"
-          },
-          {
-            "session": "2026-11-11",
-            "sha256": "ebcbb988afbec7a1abd694e2153976218ecdcd1215067ef190dd59584e47955e",
-            "view_sha256": "1511797b9449fa817b62cd9d1cea43001c72d159096b01b4b2e83c6b3f95a7c1"
-          },
-          {
-            "session": "2026-11-12",
-            "sha256": "e6767240da15a78a1a33e8251fae3f19000ce13514d771b5fd03fd01417d4831",
-            "view_sha256": "13701d18278f8285b75bfac8ed9b7f5f974857fe757151a417c0b668ceab1afe"
-          },
-          {
-            "session": "2026-11-13",
-            "sha256": "848489c23800e69ce1edda437a865d7ad5edfb378fde9bb48e7804a143374b15",
-            "view_sha256": "a63b300b7ac0b9d352517081b4c760760094b20d7eb40c7cc703ec055c76c94f"
-          },
-          {
-            "session": "2026-11-16",
-            "sha256": "9d8f9a13262b749e8f28bbb4de124015845a20e9955ed87620e16abd6341bd61",
-            "view_sha256": "91257c4686fbf7ae3729346d497f781e15bc9c20da9cbe7b7426aa69e14d57eb"
-          },
-          {
-            "session": "2026-11-17",
-            "sha256": "9d22076ed0a0b2d21a46d893576826161750cbe9bb92367850f0465ff13e116d",
-            "view_sha256": "4d7c13f315dee500401fe00da6f8782815b948c6c316c3ad1d9e2d5b8d5cc0ed"
-          },
-          {
-            "session": "2026-11-18",
-            "sha256": "10d883d21c20f2c764f468357f0301346c1f41519aeb7e10e778558fd0e26d68",
-            "view_sha256": "57741691a970dfdeea46464d2244e69d83e8e74b9978da9c85fd0eb4e140ec80"
-          },
-          {
-            "session": "2026-11-19",
-            "sha256": "3bce6e959064265876c9af5162509d03af910090e5a80aff0bb2d98bb0b6f33b",
-            "view_sha256": "96ec279fcb0397a6271dc18eb9cbe0a45287615c1b6b19f87f962c1cd91d4e6c"
-          },
-          {
-            "session": "2026-11-20",
-            "sha256": "5af5d4d2e8993471c231c03734d4b96d96acda17656bbadc7f2329fae7aa257d",
-            "view_sha256": "ddd1d9a6eb2fbdf1095146ae0d0f6e989525692a2769cd53d1fbac5b692ca38a"
-          },
-          {
-            "session": "2026-11-23",
-            "sha256": "e93aadf9075cea2afda2b412e2d7b2d7f2475d7927a9d7b287760d7c062b29ad",
-            "view_sha256": "420893437e15e019c2104abb4845c8d2549b199c800b0ab59db3caa0a8c972d5"
-          },
-          {
-            "session": "2026-11-24",
-            "sha256": "d26bd428bbc81615868fddb561e6ed589d8f1a00878502185d5263b5436f43ee",
-            "view_sha256": "a3defd0eca90b6d667bd44db3f189439b5806bb326d7842530a5e75f596945de"
-          },
-          {
-            "session": "2026-11-25",
-            "sha256": "fbcc4f22fb1813de0c9b84bb8eb4b3790879fb21b3a80bb9d4c26a9a818a8a92",
-            "view_sha256": "d9108a6dbeebdba19e919e0a9040937132e6d1e159993957fb956ee08e05d5f1"
-          },
-          {
-            "session": "2026-11-27",
-            "sha256": "b58c14700e85d2a9b67875ba82084094cdceba04e3262baeeb281824f0b9d7ef",
-            "view_sha256": "cf63db1a4410c3c70d240ade8d8e249e29338b7b585993c42e6320b1651774b2"
-          },
-          {
-            "session": "2026-11-30",
-            "sha256": "1d5a3960f84534b7715dd131e751ed736a0844350875497098986927dad0105a",
-            "view_sha256": "b3331f519a58121fa4b8536ecd1b4b1346e75c6a3cbc0559d311559fecd1320f"
-          },
-          {
-            "session": "2026-12-01",
-            "sha256": "5a9356153af8b214f7704ba5bd3b891a199e0b78a042cb52d5631b654b2362fb",
-            "view_sha256": "ebf31b7643bc66b177ff87a91b0f4b419dd18fb7ecf098b6a4f6178daa586c24"
-          },
-          {
-            "session": "2026-12-02",
-            "sha256": "364b1f69fa02bbaa5384c2bbaec7b46285da319f6f44f4a79e779aef1de71669",
-            "view_sha256": "c47830b083a32afadc2ef14baeae834632d3ac98bd13012c15d81eb8afb86361"
-          },
-          {
-            "session": "2026-12-03",
-            "sha256": "46a286b475e296f2f1bf2a024e5836102419c39e9d9dc7002b822a108be0fd01",
-            "view_sha256": "cb0f2ca5caab508d3950aefad4a414637c3959755f2a4a6a35f3a882654aad53"
-          },
-          {
-            "session": "2026-12-04",
-            "sha256": "6d5ab5c5a47bd90a304297473d3456919023fc471b3e90849d7080b0b7bb87cf",
-            "view_sha256": "eee3e8ece2b81944407bb38bdf7094035ee0c97d9d8768f52e12d117c10cc819"
-          },
-          {
-            "session": "2026-12-07",
-            "sha256": "a21d30222c704b14a1531b5f6a124da348a97f910f1b1c3073e500f99d3711a9",
-            "view_sha256": "7e5513ac9eba15218e50f63da32bb4bcccf58ef6f2ec652b72d5d6be2f3152ac"
-          },
-          {
-            "session": "2026-12-08",
-            "sha256": "479d15fa3aa38f4703815bb57396b1f1042d179617c73d8610f5ea7aa49dd16f",
-            "view_sha256": "f24a95fc28601fe24e3c62d21aef03ef3e7280d5ac555c2657287d562e7d3fc8"
-          },
-          {
-            "session": "2026-12-09",
-            "sha256": "21efcc64c95f776e06fa97723ac0099a02f58bdedad636735ea1bff70290bed7",
-            "view_sha256": "9565f6e63037580bcb9cca21002480d984e5712df163fb3192269e6b294e7dc3"
-          }
-        ],
-        "target_session": "2026-12-10",
-        "weights": {
-          "EIX": 0.09,
-          "ES": 0.09,
-          "EXPD": 0.09,
-          "KMI": 0.09,
-          "MSI": 0.09,
-          "PCG": 0.09,
-          "PEG": 0.09,
-          "PG": 0.09,
-          "T": 0.09,
-          "WM": 0.09
-        }
-      },
+      "pending": null,
       "positions": {
-        "CB": 23.60719,
-        "CME": 27.68191,
-        "DUK": 68.291262,
-        "EIX": 140.323765,
-        "ES": 124.500734,
-        "EXPD": 43.380957,
-        "PCG": 623.945763,
-        "PG": 50.388952,
-        "T": 393.889081,
-        "WM": 36.786238
+        "EIX": 139.447725,
+        "ES": 124.827029,
+        "EXPD": 43.860652,
+        "KMI": 269.065289,
+        "MSI": 16.034052,
+        "PCG": 621.028688,
+        "PEG": 118.880499,
+        "PG": 50.326504,
+        "T": 395.313454,
+        "WM": 36.262686
       },
       "signals": [
         {
@@ -10126,11 +10765,193 @@
           "signal_sha256": "5ff261503623939028959dc242234bc3b93da643c62177fa061b8d3d6a15ed56",
           "source_commit": "6a868333bdef74564c446302b3dd7ccf6fb90eb3",
           "ticker": "WTW"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 8.776775909870812,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:04.480047Z",
+          "price": 371.7840162200928,
+          "quote_at_utc": "2026-12-10T14:34:00Z",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "shares": -23.60719,
+          "signal_sha256": "2b39cd5ab0d88970ac008d5aa987faac81c1bdf198943a1762b605776e5b1de7",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "CB"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 8.927240783939977,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:05.409270Z",
+          "price": 322.49367127990723,
+          "quote_at_utc": "2026-12-10T14:34:00Z",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "shares": -27.68191,
+          "signal_sha256": "2b39cd5ab0d88970ac008d5aa987faac81c1bdf198943a1762b605776e5b1de7",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "CME"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 8.850558535717173,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:07.780751Z",
+          "price": 129.60016078948976,
+          "quote_at_utc": "2026-12-10T14:34:00Z",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "shares": -68.291262,
+          "signal_sha256": "2b39cd5ab0d88970ac008d5aa987faac81c1bdf198943a1762b605776e5b1de7",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "DUK"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 0.055626117599553576,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:07.982065Z",
+          "price": 63.497234828948976,
+          "quote_at_utc": "2026-12-10T14:33:00Z",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "shares": -0.8760400000000175,
+          "signal_sha256": "2b39cd5ab0d88970ac008d5aa987faac81c1bdf198943a1762b605776e5b1de7",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "EIX"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 0.023168735126583608,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:08.604532Z",
+          "price": 71.00548622131348,
+          "quote_at_utc": "2026-12-10T14:33:00Z",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "shares": 0.3262950000000018,
+          "signal_sha256": "2b39cd5ab0d88970ac008d5aa987faac81c1bdf198943a1762b605776e5b1de7",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "ES"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 0.09693723844754702,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:09.228133Z",
+          "price": 202.08098572540283,
+          "quote_at_utc": "2026-12-10T14:32:00Z",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "shares": 0.47969499999999954,
+          "signal_sha256": "2b39cd5ab0d88970ac008d5aa987faac81c1bdf198943a1762b605776e5b1de7",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "EXPD"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 8.863403922261998,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:12.258472Z",
+          "price": 32.941461736679074,
+          "quote_at_utc": "2026-12-10T14:34:00Z",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "shares": 269.065289,
+          "signal_sha256": "2b39cd5ab0d88970ac008d5aa987faac81c1bdf198943a1762b605776e5b1de7",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "KMI"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 8.863403714216089,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:14.955229Z",
+          "price": 552.7862647705077,
+          "quote_at_utc": "2026-12-10T14:34:00Z",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "shares": 16.034052,
+          "signal_sha256": "2b39cd5ab0d88970ac008d5aa987faac81c1bdf198943a1762b605776e5b1de7",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "MSI"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 0.04159126983856095,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:16.348447Z",
+          "price": 14.257867843151093,
+          "quote_at_utc": "2026-12-10T14:34:00Z",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "shares": -2.917075000000068,
+          "signal_sha256": "2b39cd5ab0d88970ac008d5aa987faac81c1bdf198943a1762b605776e5b1de7",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "PCG"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 8.863403873599262,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:16.551333Z",
+          "price": 74.55725664138794,
+          "quote_at_utc": "2026-12-10T14:34:00Z",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "shares": 118.880499,
+          "signal_sha256": "2b39cd5ab0d88970ac008d5aa987faac81c1bdf198943a1762b605776e5b1de7",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "PEG"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 0.010987225003088245,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:16.959438Z",
+          "price": 175.94198377990725,
+          "quote_at_utc": "2026-12-10T14:34:00Z",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "shares": -0.06244800000000339,
+          "signal_sha256": "2b39cd5ab0d88970ac008d5aa987faac81c1bdf198943a1762b605776e5b1de7",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "PG"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 0.03193615881201432,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:18.321137Z",
+          "price": 22.421204847335815,
+          "quote_at_utc": "2026-12-10T14:34:00Z",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "shares": 1.4243730000000028,
+          "signal_sha256": "2b39cd5ab0d88970ac008d5aa987faac81c1bdf198943a1762b605776e5b1de7",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "T"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 0.12783980332015385,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:19.844924Z",
+          "price": 244.17785305023196,
+          "quote_at_utc": "2026-12-10T14:34:00Z",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "shares": -0.5235519999999951,
+          "signal_sha256": "2b39cd5ab0d88970ac008d5aa987faac81c1bdf198943a1762b605776e5b1de7",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "WM"
         }
       ]
     },
     "GS-SPY": {
-      "cash": 9960.875101946074,
+      "cash": 9935.016276635582,
       "diagnostic": null,
       "forward_executions": {
         "2026-12-08": {
@@ -10186,6 +11007,35 @@
           "signal_sha256": "1668530c28f5def83571fcb622984f9e13761836059af4560eb52d811a5afd1f",
           "source_commit": "6a868333bdef74564c446302b3dd7ccf6fb90eb3",
           "source_view_sha256": "f24a95fc28601fe24e3c62d21aef03ef3e7280d5ac555c2657287d562e7d3fc8",
+          "target_count": 1,
+          "target_weights": {
+            "SPY": 0.9
+          }
+        },
+        "2026-12-10": {
+          "execution": "forward_observed_paper",
+          "fees": 0.025832992318174167,
+          "fills_count": 1,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:20.714238Z",
+          "opening_nav": 99350.54626817416,
+          "previous_closes": {
+            "SPY": 724.75
+          },
+          "prior_cash": 9960.875101946074,
+          "prior_close_positions": {
+            "SPY": 123.860731
+          },
+          "quote_evidence": {
+            "SPY": {
+              "observed_at_utc": "2026-12-10T14:34:17.882257Z",
+              "price": 721.6950073242188,
+              "quote_at_utc": "2026-12-10T14:34:00Z"
+            }
+          },
+          "signal_sha256": "1cdb85068f280665c740ca3a5986649134c5c194d5ded5bd8ebd57e8ff2c7883",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "source_view_sha256": "9565f6e63037580bcb9cca21002480d984e5712df163fb3192269e6b294e7dc3",
           "target_count": 1,
           "target_weights": {
             "SPY": 0.9
@@ -10312,124 +11162,9 @@
       ],
       "last_session": "2026-12-09",
       "name": "Referencia SPY",
-      "pending": {
-        "issued_at_utc": "2026-12-10T11:22:45.594466+00:00",
-        "sha256": "1cdb85068f280665c740ca3a5986649134c5c194d5ded5bd8ebd57e8ff2c7883",
-        "signal_session": "2026-12-09",
-        "source_hashes": [
-          {
-            "session": "2026-11-10",
-            "sha256": "74529b48d939f3588c79de31304855abc82bb0c8e847eb2f89d69239e954397c",
-            "view_sha256": "f4620d56a498b6533127d5d44464471ac5d5b343fa47e106b05cc960787f0961"
-          },
-          {
-            "session": "2026-11-11",
-            "sha256": "ebcbb988afbec7a1abd694e2153976218ecdcd1215067ef190dd59584e47955e",
-            "view_sha256": "1511797b9449fa817b62cd9d1cea43001c72d159096b01b4b2e83c6b3f95a7c1"
-          },
-          {
-            "session": "2026-11-12",
-            "sha256": "e6767240da15a78a1a33e8251fae3f19000ce13514d771b5fd03fd01417d4831",
-            "view_sha256": "13701d18278f8285b75bfac8ed9b7f5f974857fe757151a417c0b668ceab1afe"
-          },
-          {
-            "session": "2026-11-13",
-            "sha256": "848489c23800e69ce1edda437a865d7ad5edfb378fde9bb48e7804a143374b15",
-            "view_sha256": "a63b300b7ac0b9d352517081b4c760760094b20d7eb40c7cc703ec055c76c94f"
-          },
-          {
-            "session": "2026-11-16",
-            "sha256": "9d8f9a13262b749e8f28bbb4de124015845a20e9955ed87620e16abd6341bd61",
-            "view_sha256": "91257c4686fbf7ae3729346d497f781e15bc9c20da9cbe7b7426aa69e14d57eb"
-          },
-          {
-            "session": "2026-11-17",
-            "sha256": "9d22076ed0a0b2d21a46d893576826161750cbe9bb92367850f0465ff13e116d",
-            "view_sha256": "4d7c13f315dee500401fe00da6f8782815b948c6c316c3ad1d9e2d5b8d5cc0ed"
-          },
-          {
-            "session": "2026-11-18",
-            "sha256": "10d883d21c20f2c764f468357f0301346c1f41519aeb7e10e778558fd0e26d68",
-            "view_sha256": "57741691a970dfdeea46464d2244e69d83e8e74b9978da9c85fd0eb4e140ec80"
-          },
-          {
-            "session": "2026-11-19",
-            "sha256": "3bce6e959064265876c9af5162509d03af910090e5a80aff0bb2d98bb0b6f33b",
-            "view_sha256": "96ec279fcb0397a6271dc18eb9cbe0a45287615c1b6b19f87f962c1cd91d4e6c"
-          },
-          {
-            "session": "2026-11-20",
-            "sha256": "5af5d4d2e8993471c231c03734d4b96d96acda17656bbadc7f2329fae7aa257d",
-            "view_sha256": "ddd1d9a6eb2fbdf1095146ae0d0f6e989525692a2769cd53d1fbac5b692ca38a"
-          },
-          {
-            "session": "2026-11-23",
-            "sha256": "e93aadf9075cea2afda2b412e2d7b2d7f2475d7927a9d7b287760d7c062b29ad",
-            "view_sha256": "420893437e15e019c2104abb4845c8d2549b199c800b0ab59db3caa0a8c972d5"
-          },
-          {
-            "session": "2026-11-24",
-            "sha256": "d26bd428bbc81615868fddb561e6ed589d8f1a00878502185d5263b5436f43ee",
-            "view_sha256": "a3defd0eca90b6d667bd44db3f189439b5806bb326d7842530a5e75f596945de"
-          },
-          {
-            "session": "2026-11-25",
-            "sha256": "fbcc4f22fb1813de0c9b84bb8eb4b3790879fb21b3a80bb9d4c26a9a818a8a92",
-            "view_sha256": "d9108a6dbeebdba19e919e0a9040937132e6d1e159993957fb956ee08e05d5f1"
-          },
-          {
-            "session": "2026-11-27",
-            "sha256": "b58c14700e85d2a9b67875ba82084094cdceba04e3262baeeb281824f0b9d7ef",
-            "view_sha256": "cf63db1a4410c3c70d240ade8d8e249e29338b7b585993c42e6320b1651774b2"
-          },
-          {
-            "session": "2026-11-30",
-            "sha256": "1d5a3960f84534b7715dd131e751ed736a0844350875497098986927dad0105a",
-            "view_sha256": "b3331f519a58121fa4b8536ecd1b4b1346e75c6a3cbc0559d311559fecd1320f"
-          },
-          {
-            "session": "2026-12-01",
-            "sha256": "5a9356153af8b214f7704ba5bd3b891a199e0b78a042cb52d5631b654b2362fb",
-            "view_sha256": "ebf31b7643bc66b177ff87a91b0f4b419dd18fb7ecf098b6a4f6178daa586c24"
-          },
-          {
-            "session": "2026-12-02",
-            "sha256": "364b1f69fa02bbaa5384c2bbaec7b46285da319f6f44f4a79e779aef1de71669",
-            "view_sha256": "c47830b083a32afadc2ef14baeae834632d3ac98bd13012c15d81eb8afb86361"
-          },
-          {
-            "session": "2026-12-03",
-            "sha256": "46a286b475e296f2f1bf2a024e5836102419c39e9d9dc7002b822a108be0fd01",
-            "view_sha256": "cb0f2ca5caab508d3950aefad4a414637c3959755f2a4a6a35f3a882654aad53"
-          },
-          {
-            "session": "2026-12-04",
-            "sha256": "6d5ab5c5a47bd90a304297473d3456919023fc471b3e90849d7080b0b7bb87cf",
-            "view_sha256": "eee3e8ece2b81944407bb38bdf7094035ee0c97d9d8768f52e12d117c10cc819"
-          },
-          {
-            "session": "2026-12-07",
-            "sha256": "a21d30222c704b14a1531b5f6a124da348a97f910f1b1c3073e500f99d3711a9",
-            "view_sha256": "7e5513ac9eba15218e50f63da32bb4bcccf58ef6f2ec652b72d5d6be2f3152ac"
-          },
-          {
-            "session": "2026-12-08",
-            "sha256": "479d15fa3aa38f4703815bb57396b1f1042d179617c73d8610f5ea7aa49dd16f",
-            "view_sha256": "f24a95fc28601fe24e3c62d21aef03ef3e7280d5ac555c2657287d562e7d3fc8"
-          },
-          {
-            "session": "2026-12-09",
-            "sha256": "21efcc64c95f776e06fa97723ac0099a02f58bdedad636735ea1bff70290bed7",
-            "view_sha256": "9565f6e63037580bcb9cca21002480d984e5712df163fb3192269e6b294e7dc3"
-          }
-        ],
-        "target_session": "2026-12-10",
-        "weights": {
-          "SPY": 0.9
-        }
-      },
+      "pending": null,
       "positions": {
-        "SPY": 123.860731
+        "SPY": 123.896508
       },
       "signals": [
         {
@@ -11327,6 +12062,20 @@
           "shares": -0.005155999999999494,
           "signal_sha256": "1668530c28f5def83571fcb622984f9e13761836059af4560eb52d811a5afd1f",
           "source_commit": "6a868333bdef74564c446302b3dd7ccf6fb90eb3",
+          "ticker": "SPY"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 0.025832992318174167,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:17.882257Z",
+          "price": 722.0558548278808,
+          "quote_at_utc": "2026-12-10T14:34:00Z",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "shares": 0.03577699999999595,
+          "signal_sha256": "1cdb85068f280665c740ca3a5986649134c5c194d5ded5bd8ebd57e8ff2c7883",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
           "ticker": "SPY"
         }
       ]

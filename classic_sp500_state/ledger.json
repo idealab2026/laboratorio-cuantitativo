@@ -369,7 +369,7 @@
       "trades": []
     },
     "bollinger_breakout_20": {
-      "cash": 15258.406359269351,
+      "cash": 448.0574866855786,
       "equity": [
         {
           "date": "2026-10-12",
@@ -1068,6 +1068,78 @@
           "side": "buy",
           "ticker": "TDG",
           "type": "signal_discarded"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 15.313872825699967,
+          "idempotency_key": "IL-015:2026-12-10:open:classic_forward_v1:DRI",
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:07.581489Z",
+          "price": 233.06840505981447,
+          "quote_at_utc": "2026-12-10T14:34:00Z",
+          "reason": "signal_next_open",
+          "shares": 65.705486,
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "DRI",
+          "type": "sell"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 15.61949986821023,
+          "idempotency_key": "IL-015:2026-12-10:open:classic_forward_v1:EPAM",
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:08.148400Z",
+          "price": 159.62014694976807,
+          "quote_at_utc": "2026-12-10T14:34:00Z",
+          "reason": "signal_next_open",
+          "shares": 97.854188,
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "EPAM",
+          "type": "sell"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 15.222373706310464,
+          "idempotency_key": "IL-015:2026-12-10:open:classic_forward_v1:CMG",
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:05.580215Z",
+          "price": 40.12004847335815,
+          "quote_at_utc": "2026-12-10T14:34:00Z",
+          "shares": 379.420621,
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "CMG",
+          "type": "buy"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 15.222373707400038,
+          "idempotency_key": "IL-015:2026-12-10:open:classic_forward_v1:GPC",
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:10.531762Z",
+          "price": 125.46105275344848,
+          "quote_at_utc": "2026-12-10T14:33:00Z",
+          "shares": 121.331468,
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "GPC",
+          "type": "buy"
+        },
+        {
+          "date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "fee": 15.222373659013101,
+          "idempotency_key": "IL-015:2026-12-10:open:classic_forward_v1:MKTX",
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "observed_at_utc": "2026-12-10T14:34:14.248640Z",
+          "price": 166.1130137786865,
+          "quote_at_utc": "2026-12-10T14:32:00Z",
+          "shares": 91.638658,
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "MKTX",
+          "type": "buy"
         }
       ],
       "forward_executions": {
@@ -1196,6 +1268,22 @@
           "recorded_at_utc": "2026-12-09T14:34:15.669878Z",
           "session": "2026-12-09",
           "source_commit": "6a868333bdef74564c446302b3dd7ccf6fb90eb3"
+        },
+        "IL-015:2026-12-10:open:classic_forward_v1": {
+          "fill_tickers": [
+            "CMG",
+            "DRI",
+            "EPAM",
+            "GPC",
+            "MKTX"
+          ],
+          "fills_count": 5,
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "mode": "forward_observed_paper",
+          "quotes_sha256": "2427397126c905a135307232f4abf42b2247a1c647c176fec3ba58290a5abad1",
+          "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
+          "session": "2026-12-10",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a"
         }
       },
       "nav": 101827.41484794913,
@@ -1203,43 +1291,7 @@
         "first_trading_session": "2026-11-30",
         "registered_at_utc": "2026-11-29T09:43:16+00:00"
       },
-      "pending": {
-        "CMG": {
-          "cash_preflight": {
-            "allocation_count": 4,
-            "estimated_budget": 15274.112227192369,
-            "mode": "conditional_on_sales"
-          },
-          "side": "buy",
-          "signal_date": "2026-12-09"
-        },
-        "DRI": {
-          "side": "sell",
-          "signal_date": "2026-12-09"
-        },
-        "EPAM": {
-          "side": "sell",
-          "signal_date": "2026-12-09"
-        },
-        "GPC": {
-          "cash_preflight": {
-            "allocation_count": 4,
-            "estimated_budget": 15274.112227192369,
-            "mode": "conditional_on_sales"
-          },
-          "side": "buy",
-          "signal_date": "2026-12-09"
-        },
-        "MKTX": {
-          "cash_preflight": {
-            "allocation_count": 4,
-            "estimated_budget": 15274.112227192369,
-            "mode": "conditional_on_sales"
-          },
-          "side": "buy",
-          "signal_date": "2026-12-09"
-        }
-      },
+      "pending": {},
       "positions": {
         "CAH": {
           "cost": 11874.999816718037,
@@ -1250,6 +1302,15 @@
           "stop": 231.95592,
           "target": 289.94489999999996
         },
+        "CMG": {
+          "cost": 15237.596080017962,
+          "dividends": 0.0,
+          "entry_date": "2026-12-10",
+          "entry_price": 40.12004847335815,
+          "shares": 379.420621,
+          "stop": 36.9104445954895,
+          "target": 46.13805574436187
+        },
         "DLTR": {
           "cost": 15669.121997149765,
           "dividends": 0.0,
@@ -1259,23 +1320,23 @@
           "stop": 142.88300186737058,
           "target": 178.60375233421323
         },
-        "DRI": {
-          "cost": 15669.121924359111,
+        "GPC": {
+          "cost": 15237.596081108746,
           "dividends": 0.0,
-          "entry_date": "2026-11-25",
-          "entry_price": 238.23685675048827,
-          "shares": 65.705486,
-          "stop": 219.17790821044923,
-          "target": 273.9723852630615
+          "entry_date": "2026-12-10",
+          "entry_price": 125.46105275344848,
+          "shares": 121.331468,
+          "stop": 115.4241685331726,
+          "target": 144.28021066646573
         },
-        "EPAM": {
-          "cost": 15688.982646203409,
+        "MKTX": {
+          "cost": 15237.596032673355,
           "dividends": 0.0,
-          "entry_date": "2026-11-06",
-          "entry_price": 160.17004133605957,
-          "shares": 97.854188,
-          "stop": 147.3564380291748,
-          "target": 184.1955475364685
+          "entry_date": "2026-12-10",
+          "entry_price": 166.1130137786865,
+          "shares": 91.638658,
+          "stop": 152.8239726763916,
+          "target": 191.02996584548947
         },
         "PCG": {
           "cost": 15493.29611301096,
@@ -1572,6 +1633,38 @@
           "reason": "signal_next_open",
           "source_commit": "185eae9c64f3ef473472b5aa7efaaf28d5cf7e04",
           "ticker": "COST"
+        },
+        {
+          "dividends": 0.0,
+          "entry_cost": 15669.121924359111,
+          "entry_date": "2026-11-25",
+          "execution": "forward_observed_paper",
+          "exit_date": "2026-12-10",
+          "idempotency_key": "IL-015:2026-12-10:open:classic_forward_v1:DRI",
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "net_pnl": -370.56297148484373,
+          "observed_at_utc": "2026-12-10T14:34:07.581489Z",
+          "proceeds": 15298.558952874268,
+          "quote_at_utc": "2026-12-10T14:34:00Z",
+          "reason": "signal_next_open",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "DRI"
+        },
+        {
+          "dividends": 0.0,
+          "entry_cost": 15688.982646203409,
+          "entry_date": "2026-11-06",
+          "execution": "forward_observed_paper",
+          "exit_date": "2026-12-10",
+          "idempotency_key": "IL-015:2026-12-10:open:classic_forward_v1:EPAM",
+          "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
+          "net_pnl": -85.10227786138785,
+          "observed_at_utc": "2026-12-10T14:34:08.148400Z",
+          "proceeds": 15603.880368342021,
+          "quote_at_utc": "2026-12-10T14:34:00Z",
+          "reason": "signal_next_open",
+          "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
+          "ticker": "EPAM"
         }
       ]
     },
