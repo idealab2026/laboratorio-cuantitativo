@@ -1,0 +1,2534 @@
+{
+  "business_sankey": {
+    "type": "sankey_mixed",
+    "data": [
+      [
+        "Profesionales y equipos",
+        "Creative Cloud / Firefly",
+        "Edición, generación, colaboración",
+        "N/D",
+        "actividad",
+        "FY26",
+        "[F5] [R26]",
+        "No desglosado"
+      ],
+      [
+        "Individuos y empresas",
+        "Acrobat / Express",
+        "PDF, productividad y contenido",
+        "N/D",
+        "actividad",
+        "FY26",
+        "[F5] [F9]",
+        "No desglosado"
+      ],
+      [
+        "Empresas",
+        "AEP / GenStudio / CXO",
+        "Datos, marketing, experiencia",
+        "N/D",
+        "actividad",
+        "FY26",
+        "[F9] [R26]",
+        "No desglosado"
+      ],
+      [
+        "Productos y servicios",
+        "Suscripciones",
+        "Cobro periódico",
+        25871,
+        "MUSD",
+        "FY26",
+        "[E26]",
+        "Sin enlace cuantificado por producto"
+      ],
+      [
+        "Productos y servicios",
+        "Producto",
+        "Licencias / producto",
+        333,
+        "MUSD",
+        "FY26",
+        "[E26]",
+        "Clasificación GAAP"
+      ],
+      [
+        "Productos y servicios",
+        "Servicios y otros",
+        "Prestación de servicios",
+        438,
+        "MUSD",
+        "FY26",
+        "[E26]",
+        "Clasificación GAAP"
+      ],
+      [
+        "Suscripciones",
+        "Ingresos consolidados",
+        "Flujo reconocido",
+        25871,
+        "MUSD",
+        "FY26",
+        "[E26]",
+        "Sin doble conteo"
+      ],
+      [
+        "Producto",
+        "Ingresos consolidados",
+        "Flujo reconocido",
+        333,
+        "MUSD",
+        "FY26",
+        "[E26]",
+        "Sin doble conteo"
+      ],
+      [
+        "Servicios y otros",
+        "Ingresos consolidados",
+        "Flujo reconocido",
+        438,
+        "MUSD",
+        "FY26",
+        "[E26]",
+        "Sin doble conteo"
+      ]
+    ],
+    "refs": [
+      "E26",
+      "F5",
+      "F9"
+    ],
+    "note": "Mapa funcional no cuantitativo; segundo tramo monetario exacto.",
+    "status": "data_prepared_render_pending"
+  },
+  "revenue_mix": {
+    "type": "composition",
+    "data": {
+      "historicalSegments": [
+        [
+          2021,
+          11520,
+          3867,
+          398,
+          15785
+        ],
+        [
+          2022,
+          12842,
+          4422,
+          342,
+          17606
+        ],
+        [
+          2023,
+          14216,
+          4893,
+          300,
+          19409
+        ],
+        [
+          2024,
+          15864,
+          5366,
+          275,
+          21505
+        ],
+        [
+          2025,
+          17649,
+          5864,
+          256,
+          23769
+        ]
+      ],
+      "geography": [
+        [
+          2023,
+          10460,
+          1194,
+          4881,
+          2874,
+          19409
+        ],
+        [
+          2024,
+          11499,
+          1392,
+          5554,
+          3060,
+          21505
+        ],
+        [
+          2025,
+          12529,
+          1591,
+          6289,
+          3360,
+          23769
+        ]
+      ],
+      "fy26Groups": [
+        [
+          "Creativity",
+          11890
+        ],
+        [
+          "Productivity",
+          7490
+        ],
+        [
+          "CXO",
+          6390
+        ],
+        [
+          "Residual",
+          872
+        ]
+      ]
+    },
+    "refs": [
+      "F2",
+      "F5",
+      "D26",
+      "E26"
+    ],
+    "note": "Paneles no encadenados.",
+    "status": "data_prepared_render_pending"
+  },
+  "business_canvas": {
+    "type": "matrix",
+    "data": [
+      [
+        "Socios",
+        "Modelos de terceros, ecosistema de extensiones, distribución empresarial",
+        "[C11] [F9]",
+        "Amplía alcance, dependencia de interfaz y coste"
+      ],
+      [
+        "Clientes",
+        "Creativos profesionales, equipos, consumidores, empresas",
+        "[F5]",
+        "Recurrencia y sensibilidad a sustitución por tarea"
+      ],
+      [
+        "Propuesta",
+        "Edición, consistencia de marca, documentos, seguridad, automatización",
+        "[F5] [C7]",
+        "Capacidad de cobrar por trabajo y riesgo"
+      ],
+      [
+        "Canales",
+        "Venta digital, integraciones y comercial enterprise",
+        "[F5] [F9]",
+        "Conversión, CAC y coste de venta"
+      ],
+      [
+        "Relaciones",
+        "Suscripción, renovación, administración de cuentas",
+        "[F5] [R26]",
+        "Retención y expansión de contrato"
+      ],
+      [
+        "Ingresos",
+        "Suscripciones, productos y servicios; créditos",
+        "[E26] [R26]",
+        "Recurrencia y consumo no equivalen a caja"
+      ],
+      [
+        "Recursos",
+        "Marca, formatos, código, clientes y personas",
+        "[F5]",
+        "Costes de cambio y coste de mantenimiento"
+      ],
+      [
+        "Actividades",
+        "I+D, hosting, generación, venta y soporte",
+        "[E26] [F6]",
+        "Coste de inferencia y apalancamiento"
+      ],
+      [
+        "Costes",
+        "Personal, comercial, infraestructura, amortización",
+        "[E26]",
+        "SBC, cómputo y reinversión económica"
+      ]
+    ],
+    "refs": [
+      "F5",
+      "E26",
+      "F9"
+    ],
+    "note": "Nueve bloques, sin puntuaciones.",
+    "status": "data_prepared_render_pending"
+  },
+  "pestel": {
+    "type": "matrix",
+    "data": [
+      [
+        "Político",
+        "Compras públicas y políticas tecnológicas",
+        "Venta y alojamiento internacionales",
+        "Requisitos de soberanía y contratación",
+        "Medio plazo",
+        "Ventas, costes",
+        "[F5]"
+      ],
+      [
+        "Económico",
+        "Presupuesto de software de empresas y particulares",
+        "Suscripción y expansión enterprise",
+        "Menor contratación o negociación de precios",
+        "FY27–31",
+        "Crecimiento, margen",
+        "[R26]"
+      ],
+      [
+        "Sociocultural",
+        "Menor barrera técnica para producir contenido",
+        "Usuarios freemium y profesionales",
+        "Mayor volumen de contenido sin igual monetización",
+        "FY27–31",
+        "Conversión, precio",
+        "[R26] [C1]"
+      ],
+      [
+        "Tecnológico",
+        "IA generativa y agentes",
+        "Edición, búsqueda, vídeo y marketing",
+        "Sustitución, nueva demanda y coste de inferencia",
+        "FY27–31",
+        "Crecimiento, margen, inversión",
+        "[F6] [C2] [C8]"
+      ],
+      [
+        "Ecológico",
+        "Consumo de centros de datos",
+        "Hosting e inferencia",
+        "Coste, disponibilidad y restricciones; impacto no cuantificado",
+        "Medio plazo",
+        "Coste de ventas",
+        "[F6]"
+      ],
+      [
+        "Legal",
+        "Copyright y condiciones de indemnización; acuerdo cancelación",
+        "Contenido y suscripciones",
+        "Responsabilidad contractual y cumplimiento",
+        "Continuo",
+        "Costes, retención",
+        "[C7] [C11] [F6]"
+      ]
+    ],
+    "refs": [
+      "F5",
+      "R26",
+      "F6",
+      "C7"
+    ],
+    "note": "Factores y mecanismo.",
+    "status": "data_prepared_render_pending"
+  },
+  "porter": {
+    "type": "matrix",
+    "data": [
+      [
+        "Rivalidad",
+        "Canva, Figma, Resolve, Salesforce",
+        "Oferta gratuita, colaboración y agentes",
+        "Alta por tarea, no medida estadística",
+        "Menor crecimiento / presión de precio",
+        "[C1] [C2] [C4] [C10]"
+      ],
+      [
+        "Clientes",
+        "Equipos pueden reducir licencias o contratar alternativas",
+        "Desaceleración de conversión y expansión comunicada",
+        "Al alza",
+        "ARPU, retención y coste comercial",
+        "[R26]"
+      ],
+      [
+        "Entrantes",
+        "Aplicaciones y modelos generativos con interfaces simples",
+        "Runway, Google Flow",
+        "Alta en tareas; menor en producción compleja",
+        "Adquisición de usuarios y reinversión",
+        "[C8] [C9]"
+      ],
+      [
+        "Sustitutos",
+        "Asistentes y plataformas ejecutan trabajos antes hechos en editor",
+        "Gemini Notebook y asistentes integrados",
+        "Alta en tareas básicas",
+        "Canibalización de uso monetizable",
+        "[C5] [C2]"
+      ],
+      [
+        "Proveedores",
+        "Modelos, infraestructura cloud, distribución",
+        "Modelos de terceros e inferencia",
+        "Material; condiciones no públicas",
+        "Coste variable y dependencia",
+        "[F6] [C11]"
+      ]
+    ],
+    "refs": [
+      "R26",
+      "C1",
+      "C2",
+      "C8",
+      "F6"
+    ],
+    "note": "Matriz cualitativa.",
+    "status": "data_prepared_render_pending"
+  },
+  "competitive_position": {
+    "type": "qualitative",
+    "data": [
+      [
+        "Adobe",
+        "Edición profesional",
+        "FY26",
+        "Herramientas integradas y base instalada",
+        "N/D",
+        "Posición cualitativa",
+        "[F5]"
+      ],
+      [
+        "Canva",
+        "Diseño cotidiano",
+        "2026",
+        "Acceso freemium y Affinity",
+        "N/D",
+        "Posición cualitativa",
+        "[C1]"
+      ],
+      [
+        "Figma",
+        "Diseño colaborativo",
+        "Q3 2026",
+        "Crecimiento observado de empresa",
+        "N/D",
+        "Posición cualitativa",
+        "[CP2]"
+      ],
+      [
+        "Resolve / Runway / Google",
+        "Vídeo y generación",
+        "2026",
+        "Alternativas por tarea",
+        "N/D",
+        "Posición cualitativa",
+        "[C4] [C8] [C9]"
+      ],
+      [
+        "Docusign / Salesforce",
+        "Documentos y marketing empresarial",
+        "2026",
+        "Alternativas en contratos y campañas",
+        "N/D",
+        "Posición cualitativa",
+        "[CP4] [CP6]"
+      ]
+    ],
+    "refs": [
+      "F5",
+      "C1",
+      "CP2",
+      "CP4",
+      "CP6"
+    ],
+    "note": "Posición cualitativa; no barras de cuotas inventadas.",
+    "status": "data_prepared_render_pending"
+  },
+  "moat_map": {
+    "type": "matrix",
+    "data": [
+      [
+        "Marca y hábito",
+        "Herramientas y ecosistema",
+        "Adobe",
+        "Canva/Figma",
+        "Profundidad y uso profesional, sin cuota común",
+        "Erosiona con interfaces de agentes",
+        "Menor retención y conversión",
+        "[F5] [C1] [C2]"
+      ],
+      [
+        "Costes de cambio",
+        "Archivos, plugins, procesos y equipo",
+        "Adobe",
+        "Resolve/Figma",
+        "Trabajo existente, no exclusividad",
+        "Mayor en workflows que en generación simple",
+        "Migración de proyectos y presupuestos",
+        "[F5] [C4]"
+      ],
+      [
+        "Distribución",
+        "Base instalada y venta enterprise",
+        "Adobe",
+        "Google/Salesforce",
+        "Acceso a clientes con distintos canales",
+        "Riesgo de intermediación",
+        "Menor valor capturado por integración",
+        "[F9] [C10] [C11]"
+      ],
+      [
+        "Derechos y gobernanza",
+        "Condiciones de Firefly",
+        "Adobe",
+        "Runway/Google",
+        "Indemnización solo según contrato elegible",
+        "Requiere validación contractual y comercial",
+        "Diferencial no se refleja en renovación",
+        "[C7] [C11]"
+      ],
+      [
+        "Escala de producto",
+        "I+D y suite integrada",
+        "Adobe",
+        "Especialistas",
+        "Amplia cobertura, no coste unitario acreditado",
+        "Cómputo aumenta coste variable",
+        "Coste de suscripción supera crecimiento",
+        "[E26] [F6]"
+      ]
+    ],
+    "refs": [
+      "F5",
+      "F6",
+      "C1",
+      "C2",
+      "C4",
+      "C7",
+      "C10"
+    ],
+    "note": "Matriz cualitativa sin ratings.",
+    "status": "data_prepared_render_pending"
+  },
+  "vrio": {
+    "type": "matrix",
+    "data": [
+      [
+        "Flujo creativo profesional",
+        "Sí",
+        "Parcial",
+        "Alta para procesos completos",
+        "Integración y venta; ejecución por probar",
+        "Ventaja potencial persistente, erosión por tarea",
+        "[F5] [C2] [C4]"
+      ],
+      [
+        "Base instalada y marca",
+        "Sí",
+        "Parcial",
+        "Difícil replicar adopción, no interfaz",
+        "Canales existentes",
+        "Ventaja de distribución condicionada",
+        "[F5] [F9]"
+      ],
+      [
+        "Firefly y derechos",
+        "Sí",
+        "No demostrada",
+        "No demostrada",
+        "Integración y elegibilidad contractual",
+        "Ventaja condicional, no monopolio",
+        "[C7] [C11]"
+      ],
+      [
+        "Caja y capacidad de I+D",
+        "Sí",
+        "No",
+        "No",
+        "Asignación de capital decisiva",
+        "Recurso, no moat por sí mismo",
+        "[E26] [G2]"
+      ],
+      [
+        "PDF y gobernanza",
+        "Sí",
+        "Parcial",
+        "Estándar abierto, no exclusividad",
+        "Productos y administración",
+        "Ventaja de proceso, no de propiedad del formato",
+        "[F5] [C6]"
+      ]
+    ],
+    "refs": [
+      "F5",
+      "F9",
+      "C7",
+      "C11"
+    ],
+    "note": "Matriz V/R/I/O.",
+    "status": "data_prepared_render_pending"
+  },
+  "income_sankey": {
+    "type": "sankey",
+    "data": {
+      "nodes": [
+        [
+          "Ingresos",
+          26642,
+          1
+        ],
+        [
+          "Coste suscripciones",
+          2440,
+          -1
+        ],
+        [
+          "Coste producto",
+          21,
+          -1
+        ],
+        [
+          "Coste servicios y otros",
+          494,
+          -1
+        ],
+        [
+          "Beneficio bruto",
+          23687,
+          1
+        ],
+        [
+          "I+D",
+          4829,
+          -1
+        ],
+        [
+          "Ventas y marketing",
+          7309,
+          -1
+        ],
+        [
+          "G&A",
+          1971,
+          -1
+        ],
+        [
+          "Amortización intangibles opex",
+          150,
+          -1
+        ],
+        [
+          "EBIT",
+          9428,
+          1
+        ],
+        [
+          "Resultado no operativo neto",
+          35,
+          -1
+        ],
+        [
+          "Beneficio antes de impuestos",
+          9393,
+          1
+        ],
+        [
+          "Impuestos",
+          2100,
+          -1
+        ],
+        [
+          "Beneficio neto",
+          7293,
+          1
+        ]
+      ],
+      "links": [
+        [
+          "Ingresos",
+          "Coste suscripciones",
+          2440
+        ],
+        [
+          "Ingresos",
+          "Coste producto",
+          21
+        ],
+        [
+          "Ingresos",
+          "Coste servicios y otros",
+          494
+        ],
+        [
+          "Ingresos",
+          "Beneficio bruto",
+          23687
+        ],
+        [
+          "Beneficio bruto",
+          "I+D",
+          4829
+        ],
+        [
+          "Beneficio bruto",
+          "Ventas y marketing",
+          7309
+        ],
+        [
+          "Beneficio bruto",
+          "G&A",
+          1971
+        ],
+        [
+          "Beneficio bruto",
+          "Amortización intangibles opex",
+          150
+        ],
+        [
+          "Beneficio bruto",
+          "EBIT",
+          9428
+        ],
+        [
+          "EBIT",
+          "Resultado no operativo neto",
+          35
+        ],
+        [
+          "EBIT",
+          "Beneficio antes de impuestos",
+          9393
+        ],
+        [
+          "Beneficio antes de impuestos",
+          "Impuestos",
+          2100
+        ],
+        [
+          "Beneficio antes de impuestos",
+          "Beneficio neto",
+          7293
+        ]
+      ]
+    },
+    "refs": [
+      "E26"
+    ],
+    "note": "Todos los anchos monetarios; resultado no operativo neto negativo.",
+    "status": "data_prepared_render_pending"
+  },
+  "revenue_growth": {
+    "type": "lines_bars",
+    "data": {
+      "annual": [
+        [
+          2021,
+          15785,
+          null
+        ],
+        [
+          2022,
+          17606,
+          0.11536268609439349
+        ],
+        [
+          2023,
+          19409,
+          0.10240826990798602
+        ],
+        [
+          2024,
+          21505,
+          0.10799113813179462
+        ],
+        [
+          2025,
+          23769,
+          0.10527784236224136
+        ],
+        [
+          2026,
+          26642,
+          0.1208717236736927
+        ]
+      ],
+      "quarterly": [
+        [
+          "Q1 FY2025",
+          5714,
+          0.10266306445387885
+        ],
+        [
+          "Q2 FY2025",
+          5873,
+          0.10623469579958567
+        ],
+        [
+          "Q3 FY2025",
+          5988,
+          0.10724852071005908
+        ],
+        [
+          "Q4 FY2025",
+          6194,
+          0.10488762040670707
+        ],
+        [
+          "Q1 FY2026",
+          6398,
+          0.11970598529926502
+        ],
+        [
+          "Q2 FY2026",
+          6618,
+          0.12685169419376807
+        ],
+        [
+          "Q3 FY2026",
+          6760,
+          0.12892451569806274
+        ],
+        [
+          "Q4 FY2026",
+          6866,
+          0.10849208911850172
+        ]
+      ]
+    },
+    "refs": [
+      "F2",
+      "F5",
+      "D26"
+    ],
+    "note": "Paneles anual y trimestral.",
+    "status": "data_prepared_render_pending"
+  },
+  "profit_margins": {
+    "type": "lines_bars",
+    "data": [
+      [
+        2021,
+        15785,
+        13920,
+        6590,
+        5802,
+        "N/D"
+      ],
+      [
+        2022,
+        17606,
+        15441,
+        6954,
+        6098,
+        "N/D"
+      ],
+      [
+        2023,
+        19409,
+        "N/D",
+        7522,
+        6650,
+        5428
+      ],
+      [
+        2024,
+        21505,
+        19147,
+        7598,
+        6741,
+        5560
+      ],
+      [
+        2025,
+        23769,
+        21218,
+        9524,
+        8706,
+        7130
+      ],
+      [
+        2026,
+        26642,
+        23687,
+        10238,
+        9428,
+        7293
+      ]
+    ],
+    "refs": [
+      "F2",
+      "F5",
+      "E26",
+      "M1"
+    ],
+    "note": "Separar beneficios y márgenes; N/D no se interpola.",
+    "status": "data_prepared_render_pending"
+  },
+  "cash_conversion": {
+    "type": "lines_bars",
+    "data": [
+      [
+        "2021",
+        "7230",
+        "348",
+        "207 proxy",
+        "N/D",
+        "6882",
+        "5031,68",
+        "5106,56",
+        "N/D",
+        "D&A 788; circulante normalizado 0; ajuste EBIT 0",
+        "[F1] [M1]"
+      ],
+      [
+        "2022",
+        "7838",
+        "442",
+        "189 proxy",
+        "N/D",
+        "7396",
+        "5383,66",
+        "5423,44",
+        "N/D",
+        "D&A 856; circulante normalizado 0; ajuste EBIT 0",
+        "[F2] [M1]"
+      ],
+      [
+        "2023",
+        "7302",
+        "360",
+        "235 proxy",
+        "N/D",
+        "6942",
+        "5945,68",
+        "5824,00",
+        "N/D",
+        "D&A 872; circulante normalizado 0; ajuste EBIT 0",
+        "[F3] [M1]"
+      ],
+      [
+        "2024",
+        "8056",
+        "183",
+        "239 proxy",
+        "N/D",
+        "7873",
+        "6790,14",
+        "6655,98",
+        "N/D",
+        "D&A 857; circulante normalizado 0; ajuste EBIT 1000",
+        "[F4] [M1]"
+      ],
+      [
+        "2025",
+        "10.031",
+        "179",
+        "236 proxy",
+        "N/D",
+        "9852",
+        "7373,46",
+        "7372,68",
+        "1942",
+        "D&A 818; circulante normalizado 0; ajuste EBIT 0",
+        "[F5] [M1]"
+      ],
+      [
+        "FY26",
+        "10448",
+        "230",
+        "239,78 proxy",
+        "N/D",
+        "10218",
+        "7846,06",
+        "7924,06",
+        "2102",
+        "Interés normalizado 100; WC normalizado 0; otros CFO +243",
+        "[E26] [F6] [MODEL]"
+      ]
+    ],
+    "refs": [
+      "M1",
+      "MODEL",
+      "E26",
+      "F6"
+    ],
+    "note": "FCF de caja, IDC y FCFF no son equivalentes.",
+    "status": "data_prepared_render_pending"
+  },
+  "leverage": {
+    "type": "lines_bars",
+    "data": {
+      "history": [
+        [
+          2021,
+          5798,
+          4123,
+          -1675,
+          -0.2541729893778452
+        ],
+        [
+          2022,
+          6096,
+          4129,
+          -1967,
+          -0.2828587863100374
+        ],
+        [
+          2023,
+          7842,
+          3634,
+          -4208,
+          -0.5594256846583355
+        ],
+        [
+          2024,
+          7886,
+          5628,
+          -2258,
+          -0.2971834693340353
+        ],
+        [
+          2025,
+          6595,
+          6210,
+          -385,
+          -0.040424191516169675
+        ]
+      ],
+      "fy26": [
+        2026,
+        5947,
+        6092,
+        145,
+        0.014162922445790193
+      ],
+      "notes": [
+        {
+          "principal": 850,
+          "year": 2027,
+          "coupon": 0.0215
+        },
+        {
+          "principal": 500,
+          "year": 2027,
+          "coupon": 0.0485
+        },
+        {
+          "principal": 800,
+          "year": 2028,
+          "coupon": 0.0475
+        },
+        {
+          "principal": 750,
+          "year": 2029,
+          "coupon": 0.048
+        },
+        {
+          "principal": 700,
+          "year": 2030,
+          "coupon": 0.0495
+        },
+        {
+          "principal": 1300,
+          "year": 2030,
+          "coupon": 0.023
+        },
+        {
+          "principal": 750,
+          "year": 2034,
+          "coupon": 0.0495
+        },
+        {
+          "principal": 500,
+          "year": 2035,
+          "coupon": 0.053
+        }
+      ]
+    },
+    "refs": [
+      "F5",
+      "F6",
+      "E26",
+      "M1"
+    ],
+    "note": "Importes y múltiplo en paneles distintos.",
+    "status": "data_prepared_render_pending"
+  },
+  "per_share": {
+    "type": "lines",
+    "data": [
+      [
+        2025,
+        16.7,
+        23.072599531615925
+      ],
+      [
+        2026,
+        18.27,
+        25.60902255639098
+      ]
+    ],
+    "refs": [
+      "E26",
+      "F5",
+      "F6"
+    ],
+    "note": "Solo dos ejercicios completos para ambas métricas.",
+    "status": "data_prepared_render_pending"
+  },
+  "dilution": {
+    "type": "lines_bars",
+    "data": {
+      "spot": [
+        [
+          2021,
+          475
+        ],
+        [
+          2022,
+          462
+        ],
+        [
+          2023,
+          455
+        ],
+        [
+          2024,
+          441
+        ],
+        [
+          2025,
+          413
+        ],
+        [
+          2026,
+          384.09
+        ]
+      ],
+      "reported": [
+        [
+          2025,
+          427,
+          1942,
+          11281
+        ],
+        [
+          2026,
+          399,
+          2102,
+          8845
+        ]
+      ]
+    },
+    "refs": [
+      "F5",
+      "F6",
+      "E26",
+      "M1",
+      "R26"
+    ],
+    "note": "Spot FY26 proxy y no mezclado con media diluida.",
+    "status": "data_prepared_render_pending"
+  },
+  "guidance_actual": {
+    "type": "bars",
+    "data": [
+      [
+        2023,
+        19100,
+        19300,
+        19409
+      ],
+      [
+        2024,
+        21300,
+        21500,
+        21505
+      ],
+      [
+        2025,
+        23300,
+        23550,
+        23769
+      ],
+      [
+        2026,
+        26576,
+        26626,
+        26642
+      ]
+    ],
+    "refs": [
+      "G6",
+      "G7",
+      "G8",
+      "F7",
+      "E26"
+    ],
+    "note": "FY26 guía revisada; panel con etiqueta.",
+    "status": "data_prepared_render_pending"
+  },
+  "capital_allocation": {
+    "type": "bars",
+    "data": [
+      [
+        2025,
+        9852,
+        11281,
+        null
+      ],
+      [
+        2026,
+        10218,
+        8845,
+        1856,
+        150
+      ]
+    ],
+    "refs": [
+      "F5",
+      "F6",
+      "E26"
+    ],
+    "note": "FCF y usos, no doble contar CapEx.",
+    "status": "data_prepared_render_pending"
+  },
+  "swot": {
+    "type": "matrix",
+    "data": [
+      [
+        "Debilidad",
+        "Desaceleración Creative",
+        "FY27 plano comunicado",
+        "Menor expansión",
+        "Ventas",
+        "[R26]"
+      ],
+      [
+        "Debilidad",
+        "SBC y compras consumen caja",
+        "6.7: resto negativo FY26",
+        "Menos flexibilidad",
+        "Caja/acciones",
+        "[E26] [F6]"
+      ],
+      [
+        "Amenaza",
+        "IA y sustitución de interfaces",
+        "Canva/Figma/Runway/Google",
+        "Presión de precio",
+        "Ventas/margen",
+        "[C1] [C2] [C8] [C9]"
+      ],
+      [
+        "Amenaza",
+        "Dependencia de infraestructura y talento",
+        "Hosting, salidas dirección",
+        "Coste y ejecución",
+        "Margen/inversión",
+        "[F6] [F9]"
+      ],
+      [
+        "Fortaleza",
+        "Flujo profesional y contratos",
+        "Suite y gobernanza",
+        "Costes de cambio",
+        "Retención",
+        "[F5] [C11]"
+      ],
+      [
+        "Fortaleza",
+        "Caja de explotación",
+        "FCF de caja FY26",
+        "Financiación interna",
+        "Capital",
+        "[E26] [F6]"
+      ],
+      [
+        "Oportunidad",
+        "IA monetizable",
+        "AI-first revenue >450 MUSD; guía >850",
+        "Más valor capturado si margen positivo",
+        "Ventas/margen",
+        "[R26]"
+      ],
+      [
+        "Oportunidad",
+        "Productivity y CXO",
+        "Guía crecimiento de grupos",
+        "Diversificación de presupuesto",
+        "Ventas",
+        "[R26]"
+      ]
+    ],
+    "refs": [
+      "R26",
+      "E26",
+      "F6",
+      "F9",
+      "C1",
+      "C2"
+    ],
+    "note": "Cuatro cuadrantes.",
+    "status": "data_prepared_render_pending"
+  },
+  "came": {
+    "type": "matrix",
+    "data": [
+      [
+        "Corregir",
+        "Menor conversión",
+        "Simplificar planes y medir monetización neta",
+        "Dirección anuncia enfoque en valor; métrica propuesta analista",
+        "Ejecución pendiente",
+        "Retención pagada y ARPU",
+        "Crecimiento",
+        "[F9] [R26]"
+      ],
+      [
+        "Afrontar",
+        "Alternativas IA",
+        "Preservar interoperabilidad, no competir solo en generación",
+        "Propuesta analista",
+        "No anunciada como plan cuantificado",
+        "Coste por tarea y margen",
+        "Margen",
+        "[C7] [C11]"
+      ],
+      [
+        "Mantener",
+        "Flujo profesional",
+        "Invertir en calidad y administración enterprise",
+        "Dirección / juicio analítico",
+        "En curso, retorno pendiente",
+        "NDR y contratos",
+        "Retención",
+        "[F9] [R26]"
+      ],
+      [
+        "Explotar",
+        "IA y CXO",
+        "Convertir uso en ingresos incrementales rentables",
+        "Dirección prioriza agentes; KPI propuesto",
+        "Sin prueba de contribución incremental neta",
+        "AI-first ingresos, margen y FCF/acción",
+        "Ventas/caja",
+        "[R26]"
+      ]
+    ],
+    "refs": [
+      "F9",
+      "R26",
+      "C7",
+      "C11"
+    ],
+    "note": "Cuatro respuestas.",
+    "status": "data_prepared_render_pending"
+  },
+  "operating_kpis": {
+    "type": "lines_bars",
+    "data": {
+      "customerGroups": [
+        [
+          "Creativity",
+          11890,
+          0.09
+        ],
+        [
+          "Productivity",
+          7490,
+          0.15
+        ],
+        [
+          "CXO",
+          6390,
+          0.18
+        ]
+      ],
+      "arrFY26": 28100,
+      "arrGrowthFY26": 0.095,
+      "arrGuidanceFY27": 0.03,
+      "costRatio": [
+        [
+          2025,
+          0.08849982535801607
+        ],
+        [
+          2026,
+          0.09431409686521589
+        ]
+      ]
+    },
+    "refs": [
+      "R26",
+      "D26",
+      "E26"
+    ],
+    "note": "No hay serie temporal completa de todos los KPIs.",
+    "status": "data_prepared_render_pending"
+  },
+  "scenario_fundamentals": {
+    "type": "lines",
+    "data": {
+      "Bear": [
+        [
+          2027,
+          27300,
+          0.32,
+          6709.08
+        ],
+        [
+          2028,
+          26244.399999999998,
+          0.3075,
+          6179.16334
+        ],
+        [
+          2029,
+          25981.956,
+          0.29500000000000004,
+          5860.267635600001
+        ],
+        [
+          2030,
+          25981.956,
+          0.28250000000000003,
+          5606.9435646
+        ],
+        [
+          2031,
+          26241.77556,
+          0.27,
+          5410.935688536001
+        ]
+      ],
+      "Central": [
+        [
+          2027,
+          28000,
+          0.35,
+          7514
+        ],
+        [
+          2028,
+          28304.4,
+          0.3475,
+          7546.778020000002
+        ],
+        [
+          2029,
+          29153.532000000003,
+          0.345,
+          7733.671973199998
+        ],
+        [
+          2030,
+          30173.90562,
+          0.3425,
+          7965.741376303002
+        ],
+        [
+          2031,
+          31229.992316699998,
+          0.34,
+          8203.873839456039
+        ]
+      ],
+      "Bull": [
+        [
+          2027,
+          28100,
+          0.355,
+          7374.389999999999
+        ],
+        [
+          2028,
+          29234.800000000003,
+          0.35624999999999996,
+          7734.142049999999
+        ],
+        [
+          2029,
+          31281.236000000004,
+          0.3575,
+          8363.991198600002
+        ],
+        [
+          2030,
+          33470.92252000001,
+          0.35875,
+          9040.064731959003
+        ],
+        [
+          2031,
+          35479.17787120001,
+          0.36,
+          9666.740814300963
+        ]
+      ],
+      "Extraordinario": [
+        [
+          2027,
+          28100,
+          0.355,
+          7068.189999999999
+        ],
+        [
+          2028,
+          30062.2,
+          0.36124999999999996,
+          7783.585004999999
+        ],
+        [
+          2029,
+          33068.420000000006,
+          0.3675,
+          8830.952053000005
+        ],
+        [
+          2030,
+          36375.26200000001,
+          0.37375,
+          9999.176660550005
+        ],
+        [
+          2031,
+          39649.03558000001,
+          0.38,
+          11189.411608452003
+        ]
+      ]
+    },
+    "refs": [
+      "MODEL",
+      "DATA",
+      "E26"
+    ],
+    "note": "Proyecciones; FCF IDC ajustado, no CFO menos CapEx.",
+    "status": "data_prepared_render_pending"
+  },
+  "historical_multiples": {
+    "type": "lines",
+    "data": [
+      [
+        "2021-12-03",
+        57.86869395510048,
+        50.18558255773871,
+        44.18463581183612
+      ],
+      [
+        "2022-12-02",
+        28.943109334541926,
+        25.552617251557887,
+        22.407227494966925
+      ],
+      [
+        "2023-12-01",
+        46.16223039248665,
+        41.27306015037595,
+        36.48841398564212
+      ],
+      [
+        "2024-11-29",
+        33.17562377211662,
+        33.417464767838595,
+        29.648214003685176
+      ],
+      [
+        "2025-11-28",
+        17.8788099481112,
+        15.14228003675626,
+        13.841735615287694
+      ],
+      [
+        "09/12/26 proxy",
+        10.205645711186069,
+        8.493225392448025,
+        7.821266751318616
+      ]
+    ],
+    "refs": [
+      "P2",
+      "M1",
+      "MODEL"
+    ],
+    "note": "Múltiplos de pares pendientes.",
+    "status": "data_prepared_render_pending"
+  },
+  "scenario_targets": {
+    "type": "bars",
+    "data": [
+      [
+        "Bear",
+        171.7272031179157,
+        -0.037693535428937164,
+        208.1
+      ],
+      [
+        "Central",
+        318.0645277402806,
+        0.08855062464659325,
+        208.1
+      ],
+      [
+        "Bull",
+        488.5046696955468,
+        0.18609459780741688,
+        208.1
+      ],
+      [
+        "Extraordinario",
+        686.7819296348708,
+        0.2697240797975007,
+        208.1
+      ]
+    ],
+    "refs": [
+      "MODEL",
+      "P3"
+    ],
+    "note": "Precio y CAGR separados.",
+    "status": "data_prepared_render_pending"
+  },
+  "scenario_paths": {
+    "type": "lines",
+    "data": {
+      "Bear": [
+        [
+          0,
+          208.1
+        ],
+        [
+          1,
+          200.25597527723818
+        ],
+        [
+          2,
+          192.70761957826923
+        ],
+        [
+          3,
+          185.44378809226959
+        ],
+        [
+          4,
+          178.4537560957373
+        ],
+        [
+          5,
+          171.72720311791574
+        ]
+      ],
+      "Central": [
+        [
+          0,
+          208.1
+        ],
+        [
+          1,
+          226.52738498895604
+        ],
+        [
+          2,
+          246.5865264292874
+        ],
+        [
+          3,
+          268.4219173740345
+        ],
+        [
+          4,
+          292.19084582634144
+        ],
+        [
+          5,
+          318.0645277402804
+        ]
+      ],
+      "Bull": [
+        [
+          0,
+          208.1
+        ],
+        [
+          1,
+          246.82628580372344
+        ],
+        [
+          2,
+          292.7593241886659
+        ],
+        [
+          3,
+          347.2402528779268
+        ],
+        [
+          4,
+          411.8597880797904
+        ],
+        [
+          5,
+          488.50466969554697
+        ]
+      ],
+      "Extraordinario": [
+        [
+          0,
+          208.1
+        ],
+        [
+          1,
+          264.22958100585987
+        ],
+        [
+          2,
+          335.4986615979446
+        ],
+        [
+          3,
+          425.9907293707433
+        ],
+        [
+          4,
+          540.8906868525331
+        ],
+        [
+          5,
+          686.7819296348707
+        ]
+      ]
+    },
+    "refs": [
+      "MODEL",
+      "P3"
+    ],
+    "note": "Trayectoria ilustrativa, no previsión anual.",
+    "status": "data_prepared_render_pending"
+  },
+  "scenario_total_return": {
+    "type": "diverging_bars",
+    "data": [
+      [
+        "Bear",
+        -0.174785184440578
+      ],
+      [
+        "Central",
+        0.5284215653064901
+      ],
+      [
+        "Bull",
+        1.347451560286145
+      ],
+      [
+        "Extraordinario",
+        2.3002495417341224
+      ]
+    ],
+    "refs": [
+      "MODEL",
+      "P3"
+    ],
+    "note": "Retorno acumulado de precio.",
+    "status": "data_prepared_render_pending"
+  },
+  "entry_price": {
+    "type": "bars",
+    "data": [
+      [
+        "Bear",
+        208.1,
+        85.37877020807164
+      ],
+      [
+        "Central",
+        208.1,
+        158.13428351610506
+      ],
+      [
+        "Bull",
+        208.1,
+        242.8731568572014
+      ],
+      [
+        "Extraordinario",
+        208.1,
+        341.4519976377249
+      ]
+    ],
+    "refs": [
+      "MODEL",
+      "P3"
+    ],
+    "note": "Precio de entrada vs cierre.",
+    "status": "data_prepared_render_pending"
+  },
+  "valuation_sensitivity": {
+    "type": "heatmap",
+    "data": {
+      "multiple": {
+        "Bear": [
+          {
+            "multiple": 6,
+            "price": 150.67259579760275,
+            "cagr": -0.06254066499608524,
+            "nature": "partial sensitivity; shares and liquidity held fixed"
+          },
+          {
+            "multiple": 8,
+            "price": 178.74540555802002,
+            "cagr": -0.029953481157980688,
+            "nature": "partial sensitivity; shares and liquidity held fixed"
+          },
+          {
+            "multiple": 10,
+            "price": 206.8182153184373,
+            "cagr": -0.0012349394006972991,
+            "nature": "partial sensitivity; shares and liquidity held fixed"
+          },
+          {
+            "multiple": 12,
+            "price": 234.89102507885457,
+            "cagr": 0.024516291039852423,
+            "nature": "partial sensitivity; shares and liquidity held fixed"
+          },
+          {
+            "multiple": 14,
+            "price": 262.96383483927184,
+            "cagr": 0.04791194019945988,
+            "nature": "partial sensitivity; shares and liquidity held fixed"
+          },
+          {
+            "multiple": 16,
+            "price": 291.0366445996891,
+            "cagr": 0.06938753827757771,
+            "nature": "partial sensitivity; shares and liquidity held fixed"
+          },
+          {
+            "multiple": 18,
+            "price": 319.1094543601064,
+            "cagr": 0.08926492229855487,
+            "nature": "partial sensitivity; shares and liquidity held fixed"
+          }
+        ],
+        "Central": [
+          {
+            "multiple": 6,
+            "price": 202.98110818511685,
+            "cagr": -0.004968778937130436,
+            "nature": "partial sensitivity; shares and liquidity held fixed"
+          },
+          {
+            "multiple": 8,
+            "price": 260.52281796269875,
+            "cagr": 0.04595918351057149,
+            "nature": "partial sensitivity; shares and liquidity held fixed"
+          },
+          {
+            "multiple": 10,
+            "price": 318.0645277402806,
+            "cagr": 0.08855062464659325,
+            "nature": "partial sensitivity; shares and liquidity held fixed"
+          },
+          {
+            "multiple": 12,
+            "price": 375.60623751786255,
+            "cagr": 0.12536173266640005,
+            "nature": "partial sensitivity; shares and liquidity held fixed"
+          },
+          {
+            "multiple": 14,
+            "price": 433.14794729544445,
+            "cagr": 0.1579047515055232,
+            "nature": "partial sensitivity; shares and liquidity held fixed"
+          },
+          {
+            "multiple": 16,
+            "price": 490.68965707302635,
+            "cagr": 0.18715373914033595,
+            "nature": "partial sensitivity; shares and liquidity held fixed"
+          },
+          {
+            "multiple": 18,
+            "price": 548.2313668506082,
+            "cagr": 0.213775480184083,
+            "nature": "partial sensitivity; shares and liquidity held fixed"
+          }
+        ],
+        "Bull": [
+          {
+            "multiple": 6,
+            "price": 223.33017137690413,
+            "cagr": 0.014226757040093352,
+            "nature": "partial sensitivity; shares and liquidity held fixed"
+          },
+          {
+            "multiple": 8,
+            "price": 289.6237959565648,
+            "cagr": 0.06834723961372924,
+            "nature": "partial sensitivity; shares and liquidity held fixed"
+          },
+          {
+            "multiple": 10,
+            "price": 355.91742053622545,
+            "cagr": 0.11330826450099196,
+            "nature": "partial sensitivity; shares and liquidity held fixed"
+          },
+          {
+            "multiple": 12,
+            "price": 422.2110451158861,
+            "cagr": 0.15199740827152164,
+            "nature": "partial sensitivity; shares and liquidity held fixed"
+          },
+          {
+            "multiple": 14,
+            "price": 488.5046696955468,
+            "cagr": 0.18609459780741688,
+            "nature": "partial sensitivity; shares and liquidity held fixed"
+          },
+          {
+            "multiple": 16,
+            "price": 554.7982942752075,
+            "cagr": 0.2166694615768292,
+            "nature": "partial sensitivity; shares and liquidity held fixed"
+          },
+          {
+            "multiple": 18,
+            "price": 621.0919188548681,
+            "cagr": 0.24444801606383715,
+            "nature": "partial sensitivity; shares and liquidity held fixed"
+          }
+        ],
+        "Extraordinario": [
+          {
+            "multiple": 6,
+            "price": 247.00667357333418,
+            "cagr": 0.034873631688093765,
+            "nature": "partial sensitivity; shares and liquidity held fixed"
+          },
+          {
+            "multiple": 8,
+            "price": 321.0503291099794,
+            "cagr": 0.09058672712887761,
+            "nature": "partial sensitivity; shares and liquidity held fixed"
+          },
+          {
+            "multiple": 10,
+            "price": 395.0939846466246,
+            "cagr": 0.13680419480196004,
+            "nature": "partial sensitivity; shares and liquidity held fixed"
+          },
+          {
+            "multiple": 12,
+            "price": 469.1376401832697,
+            "cagr": 0.17653713608743393,
+            "nature": "partial sensitivity; shares and liquidity held fixed"
+          },
+          {
+            "multiple": 14,
+            "price": 543.1812957199148,
+            "cagr": 0.2115310396029697,
+            "nature": "partial sensitivity; shares and liquidity held fixed"
+          },
+          {
+            "multiple": 16,
+            "price": 617.2249512565601,
+            "cagr": 0.24289453596490818,
+            "nature": "partial sensitivity; shares and liquidity held fixed"
+          },
+          {
+            "multiple": 18,
+            "price": 691.2686067932053,
+            "cagr": 0.27137875739156714,
+            "nature": "partial sensitivity; shares and liquidity held fixed"
+          }
+        ]
+      },
+      "buyback": {
+        "Bear": [
+          {
+            "priceGrowth": -0.05,
+            "target": 171.39468749570906,
+            "endShares": 386.24086890354283,
+            "excessCash": 26867.61535977384
+          },
+          {
+            "priceGrowth": 0,
+            "target": 172.60148121210477,
+            "endShares": 383.5403529500602,
+            "excessCash": 26867.61535977384
+          },
+          {
+            "priceGrowth": 0.05,
+            "target": 173.48776143817406,
+            "endShares": 381.58099727043543,
+            "excessCash": 26867.61535977384
+          },
+          {
+            "priceGrowth": 0.1,
+            "target": 174.13860764250057,
+            "endShares": 380.1548313725982,
+            "excessCash": 26867.61535977384
+          },
+          {
+            "priceGrowth": 0.15,
+            "target": 174.61539393747498,
+            "endShares": 379.1168208657373,
+            "excessCash": 26867.61535977384
+          },
+          {
+            "priceGrowth": 0.2,
+            "target": 174.96268103234877,
+            "endShares": 378.3643039372164,
+            "excessCash": 26867.61535977384
+          }
+        ],
+        "Central": [
+          {
+            "priceGrowth": -0.05,
+            "target": 372.52895899479756,
+            "endShares": 243.45651708622435,
+            "excessCash": 9905.86447606993
+          },
+          {
+            "priceGrowth": 0,
+            "target": 346.8866597070728,
+            "endShares": 261.453129812536,
+            "excessCash": 9905.86447606993
+          },
+          {
+            "priceGrowth": 0.05,
+            "target": 328.73471978139946,
+            "endShares": 275.88994229432166,
+            "excessCash": 9905.86447606993
+          },
+          {
+            "priceGrowth": 0.1,
+            "target": 315.31509553077535,
+            "endShares": 287.63165530645625,
+            "excessCash": 9905.86447606993
+          },
+          {
+            "priceGrowth": 0.15,
+            "target": 305.05951870898895,
+            "endShares": 297.30133730771496,
+            "excessCash": 9905.86447606993
+          },
+          {
+            "priceGrowth": 0.2,
+            "target": 297.01309415623973,
+            "endShares": 305.3555706972354,
+            "excessCash": 9905.86447606993
+          }
+        ],
+        "Bull": [
+          {
+            "priceGrowth": -0.05,
+            "target": 648.8618841680124,
+            "endShares": 219.5607783739979,
+            "excessCash": 8380.24894493417
+          },
+          {
+            "priceGrowth": 0,
+            "target": 590.218561112694,
+            "endShares": 241.3760422521616,
+            "excessCash": 8380.24894493417
+          },
+          {
+            "priceGrowth": 0.05,
+            "target": 550.4631789175244,
+            "endShares": 258.8086284450518,
+            "excessCash": 8380.24894493417
+          },
+          {
+            "priceGrowth": 0.1,
+            "target": 521.977061716797,
+            "endShares": 272.9327221326117,
+            "excessCash": 8380.24894493417
+          },
+          {
+            "priceGrowth": 0.15,
+            "target": 500.7181131951307,
+            "endShares": 284.52060468926743,
+            "excessCash": 8380.24894493417
+          },
+          {
+            "priceGrowth": 0.2,
+            "target": 484.34797980808196,
+            "endShares": 294.1369145414787,
+            "excessCash": 8380.24894493417
+          }
+        ],
+        "Extraordinario": [
+          {
+            "priceGrowth": -0.05,
+            "target": 996.2069124188464,
+            "endShares": 208.36208883512984,
+            "excessCash": 8768.389583748922
+          },
+          {
+            "priceGrowth": 0,
+            "target": 892.8184568921773,
+            "endShares": 232.4904369765441,
+            "excessCash": 8768.389583748922
+          },
+          {
+            "priceGrowth": 0.05,
+            "target": 824.6591879395334,
+            "endShares": 251.706106254898,
+            "excessCash": 8768.389583748922
+          },
+          {
+            "priceGrowth": 0.1,
+            "target": 776.7760691688648,
+            "endShares": 267.2221267136664,
+            "excessCash": 8768.389583748922
+          },
+          {
+            "priceGrowth": 0.15,
+            "target": 741.5686917295951,
+            "endShares": 279.9090030344415,
+            "excessCash": 8768.389583748922
+          },
+          {
+            "priceGrowth": 0.2,
+            "target": 714.7738388855046,
+            "endShares": 290.4020011521935,
+            "excessCash": 8768.389583748922
+          }
+        ]
+      },
+      "dcf": {
+        "Bear": [
+          {
+            "wacc": 0.08,
+            "g": 0,
+            "price": 173.04949047227777
+          },
+          {
+            "wacc": 0.08,
+            "g": 0.01,
+            "price": 191.80686686450082
+          },
+          {
+            "wacc": 0.08,
+            "g": 0.02,
+            "price": 216.81670205413155
+          },
+          {
+            "wacc": 0.08,
+            "g": 0.03,
+            "price": 251.83047131961462
+          },
+          {
+            "wacc": 0.09,
+            "g": 0,
+            "price": 153.10228819559887
+          },
+          {
+            "wacc": 0.09,
+            "g": 0.01,
+            "price": 167.16330262680282
+          },
+          {
+            "wacc": 0.09,
+            "g": 0.02,
+            "price": 185.24174975263645
+          },
+          {
+            "wacc": 0.09,
+            "g": 0.03,
+            "price": 209.3463459204146
+          },
+          {
+            "wacc": 0.1,
+            "g": 0,
+            "price": 137.1276334248842
+          },
+          {
+            "wacc": 0.1,
+            "g": 0.01,
+            "price": 147.97294147161986
+          },
+          {
+            "wacc": 0.1,
+            "g": 0.02,
+            "price": 161.52957653003946
+          },
+          {
+            "wacc": 0.1,
+            "g": 0.03,
+            "price": 178.95953589086457
+          },
+          {
+            "wacc": 0.11,
+            "g": 0,
+            "price": 124.04277547441288
+          },
+          {
+            "wacc": 0.11,
+            "g": 0.01,
+            "price": 132.6007411811449
+          },
+          {
+            "wacc": 0.11,
+            "g": 0.02,
+            "price": 143.06047704492852
+          },
+          {
+            "wacc": 0.11,
+            "g": 0.03,
+            "price": 156.13514687465803
+          },
+          {
+            "wacc": 0.12,
+            "g": 0,
+            "price": 113.12584730777317
+          },
+          {
+            "wacc": 0.12,
+            "g": 0.01,
+            "price": 120.00617495601632
+          },
+          {
+            "wacc": 0.12,
+            "g": 0.02,
+            "price": 128.2625681339081
+          },
+          {
+            "wacc": 0.12,
+            "g": 0.03,
+            "price": 138.3537153513314
+          }
+        ],
+        "Central": [
+          {
+            "wacc": 0.08,
+            "g": 0,
+            "price": 253.23882760392888
+          },
+          {
+            "wacc": 0.08,
+            "g": 0.01,
+            "price": 281.5405300931807
+          },
+          {
+            "wacc": 0.08,
+            "g": 0.02,
+            "price": 319.2761334121832
+          },
+          {
+            "wacc": 0.08,
+            "g": 0.03,
+            "price": 372.10597805878655
+          },
+          {
+            "wacc": 0.09,
+            "g": 0,
+            "price": 223.37619594444072
+          },
+          {
+            "wacc": 0.09,
+            "g": 0.01,
+            "price": 244.59188404536314
+          },
+          {
+            "wacc": 0.09,
+            "g": 0.02,
+            "price": 271.8691973179777
+          },
+          {
+            "wacc": 0.09,
+            "g": 0.03,
+            "price": 308.23894834813046
+          },
+          {
+            "wacc": 0.1,
+            "g": 0,
+            "price": 199.5004000740038
+          },
+          {
+            "wacc": 0.1,
+            "g": 0.01,
+            "price": 215.8641321506422
+          },
+          {
+            "wacc": 0.1,
+            "g": 0.02,
+            "price": 236.31879724644028
+          },
+          {
+            "wacc": 0.1,
+            "g": 0.03,
+            "price": 262.61765236960923
+          },
+          {
+            "wacc": 0.11,
+            "g": 0,
+            "price": 179.97804609344516
+          },
+          {
+            "wacc": 0.11,
+            "g": 0.01,
+            "price": 192.89056617517525
+          },
+          {
+            "wacc": 0.11,
+            "g": 0.02,
+            "price": 208.6725351639564
+          },
+          {
+            "wacc": 0.11,
+            "g": 0.03,
+            "price": 228.3999963999329
+          },
+          {
+            "wacc": 0.12,
+            "g": 0,
+            "price": 163.72023716593011
+          },
+          {
+            "wacc": 0.12,
+            "g": 0.01,
+            "price": 174.1014856975683
+          },
+          {
+            "wacc": 0.12,
+            "g": 0.02,
+            "price": 186.55898393553417
+          },
+          {
+            "wacc": 0.12,
+            "g": 0.03,
+            "price": 201.78481511527025
+          }
+        ],
+        "Bull": [
+          {
+            "wacc": 0.08,
+            "g": 0,
+            "price": 291.67260514021694
+          },
+          {
+            "wacc": 0.08,
+            "g": 0.01,
+            "price": 324.973372660642
+          },
+          {
+            "wacc": 0.08,
+            "g": 0.02,
+            "price": 369.3743960212087
+          },
+          {
+            "wacc": 0.08,
+            "g": 0.03,
+            "price": 431.535828726002
+          },
+          {
+            "wacc": 0.09,
+            "g": 0,
+            "price": 256.68145281676226
+          },
+          {
+            "wacc": 0.09,
+            "g": 0.01,
+            "price": 281.64456934669454
+          },
+          {
+            "wacc": 0.09,
+            "g": 0.02,
+            "price": 313.7400048851788
+          },
+          {
+            "wacc": 0.09,
+            "g": 0.03,
+            "price": 356.53391893649115
+          },
+          {
+            "wacc": 0.1,
+            "g": 0,
+            "price": 228.7301427564782
+          },
+          {
+            "wacc": 0.1,
+            "g": 0.01,
+            "price": 247.98427907063117
+          },
+          {
+            "wacc": 0.1,
+            "g": 0.02,
+            "price": 272.0519494633225
+          },
+          {
+            "wacc": 0.1,
+            "g": 0.03,
+            "price": 302.99609711106837
+          },
+          {
+            "wacc": 0.11,
+            "g": 0,
+            "price": 205.89695434596644
+          },
+          {
+            "wacc": 0.11,
+            "g": 0.01,
+            "price": 221.09027458907946
+          },
+          {
+            "wacc": 0.11,
+            "g": 0.02,
+            "price": 239.659888219551
+          },
+          {
+            "wacc": 0.11,
+            "g": 0.03,
+            "price": 262.8719052576403
+          },
+          {
+            "wacc": 0.12,
+            "g": 0,
+            "price": 186.90083138698458
+          },
+          {
+            "wacc": 0.12,
+            "g": 0.01,
+            "price": 199.1157694832043
+          },
+          {
+            "wacc": 0.12,
+            "g": 0.02,
+            "price": 213.77369519866798
+          },
+          {
+            "wacc": 0.12,
+            "g": 0.03,
+            "price": 231.6889377397902
+          }
+        ],
+        "Extraordinario": [
+          {
+            "wacc": 0.08,
+            "g": 0,
+            "price": 330.2693961226085
+          },
+          {
+            "wacc": 0.08,
+            "g": 0.01,
+            "price": 368.7735966632068
+          },
+          {
+            "wacc": 0.08,
+            "g": 0.02,
+            "price": 420.1125307173381
+          },
+          {
+            "wacc": 0.08,
+            "g": 0.03,
+            "price": 491.9870383931217
+          },
+          {
+            "wacc": 0.09,
+            "g": 0,
+            "price": 289.97123850325545
+          },
+          {
+            "wacc": 0.09,
+            "g": 0.01,
+            "price": 318.8349829919461
+          },
+          {
+            "wacc": 0.09,
+            "g": 0.02,
+            "price": 355.9455116202627
+          },
+          {
+            "wacc": 0.09,
+            "g": 0.03,
+            "price": 405.426216458018
+          },
+          {
+            "wacc": 0.1,
+            "g": 0,
+            "price": 257.80787367544065
+          },
+          {
+            "wacc": 0.1,
+            "g": 0.01,
+            "price": 280.07057754319527
+          },
+          {
+            "wacc": 0.1,
+            "g": 0.02,
+            "price": 307.8989573778887
+          },
+          {
+            "wacc": 0.1,
+            "g": 0.03,
+            "price": 343.6783028796372
+          },
+          {
+            "wacc": 0.11,
+            "g": 0,
+            "price": 231.55751818723974
+          },
+          {
+            "wacc": 0.11,
+            "g": 0.01,
+            "price": 249.12488053585656
+          },
+          {
+            "wacc": 0.11,
+            "g": 0.02,
+            "price": 270.59610118416606
+          },
+          {
+            "wacc": 0.11,
+            "g": 0.03,
+            "price": 297.4351269945529
+          },
+          {
+            "wacc": 0.12,
+            "g": 0,
+            "price": 209.73914894073167
+          },
+          {
+            "wacc": 0.12,
+            "g": 0.01,
+            "price": 223.8627401089942
+          },
+          {
+            "wacc": 0.12,
+            "g": 0.02,
+            "price": 240.81104951090924
+          },
+          {
+            "wacc": 0.12,
+            "g": 0.03,
+            "price": 261.5256498910276
+          }
+        ]
+      },
+      "cash": {
+        "Bear": [
+          171.7272031179157,
+          102.0304354859326
+        ],
+        "Central": [
+          318.0645277402806,
+          283.3248187971292
+        ],
+        "Bull": [
+          488.5046696955468,
+          459.76917920749764
+        ],
+        "Extraordinario": [
+          686.7819296348708,
+          657.770412288427
+        ]
+      }
+    },
+    "refs": [
+      "MODEL",
+      "DATA"
+    ],
+    "note": "Datos para sensibilidad; visual de rejilla/tornado pendiente.",
+    "status": "data_prepared_render_pending"
+  }
+}
