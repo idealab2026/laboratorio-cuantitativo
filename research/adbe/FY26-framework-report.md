@@ -18,7 +18,7 @@ ROIC y capitalización son aproximaciones; la cotización y el balance no compar
 | FCF de caja (CFO − CapEx) | 10.218 | MUSD | FY26 | [E26] [F6] |
 | Caja e inversión CP | 5947 | MUSD | 27/11/26 | [E26] |
 | Deuda financiera contable | 6092 | MUSD | 27/11/26 | [E26] |
-| ROIC proxy incl. goodwill | 62,47 % | % | FY26 | [F5] [E26]; NOPAT 22%, capital equity+deuda neta |
+| ROIC proxy incl. goodwill | 62,47 % | % | FY26 | [F5] [E26]; NOPAT con impuesto normalizado 22%, capital equity+deuda neta |
 | Acciones medias diluidas | 399 | M | FY26 | [E26] |
 | Acciones puntuales aproximadas | 384,09 | M | 27/11/26 | [F5] [R26]; 413 × 0,93, no dato exacto |
 | Precio | 208,10 | USD | 09/12/26 | [P3] |
@@ -40,7 +40,7 @@ Mismo resultado que 9.8–9.9. Candidato sin ratificación.
 Fuentes: [MODEL] [DATA] [P3].
 
 ### Conclusión preliminar
-ESPERAR — el caso central no alcanza el umbral MIDAS del 15% al cierre de referencia. La desaceleración de la creatividad y la asignación de capital son determinantes. Ni la caída pasada ni un múltiplo histórico elevado constituyen margen de seguridad. [MODEL]
+ESPERAR — el caso central no alcanza el umbral MIDAS del 15% al cierre de referencia. La desaceleración de la creatividad y la asignación de capital son determinantes. El DCF central a WACC 10% (236,32 USD) baja a 214,27 USD con el CAPM provisional (10,78%), un 2,97% por encima de 208,10 USD. Ni la caída pasada ni un múltiplo histórico elevado constituyen margen de seguridad. [MODEL] [TTM] [P3]
 
 2. DESCRIPCIÓN Y MODELO DE NEGOCIO
 ### Diagrama Sankey del modelo de negocio
@@ -1627,7 +1627,7 @@ Fuentes: [E26] [F6] [R26].
 Adobe es una franquicia con ingresos recurrentes, capacidades de producción y caja real. Sin embargo, la erosión por tarea, el aumento de coste de suscripciones y el cambio directivo impiden inferir un moat inalterado. La prueba económica es mantener precio, retención y caja por acción después de reinversión.
 
 ### Evaluación de la oportunidad bursátil
-Candidato central 318,06 USD en 2031, CAGR 8,86 %, P15 158,13 USD; DCF presente 236,32 USD. El DCF supera la referencia pero no garantiza el umbral MIDAS. La reducción aproximada de acciones y la renovación de autorización son supuestos decisivos. Bear 171,73 USD no es suelo; estrés sin crédito de excedentes 102,03 USD. [MODEL] [P3]
+Candidato central 318,06 USD en 2031, CAGR 8,86 %, P15 158,13 USD; DCF presente 236,32 USD con WACC 10%; sensibilidad CAPM 214,27 USD con WACC 10,78% y 211,42 USD con estrés 10,89%. No se ratifican estos WACC ni se modifica el modelo. El descuento frente a pares y la pequeña holgura del DCF bajo CAPM no acreditan el margen de seguridad exigido. La reducción aproximada de acciones y la renovación de autorización son supuestos decisivos. Bear 171,73 USD no es suelo; estrés sin crédito de excedentes 102,03 USD. [MODEL] [P3]
 
 ### Conclusión definitiva
 ESPERAR — CANDIDATO NO RATIFICADO. No elevar el caso central para acomodar la rentabilidad deseada. No sustituir la valoración oficial hasta verificar documentación, supuestos, trazabilidad y revisión independiente de las cinco puertas. No es recomendación personalizada.

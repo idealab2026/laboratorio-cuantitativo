@@ -14,3 +14,5 @@ Corte: 10/12/2026. Candidato ADBE v2.0-candidate.2 / framework 2026-12-08.3.
 - Los resultados de valoración no se alteran: ampliación de evidencia, no recalibración del modelo.
 - Actualización: {"partial":48,"prepared":21}; {"data_prepared_render_pending":30}. No equivalen a puertas ratificadas.
 - TTM, ROIC, CAPM, DCF de sensibilidad y remuneración histórica reconciliados. No se altera el candidato de valoración.
+
+- Conclusiones ejecutiva y final alineadas con sensibilidad CAPM; valoración candidata intacta. Revisión propia, no independiente.
