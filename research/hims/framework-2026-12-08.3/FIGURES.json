@@ -1,7 +1,7 @@
 {
   "schema": "MIDAS_figure_assets_v1",
   "ticker": "HIMS",
-  "framework_version": "2026-12-08.3",
+  "framework_version": "2026-12-11.1",
   "editorial_version": "2026-12-08.1",
   "source": "HIMS-review.html original SVG panels; root dimensions and accessible title normalized, data unchanged; duplicate XML attributes removed (last explicit style retained), data unchanged",
   "families": [
@@ -675,5 +675,5 @@
       "note": "OLS móvil con 36 observaciones mensuales y BIL proxy. Ventanas solapadas, alfa anualizado aritmético; no señales independientes ni prueba de estabilidad."
     }
   ],
-  "framework_extension": "2026-12-11.1 §9.4 (PR #261); no gate reset"
+  "framework_extension": "2026-12-11.1 §9.4; PR #261 merged; no gate reset. See MIGRATION.editorial.sales_market_extension for exact SVG namespace normalization."
 }
