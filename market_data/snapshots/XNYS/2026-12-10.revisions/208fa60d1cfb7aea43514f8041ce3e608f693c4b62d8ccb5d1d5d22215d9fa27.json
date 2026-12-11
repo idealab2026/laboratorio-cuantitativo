@@ -1,0 +1,50 @@
+{
+  "bars": {
+    "LII": {
+      "close": 354.54998779296875,
+      "date": "2026-12-10",
+      "dividend": 0.0,
+      "high": 363.0,
+      "low": 353.07000732421875,
+      "open": 362.989990234375,
+      "provider_symbol": "LII",
+      "split": 0.0,
+      "volume": 580200.0
+    },
+    "MOH": {
+      "close": 211.64999389648438,
+      "date": "2026-12-10",
+      "dividend": 0.0,
+      "high": 219.88999938964844,
+      "low": 209.50999450683594,
+      "open": 219.0500030517578,
+      "provider_symbol": "MOH",
+      "split": 0.0,
+      "volume": 436500.0
+    },
+    "NVR": {
+      "close": 5353.89013671875,
+      "date": "2026-12-10",
+      "dividend": 0.0,
+      "high": 5499.35009765625,
+      "low": 5280.009765625,
+      "open": 5498.0,
+      "provider_symbol": "NVR",
+      "split": 0.0,
+      "volume": 39400.0
+    }
+  },
+  "base_sha256": "995fd29303f7f14ee7b4feb3b6bc4272ec29ed0f16983d8c5540486470a7bf58",
+  "captured_at_utc": "2026-12-11T03:37:13+00:00",
+  "parent_sha256": "8915e93dfebbc716fe46199fdbb24f74975b694eb44d4690e608c5cfc68f0d8d",
+  "schema": "midas.xnys_missing_revision.v1",
+  "session": "2026-12-10",
+  "sha256": "208fa60d1cfb7aea43514f8041ce3e608f693c4b62d8ccb5d1d5d22215d9fa27",
+  "source": {
+    "actions": true,
+    "auto_adjust": false,
+    "client": "yfinance",
+    "interval": "1d",
+    "vendor": "Yahoo Finance"
+  }
+}
