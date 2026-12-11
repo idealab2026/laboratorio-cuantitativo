@@ -1972,6 +1972,75 @@ MUSD y millones de acciones. Saldos y flujos extraídos de los cuadros anuales Q
 
 ### 9.4. Análisis histórico de múltiplos
 
+#### Ventas LTM, cotización y múltiplos: lectura conjunta
+
+Extensión metodológica solicitada para 9.4 (familias sales_price_indexed, sales_multiple_overlay y sales_market_history del marco candidato 2026-12-11.1). Se incorporan sin reiniciar puertas ni recalibrar QA11. Base: 23/02/2022, cierre posterior a resultados FY2021; 20 observaciones trimestrales hasta 10/11/2026 y una referencia adicional 04/12/2026. La primera reacción de Q3 2021 no se ha verificado con suficiente precisión: no se imputa. La referencia adicional no se incorpora al cálculo de los estadísticos históricos.
+
+Las ventas LTM son los cuatro últimos trimestres publicados; Q4 = FY menos Q1–Q3. El precio es el cierre de la primera sesión posterior a la divulgación; la capitalización utiliza acciones A+V de la portada del 10-K/10-Q, ambas con derechos económicos equivalentes, no las acciones medias diluidas ni el recuento actual aplicado retroactivamente. Importes y acciones en millones, precio en USD por acción; múltiplos en veces. EV = capitalización + principal financiero − caja no restringida − AFS a corto y largo plazo. Proxy financiero homogéneo: excluye arrendamientos y obligaciones no financieras por adquisiciones. A fecha de referencia se mantiene el balance y recuento de Q3 ya publicado. Los cierres históricos proceden de CoinCodex (Price 1 Day After); las tres últimas reacciones se contrastaron con series diarias secundarias. La reconciliación independiente de cierres anteriores, ajustes por splits y vintage exacto de los primeros trimestres sigue pendiente; no es una serie certificada por NYSE ni de rentabilidad total.
+
+#### Ventas LTM frente al precio (base común 0 %)
+
+Barras: crecimiento acumulado de ventas LTM; línea: variación del precio, misma base 0 %. Cierres posresultados; última referencia sombreada. No es rentabilidad total.
+
+![Ventas LTM frente al precio (base común 0 %)](figures/sales_price_indexed.svg)
+
+#### Ventas LTM y múltiplos P/S y EV/ventas
+
+Barras: ventas LTM en MUSD; líneas: EV/ventas y P/S en veces, eje derecho. EV financiero proxy; última referencia sombreada.
+
+![Ventas LTM y múltiplos P/S y EV/ventas](figures/sales_multiple_overlay.svg)
+
+Desde el inicio hasta la referencia, las ventas aumentan 955,4 % y el precio 213,1 %, con CAGR 63,8 % y 27,0 % respectivamente; las acciones aumentan 14,3 %. La identidad precio final/inicial = factor de ventas × factor P/S × acciones iniciales/finales separa crecimiento, contracción y dilución. Entre el máximo de precio de la muestra (05/08/2025: 55,52 USD, no máximo intradía ni máximo histórico absoluto) y la referencia, ventas LTM 42,5 %, precio -73,2 %, P/S -80,5 % y EV/ventas -76,4 %.
+
+#### Serie histórica trimestral de ventas, precio y múltiplos
+
+| Período fiscal | Fecha de publicación | Fecha de mercado | Ventas LTM | Precio ajustado por splits | Acciones compatibles | Capitalización | EV | P/S LTM | EV/ventas LTM | Ventas indexadas | Precio indexado | Fuente y ajuste |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2021Q4 | 22/02/2022 | 23/02/2022 | 271,878 | 4,75 | 205,072965 | 974,097 | 726,823 | 3,58 | 2,67 | 0,0 % | 0,0 % | SEC FY2021 + P1; A+V, portada 18/02/2022 |
+| 2022Q1 | 09/05/2022 | 10/05/2022 | 320,878 | 3,47 | 206,062775 | 715,038 | 511,985 | 2,23 | 1,60 | 18,0 % | -26,9 % | SEC FY2022_Q1 + P1; A+V, portada 06/05/2022 |
+| 2022Q2 | 08/08/2022 | 09/08/2022 | 373,749 | 6,33 | 207,136400 | 1311,173 | 1116,196 | 3,51 | 2,99 | 37,5 % | 33,3 % | SEC FY2022_Q2 + P1; A+V, portada 05/08/2022 |
+| 2022Q3 | 07/11/2022 | 08/11/2022 | 444,412 | 5,53 | 207,738692 | 1148,795 | 950,404 | 2,58 | 2,14 | 63,5 % | 16,4 % | SEC FY2022_Q3 + P1; A+V, portada 04/11/2022 |
+| 2022Q4 | 27/02/2023 | 28/02/2023 | 526,916 | 11,27 | 208,460314 | 2349,348 | 2169,723 | 4,46 | 4,12 | 93,8 % | 137,3 % | SEC FY2022 + P1; A+V, portada 24/02/2023 |
+| 2023Q1 | 08/05/2023 | 09/05/2023 | 616,372 | 10,65 | 209,319064 | 2229,248 | 2044,855 | 3,62 | 3,32 | 126,7 % | 124,2 % | SEC FY2023_Q1 + P1; A+V, portada 05/05/2023 |
+| 2023Q2 | 07/08/2023 | 08/08/2023 | 710,721 | 7,44 | 211,022716 | 1570,009 | 1376,867 | 2,21 | 1,94 | 161,4 % | 56,6 % | SEC FY2023_Q2 + P1; A+V, portada 04/08/2023 |
+| 2023Q3 | 06/11/2023 | 07/11/2023 | 792,584 | 6,97 | 211,993508 | 1477,595 | 1265,098 | 1,86 | 1,60 | 191,5 % | 46,7 % | SEC FY2023_Q3 + P1; A+V, portada 03/11/2023 |
+| 2023Q4 | 26/02/2024 | 27/02/2024 | 872,000 | 13,43 | 214,250313 | 2877,382 | 2656,401 | 3,30 | 3,05 | 220,7 % | 182,7 % | SEC FY2023 + P1; A+V, portada 23/02/2024 |
+| 2024Q1 | 06/05/2024 | 07/05/2024 | 959,401 | 12,35 | 214,786086 | 2652,608 | 2449,016 | 2,76 | 2,55 | 252,9 % | 160,0 % | SEC FY2024_Q1 + P1; A+V, portada 03/05/2024 |
+| 2024Q2 | 05/08/2024 | 06/08/2024 | 1067,137 | 16,88 | 217,079873 | 3664,308 | 3437,016 | 3,43 | 3,22 | 292,5 % | 255,4 % | SEC FY2024_Q2 + P1; A+V, portada 02/08/2024 |
+| 2024Q3 | 04/11/2024 | 05/11/2024 | 1241,994 | 20,64 | 218,479114 | 4509,409 | 4255,338 | 3,63 | 3,43 | 356,8 % | 334,5 % | SEC FY2024_Q3 + P1; A+V, portada 01/11/2024 |
+| 2024Q4 | 24/02/2025 | 25/02/2025 | 1476,514 | 39,86 | 222,165572 | 8855,520 | 8555,269 | 6,00 | 5,79 | 443,1 % | 739,2 % | SEC FY2024 + P1; A+V, portada 21/02/2025 |
+| 2025Q1 | 05/05/2025 | 06/05/2025 | 1784,353 | 49,47 | 223,831522 | 11072,945 | 10750,274 | 6,21 | 6,02 | 556,3 % | 941,5 % | SEC FY2025_Q1 + P1; A+V, portada 02/05/2025 |
+| 2025Q2 | 04/08/2025 | 05/08/2025 | 2013,538 | 55,52 | 226,019581 | 12548,607 | 12403,992 | 6,23 | 6,16 | 640,6 % | 1068,8 % | SEC FY2025_Q2 + P1; A+V, portada 01/08/2025 |
+| 2025Q3 | 03/11/2025 | 04/11/2025 | 2210,958 | 42,79 | 227,648514 | 9741,080 | 9672,996 | 4,41 | 4,38 | 713,2 % | 800,8 % | SEC FY2025_Q3 + P1; A+V, portada 31/10/2025 |
+| 2025Q4 | 23/02/2026 | 24/02/2026 | 2347,637 | 15,46 | 227,938766 | 3523,933 | 3595,178 | 1,50 | 1,53 | 763,5 % | 225,5 % | SEC FY2025 + P1; A+V, portada 20/02/2026 |
+| 2026Q1 | 11/05/2026 | 12/05/2026 | 2369,731 | 25,03 | 231,457695 | 5793,386 | 6042,511 | 2,44 | 2,55 | 771,6 % | 426,9 % | SEC FY2026_Q1 + P1; A+V, portada 08/05/2026 |
+| 2026Q2 | 10/08/2026 | 11/08/2026 | 2578,112 | 30,51 | 233,313413 | 7118,392 | 7679,844 | 2,76 | 2,98 | 848,3 % | 542,3 % | SEC FY2026_Q2 + P1; A+V, portada 07/08/2026 |
+| 2026Q3 | 09/11/2026 | 10/11/2026 | 2869,509 | 19,13 | 234,412422 | 4484,310 | 5174,589 | 1,56 | 1,80 | 955,4 % | 302,7 % | SEC FY2026_Q3 + P1; A+V, portada 06/11/2026 |
+| Referencia (2026Q3) | 09/11/2026 | 04/12/2026 | 2869,509 | 14,87 | 234,412422 | 3485,713 | 4175,992 | 1,21 | 1,46 | 955,4 % | 213,1 % | SEC Q3 + P2; balance/acciones congelados |
+
+#### Distribución de múltiplos observados
+
+| Múltiplo | n | Mínimo | Mediana | Media | Máximo | Desv. muestral | Ref. 04/12/26 | Ref. vs mediana |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| P/S | 20 | 1,50 | 3,37 | 3,41 | 6,23 | 1,44 | 1,21 | -63,9 % |
+| EV/ventas | 20 | 1,53 | 2,98 | 3,19 | 6,16 | 1,44 | 1,46 | -51,2 % |
+
+El P/S de referencia es 1,21x y el EV/ventas 1,46x, por debajo de las medianas de la muestra (3,37x y 2,98x). La compresión de múltiplos es real dentro de esta reconstrucción, pero no demuestra infravaloración: la rentabilidad, la calidad de ingresos, la deuda y el número de acciones determinan qué parte de las ventas llega al accionista. El histórico no es una distribución estacionaria; no se presupone reversión a la media.
+
+#### Traslación a los escenarios existentes
+
+| Escenario 2031 | Ventas | Margen EBIT | EV/ventas IDC | P/S ordinarias | EV/ventas DCF control | Precio IDC | Factor ventas | Factor P/S | Factor acciones | Factor precio |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Bear | 3770,468 | 4,0 % | 0,29 | 0,16 | 0,31 | 1,54 | 1,3140 | 0,1335 | 0,5893 | 0,1034 |
+| Base | 6036,500 | 8,0 % | 0,86 | 0,65 | 0,63 | 13,77 | 2,1037 | 0,5388 | 0,8168 | 0,9257 |
+| Bull | 8637,047 | 13,0 % | 1,53 | 1,44 | 1,08 | 46,43 | 3,0099 | 1,1818 | 0,8779 | 3,1227 |
+
+Aplicación a la valoración: EV/ventas implícito = IDC terminal × múltiplo IDC / ventas terminales; P/S ordinarias = precio de salida × acciones ordinarias modeladas / ventas terminales. El control DCF usa el EV del pack CONTROL integrado de G04, dividido por ventas terminales del mismo escenario. En el central, a pesar de multiplicar las ventas LTM por 2,10 y recuperar margen EBIT del 8 %, el EV/ventas IDC implícito es 0,86x (-41,0 % frente al proxy actual); el DCF control implica 0,63x. El alcista recupera margen EBIT del 13 % y supone 1,53x en IDC; el bajista 0,29x. Los múltiplos de ventas son consecuencias de los flujos y capital modelados, no anclas sustitutivas. La comparación EV no es exacta: el puente terminal preserva una reserva de liquidez y derechos de opciones/convertible según QA11; el EV histórico resta toda la liquidez financiera. No se vuelve a restar la dilución ya incorporada en acciones y derechos.
+
+Conclusión incremental: este contraste refuerza el interés de estudiar la recuperación de márgenes y la asignación de capital, pero no cambia por sí solo el escenario central, alcista o bajista, ni la conclusión vigente. Se mantiene la revisión adversarial G04 y se somete únicamente esta extensión a las comprobaciones pertinentes de la revisión en curso.
+
+Datos exactos, fórmulas, fuentes primarias por fila, fechas y controles: [G04_SALES_MARKET_HISTORY_2026-12-11.json](G04_SALES_MARKET_HISTORY_2026-12-11.json). Precios: [CoinCodex — resultados HIMS](https://coincodex.com/stock/HIMS/earnings); referencia [Nasdaq — histórico HIMS](https://www.nasdaq.com/market-activity/stocks/hims/historical). Contraste DCF: [G04 integrado](G04_INTEGRATED_DCF_REINVESTMENT_STRESS_2026-12-11.json).
+
 Historia y comparables: dos observaciones no definen una normalidad
 
 Se mantienen los cinco ejercicios 2021-2025. Los tres primeros no ofrecen un denominador normalizado positivo apto para múltiplos; se registran como no significativos, sin retirarlos del historial. Los ratios normalizados positivos de 2024 y 2025 son 45,33 y 51,39 veces: media y mediana 48,36, desviación típica muestral 4,29; cuartiles 46,84 y 49,87. Las anclas media menos/igual/más una desviación son 44,07/48,36/52,65. No son intervalos de confianza, probabilidades ni una serie robusta de diez años. Serie y fórmulas [MODEL]
