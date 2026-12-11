@@ -42,7 +42,8 @@
     "2026-12-04": 106146.64509988886,
     "2026-12-07": 105908.67787384408,
     "2026-12-08": 105917.61754133184,
-    "2026-12-09": 105875.34850259087
+    "2026-12-09": 105875.34850259087,
+    "2026-12-10": 102889.64852562809
   },
   "equity_provenance": {
     "2026-10-29": {
@@ -113,6 +114,16 @@
         "snapshot_sha256": "21efcc64c95f776e06fa97723ac0099a02f58bdedad636735ea1bff70290bed7"
       },
       "recorded_at_utc": "2026-12-10T16:29:43+00:00",
+      "trades_executed": 0
+    },
+    "2026-12-10": {
+      "kind": "inactive_holding_mark_only",
+      "quote_identity": {
+        "effective_sha256": "208fa60d1cfb7aea43514f8041ce3e608f693c4b62d8ccb5d1d5d22215d9fa27",
+        "session": "2026-12-10",
+        "snapshot_sha256": "995fd29303f7f14ee7b4feb3b6bc4272ec29ed0f16983d8c5540486470a7bf58"
+      },
+      "recorded_at_utc": "2026-12-11T13:11:50+00:00",
       "trades_executed": 0
     }
   },
@@ -222,16 +233,17 @@
     "2026-11-03",
     "2026-12-01",
     "2026-12-02",
-    "2026-12-09"
+    "2026-12-09",
+    "2026-12-10"
   ],
   "initial_capital": 100000.0,
-  "last_session": "2026-12-09",
+  "last_session": "2026-12-10",
   "model": "next_open_raw_ohlc_v1",
   "outage_control": {
     "first_trading_session": "2026-12-11",
     "policy": "retain_holdings_no_outage_fills_resume_at_future_open",
-    "previous_last_session": "2026-12-08",
-    "registered_at_utc": "2026-12-10T16:29:43+00:00"
+    "previous_last_session": "2026-12-09",
+    "registered_at_utc": "2026-12-11T13:11:50+00:00"
   },
   "outage_events": [
     {
@@ -356,6 +368,50 @@
       "recorded_at_utc": "2026-12-10T16:29:43+00:00",
       "sessions": [
         "2026-12-09"
+      ],
+      "type": "outage_valuations_reconciled_no_trades"
+    },
+    {
+      "date": "2026-12-10",
+      "type": "unexecuted_during_outage",
+      "ticker": "PRU",
+      "trigger": "stop",
+      "stop": 110.89365886999616,
+      "target": 135.60780985750134,
+      "low": 108.68000030517578,
+      "high": 117.02999877929688,
+      "quote_identity": {
+        "effective_sha256": "208fa60d1cfb7aea43514f8041ce3e608f693c4b62d8ccb5d1d5d22215d9fa27",
+        "session": "2026-12-10",
+        "snapshot_sha256": "995fd29303f7f14ee7b4feb3b6bc4272ec29ed0f16983d8c5540486470a7bf58"
+      },
+      "recorded_at_utc": "2026-12-11T13:11:50+00:00"
+    },
+    {
+      "date": "2026-12-10",
+      "type": "unexecuted_during_outage",
+      "ticker": "ROL",
+      "trigger": "stop",
+      "stop": 36.32625429326732,
+      "target": 44.52450768768812,
+      "low": 35.46500015258789,
+      "high": 37.224998474121094,
+      "quote_identity": {
+        "effective_sha256": "208fa60d1cfb7aea43514f8041ce3e608f693c4b62d8ccb5d1d5d22215d9fa27",
+        "session": "2026-12-10",
+        "snapshot_sha256": "995fd29303f7f14ee7b4feb3b6bc4272ec29ed0f16983d8c5540486470a7bf58"
+      },
+      "recorded_at_utc": "2026-12-11T13:11:50+00:00"
+    },
+    {
+      "date": "2026-12-10",
+      "expired_unfilled_orders": {
+        "buys": {},
+        "sells": []
+      },
+      "recorded_at_utc": "2026-12-11T13:11:50+00:00",
+      "sessions": [
+        "2026-12-10"
       ],
       "type": "outage_valuations_reconciled_no_trades"
     }
