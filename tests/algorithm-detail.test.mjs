@@ -1535,3 +1535,48 @@ test("Deferred weekly archive is excluded from active signals and terminal witho
  assert.match(source,/first:19,last:27/);
  assert.match(source,/Archivo · liquidación diferida retirada/);
 });
+
+
+test("Every chart marker exposes its actual number immediately on hover, tap and keyboard",async()=>{
+ const {nearestAuditPoint,installAuditChartInteraction,renderAuditPriceChart}=await import("../src/operations-audit.mjs");
+ const points=[{x:100,y:120,kind:"close"},{x:120,y:121,kind:"buy"}];
+ assert.equal(nearestAuditPoint(points,105,120),points[0]);
+ assert.equal(nearestAuditPoint(points,119,121),points[1]);
+ assert.equal(nearestAuditPoint(points,300,120),null,"Never fabricate a value in a gap");
+ const same=[points[0],{...points[0],kind:"sell"}];
+ assert.equal(nearestAuditPoint(same,100,120),same[1],"An exactly coincident trade wins pointer selection");
+ const html=renderAuditPriceChart({currency:"USD",prices:{ABT:[
+   {date:"2026-11-09",price:110.51000213623047},{date:"2026-11-10",price:110.46}
+ ]},sessions:[{date:"2026-10-15",actions:[{ticker:"ABT",side:"buy",price:105.0525}]}]},"ABT");
+ assert.equal((html.match(/data-audit-point="1"/g)||[]).length,3);
+ assert.match(html,/data-audit-price="110\.51000213623047"/);
+ assert.match(html,/data-audit-tooltip visibility="hidden"/);
+ assert.match(html,/data-audit-readout-value/);
+ // Exercise the real event callbacks against a small SVG/DOM contract.
+ const node=(dataset={},attrs={})=>({dataset,attrs:{...attrs},textContent:"",
+  getAttribute(k){return this.attrs[k]??null},setAttribute(k,v){this.attrs[k]=String(v)},
+  removeAttribute(k){delete this.attrs[k]}});
+ const dots=[node({auditDate:"2026-11-09",auditKind:"close",auditLabel:"Cierre de mercado",auditPrice:"110.51000213623047"},{cx:"100",cy:"120"}),
+  node({auditDate:"2026-11-10",auditKind:"buy",auditLabel:"Compra",auditPrice:"105.0525"},{cx:"140",cy:"150"})];
+ const meta=node(),value=node(),ring=node(),box=node(),tipDate=node(),tipKind=node(),tipValue=node();
+ const tip=node({}, {visibility:"hidden"});tip.querySelector=k=>({"[data-audit-ring]":ring,
+  "[data-audit-tip-box]":box,"[data-audit-tip-date]":tipDate,"[data-audit-tip-kind]":tipKind,"[data-audit-tip-value]":tipValue}[k]);
+ const readout={querySelector:k=>k==="[data-audit-readout-meta]"?meta:value};
+ const svg={dataset:{auditCurrency:"USD"},querySelectorAll:()=>dots,
+  querySelector:k=>k==="[data-audit-tooltip]"?tip:dots.find(d=>d.attrs["data-selected"]==="true"),
+  closest:()=>({querySelector:()=>readout}),getScreenCTM:()=>({a:1,b:0,inverse:()=>({})}),
+  createSVGPoint:()=>({matrixTransform(){return {x:this.x,y:this.y}}})};
+ const listeners={};installAuditChartInteraction({addEventListener(k,v){listeners[k]=v}});
+ listeners.pointermove({type:"pointermove",pointerType:"mouse",target:{closest:()=>svg},clientX:100,clientY:120});
+ assert.equal(value.textContent,"110,51 USD");assert.equal(meta.textContent,"2026-11-09 · Cierre de mercado");
+ assert.equal(tip.attrs.visibility,"visible");assert.equal(tipValue.textContent,"110,51 USD");
+ assert.equal(value.title,"110.51000213623047");assert.equal(ring.attrs.cx,"100");
+ listeners.click({type:"click",target:{closest:()=>svg},clientX:140,clientY:150});
+ assert.equal(value.textContent,"105,053 USD");assert.equal(tipKind.textContent,"Compra");
+ const key=k=>listeners.keydown({key:k,target:{closest:()=>({querySelector:()=>svg})},preventDefault(){}});
+ key("ArrowLeft");assert.equal(value.textContent,"110,51 USD");
+ key("End");assert.equal(value.textContent,"105,053 USD");
+ key("Escape");assert.equal(tip.attrs.visibility,"hidden");assert.equal(value.textContent,"—");
+ const site=readFileSync(new URL("../src/site.mjs",import.meta.url),"utf8");
+ assert.match(site,/installAuditChartInteraction\(\$\("app"\)\)/);
+});
