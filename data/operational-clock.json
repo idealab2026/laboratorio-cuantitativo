@@ -1,32 +1,29 @@
 {
-  "checked_at_utc": "2026-12-11T14:34:18.294316Z",
+  "checked_at_utc": "2026-12-11T14:39:50.771381Z",
   "gs_lanes": {
     "GS-01": {
       "fills": 13,
-      "status": "settled_native_paper"
+      "status": "already_settled"
     },
     "GS-02": {
       "fills": 18,
-      "status": "settled_native_paper"
+      "status": "already_settled"
     },
     "GS-03": {
       "fills": 12,
-      "status": "settled_native_paper"
+      "status": "already_settled"
     },
     "GS-04": {
       "fills": 4,
-      "status": "settled_native_paper"
+      "status": "already_settled"
     },
     "GS-05": {
-      "fills": 0,
-      "missing": [
-        "EXPD"
-      ],
-      "status": "awaiting_fresh_quotes"
+      "fills": 14,
+      "status": "settled_native_paper"
     },
     "GS-SPY": {
       "fills": 1,
-      "status": "settled_native_paper"
+      "status": "already_settled"
     }
   },
   "lock_sha256": "329c105a195706f2217b473ba2eb09471606714313205c2882726f4d6d1f2a62",
@@ -37,15 +34,12 @@
   "previous_session": "2026-12-10",
   "quote_budget": {
     "hard_symbol_limit": 250,
-    "missing_symbols": [
-      "ERIE",
-      "EXPD"
-    ],
-    "observed_symbols": 99,
+    "missing_symbols": [],
+    "observed_symbols": 61,
     "omitted_algorithm_lanes": {},
-    "requested_symbols": 101
+    "requested_symbols": 61
   },
-  "run_id": 48789903770,
+  "run_id": 48804486143,
   "schema": "midas.operational_clock.v1",
   "session": "2026-12-11",
   "settlement": "native_forward_010_through_027_037_through_044",
@@ -147,7 +141,7 @@
           "recorded_at_utc": "2026-12-11T14:34:18.294316Z"
         }
       ],
-      "native_settlement": "settled_native_paper",
+      "native_settlement": "already_settled",
       "observed": 2,
       "opening_quote_isolation": {
         "checked_at_utc": "2026-12-11T14:34:18.294316Z",
@@ -234,7 +228,7 @@
           "recorded_at_utc": "2026-12-11T14:34:18.294316Z"
         }
       ],
-      "native_settlement": "settled_native_paper",
+      "native_settlement": "already_settled",
       "observed": 2,
       "opening_quote_isolation": {
         "checked_at_utc": "2026-12-11T14:34:18.294316Z",
@@ -515,7 +509,7 @@
           "ticker": "PRU"
         }
       ],
-      "native_settlement": "settled_native_paper",
+      "native_settlement": "no_execution_due",
       "observed": 0,
       "orders": [],
       "planned": 0,
