@@ -16,8 +16,9 @@ class OperationsAuditTests(unittest.TestCase):
         self.assertAlmostEqual(sell["price"]*sell["quantity"]-sell["fee"],trade["proceeds"],places=7)
         self.assertAlmostEqual(trade["proceeds"]-trade["entry_cost"],trade["net_pnl"]-trade["dividends"],places=7)
         # Unique open inventory also contains its actual capitalized entry fee.
-        pos=book["positions"]["ABT"]
-        abt=next(a for a in actions[pos["entry_date"]] if a["ticker"]=="ABT" and a["side"]=="buy")
+        pos={"entry_date":"2026-10-15","entry_price":100.0,"shares":10.0,"cost":1001.0}
+        fixture={"positions":{"ABT":pos},"events":[{"date":"2026-10-15","type":"buy","ticker":"ABT","shares":10.0}]}
+        abt=normalize_ledger(fixture,"classic_sp500_state/ledger.json")["2026-10-15"][0]
         self.assertAlmostEqual(abt["price"]*abt["quantity"]+abt["fee"],pos["cost"],places=7)
 
     def test_classic_fee_recovery_refuses_ambiguous_quantities(self):

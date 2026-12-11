@@ -259,8 +259,9 @@ def classic_execution_prices(ledger, *, fees=None):
         sale_rows=sells[(exit_day,ticker)]
         if (entry_counts[(entry,ticker)]==1 and exit_counts[(exit_day,ticker)]==1
                 and len(sale_rows)==1):
-            sale_qty=number(sale_rows[0].get("shares"))
-            if sale_qty is None or abs(sale_qty-qty)<1e-7:
+            raw_sale_qty=sale_rows[0].get("shares")
+            sale_qty=number(raw_sale_qty)
+            if raw_sale_qty is None or (sale_qty is not None and abs(sale_qty-qty)<1e-7):
                 buy_price=out[(entry,ticker,"buy")][0]
                 sale_price=out[(exit_day,ticker,"sell")][0]
                 remember_fee((entry,ticker,"buy"),qty,buy_price,cost-qty*buy_price)
@@ -358,7 +359,7 @@ def normalize_ledger(ledger, source):
                 if fee is None and recovered_fee and number(pr):
                     amount,verified_qty,verified_price=recovered_fee
                     if (abs(pr-verified_price)<=max(1e-8,verified_price*1e-9) and
-                            (number(qty) is None and action=="sell" or
+                            (qty is None and action=="sell" or
                              number(qty) is not None and abs(qty-verified_qty)<1e-7)):
                         fee=amount
                         if qty is None and action=="sell":qty=verified_qty
