@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-11T15:46:33.228555Z",
+  "checked_at_utc": "2026-12-11T16:11:24.468904Z",
   "gs_lanes": {
     "GS-01": {
       "fills": 13,
@@ -34,12 +34,15 @@
   "previous_session": "2026-12-10",
   "quote_budget": {
     "hard_symbol_limit": 250,
-    "missing_symbols": [],
-    "observed_symbols": 49,
+    "missing_symbols": [
+      "ERIE",
+      "EXPD"
+    ],
+    "observed_symbols": 47,
     "omitted_algorithm_lanes": {},
     "requested_symbols": 49
   },
-  "run_id": 48817035345,
+  "run_id": 48821720970,
   "schema": "midas.operational_clock.v1",
   "session": "2026-12-11",
   "settlement": "native_forward_010_through_027_037_through_044",
