@@ -212,6 +212,93 @@ function chartDataTable(model,currency){
     '</td><td>'+(p.price===null?"N/D":'<span title="'+esc(String(p.price))+'">'+esc(fullPrice(p.price))+'</span>')+'</td></tr>').join("")+
   '</tbody></table></div></details>';
 }
+// An explicit, immediate readout rather than the browser's delayed SVG title.
+// Hit testing uses only existing marker coordinates, never interpolated prices.
+export function nearestAuditPoint(points,x,y,radius=16){
+ let best=null,dist=radius*radius;
+ for(const p of points){
+  const dx=p.x-x,dy=p.y-y,d=dx*dx+dy*dy;
+  if(!Number.isFinite(d)||d>dist)continue;
+  if(d<dist||!best||best.kind==="close"&&p.kind!=="close"){
+   best=p;dist=d;
+  }
+ }
+ return best;
+}
+const auditPointKind=p=>p.kind==="modelled"?"Venta OHLC simulada":p.kind==="close"?"Cierre de mercado":priceName(p);
+function pointAttributes(p,label=auditPointKind(p)){
+ return ' data-audit-point="1" data-audit-kind="'+esc(p.kind)+'" data-audit-date="'+esc(p.date)+
+  '" data-audit-price="'+esc(p.price===null?"":String(p.price))+'" data-audit-label="'+esc(label)+'"';
+}
+function chartPoints(svg){
+ return [...svg.querySelectorAll("[data-audit-point]")].map(node=>({
+  node,x:Number(node.getAttribute("cx")),y:Number(node.getAttribute("cy")),
+  kind:node.dataset.auditKind,date:node.dataset.auditDate,
+  price:node.dataset.auditPrice===""?null:Number(node.dataset.auditPrice),label:node.dataset.auditLabel
+ })).filter(p=>Number.isFinite(p.x)&&Number.isFinite(p.y)&&day(p.date)&&(p.price===null||num(p.price)&&p.price>0))
+   .sort((a,b)=>a.date.localeCompare(b.date)||a.x-b.x||a.y-b.y);
+}
+function selectAuditPoint(svg,p){
+ const tip=svg.querySelector("[data-audit-tooltip]"),wrap=svg.closest(".audit-price-interactive");
+ const readout=wrap?.querySelector("[data-audit-readout]");
+ if(!tip||!readout)return;
+ const unit=svg.dataset.auditCurrency||"";
+ const value=p.price===null?"N/D":fmt(p.price)+(unit?" "+unit:"");
+ if(svg.querySelector('[data-audit-point][data-selected="true"]')===p.node)return;
+ svg.querySelector('[data-audit-point][data-selected="true"]')?.removeAttribute("data-selected");
+ p.node.setAttribute("data-selected","true");
+ readout.querySelector("[data-audit-readout-meta]").textContent=p.date+" · "+p.label;
+ const output=readout.querySelector("[data-audit-readout-value]");
+ output.textContent=value;output.title=p.price===null?"Precio no conservado":String(p.price);
+ const ring=tip.querySelector("[data-audit-ring]");
+ ring.setAttribute("cx",p.x);ring.setAttribute("cy",p.y);
+ const tx=Math.max(8,Math.min(AX.width-228,p.x+12));
+ const ty=p.y>=AX.top+67?p.y-65:Math.min(AX.height-68,p.y+12);
+ tip.querySelector("[data-audit-tip-box]").setAttribute("transform","translate("+tx+" "+ty+")");
+ tip.querySelector("[data-audit-tip-date]").textContent=p.date;
+ tip.querySelector("[data-audit-tip-kind]").textContent=p.label;
+ tip.querySelector("[data-audit-tip-value]").textContent=value;
+ tip.setAttribute("visibility","visible");
+}
+function clearAuditPoint(svg){
+ svg.querySelector('[data-audit-point][data-selected="true"]')?.removeAttribute("data-selected");
+ svg.querySelector("[data-audit-tooltip]")?.setAttribute("visibility","hidden");
+ const readout=svg.closest(".audit-price-interactive")?.querySelector("[data-audit-readout]");
+ if(readout){
+  readout.querySelector("[data-audit-readout-meta]").textContent="Selecciona un punto del gráfico";
+  const value=readout.querySelector("[data-audit-readout-value]");value.textContent="—";value.title="";
+ }
+}
+// Register once on the persistent app container. Ticker changes replace the
+// chart markup but do not require new listeners. Pointer, touch and keyboard
+// are all supported; the last inspected real observation stays in the readout.
+export function installAuditChartInteraction(root){
+ const locate=e=>e.target?.closest?.(".audit-price-chart");
+ const pointer=e=>{
+  const svg=locate(e);if(!svg)return;
+  if(e.type==="pointermove"&&e.pointerType==="touch")return;
+  const ctm=svg.getScreenCTM?.();if(!ctm)return;
+  const v=svg.createSVGPoint();v.x=e.clientX;v.y=e.clientY;
+  const q=v.matrixTransform(ctm.inverse()),points=chartPoints(svg);
+  const scale=Math.hypot(ctm.a,ctm.b)||1;
+  const hit=nearestAuditPoint(points,q.x,q.y,Math.min(25,Math.max(9,14/scale)));
+  if(hit)selectAuditPoint(svg,hit);
+ };
+ root.addEventListener("pointermove",pointer);
+ root.addEventListener("click",pointer);
+ root.addEventListener("keydown",e=>{
+  if(!["ArrowLeft","ArrowRight","Home","End","Escape"].includes(e.key))return;
+  const area=e.target?.closest?.(".audit-price-scroll");
+  const svg=area?.querySelector(".audit-price-chart");if(!svg)return;
+  e.preventDefault();
+  if(e.key==="Escape"){clearAuditPoint(svg);return;}
+  const points=chartPoints(svg);if(!points.length)return;
+  const current=points.findIndex(p=>p.node.getAttribute("data-selected")==="true");
+  const index=e.key==="Home"?0:e.key==="End"?points.length-1:e.key==="ArrowLeft"?
+   current<0?points.length-1:Math.max(0,current-1):Math.min(points.length-1,current+1);
+  selectAuditPoint(svg,points[index]);
+ });
+}
 export function renderAuditPriceChart(track,ticker){
  const m=buildAuditChartModel(track,ticker);
  if(!m.dates.length)return '<p class="audit-method-note">No existen ejecuciones o cierres con fecha para este activo.</p>';
@@ -230,7 +317,7 @@ export function renderAuditPriceChart(track,ticker){
  const dots=m.points.map(p=>{
   const cls=p.kind==="close"?"audit-close-dot":p.kind==="modelled"?"audit-modelled-dot":p.kind==="buy"?"audit-buy-dot":"audit-sell-dot";
   const guide=p.kind==="close"?"":'<line class="'+(p.kind==="buy"?"audit-buy-guide":"audit-sell-guide")+'" x1="'+n(p.x)+'" x2="'+n(p.x)+'" y1="'+n(p.y)+'" y2="'+AX.bottom+'"/>';
-  return guide+'<circle class="'+cls+'" cx="'+n(p.x)+'" cy="'+n(p.y)+'" r="'+(p.kind==="close"?3.5:6.5)+'" '+(p.kind==="modelled"?'fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="3 3"':"")+'><title>'+esc(rawTitle(p))+'</title></circle>';
+  return guide+'<circle class="'+cls+'" cx="'+n(p.x)+'" cy="'+n(p.y)+'" r="'+(p.kind==="close"?3.5:6.5)+'" '+(p.kind==="modelled"?'fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="3 3"':"")+pointAttributes(p)+'><title>'+esc(rawTitle(p))+'</title></circle>';
  }).join("");
  const labels=m.labels.map(p=>{
   const edge=p.y<p.pointY?p.y+4:p.y-13;
@@ -244,7 +331,7 @@ export function renderAuditPriceChart(track,ticker){
   const p=rows[0],cx=n(p.x),title=rows.map(r=>r.date+" · "+plotTitle(r)).join("; ");
   return '<g class="'+(rows.some(r=>r.kind==="corporate_action")?"audit-corporate-marker":"audit-undocumented-operation")+'">'+
    '<line class="audit-undocumented-guide" x1="'+cx+'" x2="'+cx+'" y1="'+(AX.rail-8)+'" y2="'+(AX.rail+8)+'"/>'+
-   '<circle class="audit-date-event" cx="'+cx+'" cy="'+AX.rail+'" r="5"><title>'+esc(title)+'</title></circle></g>';
+   '<circle class="audit-date-event" cx="'+cx+'" cy="'+AX.rail+'" r="5"'+pointAttributes({...p,price:null},rows.length===1?plotTitle(p):rows.length+" eventos sin precio")+'><title>'+esc(title)+'</title></circle></g>';
  }).join("");
  const gapNote=m.gaps.length?'<p class="audit-gap-summary">Sin cierres de mercado archivados en '+m.gaps.length+' '+(m.gaps.length===1?"intervalo":"intervalos")+' (sombreado). No se reconstruyen precios.</p>':"";
  const latest=m.quote.at(-1);
@@ -253,16 +340,24 @@ export function renderAuditPriceChart(track,ticker){
  const title=m.scale?"Fechas y precios de "+ticker+" con operaciones paper":"Operaciones con fecha y precio no conservado";
  return summary+gapNote+
   (!m.scale?'<p class="audit-method-note">Las operaciones tienen fecha, pero no un precio de ejecución o cierre conservado. Sus marcadores se sitúan únicamente sobre el eje temporal.</p>':"")+
-  '<div class="audit-price-scroll" tabindex="0" role="region" aria-label="Gráfico de precios y operaciones; desplazamiento horizontal si es necesario">'+
-  '<svg viewBox="0 0 920 320" class="audit-price-chart" role="img" aria-label="'+esc(title)+'">'+
+  '<div class="audit-price-interactive"><div class="audit-price-readout" data-audit-readout aria-live="polite" aria-atomic="true">'+
+   '<span data-audit-readout-meta>Selecciona un punto del gráfico</span><strong data-audit-readout-value>—</strong></div>'+
+  '<div class="audit-price-scroll" tabindex="0" role="region" aria-label="Gráfico de precios y operaciones. Pasa el ratón, pulsa un punto o usa las flechas para consultar su precio; Escape para limpiar.">'+
+  '<svg viewBox="0 0 920 320" class="audit-price-chart" role="img" data-audit-currency="'+currency+'" aria-label="'+esc(title)+'">'+
   '<title>'+esc(ticker)+' · precios, compras y ventas paper</title>'+
   (m.scale?'<text x="'+AX.right+'" y="24" text-anchor="end" class="audit-axis-label">Precio ('+currency+')</text>':"")+
   shade+grid+'<line class="audit-axis" x1="'+AX.left+'" x2="'+AX.right+'" y1="'+AX.bottom+'" y2="'+AX.bottom+'"/>'+
   lines+dots+labels+
   (m.events.length?'<line class="audit-event-rail" x1="'+AX.left+'" x2="'+AX.right+'" y1="'+AX.rail+'" y2="'+AX.rail+'"/>'+
-   '<text class="audit-axis-label" x="'+(AX.left-9)+'" y="'+(AX.rail+4)+'" text-anchor="end">Sin precio</text>':"")+rail+dates+'</svg></div>'+
+   '<text class="audit-axis-label" x="'+(AX.left-9)+'" y="'+(AX.rail+4)+'" text-anchor="end">Sin precio</text>':"")+rail+dates+
+  '<g class="audit-price-tooltip" data-audit-tooltip visibility="hidden" aria-hidden="true">'+
+   '<circle data-audit-ring class="audit-inspected-ring" cx="0" cy="0" r="9"/>'+
+   '<g data-audit-tip-box><rect width="220" height="62" rx="6" class="audit-tooltip-box"/>'+
+   '<text x="10" y="15" class="audit-tooltip-date" data-audit-tip-date></text>'+
+   '<text x="10" y="36" class="audit-tooltip-value" data-audit-tip-value></text>'+
+   '<text x="10" y="52" class="audit-tooltip-kind" data-audit-tip-kind></text></g></g></svg></div></div>'+
   '<div class="audit-legend"><span class="audit-legend-buy">● Compras registradas</span><span class="audit-legend-sell">● Ventas registradas</span><span class="audit-legend-close">◌ Ventas OHLC simuladas (no observadas)</span><span class="audit-legend-close">● Precio de cierre de mercado (no es una operación)</span><span class="audit-legend-corporate">│ Conversión corporativa, no venta / evento sin precio</span></div>'+
-  '<p class="audit-method-note">Los puntos azules son cierres archivados de mercado, NO ejecuciones. Las compras y ventas registradas se distinguen de los círculos discontinuos: estos últimos son salidas modeladas mediante OHLC histórico. Consulta cada punto para ver fecha y precio, o abre la tabla completa. Las etiquetas visibles se limitan para evitar solapamientos. No se interpolan precios ni se reconstruyen horas.</p>'+
+  '<p class="audit-method-note">Los puntos azules son cierres archivados de mercado, NO ejecuciones. Las compras y ventas registradas se distinguen de los círculos discontinuos: estos últimos son salidas modeladas mediante OHLC histórico. Pasa el ratón o pulsa un punto para ver inmediatamente su fecha y precio. También puedes recorrerlos con las flechas del teclado o abrir la tabla completa. Las etiquetas visibles se limitan para evitar solapamientos. No se interpolan precios ni se reconstruyen horas.</p>'+
   chartDataTable(m,currency);
 }
 /** One and the same table is used by an algorithm fiche and the operational register. */
