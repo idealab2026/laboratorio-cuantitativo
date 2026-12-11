@@ -1,6 +1,6 @@
 # HIMS · Hims & Hers Health, Inc.
 
-**Candidato de trabajo, no ratificado ni publicado.** Marco 2026-12-08.3. Corte 08/12/2026. Valoración congelada QA11, sin cambios. Las lagunas de tablas y gráficas son explícitas.
+**Candidato de trabajo, no ratificado ni publicado.** Marco 2026-12-11.1. Corte base 08/12/2026; extensión G04 11/12/2026. Valoración congelada QA11, sin cambios. Las lagunas de tablas y gráficas son explícitas.
 
 ## 1. Resumen ejecutivo
 
@@ -1974,9 +1974,9 @@ MUSD y millones de acciones. Saldos y flujos extraídos de los cuadros anuales Q
 
 #### Ventas LTM, cotización y múltiplos: lectura conjunta
 
-Extensión metodológica solicitada para 9.4 (familias sales_price_indexed, sales_multiple_overlay y sales_market_history del marco candidato 2026-12-11.1). Se incorporan sin reiniciar puertas ni recalibrar QA11. Base: 23/02/2022, cierre posterior a resultados FY2021; 20 observaciones trimestrales hasta 10/11/2026 y una referencia adicional 04/12/2026. La primera reacción de Q3 2021 no se ha verificado con suficiente precisión: no se imputa. La referencia adicional no se incorpora al cálculo de los estadísticos históricos.
+Extensión metodológica solicitada para 9.4 (familias sales_price_indexed, sales_multiple_overlay y sales_market_history del marco vigente 2026-12-11.1). Se incorporan sin reiniciar puertas ni recalibrar QA11. Base: 23/02/2022, cierre posterior a resultados FY2021; 20 observaciones trimestrales hasta 10/11/2026 y una referencia adicional 04/12/2026. La primera reacción de Q3 2021 no se ha verificado con suficiente precisión: no se imputa. La referencia adicional no se incorpora al cálculo de los estadísticos históricos.
 
-Las ventas LTM son los cuatro últimos trimestres publicados; Q4 = FY menos Q1–Q3. El precio es el cierre de la primera sesión posterior a la divulgación; la capitalización utiliza acciones A+V de la portada del 10-K/10-Q, ambas con derechos económicos equivalentes, no las acciones medias diluidas ni el recuento actual aplicado retroactivamente. Importes y acciones en millones, precio en USD por acción; múltiplos en veces. EV = capitalización + principal financiero − caja no restringida − AFS a corto y largo plazo. Proxy financiero homogéneo: excluye arrendamientos y obligaciones no financieras por adquisiciones. A fecha de referencia se mantiene el balance y recuento de Q3 ya publicado. Los cierres históricos proceden de CoinCodex (Price 1 Day After); las tres últimas reacciones se contrastaron con series diarias secundarias. La reconciliación independiente de cierres anteriores, ajustes por splits y vintage exacto de los primeros trimestres sigue pendiente; no es una serie certificada por NYSE ni de rentabilidad total.
+Las ventas LTM son los cuatro últimos trimestres publicados; Q4 = FY menos Q1–Q3. El precio es el cierre de la primera sesión posterior a la divulgación; la capitalización utiliza acciones A+V de la portada del 10-K/10-Q, ambas con derechos económicos equivalentes, no las acciones medias diluidas ni el recuento actual aplicado retroactivamente. Importes y acciones en millones, precio en USD por acción; múltiplos en veces. EV = capitalización + principal financiero − caja no restringida − AFS a corto y largo plazo. Proxy financiero homogéneo: excluye arrendamientos y obligaciones no financieras por adquisiciones. A fecha de referencia se mantiene el balance y recuento de Q3 ya publicado. Los 20 cierres y fechas de resultados coinciden con la tabla secundaria de CoinCodex (Price 1 Day After), consultada nuevamente el 11/12/2026. Dos cierres posresultados (24/02/2026 y 10/11/2026) y la referencia 04/12/2026 se contrastaron con tablas diarias de otros proveedores. Se verificó una muestra de cinco portadas SEC y partidas de balance; no equivale a reconciliación integral independiente. Dos fuentes secundarias indican ausencia de splits desde la cotización de HIMS. Sigue pendiente completar la comprobación diaria de los restantes cierres y todos los datos financieros/vintage; no es una serie certificada por NYSE ni de rentabilidad total.
 
 #### Ventas LTM frente al precio (base común 0 %)
 
@@ -2123,6 +2123,32 @@ MUSD salvo precio, BPA y múltiplos. PER histórico = precio cierre / BPA diluid
 Faltan múltiplos actuales y pares comparables. No conectar N/M como cero.
 
 ![Múltiplos históricos, actuales y comparables](figures/historical_multiples.svg)
+
+#### Comparabilidad del EV/ventas y exigencia económica del múltiplo
+
+Revisión adversarial: la definición histórica de EV financiero resta toda la caja y no añade opciones ni prima de conversión; el EV operativo del modelo reserva 200 MUSD de liquidez y reconoce los derechos residuales. A efectos estrictamente comparables, EV financiero terminal = precio × acciones ordinarias compatibles + principal de deuda − toda la caja modelada. Equivale a EV del modelo menos reserva, valor intrínseco de opciones y prima incremental del convertible 2032. El principal del convertible ya está en la deuda: no se resta dos veces. El mismo puente se aplica al control DCF. Se conservan ambas definiciones, sin cambiar los valores de QA11.
+
+| Escenario 2031 | EV/ventas modelo IDC | EV/ventas financiero comparable | Variación vs referencia | Margen FCFF | EV modelo/FCFF | EV/ventas financiero DCF |
+| --- | --- | --- | --- | --- | --- | --- |
+| Bear | 0,29 | 0,24 | -83,6 % | 1,89 % | 15,42 | 0,26 |
+| Base | 0,86 | 0,81 | -44,1 % | 3,55 % | 24,18 | 0,59 |
+| Bull | 1,53 | 1,44 | -1,2 % | 6,97 % | 21,87 | 1,03 |
+
+En el central el EV/ventas de 0,86x equivale a 0,81x en definición financiera comparable; la contracción respecto a 1,46x es -44,1 %, no la comparación directa de EV de distinto alcance. El margen de FCFF económico de 3,55 % y el múltiplo EV operativo/FCFF de 24,18x explican el resultado: EV/ventas = (FCFF/ventas) × (EV/FCFF). El múltiplo efectivo central procede de la media IDC histórica y del factor de madurez; solo hay dos observaciones positivas y ese factor no está calibrado. Su conservadurismo debe contrastarse, no darse por probado.
+
+Contrafactual con el múltiplo financiero de referencia mantenido: EV financiero = ventas terminales × EV/ventas de referencia; precio = (EV financiero − deuda financiera neta terminal de toda la caja) / acciones ordinarias. Se añaden después reserva y derechos una sola vez para calcular el EV operativo requerido. Se mantienen los flujos, la deuda y las acciones de cada escenario; no es una nueva previsión financiada ni un múltiplo seleccionado.
+
+| Escenario 2031 | Precio con EV/ventas constante (USD) | CAGR | EV modelo/FCFF requerido | EV/ventas para CAGR 15 % | Tasa DCF implícita con EV/ventas constante |
+| --- | --- | --- | --- | --- | --- |
+| Bear | 13,07 | -2,52 % | 80,52 | 3,26 | 4,03 % |
+| Base | 27,25 | 12,68 % | 42,73 | 1,60 | 6,85 % |
+| Bull | 46,98 | 25,45 % | 22,13 | 0,94 | 9,54 % |
+
+En el central el contrafactual alcanza 27,25 USD, CAGR 12,68 %, pero exige 42,73x el FCFF económico (rendimiento de FCFF 2,34 %) o una tasa de descuento implícita de 6,85 % en el DCF de 2031 con el mismo crecimiento y reinversión. Para obtener 15 % anual desde 14,87 USD, el EV/ventas financiero requerido es 1,60x; a múltiplo económico congelado, exigiría FCFF de 415,2 MUSD (6,88 % sobre ventas), sin recalcular la financiación de esa hipótesis.
+
+La diferencia entre crecimiento y caja es material: en los primeros nueve meses de 2026 los ingresos crecen 30,17 % y el beneficio bruto 7,59 %; el margen bruto incremental es 18,75 %. Los datos no permiten atribuir ese diferencial a cada producto. La referencia financiera de 1,46x excluye obligaciones de adquisición: al incorporar su importe contable como sensibilidad, ascendería a 1,71x, sin tratarlo como nueva deuda certificada ni duplicar los pagos ya modelados. Estas diferencias impiden inferir una reversión mecánica al múltiplo histórico. Se mantiene la valoración vigente a la espera del dictamen independiente; el contrafactual no es un objetivo nuevo.
+
+Cálculos y trazabilidad: [G04_SALES_MULTIPLE_COMPARABILITY_2026-12-11.json](G04_SALES_MULTIPLE_COMPARABILITY_2026-12-11.json).
 
 ### 9.5. Valoración por múltiplos
 
