@@ -250,59 +250,52 @@ test("Market closing-price blue dots are explicitly distinguished from executed 
 });
 
 
-test("Every execution and retained market close shows its real price over the marker",async()=>{
- const {layoutAuditPriceLabels,renderOperationsAudit}=await import("../src/operations-audit.mjs");
- const observations=[
-  {date:"2026-10-15",kind:"buy",price:104.57,x:60,y:139},
-  {date:"2026-10-15",kind:"close",price:104.70,x:60,y:137},
-  {date:"2026-10-16",kind:"close",price:104.82,x:100,y:131},
-  {date:"2026-10-20",kind:"close",price:102.34,x:285,y:195},
-  {date:"2026-10-27",kind:"sell",price:108.61,x:690,y:105},
-  {date:"2026-10-27",kind:"close",price:108.72,x:690,y:103},
-  {date:"2026-11-02",kind:"close",price:111.52,x:870,y:75}
- ];
- const labels=layoutAuditPriceLabels(observations);
- assert.equal(labels.length,observations.length,"Do not omit any real price");
- assert.equal(labels.filter(x=>x.kind==="buy").length,1);
- assert.equal(labels.filter(x=>x.kind==="sell").length,1);
- assert.equal(labels.filter(x=>x.kind==="close").length,5);
- assert.ok(labels.some(x=>x.text.includes("Compra")&&x.text.includes("104,57")));
- assert.ok(labels.some(x=>x.text.includes("Venta")&&x.text.includes("108,61")));
- assert.ok(labels.some(x=>x.kind==="close"&&x.text.includes("111,52")));
- for(const label of labels){
-  assert.ok(label.y>=43&&label.y<=220);
-  assert.ok(label.rect.left>=54&&label.rect.right<=885,"Price label inside SVG chart");
-  const original=observations.find(x=>x.kind===label.kind&&x.price===label.price);
-  assert.ok(original);
-  assert.ok(label.y<original.y,"Displayed price must sit ABOVE its data point");
+test("Operation charts keep all exact values with a bounded non-overlapping label budget",async()=>{
+ const {buildAuditChartModel,renderAuditPriceChart}=await import("../src/operations-audit.mjs");
+ const dates=Array.from({length:100},(_,i)=>new Date(Date.UTC(2026,6,1+i)).toISOString().slice(0,10));
+ const quote=dates.map((date,i)=>({date,price:100+Math.sin(i/3)*8,source:"dated_market_close",snapshot_sha256:"a".repeat(64)}));
+ const sessions=dates.map((date,i)=>({date,actions:i%3===0?[{ticker:"ABT",side:i%2?"buy":"sell",price:quote[i].price+0.25}]:[]}));
+ const track={currency:"USD",prices:{ABT:quote},sessions};
+ const m=buildAuditChartModel(track,"ABT");
+ assert.equal(m.points.length,100+34);
+ assert.ok(m.labels.length<=8&&m.labels.length>0);
+ assert.ok(m.labels.some(p=>p.kind!=="close"));
+ for(const p of m.labels){
+  assert.ok(p.rect.left>=85&&p.rect.right<=885&&p.rect.top>=40&&p.rect.bottom<=244);
+  assert.ok(m.points.some(v=>v.x===p.pointX&&v.y===p.pointY&&v.price===p.price&&v.kind===p.kind&&v.date===p.date));
  }
- for(let i=0;i<labels.length;i++)for(let j=i+1;j<labels.length;j++){
-  const a=labels[i].rect,b=labels[j].rect;
-  const overlap=a.left<b.right+3&&a.right>b.left-3&&a.top<b.bottom+2&&a.bottom>b.top-2;
-  assert.equal(overlap,false,"Price callouts must not obscure each other");
+ for(let i=0;i<m.labels.length;i++)for(let j=i+1;j<m.labels.length;j++){
+  const a=m.labels[i].rect,b=m.labels[j].rect;
+  assert.ok(a.right+3<=b.left||b.right+3<=a.left||a.bottom+3<=b.top||b.bottom+3<=a.top);
  }
- const empty={schema:"midas_operations_audit_v1",purpose:"read_only_paper_decision_evidence",
-  asof:"2026-11-02",tracks:Object.fromEntries(Array.from({length:64},(_,i)=>[
-   "IL-"+String(i+1).padStart(3,"0"),
-   {source_id:"test",status:"no_executed_actions_documented",
-    source_path:null,source_sha256:null,currency:"USD",sessions:[],prices:{}}
-  ]))};
- empty.tracks["IL-038"]={
-  source_id:"capital_cycle_inflection_2026",status:"partial_executions_documented",
-  source_path:"capital_cycle_state/ledger.json",source_sha256:"a".repeat(64),
-  currency:"USD",sessions:[{date:"2026-10-15",actions:[
-   {ticker:"ABT",side:"buy",price:104.57,quantity:5,reason:"Motivo registrado.",
-    reason_basis:"recorded",evidence:"capital_cycle_state/ledger.json",signal_date:null}
-  ]}],prices:{ABT:[{date:"2026-10-15",price:104.7,source:"dated_market_close",
-   snapshot_sha256:"a".repeat(64)}]}
- };
- const html=renderOperationsAudit(empty,"IL-038","ABT");
- assert.ok(html.includes("audit-price-buy"));
- assert.ok(html.includes("audit-price-close"));
- assert.ok(html.includes("Compra 104,57"));
- assert.ok(html.includes("104,7"));
- assert.ok(html.includes("Las compras y ventas registradas se distinguen de los círculos discontinuos"));
- assert.ok(!html.includes("audit-sell-dot"));
+ const html=renderAuditPriceChart(track,"ABT");
+ assert.equal((html.match(/class="audit-close-dot"/g)||[]).length,100);
+ assert.equal((html.match(/class="audit-(?:buy|sell)-dot"/g)||[]).length,34);
+ assert.match(html,/Ver todos los precios y eventos · 134/);
+ assert.equal((html.match(/<tbody>[\s\S]*?<\/tbody>/)||[""])[0].match(/<tr>/g).length,134);
+ assert.match(html,/audit-label-leader/);
+ assert.match(html,/audit-grid-line/);
+ assert.match(html,/audit-price-scroll/);
+});
+test("Sparse, one-day, no-price, and interrupted series keep their true date and price semantics",async()=>{
+ const {buildAuditChartModel,renderAuditPriceChart}=await import("../src/operations-audit.mjs");
+ const row=(date,price)=>({date,price});
+ const quote=[row("2026-10-27",103.1),row("2026-10-29",105.2)];
+ const track={currency:"USD",prices:{ABT:quote},sessions:[
+  {date:"2026-10-15",actions:[{ticker:"ABT",side:"buy",price:105.0525}]},
+  {date:"2026-10-28",actions:[{ticker:"ABT",side:"hold",price:null}]},
+  {date:"2026-10-30",actions:[{ticker:"ABT",side:"sell",price:null}]}
+ ]};
+ const m=buildAuditChartModel(track,"ABT");
+ assert.equal(m.gaps.length,3);assert.equal(m.groups.length,2);
+ assert.equal(m.events.length,1);assert.equal(m.points.length,3);
+ assert.ok(!renderAuditPriceChart(track,"ABT").includes("<polyline"));
+ const single=buildAuditChartModel({currency:"USD",prices:{ABT:[quote[0]]},sessions:[]},"ABT");
+ assert.equal(single.points[0].x,485);
+ assert.ok(single.scale.lo<103.1&&single.scale.hi>103.1);
+ const empty={currency:"EUR",prices:{},sessions:[{date:"2026-10-30",actions:[{ticker:"ABT",side:"buy",price:null}]}]};
+ const h=renderAuditPriceChart(empty,"ABT");assert.match(h,/Compra sin precio de mercado/);assert.doesNotMatch(h,/audit-buy-dot/);
+ assert.match(renderAuditPriceChart({currency:"EUR",prices:{},sessions:[]},"ABT"),/No existen ejecuciones/);
 });
 
 
