@@ -82,6 +82,7 @@ Controles obligatorios:
 - Conciliar FCF normalizado IDC, flujo de caja operativo menos inversión en efectivo y FCFF económico, indicando diferencias de definición y alcance.
 - Separar coste de SBC, emisión de acciones, recompra y liquidación de instrumentos. No aplicar dos veces el mismo coste o contabilizar simultáneamente deuda y conversión de una obligación.
 - Cuando sea material, proyectar caja, vencimientos, restricciones, nueva deuda, capital, comisiones y acciones por fecha. Un déficit sin financiación disponible es una trayectoria no financiada; una pérdida total exige una hipótesis específica sobre reestructuración y recuperación del accionista.
+- En 9.4 generar las dos gráficas obligatorias `sales_price_indexed` y `sales_multiple_overlay` y la tabla `sales_market_history`, con la misma serie trimestral LTM y cierres posteriores a cada publicación, cinco años cuando sea posible, cálculos, fechas y fuentes reproducibles. Evaluar divergencia ventas/precio, variación por acción, P/S y EV/ventas, dispersión y múltiplo implícito de cada escenario; ligar la explicación a 9.5–9.7, IDC y DCF. Una compresión no acredita infravaloración ni reversión a la media. No anticipar datos, mezclar divisas, sumar derechos dos veces ni esconder lagunas.
 - Mostrar los datos históricos de múltiplos sobre denominadores homogéneos, observaciones válidas y excluidas, dispersión y limitaciones. Las anclas estadísticas son una referencia, no probabilidades ni escenarios completos. Una muestra de dos años no permite fingir calibración robusta.
 - Contrastar pares realmente comparables. Si no existen datos homogéneos, documentar una excepción limitada y sostener el juicio económico; no rellenar comparables ficticios.
 - Justificar cada ajuste desde el ancla histórica o sectorial hasta el múltiplo terminal; no retrocalcularlo desde el precio deseado. Separar sensibilidad del múltiplo y escenarios operativos completos.
@@ -109,6 +110,8 @@ Todos los resultados públicos deben formar parte de un modelo o registro reprod
 ### G04 · Revisión adversarial y omisiones
 
 Un revisor independiente intenta refutar la tesis: comprueba omisiones de productos, competidores, directivos, riesgos, contratos y capital; contrasta afirmaciones antiguas; busca doble conteo, mezcla de períodos, comparables sesgados y supuestos que sostengan artificialmente el resultado. Revisa expresamente las diferencias entre valoración principal y controles, la viabilidad financiera y las reservas de las puertas anteriores.
+
+Verificar en G04 la identidad ventas × P/S ÷ acciones cuando sea aplicable, el puente EV/equity, alineación publicación/cotización, las hipótesis de márgenes y dilución, y que las gráficas de 9.4 informen realmente la elección de múltiplos sin sesgo de retrospectiva ni extrapolación mecánica.
 
 Clasificar cada hallazgo como material pendiente, limitación explícita de seguimiento, no material con motivo o ya cubierto. Una omisión material sin resolver impide certificar completitud. La falta de datos privados que la empresa no publica no exige inventarlos: puede resolverse mediante una limitación transparente, un rango o una conclusión más restringida si el juicio resultante es defendible.
 
