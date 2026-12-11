@@ -577,11 +577,24 @@ class AllStrategyOperationReconciliationTests(unittest.TestCase):
                          Counter(e["fee"] for e in recorded))
         self.assertTrue(all(isinstance(a.get("fee"),(int,float))
                             and a["fee"] >= 0 for a in executed))
-        # Classic purchase records have no explicit commission amount per fill.
+        # The classic ledger preserves cost inclusive of commission. Recover
+        # the fee only where an original fill quantity and cost reconcile.
         classic = self.audit["tracks"]["IL-012"]
-        purchase = next(a for day in classic["sessions"] for a in day["actions"]
-                        if a["side"]=="buy" and a["ticker"]=="ABT")
-        self.assertIsNone(purchase.get("fee"))
+        purchase = next(a for day in classic["sessions"] if day["date"]=="2026-10-15"
+                        for a in day["actions"] if a["side"]=="buy" and a["ticker"]=="ABT")
+        ledger,_=read("classic_sp500_state/ledger.json")
+        book=ledger["books"]["genetic_frozen"]
+        position=book["positions"].get("ABT",{})
+        if position.get("entry_date")=="2026-10-15":
+            cost=position["cost"]
+        else:
+            closed=next(t for t in book["trades"] if t["ticker"]=="ABT"
+                        and t["entry_date"]=="2026-10-15")
+            cost=closed["entry_cost"]
+        config,_=read("classic_sp500/config.json")
+        self.assertIsNotNone(purchase["fee"])
+        self.assertAlmostEqual(purchase["fee"],purchase["price"]*purchase["quantity"]*config["execution"]["commission"],places=7)
+        self.assertAlmostEqual(purchase["price"]*purchase["quantity"]+purchase["fee"],cost,places=7)
         self.assertIsInstance(classic["splits"],list)
 
     def test_kvue_original_buy_and_conversion_are_visible_and_not_a_sale(self):
