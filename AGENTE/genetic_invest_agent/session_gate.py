@@ -7,7 +7,8 @@ from datetime import timedelta
 from datetime import datetime, timezone
 from pathlib import Path
 
-from forward_portfolio import FILE_NAME, ensure_before_next_open, latest_completed_session, load, save, mark_inactive_sessions
+from forward_portfolio import (FILE_NAME, ensure_before_next_open, latest_completed_session,
+                               load, save, mark_inactive_sessions, settle_observed_close)
 
 
 def session_due(path, session, check_open=ensure_before_next_open):
@@ -62,6 +63,58 @@ def outage_window(last_session, now):
     return closed, future[0]
 
 
+# The shared clock may freeze the plan from 07:17 New York time. Publish
+# training signals before 07:00, with enough runway for the full original GA.
+SIGNAL_PUBLICATION_MARGIN = timedelta(minutes=150)
+MIN_TRAINING_RUNWAY = timedelta(minutes=90)
+
+
+def next_opening_after(session):
+    import pandas_market_calendars as calendars
+    start = datetime.fromisoformat(session).date() + timedelta(days=1)
+    schedule = calendars.get_calendar("XNYS").schedule(
+        start_date=start, end_date=start + timedelta(days=12))
+    if schedule.empty:
+        raise ValueError("No verified future XNYS opening")
+    return str(schedule.index[0].date()), schedule.iloc[0]["market_open"].to_pydatetime()
+
+
+def ensure_signal_window(session, *, root=ROOT, now=None):
+    clock = now or datetime.now(timezone.utc)
+    target, opening = next_opening_after(session)
+    deadline = opening - SIGNAL_PUBLICATION_MARGIN
+    lock_path = Path(root) / "forward_open_state/global-lock.json"
+    if lock_path.is_file():
+        lock = json.loads(lock_path.read_text())
+        if lock.get("session") == target:
+            raise RuntimeError("Next-session opening plan already frozen; no new signals")
+    if clock >= deadline:
+        raise RuntimeError("Genetic signal deadline passed; no retrospective signals")
+    return deadline
+
+
+def automatic_plan(path, *, root=ROOT, now=None):
+    if not Path(path).is_file():
+        raise ValueError("Canonical diary missing; refusing to restart")
+    original = load(path)
+    clock = now or datetime.now(timezone.utc)
+    sessions, _ = outage_window(original["last_session"], clock)
+    if not sessions:
+        return {"due": False, "recover": False, "session": original["last_session"],
+                "reason": "already_valued"}
+    day = sessions[-1]
+    result = {"due": False, "recover": True, "session": day}
+    if len(sessions) != 1:
+        return {**result, "reason": "missed_sessions"}
+    try:
+        deadline = ensure_signal_window(day, root=root, now=clock)
+    except RuntimeError:
+        return {**result, "reason": "signal_window_closed"}
+    if deadline - clock < MIN_TRAINING_RUNWAY:
+        return {**result, "reason": "insufficient_training_runway"}
+    return {"due": True, "recover": False, "session": day, "reason": "training_due"}
+
+
 def resume_outage(path=None, *, root=ROOT, write=False, now=None):
     root = Path(root)
     path = Path(path) if path else root / "AGENTE/genetic_invest_agent/registro_historico" / FILE_NAME
@@ -74,8 +127,34 @@ def resume_outage(path=None, *, root=ROOT, write=False, now=None):
         return {"status": "already_valued", "written": False,
                 "session": original["last_session"]}
     reviews = json.loads((root / "market_data/corporate_action_reviews.json").read_text())
-    updated = mark_inactive_sessions(original, sessions, lambda day: common_quotes(root, day),
-        recorded_at=clock.isoformat(timespec="seconds"), reviews=reviews)
+    recorded_at = clock.isoformat(timespec="seconds")
+    # Already-observed fills must survive a failed training job. An inactive
+    # recovery cannot reconstruct earlier inventory when fills span a gap.
+    filled = [t for t in original["trades"] if t.get("session") in sessions]
+    if filled:
+        if len(sessions) != 1 or any(t.get("execution") != "forward_observed_paper" for t in filled):
+            raise ValueError("Recovery with fills across a gap requires audited reconciliation")
+        day = sessions[0]
+        bars, identity = common_quotes(root, day)
+        required = set(original["positions"]) | set(original.get("preopen_inventory", {}).get(day, {}))
+        if not required <= set(bars) or any(bars[t]["Dividends"] or bars[t]["Stock Splits"] for t in required):
+            raise ValueError("Recovery with observed fills and corporate actions requires review")
+        updated = settle_observed_close(original, day, bars, {}, [])
+        updated.setdefault("equity_provenance", {})[day] = {
+            "kind": "observed_forward_mark_no_new_signals", "quote_identity": identity,
+            "recorded_at_utc": recorded_at, "trades_executed": len(filled)}
+        updated.setdefault("outage_events", []).append({
+            "date": day, "type": "valuation_recovered_no_new_signals",
+            "recorded_at_utc": recorded_at, "preserved_observed_fills": len(filled)})
+    else:
+        updated = mark_inactive_sessions(original, sessions, lambda day: common_quotes(root, day),
+            recorded_at=recorded_at, reviews=reviews)
+    lock_path = root / "forward_open_state/global-lock.json"
+    if lock_path.is_file():
+        lock = json.loads(lock_path.read_text())
+        if lock.get("session") == first_trading:
+            # Never amend a plan already locked before this recovery.
+            first_trading, _ = next_opening_after(first_trading)
     updated["outage_control"] = {"previous_last_session": original["last_session"],
         "registered_at_utc": clock.isoformat(timespec="seconds"),
         "first_trading_session": first_trading,
@@ -110,8 +189,20 @@ def main():
     parser.add_argument("--resume-check", action="store_true")
     parser.add_argument("--resume-outage", action="store_true")
     parser.add_argument("--check-resume-window", action="store_true")
+    parser.add_argument("--automatic-plan", action="store_true")
+    parser.add_argument("--check-signal-window", metavar="SESSION")
     args = parser.parse_args()
     if args.verify_only:
+        return
+    if args.check_signal_window:
+        ensure_signal_window(args.check_signal_window)
+        return
+    if args.automatic_plan:
+        plan = automatic_plan(Path(__file__).parent / "registro_historico" / FILE_NAME)
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+            for key, value in plan.items():
+                output.write(f"{key}={str(value).lower() if isinstance(value, bool) else value}\n")
+        print(json.dumps(plan, sort_keys=True))
         return
     if args.check_resume_window:
         check_resume_publication()

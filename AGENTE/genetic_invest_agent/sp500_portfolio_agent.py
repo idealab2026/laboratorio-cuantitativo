@@ -1057,7 +1057,9 @@ class PortfolioTracker:
 
 if __name__ == "__main__":
     start_time = time.time()
-    signal_session = latest_completed_session(EXECUTION_DATE)
+    from session_gate import ensure_signal_window
+    signal_session = os.getenv("MIDAS_SIGNAL_SESSION") or latest_completed_session(EXECUTION_DATE)
+    ensure_signal_window(signal_session)
     ensure_before_next_open(signal_session)
     
     TelegramNotifier.send_message(f"🚀 Iniciando SP500 Genetic Agent. Población: {N_AGENTS}. Descargando datos...")
@@ -1096,11 +1098,13 @@ if __name__ == "__main__":
 
     # 4. Liquidar la siguiente sesión disponible aunque no haya ganador hoy.
     # El diario heredado queda congelado: jamás se rellena al cierre de la señal.
+    ensure_signal_window(signal_session)
     ensure_before_next_open(signal_session)
     buy_list, sell_list, wait_list = [], [], []
     if ga.best_genome is not None and ga.best_fitness > 0:
         buy_list, sell_list, wait_list = generate_live_signals(
             ga.best_genome, signal_session=signal_session)
+    ensure_signal_window(signal_session)
     forward_path = os.path.join(HISTORICO_DIR, FILE_NAME)
     forward_state = run_forward(
         forward_path, signal_session,
