@@ -378,7 +378,23 @@ p{line-height:1.6;text-align:justify;text-align-last:left;hyphens:auto}p.lead{co
 .audit-ticker-picker{display:flex;gap:8px;align-items:center;margin:6px 0 12px;font:700 .74rem system-ui,sans-serif}
 .audit-ticker-picker select{max-width:210px;width:100%;padding:6px 9px;border:1px solid #d5e0e9;
  background:#fff;color:#173a59;border-radius:6px}
-.audit-price-chart{display:block;width:100%;height:auto;max-height:285px;overflow:visible}
+.audit-price-scroll{width:100%;max-width:100%;overflow-x:auto;border-radius:6px;outline-offset:2px}
+.audit-price-chart{display:block;width:100%;height:auto;max-height:400px;overflow:hidden}
+.audit-price-summary{display:flex;justify-content:space-between;gap:8px 18px;flex-wrap:wrap;font:600 .76rem/1.5 system-ui,sans-serif;color:#526b80;margin:8px 0 2px}
+.audit-price-summary strong{color:#193c56;font-weight:750}
+.audit-gap-summary{font:550 .72rem/1.5 system-ui,sans-serif;color:#657b8c!important;margin:3px 0 6px!important}
+.audit-grid-line{stroke:#dbe5ed;stroke-width:1}
+.audit-date-tick,.audit-event-rail{stroke:#acbecc;stroke-width:1}
+.audit-date-event{fill:#fff;stroke:#997330;stroke-width:2}
+.audit-label-leader{stroke:#879eae;stroke-width:1;opacity:.65;pointer-events:none}
+.audit-price-data{border-top:1px solid #dce5ed;margin-top:8px;padding:8px 0}
+.audit-price-data summary{cursor:pointer;font:700 .75rem system-ui,sans-serif;color:#254d6a}
+.audit-price-data-scroll{max-height:300px;overflow:auto;margin-top:8px}
+.audit-price-data-table{width:100%;border-collapse:collapse;font: .75rem/1.4 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.audit-price-data-table th,.audit-price-data-table td{padding:5px 8px;text-align:left;border-bottom:1px solid #e1e9ef}
+.audit-price-data-table th{position:sticky;top:0;background:#f0f5f8;z-index:1}
+.audit-price-data-table th:last-child,.audit-price-data-table td:last-child{text-align:right}
+.audit-price-chart .audit-close-dot:hover{r:5;stroke:#254d6a;stroke-width:1.5}
 .audit-axis{stroke:#acbecc;stroke-width:1}
 .audit-axis-label{font:12px system-ui,sans-serif;fill:#58718a}
 .audit-price-line{stroke:#3a7799;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
@@ -405,7 +421,7 @@ p{line-height:1.6;text-align:justify;text-align-last:left;hyphens:auto}p.lead{co
 .audit-buy{color:#148069}.audit-sell{color:#b34b4b}.audit-hold{color:#778599}
 @media(max-width:700px){
  .audit-chart-area{padding:9px 8px}
- .audit-price-chart{min-width:0}
+ .audit-price-chart{min-width:680px;max-height:none}
  .audit-operation-table{min-width:650px}
  .audit-counts span{font-size:.62rem}
 }
@@ -457,8 +473,7 @@ p{line-height:1.6;text-align:justify;text-align-last:left;hyphens:auto}p.lead{co
 }
 
 
-/* Prices are always visible above the execution and market-close markers.
-   White outline preserves readability against the price line and other labels. */
+/* Only bounded, non-overlapping callouts are visible; every price stays in the chart data table. */
 .audit-price-chart .audit-point-price{
  font:720 12px/1 system-ui,sans-serif;fill:#315f7e;
  paint-order:stroke fill;stroke:#fbfcfd;stroke-width:4px;

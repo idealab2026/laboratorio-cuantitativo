@@ -230,7 +230,7 @@ jobs:
           node --input-type=module <<'NODE'
           import assert from 'node:assert/strict';
           import {readFileSync} from 'node:fs';
-          import {verifyOperationsAudit,buildSessionActionColumns} from './dist/src/operations-audit.mjs';
+          import {verifyOperationsAudit,buildSessionActionColumns,buildAuditChartModel,renderAuditPriceChart} from './dist/src/operations-audit.mjs';
           const doc=JSON.parse(readFileSync('dist/data/operations-audit.json','utf8'));
           const stats=verifyOperationsAudit(doc);
           assert.equal(stats.count,64);
@@ -239,7 +239,27 @@ jobs:
           const actions=buildSessionActionColumns(genetic);
           assert.ok(actions.some(row=>row.buys.includes('ABT')&&row.date==='2026-10-15'));
           assert.ok(actions.some(row=>row.sells.includes('IDXX')&&row.date==='2026-11-19'));
+          let charts=0, markers=0, maxLabels=0, empty=0;
+          for(const [id,track] of Object.entries(doc.tracks)){
+            const tickers=[...new Set(track.sessions.flatMap(s=>s.actions.map(a=>a.ticker)))];
+            if(!tickers.length)empty++;
+            for(const ticker of tickers){
+              const m=buildAuditChartModel(track,ticker);
+              const expected=(track.prices[ticker]||[]).length+track.sessions.reduce((n,s)=>n+s.actions.filter(a=>a.ticker===ticker&&(a.side==='buy'||a.side==='sell')&&Number.isFinite(a.price)).length,0);
+              assert.equal(m.points.length,expected,id+' '+ticker);
+              assert.ok(m.labels.length<=8,id+' '+ticker+' too many labels');
+              for(const p of m.points)assert.ok(Number.isFinite(p.x)&&Number.isFinite(p.y)&&p.x>=85&&p.x<=885&&p.y>=40-1e-6&&p.y<=244+1e-6,id+' '+ticker+' out of bounds');
+              for(let i=0;i<m.labels.length;i++)for(let j=i+1;j<m.labels.length;j++){
+                const a=m.labels[i].rect,b=m.labels[j].rect;
+                assert.ok(a.right+3<=b.left||b.right+3<=a.left||a.bottom+3<=b.top||b.bottom+3<=a.top,id+' '+ticker+' overlapping labels');
+              }
+              const html=renderAuditPriceChart(track,ticker);
+              if(m.dates.length)assert.ok(html.includes('Ver todos los precios y eventos · '+(m.points.length+m.events.length)),id+' '+ticker+' missing data table');
+              charts++;markers+=expected;maxLabels=Math.max(maxLabels,m.labels.length);
+            }
+          }
           console.log('Browser-verified operation tracks:',stats.count,'with recorded executions:',stats.withExecution);
+          console.log('AUDIT CHARTS',JSON.stringify({tracks:stats.count,charts,markers,maxLabels,empty}));
           NODE
       - name: Authenticate the packaged institutional feed before publication
         env:

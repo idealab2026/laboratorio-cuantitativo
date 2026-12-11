@@ -113,154 +113,157 @@ export function verifyOperationsAudit(doc){
  }
  return {count:64,withExecution:Object.values(doc.tracks).filter(t=>t.status==="partial_executions_documented").length};
 }
-/**
- * Position a visible price label above EVERY documented market close and fill.
- * Executed trades receive priority; collisions are staggered vertically and
- * then horizontally. All layout coordinates are within the SVG viewBox.
- * No price values are modified or inferred.
- */
-export function layoutAuditPriceLabels(points){
- const prioritized=[...points].sort((a,b)=>
-  Number(b.kind!=="close")-Number(a.kind!=="close")||
-  a.x-b.x||a.y-b.y);
+// A bounded label budget keeps the plot readable. All observations remain
+// exact, individually identifiable, and available in the expandable data table.
+const AX={left:85,right:885,top:40,bottom:244,rail:267,width:920,height:320};
+const shortDate=d=>d.slice(8,10)+"/"+d.slice(5,7);
+const priceName=p=>p.kind==="buy"?"Compra":p.kind==="sell"?"Venta":p.kind==="modelled"?"OHLC sim.":"Cierre";
+const labelText=p=>p.kind==="close"?fmt(p.price):priceName(p)+" "+fmt(p.price);
+const fullPrice=v=>num(v)?new Intl.NumberFormat("es-ES",{maximumSignificantDigits:15}).format(v):"N/D";
+const rawTitle=p=>p.date+" · "+(p.kind==="modelled"?"Venta OHLC simulada, no observada":priceName(p))+
+  ": "+fullPrice(p.price);
+const overlap=(a,b,pad=3)=>a.left<b.right+pad&&a.right>b.left-pad&&a.top<b.bottom+pad&&a.bottom>b.top-pad;
+export function layoutAuditPriceLabels(points,{maxLabels=8}={}){
+ const closes=points.filter(p=>p.kind==="close").sort((a,b)=>a.date.localeCompare(b.date));
+ const trades=points.filter(p=>p.kind!=="close").sort((a,b)=>b.date.localeCompare(a.date));
+ const anchors=closes.length?[closes.at(-1),closes[0],
+   closes.reduce((a,b)=>a.price<=b.price?a:b),closes.reduce((a,b)=>a.price>=b.price?a:b)]:[];
+ const candidates=[...new Set([...trades.slice(0,Math.min(6,maxLabels)),...anchors,
+   ...(points.length<=maxLabels?closes:[])])];
  const placed=[];
- for(const point of prioritized){
-  const value=fmt(point.price);
-  const text=point.kind==="buy"?"Compra "+value:
-   point.kind==="sell"?"Venta "+value:
-   point.kind==="modelled"?"OHLC sim. "+value:value;
-  const width=text.length*(point.kind==="close"?6.4:6.75)+5;
-  let selected=null;
-  for(const dx of [0,16,-16,36,-36,65,-65,95,-95]){
-   for(let level=0;level<7;level++){
-    const y=point.y-12-level*15;
-    if(y<43)continue;
-    const desiredX=point.x+(point.x<120?9:point.x>810?-9:0)+dx;
-    const anchor=point.x<120?"start":point.x>810?"end":"middle";
-    const x=Math.max(anchor==="start"?55:anchor==="end"?55+width:55+width/2,
-      Math.min(anchor==="start"?884-width:anchor==="end"?884:884-width/2,desiredX));
-    const left=anchor==="start"?x:anchor==="end"?x-width:x-width/2;
-    const rect={left,right:left+width,top:y-12,bottom:y+3};
-    const overlaps=placed.some(p=>rect.left<p.rect.right+4&&rect.right>p.rect.left-4&&
-       rect.top<p.rect.bottom+3&&rect.bottom>p.rect.top-3);
-    if(!overlaps){selected={x,y,anchor,rect};break;}
-   }
-   if(selected)break;
+ for(const point of candidates){
+  if(placed.length>=maxLabels)break;
+  const text=labelText(point),width=text.length*7.7+12;
+  for(const [dx,dy] of [[0,-15],[0,24],[0,-30],[0,39],[28,-15],[-28,-15],[28,24],[-28,24]]){
+   const x=Math.max(AX.left+width/2,Math.min(AX.right-width/2,point.x+dx));
+   const y=point.y+dy;
+   const rect={left:x-width/2,right:x+width/2,top:y-13,bottom:y+4};
+   if(rect.top<AX.top+2||rect.bottom>AX.bottom-2||
+      placed.some(p=>overlap(rect,p.rect,5))||
+      points.some(p=>overlap(rect,{left:p.x-4,right:p.x+4,top:p.y-4,bottom:p.y+4},2)))continue;
+   placed.push({x,y,anchor:"middle",rect,kind:point.kind,text,date:point.date,price:point.price,
+     pointX:point.x,pointY:point.y});break;
   }
-  if(!selected){
-   // Dense overlaps remain explicit; avoid dropping a documented point.
-   const x=Math.max(55+width/2,Math.min(884-width/2,point.x));
-   selected={x,y:Math.max(43,point.y-12),anchor:"middle",
-    rect:{left:x-width/2,right:x+width/2,top:point.y-24,bottom:point.y-9}};
-  }
-  placed.push({...selected,kind:point.kind,text,date:point.date,price:point.price});
  }
  return placed;
 }
-function chart(track,ticker){
- const quote=(track.prices[ticker]||[]).map(q=>({date:q.date,price:q.price,kind:"close"}));
+function nicePriceTicks(values){
+ const p0=Math.min(...values),p1=Math.max(...values);
+ const spread=Math.max(p1-p0,p1*.035,1e-8);
+ const rough=spread*1.35/4;
+ const power=10**Math.floor(Math.log10(rough));
+ const step=([1,2,2.5,5,10].find(v=>v*power>=rough)||10)*power;
+ const lo=Math.max(0,Math.floor((p0-spread*.15)/step)*step);
+ const hi=Math.max(lo+step,Math.ceil((p1+spread*.15)/step)*step);
+ const ticks=Array.from({length:Math.round((hi-lo)/step)+1},(_,i)=>lo+i*step);
+ return {lo,hi,ticks,step};
+}
+export function buildAuditChartModel(track,ticker){
+ const quote=(track.prices[ticker]||[]).map(q=>({date:q.date,price:q.price,kind:"close"}))
+   .sort((a,b)=>a.date.localeCompare(b.date));
  const trades=track.sessions.flatMap(s=>s.actions.filter(a=>a.ticker===ticker&&
   (a.side==="buy"||a.side==="sell")&&num(a.price)).map(a=>({
-   date:s.date,price:a.price,
-   kind:isModelledExit(a)?"modelled":a.side
+   date:s.date,price:a.price,kind:isModelledExit(a)?"modelled":a.side
   })));
- const other=track.sessions.flatMap(session=>session.actions.filter(a=>a.ticker===ticker&&
-  (a.side==="corporate_action"||
-   (a.side==="buy"||a.side==="sell")&&!num(a.price)))
-  .map(a=>({date:session.date,kind:a.side,price:null,successor:a.successor_ticker})));
- const all=[...quote,...trades];
- const dated=[...all,...other];
- if(!dated.length)return '<p class="audit-method-note">No existen ejecuciones o cierres con fecha para este activo.</p>';
- const D=dated.map(p=>stamp(p.date)),P=all.map(p=>p.price),d0=Math.min(...D),d1=Math.max(...D);
- if(!P.length){
-  const min=60,max=870,range=Math.max(d1-d0,86400000);
-  return '<div class="audit-standalone-timeline"><p>Las operaciones tienen fecha, pero no un precio de ejecución o cierre conservado. Sus marcadores se sitúan únicamente sobre el eje temporal.</p>'+
-   '<svg viewBox="0 0 920 130" class="audit-price-chart" role="img" aria-label="Operaciones con fecha y precio no conservado">'+
-   '<line class="audit-axis" x1="60" x2="870" y1="95" y2="95"/>'+
-   other.map(p=>'<g><line class="audit-undocumented-guide" x1="'+(min+(stamp(p.date)-d0)/range*(max-min))+
-   '" x2="'+(min+(stamp(p.date)-d0)/range*(max-min))+'" y1="52" y2="95"/>'+
-   '<text x="'+(min+(stamp(p.date)-d0)/range*(max-min))+'" y="44" class="audit-gap-label" text-anchor="middle">'+
-   (p.kind==="buy"?"Compra":p.kind==="sell"?"Venta":"Conversión")+' sin precio de mercado</text></g>').join("")+
-   '</svg></div>';
+ const other=track.sessions.flatMap(s=>s.actions.filter(a=>a.ticker===ticker&&
+  (a.side==="corporate_action"||(a.side==="buy"||a.side==="sell")&&!num(a.price)))
+  .map(a=>({date:s.date,kind:a.side,price:null,successor:a.successor_ticker})));
+ const all=[...quote,...trades],dated=[...all,...other];
+ if(!dated.length)return {quote,trades,other,points:[],labels:[],groups:[],dates:[],gaps:[]};
+ const dates=[...new Set(dated.map(p=>p.date))].sort(),start=dates[0],end=dates.at(-1);
+ const d0=stamp(start),d1=stamp(end);
+ const x=d=>d1===d0?(AX.left+AX.right)/2:AX.left+(AX.right-AX.left)*(stamp(d)-d0)/(d1-d0);
+ const scale=all.length?nicePriceTicks(all.map(p=>p.price)):null;
+ const y=p=>AX.bottom-(AX.bottom-AX.top)*(p-scale.lo)/(scale.hi-scale.lo);
+ const points=all.map(p=>({...p,x:x(p.date),y:y(p.price)}));
+ const dateTicks=[];
+ for(const d of dates){
+  const pos=x(d);
+  if(d===start||d===end){dateTicks.push({date:d,x:pos});continue;}
+  if(pos-dateTicks.at(-1).x>=135&&x(end)-pos>=100)dateTicks.push({date:d,x:pos});
  }
-
- const p0=Math.min(...P),p1=Math.max(...P),spread=Math.max(p1-p0,p1*.02,.1);
- const lo=p0-spread*.18,hi=p1+spread*.18;
- const x=date=>60+810*(stamp(date)-d0)/Math.max(86400000,d1-d0);
- const y=p=>220-165*(p-lo)/(hi-lo);
- const n=v=>Number(v.toFixed(2));
- let lines="",group=[];
- for(const q of quote.slice().sort((a,b)=>a.date.localeCompare(b.date))){
-  if(group.length&&stamp(q.date)-stamp(group.at(-1).date)>4*86400000){
-   if(group.length>1)lines+='<polyline class="audit-price-line" points="'+group.map(v=>n(x(v.date))+","+n(y(v.price))).join(" ")+'"/>';
-   group=[];
+ // Never connect through a known trading session without a preserved close.
+ const knownDates=track.sessions.map(s=>s.date).sort();
+ const groups=[],gaps=[];let group=[];
+ for(const p of points.filter(p=>p.kind==="close")){
+  if(group.length){
+   const prev=group.at(-1);
+   if(stamp(p.date)-stamp(prev.date)>4*86400000||knownDates.some(d=>d>prev.date&&d<p.date)){
+    gaps.push({from:prev.date,to:p.date,left:prev.x,right:p.x});
+    groups.push(group);group=[];
+   }
   }
-  group.push(q);
+  group.push(p);
  }
- if(group.length>1)lines+='<polyline class="audit-price-line" points="'+group.map(v=>n(x(v.date))+","+n(y(v.price))).join(" ")+'"/>';
- const firstTrade=[...trades,...other.filter(p=>p.kind==="buy"||p.kind==="sell")].length?Math.min(...[...trades,...other.filter(p=>p.kind==="buy"||p.kind==="sell")].map(p=>stamp(p.date))):null;
- const firstClose=quote.length?Math.min(...quote.map(p=>stamp(p.date))):null;
- const gapDays=firstTrade!==null&&firstClose!==null?
-  Math.round((firstClose-firstTrade)/86400000):0;
- const gapHighlight=gapDays>=5?
-  '<rect class="audit-unobserved-gap" x="'+n(x(new Date(firstTrade).toISOString().slice(0,10)))+
-  '" y="34" width="'+n(x(new Date(firstClose).toISOString().slice(0,10))-
-   x(new Date(firstTrade).toISOString().slice(0,10)))+'" height="186"/>'+
-  '<text class="audit-gap-label" x="'+n((x(new Date(firstTrade).toISOString().slice(0,10))+
-   x(new Date(firstClose).toISOString().slice(0,10)))/2)+
-  '" y="61" text-anchor="middle">Sin cierres de mercado archivados</text>':"";
- const tradeGuides=trades.map(p=>'<line class="'+(p.kind==="buy"?"audit-buy-guide":"audit-sell-guide")+
-  '" x1="'+n(x(p.date))+'" y1="'+n(y(p.price)+8)+'" x2="'+n(x(p.date))+'" y2="220">'+
-  '<title>'+esc(p.date)+' '+(p.kind==="buy"?"Compra":
-    p.kind==="modelled"?"Cierre OHLC simulado; no observado":"Venta")+
-   ' a '+esc(fmt(p.price))+'</title></line>').join("");
- const undatedPrices=other.filter(p=>p.kind==="buy"||p.kind==="sell").map(p=>{
-  const cx=n(x(p.date));
-  return '<g class="audit-undocumented-operation"><line class="audit-undocumented-guide" x1="'+cx+
-   '" x2="'+cx+'" y1="72" y2="220"/><circle class="'+(p.kind==="buy"?"audit-buy-undocumented":"audit-sell-undocumented")+
-   '" cx="'+cx+'" cy="72" r="6"><title>'+esc(p.date)+' '+(p.kind==="buy"?"Compra":"Venta")+
-   ': operación documentada sin precio de ejecución verificable</title></circle>'+
-   '<text class="audit-unpriced-label" x="'+cx+'" y="58" text-anchor="'+(cx>790?"end":cx<140?"start":"middle")+
-   '">'+(p.kind==="buy"?"Compra":"Venta")+' · precio no registrado</text></g>';
- }).join("");
- const corporateAnnotations=other.filter(p=>p.kind==="corporate_action").map(p=>{
-  const cx=n(x(p.date));
-  return '<g class="audit-corporate-marker"><line x1="'+cx+'" x2="'+cx+'" y1="80" y2="220" class="audit-corporate-guide"/>'+
-   '<text x="'+cx+'" y="72" text-anchor="'+(cx>790?"end":"middle")+'" class="audit-corporate-label">'+
-   'Conversión → '+esc(p.successor||"efectivo")+'</text>'+
-   '<title>'+esc(p.date)+' · conversión corporativa, sin compraventa</title></g>';
- }).join("");
- const closeDots=quote.map(q=>'<circle class="audit-close-dot" cx="'+n(x(q.date))+'" cy="'+n(y(q.price))+
-   '" r="3.5"><title>Cierre '+esc(q.date)+': '+fmt(q.price)+'</title></circle>').join("");
- const markers=trades.map(p=>{
-  const cx=n(x(p.date)),cy=n(y(p.price));
-  return '<circle class="'+(p.kind==="modelled"?"audit-modelled-dot":
-   p.kind==="buy"?"audit-buy-dot":"audit-sell-dot")+'" cx="'+cx+'" cy="'+cy+
-   '" r="7" '+(p.kind==="modelled"?'fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="3 3"':
-      'stroke="#fff" stroke-width="1.5"')+'><title>'+esc(p.date)+' '+
-   (p.kind==="buy"?"Compra":p.kind==="modelled"?"Venta OHLC simulada, no observada":"Venta")+
-   ' a '+fmt(p.price)+'</title></circle>';
- }).join("");
- const labels=layoutAuditPriceLabels([...trades,...quote].map(p=>({
-  date:p.date,kind:p.kind,price:p.price,x:n(x(p.date)),y:n(y(p.price))
- }))).map(a=>'<text class="audit-point-price audit-price-'+a.kind+
-   '" x="'+n(a.x)+'" y="'+n(a.y)+'" text-anchor="'+a.anchor+'">'+esc(a.text)+'</text>').join("");
- const start=new Date(d0).toISOString().slice(0,10),end=new Date(d1).toISOString().slice(0,10);
+ if(group.length)groups.push(group);
+ if(quote.length&&start<quote[0].date)gaps.unshift({from:start,to:quote[0].date,left:x(start),right:x(quote[0].date)});
+ if(quote.length&&end>quote.at(-1).date)gaps.push({from:quote.at(-1).date,to:end,left:x(quote.at(-1).date),right:x(end)});
+ const events=other.map(p=>({...p,x:x(p.date)}));
+ return {quote,trades,other,points,labels:layoutAuditPriceLabels(points),groups,dates,dateTicks,gaps,events,scale,start,end};
+}
+const n=v=>Number(v.toFixed(2));
+const plotTitle=p=>p.kind==="corporate_action"?"Conversión → "+(p.successor||"efectivo"):
+ (p.kind==="buy"?"Compra":"Venta")+" sin precio de mercado";
+function chartDataTable(model,currency){
+ const rows=[...model.points,...model.events].sort((a,b)=>b.date.localeCompare(a.date)||a.kind.localeCompare(b.kind));
+ return '<details class="audit-price-data"><summary>Ver todos los precios y eventos · '+rows.length+'</summary>'+
+  '<div class="audit-price-data-scroll"><table class="audit-price-data-table"><thead><tr><th>Fecha</th><th>Tipo</th><th>Precio ('+currency+')</th></tr></thead><tbody>'+
+  rows.map(p=>'<tr><td>'+esc(p.date)+'</td><td>'+esc(p.price===null?plotTitle(p):p.kind==="modelled"?"Venta OHLC simulada (no observada)":priceName(p))+
+    '</td><td>'+(p.price===null?"N/D":'<span title="'+esc(String(p.price))+'">'+esc(fullPrice(p.price))+'</span>')+'</td></tr>').join("")+
+  '</tbody></table></div></details>';
+}
+export function renderAuditPriceChart(track,ticker){
+ const m=buildAuditChartModel(track,ticker);
+ if(!m.dates.length)return '<p class="audit-method-note">No existen ejecuciones o cierres con fecha para este activo.</p>';
  const currency=esc(track.currency||"divisa sin verificar");
- return '<svg viewBox="0 0 920 270" class="audit-price-chart" role="img" aria-label="Fechas y precios observados de '+esc(ticker)+' con puntos de compra y venta">'+
+ const grid=m.scale?m.scale.ticks.map(v=>{
+  const y=n(AX.bottom-(AX.bottom-AX.top)*(v-m.scale.lo)/(m.scale.hi-m.scale.lo));
+  const digits=Math.max(0,Math.min(12,-Math.floor(Math.log10(m.scale.step))+1));
+  const value=new Intl.NumberFormat("es-ES",{maximumFractionDigits:digits}).format(v);
+  return '<line class="audit-grid-line" x1="'+AX.left+'" x2="'+AX.right+'" y1="'+y+'" y2="'+y+'"/>'+
+   '<text class="audit-axis-label" text-anchor="end" x="'+(AX.left-9)+'" y="'+(y+4)+'">'+esc(value)+'</text>';
+ }).join(""):"";
+ const dates=m.dateTicks.map(p=>'<line class="audit-date-tick" x1="'+n(p.x)+'" x2="'+n(p.x)+'" y1="'+AX.bottom+'" y2="'+(AX.bottom+5)+'"/>'+
+  '<text class="audit-axis-label" x="'+n(p.x)+'" y="302" text-anchor="'+(p.date===m.start&&m.start!==m.end?"start":p.date===m.end&&m.start!==m.end?"end":"middle")+'">'+esc(p.date)+'</text>').join("");
+ const shade=m.gaps.map(g=>'<rect class="audit-unobserved-gap" x="'+n(g.left)+'" y="'+AX.top+'" width="'+n(g.right-g.left)+'" height="'+(AX.bottom-AX.top)+'"><title>Sin cierres de mercado archivados entre '+esc(g.from)+' y '+esc(g.to)+'</title></rect>').join("");
+ const lines=m.groups.filter(g=>g.length>1).map(g=>'<polyline class="audit-price-line" points="'+g.map(p=>n(p.x)+","+n(p.y)).join(" ")+'"/>').join("");
+ const dots=m.points.map(p=>{
+  const cls=p.kind==="close"?"audit-close-dot":p.kind==="modelled"?"audit-modelled-dot":p.kind==="buy"?"audit-buy-dot":"audit-sell-dot";
+  const guide=p.kind==="close"?"":'<line class="'+(p.kind==="buy"?"audit-buy-guide":"audit-sell-guide")+'" x1="'+n(p.x)+'" x2="'+n(p.x)+'" y1="'+n(p.y)+'" y2="'+AX.bottom+'"/>';
+  return guide+'<circle class="'+cls+'" cx="'+n(p.x)+'" cy="'+n(p.y)+'" r="'+(p.kind==="close"?3.5:6.5)+'" '+(p.kind==="modelled"?'fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="3 3"':"")+'><title>'+esc(rawTitle(p))+'</title></circle>';
+ }).join("");
+ const labels=m.labels.map(p=>{
+  const edge=p.y<p.pointY?p.y+4:p.y-13;
+  return '<line class="audit-label-leader" x1="'+n(p.pointX)+'" y1="'+n(p.pointY)+'" x2="'+n(p.x)+'" y2="'+n(edge)+'"/>'+
+    '<text class="audit-point-price audit-price-'+p.kind+'" x="'+n(p.x)+'" y="'+n(p.y)+'" text-anchor="middle">'+esc(p.text)+'</text>';
+ }).join("");
+ // Unpriced events occupy their own rail, never the numerical price axis.
+ const grouped=new Map();
+ for(const p of m.events){const key=p.date;const rows=grouped.get(key)||[];rows.push(p);grouped.set(key,rows);}
+ const rail=[...grouped.values()].map(rows=>{
+  const p=rows[0],cx=n(p.x),title=rows.map(r=>r.date+" · "+plotTitle(r)).join("; ");
+  return '<g class="'+(rows.some(r=>r.kind==="corporate_action")?"audit-corporate-marker":"audit-undocumented-operation")+'">'+
+   '<line class="audit-undocumented-guide" x1="'+cx+'" x2="'+cx+'" y1="'+(AX.rail-8)+'" y2="'+(AX.rail+8)+'"/>'+
+   '<circle class="audit-date-event" cx="'+cx+'" cy="'+AX.rail+'" r="5"><title>'+esc(title)+'</title></circle></g>';
+ }).join("");
+ const gapNote=m.gaps.length?'<p class="audit-gap-summary">Sin cierres de mercado archivados en '+m.gaps.length+' '+(m.gaps.length===1?"intervalo":"intervalos")+' (sombreado). No se reconstruyen precios.</p>':"";
+ const latest=m.quote.at(-1);
+ const summary='<div class="audit-price-summary"><span><strong>'+esc(ticker)+'</strong> · '+m.quote.length+' cierres archivados · '+m.trades.length+' operaciones con precio'+(m.events.length?' · '+m.events.length+' eventos sin precio':"")+'</span>'+
+  (latest?'<span>Último cierre: <strong>'+esc(fmt(latest.price))+' '+currency+'</strong> · '+esc(latest.date)+'</span>':"")+'</div>';
+ const title=m.scale?"Fechas y precios de "+ticker+" con operaciones paper":"Operaciones con fecha y precio no conservado";
+ return summary+gapNote+
+  (!m.scale?'<p class="audit-method-note">Las operaciones tienen fecha, pero no un precio de ejecución o cierre conservado. Sus marcadores se sitúan únicamente sobre el eje temporal.</p>':"")+
+  '<div class="audit-price-scroll" tabindex="0" role="region" aria-label="Gráfico de precios y operaciones; desplazamiento horizontal si es necesario">'+
+  '<svg viewBox="0 0 920 320" class="audit-price-chart" role="img" aria-label="'+esc(title)+'">'+
   '<title>'+esc(ticker)+' · precios, compras y ventas paper</title>'+
-  '<line x1="60" y1="220" x2="870" y2="220" class="audit-axis"/>'+
-  '<line x1="60" y1="33" x2="60" y2="220" class="audit-axis"/>'+
-  '<text x="54" y="38" text-anchor="end" class="audit-axis-label">'+fmt(hi)+'</text>'+
-  '<text x="54" y="220" text-anchor="end" class="audit-axis-label">'+fmt(lo)+'</text>'+
-  '<text x="60" y="247" class="audit-axis-label">'+esc(start)+'</text>'+
-  '<text x="870" y="247" text-anchor="end" class="audit-axis-label">'+esc(end)+'</text>'+
-  '<text x="870" y="27" text-anchor="end" class="audit-axis-label">Precio ('+currency+')</text>'+
-  gapHighlight+lines+tradeGuides+corporateAnnotations+undatedPrices+closeDots+markers+labels+'</svg>'+
-  '<div class="audit-legend"><span class="audit-legend-buy">● Compras registradas</span><span class="audit-legend-sell">● Ventas registradas</span><span class="audit-legend-close">◌ Ventas OHLC simuladas (no observadas)</span><span class="audit-legend-close">● Precio de cierre de mercado (no es una operación)</span><span class="audit-legend-corporate">│ Conversión corporativa, no venta</span></div>'+
-  '<p class="audit-method-note">Las abscisas son fechas de sesión y las ordenadas son precios en '+currency+
-  '. Los precios aparecen sobre cada punto. Los puntos azules son cierres archivados de mercado, NO ejecuciones. Las compras y ventas registradas se distinguen de los círculos discontinuos: estos últimos representan salidas modeladas mediante OHLC histórico, nunca ventas observadas en vivo. El área sombreada indica un intervalo sin cierres archivados y no un movimiento supuesto. Las operaciones sin precio constan solo por fecha. No se interpolan cierres ni se reconstruyen horas de ejecución no guardadas. '+
-  (quote.length<2?'No existe una serie de cierres suficiente para mostrar una trayectoria continua.':'')+'</p>';
+  (m.scale?'<text x="'+AX.right+'" y="24" text-anchor="end" class="audit-axis-label">Precio ('+currency+')</text>':"")+
+  shade+grid+'<line class="audit-axis" x1="'+AX.left+'" x2="'+AX.right+'" y1="'+AX.bottom+'" y2="'+AX.bottom+'"/>'+
+  lines+dots+labels+
+  (m.events.length?'<line class="audit-event-rail" x1="'+AX.left+'" x2="'+AX.right+'" y1="'+AX.rail+'" y2="'+AX.rail+'"/>'+
+   '<text class="audit-axis-label" x="'+(AX.left-9)+'" y="'+(AX.rail+4)+'" text-anchor="end">Sin precio</text>':"")+rail+dates+'</svg></div>'+
+  '<div class="audit-legend"><span class="audit-legend-buy">● Compras registradas</span><span class="audit-legend-sell">● Ventas registradas</span><span class="audit-legend-close">◌ Ventas OHLC simuladas (no observadas)</span><span class="audit-legend-close">● Precio de cierre de mercado (no es una operación)</span><span class="audit-legend-corporate">│ Conversión corporativa, no venta / evento sin precio</span></div>'+
+  '<p class="audit-method-note">Los puntos azules son cierres archivados de mercado, NO ejecuciones. Las compras y ventas registradas se distinguen de los círculos discontinuos: estos últimos son salidas modeladas mediante OHLC histórico. Consulta cada punto para ver fecha y precio, o abre la tabla completa. Las etiquetas visibles se limitan para evitar solapamientos. No se interpolan precios ni se reconstruyen horas.</p>'+
+  chartDataTable(m,currency);
 }
 /** One and the same table is used by an algorithm fiche and the operational register. */
 export function renderTradeLotsTable(track, key="recent", descending=true){
@@ -526,7 +529,7 @@ export function renderOperationsAudit(doc,id,selectedTicker=null,view={}){
   '<div class="audit-chart-area"><h4>Precio histórico del activo y ejecuciones</h4>'+
   '<label class="audit-ticker-picker">Acción <select id="audit-ticker" aria-label="Elegir ticker del gráfico">'+
   symbols.map(t=>'<option value="'+esc(t)+'"'+(t===chosen?' selected':'')+'>'+esc(t)+'</option>').join("")+'</select></label>'+
-  chart(track,chosen)+'</div>':
+  renderAuditPriceChart(track,chosen)+'</div>':
   '<p class="audit-method-note">Los NAV globales no bastan para reconstruir operaciones. No se publican compras o ventas sin evidencias individuales.</p>';
  const sessionColumns=buildSessionActionColumns(track);
  const sessionTickers=renderSessionTickerList;
