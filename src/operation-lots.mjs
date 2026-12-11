@@ -35,6 +35,11 @@ export function buildOperationLots(track) {
     if (lot.remaining > epsilon && !lot.converted) {
      lot.remaining *= a.ratio;
      lot.splitFactor *= a.ratio;
+     // Express aggregate sold units and the average selling price in the
+     // same split-adjusted units as remaining shares. Each sale receipt below
+     // retains the actual historical quantity and execution price.
+     lot.saleQuantity *= a.ratio;
+     if (positive(lot.lastSalePrice)) lot.lastSalePrice /= a.ratio;
      if (positive(lot.basisUnit)) lot.basisUnit /= a.ratio;
     }
    }
@@ -50,7 +55,8 @@ export function buildOperationLots(track) {
     buyDate: date, saleDate: null, entryPrice: price, lastSalePrice: null,
     quantityBought: qty, remaining: qty ?? 0, splitFactor: 1,
     boughtCost: invested, basisUnit: invested !== null ? invested / qty : null,
-    saleQuantity: 0, saleNotional: 0, realised: 0, feeComplete: buyFee !== null,
+    saleQuantity: 0, saleNotional: 0, soldCost: 0, realised: 0, sales: [],
+    entryFeeKnown: buyFee !== null, feeComplete: buyFee !== null,
     converted: false, convertedTo: null, uncertain: qty === null,
     saleEvidenceMissing: false, salePriceMissing: false,
     modelledSale: false, source: a.price_basis || "not_recorded"
@@ -87,8 +93,17 @@ export function buildOperationLots(track) {
     if (isModelledExit(a)) lot.modelledSale = true;
     if (salePrice === null) lot.salePriceMissing = true;
     else lot.saleNotional += filled * salePrice;
-    if (salePrice === null || lot.basisUnit === null) lot.saleEvidenceMissing = true;
-    else lot.realised += filled * (salePrice - lot.basisUnit) - allocatedFee;
+    const soldBasis = lot.basisUnit === null ? null : filled * lot.basisUnit;
+    const salePnl = salePrice === null || soldBasis === null ? null :
+     filled * salePrice - soldBasis - allocatedFee;
+    if (soldBasis !== null) lot.soldCost += soldBasis;
+    if (salePnl === null) lot.saleEvidenceMissing = true;
+    else lot.realised += salePnl;
+    const certified = !isModelledExit(a) ? goodNumber(salePnl) : null;
+    lot.sales.push({date, quantity:filled, price:salePrice, splitFactor:lot.splitFactor,
+     fee:saleFee === null ? null : allocatedFee, cost:soldBasis, pnl:certified,
+     returnPct:safeReturn(certified,soldBasis), modelled:isModelledExit(a),
+     feeComplete:lot.entryFeeKnown && saleFee !== null});
     lot.feeComplete &&= saleFee !== null;
     lot.lastSalePrice = salePrice;
     lot.saleDate = date;
@@ -101,8 +116,13 @@ export function buildOperationLots(track) {
    lots.push({
     id:ticker + "_unmatched_" + (++ordinal),ticker,buyDate:null,saleDate:date,
     entryPrice:null,lastSalePrice:salePrice,quantityBought:null,remaining:0,
-    splitFactor:1,boughtCost:null,basisUnit:null,saleQuantity:0,saleNotional:0,
-    realised:0,feeComplete:false,converted:false,convertedTo:null,uncertain:true,
+    splitFactor:1,boughtCost:null,basisUnit:null,
+    saleQuantity:required ?? 0,saleNotional:required !== null && salePrice !== null ? required * salePrice : 0,
+    soldCost:0,realised:0,entryFeeKnown:false,feeComplete:false,
+    sales:[{date,quantity:required,price:salePrice,splitFactor:1,
+     fee:required !== null && saleFee !== null ? saleFee * required / a.quantity : null,
+     cost:null,pnl:null,returnPct:null,modelled:isModelledExit(a),feeComplete:false}],
+    converted:false,convertedTo:null,uncertain:true,
     saleEvidenceMissing:true,salePriceMissing:salePrice===null,
     modelledSale:isModelledExit(a),
     source:"unmatched_sale"
@@ -126,12 +146,23 @@ export function buildOperationLots(track) {
    ? lot.realised + (isOpen ? lot.remaining * (close.price - lot.basisUnit) : 0)
    : null;
   const salePrice = lot.salePriceMissing ? null : lot.saleQuantity > epsilon ? lot.saleNotional / lot.saleQuantity : lot.lastSalePrice;
+  // Realized return has its own denominator: the entry cost allocated to
+  // the SOLD units only, inclusive of documented purchase fees. It does not
+  // depend on a current mark for an unsold position.
+  const sold = lot.sales.length > 0;
+  const realizedPnl = sold && !lot.uncertain && !lot.saleEvidenceMissing &&
+   !lot.modelledSale && positive(lot.soldCost) ? goodNumber(lot.realised) : null;
+  const realizedReturnPct = safeReturn(realizedPnl,lot.soldCost);
+  const soldPct = sold && !lot.uncertain && positive(lot.quantityBought) ?
+   Math.min(100,100 * lot.saleQuantity / (lot.quantityBought * lot.splitFactor)) : null;
   return {
    id:lot.id, ticker:lot.ticker, buyDate:lot.buyDate, saleDate:lot.saleDate,
    action:status, buyPrice:positive(lot.entryPrice) ? lot.entryPrice / lot.splitFactor : null,
    buyPriceOriginal:lot.entryPrice, salePrice:positive(salePrice) ? salePrice : null,
    shares:lot.quantityBought, remainingShares:isOpen ? lot.remaining : 0,
-   soldShares:lot.saleQuantity, splitFactor:lot.splitFactor, invested:lot.boughtCost,
+   soldShares:lot.saleQuantity, soldPct, splitFactor:lot.splitFactor, invested:lot.boughtCost,
+   sales:lot.sales, soldCost:sold && lot.boughtCost !== null ? lot.soldCost : null,
+   realizedPnl, realizedReturnPct,
    pnl:goodNumber(pnl), returnPct:safeReturn(pnl,lot.boughtCost),
    markDate:isOpen ? close?.date || null : null,
    markPrice:isOpen ? close?.price || null : null,
@@ -150,7 +181,7 @@ export function sortOperationLots(rows, key="recent", descending=true) {
   }
   const get = row => ({
    ticker:row.ticker, action:row.action, buyPrice:row.buyPrice,
-   salePrice:row.salePrice, returnPct:row.returnPct, pnl:row.pnl,
+   salePrice:row.salePrice, realizedReturnPct:row.realizedReturnPct, returnPct:row.returnPct, pnl:row.pnl,
    invested:row.invested, shares:row.shares
   })[key];
   const x=get(a),y=get(b);

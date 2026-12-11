@@ -537,15 +537,23 @@ p{line-height:1.6;text-align:justify;text-align-last:left;hyphens:auto}p.lead{co
 .audit-lot-stats span{font:650 .72rem system-ui,sans-serif;background:#f4f7fa;border:1px solid #dae5ef;border-radius:6px;padding:6px 9px;color:#335471}
 .audit-lot-stats .audit-warning{background:#fff7e8;color:#77541d;border-color:#e9cea0}
 .audit-lot-scroll{max-height:560px;overflow:auto;scrollbar-gutter:stable}
-.audit-lot-table{min-width:950px;width:100%;font:650 .74rem/1.4 system-ui,sans-serif}
+.audit-lot-table{min-width:1010px;width:100%;font:650 .74rem/1.4 system-ui,sans-serif}
 .audit-lot-table thead{position:sticky;top:0;z-index:2}
-.audit-lot-table th{padding:0;background:#f1f5f9;white-space:nowrap}
+.audit-lot-table th{padding:0;background:#f1f5f9;white-space:normal}
 .audit-lot-table th button{display:block;width:100%;text-align:left;border:0;background:transparent;padding:12px 10px;cursor:pointer;color:#365574;font:760 .72rem system-ui,sans-serif}
 .audit-lot-table th button:hover{background:#e6edf5}
 .audit-lot-table td{padding:10px 9px;border-bottom:1px solid #e4e9ee;vertical-align:top;font-variant-numeric:tabular-nums;white-space:nowrap}
 .audit-lot-table tbody tr:nth-child(even){background:#fafbfd}
-.audit-lot-table td small{display:block;color:#6f7f90;font:550 .66rem/1.4 system-ui,sans-serif;white-space:normal;min-width:110px;margin-top:3px}
-.audit-lot-table td:nth-child(6) small{min-width:140px}
+.audit-lot-table td small{display:block;color:#6f7f90;font:550 .66rem/1.4 system-ui,sans-serif;white-space:normal;min-width:76px;margin-top:3px}
+.audit-lot-table td:nth-child(2) small{min-width:128px}
+.audit-lot-table .audit-sale-cell{min-width:118px}
+.audit-lot-table .audit-realized-cell{min-width:115px}
+.audit-lot-table .audit-realized-cell small{font-variant-numeric:tabular-nums}
+.audit-sale-detail{margin-top:5px;max-width:180px;white-space:normal}
+.audit-sale-detail summary{cursor:pointer;color:#285d85;font:650 .66rem/1.4 system-ui,sans-serif}
+.audit-sale-receipt{margin:5px 0;padding:5px 6px;border-left:2px solid #d5e0e9;background:#f4f7fa;font:600 .65rem/1.4 system-ui,sans-serif}
+.audit-sale-receipt small{margin-top:2px!important}
+.audit-sale-detail[open]{min-width:148px}
 .audit-lot-table .audit-gain{color:#147655;font-weight:800}
 .audit-lot-table .audit-loss{color:#ae4242;font-weight:800}
 .audit-lot-status{display:inline-block;font:780 .67rem/1.45 system-ui,sans-serif;color:#245574;background:#eaf2f7;border-radius:5px;padding:4px 7px;white-space:nowrap}
@@ -557,7 +565,7 @@ p{line-height:1.6;text-align:justify;text-align-last:left;hyphens:auto}p.lead{co
 @media(max-width:650px){
  .audit-subtabs button{flex:1;padding:11px 8px;font-size:.75rem}
  .audit-lot-scroll{max-height:480px}
- .audit-lot-table{min-width:930px}
+ .audit-lot-table{min-width:1010px}
 }
 
 

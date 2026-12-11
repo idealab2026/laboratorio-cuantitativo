@@ -164,7 +164,7 @@ def corporate_events(ledger):
         events.append((previous,successor,item))
     return events
 
-def classic_execution_prices(ledger):
+def classic_execution_prices(ledger, *, fees=None):
     """Resolve classic buy/sell fills from verifiable book data and fee math.
 
     A converted predecessor's original_position retains its real entry fill.
@@ -192,6 +192,7 @@ def classic_execution_prices(ledger):
     if not isinstance(commission,(int,float)) or isinstance(commission,bool) or not 0<=commission<.05:
         return out
     buys=defaultdict(list)
+    sells=defaultdict(list)
     splits=defaultdict(list)
     for event in ledger.get("events",[]):
         if not isinstance(event,dict):continue
@@ -199,9 +200,40 @@ def classic_execution_prices(ledger):
         if not ticker or not date(event.get("date")):continue
         if event.get("type")=="buy" and number(event.get("shares")):
             buys[(event["date"],ticker)].append(number(event["shares"]))
+        if event.get("type")=="sell":
+            sells[(event["date"],ticker)].append(event)
         if event.get("type")=="split":
             splits[ticker].append(event["date"])
-    for trade in ledger.get("trades",[]):
+
+    # Recover exact accounting fees only where the original cost/proceeds and
+    # a unique fill quantity reconcile with the documented commission.
+    # This is read-only evidence enrichment, never a new ledger transaction.
+    def remember_fee(key, qty, price, amount):
+        if fees is None or not number(qty) or not number(price):
+            return
+        expected=qty*price*commission
+        if amount>=-1e-8 and abs(amount-expected)<=max(1e-7,expected*1e-8):
+            fees[key]=(max(0.0,amount),qty,price)
+
+    candidates=list(positions.items())+[(old,change["original_position"])
+                                      for old,new,change in corporate_events(ledger)]
+    for ticker,position in candidates:
+        if not isinstance(position,dict):continue
+        entry=date(position.get("entry_date"))
+        qty=number(position.get("shares"))
+        price=number(position.get("entry_price"))
+        cost=number(position.get("cost"))
+        records=buys.get((entry,ticker),[])
+        if (entry and qty and price and cost and len(records)==1 and
+                abs(records[0]-qty)<1e-7 and not any(entry<split for split in splits[ticker])):
+            remember_fee((entry,ticker,"buy"),qty,price,cost-qty*price)
+    trades=[t for t in ledger.get("trades",[]) if isinstance(t,dict)]
+    entry_counts=defaultdict(int)
+    exit_counts=defaultdict(int)
+    for trade in trades:
+        entry_counts[(date(trade.get("entry_date")),clean_ticker(trade.get("ticker")))]+=1
+        exit_counts[(date(trade.get("exit_date")),clean_ticker(trade.get("ticker")))]+=1
+    for trade in trades:
         if not isinstance(trade,dict):continue
         ticker=clean_ticker(trade.get("ticker"))
         entry=date(trade.get("entry_date"));exit_day=date(trade.get("exit_date"))
@@ -222,6 +254,18 @@ def classic_execution_prices(ledger):
         if (entry,ticker,"buy") not in out:
             out[(entry,ticker,"buy")]=(cost/qty/(1+commission),"trade_entry_cost_derived")
         out[(exit_day,ticker,"sell")]=(proceeds/qty/(1-commission),"trade_net_proceeds_derived")
+        # A classical sale liquidates the complete holding. Do not recover a
+        # fee if multiple trades or ambiguous events share the same key.
+        sale_rows=sells[(exit_day,ticker)]
+        if (entry_counts[(entry,ticker)]==1 and exit_counts[(exit_day,ticker)]==1
+                and len(sale_rows)==1):
+            raw_sale_qty=sale_rows[0].get("shares")
+            sale_qty=number(raw_sale_qty)
+            if raw_sale_qty is None or (sale_qty is not None and abs(sale_qty-qty)<1e-7):
+                buy_price=out[(entry,ticker,"buy")][0]
+                sale_price=out[(exit_day,ticker,"sell")][0]
+                remember_fee((entry,ticker,"buy"),qty,buy_price,cost-qty*buy_price)
+                remember_fee((exit_day,ticker,"sell"),qty,sale_price,qty*sale_price-proceeds)
     return out
 
 GENETIC_LEDGER = "AGENTE/genetic_invest_agent/registro_historico/diario_portfolio_forward_2026-10-12.json"
@@ -232,7 +276,8 @@ def normalize_ledger(ledger, source):
     """Return dated executed actions; do not present unfilled signals as purchases."""
     out=defaultdict(list)
     score_map=selected_scores(ledger)
-    classic_prices=classic_execution_prices(ledger) if source=="classic_sp500_state/ledger.json" else {}
+    classic_fees={}
+    classic_prices=classic_execution_prices(ledger,fees=classic_fees) if source=="classic_sp500_state/ledger.json" else {}
     events=ledger.get("events") or []
     monthly=source in {"capital_cycle_state/ledger.json","buy_the_dip_state/ledger.json"}
     monthly_signals={signal.get("date"):signal for signal in (ledger.get("signals") or [])
@@ -309,8 +354,17 @@ def normalize_ledger(ledger, source):
                     if isinstance(holding,dict) and holding.get("entry_date")==day:
                         pr=holding.get("entry_price",holding.get("entry_price_eur"))
                         if number(pr):price_basis="position_entry"
+                fee=event.get("fee")
+                recovered_fee=classic_fees.get((day,ticker,action))
+                if fee is None and recovered_fee and number(pr):
+                    amount,verified_qty,verified_price=recovered_fee
+                    if (abs(pr-verified_price)<=max(1e-8,verified_price*1e-9) and
+                            (qty is None and action=="sell" or
+                             number(qty) is not None and abs(qty-verified_qty)<1e-7)):
+                        fee=amount
+                        if qty is None and action=="sell":qty=verified_qty
                 add_event(out,day,action,ticker,pr,qty,reason,basis,source,
-                          signal_date,price_basis=price_basis,fee=event.get("fee"))
+                          signal_date,price_basis=price_basis,fee=fee)
                 if day and ticker:exit_policy(out[day][-1],event)
     # Closed trades with explicit entry/exit prices are a separate, verifiable
     # representation; skip them if corresponding event rows already exist.

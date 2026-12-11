@@ -230,7 +230,8 @@ jobs:
           node --input-type=module <<'NODE'
           import assert from 'node:assert/strict';
           import {readFileSync} from 'node:fs';
-          import {verifyOperationsAudit,buildSessionActionColumns,buildAuditChartModel,renderAuditPriceChart} from './dist/src/operations-audit.mjs';
+          import {verifyOperationsAudit,buildSessionActionColumns,buildAuditChartModel,renderAuditPriceChart,renderTradeLotsTable} from './dist/src/operations-audit.mjs';
+          import {buildOperationLots} from './dist/src/operation-lots.mjs';
           const doc=JSON.parse(readFileSync('dist/data/operations-audit.json','utf8'));
           const stats=verifyOperationsAudit(doc);
           assert.equal(stats.count,64);
@@ -260,6 +261,25 @@ jobs:
           }
           console.log('Browser-verified operation tracks:',stats.count,'with recorded executions:',stats.withExecution);
           console.log('AUDIT CHARTS',JSON.stringify({tracks:stats.count,charts,markers,maxLabels,empty}));
+          let lotsChecked=0,partialLots=0,realizedLots=0;
+          for(const [id,track] of Object.entries(doc.tracks)){
+            const lots=buildOperationLots(track);
+            if(lots.length)assert.ok(renderTradeLotsTable(track).includes('Rentabilidad realizada'),id);
+            for(const l of lots){
+              lotsChecked++;
+              if(l.action==='parcial')partialLots++;
+              if(l.modelledSale)assert.equal(l.realizedReturnPct,null,id+' OHLC sale certified');
+              if(l.sales.length===0)assert.equal(l.realizedReturnPct,null,id+' open lot realized');
+              if(Number.isFinite(l.realizedReturnPct)){
+                realizedLots++;
+                assert.ok(l.soldCost>0&&Number.isFinite(l.realizedPnl),id+' missing realized basis');
+                assert.ok(Math.abs(l.realizedReturnPct-l.realizedPnl/l.soldCost*100)<1e-8,id+' realized denominator');
+                if(l.action==='cerrada'&&Number.isFinite(l.returnPct))
+                  assert.ok(Math.abs(l.realizedReturnPct-l.returnPct)<1e-7,id+' closed lot reconciliation');
+              }
+            }
+          }
+          console.log('AUDIT LOTS',JSON.stringify({tracks:stats.count,lotsChecked,partialLots,realizedLots}));
           NODE
       - name: Authenticate the packaged institutional feed before publication
         env:

@@ -4,6 +4,35 @@ from collections import Counter
 from build_operations_audit import MODELLED_EXIT_BASES, build, normalize_ledger, rule_reason, price_history, pending_signals, live_book, buy_the_dip_monitor, buy_dip_universe, classic_open_incidents, read
 
 class OperationsAuditTests(unittest.TestCase):
+    def test_classic_realized_return_reconciles_cost_and_net_sale_proceeds(self):
+        ledger,_=read("classic_sp500_state/ledger.json")
+        book=ledger["books"]["genetic_frozen"]
+        actions=normalize_ledger(book,"classic_sp500_state/ledger.json")
+        trade=next(t for t in book["trades"] if t["ticker"]=="IDXX"
+                   and t["entry_date"]=="2026-10-15" and t["exit_date"]=="2026-11-19")
+        buy=next(a for a in actions[trade["entry_date"]] if a["ticker"]=="IDXX" and a["side"]=="buy")
+        sell=next(a for a in actions[trade["exit_date"]] if a["ticker"]=="IDXX" and a["side"]=="sell")
+        self.assertAlmostEqual(buy["price"]*buy["quantity"]+buy["fee"],trade["entry_cost"],places=7)
+        self.assertAlmostEqual(sell["price"]*sell["quantity"]-sell["fee"],trade["proceeds"],places=7)
+        self.assertAlmostEqual(trade["proceeds"]-trade["entry_cost"],trade["net_pnl"]-trade["dividends"],places=7)
+        # Unique open inventory also contains its actual capitalized entry fee.
+        pos={"entry_date":"2026-10-15","entry_price":100.0,"shares":10.0,"cost":1001.0}
+        fixture={"positions":{"ABT":pos},"events":[{"date":"2026-10-15","type":"buy","ticker":"ABT","shares":10.0}]}
+        abt=normalize_ledger(fixture,"classic_sp500_state/ledger.json")["2026-10-15"][0]
+        self.assertAlmostEqual(abt["price"]*abt["quantity"]+abt["fee"],pos["cost"],places=7)
+
+    def test_classic_fee_recovery_refuses_ambiguous_quantities(self):
+        from build_operations_audit import classic_execution_prices
+        book={"positions":{},"events":[
+            {"type":"buy","date":"2026-10-01","ticker":"ABC","shares":10},
+            {"type":"buy","date":"2026-10-01","ticker":"ABC","shares":5},
+            {"type":"sell","date":"2026-10-02","ticker":"ABC"}],
+            "trades":[{"ticker":"ABC","entry_date":"2026-10-01","exit_date":"2026-10-02",
+                       "entry_cost":1001.0,"proceeds":1098.9,"dividends":0.0,"net_pnl":97.9}]}
+        fees={}
+        classic_execution_prices(book,fees=fees)
+        self.assertEqual(fees,{})
+
     @classmethod
     def setUpClass(cls):
         cls.doc=build()
@@ -548,11 +577,24 @@ class AllStrategyOperationReconciliationTests(unittest.TestCase):
                          Counter(e["fee"] for e in recorded))
         self.assertTrue(all(isinstance(a.get("fee"),(int,float))
                             and a["fee"] >= 0 for a in executed))
-        # Classic purchase records have no explicit commission amount per fill.
+        # The classic ledger preserves cost inclusive of commission. Recover
+        # the fee only where an original fill quantity and cost reconcile.
         classic = self.audit["tracks"]["IL-012"]
-        purchase = next(a for day in classic["sessions"] for a in day["actions"]
-                        if a["side"]=="buy" and a["ticker"]=="ABT")
-        self.assertIsNone(purchase.get("fee"))
+        purchase = next(a for day in classic["sessions"] if day["date"]=="2026-10-15"
+                        for a in day["actions"] if a["side"]=="buy" and a["ticker"]=="ABT")
+        ledger,_=read("classic_sp500_state/ledger.json")
+        book=ledger["books"]["genetic_frozen"]
+        position=book["positions"].get("ABT",{})
+        if position.get("entry_date")=="2026-10-15":
+            cost=position["cost"]
+        else:
+            closed=next(t for t in book["trades"] if t["ticker"]=="ABT"
+                        and t["entry_date"]=="2026-10-15")
+            cost=closed["entry_cost"]
+        config,_=read("classic_sp500/config.json")
+        self.assertIsNotNone(purchase["fee"])
+        self.assertAlmostEqual(purchase["fee"],purchase["price"]*purchase["quantity"]*config["execution"]["commission"],places=7)
+        self.assertAlmostEqual(purchase["price"]*purchase["quantity"]+purchase["fee"],cost,places=7)
         self.assertIsInstance(classic["splits"],list)
 
     def test_kvue_original_buy_and_conversion_are_visible_and_not_a_sale(self):

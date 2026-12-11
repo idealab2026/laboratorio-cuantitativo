@@ -4,7 +4,7 @@ import {verifyFinancialSankeys} from "./financial-sankey.mjs?v=8703c77268d8";
 import {verifyOriginalPaper} from "./original-paper.mjs?v=09d1682e1f33";
 import {algorithmIntroduction,algorithmTheory,paperLeaderboard,economicRecordFor} from "./algorithm-detail.mjs?v=bd00226de8e0";
 import {glossaryGroups,searchGlossary,verifyGlossary} from "./glossary.mjs";
-import {verifyOperationsAudit,renderOperationsAudit,installAuditChartInteraction,renderTradeLotsTable,summarizeOperationsAudit,buildSessionActionColumns,renderSessionTickerList,renderSessionSales,gsExitHistory} from "./operations-audit.mjs?v=52ad81a6778c";
+import {verifyOperationsAudit,renderOperationsAudit,installAuditChartInteraction,renderTradeLotsTable,summarizeOperationsAudit,buildSessionActionColumns,renderSessionTickerList,renderSessionSales,gsExitHistory} from "./operations-audit.mjs?v=e57fd0271a59";
 import {parseLocalPaperResults,parseLocalPaperCurves,summarizePrivatePaper} from "./private-paper.mjs?v=4baff08a2202";
 import {signalResearchSummary,methodCatalog} from "./paper-methods.mjs";
 import {parseLocalCagr2031} from "./private-theses.mjs";
@@ -3048,7 +3048,7 @@ $("app").addEventListener("click",e=>{
   }
  }
  else if(action==="audit-sort"){
-  if(!["ticker","action","buyPrice","salePrice","returnPct","pnl","invested","shares"].includes(value))return;
+  if(!["ticker","action","buyPrice","salePrice","realizedReturnPct","returnPct","pnl","invested","shares"].includes(value))return;
   const inHealth=state.view==="monitoring";
   if(inHealth){
    if(state.monitoringSort===value)state.monitoringDesc=!state.monitoringDesc;
