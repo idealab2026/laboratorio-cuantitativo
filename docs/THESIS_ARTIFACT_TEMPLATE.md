@@ -104,6 +104,23 @@ Para cada escenario, publicar tablas anuales suficientes de ingresos, márgenes,
 
 ## H. Valoración y controles
 
+### H1. Ventas LTM, cotización y múltiplos (9.4; obligatorio)
+
+| Período fiscal | Fecha publicación y hora/zona si conocida | Fecha cierre mercado | Ventas LTM y cuatro trimestres/semestres fuente | Moneda/FX | Precio sin ajuste y ajustado por splits | Acciones por clase compatibles | Capitalización | Deuda / caja / preferentes / minoritarios / otros | EV | P/S | EV/ventas | Base común y series indexadas | Referencias / exclusiones |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+
+Conservar datos sin redondear, fechas efectivas y ajustes en el registro numérico público; aplicar las fórmulas y convención temporal de 9.4 del estándar. Identificar N/D o N/M sin rellenar huecos. Registrar en `framework_coverage` los IDs `sales_market_history`, `sales_price_indexed` y `sales_multiple_overlay`, capítulo `valuation`, subepígrafe `Análisis histórico de múltiplos`, con localizadores web/PDF y fuentes. Usar ambos gráficos en la decisión, no como anexos decorativos.
+
+| Diagnóstico común a ambas figuras | Resultado y fórmula/IDs | Efecto o justificación en valoración |
+|---|---|---|
+| Crecimiento y CAGR ventas vs precio; ventas/acción; desacople | | |
+| P/S y EV/ventas actual vs rango histórico, mediana, dispersión y n | | |
+| Descomposición crecimiento × cambio P/S × dilución; puente EV a capital | | |
+| Bear/Base/Bull: múltiplo actual → implícito terminal, drivers y justificación | | |
+| Contraste IDC/DCF, márgenes, capital, riesgo y límites | | |
+
+### H2. Controles de valoración
+
 | Elemento | Evidencia / cálculo público | Límite o juicio |
 |---|---|---|
 | Serie histórica homogénea, n, media, mediana y dispersión | | |
@@ -146,7 +163,7 @@ La ratificación debe ser secuencial y estar vinculada a contenido concreto. Un 
 | Versión aprobada y versión servida | |
 | Datos / modelo público accesibles | |
 | Trece capítulos y subepígrafes, orden y contenido | |
-| Marco común: dos Sankey, herramientas estratégicas, MOAT, alfa, tablas mínimas (incluidas las dos de dirección), gráficas, ubicación exacta, columnas, localizadores web/PDF, datos y excepciones autorizadas (`framework_coverage`) | |
+| Marco común: dos Sankey, herramientas estratégicas, MOAT, alfa, dos gráficas de ventas LTM vs precio/múltiplos y su tabla de datos (9.4), tablas mínimas (incluidas las dos de dirección), gráficas, ubicación exacta, columnas, localizadores web/PDF, datos y excepciones autorizadas (`framework_coverage`) | |
 | Registro numérico y apariciones conciliados | |
 | PDF completo revisado y paridad con web | |
 | Enlaces de fuentes y descargas | |

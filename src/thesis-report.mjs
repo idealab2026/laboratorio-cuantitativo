@@ -12,7 +12,7 @@ const pct=n=>valid(n)?(n>0?"+":"")+fmt(n)+" %":"N/D";
 const tickerPattern=/^[A-Z0-9]{1,8}(?:\.[A-Z]{1,3})?$/;
 // Canonical common framework. Amend only on express owner instruction.
 export const THESIS_FRAMEWORK = Object.freeze({
-  "version": "2026-12-08.3",
+  "version": "2026-12-11.1",
   "sections": [
     [
       "summary",
@@ -378,6 +378,22 @@ export const THESIS_FRAMEWORK = Object.freeze({
       "Análisis histórico de múltiplos",
       "Líneas y barras comparativas",
       "Múltiplos históricos, actuales y pares, con denominadores coherentes."
+    ],
+    [
+      "sales_price_indexed",
+      "valuation",
+      "Ventas LTM frente a cotización indexada",
+      "Análisis histórico de múltiplos",
+      "Barras de ventas y línea de precio, eje porcentual común",
+      "Cinco años, frecuencia trimestral, base 0 % común; cierres ajustados por splits, sin dividendos. Datos conocidos a cada fecha, fechas de publicación y de mercado; no unir datos futuros ni rellenar huecos."
+    ],
+    [
+      "sales_multiple_overlay",
+      "valuation",
+      "Ventas LTM frente a múltiplos de valoración",
+      "Análisis histórico de múltiplos",
+      "Barras de ventas LTM absolutas y líneas de múltiplos en doble eje rotulado",
+      "Cinco años, mismo calendario; EV/ventas LTM como referencia industrial y P/S como contraste cuando sea calculable; alternativa sectorial justificada. Compresión/expansión, rango histórico, puente a valoración; sin retorno automático al múltiplo medio."
     ],
     [
       "scenario_targets",
@@ -1318,6 +1334,28 @@ export const THESIS_FRAMEWORK = Object.freeze({
       "Cinco a diez ejercicios y múltiplo actual; períodos homogéneos, denominadores negativos N/M, comparables sectoriales."
     ],
     [
+      "sales_market_history",
+      "valuation",
+      "Serie histórica reproducible de ventas, precio y múltiplos",
+      "Análisis histórico de múltiplos",
+      [
+        "Período fiscal",
+        "Fecha de publicación",
+        "Fecha de mercado",
+        "Ventas LTM",
+        "Precio ajustado por splits",
+        "Acciones compatibles",
+        "Capitalización",
+        "EV",
+        "P/S LTM",
+        "EV/ventas LTM",
+        "Ventas indexadas",
+        "Precio indexado",
+        "Fuente y ajuste"
+      ],
+      "Mismos puntos y moneda de los dos gráficos; registrar componentes EV, precio sin ajuste y base común en el registro numérico; N/D y motivo, sin datos futuros."
+    ],
+    [
       "multiple_valuation",
       "valuation",
       "Puente IDC y valoración por múltiplos",
@@ -1619,6 +1657,8 @@ export const THESIS_FRAMEWORK = Object.freeze({
   ]
 });
 export const THESIS_SECTIONS=THESIS_FRAMEWORK.sections;
+// The previous catalogue used identical chapter/subheading layout. Preserve reading historical reports without granting current compliance.
+const hasMigratedLayout=full=>["2026-12-08.3",THESIS_FRAMEWORK.version].includes(full?.framework_version);
 export function renderThesisFramework(){
  const f=THESIS_FRAMEWORK;
  const list=(kind,s,sub)=>f[kind].filter(row=>row[1]===s&&row[3]===sub).map(row=>{
@@ -1637,7 +1677,7 @@ export function renderThesisFramework(){
 export const LEGACY_THESIS_SECTIONS=Object.freeze([["summary","Resumen"],["business","Negocio y ventajas competitivas"],["competition","Mercado y competidores"],["financial","Lectura financiera"],["management","Equipo directivo, gobierno y asignación de capital"],["drivers","Hipótesis y catalizadores"],["valuation","Valoración y escenarios"],["calculations","Cálculos y trazabilidad numérica"],["risks","Riesgos e invalidación"],["monitoring","Fuentes y seguimiento documental"],["conclusion","Conclusión de inversión"]]);
 export function thesisSectionsFor(full){
  if(full?.framework_version===undefined)return LEGACY_THESIS_SECTIONS;
- if(full.framework_version!==THESIS_FRAMEWORK.version)throw Error("Versión de marco de tesis inválida");
+ if(!hasMigratedLayout(full))throw Error("Versión de marco de tesis inválida");
  return THESIS_SECTIONS;
 }
 const SUMMARY_LABEL=/^(?:\d{1,2}[.)]\s*)?(?:resumen(?: ejecutivo(?: de inversión)?| para el comité)?|investment committee snapshot|investment conclusion|executive summary)$/iu;
@@ -1775,7 +1815,7 @@ function currentThesisProse(ticker,text){
  return changes.reduce((value,[before,after])=>value.replaceAll(before,after),text);
 }
 function revisionHistory(full){
- if(full?.ticker!=="HIMS"||full.framework_version===THESIS_FRAMEWORK.version)return "";
+ if(full?.ticker!=="HIMS"||hasMigratedLayout(full))return "";
  return '<h3>Historial de actualizaciones</h3><div class="thesis-report-copy">'+
  '<p><strong>6–7 de diciembre de 2026.</strong> Corte documental inicial y contraste de la regla DEA; revisión de la valoración, financiación y derechos del convertible. El control de conversión corrigió la interpretación del resultado con cobertura completa.</p>'+
  '<p><strong>8 de diciembre de 2026.</strong> El escenario bajista de continuidad condicionada se distingue del estrés de pérdida total. Se amplían el análisis directivo y competitivo y los cálculos reproducibles. La valoración central y alcista permanece sin cambios. Edición autorizada para publicación por el propietario; certificación íntegra pendiente. Se integra la presentación editorial en un único informe vigente.</p>'+
@@ -1783,7 +1823,7 @@ function revisionHistory(full){
 }
 function integratedSource(full,record,chunks,section){
  const parts=chunks.filter(c=>c.section===section).map(c=>{
-  const migrated=full.framework_version===THESIS_FRAMEWORK.version;
+  const migrated=hasMigratedLayout(full);
   const lines=c.text.split("\n").slice(c.start===0?(full.source_cover_lines??0):migrated?1:0);
   // A single visible Resumen/Conclusión heading; never repeat the legacy cover
   // or its separate snapshot labels. Preserve all substantive text and tables.

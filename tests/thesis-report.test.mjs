@@ -700,8 +700,8 @@ test("Metodología displays the canonical common thesis framework and ordered ch
  assert.ok(THESIS_FRAMEWORK.charts.every(c=>THESIS_SECTIONS.some(s=>s[0]===c[1])));
  assert.match(html,/Historial de actualizaciones/);
  assert.equal(THESIS_SECTIONS.length,13);
- assert.equal(THESIS_FRAMEWORK.charts.length,30);
- assert.equal(THESIS_FRAMEWORK.tables.length,69);
+ assert.equal(THESIS_FRAMEWORK.charts.length,32);
+ assert.equal(THESIS_FRAMEWORK.tables.length,70);
  assert.deepEqual([...html.matchAll(/data-framework-table="([^"]+)"/g)].map(m=>m[1]),THESIS_FRAMEWORK.tables.map(t=>t[0]));
  assert.equal(THESIS_FRAMEWORK.subsections.business[0],"Diagrama Sankey del modelo de negocio");
  assert.equal(THESIS_FRAMEWORK.subsections.business.filter(s=>s.startsWith("Canvas — ")).length,9);
@@ -713,6 +713,9 @@ test("Metodología displays the canonical common thesis framework and ordered ch
   ["charts","moat_map","internal",5],
   ["tables","management_individual","management",1],
   ["tables","management_peers","management",2],
+  ["charts","sales_price_indexed","valuation",4],
+  ["charts","sales_multiple_overlay","valuation",4],
+  ["tables","sales_market_history","valuation",4],
   ["tables","alpha_history","valuation",11],
   ["tables","alpha_thesis","valuation",12]
  ];
@@ -749,5 +752,7 @@ test("A migrated thesis renders the 13 current chapters and explicit subsections
   assert.ok(html.includes('<h3 class="thesis-source-subheading">'+label+'</h3>'),label);
  }
  assert.throws(()=>renderThesisReport(record,{...migrated,framework_version:"unknown"}),/Versión de marco/);
+ const historical=renderThesisReport(record,{...migrated,framework_version:"2026-12-08.3"});
+ assert.deepEqual([...historical.matchAll(/<section class="thesis-report-section" id="report-([^"]+)"><h2>([^<]+)<\/h2>/g)].map(m=>[m[1],m[2]]),THESIS_SECTIONS);
  assert.ok(!html.includes("6–7 de diciembre de 2026."),"do not append the old HIMS history to a migrated source");
 });
