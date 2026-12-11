@@ -195,6 +195,35 @@ class ThesisEvidenceContractTests(unittest.TestCase):
         self.quality["framework_coverage"]["charts"].pop()
         self.assert_rejected("required chart catalogue")
 
+    def test_missing_sales_price_chart_is_rejected(self):
+        rows = self.quality["framework_coverage"]["charts"]
+        rows[:] = [row for row in rows if row["id"] != "sales_price_indexed"]
+        self.assert_rejected("required chart catalogue")
+
+    def test_missing_sales_multiple_chart_is_rejected(self):
+        rows = self.quality["framework_coverage"]["charts"]
+        rows[:] = [row for row in rows if row["id"] != "sales_multiple_overlay"]
+        self.assert_rejected("required chart catalogue")
+
+    def test_missing_sales_market_history_is_rejected(self):
+        rows = self.quality["framework_coverage"]["tables"]
+        rows[:] = [row for row in rows if row["id"] != "sales_market_history"]
+        self.assert_rejected("required table catalogue")
+
+    def test_sales_market_history_missing_date_is_rejected(self):
+        row = next(row for row in self.quality["framework_coverage"]["tables"] if row["id"] == "sales_market_history")
+        row["columns"].remove("Fecha de publicación")
+        self.assert_rejected("table sales_market_history lacks required columns")
+
+    def test_sales_chart_wrong_subsection_is_rejected(self):
+        row = next(row for row in self.quality["framework_coverage"]["charts"] if row["id"] == "sales_multiple_overlay")
+        row["subsection"] = "Valoración por múltiplos"
+        self.assert_rejected("chart sales_multiple_overlay has incorrect chapter or subsection")
+
+    def test_historical_framework_is_not_current_certification(self):
+        self.report["framework_version"] = "2026-12-08.3"
+        self.assert_rejected("does not declare the current framework_version")
+
     def test_missing_chart_data_is_not_a_pass(self):
         self.quality["framework_coverage"]["charts"][0]["status"] = "missing_data"
         self.assert_rejected("unresolved; no certification")
