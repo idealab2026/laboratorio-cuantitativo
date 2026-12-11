@@ -4,6 +4,34 @@ from collections import Counter
 from build_operations_audit import MODELLED_EXIT_BASES, build, normalize_ledger, rule_reason, price_history, pending_signals, live_book, buy_the_dip_monitor, buy_dip_universe, classic_open_incidents, read
 
 class OperationsAuditTests(unittest.TestCase):
+    def test_classic_realized_return_reconciles_cost_and_net_sale_proceeds(self):
+        ledger,_=read("classic_sp500_state/ledger.json")
+        book=ledger["books"]["genetic_frozen"]
+        actions=normalize_ledger(book,"classic_sp500_state/ledger.json")
+        trade=next(t for t in book["trades"] if t["ticker"]=="IDXX"
+                   and t["entry_date"]=="2026-10-15" and t["exit_date"]=="2026-11-19")
+        buy=next(a for a in actions[trade["entry_date"]] if a["ticker"]=="IDXX" and a["side"]=="buy")
+        sell=next(a for a in actions[trade["exit_date"]] if a["ticker"]=="IDXX" and a["side"]=="sell")
+        self.assertAlmostEqual(buy["price"]*buy["quantity"]+buy["fee"],trade["entry_cost"],places=7)
+        self.assertAlmostEqual(sell["price"]*sell["quantity"]-sell["fee"],trade["proceeds"],places=7)
+        self.assertAlmostEqual(trade["proceeds"]-trade["entry_cost"],trade["net_pnl"]-trade["dividends"],places=7)
+        # Unique open inventory also contains its actual capitalized entry fee.
+        pos=book["positions"]["ABT"]
+        abt=next(a for a in actions[pos["entry_date"]] if a["ticker"]=="ABT" and a["side"]=="buy")
+        self.assertAlmostEqual(abt["price"]*abt["quantity"]+abt["fee"],pos["cost"],places=7)
+
+    def test_classic_fee_recovery_refuses_ambiguous_quantities(self):
+        from build_operations_audit import classic_execution_prices
+        book={"positions":{},"events":[
+            {"type":"buy","date":"2026-10-01","ticker":"ABC","shares":10},
+            {"type":"buy","date":"2026-10-01","ticker":"ABC","shares":5},
+            {"type":"sell","date":"2026-10-02","ticker":"ABC"}],
+            "trades":[{"ticker":"ABC","entry_date":"2026-10-01","exit_date":"2026-10-02",
+                       "entry_cost":1001.0,"proceeds":1098.9,"dividends":0.0,"net_pnl":97.9}]}
+        fees={}
+        classic_execution_prices(book,fees=fees)
+        self.assertEqual(fees,{})
+
     @classmethod
     def setUpClass(cls):
         cls.doc=build()
