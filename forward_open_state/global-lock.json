@@ -1,20 +1,21 @@
 {
   "gs_lanes": {
     "GS-01": {
-      "book_sha256": "3dee3faf24a9df3f4532bce3d6dbf8b3ee4676930c126bd954f86b76616fb573",
+      "book_sha256": "fcc386128dd6dc514423ddda026726b2833919c82d57a46395223669b4f145ab",
       "previous_closes": {
-        "AKAM": 113.80000305175781,
-        "AXON": 409.8999938964844,
-        "CHRW": 146.50999450683594,
-        "CHTR": 182.07000732421875,
-        "DIS": 133.1699981689453,
-        "DPZ": 369.9200134277344,
-        "FTNT": 175.80999755859375,
-        "MKTX": 165.99000549316406,
-        "PANW": 455.8699951171875,
-        "REGN": 1052.010009765625,
-        "TRGP": 312.5899963378906,
-        "WTW": 355.5899963378906
+        "AKAM": 107.94000244140625,
+        "AXON": 385.30999755859375,
+        "CHRW": 139.92999267578125,
+        "CHTR": 174.55999755859375,
+        "DIS": 132.41000366210938,
+        "DPZ": 366.0400085449219,
+        "FTNT": 171.38999938964844,
+        "LYV": 193.3800048828125,
+        "MKTX": 165.85000610351562,
+        "PANW": 439.1199951171875,
+        "PCG": 14.0,
+        "REGN": 1035.5999755859375,
+        "YUM": 167.9600067138672
       },
       "ready": true,
       "reason": null,
@@ -26,75 +27,78 @@
         "DIS",
         "DPZ",
         "FTNT",
+        "LYV",
         "MKTX",
         "PANW",
+        "PCG",
         "REGN",
-        "TRGP",
-        "WTW"
+        "YUM"
       ],
-      "signal_sha256": "e155a2aa917c28f187caff1ebc4eec1d61a8ba1e71c1787f9d0f339b14da6cea",
-      "source_view_sha256": "9565f6e63037580bcb9cca21002480d984e5712df163fb3192269e6b294e7dc3"
+      "signal_sha256": "385f09785118e5e5790c0dd7e03bc34cdf7e1f959f2557eb4ff3d5ccf9e5a321",
+      "source_view_sha256": "c54e964a4f4b7a434571a5cd393f41a19ac2b720e62b84bed7eea27798ade7c3"
     },
     "GS-02": {
-      "book_sha256": "45093607f3aa2663a86cf6b3166e297151d3080119843b98d3e6b1d0093ad27d",
+      "book_sha256": "36a53c742c323c0d55c6fa3e081aec24d24d79f28bd16e30033ff8dc4eecab45",
       "previous_closes": {
-        "AEE": 110.55000305175781,
-        "AZO": 3080.5,
-        "CAG": 13.829999923706055,
-        "CPB": 21.829999923706055,
-        "EVRG": 85.45999908447266,
-        "FICO": 643.1699829101562,
-        "GIS": 32.04999923706055,
-        "HRL": 19.40999984741211,
-        "JKHY": 162.10000610351562,
-        "LEN": 79.22000122070312,
-        "LULU": 99.63999938964844,
-        "LUV": 42.84000015258789,
-        "MTB": 200.52999877929688,
-        "NTRS": 158.2899932861328,
-        "OTIS": 73.76000213623047,
-        "ROST": 194.99000549316406,
-        "TSCO": 35.09000015258789
+        "AEE": 109.12000274658203,
+        "AFL": 119.7699966430664,
+        "CAG": 13.8100004196167,
+        "CINF": 180.66000366210938,
+        "CPB": 21.989999771118164,
+        "EVRG": 83.55999755859375,
+        "GEHC": 77.83999633789062,
+        "GIS": 31.90999984741211,
+        "JKHY": 161.92999267578125,
+        "LUV": 40.939998626708984,
+        "MET": 91.55999755859375,
+        "MTB": 195.00999450683594,
+        "NTRS": 155.89999389648438,
+        "OTIS": 71.72000122070312,
+        "PFG": 98.11000061035156,
+        "PPL": 33.720001220703125,
+        "PRU": 109.08000183105469,
+        "SWK": 100.16000366210938
       },
       "ready": true,
       "reason": null,
       "required_tickers": [
         "AEE",
-        "AZO",
+        "AFL",
         "CAG",
+        "CINF",
         "CPB",
         "EVRG",
-        "FICO",
+        "GEHC",
         "GIS",
-        "HRL",
         "JKHY",
-        "LEN",
-        "LULU",
         "LUV",
+        "MET",
         "MTB",
         "NTRS",
         "OTIS",
-        "ROST",
-        "TSCO"
+        "PFG",
+        "PPL",
+        "PRU",
+        "SWK"
       ],
-      "signal_sha256": "63e613ed42f4c0930b7d1d93eb29a892c2657aff5cde7de8db4f01791b59e76e",
-      "source_view_sha256": "9565f6e63037580bcb9cca21002480d984e5712df163fb3192269e6b294e7dc3"
+      "signal_sha256": "7b7d6b35e9b6388529a40f8bb458447d991994310df903af8966dfd53c0cef49",
+      "source_view_sha256": "c54e964a4f4b7a434571a5cd393f41a19ac2b720e62b84bed7eea27798ade7c3"
     },
     "GS-03": {
-      "book_sha256": "166f1fb3c768ba11b0d5defd558f6baf581b396ba674135577f1d14545cf6bdb",
+      "book_sha256": "77bb1f3da7eb92363ae5f2c19f16985eb407179ded8ef35f69b69bf1b62f3c88",
       "previous_closes": {
-        "AAPL": 352.2699890136719,
-        "CAT": 574.8699951171875,
-        "COST": 1081.25,
-        "DUK": 129.77999877929688,
-        "JNJ": 266.5799865722656,
-        "JPM": 312.69000244140625,
-        "MSFT": 457.8900146484375,
-        "NEE": 84.91000366210938,
-        "PG": 176.52999877929688,
-        "UNH": 359.67999267578125,
-        "WMT": 126.22000122070312,
-        "XOM": 163.30999755859375
+        "AAPL": 341.42999267578125,
+        "CAT": 530.2000122070312,
+        "COST": 1066.3199462890625,
+        "DUK": 129.08999633789062,
+        "JNJ": 257.19000244140625,
+        "JPM": 303.17999267578125,
+        "MSFT": 441.6000061035156,
+        "NEE": 82.43000030517578,
+        "PG": 173.72999572753906,
+        "UNH": 346.0199890136719,
+        "WMT": 124.62000274658203,
+        "XOM": 161.00999450683594
       },
       "ready": true,
       "reason": null,
@@ -112,93 +116,87 @@
         "WMT",
         "XOM"
       ],
-      "signal_sha256": "0a60fd1f3d430e737d4114b70281e12c09cca057e12efd44242bc613f0460678",
-      "source_view_sha256": "9565f6e63037580bcb9cca21002480d984e5712df163fb3192269e6b294e7dc3"
+      "signal_sha256": "6b2f6b07f57ab2931fba2b0b7b5aac77e7c5baece3b28428b56dc8eacc4d9c60",
+      "source_view_sha256": "c54e964a4f4b7a434571a5cd393f41a19ac2b720e62b84bed7eea27798ade7c3"
     },
     "GS-04": {
-      "book_sha256": "82051502ec162affd703f0238803251f0a6f99e44afb646015597b7095691870",
+      "book_sha256": "8668226a4645968fcaf9cdef3676a8b4826bfb14fdbb2ef64157264dc3974cf5",
       "previous_closes": {
-        "CL": 99.47000122070312,
-        "HD": 350.6199951171875,
-        "KO": 96.08000183105469,
-        "LOW": 235.14999389648438,
-        "MA": 676.7000122070312,
-        "PEP": 136.4600067138672,
-        "PG": 176.52999877929688,
-        "V": 439.7200012207031
+        "HD": 345.1499938964844,
+        "LOW": 228.38999938964844,
+        "MA": 663.3400268554688,
+        "V": 430.510009765625
       },
       "ready": true,
       "reason": null,
       "required_tickers": [
-        "CL",
         "HD",
-        "KO",
         "LOW",
         "MA",
-        "PEP",
-        "PG",
         "V"
       ],
-      "signal_sha256": "c5c05b6af44c4936e50c3cd153dfb994116ceab6d2db1911a7c9145c8569153e",
-      "source_view_sha256": "9565f6e63037580bcb9cca21002480d984e5712df163fb3192269e6b294e7dc3"
+      "signal_sha256": "74474ce6f49d687720df184a85c28b65e183b3748b1cee8947dbc617cdabb44f",
+      "source_view_sha256": "c54e964a4f4b7a434571a5cd393f41a19ac2b720e62b84bed7eea27798ade7c3"
     },
     "GS-05": {
-      "book_sha256": "3234b3600d494646bcef3931145e51894387200e7d4ce69542a4b088c1e3b3ee",
+      "book_sha256": "4294912275169f628ee1bbbd01a32b6c0bc06576d8342745b52d91728145cdd5",
       "previous_closes": {
-        "CB": 372.1199951171875,
-        "CME": 323.3599853515625,
-        "DUK": 129.77999877929688,
-        "EIX": 63.72999954223633,
-        "ES": 71.18000030517578,
-        "EXPD": 203.89999389648438,
-        "KMI": 32.90999984741211,
-        "MSI": 550.510009765625,
-        "PCG": 14.329999923706055,
-        "PEG": 75.66000366210938,
-        "PG": 176.52999877929688,
-        "T": 22.329999923706055,
-        "WM": 244.16000366210938
+        "DUK": 129.08999633789062,
+        "EIX": 62.56999969482422,
+        "ES": 70.36000061035156,
+        "EXPD": 200.58999633789062,
+        "KMI": 32.029998779296875,
+        "MSI": 544.6599731445312,
+        "NOC": 573.969970703125,
+        "PCG": 14.0,
+        "PEG": 73.69999694824219,
+        "PG": 173.72999572753906,
+        "SO": 93.93000030517578,
+        "T": 22.469999313354492,
+        "WM": 242.4499969482422,
+        "YUM": 167.9600067138672
       },
       "ready": true,
       "reason": null,
       "required_tickers": [
-        "CB",
-        "CME",
         "DUK",
         "EIX",
         "ES",
         "EXPD",
         "KMI",
         "MSI",
+        "NOC",
         "PCG",
         "PEG",
         "PG",
+        "SO",
         "T",
-        "WM"
+        "WM",
+        "YUM"
       ],
-      "signal_sha256": "2b39cd5ab0d88970ac008d5aa987faac81c1bdf198943a1762b605776e5b1de7",
-      "source_view_sha256": "9565f6e63037580bcb9cca21002480d984e5712df163fb3192269e6b294e7dc3"
+      "signal_sha256": "d13bd68dd5bb2ebce3466fe61ab587da4254ffd77d91dc91a5fabe22005a946c",
+      "source_view_sha256": "c54e964a4f4b7a434571a5cd393f41a19ac2b720e62b84bed7eea27798ade7c3"
     },
     "GS-SPY": {
-      "book_sha256": "532e10ff0b5bfc1ec79050859e900fdd6853104950ce63b735605b9b816c59c6",
+      "book_sha256": "d0117dfc7975108a14eb24776b864151305856cce83ba4118157eb1ea44844cb",
       "previous_closes": {
-        "SPY": 724.75
+        "SPY": 703.5
       },
       "ready": true,
       "reason": null,
       "required_tickers": [
         "SPY"
       ],
-      "signal_sha256": "1cdb85068f280665c740ca3a5986649134c5c194d5ded5bd8ebd57e8ff2c7883",
-      "source_view_sha256": "9565f6e63037580bcb9cca21002480d984e5712df163fb3192269e6b294e7dc3"
+      "signal_sha256": "1807f5d63b7f0a16c609eca556fa6dfa47c5e751ae7c4ba1851013ecda88e5cd",
+      "source_view_sha256": "c54e964a4f4b7a434571a5cd393f41a19ac2b720e62b84bed7eea27798ade7c3"
     }
   },
-  "lock_sha256": "aafb6bc5da7ee574890cd2b02f9d23ce78ce0bd2a70da1a9a14c1d1e455ef05a",
-  "open_at_utc": "2026-12-10T14:30:00Z",
-  "prepared_at_utc": "2026-12-10T13:32:37.146621Z",
-  "previous_session": "2026-12-09",
+  "lock_sha256": "329c105a195706f2217b473ba2eb09471606714313205c2882726f4d6d1f2a62",
+  "open_at_utc": "2026-12-11T14:30:00Z",
+  "prepared_at_utc": "2026-12-11T13:15:07.766386Z",
+  "previous_session": "2026-12-10",
   "schema": "midas.operational_clock.v1",
-  "session": "2026-12-10",
+  "session": "2026-12-11",
   "slots": {
     "IL-010": {
       "execution_ready": true,
@@ -208,7 +206,7 @@
       "monitor_tickers": [],
       "orders": [],
       "orders_count": 0,
-      "source_session": "2026-12-09",
+      "source_session": "2026-12-10",
       "source_status": "recorded",
       "weekly_recovery_exit_due": false
     },
@@ -228,7 +226,7 @@
       ],
       "orders": [],
       "orders_count": 0,
-      "source_session": "2026-12-09",
+      "source_session": "2026-12-10",
       "source_status": "recorded",
       "weekly_recovery_exit_due": false
     },
@@ -248,7 +246,7 @@
       ],
       "orders": [],
       "orders_count": 0,
-      "source_session": "2026-12-09",
+      "source_session": "2026-12-10",
       "source_status": "recorded",
       "weekly_recovery_exit_due": false
     },
@@ -267,7 +265,7 @@
       ],
       "orders": [],
       "orders_count": 0,
-      "source_session": "2026-12-09",
+      "source_session": "2026-12-10",
       "source_status": "recorded",
       "weekly_recovery_exit_due": false
     },
@@ -287,7 +285,7 @@
       ],
       "orders": [],
       "orders_count": 0,
-      "source_session": "2026-12-09",
+      "source_session": "2026-12-10",
       "source_status": "recorded",
       "weekly_recovery_exit_due": false
     },
@@ -295,62 +293,36 @@
       "execution_ready": true,
       "exit_only_due": false,
       "exit_only_ready": false,
-      "holdings_count": 4,
+      "holdings_count": 5,
       "monitor_tickers": [
         "CAH",
-        "DLTR",
-        "PCG",
+        "CMG",
+        "GPC",
+        "MKTX",
         "WMT"
       ],
       "orders": [
         {
-          "action": "buy",
+          "action": "sell",
           "limit_price": null,
-          "scheduled_at_utc": "2026-12-10T14:30:00Z",
-          "signal_session": "2026-12-09",
-          "target_session": "2026-12-10",
+          "scheduled_at_utc": "2026-12-11T14:30:00Z",
+          "signal_session": "2026-12-10",
+          "target_session": "2026-12-11",
           "target_weight": null,
-          "ticker": "CMG"
+          "ticker": "DLTR"
         },
         {
           "action": "sell",
           "limit_price": null,
-          "scheduled_at_utc": "2026-12-10T14:30:00Z",
-          "signal_session": "2026-12-09",
-          "target_session": "2026-12-10",
+          "scheduled_at_utc": "2026-12-11T14:30:00Z",
+          "signal_session": "2026-12-10",
+          "target_session": "2026-12-11",
           "target_weight": null,
-          "ticker": "DRI"
-        },
-        {
-          "action": "sell",
-          "limit_price": null,
-          "scheduled_at_utc": "2026-12-10T14:30:00Z",
-          "signal_session": "2026-12-09",
-          "target_session": "2026-12-10",
-          "target_weight": null,
-          "ticker": "EPAM"
-        },
-        {
-          "action": "buy",
-          "limit_price": null,
-          "scheduled_at_utc": "2026-12-10T14:30:00Z",
-          "signal_session": "2026-12-09",
-          "target_session": "2026-12-10",
-          "target_weight": null,
-          "ticker": "GPC"
-        },
-        {
-          "action": "buy",
-          "limit_price": null,
-          "scheduled_at_utc": "2026-12-10T14:30:00Z",
-          "signal_session": "2026-12-09",
-          "target_session": "2026-12-10",
-          "target_weight": null,
-          "ticker": "MKTX"
+          "ticker": "PCG"
         }
       ],
-      "orders_count": 5,
-      "source_session": "2026-12-09",
+      "orders_count": 2,
+      "source_session": "2026-12-10",
       "source_status": "recorded",
       "weekly_recovery_exit_due": false
     },
@@ -358,18 +330,35 @@
       "execution_ready": true,
       "exit_only_due": false,
       "exit_only_ready": false,
-      "holdings_count": 6,
+      "holdings_count": 4,
       "monitor_tickers": [
-        "COST",
         "DLTR",
         "ERIE",
         "HRL",
-        "LW",
-        "PCG"
+        "LW"
       ],
-      "orders": [],
-      "orders_count": 0,
-      "source_session": "2026-12-09",
+      "orders": [
+        {
+          "action": "sell",
+          "limit_price": null,
+          "scheduled_at_utc": "2026-12-11T14:30:00Z",
+          "signal_session": "2026-12-10",
+          "target_session": "2026-12-11",
+          "target_weight": null,
+          "ticker": "COST"
+        },
+        {
+          "action": "sell",
+          "limit_price": null,
+          "scheduled_at_utc": "2026-12-11T14:30:00Z",
+          "signal_session": "2026-12-10",
+          "target_session": "2026-12-11",
+          "target_weight": null,
+          "ticker": "PCG"
+        }
+      ],
+      "orders_count": 2,
+      "source_session": "2026-12-10",
       "source_status": "recorded",
       "weekly_recovery_exit_due": false
     },
@@ -389,7 +378,7 @@
       ],
       "orders": [],
       "orders_count": 0,
-      "source_session": "2026-12-09",
+      "source_session": "2026-12-10",
       "source_status": "recorded",
       "weekly_recovery_exit_due": false
     },
@@ -401,7 +390,7 @@
       "monitor_tickers": [],
       "orders": [],
       "orders_count": 0,
-      "source_session": "2026-12-09",
+      "source_session": "2026-12-10",
       "source_status": "recorded",
       "weekly_recovery_exit_due": false
     },
@@ -413,7 +402,7 @@
       "monitor_tickers": [],
       "orders": [],
       "orders_count": 0,
-      "source_session": "2026-12-09",
+      "source_session": "2026-12-10",
       "source_status": "recorded",
       "weekly_recovery_exit_due": false
     },
@@ -425,7 +414,7 @@
       "monitor_tickers": [],
       "orders": [],
       "orders_count": 0,
-      "source_session": "2026-12-09",
+      "source_session": "2026-12-10",
       "source_status": "recorded",
       "weekly_recovery_exit_due": false
     },
@@ -437,7 +426,7 @@
       "monitor_tickers": [],
       "orders": [],
       "orders_count": 0,
-      "source_session": "2026-12-09",
+      "source_session": "2026-12-10",
       "source_status": "recorded",
       "weekly_recovery_exit_due": false
     },
@@ -449,7 +438,7 @@
       "monitor_tickers": [],
       "orders": [],
       "orders_count": 0,
-      "source_session": "2026-12-09",
+      "source_session": "2026-12-10",
       "source_status": "recorded",
       "weekly_recovery_exit_due": false
     },
@@ -461,7 +450,7 @@
       "monitor_tickers": [],
       "orders": [],
       "orders_count": 0,
-      "source_session": "2026-12-09",
+      "source_session": "2026-12-10",
       "source_status": "recorded",
       "weekly_recovery_exit_due": false
     },
@@ -473,7 +462,7 @@
       "monitor_tickers": [],
       "orders": [],
       "orders_count": 0,
-      "source_session": "2026-12-09",
+      "source_session": "2026-12-10",
       "source_status": "recorded",
       "weekly_recovery_exit_due": false
     },
@@ -485,7 +474,7 @@
       "monitor_tickers": [],
       "orders": [],
       "orders_count": 0,
-      "source_session": "2026-12-09",
+      "source_session": "2026-12-10",
       "source_status": "recorded",
       "weekly_recovery_exit_due": false
     },
@@ -497,7 +486,7 @@
       "monitor_tickers": [],
       "orders": [],
       "orders_count": 0,
-      "source_session": "2026-12-09",
+      "source_session": "2026-12-10",
       "source_status": "recorded",
       "weekly_recovery_exit_due": false
     },
@@ -509,7 +498,7 @@
       "monitor_tickers": [],
       "orders": [],
       "orders_count": 0,
-      "source_session": "2026-12-09",
+      "source_session": "2026-12-10",
       "source_status": "recorded",
       "weekly_recovery_exit_due": false
     },
@@ -521,7 +510,7 @@
       "monitor_tickers": [],
       "orders": [],
       "orders_count": 0,
-      "source_session": "2026-12-09",
+      "source_session": "2026-12-10",
       "source_status": "recorded",
       "weekly_recovery_exit_due": false
     },
@@ -533,7 +522,7 @@
       "monitor_tickers": [],
       "orders": [],
       "orders_count": 0,
-      "source_session": "2026-12-09",
+      "source_session": "2026-12-10",
       "source_status": "recorded",
       "weekly_recovery_exit_due": false
     },
@@ -545,7 +534,7 @@
       "monitor_tickers": [],
       "orders": [],
       "orders_count": 0,
-      "source_session": "2026-12-09",
+      "source_session": "2026-12-10",
       "source_status": "recorded",
       "weekly_recovery_exit_due": false
     },
@@ -557,7 +546,7 @@
       "monitor_tickers": [],
       "orders": [],
       "orders_count": 0,
-      "source_session": "2026-12-09",
+      "source_session": "2026-12-10",
       "source_status": "recorded",
       "weekly_recovery_exit_due": false
     },
@@ -569,7 +558,7 @@
       "monitor_tickers": [],
       "orders": [],
       "orders_count": 0,
-      "source_session": "2026-12-09",
+      "source_session": "2026-12-10",
       "source_status": "recorded",
       "weekly_recovery_exit_due": false
     },
@@ -581,7 +570,7 @@
       "monitor_tickers": [],
       "orders": [],
       "orders_count": 0,
-      "source_session": "2026-12-09",
+      "source_session": "2026-12-10",
       "source_status": "recorded",
       "weekly_recovery_exit_due": false
     },
@@ -593,22 +582,29 @@
       "monitor_tickers": [],
       "orders": [],
       "orders_count": 0,
-      "source_session": "2026-12-09",
+      "source_session": "2026-12-10",
       "source_status": "recorded",
       "weekly_recovery_exit_due": false
     },
     "IL-044": {
-      "execution_ready": false,
+      "execution_ready": true,
       "exit_only_due": false,
       "exit_only_ready": false,
       "holdings_count": 6,
-      "monitor_tickers": [],
+      "monitor_tickers": [
+        "DE",
+        "GM",
+        "MAS",
+        "PRU",
+        "ROL",
+        "SHW"
+      ],
       "orders": [],
       "orders_count": 0,
-      "source_session": "2026-12-08",
-      "source_status": "stale",
+      "source_session": "2026-12-10",
+      "source_status": "recorded",
       "weekly_recovery_exit_due": false
     }
   },
-  "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a"
+  "source_commit": "b80ec1847027283855ba9eb6e39883ca48ed35bb"
 }
