@@ -501,6 +501,36 @@
       "note": "Faltan múltiplos actuales y pares comparables. No conectar N/M como cero."
     },
     {
+      "id": "chart-sales_price_indexed",
+      "title": "Ventas LTM frente al precio (base común 0 %)",
+      "panels": [
+        {
+          "path": "figures/sales_price_indexed.svg",
+          "alt": "Ventas LTM frente al precio (base común 0 %)",
+          "width": 1200,
+          "height": 500
+        }
+      ],
+      "section": "valuation",
+      "subsection": "Análisis histórico de múltiplos",
+      "note": "Barras: crecimiento acumulado de ventas LTM; línea: variación del precio, misma base 0 %. Cierres posresultados; última referencia sombreada. No es rentabilidad total."
+    },
+    {
+      "id": "chart-sales_multiple_overlay",
+      "title": "Ventas LTM y múltiplos P/S y EV/ventas",
+      "panels": [
+        {
+          "path": "figures/sales_multiple_overlay.svg",
+          "alt": "Ventas LTM y múltiplos P/S y EV/ventas",
+          "width": 1200,
+          "height": 500
+        }
+      ],
+      "section": "valuation",
+      "subsection": "Análisis histórico de múltiplos",
+      "note": "Barras: ventas LTM en MUSD; líneas: EV/ventas y P/S en veces, eje derecho. EV financiero proxy; última referencia sombreada."
+    },
+    {
       "id": "chart-scenario_targets",
       "title": "Precios objetivo y CAGR de los escenarios bajista, central y alcista",
       "panels": [
@@ -644,5 +674,6 @@
       "subsection": "Alfa histórico y rentabilidad relativa",
       "note": "OLS móvil con 36 observaciones mensuales y BIL proxy. Ventanas solapadas, alfa anualizado aritmético; no señales independientes ni prueba de estabilidad."
     }
-  ]
+  ],
+  "framework_extension": "2026-12-11.1 §9.4 (PR #261); no gate reset"
 }
