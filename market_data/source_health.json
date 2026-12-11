@@ -1,7 +1,7 @@
 {
-  "age_seconds": 436,
+  "age_seconds": 17022,
   "captured_at_utc": "2026-12-10T22:57:03+00:00",
-  "checked_at_utc": "2026-12-10T23:04:19.745915+00:00",
+  "checked_at_utc": "2026-12-11T03:40:45.612050+00:00",
   "consumers": {
     "buy_the_dip_strategy": {
       "ledger_status": "observed",
@@ -83,12 +83,12 @@
     }
   },
   "coverage": {
-    "frozen_constituents_observed": 486,
-    "missing": 17,
-    "observed": 487,
+    "frozen_constituents_observed": 489,
+    "missing": 14,
+    "observed": 490,
     "requested": 504
   },
-  "effective_sha256": "8915e93dfebbc716fe46199fdbb24f74975b694eb44d4690e608c5cfc68f0d8d",
+  "effective_sha256": "208fa60d1cfb7aea43514f8041ce3e608f693c4b62d8ccb5d1d5d22215d9fa27",
   "engine_health": "not_assessed",
   "excluded_provider_rows": [],
   "expected_session": "2026-12-10",
@@ -169,10 +169,7 @@
     },
     "same_security_alias_pending": {},
     "unclassified": [
-      "BDX",
-      "LII",
-      "MOH",
-      "NVR"
+      "BDX"
     ]
   },
   "missing_symbols": [
@@ -187,9 +184,6 @@
     "IPG",
     "K",
     "KVUE",
-    "LII",
-    "MOH",
-    "NVR",
     "TECH",
     "WBA",
     "WBD"
@@ -208,9 +202,10 @@
     "STE": "yahoo_regular_range_daily_ocv_v1"
   },
   "revision_hashes": [
-    "8915e93dfebbc716fe46199fdbb24f74975b694eb44d4690e608c5cfc68f0d8d"
+    "8915e93dfebbc716fe46199fdbb24f74975b694eb44d4690e608c5cfc68f0d8d",
+    "208fa60d1cfb7aea43514f8041ce3e608f693c4b62d8ccb5d1d5d22215d9fa27"
   ],
-  "run_id": "48667084315",
+  "run_id": "48707046131",
   "schema": "midas.xnys_source_health.v1",
   "sha256": "995fd29303f7f14ee7b4feb3b6bc4272ec29ed0f16983d8c5540486470a7bf58",
   "status": "snapshot_verified",
@@ -220,5 +215,5 @@
     "TECH"
   ],
   "view_policy": "midas.xnys_suspension_view.v1",
-  "view_sha256": "65354e98652da9093e1a000e6b1cb540daf66787d42c16b544db75e3c391fe22"
+  "view_sha256": "c54e964a4f4b7a434571a5cd393f41a19ac2b720e62b84bed7eea27798ade7c3"
 }
