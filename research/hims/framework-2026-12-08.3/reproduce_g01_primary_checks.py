@@ -55,6 +55,15 @@ md_refs=[v for v in re.findall(r"!?[\[][^\]\n]*\]\(([^)\n]+)\)",md) if is_local(
 html_refs=[v for v in re.findall(r'\bhref="([^"]+)"',html) if is_local(v)]
 for ref in set(md_refs+html_refs):
     assert (P/ref.split("#")[0].split("?")[0]).exists(),ref
-assert len(set(md_refs))==new["local_links"]["md_unique"]
-assert len(set(html_refs))==new["local_links"]["html_unique"]
+# Preserve the historical G01 counts; authorize only the explicit current candidate delta.
+migration=json.loads((P/"MIGRATION.json").read_text())
+delta=migration.get("editorial",{}).get("sales_market_extension",{}).get("local_links",{})
+extra_md=set(delta.get("added_md_refs",[]))
+extra_html=set(delta.get("added_html_refs",[]))
+assert extra_md <= set(md_refs) and extra_html <= set(html_refs)
+assert len(set(md_refs)-extra_md)==new["local_links"]["md_unique"]
+assert len(set(html_refs)-extra_html)==new["local_links"]["html_unique"]
+if delta:
+    assert len(set(md_refs))==delta["md_unique"]
+    assert len(set(html_refs))==delta["html_unique"]
 print("G01: 12 horizon windows, 22 comparisons and local reference targets reproduced; not independent approval.")
