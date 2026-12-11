@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {buildOperationLots,sortOperationLots} from "../src/operation-lots.mjs";
 import {buildSessionActionColumns,renderOperationsAudit,renderSessionSales,summarizeOperationsAudit,
- verifyOperationsAudit} from "../src/operations-audit.mjs";
+ verifyOperationsAudit,renderTradeLotsTable} from "../src/operations-audit.mjs";
 const entry=(ticker,side,price,quantity,fee=null)=>({ticker,side,price,quantity,fee});
 const track=(sessions,prices={},splits=[])=>({currency:"USD",sessions,prices,splits});
 
@@ -23,6 +23,11 @@ test("one buy with partial sell reconciles realized and marked-to-market P/L, in
  assert.equal(row.soldShares,4);
  assert.ok(Math.abs(row.pnl-178)<1e-8);
  assert.ok(Math.abs(row.returnPct-(178/1001*100))<1e-8);
+ assert.ok(Math.abs(row.soldCost-400.4)<1e-8);
+ assert.ok(Math.abs(row.realizedPnl-58.6)<1e-8);
+ assert.ok(Math.abs(row.realizedReturnPct-58.6/400.4*100)<1e-8);
+ assert.equal(row.soldPct,40);
+ assert.equal(row.sales.length,1);
  assert.equal(row.feeComplete,true);
  assert.equal(row.markDate,"2026-10-05");
 });
@@ -36,6 +41,9 @@ test("closed lot has realized net P/L, never marks a market close as an executio
  assert.equal(rows[0].salePrice,110);
  assert.equal(rows[0].markPrice,null);
  assert.ok(Math.abs(rows[0].pnl-48)<1e-8);
+ assert.equal(rows[0].realizedPnl,rows[0].pnl);
+ assert.equal(rows[0].realizedReturnPct,rows[0].returnPct);
+ assert.equal(rows[0].soldPct,100);
 });
 test("unknown buy cost or quotes does not fabricate trade P/L",()=>{
  const a=buildOperationLots(track([
@@ -106,6 +114,9 @@ test("retrospective weekly close preserves modeled sale without certifying reali
  assert.equal(a.soldShares,5);
  assert.equal(a.pnl,null,"No certified P/L from retrospective OHLC");
  assert.equal(a.returnPct,null);
+ assert.equal(a.realizedPnl,null);
+ assert.equal(a.realizedReturnPct,null);
+ assert.equal(a.sales[0].pnl,null);
  assert.equal(b.modelledSale,false);
  assert.ok(Number.isFinite(b.pnl));
  assert.ok(Number.isFinite(b.returnPct));
@@ -180,4 +191,51 @@ test("public audit never counts simulated Friday OHLC as a verified execution",(
  assert.doesNotMatch(html,/VENTA · CERRADA/);
  tracks["IL-023"].coverage.modelled_week_close_sales=0;
  assert.throws(()=>verifyOperationsAudit(doc),/Conteo de cierres OHLC simulados/);
+});
+
+
+test("Realized return survives missing marks and preserves each partial-sale receipt",()=>{
+ const tr=track([
+  {date:"2026-10-01",actions:[entry("ABT","buy",100,10,1)]},
+  {date:"2026-10-02",actions:[entry("ABT","sell",115,4,1)]},
+  {date:"2026-10-05",actions:[entry("ABT","sell",120,2,0.5)]}
+ ]);
+ const [row]=buildOperationLots(tr);
+ assert.equal(row.action,"parcial");assert.equal(row.soldShares,6);assert.equal(row.remainingShares,4);
+ assert.equal(row.soldPct,60);assert.equal(row.sales.length,2);
+ assert.ok(Math.abs(row.salePrice-(4*115+2*120)/6)<1e-8);
+ assert.ok(Math.abs(row.realizedPnl-97.9)<1e-8);
+ assert.ok(Math.abs(row.realizedReturnPct-97.9/600.6*100)<1e-8);
+ assert.equal(row.pnl,null);assert.equal(row.returnPct,null);
+ const html=renderTradeLotsTable(tr);
+ assert.match(html,/Precio de venta/);assert.match(html,/Rentabilidad realizada/);
+ assert.match(html,/VENTA PARCIAL · ABIERTA/);assert.match(html,/Vendidas: 6 \(60,00 %\) · Restantes: 4/);
+ assert.match(html,/2 ventas · detalle/);assert.match(html,/16,30 %/);
+ assert.match(html,/97,90 USD/);assert.match(html,/Media ponderada/);
+});
+
+test("Sale before a split and sale after it use consistent aggregate units and original receipts",()=>{
+ const [row]=buildOperationLots(track([
+  {date:"2026-10-01",actions:[entry("XYZ","buy",100,10,0)]},
+  {date:"2026-10-02",actions:[entry("XYZ","sell",110,4,0)]},
+  {date:"2026-10-05",actions:[entry("XYZ","sell",60,6,0)]}
+ ],{XYZ:[{date:"2026-10-05",price:60}]},[{date:"2026-10-03",ticker:"XYZ",ratio:2}]));
+ assert.equal(row.soldShares,14);assert.equal(row.remainingShares,6);
+ assert.equal(row.soldPct,70);assert.equal(row.soldCost,700);
+ assert.equal(row.realizedPnl,100);assert.ok(Math.abs(row.realizedReturnPct-100/700*100)<1e-8);
+ assert.ok(Math.abs(row.salePrice-800/14)<1e-8);
+ assert.deepEqual(row.sales.map(s=>[s.quantity,s.price]),[[4,110],[6,60]]);
+});
+
+test("Open and uncertain lots do not pretend to have sold; realized return sorts separately",()=>{
+ const tr=track([
+  {date:"2026-10-01",actions:[entry("AAA","buy",100,10,0),entry("BBB","buy",100,5,0)]},
+  {date:"2026-10-02",actions:[entry("AAA","sell",110,3,0),entry("CCC","sell",40,2,0)]}
+ ],{AAA:[{date:"2026-10-02",price:90}],BBB:[{date:"2026-10-02",price:140}]});
+ const rows=buildOperationLots(tr),a=rows.find(x=>x.ticker==="AAA"),b=rows.find(x=>x.ticker==="BBB"),c=rows.find(x=>x.ticker==="CCC");
+ assert.equal(a.realizedReturnPct,10);assert.ok(a.returnPct<0);
+ assert.equal(b.realizedPnl,null);assert.equal(b.sales.length,0);
+ assert.equal(c.salePrice,40);assert.equal(c.soldShares,2);assert.equal(c.realizedReturnPct,null);
+ assert.equal(sortOperationLots(rows,"realizedReturnPct",true)[0].ticker,"AAA");
+ assert.match(renderTradeLotsTable(tr),/Sin venta/);
 });

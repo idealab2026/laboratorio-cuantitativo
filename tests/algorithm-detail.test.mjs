@@ -210,11 +210,12 @@ test("Operation audit documents real fills, inferred holds and dated trade marke
  const operationTab=renderOperationsAudit(doc,"IL-038","AAPL",{tab:"operations",sort:"pnl",desc:true});
  assert.ok(operationTab.includes('id="audit-panel-operations" role="tabpanel"'));
  assert.ok(operationTab.includes("Precio de compra"));
- assert.ok(operationTab.includes("Precio registrado / referencia OHLC"));
- assert.ok(operationTab.includes("Rentabilidad %"));
+ assert.ok(operationTab.includes("Precio de venta"));
+ assert.ok(operationTab.includes("Rentabilidad realizada"));
+ assert.ok(operationTab.includes("Rentabilidad total"));
  assert.ok(operationTab.includes("P/L total"));
- assert.ok(operationTab.includes("Dinero empleado en compra"));
- assert.ok(operationTab.includes("Nº acciones compradas"));
+ assert.ok(operationTab.includes("Capital invertido"));
+ assert.ok(operationTab.includes("Acciones compradas"));
  assert.ok(operationTab.includes("VENTA · CERRADA"));
  assert.ok(operationTab.includes("2,00 %"));
  assert.ok(html.includes('id="audit-ticker"'));
@@ -491,8 +492,8 @@ test("Historical execution KPIs do not mistake holds, NAV-only or mergers for a 
  assert.equal(summary.latestTrade,"2026-11-03");
  assert.equal(summarizeOperationsAudit(null),null);
  const rows=renderTradeLotsTable(tracks["IL-002"]);
- for(const expected of ["Activo","Acción registrada / modelada","Precio de compra","Precio registrado / referencia OHLC",
-  "Rentabilidad %","P/L total","Dinero empleado en compra","Nº acciones compradas",
+ for(const expected of ["Activo","Estado","Precio de compra","Precio de venta",
+  "Rentabilidad realizada","Rentabilidad total","P/L total","Capital invertido","Acciones compradas",
   "COMPRA · ABIERTA"])assert.ok(rows.includes(expected),"Same trade columns: "+expected);
  assert.ok(rows.includes("24,00"),"Unrealized P/L uses stored close and recorded quantity");
 });

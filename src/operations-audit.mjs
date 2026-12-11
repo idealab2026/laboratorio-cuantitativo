@@ -1,5 +1,5 @@
 // Read-only audit UI. No unrecorded fills, reasons or quote history are invented.
-import {buildOperationLots,sortOperationLots,isModelledExit} from "./operation-lots.mjs?v=ab051d929f0d";
+import {buildOperationLots,sortOperationLots,isModelledExit} from "./operation-lots.mjs?v=fde69c49d769";
 const esc=s=>String(s??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");
 const num=v=>typeof v==="number"&&Number.isFinite(v);
 const day=v=>typeof v==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v);
@@ -371,30 +371,42 @@ export function renderTradeLotsTable(track, key="recent", descending=true){
   '<span class="audit-no-data">N/D</span>';
  const calc=lots.filter(l=>num(l.pnl));
  const open=lots.filter(l=>["abierta","parcial"].includes(l.action)).length;
+ const partial=lots.filter(l=>l.action==="parcial").length;
  const closed=lots.filter(l=>l.action==="cerrada").length;
  const converted=lots.filter(l=>l.action==="convertida").length;
  const modelledLots=lots.filter(l=>l.modelledSale).length;
  const cells=[
-  ["ticker","Activo"],["action","Acción registrada / modelada"],["buyPrice","Precio de compra"],
-  ["salePrice","Precio registrado / referencia OHLC"],["returnPct","Rentabilidad %"],
-  ["pnl","P/L total"],["invested","Dinero empleado en compra"],["shares","Nº acciones compradas"]
+  ["ticker","Activo"],["action","Estado"],["buyPrice","Precio de compra"],
+  ["salePrice","Precio de venta"],["realizedReturnPct","Rentabilidad realizada"],
+  ["returnPct","Rentabilidad total"],["pnl","P/L total"],
+  ["invested","Capital invertido"],["shares","Acciones compradas"]
  ];
- const status=l=>l.modelledSale?
+ const status=l=>l.action==="convertida"?"CONVERSIÓN → "+(l.convertedTo||"SUCESORA"):
+  l.modelledSale?
   (l.action==="parcial"?"VENTA PARCIAL · OHLC SIMULADO":"VENTA · OHLC SIMULADO"):
   l.action==="abierta"?"COMPRA · ABIERTA":
   l.action==="parcial"?"VENTA PARCIAL · ABIERTA":
   l.action==="cerrada"?"VENTA · CERRADA":
-  l.action==="convertida"?"CONVERSIÓN → "+(l.convertedTo||"SUCESORA"):
   l.buyDate?"COMPRA · SIN CONCILIAR":"VENTA · SIN COMPRA ACREDITADA";
+ const gainClass=v=>num(v)?(v>0?"audit-gain":v<0?"audit-loss":""):"";
+ const saleDetails=l=>l.sales.length?'<details class="audit-sale-detail"><summary>'+
+  l.sales.length+(l.sales.length===1?" venta · detalle":" ventas · detalle")+'</summary>'+
+  l.sales.map(s=>'<div class="audit-sale-receipt"><strong>'+esc(s.date)+'</strong><small>'+
+   (num(s.quantity)?esc(fmtUnits(s.quantity))+" acciones":"Unidades N/D")+" · "+numberCell(s.price,cc)+
+   (s.modelled?" · OHLC simulado":"")+'</small>'+
+   '<small class="'+gainClass(s.pnl)+'">'+(s.modelled?"Resultado no certificable":
+    "Rent. "+signed(s.returnPct,true)+" · P/L "+signed(s.pnl))+'</small>'+
+   (!s.modelled&&!s.feeComplete?'<small>Comisiones no completas</small>':"")+'</div>').join("")+'</details>':"";
  return '<div class="audit-lot-stats">'+
   '<span>'+lots.length+' lotes documentados</span><span>'+open+' abiertos</span>'+
+  (partial?'<span>'+partial+' con ventas parciales</span>':"")+
   '<span>'+closed+' cerrados</span>'+
   (converted?'<span>'+converted+' convertidos (sin venta)</span>':"")+
   (modelledLots?'<span class="audit-warning">'+modelledLots+
    ' lotes con venta OHLC simulada: P/L no certificable</span>':"")+
   (calc.length!==lots.length?'<span class="audit-warning">'+(lots.length-calc.length)+' sin P/L verificable</span>':"")+
   '</div><div class="table-scroll audit-lot-scroll"><table class="audit-lot-table"><thead><tr>'+
-  cells.map(([keyName,label])=>'<th scope="col"><button type="button" data-action="audit-sort" data-value="'+keyName+
+  cells.map(([keyName,label])=>'<th scope="col" aria-sort="'+(key===keyName?(descending?"descending":"ascending"):"none")+'"><button type="button" data-action="audit-sort" data-value="'+keyName+
    '" aria-label="Ordenar por '+esc(label)+'">'+esc(label)+(key===keyName?(descending?" ↓":" ↑"):" ↕")+'</button></th>').join("")+
   '</tr></thead><tbody>'+
   lots.map(l=>{
@@ -406,7 +418,20 @@ export function renderTradeLotsTable(track, key="recent", descending=true){
     l.action==="abierta"?"Valoración a último cierre conservado, no venta realizada.":"Venta cerrada en el libro paper.";
    const priceInfo=l.splitFactor!==1?
     '<small>Compra ajustada por split ×'+esc(fmt(l.splitFactor))+'; acciones de la columna: compra original</small>':"";
-   const pnlClass=num(l.pnl)?(l.pnl>0?"audit-gain":l.pnl<0?"audit-loss":""):"";
+   const pnlClass=gainClass(l.pnl),realizedClass=gainClass(l.realizedPnl);
+   const sold=l.sales.length>0;
+   const quantityInfo=sold&&l.action!=="sin_base"?
+    '<small>Vendidas: '+esc(fmtUnits(l.soldShares))+(num(l.soldPct)?" ("+esc(fmt(l.soldPct))+" %)":"")+
+    ' · Restantes: '+esc(fmtUnits(l.remainingShares))+'</small>':"";
+   const saleInfo=sold?numberCell(l.salePrice,cc)+
+    (l.saleDate?'<small>'+(l.sales.length>1?"Última: ":"")+esc(l.saleDate)+'</small>':"")+
+    (l.sales.length>1?'<small>Media ponderada</small>':"")+
+    (l.modelledSale?'<small>Incluye referencia OHLC no observada</small>':"")+
+    saleDetails(l):l.action==="sin_base"?numberCell(null):'<span class="audit-no-data">Sin venta</span>';
+   const realizedInfo=sold?signed(l.realizedReturnPct,true)+
+    '<small class="'+realizedClass+'">P/L '+signed(l.realizedPnl)+'</small>'+
+    (num(l.realizedPnl)&&!l.feeComplete?'<small>Comisiones no completas</small>':"")+
+    (l.modelledSale?'<small>OHLC no certificable</small>':""):'<span class="audit-no-data">—</span>';
    const provenance=l.modelledSale?"Cierre OHLC simulado: no contabilizar como P/L de ejecución prospectiva":
     l.action==="convertida"?"Conversión societaria no contabilizada como venta":
     l.action==="sin_base"?"Importes no conciliables":
@@ -415,16 +440,18 @@ export function renderTradeLotsTable(track, key="recent", descending=true){
    return '<tr><td><strong>'+esc(l.ticker)+'</strong><small>'+
     esc(l.buyDate||l.saleDate||"Fecha no acreditada")+'</small></td>'+
     '<td><span class="audit-lot-status '+esc(l.action)+'" title="'+esc(statusTitle)+'">'+esc(status(l))+'</span>'+
-    (l.action==="parcial"?'<small>Vendidas '+esc(fmtUnits(l.soldShares))+' · restantes '+esc(fmtUnits(l.remainingShares))+'</small>':"")+'</td>'+
+    quantityInfo+'</td>'+
     '<td>'+numberCell(l.buyPrice,cc)+priceInfo+'</td>'+
-    '<td>'+numberCell(l.salePrice,cc)+(l.saleDate?'<small>'+esc(l.saleDate)+'</small>':"")+'</td>'+
+    '<td class="audit-sale-cell">'+saleInfo+'</td>'+
+    '<td class="audit-realized-cell '+realizedClass+'">'+realizedInfo+'</td>'+
     '<td class="'+pnlClass+'">'+signed(l.returnPct,true)+'</td>'+
     '<td class="'+pnlClass+'">'+signed(l.pnl)+'<small>'+provenance+'</small></td>'+
     '<td>'+numberCell(l.invested,cc)+'</td>'+
     '<td>'+numberCell(l.shares)+'</td></tr>';
   }).join("")+'</tbody></table></div>'+
   '<p class="audit-method-note">Cada fila representa un lote de compra documentado; las ventas parciales se atribuyen por FIFO técnico de visualización (no es una identificación fiscal de lotes). '+
-  'P/L = resultado realizado + valoración de las acciones restantes al último cierre bursátil archivado. '+
+  'Rentabilidad realizada = P/L de las ventas / coste de adquisición asignado a las unidades vendidas. No depende del precio de las acciones restantes. El precio de venta agregado es una media ponderada; el detalle conserva las cantidades, fechas y precios de cada venta. Tras un split, los agregados se expresan en unidades ajustadas y el detalle conserva las unidades originales de cada movimiento. '+
+  'Rentabilidad total y P/L total = resultado realizado más la variación de valor de las acciones restantes al último cierre archivado, sobre el capital original para el porcentaje. '+
   'Se descuentan comisiones únicamente cuando constan en el libro; los demás importes son brutos. '+
   'No incluye dividendos, efectos de divisa ni valoración de derechos derivados de fusiones. '+
   'Los lotes con ventas modeladas a cierre histórico conservan cantidades y precios por trazabilidad, pero su P/L se marca N/D para no certificar un fill inexistente. '+
