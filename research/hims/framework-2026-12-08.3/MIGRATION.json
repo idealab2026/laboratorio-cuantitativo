@@ -1,7 +1,7 @@
 {
   "schema": "midas_hims_framework_candidate_v1",
   "ticker": "HIMS",
-  "framework_version": "2026-12-08.3",
+  "framework_version": "2026-12-11.1",
   "source_version": "QA12 · dirección, competencia y trazabilidad · 08/12/2026 · modelo QA11",
   "source_blob_sha": "09196d8063d6b0a4bc439218e8e36c06378c780b",
   "source_sha256_authorized": "293e11401d4a011b263ac59bc7178836d4dd5b4af31807a0065d340c8c34004f",
@@ -2429,15 +2429,15 @@
     "version": "2026-12-08.1",
     "scope": "Formatting only; no change to economic figures or gates",
     "tables": {
-      "blocks": 125,
+      "blocks": 130,
       "repaired": 50,
-      "data_rows": 1161
+      "data_rows": 1193
     },
     "figures": {
-      "families": 33,
-      "required": 30,
+      "families": 35,
+      "required": 32,
       "prior_preserved": 3,
-      "panels": 57,
+      "panels": 59,
       "manifest": "FIGURES.json"
     },
     "checks": "Markdown structure and exact asset extraction checked by author; actual browser/PDF preview and independent visual review required",
@@ -2548,6 +2548,28 @@
       "source": "sankey_inputs.json and sankey_detail_inputs.json; exact shared fields reconciled",
       "generator": "render_primary_sankey.mjs",
       "scope": "Layout only plus already archived detail annotations; no changes to tables, assumptions, valuation or gates; candidate publication pending."
+    },
+    "sales_market_extension": {
+      "date": "2026-12-11",
+      "base_commit": "64a60faeb9a71814b4760010d59d36d60db78afc",
+      "scope": "Correct catalogue counts, align standalone SVG accessibility IDs with inline SVG byte for byte, add comparative EV and valuation control. Preserve historical G01 receipt; new explicit local-link delta.",
+      "local_links": {
+        "added_md_refs": [
+          "figures/sales_price_indexed.svg",
+          "figures/sales_multiple_overlay.svg",
+          "G04_SALES_MARKET_HISTORY_2026-12-11.json",
+          "G04_INTEGRATED_DCF_REINVESTMENT_STRESS_2026-12-11.json",
+          "G04_SALES_MULTIPLE_COMPARABILITY_2026-12-11.json"
+        ],
+        "added_html_refs": [
+          "G04_SALES_MARKET_HISTORY_2026-12-11.json",
+          "G04_INTEGRATED_DCF_REINVESTMENT_STRESS_2026-12-11.json",
+          "G04_SALES_MULTIPLE_COMPARABILITY_2026-12-11.json"
+        ],
+        "md_unique": 76,
+        "html_unique": 17
+      },
+      "svg_postprocess": "From original sales-history renderer output, trim final whitespace and namespace title/desc IDs with graph ID, retaining aria-labelledby. Exact bytes in HTML and files."
     }
   },
   "documentary_followup": {
@@ -2614,7 +2636,7 @@
     "requested_framework": "2026-12-11.1",
     "methodology_pr": 261,
     "base_framework": "2026-12-08.3",
-    "scope": "§9.4 only; 70 tables, 32 charts in extended candidate; no gate reset or decision change; existing framework version preserved until methodology PR is merged",
+    "scope": "§9.4 only; 70 tables, 32 charts; methodology PR #261 merged and verified on main; no gate reset or decision change",
     "workpaper": "G04_SALES_MARKET_HISTORY_2026-12-11.json",
     "base_report_blob": "b45706eb4a87fc6f58b94ae3434dcc6aeb6c3898",
     "base_html_blob": "0960c27a0173d2fc98455cce82eccaa19ef5f223",
@@ -2631,6 +2653,44 @@
       "scenario_decomposition": true,
       "historical_price_decomposition": true
     },
-    "publication_status": "candidate only; independent price reconciliation and editorial CI pending"
+    "publication_status": "candidate only; independent full series and gate ratification pending; new editorial CI required",
+    "methodology_merge_commit": "3ba16ee50d924e8bca9fb4f309c0dcf8541def8a",
+    "comparability_workpaper": "G04_SALES_MULTIPLE_COMPARABILITY_2026-12-11.json",
+    "comparability_workpaper_blob": "9f537979ea9cbb38a5b07944d77b8b564a226fd2",
+    "source_crosscheck": [
+      {
+        "period": "2021Q4",
+        "match": true
+      },
+      {
+        "period": "2025Q2",
+        "match": true
+      },
+      {
+        "period": "2026Q1",
+        "match": true
+      },
+      {
+        "period": "2026Q2",
+        "match": true
+      },
+      {
+        "period": "2026Q3",
+        "match": true
+      }
+    ],
+    "checks_comparability": {
+      "all20_market_same_vendor": true,
+      "primary_sample": true,
+      "daily_sample": true,
+      "reference": true,
+      "definition_bridge": true,
+      "cash_margin_identity": true,
+      "dcf_financial_bridge": true,
+      "mat_price_identity": true,
+      "reverse_targets": true,
+      "dcf_reproduction": true,
+      "no_changed_targets": true
+    }
   }
 }
