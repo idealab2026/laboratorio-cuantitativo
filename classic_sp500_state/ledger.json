@@ -377,7 +377,7 @@
       "trades": []
     },
     "bollinger_breakout_20": {
-      "cash": 448.0574866855786,
+      "cash": 30746.559875134102,
       "equity": [
         {
           "date": "2026-10-12",
@@ -1152,6 +1152,36 @@
           "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
           "ticker": "MKTX",
           "type": "buy"
+        },
+        {
+          "date": "2026-12-11",
+          "execution": "forward_observed_paper",
+          "fee": 14.699936540914823,
+          "idempotency_key": "IL-015:2026-12-11:open:classic_forward_v1:DLTR",
+          "lock_sha256": "329c105a195706f2217b473ba2eb09471606714313205c2882726f4d6d1f2a62",
+          "observed_at_utc": "2026-12-11T14:34:06.077547Z",
+          "price": 145.84703816986084,
+          "quote_at_utc": "2026-12-11T14:34:00Z",
+          "reason": "signal_next_open",
+          "shares": 100.790093,
+          "source_commit": "b80ec1847027283855ba9eb6e39883ca48ed35bb",
+          "ticker": "DLTR",
+          "type": "sell"
+        },
+        {
+          "date": "2026-12-11",
+          "execution": "forward_observed_paper",
+          "fee": 15.628894678753369,
+          "idempotency_key": "IL-015:2026-12-11:open:classic_forward_v1:PCG",
+          "lock_sha256": "329c105a195706f2217b473ba2eb09471606714313205c2882726f4d6d1f2a62",
+          "observed_at_utc": "2026-12-11T14:34:14.024371Z",
+          "price": 14.1629150762558,
+          "quote_at_utc": "2026-12-11T14:34:00Z",
+          "reason": "signal_next_open",
+          "shares": 1103.508324,
+          "source_commit": "b80ec1847027283855ba9eb6e39883ca48ed35bb",
+          "ticker": "PCG",
+          "type": "sell"
         }
       ],
       "forward_executions": {
@@ -1296,6 +1326,19 @@
           "recorded_at_utc": "2026-12-10T14:34:20.714238Z",
           "session": "2026-12-10",
           "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a"
+        },
+        "IL-015:2026-12-11:open:classic_forward_v1": {
+          "fill_tickers": [
+            "DLTR",
+            "PCG"
+          ],
+          "fills_count": 2,
+          "lock_sha256": "329c105a195706f2217b473ba2eb09471606714313205c2882726f4d6d1f2a62",
+          "mode": "forward_observed_paper",
+          "quotes_sha256": "27b905fb7c5f6a5fc97ca76a2bf3fed03749d238366995009248b348072cb5ef",
+          "recorded_at_utc": "2026-12-11T14:34:18.294316Z",
+          "session": "2026-12-11",
+          "source_commit": "b80ec1847027283855ba9eb6e39883ca48ed35bb"
         }
       },
       "nav": 100507.13323316089,
@@ -1303,16 +1346,7 @@
         "first_trading_session": "2026-11-30",
         "registered_at_utc": "2026-11-29T09:43:16+00:00"
       },
-      "pending": {
-        "DLTR": {
-          "side": "sell",
-          "signal_date": "2026-12-10"
-        },
-        "PCG": {
-          "side": "sell",
-          "signal_date": "2026-12-10"
-        }
-      },
+      "pending": {},
       "positions": {
         "CAH": {
           "cost": 11874.999816718037,
@@ -1332,15 +1366,6 @@
           "stop": 36.9104445954895,
           "target": 46.13805574436187
         },
-        "DLTR": {
-          "cost": 15669.121997149765,
-          "dividends": 0.0,
-          "entry_date": "2026-11-25",
-          "entry_price": 155.3076107254028,
-          "shares": 100.790093,
-          "stop": 142.88300186737058,
-          "target": 178.60375233421323
-        },
         "GPC": {
           "cost": 15237.596081108746,
           "dividends": 0.0,
@@ -1358,15 +1383,6 @@
           "shares": 91.638658,
           "stop": 152.8239726763916,
           "target": 191.02996584548947
-        },
-        "PCG": {
-          "cost": 15493.29611301096,
-          "dividends": 0.0,
-          "entry_date": "2026-11-24",
-          "entry_price": 14.026009553432464,
-          "shares": 1103.508324,
-          "stop": 12.903928789157868,
-          "target": 16.12991098644733
         },
         "WMT": {
           "cost": 11874.999900844077,
@@ -1690,6 +1706,38 @@
           "reason": "signal_next_open",
           "source_commit": "fee3616044cdcb5a5f197d54079cf5923d0bf29a",
           "ticker": "EPAM"
+        },
+        {
+          "dividends": 0.0,
+          "entry_cost": 15669.121997149765,
+          "entry_date": "2026-11-25",
+          "execution": "forward_observed_paper",
+          "exit_date": "2026-12-11",
+          "idempotency_key": "IL-015:2026-12-11:open:classic_forward_v1:DLTR",
+          "lock_sha256": "329c105a195706f2217b473ba2eb09471606714313205c2882726f4d6d1f2a62",
+          "net_pnl": -983.8853927758573,
+          "observed_at_utc": "2026-12-11T14:34:06.077547Z",
+          "proceeds": 14685.236604373908,
+          "quote_at_utc": "2026-12-11T14:34:00Z",
+          "reason": "signal_next_open",
+          "source_commit": "b80ec1847027283855ba9eb6e39883ca48ed35bb",
+          "ticker": "DLTR"
+        },
+        {
+          "dividends": 0.0,
+          "entry_cost": 15493.29611301096,
+          "entry_date": "2026-11-24",
+          "execution": "forward_observed_paper",
+          "exit_date": "2026-12-11",
+          "idempotency_key": "IL-015:2026-12-11:open:classic_forward_v1:PCG",
+          "lock_sha256": "329c105a195706f2217b473ba2eb09471606714313205c2882726f4d6d1f2a62",
+          "net_pnl": 119.96967106365446,
+          "observed_at_utc": "2026-12-11T14:34:14.024371Z",
+          "proceeds": 15613.265784074614,
+          "quote_at_utc": "2026-12-11T14:34:00Z",
+          "reason": "signal_next_open",
+          "source_commit": "b80ec1847027283855ba9eb6e39883ca48ed35bb",
+          "ticker": "PCG"
         }
       ]
     },
@@ -16558,7 +16606,7 @@
       ]
     },
     "turtle_20_10_long": {
-      "cash": 13103.152657329592,
+      "cash": 39955.00783669764,
       "equity": [
         {
           "date": "2026-10-12",
@@ -17327,6 +17375,36 @@
           "side": "buy",
           "ticker": "CSCO",
           "type": "signal_discarded"
+        },
+        {
+          "date": "2026-12-11",
+          "execution": "forward_observed_paper",
+          "fee": 12.530218622016493,
+          "idempotency_key": "IL-016:2026-12-11:open:classic_forward_v1:COST",
+          "lock_sha256": "329c105a195706f2217b473ba2eb09471606714313205c2882726f4d6d1f2a62",
+          "observed_at_utc": "2026-12-11T14:34:05.177134Z",
+          "price": 1054.7623940429687,
+          "quote_at_utc": "2026-12-11T14:34:00Z",
+          "reason": "signal_next_open",
+          "shares": 11.87966,
+          "source_commit": "b80ec1847027283855ba9eb6e39883ca48ed35bb",
+          "ticker": "COST",
+          "type": "sell"
+        },
+        {
+          "date": "2026-12-11",
+          "execution": "forward_observed_paper",
+          "fee": 14.348515291264835,
+          "idempotency_key": "IL-016:2026-12-11:open:classic_forward_v1:PCG",
+          "lock_sha256": "329c105a195706f2217b473ba2eb09471606714313205c2882726f4d6d1f2a62",
+          "observed_at_utc": "2026-12-11T14:34:14.024371Z",
+          "price": 14.1629150762558,
+          "quote_at_utc": "2026-12-11T14:34:00Z",
+          "reason": "signal_next_open",
+          "shares": 1013.104662,
+          "source_commit": "b80ec1847027283855ba9eb6e39883ca48ed35bb",
+          "ticker": "PCG",
+          "type": "sell"
         }
       ],
       "forward_executions": {
@@ -17419,6 +17497,19 @@
           "recorded_at_utc": "2026-12-09T14:34:15.669878Z",
           "session": "2026-12-09",
           "source_commit": "6a868333bdef74564c446302b3dd7ccf6fb90eb3"
+        },
+        "IL-016:2026-12-11:open:classic_forward_v1": {
+          "fill_tickers": [
+            "COST",
+            "PCG"
+          ],
+          "fills_count": 2,
+          "lock_sha256": "329c105a195706f2217b473ba2eb09471606714313205c2882726f4d6d1f2a62",
+          "mode": "forward_observed_paper",
+          "quotes_sha256": "8fb02ef562a01f7af336c8760b96465849ecdee7871ca318b4624ad874bcf108",
+          "recorded_at_utc": "2026-12-11T14:34:18.294316Z",
+          "session": "2026-12-11",
+          "source_commit": "b80ec1847027283855ba9eb6e39883ca48ed35bb"
         }
       },
       "nav": 89779.87205324683,
@@ -17426,26 +17517,8 @@
         "first_trading_session": "2026-11-05",
         "registered_at_utc": "2026-11-04T18:03:08+00:00"
       },
-      "pending": {
-        "COST": {
-          "side": "sell",
-          "signal_date": "2026-12-10"
-        },
-        "PCG": {
-          "side": "sell",
-          "signal_date": "2026-12-10"
-        }
-      },
+      "pending": {},
       "positions": {
-        "COST": {
-          "cost": 11874.999008088047,
-          "dividends": 17.4631002,
-          "entry_date": "2026-10-15",
-          "entry_price": 998.6090403442382,
-          "shares": 11.87966,
-          "stop": null,
-          "target": null
-        },
         "DLTR": {
           "cost": 14250.093945140907,
           "dividends": 0.0,
@@ -17479,15 +17552,6 @@
           "entry_date": "2026-10-15",
           "entry_price": 53.81689591598511,
           "shares": 220.435174,
-          "stop": null,
-          "target": null
-        },
-        "PCG": {
-          "cost": 14174.309083802329,
-          "dividends": 0.0,
-          "entry_date": "2026-11-20",
-          "entry_price": 13.976985267162322,
-          "shares": 1013.104662,
           "stop": null,
           "target": null
         }
@@ -17780,6 +17844,38 @@
           "reason": "signal_next_open",
           "source_commit": "70ef2402f627c35228f3109b282e6424cb40ab88",
           "ticker": "MTD"
+        },
+        {
+          "dividends": 17.4631002,
+          "entry_cost": 11874.999008088047,
+          "entry_date": "2026-10-15",
+          "execution": "forward_observed_paper",
+          "exit_date": "2026-12-11",
+          "idempotency_key": "IL-016:2026-12-11:open:classic_forward_v1:COST",
+          "lock_sha256": "329c105a195706f2217b473ba2eb09471606714313205c2882726f4d6d1f2a62",
+          "net_pnl": 660.1524955064306,
+          "observed_at_utc": "2026-12-11T14:34:05.177134Z",
+          "proceeds": 12517.688403394477,
+          "quote_at_utc": "2026-12-11T14:34:00Z",
+          "reason": "signal_next_open",
+          "source_commit": "b80ec1847027283855ba9eb6e39883ca48ed35bb",
+          "ticker": "COST"
+        },
+        {
+          "dividends": 0.0,
+          "entry_cost": 14174.309083802329,
+          "entry_date": "2026-11-20",
+          "execution": "forward_observed_paper",
+          "exit_date": "2026-12-11",
+          "idempotency_key": "IL-016:2026-12-11:open:classic_forward_v1:PCG",
+          "lock_sha256": "329c105a195706f2217b473ba2eb09471606714313205c2882726f4d6d1f2a62",
+          "net_pnl": 159.85769217124107,
+          "observed_at_utc": "2026-12-11T14:34:14.024371Z",
+          "proceeds": 14334.16677597357,
+          "quote_at_utc": "2026-12-11T14:34:00Z",
+          "reason": "signal_next_open",
+          "source_commit": "b80ec1847027283855ba9eb6e39883ca48ed35bb",
+          "ticker": "PCG"
         }
       ]
     },

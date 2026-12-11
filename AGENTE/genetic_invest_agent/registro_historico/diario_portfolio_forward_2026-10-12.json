@@ -1,5 +1,5 @@
 {
-  "cash": 26725.06386488212,
+  "cash": 40505.40743386815,
   "equity_history": {
     "2026-10-12": 100000.0,
     "2026-10-13": 99740.79683014771,
@@ -224,6 +224,19 @@
       "recorded_at_utc": "2026-12-08T14:34:23.545962Z",
       "session": "2026-12-08",
       "source_commit": "4a715cb6a2c720966f4d3fd8a985b406522e4e0f"
+    },
+    "IL-044:2026-12-11:STOP_OBSERVED:PRU:genetic_forward_v1": {
+      "fill_tickers": [
+        "PRU"
+      ],
+      "fills_count": 1,
+      "lock_sha256": "329c105a195706f2217b473ba2eb09471606714313205c2882726f4d6d1f2a62",
+      "mode": "STOP_OBSERVED",
+      "quotes_sha256": "cf1f94a1bb3352d6a598a83c8107fc970cc786381e536d0e2ca373da4fc34925",
+      "recorded_at_utc": "2026-12-11T14:34:18.294316Z",
+      "session": "2026-12-11",
+      "source_commit": "b80ec1847027283855ba9eb6e39883ca48ed35bb",
+      "ticker": "PRU"
     }
   },
   "inactive_sessions": [
@@ -373,35 +386,35 @@
     },
     {
       "date": "2026-12-10",
-      "type": "unexecuted_during_outage",
-      "ticker": "PRU",
-      "trigger": "stop",
-      "stop": 110.89365886999616,
-      "target": 135.60780985750134,
-      "low": 108.68000030517578,
       "high": 117.02999877929688,
+      "low": 108.68000030517578,
       "quote_identity": {
         "effective_sha256": "208fa60d1cfb7aea43514f8041ce3e608f693c4b62d8ccb5d1d5d22215d9fa27",
         "session": "2026-12-10",
         "snapshot_sha256": "995fd29303f7f14ee7b4feb3b6bc4272ec29ed0f16983d8c5540486470a7bf58"
       },
-      "recorded_at_utc": "2026-12-11T13:11:50+00:00"
+      "recorded_at_utc": "2026-12-11T13:11:50+00:00",
+      "stop": 110.89365886999616,
+      "target": 135.60780985750134,
+      "ticker": "PRU",
+      "trigger": "stop",
+      "type": "unexecuted_during_outage"
     },
     {
       "date": "2026-12-10",
-      "type": "unexecuted_during_outage",
-      "ticker": "ROL",
-      "trigger": "stop",
-      "stop": 36.32625429326732,
-      "target": 44.52450768768812,
-      "low": 35.46500015258789,
       "high": 37.224998474121094,
+      "low": 35.46500015258789,
       "quote_identity": {
         "effective_sha256": "208fa60d1cfb7aea43514f8041ce3e608f693c4b62d8ccb5d1d5d22215d9fa27",
         "session": "2026-12-10",
         "snapshot_sha256": "995fd29303f7f14ee7b4feb3b6bc4272ec29ed0f16983d8c5540486470a7bf58"
       },
-      "recorded_at_utc": "2026-12-11T13:11:50+00:00"
+      "recorded_at_utc": "2026-12-11T13:11:50+00:00",
+      "stop": 36.32625429326732,
+      "target": 44.52450768768812,
+      "ticker": "ROL",
+      "trigger": "stop",
+      "type": "unexecuted_during_outage"
     },
     {
       "date": "2026-12-10",
@@ -440,12 +453,6 @@
       "shares": 198.105208,
       "sl": 71.16860637162416,
       "tp": 89.4306559515078
-    },
-    "PRU": {
-      "entry": 115.70782652664184,
-      "shares": 127.763735,
-      "sl": 110.89365886999616,
-      "tp": 135.60780985750134
     },
     "ROL": {
       "entry": 38.474229331970214,
@@ -511,6 +518,14 @@
     "2026-12-08": {
       "MAS": 198.105208,
       "NDAQ": 157.093581,
+      "PRU": 127.763735,
+      "ROL": 409.672133,
+      "SHW": 0.058721
+    },
+    "2026-12-11": {
+      "DE": 24.355856,
+      "GM": 189.079417,
+      "MAS": 198.105208,
       "PRU": 127.763735,
       "ROL": 409.672133,
       "SHW": 0.058721
@@ -919,6 +934,21 @@
       "side": "BUY",
       "source_commit": "4a715cb6a2c720966f4d3fd8a985b406522e4e0f",
       "ticker": "GM"
+    },
+    {
+      "execution": "forward_observed_paper",
+      "fee": 13.794137706692723,
+      "fill": 107.96598664474487,
+      "idempotency_key": "IL-044:2026-12-11:STOP_OBSERVED:PRU:genetic_forward_v1",
+      "lock_sha256": "329c105a195706f2217b473ba2eb09471606714313205c2882726f4d6d1f2a62",
+      "observed_at_utc": "2026-12-11T14:34:14.906444Z",
+      "quote_at_utc": "2026-12-11T14:33:00Z",
+      "reason": "STOP_OBSERVED",
+      "session": "2026-12-11",
+      "shares": 127.763735,
+      "side": "SELL",
+      "source_commit": "b80ec1847027283855ba9eb6e39883ca48ed35bb",
+      "ticker": "PRU"
     }
   ]
 }
