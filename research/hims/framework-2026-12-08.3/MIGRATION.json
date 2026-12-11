@@ -420,11 +420,11 @@
     "sections": 13,
     "subsections": 99,
     "tables": {
-      "populated_review_pending": 19,
+      "populated_review_pending": 20,
       "partial": 50
     },
     "charts": {
-      "populated_review_pending": 17,
+      "populated_review_pending": 19,
       "partial": 13
     }
   },
@@ -1650,6 +1650,31 @@
       "updated_in": "author_review_2026-12-08"
     },
     {
+      "id": "sales_market_history",
+      "section": "valuation",
+      "subsection": "Análisis histórico de múltiplos",
+      "title": "Serie histórica trimestral de ventas, precio y múltiplos",
+      "columns": [
+        "Período fiscal",
+        "Fecha de publicación",
+        "Fecha de mercado",
+        "Ventas LTM",
+        "Precio ajustado por splits",
+        "Acciones compatibles",
+        "Capitalización",
+        "EV",
+        "P/S LTM",
+        "EV/ventas LTM",
+        "Ventas indexadas",
+        "Precio indexado",
+        "Fuente y ajuste"
+      ],
+      "status": "populated_review_pending",
+      "note": "20 trimestres + referencia adicional; SEC y cierres secundarios posresultados; reconciliación independiente pendiente, límites explícitos; fuente G04_SALES_MARKET_HISTORY_2026-12-11.json",
+      "row_count": 21,
+      "updated_in": "G04_sales_market_extension_2026-12-11"
+    },
+    {
       "id": "multiple_valuation",
       "section": "valuation",
       "subsection": "Valoración por múltiplos",
@@ -1982,6 +2007,24 @@
       "format": "Líneas y barras comparativas",
       "note": "Faltan múltiplos actuales y pares comparables. No conectar N/M como cero.",
       "status": "partial"
+    },
+    {
+      "id": "sales_price_indexed",
+      "section": "valuation",
+      "subsection": "Análisis histórico de múltiplos",
+      "title": "Ventas LTM frente al precio (base común 0 %)",
+      "format": "Barras y línea, eje común indexado",
+      "note": "Barras: crecimiento acumulado de ventas LTM; línea: variación del precio, misma base 0 %. Cierres posresultados; última referencia sombreada. No es rentabilidad total.",
+      "status": "populated_review_pending"
+    },
+    {
+      "id": "sales_multiple_overlay",
+      "section": "valuation",
+      "subsection": "Análisis histórico de múltiplos",
+      "title": "Ventas LTM y múltiplos P/S y EV/ventas",
+      "format": "Barras y dos líneas, doble eje",
+      "note": "Barras: ventas LTM en MUSD; líneas: EV/ventas y P/S en veces, eje derecho. EV financiero proxy; última referencia sombreada.",
+      "status": "populated_review_pending"
     },
     {
       "id": "revenue_mix",
@@ -2566,5 +2609,28 @@
     "reviewer_handoff": "G01_REVIEWER_HANDOFF_2026-12-09.md",
     "scope": "12 issuer horizon windows / 22 comparisons; fresh index attempts; local link inventory and candidate integration. No valuation, table, figure or gate changes.",
     "remaining": "Independent reviewer must determine materiality and bounded reservations; full primary daily series/SEC direct access remain gaps; G03 semantic coverage, G05 render."
+  },
+  "framework_extension_2026_12_11": {
+    "requested_framework": "2026-12-11.1",
+    "methodology_pr": 261,
+    "base_framework": "2026-12-08.3",
+    "scope": "§9.4 only; 70 tables, 32 charts in extended candidate; no gate reset or decision change; existing framework version preserved until methodology PR is merged",
+    "workpaper": "G04_SALES_MARKET_HISTORY_2026-12-11.json",
+    "base_report_blob": "b45706eb4a87fc6f58b94ae3434dcc6aeb6c3898",
+    "base_html_blob": "0960c27a0173d2fc98455cce82eccaa19ef5f223",
+    "check_results": {
+      "row_count": true,
+      "source_present": true,
+      "date_order": true,
+      "annual_reconcile": true,
+      "ttm_2026q3": true,
+      "reference_preserved": true,
+      "base_zero": true,
+      "ps_identity": true,
+      "ev_identity": true,
+      "scenario_decomposition": true,
+      "historical_price_decomposition": true
+    },
+    "publication_status": "candidate only; independent price reconciliation and editorial CI pending"
   }
 }
