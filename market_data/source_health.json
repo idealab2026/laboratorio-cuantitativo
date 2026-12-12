@@ -1,7 +1,7 @@
 {
-  "age_seconds": 237,
+  "age_seconds": 14126,
   "captured_at_utc": "2026-12-11T23:40:28+00:00",
-  "checked_at_utc": "2026-12-11T23:44:25.221773+00:00",
+  "checked_at_utc": "2026-12-12T03:35:54.340882+00:00",
   "consumers": {
     "buy_the_dip_strategy": {
       "ledger_status": "observed",
@@ -25,11 +25,9 @@
     },
     "classic_sp500": {
       "ledger_status": "observed",
-      "paused_book_ids": [
-        "rsi_reversion_14"
-      ],
-      "paused_books": 1,
-      "updated_books": 8,
+      "paused_book_ids": [],
+      "paused_books": 0,
+      "updated_books": 9,
       "valuation_sessions": {
         "benchmark_spy": "2026-12-11",
         "bollinger_breakout_20": "2026-12-11",
@@ -37,7 +35,7 @@
         "ema_rsi_fixed": "2026-12-11",
         "genetic_frozen": "2026-12-11",
         "macd_12_26_9": "2026-12-11",
-        "rsi_reversion_14": "2026-12-10",
+        "rsi_reversion_14": "2026-12-11",
         "turtle_20_10_long": "2026-12-11",
         "turtle_55_20_long": "2026-12-11"
       },
@@ -56,17 +54,14 @@
     },
     "timesfm_one_day": {
       "ledger_status": "observed",
-      "paused_book_ids": [
-        "benchmark_spy",
-        "timesfm_daily"
-      ],
-      "paused_books": 2,
-      "updated_books": 0,
+      "paused_book_ids": [],
+      "paused_books": 0,
+      "updated_books": 2,
       "valuation_sessions": {
-        "benchmark_spy": "2026-12-10",
-        "timesfm_daily": "2026-12-10"
+        "benchmark_spy": "2026-12-11",
+        "timesfm_daily": "2026-12-11"
       },
-      "workflow_outcome": "failure"
+      "workflow_outcome": "success"
     },
     "weekly_ml_daily": {
       "ledger_status": "observed",
@@ -88,12 +83,12 @@
     }
   },
   "coverage": {
-    "frozen_constituents_observed": 487,
-    "missing": 16,
-    "observed": 488,
+    "frozen_constituents_observed": 490,
+    "missing": 13,
+    "observed": 491,
     "requested": 504
   },
-  "effective_sha256": "77759c1360880f0e2f4e6c0f2321e62e654967a9d09d39de4477fc8aa86e3c5c",
+  "effective_sha256": "56ea31aaebc28a513dfe024099484a0aa8c2fb66daf77fe4be6350898765e92c",
   "engine_health": "not_assessed",
   "excluded_provider_rows": [],
   "expected_session": "2026-12-11",
@@ -173,26 +168,19 @@
       }
     },
     "same_security_alias_pending": {},
-    "unclassified": [
-      "BG",
-      "IEX",
-      "PKG"
-    ]
+    "unclassified": []
   },
   "missing_symbols": [
     "AES",
     "AVB",
-    "BG",
     "CTRA",
     "DAY",
     "EA",
     "EQR",
     "HOLX",
-    "IEX",
     "IPG",
     "K",
     "KVUE",
-    "PKG",
     "TECH",
     "WBA",
     "WBD"
@@ -221,9 +209,10 @@
     "VMC": "yahoo_regular_range_daily_ocv_v1"
   },
   "revision_hashes": [
-    "77759c1360880f0e2f4e6c0f2321e62e654967a9d09d39de4477fc8aa86e3c5c"
+    "77759c1360880f0e2f4e6c0f2321e62e654967a9d09d39de4477fc8aa86e3c5c",
+    "56ea31aaebc28a513dfe024099484a0aa8c2fb66daf77fe4be6350898765e92c"
   ],
-  "run_id": "48899486267",
+  "run_id": "48925256296",
   "schema": "midas.xnys_source_health.v1",
   "sha256": "e1cc2aa168de30f949d85ba930ebd8358ce27d3e3178ff5f08e257b2b1724c44",
   "status": "snapshot_verified",
@@ -233,5 +222,5 @@
     "TECH"
   ],
   "view_policy": "midas.xnys_suspension_view.v1",
-  "view_sha256": "ba690f84511b8f9d67dac65d39dd8193b37ee7824d25de53ce6fa8b86568b031"
+  "view_sha256": "41ad65d82574ec09e92ddeceb146f4e6583d11a616805e6117055c8d7ef69933"
 }
