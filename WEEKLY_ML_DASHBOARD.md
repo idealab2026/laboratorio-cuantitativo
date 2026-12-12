@@ -1,119 +1,119 @@
 # MIDAS Weekly ML — dashboard
 
-> **Forward activo.** Última señal registrada: **2026-12-04**. Las predicciones mostradas abajo fueron congeladas antes de conocer la semana objetivo.
+> **Forward activo.** Última señal registrada: **2026-12-11**. Las predicciones mostradas abajo fueron congeladas antes de conocer la semana objetivo.
 
-## Progreso
+## Histórico de liquidación diferida (archivado; no operativo)
 
-| Modelo | Función | Estado | NAV | Retorno acumulado | Posiciones/órdenes | Trades cerrados |
+| Modelo | Función | Estado | NAV | Retorno acumulado | Instrucciones históricas (no ejecutables) | Trades cerrados |
 | --- | --- | --- | ---: | ---: | ---: | ---: |
-| **LightGBM Return** | Predice la rentabilidad semanal esperada de cada acción. | forward | 80,012.16 USD | -19.988% | 0 | 30 |
-| **LightGBM Direction** | Estima la probabilidad de que la semana termine en positivo. | forward | 103,057.70 USD | 3.058% | 0 | 40 |
-| **LightGBM Ranker** | Ordena el universo de mejor a peor oportunidad relativa. | forward | 83,179.89 USD | -16.820% | 10 | 70 |
-| **MLP** | Red neuronal feed-forward sobre features tabulares. | forward | 82,496.38 USD | -17.504% | 10 | 70 |
-| **LSTM** | Red temporal sobre la secuencia de las últimas 26 semanas. | forward | 88,439.49 USD | -11.561% | 10 | 70 |
-| **ARIMA** | Modelo estadístico por acción sobre retornos semanales. | forward | 88,369.60 USD | -11.630% | 10 | 70 |
-| **Ensemble** | Combina rankings y votos de los expertos anteriores. | forward | 79,093.91 USD | -20.906% | 10 | 70 |
-| **SPY** | Benchmark S&P 500. | forward | 92,707.97 USD | -7.292% | 1 | 7 |
-| **RSP** | Benchmark S&P 500 equiponderado. | forward | 103,019.18 USD | 3.019% | 1 | 7 |
+| **LightGBM Return** | Predice la rentabilidad semanal esperada de cada acción. | archivo diferido | 80,012.16 USD | -19.988% | 0 | 30 |
+| **LightGBM Direction** | Estima la probabilidad de que la semana termine en positivo. | archivo diferido | 103,057.70 USD | 3.058% | 0 | 40 |
+| **LightGBM Ranker** | Ordena el universo de mejor a peor oportunidad relativa. | archivo diferido | 83,179.89 USD | -16.820% | 10 | 70 |
+| **MLP** | Red neuronal feed-forward sobre features tabulares. | archivo diferido | 82,496.38 USD | -17.504% | 10 | 70 |
+| **LSTM** | Red temporal sobre la secuencia de las últimas 26 semanas. | archivo diferido | 88,439.49 USD | -11.561% | 10 | 70 |
+| **ARIMA** | Modelo estadístico por acción sobre retornos semanales. | archivo diferido | 88,369.60 USD | -11.630% | 10 | 70 |
+| **Ensemble** | Combina rankings y votos de los expertos anteriores. | archivo diferido | 79,093.91 USD | -20.906% | 10 | 70 |
+| **SPY** | Benchmark S&P 500. | archivo diferido | 92,707.97 USD | -7.292% | 1 | 7 |
+| **RSP** | Benchmark S&P 500 equiponderado. | archivo diferido | 103,019.18 USD | 3.019% | 1 | 7 |
 
 ## Predicciones del último forecast
 
-**Cutoff:** 2026-12-04 · **Horizonte:** primera apertura → último cierre de la semana siguiente.
+**Cutoff:** 2026-12-11 · **Horizonte:** primera apertura → último cierre de la semana siguiente.
 
 ### LightGBM Return
 
 Predice la rentabilidad semanal esperada de cada acción.
 
-**Validación diagnóstica:** rank-IC -0.0068 · MAE 3.50 pp · iter 40
+**Validación diagnóstica:** rank-IC -0.0032 · MAE 3.53 pp · iter 42
 
 | # | Ticker | Retorno previsto |
 | ---: | --- | ---: |
-| 1 | **INTU** | 0.05% |
-| 2 | **MOH** | 0.01% |
-| 3 | **MKTX** | -0.01% |
-| 4 | **FICO** | -0.01% |
-| 5 | **CME** | -0.05% |
-| 6 | **GDDY** | -0.06% |
-| 7 | **HUM** | -0.13% |
-| 8 | **DOW** | -0.14% |
-| 9 | **LYB** | -0.14% |
-| 10 | **CI** | -0.14% |
+| 1 | **ENPH** | 0.19% |
+| 2 | **SWKS** | 0.12% |
+| 3 | **TER** | 0.11% |
+| 4 | **HRL** | 0.10% |
+| 5 | **ZBH** | 0.10% |
+| 6 | **BLDR** | 0.09% |
+| 7 | **ABNB** | 0.08% |
+| 8 | **IRM** | 0.07% |
+| 9 | **INTC** | 0.07% |
+| 10 | **TXN** | 0.07% |
 
 ### LightGBM Direction
 
 Estima la probabilidad de que la semana termine en positivo.
 
-**Validación diagnóstica:** accuracy 58.2% · Brier 0.2403 · iter 84
+**Validación diagnóstica:** accuracy 59.8% · Brier 0.2392 · iter 92
 
 | # | Ticker | Prob. positiva |
 | ---: | --- | ---: |
-| 1 | **DAL** | 53.6% |
-| 2 | **GILD** | 53.6% |
-| 3 | **PODD** | 53.2% |
-| 4 | **RL** | 53.2% |
-| 5 | **LUV** | 53.1% |
-| 6 | **FTNT** | 52.9% |
-| 7 | **ED** | 52.7% |
-| 8 | **BLDR** | 52.6% |
-| 9 | **GPN** | 52.5% |
-| 10 | **VLTO** | 52.5% |
+| 1 | **TER** | 49.4% |
+| 2 | **CAT** | 48.8% |
+| 3 | **AMAT** | 48.7% |
+| 4 | **ENPH** | 48.7% |
+| 5 | **GNRC** | 48.1% |
+| 6 | **RCL** | 48.0% |
+| 7 | **HRL** | 47.9% |
+| 8 | **LRCX** | 47.8% |
+| 9 | **VST** | 47.4% |
+| 10 | **NCLH** | 47.3% |
 
 ### LightGBM Ranker
 
 Ordena el universo de mejor a peor oportunidad relativa.
 
-**Validación diagnóstica:** rank-IC -0.0441 · iter 15
+**Validación diagnóstica:** rank-IC -0.0206 · iter 4
 
 | # | Ticker | Rank score |
 | ---: | --- | ---: |
-| 1 | **ORCL** | 0.3795 |
-| 2 | **FSLR** | 0.2761 |
-| 3 | **ENPH** | 0.2560 |
-| 4 | **COIN** | 0.2411 |
-| 5 | **NVDA** | 0.2345 |
-| 6 | **PANW** | 0.2293 |
-| 7 | **MRNA** | 0.2072 |
-| 8 | **STX** | 0.1962 |
-| 9 | **VTRS** | 0.1783 |
-| 10 | **SWKS** | 0.1766 |
+| 1 | **CRM** | 0.0845 |
+| 2 | **NOW** | 0.0845 |
+| 3 | **DDOG** | 0.0798 |
+| 4 | **FTNT** | 0.0777 |
+| 5 | **GLW** | 0.0773 |
+| 6 | **CRWD** | 0.0748 |
+| 7 | **CDW** | 0.0702 |
+| 8 | **FSLR** | 0.0699 |
+| 9 | **ENPH** | 0.0594 |
+| 10 | **AKAM** | 0.0593 |
 
 ### MLP
 
 Red neuronal feed-forward sobre features tabulares.
 
-**Validación diagnóstica:** rank-IC 0.0080 · MAE 4.01 pp
+**Validación diagnóstica:** rank-IC 0.0197 · MAE 4.02 pp
 
 | # | Ticker | Retorno previsto |
 | ---: | --- | ---: |
-| 1 | **ADI** | 10.52% |
-| 2 | **MCHP** | 6.95% |
-| 3 | **FICO** | 6.64% |
-| 4 | **WDC** | 5.21% |
-| 5 | **ORCL** | 4.69% |
-| 6 | **STX** | 4.55% |
-| 7 | **BLDR** | 4.54% |
-| 8 | **HRL** | 4.53% |
-| 9 | **LKQ** | 4.27% |
-| 10 | **PCG** | 4.01% |
+| 1 | **NOW** | 12.28% |
+| 2 | **PSX** | 10.62% |
+| 3 | **ENPH** | 10.37% |
+| 4 | **VLO** | 10.35% |
+| 5 | **APA** | 9.27% |
+| 6 | **MPC** | 8.20% |
+| 7 | **TRGP** | 7.59% |
+| 8 | **GNRC** | 6.60% |
+| 9 | **NRG** | 6.01% |
+| 10 | **TPL** | 5.93% |
 
 ### LSTM
 
 Red temporal sobre la secuencia de las últimas 26 semanas.
 
-**Validación diagnóstica:** rank-IC 0.0006 · MAE 3.55 pp
+**Validación diagnóstica:** rank-IC -0.0042 · MAE 3.62 pp
 
 | # | Ticker | Retorno previsto |
 | ---: | --- | ---: |
-| 1 | **AXON** | 1.27% |
-| 2 | **SMCI** | 1.18% |
-| 3 | **COIN** | 1.11% |
-| 4 | **NVDA** | 1.07% |
-| 5 | **CTVA** | 0.99% |
-| 6 | **FIS** | 0.99% |
-| 7 | **TPL** | 0.95% |
-| 8 | **ORCL** | 0.91% |
-| 9 | **NRG** | 0.90% |
-| 10 | **BKNG** | 0.89% |
+| 1 | **SMCI** | 1.24% |
+| 2 | **COIN** | 1.20% |
+| 3 | **FICO** | 1.16% |
+| 4 | **TPL** | 1.15% |
+| 5 | **FIS** | 1.15% |
+| 6 | **NVDA** | 1.10% |
+| 7 | **ADM** | 1.09% |
+| 8 | **BG** | 1.05% |
+| 9 | **AXON** | 1.03% |
+| 10 | **ALB** | 1.03% |
 
 ### ARIMA
 
@@ -123,16 +123,16 @@ Modelo estadístico por acción sobre retornos semanales.
 
 | # | Ticker | Retorno previsto |
 | ---: | --- | ---: |
-| 1 | **DXCM** | 8.43% |
-| 2 | **MRNA** | 6.26% |
-| 3 | **UHS** | 4.34% |
-| 4 | **FFIV** | 4.05% |
-| 5 | **HCA** | 3.20% |
-| 6 | **HSIC** | 3.10% |
-| 7 | **QCOM** | 3.03% |
-| 8 | **PAYC** | 3.00% |
-| 9 | **CRL** | 2.95% |
-| 10 | **ARE** | 2.93% |
+| 1 | **CRWD** | 8.66% |
+| 2 | **PFG** | 6.39% |
+| 3 | **MRNA** | 6.07% |
+| 4 | **TRGP** | 4.38% |
+| 5 | **BBY** | 4.16% |
+| 6 | **MET** | 4.15% |
+| 7 | **CDW** | 4.13% |
+| 8 | **ULTA** | 3.87% |
+| 9 | **EPAM** | 3.83% |
+| 10 | **TSLA** | 3.76% |
 
 ### Ensemble
 
@@ -142,16 +142,16 @@ Combina rankings y votos de los expertos anteriores.
 
 | # | Ticker | Score | Retorno previsto | Votos + | Dispersión |
 | ---: | --- | ---: | ---: | ---: | ---: |
-| 1 | **FTNT** | 0.8301 | 0.36% | 4 | 0.1380 |
-| 2 | **HRL** | 0.7963 | 0.80% | 4 | 0.1238 |
-| 3 | **GDDY** | 0.7877 | 0.59% | 4 | 0.2791 |
-| 4 | **GPN** | 0.7785 | 1.07% | 4 | 0.2386 |
-| 5 | **EXPE** | 0.7776 | 0.85% | 3 | 0.1337 |
-| 6 | **KMX** | 0.7721 | 1.01% | 4 | 0.1660 |
-| 7 | **NVR** | 0.7608 | 1.13% | 4 | 0.1634 |
-| 8 | **META** | 0.7572 | 0.56% | 4 | 0.2229 |
-| 9 | **LEN** | 0.7479 | 0.60% | 4 | 0.1335 |
-| 10 | **MKTX** | 0.7478 | 0.47% | 4 | 0.2350 |
+| 1 | **PANW** | 0.8858 | 1.85% | 3 | 0.0452 |
+| 2 | **ENPH** | 0.8272 | 0.51% | 3 | 0.3573 |
+| 3 | **AXON** | 0.8246 | 0.61% | 3 | 0.2022 |
+| 4 | **TGT** | 0.7812 | 1.70% | 3 | 0.2399 |
+| 5 | **UAL** | 0.7713 | 0.59% | 3 | 0.1247 |
+| 6 | **TPR** | 0.7635 | 0.45% | 3 | 0.1886 |
+| 7 | **ZBH** | 0.7630 | 1.07% | 4 | 0.2062 |
+| 8 | **SOLV** | 0.7563 | 1.43% | 3 | 0.1905 |
+| 9 | **F** | 0.7503 | 0.34% | 3 | 0.2155 |
+| 10 | **FSLR** | 0.7483 | 0.35% | 3 | 0.3363 |
 
 
 ## Cómo interpretarlo
@@ -159,13 +159,15 @@ Combina rankings y votos de los expertos anteriores.
 - **Predicción ≠ rentabilidad realizada.**
 - La validación cronológica sirve para diagnóstico; no se suma al track record demo.
 - El bootstrap está excluido del forward y fue generado antes de activar el sizing fraccionado; no se reescribe retrospectivamente.
-- Cuando exista ledger forward, el NAV y los trades cerrados de cada experto se acumularán aquí.
+- Desde el 08/12/2026, la liquidación diferida queda archivada; sus instrucciones no se ejecutan y su NAV no se actualiza.
+- La competición vigente usa exclusivamente el libro diario con cotizaciones observadas en la ventana operativa.
 - SPY y RSP son referencias, no modelos.
 
 ## Fuentes
 
 - weekly_ml_state/forecasts/: forecasts forward inmutables.
-- weekly_ml_state/ledger.json: NAV, órdenes y trades forward.
+- weekly_ml_state/ledger.json: archivo inmutable de liquidación diferida.
+- weekly_ml_daily_state/ledger.json: libro paper vigente, con ejecución contemporánea.
 - weekly_ml_bootstrap_state/: bootstrap técnico inicial.
 - strategy_state/dashboard.md: comparador global de todas las estrategias MIDAS.
 
