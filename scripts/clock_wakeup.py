@@ -151,7 +151,7 @@ def capture_tick(state, path, now, clock):
         return {"status": "capture_active", "session": session}
     health = remote_file("market_data/source_health.json")
     retryable = (run is not None and run["status"] == "completed" and
-                 run.get("conclusion") in ("failure", "timed_out"))
+                 run.get("conclusion") in ("failure", "timed_out", "startup_failure"))
     if not retryable and health.get("expected_session") == session and health.get("status") == "snapshot_verified":
         return {"status": "source_current", "session": session}
     again = clock()
