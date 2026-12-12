@@ -7,7 +7,7 @@ const money=(v,r)=>num(v)?fmt(v)+(r.currency?" "+esc(r.currency):""):"N/D";
 const date=v=>typeof v==="string"&&(/^\d{4}-\d{2}-\d{2}$/.test(v)||v==="");
 const TITLES=["ticker","company","theme","lastReview","studyDate","market","currency","priceDate","earningsRecord","thesisStatus","valuationStatus","summary","drivers","risks"];
 const AMOUNTS=["recordedPrice","referencePrice","bearCagr","baseCagr","bullCagr","bearTarget","baseTarget","bullTarget","priceFor15"];
-const OPTIONAL_FIELDS=new Set(["editorial","referenceDate","targetDate","targetBasis","valuationPresentation","businessActivity","classification","briefComment","nextEarningsDate","nextEarningsStatus","nextEarningsReviewedDate","nextEarningsSource","priceReviewedDate","currentClose","currentCloseDate","currentCloseCurrency","currentCloseSource","extraordinaryCagr","extraordinaryTarget","extraordinaryNote"]);
+const OPTIONAL_FIELDS=new Set(["editorial","referenceDate","targetDate","targetBasis","valuationPresentation","businessActivity","classification","briefComment","nextEarningsDate","nextEarningsStatus","nextEarningsReviewedDate","nextEarningsSource","priceReviewedDate","currentClose","currentCloseDate","currentCloseCurrency","currentCloseSource","extraordinaryCagr","extraordinaryTarget","extraordinaryNote","reviewedHimsEdition"]);
 const PRIVATE=/(?:https?:\/\/|[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}|github_pat_|ghp_|refresh_token|private_key|iban)/i;
 const EDITORIAL_TEXT=["opening","business","financial","valuation","monitoring","conclusion"];
 const EDITORIAL_LISTS=["drivers","risks"];
@@ -42,6 +42,8 @@ export function verifyPublicTheses(doc){
      !/^[A-Z0-9]{1,8}(?:\.[A-Z]{1,3})?$/.test(r.ticker||"")||ids.has(r.ticker))
    throw Error("Identidad de tesis no válida");
   ids.add(r.ticker);
+  if(Object.hasOwn(r,"reviewedHimsEdition")&&(r.ticker!=="HIMS"||r.reviewedHimsEdition!=="2026-12-12"))
+   throw Error("Edición íntegra de HIMS no válida");
   if(Object.hasOwn(r,"valuationPresentation")&&r.valuationPresentation!=="historical_under_review")throw Error("Presentación de valoración inválida");
   if(Object.hasOwn(r,"editorial"))verifyEditorial(r.editorial);
   if(Object.hasOwn(r,"businessActivity")&&(typeof r.businessActivity!=="string"||

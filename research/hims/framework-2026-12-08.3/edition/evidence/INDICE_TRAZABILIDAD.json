@@ -1,0 +1,614 @@
+{
+  "schema": "midas_hims_evidence_index_v1",
+  "ticker": "HIMS",
+  "source_sha256": "f7545cb709719faa25696fcf34fe7eb2c4b4e0a25dd01b167d1624b63bdd44cb",
+  "registry_sha256": "f4c2bd47873601c5de6e65dff767a8474ffa1fe85e1277bdd04204a9355f1b2a",
+  "positions": 10083,
+  "evidence_linked": 6316,
+  "structural_context": 3767,
+  "unresolved": 0,
+  "evidence_files": [
+    {
+      "source_name": "COMPLEMENTO_VALORACION.json",
+      "path": "evidence/COMPLEMENTO_VALORACION.json",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/COMPLEMENTO_VALORACION.json",
+      "sha256": "abd412dc4f5ebec671c0b3ab56b9a17ab455832085536fb2419d9d34edcf321c",
+      "bytes": 10562
+    },
+    {
+      "source_name": "G01_AMENDMENTS_RECONCILIATION_2026-12-09.json",
+      "path": "evidence/G01_AMENDMENTS_RECONCILIATION_2026-12-09.json",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/G01_AMENDMENTS_RECONCILIATION_2026-12-09.json",
+      "sha256": "ed76250c828dcc7242721a8e511c70df22e7c789008172eb776cea4019424f78",
+      "bytes": 24863
+    },
+    {
+      "source_name": "G01_COMPETITOR_LEADERSHIP_2026-12-09.json",
+      "path": "evidence/G01_COMPETITOR_LEADERSHIP_2026-12-09.json",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/G01_COMPETITOR_LEADERSHIP_2026-12-09.json",
+      "sha256": "7858a7eb4e8a34b7cb50868c44df5bb7c12efd6bf6125f759644f841e1d55190",
+      "bytes": 36680
+    },
+    {
+      "source_name": "G01_CONTRACT_LEGAL_RECONCILIATION_2026-12-09.json",
+      "path": "evidence/G01_CONTRACT_LEGAL_RECONCILIATION_2026-12-09.json",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/G01_CONTRACT_LEGAL_RECONCILIATION_2026-12-09.json",
+      "sha256": "f7359f71fe9f1d4d1dea39ab7e59cfb076dc0e514678e60035c86fbe35ae9f9d",
+      "bytes": 25352
+    },
+    {
+      "source_name": "G01_MARKET_FRESHNESS_CLOSURE_2026-12-09.json",
+      "path": "evidence/G01_MARKET_FRESHNESS_CLOSURE_2026-12-09.json",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/G01_MARKET_FRESHNESS_CLOSURE_2026-12-09.json",
+      "sha256": "4dc45b53a2d0dc12ad78063a57f75bb8220ccdb8322428bb0538a6c17012e210",
+      "bytes": 32904
+    },
+    {
+      "source_name": "G01_OWNERSHIP_INCENTIVES_2026-12-09.json",
+      "path": "evidence/G01_OWNERSHIP_INCENTIVES_2026-12-09.json",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/G01_OWNERSHIP_INCENTIVES_2026-12-09.json",
+      "sha256": "ce4543512170f5dd394050132cb3a276ac3f3695f3fccf8faa01bd61a9dff30d",
+      "bytes": 30131
+    },
+    {
+      "source_name": "G01_SEC_PROXY_RECONCILIATION_2026-12-09.json",
+      "path": "evidence/G01_SEC_PROXY_RECONCILIATION_2026-12-09.json",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/G01_SEC_PROXY_RECONCILIATION_2026-12-09.json",
+      "sha256": "f9c1a4aa2bb3e805bab7399645bc2fd170cbeab8537883b87db646a1e31645c3",
+      "bytes": 22031
+    },
+    {
+      "source_name": "G02_BOARD_EXECUTIVE_DILIGENCE_2026-12-09.json",
+      "path": "evidence/G02_BOARD_EXECUTIVE_DILIGENCE_2026-12-09.json",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/G02_BOARD_EXECUTIVE_DILIGENCE_2026-12-09.json",
+      "sha256": "bf3971811a5ce58a9fa29688e1984f426b1c7b4d51fc59cd80102460f31469c5",
+      "bytes": 52738
+    },
+    {
+      "source_name": "G02_CAPITAL_ALLOCATION_ACQUISITIONS_2026-12-09.json",
+      "path": "evidence/G02_CAPITAL_ALLOCATION_ACQUISITIONS_2026-12-09.json",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/G02_CAPITAL_ALLOCATION_ACQUISITIONS_2026-12-09.json",
+      "sha256": "1fa4ce3ebb925dd45349f26c18c1dd6d7cd9ef55690baaceb8d88048f60d037b",
+      "bytes": 55528
+    },
+    {
+      "source_name": "G02_CASH_QUALITY_AND_REBATES_2026-12-09.json",
+      "path": "evidence/G02_CASH_QUALITY_AND_REBATES_2026-12-09.json",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/G02_CASH_QUALITY_AND_REBATES_2026-12-09.json",
+      "sha256": "753dc49bc85be8d25a6b7365b8616713d1ee89a624ac2b059cf0fe7dbcd94843",
+      "bytes": 24029
+    },
+    {
+      "source_name": "G02_COVERAGE_OMISSIONS_HANDOFF_2026-12-09.json",
+      "path": "evidence/G02_COVERAGE_OMISSIONS_HANDOFF_2026-12-09.json",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/G02_COVERAGE_OMISSIONS_HANDOFF_2026-12-09.json",
+      "sha256": "13b564da93e6eb1de225d291b73d6af4633abba968ce52669953c6ecb0fdbe0f",
+      "bytes": 39950
+    },
+    {
+      "source_name": "G02_DIRECCION_Y_MARGEN_2026-12-12.json",
+      "path": "evidence/G02_DIRECCION_Y_MARGEN_2026-12-12.json",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/G02_DIRECCION_Y_MARGEN_2026-12-12.json",
+      "sha256": "b4043aad5aca0507ea42643d2b9b135f37ed6ed323304cc3067bd9bc8f7f54cd",
+      "bytes": 11412
+    },
+    {
+      "source_name": "G02_DISCLOSURE_DRIVERS_2026-12-09.json",
+      "path": "evidence/G02_DISCLOSURE_DRIVERS_2026-12-09.json",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/G02_DISCLOSURE_DRIVERS_2026-12-09.json",
+      "sha256": "e8cd1db2463a2cd2f23c4800464fef7975c838efa2bbbcc453fbca571f1cb42d",
+      "bytes": 6243
+    },
+    {
+      "source_name": "G02_GROWTH_QUALITY_2026-12-09.json",
+      "path": "evidence/G02_GROWTH_QUALITY_2026-12-09.json",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/G02_GROWTH_QUALITY_2026-12-09.json",
+      "sha256": "e76b89974e0aaaca7e374aef9ed55202d0fe9a15f84107c2f6ba7f2899a867bd",
+      "bytes": 6650
+    },
+    {
+      "source_name": "G02_GUIDANCE_2030_CREDIBILITY_2026-12-09.json",
+      "path": "evidence/G02_GUIDANCE_2030_CREDIBILITY_2026-12-09.json",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/G02_GUIDANCE_2030_CREDIBILITY_2026-12-09.json",
+      "sha256": "e31be3f667c27b46228d05323fb219e1da1cd68450d9f20bcf956c8e9a105636",
+      "bytes": 56209
+    },
+    {
+      "source_name": "G02_INTERNATIONAL_CONSENSUS_2026-12-09.json",
+      "path": "evidence/G02_INTERNATIONAL_CONSENSUS_2026-12-09.json",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/G02_INTERNATIONAL_CONSENSUS_2026-12-09.json",
+      "sha256": "37fc0542ecb6b169ef5abe7c1d752e7ff27dd1e5d09e9da14b1f4e48b15a2fa8",
+      "bytes": 49685
+    },
+    {
+      "source_name": "G02_INTERNATIONAL_MARKETS_2026-12-09.json",
+      "path": "evidence/G02_INTERNATIONAL_MARKETS_2026-12-09.json",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/G02_INTERNATIONAL_MARKETS_2026-12-09.json",
+      "sha256": "217701d606b3f36a5fa9b14bd58d441eb774b07b1dd8e218b2aeb391d91ff302",
+      "bytes": 59132
+    },
+    {
+      "source_name": "G02_REGULATORY_SUPPLIER_RISK_2026-12-09.json",
+      "path": "evidence/G02_REGULATORY_SUPPLIER_RISK_2026-12-09.json",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/G02_REGULATORY_SUPPLIER_RISK_2026-12-09.json",
+      "sha256": "24db176819a5750b4afca78b421bfdb59f4a263afaba8f8e628900241a97275f",
+      "bytes": 40281
+    },
+    {
+      "source_name": "G02_UNIT_ECONOMICS_MOAT_2026-12-09.json",
+      "path": "evidence/G02_UNIT_ECONOMICS_MOAT_2026-12-09.json",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/G02_UNIT_ECONOMICS_MOAT_2026-12-09.json",
+      "sha256": "60e63367b1b96e8825553ddd0b80edef6c2a562fbca04d758c8664319a9e15ac",
+      "bytes": 53099
+    },
+    {
+      "source_name": "G03_ACQUISITION_OBLIGATION_RECONCILIATION_2026-12-09.json",
+      "path": "evidence/workpapers/G03_ACQUISITION_OBLIGATION_RECONCILIATION_2026-12-09.json",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/workpapers/G03_ACQUISITION_OBLIGATION_RECONCILIATION_2026-12-09.json",
+      "sha256": "cc891f18d2f071b6eb7ffb794c4c6faf3bedac9258af761900c67da2ada04427",
+      "bytes": 79906
+    },
+    {
+      "source_name": "G03_ANNUAL_OPERATING_ASSUMPTIONS_2026-12-10.json",
+      "path": "evidence/G03_ANNUAL_OPERATING_ASSUMPTIONS_2026-12-10.json",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/G03_ANNUAL_OPERATING_ASSUMPTIONS_2026-12-10.json",
+      "sha256": "2919f52e9b2e67b8c37c8d09cfa85eb9e6f001710588a3ae7ec37a2015890bbb",
+      "bytes": 663359
+    },
+    {
+      "source_name": "G03_COMPARACION_FLUJOS_Y_PARES_2026-12-12.json",
+      "path": "evidence/G03_COMPARACION_FLUJOS_Y_PARES_2026-12-12.json",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/G03_COMPARACION_FLUJOS_Y_PARES_2026-12-12.json",
+      "sha256": "d7e8d3d1829d8e8d5469e9f43f987b24aa26230c709a4034d586f7c958cfd1b8",
+      "bytes": 8619
+    },
+    {
+      "source_name": "G03_DIAGNOSTICO_REFINANCIACION_2026-12-12.json",
+      "path": "evidence/G03_DIAGNOSTICO_REFINANCIACION_2026-12-12.json",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/G03_DIAGNOSTICO_REFINANCIACION_2026-12-12.json",
+      "sha256": "7c7287567af48cf81ffd1f72d605cf8c2f7eba8752055f97018b202d48b3e4d9",
+      "bytes": 2972
+    },
+    {
+      "source_name": "G03_EUCALYPTUS_INCREMENTAL_CASH_2026-12-12.json",
+      "path": "evidence/G03_EUCALYPTUS_INCREMENTAL_CASH_2026-12-12.json",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/G03_EUCALYPTUS_INCREMENTAL_CASH_2026-12-12.json",
+      "sha256": "91d47efefa7aa65ad248c09fdf8a0df92d1ecd7590e781878a1345adf24fe7b7",
+      "bytes": 12898
+    },
+    {
+      "source_name": "G03_IDC_DCF_RECONSTRUCTION_2026-12-10.json",
+      "path": "evidence/workpapers/G03_IDC_DCF_RECONSTRUCTION_2026-12-10.json",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/workpapers/G03_IDC_DCF_RECONSTRUCTION_2026-12-10.json",
+      "sha256": "75854a6d33aa80e9abb420d36358534654896919cc347893a20ebb8b209f739b",
+      "bytes": 738568
+    },
+    {
+      "source_name": "G03_MONTHLY_FUNDING_STRESS_2026-12-10.json",
+      "path": "evidence/workpapers/G03_MONTHLY_FUNDING_STRESS_2026-12-10.json",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/workpapers/G03_MONTHLY_FUNDING_STRESS_2026-12-10.json",
+      "sha256": "6446ab50947fb73659a4f913531dcbc7a5ee8c667f491ca3640d52051daa8fdf",
+      "bytes": 681616
+    },
+    {
+      "source_name": "G04_CIERRES_COTEJADOS_2026-12-12.json",
+      "path": "evidence/G04_CIERRES_COTEJADOS_2026-12-12.json",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/G04_CIERRES_COTEJADOS_2026-12-12.json",
+      "sha256": "779af3ad6dae385ebe13aee47841a027f3ad5c1fcbe4a75b5a4c27cf91e0815f",
+      "bytes": 8875
+    },
+    {
+      "source_name": "G04_INTEGRATED_DCF_REINVESTMENT_STRESS_2026-12-11.json",
+      "path": "evidence/G04_INTEGRATED_DCF_REINVESTMENT_STRESS_2026-12-11.json",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/G04_INTEGRATED_DCF_REINVESTMENT_STRESS_2026-12-11.json",
+      "sha256": "270392d7c13b9b0abaabe4e7269da32c50aaa34140c62fd37a62c84af2077177",
+      "bytes": 573266
+    },
+    {
+      "source_name": "G04_SALES_MARKET_HISTORY_2026-12-11.json",
+      "path": "evidence/G04_SALES_MARKET_HISTORY_2026-12-11.json",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/G04_SALES_MARKET_HISTORY_2026-12-11.json",
+      "sha256": "e85abdfc713efbb319387a29c201967eeedaf42a9d1f3eb18a3a9664ff355bfc",
+      "bytes": 54631
+    },
+    {
+      "source_name": "G04_SALES_MULTIPLE_COMPARABILITY_2026-12-11.json",
+      "path": "evidence/G04_SALES_MULTIPLE_COMPARABILITY_2026-12-11.json",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/G04_SALES_MULTIPLE_COMPARABILITY_2026-12-11.json",
+      "sha256": "ad6f4f04159858e438e6f4c6c6f6f30126016ed6a3f05501ebff4a57779499df",
+      "bytes": 37277
+    },
+    {
+      "source_name": "G04_SENSIBILIDAD_ANCLA_POSRESULTADOS_2026-12-12.json",
+      "path": "evidence/G04_SENSIBILIDAD_ANCLA_POSRESULTADOS_2026-12-12.json",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/G04_SENSIBILIDAD_ANCLA_POSRESULTADOS_2026-12-12.json",
+      "sha256": "1fd06e8838b2cf3ec5182ac8ff69bd0927bf248ddfb54bafc81a215958248d47",
+      "bytes": 8937
+    },
+    {
+      "source_name": "HIMS_CONCILIACION_FUENTES_Y_LIQUIDEZ.json",
+      "path": "evidence/workpapers/HIMS_CONCILIACION_FUENTES_Y_LIQUIDEZ.json",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/workpapers/HIMS_CONCILIACION_FUENTES_Y_LIQUIDEZ.json",
+      "sha256": "0e3b1f0f8d2d1103dd2091503e103c994e18b20a58ee9dff466e6539f994357c",
+      "bytes": 9059
+    },
+    {
+      "source_name": "HIMS_FUENTES_CONTRATOS_Y_DEUDA.json",
+      "path": "evidence/workpapers/HIMS_FUENTES_CONTRATOS_Y_DEUDA.json",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/workpapers/HIMS_FUENTES_CONTRATOS_Y_DEUDA.json",
+      "sha256": "efead3327f18ce270a3444d98f23c15f7f146d33564f9756bd2f13cbc70815f8",
+      "bytes": 871
+    },
+    {
+      "source_name": "HIMS_REGLAS_CALCULO.json",
+      "path": "evidence/workpapers/HIMS_REGLAS_CALCULO.json",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/workpapers/HIMS_REGLAS_CALCULO.json",
+      "sha256": "1b8c34d9fedb04db525ad07086492e4301de8c074e5d6e708635f30e1929dc71",
+      "bytes": 2929
+    },
+    {
+      "source_name": "alpha_monthly_inputs.json",
+      "path": "evidence/workpapers/alpha_monthly_inputs.json",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/workpapers/alpha_monthly_inputs.json",
+      "sha256": "642d78e3b28ee0a1655b20f60571f25faeb27b9326bcf7399da3088c94c6908c",
+      "bytes": 8763
+    },
+    {
+      "source_name": "alpha_results.json",
+      "path": "evidence/workpapers/alpha_results.json",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/workpapers/alpha_results.json",
+      "sha256": "575596921b5ce9bd8ec892b76569f1466dd34b5bdf87b74699bcf15b41e7737f",
+      "bytes": 12826
+    },
+    {
+      "source_name": "historical_extension_inputs.json",
+      "path": "evidence/workpapers/historical_extension_inputs.json",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/workpapers/historical_extension_inputs.json",
+      "sha256": "e117eadf6529dd9eb9ae05fff3ca086dcf327091ca3b5cfab594e5bb468a86cf",
+      "bytes": 195665
+    },
+    {
+      "source_name": "management_extension_inputs.json",
+      "path": "evidence/workpapers/management_extension_inputs.json",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/workpapers/management_extension_inputs.json",
+      "sha256": "4dd831a0ab81e78cc9c1e0972fb7f0382e3dcb6c98cfaef685d1f48ac98c972c",
+      "bytes": 9034
+    },
+    {
+      "source_name": "model_operand_registry.json",
+      "path": "evidence/workpapers/model_operand_registry.json",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/workpapers/model_operand_registry.json",
+      "sha256": "152bb48270727528d0a922c745337e2c75a88f5c2900ed9df441cae244157659",
+      "bytes": 65459
+    },
+    {
+      "source_name": "modelo-generado/dcf/reinvestment_contrast.csv",
+      "path": "evidence/workpapers/modelo-generado/dcf/reinvestment_contrast.csv",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/workpapers/modelo-generado/dcf/reinvestment_contrast.csv",
+      "sha256": "1ea22d879d9902ce50ce6b62be495904c2f3faa9f97a4b06c730b268ee4ef125",
+      "bytes": 2299
+    },
+    {
+      "source_name": "modelo-generado/qa10/convertible2032_intrinsic_sensitivity.csv",
+      "path": "evidence/workpapers/modelo-generado/qa10/convertible2032_intrinsic_sensitivity.csv",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/workpapers/modelo-generado/qa10/convertible2032_intrinsic_sensitivity.csv",
+      "sha256": "8547ce66d0ea90f2a31af9d507ede31c61afd96407f0218af9c6790d5581cfa1",
+      "bytes": 4553
+    },
+    {
+      "source_name": "modelo-generado/qa10/convertible2032_source_and_policy.json",
+      "path": "evidence/workpapers/modelo-generado/qa10/convertible2032_source_and_policy.json",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/workpapers/modelo-generado/qa10/convertible2032_source_and_policy.json",
+      "sha256": "eb655d4b380c91aa99fef32eca749a5ddf1553a0f2ae34b3ee1f87f0a5e565ee",
+      "bytes": 1878
+    },
+    {
+      "source_name": "modelo-generado/qa10/future_award_issue_price_sensitivity.csv",
+      "path": "evidence/workpapers/modelo-generado/qa10/future_award_issue_price_sensitivity.csv",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/workpapers/modelo-generado/qa10/future_award_issue_price_sensitivity.csv",
+      "sha256": "e6e0c7c90376cdf2213e3ce843b99459f92360fb62eaedd40754771deddeee51",
+      "bytes": 1569
+    },
+    {
+      "source_name": "modelo-generado/qa10/qa10_candidate_financing_rate_sensitivity.csv",
+      "path": "evidence/workpapers/modelo-generado/qa10/qa10_candidate_financing_rate_sensitivity.csv",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/workpapers/modelo-generado/qa10/qa10_candidate_financing_rate_sensitivity.csv",
+      "sha256": "db17f8b020db9f579141b7397f0535b2d3cb0ebf0e62bb81928c88c7602992be",
+      "bytes": 15060
+    },
+    {
+      "source_name": "modelo-generado/qa10/qa10_independent_dcf_controls.csv",
+      "path": "evidence/workpapers/modelo-generado/qa10/qa10_independent_dcf_controls.csv",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/workpapers/modelo-generado/qa10/qa10_independent_dcf_controls.csv",
+      "sha256": "9d1f62e88ef716c845a58e6fcd790499bbffae1c36026b2d45a3d7b936485090",
+      "bytes": 39052
+    },
+    {
+      "source_name": "modelo-generado/qa11/basis/bear_unfunded_residual.json",
+      "path": "evidence/workpapers/modelo-generado/qa11/basis/bear_unfunded_residual.json",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/workpapers/modelo-generado/qa11/basis/bear_unfunded_residual.json",
+      "sha256": "6c364e0383fe0d3a7d5f6fc364e8058a75ef6bab9a72705ce02c263e3f0b9576",
+      "bytes": 20748
+    },
+    {
+      "source_name": "modelo-generado/qa11/basis/final_candidate_complete_scenarios.csv",
+      "path": "evidence/workpapers/modelo-generado/qa11/basis/final_candidate_complete_scenarios.csv",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/workpapers/modelo-generado/qa11/basis/final_candidate_complete_scenarios.csv",
+      "sha256": "448b8006878eff33136c3d3bcd4ff899ca18d3f93a7acbb933d90206ca1ccbb5",
+      "bytes": 4844
+    },
+    {
+      "source_name": "modelo-generado/qa11/basis/normalized_historical_statistics.json",
+      "path": "evidence/workpapers/modelo-generado/qa11/basis/normalized_historical_statistics.json",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/workpapers/modelo-generado/qa11/basis/normalized_historical_statistics.json",
+      "sha256": "c9a587f6f6a1a699cfb823f3c6bda3dfe8ba3c945944a659b975dbee95cfefea",
+      "bytes": 478
+    },
+    {
+      "source_name": "modelo-generado/qa11/continuity_results.json",
+      "path": "evidence/workpapers/modelo-generado/qa11/continuity_results.json",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/workpapers/modelo-generado/qa11/continuity_results.json",
+      "sha256": "20e4d72e4a564718534672bc22e3060cf88b5eab0edfc62204a7208f96551d3e",
+      "bytes": 196238
+    },
+    {
+      "source_name": "research/hims/2026-12-08/expected_valuation.json",
+      "path": "evidence/workpapers/research/hims/2026-12-08/expected_valuation.json",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/workpapers/research/hims/2026-12-08/expected_valuation.json",
+      "sha256": "505e914204d4fdf812d28964e56f3c9a8fca684bd3aaf0ace188517be1eb23b4",
+      "bytes": 401
+    },
+    {
+      "source_name": "research/hims/2026-12-08/figure_source_inputs.json",
+      "path": "evidence/workpapers/research/hims/2026-12-08/figure_source_inputs.json",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/workpapers/research/hims/2026-12-08/figure_source_inputs.json",
+      "sha256": "2857355b27c8e5ef030b2e9475c3c12e8fe3b675a5ce69f981ea070a5ee8e83b",
+      "bytes": 6554
+    },
+    {
+      "source_name": "research/hims/2026-12-08/management_detail_inputs.json",
+      "path": "evidence/workpapers/research/hims/2026-12-08/management_detail_inputs.json",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/workpapers/research/hims/2026-12-08/management_detail_inputs.json",
+      "sha256": "5c3b177c9f5666dc93a3728f1953bce0322d3928c57b8c442deba8c85faac79b",
+      "bytes": 8238
+    },
+    {
+      "source_name": "research/hims/2026-12-08/management_source_inputs.json",
+      "path": "evidence/workpapers/research/hims/2026-12-08/management_source_inputs.json",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/workpapers/research/hims/2026-12-08/management_source_inputs.json",
+      "sha256": "2ad4364984e1dac0a0c197631236476c2c190347dbc28749d7e29871675f0ef4",
+      "bytes": 7459
+    },
+    {
+      "source_name": "research/hims/2026-12-08/model/qa10/annual_operating_capital_bridge.csv",
+      "path": "evidence/workpapers/research/hims/2026-12-08/model/qa10/annual_operating_capital_bridge.csv",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/workpapers/research/hims/2026-12-08/model/qa10/annual_operating_capital_bridge.csv",
+      "sha256": "13f496fe379b99e4ddd4107ddd43c9c620e0d5812831e3682602c41a4f93f04e",
+      "bytes": 14537
+    },
+    {
+      "source_name": "research/hims/2026-12-08/model/qa10/basis/history_inputs.json",
+      "path": "evidence/workpapers/research/hims/2026-12-08/model/qa10/basis/history_inputs.json",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/workpapers/research/hims/2026-12-08/model/qa10/basis/history_inputs.json",
+      "sha256": "e5e27507272452c8802218f474347181a88dd43b5af47cf88df073bd3c6892fa",
+      "bytes": 18963
+    },
+    {
+      "source_name": "research/hims/2026-12-08/model/qa10/basis/independent_dcf_control.json",
+      "path": "evidence/workpapers/research/hims/2026-12-08/model/qa10/basis/independent_dcf_control.json",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/workpapers/research/hims/2026-12-08/model/qa10/basis/independent_dcf_control.json",
+      "sha256": "376d20e234987dba7a384497f247dcceafc33907a555669b148fe1a42cc91c14",
+      "bytes": 41029
+    },
+    {
+      "source_name": "research/hims/2026-12-08/model/qa10/basis/model.py",
+      "path": "evidence/workpapers/research/hims/2026-12-08/model/qa10/basis/model.py",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/workpapers/research/hims/2026-12-08/model/qa10/basis/model.py",
+      "sha256": "a49087ae8d1c93898f0dc99eba9f7bd87ae124c9bbc6f931b162f579af383057",
+      "bytes": 18112
+    },
+    {
+      "source_name": "research/hims/2026-12-08/model/qa10/basis/model_inputs.json",
+      "path": "evidence/workpapers/research/hims/2026-12-08/model/qa10/basis/model_inputs.json",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/workpapers/research/hims/2026-12-08/model/qa10/basis/model_inputs.json",
+      "sha256": "4c932c27644f12c295f83e857f3ac53eccf09a8d2bb35f15e32fabc65b9427c0",
+      "bytes": 7060
+    },
+    {
+      "source_name": "research/hims/2026-12-08/model/qa10/basis/normalization_inputs.json",
+      "path": "evidence/workpapers/research/hims/2026-12-08/model/qa10/basis/normalization_inputs.json",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/workpapers/research/hims/2026-12-08/model/qa10/basis/normalization_inputs.json",
+      "sha256": "ec43efb38aa5c269a78f4b5074ec9220644f8e23851f73a980267d189dbeeb78",
+      "bytes": 4926
+    },
+    {
+      "source_name": "research/hims/2026-12-08/model/qa10/basis/peer_ttm_comparison.json",
+      "path": "evidence/workpapers/research/hims/2026-12-08/model/qa10/basis/peer_ttm_comparison.json",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/workpapers/research/hims/2026-12-08/model/qa10/basis/peer_ttm_comparison.json",
+      "sha256": "abbf1cc0361d7109bb704d7541493ede69356a9c22ab75f075fbac478dceb59c",
+      "bytes": 7479
+    },
+    {
+      "source_name": "research/hims/2026-12-08/model/qa10/bear_unfunded_residual.json",
+      "path": "evidence/workpapers/modelo-generado/qa11/basis/bear_unfunded_residual.json",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/workpapers/modelo-generado/qa11/basis/bear_unfunded_residual.json",
+      "sha256": "6c364e0383fe0d3a7d5f6fc364e8058a75ef6bab9a72705ce02c263e3f0b9576",
+      "bytes": 20748
+    },
+    {
+      "source_name": "research/hims/2026-12-08/model/qa10/build_qa10_convertible_controls.py",
+      "path": "evidence/workpapers/research/hims/2026-12-08/model/qa10/build_qa10_convertible_controls.py",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/workpapers/research/hims/2026-12-08/model/qa10/build_qa10_convertible_controls.py",
+      "sha256": "5be31e03bc745f99c862dc73e78ee0f9571b653700f1c159df8e21d3b87577f9",
+      "bytes": 13100
+    },
+    {
+      "source_name": "research/hims/2026-12-08/model/qa10/build_quantitative_closure.py",
+      "path": "evidence/workpapers/research/hims/2026-12-08/model/qa10/build_quantitative_closure.py",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/workpapers/research/hims/2026-12-08/model/qa10/build_quantitative_closure.py",
+      "sha256": "41f05a4a4c9a28bc3c7553d410b0c048eb20fc2f7054c79b43c736d6edac1301",
+      "bytes": 36074
+    },
+    {
+      "source_name": "research/hims/2026-12-08/model/qa10/candidate_multiple_selection_bridge.csv",
+      "path": "evidence/workpapers/research/hims/2026-12-08/model/qa10/candidate_multiple_selection_bridge.csv",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/workpapers/research/hims/2026-12-08/model/qa10/candidate_multiple_selection_bridge.csv",
+      "sha256": "ea01be00c12c9535a549c67159c4620e88483f5aedfc4d8afb15379da195cdf3",
+      "bytes": 1840
+    },
+    {
+      "source_name": "research/hims/2026-12-08/model/qa10/final_candidate_complete_scenarios.csv",
+      "path": "evidence/workpapers/modelo-generado/qa11/basis/final_candidate_complete_scenarios.csv",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/workpapers/modelo-generado/qa11/basis/final_candidate_complete_scenarios.csv",
+      "sha256": "448b8006878eff33136c3d3bcd4ff899ca18d3f93a7acbb933d90206ca1ccbb5",
+      "bytes": 4844
+    },
+    {
+      "source_name": "research/hims/2026-12-08/model/qa10/monthly_capital_ledger.csv",
+      "path": "evidence/workpapers/research/hims/2026-12-08/model/qa10/monthly_capital_ledger.csv",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/workpapers/research/hims/2026-12-08/model/qa10/monthly_capital_ledger.csv",
+      "sha256": "86f00f3fd9295f3c2f7aacd79ce163e28f91c440320ad12eedb03a0c35cf823b",
+      "bytes": 104393
+    },
+    {
+      "source_name": "research/hims/2026-12-08/model/qa10/normalized_historical_denominators.csv",
+      "path": "evidence/workpapers/research/hims/2026-12-08/model/qa10/normalized_historical_denominators.csv",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/workpapers/research/hims/2026-12-08/model/qa10/normalized_historical_denominators.csv",
+      "sha256": "20475d57421e9913a734f6418c6da8a04857d38a2418843fc831dfd01ee492f5",
+      "bytes": 1050
+    },
+    {
+      "source_name": "research/hims/2026-12-08/model/qa10/qa10_candidate_financing_rate_sensitivity.csv",
+      "path": "evidence/workpapers/modelo-generado/qa10/qa10_candidate_financing_rate_sensitivity.csv",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/workpapers/modelo-generado/qa10/qa10_candidate_financing_rate_sensitivity.csv",
+      "sha256": "db17f8b020db9f579141b7397f0535b2d3cb0ebf0e62bb81928c88c7602992be",
+      "bytes": 15060
+    },
+    {
+      "source_name": "research/hims/2026-12-08/model/qa10/qa10_candidate_maintenance_mapping_sensitivity.csv",
+      "path": "evidence/workpapers/research/hims/2026-12-08/model/qa10/qa10_candidate_maintenance_mapping_sensitivity.csv",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/workpapers/research/hims/2026-12-08/model/qa10/qa10_candidate_maintenance_mapping_sensitivity.csv",
+      "sha256": "d98cf305cc4bae3afd990a9f4d92cd4c19450eb02789ef32a936334a59327b63",
+      "bytes": 8440
+    },
+    {
+      "source_name": "research/hims/2026-12-08/model/qa10/qa10_candidate_maturity_factor_sensitivity.csv",
+      "path": "evidence/workpapers/research/hims/2026-12-08/model/qa10/qa10_candidate_maturity_factor_sensitivity.csv",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/workpapers/research/hims/2026-12-08/model/qa10/qa10_candidate_maturity_factor_sensitivity.csv",
+      "sha256": "30bac4904a22d90c8660daff8d83770539dfa3b38fbc27b38ffd5debb25c3367",
+      "bytes": 11832
+    },
+    {
+      "source_name": "research/hims/2026-12-08/model/qa10/qa10_independent_dcf_controls.csv",
+      "path": "evidence/workpapers/modelo-generado/qa10/qa10_independent_dcf_controls.csv",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/workpapers/modelo-generado/qa10/qa10_independent_dcf_controls.csv",
+      "sha256": "9d1f62e88ef716c845a58e6fcd790499bbffae1c36026b2d45a3d7b936485090",
+      "bytes": 39052
+    },
+    {
+      "source_name": "research/hims/2026-12-08/model/qa11/annual_capital_bridge.csv",
+      "path": "evidence/workpapers/research/hims/2026-12-08/model/qa11/annual_capital_bridge.csv",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/workpapers/research/hims/2026-12-08/model/qa11/annual_capital_bridge.csv",
+      "sha256": "409a260d77762b506e83a09673a289686bd4d0bb6f42eccd4cf0b11bb04ed939",
+      "bytes": 1980
+    },
+    {
+      "source_name": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json",
+      "path": "evidence/workpapers/research/hims/2026-12-08/model/qa10/basis/model_inputs.json",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/workpapers/research/hims/2026-12-08/model/qa10/basis/model_inputs.json",
+      "sha256": "4c932c27644f12c295f83e857f3ac53eccf09a8d2bb35f15e32fabc65b9427c0",
+      "bytes": 7060
+    },
+    {
+      "source_name": "research/hims/2026-12-08/model/qa11/basis/normalized_historical_statistics.json",
+      "path": "evidence/workpapers/modelo-generado/qa11/basis/normalized_historical_statistics.json",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/workpapers/modelo-generado/qa11/basis/normalized_historical_statistics.json",
+      "sha256": "c9a587f6f6a1a699cfb823f3c6bda3dfe8ba3c945944a659b975dbee95cfefea",
+      "bytes": 478
+    },
+    {
+      "source_name": "research/hims/2026-12-08/model/qa11/build_continuity.py",
+      "path": "evidence/workpapers/research/hims/2026-12-08/model/qa11/build_continuity.py",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/workpapers/research/hims/2026-12-08/model/qa11/build_continuity.py",
+      "sha256": "2d7dca7932b357da537ce02954dac5ed4a9c1a63504da59d03d595732fa9cb83",
+      "bytes": 28660
+    },
+    {
+      "source_name": "research/hims/2026-12-08/model/qa11/continuity_inputs.json",
+      "path": "evidence/workpapers/research/hims/2026-12-08/model/qa11/continuity_inputs.json",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/workpapers/research/hims/2026-12-08/model/qa11/continuity_inputs.json",
+      "sha256": "6c59194238f1f0ca33739194543c0d38d29ac274a1905afc520c0e180a44a434",
+      "bytes": 8085
+    },
+    {
+      "source_name": "research/hims/2026-12-08/model/qa11/continuity_results.json",
+      "path": "evidence/workpapers/modelo-generado/qa11/continuity_results.json",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/workpapers/modelo-generado/qa11/continuity_results.json",
+      "sha256": "20e4d72e4a564718534672bc22e3060cf88b5eab0edfc62204a7208f96551d3e",
+      "bytes": 196238
+    },
+    {
+      "source_name": "research/hims/2026-12-08/model/qa11/dcf_controls.csv",
+      "path": "evidence/workpapers/research/hims/2026-12-08/model/qa11/dcf_controls.csv",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/workpapers/research/hims/2026-12-08/model/qa11/dcf_controls.csv",
+      "sha256": "311d82c3c5dadfe83c3ba3a000d8947a08c55fd9c3b578d2ff622a824b546a54",
+      "bytes": 2018
+    },
+    {
+      "source_name": "research/hims/2026-12-08/model/qa11/dcf_explicit_central.csv",
+      "path": "evidence/workpapers/research/hims/2026-12-08/model/qa11/dcf_explicit_central.csv",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/workpapers/research/hims/2026-12-08/model/qa11/dcf_explicit_central.csv",
+      "sha256": "dc7f3ceea208fc2b7147a8188b0bc5eecb8429263f7d445f760328cfc2a0ab7a",
+      "bytes": 1058
+    },
+    {
+      "source_name": "research/hims/2026-12-08/model/qa11/monthly_capital_ledger.csv",
+      "path": "evidence/workpapers/research/hims/2026-12-08/model/qa11/monthly_capital_ledger.csv",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/workpapers/research/hims/2026-12-08/model/qa11/monthly_capital_ledger.csv",
+      "sha256": "3d3eabcaa5799df7be66884ad1fd2639bed2561f08327974c2113db5582e93a5",
+      "bytes": 23592
+    },
+    {
+      "source_name": "research/hims/2026-12-08/model/qa11/operating_path.csv",
+      "path": "evidence/workpapers/research/hims/2026-12-08/model/qa11/operating_path.csv",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/workpapers/research/hims/2026-12-08/model/qa11/operating_path.csv",
+      "sha256": "6f35e185e70837c79a43b620760c8b0cac066b2c7f063969763d5fdfcc544cb7",
+      "bytes": 1640
+    },
+    {
+      "source_name": "research/hims/2026-12-08/model/qa11/sensitivity_results.csv",
+      "path": "evidence/workpapers/research/hims/2026-12-08/model/qa11/sensitivity_results.csv",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/workpapers/research/hims/2026-12-08/model/qa11/sensitivity_results.csv",
+      "sha256": "a1740b3b7c5e818ef210cbcab5e910c7b0ae42e100544e7b62dfcec37e69886b",
+      "bytes": 9409
+    },
+    {
+      "source_name": "research/hims/2026-12-08/supplemental_source_inputs.json",
+      "path": "evidence/workpapers/research/hims/2026-12-08/supplemental_source_inputs.json",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/workpapers/research/hims/2026-12-08/supplemental_source_inputs.json",
+      "sha256": "ee242fd4b2fdb13c418578ad28604a0048ae9e48efb0e2f2d4a1df6f8e8718ec",
+      "bytes": 14737
+    },
+    {
+      "source_name": "research/hims/2026-12-08/tweet_calculations.json",
+      "path": "evidence/workpapers/research/hims/2026-12-08/tweet_calculations.json",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/workpapers/research/hims/2026-12-08/tweet_calculations.json",
+      "sha256": "22f13b706d28b2ac889ac9e7b486135ef0ab3203df8b1fcd844e182879d6fab2",
+      "bytes": 4790
+    },
+    {
+      "source_name": "sankey_detail_inputs.json",
+      "path": "evidence/workpapers/sankey_detail_inputs.json",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/workpapers/sankey_detail_inputs.json",
+      "sha256": "40943bec59f814b0ec786b17dba861f9f26fc5914166a3e367ac3d531142cfb2",
+      "bytes": 7478
+    },
+    {
+      "source_name": "terminal_sensitivity.json",
+      "path": "evidence/workpapers/terminal_sensitivity.json",
+      "url": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/evidence/workpapers/terminal_sensitivity.json",
+      "sha256": "aec7c5186061cbaa6304ac3904dd0f12b25835a2d8035b2a81cb13a9843bb410",
+      "bytes": 8874
+    }
+  ]
+}

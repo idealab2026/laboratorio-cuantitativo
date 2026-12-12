@@ -1,0 +1,64 @@
+{
+  "ticker": "HIMS",
+  "date": "2026-12-12",
+  "scope": "Diagnóstico de solvencia y crédito sobre escenarios condicionados. Ratios ilustrativos de analista.",
+  "sources": [
+    "G03_ANNUAL_OPERATING_ASSUMPTIONS_2026-12-10.json",
+    "G03_MONTHLY_FUNDING_STRESS_2026-12-10.json",
+    "research/hims/2026-12-08/model/qa11/basis/model_inputs.json",
+    "research/hims/2026-12-08/model/qa11/continuity_inputs.json",
+    "research/hims/2026-12-08/model/qa11/build_continuity.py",
+    "G04_INTEGRATED_OPERATING_FUNDING_STRESS_2026-12-10.json"
+  ],
+  "inputs": {
+    "refinance_year": 2029,
+    "refinance_note_musd": 1000,
+    "remaining_note_musd": 402.5,
+    "cap_as_fraction_of_maturity": 0.5,
+    "hypothetical_multiple": 2.0,
+    "interest_rate": 0.1,
+    "test_cap_on_new_debt_only": 1200
+  },
+  "bear": {
+    "FY2029_ebit_musd": 35.5402736,
+    "FY2029_da_musd": 133.60965664000003,
+    "FY2029_sbc_expensed_musd": 231.0117784,
+    "operating_ebitda_musd": 169.14993024000003,
+    "proxy_after_adding_back_sbc_musd": 400.16170864000003,
+    "capacity_on_adjusted_proxy_musd": 397.82341728000006,
+    "capacity_on_operating_ebitda_musd": 0,
+    "new_debt_full_draw_annual_interest_musd": 39.782341728000006,
+    "ebit_over_new_debt_full_draw_interest": 0.8933680637252605,
+    "without_refinancing_fails": "2030-05-15",
+    "without_refinancing_status": "UNFUNDED_PATH_NOT_AUTOMATIC_ZERO"
+  },
+  "other_scenarios": {
+    "Base": {
+      "fy2029_operating_ebitda_musd": 337.39863232000005,
+      "fy2029_economic_fcff_musd": -5.390909840000091,
+      "peak_new_debt_musd": 1196.3964834782628,
+      "combined_with_remaining_note_musd": 1598.8964834782628,
+      "combined_debt_to_fy2029_operating_ebitda": 4.738894382837381
+    },
+    "Bull": {
+      "fy2029_operating_ebitda_musd": 591.1782544,
+      "fy2029_economic_fcff_musd": 80.88591520000006,
+      "peak_new_debt_musd": 862.3777405961638,
+      "combined_with_remaining_note_musd": 1264.8777405961637,
+      "combined_debt_to_fy2029_operating_ebitda": 2.1395877320959924
+    }
+  },
+  "base_new_debt_capacity_headroom_in_stress_musd": 3.6035165217372196,
+  "formulas": {
+    "operating_ebitda": "EBIT + D&A",
+    "adjusted_proxy": "EBITDA operativo + remuneración en acciones expensada",
+    "conditional_capacity": "min(fracción × vencimiento, max(0, múltiplo × denominador − principal que sigue en vigor))",
+    "combined_debt_proxy": "máximo de deuda nueva + principal de notas que permanece tras pago de 2030"
+  },
+  "limits": [
+    "Mantener la SBC como coste al mismo múltiplo produce un diagnóstico alternativo. No es una prueba de financiación de mercado.",
+    "El límite de deuda nueva de 1.200 MUSD pertenece al estrés, no a un instrumento existente.",
+    "El EBIT comparado con el interés de la deuda nueva usa el importe inicial de disposición. Excluye otras obligaciones financieras.",
+    "Se preservan los escenarios, el coste operativo de SBC y sus resultados congelados."
+  ]
+}

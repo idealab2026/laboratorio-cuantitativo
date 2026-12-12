@@ -1,0 +1,215 @@
+{
+  "scope": "Independent sensitivity to historical price and compatible share observation dates. QA11 operating forecast and capital paths are fixed. No price solution is a diagnostic on modeled equity, not a liquidity failure or recovery appraisal.",
+  "ticker": "HIMS",
+  "valuation_terminal_date": "2031-12-31",
+  "source_sha256": {
+    "G04_SALES_MARKET_HISTORY": "e85abdfc713efbb319387a29c201967eeedaf42a9d1f3eb18a3a9664ff355bfc",
+    "qa10_normalized_historical_denominators": "20475d57421e9913a734f6418c6da8a04857d38a2418843fc831dfd01ee492f5",
+    "qa11_continuity_results": "20e4d72e4a564718534672bc22e3060cf88b5eab0edfc62204a7208f96551d3e",
+    "qa11_basis_model_inputs": "4c932c27644f12c295f83e857f3ac53eccf09a8d2bb35f15e32fabc65b9427c0",
+    "qa10_basis_normalization_inputs": "ec43efb38aa5c269a78f4b5074ec9220644f8e23851f73a980267d189dbeeb78"
+  },
+  "formulas": {
+    "post_results_financial_ev": "P × (A + V) / 1e6 + face debt − unrestricted cash − short AFS − long AFS",
+    "ev_to_idc": "financial EV / historic IDC",
+    "anchors": "mean minus sample standard deviation, mean, mean plus sample standard deviation",
+    "selected_multiple": "anchor × persistence × economic FCFF / IDC; Bull capped to Base",
+    "price": "Solve shares × P + Σ options × max(P − strike, 0) + max(note face × conversion rate / 1,000 × P − note face, 0) = EV − modeled net debt. No positive RHS has no positive solution."
+  },
+  "rights_inputs": {
+    "existing_vested_options": [
+      {
+        "label": "ordinary_exercisable",
+        "shares_m": 4.001,
+        "strike": 6.21,
+        "limitation": "weighted strike proxy; actual disclosed range0.06–15.17; mean remaining term4.87years"
+      },
+      {
+        "label": "CEO_June2020_remaining",
+        "shares_m": 1.640075,
+        "strike": 2.43,
+        "limitation": "Fully vested; grant4.869209 less exercised3.229134. Exercise timing before horizon not modeled."
+      },
+      {
+        "label": "CEO_Feb2022_vested",
+        "shares_m": 2.08564,
+        "strike": 5.01,
+        "limitation": "Fully vested; no exercise reported atSeptember. Future settlement timing not modeled."
+      }
+    ],
+    "note_2032_face_musd": 402.5,
+    "note_2032_conversion_rate_per_1000_usd": 33.859
+  },
+  "observations": [
+    {
+      "period": "2024Q4",
+      "company_release_date": "2025-02-24",
+      "first_close_after_release_date": "2025-02-25",
+      "close_usd": 39.86,
+      "ordinary_shares_date": "2025-02-21",
+      "ordinary_shares_m": 222.165572,
+      "market_cap_musd": 8855.51969992,
+      "face_debt_musd": 0,
+      "cash_musd": 220.584,
+      "afs_short_musd": 79.667,
+      "afs_long_musd": 0,
+      "post_results_financial_ev_musd": 8555.26869992,
+      "historical_idc_musd": 111.18725,
+      "post_results_ev_over_idc": 76.94469194912186,
+      "fiscal_year_end_ev_musd": 5039.592714,
+      "fiscal_year_end_ev_over_idc": 45.32527528111362,
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375125000062/hims-20241231.htm"
+    },
+    {
+      "period": "2025Q4",
+      "company_release_date": "2026-02-23",
+      "first_close_after_release_date": "2026-02-24",
+      "close_usd": 15.46,
+      "ordinary_shares_date": "2026-02-20",
+      "ordinary_shares_m": 227.938766,
+      "market_cap_musd": 3523.93332236,
+      "face_debt_musd": 1000,
+      "cash_musd": 228.616,
+      "afs_short_musd": 348.876,
+      "afs_long_musd": 351.263,
+      "post_results_financial_ev_musd": 3595.1783223600005,
+      "historical_idc_musd": 144.96875,
+      "post_results_ev_over_idc": 24.799678015848247,
+      "fiscal_year_end_ev_musd": 7449.907067,
+      "fiscal_year_end_ev_over_idc": 51.38974480362147,
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm"
+    }
+  ],
+  "fiscal_year_end_reference": {
+    "statistics": {
+      "n": 2,
+      "mean": 48.357510042367544,
+      "median": 48.357510042367544,
+      "sample_sigma": 4.288227523664444,
+      "anchors": {
+        "Bear": 44.0692825187031,
+        "Base": 48.357510042367544,
+        "Bull": 52.64573756603199
+      }
+    },
+    "scenarios": {
+      "Bear": {
+        "terminal_idc_musd": 90.24783858955195,
+        "terminal_economic_fcff_musd": 71.39550045843194,
+        "cash_realization_ratio": 0.7911048239408743,
+        "historical_anchor": 44.0692825187031,
+        "persistence_factor": 0.35,
+        "initial_multiple": 12.202197695855741,
+        "selected_multiple": 12.202197695855741,
+        "terminal_ev_musd": 1101.2219680933915,
+        "modeled_net_debt_musd": 489.7561395965572,
+        "ev_less_modeled_net_debt_musd": 611.4658284968343,
+        "ordinary_shares_m": 397.76622948905265,
+        "status": "CONDITIONAL_DIAGNOSTIC",
+        "price_usd": 1.5372492262158297,
+        "option_claim_musd": 0.0,
+        "note_premium_musd": 0
+      },
+      "Base": {
+        "terminal_idc_musd": 304.81304466944005,
+        "terminal_economic_fcff_musd": 214.26554491904005,
+        "cash_realization_ratio": 0.7029408638052356,
+        "historical_anchor": 48.357510042367544,
+        "persistence_factor": 0.5,
+        "initial_multiple": 16.996234940326097,
+        "selected_multiple": 16.996234940326097,
+        "terminal_ev_musd": 5180.674120077916,
+        "modeled_net_debt_musd": 1162.923070531443,
+        "ev_less_modeled_net_debt_musd": 4017.751049546473,
+        "ordinary_shares_m": 286.9984162947325,
+        "status": "CONDITIONAL_DIAGNOSTIC",
+        "price_usd": 13.765475921153598,
+        "option_claim_musd": 67.08126063211633,
+        "note_premium_musd": 0
+      },
+      "Bull": {
+        "terminal_idc_musd": 775.0828716032001,
+        "terminal_economic_fcff_musd": 602.3419277312,
+        "cash_realization_ratio": 0.777132291009478,
+        "historical_anchor": 52.64573756603199,
+        "persistence_factor": 0.75,
+        "initial_multiple": 30.68452698493064,
+        "selected_multiple": 16.996234940326097,
+        "terminal_ev_musd": 13173.490583990597,
+        "modeled_net_debt_musd": 224.9655333627914,
+        "ev_less_modeled_net_debt_musd": 12948.525050627806,
+        "ordinary_shares_m": 267.0176598144255,
+        "status": "CONDITIONAL_DIAGNOSTIC",
+        "price_usd": 46.43403937520033,
+        "option_claim_musd": 319.501939900951,
+        "note_premium_musd": 230.31458102997556
+      }
+    }
+  },
+  "post_results_sensitivity": {
+    "statistics": {
+      "n": 2,
+      "mean": 50.87218498248505,
+      "median": 50.87218498248505,
+      "sample_sigma": 36.87209295728478,
+      "anchors": {
+        "Bear": 14.000092025200274,
+        "Base": 50.87218498248505,
+        "Bull": 87.74427793976983
+      }
+    },
+    "scenarios": {
+      "Bear": {
+        "terminal_idc_musd": 90.24783858955195,
+        "terminal_economic_fcff_musd": 71.39550045843194,
+        "cash_realization_ratio": 0.7911048239408743,
+        "historical_anchor": 14.000092025200274,
+        "persistence_factor": 0.35,
+        "initial_multiple": 3.8764391178632356,
+        "selected_multiple": 3.8764391178632356,
+        "terminal_ev_musd": 349.8402518111464,
+        "modeled_net_debt_musd": 489.7561395965572,
+        "ev_less_modeled_net_debt_musd": -139.9158877854108,
+        "ordinary_shares_m": 397.76622948905265,
+        "status": "NO_POSITIVE_PRICE_SOLUTION",
+        "price_usd": null,
+        "option_claim_musd": null,
+        "note_premium_musd": null
+      },
+      "Base": {
+        "terminal_idc_musd": 304.81304466944005,
+        "terminal_economic_fcff_musd": 214.26554491904005,
+        "cash_realization_ratio": 0.7029408638052356,
+        "historical_anchor": 50.87218498248505,
+        "persistence_factor": 0.5,
+        "initial_multiple": 17.880068827623887,
+        "selected_multiple": 17.880068827623887,
+        "terminal_ev_musd": 5450.078218247182,
+        "modeled_net_debt_musd": 1162.923070531443,
+        "ev_less_modeled_net_debt_musd": 4287.155147715739,
+        "ordinary_shares_m": 286.9984162947325,
+        "status": "CONDITIONAL_DIAGNOSTIC",
+        "price_usd": 14.679561859416715,
+        "option_claim_musd": 74.14414216258302,
+        "note_premium_musd": 0
+      },
+      "Bull": {
+        "terminal_idc_musd": 775.0828716032001,
+        "terminal_economic_fcff_musd": 602.3419277312,
+        "cash_realization_ratio": 0.777132291009478,
+        "historical_anchor": 87.74427793976983,
+        "persistence_factor": 0.75,
+        "initial_multiple": 51.14168380372929,
+        "selected_multiple": 17.880068827623887,
+        "terminal_ev_musd": 13858.535091377587,
+        "modeled_net_debt_musd": 224.9655333627914,
+        "ev_less_modeled_net_debt_musd": 13633.569558014797,
+        "ordinary_shares_m": 267.0176598144255,
+        "status": "CONDITIONAL_DIAGNOSTIC",
+        "price_usd": 48.8095925809414,
+        "option_claim_musd": 337.8571624890486,
+        "note_premium_musd": 262.68920806723327
+      }
+    }
+  }
+}

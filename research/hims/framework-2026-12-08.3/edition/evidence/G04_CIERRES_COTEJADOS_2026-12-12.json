@@ -1,0 +1,246 @@
+{
+  "ticker": "HIMS",
+  "checked_at": "2026-12-12",
+  "scope": "Cierres de clase A en dólares a precisión de céntimo. Cotejo de autor; sin certificación de rendimiento total ni de ajustes de otras series.",
+  "providers": [
+    {
+      "name": "Nasdaq",
+      "url": "https://api.nasdaq.com/api/quote/HIMS/historical?assetclass=stocks&fromdate=2022-02-20&todate=2026-12-05&limit=2000",
+      "response_sha256": "a210496f63758f18b360fd5eb322b35c52889d755fe941f3138e4e32e2c0f144",
+      "archived_filename": "market_nasdaq.data",
+      "series": "data.tradesTable.rows[].close"
+    },
+    {
+      "name": "Yahoo Finance",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/HIMS?period1=1645315200&period2=1796515200&interval=1d&events=div%2Csplits",
+      "response_sha256": "240f5eec7de20fcf598f6863803ecf5c7011f569843101f529c363311706fd16",
+      "archived_filename": "market_yahoo.data",
+      "series": "chart.result[0].indicators.quote[0].close; fecha America/New_York"
+    }
+  ],
+  "common_session_count": 1202,
+  "first_session": "2022-02-22",
+  "last_session": "2026-12-04",
+  "yahoo_corporate_actions_listed": {},
+  "yahoo_close_vs_adjusted_mismatch_at_cent": [],
+  "date_rule": "Buscar la primera sesión de ambos proveedores estrictamente posterior a la fecha de publicación congelada. La referencia de valoración queda fuera.",
+  "quote_rows": [
+    {
+      "period": "2021Q4",
+      "close_date": "2022-02-23",
+      "release_date": "2022-02-22",
+      "first_available_session_after_release_date": "2022-02-23",
+      "model_source": "G04_SALES_MARKET_HISTORY_2026-12-11.json#/rows/0/price",
+      "model_close_usd": 4.75,
+      "nasdaq_close_usd": 4.75,
+      "yahoo_close_usd": 4.75
+    },
+    {
+      "period": "2022Q1",
+      "close_date": "2022-05-10",
+      "release_date": "2022-05-09",
+      "first_available_session_after_release_date": "2022-05-10",
+      "model_source": "G04_SALES_MARKET_HISTORY_2026-12-11.json#/rows/1/price",
+      "model_close_usd": 3.47,
+      "nasdaq_close_usd": 3.47,
+      "yahoo_close_usd": 3.47
+    },
+    {
+      "period": "2022Q2",
+      "close_date": "2022-08-09",
+      "release_date": "2022-08-08",
+      "first_available_session_after_release_date": "2022-08-09",
+      "model_source": "G04_SALES_MARKET_HISTORY_2026-12-11.json#/rows/2/price",
+      "model_close_usd": 6.33,
+      "nasdaq_close_usd": 6.33,
+      "yahoo_close_usd": 6.33
+    },
+    {
+      "period": "2022Q3",
+      "close_date": "2022-11-08",
+      "release_date": "2022-11-07",
+      "first_available_session_after_release_date": "2022-11-08",
+      "model_source": "G04_SALES_MARKET_HISTORY_2026-12-11.json#/rows/3/price",
+      "model_close_usd": 5.53,
+      "nasdaq_close_usd": 5.53,
+      "yahoo_close_usd": 5.53
+    },
+    {
+      "period": "2022Q4",
+      "close_date": "2023-02-28",
+      "release_date": "2023-02-27",
+      "first_available_session_after_release_date": "2023-02-28",
+      "model_source": "G04_SALES_MARKET_HISTORY_2026-12-11.json#/rows/4/price",
+      "model_close_usd": 11.27,
+      "nasdaq_close_usd": 11.27,
+      "yahoo_close_usd": 11.27
+    },
+    {
+      "period": "2023Q1",
+      "close_date": "2023-05-09",
+      "release_date": "2023-05-08",
+      "first_available_session_after_release_date": "2023-05-09",
+      "model_source": "G04_SALES_MARKET_HISTORY_2026-12-11.json#/rows/5/price",
+      "model_close_usd": 10.65,
+      "nasdaq_close_usd": 10.65,
+      "yahoo_close_usd": 10.65
+    },
+    {
+      "period": "2023Q2",
+      "close_date": "2023-08-08",
+      "release_date": "2023-08-07",
+      "first_available_session_after_release_date": "2023-08-08",
+      "model_source": "G04_SALES_MARKET_HISTORY_2026-12-11.json#/rows/6/price",
+      "model_close_usd": 7.44,
+      "nasdaq_close_usd": 7.44,
+      "yahoo_close_usd": 7.44
+    },
+    {
+      "period": "2023Q3",
+      "close_date": "2023-11-07",
+      "release_date": "2023-11-06",
+      "first_available_session_after_release_date": "2023-11-07",
+      "model_source": "G04_SALES_MARKET_HISTORY_2026-12-11.json#/rows/7/price",
+      "model_close_usd": 6.97,
+      "nasdaq_close_usd": 6.97,
+      "yahoo_close_usd": 6.97
+    },
+    {
+      "period": "2023Q4",
+      "close_date": "2024-02-27",
+      "release_date": "2024-02-26",
+      "first_available_session_after_release_date": "2024-02-27",
+      "model_source": "G04_SALES_MARKET_HISTORY_2026-12-11.json#/rows/8/price",
+      "model_close_usd": 13.43,
+      "nasdaq_close_usd": 13.43,
+      "yahoo_close_usd": 13.43
+    },
+    {
+      "period": "2024Q1",
+      "close_date": "2024-05-07",
+      "release_date": "2024-05-06",
+      "first_available_session_after_release_date": "2024-05-07",
+      "model_source": "G04_SALES_MARKET_HISTORY_2026-12-11.json#/rows/9/price",
+      "model_close_usd": 12.35,
+      "nasdaq_close_usd": 12.35,
+      "yahoo_close_usd": 12.35
+    },
+    {
+      "period": "2024Q2",
+      "close_date": "2024-08-06",
+      "release_date": "2024-08-05",
+      "first_available_session_after_release_date": "2024-08-06",
+      "model_source": "G04_SALES_MARKET_HISTORY_2026-12-11.json#/rows/10/price",
+      "model_close_usd": 16.88,
+      "nasdaq_close_usd": 16.88,
+      "yahoo_close_usd": 16.88
+    },
+    {
+      "period": "2024Q3",
+      "close_date": "2024-11-05",
+      "release_date": "2024-11-04",
+      "first_available_session_after_release_date": "2024-11-05",
+      "model_source": "G04_SALES_MARKET_HISTORY_2026-12-11.json#/rows/11/price",
+      "model_close_usd": 20.64,
+      "nasdaq_close_usd": 20.64,
+      "yahoo_close_usd": 20.64
+    },
+    {
+      "period": "2024Q4",
+      "close_date": "2025-02-25",
+      "release_date": "2025-02-24",
+      "first_available_session_after_release_date": "2025-02-25",
+      "model_source": "G04_SALES_MARKET_HISTORY_2026-12-11.json#/rows/12/price",
+      "model_close_usd": 39.86,
+      "nasdaq_close_usd": 39.86,
+      "yahoo_close_usd": 39.86
+    },
+    {
+      "period": "2025Q1",
+      "close_date": "2025-05-06",
+      "release_date": "2025-05-05",
+      "first_available_session_after_release_date": "2025-05-06",
+      "model_source": "G04_SALES_MARKET_HISTORY_2026-12-11.json#/rows/13/price",
+      "model_close_usd": 49.47,
+      "nasdaq_close_usd": 49.47,
+      "yahoo_close_usd": 49.47
+    },
+    {
+      "period": "2025Q2",
+      "close_date": "2025-08-05",
+      "release_date": "2025-08-04",
+      "first_available_session_after_release_date": "2025-08-05",
+      "model_source": "G04_SALES_MARKET_HISTORY_2026-12-11.json#/rows/14/price",
+      "model_close_usd": 55.52,
+      "nasdaq_close_usd": 55.52,
+      "yahoo_close_usd": 55.52
+    },
+    {
+      "period": "2025Q3",
+      "close_date": "2025-11-04",
+      "release_date": "2025-11-03",
+      "first_available_session_after_release_date": "2025-11-04",
+      "model_source": "G04_SALES_MARKET_HISTORY_2026-12-11.json#/rows/15/price",
+      "model_close_usd": 42.79,
+      "nasdaq_close_usd": 42.79,
+      "yahoo_close_usd": 42.79
+    },
+    {
+      "period": "2025Q4",
+      "close_date": "2026-02-24",
+      "release_date": "2026-02-23",
+      "first_available_session_after_release_date": "2026-02-24",
+      "model_source": "G04_SALES_MARKET_HISTORY_2026-12-11.json#/rows/16/price",
+      "model_close_usd": 15.46,
+      "nasdaq_close_usd": 15.46,
+      "yahoo_close_usd": 15.46
+    },
+    {
+      "period": "2026Q1",
+      "close_date": "2026-05-12",
+      "release_date": "2026-05-11",
+      "first_available_session_after_release_date": "2026-05-12",
+      "model_source": "G04_SALES_MARKET_HISTORY_2026-12-11.json#/rows/17/price",
+      "model_close_usd": 25.03,
+      "nasdaq_close_usd": 25.03,
+      "yahoo_close_usd": 25.03
+    },
+    {
+      "period": "2026Q2",
+      "close_date": "2026-08-11",
+      "release_date": "2026-08-10",
+      "first_available_session_after_release_date": "2026-08-11",
+      "model_source": "G04_SALES_MARKET_HISTORY_2026-12-11.json#/rows/18/price",
+      "model_close_usd": 30.51,
+      "nasdaq_close_usd": 30.51,
+      "yahoo_close_usd": 30.51
+    },
+    {
+      "period": "2026Q3",
+      "close_date": "2026-11-10",
+      "release_date": "2026-11-09",
+      "first_available_session_after_release_date": "2026-11-10",
+      "model_source": "G04_SALES_MARKET_HISTORY_2026-12-11.json#/rows/19/price",
+      "model_close_usd": 19.13,
+      "nasdaq_close_usd": 19.13,
+      "yahoo_close_usd": 19.13
+    },
+    {
+      "period": "REF",
+      "close_date": "2026-12-04",
+      "release_date": null,
+      "first_available_session_after_release_date": null,
+      "model_source": "G04_SALES_MARKET_HISTORY_2026-12-11.json#/reference/price",
+      "model_close_usd": 14.87,
+      "nasdaq_close_usd": 14.87,
+      "yahoo_close_usd": 14.87
+    }
+  ],
+  "ownership_close": {
+    "date": "2026-04-16",
+    "nasdaq_usd": 26.99,
+    "yahoo_usd": 26.99,
+    "nasdaq_row": 161,
+    "yahoo_row": 1040
+  }
+}

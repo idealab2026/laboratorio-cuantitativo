@@ -1,0 +1,450 @@
+{
+  "schema": "hims_monthly_return_review_v1",
+  "cutoff": "2026-12-08",
+  "unit": "percent per completed calendar month",
+  "sources": {
+    "HIMS": {
+      "url": "https://portfolioslab.com/symbol/HIMS",
+      "locator": "Monthly Returns History, dividend-adjusted daily data; values displayed to two decimal places. Accessed 2026-12-08."
+    },
+    "SPY": {
+      "url": "https://portfolioslab.com/symbol/SPY",
+      "locator": "Monthly Returns History, dividend-adjusted daily data; values displayed to two decimal places. Accessed 2026-12-08."
+    },
+    "BIL": {
+      "url": "https://portfolioslab.com/symbol/BIL",
+      "locator": "Monthly Returns History, dividend-adjusted daily data; values displayed to two decimal places. Accessed 2026-12-08."
+    },
+    "XLV": {
+      "url": "https://portfolioslab.com/symbol/XLV",
+      "locator": "Monthly Returns History, dividend-adjusted daily data; values displayed to two decimal places. Accessed 2026-12-08."
+    }
+  },
+  "limitations": [
+    "HIMS and SPY/BIL: December 2021–November 2026, 60 complete months; December 2026 is excluded. XLV page was older and October 2026 may be incomplete, so XLV ends September 2026 (58 months). Use matched 58-month SPY regression for comparison.",
+    "BIL total return is an investable short Treasury bill proxy, not a pure risk-free rate; includes fees and small price fluctuations. No dividends or prices are reconstructed from partial monthly data. Input returns rounded to two decimals by source.",
+    "These secondary data require independent source reconciliation before certification. HIMS November return −44.29% corroborated approximately by Stocknear (−44.3%); other vendors differ at some month ends. No inference of future alpha."
+  ],
+  "observations": [
+    {
+      "month": "2021-12",
+      "HIMS": 0,
+      "SPY": 4.63,
+      "BIL": 0,
+      "XLV": 9.02
+    },
+    {
+      "month": "2022-01",
+      "HIMS": -25.5,
+      "SPY": -5.27,
+      "BIL": 0,
+      "XLV": -6.86
+    },
+    {
+      "month": "2022-02",
+      "HIMS": 6.97,
+      "SPY": -2.95,
+      "BIL": -0.02,
+      "XLV": -0.97
+    },
+    {
+      "month": "2022-03",
+      "HIMS": 2.11,
+      "SPY": 3.76,
+      "BIL": 0.05,
+      "XLV": 5.74
+    },
+    {
+      "month": "2022-04",
+      "HIMS": -21.01,
+      "SPY": -8.78,
+      "BIL": -0.01,
+      "XLV": -4.89
+    },
+    {
+      "month": "2022-05",
+      "HIMS": -4.04,
+      "SPY": 0.23,
+      "BIL": 0.03,
+      "XLV": 1.49
+    },
+    {
+      "month": "2022-06",
+      "HIMS": 12.13,
+      "SPY": -8.25,
+      "BIL": 0.08,
+      "XLV": -2.61
+    },
+    {
+      "month": "2022-07",
+      "HIMS": 36.64,
+      "SPY": 9.21,
+      "BIL": 0.04,
+      "XLV": 3.24
+    },
+    {
+      "month": "2022-08",
+      "HIMS": 2.75,
+      "SPY": -4.08,
+      "BIL": 0.19,
+      "XLV": -5.77
+    },
+    {
+      "month": "2022-09",
+      "HIMS": -12.26,
+      "SPY": -9.24,
+      "BIL": 0.21,
+      "XLV": -2.54
+    },
+    {
+      "month": "2022-10",
+      "HIMS": -18.64,
+      "SPY": 8.13,
+      "BIL": 0.16,
+      "XLV": 9.61
+    },
+    {
+      "month": "2022-11",
+      "HIMS": 36.34,
+      "SPY": 5.56,
+      "BIL": 0.31,
+      "XLV": 4.72
+    },
+    {
+      "month": "2022-12",
+      "HIMS": 3.55,
+      "SPY": -5.76,
+      "BIL": 0.36,
+      "XLV": -1.88
+    },
+    {
+      "month": "2023-01",
+      "HIMS": 29.17,
+      "SPY": 6.29,
+      "BIL": 0.28,
+      "XLV": -1.83
+    },
+    {
+      "month": "2023-02",
+      "HIMS": 36.11,
+      "SPY": -2.51,
+      "BIL": 0.35,
+      "XLV": -4.64
+    },
+    {
+      "month": "2023-03",
+      "HIMS": -11.98,
+      "SPY": 3.71,
+      "BIL": 0.4,
+      "XLV": 2.2
+    },
+    {
+      "month": "2023-04",
+      "HIMS": 16.83,
+      "SPY": 1.6,
+      "BIL": 0.36,
+      "XLV": 3.14
+    },
+    {
+      "month": "2023-05",
+      "HIMS": -22.86,
+      "SPY": 0.46,
+      "BIL": 0.38,
+      "XLV": -4.27
+    },
+    {
+      "month": "2023-06",
+      "HIMS": 5.15,
+      "SPY": 6.48,
+      "BIL": 0.46,
+      "XLV": 4.26
+    },
+    {
+      "month": "2023-07",
+      "HIMS": -4.57,
+      "SPY": 3.27,
+      "BIL": 0.39,
+      "XLV": 1.07
+    },
+    {
+      "month": "2023-08",
+      "HIMS": -25.2,
+      "SPY": -1.63,
+      "BIL": 0.5,
+      "XLV": -0.7
+    },
+    {
+      "month": "2023-09",
+      "HIMS": -6.26,
+      "SPY": -4.74,
+      "BIL": 0.4,
+      "XLV": -2.96
+    },
+    {
+      "month": "2023-10",
+      "HIMS": -4.93,
+      "SPY": -2.17,
+      "BIL": 0.43,
+      "XLV": -3.26
+    },
+    {
+      "month": "2023-11",
+      "HIMS": 48.66,
+      "SPY": 9.13,
+      "BIL": 0.47,
+      "XLV": 5.44
+    },
+    {
+      "month": "2023-12",
+      "HIMS": 0.11,
+      "SPY": 4.57,
+      "BIL": 0.43,
+      "XLV": 4.33
+    },
+    {
+      "month": "2024-01",
+      "HIMS": -3.6,
+      "SPY": 1.59,
+      "BIL": 0.43,
+      "XLV": 2.93
+    },
+    {
+      "month": "2024-02",
+      "HIMS": 51.98,
+      "SPY": 5.22,
+      "BIL": 0.44,
+      "XLV": 3.16
+    },
+    {
+      "month": "2024-03",
+      "HIMS": 18.63,
+      "SPY": 3.27,
+      "BIL": 0.41,
+      "XLV": 2.38
+    },
+    {
+      "month": "2024-04",
+      "HIMS": -19,
+      "SPY": -4.03,
+      "BIL": 0.43,
+      "XLV": -5.01
+    },
+    {
+      "month": "2024-05",
+      "HIMS": 54.99,
+      "SPY": 5.06,
+      "BIL": 0.46,
+      "XLV": 2.4
+    },
+    {
+      "month": "2024-06",
+      "HIMS": 3.96,
+      "SPY": 3.53,
+      "BIL": 0.4,
+      "XLV": 1.82
+    },
+    {
+      "month": "2024-07",
+      "HIMS": 5.2,
+      "SPY": 1.21,
+      "BIL": 0.45,
+      "XLV": 2.66
+    },
+    {
+      "month": "2024-08",
+      "HIMS": -30.65,
+      "SPY": 2.34,
+      "BIL": 0.46,
+      "XLV": 5.06
+    },
+    {
+      "month": "2024-09",
+      "HIMS": 25.05,
+      "SPY": 2.1,
+      "BIL": 0.42,
+      "XLV": -1.66
+    },
+    {
+      "month": "2024-10",
+      "HIMS": 2.23,
+      "SPY": -0.89,
+      "BIL": 0.4,
+      "XLV": -4.64
+    },
+    {
+      "month": "2024-11",
+      "HIMS": 71.11,
+      "SPY": 5.96,
+      "BIL": 0.37,
+      "XLV": 0.37
+    },
+    {
+      "month": "2024-12",
+      "HIMS": -24.95,
+      "SPY": -2.41,
+      "BIL": 0.4,
+      "XLV": -6.25
+    },
+    {
+      "month": "2025-01",
+      "HIMS": 54.18,
+      "SPY": 2.69,
+      "BIL": 0.35,
+      "XLV": 6.76
+    },
+    {
+      "month": "2025-02",
+      "HIMS": 20.95,
+      "SPY": -1.27,
+      "BIL": 0.32,
+      "XLV": 1.4
+    },
+    {
+      "month": "2025-03",
+      "HIMS": -34.46,
+      "SPY": -5.57,
+      "BIL": 0.33,
+      "XLV": -1.58
+    },
+    {
+      "month": "2025-04",
+      "HIMS": 12.01,
+      "SPY": -0.87,
+      "BIL": 0.34,
+      "XLV": -3.79
+    },
+    {
+      "month": "2025-05",
+      "HIMS": 70.88,
+      "SPY": 6.28,
+      "BIL": 0.36,
+      "XLV": -5.57
+    },
+    {
+      "month": "2025-06",
+      "HIMS": -11.86,
+      "SPY": 5.14,
+      "BIL": 0.34,
+      "XLV": 2.11
+    },
+    {
+      "month": "2025-07",
+      "HIMS": 32.76,
+      "SPY": 2.3,
+      "BIL": 0.36,
+      "XLV": -3.23
+    },
+    {
+      "month": "2025-08",
+      "HIMS": -36.01,
+      "SPY": 2.05,
+      "BIL": 0.37,
+      "XLV": 5.37
+    },
+    {
+      "month": "2025-09",
+      "HIMS": 33.93,
+      "SPY": 3.56,
+      "BIL": 0.33,
+      "XLV": 1.73
+    },
+    {
+      "month": "2025-10",
+      "HIMS": -19.85,
+      "SPY": 2.38,
+      "BIL": 0.35,
+      "XLV": 3.65
+    },
+    {
+      "month": "2025-11",
+      "HIMS": -12.54,
+      "SPY": 0.19,
+      "BIL": 0.29,
+      "XLV": 9.29
+    },
+    {
+      "month": "2025-12",
+      "HIMS": -18.34,
+      "SPY": 0.08,
+      "BIL": 0.34,
+      "XLV": -1.39
+    },
+    {
+      "month": "2026-01",
+      "HIMS": -16.57,
+      "SPY": 1.47,
+      "BIL": 0.3,
+      "XLV": -0.04
+    },
+    {
+      "month": "2026-02",
+      "HIMS": -46.4,
+      "SPY": -0.86,
+      "BIL": 0.27,
+      "XLV": 3.53
+    },
+    {
+      "month": "2026-03",
+      "HIMS": 42.98,
+      "SPY": -4.94,
+      "BIL": 0.29,
+      "XLV": -8.11
+    },
+    {
+      "month": "2026-04",
+      "HIMS": 30.88,
+      "SPY": 10.51,
+      "BIL": 0.29,
+      "XLV": -0.42
+    },
+    {
+      "month": "2026-05",
+      "HIMS": -3.75,
+      "SPY": 5.26,
+      "BIL": 0.32,
+      "XLV": 2.38
+    },
+    {
+      "month": "2026-06",
+      "HIMS": 32.58,
+      "SPY": -1.03,
+      "BIL": 0.27,
+      "XLV": 6.62
+    },
+    {
+      "month": "2026-07",
+      "HIMS": -19.9,
+      "SPY": 0.03,
+      "BIL": 0.34,
+      "XLV": 2.45
+    },
+    {
+      "month": "2026-08",
+      "HIMS": 6.52,
+      "SPY": 2.68,
+      "BIL": 0.28,
+      "XLV": 4.92
+    },
+    {
+      "month": "2026-09",
+      "HIMS": 0.71,
+      "SPY": -0.33,
+      "BIL": 0.28,
+      "XLV": -0.87
+    },
+    {
+      "month": "2026-10",
+      "HIMS": -7.08,
+      "SPY": -0.91,
+      "BIL": 0.35,
+      "XLV": null
+    },
+    {
+      "month": "2026-11",
+      "HIMS": -44.29,
+      "SPY": -3.02,
+      "BIL": 0.3,
+      "XLV": null
+    }
+  ]
+}

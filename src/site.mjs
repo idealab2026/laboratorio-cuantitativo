@@ -1,5 +1,5 @@
 import {LIVE_REFRESH_MS, readLiveAttempts, readOperationalClock, renderLiveSession, sessionToday} from "./live-session.mjs?v=8cb61ba27c9d";
-import {renderThesisReport,verifyFullReports,verifyProvisionalReports,renderThesisFramework} from "./thesis-report.mjs?v=41ac38973a60";
+import {renderThesisReport,verifyFullReports,verifyProvisionalReports,renderThesisFramework} from "./thesis-report.mjs?v=7fda3c183587";
 import {verifyFinancialSankeys} from "./financial-sankey.mjs?v=8703c77268d8";
 import {verifyOriginalPaper} from "./original-paper.mjs?v=09d1682e1f33";
 import {algorithmIntroduction,algorithmTheory,paperLeaderboard,economicRecordFor} from "./algorithm-detail.mjs?v=bd00226de8e0";
@@ -8,7 +8,7 @@ import {verifyOperationsAudit,renderOperationsAudit,installAuditChartInteraction
 import {parseLocalPaperResults,parseLocalPaperCurves,summarizePrivatePaper} from "./private-paper.mjs?v=4baff08a2202";
 import {signalResearchSummary,methodCatalog} from "./paper-methods.mjs";
 import {parseLocalCagr2031} from "./private-theses.mjs";
-import {verifyPublicTheses,verifyOfficialThesisDocuments,publicResearchRows,orderedThesisRows,publicThesisTableRows,publicThesisDetail,publicThesisCsv,verifyPublicCloseFeed} from "./public-theses.mjs?v=abb588e74ed9";
+import {verifyPublicTheses,verifyOfficialThesisDocuments,publicResearchRows,orderedThesisRows,publicThesisTableRows,publicThesisDetail,publicThesisCsv,verifyPublicCloseFeed} from "./public-theses.mjs?v=d8b69e09aa9e";
 import {artificialCampaignComparison} from "./paper-ledger.mjs";
 import {loadRoster as loadCentralRoster} from "./central-roster.mjs?v=830c1cd10c4b";
 import {loadCandidates} from "./central-candidates.mjs?v=a71d72b02386";
@@ -218,6 +218,13 @@ function thesisView(){
  const ticker=(new URLSearchParams(location.search).get("ticker")||"").toUpperCase();
  if(!/^[A-Z0-9]{1,8}(?:\.[A-Z]{1,3})?$/.test(ticker)||!state.publicTheses.has(ticker))
   return head("TESIS · CONSULTA","Informe no disponible","No existe una tesis pública validada para el símbolo solicitado.")+'<p><a href="./index.html?view=theses">← Volver al seguimiento</a></p>';
+ const record=state.publicTheses.get(ticker);
+ if(ticker==="HIMS"&&record.reviewedHimsEdition==="2026-12-12"){
+  const documentUrl=new URL("./reports/HIMS/index.html",location.href);
+  documentUrl.hash=location.hash;
+  location.replace(documentUrl);
+  return '<p><a href="./reports/HIMS/index.html">Abrir la tesis de HIMS</a> · <a href="./reports/HIMS.pdf">PDF</a></p>';
+ }
  return renderThesisReport(state.publicTheses.get(ticker),state.fullReports.get(ticker)||null,state.financialSankeys.get(ticker)||null,state.financialPeriodByTicker.get(ticker)||null,state.officialThesisDocuments.get(ticker)||[]);
 }
 
@@ -3216,7 +3223,8 @@ async function init(){
   const data=await r.json(),universe=data.issuerCatalog,publication=await p.json();
   verify(data);verifyIssuerCatalog(universe);
   const stats=verifyPublicTheses(publication);
-  state.fullReports=verifyFullReports(await full.json(),new Set(publication.records.map(x=>x.ticker)));
+  const himsEdition=publication.records.find(row=>row.ticker==="HIMS")?.reviewedHimsEdition;
+  state.fullReports=verifyFullReports(await full.json(),new Set(publication.records.map(x=>x.ticker)),himsEdition);
   for(const [ticker,report] of verifyProvisionalReports(await provisional.json(),publication.records,state.fullReports))state.fullReports.set(ticker,report);
   state.financialSankeys=verifyFinancialSankeys(await financial.json(),new Set(publication.records.map(x=>x.ticker)));
   state.publicTheses=new Map(publication.records.map(x=>[x.ticker,x]));

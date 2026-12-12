@@ -1,0 +1,33 @@
+{
+  "company_id": "Hims & Hers Health, Inc.; CIK0001773751",
+  "ticker": "HIMS",
+  "as_of_date": "2026-12-06",
+  "review_date": "2026-12-07",
+  "currency": "USD",
+  "units": "USD millions; shares millions",
+  "source_url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/hims-20260930.htm",
+  "locator": "Note13 — 2032 Convertible Notes and 2032 Capped Calls, printed pp26–28",
+  "local_text_source": "hims_review/sources/q3_2026.txt",
+  "contractual_facts": {
+    "face_usdm": 402.5,
+    "maturity": "2032-06-01",
+    "coupon": 0,
+    "conversion_shares_per_1000usd": 33.859,
+    "underlying_shares_m": 13.628247500000002,
+    "reported_conversion_price": 29.53,
+    "effective_conversion_price_from_rate": 29.534244957027667,
+    "hedge_strike_reported": 29.53,
+    "hedge_cap_reported": 50.15,
+    "early_conversion": "Before2032-03-01 conditional on specified triggers; price trigger130% for20of30tradingdays in prior quarter is not verified for2031",
+    "settlement": "Cash, shares or combination at issuer election; no actual conversion assumed"
+  },
+  "selected_policy": "Charge nominal once and intrinsic conversion premium; no hedge credit. Hedge0/50/100% are bounded sensitivities, not probabilities.",
+  "limitations": [
+    "Before maturity, intrinsic premium omits option time value and credit/debt fair-value effects.",
+    "No forecast of conversion trigger occurrence, actual settlement timing, extraordinary adjustments, counterparty performance or option volatility.",
+    "Hedge uses reported rounded strike29.53; note uses exact disclosed conversion rate. Small full-hedge rounding surplus is retained transparently.",
+    "Hedge premium already paid before opening balance is not paid again.",
+    "2030 note is paid once in existing ledger; it is not also converted here."
+  ],
+  "approval_status": "PENDING_INDEPENDENT_AUDITOR"
+}

@@ -1,0 +1,598 @@
+{
+  "schema": "midas_g01_primary_source_followup_v1",
+  "date": "2026-12-09",
+  "base_candidate": "dc6c855d86de4905553083b9419eeadaa9720816",
+  "scope": "Targeted primary source cross-check and documentary evidence; not an independent gate decision.",
+  "sources": [
+    {
+      "id": "G01-SEC-144-MIRROR",
+      "issuer": "SEC filing as reproduced by StockTitan",
+      "title": "Form 144, accession 0001959173-26-008643",
+      "document_date": "2026-12-07",
+      "url": "https://www.stocktitan.net/sec-filings/HIMS/144-hims-hers-health-inc-sec-filing-a6ab47fb94d4.html",
+      "locator": "Securities Information, Securities To Be Sold, Securities Sold During The Past 3 Months; acceptance 16:02 EST",
+      "classification": "secondary reproduction of regulatory filing",
+      "access_date": "2026-12-09",
+      "finding": "Irene Becklund, former officer: proposed 2568 Class A shares; aggregate market value USD 36889.32; vesting 2026-11-15; separately reports 100 shares sold 2026-12-01 for gross USD 1558.86.",
+      "limit": "Mirror reproduces filing fields; direct SEC index/submissions inaccessible. Proposed disposal not executed sale; reported prior sale is a distinct event. No inference of motive or current share count.",
+      "archive": "URL and extraction receipt only; no new raw-byte archival or SHA asserted in this review"
+    },
+    {
+      "id": "G01-SEC-144-INDEX",
+      "issuer": "s6y",
+      "title": "Form 144 filing index",
+      "document_date": "2026-12-07",
+      "url": "https://s6y.io/c/hims/144-20261207/list",
+      "locator": "Accession number, reporting owner, date",
+      "classification": "secondary index",
+      "access_date": "2026-12-09",
+      "finding": "Accession 0001959173-26-008643 and former-officer identity match.",
+      "limit": "Not an independent audit of filing content.",
+      "archive": "URL and extraction receipt only; no new raw-byte archival or SHA asserted in this review"
+    },
+    {
+      "id": "G01-SEC-144-PRIMARY",
+      "issuer": "SEC",
+      "title": "Form 144 original index",
+      "document_date": "2026-12-07",
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000195917326008643/0001959173-26-008643-index.htm",
+      "locator": "Original index; live submissions https://data.sec.gov/submissions/CIK0001773751.json",
+      "classification": "primary access attempted",
+      "access_date": "2026-12-09",
+      "finding": "Direct access unsuccessful; do not mark original inspected.",
+      "limit": "R2 remains open for original and complete live filings.",
+      "archive": "URL and extraction receipt only; no new raw-byte archival or SHA asserted in this review"
+    },
+    {
+      "id": "G01-IR-Q3",
+      "issuer": "HIMS",
+      "title": "Quarterly results",
+      "document_date": "2026-11-09",
+      "url": "https://investors.hims.com/financials/quarterly-results/",
+      "locator": "Q3 2026 Report, Key Business Metrics and statements; quarterly index",
+      "classification": "primary issuer",
+      "access_date": "2026-12-09",
+      "finding": "Latest reported quarter in accessible index remains Q3 2026. Reported revenue 890373, US 657089, rest of world 233284, cost of revenue 381174, EBIT -66146; USD thousands.",
+      "limit": "No inference that every SEC event after Q3 was captured. Q4 date not confirmed here.",
+      "archive": "URL and extraction receipt only; no new raw-byte archival or SHA asserted in this review"
+    },
+    {
+      "id": "G01-CAO-8K",
+      "issuer": "HIMS / SEC",
+      "title": "Form 8-K, Item 5.02, accession 0001773751-26-000220",
+      "document_date": "2026-10-07",
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000220/hims-20261007.htm",
+      "locator": "Item 5.02, first paragraph and appointment terms",
+      "classification": "primary filing",
+      "access_date": "2026-12-09",
+      "finding": "Jonathan M. Franklin began as chief accounting officer on October 5; principal accounting officer effective October 9, replacing Irene Becklund. Advisory term extends to July 10, 2027, according to filing.",
+      "limit": "Do not infer reason for departure, internal control deficiency, or subsequent employment beyond filing.",
+      "archive": "URL and extraction receipt only; no new raw-byte archival or SHA asserted in this review"
+    },
+    {
+      "id": "G01-FDA-HIMS",
+      "issuer": "FDA/CDER",
+      "title": "Warning letter 716567, dba Hims",
+      "document_date": "2025-09-09",
+      "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/hims-hers-health-inc-dba-hims-716567-09092025",
+      "locator": "Body, findings under FDCA 502(a), 502(bb), 301(a), corrective action",
+      "classification": "primary regulator",
+      "access_date": "2026-12-09",
+      "finding": "Agency identified misleading claims concerning compounded semaglutide and notified company of misbranding concerns.",
+      "limit": "Warning letter is agency finding/notice, not judicial determination or proof of continuing violation. No closeout located in consulted FDA list; later interactions not ruled out.",
+      "archive": "URL and extraction receipt only; no new raw-byte archival or SHA asserted in this review"
+    },
+    {
+      "id": "G01-FDA-HERS",
+      "issuer": "FDA/CDER",
+      "title": "Warning letter 716825, dba Hers",
+      "document_date": "2025-09-09",
+      "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/hims-hers-health-inc-dba-hers-716825-09092025",
+      "locator": "Body and findings concerning compounded semaglutide",
+      "classification": "primary regulator",
+      "access_date": "2026-12-09",
+      "finding": "Parallel warning concerning Hers marketing.",
+      "limit": "Same scope limits as Hims letter. Two brands, not two independent corporate defendants.",
+      "archive": "URL and extraction receipt only; no new raw-byte archival or SHA asserted in this review"
+    },
+    {
+      "id": "G01-FDA-2026",
+      "issuer": "FDA",
+      "title": "Statement on non-FDA-approved GLP-1 drugs",
+      "document_date": "2026-02-06",
+      "url": "https://www.fda.gov/news-events/press-announcements/fda-intends-take-action-against-non-fda-approved-glp-1-drugs",
+      "locator": "Statement paragraphs on bulk ingredients and misleading advertising",
+      "classification": "primary regulator",
+      "access_date": "2026-12-09",
+      "finding": "Announced intended restrictions and enforcement focus; explicitly refers to Hims & Hers.",
+      "limit": "Distinguish enforcement intent from final rule, specific seizure or court order.",
+      "archive": "URL and extraction receipt only; no new raw-byte archival or SHA asserted in this review"
+    },
+    {
+      "id": "G01-FTC-STATUS",
+      "issuer": "FTC",
+      "title": "Matter X260029, civil action 3:26-cv-07871-VC",
+      "document_date": "2026-11-10",
+      "url": "https://www.ftc.gov/legal-library/browse/cases-proceedings/x260029-hims-hers-health-inc-ftc-v",
+      "locator": "Case status, case summary, timeline and first amended complaint",
+      "classification": "primary regulator",
+      "access_date": "2026-12-09",
+      "finding": "Accessible case page lists pending; amended complaint adds five states to original state participants. Claims concern privacy, billing and subscription cancellation.",
+      "limit": "Allegations, not established violations; no current court docket certificate or quantified liability.",
+      "archive": "URL and extraction receipt only; no new raw-byte archival or SHA asserted in this review"
+    },
+    {
+      "id": "G01-Q3-LEGAL",
+      "issuer": "HIMS / SEC",
+      "title": "Q3 2026 Form 10-Q, Commitments and Contingencies, XBRL report R20",
+      "document_date": "2026-11-09",
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/R20.htm",
+      "locator": "Legal Proceedings; FTC motion to dismiss and Novo litigation",
+      "classification": "primary filing",
+      "access_date": "2026-12-09",
+      "finding": "SEC indexed note reports FTC dismissal motion filed October 22 with hearing then set for January 14, 2027. Novo suit filed February 9 and voluntarily dismissed without prejudice March 9; refile possible.",
+      "limit": "Hearing date as of November filing, not reconfirmed after amended complaint. Do not book a legal loss or conclude final resolution.",
+      "archive": "URL and extraction receipt only; no new raw-byte archival or SHA asserted in this review"
+    },
+    {
+      "id": "G01-NOVO",
+      "issuer": "Novo Nordisk",
+      "title": "US access agreement with Hims & Hers",
+      "document_date": "2026-03-09",
+      "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=916512",
+      "locator": "Announcement paragraphs on commercial agreement, same self-pay prices and change in promotion",
+      "classification": "primary counterparty",
+      "access_date": "2026-12-09",
+      "finding": "Agreement expands branded semaglutide access, with transition away from advertising compounded GLP-1 products.",
+      "limit": "Announcement not full executed contract; economics and exclusivity not established; no assumed future volumes.",
+      "archive": "URL and extraction receipt only; no new raw-byte archival or SHA asserted in this review"
+    },
+    {
+      "id": "G01-LILLY",
+      "issuer": "HIMS and Eli Lilly",
+      "title": "Access to FDA-approved Lilly medicines",
+      "document_date": "2026-11-06",
+      "url": "https://news.hims.com/newsroom/lilly-and-hims-hers-expand-access-to-fda-approved-lilly-medicines",
+      "locator": "Opening paragraphs, eligibility, same self-pay prices",
+      "classification": "primary corporate announcement",
+      "access_date": "2026-12-09",
+      "finding": "Agreement adds access to Lilly obesity medicines through the platform.",
+      "limit": "Not full contract; margins and distribution terms not disclosed.",
+      "archive": "URL and extraction receipt only; no new raw-byte archival or SHA asserted in this review"
+    },
+    {
+      "id": "G01-DEA-FINAL",
+      "issuer": "DEA / Federal Register",
+      "title": "Special Registrations for Telemedicine and Limited State Telemedicine Registrations, final rule 2026-24421",
+      "document_date": "2026-12-02",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-02/html/2026-24421.htm",
+      "locator": "91 FR 77660–77732; DATES, executive summary, discussion of platform registration, final amendments to 21 CFR 1301.11, 1306.41–47, 1307.42–43",
+      "classification": "primary official rule",
+      "access_date": "2026-12-09",
+      "finding": "Effective January 1 2027; temporary authority through August 15 2027; applications submitted by that date can qualify for limited continuation pending decision. Qualified individual registration and state registration, prescribing and record/reporting conditions; platform-specific registration proposal not finalized.",
+      "limit": "Selected operative text and official summary inspected; not a legal opinion, proof of HIMS compliance or complete review of every provision. Later compliance dates and application criteria must be monitored.",
+      "archive": "URL and extraction receipt only; no new raw-byte archival or SHA asserted in this review"
+    },
+    {
+      "id": "G01-HIMS-DEA",
+      "issuer": "HIMS",
+      "title": "Company interpretation of DEA rule for testosterone care",
+      "document_date": "2026-12-01",
+      "url": "https://news.hims.com/newsroom/what-the-deas-new-telehealth-prescribing-rule-means-for-testosterone-care",
+      "locator": "Article by SVP Men's Health, opening and conclusion",
+      "classification": "primary issuer commentary",
+      "access_date": "2026-12-09",
+      "finding": "Company welcomes continuity framework and states intent to align operations.",
+      "limit": "Interpretation, not regulatory finding; does not show practitioner registrations or incremental sales.",
+      "archive": "URL and extraction receipt only; no new raw-byte archival or SHA asserted in this review"
+    },
+    {
+      "id": "G01-HHS-NOTICE",
+      "issuer": "HHS / Federal Register",
+      "title": "Enforcement Discretion Policy Regarding 503A Compounding Using Certain Peptide Bulk Drug Substances, notice 2026-22192",
+      "document_date": "2026-10-30",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-10-30/html/2026-22192.htm",
+      "locator": "91 FR 68526–68527; Background and Electronic Access",
+      "classification": "primary regulator notice",
+      "access_date": "2026-12-09",
+      "finding": "Interim policy under development; conditional non-enforcement approach, revocable and not binding; not final addition to the 503A list.",
+      "limit": "Do not treat as FDA approval, guarantee of legal eligibility, exclusivity or permanent regime.",
+      "archive": "URL and extraction receipt only; no new raw-byte archival or SHA asserted in this review"
+    },
+    {
+      "id": "G01-HHS-APPENDIX",
+      "issuer": "HHS",
+      "title": "Enforcement Discretion Policy with Appendices A and B",
+      "document_date": "2026-10-30 (linked notice)",
+      "url": "https://www.hhs.gov/sites/default/files/hhs-503a-peptide-enforcement-discretion-policy-appendix-b.pdf",
+      "locator": "Physical pp. 1–4, interim conditions 1–10 and Appendix A; Appendix B establishes substance-specific limitations",
+      "classification": "primary regulator PDF text",
+      "access_date": "2026-12-09",
+      "finding": "Conditional policy specifies listed substances, patient-specific prescriptions, sourcing, characterization, quality and reporting requirements. BPC-157 and TB-500 appear in Appendix A.",
+      "limit": "Parsed text reviewed; screenshot retrieval failed. No full validation of Appendix B technical detail or original bytes; no conclusion that HIMS meets conditions.",
+      "archive": "URL and extraction receipt only; no new raw-byte archival or SHA asserted in this review"
+    },
+    {
+      "id": "G01-PEPTIDES-LAUNCH",
+      "issuer": "HIMS",
+      "title": "Peptides+ launch announcement",
+      "document_date": "2026-11-18",
+      "url": "https://investors.hims.com/news/news-details/2026/Hims--Hers-Launches-Peptides-a-New-Clinically-Guided-Specialty-for-Access-to-Personalized-Proactive-Health/",
+      "locator": "Opening paragraphs, distinction between offerings at launch and future access",
+      "classification": "primary issuer",
+      "access_date": "2026-12-09",
+      "finding": "Announcement distinguishes initial offerings from subsequent prospective BPC-157 and TB-500 access.",
+      "limit": "Not evidence of achieved sales, launch of latter two or regulatory approval.",
+      "archive": "URL and extraction receipt only; no new raw-byte archival or SHA asserted in this review"
+    },
+    {
+      "id": "G01-DIVIDEND",
+      "issuer": "HIMS / SEC",
+      "title": "FY2025 Form 10-K",
+      "document_date": "2026-02-23",
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm",
+      "locator": "Part II Item 5, Dividends",
+      "classification": "primary filing",
+      "access_date": "2026-12-09",
+      "finding": "Issuer states no Class A cash dividends to date and no foreseeable declaration contemplated.",
+      "limit": "Historical through filing date; not a complete corporate-action list for rest of 2026.",
+      "archive": "URL and extraction receipt only; no new raw-byte archival or SHA asserted in this review"
+    },
+    {
+      "id": "G01-SPLIT-SECONDARY",
+      "issuer": "SEPT Investing",
+      "title": "HIMS filings and splits",
+      "document_date": "2026-12-09 access",
+      "url": "https://septinvesting.com/stocks/HIMS/filings",
+      "locator": "Stock-split FAQ",
+      "classification": "secondary",
+      "access_date": "2026-12-09",
+      "finding": "No splits recorded by provider.",
+      "limit": "Absence in secondary index not proof of no corporate actions; Nasdaq raw closes not thereby certified total returns.",
+      "archive": "URL and extraction receipt only; no new raw-byte archival or SHA asserted in this review"
+    },
+    {
+      "id": "G01-PEER-TDOC",
+      "issuer": "Teladoc / SEC",
+      "title": "2026 DEF 14A",
+      "document_date": "2026-04-06",
+      "url": "https://www.sec.gov/Archives/edgar/data/1477449/000147744926000020/tdoc-20260406.htm",
+      "locator": "Pay versus performance and compensation tables, Charles Divita III, FY2025 SCT total",
+      "classification": "primary filing",
+      "access_date": "2026-12-09",
+      "finding": "2025 SCT total USD 11202996 for Divita.",
+      "limit": "Past CEO compensation, not current salary; not CAP or cash received. Targeted sample only.",
+      "archive": "URL and extraction receipt only; no new raw-byte archival or SHA asserted in this review"
+    },
+    {
+      "id": "G01-PEER-LFMD",
+      "issuer": "LifeMD / SEC",
+      "title": "2026 DEF 14A",
+      "document_date": "2026 (accession 0001493152-26-020419)",
+      "url": "https://www.sec.gov/Archives/edgar/data/948320/000149315226020419/formdef14a.htm",
+      "locator": "Pay versus performance table 2025 and footnote 1",
+      "classification": "primary filing",
+      "access_date": "2026-12-09",
+      "finding": "FY2025 SCT total USD 777075 for Justin Schreiber.",
+      "limit": "SCT total, not necessarily actual cash received; targeted sample only.",
+      "archive": "URL and extraction receipt only; no new raw-byte archival or SHA asserted in this review"
+    },
+    {
+      "id": "G01-PEER-GDRX",
+      "issuer": "GoodRx / SEC",
+      "title": "2026 DEF 14A",
+      "document_date": "2026-04-29",
+      "url": "https://www.sec.gov/Archives/edgar/data/1809519/000180951926000091/gdrx-20260429.htm",
+      "locator": "Pay versus performance, pp. 49–50; CEO reconciliation FY2025",
+      "classification": "primary filing",
+      "access_date": "2026-12-09",
+      "finding": "FY2025 CEO Barnes SCT total USD 23367483; separate regulatory CAP definition.",
+      "limit": "SCT grant-date total, not cash paid; targeted sample only.",
+      "archive": "URL and extraction receipt only; no new raw-byte archival or SHA asserted in this review"
+    },
+    {
+      "id": "G01-PEER-DOCS",
+      "issuer": "Doximity / SEC",
+      "title": "FY2026 DEF 14A",
+      "document_date": "2026-07-15",
+      "url": "https://www.sec.gov/Archives/edgar/data/1516513/000151651326000032/docs-20260715.htm",
+      "locator": "Cover, fiscal-year scope and executive-compensation sections",
+      "classification": "primary filing",
+      "access_date": "2026-12-09",
+      "finding": "Proxy identity, fiscal-year basis and filing confirmed; full individual compensation/ownership reconciliation not yet performed in this review.",
+      "limit": "Fiscal year ends March; do not equate FY2026 to calendar 2026 or substitute newer executive roles into historical compensation.",
+      "archive": "URL and extraction receipt only; no new raw-byte archival or SHA asserted in this review"
+    }
+  ],
+  "market_return_checks": {
+    "source_definition": "Issuer market-value return, net of fees, distributions reinvested, closing bid/ask midpoint where applicable. Secondary vendor uses adjusted traded prices; definitions and rounded returns can differ.",
+    "bil_definition": {
+      "source": "https://www.ssga.com/us/en/intermediary/etfs/state-street-spdr-bloomberg-1-3-month-t-bill-etf-bil",
+      "as_of": "2026-12-05",
+      "benchmark": "Bloomberg 1-3 Month US Treasury Bill Index",
+      "gross_expense_ratio_pct": 0.1352,
+      "distribution_frequency": "monthly",
+      "limitation": "Investable USD proxy with fees and market-price variation, not theoretical risk-free rate."
+    },
+    "checks": [
+      {
+        "symbol": "SPY",
+        "end": "2026-10",
+        "source": "https://www.ssga.com/us/en/individual/etfs/state-street-spdr-sp-500-etf-trust-spy",
+        "source_date": "2026-10-31",
+        "locator": "Fund Performance, Fund Before Tax, Market Value, 1 Month and YTD; distributions reinvested",
+        "official_month_pct": -0.88,
+        "official_ytd_pct": 11.67,
+        "alternate_month_pct": -0.91,
+        "alternate_ytd_pct": 11.689696947843121,
+        "month_diff_pp": -0.030000000000000027,
+        "ytd_diff_pp": 0.019696947843121038,
+        "observations": [
+          {
+            "month": "2026-01",
+            "return_pct": 1.47
+          },
+          {
+            "month": "2026-02",
+            "return_pct": -0.86
+          },
+          {
+            "month": "2026-03",
+            "return_pct": -4.93
+          },
+          {
+            "month": "2026-04",
+            "return_pct": 10.5
+          },
+          {
+            "month": "2026-05",
+            "return_pct": 5.26
+          },
+          {
+            "month": "2026-06",
+            "return_pct": -1.03
+          },
+          {
+            "month": "2026-07",
+            "return_pct": 0.04
+          },
+          {
+            "month": "2026-08",
+            "return_pct": 2.68
+          },
+          {
+            "month": "2026-09",
+            "return_pct": -0.33
+          },
+          {
+            "month": "2026-10",
+            "return_pct": -0.91
+          }
+        ]
+      },
+      {
+        "symbol": "BIL",
+        "end": "2026-09",
+        "source": "https://www.ssga.com/us/en/intermediary/etfs/state-street-spdr-bloomberg-1-3-month-t-bill-etf-bil",
+        "source_date": "2026-09-30",
+        "locator": "Fund Performance, Fund Before Tax, Market Value, 1 Month and YTD; distributions reinvested",
+        "official_month_pct": 0.28,
+        "official_ytd_pct": 2.66,
+        "alternate_month_pct": 0.28,
+        "alternate_ytd_pct": 2.660930089033564,
+        "month_diff_pp": 0,
+        "ytd_diff_pp": 0.0009300890335639522,
+        "observations": [
+          {
+            "month": "2026-01",
+            "return_pct": 0.29
+          },
+          {
+            "month": "2026-02",
+            "return_pct": 0.27
+          },
+          {
+            "month": "2026-03",
+            "return_pct": 0.29
+          },
+          {
+            "month": "2026-04",
+            "return_pct": 0.29
+          },
+          {
+            "month": "2026-05",
+            "return_pct": 0.32
+          },
+          {
+            "month": "2026-06",
+            "return_pct": 0.27
+          },
+          {
+            "month": "2026-07",
+            "return_pct": 0.34
+          },
+          {
+            "month": "2026-08",
+            "return_pct": 0.28
+          },
+          {
+            "month": "2026-09",
+            "return_pct": 0.28
+          }
+        ]
+      },
+      {
+        "symbol": "BIL",
+        "end": "2026-10",
+        "source": "https://www.ssga.com/us/en/intermediary/etfs/state-street-spdr-bloomberg-1-3-month-t-bill-etf-bil",
+        "source_date": "2026-10-31",
+        "locator": "Fund Performance, Fund Before Tax, Market Value, 1 Month and YTD; distributions reinvested",
+        "official_month_pct": 0.35,
+        "official_ytd_pct": 3.02,
+        "alternate_month_pct": 0.35,
+        "alternate_ytd_pct": 3.020243344345186,
+        "month_diff_pp": 0,
+        "ytd_diff_pp": 0.00024334434518591408,
+        "observations": [
+          {
+            "month": "2026-01",
+            "return_pct": 0.29
+          },
+          {
+            "month": "2026-02",
+            "return_pct": 0.27
+          },
+          {
+            "month": "2026-03",
+            "return_pct": 0.29
+          },
+          {
+            "month": "2026-04",
+            "return_pct": 0.29
+          },
+          {
+            "month": "2026-05",
+            "return_pct": 0.32
+          },
+          {
+            "month": "2026-06",
+            "return_pct": 0.27
+          },
+          {
+            "month": "2026-07",
+            "return_pct": 0.34
+          },
+          {
+            "month": "2026-08",
+            "return_pct": 0.28
+          },
+          {
+            "month": "2026-09",
+            "return_pct": 0.28
+          },
+          {
+            "month": "2026-10",
+            "return_pct": 0.35
+          }
+        ]
+      },
+      {
+        "symbol": "XLV",
+        "end": "2026-09",
+        "source": "https://www.ssga.com/us/en/intermediary/etfs/state-street-health-care-select-sector-spdr-etf-xlv",
+        "source_date": "2026-09-30",
+        "locator": "Fund Performance, Fund Before Tax, Market Value, 1 Month and YTD; distributions reinvested",
+        "official_month_pct": -0.87,
+        "official_ytd_pct": 10.13,
+        "alternate_month_pct": -0.87,
+        "alternate_ytd_pct": 10.133959807476733,
+        "month_diff_pp": 0,
+        "ytd_diff_pp": 0.003959807476732635,
+        "observations": [
+          {
+            "month": "2026-01",
+            "return_pct": -0.04
+          },
+          {
+            "month": "2026-02",
+            "return_pct": 3.53
+          },
+          {
+            "month": "2026-03",
+            "return_pct": -8.11
+          },
+          {
+            "month": "2026-04",
+            "return_pct": -0.42
+          },
+          {
+            "month": "2026-05",
+            "return_pct": 2.38
+          },
+          {
+            "month": "2026-06",
+            "return_pct": 6.61
+          },
+          {
+            "month": "2026-07",
+            "return_pct": 2.45
+          },
+          {
+            "month": "2026-08",
+            "return_pct": 4.92
+          },
+          {
+            "month": "2026-09",
+            "return_pct": -0.87
+          }
+        ]
+      },
+      {
+        "symbol": "XLV",
+        "end": "2026-10",
+        "source": "https://www.ssga.com/us/en/intermediary/etfs/state-street-health-care-select-sector-spdr-etf-xlv",
+        "source_date": "2026-10-31",
+        "locator": "Fund Performance, Fund Before Tax, Market Value, 1 Month and YTD; distributions reinvested",
+        "official_month_pct": 9.76,
+        "official_ytd_pct": 20.87,
+        "alternate_month_pct": 9.77,
+        "alternate_ytd_pct": 20.894047680667207,
+        "month_diff_pp": 0.009999999999999787,
+        "ytd_diff_pp": 0.02404768066720564,
+        "observations": [
+          {
+            "month": "2026-01",
+            "return_pct": -0.04
+          },
+          {
+            "month": "2026-02",
+            "return_pct": 3.53
+          },
+          {
+            "month": "2026-03",
+            "return_pct": -8.11
+          },
+          {
+            "month": "2026-04",
+            "return_pct": -0.42
+          },
+          {
+            "month": "2026-05",
+            "return_pct": 2.38
+          },
+          {
+            "month": "2026-06",
+            "return_pct": 6.61
+          },
+          {
+            "month": "2026-07",
+            "return_pct": 2.45
+          },
+          {
+            "month": "2026-08",
+            "return_pct": 4.92
+          },
+          {
+            "month": "2026-09",
+            "return_pct": -0.87
+          },
+          {
+            "month": "2026-10",
+            "return_pct": 9.77
+          }
+        ]
+      }
+    ],
+    "maximum_abs_month_diff_pp": 0.030000000000000027,
+    "maximum_abs_ytd_diff_pp": 0.02404768066720564,
+    "limit": "Only the five displayed month/YTD comparisons, not all 60 primary daily adjusted observations. Preserve previous series and reported alpha."
+  },
+  "reserves": {
+    "R1": "Further mitigated: direct issuer performance checks for SPY/BIL/XLV; no full corporate-action audit, complete primary daily series or pure risk-free series.",
+    "R2": "Further mitigated: complete relevant Form 144 fields visible in a mirror, primary original and live index inaccessible.",
+    "R3": "Targeted legal and peer proxy checks advanced; full legal opinion, later docket status, all counterparties and all material proxy rows still open.",
+    "R4": "Supplementary source register and corrected source categories incorporated in candidate; full occurrence-level numerical mapping belongs to G03 and remains open.",
+    "R5": "Independent review required by protocol; no self-approval."
+  },
+  "gate": "pending"
+}

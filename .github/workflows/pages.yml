@@ -297,6 +297,14 @@ jobs:
           python3 scripts/refresh_ecb_yield.py --out dist/data/official-eur-yield.json
           python3 scripts/refresh_ecb_yield.py --validate dist/data/official-eur-yield.json
           test "$(find dist -type f | wc -l)" -eq 98
+      - name: Install independently reviewed HIMS edition
+        env:
+          IDEALAB_PUBLIC_DENY_TERMS_JSON: ${{ secrets.IDEALAB_PUBLIC_DENY_TERMS_JSON }}
+          IDEALAB_REQUIRE_PRIVATE_DENY_TERMS: 'true'
+        run: |
+          if test -f research/hims/framework-2026-12-08.3/edition/EDITION_FILES.json; then
+            python3 scripts/audit_hims_complete_release.py --package dist
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: audited-site

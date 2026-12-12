@@ -1,0 +1,962 @@
+{
+  "schema": "midas_g02_regulatory_supplier_risk_v1",
+  "company": "Hims & Hers Health, Inc.",
+  "ticker": "HIMS",
+  "as_of_date": "2026-12-09",
+  "candidate_commit": "c4670cceb24a04aaefe8c8f513b458b27b63fd4e",
+  "report_blob": "b45706eb4a87fc6f58b94ae3434dcc6aeb6c3898",
+  "status": "author_work_in_progress",
+  "scope": "Supplementary G02 risk analysis; current source recheck and conditional economic transmission. Preserve candidate and QA11. No legal opinion, gate approval or publication.",
+  "units": "MUSD unless otherwise stated",
+  "sources": [
+    {
+      "id": "SEC-Q3",
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/hims-20260930.htm",
+      "document_date": "2026-11-09",
+      "period": "2026-09-30",
+      "locators": [
+        "Note 11 Variable Interest Entities, printed p.21",
+        "Note 14 Commitments and Contingencies, printed pp.29–31",
+        "MD&A Liquidity and Capital Resources, printed pp.53–55",
+        "Part II Item 1A Risk Factors, particularly GLP-1 business transition, HHS/DOJ referral, affiliated medical groups, suppliers and compounding, printed pp.60–61 and 78–79"
+      ],
+      "review": "Official SEC HTML opened in this iteration; selected text and exact tables inspected. No new archive-byte hash asserted.",
+      "access_date": "2026-12-09"
+    },
+    {
+      "id": "FDA-2026",
+      "url": "https://www.fda.gov/news-events/press-announcements/fda-intends-take-action-against-non-fda-approved-glp-1-drugs",
+      "document_date": "2026-02-06",
+      "locator": "Agency statement, paragraphs on APIs, marketing and enforcement",
+      "review": "Official HTML opened",
+      "access_date": "2026-12-09"
+    },
+    {
+      "id": "FTC-CASE",
+      "url": "https://www.ftc.gov/legal-library/browse/cases-proceedings/x260029-hims-hers-health-inc-ftc-v",
+      "document_date": "2026-11-10",
+      "locator": "Case status, plaintiffs, summary and timeline",
+      "review": "Official FTC indexed page inspected; court docket not certified",
+      "access_date": "2026-12-09"
+    },
+    {
+      "id": "FTC-AMEND",
+      "url": "https://search.ftc.gov/news-events/news/press-releases/2026/11/five-states-join-ftc-lawsuit-alleging-hims-hers-engaged-deceptive-unlawful-privacy-practices",
+      "document_date": "2026-11-10",
+      "locator": "Agency release, alleged sharing with third-party advertising platforms, billing and cancellation, additional states",
+      "review": "Official indexed agency statement inspected, not new review of full amended complaint PDF",
+      "access_date": "2026-12-09"
+    },
+    {
+      "id": "NOVO",
+      "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=916512",
+      "document_date": "2026-03-09",
+      "locator": "Commercial access, multiple distribution channels, patent suit withdrawal and reservation of right to refile",
+      "review": "Counterparty official HTML opened; complete agreement not public in consulted material",
+      "access_date": "2026-12-09"
+    },
+    {
+      "id": "LILLY",
+      "url": "https://news.hims.com/newsroom/lilly-and-hims-hers-expand-access-to-fda-approved-lilly-medicines",
+      "document_date": "2026-11-06",
+      "locator": "Joint announcement, self-pay access, no compounded copies commitment and clinical decision independence",
+      "review": "Issuer official HTML opened; not complete commercial agreement",
+      "access_date": "2026-12-09"
+    },
+    {
+      "id": "DEA",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-02/html/2026-24421.htm",
+      "document_date": "2026-12-02",
+      "locator": "91 FR 77660–77732; DATES; Executive Summary; 21 CFR 1301.11, 1306.41–47, 1307.42–43",
+      "review": "Official rule text selected provisions inspected; no legal compliance certification",
+      "access_date": "2026-12-09"
+    },
+    {
+      "id": "HHS-PEPTIDE",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-10-30/html/2026-22192.htm",
+      "document_date": "2026-10-30",
+      "locator": "91 FR 68526–68527; availability and summary of 503A enforcement discretion while bulks list is developed",
+      "review": "Official notice HTML opened; Appendix B not re-reviewed in current iteration",
+      "access_date": "2026-12-09"
+    },
+    {
+      "id": "QA11-MODEL",
+      "url": "https://github.com/idealab2026/laboratorio-cuantitativo/blob/c4670cceb24a04aaefe8c8f513b458b27b63fd4e/research/hims/framework-2026-12-08.3/HIMS.md",
+      "locator": "§5.5 contractual obligations and §9.2 frozen FY2027 Base operating scenario; §9.3 cash budget and §11 risks",
+      "review": "Exact candidate retrieved; previous QA11 assumptions unchanged",
+      "access_date": "2026-12-09"
+    },
+    {
+      "id": "G01-LEGAL",
+      "url": "https://github.com/idealab2026/laboratorio-cuantitativo/blob/c4670cceb24a04aaefe8c8f513b458b27b63fd4e/research/hims/framework-2026-12-08.3/G01_CONTRACT_LEGAL_RECONCILIATION_2026-12-09.json",
+      "locator": "legal, sources Q3-LEGAL, FTC-CASE, FTC-DOCKET-META, TGA-GUIDANCE and issues_for_g03",
+      "review": "Prior author workpaper read; original court docket and subsequent settlements not verified",
+      "access_date": "2026-12-09"
+    }
+  ],
+  "inputs": {
+    "Q3_2026": {
+      "revenue": 890.373,
+      "cogs": 381.174,
+      "gross_profit": 509.199,
+      "marketing": 247.28,
+      "ebit": -66.146,
+      "source": "SEC-Q3, statements of operations"
+    },
+    "FY2026_guidance": {
+      "revenue_mid": 3140,
+      "source": "G02_GUIDANCE_2030_CREDIBILITY_2026-12-09.json, guidance 2026-11-09; estimated not actual"
+    },
+    "Base2027": {
+      "revenue": 3705.2,
+      "ebit": -111.156,
+      "source": "QA11-MODEL §9.2; model not forecast"
+    },
+    "purchase_commitments": {
+      "remaining_terms_over_one_year": 62.1,
+      "by_year": {
+        "2026": 5.2,
+        "2027": 20.3,
+        "2028": 19.8,
+        "2029": 11.4,
+        "2030": 5.4
+      },
+      "total_contractual_commitments": 1077.3,
+      "due_within_12_months": 607,
+      "source": "SEC-Q3 Note 14 Purchase Obligations and MD&A Contractual Obligations; rounded MUSD"
+    },
+    "legal": {
+      "ftc_accrual_approx": 60,
+      "legal_contingencies_expense_9M": 62.5,
+      "model_cash_budget": 62.5,
+      "stand_ready_indemnities_max_approx": 50,
+      "source": "SEC-Q3 Note14 and 9M G&A; G01-LEGAL; QA11-MODEL",
+      "limit": "Different legal scopes, classifications and timing; 50 is contractual maximum, not expected liability or FTC claim. No automatic summation."
+    },
+    "VIE": {
+      "sep2026_assets": 4.7,
+      "sep2026_current_assets": 4.6,
+      "sep2026_liabilities": 7.1,
+      "dec2025_assets": 6.9,
+      "dec2025_liabilities": 6,
+      "source": "SEC-Q3 Note11; rounded MUSD, after eliminations as specified",
+      "limit": "Consolidated VIEs include US affiliated medical groups as of Sep 2026. Former pharmacy VIEs became wholly owned in 2025; no direct economic comparison of historical service charges or separate addition to consolidated debt."
+    },
+    "assumptions": {
+      "gross_margin_shock_pp": [
+        1,
+        3,
+        5
+      ],
+      "marketing_intensity_shock_pp": [
+        1,
+        2
+      ],
+      "illustrative_procurement_cost_increase_pct": 10,
+      "affected_share_of_cogs_sensitivity_pct": [
+        10,
+        25,
+        50
+      ],
+      "interpretation": "Uncalibrated unit sensitivities and illustrative shocks only, not probabilities, forecasts or an assumed GLP-1 share. Fixed revenue and other costs unless specified."
+    }
+  },
+  "calculations": [
+    {
+      "id": "purchase.total_reconstructed",
+      "type": "calculated",
+      "formula": "sum(by_year)",
+      "operands": {
+        "2026": 5.2,
+        "2027": 20.3,
+        "2028": 19.8,
+        "2029": 11.4,
+        "2030": 5.4
+      },
+      "result": 62.099999999999994,
+      "unit": "MUSD",
+      "period": "Sep2026",
+      "limit": "Long-term noncancelable purchase obligations only; cloud and minimum inventory combined, not supplier-only amounts."
+    },
+    {
+      "id": "purchase.2026_2027",
+      "type": "calculated",
+      "formula": "due2026+due2027",
+      "operands": {
+        "due2026": 5.2,
+        "due2027": 20.3
+      },
+      "result": 25.5,
+      "unit": "MUSD",
+      "period": "Remainder FY2026 and all FY2027",
+      "limit": "Not the same as next 12 months; do not add to modeled operating expenses if already included."
+    },
+    {
+      "id": "purchase.share_total_commitments",
+      "type": "calculated",
+      "formula": "100*purchase_total/contractual_total",
+      "operands": {
+        "purchase_total": 62.1,
+        "contractual_total": 1077.3
+      },
+      "result": 5.764411027568922,
+      "unit": "percent",
+      "period": "Sep2026",
+      "limit": "Accounting scope comparison, rounded and includes non-pharma cloud contracts; not supplier concentration."
+    },
+    {
+      "id": "commitments.next12m_share",
+      "type": "calculated",
+      "formula": "100*due_within_12_months/total",
+      "operands": {
+        "due_within_12_months": 607,
+        "total": 1077.3
+      },
+      "result": 56.34456511649494,
+      "unit": "percent",
+      "period": "Sep2026",
+      "limit": "Total contractual commitments include leases and acquisition obligations already in model; not incremental cash need."
+    },
+    {
+      "id": "VIE.sep2026_net_assets",
+      "type": "calculated",
+      "formula": "assets-liabilities",
+      "operands": {
+        "assets": 4.7,
+        "liabilities": 7.1
+      },
+      "result": -2.3999999999999995,
+      "unit": "MUSD",
+      "period": "Sep2026",
+      "limit": "Rounded balance-sheet diagnostic; assets restricted to VIE obligations. No automatic deduction from parent unrestricted cash."
+    },
+    {
+      "id": "Q3.gross_reconstructed",
+      "type": "calculated",
+      "formula": "revenue-cogs",
+      "operands": {
+        "revenue": 890.373,
+        "cogs": 381.174
+      },
+      "result": 509.19900000000007,
+      "unit": "MUSD",
+      "period": "Q3 2026",
+      "limit": "Check reported gross profit."
+    },
+    {
+      "id": "Q3_2026.gm_1_mkt_0.delta_ebit",
+      "type": "calculated",
+      "formula": "-revenue*(gross_margin_decline_pp+marketing_increase_pp)/100",
+      "operands": {
+        "revenue": 890.373,
+        "gross_margin_decline_pp": 1,
+        "marketing_increase_pp": 0
+      },
+      "result": -8.903730000000001,
+      "unit": "MUSD",
+      "period": "Q3_2026",
+      "limit": "Static additive margin shocks on fixed revenue, illustrative separate cost channels. Do not interpret as predicted effect of litigation, manufacturer agreements or probability. No taxes, financing or double count."
+    },
+    {
+      "id": "Q3_2026.gm_1_mkt_0.stressed_ebit",
+      "type": "calculated",
+      "formula": "baseline_ebit+delta_ebit",
+      "operands": {
+        "baseline_ebit": -66.146,
+        "delta_ebit": -8.903730000000001
+      },
+      "result": -75.04973,
+      "unit": "MUSD",
+      "period": "Q3_2026",
+      "limit": "Mechanical scenario diagnostic; QA11 not altered."
+    },
+    {
+      "id": "Q3_2026.gm_1_mkt_1.delta_ebit",
+      "type": "calculated",
+      "formula": "-revenue*(gross_margin_decline_pp+marketing_increase_pp)/100",
+      "operands": {
+        "revenue": 890.373,
+        "gross_margin_decline_pp": 1,
+        "marketing_increase_pp": 1
+      },
+      "result": -17.807460000000003,
+      "unit": "MUSD",
+      "period": "Q3_2026",
+      "limit": "Static additive margin shocks on fixed revenue, illustrative separate cost channels. Do not interpret as predicted effect of litigation, manufacturer agreements or probability. No taxes, financing or double count."
+    },
+    {
+      "id": "Q3_2026.gm_1_mkt_1.stressed_ebit",
+      "type": "calculated",
+      "formula": "baseline_ebit+delta_ebit",
+      "operands": {
+        "baseline_ebit": -66.146,
+        "delta_ebit": -17.807460000000003
+      },
+      "result": -83.95346,
+      "unit": "MUSD",
+      "period": "Q3_2026",
+      "limit": "Mechanical scenario diagnostic; QA11 not altered."
+    },
+    {
+      "id": "Q3_2026.gm_1_mkt_2.delta_ebit",
+      "type": "calculated",
+      "formula": "-revenue*(gross_margin_decline_pp+marketing_increase_pp)/100",
+      "operands": {
+        "revenue": 890.373,
+        "gross_margin_decline_pp": 1,
+        "marketing_increase_pp": 2
+      },
+      "result": -26.711190000000002,
+      "unit": "MUSD",
+      "period": "Q3_2026",
+      "limit": "Static additive margin shocks on fixed revenue, illustrative separate cost channels. Do not interpret as predicted effect of litigation, manufacturer agreements or probability. No taxes, financing or double count."
+    },
+    {
+      "id": "Q3_2026.gm_1_mkt_2.stressed_ebit",
+      "type": "calculated",
+      "formula": "baseline_ebit+delta_ebit",
+      "operands": {
+        "baseline_ebit": -66.146,
+        "delta_ebit": -26.711190000000002
+      },
+      "result": -92.85719,
+      "unit": "MUSD",
+      "period": "Q3_2026",
+      "limit": "Mechanical scenario diagnostic; QA11 not altered."
+    },
+    {
+      "id": "Q3_2026.gm_3_mkt_0.delta_ebit",
+      "type": "calculated",
+      "formula": "-revenue*(gross_margin_decline_pp+marketing_increase_pp)/100",
+      "operands": {
+        "revenue": 890.373,
+        "gross_margin_decline_pp": 3,
+        "marketing_increase_pp": 0
+      },
+      "result": -26.711190000000002,
+      "unit": "MUSD",
+      "period": "Q3_2026",
+      "limit": "Static additive margin shocks on fixed revenue, illustrative separate cost channels. Do not interpret as predicted effect of litigation, manufacturer agreements or probability. No taxes, financing or double count."
+    },
+    {
+      "id": "Q3_2026.gm_3_mkt_0.stressed_ebit",
+      "type": "calculated",
+      "formula": "baseline_ebit+delta_ebit",
+      "operands": {
+        "baseline_ebit": -66.146,
+        "delta_ebit": -26.711190000000002
+      },
+      "result": -92.85719,
+      "unit": "MUSD",
+      "period": "Q3_2026",
+      "limit": "Mechanical scenario diagnostic; QA11 not altered."
+    },
+    {
+      "id": "Q3_2026.gm_3_mkt_1.delta_ebit",
+      "type": "calculated",
+      "formula": "-revenue*(gross_margin_decline_pp+marketing_increase_pp)/100",
+      "operands": {
+        "revenue": 890.373,
+        "gross_margin_decline_pp": 3,
+        "marketing_increase_pp": 1
+      },
+      "result": -35.614920000000005,
+      "unit": "MUSD",
+      "period": "Q3_2026",
+      "limit": "Static additive margin shocks on fixed revenue, illustrative separate cost channels. Do not interpret as predicted effect of litigation, manufacturer agreements or probability. No taxes, financing or double count."
+    },
+    {
+      "id": "Q3_2026.gm_3_mkt_1.stressed_ebit",
+      "type": "calculated",
+      "formula": "baseline_ebit+delta_ebit",
+      "operands": {
+        "baseline_ebit": -66.146,
+        "delta_ebit": -35.614920000000005
+      },
+      "result": -101.76092,
+      "unit": "MUSD",
+      "period": "Q3_2026",
+      "limit": "Mechanical scenario diagnostic; QA11 not altered."
+    },
+    {
+      "id": "Q3_2026.gm_3_mkt_2.delta_ebit",
+      "type": "calculated",
+      "formula": "-revenue*(gross_margin_decline_pp+marketing_increase_pp)/100",
+      "operands": {
+        "revenue": 890.373,
+        "gross_margin_decline_pp": 3,
+        "marketing_increase_pp": 2
+      },
+      "result": -44.51865,
+      "unit": "MUSD",
+      "period": "Q3_2026",
+      "limit": "Static additive margin shocks on fixed revenue, illustrative separate cost channels. Do not interpret as predicted effect of litigation, manufacturer agreements or probability. No taxes, financing or double count."
+    },
+    {
+      "id": "Q3_2026.gm_3_mkt_2.stressed_ebit",
+      "type": "calculated",
+      "formula": "baseline_ebit+delta_ebit",
+      "operands": {
+        "baseline_ebit": -66.146,
+        "delta_ebit": -44.51865
+      },
+      "result": -110.66465,
+      "unit": "MUSD",
+      "period": "Q3_2026",
+      "limit": "Mechanical scenario diagnostic; QA11 not altered."
+    },
+    {
+      "id": "Q3_2026.gm_5_mkt_0.delta_ebit",
+      "type": "calculated",
+      "formula": "-revenue*(gross_margin_decline_pp+marketing_increase_pp)/100",
+      "operands": {
+        "revenue": 890.373,
+        "gross_margin_decline_pp": 5,
+        "marketing_increase_pp": 0
+      },
+      "result": -44.51865,
+      "unit": "MUSD",
+      "period": "Q3_2026",
+      "limit": "Static additive margin shocks on fixed revenue, illustrative separate cost channels. Do not interpret as predicted effect of litigation, manufacturer agreements or probability. No taxes, financing or double count."
+    },
+    {
+      "id": "Q3_2026.gm_5_mkt_0.stressed_ebit",
+      "type": "calculated",
+      "formula": "baseline_ebit+delta_ebit",
+      "operands": {
+        "baseline_ebit": -66.146,
+        "delta_ebit": -44.51865
+      },
+      "result": -110.66465,
+      "unit": "MUSD",
+      "period": "Q3_2026",
+      "limit": "Mechanical scenario diagnostic; QA11 not altered."
+    },
+    {
+      "id": "Q3_2026.gm_5_mkt_1.delta_ebit",
+      "type": "calculated",
+      "formula": "-revenue*(gross_margin_decline_pp+marketing_increase_pp)/100",
+      "operands": {
+        "revenue": 890.373,
+        "gross_margin_decline_pp": 5,
+        "marketing_increase_pp": 1
+      },
+      "result": -53.422380000000004,
+      "unit": "MUSD",
+      "period": "Q3_2026",
+      "limit": "Static additive margin shocks on fixed revenue, illustrative separate cost channels. Do not interpret as predicted effect of litigation, manufacturer agreements or probability. No taxes, financing or double count."
+    },
+    {
+      "id": "Q3_2026.gm_5_mkt_1.stressed_ebit",
+      "type": "calculated",
+      "formula": "baseline_ebit+delta_ebit",
+      "operands": {
+        "baseline_ebit": -66.146,
+        "delta_ebit": -53.422380000000004
+      },
+      "result": -119.56838,
+      "unit": "MUSD",
+      "period": "Q3_2026",
+      "limit": "Mechanical scenario diagnostic; QA11 not altered."
+    },
+    {
+      "id": "Q3_2026.gm_5_mkt_2.delta_ebit",
+      "type": "calculated",
+      "formula": "-revenue*(gross_margin_decline_pp+marketing_increase_pp)/100",
+      "operands": {
+        "revenue": 890.373,
+        "gross_margin_decline_pp": 5,
+        "marketing_increase_pp": 2
+      },
+      "result": -62.32611000000001,
+      "unit": "MUSD",
+      "period": "Q3_2026",
+      "limit": "Static additive margin shocks on fixed revenue, illustrative separate cost channels. Do not interpret as predicted effect of litigation, manufacturer agreements or probability. No taxes, financing or double count."
+    },
+    {
+      "id": "Q3_2026.gm_5_mkt_2.stressed_ebit",
+      "type": "calculated",
+      "formula": "baseline_ebit+delta_ebit",
+      "operands": {
+        "baseline_ebit": -66.146,
+        "delta_ebit": -62.32611000000001
+      },
+      "result": -128.47211000000001,
+      "unit": "MUSD",
+      "period": "Q3_2026",
+      "limit": "Mechanical scenario diagnostic; QA11 not altered."
+    },
+    {
+      "id": "Base2027.gm_1_mkt_0.delta_ebit",
+      "type": "calculated",
+      "formula": "-revenue*(gross_margin_decline_pp+marketing_increase_pp)/100",
+      "operands": {
+        "revenue": 3705.2,
+        "gross_margin_decline_pp": 1,
+        "marketing_increase_pp": 0
+      },
+      "result": -37.052,
+      "unit": "MUSD",
+      "period": "Base2027",
+      "limit": "Static additive margin shocks on fixed revenue, illustrative separate cost channels. Do not interpret as predicted effect of litigation, manufacturer agreements or probability. No taxes, financing or double count."
+    },
+    {
+      "id": "Base2027.gm_1_mkt_0.stressed_ebit",
+      "type": "calculated",
+      "formula": "baseline_ebit+delta_ebit",
+      "operands": {
+        "baseline_ebit": -111.156,
+        "delta_ebit": -37.052
+      },
+      "result": -148.208,
+      "unit": "MUSD",
+      "period": "Base2027",
+      "limit": "Mechanical scenario diagnostic; QA11 not altered."
+    },
+    {
+      "id": "Base2027.gm_1_mkt_1.delta_ebit",
+      "type": "calculated",
+      "formula": "-revenue*(gross_margin_decline_pp+marketing_increase_pp)/100",
+      "operands": {
+        "revenue": 3705.2,
+        "gross_margin_decline_pp": 1,
+        "marketing_increase_pp": 1
+      },
+      "result": -74.104,
+      "unit": "MUSD",
+      "period": "Base2027",
+      "limit": "Static additive margin shocks on fixed revenue, illustrative separate cost channels. Do not interpret as predicted effect of litigation, manufacturer agreements or probability. No taxes, financing or double count."
+    },
+    {
+      "id": "Base2027.gm_1_mkt_1.stressed_ebit",
+      "type": "calculated",
+      "formula": "baseline_ebit+delta_ebit",
+      "operands": {
+        "baseline_ebit": -111.156,
+        "delta_ebit": -74.104
+      },
+      "result": -185.26,
+      "unit": "MUSD",
+      "period": "Base2027",
+      "limit": "Mechanical scenario diagnostic; QA11 not altered."
+    },
+    {
+      "id": "Base2027.gm_1_mkt_2.delta_ebit",
+      "type": "calculated",
+      "formula": "-revenue*(gross_margin_decline_pp+marketing_increase_pp)/100",
+      "operands": {
+        "revenue": 3705.2,
+        "gross_margin_decline_pp": 1,
+        "marketing_increase_pp": 2
+      },
+      "result": -111.15599999999999,
+      "unit": "MUSD",
+      "period": "Base2027",
+      "limit": "Static additive margin shocks on fixed revenue, illustrative separate cost channels. Do not interpret as predicted effect of litigation, manufacturer agreements or probability. No taxes, financing or double count."
+    },
+    {
+      "id": "Base2027.gm_1_mkt_2.stressed_ebit",
+      "type": "calculated",
+      "formula": "baseline_ebit+delta_ebit",
+      "operands": {
+        "baseline_ebit": -111.156,
+        "delta_ebit": -111.15599999999999
+      },
+      "result": -222.312,
+      "unit": "MUSD",
+      "period": "Base2027",
+      "limit": "Mechanical scenario diagnostic; QA11 not altered."
+    },
+    {
+      "id": "Base2027.gm_3_mkt_0.delta_ebit",
+      "type": "calculated",
+      "formula": "-revenue*(gross_margin_decline_pp+marketing_increase_pp)/100",
+      "operands": {
+        "revenue": 3705.2,
+        "gross_margin_decline_pp": 3,
+        "marketing_increase_pp": 0
+      },
+      "result": -111.15599999999999,
+      "unit": "MUSD",
+      "period": "Base2027",
+      "limit": "Static additive margin shocks on fixed revenue, illustrative separate cost channels. Do not interpret as predicted effect of litigation, manufacturer agreements or probability. No taxes, financing or double count."
+    },
+    {
+      "id": "Base2027.gm_3_mkt_0.stressed_ebit",
+      "type": "calculated",
+      "formula": "baseline_ebit+delta_ebit",
+      "operands": {
+        "baseline_ebit": -111.156,
+        "delta_ebit": -111.15599999999999
+      },
+      "result": -222.312,
+      "unit": "MUSD",
+      "period": "Base2027",
+      "limit": "Mechanical scenario diagnostic; QA11 not altered."
+    },
+    {
+      "id": "Base2027.gm_3_mkt_1.delta_ebit",
+      "type": "calculated",
+      "formula": "-revenue*(gross_margin_decline_pp+marketing_increase_pp)/100",
+      "operands": {
+        "revenue": 3705.2,
+        "gross_margin_decline_pp": 3,
+        "marketing_increase_pp": 1
+      },
+      "result": -148.208,
+      "unit": "MUSD",
+      "period": "Base2027",
+      "limit": "Static additive margin shocks on fixed revenue, illustrative separate cost channels. Do not interpret as predicted effect of litigation, manufacturer agreements or probability. No taxes, financing or double count."
+    },
+    {
+      "id": "Base2027.gm_3_mkt_1.stressed_ebit",
+      "type": "calculated",
+      "formula": "baseline_ebit+delta_ebit",
+      "operands": {
+        "baseline_ebit": -111.156,
+        "delta_ebit": -148.208
+      },
+      "result": -259.36400000000003,
+      "unit": "MUSD",
+      "period": "Base2027",
+      "limit": "Mechanical scenario diagnostic; QA11 not altered."
+    },
+    {
+      "id": "Base2027.gm_3_mkt_2.delta_ebit",
+      "type": "calculated",
+      "formula": "-revenue*(gross_margin_decline_pp+marketing_increase_pp)/100",
+      "operands": {
+        "revenue": 3705.2,
+        "gross_margin_decline_pp": 3,
+        "marketing_increase_pp": 2
+      },
+      "result": -185.26,
+      "unit": "MUSD",
+      "period": "Base2027",
+      "limit": "Static additive margin shocks on fixed revenue, illustrative separate cost channels. Do not interpret as predicted effect of litigation, manufacturer agreements or probability. No taxes, financing or double count."
+    },
+    {
+      "id": "Base2027.gm_3_mkt_2.stressed_ebit",
+      "type": "calculated",
+      "formula": "baseline_ebit+delta_ebit",
+      "operands": {
+        "baseline_ebit": -111.156,
+        "delta_ebit": -185.26
+      },
+      "result": -296.416,
+      "unit": "MUSD",
+      "period": "Base2027",
+      "limit": "Mechanical scenario diagnostic; QA11 not altered."
+    },
+    {
+      "id": "Base2027.gm_5_mkt_0.delta_ebit",
+      "type": "calculated",
+      "formula": "-revenue*(gross_margin_decline_pp+marketing_increase_pp)/100",
+      "operands": {
+        "revenue": 3705.2,
+        "gross_margin_decline_pp": 5,
+        "marketing_increase_pp": 0
+      },
+      "result": -185.26,
+      "unit": "MUSD",
+      "period": "Base2027",
+      "limit": "Static additive margin shocks on fixed revenue, illustrative separate cost channels. Do not interpret as predicted effect of litigation, manufacturer agreements or probability. No taxes, financing or double count."
+    },
+    {
+      "id": "Base2027.gm_5_mkt_0.stressed_ebit",
+      "type": "calculated",
+      "formula": "baseline_ebit+delta_ebit",
+      "operands": {
+        "baseline_ebit": -111.156,
+        "delta_ebit": -185.26
+      },
+      "result": -296.416,
+      "unit": "MUSD",
+      "period": "Base2027",
+      "limit": "Mechanical scenario diagnostic; QA11 not altered."
+    },
+    {
+      "id": "Base2027.gm_5_mkt_1.delta_ebit",
+      "type": "calculated",
+      "formula": "-revenue*(gross_margin_decline_pp+marketing_increase_pp)/100",
+      "operands": {
+        "revenue": 3705.2,
+        "gross_margin_decline_pp": 5,
+        "marketing_increase_pp": 1
+      },
+      "result": -222.31199999999998,
+      "unit": "MUSD",
+      "period": "Base2027",
+      "limit": "Static additive margin shocks on fixed revenue, illustrative separate cost channels. Do not interpret as predicted effect of litigation, manufacturer agreements or probability. No taxes, financing or double count."
+    },
+    {
+      "id": "Base2027.gm_5_mkt_1.stressed_ebit",
+      "type": "calculated",
+      "formula": "baseline_ebit+delta_ebit",
+      "operands": {
+        "baseline_ebit": -111.156,
+        "delta_ebit": -222.31199999999998
+      },
+      "result": -333.46799999999996,
+      "unit": "MUSD",
+      "period": "Base2027",
+      "limit": "Mechanical scenario diagnostic; QA11 not altered."
+    },
+    {
+      "id": "Base2027.gm_5_mkt_2.delta_ebit",
+      "type": "calculated",
+      "formula": "-revenue*(gross_margin_decline_pp+marketing_increase_pp)/100",
+      "operands": {
+        "revenue": 3705.2,
+        "gross_margin_decline_pp": 5,
+        "marketing_increase_pp": 2
+      },
+      "result": -259.364,
+      "unit": "MUSD",
+      "period": "Base2027",
+      "limit": "Static additive margin shocks on fixed revenue, illustrative separate cost channels. Do not interpret as predicted effect of litigation, manufacturer agreements or probability. No taxes, financing or double count."
+    },
+    {
+      "id": "Base2027.gm_5_mkt_2.stressed_ebit",
+      "type": "calculated",
+      "formula": "baseline_ebit+delta_ebit",
+      "operands": {
+        "baseline_ebit": -111.156,
+        "delta_ebit": -259.364
+      },
+      "result": -370.52,
+      "unit": "MUSD",
+      "period": "Base2027",
+      "limit": "Mechanical scenario diagnostic; QA11 not altered."
+    },
+    {
+      "id": "Q3.procurement_share_10.delta_cogs",
+      "type": "calculated",
+      "formula": "cogs*(affected_share_pct/100)*(cost_increase_pct/100)",
+      "operands": {
+        "cogs": 381.174,
+        "affected_share_pct": 10,
+        "cost_increase_pct": 10
+      },
+      "result": 3.81174,
+      "unit": "MUSD",
+      "period": "Q3 2026 static",
+      "limit": "Affected cost share is hypothetical, not observed Novo/Lilly/GLP-1 exposure; no price pass-through."
+    },
+    {
+      "id": "Q3.procurement_share_10.gross_margin_loss_pp",
+      "type": "calculated",
+      "formula": "100*delta_cogs/revenue",
+      "operands": {
+        "delta_cogs": 3.81174,
+        "revenue": 890.373
+      },
+      "result": 0.42810597356388835,
+      "unit": "percentage points",
+      "period": "Q3 2026 static",
+      "limit": "Alternative cost sensitivity, not additive to gross-margin shock for same event."
+    },
+    {
+      "id": "Q3.procurement_share_25.delta_cogs",
+      "type": "calculated",
+      "formula": "cogs*(affected_share_pct/100)*(cost_increase_pct/100)",
+      "operands": {
+        "cogs": 381.174,
+        "affected_share_pct": 25,
+        "cost_increase_pct": 10
+      },
+      "result": 9.529349999999999,
+      "unit": "MUSD",
+      "period": "Q3 2026 static",
+      "limit": "Affected cost share is hypothetical, not observed Novo/Lilly/GLP-1 exposure; no price pass-through."
+    },
+    {
+      "id": "Q3.procurement_share_25.gross_margin_loss_pp",
+      "type": "calculated",
+      "formula": "100*delta_cogs/revenue",
+      "operands": {
+        "delta_cogs": 9.529349999999999,
+        "revenue": 890.373
+      },
+      "result": 1.0702649339097208,
+      "unit": "percentage points",
+      "period": "Q3 2026 static",
+      "limit": "Alternative cost sensitivity, not additive to gross-margin shock for same event."
+    },
+    {
+      "id": "Q3.procurement_share_50.delta_cogs",
+      "type": "calculated",
+      "formula": "cogs*(affected_share_pct/100)*(cost_increase_pct/100)",
+      "operands": {
+        "cogs": 381.174,
+        "affected_share_pct": 50,
+        "cost_increase_pct": 10
+      },
+      "result": 19.058699999999998,
+      "unit": "MUSD",
+      "period": "Q3 2026 static",
+      "limit": "Affected cost share is hypothetical, not observed Novo/Lilly/GLP-1 exposure; no price pass-through."
+    },
+    {
+      "id": "Q3.procurement_share_50.gross_margin_loss_pp",
+      "type": "calculated",
+      "formula": "100*delta_cogs/revenue",
+      "operands": {
+        "delta_cogs": 19.058699999999998,
+        "revenue": 890.373
+      },
+      "result": 2.1405298678194415,
+      "unit": "percentage points",
+      "period": "Q3 2026 static",
+      "limit": "Alternative cost sensitivity, not additive to gross-margin shock for same event."
+    }
+  ],
+  "checks": {
+    "purchase_schedule_reconciles": true,
+    "gross_reconciles": true,
+    "base_one_pp_identity": true,
+    "base_combined_identity": true,
+    "procurement_monotone": true
+  },
+  "risks": [
+    {
+      "id": "G02-REG-01",
+      "severity": "material",
+      "status": "disclosed transition and enforcement risk; outcome unverified",
+      "sources": [
+        "FDA-2026",
+        "SEC-Q3"
+      ],
+      "finding": "Q3 10-Q describes exclusive use of section 503A pharmacies for current compounded GLP-1 fulfillment after prior shortage-related 503B use, limited-scale offering and March branded pivot. HHS counsel publicly stated referral to DOJ, as disclosed by company. No evidence here of a filed DOJ charge, completed investigation or adjudication. FDA statement is enforcement intent, not universal ban.",
+      "transmission": [
+        "eligibility and supply -> revenue/retention",
+        "mix and procurement -> gross margin",
+        "defense and compliance -> G&A/cash"
+      ],
+      "monitor": "binding regulatory action or court filing, actual offering restrictions, product-level gross contribution and volume; no assumption of a total ban."
+    },
+    {
+      "id": "G02-REG-02",
+      "severity": "material",
+      "status": "official pending litigation; allegations not adjudicated",
+      "sources": [
+        "FTC-CASE",
+        "FTC-AMEND",
+        "SEC-Q3",
+        "G01-LEGAL"
+      ],
+      "finding": "FTC action amended Nov10 adds five states to two original state participants, alleges health information sharing and billing/cancellation practices. Distinguish approximately 60 MUSD accrual, 62.5 MUSD nine-month legal expense and 62.5 MUSD model cash assumption. Non-monetary remedies may affect advertising attribution, acquisition efficiency, cancellations and recurring revenue. Do not infer illicit conduct, a current hearing date, loss amount or historical revenue overstatement.",
+      "transmission": [
+        "privacy-related restrictions -> marketing intensity/measurement",
+        "cancellation and billing changes -> renewal/conversion",
+        "cash settlement and defense -> liquidity"
+      ],
+      "monitor": "actual court orders, effective compliance restrictions, provision changes, retention and marketing efficiency. No calibrated probabilities."
+    },
+    {
+      "id": "G02-REG-03",
+      "severity": "material",
+      "status": "announced agreements; terms and exposure not quantified",
+      "sources": [
+        "NOVO",
+        "LILLY",
+        "SEC-Q3"
+      ],
+      "finding": "Novo channels include direct and pharmacy distribution; patent suit dismissal reserves refiling right. Lilly announcement gives access at same public self-pay prices and states HIMS commitment not to offer compounded copies of Lilly GLP-1s and protect independent clinical decisions. Diversifies branded access but increases dependency on third-party procurement and terms relative to self-sourced formulations. Neither release establishes wholesale margin, exclusivity, concentration by counterparty, volume guarantees or renewal conditions.",
+      "transmission": [
+        "supplier terms and pricing -> margin",
+        "brand/direct channels -> conversion and marketing",
+        "inventory and rebates -> WC/RPA"
+      ],
+      "monitor": "actual rebate collections, product contribution, contract amendments/supply disruption, patient retention. Stress price/mix or margin once, not duplicate."
+    },
+    {
+      "id": "G02-REG-04",
+      "severity": "material",
+      "status": "final rule, future transition",
+      "sources": [
+        "DEA",
+        "SEC-Q3"
+      ],
+      "finding": "Effective 2027-01-01, temporary authority through 2027-08-15 and conditional continuation for timely applicants. Individual/state registrations and prescribing, records/reporting duties; platform-specific registration proposal not finalized. Do not infer HIMS compliance or automatic continuity of every controlled-drug offering.",
+      "transmission": [
+        "provider availability -> sales and conversion",
+        "licenses and compliance -> expense"
+      ],
+      "monitor": "verified registrations, state coverage, documented continuity by Aug deadline, provider cost. No assumed revenue uplift."
+    },
+    {
+      "id": "G02-REG-05",
+      "severity": "material",
+      "status": "interim policy and investment optionality",
+      "sources": [
+        "HHS-PEPTIDE",
+        "SEC-Q3"
+      ],
+      "finding": "HHS notice on enforcement discretion while 503A list developed does not amount to FDA approval or unconditional access. HIMS peptide manufacturing facility/API compliance and potential quality issues remain operational risks. Previous G01 appendix limitations persist; no fresh inspection of PDF or specific substance authorization.",
+      "transmission": [
+        "eligible offer -> optionality",
+        "quality/compliance and utilization -> capex and gross margin"
+      ],
+      "monitor": "substance-specific regulatory requirements and product evidence; no separate revenue uplift in frozen valuation."
+    },
+    {
+      "id": "G02-REG-06",
+      "severity": "material",
+      "status": "structural model exposure disclosed",
+      "sources": [
+        "SEC-Q3"
+      ],
+      "finding": "US affiliated medical groups are consolidated VIEs under accounting primary-beneficiary model; HIMS states providers retain clinical authority. Assets can only satisfy VIE obligations. Company describes risks of challenge to corporate practice of medicine and fee splitting, requiring restructure or termination in adverse case. Accounting consolidation is not legal ownership of clinical practice or proof of noncompliance. Pharmacy ownership changes during 2025 did not materially affect consolidated results; no comparison of service charges across changing VIE scope.",
+      "transmission": [
+        "clinical organization/licensure -> access, service costs and continuity"
+      ],
+      "monitor": "regulatory actions, jurisdiction-specific arrangements and provider coverage; no separate deduction of VIE liabilities already consolidated."
+    },
+    {
+      "id": "G02-REG-07",
+      "severity": "material",
+      "status": "investigation and contract protection disclosed; outcome unverified",
+      "sources": [
+        "SEC-Q3",
+        "G01-LEGAL"
+      ],
+      "finding": "Australian TGA notices 2023–25 relate to alleged online advertising noncompliance before Eucalyptus acquisition. Company reports cooperation, uncertain outcome, conditional indemnification from warrantors and current view not materially adverse. Do not guarantee recovery or assign loss/zero to future operating consequences.",
+      "transmission": [
+        "local marketing restrictions -> demand and costs",
+        "possible legal payments -> liquidity and indemnity collection"
+      ],
+      "monitor": "TGA resolution, actual recoveries, continued legal advertising and commercial contribution."
+    },
+    {
+      "id": "G02-REG-08",
+      "severity": "material",
+      "status": "quantified minimum contractual commitments; concentration unresolved",
+      "sources": [
+        "SEC-Q3"
+      ],
+      "finding": "62.1 MUSD of noncancelable purchases with remaining terms exceeding one year includes cloud and inventory minimums; not all pharma, excludes shorter-duration commitments. Total contractual commitments include acquisition and lease payments; do not add again. Company identifies third-party suppliers, pharmacy, payment processors and AWS dependence, but consulted disclosures do not identify counterparty purchasing percentages. Approximately 50 MUSD stand-ready indemnity maximum in Note14 is not a forecast or additive reserve.",
+      "transmission": [
+        "contract rigidity -> margin/working capital",
+        "supplier interruption -> service and revenue"
+      ],
+      "monitor": "supplier-specific volumes, replacement rights, minimum purchases, actual expenses and outstanding commitments; keep concentration N/D."
+    }
+  ],
+  "g03_handoff": [
+    "Map FTC nonmonetary remedies into retention, marketing and compliance stress separately from existing 62.5 MUSD cash budget; do not equate accrual/expense/payment or double count.",
+    "Separate GLP-1 mix, supplier unit cost and RPA working-capital timing. Procurement and gross-margin sensitivity are alternatives for same cost shock, not additive. No quantified manufacturer-specific exposure.",
+    "Use observed commitment schedule as a check on costs already modeled; assess inventory versus software breakdown when disclosed. Reconcile RCF/leases/contingent payments before adding obligations.",
+    "Maintain legal and regulatory monitoring calendar; explicitly record HHS/DOJ referral, no proof of DOJ proceedings, Lilly no-compounded-copy commitment, VIE structural risk and conditional TGA indemnification in §§3.6,3.13,11.1–11.4 at integration."
+  ],
+  "limitations": [
+    "No current PACER docket or outcome of HHS/DOJ referral independently established; FTC page last updated Nov10 and says pending.",
+    "No contract-level Novo/Lilly economics, exposure share or product-level contribution; cost shocks exploratory and not probabilities.",
+    "No fresh archival hash or full legal review of FDA/HHS/DEA or court filings; no independent approval. No claim of current HIMS compliance or misconduct.",
+    "No changes to frozen valuation, report Markdown/HTML or published edition."
+  ],
+  "gate": "pending",
+  "report": "unchanged",
+  "valuation": "unchanged",
+  "publication": "unchanged"
+}
