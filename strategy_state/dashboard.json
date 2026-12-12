@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-12T03:29:58.402552+00:00",
+  "generated_at_utc": "2026-12-12T03:31:34.156201+00:00",
   "principle": "Comparar rentabilidad acumulada y riesgo observado; no ordenar carteras con distintas fechas de inicio o supuestos de ejecución.",
   "counts": {
     "paper_with_diary": 18,
@@ -1678,11 +1678,11 @@
       "status": "demo_con_diario",
       "classic_sp500_cohort": true,
       "first_session": "2026-10-12",
-      "last_session": "2026-12-10",
+      "last_session": "2026-12-11",
       "initial_capital": 100000.0,
-      "last_equity": 100130.78099581951,
-      "return_pct": 0.130781,
-      "day_return_pct": null,
+      "last_equity": 99470.18885053732,
+      "return_pct": -0.529811,
+      "day_return_pct": -0.659729,
       "currency": "USD",
       "equity_history": [
         {
@@ -1852,13 +1852,17 @@
         {
           "date": "2026-12-10",
           "nav": 100130.78099581951
+        },
+        {
+          "date": "2026-12-11",
+          "nav": 99470.18885053732
         }
       ],
-      "note": "Nueva campaña S&P500 503 símbolos; las carteras originales de 8 títulos se conservan históricas y no transfieren NAV ni operaciones. Valoración conservada exclusivamente hasta 2026-12-10; operaciones sin actualizar. Datos históricos corregidos para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
+      "note": "Nueva campaña S&P500 503 símbolos; las carteras originales de 8 títulos se conservan históricas y no transfieren NAV ni operaciones. Reconciliación registrada con retraso sobre órdenes previamente fijadas y OHLC común exacto; no acredita una ejecución puntual. Datos históricos corregidos para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
       "evaluated_universe_symbols": 486,
       "eligible_universe_symbols": 503,
       "activity_state": "active",
-      "activity_label": "VALORACIÓN PAUSADA · falta cotización; 7 posiciones abiertas",
+      "activity_label": "7 posiciones abiertas · Cálculo tardío: 2026-12-11",
       "activity_tickers": [
         "ALB",
         "BAC",
@@ -1870,7 +1874,9 @@
       ],
       "open_positions_count": 7,
       "pending_orders_count": 0,
-      "data_quality_status": "held_quote_unavailable",
+      "late_calculation_sessions": [
+        "2026-12-11"
+      ],
       "source_quarantine_sessions": [
         "2026-12-02",
         "2026-12-03",
@@ -1880,10 +1886,10 @@
       "comparison_universe_id": null,
       "comparison_universe_symbols": null,
       "comparison_exclusion_reason": "Impacto de datos históricos corregidos pendiente de revisión individual",
-      "risk_observations": 42,
-      "annualized_volatility_pct": 19.927062,
-      "max_drawdown_pct": -8.541775,
-      "sharpe_0rf": 0.137583
+      "risk_observations": 43,
+      "annualized_volatility_pct": 19.750976,
+      "max_drawdown_pct": -9.145152,
+      "sharpe_0rf": -0.064909
     },
     {
       "id": "classic_sp500_bollinger_breakout_20",
