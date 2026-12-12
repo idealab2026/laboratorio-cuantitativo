@@ -387,3 +387,20 @@ El 08/12/2026 se ejecutaron con cotizaciones observadas las 52 salidas
 pendientes desde el 04/12/2026. Se conservan dichas ventas y sus fechas, sin
 reconstruir ni duplicar el cierre anterior. No se reescriben los dividendos,
 valoraciones ni operaciones históricas.
+
+
+### Genético original: entrenamiento tras una valoración recuperada
+
+El límite de la fase de entrenamiento es de 105 minutos. El plan exige al menos
+120 minutos hasta el plazo de publicación, que sigue siendo 150 minutos antes
+de la apertura siguiente. Se mantienen los 60 agentes, las 35 generaciones y
+las reglas originales de inversión.
+
+Si el entrenamiento falló pero se conservó una valoración verificada con
+`observed_forward_mark_no_new_signals`, puede repetirse el entrenamiento mientras
+siga abierta la ventana de señal futura. Esta vía solo congela órdenes para la
+siguiente apertura: exige órdenes pendientes vacías, la misma identidad de fuente,
+ningún recibo previo de recuperación de señales y ausencia de plan ya congelado.
+Añade `recovered_signal_receipts` y conserva efectivo, posiciones, operaciones y
+todas las valoraciones previas. Una señal vacía queda registrada igualmente y no
+se repite. El cierre ya contabilizado nunca se liquida otra vez.

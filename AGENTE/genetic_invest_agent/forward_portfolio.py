@@ -445,8 +445,13 @@ def _freeze_after_inactive_close(state, buy_signals, sell_signals, stop_pct, tar
     return state
 
 
-def run(path, session, buy_signals, sell_signals, stop_pct=None, target_pct=None):
+def run(path, session, buy_signals, sell_signals, stop_pct=None, target_pct=None,
+        *, retry_recovered_signal=False):
     state = load(path)
+    if state["last_session"] == session and retry_recovered_signal:
+        from session_gate import freeze_recovered_close_signals
+        return freeze_recovered_close_signals(path, session, buy_signals,
+                                             sell_signals, stop_pct, target_pct)
     if state["last_session"] == session:
         print(f"Diario prospectivo ya actualizado para {session}; sin duplicar operaciones")
         return state

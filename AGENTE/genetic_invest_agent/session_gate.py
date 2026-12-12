@@ -6,6 +6,7 @@ import sys
 from datetime import timedelta
 from datetime import datetime, timezone
 from pathlib import Path
+from copy import deepcopy
 
 from forward_portfolio import (FILE_NAME, ensure_before_next_open, latest_completed_session,
                                load, save, mark_inactive_sessions, settle_observed_close)
@@ -66,7 +67,7 @@ def outage_window(last_session, now):
 # The shared clock may freeze the plan from 07:17 New York time. Publish
 # training signals before 07:00, with enough runway for the full original GA.
 SIGNAL_PUBLICATION_MARGIN = timedelta(minutes=150)
-MIN_TRAINING_RUNWAY = timedelta(minutes=90)
+MIN_TRAINING_RUNWAY = timedelta(minutes=120)
 
 
 def next_opening_after(session):
@@ -93,18 +94,57 @@ def ensure_signal_window(session, *, root=ROOT, now=None):
     return deadline
 
 
+
+def recovered_signal_due(state, session):
+    """Only a documented failed-training mark can request a future signal retry."""
+    return (state.get("last_session") == session
+            and state.get("equity_provenance", {}).get(session, {}).get("kind")
+                == "observed_forward_mark_no_new_signals"
+            and state.get("pending") == {"buys": {}, "sells": []}
+            and session not in state.get("recovered_signal_receipts", {}))
+
+
+def freeze_recovered_close_signals(path, session, buys, sells, stop_pct=None,
+                                   target_pct=None, *, root=ROOT, now=None):
+    """Freeze future orders without repeating or rewriting an observed close."""
+    from forward_portfolio import _freeze_after_inactive_close
+    original = load(path)
+    if not recovered_signal_due(original, session):
+        raise ValueError("Recovered close is not eligible for a signal retry")
+    clock = now or datetime.now(timezone.utc)
+    ensure_signal_window(session, root=root, now=clock)
+    # The marked source must still be the same verified immutable source.
+    _, identity = common_quotes(root, session)
+    if identity != original["equity_provenance"][session].get("quote_identity"):
+        raise ValueError("Recovered close source identity changed")
+    target, _ = next_opening_after(session)
+    updated = _freeze_after_inactive_close(deepcopy(original), buys, sells,
+                                           stop_pct, target_pct)
+    updated.setdefault("recovered_signal_receipts", {})[session] = {
+        "kind": "future_signal_after_recovered_mark", "target_session": target,
+        "recorded_at_utc": clock.isoformat(timespec="seconds"),
+        "quote_identity": identity}
+    # Recheck after source verification, before writing; no historical fills.
+    ensure_signal_window(session, root=root, now=now or datetime.now(timezone.utc))
+    save(path, updated)
+    return updated
+
+
 def automatic_plan(path, *, root=ROOT, now=None):
     if not Path(path).is_file():
         raise ValueError("Canonical diary missing; refusing to restart")
     original = load(path)
     clock = now or datetime.now(timezone.utc)
     sessions, _ = outage_window(original["last_session"], clock)
-    if not sessions:
+    retry_signal = not sessions and recovered_signal_due(original, original["last_session"])
+    if not sessions and not retry_signal:
         return {"due": False, "recover": False, "session": original["last_session"],
                 "reason": "already_valued"}
-    day = sessions[-1]
-    result = {"due": False, "recover": True, "session": day}
-    if len(sessions) != 1:
+    day = original["last_session"] if retry_signal else sessions[-1]
+    result = {"due": False, "recover": not retry_signal, "session": day}
+    if retry_signal:
+        result["retry_recovered_signal"] = True
+    if sessions and len(sessions) != 1:
         return {**result, "reason": "missed_sessions"}
     try:
         deadline = ensure_signal_window(day, root=root, now=clock)
@@ -112,7 +152,8 @@ def automatic_plan(path, *, root=ROOT, now=None):
         return {**result, "reason": "signal_window_closed"}
     if deadline - clock < MIN_TRAINING_RUNWAY:
         return {**result, "reason": "insufficient_training_runway"}
-    return {"due": True, "recover": False, "session": day, "reason": "training_due"}
+    return {**result, "due": True, "recover": False,
+            "reason": "recovered_close_signal_due" if retry_signal else "training_due"}
 
 
 def resume_outage(path=None, *, root=ROOT, write=False, now=None):
