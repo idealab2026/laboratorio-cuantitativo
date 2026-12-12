@@ -1,0 +1,1843 @@
+{
+  "schema": "midas_g02_guidance_2030_credibility_v1",
+  "company": "Hims & Hers Health, Inc.",
+  "ticker": "HIMS",
+  "as_of_date": "2026-12-09",
+  "status": "author_work_in_progress",
+  "candidate_commit": "6a437f2a0eefa259d3aae6329b9ba136f16bfda8",
+  "report_blob": "b45706eb4a87fc6f58b94ae3434dcc6aeb6c3898",
+  "scope": "G02 management execution and 2030 target stress-test. Frozen QA11 unchanged. No independent review or publication.",
+  "units": "MUSD unless otherwise stated. Historical disclosures as originally reported or comparative release, not constant perimeter or constant definition.",
+  "sources": [
+    {
+      "id": "R20",
+      "url": "https://investors.hims.com/news/news-details/2021/Hims--Hers-Health-Inc.-Reports-Fourth-Quarter-and-Full-Year-2020-Financial-Results/default.aspx",
+      "locator": "Financial Outlook; historical revenue and Net Income (Loss) to Adjusted EBITDA Reconciliation; for R22 and R25Q1, long-term targets; for 2026, footnotes and Non-GAAP Financial Measures",
+      "review": "Official IR HTML opened or official indexed issuer text retrieved on 2026-12-09; not new archival hash"
+    },
+    {
+      "id": "R21",
+      "url": "https://investors.hims.com/news/news-details/2022/Hims--Hers-Health-Inc.-Reports-Fourth-Quarter-and-Full-Year-2021-Financial-Results-and-Provides-First-Quarter-and-Full-Year-2022-Outlook/default.aspx",
+      "locator": "Financial Outlook; historical revenue and Net Income (Loss) to Adjusted EBITDA Reconciliation; for R22 and R25Q1, long-term targets; for 2026, footnotes and Non-GAAP Financial Measures",
+      "review": "Official IR HTML opened or official indexed issuer text retrieved on 2026-12-09; not new archival hash"
+    },
+    {
+      "id": "R22",
+      "url": "https://investors.hims.com/news/news-details/2023/Hims--Hers-Health-Inc.-Reports-Record-Fourth-Quarter-and-Full-Year-2022-Financial-Results/default.aspx",
+      "locator": "Financial Outlook; historical revenue and Net Income (Loss) to Adjusted EBITDA Reconciliation; for R22 and R25Q1, long-term targets; for 2026, footnotes and Non-GAAP Financial Measures",
+      "review": "Official IR HTML opened or official indexed issuer text retrieved on 2026-12-09; not new archival hash"
+    },
+    {
+      "id": "R23",
+      "url": "https://investors.hims.com/news/news-details/2024/Hims--Hers-Health-Inc.-Reports-Fourth-Quarter-and-Full-Year-2023-Financial-Results/",
+      "locator": "Financial Outlook; historical revenue and Net Income (Loss) to Adjusted EBITDA Reconciliation; for R22 and R25Q1, long-term targets; for 2026, footnotes and Non-GAAP Financial Measures",
+      "review": "Official IR HTML opened or official indexed issuer text retrieved on 2026-12-09; not new archival hash"
+    },
+    {
+      "id": "R24",
+      "url": "https://investors.hims.com/news/news-details/2025/Hims--Hers-Health-Inc.-Reports-Fourth-Quarter-and-Full-Year-2024-Financial-Results/default.aspx",
+      "locator": "Financial Outlook; historical revenue and Net Income (Loss) to Adjusted EBITDA Reconciliation; for R22 and R25Q1, long-term targets; for 2026, footnotes and Non-GAAP Financial Measures",
+      "review": "Official IR HTML opened or official indexed issuer text retrieved on 2026-12-09; not new archival hash"
+    },
+    {
+      "id": "R25",
+      "url": "https://investors.hims.com/news/news-details/2026/Hims--Hers-Health-Inc--Reports-Fourth-Quarter-and-Full-Year-2025-Financial-Results/default.aspx",
+      "locator": "Financial Outlook; historical revenue and Net Income (Loss) to Adjusted EBITDA Reconciliation; for R22 and R25Q1, long-term targets; for 2026, footnotes and Non-GAAP Financial Measures",
+      "review": "Official IR HTML opened or official indexed issuer text retrieved on 2026-12-09; not new archival hash"
+    },
+    {
+      "id": "R25Q1",
+      "url": "https://investors.hims.com/news/news-details/2025/Hims--Hers-Health-Inc--Reports-First-Quarter-2025-Financial-Results/",
+      "locator": "Financial Outlook; historical revenue and Net Income (Loss) to Adjusted EBITDA Reconciliation; for R22 and R25Q1, long-term targets; for 2026, footnotes and Non-GAAP Financial Measures",
+      "review": "Official IR HTML opened or official indexed issuer text retrieved on 2026-12-09; not new archival hash"
+    },
+    {
+      "id": "R26Q1",
+      "url": "https://investors.hims.com/news/news-details/2026/Hims--Hers-Health-Inc--Reports-First-Quarter-2026-Financial-Results/default.aspx",
+      "locator": "Financial Outlook; historical revenue and Net Income (Loss) to Adjusted EBITDA Reconciliation; for R22 and R25Q1, long-term targets; for 2026, footnotes and Non-GAAP Financial Measures",
+      "review": "Official IR HTML opened or official indexed issuer text retrieved on 2026-12-09; not new archival hash"
+    },
+    {
+      "id": "R26Q2",
+      "url": "https://investors.hims.com/news/news-details/2026/Hims--Hers-Health-Inc--Reports-Second-Quarter-2026-Financial-Results/default.aspx",
+      "locator": "Financial Outlook; historical revenue and Net Income (Loss) to Adjusted EBITDA Reconciliation; for R22 and R25Q1, long-term targets; for 2026, footnotes and Non-GAAP Financial Measures",
+      "review": "Official IR HTML opened or official indexed issuer text retrieved on 2026-12-09; not new archival hash"
+    },
+    {
+      "id": "R26Q3",
+      "url": "https://investors.hims.com/news/news-details/2026/Hims--Hers-Health-Inc--Reports-Third-Quarter-2026-Financial-Results/default.aspx",
+      "locator": "Financial Outlook; historical revenue and Net Income (Loss) to Adjusted EBITDA Reconciliation; for R22 and R25Q1, long-term targets; for 2026, footnotes and Non-GAAP Financial Measures",
+      "review": "Official IR HTML opened or official indexed issuer text retrieved on 2026-12-09; not new archival hash"
+    },
+    {
+      "id": "EUC",
+      "url": "https://investors.hims.com/news/news-details/2026/Hims--Hers-Completes-Acquisition-of-Eucalyptus-Advancing-its-Position-as-the-Worlds-Largest-Consumer-Health-Platform/default.aspx",
+      "locator": "June 2 2026 acquisition completion and reaffirmation of strategic targets",
+      "review": "Official IR HTML opened or official indexed issuer text retrieved on 2026-12-09; not new archival hash"
+    },
+    {
+      "id": "Q3SEC",
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/hims-20260930.htm",
+      "locator": "Previously reviewed 10-Q source in G02_GROWTH_QUALITY and G02_CASH_QUALITY workpapers; no fresh byte verification",
+      "review": "Previous workpaper cross-reference"
+    },
+    {
+      "id": "MODEL",
+      "url": "https://github.com/idealab2026/laboratorio-cuantitativo/blob/6a437f2a0eefa259d3aae6329b9ba136f16bfda8/research/hims/framework-2026-12-08.3/HIMS.md",
+      "locator": "Sections 9.2, 10.2–10.3, frozen annual operating assumptions and tables",
+      "review": "Exact candidate reopened via GitHub"
+    }
+  ],
+  "inputs": {
+    "historical": [
+      {
+        "fy": 2021,
+        "date": "2021-03-18",
+        "rev": [
+          195,
+          205
+        ],
+        "adj": [
+          -45,
+          -35
+        ],
+        "actual_rev": 271.878,
+        "actual_adj": -30.079,
+        "guide": "R20",
+        "actual": "R21",
+        "limit": "Q4 FY2020 results reference already raised an earlier outlook; not first guidance ever."
+      },
+      {
+        "fy": 2022,
+        "date": "2022-02-22",
+        "rev": [
+          365,
+          380
+        ],
+        "adj": [
+          -30,
+          -20
+        ],
+        "actual_rev": 526.916,
+        "actual_adj": -15.779,
+        "guide": "R21",
+        "actual": "R22"
+      },
+      {
+        "fy": 2023,
+        "date": "2023-02-27",
+        "rev": [
+          735,
+          755
+        ],
+        "adj": [
+          20,
+          30
+        ],
+        "actual_rev": 872,
+        "actual_adj": 49.515,
+        "guide": "R22",
+        "actual": "R23"
+      },
+      {
+        "fy": 2024,
+        "date": "2024-02-26",
+        "rev": [
+          1170,
+          1200
+        ],
+        "adj": [
+          100,
+          120
+        ],
+        "actual_rev": 1476.514,
+        "actual_adj": 176.873,
+        "guide": "R23",
+        "actual": "R24"
+      },
+      {
+        "fy": 2025,
+        "date": "2025-02-24",
+        "rev": [
+          2300,
+          2400
+        ],
+        "adj": [
+          270,
+          320
+        ],
+        "actual_rev": 2347.637,
+        "actual_adj": 317.984,
+        "guide": "R24",
+        "actual": "R25"
+      }
+    ],
+    "guidance": [
+      {
+        "date": "2026-02-23",
+        "rev": [
+          2700,
+          2900
+        ],
+        "adj": [
+          300,
+          375
+        ],
+        "source": "R25",
+        "scope": "Excludes Eucalyptus; assumes continued access to compounded semaglutide and no changes in existing relationships."
+      },
+      {
+        "date": "2026-05-11",
+        "rev": [
+          2800,
+          3000
+        ],
+        "adj": [
+          275,
+          350
+        ],
+        "source": "R26Q1",
+        "scope": "Excludes Eucalyptus; branded GLP-1 pivot announced during Q1."
+      },
+      {
+        "date": "2026-08-10",
+        "rev": [
+          3100,
+          3300
+        ],
+        "adj": [
+          275,
+          325
+        ],
+        "source": "R26Q2",
+        "scope": "Includes consolidated Eucalyptus after June closing; management reaffirmed 2030 objectives."
+      },
+      {
+        "date": "2026-11-09",
+        "rev": [
+          3130,
+          3150
+        ],
+        "adj": [
+          257,
+          277
+        ],
+        "source": "R26Q3",
+        "scope": "Updated definition excludes net foreign currency gains/losses; previous disclosures not recast."
+      }
+    ],
+    "quarters": [
+      {
+        "period": "2026Q1",
+        "rev": [
+          600,
+          625
+        ],
+        "adj": [
+          35,
+          55
+        ],
+        "actual_rev": 608.104,
+        "actual_adj": 44.28,
+        "guide": "R25",
+        "actual": "R26Q1",
+        "limit": "Strategic pivot during quarter; adjusted EBITDA definition changed to exclude qualifying restructuring charges."
+      },
+      {
+        "period": "2026Q2",
+        "rev": [
+          680,
+          700
+        ],
+        "adj": [
+          35,
+          55
+        ],
+        "actual_rev": 753.214,
+        "actual_adj": 60.323,
+        "guide": "R26Q1",
+        "actual": "R26Q2",
+        "limit": "Guidance explicitly excluded Eucalyptus; realized includes post-close operations. Not a like-for-like beat."
+      },
+      {
+        "period": "2026Q3",
+        "rev": [
+          880,
+          900
+        ],
+        "adj": [
+          75,
+          95
+        ],
+        "actual_rev": 890.373,
+        "actual_adj": 82.388,
+        "guide": "R26Q2",
+        "actual": "R26Q3",
+        "limit": "Q3 definition expanded for FX and other items; reported-basis comparison."
+      }
+    ],
+    "strategy": {
+      "prior": {
+        "announced": "2023-02-27",
+        "source": "R22",
+        "target_year": 2025,
+        "rev_floor": 1200,
+        "adj_floor": 100
+      },
+      "current": {
+        "announced": "2025-05-05",
+        "source": "R25Q1",
+        "target_year": 2030,
+        "rev_floor": 6500,
+        "adj_floor": 1300,
+        "reaffirmations": [
+          "R25",
+          "R26Q1",
+          "EUC",
+          "R26Q2"
+        ],
+        "november_confirmation": "Prior archived supplemental investor presentation reviewed and registered in G02_DISCLOSURE_DRIVERS_2026-12-09.json, slide 20, as of Nov 2026; no fresh PDF byte verification in this iteration."
+      }
+    },
+    "reported": {
+      "FY2025": {
+        "rev": 2347.637,
+        "adj": 317.984,
+        "ebit": 105.613,
+        "da": 54.502,
+        "sbc": 135.244,
+        "source": "R25"
+      },
+      "M9_2025": {
+        "rev": 1729.819,
+        "adj": 251.658,
+        "source": "R26Q3"
+      },
+      "M9_2026": {
+        "rev": 2251.691,
+        "adj": 186.991,
+        "ebit": -241.661,
+        "da": 89.64,
+        "sbc": 143.455,
+        "source": "R26Q3"
+      },
+      "Q3_2026": {
+        "rev": 890.373,
+        "adj": 82.388,
+        "fx_adjustment": 4.064,
+        "source": "R26Q3"
+      },
+      "Q4_2026": {
+        "rev": [
+          875,
+          895
+        ],
+        "adj": [
+          70,
+          90
+        ],
+        "source": "R26Q3"
+      }
+    },
+    "model2030": {
+      "Bear": {
+        "base2026": 3130,
+        "growth": [
+          0.06,
+          0.04,
+          0.03,
+          0.03
+        ],
+        "ebit_margin": 0.03,
+        "da": 116.799205,
+        "sbc_ratio": 0.06,
+        "reported_model_rev": 3660.648181,
+        "reported_model_ebit": 109.819445
+      },
+      "Base": {
+        "base2026": 3140,
+        "growth": [
+          0.18,
+          0.16,
+          0.14,
+          0.12
+        ],
+        "ebit_margin": 0.06,
+        "da": 162.476181,
+        "sbc_ratio": 0.045,
+        "reported_model_rev": 5487.727258,
+        "reported_model_ebit": 329.263635
+      },
+      "Bull": {
+        "base2026": 3150,
+        "growth": [
+          0.28,
+          0.24,
+          0.22,
+          0.2
+        ],
+        "ebit_margin": 0.1,
+        "da": 208.271288,
+        "sbc_ratio": 0.035,
+        "reported_model_rev": 7319.53152,
+        "reported_model_ebit": 731.953152
+      }
+    }
+  },
+  "calculations": [
+    {
+      "id": "annual.2021.rev.midpoint",
+      "type": "calculated",
+      "formula": "(low+high)/2",
+      "operands": {
+        "low": 195,
+        "high": 205
+      },
+      "result": 200,
+      "unit": "MUSD",
+      "period": "2021",
+      "limit": "Reported guidance interval; not probability-weighted forecast."
+    },
+    {
+      "id": "annual.2021.rev.deviation",
+      "type": "calculated",
+      "formula": "actual-midpoint",
+      "operands": {
+        "actual": 271.878,
+        "midpoint": 200
+      },
+      "result": 71.87799999999999,
+      "unit": "MUSD",
+      "period": "2021",
+      "limit": "Reported basis; scope and definition may differ."
+    },
+    {
+      "id": "annual.2021.rev.relative_deviation",
+      "type": "calculated",
+      "formula": "100*(actual-midpoint)/abs(midpoint)",
+      "operands": {
+        "actual": 271.878,
+        "midpoint": 200
+      },
+      "result": 35.93899999999999,
+      "unit": "percent",
+      "period": "2021",
+      "limit": "Signed improvement relative to absolute midpoint; not growth, including negative EBITDA."
+    },
+    {
+      "id": "annual.2021.adj.midpoint",
+      "type": "calculated",
+      "formula": "(low+high)/2",
+      "operands": {
+        "low": -45,
+        "high": -35
+      },
+      "result": -40,
+      "unit": "MUSD",
+      "period": "2021",
+      "limit": "Reported guidance interval; not probability-weighted forecast."
+    },
+    {
+      "id": "annual.2021.adj.deviation",
+      "type": "calculated",
+      "formula": "actual-midpoint",
+      "operands": {
+        "actual": -30.079,
+        "midpoint": -40
+      },
+      "result": 9.921,
+      "unit": "MUSD",
+      "period": "2021",
+      "limit": "Reported basis; scope and definition may differ."
+    },
+    {
+      "id": "annual.2021.adj.relative_deviation",
+      "type": "calculated",
+      "formula": "100*(actual-midpoint)/abs(midpoint)",
+      "operands": {
+        "actual": -30.079,
+        "midpoint": -40
+      },
+      "result": 24.8025,
+      "unit": "percent",
+      "period": "2021",
+      "limit": "Signed improvement relative to absolute midpoint; not growth, including negative EBITDA."
+    },
+    {
+      "id": "annual.2022.rev.midpoint",
+      "type": "calculated",
+      "formula": "(low+high)/2",
+      "operands": {
+        "low": 365,
+        "high": 380
+      },
+      "result": 372.5,
+      "unit": "MUSD",
+      "period": "2022",
+      "limit": "Reported guidance interval; not probability-weighted forecast."
+    },
+    {
+      "id": "annual.2022.rev.deviation",
+      "type": "calculated",
+      "formula": "actual-midpoint",
+      "operands": {
+        "actual": 526.916,
+        "midpoint": 372.5
+      },
+      "result": 154.41600000000005,
+      "unit": "MUSD",
+      "period": "2022",
+      "limit": "Reported basis; scope and definition may differ."
+    },
+    {
+      "id": "annual.2022.rev.relative_deviation",
+      "type": "calculated",
+      "formula": "100*(actual-midpoint)/abs(midpoint)",
+      "operands": {
+        "actual": 526.916,
+        "midpoint": 372.5
+      },
+      "result": 41.45395973154364,
+      "unit": "percent",
+      "period": "2022",
+      "limit": "Signed improvement relative to absolute midpoint; not growth, including negative EBITDA."
+    },
+    {
+      "id": "annual.2022.adj.midpoint",
+      "type": "calculated",
+      "formula": "(low+high)/2",
+      "operands": {
+        "low": -30,
+        "high": -20
+      },
+      "result": -25,
+      "unit": "MUSD",
+      "period": "2022",
+      "limit": "Reported guidance interval; not probability-weighted forecast."
+    },
+    {
+      "id": "annual.2022.adj.deviation",
+      "type": "calculated",
+      "formula": "actual-midpoint",
+      "operands": {
+        "actual": -15.779,
+        "midpoint": -25
+      },
+      "result": 9.221,
+      "unit": "MUSD",
+      "period": "2022",
+      "limit": "Reported basis; scope and definition may differ."
+    },
+    {
+      "id": "annual.2022.adj.relative_deviation",
+      "type": "calculated",
+      "formula": "100*(actual-midpoint)/abs(midpoint)",
+      "operands": {
+        "actual": -15.779,
+        "midpoint": -25
+      },
+      "result": 36.884,
+      "unit": "percent",
+      "period": "2022",
+      "limit": "Signed improvement relative to absolute midpoint; not growth, including negative EBITDA."
+    },
+    {
+      "id": "annual.2023.rev.midpoint",
+      "type": "calculated",
+      "formula": "(low+high)/2",
+      "operands": {
+        "low": 735,
+        "high": 755
+      },
+      "result": 745,
+      "unit": "MUSD",
+      "period": "2023",
+      "limit": "Reported guidance interval; not probability-weighted forecast."
+    },
+    {
+      "id": "annual.2023.rev.deviation",
+      "type": "calculated",
+      "formula": "actual-midpoint",
+      "operands": {
+        "actual": 872,
+        "midpoint": 745
+      },
+      "result": 127,
+      "unit": "MUSD",
+      "period": "2023",
+      "limit": "Reported basis; scope and definition may differ."
+    },
+    {
+      "id": "annual.2023.rev.relative_deviation",
+      "type": "calculated",
+      "formula": "100*(actual-midpoint)/abs(midpoint)",
+      "operands": {
+        "actual": 872,
+        "midpoint": 745
+      },
+      "result": 17.046979865771814,
+      "unit": "percent",
+      "period": "2023",
+      "limit": "Signed improvement relative to absolute midpoint; not growth, including negative EBITDA."
+    },
+    {
+      "id": "annual.2023.adj.midpoint",
+      "type": "calculated",
+      "formula": "(low+high)/2",
+      "operands": {
+        "low": 20,
+        "high": 30
+      },
+      "result": 25,
+      "unit": "MUSD",
+      "period": "2023",
+      "limit": "Reported guidance interval; not probability-weighted forecast."
+    },
+    {
+      "id": "annual.2023.adj.deviation",
+      "type": "calculated",
+      "formula": "actual-midpoint",
+      "operands": {
+        "actual": 49.515,
+        "midpoint": 25
+      },
+      "result": 24.515,
+      "unit": "MUSD",
+      "period": "2023",
+      "limit": "Reported basis; scope and definition may differ."
+    },
+    {
+      "id": "annual.2023.adj.relative_deviation",
+      "type": "calculated",
+      "formula": "100*(actual-midpoint)/abs(midpoint)",
+      "operands": {
+        "actual": 49.515,
+        "midpoint": 25
+      },
+      "result": 98.06,
+      "unit": "percent",
+      "period": "2023",
+      "limit": "Signed improvement relative to absolute midpoint; not growth, including negative EBITDA."
+    },
+    {
+      "id": "annual.2024.rev.midpoint",
+      "type": "calculated",
+      "formula": "(low+high)/2",
+      "operands": {
+        "low": 1170,
+        "high": 1200
+      },
+      "result": 1185,
+      "unit": "MUSD",
+      "period": "2024",
+      "limit": "Reported guidance interval; not probability-weighted forecast."
+    },
+    {
+      "id": "annual.2024.rev.deviation",
+      "type": "calculated",
+      "formula": "actual-midpoint",
+      "operands": {
+        "actual": 1476.514,
+        "midpoint": 1185
+      },
+      "result": 291.5139999999999,
+      "unit": "MUSD",
+      "period": "2024",
+      "limit": "Reported basis; scope and definition may differ."
+    },
+    {
+      "id": "annual.2024.rev.relative_deviation",
+      "type": "calculated",
+      "formula": "100*(actual-midpoint)/abs(midpoint)",
+      "operands": {
+        "actual": 1476.514,
+        "midpoint": 1185
+      },
+      "result": 24.60033755274261,
+      "unit": "percent",
+      "period": "2024",
+      "limit": "Signed improvement relative to absolute midpoint; not growth, including negative EBITDA."
+    },
+    {
+      "id": "annual.2024.adj.midpoint",
+      "type": "calculated",
+      "formula": "(low+high)/2",
+      "operands": {
+        "low": 100,
+        "high": 120
+      },
+      "result": 110,
+      "unit": "MUSD",
+      "period": "2024",
+      "limit": "Reported guidance interval; not probability-weighted forecast."
+    },
+    {
+      "id": "annual.2024.adj.deviation",
+      "type": "calculated",
+      "formula": "actual-midpoint",
+      "operands": {
+        "actual": 176.873,
+        "midpoint": 110
+      },
+      "result": 66.87299999999999,
+      "unit": "MUSD",
+      "period": "2024",
+      "limit": "Reported basis; scope and definition may differ."
+    },
+    {
+      "id": "annual.2024.adj.relative_deviation",
+      "type": "calculated",
+      "formula": "100*(actual-midpoint)/abs(midpoint)",
+      "operands": {
+        "actual": 176.873,
+        "midpoint": 110
+      },
+      "result": 60.79363636363636,
+      "unit": "percent",
+      "period": "2024",
+      "limit": "Signed improvement relative to absolute midpoint; not growth, including negative EBITDA."
+    },
+    {
+      "id": "annual.2025.rev.midpoint",
+      "type": "calculated",
+      "formula": "(low+high)/2",
+      "operands": {
+        "low": 2300,
+        "high": 2400
+      },
+      "result": 2350,
+      "unit": "MUSD",
+      "period": "2025",
+      "limit": "Reported guidance interval; not probability-weighted forecast."
+    },
+    {
+      "id": "annual.2025.rev.deviation",
+      "type": "calculated",
+      "formula": "actual-midpoint",
+      "operands": {
+        "actual": 2347.637,
+        "midpoint": 2350
+      },
+      "result": -2.362999999999829,
+      "unit": "MUSD",
+      "period": "2025",
+      "limit": "Reported basis; scope and definition may differ."
+    },
+    {
+      "id": "annual.2025.rev.relative_deviation",
+      "type": "calculated",
+      "formula": "100*(actual-midpoint)/abs(midpoint)",
+      "operands": {
+        "actual": 2347.637,
+        "midpoint": 2350
+      },
+      "result": -0.10055319148935443,
+      "unit": "percent",
+      "period": "2025",
+      "limit": "Signed improvement relative to absolute midpoint; not growth, including negative EBITDA."
+    },
+    {
+      "id": "annual.2025.adj.midpoint",
+      "type": "calculated",
+      "formula": "(low+high)/2",
+      "operands": {
+        "low": 270,
+        "high": 320
+      },
+      "result": 295,
+      "unit": "MUSD",
+      "period": "2025",
+      "limit": "Reported guidance interval; not probability-weighted forecast."
+    },
+    {
+      "id": "annual.2025.adj.deviation",
+      "type": "calculated",
+      "formula": "actual-midpoint",
+      "operands": {
+        "actual": 317.984,
+        "midpoint": 295
+      },
+      "result": 22.98399999999998,
+      "unit": "MUSD",
+      "period": "2025",
+      "limit": "Reported basis; scope and definition may differ."
+    },
+    {
+      "id": "annual.2025.adj.relative_deviation",
+      "type": "calculated",
+      "formula": "100*(actual-midpoint)/abs(midpoint)",
+      "operands": {
+        "actual": 317.984,
+        "midpoint": 295
+      },
+      "result": 7.791186440677959,
+      "unit": "percent",
+      "period": "2025",
+      "limit": "Signed improvement relative to absolute midpoint; not growth, including negative EBITDA."
+    },
+    {
+      "id": "quarter.2026Q1.rev.midpoint",
+      "type": "calculated",
+      "formula": "(low+high)/2",
+      "operands": {
+        "low": 600,
+        "high": 625
+      },
+      "result": 612.5,
+      "unit": "MUSD",
+      "period": "2026Q1",
+      "limit": "Reported guidance interval; not probability-weighted forecast."
+    },
+    {
+      "id": "quarter.2026Q1.rev.deviation",
+      "type": "calculated",
+      "formula": "actual-midpoint",
+      "operands": {
+        "actual": 608.104,
+        "midpoint": 612.5
+      },
+      "result": -4.395999999999958,
+      "unit": "MUSD",
+      "period": "2026Q1",
+      "limit": "Reported basis; scope and definition may differ."
+    },
+    {
+      "id": "quarter.2026Q1.rev.relative_deviation",
+      "type": "calculated",
+      "formula": "100*(actual-midpoint)/abs(midpoint)",
+      "operands": {
+        "actual": 608.104,
+        "midpoint": 612.5
+      },
+      "result": -0.7177142857142789,
+      "unit": "percent",
+      "period": "2026Q1",
+      "limit": "Signed improvement relative to absolute midpoint; not growth, including negative EBITDA."
+    },
+    {
+      "id": "quarter.2026Q1.adj.midpoint",
+      "type": "calculated",
+      "formula": "(low+high)/2",
+      "operands": {
+        "low": 35,
+        "high": 55
+      },
+      "result": 45,
+      "unit": "MUSD",
+      "period": "2026Q1",
+      "limit": "Reported guidance interval; not probability-weighted forecast."
+    },
+    {
+      "id": "quarter.2026Q1.adj.deviation",
+      "type": "calculated",
+      "formula": "actual-midpoint",
+      "operands": {
+        "actual": 44.28,
+        "midpoint": 45
+      },
+      "result": -0.7199999999999989,
+      "unit": "MUSD",
+      "period": "2026Q1",
+      "limit": "Reported basis; scope and definition may differ."
+    },
+    {
+      "id": "quarter.2026Q1.adj.relative_deviation",
+      "type": "calculated",
+      "formula": "100*(actual-midpoint)/abs(midpoint)",
+      "operands": {
+        "actual": 44.28,
+        "midpoint": 45
+      },
+      "result": -1.5999999999999974,
+      "unit": "percent",
+      "period": "2026Q1",
+      "limit": "Signed improvement relative to absolute midpoint; not growth, including negative EBITDA."
+    },
+    {
+      "id": "quarter.2026Q2.rev.midpoint",
+      "type": "calculated",
+      "formula": "(low+high)/2",
+      "operands": {
+        "low": 680,
+        "high": 700
+      },
+      "result": 690,
+      "unit": "MUSD",
+      "period": "2026Q2",
+      "limit": "Reported guidance interval; not probability-weighted forecast."
+    },
+    {
+      "id": "quarter.2026Q2.rev.deviation",
+      "type": "calculated",
+      "formula": "actual-midpoint",
+      "operands": {
+        "actual": 753.214,
+        "midpoint": 690
+      },
+      "result": 63.214000000000055,
+      "unit": "MUSD",
+      "period": "2026Q2",
+      "limit": "Reported basis; scope and definition may differ."
+    },
+    {
+      "id": "quarter.2026Q2.rev.relative_deviation",
+      "type": "calculated",
+      "formula": "100*(actual-midpoint)/abs(midpoint)",
+      "operands": {
+        "actual": 753.214,
+        "midpoint": 690
+      },
+      "result": 9.161449275362326,
+      "unit": "percent",
+      "period": "2026Q2",
+      "limit": "Signed improvement relative to absolute midpoint; not growth, including negative EBITDA."
+    },
+    {
+      "id": "quarter.2026Q2.adj.midpoint",
+      "type": "calculated",
+      "formula": "(low+high)/2",
+      "operands": {
+        "low": 35,
+        "high": 55
+      },
+      "result": 45,
+      "unit": "MUSD",
+      "period": "2026Q2",
+      "limit": "Reported guidance interval; not probability-weighted forecast."
+    },
+    {
+      "id": "quarter.2026Q2.adj.deviation",
+      "type": "calculated",
+      "formula": "actual-midpoint",
+      "operands": {
+        "actual": 60.323,
+        "midpoint": 45
+      },
+      "result": 15.323,
+      "unit": "MUSD",
+      "period": "2026Q2",
+      "limit": "Reported basis; scope and definition may differ."
+    },
+    {
+      "id": "quarter.2026Q2.adj.relative_deviation",
+      "type": "calculated",
+      "formula": "100*(actual-midpoint)/abs(midpoint)",
+      "operands": {
+        "actual": 60.323,
+        "midpoint": 45
+      },
+      "result": 34.05111111111111,
+      "unit": "percent",
+      "period": "2026Q2",
+      "limit": "Signed improvement relative to absolute midpoint; not growth, including negative EBITDA."
+    },
+    {
+      "id": "quarter.2026Q3.rev.midpoint",
+      "type": "calculated",
+      "formula": "(low+high)/2",
+      "operands": {
+        "low": 880,
+        "high": 900
+      },
+      "result": 890,
+      "unit": "MUSD",
+      "period": "2026Q3",
+      "limit": "Reported guidance interval; not probability-weighted forecast."
+    },
+    {
+      "id": "quarter.2026Q3.rev.deviation",
+      "type": "calculated",
+      "formula": "actual-midpoint",
+      "operands": {
+        "actual": 890.373,
+        "midpoint": 890
+      },
+      "result": 0.3730000000000473,
+      "unit": "MUSD",
+      "period": "2026Q3",
+      "limit": "Reported basis; scope and definition may differ."
+    },
+    {
+      "id": "quarter.2026Q3.rev.relative_deviation",
+      "type": "calculated",
+      "formula": "100*(actual-midpoint)/abs(midpoint)",
+      "operands": {
+        "actual": 890.373,
+        "midpoint": 890
+      },
+      "result": 0.04191011235955588,
+      "unit": "percent",
+      "period": "2026Q3",
+      "limit": "Signed improvement relative to absolute midpoint; not growth, including negative EBITDA."
+    },
+    {
+      "id": "quarter.2026Q3.adj.midpoint",
+      "type": "calculated",
+      "formula": "(low+high)/2",
+      "operands": {
+        "low": 75,
+        "high": 95
+      },
+      "result": 85,
+      "unit": "MUSD",
+      "period": "2026Q3",
+      "limit": "Reported guidance interval; not probability-weighted forecast."
+    },
+    {
+      "id": "quarter.2026Q3.adj.deviation",
+      "type": "calculated",
+      "formula": "actual-midpoint",
+      "operands": {
+        "actual": 82.388,
+        "midpoint": 85
+      },
+      "result": -2.6119999999999948,
+      "unit": "MUSD",
+      "period": "2026Q3",
+      "limit": "Reported basis; scope and definition may differ."
+    },
+    {
+      "id": "quarter.2026Q3.adj.relative_deviation",
+      "type": "calculated",
+      "formula": "100*(actual-midpoint)/abs(midpoint)",
+      "operands": {
+        "actual": 82.388,
+        "midpoint": 85
+      },
+      "result": -3.0729411764705823,
+      "unit": "percent",
+      "period": "2026Q3",
+      "limit": "Signed improvement relative to absolute midpoint; not growth, including negative EBITDA."
+    },
+    {
+      "id": "guidance.2026-02-23.rev_mid",
+      "type": "calculated",
+      "formula": "(low+high)/2",
+      "operands": {
+        "low": 2700,
+        "high": 2900
+      },
+      "result": 2800,
+      "unit": "MUSD",
+      "period": "FY2026",
+      "limit": "Guidance, not realized."
+    },
+    {
+      "id": "guidance.2026-02-23.adj_mid",
+      "type": "calculated",
+      "formula": "(low+high)/2",
+      "operands": {
+        "low": 300,
+        "high": 375
+      },
+      "result": 337.5,
+      "unit": "MUSD",
+      "period": "FY2026",
+      "limit": "Reported non-GAAP guidance."
+    },
+    {
+      "id": "guidance.2026-02-23.margin",
+      "type": "calculated",
+      "formula": "100*adj_mid/rev_mid",
+      "operands": {
+        "adj_mid": 337.5,
+        "rev_mid": 2800
+      },
+      "result": 12.053571428571429,
+      "unit": "percent",
+      "period": "FY2026",
+      "limit": "Ratio of independently computed interval midpoints, not issuer guarantee."
+    },
+    {
+      "id": "guidance.2026-05-11.rev_mid",
+      "type": "calculated",
+      "formula": "(low+high)/2",
+      "operands": {
+        "low": 2800,
+        "high": 3000
+      },
+      "result": 2900,
+      "unit": "MUSD",
+      "period": "FY2026",
+      "limit": "Guidance, not realized."
+    },
+    {
+      "id": "guidance.2026-05-11.adj_mid",
+      "type": "calculated",
+      "formula": "(low+high)/2",
+      "operands": {
+        "low": 275,
+        "high": 350
+      },
+      "result": 312.5,
+      "unit": "MUSD",
+      "period": "FY2026",
+      "limit": "Reported non-GAAP guidance."
+    },
+    {
+      "id": "guidance.2026-05-11.margin",
+      "type": "calculated",
+      "formula": "100*adj_mid/rev_mid",
+      "operands": {
+        "adj_mid": 312.5,
+        "rev_mid": 2900
+      },
+      "result": 10.775862068965518,
+      "unit": "percent",
+      "period": "FY2026",
+      "limit": "Ratio of independently computed interval midpoints, not issuer guarantee."
+    },
+    {
+      "id": "guidance.2026-08-10.rev_mid",
+      "type": "calculated",
+      "formula": "(low+high)/2",
+      "operands": {
+        "low": 3100,
+        "high": 3300
+      },
+      "result": 3200,
+      "unit": "MUSD",
+      "period": "FY2026",
+      "limit": "Guidance, not realized."
+    },
+    {
+      "id": "guidance.2026-08-10.adj_mid",
+      "type": "calculated",
+      "formula": "(low+high)/2",
+      "operands": {
+        "low": 275,
+        "high": 325
+      },
+      "result": 300,
+      "unit": "MUSD",
+      "period": "FY2026",
+      "limit": "Reported non-GAAP guidance."
+    },
+    {
+      "id": "guidance.2026-08-10.margin",
+      "type": "calculated",
+      "formula": "100*adj_mid/rev_mid",
+      "operands": {
+        "adj_mid": 300,
+        "rev_mid": 3200
+      },
+      "result": 9.375,
+      "unit": "percent",
+      "period": "FY2026",
+      "limit": "Ratio of independently computed interval midpoints, not issuer guarantee."
+    },
+    {
+      "id": "guidance.2026-11-09.rev_mid",
+      "type": "calculated",
+      "formula": "(low+high)/2",
+      "operands": {
+        "low": 3130,
+        "high": 3150
+      },
+      "result": 3140,
+      "unit": "MUSD",
+      "period": "FY2026",
+      "limit": "Guidance, not realized."
+    },
+    {
+      "id": "guidance.2026-11-09.adj_mid",
+      "type": "calculated",
+      "formula": "(low+high)/2",
+      "operands": {
+        "low": 257,
+        "high": 277
+      },
+      "result": 267,
+      "unit": "MUSD",
+      "period": "FY2026",
+      "limit": "Reported non-GAAP guidance."
+    },
+    {
+      "id": "guidance.2026-11-09.margin",
+      "type": "calculated",
+      "formula": "100*adj_mid/rev_mid",
+      "operands": {
+        "adj_mid": 267,
+        "rev_mid": 3140
+      },
+      "result": 8.503184713375797,
+      "unit": "percent",
+      "period": "FY2026",
+      "limit": "Ratio of independently computed interval midpoints, not issuer guarantee."
+    },
+    {
+      "id": "guidance.revision_rev",
+      "type": "calculated",
+      "formula": "100*(last/first-1)",
+      "operands": {
+        "first": 2800,
+        "last": 3140
+      },
+      "result": 12.142857142857144,
+      "unit": "percent",
+      "period": "Feb to Nov 2026",
+      "limit": "Changes in scope, product mix and non-GAAP definitions; not organic performance or realized miss."
+    },
+    {
+      "id": "guidance.revision_adj",
+      "type": "calculated",
+      "formula": "100*(last/first-1)",
+      "operands": {
+        "first": 337.5,
+        "last": 267
+      },
+      "result": -20.88888888888889,
+      "unit": "percent",
+      "period": "Feb to Nov 2026",
+      "limit": "Changes in scope, product mix and non-GAAP definitions; not organic performance or realized miss."
+    },
+    {
+      "id": "target.rev_growth_required",
+      "type": "calculated",
+      "formula": "100*((target/base)^(1/years)-1)",
+      "operands": {
+        "target": 6500,
+        "base": 3140,
+        "years": 4
+      },
+      "result": 19.94880541763049,
+      "unit": "percent annualized",
+      "period": "FY2026 guidance midpoint to FY2030 floor",
+      "limit": "Mathematical hurdle, not projected growth."
+    },
+    {
+      "id": "target.rev_increment",
+      "type": "calculated",
+      "formula": "target-base",
+      "operands": {
+        "target": 6500,
+        "base": 3140
+      },
+      "result": 3360,
+      "unit": "MUSD",
+      "period": "FY2026–2030",
+      "limit": "Increment needed at floor, not forecast."
+    },
+    {
+      "id": "target.adj_growth_required",
+      "type": "calculated",
+      "formula": "100*((target/base)^(1/years)-1)",
+      "operands": {
+        "target": 1300,
+        "base": 267,
+        "years": 4
+      },
+      "result": 48.544994742852964,
+      "unit": "percent annualized",
+      "period": "FY2026 guidance midpoint to FY2030 floor",
+      "limit": "Mathematical hurdle, not projected growth."
+    },
+    {
+      "id": "target.adj_increment",
+      "type": "calculated",
+      "formula": "target-base",
+      "operands": {
+        "target": 1300,
+        "base": 267
+      },
+      "result": 1033,
+      "unit": "MUSD",
+      "period": "FY2026–2030",
+      "limit": "Increment needed at floor, not forecast."
+    },
+    {
+      "id": "target.margin_at_both_floors",
+      "type": "calculated",
+      "formula": "100*adj_floor/rev_floor",
+      "operands": {
+        "adj_floor": 1300,
+        "rev_floor": 6500
+      },
+      "result": 20,
+      "unit": "percent",
+      "period": "FY2030",
+      "limit": "Margin if BOTH floors are reached exactly; not a mathematical minimum margin when revenue exceeds floor."
+    },
+    {
+      "id": "target.margin_expansion_pp",
+      "type": "calculated",
+      "formula": "margin_at_both_floors-base_margin",
+      "operands": {
+        "margin_at_both_floors": 20,
+        "base_margin": 8.503184713375797
+      },
+      "result": 11.496815286624203,
+      "unit": "percentage points",
+      "period": "FY2026–2030",
+      "limit": "Conditional diagnostic."
+    },
+    {
+      "id": "target.incremental_adj_margin",
+      "type": "calculated",
+      "formula": "100*(target_adj-base_adj)/(target_rev-base_rev)",
+      "operands": {
+        "target_adj": 1300,
+        "base_adj": 267,
+        "target_rev": 6500,
+        "base_rev": 3140
+      },
+      "result": 30.74404761904762,
+      "unit": "percent",
+      "period": "FY2026–2030",
+      "limit": "Incremental non-GAAP margin across consolidated endpoints; not product margin or causal return."
+    },
+    {
+      "id": "prior_plan.2024_rev_above_floor",
+      "type": "calculated",
+      "formula": "100*(actual/target-1)",
+      "operands": {
+        "actual": 1476.514,
+        "target": 1200
+      },
+      "result": 23.042833333333324,
+      "unit": "percent",
+      "period": "FY2024 vs FY2025 targets",
+      "limit": "Old plan attained one fiscal year ahead on reported consolidated basis; not proof of new plan."
+    },
+    {
+      "id": "prior_plan.2024_adj_above_floor",
+      "type": "calculated",
+      "formula": "100*(actual/target-1)",
+      "operands": {
+        "actual": 176.873,
+        "target": 100
+      },
+      "result": 76.87299999999999,
+      "unit": "percent",
+      "period": "FY2024 vs FY2025 targets",
+      "limit": "Old plan attained one fiscal year ahead on reported consolidated basis; not proof of new plan."
+    },
+    {
+      "id": "FY2025.simple_adj_proxy",
+      "type": "calculated",
+      "formula": "EBIT+D&A+expensed_SBC",
+      "operands": {
+        "EBIT": 105.613,
+        "DA": 54.502,
+        "SBC": 135.244
+      },
+      "result": 295.35900000000004,
+      "unit": "MUSD",
+      "period": "FY2025",
+      "limit": "Diagnostic only: excludes all other issuer adjustments."
+    },
+    {
+      "id": "FY2025.remaining_adjustment_bridge",
+      "type": "calculated",
+      "formula": "reported_adj_EBITDA-simple_proxy",
+      "operands": {
+        "reported_adj": 317.984,
+        "simple_proxy": 295.35900000000004
+      },
+      "result": 22.624999999999943,
+      "unit": "MUSD",
+      "period": "FY2025",
+      "limit": "Residual of all other adjustments and non-operating/classification differences; not all recurring or discretionary."
+    },
+    {
+      "id": "M9_2026.simple_adj_proxy",
+      "type": "calculated",
+      "formula": "EBIT+D&A+expensed_SBC",
+      "operands": {
+        "EBIT": -241.661,
+        "DA": 89.64,
+        "SBC": 143.455
+      },
+      "result": -8.566000000000003,
+      "unit": "MUSD",
+      "period": "M9_2026",
+      "limit": "Diagnostic only: excludes all other issuer adjustments."
+    },
+    {
+      "id": "M9_2026.remaining_adjustment_bridge",
+      "type": "calculated",
+      "formula": "reported_adj_EBITDA-simple_proxy",
+      "operands": {
+        "reported_adj": 186.991,
+        "simple_proxy": -8.566000000000003
+      },
+      "result": 195.55700000000002,
+      "unit": "MUSD",
+      "period": "M9_2026",
+      "limit": "Residual of all other adjustments and non-operating/classification differences; not all recurring or discretionary."
+    },
+    {
+      "id": "2026Q3.fx_only_old_definition_proxy",
+      "type": "calculated",
+      "formula": "reported_adj_EBITDA-FX_adjustment",
+      "operands": {
+        "reported_adj": 82.388,
+        "FX_adjustment": 4.064
+      },
+      "result": 78.32400000000001,
+      "unit": "MUSD",
+      "period": "Q3 2026",
+      "limit": "Removing FX adjustment only; not full reconciliation to earlier definition."
+    },
+    {
+      "id": "Q4.rev_implied_low",
+      "type": "calculated",
+      "formula": "FY_low-9M_actual",
+      "operands": {
+        "FY_low": 3130,
+        "M9_actual": 2251.691
+      },
+      "result": 878.3090000000002,
+      "unit": "MUSD",
+      "period": "Q4 2026",
+      "limit": "Implied by FY guidance, rounding may differ from separately issued quarterly guidance."
+    },
+    {
+      "id": "Q4.rev_implied_high",
+      "type": "calculated",
+      "formula": "FY_high-9M_actual",
+      "operands": {
+        "FY_high": 3150,
+        "M9_actual": 2251.691
+      },
+      "result": 898.3090000000002,
+      "unit": "MUSD",
+      "period": "Q4 2026",
+      "limit": "Same basis."
+    },
+    {
+      "id": "Q4.adj_implied_low",
+      "type": "calculated",
+      "formula": "FY_low-9M_actual",
+      "operands": {
+        "FY_low": 257,
+        "M9_actual": 186.991
+      },
+      "result": 70.00899999999999,
+      "unit": "MUSD",
+      "period": "Q4 2026",
+      "limit": "Implied by FY guidance, rounding may differ from separately issued quarterly guidance."
+    },
+    {
+      "id": "Q4.adj_implied_high",
+      "type": "calculated",
+      "formula": "FY_high-9M_actual",
+      "operands": {
+        "FY_high": 277,
+        "M9_actual": 186.991
+      },
+      "result": 90.00899999999999,
+      "unit": "MUSD",
+      "period": "Q4 2026",
+      "limit": "Same basis."
+    },
+    {
+      "id": "model2030.Bear.revenue",
+      "type": "calculated",
+      "formula": "base2026*product(1+annual_growth)",
+      "operands": {
+        "base2026": 3130,
+        "annual_growth": [
+          0.06,
+          0.04,
+          0.03,
+          0.03
+        ]
+      },
+      "result": 3660.6481808000003,
+      "unit": "MUSD",
+      "period": "FY2030",
+      "limit": "Frozen QA11 scenario, not management target."
+    },
+    {
+      "id": "model2030.Bear.EBIT",
+      "type": "calculated",
+      "formula": "revenue*ebit_margin",
+      "operands": {
+        "revenue": 3660.6481808000003,
+        "ebit_margin": 0.03
+      },
+      "result": 109.81944542400001,
+      "unit": "MUSD",
+      "period": "FY2030",
+      "limit": "Frozen QA11 EBIT includes expensed SBC; no 2030 extra Bear adjustment."
+    },
+    {
+      "id": "model2030.Bear.expensed_SBC",
+      "type": "calculated",
+      "formula": "revenue*sbc_ratio",
+      "operands": {
+        "revenue": 3660.6481808000003,
+        "sbc_ratio": 0.06
+      },
+      "result": 219.63889084800002,
+      "unit": "MUSD",
+      "period": "FY2030",
+      "limit": "Frozen model expensed SBC only, not capitalized."
+    },
+    {
+      "id": "model2030.Bear.simple_adj_proxy",
+      "type": "calculated",
+      "formula": "EBIT+D&A+expensed_SBC",
+      "operands": {
+        "EBIT": 109.81944542400001,
+        "DA": 116.799205,
+        "SBC": 219.63889084800002
+      },
+      "result": 446.257541272,
+      "unit": "MUSD",
+      "period": "FY2030",
+      "limit": "Incomplete adjusted EBITDA proxy, not issuer guidance measure, not comparable to actual adjusted EBITDA without full bridge."
+    },
+    {
+      "id": "model2030.Bear.revenue_vs_target",
+      "type": "calculated",
+      "formula": "100*(revenue/rev_floor-1)",
+      "operands": {
+        "revenue": 3660.6481808000003,
+        "rev_floor": 6500
+      },
+      "result": -43.682335679999994,
+      "unit": "percent",
+      "period": "FY2030",
+      "limit": "Difference versus management revenue floor."
+    },
+    {
+      "id": "model2030.Bear.remaining_adjustments_to_adj_target",
+      "type": "calculated",
+      "formula": "adj_floor-simple_proxy",
+      "operands": {
+        "adj_floor": 1300,
+        "simple_proxy": 446.257541272
+      },
+      "result": 853.742458728,
+      "unit": "MUSD",
+      "period": "FY2030",
+      "limit": "Diagnostic difference, not a required accounting adjustment or forecast; no extra adjustment inserted in QA11."
+    },
+    {
+      "id": "model2030.Base.revenue",
+      "type": "calculated",
+      "formula": "base2026*product(1+annual_growth)",
+      "operands": {
+        "base2026": 3140,
+        "annual_growth": [
+          0.18,
+          0.16,
+          0.14,
+          0.12
+        ]
+      },
+      "result": 5487.7272576000005,
+      "unit": "MUSD",
+      "period": "FY2030",
+      "limit": "Frozen QA11 scenario, not management target."
+    },
+    {
+      "id": "model2030.Base.EBIT",
+      "type": "calculated",
+      "formula": "revenue*ebit_margin",
+      "operands": {
+        "revenue": 5487.7272576000005,
+        "ebit_margin": 0.06
+      },
+      "result": 329.26363545600003,
+      "unit": "MUSD",
+      "period": "FY2030",
+      "limit": "Frozen QA11 EBIT includes expensed SBC; no 2030 extra Bear adjustment."
+    },
+    {
+      "id": "model2030.Base.expensed_SBC",
+      "type": "calculated",
+      "formula": "revenue*sbc_ratio",
+      "operands": {
+        "revenue": 5487.7272576000005,
+        "sbc_ratio": 0.045
+      },
+      "result": 246.947726592,
+      "unit": "MUSD",
+      "period": "FY2030",
+      "limit": "Frozen model expensed SBC only, not capitalized."
+    },
+    {
+      "id": "model2030.Base.simple_adj_proxy",
+      "type": "calculated",
+      "formula": "EBIT+D&A+expensed_SBC",
+      "operands": {
+        "EBIT": 329.26363545600003,
+        "DA": 162.476181,
+        "SBC": 246.947726592
+      },
+      "result": 738.6875430480001,
+      "unit": "MUSD",
+      "period": "FY2030",
+      "limit": "Incomplete adjusted EBITDA proxy, not issuer guidance measure, not comparable to actual adjusted EBITDA without full bridge."
+    },
+    {
+      "id": "model2030.Base.revenue_vs_target",
+      "type": "calculated",
+      "formula": "100*(revenue/rev_floor-1)",
+      "operands": {
+        "revenue": 5487.7272576000005,
+        "rev_floor": 6500
+      },
+      "result": -15.573426806153833,
+      "unit": "percent",
+      "period": "FY2030",
+      "limit": "Difference versus management revenue floor."
+    },
+    {
+      "id": "model2030.Base.remaining_adjustments_to_adj_target",
+      "type": "calculated",
+      "formula": "adj_floor-simple_proxy",
+      "operands": {
+        "adj_floor": 1300,
+        "simple_proxy": 738.6875430480001
+      },
+      "result": 561.3124569519999,
+      "unit": "MUSD",
+      "period": "FY2030",
+      "limit": "Diagnostic difference, not a required accounting adjustment or forecast; no extra adjustment inserted in QA11."
+    },
+    {
+      "id": "model2030.Bull.revenue",
+      "type": "calculated",
+      "formula": "base2026*product(1+annual_growth)",
+      "operands": {
+        "base2026": 3150,
+        "annual_growth": [
+          0.28,
+          0.24,
+          0.22,
+          0.2
+        ]
+      },
+      "result": 7319.53152,
+      "unit": "MUSD",
+      "period": "FY2030",
+      "limit": "Frozen QA11 scenario, not management target."
+    },
+    {
+      "id": "model2030.Bull.EBIT",
+      "type": "calculated",
+      "formula": "revenue*ebit_margin",
+      "operands": {
+        "revenue": 7319.53152,
+        "ebit_margin": 0.1
+      },
+      "result": 731.953152,
+      "unit": "MUSD",
+      "period": "FY2030",
+      "limit": "Frozen QA11 EBIT includes expensed SBC; no 2030 extra Bear adjustment."
+    },
+    {
+      "id": "model2030.Bull.expensed_SBC",
+      "type": "calculated",
+      "formula": "revenue*sbc_ratio",
+      "operands": {
+        "revenue": 7319.53152,
+        "sbc_ratio": 0.035
+      },
+      "result": 256.1836032,
+      "unit": "MUSD",
+      "period": "FY2030",
+      "limit": "Frozen model expensed SBC only, not capitalized."
+    },
+    {
+      "id": "model2030.Bull.simple_adj_proxy",
+      "type": "calculated",
+      "formula": "EBIT+D&A+expensed_SBC",
+      "operands": {
+        "EBIT": 731.953152,
+        "DA": 208.271288,
+        "SBC": 256.1836032
+      },
+      "result": 1196.4080432,
+      "unit": "MUSD",
+      "period": "FY2030",
+      "limit": "Incomplete adjusted EBITDA proxy, not issuer guidance measure, not comparable to actual adjusted EBITDA without full bridge."
+    },
+    {
+      "id": "model2030.Bull.revenue_vs_target",
+      "type": "calculated",
+      "formula": "100*(revenue/rev_floor-1)",
+      "operands": {
+        "revenue": 7319.53152,
+        "rev_floor": 6500
+      },
+      "result": 12.608177230769213,
+      "unit": "percent",
+      "period": "FY2030",
+      "limit": "Difference versus management revenue floor."
+    },
+    {
+      "id": "model2030.Bull.remaining_adjustments_to_adj_target",
+      "type": "calculated",
+      "formula": "adj_floor-simple_proxy",
+      "operands": {
+        "adj_floor": 1300,
+        "simple_proxy": 1196.4080432
+      },
+      "result": 103.59195679999993,
+      "unit": "MUSD",
+      "period": "FY2030",
+      "limit": "Diagnostic difference, not a required accounting adjustment or forecast; no extra adjustment inserted in QA11."
+    }
+  ],
+  "outcomes": [
+    {
+      "kind": "annual",
+      "period": "2021",
+      "rev": "above_upper",
+      "rev_above_mid": true,
+      "adj": "above_upper",
+      "adj_above_mid": true
+    },
+    {
+      "kind": "annual",
+      "period": "2022",
+      "rev": "above_upper",
+      "rev_above_mid": true,
+      "adj": "above_upper",
+      "adj_above_mid": true
+    },
+    {
+      "kind": "annual",
+      "period": "2023",
+      "rev": "above_upper",
+      "rev_above_mid": true,
+      "adj": "above_upper",
+      "adj_above_mid": true
+    },
+    {
+      "kind": "annual",
+      "period": "2024",
+      "rev": "above_upper",
+      "rev_above_mid": true,
+      "adj": "above_upper",
+      "adj_above_mid": true
+    },
+    {
+      "kind": "annual",
+      "period": "2025",
+      "rev": "within",
+      "rev_above_mid": false,
+      "adj": "within",
+      "adj_above_mid": true
+    },
+    {
+      "kind": "quarter",
+      "period": "2026Q1",
+      "rev": "within",
+      "rev_above_mid": false,
+      "adj": "within",
+      "adj_above_mid": false
+    },
+    {
+      "kind": "quarter",
+      "period": "2026Q2",
+      "rev": "above_upper",
+      "rev_above_mid": true,
+      "adj": "above_upper",
+      "adj_above_mid": true
+    },
+    {
+      "kind": "quarter",
+      "period": "2026Q3",
+      "rev": "within",
+      "rev_above_mid": true,
+      "adj": "within",
+      "adj_above_mid": false
+    }
+  ],
+  "counts": {
+    "annual_revenue_above_upper": 4,
+    "annual_ebitda_above_upper": 4,
+    "annual_ebitda_above_midpoint": 5,
+    "annual_n": 5
+  },
+  "checks": {
+    "Q4_rev_ranges_overlap": true,
+    "Q4_adj_ranges_overlap": true,
+    "Bear_rev_reconciles": true,
+    "Bear_EBIT_reconciles": true,
+    "Base_rev_reconciles": true,
+    "Base_EBIT_reconciles": true,
+    "Bull_rev_reconciles": true,
+    "Bull_EBIT_reconciles": true,
+    "annual_ebitda_midpoint_history_matches_candidate": true,
+    "prior_2025_targets_met_in_2024": true,
+    "quarterly_rev_reconciles": true,
+    "quarterly_adj_reconciles": true
+  },
+  "findings": [
+    {
+      "id": "G02-MGMT-2030-01",
+      "severity": "material",
+      "chapters": [
+        "6.6",
+        "7.7",
+        "7.8"
+      ],
+      "finding": "The previous 2025 objectives (announced Feb 2023) were exceeded already in 2024. Five of five annual EBITDA actuals exceeded reference midpoint; four of five above upper bounds for revenue and adjusted EBITDA. This is favorable evidence but not a stable probability estimate: high-growth prior regime, changing perimeter/definitions and short sample. 2025 actuals within original ranges."
+    },
+    {
+      "id": "G02-MGMT-2030-02",
+      "severity": "material",
+      "chapters": [
+        "6.6",
+        "7.8",
+        "8.5"
+      ],
+      "finding": "2026 annual revenue guidance initially rose with changing scope, while adjusted EBITDA midpoint was reduced in each revision. FY remains open. Quarterly forecasts Q1 and Q3 fell within both ranges, Q2 exceeded both but Eucalyptus excluded from guidance. Do not equate reported beat with organic execution. Latest Q4 and annual implied ranges overlap despite rounded endpoints."
+    },
+    {
+      "id": "G02-MGMT-2030-03",
+      "severity": "material",
+      "chapters": [
+        "7.7",
+        "7.8",
+        "8.1",
+        "9.1"
+      ],
+      "finding": "2030 targets were announced May 2025, reaffirmed in 2026 IR communications and included in previously reviewed November presentation. Achieving both floors exactly demands growth of sales and materially faster adjusted EBITDA growth from FY2026 latest midpoint. The 20% ratio is conditional on both floors exactly; no minimum margin guarantee. No standalone earnings or driver-level capital-return proof to validate the recovery."
+    },
+    {
+      "id": "G02-MGMT-2030-04",
+      "severity": "material",
+      "chapters": [
+        "5.3",
+        "6.6",
+        "7.8",
+        "9.1",
+        "10.3"
+      ],
+      "finding": "Adjusted EBITDA definition evolved (payroll taxes on SBC in Q2 2025, restructuring in Q1 2026, FX in Q3 2026). Compare historical reported figures transparently; the GAAP EBIT + D&A + expensed SBC bridge leaves substantial other adjustments in 9M2026. Do not infer normalized cash conversion or GAAP profitability from strategic non-GAAP target."
+    },
+    {
+      "id": "G02-MGMT-2030-05",
+      "severity": "material",
+      "chapters": [
+        "8.5",
+        "9.1",
+        "9.2"
+      ],
+      "finding": "Frozen Bear and Base 2030 sales fall below corporate revenue floor, Bull exceeds it. All three simple adjusted EBITDA proxies are below 1300 MUSD; a full future issuer-definition reconciliation is unavailable. This is a distinction of metrics, not a verified failure of Bull to meet corporate adjusted EBITDA. No scenario recalibration, no new price target."
+    }
+  ],
+  "handoff": [
+    "Integrate guidance revisions, dated source matrix, past long-term target and 2030 hurdle into 6.6/7.7–7.8, after G01 exact-candidate review. Add actual quarterly tracking without forcing constant-perimeter interpretation.",
+    "Monitor quarterly gross margin, GAAP EBIT, CFO/FCF per share, cash financing costs and integration contribution; management's 2030 milestones are a conditional test, not inputs automatically adopted in valuation.",
+    "G03 should distinguish adjusted EBITDA from GAAP EBIT, normalized IDC and FCFF. Do not add a balancing adjustment to force corporate target. No independent gate decision."
+  ],
+  "limitations": [
+    "No independently calibrated probability of hitting 2030 targets or forecast of acquisition contribution. Latest FY2026 guidance is not actual FY result.",
+    "Revised non-GAAP definitions, scope and M&A limit comparability; 2026 quarterly reported adjustments are not constant-definition.",
+    "November PDF confirmation relies on the earlier reviewed archive workpaper, not a fresh PDF review. No fresh SHA256 on IR releases.",
+    "Author work only. G01–G05 remain pending; Markdown/HTML and published edition unchanged."
+  ],
+  "gate": "pending",
+  "report": "unchanged",
+  "valuation": "unchanged",
+  "publication": "unchanged"
+}

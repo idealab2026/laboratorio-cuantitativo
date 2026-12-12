@@ -1,0 +1,54 @@
+{
+  "schema": "midas_sankey_hims_v1",
+  "company": "Hims & Hers",
+  "period": "Q3 2026",
+  "source": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/hims-20260930.htm",
+  "source_locator": "Part I Item 1 Condensed Consolidated Statements of Operations (HTML table 6); Note 2 geographic revenue (table 10); MD&A tables 39 and 42; zero-based archived HTML table indices",
+  "source_unit": "USD thousands",
+  "display_unit": "USD millions",
+  "basis": "GAAP actual; quarterly not annualized",
+  "sources": [
+    {
+      "label": "Estados Unidos",
+      "value": 657089,
+      "prior": 543523
+    },
+    {
+      "label": "Resto del mundo",
+      "value": 233284,
+      "prior": 55453
+    }
+  ],
+  "revenue": 890373,
+  "prior_revenue": 598976,
+  "cogs": 381174,
+  "gross": 509199,
+  "opex": [
+    {
+      "label": "Marketing",
+      "value": 247280,
+      "prior": 232150
+    },
+    {
+      "label": "Operaciones y soporte",
+      "value": 107196,
+      "prior": 76848
+    },
+    {
+      "label": "Tecnología y desarrollo",
+      "value": 69387,
+      "prior": 40577
+    },
+    {
+      "label": "Administración (G&A)",
+      "value": 151482,
+      "prior": 80676
+    }
+  ],
+  "opex_total": 575345,
+  "ebit": -66146,
+  "other_income": 19896,
+  "pretax": -46250,
+  "tax_benefit": 13210,
+  "net": -33040
+}

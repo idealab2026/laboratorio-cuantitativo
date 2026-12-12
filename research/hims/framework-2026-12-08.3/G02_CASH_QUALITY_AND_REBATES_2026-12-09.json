@@ -1,0 +1,675 @@
+{
+  "schema": "midas_g02_cash_quality_workpaper_v1",
+  "ticker": "HIMS",
+  "company": "Hims & Hers Health, Inc.",
+  "as_of_date": "2026-12-09",
+  "last_reported_fy": "2025",
+  "last_reported_quarter": "2026-09-30",
+  "forecast_base_year": 2026,
+  "valuation_horizon": "2031-12-31",
+  "reference_price": {
+    "value": 14.87,
+    "currency": "USD",
+    "date": "2026-12-04",
+    "source": "frozen QA11 reference in HIMS.md"
+  },
+  "canonical_method": "MIDAS IDC; QA11 frozen",
+  "candidate_commit": "43411c6c25a557d269cee79b83c749cf9d697ccc",
+  "candidate_report_blob": "b45706eb4a87fc6f58b94ae3434dcc6aeb6c3898",
+  "scope": "G02 author workpaper; preserve exact report for G01 review. No promotion, gate ratification, revised valuation or publication.",
+  "source": {
+    "id": "Q3-2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/hims-20260930.htm",
+    "form": "10-Q",
+    "period_end": "2026-09-30",
+    "accession": "0001773751-26-000246",
+    "accessed": "2026-12-09",
+    "review": "Official SEC HTML reopened and tables/notes examined; no new whole-file archive hash asserted.",
+    "locators": {
+      "balance": "Part I Item 1 p.1 Condensed Consolidated Balance Sheets",
+      "cashflow": "Part I Item 1 p.5 Condensed Consolidated Statements of Cash Flows",
+      "rpa_rebates": "Note 2 pp.7–8 Receivables, net; MD&A pp.53–55 Liquidity and Capital Resources",
+      "adjusted_ebitda": "MD&A pp.44–45 Adjusted EBITDA reconciliation and definition",
+      "q3_fcf": "MD&A Free Cash Flow reconciliation; investor results release 2026-11-09 cross-check"
+    },
+    "secondary_official_crosscheck": "https://investors.hims.com/news/news-details/2026/Hims--Hers-Health-Inc--Reports-Third-Quarter-2026-Financial-Results/default.aspx"
+  },
+  "units": "USD thousands unless explicitly percent; values from statements exact, Note 2 million amounts rounded to disclosed precision",
+  "inputs": {
+    "balance": {
+      "FY2025": {
+        "receivables": 32149,
+        "inventory": 80128,
+        "payables": 143278,
+        "deferred_revenue": 127160,
+        "accrued_liabilities": 77039,
+        "prepaid_other": 77869,
+        "current_assets": 767638,
+        "current_liabilities": 404431
+      },
+      "Q32026": {
+        "receivables": 427847,
+        "inventory": 107848,
+        "payables": 515690,
+        "deferred_revenue": 144074,
+        "accrued_liabilities": 200100,
+        "prepaid_other": 73186,
+        "current_assets": 1321102,
+        "current_liabilities": 1435947,
+        "cash": 605604,
+        "short_term_afs": 106617,
+        "manufacturer_discount_rebate_receivables_rounded": 345300,
+        "loss_recovery_receivables_rounded": 26000
+      }
+    },
+    "cashflow": {
+      "M9_2025": {
+        "net_income": 107764,
+        "da": 36410,
+        "sbc": 100756,
+        "fv_equity": 0,
+        "fv_liabilities": 7626,
+        "accretion": -1313,
+        "deferred_tax": -9484,
+        "impairment": 531,
+        "debt_amortization": 2790,
+        "noncash_lease": 7905,
+        "noncash_acquisition": 4961,
+        "noncash_restructuring": 0,
+        "noncash_other": -2129,
+        "changes": {
+          "receivables": -16119,
+          "inventory": -40103,
+          "prepaid_other": -38263,
+          "other_long_term_assets": -5,
+          "payables": 76098,
+          "accrued_liabilities": -41146,
+          "deferred_revenue": 43079,
+          "earnout": 0,
+          "deferred_acquisition": 0,
+          "lease_liabilities": -664,
+          "other_long_term_liabilities": 0
+        },
+        "cfo": 238694,
+        "property_capex": 166657,
+        "software_capex": 12053,
+        "revenue": 1729819,
+        "adjusted_ebitda": 251658
+      },
+      "M9_2026": {
+        "net_income": -211445,
+        "da": 89640,
+        "sbc": 143455,
+        "fv_equity": -16167,
+        "fv_liabilities": 18048,
+        "accretion": -190,
+        "deferred_tax": -36124,
+        "impairment": 1148,
+        "debt_amortization": 5989,
+        "noncash_lease": 15857,
+        "noncash_acquisition": 38345,
+        "noncash_restructuring": 28462,
+        "noncash_other": 10106,
+        "changes": {
+          "receivables": -323919,
+          "inventory": -35218,
+          "prepaid_other": 12040,
+          "other_long_term_assets": -25305,
+          "payables": 351189,
+          "accrued_liabilities": 76737,
+          "deferred_revenue": 5195,
+          "earnout": -12058,
+          "deferred_acquisition": -9089,
+          "lease_liabilities": -9405,
+          "other_long_term_liabilities": 1519
+        },
+        "cfo": 118810,
+        "property_capex": 89050,
+        "software_capex": 18947,
+        "revenue": 2251691,
+        "adjusted_ebitda": 186991
+      }
+    },
+    "rpa": {
+      "receivables_sold_rounded": 434500,
+      "net_proceeds_rounded": 433300,
+      "discount_rounded": 1200,
+      "facility_limit": 400000
+    },
+    "q3": {
+      "Q3_2025": {
+        "cfo": 148721,
+        "capex": 69357,
+        "adjusted_ebitda": 78365
+      },
+      "Q3_2026": {
+        "cfo": 65393,
+        "capex": 39419,
+        "adjusted_ebitda": 82388
+      }
+    }
+  },
+  "calculations": [
+    {
+      "id": "FY2025.wc_proxy",
+      "type": "calculated",
+      "formula": "receivables+inventory-payables-deferred_revenue",
+      "operands": {
+        "balance.FY2025.receivables": 32149,
+        "balance.FY2025.inventory": 80128,
+        "balance.FY2025.payables": 143278,
+        "balance.FY2025.deferred_revenue": 127160
+      },
+      "result": -158161,
+      "unit": "USD thousands",
+      "period": "FY2025",
+      "limit": "Same narrow proxy as candidate §5.7; receivables include vendor rebates and other claims, not just customer receivables. Not cash-flow change."
+    },
+    {
+      "id": "FY2025.net_current_assets",
+      "type": "calculated",
+      "formula": "current_assets-current_liabilities",
+      "operands": {
+        "current_assets": 767638,
+        "current_liabilities": 404431
+      },
+      "result": 363207,
+      "unit": "USD thousands",
+      "period": "FY2025",
+      "limit": "Includes financial assets and acquisition obligations; distinct from operating WC."
+    },
+    {
+      "id": "Q32026.wc_proxy",
+      "type": "calculated",
+      "formula": "receivables+inventory-payables-deferred_revenue",
+      "operands": {
+        "balance.Q32026.receivables": 427847,
+        "balance.Q32026.inventory": 107848,
+        "balance.Q32026.payables": 515690,
+        "balance.Q32026.deferred_revenue": 144074
+      },
+      "result": -124069,
+      "unit": "USD thousands",
+      "period": "Q32026",
+      "limit": "Same narrow proxy as candidate §5.7; receivables include vendor rebates and other claims, not just customer receivables. Not cash-flow change."
+    },
+    {
+      "id": "Q32026.net_current_assets",
+      "type": "calculated",
+      "formula": "current_assets-current_liabilities",
+      "operands": {
+        "current_assets": 1321102,
+        "current_liabilities": 1435947
+      },
+      "result": -114845,
+      "unit": "USD thousands",
+      "period": "Q32026",
+      "limit": "Includes financial assets and acquisition obligations; distinct from operating WC."
+    },
+    {
+      "id": "wc_proxy_delta",
+      "type": "calculated",
+      "formula": "Q32026.wc_proxy-FY2025.wc_proxy",
+      "operands": {
+        "Q32026.wc_proxy": -124069,
+        "FY2025.wc_proxy": -158161
+      },
+      "result": 34092,
+      "unit": "USD thousands",
+      "period": "2025-12-31 to 2026-09-30",
+      "limit": "Balance difference includes acquisitions, FX, reclassifications and receivables sales; not organic cash flow."
+    },
+    {
+      "id": "net_current_assets_delta",
+      "type": "calculated",
+      "formula": "Q32026.net_current_assets-FY2025.net_current_assets",
+      "operands": {
+        "Q32026.net_current_assets": -114845,
+        "FY2025.net_current_assets": 363207
+      },
+      "result": -478052,
+      "unit": "USD thousands",
+      "period": "2025-12-31 to 2026-09-30",
+      "limit": "Not equivalent to operating WC."
+    },
+    {
+      "id": "M9_2025.pre_changes_cfo",
+      "type": "calculated",
+      "formula": "sum(net_income and signed reconciliation adjustments before changes in operating assets/liabilities)",
+      "operands": {
+        "cashflow.M9_2025.net_income": 107764,
+        "cashflow.M9_2025.da": 36410,
+        "cashflow.M9_2025.sbc": 100756,
+        "cashflow.M9_2025.fv_equity": 0,
+        "cashflow.M9_2025.fv_liabilities": 7626,
+        "cashflow.M9_2025.accretion": -1313,
+        "cashflow.M9_2025.deferred_tax": -9484,
+        "cashflow.M9_2025.impairment": 531,
+        "cashflow.M9_2025.debt_amortization": 2790,
+        "cashflow.M9_2025.noncash_lease": 7905,
+        "cashflow.M9_2025.noncash_acquisition": 4961,
+        "cashflow.M9_2025.noncash_restructuring": 0,
+        "cashflow.M9_2025.noncash_other": -2129
+      },
+      "result": 255817,
+      "unit": "USD thousands",
+      "period": "M9_2025",
+      "limit": "Mechanical subtotal; not sustainable or organic CFO."
+    },
+    {
+      "id": "M9_2025.operating_changes",
+      "type": "calculated",
+      "formula": "sum(signed operating asset/liability changes)",
+      "operands": {
+        "cashflow.M9_2025.changes.receivables": -16119,
+        "cashflow.M9_2025.changes.inventory": -40103,
+        "cashflow.M9_2025.changes.prepaid_other": -38263,
+        "cashflow.M9_2025.changes.other_long_term_assets": -5,
+        "cashflow.M9_2025.changes.payables": 76098,
+        "cashflow.M9_2025.changes.accrued_liabilities": -41146,
+        "cashflow.M9_2025.changes.deferred_revenue": 43079,
+        "cashflow.M9_2025.changes.earnout": 0,
+        "cashflow.M9_2025.changes.deferred_acquisition": 0,
+        "cashflow.M9_2025.changes.lease_liabilities": -664,
+        "cashflow.M9_2025.changes.other_long_term_liabilities": 0
+      },
+      "result": -17123,
+      "unit": "USD thousands",
+      "period": "M9_2025",
+      "limit": "Includes earn-outs, acquisition payable and other items beyond narrow WC."
+    },
+    {
+      "id": "M9_2025.cfo_reconstructed",
+      "type": "calculated",
+      "formula": "pre_changes_cfo+operating_changes",
+      "operands": {
+        "pre_changes_cfo": 255817,
+        "operating_changes": -17123
+      },
+      "result": 238694,
+      "unit": "USD thousands",
+      "period": "M9_2025",
+      "limit": "Must equal reported CFO."
+    },
+    {
+      "id": "M9_2025.capex",
+      "type": "calculated",
+      "formula": "property_capex+software_capex",
+      "operands": {
+        "property_capex": 166657,
+        "software_capex": 12053
+      },
+      "result": 178710,
+      "unit": "USD thousands",
+      "period": "M9_2025",
+      "limit": "All cash capital investment; not maintenance alone."
+    },
+    {
+      "id": "M9_2025.cash_fcf",
+      "type": "calculated",
+      "formula": "cfo-capex",
+      "operands": {
+        "cfo": 238694,
+        "capex": 178710
+      },
+      "result": 59984,
+      "unit": "USD thousands",
+      "period": "M9_2025",
+      "limit": "Issuer cash FCF; not FCFF, IDC or post-acquisition cash."
+    },
+    {
+      "id": "M9_2025.fcf_without_operating_changes",
+      "type": "calculated",
+      "formula": "cash_fcf-operating_changes",
+      "operands": {
+        "cash_fcf": 59984,
+        "operating_changes": -17123
+      },
+      "result": 77107,
+      "unit": "USD thousands",
+      "period": "M9_2025",
+      "limit": "Diagnostic assuming zero net operating asset/liability cash effect; not adjusted FCF forecast, not an RPA unwind."
+    },
+    {
+      "id": "M9_2025.fcf_margin",
+      "type": "calculated",
+      "formula": "100*cash_fcf/revenue",
+      "operands": {
+        "cash_fcf": 59984,
+        "revenue": 1729819
+      },
+      "result": 3.4676460369553115,
+      "unit": "percent",
+      "period": "M9_2025",
+      "limit": "Reported cash FCF intensity."
+    },
+    {
+      "id": "M9_2025.fcf_to_adjusted_ebitda",
+      "type": "calculated",
+      "formula": "100*cash_fcf/adjusted_ebitda",
+      "operands": {
+        "cash_fcf": 59984,
+        "adjusted_ebitda": 251658
+      },
+      "result": 23.835522812706134,
+      "unit": "percent",
+      "period": "M9_2025",
+      "limit": "Ratio to issuer non-GAAP metric; not pure cash conversion of GAAP earnings."
+    },
+    {
+      "id": "M9_2026.pre_changes_cfo",
+      "type": "calculated",
+      "formula": "sum(net_income and signed reconciliation adjustments before changes in operating assets/liabilities)",
+      "operands": {
+        "cashflow.M9_2026.net_income": -211445,
+        "cashflow.M9_2026.da": 89640,
+        "cashflow.M9_2026.sbc": 143455,
+        "cashflow.M9_2026.fv_equity": -16167,
+        "cashflow.M9_2026.fv_liabilities": 18048,
+        "cashflow.M9_2026.accretion": -190,
+        "cashflow.M9_2026.deferred_tax": -36124,
+        "cashflow.M9_2026.impairment": 1148,
+        "cashflow.M9_2026.debt_amortization": 5989,
+        "cashflow.M9_2026.noncash_lease": 15857,
+        "cashflow.M9_2026.noncash_acquisition": 38345,
+        "cashflow.M9_2026.noncash_restructuring": 28462,
+        "cashflow.M9_2026.noncash_other": 10106
+      },
+      "result": 87124,
+      "unit": "USD thousands",
+      "period": "M9_2026",
+      "limit": "Mechanical subtotal; not sustainable or organic CFO."
+    },
+    {
+      "id": "M9_2026.operating_changes",
+      "type": "calculated",
+      "formula": "sum(signed operating asset/liability changes)",
+      "operands": {
+        "cashflow.M9_2026.changes.receivables": -323919,
+        "cashflow.M9_2026.changes.inventory": -35218,
+        "cashflow.M9_2026.changes.prepaid_other": 12040,
+        "cashflow.M9_2026.changes.other_long_term_assets": -25305,
+        "cashflow.M9_2026.changes.payables": 351189,
+        "cashflow.M9_2026.changes.accrued_liabilities": 76737,
+        "cashflow.M9_2026.changes.deferred_revenue": 5195,
+        "cashflow.M9_2026.changes.earnout": -12058,
+        "cashflow.M9_2026.changes.deferred_acquisition": -9089,
+        "cashflow.M9_2026.changes.lease_liabilities": -9405,
+        "cashflow.M9_2026.changes.other_long_term_liabilities": 1519
+      },
+      "result": 31686,
+      "unit": "USD thousands",
+      "period": "M9_2026",
+      "limit": "Includes earn-outs, acquisition payable and other items beyond narrow WC."
+    },
+    {
+      "id": "M9_2026.cfo_reconstructed",
+      "type": "calculated",
+      "formula": "pre_changes_cfo+operating_changes",
+      "operands": {
+        "pre_changes_cfo": 87124,
+        "operating_changes": 31686
+      },
+      "result": 118810,
+      "unit": "USD thousands",
+      "period": "M9_2026",
+      "limit": "Must equal reported CFO."
+    },
+    {
+      "id": "M9_2026.capex",
+      "type": "calculated",
+      "formula": "property_capex+software_capex",
+      "operands": {
+        "property_capex": 89050,
+        "software_capex": 18947
+      },
+      "result": 107997,
+      "unit": "USD thousands",
+      "period": "M9_2026",
+      "limit": "All cash capital investment; not maintenance alone."
+    },
+    {
+      "id": "M9_2026.cash_fcf",
+      "type": "calculated",
+      "formula": "cfo-capex",
+      "operands": {
+        "cfo": 118810,
+        "capex": 107997
+      },
+      "result": 10813,
+      "unit": "USD thousands",
+      "period": "M9_2026",
+      "limit": "Issuer cash FCF; not FCFF, IDC or post-acquisition cash."
+    },
+    {
+      "id": "M9_2026.fcf_without_operating_changes",
+      "type": "calculated",
+      "formula": "cash_fcf-operating_changes",
+      "operands": {
+        "cash_fcf": 10813,
+        "operating_changes": 31686
+      },
+      "result": -20873,
+      "unit": "USD thousands",
+      "period": "M9_2026",
+      "limit": "Diagnostic assuming zero net operating asset/liability cash effect; not adjusted FCF forecast, not an RPA unwind."
+    },
+    {
+      "id": "M9_2026.fcf_margin",
+      "type": "calculated",
+      "formula": "100*cash_fcf/revenue",
+      "operands": {
+        "cash_fcf": 10813,
+        "revenue": 2251691
+      },
+      "result": 0.48021686812266867,
+      "unit": "percent",
+      "period": "M9_2026",
+      "limit": "Reported cash FCF intensity."
+    },
+    {
+      "id": "M9_2026.fcf_to_adjusted_ebitda",
+      "type": "calculated",
+      "formula": "100*cash_fcf/adjusted_ebitda",
+      "operands": {
+        "cash_fcf": 10813,
+        "adjusted_ebitda": 186991
+      },
+      "result": 5.7826312496323355,
+      "unit": "percent",
+      "period": "M9_2026",
+      "limit": "Ratio to issuer non-GAAP metric; not pure cash conversion of GAAP earnings."
+    },
+    {
+      "id": "Q3_2025.fcf_to_adjusted_ebitda",
+      "type": "calculated",
+      "formula": "100*(cfo-capex)/adjusted_ebitda",
+      "operands": {
+        "cfo": 148721,
+        "capex": 69357,
+        "adjusted_ebitda": 78365
+      },
+      "result": 101.27480380271805,
+      "unit": "percent",
+      "period": "Q3_2025",
+      "limit": "Issuer adjusted EBITDA definition changed in Q3 2026; comparison is reported basis."
+    },
+    {
+      "id": "Q3_2026.fcf_to_adjusted_ebitda",
+      "type": "calculated",
+      "formula": "100*(cfo-capex)/adjusted_ebitda",
+      "operands": {
+        "cfo": 65393,
+        "capex": 39419,
+        "adjusted_ebitda": 82388
+      },
+      "result": 31.526435888721657,
+      "unit": "percent",
+      "period": "Q3_2026",
+      "limit": "Issuer adjusted EBITDA definition changed in Q3 2026; comparison is reported basis."
+    },
+    {
+      "id": "delta_cfo",
+      "type": "calculated",
+      "formula": "M9_2026.cfo-M9_2025.cfo",
+      "operands": {
+        "current": 118810,
+        "prior": 238694
+      },
+      "result": -119884,
+      "unit": "USD thousands",
+      "period": "9M YoY",
+      "limit": "Reported CFO change."
+    },
+    {
+      "id": "delta_pre_changes_cfo",
+      "type": "calculated",
+      "formula": "M9_2026.pre_changes_cfo-M9_2025.pre_changes_cfo",
+      "operands": {
+        "current": 87124,
+        "prior": 255817
+      },
+      "result": -168693,
+      "unit": "USD thousands",
+      "period": "9M YoY",
+      "limit": "Mechanical bridge, not causal."
+    },
+    {
+      "id": "delta_operating_changes",
+      "type": "calculated",
+      "formula": "M9_2026.operating_changes-M9_2025.operating_changes",
+      "operands": {
+        "current": 31686,
+        "prior": -17123
+      },
+      "result": 48809,
+      "unit": "USD thousands",
+      "period": "9M YoY",
+      "limit": "Mechanical bridge."
+    },
+    {
+      "id": "delta_capex",
+      "type": "calculated",
+      "formula": "M9_2026.capex-M9_2025.capex",
+      "operands": {
+        "current": 107997,
+        "prior": 178710
+      },
+      "result": -70713,
+      "unit": "USD thousands",
+      "period": "9M YoY",
+      "limit": "Cash investment change."
+    },
+    {
+      "id": "delta_fcf",
+      "type": "calculated",
+      "formula": "delta_cfo-delta_capex",
+      "operands": {
+        "delta_cfo": -119884,
+        "delta_capex": -70713
+      },
+      "result": -49171,
+      "unit": "USD thousands",
+      "period": "9M YoY",
+      "limit": "Cash FCF change."
+    },
+    {
+      "id": "rebate_share_receivables",
+      "type": "calculated",
+      "formula": "100*manufacturer_discount_rebate_receivables_rounded/receivables",
+      "operands": {
+        "rebates": 345300,
+        "receivables": 427847
+      },
+      "result": 80.70642075321318,
+      "unit": "percent",
+      "period": "2026-09-30",
+      "limit": "Approximate numerator rounded by issuer; not supplier concentration by counterparty."
+    },
+    {
+      "id": "rebate_vs_liquidity",
+      "type": "calculated",
+      "formula": "100*manufacturer_discount_rebate_receivables_rounded/(cash+short_term_afs)",
+      "operands": {
+        "rebates": 345300,
+        "cash": 605604,
+        "short_term_afs": 106617
+      },
+      "result": 48.48214248105574,
+      "unit": "percent",
+      "period": "2026-09-30",
+      "limit": "Scale comparison, not inference of noncollection."
+    },
+    {
+      "id": "payable_accrual_inflow",
+      "type": "calculated",
+      "formula": "M9_2026.changes.payables+M9_2026.changes.accrued_liabilities",
+      "operands": {
+        "payables": 351189,
+        "accrued_liabilities": 76737
+      },
+      "result": 427926,
+      "unit": "USD thousands",
+      "period": "9M2026",
+      "limit": "Cash-flow line effects, not balances."
+    },
+    {
+      "id": "rpa_discount",
+      "type": "calculated",
+      "formula": "100*discount_rounded/receivables_sold_rounded",
+      "operands": {
+        "discount": 1200,
+        "sold": 434500
+      },
+      "result": 0.2761795166858458,
+      "unit": "percent",
+      "period": "Q3/9M2026",
+      "limit": "Transaction aggregate discount, not annualized financing cost."
+    }
+  ],
+  "checks": {
+    "cfo_prior": true,
+    "cfo_current": true,
+    "cfo_delta_bridge": true,
+    "fcf_delta_bridge": true
+  },
+  "findings": [
+    {
+      "id": "G02-WC-01",
+      "severity": "material",
+      "candidate_locator": "§5.7, table Capital circulante y conversión, currently stops at FY2025",
+      "finding": "Extend narrow WC proxy to Sep 2026, rename 'Clientes' to 'Receivables, net' where reclassified, explain manufacturer receivables explicitly. Distinguish balance-sheet WC, current assets minus liabilities and changes in operating assets/liabilities. Prior receivables reclassified in Q1 2026; issuer says no change to previously reported financial position or cash flows.",
+      "target": "§5.7, §10.4"
+    },
+    {
+      "id": "G02-CASH-02",
+      "severity": "material",
+      "finding": "Reported 9M CFO declined despite an improvement in the net cash contribution from operating asset/liability changes. Positive reported FCF becomes negative under a zero-net-change diagnostic in 9M2026; does not establish normalized FCF. No mechanical subtraction of RPA turnover.",
+      "target": "§5.4, §5.7, §8.5"
+    },
+    {
+      "id": "G02-RPA-03",
+      "severity": "material",
+      "finding": "Vendor rebates are tied primarily to inventory shipments; branded weight-loss inventory consumes cash before settlement. RPA proceeds classified as operating cash flow on ASC 860 derecognition; uncommitted facility with limited recourse for contractual indemnities/repurchase obligations. Cumulative transferred amounts are not outstanding balances or permanent cash creation. No material allowances for doubtful accounts were reported at cutoff; timing and renewal are risks, not proven impairment.",
+      "target": "§3.13, §5.7, §8.5, §9.3, §11.2"
+    },
+    {
+      "id": "G02-ADJ-04",
+      "severity": "material",
+      "finding": "Compare reported FCF/adjusted EBITDA only as a diagnostic; adjusted EBITDA exclusions include SBC, acquisition/transaction/earnout costs and other items, and definition revised for FX in Q3 2026. A higher absolute adjusted EBITDA does not establish higher underlying cash profitability.",
+      "target": "§5.4, §6.6"
+    }
+  ],
+  "g03_handoff": [
+    "Reconcile modeled operating WC shocks with rebate settlement timing, payables, receivables sale proceeds and unwind; avoid treating gross RPA turnover as debt or as a recurrent cash source; identify outstanding transferred balances/settlement schedule if disclosed. No new numeric shock or double count applied.",
+    "Validate whether nominal/actual collection and cash payments are disclosed in Q4; model effect of nonrenewal or longer collection independently of impairment. Separate deferred acquisition obligations from operating WC."
+  ],
+  "limitations": [
+    "No independently verified RPA outstanding balance, contractual rebate payment schedule or counterparty concentration; no actual October–December collection or Eucalyptus installment settlement established.",
+    "No assertion of wrongdoing or accounting noncompliance. Ratios and zero-change diagnostics are not forecasts. G01 remains pending; report, HTML, QA11 valuation and published edition unchanged."
+  ],
+  "gate": "pending",
+  "report": "unchanged",
+  "valuation": "unchanged",
+  "publication": "unchanged"
+}
