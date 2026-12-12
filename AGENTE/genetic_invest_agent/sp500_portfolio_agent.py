@@ -1111,6 +1111,7 @@ if __name__ == "__main__":
         {row[0]: row[1] for row in buy_list}, [row[0] for row in sell_list],
         ga.best_genome.tech["stop_loss_pct"] if buy_list else None,
         ga.best_genome.tech["take_profit_pct"] if buy_list else None,
+        retry_recovered_signal=os.getenv("MIDAS_RETRY_RECOVERED_SIGNAL") == "true",
     )
     current_val_tot = forward_state["equity_history"][signal_session]
     executed_trades_today = [trade for trade in forward_state["trades"] if trade["session"] == signal_session]

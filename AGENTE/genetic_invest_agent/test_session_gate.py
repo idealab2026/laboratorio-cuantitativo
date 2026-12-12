@@ -99,3 +99,72 @@ class SessionGateTests(unittest.TestCase):
             self.assertEqual(recovered["pending"],{"buys":{},"sells":[]})
             self.assertEqual(recovered["equity_provenance"]["2026-12-09"]["trades_executed"],1)
             self.assertNotIn("2026-12-09",recovered.get("inactive_sessions",[]))
+
+
+class RecoveredSignalRetryTest(unittest.TestCase):
+    def fixture(self, root):
+        state = _new_state()
+        identity = {"session": "2026-12-11", "snapshot_sha256": "a" * 64,
+                    "effective_sha256": "b" * 64}
+        state.update(last_session="2026-12-11", equity_history={"2026-12-11": 100000},
+                     equity_provenance={"2026-12-11": {
+                         "kind": "observed_forward_mark_no_new_signals",
+                         "quote_identity": identity}})
+        path = root / "diary.json"
+        path.write_text(json.dumps(state))
+        return path, state, identity
+
+    def test_only_documented_recovered_close_retries_before_future_signal_deadline(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            path, state, identity = self.fixture(root)
+            now = datetime(2026, 12, 12, 10, 0, tzinfo=timezone.utc)
+            plan = automatic_plan(path, root=root, now=now)
+            self.assertTrue(plan["due"])
+            self.assertTrue(plan["retry_recovered_signal"])
+            self.assertFalse(plan["recover"])
+            self.assertEqual(plan["session"], "2026-12-11")
+            self.assertFalse(automatic_plan(path, root=root,
+                now=datetime(2026, 12, 14, 11, 0, tzinfo=timezone.utc))["due"])
+            lock = root / "forward_open_state/global-lock.json"
+            lock.parent.mkdir(); lock.write_text(json.dumps({"session": "2026-12-14"}))
+            self.assertFalse(automatic_plan(path, root=root, now=now)["due"])
+            lock.unlink()
+            for change in [{"pending": {"buys": {"ABC": {}}, "sells": []}},
+                           {"recovered_signal_receipts": {"2026-12-11": {}}},
+                           {"equity_provenance": {}}]:
+                path.write_text(json.dumps({**state, **change}))
+                self.assertFalse(automatic_plan(path, root=root, now=now)["due"])
+
+    def test_freezing_retry_preserves_every_accounting_field_and_rejects_replay(self):
+        from session_gate import freeze_recovered_close_signals
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            path, original, identity = self.fixture(root)
+            now = datetime(2026, 12, 12, 10, 0, tzinfo=timezone.utc)
+            with patch("session_gate.common_quotes", return_value=({}, identity)):
+                updated = freeze_recovered_close_signals(path, "2026-12-11",
+                    {"ABC": .15}, [], .1, .2, root=root, now=now)
+            self.assertEqual(updated["pending"]["buys"]["ABC"]["weight"], .15)
+            self.assertEqual(updated["recovered_signal_receipts"]["2026-12-11"]["target_session"],
+                             "2026-12-14")
+            self.assertEqual({k:v for k,v in updated.items()
+                              if k not in ("pending", "recovered_signal_receipts")},
+                             {k:v for k,v in original.items() if k != "pending"})
+            with self.assertRaisesRegex(ValueError, "not eligible"):
+                freeze_recovered_close_signals(path, "2026-12-11", {}, [], root=root, now=now)
+
+    def test_retry_rejects_changed_source_without_writing(self):
+        from session_gate import freeze_recovered_close_signals
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            path, original, identity = self.fixture(root)
+            with patch("session_gate.common_quotes", return_value=({}, {})):
+                with self.assertRaisesRegex(ValueError, "identity changed"):
+                    freeze_recovered_close_signals(path, "2026-12-11", {}, [], root=root,
+                        now=datetime(2026, 12, 12, 10, 0, tzinfo=timezone.utc))
+            self.assertEqual(json.loads(path.read_text()), original)
+
+
+if __name__ == "__main__":
+    unittest.main()

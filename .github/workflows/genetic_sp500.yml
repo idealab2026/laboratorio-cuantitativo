@@ -97,10 +97,11 @@ jobs:
         id: campaign
         if: steps.session.outputs.due == 'true'
         continue-on-error: true
-        timeout-minutes: 75
+        timeout-minutes: 105
         working-directory: AGENTE/genetic_invest_agent
         env:
           MIDAS_SIGNAL_SESSION: ${{ steps.session.outputs.session }}
+          MIDAS_RETRY_RECOVERED_SIGNAL: ${{ steps.session.outputs.retry_recovered_signal }}
         run: python sp500_portfolio_agent.py
       - name: Preserve frozen cohorts and audit generated output
         if: steps.campaign.outcome == 'success'
