@@ -1,0 +1,28 @@
+{
+  "schema": "hims_reported_debt_terms_v1",
+  "source": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/hims-20260930.htm",
+  "locator": "Note 13, Debt. Convertible Notes and Revolving Credit Facility; Note 10, Operating Leases.",
+  "as_of": "2026-09-30",
+  "convertible_2030": {
+    "face_musd": 1000,
+    "cash_coupon_pct": 0,
+    "maturity": "2030-05-15"
+  },
+  "convertible_2032": {
+    "face_musd": 402.5,
+    "cash_coupon_pct": 0,
+    "maturity": "2032-06-01",
+    "initial_conversion_shares_per_nominal": 33.859,
+    "nominal_usd": 1000,
+    "initial_conversion_price_usd": 29.53424495702767
+  },
+  "revolving_credit": {
+    "facility_total_musd": 175,
+    "letter_of_credit_draw_musd": 14,
+    "availability_musd": 161,
+    "sofr_adjustment_pct": 0.1,
+    "margin_low_pct": 1.5,
+    "margin_high_pct": 2.0,
+    "maturity": "2028-02-18"
+  }
+}

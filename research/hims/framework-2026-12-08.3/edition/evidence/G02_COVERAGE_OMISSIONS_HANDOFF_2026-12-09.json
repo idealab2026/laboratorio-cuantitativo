@@ -1,0 +1,1056 @@
+{
+  "schema": "midas_g02_coverage_omissions_handoff_v1",
+  "company": "Hims & Hers Health, Inc.",
+  "ticker": "HIMS",
+  "as_of_date": "2026-12-09",
+  "candidate_commit": "1cf9532477e5404b7b81bca43c34b6cb31f36d9c",
+  "report_blob": "b45706eb4a87fc6f58b94ae3434dcc6aeb6c3898",
+  "html_blob": "0960c27a0173d2fc98455cce82eccaa19ef5f223",
+  "scope": "Author-side coverage audit against actual institutional protocol and exact report; not G04 independent red team or G02 independent approval. Read prior G02 workpapers and selected primary source sections. Preserve QA11 and report for independent G01 review.",
+  "sources": {
+    "FY25": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm",
+      "locator": "Part I Item1A supply chain/seasonality; Part II Item7 wholesale and geographical revenue, Item8 auditor report pp.84–85, Note2 Concentration Risk and Revenue Recognition, Note16 Related-Party Transactions p.119; Item9A p.128–129",
+      "review": "Official HTML reopened; selected sections inspected in current iteration."
+    },
+    "Q3": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/hims-20260930.htm",
+      "locator": "Note16 Related-Party Transactions p.36; MD&A p.41–42 geographical revenue and mix; Item3 foreign currency risk; Item4 p.56–57; Part II Item1A supply chain concentration and customer demand",
+      "review": "Official HTML reopened; selected sections inspected."
+    },
+    "PROXY": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000060/hims-20260428.htm",
+      "locator": "Certain Relationships and Related Party Transactions pp.25–26; Related Person Transaction policy; Delinquent Section16(a) Reports",
+      "review": "Official DEF14A reopened, selected paragraphs inspected."
+    },
+    "CANDIDATE": {
+      "url": "https://github.com/idealab2026/laboratorio-cuantitativo/blob/1cf9532477e5404b7b81bca43c34b6cb31f36d9c/research/hims/framework-2026-12-08.3/HIMS.md",
+      "locator": "§2.4, §3.7–3.8, §5.2, §5.9, §6.1–6.7, §8.5, §9.11–9.12, §11.1–11.4",
+      "review": "Exact candidate read; calculations using previously sourced quarterly series marked as such."
+    },
+    "PROTOCOL": {
+      "url": "https://github.com/idealab2026/laboratorio-cuantitativo/blob/1cf9532477e5404b7b81bca43c34b6cb31f36d9c/docs/THESIS_RESEARCH_PROTOCOL.md",
+      "locator": "G02 minimum coverage and sequential independent gate rules",
+      "review": "Exact file read."
+    }
+  },
+  "prior_workpaper_inventory": [
+    {
+      "file": "G02_GROWTH_QUALITY_2026-12-09.json",
+      "blob_sha": "cd1a01986c641dd30938124ed2ce54348241fbb4",
+      "explicit_calculation_records": 0,
+      "recorded_checks": 6,
+      "recorded_checks_true": 6,
+      "scope": "Author-side G02 work in parallel, permitted by protocol; no gate ratification or investment recommendation. Exact GAAP Q3 2025/2026 bridge, no change to frozen QA11."
+    },
+    {
+      "file": "G02_DISCLOSURE_DRIVERS_2026-12-09.json",
+      "blob_sha": "2fea75abfcb7d97e0668f3cf4ebf06e5963a318e",
+      "explicit_calculation_records": 0,
+      "recorded_checks": 0,
+      "recorded_checks_true": 0,
+      "scope": "midas_g02_evidence_workpaper_v1"
+    },
+    {
+      "file": "G02_CASH_QUALITY_AND_REBATES_2026-12-09.json",
+      "blob_sha": "06a0735a30b7ec4d6b6f474836fcc1e186c1a5ac",
+      "explicit_calculation_records": 33,
+      "recorded_checks": 4,
+      "recorded_checks_true": 4,
+      "scope": "G02 author workpaper; preserve exact report for G01 review. No promotion, gate ratification, revised valuation or publication."
+    },
+    {
+      "file": "G02_UNIT_ECONOMICS_MOAT_2026-12-09.json",
+      "blob_sha": "2a8a5c890f2af9c7e7fd49af04fb7ab7412fbaf0",
+      "explicit_calculation_records": 86,
+      "recorded_checks": 8,
+      "recorded_checks_true": 8,
+      "scope": "G02 economic diagnostics and a disclosed peer test of proposed moat; preserve HIMS.md and HTML for pending independent G01. No new valuation, ratification or publication."
+    },
+    {
+      "file": "G02_CAPITAL_ALLOCATION_ACQUISITIONS_2026-12-09.json",
+      "blob_sha": "542ad69147596510c62ba78921c195277e518006",
+      "explicit_calculation_records": 88,
+      "recorded_checks": 11,
+      "recorded_checks_true": 11,
+      "scope": "Supplementary G02 workpaper. No modification of frozen QA11 valuation, reviewed candidate Markdown/HTML, gate status or publication."
+    },
+    {
+      "file": "G02_GUIDANCE_2030_CREDIBILITY_2026-12-09.json",
+      "blob_sha": "50155c16d658cdfdb61730c55b31bb87dad26b61",
+      "explicit_calculation_records": 98,
+      "recorded_checks": 12,
+      "recorded_checks_true": 12,
+      "scope": "G02 management execution and 2030 target stress-test. Frozen QA11 unchanged. No independent review or publication."
+    },
+    {
+      "file": "G02_REGULATORY_SUPPLIER_RISK_2026-12-09.json",
+      "blob_sha": "4008ca16369d7d215c606fcc46808f0b1901f857",
+      "explicit_calculation_records": 48,
+      "recorded_checks": 5,
+      "recorded_checks_true": 5,
+      "scope": "Supplementary G02 risk analysis; current source recheck and conditional economic transmission. Preserve candidate and QA11. No legal opinion, gate approval or publication."
+    }
+  ],
+  "counts": {
+    "prior_workpapers": 7,
+    "prior_explicit_calculation_records": 353,
+    "prior_recorded_check_entries": 46,
+    "prior_recorded_true_check_entries": 46,
+    "new_calculation_records": 41
+  },
+  "inputs": {
+    "related_party": {
+      "FY2023": {
+        "revenue": 872000,
+        "vouched": 2100,
+        "terminal": 4600
+      },
+      "FY2024": {
+        "revenue": 1476514,
+        "vouched": 4100
+      },
+      "FY2025": {
+        "revenue": 2347637,
+        "vouched": 2700
+      },
+      "unit": "USD thousands; amounts as rounded by issuer",
+      "source": "FY25 Note16 and consolidated statements; PROXY pp.25–26; Q3 Note16",
+      "limit": "Payments recorded as operating expenses, not incremental costs to add to model. Terminal ceased related status 2024-01-01; Vouched 2025-07-01; no implied termination of vendor relationships. No assertion of unfair pricing."
+    },
+    "annual_quarters": {
+      "FY2024": {
+        "annual": 1476514,
+        "quarters": [
+          278171,
+          315648,
+          401556,
+          481139
+        ]
+      },
+      "FY2025": {
+        "annual": 2347637,
+        "quarters": [
+          586010,
+          544833,
+          598976,
+          617818
+        ]
+      },
+      "M9_2026": {
+        "nine_months": 2251691,
+        "quarters": [
+          608104,
+          753214,
+          890373
+        ]
+      },
+      "unit": "USD thousands",
+      "source": "CANDIDATE §5.2; FY25 annual totals rechecked; Q3 9M and Q3 totals rechecked",
+      "limit": "Quarterly series reused from candidate, not freshly reconstructed from every earlier quarterly filing. Two full years are not sufficient to fit reliable seasonal factors; acquisitions, growth and product cadence changes confound comparison."
+    },
+    "geography": {
+      "FY2025": {
+        "revenue": 2347637,
+        "intl": 133989
+      },
+      "Q3_2025": {
+        "revenue": 598976,
+        "intl": 55453
+      },
+      "M9_2025": {
+        "revenue": 1729819,
+        "intl": 70318
+      },
+      "Q3_2026": {
+        "revenue": 890373,
+        "intl": 233284,
+        "us": 657089
+      },
+      "M9_2026": {
+        "revenue": 2251691,
+        "intl": 442863,
+        "us": 1808828
+      },
+      "source": "FY25 Note2/MD&A and Q3 MD&A p.41",
+      "unit": "USD thousands"
+    },
+    "hers": {
+      "q3_2026_approx_share_of_US": 0.45,
+      "q3_2025_approx_share_of_US": 0.4,
+      "source": "Q3 MD&A p.41",
+      "limit": "Issuer rounded approximate shares of US revenue, not global; brand is not a specialty or separate operating segment."
+    },
+    "concentration": {
+      "FY2023_25_single_customer_partner_revenue_threshold_pct": 10,
+      "dec2024_receivables_customers_partners_above_10pct": 4,
+      "dec2025_receivables_customers_partners_above_10pct": 1,
+      "source": "FY25 Note2 Concentration Risk",
+      "limit": "Historical thresholds not exact weights or September 2026 concentration; financial-statement receivables classification changed in 2026. Supplier exposure not quantified."
+    },
+    "audit_scope": {
+      "auditor": "KPMG LLP",
+      "opinion_date": "2026-02-23",
+      "FY2025_ZAVA_assets_lt_pct": 3,
+      "FY2025_ZAVA_revenue_lt_pct": 5,
+      "ZAVA_excluded_from_ICFR_assessment_and_audit": true,
+      "source": "FY25 independent audit report and Item9A; Q3 Item4",
+      "limit": "Financial statement opinion is unqualified; exclusion relates to ICFR assessment, not exclusion of ZAVA balances/results from consolidated financial statement audit. FY2026 interim management conclusion is not independent FY2026 ICFR audit."
+    },
+    "assumptions": {
+      "translation_shock_pct": [
+        5,
+        10
+      ],
+      "limit": "Illustrative decline in USD per foreign currency unit, all foreign revenue hypothetically translated at lower rate, constant US revenue and underlying local volume/price. Foreign geography is not actual currency exposure. No forecast, hedge, profit or cash inference."
+    }
+  },
+  "calculations": [
+    {
+      "id": "FY2023.named_former_related_vendor_payments",
+      "type": "calculated",
+      "formula": "sum(disclosed named vendor payments)",
+      "operands": {
+        "vouched": 2100,
+        "terminal_disclosed": 4600
+      },
+      "result": 6700,
+      "unit": "USD thousands",
+      "period": "FY2023",
+      "limit": "Total of named disclosed amounts only; missing Terminal amount after related status ended is not evidence of zero actual vendor spend."
+    },
+    {
+      "id": "FY2023.named_payments_pct_revenue",
+      "type": "calculated",
+      "formula": "100*named_payments/revenue",
+      "operands": {
+        "named_payments": 6700,
+        "revenue": 872000
+      },
+      "result": 0.768348623853211,
+      "unit": "percent",
+      "period": "FY2023",
+      "limit": "Scale diagnostic, not a governance materiality test or loss estimate."
+    },
+    {
+      "id": "FY2024.named_former_related_vendor_payments",
+      "type": "calculated",
+      "formula": "sum(disclosed named vendor payments)",
+      "operands": {
+        "vouched": 4100,
+        "terminal_disclosed": null
+      },
+      "result": 4100,
+      "unit": "USD thousands",
+      "period": "FY2024",
+      "limit": "Total of named disclosed amounts only; missing Terminal amount after related status ended is not evidence of zero actual vendor spend."
+    },
+    {
+      "id": "FY2024.named_payments_pct_revenue",
+      "type": "calculated",
+      "formula": "100*named_payments/revenue",
+      "operands": {
+        "named_payments": 4100,
+        "revenue": 1476514
+      },
+      "result": 0.27768107854039986,
+      "unit": "percent",
+      "period": "FY2024",
+      "limit": "Scale diagnostic, not a governance materiality test or loss estimate."
+    },
+    {
+      "id": "FY2025.named_former_related_vendor_payments",
+      "type": "calculated",
+      "formula": "sum(disclosed named vendor payments)",
+      "operands": {
+        "vouched": 2700,
+        "terminal_disclosed": null
+      },
+      "result": 2700,
+      "unit": "USD thousands",
+      "period": "FY2025",
+      "limit": "Total of named disclosed amounts only; missing Terminal amount after related status ended is not evidence of zero actual vendor spend."
+    },
+    {
+      "id": "FY2025.named_payments_pct_revenue",
+      "type": "calculated",
+      "formula": "100*named_payments/revenue",
+      "operands": {
+        "named_payments": 2700,
+        "revenue": 2347637
+      },
+      "result": 0.11500926250523398,
+      "unit": "percent",
+      "period": "FY2025",
+      "limit": "Scale diagnostic, not a governance materiality test or loss estimate."
+    },
+    {
+      "id": "FY2024.quarter_sum",
+      "type": "calculated",
+      "formula": "sum(quarter_revenues)",
+      "operands": {
+        "quarter_revenues": [
+          278171,
+          315648,
+          401556,
+          481139
+        ]
+      },
+      "result": 1476514,
+      "unit": "USD thousands",
+      "period": "FY2024",
+      "limit": "Quarter totals must match annual or 9M disclosed total."
+    },
+    {
+      "id": "FY2024.Q1_share",
+      "type": "calculated",
+      "formula": "100*quarter_revenue/period_total",
+      "operands": {
+        "quarter_revenue": 278171,
+        "period_total": 1476514
+      },
+      "result": 18.839712999673555,
+      "unit": "percent",
+      "period": "FY2024",
+      "limit": "Descriptive share; partial-year denominator differs from annual; not seasonality estimate."
+    },
+    {
+      "id": "FY2024.Q2_share",
+      "type": "calculated",
+      "formula": "100*quarter_revenue/period_total",
+      "operands": {
+        "quarter_revenue": 315648,
+        "period_total": 1476514
+      },
+      "result": 21.37792123880979,
+      "unit": "percent",
+      "period": "FY2024",
+      "limit": "Descriptive share; partial-year denominator differs from annual; not seasonality estimate."
+    },
+    {
+      "id": "FY2024.Q2_qoq",
+      "type": "calculated",
+      "formula": "100*(current/prior-1)",
+      "operands": {
+        "current": 315648,
+        "prior": 278171
+      },
+      "result": 13.472648119322294,
+      "unit": "percent",
+      "period": "FY2024",
+      "limit": "Consolidated quarter-to-quarter movement, not organic or seasonally adjusted."
+    },
+    {
+      "id": "FY2024.Q3_share",
+      "type": "calculated",
+      "formula": "100*quarter_revenue/period_total",
+      "operands": {
+        "quarter_revenue": 401556,
+        "period_total": 1476514
+      },
+      "result": 27.19622028643142,
+      "unit": "percent",
+      "period": "FY2024",
+      "limit": "Descriptive share; partial-year denominator differs from annual; not seasonality estimate."
+    },
+    {
+      "id": "FY2024.Q3_qoq",
+      "type": "calculated",
+      "formula": "100*(current/prior-1)",
+      "operands": {
+        "current": 401556,
+        "prior": 315648
+      },
+      "result": 27.216392944038926,
+      "unit": "percent",
+      "period": "FY2024",
+      "limit": "Consolidated quarter-to-quarter movement, not organic or seasonally adjusted."
+    },
+    {
+      "id": "FY2024.Q4_share",
+      "type": "calculated",
+      "formula": "100*quarter_revenue/period_total",
+      "operands": {
+        "quarter_revenue": 481139,
+        "period_total": 1476514
+      },
+      "result": 32.58614547508523,
+      "unit": "percent",
+      "period": "FY2024",
+      "limit": "Descriptive share; partial-year denominator differs from annual; not seasonality estimate."
+    },
+    {
+      "id": "FY2024.Q4_qoq",
+      "type": "calculated",
+      "formula": "100*(current/prior-1)",
+      "operands": {
+        "current": 481139,
+        "prior": 401556
+      },
+      "result": 19.81865543037584,
+      "unit": "percent",
+      "period": "FY2024",
+      "limit": "Consolidated quarter-to-quarter movement, not organic or seasonally adjusted."
+    },
+    {
+      "id": "FY2025.quarter_sum",
+      "type": "calculated",
+      "formula": "sum(quarter_revenues)",
+      "operands": {
+        "quarter_revenues": [
+          586010,
+          544833,
+          598976,
+          617818
+        ]
+      },
+      "result": 2347637,
+      "unit": "USD thousands",
+      "period": "FY2025",
+      "limit": "Quarter totals must match annual or 9M disclosed total."
+    },
+    {
+      "id": "FY2025.Q1_share",
+      "type": "calculated",
+      "formula": "100*quarter_revenue/period_total",
+      "operands": {
+        "quarter_revenue": 586010,
+        "period_total": 2347637
+      },
+      "result": 24.961695526182286,
+      "unit": "percent",
+      "period": "FY2025",
+      "limit": "Descriptive share; partial-year denominator differs from annual; not seasonality estimate."
+    },
+    {
+      "id": "FY2025.Q2_share",
+      "type": "calculated",
+      "formula": "100*quarter_revenue/period_total",
+      "operands": {
+        "quarter_revenue": 544833,
+        "period_total": 2347637
+      },
+      "result": 23.207719080931167,
+      "unit": "percent",
+      "period": "FY2025",
+      "limit": "Descriptive share; partial-year denominator differs from annual; not seasonality estimate."
+    },
+    {
+      "id": "FY2025.Q2_qoq",
+      "type": "calculated",
+      "formula": "100*(current/prior-1)",
+      "operands": {
+        "current": 544833,
+        "prior": 586010
+      },
+      "result": -7.026671899796932,
+      "unit": "percent",
+      "period": "FY2025",
+      "limit": "Consolidated quarter-to-quarter movement, not organic or seasonally adjusted."
+    },
+    {
+      "id": "FY2025.Q3_share",
+      "type": "calculated",
+      "formula": "100*quarter_revenue/period_total",
+      "operands": {
+        "quarter_revenue": 598976,
+        "period_total": 2347637
+      },
+      "result": 25.51399556234631,
+      "unit": "percent",
+      "period": "FY2025",
+      "limit": "Descriptive share; partial-year denominator differs from annual; not seasonality estimate."
+    },
+    {
+      "id": "FY2025.Q3_qoq",
+      "type": "calculated",
+      "formula": "100*(current/prior-1)",
+      "operands": {
+        "current": 598976,
+        "prior": 544833
+      },
+      "result": 9.937540494059638,
+      "unit": "percent",
+      "period": "FY2025",
+      "limit": "Consolidated quarter-to-quarter movement, not organic or seasonally adjusted."
+    },
+    {
+      "id": "FY2025.Q4_share",
+      "type": "calculated",
+      "formula": "100*quarter_revenue/period_total",
+      "operands": {
+        "quarter_revenue": 617818,
+        "period_total": 2347637
+      },
+      "result": 26.31658983054024,
+      "unit": "percent",
+      "period": "FY2025",
+      "limit": "Descriptive share; partial-year denominator differs from annual; not seasonality estimate."
+    },
+    {
+      "id": "FY2025.Q4_qoq",
+      "type": "calculated",
+      "formula": "100*(current/prior-1)",
+      "operands": {
+        "current": 617818,
+        "prior": 598976
+      },
+      "result": 3.145701998076711,
+      "unit": "percent",
+      "period": "FY2025",
+      "limit": "Consolidated quarter-to-quarter movement, not organic or seasonally adjusted."
+    },
+    {
+      "id": "M9_2026.quarter_sum",
+      "type": "calculated",
+      "formula": "sum(quarter_revenues)",
+      "operands": {
+        "quarter_revenues": [
+          608104,
+          753214,
+          890373
+        ]
+      },
+      "result": 2251691,
+      "unit": "USD thousands",
+      "period": "M9_2026",
+      "limit": "Quarter totals must match annual or 9M disclosed total."
+    },
+    {
+      "id": "M9_2026.Q1_share",
+      "type": "calculated",
+      "formula": "100*quarter_revenue/period_total",
+      "operands": {
+        "quarter_revenue": 608104,
+        "period_total": 2251691
+      },
+      "result": 27.006547523616696,
+      "unit": "percent",
+      "period": "M9_2026",
+      "limit": "Descriptive share; partial-year denominator differs from annual; not seasonality estimate."
+    },
+    {
+      "id": "M9_2026.Q2_share",
+      "type": "calculated",
+      "formula": "100*quarter_revenue/period_total",
+      "operands": {
+        "quarter_revenue": 753214,
+        "period_total": 2251691
+      },
+      "result": 33.45103746473206,
+      "unit": "percent",
+      "period": "M9_2026",
+      "limit": "Descriptive share; partial-year denominator differs from annual; not seasonality estimate."
+    },
+    {
+      "id": "M9_2026.Q2_qoq",
+      "type": "calculated",
+      "formula": "100*(current/prior-1)",
+      "operands": {
+        "current": 753214,
+        "prior": 608104
+      },
+      "result": 23.862694539092,
+      "unit": "percent",
+      "period": "M9_2026",
+      "limit": "Consolidated quarter-to-quarter movement, not organic or seasonally adjusted."
+    },
+    {
+      "id": "M9_2026.Q3_share",
+      "type": "calculated",
+      "formula": "100*quarter_revenue/period_total",
+      "operands": {
+        "quarter_revenue": 890373,
+        "period_total": 2251691
+      },
+      "result": 39.542415011651244,
+      "unit": "percent",
+      "period": "M9_2026",
+      "limit": "Descriptive share; partial-year denominator differs from annual; not seasonality estimate."
+    },
+    {
+      "id": "M9_2026.Q3_qoq",
+      "type": "calculated",
+      "formula": "100*(current/prior-1)",
+      "operands": {
+        "current": 890373,
+        "prior": 753214
+      },
+      "result": 18.20983146887869,
+      "unit": "percent",
+      "period": "M9_2026",
+      "limit": "Consolidated quarter-to-quarter movement, not organic or seasonally adjusted."
+    },
+    {
+      "id": "FY2025.international_share",
+      "type": "calculated",
+      "formula": "100*intl/revenue",
+      "operands": {
+        "intl": 133989,
+        "revenue": 2347637
+      },
+      "result": 5.707398545856962,
+      "unit": "percent",
+      "period": "FY2025",
+      "limit": "Geographic revenue mix, not transaction currency exposure."
+    },
+    {
+      "id": "Q3_2025.international_share",
+      "type": "calculated",
+      "formula": "100*intl/revenue",
+      "operands": {
+        "intl": 55453,
+        "revenue": 598976
+      },
+      "result": 9.257966930227589,
+      "unit": "percent",
+      "period": "Q3_2025",
+      "limit": "Geographic revenue mix, not transaction currency exposure."
+    },
+    {
+      "id": "M9_2025.international_share",
+      "type": "calculated",
+      "formula": "100*intl/revenue",
+      "operands": {
+        "intl": 70318,
+        "revenue": 1729819
+      },
+      "result": 4.065049580331815,
+      "unit": "percent",
+      "period": "M9_2025",
+      "limit": "Geographic revenue mix, not transaction currency exposure."
+    },
+    {
+      "id": "Q3_2026.international_share",
+      "type": "calculated",
+      "formula": "100*intl/revenue",
+      "operands": {
+        "intl": 233284,
+        "revenue": 890373
+      },
+      "result": 26.200704648501247,
+      "unit": "percent",
+      "period": "Q3_2026",
+      "limit": "Geographic revenue mix, not transaction currency exposure."
+    },
+    {
+      "id": "M9_2026.international_share",
+      "type": "calculated",
+      "formula": "100*intl/revenue",
+      "operands": {
+        "intl": 442863,
+        "revenue": 2251691
+      },
+      "result": 19.66801839151109,
+      "unit": "percent",
+      "period": "M9_2026",
+      "limit": "Geographic revenue mix, not transaction currency exposure."
+    },
+    {
+      "id": "Q3_2026.intl_mix_change",
+      "type": "calculated",
+      "formula": "current_share-prior_share",
+      "operands": {
+        "current_share": 26.200704648501247,
+        "prior_share": 9.257966930227589
+      },
+      "result": 16.94273771827366,
+      "unit": "pp",
+      "period": "Q3_2026",
+      "limit": "Includes acquisition/perimeter and currency effects, not organic mix change."
+    },
+    {
+      "id": "M9_2026.intl_mix_change",
+      "type": "calculated",
+      "formula": "current_share-prior_share",
+      "operands": {
+        "current_share": 19.66801839151109,
+        "prior_share": 4.065049580331815
+      },
+      "result": 15.602968811179275,
+      "unit": "pp",
+      "period": "M9_2026",
+      "limit": "Includes acquisition/perimeter and currency effects, not organic mix change."
+    },
+    {
+      "id": "Q3_2026.translation_5.revenue_delta",
+      "type": "calculated",
+      "formula": "-intl*shock_pct/100",
+      "operands": {
+        "intl": 233284,
+        "shock_pct": 5
+      },
+      "result": -11664.2,
+      "unit": "USD thousands",
+      "period": "Q3 2026 static",
+      "limit": "Pure translation illustration, not company actual FX sensitivity."
+    },
+    {
+      "id": "Q3_2026.translation_5.total_revenue_pct",
+      "type": "calculated",
+      "formula": "100*delta/revenue",
+      "operands": {
+        "delta": -11664.2,
+        "revenue": 890373
+      },
+      "result": -1.3100352324250624,
+      "unit": "percent",
+      "period": "Q3 2026 static",
+      "limit": "No inference for margins, local costs or hedging."
+    },
+    {
+      "id": "Q3_2026.translation_10.revenue_delta",
+      "type": "calculated",
+      "formula": "-intl*shock_pct/100",
+      "operands": {
+        "intl": 233284,
+        "shock_pct": 10
+      },
+      "result": -23328.4,
+      "unit": "USD thousands",
+      "period": "Q3 2026 static",
+      "limit": "Pure translation illustration, not company actual FX sensitivity."
+    },
+    {
+      "id": "Q3_2026.translation_10.total_revenue_pct",
+      "type": "calculated",
+      "formula": "100*delta/revenue",
+      "operands": {
+        "delta": -23328.4,
+        "revenue": 890373
+      },
+      "result": -2.6200704648501247,
+      "unit": "percent",
+      "period": "Q3 2026 static",
+      "limit": "No inference for margins, local costs or hedging."
+    },
+    {
+      "id": "Q3_2026.hers_US_proxy",
+      "type": "calculated",
+      "formula": "US_revenue*rounded_Hers_share",
+      "operands": {
+        "US_revenue": 657089,
+        "rounded_Hers_share": 0.45
+      },
+      "result": 295690.05,
+      "unit": "USD thousands",
+      "period": "Q3 2026",
+      "limit": "Approximate US Hers revenue only, not reported exact sales or worldwide brand revenue."
+    },
+    {
+      "id": "Q3_2026.hers_US_proxy_pct_global",
+      "type": "calculated",
+      "formula": "100*US_Hers_proxy/global_revenue",
+      "operands": {
+        "US_Hers_proxy": 295690.05,
+        "global_revenue": 890373
+      },
+      "result": 33.209682908174436,
+      "unit": "percent",
+      "period": "Q3 2026",
+      "limit": "Scale of US-only approximate Hers contribution relative to total global revenue; not global brand share."
+    }
+  ],
+  "checks": {
+    "FY2024_sum": true,
+    "FY2025_sum": true,
+    "M9_2026_sum": true,
+    "Q3_2026_geography": true,
+    "M9_2026_geography": true,
+    "prior_checks_recorded_true": true,
+    "unique_new_calculation_ids": true
+  },
+  "new_findings": [
+    {
+      "id": "G02-OM-01",
+      "severity": "material",
+      "chapters": [
+        "3.13",
+        "11.1"
+      ],
+      "source_ids": [
+        "FY25",
+        "Q3"
+      ],
+      "finding": "Supplier concentration is not just theoretical: FY25 10-K identifies certain weight-loss offerings fulfilled chiefly by one supplier, and Q3 10-Q extends language to offerings chiefly fulfilled by one or a limited number. No named counterparty or revenue/purchase exposure in inspected text. FY2023–25 no single customer/partner over 10% of annual revenue; credit exposure concentrated in a different denominator. Do not extrapolate to Sep2026 receivables dominated by manufacturer rebates.",
+      "action": "Integrate exact dated disclosures. Keep counterparty shares N/D and model supply loss/margin stress conditionally, avoiding double counting."
+    },
+    {
+      "id": "G02-OM-02",
+      "severity": "governance_material",
+      "chapters": [
+        "6.5",
+        "6.7",
+        "11.1"
+      ],
+      "source_ids": [
+        "FY25",
+        "Q3",
+        "PROXY"
+      ],
+      "finding": "Vouched identity verification software supplied by company chaired by spouse of former COO; recorded payments 2.1/4.1/2.7 MUSD in FY2023/24/25. Related status ended July 2025. Terminal professional services payments 4.6 MUSD FY2023, related status ended Jan2024. Proxy identifies audit committee review policy and two FY2025 late Section16 filings described as inadvertent. Disclosed transactions are not evidence of self-dealing or improper pricing; audit committee policy not evidence of each actual review.",
+      "action": "Add related party and control table with dates, disclosure amounts, policy and limits; monitor updated proxy and related vendor relationships."
+    },
+    {
+      "id": "G02-OM-03",
+      "severity": "material",
+      "chapters": [
+        "5.9",
+        "6.5",
+        "11.1"
+      ],
+      "source_ids": [
+        "FY25",
+        "Q3"
+      ],
+      "finding": "FY25 audit opinion favorable on financial statements and ICFR within scope; ZAVA excluded from ICFR assessment/audit (less than 3% assets, less than 5% revenue). Critical audit matter on acquired platform partnerships valuation does not qualify the opinion. Q3 management found disclosure controls effective and no material ICFR changes during Q3; not an independent 2026 ICFR opinion. Subsequent M&A expands importance of controls.",
+      "action": "Add auditor evidence balancing red flags; verify FY2026 ICFR integration and acquired-business scope when available. Do not assert fraud, zero risk or a material weakness from permitted exclusion."
+    },
+    {
+      "id": "G02-OM-04",
+      "severity": "material",
+      "chapters": [
+        "2.4",
+        "5.2",
+        "8.2"
+      ],
+      "source_ids": [
+        "FY25",
+        "Q3",
+        "CANDIDATE"
+      ],
+      "finding": "Seasonality and cyclicality need explicit treatment: issuer cites weight-loss seasonality, shipping cadences, campaigns and inventory timing; recession/inflation affects affordability. Two full-year quarterly sequences and partial 2026 do not identify stable seasonality or causal cyclicality. Quarterly growth should not be extrapolated without like-for-like cohort/product/perimeter data.",
+      "action": "Add descriptive quarter mix and seasonal limitations, no invented seasonal coefficients. Note geographic/acquisition changes and timing effects."
+    },
+    {
+      "id": "G02-OM-05",
+      "severity": "material",
+      "chapters": [
+        "2.4",
+        "8.2",
+        "11.1"
+      ],
+      "source_ids": [
+        "FY25",
+        "Q3"
+      ],
+      "finding": "Foreign revenue share has materially increased. Management's Q3 view of nonmaterial FX risk refers to current operations, not a quantified future forecast. Geographic share is not currency exposure. Also correct ambiguous Hers denominator in §2.4: approx 45% of US revenue, not consolidated; no global brand estimate.",
+      "action": "Include geographic exposure and static translation diagnostic, separate FX, local operating economics and acquired sales; no automatic change to model."
+    }
+  ],
+  "coverage": [
+    {
+      "id": "C01",
+      "scope": "Business model, products, clients, monetization, recurring revenue, geography",
+      "evidence": [
+        "HIMS.md §§2.1–2.15",
+        "G02_DISCLOSURE_DRIVERS",
+        "G02_GROWTH_QUALITY",
+        "G02-OM-05"
+      ],
+      "status": "developed_pending_integration",
+      "gap": "Brand/therapy and recurring vs one-off denominators; update Hers US denominator; no complete product P&L.",
+      "resolution": "Use disclosed mix and explicit limits; no inferred exclusive GLP-1 economics."
+    },
+    {
+      "id": "C02",
+      "scope": "Organic/acquired growth, volume/price/mix, seasonality and cycle",
+      "evidence": [
+        "§§4.1,4.6,5.2,8.2",
+        "G02_GROWTH_QUALITY",
+        "G02_UNIT_ECONOMICS_MOAT",
+        "G02-OM-04"
+      ],
+      "status": "bounded_data_gap_pending_integration",
+      "gap": "No clean constant-perimeter/FX or comparable volume and price series; quarterly sequences do not identify seasonal pattern.",
+      "resolution": "Use approximate acquired bridge and US trend, explicitly not organic growth; no fabricated seasonality."
+    },
+    {
+      "id": "C03",
+      "scope": "Gross and operating margins, FCF, WC, SBC, dilution",
+      "evidence": [
+        "§§5.3–5.9",
+        "G02_CASH_QUALITY_AND_REBATES",
+        "G02_UNIT_ECONOMICS_MOAT"
+      ],
+      "status": "developed_pending_integration",
+      "gap": "RPA live exposure, normalized cash generation, full product cost/cash attribution.",
+      "resolution": "Integrate diagnostics, pass dated financing and no-double-count checks to G03."
+    },
+    {
+      "id": "C04",
+      "scope": "ROIC, reinvestment, returns and asset impairment",
+      "evidence": [
+        "§§5.6,6.7",
+        "G02_CAPITAL_ALLOCATION_ACQUISITIONS",
+        "G02-OM-03"
+      ],
+      "status": "bounded_data_gap_pending_integration",
+      "gap": "No standalone returns or actual maintenance CapEx; endpoint ROIC proxy; ZAVA row stale N/D; cash-flow classification label wrong in historical register.",
+      "resolution": "Update PPA table and correct label without double subtraction; disclose proxy and sensitivities."
+    },
+    {
+      "id": "C05",
+      "scope": "Financial strength and commitments",
+      "evidence": [
+        "§§5.5,9.3",
+        "G01_CONTRACT_LEGAL_RECONCILIATION",
+        "G01_AMENDMENTS_RECONCILIATION",
+        "G02_CASH_QUALITY_AND_REBATES",
+        "G02_REGULATORY_SUPPLIER_RISK"
+      ],
+      "status": "handoff_G03_pending",
+      "gap": "Actual Dec installment, RPA exposure, covenant headroom, eligible issuance, cash schedule not fully determinable.",
+      "resolution": "G03 validate dated cash ledger, funding, FX and contract scope; no assumed access."
+    },
+    {
+      "id": "C06",
+      "scope": "Executive roles, background, Board, succession and related-party transactions",
+      "evidence": [
+        "§§6.1–6.5",
+        "G01_COMPETITOR_LEADERSHIP",
+        "G01_OWNERSHIP_INCENTIVES",
+        "G02-OM-02",
+        "G02-OM-03"
+      ],
+      "status": "material_open",
+      "gap": "Board coverage and targeted earlier-employer public record diligence incomplete; compensation/ownership date reconciliation and related-party changes not integrated.",
+      "resolution": "Complete targeted, proportionate diligence by material executive/Board role; distinguish corporate events from individual responsibility; document query scope and nonfindings."
+    },
+    {
+      "id": "C07",
+      "scope": "Guidance execution, capital allocation and strategic objectives",
+      "evidence": [
+        "§§6.6–6.7,7.7–7.8",
+        "G02_GUIDANCE_2030_CREDIBILITY",
+        "G02_CAPITAL_ALLOCATION_ACQUISITIONS"
+      ],
+      "status": "developed_pending_integration",
+      "gap": "Non-GAAP definition changes; guidance versus realized not constant perimeter; standalone M&A results absent.",
+      "resolution": "Integrate complete revisions/conditional hurdles; no automatic adoption of 2030 plan or payout inference."
+    },
+    {
+      "id": "C08",
+      "scope": "Market sizes, sector outlook and local competition",
+      "evidence": [
+        "§§3.7–3.15",
+        "G02_DISCLOSURE_DRIVERS",
+        "G02_UNIT_ECONOMICS_MOAT"
+      ],
+      "status": "material_open",
+      "gap": "Market DTC denominator and multi-market competitor map beyond US insufficient; no robust sector history/forecast; LFMD original full source access incomplete.",
+      "resolution": "Target credible geography-specific sources for UK/EU/Australia/Canada and relevant specialty; distinguish TAM, SAM and realized share. If unavailable, explain limitations without invented precision."
+    },
+    {
+      "id": "C09",
+      "scope": "Competitive positioning, MOAT, VRIO and unit economics",
+      "evidence": [
+        "§§3.13–3.15,4.1–4.7",
+        "G02_UNIT_ECONOMICS_MOAT",
+        "G02_DISCLOSURE_DRIVERS",
+        "G02-OM-01"
+      ],
+      "status": "bounded_data_gap_pending_integration",
+      "gap": "Peer product costs, CAC, LTV and mature cohort definitions not homogeneous; incomplete proof of moat.",
+      "resolution": "Integrate negative and positive evidence, retain N/D with consequence and no premium solely for scale."
+    },
+    {
+      "id": "C10",
+      "scope": "Regulation, supplier/customer concentration, privacy, cybersecurity, accounting, FX",
+      "evidence": [
+        "§§3.6,11.1–11.4",
+        "G02_REGULATORY_SUPPLIER_RISK",
+        "G02-OM-01/03/05"
+      ],
+      "status": "developed_pending_integration",
+      "gap": "Court calendar, legal outcomes, compliance, supplier shares and FX are uncertain; cyber/security and ecological materiality need targeted evidence rather than generic labels.",
+      "resolution": "Preserve source-backed legal distinctions; review cyber and operating exposure in 10-K/10-Q; do not infer absence of incidents."
+    },
+    {
+      "id": "C11",
+      "scope": "Strategic framework and drivers (Canvas, Sankey, PESTEL, Porter, MOAT, VRIO, DAFO, CAME)",
+      "evidence": [
+        "§§2–4,7–8",
+        "G02 workpapers"
+      ],
+      "status": "material_open",
+      "gap": "Report structures present but latest evidence not integrated in text/tables/graphs; material incomplete cells; no verified review of actual integrated deliverables.",
+      "resolution": "Consolidate in fixed subheadings, no duplicate parallel narrative; maintain numeric IDs and source locators, update both report representations after G01 decision."
+    },
+    {
+      "id": "C12",
+      "scope": "Historical alpha and potential differentiated thesis",
+      "evidence": [
+        "§§9.11–9.12",
+        "G01_ALPHA_CROSSCHECK",
+        "G01_MARKET_FRESHNESS_CLOSURE"
+      ],
+      "status": "material_open",
+      "gap": "Historical total-return adjustment chain residual; no dated consensus comparison to substantiate differentiated forward view.",
+      "resolution": "Retain historical uncertainty; contrast dated consensus ranges or explicitly acknowledge no independent benchmark. No alpha forecast from absolute CAGR."
+    }
+  ],
+  "priorities": [
+    {
+      "id": "P1",
+      "scope": "Targeted diligence: executives/Board, ownership and related parties; cyber controls; explicit source limits",
+      "covers": [
+        "C06",
+        "C10"
+      ],
+      "reason": "Protocol requires material management and control evidence; missing research is remediable, not simply unavailable data."
+    },
+    {
+      "id": "P2",
+      "scope": "International markets, competitors and sector evidence; dated consensus and market expectations",
+      "covers": [
+        "C08",
+        "C12"
+      ],
+      "reason": "Geographic acquisition-driven mix makes US-only analysis inadequate; contrast available external evidence without inventing TAM or consensus."
+    },
+    {
+      "id": "P3",
+      "scope": "Consolidate seven prior workpapers and this audit into fixed report/registry, correct explicit errors, synchronize HTML and render only under authorized gate workflow",
+      "covers": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C07",
+        "C09",
+        "C11"
+      ],
+      "reason": "Research files on branch are not integrated thesis; avoid claiming candidate completion."
+    },
+    {
+      "id": "P4",
+      "scope": "G03 dated cash/contract, normalized EBIT/FCFF, scenario evidence, and numeric registry reconciliation",
+      "covers": [
+        "C03",
+        "C04",
+        "C05",
+        "C07"
+      ],
+      "reason": "Cannot self-ratify or promote; G03 work may proceed in parallel, gate order preserved."
+    }
+  ],
+  "assessment": {
+    "author": "NOT_READY_FOR_FORMAL_G02_RATIFICATION",
+    "reason": "Core economic investigation substantial but material coverage gaps and integration pending. Genuine independent G01 must precede G02 ratification. Previous workpaper checks are recorded, not independently rerun; counts are not percentage complete.",
+    "G01": "pending independent review",
+    "G02": "author research advanced; material gaps remain; pending independent review",
+    "G03": "pending",
+    "G04": "pending",
+    "G05": "pending",
+    "github_review_submissions_observed_before_write": 0,
+    "report": "unchanged",
+    "valuation": "unchanged",
+    "publication": "unchanged"
+  },
+  "limits": [
+    "Targeted public-source reads only, no new whole-file archive SHA256 or complete legal/forensic diligence asserted.",
+    "Sources already published are reused; prior check counts record individual entries, may overlap, do not imply unique independent tests or exhaustive correctness.",
+    "No quantitative completion percentage invented. Coverage statuses are author judgment, not certification. New conditional shocks are not QA11 inputs."
+  ]
+}

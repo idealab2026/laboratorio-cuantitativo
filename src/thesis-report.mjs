@@ -1883,10 +1883,21 @@ function entries(record){
  return '<tr><td>'+fmt(r*100,0)+' %</td><td>'+money(value,record.currency)+'</td><td>'+(fromRecord?'Umbral documentado':'Derivado matemático; no estimación aprobada')+'</td></tr>';
  }).join("")+'</tbody></table>';
 }
-export function verifyFullReports(doc,allowed){
+export function verifyFullReports(doc,allowed,reviewedHimsEdition=null){
  if(!doc||doc.schema!=="midas_canonical_web_reports_v1"||!Array.isArray(doc.reports)||doc.reports.length>25)throw Error("Catálogo de informes íntegros inválido");
  const out=new Map();
  for(const r of doc.reports){
+  // The certified HIMS master has embedded public sources and is opened
+  // through its approved static document. Keep the text for corpus readers.
+  if(r?.reviewedHimsEdition!==undefined){
+   if(r.ticker!=="HIMS"||out.has(r.ticker)||!allowed.has(r.ticker)||
+      r.reviewedHimsEdition!=="2026-12-12"||r.reviewedHimsEdition!==reviewedHimsEdition||
+      r.publication_gate!=="approved"||typeof r.source_text!=="string"||
+      r.source_text.length<500||r.source_text.length>600000||
+      /file:\/\/|\/Users\/|\bpersonal_[a-z0-9_]+/i.test(r.source_text))throw Error("Edición íntegra de HIMS no válida");
+   out.set(r.ticker,r);
+   continue;
+  }
   if(!r||!tickerPattern.test(r.ticker||"")||out.has(r.ticker)||!allowed.has(r.ticker)||r.publication_gate!=="approved"||
      typeof r.source_text!=="string"||r.source_text.length<500||r.source_text.length>180000||
      /https?:\/\/|[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}|\bpersonal_[a-z0-9_]+/i.test(r.source_text))throw Error("Informe no aprobado o no redactado: "+(r?.ticker||"?"));

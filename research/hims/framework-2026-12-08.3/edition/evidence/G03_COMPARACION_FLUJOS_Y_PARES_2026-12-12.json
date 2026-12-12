@@ -1,0 +1,165 @@
+{
+  "ticker": "HIMS",
+  "date": "2026-12-12",
+  "dcf_date": "2031-12-31",
+  "main_method_and_prices_unchanged": true,
+  "comparison": {
+    "Bear": {
+      "idc_2031_usd": 1.5372492262158297,
+      "original_dcf_2031_usd": 0.6558975153965787,
+      "integrated_dcf_2031_usd": 1.7207827100973367,
+      "dcf_integrated_15pct_entry_usd": 0.8468207152849895,
+      "discount_rate": 0.12,
+      "stable_growth": 0.02,
+      "incremental_roic": 0.16,
+      "amortization_tax_shield_fraction": 1,
+      "extra_capex_musd": 0,
+      "ending_cash_musd": 200,
+      "ending_new_debt_musd": 87.2561395965572,
+      "ending_economic_net_debt_musd": 489.7561395965572,
+      "new_draw_2031_musd": 0,
+      "new_financing_fee_and_equity_2031_musd": 0,
+      "inputs_and_output": {
+        "control": "G04_INTEGRATED_DCF_REINVESTMENT_STRESS_2026-12-11.json#/grid/11",
+        "funding_replay": "G04_INTEGRATED_DCF_REINVESTMENT_STRESS_2026-12-11.json#/replays/1/capital",
+        "original_dcf": "G03_IDC_DCF_RECONSTRUCTION_2026-12-10.json#/original_DCF_controls/0"
+      }
+    },
+    "Base": {
+      "idc_2031_usd": 13.765475921153598,
+      "original_dcf_2031_usd": 8.610842473201956,
+      "integrated_dcf_2031_usd": 8.957042710263522,
+      "dcf_integrated_15pct_entry_usd": 4.407883267443167,
+      "discount_rate": 0.12,
+      "stable_growth": 0.03,
+      "incremental_roic": 0.16,
+      "amortization_tax_shield_fraction": 1,
+      "extra_capex_musd": 34.81517038079997,
+      "ending_cash_musd": 200,
+      "ending_new_debt_musd": 796.2117960110676,
+      "ending_economic_net_debt_musd": 1198.7117960110677,
+      "new_draw_2031_musd": 0,
+      "new_financing_fee_and_equity_2031_musd": 0,
+      "inputs_and_output": {
+        "control": "G04_INTEGRATED_DCF_REINVESTMENT_STRESS_2026-12-11.json#/grid/65",
+        "funding_replay": "G04_INTEGRATED_DCF_REINVESTMENT_STRESS_2026-12-11.json#/replays/7/capital",
+        "original_dcf": "G03_IDC_DCF_RECONSTRUCTION_2026-12-10.json#/original_DCF_controls/1"
+      }
+    },
+    "Bull": {
+      "idc_2031_usd": 46.43403937520034,
+      "original_dcf_2031_usd": 35.34483691571276,
+      "integrated_dcf_2031_usd": 31.256126675045962,
+      "dcf_integrated_15pct_entry_usd": 15.38156758124532,
+      "discount_rate": 0.12,
+      "stable_growth": 0.03,
+      "incremental_roic": 0.16,
+      "amortization_tax_shield_fraction": 1,
+      "extra_capex_musd": 543.7724213952,
+      "ending_cash_musd": 200,
+      "ending_new_debt_musd": 380.9366365842,
+      "ending_economic_net_debt_musd": 783.4366365842,
+      "new_draw_2031_musd": 0,
+      "new_financing_fee_and_equity_2031_musd": 0,
+      "inputs_and_output": {
+        "control": "G04_INTEGRATED_DCF_REINVESTMENT_STRESS_2026-12-11.json#/grid/227",
+        "funding_replay": "G04_INTEGRATED_DCF_REINVESTMENT_STRESS_2026-12-11.json#/replays/25/capital",
+        "original_dcf": "G03_IDC_DCF_RECONSTRUCTION_2026-12-10.json#/original_DCF_controls/3"
+      }
+    }
+  },
+  "controls_interpretation": "Misma fecha en ambos DCF y valoración principal. El control integrado modifica transición, reinversión y saldo financiero. Los supuestos de tasa y retorno incremental no son observaciones y el horizonte mensual termina en 2031.",
+  "comparable_wc_sensitivity": {
+    "source": "https://www.sec.gov/Archives/edgar/data/1809519/000180951926000224/gdrx-20251231.htm",
+    "locators": [
+      "Explanatory Note, 24/11/2026",
+      "Consolidated Statements of Cash Flows FY2025, F-7",
+      "Note 2, Prescription Reimbursement Assets and Prescription Reimbursement Liabilities"
+    ],
+    "filing_fy2025_financials_unchanged": true,
+    "reference_ev_musd": 870.1308580400001,
+    "reimbursement_assets_as_absorption_musd": 75.387,
+    "reimbursement_liabilities_as_funding_musd": 114.341,
+    "narrow_wc_absorption_musd": 83.875,
+    "narrow_fcf_musd": -22.132000000000005,
+    "narrow_reconstruction": "G03_IDC_DCF_RECONSTRUCTION_2026-12-10.json#/peer_rows/2",
+    "sensitivity_scope": "Conserva el puente estrecho de balance y añade las dos variaciones de reembolsos, netas de adquisiciones, del estado de flujos. El EV usa la referencia de 04/12/2026 junto a un denominador FY2025. Diagnóstico de clasificación y comparabilidad.",
+    "wc_plus_reimbursements_musd": 44.92100000000001,
+    "fcf_with_reimbursements_musd": 16.82199999999999,
+    "mixed_date_ev_over_fcf_sensitivity": 51.72576733087627
+  },
+  "lifemd_revised_basis": {
+    "source": "https://www.sec.gov/Archives/edgar/data/948320/000149315226051463/R12.htm",
+    "location": "10-Q Q3 2026, Note 2, efectos de la revisión en FY2025",
+    "period": "2025-12-31",
+    "revised_revenue_musd": 193.81819199999998,
+    "revised_operating_loss_musd": -9.137656,
+    "input_workpaper": "G03_IDC_DCF_RECONSTRUCTION_2026-12-10.json#/peer_rows/1"
+  },
+  "quarterly_guidance_consistency": {
+    "source": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000242/hims-20260930x8xkearningsr.htm",
+    "location": "Financial Outlook, Q4 2026 y FY2026. Estados y ventas observadas a 9M2026.",
+    "guidance_quarterly_revenue_bounds_musd": [
+      875,
+      895
+    ],
+    "observed_nine_months_revenue_musd": 2251.691,
+    "bull_annual_revenue_assumption_musd": 3150,
+    "bull_implied_q4_revenue_musd": 898.3090000000002,
+    "difference_above_quarterly_max_musd": 3.3090000000001965,
+    "qualification": "Escenario congelado, no observación. Parte del extremo superior del rango anual y lo concilia con ventas realizadas en nueve meses.",
+    "model_input": "G03_ANNUAL_OPERATING_ASSUMPTIONS_2026-12-10.json#/fy2026_estimated_budget/2"
+  },
+  "base_ga_and_assets": {
+    "model_inputs": "G03_ANNUAL_OPERATING_ASSUMPTIONS_2026-12-10.json",
+    "source": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/hims-20260930.htm",
+    "locations": [
+      "MD&A, General and administrative expenses",
+      "Nota 7, Property, Equipment and Software"
+    ],
+    "historical_legal_contingencies_in_ga_musd": 62.5,
+    "ttm_ga_musd": 502.692,
+    "ttm_ga_without_specific_legal_contingency_musd": 440.192,
+    "ttm_sales_musd": 2869.5089999999996,
+    "base_terminal_revenue_musd": 6036.499983360001,
+    "base_terminal_ga_musd": 452.73749875199974,
+    "base_fcff_musd": 214.26554491904002,
+    "fcff_with_fy25_ga_ratio_musd": 27.875426438982082,
+    "non_in_service_gross_ppe_musd": 238.925,
+    "total_gross_ppe_musd": 472.477,
+    "non_in_service_pct": 50.56859910641153,
+    "formulas": {
+      "ttm_ga_without_specific_legal_contingency_musd": "G&A TTM GAAP − contingencia legal explícita",
+      "base_terminal_ga": "ventas terminales × G&A/ventas supuesto",
+      "non_in_service_pct": "100 × no puesto en servicio / inmovilizado bruto"
+    },
+    "limit": "Mantiene fijas las demás variables de la operación. El impacto se mide en FCFF, sin aplicar a esa variación un precio independiente ni asumir una financiación nueva."
+  },
+  "acquisition_service_cash_bridge": {
+    "source": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/hims-20260930.htm",
+    "locations": [
+      "Notas 2, 3 y 12",
+      "Estado de flujos consolidado"
+    ],
+    "acquisition_workpaper": "G03_ACQUISITION_OBLIGATION_RECONCILIATION_2026-12-09.json",
+    "eucalyptus_expense_at_closing_musd": 6.0,
+    "eucalyptus_max_remaining_at_acquisition_musd": 131.3,
+    "historical_operating_earnout_cash_musd": 12.058,
+    "historical_operating_deferred_acquisition_cash_musd": 9.089,
+    "cash_adjustment_on_ebit_path": "FCFF = FCFF que conserva el gasto en EBIT + aumento del pasivo devengado del período, ajustado por liquidaciones en acciones, traspasos y FX.",
+    "alternative_cash_ledger": "Excluir el pasivo de servicio del circulante usado en FCFF, devolver el gasto no pagado en el presupuesto y deducir una vez los pagos de caja, incluidos los del saldo de apertura. Si una liquidación está en el calendario de compras, clasificarla allí una sola vez.",
+    "open": "La empresa no desglosa saldo de apertura, devengos, cuantías pagaderas por fecha ni forma de liquidación por beneficiario. El techo contractual inicial no es un importe pendiente. Seguir la conciliación desde el cierre de septiembre y contrastar el pago efectivo de diciembre antes de ajustar precios."
+  },
+  "central_discount_rate_sensitivity": [
+    {
+      "rate": 0.16,
+      "price_usd": 4.788733850280726,
+      "model_row": "G04_INTEGRATED_DCF_REINVESTMENT_STRESS_2026-12-11.json#/grid/68"
+    },
+    {
+      "rate": 0.18,
+      "price_usd": 3.5243903474497946,
+      "model_row": "G04_INTEGRATED_DCF_REINVESTMENT_STRESS_2026-12-11.json#/grid/71"
+    }
+  ]
+}

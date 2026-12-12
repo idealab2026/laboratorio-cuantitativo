@@ -1,0 +1,322 @@
+{
+  "ticker": "HIMS",
+  "research_cutoff": "2026-12-12",
+  "status": "analyst_scenario_pending_actual_settlement",
+  "primary_sources": [
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/hims-20260930.htm",
+      "locator": "Note 3, Eucalyptus acquisition, paragraphs after preliminary allocation"
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000010/projecteagle-securitiessal.htm",
+      "locator": "definitions Share VWAP; clauses 4.2 and 4.5(c)–(e)"
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000163/hims-20260630xxex101eucame.htm",
+      "locator": "clause 4.5(g), cancellation of options"
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/exhibit103-ssdamendingdeed.htm",
+      "locator": "amendments to clause 4.2 and timing of Deferred Consideration"
+    }
+  ],
+  "company_disclosures_at_acquisition_musd": {
+    "service_comp_expensed_at_closing": 6.0,
+    "contingent_post_combination_comp_max_at_acquisition_date": 131.3
+  },
+  "net_incremental_definition": "Efectivo adicional frente al puente de EBIT a caja, el saldo inicial y el calendario congelados. Se concilia por obligación, fecha y divisa. Los desembolsos ya incorporados aportan cero a este estrés.",
+  "contractual_conditions": {
+    "ordinary_share_vwap_trading_sessions": 10,
+    "corporate_actions_or_earnout_dispute_can_change_terms": true,
+    "actual_eligibility_and_cap_room_confirmed": false
+  },
+  "assumed_linked_share_cap_m": 40,
+  "model": {
+    "input_base_commit": "63e7de6cfd9d04a968aa1fe28e123fc1b202d8b9",
+    "path": "research/hims/2026-12-08/model/qa11",
+    "input_fingerprints": {
+      "build_continuity.py": {
+        "git_blob": "93982a7a5c6517c39e733e26ad2921f5a8ceb242",
+        "sha256": "2d7dca7932b357da537ce02954dac5ed4a9c1a63504da59d03d595732fa9cb83"
+      },
+      "continuity_inputs.json": {
+        "git_blob": "1b69f2c477324b899665c0d2d73444a47eee2603",
+        "sha256": "6c59194238f1f0ca33739194543c0d38d29ac274a1905afc520c0e180a44a434"
+      },
+      "basis/model_inputs.json": {
+        "git_blob": "5e4d12bc6f3bb75b417bb6b83d22bd340a850670",
+        "sha256": "4c932c27644f12c295f83e857f3ac53eccf09a8d2bb35f15e32fabc65b9427c0"
+      },
+      "basis/normalized_historical_statistics.json": {
+        "git_blob": "be10a00e89b5185c27f0990f8d0061a344b50d14",
+        "sha256": "c9a587f6f6a1a699cfb823f3c6bda3dfe8ba3c945944a659b975dbee95cfefea"
+      },
+      "basis/qa10_model.py": {
+        "git_blob": "075ea8ea15e1323059137fec4ee25a3f43dbf034",
+        "sha256": "a49087ae8d1c93898f0dc99eba9f7bd87ae124c9bbc6f931b162f579af383057"
+      }
+    },
+    "design": "Append one hypothetical cash-only payment that is incremental to the frozen calendar. Keep the operating path, lender assumptions, and all existing payments fixed. The same-day payment is inserted after the frozen events. The linked variant uses the existing acquisition-linked reason prefix. The unlinked variant changes that classification only.",
+    "run": "python3 research/hims/framework-2026-12-08.3/reproduce_eucalyptus_cash_stress.py ."
+  },
+  "thresholds_by_payment_date": {
+    "2027-06-30": {
+      "last_funded_musd": 7.204762116016354,
+      "first_unfunded_musd": 7.204762116307393
+    },
+    "2027-12-15": {
+      "last_funded_musd": 7.258933033735957,
+      "first_unfunded_musd": 7.258933034026995
+    },
+    "2028-03-31": {
+      "last_funded_musd": 7.258933033735957,
+      "first_unfunded_musd": 7.258933034026995
+    }
+  },
+  "cases": [
+    {
+      "payment_date": "2028-03-31",
+      "incremental_cash_musd": 0,
+      "included_in_analyst_acquisition_share_cap": true,
+      "status": "CONDITIONAL_CONTINUATION",
+      "combined_issued_shares_m": 39.00220851867303,
+      "failure": null
+    },
+    {
+      "payment_date": "2027-06-30",
+      "incremental_cash_musd": 7,
+      "included_in_analyst_acquisition_share_cap": true,
+      "status": "CONDITIONAL_CONTINUATION",
+      "combined_issued_shares_m": 39.97164238250464,
+      "failure": null
+    },
+    {
+      "payment_date": "2027-06-30",
+      "incremental_cash_musd": 8,
+      "included_in_analyst_acquisition_share_cap": true,
+      "status": "UNFUNDED_PATH_NOT_AUTOMATIC_ZERO",
+      "combined_issued_shares_m": 36.179961113174755,
+      "failure": {
+        "date": "2028-03-31",
+        "reason": "RESIDUAL_EARNOUT_CARRYING_PROXY_2028-03-31",
+        "net_cash_needed": 28.591999999999985,
+        "gross_equity_needed": 29.4762886597938,
+        "shares_needed": 3.93017182130584,
+        "rescue_shares_available": 99.58243991596615,
+        "acquisition_aggregated_shares_available": 3.820038886825248,
+        "status": "UNFUNDED_PATH_NOT_AUTOMATIC_ZERO",
+        "cash_before": 200.0
+      }
+    },
+    {
+      "payment_date": "2027-06-30",
+      "incremental_cash_musd": 20,
+      "included_in_analyst_acquisition_share_cap": true,
+      "status": "UNFUNDED_PATH_NOT_AUTOMATIC_ZERO",
+      "combined_issued_shares_m": 37.841847736886095,
+      "failure": {
+        "date": "2028-03-31",
+        "reason": "RESIDUAL_EARNOUT_CARRYING_PROXY_2028-03-31",
+        "net_cash_needed": 28.591999999999985,
+        "gross_equity_needed": 29.4762886597938,
+        "shares_needed": 3.93017182130584,
+        "rescue_shares_available": 97.92055329225481,
+        "acquisition_aggregated_shares_available": 2.1581522631139087,
+        "status": "UNFUNDED_PATH_NOT_AUTOMATIC_ZERO",
+        "cash_before": 200.0
+      }
+    },
+    {
+      "payment_date": "2027-06-30",
+      "incremental_cash_musd": 40,
+      "included_in_analyst_acquisition_share_cap": true,
+      "status": "UNFUNDED_PATH_NOT_AUTOMATIC_ZERO",
+      "combined_issued_shares_m": 28.696268979947156,
+      "failure": {
+        "date": "2027-12-01",
+        "reason": "EUC_DEFERRED_2027-12-01",
+        "net_cash_needed": 85.16923076923075,
+        "gross_equity_needed": 87.80333068992861,
+        "shares_needed": 11.707110758657148,
+        "rescue_shares_available": 108.50278002005285,
+        "acquisition_aggregated_shares_available": 11.303731020052844,
+        "status": "UNFUNDED_PATH_NOT_AUTOMATIC_ZERO",
+        "cash_before": 200.0
+      }
+    },
+    {
+      "payment_date": "2027-12-15",
+      "incremental_cash_musd": 7,
+      "included_in_analyst_acquisition_share_cap": true,
+      "status": "CONDITIONAL_CONTINUATION",
+      "combined_issued_shares_m": 39.96440783138781,
+      "failure": null
+    },
+    {
+      "payment_date": "2027-12-15",
+      "incremental_cash_musd": 8,
+      "included_in_analyst_acquisition_share_cap": true,
+      "status": "UNFUNDED_PATH_NOT_AUTOMATIC_ZERO",
+      "combined_issued_shares_m": 36.17169305475551,
+      "failure": {
+        "date": "2028-03-31",
+        "reason": "RESIDUAL_EARNOUT_CARRYING_PROXY_2028-03-31",
+        "net_cash_needed": 28.591999999999985,
+        "gross_equity_needed": 29.4762886597938,
+        "shares_needed": 3.93017182130584,
+        "rescue_shares_available": 99.5907079743854,
+        "acquisition_aggregated_shares_available": 3.828306945244492,
+        "status": "UNFUNDED_PATH_NOT_AUTOMATIC_ZERO",
+        "cash_before": 200.0
+      }
+    },
+    {
+      "payment_date": "2027-12-15",
+      "incremental_cash_musd": 20,
+      "included_in_analyst_acquisition_share_cap": true,
+      "status": "UNFUNDED_PATH_NOT_AUTOMATIC_ZERO",
+      "combined_issued_shares_m": 37.821177590837976,
+      "failure": {
+        "date": "2028-03-31",
+        "reason": "RESIDUAL_EARNOUT_CARRYING_PROXY_2028-03-31",
+        "net_cash_needed": 28.591999999999985,
+        "gross_equity_needed": 29.4762886597938,
+        "shares_needed": 3.93017182130584,
+        "rescue_shares_available": 97.94122343830291,
+        "acquisition_aggregated_shares_available": 2.17882240916202,
+        "status": "UNFUNDED_PATH_NOT_AUTOMATIC_ZERO",
+        "cash_before": 200.0
+      }
+    },
+    {
+      "payment_date": "2027-12-15",
+      "incremental_cash_musd": 40,
+      "included_in_analyst_acquisition_share_cap": true,
+      "status": "UNFUNDED_PATH_NOT_AUTOMATIC_ZERO",
+      "combined_issued_shares_m": 34.8637576595665,
+      "failure": {
+        "date": "2027-12-15",
+        "reason": "RESIDUAL_EARNOUT_REVIEW_INCREMENTAL_SERVICE",
+        "net_cash_needed": 40.0,
+        "gross_equity_needed": 41.23711340206186,
+        "shares_needed": 5.498281786941581,
+        "rescue_shares_available": 102.3352913404335,
+        "acquisition_aggregated_shares_available": 5.136242340433496,
+        "status": "UNFUNDED_PATH_NOT_AUTOMATIC_ZERO",
+        "cash_before": 200.0
+      }
+    },
+    {
+      "payment_date": "2028-03-31",
+      "incremental_cash_musd": 7,
+      "included_in_analyst_acquisition_share_cap": true,
+      "status": "CONDITIONAL_CONTINUATION",
+      "combined_issued_shares_m": 39.96440783138781,
+      "failure": null
+    },
+    {
+      "payment_date": "2028-03-31",
+      "incremental_cash_musd": 8,
+      "included_in_analyst_acquisition_share_cap": true,
+      "status": "UNFUNDED_PATH_NOT_AUTOMATIC_ZERO",
+      "combined_issued_shares_m": 39.00220851867303,
+      "failure": {
+        "date": "2028-03-31",
+        "reason": "RESIDUAL_EARNOUT_REVIEW_INCREMENTAL_SERVICE",
+        "net_cash_needed": 8.0,
+        "gross_equity_needed": 8.247422680412372,
+        "shares_needed": 1.0996563573883162,
+        "rescue_shares_available": 96.76019251046786,
+        "acquisition_aggregated_shares_available": 0.997791481326967,
+        "status": "UNFUNDED_PATH_NOT_AUTOMATIC_ZERO",
+        "cash_before": 200.0
+      }
+    },
+    {
+      "payment_date": "2028-03-31",
+      "incremental_cash_musd": 20,
+      "included_in_analyst_acquisition_share_cap": true,
+      "status": "UNFUNDED_PATH_NOT_AUTOMATIC_ZERO",
+      "combined_issued_shares_m": 39.00220851867303,
+      "failure": {
+        "date": "2028-03-31",
+        "reason": "RESIDUAL_EARNOUT_REVIEW_INCREMENTAL_SERVICE",
+        "net_cash_needed": 20.0,
+        "gross_equity_needed": 20.61855670103093,
+        "shares_needed": 2.7491408934707904,
+        "rescue_shares_available": 96.76019251046786,
+        "acquisition_aggregated_shares_available": 0.997791481326967,
+        "status": "UNFUNDED_PATH_NOT_AUTOMATIC_ZERO",
+        "cash_before": 200.0
+      }
+    },
+    {
+      "payment_date": "2028-03-31",
+      "incremental_cash_musd": 40,
+      "included_in_analyst_acquisition_share_cap": true,
+      "status": "UNFUNDED_PATH_NOT_AUTOMATIC_ZERO",
+      "combined_issued_shares_m": 39.00220851867303,
+      "failure": {
+        "date": "2028-03-31",
+        "reason": "RESIDUAL_EARNOUT_REVIEW_INCREMENTAL_SERVICE",
+        "net_cash_needed": 40.0,
+        "gross_equity_needed": 41.23711340206186,
+        "shares_needed": 5.498281786941581,
+        "rescue_shares_available": 96.76019251046786,
+        "acquisition_aggregated_shares_available": 0.997791481326967,
+        "status": "UNFUNDED_PATH_NOT_AUTOMATIC_ZERO",
+        "cash_before": 200.0
+      }
+    },
+    {
+      "payment_date": "2028-03-31",
+      "incremental_cash_musd": 8,
+      "included_in_analyst_acquisition_share_cap": false,
+      "status": "CONDITIONAL_CONTINUATION",
+      "combined_issued_shares_m": 39.00220851867303,
+      "failure": null,
+      "incremental_rescue_outside_share_cap": {
+        "gross_musd": 8.247422680412372,
+        "fee_musd": 0.24742268041237114,
+        "net_musd": 8.0,
+        "shares_m": 1.0996563573883162,
+        "committed": false
+      }
+    },
+    {
+      "payment_date": "2028-03-31",
+      "incremental_cash_musd": 20,
+      "included_in_analyst_acquisition_share_cap": false,
+      "status": "CONDITIONAL_CONTINUATION",
+      "combined_issued_shares_m": 39.00220851867303,
+      "failure": null,
+      "incremental_rescue_outside_share_cap": {
+        "gross_musd": 20.61855670103093,
+        "fee_musd": 0.6185567010309279,
+        "net_musd": 20.0,
+        "shares_m": 2.7491408934707904,
+        "committed": false
+      }
+    },
+    {
+      "payment_date": "2028-03-31",
+      "incremental_cash_musd": 40,
+      "included_in_analyst_acquisition_share_cap": false,
+      "status": "CONDITIONAL_CONTINUATION",
+      "combined_issued_shares_m": 39.00220851867303,
+      "failure": null,
+      "incremental_rescue_outside_share_cap": {
+        "gross_musd": 41.23711340206186,
+        "fee_musd": 1.2371134020618557,
+        "net_musd": 40.0,
+        "shares_m": 5.498281786941581,
+        "committed": false
+      }
+    }
+  ],
+  "next_observations": [
+    "Conciliar cierre de noviembre y liquidación de diciembre por tipo de obligación, moneda y forma de pago cuando se divulguen.",
+    "Conciliar remuneración devengada y saldada durante el servicio y puente del balance inicial al saldo final.",
+    "Verificar capacidad accionarial remanente y agregación con ampliaciones de financiación. Repetir el calendario a cada cambio material."
+  ]
+}

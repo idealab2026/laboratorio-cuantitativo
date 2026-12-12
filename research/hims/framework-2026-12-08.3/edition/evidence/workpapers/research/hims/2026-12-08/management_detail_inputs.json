@@ -1,0 +1,274 @@
+{
+  "schema": "hims_management_deep_dive_v1",
+  "status": "author_extracted_primary_sources_pending_independent_review",
+  "sources": [
+    {
+      "id": "MGT-PAY",
+      "title": "Hims & Hers — proxy: remuneración individual y concesiones",
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000060/hims-20260428.htm",
+      "locator": "2025 Summary Compensation Table, pp.48–49; RSU grants, pp.43–44; Stock Ownership Guidelines, p.46",
+      "date": "2026-04-28",
+      "retrieved_at": "2026-12-08"
+    },
+    {
+      "id": "MGT-OWN",
+      "title": "Hims & Hers — proxy: acciones emitidas y derechos adquiribles",
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000060/hims-20260428.htm",
+      "locator": "Security Ownership, pp.22–24, footnotes 4–8, 12–13; 16 April 2026",
+      "date": "2026-04-28",
+      "retrieved_at": "2026-12-08"
+    },
+    {
+      "id": "MGT-GOV",
+      "title": "Hims & Hers — proxy: gobierno, sucesión y controles",
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000060/hims-20260428.htm",
+      "locator": "Controlled Company Exemption; Board Leadership; Nominating and Corporate Governance Committee; Risk Committee; Compensation Recovery Policy",
+      "date": "2026-04-28",
+      "retrieved_at": "2026-12-08"
+    },
+    {
+      "id": "MGT-CRUISE",
+      "title": "NHTSA — acuerdo con Cruise por notificación incompleta",
+      "url": "https://www.nhtsa.gov/press-releases/consent-order-cruise-crash-reporting",
+      "locator": "Statement, scope and reporting remediation",
+      "date": "2024-09-30",
+      "retrieved_at": "2026-12-08"
+    },
+    {
+      "id": "MGT-OIG",
+      "title": "DOT OIG — procedimiento y acuerdo de procesamiento diferido de Cruise",
+      "url": "https://www.oig.dot.gov/library-item/46548",
+      "locator": "Investigations; corporate defendant and deferred prosecution agreement",
+      "date": "2024-11-14",
+      "retrieved_at": "2026-12-08"
+    },
+    {
+      "id": "MGT-GM",
+      "title": "General Motors — FY2024 Form 10-K, estrategia Cruise",
+      "url": "https://www.sec.gov/Archives/edgar/data/1467858/000146785825000032/gm-20241231.htm",
+      "locator": "Item 1A, autonomous driving strategy and capital allocation",
+      "date": "2025-01-28",
+      "retrieved_at": "2026-12-08"
+    },
+    {
+      "id": "MGT-CASH",
+      "title": "Hims & Hers — Q3 2026 Form 10-Q: caja por acción",
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/hims-20260930.htm",
+      "locator": "p.45 Free Cash Flow reconciliation; p.36 Stock-Based Compensation; Note16 weighted average basic Class A/V common shares; nine months ended September 30, 2026/2025",
+      "date": "2026-11-09",
+      "retrieved_at": "2026-12-08"
+    },
+    {
+      "id": "MGT-EUC",
+      "title": "Hims & Hers — Q3 2026 Form 10-Q: inversión Eucalyptus",
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/hims-20260930.htm",
+      "locator": "Liquidity and Capital Resources, pp.53–54; Note3 acquisition consideration, limits and payment terms",
+      "date": "2026-11-09",
+      "retrieved_at": "2026-12-08"
+    }
+  ],
+  "compensation_year": 2025,
+  "ownership_date": "2026-04-16",
+  "issued": {
+    "class_a": 222693408,
+    "class_v": 8377623
+  },
+  "executives": [
+    {
+      "id": "Dudum",
+      "role": "CEO",
+      "salary": 494792,
+      "bonus": 0,
+      "stock": 10635352,
+      "options": 11000000,
+      "incentive": 585763,
+      "other": 243000,
+      "total": 22958907,
+      "existing": [
+        887684,
+        8640870,
+        8377623
+      ],
+      "rsu": 154991,
+      "acquirable_options": 5709169,
+      "beneficial": 23770337,
+      "rsu_grant": 306406
+    },
+    {
+      "id": "Okupe",
+      "role": "CFO",
+      "salary": 530875,
+      "bonus": 0,
+      "stock": 7473689,
+      "options": 0,
+      "incentive": 376763,
+      "other": 17481,
+      "total": 8398808,
+      "existing": [
+        281867,
+        7853
+      ],
+      "rsu": 71616,
+      "acquirable_options": 157784,
+      "beneficial": 519120,
+      "rsu_grant": 183719
+    },
+    {
+      "id": "Elshenawy",
+      "role": "CTO",
+      "salary": 375000,
+      "bonus": 3000000,
+      "stock": 57216276,
+      "options": 0,
+      "incentive": 278470,
+      "other": 0,
+      "total": 60869746,
+      "existing": [
+        0
+      ],
+      "rsu": 282597,
+      "acquirable_options": 0,
+      "beneficial": 282597,
+      "rsu_grant": 1036339
+    },
+    {
+      "id": "Chi",
+      "role": "COO",
+      "salary": 485000,
+      "bonus": 0,
+      "stock": 6898799,
+      "options": 0,
+      "incentive": 340914,
+      "other": 3000,
+      "total": 7727713,
+      "existing": [
+        407282
+      ],
+      "rsu": 86264,
+      "acquirable_options": 311303,
+      "beneficial": 804849,
+      "rsu_grant": 169587
+    },
+    {
+      "id": "Boughton",
+      "role": "CLO",
+      "salary": 464375,
+      "bonus": 0,
+      "stock": 4024269,
+      "options": 0,
+      "incentive": 305065,
+      "other": 3000,
+      "total": 4796709,
+      "existing": [
+        308831
+      ],
+      "rsu": 42261,
+      "acquirable_options": 487693,
+      "beneficial": 838785,
+      "rsu_grant": 98925
+    },
+    {
+      "id": "Carroll",
+      "role": "CMO",
+      "salary": null,
+      "bonus": null,
+      "stock": null,
+      "options": null,
+      "incentive": null,
+      "other": null,
+      "total": null,
+      "existing": [
+        182440
+      ],
+      "rsu": 29582,
+      "acquirable_options": 0,
+      "beneficial": 212022,
+      "rsu_grant": null
+    },
+    {
+      "id": "Autor",
+      "role": "CPO",
+      "salary": null,
+      "bonus": null,
+      "stock": null,
+      "options": null,
+      "incentive": null,
+      "other": null,
+      "total": null,
+      "existing": [
+        27782
+      ],
+      "rsu": 36575,
+      "acquirable_options": 0,
+      "beneficial": 64357,
+      "rsu_grant": null
+    }
+  ],
+  "former_neos": [
+    {
+      "id": "Baird",
+      "salary": 341292,
+      "bonus": 0,
+      "stock": 8048579,
+      "options": 0,
+      "incentive": 0,
+      "other": 3000,
+      "total": 8392871,
+      "rsu_grant": 197851
+    },
+    {
+      "id": "Kabbani",
+      "salary": 227273,
+      "bonus": 1000000,
+      "stock": 13486199,
+      "options": 0,
+      "incentive": 0,
+      "other": 148833,
+      "total": 14862305,
+      "rsu_grant": 216333
+    }
+  ],
+  "cto_vesting": {
+    "years": 4,
+    "first_vest_pct": 25,
+    "first_vest_date": "2026-06-15",
+    "remaining_pct": 75
+  },
+  "cash_periods": [
+    {
+      "period": "9M2025",
+      "cfo": 238.694,
+      "capex_assets": 166.657,
+      "capex_software": 12.053,
+      "reported_fcf": 59.984,
+      "sbc_expense": 100.756,
+      "basic_a": 215874844,
+      "basic_v": 8377623
+    },
+    {
+      "period": "9M2026",
+      "cfo": 118.81,
+      "capex_assets": 89.05,
+      "capex_software": 18.947,
+      "reported_fcf": 10.813,
+      "sbc_expense": 143.455,
+      "basic_a": 222950836,
+      "basic_v": 8377623
+    }
+  ],
+  "euc": {
+    "accounting_price": 968.5,
+    "upfront_cash": 225,
+    "deferred": 683.9,
+    "contingent_fair_value": 59.6,
+    "contingent_ceiling": 96.6,
+    "deferred_paid": 130.3,
+    "settlement_share_cap_pct": 19.9
+  },
+  "limitations": [
+    "Beneficial ownership includes near-term vesting/exercise rights; existing shares are the shares expressly identified as issued in individual footnotes, not net personal wealth or December holdings.",
+    "Compensation at grant-date fair value is not cash realized or share dilution in that year. Missing compensation outside named executive officer table is N/D, not zero. Former executives are excluded from current holding comparison.",
+    "Basic weighted average A+V shares, used consistently for both nine-month periods, are not fully economically diluted shares. FCF less expensed SBC is an analytical diagnostic, not cash paid, and does not include capitalized SBC or all acquisition payments.",
+    "Cruise sources concern corporate acts and outcomes; no individual finding against the CTO is established by these documents. Prior-employer background screening remains incomplete for other executives."
+  ]
+}

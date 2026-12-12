@@ -1,0 +1,269 @@
+{
+  "metadata": {
+    "company": "Hims & Hers Health, Inc.",
+    "ticker": "HIMS",
+    "cik": "0001773751",
+    "as_of": "2026-12-06",
+    "review_date": "2026-12-07",
+    "last_fy": 2025,
+    "forecast_base_fy": 2026,
+    "horizon_fy": 2031,
+    "currency": "USD",
+    "money_unit": "USD_millions",
+    "shares_unit": "millions",
+    "status": "RESEARCH_SCENARIOS_NOT_APPROVED_VALUATION",
+    "reference_price": 14.87,
+    "reference_price_date": "2026-12-04",
+    "reference_shares": 234.412422,
+    "reference_shares_date": "2026-11-06",
+    "balance_shares": 234.398098,
+    "balance_date": "2026-09-30",
+    "terminal_multiple_selected": null,
+    "canonical_price_target": null,
+    "cash_flow_label": "Forecast operating cash budgets exclude separately scheduled opening liabilities, including items potentially classified in CFO by the issuer. They are not predictions of issuer-reported FCF without a classification bridge."
+  },
+  "opening": {
+    "liquidity": 712.221,
+    "convertible_2030_face": 1000,
+    "convertible_2032_face": 402.5,
+    "deferred_book": 563.098,
+    "earnout_book": 170.766,
+    "eucalyptus_deferred_proxy": 553.6
+  },
+  "common": {
+    "tax_rate": 0.25,
+    "liquidity_floor": 200,
+    "cash_yield": 0.03,
+    "new_financing_rate": 0.08,
+    "new_financing_fee": 0.02,
+    "net_settlement_withholding_fraction": 0.4,
+    "award_cash_cost_factor": 1,
+    "maintenance_revenue_pct": 0.03,
+    "ppe_da_revenue_pct": [
+      0.02,
+      0.022,
+      0.024,
+      0.025,
+      0.026
+    ],
+    "existing_intangible_amortization": [
+      97.689,
+      76.67,
+      48.313,
+      25.283,
+      20
+    ],
+    "terminal_new_note_amortization": 2.2,
+    "ppa_2031_assumption_range": [
+      15,
+      30
+    ],
+    "legal_cash_2027": 62.5,
+    "peptide_milestone_cash_2027": 20,
+    "rpa_unwind_2027": 0,
+    "eucalyptus_equity_fraction": 0,
+    "eucalyptus_share_settlement_price": 14.87,
+    "eucalyptus_share_capacity_assumption": null,
+    "residual_earnout_payment_factor": 1,
+    "annual_intra_year_allocation": "Equal monthly operating cash; obligations paid before that month's operating cash. Hypothesis, not seasonal guidance.",
+    "convertible_policy": "Repay 2030 principal cash on 2030-05-15; retain 2032 face. No automatic conversion, no new revolver availability, no capped-call proceeds.",
+    "financing_policy": "Conditional new generic financing as required, 8% cash cost/2% issuance fee, no maturity within horizon; excess cash repays it. This is a funding requirement, not evidence of access.",
+    "sbc_policy": "Two separate paths: economic cash-neutralization proxy at expense+capitalized SBC; or net stock settlement with cash withholding and net dilution. No extra future award dilution in neutralization path.",
+    "q4_paid_adjustment_scope": "Cash operating transaction/service costs newly incurred after September. Explicitly excludes settlement of opening acquisition liabilities, legal provision, milestones and any payment in obligation_ledger.",
+    "existing_vested_options": [
+      {
+        "label": "ordinary_exercisable",
+        "shares_m": 4.001,
+        "strike": 6.21,
+        "limitation": "weighted strike proxy; actual disclosed range0.06\u201315.17; mean remaining term4.87years"
+      },
+      {
+        "label": "CEO_June2020_remaining",
+        "shares_m": 1.640075,
+        "strike": 2.43,
+        "limitation": "Fully vested; grant4.869209 less exercised3.229134. Exercise timing before horizon not modeled."
+      },
+      {
+        "label": "CEO_Feb2022_vested",
+        "shares_m": 2.08564,
+        "strike": 5.01,
+        "limitation": "Fully vested; no exercise reported atSeptember. Future settlement timing not modeled."
+      }
+    ],
+    "option_policy": "Separate vested legacy option intrinsic-value proxy in terminal equity, conditional exercise by horizon. Proceeds credited once with zero incremental return; no new-award double count; weighted strikes approximate and do not price time value. Not proof all options survive to2031."
+  },
+  "scenarios": {
+    "Bear": {
+      "revenue_2026": 3130,
+      "growth": [
+        0.06,
+        0.04,
+        0.03,
+        0.03,
+        0.03
+      ],
+      "ebit_margin": [
+        -0.07,
+        -0.05,
+        -0.03,
+        -0.01,
+        0.005
+      ],
+      "cash_capex_pct": [
+        0.05,
+        0.048,
+        0.047,
+        0.045,
+        0.045
+      ],
+      "wc_on_incremental_revenue": 0.15,
+      "sbc_pct": [
+        0.07,
+        0.07,
+        0.065,
+        0.06,
+        0.06
+      ],
+      "capitalized_sbc_pct": [
+        0.003,
+        0.003,
+        0.003,
+        0.003,
+        0.003
+      ],
+      "stock_settlement_price": 10,
+      "q4_adj_ebitda": 70,
+      "q4_paid_adjustments": 35,
+      "q4_cash_capex": 55,
+      "q4_cash_tax": 8,
+      "q4_net_cash_interest": 2,
+      "q4_lease_other": 0,
+      "q4_delta_wc": 20,
+      "q4_sbc": 70,
+      "q4_capitalized_sbc": 3.5
+    },
+    "Base": {
+      "revenue_2026": 3140,
+      "growth": [
+        0.18,
+        0.16,
+        0.14,
+        0.12,
+        0.1
+      ],
+      "ebit_margin": [
+        -0.03,
+        0.005,
+        0.035,
+        0.06,
+        0.08
+      ],
+      "cash_capex_pct": [
+        0.06,
+        0.055,
+        0.05,
+        0.048,
+        0.045
+      ],
+      "wc_on_incremental_revenue": 0.075,
+      "sbc_pct": [
+        0.06,
+        0.055,
+        0.05,
+        0.045,
+        0.04
+      ],
+      "capitalized_sbc_pct": [
+        0.003,
+        0.0025,
+        0.002,
+        0.002,
+        0.002
+      ],
+      "stock_settlement_price": 15,
+      "q4_adj_ebitda": 80,
+      "q4_paid_adjustments": 25,
+      "q4_cash_capex": 45,
+      "q4_cash_tax": 4,
+      "q4_net_cash_interest": 3,
+      "q4_lease_other": 2,
+      "q4_delta_wc": 10,
+      "q4_sbc": 65,
+      "q4_capitalized_sbc": 3.2
+    },
+    "Bull": {
+      "revenue_2026": 3150,
+      "growth": [
+        0.28,
+        0.24,
+        0.22,
+        0.2,
+        0.18
+      ],
+      "ebit_margin": [
+        -0.01,
+        0.03,
+        0.065,
+        0.1,
+        0.13
+      ],
+      "cash_capex_pct": [
+        0.07,
+        0.065,
+        0.06,
+        0.055,
+        0.05
+      ],
+      "wc_on_incremental_revenue": 0.03,
+      "sbc_pct": [
+        0.055,
+        0.048,
+        0.042,
+        0.035,
+        0.03
+      ],
+      "capitalized_sbc_pct": [
+        0.003,
+        0.0025,
+        0.002,
+        0.0018,
+        0.0015
+      ],
+      "stock_settlement_price": 25,
+      "q4_adj_ebitda": 90,
+      "q4_paid_adjustments": 15,
+      "q4_cash_capex": 35,
+      "q4_cash_tax": 0,
+      "q4_net_cash_interest": 5,
+      "q4_lease_other": 3,
+      "q4_delta_wc": -10,
+      "q4_sbc": 60,
+      "q4_capitalized_sbc": 3
+    }
+  },
+  "sensitivity": {
+    "exit_multiples": [
+      10,
+      15,
+      20,
+      25,
+      30
+    ],
+    "required_returns": [
+      0.1,
+      0.15,
+      0.2
+    ],
+    "dcf_rates": [
+      0.1,
+      0.12,
+      0.14
+    ],
+    "dcf_growth": [
+      0.02,
+      0.03,
+      0.04
+    ],
+    "dcf_steady_roic": 0.16
+  }
+}

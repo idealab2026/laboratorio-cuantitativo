@@ -1,0 +1,636 @@
+{
+  "schema": "midas_g01_ownership_incentives_review_v1",
+  "date": "2026-12-09",
+  "ticker": "HIMS",
+  "candidate_commit": "65bbdd8e9be24a053525f21c03aab651ce0f52ca",
+  "candidate_report_blob": "4fae68bb26068c65fa45a750026a4a9428898b41",
+  "scope": "Author-side G01 R3 primary proxy verification. Five exact SEC-hosted HTML documents opened at targeted locators, not full raw-byte archival or independent gate decision.",
+  "sources": {
+    "HIMS": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000060/hims-20260428.htm",
+      "date": "2026-04-28",
+      "ownership_date": "2026-04-16",
+      "fiscal_year_end": "2025-12-31",
+      "ownership_locator": "Security Ownership of Certain Beneficial Owners and Management, pp.22–24, footnotes 2–8,12–13",
+      "cash_incentive_locator": "Compensation Discussion and Analysis, pp.40–41, Annual Incentive Bonus Plan Payments"
+    },
+    "TDOC": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1477449/000147744926000020/tdoc-20260406.htm",
+      "date": "2026-04-06",
+      "ownership_date": "2026-03-26",
+      "fiscal_year_end": "2025-12-31",
+      "ownership_locator": "Stock ownership matters, p.70, notes 1–2",
+      "cash_incentive_locator": "Executive compensation, pp.39–41, Corporate Scorecard and 2025 Cash bonus table"
+    },
+    "LFMD": {
+      "url": "https://www.sec.gov/Archives/edgar/data/948320/000149315226020419/formdef14a.htm",
+      "date": "2026-04-29",
+      "ownership_date": "2026-04-22",
+      "fiscal_year_end": "2025-12-31",
+      "ownership_locator": "Security Ownership of Certain Beneficial Owners and Management, pp.25–26, notes 1–4",
+      "cash_incentive_locator": "2025 Corporate Bonus Program, pp.17–18, payout table; Summary Compensation Table note 1"
+    },
+    "GDRX": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1809519/000180951926000091/gdrx-20260429.htm",
+      "date": "2026-04-29",
+      "ownership_date": "2026-04-20",
+      "fiscal_year_end": "2025-12-31",
+      "ownership_locator": "Security Ownership of Certain Beneficial Owners and Management, pp.59–61, notes 1–4 and 8",
+      "cash_incentive_locator": "2025 Annual Cash Incentive Program, pp.29–31, retention forfeiture, margin gate and revenue table"
+    },
+    "DOCS": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1516513/000151651326000032/docs-20260715.htm",
+      "date": "2026-07-15",
+      "ownership_date": "2026-06-10",
+      "fiscal_year_end": "2026-03-31",
+      "ownership_locator": "Security Ownership of Certain Beneficial Owners and Management, pp.55–56, note 4",
+      "cash_incentive_locator": "Short-Term Cash Incentive Compensation, p.34; Performance-Based RSUs, pp.36–37; 2026 Summary Compensation Table"
+    }
+  },
+  "capital_denominators": {
+    "HIMS": {
+      "class_A": 222693408,
+      "class_V": 8377623,
+      "votes_A": 1,
+      "votes_V": 175
+    },
+    "TDOC": {
+      "common": 180431102,
+      "votes_common": 1
+    },
+    "LFMD": {
+      "common": 47599667
+    },
+    "GDRX": {
+      "class_A": 104711186,
+      "class_B": 233964187,
+      "footnote3_class_A": 102468711,
+      "votes_A": 1,
+      "votes_B": 10
+    },
+    "DOCS": {
+      "class_A": 131441071,
+      "class_B": 50896611,
+      "votes_A": 1,
+      "votes_B": 10
+    }
+  },
+  "ownership": {
+    "rows": [
+      {
+        "ticker": "HIMS",
+        "name": "Dudum",
+        "ownership_date": "2026-04-16",
+        "source": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000060/hims-20260428.htm",
+        "locator": "Security Ownership of Certain Beneficial Owners and Management, pp.22–24, footnotes 2–8,12–13; note 4; direct A, affiliated trusts A and V; RSUs and options",
+        "issued_components": [
+          887684,
+          8640870,
+          8377623
+        ],
+        "rights_components": [
+          154991,
+          5709169
+        ],
+        "issued_attributed": 17906177,
+        "rights_60d": 5864160,
+        "beneficial_total_reported": 23770337,
+        "beneficial_total_calculated": 23770337,
+        "beneficial_total_matches": true,
+        "issued_denominator": 231071031,
+        "issued_attributed_pct": 7.749208943461199,
+        "formula": "100*(887684+8640870+8377623)/231071031",
+        "candidate_issued": 17906177,
+        "candidate_rights": 5864160,
+        "candidate_issued_matches": true,
+        "candidate_rights_matches": true,
+        "qualification": "Attributed issued shares include family/trust/entity interests where stated; not necessarily sole beneficial economic ownership or personal net wealth. 0 rights means none in the ownership row, not no outstanding awards."
+      },
+      {
+        "ticker": "HIMS",
+        "name": "Okupe",
+        "ownership_date": "2026-04-16",
+        "source": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000060/hims-20260428.htm",
+        "locator": "Security Ownership of Certain Beneficial Owners and Management, pp.22–24, footnotes 2–8,12–13; note 5; direct A and affiliated trust; RSUs and options",
+        "issued_components": [
+          281867,
+          7853
+        ],
+        "rights_components": [
+          71616,
+          157784
+        ],
+        "issued_attributed": 289720,
+        "rights_60d": 229400,
+        "beneficial_total_reported": 519120,
+        "beneficial_total_calculated": 519120,
+        "beneficial_total_matches": true,
+        "issued_denominator": 231071031,
+        "issued_attributed_pct": 0.12538135946604229,
+        "formula": "100*(281867+7853)/231071031",
+        "candidate_issued": 289720,
+        "candidate_rights": 229400,
+        "candidate_issued_matches": true,
+        "candidate_rights_matches": true,
+        "qualification": "Attributed issued shares include family/trust/entity interests where stated; not necessarily sole beneficial economic ownership or personal net wealth. 0 rights means none in the ownership row, not no outstanding awards."
+      },
+      {
+        "ticker": "HIMS",
+        "name": "Elshenawy",
+        "ownership_date": "2026-04-16",
+        "source": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000060/hims-20260428.htm",
+        "locator": "Security Ownership of Certain Beneficial Owners and Management, pp.22–24, footnotes 2–8,12–13; note 6; RSUs only at snapshot",
+        "issued_components": [
+          0
+        ],
+        "rights_components": [
+          282597
+        ],
+        "issued_attributed": 0,
+        "rights_60d": 282597,
+        "beneficial_total_reported": 282597,
+        "beneficial_total_calculated": 282597,
+        "beneficial_total_matches": true,
+        "issued_denominator": 231071031,
+        "issued_attributed_pct": 0,
+        "formula": "100*(0)/231071031",
+        "candidate_issued": 0,
+        "candidate_rights": 282597,
+        "candidate_issued_matches": true,
+        "candidate_rights_matches": true,
+        "qualification": "Attributed issued shares include family/trust/entity interests where stated; not necessarily sole beneficial economic ownership or personal net wealth. 0 rights means none in the ownership row, not no outstanding awards."
+      },
+      {
+        "ticker": "HIMS",
+        "name": "Chi",
+        "ownership_date": "2026-04-16",
+        "source": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000060/hims-20260428.htm",
+        "locator": "Security Ownership of Certain Beneficial Owners and Management, pp.22–24, footnotes 2–8,12–13; note 7; direct A, RSUs and options",
+        "issued_components": [
+          407282
+        ],
+        "rights_components": [
+          86264,
+          311303
+        ],
+        "issued_attributed": 407282,
+        "rights_60d": 397567,
+        "beneficial_total_reported": 804849,
+        "beneficial_total_calculated": 804849,
+        "beneficial_total_matches": true,
+        "issued_denominator": 231071031,
+        "issued_attributed_pct": 0.1762583558126765,
+        "formula": "100*(407282)/231071031",
+        "candidate_issued": 407282,
+        "candidate_rights": 397567,
+        "candidate_issued_matches": true,
+        "candidate_rights_matches": true,
+        "qualification": "Attributed issued shares include family/trust/entity interests where stated; not necessarily sole beneficial economic ownership or personal net wealth. 0 rights means none in the ownership row, not no outstanding awards."
+      },
+      {
+        "ticker": "HIMS",
+        "name": "Boughton",
+        "ownership_date": "2026-04-16",
+        "source": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000060/hims-20260428.htm",
+        "locator": "Security Ownership of Certain Beneficial Owners and Management, pp.22–24, footnotes 2–8,12–13; note 8; direct A, RSUs and options",
+        "issued_components": [
+          308831
+        ],
+        "rights_components": [
+          42261,
+          487693
+        ],
+        "issued_attributed": 308831,
+        "rights_60d": 529954,
+        "beneficial_total_reported": 838785,
+        "beneficial_total_calculated": 838785,
+        "beneficial_total_matches": true,
+        "issued_denominator": 231071031,
+        "issued_attributed_pct": 0.13365197647817653,
+        "formula": "100*(308831)/231071031",
+        "candidate_issued": 308831,
+        "candidate_rights": 529954,
+        "candidate_issued_matches": true,
+        "candidate_rights_matches": true,
+        "qualification": "Attributed issued shares include family/trust/entity interests where stated; not necessarily sole beneficial economic ownership or personal net wealth. 0 rights means none in the ownership row, not no outstanding awards."
+      },
+      {
+        "ticker": "HIMS",
+        "name": "Carroll",
+        "ownership_date": "2026-04-16",
+        "source": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000060/hims-20260428.htm",
+        "locator": "Security Ownership of Certain Beneficial Owners and Management, pp.22–24, footnotes 2–8,12–13; note 13; direct A and RSUs",
+        "issued_components": [
+          182440
+        ],
+        "rights_components": [
+          29582
+        ],
+        "issued_attributed": 182440,
+        "rights_60d": 29582,
+        "beneficial_total_reported": 212022,
+        "beneficial_total_calculated": 212022,
+        "beneficial_total_matches": true,
+        "issued_denominator": 231071031,
+        "issued_attributed_pct": 0.07895407711233175,
+        "formula": "100*(182440)/231071031",
+        "candidate_issued": 182440,
+        "candidate_rights": 29582,
+        "candidate_issued_matches": true,
+        "candidate_rights_matches": true,
+        "qualification": "Attributed issued shares include family/trust/entity interests where stated; not necessarily sole beneficial economic ownership or personal net wealth. 0 rights means none in the ownership row, not no outstanding awards."
+      },
+      {
+        "ticker": "HIMS",
+        "name": "Autor",
+        "ownership_date": "2026-04-16",
+        "source": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000060/hims-20260428.htm",
+        "locator": "Security Ownership of Certain Beneficial Owners and Management, pp.22–24, footnotes 2–8,12–13; note 12; direct A and RSUs",
+        "issued_components": [
+          27782
+        ],
+        "rights_components": [
+          36575
+        ],
+        "issued_attributed": 27782,
+        "rights_60d": 36575,
+        "beneficial_total_reported": 64357,
+        "beneficial_total_calculated": 64357,
+        "beneficial_total_matches": true,
+        "issued_denominator": 231071031,
+        "issued_attributed_pct": 0.012023142788504717,
+        "formula": "100*(27782)/231071031",
+        "candidate_issued": 27782,
+        "candidate_rights": 36575,
+        "candidate_issued_matches": true,
+        "candidate_rights_matches": true,
+        "qualification": "Attributed issued shares include family/trust/entity interests where stated; not necessarily sole beneficial economic ownership or personal net wealth. 0 rights means none in the ownership row, not no outstanding awards."
+      },
+      {
+        "ticker": "TDOC",
+        "name": "Divita",
+        "ownership_date": "2026-03-26",
+        "source": "https://www.sec.gov/Archives/edgar/data/1477449/000147744926000020/tdoc-20260406.htm",
+        "locator": "Stock ownership matters, p.70, notes 1–2; p.70 shares/options/RSUs; <1% reported",
+        "issued_components": [
+          364784
+        ],
+        "rights_components": [
+          0
+        ],
+        "issued_attributed": 364784,
+        "rights_60d": 0,
+        "beneficial_total_reported": 364784,
+        "beneficial_total_calculated": 364784,
+        "beneficial_total_matches": true,
+        "issued_denominator": 180431102,
+        "issued_attributed_pct": 0.20217356983165796,
+        "formula": "100*(364784)/180431102",
+        "candidate_issued": 364784,
+        "candidate_rights": 0,
+        "candidate_issued_matches": true,
+        "candidate_rights_matches": true,
+        "qualification": "Attributed issued shares include family/trust/entity interests where stated; not necessarily sole beneficial economic ownership or personal net wealth. 0 rights means none in the ownership row, not no outstanding awards."
+      },
+      {
+        "ticker": "LFMD",
+        "name": "Schreiber",
+        "ownership_date": "2026-04-22",
+        "source": "https://www.sec.gov/Archives/edgar/data/948320/000149315226020419/formdef14a.htm",
+        "locator": "Security Ownership of Certain Beneficial Owners and Management, pp.25–26, notes 1–4; note 2: Schreiber Holdings LLC, direct shares, children's shares; sole voting and dispositive power; personal economic exposure to controlled vehicles not quantified",
+        "issued_components": [
+          2475721,
+          200000,
+          27994
+        ],
+        "rights_components": [
+          0
+        ],
+        "issued_attributed": 2703715,
+        "rights_60d": 0,
+        "beneficial_total_reported": 2703715,
+        "beneficial_total_calculated": 2703715,
+        "beneficial_total_matches": true,
+        "issued_denominator": 47599667,
+        "issued_attributed_pct": 5.680113266338607,
+        "formula": "100*(2475721+200000+27994)/47599667",
+        "candidate_issued": null,
+        "candidate_rights": null,
+        "candidate_issued_matches": null,
+        "candidate_rights_matches": null,
+        "qualification": "Attributed issued shares include family/trust/entity interests where stated; not necessarily sole beneficial economic ownership or personal net wealth. 0 rights means none in the ownership row, not no outstanding awards."
+      },
+      {
+        "ticker": "LFMD",
+        "name": "Webb Dray",
+        "ownership_date": "2026-04-22",
+        "source": "https://www.sec.gov/Archives/edgar/data/948320/000149315226020419/formdef14a.htm",
+        "locator": "Security Ownership of Certain Beneficial Owners and Management, pp.25–26, notes 1–4; note 3: common stock only",
+        "issued_components": [
+          240000
+        ],
+        "rights_components": [
+          0
+        ],
+        "issued_attributed": 240000,
+        "rights_60d": 0,
+        "beneficial_total_reported": 240000,
+        "beneficial_total_calculated": 240000,
+        "beneficial_total_matches": true,
+        "issued_denominator": 47599667,
+        "issued_attributed_pct": 0.5042052079902155,
+        "formula": "100*(240000)/47599667",
+        "candidate_issued": 240000,
+        "candidate_rights": null,
+        "candidate_issued_matches": true,
+        "candidate_rights_matches": null,
+        "qualification": "Attributed issued shares include family/trust/entity interests where stated; not necessarily sole beneficial economic ownership or personal net wealth. 0 rights means none in the ownership row, not no outstanding awards."
+      },
+      {
+        "ticker": "LFMD",
+        "name": "Galluppi",
+        "ownership_date": "2026-04-22",
+        "source": "https://www.sec.gov/Archives/edgar/data/948320/000149315226020419/formdef14a.htm",
+        "locator": "Security Ownership of Certain Beneficial Owners and Management, pp.25–26, notes 1–4; note 4: American Nutra Tech LLC plus direct; sole voting/dispositive power, economic exposure to vehicle not inferred",
+        "issued_components": [
+          1644800,
+          165449
+        ],
+        "rights_components": [
+          0
+        ],
+        "issued_attributed": 1810249,
+        "rights_60d": 0,
+        "beneficial_total_reported": 1810249,
+        "beneficial_total_calculated": 1810249,
+        "beneficial_total_matches": true,
+        "issued_denominator": 47599667,
+        "issued_attributed_pct": 3.8030707231628322,
+        "formula": "100*(1644800+165449)/47599667",
+        "candidate_issued": 1810249,
+        "candidate_rights": null,
+        "candidate_issued_matches": true,
+        "candidate_rights_matches": null,
+        "qualification": "Attributed issued shares include family/trust/entity interests where stated; not necessarily sole beneficial economic ownership or personal net wealth. 0 rights means none in the ownership row, not no outstanding awards."
+      },
+      {
+        "ticker": "GDRX",
+        "name": "Barnes",
+        "ownership_date": "2026-04-20",
+        "source": "https://www.sec.gov/Archives/edgar/data/1809519/000180951926000091/gdrx-20260429.htm",
+        "locator": "Security Ownership of Certain Beneficial Owners and Management, pp.59–61, notes 1–4 and 8; note 8; direct A and options exercisable within 60 days",
+        "issued_components": [
+          584825
+        ],
+        "rights_components": [
+          2828232
+        ],
+        "issued_attributed": 584825,
+        "rights_60d": 2828232,
+        "beneficial_total_reported": 3413057,
+        "beneficial_total_calculated": 3413057,
+        "beneficial_total_matches": true,
+        "issued_denominator": 338675373,
+        "issued_attributed_pct": 0.17268010803962414,
+        "formula": "100*(584825)/338675373",
+        "candidate_issued": 584825,
+        "candidate_rights": 2828232,
+        "candidate_issued_matches": true,
+        "candidate_rights_matches": true,
+        "qualification": "Attributed issued shares include family/trust/entity interests where stated; not necessarily sole beneficial economic ownership or personal net wealth. 0 rights means none in the ownership row, not no outstanding awards."
+      },
+      {
+        "ticker": "DOCS",
+        "name": "Tangney",
+        "ownership_date": "2026-06-10",
+        "source": "https://www.sec.gov/Archives/edgar/data/1516513/000151651326000032/docs-20260715.htm",
+        "locator": "Security Ownership of Certain Beneficial Owners and Management, pp.55–56, note 4; note 4; two trust/LLC B holdings, direct B, direct A, exercisable B options; spouse sole manager of annuity vehicle",
+        "issued_components": [
+          23953330,
+          20000000,
+          3921666,
+          1952982
+        ],
+        "rights_components": [
+          5818000
+        ],
+        "issued_attributed": 49827978,
+        "rights_60d": 5818000,
+        "beneficial_total_reported": 55645978,
+        "beneficial_total_calculated": 55645978,
+        "beneficial_total_matches": true,
+        "issued_denominator": 182337682,
+        "issued_attributed_pct": 27.32730692496135,
+        "formula": "100*(23953330+20000000+3921666+1952982)/182337682",
+        "candidate_issued": 49827978,
+        "candidate_rights": 5818000,
+        "candidate_issued_matches": true,
+        "candidate_rights_matches": true,
+        "qualification": "Attributed issued shares include family/trust/entity interests where stated; not necessarily sole beneficial economic ownership or personal net wealth. 0 rights means none in the ownership row, not no outstanding awards."
+      }
+    ],
+    "checks": {
+      "source_documents": 5,
+      "ownership_rows": 13,
+      "beneficial_sum_matches": 13,
+      "existing_issued_values_matched": 12,
+      "existing_rights_matched": 10,
+      "unavailable_candidate_fields_preserved": 3
+    },
+    "limitations": "Historical snapshot dates differ across companies. Attributed ownership ratios are analytical measures, not comparable personal net wealth or fully diluted holdings. Do not infer subsequent purchases/sales, control or vesting. Ownership data for private rivals not established."
+  },
+  "source_definition_issues": [
+    {
+      "id": "G01-OWN-HIMS-VOTE",
+      "source": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000060/hims-20260428.htm",
+      "locator": "Security Ownership of Certain Beneficial Owners and Management, pp.22–24, footnotes 2–8,12–13",
+      "reported_vote_pct": 87.73,
+      "issued_only_vote_pct": 87.37756380239361,
+      "beneficial_with_own_rights_in_both_pct": 87.42124264620242,
+      "beneficial_numerator_issued_denominator_pct": 87.72480671821009,
+      "formulas": [
+        "100*(887684+8640870+175*8377623)/(222693408+175*8377623)",
+        "100*(887684+8640870+175*8377623+154991+5709169)/(222693408+175*8377623+154991+5709169)",
+        "100*(887684+8640870+175*8377623+154991+5709169)/(222693408+175*8377623)"
+      ],
+      "finding": "The reported 87.73% is confirmed as disclosed, but it is not the same as the actual issued-only voting arithmetic (87.38%). Including beneficial rights in the numerator but using the issued voting denominator approximately reproduces the reported value. Do not equate reported beneficial voting power to issued votes; exact convention/rounding unconfirmed.",
+      "severity": "qualification, not an allegation or valuation change"
+    },
+    {
+      "id": "G01-OWN-GDRX-DENOM",
+      "source": "https://www.sec.gov/Archives/edgar/data/1809519/000180951926000091/gdrx-20260429.htm",
+      "locator": "Security Ownership of Certain Beneficial Owners and Management, pp.59–61, notes 1–4 and 8",
+      "reported_classA_pct": 3.2,
+      "reported_rule13d3_classA_pct": "<1%",
+      "reported_combined_votes": "<1%",
+      "class_A_main_text": 104711186,
+      "class_A_note3": 102468711,
+      "denominator_gap": 2242475,
+      "beneficial_A_using_note3_pct": 3.241363806734636,
+      "beneficial_A_using_main_text_pct": 3.173772988059132,
+      "beneficial_all_classes_with_own_rights_pct": 0.9994204892800472,
+      "formulas": [
+        "104711186-102468711",
+        "100*3413057/(102468711+2828232)",
+        "100*3413057/(104711186+2828232)",
+        "100*3413057/(104711186+233964187+2828232)"
+      ],
+      "finding": "Printed note 3 class A denominator differs from introductory denominator for the same date. The printed <1% Rule 13d-3 Class A figure does not reproduce using its own disclosed denominator and Barnes's options; it is near 1% on an all-classes basis. Preserve as published with qualification, not a clean Class A percentage. No inference of reporting misconduct.",
+      "severity": "unresolved definition/source inconsistency"
+    },
+    {
+      "id": "G01-OWN-DOCS-DENOM",
+      "source": "https://www.sec.gov/Archives/edgar/data/1516513/000151651326000032/docs-20260715.htm",
+      "locator": "Security Ownership of Certain Beneficial Owners and Management, pp.55–56, note 4",
+      "reported_total_ownership_pct": 30.1,
+      "reported_voting_pct": 77.1,
+      "issued_attributed_pct": 27.32730692496135,
+      "beneficial_with_own_options_pct": 29.574434005134112,
+      "formulas": [
+        "100*49827978/(131441071+50896611)",
+        "100*55645978/(131441071+50896611+5818000)"
+      ],
+      "finding": "Reported 30.1% total ownership is documented; a direct calculation under the stated person-specific option treatment yields about 29.57%. Do not silently replace the published percentage. The 27.33% issued-attributed measure is independently reproducible and is not personal unencumbered economic ownership.",
+      "severity": "unresolved definition/source inconsistency"
+    }
+  ],
+  "incentives": [
+    {
+      "ticker": "HIMS",
+      "fiscal_year": 2025,
+      "weights_pct": {
+        "revenue": 60,
+        "adjusted_ebitda": 40
+      },
+      "source_reported_achievement_pct": {
+        "revenue": 91.54,
+        "adjusted_ebitda": 97
+      },
+      "weighted_pct": 93.724,
+      "formula": "0.6*91.54+0.4*97",
+      "reported_payout_pct": 93.72,
+      "target_cash_usd": 625000,
+      "actual_cash_usd": 585763,
+      "actual_cash_over_target_pct": 93.72208,
+      "actual_cash_formula": "100*585763/625000",
+      "revenue_usd_m": {
+        "threshold_50": 1600,
+        "target": 2500,
+        "actual_displayed": 2350
+      },
+      "adjusted_ebitda_usd_m": {
+        "threshold_50": 208,
+        "target": 325,
+        "actual_displayed": 318
+      },
+      "qualification": "Achievement is payout-scale interpolation, not actual/target ratio. Rounded displayed actual performance/achievement cannot produce every exact dollar; do not infer discrepancy from displayed rounding. No explicit FCF/share metric in annual plan.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000060/hims-20260428.htm",
+      "locator": "Compensation Discussion and Analysis, pp.40–41, Annual Incentive Bonus Plan Payments"
+    },
+    {
+      "ticker": "TDOC",
+      "fiscal_year": 2025,
+      "weights_pct": {
+        "revenue": 30,
+        "adjusted_ebitda": 40,
+        "strategic_OKRs": 20,
+        "organizational_OKRs": 10
+      },
+      "target_cash_usd": 800000,
+      "actual_cash_usd": 584000,
+      "actual_cash_over_target_pct": 73,
+      "actual_cash_formula": "100*584000/800000",
+      "reported_payout_pct": 73,
+      "qualification": "Overall company performance scorecard, not individual CEO goals. OKR detailed definitions not disclosed; no independent reconstruction of confidential results.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1477449/000147744926000020/tdoc-20260406.htm",
+      "locator": "Executive compensation, pp.39–41, Corporate Scorecard and 2025 Cash bonus table"
+    },
+    {
+      "ticker": "LFMD",
+      "fiscal_year": 2025,
+      "weights_pct": {
+        "telehealth_net_revenue": 35,
+        "telehealth_adjusted_ebitda": 65
+      },
+      "revenue_usd_m": {
+        "target_low": 205,
+        "target_high": 218,
+        "actual": 194.1
+      },
+      "ebitda_usd_m": {
+        "target_low": 20,
+        "target_high": 25,
+        "actual": 15.3
+      },
+      "target_cash_usd": 375000,
+      "actual_cash_usd": 0,
+      "reported_payout_pct": 0,
+      "additional_cash_usd": {
+        "transaction_bonus": 240000,
+        "discretionary": 25000
+      },
+      "qualification": "Operating thresholds missed; transaction and discretionary bonus not the performance payout.",
+      "source": "https://www.sec.gov/Archives/edgar/data/948320/000149315226020419/formdef14a.htm",
+      "locator": "2025 Corporate Bonus Program, pp.17–18, payout table; Summary Compensation Table note 1"
+    },
+    {
+      "ticker": "GDRX",
+      "fiscal_year": 2025,
+      "margin_gate_pct": 31.5,
+      "actual_margin_pct": 33.95,
+      "revenue_usd_thousands": {
+        "threshold": 810000,
+        "target_low": 830000,
+        "target_high": 835000,
+        "actual": 796853
+      },
+      "revenue_threshold_shortfall_usd_thousands": 13147,
+      "formula": "810000-796853",
+      "target_cash_usd": 825000,
+      "actual_cash_usd": 0,
+      "corporate_scorecard_payout_pct": 0,
+      "additional_cash_usd": {
+        "signing_bonus": 550000,
+        "retention_bonus": 2000000
+      },
+      "qualification": "Margin gate passed; revenue threshold missed. CEO and CFO also explicitly forfeited ordinary annual cash bonus under retention agreements. No bonus does not mean no cash awards.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1809519/000180951926000091/gdrx-20260429.htm",
+      "locator": "2025 Annual Cash Incentive Program, pp.29–31, retention forfeiture, margin gate and revenue table"
+    },
+    {
+      "ticker": "DOCS",
+      "fiscal_year": 2026,
+      "annual_ceo_cash_bonus_target": null,
+      "annual_ceo_cash_bonus_paid": 0,
+      "reported_cash_payout_pct": null,
+      "psu_weights_pct": {
+        "revenue": 67,
+        "adjusted_ebitda": 33
+      },
+      "psu_targets_shares": [
+        11278,
+        255433
+      ],
+      "psu_awardable_shares": [
+        13642,
+        308972
+      ],
+      "psu_reported_achievement_pct": 120.96,
+      "qualification": "No short-term cash bonus opportunity for CEO. FY ended 2026-03-31. The 120.96% achievement relates to separate equity awards, subject to service, not cash payout or guaranteed receipt. First and second vest dates 2026-05-15 and 2028-05-15 respectively, as disclosed.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1516513/000151651326000032/docs-20260715.htm",
+      "locator": "Short-Term Cash Incentive Compensation, p.34; Performance-Based RSUs, pp.36–37; 2026 Summary Compensation Table"
+    }
+  ],
+  "interpretation": "Annual cash incentive designs differ. HIMS growth and adjusted EBITDA incentives need independent monitoring of economic FCF/share, dilution and capital allocation. No quality rank derived from bonus alone. G02 to evaluate incentive design and governance; G03 to map every new number, denominator and derived formula. Distinguish published and derived values; retain scope and confidentiality limitations.",
+  "reserves": {
+    "R1": "unchanged; historical adjusted prices/corporate actions residual",
+    "R2": "unchanged; indexed primary content, raw bytes/live completeness pending",
+    "R3": "Ownership table targeted check completed, 13/13 beneficial totals reconcile, all 12 available issued and 10 available rights fields reconcile. CEO incentive design/payout mapped for 5 firms. Source definition caveats three, further private-peer/regulatory material review remains.",
+    "R4": "This record provides source and derivation localizers; report integration and G03 occurrence coverage pending",
+    "R5": "separate review pending"
+  },
+  "gate": "pending",
+  "other_gates": "unchanged",
+  "valuation": "unchanged",
+  "publication": "unchanged"
+}

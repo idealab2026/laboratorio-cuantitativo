@@ -1,0 +1,332 @@
+{
+  "scope": "Static IDC terminal sensitivity; holds financing and ordinary shares fixed, no hedge; not revised target",
+  "source": "QA11 terminal values rounded as printed in thesis; existing vested options and convertible terms",
+  "options": [
+    {
+      "shares_m": 4.001,
+      "strike": 6.21
+    },
+    {
+      "shares_m": 1.640075,
+      "strike": 2.43
+    },
+    {
+      "shares_m": 2.08564,
+      "strike": 5.01
+    }
+  ],
+  "face": 402.5,
+  "underlying": 13.6282475,
+  "terms": {
+    "Bear": {
+      "flow": 90.247839,
+      "multiple": 12.202198,
+      "debt": 489.75614,
+      "shares": 397.766229
+    },
+    "Base": {
+      "flow": 304.813045,
+      "multiple": 16.996235,
+      "debt": 1162.923071,
+      "shares": 286.998416
+    },
+    "Bull": {
+      "flow": 775.082872,
+      "multiple": 16.996235,
+      "debt": 224.965533,
+      "shares": 267.01766
+    }
+  },
+  "centers": [
+    {
+      "scenario": "Bear",
+      "computed": 1.5372493086891046,
+      "expected": 1.5372492262158297,
+      "difference": 8.247327487609368e-8
+    },
+    {
+      "scenario": "Base",
+      "computed": 13.765476014108799,
+      "expected": 13.765475921153598,
+      "difference": 9.295520086993747e-8
+    },
+    {
+      "scenario": "Bull",
+      "computed": 46.43403953035424,
+      "expected": 46.43403937520034,
+      "difference": 1.5515389861775475e-7
+    }
+  ],
+  "cells": [
+    {
+      "scenario": "Bear",
+      "fcf_factor": 0.8,
+      "multiple_factor": 0.8,
+      "normalized_fcf": 72.19827120000001,
+      "multiple": 9.7617584,
+      "ev": 704.7820803520781,
+      "equity_before_claims": 215.02594035207807,
+      "price": 0.5405837013681674
+    },
+    {
+      "scenario": "Bear",
+      "fcf_factor": 0.8,
+      "multiple_factor": 1,
+      "normalized_fcf": 72.19827120000001,
+      "multiple": 12.202198,
+      "ev": 880.9776004400976,
+      "equity_before_claims": 391.2214604400976,
+      "price": 0.9835461935108061
+    },
+    {
+      "scenario": "Bear",
+      "fcf_factor": 0.8,
+      "multiple_factor": 1.2,
+      "normalized_fcf": 72.19827120000001,
+      "multiple": 14.642637599999999,
+      "ev": 1057.1731205281171,
+      "equity_before_claims": 567.4169805281172,
+      "price": 1.4265086856534448
+    },
+    {
+      "scenario": "Bear",
+      "fcf_factor": 1,
+      "multiple_factor": 0.8,
+      "normalized_fcf": 90.247839,
+      "multiple": 9.7617584,
+      "ev": 880.9776004400976,
+      "equity_before_claims": 391.2214604400976,
+      "price": 0.9835461935108061
+    },
+    {
+      "scenario": "Bear",
+      "fcf_factor": 1,
+      "multiple_factor": 1,
+      "normalized_fcf": 90.247839,
+      "multiple": 12.202198,
+      "ev": 1101.222000550122,
+      "equity_before_claims": 611.465860550122,
+      "price": 1.5372493086891046
+    },
+    {
+      "scenario": "Bear",
+      "fcf_factor": 1,
+      "multiple_factor": 1.2,
+      "normalized_fcf": 90.247839,
+      "multiple": 14.642637599999999,
+      "ev": 1321.4664006601463,
+      "equity_before_claims": 831.7102606601463,
+      "price": 2.090952423867403
+    },
+    {
+      "scenario": "Bear",
+      "fcf_factor": 1.2,
+      "multiple_factor": 0.8,
+      "normalized_fcf": 108.29740679999999,
+      "multiple": 9.7617584,
+      "ev": 1057.1731205281171,
+      "equity_before_claims": 567.4169805281172,
+      "price": 1.4265086856534448
+    },
+    {
+      "scenario": "Bear",
+      "fcf_factor": 1.2,
+      "multiple_factor": 1,
+      "normalized_fcf": 108.29740679999999,
+      "multiple": 12.202198,
+      "ev": 1321.4664006601463,
+      "equity_before_claims": 831.7102606601463,
+      "price": 2.090952423867403
+    },
+    {
+      "scenario": "Bear",
+      "fcf_factor": 1.2,
+      "multiple_factor": 1.2,
+      "normalized_fcf": 108.29740679999999,
+      "multiple": 14.642637599999999,
+      "ev": 1585.7596807921755,
+      "equity_before_claims": 1096.0035407921755,
+      "price": 2.7540599936103556
+    },
+    {
+      "scenario": "Base",
+      "fcf_factor": 0.8,
+      "multiple_factor": 0.8,
+      "normalized_fcf": 243.850436,
+      "multiple": 13.596988,
+      "ev": 3315.631452086768,
+      "equity_before_claims": 2152.708381086768,
+      "price": 7.437401155101252
+    },
+    {
+      "scenario": "Base",
+      "fcf_factor": 0.8,
+      "multiple_factor": 1,
+      "normalized_fcf": 243.850436,
+      "multiple": 16.996235,
+      "ev": 4144.53931510846,
+      "equity_before_claims": 2981.61624410846,
+      "price": 10.24987887021572
+    },
+    {
+      "scenario": "Base",
+      "fcf_factor": 0.8,
+      "multiple_factor": 1.2,
+      "normalized_fcf": 243.850436,
+      "multiple": 20.395481999999998,
+      "ev": 4973.447178130152,
+      "equity_before_claims": 3810.5241071301516,
+      "price": 13.062356585330186
+    },
+    {
+      "scenario": "Base",
+      "fcf_factor": 1,
+      "multiple_factor": 0.8,
+      "normalized_fcf": 304.813045,
+      "multiple": 13.596988,
+      "ev": 4144.53931510846,
+      "equity_before_claims": 2981.61624410846,
+      "price": 10.24987887021572
+    },
+    {
+      "scenario": "Base",
+      "fcf_factor": 1,
+      "multiple_factor": 1,
+      "normalized_fcf": 304.813045,
+      "multiple": 16.996235,
+      "ev": 5180.674143885574,
+      "equity_before_claims": 4017.751072885574,
+      "price": 13.765476014108799
+    },
+    {
+      "scenario": "Base",
+      "fcf_factor": 1,
+      "multiple_factor": 1.2,
+      "normalized_fcf": 304.813045,
+      "multiple": 20.395481999999998,
+      "ev": 6216.808972662689,
+      "equity_before_claims": 5053.885901662688,
+      "price": 17.28107315800188
+    },
+    {
+      "scenario": "Base",
+      "fcf_factor": 1.2,
+      "multiple_factor": 0.8,
+      "normalized_fcf": 365.775654,
+      "multiple": 13.596988,
+      "ev": 4973.447178130152,
+      "equity_before_claims": 3810.5241071301516,
+      "price": 13.062356585330186
+    },
+    {
+      "scenario": "Base",
+      "fcf_factor": 1.2,
+      "multiple_factor": 1,
+      "normalized_fcf": 365.775654,
+      "multiple": 16.996235,
+      "ev": 6216.8089726626895,
+      "equity_before_claims": 5053.885901662689,
+      "price": 17.281073158001888
+    },
+    {
+      "scenario": "Base",
+      "fcf_factor": 1.2,
+      "multiple_factor": 1.2,
+      "normalized_fcf": 365.775654,
+      "multiple": 20.395481999999998,
+      "ev": 7460.170767195227,
+      "equity_before_claims": 6297.247696195227,
+      "price": 21.499789730673584
+    },
+    {
+      "scenario": "Bull",
+      "fcf_factor": 0.8,
+      "multiple_factor": 0.8,
+      "normalized_fcf": 620.0662976,
+      "multiple": 13.596988,
+      "ev": 8431.03400767163,
+      "equity_before_claims": 8206.068474671629,
+      "price": 29.98845399521805
+    },
+    {
+      "scenario": "Bull",
+      "fcf_factor": 0.8,
+      "multiple_factor": 1,
+      "normalized_fcf": 620.0662976,
+      "multiple": 16.996235,
+      "ev": 10538.792509589535,
+      "equity_before_claims": 10313.826976589535,
+      "price": 37.297603121945244
+    },
+    {
+      "scenario": "Bull",
+      "fcf_factor": 0.8,
+      "multiple_factor": 1.2,
+      "normalized_fcf": 620.0662976,
+      "multiple": 20.395481999999998,
+      "ev": 12646.551011507441,
+      "equity_before_claims": 12421.58547850744,
+      "price": 44.606752248672436
+    },
+    {
+      "scenario": "Bull",
+      "fcf_factor": 1,
+      "multiple_factor": 0.8,
+      "normalized_fcf": 775.082872,
+      "multiple": 13.596988,
+      "ev": 10538.792509589535,
+      "equity_before_claims": 10313.826976589535,
+      "price": 37.297603121945244
+    },
+    {
+      "scenario": "Bull",
+      "fcf_factor": 1,
+      "multiple_factor": 1,
+      "normalized_fcf": 775.082872,
+      "multiple": 16.996235,
+      "ev": 13173.490636986919,
+      "equity_before_claims": 12948.525103986918,
+      "price": 46.43403953035424
+    },
+    {
+      "scenario": "Bull",
+      "fcf_factor": 1,
+      "multiple_factor": 1.2,
+      "normalized_fcf": 775.082872,
+      "multiple": 20.395481999999998,
+      "ev": 15808.188764384302,
+      "equity_before_claims": 15583.223231384301,
+      "price": 55.57047593876324
+    },
+    {
+      "scenario": "Bull",
+      "fcf_factor": 1.2,
+      "multiple_factor": 0.8,
+      "normalized_fcf": 930.0994463999999,
+      "multiple": 13.596988,
+      "ev": 12646.551011507443,
+      "equity_before_claims": 12421.585478507443,
+      "price": 44.606752248672436
+    },
+    {
+      "scenario": "Bull",
+      "fcf_factor": 1.2,
+      "multiple_factor": 1,
+      "normalized_fcf": 930.0994463999999,
+      "multiple": 16.996235,
+      "ev": 15808.188764384302,
+      "equity_before_claims": 15583.223231384301,
+      "price": 55.57047593876324
+    },
+    {
+      "scenario": "Bull",
+      "fcf_factor": 1.2,
+      "multiple_factor": 1.2,
+      "normalized_fcf": 930.0994463999999,
+      "multiple": 20.395481999999998,
+      "ev": 18969.82651726116,
+      "equity_before_claims": 18744.860984261162,
+      "price": 66.53419962885405
+    }
+  ]
+}

@@ -1,0 +1,245 @@
+{
+  "sources": {
+    "TDOC-PROXY": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1477449/000147744926000020/tdoc-20260406.htm",
+      "locator": "2025 Cash Bonus; 2026 Compensation Decisions; Summary Compensation Table; Stock Ownership, Charles Divita"
+    },
+    "LFMD-PROXY": {
+      "url": "https://www.sec.gov/Archives/edgar/data/948320/000149315226020419/formdef14a.htm",
+      "locator": "2025 Corporate Bonus Program, Summary Compensation Table and its notes, Security Ownership"
+    },
+    "GDRX-PROXY": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1809519/000180951926000091/gdrx-20260429.htm",
+      "locator": "2025 Summary Compensation Table and note 1; Security Ownership, notes 1, 4 and 8"
+    },
+    "DOCS-PROXY": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1516513/000151651326000032/docs-20260715.htm",
+      "locator": "FY2026 Summary Compensation, Pay Versus Performance, and Security Ownership, note 4"
+    },
+    "INE-ESDE": {
+      "url": "https://www.ine.es/dyngs/Prensa/es/ESdE2025.htm",
+      "locator": "Estado de salud, Índice de masa corporal"
+    },
+    "NHS-TZP": {
+      "url": "https://www.england.nhs.uk/long-read/interim-commissioning-guidance-nice-ta1026-tirzepatide/",
+      "locator": "Section 5.2, Cohorting approach, eligible population after initial implementation"
+    }
+  },
+  "proxies": {
+    "TDOC": {
+      "source": "TDOC-PROXY",
+      "fiscal_year": 2025,
+      "cash_target_achieved_pct": 73,
+      "equity_target_2026": {
+        "prior_musd": 9.7,
+        "reduced_musd": 8,
+        "grant_year": 2026
+      },
+      "sct_divita_usd": 11202996,
+      "reported_ownership_upper_bound_pct": 1
+    },
+    "LFMD": {
+      "source": "LFMD-PROXY",
+      "sct_schreiber_usd": 777075,
+      "sct_webb_dray_usd": 1934292,
+      "sct_galluppi_usd": 1169075,
+      "webb_dray_reported_upper_bound_pct": 1,
+      "schreiber_beneficial_pct": 5.68,
+      "galluppi_beneficial_pct": 3.8,
+      "cash_performance_bonus_usd": 0,
+      "transaction_bonus_usd": 240000,
+      "discretionary_bonus_usd": 25000
+    },
+    "GDRX": {
+      "source": "GDRX-PROXY",
+      "sct_barnes_usd": 23367483,
+      "cash_annual_incentive_usd": 0,
+      "barnes_sign_on_usd": 550000,
+      "barnes_retention_usd": 2000000,
+      "mcginnis_sign_on_usd": 250000,
+      "mcginnis_retention_usd": 1000000,
+      "barnes_class_a_beneficial_pct": 3.2,
+      "barnes_vote_upper_bound_pct": 1,
+      "right_window_days": 60
+    },
+    "DOCS": {
+      "source": "DOCS-PROXY",
+      "sct_tangney_usd": 19586169,
+      "fy2026": {
+        "sales_musd": 644.9,
+        "net_income_musd": 196.1,
+        "initial_100_investment": 43.96
+      },
+      "fy2025": {
+        "sales_musd": 570.4,
+        "net_income_musd": 223.2,
+        "initial_100_investment": 109.49
+      },
+      "proxy_initial_investment_usd": 100,
+      "beneficial_pct_class_a_and_b_as_converted": 30.1,
+      "combined_voting_pct": 77.1,
+      "right_window_days": 60
+    }
+  },
+  "market_context": {
+    "spain": {
+      "source": "INE-ESDE",
+      "survey_year": 2025,
+      "adult_minimum_age": 18,
+      "overweight_and_obesity_pct": 54.4,
+      "obesity_pct": 17.2
+    },
+    "nhs": {
+      "source": "NHS-TZP",
+      "eligibility_after_initial_implementation": 220000,
+      "implementation_years": 3
+    },
+    "ireland": {
+      "source": "https://www.gov.ie/en/healthy-ireland/publications/healthy-ireland-survey-2024/",
+      "locator": "Sample description",
+      "adult_sample_age": 15,
+      "survey_year": 2024
+    },
+    "us_telemedicine": {
+      "source": "https://www.cdc.gov/nchs/products/databriefs/db445.htm",
+      "locator": "NCHS DB 445 Figure 1 and Definitions",
+      "survey_year": 2021,
+      "usage_pct": 37.0,
+      "survey_window_months": 12,
+      "brief_id": 445
+    }
+  },
+  "liquidity_sensitivity": {
+    "code": "research/hims/2026-12-08/model/qa10/basis/model.py",
+    "inputs": "research/hims/2026-12-08/model/qa10/basis/model_inputs.json",
+    "cases": {
+      "base_minimum_0": {
+        "scenario": "Base",
+        "cash_floor_musd": 0,
+        "equity_policy": "net_stock_settlement",
+        "forecast_year": 2027,
+        "first_draw": "2027-09-30",
+        "draws_in_2027_musd": 118.87035319655189,
+        "method": "Sum new financing by month in 2027 after replacing common.liquidity_floor."
+      },
+      "base_minimum_100": {
+        "scenario": "Base",
+        "cash_floor_musd": 100,
+        "equity_policy": "net_stock_settlement",
+        "forecast_year": 2027,
+        "first_draw": "2027-06-30",
+        "draws_in_2027_musd": 222.79484312668086,
+        "method": "Sum new financing by month in 2027 after replacing common.liquidity_floor."
+      },
+      "base_minimum_200": {
+        "scenario": "Base",
+        "cash_floor_musd": 200,
+        "equity_policy": "net_stock_settlement",
+        "forecast_year": 2027,
+        "first_draw": "2027-06-30",
+        "draws_in_2027_musd": 327.9724695308646,
+        "method": "Sum new financing by month in 2027 after replacing common.liquidity_floor."
+      },
+      "bull_minimum_200": {
+        "scenario": "Bull",
+        "cash_floor_musd": 200,
+        "equity_policy": "net_stock_settlement",
+        "forecast_year": 2027,
+        "first_draw": "2027-06-30",
+        "draws_in_2027_musd": 229.49679408112482,
+        "method": "Sum new financing by month in 2027 after replacing common.liquidity_floor."
+      },
+      "base_cash_neutralization": {
+        "scenario": "Base",
+        "cash_floor_musd": 200,
+        "equity_policy": "economic_neutralization",
+        "forecast_year": 2027,
+        "first_draw": "2027-06-30",
+        "draws_in_2027_musd": 520.1497808224018,
+        "method": "Sum new financing by month in 2027 after replacing common.liquidity_floor."
+      }
+    }
+  },
+  "chronology": {
+    "issuer_governance": {
+      "source": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000060/hims-20260428.htm",
+      "locator": "Directors and Executive Officers, biographies of Dudum, Cosgrove, Payne and Okupe",
+      "dudum_hims_inc": "2016-09",
+      "dudum_public_company": "2021-01",
+      "cosgrove_previous_start": 2004,
+      "cosgrove_previous_end": 2017,
+      "payne_previous_start": 2016,
+      "payne_previous_end": 2023,
+      "okupe_cfo": "2022-01",
+      "okupe_cfo_year": 2022
+    },
+    "issuer_transactions": {
+      "source": "https://www.sec.gov/Archives/edgar/data/1773751/000177375122000039/hims-20211231.htm",
+      "locator": "Item 1 Acquisitions, Item 5 trading commencement and Note 1 business combination",
+      "spac_close": "2021-01-20",
+      "first_trade": "2021-01-21",
+      "honest_health_closed": "2021-06",
+      "apostrophe_closed": "2021-07"
+    },
+    "ro_cmo": {
+      "source": "https://ro.co/dr-melynda-barnes/",
+      "locator": "Corporate biography, entry into Ro",
+      "entry_year": 2018
+    },
+    "ro_ceo": {
+      "source": "https://ro.co/press/mindy-kaling/",
+      "locator": "Press release, date and cofounder title",
+      "announcement_year": 2026
+    },
+    "teladoc_cto": {
+      "source": "https://www.teladochealth.com/about/leadership/dave-ross",
+      "locator": "Corporate biography, first paragraph on prior employment",
+      "entry_year": 2025
+    },
+    "talkiatry": {
+      "source": "https://www.talkiatry.com/clinical-leadership",
+      "locator": "Georgia Gaveras, corporate biography",
+      "founded": 2019
+    },
+    "maximus": {
+      "source": "https://www.maximustribe.com/about-us",
+      "locator": "Our Story, founding",
+      "founded": 2020
+    },
+    "docmorris": {
+      "source": "https://ir-corporate.docmorris.com/en/news/docmorris-with-strong-growth-momentum-in-rx-and-digital-services-in-the-first-half-of/7b5e903c-e2a5-4c18-8d16-b0e6787a7b5a",
+      "locator": "First-half results, TeleClinic section",
+      "half": 1,
+      "year": 2026,
+      "teleclinic_growth_pct": 48
+    }
+  },
+  "issuer": {
+    "FY2025": {
+      "source": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm",
+      "locator": "Item 5, Dividend Policy and consolidated cash flows",
+      "cash_dividend_class_a_through_fy2025_usd": 0
+    },
+    "Q3_2026": {
+      "source": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/hims-20260930.htm",
+      "locator": "Note 7, impairment expense on property, equipment and software",
+      "ppe_impairment_9m_musd": 1.1,
+      "ppe_impairment_3m_musd": 0.0
+    }
+  },
+  "legal": {
+    "DEA": {
+      "source": "https://www.federalregister.gov/d/2026-24421",
+      "locator": "Effective date of the Final Rule",
+      "effective_date": "2027-01-01",
+      "effective_year": 2027
+    },
+    "FTC": {
+      "source": "https://casemagic.ai/case/cand/3-26-cv-07871",
+      "locator": "Docket entries of November 23 and 24, 2026; secondary index",
+      "motion_row": 82,
+      "motion_index_date": "2026-11-24",
+      "qualifier": "Secondary docket label. The motion is neither a dismissal order nor evidence that a hearing remained scheduled."
+    }
+  }
+}

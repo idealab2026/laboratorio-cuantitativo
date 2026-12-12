@@ -1,0 +1,250 @@
+{
+  "schema": "midas_hims_sankey_details_v1",
+  "unit": "USD thousands; integer raw values",
+  "cutoff": "2026-12-08",
+  "periods": [
+    {
+      "id": "FY2025",
+      "label": "FY2025",
+      "period_start": "2025-01-01",
+      "period_end": "2025-12-31",
+      "source": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm",
+      "archive_sha256": "e3a5d5caefca89f74c458b71d9f79a1309be4e8271654ccdf9be2702157212a3",
+      "locator": {
+        "income": "Part II Item 8, Consolidated Statements of Operations, HTML table 15",
+        "mix": "Part II Item 7, Revenue and Key Business Metrics, table 6",
+        "nature": "Note 18 Segments, table 47",
+        "drivers": "MD&A, Cost of revenue and gross profit; tables numbered zero-based in archived HTML"
+      },
+      "revenue": 2347637,
+      "prior_revenue": 1476514,
+      "channel": [
+        {
+          "label": "Online",
+          "value": 2311449,
+          "prior": 1437937
+        },
+        {
+          "label": "Mayorista",
+          "value": 36188,
+          "prior": 38577
+        }
+      ],
+      "geography": [
+        {
+          "label": "Estados Unidos",
+          "value": 2213648,
+          "prior": 1449671
+        },
+        {
+          "label": "Resto del mundo",
+          "value": 133989,
+          "prior": 26843
+        }
+      ],
+      "cogs": 614259,
+      "prior_cogs": 303379,
+      "gross": 1733378,
+      "functions": [
+        {
+          "label": "Marketing",
+          "value": 919296,
+          "prior": 678844,
+          "employee": 42406,
+          "sbc": 12510
+        },
+        {
+          "label": "Operaciones y soporte",
+          "value": 286444,
+          "prior": 185802,
+          "employee": 113417,
+          "sbc": 18910
+        },
+        {
+          "label": "Tecnología y desarrollo",
+          "value": 149301,
+          "prior": 78819,
+          "employee": 60948,
+          "sbc": 19240
+        },
+        {
+          "label": "Administración (G&A)",
+          "value": 272724,
+          "prior": 167767,
+          "employee": 74514,
+          "sbc": 84584
+        }
+      ],
+      "opex": 1627765,
+      "cac": 798477,
+      "da_opex": 51194,
+      "ebit": 105613,
+      "nonop": [
+        {
+          "label": "Valor razonable de inversiones",
+          "value": 4437
+        },
+        {
+          "label": "Valor razonable de pasivos",
+          "value": -9255
+        },
+        {
+          "label": "Otros ingresos netos",
+          "value": 23129
+        }
+      ],
+      "other_total": 18311,
+      "pretax": 123924,
+      "tax_benefit": 4441,
+      "net": 128365,
+      "note18": {
+        "interest_income_net": 23526,
+        "other_segment_items": 356780,
+        "nonop_explicit": 0
+      },
+      "cogs_growth": {
+        "products_packaging_pct": 135,
+        "products_approx": true,
+        "shipping_pct": 59,
+        "medical_consultation_pct": 39
+      }
+    },
+    {
+      "id": "2026Q3",
+      "label": "Q3 2026",
+      "period_start": "2026-07-01",
+      "period_end": "2026-09-30",
+      "source": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/hims-20260930.htm",
+      "archive_sha256": "8578fd543febfdb7fbed7c528ce3bafb86acfa83176bc134d27ddf5482cd48c2",
+      "locator": {
+        "income": "Part I Item 1, Condensed Consolidated Statements of Operations, HTML table 6",
+        "mix": "Note 2, Revenue, table 10; MD&A table 39",
+        "nature": "Note 18 Segments, table 38",
+        "drivers": "MD&A, Cost of revenue and gross profit; tables numbered zero-based in archived HTML"
+      },
+      "revenue": 890373,
+      "prior_revenue": 598976,
+      "channel": null,
+      "geography": [
+        {
+          "label": "Estados Unidos",
+          "value": 657089,
+          "prior": 543523
+        },
+        {
+          "label": "Resto del mundo",
+          "value": 233284,
+          "prior": 55453
+        }
+      ],
+      "cogs": 381174,
+      "prior_cogs": 156918,
+      "gross": 509199,
+      "functions": [
+        {
+          "label": "Marketing",
+          "value": 247280,
+          "prior": 232150,
+          "employee": 10182,
+          "sbc": 4135
+        },
+        {
+          "label": "Operaciones y soporte",
+          "value": 107196,
+          "prior": 76848,
+          "employee": 36314,
+          "sbc": 10864
+        },
+        {
+          "label": "Tecnología y desarrollo",
+          "value": 69387,
+          "prior": 40577,
+          "employee": 14644,
+          "sbc": 12555
+        },
+        {
+          "label": "Administración (G&A)",
+          "value": 151482,
+          "prior": 80676,
+          "employee": 49753,
+          "sbc": 36923
+        }
+      ],
+      "opex": 575345,
+      "cac": 214137,
+      "da_opex": 36334,
+      "ebit": -66146,
+      "nonop": [
+        {
+          "label": "Valor razonable de inversiones",
+          "value": 21112
+        },
+        {
+          "label": "Valor razonable de pasivos",
+          "value": 3821
+        },
+        {
+          "label": "Otros gastos netos",
+          "value": -5037
+        }
+      ],
+      "other_total": 19896,
+      "pretax": -46250,
+      "tax_benefit": 13210,
+      "net": -33040,
+      "note18": {
+        "interest_income_net": -702,
+        "other_segment_items": 153839,
+        "nonop_explicit": 24933
+      },
+      "cogs_growth": {
+        "products_packaging_pct": 176,
+        "products_approx": false,
+        "shipping_pct": 64,
+        "medical_consultation_pct": 32
+      }
+    }
+  ],
+  "commercial": {
+    "source": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000019/finalq42025shareholderle.htm",
+    "date": "2026-02-23",
+    "locator": "Q4/FY2025 shareholder letter, section: We’ve built infrastructure that enables us to enter new specialties at a faster pace; paragraphs on current scale by specialty",
+    "specialties": [
+      {
+        "label": "Control de peso",
+        "annual_threshold_musd": 100,
+        "comparison": ">"
+      },
+      {
+        "label": "Dermatología masculina",
+        "annual_threshold_musd": 100,
+        "comparison": ">"
+      },
+      {
+        "label": "Salud sexual",
+        "annual_threshold_musd": 100,
+        "comparison": ">"
+      },
+      {
+        "label": "Dermatología femenina",
+        "annual_threshold_musd": 100,
+        "comparison": ">"
+      }
+    ],
+    "interpretation": "Management stated that these specialties now generate more than $100m of annual revenue. Not audited exact FY2025 amounts, not an exhaustive revenue partition. Not a forecast of the new specialties.",
+    "brand": {
+      "FY2025_US_Hers": "nearly 40%",
+      "Q3_2026_US_Hers": "approximately 45%",
+      "FY2025_US_personalized": "over 70%",
+      "FY2025_US_non_GLP1": "majority",
+      "Q3_2026_US_non_GLP1": "majority"
+    },
+    "brand_source": "FY2025 10-K and Q3 2026 10-Q, MD&A Revenue and Key Business Metrics"
+  },
+  "limits": [
+    "Revenue channels, geography, brand, treatment and personalization are alternative or overlapping dimensions; no cross-tab or artificial allocations.",
+    "All expense nature components are included within operating expenses; not incremental costs. Other operating expenses are a calculated residual; Note 18 Other segment items includes the remaining nonoperating items.",
+    "Growth in cost-of-revenue components is disclosed; absolute amounts not disclosed separately. Tax benefit is GAAP, not cash received.",
+    "No model assumptions changed."
+  ]
+}

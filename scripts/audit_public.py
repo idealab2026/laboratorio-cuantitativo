@@ -165,6 +165,17 @@ REPOSITORY |= {
 }
 
 issues = []
+from audit_hims_complete_release import assets as hims_assets, EDITION as HIMS_EDITION, INDEX as HIMS_INDEX
+
+REPOSITORY.add("scripts/audit_hims_complete_release.py")
+reviewed_hims_pdf = None
+if (ROOT / HIMS_INDEX).is_file():
+    try:
+        index, package_paths = hims_assets(ROOT)
+        REPOSITORY.update(package_paths)
+        reviewed_hims_pdf = HIMS_EDITION + "/" + index["documents"]["pdf"]
+    except (OSError, ValueError, TypeError, KeyError) as error:
+        issues.append("Unreadable HIMS reviewed assets: " + str(error))
 try:
     private_terms = configured_terms()
 except ValueError as error:
@@ -200,6 +211,9 @@ for page in ("index.html", "research.html", "private-paper.html", "private-these
         else: issues.append("Unexpected link or source type")
 for path in sorted(files):
     if path not in REPOSITORY: continue
+    # The binary PDF is hash-checked and its extracted text and links are
+    # scanned by the dedicated HIMS final package step.
+    if path == reviewed_hims_pdf: continue
     source=(ROOT/path).read_text(encoding="utf8")
     if contains_private_term(path+"\n"+source, private_terms):
         issues.append("Private disclosure guard rejected repository content in "+path)

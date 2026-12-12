@@ -1,0 +1,300 @@
+{
+  "scope": "Contrastes diagnósticos. Trabajo de G04, marco, valoración y estados de revisión de la base preservados.",
+  "source_commit": "4fe284c8b50395801c78fccdd2f62814088d7880",
+  "reference_date": "2026-12-04",
+  "reference_price": 14.87,
+  "target_date": "2031-12-31",
+  "years": 5.073237508555784,
+  "historical": [
+    {
+      "year": 2021,
+      "ebit": -115.042,
+      "ebitda": -110.967,
+      "maintenance": 6.15,
+      "interest_income_net": 0.39,
+      "book_tax": -3.136,
+      "working_capital_change": -0.47499999999999964,
+      "cfo": -34.412,
+      "capex_cash": 5.007,
+      "cash_fcf": -39.419,
+      "diluted_average_shares": 186.781537,
+      "equivalent_fcf_per_share": -0.6056058956191158,
+      "fcf": -113.11600000000001,
+      "ocf": -106.96600000000001,
+      "net_income": -107.659,
+      "net_debt": -247.274,
+      "market_cap": 1341.387508,
+      "ev": 1094.113508,
+      "income_statement_url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375122000039/hims-20211231.htm",
+      "balance_sheet_url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375122000039/hims-20211231.htm"
+    },
+    {
+      "year": 2022,
+      "ebit": -68.697,
+      "ebitda": -61.223,
+      "maintenance": 7.933,
+      "interest_income_net": 2.61,
+      "book_tax": -0.031,
+      "working_capital_change": -3.2029999999999994,
+      "cfo": -26.531,
+      "capex_cash": 7.247,
+      "cash_fcf": -33.778,
+      "diluted_average_shares": 204.51612,
+      "equivalent_fcf_per_share": -0.3095697297601774,
+      "fcf": -63.312000000000005,
+      "ocf": -55.379000000000005,
+      "net_income": -65.678,
+      "net_debt": -179.625,
+      "market_cap": 1336.03189,
+      "ev": 1156.40689,
+      "income_statement_url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375123000029/hims-20221231.htm",
+      "balance_sheet_url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375123000029/hims-20221231.htm"
+    },
+    {
+      "year": 2023,
+      "ebit": -29.453,
+      "ebitda": -19.938,
+      "maintenance": 15.272,
+      "interest_income_net": 9.029,
+      "book_tax": 1.975,
+      "working_capital_change": -13.218000000000002,
+      "cfo": 73.483,
+      "capex_cash": 26.492,
+      "cash_fcf": 46.991,
+      "diluted_average_shares": 209.344712,
+      "equivalent_fcf_per_share": -0.07135599393597292,
+      "fcf": -14.937999999999997,
+      "ocf": 0.3340000000000032,
+      "net_income": -23.546,
+      "net_debt": -220.981,
+      "market_cap": 1899.987513,
+      "ev": 1679.006513,
+      "income_statement_url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm",
+      "balance_sheet_url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375125000062/hims-20241231.htm"
+    },
+    {
+      "year": 2024,
+      "ebit": 61.903,
+      "ebitda": 78.991,
+      "maintenance": 24.395,
+      "interest_income_net": 10.349,
+      "book_tax": -54.327,
+      "working_capital_change": -74.36699999999999,
+      "cfo": 251.084,
+      "capex_cash": 52.75,
+      "cash_fcf": 198.334,
+      "diluted_average_shares": 236.808876,
+      "equivalent_fcf_per_share": 0.8177016135155338,
+      "fcf": 193.63899999999998,
+      "ocf": 218.034,
+      "net_income": 126.038,
+      "net_debt": -300.251,
+      "market_cap": 5339.843714,
+      "ev": 5039.592714,
+      "income_statement_url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm",
+      "balance_sheet_url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm"
+    },
+    {
+      "year": 2025,
+      "ebit": 105.613,
+      "ebitda": 160.115,
+      "maintenance": 47.346,
+      "interest_income_net": 23.526,
+      "book_tax": -4.441,
+      "working_capital_change": -62.203,
+      "cfo": 300.006,
+      "capex_cash": 242.591,
+      "cash_fcf": 57.414999999999964,
+      "diluted_average_shares": 258.230547,
+      "equivalent_fcf_per_share": 0.7858830117414422,
+      "fcf": 202.93900000000002,
+      "ocf": 250.28500000000003,
+      "net_income": 128.365,
+      "net_debt": 71.245,
+      "market_cap": 7378.662067,
+      "ev": 7449.907067,
+      "income_statement_url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm",
+      "balance_sheet_url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm"
+    }
+  ],
+  "historical_anchor": {
+    "pe_ex_cash": {
+      "observations": 2,
+      "excluded": 3,
+      "median": 48.73329645200805
+    },
+    "ev_fcf": {
+      "observations": 2,
+      "excluded": 3,
+      "median": 31.367896008805367
+    },
+    "ev_ocf": {
+      "observations": 3,
+      "excluded": 2,
+      "median": 29.765695375272188
+    },
+    "ev_ebitda": {
+      "observations": 2,
+      "excluded": 3,
+      "median": 55.16402898409336
+    },
+    "ev_ebit": {
+      "observations": 2,
+      "excluded": 3,
+      "median": 75.9754004903744
+    }
+  },
+  "terminal_central": {
+    "ebit": 482.91999866880013,
+    "depreciation_and_amortization": 176.94899956736003,
+    "ebitda": 659.8689982361602,
+    "maintenance": 181.09499950080004,
+    "net_interest_income": -57.033845642515445,
+    "book_tax_proxy": 106.47153825657116,
+    "working_capital_change": 41.15795443200006,
+    "unlevered_normalized_fcf": 304.81304466944005,
+    "economic_fcff": 214.26554491904005,
+    "terminal_multiple": 16.996234940326097,
+    "reference_base_target": 13.765475921153598,
+    "same_multiple_target": 11.994928109684128,
+    "same_multiple_cagr": -0.0414677015771433,
+    "same_multiple_entry_prices": {
+      "0.1": 7.396099182958599,
+      "0.12": 6.74998691134127,
+      "0.15": 5.902868236664334,
+      "0.2": 4.756553457210529
+    },
+    "ordinary_shares": 286.9984162947325,
+    "net_debt": 1162.923070531443,
+    "fcf": 274.1106604042735,
+    "ocf": 455.20565990507356
+  },
+  "comparative_matrix": {
+    "pe_ex_cash": {
+      "status": "calculated",
+      "metric": 319.41461476971347,
+      "multiple": 48.73329645200805,
+      "equity_adjustment": -0.0,
+      "target": 54.237675990137824,
+      "cagr": 0.290551789508932,
+      "margin_of_safety": 0.7258363355630532,
+      "upside": 2.647456354414111,
+      "entry_prices": {
+        "0.1": 33.44307088863372,
+        "0.12": 30.521533742200965,
+        "0.15": 26.691102431384834,
+        "0.2": 21.507790866513854
+      },
+      "intrinsic_claims_adjusted_target": 51.91416362582713,
+      "intrinsic_claims_adjusted_cagr": 0.2794617178821168,
+      "intrinsic_claims_adjusted_entry_prices": {
+        "0.1": 32.0103880295011,
+        "0.12": 29.214007935958364,
+        "0.15": 25.547670206750382,
+        "0.2": 20.586408873368715
+      }
+    },
+    "ev_fcf": {
+      "status": "calculated",
+      "metric": 274.1106604042735,
+      "multiple": 31.367896008805367,
+      "equity_adjustment": -1162.923070531443,
+      "target": 25.907291461493816,
+      "cagr": 0.11564512050696973,
+      "margin_of_safety": 0.4260303118872391,
+      "upside": 0.7422522838933301,
+      "entry_prices": {
+        "0.1": 15.97449317402125,
+        "0.12": 14.57898510723061,
+        "0.15": 12.749332590212925,
+        "0.2": 10.273460219293831
+      },
+      "intrinsic_claims_adjusted_target": 25.361367168617704,
+      "intrinsic_claims_adjusted_cagr": 0.11097146725414975,
+      "intrinsic_claims_adjusted_entry_prices": {
+        "0.1": 15.63787504846213,
+        "0.12": 14.27177344261697,
+        "0.15": 12.480675776385075,
+        "0.2": 10.056975546863105
+      }
+    },
+    "ev_ocf": {
+      "status": "calculated",
+      "metric": 455.20565990507356,
+      "multiple": 29.765695375272188,
+      "equity_adjustment": -1162.923070531443,
+      "target": 43.15908810654322,
+      "cagr": 0.2337187617548866,
+      "margin_of_safety": 0.6554607464529446,
+      "upside": 1.9024269069632298,
+      "entry_prices": {
+        "0.1": 26.611989114326462,
+        "0.12": 24.287205155434908,
+        "0.15": 21.23917775729131,
+        "0.2": 17.114609430421844
+      },
+      "intrinsic_claims_adjusted_target": 41.60282152281016,
+      "intrinsic_claims_adjusted_cagr": 0.22482015399746147,
+      "intrinsic_claims_adjusted_entry_prices": {
+        "0.1": 25.652391699222242,
+        "0.12": 23.41143674943046,
+        "0.15": 20.473317678689977,
+        "0.2": 16.49747649460872
+      }
+    },
+    "ev_ebitda": {
+      "status": "calculated",
+      "metric": 659.8689982361602,
+      "multiple": 55.16402898409336,
+      "equity_adjustment": -1162.923070531443,
+      "target": 122.78154677231751,
+      "cagr": 0.5160634174985452,
+      "margin_of_safety": 0.8788905956073799,
+      "upside": 7.256997092960155,
+      "entry_prices": {
+        "0.1": 75.70737310480175,
+        "0.12": 69.0936891066706,
+        "0.15": 60.42247905643472,
+        "0.2": 48.68866119422725
+      },
+      "intrinsic_claims_adjusted_target": 115.711039917855,
+      "intrinsic_claims_adjusted_cagr": 0.4984424826079017,
+      "intrinsic_claims_adjusted_entry_prices": {
+        "0.1": 71.34768295149657,
+        "0.12": 65.11485502882071,
+        "0.15": 56.94298589510194,
+        "0.2": 45.884872499931355
+      }
+    },
+    "ev_ebit": {
+      "status": "calculated",
+      "metric": 482.91999866880013,
+      "multiple": 75.9754004903744,
+      "equity_adjustment": -1162.923070531443,
+      "target": 123.78854800598344,
+      "cagr": 0.5185063071355898,
+      "margin_of_safety": 0.8798758024104035,
+      "upside": 7.324717418021751,
+      "entry_prices": {
+        "0.1": 76.32829229109865,
+        "0.12": 69.66036571238212,
+        "0.15": 60.91803814125235,
+        "0.2": 49.087984571208715
+      },
+      "intrinsic_claims_adjusted_target": 116.64830144681446,
+      "intrinsic_claims_adjusted_cagr": 0.500827179788869,
+      "intrinsic_claims_adjusted_entry_prices": {
+        "0.1": 71.92560048173661,
+        "0.12": 65.64228653946664,
+        "0.15": 57.404225117059056,
+        "0.2": 46.25654080216013
+      }
+    }
+  },
+  "limitations": [
+    "El proxy literal de mantenimiento puede superar el capex total de caja en 2021 y 2022. El modelo principal aplica su propio límite.",
+    "Múltiplos históricos de cierre fiscal ex post. Los estados se publicaron después del cierre bursátil utilizado.",
+    "La diferencia de denominador se aísla manteniendo múltiplo y obligaciones de capital del central. Se comprueba la prima intrínseca de opciones y convertibles.",
+    "Las medianas tienen dos o tres observaciones positivas. Los cinco resultados son sensibilidades diagnósticas del método, no precios objetivo rivales."
+  ]
+}

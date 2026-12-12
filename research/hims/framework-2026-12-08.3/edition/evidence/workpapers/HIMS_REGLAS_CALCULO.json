@@ -1,0 +1,98 @@
+{
+  "schema": "hims_metodo_constantes_v1",
+  "formula_constants": {
+    "day_basis_act_365_25": {
+      "value": 365.25,
+      "unit": "días medios por año",
+      "reason": "Convención ACT/365,25 del modelo adoptada para el horizonte calendario exacto."
+    },
+    "months_per_year": {
+      "value": 12,
+      "unit": "meses por ejercicio",
+      "reason": "Convierte frecuencias y rentabilidades compuestas mensuales a escala anual."
+    },
+    "identity_shift": {
+      "value": 1,
+      "unit": "factor",
+      "reason": "Transforma una tasa neta en factor unitario y viceversa."
+    },
+    "no_cash_tax_loss_floor": {
+      "value": 0,
+      "unit": "MUSD",
+      "reason": "Suelo analítico del impuesto en ausencia de monetización automática de pérdidas."
+    },
+    "required_annual_return": {
+      "value": 0.15,
+      "unit": "ratio",
+      "reason": "Tasa requerida elegida para diagnosticar el precio de entrada."
+    },
+    "arithmetic_mean_two_points": {
+      "value": 2,
+      "unit": "observaciones",
+      "reason": "Dos extremos de un rango o dos saldos de apertura y cierre de igual peso."
+    },
+    "ratio_to_percent": {
+      "value": 100,
+      "unit": "factor",
+      "reason": "Convierte una razón en puntos sobre cien."
+    },
+    "thousands_per_million": {
+      "value": 1000,
+      "unit": "miles por millón",
+      "reason": "Conversión entre datos declarados en miles y unidad del informe en millones."
+    },
+    "annualized_return_index_base": {
+      "value": 100,
+      "unit": "puntos iniciales",
+      "reason": "Base de riqueza para comparar trayectorias con reinversión."
+    },
+    "trailing_quarters": {
+      "value": 4,
+      "unit": "trimestres",
+      "reason": "La serie LTM suma los cuatro trimestres publicados consecutivos."
+    },
+    "classical_confidence_pct": {
+      "value": 95,
+      "unit": "% de confianza nominal",
+      "reason": "Convención de intervalo clásico Student en la regresión de Jensen."
+    },
+    "alpha_rolling_months": {
+      "value": 36,
+      "unit": "meses",
+      "reason": "Ventana explícita de la regresión móvil."
+    },
+    "alpha_author_reconciliation_tolerance": {
+      "value": 1e-10,
+      "unit": "ratio",
+      "reason": "Tolerancia de conciliación de la regresión reproducida."
+    }
+  },
+  "framework": {
+    "required_tables": 70,
+    "required_charts": 32
+  },
+  "operating_lag_control": {
+    "years": 5,
+    "start": 2032,
+    "end": 2036,
+    "next_year": 2037
+  },
+  "minimum_return_assumptions": {
+    "10": 10,
+    "12": 12,
+    "15": 15,
+    "20": 20
+  },
+  "sensitivity_controls": {
+    "static_relative_shock": 0.2,
+    "static_cells": 27,
+    "static_center_tolerance_usd": 2e-05,
+    "reported_quarters_with_cotejo": 20
+  },
+  "functions_of_time": {
+    "continuity_target_year": 2031,
+    "explicit_Bear_DCF_start": 2032,
+    "explicit_Bear_DCF_last": 2037,
+    "Bear_DCF_perpetuity_year": 2038
+  }
+}

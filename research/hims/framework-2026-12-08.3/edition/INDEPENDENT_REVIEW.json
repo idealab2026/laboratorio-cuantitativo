@@ -1,0 +1,2275 @@
+{
+  "schema": "midas_hims_independent_review_v1",
+  "ticker": "HIMS",
+  "standard_version": "2026-12-08",
+  "framework_version": "2026-12-11.1",
+  "source_sha256": "f7545cb709719faa25696fcf34fe7eb2c4b4e0a25dd01b167d1624b63bdd44cb",
+  "numeric_registry_sha256": "f4c2bd47873601c5de6e65dff767a8474ffa1fe85e1277bdd04204a9355f1b2a",
+  "numeric_coverage_sha256": "d813e710a877af8c474f87a891650af44a073effd3547ac3472cbcb3e9c68323",
+  "approval_asset_index_sha256": "a0bd3a2f1aec773f7b83e124b5af2c09188441ac427c49ff280f396ef916b806",
+  "publication_scope": "HIMS",
+  "report_author": "Analista de IDEA LAB",
+  "model_manifest": {
+    "path": "research/hims/framework-2026-12-08.3/edition/EDITION_FILES.json",
+    "sha256": "a0bd3a2f1aec773f7b83e124b5af2c09188441ac427c49ff280f396ef916b806"
+  },
+  "material_gaps": [],
+  "section_layout": [
+    [
+      "business",
+      "## 2. Descripción y modelo de negocio"
+    ],
+    [
+      "competition",
+      "## 3. Análisis externo"
+    ],
+    [
+      "internal",
+      "## 4. Análisis interno"
+    ],
+    [
+      "financial",
+      "## 5. Análisis económico-financiero"
+    ],
+    [
+      "management",
+      "## 6. Equipo directivo y gobierno corporativo"
+    ],
+    [
+      "strategy",
+      "## 7. Síntesis y análisis estratégico"
+    ],
+    [
+      "drivers",
+      "## 8. Hipótesis, crecimiento y catalizadores"
+    ],
+    [
+      "valuation",
+      "## 9. Proyecciones financieras y valoración"
+    ],
+    [
+      "calculations",
+      "## 10. Cálculos y trazabilidad numérica"
+    ],
+    [
+      "risks",
+      "## 11. Riesgos e invalidación de la tesis"
+    ],
+    [
+      "monitoring",
+      "## 12. Fuentes y seguimiento documental"
+    ],
+    [
+      "conclusion",
+      "## 13. Conclusión de inversión"
+    ]
+  ],
+  "framework_coverage": {
+    "version": "2026-12-11.1",
+    "sections": [
+      "summary",
+      "business",
+      "competition",
+      "internal",
+      "financial",
+      "management",
+      "strategy",
+      "drivers",
+      "valuation",
+      "calculations",
+      "risks",
+      "monitoring",
+      "conclusion"
+    ],
+    "subsections": {
+      "summary": [
+        "Descripción breve de la empresa",
+        "Principales magnitudes financieras",
+        "Precio, valoración y rentabilidad esperada",
+        "Conclusión preliminar"
+      ],
+      "business": [
+        "Diagrama Sankey del modelo de negocio",
+        "Historia y evolución de la compañía",
+        "Productos y servicios",
+        "Segmentos de actividad y distribución geográfica",
+        "Business Model Canvas",
+        "Canvas — Alianzas y socios clave",
+        "Canvas — Segmentos de clientes",
+        "Canvas — Propuesta de valor",
+        "Canvas — Canales",
+        "Canvas — Relaciones con los clientes",
+        "Canvas — Fuentes de ingresos",
+        "Canvas — Recursos clave",
+        "Canvas — Actividades clave",
+        "Canvas — Estructura de costes",
+        "Misión, visión y valores"
+      ],
+      "competition": [
+        "PESTEL — entorno político",
+        "PESTEL — entorno económico",
+        "PESTEL — entorno sociocultural",
+        "PESTEL — entorno tecnológico",
+        "PESTEL — entorno ecológico",
+        "PESTEL — entorno legal",
+        "Tamaño de mercado: TAM, SAM y SOM",
+        "Evolución y perspectivas del sector",
+        "Porter — rivalidad entre competidores",
+        "Porter — poder de negociación de los clientes",
+        "Porter — amenaza de nuevos competidores",
+        "Porter — amenaza de productos sustitutivos",
+        "Porter — poder de negociación de los proveedores",
+        "Análisis individualizado de competidores",
+        "Cuotas de mercado y posicionamiento competitivo"
+      ],
+      "internal": [
+        "Capacidades comerciales",
+        "Capacidades técnicas y productivas",
+        "Capacidad de innovación e I+D",
+        "Recursos humanos y organizativos",
+        "Ventajas competitivas (MOAT)",
+        "Escalabilidad y poder de fijación de precios",
+        "Análisis VRIO"
+      ],
+      "financial": [
+        "Diagrama Sankey de la cuenta de resultados",
+        "Evolución histórica de ingresos y beneficios",
+        "Estructura de costes y márgenes",
+        "Generación de flujo de caja libre",
+        "Balance y endeudamiento",
+        "ROIC y tasa de reinversión",
+        "Capital circulante",
+        "Dilución y evolución del beneficio por acción",
+        "Banderas rojas contables"
+      ],
+      "management": [
+        "Análisis individual de los principales directivos",
+        "Comparación de equipos directivos con competidores",
+        "Trayectoria profesional y reputación",
+        "Remuneración e incentivos",
+        "Skin in the game y estructura accionarial",
+        "Cumplimiento histórico de objetivos y guidance",
+        "Política de asignación de capital"
+      ],
+      "strategy": [
+        "Debilidades",
+        "Amenazas",
+        "Fortalezas",
+        "Oportunidades",
+        "Matriz DAFO",
+        "Matriz CAME — corregir, afrontar, mantener y explotar",
+        "Estrategia empresarial y objetivos",
+        "Evaluación crítica de la estrategia de la dirección"
+      ],
+      "drivers": [
+        "Motores de crecimiento",
+        "Crecimiento orgánico e inorgánico",
+        "Nuevas oportunidades de negocio",
+        "Opcionalidades futuras",
+        "Catalizadores e indicadores de seguimiento"
+      ],
+      "valuation": [
+        "Hipótesis de partida",
+        "Proyecciones financieras a cinco años",
+        "Necesidades de inversión y financiación",
+        "Análisis histórico de múltiplos",
+        "Valoración por múltiplos",
+        "Descuento de flujos de caja (DCF)",
+        "Escenarios Bear, Base y Bull",
+        "Precios objetivos y CAGR",
+        "Margen de seguridad y precios de entrada",
+        "Análisis de sensibilidad",
+        "Alfa histórico y rentabilidad relativa",
+        "Fuentes de alfa potencial"
+      ],
+      "calculations": [
+        "Datos de partida y fuentes",
+        "Fórmulas utilizadas",
+        "Justificación de hipótesis",
+        "Desarrollo reproducible de los cálculos"
+      ],
+      "risks": [
+        "Riesgos estructurales y coyunturales",
+        "Tesis bajista y argumentos contrarios",
+        "Indicadores de alerta",
+        "Condiciones de invalidación"
+      ],
+      "monitoring": [
+        "Informes oficiales",
+        "Conferencias de resultados",
+        "Presentaciones a inversores",
+        "Fuentes sectoriales",
+        "Calendario de próximos acontecimientos"
+      ],
+      "conclusion": [
+        "Evaluación de la calidad del negocio",
+        "Evaluación de la oportunidad bursátil",
+        "Conclusión definitiva",
+        "Historial de actualizaciones"
+      ]
+    },
+    "tables": [
+      {
+        "id": "summary_metrics",
+        "section": "summary",
+        "subsection": "Principales magnitudes financieras",
+        "status": "rendered",
+        "columns": [
+          "Métrica",
+          "Valor",
+          "Unidad o moneda",
+          "Período o fecha",
+          "Fuente"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-1-2 · tabla 1 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=1 · Ficha financiera y bursátil",
+        "source_refs": [
+          "evidence/HIMS.md#L11",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "summary_cases",
+        "section": "summary",
+        "subsection": "Precio, valoración y rentabilidad esperada",
+        "status": "rendered",
+        "columns": [
+          "Escenario",
+          "Precio objetivo",
+          "Fecha objetivo",
+          "CAGR precio",
+          "P15",
+          "Supuestos decisivos"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-1-3 · tabla 3 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=3 · Resumen de valoración",
+        "source_refs": [
+          "evidence/HIMS.md#L42",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "business_flows",
+        "section": "business",
+        "subsection": "Diagrama Sankey del modelo de negocio",
+        "status": "rendered",
+        "columns": [
+          "Origen",
+          "Destino",
+          "Actividad o flujo monetario",
+          "Valor",
+          "Unidad",
+          "Período",
+          "Fuente",
+          "Límite"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-2-1 · tabla 1 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=4 · Flujos del modelo de negocio",
+        "source_refs": [
+          "evidence/HIMS.md#L74",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "company_milestones",
+        "section": "business",
+        "subsection": "Historia y evolución de la compañía",
+        "status": "rendered",
+        "columns": [
+          "Fecha",
+          "Hito",
+          "Tipo",
+          "Impacto en el negocio",
+          "Fuente"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-2-2 · tabla 1 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=8 · Hitos corporativos",
+        "source_refs": [
+          "evidence/HIMS.md#L138",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "products_economics",
+        "section": "business",
+        "subsection": "Productos y servicios",
+        "status": "rendered",
+        "columns": [
+          "Producto o servicio",
+          "Segmento",
+          "Cliente",
+          "Necesidad",
+          "Precio y condiciones",
+          "Monetización",
+          "Ingreso o contribución publicada",
+          "Fuente"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-2-3 · tabla 1 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=5 · Productos y servicios",
+        "source_refs": [
+          "evidence/HIMS.md#L155",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "segment_mix",
+        "section": "business",
+        "subsection": "Segmentos de actividad y distribución geográfica",
+        "status": "rendered",
+        "columns": [
+          "Ejercicio o trimestre",
+          "Segmento",
+          "Ingresos",
+          "Peso en ventas",
+          "Crecimiento",
+          "Margen o beneficio segmentario",
+          "Fuente"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-2-4 · tabla 2 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=12 · Ingresos y resultados por segmento",
+        "source_refs": [
+          "evidence/HIMS.md#L176",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "geography_mix",
+        "section": "business",
+        "subsection": "Segmentos de actividad y distribución geográfica",
+        "status": "rendered",
+        "columns": [
+          "Ejercicio o trimestre",
+          "País o región",
+          "Ingresos",
+          "Peso en ventas",
+          "Crecimiento",
+          "Fuente"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-2-4 · tabla 1 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=10 · Ingresos por geografía",
+        "source_refs": [
+          "evidence/HIMS.md#L176",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "canvas_evidence",
+        "section": "business",
+        "subsection": "Business Model Canvas",
+        "status": "rendered",
+        "columns": [
+          "Bloque Canvas",
+          "Contenido específico de la empresa",
+          "Evidencia",
+          "Implicación económica"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-2-5 · tabla 1 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=14 · Canvas documentado",
+        "source_refs": [
+          "evidence/HIMS.md#L234",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "pestel_factors",
+        "section": "competition",
+        "subsection": "PESTEL — entorno legal",
+        "status": "rendered",
+        "columns": [
+          "Dimensión",
+          "Hecho o tendencia",
+          "Exposición",
+          "Impacto potencial",
+          "Horizonte",
+          "Variable afectada",
+          "Fuente"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-3-6 · tabla 1 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=18 · Matriz de factores PESTEL",
+        "source_refs": [
+          "evidence/HIMS.md#L326",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "market_sizing",
+        "section": "competition",
+        "subsection": "Tamaño de mercado: TAM, SAM y SOM",
+        "status": "rendered",
+        "columns": [
+          "Mercado y geografía",
+          "Período",
+          "TAM",
+          "SAM",
+          "SOM o cuota actual",
+          "Unidad",
+          "Método y supuestos",
+          "Fuente"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-3-7 · tabla 3 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=22 · Mercado total, accesible y obtenible",
+        "source_refs": [
+          "evidence/HIMS.md#L361",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "industry_history",
+        "section": "competition",
+        "subsection": "Evolución y perspectivas del sector",
+        "status": "rendered",
+        "columns": [
+          "Período",
+          "Mercado",
+          "Tamaño",
+          "Crecimiento",
+          "Concentración",
+          "Observado o estimado",
+          "Fuente"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-3-8 · tabla 1 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=23 · Historia y previsión sectorial",
+        "source_refs": [
+          "evidence/HIMS.md#L414",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "porter_forces",
+        "section": "competition",
+        "subsection": "Porter — poder de negociación de los proveedores",
+        "status": "rendered",
+        "columns": [
+          "Fuerza",
+          "Agentes o mecanismo",
+          "Evidencia",
+          "Intensidad cualitativa",
+          "Efecto sobre márgenes o crecimiento",
+          "Fuente"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-3-13 · tabla 1 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=24 · Cinco fuerzas de Porter",
+        "source_refs": [
+          "evidence/HIMS.md#L448",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "peer_comparison",
+        "section": "competition",
+        "subsection": "Análisis individualizado de competidores",
+        "status": "rendered",
+        "columns": [
+          "Empresa o ticker",
+          "Mercado y segmento",
+          "Productos y canales",
+          "Precio comparable",
+          "Ingresos",
+          "Crecimiento",
+          "Margen EBIT",
+          "FCF",
+          "ROIC",
+          "EV y múltiplos",
+          "Período",
+          "Fuente"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-3-14 · tabla 3 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=29 · Comparativa de competidores",
+        "source_refs": [
+          "evidence/HIMS.md#L474",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "market_share",
+        "section": "competition",
+        "subsection": "Cuotas de mercado y posicionamiento competitivo",
+        "status": "rendered",
+        "columns": [
+          "Empresa",
+          "Mercado delimitado",
+          "Período",
+          "Cuota o posición documentada",
+          "Variación",
+          "Unidad",
+          "Fuente"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-3-15 · tabla 2 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=32 · Cuotas y posicionamiento",
+        "source_refs": [
+          "evidence/HIMS.md#L525",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "commercial_kpis",
+        "section": "internal",
+        "subsection": "Capacidades comerciales",
+        "status": "rendered",
+        "columns": [
+          "Período",
+          "Segmento",
+          "Clientes o usuarios",
+          "Retención o churn",
+          "ARPU o ticket",
+          "CAC",
+          "LTV",
+          "Canal",
+          "Fuente"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-4-1 · tabla 2 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=34 · Capacidad comercial y economía unitaria",
+        "source_refs": [
+          "evidence/HIMS.md#L570",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "productive_capacity",
+        "section": "internal",
+        "subsection": "Capacidades técnicas y productivas",
+        "status": "rendered",
+        "columns": [
+          "Activo o proceso",
+          "Capacidad",
+          "Utilización",
+          "Coste unitario",
+          "Dependencia o cuello de botella",
+          "Período",
+          "Fuente"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-4-2 · tabla 1 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=36 · Capacidades técnicas y productivas",
+        "source_refs": [
+          "evidence/HIMS.md#L610",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "innovation_investment",
+        "section": "internal",
+        "subsection": "Capacidad de innovación e I+D",
+        "status": "rendered",
+        "columns": [
+          "Período",
+          "Gasto I+D",
+          "I+D sobre ventas",
+          "Proyecto o producto",
+          "Hito",
+          "Resultado o monetización",
+          "Fuente"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-4-3 · tabla 1 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=36 · Innovación e I+D",
+        "source_refs": [
+          "evidence/HIMS.md#L623",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "human_capital",
+        "section": "internal",
+        "subsection": "Recursos humanos y organizativos",
+        "status": "rendered",
+        "columns": [
+          "Período",
+          "Plantilla",
+          "Función o geografía",
+          "Rotación publicada",
+          "Productividad",
+          "Dependencia crítica",
+          "Fuente"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-4-4 · tabla 1 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=38 · Recursos humanos y organizativos",
+        "source_refs": [
+          "evidence/HIMS.md#L645",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "moat_evidence",
+        "section": "internal",
+        "subsection": "Ventajas competitivas (MOAT)",
+        "status": "rendered",
+        "columns": [
+          "Mecanismo de ventaja",
+          "Evidencia y KPI",
+          "Emisor",
+          "Competidor de referencia",
+          "Diferencial observable",
+          "Durabilidad y erosión",
+          "Prueba de invalidación",
+          "Fuente"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-4-5 · tabla 1 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=40 · MOAT: evidencia, resistencia y comparación",
+        "source_refs": [
+          "evidence/HIMS.md#L661",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "pricing_power",
+        "section": "internal",
+        "subsection": "Escalabilidad y poder de fijación de precios",
+        "status": "rendered",
+        "columns": [
+          "Período",
+          "Producto o segmento",
+          "Precio o mix",
+          "Volumen",
+          "Margen o coste unitario",
+          "Retención",
+          "Evidencia de elasticidad",
+          "Fuente"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-4-6 · tabla 1 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=41 · Escala y poder de fijación de precios",
+        "source_refs": [
+          "evidence/HIMS.md#L691",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "vrio_resources",
+        "section": "internal",
+        "subsection": "Análisis VRIO",
+        "status": "rendered",
+        "columns": [
+          "Recurso",
+          "Valioso",
+          "Raro",
+          "Difícil de imitar",
+          "Organización para explotarlo",
+          "Conclusión",
+          "Evidencia"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-4-7 · tabla 1 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=42 · Recursos y capacidades VRIO",
+        "source_refs": [
+          "evidence/HIMS.md#L704",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "income_bridge",
+        "section": "financial",
+        "subsection": "Diagrama Sankey de la cuenta de resultados",
+        "status": "rendered",
+        "columns": [
+          "Partida",
+          "Importe",
+          "Signo",
+          "Porcentaje de ingresos",
+          "Período",
+          "Moneda",
+          "Fuente"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-5-1 · tabla 1 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=43 · Conciliación de la cuenta de resultados",
+        "source_refs": [
+          "evidence/HIMS.md#L727",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "income_history",
+        "section": "financial",
+        "subsection": "Evolución histórica de ingresos y beneficios",
+        "status": "rendered",
+        "columns": [
+          "Período",
+          "Ingresos",
+          "Crecimiento interanual",
+          "Coste de ventas",
+          "Beneficio bruto",
+          "EBITDA",
+          "D&A",
+          "EBIT",
+          "Resultado financiero",
+          "Impuestos",
+          "Beneficio neto",
+          "Fuente"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-5-2 · tabla 1 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=49 · Cuenta de resultados histórica",
+        "source_refs": [
+          "evidence/HIMS.md#L833",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "margin_cost_history",
+        "section": "financial",
+        "subsection": "Estructura de costes y márgenes",
+        "status": "rendered",
+        "columns": [
+          "Período",
+          "Margen bruto",
+          "Margen EBITDA",
+          "Margen EBIT",
+          "Margen neto",
+          "I+D",
+          "Ventas y marketing",
+          "G&A",
+          "Otros costes",
+          "Fuente"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-5-3 · tabla 2 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=55 · Costes y márgenes históricos",
+        "source_refs": [
+          "evidence/HIMS.md#L875",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "cash_flow_history",
+        "section": "financial",
+        "subsection": "Generación de flujo de caja libre",
+        "status": "rendered",
+        "columns": [
+          "Período",
+          "CFO",
+          "CapEx total",
+          "CapEx mantenimiento",
+          "CapEx crecimiento",
+          "FCF de caja",
+          "FCF normalizado",
+          "FCFF",
+          "SBC",
+          "Ajustes",
+          "Fuente"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-5-4 · tabla 2 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=60 · Flujos de caja y conciliación FCF",
+        "source_refs": [
+          "evidence/HIMS.md#L948",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "balance_history",
+        "section": "financial",
+        "subsection": "Balance y endeudamiento",
+        "status": "rendered",
+        "columns": [
+          "Período",
+          "Activos",
+          "Caja e inversiones líquidas",
+          "Deuda financiera",
+          "Arrendamientos",
+          "Deuda neta",
+          "Patrimonio",
+          "Deuda neta sobre EBITDA",
+          "Fuente"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-5-5 · tabla 2 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=64 · Balance y endeudamiento histórico",
+        "source_refs": [
+          "evidence/HIMS.md#L1008",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "debt_schedule",
+        "section": "financial",
+        "subsection": "Balance y endeudamiento",
+        "status": "rendered",
+        "columns": [
+          "Instrumento",
+          "Principal",
+          "Moneda",
+          "Tipo de interés",
+          "Vencimiento",
+          "Garantías o covenants",
+          "Conversión o dilución",
+          "Fuente"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-5-5 · tabla 3 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=66 · Calendario de deuda y compromisos",
+        "source_refs": [
+          "evidence/HIMS.md#L1008",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "roic_history",
+        "section": "financial",
+        "subsection": "ROIC y tasa de reinversión",
+        "status": "rendered",
+        "columns": [
+          "Período",
+          "NOPAT",
+          "Capital invertido medio",
+          "ROIC",
+          "Reinversión",
+          "Tasa de reinversión",
+          "ROIC incremental",
+          "Definición y ajustes",
+          "Fuente"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-5-6 · tabla 2 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=68 · Rentabilidad del capital y reinversión",
+        "source_refs": [
+          "evidence/HIMS.md#L1072",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "working_capital",
+        "section": "financial",
+        "subsection": "Capital circulante",
+        "status": "rendered",
+        "columns": [
+          "Período",
+          "Clientes",
+          "Inventarios",
+          "Proveedores",
+          "Otros saldos operativos",
+          "Capital circulante",
+          "Variación",
+          "DSO",
+          "DIO",
+          "DPO",
+          "Fuente"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-5-7 · tabla 1 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=71 · Capital circulante y conversión",
+        "source_refs": [
+          "evidence/HIMS.md#L1109",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "per_share_history",
+        "section": "financial",
+        "subsection": "Dilución y evolución del beneficio por acción",
+        "status": "rendered",
+        "columns": [
+          "Período",
+          "Acciones básicas",
+          "Acciones diluidas",
+          "Acciones al cierre",
+          "SBC",
+          "Emisiones",
+          "Recompras",
+          "BPA diluido",
+          "FCF por acción",
+          "Fuente"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-5-8 · tabla 2 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=73 · Acciones, BPA y FCF por acción",
+        "source_refs": [
+          "evidence/HIMS.md#L1128",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "accounting_flags",
+        "section": "financial",
+        "subsection": "Banderas rojas contables",
+        "status": "rendered",
+        "columns": [
+          "Hallazgo",
+          "Período",
+          "Importe o métrica",
+          "Conciliación",
+          "Materialidad",
+          "Explicación alternativa",
+          "Fuente",
+          "Estado"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-5-9 · tabla 1 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=76 · Banderas rojas contables",
+        "source_refs": [
+          "evidence/HIMS.md#L1171",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "management_individual",
+        "section": "management",
+        "subsection": "Análisis individual de los principales directivos",
+        "status": "rendered",
+        "columns": [
+          "Directivo",
+          "Cargo",
+          "Fecha de nombramiento",
+          "Antigüedad",
+          "Trayectoria y empresas anteriores",
+          "Experiencia sectorial",
+          "Responsabilidades",
+          "Hitos y resultados verificables",
+          "Riesgos o incidencias acreditadas",
+          "Fuente y fecha"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-6-1 · tabla 3 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=80 · Equipo directivo de la empresa",
+        "source_refs": [
+          "evidence/HIMS.md#L1194",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "management_peers",
+        "section": "management",
+        "subsection": "Comparación de equipos directivos con competidores",
+        "status": "rendered",
+        "columns": [
+          "Empresa",
+          "Directivo",
+          "Cargo equivalente",
+          "Fecha de nombramiento y antigüedad",
+          "Experiencia sectorial y trayectoria",
+          "Resultados durante su mandato",
+          "Incentivos y propiedad divulgados",
+          "Fortalezas y riesgos comparables",
+          "Fuente y fecha"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-6-2 · tabla 1 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=84 · Comparación de equipos directivos de competidores",
+        "source_refs": [
+          "evidence/HIMS.md#L1255",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "executive_track_record",
+        "section": "management",
+        "subsection": "Trayectoria profesional y reputación",
+        "status": "rendered",
+        "columns": [
+          "Directivo",
+          "Empresa o mandato",
+          "Período",
+          "Decisión o hito",
+          "Resultado verificable",
+          "Contexto y atribución",
+          "Fuente"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-6-3 · tabla 2 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=98 · Trayectoria y ejecución directiva",
+        "source_refs": [
+          "evidence/HIMS.md#L1309",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "executive_pay",
+        "section": "management",
+        "subsection": "Remuneración e incentivos",
+        "status": "rendered",
+        "columns": [
+          "Empresa",
+          "Directivo",
+          "Ejercicio",
+          "Salario",
+          "Bonus",
+          "Equity y opciones",
+          "Retribución total",
+          "KPIs y condiciones",
+          "Vesting",
+          "Fuente"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-6-4 · tabla 2 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=99 · Remuneración e incentivos",
+        "source_refs": [
+          "evidence/HIMS.md#L1348",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "ownership_governance",
+        "section": "management",
+        "subsection": "Skin in the game y estructura accionarial",
+        "status": "rendered",
+        "columns": [
+          "Titular",
+          "Cargo o tipo de accionista",
+          "Acciones económicas",
+          "Porcentaje económico",
+          "Derechos de voto",
+          "Opciones o instrumentos",
+          "Fecha",
+          "Fuente"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-6-5 · tabla 1 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=106 · Propiedad, voto y gobierno",
+        "source_refs": [
+          "evidence/HIMS.md#L1410",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "guidance_record",
+        "section": "management",
+        "subsection": "Cumplimiento histórico de objetivos y guidance",
+        "status": "rendered",
+        "columns": [
+          "Fecha del anuncio",
+          "Ejercicio objetivo",
+          "Métrica",
+          "Guía inicial",
+          "Revisiones",
+          "Resultado",
+          "Desviación",
+          "Fuente"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-6-6 · tabla 3 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=110 · Guidance frente a ejecución",
+        "source_refs": [
+          "evidence/HIMS.md#L1462",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "capital_allocation",
+        "section": "management",
+        "subsection": "Política de asignación de capital",
+        "status": "rendered",
+        "columns": [
+          "Período",
+          "FCF de caja",
+          "CapEx crecimiento",
+          "Adquisiciones",
+          "Recompras netas",
+          "Dividendos",
+          "Amortización de deuda",
+          "Financiación o emisión",
+          "Variación de caja",
+          "Fuente"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-6-7 · tabla 2 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=79 · Asignación de capital",
+        "source_refs": [
+          "evidence/HIMS.md#L1515",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "acquisition_returns",
+        "section": "management",
+        "subsection": "Política de asignación de capital",
+        "status": "rendered",
+        "columns": [
+          "Operación",
+          "Fecha",
+          "Capital comprometido",
+          "Objetivo declarado",
+          "Retorno o resultado observado",
+          "Deterioro o desviación",
+          "Fuente"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-6-7 · tabla 1 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=113 · Adquisiciones e inversiones materiales",
+        "source_refs": [
+          "evidence/HIMS.md#L1515",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "swot_evidence",
+        "section": "strategy",
+        "subsection": "Matriz DAFO",
+        "status": "rendered",
+        "columns": [
+          "Cuadrante",
+          "Factor",
+          "Evidencia",
+          "Impacto",
+          "Variable financiera",
+          "Fuente"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-7-5 · tabla 1 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=118 · DAFO: síntesis documentada",
+        "source_refs": [
+          "evidence/HIMS.md#L1607",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "came_actions",
+        "section": "strategy",
+        "subsection": "Matriz CAME — corregir, afrontar, mantener y explotar",
+        "status": "rendered",
+        "columns": [
+          "Categoría CAME",
+          "Factor DAFO",
+          "Acción",
+          "Dirección o propuesta del analista",
+          "Estado",
+          "KPI",
+          "Impacto",
+          "Fuente"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-7-6 · tabla 1 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=119 · CAME: acciones estratégicas",
+        "source_refs": [
+          "evidence/HIMS.md#L1634",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "strategic_execution",
+        "section": "strategy",
+        "subsection": "Evaluación crítica de la estrategia de la dirección",
+        "status": "rendered",
+        "columns": [
+          "Objetivo",
+          "Fecha y horizonte",
+          "KPI objetivo",
+          "Ejecución observada",
+          "Desviación",
+          "Implicación",
+          "Fuente"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-7-8 · tabla 1 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=121 · Estrategia y objetivos frente a ejecución",
+        "source_refs": [
+          "evidence/HIMS.md#L1661",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "growth_drivers",
+        "section": "drivers",
+        "subsection": "Motores de crecimiento",
+        "status": "rendered",
+        "columns": [
+          "Driver",
+          "Segmento",
+          "Mecanismo",
+          "Base observada",
+          "Hipótesis",
+          "Capital requerido",
+          "Riesgo",
+          "Fuente"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-8-1 · tabla 2 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=121 · Motores de crecimiento",
+        "source_refs": [
+          "evidence/HIMS.md#L1681",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "growth_bridge",
+        "section": "drivers",
+        "subsection": "Crecimiento orgánico e inorgánico",
+        "status": "rendered",
+        "columns": [
+          "Período",
+          "Crecimiento reportado",
+          "Volumen",
+          "Precio y mix",
+          "Adquisiciones",
+          "Divisas",
+          "Residual",
+          "Fuente"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-8-2 · tabla 1 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=123 · Puente de crecimiento orgánico e inorgánico",
+        "source_refs": [
+          "evidence/HIMS.md#L1705",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "optionality",
+        "section": "drivers",
+        "subsection": "Opcionalidades futuras",
+        "status": "rendered",
+        "columns": [
+          "Oportunidad",
+          "Evidencia",
+          "TAM accesible",
+          "Hitos",
+          "Inversión requerida",
+          "Escenario que la incorpora",
+          "Límite",
+          "Fuente"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-8-4 · tabla 1 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=124 · Opcionalidades y nuevos negocios",
+        "source_refs": [
+          "evidence/HIMS.md#L1729",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "operating_kpi_watch",
+        "section": "drivers",
+        "subsection": "Catalizadores e indicadores de seguimiento",
+        "status": "rendered",
+        "columns": [
+          "KPI o evento",
+          "Último dato",
+          "Período",
+          "Objetivo o umbral",
+          "Próxima fecha",
+          "Escenario afectado",
+          "Fuente"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-8-5 · tabla 1 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=125 · KPIs, catalizadores e hitos",
+        "source_refs": [
+          "evidence/HIMS.md#L1742",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "valuation_inputs",
+        "section": "valuation",
+        "subsection": "Hipótesis de partida",
+        "status": "rendered",
+        "columns": [
+          "Escenario",
+          "Ejercicio",
+          "Variable",
+          "Hipótesis",
+          "Unidad",
+          "Dato ancla",
+          "Justificación",
+          "Rango o sensibilidad",
+          "Fuente"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-9-1 · tabla 1 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=127 · Hipótesis del modelo por escenario",
+        "source_refs": [
+          "evidence/HIMS.md#L1788",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "projected_income",
+        "section": "valuation",
+        "subsection": "Proyecciones financieras a cinco años",
+        "status": "rendered",
+        "columns": [
+          "Escenario",
+          "Ejercicio",
+          "Ingresos",
+          "Crecimiento",
+          "Beneficio bruto",
+          "EBITDA",
+          "D&A",
+          "EBIT",
+          "Intereses",
+          "Impuestos",
+          "Beneficio neto",
+          "BPA"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-9-2 · tabla 10 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=148 · Cuenta de resultados proyectada",
+        "source_refs": [
+          "evidence/HIMS.md#L1876",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "projected_cash_balance",
+        "section": "valuation",
+        "subsection": "Proyecciones financieras a cinco años",
+        "status": "rendered",
+        "columns": [
+          "Escenario",
+          "Ejercicio",
+          "CFO",
+          "CapEx mantenimiento",
+          "CapEx crecimiento",
+          "Variación circulante",
+          "FCF",
+          "Caja",
+          "Deuda",
+          "Acciones diluidas",
+          "Acciones ordinarias al cierre"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-9-2 · tabla 11 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=151 · Flujo de caja y balance proyectados",
+        "source_refs": [
+          "evidence/HIMS.md#L1876",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "financing_projection",
+        "section": "valuation",
+        "subsection": "Necesidades de inversión y financiación",
+        "status": "rendered",
+        "columns": [
+          "Escenario",
+          "Período",
+          "Caja inicial",
+          "Flujo disponible",
+          "Inversión",
+          "Vencimientos",
+          "Deuda nueva",
+          "Emisión",
+          "Recompras",
+          "Caja final",
+          "Acciones finales"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-9-3 · tabla 11 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=164 · Inversión, financiación y dilución",
+        "source_refs": [
+          "evidence/HIMS.md#L2040",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "multiples_history",
+        "section": "valuation",
+        "subsection": "Análisis histórico de múltiplos",
+        "status": "rendered",
+        "columns": [
+          "Empresa",
+          "Fecha o ejercicio",
+          "Precio",
+          "Capitalización",
+          "EV",
+          "BPA",
+          "EBITDA",
+          "EBIT",
+          "FCF pertinente",
+          "PER",
+          "EV/EBITDA",
+          "EV/EBIT",
+          "EV/FCF",
+          "Fuente"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-9-4 · tabla 13 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=180 · Múltiplos históricos, actuales y pares",
+        "source_refs": [
+          "evidence/HIMS.md#L2267",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "sales_market_history",
+        "section": "valuation",
+        "subsection": "Análisis histórico de múltiplos",
+        "status": "rendered",
+        "columns": [
+          "Período fiscal",
+          "Fecha de publicación",
+          "Fecha de mercado",
+          "Ventas LTM",
+          "Precio ajustado por splits",
+          "Acciones compatibles",
+          "Capitalización",
+          "EV",
+          "P/S LTM",
+          "EV/ventas LTM",
+          "Ventas indexadas",
+          "Precio indexado",
+          "Fuente y ajuste"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-9-4 · tabla 1 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=169 · Serie histórica reproducible de ventas, precio y múltiplos",
+        "source_refs": [
+          "evidence/HIMS.md#L2267",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "multiple_valuation",
+        "section": "valuation",
+        "subsection": "Valoración por múltiplos",
+        "status": "rendered",
+        "columns": [
+          "Escenario",
+          "Métrica terminal",
+          "Múltiplo terminal",
+          "EV",
+          "Caja y deuda",
+          "Otros derechos",
+          "Equity",
+          "Acciones diluidas",
+          "Precio por acción",
+          "Justificación"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-9-5 · tabla 3 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=187 · Puente IDC y valoración por múltiplos",
+        "source_refs": [
+          "evidence/HIMS.md#L2447",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "dcf_valuation",
+        "section": "valuation",
+        "subsection": "Descuento de flujos de caja (DCF)",
+        "status": "rendered",
+        "columns": [
+          "Escenario",
+          "Ejercicio",
+          "FCFF o FCFE",
+          "Tasa de descuento",
+          "Factor descuento",
+          "Valor presente",
+          "Valor terminal",
+          "EV o equity",
+          "Precio por acción"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-9-6 · tabla 6 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=189 · Descuento de flujos de caja",
+        "source_refs": [
+          "evidence/HIMS.md#L2531",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "scenario_comparison",
+        "section": "valuation",
+        "subsection": "Escenarios Bear, Base y Bull",
+        "status": "rendered",
+        "columns": [
+          "Escenario",
+          "Crecimiento",
+          "Margen",
+          "Reinversión",
+          "Financiación",
+          "Múltiplo",
+          "Supuestos diferenciadores",
+          "Condiciones de invalidación"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-9-7 · tabla 2 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=199 · Contraste económico de escenarios",
+        "source_refs": [
+          "evidence/HIMS.md#L2671",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "price_cagr",
+        "section": "valuation",
+        "subsection": "Precios objetivos y CAGR",
+        "status": "rendered",
+        "columns": [
+          "Escenario",
+          "Precio de referencia",
+          "Fecha de referencia",
+          "Precio objetivo",
+          "Fecha objetivo",
+          "Años efectivos",
+          "CAGR precio",
+          "Retorno total si procede"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-9-8 · tabla 1 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=199 · Objetivos y CAGR",
+        "source_refs": [
+          "evidence/HIMS.md#L2728",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "entry_thresholds",
+        "section": "valuation",
+        "subsection": "Margen de seguridad y precios de entrada",
+        "status": "rendered",
+        "columns": [
+          "Escenario",
+          "Objetivo",
+          "P10",
+          "P12",
+          "P15",
+          "P20",
+          "Precio de referencia",
+          "Margen de seguridad",
+          "Fórmula"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-9-9 · tabla 2 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=201 · Precios de entrada y margen de seguridad",
+        "source_refs": [
+          "evidence/HIMS.md#L2758",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "sensitivity_grid",
+        "section": "valuation",
+        "subsection": "Análisis de sensibilidad",
+        "status": "rendered",
+        "columns": [
+          "Escenario",
+          "Variable A",
+          "Variable B",
+          "Rango A",
+          "Rango B",
+          "Precio o CAGR resultante",
+          "Supuestos fijos"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-9-10 · tabla 3 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=207 · Sensibilidades de valoración",
+        "source_refs": [
+          "evidence/HIMS.md#L2787",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "alpha_history",
+        "section": "valuation",
+        "subsection": "Alfa histórico y rentabilidad relativa",
+        "status": "rendered",
+        "columns": [
+          "Ventana y frecuencia",
+          "Índice de referencia",
+          "Moneda",
+          "Observaciones",
+          "Rentabilidad total anualizada acción",
+          "Rentabilidad total anualizada índice",
+          "Exceso anualizado",
+          "Beta",
+          "Alfa Jensen anualizado",
+          "R²",
+          "Intervalo de confianza del alfa",
+          "Fuente"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-9-11 · tabla 1 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=218 · Rentabilidad relativa, alfa y riesgo",
+        "source_refs": [
+          "evidence/HIMS.md#L2952",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "alpha_thesis",
+        "section": "valuation",
+        "subsection": "Fuentes de alfa potencial",
+        "status": "rendered",
+        "columns": [
+          "Expectativa del mercado y evidencia",
+          "Hipótesis propia",
+          "Diferencia",
+          "Mecanismo de reconocimiento",
+          "Efecto en flujo o múltiplo",
+          "Catalizador",
+          "Riesgo e invalidación",
+          "Fuente"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-9-12 · tabla 2 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=220 · Fuentes de alfa potencial",
+        "source_refs": [
+          "evidence/HIMS.md#L2984",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "input_registry",
+        "section": "calculations",
+        "subsection": "Datos de partida y fuentes",
+        "status": "rendered",
+        "columns": [
+          "ID",
+          "Variable",
+          "Valor",
+          "Unidad",
+          "Período",
+          "Tipo de dato",
+          "Fuente y localizador",
+          "Limitación"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-10-1 · tabla 3 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=224 · Registro numérico de datos e hipótesis",
+        "source_refs": [
+          "evidence/HIMS.md#L3011",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "formula_registry",
+        "section": "calculations",
+        "subsection": "Fórmulas utilizadas",
+        "status": "rendered",
+        "columns": [
+          "ID",
+          "Resultado",
+          "Fórmula",
+          "Operandos con ID",
+          "Convención",
+          "Unidad",
+          "Resultado reproducido"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-10-2 · tabla 1 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=230 · Registro de fórmulas",
+        "source_refs": [
+          "evidence/HIMS.md#L3085",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "assumption_register",
+        "section": "calculations",
+        "subsection": "Justificación de hipótesis",
+        "status": "rendered",
+        "columns": [
+          "ID",
+          "Hipótesis",
+          "Ancla",
+          "Evidencia favorable",
+          "Evidencia contraria",
+          "Sensibilidad",
+          "Juicio"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-10-3 · tabla 1 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=232 · Justificación de hipótesis",
+        "source_refs": [
+          "evidence/HIMS.md#L3123",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "calculation_reconciliation",
+        "section": "calculations",
+        "subsection": "Desarrollo reproducible de los cálculos",
+        "status": "rendered",
+        "columns": [
+          "ID",
+          "Resultado publicado",
+          "Resultado reproducido",
+          "Diferencia",
+          "Tolerancia",
+          "Ruta del modelo",
+          "Estado"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-10-4 · tabla 2 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=236 · Conciliación de cálculos y modelo",
+        "source_refs": [
+          "evidence/HIMS.md#L3169",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "risk_register",
+        "section": "risks",
+        "subsection": "Riesgos estructurales y coyunturales",
+        "status": "rendered",
+        "columns": [
+          "Riesgo",
+          "Origen",
+          "Impacto",
+          "Horizonte",
+          "Probabilidad cualitativa justificada",
+          "Escenario o variable",
+          "Mitigación",
+          "Fuente"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-11-1 · tabla 2 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=240 · Matriz de riesgos",
+        "source_refs": [
+          "evidence/HIMS.md#L3239",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "contrarian_case",
+        "section": "risks",
+        "subsection": "Tesis bajista y argumentos contrarios",
+        "status": "rendered",
+        "columns": [
+          "Afirmación",
+          "Evidencia contraria",
+          "Mecanismo",
+          "Implicación",
+          "Respuesta o reserva",
+          "Fuente"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-11-2 · tabla 2 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=242 · Argumentos contrarios a la tesis",
+        "source_refs": [
+          "evidence/HIMS.md#L3278",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "invalidation_rules",
+        "section": "risks",
+        "subsection": "Condiciones de invalidación",
+        "status": "rendered",
+        "columns": [
+          "Hipótesis",
+          "Indicador",
+          "Umbral o condición verificable",
+          "Fuente",
+          "Acción analítica",
+          "Puerta afectada"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-11-4 · tabla 1 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=199 · Condiciones de invalidación",
+        "source_refs": [
+          "evidence/HIMS.md#L3323",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "document_index",
+        "section": "monitoring",
+        "subsection": "Informes oficiales",
+        "status": "rendered",
+        "columns": [
+          "ID",
+          "Documento o fuente",
+          "Tipo",
+          "Ejercicio o fecha",
+          "Localizador",
+          "Estado de revisión",
+          "Enlace"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-12-1 · tabla 2 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=247 · Índice documental y de fuentes",
+        "source_refs": [
+          "evidence/HIMS.md#L3342",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "event_calendar",
+        "section": "monitoring",
+        "subsection": "Calendario de próximos acontecimientos",
+        "status": "rendered",
+        "columns": [
+          "Fecha",
+          "Evento",
+          "Confirmado o estimado",
+          "KPI o documento esperado",
+          "Implicación",
+          "Fuente"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-12-5 · tabla 1 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=263 · Calendario de seguimiento",
+        "source_refs": [
+          "evidence/HIMS.md#L3546",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      },
+      {
+        "id": "revision_history",
+        "section": "conclusion",
+        "subsection": "Historial de actualizaciones",
+        "status": "rendered",
+        "columns": [
+          "Fecha",
+          "Cambio material",
+          "Evidencia o motivo",
+          "Efecto en supuestos o conclusión"
+        ],
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#sub-13-4 · tabla 1 del epígrafe",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=264 · Historial de actualizaciones",
+        "source_refs": [
+          "evidence/HIMS.md#L3584",
+          "evidence/TRAZABILIDAD_NUMERICA_HIMS.json"
+        ]
+      }
+    ],
+    "charts": [
+      {
+        "id": "business_sankey",
+        "section": "business",
+        "subsection": "Diagrama Sankey del modelo de negocio",
+        "status": "rendered",
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#chart-business_sankey",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=5 · Diagrama Sankey del modelo de negocio: clientes, productos, segmentos y monetización",
+        "source_refs": [
+          "evidence/FIGURES.json#/families/0",
+          "evidence/figures/business_sankey.svg",
+          "evidence/figures/business_revenue_detail.svg"
+        ]
+      },
+      {
+        "id": "revenue_mix",
+        "section": "business",
+        "subsection": "Segmentos de actividad y distribución geográfica",
+        "status": "rendered",
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#chart-revenue_mix",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=14 · Distribución de ingresos por segmentos y geografías",
+        "source_refs": [
+          "evidence/FIGURES.json#/families/1",
+          "evidence/figures/revenue_mix.svg"
+        ]
+      },
+      {
+        "id": "business_canvas",
+        "section": "business",
+        "subsection": "Business Model Canvas",
+        "status": "rendered",
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#chart-business_canvas",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=15 · Business Model Canvas — nueve bloques",
+        "source_refs": [
+          "evidence/FIGURES.json#/families/2",
+          "evidence/figures/business_canvas.svg"
+        ]
+      },
+      {
+        "id": "pestel",
+        "section": "competition",
+        "subsection": "PESTEL — entorno legal",
+        "status": "rendered",
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#chart-pestel",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=19 · Matriz PESTEL — seis dimensiones y efectos materiales",
+        "source_refs": [
+          "evidence/FIGURES.json#/families/3",
+          "evidence/figures/pestel.svg"
+        ]
+      },
+      {
+        "id": "porter",
+        "section": "competition",
+        "subsection": "Porter — poder de negociación de los proveedores",
+        "status": "rendered",
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#chart-porter",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=25 · Diagrama de las cinco fuerzas de Porter",
+        "source_refs": [
+          "evidence/FIGURES.json#/families/4",
+          "evidence/figures/porter.svg"
+        ]
+      },
+      {
+        "id": "competitive_position",
+        "section": "competition",
+        "subsection": "Cuotas de mercado y posicionamiento competitivo",
+        "status": "rendered",
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#chart-competitive_position",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=33 · Cuotas de mercado y comparativa de competidores",
+        "source_refs": [
+          "evidence/FIGURES.json#/families/5",
+          "evidence/figures/competitive_position.svg"
+        ]
+      },
+      {
+        "id": "moat_map",
+        "section": "internal",
+        "subsection": "Ventajas competitivas (MOAT)",
+        "status": "rendered",
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#chart-moat_map",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=41 · Mapa comparativo de ventajas competitivas (MOAT)",
+        "source_refs": [
+          "evidence/FIGURES.json#/families/6",
+          "evidence/figures/moat_map.svg"
+        ]
+      },
+      {
+        "id": "vrio",
+        "section": "internal",
+        "subsection": "Análisis VRIO",
+        "status": "rendered",
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#chart-vrio",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=43 · Matriz VRIO de recursos y capacidades",
+        "source_refs": [
+          "evidence/FIGURES.json#/families/7",
+          "evidence/figures/vrio.svg"
+        ]
+      },
+      {
+        "id": "income_sankey",
+        "section": "financial",
+        "subsection": "Diagrama Sankey de la cuenta de resultados",
+        "status": "rendered",
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#chart-income_sankey",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=44 · Diagrama Sankey de la cuenta de resultados",
+        "source_refs": [
+          "evidence/FIGURES.json#/families/8",
+          "evidence/figures/income_sankey.svg",
+          "evidence/figures/income_sankey_fy2025.svg",
+          "evidence/figures/income_sankey_nature.svg",
+          "evidence/figures/income_sankey_nonop.svg"
+        ]
+      },
+      {
+        "id": "revenue_growth",
+        "section": "financial",
+        "subsection": "Evolución histórica de ingresos y beneficios",
+        "status": "rendered",
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#chart-revenue_growth",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=53 · Evolución de ingresos y crecimiento interanual",
+        "source_refs": [
+          "evidence/FIGURES.json#/families/9",
+          "evidence/figures/revenue_growth-01.svg",
+          "evidence/figures/revenue_growth-02.svg",
+          "evidence/figures/revenue_growth-03.svg",
+          "evidence/figures/revenue_growth-04.svg"
+        ]
+      },
+      {
+        "id": "profit_margins",
+        "section": "financial",
+        "subsection": "Estructura de costes y márgenes",
+        "status": "rendered",
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#chart-profit_margins",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=59 · Evolución de beneficios y márgenes bruto, EBITDA, EBIT y neto",
+        "source_refs": [
+          "evidence/FIGURES.json#/families/12",
+          "evidence/figures/profit_margins-01.svg",
+          "evidence/figures/profit_margins-02.svg",
+          "evidence/figures/profit_margins-03.svg"
+        ]
+      },
+      {
+        "id": "cash_conversion",
+        "section": "financial",
+        "subsection": "Generación de flujo de caja libre",
+        "status": "rendered",
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#chart-cash_conversion",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=62 · Flujo operativo, CapEx, FCF de caja y FCF normalizado",
+        "source_refs": [
+          "evidence/FIGURES.json#/families/13",
+          "evidence/figures/cash_conversion-01.svg",
+          "evidence/figures/cash_conversion-02.svg"
+        ]
+      },
+      {
+        "id": "leverage",
+        "section": "financial",
+        "subsection": "Balance y endeudamiento",
+        "status": "rendered",
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#chart-leverage",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=67 · Caja, deuda neta, deuda neta/EBITDA y vencimientos",
+        "source_refs": [
+          "evidence/FIGURES.json#/families/14",
+          "evidence/figures/leverage-01.svg",
+          "evidence/figures/leverage-02.svg",
+          "evidence/figures/leverage-03.svg"
+        ]
+      },
+      {
+        "id": "roic_reinvestment",
+        "section": "financial",
+        "subsection": "ROIC y tasa de reinversión",
+        "status": "rendered",
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#chart-roic_reinvestment",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=71 · ROIC y tasa de reinversión",
+        "source_refs": [
+          "evidence/FIGURES.json#/families/15",
+          "evidence/figures/roic_reinvestment-01.svg",
+          "evidence/figures/roic_reinvestment-02.svg",
+          "evidence/figures/roic_reinvestment-03.svg"
+        ]
+      },
+      {
+        "id": "per_share",
+        "section": "financial",
+        "subsection": "Dilución y evolución del beneficio por acción",
+        "status": "rendered",
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#chart-per_share",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=76 · Evolución del BPA y FCF por acción",
+        "source_refs": [
+          "evidence/FIGURES.json#/families/17",
+          "evidence/figures/per_share.svg"
+        ]
+      },
+      {
+        "id": "dilution",
+        "section": "financial",
+        "subsection": "Dilución y evolución del beneficio por acción",
+        "status": "rendered",
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#chart-dilution",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=76 · Evolución de acciones diluidas, SBC y recompras",
+        "source_refs": [
+          "evidence/FIGURES.json#/families/16",
+          "evidence/figures/dilution-01.svg",
+          "evidence/figures/dilution-02.svg"
+        ]
+      },
+      {
+        "id": "guidance_actual",
+        "section": "management",
+        "subsection": "Cumplimiento histórico de objetivos y guidance",
+        "status": "rendered",
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#chart-guidance_actual",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=111 · Guidance de la dirección frente a resultados realizados",
+        "source_refs": [
+          "evidence/FIGURES.json#/families/18",
+          "evidence/figures/guidance_actual.svg"
+        ]
+      },
+      {
+        "id": "capital_allocation",
+        "section": "management",
+        "subsection": "Política de asignación de capital",
+        "status": "rendered",
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#chart-capital_allocation",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=116 · Asignación de capital: reinversión, adquisiciones, recompras, deuda y dividendos",
+        "source_refs": [
+          "evidence/FIGURES.json#/families/19",
+          "evidence/figures/capital_allocation-01.svg",
+          "evidence/figures/capital_allocation-02.svg"
+        ]
+      },
+      {
+        "id": "swot",
+        "section": "strategy",
+        "subsection": "Matriz DAFO",
+        "status": "rendered",
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#chart-swot",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=119 · Matriz gráfica DAFO — cuatro cuadrantes",
+        "source_refs": [
+          "evidence/FIGURES.json#/families/20",
+          "evidence/figures/swot.svg"
+        ]
+      },
+      {
+        "id": "came",
+        "section": "strategy",
+        "subsection": "Matriz CAME — corregir, afrontar, mantener y explotar",
+        "status": "rendered",
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#chart-came",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=120 · Matriz CAME — respuestas estratégicas",
+        "source_refs": [
+          "evidence/FIGURES.json#/families/21",
+          "evidence/figures/came.svg"
+        ]
+      },
+      {
+        "id": "operating_kpis",
+        "section": "drivers",
+        "subsection": "Catalizadores e indicadores de seguimiento",
+        "status": "rendered",
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#chart-operating_kpis",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=127 · Evolución de los principales indicadores operativos del negocio",
+        "source_refs": [
+          "evidence/FIGURES.json#/families/22",
+          "evidence/figures/operating_kpis-01.svg",
+          "evidence/figures/operating_kpis-02.svg",
+          "evidence/figures/operating_kpis-03.svg"
+        ]
+      },
+      {
+        "id": "scenario_fundamentals",
+        "section": "valuation",
+        "subsection": "Proyecciones financieras a cinco años",
+        "status": "rendered",
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#chart-scenario_fundamentals",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=154 · Proyección de ingresos, márgenes y FCF por escenario a cinco años",
+        "source_refs": [
+          "evidence/FIGURES.json#/families/23",
+          "evidence/figures/scenario_fundamentals-01.svg",
+          "evidence/figures/scenario_fundamentals-02.svg",
+          "evidence/figures/scenario_fundamentals-03.svg"
+        ]
+      },
+      {
+        "id": "historical_multiples",
+        "section": "valuation",
+        "subsection": "Análisis histórico de múltiplos",
+        "status": "rendered",
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#chart-historical_multiples",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=183 · Múltiplos históricos, actuales y comparables",
+        "source_refs": [
+          "evidence/FIGURES.json#/families/24",
+          "evidence/figures/historical_multiples.svg"
+        ]
+      },
+      {
+        "id": "sales_price_indexed",
+        "section": "valuation",
+        "subsection": "Análisis histórico de múltiplos",
+        "status": "rendered",
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#chart-sales_price_indexed",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=168 · Ventas LTM frente a cotización indexada",
+        "source_refs": [
+          "evidence/FIGURES.json#/families/25",
+          "evidence/figures/sales_price_indexed.svg"
+        ]
+      },
+      {
+        "id": "sales_multiple_overlay",
+        "section": "valuation",
+        "subsection": "Análisis histórico de múltiplos",
+        "status": "rendered",
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#chart-sales_multiple_overlay",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=168 · Ventas LTM frente a múltiplos de valoración",
+        "source_refs": [
+          "evidence/FIGURES.json#/families/26",
+          "evidence/figures/sales_multiple_overlay.svg"
+        ]
+      },
+      {
+        "id": "scenario_targets",
+        "section": "valuation",
+        "subsection": "Precios objetivos y CAGR",
+        "status": "rendered",
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#chart-scenario_targets",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=200 · Precios objetivo y CAGR de los escenarios bajista, central y alcista",
+        "source_refs": [
+          "evidence/FIGURES.json#/families/27",
+          "evidence/figures/scenario_targets.svg"
+        ]
+      },
+      {
+        "id": "scenario_paths",
+        "section": "valuation",
+        "subsection": "Precios objetivos y CAGR",
+        "status": "rendered",
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#chart-scenario_paths",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=200 · Trayectorias ilustrativas del precio por escenario",
+        "source_refs": [
+          "evidence/FIGURES.json#/families/28",
+          "evidence/figures/scenario_paths.svg"
+        ]
+      },
+      {
+        "id": "scenario_total_return",
+        "section": "valuation",
+        "subsection": "Precios objetivos y CAGR",
+        "status": "rendered",
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#chart-scenario_total_return",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=200 · Rentabilidad acumulada por escenario",
+        "source_refs": [
+          "evidence/FIGURES.json#/families/29",
+          "evidence/figures/scenario_total_return.svg"
+        ]
+      },
+      {
+        "id": "entry_price",
+        "section": "valuation",
+        "subsection": "Margen de seguridad y precios de entrada",
+        "status": "rendered",
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#chart-entry_price",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=202 · Precio de referencia frente al precio de entrada para obtener un 15 % anual",
+        "source_refs": [
+          "evidence/FIGURES.json#/families/30",
+          "evidence/figures/entry_price.svg"
+        ]
+      },
+      {
+        "id": "valuation_sensitivity",
+        "section": "valuation",
+        "subsection": "Análisis de sensibilidad",
+        "status": "rendered",
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#chart-valuation_sensitivity",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=218 · Sensibilidad de la valoración a las hipótesis y al múltiplo de salida",
+        "source_refs": [
+          "evidence/FIGURES.json#/families/32",
+          "evidence/figures/valuation_sensitivity-01.svg",
+          "evidence/figures/valuation_sensitivity-02.svg",
+          "evidence/figures/valuation_sensitivity-03.svg",
+          "evidence/figures/valuation_sensitivity-04.svg"
+        ]
+      },
+      {
+        "id": "relative_total_return",
+        "section": "valuation",
+        "subsection": "Alfa histórico y rentabilidad relativa",
+        "status": "rendered",
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#chart-relative_total_return",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=220 · Rentabilidad total histórica frente al benchmark",
+        "source_refs": [
+          "evidence/FIGURES.json#/families/33",
+          "evidence/figures/relative_total_return.svg"
+        ]
+      },
+      {
+        "id": "rolling_alpha_beta",
+        "section": "valuation",
+        "subsection": "Alfa histórico y rentabilidad relativa",
+        "status": "rendered",
+        "web_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS/index.html#chart-rolling_alpha_beta",
+        "pdf_locator": "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS.pdf#page=220 · Evolución histórica del alfa y la beta",
+        "source_refs": [
+          "evidence/FIGURES.json#/families/34",
+          "evidence/figures/rolling_alpha_beta-01.svg",
+          "evidence/figures/rolling_alpha_beta-02.svg"
+        ]
+      }
+    ]
+  },
+  "gates": [
+    {
+      "id": "G01",
+      "status": "approved_with_exceptions",
+      "author": "Analista de IDEA LAB",
+      "reviewer": "Revisor independiente de IA",
+      "scope": "Fuentes, cierres y procedencia",
+      "reviewed_at": "2026-12-12",
+      "reviewed_source_sha256": "f7545cb709719faa25696fcf34fe7eb2c4b4e0a25dd01b167d1624b63bdd44cb",
+      "reviewed_asset_index_sha256": "a0bd3a2f1aec773f7b83e124b5af2c09188441ac427c49ff280f396ef916b806",
+      "findings": "El revisor cotejó la disponibilidad de los documentos en el momento de cada observación. Confirmó el recuento FY2021 del 8-K anterior al cierre utilizado, los originales de ingresos y los cierres de mercado. Tras el delta editorial ratificó la procedencia para esta edición.",
+      "reservations": [
+        "Quedan delimitados el XML bruto del aviso Form 144, los perímetros de datos de terceros y las convenciones de rentabilidad archivada."
+      ],
+      "evidence": [
+        "research/hims/framework-2026-12-08.3/edition/DICTAMENES_HIMS.md",
+        "research/hims/framework-2026-12-08.3/edition/evidence/G04_CIERRES_COTEJADOS_2026-12-12.json",
+        "research/hims/framework-2026-12-08.3/edition/evidence/G01_SEC_PROXY_RECONCILIATION_2026-12-09.json"
+      ]
+    },
+    {
+      "id": "G02",
+      "status": "approved_with_exceptions",
+      "author": "Analista de IDEA LAB",
+      "reviewer": "Revisor independiente de IA",
+      "scope": "Negocio, equipo directivo y competencia",
+      "reviewed_at": "2026-12-12",
+      "reviewed_source_sha256": "f7545cb709719faa25696fcf34fe7eb2c4b4e0a25dd01b167d1624b63bdd44cb",
+      "reviewed_asset_index_sha256": "a0bd3a2f1aec773f7b83e124b5af2c09188441ac427c49ff280f396ef916b806",
+      "findings": "El revisor contrastó las correcciones de titularidad beneficiaria y voto de GoodRx, acciones y opciones de Doximity, y los alcances de remuneración y participaciones en DocMorris. Confirmó la cifra de elegibilidad del NHS y la continuidad de las conclusiones de negocio.",
+      "reservations": [
+        "Persisten los desgloses de rentabilidad, retención y contribución por oferta que las fuentes públicas dejan sin identificar."
+      ],
+      "evidence": [
+        "research/hims/framework-2026-12-08.3/edition/DICTAMENES_HIMS.md",
+        "research/hims/framework-2026-12-08.3/edition/evidence/G02_DIRECCION_Y_MARGEN_2026-12-12.json",
+        "research/hims/framework-2026-12-08.3/edition/evidence/G01_OWNERSHIP_INCENTIVES_2026-12-09.json"
+      ]
+    },
+    {
+      "id": "G03",
+      "status": "approved_with_exceptions",
+      "author": "Analista de IDEA LAB",
+      "reviewer": "Revisor independiente de IA",
+      "scope": "Trazabilidad, supuestos y modelo",
+      "reviewed_at": "2026-12-12",
+      "reviewed_source_sha256": "f7545cb709719faa25696fcf34fe7eb2c4b4e0a25dd01b167d1624b63bdd44cb",
+      "reviewed_asset_index_sha256": "a0bd3a2f1aec773f7b83e124b5af2c09188441ac427c49ff280f396ef916b806",
+      "findings": "El revisor comprobó 10.083 posiciones disjuntas, 6.316 vínculos numéricos y 86 fuentes por huella. Reejecutó 234 controles del modelo, 4.300 identidades mensuales y 357 puentes DCF, además de los supuestos y cálculos de operación. Confirmó los cierres al horizonte y el tratamiento del estrés de Eucalyptus.",
+      "reservations": [
+        "Importe, fecha y clasificación de pagos incrementales de Eucalyptus permanecen sujetos a escenarios. La disponibilidad de nueva financiación y refinanciación es condicional."
+      ],
+      "evidence": [
+        "research/hims/framework-2026-12-08.3/edition/DICTAMENES_HIMS.md",
+        "research/hims/framework-2026-12-08.3/edition/evidence/TRAZABILIDAD_NUMERICA_HIMS.json",
+        "research/hims/framework-2026-12-08.3/edition/evidence/INDICE_TRAZABILIDAD.json",
+        "research/hims/framework-2026-12-08.3/edition/evidence/G03_EUCALYPTUS_INCREMENTAL_CASH_2026-12-12.json"
+      ]
+    },
+    {
+      "id": "G04",
+      "status": "approved_with_exceptions",
+      "author": "Analista de IDEA LAB",
+      "reviewer": "Revisor independiente de IA",
+      "scope": "Prueba adversarial de la valoración",
+      "reviewed_at": "2026-12-12",
+      "reviewed_source_sha256": "f7545cb709719faa25696fcf34fe7eb2c4b4e0a25dd01b167d1624b63bdd44cb",
+      "reviewed_asset_index_sha256": "a0bd3a2f1aec773f7b83e124b5af2c09188441ac427c49ff280f396ef916b806",
+      "findings": "El revisor reabrió 23 originales de ingresos, cotejó 20 horarios de publicación, 40 recuentos de acciones y 1.202 cierres comunes, y recalculó 147 identidades en la serie. Reejecutó la sensibilidad del ancla con los cierres posteriores a resultados. El puente EV/ventas distingue la reserva y los derechos una vez.",
+      "reservations": [
+        "Dos denominadores históricos positivos, normalización de G&A, contribución de Eucalyptus y disponibilidad de capital reducen la convicción en un valor puntual."
+      ],
+      "evidence": [
+        "research/hims/framework-2026-12-08.3/edition/DICTAMENES_HIMS.md",
+        "research/hims/framework-2026-12-08.3/edition/evidence/G04_SALES_MARKET_HISTORY_2026-12-11.json",
+        "research/hims/framework-2026-12-08.3/edition/evidence/G04_SENSIBILIDAD_ANCLA_POSRESULTADOS_2026-12-12.json"
+      ]
+    },
+    {
+      "id": "G05",
+      "status": "approved_with_exceptions",
+      "author": "Analista de IDEA LAB",
+      "reviewer": "Revisor independiente de IA",
+      "scope": "Plantilla, informe web, PDF y acceso a evidencia",
+      "reviewed_at": "2026-12-12",
+      "reviewed_source_sha256": "f7545cb709719faa25696fcf34fe7eb2c4b4e0a25dd01b167d1624b63bdd44cb",
+      "reviewed_asset_index_sha256": "a0bd3a2f1aec773f7b83e124b5af2c09188441ac427c49ff280f396ef916b806",
+      "findings": "El revisor leyó las 265 páginas por extracción y verificó la plantilla de 13 capítulos y 99 epígrafes, 70 tablas y 32 familias gráficas con 59 paneles. Validó 152 huellas, 113 vínculos HTTPS comunes, 75 selectores y la ruta normal del lector en Chromium local. El acta de plantilla identifica las páginas efectivas de títulos y pies. La ratificación incorpora el arrastre explícito de G01 a G04 al paquete exacto.",
+      "reservations": [
+        "La comprobación de los bytes servidos y de las rutas históricas se realiza en IDEA LAB después del despliegue."
+      ],
+      "evidence": [
+        "research/hims/framework-2026-12-08.3/edition/DICTAMENES_HIMS.md",
+        "research/hims/framework-2026-12-08.3/edition/EDITION_FILES.json",
+        "research/hims/framework-2026-12-08.3/edition/evidence/FIGURES.json",
+        "research/hims/framework-2026-12-08.3/edition/evidence/INDICE_TRAZABILIDAD.json"
+      ]
+    }
+  ]
+}
