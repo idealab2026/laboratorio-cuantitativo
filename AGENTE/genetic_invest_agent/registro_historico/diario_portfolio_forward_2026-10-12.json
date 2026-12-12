@@ -967,5 +967,17 @@
       "source_commit": "b80ec1847027283855ba9eb6e39883ca48ed35bb",
       "ticker": "PRU"
     }
-  ]
+  ],
+  "recovered_signal_receipts": {
+    "2026-12-11": {
+      "kind": "future_signal_after_recovered_mark",
+      "target_session": "2026-12-14",
+      "recorded_at_utc": "2026-12-12T11:49:13+00:00",
+      "quote_identity": {
+        "session": "2026-12-11",
+        "snapshot_sha256": "e1cc2aa168de30f949d85ba930ebd8358ce27d3e3178ff5f08e257b2b1724c44",
+        "effective_sha256": "56ea31aaebc28a513dfe024099484a0aa8c2fb66daf77fe4be6350898765e92c"
+      }
+    }
+  }
 }
