@@ -1,0 +1,50 @@
+{
+  "bars": {
+    "BG": {
+      "close": 87.86000061035156,
+      "date": "2026-12-11",
+      "dividend": 0.0,
+      "high": 89.19999694824219,
+      "low": 86.63999938964844,
+      "open": 89.19999694824219,
+      "provider_symbol": "BG",
+      "split": 0.0,
+      "volume": 1873700.0
+    },
+    "IEX": {
+      "close": 226.0399932861328,
+      "date": "2026-12-11",
+      "dividend": 0.0,
+      "high": 227.2899932861328,
+      "low": 223.27999877929688,
+      "open": 223.27999877929688,
+      "provider_symbol": "IEX",
+      "split": 0.0,
+      "volume": 646500.0
+    },
+    "PKG": {
+      "close": 240.99000549316406,
+      "date": "2026-12-11",
+      "dividend": 0.0,
+      "high": 245.05999755859375,
+      "low": 240.25,
+      "open": 240.25,
+      "provider_symbol": "PKG",
+      "split": 0.0,
+      "volume": 741100.0
+    }
+  },
+  "base_sha256": "e1cc2aa168de30f949d85ba930ebd8358ce27d3e3178ff5f08e257b2b1724c44",
+  "captured_at_utc": "2026-12-12T03:28:59+00:00",
+  "parent_sha256": "77759c1360880f0e2f4e6c0f2321e62e654967a9d09d39de4477fc8aa86e3c5c",
+  "schema": "midas.xnys_missing_revision.v1",
+  "session": "2026-12-11",
+  "sha256": "56ea31aaebc28a513dfe024099484a0aa8c2fb66daf77fe4be6350898765e92c",
+  "source": {
+    "actions": true,
+    "auto_adjust": false,
+    "client": "yfinance",
+    "interval": "1d",
+    "vendor": "Yahoo Finance"
+  }
+}
