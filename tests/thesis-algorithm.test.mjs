@@ -104,3 +104,17 @@ test("Each epigraph routes to documented drivers or a control. HIMS cost lines d
  close(d.stress,.03883042,1e-7);
  close(d.stressFlow,27.87542644,1e-6);
 });
+
+test("Pages includes the same versioned notebook reader in the portal and the HIMS delivery",()=>{
+ const build=read(".github/workflows/pages.yml");
+ const packageScript=read("scripts/audit_hims_complete_release.py");
+ for(const [ext,entry] of [["css","index.html"],["mjs","src/site.mjs"]]){
+  const asset="src/thesis-reader."+ext;
+  const version=createHash("sha256").update(read(asset)).digest("hex").slice(0,12);
+  assert.ok(read(entry).includes(asset.split("/")[1]+"?v="+version));
+  assert.ok(packageScript.includes("../../"+asset+"?v="));
+  assert.ok(read("scripts/audit_public.py").includes('"'+asset+'"'));
+  assert.ok(build.split("\n").some(s=>s.trim().startsWith("cp ")&&s.includes(asset)&&s.endsWith("dist/src/")));
+  assert.ok(build.includes("test -s dist/"+asset));
+ }
+});

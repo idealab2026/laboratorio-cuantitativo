@@ -214,7 +214,9 @@ jobs:
           python3 scripts/build_execution_history.py --validate dist/data/execution-history.json
           test -s dist/data/execution-history.json
           python3 scripts/build_thesis_pdfs.py --theses dist/data/public-theses.json --reports dist/data/thesis-reports.json --provisional dist/data/provisional-thesis-reports.json --financial dist/data/financial-sankeys.json --output dist/reports
-          test "$(find dist -type f | wc -l)" -eq 97
+          test -s dist/src/thesis-reader.css
+          test -s dist/src/thesis-reader.mjs
+          test "$(find dist -type f | wc -l)" -eq 99
       - name: Validate and package the exact owner-authorized HIMS edition
         env:
           IDEALAB_PUBLIC_DENY_TERMS_JSON: ${{ secrets.IDEALAB_PUBLIC_DENY_TERMS_JSON }}
@@ -230,7 +232,7 @@ jobs:
           PY
           python3 research/hims/2026-12-08/audit_rendered_charts.py
           python3 scripts/audit_hims_owner_release.py --package dist
-          test "$(find dist -type f | wc -l)" -eq 101
+          test "$(find dist -type f | wc -l)" -eq 103
       - name: Validate the generated operations audit with the actual browser reader
         run: |
           node --input-type=module <<'NODE'
@@ -297,12 +299,12 @@ jobs:
           python3 scripts/refresh_ecb.py --output dist/data/official-fx.json
           python3 scripts/refresh_ecb.py --validate dist/data/official-fx.json
           python3 -c "import json,sys;sys.path.insert(0,'scripts');from advance_fx import verify_ledger;verify_ledger(json.load(open('dist/data/fx-forecast-ledger.json',encoding='utf8')))"
-          test "$(find dist -type f | wc -l)" -eq 102
+          test "$(find dist -type f | wc -l)" -eq 104
       - name: Acquire independently checked ECB euro area AAA ten-year model yield
         run: |
           python3 scripts/refresh_ecb_yield.py --out dist/data/official-eur-yield.json
           python3 scripts/refresh_ecb_yield.py --validate dist/data/official-eur-yield.json
-          test "$(find dist -type f | wc -l)" -eq 103
+          test "$(find dist -type f | wc -l)" -eq 105
       - name: Install independently reviewed HIMS edition
         env:
           IDEALAB_PUBLIC_DENY_TERMS_JSON: ${{ secrets.IDEALAB_PUBLIC_DENY_TERMS_JSON }}
