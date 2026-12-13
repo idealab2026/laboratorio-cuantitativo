@@ -1,5 +1,6 @@
+import {renderThesisLatex} from "./thesis-latex.mjs?v=8409af78cfed";
 import {LIVE_REFRESH_MS, readLiveAttempts, readOperationalClock, renderLiveSession, sessionToday} from "./live-session.mjs?v=8cb61ba27c9d";
-import {fitTechnicalProse,renderThesisReport,verifyFullReports,verifyProvisionalReports,renderThesisFramework,renderThesisDownloads,updateValuationSearch,valuationExample,renderValuationReadout} from "./thesis-report.mjs?v=55146dd4d159";
+import {fitTechnicalProse,renderThesisReport,verifyFullReports,verifyProvisionalReports,renderThesisFramework,mountThesisMethod,renderThesisDownloads,updateValuationSearch,valuationExample,renderValuationReadout} from "./thesis-report.mjs?v=3926963c6500";
 import {verifyFinancialSankeys} from "./financial-sankey.mjs?v=8703c77268d8";
 import {verifyOriginalPaper} from "./original-paper.mjs?v=09d1682e1f33";
 import {algorithmIntroduction,algorithmTheory,paperLeaderboard,economicRecordFor} from "./algorithm-detail.mjs?v=bd00226de8e0";
@@ -2759,7 +2760,7 @@ function methodology(){
   ["Traducir valor en rentabilidad","Calcular el precio objetivo a cinco años de cada escenario, su CAGR bursátil implícito y el precio de entrada compatible con una rentabilidad anual exigida. El retorno del precio no incluye dividendos ni impuestos."],
   ["Auditar, publicar y actualizar","Verificar aritmética, fechas, moneda, número de acciones y supuestos; someter la tesis a revisión crítica. Tras aprobar las cinco puertas, publicar el informe y revisarlo ante resultados o hechos materiales."]
  ];
- return head("MÉTODO Y LÍMITES","Metodología de MIDAS","Dos líneas independientes: análisis fundamental de empresas y evaluación de estrategias automatizadas con capital ficticio. Una valoración es una hipótesis documentada, no una certeza sobre la cotización futura.")+
+ return head("MÉTODO Y LÍMITES","Metodología de MIDAS","Análisis fundamental de empresas y evaluación de estrategias con capital ficticio.")+
   renderThesisFramework()+
   '<section class="midas-method-section" aria-labelledby="method-standard-heading"><h2 id="method-standard-heading">Guía institucional</h2><p>El método vigente está versionado en IDEA LAB: <a href="https://github.com/idealab2026/laboratorio-cuantitativo/blob/main/docs/THESIS_RESEARCH_PROTOCOL.md" target="_blank" rel="noopener noreferrer">protocolo de análisis y cinco puertas</a>, <a href="https://github.com/idealab2026/laboratorio-cuantitativo/blob/main/docs/THESIS_REPORT_STANDARD.md" target="_blank" rel="noopener noreferrer">estructura fija de la tesis</a> y <a href="https://github.com/idealab2026/laboratorio-cuantitativo/blob/main/docs/THESIS_ARTIFACT_TEMPLATE.md" target="_blank" rel="noopener noreferrer">plantilla de evidencia y cálculos</a>.</p><p>Un dato lleva fuente pública, localizador, período y unidad. Una hipótesis lleva criterio, rango o limitación y sensibilidad. Un resultado lleva fórmula y valores de todos sus inputs. Esto se aplica también a tablas, gráficas y destacados. La reproducción aritmética no demuestra que una hipótesis vaya a cumplirse.</p><p>Las ediciones anteriores conservan sus aprobaciones históricas y muestran las lagunas pendientes. Una plantilla uniforme o un test automático no equivale a una nueva revisión independiente del contenido.</p></section>'+
   '<section class="midas-method-section" aria-labelledby="method-gates-heading">'+
@@ -2773,8 +2774,8 @@ function methodology(){
   '<div class="midas-method-intro"><span class="kicker">ANÁLISIS FUNDAMENTAL</span><h2 id="method-valuation-heading">Cómo desarrollamos una tesis de valoración</h2><p>Partimos de documentos verificables y del funcionamiento económico del negocio. No fijamos un precio objetivo y después buscamos supuestos que lo justifiquen: construimos las estimaciones desde sus motores fundamentales.</p></div>'+
   '<ol class="midas-process-list">'+process.map(([title,body])=>'<li><h3>'+esc(title)+'</h3><p>'+esc(body)+'</p></li>').join("")+'</ol>'+
   '<div class="midas-formula-grid">'+
-   '<div class="panel"><span class="label">Rentabilidad anualizada implícita</span><strong>CAGR a cinco años</strong><code>(Precio objetivo / Precio de referencia)^(1/5) − 1</code><p>Se calcula por separado para los escenarios pesimista, central y optimista.</p></div>'+
-   '<div class="panel"><span class="label">Disciplina de precio de entrada</span><strong>Precio para aspirar al 15 % anual</strong><code>Precio objetivo central / (1,15)^5</code><p>Umbral matemático condicionado al escenario central: no es una garantía de rentabilidad.</p></div>'+
+   '<div class="panel"><span class="label">Rentabilidad anualizada implícita</span><strong>CAGR a cinco años</strong><div class="midas-rate-formula">'+renderThesisLatex("r=\\left(\\frac{P_T}{P_0}\\right)^{1/5}-1",true)+'</div><p>P₀ es el precio de referencia y Pₜ el de salida. El ejemplo usa cinco años exactos. Para cada empresa se aplica el plazo de su tesis.</p></div>'+
+   '<div class="panel"><span class="label">Disciplina de precio de entrada</span><strong>Precio para aspirar al 15 % anual</strong><div class="midas-rate-formula">'+renderThesisLatex("P_{15}=\\frac{P_{T,\\,central}}{(1+0{,}15)^5}",true)+'</div><p>Es un umbral condicionado al caso central y a cinco años exactos. El retorno real puede ser distinto.</p></div>'+
   '</div>'+
   '<p class="midas-method-status"><strong>Control de caja:</strong> contrastamos el FCF normalizado de valoración (que distingue CapEx de mantenimiento y crecimiento) con el FCF de caja observado, calculado como flujo de caja operativo menos CapEx total. La diferencia se explica, nunca se oculta. Bancos, aseguradoras y REIT requieren metodología específica.</p>'+
   '</section>'+
@@ -2811,6 +2812,7 @@ function layoutThesisProse(){
  fitTechnicalProse(article);
 }
 window.addEventListener("resize",layoutThesisProse,{passive:true});
+let stopThesisMethod;
 function render(){
  const home=state.view==="home";
  $("midas-home").hidden=!home;
@@ -2830,8 +2832,14 @@ function render(){
   focus:oldLive.contains(document.activeElement)?document.activeElement?.closest("summary.session-row-toggle")?.closest("details")?.dataset.sessionDetail:null,
   frequencyFocus:oldLive.contains(document.activeElement)&&document.activeElement?.dataset.action==="session-frequency"?document.activeElement.dataset.value:null
  }:null;
+ stopThesisMethod?.();
+ stopThesisMethod=undefined;
  $("app").innerHTML=(pages[state.view]||competition)();
- if(state.view==="method"&&location.hash==="#valoracion")requestAnimationFrame(()=>$("valoracion")?.scrollIntoView());
+ if(state.view==="method"){
+  stopThesisMethod=mountThesisMethod($("app"));
+  const target=location.hash.slice(1);
+  if(/^(?:valoracion|algoritmo|epigrafe-\d+-\d+)$/.test(target))requestAnimationFrame(()=>$(target)?.scrollIntoView());
+ }
  if(state.view==="thesis"){thesisWidth=0;layoutThesisProse()}
  if(savedLive){
   const nextLive=$("monitoring-live-status");
