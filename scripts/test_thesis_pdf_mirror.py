@@ -87,6 +87,17 @@ class WebMirrorTests(unittest.TestCase):
             foot = re.search(r"<small>(.*?)</small>",chart,re.S)[1]
             parts = [letters(html.unescape(re.sub(r"<[^>]+>", "", x))) for x in (title,legend,foot)]
             self.assertTrue(all(parts) and any(all(x in page for x in parts) for page in pages), title)
+        # A page break between targets and the signed differences obscures the decision.
+        def financial_text(value):
+            return "".join(x for x in unicodedata.normalize("NFKC", value).casefold().replace("−","-")
+                           if x.isalnum() or x in "-,%")
+        numbers = [financial_text(x) for x in raw.split("\f")]
+        for table in ("gross_evidence","goal_landing","cost_path","plan_refutation","last_edition944"):
+            marker = f'<table id="{table}">'
+            self.assertEqual(markup.count(marker),1,table)
+            fragment = markup.split(marker,1)[1].split("</table>",1)[0]
+            text = financial_text(html.unescape(re.sub(r"<[^>]+>", "",fragment)))
+            self.assertTrue(text and any(text in page for page in numbers),table)
         # Select non-final lines of the same prose paragraph in both
         # columns. The gutter and outer margins are defined on A4 in mm.
         def compact(value):

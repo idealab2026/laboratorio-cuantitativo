@@ -1,8 +1,21 @@
 # MIDAS · estructura fija y evidencia del informe público
 
-Versión metodológica 2026-12-13.3. Contrato de archivo compatible con 2026-12-08. Se aplica a todas las tesis de empresas, completas o parciales, y a sus representaciones web y PDF. La profundidad depende del negocio y la evidencia; los capítulos y su orden permanecen fijos.
+Versión metodológica 2026-12-14.1. Contrato de archivo compatible con 2026-12-08. Se aplica a todas las tesis de empresas, completas o parciales, y a sus representaciones web y PDF. La profundidad depende del negocio y la evidencia; los capítulos y su orden permanecen fijos.
 
-## Método 2026-12-13.3 · Aplicación inicial a HIMS
+## Método 2026-12-14.1 · Cómo se fija la Base
+
+Con un historial favorable, resolver primero los últimos objetivos comparables a corto y largo plazo. Explicar por separado cada diferencia al alza y a la baja. Conservar visibles las metas simultáneas y los límites del cálculo. El precio antiguo solo interviene al conciliar el resultado. La revisión de esta edición corresponde exclusivamente a HIMS.
+
+| Apartado | Cuadro obligatorio | Qué debe poder comprobar el lector |
+|---|---|---|
+| 5.3 | `gross_evidence` | Deterioro comparable, efecto transitorio atribuible, límites, residuo sin identificar y persistencia estimada |
+| 9.1 | `goal_landing` | Meta vigente, cada ajuste con signo, resultado central y diferencia sin explicar igual a cero |
+| 9.1 | `cost_path` | Presupuesto unitario o capacidad exigida por el plan, dato observado y proyección de costes |
+| 9.10 | `plan_refutation` | Cómo cambian caja, fondos, títulos y salida al cumplir, mejorar o empeorar la hipótesis |
+
+Las fechas, los importes, el nombre de la unidad y la definición de beneficio de los cuadros de HIMS corresponden a su propio plan. Para otra empresa se conservan los identificadores y las comprobaciones y se adaptan los periodos y las magnitudes al emisor. Si no hay objetivo comparable, se explica el motivo y se desglosa cómo se estima la Base con datos de actividad.
+
+## Antecedente 2026-12-13.3 · Aplicación inicial a HIMS
 
 La edición 9.4.3 mantiene los trece capítulos, sus 99 epígrafes, los dos Sankey y el catálogo previo. Revisa solo HIMS. Las otras siete valoraciones completas conservan la edición de selección 2026-12-13.2. El historial de versiones y los cálculos sustituidos son evidencia de conciliación. El resultado vigente debe estar identificado antes de cualquier cifra anterior. No trasladar aprobaciones entre versiones.
 
@@ -41,9 +54,9 @@ La edición 2026-12-13.2 conserva los trece capítulos y las dos gráficas inici
 
 Las veinte fichas de seguimiento tienen archivo documental. Recibirán el modelo de valoración cuando exista una tesis completa. La web muestra el inventario bajo la portada y ofrece acceso directo a los informes regulatorios de 9.4. La copia impresa cierra con el inventario desplegado.
 
-## 1. Marco común de la tesis maestra · 2026-12-13.3
+## 1. Marco común de la tesis maestra · 2026-12-14.1
 
-El catálogo mínimo reúne 13 capítulos, 99 subepígrafes, 85 tablas de datos y 38 familias de gráficas y herramientas visuales. La numeración siguiente indica el lugar exacto de cada entrega. Metodología de MIDAS muestra la misma lista, tomada de `THESIS_FRAMEWORK` en `src/thesis-report.mjs`.
+El catálogo mínimo reúne 13 capítulos, 99 subepígrafes, 89 tablas de datos y 38 familias de gráficas y herramientas visuales. La numeración siguiente indica el lugar exacto de cada entrega. Metodología de MIDAS muestra la misma lista, tomada de `THESIS_FRAMEWORK` en `src/thesis-report.mjs`.
 
 El Sankey de modelo de negocio va en **2.1**, inmediatamente después del resumen ejecutivo. Es diferente del Sankey de cuenta de resultados en **5.1**, al inicio del análisis económico-financiero. Los dos tienen su propia tabla de conciliación o evidencia. No utilizar anchos monetarios inventados: si no existe desglose monetario, el esquema de actividad de 2.1 es no cuantitativo y se rotula como tal. El Sankey financiero exige datos contables conciliados.
 
@@ -483,7 +496,7 @@ En web, colocar el archivo de fuentes en un desplegable tras la portada y antes 
 
 ### Contrato de migración y revisión
 
-Una tesis migrada declara `framework_version: "2026-12-11.1"`. El mapa `section_layout` identifica los doce capítulos posteriores al resumen, en el orden fijo, mediante anclas exactas y únicas del texto. Los subepígrafes se escriben como líneas `### Título exacto` dentro de su capítulo; subniveles adicionales pueden documentarse sin alterar el índice obligatorio. Los PDF migrados usan el mismo render que la web.
+Cada tesis que se migre declara la versión vigente de `THESIS_FRAMEWORK` en `framework_version`. En esta revisión es 2026-12-14.1. Las ediciones históricas conservan su propia versión. El mapa `section_layout` identifica los doce capítulos posteriores al resumen, en el orden fijo, mediante anclas exactas y únicas del texto. Los subepígrafes se escriben como líneas `### Título exacto` dentro de su capítulo; subniveles adicionales pueden documentarse sin alterar el índice obligatorio. Los PDF migrados usan el mismo render que la web.
 
 G05 requiere `framework_coverage` con versión, capítulos, subepígrafes, `tables` y `charts`. Cada entrega obligatoria registra ID, capítulo (`section`), subepígrafe exacto (`subsection`), estado, localizador web y PDF y referencias a los datos (`source_refs`); cada tabla añade `columns` con todas las columnas mínimas. Una entrega adicional puede registrarse con ID distinto y ubicación, fuentes y localizadores. Una excepción requiere autorización explícita del propietario y evidencia. El control automático comprueba el contrato declarado y el índice del texto; el revisor verifica que cada entrega realmente exista en el lugar indicado en ambos formatos, con los datos, columnas, figuras y reconciliaciones exigidos. El registro no sustituye la comprobación de contenido.
 
@@ -589,3 +602,9 @@ Separar visualmente cada cifra retirada de la decisión que la reemplaza. Reserv
 ### Edición operativa y pruebas de impresión
 
 Mantener una única proyección activa por escenario. Conservar la evidencia factual y reconstruir desde el mismo cálculo los cuadros y las figuras que dependían de valores sustituidos. Vincular el expediente previo desde el historial y mostrar los precios retirados solo como antecedentes identificados. En papel cada figura corta debe mantener título, leyenda, trazado y pie en la misma página. Si hay paneles extensos, separar por magnitud con su título, unidad y claves propios. Comprobar las páginas del archivo final y los destinos del índice.
+
+## Método 2026-12-14.1 · Evidencia de la dirección y puente del caso central
+
+Mantener los trece capítulos y el catálogo íntegro. Incluir en 6.6 el último plan aplicable y el criterio de elegibilidad. En 5.3 conciliar la variación de margen por ventana, efecto temporal identificado, intervalo condicional y persistencia estimada. En 8 y 9.1 explicar volumen, precio y coste implícitos y los argumentos de ambos signos. Mostrar en 9.1 un registro firmado por objetivo que reconcilie el compromiso con la Base y en 9.2 y 9.3 traducirlo a caja, financiación y dilución. El mapa debe mostrar cómo se llega a esa desviación antes del múltiplo.
+
+En 9.4–9.10 mantener el contraste de cumplimiento, las alternativas de signo opuesto y la atribución contra la última edición sin alterar el cálculo por el precio anterior. En 10 registrar ecuaciones, entradas y celdas que activan cada movimiento. En 11–13 indicar qué observación invalida el supuesto y fecha de revisión. Web, PDF, hoja y ficha deben compartir edición, precio y advertencias. El control de escenarios debe detectar si una meta solo alimenta el caso Plan. Cualquier diferencia sin evidencia bloquea la publicación.

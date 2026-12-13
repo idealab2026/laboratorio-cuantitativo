@@ -380,6 +380,45 @@ class Audit:
                             or any(type(v) not in (int,float) or not math.isfinite(v) for v in pair)
                             or (pair[0]==pair[1]) != (key=="prior_target")):
                         self.fail(ticker,"G05: economic dependency not demonstrated for "+key)
+        if any(row[0] == "goal_landing" for row in framework["tables"]):
+            review = coverage.get("plan_review")
+            if not isinstance(review, dict) or not all(_nonempty(review.get(k)) for k in
+                    ("history","scope","cause","countercase","delivery")):
+                self.fail(ticker,"G01–G05: missing evidence about strategic and financial targets")
+            elif review.get("eligible") is False:
+                if not all(_nonempty(review.get(k)) for k in ("reason","alternative","reopen")):
+                    self.fail(ticker,"G02: unsupported departure from management plan")
+            elif review.get("eligible") is not True or not isinstance(review.get("goals"),list) or not review["goals"]:
+                self.fail(ticker,"G02: eligible plan must anchor the central path")
+            else:
+                ids = set()
+                def number(x):
+                    return type(x) in (int,float) and math.isfinite(x)
+                for goal in review["goals"]:
+                    if (not isinstance(goal,dict) or not all(isinstance(goal.get(k),str) and goal[k].strip()
+                            for k in ("id","source","period","unit")) or goal["id"] in ids
+                            or not all(number(goal.get(k)) for k in ("target","base"))
+                            or not isinstance(goal.get("movements"),list) or not goal["movements"]):
+                        self.fail(ticker,"G01–G03: incomplete or repeated management target")
+                        continue
+                    ids.add(goal["id"])
+                    seen=set()
+                    total=goal["target"]
+                    for change in goal["movements"]:
+                        if (not isinstance(change,dict) or not all(isinstance(change.get(k),str) and change[k].strip()
+                                for k in ("id","support","challenge","review","formula"))
+                                or change["id"] in seen or not number(change.get("amount"))):
+                            self.fail(ticker,"G02–G04: unexplained or duplicate plan movement")
+                            continue
+                        total+=change["amount"]
+                        seen.add(change["id"])
+                    if not math.isclose(goal["base"],total,rel_tol=1e-10,abs_tol=1e-7):
+                        self.fail(ticker,"G03: unexplained difference against management plan")
+                    for side in ("up","down"):
+                        proof=goal.get(side)
+                        if (not isinstance(proof,list) or len(proof)!=2 or not all(number(x) for x in proof)
+                                or proof[0]==proof[1]):
+                            self.fail(ticker,"G04/G05: missing bidirectional target test")
         if any(row[0] == "cash_exit_sensitivity" for row in framework["tables"]):
             checks = coverage.get("cash_review")
             if not isinstance(checks, dict) or not all(_nonempty(checks.get(k)) for k in ('timing', 'reconciliation', 'sample', 'divergence', 'terminal_choice', 'countercase', 'double_count', 'delivery', 'selection_inputs', 'persistence_evidence', 'economic_bridge', 'independence_test')):

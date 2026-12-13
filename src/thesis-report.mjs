@@ -1,5 +1,5 @@
-import {renderThesisAlgorithm,mountThesisAlgorithm,valuationExample} from "./thesis-algorithm.mjs?v=88a8e0b7f081";
-import {renderCashReview,archive94,notice94,reviseRecord94,series94} from "./thesis-cash.mjs?v=5ee9a664e723";
+import {renderThesisAlgorithm,mountThesisAlgorithm,valuationExample} from "./thesis-algorithm.mjs?v=c76135f92d50";
+import {renderCashReview,archive94,notice94,reviseRecord94,series94} from "./thesis-cash.mjs?v=19a3c70cdbbd";
 export {valuationExample,reviseRecord94};
 export const mountThesisMethod=root=>mountThesisAlgorithm(root,THESIS_IMPACT);
 import {renderThesisLatex} from "./thesis-latex.mjs?v=8409af78cfed";
@@ -17,7 +17,7 @@ const pct=n=>valid(n)?(n>0?"+":"")+fmt(n)+" %":"N/D";
 const tickerPattern=/^[A-Z0-9]{1,8}(?:\.[A-Z]{1,3})?$/;
 // Canonical common framework. Amend only on express owner instruction.
 export const THESIS_FRAMEWORK = Object.freeze({
-  "version": "2026-12-13.3",
+  "version": "2026-12-14.1",
   "sections": [
     [
       "summary",
@@ -901,6 +901,21 @@ export const THESIS_FRAMEWORK = Object.freeze({
       "Costes absolutos y sobre ventas; explicar variaciones y reclasificaciones."
     ],
     [
+      "gross_evidence",
+      "financial",
+      "Deterioro del margen bruto por ventana",
+      "Estructura de costes y márgenes",
+      [
+        "Ventana",
+        "Anterior",
+        "Actual",
+        "Caída",
+        "Temporal¹",
+        "Resto"
+      ],
+      "Mostrar ajustes observados, efectos condicionales y magnitud sin identificar. No sumar periodos solapados."
+    ],
+    [
       "cash_flow_history",
       "financial",
       "Flujos de caja y conciliación FCF",
@@ -1353,6 +1368,35 @@ export const THESIS_FRAMEWORK = Object.freeze({
       "Adaptar trimestre o periodo. Conciliar previsión reciente, histórico, metas de largo plazo y desviaciones."
     ],
     [
+      "goal_landing",
+      "valuation",
+      "Conciliación de los dos mínimos de dirección",
+      "Hipótesis de partida",
+      [
+        "Magnitud",
+        "Objetivo",
+        "Ajuste firmado",
+        "Base",
+        "Sin explicar"
+      ],
+      "Por cada objetivo vigente o ausencia justificada. Una fila por magnitud con los movimientos explicados."
+    ],
+    [
+      "cost_path",
+      "valuation",
+      "Coste de ventas por abonado equivalente y margen de 2030",
+      "Hipótesis de partida",
+      [
+        "Hipótesis",
+        "Coste de referencia¹",
+        "Coste adicional¹",
+        "Bruto",
+        "EBIT",
+        "Ajustado"
+      ],
+      "Adaptar unidad operativa y horizonte a la empresa. Coste requerido frente al observado y capacidad necesaria para cerrar la diferencia."
+    ],
+    [
       "projected_income",
       "valuation",
       "Cuenta de resultados proyectada",
@@ -1741,6 +1785,22 @@ export const THESIS_FRAMEWORK = Object.freeze({
       "Matriz de múltiplo/métrica terminal; WACC/g para DCF y variables operativas o financiación materiales."
     ],
     [
+      "plan_refutation",
+      "valuation",
+      "Alternativas operativas frente al plan",
+      "Análisis de sensibilidad",
+      [
+        "Prueba",
+        "Ventas 2030",
+        "Aj. 2030",
+        "FCFF 2031",
+        "Fondos¹",
+        "Acciones²",
+        "USD"
+      ],
+      "Usar año del compromiso, métrica objetivo y moneda declarada. Probar mejora, persistencia y alternativa de signo opuesto."
+    ],
+    [
       "alpha_history",
       "valuation",
       "Rentabilidad relativa, alfa y riesgo",
@@ -1952,7 +2012,7 @@ export const THESIS_DOWNLOADS = Object.freeze({
  "CMS":{"pdf":{"id":"1mMLZvpyfGv9lebcAiR2ivZbQu1if0stB","sha256":"ce2ff611741b76a2c46d60817a218ff4eea85073df6537a03d9bf35fa0996866","bytes":12774}},
  "DTE":{"pdf":{"id":"1CMPaOMHoLXAEA7wiKnRvlWzdxEAOJ9rD","sha256":"3e79b7985c682214b15e8277737893325726742113c75dd4238ab71ea01e4e7f","bytes":13700}},
  "FE":{"pdf":{"id":"1o2F86Ya-Z9Xjn315RsEoxg7OSEzkF3hx","sha256":"7d04d50f1129b0177d7e5e9b6a50a0b81cc9ce8a6c3ec97614217a3615ff1942","bytes":8907}},
- "HIMS":{"pdf":{"id":"1adGsn1ibW9XpmsSsuGAvOtbIkaDtgfWB","sha256":"07e59304a17bae5ffa1ee1afd4be94777762d117e5ed8f3a1d803d02471211b0","bytes":4786241},"xlsx":{"id":"14Tsi1oJBCw_iBIElNBP428TVGNo8M3X2","sha256":"3a2d0885eeca1a4bea809b29c9daf041d175fa2a1d2d875738110d54abda9a57","bytes":320644}},
+ "HIMS":{"pdf":{"id":"1adGsn1ibW9XpmsSsuGAvOtbIkaDtgfWB","sha256":"e6c31c6e494a05d53ccd330f311d54da06ffdb57b8df535cf63da6181c341bdf","bytes":4825635},"xlsx":{"id":"1giXRF8KlzEJGrcSpO9W_bvNEl_dWixfY","sha256":"f1eba618429cdc5b90806f3c289125e7f7420082c7b3ebed54d6703e07ee9725","bytes":324065}},
  "META":{"xlsx":{"id":"1iOVZ7Y08lG0VtiQhKUWKZwDBI35OnQmc","sha256":"4daba6ba9b73c29fd0416134a850ee1600a5574c00d7b985abebfdd424bb6575","bytes":192477},"pdf":{"id":"1A9x69-1QHsOV4Aj8e2bUbMHuPmQgCKDd","sha256":"455c47a43761d8d6d04b0b2d565ee65d1b01d829ac4662f0bc2f0a1c8f6076a0","bytes":3079420}},
  "MOG.A":{"pdf":{"id":"19bFDzPjK7027gSFIuxLB-SEHTYeiPkqL","sha256":"eef2c41015d862a35e5f69239c05f2ba4053fd864db6019848538aad7585288e","bytes":5409}},
  "MP":{"pdf":{"id":"1T3ppAB64iAbHcZnI7gXC8EH70ttJQ-JI","sha256":"e1efaf52b8ae38f696e10f3ea75fc9f4b425dfac53cd54e323f8676e25994360","bytes":5726}},
@@ -2130,7 +2190,7 @@ function valuationGuide(){
   '<div class="thesis-math-scroll" tabindex="0">'+renderThesisLatex('\\mathrm{CAGR}_{5}=\\left(\\frac{P_{5}}{P_{0}}\\right)^{1/5}-1',true)+'</div>'+
   '<p><strong>F32 y K32.</strong> El método EV/FCF aplica el múltiplo de B25 al flujo de salida, resta deuda neta y divide entre acciones. Una celda vacía puede indicar que el método no es aplicable. K36 promedia las tasas disponibles de K31 a K35. Anualizar el promedio de precios de F36 puede dar otra cifra.</p>'+
   '<p><strong>F39 y K39.</strong> La tesis conserva su cálculo separado. El enlace de A40 lleva a <strong>7.TIKR_IS, celda E67</strong>. Allí se concilian flujo, deuda, derechos y acciones según el método de la empresa. La pestaña 1.IS contiene la cuenta de resultados. La fila 39 queda fuera del promedio.</p>'+
-  '<p>En HIMS, 9.4 Operaciones lleva de los rangos y clientes al margen, las emisiones, la transición y el valor. La columna C recoge el central desde la fila 78. C1094 calcula el múltiplo, C1110 el precio y C1131 el CAGR por fechas. E67 usa el múltiplo de E30, el efectivo de las opciones y las acciones adicionales. Editar B25 cambia el contraste. Para entender una diferencia, compara primero el precio de referencia, el objetivo y los años. Después revisa caja, financiación y dilución. La rentabilidad por fechas del informe conserva su propio plazo.</p>'+
+  '<p>En HIMS, 9.4 Operaciones lleva de los rangos y clientes al margen, las emisiones, la transición y el valor. La columna C recoge el central desde la fila 78. Los objetivos de ventas y EBITDA ajustado están en B85 y C85. Compara los costes de B1406 y B1407 y el efecto de B1411. B1421 permite ensayar un ahorro o un sobrecoste. B1424 a B1426 aíslan el volumen y comprueban el coste total. C1094 calcula el múltiplo, C1110 el precio y C1131 el CAGR por fechas. E67 usa el múltiplo de E30, el efectivo de las opciones y las acciones adicionales. Editar B25 cambia el contraste. Para entender una diferencia, compara primero el precio de referencia, el objetivo y los años. Después revisa caja, financiación y dilución. La rentabilidad por fechas del informe conserva su propio plazo.</p>'+
   '<p>Los enlaces privados se abren en Drive con la cuenta propietaria. Descarga el archivo XLSX para conservar las fórmulas y los gráficos de Excel. Las fichas de seguimiento sin tesis completa disponen únicamente de su PDF.</p></details>'+
   '</section>';
 }
@@ -2173,7 +2233,7 @@ export function renderThesisFramework(){
   if(title!==sub)throw Error("Falta revisar el mapa de valoración del epígrafe "+number);
   return '<li id="epigrafe-'+number.replace(".","-")+'" data-impact-type="'+h(type)+'" data-framework-subsection="'+h(s)+'-'+(j+1)+'"><span class="framework-subtitle">'+(i+1)+'.'+(j+1)+'. '+h(sub)+'</span><span class="framework-impact"><b>'+h(type)+' · '+h(variable)+'</b>'+h(effect)+'</span>'+(items?'<ul class="framework-deliverables">'+items+'</ul>':'')+'</li>';
  }).join("")+'</ol></li>').join("")+'</ol>'+
- '<p class="midas-method-status"><strong>Ediciones evaluadas</strong> · HIMS aplica 2026-12-13.3. ADBE, MSFT, META, PLTR, CAT, SYM y NAUT conservan la revisión de valoración 2026-12-13.2 y sus reservas.</p>'+
+ '<p class="midas-method-status"><strong>Ediciones evaluadas</strong> · HIMS aplica 2026-12-14.1. Si la ejecución histórica es favorable, la Base parte de los objetivos vigentes de cada horizonte. Cada diferencia debe explicarse con evidencia, también si es favorable. ADBE, MSFT, META, PLTR, CAT, SYM y NAUT conservan la revisión de valoración 2026-12-13.2 y sus reservas.</p>'+
  '<p class="midas-method-status">Las cifras, columnas y gráficos deben tener fuentes, fechas y unidades verificables. Un dato no publicado se declara N/D y se explica; una entrega ausente no se certifica sin excepción autorizada. Migración: primero HIMS; después, las demás tesis. Historial de actualizaciones al final de la conclusión.</p></section>';
 }
 // Preserve the previously released layout until each issuer is substantively migrated.

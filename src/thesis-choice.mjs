@@ -1,4 +1,4 @@
-import {build943,release943} from "./thesis-economics.mjs?v=ac6044c93f78";
+import {build943,release943} from "./thesis-economics.mjs?v=f8a249250853";
 // The former HIMS branch is retained for reproducing the signed prior edition only.
 // MIDAS 9.4.2 · No price, return target or prior exit multiple is an estimator input.
 // USD millions and millions of shares. Source keys are explained in THESIS_RESEARCH_PROTOCOL.
@@ -112,8 +112,8 @@ export function select94(ticker,rows,{flow,net,shares,options=[]},a=choiceInputs
  let route,ev,detail={},multiple=null;
  switch(ticker){
  case "HIMS":{
-  const {paths}=build943(rows),b=paths[1];
-  return {...b,route:"operating-transition",e,paths,options:b.optionSchedule,version:release943};
+  const {paths,facts,mandate}=build943(rows),b=paths[1];
+  return {...b,route:"operating-transition",facts,mandate,e,paths,options:b.optionSchedule,version:release943};
  }
  case "ADBE":{
   // Dollar for dollar enterprise comparisons exclude after-tax net interest.

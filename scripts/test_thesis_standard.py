@@ -47,6 +47,10 @@ class ThesisEvidenceContractTests(unittest.TestCase):
         self.report["section_layout"] = framework["sections"][1:]
         self.quality = {
             "framework_coverage": {
+                "plan_review": {**{k:"research/review-evidence.md" for k in ("history","scope","cause","countercase","delivery")},
+                    "eligible":True,"goals":[{"id":"S","source":"S","period":"2030","unit":"M","target":50,"base":49,
+                     "movements":[{"id":"S1","amount":-1,"support":"mix","challenge":"productivity","review":"volume","formula":"volume * unit cost"}],
+                     "up":[10,11],"down":[10,9]}]},
                 "operating_review": {**{k:"research/review-evidence.md" for k in ("forecast_errors","perimeter","commercial_unit","margin_causes","funding_timeline","strategic_case","transition","adversarial","delivery")}, "perturbations":{"guidance":[8,9],"customers":[8,10],"costs":[8,7],"prior_target":[8,8]}},
                 "cash_review": {**{k:"research/review-evidence.md" for k in ('timing', 'reconciliation', 'sample', 'divergence', 'terminal_choice', 'countercase', 'double_count', 'delivery', 'selection_inputs', 'persistence_evidence', 'economic_bridge', 'independence_test')}, "sensitivity_refs": ['selected', 'current', 'median', 'mean', 'peers', 'down20', 'up20']},
                 "version": framework["version"],
@@ -188,6 +192,22 @@ class ThesisEvidenceContractTests(unittest.TestCase):
         self.assertEqual(extract_numeric_tokens("14.8700, 1.5372492262158297 y 500.4215666"), ["14.8700", "1.5372492262158297", "500.4215666"])
 
 
+
+    def test_plan_rejects_unreconciled_difference(self):
+        self.quality["framework_coverage"]["plan_review"]["goals"][0]["base"]+=1
+        self.assert_rejected("unexplained difference against management plan")
+
+    def test_plan_rejects_missing_counterevidence(self):
+        del self.quality["framework_coverage"]["plan_review"]["goals"][0]["movements"][0]["challenge"]
+        self.assert_rejected("unexplained or duplicate plan movement")
+
+    def test_plan_rejects_one_sided_stress(self):
+        self.quality["framework_coverage"]["plan_review"]["goals"][0]["down"]=[9,9]
+        self.assert_rejected("missing bidirectional target test")
+
+    def test_plan_rejects_unsubstantiated_bypass(self):
+        self.quality["framework_coverage"]["plan_review"]["eligible"]=False
+        self.assert_rejected("unsupported departure from management plan")
 
     def test_operating_review_requires_a_price_effect(self):
         self.quality["framework_coverage"]["operating_review"]["perturbations"]["customers"]=[8,8]
