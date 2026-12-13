@@ -1,4 +1,4 @@
-import {editorialBlock,editorialBoundary,semanticBlock,semanticHeading,semanticParagraph,runningHeader} from "./thesis-source-structure.mjs?v=c733a759ae44";
+import {editorialBlock,editorialBoundary,semanticBlock,semanticHeading,semanticParagraph,runningHeader} from "./thesis-source-structure.mjs?v=7cab96ffed9e";
 import {isHistoricalFigure,renderHistoricalFigure} from "./thesis-historical-figures.mjs?v=1d655f03a647";
 import {valuationHorizonYears} from "./public-theses.mjs?v=abb588e74ed9";
 /* Structured public research appendix and explanatory SVG figures.

@@ -35,16 +35,17 @@ function editorialTable(title,heads,rows){
    return numericColumns[i]?'<td class="thesis-source-number">'+value+'</td>':'<td>'+value+'</td>';
   }).join("")+'</tr>').join("");
   return '<div class="thesis-source-table-wrap thesis-source-semantic-table'+kind+'"'+attrs+'><table class="thesis-source-table">'+
-   '<caption>'+esc(heading)+'</caption><thead>'+headingRow+'<tr>'+cells+'</tr></thead><tbody>'+content+'</tbody></table></div>';
+   '<thead>'+headingRow+'<tr>'+cells+'</tr></thead><tbody>'+content+'</tbody></table></div>';
  };
- if(indices.length<=6)return render(indices,"");
+ const label='<h4 class="thesis-table-heading">'+esc(title)+'</h4>';
+ if(indices.length<=6)return label+render(indices,"");
  const values=indices.slice(1);
  const pages=[];
  for(let start=0;start<values.length;start+=5){
   const heading=title+" · panel "+(pages.length+1)+" de "+Math.ceil(values.length/5);
   pages.push(render([0,...values.slice(start,start+5)]," thesis-table-print",heading));
  }
- return render(indices," thesis-table-screen")+pages.join("");
+ return label+render(indices," thesis-table-screen")+pages.join("");
 }
 function matrix(lines,i,ticker){
  for(const [issuer,header,title,min,max,kind] of layouts){
