@@ -3,7 +3,7 @@
   "source_name": "Buy The Dip",
   "channel_url": "https://www.youtube.com/@Buy_The_Dip",
   "channel_id": "UCS5I8A7UAu43QgFxxu8VRbQ",
-  "generated_at_utc": "2026-12-13T12:39:29.064523+00:00",
+  "generated_at_utc": "2026-12-13T12:56:37.234763+00:00",
   "config_version": "2026-10-01-buy-the-dip-corpus-v1",
   "manifest_count": 310,
   "by_format": {
@@ -26,18 +26,19 @@
       "timed_out": false,
       "messages": [
         "WARNING: [youtube] No supported JavaScript runtime could be found. Only deno is enabled by default; to use another runtime add  --js-runtimes RUNTIME[:PATH]  to your command/config. YouTube extraction without a JS runtime has been deprecated, and some formats may be missing. See  <url>  for details on installing one",
+        "WARNING: [youtube] NjMXlb6pPDc: Unable to download API page: HTTP Error 403: Forbidden (caused by <HTTPError 403: Forbidden>)",
         "WARNING: [youtube] No title found in player responses; falling back to title from initial data. Other metadata may also be missing",
         "ERROR: [youtube] NjMXlb6pPDc: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  <url>  for how to manually pass cookies. Also see  <url>  for tips on effectively exporting YouTube cookies"
       ]
     }
   },
   "by_category": {
-    "portfolio_update": 42,
-    "company_or_theme": 191,
-    "macro_market": 34,
+    "portfolio_update": 45,
+    "company_or_theme": 170,
+    "macro_market": 41,
     "methodology": 5,
-    "sector_theme": 24,
-    "guest_interview": 12,
+    "sector_theme": 34,
+    "guest_interview": 13,
     "short": 2
   },
   "lexicon_aggregate": {
@@ -236,6 +237,15 @@
       "url": "https://www.youtube.com/watch?v=6hmNp6N8Gdo"
     },
     {
+      "video_id": "ARpaMofMpx0",
+      "title": "Nuestra CARTERA de INVERSIÓN en AGOSTO | BUY THE DIP PODCAST",
+      "published_date": null,
+      "category": "portfolio_update",
+      "guest_likely": false,
+      "score": 8.0,
+      "url": "https://www.youtube.com/watch?v=ARpaMofMpx0"
+    },
+    {
       "video_id": "FdAm8oWiw6k",
       "title": "Cartera de INVERSIÓN en NOVIEMBRE  | BUY THE DIP PODCAST",
       "published_date": null,
@@ -380,6 +390,15 @@
       "url": "https://www.youtube.com/watch?v=WEercPWuPJw"
     },
     {
+      "video_id": "Z9uiKsEQPWE",
+      "title": "Nuestra CARTERA de INVERSIÓN en ABRIL | BUY THE DIP PODCAST",
+      "published_date": null,
+      "category": "portfolio_update",
+      "guest_likely": false,
+      "score": 8.0,
+      "url": "https://www.youtube.com/watch?v=Z9uiKsEQPWE"
+    },
+    {
       "video_id": "aFYOC3YNR5E",
       "title": "¿GANANCIAS o PÉRDIDAS en ENERO? 📉📈 Nuestra CARTERA al DESCUBIERTO! | BUY THE DIP PODCAST",
       "published_date": null,
@@ -441,24 +460,6 @@
       "guest_likely": false,
       "score": 8.0,
       "url": "https://www.youtube.com/watch?v=jOSRF2SlWC4"
-    },
-    {
-      "video_id": "nVMmnYjkNpg",
-      "title": "Nuestra Cartera de INVERSIÓN en Mayo | BUY THE DIP PODCAST",
-      "published_date": null,
-      "category": "portfolio_update",
-      "guest_likely": false,
-      "score": 8.0,
-      "url": "https://www.youtube.com/watch?v=nVMmnYjkNpg"
-    },
-    {
-      "video_id": "oiK2Q-4TOjM",
-      "title": "BUY THE DIP PODCAST EPISODIO 31: NUESTRA CARTERA PARA 2021",
-      "published_date": null,
-      "category": "portfolio_update",
-      "guest_likely": false,
-      "score": 8.0,
-      "url": "https://www.youtube.com/watch?v=oiK2Q-4TOjM"
     }
   ],
   "methodology_note": "Corpus screening only. No trading rule is considered canonical until semantic review distinguishes host process from guest opinions and recurring themes."
