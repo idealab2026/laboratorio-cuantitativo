@@ -756,3 +756,37 @@ test("A migrated thesis renders the 13 current chapters and explicit subsections
  assert.deepEqual([...historical.matchAll(/<section class="thesis-report-section" id="report-([^"]+)"><h2>([^<]+)<\/h2>/g)].map(m=>[m[1],m[2]]),THESIS_SECTIONS);
  assert.ok(!html.includes("6–7 de diciembre de 2026."),"do not append the old HIMS history to a migrated source");
 });
+
+test("The current thesis template preserves source labels, equation notation and wide table data in print",async()=>{
+ const {THESIS_FRAMEWORK,THESIS_SECTIONS}=await import("../src/thesis-report.mjs");
+ const record=theses.records.find(row=>row.ticker==="HIMS");
+ const details=[
+  "#### Contraste de valoración",
+  "Texto de **prueba** para comprobar la jerarquía y las referencias.",
+  "Fuentes — [Estados financieros][ESTADOS]",
+  "```calculo",
+  "EV_{2031} = −162,712345678 MUSD / (1 + WACC)^{6} [ESTADOS]",
+  "```",
+  "Tabla — Flujo de caja en millones de USD",
+  "| Ejercicio | Ventas | EBIT | NOPAT | CapEx | ΔWC | NFCF | Notas |",
+  "| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |",
+  ...Array.from({length:34},(_,i)=>'| Fila '+(i+1)+' | 2.341,456789 | −12,35 | N/D | 100,02 | 20 | 170,54 | Caja \\| deuda |'),
+ ].join("\n\n").replace(/\n\n(?=\|)/g,"\n");
+ const source=THESIS_SECTIONS.map(([id,title])=>title+"\n\n"+THESIS_FRAMEWORK.subsections[id].map((s,i)=>
+  "### "+s+"\n\n"+(id==="calculations"&&i===0?details:"Contenido de prueba sin afirmaciones económicas.")
+ ).join("\n\n")).join("\n\n");
+ const report={ticker:"HIMS",publication_gate:"approved",source_text:source,framework_version:THESIS_FRAMEWORK.version,
+  section_layout:THESIS_SECTIONS.slice(1),evidence_sources:[
+   {id:"ESTADOS",title:"Estados financieros",url:"https://www.sec.gov/",locator:"Presentación de prueba"},
+  ]};
+ const html=renderThesisReport(record,report);
+ assert.match(html,/data-thesis-framework="2026-12-11.1" lang="es"/);
+ assert.ok(html.includes('<h4 class="thesis-source-subheading">Contraste de valoración</h4>'));
+ assert.ok(html.includes('<p class="thesis-source-links"><a class="thesis-source-citation" href="#report-source-ESTADOS">Estados financieros [ESTADOS]</a>'));
+ assert.ok(html.includes('<ul class="thesis-equations"><li>EV<sub>2031</sub> = <span class="thesis-source-number">−162,712345678 MUSD</span>'));
+ assert.ok(html.includes('<sup>6</sup> <a class="thesis-source-citation" href="#report-source-ESTADOS">[ESTADOS]</a>'));
+ assert.equal((html.match(/<th scope="row">Fila 34<\/th>/g)||[]).length,3);
+ assert.equal((html.match(/<td>Caja \| deuda<\/td>/g)||[]).length,68);
+ assert.equal((html.match(/class="thesis-table-print-title"/g)||[]).length,3);
+ assert.ok(!html.includes("<td>---:"));
+});

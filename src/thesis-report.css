@@ -367,6 +367,78 @@ body.midas-thesis-mode #app{margin-top:26px}
  .thesis-report .thesis-insight-grid>:last-child:nth-child(even){grid-column:1/-1}
 }
 
+/* Current common framework. The print builder uses this same article and stylesheet. */
+.thesis-report[data-thesis-framework] :is(.thesis-source-paragraph:not(.thesis-source-labelled,:has(code)),.thesis-report-copy>p,.thesis-report-lead>p){
+ max-inline-size:86ch;text-align:justify;text-align-last:left;word-break:normal;overflow-wrap:break-word;
+ -webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:7 3 3
+}
+.thesis-report[data-thesis-framework] h4.thesis-source-subheading{
+ margin:1.15em 0 .45em;padding:0;border:0;background:none;color:#102d50;font-weight:750
+}
+.thesis-report[data-thesis-framework] :is(.thesis-source-list li,.thesis-source-links,.thesis-source-labelled,
+ .thesis-restored-note,.thesis-restored-source,.thesis-equations li,.thesis-source-paragraph:has(code)){
+ text-align:left;text-align-last:left;hyphens:none
+}
+.thesis-report[data-thesis-framework] .thesis-source-links{
+ display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:start;
+ margin:0 0 15px;color:#234c72;font-size:.86em;line-height:1.45
+}
+.thesis-report[data-thesis-framework] .thesis-source-links a{font-weight:650;overflow-wrap:anywhere}
+.thesis-report[data-thesis-framework] .thesis-source-citation{color:#235783;text-underline-offset:2px}
+.thesis-equations{
+ list-style:none;max-inline-size:86ch;margin:7px 0 16px;padding:0;
+ background:#f3f6f9;border-inline-start:3px solid #a8894a;color:#243f5c
+}
+.thesis-equations>li{padding:6px 10px;line-height:1.47;overflow-wrap:anywhere}
+.thesis-equations>li+li{border-top:1px solid #d9e3ed}
+.thesis-equations :is(sub,sup){font-size:.76em;white-space:nowrap}
+.thesis-source-number{white-space:nowrap;font-variant-numeric:tabular-nums;overflow-wrap:normal}
+.thesis-equations .thesis-source-number{display:inline-block}
+.thesis-report[data-thesis-framework] .thesis-table-heading{
+ margin:18px 0 0;padding:10px 14px;border-radius:8px 8px 0 0;background:#183b5e;
+ color:white;font:750 14px/1.45 system-ui,sans-serif;overflow-wrap:break-word
+}
+.thesis-report[data-thesis-framework] .thesis-table-heading+.thesis-source-table-wrap{margin-top:0;border-radius:0 0 8px 8px}
+.thesis-report[data-thesis-framework] :is(.thesis-source-subheading,.thesis-table-heading){scroll-margin-top:145px}
+@media(max-width:650px){
+ .thesis-report[data-thesis-framework] :is(.thesis-source-subheading,.thesis-table-heading){scroll-margin-top:112px}
+}
+.thesis-report[data-thesis-framework] .thesis-source-table-wrap:focus-visible{
+ outline:2px solid #235783;outline-offset:2px
+}
+.thesis-report[data-thesis-framework] .thesis-source-table-wrap th{
+ word-break:normal;hyphens:none;overflow-wrap:normal
+}
+.thesis-report[data-thesis-framework] .thesis-source-table tbody th{width:auto}
+.thesis-report[data-thesis-framework] td.thesis-source-number{text-align:right}
+.thesis-table-print,.thesis-table-print-title{display:none}
+@media screen{
+ .thesis-report[data-thesis-framework] .thesis-source-semantic-table .thesis-source-table{min-width:100%}
+ .thesis-report[data-thesis-framework] .thesis-table-screen .thesis-source-table{min-width:650px}
+}
+@media print{
+ .thesis-report[data-thesis-framework] .thesis-source-semantic-table{
+  break-inside:auto!important;page-break-inside:auto!important
+ }
+ .thesis-report[data-thesis-framework] .thesis-source-table{table-layout:fixed}
+ .thesis-report[data-thesis-framework] .thesis-source-table thead{display:table-header-group}
+ .thesis-report[data-thesis-framework] .thesis-table-heading,
+ .thesis-report[data-thesis-framework] .thesis-table-screen{display:none!important}
+ .thesis-report[data-thesis-framework] .thesis-table-print{display:block}
+ .thesis-report[data-thesis-framework] .thesis-table-print-title{display:table-row}
+ .thesis-report[data-thesis-framework] .thesis-table-print-title th{
+  color:white;background:#183b5e;white-space:normal;
+  overflow-wrap:break-word;font-weight:750;padding:5px 8px
+ }
+ .thesis-report[data-thesis-framework] .thesis-source-semantic-table :is(th,td){
+  padding:4px 6px;font-size:8.5pt;overflow-wrap:break-word
+ }
+ .thesis-report[data-thesis-framework] .thesis-source-links{display:block;break-inside:avoid}
+ .thesis-equations>li{break-inside:avoid;padding:3px 6px}
+ .thesis-report[data-thesis-framework] h4.thesis-source-subheading{break-after:avoid}
+ .thesis-report[data-thesis-framework] figure{break-inside:avoid}
+}
+
 /* Official source archive: parallel categories, no nested tab switching. */
 .thesis-report-documents{border:1px solid var(--edge);border-top:0;background:#f7f9fc;padding:14px clamp(16px,2.4vw,36px)}
 .thesis-report-documents>summary{cursor:pointer;font:750 14px/1.5 system-ui,sans-serif;color:var(--ink)}

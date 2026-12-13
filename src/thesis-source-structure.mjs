@@ -13,10 +13,39 @@ const layouts=[
  ["META","Indicador tras nuevos resultados|Por qué importa / vínculo con modelo","Indicadores de seguimiento",5,12,"prose"],
  ["META","Estado/modelo|Base FY2031|CAGR precio|Interpretación","Thesis Delta · histórica frente a canónica",3,8,"history"]
 ];
-function table(title,heads,rows){
+function table(title,heads,rows,editorial=false){
+ if(editorial)return editorialTable(title,heads,rows);
  return '<div class="thesis-source-table-wrap thesis-source-semantic-table"><table class="thesis-source-table">'+
  '<caption>'+esc(title)+'</caption><thead><tr>'+heads.map(h=>'<th scope="col">'+esc(h)+'</th>').join("")+'</tr></thead><tbody>'+
  rows.map(row=>'<tr>'+row.map((x,i)=>i?'<td>'+esc(x)+'</td>':'<th scope="row">'+esc(x)+'</th>').join("")+'</tr>').join("")+'</tbody></table></div>';
+}
+function editorialTable(title,heads,rows){
+ const indices=heads.map((_,i)=>i);
+ const numericColumns=indices.map(i=>
+   rows.some(row=>num(row[i]))&&rows.every(row=>num(row[i])||/^(?:N\/D|N\/M|—)$/.test(row[i]))
+ );
+ const render=(columns,kind,heading=title)=>{
+  const printOnly=kind===" thesis-table-print";
+  const attrs=printOnly?"":' tabindex="0" role="region" aria-label="'+esc(heading)+'"';
+  const cells=columns.map(i=>'<th scope="col">'+esc(heads[i])+'</th>').join("");
+  const headingRow='<tr class="thesis-table-print-title"><th scope="colgroup" colspan="'+columns.length+'">'+esc(heading)+'</th></tr>';
+  const content=rows.map(row=>'<tr>'+columns.map(i=>{
+   const value=esc(row[i]);
+   if(i===0)return '<th scope="row">'+value+'</th>';
+   return numericColumns[i]?'<td class="thesis-source-number">'+value+'</td>':'<td>'+value+'</td>';
+  }).join("")+'</tr>').join("");
+  return '<div class="thesis-source-table-wrap thesis-source-semantic-table'+kind+'"'+attrs+'><table class="thesis-source-table">'+
+   '<thead>'+headingRow+'<tr>'+cells+'</tr></thead><tbody>'+content+'</tbody></table></div>';
+ };
+ const label='<h4 class="thesis-table-heading">'+esc(title)+'</h4>';
+ if(indices.length<=6)return label+render(indices,"");
+ const values=indices.slice(1);
+ const pages=[];
+ for(let start=0;start<values.length;start+=5){
+  const heading=title+" · panel "+(pages.length+1)+" de "+Math.ceil(values.length/5);
+  pages.push(render([0,...values.slice(start,start+5)]," thesis-table-print",heading));
+ }
+ return label+render(indices," thesis-table-screen")+pages.join("");
 }
 function matrix(lines,i,ticker){
  for(const [issuer,header,title,min,max,kind] of layouts){
@@ -83,22 +112,25 @@ function adobeAuditedSeries(lines,i,ticker){
  return {next:i+rows.length,kind:"matrix",rows:rows.length,html:table(
   "Serie FY2021–FY2025 auditada · QA-09",["Ejercicio","EV (MUSD)","FCF IDC (MUSD)","EV/FCF IDC"],rows)};
 }
-function pipeTable(lines,i,ticker){
+function pipeTable(lines,i,ticker,editorial=false,caption=null){
  // The two reviewed HIMS management matrices require 7/8 columns.
  // Do not widen unrelated source tables or infer cells.
  const managementWide=ticker==="HIMS"&&(/^\| Ejecutivo \| Salario USD \| Acciones\/opciones concedidas USD \|/.test(val(lines[i]))||/^\| Período \| CFO MUSD \| CapEx total MUSD \|/.test(val(lines[i])));
- const maxCols=managementWide?8:6;
+ const maxCols=editorial?Infinity:managementWide?8:6;
  const rows=[];
  let j=i;
- while(j<lines.length&&rows.length<30){
+ while(j<lines.length&&(editorial||rows.length<30)){
   const line=val(lines[j]);
   if(!line.startsWith("|")||!line.endsWith("|"))break;
-  const cells=line.slice(1,-1).split("|").map(val);
-  if(cells.length<2||cells.length>maxCols||cells.some(cell=>!cell)||(rows.length&&cells.length!==rows[0].length))break;
+  const body=line.slice(1,-1);
+  const cells=editorial?body.split(/(?<!\\)\|/u).map(cell=>val(cell.replace(/\\\|/gu,"|"))):body.split("|").map(val);
+  if(cells.length<2||cells.length>maxCols||((!editorial||!rows.length)&&cells.some(cell=>!cell))||(rows.length&&cells.length!==rows[0].length))break;
   rows.push(cells);
   j++;
  }
  if(rows.length<2)return null;
+ const firstData=editorial&&rows[1].every(cell=>/^:?-{3,}:?$/.test(cell))?2:1;
+ if(rows.length<=firstData)return null;
  const [first,second]=rows[0];
  const titles={
   "Escenario|Valor por acción en 2031":"Valoración por escenarios",
@@ -136,8 +168,8 @@ function pipeTable(lines,i,ticker){
   "Riesgo material|Probabilidad cualitativa / severidad":"Riesgos e indicadores de invalidación",
   "Grupo|Documentos principales":"Fuentes documentales"
  };
- const title=ticker==="HIMS"?(titles[first+"|"+second]||"Datos y métricas"):"Datos y métricas";
- return {next:j,kind:"matrix",rows:rows.length-1,html:table(title,rows[0],rows.slice(1))};
+ const title=caption||(ticker==="HIMS"?titles[first+"|"+second]:null)||"Datos y métricas";
+ return {next:j,kind:"matrix",rows:rows.length-firstData,html:table(title,rows[0],rows.slice(firstData),editorial)};
 }
 function himsMonitoring(lines,i,ticker){
  if(ticker!=="HIMS"||!val(lines[i]).startsWith("1. Margen y mezcla:"))return null;
@@ -146,7 +178,37 @@ function himsMonitoring(lines,i,ticker){
  if(items.length!==labels.length||items.some((line,k)=>!line.startsWith((k+1)+". "+labels[k])))return null;
  return {next:i+items.length,kind:"sequence",html:'<ol class="thesis-source-list">'+items.map(line=>'<li>'+esc(line.replace(/^\d+\.\s+/,""))+'</li>').join("")+'</ol>'};
 }
-export const semanticBlock=(lines,i,ticker)=>himsMonitoring(lines,i,ticker)||pipeTable(lines,i,ticker)||matrix(lines,i,ticker)||adobeAuditedSeries(lines,i,ticker)||pltrConclusion(lines,i,ticker)||metaRisks(lines,i,ticker)||catRisks(lines,i,ticker);
+export const semanticBlock=(lines,i,ticker,editorial=false)=>himsMonitoring(lines,i,ticker)||pipeTable(lines,i,ticker,editorial)||matrix(lines,i,ticker)||adobeAuditedSeries(lines,i,ticker)||pltrConclusion(lines,i,ticker)||metaRisks(lines,i,ticker)||catRisks(lines,i,ticker);
+
+export const editorialBoundary=line=>/^(?:####\s+|Tabla\s+—\s+|Fuentes\s+—\s+|```calculo$)/u.test(line);
+
+function equation(line){
+ return line.split(/(_\{[^{}]+\}|\^\{[^{}]+\}|\[[A-Z][A-Z0-9_-]{1,39}\])/u).map((token,i)=>{
+  if(i%2){
+   if(token.startsWith("["))return esc(token);
+   const tag=token.startsWith("_")?"sub":"sup";
+   return "<"+tag+">"+esc(token.slice(2,-1))+"</"+tag+">";
+  }
+  return esc(token).replace(
+   /(?<![\p{L}\d.,])[-−+]?\d+(?:[.,]\d+)*(?:[ \u00a0]*(?:%|MUSD|BUSD|USD|×))?(?![\p{L}\d.,])/gu,
+   value=>'<span class="thesis-source-number">'+value+'</span>'
+  );
+ }).join("");
+}
+export function editorialBlock(lines,i,ticker){
+ const line=lines[i];
+ const heading=line.match(/^####\s+(.+)$/u);
+ if(heading)return {next:i+1,html:'<h4 class="thesis-source-subheading">'+esc(heading[1])+'</h4>'};
+ const caption=line.match(/^Tabla\s+—\s+(.+)$/u);
+ if(caption)return pipeTable(lines,i+1,ticker,true,caption[1]);
+ const sources=line.match(/^Fuentes\s+—\s+(.+)$/u);
+ if(sources)return {next:i+1,html:'<p class="thesis-source-links">'+esc(sources[1])+'</p>'};
+ if(line!=="```calculo")return null;
+ const end=lines.indexOf("```",i+1);
+ if(end<0)return null;
+ const items=lines.slice(i+1,end).filter(Boolean).map(step=>"<li>"+equation(step)+"</li>");
+ return {next:end+1,html:items.length?'<ul class="thesis-equations">'+items.join("")+'</ul>':""};
+}
 const exact={
  HIMS:["Retribución comparada y exposición económica de la dirección","Trayectoria del CTO: comprobar también los resultados desfavorables","Contrapesos de gobierno y sucesión","Prueba de ejecución financiera: caja por acción antes y después de SBC","Asignación de capital: Eucalyptus como prueba verificable","Evaluación conjunta y diligencia pendiente","Equipo directivo: capacidad relevante y prueba pendiente", "Gobierno e incentivos", "Huberman: separar consejero, asesor y proveedor de publicidad", "Ejecución y asignación de capital", "Cálculos y datos del análisis directivo", "Cálculos y alcance de las comparaciones de precio", "Límites de comparabilidad", "Ventaja competitiva que debe demostrarse", "Competencia y motores que pueden crear valor", "Hormonas: actualización regulatoria del 2 de diciembre", "Lo que el ARPU no permite concluir", "G&A es la principal exigencia del escenario central", "Compromisos, arrendamientos y divisas", "Bajista: el residual requiere una trayectoria de financiación", "Definición del flujo y puente al valor del accionista", "Historia y comparables: dos observaciones no definen una normalidad", "Cómo se llega a aproximadamente 17 veces", "Derecho convertible y cobertura del alcista", "Contraste DCF: la discrepancia reduce la convicción", "Tesis contraria: qué tendría que demostrar el caso favorable", "Fuentes y evidencia reproducible"],
  META:["Publicidad como motor de caja","Opcionalidad, no flujo asegurado","Reality Labs y capacidad de reinversión","IDC: referencia histórica, no target automático","Por qué el valor terminal domina","Fuentes y trazabilidad principal"],
@@ -163,10 +225,14 @@ export function semanticHeading(line,ticker){
 }
 export const runningHeader=(text,ticker)=>ticker==="CAT"&&/^Análisis 21 octubre 2026 \| Publicación 22 octubre 2026 \| Investigación privadaMIDAS \| CAT \| Investment Research$/.test(val(text));
 const emphasis=/^(PUBLICACIÓN v[\d.]+|OMISIÓN MATERIAL CORREGIDA|INCENTIVOS 2026|BASE ÚNICO ECONÓMICO|BASE PRUDENTE[^:]{0,70}|BEAR CONDICIONADO[^:]{0,70}|BULL CONDICIONADO[^:]{0,70}|FÓRMULAS DE CONTROL[^:]{0,70}|DECISIÓN ECONÓMICA AUTORIZADA[^:]{0,75}|THESIS DELTA[^:]{0,55}|ESTADO FORMAL|CONCLUSIÓN PARA COMITÉ|Juicio para el Comité|Fuente[s]?|Riesgos prioritarios a monitorizar|Próximo punto de control|LÍMITES Y GOBIERNO|REPRODUCIBILIDAD \/ EVIDENCIA)\s*:\s*(.+)$/iu;
-export function semanticParagraph(source){
+function editorialInline(text){
+ return esc(text).replace(/\*\*([^*]+)\*\*|`([^`]+)`/g,
+  (_,strong,code)=>strong!==undefined?"<strong>"+strong+"</strong>":"<code>"+code+"</code>");
+}
+export function semanticParagraph(source,editorial=false){
  const t=val(source),m=t.match(emphasis);
  if(m)return '<p class="thesis-source-paragraph thesis-source-labelled"><strong>'+esc(m[1])+':</strong> '+esc(m[2])+'</p>';
  if(t.includes("Referencia externa omitida en edición pública")&&t.length<210)return '<p class="thesis-source-reference">'+esc(t)+'</p>';
- return '<p class="thesis-source-paragraph">'+esc(t)+'</p>';
+ return '<p class="thesis-source-paragraph">'+(editorial?editorialInline(t):esc(t))+'</p>';
 }
 

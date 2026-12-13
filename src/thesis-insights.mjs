@@ -1,4 +1,4 @@
-import {semanticBlock,semanticHeading,semanticParagraph,runningHeader} from "./thesis-source-structure.mjs?v=2225dd4fb602";
+import {editorialBlock,editorialBoundary,semanticBlock,semanticHeading,semanticParagraph,runningHeader} from "./thesis-source-structure.mjs?v=7cab96ffed9e";
 import {isHistoricalFigure,renderHistoricalFigure} from "./thesis-historical-figures.mjs?v=1d655f03a647";
 import {valuationHorizonYears} from "./public-theses.mjs?v=abb588e74ed9";
 /* Structured public research appendix and explanatory SVG figures.
@@ -235,8 +235,7 @@ export function renderFocusList(value,label){
  return factList(label,items);
 }
 
-function dataParagraph(text){return semanticParagraph(text);}
-export function renderCanonicalSource(source,record=null){
+export function renderCanonicalSource(source,record=null,{editorial=false}={}){
  if(!source)return '<p class="thesis-report-muted">El informe ejecutivo íntegro no está disponible en la edición pública. Esta vista conserva exclusivamente las hipótesis documentadas.</p>';
  const lines=sanitizeLines(String(source).normalize("NFC"));
  const firstPageCover=/^MIDAS\s*\|\s*CAT\s*\|/i.test(lines[0]||"");
@@ -248,9 +247,11 @@ export function renderCanonicalSource(source,record=null){
    out.push('<p class="thesis-source-frontmatter'+(i===1?' thesis-source-cover-title':'')+'">'+esc(t)+'</p>');
    i++;continue;
   }
+  const explicit=editorial?editorialBlock(lines,i,record?.ticker):null;
+  if(explicit){closeList();out.push(explicit.html);i=explicit.next;continue;}
   const structured=structuredRun(lines,i);
   if(structured){closeList();out.push(structured.html);i=structured.next;continue;}
-  const semantic=record?.ticker?semanticBlock(lines,i,record.ticker):null;
+  const semantic=record?.ticker?semanticBlock(lines,i,record.ticker,editorial):null;
   if(semantic){closeList();out.push(semantic.html);i=semantic.next;continue;}
   const tab=scenarioTable(lines,i)||keyValueTable(lines,i);
   if(tab){closeList();out.push(tab.html);i=tab.next;continue;}
@@ -265,7 +266,7 @@ export function renderCanonicalSource(source,record=null){
   let paragraph=t,lastLine=t;
   while(i+1<lines.length){
     const next=lines[i+1];
-    if(!next||decoration(next)||heading(next)||semanticHeading(next,record?.ticker||"")||runningHeader(next,record?.ticker)||(record?.ticker&&semanticBlock(lines,i+1,record.ticker))||figure(next)||(record?.ticker&&isHistoricalFigure(next))||bullet(next)||startsScenario(lines,i+1)||next==="Parámetro"||/^Hurdle anual\b|^Entrada USD\b/iu.test(next))break;
+    if(!next||decoration(next)||(editorial&&editorialBoundary(next))||heading(next)||semanticHeading(next,record?.ticker||"")||runningHeader(next,record?.ticker)||(record?.ticker&&semanticBlock(lines,i+1,record.ticker,editorial))||figure(next)||(record?.ticker&&isHistoricalFigure(next))||bullet(next)||startsScenario(lines,i+1)||next==="Parámetro"||/^Hurdle anual\b|^Entrada USD\b/iu.test(next))break;
     // Merge hard-wrapped PDF lines to the next sentence boundary, not an
     // arbitrary number of characters; leave pre-formatted long lines alone.
     if(lastLine.includes("Referencia externa omitida en edición pública")||next.includes("Referencia externa omitida en edición pública"))break;
@@ -273,7 +274,7 @@ export function renderCanonicalSource(source,record=null){
     paragraph+=" "+next;lastLine=next;i++;
   }
   const promoted=structuredInline(paragraph);
-  out.push(promoted||dataParagraph(paragraph));i++;
+  out.push(promoted||semanticParagraph(paragraph,editorial));i++;
  }
  closeList();
  return '<div class="thesis-source-body" aria-label="Texto canónico editado para lectura en la web">'+out.join("")+'</div>';

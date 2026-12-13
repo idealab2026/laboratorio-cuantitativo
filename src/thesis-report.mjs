@@ -1,5 +1,5 @@
 import {renderThesisDocumentArchive,valuationHorizonYears,isValuationUnderReview} from "./public-theses.mjs?v=abb588e74ed9";
-import {renderCanonicalSource,renderExplanatoryCharts,renderFocusList} from "./thesis-insights.mjs?v=c940f7f2659e";
+import {renderCanonicalSource,renderExplanatoryCharts,renderFocusList} from "./thesis-insights.mjs?v=850231b9c25e";
 import {renderFinancialSankey} from "./financial-sankey.mjs?v=8703c77268d8";
 /* IDEA LAB / MIDAS — one editorial renderer for every public investment thesis.
    Immutable source: data/public-theses.json. Canonical prose is only shown when
@@ -1822,6 +1822,7 @@ function revisionHistory(full){
  '</div>';
 }
 function integratedSource(full,record,chunks,section){
+ const editorial=full?.framework_version===THESIS_FRAMEWORK.version;
  const parts=chunks.filter(c=>c.section===section).map(c=>{
   const migrated=hasMigratedLayout(full);
   const lines=c.text.split("\n").slice(c.start===0?(full.source_cover_lines??0):migrated?1:0);
@@ -1830,13 +1831,17 @@ function integratedSource(full,record,chunks,section){
   const source=lines.map(line=>SUMMARY_LABEL.test(line.trim())||(section==="conclusion"&&CONCLUSION_LABEL.test(line.trim()))?"":line).join("\n").trim();
   if(!source)return "";
   const content=migrated?source:currentThesisProse(record.ticker,source);
-  const rendered=migrated?content.split(/^###\s+(.+)$/gm).map((part,i)=>i%2?'<h3 class="thesis-source-subheading">'+h(part.trim())+'</h3>':part.trim()?renderCanonicalSource(part,record):"").join(""):renderCanonicalSource(content,record);
+  const rendered=migrated?content.split(/^###\s+(.+)$/gm).map((part,i)=>i%2?'<h3 class="thesis-source-subheading">'+h(part.trim())+'</h3>':part.trim()?renderCanonicalSource(part,record,{editorial}):"").join(""):renderCanonicalSource(content,record);
   return rendered
     .replace(/(<h[34] class="thesis-source-(?:sub)?heading">)\s*\d{1,2}[A-Z]?(?:\.\d+)?[.)]\s+/gu,"$1")
     .replace("Texto canónico editado para lectura en la web","Desarrollo de la tesis");
  }).join("");
  const notes=full?.section_notes?.[section]||[];
- const linked=parts.replace(/\[([A-Z][A-Z0-9_-]{1,39})\]/g,(tag,id)=>(full?.evidence_sources||[]).some(s=>s.id===id)?'<a class="thesis-source-citation" href="#report-source-'+id+'">'+tag+'</a>':tag);
+ const sources=new Set((full?.evidence_sources||[]).map(s=>s.id));
+ const evidenceLink=(id,label)=>'<a class="thesis-source-citation" href="#report-source-'+id+'">'+label+'</a>';
+ const linked=editorial?parts.replace(/(?:\[([^\[\]<>\n]+)\])?\[([A-Z][A-Z0-9_-]{1,39})\]/g,
+  (tag,label,id)=>sources.has(id)?evidenceLink(id,label?label+" ["+id+"]":tag):tag
+ ):parts.replace(/\[([A-Z][A-Z0-9_-]{1,39})\]/g,(tag,id)=>sources.has(id)?evidenceLink(id,tag):tag);
  return linked+(notes.length?reportCopy(notes.join("\n\n")):"");
 }
 const sec=(id,title,body)=>'<section class="thesis-report-section" id="report-'+id+'"><h2>'+h(title)+'</h2>'+body+'</section>';
@@ -2031,7 +2036,8 @@ export function renderThesisReport(record,full=null,financial=null,financialPeri
    valuation:valuationBody(record,valuationSource?null:editorial,historicalReview)+valuationSource,
    calculations,risks,monitoring,conclusion:conclusion+revisionHistory(full)
   };
- return '<article class="thesis-report" data-thesis="'+h(record.ticker)+'">'+cover+renderThesisDocumentArchive(record.ticker,officialDocuments)+'<nav class="thesis-report-nav" aria-label="Apartados del informe">'+nav+'</nav>'+
+ const framework=full?.framework_version===THESIS_FRAMEWORK.version?' data-thesis-framework="'+THESIS_FRAMEWORK.version+'" lang="es"':"";
+ return '<article class="thesis-report" data-thesis="'+h(record.ticker)+'"'+framework+'>'+cover+renderThesisDocumentArchive(record.ticker,officialDocuments)+'<nav class="thesis-report-nav" aria-label="Apartados del informe">'+nav+'</nav>'+
  activeSections.map(([id,title])=>sec(id,title,bodies[id])).join("")+
  '<footer class="thesis-report-footer">IDEA LAB · MIDAS · Investigación histórica · Edición pública · No es asesoramiento financiero</footer></article>';
 }
