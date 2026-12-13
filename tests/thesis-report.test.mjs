@@ -842,3 +842,15 @@ test("Valuation map binds every heading, and changing the required return only c
  assert.ok(high.entry<x.entry&&high.exit===x.exit&&high.cagr===x.cagr);
  assert.ok(valuationExample(-10).exit<x.exit);
 });
+
+test("Five-period worksheet comparison uses the thesis price and leaves dated returns intact",()=>{
+ const markup=renderThesisFramework();
+ for(const label of ["CAGR a 5 años · K39","CAGR por fechas","7.TIKR_IS, celda E67","F32 y K32","F39 y K39","K31 a K35"]) assert.ok(markup.includes(label),label);
+ for(const delta of [-20,0,20]){
+  const m=valuationExample(delta);
+  assert.ok(Math.abs((m.exit/14.87)**(1/5)-1-m.cagr5/100)<1e-12);
+  assert.ok(Math.abs((m.exit/14.87)**(365.25/1853)-1-m.cagr/100)<1e-12);
+  assert.equal(valuationExample(delta,undefined,10).cagr5,m.cagr5);
+ }
+ assert.ok(Math.abs(valuationExample().cagr5+1.53178788590577)<1e-9);
+});
