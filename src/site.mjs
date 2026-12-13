@@ -1,5 +1,5 @@
 import {LIVE_REFRESH_MS, readLiveAttempts, readOperationalClock, renderLiveSession, sessionToday} from "./live-session.mjs?v=8cb61ba27c9d";
-import {fitTechnicalProse,renderThesisReport,verifyFullReports,verifyProvisionalReports,renderThesisFramework} from "./thesis-report.mjs?v=98ba47bb3941";
+import {fitTechnicalProse,renderThesisReport,verifyFullReports,verifyProvisionalReports,renderThesisFramework,renderThesisDownloads,updateValuationSearch,valuationExample,renderValuationReadout} from "./thesis-report.mjs?v=55146dd4d159";
 import {verifyFinancialSankeys} from "./financial-sankey.mjs?v=8703c77268d8";
 import {verifyOriginalPaper} from "./original-paper.mjs?v=09d1682e1f33";
 import {algorithmIntroduction,algorithmTheory,paperLeaderboard,economicRecordFor} from "./algorithm-detail.mjs?v=bd00226de8e0";
@@ -223,7 +223,7 @@ function thesisView(){
   const documentUrl=new URL("./reports/HIMS/index.html",location.href);
   documentUrl.hash=location.hash;
   location.replace(documentUrl);
-  return '<p><a href="./reports/HIMS/index.html">Abrir la tesis de HIMS</a> · <a href="./reports/HIMS.pdf">PDF</a></p>';
+  return '<p><a href="./reports/HIMS/index.html">Abrir la tesis de HIMS</a> · '+renderThesisDownloads("HIMS")+'</p>';
  }
  return renderThesisReport(state.publicTheses.get(ticker),state.fullReports.get(ticker)||null,state.financialSankeys.get(ticker)||null,state.financialPeriodByTicker.get(ticker)||null,state.officialThesisDocuments.get(ticker)||[]);
 }
@@ -2831,6 +2831,7 @@ function render(){
   frequencyFocus:oldLive.contains(document.activeElement)&&document.activeElement?.dataset.action==="session-frequency"?document.activeElement.dataset.value:null
  }:null;
  $("app").innerHTML=(pages[state.view]||competition)();
+ if(state.view==="method"&&location.hash==="#valoracion")requestAnimationFrame(()=>$("valoracion")?.scrollIntoView());
  if(state.view==="thesis"){thesisWidth=0;layoutThesisProse()}
  if(savedLive){
   const nextLive=$("monitoring-live-status");
@@ -3173,6 +3174,11 @@ $("app").addEventListener("change",e=>{
  }
 });
 $("app").addEventListener("input",e=>{
+ if(["valuation-query","valuation-type"].includes(e.target.id))updateValuationSearch($("app"));
+ if(["val-flow","val-multiple","val-rate"].includes(e.target.id)){
+  const model=valuationExample(Number($("val-flow").value),Number($("val-multiple").value),Number($("val-rate").value));
+  $("val-results").innerHTML=renderValuationReadout(model);
+ }
  if(e.target.id==="trading-ticker"){
   stopTerminal();terminalState.count=Number.MAX_SAFE_INTEGER;terminalState.stage=2;
   tradingFilter.ticker=e.target.value;paintTradingRoom();

@@ -134,3 +134,7 @@ Reabrir G02 si aparece una omisión material de dirección o competencia; G03 si
 Un validador puede comprobar IDs y orden de capítulos, campos requeridos, existencia de fuentes y fórmulas, integridad de referencias, unidades, reproducción de resultados, tolerancias de redondeo y correspondencia de tablas/gráficas. No puede decidir por sí solo si un competidor es pertinente, una directiva ejecuta bien o una hipótesis es económicamente razonable.
 
 El contrato de validación descrito debe implementarse y probarse en código. Hasta que exista esa evidencia, se trata de un requisito metodológico y una revisión manual; no afirmar que un bloqueo automático está operativo por haber escrito estas reglas.
+
+## Entrega privada y mapa de valoración
+
+Aplicar la sección «Entrega de la valoración por empresa» de [la plantilla de evidencia](THESIS_ARTIFACT_TEMPLATE.md#entrega-de-la-valoración-por-empresa) en cada nueva edición. Conservar la tesis pública íntegra en HTML y enlazar su PDF y Excel de valoración de acceso exclusivo de la cuenta propietaria en Drive. En caso de conflicto con una referencia anterior a la distribución de archivos, prevalece esta forma de entrega. Una ficha de seguimiento sin tesis completa no lleva Excel. En cada entrega distinguir qué se ha podido reproducir y qué permanece como dato de una edición histórica.

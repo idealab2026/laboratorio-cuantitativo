@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {renderThesisReport,verifyFullReports,verifyProvisionalReports,partitionThesisResearch} from "../src/thesis-report.mjs";
+import {THESIS_DOWNLOADS,THESIS_IMPACT,valuationExample,renderThesisFramework,renderThesisReport,verifyFullReports,verifyProvisionalReports,partitionThesisResearch} from "../src/thesis-report.mjs";
 
 const theses=JSON.parse(readFileSync(new URL("../data/public-theses.json",import.meta.url),"utf8"));
 const published=JSON.parse(readFileSync(new URL("../data/thesis-reports.json",import.meta.url),"utf8"));
@@ -72,7 +72,16 @@ test("Canonical website has 28 same-layout thesis routes with exactly 8 full res
   assert.doesNotMatch(html,/Resumen para el comité/i);
   assert.ok(html.indexOf('id="report-documents"')<html.indexOf('id="report-summary"'));
   assert.ok(html.includes(row.businessActivity),row.ticker);
-  assert.ok(html.includes('href="./reports/'+row.ticker+'.pdf"'));
+  const downloads=THESIS_DOWNLOADS[row.ticker];
+  assert.ok(downloads?.pdf,row.ticker);
+  assert.equal(!!downloads.xlsx,full.has(row.ticker),row.ticker);
+  assert.doesNotMatch(html,/href="[^"]*reports\/[^"]*\.(?:pdf|xlsx)/i);
+  for(const [kind,file] of Object.entries(downloads)){
+   assert.ok(cover.includes('data-private-file="'+kind+'" href="https://drive.google.com/file/d/'+file.id+'/view"'));
+   assert.match(file.id,/^[A-Za-z0-9_-]{20,}$/);
+   assert.match(file.sha256,/^[a-f0-9]{64}$/);
+   assert.ok(file.bytes>1000);
+  }
   assert.ok(html.includes('target="_blank" rel="noopener noreferrer"'));
   assert.ok(html.includes("Valoración y escenarios"));
   assert.ok(html.includes("IDEA LAB / MIDAS"));
@@ -816,4 +825,18 @@ test("HIMS and the current framework use the same local spacing adjustment", asy
  const {fitTechnicalProse} = await import("../src/thesis-report.mjs");
  const edition=readFileSync(new URL("../research/hims/framework-2026-12-08.3/edition/index.html",import.meta.url),"utf8");
  assert.ok(edition.includes(fitTechnicalProse.toString()));
+});
+
+test("Valuation map binds every heading, and changing the required return only changes entry",()=>{
+ const all=Object.values(THESIS_DOWNLOADS).flatMap(r=>Object.values(r));
+ assert.equal(new Set(all.map(f=>f.id)).size,all.length);
+ assert.equal(Object.keys(THESIS_IMPACT).length,99);
+ const framework=renderThesisFramework();
+ assert.equal((framework.match(/class="framework-impact"/g)||[]).length,99);
+ assert.equal((framework.match(/<math[ >]/g)||[]).length,13);
+ const x=valuationExample(), high=valuationExample(0,undefined,20);
+ assert.ok(Math.abs(x.exit-13.76547592115)<1e-8);
+ assert.ok(Math.abs(x.entry-6.77417903922)<1e-8);
+ assert.ok(high.entry<x.entry&&high.exit===x.exit&&high.cagr===x.cagr);
+ assert.ok(valuationExample(-10).exit<x.exit);
 });
