@@ -1,0 +1,412 @@
+{
+  "schema_version": 1,
+  "status": "machine_first_pass",
+  "reviewed_at_utc": "2026-12-13T14:11:44.161455+00:00",
+  "source_identity": "Buy The Dip YouTube channel",
+  "transport": {
+    "kind": "official_podcast_mirror",
+    "provider": "iVoox",
+    "guid": "https://www.ivoox.com/62975262",
+    "published_date": "2020-12-24",
+    "youtube_video_id": "v0Ryv2WYbVM",
+    "match_score": 0.942263,
+    "audio_bytes_processed_transiently": 35914232
+  },
+  "models": {
+    "asr": {
+      "language": "es",
+      "language_probability": 1.0,
+      "duration_seconds": 4489.2735,
+      "word_count": 10613,
+      "segment_count": 904,
+      "model": "small"
+    },
+    "semantic": {
+      "repo": "Qwen/Qwen3-4B-GGUF",
+      "file": "Qwen3-4B-Q4_K_M.gguf"
+    }
+  },
+  "metadata": {
+    "video_id": "v0Ryv2WYbVM",
+    "youtube_url": "https://www.youtube.com/watch?v=v0Ryv2WYbVM",
+    "title": "BUY THE DIP PODCAST: EPISODIO 30 DERIVADOS CON CARLOS SANTISO DE ICARIA CAPITAL",
+    "category": "company_or_theme",
+    "guest_likely": true,
+    "podcast_guid": "https://www.ivoox.com/62975262",
+    "published_date": "2020-12-24",
+    "source": "official_podcast_mirror",
+    "match_score": 0.942263
+  },
+  "analysis": {
+    "episode_summary": "El episodio discute estrategias de inversión basadas en derivados, destacando la gestión de riesgos, la importancia de la volatilidad y la selección de activos con rendimientos limitados. Se menciona la creación de fondos con enfoques conservador y agresivo, la utilización de opciones para limitar pérdidas y maximizar retornos, así como la importancia de una exposición controlada al mercado global. También se analizan empresas como Compas y Cia, con una alta confianza por su posición de mercado y capacidad de reinversión. Sin embargo, existen incertidumbres sobre la efectividad de estrategias de venta de puts y la posibilidad de sorteo de libros que podría influir en ventas.",
+    "process": {
+      "idea_generation": [],
+      "quality": [],
+      "balance_sheet": [],
+      "valuation": [],
+      "cycle_macro": [],
+      "entry": [],
+      "sizing": [],
+      "add_hold": [],
+      "exit": [],
+      "risk": [],
+      "technical": [],
+      "management": [],
+      "mistakes": []
+    },
+    "candidate_rules": [
+      {
+        "rule": "paráfrasis compacta",
+        "scope": "hosts",
+        "confidence": 0.0,
+        "evidence_timestamps": [],
+        "automation_proxy": "variable/cálculo posible o null",
+        "cross_video_confirmation_required": true
+      }
+    ],
+    "contradictions_or_uncertainties": [],
+    "named_examples": [],
+    "automation_readiness": "low"
+  },
+  "chunk_evidence": [
+    {
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "Carlos comenzó su carrera en análisis financiero y luego se formó en banca, lo que le llevó a un cambio de carrera hacia el trading algorítmico en Londres.",
+          "timestamp": "00:01:10",
+          "scope": "hosts",
+          "confidence": 0.0,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "sizing",
+          "paraphrase": "Carlos estableció dos fondos: uno conservador basado en una cartera permanente y otro agresivo que utiliza derivados para proteger el patrimonio.",
+          "timestamp": "00:08:59",
+          "scope": "hosts",
+          "confidence": 0.0,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "El fondo agresivo utiliza derivados para limitar la volatilidad y proteger el patrimonio, manteniendo una pérdida máxima parametrizada del 5%.",
+          "timestamp": "00:10:34",
+          "scope": "hosts",
+          "confidence": 0.0,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El entrevistado describe su trayectoria profesional desde el análisis financiero hasta el trading algorítmico en Londres, destacando la formación en banca y la creación de dos fondos con enfoques conservador y agresivo. Destaca la utilización de derivados para gestionar el riesgo en el fondo agresivo, enfatizando la protección del patrimonio con una pérdida máxima parametrizada del 5%.",
+      "chunk": 1
+    },
+    {
+      "evidence": [
+        {
+          "stage": "idea_generation",
+          "paraphrase": "El fragmento menciona la falta de contenido sobre derivados en español y la existencia de algunos fondos, indicando un interés creciente en el tema.",
+          "timestamp": "00:12:02",
+          "scope": "hosts",
+          "confidence": 0.9
+        },
+        {
+          "stage": "quality",
+          "paraphrase": "Se destaca la importancia de entender los derivados como herramientas financieras con riesgos y beneficios claros, especialmente en contextos de volatilidad elevada.",
+          "timestamp": "00:12:14",
+          "scope": "hosts",
+          "confidence": 0.8
+        },
+        {
+          "stage": "balance_sheet",
+          "paraphrase": "El fragmento explica que los derivados permiten invertir en empresas a precios inferiores a su valor actual, aunque con riesgos de pérdida si el precio no alcanza el strike.",
+          "timestamp": "00:14:42",
+          "scope": "hosts",
+          "confidence": 0.7
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Se menciona que la volatilidad de mercados como el Bix ha aumentado, lo que afecta las primas de opciones y la estrategia de compra o venta de derivados.",
+          "timestamp": "00:21:49",
+          "scope": "hosts",
+          "confidence": 0.6
+        },
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "Se señala un retroceso en el conocimiento sobre derivados en España tras el evento de marzo, pero un creciente interés en el tema en los últimos años.",
+          "timestamp": "00:12:49",
+          "scope": "hosts",
+          "confidence": 0.7
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "El fragmento sugiere que el acceso a derivados es limitado, con pocos contenidos en español, lo que dificulta la entrada en el tema para muchos inversores.",
+          "timestamp": "00:12:07",
+          "scope": "hosts",
+          "confidence": 0.6
+        },
+        {
+          "stage": "sizing",
+          "paraphrase": "Se destaca que los derivados permiten operaciones con capital comprometido, aunque con riesgos de pérdida si el precio no alcanza el strike establecido.",
+          "timestamp": "00:14:42",
+          "scope": "hosts",
+          "confidence": 0.7
+        },
+        {
+          "stage": "add_hold",
+          "paraphrase": "El fragmento explica que la venta de puts puede ser una estrategia de ingreso fácil, pero con riesgos de exponerse a mayores pérdidas si no se cumplen los términos del strike.",
+          "timestamp": "00:16:24",
+          "scope": "hosts",
+          "confidence": 0.6
+        },
+        {
+          "stage": "exit",
+          "paraphrase": "Se menciona que la venta de puts puede resultar en ganancias si el precio cae, pero con un riesgo de pérdida si el precio no alcanza el strike establecido.",
+          "timestamp": "00:14:42",
+          "scope": "hosts",
+          "confidence": 0.7
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "El fragmento resalta el riesgo de confianza excesiva en estrategias de venta de puts, que pueden llevar a inversiones con mayores exposiciones a riesgos de mercado.",
+          "timestamp": "00:16:08",
+          "scope": "hosts",
+          "confidence": 0.6
+        },
+        {
+          "stage": "technical",
+          "paraphrase": "Se explica que las opciones de compra y venta tienen diferencias en términos de obligación y opcionalidad, lo que afecta la estrategia de inversión en derivados.",
+          "timestamp": "00:19:11",
+          "scope": "hosts",
+          "confidence": 0.7
+        },
+        {
+          "stage": "management",
+          "paraphrase": "El fragmento sugiere que la gestión responsable de derivados es clave para evitar riesgos de pérdida, especialmente en contextos de volatilidad elevada.",
+          "timestamp": "00:17:06",
+          "scope": "hosts",
+          "confidence": 0.6
+        },
+        {
+          "stage": "mistake",
+          "paraphrase": "Se menciona un error común en la estrategia de venta de puts, que es vender a precios muy lejos del strike, lo que reduce la probabilidad de cumplimiento y aumenta el riesgo de pérdida.",
+          "timestamp": "00:16:08",
+          "scope": "hosts",
+          "confidence": 0.6
+        },
+        {
+          "stage": "other",
+          "paraphrase": "El fragmento destaca la importancia de entender los derivados como herramientas con riesgos y beneficios claros, especialmente en contextos de volatilidad elevada."
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento analiza la falta de contenido sobre derivados en español, explica cómo funcionan los derivados como herramientas de inversión con riesgos y beneficios claros, y destaca la importancia de una gestión responsable para evitar riesgos de pérdida. Se menciona la volatilidad de mercados como el Bix y cómo afecta las estrategias de compra y venta de derivados, así como el riesgo de confianza excesiva en estrategias de venta de puts.",
+      "chunk": 2
+    },
+    {
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "El speaker menciona una estrategia de inversión basada en derivados que permite capturar ganancias del mercado y limitar pérdidas en caso de caídas.",
+          "timestamp": "00:22:30",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "El speaker compara valores de Bix (20% y 30%) para evaluar oportunidades de inversión, destacando que valores por encima del 30% son considerados altos.",
+          "timestamp": "00:22:38",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "El speaker explica que el riesgo de los derivados es significativo, especialmente en situaciones de volatilidad alta, donde el regulador puede subir las garantías unilateralmente.",
+          "timestamp": "00:23:38",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "exit",
+          "paraphrase": "El speaker describe una estrategia de cierre de posiciones en caso de que el mercado caiga por debajo de un nivel determinado, como en el ejemplo del SP500 a 1.000 puntos.",
+          "timestamp": "00:23:17",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "technical",
+          "paraphrase": "El speaker menciona el uso de opciones y derivados para aprovechar el potencial de ganancia, destacando un ejemplo donde las opciones multiplicaron el retorno en meses.",
+          "timestamp": "00:24:59",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "sizing",
+          "paraphrase": "El speaker explica una estrategia de inversión que implica una exposición del 60-70% al mercado global, con un límite de pérdida del 15% en caso de caídas severas.",
+          "timestamp": "00:32:39",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El speaker describe una estrategia de inversión basada en derivados que permite capturar ganancias del mercado y limitar pérdidas en caso de caídas, destacando la importancia de evaluar valores, manejar riesgos, y utilizar opciones para maximizar el retorno. También menciona la necesidad de cubrir riesgos de divisas en renta fija y la importancia de una exposición controlada al mercado global.",
+      "chunk": 3
+    },
+    {
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "El uso de derivados como estrategias de inversión para controlar riesgos y obtener rendimientos, con ejemplos de compra de calls y venta de puts.",
+          "timestamp": "00:34:14",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "La exposición a mercados y riesgos asociados a acciones cíclicas, como las inmobiliarias, en escenarios alcistas o bajistas.",
+          "timestamp": "00:34:38",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "La estrategia de inversión implica un equilibrio entre exposición a activos y control de riesgos mediante derivados, con un enfoque en acciones de calidad y mercados cíclicos.",
+          "timestamp": "00:34:52",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "technical",
+          "paraphrase": "La estrategia de inversión utiliza herramientas como opciones (calls y puts) para limitar pérdidas y aprovechar ganancias, con un enfoque en volatilidad y tiempo de vencimiento.",
+          "timestamp": "00:37:01",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "management",
+          "paraphrase": "La estrategia se basa en la selección de activos con volatilidad controlada y en la implementación de estrategias de derivados para optimizar rendimientos y minimizar riesgos.",
+          "timestamp": "00:37:41",
+          "scope": "hosts",
+          "confidence": 0.5,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "La estrategia considera ciclos macroeconómicos, como el de noviembre, que pueden afectar a activos cíclicos y a la performance de acciones de calidad.",
+          "timestamp": "00:34:38",
+          "scope": "hosts",
+          "confidence": 0.4,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "sizing",
+          "paraphrase": "La estrategia implica una exposición controlada a mercados cíclicos y una gestión de riesgos mediante derivados, con un enfoque en la volatilidad y el tiempo de vencimiento.",
+          "timestamp": "00:34:38",
+          "scope": "hosts",
+          "confidence": 0.3,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento describe una estrategia de inversión que combina la exposición a mercados cíclicos y acciones de calidad con el uso de derivados para controlar riesgos. Se menciona la importancia de la volatilidad, el tiempo de vencimiento y la selección de activos con rendimientos limitados. Se destacan las ventajas de estrategias como la compra de calls y la venta de puts, con un enfoque en la gestión de riesgos y la optimización de rendimientos. Se analizan los riesgos asociados a escenarios alcistas y bajistas, y se sugiere una estrategia estándar de compra de calls con un enfoque en activos de baja volatilidad.",
+      "chunk": 4
+    },
+    {
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "El analista menciona una operación de opciones sobre el DAX en 2015, aprovechando la anticipación del QE y el rally de mercado.",
+          "timestamp": "00:47:15",
+          "scope": "hosts",
+          "confidence": 0.9
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "El analista destaca la empresa suiza de transporte Jon Fraub, resaltando su modelo de negocio integral y su relación con el gobierno, destacando una rentabilidad limitada pero con un alto nivel de confianza en el inversor.",
+          "timestamp": "00:55:00",
+          "scope": "hosts",
+          "confidence": 0.8
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "El analista menciona la dificultad de contactar con empresas suizas, lo que refleja un alto nivel de opacidad y una posible resistencia a la inversión externa.",
+          "timestamp": "00:53:23",
+          "scope": "hosts",
+          "confidence": 0.7
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento describe una estrategia de inversión basada en opciones financieras y en la evaluación de empresas suizas, destacando una operación exitosa en el DAX y una empresa de transporte con un modelo de negocio integral y una relación estrecha con el gobierno, aunque con una alta opacidad en la comunicación con inversores.",
+      "chunk": 5
+    },
+    {
+      "evidence": [
+        {
+          "stage": "valuation",
+          "paraphrase": "La empresa Compas tiene una cuota de mercado de 13% en Europa y 14% en EE. UU., pero el sector es ultrafragmentado con márgenes operativos de single digit, lo que la convierte en una oportunidad de inversión.",
+          "timestamp": "01:01:14",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "La empresa Cia tiene una diversificación amplia y márgenes operativos de doble dígito, lo que reduce su vulnerabilidad frente a la transición a vehículos eléctricos, un riesgo que se está mitigando con cada año.",
+          "timestamp": "01:07:15",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "La empresa Compas es un líder en catering con una historia de crecimiento sostenido, márgenes operativos de single digit, y una posición de mercado sólida en un sector fragmentado, lo que la convierte en una oportunidad de inversión.",
+          "timestamp": "01:01:48",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis destaca a Compas y Cia como oportunidades de inversión. Compas tiene una cuota de mercado sólida en un sector fragmentado con márgenes operativos de single digit, mientras que Cia tiene una diversificación amplia y márgenes operativos de doble dígito, lo que reduce su vulnerabilidad frente a la transición a vehículos eléctricos. Ambas empresas son consideradas con alta confianza por los analistas debido a su posición de mercado, capacidad de reinversión y gestión de riesgos.",
+      "chunk": 6
+    },
+    {
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "El libro se retiró de Amazon y se publicará posteriormente por la editorial.",
+          "timestamp": "01:12:39",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "exit",
+          "paraphrase": "Se espera que las ventas sigan siendo similares a las actuales.",
+          "timestamp": "01:13:06",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Se menciona la posibilidad de sorteo de libros para fans, lo que podría afectar las ventas.",
+          "timestamp": "01:13:38",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El proceso de publicación del libro implica retirarlo de Amazon y publicarlo posteriormente por la editorial. Se espera que las ventas sigan siendo similares a las actuales, aunque hay una posibilidad de sorteo de libros para fans que podría influir en las ventas.",
+      "chunk": 7
+    }
+  ],
+  "copyright_note": "No audio or verbatim transcript is persisted; only derived paraphrases."
+}
