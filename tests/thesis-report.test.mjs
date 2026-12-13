@@ -790,3 +790,24 @@ test("The current thesis template preserves source labels, equation notation and
  assert.equal((html.match(/class="thesis-table-print-title"/g)||[]).length,3);
  assert.ok(!html.includes("<td>---:"));
 });
+
+test("The current thesis template typesets LaTeX in prose, calculation blocks and table cells",async()=>{
+ const {renderCanonicalSource}=await import("../src/thesis-insights.mjs");
+ const fence=String.fromCharCode(96).repeat(3);
+ const source=[
+  String.raw`La \( \frac{2}{3} \) del total se considera **\(g=2\%\)**.`,
+  fence+"latex",
+  String.raw`\sigma_{\text{muestral}}=\sqrt{\frac{\sum (M-\mu)^2}{n-1}}=4{,}288228`,
+  String.raw`\text{amortización de prueba} + x^{2}=15`,
+  fence,
+  "Tabla — Fracciones en tablas","| Ejercicio | Dato |","| --- | --- |",
+  String.raw`| 2031 | \(\frac{326{,}18}{2}=163{,}09\) |`,
+ ].join("\n");
+ const html=renderCanonicalSource(source,{ticker:"HIMS"},{editorial:true});
+ assert.equal((html.match(/<math\b/g)||[]).length,5);
+ assert.equal((html.match(/<annotation encoding="application\/x-tex">/g)||[]).length,5);
+ assert.ok(html.includes("<msqrt><mfrac>"));
+ assert.ok(html.includes("<mtext>amortización"));
+ assert.match(html,/<td>.*<mfrac>/);
+ assert.throws(()=>renderCanonicalSource(fence+"latex\n\\frac{2}{3}",{ticker:"HIMS"},{editorial:true}),/Falta el cierre/);
+});
