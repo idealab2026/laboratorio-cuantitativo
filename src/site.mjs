@@ -1,5 +1,5 @@
 import {LIVE_REFRESH_MS, readLiveAttempts, readOperationalClock, renderLiveSession, sessionToday} from "./live-session.mjs?v=8cb61ba27c9d";
-import {renderThesisReport,verifyFullReports,verifyProvisionalReports,renderThesisFramework} from "./thesis-report.mjs?v=55683e054db0";
+import {fitTechnicalProse,renderThesisReport,verifyFullReports,verifyProvisionalReports,renderThesisFramework} from "./thesis-report.mjs?v=98ba47bb3941";
 import {verifyFinancialSankeys} from "./financial-sankey.mjs?v=8703c77268d8";
 import {verifyOriginalPaper} from "./original-paper.mjs?v=09d1682e1f33";
 import {algorithmIntroduction,algorithmTheory,paperLeaderboard,economicRecordFor} from "./algorithm-detail.mjs?v=bd00226de8e0";
@@ -2801,6 +2801,16 @@ function chart(){
  svg.append(svgEl("polyline",{points:n.map((v,i)=>x(i)+","+y(v)).join(" "),fill:"none",stroke:"#143b67","stroke-width":3,"stroke-linejoin":"round"}));
  n.forEach((v,i)=>{if(i%7===0||i===n.length-1)svg.append(svgEl("circle",{cx:x(i),cy:y(v),r:3,fill:"#1b708b"}),svgEl("text",{x:x(i),y:266,"text-anchor":"middle","font-size":11,fill:"#61758b"},state.data.dates[i]));});
 }
+// Standalone editions handle their own layout. Only reflow the current framework.
+let thesisWidth=0;
+function layoutThesisProse(){
+ if(state.view!=="thesis")return;
+ const article=$("app").querySelector(".thesis-report[data-thesis-framework]");
+ if(!article || article.clientWidth===thesisWidth)return;
+ thesisWidth=article.clientWidth;
+ fitTechnicalProse(article);
+}
+window.addEventListener("resize",layoutThesisProse,{passive:true});
 function render(){
  const home=state.view==="home";
  $("midas-home").hidden=!home;
@@ -2821,6 +2831,7 @@ function render(){
   frequencyFocus:oldLive.contains(document.activeElement)&&document.activeElement?.dataset.action==="session-frequency"?document.activeElement.dataset.value:null
  }:null;
  $("app").innerHTML=(pages[state.view]||competition)();
+ if(state.view==="thesis"){thesisWidth=0;layoutThesisProse()}
  if(savedLive){
   const nextLive=$("monitoring-live-status");
   for(const d of nextLive?.querySelectorAll("details[data-session-detail]")||[]){

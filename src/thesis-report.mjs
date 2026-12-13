@@ -2043,3 +2043,51 @@ export function renderThesisReport(record,full=null,financial=null,financialPeri
  '<footer class="thesis-report-footer">IDEA LAB · MIDAS · Investigación histórica · Edición pública · No es asesoramiento financiero</footer></article>';
 }
 
+// Keep a long formula or identifier on the line the browser chose. If it
+// stretched the previous spaces past one em, end just that line naturally.
+// Read geometry first, then insert breaks backwards so offsets stay valid.
+export function fitTechnicalProse(root){
+ if(!root || !root.isConnected)return;
+ const reset=new Set();
+ for(const br of root.querySelectorAll("br.thesis-prose-wrap")){
+  reset.add(br.parentNode);
+  br.remove();
+ }
+ for(const p of reset)p.normalize();
+ if(window.matchMedia("print").matches)return;
+ const breaks=[],range=document.createRange();
+ for(const p of root.querySelectorAll("p:has(math,code,.math-value,.source-id),p.technical-note")){
+  if(!p.getClientRects().length || getComputedStyle(p).textAlign!=="justify")continue;
+  if(!p.matches(".technical-note,:has(math,code,.math-value)") &&
+     ![...p.querySelectorAll(".source-id")].some(id=>id.textContent.length>12))continue;
+  const limit=parseFloat(getComputedStyle(p).fontSize)*1.15;
+  let end=0,loose=false;
+  function observe(boxes,node,offset){
+   const box=boxes[0];
+   if(!box?.width)return;
+   if(box.left<end-1){
+    if(loose)breaks.push([node,offset]);
+    loose=false;
+   }else if(end && box.left-end>limit)loose=true;
+   end=boxes[boxes.length-1].right;
+   if(boxes.length>1)loose=false;
+  }
+  for(const node of p.childNodes){
+   if(node.nodeType===Node.TEXT_NODE){
+    for(const token of node.data.matchAll(/\S+/gu)){
+     range.setStart(node,token.index);
+     range.setEnd(node,token.index+token[0].length);
+     observe(range.getClientRects(),node,token.index);
+    }
+   }else if(node.nodeType===Node.ELEMENT_NODE){
+    if(node.matches(".source-links,.latex-equation")){end=0;loose=false;continue}
+    observe(node.getClientRects(),node,0);
+   }
+  }
+ }
+ for(const [node,offset] of breaks.reverse()){
+  const br=document.createElement("br");
+  br.className="thesis-prose-wrap";
+  (offset?node.splitText(offset):node).before(br);
+ }
+}

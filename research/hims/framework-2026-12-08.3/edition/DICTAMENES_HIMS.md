@@ -1,16 +1,16 @@
-# HIMS · dictámenes de la edición en LaTeX del 13 de diciembre de 2026
+# HIMS · dictámenes de la edición con párrafos justificados del 13 de diciembre de 2026
 
-El revisor independiente ratificó las cuatro puertas analíticas y emitió un nuevo dictamen G05 para el HTML y el PDF compuestos desde LaTeX.
+El revisor independiente ratificó las cuatro puertas analíticas y emitió un nuevo dictamen G05 para el HTML y el PDF con los párrafos justificados. Se conserva la composición en LaTeX.
 
 **Informe SHA-256** `c520a333ec66ae6aafb7f3306e13df146d93357207cfa04970d4f0d51b113e7b`
 
 **Registro SHA-256** `b17ce72738dd3fccf12dc615647c8cd0fa5108f83a105d3d382d3d1705e83a66`
 
-**Inventario SHA-256** `c23b6c92105b05b93be352dccc55012ebd67f93c02473c9eb993a1eb71042103`
+**Inventario SHA-256** `76eb14e1b7c6b57dab26d95d271185c94d49d95d726ce02a3971d8027d8168b8`
 
-**Página web SHA-256** `34981f772aa800cc2a8d5337a1c006bd2858176bb8d445ed8228a027a0d02c09`
+**Página web SHA-256** `bb6931b4f39243aca8e20f97d1b71824ca79e73ac7bfee159ff3acdfb03f932e`
 
-**PDF SHA-256** `10abc25f7e9ae880e56f26d232a0676e33e0509bc92ebc97501a5b215b4d23d2`
+**PDF SHA-256** `0adb12dbdafc221bab77ef33bbed83d8d02708b671881b9e4347f5986d35ce6d`
 
 ## G01 · Fuentes, cierres y procedencia
 
@@ -36,10 +36,10 @@ Importe, fecha y clasificación de pagos incrementales de Eucalyptus permanecen 
 
 Dos denominadores históricos positivos, normalización de G&A, contribución de Eucalyptus y disponibilidad de capital reducen la convicción en un valor puntual.
 
-## G05 · Fórmulas en LaTeX, web, PDF y acceso a evidencia
+## G05 · Justificación de párrafos, fórmulas, web, PDF y acceso a evidencia
 
-**Aprobada con reservas delimitadas.** El revisor comprobó 241 expresiones en LaTeX en prosa, fórmulas separadas y tablas, incluido el registro de fórmulas en las páginas 227–228. Cotejó la agrupación de las dos clases de acciones del EV histórico, los índices de flujo del DCF, las sustituciones porcentuales y las expresiones añadidas con las cifras del modelo. Ratificó las cuatro puertas previas y la correspondencia de las 10.083 posiciones numéricas. Verificó en WebKit y Chromium la lectura entre 320 y 1.365 px, las 263 páginas del PDF, los 113 destinos HTTPS comunes y los 75 selectores. Registró las ubicaciones de los 99 epígrafes, las 70 tablas y las 32 familias gráficas.
+**Aprobada con reservas delimitadas.** El revisor independiente de IA ratificó G01, G02, G03 y G04 en ese orden para la revisión 2026-12-13.4. Cotejó 152 archivos, las 86 fuentes y las 10.083 posiciones numéricas. El PDF coincide byte a byte con la versión investigada. Midió 99 renglones no finales de 27 párrafos de los trece capítulos con límites en x=36,75 y x=558,82 pt. En 1.2 la línea que termina en «la financiación.» acaba en x=386,005 pt antes de la fila separada de fuentes. Probó trece anchuras de 320 a 1.365 px en WebKit y Chromium y volvió a 320 px. Los cambios de anchura conservan texto, enlaces, 241 fórmulas visibles y 59 SVG. La muestra móvil de párrafos técnicos de 9.3, 9.5, 9.6 y 10.4 incluye los casos que presentaban huecos al justificar. En la muestra ampliada a 37 párrafos técnicos el mayor espacio fue 16,03 px. Comprobó la desactivación de saltos temporales en impresión, los 113 destinos HTTPS comunes al HTML y al PDF y los 75 selectores. Confirmó las ubicaciones de 99 epígrafes, 70 tablas y 32 familias gráficas del PDF de 263 páginas.
 
-Entre los anchos comprobados, una expresión larga de 9.9 usa su región de desplazamiento de 2 px en WebKit a 320 px.
+A 320 px en WebKit, una expresión larga de 9.9 utiliza una región enfocable de desplazamiento horizontal de 2 px.
 
 Tras el despliegue se cotejarán la navegación pública, la lectura móvil, el PDF y los archivos servidos de IDEA LAB.
