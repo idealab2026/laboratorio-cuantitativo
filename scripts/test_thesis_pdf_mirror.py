@@ -1,10 +1,16 @@
 """Content parity for the Chrome PDF made from the public web renderer."""
 import copy
+import html
 import importlib.util
 import json
+import os
 from pathlib import Path
+import re
+import shutil
+import subprocess
 import tempfile
 import unittest
+import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("build_thesis_pdfs", ROOT / "scripts/build_thesis_pdfs.py")
@@ -48,6 +54,119 @@ class WebMirrorTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "missing 1"):
             builder.verify_mirror_text(html, "√9")
 
+
+    def test_hims_pdf_justifies_prose_in_every_chapter(self):
+        # The reviewed edition has its own HTML/PDF. Testing the shared CSS
+        # alone missed a print override that left-aligned the entire book.
+        edition = ROOT / "research/hims/framework-2026-12-08.3/edition"
+        markup = (edition / "index.html").read_text(encoding="utf-8")
+        pdf = edition / "HIMS-portal-local.pdf"
+        boxes = subprocess.run(["pdftotext", "-bbox-layout", str(pdf), "-"],
+                               capture_output=True, check=True, timeout=60).stdout
+        # Match narrative text up to its first citation or other inline tag.
+        # Avoid using financial values, fixed page numbers or a line count.
+        paragraphs = {}
+        for chapter, section in re.findall(r'<section id="sub-(\d+)-\d+">(.*?)</section>', markup, re.S):
+            for body in re.findall(r"<p>(.*?)</p>", section, re.S):
+                text = builder.normalize_mirror_text(html.unescape(body.partition("<")[0]))
+                if len(text) > 90:
+                    paragraphs[text[:40]] = (int(chapter), text)
+        seen = set()
+        for number, page in enumerate(ET.fromstring(boxes).findall(".//{*}page"), 1):
+            width = float(page.get("width"))
+            lines = page.findall(".//{*}line")
+            words = [builder.normalize_mirror_text("".join(row.itertext())) for row in lines]
+            for i, first in enumerate(words):
+                match = paragraphs.get(first[:40])
+                if not match:
+                    continue
+                chapter, rest = match
+                left = float(lines[i].get("xMin"))
+                for j in range(i, len(lines) - 1):
+                    # Only measure a complete line followed by more of the
+                    # same paragraph. Exclude last lines and split PDF runs.
+                    if not rest.startswith(words[j] + words[j+1]) or not words[j+1]:
+                        break
+                    if abs(float(lines[j+1].get("xMin")) - left) > 1:
+                        break
+                    right = width - float(lines[j].get("xMax"))
+                    self.assertAlmostEqual(left, right, delta=2, msg=f"HIMS, chapter {chapter}, page {number}")
+                    seen.add(chapter)
+                    rest = rest[len(words[j]):]
+        self.assertEqual(seen, set(range(1, 14)))
+
+    def test_template_and_standalone_prose_on_screen_and_in_print(self):
+        # Resolve the cascade at both sides of the former mobile-only rule.
+        # This uses the same headless Chrome as the publication pipeline.
+        names = ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser")
+        chrome = os.getenv("MIDAS_PDF_BROWSER") or next(filter(None, map(shutil.which, names)), None)
+        self.assertTrue(chrome, "Set MIDAS_PDF_BROWSER to run the layout checks")
+        hims = (ROOT / "research/hims/framework-2026-12-08.3/edition/index.html").read_text(encoding="utf-8")
+        shared = builder.render_web_report_html(
+            "ADBE", ROOT / "data/public-theses.json", ROOT / "data/thesis-reports.json",
+            ROOT / "data/provisional-thesis-reports.json", ROOT / "data/financial-sankeys.json")
+        probe = """<!doctype html><html lang="es"><meta charset="utf-8">
+        <body class="midas-thesis-mode"><main id="app" class="shell">
+        <article class="thesis-report" data-thesis-framework="current">
+        <section class="thesis-report-section thesis-source-body" id="sub-1-1">
+        <p class="thesis-source-paragraph">Texto de muestra.</p>
+        <p class="thesis-source-paragraph">Texto con <code>FCF</code> y <math><mi>g</mi></math>.</p>
+        <p class="thesis-source-paragraph" id="technical" style="width:270px">Consulte la hoja <code
+           style="display:inline-block;width:240px">registro.csv</code> para el detalle.</p>
+        <p class="thesis-source-links source-links">Fuentes</p>
+        <ul class="thesis-equations"><li class="equation-line">Cálculo</li></ul>
+        </section></article></main>"""
+        # A long identifier must not stretch the three preceding words.
+        # Run the shared helper also embedded in the standalone edition.
+        helper = subprocess.run(
+            ["node", "--input-type=module", "-e",
+             "import {fitTechnicalProse} from './src/thesis-report.mjs'; console.log(fitTechnicalProse.toString())"],
+            cwd=ROOT, capture_output=True, check=True, text=True).stdout
+        probe += "<script>" + helper + "fitTechnicalProse(document.body);</script>"
+        frames = []
+        for source in (hims, shared):
+            style = source[source.index("<style>"):source.index("</style>") + len("</style>")]
+            fixture = html.escape(probe.replace("<body", style + "<body"))
+            for width in (320, 360, 390, 640, 641, 1365):
+                frames.append(f'<iframe width="{width}" srcdoc="{fixture}"></iframe>')
+        script = """<script>
+        window.onload = () => {
+          for (const frame of document.querySelectorAll('iframe')) {
+            const styles = sel => [...frame.contentDocument.querySelectorAll(sel)]
+                .map(el => frame.contentWindow.getComputedStyle(el));
+            const technical = frame.contentDocument.querySelector('#technical');
+            if (technical.querySelectorAll('br.thesis-prose-wrap').length !== 1) return;
+            const prose = styles('.thesis-source-paragraph');
+            if (prose.length !== 3 || prose.some(s => s.textAlign !== 'justify' || s.textAlignLast !== 'left')
+                || styles('.source-links,li').some(s => s.textAlign === 'justify')) return;
+          }
+          document.body.dataset.prose = 'verified';
+        };
+        </script>"""
+        with tempfile.TemporaryDirectory() as directory:
+            page = Path(directory) / "prose.html"
+            page.write_text("<!doctype html><meta charset=utf-8><body>" + "".join(frames) + script, encoding="utf-8")
+            flags = [chrome, "--headless", "--no-sandbox", "--disable-background-networking",
+                     "--disable-dev-shm-usage", "--user-data-dir=" + str(Path(directory) / "profile")]
+            output = subprocess.run([*flags, "--dump-dom", page.as_uri()],
+                                    capture_output=True, check=True, timeout=60).stdout
+            self.assertIn(b'data-prose="verified"', output.split(b"<iframe", 1)[0])
+
+            # Print a long paragraph with the real shared print CSS. Different
+            # installed fonts can change the wrapping, so measure the edges.
+            pdf = Path(directory) / "sample.pdf"
+            text = ("Este párrafo explica cómo se relacionan los ingresos, los costes y el flujo de caja. " * 7)
+            content = '<p class="thesis-source-paragraph">' + text + '</p>'
+            fixture = shared[:shared.index("<body")] + probe[probe.index("<body"):probe.index("<p ")]
+            page.write_text(fixture + content + "</section></article></main></body></html>", encoding="utf-8")
+            subprocess.run([*flags, "--no-pdf-header-footer", "--print-to-pdf=" + str(pdf), page.as_uri()],
+                           capture_output=True, check=True, timeout=60)
+            boxes = subprocess.run(["pdftotext", "-bbox-layout", str(pdf), "-"],
+                                   capture_output=True, check=True, timeout=60).stdout
+            lines = ET.fromstring(boxes).findall(".//{*}line")
+            edges = [float(row.get("xMax")) for row in lines[:-1]]
+            self.assertGreaterEqual(len(edges), 3)
+            self.assertLess(max(edges) - min(edges), 2)
 
     def test_adbe_research_can_change_without_fixed_fact_checks(self):
         reports = json.loads((ROOT / "data/thesis-reports.json").read_text())

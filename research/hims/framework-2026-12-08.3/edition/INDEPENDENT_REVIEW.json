@@ -6,12 +6,12 @@
   "source_sha256": "c520a333ec66ae6aafb7f3306e13df146d93357207cfa04970d4f0d51b113e7b",
   "numeric_registry_sha256": "b17ce72738dd3fccf12dc615647c8cd0fa5108f83a105d3d382d3d1705e83a66",
   "numeric_coverage_sha256": "91e36500e90342f918ce2a5bed432c44ba4bcbcd28873b9bde36b84d436e9ced",
-  "approval_asset_index_sha256": "c23b6c92105b05b93be352dccc55012ebd67f93c02473c9eb993a1eb71042103",
+  "approval_asset_index_sha256": "76eb14e1b7c6b57dab26d95d271185c94d49d95d726ce02a3971d8027d8168b8",
   "publication_scope": "HIMS",
   "report_author": "Analista de IDEA LAB",
   "model_manifest": {
     "path": "research/hims/framework-2026-12-08.3/edition/EDITION_FILES.json",
-    "sha256": "c23b6c92105b05b93be352dccc55012ebd67f93c02473c9eb993a1eb71042103"
+    "sha256": "76eb14e1b7c6b57dab26d95d271185c94d49d95d726ce02a3971d8027d8168b8"
   },
   "material_gaps": [],
   "section_layout": [
@@ -2182,7 +2182,7 @@
       "scope": "Fuentes, cierres y procedencia",
       "reviewed_at": "2026-12-12",
       "reviewed_source_sha256": "c520a333ec66ae6aafb7f3306e13df146d93357207cfa04970d4f0d51b113e7b",
-      "reviewed_asset_index_sha256": "c23b6c92105b05b93be352dccc55012ebd67f93c02473c9eb993a1eb71042103",
+      "reviewed_asset_index_sha256": "76eb14e1b7c6b57dab26d95d271185c94d49d95d726ce02a3971d8027d8168b8",
       "findings": "El revisor cotejó la disponibilidad de los documentos en el momento de cada observación. Confirmó el recuento FY2021 del 8-K anterior al cierre utilizado, los originales de ingresos y los cierres de mercado. Tras el delta editorial ratificó la procedencia para esta edición. La revisión independiente del 13 de diciembre ratificó el dictamen para la edición editorial tras cotejar su alcance. El revisor ratificó la puerta para el ajuste de lectura móvil después de cotejar las huellas y el delta editorial. El revisor ratificó la puerta para la edición en LaTeX tras cotejar el delta con las fuentes y cálculos ya revisados.",
       "reservations": [
         "Quedan delimitados el XML bruto del aviso Form 144, los perímetros de datos de terceros y las convenciones de rentabilidad archivada."
@@ -2192,7 +2192,8 @@
         "research/hims/framework-2026-12-08.3/edition/evidence/G04_CIERRES_COTEJADOS_2026-12-12.json",
         "research/hims/framework-2026-12-08.3/edition/evidence/G01_SEC_PROXY_RECONCILIATION_2026-12-09.json"
       ],
-      "ratified_at": "2026-12-13"
+      "ratified_at": "2026-12-13",
+      "ratified_layout_revision": "2026-12-13.4"
     },
     {
       "id": "G02",
@@ -2202,7 +2203,7 @@
       "scope": "Negocio, equipo directivo y competencia",
       "reviewed_at": "2026-12-12",
       "reviewed_source_sha256": "c520a333ec66ae6aafb7f3306e13df146d93357207cfa04970d4f0d51b113e7b",
-      "reviewed_asset_index_sha256": "c23b6c92105b05b93be352dccc55012ebd67f93c02473c9eb993a1eb71042103",
+      "reviewed_asset_index_sha256": "76eb14e1b7c6b57dab26d95d271185c94d49d95d726ce02a3971d8027d8168b8",
       "findings": "El revisor contrastó las correcciones de titularidad beneficiaria y voto de GoodRx, acciones y opciones de Doximity, y los alcances de remuneración y participaciones en DocMorris. Confirmó la cifra de elegibilidad del NHS y la continuidad de las conclusiones de negocio. La revisión independiente del 13 de diciembre ratificó el dictamen para la edición editorial tras cotejar su alcance. El revisor ratificó la puerta para el ajuste de lectura móvil después de cotejar las huellas y el delta editorial. El revisor ratificó la puerta para la edición en LaTeX tras cotejar el delta con las fuentes y cálculos ya revisados.",
       "reservations": [
         "Persisten los desgloses de rentabilidad, retención y contribución por oferta que las fuentes públicas dejan sin identificar."
@@ -2212,7 +2213,8 @@
         "research/hims/framework-2026-12-08.3/edition/evidence/G02_DIRECCION_Y_MARGEN_2026-12-12.json",
         "research/hims/framework-2026-12-08.3/edition/evidence/G01_OWNERSHIP_INCENTIVES_2026-12-09.json"
       ],
-      "ratified_at": "2026-12-13"
+      "ratified_at": "2026-12-13",
+      "ratified_layout_revision": "2026-12-13.4"
     },
     {
       "id": "G03",
@@ -2222,7 +2224,7 @@
       "scope": "Trazabilidad, supuestos y modelo",
       "reviewed_at": "2026-12-12",
       "reviewed_source_sha256": "c520a333ec66ae6aafb7f3306e13df146d93357207cfa04970d4f0d51b113e7b",
-      "reviewed_asset_index_sha256": "c23b6c92105b05b93be352dccc55012ebd67f93c02473c9eb993a1eb71042103",
+      "reviewed_asset_index_sha256": "76eb14e1b7c6b57dab26d95d271185c94d49d95d726ce02a3971d8027d8168b8",
       "findings": "El revisor comprobó 10.083 posiciones disjuntas, 6.316 vínculos numéricos y 86 fuentes por huella. Reejecutó 234 controles del modelo, 4.300 identidades mensuales y 357 puentes DCF, además de los supuestos y cálculos de operación. Confirmó los cierres al horizonte y el tratamiento del estrés de Eucalyptus. La revisión independiente del 13 de diciembre ratificó el dictamen para la edición editorial tras cotejar su alcance. El revisor ratificó la puerta para el ajuste de lectura móvil después de cotejar las huellas y el delta editorial. El revisor ratificó la puerta para la edición en LaTeX tras cotejar el delta con las fuentes y cálculos ya revisados.",
       "reservations": [
         "Importe, fecha y clasificación de pagos incrementales de Eucalyptus permanecen sujetos a escenarios. La disponibilidad de nueva financiación y refinanciación es condicional."
@@ -2233,7 +2235,8 @@
         "research/hims/framework-2026-12-08.3/edition/evidence/INDICE_TRAZABILIDAD.json",
         "research/hims/framework-2026-12-08.3/edition/evidence/G03_EUCALYPTUS_INCREMENTAL_CASH_2026-12-12.json"
       ],
-      "ratified_at": "2026-12-13"
+      "ratified_at": "2026-12-13",
+      "ratified_layout_revision": "2026-12-13.4"
     },
     {
       "id": "G04",
@@ -2243,7 +2246,7 @@
       "scope": "Prueba adversarial de la valoración",
       "reviewed_at": "2026-12-12",
       "reviewed_source_sha256": "c520a333ec66ae6aafb7f3306e13df146d93357207cfa04970d4f0d51b113e7b",
-      "reviewed_asset_index_sha256": "c23b6c92105b05b93be352dccc55012ebd67f93c02473c9eb993a1eb71042103",
+      "reviewed_asset_index_sha256": "76eb14e1b7c6b57dab26d95d271185c94d49d95d726ce02a3971d8027d8168b8",
       "findings": "El revisor reabrió 23 originales de ingresos, cotejó 20 horarios de publicación, 40 recuentos de acciones y 1.202 cierres comunes, y recalculó 147 identidades en la serie. Reejecutó la sensibilidad del ancla con los cierres posteriores a resultados. El puente EV/ventas distingue la reserva y los derechos una vez. La revisión independiente del 13 de diciembre ratificó el dictamen para la edición editorial tras cotejar su alcance. El revisor ratificó la puerta para el ajuste de lectura móvil después de cotejar las huellas y el delta editorial. El revisor ratificó la puerta para la edición en LaTeX tras cotejar el delta con las fuentes y cálculos ya revisados.",
       "reservations": [
         "Dos denominadores históricos positivos, normalización de G&A, contribución de Eucalyptus y disponibilidad de capital reducen la convicción en un valor puntual."
@@ -2253,20 +2256,21 @@
         "research/hims/framework-2026-12-08.3/edition/evidence/G04_SALES_MARKET_HISTORY_2026-12-11.json",
         "research/hims/framework-2026-12-08.3/edition/evidence/G04_SENSIBILIDAD_ANCLA_POSRESULTADOS_2026-12-12.json"
       ],
-      "ratified_at": "2026-12-13"
+      "ratified_at": "2026-12-13",
+      "ratified_layout_revision": "2026-12-13.4"
     },
     {
       "id": "G05",
       "status": "approved_with_exceptions",
       "author": "Analista de IDEA LAB",
       "reviewer": "Revisor independiente de IA",
-      "scope": "Fórmulas en LaTeX, paridad web y PDF, cobertura de plantilla y fuentes",
+      "scope": "Justificación de párrafos, fórmulas en LaTeX, paridad web y PDF, plantilla y fuentes",
       "reviewed_at": "2026-12-13",
       "reviewed_source_sha256": "c520a333ec66ae6aafb7f3306e13df146d93357207cfa04970d4f0d51b113e7b",
-      "reviewed_asset_index_sha256": "c23b6c92105b05b93be352dccc55012ebd67f93c02473c9eb993a1eb71042103",
-      "findings": "El revisor comprobó 241 expresiones en LaTeX en prosa, fórmulas separadas y tablas, incluido el registro de fórmulas en las páginas 227–228. Cotejó la agrupación de las dos clases de acciones del EV histórico, los índices de flujo del DCF, las sustituciones porcentuales y las expresiones añadidas con las cifras del modelo. Ratificó las cuatro puertas previas y la correspondencia de las 10.083 posiciones numéricas. Verificó en WebKit y Chromium la lectura entre 320 y 1.365 px, las 263 páginas del PDF, los 113 destinos HTTPS comunes y los 75 selectores. Registró las ubicaciones de los 99 epígrafes, las 70 tablas y las 32 familias gráficas.",
+      "reviewed_asset_index_sha256": "76eb14e1b7c6b57dab26d95d271185c94d49d95d726ce02a3971d8027d8168b8",
+      "findings": "El revisor independiente de IA ratificó G01, G02, G03 y G04 en ese orden para la revisión 2026-12-13.4. Cotejó 152 archivos, las 86 fuentes y las 10.083 posiciones numéricas. El PDF coincide byte a byte con la versión investigada. Midió 99 renglones no finales de 27 párrafos de los trece capítulos con límites en x=36,75 y x=558,82 pt. En 1.2 la línea que termina en «la financiación.» acaba en x=386,005 pt antes de la fila separada de fuentes. Probó trece anchuras de 320 a 1.365 px en WebKit y Chromium y volvió a 320 px. Los cambios de anchura conservan texto, enlaces, 241 fórmulas visibles y 59 SVG. La muestra móvil de párrafos técnicos de 9.3, 9.5, 9.6 y 10.4 incluye los casos que presentaban huecos al justificar. En la muestra ampliada a 37 párrafos técnicos el mayor espacio fue 16,03 px. Comprobó la desactivación de saltos temporales en impresión, los 113 destinos HTTPS comunes al HTML y al PDF y los 75 selectores. Confirmó las ubicaciones de 99 epígrafes, 70 tablas y 32 familias gráficas del PDF de 263 páginas.",
       "reservations": [
-        "Entre los anchos comprobados, una expresión larga de 9.9 usa su región de desplazamiento de 2 px en WebKit a 320 px.",
+        "A 320 px en WebKit, una expresión larga de 9.9 utiliza una región enfocable de desplazamiento horizontal de 2 px.",
         "Tras el despliegue se cotejarán la navegación pública, la lectura móvil, el PDF y los archivos servidos de IDEA LAB."
       ],
       "evidence": [
@@ -2278,5 +2282,5 @@
     }
   ],
   "editorial_revision": "2026-12-13",
-  "layout_revision": "2026-12-13.3"
+  "layout_revision": "2026-12-13.4"
 }

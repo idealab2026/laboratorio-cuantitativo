@@ -57,6 +57,8 @@ Tabla — Flujos del escenario central en millones de USD
 Fuentes — [Estados financieros del emisor][ESTADOS]
 ~~~
 
+Justificar los párrafos en móvil, escritorio y PDF. La última línea queda a la izquierda. Las fórmulas o referencias en línea conservan la alineación del párrafo. Las listas, los enlaces agrupados y las ecuaciones independientes se alinean a la izquierda. Comprobar que una fórmula o un identificador largo no deje huecos excesivos en la línea anterior al cambiar la anchura.
+
 El informe y su PDF se cotejan con la misma fuente de datos. Para los dos Sankey y las gráficas de 9.4 aplicar la referencia visual indicada en la sección 5 del [estándar editorial](THESIS_REPORT_STANDARD.md#5-presentación).
 
 ## C. Índice de fuentes
@@ -191,7 +193,7 @@ La ratificación debe ser secuencial y estar vinculada a contenido concreto. Un 
 | Trece capítulos y subepígrafes, orden y contenido | |
 | Marco común: dos Sankey, herramientas estratégicas, MOAT, alfa, dos gráficas de ventas LTM vs precio/múltiplos y su tabla de datos (9.4), tablas mínimas (incluidas las dos de dirección), gráficas, ubicación exacta, columnas, localizadores web/PDF, datos y excepciones autorizadas (`framework_coverage`) | |
 | Registro numérico y apariciones conciliados | |
-| Prosa justificada y legible en móvil y escritorio, referencias y cálculos separados | |
+| Prosa justificada en móvil, escritorio y PDF descargado, con la última línea libre. Comprobar ambos márgenes en los trece capítulos y distinguir las referencias y los cálculos separados | |
 | PDF completo revisado, títulos con sus tablas y figuras con sus pies, y paridad con web | |
 | Enlaces de fuentes y descargas | |
 | Fecha, reservas y estado visibles | |

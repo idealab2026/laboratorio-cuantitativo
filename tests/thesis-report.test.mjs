@@ -811,3 +811,9 @@ test("The current thesis template typesets LaTeX in prose, calculation blocks an
  assert.match(html,/<td>.*<mfrac>/);
  assert.throws(()=>renderCanonicalSource(fence+"latex\n\\frac{2}{3}",{ticker:"HIMS"},{editorial:true}),/Falta el cierre/);
 });
+
+test("HIMS and the current framework use the same local spacing adjustment", async () => {
+ const {fitTechnicalProse} = await import("../src/thesis-report.mjs");
+ const edition=readFileSync(new URL("../research/hims/framework-2026-12-08.3/edition/index.html",import.meta.url),"utf8");
+ assert.ok(edition.includes(fitTechnicalProse.toString()));
+});
