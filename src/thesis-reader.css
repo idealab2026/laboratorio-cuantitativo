@@ -160,6 +160,10 @@
 }
 
 /* Screen only · touch navigation */
+@media screen{
+ .thesis-report :is(#cash-94,#report-documents){scroll-margin-block-start:155px}
+ body.mr-ready>#report-documents,body.mr-ready #cash-94{scroll-margin-block-start:var(--mr-offset,55px)}
+}
 @media screen and (max-width:760px){
  .m94 .m94-fig .m94-scroll{direction:rtl;overscroll-behavior-inline:contain}
  .m94 .m94-fig svg{direction:ltr}

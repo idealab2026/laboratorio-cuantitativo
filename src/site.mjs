@@ -2847,6 +2847,17 @@ function render(){
   stopThesisReader=mountThesisReader($("app").querySelector(".thesis-report"));
   thesisWidth=0;
   layoutThesisProse();
+  // These two destinations are outside the chapter index and appear after fetch.
+  const hash=location.hash;
+  if(hash==="#cash-94"||hash==="#report-documents"){
+   const target=$(hash.slice(1));
+   if(target){
+    if(hash==="#report-documents")target.open=true;
+    requestAnimationFrame(()=>{
+     if(target.isConnected&&location.hash===hash)target.scrollIntoView({block:"start",behavior:"instant"});
+    });
+   }
+  }
  }
  if(savedLive){
   const nextLive=$("monitoring-live-status");
@@ -3334,7 +3345,9 @@ async function loadSecFilings(){
   const read=verifySecFilings(doc,state.universe);
   state.secRead=read;state.secCatalog=doc;state.secStatus=read.status==="verified_filings"?"ok":"not_collected";
  }catch(_error){state.secRead=null;state.secCatalog=null;state.secStatus="unavailable";}
- if(["theses","thesis"].includes(state.view)&&state.data)render();
+ // Only the catalogue renders secSourcePanel. Replacing the standalone
+ // article here discarded open disclosures, keyboard focus and reading position.
+ if(state.view==="theses"&&state.data)render();
 }
 async function loadOfficialYield(){
  try{
