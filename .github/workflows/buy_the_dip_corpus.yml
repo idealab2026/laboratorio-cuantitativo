@@ -31,6 +31,8 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-python@v5
         with:
@@ -75,6 +77,11 @@ jobs:
         run: |
           git add -- buy_the_dip_state
           if ! git diff --cached --quiet; then
-            git -c user.name='Idea Lab' -c user.email='350414243+idealab2026@users.noreply.github.com' commit -m 'Refresh Buy The Dip derived corpus'
+            # The preceding serialized review may have published after this
+            # push was queued. Rebase disjoint files only, failing on conflicts.
+            git config user.name 'Idea Lab'
+            git config user.email '350414243+idealab2026@users.noreply.github.com'
+            git commit -m 'Refresh Buy The Dip derived corpus'
+            git pull --rebase origin main
             git push
           fi
