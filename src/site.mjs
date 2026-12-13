@@ -1,6 +1,6 @@
 import {renderThesisLatex} from "./thesis-latex.mjs?v=8409af78cfed";
 import {LIVE_REFRESH_MS, readLiveAttempts, readOperationalClock, renderLiveSession, sessionToday} from "./live-session.mjs?v=8cb61ba27c9d";
-import {fitTechnicalProse,renderThesisReport,verifyFullReports,verifyProvisionalReports,renderThesisFramework,mountThesisMethod,renderThesisDownloads,updateValuationSearch,valuationExample,renderValuationReadout} from "./thesis-report.mjs?v=3926963c6500";
+import {fitTechnicalProse,renderThesisReport,verifyFullReports,verifyProvisionalReports,renderThesisFramework,mountThesisMethod,renderThesisDownloads,updateValuationSearch,valuationExample,renderValuationReadout} from "./thesis-report.mjs?v=7df4b7f2b6e7";
 import {verifyFinancialSankeys} from "./financial-sankey.mjs?v=8703c77268d8";
 import {verifyOriginalPaper} from "./original-paper.mjs?v=09d1682e1f33";
 import {algorithmIntroduction,algorithmTheory,paperLeaderboard,economicRecordFor} from "./algorithm-detail.mjs?v=bd00226de8e0";
@@ -2812,8 +2812,11 @@ function layoutThesisProse(){
  fitTechnicalProse(article);
 }
 window.addEventListener("resize",layoutThesisProse,{passive:true});
-let stopThesisMethod;
+import {mountThesisReader} from "./thesis-reader.mjs?v=801b755e124e";
+let stopThesisMethod,stopThesisReader;
 function render(){
+ stopThesisReader?.();
+ stopThesisReader=undefined;
  const home=state.view==="home";
  $("midas-home").hidden=!home;
  $("app").hidden=home;
@@ -2840,7 +2843,11 @@ function render(){
   const target=location.hash.slice(1);
   if(/^(?:valoracion|algoritmo|epigrafe-\d+-\d+)$/.test(target))requestAnimationFrame(()=>$(target)?.scrollIntoView());
  }
- if(state.view==="thesis"){thesisWidth=0;layoutThesisProse()}
+ if(state.view==="thesis"){
+  stopThesisReader=mountThesisReader($("app").querySelector(".thesis-report"));
+  thesisWidth=0;
+  layoutThesisProse();
+ }
  if(savedLive){
   const nextLive=$("monitoring-live-status");
   for(const d of nextLive?.querySelectorAll("details[data-session-detail]")||[]){
