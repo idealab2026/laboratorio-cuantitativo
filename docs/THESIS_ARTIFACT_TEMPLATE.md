@@ -193,7 +193,9 @@ La ratificación debe ser secuencial y estar vinculada a contenido concreto. Un 
 | Trece capítulos y subepígrafes, orden y contenido | |
 | Marco común: dos Sankey, herramientas estratégicas, MOAT, alfa, dos gráficas de ventas LTM vs precio/múltiplos y su tabla de datos (9.4), tablas mínimas (incluidas las dos de dirección), gráficas, ubicación exacta, columnas, localizadores web/PDF, datos y excepciones autorizadas (`framework_coverage`) | |
 | Registro numérico y apariciones conciliados | |
-| Prosa justificada en móvil, escritorio y PDF descargado, con la última línea libre. Comprobar ambos márgenes en los trece capítulos y distinguir las referencias y los cálculos separados | |
+| Prosa justificada en móvil, escritorio y PDF descargado, con la última línea libre. Comprobar ambos márgenes de cada una de las dos columnas en los trece capítulos impresos y en web de escritorio y distinguir las referencias y los cálculos separados | |
+| Los seis desarrollos PESTEL incluyen transmisión al negocio e indicadores de seguimiento tanto en web como en PDF | |
+| Prosa de los bloques de cálculo en dos columnas y LaTeX, tablas y figuras de ancho completo sin recortes | |
 | PDF completo revisado, títulos con sus tablas y figuras con sus pies, y paridad con web | |
 | Enlaces de fuentes y descargas | |
 | Fecha, reservas y estado visibles | |

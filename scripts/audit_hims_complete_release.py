@@ -18,6 +18,7 @@ EDITION = "research/hims/framework-2026-12-08.3/edition"
 INDEX = EDITION + "/EDITION_FILES.json"
 REVIEW = EDITION + "/INDEPENDENT_REVIEW.json"
 VERDICTS = EDITION + "/DICTAMENES_HIMS.md"
+PRINT_REVIEW = EDITION + "/PRINT_REVIEW.json"
 VERSION = "2026-12-12"
 URL = "https://idealab2026.github.io/laboratorio-cuantitativo/reports/HIMS"
 DOCUMENTS = {
@@ -65,7 +66,7 @@ def assets(root):
             name in ("index.html", "HIMS-portal-local.pdf") or name.startswith("evidence/")
             and PurePosixPath(name).suffix in {".json", ".csv", ".md", ".py", ".mjs", ".svg"}
         ), "Unapproved path in HIMS asset inventory: " + name)
-    return doc, {EDITION + "/" + name for name in files if name != DOCUMENTS["pdf"]} | {INDEX, REVIEW, VERDICTS}
+    return doc, {EDITION + "/" + name for name in files if name != DOCUMENTS["pdf"]} | {INDEX, REVIEW, VERDICTS, PRINT_REVIEW}
 
 def pointer(data, selector):
     for part in selector.split("/")[1:]:
@@ -81,13 +82,46 @@ def download_inventory(root):
     return json.loads(result.stdout)
 
 
-def private_pdf(root, directory):
-    """Check the actual approved download when available. CI prints a transient proof."""
-    edition = root / EDITION
-    expected = json_file(root / INDEX)["files"][DOCUMENTS["pdf"]]
+def reviewed_print(root):
+    """The screen master remains sealed. G05 binds its revised print derivative."""
+    from build_thesis_pdfs import reader_print_html
+
+    receipt = json_file(root / PRINT_REVIEW)
+    old = json_file(root / INDEX)["files"][DOCUMENTS["pdf"]]
+    require(receipt["schema"] == "midas_thesis_print_v1" and receipt["ticker"] == "HIMS"
+            and receipt["gate"] == "G05" and receipt["status"] in {"approved", "approved_with_exceptions"}
+            and receipt["independent_review_sha256"] != receipt["pdf"]["sha256"]
+            and re.fullmatch(r"[a-f0-9]{64}", receipt["independent_review_sha256"]),
+            "Missing G05 decision for the current print layout")
+    master = (root / EDITION / DOCUMENTS["html"]).read_text(encoding="utf-8")
+    require(receipt["base_inventory_sha256"] == digest(root / INDEX)
+            and receipt["previous_pdf_sha256"] == old["sha256"]
+            and receipt["print_html_sha256"] == hashlib.sha256(reader_print_html(root, master).encode()).hexdigest(),
+            "Print source or reader no longer matches the reviewed layout")
+    expected = receipt["pdf"]
     record = download_inventory(root)["HIMS"]["pdf"]
     require(all(record.get(k) == expected[k] for k in ("bytes", "sha256")),
             "HIMS Drive receipt does not identify the independently reviewed PDF")
+    require(receipt["columns"] == 2 and receipt["pestel"] == 6 and expected["pages"] > 0,
+            "Incomplete print coverage")
+    coverage = json_file(root / REVIEW)["framework_coverage"]
+    subs = {"sub-%d-%d" % (i, j) for i, section in enumerate(coverage["sections"], 1)
+            for j in range(1, len(coverage["subsections"][section])+1)}
+    require(len(subs) == 99 and set(receipt["subsections"]) == subs
+            and all(1 <= n <= expected["pages"] for n in receipt["subsections"].values()),
+            "Missing print destinations")
+    for group in ("charts", "tables"):
+        require({item["id"] for item in coverage[group]} == set(receipt[group])
+                and all(1 <= n <= expected["pages"] for n in receipt[group].values()),
+                "Unverified print locations for " + group)
+    return receipt
+
+
+def private_pdf(root, directory):
+    """Use the verified download locally and print a fresh, disposable proof in CI."""
+    from build_thesis_pdfs import print_standalone_thesis
+    edition = root / EDITION
+    expected = reviewed_print(root)["pdf"]
     require(not (edition / DOCUMENTS["pdf"]).exists(), "Do not put the private download in the repository")
     supplied = os.environ.get("MIDAS_HIMS_PRIVATE_PDF")
     if supplied:
@@ -95,17 +129,36 @@ def private_pdf(root, directory):
         require(pdf.is_file() and pdf.stat().st_size == expected["bytes"] and digest(pdf) == expected["sha256"],
                 "HIMS local PDF differs from the reviewed private edition")
         return pdf
-    browser = os.environ.get("MIDAS_PDF_BROWSER") or next(
-        (shutil.which(name) for name in ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser")
-         if shutil.which(name)), None)
-    require(browser, "HIMS print check requires a Chromium browser or a verified local PDF")
-    proof = directory / "proof.pdf"
-    subprocess.run([browser, "--headless", "--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage",
-                    "--disable-background-networking", "--no-pdf-header-footer", "--print-to-pdf-no-header",
-                    "--user-data-dir=" + str(directory / "profile"), "--print-to-pdf=" + str(proof),
-                    (edition / "index.html").resolve().as_uri()], check=True, timeout=160, capture_output=True)
-    require(proof.is_file() and proof.stat().st_size > 8000, "HIMS print proof missing")
-    return proof
+    return print_standalone_thesis(root, edition / DOCUMENTS["html"], directory / "proof.pdf")
+
+
+def verify_pestel(root, pdf):
+    """Check all six explanations, not just titles or isolated keywords."""
+    import unicodedata
+    def compact(value):
+        return re.sub(r"[\s\u00ad‐‑-]", "", unicodedata.normalize("NFKC", value).casefold())
+
+    command = "import {explanations} from './src/thesis-reader.mjs'; console.log(JSON.stringify(explanations))"
+    notes = json.loads(subprocess.run(["node", "--input-type=module", "-e", command],
+                                      cwd=root, check=True, text=True, capture_output=True).stdout)
+    if shutil.which("pdftotext"):
+        raw = subprocess.run(["pdftotext", "-raw", str(pdf), "-"], check=True,
+                             text=True, capture_output=True).stdout
+    else:
+        from pypdf import PdfReader
+        raw = "\n".join(p.extract_text() for p in PdfReader(pdf).pages)
+    text = compact(raw)
+    require(len(notes) == 6 and len({n[0] for n in notes}) == 6
+            and text.count(compact("Guía de lectura")) == 6
+            and compact("Solo en la web") not in text, "Missing shared PESTEL reading notes")
+    position = 0
+    for i, (title, mechanism, impact, indicator, *_) in enumerate(notes, 1):
+        for phrase in (f"3.{i}. PESTEL", title, mechanism, impact, "Qué vigilar", indicator):
+            key = compact(phrase)
+            start = text.find(key, position)
+            require(key and start >= 0, f"Missing or incomplete PESTEL discussion in 3.{i}")
+            position = start + len(key)
+
 
 
 def delivery(root, dist, catalogue, index):
@@ -150,7 +203,7 @@ def delivery(root, dist, catalogue, index):
             "html_sha256": digest(article), "reviewed_html_sha256": digest(root / EDITION / "index.html"),
             "navigation_sha256": hashlib.sha256(insertion).hexdigest(),
             "reader_sha256": reader,
-            "delivery_change": "Screen navigation, two-column layout and a PESTEL reading guide. The underlying reviewed document and private PDF remain intact."}
+            "delivery_change": "Shared two-column web and print reading guide with six expanded PESTEL sections. The underlying analytical edition is unchanged."}
 
 
 
@@ -263,6 +316,7 @@ def validate(root, catalogue):
 
     with tempfile.TemporaryDirectory(prefix="midas-private-proof-") as directory:
         pdf = private_pdf(root, Path(directory))
+        verify_pestel(root, pdf)
         if shutil.which("pdftotext"):
             pdf_text = subprocess.run(["pdftotext", "-layout", str(pdf), "-"], check=True,
                                       capture_output=True, text=True).stdout
@@ -281,7 +335,7 @@ def validate(root, catalogue):
             "HIMS PDF content or privacy check failed")
     require(not PRIVATE.search(pdf_links) and not contains_private_term(pdf_links, terms),
             "HIMS PDF link privacy check failed")
-    for name in (REVIEW, VERDICTS):
+    for name in (REVIEW, VERDICTS, PRINT_REVIEW):
         text = (root / name).read_text(encoding="utf-8")
         require(not PRIVATE.search(text) and not contains_private_term(text, terms),
                 "Private content in HIMS independent review")
@@ -301,15 +355,24 @@ def package(root, dist):
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(src, dst)
         require(digest(dst) == index["files"][name]["sha256"], "Packaged HIMS checksum mismatch")
-    public = dict(review, released_artifact={
+    printed = reviewed_print(root)
+    public = dict(review, print_review=printed, released_artifact={
         "publication_status": "five_independent_gates",
         "html": URL + "/index.html",
         **delivery(root, dist, catalogue, index),
         "registry": URL + "/" + DOCUMENTS["numeric_registry"],
         "asset_index": URL + "/EDITION_FILES.json",
         "evidence_index": URL + "/" + DOCUMENTS["evidence_index"],
-        "pdf_sha256": index["files"][DOCUMENTS["pdf"]]["sha256"],
+        "pdf_sha256": printed["pdf"]["sha256"],
+        "pdf_pages": printed["pdf"]["pages"],
+        "print_receipt_sha256": digest(root / PRINT_REVIEW),
     })
+    # Only update the page references of the delivered copy. Never edit
+    # the historical reviewer record or its sealed base inventory.
+    for group in ("charts", "tables"):
+        for item in public["framework_coverage"][group]:
+            number = printed[group][item["id"]]
+            item["pdf_locator"] = "Página " + str(number) + " · " + item["pdf_locator"].split(" · ", 1)[-1]
     write_json(reports / "HIMS-approval.json", public)
     shutil.copyfile(root / INDEX, reports / "HIMS/EDITION_FILES.json")
     shutil.copyfile(root / VERDICTS, reports / "HIMS/DICTAMENES_HIMS.md")

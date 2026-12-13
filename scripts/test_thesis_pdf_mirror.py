@@ -66,37 +66,51 @@ class WebMirrorTests(unittest.TestCase):
         pdf = private_pdf(ROOT, Path(scratch.name))
         boxes = subprocess.run(["pdftotext", "-bbox-layout", str(pdf), "-"],
                                capture_output=True, check=True, timeout=60).stdout
-        # Match narrative text up to its first citation or other inline tag.
-        # Avoid using financial values, fixed page numbers or a line count.
+        # Select non-final lines of the same prose paragraph in both
+        # columns. The gutter and outer margins are defined on A4 in mm.
+        def compact(value):
+            return builder.normalize_mirror_text(value).replace("-", "")
+
         paragraphs = {}
         for chapter, section in re.findall(r'<section id="sub-(\d+)-\d+">(.*?)</section>', markup, re.S):
-            for body in re.findall(r"<p>(.*?)</p>", section, re.S):
-                text = builder.normalize_mirror_text(html.unescape(body.partition("<")[0]))
-                if len(text) > 90:
-                    paragraphs[text[:40]] = (int(chapter), text)
+            for body in re.findall(r'<p(?: class="technical-note")?>(.*?)</p>', section, re.S):
+                if "<math" not in body:
+                    text = compact(html.unescape(body.partition("<")[0]))
+                    if len(text) > 90:
+                        paragraphs[text] = int(chapter)
+        mm = 72 / 25.4
         seen = set()
         for number, page in enumerate(ET.fromstring(boxes).findall(".//{*}page"), 1):
             width = float(page.get("width"))
             lines = page.findall(".//{*}line")
-            words = [builder.normalize_mirror_text("".join(row.itertext())) for row in lines]
-            for i, first in enumerate(words):
-                match = paragraphs.get(first[:40])
-                if not match:
+            words = [compact("".join(row.itertext())) for row in lines]
+            for row, nxt, first, second in zip(lines, lines[1:], words, words[1:]):
+                left = float(row.get("xMin"))
+                if len(first) < 18 or len(second) < 3 or abs(left-float(nxt.get("xMin"))) > 1:
                     continue
-                chapter, rest = match
-                left = float(lines[i].get("xMin"))
-                for j in range(i, len(lines) - 1):
-                    # Only measure a complete line followed by more of the
-                    # same paragraph. Exclude last lines and split PDF runs.
-                    if not rest.startswith(words[j] + words[j+1]) or not words[j+1]:
-                        break
-                    if abs(float(lines[j+1].get("xMin")) - left) > 1:
-                        break
-                    right = width - float(lines[j].get("xMax"))
-                    self.assertAlmostEqual(left, right, delta=2, msg=f"HIMS, chapter {chapter}, page {number}")
-                    seen.add(chapter)
-                    rest = rest[len(words[j]):]
-        self.assertEqual(seen, set(range(1, 14)))
+                column = int(left >= width / 2)
+                start = width / 2 + 3 * mm if column else 13 * mm
+                if abs(left-start) > 1.5:
+                    continue
+                chapter = next((c for body, c in paragraphs.items() if first+second in body), None)
+                if chapter is None:
+                    continue
+                end = width - 13 * mm if column else width / 2 - 3 * mm
+                self.assertAlmostEqual(float(row.get("xMax")), end, delta=2,
+                                       msg=f"HIMS, chapter {chapter}, column {column+1}, page {number}")
+                seen.add((chapter, column))
+        self.assertEqual(seen, {(i, j) for i in range(1, 14) for j in (0, 1)})
+        from audit_hims_complete_release import verify_pestel
+        verify_pestel(ROOT, pdf)
+
+    def test_running_page_number_is_not_a_substitute_for_article_text(self):
+        article = "<p>Una empresa con ventas recurrentes.</p>"
+        raw = "Una empresa con\fMIDAS·2/4\nventas recurrentes."
+        self.assertEqual(builder.verify_mirror_text(article, raw), 1)
+        with self.assertRaisesRegex(RuntimeError, "missing 1"):
+            builder.verify_mirror_text(article, raw.replace("ventas", "compras"))
+
+
 
     def test_template_and_standalone_prose_on_screen_and_in_print(self):
         # Resolve the cascade at both sides of the former mobile-only rule.
@@ -161,15 +175,30 @@ class WebMirrorTests(unittest.TestCase):
             text = ("Este párrafo explica cómo se relacionan los ingresos, los costes y el flujo de caja. " * 7)
             content = '<p class="thesis-source-paragraph">' + text + '</p>'
             fixture = shared[:shared.index("<body")] + probe[probe.index("<body"):probe.index("<p ")]
-            page.write_text(fixture + content + "</section></article></main></body></html>", encoding="utf-8")
+            # Render the same component used by a future framework report,
+            # including prose before a wide item and inside a calculation.
+            fixture += content + '<div class="calculation-block">' + content + '</div>'
+            fixture += '</section></article></main></body></html>'
+            page.write_text(builder.reader_print_html(ROOT, fixture), encoding="utf-8")
             subprocess.run([*flags, "--no-pdf-header-footer", "--print-to-pdf=" + str(pdf), page.as_uri()],
                            capture_output=True, check=True, timeout=60)
             boxes = subprocess.run(["pdftotext", "-bbox-layout", str(pdf), "-"],
                                    capture_output=True, check=True, timeout=60).stdout
-            lines = ET.fromstring(boxes).findall(".//{*}line")
-            edges = [float(row.get("xMax")) for row in lines[:-1]]
-            self.assertGreaterEqual(len(edges), 3)
-            self.assertLess(max(edges) - min(edges), 2)
+            printed = ET.fromstring(boxes).find(".//{*}page")
+            width = float(printed.get("width"))
+            lines = [row for row in printed.findall(".//{*}line")
+                     if float(row.get("yMin")) < float(printed.get("height"))-42]
+            for col in (0, 1):
+                group = [line for line in lines if int(float(line.get("xMin")) > width/2) == col]
+                self.assertGreaterEqual(len(group), 6)
+                left = [float(line.get("xMin")) for line in group]
+                self.assertLess(max(left)-min(left), 2)
+                edges = [float(line.get("xMax")) for line in group]
+                self.assertLessEqual(sum(max(edges)-x > 2 for x in edges), 2)
+                if col == 0:
+                    self.assertLess(max(edges), width/2-5)
+                else:
+                    self.assertGreater(max(edges), width-70)
 
     def test_adbe_research_can_change_without_fixed_fact_checks(self):
         reports = json.loads((ROOT / "data/thesis-reports.json").read_text())

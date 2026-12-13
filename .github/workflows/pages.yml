@@ -213,7 +213,7 @@ jobs:
           GITHUB_SHA="$(git rev-parse HEAD)" GH_TOKEN="${{ github.token }}" python3 scripts/build_execution_history.py --output dist/data/execution-history.json
           python3 scripts/build_execution_history.py --validate dist/data/execution-history.json
           test -s dist/data/execution-history.json
-          python3 scripts/build_thesis_pdfs.py --theses dist/data/public-theses.json --reports dist/data/thesis-reports.json --provisional dist/data/provisional-thesis-reports.json --financial dist/data/financial-sankeys.json --output dist/reports
+          python3 scripts/build_thesis_pdfs.py --historical-hims-preview --theses dist/data/public-theses.json --reports dist/data/thesis-reports.json --provisional dist/data/provisional-thesis-reports.json --financial dist/data/financial-sankeys.json --output dist/reports
           test -s dist/src/thesis-reader.css
           test -s dist/src/thesis-reader.mjs
           test "$(find dist -type f | wc -l)" -eq 99
