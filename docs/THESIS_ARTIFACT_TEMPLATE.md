@@ -1,6 +1,6 @@
 # MIDAS · plantilla de evidencia y control de tesis
 
-Versión: 2026-12-08. Usar con el protocolo y el estándar editorial institucional. La plantilla especifica información necesaria; rellenar casillas no acredita aprobación. Las tablas públicas de cifras, fuentes y cálculos deben ser legibles dentro del informe o su modelo público vinculado. Actas, logs y exploraciones descartadas permanecen en el archivo de trabajo.
+Versión metodológica 2026-12-13.3. Contrato de archivo compatible con 2026-12-08. Usar con el protocolo y el estándar editorial institucional. La plantilla especifica información necesaria; rellenar casillas no acredita aprobación. Las tablas públicas de cifras, fuentes y cálculos deben ser legibles dentro del informe o su modelo público vinculado. Actas, logs y exploraciones descartadas permanecen en el archivo de trabajo.
 
 ## A. Identidad y versión
 
@@ -250,3 +250,22 @@ En el bloque de G05 de caja, además de las siete referencias, registrar estos c
 | reconciliation | Precio anterior y fecha, revisión, variación, explicación, reservas, decisión de promoción, ubicaciones exactas en web, PDF y Excel |
 
 El estado de cada puerta se vincula al contenido por huella y emisor. G03 y G04 deben volver a revisarse cuando el mecanismo de selección cambie.
+
+## Plantilla 2026-12-13.3 · Trazabilidad de las operaciones
+
+Una fila por evento, hipótesis material o ensayo. Conservar identificador y periodo hasta el resultado. Declarar moneda, unidad y fecha de publicación en cada serie.
+
+| Registro | Campos obligatorios |
+|---|---|
+| G01 · Fuente | Emisor, versión, hora, localizador, perímetro, definición, fecha de primera divulgación, cierre posterior y comparativo posterior |
+| G02 · Ejecución | Rango inicial y actualizaciones, centro, extremos, realizado, tres desviaciones, plan plurianual, explicación contrastada, sesgo y límites |
+| G02 · Operación | KPI específico, datos orgánicos y adquiridos, puente precio y volumen, margen, causa, duración, caja y evidencia que lo invalidaría |
+| G03 · Hipótesis | Fuente → driver → año → escenario → fórmula → celda → valoración, motivo y diferencia respecto al rango de dirección |
+| G03 · Salida | Cuatro casos, curva de reinversión, pares, tasa, crecimiento y retorno marginal, puente de financiación, dilución y contraste DCF |
+| G04 · Rival | Retirada de mejora o capital, sensibilidad, caja mínima y límite de continuidad, riesgo contado una sola vez, conclusión |
+| G05 · Control | Modelo y libro, cambio de guía, KPI y coste frente a control inerte de objetivo previo, resultado antes y después, versión y hashes |
+| G05 · Entrega | Anclas y páginas de cada fila del catálogo, recibo privado, prueba anónima, fuente pública, versión en seguimiento y verificación real |
+
+Libro de cálculo. Mantener las fórmulas del original en sus hojas. En la ampliación operativa separar evidencia, entradas editables, proyecciones, liquidez, transición, sensibilidad, conciliación y controles. E67 y F39 contienen el resultado específico del accionista. K39 aplica la misma raíz a cinco años que el original. Informar por separado el rendimiento por fechas. Adaptar los factores de empresa sin copiar el crecimiento, tasa, márgenes o financiación de HIMS.
+
+Antes de entregar, bajar el límite de emisión hasta agotar al menos un caso y repetir sin acceso al capital requerido. Si la empresa no alcanza el mínimo de liquidez dentro de las condiciones simuladas, mostrar «Sin fondos» en el precio de continuidad y en todos sus resultados dependientes, incluidos escenarios, CAGR y entradas. Conservar visible el déficit y la comparación nativa. Una recuperación en reestructuración requiere un modelo propio. Comprobar el tipo de cada resultado tras regenerar la caché del libro. Las marcas N/M y N/D son texto.

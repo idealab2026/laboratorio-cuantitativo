@@ -1,3 +1,6 @@
+import {series94} from "../src/thesis-cash.mjs";
+import {himsCases} from "../src/thesis-choice.mjs";
+const priorPaths = himsCases(series94.HIMS.rows,series94.HIMS.operating.options);
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
@@ -26,14 +29,18 @@ test("The three paths reconcile to the independently reviewed price, dates, DCF 
   const legacy=reviewed.valuation[key+"Target"];
   close(num(equity[8]),legacy,.00000051);
   close(100*((legacy/14.87)**(365.25/1853)-1),reviewed.valuation[key+"Cagr"]);
-  close(x.flow,num(equity[1]),.00000051);
+  const former=priorPaths.find(z=>z.key===key);
+  close(former.flow,num(equity[1]),.00000051);
   const updated={bear:.8998170170356976,base:5.823171104136107,bull:23.88056644100114};
-  close(x.exit,updated[key]);
+  close(former.price,updated[key]);
+  close(x.exit,{bear:2.0718892805778655,base:13.8693956555783,bull:51.217068913893165}[key]);
+  close(x.enterprise,x.near+x.far);
+  close(x.c.dcf,{bear:2.419455886214098,base:14.412529975717527,bull:50.050593}[key],.001);
   close(x.cagr,100*((x.exit/14.87)**(365.25/1853)-1));
-  close(x.enterprise,x.recurrent/.12);
+  close(former.ev,former.recurrent/.12);
   close(x.enterprise,x.flow*x.multiple);
-  close(x.recurrent,x.flow+x.working-5);
-  close(x.c.dcf,num(dcf.at(-1)),.00000051);
+  close(former.recurrent,former.flow+former.working-5);
+  close({bear:.655898,base:8.610842,bull:35.344837}[key],num(dcf.at(-1)),.00000051);
   assert.equal(x.path.length,6);
   close(x.economic,x.flow-x.expansion);
   close(x.economic,x.ebit-x.tax+x.c.da-x.sales*x.c.capex-x.stock-x.working);
@@ -53,13 +60,13 @@ test("The multiple, financing, options and convertible are applied once, after s
  const [lo,mid,hi]=["bear","base","bull"].map(k=>thesisScenario(k));
  assert.equal(lo.c.options,0);
  assert.equal(mid.premium,0);
- close(hi.premium,0);
- close(mid.claims,-1162.923070531443+1.640075*2.43+2.08564*5.01);
- close(mid.c.options,1.640075+2.08564);
+ close(hi.premium,hi.exit*402.5*33.859/1000-402.5);
+ close(mid.claims,48.85241120319+1.640075*2.43+2.08564*5.01+4.001*6.21);
+ close(mid.c.options,7.726715);
  close(hi.c.options,7.726715);
- assert.ok(hi.exit<402.5/(402.5*33.859/1000));
- for(const x of [lo,mid])close(x.enterprise,x.c.anchor*x.c.persistence*x.economic);
- for(const x of [lo,mid,hi])close(x.multiple,x.recurrent/.12/x.flow);
+ assert.ok(hi.exit>402.5/(402.5*33.859/1000));
+ for(const x of priorPaths)close(x.ev,x.e.mean*x.persistence*x.economic);
+ for(const x of [lo,mid,hi,thesisScenario("plan")])close(x.multiple,(x.near+x.far)/x.flow);
  assert.notEqual(hi.multiple,mid.multiple);
  assert.equal(valuationExample().exit,mid.exit);
  assert.throws(()=>thesisScenario("typo"));
@@ -101,19 +108,19 @@ test("Each epigraph routes to documented drivers or a control. HIMS cost lines d
  assert.deepEqual(sectionChannels["9.4"],["x"]);
  assert.deepEqual(sectionChannels["8.1"],["v"]);
  assert.deepEqual(sectionChannels["13.4"],[]);
- for(const [key,expected] of [["base",8],["bear",4],["bull",13]]){
+ for(const [key,expected] of [["base",8.4],["bear",4.484287767315942],["bull",14],["plan",14.686030769230773]]){
   const m=thesisScenario(key),d=assumptionBridge(m);
   close(d.currentMargin+d.rows.reduce((s,r)=>s+r.points,0),expected);
   close(m.c.margin*100,expected);
   close(m.c.sales*(1+d.growth)**5,m.sales);
-  close(m.raw,m.c.anchor*m.c.persistence*m.economic/m.flow);
+  close(m.raw,(m.near+m.far)/m.flow);
  }
  const d=assumptionBridge(thesisScenario());
  close(d.currentMargin,-66.146/890.373*100);
- close(d.rows[4].points,151.482/890.373*100-7.5);
- close(d.weight,.61658603871,1e-8);
- close(d.stress,.03883042,1e-7);
- close(d.stressFlow,27.87542644,1e-6);
+ close(d.rows[4].points,151.482/890.373*100-8.8);
+ close(d.weight,(151.482/890.373*100-8.8)/(8.4-d.currentMargin));
+ close(d.stress,.084+.088-272.724/2347.637);
+ close(d.stressFlow,243.2859445361338+6503.147846268896*(d.stress-.084)*.75);
 });
 
 test("Pages includes the same versioned notebook reader in the portal and the HIMS delivery",()=>{

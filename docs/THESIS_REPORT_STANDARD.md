@@ -1,6 +1,29 @@
 # MIDAS · estructura fija y evidencia del informe público
 
-Versión: 2026-12-08. Se aplica a todas las tesis de empresas, completas o parciales, y a sus representaciones web y PDF. La profundidad depende del negocio y la evidencia; los capítulos y su orden permanecen fijos.
+Versión metodológica 2026-12-13.3. Contrato de archivo compatible con 2026-12-08. Se aplica a todas las tesis de empresas, completas o parciales, y a sus representaciones web y PDF. La profundidad depende del negocio y la evidencia; los capítulos y su orden permanecen fijos.
+
+## Método 2026-12-13.3 · Aplicación inicial a HIMS
+
+La edición 9.4.3 mantiene los trece capítulos, sus 99 epígrafes, los dos Sankey y el catálogo previo. Revisa solo HIMS. Las otras siete valoraciones completas conservan la edición de selección 2026-12-13.2. El historial de versiones y los cálculos sustituidos son evidencia de conciliación. El resultado vigente debe estar identificado antes de cualquier cifra anterior. No trasladar aprobaciones entre versiones.
+
+### Ampliación obligatoria del catálogo
+
+- **9.4 · Gráfica · Clientes, ventas, beneficio bruto y precio** (`operating_scale`). Índice común por trimestre. Adaptar unidad operativa al sector. Fechar el primer dato homogéneo y separar series reexpresadas.
+- **9.4 · Gráfica · Del beneficio bruto a la caja económica** (`operating_conversion`). Margen sobre ventas LTM. Mostrar EBIT, FCF normalizado y económico junto al bruto con signo y política de reinversión.
+- **9.4 · Gráfica · Precio pagado por la actividad** (`operating_market`). Múltiplos simultáneos. Contrastar EV por ventas y bruto frente a capitalización por ventas o equivalentes sectoriales.
+- **6.6 · Tabla · Ejecución de ingresos** (`credibility_sales`). Publicado · Ejercicio · Mín. · Centro · Máx. · Real · Δ mín. · Δ centro · Δ máx.. Guía inicial, revisiones y cierre. Documentar adquisiciones, cambios de definición y explicación verificable.
+- **6.6 · Tabla · Ejecución de rentabilidad** (`credibility_profit`). Publicado · Ejercicio · Mín. · Centro · Máx. · Real · Δ mín. · Δ centro · Δ máx.. Separar indicador ajustado y contabilizado. Medir errores con signo y sesgo, sin probabilidades.
+- **9.1 · Tabla · Credibilidad y presupuesto** (`guide_link`). Ventas 4T · Aj. 4T · Ventas FY · Aj. FY. Adaptar trimestre o periodo. Conciliar previsión reciente, histórico, metas de largo plazo y desviaciones.
+- **9.2 · Tabla · Factores comerciales** (`operating_path`). Caso · Año · Media · Ventas · Δ ventas. Unidades operativas, volumen, precio, mezcla y perímetro. Adaptar al negocio.
+- **9.2 · Tabla · Costes y persistencia** (`margin_drivers`). Caso · Año · Bruto · EBIT. Identificar costes por función, temporalidad, evidencia rival y palanca cuantitativa.
+- **9.2 · Tabla · Del resultado ajustado al operativo** (`earnings_bridge`). Caso · Año · Ajustado · Acciones · Otros · EBITDA · D&A · EBIT · NOPAT. Separar ajustes excepcionales y desembolsos de remuneración.
+- **9.3 · Tabla · Calendario de tesorería y dilución** (`funding_path`). Caso · Año · Pagos · Emisión · Liquidez. Ensayar ruptura intermedia, límites finitos, precio de emisión y derechos.
+- **9.4 · Tabla · Histórico operativo trimestral** (`operating_kpis`). Periodo · Cierre · Ventas · Bruto · Captación · Dato posterior. Usuarios activos o unidad equivalente, ARPU, adquisición, retención y bajas. Explicar ausencias.
+- **9.4 · Tabla · Fundamentales y precio tras resultados** (`operating_ltm`). Periodo · Bruto · EBIT · FCF norm. · FCFF econ. · Acc. M · Capitaliz.. Precio tras publicación y múltiplos de idéntica fecha con deuda y acciones conocidas.
+- **9.4 · Tabla · Reinversión y duración** (`terminal_evidence`). Caso · Capital · R · g final · FCF norm. · EV / N. Histórico y pares admisibles, transición, tasa, rentas defendibles y riesgos sin duplicar.
+- **9.4 · Tabla · Transición de crecimiento** (`terminal_path`). Caso · Año · Ventas · NOPAT · Reinv. · FCFF. Convergencia por escenario y rendimiento incremental contrastado.
+- **9.5 · Tabla · Atribución de cambios de valor** (`value_bridge`). Paso · Cambio. Pasos ordenados de ventas, margen, caja, financiación y múltiplo. En alta nueva comparar sensibilidad definida.
+- **9.7 · Tabla · Cumplimiento del plan estratégico de la dirección** (`plan_test`). Caso · Ventas · EBIT · Ajustado · FCFF. Resolver los requisitos económicos de las metas sin asignar un peso al cuarto caso. Acotar si faltan metas.
 
 ## Historial del marco · 13 de diciembre de 2026
 
@@ -18,9 +41,9 @@ La edición 2026-12-13.2 conserva los trece capítulos y las dos gráficas inici
 
 Las veinte fichas de seguimiento tienen archivo documental. Recibirán el modelo de valoración cuando exista una tesis completa. La web muestra el inventario bajo la portada y ofrece acceso directo a los informes regulatorios de 9.4. La copia impresa cierra con el inventario desplegado.
 
-## 1. Marco común de la tesis maestra · 2026-12-13.2
+## 1. Marco común de la tesis maestra · 2026-12-13.3
 
-Catálogo mínimo autorizado: 13 capítulos, 99 subepígrafes, 72 tablas de datos y 35 familias de gráficas y herramientas visuales. La numeración siguiente indica el lugar exacto de cada entrega. Metodología de MIDAS muestra la misma lista, tomada de `THESIS_FRAMEWORK` en `src/thesis-report.mjs`.
+El catálogo mínimo reúne 13 capítulos, 99 subepígrafes, 85 tablas de datos y 38 familias de gráficas y herramientas visuales. La numeración siguiente indica el lugar exacto de cada entrega. Metodología de MIDAS muestra la misma lista, tomada de `THESIS_FRAMEWORK` en `src/thesis-report.mjs`.
 
 El Sankey de modelo de negocio va en **2.1**, inmediatamente después del resumen ejecutivo. Es diferente del Sankey de cuenta de resultados en **5.1**, al inicio del análisis económico-financiero. Los dos tienen su propia tabla de conciliación o evidencia. No utilizar anchos monetarios inventados: si no existe desglose monetario, el esquema de actividad de 2.1 es no cuantitativo y se rotula como tal. El Sankey financiero exige datos contables conciliados.
 
@@ -557,8 +580,12 @@ Las seis dimensiones del PESTEL deben desarrollarse íntegramente en ambos forma
 
 Antes de publicar, comparar el PDF descargable con la vista web, comprobar en el documento impreso ambos márgenes de las dos columnas en los trece capítulos y actualizar los localizadores de secciones, tablas y gráficos. Revisar la composición de las páginas, conservar el dictamen anterior con sus huellas y registrar la nueva revisión de presentación. Al sustituir el PDF en Drive, mantener su identificador y los permisos privados, volver a descargarlo y verificar contenido y acceso.
 
-## Decisión trazable de salida · 2026-12-13.2
+## Decisión de salida de la edición 2026-12-13.2 · Historial
 
 La decisión de 9.4 precede a la sensibilidad. El registro de figuras mantiene los cinco gráficos y los dos Sankey. Las curvas de ventas, caja y precio deben identificar qué parte del histórico se utiliza o rechaza y el efecto sobre la valoración. La tabla de decisión <code>cash_choice</code> identifica el método, muestra utilizable, denominador y definición, múltiplo seleccionado o implícito, EV, derechos, títulos, plazo y comparación de precios. En una excepción por descuento de flujos comprobar también los componentes del EV. En todos los formatos se distingue una referencia bajo revisión del objetivo central.
 
 Separar visualmente cada cifra retirada de la decisión que la reemplaza. Reservar la edición anterior para conciliaciones. Vincular el mapa metodológico y el libro a la misma regla. La entrada para el 15 % se obtiene al final. No utilizarla para calibrar múltiplos. El Excel distingue CAGR por fechas y cinco años exactos y conserva las fórmulas originales de comparación.
+
+### Edición operativa y pruebas de impresión
+
+Mantener una única proyección activa por escenario. Conservar la evidencia factual y reconstruir desde el mismo cálculo los cuadros y las figuras que dependían de valores sustituidos. Vincular el expediente previo desde el historial y mostrar los precios retirados solo como antecedentes identificados. En papel cada figura corta debe mantener título, leyenda, trazado y pie en la misma página. Si hay paneles extensos, separar por magnitud con su título, unidad y claves propios. Comprobar las páginas del archivo final y los destinos del índice.

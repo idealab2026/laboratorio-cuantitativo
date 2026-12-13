@@ -1,46 +1,291 @@
 {
-  "version": "2026-12-13.2",
-  "scope": "Selección de la salida sin objetivo previo, con revisión independiente del cálculo y los entregables. Los cortes originales y las reservas de financiación siguen vigentes.",
-  "selector_sha256": "03368440ea6ad05abb85d2a32f0831144a1878135a5b56f2405830262805cc61",
+  "version": "2026-12-13.3",
+  "scope": "9.4.3 · Ejecución, previsiones, capital y duración. Única migración de HIMS. Las otras siete valoraciones mantienen la revisión 2026-12-13.2.",
+  "selector_sha256": "dad6cc4159d4a0662f4a54f1b4c7e2c5348a4b64482bed93b1e0a157b7d45b65",
   "reports": {
     "HIMS": {
-      "series_sha256": "c1d29cbb22af9a918b565f3425d25ffc2149cf94b5f93bc19c60f6dca91b8336",
-      "section_sha256": "1aad696a87d5682835a25e6a65aa9b317820a444d2a49e10847465cd83390582",
-      "independent_review_sha256": "e34bb23825a58582c03f9fe870f916e37de5aaeb44fd8f33404f011dfef53a94",
-      "review_scope": "G01–G05 · selección con reservas delimitadas",
-      "pdf_sha256": "27c1690ff46dc432023bc4164d2aade9d5d1cd3c54f71b376445a3b54c34ae23",
-      "xlsx_sha256": "d9a3dac95558758bb9eb4ce65f6b259275d3dc90f0613eed9a4f1d201c347209",
-      "pages": 285,
+      "version": "2026-12-13.3",
+      "series_sha256": "2235a20d020fa20b3e1e6ce4a8624ae4b84a6c0892dd35a396db5c041eb737c7",
+      "section_sha256": "51794e6f4f0e0e18f40895c52732efa66f65ac0d94ee314512c860037b105b16",
+      "independent_review_sha256": "458691f8d471041af1498ddf5334d8a24c2071c4b2ec880bff708ba73c40ba1a",
+      "review_scope": "G01–G05 · Revisada con reservas delimitadas",
+      "pdf_sha256": "07e59304a17bae5ffa1ee1afd4be94777762d117e5ed8f3a1d803d02471211b0",
+      "xlsx_sha256": "3a2d0885eeca1a4bea809b29c9daf041d175fa2a1d2d875738110d54abda9a57",
+      "pages": 215,
       "locations": {
-        "sales_cash_ltm": 167,
-        "cash_multiple_ltm": 167,
-        "cash_price_divergence": 168,
-        "cash_market_history": 168,
-        "cash_exit_sensitivity": 171,
-        "archive": 276
+        "sales_cash_ltm": 145,
+        "cash_multiple_ltm": 145,
+        "cash_price_divergence": 146,
+        "cash_market_history": 146,
+        "cash_exit_sensitivity": 149,
+        "archive": 206,
+        "operating_scale": 142,
+        "operating_conversion": 142,
+        "operating_market": 143,
+        "credibility_sales": 109,
+        "credibility_profit": 110,
+        "guide_link": 132,
+        "operating_path": 133,
+        "margin_drivers": 134,
+        "earnings_bridge": 135,
+        "funding_path": 140,
+        "operating_kpis": 143,
+        "operating_ltm": 144,
+        "terminal_evidence": 148,
+        "terminal_path": 148,
+        "value_bridge": 162,
+        "plan_test": 165
       },
       "gate_receipts": {
-        "G01": "ba5eeabad82b194889401eec510336a26ed0c541f34dd5ea74824e6a1d5861f3",
-        "G02": "ba5eeabad82b194889401eec510336a26ed0c541f34dd5ea74824e6a1d5861f3",
-        "G03": "12447221b27ec9ad707a8d5be557e78481b55344d75fb6bf2669eda97ef8995a",
-        "G04": "12447221b27ec9ad707a8d5be557e78481b55344d75fb6bf2669eda97ef8995a",
-        "G05": "e34bb23825a58582c03f9fe870f916e37de5aaeb44fd8f33404f011dfef53a94"
+        "G01": "62ddd9eb10361d94ef97f3d0af5ca6e813fae48b39792a6e2ecd8680db02b351",
+        "G02": "69b7c50adfd8ab7958805f2546b5c0e28af114b9a7ea26b1dc821f71c8c69419",
+        "G03": "2bbcde4647bc60a49f3f99c7b472be3ea82b8129c3a79e3a2ba30e1d9b45a486",
+        "G04": "09134822bbee186893048b282f39752fb9c746e7ee404783df4e64c62621fe0c",
+        "G05": "458691f8d471041af1498ddf5334d8a24c2071c4b2ec880bff708ba73c40ba1a"
       },
       "scope": "revised_exit",
-      "decision_page": 170,
-      "decision_sheet": "9.4 Caja · B224, D84 y C220",
-      "multiple": 9.321861522014045,
+      "decision_page": 148,
+      "decision_sheet": "9.4 Operaciones · C1094, C1110, C1131 y C1132",
+      "multiple": 16.899059000905734,
       "implicit": null,
-      "route": "stationary",
-      "prior_price_usd": 13.7654759211536,
-      "price_usd": 5.823171104136106,
-      "cagr_pct": -16.872398827377467,
-      "entry_15": 2.865662172624041,
+      "route": "operating-transition",
+      "prior_price_usd": 5.8231711041361045,
+      "original_price_usd": 13.765475921153596,
+      "price_usd": 13.8693956555783,
+      "cagr_pct": -1.363725215341205,
+      "entry_15": 6.825319362351675,
       "ref": 14.87,
       "as_of": "2026-12-04",
-      "flow": 304.81304466944005,
-      "ev": 2841.424992512001,
-      "years": 5.073237508555784
+      "flow": 334.33001438389834,
+      "ev": 5649.86263884716,
+      "years": 5.073237508555784,
+      "operating_checks": {
+        "guidance": {
+          "inputs": {
+            "B30": 3135
+          },
+          "start": 13.8693956555783,
+          "finish": 13.908982980548835,
+          "xlsx": [
+            13.9089829805488,
+            13.9089829805488,
+            13.9089829805488,
+            13.9089829805488
+          ]
+        },
+        "customers": {
+          "inputs": {
+            "C80": 2.8
+          },
+          "start": 13.8693956555783,
+          "finish": 13.885037038302196,
+          "xlsx": [
+            13.8850370383022,
+            13.8850370383022,
+            13.8850370383022,
+            13.8850370383022
+          ]
+        },
+        "costs": {
+          "inputs": {
+            "C134": 0.595
+          },
+          "start": 13.8693956555783,
+          "finish": 11.50698532691275,
+          "xlsx": [
+            11.5069853269128,
+            11.5069853269128,
+            11.5069853269128,
+            11.5069853269128
+          ]
+        },
+        "credibility": {
+          "inputs": {
+            "B2": 91.87799999999999,
+            "B3": 346.91600000000005,
+            "B4": 692,
+            "B5": 1296.514,
+            "B6": 2167.637
+          },
+          "start": 13.8693956555783,
+          "finish": 13.737027946020358,
+          "xlsx": [
+            13.7370279460204,
+            13.7370279460204,
+            13.7370279460204,
+            13.7370279460204
+          ]
+        },
+        "prior_independence": {
+          "inputs": {
+            "C1136": 99,
+            "D1136": 99
+          },
+          "start": 13.8693956555783,
+          "finish": 13.8693956555783,
+          "xlsx": [
+            13.8693956555783,
+            13.8693956555783,
+            13.8693956555783,
+            13.8693956555783
+          ]
+        },
+        "cache_types": {
+          "formulas": 7681,
+          "errors": 0,
+          "sheet13": {
+            "D85": "str",
+            "D88": "str",
+            "D89": "str",
+            "D90": "str"
+          },
+          "replayed": true
+        },
+        "funding_guards": {
+          "0": {
+            "5": {
+              "F39": "Sin fondos",
+              "K39": "Sin fondos"
+            },
+            "8": {
+              "E66": "Sin fondos",
+              "E67": "Sin fondos"
+            },
+            "13": {
+              "D84": "Sin fondos",
+              "E84": "Sin fondos",
+              "F84": "Sin fondos",
+              "G84": "Sin fondos",
+              "C220": "Sin fondos",
+              "D220": "Sin fondos",
+              "E220": "Sin fondos",
+              "I220": "Sin fondos",
+              "J235": "Sin fondos",
+              "K235": "Sin fondos"
+            },
+            "14": {
+              "B1110": "Sin fondos",
+              "B1126": "Sin fondos",
+              "B1131": "Sin fondos",
+              "B1132": "Sin fondos",
+              "B1133": "Sin fondos",
+              "B1309": "Sin fondos",
+              "B1313": "Sin fondos",
+              "B1332": "Sin fondos",
+              "B1354": "Sin fondos",
+              "B1373": "Sin fondos",
+              "C1110": "Sin fondos",
+              "C1126": "Sin fondos",
+              "C1131": "Sin fondos",
+              "C1132": "Sin fondos",
+              "C1133": "Sin fondos",
+              "C1309": "Sin fondos",
+              "C1313": "Sin fondos",
+              "C1332": "Sin fondos",
+              "C1354": "Sin fondos",
+              "C1373": "Sin fondos",
+              "D1110": "Sin fondos",
+              "D1126": "Sin fondos",
+              "D1131": "Sin fondos",
+              "D1132": "Sin fondos",
+              "D1133": "Sin fondos",
+              "D1309": "Sin fondos",
+              "D1313": "Sin fondos",
+              "D1332": "Sin fondos",
+              "D1354": "Sin fondos",
+              "D1373": "Sin fondos",
+              "E1110": "Sin fondos",
+              "E1126": "Sin fondos",
+              "E1131": "Sin fondos",
+              "E1132": "Sin fondos",
+              "E1133": "Sin fondos",
+              "E1309": "Sin fondos",
+              "E1313": "Sin fondos",
+              "E1332": "Sin fondos",
+              "E1354": "Sin fondos",
+              "E1373": "Sin fondos"
+            }
+          },
+          "100": {
+            "5": {
+              "F39": "Sin fondos",
+              "K39": "Sin fondos"
+            },
+            "8": {
+              "E66": "Sin fondos",
+              "E67": "Sin fondos"
+            },
+            "13": {
+              "D84": "Sin fondos",
+              "E84": "Sin fondos",
+              "F84": "Sin fondos",
+              "G84": "Sin fondos",
+              "C220": "Sin fondos",
+              "D220": "Sin fondos",
+              "E220": "Sin fondos",
+              "I220": "Sin fondos",
+              "J235": "Sin fondos",
+              "K235": "Sin fondos"
+            },
+            "14": {
+              "B1110": "Sin fondos",
+              "B1126": "Sin fondos",
+              "B1131": "Sin fondos",
+              "B1132": "Sin fondos",
+              "B1133": "Sin fondos",
+              "B1309": "Sin fondos",
+              "B1313": "Sin fondos",
+              "B1332": "Sin fondos",
+              "B1354": "Sin fondos",
+              "B1373": "Sin fondos",
+              "C1110": "Sin fondos",
+              "C1126": "Sin fondos",
+              "C1131": "Sin fondos",
+              "C1132": "Sin fondos",
+              "C1133": "Sin fondos",
+              "C1309": "Sin fondos",
+              "C1313": "Sin fondos",
+              "C1332": "Sin fondos",
+              "C1354": "Sin fondos",
+              "C1373": "Sin fondos"
+            }
+          }
+        },
+        "plan": {
+          "sales": 6499.999999999998,
+          "adjusted": 1299.999999999999
+        },
+        "terminal": {
+          "rate": 0.0963,
+          "g": 0.0225,
+          "return": 0.1523372304374126,
+          "years": 7,
+          "historical_return_price": 9.07684126160447
+        },
+        "limits": {
+          "bear": "2027-06",
+          "base": "2027-09",
+          "bull": "2027-12",
+          "plan": "2027-09"
+        },
+        "workbook": {
+          "formulas": 7681,
+          "native_unchanged": [
+            "F32",
+            "K32"
+          ],
+          "template_replay": 13.8693956555783
+        }
+      },
+      "gate_findings": {
+        "G01": "Fuentes suficientes a las fechas declaradas. Revisiones, perímetro, ajustes y fechas de los comparativos identificados.",
+        "G02": "El historial apoya la guía cercana. La venta por suscriptor incluye compras puntuales y el CAC por alta y las bajas no están identificados.",
+        "G03": "Cuatro sendas y calendario mensual condicionados a financiación externa. La tasa de referencia y el rendimiento futuro son hipótesis.",
+        "G04": "Sin nuevas acciones ni deuda todos los casos rompen caja en 2027. El retorno histórico y las pruebas de presión operativa acotan la valoración.",
+        "G05": "Paridad de la edición y del libro con reservas operativas y de financiación. Los dictámenes de la edición anterior mantienen su propio alcance."
+      },
+      "renderer_sha256": "a0943e4c355fe3c38a5c628e138bcf807ab2bb57aab9d8ef45a8754197f161c6",
+      "method_map_sha256": "88a8e0b7f0814ecec92350fa1038e236b2b4e376deb0bbd91695f0f40cf10b91"
     },
     "ADBE": {
       "series_sha256": "2e8bf5649f85a975c64e4d0c65f76355b500a0a6884eaedf974082ae7e7277de",
@@ -314,6 +559,68 @@
       "flow": 16.268489999999996,
       "ev": 89.4744302791727,
       "years": 5.073341683949705
+    }
+  },
+  "active": [
+    "HIMS"
+  ],
+  "engine_sha256": "ac6044c93f78258d797ddd0e1441e7f748142d7667478ebee1e37e80465b4a01",
+  "retained": {
+    "ADBE": {
+      "version": "2026-12-13.2",
+      "record": "5d85e57a6bc295c7af81cbb932b1b120a8de0e965e6f80ada08d6e07f83bcafd",
+      "patch": {},
+      "receipt": "d38f843f3969ff3163f9f705213026a032587587a4428648a5e1503854a317af"
+    },
+    "MSFT": {
+      "version": "2026-12-13.2",
+      "record": "087e0e86b348f12fede780ff6ae1a2b0e33ece061c0b54b98c081bbf2aa7ff67",
+      "patch": {},
+      "receipt": "69591ab22a7025e61c0976454ced2c3fd0210cce6c871486f224dacbca07bf82"
+    },
+    "META": {
+      "version": "2026-12-13.2",
+      "record": "be369b186b03c261374f1def05ae1c1996f760430417abecc9eea48c269926bc",
+      "patch": {},
+      "receipt": "ead8bbe6c21b468e660307f85faa98264e84227a36ccfdf41e4649851a1d6699"
+    },
+    "PLTR": {
+      "version": "2026-12-13.2",
+      "record": "18092b0652d5d93014ea0bf323e733a775f37be06b319202133b7a4c9842d17e",
+      "patch": {
+        "baseCagr": -10.08139787861163,
+        "baseTarget": 112.90346483314592,
+        "priceFor15": 56.13297604960877,
+        "valuationStatus": "9.4 · Revisión condicional de la salida · 13/12/2026",
+        "summary": "Revisión del apartado 9.4 · Escenario central de 112,90 USD en 2031 y entrada al 15 % de 56,13 USD. Esperar. El escenario depende de la conversión de nuevos contratos.",
+        "briefComment": "Base revisada en 9.4 con las cuentas y la cotización del estudio."
+      },
+      "receipt": "b7fb493095fa03d6f51491340be23f9c4d26783a52fb5f87fc2d2cf1c7b7b24d"
+    },
+    "CAT": {
+      "version": "2026-12-13.2",
+      "record": "8704851eb9ed7d731318cc1dd69d540b69bf9f9a670de8dfd67ff82f9d4697f1",
+      "patch": {
+        "baseCagr": -1.3988775931498054,
+        "baseTarget": 679.0710337624931,
+        "priceFor15": 327.97273803039093,
+        "valuationStatus": "9.4 · Revisión condicional de la salida · 13/12/2026",
+        "summary": "Revisión del apartado 9.4 · Escenario central de 679,07 USD en 2031 y entrada al 15 % de 327,97 USD. Observar la conversión de pedidos en caja.",
+        "briefComment": "Base revisada en 9.4 con las cuentas y la cotización del estudio."
+      },
+      "receipt": "51c138b5174e54a64cfc24d25f331608bb8b05a4443cd4cb236354c0decac73e"
+    },
+    "SYM": {
+      "version": "2026-12-13.2",
+      "record": "154c4c2db77a351610e0cf8d9c42dd59d9f51bc626800ab04661c6725099d727",
+      "patch": {},
+      "receipt": "cb5fc9579d5fb3c5f1dae2a064cdb1394a49e66ca8c54a80b76f1e7fc82e7e0b"
+    },
+    "NAUT": {
+      "version": "2026-12-13.2",
+      "record": "e5068da1c6c7980884c78891451bb6cecd4bbcffb738730757ae2f21fa6e65e2",
+      "patch": {},
+      "receipt": "248a1bf99b52368c9921df7ec2b429434fd7464bbec6d32b8564660926877de9"
     }
   }
 }

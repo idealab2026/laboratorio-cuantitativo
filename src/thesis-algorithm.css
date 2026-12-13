@@ -241,3 +241,10 @@
  .ta .ta-trend .ta-track{height:5px}
  .ta #ta-reason .ta-math{font-size:13px}
 }
+.ta-reasons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6em;margin:1.2em 0}
+.ta-reasons>div{border-top:2px solid #aa843c;padding-top:.7em}
+.ta-reasons small{display:block;color:var(--muted);font-size:.92em}
+.ta-reasons strong{display:block;font:700 1.4em Georgia,serif;color:#143b5e;margin:.35em 0}
+.ta #ta-reason .ta-reasons p{max-width:none;line-height:1.52;margin-top:.4em}
+@media (max-width:850px){.ta-reasons{grid-template-columns:1fr;gap:.8em}.ta-reasons small,.ta-reasons strong{display:inline-block;margin:0 .7em 0 0}}
+@media (max-width:430px){.ta .ta-cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}}

@@ -770,17 +770,18 @@ def standalone_parts(root):
     js = """
 import {readFileSync} from "node:fs";
 import {renderThesisDocumentArchive, verifyOfficialThesisDocuments} from "./src/public-theses.mjs";
+import {currentEdition} from "./scripts/hims_current.mjs";
 import {renderCashReview,archive94,notice94,himsDecisions94} from "./src/thesis-cash.mjs";
 const cat=JSON.parse(readFileSync("data/public-theses.json","utf8"));
 const all=verifyOfficialThesisDocuments(cat.official_documents,new Set(cat.records.map(r=>r.ticker)),cat.official_document_types);
 const archive=renderThesisDocumentArchive("HIMS",all.get("HIMS"));
-console.log(JSON.stringify([archive,renderCashReview("HIMS",true),archive94("HIMS",archive),notice94("HIMS"),himsDecisions94()]));
+console.log(JSON.stringify([archive,renderCashReview("HIMS",true),archive94("HIMS",archive),notice94("HIMS"),currentEdition(himsDecisions94())]));
 """
     docs, delta, screen, notice, decisions = json.loads(subprocess.run(["node","--input-type=module","-e",js],cwd=root,
                                            capture_output=True,text=True,check=True).stdout)
     if not docs or not delta:
         raise ValueError("Missing HIMS archive or cash analysis")
-    return docs, delta, screen, notice, decisions
+    return screen, delta, screen, notice, decisions
 
 
 def standalone_html(root, markup, printing=False):
@@ -789,9 +790,8 @@ def standalone_html(root, markup, printing=False):
     end = '</section></section><script>'
     if any(markup.count(tag)!=1 for tag in [anchor,'</header>',end]):
         raise ValueError("Sealed HIMS insertion point changed")
-    # Preserve the signed source, but put the current decision before all legacy prices.
+    # Preserve the signed source separately. Both channels receive one current set of projections.
     signed = markup
-    archived = '<details class="previous94"><summary>Base anterior · Evidencia, tablas y cálculos de conciliación. Las salidas de esta versión están sustituidas por 9.4.</summary>'
     amendments = []
     def place(match):
         heading, key, body = match.groups()
@@ -800,30 +800,53 @@ def standalone_html(root, markup, printing=False):
             sentence = re.search(r"El múltiplo de salida de aproximadamente 17 veces[^<]*?robusta\.", body)
             if not sentence:
                 raise ValueError("Unexpected prior summary")
-            replacement = ("La salida se calcula con el flujo recurrente de un negocio que mantiene su escala. "
+            replacement = ("El múltiplo refleja el capital que exige crecer después de 2031. "
                            "Los dos ejercicios positivos no acreditan una prima de crecimiento a cinco años. "
-                           "El apartado 9.4 cuantifica la diferencia con el cálculo anterior.")
+                           "Los apartados 9.4 y 9.5 cuantifican la diferencia con los cálculos anteriores.")
+            for before, after in (("El central exige recuperar un margen EBIT del 8\u00a0%","El central exige recuperar un margen EBIT del 8,4 %"),("Las ventas Base están próximas al consenso provisional","El contraste con el consenso requiere actualizar el perímetro")):
+                if body.count(before)!=1:
+                    raise ValueError("Unexpected executive summary")
+                body = body.replace(before,after)
+                amendments.append((after,before))
             amendments.append((replacement, sentence[0]))
             return heading+body.replace(sentence[0], replacement, 1)+"</section>"
         if key == "9-4":
             # Keep sales series and both original figures visible before the old pricing work.
             pivot = body.index("Traslación a los escenarios existentes")
             offset = body.rindex("<h4",0,pivot)
-            new = body[:offset]+archived+body[offset:]+"</details>"
-        elif key in ("1-4","13-4"):
+            history = body.index('<h4 id="table-multiples_history">',offset)
+            stop = body.rindex("<h4", history, body.index("Comparabilidad del EV/ventas y exigenc", history))
+            new = body[:offset]+body[history:stop]
+        elif key in ("5-3", "5-5"):
+            start = body.index("G&amp;A es la principal" if key=="5-3" else "Liquidez:")
+            stop = body.index("Costes y márgenes históricos" if key=="5-3" else "Compromisos, arrendamientos")
+            left, right = body.rindex("<h4",0,start),body.rindex("<h4",0,stop)
+            new = body[:left]+active+body[right:]
+        elif key == "10-1":
+            stop = body.rindex("<p",0,body.index("7A. Cálculos completos"))
+            new = active+body[:stop]
+        elif key == "12-1":
+            previous = '<h4 class="subsection-heading">Reproducción</h4>'
+            if body.count(previous)!=1:
+                raise ValueError("Unexpected archived reproduction guide")
+            new = body.replace(previous,
+                '<h4 class="subsection-heading">Reproducción de la valoración vigente</h4>'
+                '<p>La hoja 9.4 Operaciones y el motor de 10.4 permiten recorrer la previsión, los pagos y la valoración. '
+                'Los datos históricos y sus documentos conservan sus identificadores originales. El expediente QA11 sirve para reproducir los antecedentes.</p>'
+                '<h4 class="subsection-heading">Reproducción de la edición archivada</h4>')
+        elif key == "13-4":
+            row = ('<tr><td>2026-12-13</td><td>Revisión 9.4.3</td>'
+                   '<td>Guía, abonados, costes y capital disponible</td>'
+                   '<td>Cuatro escenarios con transición y financiación condicionada</td></tr>')
+            if body.count("</tbody>")!=1:
+                raise ValueError("Unexpected revision log")
+            new = active+body.replace("</tbody>",row+"</tbody>")
+        elif key in ("6-6","8-1","8-2","8-5","12-5"):
             new = active+body
         elif active:
-            new = active+archived+body+"</details>"
+            new = active
         else:
             return match[0]
-        # Mark historical rows even when the browser repeats a header on a later page.
-        if archived in new:
-            lead, previous = new.split(archived, 1)
-            previous = re.sub(r'(<thead>\s*<tr[^>]*>\s*<th\b[^>]*>)',
-                              lambda m: m[0]+'<span>QA11 anterior · </span>', previous)
-            previous = re.sub(r'(<figure\b[^>]*><h4[^>]*>)',
-                              lambda m: m[0]+'<span>QA11 anterior · </span>', previous)
-            new = lead + archived + previous
         amendments.append((new,body))
         return heading+new+"</section>"
     markup = re.sub(r'(<section id="sub-([0-9]+-[0-9]+)"><h3>[^<]+</h3>)(.*?)</section>',place,markup,flags=re.S)
@@ -833,6 +856,7 @@ def standalone_html(root, markup, printing=False):
         unwrapped = unwrapped.replace(new,old,1)
     if markup.count(notice)!=4 or unwrapped!=signed or not all(v in markup for v in decisions.values()):
         raise ValueError("Invalid 9.4 decision layer")
+    markup = markup.replace("Marco 2026-12-11.1.", "Marco 2026-12-13.3. Revisión operativa de 13/12/2026.")
     if printing:
         appendix = '<div class="m94-appendix"><h2>Fuentes · Archivo documental del apartado 12</h2>'+docs+'</div>'
         result = markup.replace(end, end.replace('<script>',appendix+'<script>'))
@@ -1136,6 +1160,7 @@ def main():
     arg.add_argument("--output",required=True)
     arg.add_argument("--historical-hims-preview", action="store_true",
                      help="Only for the historical HTML/figure audit preceding the sealed HIMS release")
+    arg.add_argument("--only", help="Limit the proof to one named ticker. Private downloads are not generated by Pages.")
     opt=arg.parse_args()
     thesis_catalog=json.loads(Path(opt.theses).read_text("utf8"))
     records,reports=verify(thesis_catalog,json.loads(Path(opt.reports).read_text("utf8")))
@@ -1143,6 +1168,9 @@ def main():
     financial_path = Path(opt.financial) if opt.financial else Path(opt.theses).with_name("financial-sankeys.json")
     financial = {entry["ticker"]:entry for entry in json.loads(financial_path.read_text("utf8"))["companies"]}
     output=Path(opt.output);output.mkdir(parents=True,exist_ok=True)
+    if opt.only:
+        records=[item for item in records if item["ticker"] == opt.only]
+        if len(records)!=1: raise ValueError("Missing or duplicate thesis for requested proof")
     for record in records:
         ticker = record["ticker"]
         if ticker == "HIMS" and not opt.historical_hims_preview:
@@ -1156,7 +1184,8 @@ def main():
         else:
             report_pdf(record,reports.get(ticker),output/(ticker+".pdf"),financial.get(ticker),official_document_groups(thesis_catalog,ticker))
     pdfs=list(output.glob("*.pdf"))
-    if len(pdfs)!=28:raise RuntimeError("Se esperaban 28 PDFs; obtenidos "+str(len(pdfs)))
+    if {p.stem for p in pdfs}!={r["ticker"] for r in records} or len(pdfs)!=(1 if opt.only else 28):
+        raise RuntimeError("Selección de pruebas de impresión incorrecta")
     print("OK:",len(pdfs),"PDFs reproducibles desde el catálogo MIDAS")
 
 if __name__=="__main__":main()

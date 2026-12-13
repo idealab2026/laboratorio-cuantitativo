@@ -1,4 +1,5 @@
-import {select94,choiceInputs,hims94,fade94} from "./thesis-choice.mjs?v=03368440ea6a";
+import {exhibits943,refs943} from "./thesis-economics.mjs?v=ac6044c93f78";
+import {select94,choiceInputs,fade94} from "./thesis-choice.mjs?v=dad6cc4159d4";
 import {renderThesisLatex} from "./thesis-latex.mjs?v=8409af78cfed";
 // IDEA LAB · MIDAS | 9.4. One time series for screen, print and the audit.
 // Historical rows are frozen to each filing date. REF re-prices only the last balance.
@@ -9,7 +10,7 @@ export function archive94(k,archive){
  const link=(href,text)=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(href)+'">'+esc(text)+'</a>';
  const sec=item.rows.slice(0,-1).map(r=>link(r.source,r.p)).join(' · ');
  const prices=link('https://finance.yahoo.com/quote/'+encodeURIComponent(k)+'/history/','Cotizaciones diarias');
- return archive.replace('</summary>','</summary><p><strong>9.4 · Informes originales de la SEC</strong><br>'+sec+'</p><p>'+prices+' · <a href="#cash-94">Ir al análisis de caja y múltiplos</a></p>');
+ return archive.replace('</summary>','</summary>'+(k==='HIMS'?refs943():'')+'<p><strong>9.4 · Informes originales de la SEC</strong><br>'+sec+'</p><p>'+prices+' · <a href="#cash-94">Ir al análisis de caja y múltiplos</a></p>');
 }
 const positive=x=>Number.isFinite(x)&&x>0;
 const fmt=(x,n=2)=>Number.isFinite(x)?x.toLocaleString("es-ES",{minimumFractionDigits:n,maximumFractionDigits:n,useGrouping:true}):"N/D";
@@ -107,6 +108,10 @@ function figure94(idx,q){
 }
 const rate94=(x,d)=>100*((x/d.ref)**(1/d.model.years)-1);
 const result94=(x,d)=>[fmt(x,d.ticker==="NAUT"?4:2)+" USD",percent(rate94(x,d)),fmt(x/(1.15**d.model.years),d.ticker==="NAUT"?4:2)+" USD"];
+function supplement943(d,rows,c){
+ return exhibits943(d,{table:table94,fmt,latex:renderThesisLatex,rows,choice:c,
+   prose:xs=>'<div class="m94-text">'+xs.map(t=>'<p>'+esc(t)+'</p>').join("")+'</div>'});
+}
 export function next94(d){
  const {flow,net,shares,options}=d.operating;
  return select94(d.ticker,d.rows,{flow,net,shares,options});
@@ -118,7 +123,11 @@ export function reviseRecord94(r){
     valuationStatus:"9.4 · Revisión condicional de la salida · 13/12/2026",
     summary:"Revisión del apartado 9.4 · Escenario central de "+fmt(c.price)+" USD en 2031 y entrada al 15 % de "+fmt(c.price/(1.15**d.model.years))+" USD. "+(r.ticker==="HIMS"?"Esperar. La continuidad depende de la financiación y del margen operativo.":r.ticker==="CAT"?"Observar la conversión de pedidos en caja.":"Esperar. El escenario depende de la conversión de nuevos contratos."),
     briefComment:"Base revisada en 9.4 con las cuentas y la cotización del estudio."};
- if(c.paths)for(const p of c.paths){u[p.key+"Target"]=p.price;u[p.key+"Cagr"]=rate94(p.price,d)}
+ if(r.ticker==="HIMS")Object.assign(u,{lastReview:"2026-12-13",
+   valuationStatus:"MIDAS 2026-12-13.3 · Continuidad condicionada a financiación",
+   earningsRecord:"4T26 · Contrastar 875–895 MUSD y 70–90 MUSD ajustados. Seguir abonados, bruto tras marketing, cobros y pagos de Eucalyptus.",
+   briefComment:"Esperar. A 2030, "+fmt(c.annual[3].sales,0)+" MUSD de ingresos y "+fmt(c.annual[3].adjusted,0)+" de EBITDA ajustado frente a 6.500 y 1.300 del plan. Vigilar emisiones y caja hasta mayo de 2030."});
+ if(c.paths)for(const p of c.paths.filter(a=>a.key!=="plan")){u[p.key+"Target"]=p.price;u[p.key+"Cagr"]=rate94(p.price,d)}
  return u;
 }
 export function notice94(k){
@@ -127,7 +136,7 @@ export function notice94(k){
  const side=c.multiple?" · "+times(c.multiple):" · Descuento de flujos";
  const [price,cagr,p15]=result94(c.price,d);
  const msg=c.multiple?"La referencia de "+fmt(prior.price)+" USD y su múltiplo de "+times(prior.multiple)+" quedan como antecedentes. "+
-  (k==="HIMS"?"Los tres escenarios se recalculan en 9.4.":"La revisión afecta al caso central. Los extremos del estudio anterior son históricos."):"La revisión reconstruye el caso central a partir de sus componentes económicos.";
+  (k==="HIMS"?"Marco 2026-12-13.3 · Cuatro escenarios. El puente de 9.5 concilia 17,00× y 9,32×.":"La revisión afecta al caso central. Los extremos del estudio anterior son históricos."):"La revisión reconstruye el caso central a partir de sus componentes económicos.";
  return '<aside class="decision94"><strong>Revisión de la salida · 13/12/2026'+(k==="ADBE"?" · Bajo revisión":"")+
  '</strong><div>2031 · '+price+side+' · CAGR '+cagr+' · Entrada al 15 % de '+p15+'</div>'+
  '<span>'+msg+' <a href="#cash-94">Ver cálculo y condiciones en 9.4</a></span></aside>';
@@ -138,28 +147,7 @@ function decision94(d,c){
  const r=String.raw;
  let body="",rule="";
  const m=c.multiple??c.implicit;
- if(k==="HIMS"){
-  const pair=c.e.pairs1[0],hyp=c.e.mean*.5*c.economic;
-  rule="HIMS · ¿Cuánto vale mantener el negocio de 2031?";
-  body=table94("cash_earnings","De la caja normalizada al negocio sin expansión · MUSD",["Partida","Operación","Importe"],[
-   ["Caja normalizada","9.2 · Proyección del ejercicio 2031",fmt(c.flow,3)],
-   ["Circulante","+ inversión del último año que deja de repetirse",fmt(c.working,3)],
-   ["Ahorro fiscal temporal","− 20 de amortización × 25 %",fmt(20*hims94.tax,3)],
-   ["Caja recurrente","Se mantienen reposición y compensación",fmt(c.recurrent,3)],
-   ["Valor del negocio","Caja recurrente ÷ tasa del activo",fmt(c.ev,3)],
-   ["Deuda y reserva","Se descuentan una vez",fmt(c.net,3)],
-   ["Opciones ejercidas",fmt(c.issued,6)+" millones de títulos adicionales",fmt(c.paid,3)],
-   ["Acciones finales","Millones de títulos tras el ejercicio",fmt(c.shares+c.issued,6)]
-  ])+eq(r`M=\frac{F_N+\Delta CC-\tau A}{r\,F_N}`)+
-  '<h4>Qué tendría que ocurrir para conservar la mitad</h4><div class="m94-text"><p>La media fiscal posterior a resultados es '+times(c.e.mean)+'. Hay '+c.e.pairs5.length+' parejas positivas a cinco años. La única a un año da '+percent(100*pair.ratio)+'. Para reproducir la antigua regla con el 50 % y '+fmt(c.economic)+' MUSD de FCFF se necesitarían '+fmt(hyp)+' MUSD de valor empresarial. Con caja plana eso exige una tasa de solo '+percent(100*c.recurrent/hyp)+' o, al 12 %, '+fmt(hyp*c.rate)+' MUSD de caja recurrente anual.</p>'+
-  '<p>La persistencia equivalente resulta de dividir el valor del negocio por la media fiscal y por el FCFF de 2031. El '+percent(c.persistence*100)+' permite comparar métodos. No predice qué parte del múltiplo retendrá el mercado. El DCF inicial de 8,61 USD y el integrado de 8,96 USD permiten una transición con crecimiento. Exigen justificar su reinversión y financiación.</p></div>'+
-  eq(r`p_{\mathrm{equiv}}=\frac{EV}{\overline M\,FCFF_{2031}}`)+
-  table94("cash_paths","Escenarios de continuidad · 31/12/2031",["Caso","EBIT / ventas","Caja plana","EV / FCF","USD / acción","CAGR","Entrada 15 %"],c.paths.map((p,i)=>[["Bajista","Central","Alcista"][i],percent(100*p.margin),fmt(p.recurrent),times(p.multiple),...result94(p.price,d)]))+
-  table94("cash_rates","Sensibilidad de caja plana · sin cambiar las operaciones",["Tasa","EV / FCF","Persistencia equivalente","Precio","CAGR","Entrada 15 %"],[.10,.12,.14].map(rate=>{
-   const ev=c.recurrent/rate;
-   return [percent(100*rate),times(ev/c.flow),percent(100*ev/(c.e.mean*c.economic)),...result94(exit94(c,ev/c.flow),d)];
-  }));
- }else if(k==="PLTR"){
+ if(k==="PLTR"){
   rule="Valor de una unidad de caja por acción";
   body=table94("cash_fade","Transición por título · hipótesis de conversión constante",["Ejercicio","Δ ventas","Margen EBIT","Caja por unidad","Valor en 2031"],c.detail.path.map(x=>[2031+x.t,percent(x.growth*100),percent(x.margin*100),fmt(x.cash,4),fmt(x.discounted,4)]))+
    eq(r`M=\sum_{t=1}^5\frac{f_t}{(1+r)^t}+\frac{f_5(1+g)}{(r-g)(1+r)^5}`)+
@@ -201,13 +189,14 @@ export function renderCashReview(k,standalone=false){
  const sens=table94("cash_exit_sensitivity","Sensibilidad estática · únicamente cambia el múltiplo",["Referencia","EV / FCF","Precio USD","CAGR","Entrada 15 %"],scenarios.map((s,i)=>[s.label,i===0&&m.kind!=="exit"?(m.implicit?"DCF · "+times(m.implicit):"DCF"):times(s.x),...["price","cagr","entry"].map(key=>s[key]==null?(s.x===undefined?"N/M":"N/D"):key==="cagr"?percent(s[key]):fmt(s[key],s.price<1?4:2))]));
  const trace=table94("cash_trace","De los estados financieros a los dos flujos · MUSD",["Periodo","CFO","CapEx","EBIT","D&A","Mant.","ΔCC","Ajuste","Fuente"],rows.slice(0,-1).map(r=>[r.p,...[r.cfo,r.cap,r.ebit,r.da,r.maint,r.wc,r.sbc].map(x=>fmt(x,3)),`<a href="${esc(r.source)}" target="_blank" rel="noopener noreferrer">${r.end}</a>`]));
  const bridge=table94("cash_ev","Valor de empresa · millones de títulos y MUSD",["Periodo","Fecha títulos","Acciones","Deuda","Caja",k==="CAT"?"Filial a libros":"Inversiones","Ventas Δ","FCF Δ","Precio Δ"],rows.map(r=>[r.p,r.sd,fmt(r.shares,4),fmt(r.debt),fmt(r.cash),fmt(r.inv),percent(r.sv),percent(r.nv),percent(r.pv)]));
+ const add=k==="HIMS"?supplement943(d,q.rows,q.choice):null;
  const stats=s=>s.n?`${s.n} observaciones positivas, mediana ${times(s.median)}, media ${times(s.mean)} y recorrido de ${times(s.min)} a ${times(s.max)}`:"ninguna observación positiva utilizable";
- return `<div class="m94" id="cash-94" data-cash-ticker="${k}"><h${standalone?4:3}>${standalone?"":"9.4 · "}¿Cuánta caja respalda la cotización?</h${standalone?4:3}><div class="m94-line">${k} · Selección de salida · 13/12/2026 · Corte ${d.asOf} · USD</div>${prose(d.analysis.observation)}
+ return `<div class="m94" id="cash-94" data-cash-ticker="${k}"><h${standalone?4:3}>${standalone?"":"9.4 · "}¿Cuánta caja respalda la cotización?</h${standalone?4:3}><div class="m94-line">${k} · Selección de salida · 13/12/2026 · Corte ${d.asOf} · USD</div>${add?add.market:prose(d.analysis.observation)}
  ${figure94(0,q)}${figure94(1,q)}${figure94(2,q)}
- <h4>Qué explica la divergencia</h4>${prose(d.analysis.cause)}${data}
+ <h4>Qué explica la divergencia</h4>${add?prose(["Una venta adicional solo crea valor si compensa captación, prestación, impuestos, crecimiento y derechos de terceros. La caja que permite mantener la escala difiere del flujo una vez pagada la expansión."]):prose(d.analysis.cause)}${data}
  ${prose([`De ${rows.length-1} cierres tras resultados, la serie normalizada tiene ${stats(valid)}. En caja convencional hay ${stats(cash)}. Se excluye la referencia, que reutiliza las últimas cuentas. Las ventanas LTM contiguas comparten tres trimestres y los flujos cercanos a cero exageran la media.`,`N/M indica caja nula o negativa. N/D indica datos insuficientes o una comparación sin base homogénea. Los porcentajes de la figura C empiezan en una misma fecha. El último punto cambia únicamente el precio a ${fmt(last.price)} USD.`])}
- <h4>G03 · Elección del múltiplo</h4>${prose(d.analysis.selection)}${decision94(d,q.choice)}${sens}${prose(d.analysis.bridge)}
- <h4>G04 · Qué invalidaría la elección</h4>${prose(d.analysis.challenge)}
+ <h4>G03 · Elección del múltiplo</h4>${add?add.decision:prose(d.analysis.selection)+decision94(d,q.choice)}${sens}${add?prose(["El 50 % aparece únicamente para refutar el supuesto anterior. La salida vigente se calcula antes de consultar los precios históricos de la tesis."]):prose(d.analysis.bridge)}
+ <h4>G04 · Qué invalidaría la elección</h4>${add?prose(["Las ventanas fiscales positivas de 2024 y 2025 implican 76,94× y 24,80×. La compresión coincide con inversión y cambio de mezcla. La sección 9.10 contrasta el retorno exigido, el circulante, los compromisos de integración y el precio de financiarse."]):prose(d.analysis.challenge)}
  <details class="m94-audit"><summary>Fuentes, fórmulas y cálculos intermedios de 9.4</summary>
  ${prose([`El LTM suma el último ejercicio y el acumulado actual y resta el acumulado comparable anterior. En el cierre fiscal se usa el ejercicio completo. El FCF convencional resta al flujo de explotación la inversión total pagada. EV suma capitalización y deuda y descuenta caja e inversiones líquidas del perímetro indicado. Los importes se redondean solo al imprimir.`,...d.analysis.basis])}
  ${trace}${bridge}${k==="HIMS"?'<small>Copias institucionales cotejadas · <a target="_blank" rel="noopener noreferrer" href="https://drive.google.com/file/d/1tQ_4JrZTc6La0bcRaUEgJh85NKCE7pl9/view">10-K 2025</a> · <a target="_blank" rel="noopener noreferrer" href="https://drive.google.com/file/d/1aUoug959iYWgnE8_CLdvoSb36gul-04P/view">10-Q de septiembre de 2026</a></small><br>':""}${k==="ADBE"?'<small>Hecho posterior al corte · <a target="_blank" rel="noopener noreferrer" href="https://news.adobe.com/news/2026/12/adobe-q4fy26-financial-results">Adobe, resultados del 9 de diciembre de 2026</a></small><br>':""}<small>Fuentes · SEC, formularios enlazados por periodo. Cierre posterior de mercado ajustado por desdoblamientos, sin dividendos. La hoja 9.4 conserva los importes de cálculo. La edición previa sigue identificada en la tesis.</small></details></div>`;
@@ -373,51 +362,19 @@ const data94={"HIMS":{"ticker":"HIMS","asOf":"2026-12-04","target":"2031-12-31",
 {"p":"2026Q2","end":"2026-06-30","pub":"2026-07-28","date":"2026-07-29","price":1.04,"sales":0.19,"shares":127.255223,"sd":"2026-07-24","cash":13.166,"inv":116.02,"debt":0,"ev":3.15943192,"cfo":-50.235,"cap":1.626,"ebit":-62.783,"da":1.384,"maint":1.384,"wc":0.479,"sbc":0,"n":-63.262,"c":-51.861,"source":"https://www.sec.gov/Archives/edgar/data/1808805/000180880526000034/naut-20260630.htm","acc":["0001808805-25-000072","0001808805-26-000011","0001808805-26-000034"],"parts":[[0.19,0,0.0],[-26.826,-50.696,-27.287],[0.964,1.277,0.615],[-31.887,-66.837,-35.941],[0.606,1.7,0.922]],"balances":[[0,0.6,1.095,0],[0,0,0.974,0]]},
 {"p":"2026Q3","end":"2026-09-30","pub":"2026-10-27","date":"2026-10-28","price":3.21,"sales":0.424,"shares":127.372425,"sd":"2026-10-22","cash":10.467,"inv":103.876,"debt":0,"ev":294.52248425,"cfo":-52.482,"cap":2.653,"ebit":-64.048,"da":1.2,"maint":1.2,"wc":0.528,"sbc":0,"n":-64.576,"c":-55.135,"source":"https://www.sec.gov/Archives/edgar/data/1808805/000180880526000052/naut-20260930.htm","acc":["0001808805-25-000080","0001808805-26-000011","0001808805-26-000052"],"parts":[[0.424,0,0.0],[-40.107,-50.696,-38.321],[2.409,1.277,1.033],[-48.624,-66.837,-51.413],[0.8,1.7,1.3]],"balances":[[0,0.9,1.265,0],[0,0,0.893,0]]},
 {"p":"REF","end":"2026-09-30","pub":"2026-10-27","date":"2026-12-04","price":2.49,"sales":0.424,"shares":127.372425,"sd":"2026-10-22","cash":10.467,"inv":103.876,"debt":0,"ev":202.81433825,"cfo":-52.482,"cap":2.653,"ebit":-64.048,"da":1.2,"maint":1.2,"wc":0.528,"sbc":0,"n":-64.576,"c":-55.135,"source":"https://www.sec.gov/Archives/edgar/data/1808805/000180880526000052/naut-20260930.htm","acc":["0001808805-25-000080","0001808805-26-000011","0001808805-26-000052"],"parts":[[0.424,0,0.0],[-40.107,-50.696,-38.321],[2.409,1.277,1.033],[-48.624,-66.837,-51.413],[0.8,1.7,1.3]],"balances":[[0,0.9,1.265,0],[0,0,0.893,0]]}],"analysis":{"observation":["Hasta septiembre de 2026 Nautilus reconoció 0,424 MUSD de ingresos. De ellos, 0,388 proceden de una subvención de la Fundación Michael J. Fox y 0,036 de servicios de acceso anticipado. La caja consumida después de invertir alcanzó 55,14 MUSD en doce meses. La cotización de 2,49 USD refleja expectativas de adopción y de financiación, más que una rentabilidad demostrada."],"cause":["En las tres figuras y en la tabla, los ingresos declarados incluyen subvenciones. En el origen de la figura C, segundo trimestre de 2026, los 0,190 MUSD procedían íntegramente de la ayuda. La acción cerró a 1,04 USD. El salto porcentual siguiente procede de una cifra diminuta y no representa una tasa sostenible. El flujo normalizado es siempre negativo y se muestra en dólares en B.","La industria puede reconocer ventas al aceptarse el equipo antes de que exista un consumo recurrente de reactivos. Para validar una posible ineficiencia haría falta documentar utilización, repetición de pedidos y margen bruto por instalación antes de agotar la liquidez."],"selection":["Sin una observación positiva de caja normalizada, el múltiplo de mercado carece de significado. La decisión separa el lanzamiento con financiación del escenario de liquidación. Se capitaliza el primer flujo sostenible posterior al horizonte y se resta el coste descontado de la transición. Los supuestos del 17 % de coste y el 2 % de crecimiento proceden de 9.6.","Se añaden la caja disponible y las obligaciones con su signo antes de repartir el residual. El factor de Gordon se refiere al flujo futuro y no es un múltiplo comparable al de 2031. La aceptación de equipos, los consumibles y la financiación condicionan la viabilidad del lanzamiento."],"bridge":["Se descuentan 18,982 MUSD de transición, se suman 28,622 MUSD de efectivo y se restan 57,229 MUSD de derechos de financiación. Se divide entre 220,240 millones de títulos previos. Se mantienen los importes de transición y financiación del caso central para aislar el factor de capitalización. El CAGR y la entrada utilizan los 5,073342 años de la tesis."],"challenge":["Si la adopción se retrasa, la financiación puede absorber el valor incluso manteniendo el margen de madurez. La prueba económica completa debe cambiar conjuntamente ventas, consumo de caja, momento de ampliación y dilución. Una rebaja adicional de margen requiere evidencia separada sobre el coste de producir o mantener cada equipo. El contraste estático no cubre un cierre de la financiación."],"basis":["Se parte del resultado operativo, sin escudo fiscal sobre pérdidas, se suma depreciación y se deduce el menor entre depreciación y compras de inmovilizado, junto al cambio de inventarios menos proveedores. No se asigna un importe adicional a clientes o remuneración capitalizada. Se resta la inversión adicional para obtener el flujo económico. CFO menos inmovilizado es la caja convencional.","La serie de ingresos declarados incluye subvenciones. En 2026 T2 los 0,190 MUSD son íntegramente una ayuda. De los 0,424 MUSD acumulados a T3 solo 0,036 corresponden a servicios. Se excluyen comparaciones porcentuales con ventas o caja iniciales nulas. EV deduce efectivo y valores negociables a corto y largo plazo y excluye alquileres. Las líneas de múltiplos quedan sin puntos cuando no existe una sola observación significativa."]},"tax":0.25,"archive":{"price":0.276369749685033,"multiple":null},"operating":{"flow":16.268489999999996,"net":47.58889178314958,"shares":220.240125,"options":[],"years":5.073341683949705,"kind":"dcf","incompatible":true,"capital":0.17,"growth":0.02}}};
-export const series94=Object.fromEntries(Object.entries(data94).map(([k,d])=>{
+// Do not rerun company models when opening another issuer's workpaper.
+export const series94={};
+for(const [k,d] of Object.entries(data94)){
+ let sealed;
+ Object.defineProperty(series94,k,{enumerable:true,get(){
+ if(sealed)return sealed;
  const c=next94(d),{flow,multiple,shares,net,price,economic,implicit}=c;
  const last=d.rows.at(-1),current=ratio(last.ev,last.n);
- return [k,{...d,current,model:{...d.operating,flow,multiple,shares,net,price,economic,implicit}}];
-}));
+ return sealed={...d,current,model:{...d.operating,flow,multiple,shares,net,price,economic,implicit}};
+ }});
+}
 
-// Current decision tables for the signed HIMS edition. Earlier workpapers remain linked.
 export function himsDecisions94(){
- const d=series94.HIMS,c=next94(d),paths=c.paths,years=d.model.years;
- const names=["Bajista","Central","Alcista"];
- const tab=(id,title,head,make)=>table94("choice_"+id,title,["Escenario",...head],paths.map((x,i)=>[names[i],...make(x,i)]));
- const p=s=>"<p>"+s+"</p>";
- const bars=(id,title,metrics)=>{
-  const max=Math.max(...metrics.map(x=>Math.abs(x[1])));
-  return '<figure class="choice-bars" id="choice-'+id+'"><figcaption>'+title+'</figcaption>'+metrics.map(([label,v])=>
-   '<div><span>'+label+'</span><svg aria-hidden="true" viewBox="0 0 300 12"><rect width="300" height="12" fill="#e1e9f1"/><rect width="'+(300*Math.abs(v)/max)+'" height="12" fill="'+(v<0?"#8e4053":"#18536f")+'"/></svg><strong>'+fmt(v)+'</strong></div>').join("")+'</figure>';
- };
- const result=(id,title)=>tab(id,title,["Salida USD","CAGR","Entrada 15 %","EV / FCF"],x=>[...result94(x.price,d),times(x.multiple)]);
- const entry=x=>[.10,.12,.15,.20].map(r=>fmt(x.price/(1+r)**years));
- const central=result94(c.price,d);
- const verdict="El escenario central implica "+central[0]+" al finalizar 2031 y un rendimiento anual del "+central[1]+" desde 14,87 USD. El precio compatible con un 15 % anual sería "+central[2]+".";
- const warning="Las tres trayectorias presuponen continuidad y financiación. Si faltase liquidez, el precio de continuidad dejaría de ser aplicable. La reestructuración requiere un cálculo separado.";
- const stress=tab("stress","Sensibilidad de la salida · USD por acción",["Tasa 10 %","Tasa 12 %","Tasa 14 %","DCF original"],(x,i)=>[...[.1,.12,.14].map(r=>fmt(exit94({...x,options:c.options},x.recurrent/r/x.flow))),fmt([.655898,8.610842,35.344837][i])]);
- const blocks={
- "1-3":p("La referencia es el cierre del 4 de diciembre de 2026. El horizonte hasta el 31 de diciembre de 2031 abarca 1.853 días, equivalentes a 5,0732 años.")+result("summary","Resultados con selección de múltiplo desde 9.4")+p(warning),
- "1-4":p("Esperar. "+verdict+" El cambio decisivo es que las ventas futuras, por sí solas, no justifican una prima de crecimiento perpetuo."),
- "9-5":p("Se multiplica la caja normalizada por el múltiplo obtenido en 9.4. Se restan deuda y reserva y se incorporan exclusivamente los derechos que tienen valor al precio resultante.")+
-   tab("bridge","Puente al accionista · MUSD y millones de títulos",["FCF","Múltiplo","EV","Deuda neta","Cobro opciones","Acciones finales","Precio"],x=>[fmt(x.flow),times(x.multiple),fmt(x.ev),fmt(x.net),fmt(x.paid),fmt(x.shares+x.issued,4),fmt(x.price,4)])+
-   p("En el central solo se ejercen las opciones a 2,43 y 5,01 USD. El precio queda por debajo de 6,21 USD y del umbral de conversión. Ninguna de las tres trayectorias necesita pagar una prima de conversión."),
- "9-6":p("Los controles DCF permanecen separados. En el central permiten crecimiento tras 2031 y dan 8,61 USD antes de la revisión del calendario de reinversión y 8,96 USD al integrar financiación. El caso estacionario de "+central[0]+" exige menos duración de la ventaja. La diferencia se investiga sin promediar precios."),
- "9-7":tab("drivers","Hipótesis de continuidad · MUSD",["Crecimiento final","Margen EBIT","Ventas","FCFF","Caja plana","EV / ventas","Precio"],x=>[percent(100*hims94[x.key].growth.at(-1)),percent(x.margin*100),fmt(x.sales),fmt(x.economic),fmt(x.recurrent),times(x.ev/x.sales),fmt(x.price)])+p(warning),
- "9-8":result("returns","Rendimientos de precio · diciembre de 2031")+
-   bars("targets","Precios por acción · USD",paths.map((x,i)=>[names[i],x.price]))+
-   tab("path","Trayectoria ilustrativa a rentabilidad constante · fracción del horizonte",["Inicio","20 %","40 %","60 %","80 %","Final"],x=>[0,.2,.4,.6,.8,1].map(f=>fmt(d.ref*(x.price/d.ref)**f)))+
-   bars("return","Cambio acumulado del precio · % de variación, longitud en valor absoluto",paths.map((x,i)=>[names[i],100*(x.price/d.ref-1)])),
- "9-9":tab("entry","Precio de entrada para cada retorno anual · USD",["10 %","12 %","15 %","20 %"],entry)+
-   bars("p15","Referencia y entradas centrales · USD",[["Referencia",d.ref],...[.1,.12,.15,.2].map(r=>["Al "+Math.round(r*100)+" %",c.price/(1+r)**years])])+p(verdict),
- "9-10":stress+p("El 12 % es una hipótesis de rentabilidad del activo. Para cada tasa se resuelven de nuevo los derechos sobre el capital. Las trayectorias con déficit de financiación se analizan de forma separada y quedan sin precio de continuidad."),
- "9-12":p("La oportunidad requeriría crecer con un retorno incremental superior al coste de financiarlo. El múltiplo elegido en 9.4 excluye esa prima hasta observar mejores cobros, contribución por paciente y rendimiento del capital adquirido."),
- "10-3":p("La regla vigente prescinde del factor fijo de madurez. La tasa del activo y la hipótesis de caja recurrente se someten a los contrastes de 9.4 y 9.10."),
- "10-4":tab("operands","Reproducción del cálculo con seis decimales",["Caja plana","Tasa","EV","Múltiplo","Precio","CAGR decimal"],x=>[fmt(x.recurrent,6),percent(100*x.rate),fmt(x.ev,6),fmt(x.multiple,6),fmt(x.price,6),fmt(rate94(x.price,d)/100,6)])+
-   p("El Excel enlaza la decisión de 9.4 con el precio de E67 y F39. K39 aplica cinco años exactos y la comparación por fechas utiliza 1.853 días. La serie y las fórmulas del cálculo vigente figuran en 9.4."),
- "13-2":p(verdict+" La referencia excede incluso la entrada al 15 % del escenario alcista. La diferencia frente al control de flujos depende de cuánto dure la reinversión productiva."),
- "13-3":p("Esperar. El margen del 8 % sigue siendo una condición exigente. Al excluir una prima de crecimiento sin respaldo quinquenal se obtiene "+times(c.multiple)+" sobre el flujo normalizado. Reabrir tras los próximos resultados si los cobros, el coste de captación o el rendimiento de las adquisiciones alteran esa lectura.")+p(warning),
- "13-4":p("13/12/2026 · La revisión de 9.4 sustituye el supuesto fijo de persistencia y recalcula deuda, derechos, retornos y entradas sobre los escenarios operativos previos. Se conservan las fuentes y cálculos de la edición anterior para conciliar el cambio.")
- };
- return Object.fromEntries(Object.entries(blocks).map(([k,b])=>[k,'<div class="m94 decision-body">'+b+'</div>']));
+ const d=series94.HIMS;
+ return supplement943(d,d.rows,next94(d)).blocks;
 }

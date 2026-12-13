@@ -1,6 +1,6 @@
 # MIDAS · protocolo institucional de investigación de empresas
 
-Versión: 2026-12-08. Ámbito: tesis fundamentales publicadas por MIDAS / IDEA LAB. Redacción institucional original. Este protocolo gobierna el trabajo en `idealab2026/laboratorio-cuantitativo` junto con `THESIS_REPORT_STANDARD.md` y `THESIS_ARTIFACT_TEMPLATE.md`.
+Versión metodológica 2026-12-13.3. Contrato de archivo compatible con 2026-12-08. Ámbito: tesis fundamentales publicadas por MIDAS / IDEA LAB. Redacción institucional original. Este protocolo gobierna el trabajo en `idealab2026/laboratorio-cuantitativo` junto con `THESIS_REPORT_STANDARD.md` y `THESIS_ARTIFACT_TEMPLATE.md`.
 
 ## 1. Qué acredita una tesis
 
@@ -146,7 +146,7 @@ Aplicar la sección «Entrega de la valoración por empresa» de [la plantilla d
 3. G04. Otro revisor debe reproducir el puente de acciones, opciones y convertibles, buscar adelanto de información, sesgos de supervivencia, outliers, distorsión fiscal y concentración en pocos ejercicios. Debe proponer y probar una hipótesis rival y comprobar que el mismo factor no reduce tres veces la valoración.
 4. G05. En framework_coverage.cash_review declarar timing, reconciliation, sample, divergence, terminal_choice, countercase, double_count y delivery como observaciones verificables. Incluir sensitivity_refs con selected, current, median, mean, peers, down20 y up20. Validar fuentes agrupadas al principio y al final respectivamente, gráficos, cálculos, permisos privados y localizadores de web, PDF y hoja 9.4. Un dato ausente se explica. Para omitir un elemento obligatorio por incompatibilidad sectorial aplicar la excepción del estándar.
 
-## Selección de la salida sin objetivo previo · 2026-12-13.2
+## Selección de la salida sin objetivo previo · Archivo 2026-12-13.2
 
 Esta regla sustituye el uso de factores fijos de persistencia. El esquema de 9.4 se conserva. El algoritmo y sus pruebas están en [la selección](../src/thesis-choice.mjs) y [el control de independencia](../tests/thesis-cash.test.mjs).
 
@@ -184,3 +184,36 @@ La tasa del activo de 12 % procede del centro del contraste de 9.6. Es una hipó
 $$p_{\rm equiv}= \frac{EV}{\overline{M}_{\rm FY}\,FCFF_{2031}}.$$
 
 No introducir ese cociente de vuelta en la valoración. La prueba inversa del 50 % exige un EV de 5.450,08 MUSD y 654,01 MUSD anuales al 12 %, frente a 340,97 MUSD sostenibles en el caso central. La alternativa con crecimiento requiere reconstruir inversión y financiación antes de acreditar una prima.
+
+## Edición 2026-12-13.3 · De la evidencia al valor
+
+Este apartado rige los nuevos análisis y sustituye los atajos incompatibles de las versiones anteriores. El expediente de 9.4.2 se conserva por fecha. Solo HIMS se reabre. La empresa es la unidad de aprobación y publicación.
+
+### G01 · A qué fecha podía conocerse cada dato
+
+Recuperar comunicados, llamadas, presentaciones, cuentas y anexos. Crear un registro por versión de guía y objetivo estratégico, desde el primer rango hasta el cierre. Separar previsiones previas a cotizar, definiciones de ajustes, moneda, cambios de perímetro y fechas de reconocimiento. Conservar periodo, publicación, primer cierre posterior, versión original y fecha de cada comparativo reexpresado. Excluir información posterior de comparaciones que afirmen reproducir lo conocido por el mercado. No confundir contratos firmados con importes liquidados.
+
+### G02 · Por qué la evidencia cambia una hipótesis
+
+1. Calcular realizado menos mínimo, punto medio y máximo, tanto en ingresos como en rentabilidad. Examinar signo, dispersión, revisiones intermedias, errores recientes, planes vencidos y explicaciones contrastadas con resultados, precios y caja. Separar ejecución, cambios de definición y adquisiciones.
+2. Una dirección fiable a perímetro equivalente tiene prioridad para el horizonte que ha demostrado saber prever. Anclar la previsión cercana al último intervalo conciliado con acumulados. Cuantificar cualquier salida material del centro, identificar la causa y mostrar qué observación haría cambiarla. Con sesgo, construir un contraste con errores comparables. Si la definición se rompe, detener la extrapolación y rehacer el puente. No convertir la proporción de aciertos en probabilidad ni aplicar pesos discrecionales.
+3. Elegir la unidad económica del sector antes de buscar divergencias. En suscripciones, clientes medios, altas, bajas, permanencia, ARPU y coste por alta bruta. En industria, unidades, precio, capacidad y pedidos. En finanzas, saldos, diferencial y pérdidas. Separar orgánico, adquiridos, precio, volumen, divisa y mezcla. Una cifra neta no identifica altas brutas. Documentar N/D, sustituto y consecuencia.
+4. Cuantificar el paso del bruto al EBIT y asignar cada hecho a una causa primaria entre diferimientos contables, extraordinarios, inversión, mezcla, presión competitiva o cambio de ventaja. Especificar cuenta, calendario, reversión, evidencia rival, indicador y activación. Conservar el resto sin atribuir si el emisor no lo cuantifica. Evitar duplicar la misma recuperación.
+
+### G03 · Construir antes de comparar
+
+Partir de cero. Proyectar volumen y precio por separado, márgenes por función, EBITDA ajustado, EBITDA contable, EBIT, NOPAT, amortización finita, inversión de reposición y expansión, capital circulante, FCF normalizado, económico y efectivo financiable. Conciliar acciones como gasto económico o como dilución, por periodo. Simular compromisos, coste de deuda, refinanciación, reserva, recompras financiables, emisiones, opciones y cobertura. Parar ante financiación imposible y separar la reestructuración. Construir Bear, Base, Bull y «Cumplimiento del plan estratégico de la dirección». El cuarto caso despeja las condiciones de las metas. Documentar la imposibilidad de resolverlas cuando falten objetivos verificables.
+
+En 9.4 cruzar el historial operativo trimestral con beneficio bruto, ventas, EBIT y flujos LTM, acciones, capitalización, precio y múltiplos fechados. Explicar si el mercado refleja daño realizado, anticipación de riesgo o una posible ineficiencia. Especificar la condición que distinguiría esas lecturas.
+
+Dar prioridad al múltiplo de flujo normalizado aplicable al negocio. Admitir referencias solo con base económica, periodo y derechos compatibles. Confrontar histórico y pares con reinversión, ROIC incremental, poder de precio, duración, ejecución y riesgos. Una serie corta no fija crecimiento cero. Cuando no exista ancla trasladable, documentar por qué, desarrollar la transición por escenario, justificar r, g, inversión y asignación única de cada riesgo. El múltiplo se obtiene antes de conocer la salida previa. Contrastar con un DCF que reconstruya sus propios flujos. No promediar resultados ni calibrar la persistencia a una rentabilidad deseada.
+
+### G04 · Intentos de refutación
+
+Alterar guía, entradas comerciales, contribución por unidad, mix, productividad, financiación y fecha de tipos. Comprobar la caja dentro de cada ejercicio, la pérdida de continuidad y el rendimiento exigido. Repetir con una tesis rival de duración y comparar los dos métodos a la misma fecha. Detectar doble castigo, reexpresiones retrospectivas, circularidad y precios implícitos. Atribuir la variación por ventas, margen, conversión, capital y múltiplo en ese orden, indicando dependencias e interacciones.
+
+### G05 · Pruebas que deben cambiar el resultado
+
+Verificar las tres perturbaciones independientes de guía, unidad operativa y costes en el motor y recalcular la hoja. Exigir variación de la cuenta afectada y del valor o rechazo justificado del dominio. Al alterar el precio anterior el resultado debe permanecer idéntico. Comprobar vínculos de versión, supuestos, filas, gráficos, fecha, fuentes agrupadas, localizadores web/PDF, archivos privados, estado de seguimiento y dictámenes. Conservar versiones previas sin promoción implícita. El libro nativo se preserva y se concilia con el modelo operativo, el puente a capital y el CAGR de cinco años frente al fechado.
+
+Reducir la capacidad de financiación en el libro hasta cruzar su límite. Verificar por escenario que las salidas dependientes de la continuidad se suspenden, que los casos financiables permanecen operativos y que se mantiene la comparación nativa. Repetir con capacidad nula. Verificar resultados y tipos de caché después de un recálculo completo. Validar en el PDF final que los gráficos se leen completos y que las tablas de la decisión contienen solo los escenarios vigentes. Conservar las fechas y los identificadores de los archivos verificados en el expediente.

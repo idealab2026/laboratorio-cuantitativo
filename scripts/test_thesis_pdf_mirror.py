@@ -60,12 +60,33 @@ class WebMirrorTests(unittest.TestCase):
         # alone missed a print override that left-aligned the entire book.
         edition = ROOT / "research/hims/framework-2026-12-08.3/edition"
         markup = (edition / "index.html").read_text(encoding="utf-8")
+        # Match every page against the text of the distributed edition, including the
+        # amended projections. The original signed inputs are checked by the packager.
+        markup = builder.standalone_html(ROOT, markup, printing=True)
+        self.assertNotIn('class="previous94"', markup)
+        self.assertEqual(markup.count('<section id="sub-'), 99)
+        self.assertIn('id="table-first_shortfall"', markup)
+        self.assertIn('id="table-calculation_reconciliation"', markup)
         from audit_hims_complete_release import private_pdf
         scratch = tempfile.TemporaryDirectory(prefix="midas-hims-test-")
         self.addCleanup(scratch.cleanup)
         pdf = private_pdf(ROOT, Path(scratch.name))
         boxes = subprocess.run(["pdftotext", "-bbox-layout", str(pdf), "-"],
                                capture_output=True, check=True, timeout=60).stdout
+        # Short charts are a single reading unit on paper, including legend and note.
+        import unicodedata
+        def letters(value):
+            return "".join(x for x in unicodedata.normalize("NFKD", value).casefold() if x.isalnum())
+        raw = subprocess.check_output(["pdftotext","-raw",str(pdf),"-"], text=True, timeout=60)
+        pages = [letters(x) for x in raw.split("\f")]
+        charts = re.findall(r'<figure [^>]*class="m94-fig"[^>]*>(.*?)</figure>', markup, re.S)
+        self.assertEqual(len(charts), 11)
+        for chart in charts:
+            title = re.search(r"<figcaption>(.*?)</figcaption>",chart,re.S)[1]
+            legend = re.search(r'<div class="m94-key">(.*?)</div>',chart,re.S)[1]
+            foot = re.search(r"<small>(.*?)</small>",chart,re.S)[1]
+            parts = [letters(html.unescape(re.sub(r"<[^>]+>", "", x))) for x in (title,legend,foot)]
+            self.assertTrue(all(parts) and any(all(x in page for x in parts) for page in pages), title)
         # Select non-final lines of the same prose paragraph in both
         # columns. The gutter and outer margins are defined on A4 in mm.
         def compact(value):

@@ -1,5 +1,5 @@
-import {renderThesisAlgorithm,mountThesisAlgorithm,valuationExample} from "./thesis-algorithm.mjs?v=4e08c193593e";
-import {renderCashReview,archive94,notice94,reviseRecord94,series94} from "./thesis-cash.mjs?v=3d30dc2df66f";
+import {renderThesisAlgorithm,mountThesisAlgorithm,valuationExample} from "./thesis-algorithm.mjs?v=88a8e0b7f081";
+import {renderCashReview,archive94,notice94,reviseRecord94,series94} from "./thesis-cash.mjs?v=5ee9a664e723";
 export {valuationExample,reviseRecord94};
 export const mountThesisMethod=root=>mountThesisAlgorithm(root,THESIS_IMPACT);
 import {renderThesisLatex} from "./thesis-latex.mjs?v=8409af78cfed";
@@ -17,7 +17,7 @@ const pct=n=>valid(n)?(n>0?"+":"")+fmt(n)+" %":"N/D";
 const tickerPattern=/^[A-Z0-9]{1,8}(?:\.[A-Z]{1,3})?$/;
 // Canonical common framework. Amend only on express owner instruction.
 export const THESIS_FRAMEWORK = Object.freeze({
-  "version": "2026-12-13.2",
+  "version": "2026-12-13.3",
   "sections": [
     [
       "summary",
@@ -423,6 +423,30 @@ export const THESIS_FRAMEWORK = Object.freeze({
       "Análisis histórico de múltiplos",
       "Tres series en porcentaje",
       "Base común de 0 % con FCF normalizado inicial positivo. Identificar fecha y recorte o separar serie sin base válida."
+    ],
+    [
+      "operating_scale",
+      "valuation",
+      "Clientes, ventas, beneficio bruto y precio",
+      "Análisis histórico de múltiplos",
+      "Índice común por trimestre",
+      "Adaptar unidad operativa al sector. Fechar el primer dato homogéneo y separar series reexpresadas."
+    ],
+    [
+      "operating_conversion",
+      "valuation",
+      "Del beneficio bruto a la caja económica",
+      "Análisis histórico de múltiplos",
+      "Margen sobre ventas LTM",
+      "Mostrar EBIT, FCF normalizado y económico junto al bruto con signo y política de reinversión."
+    ],
+    [
+      "operating_market",
+      "valuation",
+      "Precio pagado por la actividad",
+      "Análisis histórico de múltiplos",
+      "Múltiplos simultáneos",
+      "Contrastar EV por ventas y bruto frente a capitalización por ventas o equivalentes sectoriales."
     ],
     [
       "scenario_targets",
@@ -1112,6 +1136,42 @@ export const THESIS_FRAMEWORK = Object.freeze({
       "Al menos cinco ejercicios cuando haya guidance; mismo denominador GAAP/no GAAP."
     ],
     [
+      "credibility_sales",
+      "management",
+      "Ejecución de ingresos",
+      "Cumplimiento histórico de objetivos y guidance",
+      [
+        "Publicado",
+        "Ejercicio",
+        "Mín.",
+        "Centro",
+        "Máx.",
+        "Real",
+        "Δ mín.",
+        "Δ centro",
+        "Δ máx."
+      ],
+      "Guía inicial, revisiones y cierre. Documentar adquisiciones, cambios de definición y explicación verificable."
+    ],
+    [
+      "credibility_profit",
+      "management",
+      "Ejecución de rentabilidad",
+      "Cumplimiento histórico de objetivos y guidance",
+      [
+        "Publicado",
+        "Ejercicio",
+        "Mín.",
+        "Centro",
+        "Máx.",
+        "Real",
+        "Δ mín.",
+        "Δ centro",
+        "Δ máx."
+      ],
+      "Separar indicador ajustado y contabilizado. Medir errores con signo y sesgo, sin probabilidades."
+    ],
+    [
       "capital_allocation",
       "management",
       "Asignación de capital",
@@ -1280,6 +1340,19 @@ export const THESIS_FRAMEWORK = Object.freeze({
       "Bear, Base y Bull año a año; distinguir estimación propia, consenso y dato."
     ],
     [
+      "guide_link",
+      "valuation",
+      "Credibilidad y presupuesto",
+      "Hipótesis de partida",
+      [
+        "Ventas 4T",
+        "Aj. 4T",
+        "Ventas FY",
+        "Aj. FY"
+      ],
+      "Adaptar trimestre o periodo. Conciliar previsión reciente, histórico, metas de largo plazo y desviaciones."
+    ],
+    [
       "projected_income",
       "valuation",
       "Cuenta de resultados proyectada",
@@ -1320,6 +1393,51 @@ export const THESIS_FRAMEWORK = Object.freeze({
       "Cinco ejercicios por escenario; conciliación de FCF y financiación."
     ],
     [
+      "operating_path",
+      "valuation",
+      "Factores comerciales",
+      "Proyecciones financieras a cinco años",
+      [
+        "Caso",
+        "Año",
+        "Media",
+        "Ventas",
+        "Δ ventas"
+      ],
+      "Unidades operativas, volumen, precio, mezcla y perímetro. Adaptar al negocio."
+    ],
+    [
+      "margin_drivers",
+      "valuation",
+      "Costes y persistencia",
+      "Proyecciones financieras a cinco años",
+      [
+        "Caso",
+        "Año",
+        "Bruto",
+        "EBIT"
+      ],
+      "Identificar costes por función, temporalidad, evidencia rival y palanca cuantitativa."
+    ],
+    [
+      "earnings_bridge",
+      "valuation",
+      "Del resultado ajustado al operativo",
+      "Proyecciones financieras a cinco años",
+      [
+        "Caso",
+        "Año",
+        "Ajustado",
+        "Acciones",
+        "Otros",
+        "EBITDA",
+        "D&A",
+        "EBIT",
+        "NOPAT"
+      ],
+      "Separar ajustes excepcionales y desembolsos de remuneración."
+    ],
+    [
       "financing_projection",
       "valuation",
       "Inversión, financiación y dilución",
@@ -1338,6 +1456,20 @@ export const THESIS_FRAMEWORK = Object.freeze({
         "Acciones finales"
       ],
       "Anual o mensual cuando el riesgo de liquidez lo exija; comprobar capacidad de financiación."
+    ],
+    [
+      "funding_path",
+      "valuation",
+      "Calendario de tesorería y dilución",
+      "Necesidades de inversión y financiación",
+      [
+        "Caso",
+        "Año",
+        "Pagos",
+        "Emisión",
+        "Liquidez"
+      ],
+      "Ensayar ruptura intermedia, límites finitos, precio de emisión y derechos."
     ],
     [
       "multiples_history",
@@ -1418,6 +1550,67 @@ export const THESIS_FRAMEWORK = Object.freeze({
       "Elegido, actual, mediana, media, pares y actual ±20 %. Documentar cada N/M o N/D y el puente de derechos."
     ],
     [
+      "operating_kpis",
+      "valuation",
+      "Histórico operativo trimestral",
+      "Análisis histórico de múltiplos",
+      [
+        "Periodo",
+        "Cierre",
+        "Ventas",
+        "Bruto",
+        "Captación",
+        "Dato posterior"
+      ],
+      "Usuarios activos o unidad equivalente, ARPU, adquisición, retención y bajas. Explicar ausencias."
+    ],
+    [
+      "operating_ltm",
+      "valuation",
+      "Fundamentales y precio tras resultados",
+      "Análisis histórico de múltiplos",
+      [
+        "Periodo",
+        "Bruto",
+        "EBIT",
+        "FCF norm.",
+        "FCFF econ.",
+        "Acc. M",
+        "Capitaliz."
+      ],
+      "Precio tras publicación y múltiplos de idéntica fecha con deuda y acciones conocidas."
+    ],
+    [
+      "terminal_evidence",
+      "valuation",
+      "Reinversión y duración",
+      "Análisis histórico de múltiplos",
+      [
+        "Caso",
+        "Capital",
+        "R",
+        "g final",
+        "FCF norm.",
+        "EV / N"
+      ],
+      "Histórico y pares admisibles, transición, tasa, rentas defendibles y riesgos sin duplicar."
+    ],
+    [
+      "terminal_path",
+      "valuation",
+      "Transición de crecimiento",
+      "Análisis histórico de múltiplos",
+      [
+        "Caso",
+        "Año",
+        "Ventas",
+        "NOPAT",
+        "Reinv.",
+        "FCFF"
+      ],
+      "Convergencia por escenario y rendimiento incremental contrastado."
+    ],
+    [
       "multiple_valuation",
       "valuation",
       "Puente IDC y valoración por múltiplos",
@@ -1435,6 +1628,17 @@ export const THESIS_FRAMEWORK = Object.freeze({
         "Justificación"
       ],
       "Tres escenarios; cálculo completo y múltiplo sustentado."
+    ],
+    [
+      "value_bridge",
+      "valuation",
+      "Atribución de cambios de valor",
+      "Valoración por múltiplos",
+      [
+        "Paso",
+        "Cambio"
+      ],
+      "Pasos ordenados de ventas, margen, caja, financiación y múltiplo. En alta nueva comparar sensibilidad definida."
     ],
     [
       "dcf_valuation",
@@ -1470,6 +1674,20 @@ export const THESIS_FRAMEWORK = Object.freeze({
         "Condiciones de invalidación"
       ],
       "Bear, Base y Bull; estrés separado cuando corresponda; sin probabilidades inventadas."
+    ],
+    [
+      "plan_test",
+      "valuation",
+      "Cumplimiento del plan estratégico de la dirección",
+      "Escenarios Bear, Base y Bull",
+      [
+        "Caso",
+        "Ventas",
+        "EBIT",
+        "Ajustado",
+        "FCFF"
+      ],
+      "Resolver los requisitos económicos de las metas sin asignar un peso al cuarto caso. Acotar si faltan metas."
     ],
     [
       "price_cagr",
@@ -1720,7 +1938,7 @@ export const THESIS_FRAMEWORK = Object.freeze({
 });
 export const THESIS_SECTIONS=THESIS_FRAMEWORK.sections;
 // The previous catalogue used identical chapter/subheading layout. Preserve reading historical reports without granting current compliance.
-const hasMigratedLayout=full=>["2026-12-08.3","2026-12-11.1",THESIS_FRAMEWORK.version].includes(full?.framework_version);
+const hasMigratedLayout=full=>["2026-12-08.3","2026-12-11.1","2026-12-13.2",THESIS_FRAMEWORK.version].includes(full?.framework_version);
 // Public metadata only. Authorization is enforced by Drive on each file.
 export const THESIS_DOWNLOADS = Object.freeze({
  "6268":{"pdf":{"id":"1OOigM_9SPJx34dgokwiJE_n1wuw-pPph","sha256":"887a75f49d205fd25f48f69c4b3a7c41944f15d867a60f5da1291829fc741f6c","bytes":17997}},
@@ -1734,7 +1952,7 @@ export const THESIS_DOWNLOADS = Object.freeze({
  "CMS":{"pdf":{"id":"1mMLZvpyfGv9lebcAiR2ivZbQu1if0stB","sha256":"ce2ff611741b76a2c46d60817a218ff4eea85073df6537a03d9bf35fa0996866","bytes":12774}},
  "DTE":{"pdf":{"id":"1CMPaOMHoLXAEA7wiKnRvlWzdxEAOJ9rD","sha256":"3e79b7985c682214b15e8277737893325726742113c75dd4238ab71ea01e4e7f","bytes":13700}},
  "FE":{"pdf":{"id":"1o2F86Ya-Z9Xjn315RsEoxg7OSEzkF3hx","sha256":"7d04d50f1129b0177d7e5e9b6a50a0b81cc9ce8a6c3ec97614217a3615ff1942","bytes":8907}},
- "HIMS":{"xlsx":{"id":"1OlAeKpHBQ06eBbHDV5BQGt4jg_uENLO6","sha256":"d9a3dac95558758bb9eb4ce65f6b259275d3dc90f0613eed9a4f1d201c347209","bytes":194667},"pdf":{"id":"1adGsn1ibW9XpmsSsuGAvOtbIkaDtgfWB","sha256":"27c1690ff46dc432023bc4164d2aade9d5d1cd3c54f71b376445a3b54c34ae23","bytes":5140785}},
+ "HIMS":{"pdf":{"id":"1adGsn1ibW9XpmsSsuGAvOtbIkaDtgfWB","sha256":"07e59304a17bae5ffa1ee1afd4be94777762d117e5ed8f3a1d803d02471211b0","bytes":4786241},"xlsx":{"id":"14Tsi1oJBCw_iBIElNBP428TVGNo8M3X2","sha256":"3a2d0885eeca1a4bea809b29c9daf041d175fa2a1d2d875738110d54abda9a57","bytes":320644}},
  "META":{"xlsx":{"id":"1iOVZ7Y08lG0VtiQhKUWKZwDBI35OnQmc","sha256":"4daba6ba9b73c29fd0416134a850ee1600a5574c00d7b985abebfdd424bb6575","bytes":192477},"pdf":{"id":"1A9x69-1QHsOV4Aj8e2bUbMHuPmQgCKDd","sha256":"455c47a43761d8d6d04b0b2d565ee65d1b01d829ac4662f0bc2f0a1c8f6076a0","bytes":3079420}},
  "MOG.A":{"pdf":{"id":"19bFDzPjK7027gSFIuxLB-SEHTYeiPkqL","sha256":"eef2c41015d862a35e5f69239c05f2ba4053fd864db6019848538aad7585288e","bytes":5409}},
  "MP":{"pdf":{"id":"1T3ppAB64iAbHcZnI7gXC8EH70ttJQ-JI","sha256":"e1efaf52b8ae38f696e10f3ea75fc9f4b425dfac53cd54e323f8676e25994360","bytes":5726}},
@@ -1808,7 +2026,7 @@ export const THESIS_IMPACT = Object.freeze({
  "6.3":["Trayectoria profesional y reputación","Riesgo","Credibilidad","Reduce el peso de objetivos sin respaldo y documenta incidentes de gobierno."],
  "6.4":["Remuneración e incentivos","Supuesto","Incentivos","Incluye el coste del plan retributivo y contrasta sus metas con creación de valor por acción."],
  "6.5":["Skin in the game y estructura accionarial","Riesgo","Gobierno","Evalúa control, vinculadas y derechos minoritarios antes de aceptar una posición."],
- "6.6":["Cumplimiento histórico de objetivos y guidance","Control","Fiabilidad","Compara previsiones pasadas con resultados para acotar el intervalo de ventas y margen."],
+ "6.6":["Cumplimiento histórico de objetivos y guidance","Control","Fiabilidad","Compara rangos iniciales y revisados con lo realizado. La credibilidad de ventas y rentabilidad cambia el punto de partida de 9.1. Justifica desviaciones materiales."],
  "6.7":["Política de asignación de capital","Cálculo","Destino de caja","Asigna efectivo a inversión, adquisiciones, dividendos, deuda o recompras una sola vez."],
  "7.1":["Debilidades","Riesgo","Fragilidad","Asocia cada debilidad a un coste o una menor productividad en el escenario adverso."],
  "7.2":["Amenazas","Riesgo","Choques","Delimita intensidad y duración de un evento externo y el efectivo necesario para resistirlo."],
@@ -1829,7 +2047,7 @@ export const THESIS_IMPACT = Object.freeze({
  "9.4":["Análisis histórico de múltiplos","Decisión","Múltiplo","Selecciona desde los cierres posteriores y la economía terminal sin leer el objetivo anterior. Si falta evidencia de duración, reconstruye la caja sostenible. Calcula la persistencia implícita al final y refuta la decisión en G04."],
  "9.5":["Valoración por múltiplos","Cálculo","Valor del negocio","Multiplica el flujo sostenible por un múltiplo compatible, o usa beneficio por acción con PER."],
  "9.6":["Descuento de flujos de caja (DCF)","Cálculo","Valor descontado","Descuenta flujos y residual a la misma fecha. Contrasta reinversión, crecimiento y coste del capital."],
- "9.7":["Escenarios Bear, Base y Bull","Control","Escenarios","Coordina demanda, margen, financiación y dilución sin mezclar los tres desenlaces."],
+ "9.7":["Escenarios Bear, Base y Bull","Control","Escenarios","Compara los tres escenarios financiados y despeja las condiciones que exige cumplir el plan comunicado."],
  "9.8":["Precios objetivos y CAGR","Cálculo","Precio y CAGR","Pasa del valor del negocio al accionista y anualiza respecto al precio observado."],
  "9.9":["Margen de seguridad y precios de entrada","Cálculo","Entrada","Trae el precio de salida al presente con la rentabilidad exigida. Separa el descuento adicional."],
  "9.10":["Análisis de sensibilidad","Control","Sensibilidad","Cambia una variable cada vez y después combina tensiones coherentes para localizar el punto de ruptura."],
@@ -1902,7 +2120,7 @@ function valuationGuide(){
   '<section class="valuation-example" aria-labelledby="example-title"><span class="kicker">HIMS · CASO CENTRAL</span><h3 id="example-title">Sensibilidad del caso central</h3>'+
   '<p>El control varía el flujo del escenario central y conserva el múltiplo elegido en 9.4 salvo que se indique otro. Cada tramo de opciones se vuelve a evaluar al precio resultante.</p>'+
   '<div class="valuation-controls"><label>Variación del flujo<select id="val-flow"><option value="-20">−20 %</option><option value="-10">−10 %</option><option value="0" selected>Sin cambio</option><option value="10">+10 %</option><option value="20">+20 %</option></select></label>'+
-  '<label>Múltiplo de salida<select id="val-multiple"><option value="8">8 ×</option><option value="'+series94.HIMS.model.multiple+'" selected>9,3219 ×</option><option value="12">12 ×</option></select></label>'+
+  '<label>Múltiplo de salida<select id="val-multiple"><option value="8">8 ×</option><option value="'+series94.HIMS.model.multiple+'" selected>'+fmt(series94.HIMS.model.multiple,4)+' ×</option><option value="12">12 ×</option></select></label>'+
   '<label>Rentabilidad exigida<select id="val-rate"><option value="10">10 %</option><option value="12">12 %</option><option value="15" selected>15 %</option><option value="20">20 %</option></select></label></div>'+
   '<dl id="val-results" aria-live="polite">'+renderValuationReadout(valuationExample())+'</dl>'+
   '<p class="valuation-note">La referencia histórica es 14,87 USD del 04/12/2026. La salida corresponde al 31/12/2031. La columna K del Excel usa cinco años exactos. El retorno y la entrada por fechas usan los 1.853 días entre los dos cierres divididos entre 365,25. El precio final es el mismo en ambos cálculos de rentabilidad. Se mantienen los derechos y la financiación del caso central. Cambiar la rentabilidad exigida modifica solo la entrada. Esta prueba no actualiza la tesis. <a href="./reports/HIMS/index.html#sub-9-5">Leer el cálculo completo de HIMS</a></p></section>'+
@@ -1912,7 +2130,7 @@ function valuationGuide(){
   '<div class="thesis-math-scroll" tabindex="0">'+renderThesisLatex('\\mathrm{CAGR}_{5}=\\left(\\frac{P_{5}}{P_{0}}\\right)^{1/5}-1',true)+'</div>'+
   '<p><strong>F32 y K32.</strong> El método EV/FCF aplica el múltiplo de B25 al flujo de salida, resta deuda neta y divide entre acciones. Una celda vacía puede indicar que el método no es aplicable. K36 promedia las tasas disponibles de K31 a K35. Anualizar el promedio de precios de F36 puede dar otra cifra.</p>'+
   '<p><strong>F39 y K39.</strong> La tesis conserva su cálculo separado. El enlace de A40 lleva a <strong>7.TIKR_IS, celda E67</strong>. Allí se concilian flujo, deuda, derechos y acciones según el método de la empresa. La pestaña 1.IS contiene la cuenta de resultados. La fila 39 queda fuera del promedio.</p>'+
-  '<p>En HIMS, E67 usa el múltiplo de E30, el efectivo de las opciones y las acciones adicionales. Editar B25 cambia el contraste. Para entender una diferencia, compara primero el precio de referencia, el objetivo y los años. Después revisa caja, financiación y dilución. La rentabilidad por fechas del informe conserva su propio plazo.</p>'+
+  '<p>En HIMS, 9.4 Operaciones lleva de los rangos y clientes al margen, las emisiones, la transición y el valor. La columna C recoge el central desde la fila 78. C1094 calcula el múltiplo, C1110 el precio y C1131 el CAGR por fechas. E67 usa el múltiplo de E30, el efectivo de las opciones y las acciones adicionales. Editar B25 cambia el contraste. Para entender una diferencia, compara primero el precio de referencia, el objetivo y los años. Después revisa caja, financiación y dilución. La rentabilidad por fechas del informe conserva su propio plazo.</p>'+
   '<p>Los enlaces privados se abren en Drive con la cuenta propietaria. Descarga el archivo XLSX para conservar las fórmulas y los gráficos de Excel. Las fichas de seguimiento sin tesis completa disponen únicamente de su PDF.</p></details>'+
   '</section>';
 }
@@ -1955,6 +2173,7 @@ export function renderThesisFramework(){
   if(title!==sub)throw Error("Falta revisar el mapa de valoración del epígrafe "+number);
   return '<li id="epigrafe-'+number.replace(".","-")+'" data-impact-type="'+h(type)+'" data-framework-subsection="'+h(s)+'-'+(j+1)+'"><span class="framework-subtitle">'+(i+1)+'.'+(j+1)+'. '+h(sub)+'</span><span class="framework-impact"><b>'+h(type)+' · '+h(variable)+'</b>'+h(effect)+'</span>'+(items?'<ul class="framework-deliverables">'+items+'</ul>':'')+'</li>';
  }).join("")+'</ol></li>').join("")+'</ol>'+
+ '<p class="midas-method-status"><strong>Ediciones evaluadas</strong> · HIMS aplica 2026-12-13.3. ADBE, MSFT, META, PLTR, CAT, SYM y NAUT conservan la revisión de valoración 2026-12-13.2 y sus reservas.</p>'+
  '<p class="midas-method-status">Las cifras, columnas y gráficos deben tener fuentes, fechas y unidades verificables. Un dato no publicado se declara N/D y se explica; una entrega ausente no se certifica sin excepción autorizada. Migración: primero HIMS; después, las demás tesis. Historial de actualizaciones al final de la conclusión.</p></section>';
 }
 // Preserve the previously released layout until each issuer is substantively migrated.
