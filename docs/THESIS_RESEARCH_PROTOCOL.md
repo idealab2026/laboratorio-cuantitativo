@@ -103,7 +103,7 @@ Fórmulas mínimas, adaptadas a la convención explícita del modelo:
 
 `Precio_para_r = Precio_objetivo_base / (1 + r)^N`
 
-Definir `N` mediante las fechas y la convención temporal; no imponer cinco años exactos cuando el intervalo sea distinto. Explicar dividendos y distribuciones si forman parte del retorno. Los cálculos de capitalización y descuento no sustituyen un modelo de caja si hay restricciones de liquidez.
+En la comparación homogénea del Excel utilizar N = 5 tanto para cada método como para el objetivo de la tesis a cinco años. En el informe y la entrada por fechas definir N mediante las fechas y la convención temporal. Mostrar ambas lecturas juntas si el intervalo difiere y comprobar que con el mismo precio inicial, objetivo y plazo el retorno coincide antes de redondear. Explicar dividendos y distribuciones si forman parte del retorno. Los cálculos de capitalización y descuento no sustituyen un modelo de caja si hay restricciones de liquidez.
 
 Todos los resultados públicos deben formar parte de un modelo o registro reproducible accesible públicamente. Incluye inputs y cálculos intermedios suficientes, no solo el target final. Cada número del informe debe quedar clasificado y localizado conforme al estándar editorial.
 

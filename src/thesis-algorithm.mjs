@@ -51,7 +51,8 @@ function priceBridge(enterprise,c){
  return {liquid,debt,shares,premium,claims,equity,exit:equity/shares};
 }
 function returns(exit,required){
- return {entry:exit/(1+required/100)**years,cagr:100*((exit/reference)**(1/years)-1)};
+ const annualized=n=>100*((exit/reference)**(1/n)-1);
+ return {entry:exit/(1+required/100)**years,cagr:annualized(years),cagr5:annualized(5)};
 }
 
 export function thesisScenario(key="base",required=15){

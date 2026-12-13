@@ -1,4 +1,4 @@
-import {renderThesisAlgorithm,mountThesisAlgorithm,valuationExample} from "./thesis-algorithm.mjs?v=1599d89e1abb";
+import {renderThesisAlgorithm,mountThesisAlgorithm,valuationExample} from "./thesis-algorithm.mjs?v=dc5df7061cce";
 export {valuationExample};
 export const mountThesisMethod=root=>mountThesisAlgorithm(root,THESIS_IMPACT);
 import {renderThesisLatex} from "./thesis-latex.mjs?v=8409af78cfed";
@@ -1668,27 +1668,27 @@ export const THESIS_DOWNLOADS = Object.freeze({
  "6268":{"pdf":{"id":"1OOigM_9SPJx34dgokwiJE_n1wuw-pPph","sha256":"4cb01c6c2acc58ae8bcddfae7bb0efe6c82dba93ab965445e06fc0a78a236af0","bytes":60266}},
  "6324":{"pdf":{"id":"1WSl_hD2X3MzgcEB5JLSP-46YbfbCWVwq","sha256":"3a9657a16c39bf1d597571a1e137d836d7e54250a603c16b0a4b4a050227a4c9","bytes":67017}},
  "ACS.MC":{"pdf":{"id":"1Z40R0SJxRDoTH3zyA7g9ONuy7Y34oR8t","sha256":"4e487428f37dc01ba3d43626a3356ff63e9c871ab751679d6d7a9a9bc0710e09","bytes":54765}},
- "ADBE":{"pdf":{"id":"117wPhL-YRl1KVgxPUiramk1HCWj5TGCy","sha256":"ec7a6b6d643976269a254c617e79a39a5951f39ca14508ade3b6e9ffb8d57d75","bytes":1481489},"xlsx":{"id":"12PsyTJUjXZ5bAaSfwo2U5GfgowcKiQDq","sha256":"e8e600d46928bccbb472fdcb9418192d1f463324b8da10e6f0a263e50f8710ff","bytes":208931}},
+ "ADBE":{"pdf":{"id":"117wPhL-YRl1KVgxPUiramk1HCWj5TGCy","sha256":"ec7a6b6d643976269a254c617e79a39a5951f39ca14508ade3b6e9ffb8d57d75","bytes":1481489},"xlsx":{"id":"165WMvHDuIYd_qwmVyDxzMiTc4t4x4Cqu","sha256":"fbbb00e21d955d1730f984a58c57cd9c97a02bbc5451d2985ad8711c4b0750ef","bytes":166427}},
  "AEP":{"pdf":{"id":"1Z-ooQHZBwQ4dyA23OGcxV6l0LJY22LuR","sha256":"bad44671c61d00a5722517ac911376ea61c6a55379908aa6260af9563238ba16","bytes":50899}},
  "AMZN":{"pdf":{"id":"1xznjyKkZ20MD46-fOUSiqQR79lk85LNB","sha256":"3987aad131c001ee59e5e01394b227855a936fc234980d046a6ef1616868b64f","bytes":54897}},
  "ASTS":{"pdf":{"id":"1AATEydXOs26PmMMNOUcjpV808n5yFyQc","sha256":"c7e9275dbf3352006b6ca2f1133218a54d74d7aab25061e327912f43fd13de13","bytes":54632}},
- "CAT":{"pdf":{"id":"1M6tQx-boviwcOa62KUdpR5E0mbOmR82N","sha256":"95924a37a8ce0e4745edc55c9a3542496159386e85ddc066ddbd92fde4934cc1","bytes":98019},"xlsx":{"id":"1CnUY6FIa91bzKaq1q3XSn04o12StAccQ","sha256":"036bd5940d2ad0fa5d69c4efe416bad7ff42746147d7080163969a0b35f50447","bytes":205480}},
+ "CAT":{"pdf":{"id":"1M6tQx-boviwcOa62KUdpR5E0mbOmR82N","sha256":"95924a37a8ce0e4745edc55c9a3542496159386e85ddc066ddbd92fde4934cc1","bytes":98019},"xlsx":{"id":"13wxHREVLKWYwKd96ivBlMGNG_l031cLP","sha256":"00a3c816e5d5d09d8f837077c6919ce96ff3762808d2915f250d247fca183e6e","bytes":161580}},
  "CMS":{"pdf":{"id":"1mMLZvpyfGv9lebcAiR2ivZbQu1if0stB","sha256":"a47bed4cfb17e602042b40830dcd40f9370e02374332342ad72be1ac1da079b8","bytes":55036}},
  "DTE":{"pdf":{"id":"1CMPaOMHoLXAEA7wiKnRvlWzdxEAOJ9rD","sha256":"6671c0373e2d2393b2da105ce9578cc222fc8a263aaf162509b93af16de41f57","bytes":55934}},
  "FE":{"pdf":{"id":"1o2F86Ya-Z9Xjn315RsEoxg7OSEzkF3hx","sha256":"bb8f5989cbbf6566c415e52eec5d3cdb2e41e7091d1953d9d6280ae95266dbbc","bytes":51112}},
- "HIMS":{"pdf":{"id":"1adGsn1ibW9XpmsSsuGAvOtbIkaDtgfWB","sha256":"841ef6bca3d5d7c72be7ecb3653fb244c87bcadd02bd4f5c90379c52856f963d","bytes":4270205},"xlsx":{"id":"13sKecIWYk78gXWi407rrh-VjW2QxgdEF","sha256":"74bbf618d30015c583ddc4db0c4f4c941849c454b0367e1259f4746493e6cf17","bytes":207031}},
- "META":{"pdf":{"id":"1A9x69-1QHsOV4Aj8e2bUbMHuPmQgCKDd","sha256":"4cf2d8c12b363db75256f0ff146ff730fc42d791ecc7d4cd4c5bfa7c87a82147","bytes":95177},"xlsx":{"id":"1vHo04iMshu7ZIGwaQSw7aV0jWcdHppQv","sha256":"e66cf370c3d97894784b40d5db7e68b7ac9f6e9828c69d69c4f37e5e666d1197","bytes":208860}},
+ "HIMS":{"pdf":{"id":"1adGsn1ibW9XpmsSsuGAvOtbIkaDtgfWB","sha256":"841ef6bca3d5d7c72be7ecb3653fb244c87bcadd02bd4f5c90379c52856f963d","bytes":4270205},"xlsx":{"id":"1_d_ZJZ1WAEa8e2qjUt8xZ1PInJ9XsSNR","sha256":"aa876001d20061092361d5c032562a405efa3ca619e069c13666be1d543781ff","bytes":163323}},
+ "META":{"pdf":{"id":"1A9x69-1QHsOV4Aj8e2bUbMHuPmQgCKDd","sha256":"4cf2d8c12b363db75256f0ff146ff730fc42d791ecc7d4cd4c5bfa7c87a82147","bytes":95177},"xlsx":{"id":"1tLm-fi5x2wKHG8RYEF5EWFA97c47itPU","sha256":"8a9a6832cd62f2a578c6403c0280f2390feb79db827149278b386fe7e8a34307","bytes":166339}},
  "MOG.A":{"pdf":{"id":"19bFDzPjK7027gSFIuxLB-SEHTYeiPkqL","sha256":"5ea184c5cd018f4eb7c17219d8ee1503a2f9614b766cbcd0ffe123e5095395a1","bytes":47736}},
  "MP":{"pdf":{"id":"1T3ppAB64iAbHcZnI7gXC8EH70ttJQ-JI","sha256":"1a31a334634651e48d18884754a70dcb27da32937df315eb13a004bf2cdcf766","bytes":48036}},
- "MSFT":{"pdf":{"id":"1chBIakTeYVlayJqPN8nDCVimkgM9JMxE","sha256":"0eab681811568a07cac3de1b1cc8c1b970c464ded5f8bbfa9dcd76ac11e4e13d","bytes":84007},"xlsx":{"id":"1c5z3LGzvr5T2WIWI9bFeg0RPQD-9WlPO","sha256":"aed65256d4a55b1e56eedcc6fbab427f3f92218b5cdc8412b000f5659f7e0ae0","bytes":209776}},
- "NAUT":{"pdf":{"id":"1ZjnuKeHtUstkzg-j3Kk_UUUo1ePwsplf","sha256":"d6ee3a41e64d68d37e59735c8aa7b0f6978594b57d313e5623d3a686717c582c","bytes":115667},"xlsx":{"id":"1gh0JWPh9Z4wu40lmyNlVsaNXYG4E7GaY","sha256":"ca85d0d89f2cb918cd0f0306f5fb31a606a5f59fa693d2ddb56d5386592bb3e3","bytes":202248}},
+ "MSFT":{"pdf":{"id":"1chBIakTeYVlayJqPN8nDCVimkgM9JMxE","sha256":"0eab681811568a07cac3de1b1cc8c1b970c464ded5f8bbfa9dcd76ac11e4e13d","bytes":84007},"xlsx":{"id":"1hrztnSaNocv10JyR-dqYtlERCw8Qajnc","sha256":"72c4b1cb93fc1e52d9e809e19860e83104b50df9f3a99687ff1a1c334f32faad","bytes":167284}},
+ "NAUT":{"pdf":{"id":"1ZjnuKeHtUstkzg-j3Kk_UUUo1ePwsplf","sha256":"d6ee3a41e64d68d37e59735c8aa7b0f6978594b57d313e5623d3a686717c582c","bytes":115667},"xlsx":{"id":"1WMDUvJPEFMqo8VsQAce3GbGvdzJWm2NL","sha256":"fc97005387ddf3b8442ebc33e8da6a0a2b0bc66f43b4e4243709a39128d30f16","bytes":157447}},
  "NET":{"pdf":{"id":"1R_OD4F5FWRoEmVx8xlmbSHQz1tsv9iDK","sha256":"0e5129f592187a7761591661346b7864fdd8e6e2266f974803e069ec579cfb7c","bytes":69008}},
  "NFLX":{"pdf":{"id":"1Hv8K8kqw5SbpTbNd9lXmM2uZO5cRdGmE","sha256":"c8c82e2b8d4fd0dc859b00ee047b15a6c9755bd8a9a3d7660e0cbbd4f442699f","bytes":64725}},
  "NOVT":{"pdf":{"id":"12RsrviA3twnTGiLPL7UjRKc88XMjzIjW","sha256":"465a05648b77ed660a045d01b9003bf48dd0eefb3059e20a11f6954e23ed0cbc","bytes":63530}},
  "NVDA":{"pdf":{"id":"14fLlPoalHOj33erBtVWn4vvj_EBP3knA","sha256":"731f85bddfecd2e76e6afcb3280c83431bd24d08f6595115ab088cb6e8c61449","bytes":144001}},
  "NVEC":{"pdf":{"id":"1S4nfHcvzjJsaSODSrZ9fMbOO84YvAgsi","sha256":"15aae876c26caa3edf8dcd48ee0820f3dee8888a6a02a517af64633d9c14a1ee","bytes":63497}},
- "PLTR":{"pdf":{"id":"15C403C8l677CbyVV8mj2gZsyP3H5uEfv","sha256":"fe29f57a5e6ee5794323baf4530632702c496de1dc558c0a7a2a9c20d8850c97","bytes":102469},"xlsx":{"id":"1ZcDUBpjCJrumitv9PWTSREPfCXvSdIJk","sha256":"da5ce90a83e802e76c9eacbdbb0098054ac485a81778a1dbe4b10b2f00a94606","bytes":207619}},
- "SYM":{"pdf":{"id":"1JzqmsKeT7PT32PJg6BbnSBoOqEYL4-SE","sha256":"0dd7cfc2da84b9872fa7e8cf41e14954a889ee8925e60fec250330d56583d454","bytes":70575},"xlsx":{"id":"10uP_-YrWl7SaGHpH4ATaOXU9Yj1EQ_YR","sha256":"8ad58b4ca08b014e3d10ccdd62205839d0e74c59e2298f6c4a1dc38577bf545e","bytes":204676}},
+ "PLTR":{"pdf":{"id":"15C403C8l677CbyVV8mj2gZsyP3H5uEfv","sha256":"fe29f57a5e6ee5794323baf4530632702c496de1dc558c0a7a2a9c20d8850c97","bytes":102469},"xlsx":{"id":"1YmbQmNbnotgRxMBpge_B50rVoRRqjqnc","sha256":"1701743e62d7a7af2c73497f33b51472619c016e77bed1f87ebb0715daaf6f51","bytes":164089}},
+ "SYM":{"pdf":{"id":"1JzqmsKeT7PT32PJg6BbnSBoOqEYL4-SE","sha256":"0dd7cfc2da84b9872fa7e8cf41e14954a889ee8925e60fec250330d56583d454","bytes":70575},"xlsx":{"id":"1ZeMWW8SUxDI8zRT4AyQXgXCZmM45PvM9","sha256":"c35fb826a51cc64cb94bb4524267615d1b3d3299200a8cfd1af2ec03131cac82","bytes":160460}},
  "VIST":{"pdf":{"id":"1l_ChPiSdsBbbicgpqU9Jeyz92VcdpE4O","sha256":"91c9a7edc37adf218d5b507c00de65e9fc12bf8bf72e78b119dbc5597ac7952b","bytes":52775}},
  "VST":{"pdf":{"id":"1eeDceRIc4embL44pqQ0x2vwe7kOALEoD","sha256":"4f2fb76636ff309ab717d395c3206cf7a376ccbdb945dd8c0599508605cf09bb","bytes":50822}},
  "XE":{"pdf":{"id":"133-TJXOmvy70x1TwgOVv4ItwbUpXoo42","sha256":"b0139014017319730f07f10dd5f99810f7698a598a8ebd5257ef12eceb2d5146","bytes":48172}},
@@ -1807,7 +1807,7 @@ export function renderThesisDownloads(ticker) {
 export function renderValuationReadout(model) {
  const num=(n,d=2)=>n.toLocaleString("es-ES",{minimumFractionDigits:d,maximumFractionDigits:d});
  return [["Flujo normalizado",num(model.flow)+" MUSD"],["Valor del negocio",num(model.enterprise)+" MUSD"],
-         ["Salida en 2031",num(model.exit)+" USD"],["Retorno anual",num(model.cagr)+" %"],["Entrada máxima",num(model.entry)+" USD"]]
+         ["Salida en 2031",num(model.exit)+" USD"],["CAGR a 5 años · K39",num(model.cagr5)+" %"],["CAGR por fechas",num(model.cagr)+" %"],["Entrada por fechas",num(model.entry)+" USD"]]
   .map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+value+'</dd></div>').join("");
 }
 
@@ -1847,9 +1847,15 @@ function valuationGuide(){
   '<label>Múltiplo de salida<select id="val-multiple"><option value="14">14 ×</option><option value="16.996234940326097" selected>16,9962 ×</option><option value="20">20 ×</option></select></label>'+
   '<label>Rentabilidad exigida<select id="val-rate"><option value="10">10 %</option><option value="12">12 %</option><option value="15" selected>15 %</option><option value="20">20 %</option></select></label></div>'+
   '<dl id="val-results" aria-live="polite">'+renderValuationReadout(valuationExample())+'</dl>'+
-  '<p class="valuation-note">La referencia histórica es 14,87 USD del 04/12/2026. La salida corresponde al 31/12/2031. Se mantienen los derechos y la financiación del caso central. Cambiar la rentabilidad exigida modifica solo la entrada. Esta prueba no actualiza la tesis. <a href="./reports/HIMS/index.html#sub-9-5">Leer el cálculo completo de HIMS</a></p></section>'+
+  '<p class="valuation-note">La referencia histórica es 14,87 USD del 04/12/2026. La salida corresponde al 31/12/2031. La columna K del Excel usa cinco años exactos. El retorno y la entrada por fechas usan los 1.853 días entre los dos cierres divididos entre 365,25. El precio final es el mismo en ambos cálculos de rentabilidad. Se mantienen los derechos y la financiación del caso central. Cambiar la rentabilidad exigida modifica solo la entrada. Esta prueba no actualiza la tesis. <a href="./reports/HIMS/index.html#sub-9-5">Leer el cálculo completo de HIMS</a></p></section>'+
   '<details class="valuation-detail"><summary>Cómo se decide si una empresa puede ser pilar</summary><p>Hay que demostrar ingresos resistentes, caja recurrente después de reinvertir, retornos sostenibles sobre el capital adicional, un balance que permita superar el caso adverso y una dirección que asigne bien el capital. Se registra qué dato invalidaría esa clasificación. Después se comprueba si el precio ofrece suficiente rentabilidad para el riesgo asumido.</p></details>'+
-  '<details class="valuation-detail"><summary>Cómo leer el Excel privado de cada tesis</summary><p>En 4.Valoracion abre la fila 39 para ver el valor por acción de la tesis. La fila 32 muestra el contraste EV / FCF de la plantilla y la 36 promedia los métodos disponibles. Los importes pueden diferir si la deuda automática, las acciones o la definición de caja difieren del informe. Una celda sin resultado indica que ese método puede no ser aplicable.</p><p>En 7.TIKR_IS consulta la fecha de corte y los supuestos de ventas, costes y reinversión. Las filas 60 a 77 concilian la valoración del informe. En 1.IS y 2.FCF se calcula la proyección a cinco años. En 3.ROIC se contrasta el retorno del capital. Consulta primero las limitaciones de la serie y el perímetro de cada negocio.</p><p>En las tesis históricas se respetan los métodos y los límites del informe original. Los archivos con acceso restringido se abren en Drive con la cuenta propietaria. Las fichas de seguimiento sin tesis completa disponen únicamente de su PDF.</p></details>'+
+  '<details class="valuation-detail" id="excel-valoracion"><summary>Cómo leer el Excel privado de cada tesis</summary>'+
+  '<p>Abre <strong>4.Valoracion</strong>. B21 contiene el precio de partida. En la columna F se lee el objetivo y en K la tasa de crecimiento anual compuesto del precio, sin dividendos. Cada fila usa su propio objetivo a cinco años.</p>'+
+  '<div class="thesis-math-scroll" tabindex="0">'+renderThesisLatex('\\mathrm{CAGR}_{5}=\\left(\\frac{P_{5}}{P_{0}}\\right)^{1/5}-1',true)+'</div>'+
+  '<p><strong>F32 y K32.</strong> El método EV/FCF aplica el múltiplo de B25 al flujo de salida, resta deuda neta y divide entre acciones. Una celda vacía puede indicar que el método no es aplicable. K36 promedia las tasas disponibles de K31 a K35. Anualizar el promedio de precios de F36 puede dar otra cifra.</p>'+
+  '<p><strong>F39 y K39.</strong> La tesis conserva su cálculo separado. El enlace de A40 lleva a <strong>7.TIKR_IS, celda E67</strong>. Allí se concilian flujo, deuda, derechos y acciones según el método de la empresa. La pestaña 1.IS contiene la cuenta de resultados. La fila 39 queda fuera del promedio.</p>'+
+  '<p>En HIMS, E67 usa el múltiplo de E30, el efectivo de las opciones y las acciones adicionales. Editar B25 cambia el contraste. Para entender una diferencia, compara primero el precio de referencia, el objetivo y los años. Después revisa caja, financiación y dilución. La rentabilidad por fechas del informe conserva su propio plazo.</p>'+
+  '<p>Los enlaces privados se abren en Drive con la cuenta propietaria. Descarga el archivo XLSX para conservar las fórmulas y los gráficos de Excel. Las fichas de seguimiento sin tesis completa disponen únicamente de su PDF.</p></details>'+
   '</section>';
 }
 export function updateValuationSearch(root){
