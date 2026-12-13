@@ -2,8 +2,8 @@
   "schema": "midas_hims_reviewed_asset_index_v1",
   "ticker": "HIMS",
   "version": "2026-12-12",
-  "source_sha256": "f7545cb709719faa25696fcf34fe7eb2c4b4e0a25dd01b167d1624b63bdd44cb",
-  "numeric_registry_sha256": "f4c2bd47873601c5de6e65dff767a8474ffa1fe85e1277bdd04204a9355f1b2a",
+  "source_sha256": "78152ae637e5011ce9c74c07e6b52e0b4ee60b81baff8b53e1dc8ed0f3a46197",
+  "numeric_registry_sha256": "49305000786679b9d11dd3560283c7ed6261be59bebdcba4a7f2ab7eb87f6673",
   "valuation": {
     "referencePrice": 14.87,
     "referenceDate": "2026-12-04",
@@ -29,19 +29,19 @@
   },
   "files": {
     "index.html": {
-      "sha256": "190f6c7874a81f229ec412eb482dac8f7dfb76ca4258ae828f4e9ff708a992af",
-      "bytes": 1037601
+      "sha256": "7b3d0d4a952c02ab10451a8d26ce47ee3d626bc38a9619457f1cd532649da58d",
+      "bytes": 1078327
     },
     "HIMS-portal-local.pdf": {
-      "sha256": "71b55b64cd8e8eadaf6da9aa4355c0ea3560b2ec1e8a6492e7f06697261fdfd5",
-      "bytes": 3430210
+      "sha256": "406769448a4e2a5067165ed904e9d6d427798d4ecc5ce6122616fb2eb4412497",
+      "bytes": 3632584
     },
     "evidence/HIMS.md": {
-      "sha256": "f7545cb709719faa25696fcf34fe7eb2c4b4e0a25dd01b167d1624b63bdd44cb",
-      "bytes": 472233
+      "sha256": "78152ae637e5011ce9c74c07e6b52e0b4ee60b81baff8b53e1dc8ed0f3a46197",
+      "bytes": 472537
     },
     "evidence/TRAZABILIDAD_NUMERICA_HIMS.json": {
-      "sha256": "f4c2bd47873601c5de6e65dff767a8474ffa1fe85e1277bdd04204a9355f1b2a",
+      "sha256": "49305000786679b9d11dd3560283c7ed6261be59bebdcba4a7f2ab7eb87f6673",
       "bytes": 3705836
     },
     "evidence/FIGURES.json": {
@@ -429,8 +429,8 @@
       "bytes": 8697
     },
     "evidence/INDICE_TRAZABILIDAD.json": {
-      "bytes": 37440,
-      "sha256": "50fea67fb45a604ab3928fbcf192c8516c0d25210ae277f43698fd23033e2d9f"
+      "sha256": "f19aea770950279992163ac216a271dbe6c493db05ce562a20f2f4dabe43d74e",
+      "bytes": 37440
     },
     "evidence/workpapers/G03_ACQUISITION_OBLIGATION_RECONCILIATION_2026-12-09.json": {
       "sha256": "cc891f18d2f071b6eb7ffb794c4c6faf3bedac9258af761900c67da2ada04427",
@@ -636,5 +636,6 @@
       "sha256": "aec7c5186061cbaa6304ac3904dd0f12b25835a2d8035b2a81cb13a9843bb410",
       "bytes": 8874
     }
-  }
+  },
+  "editorial_revision": "2026-12-13"
 }

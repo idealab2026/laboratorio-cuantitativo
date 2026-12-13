@@ -1,12 +1,16 @@
-# HIMS · dictámenes de la edición del 12 de diciembre de 2026
+# HIMS · dictámenes de la revisión editorial del 13 de diciembre de 2026
 
-El revisor independiente aprobó las cinco puertas con reservas delimitadas para la edición sellada. La revisión de publicación comprobó los archivos en una entrega local de prueba.
+El revisor independiente ratificó G01 a G04 de la edición del 12 de diciembre para estas huellas y emitió un nuevo dictamen G05 sobre la presentación. El alcance editorial comprende la jerarquía, referencias, ecuaciones, lectura en pantalla y paginación de las tablas.
 
-**Informe SHA-256** `f7545cb709719faa25696fcf34fe7eb2c4b4e0a25dd01b167d1624b63bdd44cb`
+**Informe SHA-256** `78152ae637e5011ce9c74c07e6b52e0b4ee60b81baff8b53e1dc8ed0f3a46197`
 
-**Registro SHA-256** `f4c2bd47873601c5de6e65dff767a8474ffa1fe85e1277bdd04204a9355f1b2a`
+**Registro SHA-256** `49305000786679b9d11dd3560283c7ed6261be59bebdcba4a7f2ab7eb87f6673`
 
-**Inventario SHA-256** `a0bd3a2f1aec773f7b83e124b5af2c09188441ac427c49ff280f396ef916b806`
+**Inventario SHA-256** `72fa903a18809b9554850e41141fc85aaf6753d82fdb6e3a5e97854ad2dfc9ab`
+
+**Página web SHA-256** `7b3d0d4a952c02ab10451a8d26ce47ee3d626bc38a9619457f1cd532649da58d`
+
+**PDF SHA-256** `406769448a4e2a5067165ed904e9d6d427798d4ecc5ce6122616fb2eb4412497`
 
 ## G01 · Fuentes, cierres y procedencia
 
@@ -32,8 +36,8 @@ Importe, fecha y clasificación de pagos incrementales de Eucalyptus permanecen 
 
 Dos denominadores históricos positivos, normalización de G&A, contribución de Eucalyptus y disponibilidad de capital reducen la convicción en un valor puntual.
 
-## G05 · Plantilla, informe web, PDF y acceso a evidencia
+## G05 · Formato web y PDF, plantilla y acceso a evidencia
 
-**Aprobada con reservas delimitadas.** El revisor leyó las 265 páginas por extracción y verificó la plantilla de 13 capítulos y 99 epígrafes, 70 tablas y 32 familias gráficas con 59 paneles. Validó 152 huellas, 113 vínculos HTTPS comunes, 75 selectores y la ruta normal del lector en Chromium local. El acta de plantilla identifica las páginas efectivas de títulos y pies. La ratificación incorpora el arrastre explícito de G01 a G04 al paquete exacto.
+**Aprobada con reservas delimitadas.** El revisor verificó los trece capítulos y los 99 epígrafes, e identificó las páginas efectivas de las 70 tablas y 32 familias de figuras exigidas. Cotejó 151 matrices, 59 SVG, 299 enlaces, 862 códigos de referencia y 10.083 posiciones numéricas. En Chromium comprobó 124 líneas de cálculo a cinco anchuras y verificó que las palabras de las cabeceras y los números de las fórmulas se mantienen completos. Confirmó las 259 páginas del PDF, inspeccionó visualmente 26 y comprobó los 113 destinos HTTPS comunes y 75 selectores. Ratificó secuencialmente G01 a G04 tras comprobar el alcance editorial y que las 86 fuentes y la evidencia del modelo conservan sus huellas.
 
-La comprobación de los bytes servidos y de las rutas históricas se realiza en IDEA LAB después del despliegue.
+Tras el despliegue se cotejarán los archivos servidos, la navegación, el PDF y los enlaces públicos de IDEA LAB.

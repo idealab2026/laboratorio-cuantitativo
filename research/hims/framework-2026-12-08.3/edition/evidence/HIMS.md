@@ -2544,13 +2544,13 @@ El contraste DCF del bajista de continuidad es materialmente inferior: 0,656 USD
 
 DCF independiente: ecuaciones y periodos
 
-Todos los DCF siguientes expresan un valor terminal del activo a 31/12/2031 para contrastar el múltiplo de salida, no un valor presente de hoy que pueda compararse sin descontar. Después se aplica el mismo puente de deuda y derechos al precio. No se usa el DCF para fijar el múltiplo FCF normalizado.
+Todos los DCF siguientes estiman el valor del negocio a 31/12/2031, fecha de comparación con el método de múltiplos. El valor terminal recoge los flujos posteriores al último ejercicio proyectado y se descuenta también hasta esa fecha. Después se aplica el puente de deuda y derechos para obtener el precio por acción. El múltiplo del FCF normalizado se estima por separado. Para compararlo con la cotización de hoy, hay que descontar el resultado hasta la fecha de esa cotización.
 
 Bear: EBITA constante y amortización finita
 
-Margen EBITA2031=(EBIT2031+amortización2031)/ventas2031. En cada año2032–2037 se crecen ventas a g, se conserva ese margen EBITA y se deduce amortización adquirida=min(20,saldo restante). Saldo inicial=123,808−20=103,808; se agota en20; 20; 20; 20; 20; 3,808. EBIT=ventas×margen EBITA−amortización. NOPAT=EBIT−max(EBIT,0)×25%. FCFF=NOPAT+PPE D&A+amortización−CapEx−SBC capitalizada−ΔWC. Se retienen los ratios terminales de cada una de esas partidas.
+Margen EBITA2031=(EBIT2031+amortización2031)/ventas2031. En cada año 2032–2037, las ventas aumentan a la tasa g y se conserva el margen EBITA. Amortización adquirida del año=min(20,saldo restante). Saldo inicial=123,808−20=103,808. Los cargos anuales de amortización son 20; 20; 20; 20; 20; 3,808. EBIT=ventas×margen EBITA−amortización. NOPAT=EBIT−max(EBIT,0)×25%. FCFF=NOPAT+PPE D&A+amortización−CapEx−SBC capitalizada−ΔWC. Se retienen los ratios terminales de cada una de esas partidas.
 
-En2038 la amortización adquirida es cero; FCFF2038 surge de esas mismas ratios y crecimiento, sin perpetuar un add-back finito. TV2037=FCFF2038/(WACC−g); EV2031=ΣFCFF2032..37/(1+WACC)^k+TV2037/(1+WACC)^6. Control central: WACC12%,g2%; cuadrícula WACC10/12/14% y g1/2/3%. ROIC incremental implícito=g/(1−FCFF2038/NOPAT2038), calculado y no supuesto. [F-DCF-BEAR]
+En2038 la amortización adquirida es cero; FCFF2038 surge de esas mismas ratios y crecimiento, sin perpetuar un add-back finito. TV2037=FCFF2038/(WACC−g); EV2031=ΣFCFF2032..37/(1+WACC)^k+TV2037/(1+WACC)^6. El exponente k cuenta los años transcurridos desde la fecha de valoración. Supuestos de referencia del caso bajista: WACC 12%, g 2%; cuadrícula WACC10/12/14% y g1/2/3%. ROIC incremental implícito=g/(1−FCFF2038/NOPAT2038), calculado y no supuesto. [F-DCF-BEAR]
 
 
 
@@ -3170,7 +3170,7 @@ La tabla de §9.1 identifica los supuestos principales por año y escenario. El 
 
 Convenciones y alcance
 
-Todos los importes son millones de USD y las acciones millones, salvo precios por acción y los históricos que identifican acciones reales. Los porcentajes se almacenan en decimal. Un valor calculado reproducible puede depender de una hipótesis muy incierta. El modelo conserva las rutas de inputs; la cobertura de cada aparición numérica se audita por separado y sigue pendiente de ratificación independiente.
+Todos los importes son millones de USD y las acciones millones, salvo precios por acción y los históricos que identifican acciones reales. Los porcentajes se almacenan en decimal. Un valor calculado reproducible puede depender de una hipótesis muy incierta. El modelo conserva las rutas de los datos de partida. El dictamen independiente documenta la revisión de las cifras de la edición.
 
 La referencia es 14,87 USD, leída del original Nasdaq y atribuida al cierre archivado del 4 de diciembre de 2026; no se presenta como cotización actual. Duración = (31/12/2031 − 04/12/2026) / 365,25 = 1.853 / 365,25 = 5,0732375086 años. El precio y los cierres históricos se conservan para reproducir la valoración, mediante las observaciones fechadas conservadas en los inputs del modelo. Los ajustes y total return no se certifican; no es precio actual. [NASDAQ-HISTORY]
 
@@ -3211,7 +3211,7 @@ Limitaciones que la reproducibilidad no elimina
 
 #### Conciliación de cálculos y modelo
 
-Comprobaciones aritméticas de autor sobre cifras extraídas y redondeadas, no certificación. Las diferencias de EBIT requieren comprobar partidas excepcionales y clasificación antes de ratificar. El marco contiene 70 tablas y 32 familias gráficas obligatorias. La revisión de cada aparición numérica del informe continúa abierta.
+La tabla conserva las comprobaciones aritméticas históricas del autor sobre cifras extraídas y redondeadas. Las diferencias de EBIT requieren comprobar las partidas excepcionales y su clasificación. El marco contiene 70 tablas y 32 familias gráficas obligatorias. El registro numérico y los dictámenes documentan la revisión independiente de la edición.
 
 | ID | Resultado publicado | Resultado reproducido | Diferencia | Tolerancia | Ruta del modelo | Estado |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -3596,4 +3596,4 @@ Historial de actualizaciones exclusivamente al final.
 | 2026-12-12 | Conciliación de flujos y contraste de múltiplos | Cálculo reproducible integrado en 5.4, 9.5 y 10.2 | Se incorpora al trabajo de G04 con la valoración QA11 de referencia |
 | 2026-12-12 | Integración de negocio, caja y contraste de reinversión | Fuentes y conciliaciones de negocio, capital circulante, adquisiciones y financiación | Se conserva la valoración principal y se exponen sensibilidades adicionales |
 
-Se conserva una sola tesis maestra en construcción; el registro de versiones y dictámenes queda en el expediente de auditoría.
+El expediente de auditoría conserva el historial de versiones y dictámenes de la tesis maestra.
