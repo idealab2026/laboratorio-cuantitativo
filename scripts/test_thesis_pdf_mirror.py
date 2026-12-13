@@ -40,6 +40,15 @@ class WebMirrorTests(unittest.TestCase):
         html = "<p>Fórmula: (1 − 22 %) × FCF⁵.</p>"
         self.assertEqual(builder.verify_mirror_text(html, "FÓRMULA: (1 - 22 %)\n× FCF5."), 1)
 
+    def test_mathml_formula_matches_printed_math_without_the_latex_annotation(self):
+        html = (r'<li><math><semantics><msqrt><mfrac><mn>9</mn><mn>4</mn></mfrac>'
+                r'</msqrt><annotation encoding="application/x-tex">\sqrt{\frac{9}{4}}</annotation>'
+                r'</semantics></math></li>')
+        self.assertEqual(builder.verify_mirror_text(html, "√9\n4"), 1)
+        with self.assertRaisesRegex(RuntimeError, "missing 1"):
+            builder.verify_mirror_text(html, "√9")
+
+
     def test_adbe_research_can_change_without_fixed_fact_checks(self):
         reports = json.loads((ROOT / "data/thesis-reports.json").read_text())
         candidate = copy.deepcopy(reports)

@@ -1,4 +1,4 @@
-import {editorialBlock,editorialBoundary,semanticBlock,semanticHeading,semanticParagraph,runningHeader} from "./thesis-source-structure.mjs?v=7cab96ffed9e";
+import {editorialBlock,editorialBoundary,semanticBlock,semanticHeading,semanticParagraph,runningHeader} from "./thesis-source-structure.mjs?v=4e1b43aac535";
 import {isHistoricalFigure,renderHistoricalFigure} from "./thesis-historical-figures.mjs?v=1d655f03a647";
 import {valuationHorizonYears} from "./public-theses.mjs?v=abb588e74ed9";
 /* Structured public research appendix and explanatory SVG figures.
@@ -273,7 +273,7 @@ export function renderCanonicalSource(source,record=null,{editorial=false}={}){
     if(lastLine.length>150||/[.!?:;”"]$/u.test(lastLine))break;
     paragraph+=" "+next;lastLine=next;i++;
   }
-  const promoted=structuredInline(paragraph);
+  const promoted=editorial&&paragraph.includes("\\(")?null:structuredInline(paragraph);
   out.push(promoted||semanticParagraph(paragraph,editorial));i++;
  }
  closeList();

@@ -39,14 +39,14 @@ Versión: 2026-12-08. Usar con el protocolo y el estándar editorial institucion
 
 Usar `###` en los epígrafes del marco y `####` para los subtítulos dentro de cada epígrafe. Escribir listas como listas Markdown. Para una tabla con título, colocar `Tabla — Título y unidades` inmediatamente antes de su cabecera Markdown. Conservar la primera columna como clave de lectura para que la impresión pueda repetirla en los paneles.
 
-Escribir las fuentes al final del párrafo o en una línea `Fuentes — [Nombre público][ID-FUENTE]`. El identificador debe estar en el índice de evidencia público. Para fórmulas, usar un bloque `calculo` con una línea por paso. Usar `_{...}` para índices y `^{...}` para exponentes.
+Escribir las fuentes al final del párrafo o en una línea `Fuentes — [Nombre público][ID-FUENTE]`. El identificador debe estar en el índice de evidencia público. Escribir las fórmulas en LaTeX. Usar `\(...\)` para una expresión breve en la prosa o en una celda. Para ecuaciones separadas, usar un bloque `latex` con una expresión por línea. Una ecuación larga admite `\begin{aligned} … \end{aligned}` en esa misma línea. En decimales, escribir la coma como `{,}` dentro de la expresión.
 
 ~~~markdown
 #### Valoración por flujo descontado
 
-```calculo
-EV_{t} = Σ FCFF_{t+k} / (1 + WACC)^{k} + TV_{T} / (1 + WACC)^{T−t}
-TV_{T} = FCFF_{T+1} / (WACC − g)
+```latex
+\mathrm{EV}_{t} = \sum_k \frac{\mathrm{FCFF}_{t+k}}{(1+\mathrm{WACC})^{k}} + \frac{\mathrm{TV}_{T}}{(1+\mathrm{WACC})^{T-t}}
+\mathrm{TV}_{T} = \frac{\mathrm{FCFF}_{T+1}}{\mathrm{WACC}-g}
 ```
 
 Tabla — Flujos del escenario central en millones de USD

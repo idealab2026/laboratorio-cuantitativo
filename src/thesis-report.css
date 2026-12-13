@@ -391,6 +391,14 @@ body.midas-thesis-mode #app{margin-top:26px}
 }
 .thesis-equations>li{padding:6px 10px;line-height:1.47;overflow-wrap:anywhere}
 .thesis-equations>li+li{border-top:1px solid #d9e3ed}
+.thesis-math-scroll{overflow-x:auto;max-inline-size:100%;overscroll-behavior-x:contain}
+.thesis-math-scroll:focus-visible{outline:2px solid #235783;outline-offset:1px}
+.thesis-math-display math{margin:0;text-align:left}
+.thesis-math-inline math{font-size:1.04em}
+@media print{
+ .thesis-math-scroll{overflow:visible}
+ .thesis-math-display{font-size:10pt;break-inside:avoid}
+}
 .thesis-equations :is(sub,sup){font-size:.76em;white-space:nowrap}
 .thesis-source-number{white-space:nowrap;font-variant-numeric:tabular-nums;overflow-wrap:normal}
 .thesis-equations .thesis-source-number{display:inline-block}

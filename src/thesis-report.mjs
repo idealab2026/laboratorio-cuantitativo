@@ -1,5 +1,5 @@
 import {renderThesisDocumentArchive,valuationHorizonYears,isValuationUnderReview} from "./public-theses.mjs?v=abb588e74ed9";
-import {renderCanonicalSource,renderExplanatoryCharts,renderFocusList} from "./thesis-insights.mjs?v=850231b9c25e";
+import {renderCanonicalSource,renderExplanatoryCharts,renderFocusList} from "./thesis-insights.mjs?v=47da9562bffb";
 import {renderFinancialSankey} from "./financial-sankey.mjs?v=8703c77268d8";
 /* IDEA LAB / MIDAS — one editorial renderer for every public investment thesis.
    Immutable source: data/public-theses.json. Canonical prose is only shown when
@@ -1839,9 +1839,10 @@ function integratedSource(full,record,chunks,section){
  const notes=full?.section_notes?.[section]||[];
  const sources=new Set((full?.evidence_sources||[]).map(s=>s.id));
  const evidenceLink=(id,label)=>'<a class="thesis-source-citation" href="#report-source-'+id+'">'+label+'</a>';
- const linked=editorial?parts.replace(/(?:\[([^\[\]<>\n]+)\])?\[([A-Z][A-Z0-9_-]{1,39})\]/g,
-  (tag,label,id)=>sources.has(id)?evidenceLink(id,label?label+" ["+id+"]":tag):tag
- ):parts.replace(/\[([A-Z][A-Z0-9_-]{1,39})\]/g,(tag,id)=>sources.has(id)?evidenceLink(id,tag):tag);
+ const linked=editorial?parts.split(/(<(?:math|code)\b[^>]*>[\s\S]*?<\/(?:math|code)>)/g).map((text,index)=>
+  index%2?text:text.replace(/(?:\[([^\[\]<>\n]+)\])?\[([A-Z][A-Z0-9_-]{1,39})\]/g,
+   (tag,label,id)=>sources.has(id)?evidenceLink(id,label?label+" ["+id+"]":tag):tag)
+ ).join(""):parts.replace(/\[([A-Z][A-Z0-9_-]{1,39})\]/g,(tag,id)=>sources.has(id)?evidenceLink(id,tag):tag);
  return linked+(notes.length?reportCopy(notes.join("\n\n")):"");
 }
 const sec=(id,title,body)=>'<section class="thesis-report-section" id="report-'+id+'"><h2>'+h(title)+'</h2>'+body+'</section>';

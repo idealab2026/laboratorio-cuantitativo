@@ -25,6 +25,7 @@ REPOSITORY |= {
 RELEASE |= {"src/thesis-report.mjs", "src/thesis-report.css", "src/thesis-insights.mjs", "src/thesis-source-structure.mjs", "src/thesis-historical-figures.mjs", "data/thesis-reports.json", "src/financial-sankey.mjs", "src/financial-sankey.css", "data/financial-sankeys.json"}
 RELEASE |= {"src/assistant-launcher.mjs", "midas-ai/index.html", "midas-ai/style.css", "midas-ai/app.mjs", "midas-ai/retrieval.mjs", "midas-ai/competition.mjs", "midas-ai/worker.mjs"}
 RELEASE.add("data/provisional-thesis-reports.json")
+RELEASE |= {"src/thesis-latex.mjs", "src/vendor/katex-0.19.1.mjs", "src/vendor/katex-LICENSE.txt"}
 REPOSITORY |= RELEASE | {"tests/financial-sankey.test.mjs", "tests/thesis-report.test.mjs", "tests/thesis-historical-figures.test.mjs", "tests/thesis-source-depth.test.mjs", "scripts/build_thesis_pdfs.py", "scripts/test_thesis_pdf_builder.py"}
 REPOSITORY |= {"scripts/adbe_review_math.py", "scripts/test_adbe_review_math.py", "scripts/test_thesis_pdf_mirror.py"}
 REPOSITORY |= {"midas-ai/README.md", "midas-ai/retrieval.test.mjs", "midas-ai/package.json", "midas-ai/package-lock.json", "scripts/audit_ai_runtime.py"}

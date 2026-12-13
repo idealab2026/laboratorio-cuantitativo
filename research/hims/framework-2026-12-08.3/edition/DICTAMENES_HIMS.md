@@ -1,16 +1,16 @@
-# HIMS · dictámenes de la revisión editorial del 13 de diciembre de 2026
+# HIMS · dictámenes de la edición en LaTeX del 13 de diciembre de 2026
 
-El revisor independiente ratificó G01 a G04 de la edición del 12 de diciembre para estas huellas y emitió un nuevo dictamen G05 sobre la presentación. El alcance editorial comprende la jerarquía, referencias, ecuaciones, lectura en pantalla y paginación de las tablas.
+El revisor independiente ratificó las cuatro puertas analíticas y emitió un nuevo dictamen G05 para el HTML y el PDF compuestos desde LaTeX.
 
-**Informe SHA-256** `78152ae637e5011ce9c74c07e6b52e0b4ee60b81baff8b53e1dc8ed0f3a46197`
+**Informe SHA-256** `c520a333ec66ae6aafb7f3306e13df146d93357207cfa04970d4f0d51b113e7b`
 
-**Registro SHA-256** `49305000786679b9d11dd3560283c7ed6261be59bebdcba4a7f2ab7eb87f6673`
+**Registro SHA-256** `b17ce72738dd3fccf12dc615647c8cd0fa5108f83a105d3d382d3d1705e83a66`
 
-**Inventario SHA-256** `603852857838d76a454c3d29d45d06605cd7098e0be96fbf9e42bb27e058bfa1`
+**Inventario SHA-256** `c23b6c92105b05b93be352dccc55012ebd67f93c02473c9eb993a1eb71042103`
 
-**Página web SHA-256** `99d33a0123b491a33e2ff5ff79dc9efb152032dfe2cf3af5617ea87ad65f3cc9`
+**Página web SHA-256** `34981f772aa800cc2a8d5337a1c006bd2858176bb8d445ed8228a027a0d02c09`
 
-**PDF SHA-256** `406769448a4e2a5067165ed904e9d6d427798d4ecc5ce6122616fb2eb4412497`
+**PDF SHA-256** `10abc25f7e9ae880e56f26d232a0676e33e0509bc92ebc97501a5b215b4d23d2`
 
 ## G01 · Fuentes, cierres y procedencia
 
@@ -36,12 +36,10 @@ Importe, fecha y clasificación de pagos incrementales de Eucalyptus permanecen 
 
 Dos denominadores históricos positivos, normalización de G&A, contribución de Eucalyptus y disponibilidad de capital reducen la convicción en un valor puntual.
 
-## G05 · Formato web y PDF, plantilla y acceso a evidencia
+## G05 · Fórmulas en LaTeX, web, PDF y acceso a evidencia
 
-**Aprobada con reservas delimitadas.** El revisor verificó los trece capítulos y los 99 epígrafes, e identificó las páginas efectivas de las 70 tablas y 32 familias de figuras exigidas. Cotejó 151 matrices, 59 SVG, 299 enlaces, 862 códigos de referencia y 10.083 posiciones numéricas. En Chromium comprobó 124 líneas de cálculo a cinco anchuras y verificó que las palabras de las cabeceras y los números de las fórmulas se mantienen completos. Confirmó las 259 páginas del PDF, inspeccionó visualmente 26 y comprobó los 113 destinos HTTPS comunes y 75 selectores. Ratificó secuencialmente G01 a G04 tras comprobar el alcance editorial y que las 86 fuentes y la evidencia del modelo conservan sus huellas.
+**Aprobada con reservas delimitadas.** El revisor comprobó 241 expresiones en LaTeX en prosa, fórmulas separadas y tablas, incluido el registro de fórmulas en las páginas 227–228. Cotejó la agrupación de las dos clases de acciones del EV histórico, los índices de flujo del DCF, las sustituciones porcentuales y las expresiones añadidas con las cifras del modelo. Ratificó las cuatro puertas previas y la correspondencia de las 10.083 posiciones numéricas. Verificó en WebKit y Chromium la lectura entre 320 y 1.365 px, las 263 páginas del PDF, los 113 destinos HTTPS comunes y los 75 selectores. Registró las ubicaciones de los 99 epígrafes, las 70 tablas y las 32 familias gráficas.
 
-En el ajuste de lectura móvil, el revisor comprobó el justificado de la prosa entre 320 y 640 px en WebKit y Chromium, la alineación inicial de la última línea y la legibilidad de los cinco pasajes técnicos revisados. Verificó la identidad del PDF y de los 151 archivos ajenos al HTML, y ratificó las cuatro puertas anteriores.
+Entre los anchos comprobados, una expresión larga de 9.9 usa su región de desplazamiento de 2 px en WebKit a 320 px.
 
-El justificado distribuye espacios en líneas estrechas de prosa. Ecuaciones y párrafos técnicos se alinean al inicio.
-
-Tras el despliegue se cotejarán el justificado en la ruta pública, los archivos servidos, el PDF y los enlaces de IDEA LAB.
+Tras el despliegue se cotejarán la navegación pública, la lectura móvil, el PDF y los archivos servidos de IDEA LAB.

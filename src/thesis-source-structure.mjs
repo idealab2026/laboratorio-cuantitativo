@@ -1,3 +1,4 @@
+import {renderThesisLatex} from "./thesis-latex.mjs?v=8409af78cfed";
 /* MIDAS · Recover semantic structure from approved source_text.
    All financial cells below are transcribed from the original source, not inferred. */
 const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -30,7 +31,7 @@ function editorialTable(title,heads,rows){
   const cells=columns.map(i=>'<th scope="col">'+esc(heads[i])+'</th>').join("");
   const headingRow='<tr class="thesis-table-print-title"><th scope="colgroup" colspan="'+columns.length+'">'+esc(heading)+'</th></tr>';
   const content=rows.map(row=>'<tr>'+columns.map(i=>{
-   const value=esc(row[i]);
+   const value=editorialInline(row[i]);
    if(i===0)return '<th scope="row">'+value+'</th>';
    return numericColumns[i]?'<td class="thesis-source-number">'+value+'</td>':'<td>'+value+'</td>';
   }).join("")+'</tr>').join("");
@@ -180,7 +181,7 @@ function himsMonitoring(lines,i,ticker){
 }
 export const semanticBlock=(lines,i,ticker,editorial=false)=>himsMonitoring(lines,i,ticker)||pipeTable(lines,i,ticker,editorial)||matrix(lines,i,ticker)||adobeAuditedSeries(lines,i,ticker)||pltrConclusion(lines,i,ticker)||metaRisks(lines,i,ticker)||catRisks(lines,i,ticker);
 
-export const editorialBoundary=line=>/^(?:####\s+|Tabla\s+—\s+|Fuentes\s+—\s+|```calculo$)/u.test(line);
+export const editorialBoundary=line=>/^(?:####\s+|Tabla\s+—\s+|Fuentes\s+—\s+|```(?:latex|calculo)$)/u.test(line);
 
 function equation(line){
  return line.split(/(_\{[^{}]+\}|\^\{[^{}]+\}|\[[A-Z][A-Z0-9_-]{1,39}\])/u).map((token,i)=>{
@@ -203,10 +204,17 @@ export function editorialBlock(lines,i,ticker){
  if(caption)return pipeTable(lines,i+1,ticker,true,caption[1]);
  const sources=line.match(/^Fuentes\s+—\s+(.+)$/u);
  if(sources)return {next:i+1,html:'<p class="thesis-source-links">'+esc(sources[1])+'</p>'};
- if(line!=="```calculo")return null;
+ const latex=line==="```latex";
+ if(!latex&&line!=="```calculo")return null;
  const end=lines.indexOf("```",i+1);
- if(end<0)return null;
- const items=lines.slice(i+1,end).filter(Boolean).map(step=>"<li>"+equation(step)+"</li>");
+ if(end<0){
+  if(latex)throw Error("Falta el cierre de un bloque LaTeX de la tesis");
+  return null;
+ }
+ const items=lines.slice(i+1,end).filter(Boolean).map(step=>latex
+  ?'<li class="thesis-math-display"><div class="thesis-math-scroll" tabindex="0">'+renderThesisLatex(step,true)+'</div></li>'
+  :"<li>"+equation(step)+"</li>"
+ );
  return {next:end+1,html:items.length?'<ul class="thesis-equations">'+items.join("")+'</ul>':""};
 }
 const exact={
@@ -226,12 +234,21 @@ export function semanticHeading(line,ticker){
 export const runningHeader=(text,ticker)=>ticker==="CAT"&&/^Análisis 21 octubre 2026 \| Publicación 22 octubre 2026 \| Investigación privadaMIDAS \| CAT \| Investment Research$/.test(val(text));
 const emphasis=/^(PUBLICACIÓN v[\d.]+|OMISIÓN MATERIAL CORREGIDA|INCENTIVOS 2026|BASE ÚNICO ECONÓMICO|BASE PRUDENTE[^:]{0,70}|BEAR CONDICIONADO[^:]{0,70}|BULL CONDICIONADO[^:]{0,70}|FÓRMULAS DE CONTROL[^:]{0,70}|DECISIÓN ECONÓMICA AUTORIZADA[^:]{0,75}|THESIS DELTA[^:]{0,55}|ESTADO FORMAL|CONCLUSIÓN PARA COMITÉ|Juicio para el Comité|Fuente[s]?|Riesgos prioritarios a monitorizar|Próximo punto de control|LÍMITES Y GOBIERNO|REPRODUCIBILIDAD \/ EVIDENCIA)\s*:\s*(.+)$/iu;
 function editorialInline(text){
- return esc(text).replace(/\*\*([^*]+)\*\*|`([^`]+)`/g,
-  (_,strong,code)=>strong!==undefined?"<strong>"+strong+"</strong>":"<code>"+code+"</code>");
+ const inline=/`([^`]+)`|\\\(([\s\S]+?)\\\)|\*\*([^*]+)\*\*/g;
+ let end=0,output="";
+ for(const token of text.matchAll(inline)){
+  output+=esc(text.slice(end,token.index));
+  const [whole,code,latex,strong]=token;
+  if(code!==undefined)output+="<code>"+esc(code)+"</code>";
+  else if(latex!==undefined)output+='<span class="thesis-math-inline">'+renderThesisLatex(latex)+"</span>";
+  else output+="<strong>"+editorialInline(strong)+"</strong>";
+  end=token.index+whole.length;
+ }
+ return output+esc(text.slice(end));
 }
 export function semanticParagraph(source,editorial=false){
  const t=val(source),m=t.match(emphasis);
- if(m)return '<p class="thesis-source-paragraph thesis-source-labelled"><strong>'+esc(m[1])+':</strong> '+esc(m[2])+'</p>';
+ if(m)return '<p class="thesis-source-paragraph thesis-source-labelled"><strong>'+esc(m[1])+':</strong> '+(editorial?editorialInline(m[2]):esc(m[2]))+'</p>';
  if(t.includes("Referencia externa omitida en edición pública")&&t.length<210)return '<p class="thesis-source-reference">'+esc(t)+'</p>';
  return '<p class="thesis-source-paragraph">'+(editorial?editorialInline(t):esc(t))+'</p>';
 }

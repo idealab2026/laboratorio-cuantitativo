@@ -869,10 +869,12 @@ def mirror_text_blocks(html):
 
         def handle_starttag(self, tag, attrs):
             attrs = dict(attrs)
-            hidden = (any(item[1] for item in self.stack) or tag in {"head", "script", "style", "nav"}
+            hidden = (any(item[1] for item in self.stack) or tag in {"head", "script", "style", "nav", "annotation", "annotation-xml"}
                       or bool(set(attrs.get("class", "").split()) & self.hidden_classes))
             if tag not in self.void_tags:
                 self.stack.append([tag, hidden, [] if tag in self.tags and not hidden else None])
+                if tag == "msqrt" and not hidden:
+                    self.handle_data("√")
 
         def handle_startendtag(self, tag, attrs):
             self.handle_starttag(tag, attrs)

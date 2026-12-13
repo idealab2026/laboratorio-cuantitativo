@@ -2,8 +2,8 @@
   "schema": "midas_hims_reviewed_asset_index_v1",
   "ticker": "HIMS",
   "version": "2026-12-12",
-  "source_sha256": "78152ae637e5011ce9c74c07e6b52e0b4ee60b81baff8b53e1dc8ed0f3a46197",
-  "numeric_registry_sha256": "49305000786679b9d11dd3560283c7ed6261be59bebdcba4a7f2ab7eb87f6673",
+  "source_sha256": "c520a333ec66ae6aafb7f3306e13df146d93357207cfa04970d4f0d51b113e7b",
+  "numeric_registry_sha256": "b17ce72738dd3fccf12dc615647c8cd0fa5108f83a105d3d382d3d1705e83a66",
   "valuation": {
     "referencePrice": 14.87,
     "referenceDate": "2026-12-04",
@@ -29,20 +29,20 @@
   },
   "files": {
     "index.html": {
-      "bytes": 1078631,
-      "sha256": "99d33a0123b491a33e2ff5ff79dc9efb152032dfe2cf3af5617ea87ad65f3cc9"
+      "bytes": 1250497,
+      "sha256": "34981f772aa800cc2a8d5337a1c006bd2858176bb8d445ed8228a027a0d02c09"
     },
     "HIMS-portal-local.pdf": {
-      "sha256": "406769448a4e2a5067165ed904e9d6d427798d4ecc5ce6122616fb2eb4412497",
-      "bytes": 3632584
+      "bytes": 3958572,
+      "sha256": "10abc25f7e9ae880e56f26d232a0676e33e0509bc92ebc97501a5b215b4d23d2"
     },
     "evidence/HIMS.md": {
-      "sha256": "78152ae637e5011ce9c74c07e6b52e0b4ee60b81baff8b53e1dc8ed0f3a46197",
-      "bytes": 472537
+      "bytes": 472634,
+      "sha256": "c520a333ec66ae6aafb7f3306e13df146d93357207cfa04970d4f0d51b113e7b"
     },
     "evidence/TRAZABILIDAD_NUMERICA_HIMS.json": {
-      "sha256": "49305000786679b9d11dd3560283c7ed6261be59bebdcba4a7f2ab7eb87f6673",
-      "bytes": 3705836
+      "bytes": 3705837,
+      "sha256": "b17ce72738dd3fccf12dc615647c8cd0fa5108f83a105d3d382d3d1705e83a66"
     },
     "evidence/FIGURES.json": {
       "sha256": "32c6ce5f01a54aed426bc955c46534805c7e9c9b139d8375b93f34cd52420b40",
@@ -429,8 +429,8 @@
       "bytes": 8697
     },
     "evidence/INDICE_TRAZABILIDAD.json": {
-      "sha256": "f19aea770950279992163ac216a271dbe6c493db05ce562a20f2f4dabe43d74e",
-      "bytes": 37440
+      "bytes": 37440,
+      "sha256": "93364219194d764583a809049b8318d9dca853a074b868c14edf544826ae4f43"
     },
     "evidence/workpapers/G03_ACQUISITION_OBLIGATION_RECONCILIATION_2026-12-09.json": {
       "sha256": "cc891f18d2f071b6eb7ffb794c4c6faf3bedac9258af761900c67da2ada04427",
@@ -638,5 +638,5 @@
     }
   },
   "editorial_revision": "2026-12-13",
-  "layout_revision": "2026-12-13.2"
+  "layout_revision": "2026-12-13.3"
 }
