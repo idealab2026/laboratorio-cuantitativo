@@ -33,6 +33,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          # Production writers share a queue. Read main after acquiring it so
+          # a preceding review or catalogue refresh is included in our inputs.
+          ref: ${{ github.ref == 'refs/heads/main' && 'main' || '' }}
           fetch-depth: 0
 
       - uses: actions/setup-python@v5
