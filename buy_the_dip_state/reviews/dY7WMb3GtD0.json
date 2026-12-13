@@ -1,0 +1,298 @@
+{
+  "schema_version": 1,
+  "status": "machine_first_pass",
+  "reviewed_at_utc": "2026-12-13T12:08:42.731342+00:00",
+  "source_identity": "Buy The Dip YouTube channel",
+  "transport": {
+    "kind": "official_podcast_mirror",
+    "provider": "iVoox",
+    "guid": "https://www.ivoox.com/122653467",
+    "published_date": "2024-01-16",
+    "youtube_video_id": "dY7WMb3GtD0",
+    "match_score": 1.0,
+    "audio_bytes_processed_transiently": 31713324
+  },
+  "models": {
+    "asr": {
+      "language": "es",
+      "language_probability": 1.0,
+      "duration_seconds": 3964.10775,
+      "word_count": 11510,
+      "segment_count": 802,
+      "model": "small"
+    },
+    "semantic": {
+      "repo": "Qwen/Qwen3-4B-GGUF",
+      "file": "Qwen3-4B-Q4_K_M.gguf"
+    }
+  },
+  "metadata": {
+    "video_id": "dY7WMb3GtD0",
+    "youtube_url": "https://www.youtube.com/watch?v=dY7WMb3GtD0",
+    "title": "INVERTIR con MICROCRÉDITOS en LATAM con MICROWD | BUY THE DIP PODCAST",
+    "category": "company_or_theme",
+    "guest_likely": true,
+    "podcast_guid": "https://www.ivoox.com/122653467",
+    "published_date": "2024-01-16",
+    "source": "official_podcast_mirror",
+    "match_score": 1.0
+  },
+  "analysis": {},
+  "chunk_evidence": [
+    {
+      "chunk": 1,
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "Alejandro explica su trayectoria en banca de inversión y su transición al emprendimiento con enfoque en impacto social.",
+          "timestamp": "00:04:21",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Alejandro destaca la importancia de la disciplina y el cumplimiento de plazos en el sector financiero.",
+          "timestamp": "00:06:27",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "Alejandro menciona la volatilidad del sector financiero y la relación con los ciclos económicos.",
+          "timestamp": "00:07:24",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "Alejandro comparte su experiencia en banca de inversión, enfatiza la importancia de la disciplina y el cumplimiento de plazos, y discute la volatilidad del sector financiero en relación con los ciclos económicos."
+    },
+    {
+      "chunk": 2,
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "El individuo menciona que en su experiencia en una boutique de inversión, los clientes suelen pedir asesoría en temas de gestión patrimonial, como herencias y distribución de activos, lo que implica un trabajo muy verticalizado y especializado en asesoría personalizada.",
+          "timestamp": "00:14:04",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Se destaca la importancia de la confianza y la relación con clientes en el sector de banca privada, donde errores humanos pueden llevar a decisiones de inversión incorrectas, lo que puede resultar en pérdida de capital para el cliente.",
+          "timestamp": "00:20:51",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        },
+        {
+          "stage": "technical",
+          "paraphrase": "El individuo explica que en la banca privada, el trabajo implica analizar y asesorar sobre inversiones complejas, como el valor de empresas, criptomonedas o commodities, lo que requiere una adaptación constante a las necesidades del cliente y a los mercados.",
+          "timestamp": "00:13:53",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El texto describe una experiencia en la banca privada, enfocada en asesoría personalizada y gestión patrimonial. Se menciona la importancia de la relación con clientes, la necesidad de adaptación a las demandas específicas, y la presencia de errores humanos que pueden afectar decisiones de inversión. También se resalta la verticalización del trabajo en una boutique de inversión y la importancia de la confianza en la relación con los clientes."
+    },
+    {
+      "chunk": 3,
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "El entrevistado destaca la importancia de la excelencia en la entrega y la presentación, destacando que los bancos son excelentes en el delivery y que esta excelencia es clave para la satisfacción del cliente y el éxito de una inversión.",
+          "timestamp": "00:22:00",
+          "scope": "hosts",
+          "confidence": 0.9
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "El entrevistado menciona que la excelencia en la entrega y la presentación es fundamental para los inversores, quienes prefieren el viaje más que la rentabilidad directa, lo que refleja una estrategia basada en la experiencia y el servicio.",
+          "timestamp": "00:22:00",
+          "scope": "hosts",
+          "confidence": 0.8
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "El entrevistado explica cómo su empresa surgió de una necesidad del mercado, respondiendo a la demanda de microcréditos por parte de madres de niños becados, lo que muestra una estrategia de emprendimiento basada en la escucha del mercado y la solución de problemas reales.",
+          "timestamp": "00:27:00",
+          "scope": "hosts",
+          "confidence": 0.7
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "El entrevistado destaca que su modelo de negocio se basa en prestar a mujeres, una decisión motivada por la estadística de que las mujeres pagan mejor los créditos, lo que refleja una estrategia de negocio basada en datos y en la identificación de un nicho de mercado específico.",
+          "timestamp": "00:29:13",
+          "scope": "hosts",
+          "confidence": 0.6
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "El entrevistado menciona que su empresa ha enfrentado críticas por ser vista como 'feminazi', lo que muestra que su estrategia de negocio, aunque basada en datos, también tiene implicaciones sociales y de percepción pública que deben ser gestionadas.",
+          "timestamp": "00:30:33",
+          "scope": "hosts",
+          "confidence": 0.5
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El entrevistado destaca la importancia de la excelencia en la entrega y la presentación como clave para la satisfacción del cliente y el éxito de una inversión. Explica cómo su empresa surgió de una necesidad del mercado, respondiendo a la demanda de microcréditos por parte de madres de niños becados, lo que muestra una estrategia de emprendimiento basada en la escucha del mercado y la solución de problemas reales. Destaca que su modelo de negocio se basa en prestar a mujeres, una decisión motivada por la estadística de que las mujeres pagan mejor los créditos, lo que refleja una estrategia de negocio basada en datos y en la identificación de un nicho de mercado específico. Menciona que su empresa ha enfrentado críticas por ser vista como 'feminazi', lo que muestra que su estrategia de negocio, aunque basada en datos, también tiene implicaciones sociales y de percepción pública que deben ser gestionadas."
+    },
+    {
+      "chunk": 4,
+      "evidence": [
+        {
+          "stage": "risk",
+          "paraphrase": "El modelo de préstamo original tiene un alto riesgo de impago debido a costos asociados a la recogida de pagos y depreciación de vehículos.",
+          "timestamp": "00:32:31",
+          "scope": "hosts",
+          "confidence": 0.8
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Se ha implementado un modelo de préstamo con menor tasa de interés para reducir el riesgo y mejorar la satisfacción del cliente, con un enfoque en el NPS (Net Promoter Score) para medir la experiencia del cliente.",
+          "timestamp": "00:32:35",
+          "scope": "hosts",
+          "confidence": 0.7
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "La empresa ha logrado una rentabilidad del 7% históricamente, pero con el modelo de 'mi kraut x' se ha elevado a entre 11% y 14% mediante una filtración de riesgo y un enfoque en la formación de clientes para reducir el riesgo de impago.",
+          "timestamp": "00:39:33",
+          "scope": "hosts",
+          "confidence": 0.9
+        },
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "El modelo de préstamo se ha adaptado para ser resiliente a recesiones, aprovechando la tendencia de ahorro de las mujeres pobres y su tendencia a pagar créditos a largo plazo, lo que reduce el riesgo de impago.",
+          "timestamp": "00:40:03",
+          "scope": "hosts",
+          "confidence": 0.8
+        },
+        {
+          "stage": "exit",
+          "paraphrase": "El modelo incluye una etapa de formación y acompañamiento para clientes, donde se les da un primer crédito por la empresa, y luego se transfieren a inversores para financiación posterior, reduciendo el riesgo de impago y aumentando la rentabilidad.",
+          "timestamp": "00:38:01",
+          "scope": "hosts",
+          "confidence": 0.7
+        },
+        {
+          "stage": "technical",
+          "paraphrase": "Se ha desarrollado un algoritmo para predecir el pago de créditos, pero se concluye que no es viable debido a la incertidumbre de la capacidad de pago de las mujeres, lo que lleva a un enfoque más conservador en la evaluación de riesgos.",
+          "timestamp": "00:37:24",
+          "scope": "hosts",
+          "confidence": 0.6
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El modelo de préstamo se ha reestructurado para reducir el riesgo de impago y mejorar la rentabilidad, enfocándose en la satisfacción del cliente y la formación de clientes para garantizar pagos a largo plazo. Se ha implementado un sistema de filtrado de riesgo y un enfoque en el NPS para medir la experiencia del cliente, lo que ha elevado la rentabilidad del modelo de 7% a 11-14% y ha permitido una adaptación al ciclo macro, aprovechando el ahorro de las mujeres pobres y su tendencia a pagar créditos a largo plazo."
+    },
+    {
+      "chunk": 5,
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "El proceso de entrada implica revisar el negocio de la mujer, verificar su capacidad para explicar la cuenta de pérdidas y ganancias, y asegurar que no esté involucrada en actividades ilegales.",
+          "timestamp": "00:46:04",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Invertir en mujeres que no aportan positivamente a su comunidad puede generar impactos negativos, como la pérdida de recursos y el daño a la sociedad, incluso si el inversor no considera el impacto social.",
+          "timestamp": "00:45:02",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "La valoración de un negocio se basa en su capacidad de generar rentabilidad y su impacto social, lo que permite atractar talento y aportar valor a la sociedad.",
+          "timestamp": "00:49:07",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento describe el proceso de inversión en mujeres emprendedoras, enfatizando la importancia de evaluar el impacto social y el riesgo asociado. Se menciona la necesidad de verificar la legitimidad del negocio y la capacidad de generar rentabilidad, así como la importancia de atraer talento mediante un enfoque de impacto social. Se destacan los desafíos de captar fondos y la necesidad de un equipo directivo calificado para garantizar la sostenibilidad y el crecimiento del modelo de inversión."
+    },
+    {
+      "chunk": 6,
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "El equipo se gestiona con un sistema de compensación basado en números y acciones, lo que fideliza a los empleados.",
+          "timestamp": "00:53:01",
+          "scope": "hosts",
+          "confidence": 0.9
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "La empresa utiliza la cuenta de pérdidas y ganancias para comunicar objetivos financieros y motivar a los empleados con bonos y responsabilidades.",
+          "timestamp": "00:55:01",
+          "scope": "hosts",
+          "confidence": 0.8
+        },
+        {
+          "stage": "exit",
+          "paraphrase": "La estrategia de inversión se enfoca en bonos y fondos con diversificación geográfica y temporal, priorizando la fidelización de inversores mediante rentabilidades altas y diversificación de riesgos.",
+          "timestamp": "00:57:18",
+          "scope": "hosts",
+          "confidence": 0.7
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "La empresa diversifica el riesgo mediante la creación de bonos con diferentes plazos y monedas, y mediante plataformas de inversión participativa con menor riesgo para los inversores.",
+          "timestamp": "00:58:04",
+          "scope": "hosts",
+          "confidence": 0.6
+        },
+        {
+          "stage": "technical",
+          "paraphrase": "La empresa utiliza herramientas financieras como bonos, fondos y plataformas de inversión para maximizar la rentabilidad y la diversificación de los activos.",
+          "timestamp": "00:58:44",
+          "scope": "hosts",
+          "confidence": 0.5
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento describe una estrategia de inversión basada en la gestión de equipos con sistemas de compensación, la utilización de la cuenta de pérdidas y ganancias para motivar a los empleados, y la transición hacia bonos y fondos con diversificación geográfica y temporal. Se enfatiza la fidelización de inversores mediante rentabilidades altas y la diversificación de riesgos, así como la creación de plataformas de inversión participativa con menor riesgo para los inversores."
+    },
+    {
+      "chunk": 7,
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "El inversor a menudo invierte a largo plazo para generar impacto social, no a corto plazo.",
+          "timestamp": "01:03:25",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "exit",
+          "paraphrase": "La estrategia de inversión se basa en generar riqueza social a través de inversiones a largo plazo.",
+          "timestamp": "01:03:39",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Invertir a largo plazo reduce el riesgo de salir del mercado antes de que la inversión se materialice.",
+          "timestamp": "01:03:43",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento destaca que las inversiones a largo plazo son preferidas por su capacidad de generar impacto social significativo, en lugar de inversiones a corto plazo. Se menciona que los inversores a largo plazo buscan no solo rentabilidad económica, sino también contribuciones sociales, lo que influye en la decisión de invertir en proyectos que tienen un efecto positivo en la comunidad. Este enfoque contrasta con estrategias tradicionales de inversión, que suelen priorizar ganancias inmediatas sobre impactos sociales."
+    }
+  ],
+  "copyright_note": "No audio or verbatim transcript is persisted; only derived paraphrases."
+}
