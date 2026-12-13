@@ -85,13 +85,20 @@ export const choiceInputs={
  SYM:{operating:5175.2748293389905,cash:2344.2737852682753,claims:[688.4796611395584,25,578.8436142606117]},
  NAUT:{rate:.17,g:.02,transition:18.982169720827272,cash:28.621875,claims:57.2285970623223}
 };
+// Integer years in the transition. A fixed multiplication order avoids
+// architecture-dependent last-bit differences in Math.pow and the signed ledger.
+function annualFactor(base,years){
+ if(!years)return 1;
+ const half=annualFactor(base,Math.floor(years/2));
+ return half*half*(years%2?base:1);
+}
 export function fade94(a){
  check(a.rate>a.g&&pos(a.initialMargin)&&pos(a.finalMargin)&&a.growth.length>0,"transición inválida");
  let level=1,pv=0;
  const path=a.growth.map((growth,i)=>{
   const t=i+1,margin=a.initialMargin+(a.finalMargin-a.initialMargin)*t/a.growth.length;
   level*=(1+growth)/(1+a.dilution);
-  const cash=level*margin/a.initialMargin,discounted=cash/(1+a.rate)**t;
+  const cash=level*margin/a.initialMargin,discounted=cash/annualFactor(1+a.rate,t);
   pv+=discounted;
   return {t,growth,margin,cash,discounted};
  });

@@ -1,5 +1,5 @@
-import {renderThesisAlgorithm,mountThesisAlgorithm,valuationExample} from "./thesis-algorithm.mjs?v=7a4dcd7e0a06";
-import {renderCashReview,archive94,notice94,reviseRecord94,series94} from "./thesis-cash.mjs?v=553c27924f38";
+import {renderThesisAlgorithm,mountThesisAlgorithm,valuationExample} from "./thesis-algorithm.mjs?v=4e08c193593e";
+import {renderCashReview,archive94,notice94,reviseRecord94,series94} from "./thesis-cash.mjs?v=3d30dc2df66f";
 export {valuationExample,reviseRecord94};
 export const mountThesisMethod=root=>mountThesisAlgorithm(root,THESIS_IMPACT);
 import {renderThesisLatex} from "./thesis-latex.mjs?v=8409af78cfed";

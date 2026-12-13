@@ -1,4 +1,4 @@
-import {select94,choiceInputs,hims94,fade94} from "./thesis-choice.mjs?v=59175a5d6704";
+import {select94,choiceInputs,hims94,fade94} from "./thesis-choice.mjs?v=03368440ea6a";
 import {renderThesisLatex} from "./thesis-latex.mjs?v=8409af78cfed";
 // IDEA LAB · MIDAS | 9.4. One time series for screen, print and the audit.
 // Historical rows are frozen to each filing date. REF re-prices only the last balance.
