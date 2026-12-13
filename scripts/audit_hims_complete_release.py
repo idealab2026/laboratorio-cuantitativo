@@ -82,6 +82,15 @@ def download_inventory(root):
     return json.loads(result.stdout)
 
 
+ECONOMIC_EXHIBITS = ('operating_scale', 'operating_conversion', 'operating_market', 'credibility_sales', 'credibility_profit', 'guide_link', 'operating_path', 'margin_drivers', 'earnings_bridge', 'funding_path', 'operating_kpis', 'operating_ltm', 'terminal_evidence', 'terminal_path', 'value_bridge', 'plan_test')
+
+
+def current_exhibit(group,key):
+    # The archived drivers chart uses a separate figure anchor and shares the
+    # name of the new valuation table. Keep the two namespaces distinct.
+    return key in ECONOMIC_EXHIBITS and (key!="operating_kpis" or group=="tables")
+
+
 def reviewed_print(root):
     """The screen master remains sealed. G05 binds its revised print derivative."""
     from build_thesis_pdfs import reader_print_html
@@ -116,6 +125,7 @@ def reviewed_print(root):
                 "Unverified print locations for " + group)
     supplements = {"sales_cash_ltm","cash_multiple_ltm","cash_price_divergence",
                    "cash_market_history","cash_exit_sensitivity","archive"}
+    supplements.update(ECONOMIC_EXHIBITS)
     require(set(receipt.get("supplement", {})) == supplements
             and all(1 <= n <= expected["pages"] for n in receipt["supplement"].values())
             and receipt["supplement"]["archive"] > max(receipt["subsections"].values()),
@@ -192,6 +202,9 @@ def delivery(root, dist, catalogue, index):
         f'<a data-private-file="{key}" href="{urls[key]}" target="_blank" rel="noopener noreferrer">{label} ↗</a> '
         for key,label in labels.items()
     ) + '<a href="../../index.html?view=method#valoracion">Cómo se calcula</a> '
+    controls += ('<a href="#sub-9-5">Cambio de valoración</a> '
+                 '<a href="#sub-10-4">Modelo vigente · 9.4.3</a> '
+                 '<span style="flex-basis:100%">Expediente de la edición original</span> ')
     insertion = controls.encode("utf-8")
     # Screen reader and commentary are versioned separately from the reviewed edition.
     reader = {ext: digest(root / ("src/thesis-reader." + ext)) for ext in ("css", "mjs")}
@@ -211,7 +224,7 @@ def delivery(root, dist, catalogue, index):
             "html_sha256": digest(article), "reviewed_html_sha256": digest(root / EDITION / "index.html"),
             "navigation_sha256": hashlib.sha256(insertion).hexdigest(),
             "reader_sha256": reader,
-            "delivery_change": "Shared two-column web and print reading guide with six expanded PESTEL sections. The underlying analytical edition is unchanged."}
+            "delivery_change": "The signed edition and its 2026-12-13.3 operating and valuation update share the same screen and print calculations."}
 
 
 
@@ -316,7 +329,7 @@ def validate(root, catalogue):
             base = load_thesis_framework()
             base["version"] = "2026-12-11.1"
             for group in ("charts","tables"):
-                base[group] = [row for row in base[group] if row[0] not in
+                base[group] = [row for row in base[group] if not current_exhibit(group,row[0]) and row[0] not in
                                ('sales_cash_ltm', 'cash_multiple_ltm', 'cash_price_divergence', 'cash_market_history', 'cash_exit_sensitivity')]
             require(hashlib.sha256(json.dumps(base,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
                     == "c8897ecb9ffc72d28c499159e3f212057538ad76977787809cd960bf520557ed",
@@ -369,16 +382,32 @@ def selection_catalogue(root, catalogue):
     reviews = json_file(root / "docs/THESIS_94_REVIEWS.json")
     require(reviews.get("selector_sha256") == digest(root / "src/thesis-choice.mjs"),
             "The reviewed selection policy changed")
+    # Only the approved company migrates. Validate the unaffected catalogue against
+    # the previous published snapshot and replay just the retained display fields.
+    require(reviews.get("active") == ["HIMS"] and reviews.get("version") == "2026-12-13.3"
+            and reviews["engine_sha256"] == digest(root / "src/thesis-economics.mjs"),
+            "Missing approval for the operating engine")
+    frozen = reviews["retained"]
+    records = {row["ticker"]: row for row in catalogue["records"]}
+    require(set(frozen) == set(reviews["reports"]) - {"HIMS"}, "Missing retained release")
+    for key, old in frozen.items():
+        require(old["version"] == "2026-12-13.2"
+                and set(old["patch"]).issubset({"baseCagr","baseTarget","priceFor15","valuationStatus","summary","briefComment"}),
+                "Retained release not scoped")
+        records[key].update(old["patch"])
+        for obj, field in [(records[key],"record"),(reviews["reports"][key],"receipt")]:
+            raw=json.dumps(obj, ensure_ascii=False, sort_keys=True).encode()
+            require(hashlib.sha256(raw).hexdigest()==old[field], "Historical release changed for "+key)
     js = """
 import {readFileSync} from "node:fs";
 import {createHash} from "node:crypto";
 import {series94,reviseRecord94,renderCashReview,review94} from "./src/thesis-cash.mjs";
 import {verifyPublicTheses} from "./src/public-theses.mjs";
 const cat=JSON.parse(readFileSync(0,"utf8"));
-cat.records=cat.records.map(reviseRecord94);
+cat.records=cat.records.map(r=>r.ticker==="HIMS"?reviseRecord94(r):r);
 verifyPublicTheses(cat);
 const digest=s=>createHash("sha256").update(s).digest("hex");
-const decisions=Object.entries(series94).map(([k,d])=>[k,{
+const decisions=[["HIMS",series94.HIMS]].map(([k,d])=>[k,{
   price:review94(d).scenarios[0].price,
   section:digest(renderCashReview(k,k==="HIMS")),
   inputs:digest(JSON.stringify(d))
@@ -389,7 +418,12 @@ console.log(JSON.stringify({cat,decisions:Object.fromEntries(decisions)}));
                         input=json.dumps(catalogue), text=True, capture_output=True, check=True).stdout)
     records = {row["ticker"]: row for row in result["cat"]["records"]}
     inventory = download_inventory(root)
-    require(set(result["decisions"]) == set(reviews["reports"]), "Missing 9.4 decision")
+    require(set(result["decisions"]) == {"HIMS"} and not (set(result["decisions"]) & set(frozen)), "Missing 9.4 decision")
+    for ticker in frozen:
+        old=reviews["reports"][ticker]
+        require(all(inventory[ticker][ext]["sha256"]==old[ext+"_sha256"] for ext in ("pdf","xlsx"))
+                and all(re.fullmatch(r"[a-f0-9]{64}",old["gate_receipts"][f"G0{i}"]) for i in range(1,6)),
+                "Unverified previous edition "+ticker)
     for ticker, outcome in result["decisions"].items():
         revision = reviews["reports"][ticker]
         require(outcome["section"] == revision["section_sha256"]
@@ -427,6 +461,34 @@ def package(root, dist):
             and delta["pdf_sha256"] == printed["pdf"]["sha256"]
             and delta["xlsx_sha256"] == download_inventory(root)["HIMS"]["xlsx"]["sha256"],
             "G05 bindings for the HIMS cash extension changed")
+    require(delta["version"]=="2026-12-13.3" and len(set(delta["gate_receipts"].values()))==5
+            and delta["gate_receipts"]["G05"]==printed["independent_review_sha256"]
+            and all(delta["operating_checks"][key] for key in ("guidance","customers","costs","plan","terminal","limits","prior_independence","workbook"))
+            and set(delta["gate_findings"])==set(delta["gate_receipts"]),
+            "Incomplete operational review")
+    require(delta["method_map_sha256"]==digest(root/"src/thesis-algorithm.mjs"),
+            "The reviewed valuation diagram has changed")
+    cache=delta["operating_checks"]["cache_types"]
+    require(cache["replayed"] and cache["errors"]==0 and
+            cache["formulas"]==delta["operating_checks"]["workbook"]["formulas"] and
+            all(cache["sheet13"][addr]=="str" for addr in ("D85","D88","D89","D90")),
+            "Unverified workbook replay or Excel result types")
+    for limit, letters in (("100", "BC"), ("0", "BCDE")):
+        guarded = delta["operating_checks"]["funding_guards"][limit]
+        for sheet, cells in {"5": ("F39", "K39"), "8": ("E66", "E67"),
+                             "13": ("D84","E84","F84","G84","C220","D220","E220","I220","J235","K235"),
+                             "14": tuple(col+str(n) for col in letters for n in
+                                         (1110,1126,1131,1132,1133,1309,1313,1332,1354,1373))}.items():
+            require(all(guarded[sheet].get(cell) == "Sin fondos" for cell in cells),
+                    "Continuity requires sufficient funds in every affected worksheet")
+    require(delta["renderer_sha256"] == digest(root/"scripts/hims_current.mjs"),
+            "The reviewed HIMS exhibits have changed")
+    for test in ("guidance","customers","costs","credibility","prior_independence"):
+        change=delta["operating_checks"][test]
+        require(len(change["xlsx"])==4 and all(abs(change["finish"]-x)<1e-8 for x in change["xlsx"])
+                and abs(change["start"]-delta["price_usd"])<1e-8
+                and (abs(change["finish"]-change["start"])<1e-8)==(test=="prior_independence"),
+                "Broken operating input link to the spreadsheet: "+test)
     public = dict(review, print_review=printed, cash_review=delta, released_artifact={
         "publication_status": "five_independent_gates",
         "html": URL + "/index.html",
@@ -466,11 +528,44 @@ def package(root, dist):
     write_json(catalogue_file, catalogue)
     current = next(row for row in catalogue["records"] if row["ticker"] == "HIMS")
     public["current_decision"] = {
-        "version": "2026-12-13.2", "section": "9.4", "review": delta["gate_receipts"],
+        "version": "2026-12-13.3", "section": "9.4", "review": delta["gate_receipts"],
         "note": "La valoración del acta original se conserva como antecedente. La decisión vigente es la revisión de 9.4.",
         "valuation": {field:current[field] for field in ("bearTarget","baseTarget","bullTarget",
                      "bearCagr","baseCagr","bullCagr","priceFor15","targetDate","referencePrice","referenceDate")}
     }
+    from audit_thesis_standard import load_thesis_framework
+    framework=load_thesis_framework()
+    current_coverage={"version":framework["version"],"subsections":printed["subsections"]}
+    article=(reports/"HIMS/index.html").read_text(encoding="utf-8")
+    require('class="previous94"' not in article and 'QA11 anterior ·' not in article,
+            "Previous projections belong in the archive")
+    for key in ("summary_cases", "projected_income", "projected_cash_balance", "financing_projection",
+                "multiple_valuation", "dcf_valuation", "scenario_comparison", "price_cagr", "entry_thresholds",
+                "sensitivity_grid", "calculation_reconciliation"):
+        require(article.count(f'id="table-{key}"')==1, "Missing current exhibit "+key)
+        current=article.split(f'id="table-{key}"',1)[1].split("</table>",1)[0]
+        require(all(f'<th scope="row">{case}' in current for case in ("Bear","Base","Bull","Plan")),
+                "Missing a current scenario in "+key)
+    for group in ("charts","tables"):
+        details={}
+        for key,section,title,sub,scope,_ in framework[group]:
+            page = printed[group].get(key,printed["supplement"].get(key))
+            require(page and 1<=page<=printed["pdf"]["pages"],"Missing page for "+key)
+            if current_exhibit(group,key):
+                num=next(i for i,row in enumerate(framework["sections"],1) if row[0]==section)
+                pos=framework["subsections"][section].index(sub)+1
+                fragment=article.split(f'id="sub-{num}-{pos}"',1)[1].split('</section>',1)[0]
+                require(fragment.count(f'id="{key}"')==1, "Missing current exhibit in the expected section: "+key)
+                if group=="tables":
+                    header=fragment.split(f'id="{key}"',1)[1].split("</thead>",1)[0]
+                    require(all(">"+col+"</th>" in header for col in scope),"Missing operating column: "+key)
+            details[key]={"section":section,"subsection":sub,"page":page,
+                          "anchor":(("#"+("chart-" if group=="charts" else "table-")+key)
+                                    if f'id="{"chart-" if group=="charts" else "table-"}{key}"' in article and key in printed[group]
+                                    else "#"+key if key not in printed[group] else next(
+                              o["web_locator"] for o in public["framework_coverage"][group] if o["id"]==key))}
+        current_coverage[group]=details
+    public["current_decision"]["coverage"]=current_coverage
     write_json(reports / "HIMS-approval.json", public)
     print(f"OK: independently reviewed HIMS, {len(index['files'])} reviewed assets and five gates.")
 

@@ -366,6 +366,20 @@ class Audit:
         if not isinstance(coverage, dict) or coverage.get("version") != framework["version"]:
             self.fail(ticker, "G05: missing or mismatched framework_coverage version")
             return
+        if any(row[0] == "operating_kpis" for row in framework["tables"]):
+            current = coverage.get("operating_review",{})
+            evidence_keys = ("forecast_errors","perimeter","commercial_unit","margin_causes",
+                             "funding_timeline","strategic_case","transition","adversarial","delivery")
+            if not isinstance(current,dict) or not all(_nonempty(current.get(k)) for k in evidence_keys):
+                self.fail(ticker,"G02–G05: incomplete operational evidence")
+            else:
+                checks=current.get("perturbations",{})
+                for key in ("guidance","customers","costs","prior_target"):
+                    pair=checks.get(key) if isinstance(checks,dict) else None
+                    if (not isinstance(pair,list) or len(pair)!=2
+                            or any(type(v) not in (int,float) or not math.isfinite(v) for v in pair)
+                            or (pair[0]==pair[1]) != (key=="prior_target")):
+                        self.fail(ticker,"G05: economic dependency not demonstrated for "+key)
         if any(row[0] == "cash_exit_sensitivity" for row in framework["tables"]):
             checks = coverage.get("cash_review")
             if not isinstance(checks, dict) or not all(_nonempty(checks.get(k)) for k in ('timing', 'reconciliation', 'sample', 'divergence', 'terminal_choice', 'countercase', 'double_count', 'delivery', 'selection_inputs', 'persistence_evidence', 'economic_bridge', 'independence_test')):

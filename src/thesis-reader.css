@@ -141,7 +141,15 @@
  .m94{font-size:9pt;print-color-adjust:exact;-webkit-print-color-adjust:exact}
  .m94 .m94-text{column-count:2;column-width:auto;column-gap:6mm}
  .m94 .m94-scroll{overflow:visible!important}
- .m94#cash-94>figure.m94-fig{display:block!important;page-break-inside:avoid!important;break-inside:avoid-page!important}
+ .m94#cash-94>figure.m94-fig,
+ .mr-ready section[id^="sub-"] .m94.decision-body>figure:is(.m94-fig,.choice-bars),
+ section[id^="sub-"] .m94.decision-body>figure:is(.m94-fig,.choice-bars){
+  display:inline-block!important;vertical-align:top;width:100%!important;max-width:100%;box-sizing:border-box;
+  page-break-inside:avoid!important;break-inside:avoid-page!important
+ }
+ section[id^="sub-"] .m94.decision-body>figure.m94-fig :is(figcaption,.m94-key,.m94-scroll){
+  break-inside:avoid-page!important;break-after:avoid-page!important
+ }
  .m94#cash-94>figure.m94-fig#cash_price_divergence{break-before:page}
  .m94 .m94-fig svg{min-width:0;max-width:100%}
  .m94 .m94-scroll :is(td,th){font-size:7.25pt!important;padding:.38em .31em!important}
@@ -179,6 +187,23 @@
  .decision94,.previous94>summary{print-color-adjust:exact;-webkit-print-color-adjust:exact}
  .m94.decision-body .mr-copy{text-align:justify}
 }
+
+.m94 .current943 thead th,.m94 .prose943 :is(th,td){white-space:normal!important;text-align:left;overflow-wrap:normal;hyphens:auto}
+.m94 .prose943 td{min-width:5.8em}
+.m94 .current943 tbody th{white-space:nowrap!important}
+.m94 .choice-bars div{grid-template-columns:6em minmax(0,1fr) 6em}
+.m94 #qa12-figure-2 div{grid-template-columns:8em minmax(0,1fr) 5em}
+@media print{
+ .m94 .current943 thead th,.m94 .prose943 :is(th,td){overflow-wrap:normal!important;word-break:normal!important;min-width:0!important}
+ .m94 .current943 thead th{padding-inline:.25em!important}
+ .m94 .current943 thead th:first-child{min-width:5.5em!important}
+ .m94 .current943 :is(td,th){font-size:7pt!important;line-height:1.35!important}
+ .m94 .current943 th[scope="row"]{white-space:normal!important}
+ .m94 .current943 #table-projected_income :is(td,th){font-size:6.8pt!important}
+ .m94 .current943 caption{break-after:avoid}
+ .m94 .choice-bars svg{max-width:100%}
+}
+
 /* Screen only · touch navigation */
 @media screen{
  .thesis-report :is(#cash-94,#report-documents){scroll-margin-block-start:155px}
@@ -192,3 +217,4 @@
  .m94 .m94-scroll:has(table)::before{position:sticky;left:0;display:block;content:"Desliza para ver todas las columnas ↔";font-size:12px;color:#415c73}
  #report-documents summary{overflow-wrap:anywhere}
 }
+@media screen and (max-width:760px){body.mr-ready #cash-94{scroll-margin-block-start:118px}}

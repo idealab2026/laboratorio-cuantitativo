@@ -47,6 +47,7 @@ class ThesisEvidenceContractTests(unittest.TestCase):
         self.report["section_layout"] = framework["sections"][1:]
         self.quality = {
             "framework_coverage": {
+                "operating_review": {**{k:"research/review-evidence.md" for k in ("forecast_errors","perimeter","commercial_unit","margin_causes","funding_timeline","strategic_case","transition","adversarial","delivery")}, "perturbations":{"guidance":[8,9],"customers":[8,10],"costs":[8,7],"prior_target":[8,8]}},
                 "cash_review": {**{k:"research/review-evidence.md" for k in ('timing', 'reconciliation', 'sample', 'divergence', 'terminal_choice', 'countercase', 'double_count', 'delivery', 'selection_inputs', 'persistence_evidence', 'economic_bridge', 'independence_test')}, "sensitivity_refs": ['selected', 'current', 'median', 'mean', 'peers', 'down20', 'up20']},
                 "version": framework["version"],
                 "sections": [row[0] for row in framework["sections"]],
@@ -187,6 +188,14 @@ class ThesisEvidenceContractTests(unittest.TestCase):
         self.assertEqual(extract_numeric_tokens("14.8700, 1.5372492262158297 y 500.4215666"), ["14.8700", "1.5372492262158297", "500.4215666"])
 
 
+
+    def test_operating_review_requires_a_price_effect(self):
+        self.quality["framework_coverage"]["operating_review"]["perturbations"]["customers"]=[8,8]
+        self.assert_rejected("economic dependency not demonstrated for customers")
+
+    def test_operating_review_rejects_target_dependence(self):
+        self.quality["framework_coverage"]["operating_review"]["perturbations"]["prior_target"]=[8,9]
+        self.assert_rejected("economic dependency not demonstrated for prior_target")
 
     def test_cash_gate_requires_countercase(self):
         del self.quality["framework_coverage"]["cash_review"]["countercase"]

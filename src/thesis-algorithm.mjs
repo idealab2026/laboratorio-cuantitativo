@@ -3,17 +3,13 @@
 // Dimensionless rates in the cash model, USD millions and millions of shares.
 import {renderThesisLatex} from "./thesis-latex.mjs?v=8409af78cfed";
 
-import {series94,next94} from "./thesis-cash.mjs?v=3d30dc2df66f";
-import {hims94,rights94} from "./thesis-choice.mjs?v=03368440ea6a";
+import {series94,next94} from "./thesis-cash.mjs?v=5ee9a664e723";
+import {hims94,rights94} from "./thesis-choice.mjs?v=dad6cc4159d4";
 const d94=series94.HIMS;
 const output=next94(d94);
 const observed=output.e.annual,mean=output.e.mean;
 const years=d94.model.years,reference=d94.ref,reserve=200;
-const cases={
- bear:{name:"Bajista",cash:200,bond:0,dcf:.655898},
- base:{name:"Central",cash:200,bond:402.5,dcf:8.610842},
- bull:{name:"Alcista",cash:377.5344666372086,bond:402.5,dcf:35.344837}
-};
+const cases=Object.fromEntries(output.paths.map((m,i)=>[m.key,{name:["Bajista","Central","Alcista","Plan 2030"][i],cash:m.funds.at(-1).end,bond:402.5,dcf:m.dcfPrice}]));
 function priceBridge(enterprise,c){
  const debt=c.net;
  const {price:exit}=rights94(enterprise,debt,c.ordinary,d94.operating.options);
@@ -33,12 +29,13 @@ function returns(exit,required){
 export function thesisScenario(key="base",required=15){
  if(!Object.hasOwn(cases,key)||![10,12,15,20].includes(required))throw Error("Escenario o tasa sin definir");
  const model=output.paths.find(x=>x.key===key);
- const c={...cases[key],...hims94[key],ordinary:model.shares,margin:model.margin,anchor:mean,
-          debt:model.net+cases[key].cash-reserve,persistence:model.persistence};
- const path=c.growth.reduce((a,g)=>[...a,a.at(-1)*(1+g)],[c.sales]);
+ const c={...cases[key],net:model.net,da:model.da,capex:model.cap,ordinary:model.shares,margin:model.margin,anchor:mean,
+          sales:model.rev26,growth:model.annual.map(x=>x.yoy),debt:model.funds.at(-1).debt,
+          costs:["gross","marketing","service","tech","ga"].map(k=>model[k]*100)};
+ const path=[model.rev26,...model.annual.map(x=>x.sales)];
  const bridge=priceBridge(model.ev,c);
  Object.assign(c,{proceeds:bridge.proceeds,options:bridge.options});
- return {...model,c,required,path,adjustments:model.flow-model.ebit,tax:model.ebit*hims94.tax,
+ return {...model,c,required,path,ronic:(105.613-61.903)*.75/(612.173-176.465),adjustments:model.flow-model.ebit,tax:model.ebit*hims94.tax,
          realization:model.economic/model.flow,raw:model.multiple,enterprise:model.ev,...bridge,...returns(bridge.exit,required)};
 }
 
@@ -76,13 +73,13 @@ const gates=[
   branches:[
    ["Clientes y competencia","Altas, bajas, recurrencia, precio por cliente, cuota y crecimiento orgánico frente a compras.","Ventas por año","8.1"],
    ["Costes y ventaja competitiva","Poder de precios, proveedores, captación de clientes y capacidad de mantener la ventaja.","Margen operativo","4.5"],
-   ["Dirección y capital","Retorno incremental, inversión, compras, remuneración en acciones, vencimientos y emisiones.","Caja y dilución","6.7"]
-  ],result:"Hipótesis bajista, central y alcista",refs:["2.1","3.7","4.6","5.6","6.4","7.8","8.2","9.1"],
+   ["Dirección y capital","Previsión inicial y revisiones frente al cierre. El historial condiciona ventas y rentabilidad por separado.","Escenarios financiables","6.6"]
+  ],result:"Hipótesis y cumplimiento del plan",refs:["2.1","3.7","4.6","5.6","6.4","7.8","8.2","9.1"],
   check:"Si las ventas requieren más capacidad de la que se puede financiar, revisamos crecimiento, inversión y dilución juntos. Un riesgo ya recogido en el margen no debe volver a restarse por defecto."},
  {name:"Valoración",title:"Cómo se calcula el precio por acción"},
  {name:"Revisión",title:"Qué podría invalidar la valoración",summary:"Otro revisor busca errores y contrasta el caso central con el bajista, las expectativas del mercado y un segundo método. Una discrepancia relevante debe quedar a la vista.",
   branches:[
-   ["Riesgo operativo","¿Resisten las ventas y el margen si se pierde cuota, suben los costes o cambia la regulación?","Revisar el negocio","11.2"],
+   ["Riesgo operativo","Retirar la mejora de captación, cuestionar el plan y separar cambios temporales de deterioro competitivo.","Revisar el negocio","11.2"],
    ["Financiación","¿Queda liquidez tras invertir y pagar vencimientos? Separar continuidad, captación de capital y liquidación.","Rehacer el balance","9.3"],
    ["Método y expectativas","Contrastar múltiplo y descuento de flujos a la misma fecha, revisar dilución y descartar dobles conteos.","Explicar la diferencia","9.6"]
   ],result:"Dictamen y límites de la tesis",refs:["9.4","9.10","9.11","9.12","10.4","11.4"],
@@ -90,7 +87,7 @@ const gates=[
  {name:"Publicación",title:"Qué se publica y cuándo se vuelve a revisar",summary:"Tras el dictamen independiente se comprueba la entrega. Para considerar una empresa pilar se examinan por separado la resistencia de la caja, el balance, la reinversión y la asignación de capital. El precio exige su propia prueba.",
   branches:[
    ["Informe web","Trazabilidad, 13 capítulos, 99 epígrafes, dos diagramas Sankey, series históricas y gráficos de valoración.","Lectura pública","10.4"],
-   ["PDF y Excel","Verificar la paridad del informe, recalcular el libro y comprobar que las descargas solo admiten al propietario.","Archivos privados","10.2"],
+   ["PDF y Excel","Cambiar la guía y los clientes por separado. Verificar el efecto en la salida, la paridad de cifras y los permisos privados.","Archivos privados","10.2"],
    ["Seguimiento","Comparar nuevos resultados con el plan, vigilar alertas, explicar cambios en caja, deuda y precio por acción.","Revisión fechada","13.4"]
   ],result:"Tesis publicada y vigilada",refs:["1.4","8.5","11.3","12.5","13.1","13.2","13.3","13.4"],
   check:"Los resultados nuevos reabren la primera puerta afectada y las posteriores. Un cambio aislado de cotización modifica el retorno y el margen de seguridad, mientras el valor de salida puede seguir igual."}
@@ -148,15 +145,15 @@ function nodes(m){
    rows:[term("EBIT",m.ebit),term("Ajustes netos",m.adjustments)],
    tex:"F_N=EBIT+\\text{ajustes}",result:"Flujo normalizado",total:v(m.flow)+" M"},
   economic:{label:"Flujo económico",value:amount(m.economic),refs:["5.4","5.6","6.7","9.2","9.3"],source:"9.5",from:["flow"],
-   explanation:"Crecer exige inversión adicional. Al restarla obtenemos la caja económica. Su relación con el flujo normalizado ajusta el múltiplo de HIMS. La inversión se recoge una sola vez.",
+   explanation:"Crecer exige inversión adicional. Al restarla obtenemos la caja económica. El capital invertido determina el rendimiento de nuevas ventas. La inversión se recoge una sola vez.",
    rows:[term("Flujo normalizado",m.flow),term("Inversión de crecimiento",-m.expansion),term("Flujo económico",m.economic)],
    tex:"q=\\frac{FCFF}{F_N}",result:"Conversión en caja",total:pct(m.realization*100)},
   multiple:{label:"Múltiplo de salida",value:times(m.multiple),refs:["4.5","5.6","9.4","9.5","9.7"],source:"9.4",from:["anchor","economic"],
-   explanation:"Sin una prima demostrable se capitaliza la caja recurrente con ventas planas. El 12 % es una hipótesis de contraste. La persistencia se obtiene después de valorar.",
-   rows:[["Caja sin expansión",amount(m.recurrent)],["Tasa de contraste",pct(m.rate*100)],["Caja normalizada",amount(m.flow)],["Persistencia equivalente",pct(100*m.persistence)]],
-   tex:"M=\\frac{F_N+\\Delta CC-\\tau A}{r F_N}",result:"Múltiplo aplicado",total:times(m.multiple)},
+   explanation:"Tras siete ejercicios de transición dividimos los flujos descontados y la continuidad por la caja normalizada. Un historial corto no decide la tasa de crecimiento.",
+   rows:[["Transición 2032–38",amount(m.near)],["Continuidad descontada",amount(m.far)],["Tasa de activos",pct(m.rate*100)],["Crecimiento maduro",pct(m.g*100)],["Retorno del capital",pct(m.roic*100)],["Flujo normalizado",amount(m.flow)]],
+   tex:"M=(VP_{32:38}+VP_{39+})/F_N",result:"Múltiplo aplicado",total:times(m.multiple)},
   enterprise:{label:"Valor del negocio",value:amount(m.enterprise),refs:["9.4","9.5","9.6","9.7"],source:"9.5",from:["flow","multiple"],
-   explanation:"El múltiplo se aplica a la misma definición de flujo utilizada para estimarlo. En HIMS se capitaliza la caja sin expansión y se expresa el valor por unidad de flujo normalizado. El DCF comprueba el resultado de forma independiente.",
+   explanation:"El múltiplo se aplica a la misma definición de flujo utilizada para estimarlo. En HIMS el capital necesario para crecer determina la caja distribuible. El DCF comprueba el resultado de forma independiente.",
    rows:[term("Flujo normalizado",m.flow),["Múltiplo elegido",fmt(m.multiple,4)+"×"]],
    tex:"EV=F_N\\times M",result:"Negocio en 2031",total:v(m.enterprise)+" M"},
   claims:{label:"Deuda y derechos",value:amount(m.claims),from:m.c.bond?["enterprise"]:[],refs:["5.5","5.8","6.7","9.3","9.5"],source:"9.5",
@@ -213,7 +210,7 @@ function chartMarkup(m){
 function comparison(m){
  return `<div class="ta-comparison">
    <div><h4>Contraste por descuento de flujos</h4>
-   <p>Ambos precios corresponden a diciembre de 2031. El DCF inicial descuenta los flujos posteriores y da un precio ${m.c.dcf<m.exit?"menor":"mayor"} por acción. La diferencia reduce la confianza en el múltiplo. Los dos precios se mantienen separados.</p>
+   <p>Ambos precios corresponden a diciembre de 2031. El DCF de activos descuenta los flujos posteriores y da un precio ${m.c.dcf<m.exit?"menor":"mayor"} por acción. La diferencia reduce la confianza en el múltiplo. Los dos precios se mantienen separados.</p>
    <a href="${hims("9.6")}">Ver hipótesis del DCF en HIMS · 9.6</a></div>
    <div class="ta-bars" role="img" aria-label="A 2031, múltiplo ${money(m.exit)} y DCF de contraste ${money(m.c.dcf)}">
    ${[["Múltiplo",m.exit],["DCF",m.c.dcf]].map(([label,price])=>`<div><span>${label}</span>
@@ -233,11 +230,6 @@ const lines=[
  ["Tecnología","3.4","El ahorro de tiempo debe superar el coste de desarrollo, supervisión y seguridad."],
  ["Administración","5.3","El gasto central tiene que crecer mucho menos que las ventas al terminar partidas de integración."]
 ];
-const paths={
- bear:["Menor tracción comercial","Se diluye el efecto de las compras","Menos altas netas","Se mantiene la demanda recurrente","Crecimiento maduro"],
- base:["Año completo de Eucalyptus y mejora moderada","Más volumen sobre una base mayor","Más actividad por paciente sin nuevas compras","Normalización y límites de financiación","Una base más madura frena el ritmo"],
- bull:["Integración y fuerte recuperación comercial","Más altas y renovaciones","Mayor actividad por paciente","Escala internacional con financiación","Persistencia de un crecimiento alto"]
-};
 const labels={v:"Crecimiento de ventas",m:"Margen EBIT",x:"Múltiplo EV / FCF"};
 // The first-use gate is independent from these channels of influence.
 // A dash is a cross-check, a conclusion or an audit trail, never a fourth driver.
@@ -292,40 +284,35 @@ function marginTrace(m,d){
   <span>${pct(row.observed)}</span><strong>${pct(row.target)}</strong>
   <div class="ta-delta"><span class="ta-track"><i style="width:${Math.abs(row.points)/Math.max(...d.rows.map(r=>Math.abs(r.points)))*100}%"></i></span>
    <b>${row.points>0?"+":""}${fmt(row.points)} pp</b></div></div>`).join("");
- return `<h4>¿Qué tendría que cambiar para ganar ${fmt(m.c.margin*100,0)} por cada 100 de ventas?</h4>
+ return `<h4>¿Qué tendría que cambiar para ganar ${fmt(m.c.margin*100,2)} por cada 100 de ventas?</h4>
   <p>En el tercer trimestre de 2026 la empresa perdía ${fmt(-currentMargin)} por cada 100 facturados. Comparamos ese trimestre con el objetivo anual de 2031. Cada barra mide cuánto aporta cada cambio en puntos porcentuales (pp).</p>
   <div class="ta-bridge">
    <div class="ta-bridge-line ta-head"><span>% de ventas</span><span>T3 2026</span><span>2031</span><span>Mejora</span></div>
    ${markers}
    <div class="ta-bridge-line ta-total"><span>Margen EBIT</span><span>${pct(currentMargin)}</span><span>${pct(100*m.c.margin)}</span><span>+${fmt(d.improvement)} pp</span></div>
   </div>
-  ${equation(m.c.costs.map(n=>mathNumber(n,Number.isInteger(n)?0:1)).join("-")+"="+mathNumber(100*m.c.margin,0)+String.raw`\,\%`)}
+  ${equation(m.c.costs.map(n=>mathNumber(n,2)).join("-")+"="+mathNumber(100*m.c.margin,2)+String.raw`\,\%`)}
   <p><b>La condición más exigente.</b> Administración aporta ${pct(100*d.weight)} de la mejora. ${m.key==="base"?`El gasto anual tendría que pasar de 440,19 M USD en los últimos doce meses, excluida la contingencia legal específica, a solo ${amount(m.sales*g.target/100)} USD mientras las ventas se duplican. Algunas amortizaciones y pagos de integración vencen, pero falta demostrar cuánto gasto desaparece.`:`El presupuesto implícito de administración es ${amount(m.sales*g.target/100)} USD. Contrástalo con la evolución de la plantilla, la remuneración en acciones y los costes de integración.`}</p>
   <p class="ta-test"><b>Si administración mantiene el peso de 2025 (${pct(d.ga2025*100)})</b>, el margen queda en ${pct(100*d.stress)} y el flujo libre económico pasa de ${amount(m.economic)} a ${amount(d.stressFlow)} USD, con el resto constante y recalculando el impuesto. Es una sensibilidad aislada.</p>
   ${evidence([["5.1","Cuenta de resultados"],["5.3","Costes"],["9.1","Supuestos"],["11.3","Alertas"]])}`;
 }
 function salesTrace(m,d){
- const {c}=m;
- const reported=revenueQ3/598.976-1,without=(revenueQ3-135)/598.976-1;
- return `<h4>De las ventas publicadas al ritmo de crecimiento</h4>
-  <p><b>Punto de partida.</b> La guía de 2026 abarca 3.130–3.150 M USD. Tomamos ${amount(c.sales)} USD, ${({bear:"el extremo inferior",base:"el punto medio",bull:"el extremo superior"})[m.key]}. En el tercer trimestre las ventas crecieron un ${pct(100*reported)}. Al restar solo los 135 M USD aproximados de Eucalyptus que estimó la dirección, queda un ${pct(100*without)}. Otras adquisiciones y las divisas impiden llamarlo crecimiento orgánico.</p>
-  <div class="ta-trend">${c.growth.map((g,i)=>`<div><span>${2027+i}</span><b>+${fmt(g*100,0)} %</b>
-    <div class="ta-track"><i style="width:${g/.28*100}%"></i></div><strong>${amount(m.path[i+1])} USD</strong><small>${paths[m.key][i]}</small></div>`).join("")}</div>
-  <p><b>Decisión del analista.</b> El ritmo se modera al desaparecer el efecto de incorporar negocios completos. Hace falta contrastar altas, renovaciones e ingresos por paciente a perímetro comparable. Las tasas anuales son supuestos y la guía de la empresa solo cubre 2026.${m.key==="bull"?" El arranque alcista exige superar también el máximo de la guía trimestral en 3,31 M USD.":""}</p>
-  ${equation(String.raw`V_t=V_{t-1}\,(1+g_t)`)}
-  <p class="ta-test"><b>Comprobación.</b> Desde el punto de partida hasta ${amount(m.sales)} USD, el crecimiento anual compuesto equivale al ${pct(100*d.growth)}. Si los ingresos adquiridos ocultan debilidad local, revisar el primer salto y la desaceleración de los años siguientes.</p>
-  ${evidence([["3.7","Mercado accesible"],["8.1","Demanda"],["8.2","Adquisiciones"],["9.1","Senda anual"],["9.2","Proyección"]])}`;
+ return `<h4>De las previsiones a los clientes y las ventas</h4>
+ <p>En los cinco cierres de 2021 a 2025 la dirección superó cuatro techos de ventas y quedó dentro del quinto rango. Partimos de la intersección anual y trimestral. En este caso, ${amount(m.rev26)} USD de ventas y ${amount(m.adj26)} USD de EBITDA ajustado en 2026. La compra de Eucalyptus cambia la base de comparación.</p>
+ <div class="ta-trend">${m.annual.map(a=>`<div><span>${a.y}</span><b>${pct(100*a.yoy)}</b>
+ <div class="ta-track"><i style="width:${Math.max(0,100*a.yoy/Math.max(...m.c.growth))}%"></i></div><strong>${amount(a.sales)} USD</strong><small>${fmt(a.subs,3)} M de abonados medios · ${money(a.arpu)} al mes</small></div>`).join("")}</div>
+ ${equation(String.raw`V_t=12\,ARPU_t\frac{S_{t-1}+S_t}{2}`)}
+ <p>Ventas de 2030 de ${amount(m.annual[3].sales)} USD y EBITDA ajustado de ${amount(m.annual[3].adjusted)} USD frente a los mínimos de 6.500 y 1.300. ${m.key==="plan"?"Este caso despeja el ingreso mensual y el margen bruto exigidos.":"La dirección no fija el resultado de este caso."} Crecimiento compuesto hasta 2031 del ${pct(100*d.growth)}.</p>
+ ${evidence([["6.6","Previsiones"],["8.1","Demanda"],["8.2","Adquisiciones"],["9.1","Senda anual"],["9.2","Proyección"]])}`;
 }
 function multipleTrace(m){
- return `<h4>¿Qué respalda el múltiplo de salida?</h4>
-  <div class="ta-reasons">
-   <div><small>1 · Historia</small><strong>${times(mean)}</strong><p>Dos años positivos y ninguna pareja a cinco años. El retorno incremental observado del ${pct(100*m.ronic)} y la caja negativa reciente impiden dar por segura una prima de crecimiento.</p></div>
-   <div><small>2 · Caja recurrente</small><strong>${amount(m.recurrent)}</strong><p>Al cesar la expansión dejan de crecer las necesidades de circulante. Se mantienen los pagos de reposición y se retira el ahorro fiscal temporal de 5 MUSD.</p></div>
-   <div><small>3 · Capitalización</small><strong>${times(m.multiple)}</strong><p>Se divide la caja recurrente entre la tasa del ${pct(100*m.rate)} y el flujo normalizado. La persistencia equivalente del ${pct(100*m.persistence)} es el resultado de comparar el valor con la media y el flujo económico.</p></div>
-  </div>
-  ${equation(String.raw`M=\frac{F_N+\Delta CC-\tau A}{r F_N}`)}
-  <p>La tasa de contraste representa una hipótesis. ${[.1,.12,.14].map(r=>pct(100*r)+" → "+times(m.recurrent/r/m.flow)).join(" · ")}. <a href="./reports/HIMS/index.html#cash-94">Ver 9.4 y la prueba del 50 %</a></p>
-  ${evidence([["4.5","Ventaja competitiva"],["5.6","Reinversión"],["9.4","Historia"],["9.6","Contraste DCF"],["10.3","Justificación"]])}`;
+ return `<h4>Qué crecimiento puede financiar la caja</h4><div class="ta-reasons">
+ <div><small>1 · Mercado</small><strong>${times(mean)}</strong><p>Dos años positivos, sin pareja a cinco años. La media histórica sirve de contraste. No hay un par con el mismo flujo y periodo.</p></div>
+ <div><small>2 · Reinversión</small><strong>${pct(m.roic*100)}</strong><p>Retorno estimado a margen estable. El crecimiento pasa del ${pct(m.yoy*100)} al ${pct(m.g*100)} en siete años.</p></div>
+ <div><small>3 · Capitalización</small><strong>${times(m.multiple)}</strong><p>Sumamos ${amount(m.near)} USD de transición y ${amount(m.far)} USD de continuidad. Dividimos por ${amount(m.flow)} USD de flujo normalizado.</p></div></div>
+ ${equation(String.raw`F_t=NOPAT_t(1-g_t/R),\quad M=\frac{VP_{32:38}+VP_{39+}}{F_N}`)}
+ <p>La tasa de ${pct(100*m.rate)} es una hipótesis de rentabilidad del activo. <a href="./reports/HIMS/index.html#cash-94">Ver 9.4 y la sensibilidad de financiación</a></p>
+ ${evidence([["4.5","Ventaja competitiva"],["5.6","Reinversión"],["9.4","Historia"],["9.6","Contraste DCF"],["10.3","Justificación"]])}`;
 }
 function traceMarkup(){
  return `<section class="ta-assumptions" aria-label="Cómo se eligen las hipótesis">
@@ -348,7 +335,7 @@ function showTrace(chart,m,key){
 function valuationStage(state,impact){
  const m=thesisScenario(state.key,state.rate);
  return `<div class="ta-tools"><div><h3>${gates[2].title}</h3>
-   <p>HIMS · Ejemplo a diciembre de 2031</p></div>
+   <p>HIMS · Método 2026-12-13.3 · Salida en diciembre de 2031</p></div>
    ${caseSelector(state)}
    <label>Retorno exigido<select id="ta-rate">${[10,12,15,20].map(v=>`<option value="${v}" ${state.rate===v?"selected":""}>${v} %</option>`).join("")}</select></label>
   </div>
@@ -365,7 +352,7 @@ function valuationStage(state,impact){
   </div>
   <div class="ta-control">${comparison(m)}</div>
   <details class="valuation-detail"><summary>Qué cambia según el sector y el escenario</summary>
-   <p>Para un negocio operativo proyectamos ventas, margen, impuestos, inversión, circulante, financiación y títulos. En HIMS se valora el flujo normalizado con un múltiplo ajustado por su conversión en caja. Cada escenario conserva la trayectoria de financiación, derechos y acciones del informe. Los supuestos cualitativos requieren evidencia, sin puntuaciones ni pesos automáticos. El bajista supone continuidad financiada.</p>
+   <p>La previsión cercana se contrasta con cumplimiento y cambios contables. Los escenarios parten de clientes e ingreso por cliente. El caso de cumplimiento del plan resuelve el esfuerzo adicional en precio y margen. El múltiplo recoge la inversión para sostener el crecimiento.</p>
    <p>En financieras se puede valorar directamente el patrimonio o el beneficio por acción. En inmobiliarias cotizadas se contrasta el precio con el flujo de operaciones inmobiliarias y con su versión ajustada. Si el método ya valora el capital, no se resta la deuda por segunda vez. Cuando un múltiplo no es defendible, se justifica la alternativa y se conserva un contraste independiente.</p>
    <p>Con solo dos observaciones históricas válidas en HIMS, la elección del múltiplo depende del criterio del analista. La empresa puede no lograr el margen previsto, captar capital en peores condiciones o requerir más inversión. El análisis se reabre si cambia una hipótesis material.</p>
   </details>

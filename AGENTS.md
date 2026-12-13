@@ -33,3 +33,9 @@ Los documentos metodológicos definen requisitos. Su presencia en Git no demuest
 
 ## Selección económica · 9.4.2
 G03 comienza sin el precio objetivo anterior, múltiplo anterior, CAGR deseado ni recorte de madurez. Seleccionar la ruta económica con evidencia fechada y límites de aplicación antes de leer el archivo de conciliación. Documentar la persistencia a plazo comparable o declararla no identificable. En ese caso mostrar cuánto exigiría la prima y seleccionar una alternativa reproducible. Someter ambas a G04. Sin prueba de independencia del objetivo, G05 queda pendiente. Es obligatorio revisar también la continuidad, el resumen, los gráficos, los enlaces y los valores usados en el seguimiento.
+
+## Método 2026-12-13.3 · Ejecución y reinversión
+
+Aplicar el protocolo y el catálogo de 9.4.3 en toda tesis nueva. Esta migración solo habilita HIMS. Mantener el resto de informes y expedientes en su edición hasta validación expresa del propietario. El alcance de una publicación se fija por emisor. No regenerar entregables ajenos.
+
+G01 fecha la guía, el perímetro y los KPI. G02 separa historial de ingresos y beneficio, cuantifica cambios temporales y estructurales y justifica qué pronósticos entran en la base. G03 enlaza cada hipótesis, el caso de cumplimiento del plan, la financiación y la duración del múltiplo con esos datos. G04 debe refutarlos con pruebas de liquidez, márgenes y duración. G05 altera previsión y unidad comercial por separado, reproduce el cambio de valor, concilia archivo nativo con cálculo de la tesis y contrasta versiones, permisos y cobertura. Una reseña descriptiva no acredita ese vínculo. Preservar todas las obligaciones de revisión independiente y las trece secciones.

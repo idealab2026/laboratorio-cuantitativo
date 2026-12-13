@@ -60,12 +60,33 @@ class WebMirrorTests(unittest.TestCase):
         # alone missed a print override that left-aligned the entire book.
         edition = ROOT / "research/hims/framework-2026-12-08.3/edition"
         markup = (edition / "index.html").read_text(encoding="utf-8")
+        # Match every page against the text of the distributed edition, including the
+        # amended projections. The original signed inputs are checked by the packager.
+        markup = builder.standalone_html(ROOT, markup, printing=True)
+        self.assertNotIn('class="previous94"', markup)
+        self.assertEqual(markup.count('<section id="sub-'), 99)
+        self.assertIn('id="table-first_shortfall"', markup)
+        self.assertIn('id="table-calculation_reconciliation"', markup)
         from audit_hims_complete_release import private_pdf
         scratch = tempfile.TemporaryDirectory(prefix="midas-hims-test-")
         self.addCleanup(scratch.cleanup)
         pdf = private_pdf(ROOT, Path(scratch.name))
         boxes = subprocess.run(["pdftotext", "-bbox-layout", str(pdf), "-"],
                                capture_output=True, check=True, timeout=60).stdout
+        # Short charts are a single reading unit on paper, including legend and note.
+        import unicodedata
+        def letters(value):
+            return "".join(x for x in unicodedata.normalize("NFKD", value).casefold() if x.isalnum())
+        raw = subprocess.check_output(["pdftotext","-raw",str(pdf),"-"], text=True, timeout=60)
+        pages = [letters(x) for x in raw.split("\f")]
+        charts = re.findall(r'<figure [^>]*class="m94-fig"[^>]*>(.*?)</figure>', markup, re.S)
+        self.assertEqual(len(charts), 11)
+        for chart in charts:
+            title = re.search(r"<figcaption>(.*?)</figcaption>",chart,re.S)[1]
+            legend = re.search(r'<div class="m94-key">(.*?)</div>',chart,re.S)[1]
+            foot = re.search(r"<small>(.*?)</small>",chart,re.S)[1]
+            parts = [letters(html.unescape(re.sub(r"<[^>]+>", "", x))) for x in (title,legend,foot)]
+            self.assertTrue(all(parts) and any(all(x in page for x in parts) for page in pages), title)
         # Select non-final lines of the same prose paragraph in both
         # columns. The gutter and outer margins are defined on A4 in mm.
         def compact(value):
@@ -124,7 +145,43 @@ class WebMirrorTests(unittest.TestCase):
                     if chapter is not None:
                         self.assertAlmostEqual(right,end,delta=2,msg=f"HIMS, chapter {chapter}, split line {column+1}, page {number}")
                         seen.add((chapter,column))
-        self.assertEqual(seen, {(i, j) for i in range(1, 14) for j in (0, 1)})
+        # Poppler can interleave left and right lines on Linux, or split a
+        # justified line into several text blocks. Reconstruct the physical
+        # baselines from individual words, independently of its block order.
+        # Require a matching continuation in the same paragraph and column,
+        # and the very same right edge tolerance as the layout checks above.
+        raw_boxes = subprocess.check_output(["pdftotext","-raw","-bbox",str(pdf),"-"],timeout=60)
+        prose = [(letters(body), c) for body,c in paragraphs.items()]
+        raw_seen = set()
+        for number, page in enumerate(ET.fromstring(raw_boxes).findall(".//{*}page"),1):
+            width = float(page.get("width"))
+            words = [(float(w.get("xMin")),float(w.get("yMin")),float(w.get("xMax")),w.text or "")
+                     for w in page.findall(".//{*}word")]
+            for column, (start,end) in enumerate(((13*mm,width/2-3*mm),(width/2+3*mm,width-13*mm))):
+                baselines = []
+                for x,y,right,token in sorted(words, key=lambda a:a[1]):
+                    if x < start-1.5 or x > end:
+                        continue
+                    if not baselines or y-baselines[-1][0] > .8:
+                        baselines.append((y,[]))
+                    baselines[-1][1].append((x,right,token))
+                runs = []
+                for y,line in baselines:
+                    line.sort()
+                    if abs(line[0][0]-start) <= 1.5:
+                        runs.append((y, letters("".join(w[2] for w in line)), max(w[1] for w in line)))
+                for (y,first,right), (ny,second,_) in zip(runs, runs[1:]):
+                    if not (0 < ny-y < 20 and len(first)>=18 and len(second)>=3):
+                        continue
+                    chapters = {c for body,c in prose if first+second in body}
+                    if len(chapters)==1:
+                        chapter = chapters.pop()
+                        self.assertAlmostEqual(right,end,delta=2,
+                            msg=f"HIMS, chapter {chapter}, raw column {column+1}, page {number}")
+                        raw_seen.add((chapter,column))
+        seen.update(raw_seen)
+        self.assertEqual(seen, {(i, j) for i in range(1, 14) for j in (0, 1)},
+                         msg=f"Raw coverage {sorted(raw_seen)}")
         from audit_hims_complete_release import verify_pestel
         verify_pestel(ROOT, pdf)
 
