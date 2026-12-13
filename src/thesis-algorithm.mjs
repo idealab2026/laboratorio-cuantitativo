@@ -350,6 +350,12 @@ function multipleTrace(m){
   </div>
   ${equation(mathNumber(c.anchor,4)+String.raw`\times `+mathNumber(c.persistence,2)+String.raw`\times `+mathNumber(m.realization,6)+String.raw`\simeq `+mathNumber(m.raw,4)+String.raw`\times`)}
   <p><b>Se aplica ${times(m.multiple)}.</b> ${m.raw>m.multiple?"El caso alcista queda limitado al múltiplo central para evitar premiar dos veces el éxito operativo.":"El ajuste de caja ya descuenta la inversión de crecimiento. Aplicar este múltiplo al flujo económico volvería a restarla."} Dos observaciones positivas son insuficientes para estimar la persistencia estadísticamente. El descuento de flujos se contrasta por separado.</p>
+  <details class="ta-test"><summary>9.4 · Cómo se decide si la historia sirve para valorar</summary>
+   <ol><li>Emparejar cada publicación con el primer cierre posterior. Reconstruir las ventas de doce meses, la caja normalizada y el flujo de explotación después de inversión.</li>
+   <li>Comparar la variación de ventas, caja y cotización con una base positiva común. Separar precio, dilución y cambio del denominador. Excluir de la media la última referencia y los flujos no positivos.</li>
+   <li>G03 · Antes de elegir la salida, contrastar el múltiplo actual, mediana, media, pares homogéneos y bandas del 20 % con el seleccionado. Traducir cada uno a precio, CAGR y entrada al 15 %.</li>
+   <li>G04 · Revisar qué ocurre si la caja no se recupera. Exigir causas distintas para recortar crecimiento, margen y persistencia.</li></ol>
+   <p>En HIMS el flujo normalizado de referencia es negativo. Para el escenario central, los dos cierres anuales posteriores a resultados dan 17,88× tras aplicar persistencia y conversión. El cálculo histórico del mapa conserva su ancla original. <a href="./reports/HIMS/index.html#cash-94">Contrastar las tres gráficas y el cálculo de HIMS</a></p></details>
   <p class="ta-test"><b>Cuánto pesa el criterio.</b> ${[.4,.5,.6].map(f=>`Con ${fmt(f*100,0)} % saldrían ${times(c.anchor*f*m.realization)}`).join(" · ")}. Estos ejemplos varían solo la persistencia antes del límite. El escenario seleccionado sigue intacto.</p>
   ${evidence([["4.5","Ventaja competitiva"],["5.6","Reinversión"],["9.4","Historia"],["9.6","Contraste DCF"],["10.3","Justificación"]])}`;
 }

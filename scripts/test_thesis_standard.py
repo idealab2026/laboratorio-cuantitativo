@@ -47,6 +47,7 @@ class ThesisEvidenceContractTests(unittest.TestCase):
         self.report["section_layout"] = framework["sections"][1:]
         self.quality = {
             "framework_coverage": {
+                "cash_review": {**{k:"research/review-evidence.md" for k in ('timing', 'reconciliation', 'sample', 'divergence', 'terminal_choice', 'countercase', 'double_count', 'delivery')}, "sensitivity_refs": ['selected', 'current', 'median', 'mean', 'peers', 'down20', 'up20']},
                 "version": framework["version"],
                 "sections": [row[0] for row in framework["sections"]],
                 "subsections": copy.deepcopy(framework["subsections"]),
@@ -186,6 +187,14 @@ class ThesisEvidenceContractTests(unittest.TestCase):
         self.assertEqual(extract_numeric_tokens("14.8700, 1.5372492262158297 y 500.4215666"), ["14.8700", "1.5372492262158297", "500.4215666"])
 
 
+
+    def test_cash_gate_requires_countercase(self):
+        del self.quality["framework_coverage"]["cash_review"]["countercase"]
+        self.assert_rejected("missing cash decision evidence")
+
+    def test_cash_bands_are_mandatory(self):
+        self.quality["framework_coverage"]["cash_review"]["sensitivity_refs"].pop()
+        self.assert_rejected("incomplete sensitivity references")
 
     def test_missing_framework_is_rejected(self):
         del self.quality["framework_coverage"]

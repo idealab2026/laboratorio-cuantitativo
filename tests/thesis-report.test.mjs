@@ -709,8 +709,8 @@ test("Metodología displays the canonical common thesis framework and ordered ch
  assert.ok(THESIS_FRAMEWORK.charts.every(c=>THESIS_SECTIONS.some(s=>s[0]===c[1])));
  assert.match(html,/Historial de actualizaciones/);
  assert.equal(THESIS_SECTIONS.length,13);
- assert.equal(THESIS_FRAMEWORK.charts.length,32);
- assert.equal(THESIS_FRAMEWORK.tables.length,70);
+ assert.equal(THESIS_FRAMEWORK.charts.length,35);
+ assert.equal(THESIS_FRAMEWORK.tables.length,72);
  assert.deepEqual([...html.matchAll(/data-framework-table="([^"]+)"/g)].map(m=>m[1]),THESIS_FRAMEWORK.tables.map(t=>t[0]));
  assert.equal(THESIS_FRAMEWORK.subsections.business[0],"Diagrama Sankey del modelo de negocio");
  assert.equal(THESIS_FRAMEWORK.subsections.business.filter(s=>s.startsWith("Canvas — ")).length,9);
@@ -789,7 +789,7 @@ test("The current thesis template preserves source labels, equation notation and
    {id:"ESTADOS",title:"Estados financieros",url:"https://www.sec.gov/",locator:"Presentación de prueba"},
   ]};
  const html=renderThesisReport(record,report);
- assert.match(html,/data-thesis-framework="2026-12-11.1" lang="es"/);
+ assert.match(html,/data-thesis-framework="2026-12-13.1" lang="es"/);
  assert.ok(html.includes('<h4 class="thesis-source-subheading">Contraste de valoración</h4>'));
  assert.ok(html.includes('<p class="thesis-source-links"><a class="thesis-source-citation" href="#report-source-ESTADOS">Estados financieros [ESTADOS]</a>'));
  assert.ok(html.includes('<ul class="thesis-equations"><li>EV<sub>2031</sub> = <span class="thesis-source-number">−162,712345678 MUSD</span>'));

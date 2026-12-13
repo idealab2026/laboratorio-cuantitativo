@@ -38,7 +38,9 @@ class ThesisPDFTests(unittest.TestCase):
         self.assertEqual(sum(kind=="figure" for kind,value in blocks),3)
         self.assertTrue(mod.uses_web_mirror("HIMS", approved["HIMS"]))
         self.assertTrue(mod.uses_web_mirror("ADBE", approved["ADBE"]))
-        self.assertFalse(mod.uses_web_mirror("MSFT", approved["MSFT"]))
+        for ticker in approved:
+            self.assertTrue(mod.uses_web_mirror(ticker, approved[ticker]))
+        self.assertFalse(mod.uses_web_mirror("6268"))
         self.assertTrue(mod.uses_web_mirror("MSFT", dict(approved["MSFT"], framework_version="current")))
 
     def test_visual_explainers_and_semantic_source_tables(self):

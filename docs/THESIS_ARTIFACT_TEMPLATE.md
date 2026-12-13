@@ -147,6 +147,19 @@ Conservar datos sin redondear, fechas efectivas y ajustes en el registro numéri
 | Bear/Base/Bull: múltiplo actual → implícito terminal, drivers y justificación | | |
 | Contraste IDC/DCF, márgenes, capital, riesgo y límites | | |
 
+### H1.1. De la caja al múltiplo · 9.4
+
+| Evidencia | Resultado y explicación | Localizador web, PDF y hoja |
+|---|---|---|
+| A · Ventas y EV sobre cada flujo, cierres posteriores y referencia | | |
+| B · Dos flujos LTM y sus múltiplos, puente a FCFF económico | | |
+| C · Divergencia, origen común positivo y cotización | | |
+| Serie y exclusiones, n, media, mediana, dispersión y perímetro | | |
+| G03 · Elegido, actual, mediana, media, sector y actual ±20 %, con precio, CAGR y entrada al 15 % | | |
+| Expansión o compresión, racional económico y alternativa de mercado | | |
+| G04 · Hipótesis rival, cambio de régimen, control de doble descuento | | |
+| G05 · Archivo agrupado al inicio web y al final del PDF, libro privado recalculado y diferencias de versión | | |
+
 ### H2. Controles de valoración
 
 | Elemento | Evidencia / cálculo público | Límite o juicio |
@@ -191,7 +204,7 @@ La ratificación debe ser secuencial y estar vinculada a contenido concreto. Un 
 | Versión aprobada y versión servida | |
 | Datos / modelo público accesibles | |
 | Trece capítulos y subepígrafes, orden y contenido | |
-| Marco común: dos Sankey, herramientas estratégicas, MOAT, alfa, dos gráficas de ventas LTM vs precio/múltiplos y su tabla de datos (9.4), tablas mínimas (incluidas las dos de dirección), gráficas, ubicación exacta, columnas, localizadores web/PDF, datos y excepciones autorizadas (`framework_coverage`) | |
+| Marco común: dos Sankey, herramientas estratégicas, MOAT, alfa, cinco gráficas de ventas, precio, múltiplos y caja con datos y sensibilidades (9.4), tablas mínimas (incluidas las dos de dirección), gráficas, ubicación exacta, columnas, localizadores web/PDF, datos y excepciones autorizadas (`framework_coverage`) | |
 | Registro numérico y apariciones conciliados | |
 | Prosa justificada en móvil, escritorio y PDF descargado, con la última línea libre. Comprobar ambos márgenes de cada una de las dos columnas en los trece capítulos impresos y en web de escritorio y distinguir las referencias y los cálculos separados | |
 | Los seis desarrollos PESTEL incluyen transmisión al negocio e indicadores de seguimiento tanto en web como en PDF | |
