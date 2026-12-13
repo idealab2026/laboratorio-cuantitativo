@@ -1,0 +1,334 @@
+{
+  "schema_version": 1,
+  "status": "machine_first_pass",
+  "reviewed_at_utc": "2026-12-13T16:45:43.869907+00:00",
+  "source_identity": "Buy The Dip YouTube channel",
+  "transport": {
+    "kind": "official_podcast_mirror",
+    "provider": "iVoox",
+    "guid": "https://www.ivoox.com/139858697",
+    "published_date": "2025-02-14",
+    "youtube_video_id": "yCAoITKr9F8",
+    "match_score": 1.0,
+    "audio_bytes_processed_transiently": 47662646
+  },
+  "models": {
+    "asr": {
+      "language": "es",
+      "language_probability": 1.0,
+      "duration_seconds": 5957.7730625,
+      "word_count": 13302,
+      "segment_count": 740,
+      "model": "small"
+    },
+    "semantic": {
+      "repo": "Qwen/Qwen3-4B-GGUF",
+      "file": "Qwen3-4B-Q4_K_M.gguf"
+    }
+  },
+  "metadata": {
+    "video_id": "yCAoITKr9F8",
+    "youtube_url": "https://www.youtube.com/watch?v=yCAoITKr9F8",
+    "title": "EXPERTO en OPCIONES - Cómo usarlas para INVERTIR con Mr.Timbits | BUY THE DIP PODCAST",
+    "category": "company_or_theme",
+    "guest_likely": true,
+    "podcast_guid": "https://www.ivoox.com/139858697",
+    "published_date": "2025-02-14",
+    "source": "official_podcast_mirror",
+    "match_score": 1.0
+  },
+  "analysis": {
+    "episode_summary": "El episodio explora la estrategia de inversión basada en opciones, destacando su utilidad para minimizar riesgos y maximizar rendimientos. Se explican conceptos como las opciones de compra y venta, la gestión de riesgo con estrategias de cubierta, y la importancia del análisis técnico para predecir movimientos de mercado. Se mencionan ejemplos concretos de estrategias, como la compra de puts y calls para aprovechar volatilidad, y la venta de puts para generar prima. Se enfatiza la necesidad de un enfoque estructurado y la importancia de entender el funcionamiento de las opciones para combinar estrategias y optimizar la inversión. La estrategia se basa en la toma de decisiones basada en datos, con un enfoque en la gestión del riesgo y la exposición a activos sin desembolsar capital completo.",
+    "process": {
+      "idea_generation": [],
+      "quality": [],
+      "balance_sheet": [],
+      "valuation": [],
+      "cycle_macro": [],
+      "entry": [],
+      "sizing": [],
+      "add_hold": [],
+      "exit": [],
+      "risk": [],
+      "technical": [],
+      "management": [],
+      "mistakes": []
+    },
+    "candidate_rules": [
+      {
+        "rule": "paráfrasis compacta",
+        "scope": "hosts",
+        "confidence": 0.0,
+        "evidence_timestamps": [],
+        "automation_proxy": "variable/cálculo posible o null",
+        "cross_video_confirmation_required": true
+      }
+    ],
+    "contradictions_or_uncertainties": [],
+    "named_examples": [],
+    "automation_readiness": "low"
+  },
+  "chunk_evidence": [
+    {
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "El anfitrón introduce el tema de las opciones como una alternativa a la inversión tradicional en acciones, destacando su utilidad para tomar posiciones con menor riesgo y generar rendimientos adicionales mediante la prima.",
+          "timestamp": "00:02:11",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Se menciona que las opciones permiten tomar posiciones con un riesgo calculado, manteniendo una exposición a una acción mientras se genera un rendimiento adicional del 4% por el dinero en el broker, evitando el riesgo de perder el capital invertido.",
+          "timestamp": "00:02:51",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Se explica que las opciones son seguros de compra o venta, donde el comprador paga una prima por la posibilidad de comprar o vender un activo a un precio determinado, con la ventaja de que el riesgo no es ilimitado si se compra una opción de compra (call) y se tiene el activo subyacente.",
+          "timestamp": "00:11:43",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El anfitrón explica cómo las opciones pueden ser una alternativa a la inversión tradicional en acciones, permitiendo tomar posiciones con menor riesgo y generar rendimientos adicionales. Destaca la utilidad de las opciones para cubrir riesgos y maximizar ahorros, explicando su funcionamiento como seguros de compra o venta con un límite de riesgo. Se enfatiza la importancia de entender el funcionamiento de las opciones para combinar estrategias y optimizar la inversión.",
+      "chunk": 1
+    },
+    {
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "El usuario explica una estrategia de inversión basada en opciones, donde compra una put y una call para minimizar el riesgo y maximizar la exposición a un activo con un catalizador cercano.",
+          "timestamp": "00:14:00",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "La estrategia implica un manejo de riesgo mediante el uso de opciones, donde se compra una put a un precio bajo y una call a un precio alto, permitiendo una exposición limitada a un activo con un catalizador cercano.",
+          "timestamp": "00:14:00",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "El usuario compara la estrategia de valor clásico con una alternativa basada en opciones, destacando que la estrategia de opciones permite una exposición a un activo con un catalizador cercano con un menor ahorro de dinero.",
+          "timestamp": "00:15:00",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El usuario explica una estrategia de inversión basada en opciones, donde compra una put y una call para minimizar el riesgo y maximizar la exposición a un activo con un catalizador cercano. La estrategia se basa en la compra de opciones con un precio bajo y alto, permitiendo una exposición limitada a un activo con un catalizador cercano. La estrategia se compara con el valor clásico, destacando que la estrategia de opciones permite una exposición a un activo con un catalizador cercano con un menor ahorro de dinero.",
+      "chunk": 2
+    },
+    {
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "Se puede crear una estrategia de inversión que permite obtener ganancias limitadas y controlar el riesgo al comprar opciones de Bitcoin y vender puts de activos que se consideran sobrevalorados.",
+          "timestamp": "00:30:20",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "La estrategia implica limitar el riesgo al establecer un límite de pérdida predefinido, como un 1% de la cartera, y aprovechar posibilidades de ganancia mediante la compra de opciones de Bitcoin.",
+          "timestamp": "00:31:04",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Se menciona la posibilidad de usar opciones para cobertura de riesgos, donde se venden puts de activos sobrevalorados para obtener prima, y se usan esos fondos para comprar opciones de Bitcoin, permitiendo exposición a un activo sin necesidad de desembolsar capital.",
+          "timestamp": "00:31:47",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento describe una estrategia de inversión que combina la compra de opciones de Bitcoin y la venta de puts de activos sobrevalorados para limitar el riesgo y maximizar ganancias. Se enfatiza la importancia de controlar la exposición al riesgo mediante un límite predefinido y la utilización de opciones para obtener prima, permitiendo una exposición a activos sin necesidad de desembolsar capital. También se menciona la posibilidad de usar dividendos y otras operaciones para generar ingresos adicionales.",
+      "chunk": 3
+    },
+    {
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "Se espera que el pico sea el momento para comprar opciones de venta (putz) y vender opciones de compra (cols) para aprovechar la subida y luego capturar las caídas.",
+          "timestamp": "00:40:17",
+          "scope": "hosts",
+          "confidence": 0.8
+        },
+        {
+          "stage": "exit",
+          "paraphrase": "Cuando el activo baja por debajo del nivel de venta de la opción, se vende la opción de compra (col) y se compra una opción de venta (putz) para aprovechar la caída y generar rendimiento.",
+          "timestamp": "00:41:23",
+          "scope": "hosts",
+          "confidence": 0.7
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Se establece un stop loss a un nivel específico (ej. 89.50) para limitar pérdidas si el activo sube más allá del nivel de venta de la opción.",
+          "timestamp": "00:50:00",
+          "scope": "hosts",
+          "confidence": 0.6
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Se calcula el valor de las opciones (ej. una col vendida a 90 cobra 928 dólares, una put comprada a 40 cuesta 246 dólares) para determinar la rentabilidad potencial.",
+          "timestamp": "00:45:11",
+          "scope": "hosts",
+          "confidence": 0.7
+        },
+        {
+          "stage": "technical",
+          "paraphrase": "Se analiza el comportamiento del activo (ej. el ETF de gas) para predecir picos y caídas, ajustando las opciones según el movimiento del mercado.",
+          "timestamp": "00:44:15",
+          "scope": "hosts",
+          "confidence": 0.6
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento describe una estrategia de inversión basada en la venta de opciones de compra (cols) y la compra de opciones de venta (putz) durante picos de mercado, con un stop loss para limitar pérdidas. Se explican los cálculos de valor y el análisis técnico para determinar el momento de entrada y salida, destacando el riesgo y la rentabilidad potencial.",
+      "chunk": 4
+    },
+    {
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "El usuario discute estrategias de inversión en opciones de 'vista', comprando y vendiendo opciones para maximizar ganancias con un presupuesto limitado.",
+          "timestamp": "00:55:57",
+          "scope": "hosts",
+          "confidence": 0.9
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "El usuario analiza el precio actual de 'vista' (50) y las opciones disponibles, identificando strike prices y volatilidad para tomar decisiones de inversión.",
+          "timestamp": "00:57:18",
+          "scope": "hosts",
+          "confidence": 0.8
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "El usuario explica la gestión de riesgo mediante la compra de puts y la venta de calls, utilizando un margen de 15-20% para operaciones de opciones.",
+          "timestamp": "00:59:47",
+          "scope": "hosts",
+          "confidence": 0.7
+        },
+        {
+          "stage": "technical",
+          "paraphrase": "El usuario describe la estructura de la cadena de opciones, destacando la importancia del 'open interest', el volumen y el 'last' para evaluar la liquidez y la demanda de opciones.",
+          "timestamp": "00:59:19",
+          "scope": "hosts",
+          "confidence": 0.6
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "El usuario propone una estrategia de inversión específica: comprar puts a 65 y vender calls a 45 con un presupuesto de 10.000 dólares, aprovechando la volatilidad del precio de 'vista'.",
+          "timestamp": "01:01:05",
+          "scope": "hosts",
+          "confidence": 0.7
+        },
+        {
+          "stage": "exit",
+          "paraphrase": "El usuario menciona la posibilidad de cerrar posiciones a corto plazo (hasta noviembre) para capturar ganancias si el precio de 'vista' sube, y reinvertir con el mismo presupuesto.",
+          "timestamp": "01:02:46",
+          "scope": "hosts",
+          "confidence": 0.6
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "El usuario explica que el margen de 15-20% es necesario para operar con opciones, evitando el uso de todo el capital disponible para minimizar riesgos.",
+          "timestamp": "01:05:03",
+          "scope": "hosts",
+          "confidence": 0.6
+        },
+        {
+          "stage": "technical",
+          "paraphrase": "El usuario detalla cómo el 'open interest' y el volumen de transacciones reflejan la liquidez y la demanda de opciones, ayudando a predecir movimientos del precio de 'vista'.",
+          "timestamp": "01:00:09",
+          "scope": "hosts",
+          "confidence": 0.5
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento describe una estrategia de inversión en opciones de 'vista' que implica comprar puts y vender calls con un presupuesto limitado, aprovechando la volatilidad del precio. El usuario analiza la estructura de la cadena de opciones, la liquidez, el margen de riesgo y la posibilidad de reinvertir ganancias. La estrategia se basa en la gestión de riesgo mediante el uso de opciones, con un enfoque en maximizar el retorno con un capital limitado.",
+      "chunk": 5
+    },
+    {
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "El usuario está analizando una estrategia de inversión basada en opciones, donde se venden puts a 35 y se compran calls a 45 con un plazo de dos años, con un objetivo de maximizar ganancias al subir el precio del activo subyacente.",
+          "timestamp": "01:14:14",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "El usuario explica que la estrategia se basa en una evaluación del valor del activo subyacente en 2027, considerando un crecimiento de 27% en dos años, lo que permite calcular ganancias potenciales de 135 pagos.",
+          "timestamp": "01:17:55",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "El usuario menciona que el riesgo se gestiona con una estrategia de cubierta contra caídas, utilizando tres puts para proteger contra una posible disminución del 15% en el valor del activo, aunque reconoce que no es una estrategia sin riesgo.",
+          "timestamp": "01:20:06",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento describe una estrategia de inversión basada en opciones, donde se venden puts a 35 y se compran calls a 45 con un plazo de dos años. El usuario analiza el potencial de ganancias al subir el precio del activo subyacente, considerando un crecimiento de 27% en dos años, y menciona la importancia de gestionar el riesgo con una cubierta contra caídas mediante tres puts. La estrategia se basa en una evaluación del valor del activo en 2027 y se explica con ejemplos concretos de pagos y ganancias potenciales.",
+      "chunk": 6
+    },
+    {
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "Se discute una estrategia de inversión basada en opciones, mencionando la compra de puts y calls, y la posibilidad de ganancias significativas si el precio sube.",
+          "timestamp": "01:30:03",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Se menciona un precio objetivo de 35 para una acción, lo que podría generar ganancias de 5.160 si se alcanza, basado en cálculos aproximados.",
+          "timestamp": "01:30:03",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Se aborda el riesgo asociado a la volatilidad y factores no controlables, aunque se reconoce el potencial de ganancias significativas si se alcanzan ciertos niveles de precio.",
+          "timestamp": "01:31:14",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento discute una estrategia de inversión basada en opciones, mencionando la compra de puts y calls, el cálculo de posibles ganancias si el precio sube a 35, y la consideración de riesgos asociados a la volatilidad. Se destacan el potencial de ganancias significativas y la necesidad de análisis detallado para determinar la estrategia óptima.",
+      "chunk": 7
+    }
+  ],
+  "copyright_note": "No audio or verbatim transcript is persisted; only derived paraphrases."
+}
