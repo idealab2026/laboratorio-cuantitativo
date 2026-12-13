@@ -2812,7 +2812,7 @@ function layoutThesisProse(){
  fitTechnicalProse(article);
 }
 window.addEventListener("resize",layoutThesisProse,{passive:true});
-import {mountThesisReader} from "./thesis-reader.mjs?v=296fb2892d02";
+import {mountThesisReader} from "./thesis-reader.mjs?v=801b755e124e";
 let stopThesisMethod,stopThesisReader;
 function render(){
  stopThesisReader?.();

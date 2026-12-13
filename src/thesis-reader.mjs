@@ -142,6 +142,13 @@ export function mountThesisReader(root,standalone=false){
    if(row.target.getBoundingClientRect().top>top)break;
    next=row;
   }
+  // Several headings can share the last possible scroll position. Honor
+  // a direct link to any of them even when the viewport cannot move again.
+  if(Math.ceil(scrollY+innerHeight)>=document.documentElement.scrollHeight-1){
+   const linked=entries.find(row=>"#"+row.target.id===location.hash);
+   const y=linked?.target.getBoundingClientRect().top;
+   if(y>=0&&y<innerHeight)next=linked;
+  }
   if(next===current)return;
   current?.a.removeAttribute("aria-current");
   current=next;
@@ -190,6 +197,7 @@ export function mountThesisReader(root,standalone=false){
   if(query.value){query.value="";query.oninput()}
   const target=entries.find(x=>x.a===a);
   target?.group.open(true);
+  schedule();
   if(target){target.target.tabIndex=-1;target.target.focus({preventScroll:true})}
  };
  on(document,"keydown",e=>{if(e.key==="Escape"&&!side.hidden){show(false);toggle.focus({preventScroll:true})}});
