@@ -37,7 +37,37 @@
     "source": "official_podcast_mirror",
     "match_score": 1.0
   },
-  "analysis": {},
+  "analysis": {
+    "episode_summary": "El episodio discute el método de Buy The Dip, enfocándose en la inversión en microcréditos en América Latina con el enfoque de impacto social. Alejandro, un emprendedor, explica su trayectoria en banca de inversión y su transición al emprendimiento, destacando la importancia de la disciplina, el cumplimiento de plazos y la volatilidad del sector financiero en relación con los ciclos económicos. Se analiza un modelo de préstamo basado en mujeres, motivado por estadísticas de pago más eficiente, aunque enfrenta críticas por ser visto como 'feminazi'. El modelo se ha reestructurado para reducir riesgos de impago, mejorar la rentabilidad y priorizar la satisfacción del cliente, adaptándose a ciclos macroeconómicos y utilizando herramientas como el NPS. Se menciona la importancia de la excelencia en la entrega, la valoración basada en rentabilidad y impacto social, la gestión de equipos con sistemas de compensación, y la estrategia de inversión a largo plazo para generar riqueza social. El episodio resalta la combinación de enfoque financiero y social en la inversión, destacando la necesidad de equilibrio entre rentabilidad y impacto positivo en la sociedad.",
+    "process": {
+      "idea_generation": [],
+      "quality": [],
+      "balance_sheet": [],
+      "valuation": [],
+      "cycle_macro": [],
+      "entry": [],
+      "sizing": [],
+      "add_hold": [],
+      "exit": [],
+      "risk": [],
+      "technical": [],
+      "management": [],
+      "mistakes": []
+    },
+    "candidate_rules": [
+      {
+        "rule": "paráfrasis compacta",
+        "scope": "hosts",
+        "confidence": 0.0,
+        "evidence_timestamps": [],
+        "automation_proxy": "variable/cálculo posible o null",
+        "cross_video_confirmation_required": true
+      }
+    ],
+    "contradictions_or_uncertainties": [],
+    "named_examples": [],
+    "automation_readiness": "low"
+  },
   "chunk_evidence": [
     {
       "chunk": 1,
@@ -294,5 +324,6 @@
       "chunk_summary": "El fragmento destaca que las inversiones a largo plazo son preferidas por su capacidad de generar impacto social significativo, en lugar de inversiones a corto plazo. Se menciona que los inversores a largo plazo buscan no solo rentabilidad económica, sino también contribuciones sociales, lo que influye en la decisión de invertir en proyectos que tienen un efecto positivo en la comunidad. Este enfoque contrasta con estrategias tradicionales de inversión, que suelen priorizar ganancias inmediatas sobre impactos sociales."
     }
   ],
-  "copyright_note": "No audio or verbatim transcript is persisted; only derived paraphrases."
+  "copyright_note": "No audio or verbatim transcript is persisted; only derived paraphrases.",
+  "analysis_recovered_at_utc": "2026-12-13T12:47:41.197860+00:00"
 }
