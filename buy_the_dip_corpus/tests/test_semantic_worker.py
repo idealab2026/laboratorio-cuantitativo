@@ -27,6 +27,18 @@ class SemanticWorkerTests(unittest.TestCase):
         selected=worker.choose_next(queue,rss,set())
         self.assertEqual(selected["queue"]["video_id"],"M")
 
+    def test_new_catalogue_cannot_displace_unfinished_eligible_episode(self):
+        queue={"videos":[{"video_id":"NEW","category":"methodology"},
+                         {"video_id":"OLD","category":"guest_interview"}]}
+        rss={"episodes":[{"youtube_video_id":vid,"match_status":"matched",
+                          "audio_url":"https://example.test/a.mp3"} for vid in ("NEW","OLD")]}
+        def first(reviewed=(),blocked=()):
+            return worker.choose_next(queue,rss,reviewed,blocked,
+                                      incomplete={"OLD"})["queue"]["video_id"]
+        self.assertEqual(first(),"OLD")
+        self.assertEqual(first(blocked={"OLD"}),"NEW")
+        self.assertEqual(first(reviewed={"OLD"}),"NEW")
+
     def test_reviewed_episode_is_skipped(self):
         queue={"videos":[
             {"video_id":"A","category":"methodology","methodology_relevance_score":10},
@@ -227,6 +239,27 @@ class SemanticWorkerTests(unittest.TestCase):
         result=worker.summarize_episode(llm,{},self._chunks())
         self.assertEqual(result,self._summary())
         self.assertEqual(llm.create_chat_completion.call_count,2)
+
+    def test_required_summary_schema_and_shorter_retry_include_every_chunk(self):
+        from unittest.mock import Mock
+        llm=Mock()
+        chunks=[{"chunk":i,"chunk_summary":f"fragmento-{i}","evidence":[{"stage":"test"}]}
+                for i in range(1,8)]
+        llm.create_chat_completion.side_effect=[
+            {"choices":[{"message":{"content":json.dumps(value)}}]}
+            for value in ({},self._summary())]
+        worker.summarize_episode(llm,{"video_id":"SAFE"},chunks)
+        first,retry=[call.kwargs for call in llm.create_chat_completion.call_args_list]
+        self.assertEqual(first["response_format"],retry["response_format"])
+        schema=first["response_format"]["schema"]
+        self.assertEqual(set(schema["required"]),set(self._summary()))
+        self.assertEqual(schema["properties"]["episode_summary"]["minLength"],1)
+        self.assertIn("risk",schema["properties"]["process"]["required"])
+        self.assertIn("scope",schema["properties"]["candidate_rules"]["items"]["required"])
+        self.assertIn('"stage": "test"',first["messages"][1]["content"])
+        self.assertNotIn('"stage": "test"',retry["messages"][1]["content"])
+        for row in chunks:
+            self.assertIn(row["chunk_summary"],retry["messages"][1]["content"])
 
     def test_incomplete_or_sanitized_away_summary_never_passes(self):
         from unittest.mock import Mock

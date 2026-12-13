@@ -159,7 +159,7 @@ def rss_by_video(rss):
             out.setdefault(vid,row)
     return out
 
-def choose_next(queue,rss,reviewed,blocked=()):
+def choose_next(queue,rss,reviewed,blocked=(),*,incomplete=()):
     mirror=rss_by_video(rss); candidates=[]
     for row in queue.get("videos") or []:
         vid=row.get("video_id")
@@ -168,7 +168,9 @@ def choose_next(queue,rss,reviewed,blocked=()):
                            -float(row.get("methodology_relevance_score") or 0),
                            vid,row,mirror[vid]))
     if not candidates: return None
-    *_,q,r=sorted(candidates,key=lambda x:x[:3])[0]
+    # A refreshed catalogue may introduce higher-ranked new episodes. Finish
+    # already-derived evidence first, keeping the usual order within each set.
+    *_,q,r=min(candidates,key=lambda x:(x[2] not in incomplete, *x[:3]))
     return {"queue":q,"rss":r}
 
 def unavailable_ids(path, now=None):
@@ -276,18 +278,22 @@ def load_llm(repo_id=LLM_REPO,filename=LLM_FILE):
     stage_trace("llm_model_ready")
     return model
 
-def chat_json(llm,system,prompt,max_tokens,*,validate=None):
+def chat_json(llm,system,prompt,max_tokens,*,validate=None,schema=None,retry_prompt=None):
     """Bounded retry for truncated/invalid LLM output; never fabricate evidence."""
+    response_format={"type":"json_object"}
+    if schema is not None:
+        response_format["schema"]=schema
     for attempt in range(2):
+        question=retry_prompt if attempt and retry_prompt else prompt
         brevity = ("\nMantén la salida breve (máximo 5 evidencias). "
                    "Conserva solo hechos sustentados. Cierra todo el JSON."
                    if attempt else "")
         response=llm.create_chat_completion(
             messages=[{"role":"system","content":system+brevity+"\n/no_think"},
-                      {"role":"user","content":prompt+"\n/no_think"}],
+                      {"role":"user","content":question+"\n/no_think"}],
             temperature=0.1 if attempt == 0 else 0,
             max_tokens=max_tokens,
-            response_format={"type":"json_object"})
+            response_format=response_format)
         try:
             value = sanitize(json_object(response["choices"][0]["message"]["content"]))
             if validate is not None and not validate(value):
@@ -318,6 +324,7 @@ FRAGMENTO:
 FINAL_SYSTEM="""Eres un analista cuantitativo auditando el método de Buy The Dip.
 Usa solo evidencia parafraseada del episodio. Distingue proceso, opinión coyuntural,
 ejemplo concreto e idea de invitado. Una sola mención nunca basta para regla canónica.
+Si el invitado describe su experiencia, puedes resumirla con listas de reglas vacías.
 No cites literalmente. Devuelve solo JSON válido."""
 
 FINAL_TEMPLATE="""Sintetiza el episodio para cruzarlo después con cientos de vídeos. Devuelve:
@@ -336,12 +343,46 @@ def analyze_episode(llm,transcript,metadata):
     return summarize_episode(llm,metadata,derived),derived
 
 
+def required_object(**fields):
+    return {"type":"object","properties":fields,"required":list(fields),
+            "additionalProperties":False}
+
+
+# The default JSON grammar permits {}. Require the fields from FINAL_TEMPLATE
+# during generation as well as validating the sanitized result afterwards.
+_TEXT_LIST = {"type":"array","items":{"type":"string"}}
+_FINAL_SCHEMA = required_object(
+    episode_summary={"type":"string","minLength":1},
+    process=required_object(**{name:_TEXT_LIST for name in (
+        "idea_generation","quality","balance_sheet","valuation","cycle_macro",
+        "entry","sizing","add_hold","exit","risk","technical","management","mistakes")}),
+    candidate_rules={"type":"array","items":required_object(
+        rule={"type":"string"},
+        scope={"enum":["hosts","uncertain_or_guest"]},
+        confidence={"type":"number"},
+        evidence_timestamps=_TEXT_LIST,
+        automation_proxy={"anyOf":[{"type":"string"},{"type":"null"}]},
+        cross_video_confirmation_required={"const":True})},
+    contradictions_or_uncertainties=_TEXT_LIST,
+    named_examples=_TEXT_LIST,
+    automation_readiness={"enum":["low","medium","high"]})
+
+
 def summarize_episode(llm, metadata, derived):
     if not valid_chunks(derived):
         raise ValueError("Incomplete episode evidence")
-    prompt=FINAL_TEMPLATE.replace("__META__",json.dumps(metadata,ensure_ascii=False))
-    prompt=prompt.replace("__EVIDENCE__",json.dumps(derived,ensure_ascii=False))
-    return chat_json(llm,FINAL_SYSTEM,prompt,2600,validate=valid_analysis)
+    template=FINAL_TEMPLATE.replace("__META__",json.dumps(metadata,ensure_ascii=False))
+    prompt=template.replace("__EVIDENCE__",json.dumps(derived,ensure_ascii=False))
+    # On a truncated or malformed answer, reduce context without losing chunks.
+    # Do not infer rules or attribution from these abridged summaries.
+    summaries=[{"chunk":row["chunk"],"chunk_summary":row["chunk_summary"]} for row in derived]
+    retry=("Resume únicamente estos fragmentos en un párrafo breve. "
+           "Incluye solo reglas con evidencia suficiente y recoge las incertidumbres. "
+           "No atribuyas a los presentadores ideas de invitados.\n"
+           +template.replace("__EVIDENCE__",json.dumps(summaries,ensure_ascii=False)))
+    return chat_json(llm, FINAL_SYSTEM, prompt, 2600, validate=valid_analysis,
+                     schema=_FINAL_SCHEMA, retry_prompt=retry)
+
 
 def update_progress(state_dir,queue,rss):
     reviews=reviewed_ids(Path(state_dir)/"reviews"); mirror=rss_by_video(rss)
@@ -360,8 +401,10 @@ def update_progress(state_dir,queue,rss):
 def run(queue_path,rss_path,state_dir,asr_model=ASR_MODEL):
     queue=read_json(queue_path); rss=read_json(rss_path); state_dir=Path(state_dir)
     unavailable=state_dir/"unavailable_audio.json"
-    selected=choose_next(queue,rss,reviewed_ids(state_dir/"reviews"),
-                         unavailable_ids(unavailable))
+    reviewed=reviewed_ids(state_dir/"reviews")
+    incomplete={p.stem for p in (state_dir/"reviews").glob("*.json")} - reviewed
+    selected=choose_next(queue,rss,reviewed,unavailable_ids(unavailable),
+                         incomplete=incomplete)
     if selected is None:
         return {"status":"nothing_pending_or_waiting_for_transport",
                 "progress":update_progress(state_dir,queue,rss)}
