@@ -210,6 +210,114 @@ class SemanticWorkerTests(unittest.TestCase):
         self.assertLess(publisher.index("\n            git commit -m"), publisher.index("git pull --rebase"))
         self.assertIn("git push", publisher)
 
+    def _summary(self):
+        return {"episode_summary":"La evidencia es insuficiente para extraer reglas.",
+                "process":{"risk":[]}, "candidate_rules":[], "named_examples":[],
+                "contradictions_or_uncertainties":[], "automation_readiness":"low"}
+
+    def _chunks(self):
+        return [{"chunk":1,"evidence":[],"chunk_summary":"Resumen de prueba"}]
+
+    def test_synthesis_retries_empty_json_and_accepts_no_rules(self):
+        from unittest.mock import Mock
+        llm=Mock()
+        llm.create_chat_completion.side_effect=[
+            {"choices":[{"message":{"content":json.dumps(value)}}]}
+            for value in ({}, self._summary())]
+        result=worker.summarize_episode(llm,{},self._chunks())
+        self.assertEqual(result,self._summary())
+        self.assertEqual(llm.create_chat_completion.call_count,2)
+
+    def test_incomplete_or_sanitized_away_summary_never_passes(self):
+        from unittest.mock import Mock
+        llm=Mock()
+        for value in ({}, {"episode_summary":"algo"}, {**self._summary(),"episode_summary":"  "},
+                      {**self._summary(),"process":{"quote":"literal"}}):
+            with self.subTest(value=value):
+                llm.create_chat_completion.return_value={
+                    "choices":[{"message":{"content":json.dumps(value)}}]}
+                with self.assertRaisesRegex(ValueError,"invalid_json_after_retry"):
+                    worker.summarize_episode(llm,{},self._chunks())
+        self.assertFalse(worker.valid_chunks([]))
+        self.assertFalse(worker.valid_chunks([{"chunk":1}]))
+        self.assertFalse(worker.valid_chunks(self._chunks()*2))
+
+    def test_resume_only_incomplete_summary_without_new_audio_or_double_count(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            queue={"videos":[{"video_id":"SAFE","category":"methodology"}]}
+            rss={"episodes":[{"youtube_video_id":"SAFE","match_status":"matched",
+                              "audio_url":"https://example.test/a.mp3","guid":"g"}]}
+            worker.atomic_json(root/"queue",queue)
+            worker.atomic_json(root/"rss",rss)
+            path=root/"reviews"/"SAFE.json"
+            original={"status":"machine_first_pass","metadata":{"video_id":"SAFE"},
+                      "reviewed_at_utc":"2026-12-13T12:08:42Z",
+                      "transport":{"youtube_video_id":"SAFE","guid":"g"},
+                      "models":{"semantic":{"repo":worker.LLM_REPO,"file":worker.LLM_FILE}},
+                      "analysis":{},"chunk_evidence":self._chunks()}
+            worker.atomic_json(path,original)
+            self.assertEqual(worker.reviewed_ids(path.parent),set())
+            progress=worker.update_progress(root,queue,rss)
+            self.assertEqual(progress["remaining_official_podcast_count"],1)
+            def process():
+                return worker.run(root/"queue",root/"rss",root)
+            with patch.object(worker,"download") as download, patch.object(worker,"native_subprocess") as native:
+                for bad in ({"analysis":{},"evidence":self._chunks()},
+                            {"analysis":self._summary(),"evidence":[]}):
+                    native.return_value=bad
+                    with self.assertRaisesRegex(ValueError,"Invalid recovered"):
+                        process()
+                    self.assertEqual(worker.read_json(path),original)
+                    self.assertEqual(worker.read_json(root/"semantic_progress.json"),progress)
+                rss["episodes"][0]["guid"]="another"
+                worker.atomic_json(root/"rss",rss)
+                with self.assertRaisesRegex(ValueError,"Cannot safely resume"):
+                    process()
+                rss["episodes"][0]["guid"]="g"
+                worker.atomic_json(root/"rss",rss)
+                native.reset_mock()
+                native.return_value={"analysis":self._summary(),"evidence":self._chunks()}
+                result=process()
+                self.assertEqual(result["status"],"summary_recovered")
+                self.assertEqual(result["progress"]["reviewed_count"],1)
+                self.assertEqual(result["progress"]["remaining_official_podcast_count"],0)
+                recovered=worker.read_json(path)
+                self.assertTrue(recovered.pop("analysis_recovered_at_utc"))
+                self.assertEqual(recovered,{**original,"analysis":self._summary()})
+                self.assertEqual(process()["status"],"nothing_pending_or_waiting_for_transport")
+                self.assertEqual(native.call_count,1)
+                self.assertEqual(native.call_args.args[:2],("analysis",{
+                    "metadata":original["metadata"],"evidence":original["chunk_evidence"]}))
+                download.assert_not_called()
+
+    def test_summary_child_uses_only_previously_derived_evidence(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            worker.atomic_json(root/"in",{"metadata":{},"evidence":self._chunks()})
+            with patch.object(worker,"load_llm") as load, patch.object(worker,"analyze_episode") as full, \
+                 patch.object(worker,"summarize_episode",return_value=self._summary()) as summarize:
+                worker.native_stage_child("analysis",root/"in",root/"out")
+                full.assert_not_called()
+                summarize.assert_called_once_with(load.return_value,{},self._chunks())
+                self.assertEqual(worker.read_json(root/"out"),
+                                 {"analysis":self._summary(),"evidence":self._chunks()})
+
+    def test_new_native_empty_summary_cannot_publish(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            worker.atomic_json(root/"queue",{"videos":[{"video_id":"SAFE"}]})
+            worker.atomic_json(root/"rss",{"episodes":[{"youtube_video_id":"SAFE",
+                               "match_status":"matched","audio_url":"https://example.test/a.mp3"}]})
+            with patch.dict(os.environ,{"BTD_NATIVE_ISOLATION":"1"}), \
+                 patch.object(worker,"download",return_value=1234), \
+                 patch.object(worker,"native_subprocess",side_effect=[
+                    {"transcript":"test","asr":{}},{"analysis":{},"evidence":self._chunks()}]):
+                with self.assertRaisesRegex(ValueError,"Incomplete episode review"):
+                    worker.run(root/"queue",root/"rss",root)
+                self.assertFalse((root/"reviews").exists())
+                self.assertFalse((root/"semantic_progress.json").exists())
+
     def test_sanitizer_removes_verbatim_fields(self):
         value={"summary":"ok","transcript":"secret","nested":{"quote":"literal","rule":"keep"}}
         clean=worker.sanitize(value)

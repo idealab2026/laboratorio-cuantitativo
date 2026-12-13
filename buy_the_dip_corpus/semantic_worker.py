@@ -69,8 +69,8 @@ def native_subprocess(stage, payload, directory, *, python=None, timeout=9000):
                 len(result["transcript"].split()) < 100):
             raise ValueError("Malformed completed native ASR output")
     elif (not isinstance(result, dict) or
-          not isinstance(result.get("analysis"), dict) or
-          not isinstance(result.get("evidence"), list)):
+          not valid_analysis(result.get("analysis")) or
+          not valid_chunks(result.get("evidence"))):
         raise ValueError("Malformed completed native LLM output")
     stage_trace(stage + "_child_finished")
     return result
@@ -88,13 +88,20 @@ def native_stage_child(stage, input_path, output_path):
         transcript, asr = transcribe(audio, data["model_name"])
         result = {"transcript": transcript, "asr": asr}
     else:
-        transcript, meta = data["transcript"], data["metadata"]
-        if not isinstance(transcript, str) or not isinstance(meta, dict):
+        transcript, meta = data.get("transcript"), data["metadata"]
+        evidence = data.get("evidence")
+        if not isinstance(meta, dict) or not (
+            (isinstance(transcript, str) and evidence is None) or
+            (transcript is None and valid_chunks(evidence))
+        ):
             raise ValueError("Invalid temporary semantic input")
         llm = load_llm(os.environ.get("BTD_LLM_REPO", LLM_REPO),
                        os.environ.get("BTD_LLM_FILE", LLM_FILE))
         stage_trace("analysis_before_inference")
-        analysis, evidence = analyze_episode(llm, transcript, meta)
+        if evidence is None:
+            analysis, evidence = analyze_episode(llm, transcript, meta)
+        else:
+            analysis = summarize_episode(llm, meta, evidence)
         stage_trace("analysis_complete")
         result = {"analysis": analysis, "evidence": evidence}
     atomic_json(output_path, result)
@@ -108,9 +115,41 @@ def atomic_json(path,value):
     tmp.write_text(json.dumps(value,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     os.replace(tmp,path)
 
+def valid_analysis(value):
+    """Empty rule lists are legitimate. A missing synthesis is not a review."""
+    return (isinstance(value, dict)
+            and isinstance(value.get("episode_summary"), str)
+            and bool(value["episode_summary"].strip())
+            and isinstance(value.get("process"), dict) and bool(value["process"])
+            and all(isinstance(value.get(key), list) for key in
+                    ("candidate_rules", "contradictions_or_uncertainties", "named_examples"))
+            and value.get("automation_readiness") in ("low", "medium", "high"))
+
+
+def valid_chunk(row):
+    return (isinstance(row, dict) and isinstance(row.get("evidence"), list)
+            and isinstance(row.get("chunk_summary"), str)
+            and bool(row["chunk_summary"].strip()))
+
+
+def valid_chunks(rows):
+    return (isinstance(rows, list) and bool(rows)
+            and all(valid_chunk(row) and row.get("chunk") == i
+                    for i, row in enumerate(rows, 1)))
+
+
 def reviewed_ids(root):
-    root=Path(root)
-    return {p.stem for p in root.glob("*.json")} if root.exists() else set()
+    reviewed = set()
+    for path in Path(root).glob("*.json"):
+        review = read_json(path)
+        if (review.get("status") != "machine_first_pass"
+                or review["metadata"]["video_id"] != path.stem
+                or review["transport"]["youtube_video_id"] != path.stem
+                or not valid_chunks(review.get("chunk_evidence"))):
+            raise ValueError("Invalid stored episode evidence")
+        if valid_analysis(review.get("analysis")):
+            reviewed.add(path.stem)
+    return reviewed
 
 def rss_by_video(rss):
     out={}
@@ -237,7 +276,7 @@ def load_llm(repo_id=LLM_REPO,filename=LLM_FILE):
     stage_trace("llm_model_ready")
     return model
 
-def chat_json(llm,system,prompt,max_tokens):
+def chat_json(llm,system,prompt,max_tokens,*,validate=None):
     """Bounded retry for truncated/invalid LLM output; never fabricate evidence."""
     for attempt in range(2):
         brevity = ("\nMantén la salida breve (máximo 5 evidencias). "
@@ -250,7 +289,10 @@ def chat_json(llm,system,prompt,max_tokens):
             max_tokens=max_tokens,
             response_format={"type":"json_object"})
         try:
-            return json_object(response["choices"][0]["message"]["content"])
+            value = sanitize(json_object(response["choices"][0]["message"]["content"]))
+            if validate is not None and not validate(value):
+                raise ValueError("Incomplete semantic response")
+            return value
         except (ValueError,json.JSONDecodeError):
             if attempt == 1:
                 raise ValueError("llm_invalid_json_after_retry") from None
@@ -289,12 +331,17 @@ __EVIDENCE__
 def analyze_episode(llm,transcript,metadata):
     derived=[]
     for idx,chunk in enumerate(chunk_transcript(transcript),1):
-        result=chat_json(llm,CHUNK_SYSTEM,CHUNK_PROMPT+chunk,1600)
-        derived.append({"chunk":idx,**sanitize(result)})
+        result=chat_json(llm,CHUNK_SYSTEM,CHUNK_PROMPT+chunk,1600,validate=valid_chunk)
+        derived.append({**result,"chunk":idx})
+    return summarize_episode(llm,metadata,derived),derived
+
+
+def summarize_episode(llm, metadata, derived):
+    if not valid_chunks(derived):
+        raise ValueError("Incomplete episode evidence")
     prompt=FINAL_TEMPLATE.replace("__META__",json.dumps(metadata,ensure_ascii=False))
     prompt=prompt.replace("__EVIDENCE__",json.dumps(derived,ensure_ascii=False))
-    final=chat_json(llm,FINAL_SYSTEM,prompt,2600)
-    return sanitize(final),derived
+    return chat_json(llm,FINAL_SYSTEM,prompt,2600,validate=valid_analysis)
 
 def update_progress(state_dir,queue,rss):
     reviews=reviewed_ids(Path(state_dir)/"reviews"); mirror=rss_by_video(rss)
@@ -319,6 +366,32 @@ def run(queue_path,rss_path,state_dir,asr_model=ASR_MODEL):
         return {"status":"nothing_pending_or_waiting_for_transport",
                 "progress":update_progress(state_dir,queue,rss)}
     q=selected["queue"]; ep=selected["rss"]; vid=q["video_id"]
+    if not re.fullmatch(r"[a-zA-Z0-9_-]+",vid):
+        raise ValueError("Invalid episode identifier")
+    review_path=state_dir/"reviews"/f"{vid}.json"
+    if review_path.exists():
+        # A previous worker could count {} as reviewed. Reuse its original
+        # paraphrases, preserving the ASR evidence, model identity and dates.
+        prior=read_json(review_path)
+        model={"repo":os.environ.get("BTD_LLM_REPO",LLM_REPO),
+               "file":os.environ.get("BTD_LLM_FILE",LLM_FILE)}
+        if (valid_analysis(prior.get("analysis")) or prior["metadata"]["video_id"] != vid
+                or prior["transport"]["youtube_video_id"] != vid
+                or prior["models"]["semantic"] != model
+                or prior["transport"]["guid"] != ep.get("guid")
+                or not valid_chunks(prior["chunk_evidence"])):
+            raise ValueError("Cannot safely resume previous episode")
+        evidence=prior["chunk_evidence"]
+        with tempfile.TemporaryDirectory(prefix="btd-summary-") as tmp:
+            result=native_subprocess("analysis",{"metadata":prior["metadata"],
+                                                "evidence":evidence},tmp)
+        if result["evidence"] != evidence or not valid_analysis(result["analysis"]):
+            raise ValueError("Invalid recovered episode summary")
+        prior["analysis"]=result["analysis"]
+        prior["analysis_recovered_at_utc"]=dt.datetime.now(dt.timezone.utc).isoformat()
+        atomic_json(review_path,prior)
+        return {"status":"summary_recovered","video_id":vid,
+                "progress":update_progress(state_dir,queue,rss)}
     meta={"video_id":vid,"youtube_url":q.get("url"),"title":q.get("title"),
           "category":q.get("category"),"guest_likely":bool(q.get("guest_likely")),
           "podcast_guid":ep.get("guid"),"published_date":ep.get("published_date"),
@@ -352,6 +425,8 @@ def run(queue_path,rss_path,state_dir,asr_model=ASR_MODEL):
             llm=load_llm(os.environ.get("BTD_LLM_REPO",LLM_REPO),
                          os.environ.get("BTD_LLM_FILE",LLM_FILE))
             analysis,evidence=analyze_episode(llm,transcript,meta)
+    if not valid_analysis(analysis) or not valid_chunks(evidence):
+        raise ValueError("Incomplete episode review")
     review={"schema_version":1,"status":"machine_first_pass",
             "reviewed_at_utc":dt.datetime.now(dt.timezone.utc).isoformat(),
             "source_identity":"Buy The Dip YouTube channel",
@@ -363,7 +438,7 @@ def run(queue_path,rss_path,state_dir,asr_model=ASR_MODEL):
                                             "file":os.environ.get("BTD_LLM_FILE",LLM_FILE)}},
             "metadata":meta,"analysis":analysis,"chunk_evidence":evidence,
             "copyright_note":"No audio or verbatim transcript is persisted; only derived paraphrases."}
-    atomic_json(state_dir/"reviews"/f"{vid}.json",review)
+    atomic_json(review_path,review)
     return {"status":"reviewed","video_id":vid,"title":q.get("title"),
             "category":q.get("category"),"progress":update_progress(state_dir,queue,rss)}
 
