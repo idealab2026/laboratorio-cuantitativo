@@ -1,6 +1,6 @@
-import {renderThesisAlgorithm,mountThesisAlgorithm,valuationExample} from "./thesis-algorithm.mjs?v=edc74dd909f0";
-import {renderCashReview,archive94} from "./thesis-cash.mjs?v=991b48d4f000";
-export {valuationExample};
+import {renderThesisAlgorithm,mountThesisAlgorithm,valuationExample} from "./thesis-algorithm.mjs?v=4e08c193593e";
+import {renderCashReview,archive94,notice94,reviseRecord94,series94} from "./thesis-cash.mjs?v=3d30dc2df66f";
+export {valuationExample,reviseRecord94};
 export const mountThesisMethod=root=>mountThesisAlgorithm(root,THESIS_IMPACT);
 import {renderThesisLatex} from "./thesis-latex.mjs?v=8409af78cfed";
 import {renderThesisDocumentArchive,valuationHorizonYears,isValuationUnderReview} from "./public-theses.mjs?v=abb588e74ed9";
@@ -17,7 +17,7 @@ const pct=n=>valid(n)?(n>0?"+":"")+fmt(n)+" %":"N/D";
 const tickerPattern=/^[A-Z0-9]{1,8}(?:\.[A-Z]{1,3})?$/;
 // Canonical common framework. Amend only on express owner instruction.
 export const THESIS_FRAMEWORK = Object.freeze({
-  "version": "2026-12-13.1",
+  "version": "2026-12-13.2",
   "sections": [
     [
       "summary",
@@ -1726,27 +1726,27 @@ export const THESIS_DOWNLOADS = Object.freeze({
  "6268":{"pdf":{"id":"1OOigM_9SPJx34dgokwiJE_n1wuw-pPph","sha256":"887a75f49d205fd25f48f69c4b3a7c41944f15d867a60f5da1291829fc741f6c","bytes":17997}},
  "6324":{"pdf":{"id":"1WSl_hD2X3MzgcEB5JLSP-46YbfbCWVwq","sha256":"27a22ca8995ce5a13b58e31f68ce5c79c7db6d58de60a8063d5482beb4ffc81a","bytes":24217}},
  "ACS.MC":{"pdf":{"id":"1Z40R0SJxRDoTH3zyA7g9ONuy7Y34oR8t","sha256":"e21e48b2f38ea772852d559a5ce5d4d809b8c259e71d05bb9f7d82774165417d","bytes":12374}},
- "ADBE":{"pdf":{"id":"117wPhL-YRl1KVgxPUiramk1HCWj5TGCy","sha256":"bdbdc4c85fe78220c91d8c6ff8b43d2b780e24260ee2269270e9bd3aaaf82b42","bytes":3260701},"xlsx":{"id":"1eipMt4SeUnJio8tRoWiRGHxrPTCvgVmS","sha256":"a9f4197059d15a822fe99fa2d3f9ee0f35f41d311cf980c005cf26473e203047","bytes":190844}},
+ "ADBE":{"xlsx":{"id":"16NdeV8OYr2sJ0rVZZ_E5a2mzhyI5Uk5r","sha256":"9a460871c5c28352bebfae19e4c06b9c17d1fb5d4ed811f7605773145868b774","bytes":192407},"pdf":{"id":"117wPhL-YRl1KVgxPUiramk1HCWj5TGCy","sha256":"20d00eedddd7bebe972e239f12eb7c36b0d9714a5868bd3a3e22a93f6ea066d0","bytes":3416776}},
  "AEP":{"pdf":{"id":"1Z-ooQHZBwQ4dyA23OGcxV6l0LJY22LuR","sha256":"ceaf7095ed7cf905848f299f06f5e3bb19092b59d133fae45b774db4b82bcfbc","bytes":8666}},
  "AMZN":{"pdf":{"id":"1xznjyKkZ20MD46-fOUSiqQR79lk85LNB","sha256":"f7e5ffca5efa576bd9f20e66fd8c46dce3e3e396fa98308c536f85393024d1d0","bytes":12394}},
  "ASTS":{"pdf":{"id":"1AATEydXOs26PmMMNOUcjpV808n5yFyQc","sha256":"da5b10b980389e963930dbb0611d2b3865e21751aab560f604e4a8a66ceb0532","bytes":12191}},
- "CAT":{"pdf":{"id":"1M6tQx-boviwcOa62KUdpR5E0mbOmR82N","sha256":"a896e97c27e73609f29b9909733dba24ffb9f5775c66e00ad8f6d4628a351017","bytes":2545284},"xlsx":{"id":"11P-yvd7nXr5fqHJdAYH60x1l8VYhTywQ","sha256":"11411b82a527ece76467a7cd51c173ee7f34ba304d950f419d9ef93125f2ad45","bytes":186343}},
+ "CAT":{"xlsx":{"id":"1KRU5QE-uHYfyw6zWnQNCTv-4VelneNG7","sha256":"a9207e10714c6ead00cad77437d671a8582b4812f77152b683da0d16f51a37c7","bytes":187799},"pdf":{"id":"1M6tQx-boviwcOa62KUdpR5E0mbOmR82N","sha256":"34b4cdcaf344f446214e94d27e4f08097f856a92ac9d361cf7fbbaf0d8b1ceb2","bytes":2698624}},
  "CMS":{"pdf":{"id":"1mMLZvpyfGv9lebcAiR2ivZbQu1if0stB","sha256":"ce2ff611741b76a2c46d60817a218ff4eea85073df6537a03d9bf35fa0996866","bytes":12774}},
  "DTE":{"pdf":{"id":"1CMPaOMHoLXAEA7wiKnRvlWzdxEAOJ9rD","sha256":"3e79b7985c682214b15e8277737893325726742113c75dd4238ab71ea01e4e7f","bytes":13700}},
  "FE":{"pdf":{"id":"1o2F86Ya-Z9Xjn315RsEoxg7OSEzkF3hx","sha256":"7d04d50f1129b0177d7e5e9b6a50a0b81cc9ce8a6c3ec97614217a3615ff1942","bytes":8907}},
- "HIMS":{"pdf":{"id":"1adGsn1ibW9XpmsSsuGAvOtbIkaDtgfWB","sha256":"09ce63059b5f7c2a071ce4cac967b620d30f1885879c356072bb4e53b2ba8785","bytes":4936024},"xlsx":{"id":"1IGFiQvliFNRXoPCcVhc7ncHYKo00RFAj","sha256":"790fda4b9ac5cee3ca7160536048e4d1ac7795012fd99c5ab96eb4470e9c3dc9","bytes":191309}},
- "META":{"pdf":{"id":"1A9x69-1QHsOV4Aj8e2bUbMHuPmQgCKDd","sha256":"2b16fed3954b2f527492515e52657c808673e1c648397eb15c8dd45708fda909","bytes":2965271},"xlsx":{"id":"14T4JqwtQvv5M4-efTAWvA24ih6uamHC0","sha256":"f9d235a85dcb073ebdc6f32236450b389781ab36385112d8349338bcfea43477","bytes":191129}},
+ "HIMS":{"xlsx":{"id":"1OlAeKpHBQ06eBbHDV5BQGt4jg_uENLO6","sha256":"d9a3dac95558758bb9eb4ce65f6b259275d3dc90f0613eed9a4f1d201c347209","bytes":194667},"pdf":{"id":"1adGsn1ibW9XpmsSsuGAvOtbIkaDtgfWB","sha256":"27c1690ff46dc432023bc4164d2aade9d5d1cd3c54f71b376445a3b54c34ae23","bytes":5140785}},
+ "META":{"xlsx":{"id":"1iOVZ7Y08lG0VtiQhKUWKZwDBI35OnQmc","sha256":"4daba6ba9b73c29fd0416134a850ee1600a5574c00d7b985abebfdd424bb6575","bytes":192477},"pdf":{"id":"1A9x69-1QHsOV4Aj8e2bUbMHuPmQgCKDd","sha256":"455c47a43761d8d6d04b0b2d565ee65d1b01d829ac4662f0bc2f0a1c8f6076a0","bytes":3079420}},
  "MOG.A":{"pdf":{"id":"19bFDzPjK7027gSFIuxLB-SEHTYeiPkqL","sha256":"eef2c41015d862a35e5f69239c05f2ba4053fd864db6019848538aad7585288e","bytes":5409}},
  "MP":{"pdf":{"id":"1T3ppAB64iAbHcZnI7gXC8EH70ttJQ-JI","sha256":"e1efaf52b8ae38f696e10f3ea75fc9f4b425dfac53cd54e323f8676e25994360","bytes":5726}},
- "MSFT":{"pdf":{"id":"1chBIakTeYVlayJqPN8nDCVimkgM9JMxE","sha256":"d1391e13978c232aa52a83fd7aff51a9af42172038322f18a7551e6b53b18e8b","bytes":2372425},"xlsx":{"id":"1MaB-1YJerTdJoMG2eVqeAjbeFWOuvXL4","sha256":"8aee608c039bb788cb10e9d87e4764326d6eb74a3ff52ffb0d64c5a54946079b","bytes":192411}},
- "NAUT":{"pdf":{"id":"1ZjnuKeHtUstkzg-j3Kk_UUUo1ePwsplf","sha256":"fdb58575dd9b019d0d3e2c1bfc093c648372b2e2a9902ad749ca9c0aedbae61c","bytes":2392394},"xlsx":{"id":"1FFpk2B5Tv0Le101Oud1oAAihS0Hm7cV9","sha256":"534d9e5b965706e8776c90ae036b9ab985feed40919cfb6db073f8e031a62407","bytes":180228}},
+ "MSFT":{"xlsx":{"id":"1MuNUa2Hn8_Fc4JhhrMES59oAvkmeAJAQ","sha256":"44516c1f050b3a5c3f56e3ea72ae04bf38851426e1d85c2bc5aed3a00356e58c","bytes":193852},"pdf":{"id":"1chBIakTeYVlayJqPN8nDCVimkgM9JMxE","sha256":"bced5f336d68a4e26b8c09fe33c7219dabd9e7ba5b34dfcb616201101732393f","bytes":2491159}},
+ "NAUT":{"xlsx":{"id":"1pCP73Jp7qKKTQTVHKzvqTpgV86wVNZNZ","sha256":"dc2c0302998aa974580292c0affb308b4beb2e78afac766073f2686e33f5c135","bytes":181635},"pdf":{"id":"1ZjnuKeHtUstkzg-j3Kk_UUUo1ePwsplf","sha256":"f0da5a1f415e490476c5506a27ce2c2f2fd7b8f8db0cc7c9ffcf576340011bb5","bytes":2507452}},
  "NET":{"pdf":{"id":"1R_OD4F5FWRoEmVx8xlmbSHQz1tsv9iDK","sha256":"e2e586e2102e7a2f5f1e8b8ab1ef79cb5f5cd0580ab48829fb84cadfabb8bf32","bytes":25845}},
  "NFLX":{"pdf":{"id":"1Hv8K8kqw5SbpTbNd9lXmM2uZO5cRdGmE","sha256":"68167fb4a45c9cd2e8ed8324e9bc951b6bb47caa2b253b20f11fdc63a5d4a311","bytes":22215}},
  "NOVT":{"pdf":{"id":"12RsrviA3twnTGiLPL7UjRKc88XMjzIjW","sha256":"3ba7bdb13a8627e874abc1102d3fc2a0b2381b14c8bd34c3b54e5f45efee9573","bytes":20608}},
  "NVDA":{"pdf":{"id":"14fLlPoalHOj33erBtVWn4vvj_EBP3knA","sha256":"b3d17e804d71fe17aca58d87575c6acfea8309cdaced53f36302af6296172c66","bytes":101604}},
  "NVEC":{"pdf":{"id":"1S4nfHcvzjJsaSODSrZ9fMbOO84YvAgsi","sha256":"5011088c7c7242c8c78998694a9228eed1fdd56765a371a8a38c93245adbbd42","bytes":20517}},
- "PLTR":{"pdf":{"id":"15C403C8l677CbyVV8mj2gZsyP3H5uEfv","sha256":"efd20cc0524311d43154adf787dd932f8f92b0b797f92b78f74664c214b6dce3","bytes":2625476},"xlsx":{"id":"1Au1B1xfA8h_nVf6loyQjioi-eymuaiBD","sha256":"09fa09c29fc0aa64d64f8562ae8803a82323afac2c257ffd7159f31bc20eec71","bytes":188931}},
- "SYM":{"pdf":{"id":"1JzqmsKeT7PT32PJg6BbnSBoOqEYL4-SE","sha256":"fe5eb8b1f6c63fa4f1dc151bb3adaa7e874532dd9b22a2bfc887623020d119b3","bytes":1936047},"xlsx":{"id":"19bHBHI2qKXm-nndPyWhcxO5oKZ04USU_","sha256":"907e646f41aa4e8c2ec3b8753140c91a905012e25ff4c70dfd7bdb3cfaa4b306","bytes":184462}},
+ "PLTR":{"xlsx":{"id":"1fH-Wdqx_6QFwRQhmYnXyLvkKTgS7n5oc","sha256":"4fbb555d63cb478b4e8c909c954e0f7eb0e03711643d987d47dd19bf757716cb","bytes":191642},"pdf":{"id":"15C403C8l677CbyVV8mj2gZsyP3H5uEfv","sha256":"d8d00e3f8fb049d2b014dbad48b94fbfa3c4dff778ffd605dce0e3a85f04fdb9","bytes":2822697}},
+ "SYM":{"xlsx":{"id":"1wEWCTETt3gN0S_5bt2aXIsKYz071ptHr","sha256":"9751b1d24e194201d91912e47ad65b0a1d6a24c7ec96d5b092aa75d9f271b37b","bytes":185855},"pdf":{"id":"1JzqmsKeT7PT32PJg6BbnSBoOqEYL4-SE","sha256":"c1e481810c06a05b0403f287277f14c65b3c3341a48867d488b7163c37ffafc8","bytes":2059361}},
  "VIST":{"pdf":{"id":"1l_ChPiSdsBbbicgpqU9Jeyz92VcdpE4O","sha256":"43c0652bedb810249fcd2d3e5ae18ced20ffdc4edf36009db7ef0af1046d15eb","bytes":10597}},
  "VST":{"pdf":{"id":"1eeDceRIc4embL44pqQ0x2vwe7kOALEoD","sha256":"e1ef64b8d650dee8b7ed72a63129ac68caf465d588f5942886ab7ac756a4ec52","bytes":8631}},
  "XE":{"pdf":{"id":"133-TJXOmvy70x1TwgOVv4ItwbUpXoo42","sha256":"fa62bb40870a9478ce3ccffe99545dd13bd40e214fe7b85bdaa67a9d5fad9115","bytes":5804}},
@@ -1826,7 +1826,7 @@ export const THESIS_IMPACT = Object.freeze({
  "9.1":["Hipótesis de partida","Supuesto","Entradas","Fija fecha, unidades, ejercicio inicial y supuestos por escenario."],
  "9.2":["Proyecciones financieras a cinco años","Cálculo","Proyección","Encadena ventas, resultados, impuestos, caja y acciones durante el periodo explícito."],
  "9.3":["Necesidades de inversión y financiación","Cálculo","Financiación","Cubre déficits, respeta caja mínima y refleja el coste del capital captado."],
- "9.4":["Análisis histórico de múltiplos","Control","Ancla","Contrasta ventas, caja normalizada y convencional, precio y EV con cierres posteriores. Usa las siete sensibilidades para elegir el múltiplo y refútalo en G04."],
+ "9.4":["Análisis histórico de múltiplos","Decisión","Múltiplo","Selecciona desde los cierres posteriores y la economía terminal sin leer el objetivo anterior. Si falta evidencia de duración, reconstruye la caja sostenible. Calcula la persistencia implícita al final y refuta la decisión en G04."],
  "9.5":["Valoración por múltiplos","Cálculo","Valor del negocio","Multiplica el flujo sostenible por un múltiplo compatible, o usa beneficio por acción con PER."],
  "9.6":["Descuento de flujos de caja (DCF)","Cálculo","Valor descontado","Descuenta flujos y residual a la misma fecha. Contrasta reinversión, crecimiento y coste del capital."],
  "9.7":["Escenarios Bear, Base y Bull","Control","Escenarios","Coordina demanda, margen, financiación y dilución sin mezclar los tres desenlaces."],
@@ -1900,9 +1900,9 @@ function valuationGuide(){
   '<p>Al valor del negocio se añade la caja disponible y se restan deuda y otros derechos. El saldo se divide entre las acciones de salida. El precio futuro y los años transcurridos permiten calcular la rentabilidad anual y la entrada máxima para cada retorno exigido.</p></div></div>'+
   valuationMath()+
   '<section class="valuation-example" aria-labelledby="example-title"><span class="kicker">HIMS · CASO CENTRAL</span><h3 id="example-title">Sensibilidad del caso central</h3>'+
-  '<p>Esta prueba aislada parte siempre del caso central. Se valoran 304,813 millones de USD de flujo normalizado a 16,9962 veces. Se restan 1.162,923 millones de deuda neta económica, se suman 39,281 millones por opciones y se divide entre 294,725 millones de acciones.</p>'+
+  '<p>El control varía el flujo del escenario central y conserva el múltiplo elegido en 9.4 salvo que se indique otro. Cada tramo de opciones se vuelve a evaluar al precio resultante.</p>'+
   '<div class="valuation-controls"><label>Variación del flujo<select id="val-flow"><option value="-20">−20 %</option><option value="-10">−10 %</option><option value="0" selected>Sin cambio</option><option value="10">+10 %</option><option value="20">+20 %</option></select></label>'+
-  '<label>Múltiplo de salida<select id="val-multiple"><option value="14">14 ×</option><option value="16.996234940326097" selected>16,9962 ×</option><option value="20">20 ×</option></select></label>'+
+  '<label>Múltiplo de salida<select id="val-multiple"><option value="8">8 ×</option><option value="'+series94.HIMS.model.multiple+'" selected>9,3219 ×</option><option value="12">12 ×</option></select></label>'+
   '<label>Rentabilidad exigida<select id="val-rate"><option value="10">10 %</option><option value="12">12 %</option><option value="15" selected>15 %</option><option value="20">20 %</option></select></label></div>'+
   '<dl id="val-results" aria-live="polite">'+renderValuationReadout(valuationExample())+'</dl>'+
   '<p class="valuation-note">La referencia histórica es 14,87 USD del 04/12/2026. La salida corresponde al 31/12/2031. La columna K del Excel usa cinco años exactos. El retorno y la entrada por fechas usan los 1.853 días entre los dos cierres divididos entre 365,25. El precio final es el mismo en ambos cálculos de rentabilidad. Se mantienen los derechos y la financiación del caso central. Cambiar la rentabilidad exigida modifica solo la entrada. Esta prueba no actualiza la tesis. <a href="./reports/HIMS/index.html#sub-9-5">Leer el cálculo completo de HIMS</a></p></section>'+
@@ -2120,7 +2120,12 @@ function integratedSource(full,record,chunks,section){
    const title=part.trim(),cash=section==="valuation"&&title===THESIS_FRAMEWORK.subsections.valuation[3];
    return '<h3 class="thesis-source-subheading">'+h(title)+'</h3>'+(cash?renderCashReview(record.ticker,true):"");
   }).join(""):renderCanonicalSource(content,record);
-  return rendered
+  const annotated = ["PLTR","CAT","ADBE"].includes(record.ticker) ? rendered.replace(/<dd>/g,'<dd style="break-inside:avoid;hyphens:none">').replace(/<p(\s[^>]*)?>([\s\S]*?)<\/p>/g,(p,attrs,body)=>{
+   const prior={PLTR:/125,7[56]|25\s*[x×]|62,52/,CAT:/720,62|21,04|721\s*(?:USD|[-−])/,ADBE:/534,36|17,87|17,88/};
+   if(!prior[record.ticker].test(body))return p;
+   return '<p'+(attrs||"")+'><strong class="legacy94">Estudio anterior · </strong>'+body+'</p>';
+  }) : rendered;
+  return (record.ticker==="PLTR"?annotated.replace(/<dd ([^>]*)>([^<]*(?:25\s*[x×]|125,7[56]|62,52)[^<]*)<\/dd>/g,'<dd $1><strong>Referencia anterior · </strong>$2</dd>'):annotated)
     .replace(/(<h[34] class="thesis-source-(?:sub)?heading">)\s*\d{1,2}[A-Z]?(?:\.\d+)?[.)]\s+/gu,"$1")
     .replace("Texto canónico editado para lectura en la web","Desarrollo de la tesis");
  }).join("");
@@ -2266,6 +2271,7 @@ export function renderThesisReport(record,full=null,financial=null,financialPeri
  if(!record||!tickerPattern.test(record.ticker||""))return '<p class="thesis-report-muted">No existe informe para el ticker solicitado.</p>';
  const approved=full?.publication_gate==="approved"&&typeof full?.source_text==="string"&&full.source_text.length>500;
  const provisional=full?.publication_gate==="pending"&&full?.gate_status==="2/5"&&typeof full?.source_text==="string";
+ if(approved&&!(record.ticker==="HIMS"&&full.version?.includes("QA11")))record=reviseRecord94(record);
  const editorial=record.editorial;
  const historicalReview=isValuationUnderReview(record)||full?.valuation_presentation==="historical_under_review";
  const ownerAuthorized=approved&&full?.research_standard?.status==="owner_authorized_uncertified";
@@ -2322,13 +2328,13 @@ export function renderThesisReport(record,full=null,financial=null,financialPeri
    management:managementSource||'<p class="thesis-report-muted">Aún no documentado en el expediente publicado.</p>',
    strategy:source("strategy")||'<p class="thesis-report-muted">Síntesis DAFO y CAME pendiente de investigación documentada.</p>',
    drivers,
-   valuation:valuationBody(record,valuationSource?null:editorial,historicalReview)+valuationSource+(hasMigratedLayout(full)?"":renderCashReview(record.ticker)),
+   valuation:(approved?notice94(record.ticker):"")+valuationBody(record,valuationSource?null:editorial,historicalReview)+valuationSource+(hasMigratedLayout(full)?"":renderCashReview(record.ticker)),
    calculations,risks,monitoring,conclusion:conclusion+revisionHistory(full)
   };
  const archive=renderThesisDocumentArchive(record.ticker,officialDocuments);
  const framework=full?.framework_version===THESIS_FRAMEWORK.version?' data-thesis-framework="'+THESIS_FRAMEWORK.version+'" lang="es"':"";
  return '<article class="thesis-report" data-thesis="'+h(record.ticker)+'"'+framework+'>'+cover+(printing?archive:archive94(record.ticker,archive))+'<nav class="thesis-report-nav" aria-label="Apartados del informe">'+nav+'</nav>'+
- activeSections.map(([id,title])=>sec(id,title,bodies[id])).join("")+
+ activeSections.map(([id,title])=>sec(id,title,(approved&&["summary","conclusion"].includes(id)?notice94(record.ticker):"")+bodies[id])).join("")+
  '<footer class="thesis-report-footer">IDEA LAB · MIDAS · Investigación histórica · Edición pública · No es asesoramiento financiero</footer></article>';
 }
 

@@ -159,6 +159,26 @@
  #report-documents ul{margin:.4em 0 1em}
 }
 
+.decision94{margin:1.15em 0;padding:1em 1.25em;background:#eef5f7;color:#153956;border-left:4px solid #aa843c;break-inside:avoid;line-height:1.5;font-size:.96em}
+.decision94 strong{letter-spacing:.03em;color:#205c66}
+.decision94 div{font-weight:750;margin:.28em 0;color:#122f4a}
+.decision94 span,.legacy94{font-size:.92em!important}
+.legacy94{color:#654717!important;border-left:3px solid #ac873e;padding-left:1em;break-after:avoid}
+.m94-eq{text-align:center;overflow:auto;margin:1.3em 0;padding:.6em 0;break-inside:avoid}
+@media print{.decision94{font-size:9pt}.m94-eq{overflow:visible}.legacy94{font-size:8pt!important}#cash_choice,#cash_rates,#cash_paths,#cash_earnings{break-inside:avoid}}
+
+.previous94>summary{cursor:pointer;line-height:1.55;background:#f8f6f1;border-left:3px solid #aa843c;padding:.8em 1em;color:#5e471c;font-weight:600;break-after:avoid}
+.choice-bars{break-inside:avoid}
+.choice-bars div{display:grid;grid-template-columns:6em minmax(0,1fr) 5em;gap:.8em;align-items:center;margin:.55em 0}
+.choice-bars svg{width:100%;height:auto}.choice-bars strong{text-align:right;font-variant-numeric:tabular-nums}
+@media print{.previous94{break-inside:auto!important}.previous94>summary{display:block!important}.previous94>summary::before{content:"Histórico · "}.choice-bars svg{width:100%!important}}
+
+/* The seven non-standalone publications can be printed without the reader script. */
+@media print{
+ .thesis-report #cash-94>p{column-count:2;column-gap:6mm;column-fill:balance;text-align:justify!important;text-align-last:left!important;break-inside:avoid-page}
+ .decision94,.previous94>summary{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .m94.decision-body .mr-copy{text-align:justify}
+}
 /* Screen only · touch navigation */
 @media screen{
  .thesis-report :is(#cash-94,#report-documents){scroll-margin-block-start:155px}

@@ -368,7 +368,7 @@ class Audit:
             return
         if any(row[0] == "cash_exit_sensitivity" for row in framework["tables"]):
             checks = coverage.get("cash_review")
-            if not isinstance(checks, dict) or not all(_nonempty(checks.get(k)) for k in ('timing', 'reconciliation', 'sample', 'divergence', 'terminal_choice', 'countercase', 'double_count', 'delivery')):
+            if not isinstance(checks, dict) or not all(_nonempty(checks.get(k)) for k in ('timing', 'reconciliation', 'sample', 'divergence', 'terminal_choice', 'countercase', 'double_count', 'delivery', 'selection_inputs', 'persistence_evidence', 'economic_bridge', 'independence_test')):
                 self.fail(ticker, "G03/G04/G05: missing cash decision evidence for 9.4")
             elif checks.get("sensitivity_refs") != ['selected', 'current', 'median', 'mean', 'peers', 'down20', 'up20']:
                 self.fail(ticker, "G05: incomplete sensitivity references for 9.4")

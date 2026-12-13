@@ -236,3 +236,17 @@ La lectura HTML es pública. Cada tesis completa tiene dos descargas en Drive co
 6. El sitio de publicación y los artefactos de previsualización excluyen binarios de las tesis. La impresión temporal en integración continua permite comprobar la maquetación. La verificación de la copia exacta de HIMS requiere MIDAS_HIMS_PRIVATE_PDF en el entorno privado. Los controles públicos no consultan los permisos de la cuenta ni sustituyen la comprobación en Drive.
 
 La guía de Metodología y el catálogo de 99 epígrafes son el mapa común de interpretación. Las ediciones históricas que solo conservan agregados identifican las cifras importadas y los tramos que no pueden reconstruirse, en lugar de suplirlos con cifras hipotéticas.
+
+## Registro de selección previa al precio · 9.4.2
+
+En el bloque de G05 de caja, además de las siete referencias, registrar estos campos con localizadores verificables.
+
+| Campo | Evidencia mínima |
+|---|---|
+| selection_inputs | Serie, corte, régimen, unidad de caja, hipótesis, perímetro y fuentes de 9.1 a 9.3 |
+| persistence_evidence | Parejas homogéneas por horizonte, prueba de duración, dispersión, razón de exclusión y contraste inverso |
+| economic_bridge | Método, inversión, transición o caja recurrente, deuda, derechos y precio reproducido antes de consultar el precio previo |
+| independence_test | Resultado al borrar o alterar la valoración previa, y prueba de variación de un dato económico |
+| reconciliation | Precio anterior y fecha, revisión, variación, explicación, reservas, decisión de promoción, ubicaciones exactas en web, PDF y Excel |
+
+El estado de cada puerta se vincula al contenido por huella y emisor. G03 y G04 deben volver a revisarse cuando el mecanismo de selección cambie.

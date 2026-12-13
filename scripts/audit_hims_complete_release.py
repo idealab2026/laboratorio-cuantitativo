@@ -364,6 +364,48 @@ def validate(root, catalogue):
                 "Private content in HIMS independent review")
     return index, review
 
+def selection_catalogue(root, catalogue):
+    """Apply the audited delta only after the two signed historical editions pass."""
+    reviews = json_file(root / "docs/THESIS_94_REVIEWS.json")
+    require(reviews.get("selector_sha256") == digest(root / "src/thesis-choice.mjs"),
+            "The reviewed selection policy changed")
+    js = """
+import {readFileSync} from "node:fs";
+import {createHash} from "node:crypto";
+import {series94,reviseRecord94,renderCashReview,review94} from "./src/thesis-cash.mjs";
+import {verifyPublicTheses} from "./src/public-theses.mjs";
+const cat=JSON.parse(readFileSync(0,"utf8"));
+cat.records=cat.records.map(reviseRecord94);
+verifyPublicTheses(cat);
+const digest=s=>createHash("sha256").update(s).digest("hex");
+const decisions=Object.entries(series94).map(([k,d])=>[k,{
+  price:review94(d).scenarios[0].price,
+  section:digest(renderCashReview(k,k==="HIMS")),
+  inputs:digest(JSON.stringify(d))
+}]);
+console.log(JSON.stringify({cat,decisions:Object.fromEntries(decisions)}));
+"""
+    result = json.loads(subprocess.run(["node", "--input-type=module", "-e", js], cwd=root,
+                        input=json.dumps(catalogue), text=True, capture_output=True, check=True).stdout)
+    records = {row["ticker"]: row for row in result["cat"]["records"]}
+    inventory = download_inventory(root)
+    require(set(result["decisions"]) == set(reviews["reports"]), "Missing 9.4 decision")
+    for ticker, outcome in result["decisions"].items():
+        revision = reviews["reports"][ticker]
+        require(outcome["section"] == revision["section_sha256"]
+                and outcome["inputs"] == revision["series_sha256"]
+                and outcome["price"] == revision["price_usd"]
+                and all(inventory[ticker][ext]["sha256"] == revision[ext+"_sha256"] for ext in ("pdf","xlsx"))
+                and all(re.fullmatch(r"[a-f0-9]{64}",revision["gate_receipts"][f"G0{i}"]) for i in range(1,6)),
+                "Unverified economic revision for " + ticker)
+        record = records[ticker]
+        if record.get("valuationPresentation") == "historical_under_review":
+            require(revision["scope"] == "conditional_only", "Historical review promoted silently")
+        else:
+            require(abs(record["baseTarget"] - outcome["price"]) < .005, "Catalogue mismatch for "+ticker)
+    return result["cat"]
+
+
 def package(root, dist):
     catalogue_file = dist / "data/public-theses.json"
     catalogue = json_file(catalogue_file)
@@ -402,7 +444,6 @@ def package(root, dist):
         for item in public["framework_coverage"][group]:
             number = printed[group][item["id"]]
             item["pdf_locator"] = "Página " + str(number) + " · " + item["pdf_locator"].split(" · ", 1)[-1]
-    write_json(reports / "HIMS-approval.json", public)
     shutil.copyfile(root / INDEX, reports / "HIMS/EDITION_FILES.json")
     shutil.copyfile(root / VERDICTS, reports / "HIMS/DICTAMENES_HIMS.md")
     canonical_path = dist / "data/thesis-reports.json"
@@ -420,7 +461,17 @@ def package(root, dist):
     hims.update(reviewedHimsEdition=VERSION, lastReview=VERSION,
                 thesisStatus="REVISADA · CINCO PUERTAS", valuationStatus="MODELO CON RESERVAS")
     catalogue["published_as_of"] = max(catalogue["published_as_of"], VERSION)
+    catalogue = selection_catalogue(root, catalogue)
+    catalogue["published_as_of"] = max(catalogue["published_as_of"], "2026-12-13")
     write_json(catalogue_file, catalogue)
+    current = next(row for row in catalogue["records"] if row["ticker"] == "HIMS")
+    public["current_decision"] = {
+        "version": "2026-12-13.2", "section": "9.4", "review": delta["gate_receipts"],
+        "note": "La valoración del acta original se conserva como antecedente. La decisión vigente es la revisión de 9.4.",
+        "valuation": {field:current[field] for field in ("bearTarget","baseTarget","bullTarget",
+                     "bearCagr","baseCagr","bullCagr","priceFor15","targetDate","referencePrice","referenceDate")}
+    }
+    write_json(reports / "HIMS-approval.json", public)
     print(f"OK: independently reviewed HIMS, {len(index['files'])} reviewed assets and five gates.")
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 import {renderThesisLatex} from "./thesis-latex.mjs?v=8409af78cfed";
 import {LIVE_REFRESH_MS, readLiveAttempts, readOperationalClock, renderLiveSession, sessionToday} from "./live-session.mjs?v=8cb61ba27c9d";
-import {fitTechnicalProse,renderThesisReport,verifyFullReports,verifyProvisionalReports,renderThesisFramework,mountThesisMethod,renderThesisDownloads,updateValuationSearch,valuationExample,renderValuationReadout} from "./thesis-report.mjs?v=fb70446a30ca";
+import {reviseRecord94,fitTechnicalProse,renderThesisReport,verifyFullReports,verifyProvisionalReports,renderThesisFramework,mountThesisMethod,renderThesisDownloads,updateValuationSearch,valuationExample,renderValuationReadout} from "./thesis-report.mjs?v=02cce5fe6e53";
 import {verifyFinancialSankeys} from "./financial-sankey.mjs?v=8703c77268d8";
 import {verifyOriginalPaper} from "./original-paper.mjs?v=09d1682e1f33";
 import {algorithmIntroduction,algorithmTheory,paperLeaderboard,economicRecordFor} from "./algorithm-detail.mjs?v=bd00226de8e0";
@@ -2812,7 +2812,7 @@ function layoutThesisProse(){
  fitTechnicalProse(article);
 }
 window.addEventListener("resize",layoutThesisProse,{passive:true});
-import {mountThesisReader} from "./thesis-reader.mjs?v=f160e409adab";
+import {mountThesisReader} from "./thesis-reader.mjs?v=87dc4e76539c";
 let stopThesisMethod,stopThesisReader;
 function render(){
  stopThesisReader?.();
@@ -3270,7 +3270,7 @@ async function init(){
   state.fullReports=verifyFullReports(await full.json(),new Set(publication.records.map(x=>x.ticker)),himsEdition);
   for(const [ticker,report] of verifyProvisionalReports(await provisional.json(),publication.records,state.fullReports))state.fullReports.set(ticker,report);
   state.financialSankeys=verifyFinancialSankeys(await financial.json(),new Set(publication.records.map(x=>x.ticker)));
-  state.publicTheses=new Map(publication.records.map(x=>[x.ticker,x]));
+  state.publicTheses=new Map(publication.records.map(x=>[x.ticker,reviseRecord94(x)]));
   state.officialThesisDocuments=verifyOfficialThesisDocuments(publication.official_documents,new Set(state.publicTheses.keys()),publication.official_document_types);
   state.publicThesesMetadata={...stats,published_as_of:publication.published_as_of};
   state.data=data;state.universe=universe;render();void loadPublicCloses();void loadOfficialFx();void loadForecastLedger();void loadSecFilings();void loadOfficialYield();void loadOriginalPaper();void loadGSQuantPaper();void loadHistoricalPaper();void loadFullRoster();void loadStrategyCandidates();void loadDebatePaper();void loadInstitutionalPaperFeed();void loadOperationsAudit();void loadExecutionHistory().then(()=>{if(tradingRoomActive())paintTradingRoom();});

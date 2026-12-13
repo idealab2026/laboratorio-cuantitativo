@@ -60,7 +60,7 @@ function prose(root,standalone){
   }
   if(!formula.parentElement.matches(".note"))formula.parentElement.classList.add("mr-mixed");
  }
- const parents=standalone?'section[id^="sub-"],.calculation-block':'.thesis-report-section,.thesis-report-copy,.thesis-source-body,.thesis-report-decision,.calculation-block';
+ const parents='#cash-94,'+(standalone?'section[id^="sub-"],.calculation-block,.previous94,.decision-body':'.thesis-report-section,.thesis-report-copy,.thesis-source-body,.thesis-report-decision,.calculation-block');
  for(const parent of root.querySelectorAll(parents)){
   let block=null,size=0;
   for(const item of Array.from(parent.children)){

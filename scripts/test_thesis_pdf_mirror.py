@@ -99,6 +99,31 @@ class WebMirrorTests(unittest.TestCase):
                 self.assertAlmostEqual(float(row.get("xMax")), end, delta=2,
                                        msg=f"HIMS, chapter {chapter}, column {column+1}, page {number}")
                 seen.add((chapter, column))
+            # Poppler can join two independent lines at the same height into
+            # one spanning box. Also check each run of words on either side
+            # of the actual 6 mm gutter. Keep all original line checks above.
+            edges = (width / 2 - 3 * mm, width / 2 + 3 * mm)
+            for column, (start, end) in enumerate(((13 * mm, edges[0]), (edges[1], width - 13 * mm))):
+                runs = []
+                for row in lines:
+                    tokens = row.findall("{*}word")
+                    if not any(float(x.get("xMax")) <= edges[0]+1 for x in tokens):
+                        continue
+                    if not any(float(x.get("xMin")) >= edges[1]-1 for x in tokens):
+                        continue
+                    if any(float(x.get("xMax")) > edges[0]+1 and float(x.get("xMin")) < edges[1]-1 for x in tokens):
+                        continue
+                    run = [x for x in tokens if start-1.5 <= float(x.get("xMin")) <= end]
+                    if run and abs(float(run[0].get("xMin"))-start) <= 1.5:
+                        runs.append((float(run[0].get("yMin")), compact("".join(x.text or "" for x in run)),float(run[-1].get("xMax"))))
+                runs.sort()
+                for (y, first, right), (ny, second, _) in zip(runs, runs[1:]):
+                    if not (0 < ny-y < 20 and len(first) >= 18 and len(second) >= 3):
+                        continue
+                    chapter = next((c for body,c in paragraphs.items() if first+second in body), None)
+                    if chapter is not None:
+                        self.assertAlmostEqual(right,end,delta=2,msg=f"HIMS, chapter {chapter}, split line {column+1}, page {number}")
+                        seen.add((chapter,column))
         self.assertEqual(seen, {(i, j) for i in range(1, 14) for j in (0, 1)})
         from audit_hims_complete_release import verify_pestel
         verify_pestel(ROOT, pdf)
