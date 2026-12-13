@@ -202,6 +202,9 @@ def delivery(root, dist, catalogue, index):
         f'<a data-private-file="{key}" href="{urls[key]}" target="_blank" rel="noopener noreferrer">{label} ↗</a> '
         for key,label in labels.items()
     ) + '<a href="../../index.html?view=method#valoracion">Cómo se calcula</a> '
+    controls += ('<a href="#sub-9-5">Cambio de valoración</a> '
+                 '<a href="#sub-10-4">Modelo vigente · 9.4.3</a> '
+                 '<span style="flex-basis:100%">Expediente de la edición original</span> ')
     insertion = controls.encode("utf-8")
     # Screen reader and commentary are versioned separately from the reviewed edition.
     reader = {ext: digest(root / ("src/thesis-reader." + ext)) for ext in ("css", "mjs")}
