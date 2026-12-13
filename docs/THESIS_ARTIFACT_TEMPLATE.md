@@ -24,14 +24,40 @@ Versión: 2026-12-08. Usar con el protocolo y el estándar editorial institucion
 | 1 | summary | Pendiente | |
 | 2 | business | Pendiente | |
 | 3 | competition | Pendiente | |
-| 4 | financial | Pendiente | |
-| 5 | management | Pendiente | |
-| 6 | drivers | Pendiente | |
-| 7 | valuation | Pendiente | |
-| 8 | calculations | Pendiente | |
-| 9 | risks | Pendiente | |
-| 10 | monitoring | Pendiente | |
-| 11 | conclusion | Pendiente | |
+| 4 | internal | Pendiente | |
+| 5 | financial | Pendiente | |
+| 6 | management | Pendiente | |
+| 7 | strategy | Pendiente | |
+| 8 | drivers | Pendiente | |
+| 9 | valuation | Pendiente | |
+| 10 | calculations | Pendiente | |
+| 11 | risks | Pendiente | |
+| 12 | monitoring | Pendiente | |
+| 13 | conclusion | Pendiente | |
+
+### B1. Presentación del informe maestro
+
+Usar `###` en los epígrafes del marco y `####` para los subtítulos dentro de cada epígrafe. Escribir listas como listas Markdown. Para una tabla con título, colocar `Tabla — Título y unidades` inmediatamente antes de su cabecera Markdown. Conservar la primera columna como clave de lectura para que la impresión pueda repetirla en los paneles.
+
+Escribir las fuentes al final del párrafo o en una línea `Fuentes — [Nombre público][ID-FUENTE]`. El identificador debe estar en el índice de evidencia público. Para fórmulas, usar un bloque `calculo` con una línea por paso. Usar `_{...}` para índices y `^{...}` para exponentes.
+
+~~~markdown
+#### Valoración por flujo descontado
+
+```calculo
+EV_{t} = Σ FCFF_{t+k} / (1 + WACC)^{k} + TV_{T} / (1 + WACC)^{T−t}
+TV_{T} = FCFF_{T+1} / (WACC − g)
+```
+
+Tabla — Flujos del escenario central en millones de USD
+| Ejercicio | FCFF | Fuente |
+| --- | ---: | --- |
+| YYYY | N/D | [ESTADOS] |
+
+Fuentes — [Estados financieros del emisor][ESTADOS]
+~~~
+
+El informe y su PDF se cotejan con la misma fuente de datos. Para los dos Sankey y las gráficas de 9.4 aplicar la referencia visual indicada en la sección 5 del [estándar editorial](THESIS_REPORT_STANDARD.md#5-presentación).
 
 ## C. Índice de fuentes
 
@@ -165,7 +191,8 @@ La ratificación debe ser secuencial y estar vinculada a contenido concreto. Un 
 | Trece capítulos y subepígrafes, orden y contenido | |
 | Marco común: dos Sankey, herramientas estratégicas, MOAT, alfa, dos gráficas de ventas LTM vs precio/múltiplos y su tabla de datos (9.4), tablas mínimas (incluidas las dos de dirección), gráficas, ubicación exacta, columnas, localizadores web/PDF, datos y excepciones autorizadas (`framework_coverage`) | |
 | Registro numérico y apariciones conciliados | |
-| PDF completo revisado y paridad con web | |
+| Prosa justificada y legible en móvil y escritorio, referencias y cálculos separados | |
+| PDF completo revisado, títulos con sus tablas y figuras con sus pies, y paridad con web | |
 | Enlaces de fuentes y descargas | |
 | Fecha, reservas y estado visibles | |
 | Navegación desde tabla a tesis | |

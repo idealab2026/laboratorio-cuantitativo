@@ -6,9 +6,9 @@ El revisor independiente ratificó G01 a G04 de la edición del 12 de diciembre 
 
 **Registro SHA-256** `49305000786679b9d11dd3560283c7ed6261be59bebdcba4a7f2ab7eb87f6673`
 
-**Inventario SHA-256** `72fa903a18809b9554850e41141fc85aaf6753d82fdb6e3a5e97854ad2dfc9ab`
+**Inventario SHA-256** `603852857838d76a454c3d29d45d06605cd7098e0be96fbf9e42bb27e058bfa1`
 
-**Página web SHA-256** `7b3d0d4a952c02ab10451a8d26ce47ee3d626bc38a9619457f1cd532649da58d`
+**Página web SHA-256** `99d33a0123b491a33e2ff5ff79dc9efb152032dfe2cf3af5617ea87ad65f3cc9`
 
 **PDF SHA-256** `406769448a4e2a5067165ed904e9d6d427798d4ecc5ce6122616fb2eb4412497`
 
@@ -40,4 +40,8 @@ Dos denominadores históricos positivos, normalización de G&A, contribución de
 
 **Aprobada con reservas delimitadas.** El revisor verificó los trece capítulos y los 99 epígrafes, e identificó las páginas efectivas de las 70 tablas y 32 familias de figuras exigidas. Cotejó 151 matrices, 59 SVG, 299 enlaces, 862 códigos de referencia y 10.083 posiciones numéricas. En Chromium comprobó 124 líneas de cálculo a cinco anchuras y verificó que las palabras de las cabeceras y los números de las fórmulas se mantienen completos. Confirmó las 259 páginas del PDF, inspeccionó visualmente 26 y comprobó los 113 destinos HTTPS comunes y 75 selectores. Ratificó secuencialmente G01 a G04 tras comprobar el alcance editorial y que las 86 fuentes y la evidencia del modelo conservan sus huellas.
 
-Tras el despliegue se cotejarán los archivos servidos, la navegación, el PDF y los enlaces públicos de IDEA LAB.
+En el ajuste de lectura móvil, el revisor comprobó el justificado de la prosa entre 320 y 640 px en WebKit y Chromium, la alineación inicial de la última línea y la legibilidad de los cinco pasajes técnicos revisados. Verificó la identidad del PDF y de los 151 archivos ajenos al HTML, y ratificó las cuatro puertas anteriores.
+
+El justificado distribuye espacios en líneas estrechas de prosa. Ecuaciones y párrafos técnicos se alinean al inicio.
+
+Tras el despliegue se cotejarán el justificado en la ruta pública, los archivos servidos, el PDF y los enlaces de IDEA LAB.
