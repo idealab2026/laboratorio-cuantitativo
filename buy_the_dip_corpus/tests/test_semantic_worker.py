@@ -214,6 +214,38 @@ class SemanticWorkerTests(unittest.TestCase):
         self.assertNotIn("--extra-index-url", workflow)
         self.assertIn("BTD_NATIVE_ISOLATION: '1'", workflow)
 
+    def test_catalogue_recounts_with_new_mirror_and_keeps_offline_reviews(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            for vid in ["A","B"]:
+                worker.atomic_json(root/"reviews"/f"{vid}.json",{
+                    "status":"machine_first_pass","metadata":{"video_id":vid},
+                    "transport":{"youtube_video_id":vid},
+                    "analysis":self._summary(),"chunk_evidence":self._chunks()})
+            queue={"videos":[{"video_id":v} for v in ("A","B","C")]}
+            def recount(ids):
+                rss={"episodes":[{"youtube_video_id":v,"match_status":"matched",
+                                  "audio_url":"https://example.test/a.mp3"} for v in ids]}
+                worker.update_progress(root,queue,rss)
+                return worker.read_json(root/"semantic_progress.json")
+            before=recount(("A","B"))
+            self.assertEqual(before["remaining_official_podcast_count"],0)
+            after=recount(("A","C"))
+            self.assertEqual(after["reviewed_count"],2)
+            self.assertEqual(after["reviewed_official_podcast_count"],1)
+            self.assertEqual(after["remaining_official_podcast_count"],1)
+
+    def test_serialized_writers_consume_latest_main_and_catalogue_updates_progress(self):
+        directory=ROOT.parent/".github/workflows"
+        corpus=(directory/"buy_the_dip_corpus.yml").read_text()
+        semantic=(directory/"buy_the_dip_semantic.yml").read_text()
+        for workflow in (corpus,semantic):
+            self.assertIn("buy-the-dip-research-state",workflow)
+            checkout=workflow.split("uses: actions/checkout@v4",1)[1].split("      - ",1)[0]
+            self.assertIn("github.ref == 'refs/heads/main' && 'main' || ''",checkout)
+        self.assertLess(corpus.index("rss_mirror.py"),corpus.index("update_progress(state,"))
+        self.assertLess(corpus.index("update_progress(state,"),corpus.index("git add --"))
+
     def test_publisher_configures_identity_before_rebase(self):
         workflow = (ROOT.parent / ".github/workflows/buy_the_dip_semantic.yml").read_text()
         publisher = workflow.split("- name: Commit semantic evidence", 1)[1]

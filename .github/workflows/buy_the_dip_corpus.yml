@@ -32,6 +32,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          # Production writers share a queue. Read main after acquiring it so
+          # a preceding review or catalogue refresh is included in our inputs.
+          ref: ${{ github.ref == 'refs/heads/main' && 'main' || '' }}
           fetch-depth: 0
 
       - uses: actions/setup-python@v5
@@ -59,6 +62,17 @@ jobs:
           python buy_the_dip_corpus/rss_mirror.py \
             --manifest buy_the_dip_state/manifest.json \
             --output buy_the_dip_state/rss_mirror.json
+
+      - name: Recount complete reviews against the refreshed catalogue
+        if: ${{ github.event_name != 'pull_request' }}
+        run: |
+          python - <<'PYTHON'
+          from pathlib import Path
+          from buy_the_dip_corpus.semantic_worker import read_json, update_progress
+
+          state = Path("buy_the_dip_state")
+          update_progress(state, read_json(state/"semantic_queue.json"), read_json(state/"rss_mirror.json"))
+          PYTHON
 
       - name: 'Safety check: no subtitle/transcript files persisted'
         if: ${{ github.event_name != 'pull_request' }}
