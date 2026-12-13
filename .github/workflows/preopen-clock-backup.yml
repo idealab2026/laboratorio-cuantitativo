@@ -20,7 +20,8 @@ on:
       - '.github/workflows/preopen-clock-backup.yml'
       - 'scripts/preopen_clock_backup.py'
       - 'scripts/test_preopen_clock_backup.py'
-      - '.github/workflows/preopen-clock-backup.yml'
+      - 'scripts/clock_wakeup.py'
+      - 'scripts/test_clock_wakeup.py'
       - '.github/workflows/operational-clock.yml'
       - '.github/workflows/pages.yml'
 
@@ -57,6 +58,9 @@ jobs:
         run: python -m pip install -r timesfm_strategy/requirements-daily.txt
       - name: Verify the backup never creates a late plan or duplicates a running clock
         run: python -m unittest scripts.test_preopen_clock_backup -v
+      - name: Verify the Mac watchdog against queued, live and superseded jobs
+        if: github.event_name == 'pull_request'
+        run: PYTHONPATH=scripts:. python -m unittest scripts.test_clock_wakeup -v
       - name: Wake the existing clock only when the audited pre-opening conditions hold
         if: github.event_name != 'pull_request'
         env:

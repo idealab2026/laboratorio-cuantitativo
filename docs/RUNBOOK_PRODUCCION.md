@@ -58,6 +58,17 @@ captura común con sus consumidores si falta la salud publicada de esa sesión.
 La captura conserva su propio control de calendario y sus comprobaciones de
 fuente. Se inspeccionan todos los estados no terminales antes de cada despacho.
 
+Si GitHub deja en cola una recuperación de fuente activada por un cambio de
+código, el respaldo comprueba si otra captura ya cubrió esa sesión. Solo trata
+como superado un único `push` de `main` que lleva al menos 24 horas sin cambios
+en su primer intento y que nunca creó trabajos. Comprueba el identificador de
+la ejecución que publicó la salud, el éxito de esa captura posterior en el
+mismo workflow y el estado del intento antiguo tras consultar todos sus trabajos.
+El registro local conserva ambos identificadores. El estado remoto sigue visible
+hasta que GitHub lo corrija. Una segunda entrada, una captura programada o manual
+en cola, un trabajo iniciado o una respuesta dudosa impiden otro despacho.
+El reloj y el respaldo de preapertura mantienen el bloqueo ante cualquier cola.
+
 Los pases de comprobación previa y recuperación exclusiva de fuente llevan un
 título de ejecución propio. La selección multicriterio, GS Quant y el runtime público comprueban ese
 título antes de aceptar un evento dependiente de captura. La cadena económica

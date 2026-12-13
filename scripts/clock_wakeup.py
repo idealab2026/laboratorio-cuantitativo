@@ -45,15 +45,65 @@ def remote_file(path):
     return json.loads(base64.b64decode(record["content"], validate=False))
 
 
-def active(workflow):
-    # Query every nonterminal state. A long-running watcher must never fall
-    # outside an arbitrary page of more recent, completed jobs.
+def superseded_recovery(run, health, now):
+    """Recognize only an unstarted source-only push superseded by a real capture."""
+    path = ".github/workflows/" + CAPTURE
+    if (run.get("event") != "push" or run.get("path") != path or
+            run.get("head_branch") != "main" or run.get("status") != "queued" or
+            run.get("run_attempt") != 1 or run.get("conclusion") is not None or
+            run.get("created_at") != run.get("updated_at") or
+            type(run.get("id")) is not int or type(run.get("workflow_id")) is not int or
+            health.get("status") != "snapshot_verified" or
+            not re.fullmatch(r"[0-9]+", str(health.get("run_id", "")))):
+        return False
+
+    def stamp(value):
+        return datetime.fromisoformat(value.replace("Z", "+00:00"))
+
+    created = stamp(run["created_at"])
+    captured = stamp(health["captured_at_utc"])
+    if now - created < timedelta(days=1) or not created < captured <= now:
+        return False
+
+    # A clock age alone is not evidence. Verify the later health publisher
+    # independently, then check all attempts and re-read the queued push.
+    publisher = api("actions/runs/" + str(health["run_id"]))
+    if (publisher.get("id") != int(health["run_id"]) or
+            publisher.get("workflow_id") != run["workflow_id"] or
+            publisher.get("path") != path or publisher.get("head_branch") != "main" or
+            publisher.get("event") not in ("schedule", "workflow_dispatch", "workflow_run") or
+            publisher.get("status") != "completed" or publisher.get("conclusion") != "success" or
+            not created < stamp(publisher["created_at"]) <= stamp(publisher["updated_at"]) <= now):
+        return False
+    endpoint = "actions/runs/" + str(run["id"])
+    jobs = api(endpoint + "/jobs?filter=all&per_page=1")
+    if type(jobs.get("total_count")) is not int or jobs["total_count"] != 0 or jobs.get("jobs") != []:
+        return False
+    current = api(endpoint)
+    fields = ("id", "workflow_id", "head_sha", "path", "head_branch", "event",
+              "status", "conclusion", "run_attempt", "created_at", "updated_at")
+    return bool(run.get("head_sha")) and all(current.get(k) == run.get(k) for k in fields)
+
+
+def active(workflow, *, health=None, now=None, evidence=None):
+    # A long-running watcher must never fall outside an arbitrary page of
+    # completed jobs. More than one queued run always blocks a new dispatch.
     for status in ACTIVE_STATUSES:
         runs = api("actions/workflows/" + workflow + "/runs?branch=main&status=" + status + "&per_page=1")
-        if type(runs.get("total_count")) is not int or not isinstance(runs.get("workflow_runs"), list):
+        total = runs.get("total_count")
+        rows = runs.get("workflow_runs")
+        if (type(total) is not int or total < 0 or not isinstance(rows, list) or
+                len(rows) != min(total, 1)):
             raise ValueError("Invalid workflow inventory")
-        if runs["total_count"]:
-            return True
+        if not total:
+            continue
+        if (workflow == CAPTURE and status == "queued" and total == 1 and
+                health is not None and now is not None and evidence is not None and
+                superseded_recovery(rows[0], health, now)):
+            evidence["superseded_push_run_id"] = rows[0]["id"]
+            evidence["verified_capture_run_id"] = int(health["run_id"])
+            continue
+        return True
     return False
 
 
@@ -147,20 +197,23 @@ def capture_tick(state, path, now, clock):
     if request and request.get("workflow") != CAPTURE:
         raise ValueError("Capture request belongs to another workflow")
     run = reconcile_request(request) if request else None
-    if active(CAPTURE):
-        return {"status": "capture_active", "session": session}
     health = remote_file("market_data/source_health.json")
+    evidence = {}
+    if active(CAPTURE, health=health, now=now, evidence=evidence):
+        return {"status": "capture_active", "session": session, **evidence}
     retryable = (run is not None and run["status"] == "completed" and
                  run.get("conclusion") in ("failure", "timed_out", "startup_failure"))
     if not retryable and health.get("expected_session") == session and health.get("status") == "snapshot_verified":
-        return {"status": "source_current", "session": session}
+        return {"status": "source_current", "session": session, **evidence}
     again = clock()
     if calendar(again) != eligible:
         return {"status": "capture_window_elapsed"}
     if retryable:
-        return retry_capture(state, path, key, run, again)
-    return dispatch(state, path, key, CAPTURE,
-                    {"capture_session": "true", "run_consumers": "true"}, again)
+        result = retry_capture(state, path, key, run, again)
+    else:
+        result = dispatch(state, path, key, CAPTURE,
+                          {"capture_session": "true", "run_consumers": "true"}, again)
+    return {**result, **evidence}
 
 
 def tick(state, path, *, clock=lambda: datetime.now(timezone.utc)):
