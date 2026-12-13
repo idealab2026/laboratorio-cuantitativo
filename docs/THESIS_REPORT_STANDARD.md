@@ -83,6 +83,8 @@ El alfa se estudia en **9.11** y **9.12**. El histórico usa retornos totales me
 
 ### 3. Análisis externo (`competition`)
 
+Desarrollar las seis dimensiones antes de la matriz. Para cada una explicar con un ejemplo de la empresa qué hecho se observa, a quién afecta, por qué cambia una decisión de compra o de operación, cómo se transmite a ventas, costes, caja o riesgo y qué indicador obligaría a revisar el escenario. Enlazar la fuente y el epígrafe financiero. Diferenciar hechos, mecanismos hipotéticos y decisiones del modelo. Si falta evidencia, concretar el dato ausente y evitar cuantificarlo. La tabla y la figura resumen el análisis desarrollado.
+
 **3.1. PESTEL — entorno político**
 
 **3.2. PESTEL — entorno económico**
@@ -512,3 +514,7 @@ G05 debe comprobar contenido sustantivo de los trece capítulos; correspondencia
 ## Entrega privada y mapa de valoración
 
 Aplicar la sección «Entrega de la valoración por empresa» de [la plantilla de evidencia](THESIS_ARTIFACT_TEMPLATE.md#entrega-de-la-valoración-por-empresa) en cada nueva edición. Conservar la tesis pública íntegra en HTML y enlazar su PDF y Excel de valoración de acceso exclusivo de la cuenta propietaria en Drive. En caso de conflicto con una referencia anterior a la distribución de archivos, prevalece esta forma de entrega. Una ficha de seguimiento sin tesis completa no lleva Excel. En cada entrega distinguir qué se ha podido reproducir y qué permanece como dato de una edición histórica.
+
+## Lectura en pantalla
+
+Índice jerárquico lateral con capítulos y epígrafes reales, búsqueda, enlace directo y resaltado de posición. El texto se justifica y fluye en dos columnas equilibradas a lo ancho del área de lectura desde 820 px. En pantallas estrechas el índice se abre por demanda y el texto fluye en una columna. Tablas, fórmulas independientes, esquemas y gráficos usan todo el ancho. Verificar anclas, impresión, zoom, cambios de tamaño y retorno en móvil. El PDF conserva su propia paginación y carece de controles de pantalla.

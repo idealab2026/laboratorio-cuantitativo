@@ -186,3 +186,58 @@
 }
 .midas-rate-formula{background:#edf3f8;color:#193e60;text-align:center;padding:12px 0}
 .midas-rate-formula math{margin:0 auto}
+
+.ta .ta-assumptions{margin:18px 0 25px;scroll-margin-top:calc(var(--midas-nav-inner-height,68px) + 32px)}
+.ta-assumptions>h4{font-size:21px;margin-bottom:12px}
+.ta-choices,.ta-rule,.ta-trend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ta-choices button{position:relative;display:grid;justify-items:start;gap:3px;box-shadow:none;background:#f3f7fa;color:var(--ink);border:1px solid #d5e0e9;border-radius:6px;padding:12px 16px;font:650 14px/1.35 system-ui;text-align:left;white-space:normal;cursor:pointer}
+.ta-choices button:hover{border-color:var(--sea)}
+.ta-choices button[aria-pressed=true]{color:#fff;background:var(--ink);border-color:var(--ink);border-bottom-color:#cfaa68}
+.ta-choices button[aria-pressed=true]::after{content:"";position:absolute;left:calc(50% - 9px);bottom:-10px;border:9px solid transparent;border-top-color:var(--ink);border-bottom:0}
+.ta-choices strong{font:700 26px/1.25 Georgia,serif;color:inherit}
+.ta-choices small,.ta-rule small,.ta-trend small,.ta-bridge small{display:block;color:var(--muted);font:450 13px/1.42 system-ui}
+.ta-choices [aria-pressed=true] small{color:#d8e6ef}
+.ta #ta-reason{padding:21px 0 0}
+#ta-reason h4{font-size:19px;line-height:1.35;margin-bottom:9px}
+#ta-reason p{font-size:14px;line-height:1.58;margin:8px 0;text-wrap:pretty;max-width:none}
+#ta-reason .ta-test{padding:11px 15px;border-left:3px solid var(--gold);background:#faf7f0}
+#ta-reason .ta-math{padding:7px 8px;overflow-x:auto;background:#f2f7fa;font-size:15px;margin-block:12px;text-align:center;border-radius:3px}
+.ta-bridge-line{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,.54fr) minmax(0,.53fr) minmax(0,1.3fr);gap:18px;text-align:right;font-size:14px;align-items:center;border-bottom:1px solid var(--faint);padding:9px 10px}
+.ta-bridge-line>:first-child{text-align:left}
+.ta-bridge-line small{margin-top:3px}
+.ta-bridge-line a,.ta-facts a{font-weight:620;color:#17547a;text-underline-offset:3px}
+.ta-bridge .ta-head{background:#edf3f7;font-size:13px;font-weight:650}
+.ta-bridge .ta-total{font-weight:700;color:var(--sea)}
+.ta-delta{display:grid;grid-template-columns:minmax(0,1fr) 80px;gap:6px;align-items:center}
+.ta-track{display:block;height:8px;background:#e4edf4;border-radius:2px;overflow:hidden}
+.ta-track i{height:100%;display:block;background:var(--sea)}
+.ta-delta b{color:var(--sea)}
+.ta-facts,.ta-links{display:flex;align-items:center;gap:7px 18px;font-size:13px;flex-wrap:wrap;margin-top:12px}
+.ta-facts{padding-bottom:18px;border-bottom:1px solid #d6e2eb}
+.ta .ta-links button{color:#075b56;background:none;border:0;border-bottom:1px solid #39988b;font:650 13px system-ui;cursor:pointer;padding:3px 0}
+.ta .ta-trend{grid-template-columns:repeat(5,minmax(0,1fr));margin:15px 0}
+.ta-trend span{font-size:14px}
+.ta-trend b{float:right;color:var(--sea)}
+.ta-trend .ta-track{margin:7px 0}
+.ta-trend strong{display:block;margin-bottom:6px;font-size:14px}
+.ta-rule{gap:34px;margin-top:15px}
+.ta-rule>div{position:relative}
+.ta-rule>div+div::before{content:"×";color:var(--gold);position:absolute;left:-26px;top:15px;font-size:26px}
+.ta-rule strong{display:block;color:var(--sea);font:700 23px/1.5 Georgia,serif}
+@container thesis-map (max-width:760px){
+ .ta-choices,.ta-rule,.ta .ta-trend{grid-template-columns:1fr;gap:8px}
+ .ta-choices button{grid-template-columns:1fr auto;align-items:center;padding:10px 12px;gap:3px 9px}
+ .ta-choices button small{grid-column:1/-1}
+ .ta-choices strong{font-size:20px}
+ .ta-choices button[aria-pressed=true]::after,.ta-rule>div+div::before{display:none}
+ .ta-rule>div+div{padding-top:8px;border-top:1px solid #dae5ef}
+ .ta-bridge-line{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 4px;font-size:13px;padding:10px 2px}
+ .ta-bridge-line>:first-child{grid-column:1/-1}
+ .ta-bridge-line>:nth-child(2){text-align:left}
+ .ta-bridge-line.ta-head>:first-child{display:none}
+ .ta-delta{display:flex;flex-direction:column-reverse;align-items:stretch;gap:3px}
+ .ta-delta .ta-track{height:4px}
+ .ta-trend>div{border-bottom:1px solid var(--faint);padding-bottom:8px}
+ .ta .ta-trend .ta-track{height:5px}
+ .ta #ta-reason .ta-math{font-size:13px}
+}

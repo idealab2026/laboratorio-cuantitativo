@@ -82,3 +82,25 @@ test("Pages ships both versioned diagram assets and no new private dependencies"
   assert.doesNotMatch(contents,/drive\.google\.com|\/Users\/|file:\/\/|fetch\(/);
  }
 });
+
+test("Each epigraph routes to documented drivers or a control. HIMS cost lines determine EBIT.",async()=>{
+ const {sectionChannels,assumptionBridge}=await import("../src/thesis-algorithm.mjs");
+ assert.deepEqual(Object.keys(sectionChannels),Object.keys(THESIS_IMPACT));
+ assert.deepEqual(sectionChannels["5.3"],["m"]);
+ assert.deepEqual(sectionChannels["9.4"],["x"]);
+ assert.deepEqual(sectionChannels["8.1"],["v"]);
+ assert.deepEqual(sectionChannels["13.4"],[]);
+ for(const [key,expected] of [["base",8],["bear",4],["bull",13]]){
+  const m=thesisScenario(key),d=assumptionBridge(m);
+  close(d.currentMargin+d.rows.reduce((s,r)=>s+r.points,0),expected);
+  close(m.c.margin*100,expected);
+  close(m.c.sales*(1+d.growth)**5,m.sales);
+  close(m.raw,m.c.anchor*m.c.persistence*m.economic/m.flow);
+ }
+ const d=assumptionBridge(thesisScenario());
+ close(d.currentMargin,-66.146/890.373*100);
+ close(d.rows[4].points,151.482/890.373*100-7.5);
+ close(d.weight,.61658603871,1e-8);
+ close(d.stress,.03883042,1e-7);
+ close(d.stressFlow,27.87542644,1e-6);
+});

@@ -10,16 +10,21 @@ const years=1853/365.25;
 const reference=14.87;
 const reserve=200;
 const cases={
- bear:{name:"Bajista",sales:3130,growth:[.06,.04,.03,.03,.03],margin:.04,da:118.03215828182401,
+ bear:{name:"Bajista",sales:3130,growth:[.06,.04,.03,.03,.03],costs:[57,27,10.5,7,8.5],da:118.03215828182401,
   capex:.035,wc:.15,sbc:.003,anchor:mean-sd,persistence:.35,cash:200,debt:489.7561395965572,
   ordinary:397.76622948905265,options:0,proceeds:0,bond:0,dcf:.655898},
- base:{name:"Central",sales:3140,growth:[.18,.16,.14,.12,.10],margin:.08,da:176.94899956736003,
+ base:{name:"Central",sales:3140,growth:[.18,.16,.14,.12,.10],costs:[58,26,10,6.5,7.5],da:176.94899956736003,
   capex:.045,wc:.075,sbc:.002,anchor:mean,persistence:.50,cash:200,debt:760.423070531443+402.5,
   ordinary:286.9984162947325,options:7.726715,proceeds:39.28064865,bond:402.5,dcf:8.610842},
- bull:{name:"Alcista",sales:3150,growth:[.28,.24,.22,.20,.18],margin:.13,da:244.5632270336,
+ bull:{name:"Alcista",sales:3150,growth:[.28,.24,.22,.20,.18],costs:[60,24,9.5,6,7.5],da:244.5632270336,
   capex:.05,wc:.03,sbc:.0015,anchor:mean+sd,persistence:.75,cash:377.5344666372086,debt:402.5,
   ordinary:267.0176598144255,options:7.726715,proceeds:39.28064865,bond:402.5,dcf:35.344837}
 };
+
+for(const c of Object.values(cases)){
+ const [gross,...expense]=c.costs;
+ c.margin=(gross-expense.reduce((a,b)=>a+b,0))/100;
+}
 
 function operatingCase(c){
  const path=c.growth.reduce((a,g)=>[...a,a.at(-1)*(1+g)],[c.sales]);
@@ -171,7 +176,7 @@ function nodes(m){
   multiple:{label:"Múltiplo de salida",value:times(m.multiple),refs:["4.5","5.6","9.4","9.5","9.7"],source:"9.4",from:["anchor","economic"],
    explanation:"En este modelo, el historial se ajusta por la duración esperada de la ventaja y la conversión a caja. La persistencia es un supuesto del analista."+ (m.key==="bull"?" En el caso alcista se aplica como techo el múltiplo central.":""),
    rows:[["Referencia histórica",times(c.anchor)],["Persistencia",pct(100*c.persistence)],["Conversión en caja",pct(100*m.realization)],["Antes del límite",times(m.raw)]],
-   tex:"M=M_h\\times p\\times q",result:"Múltiplo aplicado",total:fmt(m.multiple,4)+"×"},
+   tex:m.key==="bull"?"M=\\min(M_h\\,p\\,q,M_{\\mathrm{base}})":"M=M_h\\times p\\times q",result:"Múltiplo aplicado",total:fmt(m.multiple,4)+"×"},
   enterprise:{label:"Valor del negocio",value:amount(m.enterprise),refs:["9.4","9.5","9.6","9.7"],source:"9.5",from:["flow","multiple"],
    explanation:"El múltiplo se aplica a la misma definición de flujo utilizada para estimarlo. En HIMS la conversión ya recoge la inversión de crecimiento. El DCF comprueba el resultado de forma independiente.",
    rows:[term("Flujo normalizado",m.flow),["Múltiplo elegido",fmt(m.multiple,4)+"×"]],
@@ -182,8 +187,8 @@ function nodes(m){
    result:"Ajuste al negocio",total:v(m.claims)+" M"},
   equity:{label:"Valor del capital",value:amount(m.equity),refs:["5.5","9.3","9.5","10.4"],source:"9.5",from:["enterprise","claims"],
    explanation:"Del valor del negocio se separa lo que pertenece a los acreedores y a otros titulares de derechos. El resto corresponde a las acciones del escenario.",
-   rows:[term("Negocio",m.enterprise),term("Deuda y derechos",m.claims)],
-   tex:"E=EV-D_{N}+O",result:"Capital atribuible",total:v(m.equity)+" M"},
+   rows:[term("Negocio",m.enterprise),term("Deuda neta de caja disponible",-m.debt),term("Ejercicio de opciones",c.proceeds),term("Prima de conversión",-m.premium)],
+   tex:"E=EV-D_{N}+O-P_{c}",result:"Capital atribuible",total:v(m.equity)+" M"},
   shares:{label:"Acciones de salida",value:fmt(m.shares,3)+" M",refs:["5.8","6.4","9.3","9.5"],source:"9.3",
    explanation:"El denominador incorpora las emisiones, la financiación y la remuneración de cada caso. Se añaden las opciones ejercidas y se reconoce su cobro en el capital. Aquí M indica millones de acciones.",
    rows:[term("Acciones ordinarias",c.ordinary),term("Opciones ejercidas",c.options)],
@@ -239,6 +244,132 @@ function comparison(m){
    </div></div>`;
 }
 
+// Read the starting point from the same five lines as HIMS §5.1.
+// The scenario decompositions (HIMS §§5.3, 9.1 and 10.3) are judgments.
+const revenueQ3=890.373;
+const baseline=[509.199,247.280,107.196,69.387,151.482].map(x=>100*x/revenueQ3);
+const lines=[
+ ["Margen bruto","5.1","Precio y mezcla de tratamientos. Una venta de marca puede dejar menos beneficio por pedido."],
+ ["Marketing","4.1","Renovaciones y captación. Si suben las bajas, hace falta más publicidad para mantener clientes."],
+ ["Operaciones","4.2","Más pedidos por instalación permiten repartir el coste de preparación y soporte."],
+ ["Tecnología","3.4","El ahorro de tiempo debe superar el coste de desarrollo, supervisión y seguridad."],
+ ["Administración","5.3","El gasto central tiene que crecer mucho menos que las ventas al terminar partidas de integración."]
+];
+const paths={
+ bear:["Menor tracción comercial","Se diluye el efecto de las compras","Menos altas netas","Se mantiene la demanda recurrente","Crecimiento maduro"],
+ base:["Año completo de Eucalyptus y mejora moderada","Más volumen sobre una base mayor","Más actividad por paciente sin nuevas compras","Normalización y límites de financiación","Una base más madura frena el ritmo"],
+ bull:["Integración y fuerte recuperación comercial","Más altas y renovaciones","Mayor actividad por paciente","Escala internacional con financiación","Persistencia de un crecimiento alto"]
+};
+const labels={v:"Crecimiento de ventas",m:"Margen EBIT",x:"Múltiplo EV / FCF"};
+// The first-use gate is independent from these channels of influence.
+// A dash is a cross-check, a conclusion or an audit trail, never a fourth driver.
+const influence=[
+ "vm vmx - -",
+ "vm v vm vm vm vm v vm vm vm v m m m -",
+ "vm vmx vm mx m vm v vx vmx vmx vx vx mx vmx v",
+ "vm m vm m vmx mx x",
+ "m vm m x - x x - mx",
+ "vm vm - m - vm x",
+ "vmx vmx vmx v vmx vm vmx vmx",
+ "v vm v vx vm",
+ "vmx vm x x x x vmx - - vmx - vx",
+ "vmx vmx vmx vmx",
+ "vmx vmx vmx vmx",
+ "vmx vmx vmx vx -",
+ "x - - -"
+];
+export const sectionChannels=Object.fromEntries(influence.flatMap((list,i)=>list.split(" ").map((code,j)=>
+ [(i+1)+"."+(j+1),code==="-"?[]:Array.from(code)])));
+const currentMargin=baseline[0]-baseline.slice(1).reduce((a,b)=>a+b,0);
+export function assumptionBridge(m){
+ const inputs=m.c.costs;
+ const rows=lines.map(([label,id,driver],i)=>({label,id,driver,observed:baseline[i],target:inputs[i],
+  points:(inputs[i]-baseline[i])*(i?-1:1)}));
+ const improvement=m.c.margin*100-currentMargin;
+ const ga2025=272.724/2347.637;
+ const stress=m.c.margin+inputs[4]/100-ga2025;
+ const stressTax=Math.max(stress*m.sales,0)*.25;
+ return {rows,improvement,currentMargin,weight:rows[4].points/improvement,ga2025,stress,
+  stressFlow:m.economic+m.sales*stress-m.ebit+m.tax-stressTax,
+  growth:(m.sales/m.c.sales)**(1/5)-1};
+}
+function sourceLink(id,name){
+ return `<a href="${hims(id)}">${id} · ${name}</a>`;
+}
+function routesFor(id){
+ const channels=sectionChannels[id];
+ return channels.length?`<div class="ta-links"><span>Revisar en el modelo</span>${channels.map(code=>
+  `<button type="button" data-channel="${code}">${labels[code]} ↘</button>`).join("")}</div>`:
+  '<p>Este epígrafe sirve de control o recoge el resultado. No se asigna un ajuste automático a las tres hipótesis.</p>';
+}
+function evidence(links){
+ return `<div class="ta-facts"><span>Comprobar en HIMS</span>${links.map(x=>sourceLink(...x)).join("")}</div>`;
+}
+const mathNumber=(v,n)=>fmt(v,n).replaceAll(".","").replace(",", "{,}");
+const equation=tex=>`<div class="ta-math">${renderThesisLatex(tex,true)}</div>`;
+function marginTrace(m,d){
+ const g=d.rows[4];
+ const markers=d.rows.map(row=>`<div class="ta-bridge-line">
+  <div><a href="${hims(row.id)}">${row.label}</a><small>${row.driver}</small></div>
+  <span>${pct(row.observed)}</span><strong>${pct(row.target)}</strong>
+  <div class="ta-delta"><span class="ta-track"><i style="width:${Math.abs(row.points)/Math.max(...d.rows.map(r=>Math.abs(r.points)))*100}%"></i></span>
+   <b>${row.points>0?"+":""}${fmt(row.points)} pp</b></div></div>`).join("");
+ return `<h4>¿Qué tendría que cambiar para ganar ${fmt(m.c.margin*100,0)} por cada 100 de ventas?</h4>
+  <p>En el tercer trimestre de 2026 la empresa perdía ${fmt(-currentMargin)} por cada 100 facturados. Comparamos ese trimestre con el objetivo anual de 2031. Cada barra mide cuánto aporta cada cambio en puntos porcentuales (pp).</p>
+  <div class="ta-bridge">
+   <div class="ta-bridge-line ta-head"><span>% de ventas</span><span>T3 2026</span><span>2031</span><span>Mejora</span></div>
+   ${markers}
+   <div class="ta-bridge-line ta-total"><span>Margen EBIT</span><span>${pct(currentMargin)}</span><span>${pct(100*m.c.margin)}</span><span>+${fmt(d.improvement)} pp</span></div>
+  </div>
+  ${equation(m.c.costs.map(n=>mathNumber(n,Number.isInteger(n)?0:1)).join("-")+"="+mathNumber(100*m.c.margin,0)+String.raw`\,\%`)}
+  <p><b>La condición más exigente.</b> Administración aporta ${pct(100*d.weight)} de la mejora. ${m.key==="base"?`El gasto anual tendría que pasar de 440,19 M USD en los últimos doce meses, excluida la contingencia legal específica, a solo ${amount(m.sales*g.target/100)} USD mientras las ventas se duplican. Algunas amortizaciones y pagos de integración vencen, pero falta demostrar cuánto gasto desaparece.`:`El presupuesto implícito de administración es ${amount(m.sales*g.target/100)} USD. Contrástalo con la evolución de la plantilla, la remuneración en acciones y los costes de integración.`}</p>
+  <p class="ta-test"><b>Si administración mantiene el peso de 2025 (${pct(d.ga2025*100)})</b>, el margen queda en ${pct(100*d.stress)} y el flujo libre económico pasa de ${amount(m.economic)} a ${amount(d.stressFlow)} USD, con el resto constante y recalculando el impuesto. Es una sensibilidad aislada.</p>
+  ${evidence([["5.1","Cuenta de resultados"],["5.3","Costes"],["9.1","Supuestos"],["11.3","Alertas"]])}`;
+}
+function salesTrace(m,d){
+ const {c}=m;
+ const reported=revenueQ3/598.976-1,without=(revenueQ3-135)/598.976-1;
+ return `<h4>De las ventas publicadas al ritmo de crecimiento</h4>
+  <p><b>Punto de partida.</b> La guía de 2026 abarca 3.130–3.150 M USD. Tomamos ${amount(c.sales)} USD, ${({bear:"el extremo inferior",base:"el punto medio",bull:"el extremo superior"})[m.key]}. En el tercer trimestre las ventas crecieron un ${pct(100*reported)}. Al restar solo los 135 M USD aproximados de Eucalyptus que estimó la dirección, queda un ${pct(100*without)}. Otras adquisiciones y las divisas impiden llamarlo crecimiento orgánico.</p>
+  <div class="ta-trend">${c.growth.map((g,i)=>`<div><span>${2027+i}</span><b>+${fmt(g*100,0)} %</b>
+    <div class="ta-track"><i style="width:${g/.28*100}%"></i></div><strong>${amount(m.path[i+1])} USD</strong><small>${paths[m.key][i]}</small></div>`).join("")}</div>
+  <p><b>Decisión del analista.</b> El ritmo se modera al desaparecer el efecto de incorporar negocios completos. Hace falta contrastar altas, renovaciones e ingresos por paciente a perímetro comparable. Las tasas anuales son supuestos y la guía de la empresa solo cubre 2026.${m.key==="bull"?" El arranque alcista exige superar también el máximo de la guía trimestral en 3,31 M USD.":""}</p>
+  ${equation(String.raw`V_t=V_{t-1}\,(1+g_t)`)}
+  <p class="ta-test"><b>Comprobación.</b> Desde el punto de partida hasta ${amount(m.sales)} USD, el crecimiento anual compuesto equivale al ${pct(100*d.growth)}. Si los ingresos adquiridos ocultan debilidad local, revisar el primer salto y la desaceleración de los años siguientes.</p>
+  ${evidence([["3.7","Mercado accesible"],["8.1","Demanda"],["8.2","Adquisiciones"],["9.1","Senda anual"],["9.2","Proyección"]])}`;
+}
+function multipleTrace(m){
+ const {c}=m;
+ const delta=m.key==="base"?"media":m.key==="bear"?"media menos una desviación":"media más una desviación";
+ return `<h4>¿Cuánto del múltiplo histórico se puede defender?</h4>
+  <div class="ta-rule">
+   <div><small>Historia · ${delta}</small><strong>${times(c.anchor)}</strong><p>Solo 2024 (${times(observed[0])}) y 2025 (${times(observed[1])}) ofrecen ratios válidas. Media de ${times(mean)} y desviación muestral de ${times(sd)}.</p></div>
+   <div><small>Juicio · persistencia</small><strong>${pct(c.persistence*100)}</strong><p>Las ventas crecían cerca del 69 % y del 59 % en esos ejercicios. En 2031 proyectamos ${pct(c.growth.at(-1)*100)}. ${m.key==="base"?"Conservamos la mitad por la maduración y la incertidumbre de los márgenes.":m.key==="bull"?"La hipótesis favorable conserva tres cuartas partes antes del límite.":"El menor crecimiento lleva a conservar algo más de un tercio."}</p></div>
+   <div><small>Cálculo · caja disponible</small><strong>${pct(m.realization*100)}</strong><p>De ${amount(m.flow)} USD de flujo normalizado, ${amount(m.expansion)} USD se destinan a crecer. Quedan ${amount(m.economic)} USD de flujo económico.</p></div>
+  </div>
+  ${equation(mathNumber(c.anchor,4)+String.raw`\times `+mathNumber(c.persistence,2)+String.raw`\times `+mathNumber(m.realization,6)+String.raw`\simeq `+mathNumber(m.raw,4)+String.raw`\times`)}
+  <p><b>Se aplica ${times(m.multiple)}.</b> ${m.raw>m.multiple?"El caso alcista queda limitado al múltiplo central para evitar premiar dos veces el éxito operativo.":"El ajuste de caja ya descuenta la inversión de crecimiento. Aplicar este múltiplo al flujo económico volvería a restarla."} Dos observaciones positivas son insuficientes para estimar la persistencia estadísticamente. El descuento de flujos se contrasta por separado.</p>
+  <p class="ta-test"><b>Cuánto pesa el criterio.</b> ${[.4,.5,.6].map(f=>`Con ${fmt(f*100,0)} % saldrían ${times(c.anchor*f*m.realization)}`).join(" · ")}. Estos ejemplos varían solo la persistencia antes del límite. El escenario seleccionado sigue intacto.</p>
+  ${evidence([["4.5","Ventaja competitiva"],["5.6","Reinversión"],["9.4","Historia"],["9.6","Contraste DCF"],["10.3","Justificación"]])}`;
+}
+function traceMarkup(){
+ return `<section class="ta-assumptions" aria-label="Cómo se eligen las hipótesis">
+  <h4>De la evidencia a las hipótesis</h4>
+  <div class="ta-choices">${Object.entries(labels).map(([id,label])=>`<button type="button" data-assumption="${id}" aria-controls="ta-reason"><span>${label}</span><strong></strong><small>${{v:"Tasa anual · 2026–2031",m:"Estructura de costes · 2031",x:"Por cada dólar de flujo · 2031"}[id]}</small></button>`).join("")}</div>
+  <div id="ta-reason"></div>
+ </section>`;
+}
+function showTrace(chart,m,key){
+ const d=assumptionBridge(m);
+ const values={v:pct(d.growth*100),m:pct(m.c.margin*100),x:times(m.multiple)};
+ for(const btn of chart.querySelectorAll("[data-assumption]")){
+  btn.setAttribute("aria-pressed",String(btn.dataset.assumption===key));
+  btn.querySelector("strong").textContent=values[btn.dataset.assumption];
+ }
+ chart.querySelector("#ta-reason").innerHTML=({v:salesTrace,m:marginTrace,x:multipleTrace})[key](m,d);
+}
+
+
 function valuationStage(state,impact){
  const m=thesisScenario(state.key,state.rate);
  return `<div class="ta-tools"><div><h3>${gates[2].title}</h3>
@@ -247,6 +378,7 @@ function valuationStage(state,impact){
    <label>Retorno exigido<select id="ta-rate">${[10,12,15,20].map(v=>`<option value="${v}" ${state.rate===v?"selected":""}>${v} %</option>`).join("")}</select></label>
   </div>
   <div class="ta-case-summary" aria-live="polite"></div>
+  ${traceMarkup()}
   <div class="ta-reading">
    <span>Selecciona una cifra para ver el cálculo sin redondeos intermedios.</span>
    <span>M indica millones de USD o de acciones.</span>
@@ -362,7 +494,7 @@ function draw(plot,model,selected,trace){
 
 export function mountThesisAlgorithm(root,impact){
  const chart=root.querySelector("#algoritmo");
- const state={key:"base",rate:15,node:"exit",gate:2};
+ const state={key:"base",rate:15,node:"exit",gate:2,why:"m"};
  const stage=chart.querySelector("#ta-stage");
  let model=thesisScenario();
  const plot=()=>chart.querySelector(".ta-plot");
@@ -383,18 +515,20 @@ export function mountThesisAlgorithm(root,impact){
   let where="G0"+(gate+1)+" · "+gates[gate].name;
   if(gate===2){
    state.node=target;
+   state.why=sectionChannels[id][0]||state.why;
    where+=" · "+nodes(model)[target].label;
    update();
   }
   note.hidden=false;
   note.innerHTML=`<div><strong>${id} · ${enc(title)}</strong>
    <span>${where}</span></div>
-   <p>${enc(effect)} <a href="#epigrafe-${id.replace(".","-")}" data-section-link="${id}">Ver el epígrafe</a></p>`;
+   <p>${enc(effect)} <a href="#epigrafe-${id.replace(".","-")}" data-section-link="${id}">Ver el epígrafe</a></p>${routesFor(id)}`;
  }
  const observer=new ResizeObserver(repaint);
  function update(){
   if(!plot())return;
   model=thesisScenario(state.key,state.rate);
+  showTrace(chart,model,state.why);
   const items=nodes(model);
   for(const b of chart.querySelectorAll("[data-case]"))b.setAttribute("aria-pressed",String(b.dataset.case===state.key));
   for(const b of chart.querySelectorAll("[data-node]")){
@@ -431,6 +565,18 @@ export function mountThesisAlgorithm(root,impact){
   const button=event.target.closest("button,a");
   if(!button)return;
   const {gate,next,node,case:scenario,close,sectionLink}=button.dataset;
+  const {channel,assumption}=button.dataset;
+  if(channel||assumption){
+   state.why=channel||assumption;
+   state.node=state.why==="x"?"multiple":"profit";
+   changeGate(2);
+   update();
+   if(channel){
+    chart.querySelector('[data-assumption="'+channel+'"]').focus({preventScroll:true});
+    chart.querySelector(".ta-assumptions").scrollIntoView({block:"start"});
+   }
+   return;
+  }
   if(gate!==undefined||node||next!==undefined)clearRoute();
   if(gate!==undefined){changeGate(+gate);repaint()}
   if(next!==undefined){

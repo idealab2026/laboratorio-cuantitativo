@@ -134,15 +134,23 @@ def delivery(root, dist, catalogue, index):
         for key,label in labels.items()
     ) + '<a href="../../index.html?view=method#valoracion">Cómo se calcula</a> '
     insertion = controls.encode("utf-8")
-    article.write_bytes(content.replace(marker, marker + insertion, 1))
+    # Screen reader and commentary are versioned separately from the reviewed edition.
+    reader = {ext: digest(root / ("src/thesis-reader." + ext)) for ext in ("css", "mjs")}
+    enhancement = (f'<link rel="stylesheet" href="../../src/thesis-reader.css?v={reader["css"][:12]}">'
+                   f'<script type="module" src="../../src/thesis-reader.mjs?v={reader["mjs"][:12]}"></script>').encode()
+    cover = b'<header class="review-cover">'
+    require(content.count(cover) == 1, "Missing reviewed cover")
+    article.write_bytes(content.replace(marker, marker + insertion, 1).replace(cover, enhancement + cover, 1))
     served = article.read_bytes()
-    require(served.count(insertion) == 1 and served.replace(insertion, b"", 1) == content
+    require(served.count(insertion) == served.count(enhancement) == 1
+            and served.replace(insertion, b"", 1).replace(enhancement, b"", 1) == content
             and hashlib.sha256(content).hexdigest() == index["files"]["index.html"]["sha256"],
             "Delivery altered the reviewed article")
     return {"pdf": urls["pdf"], "xlsx": urls["xlsx"], "xlsx_sha256": files["xlsx"]["sha256"],
             "html_sha256": digest(article), "reviewed_html_sha256": digest(root / EDITION / "index.html"),
             "navigation_sha256": hashlib.sha256(insertion).hexdigest(),
-            "delivery_change": "Only screen navigation was added to the sealed HTML. Drive controls access."}
+            "reader_sha256": reader,
+            "delivery_change": "Screen navigation, two-column layout and a PESTEL reading guide. The underlying reviewed document and private PDF remain intact."}
 
 
 
