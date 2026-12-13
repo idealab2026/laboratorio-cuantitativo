@@ -1,4 +1,5 @@
 import test from "node:test";
+import {runInNewContext} from "node:vm";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {createHash} from "node:crypto";
@@ -6,6 +7,23 @@ import {review94,renderCashReview,series94,exit94} from "../src/thesis-cash.mjs"
 import {THESIS_FRAMEWORK,THESIS_DOWNLOADS} from "../src/thesis-report.mjs";
 const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
 const check=(actual,expected)=>assert.ok(Number.isFinite(actual)&&Math.abs(actual-expected)<1e-5,String(actual)+" != "+expected);
+test("Finishing a delayed SEC load refreshes the catalogue and leaves a thesis reader mounted",async()=>{
+ const source=read("src/site.mjs");
+ const loader=source.slice(source.indexOf("async function loadSecFilings()"),source.indexOf("async function loadOfficialYield()"));
+ for(const view of ["thesis","theses"])for(const ok of [true,false]){
+  let count=0,finish;
+  const state={data:{},view};
+  const loading=runInNewContext(loader+"\nloadSecFilings()",{
+   state,render:()=>count++,verifySecFilings:()=>({status:"verified_filings"}),
+   fetch:()=>new Promise(resolve=>{finish=()=>resolve({ok,json:async()=>({})})})
+  });
+  assert.equal(count,0);
+  finish();
+  await loading;
+  assert.equal(state.secStatus,ok?"ok":"unavailable");
+  assert.equal(count,view==="theses"?1:0);
+ }
+});
 const ids=["sales_cash_ltm","cash_multiple_ltm","cash_price_divergence","cash_market_history","cash_exit_sensitivity"];
 
 test("9.4 · independent reviews identify the delivered data, HTML, and private files",()=>{
