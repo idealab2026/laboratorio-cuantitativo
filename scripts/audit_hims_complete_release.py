@@ -114,6 +114,12 @@ def reviewed_print(root):
         require({item["id"] for item in coverage[group]} == set(receipt[group])
                 and all(1 <= n <= expected["pages"] for n in receipt[group].values()),
                 "Unverified print locations for " + group)
+    supplements = {"sales_cash_ltm","cash_multiple_ltm","cash_price_divergence",
+                   "cash_market_history","cash_exit_sensitivity","archive"}
+    require(set(receipt.get("supplement", {})) == supplements
+            and all(1 <= n <= expected["pages"] for n in receipt["supplement"].values())
+            and receipt["supplement"]["archive"] > max(receipt["subsections"].values()),
+            "Missing cash analysis or final source appendix")
     return receipt
 
 
@@ -193,10 +199,12 @@ def delivery(root, dist, catalogue, index):
                    f'<script type="module" src="../../src/thesis-reader.mjs?v={reader["mjs"][:12]}"></script>').encode()
     cover = b'<header class="review-cover">'
     require(content.count(cover) == 1, "Missing reviewed cover")
-    article.write_bytes(content.replace(marker, marker + insertion, 1).replace(cover, enhancement + cover, 1))
+    from build_thesis_pdfs import standalone_html
+    expanded = standalone_html(root,content.decode("utf8")).encode("utf8")
+    article.write_bytes(expanded.replace(marker, marker + insertion, 1).replace(cover, enhancement + cover, 1))
     served = article.read_bytes()
     require(served.count(insertion) == served.count(enhancement) == 1
-            and served.replace(insertion, b"", 1).replace(enhancement, b"", 1) == content
+            and served.replace(insertion, b"", 1).replace(enhancement, b"", 1) == expanded
             and hashlib.sha256(content).hexdigest() == index["files"]["index.html"]["sha256"],
             "Delivery altered the reviewed article")
     return {"pdf": urls["pdf"], "xlsx": urls["xlsx"], "xlsx_sha256": files["xlsx"]["sha256"],
@@ -299,7 +307,22 @@ def validate(root, catalogue):
             subsection += 1
             require(line.startswith(f"### {chapter}.{subsection}. "), "HIMS subsection numbering is out of order")
     framework_source = re.sub(r"(?m)^(### )\d+\.\d+\. ", r"\1", source)
-    audit = Audit(root)
+    class SealedMasterAudit(Audit):
+        @staticmethod
+        def framework():
+            # The signed master is audited against its exact frozen catalogue.
+            # The new, separately reviewed supplement travels with every delivery.
+            from audit_thesis_standard import load_thesis_framework
+            base = load_thesis_framework()
+            base["version"] = "2026-12-11.1"
+            for group in ("charts","tables"):
+                base[group] = [row for row in base[group] if row[0] not in
+                               ('sales_cash_ltm', 'cash_multiple_ltm', 'cash_price_divergence', 'cash_market_history', 'cash_exit_sensitivity')]
+            require(hashlib.sha256(json.dumps(base,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+                    == "c8897ecb9ffc72d28c499159e3f212057538ad76977787809cd960bf520557ed",
+                    "The historical HIMS framework has changed")
+            return base
+    audit = SealedMasterAudit(root)
     audit.framework_content("HIMS", {
         "source_text": framework_source, "section_layout": review.get("section_layout"),
         "framework_version": index["header"]["framework_version"],
@@ -356,7 +379,13 @@ def package(root, dist):
         shutil.copyfile(src, dst)
         require(digest(dst) == index["files"][name]["sha256"], "Packaged HIMS checksum mismatch")
     printed = reviewed_print(root)
-    public = dict(review, print_review=printed, released_artifact={
+    delta = json_file(root / "docs/THESIS_94_REVIEWS.json")["reports"]["HIMS"]
+    require(delta["locations"] == printed["supplement"]
+            and delta["independent_review_sha256"] == printed["independent_review_sha256"]
+            and delta["pdf_sha256"] == printed["pdf"]["sha256"]
+            and delta["xlsx_sha256"] == download_inventory(root)["HIMS"]["xlsx"]["sha256"],
+            "G05 bindings for the HIMS cash extension changed")
+    public = dict(review, print_review=printed, cash_review=delta, released_artifact={
         "publication_status": "five_independent_gates",
         "html": URL + "/index.html",
         **delivery(root, dist, catalogue, index),

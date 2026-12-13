@@ -742,6 +742,10 @@ def report_pdf(record, extra, target, financial=None, document_groups=None):
     para("Estado documental · "+" · ".join(filter(None,[status,version])),"small")
     if not approved and not provisional:
         para("El informe íntegro no está disponible en la edición pública. Esta tesis recoge únicamente la evidencia publicada y las preguntas abiertas.","small")
+    heading("Conclusión de inversión")
+    if not emit_integrated("conclusion"):
+        para(editorial.get("conclusion") or "La investigación sigue abierta. El archivo público no aporta una conclusión definitiva para este emisor.")
+    para("Estado registrado · "+str(record.get("thesisStatus") or "Pendiente"),"small")
     if document_groups is not None:
         para("Documentación oficial archivada","minor")
         para("Los enlaces corresponden al inventario de la tabla de seguimiento. El acceso depende de tus permisos de Drive.","small")
@@ -755,13 +759,49 @@ def report_pdf(record, extra, target, financial=None, document_groups=None):
             for item in documents:
                 href="https://drive.google.com/file/d/"+item["drive_id"]+"/view"
                 story.append(Paragraph('<link href="'+escape(href,quote=True)+'" color="#18466b"><u>'+escape(item["title"])+'</u></link>',s["small"]))
-    heading("Conclusión de inversión")
-    if not emit_integrated("conclusion"):
-        para(editorial.get("conclusion") or "La investigación sigue abierta. El archivo público no aporta una conclusión definitiva para este emisor.")
-    para("Estado registrado · "+str(record.get("thesisStatus") or "Pendiente"),"small")
     target.parent.mkdir(parents=True,exist_ok=True)
     doc.build(story,onFirstPage=footer,onLaterPages=footer)
     if target.stat().st_size<2000:raise RuntimeError("PDF vacío o inválido: "+str(target))
+
+
+def standalone_parts(root):
+    """Reuse the public catalogue and delta without editing the sealed article."""
+    import subprocess
+    js = """
+import {readFileSync} from "node:fs";
+import {renderThesisDocumentArchive, verifyOfficialThesisDocuments} from "./src/public-theses.mjs";
+import {renderCashReview,archive94} from "./src/thesis-cash.mjs";
+const cat=JSON.parse(readFileSync("data/public-theses.json","utf8"));
+const all=verifyOfficialThesisDocuments(cat.official_documents,new Set(cat.records.map(r=>r.ticker)),cat.official_document_types);
+const archive=renderThesisDocumentArchive("HIMS",all.get("HIMS"));
+console.log(JSON.stringify([archive,renderCashReview("HIMS",true),archive94("HIMS",archive)]));
+"""
+    docs, delta, screen = json.loads(subprocess.run(["node","--input-type=module","-e",js],cwd=root,
+                                           capture_output=True,text=True,check=True).stdout)
+    if not docs or not delta:
+        raise ValueError("Missing HIMS archive or cash analysis")
+    return docs, delta, screen
+
+
+def standalone_html(root, markup, printing=False):
+    docs, delta, screen = standalone_parts(root)
+    anchor = '<section id="sub-9-4"><h3>9.4. Análisis histórico de múltiplos</h3>'
+    end = '</section></section><script>'
+    if any(markup.count(tag)!=1 for tag in [anchor,'</header>',end]):
+        raise ValueError("Sealed HIMS insertion point changed")
+    if printing:
+        appendix = '<div class="m94-appendix"><h2>Fuentes · Archivo documental del apartado 12</h2>'+docs+'</div>'
+        result = markup.replace(end, end.replace('<script>',appendix+'<script>'))
+        result = result.replace(anchor,anchor+delta)
+        return re.sub(r'<details(?=[ >])','<details open',result)
+    docs = screen
+    result = markup.replace('</header>','</header>'+docs).replace(anchor,anchor+delta)
+    if result.replace(docs,'',1).replace(delta,'',1)!=markup:
+        raise ValueError("Analytical supplement changed the sealed HIMS article")
+    return result
+
+
+
 
 
 def reader_print_html(root, markup):
@@ -777,6 +817,10 @@ def reader_print_html(root, markup):
         raise ValueError("Unsafe closing tag in the inline thesis reader")
     if markup.count('<html lang="es"') != 1 or markup.count("</html>") != 1:
         raise ValueError("Unexpected thesis print root")
+    if '<header class="review-cover">' in markup:
+        # Keep screen-only swipe hints out of the signed print source.
+        css = css.partition("/* Screen only · touch navigation */")[0]
+        markup = standalone_html(root, markup, printing=True)
     markup = markup.replace('<html lang="es"', '<html lang="es" data-midas-print', 1)
     # The generic article already bundles the website styles. Append the
     # reader last so the same rules take precedence in either print path.
@@ -843,7 +887,7 @@ const financial = verifyFinancialSankeys(load(financialPath),keys);
 const docs = verifyOfficialThesisDocuments(catalog.official_documents,keys,catalog.official_document_types);
 const record = catalog.records.find(r=>r.ticker===ticker);
 if (!record || !reports.get(ticker)) throw Error("No validated web report");
-const article = renderThesisReport(record,reports.get(ticker),financial.get(ticker)||null,null,docs.get(ticker)||[]);
+const article = renderThesisReport(record,reports.get(ticker),financial.get(ticker)||null,null,docs.get(ticker)||[],true);
 if (!article.includes('data-thesis="'+ticker+'"')) throw Error("Wrong web article");
 for (const section of ["summary","business","competition","financial","management","drivers","valuation","calculations","risks","monitoring","conclusion"])
   if (!article.includes('id="report-'+section+'"')) throw Error("Incomplete web article: "+section);
@@ -884,11 +928,15 @@ const printCss = "@page {size:A4;margin:16mm 13mm 16mm} @media print {"+
 ".thesis-report .thesis-report-documents{break-inside:auto!important;page-break-inside:auto!important;}"+
 ".thesis-report .thesis-report-nav,.thesis-report .thesis-report-actions{display:none!important;}"+
 ".thesis-report .thesis-report-kpis{grid-template-columns:repeat(2,minmax(0,1fr));}"+
+".thesis-report .m94#cash-94>figure.m94-fig#cash_price_divergence{break-before:auto;}"+
 ".thesis-report[data-thesis='HIMS'] #report-summary{break-before:page;page-break-before:always;}"+
 ".thesis-report[data-thesis='HIMS'] .thesis-report-kpis,.thesis-report[data-thesis='HIMS'] .thesis-stat,.thesis-report[data-thesis='HIMS'] .thesis-report-table{break-inside:avoid!important;page-break-inside:avoid!important;}.thesis-report[data-thesis='HIMS'] .thesis-source-table-wrap,.thesis-report[data-thesis='HIMS'] .thesis-source-semantic-table,.thesis-report[data-thesis='HIMS'] .thesis-source-table{break-inside:auto!important;page-break-inside:auto!important;}"+
 ".thesis-report[data-thesis='HIMS'] thead{break-after:avoid;page-break-after:avoid;}"+
 "}";
-const expanded = article.replace(/<details\b([^>]*)>/g,(tag,attrs)=>/\bopen(?:\s|=|$)/.test(attrs)?tag:"<details open"+attrs+">");
+const archive = article.match(/<details class="thesis-report-documents"[\s\S]*?<\/details>/)?.[0];
+if(!archive)throw Error("Missing source archive");
+const printArticle=article.replace(archive,"").replace(/<\/article>$/,'<div class="m94-appendix"><h2>Fuentes · Archivo documental del apartado 12</h2>'+archive+'</div></article>');
+const expanded = printArticle.replace(/<details\b([^>]*)>/g,(tag,attrs)=>/\bopen(?:\s|=|$)/.test(attrs)?tag:"<details open"+attrs+">");
 process.stdout.write('<!doctype html><html lang="es"><head><meta charset="utf-8"><title>MIDAS - '+ticker+'</title><style>'+css+"\n"+printCss+'</style></head><body class="midas-thesis-mode"><main class="shell" id="app">'+expanded+'</main></body></html>');
 """
     args = [str(root), ticker, str(Path(theses_path).resolve()), str(Path(reports_path).resolve()),
@@ -1032,7 +1080,7 @@ def mirror_web_report(ticker, theses_path, reports_path, provisional_path, finan
 
 def uses_web_mirror(ticker, report=None):
     """Existing mirrored reports and migrated current-framework reports share the web renderer."""
-    return ticker in {"ADBE", "HIMS"} or (report or {}).get("framework_version") is not None
+    return ticker in {"ADBE", "HIMS", "MSFT", "META", "CAT", "PLTR", "SYM", "NAUT"} or (report or {}).get("framework_version") is not None
 
 
 def main():

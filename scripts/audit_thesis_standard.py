@@ -132,6 +132,8 @@ def _nonempty(value: Any) -> bool:
 
 
 class Audit:
+    framework = staticmethod(load_thesis_framework)
+
     def __init__(self, root: Path):
         self.root = root.resolve()
         self.errors: list[str] = []
@@ -335,7 +337,7 @@ class Audit:
 
     def framework_content(self, ticker: str, report: dict[str, Any]) -> None:
         """Check exact current chapter anchors and subsection titles in the report itself."""
-        framework = load_thesis_framework()
+        framework = self.framework()
         if report.get("framework_version") != framework["version"]:
             self.fail(ticker, "G05: report does not declare the current framework_version")
             return
@@ -360,10 +362,16 @@ class Audit:
 
     def framework_coverage(self, ticker: str, coverage: Any) -> None:
         """Check the G05 declaration; the independent reviewer verifies the actual renders."""
-        framework = load_thesis_framework()
+        framework = self.framework()
         if not isinstance(coverage, dict) or coverage.get("version") != framework["version"]:
             self.fail(ticker, "G05: missing or mismatched framework_coverage version")
             return
+        if any(row[0] == "cash_exit_sensitivity" for row in framework["tables"]):
+            checks = coverage.get("cash_review")
+            if not isinstance(checks, dict) or not all(_nonempty(checks.get(k)) for k in ('timing', 'reconciliation', 'sample', 'divergence', 'terminal_choice', 'countercase', 'double_count', 'delivery')):
+                self.fail(ticker, "G03/G04/G05: missing cash decision evidence for 9.4")
+            elif checks.get("sensitivity_refs") != ['selected', 'current', 'median', 'mean', 'peers', 'down20', 'up20']:
+                self.fail(ticker, "G05: incomplete sensitivity references for 9.4")
         if coverage.get("sections") != [section[0] for section in framework["sections"]]:
             self.fail(ticker, "G05: required thesis chapters absent or out of order")
         if coverage.get("subsections") != framework["subsections"]:

@@ -120,6 +120,7 @@ jobs:
           node --check src/thesis-insights.mjs
           node --check src/thesis-latex.mjs
           node --check src/thesis-reader.mjs
+          node --check src/thesis-cash.mjs
           node --check src/thesis-algorithm.mjs
           node --check src/financial-sankey.mjs
       - name: Install exact research-only LightGBM runtime
@@ -195,7 +196,7 @@ jobs:
           mkdir -p dist/src dist/data dist/midas-ai/vendor
           cp index.html research.html private-paper.html private-theses.html styles.css logo.svg favicon.svg dist/
           cp src/original-paper.mjs src/site.mjs src/live-session.mjs src/glossary.mjs src/algorithm-detail.mjs src/operations-audit.mjs src/operation-lots.mjs src/metrics.mjs src/learning.mjs src/learning-view.mjs src/paper-methods.mjs src/paper-ledger.mjs src/competition-roster.mjs src/paper-feed.mjs src/private-paper.mjs src/private-paper-view.mjs src/private-theses.mjs src/private-theses-view.mjs src/public-theses.mjs src/thesis-report.mjs src/thesis-report.css src/thesis-insights.mjs src/thesis-source-structure.mjs src/thesis-historical-figures.mjs src/financial-sankey.mjs src/financial-sankey.css src/thesis-latex.mjs dist/src/
-          cp src/thesis-algorithm.mjs src/thesis-algorithm.css src/thesis-reader.css src/thesis-reader.mjs dist/src/
+          cp src/thesis-cash.mjs src/thesis-algorithm.mjs src/thesis-algorithm.css src/thesis-reader.css src/thesis-reader.mjs dist/src/
           mkdir -p dist/src/vendor
           cp src/vendor/katex-0.19.1.mjs src/vendor/katex-LICENSE.txt dist/src/vendor/
           cp src/assistant-launcher.mjs dist/src/
@@ -216,7 +217,7 @@ jobs:
           python3 scripts/build_thesis_pdfs.py --historical-hims-preview --theses dist/data/public-theses.json --reports dist/data/thesis-reports.json --provisional dist/data/provisional-thesis-reports.json --financial dist/data/financial-sankeys.json --output dist/reports
           test -s dist/src/thesis-reader.css
           test -s dist/src/thesis-reader.mjs
-          test "$(find dist -type f | wc -l)" -eq 99
+          test "$(find dist -type f | wc -l)" -eq 100
       - name: Validate and package the exact owner-authorized HIMS edition
         env:
           IDEALAB_PUBLIC_DENY_TERMS_JSON: ${{ secrets.IDEALAB_PUBLIC_DENY_TERMS_JSON }}
@@ -232,7 +233,7 @@ jobs:
           PY
           python3 research/hims/2026-12-08/audit_rendered_charts.py
           python3 scripts/audit_hims_owner_release.py --package dist
-          test "$(find dist -type f | wc -l)" -eq 103
+          test "$(find dist -type f | wc -l)" -eq 104
       - name: Validate the generated operations audit with the actual browser reader
         run: |
           node --input-type=module <<'NODE'
@@ -299,12 +300,12 @@ jobs:
           python3 scripts/refresh_ecb.py --output dist/data/official-fx.json
           python3 scripts/refresh_ecb.py --validate dist/data/official-fx.json
           python3 -c "import json,sys;sys.path.insert(0,'scripts');from advance_fx import verify_ledger;verify_ledger(json.load(open('dist/data/fx-forecast-ledger.json',encoding='utf8')))"
-          test "$(find dist -type f | wc -l)" -eq 104
+          test "$(find dist -type f | wc -l)" -eq 105
       - name: Acquire independently checked ECB euro area AAA ten-year model yield
         run: |
           python3 scripts/refresh_ecb_yield.py --out dist/data/official-eur-yield.json
           python3 scripts/refresh_ecb_yield.py --validate dist/data/official-eur-yield.json
-          test "$(find dist -type f | wc -l)" -eq 105
+          test "$(find dist -type f | wc -l)" -eq 106
       - name: Install independently reviewed HIMS edition
         env:
           IDEALAB_PUBLIC_DENY_TERMS_JSON: ${{ secrets.IDEALAB_PUBLIC_DENY_TERMS_JSON }}
