@@ -477,12 +477,8 @@ body.midas-thesis-mode #app{margin-top:26px}
 .thesis-report-actions{flex-wrap:wrap}
 .valuation-guide{scroll-margin-top:96px}
 .valuation-guide p,.framework-impact{line-height:1.6;overflow-wrap:break-word}
-.valuation-steps,.valuation-bridge,#val-results,.valuation-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:16px}
-.valuation-steps{list-style:none;padding:0;margin:24px 0}
-.valuation-steps li{border-top:2px solid #aa8544;padding:12px 0}
-.valuation-steps span,.valuation-steps strong{display:block;color:var(--navy)}
-.valuation-steps span{font-size:.72rem;letter-spacing:.1em;color:#84601c;font-weight:800;margin-bottom:7px}
-.valuation-steps p,.valuation-bridge p,.valuation-example p,.valuation-detail p{font-size:.9rem;margin:.5em 0}
+.valuation-bridge,#val-results,.valuation-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:16px}
+.valuation-bridge p,.valuation-example p,.valuation-detail p{font-size:.9rem;margin:.5em 0}
 .valuation-bridge{grid-template-columns:repeat(auto-fit,minmax(min(100%,335px),1fr));gap:clamp(16px,4vw,48px)}
 .valuation-guide h3{line-height:1.25;color:var(--navy);margin:0 0 .65em}
 .valuation-example{margin:24px 0 18px;padding:clamp(15px,3vw,30px);background:#eff4f9;color:#203e58;border:1px solid #cddbe7;border-radius:10px}
@@ -502,12 +498,11 @@ body.midas-thesis-mode #app{margin-top:26px}
 .framework-impact{display:block;font-size:.86rem;color:#354c65;margin-top:5px}
 .framework-impact b{color:#115950;font-weight:700;padding-right:.6em}
 #method-thesis-framework [hidden]{display:none!important}
-@media(max-width:700px){.valuation-search{grid-template-columns:1fr}#valuation-count{padding:0}.valuation-steps{grid-template-columns:1fr;gap:0}.valuation-steps li{padding-bottom:7px}.valuation-steps strong,.valuation-steps span{display:inline;margin-right:8px}}
+@media(max-width:700px){.valuation-search{grid-template-columns:1fr}#valuation-count{padding:0}}
 @media print{.valuation-controls,.thesis-report-actions{display:none!important}}
 .valuation-math{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,355px),1fr));gap:20px;margin-top:22px}
 .valuation-math>div{border-top:1px solid var(--line);padding-top:14px;min-width:0}
 .valuation-math dt{font-weight:700;color:var(--navy)}
 .valuation-math dd{margin:0}
 .valuation-math .thesis-math-scroll{margin:9px 0;background:#eff4f9;color:#102e4c;overflow-x:auto;padding:16px 10px;font-size:1.04rem}
-.valuation-guide .valuation-steps span{font-variant-numeric:lining-nums}
 @media(max-width:700px){.valuation-guide{scroll-margin-top:145px}}

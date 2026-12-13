@@ -1,3 +1,6 @@
+import {renderThesisAlgorithm,mountThesisAlgorithm,valuationExample} from "./thesis-algorithm.mjs?v=2eddfb178ea2";
+export {valuationExample};
+export const mountThesisMethod=root=>mountThesisAlgorithm(root,THESIS_IMPACT);
 import {renderThesisLatex} from "./thesis-latex.mjs?v=8409af78cfed";
 import {renderThesisDocumentArchive,valuationHorizonYears,isValuationUnderReview} from "./public-theses.mjs?v=abb588e74ed9";
 import {renderCanonicalSource,renderExplanatoryCharts,renderFocusList} from "./thesis-insights.mjs?v=47da9562bffb";
@@ -1801,14 +1804,6 @@ export function renderThesisDownloads(ticker) {
    '<a class="thesis-report-back" href="./index.html?view=method#valoracion">Cómo se calcula</a>';
 }
 
-export function valuationExample(flowChange=0,multiple=16.996234940326097,required=15){
- const flow=304.81304466944005*(1+flowChange/100);
- const enterprise=flow*multiple;
- const equity=enterprise-1162.923070531443+39.28064865;
- const exit=equity/294.72513129473253;
- const years=1853/365.25;
- return {flow,enterprise,exit,cagr:100*((exit/14.87)**(1/years)-1),entry:exit/(1+required/100)**years};
-}
 export function renderValuationReadout(model) {
  const num=(n,d=2)=>n.toLocaleString("es-ES",{minimumFractionDigits:d,maximumFractionDigits:d});
  return [["Flujo normalizado",num(model.flow)+" MUSD"],["Valor del negocio",num(model.enterprise)+" MUSD"],
@@ -1838,24 +1833,16 @@ function valuationMath(){
 
 
 function valuationGuide(){
- const steps=[
-  ["01","Validar los datos","Fijar fecha, moneda, perímetro, acciones y fuentes. Una diferencia sin conciliar limita lo que se puede concluir."],
-  ["02","Explicar el negocio","Convertir clientes, precio, retención y costes en hipótesis sobre ventas, margen y capital necesario. Una ventaja necesita evidencia de duración."],
-  ["03","Valorar por acción","Proyectar cinco ejercicios en tres escenarios. Contrastar la caja disponible con el crecimiento, financiar déficits y valorar los derechos del accionista."],
-  ["04","Intentar refutar","Estresar margen, reinversión, financiación y dilución. Distinguir una caída con continuidad de una liquidación. Identificar cuándo deja de sostenerse la tesis."],
-  ["05","Verificar y seguir","Un revisor independiente comprueba la evidencia y la entrega. Con cada resultado, comparar dato y supuesto, recalcular y explicar el cambio frente al corte anterior."]
- ];
  return '<section id="valoracion" class="midas-method-section valuation-guide" aria-labelledby="valuation-title">'+
-  '<div class="midas-method-intro"><span class="kicker">GUÍA DE VALORACIÓN · MIDAS</span><h2 id="valuation-title">Del negocio al precio por acción</h2>'+
-  '<p>Los epígrafes no reparten puntos. Unos cambian las cifras del modelo. Otros contrastan un supuesto o pueden frenar la inversión. La calidad del negocio y el precio de entrada se evalúan por separado.</p></div>'+
-  '<ol class="valuation-steps">'+steps.map(([n,t,p])=>'<li><span>G'+n+'</span><strong>'+t+'</strong><p>'+p+'</p></li>').join("")+'</ol>'+
+  '<div class="midas-method-intro"><h2 id="valuation-title">De las fuentes al precio por acción</h2></div>'+
+  renderThesisAlgorithm(THESIS_IMPACT,THESIS_FRAMEWORK.sections)+
   '<div class="valuation-bridge"><div><h3>De las ventas al efectivo</h3><p>El volumen y el precio neto determinan las ventas. El margen operativo convierte esas ventas en EBIT. Tras el impuesto operativo se obtiene el NOPAT. Se añaden las amortizaciones y se resta la inversión necesaria y el aumento del circulante.</p>'+
   '<p>Se compara el flujo de mantenimiento con el flujo tras toda la inversión y con la caja operativa menos el gasto de capital. Si crecen las ventas pero el cliente tarda más en pagar, puede quedar menos efectivo. La remuneración en acciones se recoge una sola vez.</p></div>'+
   '<div><h3>Del efectivo a la acción</h3><p>Se aplica al flujo sostenible un múltiplo comparable. El descuento de flujos sirve de contraste, o de método principal si la excepción está justificada. La misma financiación, inversión o dilución no puede descontarse dos veces.</p>'+
   '<p>Al valor del negocio se añade la caja disponible y se restan deuda y otros derechos. El saldo se divide entre las acciones de salida. El precio futuro y los años transcurridos permiten calcular la rentabilidad anual y la entrada máxima para cada retorno exigido.</p></div></div>'+
   valuationMath()+
-  '<section class="valuation-example" aria-labelledby="example-title"><span class="kicker">EJEMPLO INTERACTIVO · HIMS</span><h3 id="example-title">Qué cambia el precio y qué cambia la entrada</h3>'+
-  '<p>En el caso central de HIMS se valoran 304,813 millones de USD de flujo normalizado a 16,9962 veces. Se restan 1.162,923 millones de deuda neta económica, se suman 39,281 millones por opciones y se divide entre 294,725 millones de acciones.</p>'+
+  '<section class="valuation-example" aria-labelledby="example-title"><span class="kicker">HIMS · CASO CENTRAL</span><h3 id="example-title">Sensibilidad del caso central</h3>'+
+  '<p>Esta prueba aislada parte siempre del caso central. Se valoran 304,813 millones de USD de flujo normalizado a 16,9962 veces. Se restan 1.162,923 millones de deuda neta económica, se suman 39,281 millones por opciones y se divide entre 294,725 millones de acciones.</p>'+
   '<div class="valuation-controls"><label>Variación del flujo<select id="val-flow"><option value="-20">−20 %</option><option value="-10">−10 %</option><option value="0" selected>Sin cambio</option><option value="10">+10 %</option><option value="20">+20 %</option></select></label>'+
   '<label>Múltiplo de salida<select id="val-multiple"><option value="14">14 ×</option><option value="16.996234940326097" selected>16,9962 ×</option><option value="20">20 ×</option></select></label>'+
   '<label>Rentabilidad exigida<select id="val-rate"><option value="10">10 %</option><option value="12">12 %</option><option value="15" selected>15 %</option><option value="20">20 %</option></select></label></div>'+
@@ -1902,7 +1889,7 @@ export function renderThesisFramework(){
   const number=(i+1)+"."+(j+1);
   const [title,type,variable,effect]=THESIS_IMPACT[number]??[];
   if(title!==sub)throw Error("Falta revisar el mapa de valoración del epígrafe "+number);
-  return '<li data-impact-type="'+h(type)+'" data-framework-subsection="'+h(s)+'-'+(j+1)+'"><span class="framework-subtitle">'+(i+1)+'.'+(j+1)+'. '+h(sub)+'</span><span class="framework-impact"><b>'+h(type)+' · '+h(variable)+'</b>'+h(effect)+'</span>'+(items?'<ul class="framework-deliverables">'+items+'</ul>':'')+'</li>';
+  return '<li id="epigrafe-'+number.replace(".","-")+'" data-impact-type="'+h(type)+'" data-framework-subsection="'+h(s)+'-'+(j+1)+'"><span class="framework-subtitle">'+(i+1)+'.'+(j+1)+'. '+h(sub)+'</span><span class="framework-impact"><b>'+h(type)+' · '+h(variable)+'</b>'+h(effect)+'</span>'+(items?'<ul class="framework-deliverables">'+items+'</ul>':'')+'</li>';
  }).join("")+'</ol></li>').join("")+'</ol>'+
  '<p class="midas-method-status">Las cifras, columnas y gráficos deben tener fuentes, fechas y unidades verificables. Un dato no publicado se declara N/D y se explica; una entrega ausente no se certifica sin excepción autorizada. Migración: primero HIMS; después, las demás tesis. Historial de actualizaciones al final de la conclusión.</p></section>';
 }

@@ -1,0 +1,84 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {createHash} from "node:crypto";
+import {sectionRoutes,thesisScenario,valuationExample} from "../src/thesis-algorithm.mjs";
+import {THESIS_IMPACT,renderThesisFramework} from "../src/thesis-report.mjs";
+
+const read=path=>readFileSync(new URL("../"+path,import.meta.url),"utf8");
+const report=read("research/hims/framework-2026-12-08.3/edition/evidence/HIMS.md");
+const reviewed=JSON.parse(read("research/hims/framework-2026-12-08.3/edition/EDITION_FILES.json"));
+const close=(actual,expected,tol=1e-8)=>assert.ok(Math.abs(actual-expected)<tol,`${actual} vs ${expected}`);
+const rows=report.split("\n").filter(l=>l.startsWith("| ")).map(l=>l.split("|").slice(1,-1).map(s=>s.trim()));
+const num=x=>Number(x.split(" ")[0].replaceAll(".","").replace(",","."));
+
+test("The three paths reconcile to the independently reviewed price, dates, DCF and entry limits",()=>{
+ const file="evidence/HIMS.md";
+ assert.equal(createHash("sha256").update(report).digest("hex"),reviewed.files[file].sha256);
+ for(const key of ["bear","base","bull"]){
+  const scenario=key[0].toUpperCase()+key.slice(1);
+  const x=thesisScenario(key);
+  const equity=rows.find(r=>r[0]===scenario&&r[1].includes("FCF normalizado")&&r[4].includes("deuda neta económica"));
+  const dcf=rows.find(r=>r[0]===scenario&&r[1]==="31/12/2031 (total)");
+  const entries=rows.find(r=>r[0]===scenario&&r[6]==="14,87"&&r[7]?.includes("%")&&r.length===9);
+  assert.ok(equity&&dcf&&entries,scenario);
+  [x.flow,x.multiple,x.enterprise,x.equity,x.shares,x.exit].forEach((value,i)=>close(value,num(equity[[1,2,3,6,7,8][i]]),.00000051));
+  close(x.exit,reviewed.valuation[key+"Target"]);
+  close(x.cagr,reviewed.valuation[key+"Cagr"]);
+  close(x.c.dcf,num(dcf.at(-1)),.00000051);
+  assert.equal(x.path.length,6);
+  close(x.economic,x.flow-x.expansion);
+  close(x.economic,x.ebit-x.tax+x.c.da-x.sales*x.c.capex-x.stock-x.working);
+  close(x.equity,x.enterprise-x.debt+x.c.proceeds-x.premium);
+  close(x.shares*x.exit,x.equity);
+  for(const [i,rate] of [10,12,15,20].entries()){
+   const alternate=thesisScenario(key,rate);
+   close(alternate.entry,num(entries[2+i]),.00000051);
+   close(alternate.entry*(1+rate/100)**(1853/365.25),x.exit);
+   assert.equal(alternate.exit,x.exit);
+   assert.equal(alternate.cagr,x.cagr);
+  }
+ }
+});
+
+test("The multiple, financing, options and convertible are applied once, with a cap only in the upside case",()=>{
+ const [lo,mid,hi]=["bear","base","bull"].map(k=>thesisScenario(k));
+ assert.equal(lo.c.options,0);
+ assert.equal(mid.premium,0);
+ close(hi.premium,230.314581,.00000051);
+ close(mid.claims,-1162.923070531443+39.28064865);
+ for(const x of [lo,mid])close(x.enterprise,x.c.anchor*x.c.persistence*x.economic);
+ assert.ok(hi.raw>mid.multiple);
+ assert.equal(hi.multiple,mid.multiple);
+ assert.equal(valuationExample().exit,mid.exit);
+ assert.throws(()=>thesisScenario("typo"));
+ assert.throws(()=>thesisScenario("base",0));
+});
+
+test("The map covers each canonical section without adding weights to qualitative controls",()=>{
+ const html=renderThesisFramework();
+ assert.deepEqual(Object.keys(sectionRoutes).sort(),Object.keys(THESIS_IMPACT).sort());
+ assert.equal((html.match(/data-gate="/g)??[]).length,5);
+ assert.equal((html.match(/<optgroup /g)??[]).length,13);
+ for(const [id,target] of Object.entries(sectionRoutes)){
+  assert.ok(html.includes('id="epigrafe-'+id.replace(".","-")+'"'),id);
+  assert.ok(html.includes('<option value="'+id+'">'),id);
+  assert.ok(/^G0[1245]$/.test(target)||html.includes('data-node="'+target+'"'),id+" → "+target);
+ }
+ assert.equal(sectionRoutes["5.7"],"adjustments");
+ assert.equal(sectionRoutes["9.6"],"G04");
+ assert.equal(sectionRoutes["9.9"],"entry");
+ assert.equal(sectionRoutes["12.1"],"G01");
+ assert.equal(sectionRoutes["13.4"],"G05");
+});
+
+test("Pages ships both versioned diagram assets and no new private dependencies",()=>{
+ const build=read(".github/workflows/pages.yml");
+ for(const [asset,parent] of [["src/thesis-algorithm.mjs","src/thesis-report.mjs"],["src/thesis-algorithm.css","index.html"]]){
+  const contents=read(asset);
+  const version=createHash("sha256").update(contents).digest("hex").slice(0,12);
+  assert.ok(read(parent).includes(asset.split("/")[1]+"?v="+version));
+  assert.ok(build.includes(asset));
+  assert.doesNotMatch(contents,/drive\.google\.com|\/Users\/|file:\/\/|fetch\(/);
+ }
+});

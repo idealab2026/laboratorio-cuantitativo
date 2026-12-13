@@ -833,7 +833,9 @@ test("Valuation map binds every heading, and changing the required return only c
  assert.equal(Object.keys(THESIS_IMPACT).length,99);
  const framework=renderThesisFramework();
  assert.equal((framework.match(/class="framework-impact"/g)||[]).length,99);
- assert.equal((framework.match(/<math[ >]/g)||[]).length,13);
+ const formulas=framework.split('<dl class="valuation-math">')[1].split('</dl>')[0];
+ assert.equal((formulas.match(/<math[ >]/g)||[]).length,13);
+ assert.match(framework,/<div class="ta-math">.*<math[ >]/s);
  const x=valuationExample(), high=valuationExample(0,undefined,20);
  assert.ok(Math.abs(x.exit-13.76547592115)<1e-8);
  assert.ok(Math.abs(x.entry-6.77417903922)<1e-8);
