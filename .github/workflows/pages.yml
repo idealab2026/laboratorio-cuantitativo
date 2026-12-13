@@ -308,6 +308,13 @@ jobs:
           if test -f research/hims/framework-2026-12-08.3/edition/EDITION_FILES.json; then
             python3 scripts/audit_hims_complete_release.py --package dist
           fi
+      - name: Exclude print proofs and private downloads from public artifacts
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/thesis-proofs"
+          mv dist/reports/*.pdf "$RUNNER_TEMP/thesis-proofs/"
+          test -z "$(find dist -type f \( -iname '*.pdf' -o -iname '*.xls*' \) -print -quit)"
+          test -s dist/reports/HIMS/index.html
       - uses: actions/upload-artifact@v4
         with:
           name: audited-site
@@ -323,6 +330,8 @@ jobs:
         with:
           name: audited-site
           path: dist/
+      - name: Check that the release still contains no private downloads
+        run: test -z "$(find dist -type f \( -iname '*.pdf' -o -iname '*.xls*' \) -print -quit)"
       - uses: actions/configure-pages@v5
         with:
           enablement: true
@@ -365,4 +374,3 @@ jobs:
         uses: actions/deploy-pages@v4
         with:
           artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
-

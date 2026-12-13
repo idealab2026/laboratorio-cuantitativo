@@ -508,3 +508,7 @@ Registrar separadamente la versión y ratificación históricas y la cobertura d
 ## 7. Aceptación editorial
 
 G05 debe comprobar contenido sustantivo de los trece capítulos; correspondencia de todas las cifras con fuentes o fórmulas; modelo público ejecutable o equivalente; consistencia de redondeo; ausencia de inputs ocultos; paridad web/PDF; revisión completa del render y enlaces; y estado honesto de las lagunas. Las comprobaciones automáticas que implemente el repositorio apoyan estas tareas, sin sustituir el dictamen independiente.
+
+## Entrega privada y mapa de valoración
+
+Aplicar la sección «Entrega de la valoración por empresa» de [la plantilla de evidencia](THESIS_ARTIFACT_TEMPLATE.md#entrega-de-la-valoración-por-empresa) en cada nueva edición. Conservar la tesis pública íntegra en HTML y enlazar su PDF y Excel de valoración de acceso exclusivo de la cuenta propietaria en Drive. En caso de conflicto con una referencia anterior a la distribución de archivos, prevalece esta forma de entrega. Una ficha de seguimiento sin tesis completa no lleva Excel. En cada entrega distinguir qué se ha podido reproducir y qué permanece como dato de una edición histórica.

@@ -1,3 +1,4 @@
+import {renderThesisLatex} from "./thesis-latex.mjs?v=8409af78cfed";
 import {renderThesisDocumentArchive,valuationHorizonYears,isValuationUnderReview} from "./public-theses.mjs?v=abb588e74ed9";
 import {renderCanonicalSource,renderExplanatoryCharts,renderFocusList} from "./thesis-insights.mjs?v=47da9562bffb";
 import {renderFinancialSankey} from "./financial-sankey.mjs?v=8703c77268d8";
@@ -1659,6 +1660,235 @@ export const THESIS_FRAMEWORK = Object.freeze({
 export const THESIS_SECTIONS=THESIS_FRAMEWORK.sections;
 // The previous catalogue used identical chapter/subheading layout. Preserve reading historical reports without granting current compliance.
 const hasMigratedLayout=full=>["2026-12-08.3",THESIS_FRAMEWORK.version].includes(full?.framework_version);
+// Public metadata only. Authorization is enforced by Drive on each file.
+export const THESIS_DOWNLOADS = Object.freeze({
+ "6268":{"pdf":{"id":"1OOigM_9SPJx34dgokwiJE_n1wuw-pPph","sha256":"4cb01c6c2acc58ae8bcddfae7bb0efe6c82dba93ab965445e06fc0a78a236af0","bytes":60266}},
+ "6324":{"pdf":{"id":"1WSl_hD2X3MzgcEB5JLSP-46YbfbCWVwq","sha256":"3a9657a16c39bf1d597571a1e137d836d7e54250a603c16b0a4b4a050227a4c9","bytes":67017}},
+ "ACS.MC":{"pdf":{"id":"1Z40R0SJxRDoTH3zyA7g9ONuy7Y34oR8t","sha256":"4e487428f37dc01ba3d43626a3356ff63e9c871ab751679d6d7a9a9bc0710e09","bytes":54765}},
+ "ADBE":{"pdf":{"id":"117wPhL-YRl1KVgxPUiramk1HCWj5TGCy","sha256":"ec7a6b6d643976269a254c617e79a39a5951f39ca14508ade3b6e9ffb8d57d75","bytes":1481489},"xlsx":{"id":"1kwPe69L6fRPxL4fx90OQhcCiB_BK_0O_","sha256":"915fd93e0a9a74ffc9913814f0832b527b9255fcc298dbbaf3dc6b64d6f00383","bytes":24624}},
+ "AEP":{"pdf":{"id":"1Z-ooQHZBwQ4dyA23OGcxV6l0LJY22LuR","sha256":"bad44671c61d00a5722517ac911376ea61c6a55379908aa6260af9563238ba16","bytes":50899}},
+ "AMZN":{"pdf":{"id":"1xznjyKkZ20MD46-fOUSiqQR79lk85LNB","sha256":"3987aad131c001ee59e5e01394b227855a936fc234980d046a6ef1616868b64f","bytes":54897}},
+ "ASTS":{"pdf":{"id":"1AATEydXOs26PmMMNOUcjpV808n5yFyQc","sha256":"c7e9275dbf3352006b6ca2f1133218a54d74d7aab25061e327912f43fd13de13","bytes":54632}},
+ "CAT":{"pdf":{"id":"1M6tQx-boviwcOa62KUdpR5E0mbOmR82N","sha256":"95924a37a8ce0e4745edc55c9a3542496159386e85ddc066ddbd92fde4934cc1","bytes":98019},"xlsx":{"id":"1hXmWn8o_vdEkcDd5uxPKhXkOkC7GE1O_","sha256":"653e433be51d491276be294e6c96e68076aa19a57a3cc186327736c5fa9c89c6","bytes":37134}},
+ "CMS":{"pdf":{"id":"1mMLZvpyfGv9lebcAiR2ivZbQu1if0stB","sha256":"a47bed4cfb17e602042b40830dcd40f9370e02374332342ad72be1ac1da079b8","bytes":55036}},
+ "DTE":{"pdf":{"id":"1CMPaOMHoLXAEA7wiKnRvlWzdxEAOJ9rD","sha256":"6671c0373e2d2393b2da105ce9578cc222fc8a263aaf162509b93af16de41f57","bytes":55934}},
+ "FE":{"pdf":{"id":"1o2F86Ya-Z9Xjn315RsEoxg7OSEzkF3hx","sha256":"bb8f5989cbbf6566c415e52eec5d3cdb2e41e7091d1953d9d6280ae95266dbbc","bytes":51112}},
+ "HIMS":{"pdf":{"id":"1adGsn1ibW9XpmsSsuGAvOtbIkaDtgfWB","sha256":"0adb12dbdafc221bab77ef33bbed83d8d02708b671881b9e4347f5986d35ce6d","bytes":4013475},"xlsx":{"id":"1vnQnvOXiiykkh8n5GUdLYc7uCSm4_dIh","sha256":"b217d8633a3be29b08472b9714190763b89b3751ba0f1074b5dbe0dce3b50855","bytes":38712}},
+ "META":{"pdf":{"id":"1A9x69-1QHsOV4Aj8e2bUbMHuPmQgCKDd","sha256":"4cf2d8c12b363db75256f0ff146ff730fc42d791ecc7d4cd4c5bfa7c87a82147","bytes":95177},"xlsx":{"id":"1Skg6d2WNZbuYdb4AG_8d1Tb7sd4pqEqo","sha256":"20c601e067954ae029f00a5e7e2046bcdc31eaeb514ef22c4daf6ccc03f0a524","bytes":22919}},
+ "MOG.A":{"pdf":{"id":"19bFDzPjK7027gSFIuxLB-SEHTYeiPkqL","sha256":"5ea184c5cd018f4eb7c17219d8ee1503a2f9614b766cbcd0ffe123e5095395a1","bytes":47736}},
+ "MP":{"pdf":{"id":"1T3ppAB64iAbHcZnI7gXC8EH70ttJQ-JI","sha256":"1a31a334634651e48d18884754a70dcb27da32937df315eb13a004bf2cdcf766","bytes":48036}},
+ "MSFT":{"pdf":{"id":"1chBIakTeYVlayJqPN8nDCVimkgM9JMxE","sha256":"0eab681811568a07cac3de1b1cc8c1b970c464ded5f8bbfa9dcd76ac11e4e13d","bytes":84007},"xlsx":{"id":"1-Um6m_LfhhG0QNa6nuF5rD19ArhMVe5U","sha256":"f6294521bb469340b871b4c76eb946ae11f476eb1c2f6f4fe8160397db541d49","bytes":22876}},
+ "NAUT":{"pdf":{"id":"1ZjnuKeHtUstkzg-j3Kk_UUUo1ePwsplf","sha256":"d6ee3a41e64d68d37e59735c8aa7b0f6978594b57d313e5623d3a686717c582c","bytes":115667},"xlsx":{"id":"1Rhmecj5PUUlFNG-tOr4jdn4ocCmma0QB","sha256":"b484adc75bbd12f0b9ecba2f40424ac45ae9c952595d9a16b26b6f4cb9640fca","bytes":30749}},
+ "NET":{"pdf":{"id":"1R_OD4F5FWRoEmVx8xlmbSHQz1tsv9iDK","sha256":"0e5129f592187a7761591661346b7864fdd8e6e2266f974803e069ec579cfb7c","bytes":69008}},
+ "NFLX":{"pdf":{"id":"1Hv8K8kqw5SbpTbNd9lXmM2uZO5cRdGmE","sha256":"c8c82e2b8d4fd0dc859b00ee047b15a6c9755bd8a9a3d7660e0cbbd4f442699f","bytes":64725}},
+ "NOVT":{"pdf":{"id":"12RsrviA3twnTGiLPL7UjRKc88XMjzIjW","sha256":"465a05648b77ed660a045d01b9003bf48dd0eefb3059e20a11f6954e23ed0cbc","bytes":63530}},
+ "NVDA":{"pdf":{"id":"14fLlPoalHOj33erBtVWn4vvj_EBP3knA","sha256":"731f85bddfecd2e76e6afcb3280c83431bd24d08f6595115ab088cb6e8c61449","bytes":144001}},
+ "NVEC":{"pdf":{"id":"1S4nfHcvzjJsaSODSrZ9fMbOO84YvAgsi","sha256":"15aae876c26caa3edf8dcd48ee0820f3dee8888a6a02a517af64633d9c14a1ee","bytes":63497}},
+ "PLTR":{"pdf":{"id":"15C403C8l677CbyVV8mj2gZsyP3H5uEfv","sha256":"fe29f57a5e6ee5794323baf4530632702c496de1dc558c0a7a2a9c20d8850c97","bytes":102469},"xlsx":{"id":"1bvx36ucpuMmbpbS4b1klIwkEksUj3-J-","sha256":"3c3c10e2211880ee7ed3075e7747aa0d4d57a2f1939515b5f79e32e5ff16cf8b","bytes":24647}},
+ "SYM":{"pdf":{"id":"1JzqmsKeT7PT32PJg6BbnSBoOqEYL4-SE","sha256":"0dd7cfc2da84b9872fa7e8cf41e14954a889ee8925e60fec250330d56583d454","bytes":70575},"xlsx":{"id":"18qQZrBpb5y9Ub2DYVBFF2qPG1QwnDyb_","sha256":"7b010071b5f5aeadfd7e917b23e3f759e96b807455c82f49402e24321bcc2813","bytes":36089}},
+ "VIST":{"pdf":{"id":"1l_ChPiSdsBbbicgpqU9Jeyz92VcdpE4O","sha256":"91c9a7edc37adf218d5b507c00de65e9fc12bf8bf72e78b119dbc5597ac7952b","bytes":52775}},
+ "VST":{"pdf":{"id":"1eeDceRIc4embL44pqQ0x2vwe7kOALEoD","sha256":"4f2fb76636ff309ab717d395c3206cf7a376ccbdb945dd8c0599508605cf09bb","bytes":50822}},
+ "XE":{"pdf":{"id":"133-TJXOmvy70x1TwgOVv4ItwbUpXoo42","sha256":"b0139014017319730f07f10dd5f99810f7698a598a8ebd5257ef12eceb2d5146","bytes":48172}},
+ "ZEG.L":{"pdf":{"id":"1XN4T3PuXXM0feEMIlhQfPZxTAQo85uEM","sha256":"80de9d5433eeef37dc52849a2d56939738bad67bfb960fab8341963bf03ab74a","bytes":48699}}
+});
+export const THESIS_IMPACT = Object.freeze({
+ "1.1":["Descripción breve de la empresa","Lectura","Negocio","Explica quién paga, qué compra y por qué vuelve. Delimita el negocio que se proyecta."],
+ "1.2":["Principales magnitudes financieras","Control","Punto de partida","Contrasta periodo, moneda y perímetro de ventas, deuda y beneficio antes de proyectar."],
+ "1.3":["Precio, valoración y rentabilidad esperada","Lectura","Retorno","Recoge el precio por acción del modelo y lo compara con la referencia fechada."],
+ "1.4":["Conclusión preliminar","Decisión","Postura inicial","Resume qué tendría que ocurrir para invertir. Se contrasta de nuevo al final."],
+ "2.1":["Diagrama Sankey del modelo de negocio","Control","Flujo del negocio","Sigue cliente, proveedor y cobro hasta la venta reconocida. Evita sumar dos veces el mismo ingreso."],
+ "2.2":["Historia y evolución de la compañía","Supuesto","Ciclo","Separa adquisiciones y cambios de perímetro para estimar un crecimiento repetible."],
+ "2.3":["Productos y servicios","Supuesto","Volumen y precio","Proyecta unidades por producto y precio neto de descuentos y devoluciones."],
+ "2.4":["Segmentos de actividad y distribución geográfica","Supuesto","Mezcla","Pondera márgenes y crecimiento por el peso de cada área y su moneda."],
+ "2.5":["Business Model Canvas","Control","Coherencia","Contrasta que los recursos y costes permitan atender a los clientes proyectados."],
+ "2.6":["Canvas — Alianzas y socios clave","Riesgo","Dependencia","Simula sustitución del socio y revisa coste, tiempo y volumen expuestos."],
+ "2.7":["Canvas — Segmentos de clientes","Supuesto","Clientes","Distingue cohortes y concentración para estimar altas, bajas e ingresos por cliente."],
+ "2.8":["Canvas — Propuesta de valor","Supuesto","Precio neto","Exige evidencia de disposición a pagar antes de elevar precio o retención."],
+ "2.9":["Canvas — Canales","Supuesto","Distribución","Resta comisiones y coste de captación por canal al margen de contribución."],
+ "2.10":["Canvas — Relaciones con los clientes","Supuesto","Recurrencia","Usa renovaciones y bajas observadas para limitar los ingresos recurrentes."],
+ "2.11":["Canvas — Fuentes de ingresos","Cálculo","Ventas","Suma las líneas de ingreso después de eliminar operaciones internas."],
+ "2.12":["Canvas — Recursos clave","Supuesto","Capital","Estima capacidad, activos y licencias que hay que renovar para sostener ventas."],
+ "2.13":["Canvas — Actividades clave","Supuesto","Productividad","Traduce actividad en personal, producción y gasto necesario por unidad."],
+ "2.14":["Canvas — Estructura de costes","Cálculo","Costes","Separa fijos y variables para calcular el margen a cada escala."],
+ "2.15":["Misión, visión y valores","Control","Ejecución","Contrasta la misión con decisiones de inversión. El discurso por sí solo no genera una prima."],
+ "3.1":["PESTEL — entorno político","Riesgo","Política","Acota ventas afectadas por permisos, contratación pública o aranceles."],
+ "3.2":["PESTEL — entorno económico","Supuesto","Ciclo y tipos","Estresa demanda, inflación y refinanciación con hipótesis compatibles."],
+ "3.3":["PESTEL — entorno sociocultural","Supuesto","Penetración","Contrasta adopción y frecuencia por población y cohorte."],
+ "3.4":["PESTEL — entorno tecnológico","Riesgo","Obsolescencia","Acorta la vida útil o eleva inversión de reposición si cambia la tecnología."],
+ "3.5":["PESTEL — entorno ecológico","Supuesto","Inversión obligatoria","Cuantifica costes ambientales y adaptación cuando existen obligaciones concretas."],
+ "3.6":["PESTEL — entorno legal","Riesgo","Regulación","Modela el impacto de una restricción o litigio una vez, en flujo o en pasivo."],
+ "3.7":["Tamaño de mercado: TAM, SAM y SOM","Control","Mercado alcanzable","Divide ventas proyectadas entre mercado accesible y comprueba la cuota exigida."],
+ "3.8":["Evolución y perspectivas del sector","Supuesto","Crecimiento sectorial","Separa expansión del mercado de ganancia de cuota y normaliza el ciclo."],
+ "3.9":["Porter — rivalidad entre competidores","Supuesto","Competencia","Comprueba cuánto descuento o promoción exige mantener el volumen."],
+ "3.10":["Porter — poder de negociación de los clientes","Supuesto","Cliente","Ajusta precio y plazos de cobro ante concentración o presión negociadora."],
+ "3.11":["Porter — amenaza de nuevos competidores","Supuesto","Duración","Reduce los años de rentabilidad extraordinaria si la entrada es barata."],
+ "3.12":["Porter — amenaza de productos sustitutivos","Riesgo","Sustitución","Evalúa pérdida de unidades y precio frente a una alternativa viable."],
+ "3.13":["Porter — poder de negociación de los proveedores","Supuesto","Compras","Traslada costes de insumos y días de pago al margen y al circulante."],
+ "3.14":["Análisis individualizado de competidores","Control","Comparables","Iguala contabilidad, geografía y crecimiento antes de contrastar márgenes o múltiplos."],
+ "3.15":["Cuotas de mercado y posicionamiento competitivo","Control","Cuota","Contrasta la cuota implícita con capacidad e historial de los rivales."],
+ "4.1":["Capacidades comerciales","Supuesto","Captación","Relaciona gasto comercial con altas netas y tiempo de recuperación."],
+ "4.2":["Capacidades técnicas y productivas","Control","Capacidad","Compara demanda con capacidad instalada y plazo de ampliación."],
+ "4.3":["Capacidad de innovación e I+D","Supuesto","Innovación","Vincula inversión en desarrollo a hitos, probabilidad y ventas incrementales."],
+ "4.4":["Recursos humanos y organizativos","Supuesto","Personal","Presupuesta salarios y remuneración en acciones sin duplicar la dilución."],
+ "4.5":["Ventajas competitivas (MOAT)","Supuesto","Ventaja duradera","Retención, costes de cambio y retorno incremental determinan cuánto dura la ventaja."],
+ "4.6":["Escalabilidad y poder de fijación de precios","Supuesto","Margen operativo","Compara el beneficio incremental con las ventas adicionales y la reacción a subidas de precio."],
+ "4.7":["Análisis VRIO","Control","Persistencia","Comprueba que los recursos difíciles de imitar están organizados para generar caja."],
+ "5.1":["Diagrama Sankey de la cuenta de resultados","Control","Conciliación","Reconcilia ventas, costes y beneficio con la cuenta publicada antes de normalizar."],
+ "5.2":["Evolución histórica de ingresos y beneficios","Supuesto","Año de partida","Elimina picos de ciclo y separa ajustes extraordinarios realmente no recurrentes."],
+ "5.3":["Estructura de costes y márgenes","Cálculo","EBIT","Aplica el margen operativo a ventas y comprueba los gastos que lo explican."],
+ "5.4":["Generación de flujo de caja libre","Cálculo","Caja","Concilia caja operativa menos inversión total, flujo de mantenimiento y flujo económico."],
+ "5.5":["Balance y endeudamiento","Cálculo","Deuda neta","Resta deuda y obligaciones y añade solo caja disponible para el accionista."],
+ "5.6":["ROIC y tasa de reinversión","Cálculo","Reinversión","Contrasta crecimiento con retorno incremental y el capital adicional que requiere."],
+ "5.7":["Capital circulante","Cálculo","Circulante","Resta el aumento de inventario y cobros pendientes netos de financiación operativa."],
+ "5.8":["Dilución y evolución del beneficio por acción","Cálculo","Acciones","Incluye emisiones, conversión y recompras financiadas. Divide por las acciones de salida."],
+ "5.9":["Banderas rojas contables","Riesgo","Calidad contable","Investiga ajustes repetidos, deterioros y brechas entre beneficios y caja antes de aceptar el caso."],
+ "6.1":["Análisis individual de los principales directivos","Control","Responsabilidad","Relaciona cada decisión clave con el historial verificable del responsable."],
+ "6.2":["Comparación de equipos directivos con competidores","Control","Gestión relativa","Compara retornos y gasto por unidad con rivales en el mismo ciclo."],
+ "6.3":["Trayectoria profesional y reputación","Riesgo","Credibilidad","Reduce el peso de objetivos sin respaldo y documenta incidentes de gobierno."],
+ "6.4":["Remuneración e incentivos","Supuesto","Incentivos","Incluye el coste del plan retributivo y contrasta sus metas con creación de valor por acción."],
+ "6.5":["Skin in the game y estructura accionarial","Riesgo","Gobierno","Evalúa control, vinculadas y derechos minoritarios antes de aceptar una posición."],
+ "6.6":["Cumplimiento histórico de objetivos y guidance","Control","Fiabilidad","Compara previsiones pasadas con resultados para acotar el intervalo de ventas y margen."],
+ "6.7":["Política de asignación de capital","Cálculo","Destino de caja","Asigna efectivo a inversión, adquisiciones, dividendos, deuda o recompras una sola vez."],
+ "7.1":["Debilidades","Riesgo","Fragilidad","Asocia cada debilidad a un coste o una menor productividad en el escenario adverso."],
+ "7.2":["Amenazas","Riesgo","Choques","Delimita intensidad y duración de un evento externo y el efectivo necesario para resistirlo."],
+ "7.3":["Fortalezas","Supuesto","Fortalezas","Mantén ventajas solo mientras se observen en margen, retención o rentabilidad del capital."],
+ "7.4":["Oportunidades","Supuesto","Expansión","Exige demanda, plazo y coste de entrada antes de añadir ventas."],
+ "7.5":["Matriz DAFO","Control","Síntesis","Agrupa riesgos correlacionados para evitar descontar dos veces el mismo problema."],
+ "7.6":["Matriz CAME — corregir, afrontar, mantener y explotar","Decisión","Respuesta","Estima plazo, desembolso y efecto de cada medida correctora."],
+ "7.7":["Estrategia empresarial y objetivos","Supuesto","Estrategia","Convierte objetivos en unidades, precios, capacidad y necesidades financieras."],
+ "7.8":["Evaluación crítica de la estrategia de la dirección","Control","Factibilidad","Descarta planes incompatibles con balance, capacidad o historial de ejecución."],
+ "8.1":["Motores de crecimiento","Cálculo","Crecimiento","Descompone ventas en clientes, frecuencia y precio para proyectar cada año."],
+ "8.2":["Crecimiento orgánico e inorgánico","Control","Perímetro","Separa compras de crecimiento orgánico e incorpora contraprestación, deuda y acciones."],
+ "8.3":["Nuevas oportunidades de negocio","Supuesto","Nuevas líneas","Incluye lanzamientos con inversión inicial y curva de adopción explícitas."],
+ "8.4":["Opcionalidades futuras","Riesgo","Opciones","Deja hitos sin validar en un escenario condicionado y evita sumarlos al central."],
+ "8.5":["Catalizadores e indicadores de seguimiento","Decisión","Seguimiento","Fija indicador, fecha y umbral que obligan a revisar una hipótesis."],
+ "9.1":["Hipótesis de partida","Supuesto","Entradas","Fija fecha, unidades, ejercicio inicial y supuestos por escenario."],
+ "9.2":["Proyecciones financieras a cinco años","Cálculo","Proyección","Encadena ventas, resultados, impuestos, caja y acciones durante el periodo explícito."],
+ "9.3":["Necesidades de inversión y financiación","Cálculo","Financiación","Cubre déficits, respeta caja mínima y refleja el coste del capital captado."],
+ "9.4":["Análisis histórico de múltiplos","Control","Ancla","Calcula mediana, media y dispersión con denominadores válidos. Explica las exclusiones."],
+ "9.5":["Valoración por múltiplos","Cálculo","Valor del negocio","Multiplica el flujo sostenible por un múltiplo compatible, o usa beneficio por acción con PER."],
+ "9.6":["Descuento de flujos de caja (DCF)","Cálculo","Valor descontado","Descuenta flujos y residual a la misma fecha. Contrasta reinversión, crecimiento y coste del capital."],
+ "9.7":["Escenarios Bear, Base y Bull","Control","Escenarios","Coordina demanda, margen, financiación y dilución sin mezclar los tres desenlaces."],
+ "9.8":["Precios objetivos y CAGR","Cálculo","Precio y CAGR","Pasa del valor del negocio al accionista y anualiza respecto al precio observado."],
+ "9.9":["Margen de seguridad y precios de entrada","Cálculo","Entrada","Trae el precio de salida al presente con la rentabilidad exigida. Separa el descuento adicional."],
+ "9.10":["Análisis de sensibilidad","Control","Sensibilidad","Cambia una variable cada vez y después combina tensiones coherentes para localizar el punto de ruptura."],
+ "9.11":["Alfa histórico y rentabilidad relativa","Control","Referencia relativa","Compara con el índice en igual plazo y moneda. La rentabilidad pasada no se suma al objetivo."],
+ "9.12":["Fuentes de alfa potencial","Decisión","Expectativas","Identifica qué presupone el precio y qué evidencia justificaría una visión diferente."],
+ "10.1":["Datos de partida y fuentes","Control","Origen","Vincula cada dato con documento, fecha, unidad y localizador verificable."],
+ "10.2":["Fórmulas utilizadas","Control","Fórmulas","Documenta signos y denominadores. Usa flujos y tasas coherentes con el titular del valor."],
+ "10.3":["Justificación de hipótesis","Control","Hipótesis","Distingue datos publicados, estimaciones y decisiones de valoración con intervalos defendibles."],
+ "10.4":["Desarrollo reproducible de los cálculos","Control","Reproducción","Recalcula por separado precio, CAGR y entradas. Detén la entrega si la diferencia excede el redondeo."],
+ "11.1":["Riesgos estructurales y coyunturales","Riesgo","Exposición","Distingue daño estructural de tensión temporal para revisar duración o nivel de los flujos."],
+ "11.2":["Tesis bajista y argumentos contrarios","Riesgo","Caso adverso","Construye la mejor objeción al caso central y comprueba solvencia y pérdidas."],
+ "11.3":["Indicadores de alerta","Decisión","Alertas","Relaciona un umbral observado con la revisión de la celda o hipótesis afectada."],
+ "11.4":["Condiciones de invalidación","Decisión","Invalidación","Especifica qué hecho obliga a abandonar la tesis aunque el precio parezca atractivo."],
+ "12.1":["Informes oficiales","Control","Estados oficiales","Prioriza cuentas depositadas y notas para cifras históricas, obligaciones y acciones."],
+ "12.2":["Conferencias de resultados","Control","Declaraciones","Contrasta comentarios de dirección con resultados y fechas de cumplimiento."],
+ "12.3":["Presentaciones a inversores","Control","Ajustes","Reconcilia métricas ajustadas con las contables antes de usarlas."],
+ "12.4":["Fuentes sectoriales","Control","Mercado","Contrasta unidades, precios y cuotas con fuentes independientes."],
+ "12.5":["Calendario de próximos acontecimientos","Decisión","Calendario","Programa la próxima comprobación del supuesto más sensible."],
+ "13.1":["Evaluación de la calidad del negocio","Decisión","Calidad","Exige caja repetible, balance resistente y reinversión rentable para considerar una posición pilar."],
+ "13.2":["Evaluación de la oportunidad bursátil","Decisión","Precio","Compara retorno exigido, escenario desfavorable y alternativas por separado de la calidad."],
+ "13.3":["Conclusión definitiva","Decisión","Actuación","Documenta decisión, condiciones de entrada y motivo para revisar o descartar."],
+ "13.4":["Historial de actualizaciones","Control","Historial","Conserva la versión previa y atribuye cada cambio de valor a datos, hipótesis o precio de referencia."]
+});
+
+export function renderThesisDownloads(ticker) {
+ const files=THESIS_DOWNLOADS[ticker];
+ if(!files?.pdf)return "";
+ const link=(key,label)=>'<a class="thesis-report-pdf" data-private-file="'+key+'" href="https://drive.google.com/file/d/'+encodeURIComponent(files[key].id)+'/view" target="_blank" rel="noopener noreferrer" title="Drive · Acceso exclusivo de la cuenta propietaria">'+label+' ↗</a>';
+ return link("pdf","PDF privado")+(files.xlsx?link("xlsx","Excel de valoración privado"):"")+
+   '<a class="thesis-report-back" href="./index.html?view=method#valoracion">Cómo se calcula</a>';
+}
+
+export function valuationExample(flowChange=0,multiple=16.996234940326097,required=15){
+ const flow=304.81304466944005*(1+flowChange/100);
+ const enterprise=flow*multiple;
+ const equity=enterprise-1162.923070531443+39.28064865;
+ const exit=equity/294.72513129473253;
+ const years=1853/365.25;
+ return {flow,enterprise,exit,cagr:100*((exit/14.87)**(1/years)-1),entry:exit/(1+required/100)**years};
+}
+export function renderValuationReadout(model) {
+ const num=(n,d=2)=>n.toLocaleString("es-ES",{minimumFractionDigits:d,maximumFractionDigits:d});
+ return [["Flujo normalizado",num(model.flow)+" MUSD"],["Valor del negocio",num(model.enterprise)+" MUSD"],
+         ["Salida en 2031",num(model.exit)+" USD"],["Retorno anual",num(model.cagr)+" %"],["Entrada máxima",num(model.entry)+" USD"]]
+  .map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+value+'</dd></div>').join("");
+}
+
+function valuationMath(){
+ const rows=[
+  ["Ventas","V_t=V_{t-1}(1+g_t)","El crecimiento anual se justifica con clientes, unidades, precio y mezcla. El crecimiento adquirido exige registrar lo que costó comprarlo."],
+  ["Beneficio operativo","EBIT_t=V_t\\,m_t","El margen operativo incorpora costes de servir al cliente, captación y estructura. Se comprueba frente a la historia y los rivales."],
+  ["Caja observada","FCF_{\\rm caja}=CFO-CapEx","Se resta al flujo de operaciones toda la inversión pagada. La variación de circulante que ya contiene el CFO no se vuelve a restar."],
+  ["Flujo normalizado","F_N=EBITDA-I-T-K_m-\\Delta WC+A","En la variante tras financiación, I es el gasto financiero neto, T el impuesto coherente, Kₘ la inversión de mantenimiento y A los ajustes con signo. Para valorar el negocio antes de deuda se eliminan intereses y se recalcula el impuesto operativo."],
+  ["Flujo económico","FCFF=NOPAT+D\\&A-CapEx-\\Delta WC+A","Se incluye la inversión de crecimiento. En HIMS se resta también la compensación en acciones capitalizada. Al cambiar la definición del flujo hay que revisar el múltiplo y la deuda."],
+  ["Retorno del capital","ROIC=\\frac{NOPAT}{IC_{\\rm medio}}","El retorno sobre el capital invertido medio describe el negocio actual. Para financiar el crecimiento importa el rendimiento de las nuevas inversiones."],
+  ["Reinversión estable","b=\\frac{g}{RONIC}","Para sostener el crecimiento g a un retorno incremental RONIC positivo se necesita reinvertir una fracción b del beneficio operativo después de impuestos."],
+  ["Salida por múltiplo","EV_T=F_{N,T}\\,M_T","Contrastar el múltiplo con historia comparable, dispersión, pares, madurez y conversión a caja. Los flujos negativos no proporcionan un múltiplo de caja positivo útil."],
+  ["Descuento de flujos","EV_T=\\sum_{j=1}^{n}\\frac{FCFF_{T+j}}{(1+w)^j}+\\frac{TV_{T+n}}{(1+w)^n}","Se descuentan los flujos posteriores a la fecha T y el valor residual. Un DCF a fecha de salida no es valor presente de hoy."],
+  ["Valor residual","TV_{T+n}=\\frac{FCFF_{T+n+1}}{w-g}","El coste medio del capital w debe superar el crecimiento estable. Se comprueba que la reinversión y los márgenes sean sostenibles."],
+  ["Precio por acción","P_T=\\frac{EV_T-D_N+O}{N_T}","La deuda neta D neta excluye la caja de reserva del efectivo disponible. O recoge los demás activos y derechos con su signo. N son los títulos de salida después de diluir."],
+  ["Rentabilidad anual","r=\\left(\\frac{P_T}{P_0}\\right)^{1/t}-1","Se utiliza el precio de referencia P₀ y el plazo en años t. Esta tasa mide la variación del precio sin dividendos."],
+  ["Precio de entrada","P_{\\rm entrada}=\\frac{P_T}{(1+r_{\\rm exigido})^t}","El descuento adicional por incertidumbre se aplica después. El umbral al 15 % no es el precio objetivo ni la cotización actual."]
+ ];
+ return '<details class="valuation-detail"><summary>Ver las fórmulas y cuándo se aplica cada una</summary><dl class="valuation-math">'+
+  rows.map(([title,tex,meaning])=>'<div><dt>'+h(title)+'</dt><dd><div class="thesis-math-scroll" tabindex="0">'+renderThesisLatex(tex,true)+'</div><p>'+h(meaning)+'</p></dd></div>').join("")+'</dl></details>';
+}
+
+
+function valuationGuide(){
+ const steps=[
+  ["01","Validar los datos","Fijar fecha, moneda, perímetro, acciones y fuentes. Una diferencia sin conciliar limita lo que se puede concluir."],
+  ["02","Explicar el negocio","Convertir clientes, precio, retención y costes en hipótesis sobre ventas, margen y capital necesario. Una ventaja necesita evidencia de duración."],
+  ["03","Valorar por acción","Proyectar cinco ejercicios en tres escenarios. Contrastar la caja disponible con el crecimiento, financiar déficits y valorar los derechos del accionista."],
+  ["04","Intentar refutar","Estresar margen, reinversión, financiación y dilución. Distinguir una caída con continuidad de una liquidación. Identificar cuándo deja de sostenerse la tesis."],
+  ["05","Verificar y seguir","Un revisor independiente comprueba la evidencia y la entrega. Con cada resultado, comparar dato y supuesto, recalcular y explicar el cambio frente al corte anterior."]
+ ];
+ return '<section id="valoracion" class="midas-method-section valuation-guide" aria-labelledby="valuation-title">'+
+  '<div class="midas-method-intro"><span class="kicker">GUÍA DE VALORACIÓN · MIDAS</span><h2 id="valuation-title">Del negocio al precio por acción</h2>'+
+  '<p>Los epígrafes no reparten puntos. Unos cambian las cifras del modelo. Otros contrastan un supuesto o pueden frenar la inversión. La calidad del negocio y el precio de entrada se evalúan por separado.</p></div>'+
+  '<ol class="valuation-steps">'+steps.map(([n,t,p])=>'<li><span>G'+n+'</span><strong>'+t+'</strong><p>'+p+'</p></li>').join("")+'</ol>'+
+  '<div class="valuation-bridge"><div><h3>De las ventas al efectivo</h3><p>El volumen y el precio neto determinan las ventas. El margen operativo convierte esas ventas en EBIT. Tras el impuesto operativo se obtiene el NOPAT. Se añaden las amortizaciones y se resta la inversión necesaria y el aumento del circulante.</p>'+
+  '<p>Se compara el flujo de mantenimiento con el flujo tras toda la inversión y con la caja operativa menos el gasto de capital. Si crecen las ventas pero el cliente tarda más en pagar, puede quedar menos efectivo. La remuneración en acciones se recoge una sola vez.</p></div>'+
+  '<div><h3>Del efectivo a la acción</h3><p>Se aplica al flujo sostenible un múltiplo comparable. El descuento de flujos sirve de contraste, o de método principal si la excepción está justificada. La misma financiación, inversión o dilución no puede descontarse dos veces.</p>'+
+  '<p>Al valor del negocio se añade la caja disponible y se restan deuda y otros derechos. El saldo se divide entre las acciones de salida. El precio futuro y los años transcurridos permiten calcular la rentabilidad anual y la entrada máxima para cada retorno exigido.</p></div></div>'+
+  valuationMath()+
+  '<section class="valuation-example" aria-labelledby="example-title"><span class="kicker">EJEMPLO INTERACTIVO · HIMS</span><h3 id="example-title">Qué cambia el precio y qué cambia la entrada</h3>'+
+  '<p>En el caso central de HIMS se valoran 304,813 millones de USD de flujo normalizado a 16,9962 veces. Se restan 1.162,923 millones de deuda neta económica, se suman 39,281 millones por opciones y se divide entre 294,725 millones de acciones.</p>'+
+  '<div class="valuation-controls"><label>Variación del flujo<select id="val-flow"><option value="-20">−20 %</option><option value="-10">−10 %</option><option value="0" selected>Sin cambio</option><option value="10">+10 %</option><option value="20">+20 %</option></select></label>'+
+  '<label>Múltiplo de salida<select id="val-multiple"><option value="14">14 ×</option><option value="16.996234940326097" selected>16,9962 ×</option><option value="20">20 ×</option></select></label>'+
+  '<label>Rentabilidad exigida<select id="val-rate"><option value="10">10 %</option><option value="12">12 %</option><option value="15" selected>15 %</option><option value="20">20 %</option></select></label></div>'+
+  '<dl id="val-results" aria-live="polite">'+renderValuationReadout(valuationExample())+'</dl>'+
+  '<p class="valuation-note">La referencia histórica es 14,87 USD del 04/12/2026. La salida corresponde al 31/12/2031. Se mantienen los derechos y la financiación del caso central. Cambiar la rentabilidad exigida modifica solo la entrada. Esta prueba no actualiza la tesis. <a href="./reports/HIMS/index.html#sub-9-5">Leer el cálculo completo de HIMS</a></p></section>'+
+  '<details class="valuation-detail"><summary>Cómo se decide si una empresa puede ser pilar</summary><p>Hay que demostrar ingresos resistentes, caja recurrente después de reinvertir, retornos sostenibles sobre el capital adicional, un balance que permita superar el caso adverso y una dirección que asigne bien el capital. Se registra qué dato invalidaría esa clasificación. Después se comprueba si el precio ofrece suficiente rentabilidad para el riesgo asumido.</p></details>'+
+  '<details class="valuation-detail"><summary>Cómo leer el Excel privado de cada tesis</summary><p>Empieza por Resumen y compara los escenarios bajista, central y alcista. En Valor, la fila 20 lleva el precio de salida a Resumen. Allí la fila 8 calcula la rentabilidad anual y las filas 12 a 15 muestran los precios de entrada para el 10 %, 12 %, 15 % y 20 %. Contraste permite tensionar supuestos. Evidencia explica qué cifras proceden directamente del informe y qué queda pendiente. Mapa recoge los 99 epígrafes.</p><p>En las tesis históricas se respetan los métodos y los límites del informe original. Los archivos con acceso restringido se abren en Drive con la cuenta propietaria. Las fichas de seguimiento sin tesis completa disponen únicamente de su PDF.</p></details>'+
+  '</section>';
+}
+export function updateValuationSearch(root){
+ const clean=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+ const query=clean(root.querySelector("#valuation-query").value.trim());
+ const type=root.querySelector("#valuation-type").value;
+ let count=0;
+ for(const chapter of root.querySelectorAll("[data-framework-section]")){
+  let matches=0;
+  for(const item of chapter.querySelectorAll("[data-framework-subsection]")){
+   const show=(!type||item.dataset.impactType===type)&&clean(item.textContent+" "+chapter.querySelector("h3").textContent).includes(query);
+   item.hidden=!show;
+   if(show)matches++;
+  }
+  chapter.hidden=!matches;
+  count+=matches;
+ }
+ root.querySelector("#valuation-count").textContent=count+" de "+Object.keys(THESIS_IMPACT).length+" epígrafes";
+}
+function mapControls(){
+ return '<div class="valuation-controls valuation-search"><label>Buscar por epígrafe o variable<input type="search" id="valuation-query" placeholder="Ej. circulante, retención o 9.5"></label>'+
+  '<label>Función en la tesis<select id="valuation-type"><option value="">Todas</option>'+[...new Set(Object.values(THESIS_IMPACT).map(r=>r[1]))].map(t=>'<option>'+h(t)+'</option>').join("")+'</select></label>'+
+  '<span role="status" id="valuation-count">'+Object.keys(THESIS_IMPACT).length+' de '+Object.keys(THESIS_IMPACT).length+' epígrafes</span></div>';
+}
+
+
 export function renderThesisFramework(){
  const f=THESIS_FRAMEWORK;
  const list=(kind,s,sub)=>f[kind].filter(row=>row[1]===s&&row[3]===sub).map(row=>{
@@ -1666,10 +1896,13 @@ export function renderThesisFramework(){
   const table=kind==="tables";
   return '<li data-framework-'+(table?'table':'chart')+'="'+h(id)+'"><strong>'+ (table?'Tabla · ':'Gráfica · ')+h(title)+'</strong><small>'+(table?'Columnas mínimas: '+h(spec.join(' · ')):'Formato: '+h(spec))+'</small><small>'+h(scope)+'</small></li>';
  }).join("");
- return '<section class="midas-method-section" id="method-thesis-framework" aria-labelledby="method-framework-heading"><div class="midas-method-intro"><span class="kicker">ESTRUCTURA OBLIGATORIA · '+h(f.version)+'</span><h2 id="method-framework-heading">Marco común de las tesis</h2><p>'+f.sections.length+' capítulos · '+Object.values(f.subsections).flat().length+' subepígrafes · '+f.tables.length+' tablas · '+f.charts.length+' gráficas y herramientas visuales. Catálogo mínimo; se admiten tablas y gráficas adicionales cuando la empresa lo requiera. Los cambios al mínimo necesitan autorización expresa del propietario.</p></div>'+
- '<ol class="framework-chapters">'+f.sections.map(([s,name],i)=>'<li data-framework-section="'+h(s)+'"><h3>'+(i+1)+'. '+h(name)+'</h3><ol class="framework-subsections">'+f.subsections[s].map((sub,j)=>{
+ return valuationGuide()+'<section class="midas-method-section" id="method-thesis-framework" aria-labelledby="method-framework-heading"><div class="midas-method-intro"><span class="kicker">ESTRUCTURA OBLIGATORIA · '+h(f.version)+'</span><h2 id="method-framework-heading">Marco común de las tesis</h2><p>'+f.sections.length+' capítulos · '+Object.values(f.subsections).flat().length+' subepígrafes · '+f.tables.length+' tablas · '+f.charts.length+' gráficas y herramientas visuales. Catálogo mínimo; se admiten tablas y gráficas adicionales cuando la empresa lo requiera. Los cambios al mínimo necesitan autorización expresa del propietario.</p></div>'+
+ mapControls()+'<ol class="framework-chapters">' +f.sections.map(([s,name],i)=>'<li data-framework-section="'+h(s)+'"><h3>'+(i+1)+'. '+h(name)+'</h3><ol class="framework-subsections">'+f.subsections[s].map((sub,j)=>{
   const items=list("tables",s,sub)+list("charts",s,sub);
-  return '<li data-framework-subsection="'+h(s)+'-'+(j+1)+'"><span class="framework-subtitle">'+(i+1)+'.'+(j+1)+'. '+h(sub)+'</span>'+(items?'<ul class="framework-deliverables">'+items+'</ul>':'')+'</li>';
+  const number=(i+1)+"."+(j+1);
+  const [title,type,variable,effect]=THESIS_IMPACT[number]??[];
+  if(title!==sub)throw Error("Falta revisar el mapa de valoración del epígrafe "+number);
+  return '<li data-impact-type="'+h(type)+'" data-framework-subsection="'+h(s)+'-'+(j+1)+'"><span class="framework-subtitle">'+(i+1)+'.'+(j+1)+'. '+h(sub)+'</span><span class="framework-impact"><b>'+h(type)+' · '+h(variable)+'</b>'+h(effect)+'</span>'+(items?'<ul class="framework-deliverables">'+items+'</ul>':'')+'</li>';
  }).join("")+'</ol></li>').join("")+'</ol>'+
  '<p class="midas-method-status">Las cifras, columnas y gráficos deben tener fuentes, fechas y unidades verificables. Un dato no publicado se declara N/D y se explica; una entrega ausente no se certifica sin excepción autorizada. Migración: primero HIMS; después, las demás tesis. Historial de actualizaciones al final de la conclusión.</p></section>';
 }
@@ -1988,7 +2221,7 @@ export function renderThesisReport(record,full=null,financial=null,financialPeri
  const nav=activeSections.map(([id,name])=>'<a href="#report-'+id+'">'+h(name)+'</a>').join("");
  const studyDate=historicalReview?(full?.document_date||record.lastReview||record.studyDate):record.studyDate;
  const dates=studyDate?'Fecha de realización: <time datetime="'+h(studyDate)+'">'+h(formatDate(studyDate))+'</time>':"Fecha de realización no documentada";
- const cover='<header class="thesis-report-cover"><div class="thesis-report-topline"><span class="thesis-report-brand">IDEA LAB / MIDAS</span><div class="thesis-report-actions"><a class="thesis-report-back" href="./index.html?view=theses">← Seguimiento</a><a class="thesis-report-pdf" href="./reports/'+encodeURIComponent(record.ticker)+'.pdf" target="_blank" rel="noopener noreferrer">Ver PDF ↗</a></div></div>'+
+ const cover='<header class="thesis-report-cover"><div class="thesis-report-topline"><span class="thesis-report-brand">IDEA LAB / MIDAS</span><div class="thesis-report-actions"><a class="thesis-report-back" href="./index.html?view=theses">← Seguimiento</a>'+renderThesisDownloads(record.ticker)+'</div></div>'+
  '<p class="thesis-report-kicker">'+h([record.market,record.theme].filter(Boolean).join(" · "))+'</p>'+
  '<h1>'+h(record.company||record.ticker)+' <em>'+h(record.ticker)+'</em></h1>'+
  '<p class="thesis-report-subhead">'+dates+'</p>'+(ownerAuthorized?'<p class="thesis-report-subhead"><strong>Publicación autorizada por el revisor humano propietario.</strong> Conciliación de autor completada; certificación íntegra del estándar de las cinco puertas y registro formal de operandos pendientes.</p>':'')+'</header>';

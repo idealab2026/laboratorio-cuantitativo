@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Verify and package the independently reviewed HIMS master edition."""
 import argparse
+import os
+import tempfile
 import hashlib
 from functools import lru_cache
 import json
@@ -63,7 +65,7 @@ def assets(root):
             name in ("index.html", "HIMS-portal-local.pdf") or name.startswith("evidence/")
             and PurePosixPath(name).suffix in {".json", ".csv", ".md", ".py", ".mjs", ".svg"}
         ), "Unapproved path in HIMS asset inventory: " + name)
-    return doc, {EDITION + "/" + name for name in files} | {INDEX, REVIEW, VERDICTS}
+    return doc, {EDITION + "/" + name for name in files if name != DOCUMENTS["pdf"]} | {INDEX, REVIEW, VERDICTS}
 
 def pointer(data, selector):
     for part in selector.split("/")[1:]:
@@ -71,11 +73,86 @@ def pointer(data, selector):
         data = data[int(key)] if isinstance(data, list) else data[key]
     return data
 
+def download_inventory(root):
+    # The canonical renderer owns the links for both the catalogue and HIMS.
+    source = "import {THESIS_DOWNLOADS} from './src/thesis-report.mjs'; console.log(JSON.stringify(THESIS_DOWNLOADS));"
+    result = subprocess.run(["node", "--input-type=module", "-e", source], cwd=root,
+                            check=True, capture_output=True, text=True)
+    return json.loads(result.stdout)
+
+
+def private_pdf(root, directory):
+    """Check the actual approved download when available. CI prints a transient proof."""
+    edition = root / EDITION
+    expected = json_file(root / INDEX)["files"][DOCUMENTS["pdf"]]
+    record = download_inventory(root)["HIMS"]["pdf"]
+    require(all(record.get(k) == expected[k] for k in ("bytes", "sha256")),
+            "HIMS Drive receipt does not identify the independently reviewed PDF")
+    require(not (edition / DOCUMENTS["pdf"]).exists(), "Do not put the private download in the repository")
+    supplied = os.environ.get("MIDAS_HIMS_PRIVATE_PDF")
+    if supplied:
+        pdf = Path(supplied)
+        require(pdf.is_file() and pdf.stat().st_size == expected["bytes"] and digest(pdf) == expected["sha256"],
+                "HIMS local PDF differs from the reviewed private edition")
+        return pdf
+    browser = os.environ.get("MIDAS_PDF_BROWSER") or next(
+        (shutil.which(name) for name in ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser")
+         if shutil.which(name)), None)
+    require(browser, "HIMS print check requires a Chromium browser or a verified local PDF")
+    proof = directory / "proof.pdf"
+    subprocess.run([browser, "--headless", "--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage",
+                    "--disable-background-networking", "--no-pdf-header-footer", "--print-to-pdf-no-header",
+                    "--user-data-dir=" + str(directory / "profile"), "--print-to-pdf=" + str(proof),
+                    (edition / "index.html").resolve().as_uri()], check=True, timeout=160, capture_output=True)
+    require(proof.is_file() and proof.stat().st_size > 8000, "HIMS print proof missing")
+    return proof
+
+
+def delivery(root, dist, catalogue, index):
+    downloads = download_inventory(root)
+    records = {row["ticker"] for row in catalogue["records"]}
+    full = {row["ticker"] for row in json_file(dist / "data/thesis-reports.json")["reports"]}
+    require(set(downloads) == records, "Missing or unexpected Drive receipts")
+    seen = set()
+    for symbol in records:
+        expected = {"pdf", "xlsx"} if symbol in full else {"pdf"}
+        require(set(downloads[symbol]) == expected, "Incomplete delivery for " + symbol)
+        for receipt in downloads[symbol].values():
+            require(re.fullmatch(r"[a-zA-Z0-9_-]{20,100}", receipt["id"])
+                    and receipt["id"] not in seen and receipt["bytes"] > 1000
+                    and re.fullmatch(r"[a-f0-9]{64}", receipt["sha256"]), "Invalid or duplicate Drive receipt")
+            seen.add(receipt["id"])
+    files = downloads["HIMS"]
+    urls = {key: "https://drive.google.com/file/d/" + item["id"] + "/view" for key,item in files.items()}
+    article = dist / "reports/HIMS/index.html"
+    content = article.read_bytes()
+    marker = b'<p class="edition-links">'
+    require(content.count(marker) == 1, "HIMS screen-only navigation missing")
+    labels = {"pdf":"PDF privado", "xlsx":"Excel de valoración privado"}
+    controls = "".join(
+        f'<a data-private-file="{key}" href="{urls[key]}" target="_blank" rel="noopener noreferrer">{label} ↗</a> '
+        for key,label in labels.items()
+    ) + '<a href="../../index.html?view=method#valoracion">Cómo se calcula</a> '
+    insertion = controls.encode("utf-8")
+    article.write_bytes(content.replace(marker, marker + insertion, 1))
+    served = article.read_bytes()
+    require(served.count(insertion) == 1 and served.replace(insertion, b"", 1) == content
+            and hashlib.sha256(content).hexdigest() == index["files"]["index.html"]["sha256"],
+            "Delivery altered the reviewed article")
+    return {"pdf": urls["pdf"], "xlsx": urls["xlsx"], "xlsx_sha256": files["xlsx"]["sha256"],
+            "html_sha256": digest(article), "reviewed_html_sha256": digest(root / EDITION / "index.html"),
+            "navigation_sha256": hashlib.sha256(insertion).hexdigest(),
+            "delivery_change": "Only screen navigation was added to the sealed HTML. Drive controls access."}
+
+
+
 def validate(root, catalogue):
     index, _ = assets(root)
     base = root / EDITION
     terms = configured_terms()
     for name, metadata in index["files"].items():
+        if name == DOCUMENTS["pdf"]:
+            continue  # verified separately by private_pdf()
         path = base / name
         require(path.resolve().is_relative_to(base.resolve()) and not path.is_symlink(),
                 "Out-of-scope HIMS asset: " + name)
@@ -176,20 +253,21 @@ def validate(root, catalogue):
                 if key != "currency") and catalogue["currency"] == "USD",
             "HIMS public valuation differs from the reviewed catalogue")
 
-    pdf = base / DOCUMENTS["pdf"]
-    if shutil.which("pdftotext"):
-        pdf_text = subprocess.run(["pdftotext", "-layout", str(pdf), "-"], check=True,
-                                  capture_output=True, text=True).stdout
-        pdf_links = subprocess.run(["pdfinfo", "-url", str(pdf)], check=True,
-                                   capture_output=True, text=True).stdout
-    else:
-        from pypdf import PdfReader
-        reader = PdfReader(pdf)
-        pdf_text = "\n".join(page.extract_text() for page in reader.pages)
-        pdf_links = "\n".join(
-            str(annotation.get_object().get("/A", {}).get("/URI", ""))
-            for page in reader.pages for annotation in page.get("/Annots", ())
-        )
+    with tempfile.TemporaryDirectory(prefix="midas-private-proof-") as directory:
+        pdf = private_pdf(root, Path(directory))
+        if shutil.which("pdftotext"):
+            pdf_text = subprocess.run(["pdftotext", "-layout", str(pdf), "-"], check=True,
+                                      capture_output=True, text=True).stdout
+            pdf_links = subprocess.run(["pdfinfo", "-url", str(pdf)], check=True,
+                                       capture_output=True, text=True).stdout
+        else:
+            from pypdf import PdfReader
+            reader = PdfReader(pdf)
+            pdf_text = "\n".join(page.extract_text() for page in reader.pages)
+            pdf_links = "\n".join(
+                str(annotation.get_object().get("/A", {}).get("/URI", ""))
+                for page in reader.pages for annotation in page.get("/Annots", ())
+            )
     require("Hims & Hers Health" in pdf_text and "Sankey" in pdf_text
             and not PRIVATE.search(pdf_text) and not contains_private_term(pdf_text, terms),
             "HIMS PDF content or privacy check failed")
@@ -208,19 +286,20 @@ def package(root, dist):
     index, review = validate(root, hims)
     reports = dist / "reports"
     for name in index["files"]:
+        if name == DOCUMENTS["pdf"]:
+            continue
         src = root / EDITION / name
-        dst = reports / "HIMS" / name if name != DOCUMENTS["pdf"] else reports / "HIMS.pdf"
+        dst = reports / "HIMS" / name
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(src, dst)
         require(digest(dst) == index["files"][name]["sha256"], "Packaged HIMS checksum mismatch")
     public = dict(review, released_artifact={
         "publication_status": "five_independent_gates",
         "html": URL + "/index.html",
-        "pdf": URL + ".pdf",
+        **delivery(root, dist, catalogue, index),
         "registry": URL + "/" + DOCUMENTS["numeric_registry"],
         "asset_index": URL + "/EDITION_FILES.json",
         "evidence_index": URL + "/" + DOCUMENTS["evidence_index"],
-        "html_sha256": index["files"]["index.html"]["sha256"],
         "pdf_sha256": index["files"][DOCUMENTS["pdf"]]["sha256"],
     })
     write_json(reports / "HIMS-approval.json", public)

@@ -60,7 +60,10 @@ class WebMirrorTests(unittest.TestCase):
         # alone missed a print override that left-aligned the entire book.
         edition = ROOT / "research/hims/framework-2026-12-08.3/edition"
         markup = (edition / "index.html").read_text(encoding="utf-8")
-        pdf = edition / "HIMS-portal-local.pdf"
+        from audit_hims_complete_release import private_pdf
+        scratch = tempfile.TemporaryDirectory(prefix="midas-hims-test-")
+        self.addCleanup(scratch.cleanup)
+        pdf = private_pdf(ROOT, Path(scratch.name))
         boxes = subprocess.run(["pdftotext", "-bbox-layout", str(pdf), "-"],
                                capture_output=True, check=True, timeout=60).stdout
         # Match narrative text up to its first citation or other inline tag.
