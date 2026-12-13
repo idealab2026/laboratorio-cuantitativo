@@ -51,6 +51,74 @@ class ClockWakeupTest(unittest.TestCase):
                              "operator_or_backup_active")
             sent.assert_not_called()
 
+    def test_source_only_push_does_not_hide_a_missing_close_or_duplicate_a_live_capture(self):
+        now = datetime(2026, 12, 13, 11, 0, tzinfo=timezone.utc)
+        push = {"id": 91, "workflow_id": 42, "event": "push", "head_sha": "a" * 40,
+                "path": ".github/workflows/" + wakeup.CAPTURE, "head_branch": "main",
+                "status": "queued", "conclusion": None, "run_attempt": 1,
+                "created_at": "2026-12-07T19:13:03Z", "updated_at": "2026-12-07T19:13:03Z"}
+        publisher = {**push, "id": 92, "event": "schedule", "status": "completed",
+                     "created_at": "2026-12-11T00:01:00Z", "updated_at": "2026-12-11T00:10:00Z",
+                     "conclusion": "success"}
+        health = {"expected_session": "2026-12-10", "status": "snapshot_verified",
+                  "run_id": "92", "captured_at_utc": "2026-12-11T00:03:00Z"}
+        empty = {"total_count": 0, "jobs": []}
+
+        def inventory(queued=push, later=publisher, jobs=empty, current=push, extra=None):
+            def get(path):
+                if path == "actions/runs/92":
+                    return later
+                if path == "actions/runs/91/jobs?filter=all&per_page=1":
+                    return jobs
+                if path == "actions/runs/91":
+                    return current
+                status = path.split("status=")[1].split("&")[0]
+                count = (1 if status == "queued" else 0) + int(extra == status)
+                return {"total_count": count, "workflow_runs": [queued] if count else []}
+            return get
+
+        with patch.object(wakeup, "remote_file", return_value=health), \
+             patch.object(wakeup, "dispatch", return_value={"status": "workflow_dispatched"}) as sent:
+            for case in (inventory(extra="queued"), inventory(extra="in_progress"),
+                         inventory(extra="waiting"), inventory(jobs={"total_count": 1, "jobs": [{}]}),
+                         inventory(queued={**push, "event": "schedule"}),
+                         inventory(queued={**push, "event": "workflow_dispatch"}),
+                         inventory(queued={**push, "run_attempt": 2}),
+                         inventory(current={**push, "status": "in_progress"}),
+                         inventory(later={**publisher, "conclusion": "failure"}),
+                         inventory(later={**publisher, "workflow_id": 43}),
+                         inventory(later={**publisher, "head_branch": "other"})):
+                with patch.object(wakeup, "api", side_effect=case):
+                    result = wakeup.tick({}, Path("unused"), clock=lambda: now)
+                    self.assertEqual(result["status"], "capture_active")
+                    sent.assert_not_called()
+            with patch.object(wakeup, "api", side_effect=inventory()):
+                result = wakeup.tick({}, Path("unused"), clock=lambda: now)
+                self.assertEqual(result["superseded_push_run_id"], 91)
+                self.assertEqual(result["verified_capture_run_id"], 92)
+                self.assertEqual(sent.call_args.args[2:4], ("2026-12-11:capture", wakeup.CAPTURE))
+                sent.assert_called_once()
+                health["expected_session"] = "2026-12-11"
+                result = wakeup.tick({}, Path("unused"), clock=lambda: now)
+                self.assertEqual(result["status"], "source_current")
+                sent.assert_called_once()
+
+    def test_recent_or_unverified_push_and_other_workflows_still_block(self):
+        now = datetime(2026, 12, 13, 11, 0, tzinfo=timezone.utc)
+        push = {"id": 20, "workflow_id": 42, "event": "push", "head_sha": "a" * 40,
+                "path": ".github/workflows/" + wakeup.CAPTURE, "head_branch": "main",
+                "status": "queued", "conclusion": None, "run_attempt": 1,
+                "created_at": "2026-12-13T04:00:00Z", "updated_at": "2026-12-13T04:00:00Z"}
+        health = {"status": "snapshot_verified", "run_id": "21",
+                  "captured_at_utc": "2026-12-13T05:10:00Z"}
+        with patch.object(wakeup, "api", return_value={"total_count": 1, "workflow_runs": [push]}):
+            for workflow in (wakeup.CLOCK, wakeup.BACKUP, wakeup.CAPTURE):
+                self.assertTrue(wakeup.active(workflow, health=health, now=now, evidence={}))
+            self.assertTrue(wakeup.active(wakeup.CAPTURE, health={}, now=now, evidence={}))
+        with patch.object(wakeup, "api", return_value={"total_count": 1, "workflow_runs": []}):
+            with self.assertRaises(ValueError):
+                wakeup.active(wakeup.CAPTURE, health=health, now=now, evidence={})
+
     def test_preopen_wakes_only_the_guarded_backup(self):
         health = {"status": "snapshot_verified", "expected_session": "2026-12-07",
                   "missing_symbols": [], "sha256": "a" * 64,
