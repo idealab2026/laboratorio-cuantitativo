@@ -1,5 +1,5 @@
 // An edition can also be opened directly, outside the main site.
-const explanations = [
+export const explanations = [
  ["Quién puede recibir atención a distancia",
   "Un paciente puede querer el tratamiento y aun así quedarse fuera del servicio. Si su médico necesita otro registro para recetarlo en su estado, la plataforma tiene que contar con un profesional habilitado. Mientras lo consigue puede perder altas, retrasar renovaciones o derivar pacientes a una consulta presencial.",
   "La exposición varía según el tratamiento. En la oferta hormonal importa la continuidad de las recetas sujetas a control. Extender ese riesgo a todas las suscripciones exageraría el impacto. Una vía más clara para renovar tampoco concede a Hims una ventaja exclusiva frente a sus rivales.",
@@ -40,8 +40,8 @@ function readingNotes(root){
   note.className="mr-factor";
   note.setAttribute("aria-label",question);
   // Only editorial constants are interpolated. The evidence and the original matrix remain in place.
-  note.innerHTML='<span class="mr-editorial">Guía de lectura · Solo en la web</span><strong>'+question+'</strong><div class="mr-copy"><p>'+what+'</p><p>'+why+'</p></div>'+
-   '<p><b>Qué vigilar.</b> '+watch+'</p><div class="mr-related"><a href="#sub-'+a+'">'+first+' ↗</a><a href="#sub-'+b+'">'+second+' ↗</a></div>';
+  note.innerHTML='<span class="mr-editorial">Guía de lectura</span><strong>'+question+'</strong><div class="mr-copy"><p>'+what+'</p><p>'+why+'</p></div>'+
+   '<p><b>Qué vigilar.</b> '+watch+'</p><div class="mr-related"><a href="#sub-'+a+'">'+a.replace('-', '.')+' · '+first+' ↗</a><a href="#sub-'+b+'">'+b.replace('-', '.')+' · '+second+' ↗</a></div>';
   if(i===5) section.querySelector("h3").after(note);
   else section.append(note);
  });
@@ -49,11 +49,22 @@ function readingNotes(root){
 
 // Keep consecutive prose together. Wide objects and their captions never enter a column.
 function prose(root,standalone){
- const parents=standalone?'section[id^="sub-"]':'.thesis-report-section,.thesis-report-copy,.thesis-source-body,.thesis-report-decision';
+ // A display formula can be embedded between two runs of ordinary prose.
+ // Keep its punctuation with it and span both columns for the formula only.
+ for(const formula of root.querySelectorAll("p > .latex-equation")){
+  const next=formula.nextSibling;
+  if(next?.nodeType===Node.TEXT_NODE && /^[.;,]/.test(next.data)){
+   formula.append(next.data[0]);
+   next.deleteData(0,1);
+   formula.classList.add("mr-punctuated");
+  }
+  if(!formula.parentElement.matches(".note"))formula.parentElement.classList.add("mr-mixed");
+ }
+ const parents=standalone?'section[id^="sub-"],.calculation-block':'.thesis-report-section,.thesis-report-copy,.thesis-source-body,.thesis-report-decision,.calculation-block';
  for(const parent of root.querySelectorAll(parents)){
   let block=null,size=0;
   for(const item of Array.from(parent.children)){
-   if(!item.matches('p:not(.note,.technical-note,.thesis-report-muted,.thesis-source-intro,[id])') ||
+   if(!item.matches('p:not(.note,.thesis-report-muted,.thesis-source-intro,[id])') ||
       item.querySelector(".latex-equation,.equation-steps,.katex-display,table,svg,figure,pre")){
     block=null;
     continue;
@@ -68,6 +79,15 @@ function prose(root,standalone){
    size+=item.textContent.length;
   }
  }
+}
+
+// Standalone HIMS uses its approved chapter ids. New theses already
+// contain their own six company-specific PESTEL sections in the article.
+export function prepareThesisLayout(root,standalone=false){
+ if(!root || root.classList.contains("mr-ready"))return;
+ if(standalone)readingNotes(root);
+ prose(root,standalone);
+ root.classList.add("mr-ready");
 }
 
 const normalize=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
@@ -206,14 +226,16 @@ export function mountThesisReader(root,standalone=false){
  on(window,"scroll",schedule);
  on(window,"resize",schedule);
  on(window,"hashchange",schedule);
- if(standalone)readingNotes(root);
- prose(root,standalone);
- root.classList.add("mr-ready");
+ prepareThesisLayout(root,standalone);
  root.append(toggle,side);
  reset();
  requestAnimationFrame(reveal);
  return ()=>{ctrl.abort();cancelAnimationFrame(frame);toggle.remove();side.remove();root.classList.remove("mr-open","mr-ready")};
 }
 
-if(typeof document!=="undefined"&&document.body?.querySelector(":scope > header.review-cover"))
- mountThesisReader(document.body,true);
+if(typeof document!=="undefined"){
+ const standalone=!!document.body?.querySelector(":scope > header.review-cover");
+ if(document.documentElement.hasAttribute("data-midas-print")){
+  prepareThesisLayout(standalone?document.body:document.querySelector("article.thesis-report"),standalone);
+ }else if(standalone)mountThesisReader(document.body,true);
+}

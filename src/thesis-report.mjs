@@ -1676,7 +1676,7 @@ export const THESIS_DOWNLOADS = Object.freeze({
  "CMS":{"pdf":{"id":"1mMLZvpyfGv9lebcAiR2ivZbQu1if0stB","sha256":"a47bed4cfb17e602042b40830dcd40f9370e02374332342ad72be1ac1da079b8","bytes":55036}},
  "DTE":{"pdf":{"id":"1CMPaOMHoLXAEA7wiKnRvlWzdxEAOJ9rD","sha256":"6671c0373e2d2393b2da105ce9578cc222fc8a263aaf162509b93af16de41f57","bytes":55934}},
  "FE":{"pdf":{"id":"1o2F86Ya-Z9Xjn315RsEoxg7OSEzkF3hx","sha256":"bb8f5989cbbf6566c415e52eec5d3cdb2e41e7091d1953d9d6280ae95266dbbc","bytes":51112}},
- "HIMS":{"pdf":{"id":"1adGsn1ibW9XpmsSsuGAvOtbIkaDtgfWB","sha256":"0adb12dbdafc221bab77ef33bbed83d8d02708b671881b9e4347f5986d35ce6d","bytes":4013475},"xlsx":{"id":"13sKecIWYk78gXWi407rrh-VjW2QxgdEF","sha256":"74bbf618d30015c583ddc4db0c4f4c941849c454b0367e1259f4746493e6cf17","bytes":207031}},
+ "HIMS":{"pdf":{"id":"1adGsn1ibW9XpmsSsuGAvOtbIkaDtgfWB","sha256":"841ef6bca3d5d7c72be7ecb3653fb244c87bcadd02bd4f5c90379c52856f963d","bytes":4270205},"xlsx":{"id":"13sKecIWYk78gXWi407rrh-VjW2QxgdEF","sha256":"74bbf618d30015c583ddc4db0c4f4c941849c454b0367e1259f4746493e6cf17","bytes":207031}},
  "META":{"pdf":{"id":"1A9x69-1QHsOV4Aj8e2bUbMHuPmQgCKDd","sha256":"4cf2d8c12b363db75256f0ff146ff730fc42d791ecc7d4cd4c5bfa7c87a82147","bytes":95177},"xlsx":{"id":"1vHo04iMshu7ZIGwaQSw7aV0jWcdHppQv","sha256":"e66cf370c3d97894784b40d5db7e68b7ac9f6e9828c69d69c4f37e5e666d1197","bytes":208860}},
  "MOG.A":{"pdf":{"id":"19bFDzPjK7027gSFIuxLB-SEHTYeiPkqL","sha256":"5ea184c5cd018f4eb7c17219d8ee1503a2f9614b766cbcd0ffe123e5095395a1","bytes":47736}},
  "MP":{"pdf":{"id":"1T3ppAB64iAbHcZnI7gXC8EH70ttJQ-JI","sha256":"1a31a334634651e48d18884754a70dcb27da32937df315eb13a004bf2cdcf766","bytes":48036}},
