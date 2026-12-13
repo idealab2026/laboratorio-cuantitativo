@@ -22,9 +22,17 @@ test("The three paths reconcile to the independently reviewed price, dates, DCF 
   const dcf=rows.find(r=>r[0]===scenario&&r[1]==="31/12/2031 (total)");
   const entries=rows.find(r=>r[0]===scenario&&r[6]==="14,87"&&r[7]?.includes("%")&&r.length===9);
   assert.ok(equity&&dcf&&entries,scenario);
-  [x.flow,x.multiple,x.enterprise,x.equity,x.shares,x.exit].forEach((value,i)=>close(value,num(equity[[1,2,3,6,7,8][i]]),.00000051));
-  close(x.exit,reviewed.valuation[key+"Target"]);
-  close(x.cagr,reviewed.valuation[key+"Cagr"]);
+  // The signed study is a baseline for reconciliation, not an instruction to select its price.
+  const legacy=reviewed.valuation[key+"Target"];
+  close(num(equity[8]),legacy,.00000051);
+  close(100*((legacy/14.87)**(365.25/1853)-1),reviewed.valuation[key+"Cagr"]);
+  close(x.flow,num(equity[1]),.00000051);
+  const updated={bear:.8998170170356976,base:5.823171104136107,bull:23.88056644100114};
+  close(x.exit,updated[key]);
+  close(x.cagr,100*((x.exit/14.87)**(365.25/1853)-1));
+  close(x.enterprise,x.recurrent/.12);
+  close(x.enterprise,x.flow*x.multiple);
+  close(x.recurrent,x.flow+x.working-5);
   close(x.c.dcf,num(dcf.at(-1)),.00000051);
   assert.equal(x.path.length,6);
   close(x.economic,x.flow-x.expansion);
@@ -33,7 +41,7 @@ test("The three paths reconcile to the independently reviewed price, dates, DCF 
   close(x.shares*x.exit,x.equity);
   for(const [i,rate] of [10,12,15,20].entries()){
    const alternate=thesisScenario(key,rate);
-   close(alternate.entry,num(entries[2+i]),.00000051);
+   close(legacy/(1+rate/100)**(1853/365.25),num(entries[2+i]),.00000051);
    close(alternate.entry*(1+rate/100)**(1853/365.25),x.exit);
    assert.equal(alternate.exit,x.exit);
    assert.equal(alternate.cagr,x.cagr);
@@ -41,15 +49,18 @@ test("The three paths reconcile to the independently reviewed price, dates, DCF 
  }
 });
 
-test("The multiple, financing, options and convertible are applied once, with a cap only in the upside case",()=>{
+test("The multiple, financing, options and convertible are applied once, after solving the rights for each scenario",()=>{
  const [lo,mid,hi]=["bear","base","bull"].map(k=>thesisScenario(k));
  assert.equal(lo.c.options,0);
  assert.equal(mid.premium,0);
- close(hi.premium,230.314581,.00000051);
- close(mid.claims,-1162.923070531443+39.28064865);
+ close(hi.premium,0);
+ close(mid.claims,-1162.923070531443+1.640075*2.43+2.08564*5.01);
+ close(mid.c.options,1.640075+2.08564);
+ close(hi.c.options,7.726715);
+ assert.ok(hi.exit<402.5/(402.5*33.859/1000));
  for(const x of [lo,mid])close(x.enterprise,x.c.anchor*x.c.persistence*x.economic);
- assert.ok(hi.raw>mid.multiple);
- assert.equal(hi.multiple,mid.multiple);
+ for(const x of [lo,mid,hi])close(x.multiple,x.recurrent/.12/x.flow);
+ assert.notEqual(hi.multiple,mid.multiple);
  assert.equal(valuationExample().exit,mid.exit);
  assert.throws(()=>thesisScenario("typo"));
  assert.throws(()=>thesisScenario("base",0));

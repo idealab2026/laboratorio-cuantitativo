@@ -4,7 +4,7 @@ Versión: 2026-12-08. Se aplica a todas las tesis de empresas, completas o parci
 
 ## Historial del marco · 13 de diciembre de 2026
 
-La edición 2026-12-13.1 conserva los trece capítulos y las dos gráficas iniciales de 9.4. Añade tres figuras, dos tablas y una hoja de cálculo por emisor. El [registro de revisiones](THESIS_94_REVIEWS.json) vincula las series, el contenido de 9.4, las páginas y los dictámenes con las huellas de los PDF y libros privados. La investigación anterior mantiene su fecha, precio y alcance de aprobación.
+La edición 2026-12-13.2 conserva los trece capítulos y las dos gráficas iniciales de 9.4. Añade tres figuras, dos tablas y una hoja de cálculo por emisor. El [registro de revisiones](THESIS_94_REVIEWS.json) vincula las series, el contenido de 9.4, las páginas y los dictámenes con las huellas de los PDF y libros privados. La investigación anterior mantiene su fecha, precio y alcance de aprobación.
 
 | Emisor | Qué condiciona la comparación |
 |---|---|
@@ -18,7 +18,7 @@ La edición 2026-12-13.1 conserva los trece capítulos y las dos gráficas inici
 
 Las veinte fichas de seguimiento tienen archivo documental. Recibirán el modelo de valoración cuando exista una tesis completa. La web muestra el inventario bajo la portada y ofrece acceso directo a los informes regulatorios de 9.4. La copia impresa cierra con el inventario desplegado.
 
-## 1. Marco común de la tesis maestra · 2026-12-13.1
+## 1. Marco común de la tesis maestra · 2026-12-13.2
 
 Catálogo mínimo autorizado: 13 capítulos, 99 subepígrafes, 72 tablas de datos y 35 familias de gráficas y herramientas visuales. La numeración siguiente indica el lugar exacto de cada entrega. Metodología de MIDAS muestra la misma lista, tomada de `THESIS_FRAMEWORK` en `src/thesis-report.mjs`.
 
@@ -330,7 +330,7 @@ Desarrollar las seis dimensiones antes de la matriz. Para cada una explicar con 
 - **Gráfica: Ventas LTM frente a cotización indexada** (`sales_price_indexed`). Formato: Barras de ventas y línea de precio, eje porcentual común. Series y contenido: Cinco años, frecuencia trimestral, base 0 % común; cierres ajustados por splits, sin dividendos. Datos conocidos a cada fecha, fechas de publicación y de mercado; no unir datos futuros ni rellenar huecos.
 - **Gráfica: Ventas LTM frente a múltiplos de valoración** (`sales_multiple_overlay`). Formato: Barras de ventas LTM absolutas y líneas de múltiplos en doble eje rotulado. Series y contenido: Cinco años, mismo calendario; EV/ventas LTM como referencia industrial y P/S como contraste cuando sea calculable; alternativa sectorial justificada. Compresión/expansión, rango histórico, puente a valoración; sin retorno automático al múltiplo medio.
 
-**Extensión de caja y decisión de salida · 2026-12-13.1**
+**Extensión de caja y decisión de salida · 2026-12-13.2**
 
 - **Gráfica · Ventas LTM y EV sobre las dos medidas de caja** (`sales_cash_ltm`). Doble eje trimestral. Barras de ventas y líneas de EV/FCF normalizado continua y convencional discontinua. Mostrar por separado el corte de valoración.
 - **Gráfica · Caja LTM y sus múltiplos** (`cash_multiple_ltm`). Barras agrupadas y líneas en doble eje. FCF normalizado y CFO menos CapEx total con sus respectivos múltiplos. Mismos cierres y leyenda que el gráfico de ventas.
@@ -556,3 +556,9 @@ Aplicar la sección «Entrega de la valoración por empresa» de [la plantilla d
 Las seis dimensiones del PESTEL deben desarrollarse íntegramente en ambos formatos. La explicación de cada factor, su transmisión a las variables del modelo y el indicador que se vigilará forman parte de la tesis. Mantener el título con su explicación. La matriz y su gráfico sirven de resumen.
 
 Antes de publicar, comparar el PDF descargable con la vista web, comprobar en el documento impreso ambos márgenes de las dos columnas en los trece capítulos y actualizar los localizadores de secciones, tablas y gráficos. Revisar la composición de las páginas, conservar el dictamen anterior con sus huellas y registrar la nueva revisión de presentación. Al sustituir el PDF en Drive, mantener su identificador y los permisos privados, volver a descargarlo y verificar contenido y acceso.
+
+## Decisión trazable de salida · 2026-12-13.2
+
+La decisión de 9.4 precede a la sensibilidad. El registro de figuras mantiene los cinco gráficos y los dos Sankey. Las curvas de ventas, caja y precio deben identificar qué parte del histórico se utiliza o rechaza y el efecto sobre la valoración. La tabla de decisión <code>cash_choice</code> identifica el método, muestra utilizable, denominador y definición, múltiplo seleccionado o implícito, EV, derechos, títulos, plazo y comparación de precios. En una excepción por descuento de flujos comprobar también los componentes del EV. En todos los formatos se distingue una referencia bajo revisión del objetivo central.
+
+Separar visualmente cada cifra retirada de la decisión que la reemplaza. Reservar la edición anterior para conciliaciones. Vincular el mapa metodológico y el libro a la misma regla. La entrada para el 15 % se obtiene al final. No utilizarla para calibrar múltiplos. El Excel distingue CAGR por fechas y cinco años exactos y conserva las fórmulas originales de comparación.

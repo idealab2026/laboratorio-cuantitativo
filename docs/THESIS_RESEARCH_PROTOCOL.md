@@ -145,3 +145,42 @@ Aplicar la sección «Entrega de la valoración por empresa» de [la plantilla d
 2. G03. Antes de fijar la salida, contrastar gráficas A, B y C, mediana y media válidas, actual, pares y dos bandas del 20 %. Cuantificar ventas, caja, cotización y deuda por separado. Entregar la sensibilidad y su efecto en la decisión con un motivo para cada exclusión. Las discrepancias sustanciales reabren G03 y quedan registradas con ambos resultados.
 3. G04. Otro revisor debe reproducir el puente de acciones, opciones y convertibles, buscar adelanto de información, sesgos de supervivencia, outliers, distorsión fiscal y concentración en pocos ejercicios. Debe proponer y probar una hipótesis rival y comprobar que el mismo factor no reduce tres veces la valoración.
 4. G05. En framework_coverage.cash_review declarar timing, reconciliation, sample, divergence, terminal_choice, countercase, double_count y delivery como observaciones verificables. Incluir sensitivity_refs con selected, current, median, mean, peers, down20 y up20. Validar fuentes agrupadas al principio y al final respectivamente, gráficos, cálculos, permisos privados y localizadores de web, PDF y hoja 9.4. Un dato ausente se explica. Para omitir un elemento obligatorio por incompatibilidad sectorial aplicar la excepción del estándar.
+
+## Selección de la salida sin objetivo previo · 2026-12-13.2
+
+Esta regla sustituye el uso de factores fijos de persistencia. El esquema de 9.4 se conserva. El algoritmo y sus pruebas están en [la selección](../src/thesis-choice.mjs) y [el control de independencia](../tests/thesis-cash.test.mjs).
+
+1. G01 reconstruye a cada publicación las cuentas disponibles, el primer cierre posterior, títulos y deuda. La fila REF sirve para comparar. Se excluye de la estimación. Se declaran las definiciones de impuestos, SBC, circulante, mantenimiento, perímetro, divisa y fecha fiscal.
+2. G02 identifica qué puede persistir. Los capítulos 2 a 4 determinan comparabilidad, ventaja y competencia. Los capítulos 5 y 6 aportan márgenes, conversión, retorno incremental y asignación del capital. Los capítulos 7 y 8 especifican qué evidencia invalida la hipótesis. No asignar pesos automáticos al PESTEL ni a una ventaja sin contrastar.
+3. G03 registra el régimen, la justificación causal, hipótesis, horizonte y regla de selección antes de abrir el precio anterior. Aceptar solo datos operativos, series y supuestos identificables. El selector desconoce el coste de entrada del inversor, el objetivo, el precio anterior de salida y la rentabilidad deseada. La cotización de cada cierre histórico forma parte del EV de esa observación. En 9.4 se resuelve el múltiplo o el valor del negocio. En 9.5 se saldan deuda y derechos al precio resultante. Después se calculan CAGR, entradas, contraste por flujos, sensibilidad y conciliación con la edición previa.
+4. Si se estima persistencia histórica utilizar parejas positivas y homogéneas con la misma distancia temporal que la proyección. Separar el efecto del EV del efecto del denominador. Informar número de parejas, independencia, solapamiento, dispersión, cambio de régimen, exclusiones y prueba fuera de muestra si existe. Una sola pareja a un año no permite extrapolar cinco años. Si la evidencia falla, omitir la prima no demostrada y exponer el supuesto alternativo con su rango. No confundir retención de clientes con retención del múltiplo.
+5. G04 recalcula sin conocer el resultado, excluye extremos, comprueba cambio de régimen, sensibilidad de tipos, vida económica, financiación, derechos y comparabilidad. Evalúa el precio de equivocarse y qué flujo o rentabilidad exigiría la regla retirada. Las sensibilidades estáticas mantienen la financiación, por lo que un cambio en capex que genere déficit requiere una trayectoria financiera completa. Donde no exista continuidad se deja sin precio. No se penaliza dos veces el mismo riesgo.
+6. G05 verifica que borrar o alterar el valor previo deja el resultado invariante y que variar una entrada pertinente sí afecta a la decisión. Conciliar 9.4, puente, resumen, seguimiento, conclusión, libro y PDF. Verificar los bytes privados y su titular. Conservar actas y versiones anteriores, con sus alcances y reservas. Los resultados son escenarios al corte, sin cotizaciones nuevas ni garantías de retorno.
+
+### Regla documentada por emisor
+
+| Caso y evidencia | Regla y límite |
+|---|---|
+| HIMS. Última caja negativa, ningún par positivo a cinco años, retorno incremental FY25 del 7,52 % sobre capital estrecho. | Se conserva el modelo operativo y de financiación hasta 2031. A partir de 2032 se capitaliza la capacidad estacionaria de un negocio en continuidad. Se reabre si las cohortes y la remuneración de capital nuevo acreditan una ventaja sostenible. |
+| ADBE. Los cuatro últimos cierres tras resultados quedan bajo la mediana de los cuatro ejercicios anteriores a FY25. | Mediana de un año de publicaciones para cubrir estacionalidad con el nuevo régimen. Quitar el efecto del interés antes de aplicar EV. Contraste condicionado por financiación y recompras. |
+| CAT. Cinco intervalos fiscales industriales positivos con oscilación de pedidos. | Mediana de cierres fiscales, una observación por año. Filial a libros una sola vez. No sumar recorte discrecional por inversión. Cinco años no garantizan cubrir un ciclo. |
+| PLTR. Margen previsto superior al historial y varios flujos no positivos. | Descontar cinco años de caja por título con transición de crecimiento y margen, más residual. La SBC permanece en EBIT. El 1 % anual de emisión adicional es un estrés alternativo, separado de esa compensación. Se mantiene la conversión y se somete a estrés. La persistencia implícita exige ejecución comercial. |
+| MSFT y META. Inversión superior a reposición, con infraestructura y compromisos de varios años. | Separar flujos explícitos y residual descontados al horizonte. EV sobre flujo normalizado es un resultado. Revisar ambas partes si cambian vida útil o rendimientos. |
+| SYM. Anticipos de proyectos y aceptación industrial. | Conservar el descuento con reinversión mínima. Separar caja, derechos y warrant al precio implícito. |
+| NAUT. Lanzamiento condicionado, sin observaciones positivas. | Flujo posterior a la transición sobre tasa menos crecimiento, menos inversión de transición, más caja y menos derechos. No atribuirle un múltiplo comercial de FCF de 2031. |
+
+Son políticas específicas de los cortes indicados. Una empresa nueva requiere justificar su ruta y sus límites. Una regla que pierde validez exige una nueva decisión, no una vuelta automática al múltiplo previo.
+
+### HIMS · trazabilidad del supuesto retirado
+
+En [los datos históricos](../research/hims/framework-2026-12-08.3/edition/evidence/workpapers/historical_extension_inputs.json), derivación anual de FY24 y FY25, el NOPAT pasa de 46,42725 a 79,20975 y el capital invertido de 176,465 a 612,173 MUSD. La variación de NOPAT dividida entre capital añadido mide un único intervalo y es sensible a adquisiciones. A cierre del último LTM el flujo normalizado vuelve a ser negativo. No existe calibración quinquenal.
+
+Usar los [inputs operativos](../research/hims/framework-2026-12-08.3/edition/evidence/workpapers/G03_IDC_DCF_RECONSTRUCTION_2026-12-10.json) y el calendario de deuda de 9.3. El flujo estacionario conserva reposición y SBC. Sin expansión tampoco aumenta el circulante. Se elimina el ahorro fiscal temporal de amortización adquirida. No se libera capital de golpe ni se perpetúa la deducción. En millones de USD,
+
+$$F_* = F_N+\Delta CC-\tau A,\qquad M=\frac{F_*}{r F_N},\qquad EV=M F_N.$$
+
+La tasa del activo de 12 % procede del centro del contraste de 9.6. Es una hipótesis preexistente. Mostrar 10 % y 14 %, además del DCF con transición. La continuidad nominal desde 2032 es un caso condicionado de madurez. La persistencia equivalente se calcula al final,
+
+$$p_{\rm equiv}= \frac{EV}{\overline{M}_{\rm FY}\,FCFF_{2031}}.$$
+
+No introducir ese cociente de vuelta en la valoración. La prueba inversa del 50 % exige un EV de 5.450,08 MUSD y 654,01 MUSD anuales al 12 %, frente a 340,97 MUSD sostenibles en el caso central. La alternativa con crecimiento requiere reconstruir inversión y financiación antes de acreditar una prima.

@@ -770,25 +770,69 @@ def standalone_parts(root):
     js = """
 import {readFileSync} from "node:fs";
 import {renderThesisDocumentArchive, verifyOfficialThesisDocuments} from "./src/public-theses.mjs";
-import {renderCashReview,archive94} from "./src/thesis-cash.mjs";
+import {renderCashReview,archive94,notice94,himsDecisions94} from "./src/thesis-cash.mjs";
 const cat=JSON.parse(readFileSync("data/public-theses.json","utf8"));
 const all=verifyOfficialThesisDocuments(cat.official_documents,new Set(cat.records.map(r=>r.ticker)),cat.official_document_types);
 const archive=renderThesisDocumentArchive("HIMS",all.get("HIMS"));
-console.log(JSON.stringify([archive,renderCashReview("HIMS",true),archive94("HIMS",archive)]));
+console.log(JSON.stringify([archive,renderCashReview("HIMS",true),archive94("HIMS",archive),notice94("HIMS"),himsDecisions94()]));
 """
-    docs, delta, screen = json.loads(subprocess.run(["node","--input-type=module","-e",js],cwd=root,
+    docs, delta, screen, notice, decisions = json.loads(subprocess.run(["node","--input-type=module","-e",js],cwd=root,
                                            capture_output=True,text=True,check=True).stdout)
     if not docs or not delta:
         raise ValueError("Missing HIMS archive or cash analysis")
-    return docs, delta, screen
+    return docs, delta, screen, notice, decisions
 
 
 def standalone_html(root, markup, printing=False):
-    docs, delta, screen = standalone_parts(root)
+    docs, delta, screen, notice, decisions = standalone_parts(root)
     anchor = '<section id="sub-9-4"><h3>9.4. Análisis histórico de múltiplos</h3>'
     end = '</section></section><script>'
     if any(markup.count(tag)!=1 for tag in [anchor,'</header>',end]):
         raise ValueError("Sealed HIMS insertion point changed")
+    # Preserve the signed source, but put the current decision before all legacy prices.
+    signed = markup
+    archived = '<details class="previous94"><summary>Base anterior · Evidencia, tablas y cálculos de conciliación. Las salidas de esta versión están sustituidas por 9.4.</summary>'
+    amendments = []
+    def place(match):
+        heading, key, body = match.groups()
+        active = decisions.get(key, "")
+        if key == "1-2":
+            sentence = re.search(r"El múltiplo de salida de aproximadamente 17 veces[^<]*?robusta\.", body)
+            if not sentence:
+                raise ValueError("Unexpected prior summary")
+            replacement = ("La salida se calcula con el flujo recurrente de un negocio que mantiene su escala. "
+                           "Los dos ejercicios positivos no acreditan una prima de crecimiento a cinco años. "
+                           "El apartado 9.4 cuantifica la diferencia con el cálculo anterior.")
+            amendments.append((replacement, sentence[0]))
+            return heading+body.replace(sentence[0], replacement, 1)+"</section>"
+        if key == "9-4":
+            # Keep sales series and both original figures visible before the old pricing work.
+            pivot = body.index("Traslación a los escenarios existentes")
+            offset = body.rindex("<h4",0,pivot)
+            new = body[:offset]+archived+body[offset:]+"</details>"
+        elif key in ("1-4","13-4"):
+            new = active+body
+        elif active:
+            new = active+archived+body+"</details>"
+        else:
+            return match[0]
+        # Mark historical rows even when the browser repeats a header on a later page.
+        if archived in new:
+            lead, previous = new.split(archived, 1)
+            previous = re.sub(r'(<thead>\s*<tr[^>]*>\s*<th\b[^>]*>)',
+                              lambda m: m[0]+'<span>QA11 anterior · </span>', previous)
+            previous = re.sub(r'(<figure\b[^>]*><h4[^>]*>)',
+                              lambda m: m[0]+'<span>QA11 anterior · </span>', previous)
+            new = lead + archived + previous
+        amendments.append((new,body))
+        return heading+new+"</section>"
+    markup = re.sub(r'(<section id="sub-([0-9]+-[0-9]+)"><h3>[^<]+</h3>)(.*?)</section>',place,markup,flags=re.S)
+    markup = re.sub(r'(<section id="(?:summary|valuation|calculations|conclusion)"><h2>[^<]+</h2>)', lambda m:m[0]+notice,markup)
+    unwrapped = markup.replace(notice,'')
+    for new,old in reversed(amendments):
+        unwrapped = unwrapped.replace(new,old,1)
+    if markup.count(notice)!=4 or unwrapped!=signed or not all(v in markup for v in decisions.values()):
+        raise ValueError("Invalid 9.4 decision layer")
     if printing:
         appendix = '<div class="m94-appendix"><h2>Fuentes · Archivo documental del apartado 12</h2>'+docs+'</div>'
         result = markup.replace(end, end.replace('<script>',appendix+'<script>'))

@@ -789,7 +789,7 @@ test("The current thesis template preserves source labels, equation notation and
    {id:"ESTADOS",title:"Estados financieros",url:"https://www.sec.gov/",locator:"Presentación de prueba"},
   ]};
  const html=renderThesisReport(record,report);
- assert.match(html,/data-thesis-framework="2026-12-13.1" lang="es"/);
+ assert.match(html,/data-thesis-framework="2026-12-13.2" lang="es"/);
  assert.ok(html.includes('<h4 class="thesis-source-subheading">Contraste de valoración</h4>'));
  assert.ok(html.includes('<p class="thesis-source-links"><a class="thesis-source-citation" href="#report-source-ESTADOS">Estados financieros [ESTADOS]</a>'));
  assert.ok(html.includes('<ul class="thesis-equations"><li>EV<sub>2031</sub> = <span class="thesis-source-number">−162,712345678 MUSD</span>'));
@@ -837,8 +837,8 @@ test("Valuation map binds every heading, and changing the required return only c
  assert.equal((formulas.match(/<math[ >]/g)||[]).length,13);
  assert.match(framework,/<div class="ta-math">.*<math[ >]/s);
  const x=valuationExample(), high=valuationExample(0,undefined,20);
- assert.ok(Math.abs(x.exit-13.76547592115)<1e-8);
- assert.ok(Math.abs(x.entry-6.77417903922)<1e-8);
+ assert.ok(Math.abs(x.exit-5.8231711041361)<1e-8);
+ assert.ok(Math.abs(x.entry-2.865662172624)<1e-8);
  assert.ok(high.entry<x.entry&&high.exit===x.exit&&high.cagr===x.cagr);
  assert.ok(valuationExample(-10).exit<x.exit);
 });
@@ -852,5 +852,5 @@ test("Five-period worksheet comparison uses the thesis price and leaves dated re
   assert.ok(Math.abs((m.exit/14.87)**(365.25/1853)-1-m.cagr/100)<1e-12);
   assert.equal(valuationExample(delta,undefined,10).cagr5,m.cagr5);
  }
- assert.ok(Math.abs(valuationExample().cagr5+1.53178788590577)<1e-9);
+ assert.ok(Math.abs(valuationExample().cagr5+17.09710117880058)<1e-9);
 });

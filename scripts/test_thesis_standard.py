@@ -47,7 +47,7 @@ class ThesisEvidenceContractTests(unittest.TestCase):
         self.report["section_layout"] = framework["sections"][1:]
         self.quality = {
             "framework_coverage": {
-                "cash_review": {**{k:"research/review-evidence.md" for k in ('timing', 'reconciliation', 'sample', 'divergence', 'terminal_choice', 'countercase', 'double_count', 'delivery')}, "sensitivity_refs": ['selected', 'current', 'median', 'mean', 'peers', 'down20', 'up20']},
+                "cash_review": {**{k:"research/review-evidence.md" for k in ('timing', 'reconciliation', 'sample', 'divergence', 'terminal_choice', 'countercase', 'double_count', 'delivery', 'selection_inputs', 'persistence_evidence', 'economic_bridge', 'independence_test')}, "sensitivity_refs": ['selected', 'current', 'median', 'mean', 'peers', 'down20', 'up20']},
                 "version": framework["version"],
                 "sections": [row[0] for row in framework["sections"]],
                 "subsections": copy.deepcopy(framework["subsections"]),
@@ -191,6 +191,14 @@ class ThesisEvidenceContractTests(unittest.TestCase):
     def test_cash_gate_requires_countercase(self):
         del self.quality["framework_coverage"]["cash_review"]["countercase"]
         self.assert_rejected("missing cash decision evidence")
+
+    def test_no_inherited_multiple(self):
+        for field in ("selection_inputs", "persistence_evidence", "economic_bridge", "independence_test"):
+            with self.subTest(field=field):
+                proof = self.quality["framework_coverage"]["cash_review"]
+                item = proof.pop(field)
+                self.assert_rejected("missing cash decision evidence")
+                proof[field] = item
 
     def test_cash_bands_are_mandatory(self):
         self.quality["framework_coverage"]["cash_review"]["sensitivity_refs"].pop()
