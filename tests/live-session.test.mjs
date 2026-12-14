@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {readLiveAttempts, readOperationalClock, renderLiveSession, renderOperationalOverview, sessionToday, buildIndividualTimelineRows, sessionFrequency} from "../src/live-session.mjs";
+import {readLiveAttempts, readOperationalClock, renderLiveSession, renderOperationalOverview, sessionToday, buildIndividualTimelineRows, sessionFrequency, sessionSaleReader} from "../src/live-session.mjs";
 
 const date = "2026-11-05";
 const capture = "market_data_xnys.yml";
@@ -224,13 +224,13 @@ test("Flat records show the same session's paper fills, with no synthetic times 
  assert.match(html,/data-session-algorithm="IL-010"/);
  assert.match(html,/data-session-record="fill" data-record-algorithm="IL-010"/);
  assert.match(html,/<th scope="col">Hora \(Madrid\)<\/th>/);
- assert.match(html,/<td>15:34<\/td><td>Compra<\/td><td class="session-flat-ticker">ABC<\/td>/);
+ assert.match(html,/<td>15:34<\/td><td class="session-flat-record buy" title="Compra">Compra<\/td><td class="session-flat-realized">—<\/td><td class="session-flat-ticker">ABC<\/td>/);
  assert.match(html,/<td class="session-flat-number">4<\/td><td class="session-flat-number">25 USD<\/td><td class="session-flat-number">100 USD<\/td>/);
  assert.equal((html.match(/data-session-record="fill"/g)||[]).length,1);
  assert.doesNotMatch(html,/\bOLD\b|\bFUTURE\b/);
  const datedOnly=renderLiveSession(session,live,now,false,1,{...context,clock:null});
  assert.match(datedOnly,/Diario de la sesión · sin hora individual publicada/);
- assert.match(datedOnly,/<td>N\/D<\/td><td>Compra<\/td><td class="session-flat-ticker">ABC<\/td>/);
+ assert.match(datedOnly,/<td>N\/D<\/td><td class="session-flat-record buy" title="Compra">Compra<\/td><td class="session-flat-realized">—<\/td><td class="session-flat-ticker">ABC<\/td>/);
  assert.equal((datedOnly.match(/data-session-record="fill"/g)||[]).length,1);
  const stale=renderLiveSession(session,live,now,false,1,{...context,clock:null,signals:{tracks:{
   "IL-010":{session:"2026-11-04",currency:"USD",executions:[{ticker:"OLD",action:"buy",price:25}]}}}});
@@ -372,4 +372,50 @@ test("The operational clock reads the current public journal without waiting for
  const session=sessionToday(plan,now),live={date,status:"ok",checked:now,attempts:[],partial:false};
  assert.match(renderLiveSession(session,live,now,false,1,{clock:current}),/Control operativo:/);
  assert.match(renderLiveSession(session,live,now,false,1,{clockError:true}),/No se pudo consultar el reloj operativo/);
+});
+
+test("Today's sale return uses the FIFO sold cost, commissions and unique fill evidence, never portfolio NAV",()=>{
+ const now=Date.parse(date+"T14:37:00Z"),session=sessionToday(plan,now);
+ const buy=(quantity,price,fee)=>({ticker:"ABC",side:"buy",quantity,price,fee,price_basis:"book_fill"});
+ const sell={ticker:"ABC",side:"sell",quantity:3,price:150,fee:3,price_basis:"book_fill"};
+ const history=[{date:"2026-11-03",actions:[buy(2,100,2)]},{date:"2026-11-04",actions:[buy(4,120,4)]}];
+ const track={currency:"USD",sessions:[...history,{date,actions:[sell]}],prices:{}};
+ const fill={ticker:"ABC",side:"sell",time:Date.parse(date+"T14:34:00Z"),price:150,quantity:3,fee:3};
+ const row={id:"IL-010",currency:"USD",confirmedCount:1,fills:[fill]};
+ const context={audit:{tracks:{"IL-010":track}}};
+ const result=sessionSaleReader(row,session,context)(fill);
+ assert.equal(result.cost,323);
+ assert.equal(result.pnl,124);
+ assert.ok(Math.abs(result.pct-100*124/323)<1e-10);
+ assert.equal(result.feeComplete,true);
+ assert.equal(sessionSaleReader(row,session,{})(fill),null);
+ assert.equal(sessionSaleReader(row,session,context)({...fill,quantity:4}),null);
+ const duplicate={...context,audit:{tracks:{"IL-010":{...track,sessions:[...history,{date,actions:[sell,sell]}]}}}};
+ assert.equal(sessionSaleReader(row,session,duplicate)(fill),null);
+ const proxy={...context,audit:{tracks:{"IL-010":{...track,sessions:[...history,{date,actions:[{...sell,price_basis:"historical_week_close_proxy"}]}]}}}};
+ assert.equal(sessionSaleReader(row,session,proxy)(fill),null);
+ const stale={audit:{tracks:{"IL-010":{...track,sessions:history}}}};
+ const clock={schema:"midas.operational_clock.v1",session:date,previous_session:"2026-11-04",checked_at_utc:date+"T14:35:00Z",
+  slots:{"IL-010":{status:"native_forward_settled",planned:1,observed:1,fills_count:1,fills:[{...sell,observed_at_utc:date+"T14:34:00Z"}],orders:[]}}};
+ assert.deepEqual(sessionSaleReader(row,session,stale,clock)(fill),result);
+ assert.equal(sessionSaleReader({...row,confirmedCount:2},session,stale,clock)(fill),null);
+ const html=renderLiveSession(session,{date,status:"ok",checked:now,attempts:[]},now,false,1,{...stale,clock});
+ assert.match(html,/<th scope="col">Registro<\/th><th scope="col">Rent\. realizada<\/th>/);
+ assert.match(html,/class="session-flat-record sell" title="Venta">Venta<\/td><td class="session-flat-realized"><strong class="session-flat-return gain"[^>]*>\+38,39 %<\/strong>/);
+});
+test("GS long sales and short openings do not share an invented acquisition cost",()=>{
+ const session=sessionToday(plan,Date.parse(date+"T14:37:00Z"));
+ const trade=(date,ticker,shares,price,fee,execution)=>({date,ticker,shares,price,fee,execution});
+ const book={positions:{ABC:1,SHORT:-2},trades:[
+  trade("2026-11-04","ABC",3,100,3,"next_open_ohlc_paper_not_observed"),
+  trade(date,"ABC",-2,110,2,"forward_observed_paper"),
+  trade(date,"SHORT",-2,30,1,"forward_observed_paper")
+ ]};
+ const row={id:"GS-04",currency:"USD"};
+ const read=sessionSaleReader(row,session,{gs:{books:{"GS-04":book}}});
+ assert.equal(read({ticker:"ABC",price:110,quantity:2}).pnl,16);
+ assert.equal(read({ticker:"ABC",price:110,quantity:2}).cost,202);
+ assert.deepEqual(read({ticker:"SHORT",price:30,quantity:2}),{notRealized:true});
+ const inconsistent=sessionSaleReader(row,session,{gs:{books:{"GS-04":{...book,positions:{ABC:5,SHORT:-2}}}}});
+ assert.equal(inconsistent({ticker:"ABC",price:110,quantity:2}),null);
 });

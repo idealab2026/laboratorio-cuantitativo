@@ -1678,37 +1678,48 @@ body:has(#app.method-reader) main.shell{max-width:none;padding-inline:clamp(14px
 @media print{.method-reader{display:block}.method-reader-index,.method-reader-toggle{display:none!important}}
 
 /* Today's session: a single flat register, no nested scrolling or disclosures. */
-#monitoring-live-status .session-live-heading{margin:8px 0 5px;gap:8px}
+.midas-today-mode main.shell{max-width:none;padding-inline:clamp(8px,1vw,20px)}
+.midas-today-mode .trading-room{margin-top:10px}
+.midas-today-mode .trading-workspace{padding:7px 8px 10px}
+#monitoring-live-status .session-live-heading{margin:5px 0 3px;gap:8px}
 #monitoring-live-status .session-live-heading h3{font-size:1.05rem}
-#monitoring-live-status .session-live-heading p,#monitoring-live-status .session-live-freshness{font-size:.72rem;margin:3px 0 6px}
-#monitoring-live-status .session-live-heading button{min-height:28px;padding:4px 9px}
+#monitoring-live-status .session-live-heading p,#monitoring-live-status .session-live-freshness{font-size:.72rem;margin:2px 0 5px}
+#monitoring-live-status .session-live-heading button{min-height:25px;padding:3px 8px}
 .session-flat-scroll{overflow:visible;max-height:none;max-width:100%;border:1px solid #dce5ed;border-radius:7px}
-.session-flat-table{width:100%;min-width:0;table-layout:fixed;border-collapse:separate;border-spacing:0;font:600 .70rem/1.25 system-ui,sans-serif}
-.session-flat-table thead th{position:sticky;top:calc(var(--midas-nav-inner-height,68px) + 1px);z-index:5;background:#f1f5f9;box-shadow:0 1px 0 #dce5ed;font:750 .67rem/1.2 system-ui,sans-serif;padding:7px 5px}
-.session-flat-table td{padding:4px 5px;vertical-align:middle;border-bottom:1px solid #e4e9ee;overflow-wrap:anywhere}
+.session-flat-table{width:100%;min-width:1320px;table-layout:fixed;border-collapse:separate;border-spacing:0;font:600 .70rem/1.15 system-ui,sans-serif}
+.session-flat-table thead th{position:sticky;top:calc(var(--midas-nav-inner-height,68px) + 1px);z-index:5;background:#f1f5f9;box-shadow:0 1px 0 #dce5ed;font:750 .67rem/1.15 system-ui,sans-serif;padding:5px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.session-flat-table td{padding:2px 4px;height:23px;vertical-align:middle;border-bottom:1px solid #e4e9ee;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .session-flat-table tbody tr:nth-child(odd)>td{background:#f3f6fa}
 .session-flat-table tbody tr:hover>td{background:#e8f0f7}
-.session-flat-table th:nth-child(1){width:15%}
-.session-flat-table th:nth-child(2){width:6%}
+.session-flat-table th:nth-child(1){width:19%}
+.session-flat-table th:nth-child(2){width:5%}
 .session-flat-table th:nth-child(3){width:6%}
 .session-flat-table th:nth-child(4){width:9%}
-.session-flat-table th:nth-child(5){width:6%}
-.session-flat-table th:nth-child(6){width:11%}
-.session-flat-table th:nth-child(7){width:6%}
-.session-flat-table th:nth-child(8){width:8%}
-.session-flat-table th:nth-child(9){width:8%}
-.session-flat-table th:nth-child(10){width:6%}
-.session-flat-table th:nth-child(11){width:19%}
-.session-flat-algorithm small{display:block;color:#63788b;font:500 .62rem/1.15 system-ui,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.session-flat-table th:nth-child(5){width:7%}
+.session-flat-table th:nth-child(6){width:5%}
+.session-flat-table th:nth-child(7){width:8%}
+.session-flat-table th:nth-child(8){width:6%}
+.session-flat-table th:nth-child(9){width:7%}
+.session-flat-table th:nth-child(10){width:7%}
+.session-flat-table th:nth-child(11){width:5%}
+.session-flat-table th:nth-child(12){width:16%}
+.session-flat-identity{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.session-flat-identity small{display:inline;color:#63788b;font:500 .66rem/1.15 system-ui,sans-serif}
 .session-flat-ticker{font-weight:750}
-.session-flat-number{font-variant-numeric:tabular-nums;text-align:right}
-.session-flat-table th:nth-child(n+7):nth-child(-n+10){text-align:right}
-.session-flat-status{display:inline-block;font:750 .64rem/1.2 system-ui,sans-serif;border-radius:4px;padding:3px 5px;color:#566b80;background:#e8eef4}
+.session-flat-number,.session-flat-realized{font-variant-numeric:tabular-nums;text-align:right}
+.session-flat-table th:nth-child(5),.session-flat-table th:nth-child(n+8):nth-child(-n+11){text-align:right}
+.session-flat-record.buy{color:#147655;font-weight:800}
+.session-flat-record.sell{color:#a73739;font-weight:800}
+.session-flat-return.gain{color:#147655}
+.session-flat-return.loss{color:#a73739}
+.session-flat-status{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;vertical-align:middle;font:750 .63rem/1.15 system-ui,sans-serif;border-radius:3px;padding:2px 4px;color:#566b80;background:#e8eef4}
 .session-flat-status.success{color:#147655;background:#e5f3ed}
 .session-flat-status.failure{color:#a73739;background:#fbeceb}
 .session-flat-status.running{color:#17669d;background:#e5f0f8}
 .session-flat-status.waiting{color:#805819;background:#fff3dc}
 .session-flat-status.unknown{color:#62516e;background:#f0ecf4}
-.session-flat-detail{font:500 .64rem/1.2 system-ui,sans-serif;color:#526980}
-@media(max-width:950px){.session-flat-table{min-width:940px}}
+.session-flat-detail{font:500 .65rem/1.15 system-ui,sans-serif;color:#526980}
+.session-flat-detail>div{display:flex;align-items:center;gap:4px;min-width:0}
+.session-flat-detail span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.session-flat-detail a{flex:none}
 @media(max-width:650px){.session-flat-table thead th{top:58px}}

@@ -1,5 +1,5 @@
 import {renderThesisLatex} from "./thesis-latex.mjs?v=8409af78cfed";
-import {LIVE_REFRESH_MS, readLiveAttempts, readOperationalClock, buildIndividualTimelineRows, renderLiveSession, sessionToday} from "./live-session.mjs?v=b8d2d9d041f3";
+import {LIVE_REFRESH_MS, readLiveAttempts, readOperationalClock, buildIndividualTimelineRows, renderLiveSession, sessionToday} from "./live-session.mjs?v=f34e4219c900";
 import {reviseRecord94,fitTechnicalProse,renderThesisReport,verifyFullReports,verifyProvisionalReports,renderThesisFramework,mountThesisMethod,renderThesisDownloads,updateValuationSearch,valuationExample,renderValuationReadout} from "./thesis-report.mjs?v=b5a0a0d7d7d0";
 import {verifyFinancialSankeys} from "./financial-sankey.mjs?v=8703c77268d8";
 import {verifyOriginalPaper} from "./original-paper.mjs?v=09d1682e1f33";
@@ -1952,7 +1952,7 @@ function liveSessionHTML(){
    .map(entry=>({slot:entry.slot,name:originalStrategyName(entry),group:entry.group})):null;
  return renderLiveSession(currentSession(),liveSessionData,Date.now(),
   state.executionHistoryStatus==="pending",roster?.length??null,
-  {clock:operationClock,clockError:operationClockError,roster,debate:state.debatePaper,gs:state.gsQuantPaper,signals:signalFeed});
+  {clock:operationClock,clockError:operationClockError,roster,debate:state.debatePaper,gs:state.gsQuantPaper,signals:signalFeed,audit:state.operationsAudit});
 }
 function paintLiveSession(){
  const panel=$("monitoring-live-status");
@@ -2947,6 +2947,7 @@ function render(){
  $("app").hidden=home;
  document.body.classList.toggle("midas-thesis-mode",state.view==="thesis");
  document.body.classList.toggle("midas-trading-mode",tradingRoomActive()||state.view==="monitoring");
+ document.body.classList.toggle("midas-today-mode",liveSessionActive());
  const pages={competition,algorithm:algorithmFiche,synthetic:syntheticCompetition,algorithms,theses,thesis:thesisView,monitoring:tradingRoom,ported,full,method:methodology,glossary,trading:tradingRoom};
  document.querySelectorAll(".product-tabs [data-view]").forEach(b=>{const active=b.dataset.view===state.view||(state.view==="monitoring"&&b.dataset.view==="trading")||(state.view==="algorithm"&&b.dataset.view==="competition")||(state.view==="thesis"&&b.dataset.view==="theses");b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));});
  if(home||!state.data)return;

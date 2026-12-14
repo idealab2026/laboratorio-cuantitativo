@@ -1,3 +1,4 @@
+import {buildOperationLots,isModelledExit} from "./operation-lots.mjs?v=fde69c49d769";
 const REPOSITORY = "idealab2026/laboratorio-cuantitativo";
 const ACTIONS_API = "https://api.github.com/repos/" + REPOSITORY + "/actions/runs";
 const ACTIONS_WEB = "https://github.com/" + REPOSITORY + "/actions/runs/";
@@ -486,20 +487,118 @@ function portfolioState(row,lane,gsLane){
  if(!lane&&!gsLane&&!row.related.length)return ["Sin programación","neutral"];
  return ["Sin confirmar","unknown"];
 }
-function compactSessionTable(session,rows,individual,doc){
+// Read-only realized returns. The existing FIFO lot builder accounts for
+// splits, partial exits and documented commissions. Match a sale uniquely
+// before assigning its allocated cost and realized P/L to a session record.
+const saleNear=(a,b)=>Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=Math.max(1e-6,Math.abs(b)*1e-8);
+const saleMissing=()=>null;
+function fifoSaleReader(track,date){
+ if(!track||!Array.isArray(track.sessions))return saleMissing;
+ const history=track.sessions.filter(s=>s.date<=date);
+ const sales=(history.find(s=>s.date===date)?.actions||[]).filter(a=>a.side==="sell");
+ if(!sales.length)return saleMissing;
+ const receipts=buildOperationLots({...track,sessions:history}).flatMap(l=>l.sales
+  .filter(s=>s.date===date).map(s=>({...s,ticker:l.ticker})));
+ return fill=>{
+  const matching=sales.filter(s=>s.ticker===fill.ticker&&saleNear(s.price,fill.price));
+  // Identical same-day sale prices cannot be attributed to an individual
+  // row unless the source uniquely identifies the complete event.
+  if(matching.length!==1)return null;
+  const sale=matching[0];
+  if(isModelledExit(sale)||!Number.isFinite(sale.quantity)||sale.quantity<=0||
+     Number.isFinite(fill.quantity)&&!saleNear(sale.quantity,fill.quantity))return null;
+  const parts=receipts.filter(s=>s.ticker===fill.ticker&&saleNear(s.price,sale.price));
+  if(!parts.length||parts.some(s=>s.modelled||!Number.isFinite(s.cost)||s.cost<=0||!Number.isFinite(s.pnl)||!Number.isFinite(s.quantity))||
+     !saleNear(parts.reduce((n,s)=>n+s.quantity,0),sale.quantity))return null;
+  const cost=parts.reduce((n,s)=>n+s.cost,0),pnl=parts.reduce((n,s)=>n+s.pnl,0);
+  return {pct:100*pnl/cost,pnl,cost,quantity:sale.quantity,feeComplete:parts.every(s=>s.feeComplete)};
+ };
+}
+function gsSaleReader(book,date){
+ if(!Array.isArray(book?.trades)||!book.positions)return saleMissing;
+ const balance=new Map(),sessions=new Map(),sales=[],unreconciled=new Set();
+ let previous="";
+ for(const trade of book.trades){
+  const {ticker,shares,price,fee}=trade;
+  if(!datePattern.test(trade.date)||trade.date<previous||trade.date>date||
+     typeof ticker!=="string"||!Number.isFinite(shares)||shares===0)return saleMissing;
+  previous=trade.date;
+  const before=balance.get(ticker)||0,after=before+shares;
+  balance.set(ticker,after);
+  if(!Number.isFinite(price)||price<=0)unreconciled.add(ticker);
+  // A short opening is not a realized long sale. On a reversal only the
+  // closed long quantity contributes; a buy covering a short is excluded
+  // from long-lot cost basis. Allocate its fee proportionally.
+  const quantity=shares>0?Math.max(0,shares-Math.max(0,-before)):Math.min(Math.max(0,before),-shares);
+  const side=shares>0?"buy":"sell";
+  if(side==="sell"&&trade.date===date)
+   sales.push({ticker,price,quantity:Math.abs(shares),closed:quantity,observed:trade.execution==="forward_observed_paper"});
+  if(quantity<=1e-7)continue;
+  if(!sessions.has(trade.date))sessions.set(trade.date,[]);
+  sessions.get(trade.date).push({ticker,side,quantity,price,
+   fee:Number.isFinite(fee)&&fee>=0?fee*quantity/Math.abs(shares):null,
+   price_basis:side==="sell"&&trade.execution!=="forward_observed_paper"?"historical_simulation":"book_fill"});
+ }
+ for(const ticker of new Set([...balance.keys(),...Object.keys(book.positions)])){
+  if(!saleNear(balance.get(ticker)||0,book.positions[ticker]||0))unreconciled.add(ticker);
+ }
+ const read=fifoSaleReader({sessions:[...sessions].map(([date,actions])=>({date,actions})),prices:{}},date);
+ return fill=>{
+  if(unreconciled.has(fill.ticker))return null;
+  const matching=sales.filter(s=>s.ticker===fill.ticker&&saleNear(s.price,fill.price));
+  if(matching.length!==1||!matching[0].observed||!saleNear(matching[0].quantity,fill.quantity))return null;
+  const sale=matching[0];
+  if(sale.closed<=1e-7)return {notRealized:true};
+  const result=read({...fill,quantity:sale.closed});
+  return result?{...result,partialClose:sale.closed<sale.quantity-1e-7,gsPaper:true}:null;
+ };
+}
+export function sessionSaleReader(row,session,context={},doc=null){
+ if(gsIds.includes(row.id))return gsSaleReader(context.gs?.books?.[row.id],session.date);
+ const track=context.audit?.tracks?.[row.id];
+ if(!track||!Array.isArray(track.sessions)||row.currency&&track.currency&&row.currency!==track.currency)return saleMissing;
+ const sessions=track.sessions.filter(s=>s.date<=session.date);
+ const prior=sessions.at(-1)?.date;
+ if(prior===session.date)return fifoSaleReader(track,session.date);
+ // Pages can lag today's native clock. Append only a complete confirmed
+ // current-session fill set to a ledger that reaches the previous session.
+ // Never combine a partial current-day audit with a second copy of fills.
+ const lane=doc?.slots?.[row.id];
+ if(!doc?.previous_session||prior!==doc.previous_session||
+    lane?.status!=="native_forward_settled"||!Number.isInteger(row.confirmedCount)||
+    row.confirmedCount<=0||row.fills.length!==row.confirmedCount||
+    row.fills.some(f=>!["buy","sell"].includes(f.side)||!Number.isFinite(f.time)||
+      !Number.isFinite(f.quantity)||f.quantity<=0||!Number.isFinite(f.price)||f.price<=0))return saleMissing;
+ const actions=[...row.fills].sort((a,b)=>a.time-b.time).map(f=>({
+  ticker:f.ticker,side:f.side,quantity:f.quantity,price:f.price,fee:f.fee,price_basis:"book_fill"
+ }));
+ return fifoSaleReader({...track,sessions:[...sessions,{date:session.date,actions}]},session.date);
+}
+function compactSessionTable(session,rows,individual,doc,context={}){
  const cell=v=>escape(v??"—");
  const money=(v,currency,digits=2)=>Number.isFinite(v)&&v>=0?operationNumber(v,digits)+(currency?" "+currency:""):"N/D";
  const time=t=>Number.isFinite(t)?clock(t,session):"N/D";
  const side=s=>({buy:"Compra",sell:"Venta",rebalance:"Rebalanceo"})[s]||"Orden";
  const status=([label,tone])=>'<span class="session-flat-status '+tone+'">'+cell(label)+'</span>';
- const algorithm=(id,name,group,kind)=>'<strong>'+cell(id)+'</strong>'+(name&&name!==id?'<small title="'+cell(name)+'">'+cell(name)+'</small>':"")+
-  (kind==="portfolio"&&group?'<small title="'+cell(group)+'">'+cell(group)+'</small>':"");
- const tr=({attrs="",identity,frequency="—",at="—",type,ticker="—",state,quantity="—",price="—",amount="—",fee="—",detail=""})=>
-  '<tr '+attrs+'><td class="session-flat-algorithm">'+identity+'</td><td>'+cell(frequency)+'</td><td>'+cell(at)+'</td><td>'+cell(type)+'</td><td class="session-flat-ticker">'+cell(ticker)+'</td><td>'+status(state)+'</td><td class="session-flat-number">'+cell(quantity)+'</td><td class="session-flat-number">'+cell(price)+'</td><td class="session-flat-number">'+cell(amount)+'</td><td class="session-flat-number">'+cell(fee)+'</td><td class="session-flat-detail">'+detail+'</td></tr>';
+ const algorithm=(id,name,group,kind)=>'<span class="session-flat-identity" title="'+cell([id,name!==id?name:"",kind==="portfolio"?group:""].filter(Boolean).join(" · "))+'"><strong>'+cell(id)+'</strong>'+(name&&name!==id?' <small>'+cell(name)+'</small>':"")+'</span>';
+ const realized=value=>{
+  if(value?.notRealized)return '<span title="Apertura o ampliación de corto; no realiza beneficio de una posición larga">—</span>';
+  if(!value||!Number.isFinite(value.pct))return '<span title="Coste de adquisición o venta no conciliable con el diario">N/D</span>';
+  const pct=(value.pct>0?"+":"")+new Intl.NumberFormat("es-ES",{minimumFractionDigits:2,maximumFractionDigits:2}).format(value.pct)+" %";
+  const note="FIFO paper: coste "+operationNumber(value.cost)+"; P/L "+new Intl.NumberFormat("es-ES",{maximumFractionDigits:2}).format(value.pnl)+
+   "; unidades cerradas "+operationNumber(value.quantity,6)+(value.feeComplete?"; comisiones incluidas":"; comisiones no completas")+
+   (value.partialClose?"; solo tramo de cierre largo":"")+(value.gsPaper?"; base histórica del diario GS paper":"");
+  return '<strong class="session-flat-return '+(value.pct>0?"gain":value.pct<0?"loss":"")+'" title="'+cell(note)+'">'+cell(pct)+(value.feeComplete?"":"*")+'</strong>';
+ };
+ const tr=({attrs="",identity,frequency="—",at="—",type,ticker="—",state,quantity="—",price="—",amount="—",fee="—",detail="",tradeSide="",returnHTML="—",detailLink=""})=>
+  '<tr '+attrs+'><td class="session-flat-algorithm">'+identity+'</td><td>'+cell(frequency)+'</td><td>'+cell(at)+'</td><td class="session-flat-record'+(tradeSide?" "+tradeSide:"")+'" title="'+cell(type)+'">'+cell(type)+'</td><td class="session-flat-realized">'+returnHTML+'</td><td class="session-flat-ticker">'+cell(ticker)+'</td><td title="'+cell(state[0])+'">'+status(state)+'</td><td class="session-flat-number">'+cell(quantity)+'</td><td class="session-flat-number">'+cell(price)+'</td><td class="session-flat-number">'+cell(amount)+'</td><td class="session-flat-number">'+cell(fee)+'</td><td class="session-flat-detail"><div><span title="'+detail+'">'+detail+'</span>'+detailLink+'</div></td></tr>';
  const events=[];
  for(const row of individual){
   const lane=doc?.slots?.[row.id],gsLane=doc?.gs_lanes?.[row.id];
-  const currency=["USD","EUR"].includes(row.currency)?row.currency:"";
+  const auditedCurrency=context.audit?.tracks?.[row.id]?.currency;
+  const sourceCurrency=row.currency||auditedCurrency||(gsIds.includes(row.id)?context.gs?.currency:null);
+  const currency=["USD","EUR"].includes(sourceCurrency)?sourceCurrency:"";
+  const saleReturn=sessionSaleReader(row,session,context,doc);
   const freq=compactFrequency[sessionFrequency(row.id)];
   const identity=algorithm(row.id,row.name,row.group,"portfolio");
   const compactId=algorithm(row.id,row.name,null,"record");
@@ -532,11 +631,11 @@ function compactSessionTable(session,rows,individual,doc){
    }
   }
   for(const f of trades)events.push(record("fill",{at:time(f.time),type:side(f.side),ticker:f.ticker,
-   state:["Ejecutado","success"],quantity:operationNumber(f.quantity,6),price:money(f.price,currency,4),
+   state:["Ejecutado","success"],tradeSide:f.side,returnHTML:f.side==="sell"?realized(saleReturn(f)):"—",quantity:operationNumber(f.quantity,6),price:money(f.price,currency,4),
    amount:money(Number.isFinite(f.quantity)&&Number.isFinite(f.price)?f.quantity*f.price:null,currency),
    fee:money(f.fee,currency),detail:cell(useJournal?"Diario de la sesión · sin hora individual publicada":"Operación paper verificada")}));
   for(const f of row.contingencySales)events.push(record("contingency",{at:time(Date.parse(f.contingency.recorded_at_utc)),type:"Venta de contingencia",ticker:f.ticker,
-   state:["Contingencia OHLC","unknown"],quantity:operationNumber(f.quantity,6),price:money(f.price,currency,4),fee:money(f.fee,currency),
+   state:["Contingencia OHLC","unknown"],tradeSide:"sell",returnHTML:realized(null),quantity:operationNumber(f.quantity,6),price:money(f.price,currency,4),fee:money(f.fee,currency),
    amount:money(Number.isFinite(f.quantity)&&Number.isFinite(f.price)?f.quantity*f.price:null,currency),
    detail:cell("Sesión prevista "+f.contingency.scheduled_session+" · Cierre RAW "+money(f.contingency.raw_close,currency,4)+" · incluido en NAV paper; no es un fill contemporáneo")}));
   for(const o of row.incidents){
@@ -552,16 +651,16 @@ function compactSessionTable(session,rows,individual,doc){
  // successful shared workflow is represented as an individual fill.
  for(const row of rows){
   const name=labelFor(row.workflow),scheduled=row.due.map(t=>time(t)).join(" / ");
-  const identity='<strong>'+cell(name)+'</strong><small>Motor compartido · no es algoritmo</small>';
+  const identity='<span class="session-flat-identity" title="'+cell(name+' · Motor compartido · no es algoritmo')+'"><strong>'+cell(name)+'</strong></span>';
   const items=row.observed.length?row.observed:[{time:row.due[0],status:row.status,url:null}];
   for(const item of items){
-   const detail=cell("Previsto: "+scheduled+(row.slots.length?" · "+row.slots.length+" carteras asociadas":""))+
-    (item.url?' · <a href="'+cell(item.url)+'" target="_blank" rel="noopener noreferrer">Registro</a>':"");
-   events.push(tr({attrs:'data-session-record="workflow"',identity,at:time(item.time),type:row.observed.length?"Motor · intento":"Motor · previsto",state:workflowStates[item.status]||workflowStates.unknown,detail}));
+   const detail=cell("Motor compartido · no es algoritmo · Previsto: "+scheduled+(row.slots.length?" · "+row.slots.length+" carteras asociadas":""));
+   const detailLink=item.url?' <a href="'+cell(item.url)+'" target="_blank" rel="noopener noreferrer">Registro</a>':"";
+   events.push(tr({attrs:'data-session-record="workflow"',identity,at:time(item.time),type:row.observed.length?"Motor · intento":"Motor · previsto",state:workflowStates[item.status]||workflowStates.unknown,detail,detailLink}));
   }
  }
  return '<div class="session-flat-scroll"><table class="session-flat-table" aria-label="Registro general de la sesión de hoy"><thead><tr>'+
-  ["Algoritmo / motor","Frecuencia","Hora (Madrid)","Registro","Activo","Estado","Cantidad","Precio","Importe bruto","Comisión","Detalle / evidencia"].map(h=>'<th scope="col">'+cell(h)+'</th>').join("")+
+  ["Algoritmo / motor","Frec.","Hora (Madrid)","Registro","Rent. realizada","Activo","Estado","Cantidad","Precio","Importe bruto","Comisión","Detalle / evidencia"].map(h=>'<th scope="col">'+cell(h)+'</th>').join("")+
   '</tr></thead><tbody>'+events.join("")+'</tbody></table></div>';
 }
 
@@ -605,6 +704,6 @@ export function renderLiveSession(session, live, now = Date.now(), loadingPlan =
     '<p class="session-live-freshness" role="status">'+escape(statusText)+' '+escape(clockText)+
     ' · Apertura '+clock(session.open,session)+' · Cierre '+clock(session.close,session)+
     ' · Reloj cada 30 s; motores cada 3 min. (+1) día siguiente.</p>'+
-    compactSessionTable(session,rows,individual,clockDoc)+
-    '<p class="session-live-note">Control, órdenes previstas y motores no son operaciones individuales. Solo las compras y ventas paper acreditadas se muestran como ejecutadas; las contingencias OHLC y los rechazos se distinguen. N/D significa que el dato no está acreditado.</p>';
+    compactSessionTable(session,rows,individual,clockDoc,context)+
+    '<p class="session-live-note">Control, órdenes previstas y motores no son operaciones individuales. Solo las compras y ventas paper acreditadas se muestran como ejecutadas; las contingencias OHLC y los rechazos se distinguen. Rentabilidad realizada por venta = P/L FIFO / coste de las unidades cerradas (paper); * comisiones no completas. N/D significa que el dato no está acreditado. — no aplica. Pasa el cursor por los campos truncados para ver el detalle.</p>';
 }
