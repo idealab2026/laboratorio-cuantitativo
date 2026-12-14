@@ -623,3 +623,21 @@ Mantener una única proyección activa por escenario. Conservar la evidencia fac
 Mantener los trece capítulos y el catálogo íntegro. Incluir en 6.6 el último plan aplicable y el criterio de elegibilidad. En 5.3 conciliar la variación de margen por ventana, efecto temporal identificado, intervalo condicional y persistencia estimada. En 8 y 9.1 explicar volumen, precio y coste implícitos y los argumentos de ambos signos. Mostrar en 9.1 un registro firmado por objetivo que reconcilie el compromiso con la Base y en 9.2 y 9.3 traducirlo a caja, financiación y dilución. El mapa debe mostrar cómo se llega a esa desviación antes del múltiplo.
 
 En 9.4–9.10 mantener el contraste de cumplimiento, las alternativas de signo opuesto y la atribución contra la última edición sin alterar el cálculo por el precio anterior. En 10 registrar ecuaciones, entradas y celdas que activan cada movimiento. En 11–13 indicar qué observación invalida el supuesto y fecha de revisión. Web, PDF, hoja y ficha deben compartir edición, precio y advertencias. El control de escenarios debe detectar si una meta solo alimenta el caso Plan. Cualquier diferencia sin evidencia bloquea la publicación.
+
+
+## Orden editorial del análisis de múltiplos y estructura de lectura (14/12/2026)
+
+La estructura de lectura no acredita progreso ni ratificación. Toda ficha web, desde la apertura del expediente documental, muestra los 13 capítulos y los 99 epígrafes del marco vigente, con índice navegable. Cada epígrafe no integrado se identifica como pendiente y enumera sus tablas y gráficas previstas. El contenido documental o de versiones anteriores permanece disponible bajo su capítulo y conserva su alcance; no se inventan cifras, conclusiones ni aprobaciones. No se regeneran los informes privados históricos sin autorización.
+
+Dentro de 9.4, conservar los 99 epígrafes canónicos (los siguientes son subdivisiones de lectura de un único epígrafe):
+1. **9.4.1 Divergencia entre negocio y cotización**: ventas LTM y precio, unidades comerciales y beneficio bruto, con base común.
+2. **9.4.2 Evolución histórica de múltiplos**: ventas frente a P/S, EV/ventas, EV/FCF y múltiplos por actividad.
+3. **9.4.3 Justificación económica de la divergencia**: caja normalizada y económica, márgenes y conversión, dilución y cambio de perímetro.
+4. **9.4.4 Referencias de valoración**: series, muestras positivas, mediana, dispersión, comparables y límites; conservar las trazas.
+5. **9.4.5 Dictamen sobre el gap**: sintetizar evidencia a favor y en contra, descomponer crecimiento, múltiplo y acciones; identificar si la divergencia está explicada, no identificada o condiciona una oportunidad. Mostrar EV/ventas histórico, actual e implícito terminal sobre perímetro comparable (o alternativa justificada), distinguiendo el EV económico. Explicar el efecto en G03 o la razón de no trasladarlo. No sumar una prima mecánica, no forzar reversión ni repetir castigos de los flujos.
+6. **9.4.6 Selección del múltiplo terminal**: evidencia, crecimiento, rentabilidad, reinversión y duración por escenario; conectar el dictamen con la elección y el contraste DCF.
+7. **9.4.7 Sensibilidad y condiciones de invalidación**: escenarios, referencias alternativas y condiciones para reabrir el cálculo, con fuentes y fórmulas intermedias.
+
+Usar los SVG originales dorado/azul marino de HIMS como referencia de estilo y mantener una paleta semántica homogénea: ventas doradas, cotización azul marino, series de caja o clientes diferenciadas, líneas secundarias discontinuas, ejes y unidades explícitos, fechas comunes, N/M sin unir huecos. No modificar datos ni escalas por razones decorativas. Las tablas de síntesis no sustituyen los registros ni cambian el mínimo de familias del marco.
+
+La primera aplicación de este orden es una capa editorial web de HIMS 9.4.5, sin cambiar su motor, precio, actas ni Google Sheets. La síntesis se deriva de las cifras vigentes, no recibe una nueva aprobación independiente por este cambio de presentación. El PDF privado de 214 páginas conserva la maquetación revisada; identificar esta diferencia y llevar el orden a las nuevas entregas web/PDF cuando corresponda su revisión y regeneración autorizada. Las otras tesis conservan resultados y documentos.

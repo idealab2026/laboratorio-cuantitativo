@@ -1,3 +1,4 @@
+import {MARKET_94_OUTLINE} from "./thesis-reader.mjs?v=8d79895b5fd6";
 import {renderThesisAlgorithm,mountThesisAlgorithm,valuationExample} from "./thesis-algorithm.mjs?v=5c60926349cd";
 import {renderCashReview,archive94,notice94,reviseRecord94,series94} from "./thesis-cash.mjs?v=f896905a165f";
 export {valuationExample,reviseRecord94};
@@ -2297,7 +2298,7 @@ export function renderThesisFramework(){
   const number=(i+1)+"."+(j+1);
   const [title,type,variable,effect]=THESIS_IMPACT[number]??[];
   if(title!==sub)throw Error("Falta revisar el mapa de valoración del epígrafe "+number);
-  return '<li id="epigrafe-'+number.replace(".","-")+'" data-impact-type="'+h(type)+'" data-framework-subsection="'+h(s)+'-'+(j+1)+'"><span class="framework-subtitle">'+(i+1)+'.'+(j+1)+'. '+h(sub)+'</span><span class="framework-impact"><b>'+h(type)+' · '+h(variable)+'</b>'+h(effect)+'</span>'+(items?'<ul class="framework-deliverables">'+items+'</ul>':'')+'</li>';
+  return '<li id="epigrafe-'+number.replace(".","-")+'" data-impact-type="'+h(type)+'" data-framework-subsection="'+h(s)+'-'+(j+1)+'"><span class="framework-subtitle">'+(i+1)+'.'+(j+1)+'. '+h(sub)+'</span><span class="framework-impact"><b>'+h(type)+' · '+h(variable)+'</b>'+h(effect)+'</span>'+(number==="9.4"?'<ol class="framework-market-outline">'+MARKET_94_OUTLINE.map((name,k)=>'<li id="epigrafe-9-4-'+(k+1)+'" data-market94-epigraph>9.4.'+(k+1)+'. '+h(name)+'</li>').join("")+'</ol>':'')+(items?'<ul class="framework-deliverables">'+items+'</ul>':'')+'</li>';
  }).join("")+'</ol></li>').join("")+'</ol>'+
  '<p class="midas-method-status"><strong>Ediciones evaluadas</strong> · HIMS aplica 2026-12-14.2. Si la ejecución histórica es favorable, la Base parte de los objetivos vigentes de cada horizonte. Cada diferencia debe explicarse con evidencia, también si es favorable. ADBE, MSFT, META, PLTR, CAT, SYM y NAUT conservan la revisión de valoración 2026-12-13.2 y sus reservas.</p>'+
  '<p class="midas-method-status">Las cifras, columnas y gráficos deben tener fuentes, fechas y unidades verificables. Un dato no publicado se declara N/D y se explica; una entrega ausente no se certifica sin excepción autorizada. Migración: primero HIMS; después, las demás tesis. Historial de actualizaciones al final de la conclusión.</p></section>';
@@ -2612,6 +2613,19 @@ function evidenceList(full){
 function editorialList(items,source,title){
  return items?'<ul class="thesis-editorial-list">'+items.map(item=>'<li>'+h(item)+'</li>').join("")+'</ul>':renderFocusList(source,title);
 }
+
+// The visible outline is not a research certificate.
+function pendingChapterOutline(id,chapter,body,legacyResearch){
+ const planned=legacyResearch?"Pendiente de integrar y revisar en este epígrafe del marco vigente.":"Pendiente de análisis.";
+ const sub=THESIS_FRAMEWORK.subsections[id].map((title,i)=>{
+  const key=(chapter+1)+"-"+(i+1),label=(chapter+1)+"."+(i+1);
+  const items=["tables","charts"].flatMap(kind=>THESIS_FRAMEWORK[kind].filter(r=>r[1]===id&&r[3]===title).map(r=>'<li>'+h((kind==="tables"?"Tabla prevista · ":"Gráfica prevista · ")+r[2])+'</li>')).join("");
+  const nested=id==="valuation"&&i===3?MARKET_94_OUTLINE.map((name,j)=>'<h4 id="sub-9-4-'+(j+1)+'" data-midas94-heading>9.4.'+(j+1)+'. '+h(name)+'</h4><p class="thesis-report-muted">'+planned+'</p>').join(""):"";
+  return '<div class="thesis-pending-epigraph"><h3 id="sub-'+key+'" data-canonical-epigraph="'+key+'">'+label+'. '+h(title)+'</h3><p class="thesis-report-muted">'+planned+'</p>'+nested+(items?'<ul class="thesis-planned">'+items+'</ul>':"")+'</div>';
+ }).join("");
+ return (body?'<div class="thesis-available-content"><strong>'+(legacyResearch?"Contenido disponible de la edición anterior · sin nueva certificación":"Información disponible · no equivale a un dictamen")+'</strong>'+body+'</div>':"")+sub;
+}
+
 export function renderThesisReport(record,full=null,financial=null,financialPeriod=null,officialDocuments=[],printing=false){
  if(!record||!tickerPattern.test(record.ticker||""))return '<p class="thesis-report-muted">No existe informe para el ticker solicitado.</p>';
  const approved=full?.publication_gate==="approved"&&typeof full?.source_text==="string"&&full.source_text.length>500;
@@ -2623,7 +2637,9 @@ export function renderThesisReport(record,full=null,financial=null,financialPeri
  const status=ownerAuthorized?"PUBLICACIÓN AUTORIZADA POR REVISOR HUMANO · CERTIFICACIÓN PENDIENTE":approved?"TESIS DE INVERSIÓN · CONTENIDO INTEGRADO":provisional?"INFORME PROVISIONAL · 2/5 VALIDACIONES CON RESERVAS":editorial?"FICHA DOCUMENTAL · ESTUDIO HISTÓRICO":"FICHA DOCUMENTAL · INVESTIGACIÓN ABIERTA";
  const chunks=(approved||provisional)?partitionThesisResearch(full):[];
  const source=id=>integratedSource(full,record,chunks,id);
- const activeSections=thesisSectionsFor(full);
+ const reviewedSections=thesisSectionsFor(full);
+ const scaffold=!printing&&!hasMigratedLayout(full);
+ const activeSections=scaffold?THESIS_SECTIONS.map(([id,title],i)=>[id,(i+1)+'. '+title]):reviewedSections;
  const nav=activeSections.map(([id,name])=>'<a href="#report-'+id+'">'+h(name)+'</a>').join("");
  const studyDate=historicalReview?(full?.document_date||record.lastReview||record.studyDate):record.studyDate;
  const dates=studyDate?'Fecha de realización: <time datetime="'+h(studyDate)+'">'+h(formatDate(studyDate))+'</time>':"Fecha de realización no documentada";
@@ -2677,9 +2693,10 @@ export function renderThesisReport(record,full=null,financial=null,financialPeri
    calculations,risks,monitoring,conclusion:conclusion+revisionHistory(full)
   };
  const archive=renderThesisDocumentArchive(record.ticker,officialDocuments);
- const framework=full?.framework_version===THESIS_FRAMEWORK.version?' data-thesis-framework="'+THESIS_FRAMEWORK.version+'" lang="es"':"";
+ const framework=full?.framework_version===THESIS_FRAMEWORK.version?' data-thesis-framework="'+THESIS_FRAMEWORK.version+'" lang="es"':scaffold?' data-thesis-skeleton="'+THESIS_FRAMEWORK.version+'" lang="es"':"";
  return '<article class="thesis-report" data-thesis="'+h(record.ticker)+'"'+framework+'>'+cover+(printing?archive:archive94(record.ticker,archive))+'<nav class="thesis-report-nav" aria-label="Apartados del informe">'+nav+'</nav>'+
- activeSections.map(([id,title])=>sec(id,title,(approved&&["summary","conclusion"].includes(id)?notice94(record.ticker):"")+bodies[id])).join("")+
+ (scaffold?'<p class="thesis-scaffold-note"><strong>Marco de lectura '+THESIS_FRAMEWORK.version+' · 13 capítulos y 99 epígrafes.</strong> '+h(record.thesisStatus||"Investigación pendiente")+'. Mostrar la estructura no acredita una revisión. El contenido disponible conserva su alcance y las lagunas se identifican explícitamente.</p>':"")+
+ activeSections.map(([id,title],i)=>{const body=(approved&&["summary","conclusion"].includes(id)?notice94(record.ticker):"")+bodies[id];return sec(id,title,scaffold?pendingChapterOutline(id,i,body,approved||provisional||!!editorial):body)}).join("")+
  '<footer class="thesis-report-footer">IDEA LAB · MIDAS · Investigación histórica · Edición pública · No es asesoramiento financiero</footer></article>';
 }
 

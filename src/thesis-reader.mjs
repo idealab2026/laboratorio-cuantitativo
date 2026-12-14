@@ -90,9 +90,132 @@ export function prepareThesisLayout(root,standalone=false){
  root.classList.add("mr-ready");
 }
 
+// Editorial outline nested within 9.4; not seven additional canonical epigraphs.
+export const MARKET_94_OUTLINE=Object.freeze([
+ "Divergencia entre negocio y cotización","Evolución histórica de múltiplos",
+ "Justificación económica de la divergencia","Referencias de valoración",
+ "Dictamen sobre el gap","Selección del múltiplo terminal","Sensibilidad y condiciones de invalidación"
+]);
+
+// Derived solely from the already published series and the current scenario.
+export function market94Facts(d,b,kpis){
+ const hist=d.rows.filter(r=>r.p!=="REF"),first=hist[0],last=d.rows.at(-1);
+ const median=xs=>{const a=xs.filter(Number.isFinite).sort((a,b)=>a-b);return(a[(a.length-1)>>1]+a[a.length>>1])/2};
+ const growth=(a,z)=>100*(z/a-1);
+ const q25=hist.find(r=>r.p==="2025Q3"),q26=hist.find(r=>r.p==="2026Q3");
+ const funds=b.funds.at(-1),proxyEV=b.price*b.shares+funds.debt-funds.end;
+ const sales=growth(first.sales,last.sales),price=growth(first.price,last.price);
+ return {date:d.asOf,firstDate:first.date,sales,price,gap:sales-price,
+  customers:growth(kpis.find(r=>r[0]==="2025Q3")[1],kpis.find(r=>r[0]==="2026Q3")[1]),priceYoy:growth(q25.price,q26.price),
+  evSalesMedian:median(hist.map(r=>r.ev/r.sales)),evSalesRef:last.ev/last.sales,
+  psMedian:median(hist.map(r=>r.price*r.shares/r.sales)),psRef:last.price*last.shares/last.sales,
+  cashNorm:last.n,cashConv:last.c,multiple:b.multiple,flow:b.flow,ev:b.ev,sales2031:b.sales,
+  ordinary:b.shares,exit:b.price,debt:funds.debt,cash:funds.end,
+  modelEVSales:b.ev/b.sales,proxyEVSales:proxyEV/b.sales};
+}
+export function market94Group(id,heading,phase,legacy=false){
+ if(["chart-sales_price_indexed","operating_scale"].includes(id))return 0;
+ if(["chart-sales_multiple_overlay","sales_cash_ltm","operating_market"].includes(id))return 1;
+ if(["cash_multiple_ltm","cash_price_divergence","operating_conversion"].includes(id))return 2;
+ if(["chart-historical_multiples","operating_kpis","operating_ltm","cash_market_history","peer_context","table-multiples_history"].includes(id))return 3;
+ if(id==="cash_exit_sensitivity")return 6;
+ if(legacy&&/Serie histórica trimestral|Distribución de múltiplos|Múltiplos históricos/.test(heading))return 3;
+ if(/^Qué explica la divergencia/.test(heading))return 2;
+ if(/^G03 · Elección del múltiplo/.test(heading))return 5;
+ if(/^G04 · Qué invalidaría/.test(heading))return 6;
+ return phase;
+}
+function market94Verdict(f){
+ const fmt=(x,n=2)=>Number(x).toLocaleString("es-ES",{minimumFractionDigits:n,maximumFractionDigits:n});
+ const signed=x=>(x>=0?"+":"")+fmt(x,1)+" %";
+ const rows=[
+  ["Ventas LTM desde "+f.firstDate,signed(f.sales)],["Cotización · misma base",signed(f.price)],
+  ["Diferencia acumulada",fmt(f.gap,1)+" pp"],
+  ["Abonados · Q3 2025 a Q3 2026",signed(f.customers)],["Cotización posresultados · mismo intervalo",signed(f.priceYoy)],
+  ["EV/ventas · mediana / referencia",fmt(f.evSalesMedian)+"× / "+fmt(f.evSalesRef)+"×"],
+  ["P/S · mediana / referencia",fmt(f.psMedian)+"× / "+fmt(f.psRef)+"×"],
+  ["FCF normalizado / convencional LTM",fmt(f.cashNorm)+" / "+fmt(f.cashConv)+" MUSD"],
+  ["EV/FCF normalizado de referencia",f.cashNorm>0?"Consultar serie de caja":"N/M (flujo no positivo)"],
+  ["EV/ventas 2031 · proxy financiero comparable",fmt(f.proxyEVSales)+"×"],
+  ["EV/ventas 2031 · valor económico del modelo",fmt(f.modelEVSales)+"×"],
+  ["EV/FCF normalizado terminal seleccionado",fmt(f.multiple)+"×"]
+ ];
+ const change=100*(f.proxyEVSales/f.evSalesRef-1);
+ return '<div class="m94-editorial-verdict"><p><strong>Dictamen económico de lectura: divergencia parcialmente explicada; oportunidad condicionada, no demostrada por el gap.</strong> El crecimiento comercial no ha impedido el deterioro del flujo ni el riesgo de financiación. El histórico no acredita una reversión automática a la media.</p>'+
+ '<div class="m94-scroll" tabindex="0"><table id="market94-verdict"><caption>Síntesis de mercado y valoración · corte '+f.date+'</caption><thead><tr><th>Indicador</th><th>Resultado</th></tr></thead><tbody>'+rows.map(([k,v])=>'<tr><th scope="row">'+k+'</th><td>'+v+'</td></tr>').join("")+'</tbody></table></div>'+
+ '<p><strong>Implicación para G03.</strong> El escenario central implica una '+(change>=0?"expansión":"compresión")+' de '+fmt(Math.abs(change),1)+' % del EV/ventas financiero frente al corte, sin exigir recuperar la mediana. Se calcula como (precio × acciones ordinarias + deuda nominal − caja) / ventas: ('+fmt(f.exit,4)+' × '+fmt(f.ordinary,4)+' + '+fmt(f.debt,3)+' − '+fmt(f.cash,3)+') / '+fmt(f.sales2031,3)+' = '+fmt(f.proxyEVSales,4)+'×. Es un proxy antes de ejercer los derechos; el EV económico del modelo es distinto y equivale a '+fmt(f.ev,3)+' / '+fmt(f.sales2031,3)+' = '+fmt(f.modelEVSales,4)+'×.</p>'+
+ '<p>La selección vigente de '+fmt(f.multiple)+'× proviene de la transición y reinversión de 9.4.6 (EV '+fmt(f.ev,3)+' / FCF normalizado '+fmt(f.flow,3)+'). El gap funciona como contraste, no como bonificación independiente: no existe un EV/FCF actual normalizado positivo ni una muestra quinquenal homogénea que permita trasladar el múltiplo histórico. No se altera el objetivo de '+fmt(f.exit)+' USD.</p>'+
+ '<p><strong>Condición de revisión.</strong> Si se mantienen clientes, recupera contribución tras marketing y mejora la caja con menor dilución, contrastar si el mercado sigue descontando deterioro. Revisar primero volumen, margen, reinversión y financiación; modificar el múltiplo solo si se acredita una duración o rentabilidad diferente, evitando doble cómputo. Véanse 5.3, 6.6, 9.1, 9.3 y 9.10.</p>'+
+ '<small>Síntesis editorial de los cálculos vigentes de 9.4.5. No constituye una ratificación independiente adicional.</small></div>';
+}
+const marketInk={
+ sales_cash_ltm:{"#153f68":"#b28b49","#087763":"#173c65","#933b51":"#6387a7"},
+ cash_multiple_ltm:{"#153f68":"#b28b49","#b15b1b":"#8296ac","#087763":"#173c65","#933b51":"#6387a7"},
+ cash_price_divergence:{"#153f68":"#b28b49","#933b51":"#173c65"},
+ operating_scale:{"#174572":"#087763","#ad4a08":"#b28b49","#00796b":"#173c65","#963858":"#6387a7"},
+ operating_conversion:{"#174572":"#b28b49","#ad4a08":"#173c65","#00796b":"#087763","#963858":"#6387a7"},
+ operating_market:{"#174572":"#173c65","#ad4a08":"#087763","#00796b":"#6387a7"}
+};
+function harmonizeMarketFigure(fig){
+ const map=marketInk[fig.id];if(!map)return;
+ for(const el of fig.querySelectorAll("[fill],[stroke],[style]")){
+  for(const attr of ["fill","stroke","style"]){
+   const old=el.getAttribute(attr);if(!old)continue;
+   el.setAttribute(attr,old.replace(/#[\da-f]{6}/gi,m=>map[m.toLowerCase()]??m));
+  }
+ }
+}
+// Screen-only presentation of 9.4.5; every original element is retained.
+export function reorganizeHims94(root){
+ const section=root.querySelector("#sub-9-4"),cash=section?.querySelector(":scope > #cash-94"),payload=section?.querySelector(":scope > #market94-data");
+ if(!cash||!payload||cash.hasAttribute("data-midas-94-layout"))return false;
+ let f;try{f=JSON.parse(payload.dataset.facts)}catch{return false}
+ if(!["gap","evSalesRef","evSalesMedian","proxyEVSales","modelEVSales","multiple","flow","ev","sales2031"].every(k=>Number.isFinite(f[k])))return false;
+ const mandatory=["chart-sales_price_indexed","chart-sales_multiple_overlay","chart-historical_multiples","operating_scale","operating_conversion","operating_market","sales_cash_ltm","cash_multiple_ltm","cash_price_divergence"];
+ if(mandatory.some(id=>!section.querySelector("#"+id)))return false;
+ const legacy=[...section.children].filter(el=>el!==cash&&el!==payload&&el.tagName!=="H3");
+ const modern=[...cash.children],groups=MARKET_94_OUTLINE.map(()=>[]);
+ let phase=0;
+ const identity=el=>el.id||el.querySelector("table[id]")?.id||"";
+ for(const el of legacy){
+  const id=identity(el),heading=el.tagName==="H4"?el.textContent.trim():"";
+  const g=market94Group(id,heading,phase,true);
+  if(id==="chart-sales_multiple_overlay"||g===3)phase=g;
+  groups[g].push(el);
+ }
+ phase=0;let peerNote=false;
+ for(const el of modern){
+  const id=identity(el),heading=el.tagName==="H4"?el.textContent.trim():"";
+  let g=market94Group(id,heading,phase);
+  if(peerNote&&el.classList.contains("m94-text")){g=3;peerNote=false}
+  if(id==="peer_context")peerNote=true;
+  if(["operating_kpis","cash_market_history"].includes(id)||/^Qué explica|^G03 ·|^G04 ·/.test(heading))phase=g;
+  if(id==="cash_exit_sensitivity")phase=6;
+  if(el.tagName==="DETAILS")g=6;
+  groups[g].push(el);
+ }
+ const all=groups.flat();
+ if(all.length!==legacy.length+modern.length||new Set(all).size!==all.length)return false;
+ const nav=document.createElement("nav");nav.className="m94-local-index";nav.setAttribute("aria-label","Subapartados de 9.4");
+ for(const [i,title] of MARKET_94_OUTLINE.entries()){
+  const a=document.createElement("a");a.href="#sub-9-4-"+(i+1);a.textContent="9.4."+(i+1)+". "+title;nav.append(a);
+ }
+ const notice=document.createElement("p");notice.className="m94-layout-note";notice.textContent="Orden de lectura web actualizado. Se conservan las cifras y documentos ratificados de 9.4.5; el PDF privado mantiene su maquetación y paginación anteriores.";
+ cash.prepend(nav,notice);cash.setAttribute("data-midas-94-layout","editorial");
+ for(const [i,title] of MARKET_94_OUTLINE.entries()){
+  const block=document.createElement("div");block.className="m94-order-block";
+  const heading=document.createElement("h4");heading.id="sub-9-4-"+(i+1);heading.dataset.midas94Heading="";heading.textContent="9.4."+(i+1)+". "+title;block.append(heading);
+  if(i===4)block.insertAdjacentHTML("beforeend",market94Verdict(f));
+  for(const el of groups[i]){if(el.tagName==="FIGURE")harmonizeMarketFigure(el);block.append(el)}
+  cash.append(block);
+ }
+ return true;
+}
+
 const normalize=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
 export function mountThesisReader(root,standalone=false){
  if(!root || root.classList.contains("mr-ready"))return;
+ if(standalone)reorganizeHims94(root);
  const chapters=[...root.querySelectorAll(standalone?":scope > section[id]:has(>h2)":".thesis-report-section[id]:has(>h2)")];
  if(!chapters.length)return;
  const side=document.createElement("aside");
@@ -129,11 +252,13 @@ export function mountThesisReader(root,standalone=false){
   children.id="mr-items-"+section.id;
   button.setAttribute("aria-controls",children.id);
   button.setAttribute("aria-label","Desplegar o contraer "+a.textContent);
-  const sub=section.querySelectorAll(standalone?':scope > section[id^="sub-"] > h3':"h3");
+  const scaffold=root.hasAttribute("data-thesis-skeleton");
+  const sub=section.querySelectorAll(standalone?':scope > section[id^="sub-"] > h3,h4[data-midas94-heading]':scaffold?'h3[data-canonical-epigraph],h4[data-midas94-heading]':"h3");
   for(const [i,h] of [...sub].entries()){
-   const target=standalone?h.parentElement:h;
+   const deep=h.hasAttribute("data-midas94-heading");
+   const target=standalone&&!deep?h.parentElement:h;
    if(!target.id)target.id=section.id+"-part-"+(i+1);
-   link(target,h,group,children);
+   const child=link(target,h,group,children);if(deep)child.classList.add("mr-deep-link");
   }
   button.disabled=!sub.length;
   group.append(head,children);list.append(group);

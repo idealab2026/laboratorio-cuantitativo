@@ -55,3 +55,8 @@ Aplicar en cada tesis nueva o revisión autorizada. Mantener el resto de edicion
 3. G03 construye un contrafactual controlado. Recalcular desde actividad y costes hasta financiación y derechos. Conciliar FCF, múltiplo, dilución y ambos CAGR. Evitar valorar dos veces la misma credibilidad. Distinguir contraste y precio oficial.
 4. G04 perturba entradas en ambos sentidos en Google Sheets y restaura fórmulas. Probar datos ausentes, denominadores no positivos, retiro de capital, supresión del plan, derechos y cambios independientes del contraste. Una salida sin continuidad queda suspendida en toda la cadena.
 5. G05 verifica el recálculo nativo, privacidad, rutas directas y paridad entre el modelo, la hoja, la ficha, el mapa, el HTML y el PDF. Consultar el protocolo y la plantilla en docs. Crear las entregas por copia de la maestra privada de IDEA LAB en Google Sheets. Mantener los originales y versiones previas. Nada de conversiones automáticas a XLSX. Tras publicar, comprobar enlaces y protección anónima en producción.
+
+
+## Estructura universal y lectura del 9.4
+
+Mantener desde la creación de cada ficha los trece capítulos y 99 epígrafes visibles, con lagunas explícitas. No confundir la estructura de lectura con la aprobación del análisis. Aplicar las siete subdivisiones editoriales de 9.4 y su dictamen de divergencia conforme al estándar. Conservar evidencia, cifras y enlaces al reorganizar; ninguna modificación visual cambia una valoración ni el alcance de sus dictámenes. HIMS es el piloto del nuevo orden; las demás valoraciones y entregables permanecen intactos.

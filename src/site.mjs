@@ -1,6 +1,6 @@
 import {renderThesisLatex} from "./thesis-latex.mjs?v=8409af78cfed";
 import {LIVE_REFRESH_MS, readLiveAttempts, readOperationalClock, renderLiveSession, sessionToday} from "./live-session.mjs?v=8cb61ba27c9d";
-import {reviseRecord94,fitTechnicalProse,renderThesisReport,verifyFullReports,verifyProvisionalReports,renderThesisFramework,mountThesisMethod,renderThesisDownloads,updateValuationSearch,valuationExample,renderValuationReadout} from "./thesis-report.mjs?v=f8459d685f4a";
+import {reviseRecord94,fitTechnicalProse,renderThesisReport,verifyFullReports,verifyProvisionalReports,renderThesisFramework,mountThesisMethod,renderThesisDownloads,updateValuationSearch,valuationExample,renderValuationReadout} from "./thesis-report.mjs?v=b5a0a0d7d7d0";
 import {verifyFinancialSankeys} from "./financial-sankey.mjs?v=8703c77268d8";
 import {verifyOriginalPaper} from "./original-paper.mjs?v=09d1682e1f33";
 import {algorithmIntroduction,algorithmTheory,paperLeaderboard,economicRecordFor} from "./algorithm-detail.mjs?v=bd00226de8e0";
@@ -2837,7 +2837,7 @@ function mountMethodIndex(root){
  heading("method-thesis-framework","Marco común · 99 epígrafes");
  for(const [i,chapter] of [...framework.querySelectorAll("[data-framework-section]")].entries()){
   chapter.id="method-chapter-"+(i+1);
-  const children=[...chapter.querySelectorAll("[data-framework-subsection]")].map(item=>[item,item.querySelector(".framework-subtitle").textContent]);
+  const children=[...chapter.querySelectorAll("[data-framework-subsection]")].flatMap(item=>[[item,item.querySelector(".framework-subtitle").textContent],...[...item.querySelectorAll("[data-market94-epigraph]")].map(sub=>[sub,sub.textContent])]);
   group(chapter.querySelector("h3").textContent,chapter,children);
  }
  heading("method-valuation","Cómo desarrollamos una tesis");
@@ -2912,7 +2912,7 @@ function layoutThesisProse(){
  fitTechnicalProse(article);
 }
 window.addEventListener("resize",layoutThesisProse,{passive:true});
-import {mountThesisReader} from "./thesis-reader.mjs?v=87dc4e76539c";
+import {mountThesisReader} from "./thesis-reader.mjs?v=8d79895b5fd6";
 let stopThesisMethod,stopThesisReader;
 function render(){
  stopThesisReader?.();
@@ -2943,7 +2943,7 @@ function render(){
   const stopAlgorithm=mountThesisMethod($("app"));
   stopThesisMethod=()=>{stopAlgorithm?.();stopIndex?.()};
   const target=location.hash.slice(1);
-  if(/^(?:valoracion|algoritmo|ta-history|epigrafe-\d+-\d+|method-(?:gates|standard|thesis-framework|valuation|paper|chapter-\d+)|example-title|excel-valoracion)$/.test(target))requestAnimationFrame(()=>{const el=$(target);if(el?.tagName==="DETAILS")el.open=true;el?.scrollIntoView()});
+  if(/^(?:valoracion|algoritmo|ta-history|epigrafe-\d+-\d+(?:-\d+)?|method-(?:gates|standard|thesis-framework|valuation|paper|chapter-\d+)|example-title|excel-valoracion)$/.test(target))requestAnimationFrame(()=>{const el=$(target);if(el?.tagName==="DETAILS")el.open=true;el?.scrollIntoView()});
  }
  if(state.view==="thesis"){
   stopThesisReader=mountThesisReader($("app").querySelector(".thesis-report"));

@@ -257,3 +257,8 @@ Mover arriba y abajo cada objetivo por separado y comprobar la transmisión hast
 ### Adaptador HIMS
 
 La prueba de este emisor se apoya en cinco cierres, un ciclo estratégico anterior ya cubierto y la vigencia explícita de los mínimos para 2030. La desviación corta usa la mediana firmada de la última guía anual dentro del intervalo conciliado. La diferencia larga se obtiene del coste de ventas del volumen de referencia frente al permitido por ambos objetivos. No trasladar a otro negocio los umbrales, el calendario o la unidad de HIMS.
+
+
+### Presentación y dictamen del 9.4 (14/12/2026)
+
+Aplicar el orden de siete unidades de lectura de `THESIS_REPORT_STANDARD.md` sin alterar los 99 epígrafes. G02 y G03 deben distinguir el gap comercial/bursátil del cambio de caja, capital y financiación; la conclusión de 9.4.5 explicita el efecto en la ruta y múltiplo de G03 (o por qué solo es contraste), con G04 de refutación. Una reorganización editorial no autoriza una valoración nueva ni una nueva ratificación. Las fichas documentales muestran el marco completo, sin presentar un hueco como investigación terminada.
