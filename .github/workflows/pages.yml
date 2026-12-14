@@ -90,6 +90,7 @@ jobs:
           python3 research/hims/2026-12-08/reproduce_all.py --numeric-review
       - name: Check client and engine syntax
         run: |
+          node --check src/theme.js
           node --check src/site.mjs
           node --check src/assistant-launcher.mjs
           node --check midas-ai/app.mjs
@@ -197,6 +198,7 @@ jobs:
         run: |
           mkdir -p dist/src dist/data dist/midas-ai/vendor
           cp index.html research.html private-paper.html private-theses.html styles.css logo.svg favicon.svg dist/
+          cp src/theme.js src/theme.css dist/src/
           cp src/original-paper.mjs src/site.mjs src/live-session.mjs src/glossary.mjs src/algorithm-detail.mjs src/operations-audit.mjs src/operation-lots.mjs src/metrics.mjs src/learning.mjs src/learning-view.mjs src/paper-methods.mjs src/paper-ledger.mjs src/competition-roster.mjs src/paper-feed.mjs src/private-paper.mjs src/private-paper-view.mjs src/private-theses.mjs src/private-theses-view.mjs src/public-theses.mjs src/thesis-report.mjs src/thesis-report.css src/thesis-insights.mjs src/thesis-source-structure.mjs src/thesis-historical-figures.mjs src/financial-sankey.mjs src/financial-sankey.css src/thesis-latex.mjs dist/src/
           cp src/thesis-cash.mjs src/thesis-economics.mjs src/thesis-choice.mjs src/thesis-algorithm.mjs src/thesis-algorithm.css src/thesis-reader.css src/thesis-reader.mjs dist/src/
           mkdir -p dist/src/vendor

@@ -598,3 +598,57 @@ test("Thesis research and methodology share navigation and preserve legacy metho
  assert.match(src,/mountMethodIndex\(\$\("app"\)\)/);
  assert.match(css,/#app\.method-reader>\.thesis-section-tabs\{grid-column:1\/-1/);
 });
+
+test("MIDAS theme follows the OS by default and stores explicit choices locally",async()=>{
+ const {runInNewContext}=await import("node:vm");
+ const src=readFileSync(new URL("../src/theme.js",import.meta.url),"utf8");
+ const html=readFileSync(new URL("../index.html",import.meta.url),"utf8");
+ const css=readFileSync(new URL("../src/theme.css",import.meta.url),"utf8");
+ const flow=readFileSync(new URL("../.github/workflows/pages.yml",import.meta.url),"utf8");
+ const build=(stored,dark,blocked=false)=>{
+  const events={},mediaEvents={},docEvents={};
+  let saved=stored;
+  const dataset={},meta={};
+  const radio=["system","light","dark"].map(value=>({value,checked:false,focus(){}}));
+  const attrs={},button={setAttribute(k,v){attrs[k]=v},addEventListener(k,f){events["button:"+k]=f},focus(){}};
+  const menu={hidden:true,querySelectorAll:()=>radio,querySelector:()=>radio.find(x=>x.checked),
+   addEventListener(k,f){events["menu:"+k]=f}};
+  const control={hidden:true,contains:()=>true,addEventListener(){}};
+  const document={documentElement:{dataset},readyState:"loading",querySelector:()=>meta,
+   getElementById:id=>({"midas-theme-control":control,"midas-theme-button":button,"midas-theme-menu":menu})[id],
+   addEventListener(k,f){docEvents[k]=f}};
+  const media={matches:dark,addEventListener(k,f){mediaEvents[k]=f}};
+  const window={matchMedia:()=>media,addEventListener(k,f){events[k]=f},localStorage:{
+   getItem(){if(blocked)throw Error("blocked");return saved},setItem(_k,v){if(blocked)throw Error("blocked");saved=v},
+   removeItem(){if(blocked)throw Error("blocked");saved=null}}};
+  runInNewContext(src,{window,document});
+  assert.equal(control.hidden,true);
+  docEvents.DOMContentLoaded();
+  return {dataset,meta,radio,menu,button,attrs,media,mediaEvents,events,control,get saved(){return saved}};
+ };
+ const env=build(null,true);
+ assert.equal(env.dataset.theme,"dark");
+ assert.equal(env.dataset.themePreference,"system");
+ assert.equal(env.control.hidden,false);
+ env.events["button:click"]();assert.equal(env.menu.hidden,false);
+ env.events["menu:change"]({target:{name:"midas-theme",value:"light"}});
+ assert.equal(env.dataset.theme,"light");assert.equal(env.saved,"light");assert.equal(env.menu.hidden,true);
+ env.media.matches=false;env.mediaEvents.change();
+ env.media.matches=true;env.mediaEvents.change();assert.equal(env.dataset.theme,"light");
+ env.events["menu:change"]({target:{name:"midas-theme",value:"system"}});
+ assert.equal(env.saved,null);assert.equal(env.dataset.theme,"dark");
+ env.media.matches=false;env.mediaEvents.change();assert.equal(env.dataset.theme,"light");
+ assert.equal(build("dark",false).dataset.theme,"dark");
+ assert.equal(build("invalid",true).dataset.themePreference,"system");
+ assert.equal(build(null,false,true).dataset.theme,"light");
+ env.events.storage({key:"midas.theme",newValue:"dark"});assert.equal(env.dataset.theme,"dark");
+ assert.ok(html.indexOf('src="./src/theme.js?v=')<html.indexOf('rel="stylesheet"'));
+ assert.ok(html.indexOf('id="midas-theme-control"')>html.indexOf("</nav>"));
+ assert.match(html,/value="system" checked/);
+ assert.match(css,/html\[data-theme="dark"\]\{\s*color-scheme:dark/);
+ assert.match(css,/html\[data-theme="dark"\] \.session-flat-status\.success/);
+ assert.match(css,/html\[data-theme="dark"\] \.register-filter-popup/);
+ assert.match(css,/@media print\{\.midas-theme-control\{display:none!important/);
+ assert.doesNotMatch(css,/filter:\s*invert\(/);
+ assert.ok(flow.includes("cp src/theme.js src/theme.css dist/src/"));
+});
