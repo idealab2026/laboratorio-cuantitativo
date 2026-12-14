@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-14T17:49:40.030026Z",
+  "checked_at_utc": "2026-12-14T18:02:18.320136Z",
   "gs_lanes": {
     "GS-01": {
       "fills": 12,
@@ -35,14 +35,13 @@
   "quote_budget": {
     "hard_symbol_limit": 250,
     "missing_symbols": [
-      "CZR",
-      "RSG"
+      "ERIE"
     ],
-    "observed_symbols": 48,
+    "observed_symbols": 49,
     "omitted_algorithm_lanes": {},
     "requested_symbols": 50
   },
-  "run_id": 49352206289,
+  "run_id": 49354818832,
   "schema": "midas.operational_clock.v1",
   "session": "2026-12-14",
   "settlement": "native_forward_010_through_027_037_through_044",
@@ -101,19 +100,27 @@
           "quantity": 70.831593,
           "side": "sell",
           "ticker": "STT"
+        },
+        {
+          "fee": 14.169093963744523,
+          "observed_at_utc": "2026-12-14T18:02:11.296237Z",
+          "price": 44.207884542465216,
+          "quantity": 320.510563,
+          "side": "sell",
+          "ticker": "BAC"
         }
       ],
-      "fills_count": 1,
+      "fills_count": 2,
       "holdings_count": 7,
       "native_marker": {
         "fill_tickers": [
-          "STT"
+          "BAC"
         ],
         "fills_count": 1,
         "lock_sha256": "2c9f17d8123b6bbdf33296d42c6a983331eacf4dac3077facb5c29baa599c233",
         "mode": "forward_observed_paper",
-        "quotes_sha256": "e3fe6a1952f6f6e37a118762ddf49f3c580110e805b9a187ca4dd7a9fa9ee4de",
-        "recorded_at_utc": "2026-12-14T16:49:26.502630Z",
+        "quotes_sha256": "3a8296dc870297a6e9f65c760fd16973263b58d14b6a7a292b65024dc7c6bb4f",
+        "recorded_at_utc": "2026-12-14T18:02:18.320136Z",
         "session": "2026-12-14",
         "source_commit": "8f0e0d90d850b510eccc1afeff8d524398601363"
       },
@@ -122,9 +129,14 @@
           "fills_count": 1,
           "key": "IL-014:2026-12-14:stop:STT:classic_forward_v1",
           "recorded_at_utc": "2026-12-14T16:49:26.502630Z"
+        },
+        {
+          "fills_count": 1,
+          "key": "IL-014:2026-12-14:stop:BAC:classic_forward_v1",
+          "recorded_at_utc": "2026-12-14T18:02:18.320136Z"
         }
       ],
-      "native_settlement": "active_no_orders",
+      "native_settlement": "settled_native_paper",
       "observed": 0,
       "orders": [],
       "planned": 0,

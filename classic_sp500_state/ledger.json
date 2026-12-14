@@ -15730,7 +15730,7 @@
       ]
     },
     "rsi_reversion_14": {
-      "cash": 12902.286086169312,
+      "cash": 27057.21095595009,
       "equity": [
         {
           "date": "2026-10-12",
@@ -17895,6 +17895,18 @@
           "source_commit": "8f0e0d90d850b510eccc1afeff8d524398601363",
           "ticker": "STT",
           "type": "sell"
+        },
+        {
+          "date": "2026-12-14",
+          "execution": "forward_observed_paper",
+          "idempotency_key": "IL-014:2026-12-14:stop:BAC:classic_forward_v1:BAC",
+          "lock_sha256": "2c9f17d8123b6bbdf33296d42c6a983331eacf4dac3077facb5c29baa599c233",
+          "observed_at_utc": "2026-12-14T18:02:11.296237Z",
+          "quote_at_utc": "2026-12-14T18:02:00Z",
+          "reason": "stop_forward_observed",
+          "source_commit": "8f0e0d90d850b510eccc1afeff8d524398601363",
+          "ticker": "BAC",
+          "type": "sell"
         }
       ],
       "forward_executions": {
@@ -18073,6 +18085,18 @@
           "session": "2026-12-09",
           "source_commit": "6a868333bdef74564c446302b3dd7ccf6fb90eb3"
         },
+        "IL-014:2026-12-14:stop:BAC:classic_forward_v1": {
+          "fill_tickers": [
+            "BAC"
+          ],
+          "fills_count": 1,
+          "lock_sha256": "2c9f17d8123b6bbdf33296d42c6a983331eacf4dac3077facb5c29baa599c233",
+          "mode": "forward_observed_paper",
+          "quotes_sha256": "3a8296dc870297a6e9f65c760fd16973263b58d14b6a7a292b65024dc7c6bb4f",
+          "recorded_at_utc": "2026-12-14T18:02:18.320136Z",
+          "session": "2026-12-14",
+          "source_commit": "8f0e0d90d850b510eccc1afeff8d524398601363"
+        },
         "IL-014:2026-12-14:stop:STT:classic_forward_v1": {
           "fill_tickers": [
             "STT"
@@ -18097,15 +18121,6 @@
           "shares": 193.858614,
           "stop": 71.105535,
           "target": 88.88191874999998
-        },
-        "BAC": {
-          "cost": 15442.900736508143,
-          "dividends": 0.0,
-          "entry_date": "2026-11-23",
-          "entry_price": 48.13405561065674,
-          "shares": 320.510563,
-          "stop": 44.2833311618042,
-          "target": 55.35416395225524
         },
         "BG": {
           "cost": 14998.048756894463,
@@ -18457,6 +18472,22 @@
           "reason": "stop_forward_observed",
           "source_commit": "8f0e0d90d850b510eccc1afeff8d524398601363",
           "ticker": "STT"
+        },
+        {
+          "dividends": 0.0,
+          "entry_cost": 15442.900736508143,
+          "entry_date": "2026-11-23",
+          "execution": "forward_observed_paper",
+          "exit_date": "2026-12-14",
+          "idempotency_key": "IL-014:2026-12-14:stop:BAC:classic_forward_v1:BAC",
+          "lock_sha256": "2c9f17d8123b6bbdf33296d42c6a983331eacf4dac3077facb5c29baa599c233",
+          "net_pnl": -1287.9758667273654,
+          "observed_at_utc": "2026-12-14T18:02:11.296237Z",
+          "proceeds": 14154.924869780778,
+          "quote_at_utc": "2026-12-14T18:02:00Z",
+          "reason": "stop_forward_observed",
+          "source_commit": "8f0e0d90d850b510eccc1afeff8d524398601363",
+          "ticker": "BAC"
         }
       ]
     },
