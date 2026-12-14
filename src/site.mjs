@@ -2761,16 +2761,16 @@ function methodology(){
   ["Auditar, publicar y actualizar","Verificar aritmética, fechas, moneda, número de acciones y supuestos; someter la tesis a revisión crítica. Tras aprobar las cinco puertas, publicar el informe y revisarlo ante resultados o hechos materiales."]
  ];
  return head("MÉTODO Y LÍMITES","Metodología de MIDAS","Análisis fundamental de empresas y evaluación de estrategias con capital ficticio.")+
-  renderThesisFramework()+
-  '<section class="midas-method-section" aria-labelledby="method-standard-heading"><h2 id="method-standard-heading">Guía institucional</h2><p>El método vigente está versionado en IDEA LAB: <a href="https://github.com/idealab2026/laboratorio-cuantitativo/blob/main/docs/THESIS_RESEARCH_PROTOCOL.md" target="_blank" rel="noopener noreferrer">protocolo de análisis y cinco puertas</a>, <a href="https://github.com/idealab2026/laboratorio-cuantitativo/blob/main/docs/THESIS_REPORT_STANDARD.md" target="_blank" rel="noopener noreferrer">estructura fija de la tesis</a> y <a href="https://github.com/idealab2026/laboratorio-cuantitativo/blob/main/docs/THESIS_ARTIFACT_TEMPLATE.md" target="_blank" rel="noopener noreferrer">plantilla de evidencia y cálculos</a>.</p><p>Un dato lleva fuente pública, localizador, período y unidad. Una hipótesis lleva criterio, rango o limitación y sensibilidad. Un resultado lleva fórmula y valores de todos sus inputs. Esto se aplica también a tablas, gráficas y destacados. La reproducción aritmética no demuestra que una hipótesis vaya a cumplirse.</p><p>Las ediciones anteriores conservan sus aprobaciones históricas y muestran las lagunas pendientes. Una plantilla uniforme o un test automático no equivale a una nueva revisión independiente del contenido.</p></section>'+
-  '<section class="midas-method-section" aria-labelledby="method-gates-heading">'+
+  '<section id="method-gates" class="midas-method-section" aria-labelledby="method-gates-heading">'+
   '<div class="midas-method-intro"><span class="kicker">CONTROL DE CALIDAD</span><h2 id="method-gates-heading">La metodología de las cinco puertas</h2><p>Una tesis no se considera completa por tener una valoración o un informe extenso. Debe superar cinco controles independientes y secuenciales, cada uno con evidencia y condiciones de aprobación.</p></div>'+
   '<ol class="midas-gates-list">'+gates.map(([number,title,body,criterion])=>
    '<li class="midas-gate"><span class="midas-gate-number" aria-hidden="true">'+esc(number)+'</span><div><h3>'+esc(title)+'</h3><p>'+esc(body)+'</p><p class="midas-gate-criterion">'+esc(criterion)+'</p></div></li>'
   ).join("")+'</ol>'+
   '<p class="midas-method-status"><strong>Estados de una tesis:</strong> investigada → valorada → completa → actualizada. «Valorada» no implica «completa»: la aprobación de las cinco puertas es imprescindible para publicar una tesis como completa. Las auditorías pueden exigir correcciones o bloquear su aprobación.</p>'+
   '</section>'+
-  '<section class="midas-method-section" aria-labelledby="method-valuation-heading">'+
+  '<section id="method-standard" class="midas-method-section" aria-labelledby="method-standard-heading"><h2 id="method-standard-heading">Guía institucional</h2><p>El método vigente está versionado en IDEA LAB: <a href="https://github.com/idealab2026/laboratorio-cuantitativo/blob/main/docs/THESIS_RESEARCH_PROTOCOL.md" target="_blank" rel="noopener noreferrer">protocolo de análisis y cinco puertas</a>, <a href="https://github.com/idealab2026/laboratorio-cuantitativo/blob/main/docs/THESIS_REPORT_STANDARD.md" target="_blank" rel="noopener noreferrer">estructura fija de la tesis</a> y <a href="https://github.com/idealab2026/laboratorio-cuantitativo/blob/main/docs/THESIS_ARTIFACT_TEMPLATE.md" target="_blank" rel="noopener noreferrer">plantilla de evidencia y cálculos</a>.</p><p>Un dato lleva fuente pública, localizador, período y unidad. Una hipótesis lleva criterio, rango o limitación y sensibilidad. Un resultado lleva fórmula y valores de todos sus inputs. Esto se aplica también a tablas, gráficas y destacados. La reproducción aritmética no demuestra que una hipótesis vaya a cumplirse.</p><p>Las ediciones anteriores conservan sus aprobaciones históricas y muestran las lagunas pendientes. Una plantilla uniforme o un test automático no equivale a una nueva revisión independiente del contenido.</p></section>'+
+  renderThesisFramework()+
+  '<section id="method-valuation" class="midas-method-section" aria-labelledby="method-valuation-heading">'+
   '<div class="midas-method-intro"><span class="kicker">ANÁLISIS FUNDAMENTAL</span><h2 id="method-valuation-heading">Cómo desarrollamos una tesis de valoración</h2><p>Partimos de documentos verificables y del funcionamiento económico del negocio. No fijamos un precio objetivo y después buscamos supuestos que lo justifiquen: construimos las estimaciones desde sus motores fundamentales.</p></div>'+
   '<ol class="midas-process-list">'+process.map(([title,body])=>'<li><h3>'+esc(title)+'</h3><p>'+esc(body)+'</p></li>').join("")+'</ol>'+
   '<div class="midas-formula-grid">'+
@@ -2779,7 +2779,7 @@ function methodology(){
   '</div>'+
   '<p class="midas-method-status"><strong>Control de caja:</strong> contrastamos el FCF normalizado de valoración (que distingue CapEx de mantenimiento y crecimiento) con el FCF de caja observado, calculado como flujo de caja operativo menos CapEx total. La diferencia se explica, nunca se oculta. Bancos, aseguradoras y REIT requieren metodología específica.</p>'+
   '</section>'+
-  '<section class="midas-method-section" aria-labelledby="method-paper-heading">'+
+  '<section id="method-paper" class="midas-method-section" aria-labelledby="method-paper-heading">'+
   '<div class="midas-method-intro"><span class="kicker">COMPETICIÓN DE ALGORITMOS</span><h2 id="method-paper-heading">Reglas de evaluación cuantitativa</h2><p>Las estrategias paper se someten a controles distintos de los de una tesis fundamental. La ejecución de código no prueba por sí sola la calidad predictiva ni la rentabilidad prospectiva.</p></div>'+
   '<div class="method-grid">'+[
    ["Reloj causal","Cada motor conserva su contrato temporal y sus controles de disponibilidad. Una operación paper debe respetar la fecha de señal y la siguiente apertura; no se reconstruyen decisiones con información posterior."],
@@ -2792,6 +2792,105 @@ function methodology(){
   '</section>'+
   disclaimer("Los expedientes y los cálculos internos no se publican automáticamente. Los activos visibles del sitio se seleccionan mediante una lista blanca; la ausencia de datos personales en archivos nuevos no asegura anonimato absoluto frente a materiales anteriores.");
 }
+/* Methodology reader: the index is derived from the canonical rendered epigraphs.
+   Presentation only; no changes to the valuation engine or report data. */
+function mountMethodIndex(root){
+ const framework=root.querySelector("#method-thesis-framework");
+ if(!framework)return;
+ const ctrl=new AbortController(),on=(el,event,fn)=>el.addEventListener(event,fn,{signal:ctrl.signal});
+ const main=document.createElement("div");main.className="method-reader-main";
+ while(root.firstChild)main.append(root.firstChild);
+ const nav=document.createElement("aside");nav.className="method-reader-index";
+ nav.id="method-reader-index";nav.setAttribute("role","navigation");nav.setAttribute("aria-label","Índice de metodología");
+ nav.innerHTML='<div class="method-reader-head"><strong>Índice</strong><button type="button" class="method-reader-collapse">Contraer todo</button></div><input type="search" aria-label="Buscar epígrafe de metodología" placeholder="Buscar epígrafe…" autocomplete="off"><div class="method-reader-list"></div><p class="method-reader-empty" hidden>Sin coincidencias</p>';
+ const list=nav.querySelector(".method-reader-list"),search=nav.querySelector("input"),empty=nav.querySelector(".method-reader-empty");
+ const toggle=document.createElement("button");toggle.type="button";toggle.className="method-reader-toggle";
+ toggle.setAttribute("aria-controls",nav.id);toggle.setAttribute("aria-expanded","false");toggle.textContent="☰ Índice de metodología";
+ const groups=[],entries=[];
+ const normalize=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+ function link(target,label,parent,group){
+  const a=document.createElement("a");a.href="#"+target.id;a.textContent=label.trim();parent.append(a);
+  entries.push({target,a,group,text:normalize(label)});return a;
+ }
+ function group(title,target,children=[]){
+  const box=document.createElement("div");box.className="method-reader-group";
+  const row=document.createElement("div");row.className="method-reader-row";
+  const fold=document.createElement("button");fold.type="button";fold.textContent="›";
+  fold.setAttribute("aria-label","Desplegar o contraer "+title);
+  const items=document.createElement("div");items.className="method-reader-children";items.id="method-reader-items-"+target.id;
+  fold.setAttribute("aria-controls",items.id);fold.disabled=!children.length;
+  row.append(fold);const a=link(target,title,row,box);
+  for(const [child,label] of children)link(child,label,items,box);
+  box.append(row,items);list.append(box);
+  box.open=open=>{items.hidden=!open;fold.setAttribute("aria-expanded",String(open));};
+  box.open(false);on(fold,"click",()=>box.open(items.hidden));
+  groups.push({box,a,items});return box;
+ }
+ const heading=(id,label)=>{const target=main.querySelector("#"+id);if(target)group(label,target)};
+ heading("method-gates","Proceso global · cinco puertas");
+ heading("method-standard","Guía institucional");
+ const valuation=main.querySelector("#valoracion");
+ if(valuation){
+  const children=[["algoritmo","Diagrama interactivo de valoración"],["example-title","Sensibilidad del caso central"],["excel-valoracion","Cómo leer el Excel privado"]].map(([id,label])=>[main.querySelector("#"+id),label]).filter(([target])=>target);
+  group("Algoritmo de valoración",valuation,children);
+ }
+ heading("method-thesis-framework","Marco común · 99 epígrafes");
+ for(const [i,chapter] of [...framework.querySelectorAll("[data-framework-section]")].entries()){
+  chapter.id="method-chapter-"+(i+1);
+  const children=[...chapter.querySelectorAll("[data-framework-subsection]")].map(item=>[item,item.querySelector(".framework-subtitle").textContent]);
+  group(chapter.querySelector("h3").textContent,chapter,children);
+ }
+ heading("method-valuation","Cómo desarrollamos una tesis");
+ heading("method-paper","Evaluación cuantitativa");
+ root.classList.add("method-reader");root.append(toggle,nav,main);
+ const small=matchMedia("(max-width: 1039px)");
+ function show(open){root.classList.toggle("method-reader-open",open);toggle.setAttribute("aria-expanded",String(open))}
+ function reset(){show(!small.matches)}
+ reset();on(small,"change",reset);
+ let current,frame=0;
+ function track(){
+  frame=0;let next=entries[0];
+  const offset=(document.querySelector(".midas-topbar")?.getBoundingClientRect().bottom||68)+32;
+  for(const row of entries){if(row.target.hidden||row.target.closest("[hidden]"))continue;if(row.target.getBoundingClientRect().top<=offset)next=row;else break}
+  const hashEntry=entries.find(x=>"#"+x.target.id===location.hash);
+  if(hashEntry&&Math.abs(hashEntry.target.getBoundingClientRect().top-offset)<100)next=hashEntry;
+  if(!next||next===current)return;
+  current?.a.removeAttribute("aria-current");current=next;current.a.setAttribute("aria-current","location");
+  if(!search.value){current.group.open(true);if(!list.matches(":hover")&&!list.contains(document.activeElement)){const r=current.a.getBoundingClientRect(),b=list.getBoundingClientRect();if(r.top<b.top||r.bottom>b.bottom)list.scrollTop+=r.top-b.top-b.height*.25}}
+ }
+ function schedule(){if(!frame)frame=requestAnimationFrame(track)}
+ function filter(){
+  const q=normalize(search.value);let n=0;
+  for(const {box,a,items} of groups){
+   const head=normalize(a.textContent).includes(q);
+   const kids=[...items.querySelectorAll("a")];for(const k of kids)k.hidden=!!q&&!head&&!normalize(k.textContent).includes(q);
+   box.hidden=!!q&&!head&&!kids.some(k=>!k.hidden);if(!box.hidden)n++;
+   if(q)box.open(!box.hidden);
+  }
+  empty.hidden=n>0;
+ }
+ on(search,"input",filter);
+ on(search,"keydown",e=>{if(e.key==="Enter"&&search.value){const first=entries.find(x=>!x.a.hidden&&!x.group.hidden&&x.text.includes(normalize(search.value)));if(first){e.preventDefault();first.a.click()}}});
+ on(nav.querySelector(".method-reader-collapse"),"click",()=>{search.value="";filter();for(const {box} of groups)box.open(false)});
+ on(toggle,"click",()=>{const open=!root.classList.contains("method-reader-open");show(open);if(open)search.focus({preventScroll:true})});
+ on(nav,"click",e=>{
+  const a=e.target.closest("a");if(!a)return;
+  const entry=entries.find(x=>x.a===a);if(!entry)return;
+  // Reveal a chapter even if the existing framework filter had hidden it.
+  const q=main.querySelector("#valuation-query"),t=main.querySelector("#valuation-type");
+  if(entry.target.closest("[data-framework-section]")&&(q?.value||t?.value)){q.value="";t.value="";updateValuationSearch(main)}
+  if(small.matches)show(false);
+  if(search.value){search.value="";filter()}
+  if(entry.target.tagName==="DETAILS")entry.target.open=true;
+  entry.group.open(true);entry.target.tabIndex=-1;entry.target.focus({preventScroll:true});
+  if(location.hash===a.hash){e.preventDefault();entry.target.scrollIntoView({block:"start"})}
+  schedule();
+ });
+ on(document,"keydown",e=>{if(e.key==="Escape"&&small.matches&&root.classList.contains("method-reader-open")){show(false);toggle.focus({preventScroll:true})}});
+ on(window,"scroll",schedule);on(window,"resize",schedule);on(window,"hashchange",schedule);schedule();
+ return ()=>{ctrl.abort();cancelAnimationFrame(frame);root.classList.remove("method-reader","method-reader-open");nav.remove();toggle.remove();while(main.firstChild)root.append(main.firstChild);main.remove()};
+}
+
 function svgEl(name,props={},value){const el=document.createElementNS("http://www.w3.org/2000/svg",name);Object.entries(props).forEach(([k,v])=>el.setAttribute(k,String(v)));if(value!==undefined)el.textContent=String(value);return el;}
 function chart(){
  const svg=$("nav-chart");if(!svg)return;
@@ -2839,9 +2938,11 @@ function render(){
  stopThesisMethod=undefined;
  $("app").innerHTML=(pages[state.view]||competition)();
  if(state.view==="method"){
-  stopThesisMethod=mountThesisMethod($("app"));
+  const stopIndex=mountMethodIndex($("app"));
+  const stopAlgorithm=mountThesisMethod($("app"));
+  stopThesisMethod=()=>{stopAlgorithm?.();stopIndex?.()};
   const target=location.hash.slice(1);
-  if(/^(?:valoracion|algoritmo|epigrafe-\d+-\d+)$/.test(target))requestAnimationFrame(()=>$(target)?.scrollIntoView());
+  if(/^(?:valoracion|algoritmo|epigrafe-\d+-\d+|method-(?:gates|standard|thesis-framework|valuation|paper|chapter-\d+)|example-title|excel-valoracion)$/.test(target))requestAnimationFrame(()=>{const el=$(target);if(el?.tagName==="DETAILS")el.open=true;el?.scrollIntoView()});
  }
  if(state.view==="thesis"){
   stopThesisReader=mountThesisReader($("app").querySelector(".thesis-report"));
