@@ -15699,7 +15699,7 @@
       ]
     },
     "rsi_reversion_14": {
-      "cash": 2026.1370782801278,
+      "cash": 12902.286086169312,
       "equity": [
         {
           "date": "2026-10-12",
@@ -17852,6 +17852,18 @@
             "total": 503
           },
           "type": "single_session_quarantine_reconciled"
+        },
+        {
+          "date": "2026-12-14",
+          "execution": "forward_observed_paper",
+          "idempotency_key": "IL-014:2026-12-14:stop:STT:classic_forward_v1:STT",
+          "lock_sha256": "2c9f17d8123b6bbdf33296d42c6a983331eacf4dac3077facb5c29baa599c233",
+          "observed_at_utc": "2026-12-14T16:49:25.177398Z",
+          "quote_at_utc": "2026-12-14T16:49:00Z",
+          "reason": "stop_forward_observed",
+          "source_commit": "8f0e0d90d850b510eccc1afeff8d524398601363",
+          "ticker": "STT",
+          "type": "sell"
         }
       ],
       "forward_executions": {
@@ -18029,6 +18041,18 @@
           "recorded_at_utc": "2026-12-09T14:34:15.669878Z",
           "session": "2026-12-09",
           "source_commit": "6a868333bdef74564c446302b3dd7ccf6fb90eb3"
+        },
+        "IL-014:2026-12-14:stop:STT:classic_forward_v1": {
+          "fill_tickers": [
+            "STT"
+          ],
+          "fills_count": 1,
+          "lock_sha256": "2c9f17d8123b6bbdf33296d42c6a983331eacf4dac3077facb5c29baa599c233",
+          "mode": "forward_observed_paper",
+          "quotes_sha256": "e3fe6a1952f6f6e37a118762ddf49f3c580110e805b9a187ca4dd7a9fa9ee4de",
+          "recorded_at_utc": "2026-12-14T16:49:26.502630Z",
+          "session": "2026-12-14",
+          "source_commit": "8f0e0d90d850b510eccc1afeff8d524398601363"
         }
       },
       "nav": 99470.18885053732,
@@ -18087,15 +18111,6 @@
           "shares": 424.533051,
           "stop": 25.7084480809021,
           "target": 32.13556010112762
-        },
-        "STT": {
-          "cost": 11874.9999768362,
-          "dividends": 0.0,
-          "entry_date": "2026-10-15",
-          "entry_price": 167.48369389343262,
-          "shares": 70.831593,
-          "stop": 154.084998381958,
-          "target": 192.60624797744748
         }
       },
       "signal_counts": [
@@ -18395,6 +18410,22 @@
           "reason": "signal_next_open",
           "source_commit": "4a715cb6a2c720966f4d3fd8a985b406522e4e0f",
           "ticker": "CZR"
+        },
+        {
+          "dividends": 0.0,
+          "entry_cost": 11874.9999768362,
+          "entry_date": "2026-10-15",
+          "execution": "forward_observed_paper",
+          "exit_date": "2026-12-14",
+          "idempotency_key": "IL-014:2026-12-14:stop:STT:classic_forward_v1:STT",
+          "lock_sha256": "2c9f17d8123b6bbdf33296d42c6a983331eacf4dac3077facb5c29baa599c233",
+          "net_pnl": -998.8509689470156,
+          "observed_at_utc": "2026-12-14T16:49:25.177398Z",
+          "proceeds": 10876.149007889184,
+          "quote_at_utc": "2026-12-14T16:49:00Z",
+          "reason": "stop_forward_observed",
+          "source_commit": "8f0e0d90d850b510eccc1afeff8d524398601363",
+          "ticker": "STT"
         }
       ]
     },

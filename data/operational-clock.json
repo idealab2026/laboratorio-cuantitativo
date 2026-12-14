@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-14T16:33:21.634697Z",
+  "checked_at_utc": "2026-12-14T16:49:26.502630Z",
   "gs_lanes": {
     "GS-01": {
       "fills": 12,
@@ -35,13 +35,13 @@
   "quote_budget": {
     "hard_symbol_limit": 250,
     "missing_symbols": [
-      "ERIE"
+      "MKTX"
     ],
     "observed_symbols": 49,
     "omitted_algorithm_lanes": {},
     "requested_symbols": 50
   },
-  "run_id": 49335920523,
+  "run_id": 49339395815,
   "schema": "midas.operational_clock.v1",
   "session": "2026-12-14",
   "settlement": "native_forward_010_through_027_037_through_044",
@@ -92,13 +92,44 @@
     },
     "IL-014": {
       "exit_only_ready": false,
+      "fills": [
+        {
+          "fee": 10.887036043933117,
+          "observed_at_utc": "2026-12-14T16:49:25.177398Z",
+          "price": 153.70310877990724,
+          "quantity": 70.831593,
+          "side": "sell",
+          "ticker": "STT"
+        }
+      ],
+      "fills_count": 1,
       "holdings_count": 7,
-      "native_settlement": "active_no_orders",
+      "native_marker": {
+        "fill_tickers": [
+          "STT"
+        ],
+        "fills_count": 1,
+        "lock_sha256": "2c9f17d8123b6bbdf33296d42c6a983331eacf4dac3077facb5c29baa599c233",
+        "mode": "forward_observed_paper",
+        "quotes_sha256": "e3fe6a1952f6f6e37a118762ddf49f3c580110e805b9a187ca4dd7a9fa9ee4de",
+        "recorded_at_utc": "2026-12-14T16:49:26.502630Z",
+        "session": "2026-12-14",
+        "source_commit": "8f0e0d90d850b510eccc1afeff8d524398601363"
+      },
+      "native_markers": [
+        {
+          "fills_count": 1,
+          "key": "IL-014:2026-12-14:stop:STT:classic_forward_v1",
+          "recorded_at_utc": "2026-12-14T16:49:26.502630Z"
+        }
+      ],
+      "native_settlement": "settled_native_paper",
       "observed": 0,
       "orders": [],
       "planned": 0,
+      "session_fill_reconciled": true,
       "source_session": "2026-12-11",
-      "status": "active_no_orders",
+      "status": "native_forward_settled",
       "waiting": 0
     },
     "IL-015": {
