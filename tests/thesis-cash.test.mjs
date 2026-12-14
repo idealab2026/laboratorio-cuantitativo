@@ -35,7 +35,13 @@ test("9.4 · independent reviews identify the delivered data, HTML, and private 
   assert.match(review.independent_review_sha256,/^[a-f0-9]{64}$/);
   assert.equal(review.series_sha256,digest(JSON.stringify(d)));
   assert.equal(review.section_sha256,digest(renderCashReview(k,k==="HIMS")));
-  for(const ext of ["pdf","xlsx"])assert.equal(review[ext+"_sha256"],THESIS_DOWNLOADS[k][ext].sha256);
+  for(const ext of k==="HIMS"?["pdf"]:["pdf","xlsx"])assert.equal(review[ext+"_sha256"],THESIS_DOWNLOADS[k][ext].sha256);
+  if(k==="HIMS"){
+   const {sheets}=THESIS_DOWNLOADS[k];
+   assert.equal(digest("https://docs.google.com/spreadsheets/d/"+sheets.id+"/edit#gid="+sheets.gid),review.direction_review.native.destination);
+   assert.equal(sheets.mime,"application/vnd.google-apps.spreadsheet");
+   assert.equal(THESIS_DOWNLOADS[k].xlsx,undefined);
+  }
   for(const id of ids)assert.ok(review.locations[id]>0&&review.locations[id]<review.locations.archive);
   assert.ok(review.locations.archive<=review.pages);
  }
@@ -55,7 +61,7 @@ test("9.4 · required figures, valuations, links and published cache key",()=>{
 
 for(const [k,d] of Object.entries(series94))test(k+" · no lookahead, no zero multiple, cash bridge and seven references",()=>{
  const {rows,scenarios,valid,last,b}=review94(d);
- assert.ok(THESIS_DOWNLOADS[k].xlsx);
+ assert.ok(THESIS_DOWNLOADS[k][k==="HIMS"?"sheets":"xlsx"]);
  assert.equal(rows.at(-1).p,"REF");
  assert.equal(last.date,d.asOf);
  assert.equal(last.end,rows.at(-2).end);
@@ -318,4 +324,60 @@ test("HIMS · las siete potencias de descuento se redondean una vez en cualquier
   }
   assert.equal(p.far,p.tv/(Number(exact)/Number(1n<<364n)));
  }
+});
+
+import {direction945} from "../src/thesis-economics.mjs";
+import {nativeValuations} from "../src/public-theses.mjs";
+
+test("HIMS · 6.6 ends with a verdict and drives all 75 observations of 9.1",()=>{
+ const review=JSON.parse(read("docs/THESIS_94_REVIEWS.json")).reports.HIMS.direction_review;
+ const {counts,stages,bridge}=direction945(series94.HIMS.rows);
+ assert.deepEqual(counts.map(x=>[x.floor,x.inside]),[[5,2],[5,1]]);
+ assert.deepEqual(THESIS_DOWNLOADS.HIMS.sheets,nativeValuations.HIMS);
+ const blocks=currentEdition(himsDecisions94());
+ assert.ok(blocks["6-6"].endsWith("</tbody></table></div></div>"));
+ assert.equal(blocks["6-6"].split('id="table-direction_verdict"')[1].split('<th scope="row">').length,8);
+ assert.ok(blocks["9-1"].includes('id="direction_path"'));
+ assert.equal(stages.length,5);
+ for(const [i,a] of stages.entries())for(const k of Object.keys(a)){
+  if(k==="feasible")assert.equal(review.path[i][k],a[k]);
+  else check(review.path[i][k],a[k]);
+ }
+ check(stages[3].price,bridge.final);
+ check(bridge.premium,33.7843217527);
+ check(bridge.legacyPrice,review.contrast_usd);
+ check(bridge.legacyPrice,35.3312006114);
+ check(stages[3].price-stages[2].price,.0221939079);
+ const adverse=structuredClone(actual943);
+ adverse.kpis.at(-1)[4]=462;
+ const alt=direction945(series94.HIMS.rows,adverse);
+ assert.equal(alt.stages[0].price,null);
+ assert.equal(alt.stages[0].cagr,null);
+ assert.ok(alt.stages[3].feasible);
+});
+test("HIMS · native recalc, dilution and stress match the four operating paths",()=>{
+ const proof=JSON.parse(read("docs/THESIS_94_REVIEWS.json")).reports.HIMS.direction_review;
+ const rows=series94.HIMS.rows;
+ const {paths}=build943(rows);
+ for(const [j,p] of paths.entries()){
+  const [price,multiple,dated,five,entry,state,issue,titles]=proof.official[j];
+  check(price,p.price);check(multiple,p.multiple);check(dated,p.cagr);
+  check(five,(p.price/14.87)**.2-1);check(entry,p.entry);
+  assert.equal(state,"Condicional");check(issue,p.grossRaised);check(titles,p.titles);
+ }
+ for(const i of [0,1]){
+  const sign=i?1:-1;
+  for(const [key,policy,stress] of [
+   ["sales",{...scenarios943,mandate:[6500+100*sign,1300]},{}],
+   ["margin",{...scenarios943,mandate:[6500,1300+10*sign]},{}],
+   ["cost",scenarios943,{unitChange:sign}],
+   ["rate",scenarios943,{rate:.0963+sign*.01}]]){
+   check(build943(rows,actual943,policy,stress).paths[1].price,proof.probes[key][i]);
+  }
+ }
+ assert.deepEqual(proof.native.controls,[0,0]);
+ assert.deepEqual(proof.probes.funding_states,["Condicional","Sin fondos","Sin fondos"]);
+ assert.deepEqual(proof.native.series.map(a=>a.length),[2,2,3,3,2,5,4]);
+ assert.equal(proof.native.tests,19);
+ for(const price of proof.probes.unchanged_under_flow)check(price,paths[1].price);
 });

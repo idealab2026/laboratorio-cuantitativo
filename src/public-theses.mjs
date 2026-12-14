@@ -292,10 +292,15 @@ export function renderThesisDocumentArchive(ticker,files=[]){
   '<p>Acceso según tus permisos de Drive.'+(formatted?' Los formatos agrupados se muestran bajo el mismo registro. Los extractos PDF y las tablas derivadas se identifican en sus enlaces. '+(pending?pending+' HTML sin PDF validado.':''):'')+'</p>'+
   (formatted?formats.map(f=>'<section class="thesis-document-format"><h3>'+esc(f.label)+' <small>'+f.files.length+' archivos</small></h3>'+reportDocumentGrid(thesisDocumentGroups(ticker,f.files))+'</section>').join(""):reportDocumentGrid(groups))+'</details>';
 }
+export const nativeValuations=Object.freeze({HIMS:{"id":"1jhxCds131RbBOhL0fM9FDNhcSRM0vtCL1mlo4t6ntLQ","gid":226671723,"mime":"application/vnd.google-apps.spreadsheet"}});
+export function nativeValuationLink(file){
+ if(!file || file.mime!=="application/vnd.google-apps.spreadsheet" || !/^[\w-]{20,100}$/.test(file.id) || !Number.isSafeInteger(file.gid) || file.gid<0)throw Error("Falta la hoja de valoración nativa");
+ return '<a data-private-file="sheets" href="https://docs.google.com/spreadsheets/d/'+file.id+'/edit#gid='+file.gid+'" target="_blank" rel="noopener noreferrer">Valoración en Google Sheets · privada ↗</a>';
+}
 function thesisDocumentList(ticker,files,standalone){
  if(!files?.length)return "Sin enlaces";
  // A standalone report owns its live destinations. Do not build a parallel archive from historical receipts.
- if(standalone && ticker==="HIMS")return '<a href="./reports/HIMS/index.html#report-documents" target="_blank" rel="noopener noreferrer">Ver '+files.length+' registros de HIMS ↗</a>';
+ if(standalone && ticker==="HIMS")return nativeValuationLink(nativeValuations[ticker])+'<br><a href="./reports/HIMS/index.html#report-documents" target="_blank" rel="noopener noreferrer">Ver '+files.length+' registros de HIMS ↗</a>';
  const groups=thesisDocumentGroups(ticker,files);
  const tabs=groups.map(({id,label,description},i)=>
   '<button type="button" role="tab" data-action="thesis-document-tab" id="'+id+'-tab" aria-controls="'+id+
@@ -321,7 +326,7 @@ export function publicThesisTableRows(rows,records,local,selected,verifiedCloses
    '<td class="thesis-next-results" title="'+esc(v.record?.nextEarningsSource||"Sin fuente verificada")+'">'+(v.nextEarnings?'<time datetime="'+esc(v.nextEarnings)+'">'+esc(shortDate(v.nextEarnings))+'</time><small class="thesis-quote-date">'+(v.record?.nextEarningsStatus==="estimated"?"Estimada · no confirmada":"Confirmada")+'</small>':pendingEarnings)+(v.record?.nextEarningsReviewedDate?'<small class="thesis-quote-date">Revisión '+esc(shortDate(v.record.nextEarningsReviewedDate))+'</small>':'')+'</td>'+
    '<td class="number">'+valuationCell(v.bull,percent)+'</td><td class="number">'+valuationCell(v.bear,percent)+'</td><td class="number">'+valuationCell(v.base,percent)+'</td>'+
    '<td class="number thesis-extraordinary" title="'+esc(v.record?.extraordinaryNote||"Sin sensibilidad documentada")+'">'+percent(v.extraordinary)+(num(v.extraordinary)?'<small class="thesis-quote-date">Sensibilidad · '+money(v.record.extraordinaryTarget,v)+'</small>':'')+'</td>'+
-   '<td class="number">'+valuationCell(v.entry,value=>money(value,v))+'</td><td class="number">'+valuationCell(v.target,value=>money(value,v))+'</td>'+
+   '<td class="number">'+valuationCell(v.entry,value=>money(value,v))+'</td><td class="number">'+valuationCell(v.target,value=>money(value,v)) +(v.ticker==="HIMS"&&standaloneArchives&&v.record?.referenceDate&&num(v.target)&&v.record.referencePrice>0?'<small class="thesis-quote-date">Ref. '+money(v.record.referencePrice,v)+' · '+esc(shortDate(v.record.referenceDate))+'</small><small class="thesis-quote-date">5 años exactos · '+percent(((v.target/v.record.referencePrice)**.2-1)*100)+'</small>':"")+'</td>'+
    '<td class="thesis-classification">'+esc(v.classification)+'</td><td class="thesis-brief-comment">'+esc(v.comment||"Sin comentario")+'</td>'+
    '<td><span class="thesis-earnings" title="'+esc(v.earnings||"N/D")+'">'+esc(v.earnings||"N/D")+'</span></td>'+
    '<td class="thesis-document-cell">'+thesisDocumentList(v.ticker,officialDocuments.get(v.ticker),standaloneArchives)+'</td>'+

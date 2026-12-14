@@ -767,17 +767,17 @@ def report_pdf(record, extra, target, financial=None, document_groups=None):
 def standalone_parts(root):
     """Reuse the public catalogue and delta without editing the sealed article."""
     import subprocess
-    js = """
+    js = r"""
 import {readFileSync} from "node:fs";
-import {renderThesisDocumentArchive, verifyOfficialThesisDocuments} from "./src/public-theses.mjs";
+import {verifyOfficialThesisDocuments} from "./src/public-theses.mjs";
 import {currentEdition} from "./scripts/hims_current.mjs";
 import {himsWebArchive} from "./scripts/hims_sources.mjs";
-import {renderCashReview,archive94,notice94,himsDecisions94} from "./src/thesis-cash.mjs";
+import {renderCashReview,notice94,himsDecisions94} from "./src/thesis-cash.mjs";
 const cat=JSON.parse(readFileSync("data/public-theses.json","utf8"));
 const all=verifyOfficialThesisDocuments(cat.official_documents,new Set(cat.records.map(r=>r.ticker)),cat.official_document_types);
 const files=all.get("HIMS");
-// Preserve the reviewed PDF appendix exactly. Live navigation uses publisher URLs.
-const appendix=archive94("HIMS",renderThesisDocumentArchive("HIMS",files));
+// Web and print have identical publisher destinations. Print opens all groups.
+const appendix=himsWebArchive(files).replace(/<style>[\s\S]*?<\/style>|<script>[\s\S]*?<\/script>|<input [^>]+>|<output [^>]+><\/output>/g,"").replace("Busca un trimestre, una empresa o un formulario.","Consulta los documentos por tipo.");
 console.log(JSON.stringify([appendix,renderCashReview("HIMS",true),himsWebArchive(files),notice94("HIMS"),currentEdition(himsDecisions94())]));
 """
     docs, delta, screen, notice, decisions = json.loads(subprocess.run(["node","--input-type=module","-e",js],cwd=root,
@@ -850,11 +850,16 @@ def standalone_html(root, markup, printing=False):
                    '<td>Cuatro escenarios con transición y financiación condicionada</td></tr>'
                    '<tr><td>2026-12-14</td><td>Revisión 9.4.4</td>'
                    '<td>Objetivos vigentes y coste por abonado equivalente</td>'
-                   '<td>La Base parte del plan y recoge una diferencia de coste cuantificada</td></tr>')
+                   '<td>La Base parte del plan y recoge una diferencia de coste cuantificada</td></tr>'
+                   '<tr><td>2026-12-14</td><td>Revisión 9.4.5</td>'
+                   '<td>Dictamen anual y estratégico, contrafactual y conciliación</td>'
+                   '<td>Se mantienen las hipótesis. La hoja oficial se calcula en Google Sheets.</td></tr>')
             if body.count("</tbody>")!=1:
                 raise ValueError("Unexpected revision log")
             new = active+body.replace("</tbody>",row+"</tbody>")
-        elif key in ("6-6","8-1","8-2","8-5","12-5"):
+        elif key == "6-6":
+            new = body+active
+        elif key in ("8-1","8-2","8-5","12-5"):
             new = active+body
         elif active:
             new = active
@@ -869,7 +874,7 @@ def standalone_html(root, markup, printing=False):
         unwrapped = unwrapped.replace(new,old,1)
     if markup.count(notice)!=4 or unwrapped!=signed or not all(v in markup for v in decisions.values()):
         raise ValueError("Invalid 9.4 decision layer")
-    markup = markup.replace("Marco 2026-12-11.1.", "Marco 2026-12-14.1. Revisión del plan de 14/12/2026.")
+    markup = markup.replace("Marco 2026-12-11.1.", "Marco 2026-12-14.2. Revisión 9.4.5 del 14/12/2026.")
     if printing:
         appendix = '<div class="m94-appendix"><h2>Fuentes · Archivo documental del apartado 12</h2>'+docs+'</div>'
         result = markup.replace(end, end.replace('<script>',appendix+'<script>'))
@@ -1201,7 +1206,7 @@ def main():
         else:
             report_pdf(record,reports.get(ticker),output/(ticker+".pdf"),financial.get(ticker),official_document_groups(thesis_catalog,ticker))
     pdfs=list(output.glob("*.pdf"))
-    if {p.stem for p in pdfs}!={r["ticker"] for r in records} or len(pdfs)!=(1 if opt.only else 30):
+    if {p.stem for p in pdfs}!={r["ticker"] for r in records} or len(pdfs)!=(1 if opt.only else 28):
         raise RuntimeError("Selección de pruebas de impresión incorrecta")
     print("OK:",len(pdfs),"PDFs reproducibles desde el catálogo MIDAS")
 
