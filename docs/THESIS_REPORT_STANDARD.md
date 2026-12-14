@@ -2,6 +2,19 @@
 
 Versión metodológica 2026-12-14.2. Contrato de archivo compatible con 2026-12-08. Se aplica a todas las tesis de empresas, completas o parciales, y a sus representaciones web y PDF. La profundidad depende del negocio y la evidencia; los capítulos y su orden permanecen fijos.
 
+## Portada ejecutiva e identidad de publicación
+
+Toda tesis que se cree o revise comienza en PDF con una página ejecutiva numerada. La portada precede al capítulo 1 y queda fuera de los 99 epígrafes. Su diseño combina la marca institucional, azul marino y dorado, una jerarquía clara de cifras y suficiente espacio en blanco. La versión web mantiene sus accesos directos y su índice.
+
+- **Identificación.** Incluir compañía, ticker, mercado, sector, divisa, fecha de edición, referencia con su fecha y horizonte.
+- **Decisión y contraste.** Destacar la conclusión, objetivo central, CAGR entre fechas y entrada para el 15 % anual. Representar los escenarios comparables y distinguir una meta directiva de un escenario de valoración. Explicar en lenguaje sencillo qué sostiene el caso y qué lo invalidaría. Si la continuidad o los datos fallan, mostrar la limitación en vez de asignar un precio. Usar solo datos de la edición revisada.
+- **Accesos.** Vincular los apartados de dirección, hipótesis, valoración e invalidación. Mantener las fuentes al final y recalcular la paginación de todas las referencias.
+- **Cabecera y pie.** Colocar el logotipo vectorial de IDEA LAB arriba a la izquierda en todas las páginas, incluida la portada, que usa la versión de mayor tamaño. En el pie, incluir @IdeaLabES a la izquierda y la numeración de página y total en el centro.
+- **Marca de agua.** Repetir @IdeaLabES cuatro veces en cada página del PDF, desde la portada hasta la última fuente. Distribuir las marcas en dos filas de dos, con inclinación diagonal y baja opacidad. Conservar la legibilidad de cifras y ecuaciones y el funcionamiento de los enlaces.
+- **Gráficas.** Cada gráfica de la web y del PDF lleva su propia marca dentro del área visual. Incluye la portada, los Sankey, sus ampliaciones, diagramas, paneles independientes y figuras de barras. Si varias barras construyen una misma gráfica, se firma el conjunto una sola vez. Comprobar que la marca se conserva al consultar una gráfica aislada.
+
+La firma identifica la autoría editorial y no sustituye la atribución de datos ni los permisos privados. El caso piloto es HIMS. La adopción por otro emisor se hará al crear o revisar su tesis.
+
 ## 9.4.5 · De la evidencia directiva al valor por acción
 
 La tabla final de 6.6 es obligatoria incluso cuando falta un plan comparable. En ese caso debe quedar escrito qué se desconoce, qué referencia operativa lo sustituye y qué permitiría reabrir el juicio. La fiabilidad anual y la plurianual se examinan por separado. Un mínimo cumplido no equivale a acertar una banda.
