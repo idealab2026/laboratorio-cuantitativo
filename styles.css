@@ -1803,3 +1803,8 @@ body:has(#app.method-reader) main.shell{max-width:none;padding-inline:clamp(14px
 .competition-shell .trading-workspace{padding:10px 14px 14px}
 .competition-section-tabs{margin-bottom:7px;flex-wrap:wrap}
 .competition-shell .competition-heading{margin-top:9px}
+
+/* Thesis research and methodology share a section switcher. */
+.thesis-section-tabs{margin:12px 0 6px;flex-wrap:wrap}
+.thesis-section-tabs .outline-btn{min-height:32px;padding:6px 12px}
+#app.method-reader>.thesis-section-tabs{grid-column:1/-1;margin-bottom:0}

@@ -240,10 +240,10 @@ test("Institutional UI offers row inspection, column sorting, historic isolation
  for(const text of ["data-competition-id","data-issuer-id","rank-column","issuer-column","openCompetitionRow","openIssuerRow","close-detail","function monitoring()","renderGlobalOperationsTable(audit.tracks,options,chosen","Sin alimentación real","Última sesión ficticia","Paper bursátil no activado"]){
   assert.ok(src.includes(text),text);
  }
- for(const label of ["Competición de algoritmos","Seguimiento de tesis","Metodología","Glosario"]){
+ for(const label of ["Competición de algoritmos","Seguimiento de tesis","Glosario"]){
   assert.ok(html.includes(label),label);
  }
- assert.doesNotMatch(html,/data-view="trading"/);
+ assert.doesNotMatch(html,/data-view="(?:trading|method)"/);
  assert.ok(css.includes(".interactive-table-row:focus-visible"));
  assert.ok(src.includes("periodReturns")); // Only synthetic NAV windows; no claim of actual trading sessions.
 });
@@ -568,4 +568,33 @@ test("La vista pública de tesis mantiene la tabla pero no muestra herramientas 
  assert.ok(view.includes("issuerTableRows()"));
  assert.ok(view.includes('data-action="issuer-column"'));
  assert.ok(view.includes("renderThesisReport(state.publicTheses.get(ticker),state.fullReports.get(ticker)||null,state.financialSankeys.get(ticker)||null,state.financialPeriodByTicker.get(ticker)||null,state.officialThesisDocuments.get(ticker)||[])"));
+});
+
+test("Thesis research and methodology share navigation and preserve legacy method deep links",async()=>{
+ const {runInNewContext}=await import("node:vm");
+ const src=readFileSync(new URL("../src/site.mjs",import.meta.url),"utf8");
+ const html=readFileSync(new URL("../index.html",import.meta.url),"utf8");
+ const css=readFileSync(new URL("../styles.css",import.meta.url),"utf8");
+ const tabs=src.slice(src.indexOf("function thesisSectionTabs(){"),src.indexOf("function theses(){"));
+ const nav={state:{view:"theses"}};
+ runInNewContext(tabs+";this.tabs=thesisSectionTabs;",nav);
+ assert.equal((nav.tabs().match(/<button /g)||[]).length,2);
+ assert.match(nav.tabs(),/data-value="theses" aria-pressed="true">Investigación de empresas/);
+ nav.state.view="method";
+ assert.match(nav.tabs(),/data-value="method" aria-pressed="true">Metodología/);
+ assert.equal((nav.tabs().match(/aria-pressed="true"/g)||[]).length,1);
+ assert.doesNotMatch(html,/data-view="method"/);
+ const route=src.slice(src.indexOf("function resolveMidasView(){"),src.indexOf("function go(view){"));
+ const ctx={state:{},URL,URLSearchParams,viewNames:["home","theses","method"],location:{href:"https://example.test/?view=method#method-g01-01"},
+  history:{replaceState:(_s,_t,u)=>{ctx.location.href=String(u)}}};
+ runInNewContext(route+";this.resolve=resolveMidasView;",ctx);
+ assert.equal(ctx.resolve(),"method");
+ assert.equal(ctx.location.href,"https://example.test/?view=theses&panel=method#method-g01-01");
+ assert.equal(ctx.resolve(),"method");
+ ctx.location.href="https://example.test/?view=theses";
+ assert.equal(ctx.resolve(),"theses");
+ assert.match(src,/\["thesis","method"\]\.includes\(state\.view\)&&b\.dataset\.view==="theses"/);
+ assert.match(src,/if\(sectionTabs\)root\.append\(sectionTabs\)/);
+ assert.match(src,/mountMethodIndex\(\$\("app"\)\)/);
+ assert.match(css,/#app\.method-reader>\.thesis-section-tabs\{grid-column:1\/-1/);
 });

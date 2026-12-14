@@ -2204,7 +2204,7 @@ export function renderThesisDownloads(ticker) {
  if(!files?.pdf)return "";
  const link=(key,label)=>'<a class="thesis-report-pdf" data-private-file="'+key+'" href="https://drive.google.com/file/d/'+encodeURIComponent(files[key].id)+'/view" target="_blank" rel="noopener noreferrer" title="Drive · Acceso exclusivo de la cuenta propietaria">'+label+' ↗</a>';
  return link("pdf","PDF privado")+(files.sheets?nativeValuationLink(files.sheets):files.xlsx?link("xlsx","Excel de valoración privado"):"")+
-   '<a class="thesis-report-back" href="./index.html?view=method#valoracion">Cómo se calcula</a>';
+   '<a class="thesis-report-back" href="./index.html?view=theses&amp;panel=method#valoracion">Cómo se calcula</a>';
 }
 
 export function renderValuationReadout(model) {

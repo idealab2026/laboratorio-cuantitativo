@@ -1,6 +1,6 @@
 import {renderThesisLatex} from "./thesis-latex.mjs?v=8409af78cfed";
 import {LIVE_REFRESH_MS, readLiveAttempts, readOperationalClock, buildIndividualTimelineRows, renderLiveSession, sessionToday} from "./live-session.mjs?v=f34e4219c900";
-import {reviseRecord94,fitTechnicalProse,renderThesisReport,verifyFullReports,verifyProvisionalReports,renderThesisFramework,mountThesisMethod,renderThesisDownloads,updateValuationSearch,valuationExample,renderValuationReadout} from "./thesis-report.mjs?v=79ea2dce635e";
+import {reviseRecord94,fitTechnicalProse,renderThesisReport,verifyFullReports,verifyProvisionalReports,renderThesisFramework,mountThesisMethod,renderThesisDownloads,updateValuationSearch,valuationExample,renderValuationReadout} from "./thesis-report.mjs?v=e5d38df2eda8";
 import {verifyFinancialSankeys} from "./financial-sankey.mjs?v=8703c77268d8";
 import {verifyOriginalPaper} from "./original-paper.mjs?v=09d1682e1f33";
 import {algorithmIntroduction,algorithmTheory,paperLeaderboard,economicRecordFor} from "./algorithm-detail.mjs?v=bd00226de8e0";
@@ -199,6 +199,12 @@ function issuerDetail(ticker){
  '<p class="small-note">Documentos públicos: <a href="'+esc(s.metric.source)+'" target="_blank" rel="noopener noreferrer">informe anual FY2026</a> · <a href="'+esc(s.catalyst.source)+'" target="_blank" rel="noopener noreferrer">resultados FY27 Q1</a> · <a href="'+esc(s.quote.source)+'" target="_blank" rel="noopener noreferrer">cierre bursátil histórico de 30/10/2026</a>. No hay cotización en tiempo real ni sincronización automática.</p>');
 }
 
+function thesisSectionTabs(){
+ return '<div class="terminal-mode thesis-section-tabs" role="group" aria-label="Apartados de seguimiento de tesis">'+
+  [["theses","Investigación de empresas"],["method","Metodología"]].map(([key,label])=>
+   '<button type="button" class="outline-btn" data-action="navigate" data-value="'+key+
+   '" aria-pressed="'+(state.view===key)+'">'+label+'</button>').join("")+'</div>';
+}
 function theses(){
  if(state.issuerMode==="demo")return syntheticTheses();
  const columns=[["company","Empresa"],["market","Mercado"],["price","Precio actual (cierre)"],["nextEarnings","Próximos resultados"],
@@ -3368,6 +3374,9 @@ function mountMethodIndex(root){
  if(frameworkHeading)frameworkHeading.textContent="Estructura de las tesis";
  const ctrl=new AbortController(),on=(el,event,fn)=>el.addEventListener(event,fn,{signal:ctrl.signal});
  const main=document.createElement("div");main.className="method-reader-main";
+ // The section switcher spans both columns; the index only indexes the method.
+ const sectionTabs=root.querySelector(":scope > .thesis-section-tabs");
+ sectionTabs?.remove();
  while(root.firstChild)main.append(root.firstChild);
  const nav=document.createElement("aside");nav.className="method-reader-index";
  nav.id="method-reader-index";nav.setAttribute("role","navigation");nav.setAttribute("aria-label","Índice de metodología");
@@ -3421,7 +3430,9 @@ function mountMethodIndex(root){
  group("Estructura de las tesis",framework,chapters);
  heading("method-valuation","Cómo desarrollamos una tesis");
  heading("method-paper","Evaluación cuantitativa");
- root.classList.add("method-reader");root.append(toggle,nav,main);
+ root.classList.add("method-reader");
+ if(sectionTabs)root.append(sectionTabs);
+ root.append(toggle,nav,main);
  const small=matchMedia("(max-width: 1039px)");
  function show(open){root.classList.toggle("method-reader-open",open);toggle.setAttribute("aria-expanded",String(open))}
  function reset(){show(!small.matches)}
@@ -3509,7 +3520,7 @@ function render(){
  document.body.classList.toggle("midas-today-mode",liveSessionActive());
  document.body.classList.toggle("midas-history-mode",state.view==="monitoring"&&["operations","daily"].includes(state.monitoringTab));
  const pages={competition,algorithm:algorithmFiche,synthetic:syntheticCompetition,algorithms,theses,thesis:thesisView,monitoring:tradingRoom,ported,full,method:methodology,glossary,trading:tradingRoom};
- document.querySelectorAll(".product-tabs [data-view]").forEach(b=>{const active=b.dataset.view===state.view||(["algorithm","trading","monitoring"].includes(state.view)&&b.dataset.view==="competition")||(state.view==="thesis"&&b.dataset.view==="theses");b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));});
+ document.querySelectorAll(".product-tabs [data-view]").forEach(b=>{const active=b.dataset.view===state.view||(["algorithm","trading","monitoring"].includes(state.view)&&b.dataset.view==="competition")||(["thesis","method"].includes(state.view)&&b.dataset.view==="theses");b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));});
  if(home||!state.data){closeRegisterPopup();return;}
  // Preserve focus on the refresh button or evidence link across full renders.
  const oldLive=liveSessionActive()?$("monitoring-live-status"):null;
@@ -3517,6 +3528,8 @@ function render(){
  const savedLive=focusedLive?{refresh:focusedLive.dataset.action==="live-session-refresh",href:focusedLive.closest("a")?.href}:null;
  $("app").innerHTML=(pages[state.view]||competition)();
  mountRegisterTables();
+ if(["theses","method"].includes(state.view))
+  $("app").insertAdjacentHTML("afterbegin",thesisSectionTabs());
  if(state.view==="method"){
   const stopIndex=mountMethodIndex($("app"));
   const stopAlgorithm=mountThesisMethod($("app"));
@@ -3558,6 +3571,14 @@ function render(){
 }
 function resolveMidasView(){
  const u=new URL(location.href),requested=u.searchParams.get("view"),panel=u.searchParams.get("panel");
+ // Metodología is a thesis subview. Preserve legacy deep links and hashes.
+ if(requested==="method"||requested==="theses"&&panel==="method"){
+  if(requested!=="theses"){
+   u.searchParams.set("view","theses");u.searchParams.set("panel","method");
+   history.replaceState({view:"theses",panel:"method"},"",u);
+  }
+  return "method";
+ }
  // Old links remain valid; trading and monitoring are only internal render
  // modes of the competition, never separate public navigation sections.
  if(requested==="overview"||requested==="archive"){
@@ -3586,11 +3607,14 @@ function resolveMidasView(){
 function go(view){
  if(!viewNames.includes(view))return;
  if(view==="trading")view="competition";
+ const previousView=state.view;
  state.view=view;
  const u=new URL(location.href);
- u.searchParams.set("view",view==="monitoring"?"competition":view);
+ u.searchParams.set("view",view==="monitoring"?"competition":view==="method"?"theses":view);
  if(view==="monitoring"){state.monitoringTab="today";u.searchParams.set("panel","today");resetTerminal();}
+ else if(view==="method")u.searchParams.set("panel","method");
  else u.searchParams.delete("panel");
+ if(view!==previousView&&["method","theses"].includes(view))u.hash="";
  if(view==="algorithm"&&state.algorithmId)u.searchParams.set("algorithm",state.algorithmId);
  else u.searchParams.delete("algorithm");
  if(view!=="thesis")u.searchParams.delete("ticker");
