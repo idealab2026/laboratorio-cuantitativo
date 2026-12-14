@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-14T23:03:00.408330+00:00",
+  "generated_at_utc": "2026-12-14T23:03:23.712492+00:00",
   "principle": "Comparar rentabilidad acumulada y riesgo observado; no ordenar carteras con distintas fechas de inicio o supuestos de ejecución.",
   "counts": {
     "paper_with_diary": 18,
@@ -6388,7 +6388,7 @@
       "group": "timesfm_demo",
       "status": "demo_con_diario",
       "first_session": "2026-10-16",
-      "last_session": "2026-12-11",
+      "last_session": "2026-12-14",
       "initial_capital": 100000.0,
       "last_equity": 100451.71131420572,
       "return_pct": 0.451711,
@@ -6554,12 +6554,16 @@
         {
           "date": "2026-12-11",
           "nav": 100451.71131420572
+        },
+        {
+          "date": "2026-12-14",
+          "nav": 100451.71131420572
         }
       ],
       "note": "Campaña forward EUR: TimesFM 2.5, horizonte 5 sesiones, NAV EUR; referencia SPY EUR same-cohort. Datos históricos corregidos para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
       "period_returns_pct": {
         "5_sessions": 0.0,
-        "21_sessions": -5.198858,
+        "21_sessions": -3.540889,
         "63_sessions": null
       },
       "comparison_currency": "EUR",
@@ -6604,7 +6608,8 @@
         "2026-12-08",
         "2026-12-09",
         "2026-12-10",
-        "2026-12-11"
+        "2026-12-11",
+        "2026-12-14"
       ],
       "activity_state": "cash",
       "activity_label": "Sin compras · en efectivo",
@@ -6620,10 +6625,10 @@
       "comparison_universe_id": null,
       "comparison_universe_symbols": null,
       "comparison_exclusion_reason": "Impacto de datos históricos corregidos pendiente de revisión individual",
-      "risk_observations": 40,
-      "annualized_volatility_pct": 17.047052,
+      "risk_observations": 41,
+      "annualized_volatility_pct": 16.827135,
       "max_drawdown_pct": -5.289539,
-      "sharpe_0rf": 0.253644
+      "sharpe_0rf": 0.250535
     },
     {
       "id": "timesfm_spy_eur",
@@ -6632,11 +6637,11 @@
       "group": "timesfm_demo",
       "status": "demo_con_diario",
       "first_session": "2026-10-16",
-      "last_session": "2026-12-11",
+      "last_session": "2026-12-14",
       "initial_capital": 100000.0,
-      "last_equity": 96304.08855853118,
-      "return_pct": -3.695911,
-      "day_return_pct": 0.021995,
+      "last_equity": 95779.42166213128,
+      "return_pct": -4.220578,
+      "day_return_pct": -0.544802,
       "currency": "EUR",
       "equity_history": [
         {
@@ -6798,12 +6803,16 @@
         {
           "date": "2026-12-11",
           "nav": 96304.08855853118
+        },
+        {
+          "date": "2026-12-14",
+          "nav": 95779.42166213128
         }
       ],
       "note": "Campaña forward EUR: TimesFM 2.5, horizonte 5 sesiones, NAV EUR; referencia SPY EUR same-cohort. Datos históricos corregidos para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
       "period_returns_pct": {
-        "5_sessions": -2.336632,
-        "21_sessions": -3.621511,
+        "5_sessions": -2.064328,
+        "21_sessions": -4.197331,
         "63_sessions": null
       },
       "comparison_currency": "EUR",
@@ -6848,7 +6857,8 @@
         "2026-12-08",
         "2026-12-09",
         "2026-12-10",
-        "2026-12-11"
+        "2026-12-11",
+        "2026-12-14"
       ],
       "activity_state": "active",
       "activity_label": "1 posición abierta",
@@ -6866,10 +6876,10 @@
       "comparison_universe_id": null,
       "comparison_universe_symbols": null,
       "comparison_exclusion_reason": "Impacto de datos históricos corregidos pendiente de revisión individual",
-      "risk_observations": 40,
-      "annualized_volatility_pct": 20.688063,
+      "risk_observations": 41,
+      "annualized_volatility_pct": 20.453236,
       "max_drawdown_pct": -7.554691,
-      "sharpe_0rf": -1.07499
+      "sharpe_0rf": -1.227959
     },
     {
       "id": "timesfm_2p5_daily_eur_paper",

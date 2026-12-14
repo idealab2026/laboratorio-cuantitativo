@@ -1,6 +1,6 @@
 # MIDAS: todas las ideas en paralelo
 
-Actualizado: 2026-12-14T23:03:00.408330+00:00. El tablero distingue resultados observados de ideas aún no ejecutadas.
+Actualizado: 2026-12-14T23:03:23.712492+00:00. El tablero distingue resultados observados de ideas aún no ejecutadas.
 
 La comparación principal sigue **rentabilidad acumulada + riesgo realizado**. Las campañas diarias, TFM, Weekly ML, TFG corregido, Capital Cycle, Buy The Dip y el diario genético antiguo **no forman una clasificación común** si sus fechas, divisas o reglas difieren.
 
@@ -45,8 +45,8 @@ La comparación principal sigue **rentabilidad acumulada + riesgo realizado**. L
 | TFG corregido 2026 · técnico + AHP + MAD | TFG 2021 · arquitectura portada y corregida para paper 2026 | demo_con_diario | Sin compras · esperando señal | 2026-10-02 | 2026-12-11 | -1.08 % | -4.41 % | — | -4.74 % | — |
 | Capital Cycle Inflection · underinvestment + calidad + giro | MIDAS 2026 · estrategia cíclica derivada del marco Capital Cycle | demo_con_diario | 12 posiciones abiertas | 2026-09-30 | 2026-12-14 | -2.32 % | -5.60 % | 21.59 % | -11.64 % | -1.19 |
 | Buy The Dip corpus v0 · deep value + special situations | MIDAS 2026 · Buy The Dip corpus v0 · deep value + special situations | demo_con_diario | 10 posiciones abiertas | 2026-10-01 | 2026-12-14 | -1.24 % | -3.61 % | 24.96 % | -13.17 % | -0.61 |
-| TimesFM 2.5 · zero-shot semanal · EUR | MIDAS 2026 · TimesFM 2.5 5 sesiones · S&P 500 503 símbolos · EUR | demo_con_diario | Sin compras · en efectivo | 2026-10-16 | 2026-12-11 | 0.00 % | 0.45 % | 17.05 % | -5.29 % | 0.25 |
-| Referencia SPY · EUR · inicio TimesFM | Referencia SPY buy & hold convertida a EUR · mismas fechas | demo_con_diario | 1 posición abierta | 2026-10-16 | 2026-12-11 | 0.02 % | -3.70 % | 20.69 % | -7.55 % | -1.07 |
+| TimesFM 2.5 · zero-shot semanal · EUR | MIDAS 2026 · TimesFM 2.5 5 sesiones · S&P 500 503 símbolos · EUR | demo_con_diario | Sin compras · en efectivo | 2026-10-16 | 2026-12-14 | 0.00 % | 0.45 % | 16.83 % | -5.29 % | 0.25 |
+| Referencia SPY · EUR · inicio TimesFM | Referencia SPY buy & hold convertida a EUR · mismas fechas | demo_con_diario | 1 posición abierta | 2026-10-16 | 2026-12-14 | -0.54 % | -4.22 % | 20.45 % | -7.55 % | -1.23 |
 | TimesFM 2.5 · diario · S&P 500 · EUR | MIDAS 2026 · TimesFM 2.5 1 sesión · S&P 500 503 símbolos · EUR | demo_con_diario | Sin compras · en efectivo | 2026-10-12 | 2026-12-11 | 0.00 % | -0.72 % | 8.21 % | -2.84 % | -0.48 |
 | Referencia SPY · EUR · inicio TimesFM diario | Referencia SPY en EUR, misma fecha y costes que TimesFM diario | demo_con_diario | 1 posición abierta | 2026-10-12 | 2026-12-11 | 0.23 % | -4.54 % | 19.80 % | -7.87 % | -1.28 |
 | Genético original S&P 500 | Agente genético S&P 500 original · 2026 | diario_heredado_observado | 5 posiciones abiertas · Inactividad sin operaciones: 2026-10-29, 2026-10-30, 2026-11-02, 2026-11-03, 2026-12-01, 2026-12-02, 2026-12-09, 2026-12-10 · Reanudación desde apertura: 2026-12-14 | 2026-10-12 | 2026-12-11 | 0.58 % | 3.48 % | 17.99 % | -4.64 % | 1.20 |
