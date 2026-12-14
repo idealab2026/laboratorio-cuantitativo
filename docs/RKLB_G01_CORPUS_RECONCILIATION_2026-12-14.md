@@ -14,7 +14,7 @@ Este anexo actualiza **solo el estado del archivo documental** de RKLB en el PR 
 | G01.07: 22 textos de earnings calls | 5 en ZIP | 22 (5 extraídos, 17 descargados) | 22 | 0 | 100 % de texto |
 | G01.11: aviso FCC + 3 escritos de diciembre | 0 | 4 | 4 | 0 | 100 % del conjunto definido |
 
-El inventario total de archivo es **158 objetos individuales** (100 anteriores y 58 altas). Uno de los 58 es el paquete auxiliar de 26 imágenes del EX-99.2 Q3 2021, por lo que son 157 documentos fuente o económicos. Distribución por formato: 44 PDF, 82 HTML/HTM, 28 TXT, 3 DOCX y 1 ZIP derivado. Las 4 presentaciones FY2025 recuperadas del ZIP anterior son byte por byte idénticas a los PDF oficiales consultados; no se han subido otras copias de esas mismas descargas.
+El inventario total de archivo es **158 objetos individuales** (100 anteriores y 58 altas). Uno de los 58 es el paquete auxiliar de 26 imágenes del EX-99.2 Q3 2021; los otros 157 son archivos fuente, algunos con el mismo contenido económico en formatos distintos. Distribución por formato: 44 PDF, 82 HTML/HTM, 28 TXT, 3 DOCX y 1 ZIP derivado. Las 4 presentaciones FY2025 recuperadas del ZIP anterior son byte por byte idénticas a los PDF oficiales consultados; no se han subido otras copias de esas mismas descargas.
 
 ### Huecos concretos resueltos
 
