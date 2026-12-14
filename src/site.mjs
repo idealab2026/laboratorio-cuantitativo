@@ -3038,6 +3038,69 @@ function glossary(){
   '<span id="glossary-count" role="status">'+stats.entries+' conceptos explicados</span></div>'+
   '<div id="glossary-results" class="glossary-results">'+glossaryRows()+'</div>';
 }
+// Operational G01 tracking breakdown; mirrored in THESIS_RESEARCH_PROTOCOL.md.
+const METHOD_G01_PARTS=[
+  [
+    "G01.01",
+    "Identificación y perímetro",
+    "Fijar emisor, ticker, mercado, clase de acción, moneda, cierre fiscal, fecha de corte, último período, año base, horizonte y referencia bursátil fechada o su laguna explícita."
+  ],
+  [
+    "G01.02",
+    "Recuperación de tesis anteriores",
+    "Inventariar tesis, modelos y originales previos; registrar afirmaciones conservadas, corregidas, invalidadas o pendientes de verificar. No heredar automáticamente conclusiones."
+  ],
+  [
+    "G01.03",
+    "Informes anuales (10-K)",
+    "Localizar, archivar y revisar los informes anuales y sus enmiendas materiales; cubrir hasta cinco ejercicios cuando estén disponibles y justificar las lagunas."
+  ],
+  [
+    "G01.04",
+    "Informes trimestrales (10-Q)",
+    "Localizar, archivar y revisar los trimestres pertinentes, incluido el último publicado; conciliar períodos, definiciones y posibles reexpresiones."
+  ],
+  [
+    "G01.05",
+    "Comunicados de resultados (8-K)",
+    "Recuperar comunicaciones de resultados y anexos materiales; contrastar estados, cifras, fechas y previsiones con los informes oficiales."
+  ],
+  [
+    "G01.06",
+    "Presentaciones a inversores",
+    "Recopilar presentaciones de resultados, estrategia y acontecimientos materiales; identificar su fecha, versión, diapositivas y afirmaciones relevantes."
+  ],
+  [
+    "G01.07",
+    "Transcripciones de resultados y Q&A",
+    "Recuperar llamadas relevantes, incluidas preguntas y respuestas; identificar procedencia y contrastar con el audio oficial cuando sea necesario. Registrar ausencias y alcance."
+  ],
+  [
+    "G01.08",
+    "Guidance y cumplimiento histórico",
+    "Registrar metas iniciales, revisadas, vigentes y vencidas, y resultados comparables por período, unidad y perímetro; cuantificar desviaciones y dejar constancia de las limitaciones."
+  ],
+  [
+    "G01.09",
+    "Gobierno corporativo y directivos",
+    "Recopilar proxies, información de cargos, trayectoria, propiedad, derechos de voto, remuneración e incentivos. La evaluación cualitativa se desarrolla en G02."
+  ],
+  [
+    "G01.10",
+    "Estructura de capital y financiación",
+    "Reunir documentación de caja, deuda, vencimientos, ampliaciones, recompras, preferentes, convertibles, opciones y otros derechos; conciliar sus fechas y perímetros."
+  ],
+  [
+    "G01.11",
+    "Adquisiciones, contratos y hechos relevantes",
+    "Recuperar acuerdos, documentación regulatoria, contratos y acontecimientos materiales, incluidas novedades hasta la fecha de corte; distinguir anuncios, condiciones y hechos consumados."
+  ],
+  [
+    "G01.12",
+    "Auditoría documental independiente",
+    "Verificar suficiencia, materialidad, cobertura y trazabilidad del corpus; resolver omisiones críticas y registrar reservas delimitadas y dictamen independiente vinculado a la versión exacta."
+  ]
+];
 function methodology(){
  const gates=[
   ["01","Documental","Recopilar los originales financieros, resultados, llamadas con analistas y presentaciones; contrastar fuentes, fechas y estudios previos.","Condición: corpus suficiente, fuentes trazables y ausencia de documentos materiales sin revisar."],
@@ -3059,9 +3122,14 @@ function methodology(){
   '<section id="method-gates" class="midas-method-section" aria-labelledby="method-gates-heading">'+
   '<div class="midas-method-intro"><span class="kicker">CONTROL DE CALIDAD</span><h2 id="method-gates-heading">La metodología de las cinco puertas</h2><p>Una tesis no se considera completa por tener una valoración o un informe extenso. Debe superar cinco controles independientes y secuenciales, cada uno con evidencia y condiciones de aprobación.</p></div>'+
   '<ol class="midas-gates-list">'+gates.map(([number,title,body,criterion])=>
-   '<li class="midas-gate"><span class="midas-gate-number" aria-hidden="true">'+esc(number)+'</span><div><h3>'+esc(title)+'</h3><p>'+esc(body)+'</p><p class="midas-gate-criterion">'+esc(criterion)+'</p></div></li>'
+   '<li class="midas-gate"><span class="midas-gate-number" aria-hidden="true">'+esc(number)+'</span><div><h3>'+esc(title)+'</h3><p>'+esc(body)+'</p><p class="midas-gate-criterion">'+esc(criterion)+'</p>'+(number==="01"?'<p><a href="#method-g01">Ver los 12 apartados de G01</a></p>':'')+'</div></li>'
   ).join("")+'</ol>'+
   '<p class="midas-method-status"><strong>Estados de una tesis:</strong> investigada → valorada → completa → actualizada. «Valorada» no implica «completa»: la aprobación de las cinco puertas es imprescindible para publicar una tesis como completa. Las auditorías pueden exigir correcciones o bloquear su aprobación.</p>'+
+  '</section>'+
+  '<section id="method-g01" class="midas-method-section" aria-labelledby="method-g01-heading">'+
+  '<div class="midas-method-intro"><span class="kicker">PUERTA 01 · CONTROL DOCUMENTAL</span><h2 id="method-g01-heading">G01 · Documentación y validación de fuentes</h2><p>Doce apartados operativos comunes a todas las tesis. Su objetivo es acreditar la suficiencia de la evidencia antes de ratificar el análisis.</p></div>'+
+  '<ol class="midas-process-list">'+METHOD_G01_PARTS.map(([id,title,body])=>'<li id="method-'+id.toLowerCase().replace(".","-")+'"><h3>'+esc(id+' · '+title)+'</h3><p>'+esc(body)+'</p></li>').join("")+'</ol>'+
+  '<p class="midas-method-status"><strong>Seguimiento:</strong> distinguir documentación localizada, archivada, revisada y ratificada. La cobertura se mide por períodos y relevancia, no por el número de archivos ni de apartados avanzados. Toda fuente material debe quedar identificada (URL, fecha, período, unidad y localizador; hash de la copia cuando proceda). G01 no se cierra con omisiones críticas ni sin dictamen independiente.</p>'+
   '</section>'+
   '<section id="method-standard" class="midas-method-section" aria-labelledby="method-standard-heading"><h2 id="method-standard-heading">Guía institucional</h2><p>El método vigente está versionado en IDEA LAB: <a href="https://github.com/idealab2026/laboratorio-cuantitativo/blob/main/docs/THESIS_RESEARCH_PROTOCOL.md" target="_blank" rel="noopener noreferrer">protocolo de análisis y cinco puertas</a>, <a href="https://github.com/idealab2026/laboratorio-cuantitativo/blob/main/docs/THESIS_REPORT_STANDARD.md" target="_blank" rel="noopener noreferrer">estructura fija de la tesis</a> y <a href="https://github.com/idealab2026/laboratorio-cuantitativo/blob/main/docs/THESIS_ARTIFACT_TEMPLATE.md" target="_blank" rel="noopener noreferrer">plantilla de evidencia y cálculos</a>.</p><p>Un dato lleva fuente pública, localizador, período y unidad. Una hipótesis lleva criterio, rango o limitación y sensibilidad. Un resultado lleva fórmula y valores de todos sus inputs. Esto se aplica también a tablas, gráficas y destacados. La reproducción aritmética no demuestra que una hipótesis vaya a cumplirse.</p><p>Las ediciones anteriores conservan sus aprobaciones históricas y muestran las lagunas pendientes. Una plantilla uniforme o un test automático no equivale a una nueva revisión independiente del contenido.</p></section>'+
   renderThesisFramework()+
@@ -3123,6 +3191,8 @@ function mountMethodIndex(root){
  }
  const heading=(id,label)=>{const target=main.querySelector("#"+id);if(target)group(label,target)};
  heading("method-gates","Proceso global · cinco puertas");
+ const g01=main.querySelector("#method-g01");
+ if(g01)group("G01 · Documentación",g01,METHOD_G01_PARTS.map(([id,title])=>[main.querySelector("#method-"+id.toLowerCase().replace(".","-")),id+" · "+title]).filter(([target])=>target));
  heading("method-standard","Guía institucional");
  const valuation=main.querySelector("#valoracion");
  if(valuation){
