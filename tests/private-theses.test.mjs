@@ -428,7 +428,12 @@ test("Previously reviewed 26 companies retain independent market closes; HIMS ca
  assert.equal(doc.official_documents.records.NVDA.filter(x=>x.format==="html"&&x.pdf_drive_id&&doc.official_document_types[x.drive_id]==="quarterly").length,17);
  assert.equal(doc.official_documents.records.NVDA.filter(x=>doc.official_document_types[x.drive_id]==="transcript").length,7);
  assert.equal(doc.official_documents.records.NVDA.filter(x=>doc.official_document_types[x.drive_id]==="presentation").length,46);
- for(const row of doc.records.filter(r=>!["HIMS","NVDA"].includes(r.ticker))){
+ for(const ticker of ["RKLB","DUOL"]){
+  const pending=records.get(ticker);
+  assert.equal(pending.baseCagr,null);
+  assert.equal(pending.currentClose,undefined);
+ }
+ for(const row of doc.records.filter(r=>!["HIMS","NVDA","RKLB","DUOL"].includes(r.ticker))){
   assert.ok(row.currentClose>0,row.ticker);
   const closeDate=row.ticker==="ADBE"?"2026-12-07":"2026-12-04";
   const reviewDate=row.ticker==="ADBE"?"2026-12-08":"2026-12-06";
