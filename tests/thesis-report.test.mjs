@@ -919,7 +919,7 @@ test("The documentary shell is independent of approved research and covers all c
   const r=theses.records.find(x=>x.ticker===ticker),html=renderThesisReport(r,null);
   assert.match(html,/data-thesis-skeleton=/);assert.doesNotMatch(html,/data-thesis-framework=/);
   assert.equal((html.match(/data-canonical-epigraph="/g)||[]).length,99);
-  assert.ok(html.includes(r.businessActivity));assert.ok(html.includes("G01 PENDIENTE"));
+  assert.ok(html.includes(r.businessActivity));assert.ok(html.includes(r.thesisStatus));
   for(const [i,title] of MARKET_94_OUTLINE.entries())assert.ok(html.includes("9.4."+(i+1)+". "+title));
   assert.doesNotMatch(html,/id="cash-94"/);
  }
@@ -940,4 +940,26 @@ test("9.4 reading facts reconcile to the unchanged HIMS model and the historical
  assert.equal(market94Group("peer_context","",5),3);
  assert.equal(market94Group("","G03 · Elección del múltiplo",3),5);
  assert.equal(market94Group("cash_exit_sensitivity","",5),6);
+});
+
+
+test("Web-only progressive thesis populates canonical epigraphs without valuation or final artifacts",()=>{
+ const doc=JSON.parse(readFileSync(new URL("../data/provisional-thesis-reports.json",import.meta.url),"utf8"));
+ const progress=verifyProvisionalReports(doc,theses.records,full).get("RKLB");
+ assert.equal(progress.format,"epigraph_progress_v1");assert.equal(progress.gate_status,"1/5");
+ const row=theses.records.find(r=>r.ticker==="RKLB");
+ const markup=renderThesisReport(row,progress);
+ assert.match(markup,/TESIS EN CONSTRUCCIÓN/);
+ assert.equal((markup.match(/data-canonical-epigraph="/g)||[]).length,99);
+ assert.ok(progress.epigraphs.length>=50);
+ for(const e of progress.epigraphs.filter(e=>e.id.split(".").length===2))
+  assert.ok(markup.includes('data-epigraph-progress="'+e.status+'"><h3 id="sub-'+e.id.replaceAll(".","-")+'"'),e.id);
+ assert.doesNotMatch(markup,/data-private-file=|thesis-scenarios-chart|Umbrales de entrada/);
+ assert.throws(()=>renderThesisReport(row,progress,null,null,[],true));
+ const clone=()=>structuredClone(doc),reject=d=>assert.throws(()=>verifyProvisionalReports(d,theses.records,full));
+ let bad=clone();bad.reports.find(r=>r.ticker==="RKLB").evidence_sources[0].url="https://drive.google.com/private";reject(bad);
+ bad=clone();bad.reports.find(r=>r.ticker==="RKLB").epigraphs[0].id="99.99";reject(bad);
+ bad=clone();let rec=bad.reports.find(r=>r.ticker==="RKLB");rec.epigraphs.push(rec.epigraphs[0]);reject(bad);
+ bad=clone();bad.reports.find(r=>r.ticker==="RKLB").epigraphs[0].refs=["MISSING"];reject(bad);
+ assert.throws(()=>verifyProvisionalReports(doc,theses.records.map(r=>r.ticker==="RKLB"?{...r,baseTarget:100}:r),full));
 });
