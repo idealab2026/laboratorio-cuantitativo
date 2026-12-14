@@ -1,6 +1,7 @@
+import {MARKET_94_OUTLINE} from "./thesis-reader.mjs?v=8d79895b5fd6";
 import {renderThesisLatex} from "./thesis-latex.mjs?v=8409af78cfed";
 import {LIVE_REFRESH_MS, readLiveAttempts, readOperationalClock, buildIndividualTimelineRows, renderLiveSession, sessionToday} from "./live-session.mjs?v=f34e4219c900";
-import {reviseRecord94,fitTechnicalProse,renderThesisReport,verifyFullReports,verifyProvisionalReports,renderThesisFramework,mountThesisMethod,renderThesisDownloads,updateValuationSearch,valuationExample,renderValuationReadout} from "./thesis-report.mjs?v=e5d38df2eda8";
+import {reviseRecord94,fitTechnicalProse,renderThesisReport,verifyFullReports,verifyProvisionalReports,THESIS_FRAMEWORK,renderThesisFramework,mountThesisMethod,renderThesisDownloads,updateValuationSearch,valuationExample,renderValuationReadout} from "./thesis-report.mjs?v=e5d38df2eda8";
 import {verifyFinancialSankeys} from "./financial-sankey.mjs?v=8703c77268d8";
 import {verifyOriginalPaper} from "./original-paper.mjs?v=09d1682e1f33";
 import {algorithmIntroduction,algorithmTheory,paperLeaderboard,economicRecordFor} from "./algorithm-detail.mjs?v=bd00226de8e0";
@@ -3304,6 +3305,139 @@ const METHOD_OTHER_GATES=[
   ]
 ];
 const METHOD_GATE_DETAILS=[["G01","Documentación","Documentación y validación de fuentes",METHOD_G01_PARTS],...METHOD_OTHER_GATES];
+
+// One canonical relationship register: the inverse view is derived, never maintained independently.
+// Column order: step, creates, completes, supplies evidence, reviews. The most direct role wins
+// when a broad review overlaps a more specific responsibility in the same step.
+const METHOD_EPIGRAPH_PLAN = Object.freeze([
+ ["G01.01","10.1","","1.1 1.2 9.1 9.4 9.11",""],
+ ["G01.02","13.4","","2.2 10.1 10.3",""],
+ ["G01.03","12.1","10.1","1.1 1.2 2.2-4 4.1-4 5.* 6.6 8.2 9.4 11.1",""],
+ ["G01.04","","12.1 10.1","1.2 2.4 5.* 6.6 9.4 9.4.1-4 11.1",""],
+ ["G01.05","","12.1 10.1","1.2 5.2-4 6.6 9.4 9.4.1-4 12.5",""],
+ ["G01.06","12.3","10.1","2.* 4.2-3 6.6 7.7 8.* 9.1",""],
+ ["G01.07","12.2","10.1","2.3 6.6 7.7-8 8.5 9.1 11.1",""],
+ ["G01.08","","","6.6 7.7-8 8.5 9.1 9.7",""],
+ ["G01.09","","12.1","4.4 6.1 6.3-5 11.1",""],
+ ["G01.10","","10.1","5.5 5.8 6.7 9.3 9.4.3 11.1",""],
+ ["G01.11","12.5","12.1 10.1","2.2 6.7 7.7 8.2-5 9.3 11.1",""],
+ ["G01.12","","","","10.1 12.1-3 12.5 13.4"],
+ ["G02.01","1.1 2.*","","4.1-2 4.6 8.1-3 11.1",""],
+ ["G02.02","3.1-13 12.4","","3.14-15 4.5 7.2 7.4 8.1 8.3 11.1",""],
+ ["G02.03","3.14-15 6.2","3.9-13 12.4","4.5-6 7.2 7.4 9.4.4 9.12",""],
+ ["G02.04","4.*","","7.1 7.3 8.1 9.12 11.3",""],
+ ["G02.05","1.2 5.* 8.2","2.4 4.6","6.7 9.1-4 9.4.3 11.1",""],
+ ["G02.06","6.1 6.3-5","6.2 4.4","6.6-7 7.8 11.1",""],
+ ["G02.07","6.6-7 7.7-8","5.6 8.2","9.1 9.3 9.7 10.3",""],
+ ["G02.08","1.4 7.1-6 8.1 8.3-5 9.12 11.1 11.3-4 13.1","7.7-8 8.2 12.5","9.1 9.7 9.10 11.2",""],
+ ["G02.09","","","","1.1-2 1.4 2.* 3.* 4.* 5.* 6.* 7.* 8.* 9.12 11.1 11.3-4 12.4 13.1"],
+ ["G03.01","9.1 10.3","1.2 10.1","9.2-3 9.7",""],
+ ["G03.02","9.2","9.1 10.3","9.3 9.5-7",""],
+ ["G03.03","","5.4 5.6-7 9.2","9.3 9.4.3 9.5-6",""],
+ ["G03.04","9.3","5.5 5.8 9.2","9.4.3 9.5-8",""],
+ ["G03.05","9.4 9.4.1-5 9.11","1.2 3.14 10.1","9.4.6 9.5 9.12",""],
+ ["G03.06","9.4.6 9.5","9.4.5 9.12","9.6-7 9.4.7",""],
+ ["G03.07","9.7 9.10 9.4.7","9.1-3 9.4.6 10.3 11.4","9.8-9 13.2",""],
+ ["G03.08","9.6","9.4.6 9.10","9.7-8",""],
+ ["G03.09","1.3 9.8-9 13.2","1.2 1.4 9.4.7 9.5-7 9.10 9.12","13.3",""],
+ ["G03.10","10.2 10.4","10.1 10.3","","1.2-3 5.* 9.* 10.* 13.2"],
+ ["G04.01","11.2","11.1 11.3","","2.* 3.* 4.* 5.* 6.* 7.* 8.* 9.12"],
+ ["G04.02","","","","1.2-3 5.* 9.* 10.* 13.2"],
+ ["G04.03","","","","3.* 7.7-8 8.* 9.* 10.3 11.2"],
+ ["G04.04","","9.4.7 9.10 11.4","","9.2-3 9.7 11.3"],
+ ["G04.05","","","","9.4-10 9.4.7 10.4 11.4"],
+ ["G04.06","","","","9.* 10.2-4"],
+ ["G04.07","","","","*"],
+ ["G04.08","","","","*"],
+ ["G05.01","","","","*"],
+ ["G05.02","","","","*"],
+ ["G05.03","","","","1.2-3 9.* 10.* 13.2"],
+ ["G05.04","","","","*"],
+ ["G05.05","","12.1-4","","*"],
+ ["G05.06","13.3","1.4 13.1-2","","*"],
+ ["G05.07","","","","*"],
+ ["G05.08","","12.5 13.4","","12.1-4"]
+]);
+const METHOD_RELATION_ROLES=["create","complete","evidence","review"];
+const METHOD_EPIGRAPH_TITLES=new Map(THESIS_FRAMEWORK.sections.flatMap(([id],i)=>THESIS_FRAMEWORK.subsections[id].flatMap((title,j)=>{
+ const number=(i+1)+"."+(j+1);
+ return [[number,title],...(number==="9.4"?MARKET_94_OUTLINE.map((name,k)=>["9.4."+(k+1),name]):[])];
+})));
+const METHOD_STEP_TITLES=new Map(METHOD_GATE_DETAILS.flatMap(([, , ,parts])=>parts.map(([id,title])=>[id,title])));
+function expandMethodEpigraphs(spec){
+ const numbers=[...METHOD_EPIGRAPH_TITLES.keys()];
+ const selected=spec.split(/\s+/).filter(Boolean).flatMap(token=>{
+  if(token==="*")return numbers;
+  if(token.endsWith(".*")){
+   const matches=numbers.filter(n=>n.startsWith(token.slice(0,-1)));
+   if(!matches.length)throw Error("Capítulo desconocido en el mapa: "+token);
+   return matches;
+  }
+  const range=token.match(/^(\d+(?:\.\d+)*)\.(\d+)-(\d+)$/);
+  if(range){
+   const count=Number(range[3])-Number(range[2])+1;
+   if(count<1)throw Error("Rango inválido: "+token);
+   return Array.from({length:count},(_,i)=>range[1]+"."+(Number(range[2])+i));
+  }
+  return [token];
+ });
+ if(selected.some(n=>!METHOD_EPIGRAPH_TITLES.has(n)))throw Error("Epígrafe desconocido en el mapa");
+ return numbers.filter(n=>selected.includes(n));
+}
+function buildMethodEpigraphMap(){
+ const byStep=new Map(),byEpigraph=new Map([...METHOD_EPIGRAPH_TITLES.keys()].map(n=>[n,Object.fromEntries(METHOD_RELATION_ROLES.map(role=>[role,[]]))]));
+ for(const [step,...specs] of METHOD_EPIGRAPH_PLAN){
+  if(byStep.has(step)||!METHOD_STEP_TITLES.has(step)||specs.length!==METHOD_RELATION_ROLES.length)throw Error("Paso inválido en el mapa: "+step);
+  const used=new Set();
+  const links=Object.fromEntries(METHOD_RELATION_ROLES.map((role,i)=>{
+   const ids=expandMethodEpigraphs(specs[i]).filter(n=>!used.has(n));
+   for(const n of ids){used.add(n);byEpigraph.get(n)[role].push(step)}
+   return [role,ids];
+  }));
+  byStep.set(step,links);
+ }
+ if(byStep.size!==METHOD_STEP_TITLES.size)throw Error("Faltan pasos en el mapa de epígrafes");
+ for(const [n,links] of byEpigraph){
+  if(links.create.length!==1)throw Error("El epígrafe "+n+" necesita exactamente un paso de creación");
+  if(links.complete.some(step=>step<links.create[0]))throw Error("Un paso completa "+n+" antes de su creación");
+ }
+ return {byStep,byEpigraph};
+}
+const METHOD_EPIGRAPH_MAP=buildMethodEpigraphMap();
+const methodStepAnchor=step=>"method-"+step.toLowerCase().replace(".","-");
+const methodEpigraphAnchor=number=>"epigrafe-"+number.replaceAll(".","-");
+function methodRelationLinks(ids,toSteps,role,showNames=false){
+ const titles=toSteps?METHOD_STEP_TITLES:METHOD_EPIGRAPH_TITLES;
+ const anchor=toSteps?methodStepAnchor:methodEpigraphAnchor;
+ return ids.map(id=>{
+  const label=id+" · "+titles.get(id);
+  return '<a data-method-relation="'+role+'" href="#'+anchor(id)+'" title="'+esc(label)+'" aria-label="'+esc(label)+'">'+esc(showNames?label:id)+'</a>';
+ }).join("");
+}
+function renderMethodRelations(id,toSteps){
+ const relation=(toSteps?METHOD_EPIGRAPH_MAP.byEpigraph:METHOD_EPIGRAPH_MAP.byStep).get(id);
+ const labels=toSteps?["Se crea en","Se completa en","Evidencia de","Revisión en"]:["Rellena","Completa o actualiza","Aporta evidencia a","Revisa"];
+ const line=(role,label,showNames)=>relation[role].length?'<div class="method-relation-line"><strong>'+label+'</strong><div class="method-relation-links">'+methodRelationLinks(relation[role],toSteps,role,showNames)+'</div></div>':"";
+ const secondary=relation.evidence.length+relation.review.length;
+ return '<div class="method-relations" data-method-relations="'+esc(id)+'">'+
+  (line("create",labels[0],true)||'<div class="method-relation-note">No crea epígrafes nuevos.</div>')+
+  line("complete",labels[1],toSteps)+
+  (secondary?'<details class="method-relation-details"><summary>'+(toSteps?"Evidencia y revisión":"Evidencia y revisión de epígrafes")+' ('+secondary+')</summary>'+
+   line("evidence",labels[2],false)+line("review",labels[3],false)+'</details>':"")+'</div>';
+}
+const methodGateRelations=step=>renderMethodRelations(step,false);
+const methodEpigraphRelations=number=>renderMethodRelations(number,true);
+function decorateMethodEpigraphs(framework){
+ for(const number of METHOD_EPIGRAPH_TITLES.keys()){
+  const target=framework.querySelector("#"+methodEpigraphAnchor(number));
+  if(!target)throw Error("No se encuentra el epígrafe "+number);
+  target.querySelector(":scope > [data-method-relations]")?.remove();
+  const subtitle=target.querySelector(":scope > .framework-subtitle");
+  if(subtitle)subtitle.insertAdjacentHTML("afterend",methodEpigraphRelations(number));
+  else target.insertAdjacentHTML("beforeend",methodEpigraphRelations(number));
+ }
+}
+
 function methodology(){
  const gates=[
   ["01","Documental","Recopilar los originales financieros, resultados, llamadas con analistas y presentaciones; contrastar fuentes, fechas y estudios previos.","Condición: corpus suficiente, fuentes trazables y ausencia de documentos materiales sin revisar."],
@@ -3327,18 +3461,19 @@ function methodology(){
   '<ol class="midas-gates-list">'+gates.map(([number,title,body,criterion])=>
    '<li class="midas-gate"><span class="midas-gate-number" aria-hidden="true">'+esc(number)+'</span><div><h3>'+esc(title)+'</h3><p>'+esc(body)+'</p><p class="midas-gate-criterion">'+esc(criterion)+'</p>'+'<p><a href="#method-g'+esc(number)+'">Ver los '+METHOD_GATE_DETAILS.find(([id])=>id==="G"+number)[3].length+' apartados de G'+esc(number)+'</a></p>'+'</div></li>'
   ).join("")+'</ol>'+
+  '<p class="midas-method-status"><strong>Correspondencia bidireccional:</strong> cada epígrafe tiene un paso responsable de crearlo. En cada paso se indican los epígrafes que rellena, completa, alimenta o revisa; en cada epígrafe aparecen los enlaces inversos. La relación define responsabilidades, no acredita que una tesis concreta esté completa.</p>'+
   '<p class="midas-method-status"><strong>Estados de una tesis:</strong> investigada → valorada → completa → actualizada. «Valorada» no implica «completa»: la aprobación de las cinco puertas es imprescindible para publicar una tesis como completa. Las auditorías pueden exigir correcciones o bloquear su aprobación.</p>'+
   '</section>'+
   '<section id="method-g01" class="midas-method-section" aria-labelledby="method-g01-heading">'+
   '<div class="midas-method-intro"><span class="kicker">PUERTA 01 · CONTROL DOCUMENTAL</span><h2 id="method-g01-heading">G01 · Documentación y validación de fuentes</h2><p>Doce apartados operativos comunes a todas las tesis. Su objetivo es acreditar la suficiencia de la evidencia antes de ratificar el análisis.</p></div>'+
-  '<ol class="midas-process-list">'+METHOD_G01_PARTS.map(([id,title,body])=>'<li id="method-'+id.toLowerCase().replace(".","-")+'"><h3>'+esc(id+' · '+title)+'</h3><p>'+esc(body)+'</p></li>').join("")+'</ol>'+
+  '<ol class="midas-process-list">'+METHOD_G01_PARTS.map(([id,title,body])=>'<li id="'+methodStepAnchor(id)+'"><h3>'+esc(id+' · '+title)+'</h3><p>'+esc(body)+'</p>'+methodGateRelations(id)+'</li>').join("")+'</ol>'+
   '<p class="midas-method-status"><strong>Seguimiento:</strong> distinguir documentación localizada, archivada, revisada y ratificada. La cobertura se mide por períodos y relevancia, no por el número de archivos ni de apartados avanzados. Toda fuente material debe quedar identificada (URL, fecha, período, unidad y localizador; hash de la copia cuando proceda). G01 no se cierra con omisiones críticas ni sin dictamen independiente.</p>'+
   '</section>'+
   METHOD_OTHER_GATES.map(([id,label,title,parts])=>{
    const anchor="method-"+id.toLowerCase(),criterion=gates.find(([number])=>"G"+number===id)[3];
    return '<section id="'+anchor+'" class="midas-method-section" aria-labelledby="'+anchor+'-heading">'+
     '<div class="midas-method-intro"><span class="kicker">PUERTA '+esc(id.slice(1))+' · CONTROL DE CALIDAD</span><h2 id="'+anchor+'-heading">'+esc(id+' · '+title)+'</h2><p>'+parts.length+' apartados operativos derivados del protocolo institucional, comunes a todas las tesis.</p></div>'+
-    '<ol class="midas-process-list">'+parts.map(([part,t,b])=>'<li id="method-'+part.toLowerCase().replace(".","-")+'"><h3>'+esc(part+' · '+t)+'</h3><p>'+esc(b)+'</p></li>').join("")+'</ol>'+
+    '<ol class="midas-process-list">'+parts.map(([part,t,b])=>'<li id="'+methodStepAnchor(part)+'"><h3>'+esc(part+' · '+t)+'</h3><p>'+esc(b)+'</p>'+methodGateRelations(part)+'</li>').join("")+'</ol>'+
     '<p class="midas-method-status"><strong>'+esc(criterion)+'</strong> El desglose facilita el seguimiento; no sustituye la revisión independiente de la puerta ni convierte una lista completada en aprobación automática.</p></section>';
   }).join("")+
   '<section id="method-standard" class="midas-method-section" aria-labelledby="method-standard-heading"><h2 id="method-standard-heading">Guía institucional</h2><p>El método vigente está versionado en IDEA LAB: <a href="https://github.com/idealab2026/laboratorio-cuantitativo/blob/main/docs/THESIS_RESEARCH_PROTOCOL.md" target="_blank" rel="noopener noreferrer">protocolo de análisis y cinco puertas</a>, <a href="https://github.com/idealab2026/laboratorio-cuantitativo/blob/main/docs/THESIS_REPORT_STANDARD.md" target="_blank" rel="noopener noreferrer">estructura fija de la tesis</a> y <a href="https://github.com/idealab2026/laboratorio-cuantitativo/blob/main/docs/THESIS_ARTIFACT_TEMPLATE.md" target="_blank" rel="noopener noreferrer">plantilla de evidencia y cálculos</a>.</p><p>Un dato lleva fuente pública, localizador, período y unidad. Una hipótesis lleva criterio, rango o limitación y sensibilidad. Un resultado lleva fórmula y valores de todos sus inputs. Esto se aplica también a tablas, gráficas y destacados. La reproducción aritmética no demuestra que una hipótesis vaya a cumplirse.</p><p>Las ediciones anteriores conservan sus aprobaciones históricas y muestran las lagunas pendientes. Una plantilla uniforme o un test automático no equivale a una nueva revisión independiente del contenido.</p></section>'+
@@ -3428,6 +3563,7 @@ function mountMethodIndex(root){
   return [chapter,chapter.querySelector("h3").textContent,children];
  });
  group("Estructura de las tesis",framework,chapters);
+ decorateMethodEpigraphs(framework);
  heading("method-valuation","Cómo desarrollamos una tesis");
  heading("method-paper","Evaluación cuantitativa");
  root.classList.add("method-reader");
@@ -3466,9 +3602,9 @@ function mountMethodIndex(root){
  on(search,"keydown",e=>{if(e.key==="Enter"&&search.value){const first=entries.find(x=>!x.a.closest("[hidden]")&&x.text.includes(normalize(search.value)));if(first){e.preventDefault();first.a.click()}}});
  on(nav.querySelector(".method-reader-collapse"),"click",()=>{search.value="";filter();for(const {box} of groups)box.open(false)});
  on(toggle,"click",()=>{const open=!root.classList.contains("method-reader-open");show(open);if(open)search.focus({preventScroll:true})});
- on(nav,"click",e=>{
+ function followMethodLink(e){
   const a=e.target.closest("a");if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
-  const entry=entries.find(x=>x.a===a);if(!entry)return;
+  const entry=entries.find(x=>x.a===a||(a.hasAttribute("data-method-relation")&&a.hash==="#"+x.target.id));if(!entry)return;
   // Reveal a chapter even if the existing framework filter had hidden it.
   const q=main.querySelector("#valuation-query"),t=main.querySelector("#valuation-type");
   if(entry.target.closest("[data-framework-section]")&&(q?.value||t?.value)){q.value="";t.value="";updateValuationSearch(main)}
@@ -3479,7 +3615,9 @@ function mountMethodIndex(root){
   // Same-page navigation must not remount the valuation graph or reset its scenario.
   e.preventDefault();if(location.hash!==a.hash)history.pushState(history.state,"",a.hash);
   entry.target.scrollIntoView({block:"start"});schedule();
- });
+ }
+ on(nav,"click",followMethodLink);
+ on(main,"click",followMethodLink);
  on(document,"keydown",e=>{if(e.key==="Escape"&&small.matches&&root.classList.contains("method-reader-open")){show(false);toggle.focus({preventScroll:true})}});
  on(window,"scroll",schedule);on(window,"resize",schedule);on(window,"hashchange",schedule);schedule();
  return ()=>{ctrl.abort();cancelAnimationFrame(frame);root.classList.remove("method-reader","method-reader-open");nav.remove();toggle.remove();while(main.firstChild)root.append(main.firstChild);main.remove()};
