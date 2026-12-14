@@ -1,5 +1,5 @@
 import {renderThesisLatex} from "./thesis-latex.mjs?v=8409af78cfed";
-import {LIVE_REFRESH_MS, readLiveAttempts, readOperationalClock, renderLiveSession, sessionToday} from "./live-session.mjs?v=8cb61ba27c9d";
+import {LIVE_REFRESH_MS, readLiveAttempts, readOperationalClock, buildIndividualTimelineRows, renderLiveSession, sessionToday} from "./live-session.mjs?v=8cb61ba27c9d";
 import {reviseRecord94,fitTechnicalProse,renderThesisReport,verifyFullReports,verifyProvisionalReports,renderThesisFramework,mountThesisMethod,renderThesisDownloads,updateValuationSearch,valuationExample,renderValuationReadout} from "./thesis-report.mjs?v=b5a0a0d7d7d0";
 import {verifyFinancialSankeys} from "./financial-sankey.mjs?v=8703c77268d8";
 import {verifyOriginalPaper} from "./original-paper.mjs?v=09d1682e1f33";
@@ -667,7 +667,8 @@ async function refreshOperationalClock(force=false){
  }catch{operationClockError=true;}
  finally{
   operationClockRequest=null;
-  paintOperationalClock();
+  if(tradingRoomActive()&&(tradingDesk.phase==="fills"||terminalState.mode==="terminal"))paintTradingRoom();
+  else paintOperationalClock();
   if(liveSessionActive())paintLiveSession();
  }
 }
@@ -877,7 +878,36 @@ function gsTradingFeed(feed,doc,day){
  }
  return {...feed,tracks,opening_plans:plans};
 }
-function tradingFeed(){return gsTradingFeed(signalFeed,state.gsQuantPaper,tradingDay());}
+// A fill can be settled before the closing NAV advances. Use the same
+// receipt-backed timeline as the live session, without changing book dates.
+function intradayTradingFeed(feed,clock,gs,session,now=Date.now()){
+ if(!feed||!clock||!session||clock.session!==session.date||
+    !Number.isFinite(session.open)||!Number.isFinite(session.close)||
+    !/^[a-f0-9]{64}$/.test(clock.lock_sha256||"")||!/^[a-f0-9]{40}$/.test(clock.source_commit||""))return feed;
+ const bySlot={};
+ for(const row of buildIndividualTimelineRows(session,[],{clock,gs,signals:feed},now)){
+  const track=feed.tracks[row.id];
+  if(!track||track.session===session.date||!row.fills.length||
+     row.fills.length!==row.confirmedCount)continue;
+  const isGS=gsSlot(row.id);
+  const marker=isGS?gs?.books?.[row.id]?.forward_executions?.[session.date]:
+   clock.slots[row.id]?.native_marker;
+  if(marker?.lock_sha256!==clock.lock_sha256||marker.source_commit!==clock.source_commit||
+     (!isGS&&marker.session!==session.date))continue;
+  if(!row.fills.every(f=>Number.isFinite(f.quantity)&&f.quantity>0&&
+     Number.isFinite(f.price)&&f.price>0&&f.time<=Date.parse(clock.checked_at_utc)))continue;
+  bySlot[row.id]=row.fills.map(f=>({
+   ticker:f.ticker,action:f.side,price:f.price,quantity:f.quantity,fee:f.fee,
+   observed_at_utc:new Date(f.time).toISOString(),
+   ...(isGS?{gs_paper:true,gs_execution:"forward_observed_paper"}:{})
+  }));
+ }
+ return {...feed,intraday:{date:session.date,bySlot}};
+}
+function tradingFeed(){
+ const feed=gsTradingFeed(signalFeed,state.gsQuantPaper,tradingDay());
+ return intradayTradingFeed(feed,operationClock,state.gsQuantPaper,currentSession());
+}
 function tradingAlgorithms(){
  return tradingOptions([["","Todos los algoritmos"],...Object.entries(tradingFeed()?.tracks||{}).map(([slot,track])=>
   [slot,slot+" · "+track.label])],tradingFilter.slot);
@@ -895,11 +925,16 @@ function tradingReadModel(feed,day,{slot="",ticker="",side="all",slots=null}={})
  for(const order of base)counts[order.action]++;
  const orders=base.filter(order=>side==="all"||order.action===side)
   .sort((a,b)=>a.action.localeCompare(b.action)||a.ticker.localeCompare(b.ticker)||a.id.localeCompare(b.id));
- const journals=day?ids.filter(id=>feed?.tracks[id]?.session===day):[];
- const fills=journals.flatMap(id=>feed.tracks[id].executions.filter(fill=>fill.ticker.includes(text)).map(fill=>({
-  ...fill,id,label:feed.tracks[id].label,currency:feed.tracks[id].currency,
-  book_status:feed.tracks[id].status,book_session:feed.tracks[id].session,source:"paper_fill"
- })));
+ const live=day&&feed?.intraday?.date===day?feed.intraday.bySlot:{};
+ const journals=day?ids.filter(id=>feed?.tracks[id]?.session===day||live[id]):[];
+ const fills=journals.flatMap(id=>{
+  const track=feed.tracks[id],closed=track.session===day;
+  // A published closing journal replaces the live rows, never adds to them.
+  return (closed?track.executions:live[id]).filter(fill=>fill.ticker.includes(text)).map(fill=>({
+   ...fill,id,label:track.label,currency:track.currency,book_status:track.status,
+   book_session:day,source:closed?"paper_fill":"native_intraday_fill"
+  }));
+ });
  return {plan,orders,counts,fills,journals:journals.length};
 }
 function tradingStatus(){
@@ -1035,7 +1070,7 @@ function deskRowChart(symbol,cutoff){
 function deskAuditedFill(item,day){
  // Execution prices by themselves do NOT disclose quantity or investment size.
  // Reconcile against exactly one dated audited paper action, never market close.
- if(item.gs_paper&&Number.isFinite(item.quantity)&&item.quantity>0&&Number.isFinite(item.price)&&item.price>0)
+ if((item.gs_paper||item.source==="native_intraday_fill"&&item.book_session===day)&&Number.isFinite(item.quantity)&&item.quantity>0&&Number.isFinite(item.price)&&item.price>0)
   return {quantity:item.quantity,price:item.price};
  const sessions=state.operationsAudit?.tracks?.[item.id]?.sessions;
  const record=Array.isArray(sessions)?sessions.find(row=>row.date===day):null;
@@ -1106,7 +1141,8 @@ function deskSignalTable(orders,phase,plan,day,chartCutoff){
     "El plan registra la señal sin fijar un importe";
    const price=phase==="fills"?monetary(item.price,item.currency):
     monetary(item.limit_price,item.currency);
-   const moment=phase==="fills"?"Operación paper · "+(day?shortPaperDate(day):"fecha no disponible"):
+   const moment=phase==="fills"?"Operación paper · "+(day?shortPaperDate(day):"fecha no disponible")+
+    (item.source==="native_intraday_fill"?" · "+madridTime.format(new Date(item.observed_at_utc))+" Madrid":""):
     "Decisión · "+(item.decision_session?shortPaperDate(item.decision_session):"N/D")+
     " · Apertura · "+(item.target_session?shortPaperDate(item.target_session):"sin fecha verificada");
    const reason=deskRowReason(item,phase,day,audited);
@@ -1191,7 +1227,7 @@ function deskResults(model){
   (model.orders.length?deskSignalTable(model.orders,phase,model.plan,model.target||day,chartCutoff):'<p class="trading-empty">'+
    (phase==="fills"&&!model.journals?"Sin diario de ejecuciones para esta selección.":"Sin registros publicados para esta selección.")+'</p>')+
   (coverage&&phase!=="fills"?'<p class="desk-coverage">'+esc(coverage)+'</p>':"")+
-  (model.orders.some(o=>o.gs_paper)?'<p class="desk-note">GS Quant: los pesos objetivo son rebalanceos previstos, no operaciones. Desde el 4 de diciembre las aperturas sin ejecución observada se cancelan.</p>':"")+
+  (phase!=="fills"&&model.orders.some(o=>o.gs_paper)?'<p class="desk-note">GS Quant: los pesos objetivo son rebalanceos previstos, no operaciones. Desde el 4 de diciembre las aperturas sin ejecución observada se cancelan.</p>':"")+
   '<p class="desk-interpretation">'+esc(phase==="signals"?
    "Señales del último cierre acreditado para esta apertura: no son órdenes ni operaciones ejecutadas.":
    phase==="fills"?
