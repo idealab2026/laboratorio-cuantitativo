@@ -2874,7 +2874,7 @@ function mountMethodIndex(root){
  on(nav.querySelector(".method-reader-collapse"),"click",()=>{search.value="";filter();for(const {box} of groups)box.open(false)});
  on(toggle,"click",()=>{const open=!root.classList.contains("method-reader-open");show(open);if(open)search.focus({preventScroll:true})});
  on(nav,"click",e=>{
-  const a=e.target.closest("a");if(!a)return;
+  const a=e.target.closest("a");if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
   const entry=entries.find(x=>x.a===a);if(!entry)return;
   // Reveal a chapter even if the existing framework filter had hidden it.
   const q=main.querySelector("#valuation-query"),t=main.querySelector("#valuation-type");
@@ -2883,8 +2883,9 @@ function mountMethodIndex(root){
   if(search.value){search.value="";filter()}
   if(entry.target.tagName==="DETAILS")entry.target.open=true;
   entry.group.open(true);entry.target.tabIndex=-1;entry.target.focus({preventScroll:true});
-  if(location.hash===a.hash){e.preventDefault();entry.target.scrollIntoView({block:"start"})}
-  schedule();
+  // Same-page navigation must not remount the valuation graph or reset its scenario.
+  e.preventDefault();if(location.hash!==a.hash)history.pushState(history.state,"",a.hash);
+  entry.target.scrollIntoView({block:"start"});schedule();
  });
  on(document,"keydown",e=>{if(e.key==="Escape"&&small.matches&&root.classList.contains("method-reader-open")){show(false);toggle.focus({preventScroll:true})}});
  on(window,"scroll",schedule);on(window,"resize",schedule);on(window,"hashchange",schedule);schedule();
@@ -2916,6 +2917,8 @@ let stopThesisMethod,stopThesisReader;
 function render(){
  stopThesisReader?.();
  stopThesisReader=undefined;
+ stopThesisMethod?.();
+ stopThesisMethod=undefined;
  const home=state.view==="home";
  $("midas-home").hidden=!home;
  $("app").hidden=home;
@@ -2934,8 +2937,6 @@ function render(){
   focus:oldLive.contains(document.activeElement)?document.activeElement?.closest("summary.session-row-toggle")?.closest("details")?.dataset.sessionDetail:null,
   frequencyFocus:oldLive.contains(document.activeElement)&&document.activeElement?.dataset.action==="session-frequency"?document.activeElement.dataset.value:null
  }:null;
- stopThesisMethod?.();
- stopThesisMethod=undefined;
  $("app").innerHTML=(pages[state.view]||competition)();
  if(state.view==="method"){
   const stopIndex=mountMethodIndex($("app"));
