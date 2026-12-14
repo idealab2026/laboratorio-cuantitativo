@@ -773,3 +773,9 @@ Vista por epígrafe. Véase la vista por paso en `THESIS_RESEARCH_PROTOCOL.md`. 
 | 13.3 · Conclusión definitiva | G05.06 | — | G03.09 | G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.07 |
 | 13.4 · Historial de actualizaciones | G01.02 | G05.08 | — | G01.12, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
 <!-- END METHOD_EPIGRAPH_BY_NUMBER -->
+
+## Publicación progresiva por epígrafe (instrucción del propietario, 14/12/2026)
+
+La tesis web es el documento en construcción desde la investigación. Integrar cada contenido sustantivo en el epígrafe que le corresponde según el mapa de puertas; publicar las entregas parciales expresamente autorizadas, con fecha, fuentes públicas, cálculos, limitaciones y estado de cada epígrafe. Los epígrafes aún no desarrollados permanecen visibles como pendientes. Distinguir redacción disponible, en desarrollo y ratificación formal. El formato `epigraph_progress_v1` del catálogo provisional es exclusivamente web, sin objetivos ni CAGR oficiales mientras la publicación siga pendiente. No transferir expedientes privados, datos personales ni enlaces privados de trabajo a la web. El registro de investigación y sus revisiones se conservan en el archivo institucional.
+
+El PDF definitivo y la plantilla nativa de valoración cumplimentada son los últimos entregables: no se generan ni se enlazan para una tesis en construcción. Se cierran en G05 tras los análisis y revisiones anteriores, con la paridad y los controles exigidos por el protocolo. La publicación parcial no modifica los dictámenes ni supone ratificación de una puerta, certificación del estándar o autorización de una conclusión de inversión. El contrato de las tesis completas y sus controles permanece intacto.
