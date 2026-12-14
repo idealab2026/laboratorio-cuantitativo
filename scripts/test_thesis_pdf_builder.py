@@ -21,11 +21,11 @@ class ThesisPDFTests(unittest.TestCase):
         cls.theses=json.loads((ROOT/"data/public-theses.json").read_text("utf8"))
         cls.reports=json.loads((ROOT/"data/thesis-reports.json").read_text("utf8"))
 
-    def test_canonical_eight_full_and_twenty_summary(self):
+    def test_canonical_eight_full_and_twenty_two_summary(self):
         records,approved=mod.verify(self.theses,self.reports)
-        self.assertEqual(len(records),28)
+        self.assertEqual(len(records),30)
         self.assertEqual(set(approved),{"ADBE","CAT","HIMS","MSFT","META","NAUT","PLTR","SYM"})
-        self.assertEqual(len(records)-len(approved),20)
+        self.assertEqual(len(records)-len(approved),22)
 
     def test_hims_dated_horizon_and_complete_source_tables(self):
         records,approved=mod.verify(self.theses,self.reports)
