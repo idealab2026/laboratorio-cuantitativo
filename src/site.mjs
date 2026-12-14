@@ -3312,7 +3312,7 @@ function methodology(){
     '<p class="midas-method-status"><strong>'+esc(criterion)+'</strong> El desglose facilita el seguimiento; no sustituye la revisión independiente de la puerta ni convierte una lista completada en aprobación automática.</p></section>';
   }).join("")+
   '<section id="method-standard" class="midas-method-section" aria-labelledby="method-standard-heading"><h2 id="method-standard-heading">Guía institucional</h2><p>El método vigente está versionado en IDEA LAB: <a href="https://github.com/idealab2026/laboratorio-cuantitativo/blob/main/docs/THESIS_RESEARCH_PROTOCOL.md" target="_blank" rel="noopener noreferrer">protocolo de análisis y cinco puertas</a>, <a href="https://github.com/idealab2026/laboratorio-cuantitativo/blob/main/docs/THESIS_REPORT_STANDARD.md" target="_blank" rel="noopener noreferrer">estructura fija de la tesis</a> y <a href="https://github.com/idealab2026/laboratorio-cuantitativo/blob/main/docs/THESIS_ARTIFACT_TEMPLATE.md" target="_blank" rel="noopener noreferrer">plantilla de evidencia y cálculos</a>.</p><p>Un dato lleva fuente pública, localizador, período y unidad. Una hipótesis lleva criterio, rango o limitación y sensibilidad. Un resultado lleva fórmula y valores de todos sus inputs. Esto se aplica también a tablas, gráficas y destacados. La reproducción aritmética no demuestra que una hipótesis vaya a cumplirse.</p><p>Las ediciones anteriores conservan sus aprobaciones históricas y muestran las lagunas pendientes. Una plantilla uniforme o un test automático no equivale a una nueva revisión independiente del contenido.</p></section>'+
-  renderThesisFramework().replace('>Marco común de las tesis</h2>','>Estructura de las tesis</h2>')+
+  renderThesisFramework()+
   '<section id="method-valuation" class="midas-method-section" aria-labelledby="method-valuation-heading">'+
   '<div class="midas-method-intro"><span class="kicker">ANÁLISIS FUNDAMENTAL</span><h2 id="method-valuation-heading">Cómo desarrollamos una tesis de valoración</h2><p>Partimos de documentos verificables y del funcionamiento económico del negocio. No fijamos un precio objetivo y después buscamos supuestos que lo justifiquen: construimos las estimaciones desde sus motores fundamentales.</p></div>'+
   '<ol class="midas-process-list">'+process.map(([title,body])=>'<li><h3>'+esc(title)+'</h3><p>'+esc(body)+'</p></li>').join("")+'</ol>'+
@@ -3340,6 +3340,8 @@ function methodology(){
 function mountMethodIndex(root){
  const framework=root.querySelector("#method-thesis-framework");
  if(!framework)return;
+ const frameworkHeading=framework.querySelector("#method-framework-heading");
+ if(frameworkHeading)frameworkHeading.textContent="Estructura de las tesis";
  const ctrl=new AbortController(),on=(el,event,fn)=>el.addEventListener(event,fn,{signal:ctrl.signal});
  const main=document.createElement("div");main.className="method-reader-main";
  while(root.firstChild)main.append(root.firstChild);
