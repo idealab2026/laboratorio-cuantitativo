@@ -320,3 +320,8 @@ En el libro separar los datos editables de la matriz de operaciones, la concilia
 En la cobertura de una nueva versión, registrar en `plan_review` las referencias de ejecución (`history`), vigencia y alcance (`scope`), deterioro por ventanas (`cause`), sensibilidad simétrica (`countercase`) y entrega (`delivery`). Para cada meta con historial favorable, incluir en `goals` el identificador, objetivo, valor central, fuente, periodo y lista de ajustes con signo, prueba favorable, contraria y condición de revisión. Si falta un plan utilizable, explicar el fundamento de la vía alternativa y sus condiciones de revisión. Las metas y los ajustes de otra empresa nunca se heredan.
 
 Contrato de `plan_review`. En `eligible` indicar si el historial permite partir del plan. Para cada meta se exigen `id`, `source`, `period`, `unit`, `target`, `base`, `movements` y las pruebas `up` y `down` con el resultado antes y después de mover esa meta. Cada movimiento incluye `id`, `formula`, `amount`, `support`, `challenge` y `review`. Si el historial no es elegible, cumplimentar `reason`, `alternative` y `reopen`.
+
+
+### Ficha de conclusión de 9.4
+
+Al terminar las cuatro primeras unidades de lectura, consignar: intervalo y fuente; crecimiento de ventas, unidad operativa y precio; compresión de múltiplos y efecto de títulos; calidad de caja; histórico válido, referencia y EV/ventas implícito a salida con puente comparable; evidencia favorable y adversa; conclusión condicionada; efecto en G03 y prueba que reabre la elección. La plantilla web muestra todos los epígrafes pendientes sin datos simulados. Las siete unidades se detallan en el estándar editorial; el PDF conserva las versiones aprobadas hasta una entrega nueva.

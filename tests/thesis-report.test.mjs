@@ -62,13 +62,15 @@ test("Canonical website has 30 same-layout thesis routes with exactly 8 full res
  assert.match(site,/verifyFullReports\(await full\.json\(\)/);
  for(const row of theses.records){
   const html=renderThesisReport(row,full.get(row.ticker)||null);
-  assert.equal((html.match(/class="thesis-report-section"/g)||[]).length,11);
+  assert.equal((html.match(/class="thesis-report-section"/g)||[]).length,13);
+  assert.equal((html.match(/data-canonical-epigraph="/g)||[]).length,99);
+  assert.equal((html.match(/data-midas94-heading/g)||[]).length,7);
   assert.ok(row.businessActivity?.trim(),row.ticker);
   const cover=html.slice(0,html.indexOf("</header>"));
   assert.ok(!cover.includes(row.businessActivity),row.ticker);
   assert.match(cover,/Fecha de realización/);
   assert.doesNotMatch(cover,/CONTENIDO INTEGRADO|FICHA DOCUMENTAL|gates/i);
-  assert.match(html,/<section class="thesis-report-section" id="report-summary"><h2>Resumen<\/h2>/);
+  assert.match(html,/<section class="thesis-report-section" id="report-summary"><h2>1\. Resumen ejecutivo<\/h2>/);
   assert.doesNotMatch(html,/Resumen para el comité/i);
   assert.ok(html.indexOf('id="report-documents"')<html.indexOf('id="report-summary"'));
   assert.ok(html.includes(row.businessActivity),row.ticker);
@@ -760,7 +762,7 @@ test("Metodología displays the canonical common thesis framework and ordered ch
  assert.match(source,/renderThesisFramework\(\)\+/);
  for(const row of theses.records){
   const report=renderThesisReport(row,full.get(row.ticker));
-  assert.deepEqual([...report.matchAll(/<section class="thesis-report-section" id="report-([^"]+)"><h2>([^<]+)<\/h2>/g)].map(m=>[m[1],m[2]]),LEGACY_THESIS_SECTIONS,row.ticker);
+  assert.deepEqual([...report.matchAll(/<section class="thesis-report-section" id="report-([^"]+)"><h2>([^<]+)<\/h2>/g)].map(m=>[m[1],m[2]]),THESIS_SECTIONS.map(([id,title],i)=>[id,(i+1)+". "+title]),row.ticker);
  }
 });
 
@@ -906,4 +908,35 @@ test("HIMS · enlaces de origen por identidad, sin reactivar las copias históri
    assert.doesNotMatch(table,/1FhC1saHu-GwboAKWsPvXvhOfmZCEUbDc/);
   }else assert.equal(table,publicThesisTableRows(...args),ticker);
  }
+});
+
+
+test("The documentary shell is independent of approved research and covers all canonical epigraphs",async()=>{
+ const {THESIS_FRAMEWORK}=await import("../src/thesis-report.mjs");
+ const {MARKET_94_OUTLINE}=await import("../src/thesis-reader.mjs");
+ for(const ticker of ["DUOL","RKLB"]){
+  const r=theses.records.find(x=>x.ticker===ticker),html=renderThesisReport(r,null);
+  assert.match(html,/data-thesis-skeleton=/);assert.doesNotMatch(html,/data-thesis-framework=/);
+  assert.equal((html.match(/data-canonical-epigraph="/g)||[]).length,99);
+  assert.ok(html.includes(r.businessActivity));assert.ok(html.includes("G01 PENDIENTE"));
+  for(const [i,title] of MARKET_94_OUTLINE.entries())assert.ok(html.includes("9.4."+(i+1)+". "+title));
+  assert.doesNotMatch(html,/id="cash-94"/);
+ }
+ assert.equal(Object.values(THESIS_FRAMEWORK.subsections).flat().length,99);
+});
+test("9.4 reading facts reconcile to the unchanged HIMS model and the historical financial proxy",async()=>{
+ const {market94Facts,market94Group,MARKET_94_OUTLINE}=await import("../src/thesis-reader.mjs");
+ const {series94,next94}=await import("../src/thesis-cash.mjs");
+ const {actual943}=await import("../src/thesis-economics.mjs");
+ const d=series94.HIMS,b=next94(d).paths[1],f=market94Facts(d,b,actual943.kpis);
+ const close=(a,z)=>assert.ok(Math.abs(a-z)<1e-8);
+ close(f.multiple,b.multiple);close(f.ev,f.multiple*f.flow);close(f.proxyEVSales,(b.price*b.shares+f.debt-f.cash)/b.sales);
+ close(f.gap,f.sales-f.price);close(f.exit,b.price);assert.ok(f.cashNorm<0);
+ assert.equal(MARKET_94_OUTLINE.length,7);
+ assert.equal(market94Group("chart-sales_price_indexed","",3,true),0);
+ assert.equal(market94Group("sales_cash_ltm","",0),1);
+ assert.equal(market94Group("cash_multiple_ltm","",0),2);
+ assert.equal(market94Group("peer_context","",5),3);
+ assert.equal(market94Group("","G03 · Elección del múltiplo",3),5);
+ assert.equal(market94Group("cash_exit_sensitivity","",5),6);
 });

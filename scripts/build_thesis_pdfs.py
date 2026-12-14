@@ -772,23 +772,26 @@ import {readFileSync} from "node:fs";
 import {verifyOfficialThesisDocuments} from "./src/public-theses.mjs";
 import {currentEdition} from "./scripts/hims_current.mjs";
 import {himsWebArchive} from "./scripts/hims_sources.mjs";
-import {renderCashReview,notice94,himsDecisions94} from "./src/thesis-cash.mjs";
+import {renderCashReview,notice94,himsDecisions94,series94,next94} from "./src/thesis-cash.mjs";
+import {actual943} from "./src/thesis-economics.mjs";
+import {market94Facts} from "./src/thesis-reader.mjs";
 const cat=JSON.parse(readFileSync("data/public-theses.json","utf8"));
 const all=verifyOfficialThesisDocuments(cat.official_documents,new Set(cat.records.map(r=>r.ticker)),cat.official_document_types);
 const files=all.get("HIMS");
 // Web and print have identical publisher destinations. Print opens all groups.
 const appendix=himsWebArchive(files).replace(/<style>[\s\S]*?<\/style>|<script>[\s\S]*?<\/script>|<input [^>]+>|<output [^>]+><\/output>/g,"").replace("Busca un trimestre, una empresa o un formulario.","Consulta los documentos por tipo.");
-console.log(JSON.stringify([appendix,renderCashReview("HIMS",true),himsWebArchive(files),notice94("HIMS"),currentEdition(himsDecisions94())]));
+const facts=market94Facts(series94.HIMS,next94(series94.HIMS).paths[1],actual943.kpis);
+console.log(JSON.stringify([appendix,renderCashReview("HIMS",true),himsWebArchive(files),notice94("HIMS"),currentEdition(himsDecisions94()),facts]));
 """
-    docs, delta, screen, notice, decisions = json.loads(subprocess.run(["node","--input-type=module","-e",js],cwd=root,
+    docs, delta, screen, notice, decisions, facts = json.loads(subprocess.run(["node","--input-type=module","-e",js],cwd=root,
                                            capture_output=True,text=True,check=True).stdout)
     if not docs or not delta:
         raise ValueError("Missing HIMS archive or cash analysis")
-    return docs, delta, screen, notice, decisions
+    return docs, delta, screen, notice, decisions, facts
 
 
 def standalone_html(root, markup, printing=False):
-    docs, delta, screen, notice, decisions = standalone_parts(root)
+    docs, delta, screen, notice, decisions, facts = standalone_parts(root)
     anchor = '<section id="sub-9-4"><h3>9.4. Análisis histórico de múltiplos</h3>'
     end = '</section></section><script>'
     if any(markup.count(tag)!=1 for tag in [anchor,'</header>',end]):
@@ -885,8 +888,10 @@ def standalone_html(root, markup, printing=False):
     live = '<a href="#report-documents">Documentación oficial</a>'
     if markup.count(legacy) != 1:
         raise ValueError("Unexpected HIMS cover link")
-    result = markup.replace(legacy, live).replace('</header>','</header>'+screen).replace(anchor,anchor+delta)
-    if result.replace(screen,'',1).replace(delta,'',1).replace(live,legacy,1)!=markup:
+    # Separate screen reading outline. The existing private PDF and its signed receipt remain immutable.
+    market_data = '<div id="market94-data" hidden data-facts="'+escape(json.dumps(facts, ensure_ascii=False, allow_nan=False), quote=True)+'"></div>'
+    result = markup.replace(legacy, live).replace('</header>','</header>'+screen).replace(anchor,anchor+market_data+delta)
+    if result.replace(screen,'',1).replace(market_data,'',1).replace(delta,'',1).replace(live,legacy,1)!=markup:
         raise ValueError("Analytical supplement changed the sealed HIMS article")
     return result
 
