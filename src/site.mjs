@@ -3067,6 +3067,213 @@ const METHOD_G01_PARTS=[
     "Verificar suficiencia, materialidad, cobertura y trazabilidad del corpus; resolver omisiones críticas y registrar reservas delimitadas y dictamen independiente vinculado a la versión exacta."
   ]
 ];
+// Operational subdivisions of the existing institutional gate criteria.
+const METHOD_OTHER_GATES=[
+  [
+    "G02",
+    "Análisis cualitativo",
+    "Negocio, equipo directivo y competencia",
+    [
+      [
+        "G02.01",
+        "Modelo de negocio y clientes",
+        "Describir productos, clientes, precios, volúmenes, recurrencia, segmentos, geografías y motores causales; incluir Canvas y Sankey de actividad."
+      ],
+      [
+        "G02.02",
+        "Mercado y análisis externo",
+        "Definir mercados, crecimiento, perímetro, concentración, PESTEL y Porter; distinguir TAM, mercado accesible y captura económica."
+      ],
+      [
+        "G02.03",
+        "Competidores y sustitutos",
+        "Construir la matriz por vertical, cliente y canal; comparar capacidades, precio, escala, márgenes y equipos directivos cuando sean comparables."
+      ],
+      [
+        "G02.04",
+        "Ventajas competitivas y análisis interno",
+        "Evaluar MOAT y VRIO, activos, escala, intangibles, costes de cambio, efecto red y posibilidad de sustitución o réplica."
+      ],
+      [
+        "G02.05",
+        "Economía histórica y fortaleza financiera",
+        "Explicar ingresos orgánicos y adquiridos, precios y volúmenes, márgenes, caja, ROIC, deuda, vencimientos y necesidades de capital."
+      ],
+      [
+        "G02.06",
+        "Equipo directivo, gobierno e incentivos",
+        "Evaluar trayectoria, responsabilidades, propiedad y voto, remuneración, sucesión, antecedentes verificables, conflictos y decisiones de los responsables."
+      ],
+      [
+        "G02.07",
+        "Ejecución del plan y asignación de capital",
+        "Contrastar el guidance anual y plurianual, inversión y adquisiciones con resultados; cerrar 6.6 con direction_verdict y vincular cada conclusión a 9.1."
+      ],
+      [
+        "G02.08",
+        "Síntesis estratégica, drivers y riesgos",
+        "Integrar DAFO y CAME; conectar evidencia, limitaciones, catalizadores y riesgos materiales con las variables de la valoración."
+      ],
+      [
+        "G02.09",
+        "Revisión cualitativa independiente",
+        "Comprobar el mapa causal, matriz competitiva, evaluación directiva, asignación de capital y cobertura material; registrar dictamen, argumentos contrarios y reservas."
+      ]
+    ]
+  ],
+  [
+    "G03",
+    "Valoración cuantitativa",
+    "Valoración, financiación y trazabilidad numérica",
+    [
+      [
+        "G03.01",
+        "Base económica y supuestos",
+        "Fijar sector, método, año base, horizonte, unidades y fuente de cada input. Justificar rango, valor elegido y sensibilidad; no partir de un precio deseado."
+      ],
+      [
+        "G03.02",
+        "Proyecciones de actividad y resultados",
+        "Proyectar volumen, precios, ingresos, EBIT, impuestos, costes y amortización; enlazar el plan vigente y sus desviaciones justificadas."
+      ],
+      [
+        "G03.03",
+        "Flujos de caja y reinversión",
+        "Conciliar FCF normalizado MIDAS, CFO menos CapEx y FCFF económico; separar mantenimiento, crecimiento, circulante y retorno del capital."
+      ],
+      [
+        "G03.04",
+        "Financiación, continuidad y derechos",
+        "Proyectar liquidez, vencimientos, restricciones, nueva deuda y emisiones por fecha; conciliar SBC, recompras, convertibles, dilución y derechos sin doble conteo."
+      ],
+      [
+        "G03.05",
+        "Historia de mercado y divergencia",
+        "Construir series y gráficos de ventas LTM, precio, múltiplos y caja de 9.4 con fechas y denominadores homogéneos; medir divergencia y dispersión sin anticipar información."
+      ],
+      [
+        "G03.06",
+        "Método económico y múltiplo de salida",
+        "Seleccionar la ruta económica con evidencia previa al resultado; justificar comparables, anclas, ajustes, reinversión y duración. Adaptar el método al sector."
+      ],
+      [
+        "G03.07",
+        "Escenarios y efecto de la dirección",
+        "Construir Bear, Base y Bull operativos, financiables o con estrés explícito; calcular direction_effect y direction_path mediante contrafactual controlado."
+      ],
+      [
+        "G03.08",
+        "Contraste independiente de valoración",
+        "Aplicar DCF u otro contraste adecuado; conciliar fechas, flujos, caja, deuda y derechos, manteniendo visibles discrepancias materiales."
+      ],
+      [
+        "G03.09",
+        "Precio por acción, CAGR y entrada",
+        "Conciliar EV/equity y derechos; calcular precio objetivo, retorno por fechas, lectura a cinco años y entrada al 15 %; distinguir dividendos cuando correspondan."
+      ],
+      [
+        "G03.10",
+        "Trazabilidad y revisión cuantitativa independiente",
+        "Publicar datos, hipótesis, fórmulas, cálculos intermedios y unidades de todas las cifras; reproducirlos y registrar el dictamen independiente."
+      ]
+    ]
+  ],
+  [
+    "G04",
+    "Red Team y omisiones",
+    "Revisión adversarial y omisiones",
+    [
+      [
+        "G04.01",
+        "Omisiones y evidencia contraria",
+        "Buscar riesgos, catalizadores, productos, contratos, competidores y directivos omitidos; contrastar afirmaciones históricas, fuentes y reservas."
+      ],
+      [
+        "G04.02",
+        "Coherencia de datos y cálculos",
+        "Comprobar períodos, monedas, unidades, derechos, doble conteo y puente EV/equity; reproducir identidades económicas y cifras materiales."
+      ],
+      [
+        "G04.03",
+        "Hipótesis, mercado y múltiplos",
+        "Refutar crecimiento, márgenes, comparables, divergencias, duración y selección de múltiplos; detectar sesgos retrospectivos y supuestos orientados al precio."
+      ],
+      [
+        "G04.04",
+        "Estrés operativo y financiero",
+        "Perturbar ingresos, costes, margen y tasa en ambos sentidos; probar continuidad, liquidez, financiación y recuperación de derechos."
+      ],
+      [
+        "G04.05",
+        "Pruebas de límites y elegibilidad",
+        "Probar datos ausentes, denominadores o flujos nulos y negativos, pérdida de financiación y cambios independientes del contraste; bloquear salidas sin continuidad."
+      ],
+      [
+        "G04.06",
+        "Reproducción en motor y hoja nativa",
+        "Repetir pruebas en ambos, restaurar inputs y fórmulas y verificar que se reproduce el resultado inicial; contrastar dirección y valoración."
+      ],
+      [
+        "G04.07",
+        "Resolución de hallazgos",
+        "Clasificar material pendiente, limitación explícita, no material justificado o cubierto; corregir y volver a comprobar omisiones críticas."
+      ],
+      [
+        "G04.08",
+        "Dictamen adversarial independiente",
+        "Registrar alcance, versión, pruebas, hallazgos y reservas. Ninguna omisión material sin resolver permite certificar completitud."
+      ]
+    ]
+  ],
+  [
+    "G05",
+    "Editorial y publicación",
+    "Informe, ratificación y publicación",
+    [
+      [
+        "G05.01",
+        "Estructura y cobertura de la tesis",
+        "Comprobar los trece capítulos, 99 subepígrafes, tablas, gráficas y localizadores exactos mediante framework_coverage; verificar contenido sustantivo."
+      ],
+      [
+        "G05.02",
+        "Trazabilidad de cifras y referencias",
+        "Auditar todas las apariciones numéricas, incluidos destacados y gráficas, frente a datos, hipótesis, fórmulas, fuentes y registro reproducible público."
+      ],
+      [
+        "G05.03",
+        "Modelo nativo y paridad de resultados",
+        "Verificar recálculo y restauración en Google Sheets; comparar motor, official_exit, price_reconciliation, fechas, unidades y derechos con la ficha y los informes."
+      ],
+      [
+        "G05.04",
+        "Edición, identidad y legibilidad",
+        "Revisar portada, identidad institucional, tablas, fórmulas, escalas, cortes, advertencias, enlaces y lectura completa de web y PDF."
+      ],
+      [
+        "G05.05",
+        "Privacidad y archivo de entregas",
+        "Comprobar la cuenta propietaria institucional, formato nativo, permisos, denegación anónima y enlaces privados correctos; conservar versiones anteriores."
+      ],
+      [
+        "G05.06",
+        "Dictamen independiente y autorización",
+        "Identificar versión exacta, reservas y aprobación de puertas secuenciales; publicar solo tras autorización aplicable. No convertir revisión editorial en aprobación analítica."
+      ],
+      [
+        "G05.07",
+        "Verificación en producción",
+        "Contrastar los datos y archivos realmente servidos, enlaces, rutas, navegación y equivalencia de ficha, web, PDF y hoja; un despliegue verde no basta."
+      ],
+      [
+        "G05.08",
+        "Registro de cambios y seguimiento",
+        "Conservar historial, evidencias de publicación, límites y próxima revisión; reabrir puertas afectadas por resultados nuevos o errores materiales."
+      ]
+    ]
+  ]
+];
+const METHOD_GATE_DETAILS=[["G01","Documentación","Documentación y validación de fuentes",METHOD_G01_PARTS],...METHOD_OTHER_GATES];
 function methodology(){
  const gates=[
   ["01","Documental","Recopilar los originales financieros, resultados, llamadas con analistas y presentaciones; contrastar fuentes, fechas y estudios previos.","Condición: corpus suficiente, fuentes trazables y ausencia de documentos materiales sin revisar."],
@@ -3088,7 +3295,7 @@ function methodology(){
   '<section id="method-gates" class="midas-method-section" aria-labelledby="method-gates-heading">'+
   '<div class="midas-method-intro"><span class="kicker">CONTROL DE CALIDAD</span><h2 id="method-gates-heading">La metodología de las cinco puertas</h2><p>Una tesis no se considera completa por tener una valoración o un informe extenso. Debe superar cinco controles independientes y secuenciales, cada uno con evidencia y condiciones de aprobación.</p></div>'+
   '<ol class="midas-gates-list">'+gates.map(([number,title,body,criterion])=>
-   '<li class="midas-gate"><span class="midas-gate-number" aria-hidden="true">'+esc(number)+'</span><div><h3>'+esc(title)+'</h3><p>'+esc(body)+'</p><p class="midas-gate-criterion">'+esc(criterion)+'</p>'+(number==="01"?'<p><a href="#method-g01">Ver los 12 apartados de G01</a></p>':'')+'</div></li>'
+   '<li class="midas-gate"><span class="midas-gate-number" aria-hidden="true">'+esc(number)+'</span><div><h3>'+esc(title)+'</h3><p>'+esc(body)+'</p><p class="midas-gate-criterion">'+esc(criterion)+'</p>'+'<p><a href="#method-g'+esc(number)+'">Ver los '+METHOD_GATE_DETAILS.find(([id])=>id==="G"+number)[3].length+' apartados de G'+esc(number)+'</a></p>'+'</div></li>'
   ).join("")+'</ol>'+
   '<p class="midas-method-status"><strong>Estados de una tesis:</strong> investigada → valorada → completa → actualizada. «Valorada» no implica «completa»: la aprobación de las cinco puertas es imprescindible para publicar una tesis como completa. Las auditorías pueden exigir correcciones o bloquear su aprobación.</p>'+
   '</section>'+
@@ -3097,8 +3304,15 @@ function methodology(){
   '<ol class="midas-process-list">'+METHOD_G01_PARTS.map(([id,title,body])=>'<li id="method-'+id.toLowerCase().replace(".","-")+'"><h3>'+esc(id+' · '+title)+'</h3><p>'+esc(body)+'</p></li>').join("")+'</ol>'+
   '<p class="midas-method-status"><strong>Seguimiento:</strong> distinguir documentación localizada, archivada, revisada y ratificada. La cobertura se mide por períodos y relevancia, no por el número de archivos ni de apartados avanzados. Toda fuente material debe quedar identificada (URL, fecha, período, unidad y localizador; hash de la copia cuando proceda). G01 no se cierra con omisiones críticas ni sin dictamen independiente.</p>'+
   '</section>'+
+  METHOD_OTHER_GATES.map(([id,label,title,parts])=>{
+   const anchor="method-"+id.toLowerCase(),criterion=gates.find(([number])=>"G"+number===id)[3];
+   return '<section id="'+anchor+'" class="midas-method-section" aria-labelledby="'+anchor+'-heading">'+
+    '<div class="midas-method-intro"><span class="kicker">PUERTA '+esc(id.slice(1))+' · CONTROL DE CALIDAD</span><h2 id="'+anchor+'-heading">'+esc(id+' · '+title)+'</h2><p>'+parts.length+' apartados operativos derivados del protocolo institucional, comunes a todas las tesis.</p></div>'+
+    '<ol class="midas-process-list">'+parts.map(([part,t,b])=>'<li id="method-'+part.toLowerCase().replace(".","-")+'"><h3>'+esc(part+' · '+t)+'</h3><p>'+esc(b)+'</p></li>').join("")+'</ol>'+
+    '<p class="midas-method-status"><strong>'+esc(criterion)+'</strong> El desglose facilita el seguimiento; no sustituye la revisión independiente de la puerta ni convierte una lista completada en aprobación automática.</p></section>';
+  }).join("")+
   '<section id="method-standard" class="midas-method-section" aria-labelledby="method-standard-heading"><h2 id="method-standard-heading">Guía institucional</h2><p>El método vigente está versionado en IDEA LAB: <a href="https://github.com/idealab2026/laboratorio-cuantitativo/blob/main/docs/THESIS_RESEARCH_PROTOCOL.md" target="_blank" rel="noopener noreferrer">protocolo de análisis y cinco puertas</a>, <a href="https://github.com/idealab2026/laboratorio-cuantitativo/blob/main/docs/THESIS_REPORT_STANDARD.md" target="_blank" rel="noopener noreferrer">estructura fija de la tesis</a> y <a href="https://github.com/idealab2026/laboratorio-cuantitativo/blob/main/docs/THESIS_ARTIFACT_TEMPLATE.md" target="_blank" rel="noopener noreferrer">plantilla de evidencia y cálculos</a>.</p><p>Un dato lleva fuente pública, localizador, período y unidad. Una hipótesis lleva criterio, rango o limitación y sensibilidad. Un resultado lleva fórmula y valores de todos sus inputs. Esto se aplica también a tablas, gráficas y destacados. La reproducción aritmética no demuestra que una hipótesis vaya a cumplirse.</p><p>Las ediciones anteriores conservan sus aprobaciones históricas y muestran las lagunas pendientes. Una plantilla uniforme o un test automático no equivale a una nueva revisión independiente del contenido.</p></section>'+
-  renderThesisFramework()+
+  renderThesisFramework().replace('>Marco común de las tesis</h2>','>Estructura de las tesis</h2>')+
   '<section id="method-valuation" class="midas-method-section" aria-labelledby="method-valuation-heading">'+
   '<div class="midas-method-intro"><span class="kicker">ANÁLISIS FUNDAMENTAL</span><h2 id="method-valuation-heading">Cómo desarrollamos una tesis de valoración</h2><p>Partimos de documentos verificables y del funcionamiento económico del negocio. No fijamos un precio objetivo y después buscamos supuestos que lo justifiquen: construimos las estimaciones desde sus motores fundamentales.</p></div>'+
   '<ol class="midas-process-list">'+process.map(([title,body])=>'<li><h3>'+esc(title)+'</h3><p>'+esc(body)+'</p></li>').join("")+'</ol>'+
@@ -3135,42 +3349,50 @@ function mountMethodIndex(root){
  const list=nav.querySelector(".method-reader-list"),search=nav.querySelector("input"),empty=nav.querySelector(".method-reader-empty");
  const toggle=document.createElement("button");toggle.type="button";toggle.className="method-reader-toggle";
  toggle.setAttribute("aria-controls",nav.id);toggle.setAttribute("aria-expanded","false");toggle.textContent="☰ Índice de metodología";
- const groups=[],entries=[];
+ const groups=[],entries=[],topGroups=[];
  const normalize=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
  function link(target,label,parent,group){
   const a=document.createElement("a");a.href="#"+target.id;a.textContent=label.trim();parent.append(a);
   entries.push({target,a,group,text:normalize(label)});return a;
  }
- function group(title,target,children=[]){
-  const box=document.createElement("div");box.className="method-reader-group";
+ function group(title,target,children=[],parent=list,parentGroup=null){
+  const box=document.createElement("div");box.className="method-reader-group";box.parentGroup=parentGroup;
   const row=document.createElement("div");row.className="method-reader-row";
   const fold=document.createElement("button");fold.type="button";fold.textContent="›";
   fold.setAttribute("aria-label","Desplegar o contraer "+title);
   const items=document.createElement("div");items.className="method-reader-children";items.id="method-reader-items-"+target.id;
   fold.setAttribute("aria-controls",items.id);fold.disabled=!children.length;
   row.append(fold);const a=link(target,title,row,box);
-  for(const [child,label] of children)link(child,label,items,box);
-  box.append(row,items);list.append(box);
+  const node={box,a,items,leaves:[],children:[]};
+  groups.push(node);if(!parentGroup)topGroups.push(node);
+  for(const [child,label,desc] of children){
+   if(Array.isArray(desc)&&desc.length)node.children.push(group(label,child,desc,items,box));
+   else node.leaves.push(link(child,label,items,box));
+  }
+  box.append(row,items);parent.append(box);
   box.open=open=>{items.hidden=!open;fold.setAttribute("aria-expanded",String(open));};
   box.open(false);on(fold,"click",()=>box.open(items.hidden));
-  groups.push({box,a,items});return box;
+  return node;
  }
+ function reveal(box){for(let ancestor=box;ancestor;ancestor=ancestor.parentGroup)ancestor.open(true)}
  const heading=(id,label)=>{const target=main.querySelector("#"+id);if(target)group(label,target)};
  heading("method-gates","Proceso global · cinco puertas");
- const g01=main.querySelector("#method-g01");
- if(g01)group("G01 · Documentación",g01,METHOD_G01_PARTS.map(([id,title])=>[main.querySelector("#method-"+id.toLowerCase().replace(".","-")),id+" · "+title]).filter(([target])=>target));
+ for(const [id,label,,parts] of METHOD_GATE_DETAILS){
+  const gate=main.querySelector("#method-"+id.toLowerCase());
+  if(gate)group(id+" · "+label,gate,parts.map(([part,title])=>[main.querySelector("#method-"+part.toLowerCase().replace(".","-")),part+" · "+title]).filter(([target])=>target));
+ }
  heading("method-standard","Guía institucional");
  const valuation=main.querySelector("#valoracion");
  if(valuation){
   const children=[["algoritmo","Diagrama interactivo de valoración"],["example-title","Sensibilidad del caso central"],["excel-valoracion","Cómo leer Google Sheets"]].map(([id,label])=>[main.querySelector("#"+id),label]).filter(([target])=>target);
   group("Algoritmo de valoración",valuation,children);
  }
- heading("method-thesis-framework","Marco común · 99 epígrafes");
- for(const [i,chapter] of [...framework.querySelectorAll("[data-framework-section]")].entries()){
+ const chapters=[...framework.querySelectorAll("[data-framework-section]")].map((chapter,i)=>{
   chapter.id="method-chapter-"+(i+1);
-  const children=[...chapter.querySelectorAll("[data-framework-subsection]")].flatMap(item=>[[item,item.querySelector(".framework-subtitle").textContent],...[...item.querySelectorAll("[data-market94-epigraph]")].map(sub=>[sub,sub.textContent])]);
-  group(chapter.querySelector("h3").textContent,chapter,children);
- }
+  const children=[...chapter.querySelectorAll("[data-framework-subsection]")].map(item=>[item,item.querySelector(".framework-subtitle").textContent,[...item.querySelectorAll("[data-market94-epigraph]")].map(sub=>[sub,sub.textContent])]);
+  return [chapter,chapter.querySelector("h3").textContent,children];
+ });
+ group("Estructura de las tesis",framework,chapters);
  heading("method-valuation","Cómo desarrollamos una tesis");
  heading("method-paper","Evaluación cuantitativa");
  root.classList.add("method-reader");root.append(toggle,nav,main);
@@ -3187,21 +3409,24 @@ function mountMethodIndex(root){
   if(hashEntry&&Math.abs(hashEntry.target.getBoundingClientRect().top-offset)<100)next=hashEntry;
   if(!next||next===current)return;
   current?.a.removeAttribute("aria-current");current=next;current.a.setAttribute("aria-current","location");
-  if(!search.value){current.group.open(true);if(!list.matches(":hover")&&!list.contains(document.activeElement)){const r=current.a.getBoundingClientRect(),b=list.getBoundingClientRect();if(r.top<b.top||r.bottom>b.bottom)list.scrollTop+=r.top-b.top-b.height*.25}}
+  if(!search.value){reveal(current.group);if(!list.matches(":hover")&&!list.contains(document.activeElement)){const r=current.a.getBoundingClientRect(),b=list.getBoundingClientRect();if(r.top<b.top||r.bottom>b.bottom)list.scrollTop+=r.top-b.top-b.height*.25}}
  }
  function schedule(){if(!frame)frame=requestAnimationFrame(track)}
  function filter(){
-  const q=normalize(search.value);let n=0;
-  for(const {box,a,items} of groups){
-   const head=normalize(a.textContent).includes(q);
-   const kids=[...items.querySelectorAll("a")];for(const k of kids)k.hidden=!!q&&!head&&!normalize(k.textContent).includes(q);
-   box.hidden=!!q&&!head&&!kids.some(k=>!k.hidden);if(!box.hidden)n++;
-   if(q)box.open(!box.hidden);
+  const q=normalize(search.value);
+  function visit(node,inherited=false){
+   const matches=inherited||normalize(node.a.textContent).includes(q);
+   let hit=matches;
+   for(const a of node.leaves){a.hidden=!!q&&!matches&&!normalize(a.textContent).includes(q);if(!a.hidden)hit=true}
+   for(const child of node.children)if(visit(child,matches))hit=true;
+   node.box.hidden=!!q&&!hit;if(q)node.box.open(!node.box.hidden);
+   return !node.box.hidden;
   }
-  empty.hidden=n>0;
+  const visible=topGroups.filter(node=>visit(node)).length;
+  empty.hidden=visible>0;
  }
  on(search,"input",filter);
- on(search,"keydown",e=>{if(e.key==="Enter"&&search.value){const first=entries.find(x=>!x.a.hidden&&!x.group.hidden&&x.text.includes(normalize(search.value)));if(first){e.preventDefault();first.a.click()}}});
+ on(search,"keydown",e=>{if(e.key==="Enter"&&search.value){const first=entries.find(x=>!x.a.closest("[hidden]")&&x.text.includes(normalize(search.value)));if(first){e.preventDefault();first.a.click()}}});
  on(nav.querySelector(".method-reader-collapse"),"click",()=>{search.value="";filter();for(const {box} of groups)box.open(false)});
  on(toggle,"click",()=>{const open=!root.classList.contains("method-reader-open");show(open);if(open)search.focus({preventScroll:true})});
  on(nav,"click",e=>{
@@ -3213,7 +3438,7 @@ function mountMethodIndex(root){
   if(small.matches)show(false);
   if(search.value){search.value="";filter()}
   if(entry.target.tagName==="DETAILS")entry.target.open=true;
-  entry.group.open(true);entry.target.tabIndex=-1;entry.target.focus({preventScroll:true});
+  reveal(entry.group);entry.target.tabIndex=-1;entry.target.focus({preventScroll:true});
   // Same-page navigation must not remount the valuation graph or reset its scenario.
   e.preventDefault();if(location.hash!==a.hash)history.pushState(history.state,"",a.hash);
   entry.target.scrollIntoView({block:"start"});schedule();
@@ -3271,7 +3496,7 @@ function render(){
   const stopAlgorithm=mountThesisMethod($("app"));
   stopThesisMethod=()=>{stopAlgorithm?.();stopIndex?.()};
   const target=location.hash.slice(1);
-  if(/^(?:valoracion|algoritmo|ta-history|epigrafe-\d+-\d+(?:-\d+)?|method-(?:gates|standard|thesis-framework|valuation|paper|chapter-\d+)|example-title|excel-valoracion)$/.test(target))requestAnimationFrame(()=>{const el=$(target);if(el?.tagName==="DETAILS")el.open=true;el?.scrollIntoView()});
+  if(/^(?:valoracion|algoritmo|ta-history|epigrafe-\d+-\d+(?:-\d+)?|method-(?:gates|g0[1-5](?:-\d{2})?|standard|thesis-framework|valuation|paper|chapter-\d+)|example-title|excel-valoracion)$/.test(target))requestAnimationFrame(()=>{const el=$(target);if(el?.tagName==="DETAILS")el.open=true;el?.scrollIntoView()});
  }
  if(state.view==="thesis"){
   stopThesisReader=mountThesisReader($("app").querySelector(".thesis-report"));

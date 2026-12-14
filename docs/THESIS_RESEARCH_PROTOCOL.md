@@ -106,6 +106,22 @@ Antes de ratificar G02 y volver a comprobar en G04, el revisor deja constancia d
 
 Cada punto debe llevar evidencia localizada, una conclusión condicionada o una declaración de ausencia con efecto sobre la confianza. La etiqueta «no disponible» no acredita automáticamente la cobertura de una cuestión material. Ninguna omisión material puede aprobarse por el mero hecho de aparecer en un índice.
 
+#### G02 · Desglose operativo para seguimiento
+
+Este índice agrupa obligaciones ya definidas en la puerta y en las reglas transversales. No altera los criterios de decisión, la versión analítica ni la independencia del revisor.
+
+| ID | Apartado | Evidencia y criterio de trabajo |
+|---|---|---|
+| G02.01 | Modelo de negocio y clientes | Describir productos, clientes, precios, volúmenes, recurrencia, segmentos, geografías y motores causales; incluir Canvas y Sankey de actividad. |
+| G02.02 | Mercado y análisis externo | Definir mercados, crecimiento, perímetro, concentración, PESTEL y Porter; distinguir TAM, mercado accesible y captura económica. |
+| G02.03 | Competidores y sustitutos | Construir la matriz por vertical, cliente y canal; comparar capacidades, precio, escala, márgenes y equipos directivos cuando sean comparables. |
+| G02.04 | Ventajas competitivas y análisis interno | Evaluar MOAT y VRIO, activos, escala, intangibles, costes de cambio, efecto red y posibilidad de sustitución o réplica. |
+| G02.05 | Economía histórica y fortaleza financiera | Explicar ingresos orgánicos y adquiridos, precios y volúmenes, márgenes, caja, ROIC, deuda, vencimientos y necesidades de capital. |
+| G02.06 | Equipo directivo, gobierno e incentivos | Evaluar trayectoria, responsabilidades, propiedad y voto, remuneración, sucesión, antecedentes verificables, conflictos y decisiones de los responsables. |
+| G02.07 | Ejecución del plan y asignación de capital | Contrastar el guidance anual y plurianual, inversión y adquisiciones con resultados; cerrar 6.6 con direction_verdict y vincular cada conclusión a 9.1. |
+| G02.08 | Síntesis estratégica, drivers y riesgos | Integrar DAFO y CAME; conectar evidencia, limitaciones, catalizadores y riesgos materiales con las variables de la valoración. |
+| G02.09 | Revisión cualitativa independiente | Comprobar el mapa causal, matriz competitiva, evaluación directiva, asignación de capital y cobertura material; registrar dictamen, argumentos contrarios y reservas. |
+
 ### G03 · Valoración, financiación y trazabilidad numérica
 
 Para cada hipótesis anual, explicar historia, guidance o consenso si existe, criterio causal, rango defendible, valor elegido y sensibilidad. Una extrapolación no se convierte en hecho por figurar en una hoja de cálculo.
@@ -143,6 +159,23 @@ En la comparación homogénea de Google Sheets utilizar N = 5 tanto para cada m�
 
 Todos los resultados públicos deben formar parte de un modelo o registro reproducible accesible públicamente. Incluye inputs y cálculos intermedios suficientes, no solo el target final. Cada número del informe debe quedar clasificado y localizado conforme al estándar editorial.
 
+#### G03 · Desglose operativo para seguimiento
+
+Este índice agrupa obligaciones ya definidas en la puerta y en las reglas transversales. No altera los criterios de decisión, la versión analítica ni la independencia del revisor.
+
+| ID | Apartado | Evidencia y criterio de trabajo |
+|---|---|---|
+| G03.01 | Base económica y supuestos | Fijar sector, método, año base, horizonte, unidades y fuente de cada input. Justificar rango, valor elegido y sensibilidad; no partir de un precio deseado. |
+| G03.02 | Proyecciones de actividad y resultados | Proyectar volumen, precios, ingresos, EBIT, impuestos, costes y amortización; enlazar el plan vigente y sus desviaciones justificadas. |
+| G03.03 | Flujos de caja y reinversión | Conciliar FCF normalizado MIDAS, CFO menos CapEx y FCFF económico; separar mantenimiento, crecimiento, circulante y retorno del capital. |
+| G03.04 | Financiación, continuidad y derechos | Proyectar liquidez, vencimientos, restricciones, nueva deuda y emisiones por fecha; conciliar SBC, recompras, convertibles, dilución y derechos sin doble conteo. |
+| G03.05 | Historia de mercado y divergencia | Construir series y gráficos de ventas LTM, precio, múltiplos y caja de 9.4 con fechas y denominadores homogéneos; medir divergencia y dispersión sin anticipar información. |
+| G03.06 | Método económico y múltiplo de salida | Seleccionar la ruta económica con evidencia previa al resultado; justificar comparables, anclas, ajustes, reinversión y duración. Adaptar el método al sector. |
+| G03.07 | Escenarios y efecto de la dirección | Construir Bear, Base y Bull operativos, financiables o con estrés explícito; calcular direction_effect y direction_path mediante contrafactual controlado. |
+| G03.08 | Contraste independiente de valoración | Aplicar DCF u otro contraste adecuado; conciliar fechas, flujos, caja, deuda y derechos, manteniendo visibles discrepancias materiales. |
+| G03.09 | Precio por acción, CAGR y entrada | Conciliar EV/equity y derechos; calcular precio objetivo, retorno por fechas, lectura a cinco años y entrada al 15 %; distinguir dividendos cuando correspondan. |
+| G03.10 | Trazabilidad y revisión cuantitativa independiente | Publicar datos, hipótesis, fórmulas, cálculos intermedios y unidades de todas las cifras; reproducirlos y registrar el dictamen independiente. |
+
 ### G04 · Revisión adversarial y omisiones
 
 Un revisor independiente intenta refutar la tesis: comprueba omisiones de productos, competidores, directivos, riesgos, contratos y capital; contrasta afirmaciones antiguas; busca doble conteo, mezcla de períodos, comparables sesgados y supuestos que sostengan artificialmente el resultado. Revisa expresamente las diferencias entre valoración principal y controles, la viabilidad financiera y las reservas de las puertas anteriores.
@@ -151,11 +184,41 @@ Verificar en G04 la identidad ventas × P/S ÷ acciones cuando sea aplicable, el
 
 Clasificar cada hallazgo como material pendiente, limitación explícita de seguimiento, no material con motivo o ya cubierto. Una omisión material sin resolver impide certificar completitud. La falta de datos privados que la empresa no publica no exige inventarlos: puede resolverse mediante una limitación transparente, un rango o una conclusión más restringida si el juicio resultante es defendible.
 
+#### G04 · Desglose operativo para seguimiento
+
+Este índice agrupa obligaciones ya definidas en la puerta y en las reglas transversales. No altera los criterios de decisión, la versión analítica ni la independencia del revisor.
+
+| ID | Apartado | Evidencia y criterio de trabajo |
+|---|---|---|
+| G04.01 | Omisiones y evidencia contraria | Buscar riesgos, catalizadores, productos, contratos, competidores y directivos omitidos; contrastar afirmaciones históricas, fuentes y reservas. |
+| G04.02 | Coherencia de datos y cálculos | Comprobar períodos, monedas, unidades, derechos, doble conteo y puente EV/equity; reproducir identidades económicas y cifras materiales. |
+| G04.03 | Hipótesis, mercado y múltiplos | Refutar crecimiento, márgenes, comparables, divergencias, duración y selección de múltiplos; detectar sesgos retrospectivos y supuestos orientados al precio. |
+| G04.04 | Estrés operativo y financiero | Perturbar ingresos, costes, margen y tasa en ambos sentidos; probar continuidad, liquidez, financiación y recuperación de derechos. |
+| G04.05 | Pruebas de límites y elegibilidad | Probar datos ausentes, denominadores o flujos nulos y negativos, pérdida de financiación y cambios independientes del contraste; bloquear salidas sin continuidad. |
+| G04.06 | Reproducción en motor y hoja nativa | Repetir pruebas en ambos, restaurar inputs y fórmulas y verificar que se reproduce el resultado inicial; contrastar dirección y valoración. |
+| G04.07 | Resolución de hallazgos | Clasificar material pendiente, limitación explícita, no material justificado o cubierto; corregir y volver a comprobar omisiones críticas. |
+| G04.08 | Dictamen adversarial independiente | Registrar alcance, versión, pruebas, hallazgos y reservas. Ninguna omisión material sin resolver permite certificar completitud. |
+
 ### G05 · Informe y publicación
 
 Comprobar los trece capítulos fijos y sus subepígrafes, todas las tablas con las columnas mínimas, las gráficas y su ubicación exacta conforme a Metodología, contenido sustantivo, legibilidad, fuentes, registro numérico íntegro, modelo reproducible público y equivalencia de web/PDF. Auditar todas las apariciones de cifras, incluidos gráficos y destacados, contra el registro de evidencia y cálculo. No basta verificar los tres precios objetivo.
 
 Revisar el documento renderizado completo, sus tablas, fórmulas, escalas, cortes, enlaces y advertencias. El dictamen identifica los archivos aprobados. Tras publicar con la autorización aplicable, comprobar los bytes/datos servidos y la navegación del lector. Un despliegue exitoso no sustituye esa comprobación.
+
+#### G05 · Desglose operativo para seguimiento
+
+Este índice agrupa obligaciones ya definidas en la puerta y en las reglas transversales. No altera los criterios de decisión, la versión analítica ni la independencia del revisor.
+
+| ID | Apartado | Evidencia y criterio de trabajo |
+|---|---|---|
+| G05.01 | Estructura y cobertura de la tesis | Comprobar los trece capítulos, 99 subepígrafes, tablas, gráficas y localizadores exactos mediante framework_coverage; verificar contenido sustantivo. |
+| G05.02 | Trazabilidad de cifras y referencias | Auditar todas las apariciones numéricas, incluidos destacados y gráficas, frente a datos, hipótesis, fórmulas, fuentes y registro reproducible público. |
+| G05.03 | Modelo nativo y paridad de resultados | Verificar recálculo y restauración en Google Sheets; comparar motor, official_exit, price_reconciliation, fechas, unidades y derechos con la ficha y los informes. |
+| G05.04 | Edición, identidad y legibilidad | Revisar portada, identidad institucional, tablas, fórmulas, escalas, cortes, advertencias, enlaces y lectura completa de web y PDF. |
+| G05.05 | Privacidad y archivo de entregas | Comprobar la cuenta propietaria institucional, formato nativo, permisos, denegación anónima y enlaces privados correctos; conservar versiones anteriores. |
+| G05.06 | Dictamen independiente y autorización | Identificar versión exacta, reservas y aprobación de puertas secuenciales; publicar solo tras autorización aplicable. No convertir revisión editorial en aprobación analítica. |
+| G05.07 | Verificación en producción | Contrastar los datos y archivos realmente servidos, enlaces, rutas, navegación y equivalencia de ficha, web, PDF y hoja; un despliegue verde no basta. |
+| G05.08 | Registro de cambios y seguimiento | Conservar historial, evidencias de publicación, límites y próxima revisión; reabrir puertas afectadas por resultados nuevos o errores materiales. |
 
 ## 4. Estados y revisiones
 
