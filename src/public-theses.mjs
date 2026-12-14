@@ -292,8 +292,10 @@ export function renderThesisDocumentArchive(ticker,files=[]){
   '<p>Acceso según tus permisos de Drive.'+(formatted?' Los formatos agrupados se muestran bajo el mismo registro. Los extractos PDF y las tablas derivadas se identifican en sus enlaces. '+(pending?pending+' HTML sin PDF validado.':''):'')+'</p>'+
   (formatted?formats.map(f=>'<section class="thesis-document-format"><h3>'+esc(f.label)+' <small>'+f.files.length+' archivos</small></h3>'+reportDocumentGrid(thesisDocumentGroups(ticker,f.files))+'</section>').join(""):reportDocumentGrid(groups))+'</details>';
 }
-function thesisDocumentList(ticker,files){
+function thesisDocumentList(ticker,files,standalone){
  if(!files?.length)return "Sin enlaces";
+ // A standalone report owns its live destinations. Do not build a parallel archive from historical receipts.
+ if(standalone && ticker==="HIMS")return '<a href="./reports/HIMS/index.html#report-documents" target="_blank" rel="noopener noreferrer">Ver '+files.length+' registros de HIMS ↗</a>';
  const groups=thesisDocumentGroups(ticker,files);
  const tabs=groups.map(({id,label,description},i)=>
   '<button type="button" role="tab" data-action="thesis-document-tab" id="'+id+'-tab" aria-controls="'+id+
@@ -307,7 +309,7 @@ function thesisDocumentList(ticker,files){
   esc(ticker)+'">'+tabs+'</div>'+panels+'</details>';
 }
 
-export function publicThesisTableRows(rows,records,local,selected,verifiedCloses=new Map(),officialDocuments=new Map()){
+export function publicThesisTableRows(rows,records,local,selected,verifiedCloses=new Map(),officialDocuments=new Map(),{standaloneArchives=false}={}){
  return rows.map(row=>{
   const v=thesisValues(row,records,local);
   const q=observedPrice(v,verifiedCloses);
@@ -322,7 +324,7 @@ export function publicThesisTableRows(rows,records,local,selected,verifiedCloses
    '<td class="number">'+valuationCell(v.entry,value=>money(value,v))+'</td><td class="number">'+valuationCell(v.target,value=>money(value,v))+'</td>'+
    '<td class="thesis-classification">'+esc(v.classification)+'</td><td class="thesis-brief-comment">'+esc(v.comment||"Sin comentario")+'</td>'+
    '<td><span class="thesis-earnings" title="'+esc(v.earnings||"N/D")+'">'+esc(v.earnings||"N/D")+'</span></td>'+
-   '<td class="thesis-document-cell">'+thesisDocumentList(v.ticker,officialDocuments.get(v.ticker))+'</td>'+
+   '<td class="thesis-document-cell">'+thesisDocumentList(v.ticker,officialDocuments.get(v.ticker),standaloneArchives)+'</td>'+
    '<td><a class="smallbtn" href="./index.html?view=thesis&amp;ticker='+encodeURIComponent(v.ticker)+'" target="_blank" rel="noopener noreferrer" aria-label="Abrir análisis de '+esc(v.ticker)+' en nueva pestaña">'+(v.record?"Abrir análisis":row.screen?"Ver modelo":"Ver ficha")+'</a>'+
    '<small class="smallline" title="'+esc(v.status)+'">'+esc(v.status)+'</small></td></tr>';
  }).join("");

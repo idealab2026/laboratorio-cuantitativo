@@ -771,17 +771,20 @@ def standalone_parts(root):
 import {readFileSync} from "node:fs";
 import {renderThesisDocumentArchive, verifyOfficialThesisDocuments} from "./src/public-theses.mjs";
 import {currentEdition} from "./scripts/hims_current.mjs";
+import {himsWebArchive} from "./scripts/hims_sources.mjs";
 import {renderCashReview,archive94,notice94,himsDecisions94} from "./src/thesis-cash.mjs";
 const cat=JSON.parse(readFileSync("data/public-theses.json","utf8"));
 const all=verifyOfficialThesisDocuments(cat.official_documents,new Set(cat.records.map(r=>r.ticker)),cat.official_document_types);
-const archive=renderThesisDocumentArchive("HIMS",all.get("HIMS"));
-console.log(JSON.stringify([archive,renderCashReview("HIMS",true),archive94("HIMS",archive),notice94("HIMS"),currentEdition(himsDecisions94())]));
+const files=all.get("HIMS");
+// Preserve the reviewed PDF appendix exactly. Live navigation uses publisher URLs.
+const appendix=archive94("HIMS",renderThesisDocumentArchive("HIMS",files));
+console.log(JSON.stringify([appendix,renderCashReview("HIMS",true),himsWebArchive(files),notice94("HIMS"),currentEdition(himsDecisions94())]));
 """
     docs, delta, screen, notice, decisions = json.loads(subprocess.run(["node","--input-type=module","-e",js],cwd=root,
                                            capture_output=True,text=True,check=True).stdout)
     if not docs or not delta:
         raise ValueError("Missing HIMS archive or cash analysis")
-    return screen, delta, screen, notice, decisions
+    return docs, delta, screen, notice, decisions
 
 
 def standalone_html(root, markup, printing=False):
@@ -872,9 +875,13 @@ def standalone_html(root, markup, printing=False):
         result = markup.replace(end, end.replace('<script>',appendix+'<script>'))
         result = result.replace(anchor,anchor+delta)
         return re.sub(r'<details(?=[ >])','<details open',result)
-    docs = screen
-    result = markup.replace('</header>','</header>'+docs).replace(anchor,anchor+delta)
-    if result.replace(docs,'',1).replace(delta,'',1)!=markup:
+    # The cover opens the live catalogue. Its original 12.1 destination remains inside the panel.
+    legacy = '<a href="#sub-12-1">Documentación oficial</a>'
+    live = '<a href="#report-documents">Documentación oficial</a>'
+    if markup.count(legacy) != 1:
+        raise ValueError("Unexpected HIMS cover link")
+    result = markup.replace(legacy, live).replace('</header>','</header>'+screen).replace(anchor,anchor+delta)
+    if result.replace(screen,'',1).replace(delta,'',1).replace(live,legacy,1)!=markup:
         raise ValueError("Analytical supplement changed the sealed HIMS article")
     return result
 

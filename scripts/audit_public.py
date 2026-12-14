@@ -169,7 +169,8 @@ REPOSITORY |= {
 issues = []
 from audit_hims_complete_release import assets as hims_assets, INDEX as HIMS_INDEX
 
-REPOSITORY |= {"scripts/audit_hims_complete_release.py", "scripts/hims_current.mjs"}
+REPOSITORY |= {"scripts/audit_hims_complete_release.py", "scripts/hims_current.mjs",
+               "scripts/hims_sources.mjs", "scripts/hims_originals.json"}
 if (ROOT / HIMS_INDEX).is_file():
     try:
         index, package_paths = hims_assets(ROOT)

@@ -854,3 +854,41 @@ test("Five-period worksheet comparison uses the thesis price and leaves dated re
  }
  assert.ok(Math.abs(valuationExample().cagr5-16.574543963001155)<1e-9);
 });
+
+test("HIMS · enlaces de origen por identidad, sin reactivar las copias históricas de Drive",async()=>{
+ const {verifyOfficialThesisDocuments,publicThesisTableRows}=await import("../src/public-theses.mjs");
+ const {himsWebArchive,himsDestinations}=await import("../scripts/hims_sources.mjs");
+ const docs=verifyOfficialThesisDocuments(theses.official_documents,allowed,theses.official_document_types);
+ const files=docs.get("HIMS"),html=himsWebArchive(files);
+ const urls=JSON.parse(readFileSync(new URL("../scripts/hims_originals.json",import.meta.url),"utf8"));
+ const destinations=himsDestinations([...files].reverse());
+ assert.equal(destinations.length,277);
+ assert.equal((html.match(/<li>/g)||[]).length,files.length);
+ assert.equal(new Set(destinations.map(r=>r.href)).size,files.length);
+ assert.equal(destinations.filter(r=>r.submission).length,2);
+ assert.equal(destinations.filter(r=>r.group==="presentation"&&r.kind==="PDF").length,22);
+ assert.equal(destinations.filter(r=>r.group==="earnings"&&r.kind==="PDF").length,17);
+ const calls=destinations.filter(r=>r.group==="transcript");
+ assert.equal(calls.length,24);
+ assert.ok(calls.every(r=>r.kind==="PDF"&&html.includes('href="'+r.href+'"')));
+ const name="FY2026 Q3 EARNINGS CALL TRANSCRIPT";
+ const official="https://s27.q4cdn.com/787306631/files/doc_financials/2026/q3/2026_Q3_Earnings_Transcript-docx.pdf";
+ assert.equal(calls.find(r=>r.title===name).href,official);
+ assert.equal(html.split('href="'+official+'"').length-1,2);
+ assert.doesNotMatch(html,/drive\.google\.com|1FhC1saHu-GwboAKWsPvXvhOfmZCEUbDc/);
+ assert.match(html,/Fuentes de la valoración[\s\S]+Archivo por tipo de documento[\s\S]+id="hims-transcript"/);
+ for(const bad of ["https://drive.google.com/path","https://www.sec.gov.example.org/x","https://s27.q4cdn.com/787306631/foo.html",calls[1].href]){
+  assert.throws(()=>himsDestinations(files,{...urls,[name]:bad}));
+ }
+ const missing={...urls};delete missing[name];
+ assert.throws(()=>himsDestinations(files,missing));
+ const record=new Map(theses.records.map(r=>[r.ticker,r]));
+ for(const [ticker,issuer] of record){
+  const args=[[{issuer,screen:null}],record,new Map(),null,new Map(),docs];
+  const table=publicThesisTableRows(...args,{standaloneArchives:true});
+  if(ticker==="HIMS"){
+   assert.match(table,/reports\/HIMS\/index.html#report-documents/);
+   assert.doesNotMatch(table,/1FhC1saHu-GwboAKWsPvXvhOfmZCEUbDc/);
+  }else assert.equal(table,publicThesisTableRows(...args),ticker);
+ }
+});
