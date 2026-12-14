@@ -60,6 +60,27 @@ Comprobar identidad y corpus suficiente para el negocio analizado: historia anua
 
 Todo dato publicado tendrá una fuente localizable. Registrar denominación, período, unidad, página, tabla o sección, URL pública y fecha de acceso; conservar hash cuando se archive una copia. Para una serie calculada, conservar además transformación y observaciones de partida. La falta de un documento crítico impide cerrar la puerta; una ausencia no crítica se documenta con su efecto.
 
+#### G01 · Desglose operativo para seguimiento
+
+Los doce apartados concretan la ejecución documental y el seguimiento por empresa; no constituyen nuevas puertas ni sustituyen el criterio de materialidad y el dictamen independiente.
+
+| ID | Apartado | Evidencia y criterio de trabajo |
+|---|---|---|
+| G01.01 | Identificación y perímetro | Fijar emisor, ticker, mercado, clase de acción, moneda, cierre fiscal, fecha de corte, último período, año base, horizonte y referencia bursátil fechada o su laguna explícita. |
+| G01.02 | Recuperación de tesis anteriores | Inventariar tesis, modelos y originales previos; registrar afirmaciones conservadas, corregidas, invalidadas o pendientes de verificar. No heredar automáticamente conclusiones. |
+| G01.03 | Informes anuales (10-K) | Localizar, archivar y revisar los informes anuales y sus enmiendas materiales; cubrir hasta cinco ejercicios cuando estén disponibles y justificar las lagunas. |
+| G01.04 | Informes trimestrales (10-Q) | Localizar, archivar y revisar los trimestres pertinentes, incluido el último publicado; conciliar períodos, definiciones y posibles reexpresiones. |
+| G01.05 | Comunicados de resultados (8-K) | Recuperar comunicaciones de resultados y anexos materiales; contrastar estados, cifras, fechas y previsiones con los informes oficiales. |
+| G01.06 | Presentaciones a inversores | Recopilar presentaciones de resultados, estrategia y acontecimientos materiales; identificar su fecha, versión, diapositivas y afirmaciones relevantes. |
+| G01.07 | Transcripciones de resultados y Q&A | Recuperar llamadas relevantes, incluidas preguntas y respuestas; identificar procedencia y contrastar con el audio oficial cuando sea necesario. Registrar ausencias y alcance. |
+| G01.08 | Guidance y cumplimiento histórico | Registrar metas iniciales, revisadas, vigentes y vencidas, y resultados comparables por período, unidad y perímetro; cuantificar desviaciones y dejar constancia de las limitaciones. |
+| G01.09 | Gobierno corporativo y directivos | Recopilar proxies, información de cargos, trayectoria, propiedad, derechos de voto, remuneración e incentivos. La evaluación cualitativa se desarrolla en G02. |
+| G01.10 | Estructura de capital y financiación | Reunir documentación de caja, deuda, vencimientos, ampliaciones, recompras, preferentes, convertibles, opciones y otros derechos; conciliar sus fechas y perímetros. |
+| G01.11 | Adquisiciones, contratos y hechos relevantes | Recuperar acuerdos, documentación regulatoria, contratos y acontecimientos materiales, incluidas novedades hasta la fecha de corte; distinguir anuncios, condiciones y hechos consumados. |
+| G01.12 | Auditoría documental independiente | Verificar suficiencia, materialidad, cobertura y trazabilidad del corpus; resolver omisiones críticas y registrar reservas delimitadas y dictamen independiente vinculado a la versión exacta. |
+
+Distinguir documentación localizada, archivada, revisada y ratificada. La cobertura se evalúa por relevancia y períodos, sin duplicar documentos. No convertir la proporción de apartados avanzados en un porcentaje de completitud certificado. La ausencia crítica impide el cierre; las reservas no críticas deben quedar delimitadas y sometidas a revisión independiente. El análisis económico y cualitativo de la evidencia se desarrolla en G02 y G03 según corresponda.
+
 ### G02 · Negocio, equipo directivo y competencia
 
 Explicar clientes, productos, cobro, recurrencia, segmentos, geografías, precios y volúmenes, adquisición de clientes y uso de capital, distinguiendo lo divulgado de lo inferido. Cada motor material debe conectar una causa observable con ingresos, márgenes, reinversión, financiación o valor por acción.
