@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "attempted_at_utc": "2026-12-13T12:56:37.234898+00:00",
+  "attempted_at_utc": "2026-12-14T23:00:26.886730+00:00",
   "promoted": true,
   "reason": "non_regressing_candidate",
   "candidate_manifest_count": 310,
@@ -17,7 +17,6 @@
       "timed_out": false,
       "messages": [
         "WARNING: [youtube] No supported JavaScript runtime could be found. Only deno is enabled by default; to use another runtime add  --js-runtimes RUNTIME[:PATH]  to your command/config. YouTube extraction without a JS runtime has been deprecated, and some formats may be missing. See  <url>  for details on installing one",
-        "WARNING: [youtube] NjMXlb6pPDc: Unable to download API page: HTTP Error 403: Forbidden (caused by <HTTPError 403: Forbidden>)",
         "WARNING: [youtube] No title found in player responses; falling back to title from initial data. Other metadata may also be missing",
         "ERROR: [youtube] NjMXlb6pPDc: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  <url>  for how to manually pass cookies. Also see  <url>  for tips on effectively exporting YouTube cookies"
       ]
