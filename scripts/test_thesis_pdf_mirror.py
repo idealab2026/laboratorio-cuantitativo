@@ -105,7 +105,10 @@ class WebMirrorTests(unittest.TestCase):
             self.assertEqual(markup.count(marker),1,table)
             fragment = markup.split(marker,1)[1].split("</table>",1)[0]
             text = financial_text(html.unescape(re.sub(r"<[^>]+>", "",fragment)))
-            self.assertTrue(text and any(text in page for page in numbers),table)
+            first = [i+1 for i, page in enumerate(numbers) if text[:48] in page]
+            last = [i+1 for i, page in enumerate(numbers) if text[-48:] in page]
+            self.assertTrue(text and any(text in page for page in numbers),
+                            f"{table}: complete table required on a single page, start {first}, end {last}")
         # Select non-final lines of the same prose paragraph in both
         # columns. The gutter and outer margins are defined on A4 in mm.
         def compact(value):

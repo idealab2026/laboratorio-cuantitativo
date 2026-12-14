@@ -219,7 +219,11 @@
  .m94-appendix .hs li {break-inside:avoid;margin:0 0 1.8mm;line-height:1.28;font-size:8pt}
  .m94-appendix .hs li span {font-weight:700;margin-right:1.3mm;color:#76561b}
  .m94-appendix .hs a {overflow-wrap:anywhere}
- .m94 .m94-scroll:has(#table-direction_verdict),.m94 .m94-scroll #table-direction_verdict,.m94 .m94-scroll #table-price_reconciliation{break-inside:avoid-page!important}
+ .m94 .m94-scroll:has(> :is(#table-direction_verdict,#table-direction_effect,#table-official_exit,#table-price_reconciliation)),
+ .m94 .m94-scroll :is(#table-direction_verdict,#table-direction_effect,#table-official_exit,#table-price_reconciliation){
+  page-break-inside:avoid!important;break-inside:avoid-page!important
+ }
+ .m94 .m94-scroll #table-direction_effect thead th{hyphens:none;white-space:nowrap!important}
  #table-direction_verdict th,#table-direction_verdict td,#table-price_reconciliation th,#table-price_reconciliation td {white-space:normal;overflow-wrap:normal;word-break:normal;text-align:left}
  #table-direction_verdict :is(td,th):first-child {width:15%}
  #table-direction_verdict :is(td,th):nth-child(2) {width:21%}
