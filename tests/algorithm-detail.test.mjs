@@ -451,13 +451,15 @@ test("MIDAS header replaces corporate links and retires the catalogue view",()=>
    "Historic bookmarks should resolve to the main competition");
  assert.ok(css.includes(".midas-topbar .midas-header-menu"));
 });
-test("Integrated monitoring preserves the real audit selector and SAME trade table as each algorithm",()=>{
+test("Integrated monitoring defaults to the consolidated chronological register and retains the audited lot renderer",()=>{
  const site=readFileSync(new URL("../src/site.mjs",import.meta.url),"utf8");
  for(const text of [
    "function monitoring(){",'data-action="monitoring-tab"',"monitoring-panel-summary",
    "monitoring-panel-operations","monitoring-algorithm",
-   "renderTradeLotsTable(audit.tracks[chosen],state.monitoringSort,state.monitoringDesc)",
-   "renderTradeLotsTable(state.operationsAudit.tracks[el.value],state.monitoringSort,state.monitoringDesc)",
+   "renderGlobalTradeLotsTable(audit.tracks,options,chosen,state.monitoringSort,state.monitoringDesc)",
+   'monitoringStrategy:"",monitoringSort:"date",monitoringDesc:false',
+   "Todos los algoritmos",
+   "state.monitoringStrategy=el.value;",
    "state.monitoringTab","state.monitoringStrategy","state.monitoringSort","state.monitoringDesc",
    "summarizeOperationsAudit(audit)","Última sesión de trading paper",
    "Algoritmos propuestos","Algoritmos productivos","Algoritmos con operaciones paper",
@@ -466,6 +468,51 @@ test("Integrated monitoring preserves the real audit selector and SAME trade tab
  const audit=readFileSync(new URL("../src/operations-audit.mjs",import.meta.url),"utf8");
  assert.ok(audit.includes("export function renderTradeLotsTable"));
  assert.ok(audit.includes("renderTradeLotsTable(track,view.sort"));
+ assert.ok(audit.includes("return renderLotTable(sortOperationLots(buildOperationLots(track)"));
+ assert.ok(audit.includes("return renderLotTable(lots,key,descending,true)"));
+ const css=readFileSync(new URL("../styles.css",import.meta.url),"utf8");
+ assert.match(css,/#monitoring-trade-table \.global-lot-scroll\{[^}]*max-height:none;overflow:visible/);
+ assert.match(css,/#monitoring-trade-table \.global-lot-table thead th\{position:sticky;top:/);
+ assert.ok(!css.includes("#monitoring-trade-table .audit-lot-scroll{max-height:70vh}"));
+});
+test("Global operation lots preserve all per-algorithm evidence, currency, dates and optional filtering",async()=>{
+ const {globalOperationLots,renderGlobalTradeLotsTable,renderTradeLotsTable}=await import("../src/operations-audit.mjs");
+ const {buildOperationLots}=await import("../src/operation-lots.mjs");
+ const tracks={
+  "IL-039":{currency:"USD",sessions:[
+   {date:"2026-12-01",actions:[{ticker:"AAA",side:"buy",price:10,quantity:3,fee:0}]},
+   {date:"2026-12-04",actions:[{ticker:"AAA",side:"sell",price:12,quantity:1,fee:0}]}
+  ],prices:{AAA:[{date:"2026-12-11",price:14}]}},
+  "IL-002":{currency:"EUR",sessions:[
+   {date:"2026-11-02",actions:[{ticker:"AAA",side:"buy",price:50,quantity:2,fee:0}]},
+   {date:"2026-11-09",actions:[{ticker:"AAA",side:"sell",price:55,quantity:2,fee:0}]},
+   {date:"2026-12-02",actions:[{ticker:"BBB",side:"hold",price:20,quantity:1}]}
+  ],prices:{}},
+  "IL-003":{currency:"USD",sessions:[{date:"2026-12-02",actions:[{ticker:"CCC",side:"sell",price:20,quantity:1,fee:0}]}],prices:{}},
+  "IL-004":{currency:"USD",sessions:[],prices:{}}
+ };
+ const algorithms=[{id:"IL-039",name:"Buy The Dip"},{id:"IL-002",name:"European test"},{id:"IL-003",name:"Unmatched sale"},{id:"IL-004",name:"No activity"}];
+ const rows=globalOperationLots(tracks,algorithms);
+ assert.deepEqual(rows.map(l=>[l.algorithm,l.buyDate||l.saleDate]),[["IL-002","2026-11-02"],["IL-039","2026-12-01"],["IL-003","2026-12-02"]]);
+ assert.deepEqual(rows.map(l=>l.currency),["EUR","USD","USD"]);
+ for(const a of algorithms){
+  const actual=rows.filter(l=>l.algorithm===a.id).map(({algorithm,algorithmName,currency,...lot})=>lot);
+  assert.deepEqual(actual,buildOperationLots(tracks[a.id]));
+ }
+ assert.deepEqual(globalOperationLots(tracks,algorithms,"","date",true).map(l=>l.algorithm),["IL-003","IL-039","IL-002"]);
+ assert.deepEqual(globalOperationLots(tracks,algorithms,"IL-039").map(l=>l.algorithm),["IL-039"]);
+ assert.equal(globalOperationLots(tracks,algorithms,"IL-004").length,0);
+ const table=renderGlobalTradeLotsTable(tracks,algorithms);
+ assert.equal((table.match(/<tbody>/g)||[]).length,1,"Single combined table");
+ assert.match(table,/<thead><tr><th[^>]*><button[^>]*data-value="algorithm"/);
+ assert.match(table,/aria-sort="ascending"><button[^>]*data-value="date"/);
+ assert.equal((table.match(/class="global-lot-algorithm"/g)||[]).length,3);
+ assert.ok(table.indexOf("2026-11-02")<table.indexOf("2026-12-01"));
+ for(const currency of ["EUR","USD"])assert.ok(table.includes(" "+currency));
+ assert.ok(table.includes("1 algoritmos sin lotes documentados"));
+ const selected=renderGlobalTradeLotsTable(tracks,algorithms,"IL-039");
+ assert.ok(!selected.includes("European test"));
+ assert.ok(!renderTradeLotsTable(tracks["IL-039"]).includes("global-lot-algorithm"));
 });
 test("Historical execution KPIs do not mistake holds, NAV-only or mergers for a productive algorithm",async()=>{
  const {summarizeOperationsAudit,renderTradeLotsTable}=await import("../src/operations-audit.mjs");
