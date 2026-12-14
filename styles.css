@@ -1662,6 +1662,10 @@ body:has(#app.method-reader) main.shell{max-width:none;padding-inline:clamp(14px
 .method-reader-index a{display:block;flex:1;min-width:0;font:650 13px/1.4 system-ui,sans-serif;color:#193859;text-decoration:none;padding:6px;overflow-wrap:anywhere}
 .method-reader-children{border-left:1px solid #ccd8e5;margin:0 0 5px 13px;padding-left:9px}
 .method-reader-children a{font-weight:450;color:#395775;padding-left:12px}
+.method-reader-children>.method-reader-group{border-top:0;padding-block:2px}
+.method-reader-children>.method-reader-group>.method-reader-row>a{font-weight:650;padding-left:3px;color:#193859}
+.method-reader-children .method-reader-row{gap:2px}
+.method-reader-children .method-reader-row button{width:20px;font-size:19px}
 .method-reader-index a:hover,.method-reader-index button:hover{background:#e5edf5;border-radius:4px}
 .method-reader-index a[aria-current=location]{background:#e0ebf5;color:#092749;font-weight:700;box-shadow:inset 3px 0 #a47d35}
 .method-reader-index :focus-visible,.method-reader-toggle:focus-visible{outline:2px solid #30768d;outline-offset:2px}
