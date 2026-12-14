@@ -1808,3 +1808,17 @@ body:has(#app.method-reader) main.shell{max-width:none;padding-inline:clamp(14px
 .thesis-section-tabs{margin:12px 0 6px;flex-wrap:wrap}
 .thesis-section-tabs .outline-btn{min-height:32px;padding:6px 12px}
 #app.method-reader>.thesis-section-tabs{grid-column:1/-1;margin-bottom:0}
+
+
+/* Bidirectional methodology responsibilities, separate from issuer progress. */
+.method-relations{margin:9px 0 3px;padding:7px 0 2px;border-top:1px solid var(--line,#e0e7ee);font:500 .75rem/1.45 system-ui,sans-serif;color:#526980}
+.method-relation-line{display:flex;flex-direction:column;gap:3px;margin:0 0 6px;min-width:0}
+.method-relation-line>strong{font-weight:750;color:#214866}
+.method-relation-links{display:flex;flex-wrap:wrap;gap:3px 8px;align-items:baseline;min-width:0}
+.method-relation-links a{color:#235e89;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+.method-relation-links a:focus-visible,.method-relation-details summary:focus-visible{outline:2px solid #235e89;outline-offset:2px}
+.method-relation-note{color:#526980;font-style:italic;margin-bottom:5px}
+.method-relation-details{margin:4px 0 0;min-width:0}
+.method-relation-details summary{cursor:pointer;color:#526980;font-weight:650;margin-bottom:4px}
+#method-thesis-framework .method-relations{margin:4px 0 6px;padding:5px 0 0}
+#method-thesis-framework .framework-market-outline .method-relations{font-size:.72rem}
