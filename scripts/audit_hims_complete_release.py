@@ -181,9 +181,14 @@ def delivery(root, dist, catalogue, index):
     downloads = download_inventory(root)
     records = {row["ticker"] for row in catalogue["records"]}
     full = {row["ticker"] for row in json_file(dist / "data/thesis-reports.json")["reports"]}
-    require(set(downloads) == records, "Missing or unexpected Drive receipts")
+    pending_documentary = {"RKLB", "DUOL"}
+    require(pending_documentary <= records, "Missing pending documentary issuers")
+    require(all(row.get("recordedPrice") is None and row.get("baseCagr") is None
+                for row in catalogue["records"] if row["ticker"] in pending_documentary),
+            "Pending documentary issuer has an unreviewed price or valuation")
+    require(set(downloads) == records - pending_documentary, "Missing or unexpected Drive receipts")
     seen = set()
-    for symbol in records:
+    for symbol in downloads:
         expected = {"pdf", "xlsx"} if symbol in full else {"pdf"}
         require(set(downloads[symbol]) == expected, "Incomplete delivery for " + symbol)
         for receipt in downloads[symbol].values():
