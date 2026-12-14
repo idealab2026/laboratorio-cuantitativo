@@ -1,29 +1,29 @@
 {
-  "checked_at_utc": "2026-12-14T14:34:31.861313Z",
+  "checked_at_utc": "2026-12-14T14:39:15.085065Z",
   "gs_lanes": {
     "GS-01": {
       "fills": 12,
-      "status": "settled_native_paper"
+      "status": "already_settled"
     },
     "GS-02": {
       "fills": 17,
-      "status": "settled_native_paper"
+      "status": "already_settled"
     },
     "GS-03": {
       "fills": 12,
-      "status": "settled_native_paper"
+      "status": "already_settled"
     },
     "GS-04": {
       "fills": 2,
-      "status": "settled_native_paper"
+      "status": "already_settled"
     },
     "GS-05": {
       "fills": 12,
-      "status": "settled_native_paper"
+      "status": "already_settled"
     },
     "GS-SPY": {
       "fills": 1,
-      "status": "settled_native_paper"
+      "status": "already_settled"
     }
   },
   "lock_sha256": "2c9f17d8123b6bbdf33296d42c6a983331eacf4dac3077facb5c29baa599c233",
@@ -35,16 +35,13 @@
   "quote_budget": {
     "hard_symbol_limit": 250,
     "missing_symbols": [
-      "DRI",
-      "ERIE",
-      "ESS",
-      "MTD"
+      "ERIE"
     ],
-    "observed_symbols": 125,
+    "observed_symbols": 49,
     "omitted_algorithm_lanes": {},
-    "requested_symbols": 129
+    "requested_symbols": 50
   },
-  "run_id": 49295211317,
+  "run_id": 49311160099,
   "schema": "midas.operational_clock.v1",
   "session": "2026-12-14",
   "settlement": "native_forward_010_through_027_037_through_044",
@@ -164,7 +161,7 @@
           "recorded_at_utc": "2026-12-14T14:34:31.861313Z"
         }
       ],
-      "native_settlement": "settled_native_paper",
+      "native_settlement": "already_settled",
       "observed": 4,
       "opening_quote_isolation": {
         "checked_at_utc": "2026-12-14T14:34:31.861313Z",
@@ -288,7 +285,7 @@
           "recorded_at_utc": "2026-12-14T14:34:31.861313Z"
         }
       ],
-      "native_settlement": "settled_native_paper",
+      "native_settlement": "already_settled",
       "observed": 3,
       "opening_quote_isolation": {
         "checked_at_utc": "2026-12-14T14:34:31.861313Z",
@@ -398,7 +395,7 @@
         "signal_date": "2026-12-11",
         "source_commit": "8f0e0d90d850b510eccc1afeff8d524398601363"
       },
-      "native_settlement": "settled_native_paper",
+      "native_settlement": "already_settled",
       "observed": 1,
       "orders": [
         {
@@ -448,7 +445,7 @@
         "signal_date": "2026-12-11",
         "source_commit": "8f0e0d90d850b510eccc1afeff8d524398601363"
       },
-      "native_settlement": "settled_native_paper",
+      "native_settlement": "already_settled",
       "observed": 1,
       "orders": [
         {
@@ -601,7 +598,7 @@
         "signal_date": "2026-12-11",
         "source_commit": "8f0e0d90d850b510eccc1afeff8d524398601363"
       },
-      "native_settlement": "settled_native_paper",
+      "native_settlement": "already_settled",
       "observed": 10,
       "orders": [
         {
@@ -858,7 +855,7 @@
         "signal_date": "2026-12-11",
         "source_commit": "8f0e0d90d850b510eccc1afeff8d524398601363"
       },
-      "native_settlement": "settled_native_paper",
+      "native_settlement": "already_settled",
       "observed": 10,
       "orders": [
         {
@@ -1115,7 +1112,7 @@
         "signal_date": "2026-12-11",
         "source_commit": "8f0e0d90d850b510eccc1afeff8d524398601363"
       },
-      "native_settlement": "settled_native_paper",
+      "native_settlement": "already_settled",
       "observed": 10,
       "orders": [
         {
@@ -1372,7 +1369,7 @@
         "signal_date": "2026-12-11",
         "source_commit": "8f0e0d90d850b510eccc1afeff8d524398601363"
       },
-      "native_settlement": "settled_native_paper",
+      "native_settlement": "already_settled",
       "observed": 10,
       "orders": [
         {
@@ -1629,7 +1626,7 @@
         "signal_date": "2026-12-11",
         "source_commit": "8f0e0d90d850b510eccc1afeff8d524398601363"
       },
-      "native_settlement": "settled_native_paper",
+      "native_settlement": "already_settled",
       "observed": 10,
       "orders": [
         {
