@@ -322,6 +322,12 @@ try:
     for entry in provisional_doc["reports"]:
         symbol=entry.get("ticker",""); row=rows.get(symbol); body=entry.get("source_text")
         fields=("bearTarget","baseTarget","bullTarget","bearCagr","baseCagr","bullCagr","priceFor15")
+        if entry.get("format") == "epigraph_progress_v1":
+            from audit_thesis_standard import validate_epigraph_progress
+            if not row or symbol in canonical or symbol in seen: raise ValueError("Unsafe progressive identity")
+            validate_epigraph_progress(entry,row)
+            seen.add(symbol)
+            continue
         if not row or symbol in canonical or symbol in seen or entry.get("publication_gate")!="pending" or entry.get("gate_status")!="2/5" or "PROVISIONAL" not in row.get("thesisStatus","") or any(row.get(k) is not None for k in fields) or not isinstance(body,str) or not 500<=len(body)<=20000 or re.search(r"https?://|personal_[a-z0-9_]+|[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}",json.dumps(entry),re.I): raise ValueError("Unsafe report")
         seen.add(symbol)
 except (OSError,ValueError,TypeError,AttributeError,KeyError):
