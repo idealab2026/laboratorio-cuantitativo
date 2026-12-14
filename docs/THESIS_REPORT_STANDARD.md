@@ -654,3 +654,122 @@ Dentro de 9.4, conservar los 99 epígrafes canónicos (los siguientes son subdiv
 Usar los SVG originales dorado/azul marino de HIMS como referencia de estilo y mantener una paleta semántica homogénea: ventas doradas, cotización azul marino, series de caja o clientes diferenciadas, líneas secundarias discontinuas, ejes y unidades explícitos, fechas comunes, N/M sin unir huecos. No modificar datos ni escalas por razones decorativas. Las tablas de síntesis no sustituyen los registros ni cambian el mínimo de familias del marco.
 
 La primera aplicación de este orden es una capa editorial web de HIMS 9.4.5, sin cambiar su motor, precio, actas ni Google Sheets. La síntesis se deriva de las cifras vigentes, no recibe una nueva aprobación independiente por este cambio de presentación. El PDF privado de 214 páginas conserva la maquetación revisada; identificar esta diferencia y llevar el orden a las nuevas entregas web/PDF cuando corresponda su revisión y regeneración autorizada. Las otras tesis conservan resultados y documentos.
+
+## Correspondencia bidireccional entre puertas y epígrafes
+
+Mapa operativo de responsabilidades (47 pasos, 99 epígrafes y siete subdivisiones de 9.4, sin añadir capítulos). Cada epígrafe tiene un único paso de creación. Los pasos de complemento completan o actualizan su contenido; los de evidencia suministran datos o fuentes; los de revisión comprueban o refutan, no crean por defecto. Cuando un mismo paso tiene varias funciones sobre un epígrafe se registra la más directa en el orden creación, complemento, evidencia y revisión. Las revisiones globales incluyen los 99 epígrafes y las siete subdivisiones. Esta asignación no modifica los criterios de ratificación ni acredita el progreso de ningún emisor. En cada investigación se documentan el contenido y la evidencia en el epígrafe correspondiente y se conserva la distinción entre avance de redacción y aprobación de puertas.
+
+La fuente de la correspondencia es `METHOD_EPIGRAPH_PLAN` en `src/site.mjs`; las dos vistas de Metodología y las tablas de referencia se derivan de ella. Los enlaces de la web permiten saltar del paso al epígrafe y viceversa. No se asigna una segunda creación por una revisión o por una actualización.
+
+Vista por epígrafe. Véase la vista por paso en `THESIS_RESEARCH_PROTOCOL.md`. Las subdivisiones 9.4.1–9.4.7 no incrementan el recuento oficial de 99.
+
+<!-- BEGIN METHOD_EPIGRAPH_BY_NUMBER -->
+| Epígrafe | Se crea en | Se completa en | Evidencia de | Revisión en |
+|---|---|---|---|---|
+| 1.1 · Descripción breve de la empresa | G02.01 | — | G01.01, G01.03 | G02.09, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 1.2 · Principales magnitudes financieras | G02.05 | G03.01, G03.05, G03.09 | G01.01, G01.03, G01.04, G01.05 | G02.09, G03.10, G04.02, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 1.3 · Precio, valoración y rentabilidad esperada | G03.09 | — | — | G03.10, G04.02, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 1.4 · Conclusión preliminar | G02.08 | G03.09, G05.06 | — | G02.09, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.07 |
+| 2.1 · Diagrama Sankey del modelo de negocio | G02.01 | — | G01.06 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 2.2 · Historia y evolución de la compañía | G02.01 | — | G01.02, G01.03, G01.06, G01.11 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 2.3 · Productos y servicios | G02.01 | — | G01.03, G01.06, G01.07 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 2.4 · Segmentos de actividad y distribución geográfica | G02.01 | G02.05 | G01.03, G01.04, G01.06 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 2.5 · Business Model Canvas | G02.01 | — | G01.06 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 2.6 · Canvas — Alianzas y socios clave | G02.01 | — | G01.06 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 2.7 · Canvas — Segmentos de clientes | G02.01 | — | G01.06 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 2.8 · Canvas — Propuesta de valor | G02.01 | — | G01.06 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 2.9 · Canvas — Canales | G02.01 | — | G01.06 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 2.10 · Canvas — Relaciones con los clientes | G02.01 | — | G01.06 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 2.11 · Canvas — Fuentes de ingresos | G02.01 | — | G01.06 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 2.12 · Canvas — Recursos clave | G02.01 | — | G01.06 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 2.13 · Canvas — Actividades clave | G02.01 | — | G01.06 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 2.14 · Canvas — Estructura de costes | G02.01 | — | G01.06 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 2.15 · Misión, visión y valores | G02.01 | — | G01.06 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 3.1 · PESTEL — entorno político | G02.02 | — | — | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 3.2 · PESTEL — entorno económico | G02.02 | — | — | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 3.3 · PESTEL — entorno sociocultural | G02.02 | — | — | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 3.4 · PESTEL — entorno tecnológico | G02.02 | — | — | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 3.5 · PESTEL — entorno ecológico | G02.02 | — | — | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 3.6 · PESTEL — entorno legal | G02.02 | — | — | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 3.7 · Tamaño de mercado: TAM, SAM y SOM | G02.02 | — | — | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 3.8 · Evolución y perspectivas del sector | G02.02 | — | — | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 3.9 · Porter — rivalidad entre competidores | G02.02 | G02.03 | — | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 3.10 · Porter — poder de negociación de los clientes | G02.02 | G02.03 | — | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 3.11 · Porter — amenaza de nuevos competidores | G02.02 | G02.03 | — | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 3.12 · Porter — amenaza de productos sustitutivos | G02.02 | G02.03 | — | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 3.13 · Porter — poder de negociación de los proveedores | G02.02 | G02.03 | — | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 3.14 · Análisis individualizado de competidores | G02.03 | G03.05 | G02.02 | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 3.15 · Cuotas de mercado y posicionamiento competitivo | G02.03 | — | G02.02 | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 4.1 · Capacidades comerciales | G02.04 | — | G01.03, G02.01 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 4.2 · Capacidades técnicas y productivas | G02.04 | — | G01.03, G01.06, G02.01 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 4.3 · Capacidad de innovación e I+D | G02.04 | — | G01.03, G01.06 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 4.4 · Recursos humanos y organizativos | G02.04 | G02.06 | G01.03, G01.09 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 4.5 · Ventajas competitivas (MOAT) | G02.04 | — | G02.02, G02.03 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 4.6 · Escalabilidad y poder de fijación de precios | G02.04 | G02.05 | G02.01, G02.03 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 4.7 · Análisis VRIO | G02.04 | — | — | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 5.1 · Diagrama Sankey de la cuenta de resultados | G02.05 | — | G01.03, G01.04 | G02.09, G03.10, G04.01, G04.02, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 5.2 · Evolución histórica de ingresos y beneficios | G02.05 | — | G01.03, G01.04, G01.05 | G02.09, G03.10, G04.01, G04.02, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 5.3 · Estructura de costes y márgenes | G02.05 | — | G01.03, G01.04, G01.05 | G02.09, G03.10, G04.01, G04.02, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 5.4 · Generación de flujo de caja libre | G02.05 | G03.03 | G01.03, G01.04, G01.05 | G02.09, G03.10, G04.01, G04.02, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 5.5 · Balance y endeudamiento | G02.05 | G03.04 | G01.03, G01.04, G01.10 | G02.09, G03.10, G04.01, G04.02, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 5.6 · ROIC y tasa de reinversión | G02.05 | G02.07, G03.03 | G01.03, G01.04 | G02.09, G03.10, G04.01, G04.02, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 5.7 · Capital circulante | G02.05 | G03.03 | G01.03, G01.04 | G02.09, G03.10, G04.01, G04.02, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 5.8 · Dilución y evolución del beneficio por acción | G02.05 | G03.04 | G01.03, G01.04, G01.10 | G02.09, G03.10, G04.01, G04.02, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 5.9 · Banderas rojas contables | G02.05 | — | G01.03, G01.04 | G02.09, G03.10, G04.01, G04.02, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 6.1 · Análisis individual de los principales directivos | G02.06 | — | G01.09 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 6.2 · Comparación de equipos directivos con competidores | G02.03 | G02.06 | — | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 6.3 · Trayectoria profesional y reputación | G02.06 | — | G01.09 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 6.4 · Remuneración e incentivos | G02.06 | — | G01.09 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 6.5 · Skin in the game y estructura accionarial | G02.06 | — | G01.09 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 6.6 · Cumplimiento histórico de objetivos y guidance | G02.07 | — | G01.03, G01.04, G01.05, G01.06, G01.07, G01.08, G02.06 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 6.7 · Política de asignación de capital | G02.07 | — | G01.10, G01.11, G02.05, G02.06 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 7.1 · Debilidades | G02.08 | — | G02.04 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 7.2 · Amenazas | G02.08 | — | G02.02, G02.03 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 7.3 · Fortalezas | G02.08 | — | G02.04 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 7.4 · Oportunidades | G02.08 | — | G02.02, G02.03 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 7.5 · Matriz DAFO | G02.08 | — | — | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 7.6 · Matriz CAME — corregir, afrontar, mantener y explotar | G02.08 | — | — | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 7.7 · Estrategia empresarial y objetivos | G02.07 | G02.08 | G01.06, G01.07, G01.08, G01.11 | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 7.8 · Evaluación crítica de la estrategia de la dirección | G02.07 | G02.08 | G01.07, G01.08, G02.06 | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 8.1 · Motores de crecimiento | G02.08 | — | G01.06, G02.01, G02.02, G02.04 | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 8.2 · Crecimiento orgánico e inorgánico | G02.05 | G02.07, G02.08 | G01.03, G01.06, G01.11, G02.01 | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 8.3 · Nuevas oportunidades de negocio | G02.08 | — | G01.06, G01.11, G02.01, G02.02 | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 8.4 · Opcionalidades futuras | G02.08 | — | G01.06, G01.11 | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 8.5 · Catalizadores e indicadores de seguimiento | G02.08 | — | G01.06, G01.07, G01.08, G01.11 | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 9.1 · Hipótesis de partida | G03.01 | G03.02, G03.07 | G01.01, G01.06, G01.07, G01.08, G02.05, G02.07, G02.08 | G03.10, G04.02, G04.03, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 9.2 · Proyecciones financieras a cinco años | G03.02 | G03.03, G03.04, G03.07 | G02.05, G03.01 | G03.10, G04.02, G04.03, G04.04, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 9.3 · Necesidades de inversión y financiación | G03.04 | G03.07 | G01.10, G01.11, G02.05, G02.07, G03.01, G03.02, G03.03 | G03.10, G04.02, G04.03, G04.04, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 9.4 · Análisis histórico de múltiplos | G03.05 | — | G01.01, G01.03, G01.04, G01.05, G02.05 | G03.10, G04.02, G04.03, G04.05, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 9.4.1 · Divergencia entre negocio y cotización | G03.05 | — | G01.04, G01.05 | G03.10, G04.02, G04.03, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 9.4.2 · Evolución histórica de múltiplos | G03.05 | — | G01.04, G01.05 | G03.10, G04.02, G04.03, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 9.4.3 · Justificación económica de la divergencia | G03.05 | — | G01.04, G01.05, G01.10, G02.05, G03.03, G03.04 | G03.10, G04.02, G04.03, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 9.4.4 · Referencias de valoración | G03.05 | — | G01.04, G01.05, G02.03 | G03.10, G04.02, G04.03, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 9.4.5 · Dictamen sobre el gap | G03.05 | G03.06 | — | G03.10, G04.02, G04.03, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 9.4.6 · Selección del múltiplo terminal | G03.06 | G03.07, G03.08 | G03.05 | G03.10, G04.02, G04.03, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 9.4.7 · Sensibilidad y condiciones de invalidación | G03.07 | G03.09, G04.04 | G03.06 | G03.10, G04.02, G04.03, G04.05, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 9.5 · Valoración por múltiplos | G03.06 | G03.09 | G03.02, G03.03, G03.04, G03.05 | G03.10, G04.02, G04.03, G04.05, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 9.6 · Descuento de flujos de caja (DCF) | G03.08 | G03.09 | G03.02, G03.03, G03.04, G03.06 | G03.10, G04.02, G04.03, G04.05, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 9.7 · Escenarios Bear, Base y Bull | G03.07 | G03.09 | G01.08, G02.07, G02.08, G03.01, G03.02, G03.04, G03.06, G03.08 | G03.10, G04.02, G04.03, G04.04, G04.05, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 9.8 · Precios objetivos y CAGR | G03.09 | — | G03.04, G03.07, G03.08 | G03.10, G04.02, G04.03, G04.05, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 9.9 · Margen de seguridad y precios de entrada | G03.09 | — | G03.07 | G03.10, G04.02, G04.03, G04.05, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 9.10 · Análisis de sensibilidad | G03.07 | G03.08, G03.09, G04.04 | G02.08 | G03.10, G04.02, G04.03, G04.05, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 9.11 · Alfa histórico y rentabilidad relativa | G03.05 | — | G01.01 | G03.10, G04.02, G04.03, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 9.12 · Fuentes de alfa potencial | G02.08 | G03.06, G03.09 | G02.03, G02.04, G03.05 | G02.09, G03.10, G04.01, G04.02, G04.03, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 10.1 · Datos de partida y fuentes | G01.01 | G01.03, G01.04, G01.05, G01.06, G01.07, G01.10, G01.11, G03.01, G03.05, G03.10 | G01.02 | G01.12, G04.02, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 10.2 · Fórmulas utilizadas | G03.10 | — | — | G04.02, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 10.3 · Justificación de hipótesis | G03.01 | G03.02, G03.07, G03.10 | G01.02, G02.07 | G04.02, G04.03, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 10.4 · Desarrollo reproducible de los cálculos | G03.10 | — | — | G04.02, G04.05, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 11.1 · Riesgos estructurales y coyunturales | G02.08 | G04.01 | G01.03, G01.04, G01.07, G01.09, G01.10, G01.11, G02.01, G02.02, G02.05, G02.06 | G02.09, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 11.2 · Tesis bajista y argumentos contrarios | G04.01 | — | G02.08 | G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 11.3 · Indicadores de alerta | G02.08 | G04.01 | G02.04 | G02.09, G04.04, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 11.4 · Condiciones de invalidación | G02.08 | G03.07, G04.04 | — | G02.09, G04.05, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 12.1 · Informes oficiales | G01.03 | G01.04, G01.05, G01.09, G01.11, G05.05 | — | G01.12, G04.07, G04.08, G05.01, G05.02, G05.04, G05.06, G05.07, G05.08 |
+| 12.2 · Conferencias de resultados | G01.07 | G05.05 | — | G01.12, G04.07, G04.08, G05.01, G05.02, G05.04, G05.06, G05.07, G05.08 |
+| 12.3 · Presentaciones a inversores | G01.06 | G05.05 | — | G01.12, G04.07, G04.08, G05.01, G05.02, G05.04, G05.06, G05.07, G05.08 |
+| 12.4 · Fuentes sectoriales | G02.02 | G02.03, G05.05 | — | G02.09, G04.07, G04.08, G05.01, G05.02, G05.04, G05.06, G05.07, G05.08 |
+| 12.5 · Calendario de próximos acontecimientos | G01.11 | G02.08, G05.08 | G01.05 | G01.12, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 13.1 · Evaluación de la calidad del negocio | G02.08 | G05.06 | — | G02.09, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.07 |
+| 13.2 · Evaluación de la oportunidad bursátil | G03.09 | G05.06 | G03.07 | G03.10, G04.02, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.07 |
+| 13.3 · Conclusión definitiva | G05.06 | — | G03.09 | G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.07 |
+| 13.4 · Historial de actualizaciones | G01.02 | G05.08 | — | G01.12, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+<!-- END METHOD_EPIGRAPH_BY_NUMBER -->
