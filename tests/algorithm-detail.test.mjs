@@ -821,6 +821,55 @@ test("live signals render a pending order separately from a simulated fill",asyn
  assert.throws(()=>context.signalAPI.verifyLiveSignals({...feed,tracks:{"IL-038":track}}),/incompleto/);
 });
 
+test("the desk shows settled native intraday fills with quantities and switches to the dated journal once",async()=>{
+ const {buildIndividualTimelineRows}=await import("../src/live-session.mjs");
+ const start=source.indexOf("const gsSlot=id=>"),end=source.indexOf("function tradingFeed()",start);
+ const reader=source.slice(source.indexOf("function tradingReadModel"),source.indexOf("function tradingStatus"));
+ const api=new Function("buildIndividualTimelineRows",source.slice(start,end)+reader+
+  ";return {intradayTradingFeed,gsTradingFeed,tradingReadModel};")(buildIndividualTimelineRows);
+ const date="2026-12-14",prior="2026-12-11";
+ const open=Date.parse(date+"T14:30:00Z"),now=open+600000,session={date,open,close:open+23400000};
+ const observed_at_utc=date+"T14:34:12Z",lock_sha256="b".repeat(64),source_commit="a".repeat(40);
+ const signal_sha256="c".repeat(64);
+ const marker={lock_sha256,source_commit,session:date,fills_count:1};
+ const lane={planned:1,observed:1,status:"native_forward_settled",native_marker:marker,
+  fills_count:1,fills:[{side:"buy",ticker:"SPY",quantity:2.5,price:200,fee:0.5,observed_at_utc}]};
+ const clock={schema:"midas.operational_clock.v1",session:date,checked_at_utc:date+"T14:35:00Z",
+  lock_sha256,source_commit,slots:{"IL-019":lane},gs_lanes:{"GS-01":{status:"already_settled",fills:1}}};
+ const gs={books:{"GS-01":{name:"Momentum",last_session:prior,history:[{date:prior}],signals:[],
+  forward_executions:{[date]:{...marker,signal_sha256}},
+  trades:[{ticker:"ABC",shares:-3,price:40,fee:0.2,date,observed_at_utc,lock_sha256,
+   signal_sha256,execution:"forward_observed_paper"}]}}};
+ const original={tracks:{"IL-019":{label:"SPY",currency:"USD",session:prior,status:"recorded",
+  executions:[{ticker:"OLD",action:"sell",price:99}]}},
+  opening_plans:{[date]:{tracks:{"IL-019":{status:"recorded",orders:[{ticker:"SPY",action:"buy"}]}}}}};
+ const feed=api.gsTradingFeed(original,gs,date);
+ const live=api.intradayTradingFeed(feed,clock,gs,session,now);
+ const read=(f,day=date,opts={})=>api.tradingReadModel(f,day,opts);
+ assert.deepEqual(read(live).fills.map(f=>[f.id,f.ticker,f.action,f.quantity]).sort(),
+  [["GS-01","ABC","sell",3],["IL-019","SPY","buy",2.5]]);
+ assert.equal(read(live,date,{ticker:"spy",slots:new Set(["IL-019"])}).fills[0].observed_at_utc,
+  new Date(observed_at_utc).toISOString());
+ assert.equal(read(live,prior,{slot:"IL-019"}).fills[0].ticker,"OLD");
+ assert.equal(read(live).orders.length,1);
+ assert.equal(original.tracks["IL-019"].session,prior);
+ assert.equal(read(feed).fills.length,0);
+ const closed={...live,tracks:{...live.tracks,"IL-019":{...original.tracks["IL-019"],
+  session:date,executions:[{ticker:"SPY",action:"buy",price:200}]}}};
+ assert.equal(read(closed).fills.length,2);
+ assert.equal(read(closed,date,{slot:"IL-019"}).fills[0].source,"paper_fill");
+ const invalid=patch=>read(api.intradayTradingFeed(feed,{...clock,slots:{"IL-019":{...lane,...patch}}},
+  gs,session,now),date,{slot:"IL-019"}).fills.length;
+ assert.equal(invalid({status:"prices_observed_not_settled"}),0);
+ assert.equal(invalid({native_marker:{...marker,lock_sha256:"d".repeat(64)}}),0);
+ assert.equal(invalid({native_marker:{...marker,session:prior}}),0);
+ assert.equal(invalid({fills_count:2}),0);
+ assert.equal(invalid({fills:[{...lane.fills[0],quantity:0}]}),0);
+ assert.equal(invalid({fills:[{...lane.fills[0],observed_at_utc:date+"T14:36:00Z"}]}),0);
+ assert.equal(read(api.intradayTradingFeed(feed,clock,gs,{...session,date:prior},now)).fills.length,0);
+ assert.equal(read(api.intradayTradingFeed(feed,{...clock,lock_sha256:"d".repeat(64)},gs,session,now)).fills.length,0);
+});
+
 test("trading deep links wait for the diary and only show executions for the selected session",async()=>{
  const {runInNewContext}=await import("node:vm");
  const context={};
