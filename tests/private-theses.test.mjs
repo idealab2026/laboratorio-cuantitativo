@@ -90,15 +90,15 @@ test("Import surface excludes external telemetry and uses an origin-constrained 
 test("Reviewed historical research is rendered without inventing absent values or accepting private links",async()=>{
  const {verifyPublicTheses,publicResearchRows,publicThesisCsv,publicThesisTableRows}=await import("../src/public-theses.mjs");
  const doc=JSON.parse(readFileSync(new URL("../data/public-theses.json",import.meta.url),"utf8"));
- assert.deepEqual(verifyPublicTheses(doc),{count:28,withCagr:12,withPrice:8});
+ assert.deepEqual(verifyPublicTheses(doc),{count:30,withCagr:12,withPrice:8});
  const records=new Map(doc.records.map(r=>[r.ticker,r])),rows=publicResearchRows([],records);
- assert.equal(rows.length,28);assert.equal(publicThesisCsv(rows,records,new Map()).length,29);
+ assert.equal(rows.length,30);assert.equal(publicThesisCsv(rows,records,new Map()).length,31);
  const html=publicThesisTableRows(rows,records,new Map(),"MSFT");
- assert.equal((html.match(/<tr /g)||[]).length,28);
+ assert.equal((html.match(/<tr /g)||[]).length,30);
  const nautRow=html.match(/<tr [^>]+data-issuer-id="NAUT"[^>]*>.*?<\/tr>/)?.[0]||"";
  assert.match(nautRow,/<td class="number">-35,16 %<\/td><td class="number thesis-extraordinary"[^>]*>\+18,16 %.*?<\/td><td class="number">0,14 USD<\/td><td class="number">0,28 USD<\/td>/);
  assert.match(html.match(/<tr [^>]+data-issuer-id="NVEC"[^>]*>.*?<\/tr>/)?.[0]||"",/Histórica · objetivos aproximados/);
- assert.equal((html.match(/href="https:\/\/www\.tradingview\.com\/symbols\//g)||[]).length,28);
+ assert.equal((html.match(/href="https:\/\/www\.tradingview\.com\/symbols\//g)||[]).length,30);
  assert.equal(publicResearchRows([],records,{query:"Caterpillar"})[0].issuer.ticker,"CAT");
  for(const edit of [r=>{r.summary="https://invalid.example"},r=>{r.account="secret"},r=>{r.editorial.drivers[0]="https://drive.google.com/private"},r=>{r.referenceDate="sin fecha"},r=>{r.targetBasis="inferred"}]){const bad=structuredClone(doc);edit(bad.records[0]);assert.throws(()=>verifyPublicTheses(bad));}
  assert.throws(()=>verifyPublicTheses({...doc,records:[...doc.records,doc.records[0]]}));
@@ -313,6 +313,8 @@ test("Official document column matches the admitted issuers and builds individua
  const types=publication.official_document_types;
  const documents=verifyOfficialThesisDocuments(publication.official_documents,allowed,types);
  assert.deepEqual(new Set(documents.keys()),allowed);
+ assert.equal(documents.get("RKLB").length,100);
+ assert.equal(documents.get("DUOL").length,92);
  const sample=records.get("NAUT");
  const row={issuer:sample,screen:null};
  const html=publicThesisTableRows([row],records,new Map(),null,new Map(),documents);
@@ -377,7 +379,7 @@ test("Previously reviewed 26 companies retain independent market closes; HIMS ca
  const doc=JSON.parse(readFileSync(new URL("../data/public-theses.json",import.meta.url),"utf8"));
  verifyPublicTheses(doc);
  const records=new Map(doc.records.map(r=>[r.ticker,r]));
- assert.equal(records.size,28);
+ assert.equal(records.size,30);
  assert.equal(doc.records.filter(r=>r.nextEarningsStatus==="confirmed").length,1);
  const hims=records.get("HIMS");
  assert.ok(hims);
