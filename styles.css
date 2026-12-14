@@ -1791,3 +1791,11 @@ body:has(#app.method-reader) main.shell{max-width:none;padding-inline:clamp(14px
 .register-filter-footer{justify-content:flex-end;border-top:1px solid #e1e9ef;padding-top:6px}
 .register-filter-popup .register-filter-apply{background:#17669d;color:white;border-color:#17669d}
 .register-filter-popup [hidden]{display:none!important}
+
+/* A single competition section owns ranking, signals, terminal and history. */
+.competition-shell .trading-mast{padding:12px 18px;gap:8px}
+.competition-shell .trading-mast h2{font-size:clamp(1.15rem,2.7vw,1.65rem)}
+.competition-shell .trading-mast p{font-size:.73rem;margin:2px 0 0}
+.competition-shell .trading-workspace{padding:10px 14px 14px}
+.competition-section-tabs{margin-bottom:7px;flex-wrap:wrap}
+.competition-shell .competition-heading{margin-top:9px}

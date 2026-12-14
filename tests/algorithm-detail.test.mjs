@@ -935,27 +935,20 @@ test("trading deep links wait for the diary and only show executions for the sel
 });
 
 
-test("Trading room is a standalone top-level MIDAS section, not a duplicated competition subnav",()=>{
+test("Trading views belong to the competition, with no independent top-level trading link",()=>{
  const html=readFileSync(new URL("../index.html",import.meta.url),"utf8");
  const site=readFileSync(new URL("../src/site.mjs",import.meta.url),"utf8");
  const css=readFileSync(new URL("../styles.css",import.meta.url),"utf8");
  const nav=html.match(/<nav class="product-tabs midas-header-menu"[\s\S]*?<\/nav>/)?.[0];
  assert.ok(nav,"Missing primary MIDAS header navigation");
  const competition=nav.indexOf('data-view="competition"');
- const trading=nav.indexOf('data-view="trading"');
  const theses=nav.indexOf('data-view="theses"');
- assert.ok(competition>=0&&trading>competition&&theses>trading,
-  "Trading room belongs between competition and thesis tracking");
- assert.equal((nav.match(/data-view="trading"/g)||[]).length,1);
- assert.ok(site.includes('"competition","trading","algorithm"'),
-  "Trading must remain directly navigable by view=trading");
- assert.ok(site.includes("trading:tradingRoom"),"The main route must render the real existing trading desk");
- assert.ok(site.includes('b.dataset.view===state.view||'),
-  "Trading is selected by its OWN top-level button");
- assert.ok(site.includes('(state.view==="algorithm"&&b.dataset.view==="competition")'),
-  "Only individual algorithm detail should select the competition tab");
- assert.ok(!site.includes('(["algorithm","trading"].includes(state.view)'),
-  "The competition tab must not also appear selected in the trading room");
+ assert.ok(competition>=0&&theses>competition);
+ assert.doesNotMatch(nav,/data-view="trading"|Sala de trading/);
+ assert.ok(site.includes('"competition","trading","algorithm"'),"Retain the internal trading render mode");
+ assert.ok(site.includes("trading:tradingRoom"),"Retain the real existing trading desk");
+ assert.ok(site.includes('(["algorithm","trading","monitoring"].includes(state.view)&&b.dataset.view==="competition")'));
+ assert.ok(site.includes("tradingTabs()+full()"),"Ranking and trading panels share competition navigation");
  assert.ok(html.includes('class="product-tabs midas-header-menu"'));
  assert.ok(css.includes(".midas-topbar .midas-header-menu{"));
  assert.ok(css.includes("overflow-x:auto"),"Primary navigation must stay scrollable on small screens");
@@ -1571,7 +1564,7 @@ test("Competition table keeps a desktop sticky header and the thesis zebra patte
 });
 
 
-test("The trading room owns four top-level tabs with a unified history and compatible bookmarks",async()=>{
+test("Competition owns five secondary tabs and all legacy trading bookmarks remain compatible",async()=>{
  const {runInNewContext}=await import("node:vm");
  const site=readFileSync(new URL("../src/site.mjs",import.meta.url),"utf8");
  const html=readFileSync(new URL("../index.html",import.meta.url),"utf8");
@@ -1581,12 +1574,15 @@ test("The trading room owns four top-level tabs with a unified history and compa
  const ctx={state:{view:"monitoring",monitoringTab:"today"},terminalState:{mode:"terminal"}};
  runInNewContext(definitions+tabs+";globalThis.tabs=tradingTabs;",ctx);
  const rendered=ctx.tabs();
- assert.equal((rendered.match(/<button /g)||[]).length,4);
- for(const label of ["Panel","Terminal de análisis","Sesión de hoy","Histórico"])assert.ok(rendered.includes(label));
+ assert.equal((rendered.match(/<button /g)||[]).length,5);
+ for(const label of ["Clasificación","Panel","Terminal de análisis","Sesión de hoy","Histórico"])assert.ok(rendered.includes(label));
  assert.doesNotMatch(rendered,/Indicadores|data-value="summary"/);
  assert.doesNotMatch(site,/monitoring-panel-summary/);
  assert.match(rendered,/data-value="today" aria-pressed="true"/);
  assert.equal((rendered.match(/aria-pressed="true"/g)||[]).length,1);
+ ctx.state.view="competition";
+ assert.match(ctx.tabs(),/data-value="competition" aria-pressed="true"/);
+ assert.equal((ctx.tabs().match(/aria-pressed="true"/g)||[]).length,1);
  ctx.state.view="trading";
  assert.match(ctx.tabs(),/data-value="terminal" aria-pressed="true"/);
  ctx.state.view="monitoring";ctx.state.monitoringTab="daily";
@@ -1596,18 +1592,26 @@ test("The trading room owns four top-level tabs with a unified history and compa
  runInNewContext(definitions+route+";globalThis.resolve=resolveMidasView;",routes);
  assert.equal(routes.resolve(),"monitoring");
  assert.equal(routes.state.monitoringTab,"today");
- assert.equal(routes.location.search,"?view=trading&panel=today");
- for(const panel of ["today","summary","operations","daily","history","terminal"]){
-  routes.location.href="https://example.test/?view=trading&panel="+panel;
-  routes.location.search="?view=trading&panel="+panel;
-  assert.equal(routes.resolve(),panel==="terminal"?"trading":"monitoring");
-  if(panel!=="terminal")assert.equal(routes.state.monitoringTab,panel==="history"?"operations":panel==="summary"?"today":panel);
-  if(panel==="summary")assert.equal(routes.location.search,"?view=trading&panel=today");
+ assert.equal(routes.location.search,"?view=competition&panel=today");
+ for(const view of ["trading","competition"])for(const panel of ["today","summary","operations","daily","history","terminal","signals"]){
+  routes.location.href="https://example.test/?view="+view+"&panel="+panel;
+  routes.location.search="?view="+view+"&panel="+panel;
+  const trading=["terminal","signals"].includes(panel);
+  assert.equal(routes.resolve(),trading?"trading":"monitoring");
+  const canonical=panel==="history"?"operations":panel==="summary"?"today":panel;
+  if(!trading)assert.equal(routes.state.monitoringTab,canonical);
+  assert.equal(routes.location.search,"?view=competition&panel="+canonical);
  }
+ routes.location.href="https://example.test/?view=competition";routes.location.search="?view=competition";
+ assert.equal(routes.resolve(),"competition");
+ routes.location.href="https://example.test/?view=trading&algorithm=IL-039";routes.location.search="?view=trading&algorithm=IL-039";
+ assert.equal(routes.resolve(),"trading");
+ assert.equal(new URL(routes.location.href).searchParams.get("algorithm"),"IL-039");
+ assert.equal(new URL(routes.location.href).searchParams.get("panel"),"signals");
  assert.match(site,/monitoring:tradingRoom/);
  assert.match(site,/if\(health\)return header\+monitoring\(\)/);
- assert.match(site,/state\.view==="monitoring"&&b\.dataset\.view==="trading"/);
- assert.match(site,/url\.searchParams\.set\("view","trading"\);url\.searchParams\.set\("panel",panel\)/);
+ assert.match(site,/\(\["algorithm","trading","monitoring"\]\.includes\(state\.view\)&&b\.dataset\.view==="competition"\)/);
+ assert.match(site,/url\.searchParams\.set\("view","competition"\);url\.searchParams\.set\("panel",panel\)/);
  assert.match(site,/const liveSessionActive=\(\)=>state\.view==="monitoring"&&state\.monitoringTab==="today"/);
  assert.match(site,/const dailyHistoryActive=\(\)=>state\.view==="monitoring"&&state\.monitoringTab==="daily"/);
 });

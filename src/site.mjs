@@ -77,7 +77,12 @@ function syntheticCompetition(){
  button("Ver historial y versiones","navigate","archive","outline-btn")+
  button("Comprobar libro causal","navigate","monitoring","outline-btn");
 }
-function competition(){return full();}
+function competition(){
+ return '<section class="trading-room competition-shell" aria-labelledby="trading-title">'+
+  '<header class="trading-mast"><div><h2 id="trading-title">Competición de algoritmos</h2>'+
+  '<p>Clasificación, señales y seguimiento operativo de carteras simuladas. No envía órdenes reales.</p></div></header>'+
+  '<div class="trading-workspace">'+tradingTabs()+full()+'</div></section>';
+}
 
 function detail(s){
  const proxy=["linear","direction","crossrank","perceptron","memory","ensemble","weekly","daily","genetic"].includes(s.mode);
@@ -1842,10 +1847,11 @@ function paintTerminalMapFrame(rows=[],trace=null){
 
 function tradingTabs(){
  const health=state.view==="monitoring";
- return '<div class="terminal-mode" role="group" aria-label="Apartados de la sala de trading">'+
+ return '<div class="terminal-mode competition-section-tabs" role="group" aria-label="Apartados de la competición de algoritmos">'+
+  '<button type="button" class="outline-btn" data-action="navigate" data-value="competition" aria-pressed="'+(state.view==="competition")+'">Clasificación</button>'+
   [["signals","Panel"],["terminal","Terminal de análisis"]].map(([key,label])=>
    '<button type="button" class="outline-btn" data-action="trading-mode" data-value="'+key+
-   '" aria-pressed="'+(!health&&terminalState.mode===key)+'">'+label+'</button>').join("")+
+   '" aria-pressed="'+(state.view==="trading"&&terminalState.mode===key)+'">'+label+'</button>').join("")+
   monitoringTabs.map(([key,label])=>
    '<button type="button" class="outline-btn" data-action="monitoring-tab" data-value="'+key+
    '" aria-pressed="'+(health&&(state.monitoringTab===key||key==="history"&&["operations","daily"].includes(state.monitoringTab)))+'">'+label+'</button>').join("")+'</div>';
@@ -1853,8 +1859,8 @@ function tradingTabs(){
 function tradingRoom(){
  const health=state.view==="monitoring";
  const header='<section class="trading-room" aria-labelledby="trading-title">'+
-  '<header class="trading-mast"><div><h2 id="trading-title">Sala de trading</h2>'+
-  '<p>Señales, seguimiento operativo y órdenes de carteras simuladas. No envía órdenes reales.</p></div>'+
+  '<header class="trading-mast"><div><h2 id="trading-title">Competición de algoritmos</h2>'+
+  '<p>Clasificación, señales y seguimiento operativo de carteras simuladas. No envía órdenes reales.</p></div>'+
   (health?"":'<div class="trading-feed"><div class="trading-feed-status"><span id="trading-published">'+esc(tradingStatus())+'</span>'+
   '<small id="trading-refresh-result" role="status" aria-live="polite" data-refresh-state="'+esc(signalRefresh.state)+'">'+
   esc(tradingRefreshFeedback())+'</small></div>'+
@@ -2827,7 +2833,7 @@ function full(){
  const context=phase==="active"?
    '<p class="competition-phase-context">La rentabilidad se calcula sobre capital simulado y precios de mercado registrados en el diario. '+
    'Todas las estrategias paper aparecen juntas, ordenadas por rentabilidad acumulada. Debate Alpha participa de forma provisional desde su primer cierre posterior a la señal; antes figura sin rentabilidad. Las referencias SPY y RSP se muestran para contexto, pero no pueden liderar. Las fechas, divisas y métodos pueden diferir; el liderazgo es provisional. '+
-   '<a href="./index.html?view=trading">Abrir Sala de trading</a>.</p>':
+   '<a href="./index.html?view=competition&amp;panel=signals">Consultar el panel de señales</a>.</p>':
   phase==="obsolete"?
    '<div class="competition-phase-notice"><strong>Campañas históricas retiradas</strong><span>Sus sesiones y resultados se conservan para consulta. No participan en la clasificación ni en el liderazgo de la competición vigente.</span></div>':
    '<div class="competition-phase-notice"><strong>Investigación y desarrollo</strong><span>'+
@@ -2963,7 +2969,7 @@ function algorithmFiche(){
   '<div class="algorithm-breadcrumb">'+button("← Volver a la tabla","navigate","competition","outline-btn")+
   '<span>'+esc(id)+' · '+esc(compactGroup(group))+'</span>'+
   (strategyCompetitionPhase(id)==="active"?
-   '<a class="outline-btn" href="./index.html?view=trading&amp;algorithm='+esc(id)+'">Ver señales en Sala de trading</a>':"")+'</div>'+
+   '<a class="outline-btn" href="./index.html?view=competition&amp;panel=signals&amp;algorithm='+esc(id)+'">Ver señales en la competición</a>':"")+'</div>'+
   '<header class="algorithm-profile-header"><h2>'+esc(name)+'</h2>'+
   renderAlgorithmIntroduction(id)+
   '<p>'+esc(candidate?(id==="IL-R002"&&record?"Diario paper en evaluación · "+record.fills+" operaciones observadas":"Propuesta de investigación · sin operaciones"):
@@ -3252,7 +3258,7 @@ function render(){
  document.body.classList.toggle("midas-today-mode",liveSessionActive());
  document.body.classList.toggle("midas-history-mode",state.view==="monitoring"&&["operations","daily"].includes(state.monitoringTab));
  const pages={competition,algorithm:algorithmFiche,synthetic:syntheticCompetition,algorithms,theses,thesis:thesisView,monitoring:tradingRoom,ported,full,method:methodology,glossary,trading:tradingRoom};
- document.querySelectorAll(".product-tabs [data-view]").forEach(b=>{const active=b.dataset.view===state.view||(state.view==="monitoring"&&b.dataset.view==="trading")||(state.view==="algorithm"&&b.dataset.view==="competition")||(state.view==="thesis"&&b.dataset.view==="theses");b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));});
+ document.querySelectorAll(".product-tabs [data-view]").forEach(b=>{const active=b.dataset.view===state.view||(["algorithm","trading","monitoring"].includes(state.view)&&b.dataset.view==="competition")||(state.view==="thesis"&&b.dataset.view==="theses");b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));});
  if(home||!state.data){closeRegisterPopup();return;}
  // Preserve focus on the refresh button or evidence link across full renders.
  const oldLive=liveSessionActive()?$("monitoring-live-status"):null;
@@ -3300,24 +3306,32 @@ function render(){
  if(tradingRoomActive()){paintTradingRoom();void refreshLiveSignals();}
 }
 function resolveMidasView(){
- const requested=new URLSearchParams(location.search).get("view");
- // Keep legacy competition bookmarks pointing to the competition.
+ const u=new URL(location.href),requested=u.searchParams.get("view"),panel=u.searchParams.get("panel");
+ // Old links remain valid; trading and monitoring are only internal render
+ // modes of the competition, never separate public navigation sections.
  if(requested==="overview"||requested==="archive"){
-  const u=new URL(location.href);u.searchParams.set("view","competition");
+  u.searchParams.set("view","competition");u.searchParams.delete("panel");
   history.replaceState({view:"competition"},"",u);
   return "competition";
  }
- // Monitoring is an internal rendering mode. Keep removed summary bookmarks compatible.
- const u=new URL(location.href);
- const panel=u.searchParams.get("panel");
- const knownPanel=monitoringTabs.some(([key])=>key===panel)||["operations","daily","summary"].includes(panel);
- if(requested==="monitoring"||requested==="trading"&&knownPanel){
-  state.monitoringTab=panel==="history"?"operations":panel==="summary"?"today":knownPanel?panel:"today";
-  if(requested==="monitoring"||panel==="summary"){
-   u.searchParams.set("view","trading");u.searchParams.set("panel",state.monitoringTab);
-   history.replaceState({view:"trading",panel:state.monitoringTab},"",u);
+ if(["competition","trading","monitoring"].includes(requested)){
+  const monitor=monitoringTabs.some(([key])=>key===panel)||["operations","daily","summary"].includes(panel);
+  const knownTrading=["signals","terminal"].includes(panel);
+  let mode="competition",canonicalPanel=null;
+  if(monitor||requested==="monitoring"){
+   mode="monitoring";
+   state.monitoringTab=panel==="history"?"operations":panel==="summary"?"today":monitor?panel:"today";
+   canonicalPanel=state.monitoringTab;
+  }else if(knownTrading||requested==="trading"){
+   mode="trading";canonicalPanel=panel==="terminal"?"terminal":"signals";
   }
-  return "monitoring";
+  if(requested!=="competition"||panel!==canonicalPanel){
+   u.searchParams.set("view","competition");
+   if(canonicalPanel)u.searchParams.set("panel",canonicalPanel);
+   else u.searchParams.delete("panel");
+   history.replaceState({view:"competition",panel:canonicalPanel},"",u);
+  }
+  return mode;
  }
  return viewNames.includes(requested)?requested:"home";
 }
@@ -3325,13 +3339,14 @@ function go(view){
  if(!viewNames.includes(view))return;
  state.view=view;
  const u=new URL(location.href);
- u.searchParams.set("view",view==="monitoring"?"trading":view);
+ u.searchParams.set("view",["monitoring","trading"].includes(view)?"competition":view);
  if(view==="monitoring"){state.monitoringTab="today";u.searchParams.set("panel","today");resetTerminal();}
- else {u.searchParams.delete("panel");if(view==="trading"){resetTerminal();terminalState.mode="signals";}}
+ else if(view==="trading"){resetTerminal();terminalState.mode="signals";u.searchParams.set("panel","signals");}
+ else u.searchParams.delete("panel");
  if(view==="algorithm"&&state.algorithmId)u.searchParams.set("algorithm",state.algorithmId);
  else u.searchParams.delete("algorithm");
  if(view!=="thesis")u.searchParams.delete("ticker");
- history.pushState({view,algorithm:state.algorithmId},"",u);
+ history.pushState({view:u.searchParams.get("view"),panel:u.searchParams.get("panel"),algorithm:state.algorithmId},"",u);
  render();window.scrollTo({top:0,behavior:"auto"});
 }
 const asCSV=rows=>rows.map(row=>row.map(x=>'"'+String(x??"").replaceAll('"','""')+'"').join(",")).join("\n");
@@ -3449,13 +3464,12 @@ $("app").addEventListener("click",e=>{
  else if(action==="live-signals-refresh"){void refreshLiveSignals(true);void refreshTerminalActivity(true);}
  else if(action==="trading-mode"&&["signals","terminal"].includes(value)){
   resetTerminal();
-  const fromHealth=state.view==="monitoring";
+  const fromOtherView=!tradingRoomActive();
   state.view="trading";terminalState.mode=value;
-  const url=new URL(location.href);url.searchParams.set("view","trading");
-  if(value==="terminal")url.searchParams.set("panel","terminal");
-  else url.searchParams.delete("panel");
-  history.pushState({view:"trading",panel:value},"",url);
-  if(fromHealth){render();document.querySelector('[data-action="trading-mode"][data-value="'+value+'"]')?.focus({preventScroll:true});}
+  const url=new URL(location.href);url.searchParams.set("view","competition");
+  url.searchParams.set("panel",value);
+  history.pushState({view:"competition",panel:value},"",url);
+  if(fromOtherView){render();window.scrollTo({top:0,behavior:"auto"});document.querySelector('[data-action="trading-mode"][data-value="'+value+'"]')?.focus({preventScroll:true});}
   else paintTradingRoom();
  }
  else if(action==="terminal-family"&&terminalFamilies.some(family=>family.id===value)){
@@ -3486,8 +3500,8 @@ $("app").addEventListener("click",e=>{
  else if(action==="monitoring-tab"&&(monitoringTabs.some(([key])=>key===value)||["operations","daily"].includes(value))){
   const panel=value==="history"?(["operations","daily"].includes(state.monitoringTab)?state.monitoringTab:"operations"):value;
   resetTerminal();state.view="monitoring";state.monitoringTab=panel;
-  const url=new URL(location.href);url.searchParams.set("view","trading");url.searchParams.set("panel",panel);
-  history.pushState({view:"trading",panel},"",url);
+  const url=new URL(location.href);url.searchParams.set("view","competition");url.searchParams.set("panel",panel);
+  history.pushState({view:"competition",panel},"",url);
   render();
   window.scrollTo({top:0,behavior:"auto"});
   document.querySelector('[data-action="monitoring-tab"][data-value="'+value+'"]')?.focus({preventScroll:true});

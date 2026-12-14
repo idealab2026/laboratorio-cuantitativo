@@ -240,9 +240,10 @@ test("Institutional UI offers row inspection, column sorting, historic isolation
  for(const text of ["data-competition-id","data-issuer-id","rank-column","issuer-column","openCompetitionRow","openIssuerRow","close-detail","function monitoring()","renderGlobalOperationsTable(audit.tracks,options,chosen","Sin alimentación real","Última sesión ficticia","Paper bursátil no activado"]){
   assert.ok(src.includes(text),text);
  }
- for(const label of ["Competición de algoritmos","Seguimiento de tesis","Sala de trading","Metodología","Glosario"]){
+ for(const label of ["Competición de algoritmos","Seguimiento de tesis","Metodología","Glosario"]){
   assert.ok(html.includes(label),label);
  }
+ assert.doesNotMatch(html,/data-view="trading"/);
  assert.ok(css.includes(".interactive-table-row:focus-visible"));
  assert.ok(src.includes("periodReturns")); // Only synthetic NAV windows; no claim of actual trading sessions.
 });
