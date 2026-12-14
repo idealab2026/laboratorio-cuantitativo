@@ -388,6 +388,87 @@ export function renderGlobalTradeLotsTable(tracks,algorithms,selected="",key="da
   without.map(a=>esc(a.id+" · "+a.name)).join(" · ")+'</p></details>':"";
  return renderLotTable(lots,key,descending,true)+coverage;
 }
+// Flat historical register: one row per documented action, not one row
+// per buy lot. Keep the existing individual lot view unchanged. Match each
+// realized sale to its allocated FIFO receipts in the same algorithm only.
+export function globalOperationRows(tracks,algorithms,selected="",key="date",descending=false){
+ const result=[];
+ for(const a of algorithms){
+  if(selected&&a.id!==selected)continue;
+  const track=tracks?.[a.id];
+  if(!Array.isArray(track?.sessions))continue;
+  const receiptKey=(date,ticker,price)=>JSON.stringify([date,ticker,price]);
+  const receipts=new Map(),sales=new Map();
+  for(const session of track.sessions)for(const action of session.actions||[]){
+   if(action.side!=="sell")continue;
+   const k=receiptKey(session.date,action.ticker,action.price);
+   sales.set(k,(sales.get(k)||0)+1);
+  }
+  for(const lot of buildOperationLots(track))for(const sale of lot.sales){
+   const k=receiptKey(sale.date,lot.ticker,sale.price);
+   if(!receipts.has(k))receipts.set(k,[]);
+   receipts.get(k).push(sale);
+  }
+  for(const session of track.sessions)for(const action of session.actions||[]){
+   if(!["buy","sell","corporate_action"].includes(action.side))continue;
+   const modelled=isModelledExit(action);
+   const price=num(action.price)?action.price:null,quantity=num(action.quantity)?action.quantity:null,fee=num(action.fee)?action.fee:null;
+   let realizedReturnPct=null,pnl=null,cost=null,feeComplete=false;
+   if(action.side==="sell"&&!modelled&&quantity>0&&price>0){
+    const k=receiptKey(session.date,action.ticker,action.price),parts=receipts.get(k)||[];
+    const matched=parts.reduce((n,p)=>n+(num(p.quantity)?p.quantity:0),0);
+    if(sales.get(k)===1&&parts.length&&Math.abs(matched-quantity)<=Math.max(1e-6,quantity*1e-8)&&
+      parts.every(p=>!p.modelled&&num(p.cost)&&p.cost>0&&num(p.pnl)&&num(p.quantity))){
+     cost=parts.reduce((n,p)=>n+p.cost,0);pnl=parts.reduce((n,p)=>n+p.pnl,0);
+     realizedReturnPct=100*pnl/cost;feeComplete=parts.every(p=>p.feeComplete);
+    }
+   }
+   result.push({algorithm:a.id,algorithmName:a.name,date:session.date,ticker:action.ticker,action:action.side,
+    price,quantity,fee,amount:price!==null&&quantity!==null?price*quantity:null,
+    currency:track.currency,modelled,realizedReturnPct,pnl,cost,feeComplete,
+    reason:action.reason||"",priceBasis:action.price_basis||"not_recorded",
+    successor:action.successor_ticker||null,sequence:result.length});
+  }
+ }
+ const field=({buyPrice:"price",salePrice:"price",returnPct:"realizedReturnPct",invested:"amount",shares:"quantity"})[key]||key;
+ const cmp=(a,b)=>{
+  const x=a[field],y=b[field];
+  if(x==null&&y!=null)return 1;if(y==null&&x!=null)return -1;
+  const n=x==null?0:typeof x==="number"?x-y:String(x).localeCompare(String(y),"es");
+  return (descending?-n:n)||a.date.localeCompare(b.date)||a.algorithm.localeCompare(b.algorithm)||a.sequence-b.sequence;
+ };
+ return result.sort(cmp);
+}
+export function renderGlobalOperationsTable(tracks,algorithms,selected="",key="date",descending=false){
+ const rows=globalOperationRows(tracks,algorithms,selected,key,descending);
+ const covered=new Set(rows.map(r=>r.algorithm));
+ const without=algorithms.filter(a=>(!selected||a.id===selected)&&!covered.has(a.id));
+ const missing=without.length?'<span class="history-missing" title="'+esc(without.map(a=>a.id+" · "+a.name).join("; "))+'">'+without.length+' algoritmos sin operaciones documentadas</span>':"";
+ if(!rows.length)return '<p class="audit-method-note">No constan operaciones individuales documentadas para esta selección. El NAV no permite inventarlas.</p>'+missing;
+ const labels=[["algorithm","Algoritmo"],["date","Fecha"],["action","Registro"],["realizedReturnPct","Rent. realizada"],["ticker","Activo"],["status","Estado"],["quantity","Cantidad"],["price","Precio"],["amount","Importe bruto"],["fee","Comisión"],["pnl","P/L realizado"],["reason","Detalle / evidencia"]];
+ const numeric=(n,unit="",digits=2)=>num(n)?esc(new Intl.NumberFormat("es-ES",{maximumFractionDigits:digits}).format(n))+(unit?" "+esc(unit):""):"N/D";
+ const signed=(n,unit)=>num(n)?(n>0?"+":"")+numeric(n,unit):"N/D";
+ const tone=n=>num(n)?n>0?"gain":n<0?"loss":"":"";
+ const status=r=>r.action==="corporate_action"?["Conversión","unknown"]:r.modelled?["OHLC simulado","unknown"]:r.price===null?["Precio N/D","unknown"]:["Registrado","success"];
+ const cols=labels.map(([k,label])=>'<th scope="col"'+(k==="status"||k==="reason"?'':' aria-sort="'+(key===k?(descending?"descending":"ascending"):"none")+'"')+'>'+
+  (k==="status"||k==="reason"?esc(label):'<button type="button" data-action="audit-sort" data-value="'+k+'">'+esc(label)+(key===k?(descending?" ↓":" ↑"):"")+'</button>')+'</th>').join("");
+ const data=rows.map(r=>{
+  const cc=r.currency||"",side=r.action==="buy"?"Compra":r.action==="sell"?"Venta":"Conversión";
+  const [label,cls]=status(r);
+  const title=num(r.realizedReturnPct)?"FIFO · coste "+numeric(r.cost,cc)+" · P/L "+signed(r.pnl,cc)+(r.feeComplete?" · comisiones incluidas":" · comisiones no completas"):"Coste o venta no conciliable";
+  const realized=r.action==="sell"?'<strong class="session-flat-return '+tone(r.realizedReturnPct)+'" title="'+esc(title)+'">'+signed(r.realizedReturnPct,"%")+(num(r.realizedReturnPct)&&!r.feeComplete?"*":"")+'</strong>':"—";
+  const provenance=[r.modelled?"Venta OHLC simulada; no es fill observado":r.action==="corporate_action"?"Conversión societaria; no es una compraventa":"Diario paper",r.priceBasis,r.reason,r.successor?"Sucesora: "+r.successor:""].filter(Boolean).join(" · ");
+  return '<tr data-history-operation="'+esc(r.action)+'"><td><a class="session-flat-identity" title="'+esc(r.algorithm+" · "+r.algorithmName)+'" href="./index.html?view=algorithm&amp;algorithm='+esc(r.algorithm)+'"><strong>'+esc(r.algorithm)+'</strong> <small>'+esc(r.algorithmName===r.algorithm?"":r.algorithmName)+'</small></a></td>'+
+   '<td>'+esc(r.date)+'</td><td class="session-flat-record '+esc(r.action)+'">'+esc(side)+'</td><td class="session-flat-realized">'+realized+'</td>'+
+   '<td class="session-flat-ticker">'+esc(r.ticker)+'</td><td><span class="session-flat-status '+cls+'">'+label+'</span></td>'+
+   '<td class="session-flat-number">'+(r.action==="corporate_action"?"—":numeric(r.quantity,"",6))+'</td><td class="session-flat-number">'+(r.action==="corporate_action"?"—":numeric(r.price,cc,4))+'</td>'+
+   '<td class="session-flat-number">'+(r.action==="corporate_action"?"—":numeric(r.amount,cc))+'</td><td class="session-flat-number">'+(r.action==="corporate_action"?"—":numeric(r.fee,cc))+'</td>'+
+   '<td class="session-flat-number session-flat-return '+tone(r.pnl)+'">'+(r.action==="sell"?signed(r.pnl,cc):"—")+'</td><td class="session-flat-detail" title="'+esc(provenance)+'">'+esc(provenance)+'</td></tr>';
+ }).join("");
+ return '<p class="history-register-meta">'+rows.length+' registros · '+covered.size+' algoritmos con registros'+(missing?' · '+missing:"")+'</p>'+
+  '<div class="session-flat-scroll"><table class="session-flat-table historical-flat-table" aria-label="Histórico de operaciones"><thead><tr>'+cols+'</tr></thead><tbody>'+data+'</tbody></table></div>'+
+  '<p class="audit-method-note">Una fila por acción documentada. Rentabilidad realizada = P/L FIFO / coste de las unidades cerradas. * Comisiones no completas. N/D indica evidencia insuficiente. Las ventas OHLC modeladas no acreditan un fill observado. Las conversiones no son compraventas. No se incluyen mantenimientos inferidos ni se suman divisas. La vista por lotes y el detalle completo se conservan en la ficha de cada algoritmo.</p>';
+}
 function renderLotTable(lots,key,descending,general=false){
  if(!lots.length)return '<p class="audit-method-note">No consta ninguna compra o venta individual acreditada. La evolución del NAV no permite inventar operaciones.</p>';
  const numberCell=(n,suffix="")=>num(n)?esc(fmt(n))+(suffix?" "+suffix:""):'<span class="audit-no-data">N/D</span>';

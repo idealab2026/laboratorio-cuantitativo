@@ -456,7 +456,7 @@ test("Integrated monitoring defaults to the consolidated chronological register 
  for(const text of [
    "function monitoring(){",'data-action="monitoring-tab"',"monitoring-panel-summary",
    "monitoring-panel-operations","monitoring-algorithm",
-   "renderGlobalTradeLotsTable(audit.tracks,options,chosen,state.monitoringSort,state.monitoringDesc)",
+   "renderGlobalOperationsTable(audit.tracks,options,chosen,state.monitoringSort,state.monitoringDesc)",
    'monitoringStrategy:"",monitoringSort:"date",monitoringDesc:false',
    "Todos los algoritmos",
    "state.monitoringStrategy=el.value;",
@@ -659,7 +659,7 @@ test("MIDAS operational health exposes a separate DAILY RUN ledger, not the buy/
  const css=readFileSync(new URL("../styles.css",import.meta.url),"utf8");
  const flow=readFileSync(new URL("../.github/workflows/pages.yml",import.meta.url),"utf8");
  for(const expected of [
-  "Histórico de sesiones","monitoring-panel-daily","monitoring-panel-operations",
+  "Histórico","history-subtabs","monitoring-panel-daily","monitoring-panel-operations",
   'data-action="monitoring-tab"',"function verifyExecutionHistory(doc)",
   "function renderDailyExecutionTable(doc,status,roster)",
   "loadExecutionHistory()","./data/execution-history.json",
@@ -1574,7 +1574,7 @@ test("Competition table keeps a desktop sticky header and the thesis zebra patte
 });
 
 
-test("The trading room owns all six tabs and legacy monitoring bookmarks resolve to it",async()=>{
+test("The trading room owns five top-level tabs with a unified history and compatible bookmarks",async()=>{
  const {runInNewContext}=await import("node:vm");
  const site=readFileSync(new URL("../src/site.mjs",import.meta.url),"utf8");
  const html=readFileSync(new URL("../index.html",import.meta.url),"utf8");
@@ -1584,28 +1584,30 @@ test("The trading room owns all six tabs and legacy monitoring bookmarks resolve
  const ctx={state:{view:"monitoring",monitoringTab:"today"},terminalState:{mode:"terminal"}};
  runInNewContext(definitions+tabs+";globalThis.tabs=tradingTabs;",ctx);
  const rendered=ctx.tabs();
- assert.equal((rendered.match(/<button /g)||[]).length,6);
- for(const label of ["Panel","Terminal de análisis","Sesión de hoy","Indicadores","Operaciones","Histórico de sesiones"])assert.ok(rendered.includes(label));
+ assert.equal((rendered.match(/<button /g)||[]).length,5);
+ for(const label of ["Panel","Terminal de análisis","Sesión de hoy","Indicadores","Histórico"])assert.ok(rendered.includes(label));
  assert.match(rendered,/data-value="today" aria-pressed="true"/);
  assert.equal((rendered.match(/aria-pressed="true"/g)||[]).length,1);
  ctx.state.view="trading";
  assert.match(ctx.tabs(),/data-value="terminal" aria-pressed="true"/);
+ ctx.state.view="monitoring";ctx.state.monitoringTab="daily";
+ assert.match(ctx.tabs(),/data-value="history" aria-pressed="true"/);
  const route=site.slice(site.indexOf("function resolveMidasView(){"),site.indexOf("function go(view){"));
  const routes={state:{},URL,URLSearchParams,viewNames:["home","competition","trading","monitoring"],location:{href:"https://example.test/?view=monitoring",search:"?view=monitoring"},history:{replaceState:(_s,_t,u)=>{routes.location.href=String(u);routes.location.search=u.search;}}};
  runInNewContext(definitions+route+";globalThis.resolve=resolveMidasView;",routes);
  assert.equal(routes.resolve(),"monitoring");
  assert.equal(routes.state.monitoringTab,"today");
  assert.equal(routes.location.search,"?view=trading&panel=today");
- for(const panel of ["today","summary","operations","daily","terminal"]){
+ for(const panel of ["today","summary","operations","daily","history","terminal"]){
   routes.location.href="https://example.test/?view=trading&panel="+panel;
   routes.location.search="?view=trading&panel="+panel;
   assert.equal(routes.resolve(),panel==="terminal"?"trading":"monitoring");
-  if(panel!=="terminal")assert.equal(routes.state.monitoringTab,panel);
+  if(panel!=="terminal")assert.equal(routes.state.monitoringTab,panel==="history"?"operations":panel);
  }
  assert.match(site,/monitoring:tradingRoom/);
  assert.match(site,/if\(health\)return header\+monitoring\(\)/);
  assert.match(site,/state\.view==="monitoring"&&b\.dataset\.view==="trading"/);
- assert.match(site,/url\.searchParams\.set\("view","trading"\);url\.searchParams\.set\("panel",value\)/);
+ assert.match(site,/url\.searchParams\.set\("view","trading"\);url\.searchParams\.set\("panel",panel\)/);
  assert.match(site,/const liveSessionActive=\(\)=>state\.view==="monitoring"&&state\.monitoringTab==="today"/);
  assert.match(site,/const dailyHistoryActive=\(\)=>state\.view==="monitoring"&&state\.monitoringTab==="daily"/);
 });
@@ -1676,4 +1678,37 @@ test("Every chart marker exposes its actual number immediately on hover, tap and
  key("Escape");assert.equal(tip.attrs.visibility,"hidden");assert.equal(value.textContent,"—");
  const site=readFileSync(new URL("../src/site.mjs",import.meta.url),"utf8");
  assert.match(site,/installAuditChartInteraction\(\$\("app"\)\)/);
+});
+
+test("Unified history operations show chronological individual trades and reconciled sale returns",async()=>{
+ const {globalOperationRows,renderGlobalOperationsTable}=await import("../src/operations-audit.mjs");
+ const tracks={"IL-001":{currency:"USD",sessions:[
+  {date:"2026-10-01",actions:[{side:"buy",ticker:"AAA",price:10,quantity:4,fee:0}]},
+  {date:"2026-10-02",actions:[{side:"sell",ticker:"AAA",price:12,quantity:2,fee:0}]},
+  {date:"2026-10-04",actions:[{side:"sell",ticker:"AAA",price:13,quantity:1,fee:0,price_basis:"historical_week_close_proxy"}]},
+  {date:"2026-10-05",actions:[{side:"hold",ticker:"AAA"}]}
+ ],prices:{}},"IL-002":{currency:"EUR",sessions:[
+  {date:"2026-09-30",actions:[{side:"sell",ticker:"BBB",price:50,quantity:1,fee:0}]}
+ ],prices:{}}};
+ const algorithms=[{id:"IL-001",name:"One"},{id:"IL-002",name:"Two"}];
+ const rows=globalOperationRows(tracks,algorithms);
+ assert.deepEqual(rows.map(r=>r.date),["2026-09-30","2026-10-01","2026-10-02","2026-10-04"]);
+ assert.equal(rows[2].realizedReturnPct,20);
+ assert.equal(rows[2].pnl,4);
+ assert.equal(rows[0].realizedReturnPct,null);
+ assert.equal(rows[3].realizedReturnPct,null);
+ assert.deepEqual(rows.map(r=>r.currency),["EUR","USD","USD","USD"]);
+ assert.equal(globalOperationRows(tracks,algorithms,"IL-001").length,3);
+ const html=renderGlobalOperationsTable(tracks,algorithms);
+ assert.equal((html.match(/<table\b/g)||[]).length,1);
+ assert.doesNotMatch(html,/<details\b/);
+ assert.match(html,/data-value="action">Registro/);
+ assert.match(html,/data-value="realizedReturnPct">Rent\. realizada/);
+ assert.match(html,/session-flat-record buy/);
+ assert.match(html,/session-flat-record sell/);
+ assert.match(html,/\+20 %/);
+ assert.match(html,/OHLC simulado/);
+ const css=readFileSync(new URL("../styles.css",import.meta.url),"utf8");
+ assert.match(css,/\.midas-history-mode main\.shell\{max-width:none/);
+ assert.match(css,/\.midas-history-mode \.daily-execution-scroll\{max-height:none;overflow:visible/);
 });

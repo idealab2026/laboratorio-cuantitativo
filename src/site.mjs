@@ -5,7 +5,7 @@ import {verifyFinancialSankeys} from "./financial-sankey.mjs?v=8703c77268d8";
 import {verifyOriginalPaper} from "./original-paper.mjs?v=09d1682e1f33";
 import {algorithmIntroduction,algorithmTheory,paperLeaderboard,economicRecordFor} from "./algorithm-detail.mjs?v=bd00226de8e0";
 import {glossaryGroups,searchGlossary,verifyGlossary} from "./glossary.mjs";
-import {verifyOperationsAudit,renderOperationsAudit,installAuditChartInteraction,renderGlobalTradeLotsTable,summarizeOperationsAudit,buildSessionActionColumns,renderSessionTickerList,renderSessionSales,gsExitHistory} from "./operations-audit.mjs?v=19021fb6763f";
+import {verifyOperationsAudit,renderOperationsAudit,installAuditChartInteraction,renderGlobalOperationsTable,summarizeOperationsAudit,buildSessionActionColumns,renderSessionTickerList,renderSessionSales,gsExitHistory} from "./operations-audit.mjs?v=52db0c4d28ee";
 import {parseLocalPaperResults,parseLocalPaperCurves,summarizePrivatePaper} from "./private-paper.mjs?v=4baff08a2202";
 import {signalResearchSummary,methodCatalog} from "./paper-methods.mjs";
 import {parseLocalCagr2031} from "./private-theses.mjs";
@@ -306,7 +306,7 @@ function prospectiveForecastPanel(){
  * A workflow shared by 9 slots can report 9 affected algorithms, while the
  * source badge discloses that all share one execution event.
  */
-const monitoringTabs=[["today","Sesión de hoy"],["summary","Indicadores"],["operations","Operaciones"],["daily","Histórico de sesiones"]];
+const monitoringTabs=[["today","Sesión de hoy"],["summary","Indicadores"],["history","Histórico"]];
 const liveJobCache=new Map();
 let liveSessionData=null, liveSessionRequest=null, liveLastRequest=0;
 const liveSessionActive=()=>state.view==="monitoring"&&state.monitoringTab==="today";
@@ -1848,7 +1848,7 @@ function tradingTabs(){
    '" aria-pressed="'+(!health&&terminalState.mode===key)+'">'+label+'</button>').join("")+
   monitoringTabs.map(([key,label])=>
    '<button type="button" class="outline-btn" data-action="monitoring-tab" data-value="'+key+
-   '" aria-pressed="'+(health&&state.monitoringTab===key)+'">'+label+'</button>').join("")+'</div>';
+   '" aria-pressed="'+(health&&(state.monitoringTab===key||key==="history"&&["operations","daily"].includes(state.monitoringTab)))+'">'+label+'</button>').join("")+'</div>';
 }
 function tradingRoom(){
  const health=state.view==="monitoring";
@@ -2227,18 +2227,23 @@ function monitoring(){
      (Number.isInteger(count)?' · '+count+' ejecuciones':'')+'</option>';
   }).join("")+'</select></div>';
  const table=selectedTab==="operations"&&audit?
-  renderGlobalTradeLotsTable(audit.tracks,options,chosen,state.monitoringSort,state.monitoringDesc):
+  renderGlobalOperationsTable(audit.tracks,options,chosen,state.monitoringSort,state.monitoringDesc):
   '<p class="audit-method-note">'+
    (state.operationsAuditStatus==="pending"?"Comprobando el registro auditado de compras y ventas…":
     "No hay un libro de ejecuciones verificable para mostrar la tabla.")+'</p>';
  const operationPanel='<div id="monitoring-panel-operations" role="tabpanel"'+(selectedTab!=="operations"?' hidden':'')+'>'+
-  '<p class="monitoring-explanation">Registro general de lotes de todos los algoritmos, ordenado inicialmente por fecha de apertura ascendente (fecha de venta si no consta la compra). Los importes y rentabilidades conservan la evidencia y la divisa del diario original.</p>'+
+  '<p class="monitoring-explanation">Registro general de compras, ventas y conversiones documentadas, ordenado inicialmente por fecha de operación ascendente. Rentabilidad realizada por venta y divisa del diario original.</p>'+
   picker+'<div id="monitoring-trade-table">'+table+'</div></div>';
  const dailyPanel='<div id="monitoring-panel-daily" role="tabpanel"'+(selectedTab!=="daily"?' hidden':'')+'>'+
   renderDailyExecutionTable(state.executionHistory,state.executionHistoryStatus,roster)+'</div>';
  if(selectedTab==="summary")return summaryPanel;
- if(selectedTab==="operations")return operationPanel;
- if(selectedTab==="daily")return dailyPanel;
+ if(["operations","daily"].includes(selectedTab)){
+  const tabs='<div class="terminal-mode history-subtabs" role="group" aria-label="Vistas del histórico">'+
+   [["operations","Operaciones"],["daily","Sesiones"]].map(([key,label])=>
+    '<button type="button" class="outline-btn" data-action="monitoring-tab" data-value="'+key+
+    '" aria-pressed="'+(selectedTab===key)+'">'+label+'</button>').join("")+'</div>';
+  return tabs+(selectedTab==="operations"?operationPanel:dailyPanel);
+ }
  return '<div id="monitoring-panel-today" role="tabpanel">'+
   '<div id="monitoring-live-status">'+liveSessionHTML()+'</div></div>';
 }
@@ -2948,6 +2953,7 @@ function render(){
  document.body.classList.toggle("midas-thesis-mode",state.view==="thesis");
  document.body.classList.toggle("midas-trading-mode",tradingRoomActive()||state.view==="monitoring");
  document.body.classList.toggle("midas-today-mode",liveSessionActive());
+ document.body.classList.toggle("midas-history-mode",state.view==="monitoring"&&["operations","daily"].includes(state.monitoringTab));
  const pages={competition,algorithm:algorithmFiche,synthetic:syntheticCompetition,algorithms,theses,thesis:thesisView,monitoring:tradingRoom,ported,full,method:methodology,glossary,trading:tradingRoom};
  document.querySelectorAll(".product-tabs [data-view]").forEach(b=>{const active=b.dataset.view===state.view||(state.view==="monitoring"&&b.dataset.view==="trading")||(state.view==="algorithm"&&b.dataset.view==="competition")||(state.view==="thesis"&&b.dataset.view==="theses");b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));});
  if(home||!state.data)return;
@@ -3006,8 +3012,9 @@ function resolveMidasView(){
  // Health is an internal rendering mode; all six panels share one public route.
  const u=new URL(location.href);
  const panel=u.searchParams.get("panel");
- if(requested==="monitoring"||requested==="trading"&&monitoringTabs.some(([key])=>key===panel)){
-  state.monitoringTab=monitoringTabs.some(([key])=>key===panel)?panel:"today";
+ const knownPanel=monitoringTabs.some(([key])=>key===panel)||["operations","daily"].includes(panel);
+ if(requested==="monitoring"||requested==="trading"&&knownPanel){
+  state.monitoringTab=panel==="history"?"operations":knownPanel?panel:"today";
   if(requested==="monitoring"){
    u.searchParams.set("view","trading");u.searchParams.set("panel",state.monitoringTab);
    history.replaceState({view:"trading",panel:state.monitoringTab},"",u);
@@ -3177,11 +3184,13 @@ $("app").addEventListener("click",e=>{
  else if(action==="trading-side"&&Object.hasOwn(tradingSides,value)){
   tradingFilter.side=value;paintTradingRoom();
  }
- else if(action==="monitoring-tab"&&monitoringTabs.some(([key])=>key===value)){
-  resetTerminal();state.view="monitoring";state.monitoringTab=value;
-  const url=new URL(location.href);url.searchParams.set("view","trading");url.searchParams.set("panel",value);
-  history.pushState({view:"trading",panel:value},"",url);
+ else if(action==="monitoring-tab"&&(monitoringTabs.some(([key])=>key===value)||["operations","daily"].includes(value))){
+  const panel=value==="history"?(["operations","daily"].includes(state.monitoringTab)?state.monitoringTab:"operations"):value;
+  resetTerminal();state.view="monitoring";state.monitoringTab=panel;
+  const url=new URL(location.href);url.searchParams.set("view","trading");url.searchParams.set("panel",panel);
+  history.pushState({view:"trading",panel},"",url);
   render();
+  window.scrollTo({top:0,behavior:"auto"});
   document.querySelector('[data-action="monitoring-tab"][data-value="'+value+'"]')?.focus({preventScroll:true});
   if(dailyHistoryActive())void loadExecutionHistory();
  }
@@ -3200,7 +3209,7 @@ $("app").addEventListener("click",e=>{
  }
  else if(action==="audit-sort"){
   const inHealth=state.view==="monitoring"&&state.monitoringTab==="operations";
-  if(!["ticker","action","buyPrice","salePrice","realizedReturnPct","returnPct","pnl","invested","shares",...(inHealth?["algorithm","date"]:[])].includes(value))return;
+  if(!["ticker","action","buyPrice","salePrice","realizedReturnPct","returnPct","pnl","invested","shares",...(inHealth?["algorithm","date","price","quantity","amount","fee"]:[])].includes(value))return;
   if(inHealth){
    if(state.monitoringSort===value)state.monitoringDesc=!state.monitoringDesc;
    else{state.monitoringSort=value;state.monitoringDesc=!["algorithm","date","ticker","action"].includes(value);}
