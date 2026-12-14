@@ -5,7 +5,7 @@ import {verifyFinancialSankeys} from "./financial-sankey.mjs?v=8703c77268d8";
 import {verifyOriginalPaper} from "./original-paper.mjs?v=09d1682e1f33";
 import {algorithmIntroduction,algorithmTheory,paperLeaderboard,economicRecordFor} from "./algorithm-detail.mjs?v=bd00226de8e0";
 import {glossaryGroups,searchGlossary,verifyGlossary} from "./glossary.mjs";
-import {verifyOperationsAudit,renderOperationsAudit,installAuditChartInteraction,renderGlobalOperationsTable,summarizeOperationsAudit,buildSessionActionColumns,renderSessionTickerList,renderSessionSales,gsExitHistory} from "./operations-audit.mjs?v=52db0c4d28ee";
+import {verifyOperationsAudit,renderOperationsAudit,installAuditChartInteraction,renderGlobalOperationsTable,buildSessionActionColumns,renderSessionTickerList,renderSessionSales,gsExitHistory} from "./operations-audit.mjs?v=52db0c4d28ee";
 import {parseLocalPaperResults,parseLocalPaperCurves,summarizePrivatePaper} from "./private-paper.mjs?v=4baff08a2202";
 import {signalResearchSummary,methodCatalog} from "./paper-methods.mjs";
 import {parseLocalCagr2031} from "./private-theses.mjs";
@@ -306,7 +306,7 @@ function prospectiveForecastPanel(){
  * A workflow shared by 9 slots can report 9 affected algorithms, while the
  * source badge discloses that all share one execution event.
  */
-const monitoringTabs=[["today","Sesión de hoy"],["summary","Indicadores"],["history","Histórico"]];
+const monitoringTabs=[["today","Sesión de hoy"],["history","Histórico"]];
 const liveJobCache=new Map();
 let liveSessionData=null, liveSessionRequest=null, liveLastRequest=0;
 const liveSessionActive=()=>state.view==="monitoring"&&state.monitoringTab==="today";
@@ -2438,47 +2438,8 @@ function renderDailyExecutionTable(doc,status,roster){
    '«Sin programación» incluye archivos, propuestas y algoritmos no previstos ese día. Las fechas históricas se conservan tal como constan en sus diarios.</p>';
 }
 function monitoring(){
- const roster=state.fullRoster, candidates=state.strategyCandidates, audit=state.operationsAudit;
- const summary=summarizeOperationsAudit(audit);
- const number=v=>Number.isInteger(v)?new Intl.NumberFormat("es-ES").format(v):"N/D";
- const rosterCount=Array.isArray(roster?.entries)?roster.entries.length:null;
- const proposals=Array.isArray(candidates?.candidates)?candidates.candidates.length:null;
- const registered=rosterCount!==null&&proposals!==null?rosterCount+proposals:null;
- const feed=state.paperFeedRead;
- const productive=feed?.status==="source_verified"?
-   [...feed.bySlot.values()].filter(x=>x.activity==="active"||x.activity==="cash").length:
-   feed?.status==="not_connected"?0:null;
- const latestPaper=summary?.latestSession||state.originalPaper?.latest||null;
- const latestTrade=summary?.latestTrade||null;
- const selectedTab=["summary","operations","daily"].includes(state.monitoringTab)?state.monitoringTab:"today";
- const health=summary?summary.withExecutions:null;
- const totalPaper=summary?.slots||rosterCount;
- const percent=totalPaper?Math.min(100,Math.max(0,100*(health||0)/totalPaper)):0;
- const summaryPanel='<div id="monitoring-panel-summary" role="tabpanel"'+(selectedTab!=="summary"?' hidden':'')+'>'+
-  '<div class="monitoring-kpis">'+
-  '<article><span>Algoritmos propuestos</span><strong>'+number(registered)+'</strong>'+
-   '<small>'+(registered!==null?rosterCount+' estrategias en inventario + '+proposals+' propuesta en investigación':'Comprobando el inventario de proyectos')+'</small></article>'+
-  '<article><span>Algoritmos productivos</span><strong>'+number(productive)+'</strong>'+
-   '<small>Con ejecución institucional vigente acreditada; no cuenta diarios históricos</small></article>'+
-  '<article><span>Algoritmos con operaciones paper</span><strong>'+number(health)+'</strong>'+
-   '<small>Libros con compras o ventas registradas, no prueba de operación actual</small></article>'+
-  '<article><span>Última sesión de trading paper</span><strong>'+esc(shortPaperDate(latestPaper))+'</strong>'+
-   '<small>Última compraventa documentada: '+esc(shortPaperDate(latestTrade))+'</small></article>'+
-  '</div>'+
-  '<section class="monitoring-chart-panel"><div class="monitoring-chart-header"><h3>Cobertura del diario de operaciones</h3>'+
-   '<strong>'+(health!==null&&totalPaper!==null?number(health)+' / '+number(totalPaper):"N/D")+'</strong></div>'+
-   '<div class="monitoring-coverage-bar" role="img" aria-label="'+
-    esc(health!==null&&totalPaper!==null?health+' de '+totalPaper+' estrategias con operaciones paper archivadas':'Sin datos de cobertura verificables')+
-    '"><span style="width:'+percent.toFixed(2)+'%"></span></div>'+
-   '<div class="monitoring-coverage-legend"><span>Con compras o ventas registradas (no únicamente cierres OHLC): '+number(health)+'</span>'+
-    '<span>Sin compraventas reconstruibles: '+number(summary?.withoutExecutions)+'</span></div>'+
-   '<p class="monitoring-explanation">Diarios históricos de estrategias paper; no acreditan ejecución actual. '+
-   (summary?'Acciones de compraventa registradas, excluidos cierres OHLC modelados: '+number(summary.executions)+
-   '. Ventas simuladas con precios históricos: '+number(summary.modelledSales)+
-   '. Conversiones corporativas: '+number(summary.conversions)+'.':'Cargando libro de operaciones.')+
-   '</p></section>'+
-  '<p class="monitoring-caveat">«Productivo» exige un motor institucional con registro independiente verificable. Un algoritmo con resultados paper archivados no se clasifica automáticamente como productivo. Si falla la fuente de verificación, se muestra N/D en lugar de atribuirle actividad.</p>'+
-  '</div>';
+ const roster=state.fullRoster,audit=state.operationsAudit;
+ const selectedTab=["operations","daily"].includes(state.monitoringTab)?state.monitoringTab:"today";
  const optionsById=new Map((roster?.entries||[]).map(x=>[x.slot,{id:x.slot,name:originalStrategyName(x)}]));
  for(const [id,track] of Object.entries(audit?.tracks||{})){
   if(!optionsById.has(id))optionsById.set(id,{id,name:track.label||track.name||id});
@@ -2503,7 +2464,6 @@ function monitoring(){
   picker+'<div id="monitoring-trade-table">'+table+'</div></div>';
  const dailyPanel='<div id="monitoring-panel-daily" role="tabpanel"'+(selectedTab!=="daily"?' hidden':'')+'>'+
   renderDailyExecutionTable(state.executionHistory,state.executionHistoryStatus,roster)+'</div>';
- if(selectedTab==="summary")return summaryPanel;
  if(["operations","daily"].includes(selectedTab)){
   const tabs='<div class="terminal-mode history-subtabs" role="group" aria-label="Vistas del histórico">'+
    [["operations","Operaciones"],["daily","Sesiones"]].map(([key,label])=>
@@ -3277,13 +3237,13 @@ function resolveMidasView(){
   history.replaceState({view:"competition"},"",u);
   return "competition";
  }
- // Health is an internal rendering mode; all six panels share one public route.
+ // Monitoring is an internal rendering mode. Keep removed summary bookmarks compatible.
  const u=new URL(location.href);
  const panel=u.searchParams.get("panel");
- const knownPanel=monitoringTabs.some(([key])=>key===panel)||["operations","daily"].includes(panel);
+ const knownPanel=monitoringTabs.some(([key])=>key===panel)||["operations","daily","summary"].includes(panel);
  if(requested==="monitoring"||requested==="trading"&&knownPanel){
-  state.monitoringTab=panel==="history"?"operations":knownPanel?panel:"today";
-  if(requested==="monitoring"){
+  state.monitoringTab=panel==="history"?"operations":panel==="summary"?"today":knownPanel?panel:"today";
+  if(requested==="monitoring"||panel==="summary"){
    u.searchParams.set("view","trading");u.searchParams.set("panel",state.monitoringTab);
    history.replaceState({view:"trading",panel:state.monitoringTab},"",u);
   }

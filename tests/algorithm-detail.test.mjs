@@ -454,16 +454,13 @@ test("MIDAS header replaces corporate links and retires the catalogue view",()=>
 test("Integrated monitoring defaults to the consolidated chronological register and retains the audited lot renderer",()=>{
  const site=readFileSync(new URL("../src/site.mjs",import.meta.url),"utf8");
  for(const text of [
-   "function monitoring(){",'data-action="monitoring-tab"',"monitoring-panel-summary",
+   "function monitoring(){",'data-action="monitoring-tab"',
    "monitoring-panel-operations","monitoring-algorithm",
    "renderGlobalOperationsTable(audit.tracks,options,chosen,state.monitoringSort,state.monitoringDesc)",
    'monitoringStrategy:"",monitoringSort:"date",monitoringDesc:false',
    "Todos los algoritmos",
    "state.monitoringStrategy=el.value;",
-   "state.monitoringTab","state.monitoringStrategy","state.monitoringSort","state.monitoringDesc",
-   "summarizeOperationsAudit(audit)","Última sesión de trading paper",
-   "Algoritmos propuestos","Algoritmos productivos","Algoritmos con operaciones paper",
-   'feed?.status==="source_verified"','feed?.status==="not_connected"'
+   "state.monitoringTab","state.monitoringStrategy","state.monitoringSort","state.monitoringDesc"
  ])assert.ok(site.includes(text),"Missing monitoring contract: "+text);
  const audit=readFileSync(new URL("../src/operations-audit.mjs",import.meta.url),"utf8");
  assert.ok(audit.includes("export function renderTradeLotsTable"));
@@ -1574,7 +1571,7 @@ test("Competition table keeps a desktop sticky header and the thesis zebra patte
 });
 
 
-test("The trading room owns five top-level tabs with a unified history and compatible bookmarks",async()=>{
+test("The trading room owns four top-level tabs with a unified history and compatible bookmarks",async()=>{
  const {runInNewContext}=await import("node:vm");
  const site=readFileSync(new URL("../src/site.mjs",import.meta.url),"utf8");
  const html=readFileSync(new URL("../index.html",import.meta.url),"utf8");
@@ -1584,8 +1581,10 @@ test("The trading room owns five top-level tabs with a unified history and compa
  const ctx={state:{view:"monitoring",monitoringTab:"today"},terminalState:{mode:"terminal"}};
  runInNewContext(definitions+tabs+";globalThis.tabs=tradingTabs;",ctx);
  const rendered=ctx.tabs();
- assert.equal((rendered.match(/<button /g)||[]).length,5);
- for(const label of ["Panel","Terminal de análisis","Sesión de hoy","Indicadores","Histórico"])assert.ok(rendered.includes(label));
+ assert.equal((rendered.match(/<button /g)||[]).length,4);
+ for(const label of ["Panel","Terminal de análisis","Sesión de hoy","Histórico"])assert.ok(rendered.includes(label));
+ assert.doesNotMatch(rendered,/Indicadores|data-value="summary"/);
+ assert.doesNotMatch(site,/monitoring-panel-summary/);
  assert.match(rendered,/data-value="today" aria-pressed="true"/);
  assert.equal((rendered.match(/aria-pressed="true"/g)||[]).length,1);
  ctx.state.view="trading";
@@ -1602,7 +1601,8 @@ test("The trading room owns five top-level tabs with a unified history and compa
   routes.location.href="https://example.test/?view=trading&panel="+panel;
   routes.location.search="?view=trading&panel="+panel;
   assert.equal(routes.resolve(),panel==="terminal"?"trading":"monitoring");
-  if(panel!=="terminal")assert.equal(routes.state.monitoringTab,panel==="history"?"operations":panel);
+  if(panel!=="terminal")assert.equal(routes.state.monitoringTab,panel==="history"?"operations":panel==="summary"?"today":panel);
+  if(panel==="summary")assert.equal(routes.location.search,"?view=trading&panel=today");
  }
  assert.match(site,/monitoring:tradingRoom/);
  assert.match(site,/if\(health\)return header\+monitoring\(\)/);
