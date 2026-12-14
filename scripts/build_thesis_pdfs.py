@@ -913,7 +913,12 @@ def reader_print_html(root, markup):
     if markup.count('<html lang="es"') != 1 or markup.count("</html>") != 1:
         raise ValueError("Unexpected thesis print root")
     if '<header class="review-cover">' in markup:
-        # Keep screen-only swipe hints out of the signed print source.
+        # HIMS 9.4.5: reproduce the exact independently reviewed print reader.
+        # The live reader has a new screen-only outline; its code must not
+        # change the signed print source. reviewed_print checks the full hash.
+        reader = (root / "scripts/hims_print_reader_945.mjs").read_text(encoding="utf-8")
+        if "</script" in reader.lower():
+            raise ValueError("Unsafe closing tag in archived HIMS print reader")
         css = css.partition("/* Screen only · touch navigation */")[0]
         markup = standalone_html(root, markup, printing=True)
     markup = markup.replace('<html lang="es"', '<html lang="es" data-midas-print', 1)
