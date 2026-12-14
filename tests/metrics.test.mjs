@@ -448,7 +448,12 @@ test("Verified ECB euro AAA 10Y observations cannot be confused with stock valua
 test("Main competition route serves 64 institutional statuses, not fictitious 23-strategy returns",()=>{
  const src=readFileSync(new URL("../src/site.mjs",import.meta.url),"utf8");
  const html=readFileSync(new URL("../index.html",import.meta.url),"utf8");
- assert.ok(src.includes("function competition(){return full();}"));
+ // Classification must still use the institutional full roster, now inside
+ // the unified competition navigation (rather than a standalone trading page).
+ const competitionBody=src.slice(src.indexOf("function competition(){"),src.indexOf("function detail(s){"));
+ assert.ok(competitionBody.includes("tradingTabs()+full()"));
+ assert.doesNotMatch(competitionBody,/syntheticCompetition\(|simulate\(|tradingRoom\(/);
+ assert.doesNotMatch(html,/<button[^>]*data-view="trading"/);
  assert.ok(src.includes("synthetic:syntheticCompetition"));
  assert.ok(src.includes('go("synthetic")'));
  assert.ok(html.includes('data-view="competition">Competición de algoritmos'));

@@ -49,7 +49,12 @@ test("Registered client viewer differentiates disabled feed from synthetic demo"
  assert.ok(site.includes("Sin diario institucional"));
  assert.ok(site.includes("Sin líder verificable"));
  assert.ok(html.includes('data-view="competition"'));
- assert.ok(site.includes("function competition(){return full();}"));
+ // Classification must still use the institutional full roster, now inside
+ // the unified competition navigation (rather than a standalone trading page).
+ const competitionBody=site.slice(site.indexOf("function competition(){"),site.indexOf("function detail(s){"));
+ assert.ok(competitionBody.includes("tradingTabs()+full()"));
+ assert.doesNotMatch(competitionBody,/syntheticCompetition\(|simulate\(|tradingRoom\(/);
+ assert.doesNotMatch(html,/<button[^>]*data-view="trading"/);
  const build=readFileSync(new URL("../.github/workflows/pages.yml",import.meta.url),"utf8");
  assert.ok(build.includes("paper_feed.py --validate"));
 });

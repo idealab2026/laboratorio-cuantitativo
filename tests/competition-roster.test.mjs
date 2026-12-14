@@ -67,7 +67,12 @@ test("The 64-row UI is distinct from the existing synthetic competitions",()=>{
  assert.ok(site.includes('full-export'));
  assert.ok(site.includes("Sin evidencia comparable"));
  assert.ok(html.includes('data-view="competition"'));
- assert.ok(site.includes("function competition(){return full();}"));
+ // Classification must still use the institutional full roster, now inside
+ // the unified competition navigation (rather than a standalone trading page).
+ const competitionBody=site.slice(site.indexOf("function competition(){"),site.indexOf("function detail(s){"));
+ assert.ok(competitionBody.includes("tradingTabs()+full()"));
+ assert.doesNotMatch(competitionBody,/syntheticCompetition\(|simulate\(|tradingRoom\(/);
+ assert.doesNotMatch(html,/<button[^>]*data-view="trading"/);
  assert.ok(workflow.includes("data/competition-roster.json data/strategy-candidates.json data/institutional-paper-feed.json dist/data/"));
  assert.ok(site.includes("function paperAccountingView(){"));
 });
