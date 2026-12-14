@@ -53,8 +53,8 @@ test("HIMS QA11 separates conditional continuity from total-loss stress and pres
  }
 });
 
-test("Canonical website has 28 same-layout thesis routes with exactly 8 full research documents",()=>{
- assert.equal(theses.records.length,28);
+test("Canonical website has 30 same-layout thesis routes with exactly 8 full research documents",()=>{
+ assert.equal(theses.records.length,30);
  assert.deepEqual([...full.keys()].sort(),["ADBE","CAT","HIMS","META","MSFT","NAUT","PLTR","SYM"]);
  const site=readFileSync(new URL("../src/site.mjs",import.meta.url),"utf8");
  assert.match(site,/renderThesisReport\(state\.publicTheses\.get\(ticker\),state\.fullReports\.get\(ticker\)\|\|null,state\.financialSankeys\.get\(ticker\)\|\|null/);
@@ -73,10 +73,11 @@ test("Canonical website has 28 same-layout thesis routes with exactly 8 full res
   assert.ok(html.indexOf('id="report-documents"')<html.indexOf('id="report-summary"'));
   assert.ok(html.includes(row.businessActivity),row.ticker);
   const downloads=THESIS_DOWNLOADS[row.ticker];
-  assert.ok(downloads?.pdf,row.ticker);
-  assert.equal(!!downloads.xlsx,full.has(row.ticker),row.ticker);
+  if(["RKLB","DUOL"].includes(row.ticker))assert.equal(downloads,undefined,row.ticker);
+  else assert.ok(downloads?.pdf,row.ticker);
+  assert.equal(!!downloads?.xlsx,full.has(row.ticker),row.ticker);
   assert.doesNotMatch(html,/href="[^"]*reports\/[^"]*\.(?:pdf|xlsx)/i);
-  for(const [kind,file] of Object.entries(downloads)){
+  for(const [kind,file] of Object.entries(downloads||{})){
    assert.ok(cover.includes('data-private-file="'+kind+'" href="https://drive.google.com/file/d/'+file.id+'/view"'));
    assert.match(file.id,/^[A-Za-z0-9_-]{20,}$/);
    assert.match(file.sha256,/^[a-f0-9]{64}$/);
@@ -410,9 +411,11 @@ test("NAUT competitive and AI appendix preserves audited cases and reproduces ex
 });
 
 
-test("All 28 reports share the verified table document links and parallel categories",async()=>{
+test("All 30 reports share the verified table document links and parallel categories",async()=>{
  const {verifyOfficialThesisDocuments,publicThesisTableRows}=await import("../src/public-theses.mjs");
  const docs=verifyOfficialThesisDocuments(theses.official_documents,allowed,theses.official_document_types);
+ assert.equal(docs.get("RKLB").length,100);
+ assert.equal(docs.get("DUOL").length,92);
  const links=html=>[...html.matchAll(/href="(https:\/\/drive\.google\.com\/file\/d\/[^"]+\/view)"/g)].map(x=>x[1]).sort();
  for(const row of theses.records){
   const files=docs.get(row.ticker)||[];
