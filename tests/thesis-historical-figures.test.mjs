@@ -34,11 +34,12 @@ test("Every historic caption in every approved full thesis has a first-class fig
  assert.equal(unavailable,2); // PLTR: price/revenue time series and annual NI/EPS not in public source.
 });
 
-test("All 26 thesis pages share layout without phantom historical figure references",()=>{
+test("All thesis pages share layout without phantom historical figure references",()=>{
  for(const row of theses.records){
   const full=report.reports.find(x=>x.ticker===row.ticker)||null;
   const html=renderThesisReport(row,full);
-  assert.equal((html.match(/class="thesis-report-section"/g)||[]).length,11,row.ticker);
+  assert.equal((html.match(/class="thesis-report-section"/g)||[]).length,13,row.ticker);
+  assert.equal((html.match(/data-canonical-epigraph="/g)||[]).length,99,row.ticker);
   assert.match(html,/id="report-competition"/);
   assert.match(html,/id="report-calculations"/);
   if(!full)assert.equal((html.match(/class="thesis-restored-figure/g)||[]).length,0,row.ticker);

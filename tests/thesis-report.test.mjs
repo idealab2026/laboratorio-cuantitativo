@@ -93,7 +93,7 @@ test("Canonical website has 30 same-layout thesis routes with exactly 8 full res
    assert.ok(file.bytes>1000);
   }
   assert.ok(html.includes('target="_blank" rel="noopener noreferrer"'));
-  assert.ok(html.includes("Valoración y escenarios"));
+  assert.ok(html.includes("Proyecciones financieras y valoración"));
   assert.ok(html.includes("IDEA LAB / MIDAS"));
   if(full.has(row.ticker)){
    if(row.ticker==="HIMS")assert.match(html,/PUBLICACIÓN AUTORIZADA POR REVISOR HUMANO · CERTIFICACIÓN PENDIENTE/);
@@ -229,7 +229,7 @@ test("Executive investment snapshots promote documented scenarios, hurdle prices
  assert.match(meta,/Parámetros de valoración/);
  for(const issuer of theses.records){
   const html=renderThesisReport(issuer,full.get(issuer.ticker)||null);
-  assert.match(html,/Hipótesis y catalizadores/);
+  assert.match(html,/Hipótesis, crecimiento y catalizadores/);
   assert.match(html,/Riesgos e invalidación/);
   if(issuer.editorial&&!full.has(issuer.ticker)) assert.match(html,/class="thesis-editorial-list"/);
   else if(!full.has(issuer.ticker)&&!issuer.editorial&&issuer.drivers?.includes(";")) assert.match(html,/class="thesis-source-fact"/);
@@ -285,7 +285,7 @@ test("Every thesis is a single continuous report with a final conclusion",()=>{
   }
   assert.ok(html.indexOf('id="report-monitoring"')<html.indexOf('id="report-conclusion"'));
   assert.doesNotMatch(html,/id="report-original"|href="#report-original"|thesis-report-source-toggle|Leer informe original completo|Anexo · Investigación íntegra/);
-  assert.equal((html.match(/<h2>Resumen<\/h2>/g)||[]).length,1);
+  assert.equal((html.match(/<h2>1\. Resumen ejecutivo<\/h2>/g)||[]).length,1);
  }
  const nflx=renderThesisReport(edited.find(r=>r.ticker==="NFLX"));
  assert.match(nflx,/2026–2030 de 4–7 %/);

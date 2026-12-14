@@ -109,7 +109,8 @@ test("Wrong issuer, bad source, negative expense and nonreconciling figures fail
 test("All reports display the same finance chapter, and no missing issuer gets fake numbers",()=>{
  for(const record of thesis.records){
   const html=renderThesisReport(record,null,map.get(record.ticker));
-  assert.equal((html.match(/class="thesis-report-section"/g)||[]).length,11);
+  assert.equal((html.match(/class="thesis-report-section"/g)||[]).length,13);
+  assert.equal((html.match(/data-canonical-epigraph="/g)||[]).length,99);
   assert.match(html,/id="report-competition"/);
   assert.match(html,/id="report-calculations"/);
   assert.match(html,/id="report-financial"/);
