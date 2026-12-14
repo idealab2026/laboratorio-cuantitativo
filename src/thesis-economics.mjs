@@ -50,7 +50,18 @@ const ref=x=>typeof x==="number"?(x<0?"("+x+")":String(x)):x.a;
 const expr=(v,a)=>({v,a});
 const bin=(sign,f)=>(a,b)=>expr(f(value(a),value(b)),`(${ref(a)}${sign}${ref(b)})`);
 const plus=bin("+",(a,b)=>a+b), sub=bin("-",(a,b)=>a-b), times=bin("*",(a,b)=>a*b);
-const div=bin("/",(a,b)=>a/b), pow=bin("^",(a,b)=>a**b);
+// The seven annual discount factors are integer powers. Native pow can
+// disagree by one ULP across runtimes. For [1,2), units of 2^-52 represent
+// the input exactly. Exponentiate the integer and round once to binary64.
+// Fractional horizons (CAGR) retain the original date-based expression.
+function discountPower(base,years){
+ if(base>=1 && base<2 && Number.isInteger(years) && years>=1 && years<=7){
+  const significand=BigInt(base*2**52);
+  return Number(significand**BigInt(years))/2**(52*years);
+ }
+ return base**years;
+}
+const div=bin("/",(a,b)=>a/b), pow=bin("^",discountPower);
 const add=(...args)=>args.reduce(plus),mul=(...args)=>args.reduce(times);
 const fn=(name,f)=>(...arr)=>expr(f(...arr.map(value)),name+"("+arr.map(ref).join(",")+")");
 const max=fn("MAX",Math.max),min=fn("MIN",Math.min);

@@ -3,8 +3,8 @@
 // Dimensionless rates in the cash model, USD millions and millions of shares.
 import {renderThesisLatex} from "./thesis-latex.mjs?v=8409af78cfed";
 
-import {series94,next94} from "./thesis-cash.mjs?v=19a3c70cdbbd";
-import {hims94,rights94} from "./thesis-choice.mjs?v=210c7db8ffc9";
+import {series94,next94} from "./thesis-cash.mjs?v=00301428e7c6";
+import {hims94,rights94} from "./thesis-choice.mjs?v=bfada25bb9c2";
 const d94=series94.HIMS;
 const output=next94(d94);
 const observed=output.e.annual,mean=output.e.mean;

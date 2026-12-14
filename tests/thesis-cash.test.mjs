@@ -304,3 +304,18 @@ test("HIMS · volumen independiente de la monetización y del descuento por cost
   check(b.annual[3].sales,6500+f.volumeEffect);
  }
 });
+
+test("HIMS · las siete potencias de descuento se redondean una vez en cualquier motor",()=>{
+ const {paths}=build943(series94.HIMS.rows);
+ for(const p of paths){
+  const factor=1+p.rate;
+  const mantissa=BigInt(factor*2**52);
+  let exact=1n;
+  for(const [i,step] of p.transition.entries()){
+   exact*=mantissa;
+   const discount=Number(exact)/Number(1n<<BigInt(52*(i+1)));
+   assert.equal(step.pv,step.fcf/discount);
+  }
+  assert.equal(p.far,p.tv/(Number(exact)/Number(1n<<364n)));
+ }
+});

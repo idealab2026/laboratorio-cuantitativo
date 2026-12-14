@@ -1,13 +1,13 @@
 {
   "version": "2026-12-14.1",
   "scope": "9.4.4 · Objetivos del plan, prueba de costes, capital y duración. Única migración de HIMS. Las otras siete valoraciones mantienen la revisión 2026-12-13.2.",
-  "selector_sha256": "210c7db8ffc9f7e944b9ac0f3e109b495abf1e14004ec0371581ff19cb732db4",
+  "selector_sha256": "bfada25bb9c24b4c5b786070dd56d320ce368627594506b4b23db7c42072ba67",
   "reports": {
     "HIMS": {
       "version": "2026-12-14.1",
       "series_sha256": "aee762578ca183e2f4ea52555e0eadefd7cfe1d4984061cd53c8b124e9b55e75",
       "section_sha256": "ce6d07a2e5377dcc3e0900d0c6191e3a3ac526b6d37c92ac006a317b173257f1",
-      "independent_review_sha256": "aa5056ba1d90d3f840197c2701aa9a7465c8b2c7477a749e45601809bca32fa8",
+      "independent_review_sha256": "0da433049e4cea334b576bb718db7de7deb3bbf2419abc29cbb3559b7e40fcd0",
       "review_scope": "G01–G05 · Revisada con reservas delimitadas",
       "pdf_sha256": "e6c31c6e494a05d53ccd330f311d54da06ffdb57b8df535cf63da6181c341bdf",
       "xlsx_sha256": "f1eba618429cdc5b90806f3c289125e7f7420082c7b3ebed54d6703e07ee9725",
@@ -45,7 +45,7 @@
         "G02": "2be5253b0d07dcbe09206b209cf4fab3823f2d171bbec32091b63d5f38351d92",
         "G03": "d547a372b90021ee422c8985f57e2d28f41d80705746f30ebec6700c8dbac5f8",
         "G04": "b05bc601af143c9765d7339d4495d768f41d25b6d4a259223afdd414629bb103",
-        "G05": "aa5056ba1d90d3f840197c2701aa9a7465c8b2c7477a749e45601809bca32fa8"
+        "G05": "0da433049e4cea334b576bb718db7de7deb3bbf2419abc29cbb3559b7e40fcd0"
       },
       "scope": "revised_exit",
       "decision_page": 150,
@@ -527,7 +527,7 @@
         "G05": "Paridad del libro, la web y la impresión. Se comprueba cada objetivo en ambos sentidos y la suspensión ante falta de fondos. Los dictámenes de la edición anterior mantienen su propio alcance."
       },
       "renderer_sha256": "e3ac7d3344d3187c68b39b02434a2e581f58720a7b6a39a7412d3c5e0574ffb8",
-      "method_map_sha256": "c76135f92d505a3b672aafcd78ba1846bdce2f291f550125ec96f9594962d54e",
+      "method_map_sha256": "1b544f9e3e985dab67f96608b1341dafa73f342a040399e3a21362b4005bcba6",
       "prior_version": "2026-12-13.3",
       "prior_review_sha256": "458691f8d471041af1498ddf5334d8a24c2071c4b2ec880bff708ba73c40ba1a",
       "previous_942_price_usd": 5.8231711041361045,
@@ -562,7 +562,8 @@
           "precio": 32.01323734050795,
           "variacion": 4.02935572518744
         }
-      ]
+      ],
+      "delivery_review_sha256": "aa5056ba1d90d3f840197c2701aa9a7465c8b2c7477a749e45601809bca32fa8"
     },
     "ADBE": {
       "series_sha256": "2e8bf5649f85a975c64e4d0c65f76355b500a0a6884eaedf974082ae7e7277de",
@@ -841,7 +842,7 @@
   "active": [
     "HIMS"
   ],
-  "engine_sha256": "f8a249250853ef946d46bcf049b19908f1167fac67a7cbe5d98af20d2fa71040",
+  "engine_sha256": "cecc7dadaa14ce08d17374016abac457f76bc6634d817cab60ec4b6ad95f8acc",
   "retained": {
     "ADBE": {
       "version": "2026-12-13.2",
