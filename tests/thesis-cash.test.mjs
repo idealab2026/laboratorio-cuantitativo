@@ -102,7 +102,7 @@ test("9.4 · HIMS rights, dated return, no re-rating by division through zero",(
  const {valid,scenarios,last,b}=review94(series94.HIMS);
  assert.equal(valid.n,8);assert.equal(b.p,"2024Q2");
  check(last.n,-241.065);check(last.c,8.244);
- check(series94.HIMS.archive.price,13.76547592115);check(scenarios[0].price,13.86939565558);check(scenarios[0].entry,6.82531936235);check(scenarios[7].price,15.17072482170);
+ check(series94.HIMS.archive.price,13.76547592115);check(scenarios[0].price,32.01323734051);check(scenarios[0].entry,15.75415209846);check(scenarios[7].price,32.4958412263);
  for(const x of [1,5,10,20,45,95]){
   const m=series94.HIMS.model,p=exit94(m,x);
   check(m.shares*p+m.options.reduce((v,[q,s])=>v+q*Math.max(0,p-s),0),Math.max(0,m.flow*x-m.net));
@@ -115,7 +115,7 @@ test("9.4 · HIMS rights, dated return, no re-rating by division through zero",(
 import {select94,rights94,himsChoice,himsCases,hims94,choiceInputs,evidence94} from "../src/thesis-choice.mjs";
 import {next94,reviseRecord94,himsDecisions94} from "../src/thesis-cash.mjs";
 test("Selection and valuation never depend on a legacy multiple, persistence or target",()=>{
- const answers={HIMS:13.86939565558,ADBE:334.24082459,MSFT:503.14299424,META:585.72490706,PLTR:112.90346483,CAT:679.07103376,SYM:10.29294082,NAUT:.27636975};
+ const answers={HIMS:32.01323734051,ADBE:334.24082459,MSFT:503.14299424,META:585.72490706,PLTR:112.90346483,CAT:679.07103376,SYM:10.29294082,NAUT:.27636975};
  for(const [k,d] of Object.entries(series94)){
   let copy=structuredClone(d);
   for(const key of ["price","multiple","persistence","implicit","target"]){
@@ -161,7 +161,7 @@ test("HIMS persistence is a diagnostic after pricing, conditional on duration, f
  const broken=structuredClone(rows);broken[5].pub=broken[5].date;
  assert.throws(()=>evidence94(broken));assert.throws(()=>select94("UNKNOWN",rows,{}));
  assert.throws(()=>himsChoice(rows,"base",{...hims94,rate:0}));
- for(const key of ["1-3","9-5","9-8","13-2"])assert.ok(himsDecisions94()[key].includes(key==="9-5"?"13,869":"13,87"),key);
+ for(const key of ["1-3","9-5","9-8","13-2"])assert.ok(himsDecisions94()[key].includes(key==="9-5"?"32,013":"32,01"),key);
 });
 
 test("PLTR · SBC remains in EBIT, extra issuance is only a stress",()=>{
@@ -180,7 +180,7 @@ test("NAUT · terminal sensitivities keep transition investment exactly once",()
  }
 });
 
-import {actual943,scenarios943,build943,release943,kpi943} from "../src/thesis-economics.mjs";
+import {reconcileMandate,actual943,scenarios943,build943,release943,kpi943} from "../src/thesis-economics.mjs";
 test("HIMS · the fourth scenario is solved, not blended, with 63 monthly funding decisions",()=>{
  const d=series94.HIMS,{paths,months,grid}=build943(d.rows);
  assert.equal(THESIS_FRAMEWORK.version,release943);
@@ -210,7 +210,7 @@ test("HIMS · the fourth scenario is solved, not blended, with 63 monthly fundin
   for(const bridge of p.bridge)check(bridge.at(-1),p.price);
  }
  check(paths[1].bridge[0][0],13.76547592115);check(paths[1].bridge[1][0],5.823171104);
- check(paths[1].returnsTest[0].price,9.0768412616);
+ check(paths[1].returnsTest[0].price,16.003231007526);
  assert.ok(build943(d.rows,actual943,scenarios943,{noCut:true}).stress.headroom<0);
  assert.equal(build943(d.rows,actual943,scenarios943,{issue:.75}).paths[0].feasible,false);
 });
@@ -220,8 +220,8 @@ test("G05 · guidance, demand, gross profit and delayed collections propagate to
   const facts=structuredClone(actual943),a=structuredClone(scenarios943);
   if(type==="guidance")facts.guide[23][0]+=5;
   if(type==="customers")a.volume[0][1]+=.01;
-  if(type==="costs")a.gross31[1]-=.01;
-  if(type==="credibility")for(const x of facts.annual)x[0]-=180;
+  if(type==="costs")facts.kpis.at(-1)[4]-=1;
+  if(type==="credibility")for(const x of facts.annual)x[0]-=5;
   const p=build943(rows,facts,a).paths[1];
   assert.ok(Math.abs(p.price-base.price)>1e-5,type);
  }
@@ -229,7 +229,7 @@ test("G05 · guidance, demand, gross profit and delayed collections propagate to
  assert.ok(test({collection:100,release:true}).price>test({collection:100}).price);
  assert.throws(()=>test({comparable:false}));assert.throws(()=>test({rate:.015}));
  const html=Object.values(himsDecisions94()).join("")+renderCashReview("HIMS");
- for(const id of ["operating_scale", "operating_conversion", "operating_market", "credibility_sales", "credibility_profit", "guide_link", "operating_path", "margin_drivers", "earnings_bridge", "funding_path", "operating_kpis", "operating_ltm", "terminal_evidence", "terminal_path", "value_bridge", "plan_test"])assert.ok(html.includes('id="'+id+'"'),id);
+ for(const id of ["operating_scale", "operating_conversion", "operating_market", "credibility_sales", "credibility_profit", "guide_link", "operating_path", "margin_drivers", "earnings_bridge", "funding_path", "operating_kpis", "operating_ltm", "terminal_evidence", "terminal_path", "value_bridge", "plan_test", "gross_evidence", "goal_landing", "cost_path", "plan_refutation"])assert.ok(html.includes('id="'+id+'"'),id);
  for(const table of html.matchAll(/<table id="(.*?)">([\s\S]*?)<\/table>/g)){
   const width=table[2].match(/scope="col"/g).length;
   for(const row of table[2].split("<tbody>")[1].matchAll(/<tr>(.*?)<\/tr>/g))
@@ -255,6 +255,67 @@ test("HIMS · una única edición activa con calendario, objetivos y controles p
  }
  for(const id of ["scenario_fundamentals","scenario_targets","scenario_paths","scenario_total_return","entry_price","valuation_sensitivity"])
   assert.equal(contents.split(`id="chart-${id}"`).length,2,id);
- for(const id of ["1-3","9-5","9-8","13-2"])assert.ok(blocks[id].includes("13,87"),id);
+ for(const id of ["1-3","9-5","9-8","13-2"])assert.ok(blocks[id].includes("32,01"),id);
  for(const id of ["1-3","13-1","13-2","13-3"])assert.doesNotMatch(blocks[id],/13,77|46,43|5,82\b/);
+});
+
+test("HIMS · cada desvío de un plan favorable se acredita en ambos sentidos",()=>{
+ const rows=series94.HIMS.rows;
+ const {facts:f,mandate:m,paths:[,b,,p]}=build943(rows);
+ check(f.eligible,1);check(f.status,1);
+ check(b.annual[3].sales,6500);check(p.annual[3].adjusted,1300);
+ check(f.delta,12*2.8395*(f.budget-381.174/(3*2.8395)));
+ check(b.annual[3].adjusted,1300+f.delta);
+ check(f.grossGap,f.revision-f.delta/6500);
+ check(f.durable+f.recovery,f.drop);
+ check(f.oneOff+f.remaining,f.m9old-f.m9);
+ check(f.unitLedger,6500*(1-f.gross));
+ assert.ok(f.lowEffect<0&&f.highEffect>0);
+ for(const sign of [-1,1]){
+  const better=build943(rows,actual943,scenarios943,{unitChange:sign}).paths[1];
+  check(better.annual[3].adjusted,b.annual[3].adjusted-sign*12*2.8395);
+  assert.ok((better.price-b.price)*sign<0);
+  for(const [i,n]of [100,65].entries()){
+   const policy=structuredClone(scenarios943);policy.mandate[i]+=n*sign;
+   const v=build943(rows,actual943,policy);
+   check(v.paths[3].annual[3][i?"adjusted":"sales"],policy.mandate[i]);
+   assert.ok((v.paths[1].price-b.price)*sign>0);
+   assert.notEqual(v.paths[1].grossRaised,b.grossRaised);
+   assert.notEqual(v.paths[1].titles,b.titles);
+  }
+ }
+ for(const change of [r=>r.movements.pop(),r=>r.movements.push(r.movements[0]),r=>r.observed.sales++,
+    r=>r.movements[0].support="",r=>r.movements[2].challenge="",r=>r.movements[1].review=" "]){
+  const copy=structuredClone(m);change(copy);assert.throws(()=>reconcileMandate(copy));
+ }
+ const lost=structuredClone(actual943);
+ for(const x of lost.annual)x[0]-=180;
+ assert.throws(()=>build943(rows,lost),/reabrir/);
+});
+test("HIMS · volumen independiente de la monetización y del descuento por coste",()=>{
+ const rows=series94.HIMS.rows;
+ for(const [growth,expected]of [[.1,29.8811208414],[0,12.2141584646]]){
+  const policy=structuredClone(scenarios943);
+  policy.volume.slice(0,growth?1:4).forEach(r=>r[1]=growth);
+  const {paths:[,b,,plan],facts:f}=build943(rows,actual943,policy,{volumeTest:true});
+  check(b.annual[3].arpu,plan.annual[3].arpu);check(b.price,expected);
+  check(f.scope,Math.min(f.installed,b.annual[3].subs));
+  check(f.central,1300+f.operatingScale+f.delta);
+  check(b.annual[3].sales,6500+f.volumeEffect);
+ }
+});
+
+test("HIMS · las siete potencias de descuento se redondean una vez en cualquier motor",()=>{
+ const {paths}=build943(series94.HIMS.rows);
+ for(const p of paths){
+  const factor=1+p.rate;
+  const mantissa=BigInt(factor*2**52);
+  let exact=1n;
+  for(const [i,step] of p.transition.entries()){
+   exact*=mantissa;
+   const discount=Number(exact)/Number(1n<<BigInt(52*(i+1)));
+   assert.equal(step.pv,step.fcf/discount);
+  }
+  assert.equal(p.far,p.tv/(Number(exact)/Number(1n<<364n)));
+ }
 });

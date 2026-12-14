@@ -796,6 +796,13 @@ def standalone_html(root, markup, printing=False):
     def place(match):
         heading, key, body = match.groups()
         active = decisions.get(key, "")
+        if key == "1-1":
+            old = "La postura analítica es esperar: el escenario central no acredita margen de seguridad a la referencia de 14,87 USD."
+            new = "La Base parte de los dos mínimos de 2030. A 14,87 USD el retorno central supera el 15 % anual por poco y depende de conseguir capital. La tesis exige confirmar los costes antes de actuar."
+            if body.count(old)!=1:
+                raise ValueError("Unexpected executive decision")
+            amendments.append((new,old))
+            return heading+body.replace(old,new,1)+"</section>"
         if key == "1-2":
             sentence = re.search(r"El múltiplo de salida de aproximadamente 17 veces[^<]*?robusta\.", body)
             if not sentence:
@@ -803,7 +810,7 @@ def standalone_html(root, markup, printing=False):
             replacement = ("El múltiplo refleja el capital que exige crecer después de 2031. "
                            "Los dos ejercicios positivos no acreditan una prima de crecimiento a cinco años. "
                            "Los apartados 9.4 y 9.5 cuantifican la diferencia con los cálculos anteriores.")
-            for before, after in (("El central exige recuperar un margen EBIT del 8\u00a0%","El central exige recuperar un margen EBIT del 8,4 %"),("Las ventas Base están próximas al consenso provisional","El contraste con el consenso requiere actualizar el perímetro")):
+            for before, after in (("El central exige recuperar un margen EBIT del 8\u00a0%","El central exige recuperar un margen EBIT del 12,57 %"),("Las ventas Base están próximas al consenso provisional","El contraste con el consenso requiere actualizar el perímetro")):
                 if body.count(before)!=1:
                     raise ValueError("Unexpected executive summary")
                 body = body.replace(before,after)
@@ -837,7 +844,10 @@ def standalone_html(root, markup, printing=False):
         elif key == "13-4":
             row = ('<tr><td>2026-12-13</td><td>Revisión 9.4.3</td>'
                    '<td>Guía, abonados, costes y capital disponible</td>'
-                   '<td>Cuatro escenarios con transición y financiación condicionada</td></tr>')
+                   '<td>Cuatro escenarios con transición y financiación condicionada</td></tr>'
+                   '<tr><td>2026-12-14</td><td>Revisión 9.4.4</td>'
+                   '<td>Objetivos vigentes y coste por abonado equivalente</td>'
+                   '<td>La Base parte del plan y recoge una diferencia de coste cuantificada</td></tr>')
             if body.count("</tbody>")!=1:
                 raise ValueError("Unexpected revision log")
             new = active+body.replace("</tbody>",row+"</tbody>")
@@ -856,7 +866,7 @@ def standalone_html(root, markup, printing=False):
         unwrapped = unwrapped.replace(new,old,1)
     if markup.count(notice)!=4 or unwrapped!=signed or not all(v in markup for v in decisions.values()):
         raise ValueError("Invalid 9.4 decision layer")
-    markup = markup.replace("Marco 2026-12-11.1.", "Marco 2026-12-13.3. Revisión operativa de 13/12/2026.")
+    markup = markup.replace("Marco 2026-12-11.1.", "Marco 2026-12-14.1. Revisión del plan de 14/12/2026.")
     if printing:
         appendix = '<div class="m94-appendix"><h2>Fuentes · Archivo documental del apartado 12</h2>'+docs+'</div>'
         result = markup.replace(end, end.replace('<script>',appendix+'<script>'))

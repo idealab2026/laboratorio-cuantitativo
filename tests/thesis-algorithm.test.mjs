@@ -33,9 +33,9 @@ test("The three paths reconcile to the independently reviewed price, dates, DCF 
   close(former.flow,num(equity[1]),.00000051);
   const updated={bear:.8998170170356976,base:5.823171104136107,bull:23.88056644100114};
   close(former.price,updated[key]);
-  close(x.exit,{bear:2.0718892805778655,base:13.8693956555783,bull:51.217068913893165}[key]);
+  close(x.exit,{bear:2.0718892805778655,base:32.01323734050795,bull:51.217068913893165}[key]);
   close(x.enterprise,x.near+x.far);
-  close(x.c.dcf,{bear:2.419455886214098,base:14.412529975717527,bull:50.050593}[key],.001);
+  close(x.c.dcf,{bear:2.419455886214098,base:32.5269826613323,bull:50.05120531016}[key],.001);
   close(x.cagr,100*((x.exit/14.87)**(365.25/1853)-1));
   close(former.ev,former.recurrent/.12);
   close(x.enterprise,x.flow*x.multiple);
@@ -59,10 +59,12 @@ test("The three paths reconcile to the independently reviewed price, dates, DCF 
 test("The multiple, financing, options and convertible are applied once, after solving the rights for each scenario",()=>{
  const [lo,mid,hi]=["bear","base","bull"].map(k=>thesisScenario(k));
  assert.equal(lo.c.options,0);
- assert.equal(mid.premium,0);
+ close(mid.premium,mid.exit*402.5*33.859/1000-402.5);
  close(hi.premium,hi.exit*402.5*33.859/1000-402.5);
- close(mid.claims,48.85241120319+1.640075*2.43+2.08564*5.01+4.001*6.21);
+ close(mid.claims,-15.117978161822293-mid.premium+1.640075*2.43+2.08564*5.01+4.001*6.21);
  close(mid.c.options,7.726715);
+ close(mid.shares+402.5*33.859/1000,mid.titles);
+ close((mid.enterprise-mid.debt+mid.paid)/mid.titles,mid.exit);
  close(hi.c.options,7.726715);
  assert.ok(hi.exit>402.5/(402.5*33.859/1000));
  for(const x of priorPaths)close(x.ev,x.e.mean*x.persistence*x.economic);
@@ -75,6 +77,7 @@ test("The multiple, financing, options and convertible are applied once, after s
 
 test("The map covers each canonical section without adding weights to qualitative controls",()=>{
  const html=renderThesisFramework();
+ assert.match(html,/class="ta-mandate"/);assert.match(html,/63,07/);assert.match(html,/137,29/);
  assert.deepEqual(Object.keys(sectionRoutes).sort(),Object.keys(THESIS_IMPACT).sort());
  assert.equal((html.match(/data-gate="/g)??[]).length,5);
  assert.equal((html.match(/<optgroup /g)??[]).length,13);
@@ -108,7 +111,7 @@ test("Each epigraph routes to documented drivers or a control. HIMS cost lines d
  assert.deepEqual(sectionChannels["9.4"],["x"]);
  assert.deepEqual(sectionChannels["8.1"],["v"]);
  assert.deepEqual(sectionChannels["13.4"],[]);
- for(const [key,expected] of [["base",8.4],["bear",4.484287767315942],["bull",14],["plan",14.686030769230773]]){
+ for(const [key,expected] of [["base",12.573849673113757],["bear",4.484287767315942],["bull",14],["plan",14.686030769230773]]){
   const m=thesisScenario(key),d=assumptionBridge(m);
   close(d.currentMargin+d.rows.reduce((s,r)=>s+r.points,0),expected);
   close(m.c.margin*100,expected);
@@ -117,10 +120,10 @@ test("Each epigraph routes to documented drivers or a control. HIMS cost lines d
  }
  const d=assumptionBridge(thesisScenario());
  close(d.currentMargin,-66.146/890.373*100);
- close(d.rows[4].points,151.482/890.373*100-8.8);
- close(d.weight,(151.482/890.373*100-8.8)/(8.4-d.currentMargin));
- close(d.stress,.084+.088-272.724/2347.637);
- close(d.stressFlow,243.2859445361338+6503.147846268896*(d.stress-.084)*.75);
+ close(d.rows[4].points,151.482/890.373*100-8.3);
+ close(d.weight,(151.482/890.373*100-8.3)/(12.573849673113757-d.currentMargin));
+ close(d.stress,.12573849673113757+.083-272.724/2347.637);
+ close(d.stressFlow,466.7460953398123+7554.965116279067*(d.stress-.12573849673113757)*.75);
 });
 
 test("Pages includes the same versioned notebook reader in the portal and the HIMS delivery",()=>{

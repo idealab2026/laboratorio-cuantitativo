@@ -1,11 +1,11 @@
-// MIDAS 9.4.3. Assumptions are conditional hypotheses, independent of entry and exit prices.
-export const release943 = "2026-12-13.3";
+// MIDAS 9.4.4. Assumptions are conditional hypotheses, independent of entry and exit prices.
+export const release943 = "2026-12-14.1";
 export const labels943=["Bear","Base","Bull","Cumplimiento del plan estratégico de la dirección"];
 export const evidence943=[
  ["Previsión y resultado","La primera horquilla de cada ciclo anual se superó en ingresos de 2021 a 2024. En 2025 se quedó dentro y ligeramente por debajo del centro. El EBITDA ajustado superó cuatro techos y los cinco centros iniciales. El folleto anterior anticipaba 179 y −29 MUSD para 2021. Se separa del rango publicado en marzo y de la proyección de 2022 del mismo folleto. Las revisiones redujeron la sorpresa y el perímetro cambió. En particular, 2025 incorpora Zava y Medici. Medimos ejecución consolidada, sin atribuir toda la diferencia a crecimiento comparable."],
- ["Plan y revisión","En febrero de 2023 se prometieron para 2025 al menos 1.200 de ventas y 100 de EBITDA ajustado. En 2024 ya se alcanzaron 1.476,514 y 176,873. Damos al plan de 2030 una prueba operativa completa. El tramo alto conserva el crecimiento necesario si vuelven las altas. Para el próximo trimestre usamos la intersección de las dos guías más recientes, anual y trimestral, tras contrastar el historial. No extrapolamos los excesos del periodo de lanzamiento ni convertimos aciertos en probabilidades."],
- ["La excepción de 2026","En febrero y mayo se excluía Eucalyptus. En agosto ya se incluía. Entre agosto y noviembre el centro de ventas pasó de 3.200 a 3.140 y el EBITDA ajustado de 300 a 267. En el tercer trimestre se facturaron 890,373 frente a 880–900 y el ajustado fue 82,388 frente a 75–95. El primer trimestre incorporó ajustes de reestructuración y el tercero excluyó divisas. Sin ese último ajuste el trimestre daría 78,324. El acierto cercano permite usar el centro revisado. La reducción de beneficios limita la extrapolación a años lejanos."],
- ["Calendario de cobro · temporal","En la llamada se cuantifican 18 MUSD de ingresos aplazados en septiembre hasta el cuarto trimestre y al menos 20 de impacto anual previsto en ventas y ajustado por membresías de diciembre. Se solapan horizontes. No sumamos ambos ni los añadimos de nuevo al flujo. Cobrar antes de reconocer ingresos no mejora por sí mismo la economía de cada pedido. Verificar el devengo en enero y el nuevo saldo diferido."],
+ ["Plan y revisión","En febrero de 2023 se prometieron para 2025 al menos 1.200 de ventas y 100 de EBITDA ajustado. En 2024 ya se alcanzaron 1.476,514 y 176,873. La Base y el caso de cumplimiento parten de ambos objetivos de 2030. El tramo alto conserva el crecimiento necesario si vuelven las altas. Para el próximo trimestre usamos la intersección de las dos guías más recientes, anual y trimestral, tras contrastar el historial. No extrapolamos los excesos del periodo de lanzamiento ni convertimos aciertos en probabilidades."],
+ ["La excepción de 2026","En febrero y mayo se excluía Eucalyptus. En agosto ya se incluía. Entre agosto y noviembre el centro de ventas pasó de 3.200 a 3.140 y el EBITDA ajustado de 300 a 267. En el tercer trimestre se facturaron 890,373 frente a 880–900 y el ajustado fue 82,388 frente a 75–95. El primer trimestre incorporó ajustes de reestructuración y el tercero excluyó divisas. Sin ese último ajuste el trimestre daría 78,324. El acierto cercano permite ajustar el centro revisado dentro del intervalo vigente. La reducción de beneficios limita la extrapolación a años lejanos."],
+ ["Calendario de reconocimiento · temporal","En la llamada se cuantifican 18 MUSD de ingresos aplazados en septiembre hasta el cuarto trimestre y al menos 20 de impacto anual previsto en ventas y ajustado por membresías de diciembre. Se solapan horizontes. No sumamos ambos ni los añadimos de nuevo al flujo. Cobrar antes de reconocer ingresos no mejora por sí mismo la economía de cada pedido. Verificar el devengo en enero y el nuevo saldo diferido."],
  ["Precios y captación · inversión","La dirección atribuye también el recorte a precios más bajos y más marketing en Reino Unido y Alemania. En EE. UU. moderó la captación en control de peso. Vincula parte de la caída secuencial de 103 mil abonados a esto y a la migración internacional de marcas. Sin altas brutas ni bajas por cohorte no se puede separar el efecto de la retención. Por eso el cierre de diciembre se sitúa desde otra caída de 103 mil hasta estabilidad. El central interpola ambos extremos."],
  ["Geografía · cambio de perímetro","EE. UU. pasó de 543,523 a 657,089 MUSD y el resto de 55,453 a 233,284. De los 291,397 adicionales, unos 135 pertenecen a Eucalyptus, consolidada desde junio. La nota 3 indica aproximadamente el 15 % del total. Quedan unos 156,4 de aumento, un 26,1 % frente al trimestre anterior comparable. La misma nota sitúa en torno al 15 % el peso pro forma también en el trimestre comparable. El resto incluye Canadá, otras compras, marcas, divisa y precio. La dirección prevé al menos 650 internacionales en 2026. Tras 442,863 en nueve meses exige 207,137 en el cuarto. La anualización de Eucalyptus ayuda al arranque y no se añade otra vez al proyectar desde la base de clientes de diciembre."],
  ["Marca y genéricos · mezcla","El coste de producto y envase creció un 176 %, el envío un 64 % y la consulta un 32 %. La venta de GLP-1 de marca eleva el ingreso por paciente y el coste de compra. El acuerdo con Novo y la incorporación de Lilly amplían la oferta, pero los términos económicos por receta y el reparto de descuentos no son públicos. No atribuimos a Lilly ventas del trimestre cerrado antes del anuncio de noviembre ni suponemos exclusividad. Las fórmulas magistrales no equivalen a genéricos aprobados."],
@@ -16,30 +16,32 @@ export const evidence943=[
  ["Calidad de caja","En nueve meses el flujo operativo de 118,810 menos 107,997 de inversión pagada deja 10,813. El aumento de proveedores aportó 351,189 pero el activo incluye 345,3 de descuentos de fabricante por cobrar. La primera cifra es un cambio en el flujo y la segunda un saldo. No se compensan directamente. Un retraso de cobro inmoviliza efectivo aunque el beneficio no cambie. La conversión de ventas en efectivo, junto con los pagos de compras y el vencimiento de 2030, limita el valor por acción."]
 ];
 export const scenarios943={
+ mandate:[6500,1300],
  // Each vector is ordered Bear, Base, Bull, strategic plan. Annual trajectories interpolate disclosed endpoints.
  close:[-103,-51.5,0,-51.5],
- volume:[[.04,.12,.19,.16],[.04,.13,.19,.17],[.05,.12,.17,.16],[.05,.11,.15,.15],[.05,.09,.13,.12]],
- ticket:[[-.06,.01,.025,.02],[-.015,.035,.045,.02],[0,.03,.04,.02],[.01,.025,.035,.02],[.01,.02,.03,.025]],
- gross27:[.545,.56,.575,.56],gross31:[.565,.605,.635,.625],
- marketing27:[.30,.29,.28,.29],marketing31:[.285,.265,.255,.26],
- service27:[.125,.12,.116,.12],service31:[.11,.104,.10,.10],
- tech27:[.077,.075,.073,.075],tech31:[.067,.064,.06,.062],
- ga27:[.134,.124,.116,.124],ga31:[.094,.088,.08,.083],
- sbc27:[.068,.064,.06,.064],sbc31:[.055,.046,.04,.043],
- cap27:[.05,.055,.06,.058],cap31:[.039,.044,.05,.048],
+ volume:[[.04,.16,.19,.16],[.04,.17,.19,.17],[.05,.16,.17,.16],[.05,.15,.15,.15],[.05,.12,.13,.12]],
+ ticket:[[-.06,null,.025,null],[-.015,null,.045,null],[0,null,.04,null],[.01,null,.035,null],[.01,.025,.03,.025]],
+ gross27:[.545,.56,.575,.56],gross31:[.565,null,.635,null],
+ marketing27:[.30,.29,.28,.29],marketing31:[.285,.26,.255,.26],
+ service27:[.125,.12,.116,.12],service31:[.11,.10,.10,.10],
+ tech27:[.077,.075,.073,.075],tech31:[.067,.062,.06,.062],
+ ga27:[.134,.124,.116,.124],ga31:[.094,.083,.08,.083],
+ sbc27:[.068,.064,.06,.064],sbc31:[.055,.043,.04,.043],
+ cap27:[.05,.058,.06,.058],cap31:[.039,.048,.05,.048],
  wc:[.12,.08,.065,.08],grant:[10,15,20,15],g:[.02,.0225,.025,.0225],
 };
 
 
 export const actual943={"releases": [["2021-03-18", "https://www.sec.gov/Archives/edgar/data/1773751/000119312521085788/d24335dex991.htm"], ["2021-05-17", "https://www.sec.gov/Archives/edgar/data/1773751/000162828021010434/hims-20210331x8xkearningre.htm"], ["2021-08-11", "https://www.sec.gov/Archives/edgar/data/1773751/000177375121000034/hims-20210630x8xkearningre.htm"], ["2021-11-10", "https://www.sec.gov/Archives/edgar/data/1773751/000177375121000053/hims-20210930x8xkearningre.htm"], ["2022-02-22", "https://www.sec.gov/Archives/edgar/data/1773751/000177375122000030/hims-20211231x8xkearningre.htm"], ["2022-05-09", "https://www.sec.gov/Archives/edgar/data/1773751/000177375122000116/hims-20220331x8xkearningre.htm"], ["2022-08-08", "https://www.sec.gov/Archives/edgar/data/1773751/000177375122000162/hims-20220630x8xkearningre.htm"], ["2022-11-07", "https://www.sec.gov/Archives/edgar/data/1773751/000177375122000226/hims-20220930x8xkearningre.htm"], ["2023-02-27", "https://www.sec.gov/Archives/edgar/data/1773751/000177375123000027/hims-20221231x8xkearningre.htm"], ["2023-05-08", "https://www.sec.gov/Archives/edgar/data/1773751/000177375123000123/hims-20230331x8xkearningre.htm"], ["2023-08-07", "https://www.sec.gov/Archives/edgar/data/1773751/000177375123000204/hims-20230630x8xkearningre.htm"], ["2023-11-06", "https://www.sec.gov/Archives/edgar/data/1773751/000177375123000276/hims-20230930x8xkearningrea.htm"], ["2024-02-26", "https://www.sec.gov/Archives/edgar/data/1773751/000177375124000023/hims-20231231x8xkearningsra.htm"], ["2024-05-06", "https://www.sec.gov/Archives/edgar/data/1773751/000177375124000130/hims-20240331x8xkearningsr.htm"], ["2024-08-05", "https://www.sec.gov/Archives/edgar/data/1773751/000177375124000246/hims-20240630x8xkearningsr.htm"], ["2024-11-04", "https://www.sec.gov/Archives/edgar/data/1773751/000177375124000337/hims-20240930x8xkearningsr.htm"], ["2025-02-24", "https://www.sec.gov/Archives/edgar/data/1773751/000177375125000059/hims-20241231x8xkearningsr.htm"], ["2025-05-05", "https://www.sec.gov/Archives/edgar/data/1773751/000177375125000152/hims-20250331x8xkearningsr.htm"], ["2025-08-04", "https://www.sec.gov/Archives/edgar/data/1773751/000177375125000248/hims-20250630x8xkearningsr.htm"], ["2025-11-03", "https://www.sec.gov/Archives/edgar/data/1773751/000177375125000352/hims-20250930x8xkearningsr.htm"], ["2026-02-23", "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000019/hims-20251231x8xkearningsr.htm"], ["2026-05-11", "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000074/hims-20260331x8xkearningsr.htm"], ["2026-08-10", "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000161/hims-20260630x8xkearningsr.htm"], ["2026-11-09", "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000242/hims-20260930x8xkearningsr.htm"]], "guide": [[195, 205, -45, -35], [221, 227, -45, -35], [251, 255, -40, -35], [263, 265, -37, -35], [365, 380, -30, -20], [410, 425, -30, -20], [470, 485, -27, -20], [519, 522, -20, -18], [735, 755, 20, 30], [810, 830, 25, 30], [830, 850, 35, 40], [868, 873, 43, 46], [1170, 1200, 100, 120], [1200, 1230, 120, 135], [1370, 1400, 140, 155], [1460, 1465, 173, 178], [2300, 2400, 270, 320], [2300, 2400, 295, 335], [2300, 2400, 295, 335], [2335, 2355, 307, 317], [2700, 2900, 300, 375], [2800, 3000, 275, 350], [3100, 3300, 275, 325], [3130, 3150, 257, 277]], "annual": [[271.878, -30.079], [526.916, -15.779], [872, 49.515], [1476.514, 176.873], [2347.637, 317.984]], "kpis": [["2021Q4", 554, 50, null, 62.098, 204.494, null, 84.699], ["2022Q1", 646, 52, null, 74.756, 239.003, null, 101.314], ["2022Q2", 748, 51, null, 87.176, 278.902, null, 113.563], ["2022Q3", 916, 56, null, 114.453, 338.483, null, 144.836], ["2022Q4", 1040, 55, null, 132.337, 408.722, null, 167.203], ["2023Q1", 1209, 55, null, 153.425, 487.391, null, 190.77], ["2023Q2", 1300, 53, null, 170.158, 570.373, null, 207.912], ["2023Q3", 1426, 54, null, 187.308, 643.228, null, 226.699], ["2023Q4", 1537, 53, null, 204.058, 714.949, null, 246.619], ["2024Q1", 1709, 55, null, 229.095, 790.619, 113.176, 278.171], ["2024Q2", 1864, 57, null, 256.613, 877.074, 123.847, 315.648], ["2024Q3", 2047, 67, null, 317.886, 1007.652, 160.654, 401.556], ["2024Q4", 2229, 73, 75, 369.541, 1173.135, 196.802, 481.139], ["2025Q1", 2366, 84, 85, 430.689, 1374.729, 201.59, 586.01], ["2025Q2", 2439, 74, 76, 416.196, 1534.312, 188.378, 544.833], ["2025Q3", 2471, 80, 81, 442.058, 1658.484, 202.574, 598.976], ["2025Q4", 2511, 82, 83, 444.435, 1733.378, 205.935, 617.818], ["2026Q1", 2584, null, 80, 396.787, 1699.476, 192.812, 608.104], ["2026Q2", 2891, null, 92, 480.803, 1764.083, 229.501, 753.214], ["2026Q3", 2788, null, 105, 509.199, 1831.224, 214.137, 890.373]]};
 export const rationale943=[
- ["Guía y memoria comercial","Tomamos el último intervalo de cada magnitud compatible con lo ya publicado. El centro exige que la mediana de la desviación histórica contra el centro inicial sea no negativa, el último trimestre esté en rango y el perímetro sea aplicable. Ante sesgo negativo se desplaza el centro por el error mediano del último pronóstico, limitado al rango. Ante incumplimiento reciente o ruptura de perímetro se detiene el cálculo. Se reevalúa la capacidad de ejecución por separado en ventas y beneficio. Los extremos de diciembre usan el intervalo común y preservan el ajuste de redondeo."],
- ["Clientes y gasto","Prolongamos de cero a una caída trimestral reciente al estimar diciembre. En 2027 el ritmo central de altas netas del 12 % ronda el crecimiento observado del 13 %, con recuperación de la captación y sin más compras. El 4 % adverso cubre una captación débil y el 19 % favorable replica el segundo trimestre, que sí incluía la compra. El ingreso mensual parte de las ventas implícitas del cuarto trimestre divididas entre abonados medios y tres meses. El 10-Q estima unos 10 USD mensuales menos en el tercer trimestre sin compras puntuales. Este cociente usa todas las ventas aunque solo cuente suscriptores en el denominador. La primera variación central del 1 % permite descuentos frente al salto del 30 % interanual por mezcla. El −6 % reproduce el retroceso interanual del primer trimestre de 2026. Después se desacelera el volumen con la escala y el precio tiende a inflación más venta cruzada moderada."],
- ["Costes por función","El punto de salida es el tercer trimestre. Redondeamos y tensionamos todas las partidas en proporción a ventas. La mayor presencia de marcas y el primer trimestre completo de Eucalyptus sitúan el bruto de 2027 alrededor del 57 %, con presión adicional por precios. El central recupera unos tres puntos a 2031 y el alto unos seis, lejos del 74 % previo. Marketing sube al entrar en nuevos países y mejora después si el bruto acumulado recupera la captación. Prestación y tecnología bajan aproximadamente uno a dos puntos por escala. Administración parte del 17 % con integración, frente al 14,5 % sin los 22,825 de costes identificados. Es la hipótesis más exigente. Se comprueba el importe absoluto y se ensaya un punto adicional. Las cinco líneas incluyen depreciación y acciones."],
- ["Disciplina del plan","Se conserva la escala comercial de diciembre del central y se exige un avance en abonados entre el ritmo actual y el alto. Se despeja la variación anual constante del gasto para vender exactamente 6.500 en 2030. Se despeja también el margen bruto compatible con 1.300 ajustados tras remuneración en acciones, depreciación y gastos. Solo aquí los objetivos son condiciones. El resto surge de las operaciones. Hasta 2031 se interpolan proporciones desde 2027, salvo el bruto del plan que alcanza su condición en 2030 y la mantiene. Las sendas son juicios contrastables, sin pesos."],
- ["Coste del crecimiento","Las compras de activos de nueve meses rondan el 4,8 % de ventas. El presupuesto inicial del 5–6 % mantiene expansión y baja con la ocupación. El mantenimiento se aproxima por la depreciación material normalizada al 3 % a madurez. Las concesiones capitalizadas rondan el 0,27 % en los últimos doce meses y convergen al 0,2 %. El circulante adicional equivale a unos 24–44 días de ventas incrementales según el cobro de descuentos, con 29 días en Base. Son presupuestos, no plazos contractuales. La remuneración en resultados parte del 6,4 % en nueve meses y cae con la integración. Un mayor margen solo cuenta si permite pagar esas inversiones."]
+ ["Guía y política de ejecución", "El historial es favorable en los cinco ejercicios y en el plan vencido. En 2024 ya se cubrían los dos mínimos para 2025. En 2026 aplicamos a cada centro compatible el error mediano firmado de la última guía anual de 2021 a 2025, acotado a la intersección. Esta revisión es la más próxima al horizonte del cuarto trimestre. El signo puede ser positivo o negativo. No proyectamos a cuatro años los aciertos iniciales. Si la guía vigente o el historial de cumplimiento dejan de ser válidos, se reabre el cálculo."],
+ ["Ingresos y abonados", "La Base parte de las ventas mínimas de 2030. La expansión doméstica del 20,9 % en T3 y la aportación internacional permiten ensayar esa escala. No añadimos adquisiciones futuras. La caída secuencial de 103 mil abonados, la transición de marcas y las compras puntuales impiden elevar automáticamente el objetivo. La estimación de diciembre admite desde repetir esa pérdida hasta estabilizarse. El central interpola el descenso. Sobre ese cierre usamos la senda física del plan, con crecimientos del 16 %, 17 %, 16 % y 15 % entre 2027 y 2030. Son hipótesis de captación neta entre el avance interanual de T3 y el de T2, que incluye compras. Un relanzamiento e integración preceden a la moderación esperada por escala."],
+ ["Gastos que exige el plan", "Recuperar el margen bruto exige diversificar, aumentar el uso de instalaciones y contener costes de marca. El 56 % inicial admite más presión comercial que el 57,19 % de septiembre. A 2030 el marketing pasa del 27,77 % de T3 al 26,75 % con venta cruzada. Prestación baja del 12,04 % al 10,50 % con más actividad por profesional. Tecnología baja del 7,79 % al 6,525 % si los costes de plataforma crecen menos que las ventas. El objetivo más exigente es administración, del 14,45 % sin 22,825 MUSD de integración identificable al 9,325 %. No conocemos cuánto gasto desaparecerá realmente. En 9.10 se estresa cada dependencia."],
+ ["Del compromiso a la Base", "Para evaluar juntos los dos mínimos de 2030 se despeja el gasto mensual necesario y el coste de ventas admisible. Para el equivalente de la actividad presente conservamos el coste mensual observado en T3. Al volumen adicional aplicamos el del plan. La primera parte refleja la presión de tratamientos de marca, envases y envíos. La expansión tiene acceso potencial a más especialidades, genéricos y capacidad propia. La separación se mide en abonados equivalentes. No presupone cohortes intactas ni una tasa conocida de permanencia. Las dos partes son hipótesis comprobables. Una mejora o un deterioro del coste observado se traslada con el mismo signo económico."],
+ ["Inversión, escala y calidad de caja", "El CapEx pagado representaba el 4,8 % de ventas en nueve meses. Los casos Base y Plan presupuestan 5,8 % en 2027 por la expansión y vuelven al 4,8 % en 2031. El soporte de capacidad se estima por depreciación material normalizada al 3 %. Los pagos en acciones capitalizados bajan hacia el 0,2 % desde aproximadamente el 0,27 % LTM. El circulante adicional equivale a unos 29 días de ventas incrementales en Base, sin acreditar un plazo contractual. La remuneración en resultados baja del 6,4 % en nueve meses al 4,825 % en 2030 por escala. Ese descenso reduce el ajuste añadido al EBITDA y las acciones emitidas. Contrastamos las concesiones implícitas con las RSU pendientes."],
+ ["Presupuesto de coste en 2030", "Las celdas B85 y C85 fijan los mínimos. El coste real por relación usa el coste de ventas consolidado entre tres meses y el promedio de abonados iniciales y finales. El permitido usa las ventas objetivo por uno menos el bruto necesario entre doce meses y los abonados medios. En B1411 se calcula doce veces el volumen de referencia por el ahorro firmado permitido menos observado. B1412 suma esa diferencia a la meta de EBITDA ajustado. En el caso de mejora, el signo se invierte. El coste de ventas es distinto de la línea de operaciones y soporte."],
+ ["Horizonte de salida", "Desde 2027 interpolamos el bruto hasta la hipótesis de 2030. En 2031 lo conservamos. Los otros gastos se interpolan hasta 2031. Base y Plan reducen su ritmo de abonados al 12 %, cerca del último crecimiento interanual sin redondear al alza. El gasto por relación avanza un 2,5 % en el ejercicio posterior al plan, próximo al ritmo de madurez con una mejora de mezcla. La duración y el coste del capital se contrastan en el apartado 9.4. Un riesgo reconocido en la operación no resta puntos otra vez al múltiplo."]
 ];
-
 
 // A numeric expression exposes the same operands to the reader, JS and the XLSX.
 // No dynamic code or formula parsing. A reference is reduced to its address at each row.
@@ -48,7 +50,18 @@ const ref=x=>typeof x==="number"?(x<0?"("+x+")":String(x)):x.a;
 const expr=(v,a)=>({v,a});
 const bin=(sign,f)=>(a,b)=>expr(f(value(a),value(b)),`(${ref(a)}${sign}${ref(b)})`);
 const plus=bin("+",(a,b)=>a+b), sub=bin("-",(a,b)=>a-b), times=bin("*",(a,b)=>a*b);
-const div=bin("/",(a,b)=>a/b), pow=bin("^",(a,b)=>a**b);
+// The seven annual discount factors are integer powers. Native pow can
+// disagree by one ULP across runtimes. For [1,2), units of 2^-52 represent
+// the input exactly. Exponentiate the integer and round once to binary64.
+// Fractional horizons (CAGR) retain the original date-based expression.
+function discountPower(base,years){
+ if(base>=1 && base<2 && Number.isInteger(years) && years>=1 && years<=7){
+  const significand=BigInt(base*2**52);
+  return Number(significand**BigInt(years))/2**(52*years);
+ }
+ return base**years;
+}
+const div=bin("/",(a,b)=>a/b), pow=bin("^",discountPower);
 const add=(...args)=>args.reduce(plus),mul=(...args)=>args.reduce(times);
 const fn=(name,f)=>(...arr)=>expr(f(...arr.map(value)),name+"("+arr.map(ref).join(",")+")");
 const max=fn("MAX",Math.max),min=fn("MIN",Math.min);
@@ -68,11 +81,38 @@ export function selection943({evidence,sector,normalized,transition,rate,g,ronic
  return {cap,tail,continuation};
 }
 export const peers943=[["TDOC",1579.273412,-15.427,138.797],["LFMD",88.31234,null,-16.667642],["GDRX",870.13085804,-22.132,154.764],["DOCS",4515.9521,141.086,296.72]];
+// An issuer may use a favourable record only on a compatible perimeter. Every
+// central departure has a signed cash or volume effect and a falsification test.
+export function reconcileMandate({goals,observed,movements}){
+ check943(Object.keys(goals).length>0&&Object.values(goals).every(Number.isFinite),"metas sin cuantificar");
+ const used=new Set();
+ const out={...goals};
+ for(const {id,metric,amount,support,challenge,review} of movements){
+  check943(id&&!used.has(id)&&Object.hasOwn(goals,metric)&&Number.isFinite(amount)&&
+    [support,challenge,review].every(s=>typeof s==="string"&&s.trim()),"desviación sin prueba o duplicada");
+  used.add(id);out[metric]+=amount;
+ }
+ for(const metric of Object.keys(goals)){
+  check943(movements.some(d=>d.metric===metric)&&Math.abs(observed[metric]-out[metric])<1e-6,
+    "diferencia sin atribuir en "+metric);
+ }
+ return {goals,movements,observed};
+}
+
+
 export function build943(rows,src=actual943,policy=scenarios943,stress={}){
+ // Keep all pre-existing model cell addresses stable. Additional driver rows
+ // follow the original ledger, even where an input is consumed earlier.
+ const extra=[],book={};
+ let tailMode=false;
+ const field=(k,title,x,note,fmt="number")=>{
+  const v=input(title,x,note,fmt);book[k]=v;return v;
+ };
+
  const grid=[],ids={},letters="BCDE",agenda=labels943.map((name,i)=>({name,key:["bear","base","bull","plan"][i]}));
- const step=(title)=>grid.push({title,kind:"header",cells:[]});
+ const step=(title)=>(tailMode?extra:grid).push({title,kind:"header",cells:[]});
  function put(label,parts,format="number",note=""){
-  const n=grid.length+1,record={title:label,format,note,cells:[]};grid.push(record);
+  const n=tailMode?1376+extra.length:grid.length+1,record={title:label,format,note,cells:[]};(tailMode?extra:grid).push(record);
   return parts.map((x,j)=>{
    const v=value(x),a=letters[j]+n;
    check943(Number.isFinite(v),label+" "+a);
@@ -102,12 +142,24 @@ export function build943(rows,src=actual943,policy=scenarios943,stress={}){
  const q3=put("3T26 · ventas y ajustado publicados",[src.kpis.at(-1)[7],82.388],"number","Q3 · 8-K");
  const guideQ3=put("3T26 · rangos originales",[880,900,75,95],"number","Q2 · 8-K");
  const guideQ4=put("4T26 · rangos vigentes",[875,895,70,90],"number","Q3 · 8-K");
+ tailMode=true;
+ step("14   ·   Del historial al plan de dirección   /   revisión 9.4.4");
+ const oldSalesGoal=field("priorSales","Meta de ventas 2025",1200,"8-K 27/02/23 · mínimo para 2025");
+ const oldProfitGoal=field("priorProfit","Meta de ajustado 2025",100,"8-K 27/02/23 · mínimo para 2025");
+ const strategic=field("past","Estrategia anterior · menor holgura 2024",min(sub(annual[3][0],oldSalesGoal),sub(annual[3][1],oldProfitGoal)),"Se alcanzaron ambos mínimos un año antes");
+ const historical=field("annualTest","Menor holgura anual sobre los suelos iniciales",min(...annual.flatMap((p,i)=>p.map((x,j)=>sub(x,releases[4*i][2*j])))),"Cinco cierres × dos magnitudes · MUSD");
+ const recent=field("recent","Menor holgura de T3 dentro de ambos rangos",min(...q3.flatMap((x,i)=>[sub(x,guideQ3[2*i]),sub(guideQ3[2*i+1],x)])),"Último trimestre con cierre");
+ const status=field("confirmed","Vigencia y homogeneidad revisadas",stress.comparable===false?0:1,"1 tras verificar ambas metas y su perímetro");
+ const approved=field("eligible","Objetivos admisibles · 1 sí, 0 reabrir",when(0,min(historical,strategic,recent,sub(status,1)),0,1),"Si falla la premisa se reabre el escenario");
+ check943(value(approved)===1,"reabrir la evidencia del plan");
+ tailMode=false;
+
  const quarter=[0,1].map(m=>{
   const [a,b]=releases.at(-1).slice(2*m),[l,h]=guideQ4.slice(2*m);
   const lo=max(sub(a,ytd[m]),l),hi=min(sub(b,ytd[m]),h);
   check943(value(hi)>=value(lo)&&value(q3[m])>=value(guideQ3[2*m])&&value(q3[m])<=value(guideQ3[2*m+1])&&stress.comparable!==false,"reabrir la guía y perímetro");
   const center=div(plus(lo,hi),2);
-  const corrected=max(lo,min(hi,plus(center,when(0,track[m][0],min(0,track[m][1]),0))));
+  const corrected=max(lo,min(hi,plus(center,mul(stress.historyOff?0:1,track[m][1]))));
   return put(m?"4T26 · EBITDA ajustado":"4T26 · ventas",[lo,corrected,hi,corrected],"number","Intersección FY menos 9M con cuarto trimestre");
  });
  const prior=put("Abonados · T2 y T3 en millones",src.kpis.slice(-2).map(x=>x[1]/1000),"number","10-Q · KPI");
@@ -115,7 +167,7 @@ export function build943(rows,src=actual943,policy=scenarios943,stress={}){
  const q4Arpu=four("Ventas al mes por abonado · USD",(_,i)=>div(quarter[0][i],mul(3,div(plus(prior[1],dec[i]),2))));
  const rev26=four("Ventas 2026",(_,i)=>plus(ytd[0],quarter[0][i]));
  const adj26=four("Ajustado 2026",(_,i)=>plus(ytd[1],quarter[1][i]));
- const [target,profit]=put("Plan 2030 · ventas y EBITDA ajustado",[6500,1300],"number","Presentación de noviembre · p. 20");
+ const [target,profit]=put("Plan 2030 · ventas y EBITDA ajustado",policy.mandate,"number","Presentación de noviembre · p. 20");
  const tax=input("Tipo operativo normalizado",.25,"Hipótesis federal y estatal sin créditos","pct");
  const rf=input("Tesoro de EE. UU. a 10 años",.0501,"04/12/26 · curva par","pct");
  const erp=input("Prima de renta variable",.0462,"NYU · ERP implícita 01/12/2026","pct");
@@ -161,18 +213,79 @@ export function build943(rows,src=actual943,policy=scenarios943,stress={}){
  const wcRate=four("Capital circulante / ventas nuevas",policy.wc,"pct");
  const fade=(a,b,j)=>plus(a,mul(sub(b,a),div(j,4)));
  const planGross=input("Plan · bruto necesario en 2030",add(div(profit,target),...["marketing","service","tech","ga"].map(k=>fade(costs[k][0][3],costs[k][1][3],3)),mul(-1,fade(costs.sbc[0][3],costs.sbc[1][3],3)),-.025,div(-25.283,target),-.002),"Margen ajustado menos conciliación más gastos","pct");
+ tailMode=true;
+ step("15   ·   Márgenes observados   /   puntos de comparación sin solapar periodos");
+ const v25=field("v25","Ventas T3 2025",src.kpis.at(-5)[7],"10-Q T3 2026 · comparativo");
+ const gp25=field("gp25","Bruto T3 2025",src.kpis.at(-5)[4],"10-Q T3 2026 · comparativo");
+ const gp26=field("gp26","Bruto T3 2026",src.kpis.at(-1)[4],"10-Q · resultados consolidados");
+ const cost=field("cost","Coste de ventas T3 2026",sub(q3[0],gp26),"Ventas menos beneficio bruto");
+ const deferred=field("deferred","Ingresos desplazados a T4",18,"Llamada T3 · sin efecto en el FCF");
+ const m25=field("m25","Margen T3 2025",div(gp25,v25),"Comparación interanual","pct");
+ const m26=field("m26","Margen T3 2026",div(gp26,q3[0]),"Comparación interanual","pct");
+ field("drop","Caída trimestral interanual",sub(m25,m26),"Diferencia de márgenes","pct");
+ for(const [k,unit]of [["low",0],["high",1]]){
+  const level=field(k,"Bruto comparable si el importe rinde "+unit*100+" %",div(plus(gp26,mul(deferred,unit)),plus(q3[0],deferred)),"Cota mecánica del diferimiento","pct");
+  field(k+"Effect","Efecto temporal si rinde "+unit*100+" %",sub(level,m26),"Comparable menos observado","pct");
+  field(k+"Left","Presión restante si rinde "+unit*100+" %",sub(m25,level),"Sin identificar la parte permanente","pct");
+ }
+ const old9=field("m9old","Margen nueve meses 2025",div(1288.943,1729.819),"10-Q T3 · comparación","pct");
+ const now9=field("m9","Margen nueve meses 2026",div(1386.789,ytd[0]),"10-Q T3 · resultados","pct");
+ const charge=field("charge","Reestructuración en coste de ventas",28.462,"9M26 · estado de flujos. Cero en T3");
+ const oneOff=field("oneOff","Impacto identificado a nueve meses",div(charge,ytd[0]),"Sin atribuir el resto a una sola causa","pct");
+ field("remaining","Diferencia tras la reestructuración",sub(old9,plus(now9,oneOff)),"Mismo periodo de nueve meses","pct");
+ step("16   ·   De los mínimos de 2030 a la estimación central");
+ const subs=field("installed","Volumen mensual de referencia · millones",div(plus(...prior),2),"Promedio de cierres T2 y T3 de 2026");
+ const serviceCost=field("unit","Coste mensual observado · USD",div(cost,mul(3,subs)),"Coste de ventas por abonado equivalente");
+ const required=field("budget","Coste mensual implícito del plan · USD",div(mul(target,sub(1,planGross)),mul(seq[3].subs[3],12)),"Presupuesto total entre volumen del plan");
+ const requiredSaving=field("saving","Reducción de coste que exige el plan",sub(1,div(required,serviceCost)),"Antes de extrapolar eficiencias","pct");
+ const actualVolume=seq[3].subs[1],salesScale=div(actualVolume,seq[3].subs[3]);
+ const activeSales=mul(target,salesScale);
+ const actualProfit=plus(25.283,mul(sub(profit,25.283),salesScale));
+ const volume=field("scope","Actividad mensual a coste observado",min(actualVolume,subs),"Equivalente de actividad, no retención");
+ const spread=field("spread","Ahorro o sobrecoste con signo · USD",sub(required,serviceCost),"Presupuesto menos coste observado");
+ const variance=field("delta","Desviación del EBITDA ajustado · MUSD",mul(12,volume,spread),"Solo volumen de referencia");
+ const central=field("central","EBITDA ajustado central 2030 · MUSD",plus(actualProfit,variance),"Meta más variación por escala y coste");
+ const mg=field("gross","Bruto central 2030",plus(planGross,div(variance,activeSales)),"Mismos gastos del caso de cumplimiento","pct");
+ const fixed=field("flat","Bruto con coste actual en cada unidad",sub(1,div(mul(actualVolume,12,serviceCost),activeSales)),"Estrés sin ahorro de coste unitario","pct");
+ field("durable","Presión persistente hasta 2030 en Base",sub(m25,mg),"Juicio económico frente al T3 de 2025","pct");
+ field("recovery","Recuperación estimada en Base",sub(mg,m26),"Desde T3 de 2026 hasta 2030","pct");
+ field("old","Margen de la versión precedente",plus(.56,mul(.75,sub(.605,.56))),"9.4.3 · solo comparación","pct");
+ field("grossGap","Plan menos margen anterior",sub(planGross,book.old),"Solo comparación de ediciones","pct");
+ field("revision","Base menos margen anterior",sub(mg,book.old),"Solo comparación de ediciones","pct");
+ field("head","Requisitos de crecimiento de ventas",sub(pow(div(target,rev26[1]),.25),1),"CAGR 2026 a 2030","pct");
+ const tension=field("unitChange","Cambio del coste por unidad instalada · USD",stress.unitChange??0,"Ensayo simétrico. Cero en la tesis");
+ const effective=field("eff","Bruto del ensayo central",sub(mg,div(mul(12,volume,tension),activeSales)),"Misma referencia física y volumen del plan","pct");
+ const lock=field("status","Control de hipótesis · 1 o revisar",when(0,min(sub(approved,1),target,profit,planGross,sub(1,planGross),effective,sub(1,effective),
+   sub(quarter[0][2],quarter[0][0]),sub(quarter[1][2],quarter[1][0])),0,1),"Control previo de rangos y elegibilidad");
+ field("volumeEffect","Desvío de ventas por volumen a gasto fijo",sub(activeSales,target),"Senda Base sobre la de cumplimiento");
+ field("operatingScale","EBITDA por desvío de volumen",sub(actualProfit,profit),"Amortización finita constante");
+ field("unitLedger","Coste de ventas por actividad a 2030",mul(12,add(mul(volume,plus(serviceCost,tension)),mul(sub(actualVolume,volume),required))),"Millones de USD · instalada más adicional");
+ check943(value(lock)===1,"revisar guía o márgenes fuera del dominio");
+ tailMode=false;
+
+ // Anchor sales and costs on the same plan. A changed volume or a changed
+ // expense can be isolated independently, without solving price in reverse.
+ for(const prop of ["gross","marketing","service","tech","ga","sbc","cap"]){
+  const pair=costs[prop];
+  if(prop==="gross"){
+   const val=stress.allCost?fixed:stress.fullMargin?planGross:effective;
+   for(const [i,base] of [[1,val],[3,planGross]]){
+    const row=pair[1][i];grid[133].cells[i]={v:value(base),f:"="+base.a};pair[1][i]=expr(value(base),row.a);
+   }
+  }
+ }
  for(const [j,a] of seq.entries()){
   const y=a.y,prev=seq[j-1];
   step("04   ·   "+y+"   /   resultados y conversión a caja");
   const set=(k,l,v,fmt)=>a[k]=four(l,v,fmt);
-  set("ticket","Cambio del ingreso mensual",policy.ticket[j].map((x,i)=>i===3&&j<4?pARPU:x),"pct");
+  set("ticket","Cambio del ingreso mensual",policy.ticket[j].map((x,i)=>(i===1||i===3)&&j<4?pARPU:x),"pct");
   set("arpu","Ingreso mensual · USD",(_,i)=>mul((prev?.arpu||q4Arpu)[i],plus(1,a.ticket[i])));
   set("sales","Ventas",(_,i)=>mul(12,a.subs[i],a.arpu[i]));
   set("inc","Incremento de ventas",(_,i)=>sub(a.sales[i],(prev?.sales||rev26)[i]));
   set("yoy","Crecimiento",(_,i)=>div(a.inc[i],(prev?.sales||rev26)[i]),"pct");
   for(const [k,l]of Object.entries({gross:"Margen bruto",marketing:"Marketing",service:"Prestación",tech:"Tecnología",ga:"Administración",sbc:"Acciones incluidas en gastos",cap:"CapEx total"})){
    const [start,end]=costs[k];
-   set(k,l,(_,i)=>k==="marketing"&&!i&&j&&!stress.noCut?div(mul(seq[0].sales[0],start[0]),a.sales[0]):plus(k==="gross"&&i===3?plus(start[i],mul(sub(planGross,start[i]),Math.min(3,j)/3)):fade(start[i],end[i],j),k==="ga"?(stress.ga??0):0),"pct");
+   set(k,l,(_,i)=>k==="marketing"&&!i&&j&&!stress.noCut?div(mul(seq[0].sales[0],start[0]),a.sales[0]):plus(k==="gross"&&(i===1||i===3)?plus(start[i],mul(sub(end[i],start[i]),Math.min(3,j)/3)):fade(start[i],end[i],j),k==="ga"?(stress.ga??0):0),"pct");
   }
   set("margin","Margen EBIT",(_,i)=>sub(a.gross[i],add(a.marketing[i],a.service[i],a.tech[i],a.ga[i])),"pct");
   set("ebit","EBIT",(_,i)=>mul(a.sales[i],a.margin[i]));
@@ -355,7 +468,20 @@ export function build943(rows,src=actual943,policy=scenarios943,stress={}){
   return result;
  });
  if(!Object.keys(stress).length)check943(paths.every(p=>p.feasible),"examinar financiación fuera del presupuesto");
- return {paths,grid,track:plain(track),months:plain(months),quarter:plain(quarter),planGross:value(planGross)};
+ check943(grid.length===1375,"control de filas del libro");
+ const facts=plain(book),rowIds=Object.fromEntries(Object.entries(book).map(([k,x])=>[k,x.a]));
+ const base=paths[1].annual[3],plan=paths[3].annual[3];
+ const budget={sales:value(target),adjusted:value(profit)};
+ const mandate=!Object.keys(stress).length?reconcileMandate({goals:budget,observed:{sales:base.sales,adjusted:base.adjusted},
+  movements:[
+   {id:"R1",metric:"sales",amount:facts.volumeEffect,support:"Crecimiento doméstico e internacional · 8.1",
+    challenge:"Descenso secuencial de abonados · 8.2",review:"Verificar volumen e ingreso mensual sin puntuales"},
+   {id:"V1",metric:"adjusted",amount:facts.operatingScale,support:"Escala y gastos sobre ventas · 9.1",challenge:"Apalancamiento de estructura · 5.3",review:"Separar amortización fija del esfuerzo variable"},
+   {id:"M1",metric:"adjusted",amount:facts.delta,support:"Coste de ventas sobre la actividad equivalente · 5.3",
+    challenge:"Genéricos canadienses y capacidad disponible · 8.5",review:"Medir coste mensual, mezcla y margen tras captación"}
+  ]}):null;
+ if(mandate)check943(Math.abs(plan.adjusted-budget.adjusted)<1e-6&&Math.abs(plan.sales-budget.sales)<1e-6,"plan no reconciliado");
+ return {paths,grid:[...grid,...extra],track:plain(track),months:plain(months),quarter:plain(quarter),planGross:value(planGross),facts,rowIds,mandate};
 }
 
 export const valuations943=[
@@ -376,7 +502,7 @@ export const valuations943=[
  ["Derechos y precio","Restamos al valor de empresa la deuda final y la reserva, sumamos caja y resolvemos sucesivamente las opciones de 1,640075 a 2,43 USD, 2,08564 a 5,01 y 4,001 a 6,21. Solo se ejercen si hay valor intrínseco. Para la nota de 2032, el equivalente de 33,859 títulos por 1.000 USD solo reemplaza el nominal ya restado si se supera el precio de conversión. Los precios medios no capturan valor temporal ni caducidad individual. Ningún instrumento se descuenta dos veces."]
 ];
 
-// HIMS edition and the mandatory 9.4.3 exhibits. All visible outputs refer to the operating ledger.
+// HIMS edition and the mandatory 9.4.4 exhibits. All visible outputs refer to the operating ledger.
 const sources943=[
  ["Previsión anterior a cotizar · Certain Projected Financial Information","https://www.sec.gov/Archives/edgar/data/1773751/000119312520328764/d47481d424b3.htm"],
  ["10-Q de septiembre · notas 3, 7, 8, 12 y 13, resultados, caja y métricas de negocio","https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/hims-20260930.htm"],
@@ -396,7 +522,7 @@ const sources943=[
  ["NYU · ERP 01/12/2026, distribución ajustada a doce meses","https://pages.stern.nyu.edu/adamodar/New_Home_Page/home.htm"]
 ];
 const url943=(url,title)=>'<a href="'+url.replaceAll("&","&amp;")+'" target="_blank" rel="noopener noreferrer">'+title+'</a>';
-export const refs943=()=>'<p><strong>Dirección y previsiones · 8-K, Financial Outlook y conciliaciones</strong><br>'+actual943.releases.map(([d,url])=>url943(url,d)).join(" · ")+'</p><p><strong>Operaciones, compromisos y tasa de descuento · 9.4.3</strong><br>'+sources943.map(([title,url])=>url943(url,title)).join(" · ")+'</p>';
+export const refs943=()=>'<p><strong>Dirección y previsiones · 8-K, Financial Outlook y conciliaciones</strong><br>'+actual943.releases.map(([d,url])=>url943(url,d)).join(" · ")+'</p><p><strong>Operaciones, compromisos y tasa de descuento · 9.4.4</strong><br>'+sources943.map(([title,url])=>url943(url,title)).join(" · ")+'</p>';
 export const ledger943=()=>({sources:sources943,history:actual943,notes:[...evidence943,...rationale943,...valuations943]});
 export function kpi943(rows){
  return actual943.kpis.map(([p,subs,online,arpu,gross,ltm,paid,rev],i)=>{
@@ -451,7 +577,7 @@ export function exhibits943(d,api){
  const profitTable=table("operating_ltm","Beneficio y capitalización · últimos doce meses y cierre posterior",["Periodo","Bruto","EBIT","FCF norm.","FCFF econ.","Acc. M","Capitaliz.","EV / bruto","EV / V"],series.map(a=>[a.p,...cols(a,"ltm ebit n ec shares capValue"),mx(a.evgp),mx(a.evs)]));
  const cur=series.at(-1),then=series.at(-5),change=k=>pct(cur[k]/then[k]-1);
  const divText=p(`Entre los terceros trimestres de 2025 y 2026 los abonados cambiaron un ${change("subs")}, las ventas LTM un ${change("sales")} y el beneficio bruto LTM un ${change("ltm")}. El precio pasó de ${f(then.price)} a ${f(cur.price)} USD tras los resultados. El EBIT LTM pasó de ${f(then.ebit)} a ${f(cur.ebit)} MUSD y la caja económica de ${f(then.ec)} a ${f(cur.ec)}. El precio incorpora deterioro ya medible y puede anticipar más dilución. La caída por sí sola no demuestra una oportunidad.`,
- `La hipótesis de ineficiencia exige mantener los clientes al abaratar el tratamiento, recuperar contribución tras marketing y cobrar los descuentos sin emitir más acciones que las previstas. El caso central exige todo ello y aun así entrega ${f(b.price)} USD frente a ${f(d.ref)} en la fecha de estudio. El plan sí abriría una diferencia positiva, pero requiere ${pct(plan.annual[3].gross)} de bruto en 2030.`);
+ `La hipótesis de ineficiencia exige mantener los clientes al abaratar el tratamiento, recuperar contribución tras marketing y cobrar los descuentos sin emitir más acciones que las previstas. El caso central exige todo ello y da una salida condicional de ${f(b.price)} USD frente a ${f(d.ref)} en la fecha de estudio. El cumplimiento completo requiere ${pct(plan.annual[3].gross)} de bruto en 2030.`);
  const stress=build943(rows,undefined,undefined,{noCut:true}).stress;
  const tests=[["Mercado",{}],["Prima 2025",{rate:.0924}],["Beta sectorial",{rate:.0501+.0462*.74}],["Tasa del 12 %",{rate:.12}],["Tasa del 14 %",{rate:.14}],["Madurez al 2 %",{g:.02}],["Administración +1 pp",{ga:.01}],["Captación de fondos −25 %",{issue:.75}],["Sin refinanciación",{roll:0}],["Cobro en 2028",{collection:100,release:true}],["Cobro retenido 345,3",{collection:345.3}],["Servicios 131,3 extra",{service:131.3}]];
  const tested=tests.map(([label,opts],j)=>{
@@ -471,10 +597,67 @@ export function exhibits943(d,api){
  const bridge=table("value_bridge","Atribución del precio por acción · USD",["Paso","Desde 17,00×","Cambio","Desde 9,32×","Cambio"],["Salida anterior","Ventas","Margen EBIT","Reinversión y caja","Financiación y dilución","Múltiplo terminal"].map((x,i)=>[x,...b.bridge.flatMap(ar=>[f(ar[i],4),i?f(ar[i]-ar[i-1],4):"—"])]));
  const val=`La salida central de ${f(b.price)} USD implica un CAGR de ${pct(b.cagr)}. Una exigencia del 15 % anual sitúa la entrada en ${f(b.entry)} USD al 4 de diciembre de 2026. Son valores condicionados a obtener financiación. El precio de salida se refiere al 31 de diciembre de 2031.`;
  const note=p("El cuarto caso se denomina «Cumplimiento del plan estratégico de la dirección». Resuelve las dos metas mínimas comunicadas para 2030 y mantiene la metodología de los otros tres casos. No se asignan probabilidades.");
+ const evidence=build943(rows),u=evidence.facts,base30=b.annual[3],guide30=plan.annual[3],first=b.annual[0];
+ const points=x=>f(100*x,3)+" pp";
+ const withCase=opts=>build943(rows,undefined,undefined,opts).paths[1];
+ const flatCost=withCase({allCost:true}),symmetric=withCase({unitChange:2*u.spread}),withoutBias=withCase({historyOff:true});
+ const cappedPolicy=structuredClone(scenarios943);
+ for(const row of cappedPolicy.volume)row[1]=Math.min(row[1],2788/2471-1);
+ const capped=build943(rows,undefined,cappedPolicy,{volumeTest:true}).paths[1];
+ const gaCurrent=(151.482-22.825)/890.373;
+ const stickyGA=structuredClone(scenarios943);
+ for(const k of ["ga27","ga31"])stickyGA[k][1]+=gaCurrent-base30.ga;
+ const alternatives=[
+  ["Sin ahorro unitario",flatCost],["Base",b],["Metas simultáneas",plan],["Mejora simétrica",symmetric],
+  ["Captación limitada",capped],["Central sin sesgo reciente",withoutBias],
+  ["Menor escala administrativa",build943(rows,undefined,stickyGA,{caseGA:true}).paths[1]],
+  ["Presión conjunta",withCase({allCost:true,ga:.01,issue:.75,collection:345.3})]
+ ];
+ const erosion=h("Cuánto puede explicar el calendario")+
+ table("gross_evidence","Deterioro del margen bruto por ventana",["Ventana","Anterior","Actual","Caída","Temporal¹","Resto"],[
+  ["T3 · cota baja",pct(u.m25),pct(u.m26),points(u.drop),points(u.lowEffect),points(u.lowLeft)],
+  ["T3 · misma tasa",pct(u.m25),pct(u.m26),points(u.drop),points(0),points(u.drop)],
+  ["T3 · cota alta",pct(u.m25),pct(u.m26),points(u.drop),points(u.highEffect),points(u.highLeft)],
+  ["Nueve meses",pct(u.m9old),pct(u.m9),points(u.m9old-u.m9),points(u.oneOff),points(u.remaining)]
+ ])+
+ p("¹ Los puntos de diferencia comparan 2025 y 2026. En T3 reintegramos los 18 MUSD desplazados solo para acotar la distorsión. Si la venta diferida rindiera el 0 %, el margen comparable bajaría 1,133 puntos. Si rindiera el 100 %, subiría 0,848. Con el margen medio no cambia. Estas cotas suponen contribución no negativa y sin beneficio superior al ingreso. Conocemos el ingreso, no su coste asociado. El diferimiento no generó efectivo adicional.",
+ "En los nueve meses, 28,462 MUSD de reestructuración en coste de ventas explican 1,264 puntos. Los 3,825 MUSD del tercer trimestre se registraron en gastos de explotación. No se repite ese ajuste en el bruto trimestral. Los al menos 20 MUSD previstos para diciembre se reconocerían en enero. Los periodos se solapan y se analizan por separado.",
+ "El resto recoge mezcla, precios, cadencia de envío y costes que la empresa no separa por país o medicamento. No es posible determinar una fracción permanente exacta. La presión trimestral, incluso tras el ajuste favorable, supera 15 puntos. La caída del margen después de marketing es menor. Bajó de 35,04 % a 29,42 %, señal de que las ventas más caras también diluyen la captación.",
+ `El caso central recupera ${points(u.recovery)} desde T3 hasta 2030 y conserva ${points(u.durable)} de presión respecto a T3 de 2025. Ambas magnitudes son proyecciones sobre la misma base de comparación. A continuación se comprueba qué capacidad comercial permitiría conseguirlo.`)+
+ sourceLine([1,2,7,8,9]);
+ const goal=h("El plan de 2030 inicia la estimación central")+
+ table("goal_landing","Conciliación de los dos mínimos de dirección",["Magnitud","Objetivo","Ajuste firmado","Base","Sin explicar"],[
+  ["Ingresos · MUSD",f(guide30.sales),f(0),f(base30.sales),f(Math.abs(base30.sales-guide30.sales))],
+  ["EBITDA ajustado · MUSD",f(guide30.adjusted),f(u.delta),f(base30.adjusted),f(Math.abs(base30.adjusted-u.central))]
+ ])+
+ p(`La página 20 de la presentación de noviembre mantiene los dos objetivos. Se requieren ${pct(u.head)} de crecimiento anual desde 2026. El 20 % de margen ajustado corresponde a alcanzar ambos mínimos a la vez. Si las ventas superan el mínimo, bastaría un porcentaje inferior para obtener la misma cifra absoluta de EBITDA ajustado.`,
+ `Con ${f(base30.subs,3)} millones de abonados medios y ${f(base30.arpu)} USD de ingreso mensual por equivalente se alcanzan las ventas. La expansión doméstica y la adquisición de Eucalyptus sostienen el volumen, pero 18,53 % de crecimiento de clientes en T2 incluía compras. No lo extrapolamos. El ingreso mensual tendrá que crecer un ${pct(base30.ticket)} compuesto desde el ritmo del cuarto trimestre. El cálculo incluye pedidos puntuales y exige renovar, monetizar y atraer clientes al mismo tiempo.`)+
+ sourceLine([1,2,3])+
+ h("El margen que exige el plan")+
+ eq(raw`m_{bruto}^{plan}=\frac{EBITDA_{aj}}{V}+\frac{Gastos-D\!A-SBC-Otros}{V}`)+
+ p("Los cuatro gastos de explotación del Plan suman 53,10 % de ventas. Del EBITDA ajustado se retiran los ajustes de nómina y acciones del 5,025 % y una depreciación y amortización de 2,5 % más 25,283 MUSD. Así, con las dos metas simultáneas, el EBIT exigido es el 12,086 % de ventas y el bruto necesario llega al 65,186 %.",
+ "El 59,375 % anterior interpolaba tres cuartas partes del camino desde 56 % a 60,5 %. No medía el coste que admitía el plan. A ventas constantes de 6.500 MUSD, los 5,811 puntos de diferencia equivalen a 377,72 MUSD. La revisión recupera 3,699 puntos y deja 2,112 puntos pendientes de prueba. La comparación a ventas constantes aísla el margen.")+
+ table("cost_path","Coste de ventas por abonado equivalente y margen de 2030",["Hipótesis","Coste de referencia¹","Coste adicional¹","Bruto","EBIT","Ajustado"],[
+  ["Coste actual",f(u.unit),f(u.unit),pct(flatCost.annual[3].gross),pct(flatCost.annual[3].margin),f(flatCost.annual[3].adjusted)],
+  ["Base",f(u.unit),f(u.budget),pct(base30.gross),pct(base30.margin),f(base30.adjusted)],
+  ["Cumplimiento",f(u.budget),f(u.budget),pct(guide30.gross),pct(guide30.margin),f(guide30.adjusted)],
+  ["Ahorro adicional",f(2*u.budget-u.unit),f(u.budget),pct(symmetric.annual[3].gross),pct(symmetric.annual[3].margin),f(symmetric.annual[3].adjusted)]
+ ])+
+ eq(raw`\Delta EBITDA_{aj}=12\,\min(S_{T3},S_{2030})(C_{plan}-C_{T3})`)+
+ p(`¹ USD por mes para el volumen de referencia y el añadido. El ajustado se expresa en MUSD. En T3, dividir ${f(u.cost,3)} MUSD entre tres meses y ${f(u.installed,4)} millones de abonados medios da ${f(u.unit)} USD por mes. Las dos metas permiten ${f(u.budget)} USD. El ahorro requerido es del ${pct(u.saving)}. En el trimestre previo el mismo cociente daba 33,17 USD, con mezcla y perímetro distintos. El objetivo está dentro de la experiencia reciente, pero exige revertir parte de la subida desde entonces.`,
+ `El volumen equivalente a la actividad actual representa ${pct(u.scope/base30.subs)} del de 2030. Esa actividad mantiene un coste de ventas ${f(-u.spread,3)} USD superior al que permitiría el plan. El resto, ${f(base30.subs-u.scope,3)} millones de relaciones mensuales, alcanza la economía del plan. El resultado resta ${f(-u.delta)} MUSD. Esta división mide volúmenes de servicio. No supone que las personas de 2026 sigan suscritas en 2030 ni identifica el coste marginal de un nuevo paciente.`,
+ "El ahorro de la expansión es plausible si aumentan las categorías de mayor margen y el uso de instalaciones propias. La mejora canadiense aporta una señal favorable. Las condiciones de compra, las bajas y el coste por tratamiento siguen sin desglosarse. El ajuste es sobre coste de ventas. La línea de operaciones y soporte se contabiliza aparte. Si el coste observado fuese menor que el permitido, la misma fórmula incrementaría el resultado. La comparación simétrica mueve exclusivamente el volumen de referencia.")+
+ sourceLine([1,2,3]);
+ const dispute=h("Qué haría cambiar la conclusión")+
+ table("plan_refutation","Alternativas operativas frente al plan",["Prueba","Ventas 2030","Aj. 2030","FCFF 2031","Fondos¹","Acciones²","USD"],alternatives.map(([label,a])=>[label,f(a.annual[3].sales,0),f(a.annual[3].adjusted,0),f(a.economic,1),f(a.grossRaised,1),f(a.dilution,1),a.feasible?f(a.price):"Sin fondos"]))+
+ p("¹ Emisiones brutas acumuladas en MUSD. ² Millones de títulos emitidos para financiarse. El FCFF es económico. Conservamos el gasto mensual del escenario al limitar el crecimiento anual de clientes al 12,83 % interanual de T3. En la prueba administrativa elevamos el porcentaje de gastos de cada año en la distancia entre el 9,325 % del plan y el 14,45 % de T3 tras excluir 22,825 MUSD. La presión conjunta mantiene el coste actual en todo el volumen, aumenta un punto la administración, recorta el precio de emisión un 25 % e inmoviliza 345,3 MUSD de descuentos por cobrar.",
+ `La caja disponible depende del calendario de la deuda. A un coste unitario sin mejora el precio sería ${f(flatCost.price)} USD. Para sostener la tesis se necesitan simultáneamente la expansión, mejor margen y financiación. El cálculo no eleva el múltiplo por la credibilidad ya reflejada en los flujos.`);
+
+
  const blocks={
  "1-3":p(val)+final("summary943","Cuatro escenarios de salida · 2031")+note,
- "1-4":p("Esperar. A los precios de referencia, el central no remunera la espera. La conversión de ventas en caja y el coste de nuevas acciones importan tanto como el volumen de clientes."),
- "5-3":p("En el central de 2031 el margen bruto del 60,5 % cubre 26,5 % de marketing, 10,4 % de operaciones, 6,4 % de tecnología y 8,8 % de administración. Queda 8,4 % de EBIT. De 2027 a 2031, 4,5 puntos de mejora proceden del bruto y 3,6 de administración, sobre un total de 13,3. La tabla de 9.2 muestra los importes."),
+ "1-4":p(`El caso central supera la rentabilidad exigida del 15 % a la referencia de 14,87 USD. El descuento frente a la entrada de ${f(b.entry)} USD es solo del ${pct(1-d.ref/b.entry)}. La señal es sensible a la captación, el coste por abonado y las condiciones de financiación. Esperar confirmación operativa antes de dar por asegurada la creación de valor.`),
+ "5-3":erosion+p(`El margen bruto central de 2031 es ${pct(b.gross)}. Tras marketing del ${pct(b.marketing)}, operaciones del ${pct(b.service)}, tecnología del ${pct(b.tech)} y administración del ${pct(b.ga)} queda un ${pct(b.margin)} de EBIT. El mayor riesgo es que los clientes añadidos tengan la misma presión de costes que el negocio instalado. Los apartados 9.1 y 9.10 cuantifican ese riesgo.`),
  "5-5":p("El caso central exige mantener al menos 200 MUSD de liquidez, afrontar pagos de adquisición y refinanciar solo parte de 2030. El préstamo nuevo se ensaya al 10 % con comisión del 3 %. Los compromisos se detallan en 9.3."),
  "6-6":notes(e.slice(0,3))+sourceLine([0,2,3])+guideTable(0)+guideTable(1)+notes([rationale943[0]])+
  p("Los enlaces conducen a Financial Outlook y a la conciliación de resultados. La desviación se expresa en MUSD y se calcula como resultado menos cada referencia. La mediana del error frente al centro inicial es de 127 en ventas y 22,984 en ajustado. Frente a la última revisión es de 6,416 y 5,015. Desde el segundo trimestre de 2025 se excluyen cotizaciones ligadas a acciones. Los importes se cotejan tal como se publicaron."),
@@ -482,9 +665,9 @@ export function exhibits943(d,api){
  "8-2":notes([e[5],e[6],e[7]])+sourceLine([1,2,7,8,9]),
  "8-5":notes([e[3],e[9],e[10],e[11]])+sourceLine([1,2]),
  "9-1":notes([v[0],...rationale943.slice(1)])+note+
- p(`El central de 2030 da ${f(b.annual[3].sales)} en ventas y ${f(b.annual[3].adjusted)} de ajustado. Frente al mínimo de dirección faltan ${f(6500-b.annual[3].sales)} y ${f(1300-b.annual[3].adjusted)}. La diferencia se explica por ${f(plan.annual[3].subs-b.annual[3].subs,3)} millones menos de abonados medios y ${f(plan.annual[3].arpu-b.annual[3].arpu)} USD de diferencia mensual con signo Plan menos Base. Para cumplir el plan el ingreso por usuario tendría que variar un ${pct(plan.annual[0].ticket)} anual y el margen bruto subir al ${pct(plan.annual[3].gross)}, frente al ${pct(b.annual[3].gross)} central. El historial apoya utilizar el último rango cercano. La pérdida de abonados en el trimestre y el coste por tratamiento todavía no sostienen simultáneamente ambas metas lejanas.`)+
+ goal+
  metric("guide_link","Guía conciliada con nueve meses y cuarto trimestre",["Ventas 4T","Aj. 4T","Ventas FY","Aj. FY","Abon. M","USD/mes","EBIT FY"],a=>[f(a.rev26-2251.691),f(a.adj26-186.991),...cols(a,"rev26 adj26 dec q4Arpu ebit26",3)])+
- p("En 2027 el incremento central de abonados es de unos 328 mil, un 12 % sobre el cierre de diciembre. Se mide el saldo neto, sin conocer las altas brutas. Las recuperaciones del bruto se comparan con el 57 % del tercer trimestre. El calendario de pago de la provisión legal es una hipótesis. La intersección sitúa las ventas del cuarto trimestre entre 878,309 y 895, y el ajustado entre 70,009 y 90. Se suman a 2.251,691 de ventas y 186,991 de ajustado publicados en nueve meses. Los extremos de ambas guías están redondeados."),
+ p(`La intersección anual y trimestral deja 878,309 a 895 MUSD de ingresos y 70,009 a 90 de ajustado en T4. Sumamos a sus centros las medianas de los errores finales, +6,416 y +5,015. El resultado asciende a ${f(b.rev26-2251.691,3)} y ${f(b.adj26-186.991,3)}. En 2027 se necesitan ${f((first.end-b.dec)*1000,0)} mil altas netas, un ${pct(first.growth)}. Si la captación falla, el modelo de resistencia de 9.10 conserva el mismo gasto mensual. No fuerza un mayor precio para recuperar las ventas.`),
  "9-2":eq(raw`V_t=12\,\frac{S_{t-1}+S_t}{2}\,ARPU_t`)+
  annual("operating_path","Construcción de las ventas · abonados en millones",["Δ abon.","Cierre","Media","Δ ARPU","USD/mes","Ventas","Δ ventas"],a=>[pct(a.growth),f(a.end,3),f(a.subs,3),pct(a.ticket),f(a.arpu),f(a.sales),pct(a.yoy)])+
  annual("margin_drivers","Desglose del margen operativo · porcentaje sobre ventas",["Bruto","Mkt.","Serv.","Tecn.","Adm.","EBIT","Adm. MUSD"],a=>[...["gross","marketing","service","tech","ga","margin"].map(k=>pct(a[k])),f(a.ga*a.sales)])+
@@ -495,6 +678,7 @@ export function exhibits943(d,api){
  "9-3":notes(v.slice(4,9))+sourceLine([1,4,5,6])+
  annual("funding_path","Calendario de financiación · 2026 solo cuarto trimestre",["Pagos","Caja¹","Emisión","Acc. nuevas","Por trabajo","Liquidez","Acc. M"],a=>cols(a,"pay monthly issue newShares awards end shares"),"funds")+
  p("¹ Caja operativa tras retención e intereses, antes de pagos extraordinarios y financiación. Sin recurso a nuevas acciones ni deuda, la caja sería negativa por primera vez en junio de 2027 en Bear, septiembre en Base y Plan y diciembre en Bull, al restar los compromisos de cada mes antes de sus cobros. La ampliación se calcula antes de pagar los compromisos de cada mes y cubre también un eventual déficit al cierre de ese mes.")+
+ p(`La dirección espera caja libre positiva en 2026 y ve opciones de repetirla en 2027. Al FCFF económico sumamos remuneración devengada y capitalizada para aproximar CFO menos CapEx sin retenciones de acciones ni pagos de financiación. Resultan ${f(10.813+b.q4Econ+68.2)} MUSD en 2026, incluidos 10,813 de nueve meses, y ${f(first.economic+first.awards)} MUSD en 2027. El dato de 2027 queda por debajo de esa aspiración. El CapEx de ${f(first.investment)} y el circulante de ${f(first.working)} exigen liberar ${f(-first.economic-first.awards)} MUSD adicionales para llegar a cero. La capacidad sin utilizar y los descuentos pendientes fundamentan la diferencia. Cobrar antes o posponer inversión la reduciría.`)+
  metric("funding_caps","Continuidad y límites de financiación",["Renovación","Emisión bruta","Títulos","Margen en títulos","Deuda final"],a=>[...cols(a,"roll grossRaised dilution headroom"),f(a.funds.at(-1).debt)])+
  p(`Sin el ajuste defensivo de marketing, Bear precisaría ${f(stress.raised)} MUSD y ${f(stress.needed)} millones de acciones de rescate, ${f(-stress.headroom)} por encima del límite. El FCFF económico quedaría en ${f(stress.economic)} MUSD. En esa rama no se asigna un precio de continuidad. La recuperación de las acciones en una reestructuración es desconocida.`),
 
@@ -508,18 +692,25 @@ export function exhibits943(d,api){
  eq(raw`C(P)=13{,}6282475\,\max(0,\min(P,50{,}15)-1000/33{,}859)`)+sourceLine([1])+bridge+
  p("Atribución secuencial con todos los derechos recalculados en cada paso. Primero cambia la escala del flujo inicial en proporción a las ventas. Después se añade la diferencia de margen EBIT tras el 25 % de impuesto sobre las nuevas ventas. La tercera fila de cambio sustituye ese flujo por el normalizado nuevo y recoge amortización, circulante, acciones capitalizadas y mantenimiento. La expansión se paga en el calendario de caja, que entra con la financiación. Se sustituyen deuda, caja y acciones antes de actualizar el múltiplo. Las interacciones dependen del orden y no se vuelven a sumar.")+
  eq(raw`F_1=F_0\frac{V}{V_0},\qquad F_2=F_1+V(m-m_0)(1-\tau)`)+
+ table("last_edition944","Del criterio anterior al plan de dirección",["Magnitud","9.4.3 · referencia","9.4.4 · vigente"],[
+ ["Ventas 2030",f(5798.7801856),f(base30.sales)],["EBITDA ajustado 2030",f(768.9765588),f(base30.adjusted)],
+ ["FCF normalizado 2031",f(334.3300144),f(b.flow)],["FCFF económico 2031",f(243.2859445),f(b.economic)],
+ ["Ampliaciones brutas",f(1256.4298196),f(b.grossRaised)],["Títulos de financiación",f(111.6826506),f(b.dilution)],
+ ["Títulos al salir",f(413.7163465),f(b.titles)],["EV / FCF",mx(16.899059),mx(b.multiple)],["Precio USD",f(13.8693957),f(b.price)]])+
+ p("El resultado combina más escala con un menor coste medio de ventas, mayor conversión a caja y menor necesidad de financiación. La conversión de la nota de 2032 ahora sí afecta al precio. Cifras de flujo y capital en MUSD y títulos en millones.")+
+ '<p>'+url943("https://github.com/idealab2026/laboratorio-cuantitativo/blob/9d7cffe169026a9b6f8038fc5fbaf0e197eff178/src/thesis-economics.mjs","Modelo de la edición anterior · 9.4.3")+'</p>'+
  p("Los dos antecedentes comparten ventas de 6.036,500, margen del 8 %, flujo de 304,813, deuda y reserva netas de 1.162,923 y 286,998 millones de títulos antes del ejercicio. Se aplicaron 16,996235 y 9,321862 veces. La primera cifra dependía de persistencia supuesta y la segunda detenía la expansión. El cálculo nuevo puede reproducirse sin consultar ninguna de las dos."),
  "9-6":notes([v[13]])+
  annual("dcf_path","DCF independiente · inversión incluye acciones y circulante",["Ventas","EBIT","D&A","Inversión","FCFF","Valor 2031"],a=>cols(a,"dcfSales dcfEbit dcfDa dcfInv dcfCash dcfPV"),"transition")+
  metric("dcf_check","Valor de salida por dos métodos",["EV principal","EV por DCF","USD principal","USD DCF","Diferencia"],a=>[...cols(a,"ev dcf price dcfPrice"),f(a.dcfPrice-a.price)])+
  p("Las diferencias proceden de la duración del escudo fiscal, el crecimiento y la intensidad inversora. Una discrepancia grande exige reabrir el caso. Ninguno de los dos métodos garantiza un precio de mercado."),
  "9-7":note+metric("plan_test","Qué exige alcanzar el plan en 2030",["Abon. M","USD/mes","Ventas","Bruto","EBIT","Ajustado","FCFF"],a=>{const z=a.annual[3];return [f(z.subs,3),f(z.arpu),f(z.sales),pct(z.gross),f(z.ebit),f(z.adjusted),f(z.economic)]})+
- p("El caso Bear combina menor crecimiento y presión de marca con disciplina de gasto. Base exige que el margen bruto se recupere parcialmente y se diluyan los costes de integración. Bull necesita captación, venta cruzada y productividad simultáneas. El plan impone únicamente los dos mínimos de 2030 y resuelve cuánto exigirían."),
+ p("El caso bajista combina menor crecimiento y presión de marca con disciplina de gasto. La Base y el cumplimiento comparten actividad, inversión y gasto por función. Solo cambia el coste de ventas del volumen de referencia y, como consecuencia, la caja y los títulos. El caso alcista necesita captación, venta cruzada y productividad simultáneas."),
  "9-8":final("returns943","Rentabilidad de precio a 31 de diciembre de 2031")+p(val)+
  metric("path943","Trayectoria ilustrativa a retorno constante · USD",["Inicio","20 %","40 %","60 %","80 %","Final"],a=>[0,.2,.4,.6,.8,1].map(t=>f(d.ref*(a.price/d.ref)**t))),
  "9-9":metric("entry943","Precio de entrada por rendimiento exigido · USD",["10 %","12 %","15 %","20 %"],a=>[.10,.12,.15,.20].map(t=>f(a.price/(1+t)**d.model.years)))+
  p("La diferencia respecto al cierre se compara manteniendo el mismo horizonte. Comprar por encima del precio de entrada reduce el rendimiento aun si se cumple el escenario."),
- "9-10":metric("ronic_test","Sensibilidad al rendimiento de la reinversión",["R de partida","R con límite","M limitado","USD","R hasta 10 %","USD"],a=>[pct(a.roic),pct(a.returnsTest[0].r),mx(a.returnsTest[0].x),f(a.returnsTest[0].price),pct(a.returnsTest[1].r),f(a.returnsTest[1].price)])+
+ "9-10":dispute+metric("ronic_test","Sensibilidad al rendimiento de la reinversión",["R de partida","R con límite","M limitado","USD","R hasta 10 %","USD"],a=>[pct(a.roic),pct(a.returnsTest[0].r),mx(a.returnsTest[0].x),f(a.returnsTest[0].price),pct(a.returnsTest[1].r),f(a.returnsTest[1].price)])+
  p("El 7,52 % de 2025 es un contraste severo. Si el rendimiento del capital nuevo no pudiera superarlo, haría falta reinvertir más para crecer lo mismo. No tocamos las ventas, el margen ni la deuda de 2031. El segundo contraste prueba el 10 %, cerca de la tasa de activos. El último retorno histórico incluye adquisiciones y no identifica el rendimiento futuro.")+
  table("stresses943","Pruebas de resistencia · USD por acción",["Prueba","Tasa","M Base","Bear","Base","Bull","Plan"],tested)+
  p("Cada fila cambia una condición. Se mantienen los otros supuestos y se actualizan caja, emisiones y ejercicio. Las pruebas sobre el plan dejan variar el resultado. Una caída del 25 % se aplica al precio de emisión. El primer estrés de cobro difiere 100 MUSD de 2027 a 2028 para medir solo el efecto de calendario. La retención de 345,3 inmoviliza hasta el cierre el saldo de fabricantes en 2027. El estrés de 131,3 desembolsa adicionalmente el máximo de remuneración condicional al cierre de la compra, solo si queda fuera del presupuesto ordinario. La renovación nula traslada el déficit a acciones. Sin fondos significa que la colocación requerida rebasa el límite."),
@@ -528,18 +719,18 @@ export function exhibits943(d,api){
  "10-1":p("La evidencia de ejecución y el detalle de fechas constan en 6.6. El puente de clientes a caja aparece en 9.1–9.3 y el contraste de mercado en 9.4. Las cotizaciones se alinean por fecha de publicación. La documentación se agrupa en el archivo de fuentes.")+sourceLine([0,1,2,3,10,11]),
  "10-2":eq(raw`FCF_N=EBIT-\max(0,EBIT)\tau+D\!A-C_{mant}-\Delta CC-SBC_{cap}`)+eq(raw`FCFF=FCF_N-C_{exp},\quad R=\frac{(EBIT+A)(1-\tau)}{CI}`)+eq(raw`P=\frac{M\,FCF_N-D_{neta}+\sum_{K_i<P}n_iK_i}{N+\sum_{K_i<P}n_i}`)+eq(raw`CAGR=\left(\frac{P}{P_0}\right)^{365.25/1853}-1,\quad P_{15}=\frac{P}{1.15^{1853/365.25}}`)+
  p("A es la amortización adquirida. CI suma el capital de septiembre y la reinversión posterior. Cada tramo de derechos tiene precio de ejercicio K y cantidad n. El denominador de rentabilidad se mide en años. En el libro K39 usa cinco años naturales exactos por compatibilidad con la fila nativa."),
- "10-3":p("Las estimaciones que más separan al central del plan son el número de usuarios, el margen bruto que permiten las marcas y el coste administrativo. Revisar 6.6, 8.1–8.5 y 9.1 para el fundamento de cada hipótesis. La financiación que las hace posibles se somete a los límites mensuales de 9.3."),
+ "10-3":p("Los dos mínimos se introducen en B85 y C85 de 9.4 Operaciones. B1383 verifica el historial y B1423 la validez del escenario. B1406 y B1407 comparan costes unitarios. B1411 aplica el desvío, B1412 mide el EBITDA ajustado y B1413 resuelve el bruto de la Base. B1424 a B1426 distinguen ventas, apalancamiento y coste total ante un cambio de volumen. El coste por unidad sobre actividad instalada es una hipótesis comprobable y puede operar en ambos sentidos."),
  "10-4":metric("audit943","Reproducción del cálculo con seis decimales",["FCF","EV / FCF","EV","Deuda neta","Acciones","USD"],a=>cols(a,"flow multiple ev net titles price",6))+
  p("El motor público reproduce operaciones, obligaciones mensuales y sensibilidad sin el libro privado. El Excel conserva las fórmulas nativas, en especial F32 y K32. La fila 39 incorpora el flujo, las emisiones, la reserva y los derechos de MIDAS. B25 contiene el múltiplo comparable. Los flujos y el puente de capital de la fila nativa pueden diferir. El valor comparable de la tesis se lee en E67, F39 y K39.")+
- table("native943","Conciliación de la fila nativa con la tesis · USD y MUSD",["Ruta","Flujo","Deuda neta","Acciones","USD","CAGR 5 años"],[["F32",f(338.684104,4),f(-718.624570,4),f(b.shares,4),f(15.867566,4),pct(.0130709645)],["F39",f(b.flow,4),f(b.net,4),f(b.titles,4),f(b.price,4),pct((b.price/d.ref)**.2-1)]])+
- p("P14 de la hoja de flujo incorpora intereses. Al sumar 8,6522 de interés neto después de impuestos y deducir 13,0063 de acciones capitalizadas se obtiene el flujo operativo de la tesis. F32 usa la deuda automática de P4. F39 usa el calendario mensual y suma 39,2806 por ejercicio de opciones antes de dividir entre títulos. K32 y K39 aplican el mismo exponente. La diferencia procede de las bases y los derechos.")+
+ table("native943","Conciliación de la fila nativa con la tesis · USD y MUSD",["Ruta","Flujo","Deuda neta","Acciones","USD","CAGR 5 años"],[["F32",f(580.345397665394,4),f(-1362.16836956493,4),f(b.shares,4),f(35.3312006114104,4),pct(.188966136466823)],["F39",f(b.flow,4),f(b.net,4),f(b.titles,4),f(b.price,4),pct((b.price/d.ref)**.2-1)]])+
+ p("P14 incluye intereses. Al sumar 37,5000 de interés neto de impuestos y deducir 15,1099 de acciones capitalizadas se obtiene el flujo operativo de la tesis. F32 usa la deuda automática de P4. F39 emplea el calendario mensual y suma 39,2806 por las opciones. Por encima del umbral de conversión se resta la prima de la nota de 2032. Es equivalente a añadir 402,50 de principal y los títulos de conversión. K32 y K39 aplican el mismo exponente. El apartado 9.8 muestra el retorno entre fechas.")+
  '<p>'+url943("https://github.com/idealab2026/laboratorio-cuantitativo/blob/main/src/thesis-economics.mjs","Motor, fuentes y registro de fórmulas · build943")+'</p>',
  "11-2":p(`El riesgo principal es vender más sin producir caja suficiente antes del vencimiento. Incluso con el recorte defensivo quedan ${f(ps[0].headroom)} millones de acciones disponibles bajo el límite supuesto. Sin compradores para la emisión, deben renegociarse las obligaciones. La cifra de continuidad dejaría de ser válida.`),
  "12-5":p("Próximo control con los resultados del cuarto trimestre. Comparar ventas, ajustado y abonados con 9.1. Comprobar el traspaso de membresías, cobro de descuentos, pago de Eucalyptus, margen tras marketing, concesiones y efectivo. Reabrir al cambiar las condiciones de financiación o la guía de 2030."),
  "13-1":p("La venta digital y la diversificación permiten crecer. La creación de valor por cada cliente adicional sigue sin demostrarse tras el cambio de mezcla. La dirección ha ejecutado bien en ventas, pero cumplir el objetivo de beneficios exige una mejora que aún no se observa en el flujo económico."),
  "13-2":p(val)+p(`Bajo los objetivos de dirección la salida sería ${f(plan.price)} USD. En el central la financiación exige colocar ${f(b.dilution)} millones de acciones antes de las concedidas por remuneración. Esta diferencia impide trasladar el crecimiento de ventas a la cotización sin modelizar la dilución.`),
- "13-3":p("Esperar. Reabriremos el caso cuando el crecimiento de clientes coincida con mejora del bruto tras captación, menor presión de costes y obligaciones financiables. Rebasar las condiciones de financiación invalida el precio por acción."),
- "13-4":p("13 de diciembre de 2026 · Método 2026-12-13.3. Revisión de ejecución, economía por cliente, financiación mensual y transición. Las dos salidas reemplazadas se concilian en 9.5. Las tablas de las hipótesis anteriores se conservan identificadas para reproducir los antecedentes.")
+ "13-3":p(`Esperar confirmación. El precio de referencia sí cumple la exigencia del 15 % en el escenario central. Si el coste por abonado no mejora en la expansión, la salida cae a ${f(flatCost.price)} USD, con ${pct(flatCost.cagr)} anual. La diferencia entre ambas hipótesis supera la holgura de la entrada. Reabrir al conocer el coste, la retención, el efectivo y la financiación. Si no cabe la ampliación, el precio de continuidad deja de ser aplicable.`),
+ "13-4":p("14 de diciembre de 2026 · Método 2026-12-14.1. La Base se construye desde los objetivos de dirección y el coste por unidad. Los cálculos de la edición anterior se conservan en el expediente. El apartado 9.5 explica la variación del precio.")
  };
  const bars=(id,title,fn,units)=>'<figure class="choice-bars" id="choice-'+id+'"><figcaption>'+title+'</figcaption>'+ps.map((a,i)=>'<div><span>'+names[i]+'</span><svg aria-hidden="true" viewBox="0 0 300 12"><rect width="300" height="12" fill="#e1e9f1"/><rect width="'+(300*Math.abs(fn(a))/Math.max(...ps.map(z=>Math.abs(fn(z)))))+'" height="12" fill="'+(fn(a)<0?'#ab452d':'#147568')+'"/></svg><strong>'+f(fn(a))+units+'</strong></div>').join("")+'</figure>';
  blocks["9-8"]+=bars("targets","Precios por acción · USD",a=>a.price,"")+bars("return","Cambio acumulado del precio · magnitud absoluta con signo",a=>100*(a.price/d.ref-1)," %");

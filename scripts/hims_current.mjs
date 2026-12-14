@@ -17,7 +17,7 @@ const table=(key,rows,text=false,heading=null,headers=null)=>{
 const explain=s=>`<div class="m94-text"><p>${s}</p></div>`;
 const equation=s=>`<div class="m94-eq">${renderThesisLatex(s,true)}</div>`;
 const labels=["Bear","Base","Bull","Plan"];
-const thesis=["Menor captación y marketing defensivo","Mejora gradual del bruto y de la administración","Más clientes y mejor conversión de ventas en caja","Cumplimiento de las dos metas de 2030"];
+const thesis=["Menor captación y marketing defensivo","Meta comercial y coste actual en la actividad instalada","Más clientes y mejor conversión de ventas en caja","Cumplimiento de las dos metas de 2030"];
 const tests=["El recorte no basta para sostener la caja","El mix impide recuperar el bruto","La retención o la escala decepcionan","Se incumple una de las dos metas"];
 const close=(v,w)=>{if(!Number.isFinite(v+w)||Math.abs(v-w)>1e-6)throw Error("No concilia la edición operativa")};
 const figTitle=key=>title("charts",key);
@@ -42,7 +42,7 @@ export function currentEdition(blocks){
   [labels[i],2031,"Abonados al cierre",f(a.end,3),"Millones","Cierre 2026 de "+f(a.dec,3),thesis[i],f(ps[0].end)+" a "+f(ps[2].end),"8.1 y 9.2"],
   [labels[i],2031,"Margen EBIT",pct(a.margin),"% ventas","Bruto de "+pct(a.gross),"Cuatro gastos operativos",pct(ps[0].margin)+" a "+pct(ps[2].margin),"5.3 y 9.2"],
   [labels[i],2038,"Crecimiento estable",pct(a.g),"Anual","2031 con "+pct(a.yoy),"Maduración en siete años","Contraste DCF al 2 %","9.4 y 9.6"]
- ]),true)+explain("Los intervalos muestran los extremos de los casos económicos. El plan de la dirección se evalúa por separado. Los desgloses siguientes detallan los cambios anuales."));
+ ]),true)+explain("Los intervalos muestran los extremos de los casos económicos. Los mínimos de dirección originan la Base y se contrastan con su cumplimiento íntegro. Los desgloses siguientes detallan los cambios anuales."));
  const earnings=(a,r,j,z)=>{
   const interest=a.roll*input(terms,2)*(r.y===2030?8/12:r.y===2031?1:0);
   const profit=r.ebit-interest-r.tax;
@@ -176,7 +176,7 @@ export function currentEdition(blocks){
  });
  add("10-4",table("calculation_reconciliation",rec)+explain("Cada comprobación usa los importes del motor antes de redondear. El CAGR se muestra como tanto por uno. Se comprueba cada tramo del precio por separado, con la misma convención de opciones en los dos métodos."));
  add("11-2",table("contrarian_case",[
-  ["El plan puede ser exigente","La dirección adelantó objetivos anteriores","Mejora de escala","Mayor margen","Seguir el bruto y la caja","6.6 y 9.7"],
+  ["El plan puede ser exigente","La dirección adelantó los objetivos de 2025","Mejora de escala","Mayor margen","Seguir el bruto y la caja","6.6 y 9.7"],
   ["La presión puede ser temporal","La mezcla de marca cambia el coste de servicio","Menor margen estructural","Menor flujo por cliente","Revisar el margen tras marketing","5.3 y 9.2"],
   ["Existe acceso a financiación","No hay compromiso firme a las condiciones simuladas","Emisión con descuento","Dilución o ruptura de caja","Suspender el precio si faltan fondos","9.3 y 9.10"]
  ],true)+explain("Una caída de margen simultánea a un encarecimiento de la financiación puede agotar el límite antes de lo que indica cada prueba aislada. El umbral es mensual. En el caso defensivo sin recorte se pierde la continuidad financiera."));

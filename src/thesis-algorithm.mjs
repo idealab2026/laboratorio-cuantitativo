@@ -3,8 +3,8 @@
 // Dimensionless rates in the cash model, USD millions and millions of shares.
 import {renderThesisLatex} from "./thesis-latex.mjs?v=8409af78cfed";
 
-import {series94,next94} from "./thesis-cash.mjs?v=5ee9a664e723";
-import {hims94,rights94} from "./thesis-choice.mjs?v=dad6cc4159d4";
+import {series94,next94} from "./thesis-cash.mjs?v=00301428e7c6";
+import {hims94,rights94} from "./thesis-choice.mjs?v=bfada25bb9c2";
 const d94=series94.HIMS;
 const output=next94(d94);
 const observed=output.e.annual,mean=output.e.mean;
@@ -65,7 +65,7 @@ const gates=[
  {name:"Fuentes",title:"Qué sabemos y de dónde sale",summary:"Antes de proyectar, fijamos la empresa, la fecha, la moneda y el número de acciones. Recuperamos el análisis anterior y comprobamos qué sigue siendo válido.",
   branches:[
    ["Cuentas y notas","Informes anuales y trimestrales, flujos, contratos y vencimientos.","Datos observados","5.2"],
-   ["Dirección y gobierno","Previsiones, presentaciones, incentivos y compromisos que hay que verificar.","Declaraciones","6.6"],
+   ["Dirección y gobierno","Objetivos iniciales, revisiones y cierres comparables. Fechar guías anuales y planes estratégicos vigentes.","Declaraciones","6.6"],
    ["Mercado y sector","Precio fechado, competidores, cuota, regulación y comparables del mismo periodo.","Contexto externo","12.4"]
   ],result:"Registro de evidencia","refs":["10.1","12.1","12.2","12.3","12.4"],
   check:"Una fuente crítica ausente bloquea G01. Una laguna acotada queda identificada con su alcance y se revisa cuando aparezca el dato."},
@@ -73,13 +73,13 @@ const gates=[
   branches:[
    ["Clientes y competencia","Altas, bajas, recurrencia, precio por cliente, cuota y crecimiento orgánico frente a compras.","Ventas por año","8.1"],
    ["Costes y ventaja competitiva","Poder de precios, proveedores, captación de clientes y capacidad de mantener la ventaja.","Margen operativo","4.5"],
-   ["Dirección y capital","Previsión inicial y revisiones frente al cierre. El historial condiciona ventas y rentabilidad por separado.","Escenarios financiables","6.6"]
+   ["Dirección y capital","Con historial favorable, la Base parte de las metas vigentes a todos los plazos. Justificar cada diferencia positiva o negativa.","Escenarios financiables","6.6"]
   ],result:"Hipótesis y cumplimiento del plan",refs:["2.1","3.7","4.6","5.6","6.4","7.8","8.2","9.1"],
   check:"Si las ventas requieren más capacidad de la que se puede financiar, revisamos crecimiento, inversión y dilución juntos. Un riesgo ya recogido en el margen no debe volver a restarse por defecto."},
  {name:"Valoración",title:"Cómo se calcula el precio por acción"},
  {name:"Revisión",title:"Qué podría invalidar la valoración",summary:"Otro revisor busca errores y contrasta el caso central con el bajista, las expectativas del mercado y un segundo método. Una discrepancia relevante debe quedar a la vista.",
   branches:[
-   ["Riesgo operativo","Retirar la mejora de captación, cuestionar el plan y separar cambios temporales de deterioro competitivo.","Revisar el negocio","11.2"],
+   ["Riesgo operativo","Contrastar el cumplimiento íntegro y las desviaciones de ambos signos. Acotar el deterioro temporal y el persistente.","Revisar el negocio","11.2"],
    ["Financiación","¿Queda liquidez tras invertir y pagar vencimientos? Separar continuidad, captación de capital y liquidación.","Rehacer el balance","9.3"],
    ["Método y expectativas","Contrastar múltiplo y descuento de flujos a la misma fecha, revisar dilución y descartar dobles conteos.","Explicar la diferencia","9.6"]
   ],result:"Dictamen y límites de la tesis",refs:["9.4","9.10","9.11","9.12","10.4","11.4"],
@@ -87,7 +87,7 @@ const gates=[
  {name:"Publicación",title:"Qué se publica y cuándo se vuelve a revisar",summary:"Tras el dictamen independiente se comprueba la entrega. Para considerar una empresa pilar se examinan por separado la resistencia de la caja, el balance, la reinversión y la asignación de capital. El precio exige su propia prueba.",
   branches:[
    ["Informe web","Trazabilidad, 13 capítulos, 99 epígrafes, dos diagramas Sankey, series históricas y gráficos de valoración.","Lectura pública","10.4"],
-   ["PDF y Excel","Cambiar la guía y los clientes por separado. Verificar el efecto en la salida, la paridad de cifras y los permisos privados.","Archivos privados","10.2"],
+   ["PDF y Excel","Mover cada meta, volumen y coste por separado. Verificar liquidez, paridad de cifras y permisos privados.","Archivos privados","10.2"],
    ["Seguimiento","Comparar nuevos resultados con el plan, vigilar alertas, explicar cambios en caja, deuda y precio por acción.","Revisión fechada","13.4"]
   ],result:"Tesis publicada y vigilada",refs:["1.4","8.5","11.3","12.5","13.1","13.2","13.3","13.4"],
   check:"Los resultados nuevos reabren la primera puerta afectada y las posteriores. Un cambio aislado de cotización modifica el retorno y el margen de seguridad, mientras el valor de salida puede seguir igual."}
@@ -129,7 +129,7 @@ function nodes(m){
  const term=(k,x)=>[k,v(x)];
  return {
   profit:{label:"Beneficio operativo",value:amount(m.ebit),refs:["2.3","3.15","4.6","5.3","8.1","9.2"],source:"9.2",
-   explanation:"Clientes, retención y precio determinan las ventas. Los costes y la ventaja competitiva limitan el margen. Se proyecta cada año desde la base de 2026.",
+   explanation:"Partimos de las metas de dirección y despejamos el volumen, el precio y el margen que exigen. La evidencia de coste unitario explica el desvío de la Base antes de calcular caja, capital y precio.",
    rows:[term("Ventas de partida",c.sales),["Crecimiento de 2027 a 2031",c.growth.map(g=>Math.round(g*100)+" %").join(" · ")],term("Ventas en 2031",m.sales),["Margen operativo",pct(c.margin*100)]],
    tex:"EBIT=V_{2031}\\,m_{2031}",result:"EBIT de 2031",total:v(m.ebit)+" M"},
   adjustments:{label:"Ajustes de caja",value:amount(m.adjustments),refs:["5.4","5.7","6.4","9.1","9.3"],source:"9.2",
@@ -165,8 +165,8 @@ function nodes(m){
    rows:[term("Negocio",m.enterprise),term("Deuda neta de caja disponible",-m.debt),term("Ejercicio de opciones",c.proceeds),term("Prima de conversión",-m.premium)],
    tex:"E=EV-D_{N}+O-P_{c}",result:"Capital atribuible",total:v(m.equity)+" M"},
   shares:{label:"Acciones de salida",value:fmt(m.shares,3)+" M",refs:["5.8","6.4","9.3","9.5"],source:"9.3",
-   explanation:"El denominador incorpora las emisiones, la financiación y la remuneración de cada caso. Se añaden las opciones ejercidas y se reconoce su cobro en el capital. Aquí M indica millones de acciones.",
-   rows:[term("Acciones ordinarias",c.ordinary),term("Opciones ejercidas",c.options)],
+   explanation:"El denominador incorpora las emisiones, la financiación y la remuneración de cada caso. Se añaden las opciones ejercidas y se reconoce su cobro en el capital. Aquí M indica millones de acciones. El diagrama descuenta la prima de conversión en el numerador. El libro suma el nominal y los títulos convertidos cuando procede. Ambos cálculos dan el mismo precio.",
+   rows:[term("Acciones ordinarias",c.ordinary),term("Opciones ejercidas",c.options),term("Con conversión en el libro",m.titles)],
    tex:"N=N_{\\rm ord}+N_{\\rm opc}",result:"Millones de títulos",total:fmt(m.shares,6)},
   exit:{label:"Precio de salida",value:money(m.exit),refs:["9.3","9.5","9.7","9.8","10.4"],source:"9.8",from:["equity","shares"],
    explanation:"Dividimos el capital entre los títulos que existirían al cierre de 2031. Es el precio futuro de este escenario. Para decidir cuánto pagar en la fecha de estudio hay que exigir una rentabilidad.",
@@ -292,7 +292,7 @@ function marginTrace(m,d){
    <div class="ta-bridge-line ta-total"><span>Margen EBIT</span><span>${pct(currentMargin)}</span><span>${pct(100*m.c.margin)}</span><span>+${fmt(d.improvement)} pp</span></div>
   </div>
   ${equation(m.c.costs.map(n=>mathNumber(n,2)).join("-")+"="+mathNumber(100*m.c.margin,2)+String.raw`\,\%`)}
-  <p><b>La condición más exigente.</b> Administración aporta ${pct(100*d.weight)} de la mejora. ${m.key==="base"?`El gasto anual tendría que pasar de 440,19 M USD en los últimos doce meses, excluida la contingencia legal específica, a solo ${amount(m.sales*g.target/100)} USD mientras las ventas se duplican. Algunas amortizaciones y pagos de integración vencen, pero falta demostrar cuánto gasto desaparece.`:`El presupuesto implícito de administración es ${amount(m.sales*g.target/100)} USD. Contrástalo con la evolución de la plantilla, la remuneración en acciones y los costes de integración.`}</p>
+  <p><b>La condición más exigente.</b> Administración aporta ${pct(100*d.weight)} de la mejora. ${m.key==="base"?`El gasto anual tendría que pasar de 440,19 M USD en los últimos doce meses, excluida la contingencia legal específica, a solo ${amount(m.sales*g.target/100)} USD mientras las ventas se multiplican por ${fmt(m.sales/2869.509)}. Algunas amortizaciones y pagos de integración vencen, pero falta demostrar cuánto gasto desaparece.`:`El presupuesto implícito de administración es ${amount(m.sales*g.target/100)} USD. Contrástalo con la evolución de la plantilla, la remuneración en acciones y los costes de integración.`}</p>
   <p class="ta-test"><b>Si administración mantiene el peso de 2025 (${pct(d.ga2025*100)})</b>, el margen queda en ${pct(100*d.stress)} y el flujo libre económico pasa de ${amount(m.economic)} a ${amount(d.stressFlow)} USD, con el resto constante y recalculando el impuesto. Es una sensibilidad aislada.</p>
   ${evidence([["5.1","Cuenta de resultados"],["5.3","Costes"],["9.1","Supuestos"],["11.3","Alertas"]])}`;
 }
@@ -302,7 +302,7 @@ function salesTrace(m,d){
  <div class="ta-trend">${m.annual.map(a=>`<div><span>${a.y}</span><b>${pct(100*a.yoy)}</b>
  <div class="ta-track"><i style="width:${Math.max(0,100*a.yoy/Math.max(...m.c.growth))}%"></i></div><strong>${amount(a.sales)} USD</strong><small>${fmt(a.subs,3)} M de abonados medios · ${money(a.arpu)} al mes</small></div>`).join("")}</div>
  ${equation(String.raw`V_t=12\,ARPU_t\frac{S_{t-1}+S_t}{2}`)}
- <p>Ventas de 2030 de ${amount(m.annual[3].sales)} USD y EBITDA ajustado de ${amount(m.annual[3].adjusted)} USD frente a los mínimos de 6.500 y 1.300. ${m.key==="plan"?"Este caso despeja el ingreso mensual y el margen bruto exigidos.":"La dirección no fija el resultado de este caso."} Crecimiento compuesto hasta 2031 del ${pct(100*d.growth)}.</p>
+ <p>Ventas de 2030 de ${amount(m.annual[3].sales)} USD y EBITDA ajustado de ${amount(m.annual[3].adjusted)} USD frente a los mínimos de 6.500 y 1.300. ${m.key==="plan"?"Este caso despeja el ingreso mensual y el margen bruto exigidos.":m.key==="base"?"La Base conserva el mínimo de ventas y cuantifica el sobrecoste sobre la actividad existente.":"Este escenario contrasta la demanda y los costes con los del plan."} Crecimiento compuesto hasta 2031 del ${pct(100*d.growth)}.</p>
  ${evidence([["6.6","Previsiones"],["8.1","Demanda"],["8.2","Adquisiciones"],["9.1","Senda anual"],["9.2","Proyección"]])}`;
 }
 function multipleTrace(m){
@@ -332,13 +332,28 @@ function showTrace(chart,m,key){
 }
 
 
+function planToBase(){
+ const {facts:f,mandate:{goals,observed},paths}=output;
+ const steps=[
+  ["01 · Metas vigentes",amount(goals.sales)+" USD",`Ventas en 2030 y ${amount(goals.adjusted)} USD de EBITDA ajustado. Se modelizan ambos mínimos.`,"6.6"],
+  ["02 · Exigencia",pct(100*paths[3].annual[3].gross),`Margen bruto con los gastos previstos. El coste mensual tendría que bajar de ${money(f.unit)} a ${money(f.budget)} por abonado equivalente.`,"5.3"],
+  ["03 · Diferencia",amount(f.delta)+" USD",`Sobre ${fmt(f.scope,4)} M de abonados equivalentes se conserva el coste observado. En el volumen adicional se aplica el coste del plan.`,"9.1"],
+  ["04 · Base 2030",amount(observed.adjusted)+" USD",`EBITDA ajustado, con ventas de ${amount(observed.sales)} USD y margen bruto de ${pct(100*f.gross)}. Contrasta los costes al alza y a la baja.`,"9.10"]
+ ];
+ return `<details class="ta-mandate" open><summary>Cómo se construye el escenario central de HIMS · Plan 2030</summary>
+   <ol>${steps.map(([label,val,desc,id])=>`<li><a href="${hims(id)}">${label}</a><strong>${val}</strong><span>${desc}</span></li>`).join("")}</ol>
+   <p>La separación por volumen es una hipótesis comprobable. El escenario central y el cumplimiento íntegro conducen a ${money(paths[1].price)} y ${money(paths[3].price)} por acción en 2031, respectivamente, si se obtiene la financiación. El selector permite contrastarlos.</p>
+ </details>`;
+}
+
 function valuationStage(state,impact){
  const m=thesisScenario(state.key,state.rate);
  return `<div class="ta-tools"><div><h3>${gates[2].title}</h3>
-   <p>HIMS · Método 2026-12-13.3 · Salida en diciembre de 2031</p></div>
+   <p>HIMS · Método 2026-12-14.1 · Salida en diciembre de 2031</p></div>
    ${caseSelector(state)}
    <label>Retorno exigido<select id="ta-rate">${[10,12,15,20].map(v=>`<option value="${v}" ${state.rate===v?"selected":""}>${v} %</option>`).join("")}</select></label>
   </div>
+  ${planToBase()}
   <div class="ta-case-summary" aria-live="polite"></div>
   ${traceMarkup()}
   <div class="ta-reading">

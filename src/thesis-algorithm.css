@@ -248,3 +248,15 @@
 .ta #ta-reason .ta-reasons p{max-width:none;line-height:1.52;margin-top:.4em}
 @media (max-width:850px){.ta-reasons{grid-template-columns:1fr;gap:.8em}.ta-reasons small,.ta-reasons strong{display:inline-block;margin:0 .7em 0 0}}
 @media (max-width:430px){.ta .ta-cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}}
+.ta .ta-mandate{margin:1rem 0;border:1px solid #bdcfdc;border-radius:10px;background:#f5f9fc;padding:.85rem 1rem;color:#153957}
+.ta .ta-mandate summary{cursor:pointer;font-weight:750;color:#133858}
+.ta .ta-mandate ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.55rem;margin:1rem 0 .65rem}
+.ta .ta-mandate li{position:relative;display:grid;align-content:start;gap:.3rem;min-width:0;font-size:.88rem;line-height:1.48}
+.ta .ta-mandate a{font-weight:650;text-decoration:underline;text-underline-offset:.18em;color:#205580}
+.ta .ta-mandate strong{font-variant-numeric:tabular-nums;font-size:1.07rem;line-height:1.45;color:#102f51}
+.ta .ta-mandate li:not(:last-child)::after{content:"→";position:absolute;right:-1.22rem;top:1.13rem;color:#926927;font-size:1.3rem}
+.ta .ta-mandate p{border-top:1px solid #c9d8e6;font-size:.87rem;line-height:1.55;margin:.8rem 0 0;padding-top:.7rem}
+@media(max-width:900px){
+ .ta .ta-mandate ol{grid-template-columns:minmax(0,1fr)}
+ .ta .ta-mandate li:not(:last-child)::after{content:"↓";left:.2rem;right:auto;top:auto;bottom:-1.7rem}
+}

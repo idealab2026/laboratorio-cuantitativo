@@ -82,7 +82,7 @@ def download_inventory(root):
     return json.loads(result.stdout)
 
 
-ECONOMIC_EXHIBITS = ('operating_scale', 'operating_conversion', 'operating_market', 'credibility_sales', 'credibility_profit', 'guide_link', 'operating_path', 'margin_drivers', 'earnings_bridge', 'funding_path', 'operating_kpis', 'operating_ltm', 'terminal_evidence', 'terminal_path', 'value_bridge', 'plan_test')
+ECONOMIC_EXHIBITS = ('operating_scale', 'operating_conversion', 'operating_market', 'credibility_sales', 'credibility_profit', 'guide_link', 'operating_path', 'margin_drivers', 'earnings_bridge', 'funding_path', 'operating_kpis', 'operating_ltm', 'terminal_evidence', 'terminal_path', 'value_bridge', 'plan_test', 'gross_evidence', 'goal_landing', 'cost_path', 'plan_refutation')
 
 
 def current_exhibit(group,key):
@@ -203,7 +203,7 @@ def delivery(root, dist, catalogue, index):
         for key,label in labels.items()
     ) + '<a href="../../index.html?view=method#valoracion">Cómo se calcula</a> '
     controls += ('<a href="#sub-9-5">Cambio de valoración</a> '
-                 '<a href="#sub-10-4">Modelo vigente · 9.4.3</a> '
+                 '<a href="#sub-10-4">Modelo vigente · 9.4.4</a> '
                  '<span style="flex-basis:100%">Expediente de la edición original</span> ')
     insertion = controls.encode("utf-8")
     # Screen reader and commentary are versioned separately from the reviewed edition.
@@ -224,7 +224,7 @@ def delivery(root, dist, catalogue, index):
             "html_sha256": digest(article), "reviewed_html_sha256": digest(root / EDITION / "index.html"),
             "navigation_sha256": hashlib.sha256(insertion).hexdigest(),
             "reader_sha256": reader,
-            "delivery_change": "The signed edition and its 2026-12-13.3 operating and valuation update share the same screen and print calculations."}
+            "delivery_change": "The signed edition and its 2026-12-14.1 operating and valuation update share the same screen and print calculations."}
 
 
 
@@ -384,7 +384,7 @@ def selection_catalogue(root, catalogue):
             "The reviewed selection policy changed")
     # Only the approved company migrates. Validate the unaffected catalogue against
     # the previous published snapshot and replay just the retained display fields.
-    require(reviews.get("active") == ["HIMS"] and reviews.get("version") == "2026-12-13.3"
+    require(reviews.get("active") == ["HIMS"] and reviews.get("version") == "2026-12-14.1"
             and reviews["engine_sha256"] == digest(root / "src/thesis-economics.mjs"),
             "Missing approval for the operating engine")
     frozen = reviews["retained"]
@@ -461,7 +461,7 @@ def package(root, dist):
             and delta["pdf_sha256"] == printed["pdf"]["sha256"]
             and delta["xlsx_sha256"] == download_inventory(root)["HIMS"]["xlsx"]["sha256"],
             "G05 bindings for the HIMS cash extension changed")
-    require(delta["version"]=="2026-12-13.3" and len(set(delta["gate_receipts"].values()))==5
+    require(delta["version"]=="2026-12-14.1" and len(set(delta["gate_receipts"].values()))==5
             and delta["gate_receipts"]["G05"]==printed["independent_review_sha256"]
             and all(delta["operating_checks"][key] for key in ("guidance","customers","costs","plan","terminal","limits","prior_independence","workbook"))
             and set(delta["gate_findings"])==set(delta["gate_receipts"]),
@@ -473,7 +473,17 @@ def package(root, dist):
             cache["formulas"]==delta["operating_checks"]["workbook"]["formulas"] and
             all(cache["sheet13"][addr]=="str" for addr in ("D85","D88","D89","D90")),
             "Unverified workbook replay or Excel result types")
-    for limit, letters in (("100", "BC"), ("0", "BCDE")):
+    checks = delta["operating_checks"]
+    mandate = checks["mandate"]
+    require(mandate["goals"] == {"sales":6500,"adjusted":1300}
+            and all(abs(mandate["observed"][k]-goal-sum(x["amount"] for x in mandate["movements"] if x["metric"]==k))<1e-6
+                    for k,goal in mandate["goals"].items())
+            and all(all(x.get(tag) for tag in ("support","challenge","review")) for x in mandate["movements"]),
+            "Unexplained deviation from management objectives")
+    require(all(checks["funding_guards"]["100"]["14"].get("B"+str(n))=="Sin fondos"
+                for n in (1110,1126,1131,1132,1133,1309,1313,1332,1354,1373)),
+            "Budget exhaustion missing from the downside")
+    for limit, letters in (("50", "BC"), ("0", "BCDE")):
         guarded = delta["operating_checks"]["funding_guards"][limit]
         for sheet, cells in {"5": ("F39", "K39"), "8": ("E66", "E67"),
                              "13": ("D84","E84","F84","G84","C220","D220","E220","I220","J235","K235"),
@@ -481,9 +491,13 @@ def package(root, dist):
                                          (1110,1126,1131,1132,1133,1309,1313,1332,1354,1373))}.items():
             require(all(guarded[sheet].get(cell) == "Sin fondos" for cell in cells),
                     "Continuity requires sufficient funds in every affected worksheet")
+            if limit=="0":
+                require(all(checks["ineligible"][sheet].get(cell)=="Revisar plan" for cell in cells),
+                        "Invalid history must suspend the valuation")
     require(delta["renderer_sha256"] == digest(root/"scripts/hims_current.mjs"),
             "The reviewed HIMS exhibits have changed")
-    for test in ("guidance","customers","costs","credibility","prior_independence"):
+    for test in ("guidance","customers","costs","credibility","prior_independence","execution_up",
+                 "unit_up","unit_down","sales_up","sales_down","earnings_up","earnings_down","volume_slow","volume_flat"):
         change=delta["operating_checks"][test]
         require(len(change["xlsx"])==4 and all(abs(change["finish"]-x)<1e-8 for x in change["xlsx"])
                 and abs(change["start"]-delta["price_usd"])<1e-8
@@ -524,11 +538,11 @@ def package(root, dist):
                 thesisStatus="REVISADA · CINCO PUERTAS", valuationStatus="MODELO CON RESERVAS")
     catalogue["published_as_of"] = max(catalogue["published_as_of"], VERSION)
     catalogue = selection_catalogue(root, catalogue)
-    catalogue["published_as_of"] = max(catalogue["published_as_of"], "2026-12-13")
+    catalogue["published_as_of"] = max(catalogue["published_as_of"], "2026-12-14")
     write_json(catalogue_file, catalogue)
     current = next(row for row in catalogue["records"] if row["ticker"] == "HIMS")
     public["current_decision"] = {
-        "version": "2026-12-13.3", "section": "9.4", "review": delta["gate_receipts"],
+        "version": "2026-12-14.1", "section": "9.4", "review": delta["gate_receipts"],
         "note": "La valoración del acta original se conserva como antecedente. La decisión vigente es la revisión de 9.4.",
         "valuation": {field:current[field] for field in ("bearTarget","baseTarget","bullTarget",
                      "bearCagr","baseCagr","bullCagr","priceFor15","targetDate","referencePrice","referenceDate")}

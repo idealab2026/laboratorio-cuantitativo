@@ -1,6 +1,6 @@
 # MIDAS · protocolo institucional de investigación de empresas
 
-Versión metodológica 2026-12-13.3. Contrato de archivo compatible con 2026-12-08. Ámbito: tesis fundamentales publicadas por MIDAS / IDEA LAB. Redacción institucional original. Este protocolo gobierna el trabajo en `idealab2026/laboratorio-cuantitativo` junto con `THESIS_REPORT_STANDARD.md` y `THESIS_ARTIFACT_TEMPLATE.md`.
+Versión metodológica 2026-12-14.1. Contrato de archivo compatible con 2026-12-08. Ámbito: tesis fundamentales publicadas por MIDAS / IDEA LAB. Redacción institucional original. Este protocolo gobierna el trabajo en `idealab2026/laboratorio-cuantitativo` junto con `THESIS_REPORT_STANDARD.md` y `THESIS_ARTIFACT_TEMPLATE.md`.
 
 ## 1. Qué acredita una tesis
 
@@ -196,7 +196,7 @@ Recuperar comunicados, llamadas, presentaciones, cuentas y anexos. Crear un regi
 ### G02 · Por qué la evidencia cambia una hipótesis
 
 1. Calcular realizado menos mínimo, punto medio y máximo, tanto en ingresos como en rentabilidad. Examinar signo, dispersión, revisiones intermedias, errores recientes, planes vencidos y explicaciones contrastadas con resultados, precios y caja. Separar ejecución, cambios de definición y adquisiciones.
-2. Una dirección fiable a perímetro equivalente tiene prioridad para el horizonte que ha demostrado saber prever. Anclar la previsión cercana al último intervalo conciliado con acumulados. Cuantificar cualquier salida material del centro, identificar la causa y mostrar qué observación haría cambiarla. Con sesgo, construir un contraste con errores comparables. Si la definición se rompe, detener la extrapolación y rehacer el puente. No convertir la proporción de aciertos en probabilidad ni aplicar pesos discrecionales.
+2. Con historial favorable de ejecución, partir de los objetivos vigentes de la dirección, incluidos los plurianuales. Usar el último intervalo conciliado con acumulados a corto plazo y el plan estratégico comparable a largo plazo. Explicar cada desviación en ambos sentidos, identificar el mecanismo económico y mostrar qué observación haría cambiarla. Con sesgo, construir un contraste con errores comparables. Si la definición se rompe, detener la extrapolación y rehacer el puente. No convertir la proporción de aciertos en probabilidad ni aplicar pesos discrecionales.
 3. Elegir la unidad económica del sector antes de buscar divergencias. En suscripciones, clientes medios, altas, bajas, permanencia, ARPU y coste por alta bruta. En industria, unidades, precio, capacidad y pedidos. En finanzas, saldos, diferencial y pérdidas. Separar orgánico, adquiridos, precio, volumen, divisa y mezcla. Una cifra neta no identifica altas brutas. Documentar N/D, sustituto y consecuencia.
 4. Cuantificar el paso del bruto al EBIT y asignar cada hecho a una causa primaria entre diferimientos contables, extraordinarios, inversión, mezcla, presión competitiva o cambio de ventaja. Especificar cuenta, calendario, reversión, evidencia rival, indicador y activación. Conservar el resto sin atribuir si el emisor no lo cuantifica. Evitar duplicar la misma recuperación.
 
@@ -217,3 +217,32 @@ Alterar guía, entradas comerciales, contribución por unidad, mix, productivida
 Verificar las tres perturbaciones independientes de guía, unidad operativa y costes en el motor y recalcular la hoja. Exigir variación de la cuenta afectada y del valor o rechazo justificado del dominio. Al alterar el precio anterior el resultado debe permanecer idéntico. Comprobar vínculos de versión, supuestos, filas, gráficos, fecha, fuentes agrupadas, localizadores web/PDF, archivos privados, estado de seguimiento y dictámenes. Conservar versiones previas sin promoción implícita. El libro nativo se preserva y se concilia con el modelo operativo, el puente a capital y el CAGR de cinco años frente al fechado.
 
 Reducir la capacidad de financiación en el libro hasta cruzar su límite. Verificar por escenario que las salidas dependientes de la continuidad se suspenden, que los casos financiables permanecen operativos y que se mantiene la comparación nativa. Repetir con capacidad nula. Verificar resultados y tipos de caché después de un recálculo completo. Validar en el PDF final que los gráficos se leen completos y que las tablas de la decisión contienen solo los escenarios vigentes. Conservar las fechas y los identificadores de los archivos verificados en el expediente.
+
+## 9.4.4 · Del objetivo a la estimación central · 2026-12-14.1
+
+### G01 · Congelar el plan antes de elegir el resultado
+
+Identificar la última comunicación, su vigencia, moneda, ejercicio, definición contable, perímetro, adquisiciones pendientes y cada mínimo, intervalo o cifra puntual. Un cociente de dos suelos simultáneos describe esa combinación concreta. No tratarlo como compromiso de margen. Comprobar el primer rango, revisiones y cierres, sesgo firmado por horizonte, al menos los ciclos estratégicos disponibles y errores de explicación. Distinguir cumplimiento consolidado de crecimiento comparable. Registrar las excepciones incluso cuando favorecen al equipo. Si hay evidencia favorable comparable, el plan vigente inicia la estimación central de cada horizonte. No relegarlo al cuarto escenario.
+
+### G02 · Explicar ambas direcciones con el mismo criterio
+
+1. Despejar actividad, precios, ingresos, estructura de costes, circulante, reinversión y capacidad requeridos para cumplir cada objetivo. Separar previsiones originales de hipótesis de conversión propias. Si hay varios caminos compatibles, justificar el elegido y ensayar otro.
+2. Registrar una fila por movimiento firmado con periodo, unidad, ecuación, cuantía, denominador, evidencia primaria, objeción, grado de observabilidad, evento de reversión y celda. Explicar también por qué se mantiene una meta sin diferencia. Admitir mejoras y recortes por el mismo estándar de prueba. Descartar conservadurismo genérico, bonificaciones por reputación y ajustes hacia un precio deseado.
+3. Separar el efecto contabilizado, el intervalo condicionado y la parte sin identificar. Para deterioro persistente distinguir el residuo histórico de una hipótesis de coste futuro. Exigir comparaciones homogéneas y evitar sumar ventanas que se solapan. Vincular cada hecho a una sola cuenta primaria.
+4. Si el historial es escaso, contradictorio o ha cambiado el perímetro, indicar el motivo y estimar desde las operaciones. Una previsión retirada exige sustitución o decisión explícita de falta de base. Mantener el plan como contraste cuando corresponda.
+
+### G03 · Conciliación firmada
+
+Para cada variable y año objetivo, Base = referencia vigente + suma de desviaciones documentadas. La diferencia sin explicar debe ser cero con precisión completa. Conservar una estimación de cumplimiento independiente como control. Despejar primero las unidades económicas y la senda completa. Convertir después el beneficio objetivo en EBITDA contable, EBIT, caja operativa, FCFF económico y caja de financiación. Simular pagos, coste de deuda, emisiones, ejercicio de opciones, conversión y reservas antes de concluir. Distinguir CAGR entre fechas y a cinco años. Aislar objetivos previos y referencias de valoración del motor que decide el valor.
+
+### G04 · Refutación
+
+Probar cumplimiento íntegro, persistencia total de la presión y mejora favorable de magnitud equivalente. Modificar el volumen sin compensarlo con el precio. Comprobar calendario de cobros, guía de caja, coste y capacidad de financiación, retorno del capital, coste de activos y deuda. Contrastar la conclusión con un escenario combinado. Documentar la dependencia del orden de atribución. No penalizar de nuevo en el múltiplo una causa absorbida en márgenes.
+
+### G05 · Pruebas sobre la entrega real
+
+Mover arriba y abajo cada objetivo por separado y comprobar la transmisión hasta el caso central. Repetir tras borrar las cachés del Excel, verificar el signo y cuantía del movimiento y el recálculo de todas las fórmulas. Alterar historial y comparar con el resultado sin corrección histórica. Invalidar la elegibilidad y agotar la capacidad financiera de uno y de todos los casos. Un ajuste de valoración heredada debe dejar el valor vigente intacto. Comprobar anclas, tablas, gráfica del algoritmo, escenarios, versiones, permisos y ficha pública. Mantener todas las comprobaciones anteriores y los dictámenes con su alcance.
+
+### Adaptador HIMS
+
+La prueba de este emisor se apoya en cinco cierres, un ciclo estratégico anterior ya cubierto y la vigencia explícita de los mínimos para 2030. La desviación corta usa la mediana firmada de la última guía anual dentro del intervalo conciliado. La diferencia larga se obtiene del coste de ventas del volumen de referencia frente al permitido por ambos objetivos. No trasladar a otro negocio los umbrales, el calendario o la unidad de HIMS.

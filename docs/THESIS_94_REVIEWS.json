@@ -1,119 +1,247 @@
 {
-  "version": "2026-12-13.3",
-  "scope": "9.4.3 · Ejecución, previsiones, capital y duración. Única migración de HIMS. Las otras siete valoraciones mantienen la revisión 2026-12-13.2.",
-  "selector_sha256": "dad6cc4159d4a0662f4a54f1b4c7e2c5348a4b64482bed93b1e0a157b7d45b65",
+  "version": "2026-12-14.1",
+  "scope": "9.4.4 · Objetivos del plan, prueba de costes, capital y duración. Única migración de HIMS. Las otras siete valoraciones mantienen la revisión 2026-12-13.2.",
+  "selector_sha256": "bfada25bb9c24b4c5b786070dd56d320ce368627594506b4b23db7c42072ba67",
   "reports": {
     "HIMS": {
-      "version": "2026-12-13.3",
-      "series_sha256": "2235a20d020fa20b3e1e6ce4a8624ae4b84a6c0892dd35a396db5c041eb737c7",
-      "section_sha256": "51794e6f4f0e0e18f40895c52732efa66f65ac0d94ee314512c860037b105b16",
-      "independent_review_sha256": "458691f8d471041af1498ddf5334d8a24c2071c4b2ec880bff708ba73c40ba1a",
+      "version": "2026-12-14.1",
+      "series_sha256": "aee762578ca183e2f4ea52555e0eadefd7cfe1d4984061cd53c8b124e9b55e75",
+      "section_sha256": "ce6d07a2e5377dcc3e0900d0c6191e3a3ac526b6d37c92ac006a317b173257f1",
+      "independent_review_sha256": "0da433049e4cea334b576bb718db7de7deb3bbf2419abc29cbb3559b7e40fcd0",
       "review_scope": "G01–G05 · Revisada con reservas delimitadas",
-      "pdf_sha256": "07e59304a17bae5ffa1ee1afd4be94777762d117e5ed8f3a1d803d02471211b0",
-      "xlsx_sha256": "3a2d0885eeca1a4bea809b29c9daf041d175fa2a1d2d875738110d54abda9a57",
-      "pages": 215,
+      "pdf_sha256": "e6c31c6e494a05d53ccd330f311d54da06ffdb57b8df535cf63da6181c341bdf",
+      "xlsx_sha256": "f1eba618429cdc5b90806f3c289125e7f7420082c7b3ebed54d6703e07ee9725",
+      "pages": 217,
       "locations": {
-        "sales_cash_ltm": 145,
-        "cash_multiple_ltm": 145,
-        "cash_price_divergence": 146,
-        "cash_market_history": 146,
-        "cash_exit_sensitivity": 149,
-        "archive": 206,
-        "operating_scale": 142,
-        "operating_conversion": 142,
-        "operating_market": 143,
+        "sales_cash_ltm": 147,
+        "cash_multiple_ltm": 147,
+        "cash_price_divergence": 148,
+        "cash_market_history": 148,
+        "cash_exit_sensitivity": 151,
+        "archive": 208,
+        "operating_scale": 144,
+        "operating_conversion": 144,
+        "operating_market": 145,
         "credibility_sales": 109,
         "credibility_profit": 110,
-        "guide_link": 132,
-        "operating_path": 133,
-        "margin_drivers": 134,
-        "earnings_bridge": 135,
-        "funding_path": 140,
-        "operating_kpis": 143,
-        "operating_ltm": 144,
-        "terminal_evidence": 148,
-        "terminal_path": 148,
-        "value_bridge": 162,
-        "plan_test": 165
+        "guide_link": 133,
+        "operating_path": 134,
+        "margin_drivers": 135,
+        "earnings_bridge": 136,
+        "funding_path": 141,
+        "operating_kpis": 145,
+        "operating_ltm": 146,
+        "terminal_evidence": 150,
+        "terminal_path": 150,
+        "value_bridge": 164,
+        "plan_test": 168,
+        "gross_evidence": 57,
+        "goal_landing": 132,
+        "cost_path": 133,
+        "plan_refutation": 171
       },
       "gate_receipts": {
-        "G01": "62ddd9eb10361d94ef97f3d0af5ca6e813fae48b39792a6e2ecd8680db02b351",
-        "G02": "69b7c50adfd8ab7958805f2546b5c0e28af114b9a7ea26b1dc821f71c8c69419",
-        "G03": "2bbcde4647bc60a49f3f99c7b472be3ea82b8129c3a79e3a2ba30e1d9b45a486",
-        "G04": "09134822bbee186893048b282f39752fb9c746e7ee404783df4e64c62621fe0c",
-        "G05": "458691f8d471041af1498ddf5334d8a24c2071c4b2ec880bff708ba73c40ba1a"
+        "G01": "93971caa3d3531181a31c861b707f4a0672db77a5451494694110b6abc26de39",
+        "G02": "2be5253b0d07dcbe09206b209cf4fab3823f2d171bbec32091b63d5f38351d92",
+        "G03": "d547a372b90021ee422c8985f57e2d28f41d80705746f30ebec6700c8dbac5f8",
+        "G04": "b05bc601af143c9765d7339d4495d768f41d25b6d4a259223afdd414629bb103",
+        "G05": "0da433049e4cea334b576bb718db7de7deb3bbf2419abc29cbb3559b7e40fcd0"
       },
       "scope": "revised_exit",
-      "decision_page": 148,
+      "decision_page": 150,
       "decision_sheet": "9.4 Operaciones · C1094, C1110, C1131 y C1132",
-      "multiple": 16.899059000905734,
+      "multiple": 19.394152221204006,
       "implicit": null,
       "route": "operating-transition",
-      "prior_price_usd": 5.8231711041361045,
+      "prior_price_usd": 13.8693956555783,
       "original_price_usd": 13.765475921153596,
-      "price_usd": 13.8693956555783,
-      "cagr_pct": -1.363725215341205,
-      "entry_15": 6.825319362351675,
+      "price_usd": 32.01323734050795,
+      "cagr_pct": 16.31674234280083,
+      "entry_15": 15.754152098461994,
       "ref": 14.87,
       "as_of": "2026-12-04",
-      "flow": 334.33001438389834,
-      "ev": 5649.86263884716,
+      "flow": 602.7354674328355,
+      "ev": 11689.543404510963,
       "years": 5.073237508555784,
       "operating_checks": {
+        "volume_slow": {
+          "inputs": {
+            "C117": 0.1
+          },
+          "start": 32.01323734050795,
+          "finish": 29.881120841413853,
+          "xlsx": [
+            29.8811208414139,
+            29.8811208414139,
+            29.8811208414139,
+            29.8811208414139
+          ]
+        },
+        "volume_flat": {
+          "inputs": {
+            "C117": 0,
+            "C120": 0,
+            "C123": 0,
+            "C126": 0
+          },
+          "start": 32.01323734050795,
+          "finish": 12.214158464584273,
+          "xlsx": [
+            12.2141584645843,
+            12.2141584645843,
+            12.2141584645843,
+            12.2141584645843
+          ]
+        },
         "guidance": {
           "inputs": {
-            "B30": 3135
+            "B30": 3131
           },
-          "start": 13.8693956555783,
-          "finish": 13.908982980548835,
+          "start": 32.01323734050795,
+          "finish": 32.011941270468974,
           "xlsx": [
-            13.9089829805488,
-            13.9089829805488,
-            13.9089829805488,
-            13.9089829805488
+            32.011941270469,
+            32.011941270469,
+            32.011941270469,
+            32.011941270469
           ]
         },
         "customers": {
           "inputs": {
             "C80": 2.8
           },
-          "start": 13.8693956555783,
-          "finish": 13.885037038302196,
+          "start": 32.01323734050795,
+          "finish": 31.66710424250892,
           "xlsx": [
-            13.8850370383022,
-            13.8850370383022,
-            13.8850370383022,
-            13.8850370383022
+            31.6671042425089,
+            31.6671042425089,
+            31.6671042425089,
+            31.6671042425089
           ]
         },
         "costs": {
           "inputs": {
-            "C134": 0.595
+            "B1387": 510.199
           },
-          "start": 13.8693956555783,
-          "finish": 11.50698532691275,
+          "start": 32.01323734050795,
+          "finish": 32.23645614449198,
           "xlsx": [
-            11.5069853269128,
-            11.5069853269128,
-            11.5069853269128,
-            11.5069853269128
+            32.236456144492,
+            32.236456144492,
+            32.236456144492,
+            32.236456144492
           ]
         },
         "credibility": {
           "inputs": {
-            "B2": 91.87799999999999,
-            "B3": 346.91600000000005,
-            "B4": 692,
-            "B5": 1296.514,
-            "B6": 2167.637
+            "B2": 266.878,
+            "B3": 521.916,
+            "B4": 867,
+            "B5": 1471.514,
+            "B6": 2342.637
           },
-          "start": 13.8693956555783,
-          "finish": 13.737027946020358,
+          "start": 32.01323734050795,
+          "finish": 32.02622190259754,
           "xlsx": [
-            13.7370279460204,
-            13.7370279460204,
-            13.7370279460204,
-            13.7370279460204
+            32.0262219025975,
+            32.0262219025976,
+            32.0262219025976,
+            32.0262219025976
+          ]
+        },
+        "execution_up": {
+          "inputs": {
+            "C2": -28.079,
+            "C3": -13.779,
+            "C4": 51.515,
+            "C5": 178.873,
+            "C6": 319.984
+          },
+          "start": 32.01323734050795,
+          "finish": 32.02874722752146,
+          "xlsx": [
+            32.0287472275215,
+            32.0287472275215,
+            32.0287472275215,
+            32.0287472275215
+          ]
+        },
+        "sales_up": {
+          "inputs": {
+            "B85": 6600
+          },
+          "start": 32.01323734050795,
+          "finish": 33.39275850679949,
+          "xlsx": [
+            33.3927585067995,
+            33.3927585067995,
+            33.3927585067995,
+            33.3927585067995
+          ]
+        },
+        "sales_down": {
+          "inputs": {
+            "B85": 6400
+          },
+          "start": 32.01323734050795,
+          "finish": 30.571497597687312,
+          "xlsx": [
+            30.5714975976873,
+            30.5714975976873,
+            30.5714975976873,
+            30.5714975976873
+          ]
+        },
+        "earnings_up": {
+          "inputs": {
+            "C85": 1365
+          },
+          "start": 32.01323734050795,
+          "finish": 33.42277701458806,
+          "xlsx": [
+            33.4227770145881,
+            33.4227770145881,
+            33.4227770145881,
+            33.4227770145881
+          ]
+        },
+        "earnings_down": {
+          "inputs": {
+            "C85": 1235
+          },
+          "start": 32.01323734050795,
+          "finish": 30.545973720733578,
+          "xlsx": [
+            30.5459737207336,
+            30.5459737207336,
+            30.5459737207336,
+            30.5459737207336
+          ]
+        },
+        "unit_up": {
+          "inputs": {
+            "B1421": 1
+          },
+          "start": 32.01323734050795,
+          "finish": 30.0129590408868,
+          "xlsx": [
+            30.0129590408868,
+            30.0129590408868,
+            30.0129590408868,
+            30.0129590408868
+          ]
+        },
+        "unit_down": {
+          "inputs": {
+            "B1421": -1
+          },
+          "start": 32.01323734050795,
+          "finish": 33.926617392034046,
+          "xlsx": [
+            33.926617392034,
+            33.926617392034,
+            33.926617392034,
+            33.926617392034
           ]
         },
         "prior_independence": {
@@ -121,17 +249,117 @@
             "C1136": 99,
             "D1136": 99
           },
-          "start": 13.8693956555783,
-          "finish": 13.8693956555783,
+          "start": 32.01323734050795,
+          "finish": 32.01323734050795,
           "xlsx": [
-            13.8693956555783,
-            13.8693956555783,
-            13.8693956555783,
-            13.8693956555783
+            32.013237340508,
+            32.0132373405079,
+            32.0132373405079,
+            32.0132373405079
           ]
         },
+        "mandate": {
+          "goals": {
+            "sales": 6500,
+            "adjusted": 1300
+          },
+          "movements": [
+            {
+              "id": "R1",
+              "metric": "sales",
+              "amount": 0,
+              "support": "Crecimiento doméstico e internacional · 8.1",
+              "challenge": "Descenso secuencial de abonados · 8.2",
+              "review": "Verificar volumen e ingreso mensual sin puntuales"
+            },
+            {
+              "id": "V1",
+              "metric": "adjusted",
+              "amount": 0,
+              "support": "Escala y gastos sobre ventas · 9.1",
+              "challenge": "Apalancamiento de estructura · 5.3",
+              "review": "Separar amortización fija del esfuerzo variable"
+            },
+            {
+              "id": "M1",
+              "metric": "adjusted",
+              "amount": -137.2917712476064,
+              "support": "Coste de ventas sobre la actividad equivalente · 5.3",
+              "challenge": "Genéricos canadienses y capacidad disponible · 8.5",
+              "review": "Medir coste mensual, mezcla y margen tras captación"
+            }
+          ],
+          "observed": {
+            "sales": 6499.999999999998,
+            "adjusted": 1162.708228752393
+          }
+        },
+        "ineligible": {
+          "5": {
+            "F39": "Revisar plan",
+            "K39": "Revisar plan"
+          },
+          "8": {
+            "E66": "Revisar plan",
+            "E67": "Revisar plan"
+          },
+          "13": {
+            "D84": "Revisar plan",
+            "E84": "Revisar plan",
+            "F84": "Revisar plan",
+            "G84": "Revisar plan",
+            "C220": "Revisar plan",
+            "D220": "Revisar plan",
+            "E220": "Revisar plan",
+            "I220": "Revisar plan",
+            "J235": "Revisar plan",
+            "K235": "Revisar plan"
+          },
+          "14": {
+            "B1110": "Revisar plan",
+            "B1126": "Revisar plan",
+            "B1131": "Revisar plan",
+            "B1132": "Revisar plan",
+            "B1133": "Revisar plan",
+            "B1309": "Revisar plan",
+            "B1313": "Revisar plan",
+            "B1332": "Revisar plan",
+            "B1354": "Revisar plan",
+            "B1373": "Revisar plan",
+            "C1110": "Revisar plan",
+            "C1126": "Revisar plan",
+            "C1131": "Revisar plan",
+            "C1132": "Revisar plan",
+            "C1133": "Revisar plan",
+            "C1309": "Revisar plan",
+            "C1313": "Revisar plan",
+            "C1332": "Revisar plan",
+            "C1354": "Revisar plan",
+            "C1373": "Revisar plan",
+            "D1110": "Revisar plan",
+            "D1126": "Revisar plan",
+            "D1131": "Revisar plan",
+            "D1132": "Revisar plan",
+            "D1133": "Revisar plan",
+            "D1309": "Revisar plan",
+            "D1313": "Revisar plan",
+            "D1332": "Revisar plan",
+            "D1354": "Revisar plan",
+            "D1373": "Revisar plan",
+            "E1110": "Revisar plan",
+            "E1126": "Revisar plan",
+            "E1131": "Revisar plan",
+            "E1132": "Revisar plan",
+            "E1133": "Revisar plan",
+            "E1309": "Revisar plan",
+            "E1313": "Revisar plan",
+            "E1332": "Revisar plan",
+            "E1354": "Revisar plan",
+            "E1373": "Revisar plan"
+          }
+        },
         "cache_types": {
-          "formulas": 7681,
+          "formulas": 7726,
           "errors": 0,
           "sheet13": {
             "D85": "str",
@@ -206,7 +434,7 @@
               "E1373": "Sin fondos"
             }
           },
-          "100": {
+          "50": {
             "5": {
               "F39": "Sin fondos",
               "K39": "Sin fondos"
@@ -249,6 +477,20 @@
               "C1354": "Sin fondos",
               "C1373": "Sin fondos"
             }
+          },
+          "100": {
+            "14": {
+              "B1110": "Sin fondos",
+              "B1126": "Sin fondos",
+              "B1131": "Sin fondos",
+              "B1132": "Sin fondos",
+              "B1133": "Sin fondos",
+              "B1309": "Sin fondos",
+              "B1313": "Sin fondos",
+              "B1332": "Sin fondos",
+              "B1354": "Sin fondos",
+              "B1373": "Sin fondos"
+            }
           }
         },
         "plan": {
@@ -258,34 +500,70 @@
         "terminal": {
           "rate": 0.0963,
           "g": 0.0225,
-          "return": 0.1523372304374126,
+          "return": 0.23962923971935324,
           "years": 7,
-          "historical_return_price": 9.07684126160447
+          "historical_return_price": 16.003231007526264
         },
         "limits": {
-          "bear": "2027-06",
-          "base": "2027-09",
-          "bull": "2027-12",
-          "plan": "2027-09"
+          "Bear": "2027-06",
+          "Base": "2027-09",
+          "Bull": "2027-12",
+          "Plan": "2027-09"
         },
         "workbook": {
-          "formulas": 7681,
+          "formulas": 7726,
           "native_unchanged": [
             "F32",
             "K32"
           ],
-          "template_replay": 13.8693956555783
+          "template_replay": 32.013237340508
         }
       },
       "gate_findings": {
         "G01": "Fuentes suficientes a las fechas declaradas. Revisiones, perímetro, ajustes y fechas de los comparativos identificados.",
-        "G02": "El historial apoya la guía cercana. La venta por suscriptor incluye compras puntuales y el CAC por alta y las bajas no están identificados.",
-        "G03": "Cuatro sendas y calendario mensual condicionados a financiación externa. La tasa de referencia y el rendimiento futuro son hipótesis.",
-        "G04": "Sin nuevas acciones ni deuda todos los casos rompen caja en 2027. El retorno histórico y las pruebas de presión operativa acotan la valoración.",
-        "G05": "Paridad de la edición y del libro con reservas operativas y de financiación. Los dictámenes de la edición anterior mantienen su propio alcance."
+        "G02": "El historial apoya la guía y los mínimos vigentes a 2030. Los volúmenes son equivalentes y el coste por tratamiento sigue sin desglose.",
+        "G03": "El caso central conserva las ventas del plan. El coste mensual aplicado al volumen actual reduce el EBITDA ajustado en 137,29 MUSD. La continuidad requiere financiación.",
+        "G04": "Sin nuevas acciones ni deuda todos los casos rompen caja en 2027. El coste unitario y la escala administrativa condicionan el retorno en ambas direcciones.",
+        "G05": "Paridad del libro, la web y la impresión. Se comprueba cada objetivo en ambos sentidos y la suspensión ante falta de fondos. Los dictámenes de la edición anterior mantienen su propio alcance."
       },
-      "renderer_sha256": "a0943e4c355fe3c38a5c628e138bcf807ab2bb57aab9d8ef45a8754197f161c6",
-      "method_map_sha256": "88a8e0b7f0814ecec92350fa1038e236b2b4e376deb0bbd91695f0f40cf10b91"
+      "renderer_sha256": "e3ac7d3344d3187c68b39b02434a2e581f58720a7b6a39a7412d3c5e0574ffb8",
+      "method_map_sha256": "1b544f9e3e985dab67f96608b1341dafa73f342a040399e3a21362b4005bcba6",
+      "prior_version": "2026-12-13.3",
+      "prior_review_sha256": "458691f8d471041af1498ddf5334d8a24c2071c4b2ec880bff708ba73c40ba1a",
+      "previous_942_price_usd": 5.8231711041361045,
+      "attribution_sequential_usd": [
+        {
+          "paso": "Caso central 9.4.3",
+          "precio": 13.8693956555783,
+          "variacion": 0
+        },
+        {
+          "paso": "Ventas a la intensidad de caja original",
+          "precio": 16.07817269014883,
+          "variacion": 2.208777034570529
+        },
+        {
+          "paso": "Margen operativo después de impuesto",
+          "precio": 25.738467305564917,
+          "variacion": 9.660294615416088
+        },
+        {
+          "paso": "Conversión al FCF normalizado nuevo",
+          "precio": 24.832945019003713,
+          "variacion": -0.9055222865612045
+        },
+        {
+          "paso": "Financiación, reserva y derechos",
+          "precio": 27.98388161532051,
+          "variacion": 3.1509365963167966
+        },
+        {
+          "paso": "Múltiplo económicamente justificado 9.4.4",
+          "precio": 32.01323734050795,
+          "variacion": 4.02935572518744
+        }
+      ],
+      "delivery_review_sha256": "aa5056ba1d90d3f840197c2701aa9a7465c8b2c7477a749e45601809bca32fa8"
     },
     "ADBE": {
       "series_sha256": "2e8bf5649f85a975c64e4d0c65f76355b500a0a6884eaedf974082ae7e7277de",
@@ -564,7 +842,7 @@
   "active": [
     "HIMS"
   ],
-  "engine_sha256": "ac6044c93f78258d797ddd0e1441e7f748142d7667478ebee1e37e80465b4a01",
+  "engine_sha256": "cecc7dadaa14ce08d17374016abac457f76bc6634d817cab60ec4b6ad95f8acc",
   "retained": {
     "ADBE": {
       "version": "2026-12-13.2",

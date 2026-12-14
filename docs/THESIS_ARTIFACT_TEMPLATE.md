@@ -1,6 +1,6 @@
 # MIDAS · plantilla de evidencia y control de tesis
 
-Versión metodológica 2026-12-13.3. Contrato de archivo compatible con 2026-12-08. Usar con el protocolo y el estándar editorial institucional. La plantilla especifica información necesaria; rellenar casillas no acredita aprobación. Las tablas públicas de cifras, fuentes y cálculos deben ser legibles dentro del informe o su modelo público vinculado. Actas, logs y exploraciones descartadas permanecen en el archivo de trabajo.
+Versión metodológica 2026-12-14.1. Contrato de archivo compatible con 2026-12-08. Usar con el protocolo y el estándar editorial institucional. La plantilla especifica información necesaria; rellenar casillas no acredita aprobación. Las tablas públicas de cifras, fuentes y cálculos deben ser legibles dentro del informe o su modelo público vinculado. Actas, logs y exploraciones descartadas permanecen en el archivo de trabajo.
 
 ## A. Identidad y versión
 
@@ -269,3 +269,29 @@ Una fila por evento, hipótesis material o ensayo. Conservar identificador y per
 Libro de cálculo. Mantener las fórmulas del original en sus hojas. En la ampliación operativa separar evidencia, entradas editables, proyecciones, liquidez, transición, sensibilidad, conciliación y controles. E67 y F39 contienen el resultado específico del accionista. K39 aplica la misma raíz a cinco años que el original. Informar por separado el rendimiento por fechas. Adaptar los factores de empresa sin copiar el crecimiento, tasa, márgenes o financiación de HIMS.
 
 Antes de entregar, bajar el límite de emisión hasta agotar al menos un caso y repetir sin acceso al capital requerido. Si la empresa no alcanza el mínimo de liquidez dentro de las condiciones simuladas, mostrar «Sin fondos» en el precio de continuidad y en todos sus resultados dependientes, incluidos escenarios, CAGR y entradas. Conservar visible el déficit y la comparación nativa. Una recuperación en reestructuración requiere un modelo propio. Comprobar el tipo de cada resultado tras regenerar la caché del libro. Las marcas N/M y N/D son texto.
+
+## 9.4.4 · Registro de compromisos y diferencias · 2026-12-14.1
+
+Completar antes del precio para cada objetivo vigente. Con historial favorable iniciar también la Base plurianual desde el plan. Registrar condiciones de cumplimiento y medir la diferencia de forma simétrica. Si se mantiene la cifra, mostrar cero y justificar la capacidad.
+
+| ID | Fuente y fecha | Periodo y perímetro | Definición y unidad | Tipo y referencia | Plan anterior y resultado | Elegibilidad y reserva |
+|---|---|---|---|---|---|---|
+| | | | | | | |
+
+| ID del objetivo | Factor económico | Volumen × coste o fórmula | Diferencia firmada | Evidencia favorable | Evidencia adversa | Prueba de reversión | Celda y fuente |
+|---|---|---|---|---|---|---|---|
+| | | | | | | | |
+
+| Ventana comparable | Margen de partida | Margen reciente | Temporal identificado | Cota condicional | Residuo sin identificar | Presión persistente estimada y prueba |
+|---|---|---|---|---|---|---|
+| | | | | | | |
+
+| Meta | Plan | Suma de diferencias | Base | Resto inexplicado | Caja y fondos | Dilución | Efecto al alza y a la baja |
+|---|---|---|---|---|---|---|---|
+| | | | | | | | |
+
+En el libro separar los datos editables de la matriz de operaciones, la conciliación firmada y los controles. Fallar si el plan deja de estar vigente, queda diferencia sin atribuir o la liquidez no alcanza. Conservar la comparación nativa. Adjuntar las cinco revisiones, incidencias y comprobaciones de entrega por versión.
+
+En la cobertura de una nueva versión, registrar en `plan_review` las referencias de ejecución (`history`), vigencia y alcance (`scope`), deterioro por ventanas (`cause`), sensibilidad simétrica (`countercase`) y entrega (`delivery`). Para cada meta con historial favorable, incluir en `goals` el identificador, objetivo, valor central, fuente, periodo y lista de ajustes con signo, prueba favorable, contraria y condición de revisión. Si falta un plan utilizable, explicar el fundamento de la vía alternativa y sus condiciones de revisión. Las metas y los ajustes de otra empresa nunca se heredan.
+
+Contrato de `plan_review`. En `eligible` indicar si el historial permite partir del plan. Para cada meta se exigen `id`, `source`, `period`, `unit`, `target`, `base`, `movements` y las pruebas `up` y `down` con el resultado antes y después de mover esa meta. Cada movimiento incluye `id`, `formula`, `amount`, `support`, `challenge` y `review`. Si el historial no es elegible, cumplimentar `reason`, `alternative` y `reopen`.

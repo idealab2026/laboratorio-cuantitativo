@@ -204,6 +204,14 @@
  .m94 .choice-bars svg{max-width:100%}
 }
 
+/* 9.4.4 · Keep the full scenario name on mobile and wrap it on paper. */
+@media print{
+ .m94 .m94-scroll :is(#gross_evidence,#goal_landing,#cost_path,#plan_refutation,#last_edition944) tbody th{
+  max-width:32mm!important;white-space:normal!important;text-align:left!important;overflow-wrap:normal!important
+ }
+ .m94 .m94-scroll :is(#gross_evidence,#goal_landing,#cost_path,#plan_refutation,#last_edition944){break-inside:avoid-page!important}
+}
+
 /* Screen only · touch navigation */
 @media screen{
  .thesis-report :is(#cash-94,#report-documents){scroll-margin-block-start:155px}
