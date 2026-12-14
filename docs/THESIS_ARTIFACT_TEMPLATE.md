@@ -2,6 +2,23 @@
 
 Versión metodológica 2026-12-14.2. Contrato de archivo compatible con 2026-12-08. Usar con el protocolo y el estándar editorial institucional. La plantilla especifica información necesaria; rellenar casillas no acredita aprobación. Las tablas públicas de cifras, fuentes y cálculos deben ser legibles dentro del informe o su modelo público vinculado. Actas, logs y exploraciones descartadas permanecen en el archivo de trabajo.
 
+## Portada ejecutiva · registro obligatorio de entrega
+
+Rellenar antes de la revisión editorial. Tomar los datos del escenario aprobado y registrar las cifras que estén suspendidas o no disponibles.
+
+| Elemento | Evidencia a conservar |
+|---|---|
+| Identificación | Emisor, ticker, mercado, sector, moneda, fecha de edición y versión |
+| Decisión | Conclusión, argumento central, condición a demostrar y principal riesgo |
+| Valoración | Referencia y fecha, salida y fecha, CAGR entre fechas, umbral del 15 %, escenarios y límites de financiación |
+| Portada | Una página, logotipo institucional, gráfico firmado y enlaces internos a 6.6, 9.1, 9.5 y 11.4 |
+| Todas las páginas del PDF | Logotipo de IDEA LAB en la cabecera, cuatro marcas de agua diagonales de @IdeaLabES en dos filas de dos y @IdeaLabES junto a la numeración en el pie. Incluir portada, anexos y fuentes |
+| Gráficas | Marca de agua propia de @IdeaLabES en cada gráfica y cada panel autónomo de la web y el PDF |
+| Comprobaciones | Total de páginas, logotipos y pies, cuatro marcas por página, gráficas y grupos firmados, referencias de página y enlaces verificados, huellas del documento y de G05 |
+| Publicación | Permiso exclusivo de la cuenta institucional, bloqueo anónimo, destino de la ficha y comprobación de la edición publicada |
+
+Para autorizar una edición, preparar el perfil del emisor en `scripts/thesis_identity.py`, adaptar sus textos, escenarios y controles de elegibilidad a la empresa y comprobar ambos recorridos del generador. Preservar el resto de informes y sus archivos. La ejecución histórica de integración no activa otras empresas.
+
 ## 9.4.5 · Ficha de decisión y entrega en Google Sheets
 
 Completar este cuadro al final de 6.6. Apuntar a celdas concretas del modelo y exponer el efecto en 9.1. Las reservas se convierten en condiciones verificables.

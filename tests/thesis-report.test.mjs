@@ -714,6 +714,7 @@ test("Metodología displays the canonical common thesis framework and ordered ch
  const {THESIS_FRAMEWORK,THESIS_SECTIONS,LEGACY_THESIS_SECTIONS,renderThesisFramework}=await import("../src/thesis-report.mjs");
  const html=renderThesisFramework();
  assert.match(html,/Marco común de las tesis/);
+ assert.match(html,/id="thesis-editorial-standard".+Portada ejecutiva.+logotipo de IDEA LAB en la cabecera.+cuatro marcas de agua.+@IdeaLabES.+en el pie.+Cada gráfica/);
  assert.equal(THESIS_SECTIONS,THESIS_FRAMEWORK.sections);
  assert.deepEqual([...html.matchAll(/data-framework-section="([^"]+)"/g)].map(m=>m[1]),THESIS_SECTIONS.map(s=>s[0]));
  assert.deepEqual([...html.matchAll(/data-framework-chart="([^"]+)"/g)].map(m=>m[1]),THESIS_FRAMEWORK.charts.map(c=>c[0]));

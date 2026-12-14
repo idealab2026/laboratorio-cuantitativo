@@ -55,6 +55,35 @@ class WebMirrorTests(unittest.TestCase):
             builder.verify_mirror_text(html, "√9")
 
 
+    def test_executive_delivery_is_scoped_and_leaves_every_chart_intact(self):
+        from thesis_identity import HANDLE, apply_thesis_identity, sign_figures
+        master = (ROOT / "research/hims/framework-2026-12-08.3/edition/index.html").read_text()
+        screen = builder.standalone_html(ROOT, master)
+        self.assertEqual(apply_thesis_identity(ROOT, "ARCHIVE", screen, False), screen)
+        for printing in (True,False):
+            raw = builder.standalone_html(ROOT, master, printing=printing)
+            html = apply_thesis_identity(ROOT, "HIMS", raw, printing)
+            self.assertEqual(html.count('class="midas-front"'), int(printing))
+            self.assertEqual(html.count('data-midas-mark="panel"'), 58+int(printing))
+            self.assertEqual(html.count('<span data-midas-mark="series"'), 5)
+            figures = re.findall(r'<figure\b[^>]*>.*?</figure>',html,re.S)
+            self.assertEqual(len(figures),48)
+            for before, after in zip(re.findall(r'<figure\b[^>]*>.*?</figure>',raw,re.S),figures):
+                self.assertEqual(after.count(HANDLE),1 if 'class="choice-bars"' in before else before.count('<svg'))
+                self.assertEqual(re.sub(r'<(text|span) data-midas-mark="(?:panel|series)"[^>]*>'+HANDLE+r'</\1>',"",after),before)
+            with self.assertRaises(ValueError):
+                sign_figures(html)
+            self.assertIn("@top-left{content:url('data:image/svg+xml;base64,", html)
+            self.assertIn('@bottom-left{content:"'+HANDLE+'"',html)
+            self.assertIn(('<span>'+HANDLE+'</span>')*4,html)
+            if printing:
+                self.assertLess(html.index('class="midas-front"'),html.index('<header class="review-cover">'))
+                for code in ("6-6","9-1","9-5","11-4"):
+                    self.assertIn('href="#sub-'+code+'"',html.split('<header class="review-cover">')[0])
+        with self.assertRaises(ValueError):
+            sign_figures("<figure><svg></svg></figure>")
+
+
     def test_hims_pdf_justifies_prose_in_every_chapter(self):
         # The reviewed edition has its own HTML/PDF. Testing the shared CSS
         # alone missed a print override that left-aligned the entire book.
@@ -78,7 +107,34 @@ class WebMirrorTests(unittest.TestCase):
         def letters(value):
             return "".join(x for x in unicodedata.normalize("NFKD", value).casefold() if x.isalnum())
         raw = subprocess.check_output(["pdftotext","-raw",str(pdf),"-"], text=True, timeout=60)
-        pages = [letters(x) for x in raw.split("\f")]
+        from thesis_identity import HANDLE
+        sheets = ["".join(page.split()) for page in raw.rstrip("\f").split("\f")]
+        # Verify the four page marks separately from the footer and chart signatures.
+        self.assertTrue(all(page.count(HANDLE) >= 5 and page.endswith(HANDLE*4) for page in sheets))
+        self.assertEqual(sum(page.count(HANDLE)-5 for page in sheets), 64)
+        self.assertEqual(sheets[0].count(HANDLE), 6)
+        for i, page in enumerate(sheets, 1):
+            self.assertIn("IDEALAB", page[:55])
+            self.assertIn(f"MIDAS·{i}/{len(sheets)}"+HANDLE, page[:55])
+        rendered = ET.fromstring(boxes).findall(".//{*}page")
+        self.assertEqual(len(rendered), len(sheets))
+        for number, sheet in enumerate(rendered, 1):
+            # Check positions, not just totals. A graph may contain another signature.
+            words = [(w.text or "", float(w.attrib["xMin"]), float(w.attrib["yMin"]))
+                     for w in sheet.findall(".//{*}word")]
+            logo = [word for word,x,y in words if x < 150 and y < (75 if number==1 else 36)]
+            self.assertEqual("".join(logo), "IDEALAB", number)
+            self.assertEqual([word for word,x,y in words if x < 150 and y > 800], [HANDLE], number)
+            for left in (83, 344):
+                for top in (328, 639):
+                    self.assertTrue(any(word.startswith("@") and abs(x-left)<24 and abs(y-top)<28
+                                        for word,x,y in words), (number,left,top))
+        for label in ("Hims&HersHealth","Esperarevidencia","32,01","16,32","15,75",
+                      "04/12/2026","31/12/2031","Plancompleto","Invalidación"):
+            self.assertIn(label, sheets[0])
+        self.assertIn("1.Resumenejecutivo", sheets[1])
+        # Ignore only the verified watermark when matching the entire chart text.
+        pages = [letters(x.replace(HANDLE,"")) for x in sheets]
         charts = re.findall(r'<figure [^>]*class="m94-fig"[^>]*>(.*?)</figure>', markup, re.S)
         self.assertEqual(len(charts), 12)
         for chart in charts:
@@ -123,7 +179,7 @@ class WebMirrorTests(unittest.TestCase):
                         paragraphs[text] = int(chapter)
         mm = 72 / 25.4
         seen = set()
-        for number, page in enumerate(ET.fromstring(boxes).findall(".//{*}page"), 1):
+        for number, page in enumerate(rendered, 1):
             width = float(page.get("width"))
             lines = page.findall(".//{*}line")
             words = [compact("".join(row.itertext())) for row in lines]

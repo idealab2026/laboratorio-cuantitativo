@@ -114,6 +114,16 @@ def reviewed_print(root):
             "HIMS Drive receipt does not identify the independently reviewed PDF")
     require(receipt["columns"] == 2 and receipt["pestel"] == 6 and expected["pages"] > 0,
             "Incomplete print coverage")
+    from thesis_identity import HANDLE
+    design = receipt.get("executive", {})
+    require(design.get("account") == HANDLE and design.get("page_marks") == 4*expected["pages"]
+            and design.get("page_marks_per_sheet")==4
+            and design.get("header_logos")==design.get("footer_marks")==expected["pages"]
+            and design.get("cover") == 1 and design.get("svg_panels")==58
+            and design.get("bar_groups")==5 and design.get("chart_marks")==64
+            and all(design.get("cover_anchors",{}).get(k)==receipt["subsections"]["sub-"+k]
+                    for k in ("6-6","9-1","9-5","11-4")),
+            "Missing executive page, chart marks or current page references")
     coverage = json_file(root / REVIEW)["framework_coverage"]
     subs = {"sub-%d-%d" % (i, j) for i, section in enumerate(coverage["sections"], 1)
             for j in range(1, len(coverage["subsections"][section])+1)}
@@ -231,7 +241,8 @@ def delivery(root, dist, catalogue, index):
     cover = b'<header class="review-cover">'
     require(content.count(cover) == 1, "Missing reviewed cover")
     from build_thesis_pdfs import standalone_html
-    expanded = standalone_html(root,content.decode("utf8")).encode("utf8")
+    from thesis_identity import apply_thesis_identity
+    expanded = apply_thesis_identity(root, "HIMS", standalone_html(root,content.decode("utf8")), printing=False).encode("utf8")
     article.write_bytes(expanded.replace(marker, marker + insertion, 1).replace(cover, enhancement + cover, 1))
     served = article.read_bytes()
     require(served.count(insertion) == served.count(enhancement) == 1
@@ -375,6 +386,22 @@ def validate(root, catalogue):
     with tempfile.TemporaryDirectory(prefix="midas-private-proof-") as directory:
         pdf = private_pdf(root, Path(directory))
         verify_pestel(root, pdf)
+        if shutil.which("pdftotext"):
+            from thesis_identity import HANDLE
+            pages = subprocess.check_output(["pdftotext","-raw",str(pdf),"-"], text=True).rstrip("\f").split("\f")
+            counts = ["".join(page.split()).count(HANDLE) for page in pages]
+            require(len(pages)>1 and counts[0]==6 and min(counts)>=5
+                    and sum(counts)-5*len(pages)==64, "HIMS PDF watermark coverage failed")
+            for number, page in enumerate(pages, 1):
+                compact = "".join(page.split())
+                footer = f"MIDAS·{number}/{len(pages)}" + HANDLE
+                header = "IDEALABMIDAS/HIMS" if number>1 else ""
+                require(compact.startswith(header+footer) and "IDEALAB" in compact[:55]
+                        and compact.endswith(HANDLE*4), f"Missing page identity on p. {number}")
+            require(all(label in "".join(pages[0].split()) for label in
+                        ("Esperarevidencia","32,01","15,75","16,32","Plancompleto","31/12/2031")),
+                    "Executive summary and current valuation disagree")
+
         if shutil.which("pdftotext"):
             pdf_text = subprocess.run(["pdftotext", "-layout", str(pdf), "-"], check=True,
                                       capture_output=True, text=True).stdout

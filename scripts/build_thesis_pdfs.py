@@ -920,7 +920,8 @@ def reader_print_html(root, markup):
         if "</script" in reader.lower():
             raise ValueError("Unsafe closing tag in archived HIMS print reader")
         css = css.partition("/* Screen only · touch navigation */")[0]
-        markup = standalone_html(root, markup, printing=True)
+        from thesis_identity import apply_thesis_identity
+        markup = apply_thesis_identity(root, "HIMS", standalone_html(root, markup, printing=True), printing=True)
     markup = markup.replace('<html lang="es"', '<html lang="es" data-midas-print', 1)
     # The generic article already bundles the website styles. Append the
     # reader last so the same rules take precedence in either print path.
