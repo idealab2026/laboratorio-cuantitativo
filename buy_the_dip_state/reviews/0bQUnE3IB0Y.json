@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "status": "machine_first_pass",
+  "reviewed_at_utc": "2026-12-14T18:05:50.659678+00:00",
+  "source_identity": "Buy The Dip YouTube channel",
+  "transport": {
+    "kind": "official_podcast_mirror",
+    "provider": "iVoox",
+    "guid": "https://www.ivoox.com/97155408",
+    "published_date": "2022-11-29",
+    "youtube_video_id": "0bQUnE3IB0Y",
+    "match_score": 1.0,
+    "audio_bytes_processed_transiently": 18100185
+  },
+  "models": {
+    "asr": {
+      "language": "es",
+      "language_probability": 1.0,
+      "duration_seconds": 2262.5175625,
+      "word_count": 5942,
+      "segment_count": 335,
+      "model": "small"
+    },
+    "semantic": {
+      "repo": "Qwen/Qwen3-4B-GGUF",
+      "file": "Qwen3-4B-Q4_K_M.gguf"
+    }
+  },
+  "metadata": {
+    "video_id": "0bQUnE3IB0Y",
+    "youtube_url": "https://www.youtube.com/watch?v=0bQUnE3IB0Y",
+    "title": "Un negocio protegido de la inflación | BUY THE DIP PODCAST",
+    "category": "macro_market",
+    "guest_likely": false,
+    "podcast_guid": "https://www.ivoox.com/97155408",
+    "published_date": "2022-11-29",
+    "source": "official_podcast_mirror",
+    "match_score": 1.0
+  },
+  "analysis": {
+    "episode_summary": "El episodio analiza la inflación y su impacto en la inversión, destacando empresas resistentes como Maui Land & Development, cuyos terrenos en West Maui tienen un valor de mercado significativamente superior a su valor contable. Se menciona que las pequeñas empresas pueden ser más resilientes en situaciones de liquidez escasa, aunque existen riesgos asociados a la inflación y los tipos de interés. Además, se señala que la empresa posee terrenos residenciales y agrícolas con potencial de crecimiento, aunque la directiva no actúa para maximizar su valor. También se discute la falta de planes claros de expansión en una empresa con participación significativa de un tío, lo que representa un riesgo para la inversión. La diversificación en inversiones es recomendada, pero existen incertidumbres sobre el futuro del negocio y la falta de claridad en los planes futuros.",
+    "process": {
+      "idea_generation": [],
+      "quality": [],
+      "balance_sheet": [],
+      "valuation": [],
+      "cycle_macro": [],
+      "entry": [],
+      "sizing": [],
+      "add_hold": [],
+      "exit": [],
+      "risk": [],
+      "technical": [],
+      "management": [],
+      "mistakes": []
+    },
+    "candidate_rules": [
+      {
+        "rule": "paráfrasis compacta",
+        "scope": "hosts",
+        "confidence": 0.0,
+        "evidence_timestamps": [],
+        "automation_proxy": "variable/cálculo posible o null",
+        "cross_video_confirmation_required": true
+      }
+    ],
+    "contradictions_or_uncertainties": [],
+    "named_examples": [],
+    "automation_readiness": "low"
+  },
+  "chunk_evidence": [
+    {
+      "evidence": [
+        {
+          "stage": "valuation",
+          "paraphrase": "El podcast discute la inflación y su impacto en la inversión, destacando que la inflación alta eleva los costos de deuda y el riesgo, lo que afecta la rentabilidad de las empresas.",
+          "timestamp": "00:02:36",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "La empresa presentada es Maui Land & Development, que posee el 5% de la isla de Maui, una ubicación geográfica única con limitada oferta inmobiliaria y un entorno natural atractivo, lo que la hace resistente a la inflación.",
+          "timestamp": "00:10:07",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "La inflación persistente y los altos tipos de interés (como los de la FED) pueden llevar a una recesión, lo que implica un riesgo de caída en los mercados de valores, especialmente en empresas grandes, pero el podcast sugiere que las pequeñas empresas pueden ser más resilientes en situaciones de liquidez escasa.",
+          "timestamp": "00:07:15",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El podcast analiza la inflación y su impacto en la inversión, destacando la importancia de elegir empresas resistentes a la inflación, como Maui Land & Development, y sugiere que las pequeñas empresas pueden ser más resilientes en situaciones de liquidez escasa. Se mencionan riesgos asociados a la inflación y los tipos de interés, así como la necesidad de diversificación en inversiones.",
+      "chunk": 1
+    },
+    {
+      "evidence": [
+        {
+          "stage": "valuation",
+          "paraphrase": "La empresa valora sus terrenos a un valor contable significativamente inferior al mercado, lo que refleja una discrepancia entre el valor contable y el valor real de los activos.",
+          "timestamp": "00:14:39",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Los terrenos en West Maui son considerados de lujo y tienen un valor de mercado significativamente superior a su valor contable, lo que sugiere una oportunidad de inversión en una zona con alta demanda.",
+          "timestamp": "00:13:14",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "sizing",
+          "paraphrase": "La empresa posee 854 acres de terreno residencial en West Maui, una zona de lujo, y 12.000 acres de terreno agrícola, lo que sugiere una amplia base de activos con potencial de valoración elevada.",
+          "timestamp": "00:14:01",
+          "scope": "hosts",
+          "confidence": 0.0
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento destaca la discrepancia entre el valor contable y el valor real de los terrenos de la empresa, mencionando que los terrenos en West Maui son de lujo y tienen un valor de mercado significativamente superior a su valor contable. Además, se señala que la empresa posee una amplia cantidad de terrenos residenciales y agrícolas, lo que sugiere una oportunidad de inversión en una zona con alta demanda y potencial de valoración elevada.",
+      "chunk": 2
+    },
+    {
+      "evidence": [
+        {
+          "stage": "valuation",
+          "paraphrase": "El terreno agrícola en Maui tiene un valor muy alto debido a su ubicación única y condiciones climáticas favorables para la producción de piñas.",
+          "timestamp": "00:23:36",
+          "scope": "hosts",
+          "confidence": 0.8
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "El terreno agrícola fue vendido a un precio significativamente inferior a su valor real, lo que sugiere una infravaloración.",
+          "timestamp": "00:25:30",
+          "scope": "hosts",
+          "confidence": 0.7
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "El valor del terreno agrícola se estima entre 4,5 millones y 13,2 millones de dólares, dependiendo de la metodología de valoración.",
+          "timestamp": "00:27:17",
+          "scope": "hosts",
+          "confidence": 0.6
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "El terreno agrícola tiene un potencial de crecimiento significativo debido a su ubicación en una isla con limitada competencia y condiciones climáticas favorables.",
+          "timestamp": "00:27:51",
+          "scope": "hosts",
+          "confidence": 0.7
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "El valor del terreno agrícola podría subir entre un 4% y un 6% anual debido a la inflación y su ubicación única.",
+          "timestamp": "00:29:29",
+          "scope": "hosts",
+          "confidence": 0.6
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "El terreno agrícola tiene un valor potencial muy alto, pero la directiva actual no está realizando acciones para desbloquear su valor.",
+          "timestamp": "00:33:50",
+          "scope": "hosts",
+          "confidence": 0.5
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis del terreno agrícola en Maui sugiere un valor alto debido a su ubicación única y condiciones climáticas favorables, aunque existe una infravaloración actual. El terreno tiene potencial de crecimiento, pero la directiva no está actuando para maximizar su valor. Se estima un rango de valor entre 4,5 millones y 13,2 millones de dólares, con un potencial de aumento anual del 4% al 6% debido a la inflación y su ubicación única.",
+      "chunk": 3
+    },
+    {
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "El tío tiene una participación significativa en una empresa, pero no tiene planes claros de expansión o desarrollo del negocio.",
+          "timestamp": "00:36:20",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "La empresa tiene un valor potencial alto debido a la participación del tío, pero la falta de planes de expansión sugiere que su valor no está bien definido.",
+          "timestamp": "00:36:20",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "La falta de planes de expansión y la posible inestabilidad del negocio representan un riesgo para la inversión.",
+          "timestamp": "00:36:20",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento menciona que un tío tiene una participación significativa en una empresa, pero no tiene planes claros de expansión. Esto sugiere que la empresa podría tener un valor potencial alto, pero la falta de planes de desarrollo representa un riesgo para la inversión. La discusión sobre la posibilidad de vender la participación o expandir el negocio indica que la estrategia de inversión debe considerar la incertidumbre del negocio y la falta de claridad en los planes futuros.",
+      "chunk": 4
+    }
+  ],
+  "copyright_note": "No audio or verbatim transcript is persisted; only derived paraphrases."
+}
