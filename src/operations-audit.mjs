@@ -360,15 +360,37 @@ export function renderAuditPriceChart(track,ticker){
   '<p class="audit-method-note">Los puntos azules son cierres archivados de mercado, NO ejecuciones. Las compras y ventas registradas se distinguen de los círculos discontinuos: estos últimos son salidas modeladas mediante OHLC histórico. Pasa el ratón o pulsa un punto para ver inmediatamente su fecha y precio. También puedes recorrerlos con las flechas del teclado o abrir la tabla completa. Las etiquetas visibles se limitan para evitar solapamientos. No se interpolan precios ni se reconstruyen horas.</p>'+
   chartDataTable(m,currency);
 }
-/** One and the same table is used by an algorithm fiche and the operational register. */
+/** Individual fiches retain their original lot ordering and accounting. */
 export function renderTradeLotsTable(track, key="recent", descending=true){
- const lots=sortOperationLots(buildOperationLots(track),key,descending);
+ return renderLotTable(sortOperationLots(buildOperationLots(track),key,descending).map(l=>({...l,currency:track.currency})),key,descending);
+}
+/** Merge only documented lots, preserving the originating algorithm and currency. */
+export function globalOperationLots(tracks,algorithms,selected="",key="date",descending=false){
+ const rows=algorithms.filter(a=>!selected||a.id===selected).flatMap(a=>{
+  const track=tracks?.[a.id];
+  return track?buildOperationLots(track).map(l=>({...l,algorithm:a.id,algorithmName:a.name,currency:track.currency})): [];
+ });
+ const date=l=>l.buyDate||l.saleDate||"";
+ const tie=(a,b)=>a.algorithm.localeCompare(b.algorithm)||a.ticker.localeCompare(b.ticker);
+ if(key==="date")return rows.sort((a,b)=>{
+  const x=date(a),y=date(b);
+  if(!x||!y)return x? -1:y?1:tie(a,b);
+  return (descending?y.localeCompare(x):x.localeCompare(y))||tie(a,b);
+ });
+ if(key==="algorithm")return rows.sort((a,b)=>(descending?b.algorithm.localeCompare(a.algorithm):a.algorithm.localeCompare(b.algorithm))||date(a).localeCompare(date(b))||tie(a,b));
+ return sortOperationLots(rows,key,descending);
+}
+export function renderGlobalTradeLotsTable(tracks,algorithms,selected="",key="date",descending=false){
+ const lots=globalOperationLots(tracks,algorithms,selected,key,descending);
+ const documented=new Set(lots.map(l=>l.algorithm));
+ const without=algorithms.filter(a=>(!selected||a.id===selected)&&!documented.has(a.id));
+ const coverage=without.length?'<details class="monitoring-no-lots"><summary>'+without.length+' algoritmos sin lotes documentados</summary><p>'+
+  without.map(a=>esc(a.id+" · "+a.name)).join(" · ")+'</p></details>':"";
+ return renderLotTable(lots,key,descending,true)+coverage;
+}
+function renderLotTable(lots,key,descending,general=false){
  if(!lots.length)return '<p class="audit-method-note">No consta ninguna compra o venta individual acreditada. La evolución del NAV no permite inventar operaciones.</p>';
- const cc=esc(track.currency||"");
  const numberCell=(n,suffix="")=>num(n)?esc(fmt(n))+(suffix?" "+suffix:""):'<span class="audit-no-data">N/D</span>';
- const signed=(n,percent=false)=>num(n)?
-  (n>0?"+":"")+new Intl.NumberFormat("es-ES",{minimumFractionDigits:2,maximumFractionDigits:2}).format(n)+(percent?" %":" "+cc):
-  '<span class="audit-no-data">N/D</span>';
  const calc=lots.filter(l=>num(l.pnl));
  const open=lots.filter(l=>["abierta","parcial"].includes(l.action)).length;
  const partial=lots.filter(l=>l.action==="parcial").length;
@@ -376,6 +398,7 @@ export function renderTradeLotsTable(track, key="recent", descending=true){
  const converted=lots.filter(l=>l.action==="convertida").length;
  const modelledLots=lots.filter(l=>l.modelledSale).length;
  const cells=[
+  ...(general?[["algorithm","Algoritmo"],["date","Fecha"]]:[]),
   ["ticker","Activo"],["action","Estado"],["buyPrice","Precio de compra"],
   ["salePrice","Precio de venta"],["realizedReturnPct","Rentabilidad realizada"],
   ["returnPct","Rentabilidad total"],["pnl","P/L total"],
@@ -389,7 +412,7 @@ export function renderTradeLotsTable(track, key="recent", descending=true){
   l.action==="cerrada"?"VENTA · CERRADA":
   l.buyDate?"COMPRA · SIN CONCILIAR":"VENTA · SIN COMPRA ACREDITADA";
  const gainClass=v=>num(v)?(v>0?"audit-gain":v<0?"audit-loss":""):"";
- const saleDetails=l=>l.sales.length?'<details class="audit-sale-detail"><summary>'+
+ const saleDetails=(l,cc,signed)=>l.sales.length?'<details class="audit-sale-detail"><summary>'+
   l.sales.length+(l.sales.length===1?" venta · detalle":" ventas · detalle")+'</summary>'+
   l.sales.map(s=>'<div class="audit-sale-receipt"><strong>'+esc(s.date)+'</strong><small>'+
    (num(s.quantity)?esc(fmtUnits(s.quantity))+" acciones":"Unidades N/D")+" · "+numberCell(s.price,cc)+
@@ -398,6 +421,7 @@ export function renderTradeLotsTable(track, key="recent", descending=true){
     "Rent. "+signed(s.returnPct,true)+" · P/L "+signed(s.pnl))+'</small>'+
    (!s.modelled&&!s.feeComplete?'<small>Comisiones no completas</small>':"")+'</div>').join("")+'</details>':"";
  return '<div class="audit-lot-stats">'+
+  (general?'<span>'+new Set(lots.map(l=>l.algorithm)).size+' algoritmos con lotes</span>':"")+
   '<span>'+lots.length+' lotes documentados</span><span>'+open+' abiertos</span>'+
   (partial?'<span>'+partial+' con ventas parciales</span>':"")+
   '<span>'+closed+' cerrados</span>'+
@@ -405,11 +429,15 @@ export function renderTradeLotsTable(track, key="recent", descending=true){
   (modelledLots?'<span class="audit-warning">'+modelledLots+
    ' lotes con venta OHLC simulada: P/L no certificable</span>':"")+
   (calc.length!==lots.length?'<span class="audit-warning">'+(lots.length-calc.length)+' sin P/L verificable</span>':"")+
-  '</div><div class="table-scroll audit-lot-scroll"><table class="audit-lot-table"><thead><tr>'+
+  '</div><div class="table-scroll audit-lot-scroll'+(general?' global-lot-scroll':'')+'"><table class="audit-lot-table'+(general?' global-lot-table':'')+'"><thead><tr>'+
   cells.map(([keyName,label])=>'<th scope="col" aria-sort="'+(key===keyName?(descending?"descending":"ascending"):"none")+'"><button type="button" data-action="audit-sort" data-value="'+keyName+
    '" aria-label="Ordenar por '+esc(label)+'">'+esc(label)+(key===keyName?(descending?" ↓":" ↑"):" ↕")+'</button></th>').join("")+
   '</tr></thead><tbody>'+
   lots.map(l=>{
+   const cc=esc(l.currency||"");
+   const signed=(n,percent=false)=>num(n)?
+    (n>0?"+":"")+new Intl.NumberFormat("es-ES",{minimumFractionDigits:2,maximumFractionDigits:2}).format(n)+(percent?" %":" "+cc):
+    '<span class="audit-no-data">N/D</span>';
    const statusTitle=l.modelledSale?
     "Al menos una venta se calculó con cierre histórico OHLC; NO existe evidencia de fill observado ni P/L realizado acreditado.":
     l.action==="parcial"?"Quedan "+fmt(l.remainingShares)+" acciones abiertas; precio de venta ponderado por la cantidad vendida.":
@@ -427,7 +455,7 @@ export function renderTradeLotsTable(track, key="recent", descending=true){
     (l.saleDate?'<small>'+(l.sales.length>1?"Última: ":"")+esc(l.saleDate)+'</small>':"")+
     (l.sales.length>1?'<small>Media ponderada</small>':"")+
     (l.modelledSale?'<small>Incluye referencia OHLC no observada</small>':"")+
-    saleDetails(l):l.action==="sin_base"?numberCell(null):'<span class="audit-no-data">Sin venta</span>';
+    saleDetails(l,cc,signed):l.action==="sin_base"?numberCell(null):'<span class="audit-no-data">Sin venta</span>';
    const realizedInfo=sold?signed(l.realizedReturnPct,true)+
     '<small class="'+realizedClass+'">P/L '+signed(l.realizedPnl)+'</small>'+
     (num(l.realizedPnl)&&!l.feeComplete?'<small>Comisiones no completas</small>':"")+
@@ -437,15 +465,17 @@ export function renderTradeLotsTable(track, key="recent", descending=true){
     l.action==="sin_base"?"Importes no conciliables":
     l.markDate?"Abierta · cierre observado "+esc(l.markDate):
     "P/L realizado por precio de venta";
-   return '<tr><td><strong>'+esc(l.ticker)+'</strong><small>'+
-    esc(l.buyDate||l.saleDate||"Fecha no acreditada")+'</small></td>'+
+   const date=esc(l.buyDate||l.saleDate||"Fecha no acreditada");
+   const algorithmCell=general?'<td class="global-lot-algorithm"><a href="./index.html?view=algorithm&amp;algorithm='+esc(l.algorithm)+'" title="'+esc(l.algorithm+" · "+l.algorithmName)+'"><strong>'+esc(l.algorithm)+'</strong> <span>'+esc(l.algorithmName===l.algorithm?"":l.algorithmName)+'</span></a></td><td class="global-lot-date">'+date+'</td>':"";
+   const shortProvenance=l.modelledSale?"OHLC simulado":l.action==="convertida"?"Conversión":l.action==="sin_base"?"No conciliable":l.markDate?"Cierre "+l.markDate:"Realizado";
+   return '<tr>'+algorithmCell+'<td><strong>'+esc(l.ticker)+'</strong>'+(general?"":'<small>'+date+'</small>')+'</td>'+
     '<td><span class="audit-lot-status '+esc(l.action)+'" title="'+esc(statusTitle)+'">'+esc(status(l))+'</span>'+
     quantityInfo+'</td>'+
     '<td>'+numberCell(l.buyPrice,cc)+priceInfo+'</td>'+
     '<td class="audit-sale-cell">'+saleInfo+'</td>'+
     '<td class="audit-realized-cell '+realizedClass+'">'+realizedInfo+'</td>'+
     '<td class="'+pnlClass+'">'+signed(l.returnPct,true)+'</td>'+
-    '<td class="'+pnlClass+'">'+signed(l.pnl)+'<small>'+provenance+'</small></td>'+
+    '<td class="'+pnlClass+'">'+signed(l.pnl)+'<small'+(general?' title="'+esc(provenance)+'"':'')+'>'+(general?esc(shortProvenance):provenance)+'</small></td>'+
     '<td>'+numberCell(l.invested,cc)+'</td>'+
     '<td>'+numberCell(l.shares)+'</td></tr>';
   }).join("")+'</tbody></table></div>'+

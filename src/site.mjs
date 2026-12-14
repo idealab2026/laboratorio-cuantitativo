@@ -5,7 +5,7 @@ import {verifyFinancialSankeys} from "./financial-sankey.mjs?v=8703c77268d8";
 import {verifyOriginalPaper} from "./original-paper.mjs?v=09d1682e1f33";
 import {algorithmIntroduction,algorithmTheory,paperLeaderboard,economicRecordFor} from "./algorithm-detail.mjs?v=bd00226de8e0";
 import {glossaryGroups,searchGlossary,verifyGlossary} from "./glossary.mjs";
-import {verifyOperationsAudit,renderOperationsAudit,installAuditChartInteraction,renderTradeLotsTable,summarizeOperationsAudit,buildSessionActionColumns,renderSessionTickerList,renderSessionSales,gsExitHistory} from "./operations-audit.mjs?v=e57fd0271a59";
+import {verifyOperationsAudit,renderOperationsAudit,installAuditChartInteraction,renderGlobalTradeLotsTable,summarizeOperationsAudit,buildSessionActionColumns,renderSessionTickerList,renderSessionSales,gsExitHistory} from "./operations-audit.mjs?v=20261214-global-lots";
 import {parseLocalPaperResults,parseLocalPaperCurves,summarizePrivatePaper} from "./private-paper.mjs?v=4baff08a2202";
 import {signalResearchSummary,methodCatalog} from "./paper-methods.mjs";
 import {parseLocalCagr2031} from "./private-theses.mjs";
@@ -19,7 +19,7 @@ import {verify,simulate,rank,valuation,thesisRank,formatPct,money,finite,verifyI
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=n=>finite(n)?new Intl.NumberFormat("es-ES",{maximumFractionDigits:2}).format(n):"N/D";
-const state={data:null,universe:null,fx:null,fxCheck:null,fxStatus:"pending",forecastLedger:null,forecastSummary:null,forecastStatus:"pending",secStatus:"pending",secRead:null,secCatalog:null,yieldDoc:null,yieldCheck:null,yieldStatus:"pending",view:"home",strategy:"P-01",group:"",sort:"returnPct",asc:false,detailOpen:false,thesis:"T-01",query:"",thesisSort:"central",issuerMode:"catalog",issuerQuery:"",issuerSort:"base",issuerAsc:false,issuerTicker:"MSFT",paperDetail:"M-10",originalPaper:null,originalPaperStatus:"pending",historicalPaper:null,historicalCurves:null,historicalPaperStatus:"pending",fullRoster:null,fullRosterStatus:"pending",strategyCandidates:null,strategyCandidatesStatus:"pending",strategyCandidatesSource:null,fullRosterGroup:"",fullRosterQuery:"",fullRosterSort:"return",fullRosterAsc:false,competitionPhase:"active",algorithmId:null,operationsAudit:null,operationsAuditStatus:"pending",auditTicker:null,auditTab:"sessions",auditSort:"recent",auditDesc:true,monitoringTab:"today",monitoringStrategy:"IL-039",monitoringSort:"recent",monitoringDesc:true,executionHistory:null,executionHistoryStatus:"pending",institutionalFeedStatus:"pending",paperFeed:null,paperFeedRead:null,localCagr:new Map(),localCagrError:"",publicTheses:new Map(),publicThesesMetadata:null,officialThesisDocuments:new Map(),fullReports:new Map(),financialSankeys:new Map(),financialPeriodByTicker:new Map(),publicCloses:new Map(),closeFeedStatus:"not_configured",closeFeedSource:null,closeFeedUpdatedAt:null};
+const state={data:null,universe:null,fx:null,fxCheck:null,fxStatus:"pending",forecastLedger:null,forecastSummary:null,forecastStatus:"pending",secStatus:"pending",secRead:null,secCatalog:null,yieldDoc:null,yieldCheck:null,yieldStatus:"pending",view:"home",strategy:"P-01",group:"",sort:"returnPct",asc:false,detailOpen:false,thesis:"T-01",query:"",thesisSort:"central",issuerMode:"catalog",issuerQuery:"",issuerSort:"base",issuerAsc:false,issuerTicker:"MSFT",paperDetail:"M-10",originalPaper:null,originalPaperStatus:"pending",historicalPaper:null,historicalCurves:null,historicalPaperStatus:"pending",fullRoster:null,fullRosterStatus:"pending",strategyCandidates:null,strategyCandidatesStatus:"pending",strategyCandidatesSource:null,fullRosterGroup:"",fullRosterQuery:"",fullRosterSort:"return",fullRosterAsc:false,competitionPhase:"active",algorithmId:null,operationsAudit:null,operationsAuditStatus:"pending",auditTicker:null,auditTab:"sessions",auditSort:"recent",auditDesc:true,monitoringTab:"today",monitoringStrategy:"",monitoringSort:"date",monitoringDesc:false,executionHistory:null,executionHistoryStatus:"pending",institutionalFeedStatus:"pending",paperFeed:null,paperFeedRead:null,localCagr:new Map(),localCagrError:"",publicTheses:new Map(),publicThesesMetadata:null,officialThesisDocuments:new Map(),fullReports:new Map(),financialSankeys:new Map(),financialPeriodByTicker:new Map(),publicCloses:new Map(),closeFeedStatus:"not_configured",closeFeedSource:null,closeFeedUpdatedAt:null};
 const viewNames=["home","competition","trading","algorithm","algorithms","theses","thesis","monitoring","method","glossary","ported","full","synthetic"];
 const button=(label,action,value,cls="smallbtn")=>'<button type="button" class="'+cls+'" data-action="'+esc(action)+'" data-value="'+esc(value)+'">'+esc(label)+'</button>';
 const head=(label,title,body)=>'<div class="section-heading"><div><span class="kicker">'+esc(label)+'</span><h2>'+esc(title)+'</h2><p class="section-context">'+esc(body)+'</p></div></div>';
@@ -2228,24 +2228,27 @@ function monitoring(){
    '</p></section>'+
   '<p class="monitoring-caveat">«Productivo» exige un motor institucional con registro independiente verificable. Un algoritmo con resultados paper archivados no se clasifica automáticamente como productivo. Si falla la fuente de verificación, se muestra N/D en lugar de atribuirle actividad.</p>'+
   '</div>';
- const options=roster?.entries?.map(x=>({id:x.slot,name:originalStrategyName(x)}))||
-   (audit?Object.keys(audit.tracks).sort().map(id=>({id,name:id})):[]);
- const chosen=options.some(x=>x.id===state.monitoringStrategy)?
-  state.monitoringStrategy:options[0]?.id||null;
+ const optionsById=new Map((roster?.entries||[]).map(x=>[x.slot,{id:x.slot,name:originalStrategyName(x)}]));
+ for(const [id,track] of Object.entries(audit?.tracks||{})){
+  if(!optionsById.has(id))optionsById.set(id,{id,name:track.label||track.name||id});
+ }
+ const options=[...optionsById.values()].sort((a,b)=>a.id.localeCompare(b.id));
+ const chosen=optionsById.has(state.monitoringStrategy)?state.monitoringStrategy:"";
  const picker='<div class="monitoring-operation-controls"><label for="monitoring-algorithm">Algoritmo</label>'+
-  '<select id="monitoring-algorithm" aria-label="Seleccionar algoritmo para revisar operaciones"'+(options.length?'':' disabled')+'>'+
+  '<select id="monitoring-algorithm" aria-label="Filtrar el registro general por algoritmo"'+(options.length?'':' disabled')+'>'+
+  '<option value=""'+(!chosen?' selected':'')+'>Todos los algoritmos</option>'+
   options.map(x=>{
    const count=audit?.tracks?.[x.id]?.coverage?.executions;
    return '<option value="'+esc(x.id)+'"'+(x.id===chosen?' selected':'')+'>'+esc(x.id+' · '+x.name)+
      (Number.isInteger(count)?' · '+count+' ejecuciones':'')+'</option>';
   }).join("")+'</select></div>';
- const table=chosen&&audit?.tracks?.[chosen]?
-  renderTradeLotsTable(audit.tracks[chosen],state.monitoringSort,state.monitoringDesc):
+ const table=selectedTab==="operations"&&audit?
+  renderGlobalTradeLotsTable(audit.tracks,options,chosen,state.monitoringSort,state.monitoringDesc):
   '<p class="audit-method-note">'+
    (state.operationsAuditStatus==="pending"?"Comprobando el registro auditado de compras y ventas…":
     "No hay un libro de ejecuciones verificable para mostrar la tabla.")+'</p>';
  const operationPanel='<div id="monitoring-panel-operations" role="tabpanel"'+(selectedTab!=="operations"?' hidden':'')+'>'+
-  '<p class="monitoring-explanation">Registro por lotes, idéntico al apartado «Operaciones» de la ficha de cada algoritmo. Las estrategias sin fills individuales quedan señaladas como sin operaciones documentadas.</p>'+
+  '<p class="monitoring-explanation">Registro general de lotes de todos los algoritmos, ordenado inicialmente por fecha de apertura ascendente (fecha de venta si no consta la compra). Los importes y rentabilidades conservan la evidencia y la divisa del diario original.</p>'+
   picker+'<div id="monitoring-trade-table">'+table+'</div></div>';
  const dailyPanel='<div id="monitoring-panel-daily" role="tabpanel"'+(selectedTab!=="daily"?' hidden':'')+'>'+
   renderDailyExecutionTable(state.executionHistory,state.executionHistoryStatus,roster)+'</div>';
@@ -3231,11 +3234,11 @@ $("app").addEventListener("click",e=>{
   }
  }
  else if(action==="audit-sort"){
-  if(!["ticker","action","buyPrice","salePrice","realizedReturnPct","returnPct","pnl","invested","shares"].includes(value))return;
-  const inHealth=state.view==="monitoring";
+  const inHealth=state.view==="monitoring"&&state.monitoringTab==="operations";
+  if(!["ticker","action","buyPrice","salePrice","realizedReturnPct","returnPct","pnl","invested","shares",...(inHealth?["algorithm","date"]:[])].includes(value))return;
   if(inHealth){
    if(state.monitoringSort===value)state.monitoringDesc=!state.monitoringDesc;
-   else{state.monitoringSort=value;state.monitoringDesc=true;}
+   else{state.monitoringSort=value;state.monitoringDesc=!["algorithm","date","ticker","action"].includes(value);}
   }else{
    if(state.auditSort===value)state.auditDesc=!state.auditDesc;
    else{state.auditSort=value;state.auditDesc=true;}
@@ -3331,10 +3334,9 @@ $("app").addEventListener("change",e=>{
   if(content)content.innerHTML=liveSignalsContent();
  }
  if(el.id==="monitoring-algorithm"){
-  if(!/^IL-\d{3}$/.test(el.value)||!state.operationsAudit?.tracks?.[el.value])return;
+  if(el.value&&!Array.from(el.options).some(option=>option.value===el.value))return;
   state.monitoringStrategy=el.value;
-  const place=document.querySelector("#monitoring-trade-table");
-  if(place)place.innerHTML=renderTradeLotsTable(state.operationsAudit.tracks[el.value],state.monitoringSort,state.monitoringDesc);
+  render();
  }
 });
 $("app").addEventListener("input",e=>{

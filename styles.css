@@ -603,7 +603,29 @@ p{line-height:1.6;text-align:justify;text-align-last:left;hyphens:auto}p.lead{co
 .monitoring-operation-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .monitoring-operation-controls label{color:#425a73;font:730 .76rem system-ui,sans-serif}
 .monitoring-operation-controls select{flex:1;min-width:220px;max-width:700px;background:#fff;border:1px solid #cbd8e3;color:#123b61;border-radius:8px;padding:10px;font:660 .78rem system-ui,sans-serif}
-#monitoring-trade-table .audit-lot-scroll{max-height:70vh}
+/* Global operations: page scroll, not a nested vertical scrollport. */
+#monitoring-trade-table .global-lot-scroll{max-height:none;overflow:visible;scrollbar-gutter:auto}
+#monitoring-trade-table .global-lot-table{min-width:0;width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;font:650 .70rem/1.25 system-ui,sans-serif}
+#monitoring-trade-table .global-lot-table thead{position:static}
+#monitoring-trade-table .global-lot-table thead th{position:sticky;top:calc(var(--midas-nav-inner-height,68px) + 1px);z-index:5;background:#f1f5f9;box-shadow:0 1px 0 #dce5ed}
+#monitoring-trade-table .global-lot-table th button{padding:7px 5px;font-size:.67rem;line-height:1.2}
+#monitoring-trade-table .global-lot-table td{padding:4px 5px;vertical-align:middle;white-space:normal;overflow-wrap:anywhere}
+#monitoring-trade-table .global-lot-table td small{min-width:0;margin-top:1px;font-size:.62rem;line-height:1.2}
+#monitoring-trade-table .global-lot-table th:nth-child(1){width:17%}
+#monitoring-trade-table .global-lot-table th:nth-child(2){width:8%}
+#monitoring-trade-table .global-lot-table th:nth-child(3){width:6%}
+#monitoring-trade-table .global-lot-table th:nth-child(4){width:13%}
+#monitoring-trade-table .global-lot-table .global-lot-algorithm a{display:block;color:#234d78;text-decoration:none;line-height:1.2}
+#monitoring-trade-table .global-lot-table .global-lot-algorithm span{font-weight:550;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#monitoring-trade-table .global-lot-table .global-lot-date{white-space:nowrap;overflow-wrap:normal}
+#monitoring-trade-table .global-lot-table .audit-lot-status{font-size:.60rem;padding:2px 4px;white-space:normal;line-height:1.2}
+#monitoring-trade-table .global-lot-table .audit-sale-cell,#monitoring-trade-table .global-lot-table .audit-realized-cell,#monitoring-trade-table .global-lot-table .audit-sale-detail[open]{min-width:0}
+#monitoring-trade-table .global-lot-table .audit-sale-detail{margin-top:2px}
+#monitoring-trade-table .global-lot-table .audit-sale-detail summary{font-size:.62rem;line-height:1.25}
+.monitoring-no-lots{font:.72rem/1.4 system-ui,sans-serif;color:#51677d;margin:9px 0}
+.monitoring-no-lots summary{cursor:pointer}
+@media(max-width:950px){#monitoring-trade-table .global-lot-table{min-width:920px}}
+@media(max-width:650px){#monitoring-trade-table .global-lot-table thead th{top:58px}}
 @media(max-width:980px){
  .midas-topbar .midas-header-inner{gap:12px}
  .midas-topbar .midas-header-menu{justify-content:flex-start}
