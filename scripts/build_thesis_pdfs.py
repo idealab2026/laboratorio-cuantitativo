@@ -110,8 +110,8 @@ def integrated_source_parts(report,chunks,section):
 
 def verify(theses,reports):
     records=theses.get("records",[])
-    if len(records)!=28 or len({r.get("ticker") for r in records})!=28:
-        raise ValueError("Public thesis catalog must contain 28 unique records")
+    if len(records)!=30 or len({r.get("ticker") for r in records})!=30:
+        raise ValueError("Public thesis catalog must contain 30 unique records")
     if reports.get("schema")!="midas_canonical_web_reports_v1" or not isinstance(reports.get("reports"),list):
         raise ValueError("Canonical report manifest invalid")
     tickers={r["ticker"] for r in records}
@@ -1201,7 +1201,7 @@ def main():
         else:
             report_pdf(record,reports.get(ticker),output/(ticker+".pdf"),financial.get(ticker),official_document_groups(thesis_catalog,ticker))
     pdfs=list(output.glob("*.pdf"))
-    if {p.stem for p in pdfs}!={r["ticker"] for r in records} or len(pdfs)!=(1 if opt.only else 28):
+    if {p.stem for p in pdfs}!={r["ticker"] for r in records} or len(pdfs)!=(1 if opt.only else 30):
         raise RuntimeError("Selección de pruebas de impresión incorrecta")
     print("OK:",len(pdfs),"PDFs reproducibles desde el catálogo MIDAS")
 
