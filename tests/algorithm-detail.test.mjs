@@ -1734,8 +1734,8 @@ test("Both flat registers support faceted exact-value filters, typed sorting and
  const filters=new Map([[0,new Set(["Compra"])],[1,new Set(["AAA"])]]);
  const rows=[{values:["Compra","AAA"]},{values:["Venta","AAA"]},{values:["Compra","BBB"]}];
  assert.deepEqual(rows.map(r=>registerMatches(r.values,filters)),[true,false,false]);
- assert.deepEqual([...registerFacet(rows,filters,0)],[["Compra",1],["Venta",1]]);
- assert.deepEqual([...registerFacet(rows,filters,1)],[["AAA",1],["BBB",1]]);
+ assert.equal(JSON.stringify([...registerFacet(rows,filters,0)]),JSON.stringify([["Compra",1],["Venta",1]]));
+ assert.equal(JSON.stringify([...registerFacet(rows,filters,1)]),JSON.stringify([["AAA",1],["BBB",1]]));
  filters.set(1,new Set(["FUTURO"]));
  assert.equal(registerFacet(rows,filters,1).get("FUTURO"),0);
  assert.match(src,/panel\.innerHTML=liveSessionHTML\(\);\s*mountRegisterTables\(\)/);

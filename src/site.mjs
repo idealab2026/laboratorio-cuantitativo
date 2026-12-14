@@ -2048,7 +2048,7 @@ function registerUpdate(binding,reorder=false){
  }
  binding.counter.textContent=new Intl.NumberFormat("es-ES").format(visible)+" de "+
   new Intl.NumberFormat("es-ES").format(rows.length)+" registros";
- binding.reset.disabled=!view.filters.size;
+ binding.reset.disabled=!view.filters.size&&!(kind==="operations"&&state.monitoringStrategy);
  for(const [index,head] of binding.headers.entries()){
   const active=view.filters.has(index),sorted=sort?.index===index;
   head.filter.classList.toggle("is-filtered",active);
@@ -2122,10 +2122,10 @@ function openRegisterPopup(binding,index){
  const choose=registerElement("div","register-filter-actions");
  choose.append(registerButton("Todos","",()=>{p.draft=null;registerPaintOptions(p);}),
   registerButton("Ninguno","",()=>{p.draft=new Set();registerPaintOptions(p);}),
-  registerButton("Seleccionar visibles","",()=>{
+  registerButton("Seleccionar coincidencias","",()=>{
    if(p.draft!==null)for(const value of p.matches)p.draft.add(value);
    registerPaintOptions(p);
-  }),registerButton("Quitar visibles","",()=>{
+  }),registerButton("Quitar coincidencias","",()=>{
    if(p.draft===null)p.draft=new Set(registerPopupValues(p).map(([v])=>v));
    for(const value of p.matches)p.draft.delete(value);
    registerPaintOptions(p);
