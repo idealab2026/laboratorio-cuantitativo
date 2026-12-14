@@ -11,7 +11,7 @@ import re
 import shutil
 import subprocess
 
-from audit_thesis_standard import Audit, LEXICAL_MASKS, NUMBER_RE, valuation_snapshot
+from audit_thesis_standard import Audit, validate_direction_review, LEXICAL_MASKS, NUMBER_RE, valuation_snapshot
 from private_disclosure import configured_terms, contains_private_term
 
 EDITION = "research/hims/framework-2026-12-08.3/edition"
@@ -82,7 +82,8 @@ def download_inventory(root):
     return json.loads(result.stdout)
 
 
-ECONOMIC_EXHIBITS = ('operating_scale', 'operating_conversion', 'operating_market', 'credibility_sales', 'credibility_profit', 'guide_link', 'operating_path', 'margin_drivers', 'earnings_bridge', 'funding_path', 'operating_kpis', 'operating_ltm', 'terminal_evidence', 'terminal_path', 'value_bridge', 'plan_test', 'gross_evidence', 'goal_landing', 'cost_path', 'plan_refutation')
+DIRECTION_TABLES = ('direction_verdict', 'direction_effect', 'official_exit', 'price_reconciliation')
+ECONOMIC_EXHIBITS = DIRECTION_TABLES + ('direction_path', 'operating_scale', 'operating_conversion', 'operating_market', 'credibility_sales', 'credibility_profit', 'guide_link', 'operating_path', 'margin_drivers', 'earnings_bridge', 'funding_path', 'operating_kpis', 'operating_ltm', 'terminal_evidence', 'terminal_path', 'value_bridge', 'plan_test', 'gross_evidence', 'goal_landing', 'cost_path', 'plan_refutation')
 
 
 def current_exhibit(group,key):
@@ -177,6 +178,10 @@ def verify_pestel(root, pdf):
 
 
 
+def sheet_url(item):
+    return "https://docs.google.com/spreadsheets/d/" + item["id"] + "/edit#gid=" + str(item["gid"])
+
+
 def delivery(root, dist, catalogue, index):
     downloads = download_inventory(root)
     records = {row["ticker"] for row in catalogue["records"]}
@@ -189,26 +194,34 @@ def delivery(root, dist, catalogue, index):
     require(set(downloads) == records - pending_documentary, "Missing or unexpected Drive receipts")
     seen = set()
     for symbol in downloads:
-        expected = {"pdf", "xlsx"} if symbol in full else {"pdf"}
+        expected = {"pdf", "sheets"} if symbol == "HIMS" else {"pdf", "xlsx"} if symbol in full else {"pdf"}
         require(set(downloads[symbol]) == expected, "Incomplete delivery for " + symbol)
-        for receipt in downloads[symbol].values():
+        for kind, receipt in downloads[symbol].items():
+            if kind == "sheets":
+                require(receipt.get("mime") == "application/vnd.google-apps.spreadsheet"
+                        and re.fullmatch(r"[a-zA-Z0-9_-]{20,100}", receipt["id"])
+                        and type(receipt.get("gid")) is int and receipt["gid"] >= 0
+                        and receipt["id"] not in seen, "Not a distinct native Google Sheet")
+                seen.add(receipt["id"])
+                continue
             require(re.fullmatch(r"[a-zA-Z0-9_-]{20,100}", receipt["id"])
                     and receipt["id"] not in seen and receipt["bytes"] > 1000
                     and re.fullmatch(r"[a-f0-9]{64}", receipt["sha256"]), "Invalid or duplicate Drive receipt")
             seen.add(receipt["id"])
     files = downloads["HIMS"]
-    urls = {key: "https://drive.google.com/file/d/" + item["id"] + "/view" for key,item in files.items()}
+    urls = {"pdf": "https://drive.google.com/file/d/" + files["pdf"]["id"] + "/view",
+            "sheets": sheet_url(files["sheets"])}
     article = dist / "reports/HIMS/index.html"
     content = article.read_bytes()
     marker = b'<p class="edition-links">'
     require(content.count(marker) == 1, "HIMS screen-only navigation missing")
-    labels = {"pdf":"PDF privado", "xlsx":"Excel de valoración privado"}
+    labels = {"pdf":"PDF privado", "sheets":"Valoración en Google Sheets · privada"}
     controls = "".join(
         f'<a data-private-file="{key}" href="{urls[key]}" target="_blank" rel="noopener noreferrer">{label} ↗</a> '
         for key,label in labels.items()
     ) + '<a href="../../index.html?view=method#valoracion">Cómo se calcula</a> '
     controls += ('<a href="#sub-9-5">Cambio de valoración</a> '
-                 '<a href="#sub-10-4">Modelo vigente · 9.4.4</a> '
+                 '<a href="#sub-10-4">Modelo vigente · 9.4.5</a> '
                  '<span style="flex-basis:100%">Expediente de la edición original</span> ')
     insertion = controls.encode("utf-8")
     # Screen reader and commentary are versioned separately from the reviewed edition.
@@ -225,11 +238,11 @@ def delivery(root, dist, catalogue, index):
             and served.replace(insertion, b"", 1).replace(enhancement, b"", 1) == expanded
             and hashlib.sha256(content).hexdigest() == index["files"]["index.html"]["sha256"],
             "Delivery altered the reviewed article")
-    return {"pdf": urls["pdf"], "xlsx": urls["xlsx"], "xlsx_sha256": files["xlsx"]["sha256"],
+    return {"pdf": urls["pdf"], "sheets": urls["sheets"],
             "html_sha256": digest(article), "reviewed_html_sha256": digest(root / EDITION / "index.html"),
             "navigation_sha256": hashlib.sha256(insertion).hexdigest(),
             "reader_sha256": reader,
-            "delivery_change": "The signed edition and its 2026-12-14.1 operating and valuation update share the same screen and print calculations."}
+            "delivery_change": "The signed edition and its 2026-12-14.2 operating and valuation update share the same screen and print calculations."}
 
 
 
@@ -336,6 +349,10 @@ def validate(root, catalogue):
             for group in ("charts","tables"):
                 base[group] = [row for row in base[group] if not current_exhibit(group,row[0]) and row[0] not in
                                ('sales_cash_ltm', 'cash_multiple_ltm', 'cash_price_divergence', 'cash_market_history', 'cash_exit_sensitivity')]
+            # Reconstruct the frozen 2026-12-11.1 caption for this digest only.
+            prior = next(row for row in base["tables"] if row[0]=="multiple_valuation")
+            require(prior[2] == "Puente al accionista y valoración por múltiplos", "Unexpected bridge label")
+            prior[2] = "Puente IDC y valoración por múltiplos"
             require(hashlib.sha256(json.dumps(base,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
                     == "c8897ecb9ffc72d28c499159e3f212057538ad76977787809cd960bf520557ed",
                     "The historical HIMS framework has changed")
@@ -389,7 +406,7 @@ def selection_catalogue(root, catalogue):
             "The reviewed selection policy changed")
     # Only the approved company migrates. Validate the unaffected catalogue against
     # the previous published snapshot and replay just the retained display fields.
-    require(reviews.get("active") == ["HIMS"] and reviews.get("version") == "2026-12-14.1"
+    require(reviews.get("active") == ["HIMS"] and reviews.get("version") == "2026-12-14.2"
             and reviews["engine_sha256"] == digest(root / "src/thesis-economics.mjs"),
             "Missing approval for the operating engine")
     frozen = reviews["retained"]
@@ -434,7 +451,9 @@ console.log(JSON.stringify({cat,decisions:Object.fromEntries(decisions)}));
         require(outcome["section"] == revision["section_sha256"]
                 and outcome["inputs"] == revision["series_sha256"]
                 and outcome["price"] == revision["price_usd"]
-                and all(inventory[ticker][ext]["sha256"] == revision[ext+"_sha256"] for ext in ("pdf","xlsx"))
+                and inventory[ticker]["pdf"]["sha256"] == revision["pdf_sha256"]
+                and revision["direction_review"]["native"]["destination"]
+                == hashlib.sha256(sheet_url(inventory[ticker]["sheets"]).encode()).hexdigest()
                 and all(re.fullmatch(r"[a-f0-9]{64}",revision["gate_receipts"][f"G0{i}"]) for i in range(1,6)),
                 "Unverified economic revision for " + ticker)
         record = records[ticker]
@@ -464,15 +483,18 @@ def package(root, dist):
     require(delta["locations"] == printed["supplement"]
             and delta["independent_review_sha256"] == printed["independent_review_sha256"]
             and delta["pdf_sha256"] == printed["pdf"]["sha256"]
-            and delta["xlsx_sha256"] == download_inventory(root)["HIMS"]["xlsx"]["sha256"],
+            and delta["direction_review"]["native"]["destination"] == hashlib.sha256(
+                sheet_url(download_inventory(root)["HIMS"]["sheets"]).encode()).hexdigest(),
             "G05 bindings for the HIMS cash extension changed")
-    require(delta["version"]=="2026-12-14.1" and len(set(delta["gate_receipts"].values()))==5
+    require(delta["version"]=="2026-12-14.2" and len(set(delta["gate_receipts"].values()))==5
             and delta["gate_receipts"]["G05"]==printed["independent_review_sha256"]
             and all(delta["operating_checks"][key] for key in ("guidance","customers","costs","plan","terminal","limits","prior_independence","workbook"))
             and set(delta["gate_findings"])==set(delta["gate_receipts"]),
             "Incomplete operational review")
     require(delta["method_map_sha256"]==digest(root/"src/thesis-algorithm.mjs"),
             "The reviewed valuation diagram has changed")
+    validate_direction_review(delta["direction_review"])
+    # The prior binary replay remains a historical regression, never a native acceptance test.
     cache=delta["operating_checks"]["cache_types"]
     require(cache["replayed"] and cache["errors"]==0 and
             cache["formulas"]==delta["operating_checks"]["workbook"]["formulas"] and
@@ -547,7 +569,7 @@ def package(root, dist):
     write_json(catalogue_file, catalogue)
     current = next(row for row in catalogue["records"] if row["ticker"] == "HIMS")
     public["current_decision"] = {
-        "version": "2026-12-14.1", "section": "9.4", "review": delta["gate_receipts"],
+        "version": "2026-12-14.2", "section": "9.4", "review": delta["gate_receipts"],
         "note": "La valoración del acta original se conserva como antecedente. La decisión vigente es la revisión de 9.4.",
         "valuation": {field:current[field] for field in ("bearTarget","baseTarget","bullTarget",
                      "bearCagr","baseCagr","bullCagr","priceFor15","targetDate","referencePrice","referenceDate")}
@@ -562,28 +584,37 @@ def package(root, dist):
                 "multiple_valuation", "dcf_valuation", "scenario_comparison", "price_cagr", "entry_thresholds",
                 "sensitivity_grid", "calculation_reconciliation"):
         require(article.count(f'id="table-{key}"')==1, "Missing current exhibit "+key)
-        current=article.split(f'id="table-{key}"',1)[1].split("</table>",1)[0]
-        require(all(f'<th scope="row">{case}' in current for case in ("Bear","Base","Bull","Plan")),
+        exhibit=article.split(f'id="table-{key}"',1)[1].split("</table>",1)[0]
+        require(all(f'<th scope="row">{case}' in exhibit for case in ("Bear","Base","Bull","Plan")),
                 "Missing a current scenario in "+key)
     for group in ("charts","tables"):
         details={}
         for key,section,title,sub,scope,_ in framework[group]:
             page = printed[group].get(key,printed["supplement"].get(key))
             require(page and 1<=page<=printed["pdf"]["pages"],"Missing page for "+key)
+            locator = "table-"+key if key in DIRECTION_TABLES else key
             if current_exhibit(group,key):
                 num=next(i for i,row in enumerate(framework["sections"],1) if row[0]==section)
                 pos=framework["subsections"][section].index(sub)+1
                 fragment=article.split(f'id="sub-{num}-{pos}"',1)[1].split('</section>',1)[0]
-                require(fragment.count(f'id="{key}"')==1, "Missing current exhibit in the expected section: "+key)
+                require(fragment.count(f'id="{locator}"')==1, "Missing current exhibit in the expected section: "+key)
                 if group=="tables":
-                    header=fragment.split(f'id="{key}"',1)[1].split("</thead>",1)[0]
+                    header=fragment.split(f'id="{locator}"',1)[1].split("</thead>",1)[0]
                     require(all(">"+col+"</th>" in header for col in scope),"Missing operating column: "+key)
             details[key]={"section":section,"subsection":sub,"page":page,
                           "anchor":(("#"+("chart-" if group=="charts" else "table-")+key)
                                     if f'id="{"chart-" if group=="charts" else "table-"}{key}"' in article and key in printed[group]
-                                    else "#"+key if key not in printed[group] else next(
+                                    else "#"+locator if key not in printed[group] else next(
                               o["web_locator"] for o in public["framework_coverage"][group] if o["id"]==key))}
         current_coverage[group]=details
+    last = article.split('id="sub-6-6"',1)[1].split('</section>',1)[0]
+    require(last.count('id="table-direction_verdict"') == 1
+            and last.rsplit('id="table-direction_verdict"',1)[1].count('<th scope="row">') == 7
+            and last.endswith("</tbody></table></div></div>"), "6.6 must end with the seven verdicts")
+    proof = delta["direction_review"]
+    require(abs(current["baseTarget"]-proof["parity"]["tracking"])<0.005
+            and abs(proof["path"][-2]["multiple"]-delta["multiple"])<1e-6,
+            "Delivery cannot diverge from the approved path")
     public["current_decision"]["coverage"]=current_coverage
     write_json(reports / "HIMS-approval.json", public)
     print(f"OK: independently reviewed HIMS, {len(index['files'])} reviewed assets and five gates.")

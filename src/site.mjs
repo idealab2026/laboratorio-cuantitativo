@@ -1,6 +1,6 @@
 import {renderThesisLatex} from "./thesis-latex.mjs?v=8409af78cfed";
 import {LIVE_REFRESH_MS, readLiveAttempts, readOperationalClock, renderLiveSession, sessionToday} from "./live-session.mjs?v=8cb61ba27c9d";
-import {reviseRecord94,fitTechnicalProse,renderThesisReport,verifyFullReports,verifyProvisionalReports,renderThesisFramework,mountThesisMethod,renderThesisDownloads,updateValuationSearch,valuationExample,renderValuationReadout} from "./thesis-report.mjs?v=2b627b588abf";
+import {reviseRecord94,fitTechnicalProse,renderThesisReport,verifyFullReports,verifyProvisionalReports,renderThesisFramework,mountThesisMethod,renderThesisDownloads,updateValuationSearch,valuationExample,renderValuationReadout} from "./thesis-report.mjs?v=f8459d685f4a";
 import {verifyFinancialSankeys} from "./financial-sankey.mjs?v=8703c77268d8";
 import {verifyOriginalPaper} from "./original-paper.mjs?v=09d1682e1f33";
 import {algorithmIntroduction,algorithmTheory,paperLeaderboard,economicRecordFor} from "./algorithm-detail.mjs?v=bd00226de8e0";
@@ -9,7 +9,7 @@ import {verifyOperationsAudit,renderOperationsAudit,installAuditChartInteraction
 import {parseLocalPaperResults,parseLocalPaperCurves,summarizePrivatePaper} from "./private-paper.mjs?v=4baff08a2202";
 import {signalResearchSummary,methodCatalog} from "./paper-methods.mjs";
 import {parseLocalCagr2031} from "./private-theses.mjs";
-import {verifyPublicTheses,verifyOfficialThesisDocuments,publicResearchRows,orderedThesisRows,publicThesisTableRows,publicThesisDetail,publicThesisCsv,verifyPublicCloseFeed} from "./public-theses.mjs?v=96fcab0735ec";
+import {verifyPublicTheses,verifyOfficialThesisDocuments,publicResearchRows,orderedThesisRows,publicThesisTableRows,publicThesisDetail,publicThesisCsv,verifyPublicCloseFeed} from "./public-theses.mjs?v=d6bbe15731e0";
 import {artificialCampaignComparison} from "./paper-ledger.mjs";
 import {loadRoster as loadCentralRoster} from "./central-roster.mjs?v=830c1cd10c4b";
 import {loadCandidates} from "./central-candidates.mjs?v=a71d72b02386";
@@ -2831,7 +2831,7 @@ function mountMethodIndex(root){
  heading("method-standard","Guía institucional");
  const valuation=main.querySelector("#valoracion");
  if(valuation){
-  const children=[["algoritmo","Diagrama interactivo de valoración"],["example-title","Sensibilidad del caso central"],["excel-valoracion","Cómo leer el Excel privado"]].map(([id,label])=>[main.querySelector("#"+id),label]).filter(([target])=>target);
+  const children=[["algoritmo","Diagrama interactivo de valoración"],["example-title","Sensibilidad del caso central"],["excel-valoracion","Cómo leer Google Sheets"]].map(([id,label])=>[main.querySelector("#"+id),label]).filter(([target])=>target);
   group("Algoritmo de valoración",valuation,children);
  }
  heading("method-thesis-framework","Marco común · 99 epígrafes");
@@ -2943,7 +2943,7 @@ function render(){
   const stopAlgorithm=mountThesisMethod($("app"));
   stopThesisMethod=()=>{stopAlgorithm?.();stopIndex?.()};
   const target=location.hash.slice(1);
-  if(/^(?:valoracion|algoritmo|epigrafe-\d+-\d+|method-(?:gates|standard|thesis-framework|valuation|paper|chapter-\d+)|example-title|excel-valoracion)$/.test(target))requestAnimationFrame(()=>{const el=$(target);if(el?.tagName==="DETAILS")el.open=true;el?.scrollIntoView()});
+  if(/^(?:valoracion|algoritmo|ta-history|epigrafe-\d+-\d+|method-(?:gates|standard|thesis-framework|valuation|paper|chapter-\d+)|example-title|excel-valoracion)$/.test(target))requestAnimationFrame(()=>{const el=$(target);if(el?.tagName==="DETAILS")el.open=true;el?.scrollIntoView()});
  }
  if(state.view==="thesis"){
   stopThesisReader=mountThesisReader($("app").querySelector(".thesis-report"));

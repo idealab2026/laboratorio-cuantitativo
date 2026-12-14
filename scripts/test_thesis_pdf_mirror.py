@@ -80,9 +80,16 @@ class WebMirrorTests(unittest.TestCase):
         raw = subprocess.check_output(["pdftotext","-raw",str(pdf),"-"], text=True, timeout=60)
         pages = [letters(x) for x in raw.split("\f")]
         charts = re.findall(r'<figure [^>]*class="m94-fig"[^>]*>(.*?)</figure>', markup, re.S)
-        self.assertEqual(len(charts), 11)
+        self.assertEqual(len(charts), 12)
         for chart in charts:
             title = re.search(r"<figcaption>(.*?)</figcaption>",chart,re.S)[1]
+            if title == "Cómo cambian las hipótesis el precio de salida":
+                labels = re.findall(r"<text [^>]+>(.*?)</text>", chart)
+                self.assertEqual(len(labels), 10)
+                foot = re.search(r"<p>(.*?)</p>", chart, re.S)[1]
+                whole = letters(title+"".join(labels)+foot)
+                self.assertTrue(any(whole in page for page in pages), title)
+                continue
             legend = re.search(r'<div class="m94-key">(.*?)</div>',chart,re.S)[1]
             foot = re.search(r"<small>(.*?)</small>",chart,re.S)[1]
             parts = [letters(html.unescape(re.sub(r"<[^>]+>", "", x))) for x in (title,legend,foot)]
@@ -92,12 +99,16 @@ class WebMirrorTests(unittest.TestCase):
             return "".join(x for x in unicodedata.normalize("NFKC", value).casefold().replace("−","-")
                            if x.isalnum() or x in "-,%")
         numbers = [financial_text(x) for x in raw.split("\f")]
-        for table in ("gross_evidence","goal_landing","cost_path","plan_refutation","last_edition944"):
+        for table in ("gross_evidence","goal_landing","cost_path","plan_refutation","last_edition944",
+                      "table-direction_verdict","table-direction_effect","table-official_exit","table-price_reconciliation"):
             marker = f'<table id="{table}">'
             self.assertEqual(markup.count(marker),1,table)
             fragment = markup.split(marker,1)[1].split("</table>",1)[0]
             text = financial_text(html.unescape(re.sub(r"<[^>]+>", "",fragment)))
-            self.assertTrue(text and any(text in page for page in numbers),table)
+            first = [i+1 for i, page in enumerate(numbers) if text[:48] in page]
+            last = [i+1 for i, page in enumerate(numbers) if text[-48:] in page]
+            self.assertTrue(text and any(text in page for page in numbers),
+                            f"{table}: complete table required on a single page, start {first}, end {last}")
         # Select non-final lines of the same prose paragraph in both
         # columns. The gutter and outer margins are defined on A4 in mm.
         def compact(value):

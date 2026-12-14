@@ -3,8 +3,9 @@
 // Dimensionless rates in the cash model, USD millions and millions of shares.
 import {renderThesisLatex} from "./thesis-latex.mjs?v=8409af78cfed";
 
-import {series94,next94} from "./thesis-cash.mjs?v=00301428e7c6";
-import {hims94,rights94} from "./thesis-choice.mjs?v=bfada25bb9c2";
+import {series94,next94} from "./thesis-cash.mjs?v=f896905a165f";
+import {hims94,rights94} from "./thesis-choice.mjs?v=0ddf2a7837df";
+import {direction945} from "./thesis-economics.mjs?v=6446d8b5591c";
 const d94=series94.HIMS;
 const output=next94(d94);
 const observed=output.e.annual,mean=output.e.mean;
@@ -87,7 +88,7 @@ const gates=[
  {name:"Publicación",title:"Qué se publica y cuándo se vuelve a revisar",summary:"Tras el dictamen independiente se comprueba la entrega. Para considerar una empresa pilar se examinan por separado la resistencia de la caja, el balance, la reinversión y la asignación de capital. El precio exige su propia prueba.",
   branches:[
    ["Informe web","Trazabilidad, 13 capítulos, 99 epígrafes, dos diagramas Sankey, series históricas y gráficos de valoración.","Lectura pública","10.4"],
-   ["PDF y Excel","Mover cada meta, volumen y coste por separado. Verificar liquidez, paridad de cifras y permisos privados.","Archivos privados","10.2"],
+   ["PDF y Google Sheets","Mover cada meta, volumen y coste por separado. Verificar liquidez, paridad de cifras y permisos privados.","Archivos privados","10.2"],
    ["Seguimiento","Comparar nuevos resultados con el plan, vigilar alertas, explicar cambios en caja, deuda y precio por acción.","Revisión fechada","13.4"]
   ],result:"Tesis publicada y vigilada",refs:["1.4","8.5","11.3","12.5","13.1","13.2","13.3","13.4"],
   check:"Los resultados nuevos reabren la primera puerta afectada y las posteriores. Un cambio aislado de cotización modifica el retorno y el margen de seguridad, mientras el valor de salida puede seguir igual."}
@@ -332,6 +333,35 @@ function showTrace(chart,m,key){
 }
 
 
+// Cambio de hipótesis dentro de la Base. El selector de escenarios permanece independiente.
+const attribution=direction945(d94.rows);
+const stageNames=["Sin historial","Ingreso del plan","Eficiencia parcial","Base MIDAS","Plan completo"];
+function effect(i){
+ const {stages,counts,facts}=attribution,s=stages[i],previous=stages[Math.max(i-1,0)];
+ const why=[
+  "Se prescinde del historial. Se conservan el ingreso mensual del cuarto trimestre, el coste por unidad y los mismos clientes que en la Base. Las previsiones trimestrales siguen siendo públicas.",
+  "Un plan anterior se cumplió antes de plazo. Se adopta el ingreso mensual necesario para el objetivo comercial, con el mismo volumen. Se mantiene el coste observado en todas las unidades.",
+  "Se acepta el coste implícito del plan solo para la actividad adicional. Las "+fmt(facts.scope,4)+" M de unidades instaladas conservan su coste. Es una hipótesis que se debe contrastar cada trimestre.",
+  "Los últimos errores anuales medianos añaden 6,416 MUSD de ingresos y 5,015 MUSD de EBITDA ajustado en 2026 dentro de las bandas compatibles. Este ajuste se aplica una sola vez.",
+  "El plan completo exige rebajar también el coste de la actividad instalada de "+money(facts.unit)+" a "+money(facts.budget)+" por mes. La evidencia disponible no acredita todavía ese ahorro."
+ ];
+ const eligible=Number.isFinite(s.price);
+ const move=i&&eligible&&Number.isFinite(previous.price)?(s.price-previous.price>=0?"+":"")+fmt(s.price-previous.price,4)+" USD frente al paso anterior":i?"Sin diferencia calculable":"Punto de comparación";
+ const steps=[
+  ["6.6 · Fiabilidad",stageNames[i],"Se superaron "+counts[0].floor+" de 5 mínimos iniciales. Solo "+counts[0].inside+" cierres de ventas y "+counts[1].inside+" de EBITDA ajustado quedaron en la última banda.","6.6"],
+  ["9.1 · Operaciones",amount(s.sales)+" USD","Ventas de 2030. Bruto del "+pct(100*s.gross)+", EBIT del "+pct(100*s.ebit)+" y EBITDA ajustado de "+amount(s.adjusted)+" USD.","9.1"],
+  ["9.2 · Caja y capital",amount(s.flow)+" USD","FCF normalizado de 2031. Se emiten "+amount(s.raised)+" USD en "+amount(s.shares)+" de acciones. Hay "+amount(s.total)+" de títulos equivalentes.","9.2"],
+  ["9.4 → 9.5 · Salida",eligible?money(s.price):"N/M",eligible?times(s.multiple)+" EV/FCF. CAGR entre fechas del "+pct(100*s.cagr)+". Entrada al 15 % de "+money(s.entry)+".":"Escenario sin precio elegible.","9.5"]
+ ];
+ return '<p><strong>'+move+'</strong> · '+why[i]+'</p><ol>'+steps.map(([label,val,desc,id])=>'<li><a href="'+hims(id)+'">'+label+'</a><strong>'+val+'</strong><span>'+desc+'</span></li>').join("")+'</ol>';
+}
+function attributionPanel(){
+ return '<details class="ta-mandate ta-impact" id="ta-history" open><summary>De 6.6 a 9.1 · ¿Cuánto cambia la Base al incorporar el historial?</summary>'+
+  '<p>Recorre las cinco etapas del cálculo central. Cada paso cambia una hipótesis y conserva el volumen, el coste de capital y el crecimiento estable. El efecto depende del orden. La credibilidad ya influye en la caja y no añade una prima al múltiplo.</p>'+
+  '<div class="ta-cases" role="group" aria-label="Información incorporada al escenario central">'+stageNames.map((name,i)=>'<button type="button" aria-controls="ta-effect" aria-pressed="'+(i===3)+'" data-history="'+i+'">'+name+'</button>').join("")+'</div>'+
+  '<div id="ta-effect" aria-live="polite">'+effect(3)+'</div></details>';
+}
+
 function planToBase(){
  const {facts:f,mandate:{goals,observed},paths}=output;
  const steps=[
@@ -349,11 +379,12 @@ function planToBase(){
 function valuationStage(state,impact){
  const m=thesisScenario(state.key,state.rate);
  return `<div class="ta-tools"><div><h3>${gates[2].title}</h3>
-   <p>HIMS · Método 2026-12-14.1 · Salida en diciembre de 2031</p></div>
+   <p>HIMS · Método 2026-12-14.2 · Salida en diciembre de 2031</p></div>
    ${caseSelector(state)}
    <label>Retorno exigido<select id="ta-rate">${[10,12,15,20].map(v=>`<option value="${v}" ${state.rate===v?"selected":""}>${v} %</option>`).join("")}</select></label>
   </div>
   ${planToBase()}
+  ${attributionPanel()}
   <div class="ta-case-summary" aria-live="polite"></div>
   ${traceMarkup()}
   <div class="ta-reading">
@@ -487,17 +518,18 @@ export function mountThesisAlgorithm(root,impact){
   const id=picker.value;
   if(!id){clearRoute();repaint();return}
   const [title,,,effect]=impact[id];
-  const target=sectionRoutes[id],gate=target.startsWith("G")?Number(target.slice(1))-1:2;
+  const target=sectionRoutes[id],gate=["6.6","9.1"].includes(id)?2:target.startsWith("G")?Number(target.slice(1))-1:2;
   changeGate(gate);
   let where="G0"+(gate+1)+" · "+gates[gate].name;
   if(gate===2){
-   state.node=target;
+   state.node=target.startsWith("G")?"profit":target;
+   if(["6.6","9.1"].includes(id))stage.querySelector("#ta-history").open=true;
    state.why=sectionChannels[id][0]||state.why;
-   where+=" · "+nodes(model)[target].label;
+   where+=" · "+nodes(model)[state.node].label;
    update();
   }
   note.hidden=false;
-  note.innerHTML=`<div><strong>${id} · ${enc(title)}</strong>
+  note.innerHTML=(["6.6","9.1"].includes(id)?'<a href="#ta-history">Recorrer las hipótesis de la Base</a>':"")+`<div><strong>${id} · ${enc(title)}</strong>
    <span>${where}</span></div>
    <p>${enc(effect)} <a href="#epigrafe-${id.replace(".","-")}" data-section-link="${id}">Ver el epígrafe</a></p>${routesFor(id)}`;
  }
@@ -541,6 +573,12 @@ export function mountThesisAlgorithm(root,impact){
  chart.addEventListener("click",event=>{
   const button=event.target.closest("button,a");
   if(!button)return;
+  if(button.hasAttribute("data-history")){
+   const index=Number(button.dataset.history);
+   for(const option of stage.querySelectorAll("[data-history]"))option.setAttribute("aria-pressed",String(option===button));
+   stage.querySelector("#ta-effect").innerHTML=effect(index);
+   return;
+  }
   const {gate,next,node,case:scenario,close,sectionLink}=button.dataset;
   const {channel,assumption}=button.dataset;
   if(channel||assumption){

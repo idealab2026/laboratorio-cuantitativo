@@ -131,6 +131,65 @@ def _nonempty(value: Any) -> bool:
     return isinstance(value, str) and bool(value.strip())
 
 
+def validate_direction_review(record):
+    """Fail closed for new releases. Reviewer evidence is required alongside mechanical checks."""
+    def need(condition, reason):
+        if not condition:
+            raise ValueError(reason)
+    def finite(x):
+        return type(x) in (float, int) and math.isfinite(x)
+    need(isinstance(record, dict), "G01: missing direction_review")
+    def documented(part, fields):
+        return isinstance(part, dict) and all(_nonempty(part.get(k)) for k in fields)
+    need(documented(record.get("sources"), ("initial", "latest", "outturn", "strategy", "scope")),
+         "G01: incomplete forecast evidence")
+    decisions = record.get("verdict")
+    fields = {"annual", "long_term", "bias", "current", "both_sides", "reservations", "decision"}
+    need(isinstance(decisions, dict) and set(decisions) == fields
+         and all(documented(v, ("finding", "evidence", "effect")) for v in decisions.values())
+         and decisions["bias"]["finding"] in ("conservador", "neutral", "optimista", "no identificable")
+         and record.get("last_in_66") is True, "G02: unsupported or misplaced 6.6 verdict")
+    need(documented(record, ("counterfactual", "constants", "order", "bridge"))
+         and record.get("reputation_premium") == 0, "G03: missing control or duplicate premium")
+    path = record.get("path")
+    need(isinstance(path, list) and len(path) >= 2 and path[0].get("kind") == "control"
+         and sum(p.get("kind") == "base" for p in path) == 1, "G03: missing 9.1 stages")
+    for step in path:
+        need(documented(step, ("driver", "reason")) and all(finite(step.get(k)) for k in
+             ("sales", "gross", "ebit", "flow", "raised", "shares", "total", "multiple"))
+             and type(step.get("feasible")) is bool, "G03: incomplete causal path")
+        if step["feasible"]:
+            ref, years = record.get("reference"), record.get("years")
+            need(all(finite(x) and x > 0 for x in (ref, years, step.get("price"), step["total"], step["multiple"]))
+                 and finite(step.get("cagr")) and finite(step.get("entry"))
+                 and abs((step["price"]/ref)**(1/years)-1-step["cagr"]) < 1e-8
+                 and abs(step["price"]/1.15**years-step["entry"]) < 1e-6,
+                 "G03: inconsistent output or horizon")
+        else:
+            need(all(step.get(k) is None for k in ("price", "entry", "cagr", "five")),
+                 "G04: return without continuity")
+    price = next(p["price"] for p in path if p["kind"] == "base")
+    probes = record.get("probes", {})
+    need(isinstance(probes, dict) and all(probes.get(k) is True for k in
+         ("empty_method", "missing", "nonpositive", "history", "funding", "eligibility", "dilution", "restore")),
+         "G04: missing native stress evidence")
+    for driver in ("sales", "margin", "cost", "rate"):
+        pair = probes.get(driver)
+        need(isinstance(pair, list) and len(pair) == 2 and all(finite(x) for x in pair)
+             and finite(price) and min(pair) < price < max(pair), "G04: no two-sided test of " + driver)
+    meta = record.get("native", {})
+    need(isinstance(meta, dict) and meta.get("mime") == "application/vnd.google-apps.spreadsheet"
+         and meta.get("locale") == "es_ES" and meta.get("recalc") == "ON_CHANGE"
+         and meta.get("errors") == meta.get("missing") == 0 and meta.get("cells", 0) > 0
+         and meta.get("conditional", 0) > 0 and meta.get("protectedRanges", 0) > 0
+         and len(meta.get("series", [])) >= 7 and all(a and all(n > 0 for n in a) for a in meta["series"])
+         and all(meta.get(k) is True for k in ("ownerOnly", "native", "denied", "master_copy"))
+         and all(re.fullmatch(r"[a-f0-9]{64}", meta.get(k, "")) for k in ("receipt", "destination")),
+         "G05: failed native sheet or private delivery")
+    need(all(finite(record.get("parity", {}).get(k)) and abs(record["parity"][k]-price) < (1e-6 if k in ("model","sheets") else 0.005)
+             for k in ("model", "sheets", "web", "pdf", "tracking")), "G05: cross-channel divergence")
+
+
 class Audit:
     framework = staticmethod(load_thesis_framework)
 
@@ -380,6 +439,11 @@ class Audit:
                             or any(type(v) not in (int,float) or not math.isfinite(v) for v in pair)
                             or (pair[0]==pair[1]) != (key=="prior_target")):
                         self.fail(ticker,"G05: economic dependency not demonstrated for "+key)
+        if any(row[0] == "direction_verdict" for row in framework["tables"]):
+            try:
+                validate_direction_review(coverage.get("direction_review"))
+            except (ValueError, KeyError, TypeError, AttributeError, ArithmeticError) as error:
+                self.fail(ticker, str(error) or "Invalid direction_review")
         if any(row[0] == "goal_landing" for row in framework["tables"]):
             review = coverage.get("plan_review")
             if not isinstance(review, dict) or not all(_nonempty(review.get(k)) for k in

@@ -1,8 +1,23 @@
 # MIDAS · estructura fija y evidencia del informe público
 
-Versión metodológica 2026-12-14.1. Contrato de archivo compatible con 2026-12-08. Se aplica a todas las tesis de empresas, completas o parciales, y a sus representaciones web y PDF. La profundidad depende del negocio y la evidencia; los capítulos y su orden permanecen fijos.
+Versión metodológica 2026-12-14.2. Contrato de archivo compatible con 2026-12-08. Se aplica a todas las tesis de empresas, completas o parciales, y a sus representaciones web y PDF. La profundidad depende del negocio y la evidencia; los capítulos y su orden permanecen fijos.
 
-## Método 2026-12-14.1 · Cómo se fija la Base
+## 9.4.5 · De la evidencia directiva al valor por acción
+
+La tabla final de 6.6 es obligatoria incluso cuando falta un plan comparable. En ese caso debe quedar escrito qué se desconoce, qué referencia operativa lo sustituye y qué permitiría reabrir el juicio. La fiabilidad anual y la plurianual se examinan por separado. Un mínimo cumplido no equivale a acertar una banda.
+
+| Apartado | Entrega obligatoria | Contenido que el lector debe poder comprobar |
+|---|---|---|
+| 6.6 | Tabla `direction_verdict` | Fiabilidad anual, planes vencidos, sesgo, plan vigente, evidencia de ambos signos, reservas e implicación. Cierra la sección tanto en el HTML como en el PDF. |
+| 9.1 | Tabla `direction_effect` | Estado sin incorporar el historial, etapas intermedias, Base y plan completo. Cada cambio tiene una razón económica y conserva el resto de supuestos independientes. |
+| 9.1 | Gráfica `direction_path` | Precio por acción en cada paso, desde el contrafactual hasta el plan. Marcar los casos sin salida elegible. El mapa permite seleccionar cada paso y muestra 6.6, 9.1, proyecciones y valoración. |
+| 9.5 | Tabla `official_exit` | Valoración oficial MIDAS por escenario, fecha, referencia, divisa, estado financiero, múltiplo, objetivo, ambos CAGR y entrada al 15 %. |
+| 9.5 | Tabla `price_reconciliation` | Del contraste al resultado de la tesis por flujo, múltiplo, deuda y liquidez, opciones, conversión y acciones. Exponer la diferencia residual. |
+
+La barra de cada etapa representa un escenario completo. El orden de incorporación condiciona las diferencias marginales. Mantener los Sankey y las series históricas de 9.4, las dos columnas justificadas en página ancha, las ecuaciones en LaTeX y el archivo de fuentes al principio de la web y al final del PDF.
+
+
+## Método 2026-12-14.2 · Cómo se fija la Base
 
 Con un historial favorable, resolver primero los últimos objetivos comparables a corto y largo plazo. Explicar por separado cada diferencia al alza y a la baja. Conservar visibles las metas simultáneas y los límites del cálculo. El precio antiguo solo interviene al conciliar el resultado. La revisión de esta edición corresponde exclusivamente a HIMS.
 
@@ -54,9 +69,9 @@ La edición 2026-12-13.2 conserva los trece capítulos y las dos gráficas inici
 
 Las veinte fichas de seguimiento tienen archivo documental. Recibirán el modelo de valoración cuando exista una tesis completa. La web muestra el inventario bajo la portada y ofrece acceso directo a los informes regulatorios de 9.4. La copia impresa cierra con el inventario desplegado.
 
-## 1. Marco común de la tesis maestra · 2026-12-14.1
+## 1. Marco común de la tesis maestra · 2026-12-14.2
 
-El catálogo mínimo reúne 13 capítulos, 99 subepígrafes, 89 tablas de datos y 38 familias de gráficas y herramientas visuales. La numeración siguiente indica el lugar exacto de cada entrega. Metodología de MIDAS muestra la misma lista, tomada de `THESIS_FRAMEWORK` en `src/thesis-report.mjs`.
+El catálogo mínimo reúne 13 capítulos, 99 subepígrafes, 93 tablas de datos y 39 familias de gráficas y herramientas visuales. La numeración siguiente indica el lugar exacto de cada entrega. Metodología de MIDAS muestra la misma lista, tomada de `THESIS_FRAMEWORK` en `src/thesis-report.mjs`.
 
 El Sankey de modelo de negocio va en **2.1**, inmediatamente después del resumen ejecutivo. Es diferente del Sankey de cuenta de resultados en **5.1**, al inicio del análisis económico-financiero. Los dos tienen su propia tabla de conciliación o evidencia. No utilizar anchos monetarios inventados: si no existe desglose monetario, el esquema de actividad de 2.1 es no cuantitativo y se rotula como tal. El Sankey financiero exige datos contables conciliados.
 
@@ -391,11 +406,11 @@ En web, colocar el archivo de fuentes en un desplegable tras la portada y antes 
 - Gráfica `sales_multiple_overlay`: barras doradas = ventas LTM absolutas en millones de moneda declarada, eje izquierdo desde cero; línea azul marino = EV/ventas LTM, eje derecho en veces (x); incluir P/S LTM como línea secundaria discontinua con leyenda cuando sea calculable, reproduciendo también la comparación de capitalización de mercado con ventas. `P/S_t = Capitalización_t / Ventas_LTM_t`; `EV/ventas_t = EV_t / Ventas_LTM_t`; `Capitalización_t = Σ(precio_clase_t × acciones_en_circulación_clase_t)` en base compatible, no usar media ponderada de BPA ni capitalización actual retroactiva. `EV_t = Capitalización_t + deuda financiera + preferentes + participaciones no controladoras − caja/inversiones financieras no operativas elegibles`, conciliando otras obligaciones y arrendamientos según política consistente, sin duplicar convertibles ni derechos. Las ventas y EV/capitalización se expresan en la misma moneda. Denominadores nulos/negativos: N/M; falta de operandos: N/D. Para sectores financieros u otros donde EV/ventas no sea económico, conservar la familia y justificar una métrica/múltiplo sectorial coherente y denominador; distinguir el contraste P/S si es significativo. No llamar EV/ventas a una métrica distinta. Nunca fabricar serie.
 - Presentación en web y PDF: SVG autocontenido, identidad editorial azul marino/dorado, títulos, leyendas, unidades, fechas inicial/final y fuentes públicas localizables; mostrar valores extremos y actual sin solapamientos, no recortar ejes para exagerar divergencias. Los dos gráficos y la tabla comparten datos sin redondear; los redondeos son solo de presentación. La tabla y registro numérico incluyen precio sin ajuste cuando proceda, acciones por clase, deuda, caja, preferentes, minoritarios, otros ajustes, FX, fuente/localizador y fecha de cada operando; registrar fórmulas, exclusiones y cada valor trazable. Conservar serie en el modelo público. Si una familia no se puede producir, mostrar laguna y tramitar excepción explícita; no certificar un marcador vacío.
 
-**Lectura obligatoria para valoración (9.4 → 9.5–9.7).** Cuantificar ventas y precio acumulados, CAGR, ventas por acción y cambio del múltiplo (actual, mediana, dispersión, mínimo/máximo, n válido y, si n permite, percentiles; fechas de extremos). Para una clase equivalente con capitalización y acciones compatibles, descomponer el cambio de precio sin dividendos por identidad `P_t/P_0 = (Ventas_t/Ventas_0) × [(P/S)_t/(P/S)_0] × (Acciones_0/Acciones_t)`; para varias clases no equivalentes o cambios de instrumento, reconciliar por clase o declarar no aplicable. EV/ventas no es P/S: su puente a equity debe incorporar cambios de deuda, caja, otros derechos y acciones. En cada escenario explicar qué parte del valor procede de crecimiento, margen/flujo y múltiplo, y si el múltiplo elegido supone mantenimiento, expansión o compresión respecto al actual y al rango histórico. Cuando sea significativo calcular `EV/ventas implícito = EV objetivo / ventas LTM proyectadas` y P/S implícito compatible a la fecha objetivo. Explicar el desacople frente a márgenes, ROIC, dilución, adquisiciones, apalancamiento, regulación y cambios contables; contrastar con IDC/DCF. La caída de P/S o EV/ventas no prueba infravaloración ni obliga a reversión a la media. No sustituir IDC, fijar un múltiplo por el gráfico ni calibrarlo al precio deseado.
+**Lectura obligatoria para valoración (9.4 → 9.5–9.7).** Cuantificar ventas y precio acumulados, CAGR, ventas por acción y cambio del múltiplo (actual, mediana, dispersión, mínimo/máximo, n válido y, si n permite, percentiles; fechas de extremos). Para una clase equivalente con capitalización y acciones compatibles, descomponer el cambio de precio sin dividendos por identidad `P_t/P_0 = (Ventas_t/Ventas_0) × [(P/S)_t/(P/S)_0] × (Acciones_0/Acciones_t)`; para varias clases no equivalentes o cambios de instrumento, reconciliar por clase o declarar no aplicable. EV/ventas no es P/S: su puente a equity debe incorporar cambios de deuda, caja, otros derechos y acciones. En cada escenario explicar qué parte del valor procede de crecimiento, margen/flujo y múltiplo, y si el múltiplo elegido supone mantenimiento, expansión o compresión respecto al actual y al rango histórico. Cuando sea significativo calcular `EV/ventas implícito = EV objetivo / ventas LTM proyectadas` y P/S implícito compatible a la fecha objetivo. Explicar el desacople frente a márgenes, ROIC, dilución, adquisiciones, apalancamiento, regulación y cambios contables; contrastar con múltiplos/DCF. La caída de P/S o EV/ventas no prueba infravaloración ni obliga a reversión a la media. No sustituir MIDAS, fijar un múltiplo por el gráfico ni calibrarlo al precio deseado.
 
 **9.5. Valoración por múltiplos**
 
-- **Tabla: Puente IDC y valoración por múltiplos** (`multiple_valuation`). Columnas mínimas: Escenario · Métrica terminal · Múltiplo terminal · EV · Caja y deuda · Otros derechos · Equity · Acciones diluidas · Precio por acción · Justificación. Alcance: Tres escenarios; cálculo completo y múltiplo sustentado.
+- **Tabla: Puente al accionista y valoración por múltiplos** (`multiple_valuation`). Columnas mínimas: Escenario · Métrica terminal · Múltiplo terminal · EV · Caja y deuda · Otros derechos · Equity · Acciones diluidas · Precio por acción · Justificación. Alcance: Tres escenarios; cálculo completo y múltiplo sustentado.
 
 **9.6. Descuento de flujos de caja (DCF)**
 
@@ -496,7 +511,7 @@ En web, colocar el archivo de fuentes en un desplegable tras la portada y antes 
 
 ### Contrato de migración y revisión
 
-Cada tesis que se migre declara la versión vigente de `THESIS_FRAMEWORK` en `framework_version`. En esta revisión es 2026-12-14.1. Las ediciones históricas conservan su propia versión. El mapa `section_layout` identifica los doce capítulos posteriores al resumen, en el orden fijo, mediante anclas exactas y únicas del texto. Los subepígrafes se escriben como líneas `### Título exacto` dentro de su capítulo; subniveles adicionales pueden documentarse sin alterar el índice obligatorio. Los PDF migrados usan el mismo render que la web.
+Cada tesis que se migre declara la versión vigente de `THESIS_FRAMEWORK` en `framework_version`. En esta revisión es 2026-12-14.2. Las ediciones históricas conservan su propia versión. El mapa `section_layout` identifica los doce capítulos posteriores al resumen, en el orden fijo, mediante anclas exactas y únicas del texto. Los subepígrafes se escriben como líneas `### Título exacto` dentro de su capítulo; subniveles adicionales pueden documentarse sin alterar el índice obligatorio. Los PDF migrados usan el mismo render que la web.
 
 G05 requiere `framework_coverage` con versión, capítulos, subepígrafes, `tables` y `charts`. Cada entrega obligatoria registra ID, capítulo (`section`), subepígrafe exacto (`subsection`), estado, localizador web y PDF y referencias a los datos (`source_refs`); cada tabla añade `columns` con todas las columnas mínimas. Una entrega adicional puede registrarse con ID distinto y ubicación, fuentes y localizadores. Una excepción requiere autorización explícita del propietario y evidencia. El control automático comprueba el contrato declarado y el índice del texto; el revisor verifica que cada entrega realmente exista en el lugar indicado en ambos formatos, con los datos, columnas, figuras y reconciliaciones exigidos. El registro no sustituye la comprobación de contenido.
 
@@ -583,7 +598,7 @@ G05 debe comprobar contenido sustantivo de los trece capítulos; correspondencia
 
 ## Entrega privada y mapa de valoración
 
-Aplicar la sección «Entrega de la valoración por empresa» de [la plantilla de evidencia](THESIS_ARTIFACT_TEMPLATE.md#entrega-de-la-valoración-por-empresa) en cada nueva edición. Conservar la tesis pública íntegra en HTML y enlazar su PDF y Excel de valoración de acceso exclusivo de la cuenta propietaria en Drive. En caso de conflicto con una referencia anterior a la distribución de archivos, prevalece esta forma de entrega. Una ficha de seguimiento sin tesis completa no lleva Excel. En cada entrega distinguir qué se ha podido reproducir y qué permanece como dato de una edición histórica.
+Aplicar la sección «Entrega de la valoración por empresa» de [la plantilla de evidencia](THESIS_ARTIFACT_TEMPLATE.md#entrega-de-la-valoración-por-empresa) en cada nueva edición. Conservar la tesis pública íntegra en HTML y enlazar su PDF y hoja nativa de Google Sheets de valoración de acceso exclusivo de la cuenta propietaria en Drive. En caso de conflicto con una referencia anterior a la distribución de archivos, prevalece esta forma de entrega. Una ficha de seguimiento sin tesis completa no lleva hoja de valoración. En cada entrega distinguir qué se ha podido reproducir y qué permanece como dato de una edición histórica.
 
 ## Lectura en pantalla e impresión
 
@@ -597,13 +612,13 @@ Antes de publicar, comparar el PDF descargable con la vista web, comprobar en el
 
 La decisión de 9.4 precede a la sensibilidad. El registro de figuras mantiene los cinco gráficos y los dos Sankey. Las curvas de ventas, caja y precio deben identificar qué parte del histórico se utiliza o rechaza y el efecto sobre la valoración. La tabla de decisión <code>cash_choice</code> identifica el método, muestra utilizable, denominador y definición, múltiplo seleccionado o implícito, EV, derechos, títulos, plazo y comparación de precios. En una excepción por descuento de flujos comprobar también los componentes del EV. En todos los formatos se distingue una referencia bajo revisión del objetivo central.
 
-Separar visualmente cada cifra retirada de la decisión que la reemplaza. Reservar la edición anterior para conciliaciones. Vincular el mapa metodológico y el libro a la misma regla. La entrada para el 15 % se obtiene al final. No utilizarla para calibrar múltiplos. El Excel distingue CAGR por fechas y cinco años exactos y conserva las fórmulas originales de comparación.
+Separar visualmente cada cifra retirada de la decisión que la reemplaza. Reservar la edición anterior para conciliaciones. Vincular el mapa metodológico y el libro a la misma regla. La entrada para el 15 % se obtiene al final. No utilizarla para calibrar múltiplos. La hoja nativa distingue CAGR por fechas y cinco años exactos y conserva las fórmulas originales de comparación.
 
 ### Edición operativa y pruebas de impresión
 
 Mantener una única proyección activa por escenario. Conservar la evidencia factual y reconstruir desde el mismo cálculo los cuadros y las figuras que dependían de valores sustituidos. Vincular el expediente previo desde el historial y mostrar los precios retirados solo como antecedentes identificados. En papel cada figura corta debe mantener título, leyenda, trazado y pie en la misma página. Si hay paneles extensos, separar por magnitud con su título, unidad y claves propios. Comprobar las páginas del archivo final y los destinos del índice.
 
-## Método 2026-12-14.1 · Evidencia de la dirección y puente del caso central
+## Método 2026-12-14.2 · Evidencia de la dirección y puente del caso central
 
 Mantener los trece capítulos y el catálogo íntegro. Incluir en 6.6 el último plan aplicable y el criterio de elegibilidad. En 5.3 conciliar la variación de margen por ventana, efecto temporal identificado, intervalo condicional y persistencia estimada. En 8 y 9.1 explicar volumen, precio y coste implícitos y los argumentos de ambos signos. Mostrar en 9.1 un registro firmado por objetivo que reconcilie el compromiso con la Base y en 9.2 y 9.3 traducirlo a caja, financiación y dilución. El mapa debe mostrar cómo se llega a esa desviación antes del múltiplo.
 

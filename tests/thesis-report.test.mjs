@@ -75,9 +75,16 @@ test("Canonical website has 30 same-layout thesis routes with exactly 8 full res
   const downloads=THESIS_DOWNLOADS[row.ticker];
   if(["RKLB","DUOL"].includes(row.ticker))assert.equal(downloads,undefined,row.ticker);
   else assert.ok(downloads?.pdf,row.ticker);
-  assert.equal(!!downloads?.xlsx,full.has(row.ticker),row.ticker);
+  assert.equal(!!downloads?.xlsx,full.has(row.ticker)&&row.ticker!=="HIMS",row.ticker);
+  assert.equal(!!downloads?.sheets,row.ticker==="HIMS");
   assert.doesNotMatch(html,/href="[^"]*reports\/[^"]*\.(?:pdf|xlsx)/i);
   for(const [kind,file] of Object.entries(downloads||{})){
+   if(kind==="sheets"){
+    assert.equal(file.mime,"application/vnd.google-apps.spreadsheet");
+    assert.match(file.id,/^[A-Za-z0-9_-]{20,}$/);
+    assert.ok(cover.includes('data-private-file="sheets" href="https://docs.google.com/spreadsheets/d/'+file.id+'/edit#gid='+file.gid+'"'));
+    continue;
+   }
    assert.ok(cover.includes('data-private-file="'+kind+'" href="https://drive.google.com/file/d/'+file.id+'/view"'));
    assert.match(file.id,/^[A-Za-z0-9_-]{20,}$/);
    assert.match(file.sha256,/^[a-f0-9]{64}$/);
@@ -712,13 +719,18 @@ test("Metodología displays the canonical common thesis framework and ordered ch
  assert.ok(THESIS_FRAMEWORK.charts.every(c=>THESIS_SECTIONS.some(s=>s[0]===c[1])));
  assert.match(html,/Historial de actualizaciones/);
  assert.equal(THESIS_SECTIONS.length,13);
- assert.equal(THESIS_FRAMEWORK.charts.length,38);
- assert.equal(THESIS_FRAMEWORK.tables.length,89);
+ assert.equal(THESIS_FRAMEWORK.charts.length,39);
+ assert.equal(THESIS_FRAMEWORK.tables.length,93);
  assert.deepEqual([...html.matchAll(/data-framework-table="([^"]+)"/g)].map(m=>m[1]),THESIS_FRAMEWORK.tables.map(t=>t[0]));
  assert.equal(THESIS_FRAMEWORK.subsections.business[0],"Diagrama Sankey del modelo de negocio");
  assert.equal(THESIS_FRAMEWORK.subsections.business.filter(s=>s.startsWith("Canvas — ")).length,9);
  assert.ok(["business_sankey","income_sankey","business_canvas","pestel","porter","vrio","swot","came","moat_map","relative_total_return","rolling_alpha_beta"].every(id=>THESIS_FRAMEWORK.charts.some(c=>c[0]===id)));
  const expectedLocations=[
+  ["tables","direction_verdict","management",6],
+  ["tables","direction_effect","valuation",1],
+  ["charts","direction_path","valuation",1],
+  ["tables","official_exit","valuation",5],
+  ["tables","price_reconciliation","valuation",5],
   ["charts","business_sankey","business",1],
   ["charts","income_sankey","financial",1],
   ["tables","moat_evidence","internal",5],
@@ -792,7 +804,7 @@ test("The current thesis template preserves source labels, equation notation and
    {id:"ESTADOS",title:"Estados financieros",url:"https://www.sec.gov/",locator:"Presentación de prueba"},
   ]};
  const html=renderThesisReport(record,report);
- assert.match(html,/data-thesis-framework="2026-12-14.1" lang="es"/);
+ assert.match(html,/data-thesis-framework="2026-12-14.2" lang="es"/);
  assert.ok(html.includes('<h4 class="thesis-source-subheading">Contraste de valoración</h4>'));
  assert.ok(html.includes('<p class="thesis-source-links"><a class="thesis-source-citation" href="#report-source-ESTADOS">Estados financieros [ESTADOS]</a>'));
  assert.ok(html.includes('<ul class="thesis-equations"><li>EV<sub>2031</sub> = <span class="thesis-source-number">−162,712345678 MUSD</span>'));

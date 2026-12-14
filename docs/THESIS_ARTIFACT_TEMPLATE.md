@@ -1,6 +1,31 @@
 # MIDAS · plantilla de evidencia y control de tesis
 
-Versión metodológica 2026-12-14.1. Contrato de archivo compatible con 2026-12-08. Usar con el protocolo y el estándar editorial institucional. La plantilla especifica información necesaria; rellenar casillas no acredita aprobación. Las tablas públicas de cifras, fuentes y cálculos deben ser legibles dentro del informe o su modelo público vinculado. Actas, logs y exploraciones descartadas permanecen en el archivo de trabajo.
+Versión metodológica 2026-12-14.2. Contrato de archivo compatible con 2026-12-08. Usar con el protocolo y el estándar editorial institucional. La plantilla especifica información necesaria; rellenar casillas no acredita aprobación. Las tablas públicas de cifras, fuentes y cálculos deben ser legibles dentro del informe o su modelo público vinculado. Actas, logs y exploraciones descartadas permanecen en el archivo de trabajo.
+
+## 9.4.5 · Ficha de decisión y entrega en Google Sheets
+
+Completar este cuadro al final de 6.6. Apuntar a celdas concretas del modelo y exponer el efecto en 9.1. Las reservas se convierten en condiciones verificables.
+
+| Aspecto | Dictamen | Evidencia favorable y adversa | Implicación para 9.1 |
+|---|---|---|---|
+| Previsiones anuales | | | |
+| Estrategia anterior | | | |
+| Sesgo | | | |
+| Plan vigente | | | |
+| Evidencia favorable y adversa | | | |
+| Reservas | | | |
+| Decisión de valoración | | | |
+
+Incluir las cinco piezas del catálogo 9.4.5 y guardar la evidencia de G01 a G05. En 9.1 presentar por etapas ventas, margen bruto y EBIT, FCF, financiación, acciones y derechos, múltiplo, precio, CAGR y entrada. Mostrar para cada meta la igualdad entre objetivo, cambios firmados y Base, además del caso completo que representa la dirección.
+
+### Procedimiento para una nueva valoración
+
+1. En Drive institucional de IDEA LAB, hacer una copia nativa de la maestra privada. Comprobar el tipo `application/vnd.google-apps.spreadsheet`, región es_ES, zona Europe/Madrid, recálculo al cambiar, titularidad exclusiva y ausencia de accesos compartidos. Conservar el diseño, las 14 pestañas, las siete gráficas, sus series, la paleta, validaciones y advertencias en intervalos protegidos. Registrar la procedencia en el expediente privado. El titular puede exportar XLSX manualmente.
+2. La maestra contiene un ejemplo inactivo. Sustituir íntegramente datos y reglas del emisor antes de admitir un caso nuevo. Actualizar denominaciones, calendario fiscal y LTM, históricos, definiciones, derechos, modelo sectorial, escenarios, fuentes y controles. Confirmar el perímetro en Instrucciones y la comparabilidad en Operaciones únicamente después del dictamen. No reutilizar como universales las cifras, hipótesis o contratos de HIMS.
+3. **4.Valoracion** empieza con «Valoración oficial MIDAS». Indicar moneda, precio, fechas de inicio y salida, precio objetivo, múltiplo, CAGR entre fechas y a cinco años exactos, entrada al 15 %, viabilidad, emisión y títulos por escenario. La referencia de contraste no puede cambiar la fila de tesis. En HIMS, F39 enlaza con E67 de 7.TIKR_IS y K39 anualiza la misma salida a cinco años. El flujo oficial de E62 procede de C327 de 9.4 Operaciones. Comprobar B92 y B93, el umbral de conversión y la equivalencia del método bruto y neto sin deducir dos veces el nominal.
+4. Las filas de PER, EV/FCF, EV/OCF, EV/EBITDA y EV/EBIT sin múltiplo válido no emiten precio ni CAGR. Excluirlas del promedio y de los gráficos. Usar N/D si falta un dato de origen y N/M si el denominador o el precio no es positivo. Conservar los flujos negativos reales. Filtrar observaciones elegibles antes de agregar y representar. Identificar las distorsiones relevantes.
+5. Anotar en la revisión independiente de G05 la prueba de recálculo nativo, controles de financiación, dilución y exclusiones, fórmulas restauradas, pruebas de acceso, cifra oficial, referencia del PDF y localizadores. Registrar los dos enlaces privados sin incluir binarios, credenciales ni el identificador de la maestra en la web. El archivo de contraste histórico permanece intacto.
+
 
 ## A. Identidad y versión
 
@@ -145,7 +170,7 @@ Conservar datos sin redondear, fechas efectivas y ajustes en el registro numéri
 | P/S y EV/ventas actual vs rango histórico, mediana, dispersión y n | | |
 | Descomposición crecimiento × cambio P/S × dilución; puente EV a capital | | |
 | Bear/Base/Bull: múltiplo actual → implícito terminal, drivers y justificación | | |
-| Contraste IDC/DCF, márgenes, capital, riesgo y límites | | |
+| Contraste múltiplos/DCF, márgenes, capital, riesgo y límites | | |
 
 ### H1.1. De la caja al múltiplo · 9.4
 
@@ -223,16 +248,16 @@ Conservar los capítulos vacíos con un aviso preciso. Registrar una aprobación
 
 ## Entrega de la valoración por empresa
 
-La lectura HTML es pública. Cada tesis completa tiene dos descargas en Drive con permiso exclusivo de la cuenta propietaria de IDEA LAB. La web muestra el PDF y el libro de valoración de la misma empresa. Una ficha de seguimiento sin modelo dispone de su PDF. Se conserva el corte original, la unidad y el estado de revisión. Las copias históricas no adquieren la certificación de un marco posterior.
+La lectura HTML es pública. Cada tesis completa tiene dos enlaces privados en Drive con permiso exclusivo de la cuenta propietaria de IDEA LAB. La web muestra el PDF y el libro de valoración de la misma empresa. Una ficha de seguimiento sin modelo dispone de su PDF. Se conserva el corte original, la unidad y el estado de revisión. Las copias históricas no adquieren la certificación de un marco posterior.
 
 1. En G01 registrar la fecha de estudio y los periodos contables, las fuentes primarias y la unidad de cada magnitud. En G02 relacionar cada hipótesis material con una sección del mapa de Metodología y con la celda, el control o la decisión a la que afecta.
-2. En G03 entregar el Excel cumplimentado. Incluir resultados históricos, acciones, tres definiciones de flujo, deuda, capital, retorno incremental, cinco ejercicios proyectados, escenarios adverso, central y favorable, múltiplos comparables, contraste por descuento de flujos, paso al accionista y sensibilidad. Explicar cada excepción sectorial y toda ausencia material. No importar el objetivo como si fuera el resultado de una fórmula.
-3. Utilizar la base privada de cálculo de IDEA LAB. Usar sus mismas fórmulas de referencia para resultados, flujo, múltiplos y rentabilidad. Conservar los archivos fuente de aprendizaje por separado. La entrega de MIDAS está libre de referencias formativas de terceros en instrucciones, propiedades, mensajes de validación, hojas ocultas, imágenes, fondos y notas. Conservar las fuentes financieras. Mantener el orden de las doce hojas, los siete gráficos, la protección y los cálculos nativos. Rellenar los estados y las hipótesis editables por empresa. Identificar LTM, históricos y proyecciones, alcance y fuente. En 4.Valoracion distinguir el contraste EV/FCF (fila 32), el promedio (36) y el valor de tesis (39). Conciliar este último, mediante fórmulas, en 7.TIKR_IS, filas 60–77. Dejar sin aplicar múltiplos sin base defendible. Diferenciar cálculos nativos, previsiones auxiliares y modelo de la tesis, con reservas por datos ausentes. Conservar los tres escenarios, los retornos, niveles de entrada al 10 %, 12 %, 15 % y 20 %, descuento y controles del informe en el expediente de apoyo, sin sustituir el Excel original. Nunca alojar los libros privados en el sitio.
+2. En G03 entregar la hoja nativa de Google Sheets cumplimentada. Incluir resultados históricos, acciones, tres definiciones de flujo, deuda, capital, retorno incremental, cinco ejercicios proyectados, escenarios adverso, central y favorable, múltiplos comparables, contraste por descuento de flujos, paso al accionista y sensibilidad. Explicar cada excepción sectorial y toda ausencia material. No importar el objetivo como si fuera el resultado de una fórmula.
+3. Utilizar la base privada de cálculo de IDEA LAB. Usar sus mismas fórmulas de referencia para resultados, flujo, múltiplos y rentabilidad. Conservar los archivos fuente de aprendizaje por separado. La entrega de MIDAS está libre de referencias formativas de terceros en instrucciones, propiedades, mensajes de validación, hojas ocultas, imágenes, fondos y notas. Conservar las fuentes financieras. Mantener el orden de las catorce hojas, los siete gráficos, la protección y los cálculos nativos. Rellenar los estados y las hipótesis editables por empresa. Identificar LTM, históricos y proyecciones, alcance y fuente. En 4.Valoracion distinguir el contraste EV/FCF (fila 32), el promedio (36) y el valor de tesis (39). Conciliar este último, mediante fórmulas, en 7.TIKR_IS, filas 60–77. Dejar sin aplicar múltiplos sin base defendible. Diferenciar cálculos nativos, previsiones auxiliares y modelo de la tesis, con reservas por datos ausentes. Conservar los tres escenarios, los retornos, niveles de entrada al 10 %, 12 %, 15 % y 20 %, descuento y controles del informe en el expediente de apoyo, sin sustituir el archivo original. Nunca alojar los libros privados en el sitio.
    - La columna K de 4.Valoracion anualiza cada precio futuro sobre B21 a cinco años. En K39 utilizar la fórmula de K32 sustituyendo únicamente F32 por F39, cuando F39 sea una salida a cinco años. Para un valor a fecha de análisis o un horizonte incompatible, explicar la excepción y dejar la comparación sin calcular. K36 solo promedia K31 a K35. El objetivo de cada emisor se justifica en 7.TIKR_IS, E67, y se vincula en F39. A40 enlaza al cálculo y A78 regresa a F39. Mantener el rótulo de A32 idéntico al de la búsqueda de H24 para que funcionen margen, potencial y precio de entrada.
    - Conservar las hipótesis editables de cada emisor. Explicar cualquier diferencia entre el objetivo de la fila 32 y el de la 39. Separar el efecto del flujo, deuda y caja, derechos y acciones, y aislar por último el efecto de las fechas. La celda E67 se adapta a cada empresa.
-   - En una copia de prueba, forzar el recálculo completo sin valores guardados. Cambiar precio y múltiplos por separado, verificar los datos de las series de gráficos y contrastar el archivo de entrega tras abrirlo de nuevo. Registrar las diferencias de conversión de otros visores.
+   - En la copia privada de trabajo, comprobar el recálculo efectivo mediante cambios reversibles en Google Sheets. Cambiar precio y múltiplos por separado, verificar los datos de las series de gráficos y contrastar el archivo de entrega tras abrirlo de nuevo. Registrar las diferencias de conversión de otros visores.
 4. En G04 contrastar rentabilidad, continuidad, financiación, incentivos, capacidad de reinversión y dilución. Justificar una eventual condición de empresa pilar por separado del precio exigido. En G05 un revisor independiente compara el modelo con el informe, recalcula las fórmulas, comprueba los gráficos, los párrafos justificados y las ecuaciones en web y PDF. Registrar las reservas sin reclasificar una reconstrucción parcial como modelo completo.
-5. Conservar en el archivo local las copias finales y sus huellas. Verificar titularidad, ausencia de permisos adicionales y coincidencia de tamaño y contenido en Drive antes de registrar cada identificador en THESIS_DOWNLOADS. Solo se publican enlaces de lectura, huellas y tamaños. Comprobar la denegación sin sesión y el acceso de la cuenta autorizada. Repetir al cambiar los archivos o sus permisos.
+5. Conservar localmente el PDF y su huella, la referencia nativa y la evidencia del recálculo. Verificar la huella y el tamaño del PDF, el tipo de la hoja y los permisos de ambos en Drive antes de registrar sus destinos en THESIS_DOWNLOADS. Comprobar la denegación sin sesión y el acceso de la cuenta autorizada. Repetir al cambiar los archivos o sus permisos.
 6. El sitio de publicación y los artefactos de previsualización excluyen binarios de las tesis. La impresión temporal en integración continua permite comprobar la maquetación. La verificación de la copia exacta de HIMS requiere MIDAS_HIMS_PRIVATE_PDF en el entorno privado. Los controles públicos no consultan los permisos de la cuenta ni sustituyen la comprobación en Drive.
 
 La guía de Metodología y el catálogo de 99 epígrafes son el mapa común de interpretación. Las ediciones históricas que solo conservan agregados identifican las cifras importadas y los tramos que no pueden reconstruirse, en lugar de suplirlos con cifras hipotéticas.
@@ -247,7 +272,7 @@ En el bloque de G05 de caja, además de las siete referencias, registrar estos c
 | persistence_evidence | Parejas homogéneas por horizonte, prueba de duración, dispersión, razón de exclusión y contraste inverso |
 | economic_bridge | Método, inversión, transición o caja recurrente, deuda, derechos y precio reproducido antes de consultar el precio previo |
 | independence_test | Resultado al borrar o alterar la valoración previa, y prueba de variación de un dato económico |
-| reconciliation | Precio anterior y fecha, revisión, variación, explicación, reservas, decisión de promoción, ubicaciones exactas en web, PDF y Excel |
+| reconciliation | Precio anterior y fecha, revisión, variación, explicación, reservas, decisión de promoción, ubicaciones exactas en web, PDF y Google Sheets |
 
 El estado de cada puerta se vincula al contenido por huella y emisor. G03 y G04 deben volver a revisarse cuando el mecanismo de selección cambie.
 

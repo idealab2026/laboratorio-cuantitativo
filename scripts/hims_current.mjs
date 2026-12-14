@@ -1,7 +1,7 @@
 // Current decision tables for both delivery formats. The signed exhibits stay in the archive.
 import {series94, next94} from "../src/thesis-cash.mjs";
 import {THESIS_FRAMEWORK as framework} from "../src/thesis-report.mjs";
-import {line943,build943,peers943} from "../src/thesis-economics.mjs";
+import {line943,direction945,build943,peers943} from "../src/thesis-economics.mjs";
 import {rights94} from "../src/thesis-choice.mjs";
 import {renderThesisLatex} from "../src/thesis-latex.mjs";
 
@@ -202,5 +202,54 @@ export function currentEdition(blocks){
   explain(`¹ Mantener el múltiplo financiero de ${m(evs)} implica multiplicar las ventas de 2031 por el EV de referencia de ${f(ref.ev)} MUSD dividido entre ${f(ref.sales)} MUSD de ingresos LTM. El EV financiero deduce toda la caja. Para volver al puente del modelo se suman ${f(reserve,0)} MUSD de reserva y se recalcula el ejercicio de derechos. Las dos últimas ratios sobre FCFF usan el EV del modelo. Es un contraste de mercado, sin efecto en el objetivo.`));
 
 
+ {
+ const audit=direction945(d.rows),{stages:s,bridge:h,counts:hit}=audit;
+ const [neutral,commercial,efficient,base,plan]=s;
+ const reason=[
+  ["Previsiones anuales","Fiables como umbral inicial en 2021–2025. Menos precisas como intervalo.","En ventas y EBITDA ajustado superó los cinco mínimos y cuatro techos iniciales. Solo "+hit[0].inside+" y "+hit[1].inside+" cierres, respectivamente, quedaron en la última banda.","En 9.1 se cruza la última guía anual con el cuarto trimestre. Se acota el ajuste a la intersección."],
+  ["Estrategia anterior","Historial favorable, con un único plan vencido comparable.","Las metas de 2025 de 1.200 y 100 MUSD se superaron en 2024 con 1.476,51 y 176,87. La previsión previa a cotizar pertenece a otro calendario.","Los dos mínimos de 2030 se modelan por separado. Un solo cumplimiento anticipado impide estimar una probabilidad."],
+  ["Sesgo","Conservador en el centro inicial. El tamaño del error disminuye al acercarse el cierre.","Ventas superó el centro inicial en cuatro de cinco años y el ajustado en cinco. Medianas firmadas de +127 y +22,984 MUSD. En 2025 faltaron 2,36 MUSD de ventas frente al centro.","Se aplican solo los errores de la última guía, +6,416 y +5,015 MUSD. No se repiten cada año."],
+  ["Plan vigente","Referencia comercial admisible. Rentabilidad condicionada a la eficiencia.","Los mínimos son 6.500 y 1.300 MUSD en 2030. La base instalada cuesta "+f(audit.facts.unit)+" USD al mes frente a "+f(audit.facts.budget)+" implícitos. Se necesita reducir el coste un "+pct(audit.facts.saving)+".","Se mantienen las ventas. El exceso de coste en "+f(audit.facts.scope,4)+" millones de unidades equivalentes reduce el ajustado en "+f(-audit.facts.delta)+" MUSD."],
+  ["Evidencia favorable y adversa","El volumen y la mezcla deben verificarse juntos.","El 3T26 quedó dentro de ambas bandas. El avance de los genéricos en Canadá ayuda, pero se perdieron 103.000 abonados netos. De agosto a noviembre los centros anuales bajaron 60 y 33 MUSD.","Contrastar altas, precio y coste mensual en cada cierre. La captación más cara puede absorber la mejora del margen bruto."],
+  ["Reservas","El cambio de perímetro y el de definición reducen la comparabilidad.","Eucalyptus se consolida desde junio. El cambio por divisas suma 4,064 MUSD en el trimestre. Aislado ese cambio, 82,388 baja a 78,324 y permanece dentro de 75–95.","Reabrir si la dirección retira los mínimos, cambia la definición o desaparece la capacidad de financiar la continuidad."],
+  ["Decisión de valoración","Aceptar los ingresos del plan y ajustar su coste por actividad.","En 2030 la Base exige un bruto del "+pct(base.gross)+" y un EBIT del "+pct(base.ebit)+". Cumplir todo exige un bruto del "+pct(plan.gross)+".","9.1 y 9.2 trasladan el coste a caja y emisión. En 9.4 el múltiplo resulta de reinvertir. En 9.5 se deducen los derechos. Ninguna prima adicional."]
+ ];
+ add("6-6",explain("Las 24 publicaciones se agrupan por ejercicio para evitar contar las revisiones como aciertos nuevos. Se comparan cinco cierres completos. 2026 sigue abierto. Fuentes del dictamen en las dos series anteriores, el anuncio del 27/02/2023, los resultados y la conciliación no GAAP del 09/11/2026 y la presentación de noviembre, página 20.")+table("direction_verdict",reason,true));
+ const show=(v,fmt=f)=>Number.isFinite(v)?fmt(v):"N/M";
+ const difference=(a,b,n=2)=>Number.isFinite(a.price)&&Number.isFinite(b.price)?f(a.price-b.price,n)+" USD":"sin comparación por falta de un precio elegible";
+ const seriesNames=["Sin historial","Ingreso del plan","Eficiencia parcial","Base MIDAS","Plan completo"];
+ const chartTitle=figTitle("direction_path");
+ const barScale=Math.max(1,...s.map(v=>v.price??0));
+ const bars=s.map((v,i)=>{
+  const y=30+40*i,color=i===3?"#137362":i===4?"#98661b":"#285579";
+  const length=Number.isFinite(v.price)?v.price/barScale*440:0;
+  return '<text x="0" y="'+y+'">'+seriesNames[i]+'</text><rect fill="'+color+'" x="194" y="'+(y-16)+'" height="19" width="'+length+'"/><text x="'+(206+length)+'" y="'+y+'" font-weight="700">'+show(v.price)+'</text>';
+ }).join("");
+ const diagram='<figure class="m94-fig" id="direction_path"><figcaption>'+chartTitle+'</figcaption><div class="m94-scroll" tabindex="0"><svg viewBox="0 0 744 215" role="img" aria-label="'+chartTitle+'. Valores en la tabla anterior." style="width:100%;height:auto"><g font-family="Arial,sans-serif" fill="#163450" font-size="17">'+bars+'</g></svg></div><p>USD por acción a diciembre de 2031. Las primeras cuatro barras incorporan sucesivamente las hipótesis aceptadas. La quinta añade el ahorro que aún falta demostrar en la actividad instalada.</p></figure>';
+ const metrics=[
+ ["Ingresos 2026 · MUSD","fy"],["Ajustado 2026 · MUSD","adj"],["Ingresos 2030 · MUSD","sales"],["Margen bruto 2030","gross",pct],["Margen EBIT 2030","ebit",pct],
+ ["Ajustado 2030 · MUSD","adjusted"],["FCF normalizado 2031 · MUSD","flow"],["FCFF 2031 · MUSD","fcff"],["Emisión bruta · MUSD","raised"],
+ ["Acciones de financiación · M","shares"],["Acciones equivalentes · M","total"],["EV / FCF 2031","multiple",m],["Salida 2031 · USD","price"],["CAGR entre fechas","cagr",pct],["Entrada al 15 % · USD","entry"]];
+ add("9-1",explain("Qué cambia al usar el historial. El primer caso usa los centros de los intervalos compatibles del cuarto trimestre. Mantiene el ingreso mensual de ese trimestre hasta 2030 y el coste observado por unidad. Es una referencia sin mejora de monetización ni de coste unitario. Mantiene la misma senda de clientes, gastos relativos, tasas de inversión, condiciones de emisión y descuento. No constituye una previsión alternativa de la empresa.")+
+ explain("Cada columna añade información. Primero se adopta el ingreso mensual que permite llegar a 6.500 MUSD. Después se reconoce el ahorro del plan solo para la actividad adicional. Por último, la evidencia anual mueve el trimestre dentro del rango, de 886,655 a 893,071 MUSD en ventas y de 80,005 a 85,020 en ajustado. La última columna exige también la eficiencia completa en la actividad instalada.")+
+ table("direction_effect",metrics.map(([label,k,fmt])=>[label,...s.map(v=>show(v[k],fmt))]))+diagram+
+ explain("El ingreso mensual modifica la salida en "+difference(commercial,neutral)+". El ahorro de la actividad adicional supone "+difference(efficient,commercial)+" y el ajuste anual aporta "+difference(base,efficient,4)+". El efecto conjunto de aceptar esas hipótesis es "+difference(base,neutral)+". Depende de este orden. No identifica un premio de mercado a la reputación. La diferencia frente al plan es "+difference(base,plan)+" por el coste de la actividad instalada y sus consecuencias financieras.")+
+ explain("La financiación se calcula mes a mes. Los títulos equivalentes incluyen opciones y, si procede, el convertible como ejercicio con aportación equivalente. Los precios se suspenden si la emisión requerida supera el límite. La hoja 4.Valoracion reproduce estas columnas en las filas 101–116."));
+ const sc=ps.map((a,i)=>a.feasible?[labels[i],m(a.multiple),f(a.price),pct(a.cagr),pct((a.price/audit.reference)**.2-1),f(a.entry),"Condicional"]:[labels[i],"N/M","N/M","N/M","N/M","N/M",a.headroom<0?"Sin fondos":"Revisar"]);
+ add("9-5",table("official_exit",sc)+
+ explain("La referencia es 14,87 USD del 04/12/2026. La salida se sitúa el 31/12/2031. El primer CAGR y el precio de entrada utilizan 1.853 días divididos entre 365,25. El segundo CAGR usa cinco años exactos y permite comparar el contraste con la valoración oficial.")+
+ table("price_reconciliation",[
+ ["Flujo anual","MUSD",f(h.unitFlow,3),f(h.flow,3),"Se revierten 37,50 de interés neto después de impuestos y se deducen "+f(h.stock,3)+" de retribución capitalizada."],
+ ["Múltiplo","veces",f(base.multiple,5),f(base.multiple,5),"La capacidad de reinversión determina el múltiplo en ambos."],
+ ["Deuda neta y reserva","MUSD",f(h.legacyNet,3),f(h.net,3),"El contraste suma la retribución en acciones al ritmo LTM (177,943 / 2.869,509 de ventas). De 655,172 se restan los cambios de caja de 2.FCF, L22–P22, de "+h.cashChanges.map(v=>f(v,3)).join(", ")+". En la tesis, "+f(h.debt)+" de deuda más "+f(h.reserve)+" de reserva menos "+f(h.cash)+" de efectivo."],
+ ["Acciones antes de opciones","millones",f(h.titles,4),f(h.titles,4),"Incluye las emisiones y la retribución previstas en la Base."],
+ ["Opciones","MUSD y millones","Sin ejercicio","+"+f(h.cashIn,3)+" y +"+f(h.options,4),"Entran el efectivo de ejercicio y las acciones adicionales."],
+ ["Prima del convertible","MUSD","Sin ajuste","−"+f(h.premium,3),"El umbral económico es "+f(h.strike,4)+" USD. Solo se resta el exceso sobre el umbral. El nominal ya está en la deuda."],
+ ["Precio 2031","USD",f(h.legacyPrice),f(h.final),"La equivalencia de prima neta usa "+f(h.titles+h.options,4)+" millones de títulos. La vía de ejercicio bruto usa "+f(base.total,4)+" y añade 402,50 MUSD. Se elige una sola vía."],
+ ["CAGR exacto a cinco años","% anual",pct((h.legacyPrice/audit.reference)**.2-1),pct(base.five),"Misma fecha de referencia y mismo exponente. La diferencia procede de los flujos y los derechos."]
+ ],true)+equation(String.raw`P=\frac{FCF\cdot M-D-R+C+I_{op}-N_{conv}\max(0,P-K)}{N+N_{op}}`)+
+ explain("La prima económica de "+f(h.premium)+" MUSD corresponde a "+f(h.claims,5)+" millones de derechos sobre el exceso de precio. Que la acción supere el umbral no implica que se produzca una conversión contractual en esa fecha. La posible cobertura se estudia aparte. Véanse la nota 13 del 10-Q y el contrato de mayo de 2026. El contraste ilustrativo está en F32 y el cálculo de la tesis en E67 de 7.TIKR_IS y F39 de 4.Valoracion."));
+
+ }
  return blocks;
 }

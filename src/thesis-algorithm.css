@@ -260,3 +260,13 @@
  .ta .ta-mandate ol{grid-template-columns:minmax(0,1fr)}
  .ta .ta-mandate li:not(:last-child)::after{content:"↓";left:.2rem;right:auto;top:auto;bottom:-1.7rem}
 }
+
+.ta .ta-impact .ta-cases{width:100%;margin-top:.8rem;flex-wrap:wrap}
+.ta .ta-impact .ta-cases button{white-space:normal;line-height:1.35;min-width:8rem}
+.ta #ta-effect p strong{color:#11685b}
+.ta .ta-impact {scroll-margin-top:6rem}
+@media (max-width:740px){
+ .ta .ta-impact .ta-cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ta .ta-impact .ta-cases button{min-width:0;height:100%}
+ .ta .ta-impact .ta-cases button:last-child{grid-column:span 2}
+}

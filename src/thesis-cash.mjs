@@ -1,5 +1,5 @@
-import {exhibits943,refs943} from "./thesis-economics.mjs?v=cecc7dadaa14";
-import {select94,choiceInputs,fade94} from "./thesis-choice.mjs?v=bfada25bb9c2";
+import {exhibits943,refs943} from "./thesis-economics.mjs?v=6446d8b5591c";
+import {select94,choiceInputs,fade94} from "./thesis-choice.mjs?v=0ddf2a7837df";
 import {renderThesisLatex} from "./thesis-latex.mjs?v=8409af78cfed";
 // IDEA LAB · MIDAS | 9.4. One time series for screen, print and the audit.
 // Historical rows are frozen to each filing date. REF re-prices only the last balance.
@@ -124,7 +124,7 @@ export function reviseRecord94(r){
     summary:"Revisión del apartado 9.4 · Escenario central de "+fmt(c.price)+" USD en 2031 y entrada al 15 % de "+fmt(c.price/(1.15**d.model.years))+" USD. "+(r.ticker==="HIMS"?"Esperar. El objetivo de ingresos guía la Base. El coste por unidad y las ampliaciones condicionan el retorno.":r.ticker==="CAT"?"Observar la conversión de pedidos en caja.":"Esperar. El escenario depende de la conversión de nuevos contratos."),
     briefComment:"Base revisada en 9.4 con las cuentas y la cotización del estudio."};
  if(r.ticker==="HIMS")Object.assign(u,{lastReview:"2026-12-14",
-   valuationStatus:"MIDAS 2026-12-14.1 · Continuidad condicionada a financiación",
+   valuationStatus:"MIDAS 2026-12-14.2 · Continuidad condicionada a financiación",
    earningsRecord:"4T26 · Contrastar 875–895 MUSD y 70–90 MUSD ajustados. Seguir abonados, bruto tras marketing, cobros y pagos de Eucalyptus.",
    briefComment:"Esperar confirmación del coste por abonado. Para 2030, "+fmt(c.annual[3].sales,0)+" MUSD de ingresos y "+fmt(c.annual[3].adjusted,0)+" de EBITDA ajustado frente a 6.500 y 1.300 del plan. Vigilar captación, margen y ampliaciones."});
  if(c.paths)for(const p of c.paths.filter(a=>a.key!=="plan")){u[p.key+"Target"]=p.price;u[p.key+"Cagr"]=rate94(p.price,d)}
@@ -135,7 +135,7 @@ export function notice94(k){
  const c=next94(d),prior=d.archive;
  const side=c.multiple?" · "+times(c.multiple):" · Descuento de flujos";
  const [price,cagr,p15]=result94(c.price,d);
- const msg=k==="HIMS"?"Método 2026-12-14.1 · Base desde ambos mínimos de 2030. Los apartados 9.1 y 9.5 explican el ajuste y el cambio de precio.":c.multiple?"La referencia de "+fmt(prior.price)+" USD y su múltiplo de "+times(prior.multiple)+" quedan como antecedentes. "+
+ const msg=k==="HIMS"?"Método 2026-12-14.2 · Base desde ambos mínimos de 2030. El dictamen de 6.6 se traduce en hipótesis en 9.1. El apartado 9.5 concilia el precio con el cálculo de contraste.":c.multiple?"La referencia de "+fmt(prior.price)+" USD y su múltiplo de "+times(prior.multiple)+" quedan como antecedentes. "+
   "La revisión afecta al caso central. Los extremos del estudio anterior son históricos.":"La revisión reconstruye el caso central a partir de sus componentes económicos.";
  return '<aside class="decision94"><strong>Revisión de la salida · '+(k==="HIMS"?"14/12/2026":"13/12/2026")+(k==="ADBE"?" · Bajo revisión":"")+
  '</strong><div>2031 · '+price+side+' · CAGR '+cagr+' · Entrada al 15 % de '+p15+'</div>'+

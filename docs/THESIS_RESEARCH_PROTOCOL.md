@@ -1,6 +1,17 @@
 # MIDAS · protocolo institucional de investigación de empresas
 
-Versión metodológica 2026-12-14.1. Contrato de archivo compatible con 2026-12-08. Ámbito: tesis fundamentales publicadas por MIDAS / IDEA LAB. Redacción institucional original. Este protocolo gobierna el trabajo en `idealab2026/laboratorio-cuantitativo` junto con `THESIS_REPORT_STANDARD.md` y `THESIS_ARTIFACT_TEMPLATE.md`.
+Versión metodológica 2026-12-14.2. Contrato de archivo compatible con 2026-12-08. Ámbito: tesis fundamentales publicadas por MIDAS / IDEA LAB. Redacción institucional original. Este protocolo gobierna el trabajo en `idealab2026/laboratorio-cuantitativo` junto con `THESIS_REPORT_STANDARD.md` y `THESIS_ARTIFACT_TEMPLATE.md`.
+
+## 9.4.5 · Algoritmo y pruebas de aceptación
+
+1. **G01.** Por magnitud y ejercicio, enlazar publicación, banda inicial y última, previsión anterior a la salida a bolsa cuando sea útil, fecha límite y resultado comparable. Medir desviaciones firmadas y absolutas, mínimos alcanzados y aciertos en la banda. Separar años completos de periodos abiertos. Identificar cambios de divisa, perímetro y definición. Conservar reservas sobre la muestra.
+2. **G02.** Cerrar 6.6 con `direction_verdict`. Documentar cumplimiento anual y plurianual, sesgo conservador, neutral, optimista o no identificable, credibilidad vigente, evidencia favorable y adversa, reservas y efecto concreto. Cada fila remite a la variable y decisión de 9.1, incluso si se mantiene el objetivo. Un historial favorable convierte los últimos objetivos comparables de todos los plazos en el punto de partida. Para cada desviación en ambos sentidos identificar unidad, cuantía, fórmula, fuente, evidencia opuesta y condición de revisión.
+3. **G03.** Descomponer el objetivo en volumen, ingreso unitario, coste, capacidad y gastos. Construir un escenario que retire solo la información cuyo efecto se quiere medir. Explicitar qué se mantiene constante y por qué. En `direction_effect` y `direction_path`, incorporar un supuesto cada vez y repetir las proyecciones, la financiación por fechas, el número de acciones, el múltiplo por reinversión y los derechos. Expresar precio, CAGR entre fechas y entrada para el 15 %. Mostrar también cinco años exactos cuando corresponda. Nunca sumar una prima reputacional por una mejora ya incluida. Aclarar por qué la diferencia depende del orden y no mide causalidad estadística.
+4. **G04.** Repetir en el motor y en la copia nativa con ingresos, coste, margen y tasa movidos en cada sentido. Cambiar la referencia y el múltiplo de contraste por separado. Vaciar tanto el múltiplo como su denominador en ensayos distintos. Probar un flujo nulo, uno negativo y una sustitución positiva. La tesis debe conservar su precio con el mismo flujo oficial. Cortar financiación y elegibilidad. Distinguir «Sin fondos», «Revisar plan» y «N/M». No restar precios ni publicar retornos si falta alguna salida. Restaurar los valores y las fórmulas y exigir que la lectura posterior reproduzca la inicial.
+5. **G05.** Comparar la hoja oficial con el motor, `official_exit`, `price_reconciliation`, ficha, web y PDF en idénticas fechas, unidades y base accionarial. Abrir la hoja nativa en Drive institucional, verificar el tipo, la cuenta propietaria exclusiva y la denegación sin sesión. Leer valores efectivos tras editar y restaurar. Verificar los datos de las series, los formatos condicionales y los vínculos entre pestañas. Enlazar la hoja al mismo identificador y pestaña desde ficha y tesis. Preservar el anterior. Tras el despliegue repetir las comprobaciones en la URL publicada.
+
+La evidencia de cada puerta se registra en `framework_coverage.direction_review`. Los expedientes anteriores conservan la versión que se les aplicó. La edición de HIMS documenta el caso concreto en `THESIS_94_REVIEWS.json`.
+
 
 ## 1. Qué acredita una tesis
 
@@ -74,15 +85,15 @@ Cada punto debe llevar evidencia localizada, una conclusión condicionada o una 
 
 Para cada hipótesis anual, explicar historia, guidance o consenso si existe, criterio causal, rango defendible, valor elegido y sensibilidad. Una extrapolación no se convierte en hecho por figurar en una hoja de cálculo.
 
-El método principal es IDC cuando sea adecuado al sector: flujo normalizado, múltiplo de salida, puente de valor de empresa a capital y valor por acción. Bancos, aseguradoras, REITs u otros sectores con una estructura económica diferente requieren adaptación explícita antes de aplicar fórmulas industriales.
+El método principal es el de MIDAS cuando sea adecuado al sector: flujo normalizado, múltiplo de salida, puente de valor de empresa a capital y valor por acción. Bancos, aseguradoras, REITs u otros sectores con una estructura económica diferente requieren adaptación explícita antes de aplicar fórmulas industriales.
 
 Controles obligatorios:
 
 - Reconstruir ingresos, EBIT, impuestos, amortización, inversión, capital circulante, FCF y financiación con tablas anuales y fórmulas explícitas.
-- Conciliar FCF normalizado IDC, flujo de caja operativo menos inversión en efectivo y FCFF económico, indicando diferencias de definición y alcance.
+- Conciliar FCF normalizado MIDAS, flujo de caja operativo menos inversión en efectivo y FCFF económico, indicando diferencias de definición y alcance.
 - Separar coste de SBC, emisión de acciones, recompra y liquidación de instrumentos. No aplicar dos veces el mismo coste o contabilizar simultáneamente deuda y conversión de una obligación.
 - Cuando sea material, proyectar caja, vencimientos, restricciones, nueva deuda, capital, comisiones y acciones por fecha. Un déficit sin financiación disponible es una trayectoria no financiada; una pérdida total exige una hipótesis específica sobre reestructuración y recuperación del accionista.
-- En 9.4 conservar las dos gráficas obligatorias `sales_price_indexed` y `sales_multiple_overlay` y la tabla `sales_market_history`, con la misma serie trimestral LTM y cierres posteriores a cada publicación, cinco años cuando sea posible, cálculos, fechas y fuentes reproducibles. Evaluar divergencia ventas/precio, variación por acción, P/S y EV/ventas, dispersión y múltiplo implícito de cada escenario; ligar la explicación a 9.5–9.7, IDC y DCF. Una compresión no acredita infravaloración ni reversión a la media. No anticipar datos, mezclar divisas, sumar derechos dos veces ni esconder lagunas.
+- En 9.4 conservar las dos gráficas obligatorias `sales_price_indexed` y `sales_multiple_overlay` y la tabla `sales_market_history`, con la misma serie trimestral LTM y cierres posteriores a cada publicación, cinco años cuando sea posible, cálculos, fechas y fuentes reproducibles. Evaluar divergencia ventas/precio, variación por acción, P/S y EV/ventas, dispersión y múltiplo implícito de cada escenario; ligar la explicación a 9.5–9.7, MIDAS y DCF. Una compresión no acredita infravaloración ni reversión a la media. No anticipar datos, mezclar divisas, sumar derechos dos veces ni esconder lagunas.
 - Mostrar los datos históricos de múltiplos sobre denominadores homogéneos, observaciones válidas y excluidas, dispersión y limitaciones. Las anclas estadísticas son una referencia, no probabilidades ni escenarios completos. Una muestra de dos años no permite fingir calibración robusta.
 - Contrastar pares realmente comparables. Si no existen datos homogéneos, documentar una excepción limitada y sostener el juicio económico; no rellenar comparables ficticios.
 - Justificar cada ajuste desde el ancla histórica o sectorial hasta el múltiplo terminal; no retrocalcularlo desde el precio deseado. Separar sensibilidad del múltiplo y escenarios operativos completos.
@@ -103,7 +114,7 @@ Fórmulas mínimas, adaptadas a la convención explícita del modelo:
 
 `Precio_para_r = Precio_objetivo_base / (1 + r)^N`
 
-En la comparación homogénea del Excel utilizar N = 5 tanto para cada método como para el objetivo de la tesis a cinco años. En el informe y la entrada por fechas definir N mediante las fechas y la convención temporal. Mostrar ambas lecturas juntas si el intervalo difiere y comprobar que con el mismo precio inicial, objetivo y plazo el retorno coincide antes de redondear. Explicar dividendos y distribuciones si forman parte del retorno. Los cálculos de capitalización y descuento no sustituyen un modelo de caja si hay restricciones de liquidez.
+En la comparación homogénea de Google Sheets utilizar N = 5 tanto para cada método como para el objetivo de la tesis a cinco años. En el informe y la entrada por fechas definir N mediante las fechas y la convención temporal. Mostrar ambas lecturas juntas si el intervalo difiere y comprobar que con el mismo precio inicial, objetivo y plazo el retorno coincide antes de redondear. Explicar dividendos y distribuciones si forman parte del retorno. Los cálculos de capitalización y descuento no sustituyen un modelo de caja si hay restricciones de liquidez.
 
 Todos los resultados públicos deben formar parte de un modelo o registro reproducible accesible públicamente. Incluye inputs y cálculos intermedios suficientes, no solo el target final. Cada número del informe debe quedar clasificado y localizado conforme al estándar editorial.
 
@@ -137,7 +148,7 @@ El contrato de validación descrito debe implementarse y probarse en código. Ha
 
 ## Entrega privada y mapa de valoración
 
-Aplicar la sección «Entrega de la valoración por empresa» de [la plantilla de evidencia](THESIS_ARTIFACT_TEMPLATE.md#entrega-de-la-valoración-por-empresa) en cada nueva edición. Conservar la tesis pública íntegra en HTML y enlazar su PDF y Excel de valoración de acceso exclusivo de la cuenta propietaria en Drive. En caso de conflicto con una referencia anterior a la distribución de archivos, prevalece esta forma de entrega. Una ficha de seguimiento sin tesis completa no lleva Excel. En cada entrega distinguir qué se ha podido reproducir y qué permanece como dato de una edición histórica.
+Aplicar la sección «Entrega de la valoración por empresa» de [la plantilla de evidencia](THESIS_ARTIFACT_TEMPLATE.md#entrega-de-la-valoración-por-empresa) en cada nueva edición. Conservar la tesis pública íntegra en HTML y enlazar su PDF y hoja nativa de Google Sheets de valoración de acceso exclusivo de la cuenta propietaria en Drive. En caso de conflicto con una referencia anterior a la distribución de archivos, prevalece esta forma de entrega. Una ficha de seguimiento sin tesis completa no lleva hoja de valoración. En cada entrega distinguir qué se ha podido reproducir y qué permanece como dato de una edición histórica.
 
 ## Decisión de salida en 9.4 · 2026-12-13.1
 
@@ -241,7 +252,7 @@ Probar cumplimiento íntegro, persistencia total de la presión y mejora favorab
 
 ### G05 · Pruebas sobre la entrega real
 
-Mover arriba y abajo cada objetivo por separado y comprobar la transmisión hasta el caso central. Repetir tras borrar las cachés del Excel, verificar el signo y cuantía del movimiento y el recálculo de todas las fórmulas. Alterar historial y comparar con el resultado sin corrección histórica. Invalidar la elegibilidad y agotar la capacidad financiera de uno y de todos los casos. Un ajuste de valoración heredada debe dejar el valor vigente intacto. Comprobar anclas, tablas, gráfica del algoritmo, escenarios, versiones, permisos y ficha pública. Mantener todas las comprobaciones anteriores y los dictámenes con su alcance.
+Mover arriba y abajo cada objetivo por separado y comprobar la transmisión hasta el caso central. Repetir tras restaurar la copia nativa en Google Sheets, verificar el signo y cuantía del movimiento y el recálculo de todas las fórmulas. Alterar historial y comparar con el resultado sin corrección histórica. Invalidar la elegibilidad y agotar la capacidad financiera de uno y de todos los casos. Un ajuste de valoración heredada debe dejar el valor vigente intacto. Comprobar anclas, tablas, gráfica del algoritmo, escenarios, versiones, permisos y ficha pública. Mantener todas las comprobaciones anteriores y los dictámenes con su alcance.
 
 ### Adaptador HIMS
 

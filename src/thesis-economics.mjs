@@ -1,5 +1,5 @@
-// MIDAS 9.4.4. Assumptions are conditional hypotheses, independent of entry and exit prices.
-export const release943 = "2026-12-14.1";
+// MIDAS 9.4.5. Assumptions are conditional hypotheses, independent of entry and exit prices.
+export const release943 = "2026-12-14.2";
 export const labels943=["Bear","Base","Bull","Cumplimiento del plan estratégico de la dirección"];
 export const evidence943=[
  ["Previsión y resultado","La primera horquilla de cada ciclo anual se superó en ingresos de 2021 a 2024. En 2025 se quedó dentro y ligeramente por debajo del centro. El EBITDA ajustado superó cuatro techos y los cinco centros iniciales. El folleto anterior anticipaba 179 y −29 MUSD para 2021. Se separa del rango publicado en marzo y de la proyección de 2022 del mismo folleto. Las revisiones redujeron la sorpresa y el perímetro cambió. En particular, 2025 incorpora Zava y Medici. Medimos ejecución consolidada, sin atribuir toda la diferencia a crecimiento comparable."],
@@ -485,7 +485,7 @@ export function build943(rows,src=actual943,policy=scenarios943,stress={}){
 }
 
 export const valuations943=[
- ["Alcance del cierre","Cifras en millones de dólares, títulos en millones y precios en USD. Usamos el 30 de septiembre como balance inicial. El cierre de 14,87 USD del 4 de diciembre sirve solo al comparar ediciones. La rentabilidad usa 1.853 días sobre años de 365,25 días hasta el 31 de diciembre de 2031. El Excel conserva además los cinco años exactos de la plantilla."],
+ ["Alcance del cierre","Cifras en millones de dólares, títulos en millones y precios en USD. Usamos el 30 de septiembre como balance inicial. El cierre de 14,87 USD del 4 de diciembre sirve solo al comparar ediciones. La rentabilidad usa 1.853 días sobre años de 365,25 días hasta el 31 de diciembre de 2031. Google Sheets conserva además los cinco años exactos de la plantilla."],
  ["Del resultado ajustado al efectivo","El EBITDA contable es EBIT más depreciación y amortización. En el tercer trimestre fue −27,936. Al sumar 64,477 en acciones, 35,417 de integración y operaciones, 5,599 no recurrentes, 3,825 de reestructuración y 1,277 de cotizaciones y restar 0,271 netos se llega a 82,388 ajustados. El residuo concilia −5,037 de otros resultados con los ajustes de interés de 0,702 y divisa de 4,064. Desde el segundo trimestre de 2025 se excluyen cotizaciones ligadas a las acciones. No damos por recurrentes los demás ajustes."],
  ["Último trimestre","Restamos del ajustado entre 15 y 35 de integración en efectivo frente a 35,417 en el trimestre anterior, entre 60 y 70 de remuneración en acciones alrededor de los 64,477 publicados y 1,277 de cotizaciones. D&A se aproxima por 38,210, de los que 25,498 son amortización prevista. La inversión de 40–55 se compara con 39,419 pagados y cubre la puesta en servicio. El circulante consume 5–20 por el calendario de descuentos. Impuestos de caja de 2–8 cubren pagos locales pese a las pérdidas. Las concesiones capitalizadas de 3–3,5 rodean la diferencia de 67,643 y 64,477. Estos intervalos son supuestos presupuestarios. No incorporamos rendimiento adicional de tesorería."],
  ["Criterio contable","Desde 2027 el ajustado suma al EBITDA contable acciones en resultados y 0,2 % de nómina sobre ventas, aproximando los 6,166 de nueve meses. Aplicamos el 25 % normalizado cuando el EBIT es positivo, como hipótesis conjunta federal y estatal sin monetizar pérdidas. La depreciación material crece desde el 2 al 2,6 % al activar capacidad. Las amortizaciones siguen la nota de intangibles hasta 2030. Los 123,808 restantes se consumen a razón de 20 anuales desde 2031 hasta agotarse. El normalizado deduce mantenimiento, circulante y acciones capitalizadas. El económico descuenta también expansión."],
@@ -692,7 +692,7 @@ export function exhibits943(d,api){
  eq(raw`C(P)=13{,}6282475\,\max(0,\min(P,50{,}15)-1000/33{,}859)`)+sourceLine([1])+bridge+
  p("Atribución secuencial con todos los derechos recalculados en cada paso. Primero cambia la escala del flujo inicial en proporción a las ventas. Después se añade la diferencia de margen EBIT tras el 25 % de impuesto sobre las nuevas ventas. La tercera fila de cambio sustituye ese flujo por el normalizado nuevo y recoge amortización, circulante, acciones capitalizadas y mantenimiento. La expansión se paga en el calendario de caja, que entra con la financiación. Se sustituyen deuda, caja y acciones antes de actualizar el múltiplo. Las interacciones dependen del orden y no se vuelven a sumar.")+
  eq(raw`F_1=F_0\frac{V}{V_0},\qquad F_2=F_1+V(m-m_0)(1-\tau)`)+
- table("last_edition944","Del criterio anterior al plan de dirección",["Magnitud","9.4.3 · referencia","9.4.4 · vigente"],[
+ table("last_edition944","Del criterio anterior al plan de dirección",["Magnitud","9.4.3 · referencia","9.4.4 · ratificada"],[
  ["Ventas 2030",f(5798.7801856),f(base30.sales)],["EBITDA ajustado 2030",f(768.9765588),f(base30.adjusted)],
  ["FCF normalizado 2031",f(334.3300144),f(b.flow)],["FCFF económico 2031",f(243.2859445),f(b.economic)],
  ["Ampliaciones brutas",f(1256.4298196),f(b.grossRaised)],["Títulos de financiación",f(111.6826506),f(b.dilution)],
@@ -721,7 +721,7 @@ export function exhibits943(d,api){
  p("A es la amortización adquirida. CI suma el capital de septiembre y la reinversión posterior. Cada tramo de derechos tiene precio de ejercicio K y cantidad n. El denominador de rentabilidad se mide en años. En el libro K39 usa cinco años naturales exactos por compatibilidad con la fila nativa."),
  "10-3":p("Los dos mínimos se introducen en B85 y C85 de 9.4 Operaciones. B1383 verifica el historial y B1423 la validez del escenario. B1406 y B1407 comparan costes unitarios. B1411 aplica el desvío, B1412 mide el EBITDA ajustado y B1413 resuelve el bruto de la Base. B1424 a B1426 distinguen ventas, apalancamiento y coste total ante un cambio de volumen. El coste por unidad sobre actividad instalada es una hipótesis comprobable y puede operar en ambos sentidos."),
  "10-4":metric("audit943","Reproducción del cálculo con seis decimales",["FCF","EV / FCF","EV","Deuda neta","Acciones","USD"],a=>cols(a,"flow multiple ev net titles price",6))+
- p("El motor público reproduce operaciones, obligaciones mensuales y sensibilidad sin el libro privado. El Excel conserva las fórmulas nativas, en especial F32 y K32. La fila 39 incorpora el flujo, las emisiones, la reserva y los derechos de MIDAS. B25 contiene el múltiplo comparable. Los flujos y el puente de capital de la fila nativa pueden diferir. El valor comparable de la tesis se lee en E67, F39 y K39.")+
+ p("El motor público reproduce operaciones, obligaciones mensuales y sensibilidad sin el libro privado. La valoración oficial está en Google Sheets, en el primer bloque de 4.Valoracion. F32 y K32 ofrecen un contraste separado. Las filas 74 a 92 concilian ambos resultados. Las filas 101 a 116 muestran el efecto de cada hipótesis. La fila 39 incorpora el flujo, las emisiones, la reserva y los derechos de MIDAS. B25 contiene el múltiplo comparable. Los flujos y el puente de capital de la fila nativa pueden diferir. El valor comparable de la tesis se lee en E67, F39 y K39.")+
  table("native943","Conciliación de la fila nativa con la tesis · USD y MUSD",["Ruta","Flujo","Deuda neta","Acciones","USD","CAGR 5 años"],[["F32",f(580.345397665394,4),f(-1362.16836956493,4),f(b.shares,4),f(35.3312006114104,4),pct(.188966136466823)],["F39",f(b.flow,4),f(b.net,4),f(b.titles,4),f(b.price,4),pct((b.price/d.ref)**.2-1)]])+
  p("P14 incluye intereses. Al sumar 37,5000 de interés neto de impuestos y deducir 15,1099 de acciones capitalizadas se obtiene el flujo operativo de la tesis. F32 usa la deuda automática de P4. F39 emplea el calendario mensual y suma 39,2806 por las opciones. Por encima del umbral de conversión se resta la prima de la nota de 2032. Es equivalente a añadir 402,50 de principal y los títulos de conversión. K32 y K39 aplican el mismo exponente. El apartado 9.8 muestra el retorno entre fechas.")+
  '<p>'+url943("https://github.com/idealab2026/laboratorio-cuantitativo/blob/main/src/thesis-economics.mjs","Motor, fuentes y registro de fórmulas · build943")+'</p>',
@@ -730,7 +730,7 @@ export function exhibits943(d,api){
  "13-1":p("La venta digital y la diversificación permiten crecer. La creación de valor por cada cliente adicional sigue sin demostrarse tras el cambio de mezcla. La dirección ha ejecutado bien en ventas, pero cumplir el objetivo de beneficios exige una mejora que aún no se observa en el flujo económico."),
  "13-2":p(val)+p(`Bajo los objetivos de dirección la salida sería ${f(plan.price)} USD. En el central la financiación exige colocar ${f(b.dilution)} millones de acciones antes de las concedidas por remuneración. Esta diferencia impide trasladar el crecimiento de ventas a la cotización sin modelizar la dilución.`),
  "13-3":p(`Esperar confirmación. El precio de referencia sí cumple la exigencia del 15 % en el escenario central. Si el coste por abonado no mejora en la expansión, la salida cae a ${f(flatCost.price)} USD, con ${pct(flatCost.cagr)} anual. La diferencia entre ambas hipótesis supera la holgura de la entrada. Reabrir al conocer el coste, la retención, el efectivo y la financiación. Si no cabe la ampliación, el precio de continuidad deja de ser aplicable.`),
- "13-4":p("14 de diciembre de 2026 · Método 2026-12-14.1. La Base se construye desde los objetivos de dirección y el coste por unidad. Los cálculos de la edición anterior se conservan en el expediente. El apartado 9.5 explica la variación del precio.")
+ "13-4":p("14 de diciembre de 2026 · Método 2026-12-14.2. La Base se construye desde los objetivos de dirección y el coste por unidad. Los cálculos de la edición anterior se conservan en el expediente. El apartado 9.5 explica la variación del precio.")
  };
  const bars=(id,title,fn,units)=>'<figure class="choice-bars" id="choice-'+id+'"><figcaption>'+title+'</figcaption>'+ps.map((a,i)=>'<div><span>'+names[i]+'</span><svg aria-hidden="true" viewBox="0 0 300 12"><rect width="300" height="12" fill="#e1e9f1"/><rect width="'+(300*Math.abs(fn(a))/Math.max(...ps.map(z=>Math.abs(fn(z)))))+'" height="12" fill="'+(fn(a)<0?'#ab452d':'#147568')+'"/></svg><strong>'+f(fn(a))+units+'</strong></div>').join("")+'</figure>';
  blocks["9-8"]+=bars("targets","Precios por acción · USD",a=>a.price,"")+bars("return","Cambio acumulado del precio · magnitud absoluta con signo",a=>100*(a.price/d.ref-1)," %");
@@ -739,5 +739,45 @@ export function exhibits943(d,api){
  p("El informe de cada trimestre aporta los datos en su fecha. La última columna enlaza la fecha de la publicación posterior. Para la captación de 2024 se usa la tabla de costes de los 10-Q y 10-K de 2025, disponibles en las fuentes de 9.4. Entre 2021Q4 y 2022Q3 el emisor comunicó 609, 710, 817 y 991 mil suscripciones. Usamos suscriptores y ARPU online de los comparativos posteriores solo para lectura retrospectiva. Las nuevas curvas empiezan en 2022Q4. El ARPU total comparable de 2024Q4 a 2025Q3 y el gasto de adquisición de 2024 son también comparativos posteriores. Las cifras del cuarto trimestre se obtienen del ejercicio menos nueve meses cuando no se divulgan por separado.",
  "Online y total son dólares mensuales por abonado medio. El total incluye compras puntuales. Captación es gasto agregado, no coste por alta. No hay serie comparable de altas brutas, CAC, retención ni bajas. N/D indica falta de dato y N/M un múltiplo sin denominador positivo. El bruto y el resto de flujos LTM suman cuatro trimestres. La capitalización utiliza los títulos conocidos al publicarse las cuentas.")+profitTable+sourceLine([1,2,3]);
  return {market,decision,blocks:Object.fromEntries(Object.entries(blocks).map(([k,body])=>[k,'<div class="m94 decision-body">'+body+'</div>']))};
+}
+
+// MIDAS 9.4.5. Remove one source of information at a time; the chain never takes a target price.
+export function direction945(rows,src=actual943,policy=scenarios943){
+ const run=(s=policy,stress={})=>build943(rows,src,s,stress);
+ const now=run(),mid=run(policy,{historyOff:true}),flat=run(policy,{historyOff:true,allCost:true});
+ const physical=mid.paths[1],sameARPU=12*physical.q4Arpu*physical.annual[3].subs;
+ // The adjusted goal does not drive gross profit in allCost. Keep the four operating cases untouched.
+ const neutral=run({...policy,mandate:[sameARPU,policy.mandate[1]]},{historyOff:true,allCost:true});
+ const cases=[neutral.paths[1],flat.paths[1],physical,now.paths[1],now.paths[3]];
+ const {facts,track,quarter}=now;
+ const counts=[0,1].map(m=>{
+  const compare=(j,op)=>src.annual.filter((a,y)=>op(a[m],...src.guide[4*y+j].slice(m*2,m*2+2))).length;
+  return {above:compare(0,(v,l,h)=>v>h),floor:compare(0,(v,l)=>v>=l),inside:compare(3,(v,l,h)=>v>=l&&v<=h),
+   higher:compare(0,(v,l,h)=>v>(l+h)/2),lower:compare(0,(v,l,h)=>v<(l+h)/2)};
+ });
+ const b=cases[3],z=b.annual[3];
+ const [claims,strike]=rights943[3],options=b.issued-(b.price>strike?claims:0),cashIn=b.paid-(b.price>strike?claims*strike:0);
+ const premium=claims*Math.max(0,b.price-strike);
+ const reference=14.87,years=1853/365.25;
+ const stages=cases.map(p=>({fy:p.rev26,adj:p.adj26,sales:p.annual[3].sales,gross:p.annual[3].gross,ebit:p.annual[3].margin,
+  adjusted:p.annual[3].adjusted,flow:p.flow,fcff:p.economic,raised:p.grossRaised,shares:p.dilution,total:p.titles,
+  multiple:p.multiple,price:p.feasible?p.price:null,cagr:p.feasible?p.cagr:null,five:p.feasible?(p.price/reference)**.2-1:null,
+  entry:p.feasible?p.entry:null,feasible:p.feasible}));
+ const ongoing=b.funds.at(-1);
+ const debt=ongoing.debt,reserve=200,cash=ongoing.end;
+ const interest=-b.roll*.10*(1-.25),unitFlow=b.flow+interest+b.stock;
+ // The contrast reproduces 2.FCF L22:P22. The September LTM inputs come from
+ // TIKR_Calculos!B109, 1.IS!K3 and legacy 4.Valoracion!K4 (now K64).
+ const cashChanges=b.annual.map((year,j)=>{
+  const netInterest=interest*(j===4?1:j===3?8/12:0);
+  return year.flow+year.stock+netInterest-year.expansion+year.sales*177.943/2869.509;
+ });
+ const legacyNet=655.172-cashChanges.reduce((sum,c)=>sum+c,0);
+ const legacyPrice=(unitFlow*b.multiple-legacyNet)/b.shares;
+ const bridge={legacyPrice,legacyNet,cashChanges,flow:b.flow,unitFlow,interest,stock:b.stock,debt,reserve,cash,net:b.net,options,cashIn,claims,strike,premium,titles:b.shares,
+  final:(b.flow*b.multiple-b.net+cashIn-premium)/(b.shares+options)};
+ check943(Math.abs(bridge.final-b.price)<1e-8&&Math.abs(z.adjusted-facts.central)<1e-6&&Math.abs(cases[0].annual[3].sales-sameARPU)<1e-6,"Descuadre entre operativo y capital");
+ check943(cases.every(p=>p.rate===b.rate&&p.g===b.g&&Math.abs(p.annual[3].subs-z.subs)<1e-7),"Cambio de riesgo o volumen en el contraste");
+ return {counts,track,quarter,facts,stages,bridge,reference,years};
 }
 

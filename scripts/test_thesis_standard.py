@@ -47,6 +47,21 @@ class ThesisEvidenceContractTests(unittest.TestCase):
         self.report["section_layout"] = framework["sections"][1:]
         self.quality = {
             "framework_coverage": {
+                "direction_review": {
+                    "sources": dict.fromkeys(["initial","latest","outturn","strategy","scope"],"S"),
+                    "verdict": {k: {"finding":"neutral","evidence":"S","effect":"Maintain volume"}
+                                for k in ("annual","long_term","bias","current","both_sides","reservations","decision")},
+                    "last_in_66": True, "reference":10,"years":5,"order":"volume then cost",
+                    "counterfactual":"constant expense","bridge":"claims","constants":"rates","reputation_premium":0,
+                    "path":[dict(kind=kind, driver="volume",reason="contract",sales=50,gross=.4,ebit=.1,
+                                 flow=5,raised=0,shares=0,total=5,multiple=p,price=p,cagr=(p/10)**.2-1,
+                                 entry=p/1.15**5,feasible=True) for kind,p in (("control",9),("base",10))],
+                    "probes":dict(empty_method=True,missing=True,nonpositive=True,history=True,funding=True,
+                                  eligibility=True,dilution=True,restore=True,sales=[9,11],margin=[9,11],cost=[11,9],rate=[11,9]),
+                    "native":dict(mime="application/vnd.google-apps.spreadsheet",locale="es_ES",recalc="ON_CHANGE",
+                                  errors=0,missing=0,cells=120,conditional=1,protectedRanges=1,series=[[2] for _ in range(7)],
+                                  ownerOnly=True,native=True,denied=True,master_copy=True,receipt="a"*64,destination="b"*64),
+                    "parity":dict.fromkeys(["model","sheets","web","pdf","tracking"],10)},
                 "plan_review": {**{k:"research/review-evidence.md" for k in ("history","scope","cause","countercase","delivery")},
                     "eligible":True,"goals":[{"id":"S","source":"S","period":"2030","unit":"M","target":50,"base":49,
                      "movements":[{"id":"S1","amount":-1,"support":"mix","challenge":"productivity","review":"volume","formula":"volume * unit cost"}],
@@ -192,6 +207,27 @@ class ThesisEvidenceContractTests(unittest.TestCase):
         self.assertEqual(extract_numeric_tokens("14.8700, 1.5372492262158297 y 500.4215666"), ["14.8700", "1.5372492262158297", "500.4215666"])
 
 
+
+    def test_direction_gates_reject_independent_failures(self):
+        scope=self.quality["framework_coverage"]
+        reference=scope["direction_review"]
+        for gate,edit in (("G01",lambda d:d["sources"].pop("latest")),
+                          ("G02",lambda d:d.update(last_in_66=False)),
+                          ("G02",lambda d:d["verdict"]["annual"].pop("effect")),
+                          ("G03",lambda d:d.update(reputation_premium=.1)),
+                          ("G03",lambda d:d["path"][1].update(cagr=.3)),
+                          ("G04",lambda d:d["path"][0].update(feasible=False)),
+                          ("G04",lambda d:d["probes"].update(dilution=False)),
+                          ("G04",lambda d:d["probes"].update(margin=[9,10])),
+                          ("G05",lambda d:d["native"].update(mime="application/vnd.ms-excel")),
+                          ("G05",lambda d:d["native"].update(denied=False)),
+                          ("G05",lambda d:d["native"].update(restore=False,errors=1)),
+                          ("G05",lambda d:d["parity"].update(pdf=10.02))):
+            with self.subTest(gate=gate):
+                scope["direction_review"]=copy.deepcopy(reference)
+                edit(scope["direction_review"])
+                self.assert_rejected(gate+":")
+        scope["direction_review"]=reference
 
     def test_plan_rejects_unreconciled_difference(self):
         self.quality["framework_coverage"]["plan_review"]["goals"][0]["base"]+=1

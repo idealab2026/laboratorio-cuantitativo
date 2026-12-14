@@ -212,6 +212,24 @@
  .m94 .m94-scroll :is(#gross_evidence,#goal_landing,#cost_path,#plan_refutation,#last_edition944){break-inside:avoid-page!important}
 }
 
+@media print {
+ .m94-appendix .hs details {display:block; break-inside:auto; margin:4mm 0}
+ .m94-appendix .hs summary {font-weight:700; color:#163957;break-after:avoid}
+ .m94-appendix .hs ul {display:block;columns:2;column-gap:7mm;padding:0;list-style:none;margin:1mm 0}
+ .m94-appendix .hs li {break-inside:avoid;margin:0 0 1.8mm;line-height:1.28;font-size:8pt}
+ .m94-appendix .hs li span {font-weight:700;margin-right:1.3mm;color:#76561b}
+ .m94-appendix .hs a {overflow-wrap:anywhere}
+ .m94 .m94-scroll:has(> :is(#table-direction_verdict,#table-direction_effect,#table-official_exit,#table-price_reconciliation)),
+ .m94 .m94-scroll :is(#table-direction_verdict,#table-direction_effect,#table-official_exit,#table-price_reconciliation){
+  page-break-inside:avoid!important;break-inside:avoid-page!important
+ }
+ .m94 .m94-scroll #table-direction_effect thead th{hyphens:none;white-space:nowrap!important}
+ #table-direction_verdict th,#table-direction_verdict td,#table-price_reconciliation th,#table-price_reconciliation td {white-space:normal;overflow-wrap:normal;word-break:normal;text-align:left}
+ #table-direction_verdict :is(td,th):first-child {width:15%}
+ #table-direction_verdict :is(td,th):nth-child(2) {width:21%}
+ #table-price_reconciliation :is(td,th):last-child {width:43%}
+}
+
 /* Screen only · touch navigation */
 @media screen{
  .thesis-report :is(#cash-94,#report-documents){scroll-margin-block-start:155px}
@@ -226,3 +244,16 @@
  #report-documents summary{overflow-wrap:anywhere}
 }
 @media screen and (max-width:760px){body.mr-ready #cash-94{scroll-margin-block-start:118px}}
+
+/* The attribution has five complete rows and no timeline to pan. */
+@media screen {
+ #direction_path .m94-scroll{direction:ltr}
+ #direction_path svg{display:block;min-width:0!important;max-width:100%;height:auto}
+ :is(#table-direction_effect,#table-official_exit,#table-price_reconciliation,#table-direction_verdict){scroll-margin-top:72px}
+ #table-direction_effect thead th,#table-official_exit thead th{white-space:nowrap;hyphens:none}
+ #table-direction_verdict :is(td,th):not(:first-child){min-width:15em}
+}
+@media screen and (max-width:540px){
+ #direction_path{padding-inline:.4rem}
+ #direction_path text{font-size:22.5px}
+}
