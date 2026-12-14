@@ -1945,6 +1945,272 @@ function paintTradingRoom(){
    button.dataset.value===focus.dataset.value)?.focus({preventScroll:true});
 }
 
+// Header filters are a presentation layer over the two verified registers.
+// Exact displayed values define the facets; underlying journals stay unchanged.
+// Independent view state survives automatic refreshes and navigation.
+const registerViews={
+ today:{filters:new Map(),sort:null,binding:null},
+ operations:{filters:new Map(),sort:{index:1,descending:false},binding:null}
+};
+const registerColumns={
+ today:["text","text","time","text","number","text","text","number","number","number","number","text"],
+ operations:["text","date","text","number","text","text","number","number","number","number","number","text"]
+};
+const registerCollator=new Intl.Collator("es",{numeric:true,sensitivity:"base"});
+let registerPopup=null;
+function registerCellValue(value){
+ return String(value??"").replace(/\s+/g," ").trim()||"—";
+}
+function registerSortValue(value,type){
+ const v=registerCellValue(value);
+ if(v==="—"||v==="N/D")return {missing:true};
+ if(type==="number"){
+  const m=v.match(/^([+\-−]?\d[\d.]*(?:,\d+)?)(?:\s*(USD|EUR|%))?\*?$/);
+  if(!m)return {missing:true};
+  const n=Number(m[1].replaceAll(".","").replace(",",".").replace("−","-"));
+  return Number.isFinite(n)?{number:n,unit:m[2]||""}:{missing:true};
+ }
+ if(type==="time"){
+  const m=v.match(/^(\d{1,2}):(\d{2})(?:\s*\(\+1\))?$/);
+  if(m)return {number:Number(m[1])*60+Number(m[2])+(v.includes("(+1)")?1440:0),unit:""};
+ }
+ return {text:v};
+}
+function registerCompare(a,b,type,descending=false){
+ const x=registerSortValue(a,type),y=registerSortValue(b,type);
+ if(x.missing||y.missing)return x.missing===y.missing?0:x.missing?1:-1;
+ // Currency is not converted or treated as a comparable monetary amount.
+ // Group by displayed unit, then sort numeric values inside each unit.
+ if(x.number!==undefined&&y.number!==undefined){
+  const u=registerCollator.compare(x.unit,y.unit);
+  return u||((descending?-1:1)*(x.number-y.number));
+ }
+ const n=registerCollator.compare(x.text??String(a),y.text??String(b));
+ return descending?-n:n;
+}
+function registerMatches(values,filters,except=-1){
+ for(const [index,allowed] of filters)if(index!==except&&!allowed.has(values[index]))return false;
+ return true;
+}
+function registerFacet(rows,filters,index){
+ const counts=new Map();
+ for(const row of rows)if(registerMatches(row.values,filters,index)){
+  const value=row.values[index];
+  counts.set(value,(counts.get(value)||0)+1);
+ }
+ // Keep active values accessible even when another filter or a new live
+ // snapshot removes all their matching rows.
+ for(const value of filters.get(index)||[])if(!counts.has(value))counts.set(value,0);
+ return counts;
+}
+function registerElement(tag,cls,text){
+ const node=document.createElement(tag);
+ if(cls)node.className=cls;
+ if(text!==undefined)node.textContent=text;
+ return node;
+}
+function registerButton(label,cls,fn){
+ const b=registerElement("button",cls,label);b.type="button";b.addEventListener("click",fn);return b;
+}
+function closeRegisterPopup(restore=false){
+ if(!registerPopup)return;
+ const p=registerPopup;registerPopup=null;
+ p.anchor?.setAttribute("aria-expanded","false");
+ p.root.remove();
+ if(restore&&p.anchor?.isConnected)p.anchor.focus({preventScroll:true});
+}
+function placeRegisterPopup(){
+ const p=registerPopup;
+ if(!p)return;
+ if(!p.anchor?.isConnected){closeRegisterPopup();return;}
+ const rect=p.anchor.getBoundingClientRect(),width=Math.min(340,window.innerWidth-16);
+ p.root.style.width=width+"px";
+ p.root.style.left=Math.max(8,Math.min(rect.right-width,window.innerWidth-width-8))+"px";
+ const height=p.root.offsetHeight;
+ const top=rect.bottom+5+height<=window.innerHeight-8?rect.bottom+5:
+  Math.max(8,Math.min(rect.top-height-5,window.innerHeight-height-8));
+ p.root.style.top=top+"px";
+}
+function registerUpdate(binding,reorder=false){
+ const {view,table,rows,kind}=binding,sort=view.sort;
+ if(reorder){
+  const ordered=[...rows];
+  if(sort)ordered.sort((a,b)=>registerCompare(a.values[sort.index],b.values[sort.index],
+    registerColumns[kind][sort.index],sort.descending)||a.ordinal-b.ordinal);
+  const fragment=document.createDocumentFragment();
+  for(const row of ordered)fragment.append(row.node);
+  table.tBodies[0].append(fragment);
+ }
+ let visible=0;
+ for(const row of rows){
+  const show=registerMatches(row.values,view.filters);
+  row.node.hidden=!show;if(show)visible++;
+ }
+ binding.counter.textContent=new Intl.NumberFormat("es-ES").format(visible)+" de "+
+  new Intl.NumberFormat("es-ES").format(rows.length)+" registros";
+ binding.reset.disabled=!view.filters.size;
+ for(const [index,head] of binding.headers.entries()){
+  const active=view.filters.has(index),sorted=sort?.index===index;
+  head.filter.classList.toggle("is-filtered",active);
+  head.filter.setAttribute("aria-label",(active?"Filtro activo: ":"Filtrar ")+head.label);
+  head.filter.title=(active?"Filtro activo: ":"Filtrar ")+head.label;
+  head.th.setAttribute("aria-sort",sorted?(sort.descending?"descending":"ascending"):"none");
+  head.sortMark.textContent=sorted?(sort.descending?"↓":"↑"):"";
+ }
+}
+function registerSetSort(binding,index,descending){
+ binding.view.sort={index,descending};
+ registerUpdate(binding,true);
+}
+function registerPopupValues(p){
+ const binding=p.binding,view=binding.view;
+ const values=registerFacet(binding.rows,view.filters,p.index);
+ if(p.draft)for(const value of p.draft)if(!values.has(value))values.set(value,0);
+ const type=registerColumns[binding.kind][p.index];
+ return [...values].sort((a,b)=>registerCompare(a[0],b[0],type));
+}
+function registerPaintOptions(p){
+ if(registerPopup!==p)return;
+ const query=p.search.value.trim().toLocaleLowerCase("es");
+ const all=registerPopupValues(p);
+ const options=all.filter(([value])=>value.toLocaleLowerCase("es").includes(query));
+ p.matches=options.map(([value])=>value);
+ p.list.replaceChildren();
+ const fragment=document.createDocumentFragment();
+ for(const [value,count] of options.slice(0,p.limit)){
+  const line=registerElement("label","register-filter-option");
+  const check=registerElement("input");check.type="checkbox";
+  check.checked=p.draft===null||p.draft.has(value);
+  check.addEventListener("change",()=>{
+   if(p.draft===null)p.draft=new Set(all.map(([v])=>v));
+   if(check.checked)p.draft.add(value);else p.draft.delete(value);
+   registerPopupSelection(p);
+  });
+  const caption=registerElement("span","",value);caption.title=value;
+  line.append(check,caption,registerElement("small","",String(count)));fragment.append(line);
+ }
+ p.list.append(fragment);
+ if(!options.length)p.list.append(registerElement("p","register-filter-empty","Sin valores que coincidan."));
+ p.more.hidden=options.length<=p.limit;
+ p.more.textContent="Mostrar más ("+Math.max(0,options.length-p.limit)+")";
+ p.count.textContent=options.length+" valores"+(query?" encontrados":" disponibles");
+ registerPopupSelection(p);
+ placeRegisterPopup();
+}
+function registerPopupSelection(p){
+ p.selection.textContent=p.draft===null?"Todos los valores (incluidas nuevas filas)":p.draft.size+" valores seleccionados";
+}
+function openRegisterPopup(binding,index){
+ const current=registerPopup;
+ if(current?.kind===binding.kind&&current.index===index){closeRegisterPopup(true);return;}
+ closeRegisterPopup();
+ const head=binding.headers[index],root=registerElement("div","register-filter-popup");
+ root.setAttribute("role","dialog");root.setAttribute("aria-label","Ordenar y filtrar "+head.label);
+ const title=registerElement("div","register-filter-title",head.label);
+ const close=registerButton("×","register-filter-close",()=>closeRegisterPopup(true));
+ close.setAttribute("aria-label","Cerrar filtro");title.append(close);root.append(title);
+ const p={kind:binding.kind,index,binding,anchor:head.filter,root,
+  draft:binding.view.filters.has(index)?new Set(binding.view.filters.get(index)):null,limit:160};
+ registerPopup=p;
+ const sort=registerElement("div","register-filter-actions");
+ sort.append(registerButton("↑ Ascendente","",()=>{registerSetSort(p.binding,index,false);closeRegisterPopup(true);}),
+  registerButton("↓ Descendente","",()=>{registerSetSort(p.binding,index,true);closeRegisterPopup(true);}));
+ root.append(sort);
+ p.search=registerElement("input","register-filter-search");p.search.type="search";
+ p.search.placeholder="Buscar valores…";p.search.setAttribute("aria-label","Buscar valores de "+head.label);
+ p.search.addEventListener("input",()=>{p.limit=160;registerPaintOptions(p);});root.append(p.search);
+ const choose=registerElement("div","register-filter-actions");
+ choose.append(registerButton("Todos","",()=>{p.draft=null;registerPaintOptions(p);}),
+  registerButton("Ninguno","",()=>{p.draft=new Set();registerPaintOptions(p);}),
+  registerButton("Seleccionar visibles","",()=>{
+   if(p.draft!==null)for(const value of p.matches)p.draft.add(value);
+   registerPaintOptions(p);
+  }),registerButton("Quitar visibles","",()=>{
+   if(p.draft===null)p.draft=new Set(registerPopupValues(p).map(([v])=>v));
+   for(const value of p.matches)p.draft.delete(value);
+   registerPaintOptions(p);
+  }));
+ root.append(choose);
+ p.count=registerElement("small","register-filter-caption");
+ p.list=registerElement("div","register-filter-values");
+ p.more=registerButton("Mostrar más","register-filter-more",()=>{p.limit+=160;registerPaintOptions(p);});
+ p.selection=registerElement("small","register-filter-caption");
+ root.append(p.count,p.list,p.more,p.selection);
+ const footer=registerElement("div","register-filter-actions register-filter-footer");
+ footer.append(registerButton("Borrar filtro","",()=>{
+  p.binding.view.filters.delete(index);registerUpdate(p.binding);closeRegisterPopup(true);
+ }),registerButton("Aplicar","register-filter-apply",()=>{
+  if(p.draft===null)p.binding.view.filters.delete(index);
+  else p.binding.view.filters.set(index,new Set(p.draft));
+  registerUpdate(p.binding);closeRegisterPopup(true);
+ }));
+ root.append(footer);document.body.append(root);
+ head.filter.setAttribute("aria-expanded","true");
+ registerPaintOptions(p);
+ p.search.focus({preventScroll:true});
+}
+function mountRegisterTables(){
+ const kind=liveSessionActive()?"today":state.view==="monitoring"&&state.monitoringTab==="operations"?"operations":null;
+ for(const [key,view] of Object.entries(registerViews))if(key!==kind)view.binding=null;
+ const root=kind==="today"?$("monitoring-live-status"):kind==="operations"?$("monitoring-trade-table"):null;
+ const table=root?.querySelector("table.session-flat-table");
+ if(!kind||!table||!table.tBodies.length){
+  if(registerPopup)closeRegisterPopup();
+  if(kind)registerViews[kind].binding=null;
+  return;
+ }
+ const view=registerViews[kind];
+ if(view.binding?.table===table)return;
+ const headers=[...table.tHead.rows[0].cells];
+ if(headers.length!==registerColumns[kind].length)return;
+ const rows=[...table.tBodies[0].rows].map((node,ordinal)=>({
+  node,ordinal,values:[...node.cells].map(cell=>registerCellValue(cell.textContent))
+ }));
+ const bar=registerElement("div","register-filter-bar");
+ const counter=registerElement("span","register-filter-count");
+ counter.setAttribute("role","status");counter.setAttribute("aria-live","polite");
+ const binding={kind,view,table,rows,headers:[],counter,reset:null};
+ const reset=registerButton("Limpiar filtros","register-filter-reset",()=>{
+  view.filters.clear();closeRegisterPopup();
+  if(kind==="operations"&&state.monitoringStrategy){state.monitoringStrategy="";render();return;}
+  registerUpdate(binding);
+ });
+ binding.reset=reset;
+ bar.append(counter,reset);table.parentElement.before(bar);
+ for(const [index,th] of headers.entries()){
+  const label=registerCellValue(th.querySelector("button")?.textContent||th.textContent).replace(/\s*[↑↓↕]$/,"");
+  const group=registerElement("div","register-filter-header");
+  const sort=registerButton(label,"register-column-sort",()=>{
+   const old=view.sort;
+   registerSetSort(binding,index,old?.index===index?!old.descending:false);
+  });
+  sort.title="Ordenar por "+label;
+  const sortMark=registerElement("span","register-sort-mark");sort.append(sortMark);
+  const filter=registerButton("▾","register-column-filter",()=>openRegisterPopup(binding,index));
+  filter.setAttribute("aria-haspopup","dialog");filter.setAttribute("aria-expanded","false");
+  group.append(sort,filter);th.replaceChildren(group);
+  binding.headers.push({th,label,sortMark,filter});
+ }
+ view.binding=binding;
+ registerUpdate(binding,Boolean(view.sort));
+ if(registerPopup){
+  if(registerPopup.kind!==kind){closeRegisterPopup();return;}
+  registerPopup.binding=binding;registerPopup.anchor=binding.headers[registerPopup.index].filter;
+  registerPopup.anchor.setAttribute("aria-expanded","true");registerPaintOptions(registerPopup);
+ }
+}
+function installRegisterInteraction(){
+ document.addEventListener("pointerdown",e=>{
+  if(registerPopup&&!registerPopup.root.contains(e.target)&&!registerPopup.anchor.contains(e.target)&&
+     !e.target.closest?.(".register-column-filter"))closeRegisterPopup();
+ });
+ document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&registerPopup){e.preventDefault();closeRegisterPopup(true);}
+ });
+ window.addEventListener("resize",placeRegisterPopup,{passive:true});
+ window.addEventListener("scroll",placeRegisterPopup,{passive:true});
+}
+
 function liveSessionHTML(){
  // Verified public lifecycle roster, not the daily workflow denominator.
  const roster=Array.isArray(state.fullRoster?.entries)?
@@ -1960,6 +2226,7 @@ function paintLiveSession(){
  const focused=panel.contains(document.activeElement)?document.activeElement:null;
  const refresh=focused?.dataset.action==="live-session-refresh",href=focused?.closest("a")?.href;
  panel.innerHTML=liveSessionHTML();
+ mountRegisterTables();
  if(refresh)panel.querySelector("[data-action='live-session-refresh']")?.focus({preventScroll:true});
  else if(href)[...panel.querySelectorAll("a")].find(link=>link.href===href)?.focus({preventScroll:true});
 }
@@ -2956,12 +3223,13 @@ function render(){
  document.body.classList.toggle("midas-history-mode",state.view==="monitoring"&&["operations","daily"].includes(state.monitoringTab));
  const pages={competition,algorithm:algorithmFiche,synthetic:syntheticCompetition,algorithms,theses,thesis:thesisView,monitoring:tradingRoom,ported,full,method:methodology,glossary,trading:tradingRoom};
  document.querySelectorAll(".product-tabs [data-view]").forEach(b=>{const active=b.dataset.view===state.view||(state.view==="monitoring"&&b.dataset.view==="trading")||(state.view==="algorithm"&&b.dataset.view==="competition")||(state.view==="thesis"&&b.dataset.view==="theses");b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));});
- if(home||!state.data)return;
+ if(home||!state.data){closeRegisterPopup();return;}
  // Preserve focus on the refresh button or evidence link across full renders.
  const oldLive=liveSessionActive()?$("monitoring-live-status"):null;
  const focusedLive=oldLive?.contains(document.activeElement)?document.activeElement:null;
  const savedLive=focusedLive?{refresh:focusedLive.dataset.action==="live-session-refresh",href:focusedLive.closest("a")?.href}:null;
  $("app").innerHTML=(pages[state.view]||competition)();
+ mountRegisterTables();
  if(state.view==="method"){
   const stopIndex=mountMethodIndex($("app"));
   const stopAlgorithm=mountThesisMethod($("app"));
@@ -3073,6 +3341,7 @@ function selectThesisDocumentTab(tab){
  for(const panel of list.querySelectorAll('[role="tabpanel"]'))panel.hidden=panel.id!==selectedPanel;
 }
 installAuditChartInteraction($("app"));
+installRegisterInteraction();
 $("app").addEventListener("click",e=>{
  const b=e.target.closest("button[data-action]");
  if(!b){

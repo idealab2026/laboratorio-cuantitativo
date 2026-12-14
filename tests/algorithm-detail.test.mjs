@@ -1712,3 +1712,37 @@ test("Unified history operations show chronological individual trades and reconc
  assert.match(css,/\.midas-history-mode main\.shell\{max-width:none/);
  assert.match(css,/\.midas-history-mode \.daily-execution-scroll\{max-height:none;overflow:visible/);
 });
+
+test("Both flat registers support faceted exact-value filters, typed sorting and independent persistent state",async()=>{
+ const {runInNewContext}=await import("node:vm");
+ const src=readFileSync(new URL("../src/site.mjs",import.meta.url),"utf8");
+ const segment=src.slice(src.indexOf("// Header filters are a presentation layer"),src.indexOf("function liveSessionHTML(){"));
+ const ctx={Intl};
+ runInNewContext(segment+";this.api={registerViews,registerColumns,registerCellValue,registerCompare,registerMatches,registerFacet};",ctx);
+ const {registerViews,registerColumns,registerCellValue,registerCompare,registerMatches,registerFacet}=ctx.api;
+ assert.equal(registerColumns.today.length,12);
+ assert.equal(registerColumns.operations.length,12);
+ assert.notEqual(registerViews.today.filters,registerViews.operations.filters);
+ assert.equal(registerViews.operations.sort.index,1);
+ assert.equal(registerCellValue("  ABC  \n test "),"ABC test");
+ assert.ok(registerCompare("1.234,56 USD","9,8 USD","number")>0);
+ assert.ok(registerCompare("-12,1 %","+3,2 %*","number")<0);
+ assert.ok(registerCompare("100 EUR","1 USD","number",true)<0);
+ assert.ok(registerCompare("N/D","1,5 %","number",true)>0);
+ assert.ok(registerCompare("00:15 (+1)","23:55","time")>0);
+ assert.ok(registerCompare("2026-02-01","2026-11-01","date")<0);
+ const filters=new Map([[0,new Set(["Compra"])],[1,new Set(["AAA"])]]);
+ const rows=[{values:["Compra","AAA"]},{values:["Venta","AAA"]},{values:["Compra","BBB"]}];
+ assert.deepEqual(rows.map(r=>registerMatches(r.values,filters)),[true,false,false]);
+ assert.deepEqual([...registerFacet(rows,filters,0)],[["Compra",1],["Venta",1]]);
+ assert.deepEqual([...registerFacet(rows,filters,1)],[["AAA",1],["BBB",1]]);
+ filters.set(1,new Set(["FUTURO"]));
+ assert.equal(registerFacet(rows,filters,1).get("FUTURO"),0);
+ assert.match(src,/panel\.innerHTML=liveSessionHTML\(\);\s*mountRegisterTables\(\)/);
+ assert.match(src,/\$\("app"\)\.innerHTML=\(pages\[state\.view\]\|\|competition\)\(\);\s*mountRegisterTables\(\)/);
+ assert.match(src,/if\(registerPopup\.kind!==kind\)/);
+ assert.match(src,/registerPopup\.binding=binding;registerPopup\.anchor=/);
+ const css=readFileSync(new URL("../styles.css",import.meta.url),"utf8");
+ assert.match(css,/\.register-filter-popup\{position:fixed/);
+ assert.match(css,/\.session-flat-table tr\[hidden\]\{display:none!important/);
+});

@@ -1761,3 +1761,33 @@ body:has(#app.method-reader) main.shell{max-width:none;padding-inline:clamp(14px
 .midas-history-mode .daily-execution-subtable{max-height:none;overflow:visible}
 .midas-history-mode .daily-execution-subtable th,.midas-history-mode .daily-execution-subtable td{padding:3px 5px;line-height:1.2}
 @media(max-width:650px){.midas-history-mode .daily-execution-table>thead th{top:58px}}
+
+/* Excel-style column menus: both flat trade registers share one interaction. */
+.register-filter-bar{display:flex;align-items:center;gap:10px;margin:2px 0 4px;color:#526980;font:600 .68rem/1.2 system-ui,sans-serif}
+.register-filter-bar button{font:650 .67rem/1.15 system-ui,sans-serif;border:1px solid #d5e0e9;background:#fff;color:#24587e;border-radius:4px;padding:2px 6px;cursor:pointer}
+.register-filter-bar button:disabled{opacity:.5;cursor:default}
+.session-flat-table th .register-filter-header{display:flex;align-items:center;gap:3px;min-width:0}
+.session-flat-table th .register-column-sort{flex:1;min-width:0;width:auto;border:0;background:transparent;color:inherit;font:inherit;padding:0;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:inherit}
+.session-flat-table th .register-sort-mark{color:#17669d;font-weight:800;margin-left:2px}
+.session-flat-table th .register-column-filter{flex:0 0 16px;width:16px;min-width:16px;height:17px;padding:0;border:1px solid #c8d6e0;border-radius:3px;background:#fff;color:#526980;font:800 .75rem/1 system-ui,sans-serif;text-align:center;cursor:pointer}
+.session-flat-table th .register-column-filter.is-filtered,.session-flat-table th .register-column-filter[aria-expanded=true]{background:#17669d;color:white;border-color:#17669d}
+.session-flat-table tr[hidden]{display:none!important}
+.register-filter-popup{position:fixed;z-index:10000;max-height:calc(100vh - 16px);overflow:auto;box-sizing:border-box;background:#fff;color:#173854;border:1px solid #bdcddb;border-radius:7px;box-shadow:0 8px 26px #1738542e;padding:9px;display:flex;flex-direction:column;gap:6px;font:500 .75rem/1.25 system-ui,sans-serif}
+.register-filter-title{display:flex;justify-content:space-between;align-items:center;font-weight:750}
+.register-filter-popup button{font:650 .72rem/1.25 system-ui,sans-serif;color:#24587e;background:#f4f7fa;border:1px solid #d3dfe9;border-radius:4px;padding:4px 7px;cursor:pointer}
+.register-filter-popup button:hover{background:#e5edf5}
+.register-filter-popup button:focus-visible,.register-filter-popup input:focus-visible{outline:2px solid #17669d;outline-offset:1px}
+.register-filter-popup .register-filter-close{font-size:1rem;padding:0 5px}
+.register-filter-actions{display:flex;gap:4px;flex-wrap:wrap}
+.register-filter-search{width:100%;min-width:0;box-sizing:border-box;font:inherit;padding:6px 7px;border:1px solid #bdcddb;border-radius:4px;background:white;color:#173854}
+.register-filter-caption{color:#526980;font-size:.67rem}
+.register-filter-values{overflow:auto;max-height:min(37vh,320px);min-height:44px;border:1px solid #e1e9ef;border-radius:4px}
+.register-filter-option{display:flex;align-items:center;gap:6px;padding:3px 6px;cursor:pointer;min-height:24px}
+.register-filter-option:nth-child(odd){background:#f6f8fa}
+.register-filter-option input{flex:none;margin:0;width:14px;height:14px;accent-color:#17669d}
+.register-filter-option span{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.register-filter-option small{flex:none;color:#63788b;font-variant-numeric:tabular-nums}
+.register-filter-empty{padding:7px;color:#63788b}
+.register-filter-footer{justify-content:flex-end;border-top:1px solid #e1e9ef;padding-top:6px}
+.register-filter-popup .register-filter-apply{background:#17669d;color:white;border-color:#17669d}
+.register-filter-popup [hidden]{display:none!important}
