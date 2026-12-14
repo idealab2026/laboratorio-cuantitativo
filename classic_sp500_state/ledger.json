@@ -385,7 +385,7 @@
       "trades": []
     },
     "bollinger_breakout_20": {
-      "cash": 611.8213095121246,
+      "cash": 14585.764882263584,
       "equity": [
         {
           "date": "2026-10-12",
@@ -1251,6 +1251,18 @@
           "source_commit": "8f0e0d90d850b510eccc1afeff8d524398601363",
           "ticker": "UAL",
           "type": "buy"
+        },
+        {
+          "date": "2026-12-14",
+          "execution": "forward_observed_paper",
+          "idempotency_key": "IL-015:2026-12-14:stop:CMG:classic_forward_v1:CMG",
+          "lock_sha256": "2c9f17d8123b6bbdf33296d42c6a983331eacf4dac3077facb5c29baa599c233",
+          "observed_at_utc": "2026-12-14T17:17:47.740563Z",
+          "quote_at_utc": "2026-12-14T17:17:00Z",
+          "reason": "stop_forward_observed",
+          "source_commit": "8f0e0d90d850b510eccc1afeff8d524398601363",
+          "ticker": "CMG",
+          "type": "sell"
         }
       ],
       "forward_executions": {
@@ -1423,6 +1435,18 @@
           "recorded_at_utc": "2026-12-14T14:34:31.861313Z",
           "session": "2026-12-14",
           "source_commit": "8f0e0d90d850b510eccc1afeff8d524398601363"
+        },
+        "IL-015:2026-12-14:stop:CMG:classic_forward_v1": {
+          "fill_tickers": [
+            "CMG"
+          ],
+          "fills_count": 1,
+          "lock_sha256": "2c9f17d8123b6bbdf33296d42c6a983331eacf4dac3077facb5c29baa599c233",
+          "mode": "forward_observed_paper",
+          "quotes_sha256": "7f80bb03e8bc1639e50f1051fe74798b4d32bf7d8635cee75daeb5ff4aceb47f",
+          "recorded_at_utc": "2026-12-14T17:17:53.779623Z",
+          "session": "2026-12-14",
+          "source_commit": "8f0e0d90d850b510eccc1afeff8d524398601363"
         }
       },
       "nav": 100764.68758317646,
@@ -1440,15 +1464,6 @@
           "shares": 47.052413,
           "stop": 231.95592,
           "target": 289.94489999999996
-        },
-        "CMG": {
-          "cost": 15237.596080017962,
-          "dividends": 0.0,
-          "entry_date": "2026-12-10",
-          "entry_price": 40.12004847335815,
-          "shares": 379.420621,
-          "stop": 36.9104445954895,
-          "target": 46.13805574436187
         },
         "META": {
           "cost": 15005.582053054615,
@@ -1860,6 +1875,22 @@
           "reason": "signal_next_open",
           "source_commit": "8f0e0d90d850b510eccc1afeff8d524398601363",
           "ticker": "GPC"
+        },
+        {
+          "dividends": 0.0,
+          "entry_cost": 15237.596080017962,
+          "entry_date": "2026-12-10",
+          "execution": "forward_observed_paper",
+          "exit_date": "2026-12-14",
+          "idempotency_key": "IL-015:2026-12-14:stop:CMG:classic_forward_v1:CMG",
+          "lock_sha256": "2c9f17d8123b6bbdf33296d42c6a983331eacf4dac3077facb5c29baa599c233",
+          "net_pnl": -1263.6525072665027,
+          "observed_at_utc": "2026-12-14T17:17:47.740563Z",
+          "proceeds": 13973.94357275146,
+          "quote_at_utc": "2026-12-14T17:17:00Z",
+          "reason": "stop_forward_observed",
+          "source_commit": "8f0e0d90d850b510eccc1afeff8d524398601363",
+          "ticker": "CMG"
         }
       ]
     },

@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-14T17:02:21.010615Z",
+  "checked_at_utc": "2026-12-14T17:17:53.779623Z",
   "gs_lanes": {
     "GS-01": {
       "fills": 12,
@@ -35,15 +35,14 @@
   "quote_budget": {
     "hard_symbol_limit": 250,
     "missing_symbols": [
-      "ERIE",
-      "ESS",
-      "MKTX"
+      "BG",
+      "ERIE"
     ],
-    "observed_symbols": 47,
+    "observed_symbols": 48,
     "omitted_algorithm_lanes": {},
     "requested_symbols": 50
   },
-  "run_id": 49342093278,
+  "run_id": 49345527403,
   "schema": "midas.operational_clock.v1",
   "session": "2026-12-14",
   "settlement": "native_forward_010_through_027_037_through_044",
@@ -168,22 +167,27 @@
           "quantity": 132.196054,
           "side": "buy",
           "ticker": "UAL"
+        },
+        {
+          "fee": 13.987931504255716,
+          "observed_at_utc": "2026-12-14T17:17:47.740563Z",
+          "price": 36.86655582237244,
+          "quantity": 379.420621,
+          "side": "sell",
+          "ticker": "CMG"
         }
       ],
-      "fills_count": 4,
+      "fills_count": 5,
       "holdings_count": 4,
       "native_marker": {
         "fill_tickers": [
-          "GPC",
-          "META",
-          "TDG",
-          "UAL"
+          "CMG"
         ],
-        "fills_count": 4,
+        "fills_count": 1,
         "lock_sha256": "2c9f17d8123b6bbdf33296d42c6a983331eacf4dac3077facb5c29baa599c233",
         "mode": "forward_observed_paper",
-        "quotes_sha256": "7d359f82bc4ae4eb98a7bfa4e4ae684f8e9beab7da992d4c1567e0ed3dfc7051",
-        "recorded_at_utc": "2026-12-14T14:34:31.861313Z",
+        "quotes_sha256": "7f80bb03e8bc1639e50f1051fe74798b4d32bf7d8635cee75daeb5ff4aceb47f",
+        "recorded_at_utc": "2026-12-14T17:17:53.779623Z",
         "session": "2026-12-14",
         "source_commit": "8f0e0d90d850b510eccc1afeff8d524398601363"
       },
@@ -192,9 +196,14 @@
           "fills_count": 4,
           "key": "IL-015:2026-12-14:open:classic_forward_v1",
           "recorded_at_utc": "2026-12-14T14:34:31.861313Z"
+        },
+        {
+          "fills_count": 1,
+          "key": "IL-015:2026-12-14:stop:CMG:classic_forward_v1",
+          "recorded_at_utc": "2026-12-14T17:17:53.779623Z"
         }
       ],
-      "native_settlement": "already_settled",
+      "native_settlement": "settled_native_paper",
       "observed": 4,
       "opening_quote_isolation": {
         "checked_at_utc": "2026-12-14T14:34:31.861313Z",
