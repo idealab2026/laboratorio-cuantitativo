@@ -132,6 +132,11 @@ def verify_provisional(doc,records,canonical):
     for item in doc["reports"]:
         ticker=item.get("ticker",""); row=rows.get(ticker); source=item.get("source_text")
         fields=("bearTarget","baseTarget","bullTarget","bearCagr","baseCagr","bullCagr","priceFor15")
+        if item.get("format") == "epigraph_progress_v1":
+            from audit_thesis_standard import validate_epigraph_progress
+            if not row or ticker in canonical or ticker in result: raise ValueError("Unsafe progressive identity")
+            result[ticker]=validate_epigraph_progress(item,row)
+            continue
         if not row or ticker in canonical or ticker in result or item.get("publication_gate")!="pending" or item.get("gate_status")!="2/5" or "PROVISIONAL" not in row.get("thesisStatus","") or any(row.get(k) is not None for k in fields) or not isinstance(source,str) or not 500<=len(source)<=20000 or BAD_SOURCE.search(json.dumps(item)):
             raise ValueError("Unsafe provisional report: "+ticker)
         result[ticker]=item
@@ -1206,6 +1211,9 @@ def main():
         if len(records)!=1: raise ValueError("Missing or duplicate thesis for requested proof")
     for record in records:
         ticker = record["ticker"]
+        if (reports.get(ticker) or {}).get("format") == "epigraph_progress_v1":
+            if opt.only: raise ValueError("Web-only research: final PDF not authorized")
+            continue
         if ticker == "HIMS" and not opt.historical_hims_preview:
             # HIMS has a separately sealed master, newer than the catalogue snapshot.
             from audit_hims_complete_release import EDITION, verify_pestel

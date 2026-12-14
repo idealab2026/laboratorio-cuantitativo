@@ -70,6 +70,59 @@ def load_thesis_framework() -> dict[str, Any]:
     return framework
 
 
+
+# Web-only installments authorized by the owner; never count these as certified.
+PROGRESS_FORMAT = "epigraph_progress_v1"
+PROGRESS_SOURCE_HOSTS = set(["www.sec.gov","rocketlabcorp.com","investors.rocketlabcorp.com","sia.org","www.brycetech.com","nova.space","www.weforum.org","www.sda.mil","www.ssc.spaceforce.mil","new.spacex.com","fireflyspace.com","mda.space","ir.spacex.com","ir.rdw.com","investor.iridium.com","docs.fcc.gov","www.kratosdefense.com","www.roic.ai"])
+PROGRESS_UNSAFE = re.compile(r"https?://|[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}|file://|/Users/|/mnt/data/|\bpersonal_[a-z0-9_]+|github_pat_|ghp_|refresh_token|private_key|[<>]", re.I)
+
+def validate_epigraph_progress(item, row):
+    """Match the browser's distinct provisional schema. No private links or final values."""
+    from datetime import date
+    from urllib.parse import urlsplit
+    def exact(obj, keys):
+        return isinstance(obj, dict) and set(obj) == set(keys)
+    def clean(value, maximum, minimum=1):
+        return isinstance(value, str) and minimum <= len(value.strip()) and len(value) <= maximum and not PROGRESS_UNSAFE.search(value)
+    def require(ok):
+        if not ok:
+            raise ValueError("Unsafe web-only epigraph report")
+    require(exact(item, ("ticker","format","publication_gate","gate_status","document_date","epigraphs","evidence_sources")))
+    require(isinstance(row, dict) and row.get("ticker") == item["ticker"] and item["format"] == PROGRESS_FORMAT and item["publication_gate"] == "pending")
+    require(isinstance(item["gate_status"], str) and bool(re.fullmatch(r"[0-4]/5", item["gate_status"])))
+    require(isinstance(item["document_date"], str) and bool(re.fullmatch(r"\d{4}-\d{2}-\d{2}", item["document_date"])))
+    require(date.fromisoformat(item["document_date"]).isoformat() == item["document_date"])
+    fields = ("bearTarget","baseTarget","bullTarget","bearCagr","baseCagr","bullCagr","priceFor15","extraordinaryTarget","extraordinaryCagr")
+    require("PROVISIONAL" in row.get("thesisStatus", "") and row.get("valuationStatus") == "PENDIENTE" and all(row.get(k) is None for k in fields))
+    require(isinstance(item["evidence_sources"], list) and 1 <= len(item["evidence_sources"]) <= 150)
+    ids = set()
+    for source in item["evidence_sources"]:
+        require(exact(source, ("id","title","url","locator")))
+        sid = source["id"]
+        require(isinstance(sid, str) and bool(re.fullmatch(r"[A-Z][A-Z0-9-]{0,23}", sid)) and sid not in ids)
+        require(clean(source["title"], 200) and clean(source["locator"], 900))
+        require(isinstance(source["url"], str) and bool(re.fullmatch(r"https://[a-z0-9.-]+/[A-Za-z0-9._~/-]+", source["url"])))
+        url = urlsplit(source["url"])
+        require(url.hostname in PROGRESS_SOURCE_HOSTS and not (url.username or url.password or url.port or url.query or url.fragment))
+        ids.add(sid)
+    framework = load_thesis_framework()
+    numbers = {f"{i}.{j}" for i, (section, _) in enumerate(framework["sections"], 1) for j in range(1, len(framework["subsections"][section])+1)}
+    numbers.update(f"9.4.{k}" for k in range(1,8))
+    require(isinstance(item["epigraphs"], list) and 1 <= len(item["epigraphs"]) <= len(numbers) and len(json.dumps(item,ensure_ascii=False,separators=(",",":"))) <= 600000)
+    seen = set()
+    for e in item["epigraphs"]:
+        require(exact(e, ("id","status","body","refs","tables")))
+        require(isinstance(e["id"], str) and e["id"] in numbers and e["id"] not in seen and e["status"] in ("developed","in_progress") and clean(e["body"],12000,60))
+        require(isinstance(e["refs"], list) and bool(e["refs"]) and all(isinstance(s,str) and s in ids for s in e["refs"]) and len(set(e["refs"])) == len(e["refs"]))
+        require(isinstance(e["tables"],list) and len(e["tables"]) <= 6)
+        seen.add(e["id"])
+        for t in e["tables"]:
+            require(exact(t, ("title","columns","rows")) and clean(t["title"],200))
+            require(isinstance(t["columns"],list) and 2 <= len(t["columns"]) <= 12 and all(clean(v,180) for v in t["columns"]))
+            require(isinstance(t["rows"],list) and 1 <= len(t["rows"]) <= 80 and all(isinstance(values,list) and len(values)==len(t["columns"]) and all(clean(v,1000) for v in values) for values in t["rows"]))
+    return item
+
+
 def sha256_bytes(value: bytes) -> str:
     return hashlib.sha256(value).hexdigest()
 

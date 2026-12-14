@@ -2565,11 +2565,104 @@ export function verifyFullReports(doc,allowed,reviewedHimsEdition=null){
  }
  return out;
 }
+
+/* Owner-authorized web-only research installments. No promotion to a completed
+   report, no publication of headline targets, no private draft or PDF export. */
+const EPIGRAPH_PROGRESS_FORMAT="epigraph_progress_v1";
+const PROGRESS_SOURCE_HOSTS=new Set(["www.sec.gov","rocketlabcorp.com","investors.rocketlabcorp.com","sia.org","www.brycetech.com","nova.space","www.weforum.org","www.sda.mil","www.ssc.spaceforce.mil","new.spacex.com","fireflyspace.com","mda.space","ir.spacex.com","ir.rdw.com","investor.iridium.com","docs.fcc.gov","www.kratosdefense.com","www.roic.ai"]);
+const PROGRESS_UNSAFE=/https?:\/\/|[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}|file:\/\/|\/Users\/|\/mnt\/data\/|\bpersonal_[a-z0-9_]+|github_pat_|ghp_|refresh_token|private_key|[<>]/i;
+const progressText=(s,max,min=1)=>typeof s==="string"&&s.trim().length>=min&&s.length<=max&&!PROGRESS_UNSAFE.test(s);
+const exactProgressKeys=(x,keys)=>x&&typeof x==="object"&&!Array.isArray(x)&&Object.keys(x).sort().join("|")===[...keys].sort().join("|");
+function progressEpigraphNumbers(){
+ return THESIS_FRAMEWORK.sections.flatMap(([section],i)=>THESIS_FRAMEWORK.subsections[section].flatMap((_,j)=>{
+  const n=(i+1)+"."+(j+1);
+  return [n,...(n==="9.4"?MARKET_94_OUTLINE.map((_,k)=>"9.4."+(k+1)):[])];
+ }));
+}
+function verifyEpigraphProgress(r,row){
+ const fail=()=>{throw Error("Entrega web parcial insegura: "+(row?.ticker||"?"))};
+ const fields=["bearTarget","baseTarget","bullTarget","bearCagr","baseCagr","bullCagr","priceFor15"];
+ if(!exactProgressKeys(r,["ticker","format","publication_gate","gate_status","document_date","epigraphs","evidence_sources"])||
+    r.ticker!==row?.ticker||r.format!==EPIGRAPH_PROGRESS_FORMAT||r.publication_gate!=="pending"||!/^[0-4]\/5$/.test(r.gate_status)||
+    !/^\d{4}-\d{2}-\d{2}$/.test(r.document_date)||!Number.isFinite(Date.parse(r.document_date+"T00:00:00Z"))||
+    new Date(r.document_date+"T00:00:00Z").toISOString().slice(0,10)!==r.document_date||
+    !row.thesisStatus.includes("PROVISIONAL")||fields.some(k=>row[k]!==null)||
+    row.extraordinaryTarget!=null||row.extraordinaryCagr!=null||row.valuationStatus!=="PENDIENTE")fail();
+ if(!Array.isArray(r.evidence_sources)||r.evidence_sources.length<1||r.evidence_sources.length>150)fail();
+ const sourceIds=new Set();
+ for(const s of r.evidence_sources){
+  if(!exactProgressKeys(s,["id","title","url","locator"])||typeof s.id!=="string"||!/^[A-Z][A-Z0-9-]{0,23}$/.test(s.id)||
+     sourceIds.has(s.id)||!progressText(s.title,200)||!progressText(s.locator,900)||typeof s.url!=="string"||
+     !/^https:\/\/[a-z0-9.-]+\/[A-Za-z0-9._~/-]+$/.test(s.url))fail();
+  const u=new URL(s.url);
+  if(!PROGRESS_SOURCE_HOSTS.has(u.hostname)||u.username||u.password||u.port||u.search||u.hash)fail();
+  sourceIds.add(s.id);
+ }
+ const numbers=new Set(progressEpigraphNumbers()),seen=new Set();
+ if(!Array.isArray(r.epigraphs)||!r.epigraphs.length||r.epigraphs.length>numbers.size||JSON.stringify(r).length>600000)fail();
+ for(const e of r.epigraphs){
+  if(!exactProgressKeys(e,["id","status","body","refs","tables"])||!numbers.has(e.id)||seen.has(e.id)||
+    !["developed","in_progress"].includes(e.status)||!progressText(e.body,12000,60)||
+    !Array.isArray(e.refs)||!e.refs.length||new Set(e.refs).size!==e.refs.length||e.refs.some(id=>!sourceIds.has(id))||
+    !Array.isArray(e.tables)||e.tables.length>6)fail();
+  seen.add(e.id);
+  for(const t of e.tables){
+   if(!exactProgressKeys(t,["title","columns","rows"])||!progressText(t.title,200)||!Array.isArray(t.columns)||t.columns.length<2||t.columns.length>12||
+     t.columns.some(x=>!progressText(x,180))||!Array.isArray(t.rows)||!t.rows.length||t.rows.length>80||
+     t.rows.some(row=>!Array.isArray(row)||row.length!==t.columns.length||row.some(x=>!progressText(x,1000))))fail();
+  }
+ }
+ return r;
+}
+function progressiveTable(t){
+ return '<div class="thesis-source-table-wrap" tabindex="0" role="region" aria-label="'+h(t.title)+'"><table class="thesis-source-table"><caption>'+h(t.title)+'</caption><thead><tr>'+
+ t.columns.map(x=>'<th scope="col">'+h(x)+'</th>').join("")+'</tr></thead><tbody>'+
+ t.rows.map(row=>'<tr>'+row.map((x,i)=>i?'<td>'+h(x)+'</td>':'<th scope="row">'+h(x)+'</th>').join("")+'</tr>').join("")+'</tbody></table></div>';
+}
+function renderEpigraphProgress(record,full,officialDocuments,printing){
+ if(printing)throw Error("La tesis en construcción es exclusivamente web; PDF y modelo final pendientes.");
+ const entries=new Map(full.epigraphs.map(e=>[e.id,e]));
+ const sources=new Map(full.evidence_sources.map(s=>[s.id,s]));
+ const filled=full.epigraphs.filter(e=>e.id.split(".").length===2).length;
+ const developed=full.epigraphs.filter(e=>e.id.split(".").length===2&&e.status==="developed").length;
+ const gates=Number(full.gate_status[0]),active="G0"+(gates+1);
+ const chapters=THESIS_FRAMEWORK.sections;
+ const count=Object.values(THESIS_FRAMEWORK.subsections).flat().length;
+ const details=e=>e?'<p class="thesis-report-muted"><strong>'+(e.status==="developed"?"Redacción disponible":"En desarrollo")+'</strong> · Contenido provisional, no certificación del epígrafe.</p>'+
+ reportCopy(e.body)+e.tables.map(progressiveTable).join("")+
+ '<p class="thesis-report-muted">Fuentes: '+e.refs.map(id=>'<a href="'+h(sources.get(id).url)+'" target="_blank" rel="noopener noreferrer" title="'+h(sources.get(id).locator)+'">['+h(id)+'] '+h(sources.get(id).title)+'</a>').join(" · ")+'</p>':
+ '<p class="thesis-report-muted">Pendiente de desarrollo.</p>';
+ const nav=chapters.map(([id,title],i)=>'<a href="#report-'+id+'">'+(i+1)+'. '+h(title)+'</a>').join("");
+ const cover='<header class="thesis-report-cover"><div class="thesis-report-topline"><span class="thesis-report-brand">IDEA LAB / MIDAS</span><div class="thesis-report-actions"><a class="thesis-report-back" href="./index.html?view=theses">← Seguimiento</a></div></div>'+
+ '<p class="thesis-report-kicker">'+h([record.market,record.theme].filter(Boolean).join(" · "))+'</p><h1>'+h(record.company||record.ticker)+' <em>'+h(record.ticker)+'</em></h1>'+
+ '<p class="thesis-report-subhead"><strong>TESIS EN CONSTRUCCIÓN · EDICIÓN PROVISIONAL WEB</strong> · '+h(formatDate(full.document_date))+'</p></header>';
+ const progress='<div class="thesis-report-kpis">'+stat("Puertas ratificadas",h(full.gate_status),active+" en curso")+stat("Epígrafes con contenido",filled+"/"+count,developed+" con redacción disponible; "+(filled-developed)+" en desarrollo")+stat("Valoración y entregables","Pendientes","PDF y plantilla final en G05")+'</div>'+
+ '<p class="thesis-scaffold-note">Publicación progresiva autorizada: los apartados disponibles conservan sus fuentes, fechas y reservas. La presencia de texto no acredita la cobertura íntegra de tablas, gráficas ni controles. No hay conclusión de inversión ni precios objetivo aprobados. Los epígrafes pendientes permanecen visibles.</p>';
+ const body=chapters.map(([id,title],i)=>{
+  const sub=THESIS_FRAMEWORK.subsections[id].map((name,j)=>{
+   const n=(i+1)+"."+(j+1),key=n.replaceAll(".","-"),e=entries.get(n);
+   const nested=n==="9.4"?MARKET_94_OUTLINE.map((label,k)=>{
+    const child=n+"."+(k+1);
+    return '<h4 id="sub-'+child.replaceAll(".","-")+'" data-midas94-heading>'+child+'. '+h(label)+'</h4>'+details(entries.get(child));
+   }).join(""):"";
+   return '<div class="thesis-pending-epigraph" data-epigraph-progress="'+(e?h(e.status):"pending")+'"><h3 id="sub-'+key+'" data-canonical-epigraph="'+key+'">'+n+'. '+h(name)+'</h3>'+details(e)+nested+'</div>';
+  }).join("");
+  return sec(id,(i+1)+". "+title,sub+(id==="monitoring"?evidenceList(full):""));
+ }).join("");
+ return '<article class="thesis-report" data-thesis="'+h(record.ticker)+'" data-thesis-skeleton="'+THESIS_FRAMEWORK.version+'" data-progressive-thesis="true" lang="es">'+cover+progress+
+ renderThesisDocumentArchive(record.ticker,officialDocuments)+'<nav class="thesis-report-nav" aria-label="Apartados del informe">'+nav+'</nav>'+body+
+ '<footer class="thesis-report-footer">IDEA LAB · MIDAS · Investigación provisional · No es asesoramiento financiero</footer></article>';
+}
+
 export function verifyProvisionalReports(doc,records,canonical){
  if(!doc||doc.schema!=="midas_provisional_web_reports_v1"||!Array.isArray(doc.reports)||doc.reports.length>25)throw Error("Catálogo provisional inválido");
  const out=new Map(),rows=new Map(records.map(r=>[r.ticker,r]));
  for(const r of doc.reports){
   const row=rows.get(r?.ticker),fields=["bearTarget","baseTarget","bullTarget","bearCagr","baseCagr","bullCagr","priceFor15"];
+  if(r?.format===EPIGRAPH_PROGRESS_FORMAT){
+   if(!row||out.has(r.ticker)||canonical.has(r.ticker))throw Error("Identidad provisional inválida");
+   out.set(r.ticker,verifyEpigraphProgress(r,row));continue;
+  }
   if(!row||out.has(r.ticker)||canonical.has(r.ticker)||r.publication_gate!=="pending"||r.gate_status!=="2/5"||!row.thesisStatus.includes("PROVISIONAL")||fields.some(k=>row[k]!==null)||typeof r.source_text!=="string"||r.source_text.length<500||r.source_text.length>20000||/https?:\/\/|[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}|\bpersonal_[a-z0-9_]+/i.test(JSON.stringify(r)))throw Error("Informe provisional inseguro: "+(r?.ticker||"?"));
   out.set(r.ticker,r);
  }
@@ -2629,6 +2722,7 @@ function pendingChapterOutline(id,chapter,body,legacyResearch){
 
 export function renderThesisReport(record,full=null,financial=null,financialPeriod=null,officialDocuments=[],printing=false){
  if(!record||!tickerPattern.test(record.ticker||""))return '<p class="thesis-report-muted">No existe informe para el ticker solicitado.</p>';
+ if(full?.format===EPIGRAPH_PROGRESS_FORMAT)return renderEpigraphProgress(record,full,officialDocuments,printing);
  const approved=full?.publication_gate==="approved"&&typeof full?.source_text==="string"&&full.source_text.length>500;
  const provisional=full?.publication_gate==="pending"&&full?.gate_status==="2/5"&&typeof full?.source_text==="string";
  if(approved&&!(record.ticker==="HIMS"&&full.version?.includes("QA11")))record=reviseRecord94(record);
