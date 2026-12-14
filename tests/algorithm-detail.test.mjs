@@ -1564,7 +1564,7 @@ test("Competition table keeps a desktop sticky header and the thesis zebra patte
 });
 
 
-test("Competition owns five secondary tabs and all legacy trading bookmarks remain compatible",async()=>{
+test("Competition exposes only classification, today and history; retired trading bookmarks resolve safely",async()=>{
  const {runInNewContext}=await import("node:vm");
  const site=readFileSync(new URL("../src/site.mjs",import.meta.url),"utf8");
  const html=readFileSync(new URL("../index.html",import.meta.url),"utf8");
@@ -1574,17 +1574,15 @@ test("Competition owns five secondary tabs and all legacy trading bookmarks rema
  const ctx={state:{view:"monitoring",monitoringTab:"today"},terminalState:{mode:"terminal"}};
  runInNewContext(definitions+tabs+";globalThis.tabs=tradingTabs;",ctx);
  const rendered=ctx.tabs();
- assert.equal((rendered.match(/<button /g)||[]).length,5);
- for(const label of ["Clasificación","Panel","Terminal de análisis","Sesión de hoy","Histórico"])assert.ok(rendered.includes(label));
- assert.doesNotMatch(rendered,/Indicadores|data-value="summary"/);
+ assert.equal((rendered.match(/<button /g)||[]).length,3);
+ for(const label of ["Clasificación","Sesión de hoy","Histórico"])assert.ok(rendered.includes(label));
+ assert.doesNotMatch(rendered,/Indicadores|Terminal de análisis|>Panel<|data-action="trading-mode"|data-value="summary"/);
  assert.doesNotMatch(site,/monitoring-panel-summary/);
  assert.match(rendered,/data-value="today" aria-pressed="true"/);
  assert.equal((rendered.match(/aria-pressed="true"/g)||[]).length,1);
  ctx.state.view="competition";
  assert.match(ctx.tabs(),/data-value="competition" aria-pressed="true"/);
  assert.equal((ctx.tabs().match(/aria-pressed="true"/g)||[]).length,1);
- ctx.state.view="trading";
- assert.match(ctx.tabs(),/data-value="terminal" aria-pressed="true"/);
  ctx.state.view="monitoring";ctx.state.monitoringTab="daily";
  assert.match(ctx.tabs(),/data-value="history" aria-pressed="true"/);
  const route=site.slice(site.indexOf("function resolveMidasView(){"),site.indexOf("function go(view){"));
@@ -1596,18 +1594,21 @@ test("Competition owns five secondary tabs and all legacy trading bookmarks rema
  for(const view of ["trading","competition"])for(const panel of ["today","summary","operations","daily","history","terminal","signals"]){
   routes.location.href="https://example.test/?view="+view+"&panel="+panel;
   routes.location.search="?view="+view+"&panel="+panel;
-  const trading=["terminal","signals"].includes(panel);
-  assert.equal(routes.resolve(),trading?"trading":"monitoring");
+  const retired=["terminal","signals"].includes(panel);
+  assert.equal(routes.resolve(),retired?"competition":"monitoring");
   const canonical=panel==="history"?"operations":panel==="summary"?"today":panel;
-  if(!trading)assert.equal(routes.state.monitoringTab,canonical);
-  assert.equal(routes.location.search,"?view=competition&panel="+canonical);
+  if(!retired)assert.equal(routes.state.monitoringTab,canonical);
+  assert.equal(routes.location.search,retired?"?view=competition":"?view=competition&panel="+canonical);
  }
  routes.location.href="https://example.test/?view=competition";routes.location.search="?view=competition";
  assert.equal(routes.resolve(),"competition");
  routes.location.href="https://example.test/?view=trading&algorithm=IL-039";routes.location.search="?view=trading&algorithm=IL-039";
- assert.equal(routes.resolve(),"trading");
- assert.equal(new URL(routes.location.href).searchParams.get("algorithm"),"IL-039");
- assert.equal(new URL(routes.location.href).searchParams.get("panel"),"signals");
+ assert.equal(routes.resolve(),"competition");
+ assert.equal(new URL(routes.location.href).searchParams.get("algorithm"),null);
+ assert.equal(new URL(routes.location.href).searchParams.get("panel"),null);
+ assert.match(site,/if\(gsSlot\(id\)\)return gsAlgorithmFiche\(id\)/);
+ assert.match(site,/state\.algorithmId=value;go\("algorithm"\)/);
+ assert.doesNotMatch(site,/panel=signals&amp;algorithm|Consultar el panel de señales/);
  assert.match(site,/monitoring:tradingRoom/);
  assert.match(site,/if\(health\)return header\+monitoring\(\)/);
  assert.match(site,/\(\["algorithm","trading","monitoring"\]\.includes\(state\.view\)&&b\.dataset\.view==="competition"\)/);
@@ -1749,4 +1750,28 @@ test("Both flat registers support faceted exact-value filters, typed sorting and
  const css=readFileSync(new URL("../styles.css",import.meta.url),"utf8");
  assert.match(css,/\.register-filter-popup\{position:fixed/);
  assert.match(css,/\.session-flat-table tr\[hidden\]\{display:none!important/);
+});
+
+test("GS individual detail remains available without the retired terminal",async()=>{
+ const {runInNewContext}=await import("node:vm");
+ const src=readFileSync(new URL("../src/site.mjs",import.meta.url),"utf8");
+ const segment=src.slice(src.indexOf("function gsAlgorithmFiche(id){"),src.indexOf("function algorithmFiche(){"));
+ const book={name:"Momentum",last_session:"2026-12-14",history:[{date:"2026-12-14",nav:101000}],positions:{ABC:1,XYZ:-2},
+  trades:[{date:"2026-12-14",ticker:"ABC",shares:1,price:50,fee:.05,execution:"forward_observed_paper"},
+    {date:"2026-12-14",ticker:"XYZ",shares:-2,price:20,fee:.04,execution:"next_open_ohlc_paper_not_observed"}]};
+ const ctx={state:{gsQuantPaper:{initial_capital:100000,currency:"USD",books:{"GS-01":book}}},
+  esc:String,fmt:String,finite:Number.isFinite,Intl,pctText:v=>v.toFixed(2)+" %",
+  button:label=>label,shortPaperDate:v=>v,renderAlgorithmIntroduction:()=>"",
+  gsOpeningOutcome:()=>"Apertura registrada",fullHistoryChart:()=>"",gsExitJournal:()=>"<p>Salidas del diario</p>"};
+ runInNewContext(segment+";this.fiche=gsAlgorithmFiche;",ctx);
+ const html=ctx.fiche("GS-01");
+ assert.match(html,/GS-01 · Momentum/);
+ assert.match(html,/1\.00 %/);
+ assert.match(html,/ABC/);
+ assert.match(html,/Corta/);
+ assert.match(html,/Paper observado/);
+ assert.match(html,/OHLC simulado/);
+ assert.match(html,/Salidas del diario/);
+ assert.doesNotMatch(html,/data-action="trading-mode"|Terminal de análisis/);
+ assert.match(ctx.fiche("GS-02"),/Diario GS Quant no disponible/);
 });

@@ -1849,9 +1849,6 @@ function tradingTabs(){
  const health=state.view==="monitoring";
  return '<div class="terminal-mode competition-section-tabs" role="group" aria-label="Apartados de la competición de algoritmos">'+
   '<button type="button" class="outline-btn" data-action="navigate" data-value="competition" aria-pressed="'+(state.view==="competition")+'">Clasificación</button>'+
-  [["signals","Panel"],["terminal","Terminal de análisis"]].map(([key,label])=>
-   '<button type="button" class="outline-btn" data-action="trading-mode" data-value="'+key+
-   '" aria-pressed="'+(state.view==="trading"&&terminalState.mode===key)+'">'+label+'</button>').join("")+
   monitoringTabs.map(([key,label])=>
    '<button type="button" class="outline-btn" data-action="monitoring-tab" data-value="'+key+
    '" aria-pressed="'+(health&&(state.monitoringTab===key||key==="history"&&["operations","daily"].includes(state.monitoringTab)))+'">'+label+'</button>').join("")+'</div>';
@@ -2778,7 +2775,7 @@ async function loadGSQuantPaper(){
  finally{gsQuantRequest=null;}
  if(tradingRoomActive())paintTradingRoom();
  else if(liveSessionActive())paintLiveSession();
- else if(["full","competition"].includes(state.view)&&state.data)render();
+ else if(state.data&&(["full","competition"].includes(state.view)||(state.view==="algorithm"&&gsSlot(state.algorithmId))))render();
  })();
  return gsQuantRequest;
 }
@@ -2832,8 +2829,7 @@ function full(){
   '<div class="paper-leader"><strong>Sin líder verificable</strong><small>No hay resultados actuales con trazabilidad suficiente para una clasificación de rentabilidad.</small></div>';
  const context=phase==="active"?
    '<p class="competition-phase-context">La rentabilidad se calcula sobre capital simulado y precios de mercado registrados en el diario. '+
-   'Todas las estrategias paper aparecen juntas, ordenadas por rentabilidad acumulada. Debate Alpha participa de forma provisional desde su primer cierre posterior a la señal; antes figura sin rentabilidad. Las referencias SPY y RSP se muestran para contexto, pero no pueden liderar. Las fechas, divisas y métodos pueden diferir; el liderazgo es provisional. '+
-   '<a href="./index.html?view=competition&amp;panel=signals">Consultar el panel de señales</a>.</p>':
+   'Todas las estrategias paper aparecen juntas, ordenadas por rentabilidad acumulada. Debate Alpha participa de forma provisional desde su primer cierre posterior a la señal; antes figura sin rentabilidad. Las referencias SPY y RSP se muestran para contexto, pero no pueden liderar. Las fechas, divisas y métodos pueden diferir; el liderazgo es provisional.</p>':
   phase==="obsolete"?
    '<div class="competition-phase-notice"><strong>Campañas históricas retiradas</strong><span>Sus sesiones y resultados se conservan para consulta. No participan en la clasificación ni en el liderazgo de la competición vigente.</span></div>':
    '<div class="competition-phase-notice"><strong>Investigación y desarrollo</strong><span>'+
@@ -2878,8 +2874,38 @@ function renderAlgorithmIntroduction(id){
  return algorithmIntroduction(id).map(paragraph=>'<p class="algorithm-intro">'+esc(paragraph)+'</p>').join("");
 }
 
+// GS detail used to open the removed terminal. Keep its verified book
+// available as an ordinary individual algorithm fiche instead.
+function gsAlgorithmFiche(id){
+ const doc=state.gsQuantPaper,book=doc?.books?.[id];
+ const back='<div class="algorithm-breadcrumb">'+button("← Volver a la tabla","navigate","competition","outline-btn")+'<span>'+esc(id)+' · GS Quant</span></div>';
+ if(!book)return '<div class="algorithm-profile">'+back+'<h2>'+esc(id)+'</h2><p>Diario GS Quant no disponible en esta lectura.</p></div>';
+ const last=book.history.at(-1),capital=doc.initial_capital;
+ const cash=n=>finite(n)?fmt(n)+" "+esc(doc.currency||""):"N/D";
+ const stats='<div class="algorithm-stat-grid">'+[
+  ["Rentabilidad acumulada",last&&capital>0?pctText(100*(last.nav/capital-1)):"N/D"],
+  ["Primera sesión",esc(shortPaperDate(book.history[0]?.date))],
+  ["Sesiones registradas",String(book.history.length)],
+  ["Último cierre",esc(shortPaperDate(book.last_session))],
+  ["Capital inicial",cash(capital)],
+  ["NAV final",cash(last?.nav)]
+ ].map(([label,value])=>'<div><small>'+label+'</small><strong>'+value+'</strong></div>').join("")+'</div>';
+ const positions=Object.entries(book.positions).sort(([a],[b])=>a.localeCompare(b));
+ const positionTable='<section class="algorithm-section"><h3>Posiciones del diario</h3>'+
+  (positions.length?'<div class="table-scroll"><table class="table-compact"><thead><tr><th>Activo</th><th>Posición</th><th>Unidades</th></tr></thead><tbody>'+
+  positions.map(([ticker,shares])=>'<tr><td>'+esc(ticker)+'</td><td>'+(shares<0?"Corta":shares>0?"Larga":"Sin posición")+'</td><td>'+esc(fmt(shares))+'</td></tr>').join("")+'</tbody></table></div>':'<p>Sin posiciones registradas.</p>')+'</section>';
+ const trades='<section class="algorithm-section"><h3>Operaciones del diario GS Quant</h3>'+
+  '<p>Se distinguen los movimientos paper observados y los simulados con datos históricos. Una venta puede abrir una posición corta.</p>'+
+  (book.trades.length?'<div class="session-flat-scroll"><table class="session-flat-table" style="min-width:780px"><thead><tr><th>Sesión</th><th>Activo</th><th>Registro</th><th>Cantidad</th><th>Precio</th><th>Comisión</th><th>Evidencia</th></tr></thead><tbody>'+
+   [...book.trades].sort((a,b)=>a.date.localeCompare(b.date)).map(t=>'<tr><td>'+esc(t.date)+'</td><td>'+esc(t.ticker)+'</td><td class="session-flat-record '+(t.shares>0?"buy":"sell")+'">'+(t.shares>0?"Compra":"Venta")+'</td><td>'+esc(new Intl.NumberFormat("es-ES",{maximumFractionDigits:6}).format(Math.abs(t.shares)))+'</td><td>'+cash(t.price)+'</td><td>'+cash(t.fee)+'</td><td>'+esc(t.execution==="forward_observed_paper"?"Paper observado":t.execution==="next_open_ohlc_paper_not_observed"?"OHLC simulado":"Registro histórico")+'</td></tr>').join("")+'</tbody></table></div>':'<p>Sin movimientos registrados.</p>')+'</section>';
+ return '<div class="algorithm-profile">'+back+'<header class="algorithm-profile-header"><h2>'+esc(id+" · "+book.name)+'</h2>'+renderAlgorithmIntroduction(id)+
+  '<p>'+esc(gsOpeningOutcome(book))+' · Cohorte paper independiente.</p></header>'+stats+
+  '<section class="algorithm-section"><h3>Evolución del capital paper</h3>'+(fullHistoryChart(book.history)||'<p>Sin suficientes valoraciones para el gráfico.</p>')+'</section>'+
+  positionTable+trades+gsExitJournal(book)+'</div>';
+}
 function algorithmFiche(){
  const id=state.algorithmId;
+ if(gsSlot(id))return gsAlgorithmFiche(id);
  const item=state.fullRoster?.entries.find(s=>s.slot===id);
  const candidate=state.strategyCandidates?.candidates.find(c=>c.id===id);
  if(!item&&!candidate)return '<div class="competition-heading"><h2>Ficha no disponible</h2></div>'+
@@ -2967,9 +2993,7 @@ function algorithmFiche(){
   '<p><strong>Control científico:</strong> '+esc(method.validation)+'</p>';
  return '<div class="algorithm-profile">'+
   '<div class="algorithm-breadcrumb">'+button("← Volver a la tabla","navigate","competition","outline-btn")+
-  '<span>'+esc(id)+' · '+esc(compactGroup(group))+'</span>'+
-  (strategyCompetitionPhase(id)==="active"?
-   '<a class="outline-btn" href="./index.html?view=competition&amp;panel=signals&amp;algorithm='+esc(id)+'">Ver señales en la competición</a>':"")+'</div>'+
+  '<span>'+esc(id)+' · '+esc(compactGroup(group))+'</span></div>'+
   '<header class="algorithm-profile-header"><h2>'+esc(name)+'</h2>'+
   renderAlgorithmIntroduction(id)+
   '<p>'+esc(candidate?(id==="IL-R002"&&record?"Diario paper en evaluación · "+record.fills+" operaciones observadas":"Propuesta de investigación · sin operaciones"):
@@ -3543,19 +3567,16 @@ function resolveMidasView(){
  }
  if(["competition","trading","monitoring"].includes(requested)){
   const monitor=monitoringTabs.some(([key])=>key===panel)||["operations","daily","summary"].includes(panel);
-  const knownTrading=["signals","terminal"].includes(panel);
   let mode="competition",canonicalPanel=null;
   if(monitor||requested==="monitoring"){
    mode="monitoring";
    state.monitoringTab=panel==="history"?"operations":panel==="summary"?"today":monitor?panel:"today";
    canonicalPanel=state.monitoringTab;
-  }else if(knownTrading||requested==="trading"){
-   mode="trading";canonicalPanel=panel==="terminal"?"terminal":"signals";
   }
   if(requested!=="competition"||panel!==canonicalPanel){
    u.searchParams.set("view","competition");
    if(canonicalPanel)u.searchParams.set("panel",canonicalPanel);
-   else u.searchParams.delete("panel");
+   else {u.searchParams.delete("panel");u.searchParams.delete("algorithm");}
    history.replaceState({view:"competition",panel:canonicalPanel},"",u);
   }
   return mode;
@@ -3564,11 +3585,11 @@ function resolveMidasView(){
 }
 function go(view){
  if(!viewNames.includes(view))return;
+ if(view==="trading")view="competition";
  state.view=view;
  const u=new URL(location.href);
- u.searchParams.set("view",["monitoring","trading"].includes(view)?"competition":view);
+ u.searchParams.set("view",view==="monitoring"?"competition":view);
  if(view==="monitoring"){state.monitoringTab="today";u.searchParams.set("panel","today");resetTerminal();}
- else if(view==="trading"){resetTerminal();terminalState.mode="signals";u.searchParams.set("panel","signals");}
  else u.searchParams.delete("panel");
  if(view==="algorithm"&&state.algorithmId)u.searchParams.set("algorithm",state.algorithmId);
  else u.searchParams.delete("algorithm");
@@ -3635,8 +3656,7 @@ $("app").addEventListener("click",e=>{
  }
  else if(action==="gs-detail"){
   if(!gsSlot(value)||!state.gsQuantPaper?.books?.[value])return;
-  go("trading");selectTerminalAlgorithm(value);terminalState.mode="terminal";
-  const u=new URL(location.href);u.searchParams.set("panel","terminal");history.replaceState(history.state,"",u);render();
+  state.algorithmId=value;go("algorithm");
  }
  else if(action==="select")openCompetitionRow(value);
  else if(action==="journal"){state.strategy=value;state.detailOpen=false;go("monitoring");}
@@ -3689,16 +3709,6 @@ $("app").addEventListener("click",e=>{
  }
  else if(action==="live-session-refresh"){void refreshLiveSession(true);}
  else if(action==="live-signals-refresh"){void refreshLiveSignals(true);void refreshTerminalActivity(true);}
- else if(action==="trading-mode"&&["signals","terminal"].includes(value)){
-  resetTerminal();
-  const fromOtherView=!tradingRoomActive();
-  state.view="trading";terminalState.mode=value;
-  const url=new URL(location.href);url.searchParams.set("view","competition");
-  url.searchParams.set("panel",value);
-  history.pushState({view:"competition",panel:value},"",url);
-  if(fromOtherView){render();window.scrollTo({top:0,behavior:"auto"});document.querySelector('[data-action="trading-mode"][data-value="'+value+'"]')?.focus({preventScroll:true});}
-  else paintTradingRoom();
- }
  else if(action==="terminal-family"&&terminalFamilies.some(family=>family.id===value)){
   if(mapFamily(tradingFilter.slot)?.id!==value)selectTerminalAlgorithm("");
   expandedFamily=value;
