@@ -51,7 +51,7 @@ test("Unavailable and truncated data show the plan without a fabricated executio
 });
 
 
-test("Today displays only the live chronology, including unscheduled roster rows", () => {
+test("Today displays a single compact register including unscheduled roster rows", () => {
  const now=Date.parse("2026-11-05T14:10:00Z");
  const session=sessionToday(plan,now);
  const sample={date,status:"ok",checked:now,attempts:[],partial:false};
@@ -61,7 +61,9 @@ test("Today displays only the live chronology, including unscheduled roster rows
  assert.match(html,/ML diferido/);
  assert.match(html,/Sin flujo diario en el calendario/);
  assert.doesNotMatch(html,/Apertura y seguimiento intradía|Desglose de salidas de precierre|session-live-cohort|session-live-summary/);
- assert.match(html,/session-live-scroll/);
+ assert.match(html,/session-flat-table/);
+ assert.equal((html.match(/<table\b/g)||[]).length,1);
+ assert.doesNotMatch(html,/<details\b|<summary\b| hidden|session-frequency-tabs/);
 });
 
 test("The session count is calculated from the actual slots, not hardcoded at 25", () => {
@@ -175,31 +177,23 @@ test("GS fill dots require a matching native receipt and dated per-book trades",
 });
 
 
-test("The timeline keeps the legend with its sticky header and stripes only individual rows",async()=>{
+test("The single session table has a sticky page-scroll header, one status column and no disclosures",async()=>{
  const {readFileSync}=await import("node:fs");
  const now=Date.parse(date+"T14:37:00Z");
  const session=sessionToday(plan,now);
  const html=renderLiveSession(session,{date,checked:now,status:"ok",attempts:[]},now,false,1,
   {roster:[{slot:"IL-010",name:"Cartera clásica"}]});
- const start=html.indexOf('class="session-live-sticky"');
- const legend=html.indexOf('class="session-live-legend"');
- const axis=html.indexOf('class="session-live-lane session-live-axis"');
- const body=html.indexOf('class="session-live-body"');
- assert.ok(start>=0&&start<legend&&legend<axis&&axis<body);
- assert.ok(html.indexOf('data-session-algorithm="IL-010"',body)>body);
- assert.match(html,/Control del reloj \(no es una operación\)/);
- assert.match(html,/Operaciones paper verificadas/);
- assert.match(html,/Motor en cola\/en curso/);
- assert.match(html,/Motor con incidencias/);
+ assert.equal((html.match(/<table\b/g)||[]).length,1);
+ assert.match(html,/<th scope="col">Estado<\/th>/);
+ assert.match(html,/data-session-algorithm="IL-010"/);
+ assert.match(html,/data-session-record="workflow"/);
+ assert.match(html,/Motor compartido · no es algoritmo/);
+ assert.doesNotMatch(html,/<details\b|<summary\b|session-live-sticky/);
  const css=readFileSync(new URL("../styles.css",import.meta.url),"utf8");
- assert.match(css,/\.session-live-sticky\{position:sticky;top:0;/);
- assert.match(css,/\.session-live-scroll\{overflow:auto;max-height:/);
- assert.match(css,/\.session-live-body>\.session-individual-lane:nth-child\(odd\)\{background:/);
- const site=readFileSync(new URL("../src/site.mjs",import.meta.url),"utf8");
- assert.match(site,/scrollTop=previousChart\?\.scrollTop\?\?0/);
- assert.match(site,/chart\.scrollTop=scrollTop/);
+ assert.match(css,/\.session-flat-scroll\{overflow:visible;max-height:none/);
+ assert.match(css,/\.session-flat-table thead th\{position:sticky;top:/);
+ assert.match(css,/\.session-flat-table tbody tr:nth-child\(odd\)>td/);
 });
-
 
 test("Preflight cash discards are distinct from opening fills and older decisions",()=>{
  const now=Date.parse(date+"T14:37:00Z"), session=sessionToday(plan,now);
@@ -216,7 +210,7 @@ test("Preflight cash discards are distinct from opening fills and older decision
 });
 
 
-test("Expandable rows show the same session's paper fills, with no synthetic times or duplicate counts",()=>{
+test("Flat records show the same session's paper fills, with no synthetic times or duplicate counts",()=>{
  const now=Date.parse(date+"T14:37:00Z"),session=sessionToday(plan,now);
  const time=date+"T14:34:00Z";
  const lane={planned:1,observed:1,status:"native_forward_settled",fills_count:1,holdings_count:0,orders:[],
@@ -227,39 +221,38 @@ test("Expandable rows show the same session's paper fills, with no synthetic tim
  const live={date,checked:now,status:"ok",attempts:[]};
  const context={clock,signals:{tracks:{"IL-010":{session:date,currency:"USD",executions:[{ticker:"ABC",action:"buy",price:25}]}}}};
  const html=renderLiveSession(session,live,now,false,1,context);
- assert.match(html,new RegExp('data-session-detail="'+date+':IL-010"'));
- assert.match(html,/<summary class="session-live-lane session-row-toggle"/);
- assert.match(html,/Hora observada \(Madrid\)/);
- assert.match(html,/Precio \(USD\)/);
- assert.match(html,/<td>15:34<\/td><th scope="row">ABC<\/th>/);
- assert.match(html,/<td>4<\/td><td>25<\/td><td>100<\/td>/);
- assert.equal((html.match(/<th scope="row">ABC<\/th>/g)||[]).length,1);
+ assert.match(html,/data-session-algorithm="IL-010"/);
+ assert.match(html,/data-session-record="fill" data-record-algorithm="IL-010"/);
+ assert.match(html,/<th scope="col">Hora \(Madrid\)<\/th>/);
+ assert.match(html,/<td>15:34<\/td><td>Compra<\/td><td class="session-flat-ticker">ABC<\/td>/);
+ assert.match(html,/<td class="session-flat-number">4<\/td><td class="session-flat-number">25 USD<\/td><td class="session-flat-number">100 USD<\/td>/);
+ assert.equal((html.match(/data-session-record="fill"/g)||[]).length,1);
  assert.doesNotMatch(html,/\bOLD\b|\bFUTURE\b/);
  const datedOnly=renderLiveSession(session,live,now,false,1,{...context,clock:null});
  assert.match(datedOnly,/Diario de la sesión · sin hora individual publicada/);
- assert.match(datedOnly,/<td>N\/D<\/td><th scope="row">ABC<\/th>/);
- assert.doesNotMatch(datedOnly,/class="session-live-marker trade"/);
+ assert.match(datedOnly,/<td>N\/D<\/td><td>Compra<\/td><td class="session-flat-ticker">ABC<\/td>/);
+ assert.equal((datedOnly.match(/data-session-record="fill"/g)||[]).length,1);
  const stale=renderLiveSession(session,live,now,false,1,{...context,clock:null,signals:{tracks:{
   "IL-010":{session:"2026-11-04",currency:"USD",executions:[{ticker:"OLD",action:"buy",price:25}]}}}});
- assert.doesNotMatch(stale,/scope="row">OLD/);
+ assert.doesNotMatch(stale,/session-flat-ticker">OLD/);
  assert.match(stale,/No equivale a cero operaciones/);
  const empty=renderLiveSession(session,live,now,false,1,{clock:{...clock,slots:{
   "IL-010":{...lane,fills_count:0,fills:[]}}}});
  assert.match(empty,/No hay compras ni ventas registradas/);
 });
 
-test("Today's panel excludes the legacy signals block and retains expanded rows across both render paths",async()=>{
+test("Today's panel excludes legacy signals and preserves refresh or evidence-link focus",async()=>{
  const {readFileSync}=await import("node:fs");
  const site=readFileSync(new URL("../src/site.mjs",import.meta.url),"utf8");
  const monitoring=site.slice(site.indexOf("function monitoring(){"),site.indexOf("function syntheticMonitoring(){"));
  assert.doesNotMatch(monitoring,/liveSignalsPanel\(|Abrir Sala de trading para filtrar las señales/);
  assert.match(monitoring,/monitoring-live-status/);
- assert.match(site,/savedLive\.open\.has\(d\.dataset\.sessionDetail\)/);
- assert.match(site,/openDetails\.has\(details\.dataset\.sessionDetail\)/);
+ assert.match(site,/savedLive\.refresh/);
+ assert.match(site,/if\(refresh\)panel\.querySelector/);
+ assert.doesNotMatch(site,/liveSessionFrequency/);
 });
 
-
-test("Session tabs classify the active portfolio catalogue by signal cadence, not accounting cadence",async()=>{
+test("The single table includes all active portfolio cadences without hiding any",async()=>{
  const {readFileSync}=await import("node:fs");
  const {strategyCompetitionPhase}=await import("../src/competition-roster.mjs");
  const roster=JSON.parse(readFileSync(new URL("../data/competition-roster.json",import.meta.url),"utf8"))
@@ -275,34 +268,32 @@ test("Session tabs classify the active portfolio catalogue by signal cadence, no
  const now=Date.parse(date+"T14:37:00Z");
  const session=sessionToday(plan,now),live={date,status:"ok",checked:now,attempts:[],partial:false};
  const context={roster,gs:{books:Object.fromEntries(gs.map(id=>[id,{name:id}]))},debate:{last_session:date}};
- for(const frequency of ["daily","weekly","other"]){
-  const html=renderLiveSession(session,live,now,false,26,{...context,frequency});
-  assert.match(html,/Diarios <span class="session-frequency-count">18<\/span>/);
-  assert.match(html,/Semanales <span class="session-frequency-count">13<\/span>/);
-  assert.match(html,/Otros <span class="session-frequency-count">2<\/span>/);
-  assert.match(html,new RegExp('data-action="session-frequency" data-value="'+frequency+'" aria-pressed="true"'));
-  const all=[...html.matchAll(/data-session-algorithm="([^"]+)" data-session-frequency="([^"]+)"( hidden)?>/g)];
-  assert.equal(all.length,33);
-  assert.equal(new Set(all.map(m=>m[1])).size,33);
-  assert.deepEqual(all.filter(m=>!m[3]).map(m=>m[1]),ids.filter(id=>sessionFrequency(id)===frequency));
-  assert.ok(all.every(m=>m[2]===frequency?!m[3]:!!m[3]));
-  assert.match(html,/Captura de mercado/);
- }
+ const html=renderLiveSession(session,live,now,false,26,context);
+ const all=[...html.matchAll(/data-session-algorithm="([^"]+)"/g)];
+ assert.equal(all.length,33);
+ assert.deepEqual(new Set(all.map(m=>m[1])),new Set(ids));
+ assert.match(html,/<td>Diario<\/td>/);
+ assert.match(html,/<td>Semanal<\/td>/);
+ assert.match(html,/<td>Otros<\/td>/);
+ assert.doesNotMatch(html,/<details\b| hidden|session-frequency-tabs/);
+ assert.match(html,/Captura de mercado/);
 });
 
-test("The selected cadence survives both redraw paths and switching preserves trade disclosures",async()=>{
- const {readFileSync}=await import("node:fs");
- const site=readFileSync(new URL("../src/site.mjs",import.meta.url),"utf8");
- const css=readFileSync(new URL("../styles.css",import.meta.url),"utf8");
- assert.match(site,/let liveSessionFrequency="daily"/);
- assert.match(site,/frequency:liveSessionFrequency/);
- assert.match(site,/liveSessionFrequency=value;\s*paintLiveSession\(\)/);
- assert.match(site,/openDetails\.has\(details\.dataset\.sessionDetail\)/);
- assert.match(site,/savedLive\.open\.has\(d\.dataset\.sessionDetail\)/);
- assert.match(site,/frequencyFocus/);
- assert.match(css,/\.session-trade-disclosure\[hidden\]\{display:none!important\}/);
+test("Current-session planned orders and shared workflow retries have distinct states",()=>{
+ const now=Date.parse(date+"T14:37:00Z"),session=sessionToday(plan,now);
+ const o=(ticker,target_session=date)=>({ticker,action:"buy",target_session,scheduled_at_utc:date+"T14:30:00Z"});
+ const context={clock:{schema:"midas.operational_clock.v1",session:date,checked_at_utc:date+"T14:34:00Z",
+  slots:{"IL-010":{status:"partial_data",planned:2,observed:1,orders:[{...o("ABC"),observed_price:50,observed_at_utc:date+"T14:34:00Z"},o("XYZ"),o("OLD","2026-11-04")]}}}};
+ const live={date,status:"ok",checked:now,attempts:[{workflow:classic,status:"failure",time:now-120000},{workflow:classic,status:"running",time:now-1000}]};
+ const html=renderLiveSession(session,live,now,false,1,context);
+ assert.equal((html.match(/data-session-record="plan"/g)||[]).length,2);
+ assert.doesNotMatch(html,/session-flat-ticker">OLD|data-session-record="fill"/);
+ assert.match(html,/Precio observado/);
+ assert.match(html,/Pendiente/);
+ assert.match(html,/En proceso/);
+ assert.match(html,/session-flat-status failure">Error/);
+ assert.equal((html.match(/data-session-record="workflow"/g)||[]).length,3);
 });
-
 
 test("The timeline exposes insufficient cash rejections before daily NAV is marked, without counting fills",()=>{
  const now=Date.parse(date+"T14:40:00Z");
@@ -320,20 +311,20 @@ test("The timeline exposes insufficient cash rejections before daily NAV is mark
  const html=renderLiveSession(session,live,now,false,1,context);
  assert.match(html,/Plan procesado · 0 operaciones/);
  assert.match(html,/1 orden no ejecutada · efectivo insuficiente/);
- assert.match(html,/Incidencias de apertura · 1/);
- assert.match(html,/<th scope="row">INCY<\/th>/);
+ assert.match(html,/data-session-record="incident"/);
+ assert.match(html,/<td class="session-flat-ticker">INCY<\/td>/);
  assert.match(html,/Efectivo insuficiente/);
  assert.match(html,/865,73/);
- assert.match(html,/Hora de registro \(Madrid\)/);
- assert.doesNotMatch(html,/<th scope="row">(?:OLD|FUTURE)<\/th>/);
- assert.doesNotMatch(html,/class="session-live-marker trade"/);
+ assert.match(html,/Hora \(Madrid\)/);
+ assert.doesNotMatch(html,/session-flat-ticker">(?:OLD|FUTURE)<\/td>/);
+ assert.doesNotMatch(html,/data-session-record="fill"/);
  const withFill=structuredClone(context);
  withFill.clock.slots["IL-010"].fills_count=1;
  withFill.clock.slots["IL-010"].fills=[{ticker:"ABC",side:"buy",price:10,quantity:1,fee:.01,
    observed_at_utc:date+"T14:34:00Z"}];
  const mixed=renderLiveSession(session,live,now,false,1,withFill);
- assert.match(mixed,/<th scope="row">ABC<\/th>/);
- assert.match(mixed,/<th scope="row">INCY<\/th>/);
+ assert.match(mixed,/<td class="session-flat-ticker">ABC<\/td>/);
+ assert.match(mixed,/<td class="session-flat-ticker">INCY<\/td>/);
  assert.match(mixed,/1 orden no ejecutada/);
 });
 
@@ -350,13 +341,13 @@ test("Weekly contingency sales retain scheduled and recorded dates without intra
  const live={date,status:"ok",checked:now,attempts:[],partial:false};
  const html=renderLiveSession(session,live,now,false,1,context);
  assert.match(html,/Cierre contabilizado · contingencia/);
- assert.match(html,/Ventas de contingencia · 1/);
+ assert.match(html,/data-session-record="contingency"/);
  assert.match(html,/No hay fills contemporáneos individuales acreditados/);
- assert.match(html,/<th scope="row">AAA<\/th>/);
- assert.match(html,/Registro \(Madrid\)/);
+ assert.match(html,/<td class="session-flat-ticker">AAA<\/td>/);
+ assert.match(html,/Sesión prevista 2026-11-05/);
  assert.match(html,/no es un fill contemporáneo/);
- assert.doesNotMatch(html,/class="session-live-marker trade"/);
- assert.equal((html.match(/<th scope="row">AAA<\/th>/g)||[]).length,1);
+ assert.doesNotMatch(html,/data-session-record="fill"/);
+ assert.equal((html.match(/data-session-record="contingency"/g)||[]).length,1);
 });
 
 test("The operational clock reads the current public journal without waiting for Pages",async()=>{

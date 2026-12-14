@@ -1,5 +1,5 @@
 import {renderThesisLatex} from "./thesis-latex.mjs?v=8409af78cfed";
-import {LIVE_REFRESH_MS, readLiveAttempts, readOperationalClock, buildIndividualTimelineRows, renderLiveSession, sessionToday} from "./live-session.mjs?v=8cb61ba27c9d";
+import {LIVE_REFRESH_MS, readLiveAttempts, readOperationalClock, buildIndividualTimelineRows, renderLiveSession, sessionToday} from "./live-session.mjs?v=b8d2d9d041f3";
 import {reviseRecord94,fitTechnicalProse,renderThesisReport,verifyFullReports,verifyProvisionalReports,renderThesisFramework,mountThesisMethod,renderThesisDownloads,updateValuationSearch,valuationExample,renderValuationReadout} from "./thesis-report.mjs?v=b5a0a0d7d7d0";
 import {verifyFinancialSankeys} from "./financial-sankey.mjs?v=8703c77268d8";
 import {verifyOriginalPaper} from "./original-paper.mjs?v=09d1682e1f33";
@@ -309,7 +309,6 @@ function prospectiveForecastPanel(){
 const monitoringTabs=[["today","Sesión de hoy"],["summary","Indicadores"],["operations","Operaciones"],["daily","Histórico de sesiones"]];
 const liveJobCache=new Map();
 let liveSessionData=null, liveSessionRequest=null, liveLastRequest=0;
-let liveSessionFrequency="daily";
 const liveSessionActive=()=>state.view==="monitoring"&&state.monitoringTab==="today";
 const dailyHistoryActive=()=>state.view==="monitoring"&&state.monitoringTab==="daily";
 const currentSession=()=>sessionToday(state.executionHistory?.live_plan);
@@ -1953,31 +1952,16 @@ function liveSessionHTML(){
    .map(entry=>({slot:entry.slot,name:originalStrategyName(entry),group:entry.group})):null;
  return renderLiveSession(currentSession(),liveSessionData,Date.now(),
   state.executionHistoryStatus==="pending",roster?.length??null,
-  {clock:operationClock,clockError:operationClockError,roster,debate:state.debatePaper,gs:state.gsQuantPaper,signals:signalFeed,frequency:liveSessionFrequency});
+  {clock:operationClock,clockError:operationClockError,roster,debate:state.debatePaper,gs:state.gsQuantPaper,signals:signalFeed});
 }
 function paintLiveSession(){
  const panel=$("monitoring-live-status");
  if(!panel||!liveSessionActive())return;
- const previousChart=panel.querySelector(".session-live-scroll");
- const scroll=previousChart?.scrollLeft??0,scrollTop=previousChart?.scrollTop??0;
  const focused=panel.contains(document.activeElement)?document.activeElement:null;
- const openDetails=new Set([...panel.querySelectorAll("details[data-session-detail][open]")].map(d=>d.dataset.sessionDetail));
+ const refresh=focused?.dataset.action==="live-session-refresh",href=focused?.closest("a")?.href;
  panel.innerHTML=liveSessionHTML();
- for(const details of panel.querySelectorAll("details[data-session-detail]"))
-  if(openDetails.has(details.dataset.sessionDetail))details.open=true;
- const chart=panel.querySelector(".session-live-scroll");
- if(chart){chart.scrollLeft=scroll;chart.scrollTop=scrollTop;}
- if(focused?.dataset.action==="live-session-refresh"){
-  panel.querySelector("[data-action='live-session-refresh']")?.focus({preventScroll:true});
- }else if(focused?.dataset.action==="session-frequency"){
-  [...panel.querySelectorAll("[data-action='session-frequency']")].find(b=>b.dataset.value===focused.dataset.value)?.focus({preventScroll:true});
- }else if(focused?.href){
-  [...panel.querySelectorAll("a")].find(link=>link.href===focused.href)?.focus({preventScroll:true});
- }else if(focused?.classList.contains("session-row-toggle")){
-  const key=focused.closest("details")?.dataset.sessionDetail;
-  [...panel.querySelectorAll("details[data-session-detail]")].find(d=>d.dataset.sessionDetail===key)
-   ?.querySelector("summary")?.focus({preventScroll:true});
- }else if(focused?.classList.contains("session-live-scroll"))chart?.focus({preventScroll:true});
+ if(refresh)panel.querySelector("[data-action='live-session-refresh']")?.focus({preventScroll:true});
+ else if(href)[...panel.querySelectorAll("a")].find(link=>link.href===href)?.focus({preventScroll:true});
 }
 async function refreshLiveSession(force=false){
  if(!liveSessionActive()||document.hidden)return;
@@ -2966,16 +2950,10 @@ function render(){
  const pages={competition,algorithm:algorithmFiche,synthetic:syntheticCompetition,algorithms,theses,thesis:thesisView,monitoring:tradingRoom,ported,full,method:methodology,glossary,trading:tradingRoom};
  document.querySelectorAll(".product-tabs [data-view]").forEach(b=>{const active=b.dataset.view===state.view||(state.view==="monitoring"&&b.dataset.view==="trading")||(state.view==="algorithm"&&b.dataset.view==="competition")||(state.view==="thesis"&&b.dataset.view==="theses");b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));});
  if(home||!state.data)return;
- // Full renders (roster, audit or GS journal refresh) must preserve the
- // user's expanded portfolio rows and scroll, just like paintLiveSession.
+ // Preserve focus on the refresh button or evidence link across full renders.
  const oldLive=liveSessionActive()?$("monitoring-live-status"):null;
- const oldChart=oldLive?.querySelector(".session-live-scroll");
- const savedLive=oldLive?{
-  open:new Set([...oldLive.querySelectorAll("details[data-session-detail][open]")].map(d=>d.dataset.sessionDetail)),
-  left:oldChart?.scrollLeft??0,top:oldChart?.scrollTop??0,
-  focus:oldLive.contains(document.activeElement)?document.activeElement?.closest("summary.session-row-toggle")?.closest("details")?.dataset.sessionDetail:null,
-  frequencyFocus:oldLive.contains(document.activeElement)&&document.activeElement?.dataset.action==="session-frequency"?document.activeElement.dataset.value:null
- }:null;
+ const focusedLive=oldLive?.contains(document.activeElement)?document.activeElement:null;
+ const savedLive=focusedLive?{refresh:focusedLive.dataset.action==="live-session-refresh",href:focusedLive.closest("a")?.href}:null;
  $("app").innerHTML=(pages[state.view]||competition)();
  if(state.view==="method"){
   const stopIndex=mountMethodIndex($("app"));
@@ -3002,14 +2980,8 @@ function render(){
  }
  if(savedLive){
   const nextLive=$("monitoring-live-status");
-  for(const d of nextLive?.querySelectorAll("details[data-session-detail]")||[]){
-   if(savedLive.open.has(d.dataset.sessionDetail))d.open=true;
-   if(savedLive.focus===d.dataset.sessionDetail)d.querySelector("summary")?.focus({preventScroll:true});
-  }
-  if(savedLive.frequencyFocus)[...nextLive?.querySelectorAll("[data-action='session-frequency']")||[]]
-   .find(b=>b.dataset.value===savedLive.frequencyFocus)?.focus({preventScroll:true});
-  const nextChart=nextLive?.querySelector(".session-live-scroll");
-  if(nextChart){nextChart.scrollLeft=savedLive.left;nextChart.scrollTop=savedLive.top;}
+  if(savedLive.refresh)nextLive?.querySelector("[data-action='live-session-refresh']")?.focus({preventScroll:true});
+  else if(savedLive.href)[...nextLive?.querySelectorAll("a")||[]].find(link=>link.href===savedLive.href)?.focus({preventScroll:true});
  }
  const financialPicker=document.getElementById("financial-sankey-period");
  if(financialPicker)financialPicker.addEventListener("change",()=>{
@@ -3164,14 +3136,6 @@ $("app").addEventListener("click",e=>{
      [candidate.id,candidate.name,candidate.group,"Investigación sin feed satelital","No iniciado",candidate.status,"N/D","N/D","no comparable"]:
      [id,name,group,gs?"Diario paper GS":technicalStage(id).label,record?.historical?"archivo_historico":record?"diario_paper":"sin_diario",record?.activity||"N/D",record?.return_pct??"N/D",record?.risk?.max_drawdown_pct??"N/D",record?.comparison?.eligible?"misma referencia":"no comparable"])
    ]);
-  }
- }
- else if(action==="session-frequency"&&["daily","weekly","other"].includes(value)&&liveSessionActive()){
-  if(liveSessionFrequency!==value){
-   liveSessionFrequency=value;
-   paintLiveSession();
-   const chart=$("monitoring-live-status")?.querySelector(".session-live-scroll");
-   if(chart)chart.scrollTop=0;
   }
  }
  else if(action==="live-session-refresh"){void refreshLiveSession(true);}
