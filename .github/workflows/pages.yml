@@ -322,6 +322,8 @@ jobs:
           if test -f research/hims/framework-2026-12-08.3/edition/EDITION_FILES.json; then
             python3 scripts/audit_hims_complete_release.py --package dist
           fi
+      - name: Verify and install the reviewed PLTR edition
+        run: python3 -B scripts/package_pltr.py dist
       - name: Exclude print proofs and private downloads from public artifacts
         run: |
           set -euo pipefail
