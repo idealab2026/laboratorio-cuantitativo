@@ -23,7 +23,7 @@
         {
           "id": "1.2",
           "status": "in_progress",
-          "body": "Las últimas cifras consolidadas realizadas corresponden al 30/09/2026. Las magnitudes de flujo de la tabla son nueve meses, no un ejercicio completo ni una previsión. FCF de caja = CFO − CapEx; liquidez = caja y valores negociables, excluida caja restringida; caja neta = liquidez − deuda financiera contable sin leases. Los múltiplos y referencia de valoración se reservan para G03.",
+          "body": "Las últimas cifras consolidadas realizadas corresponden al 30/09/2026. Las magnitudes de flujo de la tabla son nueve meses, no un ejercicio completo ni una previsión. FCF de caja = CFO − CapEx; liquidez = caja y valores negociables, excluida caja restringida; caja neta = liquidez − deuda financiera contable sin leases. La fotografía histórica de múltiplos de 3.14 sirve para comparar empresas en una misma fecha. La elección de referencias y la valoración prospectiva corresponden a G03.\n\nTres datos condicionan la lectura. A perímetro pro forma, el crecimiento de ventas de nueve meses sería del 46,66 %, frente al 66,35 % publicado (8.2). El flujo libre acumulado se deteriora en 3,818 M USD aunque mejora en el último trimestre (5.4). Y de los 3.572,965 M de cartera, la compañía espera reconocer aproximadamente un tercio en los próximos doce meses (4.1). El calendario de ejecución y cobro es decisivo para la tesis.",
           "refs": [
             "Q326",
             "K25"
@@ -99,8 +99,8 @@
         },
         {
           "id": "2.1",
-          "status": "in_progress",
-          "body": "Flujos de monetización: clientes comerciales e institucionales compran misiones de lanzamiento, productos de Space Systems y servicios espaciales. El desglose de nueve meses concilia con los ingresos consolidados: 161,323 + 506,322 + 34,603 = 702,248 M USD. El peso de cada rama es su ingreso dividido por 702,248. No hay un desglose monetario público exhaustivo por cliente o componente; el Sankey definitivo debe preservar este límite en lugar de inventar anchos. Se publica la conciliación de flujos y queda pendiente su representación gráfica completa.",
+          "status": "developed",
+          "body": "Los operadores comerciales y los clientes institucionales contratan lanzamientos, compran productos o encargan servicios espaciales. La anchura de cada flujo recoge ventas reconocidas en los primeros nueve meses de 2026, en M USD. Productos y servicios suman 506,322 + 34,603 = 540,925 dentro de Space Systems. Al añadir 161,323 de Launch se obtienen 702,248. Cada peso divide el importe de la rama entre ese total. No se conoce la facturación individual de todos los clientes. Por eso las bandas comienzan en las actividades y la identidad de los compradores se indica sin asignarles importes.",
           "refs": [
             "Q326"
           ],
@@ -171,11 +171,19 @@
         },
         {
           "id": "2.4",
-          "status": "in_progress",
-          "body": "Space Systems representa el 77,03 % de las ventas de nueve meses de 2026. Launch aporta el resto y su margen bruto observado es superior en ese período. La geografía se refiere al país de facturación, no a ubicación física del lanzamiento. Las tablas separan ambos desgloses y no los suman; queda completar la serie trimestral de geografía y segmentos del catálogo final.",
+          "status": "developed",
+          "body": "Space Systems representa el 77,03 % de las ventas de nueve meses de 2026. Launch aporta el resto y su margen bruto observado es superior en ese período. La geografía se refiere al país de facturación, no a ubicación física del lanzamiento. Las ventas de cada segmento suman el total, igual que el reconocimiento en un momento concreto y el reconocimiento por avance. Son dos cortes de las mismas ventas. El margen se obtiene dividiendo el beneficio bruto de cada segmento por su facturación y el peso por avance divide las ventas reconocidas durante la ejecución por el total. Los cuartos trimestres se reconstruyen restando los nueve meses al ejercicio. La nota geográfica anual del 10-K se basa en la dirección de facturación. El 10-Q de septiembre no ofrece una serie trimestral completa por país y se evita repartir el dato anual en cuatro partes.",
           "refs": [
             "K25",
-            "Q326"
+            "Q326",
+            "Q324",
+            "K24",
+            "Q125",
+            "Q225",
+            "Q325",
+            "Q126",
+            "Q226",
+            "K23"
           ],
           "tables": [
             {
@@ -242,6 +250,224 @@
                   "Resto",
                   "40,601",
                   "6,75 %"
+                ]
+              ]
+            },
+            {
+              "title": "Cómo se reconoce la venta · M USD por trimestre",
+              "columns": [
+                "Período",
+                "Launch",
+                "Margen bruto",
+                "Systems",
+                "Margen bruto",
+                "Ventas",
+                "En un momento",
+                "Por avance",
+                "Peso por avance",
+                "Fuente"
+              ],
+              "rows": [
+                [
+                  "2024Q4",
+                  "42,350",
+                  "29,40 %",
+                  "90,038",
+                  "27,06 %",
+                  "132,388",
+                  "65,477",
+                  "66,911",
+                  "50,54 %",
+                  "K24 − Q324"
+                ],
+                [
+                  "2025Q1",
+                  "35,592",
+                  "20,28 %",
+                  "86,977",
+                  "32,23 %",
+                  "122,569",
+                  "54,739",
+                  "67,830",
+                  "55,34 %",
+                  "Q125"
+                ],
+                [
+                  "2025Q2",
+                  "46,646",
+                  "30,48 %",
+                  "97,852",
+                  "32,87 %",
+                  "144,498",
+                  "70,326",
+                  "74,172",
+                  "51,33 %",
+                  "Q225"
+                ],
+                [
+                  "2025Q3",
+                  "40,921",
+                  "58,06 %",
+                  "114,159",
+                  "29,39 %",
+                  "155,080",
+                  "49,336",
+                  "105,744",
+                  "68,19 %",
+                  "Q325"
+                ],
+                [
+                  "2025Q4",
+                  "75,883",
+                  "47,54 %",
+                  "103,769",
+                  "30,99 %",
+                  "179,652",
+                  "92,339",
+                  "87,313",
+                  "48,60 %",
+                  "K25 − Q325"
+                ],
+                [
+                  "2026Q1",
+                  "63,663",
+                  "44,33 %",
+                  "136,685",
+                  "35,31 %",
+                  "200,348",
+                  "87,714",
+                  "112,634",
+                  "56,22 %",
+                  "Q126"
+                ],
+                [
+                  "2026Q2",
+                  "44,586",
+                  "42,86 %",
+                  "189,480",
+                  "34,55 %",
+                  "234,066",
+                  "94,326",
+                  "139,740",
+                  "59,70 %",
+                  "Q226"
+                ],
+                [
+                  "2026Q3",
+                  "53,074",
+                  "35,33 %",
+                  "214,760",
+                  "33,21 %",
+                  "267,834",
+                  "113,270",
+                  "154,564",
+                  "57,71 %",
+                  "Q326"
+                ]
+              ]
+            },
+            {
+              "title": "Beneficio bruto por trimestre · M USD",
+              "columns": [
+                "Período",
+                "Launch",
+                "Systems",
+                "Grupo",
+                "Fuente"
+              ],
+              "rows": [
+                [
+                  "2024Q4",
+                  "12,450",
+                  "24,367",
+                  "36,817",
+                  "K24 − Q324"
+                ],
+                [
+                  "2025Q1",
+                  "7,217",
+                  "28,030",
+                  "35,247",
+                  "Q125"
+                ],
+                [
+                  "2025Q2",
+                  "14,220",
+                  "32,168",
+                  "46,388",
+                  "Q225"
+                ],
+                [
+                  "2025Q3",
+                  "23,758",
+                  "33,556",
+                  "57,314",
+                  "Q325"
+                ],
+                [
+                  "2025Q4",
+                  "36,075",
+                  "32,157",
+                  "68,232",
+                  "K25 − Q325"
+                ],
+                [
+                  "2026Q1",
+                  "28,223",
+                  "48,270",
+                  "76,493",
+                  "Q126"
+                ],
+                [
+                  "2026Q2",
+                  "19,110",
+                  "65,466",
+                  "84,576",
+                  "Q226"
+                ],
+                [
+                  "2026Q3",
+                  "18,749",
+                  "71,322",
+                  "90,071",
+                  "Q326"
+                ]
+              ]
+            },
+            {
+              "title": "Geografía de facturación · M USD · K25, nota de segmentos",
+              "columns": [
+                "Ejercicio",
+                "EE. UU.",
+                "Canadá",
+                "Japón",
+                "Resto",
+                "Total"
+              ],
+              "rows": [
+                [
+                  "2023",
+                  "184,748",
+                  "36,116",
+                  "10,457",
+                  "13,271",
+                  "244,592"
+                ],
+                [
+                  "2024",
+                  "268,326",
+                  "104,388",
+                  "30,684",
+                  "32,816",
+                  "436,214"
+                ],
+                [
+                  "2025",
+                  "475,394",
+                  "20,166",
+                  "65,638",
+                  "40,601",
+                  "601,799"
                 ]
               ]
             }
@@ -518,14 +744,24 @@
         {
           "id": "3.7",
           "status": "in_progress",
-          "body": "El TAM debe delimitarse por vertical: lanzamiento mundial, fabricación y subsistemas, pruebas suborbitales y, solo tras cierre, servicios de Iridium. El mercado mundial de lanzamiento no es el SAM de Electron: deben excluirse misiones incompatibles, cautivas y soberanas. Para Neutron, la elegibilidad depende de su madurez. El SOM se construirá por vuelos, precio y contratos ejecutables, no aplicando una cuota arbitraria. La cifra de fabricación mundial tampoco es el TAM exacto de Space Systems; faltan denominadores por componente y programa.",
+          "body": "El TAM debe delimitarse por vertical: lanzamiento mundial, fabricación y subsistemas, pruebas suborbitales y, solo tras cierre, servicios de Iridium. El mercado mundial de lanzamiento no es el SAM de Electron: deben excluirse misiones incompatibles, cautivas y soberanas. Para Neutron, la elegibilidad depende de su madurez. El SOM se construirá por vuelos, precio y contratos ejecutables, no aplicando una cuota arbitraria. La cifra de fabricación mundial tampoco es el TAM exacto de Space Systems; faltan denominadores por componente y programa.\n\nPara acotar la oportunidad se parte de las ventas mundiales de cada actividad (TAM de referencia). El SAM es el gasto que la empresa podría atender con los productos y autorizaciones de la fecha. El SOM es la porción ganable dadas capacidad, calendario y competencia. N/D indica que falta un dato para estimarlo. Las adjudicaciones y las ventas observadas permiten contrastar un caso concreto. La cartera mide compromisos de varios ejercicios y no se suma al mercado anual.",
           "refs": [
             "SIA26",
             "SMALL",
             "ELE",
             "NEU",
             "NSSL",
-            "IRDM"
+            "IRDM",
+            "E263",
+            "E254",
+            "HASTE",
+            "SDA",
+            "SDA2",
+            "BRYCE",
+            "Q326",
+            "SYN",
+            "MERGER",
+            "SDAP"
           ],
           "tables": [
             {
@@ -552,19 +788,75 @@
                   "Incluye actividades ajenas a MSS"
                 ]
               ]
+            },
+            {
+              "title": "Mercado total, acceso y captura por actividad · cifras monetarias en M USD",
+              "columns": [
+                "Actividad y ámbito",
+                "TAM de referencia",
+                "SAM identificable",
+                "SOM y evidencia de captura",
+                "Cómo estimarlo y qué falta",
+                "Fuentes"
+              ],
+              "rows": [
+                [
+                  "Electron · mundial",
+                  "12.400 en 2025, todos los lanzadores",
+                  "N/D. Excluir misiones cautivas, incompatibles y que eligen vuelo compartido",
+                  "18 misiones orbitales en 2025. De las 4.466 cargas pequeñas mundiales, el 4 % viajó en lanzadores pequeños o micro",
+                  "Vuelos dedicados factibles por año × ingreso neto por vuelo. Una misión puede transportar varias cargas",
+                  "SIA26 · SMALL · BRYCE · E254"
+                ],
+                [
+                  "Neutron · mundial",
+                  "Comparte el TAM de lanzamiento con Electron",
+                  "Condicionado a disponibilidad y certificación. La elegibilidad no garantiza un pedido",
+                  "16 misiones en cartera dentro de las 117 del grupo a 3T26. Sin ingresos por vuelos realizados acreditados",
+                  "Modelar cada entrega. Los más de 515 contratados en el trimestre no son el valor de las 16 misiones. El precio base de 70 solo se anunció para varias",
+                  "NSSL · E263 · NEU"
+                ],
+                [
+                  "Pruebas suborbitales · EE. UU.",
+                  "N/D. Fuera del conteo orbital",
+                  "Cohorte observada de un contrato plurianual",
+                  "20 misiones por 190. Media aritmética de 9,5 por misión",
+                  "190 / 20. No identifica facturación individual ni cuota nacional",
+                  "HASTE"
+                ],
+                [
+                  "Space Systems · mundial",
+                  "20.400 de fabricación en 2025",
+                  "N/D. Excluir producción cautiva y programas no accesibles. Hay solapamiento entre componentes y plataformas",
+                  "18 de las 72 unidades de la convocatoria SDA de diciembre de 2025. En la de julio de 2026 no figura como adjudicatario principal",
+                  "Unidades entregables × precio propio más servicios diferenciados. Evitar doble conteo de componentes internos",
+                  "SIA26 · SDA · SDA2 · SDAP"
+                ],
+                [
+                  "Servicios móviles satelitales · mundial",
+                  "105.000 en servicios satelitales en 2025, categoría más amplia",
+                  "N/D. Excluir televisión y servicios ajenos al perímetro de red y licencias",
+                  "Iridium opera por separado. Sin ventas consolidadas en RKLB por esta compra al corte",
+                  "Abonados medios × ingreso mensual por usuario × meses, más contratos fijos. Condicionado al cierre",
+                  "IRDM · MERGER · SIA26"
+                ]
+              ]
             }
           ]
         },
         {
           "id": "3.8",
-          "status": "in_progress",
-          "body": "Las cifras SIA corresponden al año de actividad, aunque se publiquen al año siguiente. La variación es (2025/2024−1)×100. Novaspace estima 67.300 satélites y 840.000 M USD acumulados de fabricación y lanzamiento en la década hasta 2035; es una previsión externa, no una tasa anual de ventas. El promedio 840.000/10=84.000 M USD anuales no representa el año terminal. Se consultaron resúmenes públicos, no los estudios comerciales completos; falta construir la trayectoria sectorial por vertical.",
+          "status": "developed",
+          "body": "Las cifras SIA corresponden al año de actividad, aunque se publiquen al año siguiente. La variación es (2025/2024−1)×100. Novaspace estima 67.300 satélites y 840.000 M USD acumulados de fabricación y lanzamiento en la década hasta 2035; es una previsión externa, no una tasa anual de ventas. El promedio 840.000/10=84.000 M USD anuales no representa el año terminal. Se consultaron resúmenes públicos, no los estudios comerciales completos. Las series anuales se transcriben de SIA22 a SIA26 por orden cronológico. Crecimiento anual compuesto = (valor de 2025 / valor de 2021) elevado a 1/4, menos uno. Los importes se expresan en dólares nominales y cada edición redondea sus cifras. La definición de lanzamiento se refiere a ingresos mundiales en las primeras ediciones y se identifica como comercial en las últimas.\n\nLa fabricación apenas creció un 2 % en 2025 pese al auge del número de satélites. Novaspace estima que siete megaconstelaciones concentrarán el 73 % de las unidades y el 25 % del valor conjunto. Aplicando esa distribución a 840.000 M USD se obtienen 210.000 M para esas siete y 630.000 M para el resto. Ese remanente también incluye fabricación propia y encargos soberanos. La cifra que importa para Space Systems es el importe subcontratado que puede ganar y ejecutar con margen.",
           "refs": [
             "SIA25",
             "SIA26",
             "NOVA",
             "BRYCE",
-            "SMALL"
+            "SMALL",
+            "SIA22",
+            "SIA23",
+            "SIA24"
           ],
           "tables": [
             {
@@ -599,6 +891,47 @@
                   "155,3",
                   "165,2",
                   "6,37 %"
+                ]
+              ]
+            },
+            {
+              "title": "Mercados mundiales · miles de millones de USD · SIA22–SIA26",
+              "columns": [
+                "Actividad",
+                "2021",
+                "2022",
+                "2023",
+                "2024",
+                "2025",
+                "Tasa anual compuesta"
+              ],
+              "rows": [
+                [
+                  "Lanzamiento",
+                  "5,7",
+                  "7,0",
+                  "7,2",
+                  "9,3",
+                  "12,4",
+                  "21,45 %"
+                ],
+                [
+                  "Fabricación",
+                  "13,7",
+                  "15,8",
+                  "17,2",
+                  "20,0",
+                  "20,4",
+                  "10,47 %"
+                ],
+                [
+                  "Servicios",
+                  "118,0",
+                  "113,3",
+                  "110,2",
+                  "108,3",
+                  "105,0",
+                  "-2,88 %"
                 ]
               ]
             }
@@ -663,8 +996,8 @@
         },
         {
           "id": "3.14",
-          "status": "in_progress",
-          "body": "Comparación comercial: SpaceX es rival de lanzamiento y rideshare; Firefly compite en misiones pequeñas y spacecraft; MDA, Redwire y los fabricantes adjudicatarios de SDA compiten en actividades de sistemas espaciales. MDA también puede ser cliente de RKLB. La tabla compara Q3 2026 con Q3 2025: crecimiento = ventas nuevas/anteriores−1; márgenes = partida/ventas. SpaceX es solo el segmento Space, incluye desarrollo y no equivale al lanzamiento puro; los restantes son grupos con perímetros distintos. MDA informa CAD. Las definiciones de EBITDA ajustado no son uniformes. Falta comparar ROIC, FCF y múltiplos homogéneos, así como servicios MSS en la rama Iridium.",
+          "status": "developed",
+          "body": "Comparación comercial: SpaceX es rival de lanzamiento y rideshare; Firefly compite en misiones pequeñas y spacecraft; MDA, Redwire y los fabricantes adjudicatarios de SDA compiten en actividades de sistemas espaciales. MDA también puede ser cliente de RKLB. La tabla compara Q3 2026 con Q3 2025: crecimiento = ventas nuevas/anteriores−1; márgenes = partida/ventas. SpaceX es solo el segmento Space, incluye desarrollo y no equivale al lanzamiento puro; los restantes son grupos con perímetros distintos. MDA informa CAD. Las definiciones de EBITDA ajustado no son uniformes.\n\nEn nueve meses, RKLB gana escala más deprisa que Redwire y MDA. El margen de caja de −30,11 % mejora el de Redwire, pero sigue lejos del −8,56 % de MDA. Firefly incorpora SciTec. Del aumento de 207,062 M USD de sus ventas, 200,628 proceden de Spacecraft Solutions y 6,434 de lanzamiento. Tratar su crecimiento consolidado como expansión de la demanda de cohetes sería engañoso. Los comparables de fabricación tampoco justifican automáticamente el múltiplo de una plataforma integrada. La evidencia que permitiría defender la prima de RKLB sería la conversión de cartera en margen y caja por acción, junto con una entrada en servicio económicamente viable de Neutron.\n\nLas cuatro tablas posteriores al trimestre comparan grupos completos. En cada fila se usan los estados identificados en la columna final de la tabla de nueve meses, más ETF y ETF2 para los precios. Iridium figura por separado y su precio puede reflejar la operación anunciada. El EBIT es el resultado operativo publicado. FCF = caja de operaciones menos pagos brutos de inversión productiva, incluidos intangibles separados y sin adquisiciones de empresas. Cada margen divide la partida por ventas del período. Las diferencias entre NIIF y US GAAP, la capitalización de desarrollo y la clasificación de intereses limitan la equivalencia.\n\nEn Redwire se suman 15,040 de inversión material y 4,165 de intangible. En MDA se suman 160,5 y 38,3. Si se incluyen las ayudas de 8,9, el flujo de MDA mejora de −125,1 a −116,2 M CAD. En SpaceX se suman 48.069 de inmovilizado y 866 de intangibles, sin restar reembolsos por 1.372 ni añadir intereses capitalizados por separado. De los 48.069, el segmento Space representa 3.832. Usar el flujo del grupo para valorar solo lanzamientos trasladaría inversiones ajenas a ese negocio.\n\nCI = patrimonio contable más deuda financiera menos efectivo disponible y valores negociables. El retorno simplificado antes de impuestos divide el EBIT de nueve meses por la media de los dos saldos de CI, sin anualizar. Se excluyen arrendamientos separados y efectivo restringido. No se capitaliza I+D. Se incluyen en patrimonio las preferentes rescatables iniciales de Redwire (1.060,016 + 77,034) y SpaceX (2.573 + 38.752). El valor contable no equivale a la preferencia de liquidación. Para SpaceX se usa deuda sin arrendamientos de la nota de deuda. En Redwire la deuda incluye pagarés a vendedores (85,198 + 2,171 y 47,002 + 3,171), y la liquidez es 95,183 − 0,716 y 488,866 − 0,745. En Iridium se suman deuda garantizada corriente y a largo plazo. En Firefly la liquidez combina 792,966 + 100,008 al inicio y 409,285 + 125,447 al cierre. En SpaceX el cierre suma 51.294 + 38.561. En 5.6 se explica cuánto pesa la caja en el retorno de RKLB.\n\nLos precios se reconstruyen dividiendo el valor declarado en USD entre títulos de cada fondo el 30 de septiembre. Ambas carteras coinciden al centavo y pueden compartir proveedor de cotizaciones. Se usa el cociente redondeado a dos decimales. Para MDA se aplica el cambio de referencia de cierre publicado en FXCAD, 1,4188 CAD por USD. Es una conversión aproximada de la acción estadounidense. Las acciones de RKLB son 639,163713 millones de ordinarias más 40,951250 de preferentes equivalentes una sola vez, incluida la garantía de 5.8. En SpaceX se agregan 8.240 millones de títulos A y 5.339 de B con la misma referencia económica, sin prima de voto. El resto corresponde al saldo de ordinarias al cierre. Se excluyen incentivos futuros y derechos contingentes.\n\nVentas de doce meses = ejercicio 2025 + nueve meses de 2026 − nueve meses de 2025. En MDA el ejercicio suma 1.134,1 y 499,1 del último trimestre. Capitalización = precio redondeado × acciones equivalentes × factor de divisa. EV simplificado = capitalización + deuda − liquidez. Los dos múltiplos dividen respectivamente capitalización y EV por las ventas de doce meses. La base incluye solo los meses consolidados de las adquisiciones. Son reconstrucciones históricas con estados publicados después del cierre. No miden lo que el mercado conocía entonces ni sirven de prueba retrospectiva para 9.4. No se asigna múltiplo de salida.\n\nEl ingreso medio por lanzamiento de Rocket Lab pasa de 8,2 a 8,7 M USD en nueve meses según la definición de Q326. La diferencia es del 6,10 %. Una tarifa por una plaza en vuelo compartido no es el precio de una misión completa. Los precios comparables de contratos individuales y los retornos de capital por producto no están desglosados.",
           "refs": [
             "Q326",
             "E263",
@@ -675,7 +1008,22 @@
             "RDW",
             "RIDESHARE",
             "ALPHA",
-            "SDA"
+            "SDA",
+            "K25",
+            "FLY25",
+            "RDW25",
+            "RDWCASH",
+            "RDWACC",
+            "MDA2",
+            "FXCAD",
+            "SPXS1",
+            "IRDM",
+            "IRDM25",
+            "ETF",
+            "ETF2",
+            "SDA2",
+            "MERGER",
+            "E254"
           ],
           "tables": [
             {
@@ -736,32 +1084,609 @@
                   "-4,85 %"
                 ]
               ]
+            },
+            {
+              "title": "Comparación de grupos · enero a septiembre · millones de moneda local",
+              "columns": [
+                "Grupo",
+                "Divisa",
+                "Ventas 25",
+                "Ventas 26",
+                "Variación",
+                "EBIT 26",
+                "Margen EBIT",
+                "CFO 26",
+                "Inversión",
+                "FCF",
+                "FCF / ventas",
+                "Estados"
+              ],
+              "rows": [
+                [
+                  "RKLB",
+                  "USD",
+                  "422,147",
+                  "702,248",
+                  "66,35 %",
+                  "-192,672",
+                  "-27,44 %",
+                  "-127,254",
+                  "84,185",
+                  "-211,439",
+                  "-30,11 %",
+                  "Q326 · K25"
+                ],
+                [
+                  "FLY",
+                  "USD",
+                  "102,182",
+                  "309,244",
+                  "202,64 %",
+                  "-292,443",
+                  "-94,57 %",
+                  "-213,810",
+                  "56,648",
+                  "-270,458",
+                  "-87,46 %",
+                  "FLY · FLY25"
+                ],
+                [
+                  "RDW",
+                  "USD",
+                  "226,587",
+                  "323,081",
+                  "42,59 %",
+                  "-118,060",
+                  "-36,54 %",
+                  "-95,192",
+                  "19,205",
+                  "-114,397",
+                  "-35,41 %",
+                  "RDW · RDW25 · RDWCASH · RDWACC"
+                ],
+                [
+                  "MDA",
+                  "CAD",
+                  "1134,100",
+                  "1460,800",
+                  "28,81 %",
+                  "105,800",
+                  "7,24 %",
+                  "73,700",
+                  "198,800",
+                  "-125,100",
+                  "-8,56 %",
+                  "MDA · MDA2 · FXCAD"
+                ],
+                [
+                  "SPCX",
+                  "USD",
+                  "13714,000",
+                  "27083,000",
+                  "97,48 %",
+                  "705,000",
+                  "2,60 %",
+                  "13097,000",
+                  "48935,000",
+                  "-35838,000",
+                  "-132,33 %",
+                  "SPCX · SPXS1"
+                ],
+                [
+                  "IRDM",
+                  "USD",
+                  "658,719",
+                  "690,027",
+                  "4,75 %",
+                  "116,339",
+                  "16,86 %",
+                  "281,706",
+                  "79,238",
+                  "202,468",
+                  "29,34 %",
+                  "IRDM · IRDM25"
+                ]
+              ]
+            },
+            {
+              "title": "Capital invertido y retorno antes de impuestos · diciembre 2025 y septiembre 2026 · millones locales",
+              "columns": [
+                "Grupo",
+                "Patr. dic.",
+                "Deuda dic.",
+                "Liquidez dic.",
+                "CI dic.",
+                "Patr. sep.",
+                "Deuda sep.",
+                "Liquidez sep.",
+                "CI sep.",
+                "CI medio",
+                "ROIC 9M"
+              ],
+              "rows": [
+                [
+                  "RKLB",
+                  "1721,854",
+                  "154,111",
+                  "1098,824",
+                  "777,141",
+                  "5802,570",
+                  "3,005",
+                  "4703,849",
+                  "1101,726",
+                  "939,433",
+                  "-20,51 %"
+                ],
+                [
+                  "FLY",
+                  "1189,939",
+                  "288,540",
+                  "892,974",
+                  "585,505",
+                  "1143,526",
+                  "25,104",
+                  "534,732",
+                  "633,898",
+                  "609,702",
+                  "-47,96 %"
+                ],
+                [
+                  "RDW",
+                  "1137,050",
+                  "87,369",
+                  "94,467",
+                  "1129,952",
+                  "1609,135",
+                  "50,173",
+                  "488,121",
+                  "1171,187",
+                  "1150,569",
+                  "-10,26 %"
+                ],
+                [
+                  "MDA",
+                  "1372,100",
+                  "272,000",
+                  "152,000",
+                  "1492,100",
+                  "3050,000",
+                  "825,800",
+                  "2153,800",
+                  "1722,000",
+                  "1607,050",
+                  "6,58 %"
+                ],
+                [
+                  "SPCX",
+                  "41325,000",
+                  "21659,000",
+                  "24747,000",
+                  "38237,000",
+                  "176768,000",
+                  "37861,000",
+                  "89855,000",
+                  "124774,000",
+                  "81505,500",
+                  "0,86 %"
+                ],
+                [
+                  "IRDM",
+                  "462,600",
+                  "1760,526",
+                  "96,501",
+                  "2126,625",
+                  "576,959",
+                  "2139,328",
+                  "97,853",
+                  "2618,434",
+                  "2372,529",
+                  "4,90 %"
+                ]
+              ]
+            },
+            {
+              "title": "Valor por acción el 30/09/2026 · dos carteras publicadas ante la SEC · USD",
+              "columns": [
+                "Grupo",
+                "Títulos ETF",
+                "Valor ETF",
+                "USD / título",
+                "Títulos ETF2",
+                "Valor ETF2",
+                "USD / título",
+                "USD usado",
+                "Divisa local / USD"
+              ],
+              "rows": [
+                [
+                  "RKLB",
+                  "301505",
+                  "21008868",
+                  "69,6800",
+                  "66146",
+                  "4609053",
+                  "69,6800",
+                  "69,68",
+                  "1,0000"
+                ],
+                [
+                  "FLY",
+                  "371935",
+                  "8610295",
+                  "23,1500",
+                  "61873",
+                  "1432360",
+                  "23,1500",
+                  "23,15",
+                  "1,0000"
+                ],
+                [
+                  "RDW",
+                  "763793",
+                  "7973999",
+                  "10,4400",
+                  "99326",
+                  "1036963",
+                  "10,4400",
+                  "10,44",
+                  "1,0000"
+                ],
+                [
+                  "MDA",
+                  "310610",
+                  "9203374",
+                  "29,6300",
+                  "50506",
+                  "1496493",
+                  "29,6300",
+                  "29,63",
+                  "1,4188"
+                ],
+                [
+                  "SPCX",
+                  "289908",
+                  "43735521",
+                  "150,8600",
+                  "74107",
+                  "11179782",
+                  "150,8600",
+                  "150,86",
+                  "1,0000"
+                ],
+                [
+                  "IRDM",
+                  "182155",
+                  "8725225",
+                  "47,9000",
+                  "33036",
+                  "1582424",
+                  "47,9000",
+                  "47,90",
+                  "1,0000"
+                ]
+              ]
+            },
+            {
+              "title": "Múltiplos históricos reconstruidos a 30/09/2026 · importes y acciones en millones",
+              "columns": [
+                "Grupo",
+                "Divisa",
+                "Ventas 2025",
+                "Ventas 12 meses",
+                "Acc. equivalentes",
+                "Capitalización",
+                "Deuda neta",
+                "EV simplificado",
+                "Precio / ventas",
+                "EV / ventas"
+              ],
+              "rows": [
+                [
+                  "RKLB",
+                  "USD",
+                  "601,799",
+                  "881,900",
+                  "680,114963",
+                  "47390,411",
+                  "-4700,844",
+                  "42689,567",
+                  "53,74×",
+                  "48,41×"
+                ],
+                [
+                  "FLY",
+                  "USD",
+                  "159,855",
+                  "366,917",
+                  "171,627000",
+                  "3973,165",
+                  "-509,628",
+                  "3463,537",
+                  "10,83×",
+                  "9,44×"
+                ],
+                [
+                  "RDW",
+                  "USD",
+                  "335,381",
+                  "431,875",
+                  "250,181098",
+                  "2611,891",
+                  "-437,948",
+                  "2173,943",
+                  "6,05×",
+                  "5,03×"
+                ],
+                [
+                  "MDA",
+                  "CAD",
+                  "1633,200",
+                  "1959,900",
+                  "162,174747",
+                  "6817,671",
+                  "-1328,000",
+                  "5489,671",
+                  "3,48×",
+                  "2,80×"
+                ],
+                [
+                  "SPCX",
+                  "USD",
+                  "18674,000",
+                  "32043,000",
+                  "13579,000000",
+                  "2048527,940",
+                  "-51994,000",
+                  "1996533,940",
+                  "63,93×",
+                  "62,31×"
+                ],
+                [
+                  "IRDM",
+                  "USD",
+                  "871,659",
+                  "902,967",
+                  "106,154000",
+                  "5084,777",
+                  "2041,475",
+                  "7126,252",
+                  "5,63×",
+                  "7,89×"
+                ]
+              ]
+            },
+            {
+              "title": "Competencia por producto y canal · cifras de 9M26 frente a 9M25 salvo indicación",
+              "columns": [
+                "Proveedor",
+                "Producto y acceso al cliente",
+                "Evidencia comercial",
+                "Implicación para Rocket Lab",
+                "Fuente"
+              ],
+              "rows": [
+                [
+                  "SpaceX",
+                  "Lanzamiento dedicado o compartido para operadores y administraciones",
+                  "Ingresos externos por lanzamiento de 2.056 a 2.108 M USD. Space registra 3.348 M de ingresos, 3.231 en I+D y EBIT de −1.211",
+                  "El cliente flexible puede compartir vuelo. Una misión dedicada debe justificar el coste por calendario y condiciones de servicio. Los vuelos propios no generan idéntica facturación",
+                  "SPCX · RIDESHARE"
+                ],
+                [
+                  "Firefly",
+                  "Alpha y soluciones espaciales para clientes institucionales y comerciales",
+                  "Lanzamiento de 20,943 a 27,377 M USD y soluciones espaciales de 81,239 a 281,867",
+                  "Examinar cadencia, entregas y dependencia de adquisiciones antes de comparar crecimiento",
+                  "FLY · FLY25 · ALPHA"
+                ],
+                [
+                  "MDA Space",
+                  "Plataformas y subsistemas para operadores y grandes programas",
+                  "Sistemas de satélites de 738,1 a 1.007,5 M CAD. Pedidos / ventas = 1.397 / 1.460,8 = 0,956. Cartera de 4.392,8 a 3.949,1",
+                  "Puede contratar a Rocket Lab y competir por otras plataformas. Las entregas superan los pedidos en el período",
+                  "MDA · MDA2 · Q326"
+                ],
+                [
+                  "Redwire",
+                  "Componentes e integración en programas industriales y públicos",
+                  "Ventas de grupo de 226,587 a 323,081 M USD y FCF de −114,397. El perímetro mezcla actividades",
+                  "La comparación útil es el coste y el plazo de suministro por contrato. Los precios por componente no están desglosados",
+                  "RDW · RDW25"
+                ],
+                [
+                  "Contratistas principales de la SDA",
+                  "Licitaciones públicas de plataformas",
+                  "Lockheed Martin, Northrop Grumman, L3Harris y Sierra Space aparecen en las dos convocatorias estudiadas en 3.15, consideradas en conjunto",
+                  "Competir por el contrato principal y vender subsistemas son rutas distintas. Las condiciones de cada lote alteran el valor unitario",
+                  "SDA · SDA2"
+                ],
+                [
+                  "Iridium",
+                  "Servicio móvil mediante distribuidores y contratos institucionales",
+                  "Crecimiento del 4,75 % con FCF positivo de 202,468 M USD. Comparables de servicio en 8.4",
+                  "La compra cambiaría la mezcla, la deuda y la reinversión. La caja de Iridium no está disponible en las cuentas actuales de Rocket Lab",
+                  "IRDM · MERGER"
+                ]
+              ]
             }
           ]
         },
         {
           "id": "3.15",
-          "status": "in_progress",
-          "body": "De las 21 misiones de 2025 reportadas por RKLB, tres fueron HASTE suborbitales; el numerador orbital indicativo es 18. Frente a 325 intentos orbitales mundiales, el cociente 18/325=5,54 % mide conteo de misiones, no cuota monetaria ni mercado accesible. BryceTech indica que aproximadamente el 4 % de los satélites pequeños se lanzó con lanzadores pequeños o microlanzadores. En la cohorte SDA de 72 satélites, RKLB obtuvo 18 (25 % de unidades); no extrapolar esa cuota a otras rondas. Faltan denominadores comparables por producto y cliente.",
+          "status": "developed",
+          "body": "De las 21 misiones de 2025 reportadas por RKLB, tres fueron HASTE suborbitales; el numerador orbital indicativo es 18. Frente a 325 intentos orbitales mundiales, el cociente 18/325=5,54 % mide conteo de misiones, no cuota monetaria ni mercado accesible. BryceTech indica que aproximadamente el 4 % de los satélites pequeños se lanzó con lanzadores pequeños o microlanzadores. En la cohorte SDA de 72 satélites, RKLB obtuvo 18 (25 % de unidades); no extrapolar esa cuota a otras rondas. Faltan denominadores comparables por producto y cliente.\n\nLas dos rondas siguientes miden adjudicación principal dentro de cada convocatoria. Se divide el importe potencial de cada proveedor por la suma de los importes de esa misma nota de la SDA. La primera suma 3.512 M USD a partir de cifras redondeadas. El folleto de Rocket Lab (SDAP) cita 806 de base y 10 de opciones, total potencial 816. No se ha conciliado la diferencia de 11 frente a los 805 del cliente. Para la cuota se conserva la publicación del comprador en todas las filas. Los importes no se acumulan entre fuentes. En julio de 2026 la SDA identificó dos adjudicatarios por 1.753 M y 36 unidades. La ausencia de RKLB como contratista principal no prueba que concursase, perdiese o carezca de ventas como subcontratista.",
           "refs": [
             "E254",
             "BRYCE",
             "SMALL",
             "SDA",
-            "SDA2"
+            "SDA2",
+            "SDAP",
+            "SIA26"
           ],
-          "tables": []
+          "tables": [
+            {
+              "title": "Posición en dos convocatorias de la SDA · importes potenciales, M USD",
+              "columns": [
+                "Fuente",
+                "Adjudicatario",
+                "Unidades",
+                "Cuota uds.",
+                "Importe",
+                "Cuota valor",
+                "Mercado delimitado",
+                "Variación comparable"
+              ],
+              "rows": [
+                [
+                  "Dic. 2025 · SDA",
+                  "Lockheed Martin",
+                  "18",
+                  "25,00 %",
+                  "1100",
+                  "31,32 %",
+                  "SDA · TRKT3",
+                  "N/D · lotes diferentes"
+                ],
+                [
+                  "Dic. 2025 · SDA",
+                  "Rocket Lab",
+                  "18",
+                  "25,00 %",
+                  "805",
+                  "22,92 %",
+                  "SDA · TRKT3",
+                  "N/D · lotes diferentes"
+                ],
+                [
+                  "Dic. 2025 · SDA",
+                  "Northrop Grumman",
+                  "18",
+                  "25,00 %",
+                  "764",
+                  "21,75 %",
+                  "SDA · TRKT3",
+                  "N/D · lotes diferentes"
+                ],
+                [
+                  "Dic. 2025 · SDA",
+                  "L3Harris",
+                  "18",
+                  "25,00 %",
+                  "843",
+                  "24,00 %",
+                  "SDA · TRKT3",
+                  "N/D · lotes diferentes"
+                ],
+                [
+                  "Jul. 2026 · SDA2",
+                  "L3Harris",
+                  "18",
+                  "50,00 %",
+                  "955",
+                  "54,48 %",
+                  "SDA · AMDT3",
+                  "N/D · lotes diferentes"
+                ],
+                [
+                  "Jul. 2026 · SDA2",
+                  "Sierra Space",
+                  "18",
+                  "50,00 %",
+                  "798",
+                  "45,52 %",
+                  "SDA · AMDT3",
+                  "N/D · lotes diferentes"
+                ],
+                [
+                  "Jul. 2026 · SDA2",
+                  "Rocket Lab",
+                  "0",
+                  "0,00 %",
+                  "0",
+                  "0,00 %",
+                  "SDA · AMDT3",
+                  "N/D · lotes diferentes"
+                ]
+              ]
+            }
+          ]
         },
         {
           "id": "4.1",
           "status": "in_progress",
-          "body": "La base de pedidos es una señal de capacidad comercial. Synspective contrató 20 nuevas misiones en septiembre de 2026, elevando su total a 47; esto prueba repetición comercial, no exclusividad ni retención universal. La cartera total pasa de 1.847,322 M USD a 3.572,965 entre diciembre de 2025 y septiembre de 2026, incremento 93,41 %. La cartera no es venta realizada. Faltan métricas de captación, retención y precio comparable por cliente.",
+          "body": "La base de pedidos es una señal de capacidad comercial. Synspective contrató 20 nuevas misiones en septiembre de 2026, elevando su total a 47; esto prueba repetición comercial, no exclusividad ni retención universal. La cartera total pasa de 1.847,322 M USD a 3.572,965 entre diciembre de 2025 y septiembre de 2026, incremento 93,41 %. La cartera no es venta realizada. Faltan métricas de captación, retención y precio comparable por cliente.\n\nA septiembre, Launch representa 1.848,3 M USD y Space Systems 1.724,7 de la cartera. La suma de los saldos redondeados, 3.573,0, concilia con 3.572,965. La empresa prevé reconocer aproximadamente un 33 % en los doce meses siguientes. Aplicado al saldo exacto equivale a unos 1.179 M, y el 67 % restante a unos 2.394 M. Son ventanas de reconocimiento, no cobros garantizados. No extrapolar ese 33 % como tasa anual constante ni sumar a la cartera los anuncios que ya recoge.\n\nQ326, nota 3, documenta cuatro acuerdos comerciales con financiación de hitos. El saldo no devenga intereses hasta el primer lanzamiento y luego se prevén 12 pagos trimestrales. La financiación aumenta en 18,062 M USD, un 78,91 %. Una demora puede alargar el tiempo entre venta y cobro. No se conoce el solapamiento con los principales clientes ni se deduce morosidad a partir del saldo.",
           "refs": [
             "K25",
             "Q326",
-            "SYN"
+            "SYN",
+            "E263"
           ],
-          "tables": []
+          "tables": [
+            {
+              "title": "Financiación concedida a clientes · saldo en M USD · Q326",
+              "columns": [
+                "Fecha",
+                "Corriente",
+                "No corriente",
+                "Total"
+              ],
+              "rows": [
+                [
+                  "Dic. 2025",
+                  "6,750",
+                  "16,138",
+                  "22,888"
+                ],
+                [
+                  "Sep. 2026",
+                  "11,550",
+                  "29,400",
+                  "40,950"
+                ]
+              ]
+            },
+            {
+              "title": "Indicadores comerciales y de ejecución · septiembre de 2026",
+              "columns": [
+                "Indicador",
+                "Base",
+                "Dato",
+                "Lectura",
+                "Fuente"
+              ],
+              "rows": [
+                [
+                  "Cartera del grupo",
+                  "1.847,322 M USD a dic. 25",
+                  "3.572,965 M USD",
+                  "Aumento del 93,41 % sobre diciembre. Incluye adquisiciones",
+                  "Q326"
+                ],
+                [
+                  "Misiones en cartera",
+                  "Total de lanzamientos",
+                  "117, de ellas 16 de Neutron",
+                  "Las 16 suponen el 13,68 % de las unidades contratadas. Los ingresos por misión difieren",
+                  "E263"
+                ],
+                [
+                  "Repetición comercial",
+                  "Synspective",
+                  "20 nuevas, 47 en total",
+                  "Se acumulan pedidos históricos, no vuelos pendientes de este cliente",
+                  "SYN"
+                ],
+                [
+                  "Ingresos por lanzamiento",
+                  "8,2 M USD en 9M25",
+                  "8,7 M USD en 9M26",
+                  "Variación de 6,10 % con distinta mezcla de misiones",
+                  "Q326"
+                ]
+              ]
+            }
+          ]
         },
         {
           "id": "4.2",
@@ -890,15 +1815,67 @@
         },
         {
           "id": "4.4",
-          "status": "in_progress",
-          "body": "La organización combina ingeniería, fabricación, finanzas, legal y gestión de misión. La dirección incorporó experiencia en fabricación a escala con Frank Klein y separó el responsable contable principal del CFO en junio de 2026 al nombrar a Agostino Ricupati. Estas decisiones pueden mejorar control y capacidad operativa, pero no acreditan por sí solas productividad ni reducción de riesgo. Queda completar la serie de plantilla, productividad y rotación publicadas.",
+          "status": "developed",
+          "body": "La organización combina ingeniería, fabricación, finanzas, legal y gestión de misión. La dirección incorporó experiencia en fabricación a escala con Frank Klein y separó el responsable contable principal del CFO en junio de 2026 al nombrar a Agostino Ricupati. Estas decisiones pueden mejorar control y capacidad operativa, pero no acreditan por sí solas productividad ni reducción de riesgo. La venta anual por empleado de cierre divide ventas en miles de USD entre plantilla. Si la empresa solo facilita un mínimo, se muestra un techo aproximado para la ratio. El crecimiento por compras y las distintas fechas de incorporación impiden deducir productividad individual a partir de este cociente. La rotación voluntaria, el coste por perfil y las horas por unidad no se han podido verificar de manera comparable.",
           "refs": [
             "TEAM",
             "CAO",
             "K25",
-            "Q326"
+            "Q326",
+            "K21",
+            "K22",
+            "K23",
+            "K24"
           ],
-          "tables": []
+          "tables": [
+            {
+              "title": "Plantilla al cierre y facturación anual · secciones de capital humano e ingresos",
+              "columns": [
+                "Año",
+                "Empleados",
+                "Ventas M USD",
+                "Miles USD por empleado",
+                "Fuente"
+              ],
+              "rows": [
+                [
+                  "2021",
+                  "≈ 758",
+                  "62,237",
+                  "≈ 82,1",
+                  "K21"
+                ],
+                [
+                  "2022",
+                  "≈ 1400",
+                  "210,996",
+                  "≈ 150,7",
+                  "K22"
+                ],
+                [
+                  "2023",
+                  "≈ 1650",
+                  "244,592",
+                  "≈ 148,2",
+                  "K23"
+                ],
+                [
+                  "2024",
+                  "Más de 2100",
+                  "436,214",
+                  "Techo ≈ 207,7",
+                  "K24"
+                ],
+                [
+                  "2025",
+                  "Más de 2600",
+                  "601,799",
+                  "Techo ≈ 231,5",
+                  "K25"
+                ]
+              ]
+            }
+          ]
         },
         {
           "id": "4.5",
@@ -1000,14 +1977,15 @@
         },
         {
           "id": "5.1",
-          "status": "in_progress",
-          "body": "Conciliación de la cuenta de resultados de nueve meses de 2026: se parte de ventas y se restan coste de ventas, I+D y SG&A; después se incorpora resultado no operativo e impuesto. Todas las cifras son M USD y corresponden al mismo período. El saldo reproduce el resultado neto; la gráfica Sankey financiera definitiva queda pendiente.",
+          "status": "developed",
+          "body": "El margen bruto de los nueve meses de 2026 cubre el 56,59 % de los gastos operativos. A los 251,140 M USD de beneficio bruto les faltan 192,672 para cubrir los 261,330 de I+D y 182,482 de administración y ventas. El diagrama muestra esa pérdida como diferencia contable, sin confundirla con financiación recibida ni con consumo de caja. El resultado no operativo y el impuesto se suman con su signo para llegar al resultado neto.\n\nLa tabla de doce meses a septiembre de 2026 añade a cada partida de 2025 el acumulado de 2026 y resta el acumulado comparable de 2025. Se usan los estados consolidados de K25 y Q326. Un saldo de impuesto positivo indica beneficio fiscal.",
           "refs": [
-            "Q326"
+            "Q326",
+            "K25"
           ],
           "tables": [
             {
-              "title": "Puente de resultados GAAP",
+              "title": "Puente de resultados GAAP · 9M 2026",
               "columns": [
                 "Partida",
                 "M USD"
@@ -1054,13 +2032,95 @@
                   "−173,957"
                 ]
               ]
+            },
+            {
+              "title": "Cuenta de resultados de doce meses a septiembre de 2026 · M USD",
+              "columns": [
+                "Partida",
+                "2025",
+                "9M26",
+                "9M25",
+                "Doce meses"
+              ],
+              "rows": [
+                [
+                  "Ingresos",
+                  "601,799",
+                  "702,248",
+                  "422,147",
+                  "881,900"
+                ],
+                [
+                  "Coste de ventas",
+                  "-394,618",
+                  "-451,108",
+                  "-283,198",
+                  "-562,528"
+                ],
+                [
+                  "Beneficio bruto",
+                  "207,181",
+                  "251,140",
+                  "138,949",
+                  "319,372"
+                ],
+                [
+                  "I+D",
+                  "-270,716",
+                  "-261,330",
+                  "-191,937",
+                  "-340,109"
+                ],
+                [
+                  "SG&A",
+                  "-165,303",
+                  "-182,482",
+                  "-124,808",
+                  "-222,977"
+                ],
+                [
+                  "EBIT",
+                  "-228,838",
+                  "-192,672",
+                  "-177,796",
+                  "-243,714"
+                ],
+                [
+                  "Otros ingresos netos",
+                  "2,941",
+                  "25,753",
+                  "-6,457",
+                  "35,151"
+                ],
+                [
+                  "Pérdida antes de impuestos",
+                  "-225,897",
+                  "-166,919",
+                  "-184,253",
+                  "-208,563"
+                ],
+                [
+                  "Impuesto",
+                  "27,688",
+                  "-7,038",
+                  "38,966",
+                  "-18,316"
+                ],
+                [
+                  "Pérdida neta",
+                  "-198,209",
+                  "-173,957",
+                  "-145,287",
+                  "-226,879"
+                ]
+              ]
             }
           ]
         },
         {
           "id": "5.2",
           "status": "in_progress",
-          "body": "Serie histórica GAAP conciliada con los estados; los últimos dos períodos de la tabla son nueve meses comparables. Los ingresos aumentan, pero las pérdidas absolutas siguen siendo relevantes. No mezclar resultados parciales con anuales. El LTM septiembre 2026 se calcula FY2025+9M26−9M25: ventas 881,900 M USD y EBIT -243,714 M USD. Se completa la cuenta de resultados de ocho trimestres consecutivos a partir de los comunicados SEC respectivos: EBIT = beneficio bruto − I+D − SG&A, margen EBIT = EBIT/ventas. Se mantiene la tabla anual; las series de caja, capital y financiación están separadas en 5.4–5.9 y aún no están completamente reconstruidas a frecuencia trimestral. Los resultados netos no sustituyen al EBIT: intereses, impuestos y partidas no operativas alteran la comparación.",
+          "body": "Serie histórica GAAP conciliada con los estados; los últimos dos períodos de la tabla son nueve meses comparables. Los ingresos aumentan, pero las pérdidas absolutas siguen siendo relevantes. No mezclar resultados parciales con anuales. El LTM septiembre 2026 se calcula FY2025+9M26−9M25: ventas 881,900 M USD y EBIT -243,714 M USD. Se completa la cuenta de resultados de ocho trimestres consecutivos a partir de los comunicados SEC respectivos: EBIT = beneficio bruto − I+D − SG&A, margen EBIT = EBIT/ventas. La caja trimestral se concilia en 5.4. Las series de capital y financiación de 5.6–5.8 mantienen una frecuencia inferior.4–5.9 y aún no están completamente reconstruidas a frecuencia trimestral. Los resultados netos no sustituyen al EBIT: intereses, impuestos y partidas no operativas alteran la comparación.",
           "refs": [
             "K21",
             "K22",
@@ -1491,14 +2551,20 @@
         {
           "id": "5.4",
           "status": "in_progress",
-          "body": "FCF de caja = CFO−CapEx total pagado. No es FCFF económico ni FCF normalizado MIDAS. La suma de FY2021–25 y 9M26, sin duplicar 9M25, es -1049,242 M USD. El LTM septiembre 2026 se obtiene por diferencia de períodos: −321,806−211,439+207,621=-325,624. No se ha separado mantenimiento y crecimiento de forma verificable por proyecto. No aplicar múltiplos de flujo positivo a un denominador negativo.",
+          "body": "FCF de caja = CFO−CapEx total pagado. No es FCFF económico ni FCF normalizado MIDAS. La suma de FY2021–25 y 9M26, sin duplicar 9M25, es -1049,242 M USD. El LTM septiembre 2026 se obtiene por diferencia de períodos: −321,806−211,439+207,621=-325,624. No se ha separado mantenimiento y crecimiento de forma verificable por proyecto. No aplicar múltiplos de flujo positivo a un denominador negativo.\n\nPara aislar un trimestre se resta al flujo acumulado el acumulado anterior del mismo ejercicio, partiendo de cero en enero. Los saldos de partida de septiembre de 2024 son −46,503 de CFO y 45,539 de inversión (Q324). El margen de caja divide FCF por ventas trimestrales de 5.2. En 3T26, el cobro neto de las operaciones fue positivo en 7,153 M USD y no cubrió los 31,073 de inversión. El déficit trimestral se redujo a 23,920. En nueve meses, frente a 2025, el CFO empeoró en 26,264 y el desembolso de inversión cayó en 22,446. La diferencia explica por qué el FCF aún empeora en 3,818 pese al crecimiento de las ventas.",
           "refs": [
             "K21",
             "K22",
             "K23",
             "K24",
             "K25",
-            "Q326"
+            "Q326",
+            "Q324",
+            "Q125",
+            "Q225",
+            "Q325",
+            "Q126",
+            "Q226"
           ],
           "tables": [
             {
@@ -1561,6 +2627,101 @@
                   "66,001"
                 ]
               ]
+            },
+            {
+              "title": "Flujo de caja acumulado y trimestral · M USD",
+              "columns": [
+                "Período",
+                "CFO acum.",
+                "Inversión acum.",
+                "CFO trim.",
+                "Inversión trim.",
+                "FCF trim.",
+                "FCF / ventas",
+                "Fuente"
+              ],
+              "rows": [
+                [
+                  "2024Q4",
+                  "-48,890",
+                  "67,093",
+                  "-2,387",
+                  "21,554",
+                  "-23,941",
+                  "-18,08 %",
+                  "K24"
+                ],
+                [
+                  "2025Q1",
+                  "-54,225",
+                  "28,677",
+                  "-54,225",
+                  "28,677",
+                  "-82,902",
+                  "-67,64 %",
+                  "Q125"
+                ],
+                [
+                  "2025Q2",
+                  "-77,467",
+                  "60,719",
+                  "-23,242",
+                  "32,042",
+                  "-55,284",
+                  "-38,26 %",
+                  "Q225"
+                ],
+                [
+                  "2025Q3",
+                  "-100,990",
+                  "106,631",
+                  "-23,523",
+                  "45,912",
+                  "-69,435",
+                  "-44,77 %",
+                  "Q325"
+                ],
+                [
+                  "2025Q4",
+                  "-165,521",
+                  "156,285",
+                  "-64,531",
+                  "49,654",
+                  "-114,185",
+                  "-63,56 %",
+                  "K25"
+                ],
+                [
+                  "2026Q1",
+                  "-50,332",
+                  "27,065",
+                  "-50,332",
+                  "27,065",
+                  "-77,397",
+                  "-38,63 %",
+                  "Q126"
+                ],
+                [
+                  "2026Q2",
+                  "-134,407",
+                  "53,112",
+                  "-84,075",
+                  "26,047",
+                  "-110,122",
+                  "-47,05 %",
+                  "Q226"
+                ],
+                [
+                  "2026Q3",
+                  "-127,254",
+                  "84,185",
+                  "7,153",
+                  "31,073",
+                  "-23,920",
+                  "-8,93 %",
+                  "Q326"
+                ]
+              ]
             }
           ]
         },
@@ -1579,7 +2740,7 @@
         {
           "id": "5.6",
           "status": "in_progress",
-          "body": "ROIC simplificado antes de impuestos = EBIT/CI medio. CI neto contable = patrimonio + deuda financiera − caja y valores negociables; CI medio = promedio de saldos inicial y final. Incluye goodwill y no capitaliza I+D ni añade leases. Ejemplo FY2025: CI 777,141 M USD, previo 304,263; promedio 540,702 y retorno -42,32 %. LTM septiembre 2026: −243,714/(673,415+1.101,726)×2 = -27,46 %. No es ROIC normalizado después de impuestos ni retorno de un proyecto. La reinversión y sensibilidad por I+D, caja operativa y arrendamientos quedan pendientes.",
+          "body": "ROIC simplificado antes de impuestos = EBIT/CI medio. CI neto contable = patrimonio + deuda financiera − caja y valores negociables; CI medio = promedio de saldos inicial y final. Incluye goodwill y no capitaliza I+D ni añade leases. Ejemplo FY2025: CI 777,141 M USD, previo 304,263; promedio 540,702 y retorno -42,32 %. LTM septiembre 2026: −243,714/(673,415+1.101,726)×2 = -27,46 %. No es ROIC normalizado después de impuestos ni retorno de un proyecto. Quedan pendientes la reinversión por proyecto y la sensibilidad a I+D y arrendamientos.\n\nPrueba del denominador. Si la totalidad de la liquidez se considerara necesaria para operar, el capital de septiembre de 2025 sería 673,415 + 1.022,942 = 1.696,357 y el de septiembre de 2026 ascendería a 1.101,726 + 4.703,849 = 5.805,575. El EBIT de doce meses sobre la media resultaría -6,50 %. El cambio respecto al −27,46 % se explica solo por el denominador. El EBIT sigue siendo negativo. En 2025, la variación de EBIT sobre la de capital neto fue (−228,838 + 189,801) / (777,141 − 304,263) = -8,26 %. El capital invertido aún puede estar en desarrollo y las adquisiciones alteran los saldos. Ese cociente histórico no identifica el retorno de cada nueva inversión.",
           "refs": [
             "K21",
             "K22",
@@ -1713,14 +2874,16 @@
         {
           "id": "5.8",
           "status": "in_progress",
-          "body": "La base económica equivalente pasó de 450,180479 millones de títulos al cierre 2021 a 680,114963 millones en septiembre 2026, incremento 51,08 %. La última cifra incluye garantía forward; excluirla implica 672,663763 millones y no se debe contar otra emisión por su liquidación. Puente de nueve meses 2026: 589.525.802 + 6.925.396 de planes + 51.273.828 de ATM/garantía + 30.112.935 de conversión de deuda + 2.277.002 por adquisición = 680.114.963 títulos. No equivale al EPS ponderado ni plenamente diluido. Completar serie de EPS y derechos de cada fecha antes de valorar.",
+          "body": "La base económica equivalente pasó de 450,180479 millones de títulos al cierre 2021 a 680,114963 millones en septiembre 2026, incremento 51,08 %. La última cifra incluye garantía forward; excluirla implica 672,663763 millones y no se debe contar otra emisión por su liquidación. Puente de nueve meses 2026: 589.525.802 + 6.925.396 de planes + 51.273.828 de ATM/garantía + 30.112.935 de conversión de deuda + 2.277.002 por adquisición = 680.114.963 títulos. No equivale al EPS ponderado ni plenamente diluido. Completar serie de EPS y derechos de cada fecha antes de valorar. El efecto mecánico de excluir los 7,451200 millones de títulos en garantía a precio y deuda neta constantes sería reducir la capitalización de septiembre en 7,451200 × 69,68 = 519,200 M USD y el EV sobre ventas de 48,41 a 47,82 veces, según los datos de 3.14. El balance los considera emitidos y en circulación.",
           "refs": [
             "K21",
             "K22",
             "K23",
             "K24",
             "K25",
-            "Q326"
+            "Q326",
+            "ETF",
+            "ETF2"
           ],
           "tables": [
             {
@@ -1761,7 +2924,7 @@
         {
           "id": "5.9",
           "status": "in_progress",
-          "body": "Alertas contables: ASC606 requiere estimaciones de costes a completar; 57,95 % de ventas 9M26 se reconoce durante ejecución. El auditor FY2025 identifica el reconocimiento over-time como asunto crítico. La dirección informa posible exposición a penalizaciones del contrato MDA de 17 plataformas, sin importe neto estimable. En 2021 existían debilidades materiales de control; los informes siguientes documentan remediación y opiniones favorables. Ni los controles ni la ausencia de deterioros prueban inexistencia de riesgo. Mantener PPA provisionales, contingencias y ajustes no recurrentes separados; no se acusa de fraude.",
+          "body": "Alertas contables: ASC606 requiere estimaciones de costes a completar; 57,95 % de ventas 9M26 se reconoce durante ejecución. El auditor FY2025 identifica el reconocimiento over-time como asunto crítico. La dirección informa posible exposición a penalizaciones del contrato MDA de 17 plataformas, sin importe neto estimable. En 2021 existían debilidades materiales de control; los informes siguientes documentan remediación y opiniones favorables. Ni los controles ni la ausencia de deterioros prueban inexistencia de riesgo. Mantener PPA provisionales, contingencias y ajustes no recurrentes separados; no se acusa de fraude.\n\nLa nota 3 de Q326 cuantifica los ajustes de ingresos por obligaciones satisfechas en períodos anteriores. Los 7,279 M USD positivos de 9M26 incluyen 7,267 de un solo contrato por revisión de los costes estimados. En 9M25 el ajuste neto fue de −4,712. La diferencia de 11,991 explica el 4,28 % del aumento publicado de 280,101 M USD. Al retirar simétricamente ambos ajustes, el crecimiento sería (702,248 − 7,279) / (422,147 + 4,712) − 1 = 62,81 %. Es una sensibilidad contable independiente. Sumarla a la corrección por adquisiciones de 8.2 exigiría conocer el solapamiento entre ambas.",
           "refs": [
             "K21",
             "K22",
@@ -2227,7 +3390,7 @@
         {
           "id": "6.6",
           "status": "in_progress",
-          "body": "Dictamen preliminar de ejecución: fiabilidad comercial de corto plazo relativamente favorable, control del gasto menos consistente y previsiones plurianuales iniciales demasiado optimistas frente a los resultados realizados. Los ingresos del plan de salida a bolsa se comparan con los cinco ejercicios cerrados; solo 2022 superó su punto previsto. Para 2026, 9M real más guía Q4 (270–290 M USD) implica 972,248–992,248 M USD, no realizado; frente a plan 2021 de 1.159. La tabla de cinco métricas usa guía publicada en el trimestre anterior y resultado contemporáneo. S = favorable fuera de banda, D = dentro, I = desfavorable. Márgenes = beneficio bruto/ventas; para OpEx menor es favorable; EBITDA conserva signo. Los puntos de Q1 2022 se tratan como umbrales, no bandas; se conservan los efectos de redondeo y las exclusiones de guidance. No atribuir automáticamente toda desviación a gestión recurrente. Neutron ha sufrido retrasos y no existe plazo de FCF positivo validado con audio. En G03 se traducirá cada meta a variables operativas, capacidad, coste y financiación; no se aplica prima reputacional. Matriz de ingresos reconstruida: 3 por debajo, 9 dentro y 7 por encima de la banda de 19 trimestres cerrados comparables (Q1 2022–Q3 2026). Cumplimiento del mínimo 16/19 = 84,21 %, error medio firmado 0,42 % y error absoluto medio 3,97 %, con error calculado como 100 × (real / punto medio de banda − 1). No es probabilidad prospectiva ni distingue todo cambio de perímetro. Q1 2024 utilizó inicialmente 95–105 M USD en la publicación de Q3 2023 (E233), posteriormente 92–98 en Q4 2023 (E234), y realizó 92,767 (E241): 2,233 por debajo del mínimo inicial y 7,233 por debajo de su punto medio. Es una revisión entre guías públicas con distinto plazo de anticipación, no una revisión intratrimestral acreditada. No se afirma exhaustividad de otras revisiones. Q4 2026 abierto. El plan de 2021 proyectaba 2023 EBITDA ajustado positivo de 26 M USD; fue −90,857 M. En 2025 proyectaba 168 y fue −101,190. La serie de flujo libre de caja histórico es CFO menos CapEx; el plan usaba EBITDA ajustado menos inversión y variación de circulante, por lo que la columna de contraste no representa errores de una misma métrica. Neutron pasó del vuelo previsto en 2024 a H2 2025, posteriormente Q4 2026 y después 2027, sin fecha firme. No trasladar sin ajuste la credibilidad de ventas trimestrales a la previsión de rentabilidad o a la puesta en servicio. El dictamen direccional de la tabla es provisional y deberá someterse a G02.09; no equivale a calificación numérica ni ratificación. Ensayo de sensibilidad de la muestra sustituyendo únicamente esa banda final por la inicial, sin afirmar que sea una serie exhaustiva de primeras guías: 4/19 por debajo, 8/19 dentro y 7/19 por encima; mínimo 15/19 = 78,95 %, sesgo firmado 0,17 % y MAE 4,23 %. Fórmula idéntica (real/punto medio −1), datos de la tabla de 19 trimestres y única sustitución documentada. El margen trimestral GAAP no incumplió adversamente en 16/19 (igual proporción que ingresos); OpEx GAAP no adverso solo en 10/19 y EBITDA ajustado en 14/19. Por tanto no se califica el margen bruto de sistemáticamente optimista: la reserva es sobre gasto, rentabilidad plurianual y hitos tecnológicos. Q4 abierto: guía de ingresos 270–290 M USD, margen GAAP 34–36 %, OpEx GAAP 162–168, EBITDA ajustado −20 a −14 M USD (E263). Usar el rango fechado como referencia de corto plazo, no resultado; cualquier hipótesis de Neutron o Iridium modifica el perímetro y deberá explicarse desde actividad, costes y financiación.",
+          "body": "Dictamen preliminar de ejecución: fiabilidad comercial de corto plazo relativamente favorable, control del gasto menos consistente y previsiones plurianuales iniciales demasiado optimistas frente a los resultados realizados. Los ingresos del plan de salida a bolsa se comparan con los cinco ejercicios cerrados; solo 2022 superó su punto previsto. Para 2026, 9M real más guía Q4 (270–290 M USD) implica 972,248–992,248 M USD, no realizado; frente a plan 2021 de 1.159. La tabla de cinco métricas usa guía publicada en el trimestre anterior y resultado contemporáneo. S = favorable fuera de banda, D = dentro, I = desfavorable. Márgenes = beneficio bruto/ventas; para OpEx menor es favorable; EBITDA conserva signo. Los objetivos puntuales de Q1 2022 se tratan como umbrales y los intervalos como bandas; se conservan los efectos de redondeo y las exclusiones de guidance. No atribuir automáticamente toda desviación a gestión recurrente. Neutron ha sufrido retrasos y no existe plazo de FCF positivo validado con audio. En G03 se traducirá cada meta a variables operativas, capacidad, coste y financiación; no se aplica prima reputacional. Matriz de ingresos reconstruida: 3 por debajo, 9 dentro y 7 por encima de la banda de 19 trimestres cerrados comparables (Q1 2022–Q3 2026). Cumplimiento del mínimo 16/19 = 84,21 %, error medio firmado 0,42 % y error absoluto medio 3,97 %, con error calculado como 100 × (real / punto medio de banda − 1). No es probabilidad prospectiva ni distingue todo cambio de perímetro. Q1 2024 utilizó inicialmente 95–105 M USD en la publicación de Q3 2023 (E233), posteriormente 92–98 en Q4 2023 (E234), y realizó 92,767 (E241): 2,233 por debajo del mínimo inicial y 7,233 por debajo de su punto medio. La guía para el primer trimestre de 2024 se publicó en dos informes de resultados con distinta antelación. No se afirma exhaustividad de otras revisiones. Q4 2026 abierto. El plan de 2021 proyectaba 2023 EBITDA ajustado positivo de 26 M USD; fue −90,857 M. En 2025 proyectaba 168 y fue −101,190. La serie de flujo libre de caja histórico es CFO menos CapEx; el plan usaba EBITDA ajustado menos inversión y variación de circulante, por lo que la columna de contraste no representa errores de una misma métrica. Neutron pasó del vuelo previsto en 2024 a H2 2025, posteriormente Q4 2026 y después 2027, sin fecha firme. No trasladar sin ajuste la credibilidad de ventas trimestrales a la previsión de rentabilidad o a la puesta en servicio. El dictamen direccional de la tabla es provisional y deberá someterse a G02.09; no equivale a calificación numérica ni ratificación. Ensayo de sensibilidad de la muestra sustituyendo únicamente la banda de 1T24 del informe E234 por la temprana de E233, sin afirmar que sea una serie exhaustiva de primeras guías: 4/19 por debajo, 8/19 dentro y 7/19 por encima; mínimo 15/19 = 78,95 %, sesgo firmado 0,17 % y MAE 4,23 %. Fórmula idéntica (real/punto medio −1), datos de la tabla de 19 trimestres y única sustitución documentada. El margen trimestral GAAP no incumplió adversamente en 16/19 (igual proporción que ingresos); OpEx GAAP no adverso solo en 10/19 y EBITDA ajustado en 14/19. Por tanto no se califica el margen bruto de sistemáticamente optimista: la reserva es sobre gasto, rentabilidad plurianual y hitos tecnológicos. Q4 abierto: guía de ingresos 270–290 M USD, margen GAAP 34–36 %, OpEx GAAP 162–168, EBITDA ajustado −20 a −14 M USD (E263). Usar el rango fechado como referencia de corto plazo, no resultado; cualquier hipótesis de Neutron o Iridium modifica el perímetro y deberá explicarse desde actividad, costes y financiación.\n\nLa estimación del 8 de agosto de 2023 para el tercer trimestre era de 73–77 M USD. El 26 de septiembre, tras un aplazamiento, la compañía la redujo a 66–68 (REV233). Las ventas de 67,661 quedaron 5,339 por debajo del mínimo original y 0,661 por encima del centro revisado. Si solo se modifica ese trimestre en la serie principal, quedan 2 por debajo, 10 dentro y 7 por encima. Se cumple el mínimo en 17/19 (89,47 %), con error medio firmado del 0,99 % y absoluto del 3,51 %. El margen GAAP realizado del 22,1206 % queda dentro de la guía original del 21–23 % y supera la revisada del 18–20 %. Las tablas de márgenes conservan la fecha original.\n\nPara 4T23, la previsión de 65–69 y las ventas de 59,991 se mantienen. El intervalo de 59–61 se comunicó el 31 de enero de 2024, ya cerrado el ejercicio (PRE234). Contarlo como una predicción mejoraría artificialmente la precisión. La raya de la tabla indica que no se ha usado una segunda comunicación para ese trimestre.",
           "refs": [
             "K21",
             "K22",
@@ -2257,7 +3420,9 @@
             "E254",
             "E261",
             "E262",
-            "E263"
+            "E263",
+            "REV233",
+            "PRE234"
           ],
           "tables": [
             {
@@ -2542,7 +3707,9 @@
                 "Real",
                 "Real − punto medio",
                 "Error %",
-                "Resultado"
+                "Resultado",
+                "Otra publicación",
+                "Efecto sobre ventas"
               ],
               "rows": [
                 [
@@ -2552,7 +3719,9 @@
                   "40,703",
                   "-3,797",
                   "-8,53 %",
-                  "I"
+                  "I",
+                  "—",
+                  "—"
                 ],
                 [
                   "2022Q2",
@@ -2561,7 +3730,9 @@
                   "55,474",
                   "2,974",
                   "5,66 %",
-                  "S"
+                  "S",
+                  "—",
+                  "—"
                 ],
                 [
                   "2022Q3",
@@ -2570,7 +3741,9 @@
                   "63,057",
                   "1,557",
                   "2,53 %",
-                  "S"
+                  "S",
+                  "—",
+                  "—"
                 ],
                 [
                   "2022Q4",
@@ -2579,7 +3752,9 @@
                   "51,762",
                   "-0,738",
                   "-1,41 %",
-                  "D"
+                  "D",
+                  "—",
+                  "—"
                 ],
                 [
                   "2023Q1",
@@ -2588,7 +3763,9 @@
                   "54,895",
                   "2,395",
                   "4,56 %",
-                  "S"
+                  "S",
+                  "—",
+                  "—"
                 ],
                 [
                   "2023Q2",
@@ -2597,7 +3774,9 @@
                   "62,045",
                   "0,545",
                   "0,89 %",
-                  "D"
+                  "D",
+                  "—",
+                  "—"
                 ],
                 [
                   "2023Q3",
@@ -2606,7 +3785,9 @@
                   "67,661",
                   "-7,339",
                   "-9,79 %",
-                  "I"
+                  "I",
+                  "REV233 · 26/09 · 66–68",
+                  "D · +0,661 frente al centro revisado"
                 ],
                 [
                   "2023Q4",
@@ -2615,7 +3796,9 @@
                   "59,991",
                   "-7,009",
                   "-10,46 %",
-                  "I"
+                  "I",
+                  "PRE234 · 31/01/24 · 59–61",
+                  "Resultados preliminares, fuera de la prueba"
                 ],
                 [
                   "2024Q1",
@@ -2624,7 +3807,9 @@
                   "92,767",
                   "-2,233",
                   "-2,35 %",
-                  "D"
+                  "D",
+                  "E233 · guía temprana 95–105",
+                  "I · −7,233 frente al centro inicial"
                 ],
                 [
                   "2024Q2",
@@ -2633,7 +3818,9 @@
                   "106,251",
                   "-1,249",
                   "-1,16 %",
-                  "D"
+                  "D",
+                  "—",
+                  "—"
                 ],
                 [
                   "2024Q3",
@@ -2642,7 +3829,9 @@
                   "104,808",
                   "2,308",
                   "2,25 %",
-                  "D"
+                  "D",
+                  "—",
+                  "—"
                 ],
                 [
                   "2024Q4",
@@ -2651,7 +3840,9 @@
                   "132,388",
                   "2,388",
                   "1,84 %",
-                  "D"
+                  "D",
+                  "—",
+                  "—"
                 ],
                 [
                   "2025Q1",
@@ -2660,7 +3851,9 @@
                   "122,569",
                   "2,569",
                   "2,14 %",
-                  "D"
+                  "D",
+                  "—",
+                  "—"
                 ],
                 [
                   "2025Q2",
@@ -2669,7 +3862,9 @@
                   "144,498",
                   "9,498",
                   "7,04 %",
-                  "S"
+                  "S",
+                  "—",
+                  "—"
                 ],
                 [
                   "2025Q3",
@@ -2678,7 +3873,9 @@
                   "155,080",
                   "5,080",
                   "3,39 %",
-                  "S"
+                  "S",
+                  "—",
+                  "—"
                 ],
                 [
                   "2025Q4",
@@ -2687,7 +3884,9 @@
                   "179,652",
                   "4,652",
                   "2,66 %",
-                  "D"
+                  "D",
+                  "—",
+                  "—"
                 ],
                 [
                   "2026Q1",
@@ -2696,7 +3895,9 @@
                   "200,348",
                   "7,848",
                   "4,08 %",
-                  "S"
+                  "S",
+                  "—",
+                  "—"
                 ],
                 [
                   "2026Q2",
@@ -2705,7 +3906,9 @@
                   "234,066",
                   "1,566",
                   "0,67 %",
-                  "D"
+                  "D",
+                  "—",
+                  "—"
                 ],
                 [
                   "2026Q3",
@@ -2714,7 +3917,9 @@
                   "267,834",
                   "10,334",
                   "4,01 %",
-                  "S"
+                  "S",
+                  "—",
+                  "—"
                 ]
               ]
             },
@@ -2784,7 +3989,7 @@
                 [
                   "Cumplimiento comercial a corto plazo",
                   "Favorable respecto al suelo; no garantía",
-                  "16/19 y sesgo medio próximo a cero; revisión Q1 2024",
+                  "16/19 con la guía del informe anterior. Revisiones documentadas para 3T23 y 1T24.",
                   "Anclar al dato realizado y guía vigente; reconstruir ingresos por volumen y precio"
                 ],
                 [
@@ -3160,12 +4365,97 @@
         {
           "id": "8.2",
           "status": "developed",
-          "body": "Las ventas 9M26 crecen 66,35 % interanual. Launch aumenta 38,164 M USD y Space Systems 241,937, suma 280,101. Las notas de adquisición presentan cambios de perímetro; no llamar orgánico a todo el incremento. Mynaric y Motiv aportaron 46,534 M USD desde cierre; la comparación pro forma incorpora las adquiridas desde la fecha de referencia y no aísla todos los efectos de moneda y mix. Las hipótesis futuras deben descomponer crecimiento comparable y adquirido sin sumar de nuevo la adquisición.",
+          "body": "Las ventas 9M26 crecen 66,35 % interanual. Launch aumenta 38,164 M USD y Space Systems 241,937, suma 280,101. Las notas de adquisición presentan cambios de perímetro; no llamar orgánico a todo el incremento. Mynaric y Motiv aportaron 46,534 M USD desde cierre; la comparación pro forma incorpora las adquiridas desde la fecha de referencia y no aísla todos los efectos de moneda y mix. Las hipótesis futuras deben descomponer crecimiento comparable y adquirido sin sumar de nuevo la adquisición.\n\nEn la nota 4 de Q326 el grupo presenta los resultados que habría obtenido, sin sinergias, si GEOST, Mynaric y Motiv se hubieran consolidado desde el 1 de enero de 2025. En nueve meses, el incremento de ventas comparable se reduce en 49,842 M USD (280,101 menos 230,259) y la tasa en 19,69 puntos. El primer importe combina los cambios en ambos períodos. Atribuirlo íntegramente a ventas adquiridas en 2026 distorsionaría la comparación. La pérdida publicada aumenta en 28,670 M USD. Bajo el supuesto pro forma se reduce en 80,128 M. La evolución cambia de signo porque también cambia la base de 2025.\n\nEn las tablas, el incremento es la diferencia entre períodos y la tasa es ventas de 2026 divididas por ventas de 2025 menos uno. En las adquiridas, el margen operativo es el resultado operativo dividido por las ventas desde la fecha de consolidación hasta septiembre.",
           "refs": [
             "Q326",
             "K25"
           ],
-          "tables": []
+          "tables": [
+            {
+              "title": "Perímetro publicado y pro forma sin auditar · M USD · Q326, notas 3 y 4",
+              "columns": [
+                "Período",
+                "Base",
+                "Ventas 2025",
+                "Ventas 2026",
+                "Incremento",
+                "Crecimiento",
+                "Neto 2025",
+                "Neto 2026"
+              ],
+              "rows": [
+                [
+                  "9 meses",
+                  "Publicada",
+                  "422,147",
+                  "702,248",
+                  "280,101",
+                  "66,35 %",
+                  "-145,287",
+                  "-173,957"
+                ],
+                [
+                  "9 meses",
+                  "Pro forma",
+                  "493,455",
+                  "723,714",
+                  "230,259",
+                  "46,66 %",
+                  "-278,688",
+                  "-198,560"
+                ],
+                [
+                  "3T",
+                  "Publicada",
+                  "155,080",
+                  "267,834",
+                  "112,754",
+                  "72,71 %",
+                  "-18,257",
+                  "-79,677"
+                ],
+                [
+                  "3T",
+                  "Pro forma",
+                  "179,580",
+                  "267,834",
+                  "88,254",
+                  "49,14 %",
+                  "-110,553",
+                  "-79,677"
+                ]
+              ]
+            },
+            {
+              "title": "Aportación incluida en las cuentas de 2026 desde cada compra · M USD · Q326",
+              "columns": [
+                "Compañía",
+                "Ventas",
+                "EBIT",
+                "Margen EBIT"
+              ],
+              "rows": [
+                [
+                  "Mynaric",
+                  "39,237",
+                  "-26,896",
+                  "-68,55 %"
+                ],
+                [
+                  "Motiv",
+                  "7,297",
+                  "1,008",
+                  "13,81 %"
+                ],
+                [
+                  "Suma",
+                  "46,534",
+                  "-25,888",
+                  "-55,63 %"
+                ]
+              ]
+            }
+          ]
         },
         {
           "id": "8.3",
@@ -3185,13 +4475,112 @@
         {
           "id": "8.4",
           "status": "in_progress",
-          "body": "La adquisición de Iridium añadiría servicios y una red instalada, pero requiere autorización, canje, caja y financiación de la futura constelación. El contrato establece 27 USD en efectivo por acción elegible y relación de canje limitada entre 0,24 y 0,4 con collar. No se presume el número elegible al cierre. Aireon añade un préstamo de pago aplazado nominal 183,4 M USD y posibles supuestos de amortización anticipada. Las opcionalidades se valorarán por ramas condicionadas, no como ventas históricas de RKLB.",
+          "body": "La adquisición de Iridium añadiría servicios y una red instalada, pero requiere autorización, canje, caja y financiación de la futura constelación. El contrato establece 27 USD en efectivo por acción elegible y relación de canje limitada entre 0,24 y 0,4 con collar. No se presume el número elegible al cierre. Aireon añade un préstamo de pago aplazado nominal 183,4 M USD y posibles supuestos de amortización anticipada. Las opcionalidades se valorarán por ramas condicionadas, no como ventas históricas de RKLB.\n\nIridium se analiza como compañía separada. Los servicios comerciales crecieron 29,3 M USD, de 394,7 a 424,0. De ese incremento, 26,3 corresponden a ingresos de Aireon incorporados en 2026. Si solo se restan esos ingresos, quedan 3,0 de crecimiento y una tasa del 0,76 % sobre la base de 2025. Este cálculo mantiene el resto de partidas sin ajustar. La expansión de terminales IoT convive con una caída de ingresos mensuales por usuario. El contrato EMSS aporta una tarifa fija anual de 110,5 M USD con extensión confirmada hasta marzo de 2027. Su facturación no depende del número de abonados.\n\nLa caja libre de Iridium de 202,468 M USD de nueve meses (3.14) es anterior a la financiación de la eventual compra y a las necesidades futuras de renovación de la red. Su deuda neta de 2.041,475 M tampoco se incorpora hoy a Rocket Lab. Globalstar permite contrastar la tendencia de IoT. Viasat refleja competencia en conectividad marítima, con una definición más amplia que los servicios móviles por satélite. El crecimiento en cada línea divide ventas del período de 2026 entre las de 2025 y resta uno.",
           "refs": [
             "IRDM",
             "MERGER",
-            "FCC"
+            "FCC",
+            "IRDM25",
+            "GSAT",
+            "VSAT"
           ],
-          "tables": []
+          "tables": [
+            {
+              "title": "Iridium · servicios comerciales de enero a septiembre · IRDM, análisis de gestión",
+              "columns": [
+                "Servicio",
+                "Ventas 25 M USD",
+                "Ventas 26 M USD",
+                "Abonados 25 miles",
+                "Abonados 26 miles",
+                "USD/mes 25",
+                "USD/mes 26"
+              ],
+              "rows": [
+                [
+                  "Voz y datos",
+                  "172,7",
+                  "173,8",
+                  "411",
+                  "396",
+                  "46",
+                  "48"
+                ],
+                [
+                  "Datos IoT",
+                  "135,3",
+                  "141,7",
+                  "1.991",
+                  "2.163",
+                  "7,75",
+                  "7,57"
+                ],
+                [
+                  "Banda ancha",
+                  "38,6",
+                  "35,7",
+                  "16,3",
+                  "16,0",
+                  "261",
+                  "248"
+                ],
+                [
+                  "Cargas alojadas y otros",
+                  "48,1",
+                  "72,8",
+                  "N/D",
+                  "N/D",
+                  "N/D",
+                  "N/D"
+                ]
+              ]
+            },
+            {
+              "title": "Referencias comerciales de conectividad · ingresos en M USD",
+              "columns": [
+                "Actividad",
+                "Período",
+                "2025",
+                "2026",
+                "Variación",
+                "Fuente"
+              ],
+              "rows": [
+                [
+                  "Iridium · IoT",
+                  "9 meses",
+                  "135,300",
+                  "141,700",
+                  "4,73 %",
+                  "IRDM"
+                ],
+                [
+                  "Globalstar · IoT",
+                  "9 meses",
+                  "20,498",
+                  "22,656",
+                  "10,53 %",
+                  "GSAT"
+                ],
+                [
+                  "Globalstar · capacidad mayorista",
+                  "9 meses",
+                  "126,440",
+                  "130,984",
+                  "3,59 %",
+                  "GSAT"
+                ],
+                [
+                  "Viasat · marítimo",
+                  "Julio a septiembre",
+                  "117,594",
+                  "108,661",
+                  "-7,60 %",
+                  "VSAT"
+                ]
+              ]
+            }
+          ]
         },
         {
           "id": "8.5",
@@ -3410,7 +4799,7 @@
         {
           "id": "12.4",
           "status": "developed",
-          "body": "Las referencias sectoriales separan la industria satelital medida por SIA, la actividad orbital y smallsats de BryceTech, la previsión decenal de Novaspace y las adjudicaciones publicadas por SDA y Space Systems Command. No sumar universos solapados ni tratar estimaciones de mercado como hechos realizados. Se han utilizado publicaciones accesibles y fuentes primarias de competidores; no se ha auditado el contenido íntegro de los estudios comerciales de pago.",
+          "body": "Las referencias sectoriales separan la industria satelital medida por SIA, la actividad orbital y smallsats de BryceTech, la previsión decenal de Novaspace y las adjudicaciones publicadas por SDA y Space Systems Command. No sumar universos solapados ni tratar estimaciones de mercado como hechos realizados. Se han utilizado publicaciones accesibles y fuentes primarias de competidores; no se ha auditado el contenido íntegro de los estudios comerciales de pago. En 3.14, las carteras ETF y ETF2 permiten reproducir los precios históricos, con FXCAD como referencia para Canadá. Cada grupo se vincula a sus estados. En 8.4 se separan conectividad móvil, capacidad mayorista y servicios marítimos. Los identificadores que acompañan a cada tabla se resuelven al pie del epígrafe.",
           "refs": [
             "SIA25",
             "SIA26",
@@ -3423,7 +4812,17 @@
             "SPCX",
             "FLY",
             "MDA",
-            "RDW"
+            "RDW",
+            "SIA22",
+            "SIA23",
+            "SIA24",
+            "SDAP",
+            "ETF",
+            "ETF2",
+            "FXCAD",
+            "IRDM",
+            "GSAT",
+            "VSAT"
           ],
           "tables": []
         },
@@ -3455,7 +4854,7 @@
         {
           "id": "13.4",
           "status": "developed",
-          "body": "14/12/2026: G01 ratificada por el propietario con las reservas documentales expresas, incluida fidelidad de transcripciones secundarias. G02 abierta; primera edición web progresiva integra el contenido desarrollado en negocio, mercado, competencia, análisis interno, economía financiera y avances de dirección. La valoración, auditoría adversarial, conclusión definitiva, PDF y plantilla de valoración permanecen pendientes. Esta edición no modifica las ratificaciones ni certifica los epígrafes por su mera publicación. Segunda edición de trabajo del 14/12/2026: amplía dirección, historial de guidance y asignación de capital; incorpora DAFO, CAME, condiciones de invalidación y puente causal. Se mantiene una puerta ratificada de cinco. Las reservas de trazabilidad y revisión independiente no se cierran por publicación. 15/12/2026: tercera edición de investigación con corte financiero preservado; reconstrucción del P&L trimestral, puente de margen y mix, comparación de remuneración/propiedad e incentivos de los equipos competidores, resolución procesal declarada y sensibilidad de guidance. Se conserva G02 abierta y no se modifica G01 ni se otorga dictamen al trabajo del autor.",
+          "body": "14/12/2026: G01 ratificada por el propietario con las reservas documentales expresas, incluida fidelidad de transcripciones secundarias. G02 abierta; primera edición web progresiva integra el contenido desarrollado en negocio, mercado, competencia, análisis interno, economía financiera y avances de dirección. La valoración, auditoría adversarial, conclusión definitiva, PDF y plantilla de valoración permanecen pendientes. Esta edición no modifica las ratificaciones ni certifica los epígrafes por su mera publicación. Segunda edición de trabajo del 14/12/2026: amplía dirección, historial de guidance y asignación de capital; incorpora DAFO, CAME, condiciones de invalidación y puente causal. Se mantiene una puerta ratificada de cinco. Las reservas de trazabilidad y revisión independiente no se cierran por publicación. 15/12/2026: tercera edición de investigación con corte financiero preservado; reconstrucción del P&L trimestral, puente de margen y mix, comparación de remuneración/propiedad e incentivos de los equipos competidores, resolución procesal declarada y sensibilidad de guidance. Se conserva G02 abierta y no se modifica G01 ni se otorga dictamen al trabajo del autor.\n\n15/12/2026. La cuarta edición provisional mantiene el corte financiero del 14 de diciembre. Incorpora los dos diagramas de flujos, series trimestrales, crecimiento pro forma, comparación de grupos, mercados y captación por convocatorias. Distingue la rebaja de la guía de 3T23 de los resultados preliminares de 4T23. Siguen sin estimarse cuotas sin base pública, combinaciones no cerradas o un precio objetivo. La revisión de G02.09 queda pendiente y se mantiene G01 con sus reservas.",
           "refs": [
             "Q326",
             "P26",
@@ -3635,7 +5034,7 @@
           "id": "RIDESHARE",
           "title": "SpaceX · Servicio rideshare",
           "url": "https://new.spacex.com/rideshare",
-          "locator": "Tarifa indicativa publicada para carga compartida; condiciones de masa y órbita."
+          "locator": "Programa de vuelos compartidos. Modalidad de reserva y requisitos comerciales."
         },
         {
           "id": "ALPHA",
@@ -3924,6 +5323,126 @@
           "title": "Rocket Lab — 8-K resultados junta 2026",
           "url": "https://www.sec.gov/Archives/edgar/data/1819994/000181999426000048/rklb-20260520.htm",
           "locator": "21/05/2026; Item 5.07, propuestas 2–4 y votación consultiva sobre remuneración."
+        },
+        {
+          "id": "Q324",
+          "title": "Rocket Lab · 10-Q, septiembre 2024",
+          "url": "https://www.sec.gov/Archives/edgar/data/1819994/000095017024125529/rklb-20240930.htm",
+          "locator": "Flujos acumulados y resultados por segmento. Base de la diferencia para el cuarto trimestre de 2024."
+        },
+        {
+          "id": "Q125",
+          "title": "Rocket Lab · 10-Q, marzo 2025",
+          "url": "https://www.sec.gov/Archives/edgar/data/1819994/000162828025023857/rklb-20250331.htm",
+          "locator": "Flujos, reconocimiento de ingresos y resultados por segmento."
+        },
+        {
+          "id": "Q225",
+          "title": "Rocket Lab · 10-Q, junio 2025",
+          "url": "https://www.sec.gov/Archives/edgar/data/1819994/000162828025038936/rklb-20250630.htm",
+          "locator": "Flujos semestrales, ventas por tipo de reconocimiento y beneficio bruto por segmento."
+        },
+        {
+          "id": "MDA2",
+          "title": "MDA Space · Informe de gestión del tercer trimestre de 2026",
+          "url": "https://www.sec.gov/Archives/edgar/data/1857047/000110465926122961/tm2628958d1_ex99-2.htm",
+          "locator": "Resultados trimestrales, información por línea, cartera, inversión, subvenciones y acciones en circulación. Anexo 99.2."
+        },
+        {
+          "id": "SDAP",
+          "title": "Rocket Lab · Suplemento de folleto de 2026",
+          "url": "https://www.sec.gov/Archives/edgar/data/1819994/000162828026018770/rocketlabcorporation-424b5.htm",
+          "locator": "Contrato SDA Tranche 3, importe base y opciones de ampliación. Buscar 806 million."
+        },
+        {
+          "id": "SIA22",
+          "title": "SIA · State of the Satellite Industry, 25.ª edición",
+          "url": "https://sia.org/commercial-satellite-industry-growing-as-it-continues-to-dominate-expanding-global-space-business-sia-releases-25th-annual-state-of-the-satellite-industry-report/",
+          "locator": "Resumen de 2021. Launch, Satellite Manufacturing y Satellite Services."
+        },
+        {
+          "id": "SIA23",
+          "title": "SIA · State of the Satellite Industry, 26.ª edición",
+          "url": "https://sia.org/record-setting-growth-highlights-commercial-satellite-industry-as-it-continues-to-dominate-expanding-global-space-business-sia-releases-26th-annual-state-of-the-satellite-industry-report/",
+          "locator": "Resumen de 2022. Launch, Satellite Manufacturing y Satellite Services."
+        },
+        {
+          "id": "SIA24",
+          "title": "SIA · State of the Satellite Industry, 27.ª edición",
+          "url": "https://sia.org/commercial-satellite-industry-continues-historic-growth-dominating-global-space-business-27th-annual-state-of-the-satellite-industry-report/",
+          "locator": "Resumen de 2023. Launch, Satellite Manufacturing y Satellite Services."
+        },
+        {
+          "id": "ETF",
+          "title": "Defiance Space and Connective Tech ETF · 30/09/2026",
+          "url": "https://www.sec.gov/Archives/edgar/data/1540305/000119312526481787/ufox.htm",
+          "locator": "NPORT-EX, Schedule of Investments. Acciones ordinarias de los seis emisores, títulos y valor en USD. Sin auditar."
+        },
+        {
+          "id": "ETF2",
+          "title": "Roundhill Space & Technology ETF · 30/09/2026",
+          "url": "https://www.sec.gov/Archives/edgar/data/1976517/000089418926031442/space.htm",
+          "locator": "NPORT-EX, Schedule of Investments. Segundo control de títulos y valor en USD por posición. Sin auditar."
+        },
+        {
+          "id": "FXCAD",
+          "title": "Cambio CAD por USD al cierre de septiembre de 2026",
+          "url": "https://www.sec.gov/Archives/edgar/data/1893899/000110465926134365/tm2631064d1_s1.htm",
+          "locator": "Formulario S-1. Convención de conversión monetaria del 30 de septiembre. Buscar 1.4188. Solo se usa para la acción de MDA."
+        },
+        {
+          "id": "RDW25",
+          "title": "Redwire · 10-K de 2025",
+          "url": "https://www.sec.gov/Archives/edgar/data/1819810/000181981026000029/rdw-20251231.htm",
+          "locator": "Ingresos consolidados del ejercicio y nota de conciliación de efectivo restringido."
+        },
+        {
+          "id": "RDWCASH",
+          "title": "Redwire · Efectivo restringido en septiembre de 2026",
+          "url": "https://www.sec.gov/Archives/edgar/data/1819810/000181981026000142/R27.htm",
+          "locator": "Conciliación de efectivo y efectivo restringido, anexo XBRL R27 del 10-Q."
+        },
+        {
+          "id": "RDWACC",
+          "title": "Redwire · Balance a septiembre de 2026",
+          "url": "https://www.sec.gov/Archives/edgar/data/1819810/000181981026000142/R3.htm",
+          "locator": "10-Q, tabla XBRL R3. Acciones ordinarias en circulación a la fecha de balance."
+        },
+        {
+          "id": "FLY25",
+          "title": "Firefly Aerospace · 10-K de 2025",
+          "url": "https://www.sec.gov/Archives/edgar/data/1860160/000119312526116309/fly-20251231.htm",
+          "locator": "Ingresos del ejercicio completo y nota de adquisición de SciTec."
+        },
+        {
+          "id": "IRDM25",
+          "title": "Iridium · Cierre de 2025",
+          "url": "https://www.sec.gov/Archives/edgar/data/1418819/000141881926000008/pressreleaseq42025.htm",
+          "locator": "Resultados consolidados del ejercicio, fila Total revenue del anexo de resultados."
+        },
+        {
+          "id": "GSAT",
+          "title": "Globalstar · 10-Q, septiembre de 2026",
+          "url": "https://www.sec.gov/Archives/edgar/data/1366868/000136686826000046/R12.htm",
+          "locator": "Nota de ingresos, desglose de servicios de IoT comercial y mayoristas, nueve meses. Tabla R12."
+        },
+        {
+          "id": "VSAT",
+          "title": "Viasat · 10-Q, septiembre de 2026",
+          "url": "https://www.sec.gov/Archives/edgar/data/797721/000119312526452035/vsat-20260930.htm",
+          "locator": "Desagregación de ingresos, servicios marítimos en los tres meses cerrados a 30 de septiembre."
+        },
+        {
+          "id": "REV233",
+          "title": "Rocket Lab · Actualización del 26/09/2023",
+          "url": "https://www.sec.gov/Archives/edgar/data/1819994/000095017023049982/rklb-ex99_2.htm",
+          "locator": "Revised Q3 Guidance frente a Prior Q3 Guidance. Ventas y márgenes brutos tras el aplazamiento de una misión."
+        },
+        {
+          "id": "PRE234",
+          "title": "Rocket Lab · Preliminar publicado el 31/01/2024",
+          "url": "https://www.sec.gov/Archives/edgar/data/1819994/000095017024009142/rklb-ex99_1.htm",
+          "locator": "Estimated preliminary results para el trimestre ya cerrado el 31/12/2023, fila Revenue."
         }
       ]
     }
