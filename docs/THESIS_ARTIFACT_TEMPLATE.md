@@ -44,6 +44,16 @@ Incluir las cinco piezas del catálogo 9.4.5 y guardar la evidencia de G01 a G05
 5. Anotar en la revisión independiente de G05 la prueba de recálculo nativo, controles de financiación, dilución y exclusiones, fórmulas restauradas, pruebas de acceso, cifra oficial, referencia del PDF y localizadores. Registrar los dos enlaces privados sin incluir binarios, credenciales ni el identificador de la maestra en la web. El archivo de contraste histórico permanece intacto.
 
 
+### Diseño obligatorio de la maestra nativa
+
+La maestra privada de IDEA LAB en Google Sheets es la referencia visual y funcional para cada nueva valoración. Generar el libro por copia completa. Mantener el ejemplo desactivado hasta completar el procedimiento anterior. Conservar en el expediente privado la identificación de la maestra, el patrón visual de origen y las capturas o el registro de la comparación. Los ficheros exportados se usan solo para consulta y verificación.
+
+- Conservar la composición de las tablas, las combinaciones, los paneles inmovilizados, las anchuras, alturas y separadores de la maestra. Aplicar a las ampliaciones el mismo estilo de las hojas equivalentes. Respetar la presentación propia de los estados de entrada y de la hoja de cálculo auxiliar.
+- Usar Ebrima de 12 pt en tablas de análisis, títulos azules de hasta 40 pt, cabeceras históricas en azul claro `#95B3D7`, proyecciones en azul oscuro `#366092`, texto `#1F497D` y bandas `#DBE5F1`. Señalar los controles manuales en naranja `#E36C09`. Mantener la precisión de las cifras oficiales, las unidades, la distinción entre porcentajes y múltiplos y las señales condicionales de disponibilidad. Solo ampliar una medida cuando el contenido lo requiera para leerse completo.
+- Mantener las dos gráficas de valoración y las cinco históricas. Conservar fuentes, orden de series, ejes, leyendas y disposición. Verificar los picos sin recortes y la diferencia entre referencia y escenario. Si un método queda excluido, conservar su tratamiento en blanco o como no significativo. La maestra inactiva no muestra un precio objetivo de ejemplo.
+- En G05 abrir el resultado en Google Sheets al 100 % y comparar las 14 pestañas y las siete gráficas con la referencia, incluida la hoja auxiliar, que debe recuperar su estado oculto. Registrar por pestaña los ajustes y límites de representación. Verificar la revisión en pantalla además de comprobar los rangos y estilos por API.
+- En una revisión estética, cotejar antes y después cada entrada, fórmula y resultado efectivo, incluidos los vacíos. Verificar recálculo nativo, escenarios, conciliación, financiación y dilución, protecciones, validaciones, permisos y destinos. Las pruebas que necesiten intervenir en el cálculo se hacen en un entorno privado aislado. Conservar los valores económicos de los documentos de entrega.
+
 ## A. Identidad y versión
 
 | Campo | Valor |
