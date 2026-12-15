@@ -1010,3 +1010,40 @@ test("RKLB · la edición progresiva reconcilia ingresos, resultado, series y ad
   assert.ok(Math.abs(num(ev)/num(ltm)-num(multiple.slice(0,-1)))<0.00501);
  }
 });
+
+test("RKLB · el expediente cualitativo respeta la estructura y mantiene separada la decisión del revisor",()=>{
+ const doc=JSON.parse(readFileSync(new URL("../data/provisional-thesis-reports.json",import.meta.url),"utf8"));
+ const progress=verifyProvisionalReports(doc,theses.records,full).get("RKLB"),row=theses.records.find(r=>r.ticker==="RKLB");
+ const get=id=>progress.epigraphs.find(e=>e.id===id);
+ const html=renderThesisReport(row,progress);
+ const protocol=readFileSync(new URL("../docs/THESIS_RESEARCH_PROTOCOL.md",import.meta.url),"utf8");
+ const assigned=new Set(protocol.split("\n").filter(l=>/^\| \*\*G02\.0[1-8]\*\*/.test(l))
+  .flatMap(l=>l.split("|")[2].split(",").map(n=>n.trim())));
+ assert.equal([...assigned].filter(id=>id.split(".").length===2).length,75);
+ for(const id of assigned){
+  const e=get(id);
+  assert.equal(e?.status,"developed",id);
+  assert.ok(html.includes('id="sub-'+id.replaceAll(".","-")+'"'),id);
+ }
+ assert.equal(progress.gate_status,"1/5");
+ assert.equal(row.baseTarget,null);
+ assert.equal(get("6.6").tables.at(-1).rows.length,7);
+ const dafo=get("7.5").tables[0].rows,came=get("7.6").tables[0].rows;
+ assert.deepEqual(came.map(r=>r[1]),dafo.map(r=>r[1]));
+ for(const id of ["business_canvas","pestel","porter","moat_map","vrio","swot","came","operating_kpis"]){
+  const sign='data-rklb-figure="'+id+'"';
+  assert.equal(html.split(sign).length,2,id);
+  assert.ok(html.split(sign)[1].slice(0,2000).includes("@IdeaLabES"));
+ }
+ const rows=get("8.5.6").tables.at(-1).rows,pl=get("5.2").tables[1].rows,cf=get("5.4").tables[1].rows;
+ const num=x=>Number(x.replace("−","-").replace(",","."));
+ assert.equal(rows.length,7);
+ rows.forEach(([q,book,sales,gross,margin,cfo,capex,fcf,ref],i)=>{
+  assert.deepEqual([q,sales,gross],[pl[i+1][0],pl[i+1][1],pl[i+1][3]]);
+  assert.deepEqual([q,cfo,capex,fcf,ref],[cf[i+1][0],...cf[i+1].slice(3,6),cf[i+1].at(-1)]);
+  assert.ok(num(book)>0&&Math.abs(num(margin)-100*num(gross)/num(sales))<.00501);
+ });
+ const tampered=structuredClone(progress);
+ tampered.epigraphs.find(e=>e.id==="8.5.6").tables.at(-1).rows[6][7]="0,000";
+ assert.doesNotMatch(renderThesisReport(row,tampered),/data-rklb-figure="operating_kpis"/);
+});

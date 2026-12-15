@@ -148,7 +148,7 @@
         {
           "id": "1.4",
           "status": "developed",
-          "body": "La tesis económica preliminar distingue una empresa industrial con ejecución demostrada en Electron y fabricación espacial de una futura plataforma de lanzamiento mediano y conectividad todavía condicionada. La creación de valor por acción requiere monetizar la cartera a márgenes positivos, contener inversión y financiar el escalado sin dilución desproporcionada. No se concluye todavía que la acción esté infravalorada: G03 debe estimar resultados, caja y acciones por rama, G04 refutarlos y G05 consolidar. Para que el crecimiento respalde una inversión, la mejora del beneficio bruto por acción debe traducirse en menor consumo agregado de efectivo y, después, en retornos sostenibles. Hasta entonces se mantiene abierta la cuestión de cuánto pagar por esa trayectoria. Los criterios de revisión y las señales contrarias se detallan en 7.8 y 11.3.",
+          "body": "La tesis económica preliminar distingue una empresa industrial con ejecución demostrada en Electron y fabricación espacial de una futura plataforma de lanzamiento mediano y conectividad todavía condicionada. La creación de valor por acción requiere monetizar la cartera a márgenes positivos, contener inversión y financiar el escalado sin dilución desproporcionada. No se concluye todavía que la acción esté infravalorada: G03 debe estimar resultados, caja y acciones por rama, G04 refutarlos y G05 consolidar. Para que el crecimiento respalde una inversión, la mejora del beneficio bruto por acción debe traducirse en menor consumo agregado de efectivo y, después, en retornos sostenibles. Hasta entonces se mantiene abierta la cuestión de cuánto pagar por esa trayectoria. Los criterios de revisión y las señales contrarias se detallan en 7.8 y 11.3.\n\nLa prueba decisiva es si el margen incremental cubre el coste de crecer. En nueve meses, cada dólar añadido de ingresos aportó 40,05 centavos de beneficio bruto y exigió 45,36 de gasto operativo adicional. Son 112,191 y 127,067 divididos por 280,101, respectivamente, multiplicados por cien. El cambio de perímetro impide atribuir todo el efecto a escala. Aumentó el beneficio bruto por título, mientras el grupo amplió su pérdida operativa. La calidad del negocio y el precio pagable se estudian por separado.",
           "refs": [
             "Q326",
             "K25",
@@ -217,7 +217,62 @@
             "Q326",
             "MERGER"
           ],
-          "tables": []
+          "tables": [
+            {
+              "title": "Hitos corporativos",
+              "columns": [
+                "Fecha",
+                "Hito",
+                "Tipo",
+                "Impacto en el negocio",
+                "Fuente"
+              ],
+              "rows": [
+                [
+                  "2006",
+                  "Fundación",
+                  "Origen",
+                  "Desarrollo propio antes de prestar servicios de lanzamiento",
+                  "P26"
+                ],
+                [
+                  "2021",
+                  "Cotización tras la combinación con Vector",
+                  "Capital",
+                  "Cambio en acceso a financiación y base de títulos",
+                  "K21"
+                ],
+                [
+                  "2022",
+                  "SolAero",
+                  "Adquisición",
+                  "Integración de componentes solares",
+                  "K22"
+                ],
+                [
+                  "2025",
+                  "GEOST",
+                  "Adquisición",
+                  "Más sistemas ópticos y mayor capital inmovilizado",
+                  "K25"
+                ],
+                [
+                  "2026, segundo trimestre",
+                  "Mynaric y Motiv",
+                  "Adquisiciones",
+                  "Cambian el perímetro y el gasto de integración",
+                  "Q326"
+                ],
+                [
+                  "Junio de 2026",
+                  "Acuerdo con Iridium",
+                  "Operación pendiente",
+                  "El negocio de conectividad se mantiene separado",
+                  "MERGER"
+                ]
+              ]
+            }
+          ]
         },
         {
           "id": "2.3",
@@ -228,9 +283,67 @@
             "Q326",
             "ELE",
             "NEU",
-            "N8K"
+            "N8K",
+            "E263",
+            "HASTE"
           ],
-          "tables": []
+          "tables": [
+            {
+              "title": "Productos y servicios",
+              "columns": [
+                "Producto o servicio",
+                "Segmento",
+                "Cliente",
+                "Necesidad",
+                "Precio y condiciones",
+                "Monetización",
+                "Ingreso o contribución publicada",
+                "Fuente"
+              ],
+              "rows": [
+                [
+                  "Electron",
+                  "Launch",
+                  "Operadores y agencias",
+                  "Calendario dedicado",
+                  "Depende de misión",
+                  "Por obligación de lanzamiento",
+                  "La media de 8,7 M USD en nueve meses de 2026 incluye distintas misiones",
+                  "Q326"
+                ],
+                [
+                  "HASTE",
+                  "Launch",
+                  "Sector público y contratistas",
+                  "Campañas de pruebas",
+                  "Contrato plurianual",
+                  "Por avance o entrega según contrato",
+                  "190 M USD por 20 encargos. Sin margen separado",
+                  "HASTE · Q326"
+                ],
+                [
+                  "Neutron",
+                  "Launch",
+                  "Constelaciones",
+                  "Capacidad adicional",
+                  "70 M USD de base en algunas misiones",
+                  "Depende de disponibilidad y cumplimiento",
+                  "16 misiones contratadas al 3T26, pendientes de ejecución",
+                  "E263"
+                ],
+                [
+                  "Plataformas y componentes",
+                  "Space Systems",
+                  "Agencias, integradores y operadores",
+                  "Fabricar y operar sistemas",
+                  "Depende de alcance e hitos",
+                  "Productos y servicios a terceros",
+                  "540,925 M USD de ventas de segmento en nueve meses de 2026",
+                  "Q326"
+                ]
+              ]
+            }
+          ]
         },
         {
           "id": "2.4",
@@ -538,64 +651,80 @@
         },
         {
           "id": "2.5",
-          "status": "in_progress",
-          "body": "El Canvas separa las actividades y fuentes de rentabilidad de la organización. Las relaciones económicas de la tabla son mecanismos a contrastar, no estimaciones de rentabilidad por producto. El lienzo gráfico y el desglose de todas las alianzas materiales quedan pendientes de maquetación.",
+          "status": "developed",
+          "body": "El cliente puede contratar una misión completa o comprar una pieza para su propia plataforma. La primera vía concentra la responsabilidad de entrega y permite ocupar varias instalaciones. La segunda permite vender a un integrador que también compite con Rocket Lab. Las transferencias entre divisiones se eliminan al estimar las ventas del grupo. El criterio para distinguir integración útil de capacidad ociosa es cuánto margen y caja quedan después de fabricar, entregar y cobrar.",
           "refs": [
             "K25",
-            "Q326"
+            "Q326",
+            "SYN",
+            "SDA",
+            "MDA",
+            "ELE",
+            "E263",
+            "HASTE"
           ],
           "tables": [
             {
-              "title": "Business Model Canvas",
+              "title": "Canvas documentado",
               "columns": [
-                "Bloque",
-                "Contenido documentado",
-                "Implicación"
+                "Bloque Canvas",
+                "Contenido específico de la empresa",
+                "Evidencia",
+                "Implicación económica"
               ],
               "rows": [
                 [
                   "Alianzas y socios",
                   "Proveedores especializados, integradores y redes habilitantes; autoridades no son compradores por defecto.",
+                  "SDA · SYN · MDA",
                   "Calificación, disponibilidad y coste de integración."
                 ],
                 [
                   "Clientes",
                   "Agencias civiles y de defensa, fabricantes y operadores de constelaciones.",
+                  "Q326 · SYN",
                   "Concentración y volumen por programa."
                 ],
                 [
                   "Valor",
                   "Flexibilidad de misión, componentes con historial de vuelo e integración de plataformas.",
+                  "ELE · E263",
                   "Precio, fiabilidad y plazo."
                 ],
                 [
                   "Canales",
                   "Venta B2B/B2G, licitaciones, equipo comercial y venta cruzada.",
+                  "SDA · HASTE",
                   "Contratos firmes y conversión de cartera."
                 ],
                 [
                   "Relaciones",
                   "Soporte, contratos por misión, suministro y programas repetidos.",
+                  "SYN · Q326",
                   "Renovaciones e hitos, no ARR demostrado."
                 ],
                 [
                   "Ingresos",
                   "Misiones, productos, plataformas y servicios.",
+                  "Q326, notas 3 y segmentos",
                   "Volumen, precio, mix, avance contractual."
                 ],
                 [
                   "Recursos",
                   "Ingeniería, instalaciones, procesos, propiedad intelectual y acceso a lanzamiento.",
+                  "K25 · Q326",
                   "Utilización, costes y capital."
                 ],
                 [
                   "Actividades",
                   "Diseño, fabricación, pruebas, lanzamiento y gestión de misiones.",
+                  "K25 · E263",
                   "Capacidad, ejecución y calidad."
                 ],
                 [
                   "Costes",
                   "Materiales, personal, instalaciones, I+D, administración y financiación.",
+                  "Q326, MD&A",
                   "Margen, reinversión y caja."
                 ]
               ]
@@ -605,11 +734,13 @@
         {
           "id": "2.6",
           "status": "developed",
-          "body": "Los integradores y proveedores contribuyen al diseño, fabricación y ejecución de programas. MDA puede actuar como cliente o contratista en un proyecto y competir en otros; no se atribuye el gasto de un programa a ambos niveles como mercado adicional. Los acuerdos con organismos gubernamentales se distinguen de licencias y autorizaciones. La verticalización reduce ciertas dependencias, sin eliminar los suministros externos críticos.",
+          "body": "Los integradores y proveedores contribuyen al diseño, fabricación y ejecución de programas. MDA puede actuar como cliente o contratista en un proyecto y competir en otros; no se atribuye el gasto de un programa a ambos niveles como mercado adicional. Los acuerdos con organismos gubernamentales se distinguen de licencias y autorizaciones. La verticalización reduce ciertas dependencias, sin eliminar los suministros externos críticos.\n\nSynspective aporta repetición comercial. Los programas públicos dependen de la adjudicación y de la financiación efectiva. MDA muestra por qué conviene separar socio, cliente y competidor. El coste de coordinar entregas y el riesgo de penalización pertenecen al contrato concreto. Las licencias y autorizaciones son condiciones de acceso, sin margen comercial propio.",
           "refs": [
             "K25",
             "Q326",
-            "SDA"
+            "SDA",
+            "SYN",
+            "MDA"
           ],
           "tables": []
         },
@@ -726,11 +857,16 @@
         },
         {
           "id": "2.15",
-          "status": "in_progress",
-          "body": "La comunicación institucional presenta la ampliación del acceso al espacio y la oferta integrada de misiones como orientación de la empresa. La estrategia debe evaluarse por entregas, fiabilidad, retorno sobre capital y generación de caja, no por el lenguaje de la misión. Queda pendiente separar en la edición definitiva las declaraciones explícitas de misión, visión y valores de su interpretación económica.",
+          "status": "developed",
+          "body": "Rocket Lab describe su propósito como facilitar el acceso y el uso del espacio mediante lanzamientos, satélites, componentes y gestión en órbita. La orientación hacia una oferta integrada y misiones de mayor tamaño se infiere de los productos y de las inversiones. No se ha identificado una declaración de visión separada con un objetivo económico verificable.\n\nLa empresa sí enumera valores en su página de empleo. Agrupados por su contenido, incluyen innovación, disciplina en tiempo y dinero, adaptación, excelencia y colaboración. Para contrastarlos se compararán plazos y costes por misión, repetición de encargos, ajustes de contratos y capital empleado. La caída del coste unitario respalda parte del argumento industrial. El retraso de Neutron y el consumo de caja limitan la inferencia sobre disciplina financiera.",
           "refs": [
             "TEAM",
-            "K25"
+            "K25",
+            "RLABOUT",
+            "RLVAL",
+            "E263",
+            "N8K",
+            "Q326"
           ],
           "tables": []
         },
@@ -805,9 +941,94 @@
           "tables": []
         },
         {
+          "id": "3.6.1",
+          "status": "developed",
+          "body": "La votación favorable en Iridium y la modificación del crédito resuelven asuntos distintos de las autorizaciones regulatorias. El aviso DA 26-985 de la FCC admite solicitudes a trámite. Hasta documentar la autorización aplicable y la consumación se conservan dos balances y un canje condicionado. Un retraso desplaza el inicio de la consolidación y mantiene el coste de oportunidad de la caja captada.",
+          "refs": [
+            "FCC",
+            "IRFIN",
+            "E263",
+            "Q326",
+            "IRDM",
+            "K25",
+            "RIDESHARE",
+            "ELE"
+          ],
+          "tables": [
+            {
+              "title": "Matriz de factores PESTEL",
+              "columns": [
+                "Dimensión",
+                "Hecho o tendencia",
+                "Exposición",
+                "Impacto potencial",
+                "Horizonte",
+                "Variable afectada",
+                "Fuente"
+              ],
+              "rows": [
+                [
+                  "Política",
+                  "Presupuestos públicos",
+                  "42 % de ventas de nueve meses a un cliente gubernamental",
+                  "Un aplazamiento afecta a entregas y cobros",
+                  "Presupuestario",
+                  "Ingresos y circulante",
+                  "Q326"
+                ],
+                [
+                  "Economía",
+                  "Financiación y tipos",
+                  "Caja en valores, deuda si cierra Iridium",
+                  "Cambian intereses y coste de refinanciación",
+                  "Desde el cierre",
+                  "Intereses",
+                  "IRFIN · Q326"
+                ],
+                [
+                  "Sociedad",
+                  "Conectividad remota",
+                  "Demanda de comunicaciones",
+                  "Más terminales pueden convivir con menor ingreso unitario",
+                  "Plurianual",
+                  "Volumen y tarifa",
+                  "IRDM"
+                ],
+                [
+                  "Tecnología",
+                  "Capacidad compartida de terceros",
+                  "Cliente con calendario flexible",
+                  "Menor poder de negociación",
+                  "Cada concurso",
+                  "Precio y volumen",
+                  "RIDESHARE · ELE"
+                ],
+                [
+                  "Medio ambiente",
+                  "Permisos y uso de instalaciones",
+                  "Operaciones sujetas a autorizaciones",
+                  "Mayor coste o demora",
+                  "Antes de operar",
+                  "CapEx y plazos",
+                  "K25"
+                ],
+                [
+                  "Marco legal",
+                  "Permisos de transferencia",
+                  "Conectividad pendiente",
+                  "Aplazar consolidación",
+                  "Hasta consumación",
+                  "Caja y títulos",
+                  "FCC · MERGER"
+                ]
+              ]
+            }
+          ]
+        },
+        {
           "id": "3.7",
-          "status": "in_progress",
-          "body": "El TAM debe delimitarse por vertical: lanzamiento mundial, fabricación y subsistemas, pruebas suborbitales y, solo tras cierre, servicios de Iridium. El mercado mundial de lanzamiento no es el SAM de Electron: deben excluirse misiones incompatibles, cautivas y soberanas. Para Neutron, la elegibilidad depende de su madurez. El SOM se construirá por vuelos, precio y contratos ejecutables, no aplicando una cuota arbitraria. La cifra de fabricación mundial tampoco es el TAM exacto de Space Systems; faltan denominadores por componente y programa.\n\nPara acotar la oportunidad se parte de las ventas mundiales de cada actividad (TAM de referencia). El SAM es el gasto que la empresa podría atender con los productos y autorizaciones de la fecha. El SOM es la porción ganable dadas capacidad, calendario y competencia. N/D indica que falta un dato para estimarlo. Las adjudicaciones y las ventas observadas permiten contrastar un caso concreto. La cartera mide compromisos de varios ejercicios y no se suma al mercado anual.",
+          "status": "developed",
+          "body": "El TAM debe delimitarse por vertical: lanzamiento mundial, fabricación y subsistemas, pruebas suborbitales y, solo tras cierre, servicios de Iridium. El mercado mundial de lanzamiento no es el SAM de Electron: deben excluirse misiones incompatibles, cautivas y soberanas. Para Neutron, la elegibilidad depende de su madurez. El SOM se construirá por vuelos, precio y contratos ejecutables, no aplicando una cuota arbitraria. La cifra de fabricación mundial tampoco es el TAM exacto de Space Systems; faltan denominadores por componente y programa.\n\nPara acotar la oportunidad se parte de las ventas mundiales de cada actividad (TAM de referencia). El SAM es el gasto que la empresa podría atender con los productos y autorizaciones de la fecha. El SOM es la porción ganable dadas capacidad, calendario y competencia. N/D indica que falta un dato para estimarlo. Las adjudicaciones y las ventas observadas permiten contrastar un caso concreto. La cartera mide compromisos de varios ejercicios y no se suma al mercado anual.\n\nDos comprobaciones evitan inflar el mercado accesible. Una carga pequeña puede compartir vuelo con muchas otras, por lo que su recuento no determina el número de misiones dedicadas. Además, una adjudicación mide lo ganado en un concurso concreto. El contraste entre concursos impide extrapolar la cuota de uno de ellos al presupuesto de un año. La previsión se limita a pedidos realizables con la capacidad disponible y a nueva actividad justificada por separado.",
           "refs": [
             "SIA26",
             "SMALL",
@@ -827,6 +1048,68 @@
             "SDAP"
           ],
           "tables": [
+            {
+              "title": "Universo elegible y penetración",
+              "columns": [
+                "Área",
+                "Periodo",
+                "Cohorte",
+                "Método",
+                "Población objetivo",
+                "Subgrupo elegible"
+              ],
+              "rows": [
+                [
+                  "Lanzamiento mundial",
+                  "2025",
+                  "Cargas pequeñas",
+                  "Excluir vehículos grandes y misiones no accesibles",
+                  "4.466 cargas según SMALL y BRYCE",
+                  "El 4 % viajó en vehículos pequeños o micro. Sin desglose de misiones disputables"
+                ],
+                [
+                  "Sistemas en EE. UU.",
+                  "Dic. 2025",
+                  "SDA, TRKT3",
+                  "Unidades adjudicadas a contratistas principales",
+                  "72",
+                  "18 de Rocket Lab. Adjudicación, no ingresos del año"
+                ],
+                [
+                  "Sistemas en EE. UU.",
+                  "Jul. 2026",
+                  "SDA, AMDT3",
+                  "Nueva convocatoria de especificaciones distintas",
+                  "36",
+                  "Ninguna de Rocket Lab como principal. No se infiere si ofertó"
+                ]
+              ]
+            },
+            {
+              "title": "Conciliación de estimaciones de mercado",
+              "columns": [
+                "Comparación",
+                "Cifra reproducida",
+                "Naturaleza y cálculo"
+              ],
+              "rows": [
+                [
+                  "TRKT3, papel de Rocket Lab",
+                  "25,00 % de unidades y 22,92 % de valor potencial",
+                  "18 / 72 y 805 / (1.100 + 805 + 764 + 843), con importes en M USD de SDA. La composición altera el precio unitario."
+                ],
+                [
+                  "AMDT3",
+                  "36 unidades y 1.753 M USD potenciales",
+                  "18 + 18 unidades y 955 + 798 M USD de SDA2. La convocatoria no es una continuación homogénea."
+                ],
+                [
+                  "Neutron en la cartera de lanzamientos",
+                  "13,68 % de misiones",
+                  "16 / 117 de E263. No cuantifica la participación en ventas ni en beneficios."
+                ]
+              ]
+            },
             {
               "title": "Referencias mundiales observadas 2025",
               "columns": [
@@ -853,53 +1136,65 @@
               ]
             },
             {
-              "title": "Mercado total, acceso y captura por actividad · cifras monetarias en M USD",
+              "title": "Mercado total, accesible y obtenible",
               "columns": [
-                "Actividad y ámbito",
-                "TAM de referencia",
-                "SAM identificable",
-                "SOM y evidencia de captura",
-                "Cómo estimarlo y qué falta",
-                "Fuentes"
+                "Mercado y geografía",
+                "Período",
+                "TAM",
+                "SAM",
+                "SOM o cuota actual",
+                "Unidad",
+                "Método y supuestos",
+                "Fuente"
               ],
               "rows": [
                 [
                   "Electron · mundial",
+                  "2025",
                   "12.400 en 2025, todos los lanzadores",
                   "N/D. Excluir misiones cautivas, incompatibles y que eligen vuelo compartido",
                   "18 misiones orbitales en 2025. De las 4.466 cargas pequeñas mundiales, el 4 % viajó en lanzadores pequeños o micro",
+                  "M USD salvo unidades indicadas",
                   "Vuelos dedicados factibles por año × ingreso neto por vuelo. Una misión puede transportar varias cargas",
                   "SIA26 · SMALL · BRYCE · E254"
                 ],
                 [
                   "Neutron · mundial",
+                  "2025 y cartera 3T26",
                   "Comparte el TAM de lanzamiento con Electron",
                   "Condicionado a disponibilidad y certificación. La elegibilidad no garantiza un pedido",
                   "16 misiones en cartera dentro de las 117 del grupo a 3T26. Sin ingresos por vuelos realizados acreditados",
+                  "M USD salvo unidades indicadas",
                   "Modelar cada entrega. Los más de 515 contratados en el trimestre no son el valor de las 16 misiones. El precio base de 70 solo se anunció para varias",
                   "NSSL · E263 · NEU"
                 ],
                 [
                   "Pruebas suborbitales · EE. UU.",
+                  "Marzo de 2026",
                   "N/D. Fuera del conteo orbital",
                   "Cohorte observada de un contrato plurianual",
                   "20 misiones por 190. Media aritmética de 9,5 por misión",
+                  "M USD salvo unidades indicadas",
                   "190 / 20. No identifica facturación individual ni cuota nacional",
                   "HASTE"
                 ],
                 [
                   "Space Systems · mundial",
+                  "2025 y julio de 2026",
                   "20.400 de fabricación en 2025",
                   "N/D. Excluir producción cautiva y programas no accesibles. Hay solapamiento entre componentes y plataformas",
                   "18 de las 72 unidades de la convocatoria SDA de diciembre de 2025. En la de julio de 2026 no figura como adjudicatario principal",
+                  "M USD salvo unidades indicadas",
                   "Unidades entregables × precio propio más servicios diferenciados. Evitar doble conteo de componentes internos",
                   "SIA26 · SDA · SDA2 · SDAP"
                 ],
                 [
                   "Servicios móviles satelitales · mundial",
+                  "2025 y situación a septiembre de 2026",
                   "105.000 en servicios satelitales en 2025, categoría más amplia",
                   "N/D. Excluir televisión y servicios ajenos al perímetro de red y licencias",
                   "Iridium opera por separado. Sin ventas consolidadas en RKLB por esta compra al corte",
+                  "M USD salvo unidades indicadas",
                   "Abonados medios × ingreso mensual por usuario × meses, más contratos fijos. Condicionado al cierre",
                   "IRDM · MERGER · SIA26"
                 ]
@@ -1014,6 +1309,18 @@
           "tables": []
         },
         {
+          "id": "3.9.1",
+          "status": "developed",
+          "body": "El coste de una plaza compartida impone un límite a la prima por un vuelo exclusivo. La disposición a pagar dependerá del coste que el cliente evite al elegir fecha y órbita. En plataformas, el historial y la integración ayudan a ganar contratos, pero una adjudicación a precio fijo también transfiere riesgo de coste. Para defender una ventaja se exige que suba el beneficio bruto por unidad y que este se traduzca en cobros.",
+          "refs": [
+            "RIDESHARE",
+            "Q326",
+            "E263",
+            "SDA"
+          ],
+          "tables": []
+        },
+        {
           "id": "3.10",
           "status": "developed",
           "body": "El poder de negociación del comprador es material por los grandes programas y la concentración pública. El 42 % de ventas 9M26 de un cliente gubernamental muestra exposición. Contratos fijos y penalizaciones de calendario pueden comprimir margen, aun con cartera elevada. Los clientes que requieren una misión dedicada pueden valorar más su ventana y órbita, pero no hay evidencia de elasticidad cuantificada.",
@@ -1053,9 +1360,68 @@
           "body": "La fabricación interna puede reducir dependencia de algunos componentes y coordinación entre etapas, a cambio de capital fijo y riesgo de utilización. La documentación de la compañía advierte de insumos y proveedores limitados. El poder efectivo de proveedores se contrasta mediante coste unitario, disponibilidad y entrega; no se presupone ahorro por el mero hecho de verticalizar.",
           "refs": [
             "K25",
-            "Q326"
+            "Q326",
+            "RIDESHARE",
+            "ALPHA",
+            "SDA",
+            "SYN",
+            "MDA"
           ],
-          "tables": []
+          "tables": [
+            {
+              "title": "Cinco fuerzas de Porter",
+              "columns": [
+                "Fuerza",
+                "Agentes o mecanismo",
+                "Evidencia",
+                "Intensidad cualitativa",
+                "Efecto sobre márgenes o crecimiento",
+                "Fuente"
+              ],
+              "rows": [
+                [
+                  "Rivalidad",
+                  "SpaceX, Firefly y fabricantes",
+                  "Alternativas dedicadas y programas con varios adjudicatarios",
+                  "Elevada en concursos abiertos",
+                  "Más coste comercial y presión en precios",
+                  "RIDESHARE · ALPHA · SDA"
+                ],
+                [
+                  "Clientes",
+                  "Agencias y operadores",
+                  "Concentración y contratos por hitos",
+                  "Alta en programas grandes",
+                  "Financiación del cliente y riesgo de calendario",
+                  "Q326 · SYN"
+                ],
+                [
+                  "Proveedores",
+                  "Piezas especializadas y personal",
+                  "Calificación y plazos de sustitución",
+                  "Alta en insumos críticos",
+                  "Inventario preventivo y coste de retraso",
+                  "K25 · Q326"
+                ],
+                [
+                  "Entrantes",
+                  "Nuevos proveedores de servicios",
+                  "Capital y fiabilidad exigidos",
+                  "Limitada al inicio, creciente con historial",
+                  "Aumenta la oferta una vez acreditada",
+                  "K25 · ALPHA"
+                ],
+                [
+                  "Sustitutos",
+                  "Lanzamiento compartido o fabricación interna",
+                  "Alternativa para clientes flexibles",
+                  "Alta si la fecha es secundaria",
+                  "Limita la prima por exclusividad",
+                  "RIDESHARE · MDA"
+                ]
+              ]
+            }
+          ]
         },
         {
           "id": "3.14",
@@ -1575,6 +1941,19 @@
           ]
         },
         {
+          "id": "3.14.1",
+          "status": "developed",
+          "body": "Una plataforma de terceros puede incorporar componentes de Rocket Lab y volar con un rival. En esa operación solo se captura el precio del componente. En un programa integrado se reconoce la contraprestación externa del contrato, sin sumar precios internos. Por ello, comparar el múltiplo del grupo con el de una red de conectividad trasladaría al fabricante una recurrencia que aún no ha acreditado.",
+          "refs": [
+            "K25",
+            "Q326",
+            "IRDM",
+            "SPCX",
+            "MDA"
+          ],
+          "tables": []
+        },
+        {
           "id": "3.15",
           "status": "developed",
           "body": "De las 21 misiones de 2025 reportadas por RKLB, tres fueron HASTE suborbitales; el numerador orbital indicativo es 18. Frente a 325 intentos orbitales mundiales, el cociente 18/325=5,54 % mide conteo de misiones, no cuota monetaria ni mercado accesible. BryceTech indica que aproximadamente el 4 % de los satélites pequeños se lanzó con lanzadores pequeños o microlanzadores. En la cohorte SDA de 72 satélites, RKLB obtuvo 18 (25 % de unidades); no extrapolar esa cuota a otras rondas. Faltan denominadores comparables por producto y cliente.\n\nLas dos rondas siguientes miden adjudicación principal dentro de cada convocatoria. Se divide el importe potencial de cada proveedor por la suma de los importes de esa misma nota de la SDA. La primera suma 3.512 M USD a partir de cifras redondeadas. El folleto de Rocket Lab (SDAP) cita 806 de base y 10 de opciones, total potencial 816. No se ha conciliado la diferencia de 11 frente a los 805 del cliente. Para la cuota se conserva la publicación del comprador en todas las filas. Los importes no se acumulan entre fuentes. En julio de 2026 la SDA identificó dos adjudicatarios por 1.753 M y 36 unidades. La ausencia de RKLB como contratista principal no prueba que concursase, perdiese o carezca de ventas como subcontratista.",
@@ -1676,9 +2055,21 @@
           ]
         },
         {
+          "id": "3.15.1",
+          "status": "developed",
+          "body": "Las dos convocatorias tienen objetivos y contratistas diferentes. Comparar únicamente sus porcentajes confundiría un cambio de muestra con pérdida de clientes. Se necesitarían rondas con alcance homogéneo, participación acreditada, precio comparable y coste posterior por contrato para atribuir un cambio de cuota o de rentabilidad.",
+          "refs": [
+            "SDA",
+            "SDA2",
+            "SDAP",
+            "Q326"
+          ],
+          "tables": []
+        },
+        {
           "id": "4.1",
-          "status": "in_progress",
-          "body": "La base de pedidos es una señal de capacidad comercial. Synspective contrató 20 nuevas misiones en septiembre de 2026, elevando su total a 47; esto prueba repetición comercial, no exclusividad ni retención universal. La cartera total pasa de 1.847,322 M USD a 3.572,965 entre diciembre de 2025 y septiembre de 2026, incremento 93,41 %. La cartera no es venta realizada. Faltan métricas de captación, retención y precio comparable por cliente.\n\nA septiembre, Launch representa 1.848,3 M USD y Space Systems 1.724,7 de la cartera. La suma de los saldos redondeados, 3.573,0, concilia con 3.572,965. La empresa prevé reconocer aproximadamente un 33 % en los doce meses siguientes. Aplicado al saldo exacto equivale a unos 1.179 M, y el 67 % restante a unos 2.394 M. Son ventanas de reconocimiento, no cobros garantizados. No extrapolar ese 33 % como tasa anual constante ni sumar a la cartera los anuncios que ya recoge.\n\nQ326, nota 3, documenta cuatro acuerdos comerciales con financiación de hitos. El saldo no devenga intereses hasta el primer lanzamiento y luego se prevén 12 pagos trimestrales. La financiación aumenta en 18,062 M USD, un 78,91 %. Una demora puede alargar el tiempo entre venta y cobro. No se conoce el solapamiento con los principales clientes ni se deduce morosidad a partir del saldo.",
+          "status": "developed",
+          "body": "La base de pedidos es una señal de capacidad comercial. Synspective contrató 20 nuevas misiones en septiembre de 2026, elevando su total a 47; esto prueba repetición comercial, no exclusividad ni retención universal. La cartera total pasa de 1.847,322 M USD a 3.572,965 entre diciembre de 2025 y septiembre de 2026, incremento 93,41 %. La cartera no es venta realizada. Sin series de clientes equivalentes, la captación y el precio se contrastan por misión.\n\nA septiembre, Launch representa 1.848,3 M USD y Space Systems 1.724,7 de la cartera. La suma de los saldos redondeados, 3.573,0, concilia con 3.572,965. La empresa prevé reconocer aproximadamente un 33 % en los doce meses siguientes. Aplicado al saldo exacto equivale a unos 1.179 M, y el 67 % restante a unos 2.394 M. Son ventanas de reconocimiento, no cobros garantizados. No extrapolar ese 33 % como tasa anual constante ni sumar a la cartera los anuncios que ya recoge.\n\nQ326, nota 3, documenta cuatro acuerdos comerciales con financiación de hitos. El saldo no devenga intereses hasta el primer lanzamiento y luego se prevén 12 pagos trimestrales. La financiación aumenta en 18,062 M USD, un 78,91 %. Una demora puede alargar el tiempo entre venta y cobro. No se conoce el solapamiento con los principales clientes ni se deduce morosidad a partir del saldo.\n\nEl crecimiento de la cartera y la repetición de contratos respaldan la capacidad de captación. El precio medio no permite separar tarifa y complejidad. En los nueve meses, la diferencia entre ingreso y coste medio por lanzamiento pasó de 8,2 − 5,5 = 2,7 a 8,7 − 4,9 = 3,8 M USD. Aplicada a las misiones realizadas, la aproximación da 37,8 y 68,4 M. Frente al beneficio bruto de Launch de 45,195 y 66,082 M quedan diferencias de +7,395 y −2,318 M. El promedio redondeado atribuye actividad al vuelo y la contabilidad puede reconocerla durante la ejecución. Se usa el margen contable para el segmento y el diferencial medio para estudiar productividad.",
           "refs": [
             "K25",
             "Q326",
@@ -1686,6 +2077,41 @@
             "E263"
           ],
           "tables": [
+            {
+              "title": "Métricas comerciales en ventanas equivalentes",
+              "columns": [
+                "Magnitud",
+                "Periodo comparable",
+                "Periodo actual"
+              ],
+              "rows": [
+                [
+                  "Misiones realizadas, nueve meses, Q326",
+                  "14 en 2025",
+                  "18 en 2026"
+                ],
+                [
+                  "Ingreso medio por misión, M USD",
+                  "8,2",
+                  "8,7"
+                ],
+                [
+                  "Coste medio por misión, M USD",
+                  "5,5",
+                  "4,9"
+                ],
+                [
+                  "Diferencia unitaria, M USD",
+                  "2,7",
+                  "3,8"
+                ],
+                [
+                  "Beneficio bruto del segmento, M USD",
+                  "45,195",
+                  "66,082"
+                ]
+              ]
+            },
             {
               "title": "Financiación concedida a clientes · saldo en M USD · Q326",
               "columns": [
@@ -1746,6 +2172,68 @@
                   "8,7 M USD en 9M26",
                   "Variación de 6,10 % con distinta mezcla de misiones",
                   "Q326"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "4.1.1",
+          "status": "developed",
+          "body": "Una misión no equivale a un cliente. Un comprador puede contratar varias misiones y pedir financiación, y el reconocimiento de la venta puede preceder al vuelo o al cobro. No se publica una cohorte de altas, bajas y coste comercial que permita calcular retención, coste de captación o valor vitalicio. Se vigilarán las renovaciones identificables, el diferencial por misión y la recuperación de los saldos financiados. No se atribuye una prima de suscripción a esos ingresos.",
+          "refs": [
+            "SYN",
+            "Q326",
+            "E263",
+            "SDA"
+          ],
+          "tables": [
+            {
+              "title": "Capacidad comercial y economía unitaria",
+              "columns": [
+                "Período",
+                "Segmento",
+                "Clientes o usuarios",
+                "Retención o churn",
+                "ARPU o ticket",
+                "CAC",
+                "LTV",
+                "Canal",
+                "Fuente"
+              ],
+              "rows": [
+                [
+                  "9M25",
+                  "Launch",
+                  "14 misiones, sin censo de clientes",
+                  "Sin cohorte",
+                  "8,2 M USD por misión",
+                  "No separado",
+                  "No estimable",
+                  "Contrato",
+                  "Q326"
+                ],
+                [
+                  "9M26",
+                  "Launch",
+                  "18 misiones",
+                  "Recompra observable en Synspective",
+                  "8,7 M USD por misión",
+                  "No separado",
+                  "No estimable",
+                  "Contrato",
+                  "Q326 · SYN"
+                ],
+                [
+                  "9M26",
+                  "Space Systems",
+                  "Sin censo comparable",
+                  "Por programa",
+                  "Mezcla de subsistemas y plataformas",
+                  "No separado",
+                  "No estimable",
+                  "Integradores y licitaciones",
+                  "Q326 · SDA"
                 ]
               ]
             }
@@ -1955,6 +2443,78 @@
           "tables": []
         },
         {
+          "id": "4.5.1",
+          "status": "developed",
+          "body": "La ventaja industrial se debilita si el ahorro de coste se transfiere entero al cliente o si el calendario deja de diferenciar la oferta. El diferencial medio por misión mejoró en nueve meses, pero en el tercer trimestre pasó de 10,1 − 5,9 = 4,2 a 7,8 − 5,0 = 2,8 M USD. La mezcla de contratos explica parte del cambio. Para inferir poder de precio se exigiría una comparación de misiones equivalentes con márgenes y cobros sostenidos.",
+          "refs": [
+            "Q326",
+            "SYN",
+            "MDA",
+            "SDA",
+            "RIDESHARE",
+            "E263",
+            "FLY",
+            "SDA2"
+          ],
+          "tables": [
+            {
+              "title": "MOAT: evidencia, resistencia y comparación",
+              "columns": [
+                "Mecanismo de ventaja",
+                "Evidencia y KPI",
+                "Emisor",
+                "Competidor de referencia",
+                "Diferencial observable",
+                "Durabilidad y erosión",
+                "Prueba de invalidación",
+                "Fuente"
+              ],
+              "rows": [
+                [
+                  "Calendario dedicado",
+                  "Recompra y precio por misión",
+                  "Electron",
+                  "SpaceX compartido",
+                  "Flexibilidad frente a ahorro",
+                  "Defendible con plazo crítico",
+                  "Sustitución en encargos repetidos",
+                  "SYN · RIDESHARE"
+                ],
+                [
+                  "Escala de producción",
+                  "Coste medio en nueve meses",
+                  "Baja de 5,5 a 4,9 M USD",
+                  "Firefly",
+                  "No hay coste homogéneo del rival",
+                  "Depende de cadencia",
+                  "Repunte de coste sin cambios de mezcla",
+                  "Q326 · FLY"
+                ],
+                [
+                  "Integración",
+                  "Programas de plataformas",
+                  "Sistemas y lanzamiento",
+                  "MDA",
+                  "Más etapas en el grupo",
+                  "Replicable por alianzas",
+                  "Más inversión sin margen ni cobro",
+                  "SDA · MDA · Q326"
+                ],
+                [
+                  "Red y cambio",
+                  "Repetición de compra",
+                  "No hay efecto de red probado",
+                  "Otros integradores",
+                  "Calificación y tiempo de sustitución",
+                  "Se reinicia en nuevos concursos",
+                  "Rondas abiertas sin repetición",
+                  "SYN · SDA · SDA2"
+                ]
+              ]
+            }
+          ]
+        },
+        {
           "id": "4.6",
           "status": "developed",
           "body": "Los KPI observados muestran mejora de costes medios junto con aumento de misiones, compatible con escala y aprendizaje. La evidencia no identifica poder de precio puro: complejidad, mix y calendario afectan el ingreso medio. En 9M26 el margen bruto de Launch fue 40,96 %, frente a 34,21 % de Space Systems. En Q3 2026 el margen aislado de Launch se contrajo frente al comparativo, afectado por mix y ajuste contractual del año anterior. Contrastar precios por obligación equivalente, utilización y costes; no extrapolar una prima constante.",
@@ -1962,7 +2522,63 @@
             "K25",
             "Q326"
           ],
-          "tables": []
+          "tables": [
+            {
+              "title": "Escala y poder de fijación de precios",
+              "columns": [
+                "Período",
+                "Producto o segmento",
+                "Precio o mix",
+                "Volumen",
+                "Margen o coste unitario",
+                "Retención",
+                "Evidencia de elasticidad",
+                "Fuente"
+              ],
+              "rows": [
+                [
+                  "9M25",
+                  "Launch",
+                  "8,2 M USD por misión",
+                  "14",
+                  "5,5 M USD de coste",
+                  "Sin cohorte",
+                  "La mezcla impide identificar elasticidad",
+                  "Q326"
+                ],
+                [
+                  "9M26",
+                  "Launch",
+                  "8,7 M USD por misión",
+                  "18",
+                  "4,9 M USD de coste",
+                  "Sin cohorte",
+                  "La mezcla impide identificar elasticidad",
+                  "Q326"
+                ],
+                [
+                  "3T25",
+                  "Launch",
+                  "10,1 M USD por misión",
+                  "4",
+                  "5,9 M USD de coste",
+                  "Sin cohorte",
+                  "La mezcla impide identificar elasticidad",
+                  "Q326"
+                ],
+                [
+                  "3T26",
+                  "Launch",
+                  "7,8 M USD por misión",
+                  "6",
+                  "5,0 M USD de coste",
+                  "Sin cohorte",
+                  "La mezcla impide identificar elasticidad",
+                  "Q326"
+                ]
+              ]
+            }
+          ]
         },
         {
           "id": "4.7",
@@ -1973,18 +2589,26 @@
             "Q326",
             "RIDESHARE",
             "N8K",
-            "IRDM"
+            "IRDM",
+            "SYN",
+            "ELE1214",
+            "ELE",
+            "E263",
+            "SDA2",
+            "MERGER",
+            "FCC"
           ],
           "tables": [
             {
-              "title": "VRIO por recurso",
+              "title": "Recursos y capacidades VRIO",
               "columns": [
                 "Recurso",
-                "V",
-                "R",
-                "I",
-                "O",
-                "Conclusión"
+                "Valioso",
+                "Raro",
+                "Difícil de imitar",
+                "Organización para explotarlo",
+                "Conclusión",
+                "Evidencia"
               ],
               "rows": [
                 [
@@ -1993,7 +2617,8 @@
                   "Parcial",
                   "Costosa",
                   "Sí",
-                  "Ventaja operativa de nicho"
+                  "Ventaja operativa de nicho",
+                  "SYN · ELE1214"
                 ],
                 [
                   "Infraestructura",
@@ -2001,7 +2626,8 @@
                   "Parcial",
                   "Costosa",
                   "Sí",
-                  "Control del calendario"
+                  "Control del calendario",
+                  "K25 · ELE"
                 ],
                 [
                   "Integración",
@@ -2009,7 +2635,8 @@
                   "No demostrada",
                   "Parcial",
                   "En integración",
-                  "Rentabilidad pendiente"
+                  "Rentabilidad pendiente",
+                  "Q326 · E263"
                 ],
                 [
                   "Relaciones",
@@ -2017,7 +2644,8 @@
                   "Parcial",
                   "Parcial",
                   "Sí",
-                  "Recompra; no lock-in universal"
+                  "Recompra; no lock-in universal",
+                  "SYN · SDA2"
                 ],
                 [
                   "Neutron",
@@ -2025,7 +2653,8 @@
                   "No acreditada",
                   "Costosa",
                   "Pendiente",
-                  "No operativo"
+                  "No operativo",
+                  "N8K · E263"
                 ],
                 [
                   "Iridium",
@@ -2033,7 +2662,8 @@
                   "Parcial",
                   "Costosa",
                   "N/A",
-                  "Solo tras cierre"
+                  "Solo tras cierre",
+                  "MERGER · FCC"
                 ]
               ]
             }
@@ -2715,6 +3345,26 @@
           ]
         },
         {
+          "id": "5.3.1",
+          "status": "developed",
+          "body": "A las ventas centrales de la guía de cuarto trimestre y con gasto operativo de 165 M USD, el punto de equilibrio exigiría 165 / 280 = 58,93 % de margen bruto. Mantener el 35 % y fijar los gastos daría 165 / 0,35 = 471,43 M de ventas trimestrales. Ambos son umbrales estáticos. Si crecen inversión y plantilla, el umbral aumenta. La guía combinada arroja una pérdida operativa de 67 M.",
+          "refs": [
+            "E263",
+            "Q326"
+          ],
+          "tables": []
+        },
+        {
+          "id": "5.3.2",
+          "status": "developed",
+          "body": "El tercer trimestre anterior incluía un ajuste favorable en servicios de lanzamiento. En el actual pesa más Space Systems. Separar mezcla y margen dentro de cada segmento evita convertir en ahorro recurrente un cambio de calendario. Una revisión de coste que aumente ingresos acumulados no implica un cobro simultáneo. Por eso se contrastan beneficio bruto, activos de contrato y caja.",
+          "refs": [
+            "Q326",
+            "Q325"
+          ],
+          "tables": []
+        },
+        {
           "id": "5.4",
           "status": "developed",
           "body": "FCF de caja = CFO−CapEx total pagado. No es FCFF económico ni FCF normalizado MIDAS. La suma de FY2021–25 y 9M26, sin duplicar 9M25, es -1049,242 M USD. El LTM septiembre 2026 se obtiene por diferencia de períodos: −321,806−211,439+207,621=-325,624. No se ha separado mantenimiento y crecimiento de forma verificable por proyecto. No aplicar múltiplos de flujo positivo a un denominador negativo.\n\nPara aislar un trimestre se resta al flujo acumulado el acumulado anterior del mismo ejercicio, partiendo de cero en enero. Los saldos de partida de septiembre de 2024 son −46,503 de CFO y 45,539 de inversión (Q324). El margen de caja divide FCF por ventas trimestrales de 5.2. En 3T26, el cobro neto de las operaciones fue positivo en 7,153 M USD y no cubrió los 31,073 de inversión. El déficit trimestral se redujo a 23,920. En nueve meses, frente a 2025, el CFO empeoró en 26,264 y el desembolso de inversión cayó en 22,446. La diferencia explica por qué el FCF aún empeora en 3,818 pese al crecimiento de las ventas.\n\nLa actividad antes de cambios de saldos operativos mejora en 79,526 M USD. Aun así, los saldos de activos y pasivos consumen 105,790 M adicionales. La conciliación de 5.7 permite separar las necesidades de cobro e inventarios de los anticipos. La pérdida de 27,259 por cancelación de deuda se revierte en el CFO porque el desembolso figura en financiación. La compensación en acciones también se añade al CFO. Su coste económico permanece en la remuneración y en la dilución analizada en 5.8.\n\nLa compañía no publica una separación completa entre inversión de crecimiento y mantenimiento. Se descuenta todo el pago por equipos, inmuebles y software. Las compras de compañías se muestran aparte en 6.7. Los 11,860 M USD en inversión pendiente de pago a septiembre de 2026 no se restan antes de su desembolso.",
@@ -3011,6 +3661,16 @@
           ]
         },
         {
+          "id": "5.4.1",
+          "status": "developed",
+          "body": "El flujo de caja de los doce meses a septiembre es −325,624 M USD. La remuneración en acciones del mismo intervalo asciende a 71,099 + 66,001 − 52,894 = 84,206 M. Sustituirla mecánicamente por efectivo, manteniendo todo lo demás y sin efecto fiscal, daría −409,830 M. Esta sensibilidad sirve para medir el coste laboral. No se deduce otra vez si el modelo incorpora su pago en títulos. El flujo resultante aún incluye intereses y no es un flujo libre de la empresa normalizado.",
+          "refs": [
+            "Q326",
+            "K25"
+          ],
+          "tables": []
+        },
+        {
           "id": "5.5",
           "status": "developed",
           "body": "La liquidez bruta a septiembre 2026 es 4.703,849 M USD (4.447,665 efectivo + 160,290 valores corrientes + 95,894 no corrientes). Deuda financiera contable 3,005, excluidos arrendamientos y caja restringida. Caja neta aritmética = 4.700,844; no caja excedentaria repartible. La financiación de Iridium, si cierra, exige distinguir pago en efectivo, deuda que permanece, vencimientos y nuevas acciones. Iridium declara 2.139,328 M USD de deuda contable y 97,853 de caja a septiembre; no consolidar esos saldos en RKLB.\n\nLa suma inicial de 833,545 equivale a 828,660 de efectivo más 4,885 restringidos. El movimiento de empleados combina 1,778 por ejercicio de opciones con 13,605 por compras y compensa ventas por 190,665 contra retenciones por 189,835. Los flujos de operación, inversión y financiación fueron −127,254, −113,893 y +3.863,886 M USD respectivamente. Añadiendo el cambio de divisas de −0,205 se obtiene el aumento de 3.622,534 del efectivo total. El saldo final de 4.456,079 se ajusta por efectivo restringido, valores y deuda en la tabla. A cierre de 2025 la caja neta era 1.098,824 − 154,111 = 944,713 M USD. El aumento hasta septiembre proviene principalmente de emisiones. No puede atribuirse a la generación operativa. El convertible devenga un cupón del 4,25 % y vence el 1 de febrero de 2029 salvo conversión o amortización previa. Los titulares pueden convertir en el cuarto trimestre de 2026. En septiembre, la compañía indicó intención y capacidad de liquidar en acciones. Principal, valor contable y exposición de títulos se separan en 5.8. Las obligaciones por arrendamiento no corrientes de 102,905 operativas y 14,374 financieras a septiembre quedan fuera de la definición de deuda financiera utilizada aquí. La enmienda de septiembre y sus consecuencias sobre caja, deuda y garantía se detallan en 8.4. Los fondos recibidos por la colocación de agosto ya están dentro del balance del 30 de septiembre. Sumarlos a la liquidez al calcular el pago de Iridium duplicaría el recurso.",
@@ -3130,6 +3790,16 @@
               ]
             }
           ]
+        },
+        {
+          "id": "5.5.1",
+          "status": "developed",
+          "body": "Mynaric incorporó 21,992 M USD de arrendamientos operativos. Las obligaciones no corrientes ya están en el balance de septiembre. No se suman de nuevo como pago de compra. Mantener la renta como coste exige no capitalizar además la misma obligación al deducir deuda. El emisor cita exposición al dólar neozelandés, euro y dólar canadiense y advierte que un movimiento de divisas del 10 % o más podría ser material. No publica una equivalencia lineal con el EBIT. Se revisarán compras, gastos locales y conversión por separado.",
+          "refs": [
+            "Q326",
+            "K25"
+          ],
+          "tables": []
         },
         {
           "id": "5.6",
@@ -3640,6 +4310,17 @@
           ]
         },
         {
+          "id": "5.8.1",
+          "status": "developed",
+          "body": "La diferencia entre costes de colocación pagados y costes por contrato cambia de signo. Los importes de cada trimestre se obtienen restando dos acumulados. En el primero se pagan 4,740 M USD frente a 5,425 de costes declarados. En el segundo, 16,722 − 4,740 frente a 16,885 − 5,425. En el tercero, 36,695 − 16,722 frente a 36,583 − 16,885. Las diferencias de −0,685, +0,522 y +0,275 suman +0,112 M. La variación es compatible con diferencias temporales o de alcance. No se ha identificado una factura específica. Los 0,112 representan el 0,003 % de la captación neta de 3.875,164 M, que ya descuenta lo pagado. No procede reducir de nuevo la caja.",
+          "refs": [
+            "Q126",
+            "Q226",
+            "Q326"
+          ],
+          "tables": []
+        },
+        {
           "id": "5.9",
           "status": "developed",
           "body": "Alertas contables: ASC606 requiere estimaciones de costes a completar; 57,95 % de ventas 9M26 se reconoce durante ejecución. El auditor FY2025 identifica el reconocimiento over-time como asunto crítico. La dirección informa posible exposición a penalizaciones del contrato MDA de 17 plataformas, sin importe neto estimable. En 2021 existían debilidades materiales de control; los informes siguientes documentan remediación y opiniones favorables. Ni los controles ni la ausencia de deterioros prueban inexistencia de riesgo. Mantener PPA provisionales, contingencias y ajustes no recurrentes separados; no se acusa de fraude.\n\nLa nota 3 de Q326 cuantifica los ajustes de ingresos por obligaciones satisfechas en períodos anteriores. Los 7,279 M USD positivos de 9M26 incluyen 7,267 de un solo contrato por revisión de los costes estimados. En 9M25 el ajuste neto fue de −4,712. La diferencia de 11,991 explica el 4,28 % del aumento publicado de 280,101 M USD. Al retirar simétricamente ambos ajustes, el crecimiento sería (702,248 − 7,279) / (422,147 + 4,712) − 1 = 62,81 %. Es una sensibilidad contable independiente. Sumarla a la corrección por adquisiciones de 8.2 exigiría conocer el solapamiento entre ambas.\n\nLos ajustes pueden cambiar de signo incluso dentro de un mismo año. K25 considera inmaterial el impacto de 2023 y 2024. En 2025, 7,140 de ajustes positivos menos 15,055 de ajustes negativos dan −7,915 M USD. Una revisión individual negativa ascendió a 12,818. El dato de nueve meses y el anual permiten aislar el cuarto trimestre por diferencia. No se presupone que los contratos sean los mismos ni se suman los importes individuales a los netos.\n\nK25 no identifica deterioros de fondo de comercio ni de activos de larga duración en 2023–2025. En Q326 la dirección considera eficaces los controles de divulgación. Eso no resuelve el riesgo de estimación ni la recuperación de las primas pagadas en las compras. Ante una nueva corrección, la primera comprobación será distinguir cambios de precio, alcance y costes de terminación, reconciliar el margen del contrato y buscar su posterior cobro. La posible penalización de MDA y la eventual recuperación de proveedores se deben evaluar por separado. Sin bases para cuantificarlas, el importe neto queda sin determinar.",
@@ -3702,7 +4383,7 @@
         {
           "id": "6.1",
           "status": "developed",
-          "body": "Cargos y responsabilidades contrastados con el proxy 2026, el directorio corporativo y los firmantes de Q326. Beck aporta continuidad técnica y de fundador; Spice supervisa financiación; Klein dirige escalado industrial; Kampani gestiona legal y transacciones; Ricupati asumió la contabilidad principal el 03/06/2026, separándola de la función del CFO. Merline Saintil es consejera independiente principal; Jon Olson preside auditoría. El análisis de trayectoria no acredita éxito económico futuro. Las áreas de responsabilidad y sus dependencias se contrastan con el directorio y las comunicaciones regulatorias. El directorio corporativo identifica, entre otros, a Shaun D’Mello (Neutron), Shaun O’Donnell (ingeniería y proyectos especiales), Brad Clevenger (presidente de Rocket Lab USA), Alek Derejian (operaciones en Nueva Zelanda), Brian Rogers (servicios de lanzamiento), Richard French (desarrollo de negocio Space Systems) y Andrew Bunker (operaciones gubernamentales). Son responsabilidades declaradas, no prueba de ejecución individual. El escalado requiere retención técnica y sucesión en estas funciones además del CEO; el proxy describe supervisión del consejo, sin identificar un sucesor operativo concreto. Riesgo de persona clave no cuantificado.\n\nLa empresa atribuye a Brad Clevenger la presidencia de la filial estadounidense, con experiencia previa en SolAero y EMCORE. Ese cargo adquiere relevancia porque Rocket Lab USA prestará garantía si cierra la compra de Iridium. No implica que Clevenger garantice personalmente el préstamo. Adam Spice, director financiero desde 2018 y anteriormente en MaxLinear, afronta la revisión de liquidez y dilución. La experiencia de Frank Klein en Daimler, Magna Steyr y Rivian hace pertinente evaluar su desempeño por la evolución de costes y entregas, sin extrapolar directamente al sector espacial la economía del automóvil.\n\nLa concentración de presidencia del consejo y dirección ejecutiva en Beck obliga a distinguir sucesión corporativa y continuidad técnica. Saintil coordina a los consejeros independientes y puede canalizar el contraste de la estrategia. El proxy indica que se revisan riesgos de sucesión. No publica un relevo nominal ni un calendario para cubrir la dirección ejecutiva. La existencia de responsables especializados reduce la concentración funcional, pero no acredita que alguno sea el sucesor designado. La prueba ante una salida sería el mantenimiento de entregas, control de costes y continuidad de clientes.",
+          "body": "Cargos y responsabilidades contrastados con el proxy 2026, el directorio corporativo y los firmantes de Q326. Beck aporta continuidad técnica y de fundador; Spice supervisa financiación; Klein dirige escalado industrial; Kampani gestiona legal y transacciones; Ricupati asumió la contabilidad principal el 03/06/2026, separándola de la función del CFO. Merline Saintil es consejera independiente principal; Jon Olson preside auditoría. El análisis de trayectoria no acredita éxito económico futuro. Las áreas de responsabilidad y sus dependencias se contrastan con el directorio y las comunicaciones regulatorias. El directorio corporativo identifica, entre otros, a Shaun D’Mello (Neutron), Shaun O’Donnell (ingeniería y proyectos especiales), Brad Clevenger (presidente de Rocket Lab USA), Alek Derejian (operaciones en Nueva Zelanda), Brian Rogers (servicios de lanzamiento), Richard French (desarrollo de negocio Space Systems) y Andrew Bunker (operaciones gubernamentales). Son responsabilidades declaradas, no prueba de ejecución individual. El escalado requiere retención técnica y sucesión en estas funciones además del CEO; el proxy describe supervisión del consejo, sin identificar un sucesor operativo concreto. Riesgo de persona clave no cuantificado.\n\nLa empresa atribuye a Brad Clevenger la presidencia de la filial estadounidense, con experiencia previa en SolAero y EMCORE. Ese cargo adquiere relevancia porque Rocket Lab USA prestará garantía si cierra la compra de Iridium. No implica que Clevenger garantice personalmente el préstamo. Adam Spice, director financiero desde 2018 y anteriormente en MaxLinear, afronta la revisión de liquidez y dilución. La experiencia de Frank Klein en Daimler, Magna Steyr y Rivian hace pertinente evaluar su desempeño por la evolución de costes y entregas, sin extrapolar directamente al sector espacial la economía del automóvil.\n\nLa concentración de presidencia del consejo y dirección ejecutiva en Beck obliga a distinguir sucesión corporativa y continuidad técnica. Saintil coordina a los consejeros independientes y puede canalizar el contraste de la estrategia. El proxy indica que se revisan riesgos de sucesión. No publica un relevo nominal ni un calendario para cubrir la dirección ejecutiva. La existencia de responsables especializados reduce la concentración funcional, pero no acredita que alguno sea el sucesor designado. La prueba ante una salida sería el mantenimiento de entregas, control de costes y continuidad de clientes.\n\nLa composición del consejo se fecha al proxy de abril de 2026, apartados sobre consejeros y comisiones. El consejo declara independientes a todos salvo Beck. Los vínculos profesionales en el sector justifican revisar el tratamiento de conflictos caso por caso. No implican por sí mismos una infracción.",
           "refs": [
             "P26",
             "TEAM",
@@ -3711,9 +4392,79 @@
             "IRFIN",
             "MERGER",
             "E263",
-            "N8K"
+            "N8K",
+            "RK24A"
           ],
           "tables": [
+            {
+              "title": "Composición e independencia del consejo",
+              "columns": [
+                "Consejero",
+                "Desde",
+                "Independencia al documento",
+                "Comité/función",
+                "Experiencia",
+                "Prueba"
+              ],
+              "rows": [
+                [
+                  "Peter Beck",
+                  "Ago. 2021 en la actual estructura",
+                  "No",
+                  "Presidente y CEO",
+                  "Fundador y producción",
+                  "Separar voto de clase, remuneración y autoridad ejecutiva"
+                ],
+                [
+                  "Nina Armagno",
+                  "Nov. 2023",
+                  "Sí",
+                  "Nombramientos",
+                  "Administración y operaciones espaciales",
+                  "Vigilar asesorías sectoriales y abstenciones"
+                ],
+                [
+                  "Edward Frank",
+                  "Sep. 2022",
+                  "Sí",
+                  "Preside remuneraciones, también auditoría",
+                  "Dirección tecnológica",
+                  "Comprobar incentivos si se aplazan entregas"
+                ],
+                [
+                  "Jon Olson",
+                  "Ago. 2021",
+                  "Sí",
+                  "Preside auditoría, también nombramientos",
+                  "Dirección financiera",
+                  "Examinar costes estimados y caja"
+                ],
+                [
+                  "Kenneth Possenriede",
+                  "Ago. 2024",
+                  "Sí",
+                  "Auditoría y remuneraciones",
+                  "Exdirector financiero de Lockheed Martin",
+                  "Supervisar programas a precio fijo"
+                ],
+                [
+                  "Merline Saintil",
+                  "Jun. 2021 según el proxy",
+                  "Sí",
+                  "Independiente principal, preside nombramientos y participa en remuneraciones",
+                  "Dirección tecnológica",
+                  "Exigir continuidad y contrapesos al fundador"
+                ],
+                [
+                  "Alex Slusky",
+                  "Ago. 2021",
+                  "Sí",
+                  "Consejero",
+                  "Expresidente de Vector",
+                  "Revisar asignación de capital y vinculaciones"
+                ]
+              ]
+            },
             {
               "title": "Responsables y evidencia de experiencia",
               "columns": [
@@ -3835,9 +4586,32 @@
           ]
         },
         {
+          "id": "6.1.1",
+          "status": "developed",
+          "body": "El control de costes recae en responsables distintos de quienes aprueban los incentivos. Beck combina dirección y presidencia. Frank encabeza la comisión de remuneración y Olson la de auditoría. El consejo debería contrastar el crecimiento de ventas con el margen realizado y los títulos emitidos antes de premiar el tamaño del grupo. Este último criterio es una propuesta analítica.",
+          "refs": [
+            "P26",
+            "Q326"
+          ],
+          "tables": []
+        },
+        {
+          "id": "6.1.2",
+          "status": "developed",
+          "body": "La incorporación de un responsable contable y de experiencia industrial permite separar producción, financiación y cierres contables. La siguiente prueba será que las nuevas filiales presenten cobros, costes a completar y ajustes de compra conciliables. Ni la antigüedad ni una biografía corporativa demuestran que un directivo concreto haya producido el cambio de margen.",
+          "refs": [
+            "P26",
+            "CAO",
+            "RK24A",
+            "PRLB26",
+            "Q326"
+          ],
+          "tables": []
+        },
+        {
           "id": "6.2",
-          "status": "in_progress",
-          "body": "Se identifican los responsables de los pares materiales para evaluar capacidades comparables, no para establecer rankings personales. SpaceX combina liderazgo fundador con operaciones de Shotwell y finanzas de Johnsen; Firefly dispone de experiencia de satélites y defensa; MDA y Redwire aportan referencias industriales y de integración. Se incorporan los documentos regulatorios de los cuatro comparables y una comparación de incentivos declarados, sin imputar automáticamente los resultados de toda una empresa a un directivo. Las cifras de compensación son valor de concesión y otras partidas FY2025, no caja personal; el valor bruto ilustrativo usa acciones equivalentes declaradas y cotización histórica de cada emisor al 31/12/2025, sin descontar ejercicio, impuestos, cargas ni condiciones. MDA en CAD; no comparar remuneraciones absolutas con USD sin FX. Las opciones de Firefly de Kim son toda su titularidad beneficiaria declarada; no confundir unidades subyacentes con acciones poseídas. SpaceX no tenía un precio bursátil público al cierre de 2025 en la serie comparable, por lo que N/D para ese cálculo. Los datos no son saldos actuales. En SpaceX, el 13G de agosto distingue 6.418.547.515 acciones equivalentes A de Musk (48,4 % de la clase según el denominador de ese formulario, incluidos títulos restringidos y opciones convertibles). No es el poder de voto agregado ni patrimonio líquido; el 85,1 % de voto del S-1 corresponde al momento preoferta. El precio histórico de RKLB es 69,76 USD, Firefly 22,37 USD, Redwire 7,60 USD y MDA 26,64 CAD según sus propios documentos. Para MDA se incluyen solo acciones ordinarias en el cociente, por lo que no es comparable directamente con títulos beneficiarios SEC. El CEO de MDA cumple la política de titularidad mínima de tres veces salario base; el CFO, 1,5 veces. MDA publica STIP con ingresos, EBITDA ajustado y cartera, ponderaciones 40/40/20: aportes 0,40×110 %+0,40×120 %+0,20×0 %=92 % del objetivo. Redwire 2025 utiliza ingresos, EBITDA ajustado, contratos adjudicados y objetivos individuales (cumplimiento publicado 33 %); en 2024 incluía CFO de caja y cumplimiento 67 %. En Firefly los bonus de Kim y Ma fueron discrecionales por desempeño global y los RSU tienen consolidación temporal. Una concesión de equity alinea parte de la exposición al precio, pero no garantiza disciplina sobre flujo por acción. La evidencia comparativa favorece contrastar explícitamente ROIC, dilución y conversiones de caja, no crear un ranking de directivos. El desglose de las opciones de Rocket Lab y de las operaciones posteriores verificadas figura en 6.5. Para los comparables permanecen pendientes la actualización de saldos, el valor intrínseco por lote y la verificación individual ampliada.",
+          "status": "developed",
+          "body": "Se identifican los responsables de los pares materiales para evaluar capacidades comparables, no para establecer rankings personales. SpaceX combina liderazgo fundador con operaciones de Shotwell y finanzas de Johnsen; Firefly dispone de experiencia de satélites y defensa; MDA y Redwire aportan referencias industriales y de integración. Se incorporan los documentos regulatorios de los cuatro comparables y una comparación de incentivos declarados, sin imputar automáticamente los resultados de toda una empresa a un directivo. Las cifras de compensación son valor de concesión y otras partidas FY2025, no caja personal; el valor bruto ilustrativo usa acciones equivalentes declaradas y cotización histórica de cada emisor al 31/12/2025, sin descontar ejercicio, impuestos, cargas ni condiciones. MDA en CAD; no comparar remuneraciones absolutas con USD sin FX. Las opciones de Firefly de Kim son toda su titularidad beneficiaria declarada; no confundir unidades subyacentes con acciones poseídas. SpaceX no tenía un precio bursátil público al cierre de 2025 en la serie comparable, por lo que N/D para ese cálculo. Los datos no son saldos actuales. En SpaceX, el 13G de agosto distingue 6.418.547.515 acciones equivalentes A de Musk (48,4 % de la clase según el denominador de ese formulario, incluidos títulos restringidos y opciones convertibles). No es el poder de voto agregado ni patrimonio líquido; el 85,1 % de voto del S-1 corresponde al momento preoferta. El precio histórico de RKLB es 69,76 USD, Firefly 22,37 USD, Redwire 7,60 USD y MDA 26,64 CAD según sus propios documentos. Para MDA se incluyen solo acciones ordinarias en el cociente, por lo que no es comparable directamente con títulos beneficiarios SEC. El CEO de MDA cumple la política de titularidad mínima de tres veces salario base; el CFO, 1,5 veces. MDA publica STIP con ingresos, EBITDA ajustado y cartera, ponderaciones 40/40/20: aportes 0,40×110 %+0,40×120 %+0,20×0 %=92 % del objetivo. Redwire 2025 utiliza ingresos, EBITDA ajustado, contratos adjudicados y objetivos individuales (cumplimiento publicado 33 %); en 2024 incluía CFO de caja y cumplimiento 67 %. En Firefly los bonus de Kim y Ma fueron discrecionales por desempeño global y los RSU tienen consolidación temporal. Una concesión de equity alinea parte de la exposición al precio, pero no garantiza disciplina sobre flujo por acción. La evidencia comparativa favorece contrastar explícitamente ROIC, dilución y conversiones de caja, no crear un ranking de directivos. El desglose de las opciones de Rocket Lab y de las operaciones posteriores verificadas figura en 6.5. La comparación se restringe a las fechas declaradas por cada emisor. No se puntúa a un equipo por su patrimonio estimado. Para comparar la exposición actual faltarían los cambios posteriores, los precios de ejercicio y la consolidación de todos los lotes. La tabla de mandatos usa el resultado del grupo como contexto y no atribuye causalidad individual.",
           "refs": [
             "TEAM",
             "SPTEAM",
@@ -3852,9 +4626,150 @@
             "RDWP26",
             "MDAP26",
             "SPXS1",
-            "SPX13G"
+            "SPX13G",
+            "RK24A",
+            "P26",
+            "Q326",
+            "MDACFO"
           ],
           "tables": [
+            {
+              "title": "Comparación de equipos directivos de competidores",
+              "columns": [
+                "Empresa",
+                "Directivo",
+                "Cargo equivalente",
+                "Fecha de nombramiento y antigüedad",
+                "Experiencia sectorial y trayectoria",
+                "Resultados durante su mandato",
+                "Incentivos y propiedad divulgados",
+                "Fortalezas y riesgos comparables",
+                "Fuente y fecha"
+              ],
+              "rows": [
+                [
+                  "Rocket Lab",
+                  "Peter Beck",
+                  "CEO",
+                  "Jul. 2013 en la predecesora",
+                  "Fundador",
+                  "9M26, ventas +66,35 % y margen operativo −27,44 %",
+                  "7,5 % de voto según proxy",
+                  "Repetición comercial frente a retrasos",
+                  "P26 · Q326"
+                ],
+                [
+                  "Rocket Lab",
+                  "Adam Spice",
+                  "CFO",
+                  "Mayo de 2018",
+                  "MaxLinear",
+                  "Captación y financiación de la operación pendiente",
+                  "Opciones y títulos pignorados",
+                  "Liquidez frente a dilución",
+                  "RK24A · P26 · Q326"
+                ],
+                [
+                  "SpaceX",
+                  "Elon Musk",
+                  "CEO",
+                  "Mayo de 2002",
+                  "Fundador y dirección técnica",
+                  "9M26, margen operativo del grupo +2,60 %",
+                  "Control de voto. Véanse clases en la comparación",
+                  "Escala y exposición a otras actividades",
+                  "SPXS1 · SPCX"
+                ],
+                [
+                  "SpaceX",
+                  "Gwynne Shotwell",
+                  "Presidenta y COO",
+                  "2008",
+                  "Dirección de operaciones",
+                  "Crecimiento de servicios externos de lanzamiento en 3.14",
+                  "Opciones y acciones",
+                  "La actividad propia complica la comparación de utilización",
+                  "SPXS1 · SPCX"
+                ],
+                [
+                  "SpaceX",
+                  "Bret Johnsen",
+                  "CFO",
+                  "2011",
+                  "Dirección financiera",
+                  "9M26, caja libre negativa del grupo",
+                  "Opciones",
+                  "No transferir al lanzamiento la inversión de todo el grupo",
+                  "SPXS1 · SPCX"
+                ],
+                [
+                  "Firefly",
+                  "Jason Kim",
+                  "CEO",
+                  "Oct. 2024",
+                  "Millennium Space Systems",
+                  "9M26, ventas +202,64 % tras SciTec",
+                  "Predominan las concesiones",
+                  "El crecimiento adquirido impide comparar escala orgánica",
+                  "FLYP26 · FLY"
+                ],
+                [
+                  "Firefly",
+                  "Darren Ma",
+                  "CFO",
+                  "Ago. 2020",
+                  "Finanzas y semiconductores",
+                  "9M26, margen de caja libre −87,46 %",
+                  "Opciones y acciones",
+                  "Dependencia de capital",
+                  "FLYP26 · FLY"
+                ],
+                [
+                  "MDA Space",
+                  "Mike Greenley",
+                  "CEO",
+                  "En ejercicio según circular 2026. Inicio exacto de este cargo sin conciliar",
+                  "L-3 WESCAM y CAE",
+                  "9M26, margen operativo +7,24 %",
+                  "Acciones y unidades condicionadas",
+                  "Referencia industrial, distinta composición",
+                  "MDAP26 · MDA"
+                ],
+                [
+                  "MDA Space",
+                  "Guillaume Lavoie",
+                  "CFO",
+                  "Nov. 2024",
+                  "Dirección financiera",
+                  "9M26, margen de caja libre −8,56 %",
+                  "Concesiones. Propiedad comparable sin determinar",
+                  "Contrastar capitalización de inversión y caja",
+                  "MDACFO · MDAP26 · MDA"
+                ],
+                [
+                  "Redwire",
+                  "Peter Cannito",
+                  "CEO",
+                  "Sep. 2021",
+                  "Tecnología y servicios públicos",
+                  "9M26, ventas +42,59 %",
+                  "Acciones",
+                  "Experiencia de integración, pérdidas persistentes",
+                  "RDWP26 · RDW"
+                ],
+                [
+                  "Redwire",
+                  "Chris Edmunds",
+                  "CFO",
+                  "Dic. 2025",
+                  "Anterior responsable de contabilidad",
+                  "9M26, margen operativo −36,54 %",
+                  "Acciones",
+                  "Mandato corto para juzgar retorno acumulado",
+                  "RDWP26 · RDW"
+                ]
+              ]
+            },
             {
               "title": "Dirección comparable, cargos a la fecha de consulta",
               "columns": [
@@ -4074,8 +4989,8 @@
         },
         {
           "id": "6.3",
-          "status": "in_progress",
-          "body": "El proxy documenta la trayectoria de Beck en ingeniería y su experiencia fundadora; su liderazgo industrial debe contrastarse con el retraso de Neutron y la rentabilidad del capital. Klein aporta experiencia de escalado manufacturero y Kampani de contratación y M&A. Ricupati tiene experiencia contable en multinacionales cotizadas. La revisión de litigios materiales de RKLB en el último 10-Q no sustituye la búsqueda individual exhaustiva de antecedentes, sanciones o conflictos de cada directivo y comparable; se mantiene abierta. No se emiten puntuaciones personales. El proxy permite constatar comités, independencia del consejero principal y supervisión de sucesión, no descartar conflictos ni acreditar ausencia universal de sanciones. La revisión de contingencias y controles internos del emisor se distingue de una investigación personal independiente. La comparación de incentivos del apartado 6.2 conserva las limitaciones de planes, monedas y titularidades. Sigue abierta la verificación personal de antecedentes y conflictos más allá de los documentos corporativos. Revisión de expedientes SEC 2025–2026: el pleito colectivo de accionistas por alegaciones sobre el progreso de Neutron, presentado en febrero de 2025, fue desestimado con carácter definitivo el 16/04/2026 y no se recurrió, según el 10-Q Q2 de RKLB. El 28/05/2026 el tribunal aprobó el acuerdo procesal para desestimar íntegramente la acción derivativa consolidada. El 10-Q Q3 no identifica litigios pendientes que la dirección considere materialmente adversos, afirmación de la dirección y no certificación independiente. No equivale a condena ni prueba de fraude; tampoco sustituye la revisión de exactitud de previsiones. La junta de mayo registró 319.120.480 votos favorables y 33.477.640 contrarios a la remuneración consultiva; favorables sobre votos favorables + contrarios = 90,51 % (excluye abstenciones y no votos). Las búsquedas dirigidas en EDGAR por Beck, Spice, Klein y Kampani recuperaron el litigio del emisor y documentos de gobierno; no son una comprobación exhaustiva de tribunales, sanciones o insolvencias de todos sus empleadores históricos. No se sostiene una conclusión de inexistencia de antecedentes personales.\n\nLa protección especial de la serie A no se capta contando solo los votos por acción. Mientras haya preferentes en circulación, sus titulares eligen separadamente al menos un consejero. El designado inicial es Beck y su primer mandato como consejero de la serie A vence en la junta de 2027. Si el órgano supera diez puestos, el derecho alcanza el 10 % de plazas autorizadas, redondeado al entero superior. Determinadas modificaciones de los derechos de clase exigen mayoría de las preferentes. Esta influencia puede persistir aunque se reduzca el porcentaje económico del fundador.\n\nEl proxy exige revisión de las operaciones vinculadas que entren en su definición y excedan 120.000 USD. Se excluye de esa política concreta la remuneración por servicios de empleados y consejeros. El comité de auditoría u otro órgano independiente si procede debe valorar los intereses afectados y la comparabilidad de las condiciones. La nota 19 de Q326 no muestra saldos a favor o en contra de vinculados en los dos cierres comparados. Sí documenta canjes de títulos. La ausencia de saldo no acredita ausencia de operaciones o influencia.",
+          "status": "developed",
+          "body": "El proxy documenta la trayectoria de Beck en ingeniería y su experiencia fundadora; su liderazgo industrial debe contrastarse con el retraso de Neutron y la rentabilidad del capital. Klein aporta experiencia de escalado manufacturero y Kampani de contratación y M&A. Ricupati tiene experiencia contable en multinacionales cotizadas. El contraste por persona de 6.3.1 y 6.3.2 cubre cargos, declaraciones públicas y expedientes identificables de anteriores empleadores. No se emiten puntuaciones personales. El proxy permite constatar comités, independencia del consejero principal y supervisión de sucesión, no descartar conflictos ni acreditar ausencia universal de sanciones. La revisión de contingencias y controles internos del emisor se distingue de una investigación personal independiente. La comparación de incentivos del apartado 6.2 conserva las limitaciones de planes, monedas y titularidades. La comprobación externa es selectiva y su alcance se detalla a continuación. Revisión de expedientes SEC 2025–2026: el pleito colectivo de accionistas por alegaciones sobre el progreso de Neutron, presentado en febrero de 2025, fue desestimado con carácter definitivo el 16/04/2026 y no se recurrió, según el 10-Q Q2 de RKLB. El 28/05/2026 el tribunal aprobó el acuerdo procesal para archivar íntegramente la acción derivativa consolidada. El 10-Q Q3 no identifica litigios pendientes que la dirección considere materialmente adversos, afirmación de la dirección y no certificación independiente. No equivale a condena ni prueba de fraude; tampoco sustituye la revisión de exactitud de previsiones. La junta de mayo registró 319.120.480 votos favorables y 33.477.640 contrarios a la remuneración consultiva; favorables sobre votos favorables + contrarios = 90,51 % (excluye abstenciones y no votos). Las búsquedas dirigidas en EDGAR por Beck, Spice, Klein y Kampani recuperaron el litigio del emisor y documentos de gobierno; no son una comprobación exhaustiva de tribunales, sanciones o insolvencias de todos sus empleadores históricos. No se sostiene una conclusión de inexistencia de antecedentes personales.\n\nLa protección especial de la serie A no se capta contando solo los votos por acción. Mientras haya preferentes en circulación, sus titulares eligen separadamente al menos un consejero. El designado inicial es Beck y su primer mandato como consejero de la serie A vence en la junta de 2027. Si el órgano supera diez puestos, el derecho alcanza el 10 % de plazas autorizadas, redondeado al entero superior. Determinadas modificaciones de los derechos de clase exigen mayoría de las preferentes. Esta influencia puede persistir aunque se reduzca el porcentaje económico del fundador.\n\nEl proxy exige revisión de las operaciones vinculadas que entren en su definición y excedan 120.000 USD. Se excluye de esa política concreta la remuneración por servicios de empleados y consejeros. El comité de auditoría u otro órgano independiente si procede debe valorar los intereses afectados y la comparabilidad de las condiciones. La nota 19 de Q326 no muestra saldos a favor o en contra de vinculados en los dos cierres comparados. Sí documenta canjes de títulos. La ausencia de saldo no acredita ausencia de operaciones o influencia.\n\nLa acción derivativa se archivó sin perjuicio de una nueva presentación, a diferencia del pleito de valores. La resolución de 28 de mayo figura en el expediente federal del Distrito Central de California, CV 25-2266-GW-KESx, documento 24, apartado 1. La distinción procesal importa porque no hubo una resolución sobre la conducta de cada consejero en esa acción.\n\nLa comprobación del 15 de diciembre incluyó búsquedas por nombre y emisor en publicaciones de la SEC sobre litigios y sanciones, documentos de Rocket Lab, antiguos empleadores y resoluciones judiciales localizables. No se ha identificado en los registros revisados una sanción personal que justifique un ajuste adicional. La búsqueda no cubre todos los homónimos, jurisdicciones, expedientes de insolvencia ni actuaciones no públicas. Una resolución material reabriría gobierno y controles. No se asigna prima de reputación.",
           "refs": [
             "P26",
             "TEAM",
@@ -4086,7 +5001,14 @@
             "RKLBVOTE26",
             "F4BECKJUL",
             "F4SPICEDEC",
-            "IRFIN"
+            "IRFIN",
+            "MXL18",
+            "MXL19",
+            "PRLB26",
+            "RIV26",
+            "AJ21",
+            "AJ22",
+            "RK24A"
           ],
           "tables": [
             {
@@ -4146,6 +5068,153 @@
           ]
         },
         {
+          "id": "6.3.1",
+          "status": "developed",
+          "body": "Se ha contrastado la trayectoria con documentación externa al emisor. Los hechos de una organización anterior solo se trasladan al juicio individual cuando existe evidencia del mandato y la responsabilidad. Los casos de la tabla delimitan la experiencia observable y la prueba que importa hoy para Rocket Lab.",
+          "refs": [
+            "RK24A",
+            "PRLB26",
+            "RIV26",
+            "AJ21",
+            "AJ22",
+            "CAO",
+            "MXL18",
+            "MXL19",
+            "P26"
+          ],
+          "tables": [
+            {
+              "title": "Antecedentes de las organizaciones dirigidas",
+              "columns": [
+                "Responsable",
+                "Organización",
+                "Mandato",
+                "Evento",
+                "Resultado documentado",
+                "Prueba en el emisor"
+              ],
+              "rows": [
+                [
+                  "Spice",
+                  "MaxLinear",
+                  "CFO, enero de 2011 a mayo de 2018",
+                  "CrestaTech ante la ITC",
+                  "La retirada del recurso en marzo de 2016 dejó firme el resultado favorable en ese procedimiento. Sin atribución personal. MXL18 y MXL19",
+                  "Reconciliar emisiones, derechos y caja"
+                ],
+                [
+                  "Klein",
+                  "Rivian",
+                  "COO, 2022 a 2024",
+                  "Industrialización y litigio corporativo relativo a la salida a bolsa",
+                  "Rivian informó de aprobación del acuerdo en mayo de 2026. La demanda no sirve para imputar responsabilidad al responsable industrial. PRLB26 y RIV26",
+                  "Contrastar costes y entregas con inversión real"
+                ],
+                [
+                  "Kampani",
+                  "Aerojet Rocketdyne",
+                  "Director jurídico hasta abril de 2022",
+                  "Disputa por nominaciones al consejo",
+                  "Medida cautelar en Delaware en febrero de 2022. Su salida posterior se comunicó por otra oportunidad. Sin inferencia causal. AJ21 y AJ22",
+                  "Comprobar autorizaciones y conflictos en adquisiciones"
+                ],
+                [
+                  "Ricupati",
+                  "Cooper Companies",
+                  "Responsable contable, julio de 2017 a mayo de 2026",
+                  "Cambio de empresa",
+                  "Nombramiento en junio de 2026. CAO acredita el cargo, sin aislar el efecto personal en resultados",
+                  "Conciliar asignaciones de compra y controles"
+                ],
+                [
+                  "Olson y Possenriede",
+                  "Xilinx y Lockheed Martin",
+                  "Exdirectores financieros",
+                  "Supervisión financiera",
+                  "P26 documenta experiencia y designación como expertos. No demuestra el resultado de su supervisión actual",
+                  "Contrastar estimaciones de contratos con costes reales"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "6.3.2",
+          "status": "developed",
+          "body": "El antecedente adverso más relevante para la proyección es el desfase entre compromisos industriales y disponibilidad comercial de Neutron. Importa más para el calendario de ingresos que el desenlace procesal. En noviembre, Proto Labs comunicó el nombramiento de Klein como consejero. Se vigilará la dedicación a la integración sin presumir un conflicto efectivo. El proxy también declara funciones asesoras de Armagno en empresas del sector.",
+          "refs": [
+            "N8K",
+            "E263",
+            "Q326",
+            "PRLB26",
+            "P26",
+            "Q226",
+            "SPAC",
+            "E262"
+          ],
+          "tables": [
+            {
+              "title": "Trayectoria y ejecución directiva",
+              "columns": [
+                "Directivo",
+                "Empresa o mandato",
+                "Período",
+                "Decisión o hito",
+                "Resultado verificable",
+                "Contexto y atribución",
+                "Fuente"
+              ],
+              "rows": [
+                [
+                  "Beck",
+                  "Rocket Lab",
+                  "2021 a 2025",
+                  "Plan de ingresos de la combinación",
+                  "Cuatro de cinco ejercicios por debajo del plan",
+                  "Cambia el perímetro. Limita la confianza plurianual",
+                  "SPAC · 6.6"
+                ],
+                [
+                  "Beck y equipo industrial",
+                  "Rocket Lab",
+                  "Oct. y nov. de 2026",
+                  "Revisión del primer vuelo de Neutron",
+                  "No antes de 2027",
+                  "El calendario es del programa. La fecha es una previsión",
+                  "N8K · E263"
+                ],
+                [
+                  "Spice y dirección",
+                  "Rocket Lab",
+                  "3T26",
+                  "Rango de gasto operativo",
+                  "169,260 M USD frente al techo de 149 M",
+                  "Exceso de 20,260 M. Distinguir integración y costes de operación",
+                  "E262 · E263"
+                ],
+                [
+                  "Klein y responsables de programas",
+                  "Rocket Lab",
+                  "3T26",
+                  "Contrato MDA",
+                  "Riesgo de penalización sin cuantía neta verificable",
+                  "No se conoce reparto de responsabilidad",
+                  "Q326"
+                ],
+                [
+                  "Consejo y dirección jurídica",
+                  "Rocket Lab",
+                  "2026",
+                  "Procedimientos de accionistas",
+                  "Archivados con distinto alcance",
+                  "No hay base para imputar fraude a partir de las demandas",
+                  "Q226 · 6.3"
+                ]
+              ]
+            }
+          ]
+        },
+        {
           "id": "6.4",
           "status": "developed",
           "body": "La remuneración declarada de FY2025 distingue salario, concesiones de acciones valoradas a fecha de concesión y otras partidas. El CFO realizó en FY2025 un valor de opciones de 86.072.891 USD y de acciones consolidadas de 15.993.342; suma 102.066.233 antes de impuestos, no efectivo cobrado ni nuevas concesiones. Beck redujo voluntariamente su salario contractual a 1 USD anual o mínimo legal neozelandés y renunció a bonus y 392.155 RSU pendientes en marzo 2026. El cargo contable de 11,180 M USD no genera esas acciones. No se ha acreditado un incentivo formal basado en ROIC/FCF en 2025. El nuevo CAO tiene salario anual contractual 350.000 USD, bonus objetivo discrecional del 40 % y RSU de valor objetivo 3 M USD a cuatro años; no es remuneración efectivamente devengada de 2026. La alineación no se deduce del salario reducido: concesiones, consolidación, ejercicio, venta y coste contable son eventos distintos. Para G03 deben conservarse los instrumentos dilutivos aun cuando no exista desembolso de caja por la concesión. El proxy no acredita por sí solo un objetivo exigible de retorno por acción.",
@@ -4198,6 +5267,25 @@
               ]
             }
           ]
+        },
+        {
+          "id": "6.4.1",
+          "status": "developed",
+          "body": "La pignoración autorizada de Spice y los derechos de clase del fundador exigen controles distintos. La primera puede afectar a la disponibilidad de títulos y los segundos a la composición del consejo. Que no haya saldo pendiente entre vinculados a cierre no excluye decisiones con potencial conflicto durante el ejercicio.",
+          "refs": [
+            "P26",
+            "Q326"
+          ],
+          "tables": []
+        },
+        {
+          "id": "6.4.2",
+          "status": "developed",
+          "body": "Las concesiones miden el valor al otorgarse. Los importes realizados recogen derechos que pueden proceder de ejercicios anteriores. El importe realizado por el director financiero excede ampliamente la remuneración anual divulgada, lo que impide leer el salario corriente como exposición económica total.",
+          "refs": [
+            "P26"
+          ],
+          "tables": []
         },
         {
           "id": "6.5",
@@ -4878,6 +5966,37 @@
           ]
         },
         {
+          "id": "6.5.1",
+          "status": "developed",
+          "body": "Convertir preferentes en ordinarias cambia la clase sin duplicar la participación económica. El saldo de 40.951.250 preferentes en septiembre ya forma parte de las 680.114.963 acciones equivalentes. Las opciones no ejercidas requieren deducir precio de ejercicio y comprobar sus condiciones.",
+          "refs": [
+            "P26",
+            "Q326"
+          ],
+          "tables": []
+        },
+        {
+          "id": "6.5.2",
+          "status": "developed",
+          "body": "La consejera independiente principal y los comités permiten discutir la planificación sin que el fundador dirija todas las deliberaciones. No se identifica un sucesor nominal publicado. Un cambio de dirección obligaría a revisar plazos, continuidad de contratos y autonomía del equipo de operaciones antes de mantener la senda de crecimiento.",
+          "refs": [
+            "P26",
+            "TEAM"
+          ],
+          "tables": []
+        },
+        {
+          "id": "6.5.3",
+          "status": "developed",
+          "body": "La elevada relación entre participación bruta y remuneración en Beck y Spice usa titularidad beneficiaria posterior al precio de referencia. Sirve como indicador de exposición y no como estimación de riqueza. El ejercicio seguido de la venta de 140.157 títulos por Spice deja 846.628 en la cuenta declarada. No debe interpretarse como una reducción de ese saldo inicial.",
+          "refs": [
+            "P26",
+            "F4SPICEDEC",
+            "F4BECKJUL"
+          ],
+          "tables": []
+        },
+        {
           "id": "6.6",
           "status": "developed",
           "body": "Dictamen del analista sujeto a revisión independiente. Se observa fiabilidad comercial de corto plazo relativamente favorable, control del gasto menos consistente y previsiones plurianuales iniciales demasiado optimistas frente a los resultados realizados. Los ingresos del plan de salida a bolsa se comparan con los cinco ejercicios cerrados; solo 2022 superó su punto previsto. Para 2026, 9M real más guía Q4 (270–290 M USD) implica 972,248–992,248 M USD, no realizado; frente a plan 2021 de 1.159. La tabla de cinco métricas usa guía publicada en el trimestre anterior y resultado contemporáneo. S = favorable fuera de banda, D = dentro, I = desfavorable. Márgenes = beneficio bruto/ventas; para OpEx menor es favorable; EBITDA conserva signo. Los objetivos puntuales de Q1 2022 se tratan como umbrales y los intervalos como bandas; se conservan los efectos de redondeo y las exclusiones de guidance. No atribuir automáticamente toda desviación a gestión recurrente. Neutron ha sufrido retrasos y no existe plazo de FCF positivo validado con audio. En G03 se traducirá cada meta a variables operativas, capacidad, coste y financiación; no se aplica prima reputacional. Matriz de ingresos reconstruida: 3 por debajo, 9 dentro y 7 por encima de la banda de 19 trimestres cerrados comparables (Q1 2022–Q3 2026). Cumplimiento del mínimo 16/19 = 84,21 %, error medio firmado 0,42 % y error absoluto medio 3,97 %, con error calculado como 100 × (real / punto medio de banda − 1). No es probabilidad prospectiva ni distingue todo cambio de perímetro. Q1 2024 utilizó inicialmente 95–105 M USD en la publicación de Q3 2023 (E233), posteriormente 92–98 en Q4 2023 (E234), y realizó 92,767 (E241): 2,233 por debajo del mínimo inicial y 7,233 por debajo de su punto medio. La guía para el primer trimestre de 2024 se publicó en dos informes de resultados con distinta antelación. No se afirma exhaustividad de otras revisiones. Q4 2026 abierto. El plan de 2021 proyectaba 2023 EBITDA ajustado positivo de 26 M USD; fue −90,857 M. En 2025 proyectaba 168 y fue −101,190. La serie de flujo libre de caja histórico es CFO menos CapEx; el plan usaba EBITDA ajustado menos inversión y variación de circulante, por lo que la columna de contraste no representa errores de una misma métrica. Neutron pasó del vuelo previsto en 2024 a H2 2025, posteriormente Q4 2026 y después 2027, sin fecha firme. No trasladar sin ajuste la credibilidad de ventas trimestrales a la previsión de rentabilidad o a la puesta en servicio. G02.09 debe revisar el dictamen cualitativo y sus reservas. No se asigna una puntuación numérica. Ensayo de sensibilidad de la muestra sustituyendo únicamente la banda de 1T24 del informe E234 por la temprana de E233, sin afirmar que sea una serie exhaustiva de primeras guías: 4/19 por debajo, 8/19 dentro y 7/19 por encima; mínimo 15/19 = 78,95 %, sesgo firmado 0,17 % y MAE 4,23 %. Fórmula idéntica (real/punto medio −1), datos de la tabla de 19 trimestres y única sustitución documentada. El margen trimestral GAAP no incumplió adversamente en 16/19 (igual proporción que ingresos); OpEx GAAP no adverso solo en 10/19 y EBITDA ajustado en 14/19. Por tanto no se califica el margen bruto de sistemáticamente optimista: la reserva es sobre gasto, rentabilidad plurianual y hitos tecnológicos. Q4 abierto: guía de ingresos 270–290 M USD, margen GAAP 34–36 %, OpEx GAAP 162–168, EBITDA ajustado −20 a −14 M USD (E263). Usar el rango fechado como referencia de corto plazo, no resultado; cualquier hipótesis de Neutron o Iridium modifica el perímetro y deberá explicarse desde actividad, costes y financiación.\n\nLa estimación del 8 de agosto de 2023 para el tercer trimestre era de 73–77 M USD. El 26 de septiembre, tras un aplazamiento, la compañía la redujo a 66–68 (REV233). Las ventas de 67,661 quedaron 5,339 por debajo del mínimo original y 0,661 por encima del centro revisado. Si solo se modifica ese trimestre en la serie principal, quedan 2 por debajo, 10 dentro y 7 por encima. Se cumple el mínimo en 17/19 (89,47 %), con error medio firmado del 0,99 % y absoluto del 3,51 %. El margen GAAP realizado del 22,1206 % queda dentro de la guía original del 21–23 % y supera la revisada del 18–20 %. Las tablas de márgenes conservan la fecha original.\n\nPara 4T23, la previsión de 65–69 y las ventas de 59,991 se mantienen. El intervalo de 59–61 se comunicó el 31 de enero de 2024, ya cerrado el ejercicio (PRE234). Contarlo como una predicción mejoraría artificialmente la precisión. La raya de la tabla indica que no se ha usado una segunda comunicación para ese trimestre.\n\nLa conciliación anual de E224 permite recuperar el EBITDA ajustado de 2021, −43,762 M USD, frente a los −48 del plan de salida a bolsa. El resultado fue 4,238 mejor que la previsión. Los cuatro ejercicios posteriores quedaron por debajo del plan. La desviación adversa de 2025 fue de 269,190 M, diferencia entre −101,190 y +168. Se trata de un contraste con el plan original, sujeto a cambios de perímetro y definiciones, y no de cinco incumplimientos de guías anuales contemporáneas.\n\nEn 3T26, las ventas superaron el techo de la banda en 267,834 − 265 = 2,834 y los gastos operativos excedieron su máximo en 169,260 − 149 = 20,260. El EBITDA ajustado de −18,047 quedó dentro del intervalo de −23 a −17. Para los próximos datos se conserva la guía de E263 sin una corrección arbitraria de ventas o gasto. En 7.7 se calcula qué implican sus extremos para el EBIT. Las dos últimas columnas del dictamen identifican la variable que se trasladará a 9.1 y el hecho que obligaría a modificarla.",
@@ -5553,6 +6672,91 @@
           ]
         },
         {
+          "id": "6.6.1",
+          "status": "developed",
+          "body": "Se conserva la banda publicada antes del inicio de cada prueba, aunque después se modifique. La revisión de 3T23 se analiza aparte de la previsión inicial. Los preliminares de 4T23 se excluyen porque incorporaban información posterior al trimestre.",
+          "refs": [
+            "E232",
+            "E233",
+            "REV233",
+            "PRE234",
+            "E234"
+          ],
+          "tables": []
+        },
+        {
+          "id": "6.6.2",
+          "status": "developed",
+          "body": "De los 19 trimestres comparados, 16 no incumplieron el suelo de ventas. En gasto operativo GAAP, 9 superaron el techo. Es posible acertar en ventas y fallar en absorción de costes. La sensibilidad de margen debe mantenerse independiente de la de ingresos.",
+          "refs": [
+            "K21",
+            "K22",
+            "K23",
+            "K24",
+            "K25",
+            "SPAC",
+            "ID22",
+            "N8K",
+            "Q326",
+            "E214",
+            "E221",
+            "E222",
+            "E223",
+            "E224",
+            "E231",
+            "E232",
+            "E233",
+            "E234",
+            "E241",
+            "E242",
+            "E243",
+            "E244",
+            "E251",
+            "E252",
+            "E253",
+            "E254",
+            "E261",
+            "E262",
+            "E263",
+            "REV233",
+            "PRE234"
+          ],
+          "tables": []
+        },
+        {
+          "id": "6.6.3",
+          "status": "developed",
+          "body": "En 2025 el plan original implicaba 749 M USD de ventas y el dato realizado fue 601,799. La desviación se calcula como 601,799 / 749 − 1 = −19,65 %. Las compras cambian la comparación y el objetivo vencido no se recicla como guía vigente.",
+          "refs": [
+            "SPAC",
+            "K25"
+          ],
+          "tables": []
+        },
+        {
+          "id": "6.6.4",
+          "status": "developed",
+          "body": "Los gastos ligados a una transacción afectan al resultado del período. Para elevar el margen recurrente se debe demostrar que no volverán y que no sustituyen gastos necesarios de integración. El gasto de la enmienda financiera de Iridium de 9,403 M USD figura en administración y ventas de 3T26. Aun excluyéndolo mecánicamente, 169,260 − 9,403 = 159,857 M supera el techo de 149.",
+          "refs": [
+            "Q326",
+            "E262",
+            "E263"
+          ],
+          "tables": []
+        },
+        {
+          "id": "6.6.5",
+          "status": "developed",
+          "body": "Se conservan los centros de la última guía a corto plazo en ausencia de una actualización fechada. Se descarta trasladar automáticamente el plan histórico plurianual. El modelo debe traducir las decisiones de la matriz de 6.6 a ingresos, coste, capital circulante, reinversión, financiación y derechos. Se retirará el ancla si cambian la definición o el perímetro.",
+          "refs": [
+            "E263",
+            "Q326",
+            "SPAC",
+            "ID22"
+          ],
+          "tables": []
+        },
+        {
           "id": "6.7",
           "status": "developed",
           "body": "La política observada prioriza reinversión, desarrollo Neutron, adquisiciones y financiación externa. Las siete combinaciones de negocio documentadas en las notas de compra suman 678,906 M USD de contraprestación contable y 299,076 de goodwill (44,05 %); no son íntegramente efectivo pagado. El resultado parcial conjunto de Mynaric y Motiv tras cierre fue −25,888 M USD sobre 46,534 de ingresos; no demuestra fracaso definitivo ni sinergias realizadas. FY2025 CapEx 156,285 e I+D 270,716 M USD; el gasto de I+D ya está en resultados y no se suma de nuevo al FCF. El puente de financiación 9M26 recoge entradas netas de equity y forwards de 3.875,164 M USD. La estrategia mejora capacidad y liquidez, pero no acredita todavía retorno positivo sobre el capital. Iridium exige un caso separado de cierre/no cierre y vencimientos de Aireon; no presumir refinanciación. La comparación siguiente distingue el rendimiento inicial de las compras, el coste de oportunidad de la liquidez y la creación de valor por acción. Faltan flujos posteriores por activo para estimar la rentabilidad de cada proyecto. Q3 2026: CFO 7,153 menos CapEx 31,073 = FCF de caja −23,920 M USD. Liquidez contable de 4.703,849 M USD menos deuda contable 3,005 (sin arrendamientos) = 4.700,844 M de caja neta aritmética; no es efectivo libre después de transacciones y compromisos. El número de títulos equivalentes aumentó de 450.180.479 al cierre de 2021 a 680.114.963 al cierre de Q3 2026, un 51,08 %; la fracción de propiedad de un tenedor con número fijo de títulos pasa teóricamente a 450.180.479/680.114.963 = 66,19 % de la inicial, sin atribuir la totalidad del aumento a remuneración. En 9M26, respecto a 589.525.802 al cierre de 2025, aumento de 15,37 %. El cálculo usa la base equivalente documentada, incluyendo preferentes convertibles uno a uno y tratamiento de forwards; no es media ponderada EPS ni sustituye el puente totalmente diluido de G03. No extrapolar el 51,08 % como tasa futura. La emisión financia expansión: analizar si valor incremental del capital invertido supera su coste y efecto por acción.\n\nEl contrafactual mantiene fijos los 516,560266 millones de títulos medios de 9M25 (A) frente a 629,298251 en 9M26 (B). Para los importes X e Y de 2025 y 2026 de las tablas 5.2 y 5.4, el efecto del cambio en la partida es (Y − X) / A. El del denominador es Y / B − Y / A. La suma reproduce Y / B − X / A antes de redondear. Este ejercicio mantiene los resultados dados. No supone que la expansión hubiera sido financiable sin emitir.\n\nEn ventas y beneficio bruto, la actividad por acción aumenta pese al crecimiento de los títulos. En EBIT y flujo libre, la pérdida por acción disminuye por el mayor número de acciones. Con el denominador fijo, ambos empeoran. Es una mejora comercial real y una señal económica todavía insuficiente para concluir que la reinversión creó valor.\n\nLa ventana de observación va desde la toma de control hasta diciembre del año indicado, o hasta septiembre en 2026. PSC y ASI aparecen juntas porque K21 agrega su aportación. De seis observaciones, solo Motiv presenta EBIT positivo. Los plazos, costes de integración y amortizaciones son distintos. Dividir el primer EBIT parcial por el precio de compra no mediría el retorno anual ni el rendimiento de la inversión hasta hoy.\n\nEl precio contable de cada operación suma efectivo, acciones valoradas a la adquisición y pagos contingentes iniciales. Mynaric tiene efectivo nominal sin importe separado en la asignación. Los 155,300 M USD del acuerdo y los 160,802 de la valoración contable emplean bases distintas. Esta última usa 2.277.002 títulos × 70,62 USD. En GEOST la contraprestación contingente inicial de 18,258 no equivale a su máximo contractual de 50 en efectivo. En Motiv el máximo es de 20 en acciones. La obligación conjunta registrada pasa de 7,634 a 11,230 tras sumar 5,654 y restar 2,058 por revisión de valor razonable (Q326, nota de valor razonable).\n\nPara el consumo de caja se utiliza el flujo publicado. En 2026 se abonaron 8,021 M netos en el primer trimestre, 44,271 − 8,021 = 36,250 en el segundo y cero en el tercero (Q126, Q226 y Q326). Restar de la contraprestación en efectivo de Motiv los saldos adquiridos de Motiv y Mynaric da 38,885 − 3,867 − 1,304 = 33,714. Esa comparación deja 10,557 M del acumulado sin una atribución completa por operación, incluidos los 8,021 anteriores a ambas compras. No se asigna la diferencia a sinergias, sobrecostes o fraude.\n\nComo alternativa líquida de corto plazo se toma una letra del Tesoro estadounidense valorada el 30 de septiembre en 24.763.337 USD para cobrar 25.000.000 el 31 de diciembre (TB26). Mantenerla hasta vencimiento habría proporcionado, si se paga el nominal, 25.000.000 / 24.763.337 − 1 = 0,9557 % bruto en el trimestre. Se aplica esa fracción a un importe igual al capital desembolsado, sin comisiones ni impuestos y suponiendo disponibilidad el 30 de septiembre. Es un contraste de escala prospectivo, no interés históricamente perdido ni tasa de descuento del proyecto. La alternativa industrial debe compensar además duración, riesgo y capital futuro. No se compara directamente un EBIT parcial pasado con ese interés.\n\nLa empresa ha logrado ampliar el balance colocando acciones y reducir el principal convertible. En cambio, no se puede afirmar todavía que las compras y Neutron remuneren el capital. Para cambiar el dictamen deben observarse entregas, margen tras la integración, inversión adicional y cobros por activo. El contraste en 9.1 debe mantener la alternativa de no cierre de Iridium, la posibilidad de retraso de Neutron y el número de títulos tras cada fuente de financiación. En septiembre, la compañía dio por financiada la compra de Iridium y canceló el compromiso puente. La prueba pendiente es la rentabilidad de la operación tras el coste financiero y la dilución. La tabla de 8.4 distingue pago inicial, deuda que puede continuar y costes del folleto original.",
@@ -5874,6 +7078,40 @@
           ]
         },
         {
+          "id": "6.7.1",
+          "status": "developed",
+          "body": "El crecimiento del beneficio bruto de nueve meses no cubrió el aumento del gasto operativo. La pérdida de 192,672 M USD supera los 177,796 M previos pese a que su importe por acción cae al aumentar el denominador. Reinvertir y emitir puede tener sentido antes de completar una plataforma, pero el resultado deberá medirse con el capital y los títulos posteriores a la operación.",
+          "refs": [
+            "Q326",
+            "K25"
+          ],
+          "tables": []
+        },
+        {
+          "id": "6.7.2",
+          "status": "developed",
+          "body": "El desembolso neto por compras del segundo trimestre fue de 36,250 M USD. Al descontar los 33,714 explicados en 6.7 permanecen 2,536 M. La contraprestación en efectivo asignada a GEOST pasó de 134,299 en el informe anual y en marzo a 136,178 en junio. Si esa revisión de +1,879 se hubiera pagado íntegramente en el trimestre, quedarían 0,657 M. Las notas no permiten confirmar que se pagara entonces. Los importes comunicados como pendientes a vendedores en el apartado de operaciones sin efectivo son 1,378 en marzo y 0,800 en junio y septiembre. No se tratan como pagos. Se mantienen separados los 8,021 M del primer trimestre. La cifra que reduce la caja en nueve meses sigue siendo 44,271 M.",
+          "refs": [
+            "K25",
+            "Q126",
+            "Q226",
+            "Q326"
+          ],
+          "tables": []
+        },
+        {
+          "id": "6.7.3",
+          "status": "developed",
+          "body": "Los 10,557 M USD sin asignación completa a operaciones representan el 23,85 % del pago neto de 44,271 M y el 0,22 % de la liquidez de 4.703,849 M. La diferencia es relevante para medir la rentabilidad de una compra concreta. No es un déficit adicional de liquidez. Una conciliación del vendedor o una nota sobre los pagos permitiría revisar la distribución sin modificar el flujo total. Hasta entonces se excluye cualquier estimación puntual de rentabilidad individual basada en ese desembolso.",
+          "refs": [
+            "K25",
+            "Q126",
+            "Q226",
+            "Q326"
+          ],
+          "tables": []
+        },
+        {
           "id": "7.1",
           "status": "developed",
           "body": "Debilidades internas: FCF de caja negativo, rentabilidad sobre capital negativa en las métricas históricas, gasto de desarrollo y capacidad aún sin rentabilidad consolidada. El CapEx FY2025 de 156,285 M USD y gasto de I+D de 270,716 M USD representan compromisos distintos; no restar dos veces I+D. El saldo goodwill de las siete combinaciones documentadas representa 44,05 % de contraprestación contable y no certifica sinergias. La exposición al calendario de Neutron limita visibilidad sobre producción a escala; su viabilidad económica no queda demostrada por Electron.",
@@ -5935,36 +7173,56 @@
             "E263",
             "N8K",
             "IRDM",
-            "RIDESHARE"
+            "RIDESHARE",
+            "SYN",
+            "HASTE",
+            "MERGER",
+            "IRFIN",
+            "FCC"
           ],
           "tables": [
             {
-              "title": "Matriz DAFO",
+              "title": "DAFO: síntesis documentada",
               "columns": [
+                "Cuadrante",
                 "Factor",
-                "Observación",
-                "Implicación económica"
+                "Evidencia",
+                "Impacto",
+                "Variable financiera",
+                "Fuente"
               ],
               "rows": [
                 [
-                  "Fortaleza",
-                  "Electron operativo; integración vertical y cartera",
-                  "Cadencia, utilización y ejecución"
-                ],
-                [
                   "Debilidad",
-                  "FCF y retorno sobre capital negativos; desarrollo y adquisiciones",
-                  "CapEx, costes, caja y dilución"
-                ],
-                [
-                  "Oportunidad",
-                  "Defensa espacial, Neutron, HASTE y conectividad condicionada",
-                  "Incremento de capacidad, volumen y servicios"
+                  "Pérdida operativa y financiación externa",
+                  "El gasto adicional supera al beneficio bruto incremental en 14,876 M USD",
+                  "La escala aún no cubre el gasto",
+                  "EBIT, flujo libre y títulos",
+                  "Q326 · 5.3"
                 ],
                 [
                   "Amenaza",
-                  "Competencia, concentración contractual y riesgo regulatorio",
-                  "Precio, retrasos, cancelaciones y margen"
+                  "Concentración y contratos a precio fijo",
+                  "Un cliente suma el 42 % de ventas de nueve meses y MDA presenta retrasos",
+                  "Diferir hitos puede alargar cobros y elevar costes",
+                  "Margen, activos de contrato y liquidez",
+                  "Q326 · 5.9"
+                ],
+                [
+                  "Fortaleza",
+                  "Repetición comercial e integración",
+                  "Synspective amplía pedidos. El coste medio por misión desciende en nueve meses",
+                  "Más utilización si se realizan entregas",
+                  "Volumen y coste por misión",
+                  "SYN · Q326"
+                ],
+                [
+                  "Oportunidad",
+                  "Nuevos servicios y capacidad",
+                  "Contratos institucionales, 16 misiones de Neutron e Iridium pendiente",
+                  "Mercado adicional condicionado a servicio o cierre",
+                  "Ingresos, reinversión y deuda",
+                  "E263 · HASTE · MERGER"
                 ]
               ]
             }
@@ -5973,43 +7231,73 @@
         {
           "id": "7.6",
           "status": "developed",
-          "body": "Matriz CAME: acciones analíticas propuestas, no promesas del equipo directivo. Su utilidad consiste en convertir los hallazgos del DAFO en pruebas observables que condicionen las proyecciones. Los umbrales de alerta se calibrarán en G03/G04 a partir del modelo de caja, no mediante puntuaciones subjetivas.",
+          "body": "Cada respuesta conserva el factor de la matriz anterior. Las dos primeras son criterios propuestos para evaluar la gestión. Las demás describen decisiones ya observadas, cuyo resultado económico todavía debe contrastarse. Si el capital crece sin mejorar los cobros, ganar contratos agravaría la necesidad de financiación.",
           "refs": [
             "Q326",
             "K25",
             "E263",
             "N8K",
             "IRDM",
-            "ELE1214"
+            "ELE1214",
+            "SYN",
+            "HASTE",
+            "MERGER",
+            "IRFIN",
+            "FCC"
           ],
           "tables": [
             {
-              "title": "CAME — respuesta y control",
+              "title": "CAME: acciones estratégicas",
               "columns": [
+                "Categoría CAME",
+                "Factor DAFO",
                 "Acción",
-                "Respuesta propuesta",
-                "Control"
+                "Dirección o propuesta del analista",
+                "Estado",
+                "KPI",
+                "Impacto",
+                "Fuente"
               ],
               "rows": [
                 [
                   "Corregir",
-                  "Disciplinar gasto e inversión; demostrar economía por unidad",
-                  "FCF, coste por misión y retorno incremental"
+                  "Pérdida operativa y financiación externa",
+                  "Exigir beneficio bruto incremental superior al aumento de gastos",
+                  "Propuesta del analista",
+                  "No se cumple en nueve meses",
+                  "Variación de EBIT y flujo por título",
+                  "Limitar expansión del margen",
+                  "Q326"
                 ],
                 [
                   "Afrontar",
-                  "Controlar cartera, concentración y exposición a costes fijos",
-                  "Conversión de backlog, pérdidas contractuales y cobros"
+                  "Concentración y contratos a precio fijo",
+                  "Separar las revisiones de coste y el calendario de cobros",
+                  "Propuesta del analista",
+                  "Exposición vigente",
+                  "Ajustes, penalizaciones y cobros",
+                  "Estresar margen y capital circulante",
+                  "Q326"
                 ],
                 [
                   "Mantener",
-                  "Preservar fiabilidad Electron y ejecución Space Systems",
-                  "Misiones exitosas, plazos y utilización"
+                  "Repetición comercial e integración",
+                  "Sostener el servicio dedicado y las entregas de sistemas",
+                  "Estrategia observada",
+                  "Pedidos firmados",
+                  "Repetición y coste por misión",
+                  "Proteger la contribución unitaria",
+                  "SYN · E263"
                 ],
                 [
                   "Explotar",
-                  "Escalar HASTE, Neutron y contratos de defensa conforme a hitos",
-                  "Vuelos, contratos, precio y margen; Iridium por rama"
+                  "Nuevos servicios y capacidad",
+                  "Escalar contratos y preparar la compra condicionada",
+                  "Estrategia observada",
+                  "Sin validar el retorno",
+                  "Aceptación comercial y permisos",
+                  "Añadir ventas con su capital y derechos",
+                  "E263 · IRFIN · FCC"
                 ]
               ]
             }
@@ -6207,8 +7495,8 @@
         },
         {
           "id": "8.1",
-          "status": "in_progress",
-          "body": "Motores causales identificados: cadencia y precio/mix de Launch; entrada en servicio y escalado de Neutron; adjudicación y ejecución de Space Systems; coste por unidad y utilización; anticipos, cobros, reinversión y dilución. Cada motor requiere variables observables y comparación por períodos. No se fijan valores de escenarios en G02. La futura conectividad se trata solo bajo condición de cierre de Iridium. Q3 backlog de 3.572,965 M USD; aproximadamente 33 % esperado en doce meses según 10-Q: 3.572,965 × 0,33 = 1.179,078 M USD orientativos. No representa ingresos garantizados del FY2027, al tratarse de una ventana móvil y estimación de ejecución. Separar nuevas adjudicaciones, reconocimiento de cartera, cancelaciones y revisiones; excluir doble conteo de los 16 Neutron contratados y de operaciones no cerradas.",
+          "status": "developed",
+          "body": "Motores causales identificados: cadencia y precio/mix de Launch; entrada en servicio y escalado de Neutron; adjudicación y ejecución de Space Systems; coste por unidad y utilización; anticipos, cobros, reinversión y dilución. Cada motor requiere variables observables y comparación por períodos. No se fijan valores de escenarios en G02. La futura conectividad se trata solo bajo condición de cierre de Iridium. Q3 backlog de 3.572,965 M USD; aproximadamente 33 % esperado en doce meses según 10-Q: 3.572,965 × 0,33 = 1.179,078 M USD orientativos. No representa ingresos garantizados del FY2027, al tratarse de una ventana móvil y estimación de ejecución. Separar nuevas adjudicaciones, reconocimiento de cartera, cancelaciones y revisiones; excluir doble conteo de los 16 Neutron contratados y de operaciones no cerradas.\n\nEl coste de crecer importa tanto como los pedidos. A septiembre, mover un punto porcentual de la cartera de una ventana de reconocimiento a otra desplazaría 3.572,965 × 0,01 = 35,730 M USD de ventas potenciales. Con el margen bruto observado en nueve meses, el importe bruto asociado sería 35,72965 × 251,140 / 702,248 = 12,778 M aproximadamente. El ejercicio aísla calendario, manteniendo gastos fijos. No presupone cancelación ni entrada de efectivo inmediata.",
           "refs": [
             "K25",
             "Q326",
@@ -6216,39 +7504,118 @@
             "IRDM",
             "E263"
           ],
+          "tables": []
+        },
+        {
+          "id": "8.1.1",
+          "status": "developed",
+          "body": "En nueve meses, cuatro misiones adicionales al ingreso medio anterior aportarían 4 × 8,2 = 32,8 M USD. Aplicar el cambio de precio y mezcla a las 18 misiones actuales añade 18 × (8,7 − 8,2) = 9,0 M. Los 41,8 M aproximados superan el incremento contable de 38,164 en 3,636 M. La diferencia recoge, entre otros factores, períodos de reconocimiento y redondeos. No se asigna a una subida tarifaria. La financiación de clientes de 40,950 M exige considerar también el cobro.",
+          "refs": [
+            "Q326"
+          ],
+          "tables": []
+        },
+        {
+          "id": "8.1.2",
+          "status": "developed",
+          "body": "Space Systems explica 241,937 / 280,101 = 86,37 % del aumento de ventas de nueve meses. Para que la integración genere ventaja deberían aumentar entregas y margen sin que los activos de contrato o el inventario absorban la mejora. Una plataforma fabricada y lanzada por el grupo se valora desde su contrato externo. La venta interna no crea demanda adicional.",
+          "refs": [
+            "Q326",
+            "K25",
+            "SYN",
+            "N8K",
+            "E263",
+            "IRDM",
+            "IRFIN"
+          ],
           "tables": [
             {
-              "title": "Puente causal hacia el modelo G03",
+              "title": "Evidencia y prueba de los motores",
               "columns": [
                 "Motor",
-                "Variable de entrada",
-                "Resultado afectado"
+                "Evidencia actual y mecanismo",
+                "Papel en los escenarios y prueba siguiente"
               ],
               "rows": [
                 [
                   "Electron/HASTE",
                   "Misiones por año × ingreso neto por misión",
-                  "Ventas, utilización, margen"
+                  "Ventas, utilización, margen. Contrastar el diferencial unitario después de cada trimestre"
                 ],
                 [
                   "Neutron",
                   "Fecha de primer vuelo, curva de cadencia, mix y coste por vuelo",
-                  "Ventas, CapEx, margen"
+                  "Ventas, CapEx, margen. Retirar la contribución si se demora el servicio"
                 ],
                 [
                   "Space Systems",
                   "Cartera por obligación y calendario de entregas",
-                  "Ventas, coste a completar, circulante"
+                  "Ventas, coste a completar, circulante. Separar entrega, cobro y coste a completar"
                 ],
                 [
                   "Iridium",
                   "Rama cierre/no cierre y precio, deuda, acciones",
-                  "Perímetro, liquidez y valor por acción"
+                  "Perímetro, liquidez y valor por acción. No consolidar por la votación"
                 ],
                 [
                   "Financiación",
                   "FCF y compromisos, emisiones, instrumentos dilutivos",
-                  "Liquidez y títulos finales"
+                  "Liquidez y títulos finales. Probar la ausencia de capital nuevo"
+                ]
+              ]
+            },
+            {
+              "title": "Motores de crecimiento",
+              "columns": [
+                "Driver",
+                "Segmento",
+                "Mecanismo",
+                "Base observada",
+                "Hipótesis",
+                "Capital requerido",
+                "Riesgo",
+                "Fuente"
+              ],
+              "rows": [
+                [
+                  "Contratos repetidos",
+                  "Launch",
+                  "Misiones por ingreso medio",
+                  "18 vuelos y 8,7 M USD en nueve meses",
+                  "Aislar mezcla de precio",
+                  "Producción y crédito a clientes",
+                  "Sustitución y aplazamientos",
+                  "SYN · Q326"
+                ],
+                [
+                  "Capacidad nueva",
+                  "Launch",
+                  "Entregas aceptadas por contrato",
+                  "16 misiones de Neutron en cartera",
+                  "Depende del comienzo de servicio",
+                  "Desarrollo e instalaciones",
+                  "Coste previo al ingreso",
+                  "N8K · E263"
+                ],
+                [
+                  "Producción",
+                  "Space Systems",
+                  "Avance externo por obligación",
+                  "540,925 M USD en nueve meses",
+                  "Separar compras y ejecución",
+                  "Inventario y cobro por hitos",
+                  "Revisiones de coste",
+                  "Q326"
+                ],
+                [
+                  "Conectividad",
+                  "Iridium separada",
+                  "Abonados, tarifa y programas fijos",
+                  "424 M USD de servicios comerciales en nueve meses",
+                  "Solo tras cierre",
+                  "Precio, deuda y renovación de red",
+                  "Presión en tarifa y refinanciación",
+                  "IRDM · IRFIN"
                 ]
               ]
             }
@@ -6350,9 +7717,47 @@
           ]
         },
         {
+          "id": "8.2.1",
+          "status": "developed",
+          "body": "Las ventas incluidas desde la fecha de compra y las cifras pro forma de período completo responden a preguntas distintas. Se conserva el dato publicado como punto de partida y se compara con el mismo perímetro pro forma de ambos ejercicios.",
+          "refs": [
+            "Q326"
+          ],
+          "tables": []
+        },
+        {
+          "id": "8.2.2",
+          "status": "developed",
+          "body": "El peso de Launch baja de 29,17 % a 22,97 % en nueve meses. La combinación aporta un efecto adverso de unos 0,33 puntos sobre el margen bruto. La mejora dentro de ambos segmentos lo compensa. No se extrapola el margen de un contrato al conjunto.",
+          "refs": [
+            "Q326"
+          ],
+          "tables": []
+        },
+        {
+          "id": "8.2.3",
+          "status": "developed",
+          "body": "Entre 2024 y 2025, las ventas atribuidas a Estados Unidos subieron 475,394 − 268,326 = 207,068 M USD y las de Canadá bajaron 104,388 − 20,166 = 84,222 M. El cambio de mix regional puede reflejar hitos y clientes distintos. La localización del comprador no equivale a la moneda de todos los costes. La región no se usa como sustituto de crecimiento orgánico.",
+          "refs": [
+            "K25",
+            "K24",
+            "Q326"
+          ],
+          "tables": []
+        },
+        {
+          "id": "8.2.4",
+          "status": "developed",
+          "body": "Comparar aumentos de ventas publicados y pro forma da 280,101 − 230,259 = 49,842 M USD. Esta diferencia no coincide con los 46,534 de contribución parcial de Mynaric y Motiv porque la base anterior también cambia. Se conserva como comprobación del perímetro y se renuncia a atribuir la diferencia entera a una adquisición.",
+          "refs": [
+            "Q326"
+          ],
+          "tables": []
+        },
+        {
           "id": "8.3",
-          "status": "in_progress",
-          "body": "Neutron ampliaría las misiones accesibles si supera desarrollo, vuelo, fiabilidad y escala; HASTE tiene actividad institucional contratada. Space Systems participa en programas de satélites de defensa y comunicaciones. En marzo 2026 se anunciaron 20 misiones HASTE por 190 M USD: 190/20=9,5 M USD de media contractual, no tarifa pura ni ventas ya reconocidas. El calendario y margen deben reconstruirse por obligación. No se capitalizan oportunidades sin contrato ni sin capacidad. Actualización Electron del 14/12: 102 misiones acumuladas y 23 de 2026; la fiabilidad de esta plataforma no se traslada como supuesto a Neutron. Q3 menciona precio base de 70 M USD en operaciones seleccionadas; exigir contrato, mix y calendario antes de imputar ingresos.",
+          "status": "developed",
+          "body": "Neutron ampliaría las misiones accesibles si supera desarrollo, vuelo, fiabilidad y escala; HASTE tiene actividad institucional contratada. Space Systems participa en programas de satélites de defensa y comunicaciones. En marzo 2026 se anunciaron 20 misiones HASTE por 190 M USD: 190/20=9,5 M USD de media contractual, no tarifa pura ni ventas ya reconocidas. El calendario y margen deben reconstruirse por obligación. No se capitalizan oportunidades sin contrato ni sin capacidad. Actualización Electron del 14/12: 102 misiones acumuladas y 23 de 2026; la fiabilidad de esta plataforma no se traslada como supuesto a Neutron. Q3 menciona precio base de 70 M USD en operaciones seleccionadas; exigir contrato, mix y calendario antes de imputar ingresos.\n\nLa oportunidad más cercana es ampliar la actividad con clientes que ya han contratado y convertir entregas de sistemas en cobros. El contrato de 20 misiones es plurianual y su promedio no se suma de nuevo a la cartera. En Neutron hay tres condiciones distintas para generar caja. El primer vuelo habilita una comprobación inicial, la aceptación comercial permite ejecutar pedidos y la repetición permite observar costes. Aplazar cualquiera retrasa la contribución mientras continúan gastos de desarrollo. Una oportunidad adicional en comunicaciones requiere cerrar la compra y financiar la renovación de la red. No se reconoce valor separado por una sinergia sin flujo incremental demostrable.",
           "refs": [
             "N8K",
             "NEU",
@@ -6360,7 +7765,11 @@
             "SDA",
             "Q326",
             "ELE1214",
-            "E263"
+            "E263",
+            "IRDM",
+            "IRFIN",
+            "MERGER",
+            "SYN"
           ],
           "tables": []
         },
@@ -6525,30 +7934,328 @@
         },
         {
           "id": "8.5",
-          "status": "in_progress",
-          "body": "Indicadores principales: vuelos realizados y coste por misión; conversión de backlog y adjudicaciones; fechas de hitos Neutron; margen y ajustes de contratos de fabricación; CFO, CapEx, acciones y caja; autorizaciones y condiciones de financiación de Iridium. La fecha exacta de próximos resultados no se ha confirmado en este corte. Los hechos futuros permanecen pendientes; no se inventan fechas o probabilidades. El comunicado Electron del 14/12 actualiza la cadencia efectiva. El cuadro de seguimiento debe mantener fecha, valor realizado, fuente y estado de cada hito; los acontecimientos no confirmados quedan como condiciones, no como fechas programadas.",
+          "status": "developed",
+          "body": "El primer contraste es observar si la fabricación y los lanzamientos convierten pedidos en margen y caja. Se siguen siete cierres consecutivos. La cartera es un saldo y el flujo libre corresponde a cada trimestre. El margen se calcula como beneficio bruto dividido por ventas. Los datos se leen junto con el calendario de cobros y la remuneración en acciones. El resultado del cuarto trimestre aún no se conocía a la fecha de corte.",
           "refs": [
             "Q326",
             "E263",
             "N8K",
             "IRDM",
             "FCC",
-            "ELE1214"
+            "ELE1214",
+            "Q125",
+            "Q225",
+            "Q325",
+            "K25",
+            "Q126",
+            "Q226"
           ],
           "tables": []
         },
         {
+          "id": "8.5.1",
+          "status": "developed",
+          "body": "La ventana de doce meses desde septiembre de 2026 incluye el cuarto trimestre y termina en septiembre de 2027. Restar la guía central de 280 M USD de los 1.179,078 M orientativos dejaría 899,078 M solo si toda la venta de ese trimestre procediese de la cartera inicial. Los contratos nuevos y su calendario pueden romper esa igualdad.",
+          "refs": [
+            "Q326",
+            "E263"
+          ],
+          "tables": []
+        },
+        {
+          "id": "8.5.2",
+          "status": "developed",
+          "body": "Al evaluar el próximo trimestre se compararán tanto ingresos como coste por misión. Si baja el coste y el ingreso unitario cae más, la mayor cadencia puede no mejorar el beneficio. La comparación con el tercer trimestre del año anterior requiere aislar el ajuste de reconocimiento explicado en 5.3.",
+          "refs": [
+            "Q326",
+            "E263"
+          ],
+          "tables": []
+        },
+        {
+          "id": "8.5.3",
+          "status": "developed",
+          "body": "La media básica esperada de 681 millones de acciones del cuarto trimestre incluye unos 41 millones de preferentes. No es el saldo de cierre. Se contrastarán por separado derechos adquiridos, comisiones de emisión y acciones contingentes de compras antes de concluir cuánto cambia la participación de un titular.",
+          "refs": [
+            "E263",
+            "Q326"
+          ],
+          "tables": []
+        },
+        {
+          "id": "8.5.4",
+          "status": "developed",
+          "body": "Entre segundo y tercer trimestre, el flujo de operaciones mejoró en 7,153 − (−84,075) = 91,228 M USD. La inversión pagada subió 31,073 − 26,047 = 5,026. La mejora neta de 86,202 deja un flujo todavía negativo. Antes de extrapolarla se revisarán anticipos, cobros y pagos diferidos.",
+          "refs": [
+            "Q126",
+            "Q226",
+            "Q326"
+          ],
+          "tables": []
+        },
+        {
+          "id": "8.5.5",
+          "status": "developed",
+          "body": "El caso adverso combinará menor conversión y gasto persistente. El central partirá de las bandas vigentes y separará crecimiento adquirido. El favorable requerirá entregas y mejora de coste observables. El retraso de Neutron y el cierre de Iridium son ramas independientes. Una autorización corporativa no cambia el coste industrial de una misión.",
+          "refs": [
+            "E263",
+            "Q326",
+            "N8K",
+            "FCC",
+            "IRFIN"
+          ],
+          "tables": []
+        },
+        {
+          "id": "8.5.6",
+          "status": "developed",
+          "body": "Mejoraría la evaluación si el incremento del beneficio bruto supera al de gastos a la vez que mejoran los cobros y la caja por acción. La empeoraría una pérdida contractual que se repita tras corregir fechas o una ampliación necesaria para cubrir pérdidas ordinarias. Un trimestre afortunado por anticipos o un hito sin aceptación comercial no basta.",
+          "refs": [
+            "Q326",
+            "E263",
+            "Q226",
+            "K25",
+            "Q125",
+            "Q225",
+            "Q325",
+            "Q126",
+            "N8K"
+          ],
+          "tables": [
+            {
+              "title": "KPIs, catalizadores e hitos",
+              "columns": [
+                "KPI o evento",
+                "Último dato",
+                "Período",
+                "Objetivo o umbral",
+                "Próxima fecha",
+                "Escenario afectado",
+                "Fuente"
+              ],
+              "rows": [
+                [
+                  "Ingresos",
+                  "267,834 M USD",
+                  "3T26",
+                  "270 a 290 M USD",
+                  "4T26, publicación sin confirmar",
+                  "Todos",
+                  "E263"
+                ],
+                [
+                  "Margen bruto",
+                  "33,63 %",
+                  "3T26",
+                  "34 a 36 %",
+                  "4T26",
+                  "Ejecución",
+                  "E263"
+                ],
+                [
+                  "Gasto operativo",
+                  "169,260 M USD",
+                  "3T26",
+                  "162 a 168 M USD",
+                  "4T26",
+                  "Absorción de costes",
+                  "E263"
+                ],
+                [
+                  "Cartera",
+                  "3.572,965 M USD",
+                  "Sep. 2026",
+                  "Aproximadamente 33 % a doce meses",
+                  "Sep. 2027",
+                  "Conversión",
+                  "Q326"
+                ],
+                [
+                  "Flujo libre",
+                  "−23,920 M USD",
+                  "3T26",
+                  "Superar cero sin diferir inversión. Prueba del analista",
+                  "Siguientes trimestres",
+                  "Financiación",
+                  "Q326 · Q226"
+                ],
+                [
+                  "Neutron",
+                  "16 encargos",
+                  "3T26",
+                  "Vuelo, aceptación y coste",
+                  "No antes de 2027",
+                  "Capacidad",
+                  "E263 · N8K"
+                ]
+              ]
+            },
+            {
+              "title": "De los pedidos al efectivo · M USD salvo margen",
+              "columns": [
+                "Periodo",
+                "Cartera al cierre",
+                "Ventas",
+                "Beneficio bruto",
+                "Margen bruto %",
+                "Flujo operativo",
+                "Inversión pagada",
+                "Flujo libre",
+                "Fuente"
+              ],
+              "rows": [
+                [
+                  "2025Q1",
+                  "1066,946",
+                  "122,569",
+                  "35,247",
+                  "28,76",
+                  "-54,225",
+                  "28,677",
+                  "-82,902",
+                  "Q125"
+                ],
+                [
+                  "2025Q2",
+                  "995,410",
+                  "144,498",
+                  "46,388",
+                  "32,10",
+                  "-23,242",
+                  "32,042",
+                  "-55,284",
+                  "Q225"
+                ],
+                [
+                  "2025Q3",
+                  "1095,977",
+                  "155,080",
+                  "57,314",
+                  "36,96",
+                  "-23,523",
+                  "45,912",
+                  "-69,435",
+                  "Q325"
+                ],
+                [
+                  "2025Q4",
+                  "1847,322",
+                  "179,652",
+                  "68,232",
+                  "37,98",
+                  "-64,531",
+                  "49,654",
+                  "-114,185",
+                  "K25"
+                ],
+                [
+                  "2026Q1",
+                  "2219,756",
+                  "200,348",
+                  "76,493",
+                  "38,18",
+                  "-50,332",
+                  "27,065",
+                  "-77,397",
+                  "Q126"
+                ],
+                [
+                  "2026Q2",
+                  "2355,949",
+                  "234,066",
+                  "84,576",
+                  "36,13",
+                  "-84,075",
+                  "26,047",
+                  "-110,122",
+                  "Q226"
+                ],
+                [
+                  "2026Q3",
+                  "3572,965",
+                  "267,834",
+                  "90,071",
+                  "33,63",
+                  "7,153",
+                  "31,073",
+                  "-23,920",
+                  "Q326"
+                ]
+              ]
+            }
+          ]
+        },
+        {
           "id": "9.12",
-          "status": "in_progress",
-          "body": "Posibles fuentes de ventaja frente a las expectativas del mercado: conversión efectiva de cartera, economía unitaria de Electron y HASTE, calendario y productividad industrial de Neutron, integración de Space Systems y financiación por acción. También pueden constituir fuentes de desviación negativa. La divergencia frente a consenso no está cuantificada ni verificada a fecha de corte; no existe alfa estimado ni recomendación. G03 debe contrastar hipótesis con consenso fechado y explicar la discrepancia.",
+          "status": "developed",
+          "body": "Posibles fuentes de ventaja frente a las expectativas del mercado: conversión efectiva de cartera, economía unitaria de Electron y HASTE, calendario y productividad industrial de Neutron, integración de Space Systems y financiación por acción. También pueden constituir fuentes de desviación negativa. La divergencia frente a consenso no está cuantificada ni verificada a fecha de corte; no existe alfa estimado ni recomendación. G03 debe contrastar hipótesis con consenso fechado y explicar la discrepancia.\n\nLa hipótesis diferenciadora comprobable es que un crecimiento menor del anunciado aún podría crear valor si el coste por entrega baja y el capital exigido por dólar de margen disminuye. También puede ocurrir lo contrario. Sin una expectativa homogénea y fechada no se cuantifica la diferencia frente al consenso. La comparación por rentabilidad anual y exceso frente al índice requiere valoración y queda pendiente. El crecimiento del negocio por sí solo no demuestra alfa.",
           "refs": [
             "Q326",
             "K25",
             "E263",
             "N8K",
-            "MERGER"
+            "MERGER",
+            "IRDM",
+            "IRFIN",
+            "SYN"
           ],
-          "tables": []
+          "tables": [
+            {
+              "title": "Fuentes de alfa potencial",
+              "columns": [
+                "Expectativa del mercado y evidencia",
+                "Hipótesis propia",
+                "Diferencia",
+                "Mecanismo de reconocimiento",
+                "Efecto en flujo o múltiplo",
+                "Catalizador",
+                "Riesgo e invalidación",
+                "Fuente"
+              ],
+              "rows": [
+                [
+                  "Precio implícito por escenario pendiente. Existe repetición comercial",
+                  "La dedicación conserva una prima en misiones sensibles al calendario",
+                  "Contrastar margen y cobro, no solo cadencia",
+                  "Renovación y resultado por misión",
+                  "Aumenta caja si el ahorro supera el descuento",
+                  "Entregas repetidas",
+                  "Pérdida de precio superior al ahorro",
+                  "Q326 · SYN"
+                ],
+                [
+                  "Cartera divulgada, expectativa bursátil sin aislar",
+                  "Una parte podría ejecutarse más tarde",
+                  "Separar calendario de cancelación",
+                  "Hitos y revisión de costes",
+                  "Menor valor actual y más financiación",
+                  "Cierre de programas",
+                  "Desviación persistente de margen",
+                  "Q326"
+                ],
+                [
+                  "Demanda de Neutron contratada",
+                  "Capacidad comercial posterior al primer vuelo",
+                  "Contrastar volumen rentable frente a pedidos",
+                  "Primera aceptación y cadencia",
+                  "Más gasto antes del ingreso",
+                  "Aceptación comercial",
+                  "Retraso o coste incompatible",
+                  "N8K · E263"
+                ],
+                [
+                  "Compra anunciada",
+                  "El coste de financiar la red puede absorber parte de los servicios",
+                  "Comparar rama autónoma y adquisición",
+                  "Cierre, refinanciación y renovación",
+                  "Varía la caja por acción",
+                  "Permisos y desembolsos",
+                  "Cierre sin retorno incremental",
+                  "IRDM · IRFIN · MERGER"
+                ]
+              ]
+            }
+          ]
         },
         {
           "id": "10.1",
@@ -6565,8 +8272,8 @@
         },
         {
           "id": "11.1",
-          "status": "in_progress",
-          "body": "Riesgos principales ya identificados: retrasos y coste de desarrollo Neutron; concentración pública, sustitución y precio; estimaciones de coste y penalizaciones en contratos fijos; adquisiciones y financiación; FCF negativo, dilución y obligaciones de Iridium si cierra. No son eventos de pérdida definitiva ni probabilidades asignadas. La síntesis DAFO/CAME y la priorización de riesgos con pruebas cuantitativas se completarán en G02.08–G04. El 10-Q Q3 describe concentración del 42 % de ingresos de nueve meses en un cliente gubernamental y riesgo en contratos de precio fijo, incluido un programa MDA de 17 naves con retrasos y potenciales penalizaciones cuyo importe neto no está cuantificado. No asumir ni ausencia de pérdidas ni penalización máxima. El análisis deberá probar deterioro de cartera, mayores costes a completar, menor cadencia y financiación incremental en escenarios separados. Matriz de riesgos actualizada a partir de hechos y condiciones, sin probabilidades subjetivas. Los riesgos operativos deben estresarse con continuidad antes de un caso separado de financiación inviable.",
+          "status": "developed",
+          "body": "Riesgos principales ya identificados: retrasos y coste de desarrollo Neutron; concentración pública, sustitución y precio; estimaciones de coste y penalizaciones en contratos fijos; adquisiciones y financiación; FCF negativo, dilución y obligaciones de Iridium si cierra. No son eventos de pérdida definitiva ni probabilidades asignadas. El DAFO y el CAME se relacionan en 7.5 y 7.6. Se priorizan aquí las exposiciones y en G04 se probarán las combinaciones adversas. El 10-Q Q3 describe concentración del 42 % de ingresos de nueve meses en un cliente gubernamental y riesgo en contratos de precio fijo, incluido un programa MDA de 17 naves con retrasos y potenciales penalizaciones cuyo importe neto no está cuantificado. No asumir ni ausencia de pérdidas ni penalización máxima. El análisis deberá probar deterioro de cartera, mayores costes a completar, menor cadencia y financiación incremental en escenarios separados. Matriz de riesgos actualizada a partir de hechos y condiciones, sin probabilidades subjetivas. Los riesgos operativos deben estresarse con continuidad antes de un caso separado de financiación inviable.\n\nUna demora equivalente al 10 % de la facturación de ese cliente, manteniendo todo lo demás fijo, desplazaría aproximadamente 702,248 × 42 % × 10 % = 29,494 M USD. Es una sensibilidad ilustrativa sobre una cuota redondeada. No equivale a una baja de cartera ni mide el efecto en caja sin los hitos de cobro. Aplicarla además a los mismos pedidos ya aplazados en otra prueba duplicaría la exposición.",
           "refs": [
             "K25",
             "Q326",
@@ -6578,16 +8285,65 @@
             "IRFIN",
             "MERGER"
           ],
+          "tables": []
+        },
+        {
+          "id": "11.1.1",
+          "status": "developed",
+          "body": "La primera prioridad es verificar si los costes de terminación y el retraso de hitos consumen el margen antes de que se cobre. Después se contrasta la capacidad de financiar los compromisos de cada rama. Los riesgos de permisos, gobierno y dependencia de suministros pueden afectar a ambas. Sin frecuencias observables se clasifica la exposición por mecanismo y gravedad, sin sumar probabilidades.",
+          "refs": [
+            "K25",
+            "Q326",
+            "N8K",
+            "IRDM",
+            "IRFIN",
+            "MERGER",
+            "RIDESHARE",
+            "P26",
+            "Q226",
+            "FCC"
+          ],
           "tables": [
             {
-              "title": "Registro de riesgos y señales verificables",
+              "title": "Señal, gravedad y efecto sobre la valoración",
+              "columns": [
+                "Riesgo material",
+                "Probabilidad cualitativa / severidad",
+                "Señal de alerta y efecto sobre la valoración"
+              ],
+              "rows": [
+                [
+                  "Retrasos y costes",
+                  "Riesgo observado, severidad alta",
+                  "Revisión negativa de costes o cobros. Reducir margen y desplazar caja"
+                ],
+                [
+                  "Neutron",
+                  "Sin frecuencia estimable, impacto alto si se mantiene el gasto",
+                  "No hay aceptación comercial. Aplazar ventas y mantener costes previos"
+                ],
+                [
+                  "Liquidez y derechos",
+                  "Depende de la operación, severidad alta",
+                  "Caja insuficiente tras reservas. Probar capital externo o suspender la salida"
+                ],
+                [
+                  "Gobierno y estimaciones",
+                  "Sin asignación personal, efecto potencial alto",
+                  "Reformulación material. Suspender los datos afectados y revisar desde la fuente"
+                ]
+              ]
+            },
+            {
+              "title": "Matriz de riesgos",
               "columns": [
                 "Riesgo",
-                "Origen / evidencia",
-                "Impacto y horizonte",
-                "Calibración cualitativa",
-                "Variable de G03",
-                "Mitigación o prueba",
+                "Origen",
+                "Impacto",
+                "Horizonte",
+                "Probabilidad cualitativa justificada",
+                "Escenario o variable",
+                "Mitigación",
                 "Fuente"
               ],
               "rows": [
@@ -6595,6 +8351,7 @@
                   "Neutron — calendario y cualificación",
                   "Desarrollo y retrasos documentados",
                   "Ingresos, I+D y CapEx; medio plazo",
+                  "Medio",
                   "Exposición observada; probabilidad no calibrada",
                   "Fecha servicio, cadencia y coste",
                   "Exigir vuelo y entregas antes de escalar",
@@ -6604,6 +8361,7 @@
                   "Contratos fijos",
                   "Revisiones de coste y calendario de fabricación",
                   "Margen y circulante; corto/medio",
+                  "Corto y medio",
                   "Ya materializado en ajustes de contrato",
                   "GP, costes a completar, cobros",
                   "Conciliar ajustes y backlog por hitos",
@@ -6613,6 +8371,7 @@
                   "Cadencia y mix Launch",
                   "Volatilidad Q3 y reconocimiento temporal",
                   "Ventas y margen; corto",
+                  "Trimestral",
                   "Variación observada; distribución no calibrada",
                   "Misiones, precio, coste y mix",
                   "Separar ajustes/terminaciones de misiones",
@@ -6622,6 +8381,7 @@
                   "Dilución y caja",
                   "Emisiones y FCF de caja negativo",
                   "Valor por acción; todos los plazos",
+                  "Todo el horizonte",
                   "Histórico material; emisión futura condicionada",
                   "Caja mínima, acciones y derechos",
                   "Puente completamente diluido y continuidad",
@@ -6631,6 +8391,7 @@
                   "Iridium",
                   "Operación pendiente condicionada",
                   "Perímetro, garantía y deuda tras el cierre",
+                  "Desde el cierre",
                   "No asignar probabilidad sin método",
                   "Préstamo permitido hasta 2030, coste adicional y caso sin cierre",
                   "Contrastar saldo, tipo y vencimientos, sin duplicar la colocación de agosto",
@@ -6640,10 +8401,61 @@
                   "Gobierno y persona clave",
                   "Concentración de responsabilidades e incentivos",
                   "Ejecución y supervisión; medio",
+                  "Medio",
                   "No cuantificable con documentación revisada",
                   "Hitos, retención, coste, capital",
                   "Seguimiento de sucesión y Form 4",
                   "P26/Q226"
+                ],
+                [
+                  "Dependencia pública",
+                  "42 % de ventas a un cliente en nueve meses",
+                  "Desplazamiento de cobros",
+                  "Presupuestario",
+                  "Concentración observada",
+                  "Ventas y circulante",
+                  "Separar aplazamiento de pérdida definitiva",
+                  "Q326"
+                ],
+                [
+                  "Proveedor crítico",
+                  "Calificación y sustitución lenta",
+                  "Retrabajo o inventario",
+                  "Durante fabricación",
+                  "Exposición descrita, sin frecuencia",
+                  "Inventarios y margen",
+                  "Seguir compras y plazos",
+                  "K25"
+                ],
+                [
+                  "Divisas",
+                  "Costes y filiales en varias monedas",
+                  "Diferencias de conversión y gasto",
+                  "Trimestral",
+                  "Exposición explícita, sin sensibilidad lineal",
+                  "EBIT y caja",
+                  "Separar operación y traducción, sin indicio material de hiperinflación en los principales mercados revisados",
+                  "Q326"
+                ],
+                [
+                  "Controles y litigios",
+                  "Estimaciones de contratos, reclamos y conflictos",
+                  "Revisión de resultados",
+                  "Inmediato si se confirma",
+                  "Asunto de auditoría, sin fraude demostrado",
+                  "Fiabilidad del margen",
+                  "Reabrir G01 si hay reformulación o resolución material",
+                  "K25 · Q226 · Q326"
+                ],
+                [
+                  "Permisos",
+                  "Condiciones regulatorias",
+                  "Demora en consolidación",
+                  "Hasta el cierre",
+                  "Tramitación abierta al corte",
+                  "Canje y financiación",
+                  "Mantener la rama autónoma",
+                  "FCC · MERGER"
                 ]
               ]
             }
@@ -6744,9 +8556,73 @@
             "K25",
             "IRDM",
             "MERGER",
-            "P26"
+            "P26",
+            "E263",
+            "IRFIN"
           ],
-          "tables": []
+          "tables": [
+            {
+              "title": "Condiciones de invalidación",
+              "columns": [
+                "Hipótesis",
+                "Indicador",
+                "Umbral o condición verificable",
+                "Fuente",
+                "Acción analítica",
+                "Puerta afectada"
+              ],
+              "rows": [
+                [
+                  "Conversión",
+                  "Ventas de cartera inicial y cobros",
+                  "Nueva previsión inferior sin pedidos que compensen el desplazamiento",
+                  "Q326",
+                  "Mover entregas y repetir prueba de liquidez",
+                  "G02 y G03"
+                ],
+                [
+                  "Apalancamiento operativo",
+                  "Incremento de beneficio bruto menos aumento de gastos",
+                  "Continúa negativo con ventas crecientes tras aislar adquisiciones",
+                  "Q326 · E263",
+                  "Retirar expansión del margen hasta justificarla",
+                  "G03 y G04"
+                ],
+                [
+                  "Capacidad adicional",
+                  "Aceptación comercial",
+                  "No hay entrega en la fecha presupuestada",
+                  "N8K · E263",
+                  "Retirar ventas afectadas y mantener gastos ya comprometidos",
+                  "G03"
+                ],
+                [
+                  "Adquisición",
+                  "Cierre y contraprestación",
+                  "Terminación del acuerdo",
+                  "MERGER · IRFIN",
+                  "Eliminar compra, conservar emisiones ejecutadas",
+                  "G01 y G03"
+                ],
+                [
+                  "Continuidad",
+                  "Caja posterior a pagos",
+                  "Déficit sin financiación acreditada",
+                  "Q326 · IRDM",
+                  "Suspender precio y retorno del caso afectado",
+                  "G03 y G04"
+                ],
+                [
+                  "Confianza contable",
+                  "Reformulación o fallo relevante",
+                  "El dato altera la conclusión",
+                  "K25 · Q326",
+                  "Reabrir origen y revisiones posteriores",
+                  "G01 en adelante"
+                ]
+              ]
+            }
+          ]
         },
         {
           "id": "12.1",
@@ -6787,12 +8663,102 @@
           "tables": []
         },
         {
+          "id": "12.1.1",
+          "status": "developed",
+          "body": "Los 10-K de 2021 a 2025 delimitan el perímetro, la integración de compañías y los riesgos. Las comparaciones de septiembre se reconstruyen con los nueve meses de cada ejercicio y las políticas de las notas. Para una compra se distinguen fecha de cierre y fecha simulada de la información pro forma.",
+          "refs": [
+            "K21",
+            "K22",
+            "K23",
+            "K24",
+            "K25",
+            "Q326"
+          ],
+          "tables": []
+        },
+        {
+          "id": "12.1.2",
+          "status": "developed",
+          "body": "La fuente prioritaria de un saldo es el estado presentado ante la SEC. La guía y los comentarios sobre pedidos se contrastan con el comunicado de cada período. La titularidad se comprueba en el proxy y en el formulario de la cuenta afectada. Los documentos de la FCC se usan para la fase de tramitación que describen.",
+          "refs": [
+            "Q326",
+            "E263",
+            "P26",
+            "F4SPICEDEC",
+            "FCC"
+          ],
+          "tables": []
+        },
+        {
+          "id": "12.1.3",
+          "status": "developed",
+          "body": "No existe una valoración de Rocket Lab ratificada para esta edición. Los datos disponibles permiten reconstruir la situación de partida, la guía y los compromisos de financiación. No se publica un resultado bursátil mientras falten los dictámenes cuantitativos y la conciliación de las entregas.",
+          "refs": [
+            "Q326",
+            "E263",
+            "MERGER",
+            "IRFIN"
+          ],
+          "tables": []
+        },
+        {
+          "id": "12.1.4",
+          "status": "developed",
+          "body": "El antiguo plan de combinación es una previsión de la compañía, no una valoración oficial de esta tesis. Se preserva como contraste con los resultados publicados. La tabla de 6.6 identifica qué ejercicios están cerrados y cuáles contienen todavía una previsión.",
+          "refs": [
+            "SPAC",
+            "K21",
+            "K22",
+            "K23",
+            "K24",
+            "K25",
+            "E263"
+          ],
+          "tables": []
+        },
+        {
+          "id": "12.1.5",
+          "status": "developed",
+          "body": "Para reproducir el trimestre se utilizan las partidas trimestrales de resultados y se restan los acumulados de caja consecutivos. Para reconstruir doce meses se suma el último año cerrado y el acumulado actual y se resta el acumulado comparable anterior. Los saldos de cierre no se suman entre fechas. Las unidades se indican en cada tabla.",
+          "refs": [
+            "K25",
+            "Q126",
+            "Q226",
+            "Q326"
+          ],
+          "tables": []
+        },
+        {
+          "id": "12.1.6",
+          "status": "developed",
+          "body": "Las referencias identifican emisor, documento y sección. Los identificadores cortos de las tablas remiten al listado del capítulo. La fecha económica de esta edición es el 14 de diciembre de 2026. La revisión posterior de expedientes de gobierno no incorpora resultados posteriores a ese corte.",
+          "refs": [
+            "Q326",
+            "K25",
+            "P26",
+            "E263"
+          ],
+          "tables": []
+        },
+        {
           "id": "12.2",
           "status": "developed",
           "body": "El expediente incluye las 22 llamadas de resultados definidas entre 2021 y Q3 2026. La copia inicialmente archivada de Q3 2023 era incompleta y se complementó con una versión alternativa que incluye el cierre del operador. Las transcripciones son secundarias; no se ha acreditado su contraste con audio. Las declaraciones orales materiales no corroboradas no deben ser hipótesis determinantes. Se conserva la reserva aceptada en G01.",
           "refs": [
             "CALL23",
             "E233",
+            "E263"
+          ],
+          "tables": []
+        },
+        {
+          "id": "12.2.1",
+          "status": "developed",
+          "body": "La intervención del tercer trimestre de 2023 tiene copia de contraste con cierre del turno de preguntas. Las llamadas son evidencia secundaria. Ante discrepancias se utiliza el documento original de resultados o el estado financiero. Ninguna hipótesis determinante depende exclusivamente de una declaración oral pendiente de comprobar con audio.",
+          "refs": [
+            "CALL23",
+            "E233",
+            "Q326",
             "E263"
           ],
           "tables": []
@@ -6841,33 +8807,110 @@
         },
         {
           "id": "12.5",
-          "status": "in_progress",
-          "body": "El próximo trimestre a evaluar es Q4 2026; la compañía ya ha publicado su banda de guía, pero el resultado no existe aún en este corte. Neutron mantiene primer vuelo previsto en 2027. La fusión Iridium se espera para mediados de 2027 condicionada a autorizaciones; el préstamo de pago aplazado de Aireon vence en julio 2027 salvo amortización anticipada. La fecha concreta de publicación de resultados se actualizará cuando el emisor la confirme.",
+          "status": "developed",
+          "body": "El próximo trimestre a evaluar es Q4 2026; la compañía ya ha publicado su banda de guía, pero el resultado no existe aún en este corte. Neutron mantiene primer vuelo previsto en 2027. La fusión Iridium se espera para mediados de 2027 condicionada a autorizaciones; el préstamo de pago aplazado de Aireon vence en julio 2027 salvo amortización anticipada. La fecha concreta de publicación de resultados se actualizará cuando el emisor la confirme.\n\nLos hitos se ordenan por fecha económica. La entrega de resultados, las autorizaciones y el primer vuelo pueden ocurrir en fechas distintas. Una vez conocido cada hecho se contrastará con la hipótesis que modificaba antes de cambiar el escenario.",
           "refs": [
             "E263",
             "N8K",
             "IRDM",
-            "FCC"
+            "FCC",
+            "MERGER",
+            "IRFIN",
+            "Q326"
           ],
-          "tables": []
+          "tables": [
+            {
+              "title": "Calendario de seguimiento",
+              "columns": [
+                "Fecha",
+                "Evento",
+                "Confirmado o estimado",
+                "KPI o documento esperado",
+                "Implicación",
+                "Fuente"
+              ],
+              "rows": [
+                [
+                  "31/12/2026",
+                  "Fin del ejercicio",
+                  "Cierre contable, publicación sin fecha confirmada",
+                  "Ingresos, margen, gastos y flujo libre",
+                  "Contrastar 7.7 y 8.5",
+                  "E263"
+                ],
+                [
+                  "Marzo de 2027",
+                  "Fin de la extensión indicada de EMSS",
+                  "Plazo contractual divulgado",
+                  "Renovación y tarifa",
+                  "Revisar recurrencia de Iridium",
+                  "IRDM"
+                ],
+                [
+                  "Mediados de 2027",
+                  "Compra de Iridium",
+                  "Previsión condicionada",
+                  "Permisos, cierre, canje y crédito",
+                  "Actualizar caja, deuda y títulos",
+                  "IRDM · MERGER · IRFIN · FCC"
+                ],
+                [
+                  "Julio de 2027",
+                  "Pago aplazado de Aireon",
+                  "Sujeto a anticipación",
+                  "Exigibilidad y pagos previos",
+                  "Ubicar el pago una sola vez en la rama aplicable",
+                  "IRDM"
+                ],
+                [
+                  "Septiembre de 2027",
+                  "Termina la ventana de cartera analizada",
+                  "Fecha de comprobación del analista",
+                  "Reconocimiento frente al 33 % orientativo",
+                  "Revisar plazos y cobros",
+                  "Q326"
+                ],
+                [
+                  "No antes de 2027",
+                  "Primer vuelo de Neutron",
+                  "Orientación sin día confirmado",
+                  "Aceptación posterior y coste",
+                  "Revisar disponibilidad y ventas",
+                  "N8K · E263"
+                ],
+                [
+                  "Abril de 2028",
+                  "Contratos a plazo",
+                  "Vencimiento contractual",
+                  "Garantía y liquidación observada",
+                  "Conciliar pagos y acciones",
+                  "Q326"
+                ]
+              ]
+            }
+          ]
         },
         {
           "id": "13.1",
-          "status": "in_progress",
-          "body": "Conclusión cualitativa preliminar: negocio con ejecución operativa y capacidad comercial demostradas en determinadas líneas, pero sin acreditación todavía de rentabilidad consolidada y creación sostenida de valor por acción. El historial de guidance apoya una confianza selectiva en ventas a corto plazo, no en los objetivos plurianuales ni en la fecha de flujo positivo. La valoración y cualquier decisión de inversión quedan abiertas; faltan reservas de dirección, revisión independiente y pruebas de G03–G04.",
+          "status": "developed",
+          "body": "Rocket Lab ha demostrado que puede vender de nuevo al mismo operador y extender su actividad a programas de mayor escala. La evidencia de que esa expansión remunera el capital sigue siendo insuficiente. La mayor parte del crecimiento procede de sistemas, la pérdida operativa absoluta aumenta y el flujo libre de los doce meses continúa negativo. La caja permite invertir, pero gran parte procede de emitir títulos.\n\nLa principal prueba a favor sería un aumento del beneficio bruto que cubra el gasto adicional y se convierta en cobros por acción sin depender de anticipos crecientes. La principal objeción es que producir más bajo contratos de precio fijo puede consumir capital y empeorar el rendimiento. Neutron e Iridium deben superar sus pruebas por separado. Sin ellas no se atribuye al negocio actual la rentabilidad de una futura red. La evaluación bursátil y la decisión de inversión quedan abiertas.",
           "refs": [
             "Q326",
             "K25",
             "SPAC",
             "E263",
-            "ELE1214"
+            "ELE1214",
+            "SYN",
+            "IRDM",
+            "IRFIN",
+            "N8K"
           ],
           "tables": []
         },
         {
           "id": "13.4",
           "status": "developed",
-          "body": "14/12/2026: G01 ratificada por el propietario con las reservas documentales expresas, incluida fidelidad de transcripciones secundarias. G02 abierta; primera edición web progresiva integra el contenido desarrollado en negocio, mercado, competencia, análisis interno, economía financiera y avances de dirección. La valoración, auditoría adversarial, conclusión definitiva, PDF y plantilla de valoración permanecen pendientes. Esta edición no modifica las ratificaciones ni certifica los epígrafes por su mera publicación. Segunda edición de trabajo del 14/12/2026: amplía dirección, historial de guidance y asignación de capital; incorpora DAFO, CAME, condiciones de invalidación y puente causal. Se mantiene una puerta ratificada de cinco. Las reservas de trazabilidad y revisión independiente no se cierran por publicación. 15/12/2026: tercera edición de investigación con corte financiero preservado; reconstrucción del P&L trimestral, puente de margen y mix, comparación de remuneración/propiedad e incentivos de los equipos competidores, resolución procesal declarada y sensibilidad de guidance. Se conserva G02 abierta y no se modifica G01 ni se otorga dictamen al trabajo del autor.\n\n15/12/2026. La cuarta edición provisional mantiene el corte financiero del 14 de diciembre. Incorpora los dos diagramas de flujos, series trimestrales, crecimiento pro forma, comparación de grupos, mercados y captación por convocatorias. Distingue la rebaja de la guía de 3T23 de los resultados preliminares de 4T23. Siguen sin estimarse cuotas sin base pública, combinaciones no cerradas o un precio objetivo. La revisión de G02.09 queda pendiente y se mantiene G01 con sus reservas.\n\n15/12/2026. La quinta edición provisional mantiene el corte del 14 de diciembre. Incorpora el puente por acción, la conciliación de caja e inversión, el contraste de retornos, el historial de las siete adquisiciones, el EBITDA ajustado de 2021 documentado en E224 y la enmienda de la financiación de Iridium. Se corrige una frase duplicada en 5.2. El dictamen del analista de 6.6 se vincula a las variables que deberá considerar 9.1. G02.09 queda pendiente de revisión independiente. Las diferencias de atribución de caja de las adquisiciones y de costes de emisión quedan identificadas en 6.7 y 5.8.\n\n15/12/2026. La sexta edición incorpora los lotes de seis formularios de operaciones, la conciliación de derechos y la evaluación de sucesión y contrapesos. Precisa el cargo de Clevenger como presidente de Rocket Lab USA según el directorio vigente. Mantiene el corte financiero del 14 de diciembre. Los saldos intermedios y la comprobación externa de antecedentes personales siguen sujetos a las reservas de 6.3 y 6.5. G02 sigue en investigación.",
+          "body": "14/12/2026: G01 ratificada por el propietario con las reservas documentales expresas, incluida fidelidad de transcripciones secundarias. G02 abierta; primera edición web progresiva integra el contenido desarrollado en negocio, mercado, competencia, análisis interno, economía financiera y avances de dirección. La valoración, auditoría adversarial, conclusión definitiva, PDF y plantilla de valoración permanecen pendientes. Esta edición no modifica las ratificaciones ni certifica los epígrafes por su mera publicación. Segunda edición de trabajo del 14/12/2026: amplía dirección, historial de guidance y asignación de capital; incorpora DAFO, CAME, condiciones de invalidación y puente causal. Se mantiene una puerta ratificada de cinco. Las reservas de trazabilidad y revisión independiente no se cierran por publicación. 15/12/2026: tercera edición de investigación con corte financiero preservado; reconstrucción del P&L trimestral, puente de margen y mix, comparación de remuneración/propiedad e incentivos de los equipos competidores, resolución procesal declarada y sensibilidad de guidance. Se conserva G02 abierta y no se modifica G01 ni se otorga dictamen al trabajo del autor.\n\n15/12/2026. La cuarta edición provisional mantiene el corte financiero del 14 de diciembre. Incorpora los dos diagramas de flujos, series trimestrales, crecimiento pro forma, comparación de grupos, mercados y captación por convocatorias. Distingue la rebaja de la guía de 3T23 de los resultados preliminares de 4T23. Siguen sin estimarse cuotas sin base pública, combinaciones no cerradas o un precio objetivo. La revisión de G02.09 queda pendiente y se mantiene G01 con sus reservas.\n\n15/12/2026. La quinta edición provisional mantiene el corte del 14 de diciembre. Incorpora el puente por acción, la conciliación de caja e inversión, el contraste de retornos, el historial de las siete adquisiciones, el EBITDA ajustado de 2021 documentado en E224 y la enmienda de la financiación de Iridium. Se corrige una frase duplicada en 5.2. El dictamen del analista de 6.6 se vincula a las variables que deberá considerar 9.1. G02.09 queda pendiente de revisión independiente. Las diferencias de atribución de caja de las adquisiciones y de costes de emisión quedan identificadas en 6.7 y 5.8.\n\n15/12/2026. La sexta edición incorpora los lotes de seis formularios de operaciones, la conciliación de derechos y la evaluación de sucesión y contrapesos. Precisa el cargo de Clevenger como presidente de Rocket Lab USA según el directorio vigente. Mantiene el corte financiero del 14 de diciembre. Los saldos intermedios y la comprobación externa de antecedentes personales siguen sujetos a las reservas de 6.3 y 6.5. G02 sigue en investigación.\n\n15/12/2026. La séptima edición aplica el marco 2026-12-15.1 a la candidatura cualitativa de G02. Amplía la evaluación de dirección, la comparación por misión, los puentes de caja, las hipótesis y las señales de invalidación. Mantiene el corte económico del 14/12/2026. Se conserva G01 con sus reservas. La revisión independiente de G02.09 sigue pendiente. Los importes de operaciones y los gráficos de apoyo no suponen certificación de la entrega final.",
           "refs": [
             "Q326",
             "P26",
@@ -6915,31 +8958,31 @@
           "id": "K25",
           "title": "Rocket Lab · 10-K FY2025",
           "url": "https://www.sec.gov/Archives/edgar/data/1819994/000181999426000013/rklb-20251231.htm",
-          "locator": "Item 1, Item 1A, MD&A, estados consolidados, flujos y notas de ingresos, segmentos, adquisiciones y capital."
+          "locator": "Item 1, Item 1A, MD&A, estados consolidados, flujos y notas de ingresos, segmentos, adquisiciones y capital. Cartera de cierre, RevenueRemainingPerformanceObligation."
         },
         {
           "id": "Q326",
           "title": "Rocket Lab · 10-Q Q3 2026",
           "url": "https://www.sec.gov/Archives/edgar/data/1819994/000181999426000074/rklb-20260930.htm",
-          "locator": "30/09/2026; publicado 09/11/2026. Estados, notas 3, 4, 10–14, 17–18, MD&A y firmas."
+          "locator": "30/09/2026; publicado 09/11/2026. Estados, notas 3, 4, 10–14, 17–18, MD&A y firmas. Estados de caja y patrimonio, actividades sin efectivo, adquisiciones, ofertas de acciones y MD&A, Revenue and Cost Per Launch. Contraste del 15/12/2026. Cartera de cierre, RevenueRemainingPerformanceObligation."
         },
         {
           "id": "Q226",
           "title": "Rocket Lab · 10-Q Q2 2026",
           "url": "https://www.sec.gov/Archives/edgar/data/1819994/000181999426000062/rklb-20260630.htm",
-          "locator": "Estados y Parte II, Item 1 Legal Proceedings; firmas y situación de deuda."
+          "locator": "Estados y Parte II, Item 1 Legal Proceedings; firmas y situación de deuda. Estados de caja y patrimonio, actividades sin efectivo, adquisiciones, ofertas de acciones y MD&A, Revenue and Cost Per Launch. Contraste del 15/12/2026. Cartera de cierre, RevenueRemainingPerformanceObligation."
         },
         {
           "id": "Q325",
           "title": "Rocket Lab · 10-Q Q3 2025",
           "url": "https://www.sec.gov/Archives/edgar/data/1819994/000181999425000021/rklb-20250930.htm",
-          "locator": "Estados consolidados, balance, comparativos y notas."
+          "locator": "Estados consolidados, balance, comparativos y notas. Cartera de cierre, RevenueRemainingPerformanceObligation."
         },
         {
           "id": "Q126",
           "title": "Rocket Lab · 10-Q Q1 2026",
           "url": "https://www.sec.gov/Archives/edgar/data/1819994/000181999426000028/rklb-20260331.htm",
-          "locator": "Nota de remuneración en acciones y cancelación de RSUs."
+          "locator": "Nota de remuneración en acciones y cancelación de RSUs. Estados de caja y patrimonio, actividades sin efectivo, adquisiciones, ofertas de acciones y MD&A, Revenue and Cost Per Launch. Contraste del 15/12/2026. Cartera de cierre, RevenueRemainingPerformanceObligation."
         },
         {
           "id": "P22",
@@ -7347,13 +9390,13 @@
           "id": "Q125",
           "title": "Rocket Lab · 10-Q, marzo 2025",
           "url": "https://www.sec.gov/Archives/edgar/data/1819994/000162828025023857/rklb-20250331.htm",
-          "locator": "Flujos, reconocimiento de ingresos y resultados por segmento."
+          "locator": "Flujos, reconocimiento de ingresos y resultados por segmento. Cartera de cierre, RevenueRemainingPerformanceObligation."
         },
         {
           "id": "Q225",
           "title": "Rocket Lab · 10-Q, junio 2025",
           "url": "https://www.sec.gov/Archives/edgar/data/1819994/000162828025038936/rklb-20250630.htm",
-          "locator": "Flujos semestrales, ventas por tipo de reconocimiento y beneficio bruto por segmento."
+          "locator": "Flujos semestrales, ventas por tipo de reconocimiento y beneficio bruto por segmento. Cartera de cierre, RevenueRemainingPerformanceObligation."
         },
         {
           "id": "MDA2",
@@ -7492,6 +9535,66 @@
           "title": "Frank Klein · Form 4, operaciones del 25/11/2026",
           "url": "https://www.sec.gov/Archives/edgar/data/1819994/000200101126000159/xslF345X06/edgardoc.xml",
           "locator": "Tabla I, lotes vendidos y saldo de acciones ordinarias tras cada transacción. Nota 1 sobre el motivo y el plan de negociación."
+        },
+        {
+          "id": "RLABOUT",
+          "title": "Rocket Lab · About Us",
+          "url": "https://rocketlabcorp.com/about/about-us/",
+          "locator": "Descripción del grupo y cronología. La visión de inversión se interpreta por separado. Consulta del 15/12/2026."
+        },
+        {
+          "id": "RLVAL",
+          "title": "Rocket Lab · Cultura empresarial",
+          "url": "https://rocketlabcorp.com/careers/",
+          "locator": "Our Values, bloques de innovación, eficiencia, adaptación, excelencia y equipo. Consulta del 15/12/2026."
+        },
+        {
+          "id": "MXL18",
+          "title": "MaxLinear · 10-K de 2018",
+          "url": "https://www.sec.gov/Archives/edgar/data/1288469/000128846919000006/a12311810-k.htm",
+          "locator": "Item 3. CrestaTech, decisión de la ITC y retirada del recurso el 07/03/2016. Consulta del 15/12/2026."
+        },
+        {
+          "id": "MXL19",
+          "title": "MaxLinear · Proxy 2019",
+          "url": "https://www.sec.gov/Archives/edgar/data/1288469/000128846919000048/proxy04042019.htm",
+          "locator": "Compensation, contrato de Adam C. Spice y salida. Consulta del 15/12/2026."
+        },
+        {
+          "id": "RIV26",
+          "title": "Rivian · 10-Q de junio de 2026",
+          "url": "https://www.sec.gov/Archives/edgar/data/1874178/000187417826000054/rivn-20260630.htm",
+          "locator": "Commitments and Contingencies, demandas sobre la salida a bolsa y aprobación judicial de mayo de 2026. Consulta del 15/12/2026."
+        },
+        {
+          "id": "PRLB26",
+          "title": "Proto Labs · Nombramiento de Frank Klein",
+          "url": "https://www.sec.gov/Archives/edgar/data/1443669/000144366926000048/prlb-20261120xexx991.htm",
+          "locator": "Anuncio de 20/11/2026, funciones en Rocket Lab, trayectoria y participación en otros consejos. Consulta del 15/12/2026."
+        },
+        {
+          "id": "AJ21",
+          "title": "Aerojet Rocketdyne · 10-K de 2021",
+          "url": "https://www.sec.gov/Archives/edgar/data/40888/000004088822000005/ajrd-20211231.htm",
+          "locator": "Litigios. Procedimiento en Delaware por las nominaciones de 2022 y resolución cautelar de febrero. Consulta del 15/12/2026."
+        },
+        {
+          "id": "AJ22",
+          "title": "Aerojet Rocketdyne · Salida de Arjun Kampani",
+          "url": "https://www.sec.gov/Archives/edgar/data/40888/000119312522098860/d337919d8k.htm",
+          "locator": "Item 5.02, fecha efectiva del 8 de abril de 2022. Consulta del 15/12/2026."
+        },
+        {
+          "id": "MDACFO",
+          "title": "MDA Space · Nombramiento del director financiero",
+          "url": "https://mda.space/article/mda-space-announces-cfo-appointment-guillaume-lavoie",
+          "locator": "Comunicado de 04/11/2024. Fecha efectiva y funciones. Consulta del 15/12/2026."
+        },
+        {
+          "id": "RK24A",
+          "title": "Rocket Lab · Enmienda del informe de 2024",
+          "url": "https://www.sec.gov/Archives/edgar/data/1819994/000162828025021054/rklb-20241231.htm",
+          "locator": "Item 10, trayectorias de Spice, Klein y Kampani. Consulta del 15/12/2026."
         }
       ]
     }

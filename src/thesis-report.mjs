@@ -4824,8 +4824,37 @@ function progressiveTable(t){
 }
 // The provisional diagrams consume only reconciled, signed entries from the
 // linked tables. Leave the source tables readable if a later edition changes shape.
+// Working exhibits take their content directly from the disclosed tables.
+// A chart cannot certify a review or serve as a final PDF binding.
+function rocketLabMatrix(e){
+ const layouts={
+  "2.5":["business_canvas",9,4,0,1,2,3],
+  "3.6.1":["pestel",6,7,0,2,5,6],
+  "3.13":["porter",5,6,0,3,4,5],
+  "4.5.1":["moat_map",4,8,0,4,6,7],
+  "4.7":["vrio",6,7,0,5,2,6],
+  "7.5":["swot",4,6,0,1,4,5],
+  "7.6":["came",4,8,0,2,3,7]
+ };
+ const layout=layouts[e.id];
+ if(!layout)return "";
+ const [key,count,width,heading,first,second,third]=layout,table=e.tables[0];
+ if(table?.rows.length!==count||table.columns.length!==width)return "";
+ const chart=THESIS_FRAMEWORK.charts.find(c=>c[0]===key);
+ if(!chart)return "";
+ const colors=["#9a4e33","#9b7126","#11665e","#27577c"];
+ const grid=key==="swot"||key==="came"?"repeat(2,minmax(0,1fr))":"repeat(auto-fit,minmax(min(100%,215px),1fr))";
+ const fields=[first,second,third];
+ return '<figure data-rklb-figure="'+key+'" style="margin:1.6rem 0;padding:1rem;background:#f6f9fc;color:#163550;border-top:3px solid #ad7927">'+
+  '<figcaption style="display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:.45rem;margin-bottom:1rem"><strong>'+h(chart[2])+'</strong><small style="color:#775416">@IdeaLabES</small></figcaption>'+
+  '<div style="display:grid;grid-template-columns:'+grid+';gap:.6rem;overflow-wrap:anywhere">'+
+  table.rows.map((r,i)=>'<div style="background:white;padding:.85rem;border-top:3px solid '+colors[i%4]+'">'+
+   '<strong style="color:'+colors[i%4]+'">'+h(r[heading])+'</strong>'+
+   fields.map((j,k)=>'<div style="margin-top:.55rem;line-height:1.4;font-size:'+(k===0?'1em':'.88em')+'"><small style="display:block;color:#526b80">'+h(table.columns[j])+'</small>'+h(r[j])+'</div>').join("")+'</div>').join("")+'</div></figure>';
+}
+
 function rocketLabProgressFigure(e){
- if(!["2.1","3.8","3.15","5.1"].includes(e.id))return "";
+ if(!["2.1","3.8","3.15","5.1","8.5.6"].includes(e.id))return rocketLabMatrix(e);
  const ink="#183650",muted="#516982",gold="#ad7927",blue="#236a9a",teal="#14786f",red="#b04441";
  const label=(x,y,s,size=16,color=ink,weight=600,anchor="start")=>
   '<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+color+'" font-weight="'+weight+'" text-anchor="'+anchor+'">'+h(s)+'</text>';
@@ -4844,6 +4873,28 @@ function rocketLabProgressFigure(e){
    label(26,height-17,foot,14,muted,500)+'</svg></div>';
  }
  const rows=e.tables[0]?.rows||[],close=(a,b)=>Math.abs(a-b)<0.00001;
+ if(e.id==="8.5.6"){
+  const series=e.tables.find(t=>t.columns.join("|")==="Periodo|Cartera al cierre|Ventas|Beneficio bruto|Margen bruto %|Flujo operativo|Inversión pagada|Flujo libre|Fuente")?.rows;
+  if(series?.length!==7)return "";
+  const data=series.map(r=>r.slice(1,8).map(number));
+  if(data.some(([book,sales,gross,margin,cfo,capex,fcf],i)=>
+    series[i][0]!==["2025Q1","2025Q2","2025Q3","2025Q4","2026Q1","2026Q2","2026Q3"][i]||
+    !data[i].every(Number.isFinite)||book<=0||sales<=0||!close(cfo-capex,fcf)||Math.abs(100*gross/sales-margin)>.00501))return "";
+  let body="";
+  for(const [j,name,top,color] of [[0,"Cartera al cierre",98,blue],[1,"Ventas del trimestre",282,teal],[6,"Flujo libre de caja",466,red]]){
+   const values=data.map(r=>r[j]),min=Math.min(0,...values),max=Math.max(0,...values),scale=90/(max-min||1);
+   const zero=top+43+max*scale;
+   body+=label(26,top+14,name,17,ink,710)+label(894,top+14,"M USD",14,muted,500,"end");
+   body+=rect(26,zero,868,1,"#9ab0c1");
+   values.forEach((v,i)=>{
+    const x=94+i*122,y=zero-v*scale;
+    body+=rect(x-31,Math.min(y,zero),62,Math.abs(v*scale),v<0?red:color,2)+
+     label(x,v<0?y+17:y-7,fmt(v,1),14,ink,620,"middle")+label(x,top+170,series[i][0].replace(/^(....)Q(.)$/,"$2T $1"),13,muted,540,"middle");
+   });
+  }
+  return panel("operating_kpis",705,"Pedidos, actividad y caja","Siete trimestres · Cada panel parte de cero y utiliza una escala propia.",body,
+   "10-Q y 10-K de Rocket Lab · Cartera al cierre y flujos del trimestre. El cuadro anterior conserva los importes completos.");
+ }
  if(e.id==="2.1"){
   if(rows.length!==4||!e.tables[0].title.includes("9M 2026")||rows.map(r=>r[1]).join("|")!=="Launch Services|Space Systems|Productos|Servicios")return "";
   const [l,s,p,v]=rows.map(r=>number(r[2])),total=l+s;
@@ -4924,7 +4975,7 @@ function renderEpigraphProgress(record,full,officialDocuments,printing){
  const chapters=THESIS_FRAMEWORK.sections;
  const count=Object.values(THESIS_FRAMEWORK.subsections).flat().length;
  const details=e=>e?'<p class="thesis-report-muted"><strong>'+(e.status==="developed"?"Redacción disponible":"En desarrollo")+'</strong> · Contenido provisional, no certificación del epígrafe.</p>'+
- reportCopy(e.body)+(full.ticker==="RKLB"?rocketLabProgressFigure(e):"")+e.tables.map(progressiveTable).join("")+
+ reportCopy(e.body)+e.tables.map(progressiveTable).join("")+(full.ticker==="RKLB"?rocketLabProgressFigure(e):"")+
  '<p class="thesis-report-muted">Fuentes: '+e.refs.map(id=>'<a href="'+h(sources.get(id).url)+'" target="_blank" rel="noopener noreferrer" title="'+h(sources.get(id).locator)+'">['+h(id)+'] '+h(sources.get(id).title)+'</a>').join(" · ")+'</p>':
  '<p class="thesis-report-muted">Pendiente de desarrollo.</p>';
  const nav=chapters.map(([id,title],i)=>'<a href="#report-'+id+'">'+(i+1)+'. '+h(title)+'</a>').join("");
