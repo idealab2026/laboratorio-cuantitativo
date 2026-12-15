@@ -2,6 +2,10 @@
 
 Este repositorio, `idealab2026/laboratorio-cuantitativo`, es la fuente de verdad institucional del método y de la publicación de tesis MIDAS en IDEA LAB. Las instrucciones expresas del propietario prevalecen sobre estas reglas. Publicar exclusivamente en el repositorio y portal institucionales. No usar sistemas externos ni hojas personales como destino. Los archivos privados de investigación pueden conservar evidencia de trabajo; no son una dependencia que deba abrir el lector para entender o reproducir una tesis pública.
 
+## Piloto de cotización y valor económico · 9.4.6
+
+En las revisiones nuevas, ejecutar el [piloto 9.4.6](docs/THESIS_PROJECTION.md) en copia privada y comparar sus dos precios y el DCF inverso. Conservar la edición anterior con su significado y sus dictámenes. Los resultados del piloto requieren revisión independiente por emisor antes de cambiar el seguimiento.
+
 ## Lectura antes de trabajar una tesis
 
 1. `docs/THESIS_RESEARCH_PROTOCOL.md`: método, cinco puertas y criterios de decisión.

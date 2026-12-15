@@ -218,7 +218,7 @@ function theses(){
  const found=issuerReadRows().length;
  const screens=state.universe.publicScreens?.length||0;
  const approvedReports=[...state.fullReports.values()].filter(report=>report.publication_gate==="approved").length;
- return head("TESIS · SEGUIMIENTO PÚBLICO","Investigación de empresas","Tesis, hipótesis y escenarios históricos de Idea Lab. Cada ficha conserva las fechas y cifras de su estudio; no son cotizaciones actuales ni rentabilidades obtenidas.")+
+ return head("TESIS · SEGUIMIENTO PÚBLICO","Investigación de empresas","Cada expediente conserva la fecha y el método de su estudio. El CAGR central histórico puede proceder de un descuento de flujos o de múltiplos de mercado. Consulta la referencia y el plazo en la ficha antes de comparar empresas.")+
  '<div class="source-health-strip"><div><span class="label">Expedientes públicos</span><strong>'+state.publicTheses.size+' empresas</strong><small>'+approvedReports+' informes íntegros ratificados</small></div>'+
  '<div><span class="label">Modelos exploratorios</span><strong>'+screens+' modelos</strong><small>Escenarios independientes; no tesis aprobadas</small></div>'+
  '<div><span class="label">Corte documental</span><strong>'+esc(state.publicThesesMetadata?.published_as_of||"N/D")+'</strong><small>Los datos no se recalculan en tiempo real</small></div></div>'+
@@ -3492,6 +3492,7 @@ function methodology(){
   ["Analizar el negocio","Descomponer ingresos por segmentos y geografías, crecimiento orgánico, recurrencia, márgenes, deuda, dilución, ROIC, riesgos y asignación de capital. Contrastar promesas históricas de la dirección con resultados."],
   ["Modelar los motores económicos","Proyectar ingresos, márgenes, impuestos, reinversión, CapEx de mantenimiento, flujo de caja, caja o deuda neta y acciones diluidas para cada uno de los próximos cinco años."],
   ["Valorar con escenarios","Construir escenarios pesimista, central y optimista. Para empresas operativas no financieras, la referencia habitual es FCF normalizado y múltiplo de salida EV/FCF, justificado con historia y comparables. Otros múltiplos y DCF sirven de contraste, no de sustitución automática."],
+  ["Separar cotización y valor económico","En el piloto 9.4.6 calculamos el precio de mercado con la historia y los comparables pertinentes. Descontamos la caja por separado y comprobamos qué flujos exige la cotización. Si el múltiplo carece de base suficiente, queda sin estimación bursátil."],
   ["Traducir valor en rentabilidad","Calcular el precio objetivo a cinco años de cada escenario, su CAGR bursátil implícito y el precio de entrada compatible con una rentabilidad anual exigida. El retorno del precio no incluye dividendos ni impuestos."],
   ["Auditar, publicar y actualizar","Verificar aritmética, fechas, moneda, número de acciones y supuestos; someter la tesis a revisión crítica. Tras aprobar las cinco puertas, publicar el informe y revisarlo ante resultados o hechos materiales."]
  ];
@@ -3521,6 +3522,7 @@ function methodology(){
   '<section id="method-valuation" class="midas-method-section" aria-labelledby="method-valuation-heading">'+
   '<div class="midas-method-intro"><span class="kicker">ANÁLISIS FUNDAMENTAL</span><h2 id="method-valuation-heading">Cómo desarrollamos una tesis de valoración</h2><p>Partimos de documentos verificables y del funcionamiento económico del negocio. No fijamos un precio objetivo y después buscamos supuestos que lo justifiquen: construimos las estimaciones desde sus motores fundamentales.</p></div>'+
   '<ol class="midas-process-list">'+process.map(([title,body])=>'<li><h3>'+esc(title)+'</h3><p>'+esc(body)+'</p></li>').join("")+'</ol>'+
+  '<p class="midas-method-status"><strong>Piloto 9.4.6 · Comparación de métodos.</strong> El seguimiento conserva el criterio de cada edición hasta su revisión. El piloto muestra por separado retorno por fechas, cinco años exactos y múltiplo constante. La rentabilidad mínima exigida sirve para calcular la entrada. <a href="https://github.com/idealab2026/laboratorio-cuantitativo/blob/main/docs/THESIS_PROJECTION.md" target="_blank" rel="noopener noreferrer">Cálculos y pruebas del piloto</a></p>'+
   '<div class="midas-formula-grid">'+
    '<div class="panel"><span class="label">Rentabilidad anualizada implícita</span><strong>CAGR a cinco años</strong><div class="midas-rate-formula">'+renderThesisLatex("r=\\left(\\frac{P_T}{P_0}\\right)^{1/5}-1",true)+'</div><p>P₀ es el precio de referencia y Pₜ el de salida. El ejemplo usa cinco años exactos. Para cada empresa se aplica el plazo de su tesis.</p></div>'+
    '<div class="panel"><span class="label">Disciplina de precio de entrada</span><strong>Precio para aspirar al 15 % anual</strong><div class="midas-rate-formula">'+renderThesisLatex("P_{15}=\\frac{P_{T,\\,central}}{(1+0{,}15)^5}",true)+'</div><p>Es un umbral condicionado al caso central y a cinco años exactos. El retorno real puede ser distinto.</p></div>'+

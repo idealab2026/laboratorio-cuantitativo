@@ -2,6 +2,10 @@
 
 Versión estructural 2026-12-15.1. Valoración 9.4.5 vigente. Contrato de archivo compatible con 2026-12-08. Se aplica a todas las tesis de empresas, completas o parciales, y a sus representaciones web y PDF. La profundidad depende del negocio y la evidencia; los capítulos y su orden permanecen fijos.
 
+## Piloto de cotización y valor económico · 9.4.6
+
+En las nuevas revisiones distinguir en 1.3, 9.4–9.6 y 13 la estimación bursátil, el descuento y las expectativas implícitas según [9.4.6](THESIS_PROJECTION.md). La estructura de 2026-12-15.1 y los dictámenes de ediciones anteriores se conservan.
+
 ## Portada ejecutiva e identidad de publicación
 
 Toda tesis que se cree o revise comienza en PDF con una página ejecutiva numerada. La portada precede al capítulo 1 y queda fuera de los 99 epígrafes. Su diseño combina la marca institucional, azul marino y dorado, una jerarquía clara de cifras y suficiente espacio en blanco. La versión web mantiene sus accesos directos y su índice.

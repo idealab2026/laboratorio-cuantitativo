@@ -2,6 +2,10 @@
 
 Versión metodológica 2026-12-14.2. Contrato de archivo compatible con 2026-12-08. Ámbito: tesis fundamentales publicadas por MIDAS / IDEA LAB. Redacción institucional original. Este protocolo gobierna el trabajo en `idealab2026/laboratorio-cuantitativo` junto con `THESIS_REPORT_STANDARD.md` y `THESIS_ARTIFACT_TEMPLATE.md`.
 
+## Piloto de cotización y valor económico · 9.4.6
+
+Aplicar el [procedimiento 9.4.6](THESIS_PROJECTION.md) a las nuevas revisiones. Identificar por separado el precio de mercado estimado, el valor por flujos en la salida y el valor presente. Contrastar las expectativas implícitas. El precio exigido por el inversor solo interviene en la decisión.
+
 ## Control editorial de portada y gráficas
 
 G05 contrasta la portada ejecutiva de una página con las mismas fuentes, decisión, precisión, fechas y flujos de la tesis aprobada. Verifica los enlaces internos y la numeración del PDF, el texto y las ecuaciones del cuerpo, los dos Sankey y las series históricas. En todas las páginas, incluida la portada, exige el logotipo de IDEA LAB en cabecera, cuatro marcas de agua diagonales de @IdeaLabES y el usuario legible en el pie junto a la paginación. Comprueba por separado la firma de cada gráfica y cada panel, también en móvil. Revisar visualmente al menos portada, páginas de texto, tablas densas, Sankey, paneles múltiples y fuentes finales. Conservar evidencia de cobertura y privacidad. Una revisión puramente editorial conserva los dictámenes analíticos previos en su alcance y se registra mediante adenda de G05. Cambiar una cifra económica exige reabrir la puerta correspondiente.
