@@ -188,6 +188,10 @@ except ValueError as error:
     issues.append(str(error))
     private_terms = ()
 files = {str(p.relative_to(ROOT)) for p in ROOT.rglob("*") if p.is_file() and ".git" not in p.parts}
+REPOSITORY.add("scripts/package_pltr.py")
+REPOSITORY.update("research/pltr/2026-12-15/" + name for name in (
+    "index.html", "calculos.html", "calculos.json", "entrega.json", "validacion.json"
+))
 if unknown := sorted(files - REPOSITORY):
     issues.append("Unapproved additional files: " + str(len(unknown)))
 if missing := sorted(REPOSITORY - files):

@@ -360,12 +360,15 @@ function thesisDocumentList(ticker,files,standalone){
   esc(ticker)+'">'+tabs+'</div>'+panels+'</details>';
 }
 
+function isPltrEdition(v){
+ return v.ticker==="PLTR" && v.record?.referenceDate==="2026-12-14" && v.record?.targetDate==="2031-12-31";
+}
 function extraordinaryCell(v){
  const note=v.extraordinaryNote||"Sin sensibilidad documentada";
  let content=percent(v.extraordinary);
  if(num(v.extraordinary)){
   const amount=money(v.record.extraordinaryTarget,v);
-  const study=v.ticker==="HIMS"?'<a href="./reports/HIMS/index.html#sub-9-10-1" target="_blank" rel="noopener noreferrer" aria-label="Ver cálculo de éxito extraordinario de HIMS, apartado 9.10.1">Ver cálculo</a>':"";
+  const study=isPltrEdition(v)?'<a href="./reports/PLTR/index.html#e9.10.1" target="_blank" rel="noopener noreferrer" aria-label="Ver cálculo de éxito extraordinario de PLTR, apartado 9.10.1">Ver cálculo</a>':v.ticker==="HIMS"?'<a href="./reports/HIMS/index.html#sub-9-10-1" target="_blank" rel="noopener noreferrer" aria-label="Ver cálculo de éxito extraordinario de HIMS, apartado 9.10.1">Ver cálculo</a>':"";
   content+='<small class="thesis-quote-date">'+(study?amount+'<br>'+study:'Sensibilidad · '+amount)+'</small>';
  }
  else if(v.extraordinaryLabel){
@@ -388,11 +391,11 @@ export function publicThesisTableRows(rows,records,local,selected,verifiedCloses
    '<td class="thesis-next-results" title="'+esc(v.record?.nextEarningsSource||"Sin fuente verificada")+'">'+(v.nextEarnings?'<time datetime="'+esc(v.nextEarnings)+'">'+esc(shortDate(v.nextEarnings))+'</time><small class="thesis-quote-date">'+(v.record?.nextEarningsStatus==="estimated"?"Estimada · no confirmada":"Confirmada")+'</small>':pendingEarnings)+(v.record?.nextEarningsReviewedDate?'<small class="thesis-quote-date">Revisión '+esc(shortDate(v.record.nextEarningsReviewedDate))+'</small>':'')+'</td>'+
    '<td class="number">'+valuationCell(v.bull,percent)+'</td><td class="number">'+valuationCell(v.bear,percent)+'</td><td class="number">'+valuationCell(v.base,percent)+'</td>'+
    extraordinaryCell(v)+
-   '<td class="number">'+valuationCell(v.entry,value=>money(value,v))+'</td><td class="number">'+valuationCell(v.target,value=>money(value,v)) +(v.ticker==="HIMS"&&standaloneArchives&&v.record?.referenceDate&&num(v.target)&&v.record.referencePrice>0?'<small class="thesis-quote-date">Ref. '+money(v.record.referencePrice,v)+' · '+esc(shortDate(v.record.referenceDate))+'</small><small class="thesis-quote-date">5 años exactos · '+percent(((v.target/v.record.referencePrice)**.2-1)*100)+'</small>':"")+'</td>'+
+   '<td class="number">'+valuationCell(v.entry,value=>money(value,v))+'</td><td class="number">'+valuationCell(v.target,value=>money(value,v)) +((v.ticker==="HIMS"||isPltrEdition(v))&&standaloneArchives&&v.record?.referenceDate&&num(v.target)&&v.record.referencePrice>0?'<small class="thesis-quote-date">Ref. '+money(v.record.referencePrice,v)+' · '+esc(shortDate(v.record.referenceDate))+'</small><small class="thesis-quote-date">5 años exactos · '+percent(((v.target/v.record.referencePrice)**.2-1)*100)+'</small>':"")+'</td>'+
    '<td class="thesis-classification">'+esc(v.classification)+'</td><td class="thesis-brief-comment">'+esc(v.comment||"Sin comentario")+'</td>'+
    '<td><span class="thesis-earnings" title="'+esc(v.earnings||"N/D")+'">'+esc(v.earnings||"N/D")+'</span></td>'+
-   '<td class="thesis-document-cell">'+thesisDocumentList(v.ticker,officialDocuments.get(v.ticker),standaloneArchives)+'</td>'+
-   '<td>'+(row.pendingStudy?"":'<a class="smallbtn" href="./index.html?view=thesis&amp;ticker='+encodeURIComponent(v.ticker)+'" target="_blank" rel="noopener noreferrer" aria-label="Abrir análisis de '+esc(v.ticker)+' en nueva pestaña">'+(v.record?"Abrir análisis":row.screen?"Ver modelo":"Ver ficha")+'</a>')+
+   '<td class="thesis-document-cell">'+(isPltrEdition(v)?nativeValuationLink({"id":"1bbB0MzILhyvPLfA0OcbNEsFV6P3IxHxSJj1uxvHJqGw","gid":226671723,"mime":"application/vnd.google-apps.spreadsheet"})+'<br><a data-private-file="pdf" href="https://drive.google.com/file/d/1oeSddkRl7wuj7ZgNxsDxUUIAQmSOAbyH/view" target="_blank" rel="noopener noreferrer">PDF privado ↗</a><br>':"")+thesisDocumentList(v.ticker,officialDocuments.get(v.ticker),standaloneArchives)+'</td>'+
+   '<td>'+(row.pendingStudy?"":'<a class="smallbtn" href="'+(isPltrEdition(v)?'./reports/PLTR/index.html':'./index.html?view=thesis&amp;ticker='+encodeURIComponent(v.ticker))+'" target="_blank" rel="noopener noreferrer" aria-label="Abrir análisis de '+esc(v.ticker)+' en nueva pestaña">'+(v.record?"Abrir análisis":row.screen?"Ver modelo":"Ver ficha")+'</a>')+
    '<small class="smallline" title="'+esc(v.status)+'">'+esc(v.status)+'</small></td></tr>';
  }).join("");
 }
