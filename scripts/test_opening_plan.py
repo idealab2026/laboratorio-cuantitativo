@@ -6,10 +6,45 @@ from pathlib import Path
 
 from operational_clock import clock_plan
 
-from build_opening_plan import plan_track
+from build_opening_plan import explain_inactive_plan, plan_track
 
 
 class OpeningPlanTest(unittest.TestCase):
+    def test_only_a_documented_weekly_abstention_explains_an_idle_ahp_book(self):
+        day, previous, target = "2026-12-11", "2026-12-14", "2026-12-15"
+        signal = {"status": "insufficient_technical_candidates", "asof": day, "selections": []}
+        book = {"last_signal_session": day, "pending_signal": signal, "forward_book": None,
+                "equity": [{"date": day, "decision_recorded": True}]}
+        def display(state, week_close=day):
+            track = plan_track("IL-037", state, target, previous)
+            explain_inactive_plan("IL-037", state, track, target, previous, week_close)
+            return track
+        shown = display(book)
+        self.assertEqual(shown.pop("inactivity"), "weekly_no_selection")
+        self.assertEqual(shown, plan_track("IL-037", book, target, previous))
+        self.assertEqual(shown["status"], "stale")
+        self.assertNotIn("inactivity", display(book, "2026-12-04"))
+        for changes in ({"equity": []}, {"positions": {"ABC": {}}},
+                        {"pending_signal": dict(signal, status="no_data")},
+                        {"pending_signal": dict(signal, selections=[{"ticker": "ABC"}])}):
+            self.assertNotIn("inactivity", display(dict(book, **changes)))
+
+    def test_display_recovery_requires_a_dated_policy_and_no_orders(self):
+        previous, target, first = "2026-12-14", "2026-12-15", "2026-12-16"
+        book = {"last_session": previous, "positions": {"DE": {}},
+                "pending": {"buys": {}, "sells": []}, "outage_control": {
+                    "first_trading_session": first,
+                    "policy": "retain_holdings_no_outage_fills_resume_at_future_open"}}
+        def display(state):
+            track = plan_track("IL-044", state, target, previous)
+            explain_inactive_plan("IL-044", state, track, target, previous, "2026-12-11")
+            return track
+        shown = display(book)
+        self.assertEqual(shown.pop("inactive_until"), first)
+        self.assertEqual(shown, plan_track("IL-044", book, target, previous))
+        self.assertNotIn("inactive_until", display(dict(book, last_session="2026-12-11")))
+        self.assertNotIn("inactive_until", display(dict(book, pending={"buys": {}, "sells": ["DE"]})))
+
     def test_genetic_recovered_mark_does_not_override_inactive_session(self):
         previous, target = "2026-12-14", "2026-12-15"
         book = {"last_session": previous, "positions": {"DE": {}},

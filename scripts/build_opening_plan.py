@@ -179,7 +179,34 @@ def plan_track(slot, book, target, previous):
     return result
 
 
-def plan_at(commit, target, previous):
+def explain_inactive_plan(slot, book, track, target, previous, week_close):
+    """Explain a documented absence in the UI only. Never change eligibility."""
+    if not isinstance(book, dict) or track["orders"] or book.get("paused_missing_quotes"):
+        return
+    if slot == "IL-037" and week_close and not track["holdings"]:
+        decision = book.get("pending_signal")
+        if (isinstance(decision, dict) and decision.get("asof") == week_close
+                and book.get("last_signal_session") == week_close == track["session"]
+                and decision.get("status") in {"insufficient_technical_candidates", "insufficient_stage2_candidates"}
+                and decision.get("selections") == [] and book.get("forward_book") is None
+                and not book.get("positions") and not book.get("pending")
+                and any(r.get("date") == week_close and r.get("decision_recorded") is True
+                        for r in book.get("equity", []))):
+            track["inactivity"] = "weekly_no_selection"
+    if slot == "IL-044" and track["status"] == "paused" and track["session"] == previous:
+        control = book.get("outage_control")
+        first = control.get("first_trading_session") if isinstance(control, dict) else None
+        if (isinstance(first, str) and first > target
+                and control.get("policy") == "retain_holdings_no_outage_fills_resume_at_future_open"
+                and book.get("pending") == {"buys": {}, "sells": []}):
+            try:
+                if calendar_date.fromisoformat(first).isoformat() == first:
+                    track["inactive_until"] = first
+            except ValueError:
+                return
+
+
+def plan_at(commit, target, previous, *, display_week_close=None):
     @lru_cache(maxsize=None)
     def read(path):
         result = git("show", f"{commit}:{path}")
@@ -200,6 +227,8 @@ def plan_at(commit, target, previous):
         book, _, _ = signal_book(source_id, source_book(doc, filename, key) if filename else None,
                                  filename, doc, read_source=read)
         tracks[slot] = plan_track(slot, book, target, previous)
+        if display_week_close:
+            explain_inactive_plan(slot, book, tracks[slot], target, previous, display_week_close)
     return tracks
 
 
@@ -222,6 +251,11 @@ def opening_plans(now):
         sha = commit.stdout.strip()
         if not sha:
             continue
+        # Last actual XNYS close of the preceding week, including holiday weeks.
+        target = calendar_date.fromisoformat(day)
+        monday = target - timedelta(days=target.weekday())
+        week_close = next((d for d, _ in reversed(days[:i])
+                           if (monday - timedelta(days=7)).isoformat() <= d < monday.isoformat()), None)
         plans[day] = {"opens_at": opens_at.isoformat(), "previous_session": previous,
-                      "source_commit": sha, "tracks": plan_at(sha, day, previous)}
+                      "source_commit": sha, "tracks": plan_at(sha, day, previous, display_week_close=week_close)}
     return plans

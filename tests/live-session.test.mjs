@@ -419,3 +419,32 @@ test("GS long sales and short openings do not share an invented acquisition cost
  const inconsistent=sessionSaleReader(row,session,{gs:{books:{"GS-04":{...book,positions:{ABC:5,SHORT:-2}}}}});
  assert.equal(inconsistent({ticker:"ABC",price:110,quantity:2}),null);
 });
+
+test("Only matching dated evidence explains an inactive TFG or genetic lane",()=>{
+ const now=Date.parse(date+"T14:00:00Z"), session=sessionToday(plan,now);
+ const previous="2026-11-04", friday="2026-10-30";
+ const lane={planned:0,orders:[],status:"source_stale_or_unavailable",source_session:friday,holdings_count:0};
+ const clock={schema:"midas.operational_clock.v1",session:date,previous_session:previous,
+  checked_at_utc:date+"T13:59:00Z",slots:{"IL-037":lane,"IL-044":{...lane,holdings_count:1}}};
+ const tracks={"IL-037":{status:"stale",session:friday,holdings:[],orders:[],inactivity:"weekly_no_selection"},
+  "IL-044":{status:"paused",session:previous,holdings:["DE"],orders:[],inactive_until:"2026-11-06"}};
+ const opening={opens_at:date+"T14:30:00Z",previous_session:previous,tracks};
+ const render=(current,doc=clock)=>renderLiveSession(session,{date,status:"ok",checked:now,attempts:[]},now,false,2,
+   {clock:doc,signals:{opening_plans:{[date]:current}}});
+ const html=render(opening);
+ assert.match(html,/Sin selección/);
+ assert.match(html,/cartera sigue en efectivo/);
+ assert.match(html,/En pausa/);
+ assert.match(html,/a partir del 06\/11/);
+ assert.doesNotMatch(html,/data-session-record="fill"/);
+ for(const invalid of [null,{...opening,previous_session:friday},{...opening,tracks:{
+   "IL-037":{...tracks["IL-037"],session:previous},"IL-044":{...tracks["IL-044"],holdings:[]}}}]){
+  const failed=render(invalid);
+  assert.equal((failed.match(/session-flat-status failure">Error/g)||[]).length,2);
+  assert.match(failed,/Libro no vigente/);
+  assert.doesNotMatch(failed,/Sin selección|En pausa/);
+ }
+ const conflict=render(opening,{...clock,slots:{"IL-037":{...lane,planned:1}}});
+ assert.match(conflict,/Libro no vigente/);
+ assert.doesNotMatch(conflict,/Sin selección/);
+});

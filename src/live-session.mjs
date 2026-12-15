@@ -313,6 +313,25 @@ const validTime=(t,session,now)=>Number.isFinite(t)&&t>=session.open&&t<session.
 const fmtCount=n=>nonnegative(n)?String(n):"N/D";
 const gsSettled=l=>["settled_native_paper","already_settled"].includes(l?.status);
 
+function documentedPause(id, lane, session, doc, signals) {
+  if(lane?.status!=="source_stale_or_unavailable" || lane.planned!==0 ||
+     !Array.isArray(lane.orders) || lane.orders.length || lane.exit_only_ready)return null;
+  const plan=signals?.opening_plans?.[session.date], track=plan?.tracks?.[id];
+  if(!track || plan.previous_session!==doc.previous_session || Date.parse(plan.opens_at)!==session.open ||
+     !Array.isArray(track.orders) || track.orders.length || !Array.isArray(track.holdings) ||
+     track.holdings.length!==lane.holdings_count || !datePattern.test(track.session))return null;
+  if(id==="IL-037" && track.inactivity==="weekly_no_selection" && track.session===lane.source_session &&
+     track.holdings.length===0 && track.status==="stale")
+    return {text:"El filtro semanal dejó muy pocas candidatas. La cartera sigue en efectivo.",
+      state:"Sin selección",tone:"neutral"};
+  if(id==="IL-044" && track.status==="paused" && track.session===doc.previous_session &&
+     datePattern.test(track.inactive_until) && track.inactive_until>session.date)
+    return {text:"Se recuperó la valoración con la apertura ya fijada. Puede volver a operar a partir del "+
+      track.inactive_until.slice(8)+"/"+track.inactive_until.slice(5,7)+" si hay una nueva señal válida.",
+      state:"En pausa",tone:"unknown"};
+  return null;
+}
+
 function portfolioActivity(lane) {
   if(!lane)return {text:"Sin control individual de hoy",tone:"unknown"};
   const planned=nonnegative(lane.planned)?lane.planned:null;
@@ -363,7 +382,7 @@ export function buildIndividualTimelineRows(session, lanes, context={}, now=Date
     const related=lanes.filter(l=>l.slots.includes(id)||
       isGS&&l.workflow==="gs_quant_paper.yml"||isDebate&&l.workflow==="multi_agent_paper.yml");
     const lane=doc?.slots?.[id],gsLane=doc?.gs_lanes?.[id],book=gs[id],track=tracks[id];
-    let activity=portfolioActivity(lane), planned=[],fills=[];
+    let activity=documentedPause(id,lane,session,doc,context.signals)||portfolioActivity(lane), planned=[],fills=[];
     const normalized=(f,side,quantity)=>({
       time:Date.parse(f.observed_at_utc),label:(side==="buy"?"Compra ":"Venta ")+f.ticker,
       ticker:f.ticker,side,price:f.price,quantity,fee:f.fee
@@ -475,6 +494,8 @@ const workflowStates={
 };
 function portfolioState(row,lane,gsLane){
  if(row.incidents.length)return ["Con incidencias","failure"];
+ if(row.activity.state&&!row.fills.length&&!row.datedJournal?.length&&!row.contingencySales.length)
+  return [row.activity.state,row.activity.tone];
  if(lane?.status==="source_stale_or_unavailable"||lane?.status==="opening_window_missed")return ["Error","failure"];
  if(row.confirmedCount>0||row.fills.length||row.datedJournal?.length)return ["Ejecutado","success"];
  if(row.contingencySales.length)return ["Contingencia OHLC","unknown"];
@@ -609,7 +630,7 @@ function compactSessionTable(session,rows,individual,doc,context={}){
   const useJournal=journal!==null&&journal!==undefined&&journal.length>row.fills.length;
   const trades=useJournal?journal:[...row.fills].sort((a,b)=>a.time-b.time);
   const knownZero=journal?.length===0||row.confirmedCount===0;
-  const coverage=trades.length?(useJournal?"Diario de la sesión · sin hora individual publicada":"Operaciones paper verificadas")+
+  const coverage=row.activity.state&&!trades.length?"":trades.length?(useJournal?"Diario de la sesión · sin hora individual publicada":"Operaciones paper verificadas")+
     " · "+trades.length+(row.confirmedCount!==null&&!useJournal&&trades.length<row.confirmedCount?" de "+row.confirmedCount+" acreditadas (detalle parcial)":""):
     row.confirmedCount>0?"El control acredita "+row.confirmedCount+" operaciones; detalle individual no verificado.":
     row.contingencySales.length?"No hay fills contemporáneos individuales acreditados.":
