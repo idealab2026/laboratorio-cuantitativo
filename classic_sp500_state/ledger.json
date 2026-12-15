@@ -15931,7 +15931,7 @@
       ]
     },
     "rsi_reversion_14": {
-      "cash": 12285.71595189872,
+      "cash": 26459.47761793008,
       "equity": [
         {
           "date": "2026-10-12",
@@ -18148,6 +18148,18 @@
           "source_commit": "064d335289945fe388aa60b58427c032eb3a9621",
           "ticker": "AMP",
           "type": "buy"
+        },
+        {
+          "date": "2026-12-15",
+          "execution": "forward_observed_paper",
+          "idempotency_key": "IL-014:2026-12-15:stop:COF:classic_forward_v1:COF",
+          "lock_sha256": "155f3d3f849b7c34bf9883edd97d2cf2f78d623c99a005991410e94acfec90ef",
+          "observed_at_utc": "2026-12-15T16:48:20.756202Z",
+          "quote_at_utc": "2026-12-15T16:48:00Z",
+          "reason": "stop_forward_observed",
+          "source_commit": "064d335289945fe388aa60b58427c032eb3a9621",
+          "ticker": "COF",
+          "type": "sell"
         }
       ],
       "forward_executions": {
@@ -18361,6 +18373,18 @@
           "recorded_at_utc": "2026-12-15T14:34:17.996155Z",
           "session": "2026-12-15",
           "source_commit": "064d335289945fe388aa60b58427c032eb3a9621"
+        },
+        "IL-014:2026-12-15:stop:COF:classic_forward_v1": {
+          "fill_tickers": [
+            "COF"
+          ],
+          "fills_count": 1,
+          "lock_sha256": "155f3d3f849b7c34bf9883edd97d2cf2f78d623c99a005991410e94acfec90ef",
+          "mode": "forward_observed_paper",
+          "quotes_sha256": "d2ebd488bcf8daf1d5a07a7396fd3288b78ed9c05ef3d193e91db876168c8ad4",
+          "recorded_at_utc": "2026-12-15T16:48:24.206527Z",
+          "session": "2026-12-15",
+          "source_commit": "064d335289945fe388aa60b58427c032eb3a9621"
         }
       },
       "nav": 98110.55836823012,
@@ -18392,15 +18416,6 @@
           "shares": 173.958449,
           "stop": 79.23972945922851,
           "target": 99.04966182403564
-        },
-        "COF": {
-          "cost": 15501.883350924156,
-          "dividends": 0.0,
-          "entry_date": "2026-12-09",
-          "entry_price": 178.85938927459716,
-          "shares": 86.584199,
-          "stop": 164.5506381326294,
-          "target": 205.68829766578673
         },
         "GOOG": {
           "cost": 15801.783527855036,
@@ -18754,6 +18769,22 @@
           "reason": "stop_forward_observed",
           "source_commit": "8f0e0d90d850b510eccc1afeff8d524398601363",
           "ticker": "BAC"
+        },
+        {
+          "dividends": 0.0,
+          "entry_cost": 15501.883350924156,
+          "entry_date": "2026-12-09",
+          "execution": "forward_observed_paper",
+          "exit_date": "2026-12-15",
+          "idempotency_key": "IL-014:2026-12-15:stop:COF:classic_forward_v1:COF",
+          "lock_sha256": "155f3d3f849b7c34bf9883edd97d2cf2f78d623c99a005991410e94acfec90ef",
+          "net_pnl": -1328.121684892796,
+          "observed_at_utc": "2026-12-15T16:48:20.756202Z",
+          "proceeds": 14173.76166603136,
+          "quote_at_utc": "2026-12-15T16:48:00Z",
+          "reason": "stop_forward_observed",
+          "source_commit": "064d335289945fe388aa60b58427c032eb3a9621",
+          "ticker": "COF"
         }
       ]
     },

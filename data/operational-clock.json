@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-15T16:32:29.879626Z",
+  "checked_at_utc": "2026-12-15T16:48:24.206527Z",
   "gs_lanes": {
     "GS-01": {
       "fills": 11,
@@ -39,7 +39,7 @@
     "omitted_algorithm_lanes": {},
     "requested_symbols": 42
   },
-  "run_id": 49590149986,
+  "run_id": 49593627717,
   "schema": "midas.operational_clock.v1",
   "session": "2026-12-15",
   "settlement": "native_forward_010_through_027_037_through_044",
@@ -174,19 +174,27 @@
           "quantity": 31.859861,
           "side": "buy",
           "ticker": "AMP"
+        },
+        {
+          "fee": 14.187949615647007,
+          "observed_at_utc": "2026-12-15T16:48:20.756202Z",
+          "price": 163.86303482055666,
+          "quantity": 86.584199,
+          "side": "sell",
+          "ticker": "COF"
         }
       ],
-      "fills_count": 1,
+      "fills_count": 2,
       "holdings_count": 5,
       "native_marker": {
         "fill_tickers": [
-          "AMP"
+          "COF"
         ],
         "fills_count": 1,
         "lock_sha256": "155f3d3f849b7c34bf9883edd97d2cf2f78d623c99a005991410e94acfec90ef",
         "mode": "forward_observed_paper",
-        "quotes_sha256": "a0d6b3767a14ff69e1e026c28fbfa594dfb2b60e6b296dd3c91eb0e82f0e55ba",
-        "recorded_at_utc": "2026-12-15T14:34:17.996155Z",
+        "quotes_sha256": "d2ebd488bcf8daf1d5a07a7396fd3288b78ed9c05ef3d193e91db876168c8ad4",
+        "recorded_at_utc": "2026-12-15T16:48:24.206527Z",
         "session": "2026-12-15",
         "source_commit": "064d335289945fe388aa60b58427c032eb3a9621"
       },
@@ -195,9 +203,14 @@
           "fills_count": 1,
           "key": "IL-014:2026-12-15:open:classic_forward_v1",
           "recorded_at_utc": "2026-12-15T14:34:17.996155Z"
+        },
+        {
+          "fills_count": 1,
+          "key": "IL-014:2026-12-15:stop:COF:classic_forward_v1",
+          "recorded_at_utc": "2026-12-15T16:48:24.206527Z"
         }
       ],
-      "native_settlement": "already_settled",
+      "native_settlement": "settled_native_paper",
       "observed": 1,
       "opening_quote_isolation": {
         "checked_at_utc": "2026-12-15T14:34:17.996155Z",
