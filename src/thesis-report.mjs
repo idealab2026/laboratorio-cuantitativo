@@ -2619,6 +2619,98 @@ function progressiveTable(t){
  t.columns.map(x=>'<th scope="col">'+h(x)+'</th>').join("")+'</tr></thead><tbody>'+
  t.rows.map(row=>'<tr>'+row.map((x,i)=>i?'<td>'+h(x)+'</td>':'<th scope="row">'+h(x)+'</th>').join("")+'</tr>').join("")+'</tbody></table></div>';
 }
+// The provisional diagrams consume only reconciled, signed entries from the
+// linked tables. Leave the source tables readable if a later edition changes shape.
+function rocketLabProgressFigure(e){
+ if(!["2.1","3.8","3.15","5.1"].includes(e.id))return "";
+ const ink="#183650",muted="#516982",gold="#ad7927",blue="#236a9a",teal="#14786f",red="#b04441";
+ const label=(x,y,s,size=16,color=ink,weight=600,anchor="start")=>
+  '<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+color+'" font-weight="'+weight+'" text-anchor="'+anchor+'">'+h(s)+'</text>';
+ const rect=(x,y,w,height,c,rx=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+height+'" rx="'+rx+'" fill="'+c+'"/>';
+ const number=s=>typeof s==="string"&&/^[−-]?\d+(,\d+)?$/.test(s)?Number(s.replace("−","-").replace(",",".")):NaN;
+ const fmt=(n,d=3)=>n.toFixed(d).replace("-", "−").replace(".",",");
+ const flow=(x,y,end,z,v,c)=>{
+  const m=(x+end)/2;
+  return '<path d="M'+x+' '+y+' C'+m+' '+y+' '+m+' '+z+' '+end+' '+z+' v'+v+' C'+m+' '+(z+v)+' '+m+' '+(y+v)+' '+x+' '+(y+v)+' Z" fill="'+c+'" opacity="0.22"/>';
+ };
+ function panel(id,height,title,sub,content,foot){
+  return '<div class="thesis-source-table-wrap" data-rklb-figure="'+id+'" role="region" tabindex="0" aria-label="'+h(title)+'">'+
+   '<svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;min-width:730px;height:auto" viewBox="0 0 920 '+height+'" role="img" aria-label="'+h(title+'. '+sub)+'" font-family="system-ui,sans-serif">'+
+   rect(0,0,920,height,"#fcfdff")+rect(0,0,920,4,gold)+label(26,37,title,22,ink,740)+label(894,35,"@IdeaLabES",14,gold,710,"end")+
+   label(26,64,sub,15,muted,500)+rect(26,81,868,1,"#dce4ec")+content+rect(26,height-44,868,1,"#dce4ec")+
+   label(26,height-17,foot,14,muted,500)+'</svg></div>';
+ }
+ const rows=e.tables[0]?.rows||[],close=(a,b)=>Math.abs(a-b)<0.00001;
+ if(e.id==="2.1"){
+  if(rows.length!==4||!e.tables[0].title.includes("9M 2026")||rows.map(r=>r[1]).join("|")!=="Launch Services|Space Systems|Productos|Servicios")return "";
+  const [l,s,p,v]=rows.map(r=>number(r[2])),total=l+s;
+  if(![l,s,p,v].every(n=>Number.isFinite(n)&&n>0)||!close(s,p+v)||!rows.every(r=>fmt(100*number(r[2])/total,2)+" %"===r[3]))return "";
+  const k=199/total,a=l*k,b=p*k,c=v*k,sy=175+a;
+  const item=(x,y,name,value,color)=>label(x,y,name,16,ink,650)+label(x,y+24,fmt(value),18,color,760);
+  return panel("business_sankey",485,"Cómo factura Rocket Lab","9M 2026 · M USD  /  Clientes comerciales e institucionales. Anchura proporcional a las ventas.",
+   label(26,111,"ACTIVIDAD",13,muted,720)+label(411,111,"SEGMENTO",13,muted,720)+label(775,111,"GRUPO",13,muted,720)+
+   flow(195,142,395,142,a,blue)+flow(195,sy,395,sy,b,teal)+flow(195,sy+b+35,395,sy+b,c,gold)+
+   flow(406,142,751,163,a,blue)+flow(406,sy,751,163+a,b+c,teal)+
+   rect(185,142,10,a,blue)+rect(185,sy,10,b,teal)+rect(185,sy+b+35,10,c,gold)+
+   rect(395,142,11,a,blue)+rect(395,sy,11,b+c,teal)+rect(751,163,11,199,ink)+
+   item(26,157,"Lanzamientos",l,blue)+item(26,sy+b/2-7,"Productos",p,teal)+item(26,sy+b+31,"Servicios",v,gold)+
+   item(438,158,"Launch Services",l,blue)+item(438,sy+(b+c)/2-7,"Space Systems",s,teal)+
+   item(776,251,"Ingresos",total,ink),
+   "Q326 · Los productos y servicios se incluyen en Space Systems. El importe por cliente no está desglosado.");
+ }
+ if(e.id==="5.1"){
+  if(rows.length!==10||e.tables[0].title!=="Puente de resultados GAAP · 9M 2026"||rows.map(r=>r[0]).join("|")!=="Ingresos|Coste de ventas|Beneficio bruto|I+D|SG&A|EBIT|Otros ingresos netos|Pérdida antes de impuestos|Impuesto|Pérdida neta")return "";
+  const xs=rows.map(r=>number(r[1])),[sales,cost,gp,rd,ga,ebit,other,pretax,tax,net]=xs;
+  if(!xs.every(Number.isFinite)||sales<=0||gp<=0||cost>=0||rd>=0||ga>=0||ebit>=0||net>=0||
+     !close(sales+cost,gp)||!close(gp+rd+ga,ebit)||!close(ebit+other,pretax)||!close(pretax+tax,net))return "";
+  const k=175/sales,a=-cost*k,b=gp*k,c=-ebit*k,d=-rd*k,f=-ga*k;
+  const item=(x,y,name,value,color)=>label(x,y,name,16,ink,650)+label(x,y+23,fmt(value),18,color,750);
+  const bridge=[["EBIT",ebit],["Otros netos",other],["Antes de impuestos",pretax],["Impuesto",tax],["Resultado neto",net]];
+  return panel("income_sankey",545,"Del ingreso al resultado neto","9M 2026 · M USD  /  Bandas proporcionales a importes absolutos. El rojo identifica la pérdida operativa.",
+   flow(156,139,356,106,a,gold)+flow(156,139+a,356,252,b,teal)+flow(366,252,605,240,b,teal)+
+   flow(366,353,605,240+b,c,red)+flow(615,240,758,220,d,blue)+flow(615,240+d,758,220+d+39,f,blue)+
+   rect(146,139,10,a+b,ink)+rect(356,106,10,a,gold)+rect(356,252,10,b,teal)+rect(356,353,10,c,red)+
+   rect(605,240,10,b+c,ink)+rect(758,220,10,d,blue)+rect(758,220+d+39,10,f,blue)+
+   item(26,207,"Ingresos",sales,ink)+item(381,151,"Coste de ventas",cost,gold)+
+   item(386,273,"Beneficio bruto",gp,teal)+
+   item(386,372,"Déficit operativo",ebit,red)+
+   item(568,177,"Gastos operativos",rd+ga,ink)+item(782,239,"I+D",rd,blue)+item(782,340,"SG&A",ga,blue)+
+   rect(26,425,868,64,"#edf3f7",6)+bridge.map(([name,value],i)=>label(42+i*172,448,name,14,muted,600)+
+     label(42+i*172,474,(value>0?"+":"")+fmt(value),18,value<0?red:teal,740)).join(""),
+   "Q326 · El déficit mide cuánto superan los gastos operativos al beneficio bruto. No representa una entrada de caja.");
+ }
+ if(e.id==="3.8"){
+  const t=e.tables[1];
+  if(t?.rows.length!==3||t.columns.slice(1,6).join("/")!=="2021/2022/2023/2024/2025")return "";
+  const groups=t.rows.map(r=>r.slice(1,6).map(number));
+  if(!groups.every(a=>a.length===5&&a.every(v=>Number.isFinite(v)&&v>0)))return "";
+  const colors=[blue,teal,gold],indices=groups.map(a=>a.map(v=>v*100/a[0]));
+  const x=i=>84+141*i,high=Math.ceil(Math.max(...indices.flat())/25)*25,low=0,y=v=>334-(v-low)/(high-low)*206;
+  return panel("industry_trend",429,"Evolución de la industria satelital","Mundo · Índice de ingresos nominales, 2021 = 100  /  Cada punto compara el año con su propia base de 2021.",
+   [0,50,100,150,200].filter(v=>v<=high).map(v=>rect(77,y(v),580,1,v===100?"#9daebd":"#dee6ed")+label(60,y(v)+5,v,14,muted,500,"end")).join("")+
+   t.columns.slice(1,6).map((v,i)=>label(x(i),362,v,15,muted,570,"middle")).join("")+
+   indices.map((a,i)=>'<polyline points="'+a.map((v,j)=>x(j)+','+y(v)).join(" ")+'" fill="none" stroke="'+colors[i]+'" stroke-width="3"/>'+
+    a.map((v,j)=>'<circle cx="'+x(j)+'" cy="'+y(v)+'" r="4.5" fill="'+colors[i]+'"/>').join("")+
+    label(673,y(a[4])+5,t.rows[i][0]+" · "+fmt(a[4],1),16,colors[i],700)).join(""),
+   "SIA22–SIA26 · El índice se calcula como ventas de cada año / ventas de 2021 × 100. Las magnitudes se detallan debajo.");
+ }
+ if(e.id==="3.15"){
+  if(rows.length!==7||rows[1][1]!=="Rocket Lab"||rows[6][1]!=="Rocket Lab")return "";
+  const bars=rows.map(r=>number(r[4])),labels=rows.map(r=>r[1]);
+  if(!bars.every(n=>Number.isFinite(n)&&n>=0))return "";
+  const sums=[bars.slice(0,4),bars.slice(4)].map(a=>a.reduce((s,n)=>s+n,0));
+  if(sums.some(v=>!v)||!bars.every((v,i)=>fmt(100*v/sums[+(i>=4)],2)+" %"===rows[i][5]))return "";
+  return panel("market_share",518,"Contratos principales en dos convocatorias","SDA · Porcentaje del valor potencial de cada convocatoria. La escala de las barras va del 0 al 100 %.",
+   label(26,112,"DICIEMBRE 2025  /  TRKT3",14,muted,720)+label(26,316,"JULIO 2026  /  AMDT3",14,muted,720)+
+   bars.map((v,i)=>{
+    const y=145+i*39+(i>=4?48:0),c=labels[i]==="Rocket Lab"?teal:blue;
+    return label(26,y,labels[i],16,ink,610)+rect(208,y-14,465,16,"#e8eef4",3)+rect(208,y-14,465*v/sums[+(i>=4)],16,c,3)+
+     label(768,y,rows[i][5],16,c,700,"end")+label(895,y,rows[i][4]+" M USD",15,muted,530,"end");
+   }).join(""),
+   "SDA y SDA2 · Se excluyen subcontratos y se conserva la cifra del comprador. Las rondas tienen alcance y tamaño distintos.");
+ }
+ return "";
+}
 function renderEpigraphProgress(record,full,officialDocuments,printing){
  if(printing)throw Error("La tesis en construcción es exclusivamente web; PDF y modelo final pendientes.");
  const entries=new Map(full.epigraphs.map(e=>[e.id,e]));
@@ -2629,7 +2721,7 @@ function renderEpigraphProgress(record,full,officialDocuments,printing){
  const chapters=THESIS_FRAMEWORK.sections;
  const count=Object.values(THESIS_FRAMEWORK.subsections).flat().length;
  const details=e=>e?'<p class="thesis-report-muted"><strong>'+(e.status==="developed"?"Redacción disponible":"En desarrollo")+'</strong> · Contenido provisional, no certificación del epígrafe.</p>'+
- reportCopy(e.body)+e.tables.map(progressiveTable).join("")+
+ reportCopy(e.body)+(full.ticker==="RKLB"?rocketLabProgressFigure(e):"")+e.tables.map(progressiveTable).join("")+
  '<p class="thesis-report-muted">Fuentes: '+e.refs.map(id=>'<a href="'+h(sources.get(id).url)+'" target="_blank" rel="noopener noreferrer" title="'+h(sources.get(id).locator)+'">['+h(id)+'] '+h(sources.get(id).title)+'</a>').join(" · ")+'</p>':
  '<p class="thesis-report-muted">Pendiente de desarrollo.</p>';
  const nav=chapters.map(([id,title],i)=>'<a href="#report-'+id+'">'+(i+1)+'. '+h(title)+'</a>').join("");
