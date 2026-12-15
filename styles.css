@@ -1631,7 +1631,7 @@ a.thesis-issuer-identity:hover .thesis-issuer-name{text-decoration:underline}
 
 /* Shared thesis framework: compact index and chart catalogue. */
 #method-thesis-framework .framework-chapters,#method-thesis-framework .framework-subsections{list-style:none;padding:0;margin:0}
-#method-thesis-framework .framework-chapters{display:grid;gap:14px}
+#method-thesis-framework .framework-chapters{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 #method-thesis-framework .framework-chapters>li{border:1px solid var(--line);border-radius:8px;padding:14px 18px;background:var(--panel,#fff)}
 #method-thesis-framework .framework-chapters h3{margin:0 0 8px;font-size:1.04rem;color:var(--navy)}
 #method-thesis-framework .framework-subsections>li{border-top:1px solid var(--line);padding:7px 0}
@@ -1826,3 +1826,24 @@ body:has(#app.method-reader) main.shell{max-width:none;padding-inline:clamp(14px
 .method-relation-details summary{cursor:pointer;color:#526980;font-weight:650;margin-bottom:4px}
 #method-thesis-framework .method-relations{margin:4px 0 6px;padding:5px 0 0}
 #method-thesis-framework .framework-market-outline .method-relations{font-size:.72rem}
+
+/* Sensibilidad por acción del apartado 9.10.1 */
+#hims-exito{margin:14px 0 8px;font:normal .9rem/1.53 system-ui,sans-serif;min-width:0}
+#hims-exito .xe-head{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;color:#fff;background:#153655;border-left:4px solid #ba9049;padding:12px 16px}
+#hims-exito .xe-head span{font-size:.82rem;flex:1 0 100%;color:#ffe1a0;font-weight:650}
+#hims-exito .xe-head strong{font:700 1.14rem/1.3 Georgia,serif;color:#fff}
+#hims-exito p{margin:10px 0;text-align:justify;hyphens:auto}
+#hims-exito details{border-top:1px solid var(--line,#ced7e1);margin:0;padding:0}
+#hims-exito summary{color:inherit;cursor:pointer;font-weight:650;line-height:1.4;padding:.65rem .15rem}
+#hims-exito details>div{padding:0 6px 12px}
+#hims-exito h4{font:700 1.06rem/1.35 Georgia,serif;margin:12px 0 7px}
+#hims-exito .xe-scroll,#hims-exito .xe-equation{overflow:auto;max-width:100%;margin:12px 0;padding:0 0 3px}
+#hims-exito table{min-width:0;width:100%;border-collapse:collapse;font:normal .8rem/1.4 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+#hims-exito caption{text-align:left;font-weight:650;color:inherit;padding:5px 0}
+#hims-exito :is(th,td){white-space:nowrap;position:static;text-align:right;padding:6px 8px;border-bottom:1px solid var(--line,#dfe6ef);font-weight:400}
+#hims-exito th:first-child{white-space:normal;text-align:left;min-width:6em}
+#hims-exito thead th{background:#193f65;color:#fff;font-weight:600}
+#hims-exito tbody tr:nth-child(even){background:rgba(125,154,181,.10)}
+#hims-exito .xe-equation{padding:6px 8px;border-left:3px solid #ba9049;font-size:1.04rem;line-height:2}
+#hims-exito .xe-equation math{margin:8px 0}
+@media(max-width:700px){#hims-exito .xe-head strong{font-size:1rem}#hims-exito details>div{padding-inline:0}}
