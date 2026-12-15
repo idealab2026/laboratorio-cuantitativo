@@ -1540,6 +1540,20 @@ test("GS Quant trading adapter shows signed targets without promoting them to fi
 });
 
 
+test("The live clock can read the exact institutional journal under the production CSP",async()=>{
+ const {readOperationalClock}=await import("../src/live-session.mjs");
+ const urls=[];
+ const offline=async url=>{urls.push(url.split("?")[0]);return {ok:false};};
+ await assert.rejects(readOperationalClock(offline),/No verified public operator journal/);
+ const url="https://raw.githubusercontent.com/idealab2026/laboratorio-cuantitativo/main/data/operational-clock.json";
+ assert.ok(urls.includes(url)&&urls.includes("./data/operational-clock.json"));
+ const policy=html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/i)?.[1];
+ const connect=policy?.split(";").map(x=>x.trim()).find(x=>x.startsWith("connect-src "))?.split(/\s+/)||[];
+ assert.ok(connect.includes(url),"Live operational clock blocked by production CSP");
+ assert.ok(!connect.some(token=>token.includes("*")||token==="https:"||
+   token.startsWith("https://raw.githubusercontent.com")&&!token.endsWith(".json")));
+});
+
 test("GS Quant journal URL is explicitly permitted by the production CSP",()=>{
  const loader=source.slice(source.indexOf("async function loadGSQuantPaper()"),source.indexOf("function full()"));
  const url=loader.match(/fetch\("(https:\/\/[^"]+)"\s*,/)?.[1];
