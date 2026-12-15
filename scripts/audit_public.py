@@ -254,6 +254,20 @@ if publication.exists():
             issues.append("Unapproved thesis publication contract")
         if re.search(r"https?://|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}|personal_[a-z0-9_]+",text,re.I):
             issues.append("Private links or origins in thesis publication")
+        # Study references cannot override dossiers or contain unreviewed valuations.
+        dossiers={r["ticker"] for r in doc["records"]}
+        study_list=doc.get("study_list", [])
+        if not isinstance(study_list,list) or len(study_list)>1000:
+            raise ValueError("Invalid study list")
+        study_ids=set()
+        for item in study_list:
+            if not isinstance(item,dict) or not re.fullmatch(r"[A-Z0-9]{1,8}(?:\.[A-Z]{1,3})?",str(item.get("ticker",""))):
+                raise ValueError("Invalid study identity")
+            symbol=item["ticker"]
+            fields={"ticker"} if symbol in dossiers else {"ticker", "company", "market"}
+            if symbol in study_ids or set(item)!=fields or not all(isinstance(v,str) and v.strip() and len(v)<=100 and not re.search(r"[<>@\x00-\x1f]",v) for v in item.values()):
+                raise ValueError("Invalid study fields")
+            study_ids.add(symbol)
         # Only the owner-authorized document titles and individual Drive file IDs may
         # sit in this inventory. The research records keep their existing link ban.
         inventory = doc["official_documents"]

@@ -113,6 +113,20 @@ export function verifyPublicTheses(doc){
   if(r.recordedPrice!==null&&(!r.priceDate||!r.currency))
    throw Error("Precio histórico sin fecha o divisa");
  }
+ const list=doc.study_list===undefined?[]:doc.study_list;
+ if(!Array.isArray(list)||list.length>1000)throw Error("Lista de estudio no válida");
+ const seen=new Set();
+ for(const item of list){
+  if(typeof item?.ticker!=="string"||!/^[A-Z0-9]{1,8}(?:\.[A-Z]{1,3})?$/.test(item.ticker)||seen.has(item.ticker))
+   throw Error("Identidad duplicada o no válida en la lista de estudio");
+  seen.add(item.ticker);
+  // An existing dossier is referenced by ticker only. Candidates carry no valuations or documents.
+  if(ids.has(item.ticker)){
+   if(Object.keys(item).length!==1)throw Error("Ficha duplicada en la lista de estudio");
+  }else if(Object.keys(item).sort().join("|")!=="company|market|ticker"||
+    ![item.company,item.market].every(s=>typeof s==="string"&&s.trim()&&s.length<=100&&!PRIVATE.test(s)&&!/[<>@\u0000-\u001f]/.test(s)))
+   throw Error("La lista de estudio solo admite identidades");
+ }
  return {count:doc.records.length,withCagr:doc.records.filter(r=>r.baseCagr!==null).length,withPrice:doc.records.filter(r=>r.recordedPrice!==null).length};
 }
 
@@ -224,6 +238,12 @@ function observedPrice(v,verifiedCloses){
 }
 function thesisValues(row,records,local){
  const i=row.issuer,r=records.get(i.ticker),l=local.get(i.ticker),s=row.screen;
+ if(row.pendingStudy){
+  const historical=i.market==="Oslo · excluida";
+  return {ticker:i.ticker,company:i.company,market:i.market,status:historical?"Caso histórico":"Tesis pendiente",
+   classification:historical?"Estudio histórico":"Pendiente de investigación",
+   comment:historical?"Excluida de Euronext Growth Oslo en 2024. Revisar la operación de salida.":"Pendientes la tesis y la estimación del CAGR de MIDAS."};
+ }
  const historicalReview=isValuationUnderReview(r);
  return {ticker:i.ticker,company:r?.company||i.company,market:r?.market||i.market,
   theme:r?.theme||i.sector,currency:r?.currency||i.currency,record:r,historicalReview,
@@ -263,7 +283,7 @@ export function tradingViewSymbol(ticker,market){
  if(typeof ticker!=="string"||!/^[A-Z0-9]{1,8}(?:\.[A-Z]{1,3})?$/.test(ticker))return null;
  const exchange=market==="NASDAQ"?"NASDAQ":market==="NYSE"?"NYSE":
   market==="Tokyo Stock Exchange"?"TSE":market==="London Stock Exchange"?"LSE":
-  market==="BME"?"BME":null;
+  market==="BME"?"BME":({AMS:"EURONEXT",Paris:"EURONEXT",Xetra:"XETR","Milán":"MIL",TSX:"TSX",TWSE:"TWSE"})[market];
  const known={"XE":"NASDAQ","MP":"NYSE","SYM":"NASDAQ","MOG.A":"NYSE"};
  const prefix=exchange||known[ticker];
  if(!prefix)return null;
@@ -356,7 +376,9 @@ export function publicThesisTableRows(rows,records,local,selected,verifiedCloses
   const close=q?'<span class="thesis-close">'+money(q.close,q)+'</span><small class="thesis-quote-date">Cierre '+esc(q.session)+'</small>'+(q.kind==="reviewed"?'<small class="thesis-quote-date">Revisión manual '+esc(shortDate(q.reviewed))+(Date.now()-Date.parse(q.session+"T00:00:00Z")>7*86400000?" · histórico":"")+'</small>':q.reviewed?'<small class="thesis-quote-date">Revisión '+esc(shortDate(q.reviewed))+'</small>':''):'<span class="thesis-quote-date">Sin cierre verificado</span>';
   const pendingEarnings=v.record?.nextEarningsDate===null&&v.record?.nextEarningsReviewedDate&&v.record?.nextEarningsSource?"Sin fecha confirmada":"Por verificar";
   const valuationCell=(value,format)=>v.historicalReview?'<span class="thesis-valuation-review" title="Valoración bajo revisión. Escenarios históricos y cálculos disponibles en el análisis.">En revisión</span>':format(value);
-  return '<tr class="interactive-table-row '+(selected===v.ticker?"is-selected":"")+'" data-issuer-id="'+esc(v.ticker)+'" tabindex="0">'+
+  const start=row.pendingStudy?'<tr data-study-ticker="'+esc(v.ticker)+'">':
+   '<tr class="interactive-table-row '+(selected===v.ticker?"is-selected":"")+'" data-issuer-id="'+esc(v.ticker)+'" tabindex="0">';
+  return start+
    '<td class="thesis-issuer-cell">'+thesisIssuerIdentity(v)+'</td><td>'+esc(v.market||"N/D")+'</td><td class="number thesis-current-price"'+(q?.source?' title="'+esc(q.source)+'"':'')+'>'+close+'</td>'+
    '<td class="thesis-next-results" title="'+esc(v.record?.nextEarningsSource||"Sin fuente verificada")+'">'+(v.nextEarnings?'<time datetime="'+esc(v.nextEarnings)+'">'+esc(shortDate(v.nextEarnings))+'</time><small class="thesis-quote-date">'+(v.record?.nextEarningsStatus==="estimated"?"Estimada · no confirmada":"Confirmada")+'</small>':pendingEarnings)+(v.record?.nextEarningsReviewedDate?'<small class="thesis-quote-date">Revisión '+esc(shortDate(v.record.nextEarningsReviewedDate))+'</small>':'')+'</td>'+
    '<td class="number">'+valuationCell(v.bull,percent)+'</td><td class="number">'+valuationCell(v.bear,percent)+'</td><td class="number">'+valuationCell(v.base,percent)+'</td>'+
@@ -365,7 +387,7 @@ export function publicThesisTableRows(rows,records,local,selected,verifiedCloses
    '<td class="thesis-classification">'+esc(v.classification)+'</td><td class="thesis-brief-comment">'+esc(v.comment||"Sin comentario")+'</td>'+
    '<td><span class="thesis-earnings" title="'+esc(v.earnings||"N/D")+'">'+esc(v.earnings||"N/D")+'</span></td>'+
    '<td class="thesis-document-cell">'+thesisDocumentList(v.ticker,officialDocuments.get(v.ticker),standaloneArchives)+'</td>'+
-   '<td><a class="smallbtn" href="./index.html?view=thesis&amp;ticker='+encodeURIComponent(v.ticker)+'" target="_blank" rel="noopener noreferrer" aria-label="Abrir análisis de '+esc(v.ticker)+' en nueva pestaña">'+(v.record?"Abrir análisis":row.screen?"Ver modelo":"Ver ficha")+'</a>'+
+   '<td>'+(row.pendingStudy?"":'<a class="smallbtn" href="./index.html?view=thesis&amp;ticker='+encodeURIComponent(v.ticker)+'" target="_blank" rel="noopener noreferrer" aria-label="Abrir análisis de '+esc(v.ticker)+' en nueva pestaña">'+(v.record?"Abrir análisis":row.screen?"Ver modelo":"Ver ficha")+'</a>')+
    '<small class="smallline" title="'+esc(v.status)+'">'+esc(v.status)+'</small></td></tr>';
  }).join("");
 }
@@ -398,9 +420,15 @@ export function publicThesisCsv(rows,records,local,verifiedCloses=new Map()){
   })];
 }
 
-export function publicResearchRows(catalogRows,records,{query="",sort="base",ascending=false}={}){
+export function publicResearchRows(catalogRows,records,{query="",sort="base",ascending=false,studyList=[],onlyStudy=false}={}){
  const all=new Map(catalogRows.map(row=>[row.issuer.ticker,row]));
  for(const r of records.values())if(!all.has(r.ticker))all.set(r.ticker,{issuer:{ticker:r.ticker,company:r.company,market:r.market,currency:r.currency,sector:r.theme},screen:null});
+ const members=new Set();
+ for(const issuer of studyList){
+  members.add(issuer.ticker);
+  if(!all.has(issuer.ticker))all.set(issuer.ticker,{issuer,screen:null,pendingStudy:true});
+ }
+ if(onlyStudy)for(const ticker of all.keys())if(!members.has(ticker))all.delete(ticker);
  const q=String(query).trim().toLocaleLowerCase("es");
  return orderedThesisRows([...all.values()].filter(row=>{const r=records.get(row.issuer.ticker);return !q||[row.issuer.ticker,r?.company||row.issuer.company,r?.theme||row.issuer.sector].some(x=>String(x||"").toLocaleLowerCase("es").includes(q));}),records,new Map(),sort,ascending);
 }
