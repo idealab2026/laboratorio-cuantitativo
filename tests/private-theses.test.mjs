@@ -401,7 +401,12 @@ test("Previously reviewed 26 companies retain independent market closes; HIMS ca
  assert.match(himsHtml,/14,49 USD/);
  assert.match(himsHtml,/Cierre 2026-12-07/);
  assert.match(himsHtml,/Sin fecha confirmada/);
- assert.match(himsHtml,/thesis-extraordinary[^>]*>N\/D<\/td>/);
+ assert.match(himsHtml,/thesis-extraordinary[^>]*>Sin estimar<small [^>]+><a [^>]+>Ver motivo<\/a><\/small><\/td>/);
+ const historic=structuredClone(hims);
+ delete historic.extraordinaryNote;
+ delete historic.extraordinaryStatus;
+ const historicHtml=publicThesisTableRows([{issuer:historic,screen:null}],new Map([["HIMS",historic]]),new Map(),null);
+ assert.match(historicHtml,/thesis-extraordinary[^>]*>N\/D<\/td>/);
  assert.doesNotMatch(himsHtml,/ver ticker|Por verificar/);
  const unreviewed=structuredClone(hims);
  for(const field of ["currentClose","currentCloseDate","currentCloseCurrency","currentCloseSource","priceReviewedDate","nextEarningsReviewedDate","nextEarningsSource"])delete unreviewed[field];
@@ -483,4 +488,41 @@ test("Experimental MIDAS assistant is paused without loading an iframe or launch
  assert.doesNotMatch(html,/<script[^>]+src="\.\/src\/assistant-launcher\.mjs/);
  assert.doesNotMatch(html,/<iframe[^>]+\ssrc=/);
  assert.match(css,/\.ai-launcher\[hidden\],\.ai-panel\[hidden\]\{display:none!important\}/);
+});
+
+test("9.10.1 explains an unmodelled HIMS case without assigning Bull, the plan or zero",async()=>{
+ const {verifyPublicTheses,publicThesisTableRows,publicThesisCsv,orderedThesisRows}=await import("../src/public-theses.mjs");
+ const {reviseRecord94,renderThesisFramework}=await import("../src/thesis-report.mjs");
+ const doc=JSON.parse(readFileSync(new URL("../data/public-theses.json",import.meta.url)));
+ const hims=reviseRecord94(doc.records.find(r=>r.ticker==="HIMS"));
+ const naut=doc.records.find(r=>r.ticker==="NAUT");
+ const check=record=>verifyPublicTheses({...doc,records:[record]});
+ check(hims);
+ assert.equal(hims.extraordinaryStatus,"not_modelled");
+ assert.match(hims.extraordinaryNote,/alcista.*financiar/);
+ assert.equal(hims.extraordinaryCagr,undefined);
+ assert.equal(hims.extraordinaryTarget,undefined);
+ const records=new Map([["HIMS",hims],["NAUT",naut]]),rows=[{issuer:hims},{issuer:naut}],local=new Map();
+ const table=publicThesisTableRows([rows[0]],records,local);
+ const cell=table.match(/<td class="number thesis-extraordinary".*?<\/td>/)[0];
+ assert.match(cell,/>Sin estimar<.*panel=method#epigrafe-9-10-1.*Ver motivo/);
+ assert.doesNotMatch(cell,/%|USD/);
+ const [header,data]=publicThesisCsv(rows,records,local);
+ for(const key of ["cagr_exito_extraordinario","objetivo_exito_extraordinario"])assert.equal(data[header.indexOf(key)],"N/D");
+ assert.equal(data[header.indexOf("estado_exito_extraordinario")],"Sin estimar");
+ assert.equal(data[header.indexOf("motivo_exito_extraordinario")],hims.extraordinaryNote);
+ for(const asc of [false,true])assert.deepEqual(orderedThesisRows([...rows],records,local,"extraordinary",asc).map(r=>r.issuer.ticker),["NAUT","HIMS"]);
+ const framework=renderThesisFramework();
+ assert.match(framework,/id="epigrafe-9-10"[\s\S]*id="epigrafe-9-10-1"[^>]*><strong>9\.10\.1\. Éxito extraordinario<\/strong>[\s\S]*#sub-9-8[\s\S]*#table-sensitivity_grid[\s\S]*id="epigrafe-9-11"/);
+ assert.equal((framework.match(/data-framework-subsection=/g)||[]).length,99);
+ for(const f of ["RESEARCH_PROTOCOL","ARTIFACT_TEMPLATE","REPORT_STANDARD"])assert.match(readFileSync(new URL("../docs/THESIS_"+f+".md",import.meta.url),"utf8"),/9\.10\.1/);
+ for(const patch of [{extraordinaryStatus:"otro"},{extraordinaryNote:""},{extraordinaryTarget:hims.bullTarget},{extraordinaryCagr:0},
+  {extraordinaryCagr:hims.bullCagr,extraordinaryTarget:hims.bullTarget}])assert.throws(()=>check({...hims,...patch}));
+ const sample={...hims,extraordinaryTarget:hims.bullTarget*1.1};
+ delete sample.extraordinaryStatus;
+ const years=(Date.parse(sample.targetDate)-Date.parse(sample.referenceDate))/(86400000*365.25);
+ sample.extraordinaryCagr=100*((sample.extraordinaryTarget/sample.referencePrice)**(1/years)-1);
+ check(sample);
+ for(const patch of [{extraordinaryCagr:0},{extraordinaryTarget:0},{extraordinaryTarget:hims.bullTarget,extraordinaryCagr:hims.bullCagr},{targetDate:"2030-12-31"}])
+  assert.throws(()=>check({...sample,...patch}));
 });

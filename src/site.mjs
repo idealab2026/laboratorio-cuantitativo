@@ -1,7 +1,7 @@
 import {MARKET_94_OUTLINE} from "./thesis-reader.mjs?v=8d79895b5fd6";
 import {renderThesisLatex} from "./thesis-latex.mjs?v=8409af78cfed";
 import {LIVE_REFRESH_MS, readLiveAttempts, readOperationalClock, buildIndividualTimelineRows, renderLiveSession, sessionToday} from "./live-session.mjs?v=9bf7b3f4ba4e";
-import {reviseRecord94,fitTechnicalProse,renderThesisReport,verifyFullReports,verifyProvisionalReports,THESIS_FRAMEWORK,renderThesisFramework,mountThesisMethod,renderThesisDownloads,updateValuationSearch,valuationExample,renderValuationReadout} from "./thesis-report.mjs?v=3959f56ad913";
+import {reviseRecord94,fitTechnicalProse,renderThesisReport,verifyFullReports,verifyProvisionalReports,THESIS_FRAMEWORK,renderThesisFramework,mountThesisMethod,renderThesisDownloads,updateValuationSearch,valuationExample,renderValuationReadout} from "./thesis-report.mjs?v=e8f2efdb9f30";
 import {verifyFinancialSankeys} from "./financial-sankey.mjs?v=8703c77268d8";
 import {verifyOriginalPaper} from "./original-paper.mjs?v=09d1682e1f33";
 import {algorithmIntroduction,algorithmTheory,paperLeaderboard,economicRecordFor} from "./algorithm-detail.mjs?v=bd00226de8e0";
@@ -10,7 +10,7 @@ import {verifyOperationsAudit,renderOperationsAudit,installAuditChartInteraction
 import {parseLocalPaperResults,parseLocalPaperCurves,summarizePrivatePaper} from "./private-paper.mjs?v=4baff08a2202";
 import {signalResearchSummary,methodCatalog} from "./paper-methods.mjs";
 import {parseLocalCagr2031} from "./private-theses.mjs";
-import {verifyPublicTheses,verifyOfficialThesisDocuments,publicResearchRows,orderedThesisRows,publicThesisTableRows,publicThesisDetail,publicThesisCsv,verifyPublicCloseFeed} from "./public-theses.mjs?v=d6bbe15731e0";
+import {verifyPublicTheses,verifyOfficialThesisDocuments,publicResearchRows,orderedThesisRows,publicThesisTableRows,publicThesisDetail,publicThesisCsv,verifyPublicCloseFeed} from "./public-theses.mjs?v=3db918e4db2a";
 import {artificialCampaignComparison} from "./paper-ledger.mjs";
 import {loadRoster as loadCentralRoster} from "./central-roster.mjs?v=830c1cd10c4b";
 import {loadCandidates} from "./central-candidates.mjs?v=a71d72b02386";
@@ -3204,7 +3204,7 @@ const METHOD_OTHER_GATES=[
       [
         "G03.07",
         "Escenarios y efecto de la dirección",
-        "Construir Bear, Base y Bull operativos, financiables o con estrés explícito; calcular direction_effect y direction_path mediante contrafactual controlado."
+        "Construir Bear, Base y Bull operativos, financiables o con estrés explícito. Calcular direction_effect y direction_path con un contrafactual controlado. En 9.10.1, distinguir el éxito extraordinario del Bull y del plan, y documentar sus condiciones o el motivo para dejarlo sin cifra."
       ],
       [
         "G03.08",
@@ -3246,7 +3246,7 @@ const METHOD_OTHER_GATES=[
       [
         "G04.04",
         "Estrés operativo y financiero",
-        "Perturbar ingresos, costes, margen y tasa en ambos sentidos; probar continuidad, liquidez, financiación y recuperación de derechos."
+        "Perturbar ingresos, costes, margen y tasa en ambos sentidos. Probar continuidad, liquidez, financiación y derechos. En 9.10.1, retirar la mejora decisiva, contrastar sus límites y repetir el cálculo sin financiación adicional."
       ],
       [
         "G04.05",
@@ -3288,7 +3288,7 @@ const METHOD_OTHER_GATES=[
       [
         "G05.03",
         "Modelo nativo y paridad de resultados",
-        "Verificar recálculo y restauración en Google Sheets; comparar motor, official_exit, price_reconciliation, fechas, unidades y derechos con la ficha y los informes."
+        "Verificar recálculo y restauración en Google Sheets. Comparar motor, official_exit, price_reconciliation, fechas, unidades y derechos con la ficha y los informes. Conciliar 9.10.1 con la tabla y el CSV, incluido el motivo si falta una cifra."
       ],
       [
         "G05.04",
@@ -3573,7 +3573,7 @@ function mountMethodIndex(root){
  }
  const chapters=[...framework.querySelectorAll("[data-framework-section]")].map((chapter,i)=>{
   chapter.id="method-chapter-"+(i+1);
-  const children=[...chapter.querySelectorAll("[data-framework-subsection]")].map(item=>[item,item.querySelector(".framework-subtitle").textContent,[...item.querySelectorAll("[data-market94-epigraph]")].map(sub=>[sub,sub.textContent])]);
+  const children=[...chapter.querySelectorAll("[data-framework-subsection]")].map(item=>[item,item.querySelector(".framework-subtitle").textContent,[...item.querySelectorAll("[data-market94-epigraph],[data-method-subpoint]")].map(sub=>[sub,sub.dataset.methodSubpoint||sub.textContent])]);
   return [chapter,chapter.querySelector("h3").textContent,children];
  });
  group("Estructura de las tesis",framework,chapters);
