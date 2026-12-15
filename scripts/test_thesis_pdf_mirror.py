@@ -78,7 +78,7 @@ class WebMirrorTests(unittest.TestCase):
             self.assertIn(('<span>'+HANDLE+'</span>')*4,html)
             if printing:
                 self.assertLess(html.index('class="midas-front"'),html.index('<header class="review-cover">'))
-                for code in ("6-6","9-1","9-5","11-4"):
+                for code in ("6-6","9-1","9-5","9-10-1","11-4"):
                     self.assertIn('href="#sub-'+code+'"',html.split('<header class="review-cover">')[0])
         with self.assertRaises(ValueError):
             sign_figures("<figure><svg></svg></figure>")
@@ -130,7 +130,7 @@ class WebMirrorTests(unittest.TestCase):
                     self.assertTrue(any(word.startswith("@") and abs(x-left)<24 and abs(y-top)<28
                                         for word,x,y in words), (number,left,top))
         for label in ("Hims&HersHealth","Esperarevidencia","32,01","16,32","15,75",
-                      "04/12/2026","31/12/2031","Plancompleto","Invalidación"):
+                      "04/12/2026","31/12/2031","Plandeladirectiva","62,72","32,81","Invalidación"):
             self.assertIn(label, sheets[0])
         self.assertIn("1.Resumenejecutivo", sheets[1])
         # Ignore only the verified watermark when matching the entire chart text.

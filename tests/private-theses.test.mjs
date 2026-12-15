@@ -596,12 +596,14 @@ test("HIMS 9.10.1 reproduces the separate price, CAGR, financing gap and counter
  near(variants.ticket.arpu*(1-variants.ticket.gross),unit);
  near(variants.marketing.price,50.96701147926392);
  near(variants.marketing.marketing*variants.marketing.sales,x.marketing*x.sales);
- const html=renderHimsExtraordinary();
- for(const v of ["62,72 USD","32,81 %","Sin fondos","39,28 MUSD","402,50 MUSD","Esto no genera caja","21,5108","D1110","D1131","9.079,70","729,84","61,31","59,27"])assert.ok(html.includes(v),v);
+ const html=renderHimsExtraordinary(true);
+ assert.match(html,/id="sub-9-10-1" data-extraordinary-heading/);
+ assert.equal((html.match(/<table[ >]/g)||[]).length,5);
+ for(const v of ["62,72 USD","32,81 %","Sin fondos","39,28 MUSD","402,50 MUSD","Esto no genera caja","21,5108","J1110","J1131","fila 8","J123","J126","J134","9.079,70","729,84","61,31","59,27"])assert.ok(html.includes(v),v);
  const rows=[{issuer:record},{issuer:other}],map=new Map([["HIMS",record],["NAUT",other]]),local=new Map();
  for(const asc of [false,true])assert.deepEqual(orderedThesisRows([...rows],map,local,"extraordinary",asc).map(v=>v.issuer.ticker),asc?["NAUT","HIMS"]:["HIMS","NAUT"]);
  const table=publicThesisTableRows([rows[0]],map,local);
- assert.match(table,/thesis-extraordinary[^>]*>\+32,81 %<small[^>]*>62,72 USD<br><a [^>]+#epigrafe-9-10-1[^>]*>Ver cálculo/);
+ assert.match(table,/thesis-extraordinary[^>]*>\+32,81 %<small[^>]*>62,72 USD<br><a [^>]+reports\/HIMS\/index\.html#sub-9-10-1[^>]*>Ver cálculo/);
  const [headers,values]=publicThesisCsv(rows,map,local);
  near(values[headers.indexOf("cagr_exito_extraordinario")],x.cagr*100);
  near(values[headers.indexOf("objetivo_exito_extraordinario")],x.price);

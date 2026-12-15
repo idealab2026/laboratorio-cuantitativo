@@ -1845,7 +1845,36 @@ body:has(#app.method-reader) main.shell{max-width:none;padding-inline:clamp(14px
 #hims-exito :is(th,td){white-space:nowrap;position:static;text-align:right;padding:6px 8px;border-bottom:1px solid var(--line,#dfe6ef);font-weight:400}
 #hims-exito th:first-child{white-space:normal;text-align:left;min-width:6em}
 #hims-exito thead th{background:#193f65;color:#fff;font-weight:600}
+#hims-exito tbody th{background:transparent;color:inherit;font-weight:600}
 #hims-exito tbody tr:nth-child(even){background:rgba(125,154,181,.10)}
 #hims-exito .xe-equation{padding:6px 8px;border-left:3px solid #ba9049;font-size:1.04rem;line-height:2}
 #hims-exito .xe-equation math{margin:8px 0}
 @media(max-width:700px){#hims-exito .xe-head strong{font-size:1rem}#hims-exito details>div{padding-inline:0}}
+
+/* Integrated thesis edition. The detail stays expanded in the report. */
+#hims-exito .xe-chapter{background:#fff!important;padding:0 0 .45em!important;font:700 1.24rem Georgia,serif;color:#0b2447;margin:24px 0 12px;scroll-margin-top:100px;border-bottom:1px solid #ba9049;padding-bottom:7px}
+#hims-exito .xe-prose{margin:.65em 0;column-gap:2em;column-rule:1px solid #dde4ed;column-fill:balance}
+#hims-exito .xe-prose p{margin:0 0 .7em}
+#hims-exito h4,#hims-exito h5{break-after:avoid}
+@media(min-width:950px){#hims-exito .xe-prose{column-count:2}}
+@media print{
+ #hims-exito .xe-page,#hims-exito+section{break-before:page}
+ #sub-9-10:has(#hims-exito)+section{break-before:page}
+ #hims-exito,#hims-exito .xe-prose p{font:8.7pt/1.36 Arial,sans-serif}
+ #hims-exito .xe-prose{column-count:2;margin:5px 0}
+ #hims-exito .xe-prose p{margin:0 0 4pt;orphans:2;widows:2}
+ #hims-exito .xe-page:is(:first-child,:last-child) .xe-prose p{font-size:9.55pt;line-height:1.41}
+ #hims-exito .xe-chapter{margin:0 0 8pt;font-size:15pt}
+ #hims-exito h5{font:700 11pt/1.22 Georgia,serif;color:#153655;margin:7pt 0 4pt}
+ #hims-exito .xe-scroll,#hims-exito .xe-equation{overflow:visible;margin:4pt 0;padding-bottom:0;break-inside:avoid}
+ #hims-exito .xe-scroll table{font:8pt/1.22 Arial,sans-serif;table-layout:auto;width:100%;margin:0}
+ #hims-exito .xe-scroll :is(th,td){padding:2pt 3pt;line-height:1.2;font-size:7.8pt}
+ #hims-exito .xe-scroll th:first-child{width:auto}
+ #hims-exito caption{padding:2pt 0 3pt;font-weight:700}
+ #hims-exito .xe-head{padding:5pt 9pt}
+ #hims-exito .xe-head strong{font-size:12pt}
+ #hims-exito .xe-head span{font-size:8pt}
+ #hims-exito .xe-equation{display:grid;grid-template-columns:1.4fr 1fr;align-items:center;font-size:9pt;line-height:1.2}
+ #hims-exito .xe-equation math{font-size:10pt;margin:2pt}
+}
+/* End 9.10.1 */

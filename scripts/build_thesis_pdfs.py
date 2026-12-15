@@ -776,6 +776,7 @@ def standalone_parts(root):
 import {readFileSync} from "node:fs";
 import {verifyOfficialThesisDocuments} from "./src/public-theses.mjs";
 import {currentEdition} from "./scripts/hims_current.mjs";
+import {renderHimsExtraordinary} from "./src/thesis-report.mjs";
 import {himsWebArchive} from "./scripts/hims_sources.mjs";
 import {renderCashReview,notice94,himsDecisions94,series94,next94} from "./src/thesis-cash.mjs";
 import {actual943} from "./src/thesis-economics.mjs";
@@ -786,17 +787,24 @@ const files=all.get("HIMS");
 // Web and print have identical publisher destinations. Print opens all groups.
 const appendix=himsWebArchive(files).replace(/<style>[\s\S]*?<\/style>|<script>[\s\S]*?<\/script>|<input [^>]+>|<output [^>]+><\/output>/g,"").replace("Busca un trimestre, una empresa o un formulario.","Consulta los documentos por tipo.");
 const facts=market94Facts(series94.HIMS,next94(series94.HIMS).paths[1],actual943.kpis);
-console.log(JSON.stringify([appendix,renderCashReview("HIMS",true),himsWebArchive(files),notice94("HIMS"),currentEdition(himsDecisions94()),facts]));
+console.log(JSON.stringify([appendix,renderCashReview("HIMS",true),himsWebArchive(files),notice94("HIMS"),currentEdition(himsDecisions94()),facts,renderHimsExtraordinary(true)]));
 """
-    docs, delta, screen, notice, decisions, facts = json.loads(subprocess.run(["node","--input-type=module","-e",js],cwd=root,
+    docs, delta, screen, notice, decisions, facts, extraordinary = json.loads(subprocess.run(["node","--input-type=module","-e",js],cwd=root,
                                            capture_output=True,text=True,check=True).stdout)
     if not docs or not delta:
         raise ValueError("Missing HIMS archive or cash analysis")
-    return docs, delta, screen, notice, decisions, facts
+    return docs, delta, screen, notice, decisions, facts, extraordinary
 
 
 def standalone_html(root, markup, printing=False):
-    docs, delta, screen, notice, decisions, facts = standalone_parts(root)
+    docs, delta, screen, notice, decisions, facts, extraordinary = standalone_parts(root)
+    # Both deliveries render the exact same 9.10.1 inside 9.10. Keep the signed input unchanged.
+    style = (root/"styles.css").read_text().split("/* Sensibilidad por acción del apartado 9.10.1 */",1)[1].split("/* End 9.10.1 */",1)[0]
+    base = "https://idealab2026.github.io/laboratorio-cuantitativo/" if printing else "../../"
+    extraordinary = extraordinary.replace('href="./reports/HIMS/index.html#', 'href="#').replace('href="./src/', 'href="'+base+'src/')
+    if extraordinary.count('id="sub-9-10-1"') != 1 or extraordinary.count('<table>') != 5:
+        raise ValueError("Incomplete 9.10.1")
+    decisions["9-10"] += "<style>"+style+"</style>"+extraordinary
     anchor = '<section id="sub-9-4"><h3>9.4. Análisis histórico de múltiplos</h3>'
     end = '</section></section><script>'
     if any(markup.count(tag)!=1 for tag in [anchor,'</header>',end]):

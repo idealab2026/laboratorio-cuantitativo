@@ -229,9 +229,9 @@ Conservar datos sin redondear, fechas efectivas y ajustes en el registro numéri
 
 No asignar probabilidades de escenarios sin metodología validada. Una excepción sobre pares o historia insuficiente debe indicar alcance, motivo, alternativa y dictamen independiente; no omitir el puente económico.
 
-### H3. Éxito extraordinario · 9.10.1
+### 9.10.1. Éxito extraordinario
 
-Completar en cada nueva tesis o revisión. Una sensibilidad sigue separada de Bear, Base, Bull y del plan de la dirección.
+Completar en cada nueva tesis o revisión dentro de 9.10, antes de 9.11. Incorporar el análisis al cuerpo de la web y el PDF. Incluir la fila de resumen y el cálculo en Google Sheets oficial. Enlazar la columna de la tabla directamente al epígrafe de la empresa. Esta sensibilidad sigue separada de Bear, Base, Bull y del plan de la dirección.
 
 | Comprobación | Registro de la tesis |
 |---|---|

@@ -253,9 +253,9 @@ export function mountThesisReader(root,standalone=false){
   button.setAttribute("aria-controls",children.id);
   button.setAttribute("aria-label","Desplegar o contraer "+a.textContent);
   const scaffold=root.hasAttribute("data-thesis-skeleton");
-  const sub=section.querySelectorAll(standalone?':scope > section[id^="sub-"] > h3,h4[data-midas94-heading]':scaffold?'h3[data-canonical-epigraph],h4[data-midas94-heading]':"h3");
+  const sub=section.querySelectorAll(standalone?':scope > section[id^="sub-"] > h3,h4[data-midas94-heading],h4[data-extraordinary-heading]':scaffold?'h3[data-canonical-epigraph],h4[data-midas94-heading]':"h3");
   for(const [i,h] of [...sub].entries()){
-   const deep=h.hasAttribute("data-midas94-heading");
+   const deep=h.hasAttribute("data-midas94-heading")||h.hasAttribute("data-extraordinary-heading");
    const target=standalone&&!deep?h.parentElement:h;
    if(!target.id)target.id=section.id+"-part-"+(i+1);
    const child=link(target,h,group,children);if(deep)child.classList.add("mr-deep-link");

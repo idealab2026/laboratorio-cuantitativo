@@ -63,7 +63,7 @@ Mantener desde la creación de cada ficha los trece capítulos y 99 epígrafes v
 
 ## Éxito extraordinario en 9.10.1
 
-En toda tesis nueva o revisión, completar la ficha H3 de la plantilla dentro de 9.10. G03.07 estudia la vía para superar Bull, G04.04 la refuta y G05.03 concilia el caso o el motivo de ausencia con la tabla de tesis. No inferir el CAGR a partir del plan, de Bull o del máximo mecánico de una matriz. Mantener intactos el caso central, la entrada y el alcance de las aprobaciones anteriores.
+En toda tesis nueva o revisión, completar el epígrafe 9.10.1 dentro de 9.10, antes de 9.11, en la web, el PDF y el modelo oficial de Google Sheets. La tabla enlaza directamente al epígrafe de la empresa. G03.07 estudia la vía para superar Bull, G04.04 la refuta y G05.03 concilia el caso o el motivo de ausencia con la tabla de tesis. No inferir el CAGR a partir del plan, de Bull o del máximo mecánico de una matriz. Mantener intactos el caso central, la entrada y el alcance de las aprobaciones anteriores.
 
 ## Identidad de las tesis
 
