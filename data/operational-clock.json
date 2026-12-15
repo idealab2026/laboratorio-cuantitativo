@@ -1,29 +1,29 @@
 {
-  "checked_at_utc": "2026-12-15T14:34:17.996155Z",
+  "checked_at_utc": "2026-12-15T14:36:08.606527Z",
   "gs_lanes": {
     "GS-01": {
       "fills": 11,
-      "status": "settled_native_paper"
+      "status": "already_settled"
     },
     "GS-02": {
       "fills": 17,
-      "status": "settled_native_paper"
+      "status": "already_settled"
     },
     "GS-03": {
       "fills": 12,
-      "status": "settled_native_paper"
+      "status": "already_settled"
     },
     "GS-04": {
       "fills": 4,
-      "status": "settled_native_paper"
+      "status": "already_settled"
     },
     "GS-05": {
       "fills": 16,
-      "status": "settled_native_paper"
+      "status": "already_settled"
     },
     "GS-SPY": {
       "fills": 1,
-      "status": "settled_native_paper"
+      "status": "already_settled"
     }
   },
   "lock_sha256": "155f3d3f849b7c34bf9883edd97d2cf2f78d623c99a005991410e94acfec90ef",
@@ -35,13 +35,14 @@
   "quote_budget": {
     "hard_symbol_limit": 250,
     "missing_symbols": [
-      "ERIE"
+      "DRI",
+      "LH"
     ],
-    "observed_symbols": 95,
+    "observed_symbols": 40,
     "omitted_algorithm_lanes": {},
-    "requested_symbols": 96
+    "requested_symbols": 42
   },
-  "run_id": 49548846705,
+  "run_id": 49552697298,
   "schema": "midas.operational_clock.v1",
   "session": "2026-12-15",
   "settlement": "native_forward_010_through_027_037_through_044",
@@ -121,7 +122,7 @@
           "recorded_at_utc": "2026-12-15T14:34:17.996155Z"
         }
       ],
-      "native_settlement": "settled_native_paper",
+      "native_settlement": "already_settled",
       "observed": 2,
       "opening_quote_isolation": {
         "checked_at_utc": "2026-12-15T14:34:17.996155Z",
@@ -199,7 +200,7 @@
           "recorded_at_utc": "2026-12-15T14:34:17.996155Z"
         }
       ],
-      "native_settlement": "settled_native_paper",
+      "native_settlement": "already_settled",
       "observed": 1,
       "opening_quote_isolation": {
         "checked_at_utc": "2026-12-15T14:34:17.996155Z",
@@ -274,7 +275,7 @@
           "recorded_at_utc": "2026-12-15T14:34:17.996155Z"
         }
       ],
-      "native_settlement": "settled_native_paper",
+      "native_settlement": "already_settled",
       "observed": 2,
       "opening_quote_isolation": {
         "checked_at_utc": "2026-12-15T14:34:17.996155Z",
@@ -379,7 +380,7 @@
           "recorded_at_utc": "2026-12-15T14:34:17.996155Z"
         }
       ],
-      "native_settlement": "settled_native_paper",
+      "native_settlement": "already_settled",
       "observed": 2,
       "opening_quote_isolation": {
         "checked_at_utc": "2026-12-15T14:34:17.996155Z",
