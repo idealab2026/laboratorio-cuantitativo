@@ -450,6 +450,12 @@ En web, colocar el archivo de fuentes en un desplegable tras la portada y antes 
 - **Tabla: Sensibilidades de valoración** (`sensitivity_grid`). Columnas mínimas: Escenario · Variable A · Variable B · Rango A · Rango B · Precio o CAGR resultante · Supuestos fijos. Alcance: Matriz de múltiplo/métrica terminal; WACC/g para DCF y variables operativas o financiación materiales.
 - **Gráfica: Sensibilidad de la valoración a las hipótesis y al múltiplo de salida** (`valuation_sensitivity`). Formato: Mapa de calor y tornado. Series y contenido: Precio o CAGR en rejilla de múltiplo y métrica; DCF WACC/g y variables materiales.
 
+**9.10.1. Éxito extraordinario**
+
+Ficha obligatoria dentro de 9.10 en tesis nuevas y revisiones. Se mantienen los trece capítulos y los 99 epígrafes principales. Explicar la diferencia frente a Bull y, cuando exista, frente al plan de dirección. Identificar un mecanismo observable, umbrales, plazos, evidencias en ambos sentidos y condiciones de invalidación. Separar cuánto aporta la operación y cuánto el múltiplo. Mostrar la inversión exigida, la capacidad de financiarla y el efecto por acción tras deuda y dilución.
+
+Si la sensibilidad es defendible y se ha validado, publicar el precio con su moneda, el CAGR por fechas de 9.8 y la nota de supuestos. El cálculo usa el precio sin redondear y el mismo plazo efectivo. No asignar probabilidad ni incluir la sensibilidad en la Base, la entrada al 15 % o el retorno esperado. Si faltan datos o validación, indicar el estado, el motivo y qué permitiría reabrir el caso. Las salidas numéricas quedan sin valor. Comprobar la concordancia entre web, PDF, hoja nativa, tabla de seguimiento y CSV.
+
 **9.11. Alfa histórico y rentabilidad relativa**
 
 - **Tabla: Rentabilidad relativa, alfa y riesgo** (`alpha_history`). Columnas mínimas: Ventana y frecuencia · Índice de referencia · Moneda · Observaciones · Rentabilidad total anualizada acción · Rentabilidad total anualizada índice · Exceso anualizado · Beta · Alfa Jensen anualizado · R² · Intervalo de confianza del alfa · Fuente. Alcance: Ventana objetivo cinco años, retornos mensuales coincidentes, dividendos y splits; índice principal de mercado y contraste sectorial; mínimo 36 meses para regresión, tasa libre de riesgo compatible; no confundir exceso con alfa.

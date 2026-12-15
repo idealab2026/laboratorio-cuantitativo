@@ -7,7 +7,7 @@ const money=(v,r)=>num(v)?fmt(v)+(r.currency?" "+esc(r.currency):""):"N/D";
 const date=v=>typeof v==="string"&&(/^\d{4}-\d{2}-\d{2}$/.test(v)||v==="");
 const TITLES=["ticker","company","theme","lastReview","studyDate","market","currency","priceDate","earningsRecord","thesisStatus","valuationStatus","summary","drivers","risks"];
 const AMOUNTS=["recordedPrice","referencePrice","bearCagr","baseCagr","bullCagr","bearTarget","baseTarget","bullTarget","priceFor15"];
-const OPTIONAL_FIELDS=new Set(["editorial","referenceDate","targetDate","targetBasis","valuationPresentation","businessActivity","classification","briefComment","nextEarningsDate","nextEarningsStatus","nextEarningsReviewedDate","nextEarningsSource","priceReviewedDate","currentClose","currentCloseDate","currentCloseCurrency","currentCloseSource","extraordinaryCagr","extraordinaryTarget","extraordinaryNote","reviewedHimsEdition"]);
+const OPTIONAL_FIELDS=new Set(["editorial","referenceDate","targetDate","targetBasis","valuationPresentation","businessActivity","classification","briefComment","nextEarningsDate","nextEarningsStatus","nextEarningsReviewedDate","nextEarningsSource","priceReviewedDate","currentClose","currentCloseDate","currentCloseCurrency","currentCloseSource","extraordinaryCagr","extraordinaryTarget","extraordinaryNote","extraordinaryStatus","reviewedHimsEdition"]);
 const PRIVATE=/(?:https?:\/\/|[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}|github_pat_|ghp_|refresh_token|private_key|iban)/i;
 const EDITORIAL_TEXT=["opening","business","financial","valuation","monitoring","conclusion"];
 const EDITORIAL_LISTS=["drivers","risks"];
@@ -30,6 +30,29 @@ export function publicValuationLabel(record){
 export function valuationHorizonYears(record){
  if(!record?.targetDate)return 5;
  return (Date.parse(record.targetDate+"T00:00:00Z")-Date.parse(record.referenceDate+"T00:00:00Z"))/(86400000*365.25);
+}
+const extraordinaryStates=new Map([
+ ["not_modelled","Sin estimar"],["pending_review","Sin validar"],["not_applicable","No aplica"]
+]);
+function verifyExtraordinaryCase(r){
+ const has=key=>Object.hasOwn(r,key);
+ const price=has("extraordinaryTarget"),rate=has("extraordinaryCagr"),status=has("extraordinaryStatus");
+ if(!price&&!rate&&!status&&!has("extraordinaryNote"))return; // Antes de 9.10.1 la ficha era opcional.
+ if(!r.extraordinaryNote||price!==rate||(status&&price)||(!status&&!price))
+  throw Error("Sensibilidad extraordinaria incompleta o contradictoria");
+ if(status){
+  if(!extraordinaryStates.has(r.extraordinaryStatus))throw Error("Estado de éxito extraordinario no válido");
+  return;
+ }
+ if(!num(r.extraordinaryTarget)||r.extraordinaryTarget<=0||!num(r.extraordinaryCagr)||r.extraordinaryCagr<=-100||
+    !num(r.referencePrice)||r.referencePrice<=0||!r.referenceDate||r.extraordinaryTarget===r.bullTarget)
+  throw Error("Sensibilidad extraordinaria no válida");
+ // NAUT conserva el horizonte documentado en su informe previo a 9.10.1.
+ if(!r.targetDate&&r.ticker!=="NAUT")throw Error("Falta la fecha objetivo de la sensibilidad extraordinaria");
+ if(r.targetDate){
+  const cagr=100*((r.extraordinaryTarget/r.referencePrice)**(1/valuationHorizonYears(r))-1);
+  if(!num(cagr)||Math.abs(cagr-r.extraordinaryCagr)>.005001)throw Error("CAGR extraordinario incompatible con el precio y sus fechas");
+ }
 }
 export function verifyPublicTheses(doc){
  if(!doc||doc.schema!=="midas_public_theses_v1"||
@@ -63,7 +86,6 @@ export function verifyPublicTheses(doc){
   }else if(Object.hasOwn(r,"priceReviewedDate")&&(!r.referenceDate||!num(r.referencePrice)||r.referenceDate>r.priceReviewedDate||!r.currency))throw Error("Cierre revisado sin referencia válida");
   if(Object.hasOwn(r,"nextEarningsStatus")&&(!["confirmed","estimated"].includes(r.nextEarningsStatus)||!r.nextEarningsDate||!r.nextEarningsReviewedDate))throw Error("Estado del próximo resultado no válido");
   for(const key of ["nextEarningsSource","extraordinaryNote"]){if(Object.hasOwn(r,key)&&(typeof r[key]!=="string"||!r[key].trim()||r[key].length>300||PRIVATE.test(r[key])))throw Error("Nota de seguimiento no válida");}
-  if(Object.hasOwn(r,"extraordinaryCagr")&&(!num(r.extraordinaryCagr)||r.extraordinaryCagr< -100||!num(r.extraordinaryTarget)||r.extraordinaryTarget<0||!r.extraordinaryNote))throw Error("Sensibilidad extraordinaria no válida");
   for(const key of TITLES)
    if(r[key]!==null&&(typeof r[key]!=="string"||r[key].length>1100||PRIVATE.test(r[key])))
     throw Error("Contenido de ficha no autorizado");
@@ -84,6 +106,7 @@ export function verifyPublicTheses(doc){
    if(!validDate(r.targetDate)||!validDate(r.referenceDate)||!num(r.referencePrice)||r.referencePrice<=0||!num(years)||years<=0||years>50)
     throw Error("Horizonte de valoración fechado no válido");
   }
+  verifyExtraordinaryCase(r);
   if(Object.hasOwn(r,"targetBasis")&&(r.targetBasis!=="implied_from_cagr"||
      !r.referenceDate||!["bearTarget","baseTarget","bullTarget","bearCagr","baseCagr","bullCagr"].every(key=>num(r[key]))))
    throw Error("Objetivos implícitos sin datos de origen completos");
@@ -215,6 +238,8 @@ function thesisValues(row,records,local){
   entry:historicalReview?null:l?null:r?r.priceFor15:s?.buyPrice15??null,
   target:historicalReview?null:l?null:r?r.baseTarget:s?.scenarios.base.target??null,
   extraordinary:historicalReview?null:r?.extraordinaryCagr??null,
+  extraordinaryLabel:historicalReview?null:extraordinaryStates.get(r?.extraordinaryStatus),
+  extraordinaryNote:historicalReview?null:r?.extraordinaryNote,
   classification:r?.classification||(l?"Archivo local":s?"Screening exploratorio":"Pendiente de investigación"),comment:r?.briefComment||null,nextEarnings:nextEarnings(r),
   earnings:r?.earningsRecord||null,report:r?.summary?"Sí":s?"Modelo exploratorio":null};
 }
@@ -314,6 +339,16 @@ function thesisDocumentList(ticker,files,standalone){
   esc(ticker)+'">'+tabs+'</div>'+panels+'</details>';
 }
 
+function extraordinaryCell(v){
+ const note=v.extraordinaryNote||"Sin sensibilidad documentada";
+ let content=percent(v.extraordinary);
+ if(num(v.extraordinary))content+='<small class="thesis-quote-date">Sensibilidad · '+money(v.record.extraordinaryTarget,v)+'</small>';
+ else if(v.extraordinaryLabel){
+  content=esc(v.extraordinaryLabel);
+  if(v.extraordinaryNote)content+='<small class="thesis-quote-date"><a href="./index.html?view=theses&amp;panel=method#epigrafe-9-10-1" target="_blank" rel="noopener noreferrer" aria-label="Éxito extraordinario de '+esc(v.ticker)+'. '+esc(note)+' Ver criterio en 9.10.1">'+(v.ticker==="HIMS"&&v.record.extraordinaryStatus==="not_modelled"?"Ver motivo":"Ver criterio")+'</a></small>';
+ }
+ return '<td class="number thesis-extraordinary" title="'+esc(note)+'">'+content+'</td>';
+}
 export function publicThesisTableRows(rows,records,local,selected,verifiedCloses=new Map(),officialDocuments=new Map(),{standaloneArchives=false}={}){
  return rows.map(row=>{
   const v=thesisValues(row,records,local);
@@ -325,7 +360,7 @@ export function publicThesisTableRows(rows,records,local,selected,verifiedCloses
    '<td class="thesis-issuer-cell">'+thesisIssuerIdentity(v)+'</td><td>'+esc(v.market||"N/D")+'</td><td class="number thesis-current-price"'+(q?.source?' title="'+esc(q.source)+'"':'')+'>'+close+'</td>'+
    '<td class="thesis-next-results" title="'+esc(v.record?.nextEarningsSource||"Sin fuente verificada")+'">'+(v.nextEarnings?'<time datetime="'+esc(v.nextEarnings)+'">'+esc(shortDate(v.nextEarnings))+'</time><small class="thesis-quote-date">'+(v.record?.nextEarningsStatus==="estimated"?"Estimada · no confirmada":"Confirmada")+'</small>':pendingEarnings)+(v.record?.nextEarningsReviewedDate?'<small class="thesis-quote-date">Revisión '+esc(shortDate(v.record.nextEarningsReviewedDate))+'</small>':'')+'</td>'+
    '<td class="number">'+valuationCell(v.bull,percent)+'</td><td class="number">'+valuationCell(v.bear,percent)+'</td><td class="number">'+valuationCell(v.base,percent)+'</td>'+
-   '<td class="number thesis-extraordinary" title="'+esc(v.record?.extraordinaryNote||"Sin sensibilidad documentada")+'">'+percent(v.extraordinary)+(num(v.extraordinary)?'<small class="thesis-quote-date">Sensibilidad · '+money(v.record.extraordinaryTarget,v)+'</small>':'')+'</td>'+
+   extraordinaryCell(v)+
    '<td class="number">'+valuationCell(v.entry,value=>money(value,v))+'</td><td class="number">'+valuationCell(v.target,value=>money(value,v)) +(v.ticker==="HIMS"&&standaloneArchives&&v.record?.referenceDate&&num(v.target)&&v.record.referencePrice>0?'<small class="thesis-quote-date">Ref. '+money(v.record.referencePrice,v)+' · '+esc(shortDate(v.record.referenceDate))+'</small><small class="thesis-quote-date">5 años exactos · '+percent(((v.target/v.record.referencePrice)**.2-1)*100)+'</small>':"")+'</td>'+
    '<td class="thesis-classification">'+esc(v.classification)+'</td><td class="thesis-brief-comment">'+esc(v.comment||"Sin comentario")+'</td>'+
    '<td><span class="thesis-earnings" title="'+esc(v.earnings||"N/D")+'">'+esc(v.earnings||"N/D")+'</span></td>'+
@@ -357,9 +392,9 @@ export function publicThesisDetail(r,l){
   '<p class="small-note">Esta vista es un extracto de la tesis original. El informe ejecutivo completo, con sus gráficas y anexos, todavía no está incorporado a esta web. CAGR, hipótesis y precios conservan sus fechas históricas; no hay actualización bursátil en tiempo real.</p></article>';
 }
 export function publicThesisCsv(rows,records,local,verifiedCloses=new Map()){
- return [["ticker","empresa","mercado","precio_registrado","fecha_precio","divisa","precio_referencia_estudio","bull_2031_cagr","bear_2031_cagr","central_2031_cagr","precio_15pct","objetivo_central_2031","estado","fecha_estudio","resultados_registrados","clasificacion","comentario_breve","ultimo_cierre_verificado","fecha_cierre_verificado","divisa_cierre","proximos_resultados_fecha","cagr_exito_extraordinario","objetivo_exito_extraordinario","revision_precio","revision_resultados","estado_fecha_resultados","tipo_observacion_precio"],
+ return [["ticker","empresa","mercado","precio_registrado","fecha_precio","divisa","precio_referencia_estudio","bull_2031_cagr","bear_2031_cagr","central_2031_cagr","precio_15pct","objetivo_central_2031","estado","fecha_estudio","resultados_registrados","clasificacion","comentario_breve","ultimo_cierre_verificado","fecha_cierre_verificado","divisa_cierre","proximos_resultados_fecha","cagr_exito_extraordinario","objetivo_exito_extraordinario","revision_precio","revision_resultados","estado_fecha_resultados","tipo_observacion_precio","estado_exito_extraordinario","motivo_exito_extraordinario"],
   ...rows.map(row=>{const v=thesisValues(row,records,local),q=observedPrice(v,verifiedCloses);
-   return [v.ticker,v.company,v.market,v.price??"N/D",v.priceDate||"N/D",v.currency||"N/D",v.reference??"N/D",v.bull??"N/D",v.bear??"N/D",v.base??"N/D",v.entry??"N/D",v.target??"N/D",v.status,v.date||"N/D",v.earnings||"N/D",v.classification,v.comment||"N/D",q?.close??"N/D",q?.session||"N/D",q?.currency||"N/D",v.nextEarnings||"N/D",v.extraordinary??"N/D",v.historicalReview?"N/D":v.record?.extraordinaryTarget??"N/D",q?.reviewed||"N/D",v.record?.nextEarningsReviewedDate||"N/D",v.nextEarnings?(v.record?.nextEarningsStatus||"confirmed"):"N/D",q?.kind||"N/D"];
+   return [v.ticker,v.company,v.market,v.price??"N/D",v.priceDate||"N/D",v.currency||"N/D",v.reference??"N/D",v.bull??"N/D",v.bear??"N/D",v.base??"N/D",v.entry??"N/D",v.target??"N/D",v.status,v.date||"N/D",v.earnings||"N/D",v.classification,v.comment||"N/D",q?.close??"N/D",q?.session||"N/D",q?.currency||"N/D",v.nextEarnings||"N/D",v.extraordinary??"N/D",v.historicalReview?"N/D":v.record?.extraordinaryTarget??"N/D",q?.reviewed||"N/D",v.record?.nextEarningsReviewedDate||"N/D",v.nextEarnings?(v.record?.nextEarningsStatus||"confirmed"):"N/D",q?.kind||"N/D",num(v.extraordinary)?"Sensibilidad":v.extraordinaryLabel||"N/D",v.extraordinaryNote||"N/D"];
   })];
 }
 

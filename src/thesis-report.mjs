@@ -4,8 +4,8 @@ import {renderCashReview,archive94,notice94,reviseRecord94,series94} from "./the
 export {valuationExample,reviseRecord94};
 export const mountThesisMethod=root=>mountThesisAlgorithm(root,THESIS_IMPACT);
 import {renderThesisLatex} from "./thesis-latex.mjs?v=8409af78cfed";
-import {nativeValuationLink,renderThesisDocumentArchive,valuationHorizonYears,isValuationUnderReview} from "./public-theses.mjs?v=d6bbe15731e0";
-import {renderCanonicalSource,renderExplanatoryCharts,renderFocusList} from "./thesis-insights.mjs?v=84bcce0fcb26";
+import {nativeValuationLink,renderThesisDocumentArchive,valuationHorizonYears,isValuationUnderReview} from "./public-theses.mjs?v=3db918e4db2a";
+import {renderCanonicalSource,renderExplanatoryCharts,renderFocusList} from "./thesis-insights.mjs?v=71d97f7519b9";
 import {renderFinancialSankey} from "./financial-sankey.mjs?v=8703c77268d8";
 /* IDEA LAB / MIDAS — one editorial renderer for every public investment thesis.
    Immutable source: data/public-theses.json. Canonical prose is only shown when
@@ -2177,7 +2177,7 @@ export const THESIS_IMPACT = Object.freeze({
  "9.7":["Escenarios Bear, Base y Bull","Control","Escenarios","Compara los tres escenarios financiados y despeja las condiciones que exige cumplir el plan comunicado."],
  "9.8":["Precios objetivos y CAGR","Cálculo","Precio y CAGR","Pasa del valor del negocio al accionista y anualiza respecto al precio observado."],
  "9.9":["Margen de seguridad y precios de entrada","Cálculo","Entrada","Trae el precio de salida al presente con la rentabilidad exigida. Separa el descuento adicional."],
- "9.10":["Análisis de sensibilidad","Control","Sensibilidad","Cambia una variable cada vez y después combina tensiones coherentes para localizar el punto de ruptura."],
+ "9.10":["Análisis de sensibilidad","Control","Sensibilidad","Cambia una variable cada vez y combina tensiones para localizar el punto de ruptura. Evalúa por separado qué permitiría superar el caso alcista y qué lo impediría."],
  "9.11":["Alfa histórico y rentabilidad relativa","Control","Referencia relativa","Compara con el índice en igual plazo y moneda. La rentabilidad pasada no se suma al objetivo."],
  "9.12":["Fuentes de alfa potencial","Decisión","Expectativas","Identifica qué presupone el precio y qué evidencia justificaría una visión diferente."],
  "10.1":["Datos de partida y fuentes","Control","Origen","Vincula cada dato con documento, fecha, unidad y localizador verificable."],
@@ -2285,6 +2285,16 @@ function mapControls(){
 }
 
 
+// Editorial subpoint of 9.10. The approved editions keep their original exhibit catalogue.
+function extraordinaryFramework(){
+ return '<ul class="framework-deliverables"><li id="epigrafe-9-10-1" data-method-subpoint="9.10.1. Éxito extraordinario">'+
+  '<strong>9.10.1. Éxito extraordinario</strong>'+
+  '<small>¿Qué tendría que conseguir la empresa para superar el escenario alcista? Identifica una mejora medible, la evidencia a favor y en contra, el plazo y la señal que descartaría el caso. Compárala con el plan de la directiva.</small>'+
+  '<small><b>Del negocio a la acción.</b> Recalcula ventas, márgenes, reinversión, caja, financiación, deuda y acciones diluidas. Justifica el múltiplo y aísla su efecto. Calcula el precio y el CAGR con las mismas fechas y moneda que el resto. Mantén esta sensibilidad fuera de la valoración central y del precio de entrada.</small>'+
+  '<small><b>Cuándo mostrar una cifra.</b> Las nuevas tesis y revisiones deben incluir esta ficha. <a href="#method-g03-07" data-method-relation="create">G03.07</a> construye el caso, <a href="#method-g04-04" data-method-relation="complete">G04.04</a> intenta refutarlo y <a href="#method-g05-03" data-method-relation="review">G05.03</a> coteja la hoja, la web, el PDF y la tabla. Si falta evidencia, financiación o validación, indica el motivo y qué dato permitiría resolverlo.</small>'+
+  '<small><b>Por qué HIMS figura sin estimar en la edición 9.4.5.</b> El <a href="./reports/HIMS/index.html#sub-9-8">plan de la directiva y el escenario alcista</a> ya tienen cálculos propios. La <a href="./reports/HIMS/index.html#table-sensitivity_grid">matriz de sensibilidad</a> cambia el flujo y el múltiplo con la deuda y las acciones previas. Antes de dar un CAGR adicional hay que estimar cuántos abonados más podría captar y retener HIMS, cuánto costaría atenderlos y qué financiación y dilución exigiría crecer a ese ritmo.</small>'+
+  '</li></ul>';
+}
 export function renderThesisFramework(){
  const f=THESIS_FRAMEWORK;
  const list=(kind,s,sub)=>f[kind].filter(row=>row[1]===s&&row[3]===sub).map(row=>{
@@ -2299,7 +2309,7 @@ export function renderThesisFramework(){
   const number=(i+1)+"."+(j+1);
   const [title,type,variable,effect]=THESIS_IMPACT[number]??[];
   if(title!==sub)throw Error("Falta revisar el mapa de valoración del epígrafe "+number);
-  return '<li id="epigrafe-'+number.replace(".","-")+'" data-impact-type="'+h(type)+'" data-framework-subsection="'+h(s)+'-'+(j+1)+'"><span class="framework-subtitle">'+(i+1)+'.'+(j+1)+'. '+h(sub)+'</span><span class="framework-impact"><b>'+h(type)+' · '+h(variable)+'</b>'+h(effect)+'</span>'+(number==="9.4"?'<ol class="framework-market-outline">'+MARKET_94_OUTLINE.map((name,k)=>'<li id="epigrafe-9-4-'+(k+1)+'" data-market94-epigraph>9.4.'+(k+1)+'. '+h(name)+'</li>').join("")+'</ol>':'')+(items?'<ul class="framework-deliverables">'+items+'</ul>':'')+'</li>';
+  return '<li id="epigrafe-'+number.replace(".","-")+'" data-impact-type="'+h(type)+'" data-framework-subsection="'+h(s)+'-'+(j+1)+'"><span class="framework-subtitle">'+(i+1)+'.'+(j+1)+'. '+h(sub)+'</span><span class="framework-impact"><b>'+h(type)+' · '+h(variable)+'</b>'+h(effect)+'</span>'+(number==="9.4"?'<ol class="framework-market-outline">'+MARKET_94_OUTLINE.map((name,k)=>'<li id="epigrafe-9-4-'+(k+1)+'" data-market94-epigraph>9.4.'+(k+1)+'. '+h(name)+'</li>').join("")+'</ol>':'')+(number==="9.10"?extraordinaryFramework():"")+(items?'<ul class="framework-deliverables">'+items+'</ul>':'')+'</li>';
  }).join("")+'</ol></li>').join("")+'</ol>'+
  '<p class="midas-method-status"><strong>Ediciones evaluadas</strong> · HIMS aplica 2026-12-14.2. Si la ejecución histórica es favorable, la Base parte de los objetivos vigentes de cada horizonte. Cada diferencia debe explicarse con evidencia, también si es favorable. ADBE, MSFT, META, PLTR, CAT, SYM y NAUT conservan la revisión de valoración 2026-12-13.2 y sus reservas.</p>'+
  '<p class="midas-method-status">Las cifras, columnas y gráficos deben tener fuentes, fechas y unidades verificables. Un dato no publicado se declara N/D y se explica; una entrega ausente no se certifica sin excepción autorizada. Migración: primero HIMS; después, las demás tesis. Historial de actualizaciones al final de la conclusión.</p></section>';

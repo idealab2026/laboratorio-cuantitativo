@@ -61,6 +61,10 @@ Aplicar en cada tesis nueva o revisión autorizada. Mantener el resto de edicion
 
 Mantener desde la creación de cada ficha los trece capítulos y 99 epígrafes visibles, con lagunas explícitas. No confundir la estructura de lectura con la aprobación del análisis. Aplicar las siete subdivisiones editoriales de 9.4 y su dictamen de divergencia conforme al estándar. Conservar evidencia, cifras y enlaces al reorganizar; ninguna modificación visual cambia una valoración ni el alcance de sus dictámenes. HIMS es el piloto del nuevo orden; las demás valoraciones y entregables permanecen intactos.
 
+## Éxito extraordinario en 9.10.1
+
+En toda tesis nueva o revisión, completar la ficha H3 de la plantilla dentro de 9.10. G03.07 estudia la vía para superar Bull, G04.04 la refuta y G05.03 concilia el caso o el motivo de ausencia con la tabla de tesis. No inferir el CAGR a partir del plan, de Bull o del máximo mecánico de una matriz. Mantener intactos el caso central, la entrada y el alcance de las aprobaciones anteriores.
+
 ## Identidad de las tesis
 
 En toda tesis nueva o revisada, abrir el PDF con una portada ejecutiva de una página, incluir el logotipo de IDEA LAB en la cabecera, cuatro marcas de agua diagonales de @IdeaLabES y el usuario junto a la numeración en el pie de cada página, incluida la portada, y firmar cada gráfica y panel en web y PDF. Verificar el identificador con la identidad institucional vigente antes de cambiarlo. Mantener el cuerpo aprobado y su numeración de epígrafes. Activar la nueva edición por emisor, verificar sus localizadores y exigir la revisión independiente de G05 antes de sustituir el enlace privado. HIMS estrena esta presentación. Las ediciones históricas de los demás emisores esperan su propia revisión.

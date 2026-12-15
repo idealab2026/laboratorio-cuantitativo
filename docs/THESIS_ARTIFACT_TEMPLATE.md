@@ -229,6 +229,22 @@ Conservar datos sin redondear, fechas efectivas y ajustes en el registro numéri
 
 No asignar probabilidades de escenarios sin metodología validada. Una excepción sobre pares o historia insuficiente debe indicar alcance, motivo, alternativa y dictamen independiente; no omitir el puente económico.
 
+### H3. Éxito extraordinario · 9.10.1
+
+Completar en cada nueva tesis o revisión. Una sensibilidad sigue separada de Bear, Base, Bull y del plan de la dirección.
+
+| Comprobación | Registro de la tesis |
+|---|---|
+| Diferencia frente al alcista y al plan | Variable, umbral, año, capacidad, fuente fechada y señal que refutaría la mejora |
+| Mecanismo operativo | Volumen, precio, ingresos, márgenes y coste de servir la demanda adicional |
+| Financiación y valor por acción | Reinversión, caja mínima, fondos, deuda, derechos, acciones diluidas y múltiplo justificado |
+| Contraprueba | Retirar la mejora, mantener el múltiplo y limitar la financiación por separado. Registrar resultados y límites |
+| Resultado por fechas | Referencia, divisa, fechas, años efectivos de 9.8, precio sin redondear, CAGR y nota. Sin ponderación |
+| Si falta una cifra | Motivo concreto y evidencia que permitiría revisarlo |
+| G05 | Celdas en la hoja nativa, web y página PDF, fila y CSV, dictamen y versión |
+
+En el catálogo, una sensibilidad validada lleva juntos `extraordinaryTarget`, `extraordinaryCagr` y `extraordinaryNote`. Si no hay cifra publicable, usar `extraordinaryNote` y `extraordinaryStatus` con `not_modelled` (sin estimar), `pending_review` (sin validar) o `not_applicable` (no aplica). Omitir ambos campos numéricos. No publicar un cero, copiar el Bull ni tomar el extremo de una cuadrícula como sustituto.
+
 ## I. Omisiones y cambios
 
 | issue_id | Hallazgo | Evidencia | Materialidad / motivo | Acción | Puerta afectada | Estado |

@@ -171,10 +171,16 @@ Este índice agrupa obligaciones ya definidas en la puerta y en las reglas trans
 | G03.04 | Financiación, continuidad y derechos | Proyectar liquidez, vencimientos, restricciones, nueva deuda y emisiones por fecha; conciliar SBC, recompras, convertibles, dilución y derechos sin doble conteo. |
 | G03.05 | Historia de mercado y divergencia | Construir series y gráficos de ventas LTM, precio, múltiplos y caja de 9.4 con fechas y denominadores homogéneos; medir divergencia y dispersión sin anticipar información. |
 | G03.06 | Método económico y múltiplo de salida | Seleccionar la ruta económica con evidencia previa al resultado; justificar comparables, anclas, ajustes, reinversión y duración. Adaptar el método al sector. |
-| G03.07 | Escenarios y efecto de la dirección | Construir Bear, Base y Bull operativos, financiables o con estrés explícito; calcular direction_effect y direction_path mediante contrafactual controlado. |
+| G03.07 | Escenarios y efecto de la dirección | Construir Bear, Base y Bull operativos, financiables o con estrés explícito. Calcular direction_effect y direction_path con un contrafactual controlado. En 9.10.1, distinguir el éxito extraordinario del Bull y del plan, y documentar sus condiciones o el motivo para dejarlo sin cifra. |
 | G03.08 | Contraste independiente de valoración | Aplicar DCF u otro contraste adecuado; conciliar fechas, flujos, caja, deuda y derechos, manteniendo visibles discrepancias materiales. |
 | G03.09 | Precio por acción, CAGR y entrada | Conciliar EV/equity y derechos; calcular precio objetivo, retorno por fechas, lectura a cinco años y entrada al 15 %; distinguir dividendos cuando correspondan. |
 | G03.10 | Trazabilidad y revisión cuantitativa independiente | Publicar datos, hipótesis, fórmulas, cálculos intermedios y unidades de todas las cifras; reproducirlos y registrar el dictamen independiente. |
+
+#### 9.10.1. Éxito extraordinario
+
+En cada alta o revisión, G03.07 estudia por separado cómo podría la empresa superar el escenario alcista. Definir primero el mecanismo económico, su escala, la evidencia y el plazo. Contrastar límites de mercado, capacidad, competencia y coste de adquisición o prestación. Recalcular la reinversión, los flujos y los derechos del accionista antes del precio. Un plan de la dirección, un máximo de la matriz de sensibilidad o una prima arbitraria sobre Bull no acreditan el caso.
+
+G04.04 busca evidencia contraria, retira la mejora decisiva y prueba la falta de capital. G05.03 reproduce precio y CAGR con la misma referencia y horizonte que 9.8, comprueba los datos sin redondear y coteja el motivo o el resultado en todas las salidas. Se registra una conclusión explícita incluso cuando el caso carece de base. Las cinco puertas y la independencia del revisor se mantienen. El nuevo requisito no amplía el alcance de dictámenes históricos.
 
 ### G04 · Revisión adversarial y omisiones
 
@@ -193,7 +199,7 @@ Este índice agrupa obligaciones ya definidas en la puerta y en las reglas trans
 | G04.01 | Omisiones y evidencia contraria | Buscar riesgos, catalizadores, productos, contratos, competidores y directivos omitidos; contrastar afirmaciones históricas, fuentes y reservas. |
 | G04.02 | Coherencia de datos y cálculos | Comprobar períodos, monedas, unidades, derechos, doble conteo y puente EV/equity; reproducir identidades económicas y cifras materiales. |
 | G04.03 | Hipótesis, mercado y múltiplos | Refutar crecimiento, márgenes, comparables, divergencias, duración y selección de múltiplos; detectar sesgos retrospectivos y supuestos orientados al precio. |
-| G04.04 | Estrés operativo y financiero | Perturbar ingresos, costes, margen y tasa en ambos sentidos; probar continuidad, liquidez, financiación y recuperación de derechos. |
+| G04.04 | Estrés operativo y financiero | Perturbar ingresos, costes, margen y tasa en ambos sentidos. Probar continuidad, liquidez, financiación y derechos. En 9.10.1, retirar la mejora decisiva, contrastar sus límites y repetir el cálculo sin financiación adicional. |
 | G04.05 | Pruebas de límites y elegibilidad | Probar datos ausentes, denominadores o flujos nulos y negativos, pérdida de financiación y cambios independientes del contraste; bloquear salidas sin continuidad. |
 | G04.06 | Reproducción en motor y hoja nativa | Repetir pruebas en ambos, restaurar inputs y fórmulas y verificar que se reproduce el resultado inicial; contrastar dirección y valoración. |
 | G04.07 | Resolución de hallazgos | Clasificar material pendiente, limitación explícita, no material justificado o cubierto; corregir y volver a comprobar omisiones críticas. |
@@ -213,7 +219,7 @@ Este índice agrupa obligaciones ya definidas en la puerta y en las reglas trans
 |---|---|---|
 | G05.01 | Estructura y cobertura de la tesis | Comprobar los trece capítulos, 99 subepígrafes, tablas, gráficas y localizadores exactos mediante framework_coverage; verificar contenido sustantivo. |
 | G05.02 | Trazabilidad de cifras y referencias | Auditar todas las apariciones numéricas, incluidos destacados y gráficas, frente a datos, hipótesis, fórmulas, fuentes y registro reproducible público. |
-| G05.03 | Modelo nativo y paridad de resultados | Verificar recálculo y restauración en Google Sheets; comparar motor, official_exit, price_reconciliation, fechas, unidades y derechos con la ficha y los informes. |
+| G05.03 | Modelo nativo y paridad de resultados | Verificar recálculo y restauración en Google Sheets. Comparar motor, official_exit, price_reconciliation, fechas, unidades y derechos con la ficha y los informes. Conciliar 9.10.1 con la tabla y el CSV, incluido el motivo si falta una cifra. |
 | G05.04 | Edición, identidad y legibilidad | Revisar portada, identidad institucional, tablas, fórmulas, escalas, cortes, advertencias, enlaces y lectura completa de web y PDF. |
 | G05.05 | Privacidad y archivo de entregas | Comprobar la cuenta propietaria institucional, formato nativo, permisos, denegación anónima y enlaces privados correctos; conservar versiones anteriores. |
 | G05.06 | Dictamen independiente y autorización | Identificar versión exacta, reservas y aprobación de puertas secuenciales; publicar solo tras autorización aplicable. No convertir revisión editorial en aprobación analítica. |
