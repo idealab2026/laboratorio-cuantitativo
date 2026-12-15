@@ -1,0 +1,872 @@
+{
+  "cutoff": "2026-12-10",
+  "units": "MUSD excepto precio USD, acciones M, ratios decimales. Cierre bursátil común 09/12/2026; último período financiero publicado diferente por emisor.",
+  "sourceIds": [
+    "P4",
+    "PFIG",
+    "PDOC",
+    "PCRM",
+    "FIG25",
+    "FIGQ3",
+    "FIGQ325",
+    "DOC26",
+    "DOCQ325",
+    "CRM26",
+    "CRMQ3",
+    "CRMQ325",
+    "ERP26",
+    "RF10",
+    "G10"
+  ],
+  "inputs": [
+    {
+      "ticker": "ADBE",
+      "ttmEnd": "2026-11-27",
+      "price": 208.1,
+      "shares": 384.09,
+      "shareDate": "2026-11-27 proxy; 413×(1−7%)",
+      "priorCapital": {
+        "equity": 11623,
+        "debt": 6210,
+        "cash": 5431,
+        "sti": 1164
+      },
+      "capital": {
+        "equity": 12161,
+        "debt": 6092,
+        "cash": 4726,
+        "sti": 1221
+      },
+      "fy": {
+        "revenue": 26642,
+        "ebit": 9428,
+        "ni": 7293,
+        "cfo": 10448,
+        "capex": 230,
+        "da": 810,
+        "sbc": 2102
+      },
+      "refs": [
+        "E26",
+        "F5",
+        "F6",
+        "R26",
+        "MODEL",
+        "P4"
+      ],
+      "note": "FY2026 es TTM. Spot aproximado, no acciones exactas de diciembre. D&A incluye acreción."
+    },
+    {
+      "ticker": "FIG",
+      "ttmEnd": "2026-09-30",
+      "price": 17.06,
+      "shareClasses": {
+        "A": 457.738092,
+        "B": 77.896256,
+        "C": 0
+      },
+      "shares": 535.634348,
+      "shareDate": "2026-10-30",
+      "priorCapital": {
+        "equity": 1388.52,
+        "debt": 0,
+        "cash": 340.485,
+        "sti": 1237.048
+      },
+      "capital": {
+        "equity": 1543.782,
+        "debt": 0,
+        "cash": 508.034,
+        "sti": 1212.244
+      },
+      "q4": {
+        "revenue": 303.776,
+        "ebit": -195.502,
+        "ni": -226.557,
+        "cfo": 39.886,
+        "capex": 1.434,
+        "da": 6.049,
+        "sbc": 218.294
+      },
+      "nineMonths": {
+        "revenue": 1094.937,
+        "ebit": -373.852,
+        "ni": -335.901,
+        "cfo": 206.606,
+        "capex": 23.279,
+        "da": 15.776,
+        "sbc": 475.138
+      },
+      "refs": [
+        "FIG25",
+        "FIGQ3",
+        "FIGQ325",
+        "CP2",
+        "PFIG"
+      ],
+      "note": "Capitalización incluye A+B al precio A como proxy económico; C=0. No añadir opciones/RSU no emitidas. CapEx incluye software interno capitalizado. Digital assets, caja restringida e inversiones no corrientes excluidos; no deuda financiera separada en balance."
+    },
+    {
+      "ticker": "DOCU",
+      "ttmEnd": "2026-10-31",
+      "price": 84.32,
+      "shares": 185.272124,
+      "shareDate": "2026-11-30",
+      "priorCapital": {
+        "equity": 1981.521,
+        "debt": 0,
+        "cash": 583.291,
+        "sti": 256.58
+      },
+      "capital": {
+        "equity": 1672.974,
+        "debt": 0,
+        "cash": 517.484,
+        "sti": 256.456
+      },
+      "fyPrior": {
+        "revenue": 3219.5,
+        "ebit": 298.579,
+        "ni": 309.085,
+        "cfo": 1165.007,
+        "capex": 106.445,
+        "da": 116.081,
+        "sbc": 622.321
+      },
+      "priorNineMonths": {
+        "revenue": 2382.64,
+        "ebit": 210.837,
+        "ni": 218.782,
+        "cfo": 787.786,
+        "capex": 79.423,
+        "da": 89.648,
+        "sbc": 466.776
+      },
+      "nineMonths": {
+        "revenue": 2602.887,
+        "ebit": 368.471,
+        "ni": 266.53,
+        "cfo": 1037.803,
+        "capex": 121.911,
+        "da": 101.257,
+        "sbc": 439.658
+      },
+      "refs": [
+        "DOC26",
+        "CP7",
+        "CP4",
+        "DOCQ325",
+        "PDOC"
+      ],
+      "note": "Q4 FY26 = FY26−9M FY26. Inversiones no corrientes 197,874 MUSD excluidas del EV convencional para homogeneidad. No deuda financiera separada."
+    },
+    {
+      "ticker": "CRM",
+      "ttmEnd": "2026-10-31",
+      "price": 174.77,
+      "shares": 796,
+      "shareDate": "2026-11-27 (redondeado)",
+      "priorCapital": {
+        "equity": 60021,
+        "debt": 8438,
+        "cash": 8978,
+        "sti": 2345
+      },
+      "capital": {
+        "equity": 40963,
+        "debt": 39295,
+        "cash": 6624,
+        "sti": 702
+      },
+      "q4": {
+        "revenue": 11201,
+        "ebit": 1869,
+        "ni": 1943,
+        "cfo": 5464,
+        "capex": 141,
+        "da": 1120,
+        "sbc": 1083
+      },
+      "nineMonths": {
+        "revenue": 34108,
+        "ebit": 7335,
+        "ni": 7667,
+        "cfo": 9604,
+        "capex": 484,
+        "da": 2876,
+        "sbc": 2753
+      },
+      "refs": [
+        "CRM26",
+        "CRMQ3",
+        "CRMQ325",
+        "CP8",
+        "PCRM"
+      ],
+      "note": "D&A del cash flow incluye depreciación/amortización/deterioro de ROU, por ello no se compara EBITDA. SBC cash-flow addback; cifras de GAAP/non-GAAP reconciliation pueden diferir. Inversiones estratégicas no corrientes 12.226 MUSD excluidas. Deuda contable y excluye operating leases."
+    }
+  ],
+  "peers": [
+    {
+      "ticker": "ADBE",
+      "ttmEnd": "2026-11-27",
+      "price": 208.1,
+      "shares": 384.09,
+      "shareDate": "2026-11-27 proxy; 413×(1−7%)",
+      "q4": null,
+      "ttm": {
+        "revenue": 26642,
+        "ebit": 9428,
+        "ni": 7293,
+        "cfo": 10448,
+        "capex": 230,
+        "da": 810,
+        "sbc": 2102
+      },
+      "marketCap": 79929.12899999999,
+      "netDebt": 145,
+      "ev": 80074.12899999999,
+      "fcf": 10218,
+      "fcfLessSbc": 8116,
+      "nopat": 7353.84,
+      "priorCapital": 11238,
+      "endCapital": 12306,
+      "avgCapital": 11772,
+      "roic": 0.6246890927624873,
+      "ebitMargin": 0.35387733653629605,
+      "sbcMargin": 0.07889798063208468,
+      "fcfMargin": 0.3835297650326552,
+      "fcfLessSbcMargin": 0.30463178440057054,
+      "evSales": 3.0055599804819453,
+      "evEbit": 8.493225392448025,
+      "equityNI": 10.959705059646234,
+      "equityFcf": 7.822384908984144,
+      "equityFcfLessSbc": 9.84834019221291,
+      "evFcfCashHybrid": 7.836575552945781,
+      "refs": [
+        "E26",
+        "F5",
+        "F6",
+        "R26",
+        "MODEL",
+        "P4"
+      ],
+      "note": "FY2026 es TTM. Spot aproximado, no acciones exactas de diciembre. D&A incluye acreción."
+    },
+    {
+      "ticker": "FIG",
+      "ttmEnd": "2026-09-30",
+      "price": 17.06,
+      "shares": 535.634348,
+      "shareDate": "2026-10-30",
+      "q4": {
+        "revenue": 303.776,
+        "ebit": -195.502,
+        "ni": -226.557,
+        "cfo": 39.886,
+        "capex": 1.434,
+        "da": 6.049,
+        "sbc": 218.294
+      },
+      "ttm": {
+        "revenue": 1398.713,
+        "ebit": -569.354,
+        "ni": -562.458,
+        "cfo": 246.492,
+        "capex": 24.713,
+        "da": 21.825,
+        "sbc": 693.432
+      },
+      "marketCap": 9137.92197688,
+      "netDebt": -1720.2779999999998,
+      "ev": 7417.643976879999,
+      "fcf": 221.779,
+      "fcfLessSbc": -471.653,
+      "nopat": -444.09612000000004,
+      "priorCapital": -189.01300000000015,
+      "endCapital": -176.49599999999987,
+      "avgCapital": -182.7545,
+      "roic": null,
+      "ebitMargin": -0.4070556289960843,
+      "sbcMargin": 0.49576432048604685,
+      "fcfMargin": 0.15855933275804257,
+      "fcfLessSbcMargin": -0.3372049877280043,
+      "evSales": 5.303192275241597,
+      "evEbit": null,
+      "equityNI": null,
+      "equityFcf": 41.20282793627891,
+      "equityFcfLessSbc": null,
+      "evFcfCashHybrid": 33.446106154685516,
+      "refs": [
+        "FIG25",
+        "FIGQ3",
+        "FIGQ325",
+        "CP2",
+        "PFIG"
+      ],
+      "note": "Capitalización incluye A+B al precio A como proxy económico; C=0. No añadir opciones/RSU no emitidas. CapEx incluye software interno capitalizado. Digital assets, caja restringida e inversiones no corrientes excluidos; no deuda financiera separada en balance."
+    },
+    {
+      "ticker": "DOCU",
+      "ttmEnd": "2026-10-31",
+      "price": 84.32,
+      "shares": 185.272124,
+      "shareDate": "2026-11-30",
+      "q4": {
+        "revenue": 836.8600000000001,
+        "ebit": 87.74200000000002,
+        "ni": 90.30299999999997,
+        "cfo": 377.2210000000001,
+        "capex": 27.02199999999999,
+        "da": 26.433000000000007,
+        "sbc": 155.54500000000002
+      },
+      "ttm": {
+        "revenue": 3439.7470000000003,
+        "ebit": 456.213,
+        "ni": 356.83299999999997,
+        "cfo": 1415.0240000000003,
+        "capex": 148.933,
+        "da": 127.69000000000001,
+        "sbc": 595.203
+      },
+      "marketCap": 15622.145495679997,
+      "netDebt": -773.94,
+      "ev": 14848.205495679997,
+      "fcf": 1266.0910000000003,
+      "fcfLessSbc": 670.8880000000004,
+      "nopat": 355.84614000000005,
+      "priorCapital": 1141.65,
+      "endCapital": 899.0339999999998,
+      "avgCapital": 1020.3419999999999,
+      "roic": 0.34875183026867473,
+      "ebitMargin": 0.13262981259958945,
+      "sbcMargin": 0.17303685416398354,
+      "fcfMargin": 0.3680767800655107,
+      "fcfLessSbcMargin": 0.19503992590152716,
+      "evSales": 4.31665628189515,
+      "evEbit": 32.54665144500485,
+      "equityNI": 43.77999090801579,
+      "equityFcf": 12.33888045620733,
+      "equityFcfLessSbc": 23.285772730589887,
+      "evFcfCashHybrid": 11.727597380978139,
+      "refs": [
+        "DOC26",
+        "CP7",
+        "CP4",
+        "DOCQ325",
+        "PDOC"
+      ],
+      "note": "Q4 FY26 = FY26−9M FY26. Inversiones no corrientes 197,874 MUSD excluidas del EV convencional para homogeneidad. No deuda financiera separada."
+    },
+    {
+      "ticker": "CRM",
+      "ttmEnd": "2026-10-31",
+      "price": 174.77,
+      "shares": 796,
+      "shareDate": "2026-11-27 (redondeado)",
+      "q4": {
+        "revenue": 11201,
+        "ebit": 1869,
+        "ni": 1943,
+        "cfo": 5464,
+        "capex": 141,
+        "da": 1120,
+        "sbc": 1083
+      },
+      "ttm": {
+        "revenue": 45309,
+        "ebit": 9204,
+        "ni": 9610,
+        "cfo": 15068,
+        "capex": 625,
+        "da": 3996,
+        "sbc": 3836
+      },
+      "marketCap": 139116.92,
+      "netDebt": 31969,
+      "ev": 171085.92,
+      "fcf": 14443,
+      "fcfLessSbc": 10607,
+      "nopat": 7179.12,
+      "priorCapital": 57136,
+      "endCapital": 72932,
+      "avgCapital": 65034,
+      "roic": 0.11039025740381954,
+      "ebitMargin": 0.20313844931470568,
+      "sbcMargin": 0.0846630912180803,
+      "fcfMargin": 0.31876669094440396,
+      "fcfLessSbcMargin": 0.2341035997263237,
+      "evSales": 3.775980930940873,
+      "evEbit": 18.588213820078227,
+      "equityNI": 14.47626638917794,
+      "equityFcf": 9.632134598075194,
+      "equityFcfLessSbc": 13.115576506080892,
+      "evFcfCashHybrid": 11.845594405594406,
+      "refs": [
+        "CRM26",
+        "CRMQ3",
+        "CRMQ325",
+        "CP8",
+        "PCRM"
+      ],
+      "note": "D&A del cash flow incluye depreciación/amortización/deterioro de ROU, por ello no se compara EBITDA. SBC cash-flow addback; cifras de GAAP/non-GAAP reconciliation pueden diferir. Inversiones estratégicas no corrientes 12.226 MUSD excluidas. Deuda contable y excluye operating leases."
+    }
+  ],
+  "capmInputs": {
+    "beta": 1.3858653492210584,
+    "rf": 0.0496,
+    "erp": 0.0462,
+    "rfCrossCheck": 0.0501,
+    "rfDate": "2026-12-01",
+    "crossCheckDate": "2026-12-08",
+    "betaWindow": "2021-12 through 2026-11, 60 months",
+    "equity": 79929.12899999999,
+    "debt": 6092,
+    "tax": 0.22,
+    "couponHistorical": 0.039788617886178865,
+    "marginalDebtStress": 0.06,
+    "flows": [
+      7592,
+      7624.778020000001,
+      7811.671973199998,
+      8043.741376303002,
+      8281.873839456039
+    ],
+    "initialExcess": 1643.5,
+    "debtAtPar": 6150,
+    "shares": 384.09,
+    "g": 0.02,
+    "price": 208.1
+  },
+  "capm": {
+    "ke": 0.1136269791340129,
+    "weightE": 0.9291801901367744,
+    "weightD": 0.07081980986322556,
+    "baseWacc": 0.10777783951207678,
+    "stressWacc": 0.10889430517800835,
+    "base": {
+      "wacc": 0.10777783951207678,
+      "g": 0.02,
+      "pv": 29118.61034752424,
+      "pvTv": 57687.342090306025,
+      "ev": 86805.95243783027,
+      "terminalShare": 0.6645551424785211,
+      "price": 214.2712708944005
+    },
+    "stress": {
+      "wacc": 0.10889430517800835,
+      "g": 0.02,
+      "pv": 29035.446261670775,
+      "pvTv": 56676.63753678353,
+      "ev": 85712.0837984543,
+      "terminalShare": 0.6612444246490903,
+      "price": 211.42332213401627
+    },
+    "existing": {
+      "wacc": 0.1,
+      "g": 0.02,
+      "pv": 29708.68804638365,
+      "pvTv": 65565.4987880016,
+      "ev": 95274.18683438524,
+      "terminalShare": 0.6881769445272081,
+      "price": 236.31879724644028
+    },
+    "reverseWacc": 0.11023360352833905,
+    "grid": [
+      {
+        "wacc": 0.09,
+        "g": 0,
+        "pv": 30495.843704459538,
+        "pvTv": 59807.2193958407,
+        "ev": 90303.06310030023,
+        "terminalShare": 0.6622944708908978,
+        "price": 223.37619594444072
+      },
+      {
+        "wacc": 0.09,
+        "g": 0.01,
+        "pv": 30495.843704459538,
+        "pvTv": 67955.95303852399,
+        "ev": 98451.79674298353,
+        "terminalShare": 0.6902459405177599,
+        "price": 244.59188404536314
+      },
+      {
+        "wacc": 0.09,
+        "g": 0.02,
+        "pv": 30495.843704459538,
+        "pvTv": 78432.89629340252,
+        "ev": 108928.73999786205,
+        "terminalShare": 0.7200385894020432,
+        "price": 271.8691973179777
+      },
+      {
+        "wacc": 0.09,
+        "g": 0.03,
+        "pv": 30495.843704459538,
+        "pvTv": 92402.1539665739,
+        "ev": 122897.99767103343,
+        "terminalShare": 0.7518605324548158,
+        "price": 308.23894834813046
+      },
+      {
+        "wacc": 0.1,
+        "g": 0,
+        "pv": 29708.68804638365,
+        "pvTv": 51423.920618040465,
+        "ev": 81132.60866442411,
+        "terminalShare": 0.6338255538009019,
+        "price": 199.5004000740038
+      },
+      {
+        "wacc": 0.1,
+        "g": 0.01,
+        "pv": 29708.68804638365,
+        "pvTv": 57709.06647135652,
+        "ev": 87417.75451774016,
+        "terminalShare": 0.6601526976953556,
+        "price": 215.8641321506422
+      },
+      {
+        "wacc": 0.1,
+        "g": 0.02,
+        "pv": 29708.68804638365,
+        "pvTv": 65565.4987880016,
+        "ev": 95274.18683438524,
+        "terminalShare": 0.6881769445272081,
+        "price": 236.31879724644028
+      },
+      {
+        "wacc": 0.1,
+        "g": 0.03,
+        "pv": 29708.68804638365,
+        "pvTv": 75666.62605225955,
+        "ev": 105375.3140986432,
+        "terminalShare": 0.7180678577283011,
+        "price": 262.61765236960923
+      },
+      {
+        "wacc": 0.11,
+        "g": 0,
+        "pv": 28953.45837095299,
+        "pvTv": 44680.80935307836,
+        "ev": 73634.26772403135,
+        "terminalShare": 0.6067936944865724,
+        "price": 179.97804609344516
+      },
+      {
+        "wacc": 0.11,
+        "g": 0.01,
+        "pv": 28953.45837095299,
+        "pvTv": 49640.379191270054,
+        "ev": 78593.83756222305,
+        "terminalShare": 0.6316065067056889,
+        "price": 192.89056617517525
+      },
+      {
+        "wacc": 0.11,
+        "g": 0.02,
+        "pv": 28953.45837095299,
+        "pvTv": 55702.07566017102,
+        "ev": 84655.53403112401,
+        "terminalShare": 0.6579850484398562,
+        "price": 208.6725351639564
+      },
+      {
+        "wacc": 0.11,
+        "g": 0.03,
+        "pv": 28953.45837095299,
+        "pvTv": 63279.19624629722,
+        "ev": 92232.65461725021,
+        "terminalShare": 0.6860823480457664,
+        "price": 228.3999963999329
+      },
+      {
+        "wacc": 0.12,
+        "g": 0,
+        "pv": 28228.492291556566,
+        "pvTv": 39161.31360150552,
+        "ev": 67389.80589306209,
+        "terminalShare": 0.5811162843182673,
+        "price": 163.72023716593011
+      },
+      {
+        "wacc": 0.12,
+        "g": 0.01,
+        "pv": 28228.492291556566,
+        "pvTv": 43148.647350022446,
+        "ev": 71377.13964157901,
+        "terminalShare": 0.6045163418805207,
+        "price": 174.1014856975683
+      },
+      {
+        "wacc": 0.12,
+        "g": 0.02,
+        "pv": 28228.492291556566,
+        "pvTv": 47933.44784824276,
+        "ev": 76161.94013979932,
+        "terminalShare": 0.6293622216064657,
+        "price": 186.55898393553417
+      },
+      {
+        "wacc": 0.12,
+        "g": 0.03,
+        "pv": 28228.492291556566,
+        "pvTv": 53781.537346067584,
+        "ev": 82010.02963762415,
+        "terminalShare": 0.6557921949755516,
+        "price": 201.78481511527025
+      },
+      {
+        "wacc": 0.13,
+        "g": 0,
+        "pv": 27532.23075906205,
+        "pvTv": 34577.45626968205,
+        "ev": 62109.6870287441,
+        "terminalShare": 0.5567159959070435,
+        "price": 149.97314959708427
+      },
+      {
+        "wacc": 0.13,
+        "g": 0.01,
+        "pv": 27532.23075906205,
+        "pvTv": 37833.500068410445,
+        "ev": 65365.73082747249,
+        "terminalShare": 0.5787971707723865,
+        "price": 158.45044345719103
+      },
+      {
+        "wacc": 0.13,
+        "g": 0.02,
+        "pv": 27532.23075906205,
+        "pvTv": 41681.551830544005,
+        "ev": 69213.78258960605,
+        "terminalShare": 0.602214620716357,
+        "price": 168.4690634736808
+      },
+      {
+        "wacc": 0.13,
+        "g": 0.03,
+        "pv": 27532.23075906205,
+        "pvTv": 46299.21394510426,
+        "ev": 73831.44470416631,
+        "terminalShare": 0.6270934305920686,
+        "price": 180.4914074934685
+      }
+    ]
+  },
+  "gov": {
+    "proxyDate": "2026-02-17",
+    "denominator": 407636918,
+    "institutions": [
+      {
+        "name": "Vanguard",
+        "shares": 41472249,
+        "reportedPercentage": 10.17,
+        "holdingDate": "2026-01-30",
+        "votingShares": 4225772,
+        "vote": "compartido"
+      },
+      {
+        "name": "BlackRock",
+        "shares": 37969080,
+        "reportedPercentage": 9.31,
+        "holdingDate": "2023-12-31",
+        "votingShares": 34333454,
+        "vote": "exclusivo"
+      }
+    ],
+    "insiders": [
+      {
+        "name": "Narayen",
+        "beneficial": 438975,
+        "rsu60": 8299
+      },
+      {
+        "name": "Chakravarthy",
+        "beneficial": 61788,
+        "rsu60": 3022
+      },
+      {
+        "name": "Durn",
+        "beneficial": 46553,
+        "rsu60": 4558
+      },
+      {
+        "name": "Wadhwani",
+        "beneficial": 43111,
+        "rsu60": 3022
+      },
+      {
+        "name": "Pentland",
+        "beneficial": 1652,
+        "rsu60": 1308
+      }
+    ],
+    "group": {
+      "people": 18,
+      "beneficial": 803767
+    },
+    "compensation": [
+      {
+        "name": "Narayen",
+        "role": "Chair/CEO FY25",
+        "salary": 1500000,
+        "nonEquity": 3120000,
+        "stock": 45376110,
+        "bonus": 0,
+        "other": 1177825,
+        "total": 51173935,
+        "stockFraction": 0.8867035532835221
+      },
+      {
+        "name": "Durn",
+        "role": "CFO FY25; posterior salida",
+        "salary": 900000,
+        "nonEquity": 936000,
+        "stock": 14443742,
+        "bonus": 0,
+        "other": 22284,
+        "total": 16302026,
+        "stockFraction": 0.8860090150757949
+      },
+      {
+        "name": "Chakravarthy",
+        "role": "President CXO FY25; CEO actual",
+        "salary": 800000,
+        "nonEquity": 1040000,
+        "stock": 15900898,
+        "bonus": 0,
+        "other": 49926,
+        "total": 17790824,
+        "stockFraction": 0.8937696196646091
+      },
+      {
+        "name": "Wadhwani",
+        "role": "President C&P FY25; posterior salida",
+        "salary": 800000,
+        "nonEquity": 1040000,
+        "stock": 15900898,
+        "bonus": 0,
+        "other": 45686,
+        "total": 17786584,
+        "stockFraction": 0.8939826781803634
+      },
+      {
+        "name": "Pentland",
+        "role": "CLO FY25",
+        "salary": 403846,
+        "nonEquity": 415714,
+        "stock": 12532771,
+        "bonus": 2000000,
+        "other": 236253,
+        "total": 15588584,
+        "stockFraction": 0.8039710983370908
+      }
+    ],
+    "figma": {
+      "stockPriceAwardShares": 14.5,
+      "serviceAwardShares": 14.5,
+      "targets": [
+        60,
+        70,
+        80,
+        90,
+        100,
+        110,
+        130
+      ],
+      "trancheFractions": [
+        0.15,
+        0.15,
+        0.15,
+        0.15,
+        0.145,
+        0.135,
+        0.12
+      ],
+      "achievedThrough2026Q3": 3,
+      "forfeitedJune2026": 930868,
+      "optionsA": 2348308,
+      "rsuA": 63893580,
+      "rsuB": 26581453,
+      "referenceOutstanding": 535634348,
+      "note": "Premios y derechos contingentes; no son acciones ya emitidas, ni targets de inversión. No sumar premios CEO al overhang total: pueden solaparse."
+    }
+  },
+  "governanceCalc": {
+    "insiders": [
+      {
+        "name": "Narayen",
+        "beneficial": 438975,
+        "rsu60": 8299,
+        "beneficialPct": 0.001076855514779657,
+        "issuedExcludingNearRSU": 430676,
+        "issuedExcludingNearRSUPct": 0.0010565186345560585
+      },
+      {
+        "name": "Chakravarthy",
+        "beneficial": 61788,
+        "rsu60": 3022,
+        "beneficialPct": 0.0001515749413563352,
+        "issuedExcludingNearRSU": 58766,
+        "issuedExcludingNearRSUPct": 0.00014416260501704607
+      },
+      {
+        "name": "Durn",
+        "beneficial": 46553,
+        "rsu60": 4558,
+        "beneficialPct": 0.00011420084250700731,
+        "issuedExcludingNearRSU": 41995,
+        "issuedExcludingNearRSUPct": 0.00010302060030784552
+      },
+      {
+        "name": "Wadhwani",
+        "beneficial": 43111,
+        "rsu60": 3022,
+        "beneficialPct": 0.00010575754672125602,
+        "issuedExcludingNearRSU": 40089,
+        "issuedExcludingNearRSUPct": 0.0000983448707165429
+      },
+      {
+        "name": "Pentland",
+        "beneficial": 1652,
+        "rsu60": 1308,
+        "beneficialPct": 0.000004052613063819977,
+        "issuedExcludingNearRSU": 344,
+        "issuedExcludingNearRSUPct": 8.438882368353104e-7
+      }
+    ],
+    "groupSimpleProxy": 0.0019717718501639737,
+    "figmaPotentialIssuance": 0.17329609526833406,
+    "figmaDilutionLimitNote": "Numerador 30/09, denominador 30/10: solo aproximación ilustrativa; no porcentaje SEC ni predicción de dilución."
+  },
+  "guidance": {
+    "priorGuideDate": "2025-12",
+    "low": 25900,
+    "high": 26100,
+    "actual": 26642,
+    "arrInitial": 0.102,
+    "arrActual": 0.095,
+    "semrushExcluded": true,
+    "deltaVsMid": 0.02469230769230779,
+    "deltaVsUpper": 0.020766283524904283,
+    "deltaArrPp": -0.6999999999999993
+  },
+  "definitions": {
+    "TTM": "Q4 anterior + 9M actual; DOCU Q4 = FY previo − 9M previo; ADBE FY26 observado.",
+    "EV": "price × last disclosed shares + carrying financial debt − cash − current marketable investments; not exact same-day cap. Excludes operating leases, noncurrent strategic investments and restricted cash.",
+    "ROIC": "EBIT × (1−0.22)/mean(equity+financial debt−cash−current securities at TTM start/end). N/M if average capital <=0. Uniform normalized tax is a convention, not effective tax. Includes goodwill, excludes capitalization of R&D; buybacks and M&A can distort.",
+    "cashRatios": "P/FCF=market cap/(CFO−cash CapEx); P/(FCF−SBC) diagnostic not distributable cash, not IDC or FCFF. EV/EBIT common ratio; EV/FCF cash only hybrid diagnostic, not terminal IDC calibration.",
+    "CAPM": "Ke=Rf+beta×ERP; WACC=E/(E+D)×Ke+D/(E+D)×Kd×(1−tax). Rf and ERP paired Dec 1; beta historical provisional; debt carrying as market proxy and coupon as historical cost not marginal. 6% marginal cost sensitivity analyst hypothesis. No probability.",
+    "DCF": "same existing FCFF economic flows; no change to forecast. g=2% fixed. Terminal value FCFF2031×(1+g)/(WACC−g); initial excess−principal; divide by spot proxy. Reverse WACC is model-implied, not observed required return.",
+    "compensation": "USD; stock awards grant-date ASC718 fair value, non-equity incentive and bonus distinct, not realized income. FY25 historical roles, not FY27 grants.",
+    "limitations": [
+      "No current-day spot share count for Adobe; competitor disclosure lags explicitly dated.",
+      "No assumption of same business or risk; FIG negative EBIT and capital, no valid EBIT or ROIC multiple.",
+      "Salesforce leveraged ASR changes debt, book equity and risk. CFO includes timing, interest and noncash addbacks; negative or high ratios not comparable to IDC.",
+      "No independent reviewer, sources of historical beta still pending separate audit."
+    ]
+  }
+}
