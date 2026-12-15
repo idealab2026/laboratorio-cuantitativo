@@ -1,12 +1,12 @@
 import {MARKET_94_OUTLINE} from "./thesis-reader.mjs?v=8d79895b5fd6";
 import {renderThesisLatex} from "./thesis-latex.mjs?v=8409af78cfed";
-import {LIVE_REFRESH_MS, readLiveAttempts, readOperationalClock, buildIndividualTimelineRows, renderLiveSession, sessionToday} from "./live-session.mjs?v=c2c431e87feb";
+import {LIVE_REFRESH_MS, readLiveAttempts, readOperationalClock, buildIndividualTimelineRows, renderLiveSession, sessionToday} from "./live-session.mjs?v=9bf7b3f4ba4e";
 import {reviseRecord94,fitTechnicalProse,renderThesisReport,verifyFullReports,verifyProvisionalReports,THESIS_FRAMEWORK,renderThesisFramework,mountThesisMethod,renderThesisDownloads,updateValuationSearch,valuationExample,renderValuationReadout} from "./thesis-report.mjs?v=3959f56ad913";
 import {verifyFinancialSankeys} from "./financial-sankey.mjs?v=8703c77268d8";
 import {verifyOriginalPaper} from "./original-paper.mjs?v=09d1682e1f33";
 import {algorithmIntroduction,algorithmTheory,paperLeaderboard,economicRecordFor} from "./algorithm-detail.mjs?v=bd00226de8e0";
 import {glossaryGroups,searchGlossary,verifyGlossary} from "./glossary.mjs";
-import {verifyOperationsAudit,renderOperationsAudit,installAuditChartInteraction,renderGlobalOperationsTable,buildSessionActionColumns,renderSessionTickerList,renderSessionSales,gsExitHistory} from "./operations-audit.mjs?v=52db0c4d28ee";
+import {verifyOperationsAudit,renderOperationsAudit,installAuditChartInteraction,renderGlobalOperationsTable,buildSessionActionColumns,renderSessionTickerList,renderSessionSales,gsExitHistory,gsHistoryTrack} from "./operations-audit.mjs?v=f5bd58a3a224";
 import {parseLocalPaperResults,parseLocalPaperCurves,summarizePrivatePaper} from "./private-paper.mjs?v=4baff08a2202";
 import {signalResearchSummary,methodCatalog} from "./paper-methods.mjs";
 import {parseLocalCagr2031} from "./private-theses.mjs";
@@ -2448,8 +2448,20 @@ function renderDailyExecutionTable(doc,status,roster){
    '«Sin programación» incluye archivos, propuestas y algoritmos no previstos ese día. Las fechas históricas se conservan tal como constan en sus diarios.</p>';
 }
 function monitoring(){
- const roster=state.fullRoster,audit=state.operationsAudit;
+ const roster=state.fullRoster;
+ let audit=state.operationsAudit;
  const selectedTab=["operations","daily"].includes(state.monitoringTab)?state.monitoringTab:"today";
+ let gsNotice="";
+ if(selectedTab==="operations"&&audit){
+  const tracks={...audit.tracks};
+  if(!state.gsQuantPaper||state.gsQuantError)gsNotice="El registro de GS Quant está pendiente de verificación.";
+  else for(const [id,book] of Object.entries(state.gsQuantPaper.books)){
+   const track=gsHistoryTrack(book,audit.asof);
+   if(track)tracks[id]=track;
+   else gsNotice+=" "+id+" sin conciliar. Sus operaciones quedan fuera de la tabla.";
+  }
+  audit={...audit,tracks};
+ }
  const optionsById=new Map((roster?.entries||[]).map(x=>[x.slot,{id:x.slot,name:originalStrategyName(x)}]));
  for(const [id,track] of Object.entries(audit?.tracks||{})){
   if(!optionsById.has(id))optionsById.set(id,{id,name:track.label||track.name||id});
@@ -2471,6 +2483,7 @@ function monitoring(){
     "No hay un libro de ejecuciones verificable para mostrar la tabla.")+'</p>';
  const operationPanel='<div id="monitoring-panel-operations" role="tabpanel"'+(selectedTab!=="operations"?' hidden':'')+'>'+
   '<p class="monitoring-explanation">Registro general de compras, ventas y conversiones documentadas, ordenado inicialmente por fecha de operación ascendente. Rentabilidad realizada por venta y divisa del diario original.</p>'+
+  (gsNotice?'<p role="status" class="audit-method-note">'+esc(gsNotice)+'</p>':'')+
   picker+'<div id="monitoring-trade-table">'+table+'</div></div>';
  const dailyPanel='<div id="monitoring-panel-daily" role="tabpanel"'+(selectedTab!=="daily"?' hidden':'')+'>'+
   renderDailyExecutionTable(state.executionHistory,state.executionHistoryStatus,roster)+'</div>';
@@ -2782,7 +2795,8 @@ async function loadGSQuantPaper(){
  finally{gsQuantRequest=null;}
  if(tradingRoomActive())paintTradingRoom();
  else if(liveSessionActive())paintLiveSession();
- else if(state.data&&(["full","competition"].includes(state.view)||(state.view==="algorithm"&&gsSlot(state.algorithmId))))render();
+ else if(state.data&&(["full","competition"].includes(state.view)||(state.view==="algorithm"&&gsSlot(state.algorithmId))||
+    (state.view==="monitoring"&&state.monitoringTab==="operations")))render();
  })();
  return gsQuantRequest;
 }

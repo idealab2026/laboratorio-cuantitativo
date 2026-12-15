@@ -1,5 +1,5 @@
 // Read-only audit UI. No unrecorded fills, reasons or quote history are invented.
-import {buildOperationLots,sortOperationLots,isModelledExit} from "./operation-lots.mjs?v=fde69c49d769";
+import {buildOperationLots,sortOperationLots,isModelledExit,longTradeQuantity} from "./operation-lots.mjs?v=b1851921e7ef";
 const esc=s=>String(s??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");
 const num=v=>typeof v==="number"&&Number.isFinite(v);
 const day=v=>typeof v==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v);
@@ -388,6 +388,72 @@ export function renderGlobalTradeLotsTable(tracks,algorithms,selected="",key="da
   without.map(a=>esc(a.id+" · "+a.name)).join(" · ")+'</p></details>':"";
  return renderLotTable(lots,key,descending,true)+coverage;
 }
+// The GS ledger is independent of the IL audit. Only include reconciled,
+// closed sessions through the same date, never pending weights or live quotes.
+export function gsHistoryTrack(book,through){
+ if(!day(through)||!day(book?.last_session)||!Array.isArray(book.history)||!Array.isArray(book.trades)||
+    book.trades.some(t=>!t)||book.history.some(h=>!h||!day(h.date))||
+    !Array.isArray(book.signals)||book.signals.some(s=>!s)||!book.positions||Object.values(book.positions).some(v=>!num(v)))return null;
+ const exits=gsExitHistory(book);
+ if(!exits)return null;
+ const reasons=new Map(exits.map(e=>[e.date+"|"+e.ticker,e.reason]));
+ const signals=new Map(book.signals.map(s=>[s.sha256,s.target_session]));
+ const grouped=new Map(),balances=new Map(),sessions=[],longSessions=[];
+ const digest=v=>typeof v==="string"&&/^[0-9a-f]{64}$/.test(v);
+ let previous="",executions=0;
+ for(const t of book.trades){
+  if(t.date<previous||!num(t.price)||t.price<=0||!num(t.fee)||t.fee<0)return null;
+  previous=t.date;
+  if(t.date>through||t.date>book.last_session)continue;
+  if(!grouped.has(t.date))grouped.set(t.date,[]);
+  grouped.get(t.date).push(t);
+ }
+ for(const {date,opening_execution:o} of book.history){
+  if(date>through)continue;
+  const trades=grouped.get(date)||[];
+  if(!trades.length&&!o?.fills)continue;
+  if(!o||o.fills!==trades.length||!num(o.fees)||Math.abs(o.fees-trades.reduce((sum,t)=>sum+t.fee,0))>1e-6||
+     !digest(o.signal_sha256)||signals.get(o.signal_sha256)!==date||
+     new Set(trades.map(t=>t.ticker)).size!==trades.length)return null;
+  const simulated=o.status==="simulated", receipt=book.forward_executions?.[date];
+  if(simulated?(date>="2026-12-04"||receipt):
+     (o.status!=="observed"||!digest(o.lock_sha256)||receipt?.lock_sha256!==o.lock_sha256||
+      receipt.signal_sha256!==o.signal_sha256||receipt.fills_count!==o.fills||
+      receipt.execution!=="forward_observed_paper"||!num(receipt.fees)||Math.abs(receipt.fees-o.fees)>1e-6||
+      !/^[0-9a-f]{40}$/.test(receipt.source_commit)))return null;
+  const actions=[],long=[];
+  for(const t of trades){
+   const quote=receipt?.quote_evidence?.[t.ticker];
+   if(t.signal_sha256!==o.signal_sha256||(simulated?
+     t.execution!=="next_open_ohlc_paper_not_observed":
+     t.execution!=="forward_observed_paper"||t.lock_sha256!==o.lock_sha256||
+     t.source_commit!==receipt.source_commit||t.recorded_at_utc!==receipt.observed_at_utc||
+     !quote||!num(quote.price)||quote.price<=0||quote.quote_at_utc!==t.quote_at_utc||
+     quote.observed_at_utc!==t.observed_at_utc||typeof t.quote_at_utc!=="string"||!t.quote_at_utc.startsWith(date+"T")||
+     !(Date.parse(t.quote_at_utc)<=Date.parse(t.observed_at_utc)&&
+       Date.parse(t.observed_at_utc)<=Date.parse(t.recorded_at_utc))))return null;
+   const {ticker,shares,price,fee}=t,side=shares>0?"buy":"sell",quantity=Math.abs(shares);
+   const before=balances.get(ticker)||0,longQuantity=longTradeQuantity(before,shares);
+   balances.set(ticker,before+shares);
+   const short=longQuantity<1e-7;
+   const reason=reasons.get(date+"|"+ticker)||(short?
+    (side==="sell"?"Apertura o aumento de una posición corta.":"Reducción de una posición corta."):
+    "Ajuste de la cartera al peso previsto.");
+   const action={side,ticker,price,quantity,fee,reason,longQuantity,gsSimulated:simulated,
+    price_basis:simulated?"historical_simulation":"book_fill"};
+   actions.push(action);
+   if(!short)long.push({...action,quantity:longQuantity,fee:fee*longQuantity/quantity});
+  }
+  sessions.push({date,actions});
+  longSessions.push({date,actions:long});
+  executions+=actions.length;
+  grouped.delete(date);
+ }
+ if(grouped.size)return null;
+ return {name:book.name,currency:"USD",sessions,gsLongBook:{sessions:longSessions},
+  coverage:{executions}};
+}
+
 // Flat historical register: one row per documented action, not one row
 // per buy lot. Keep the existing individual lot view unchanged. Match each
 // realized sale to its allocated FIFO receipts in the same algorithm only.
@@ -404,20 +470,21 @@ export function globalOperationRows(tracks,algorithms,selected="",key="date",des
    const k=receiptKey(session.date,action.ticker,action.price);
    sales.set(k,(sales.get(k)||0)+1);
   }
-  for(const lot of buildOperationLots(track))for(const sale of lot.sales){
+  for(const lot of buildOperationLots(track.gsLongBook||track))for(const sale of lot.sales){
    const k=receiptKey(sale.date,lot.ticker,sale.price);
    if(!receipts.has(k))receipts.set(k,[]);
    receipts.get(k).push(sale);
   }
   for(const session of track.sessions)for(const action of session.actions||[]){
    if(!["buy","sell","corporate_action"].includes(action.side))continue;
-   const modelled=isModelledExit(action);
+   const modelled=isModelledExit(action)||action.gsSimulated===true;
    const price=num(action.price)?action.price:null,quantity=num(action.quantity)?action.quantity:null,fee=num(action.fee)?action.fee:null;
    let realizedReturnPct=null,pnl=null,cost=null,feeComplete=false;
-   if(action.side==="sell"&&!modelled&&quantity>0&&price>0){
+   const closed=track.gsLongBook?action.longQuantity:quantity;
+   if(action.side==="sell"&&!modelled&&closed>(track.gsLongBook?1e-7:0)&&price>0){
     const k=receiptKey(session.date,action.ticker,action.price),parts=receipts.get(k)||[];
     const matched=parts.reduce((n,p)=>n+(num(p.quantity)?p.quantity:0),0);
-    if(sales.get(k)===1&&parts.length&&Math.abs(matched-quantity)<=Math.max(1e-6,quantity*1e-8)&&
+    if(sales.get(k)===1&&parts.length&&Math.abs(matched-closed)<=Math.max(1e-6,closed*1e-8)&&
       parts.every(p=>!p.modelled&&num(p.cost)&&p.cost>0&&num(p.pnl)&&num(p.quantity))){
      cost=parts.reduce((n,p)=>n+p.cost,0);pnl=parts.reduce((n,p)=>n+p.pnl,0);
      realizedReturnPct=100*pnl/cost;feeComplete=parts.every(p=>p.feeComplete);
@@ -427,6 +494,7 @@ export function globalOperationRows(tracks,algorithms,selected="",key="date",des
     price,quantity,fee,amount:price!==null&&quantity!==null?price*quantity:null,
     currency:track.currency,modelled,realizedReturnPct,pnl,cost,feeComplete,
     reason:action.reason||"",priceBasis:action.price_basis||"not_recorded",
+    ...(track.gsLongBook?{gs:true,shortSale:action.side==="sell"&&closed<=1e-7}:{}),
     successor:action.successor_ticker||null,sequence:result.length});
   }
  }
@@ -456,14 +524,14 @@ export function renderGlobalOperationsTable(tracks,algorithms,selected="",key="d
   const cc=r.currency||"",side=r.action==="buy"?"Compra":r.action==="sell"?"Venta":"Conversión";
   const [label,cls]=status(r);
   const title=num(r.realizedReturnPct)?"FIFO · coste "+numeric(r.cost,cc)+" · P/L "+signed(r.pnl,cc)+(r.feeComplete?" · comisiones incluidas":" · comisiones no completas"):"Coste o venta no conciliable";
-  const realized=r.action==="sell"?'<strong class="session-flat-return '+tone(r.realizedReturnPct)+'" title="'+esc(title)+'">'+signed(r.realizedReturnPct,"%")+(num(r.realizedReturnPct)&&!r.feeComplete?"*":"")+'</strong>':"—";
-  const provenance=[r.modelled?"Venta OHLC simulada; no es fill observado":r.action==="corporate_action"?"Conversión societaria; no es una compraventa":"Diario paper",r.priceBasis,r.reason,r.successor?"Sucesora: "+r.successor:""].filter(Boolean).join(" · ");
+  const realized=r.action==="sell"&&!r.shortSale?'<strong class="session-flat-return '+tone(r.realizedReturnPct)+'" title="'+esc(title)+'">'+signed(r.realizedReturnPct,"%")+(num(r.realizedReturnPct)&&!r.feeComplete?"*":"")+'</strong>':"—";
+  const provenance=[r.gs?(r.modelled?"Apertura simulada con datos históricos":"Rebalanceo con cotización observada"):r.modelled?"Venta OHLC simulada; no es fill observado":r.action==="corporate_action"?"Conversión societaria; no es una compraventa":"Diario paper",r.gs?"":r.priceBasis,r.reason,r.successor?"Sucesora: "+r.successor:""].filter(Boolean).join(" · ");
   return '<tr data-history-operation="'+esc(r.action)+'"><td><a class="session-flat-identity" title="'+esc(r.algorithm+" · "+r.algorithmName)+'" href="./index.html?view=algorithm&amp;algorithm='+esc(r.algorithm)+'"><strong>'+esc(r.algorithm)+'</strong> <small>'+esc(r.algorithmName===r.algorithm?"":r.algorithmName)+'</small></a></td>'+
    '<td>'+esc(r.date)+'</td><td class="session-flat-record '+esc(r.action)+'">'+esc(side)+'</td><td class="session-flat-realized">'+realized+'</td>'+
    '<td class="session-flat-ticker">'+esc(r.ticker)+'</td><td><span class="session-flat-status '+cls+'">'+label+'</span></td>'+
    '<td class="session-flat-number">'+(r.action==="corporate_action"?"—":numeric(r.quantity,"",6))+'</td><td class="session-flat-number">'+(r.action==="corporate_action"?"—":numeric(r.price,cc,4))+'</td>'+
    '<td class="session-flat-number">'+(r.action==="corporate_action"?"—":numeric(r.amount,cc))+'</td><td class="session-flat-number">'+(r.action==="corporate_action"?"—":numeric(r.fee,cc))+'</td>'+
-   '<td class="session-flat-number session-flat-return '+tone(r.pnl)+'">'+(r.action==="sell"?signed(r.pnl,cc):"—")+'</td><td class="session-flat-detail" title="'+esc(provenance)+'">'+esc(provenance)+'</td></tr>';
+   '<td class="session-flat-number session-flat-return '+tone(r.pnl)+'">'+(r.action==="sell"&&!r.shortSale?signed(r.pnl,cc):"—")+'</td><td class="session-flat-detail" title="'+esc(provenance)+'">'+esc(provenance)+'</td></tr>';
  }).join("");
  return '<p class="history-register-meta">'+rows.length+' registros · '+covered.size+' algoritmos con registros'+(missing?' · '+missing:"")+'</p>'+
   '<div class="session-flat-scroll"><table class="session-flat-table historical-flat-table" aria-label="Histórico de operaciones"><thead><tr>'+cols+'</tr></thead><tbody>'+data+'</tbody></table></div>'+

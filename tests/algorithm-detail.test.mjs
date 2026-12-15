@@ -1775,3 +1775,47 @@ test("GS individual detail remains available without the retired terminal",async
  assert.doesNotMatch(html,/data-action="trading-mode"|Terminal de análisis/);
  assert.match(ctx.fiche("GS-02"),/Diario GS Quant no disponible/);
 });
+
+test("The historical register includes signed GS transactions once, separate from pending weights",async()=>{
+ const {gsHistoryTrack,globalOperationRows,renderGlobalOperationsTable}=await import("../src/operations-audit.mjs");
+ const gs=JSON.parse(readFileSync(new URL("../data/gs-quant-paper.json",import.meta.url),"utf8"));
+ const day="2026-12-14",tracks={},algorithms=[];
+ for(const [id,book] of Object.entries(gs.books)){
+  const track=gsHistoryTrack(book,day);
+  assert.ok(track,id);
+  assert.equal(track.coverage.executions,book.trades.filter(t=>t.date<=day).length);
+  tracks[id]=track;
+  algorithms.push({id,name:book.name});
+ }
+ const rows=globalOperationRows(tracks,algorithms);
+ const monday=rows.filter(r=>r.date===day);
+ assert.equal(monday.length,56);
+ assert.equal(monday.filter(r=>r.action==="sell").length,26);
+ assert.ok(monday.every(r=>!r.modelled&&r.quantity>0&&r.price>0&&r.fee>=0));
+ assert.ok(rows.every(r=>r.date<=day));
+ assert.ok(rows.filter(r=>r.date==="2026-11-27").every(r=>r.modelled));
+ const shorts=monday.filter(r=>r.shortSale);
+ assert.ok(shorts.length>0&&shorts.every(r=>r.realizedReturnPct===null&&r.pnl===null));
+ const html=renderGlobalOperationsTable(tracks,algorithms,"GS-04");
+ assert.match(html,/Apertura simulada con datos históricos/);
+ assert.match(html,/Rebalanceo con cotización observada/);
+ assert.doesNotMatch(html,/GS-02/);
+});
+
+test("An inconsistent GS receipt cannot produce a verified historical row",async()=>{
+ const {gsHistoryTrack}=await import("../src/operations-audit.mjs");
+ const gs=JSON.parse(readFileSync(new URL("../data/gs-quant-paper.json",import.meta.url),"utf8"));
+ const day="2026-12-14";
+ for(const change of [
+  b=>b.forward_executions[day].fills_count++,
+  b=>b.forward_executions[day].quote_evidence={},
+  b=>b.trades.find(t=>t.date===day).lock_sha256="b".repeat(64),
+  b=>b.trades.find(t=>t.date===day).price=null,
+  b=>b.positions.WRONG=3,
+  b=>b.history.find(h=>h.date===day).opening_execution.status="cancelled"
+ ]){
+  const copy=structuredClone(gs.books["GS-01"]);
+  change(copy);
+  assert.equal(gsHistoryTrack(copy,day),null);
+ }
+});
