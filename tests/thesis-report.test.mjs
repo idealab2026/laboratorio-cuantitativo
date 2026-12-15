@@ -621,7 +621,7 @@ test("HIMS exposes 277 inventory records and the newly grouped source variants",
  assert.throws(()=>verifyOfficialThesisDocuments(invalid,allowed,theses.official_document_types));
 });
 
-test("Official source schema accepts five native formats and binds TXT, CSV and extracted PDF variants to their source",async()=>{
+test("Official source schema accepts native formats and binds TXT, CSV and extracted PDF variants to their source",async()=>{
  const {verifyOfficialThesisDocuments,renderThesisDocumentArchive}=await import("../src/public-theses.mjs");
  const id=n=>"source_"+String(n).padStart(24,"0");
  const records=[
@@ -649,10 +649,10 @@ test("Official source schema rejects incompatible variants, unsafe IDs and dupli
  const {verifyOfficialThesisDocuments}=await import("../src/public-theses.mjs");
  const id=n=>"source_"+String(n).padStart(24,"0");
  const check=files=>verifyOfficialThesisDocuments({as_of:"2026-12-07",records:{HIMS:files}},new Set(["HIMS"]));
- for(const [key,format] of [["pdf_drive_id","html"],["txt_drive_id","html"],["csv_drive_id","json"]]){
+ for(const [key,format] of [["pdf_drive_id","html"],["txt_drive_id","html"],["csv_drive_id","json"],["zip_drive_id","html"]]){
   const source={title:"Official source",drive_id:id(1),format,[key]:id(2)};
   assert.doesNotThrow(()=>check([source]),key);
-  for(const wrong of [undefined,"pdf","html","txt","json","csv"].filter(f=>f!==format)){
+  for(const wrong of [undefined,"pdf","html","txt","json","csv","zip"].filter(f=>f!==format)){
    const invalid={...source};if(wrong===undefined)delete invalid.format;else invalid.format=wrong;
    assert.throws(()=>check([invalid]),key+" on "+wrong);
   }
