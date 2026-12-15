@@ -130,6 +130,16 @@ def freeze_recovered_close_signals(path, session, buys, sells, stop_pct=None,
     return updated
 
 
+def signal_download_end(session, *, now=None):
+    """Include the eligible close even when its receipt arrives before UTC midnight."""
+    today = (now or datetime.now(timezone.utc)).astimezone(timezone.utc).date()
+    day = datetime.strptime(session, "%Y-%m-%d").date()
+    if day > today:
+        raise ValueError("Signal session cannot be in the future")
+    # The daily provider excludes the end date. Preserve the scheduled window.
+    return max(today, day + timedelta(days=1)).isoformat()
+
+
 def automatic_plan(path, *, root=ROOT, now=None):
     if not Path(path).is_file():
         raise ValueError("Canonical diary missing; refusing to restart")

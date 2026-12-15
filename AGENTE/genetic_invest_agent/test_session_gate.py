@@ -4,11 +4,20 @@ import unittest
 from pathlib import Path
 from unittest.mock import Mock, patch
 from datetime import datetime, timezone
-from session_gate import session_due, automatic_plan, ensure_signal_window, resume_outage
+from session_gate import signal_download_end, session_due, automatic_plan, ensure_signal_window, resume_outage
 from forward_portfolio import _new_state
 
 
 class SessionGateTests(unittest.TestCase):
+    def test_signal_scan_includes_eligible_close_on_both_sides_of_utc_midnight(self):
+        day = "2026-12-11"
+        for clock in (datetime(2026, 12, 11, 23, 8, tzinfo=timezone.utc),
+                      datetime(2026, 12, 12, 0, 7, tzinfo=timezone.utc)):
+            self.assertEqual(signal_download_end(day, now=clock), "2026-12-12")
+        self.assertEqual(signal_download_end(day, now=datetime(2026, 12, 13, tzinfo=timezone.utc)), "2026-12-13")
+        with self.assertRaises(ValueError):
+            signal_download_end("2026-12-14", now=clock)
+
     def test_existing_session_skips_even_after_open(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "diary.json"

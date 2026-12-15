@@ -5,6 +5,7 @@ import unittest
 from datetime import datetime, timezone
 from pathlib import Path
 
+from market_data.health import inspect_source, verified_capture_parent
 from market_data.publish_health import summarize, refresh_observed
 from market_data.revisions import append_missing
 from market_data.snapshot import make_snapshot, write_immutable
@@ -90,12 +91,54 @@ class PipelineHealthTests(unittest.TestCase):
                 self.assertIn("inputs.common_capture && 'main' || github.ref", target)
             self.assertIn("uses: ./.github/workflows/" + name + ".yml", workflow)
 
+    def test_completed_run_requires_the_matching_timely_verified_capture(self):
+        day = "2026-10-27"
+        now = datetime(2026, 10, 27, 23, 10, tzinfo=timezone.utc)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "snapshots"
+            row = {"date": day, "open": 100., "high": 102., "low": 99., "close": 101., "volume": 1.}
+            write_immutable(root, make_snapshot(day, [f"S{i:03d}" for i in range(503)],
+                            {"SPY": row}, captured_at_utc=day + "T23:00:00Z"))
+            path = root.parent / "source_health.json"
+            receipt = dict(inspect_source(root, day, now=now), run_id="42", trigger_event="workflow_dispatch")
+            path.write_text(json.dumps(receipt))
+            self.assertTrue(verified_capture_parent(root, "42", now=now))
+            self.assertFalse(verified_capture_parent(root, "41", now=now))
+            self.assertFalse(verified_capture_parent(root, "42", now=datetime(2026, 10, 28, 14, tzinfo=timezone.utc)))
+            self.assertFalse(verified_capture_parent(root, "42", now=datetime(2026, 10, 28, 23, tzinfo=timezone.utc)))
+            path.write_text(json.dumps(dict(receipt, trigger_event="push_mark_only_recovery")))
+            self.assertFalse(verified_capture_parent(root, "42", now=now))
+            for invalid in ({"view_sha256": "wrong"}, {"status": "snapshot_absent"}):
+                path.write_text(json.dumps(dict(receipt, **invalid)))
+                with self.assertRaisesRegex(ValueError, "published market view"):
+                    verified_capture_parent(root, "42", now=now)
+
+    def test_independent_consumers_gate_the_writer_on_the_parent_receipt(self):
+        root = Path(__file__).resolve().parents[2] / ".github/workflows"
+        for name in ("genetic_sp500", "multi_agent_paper"):
+            text = (root / f"{name}.yml").read_text()
+            self.assertIn("workflows: [MIDAS common XNYS OHLC capture]", text)
+            self.assertIn("github.event.workflow_run.head_repository.full_name == github.repository", text)
+            self.assertIn("github.event.workflow_run.head_branch == 'main'", text)
+            self.assertIn('python market_data/health.py --completed-run "$PARENT_RUN_ID"', text)
+            self.assertIn("steps.parent_capture.outputs.verified == 'true'", text)
+        pages = (root / "pages.yml").read_text()
+        self.assertIn("github.event.workflow_run.name == 'MIDAS original SP500 genetic agent' && "
+                      "github.event.workflow_run.event == 'workflow_run' && "
+                      "github.event.workflow_run.conclusion == 'success'", pages)
+        genetic = (root / "genetic_sp500.yml").read_text()
+        self.assertIn("vars.GENETIC_PUBLIC_ACTIVE == 'true'", genetic)
+        self.assertIn("steps.parent_capture.outputs.verified == 'true' || inputs.mode == 'trade'", genetic)
+        debate = (root / "multi_agent_paper.yml").read_text()
+        self.assertIn("vars.MIDAS_YAHOO_RIGHTS_CONFIRMED == 'true'", debate)
+        self.assertIn("if: steps.source.outcome == 'success'\n        run: python multi_agent/run.py --daily", debate)
+
     def test_contract_ci_covers_all_coordinated_workflow_changes(self):
         root = Path(__file__).resolve().parents[2]
         ci = (root / ".github/workflows/market_data_contract_ci.yml").read_text()
         self.assertIn("pull_request:", ci)
         self.assertIn("python -m unittest discover -s market_data/tests -v", ci)
-        for name in ["market_data_xnys", "classic_sp500", "buy_the_dip_strategy", "capital_cycle", "weekly_ml_daily", "timesfm_daily", "timesfm_one_day", "tfg_ahp_forward_daily", "gs_quant_paper", "public-market"]:
+        for name in ["market_data_xnys", "classic_sp500", "buy_the_dip_strategy", "capital_cycle", "weekly_ml_daily", "timesfm_daily", "timesfm_one_day", "tfg_ahp_forward_daily", "gs_quant_paper", "genetic_sp500", "multi_agent_paper", "public-market"]:
             self.assertIn(".github/workflows/" + name + ".yml", ci)
         for directory in ["market_data", "classic_sp500", "buy_the_dip_strategy", "capital_cycle", "weekly_ml", "timesfm_strategy", "strategy_comparison"]:
             self.assertIn(directory + "/**", ci)
@@ -110,6 +153,7 @@ class PipelineHealthTests(unittest.TestCase):
         for marker in json.loads(markers):
             self.assertIn(marker, run_name)
         for filename, job in [("tfg_ahp_forward_daily", "ahp-forward"),
+                              ("genetic_sp500", "genetic"), ("multi_agent_paper", "validate"),
                               ("gs_quant_paper", "cohort"), ("public-market", "validate")]:
             target = (root / (".github/workflows/" + filename + ".yml")).read_text()
             condition = re.search(r"\n  " + job + r":\n    if: >-\n(.*?)    runs-on:", target, re.S)

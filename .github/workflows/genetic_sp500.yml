@@ -1,6 +1,10 @@
 name: MIDAS original SP500 genetic agent
 
 on:
+  workflow_run:
+    workflows: [MIDAS common XNYS OHLC capture]
+    types: [completed]
+    branches: [main]
   schedule:
     # UTC date has advanced beyond the completed New York session (including Friday).
     - cron: '7 0 * * 2-6'
@@ -36,9 +40,15 @@ jobs:
   genetic:
     if: >-
       github.repository == 'idealab2026/laboratorio-cuantitativo' &&
+      (github.event_name != 'workflow_run' ||
+       (github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.head_repository.full_name == github.repository &&
+        github.event.workflow_run.head_branch == 'main' &&
+        contains(fromJSON('["schedule","workflow_dispatch","workflow_run"]'), github.event.workflow_run.event) &&
+        !contains(fromJSON('["MIDAS XNYS preflight","MIDAS XNYS source-only recovery"]'), github.event.workflow_run.display_title))) &&
       (github.event_name == 'pull_request' ||
        (github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' ||
-        (github.event_name == 'schedule' && vars.GENETIC_PUBLIC_ACTIVE == 'true'))))
+        ((github.event_name == 'schedule' || github.event_name == 'workflow_run') && vars.GENETIC_PUBLIC_ACTIVE == 'true'))))
     runs-on: ${{ fromJSON(github.repository == 'idealab2026/laboratorio-cuantitativo' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && github.event_name != 'pull_request_target' && vars.MIDAS_EXECUTION_RUNNER == 'mac' && '["self-hosted","macOS","midas"]' || '["ubuntu-latest"]') }}
     timeout-minutes: 120
     permissions:
@@ -89,9 +99,15 @@ jobs:
             echo '::error::Writer handover has not been authorized; run verify/training_check instead'
             exit 1
           fi
+      - name: Require this capture's published receipt and verified XNYS view
+        id: parent_capture
+        if: github.event_name == 'workflow_run'
+        env:
+          PARENT_RUN_ID: ${{ github.event.workflow_run.id }}
+        run: python market_data/health.py --completed-run "$PARENT_RUN_ID" >> "$GITHUB_OUTPUT"
       - name: Check accounting and training runway
         id: session
-        if: github.event_name == 'schedule' || inputs.mode == 'trade'
+        if: github.event_name == 'schedule' || steps.parent_capture.outputs.verified == 'true' || inputs.mode == 'trade'
         run: python AGENTE/genetic_invest_agent/session_gate.py --automatic-plan
       - name: Run original genetic campaign
         id: campaign
@@ -156,7 +172,7 @@ jobs:
           exit 1
       - name: Publish simulated equity through institutional Git
         # Retrying publication never reruns a completed session.
-        if: github.event_name == 'schedule' || inputs.mode == 'publish_only' || inputs.mode == 'trade' || inputs.mode == 'resume'
+        if: github.event_name == 'schedule' || steps.parent_capture.outputs.verified == 'true' || inputs.mode == 'publish_only' || inputs.mode == 'trade' || inputs.mode == 'resume'
         run: python AGENTE/genetic_invest_agent/publish_snapshot.py
       - name: Disclose training or publication failure after accounting recovery
         if: steps.recover.outcome == 'success' && (steps.campaign.outcome == 'failure' || steps.commit.outcome == 'failure')
