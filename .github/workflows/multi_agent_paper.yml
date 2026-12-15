@@ -1,5 +1,9 @@
 name: MIDAS Debate Alpha deterministic paper (zero external inference cost)
 on:
+  workflow_run:
+    workflows: [MIDAS common XNYS OHLC capture]
+    types: [completed]
+    branches: [main]
   pull_request:
     paths:
       - 'multi_agent/**'
@@ -21,6 +25,13 @@ concurrency:
   cancel-in-progress: false
 jobs:
   validate:
+    if: >-
+      github.event_name != 'workflow_run' ||
+       (github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.head_repository.full_name == github.repository &&
+        github.event.workflow_run.head_branch == 'main' &&
+        contains(fromJSON('["schedule","workflow_dispatch","workflow_run"]'), github.event.workflow_run.event) &&
+        !contains(fromJSON('["MIDAS XNYS preflight","MIDAS XNYS source-only recovery"]'), github.event.workflow_run.display_title))
     runs-on: ${{ fromJSON(github.repository == 'idealab2026/laboratorio-cuantitativo' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && github.event_name != 'pull_request_target' && vars.MIDAS_EXECUTION_RUNNER == 'mac' && '["self-hosted","macOS","midas"]' || '["ubuntu-latest"]') }}
     timeout-minutes: 8
     steps:
@@ -47,7 +58,8 @@ jobs:
     needs: validate
     if: >-
       github.ref == 'refs/heads/main' &&
-      (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'push') &&
+      github.repository == 'idealab2026/laboratorio-cuantitativo' &&
+      (github.event_name == 'workflow_run' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'push') &&
       vars.MIDAS_YAHOO_RIGHTS_CONFIRMED == 'true'
     concurrency:
       group: midas-clock-production
@@ -76,13 +88,25 @@ jobs:
           printf 'VIRTUAL_ENV=%s\n' "$MIDAS_JOB_VENV" >> "$GITHUB_ENV"
       - name: Install existing calendar dependencies (no LLM service)
         run: python -m pip install -r timesfm_strategy/requirements-daily.txt
+      - name: Require this capture's published receipt and verified XNYS view
+        id: parent_capture
+        if: github.event_name == 'workflow_run'
+        env:
+          PARENT_RUN_ID: ${{ github.event.workflow_run.id }}
+        run: python market_data/health.py --completed-run "$PARENT_RUN_ID" >> "$GITHUB_OUTPUT"
       - name: Verify exact closed market session and common snapshot
+        id: source
+        if: github.event_name != 'workflow_run' || steps.parent_capture.outputs.verified == 'true'
         run: python market_data/health.py --eligible
       - name: Recover verified marks and issue a timely after-close decision
+        id: advance
+        if: steps.source.outcome == 'success'
         run: python multi_agent/run.py --daily
       - name: Verify immutable-scoped state after advancing
+        if: steps.advance.outcome == 'success'
         run: python multi_agent/run.py --check
       - name: Publish only this strategy's independent ledger
+        if: steps.advance.outcome == 'success'
         shell: bash
         run: |
           set -euo pipefail

@@ -10,6 +10,18 @@ from build_opening_plan import plan_track
 
 
 class OpeningPlanTest(unittest.TestCase):
+    def test_genetic_recovered_mark_does_not_override_inactive_session(self):
+        previous, target = "2026-12-14", "2026-12-15"
+        book = {"last_session": previous, "positions": {"DE": {}},
+                "pending": {"buys": {}, "sells": ["DE"]}}
+        for control in (None, {}, {"first_trading_session": "2026-12-16"},
+                        {"first_trading_session": "2026-02-31"}):
+            plan = plan_track("IL-044", dict(book, outage_control=control), target, previous)
+            self.assertEqual((plan["status"], plan["holdings"], plan["orders"]), ("paused", ["DE"], []))
+        for state in (book, dict(book, outage_control={"first_trading_session": target})):
+            plan = plan_track("IL-044", state, target, previous)
+            self.assertEqual((plan["status"], plan["orders"][0]["ticker"]), ("recorded", "DE"))
+
     def test_weekly_unobserved_exit_is_recovery_only_on_a_later_session(self):
         book = {"equity": [{"date": "2026-12-04"}],
                 "positions": {"AAPL": {}}, "pending": [],

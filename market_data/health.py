@@ -75,6 +75,31 @@ def inspect_source(root: Path, session: str, *, now=None) -> dict:
             "missing_classification": classify_missing(session, effective["missing"])}
 
 
+def verified_capture_parent(root: Path, run_id: str, *, now=None) -> bool:
+    """Only a full coordinated capture may wake independent paper engines."""
+    from timesfm_strategy.run import calendar
+    clock = now or datetime.now(timezone.utc)
+    receipt = json.loads((root.parent / "source_health.json").read_text())
+    # A capture-only dispatch or a superseded run has no matching receipt.
+    if not run_id.isdigit() or str(receipt.get("run_id")) != run_id:
+        return False
+    if receipt.get("trigger_event") not in {"schedule", "workflow_dispatch", "workflow_run"}:
+        return False
+    try:
+        eligible = calendar(clock)
+    except ValueError as exc:
+        if str(exc).startswith("Next session already open"):
+            return False
+        raise
+    if not eligible or receipt.get("expected_session") != eligible[0]:
+        return False
+    current = inspect_source(root, eligible[0], now=clock)
+    if (receipt.get("status") != "snapshot_verified" or current["status"] != "snapshot_verified"
+            or not current.get("view_sha256") or current["view_sha256"] != receipt.get("view_sha256")):
+        raise ValueError("Completed XNYS capture does not match the published market view")
+    return True
+
+
 def _stamp(text):
     return datetime.fromisoformat(text.replace("Z", "+00:00"))
 
@@ -83,9 +108,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--session")
+    group.add_argument("--completed-run")
     group.add_argument("--eligible", action="store_true")
     parser.add_argument("--root", type=Path, default=ROOT / "market_data/snapshots")
     args = parser.parse_args()
+    if args.completed_run is not None:
+        verified = verified_capture_parent(args.root, args.completed_run)
+        print("verified=" + str(verified).lower())
+        return 0
     session = args.session
     if args.eligible:
         from timesfm_strategy.run import calendar

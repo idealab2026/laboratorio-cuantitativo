@@ -1,5 +1,5 @@
 """Read-only NYSE opening plans reconstructed from pre-opening Git trees."""
-from datetime import timedelta
+from datetime import date as calendar_date, timedelta
 from functools import lru_cache
 import json
 import subprocess
@@ -96,6 +96,17 @@ def plan_track(slot, book, target, previous):
         buys = pending.get("buys", {}) if isinstance(pending, dict) else {}
         sells = pending.get("sells", []) if isinstance(pending, dict) else []
         holdings = sorted(book.get("positions", {}))
+        # Recovering yesterday's NAV cannot reopen a session already frozen.
+        if "outage_control" in book:
+            control = book["outage_control"]
+            first = control.get("first_trading_session") if isinstance(control, dict) else None
+            try:
+                allowed = calendar_date.fromisoformat(first).isoformat() == first and target >= first
+            except (TypeError, ValueError):
+                allowed = False
+            if not allowed:
+                return {"status": "paused", "session": source_day, "orders": [],
+                        "holdings": holdings, "undated": 0}
         valid = (source_day == previous and isinstance(buys, dict)
                  and isinstance(sells, list)
                  and not (set(buys) & set(sells))
