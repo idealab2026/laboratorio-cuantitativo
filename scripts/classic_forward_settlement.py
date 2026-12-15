@@ -386,7 +386,19 @@ def settle_classic(lock, now, market, quotes, *, reader=read, frozen=_source_at)
                 # unrelated holding. Current NAV is NOT marked using a stale
                 # price. If a held quote is absent, use the prior verified NAV
                 # *only as a conservative ex-ante sizing reference*.
-                if not executable:
+                # One settlement marker covers the entire frozen opening.
+                # If no funding sale has a quote, consuming the batch on its
+                # first priced buy would permanently reject dependent orders.
+                # Leave this book intact for the next regular observation in
+                # the first half of the window. Never hold back a priced sale.
+                sales = {t for t, order in book["pending"].items() if order["side"] == "sell"}
+                awaiting_funding = (
+                    now < market["open"] + OPEN_WINDOW / 2 and bool(sales)
+                    and sales.isdisjoint(valid)
+                    and any(order["side"] == "buy" and isinstance(order.get("cash_preflight"), dict)
+                            and order["cash_preflight"].get("mode") == "conditional_on_sales"
+                            for order in book["pending"].values()))
+                if not executable or awaiting_funding:
                     expired = now > cutoff
                     evidence[slot] = {"status": ("opening_window_missed" if expired
                                                  else "awaiting_fresh_open_quotes"),
