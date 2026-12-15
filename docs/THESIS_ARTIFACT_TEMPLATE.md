@@ -2,6 +2,10 @@
 
 Versión metodológica 2026-12-14.2. Contrato de archivo compatible con 2026-12-08. Usar con el protocolo y el estándar editorial institucional. La plantilla especifica información necesaria; rellenar casillas no acredita aprobación. Las tablas públicas de cifras, fuentes y cálculos deben ser legibles dentro del informe o su modelo público vinculado. Actas, logs y exploraciones descartadas permanecen en el archivo de trabajo.
 
+## Piloto de cotización y valor económico · 9.4.6
+
+Adjuntar el [contraste 9.4.6](THESIS_PROJECTION.md) con fechas, evidencia de comparabilidad, distribución, indicador, balance, títulos, precios de mercado y económicos, TIR si procede, condición de cambio y resultados de las pruebas por puerta.
+
 ## Portada ejecutiva · registro obligatorio de entrega
 
 Rellenar antes de la revisión editorial. Tomar los datos del escenario aprobado y registrar las cifras que estén suspendidas o no disponibles.
