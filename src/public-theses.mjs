@@ -160,13 +160,13 @@ export function verifyOfficialThesisDocuments(doc,allowedTickers,types){
    throw Error("Emisor o inventario documental no autorizado");
   const ids=new Set();
   const classified=files.map(file=>{
-   if(!file||Object.keys(file).some(key=>!["title","drive_id","format","pdf_drive_id","txt_drive_id","csv_drive_id","pdf_kind"].includes(key))||
+   if(!file||Object.keys(file).some(key=>!["title","drive_id","format","pdf_drive_id","txt_drive_id","csv_drive_id","zip_drive_id","pdf_kind"].includes(key))||
       typeof file.title!=="string"||!file.title.trim()||file.title.length>180||
       PRIVATE.test(file.title)||/[@<>\u0000-\u001f]/.test(file.title)||
       typeof file.drive_id!=="string"||!/^[A-Za-z0-9_-]{20,100}$/.test(file.drive_id)||ids.has(file.drive_id))
     throw Error("Documento oficial o enlace de Drive no autorizado");
-   if(Object.hasOwn(file,"format")&&!['pdf','html','txt','json','csv'].includes(file.format))throw Error("Formato documental no válido");
-   for(const [key,base,format] of [["pdf_drive_id","html","PDF"],["txt_drive_id","html","TXT"],["csv_drive_id","json","CSV"]]){
+   if(Object.hasOwn(file,"format")&&!['pdf','html','txt','json','csv','zip'].includes(file.format))throw Error("Formato documental no válido");
+   for(const [key,base,format] of [["pdf_drive_id","html","PDF"],["txt_drive_id","html","TXT"],["csv_drive_id","json","CSV"],["zip_drive_id","html","ZIP"]]){
     if(!Object.hasOwn(file,key))continue;
     if(file.format!==base||typeof file[key]!=="string"||!/^[A-Za-z0-9_-]{20,100}$/.test(file[key])||variantIds.has(file[key]))throw Error("Variante "+format+" no válida");
     variantIds.add(file[key]);
@@ -180,7 +180,7 @@ export function verifyOfficialThesisDocuments(doc,allowedTickers,types){
   });
   inventory.set(ticker,classified);
  }
- if([...variantIds].some(id=>classifiedIds.has(id)))throw Error("Variante PDF, TXT o CSV duplicada en inventario");
+ if([...variantIds].some(id=>classifiedIds.has(id)))throw Error("Variante PDF, TXT, CSV o ZIP duplicada en inventario");
  if(types!==undefined&&Object.keys(types).length!==classifiedIds.size)
   throw Error("Clasificación con documentos ajenos al inventario");
  return inventory;
@@ -317,6 +317,7 @@ function thesisDocumentFormats(files){
   {label:"TXT · anexos y envíos completos",files:files.flatMap(f=>f.format==="txt"?[f]:f.txt_drive_id?[{...f,drive_id:f.txt_drive_id,title:f.title+" · envío SEC completo"}]:[])},
   {label:"JSON · datos oficiales",files:files.filter(f=>f.format==="json")},
   {label:"CSV · tablas de consulta",files:files.flatMap(f=>f.format==="csv"?[f]:f.csv_drive_id?[{...f,drive_id:f.csv_drive_id,title:f.title+" · tabla derivada del JSON oficial"}]:[])},
+  {label:"ZIP · paquete oficial",files:files.flatMap(f=>f.format==="zip"?[f]:f.zip_drive_id?[{...f,drive_id:f.zip_drive_id,title:f.title+" · paquete original completo"}]:[])},
   {label:"Formato no identificado",files:files.filter(f=>!f.format)}
  ];
  return formats.filter(f=>f.files.length);

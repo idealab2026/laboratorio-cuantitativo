@@ -432,10 +432,10 @@ test("All 30 reports share the verified table document links and parallel catego
   const archive=html.slice(html.indexOf('<details class="thesis-report-documents"'),html.indexOf('</details>')+10);
   const table=publicThesisTableRows([{issuer:row,screen:null}],new Map([[row.ticker,row]]),new Map(),null,new Map(),docs);
   assert.deepEqual(links(archive),links(table),row.ticker);
-  assert.equal(links(archive).length,files.length+["pdf_drive_id","txt_drive_id","csv_drive_id"].reduce((n,key)=>n+files.filter(x=>x[key]).length,0));
+  assert.equal(links(archive).length,files.length+["pdf_drive_id","txt_drive_id","csv_drive_id","zip_drive_id"].reduce((n,key)=>n+files.filter(x=>x[key]).length,0));
   if(files.some(x=>x.format)){
-   const formats=["pdf","html","txt","json","csv",undefined];
-   const categories=formats.reduce((n,fmt)=>n+new Set(files.filter(f=>f.format===fmt||(["pdf","txt","csv"].includes(fmt)&&f[fmt+"_drive_id"])).map(f=>f.type)).size,0);
+   const formats=["pdf","html","txt","json","csv","zip",undefined];
+   const categories=formats.reduce((n,fmt)=>n+new Set(files.filter(f=>f.format===fmt||(["pdf","txt","csv","zip"].includes(fmt)&&f[fmt+"_drive_id"])).map(f=>f.type)).size,0);
    assert.equal((archive.match(/class="thesis-report-document-group"/g)||[]).length,categories);
   }else assert.equal((archive.match(/class="thesis-report-document-group"/g)||[]).length,new Set(files.map(x=>x.type)).size);
   assert.match(archive,/^<details class="thesis-report-documents" id="report-documents">/);
