@@ -510,6 +510,74 @@ class NativeClassicClockTests(unittest.TestCase):
         self.assertEqual(no_replay, {})
         self.assertEqual(next_result[slot]["status"], "already_settled")
 
+    def _conditional_basket(self):
+        slot = "IL-016"
+        book = self.book["books"][SLOTS[slot]]
+        book["cash"] = 20000.
+        book["positions"] = {"ERIE": {"shares": 800., "entry_date": "2026-11-06",
+            "entry_price": 100., "cost": 80080., "dividends": 0., "stop": None, "target": None}}
+        book["pending"] = {"ERIE": {"side": "sell", "signal_date": "2026-11-09"}}
+        for ticker, mode in (("AAPL", "cash_reserved"), ("TKO", "conditional_on_sales")):
+            book["pending"][ticker] = {"side": "buy", "signal_date": "2026-11-09",
+                "cash_preflight": {"allocation_count": 2, "mode": mode}}
+        self.tracks[slot]["holdings"] = ["ERIE"]
+        self.tracks[slot]["orders"] = [
+            {"ticker": ticker, "action": order["side"], "decision_session": "2026-11-09",
+             "target_session": "2026-11-10"} for ticker, order in book["pending"].items()]
+        self.original = copy.deepcopy(self.book)
+        self.lock = clock_plan(self.open-timedelta(minutes=10), self.market, self.tracks, "c"*40)
+        return slot, SLOTS[slot]
+
+    def _basket_quotes(self, minute, *, with_sale=False):
+        tickers = ["AAPL", "TKO"] + (["ERIE"] if with_sale else [])
+        return {ticker: {"price": 100.,
+                         "quote_at_utc": (self.open+timedelta(minutes=minute-1)).isoformat(),
+                         "observed_at_utc": (self.open+timedelta(minutes=minute)).isoformat()}
+                for ticker in tickers}
+
+    def test_unpriced_funding_sale_can_recover_in_another_real_observation(self):
+        slot, name = self._conditional_basket()
+        first, evidence = self.run_clock(self._basket_quotes(4), self.open+timedelta(minutes=4))
+        self.assertEqual(evidence[slot]["status"], "awaiting_fresh_open_quotes")
+        self.assertEqual(evidence[slot]["missing"], ["ERIE"])
+        self.assertEqual(first[LEDGER]["books"][name], self.original["books"][name])
+        self.assertEqual(evidence["IL-011"]["fills"], 1)
+        self.book = first[LEDGER]
+        now = self.open+timedelta(minutes=9)
+        fresh = self._basket_quotes(9, with_sale=True)
+        changed, evidence = self.run_clock(fresh, now)
+        self.assertEqual(evidence[slot]["fills"], 3)
+        after = changed[LEDGER]["books"][name]
+        self.assertEqual(sorted(after["positions"]), ["AAPL", "TKO"])
+        self.assertEqual(after["pending"], {})
+        self.assertGreaterEqual(after["cash"], 0)
+        self.book = changed[LEDGER]
+        self.assertEqual(self.run_clock(fresh, now)[0], {})
+
+    def test_funding_wait_preserves_partial_fallback_and_never_reopens_a_marker(self):
+        slot, name = self._conditional_basket()
+        now = self.open+timedelta(minutes=15)
+        stale = self._basket_quotes(4, with_sale=True)
+        fresh = self._basket_quotes(15)
+        changed, evidence = self.run_clock({**stale, **fresh}, now)
+        self.assertEqual(evidence[slot]["status"], "settled_native_paper")
+        self.assertEqual(evidence[slot]["unfilled_open_quotes"], ["ERIE"])
+        after = changed[LEDGER]["books"][name]
+        self.assertIn("ERIE", after["positions"])
+        self.assertIn("AAPL", after["positions"])
+        self.assertNotIn("TKO", after["positions"])
+        self.assertTrue(any(e.get("reason")=="insufficient_cash" for e in after["events"]))
+        self.book = changed[LEDGER]
+        self.assertEqual(self.run_clock(self._basket_quotes(18, with_sale=True),
+                                       self.open+timedelta(minutes=18))[0], {})
+
+    def test_funding_retry_expires_even_if_new_quotes_arrive(self):
+        slot, name = self._conditional_basket()
+        changed, result = self.run_clock(self._basket_quotes(31, with_sale=True),
+                                         self.open+timedelta(minutes=31))
+        self.assertEqual(result[slot]["status"], "opening_window_missed")
+        self.assertNotIn(LEDGER, changed)
+
     def test_missing_pending_buy_does_not_cancel_other_frozen_buy(self):
         slot, name = "IL-013", SLOTS["IL-013"]
         self.book["books"][name]["pending"]["MSFT"] = {
