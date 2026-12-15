@@ -5,7 +5,7 @@
       "ticker": "RKLB",
       "format": "epigraph_progress_v1",
       "publication_gate": "pending",
-      "gate_status": "1/5",
+      "gate_status": "4/5",
       "document_date": "2026-12-15",
       "epigraphs": [
         {
@@ -146,6 +146,17 @@
           ]
         },
         {
+          "id": "1.3",
+          "status": "in_progress",
+          "body": "Al cierre del 14 de diciembre de 2026 la acción cotizaba a 56,92 USD. El balance publicado es de septiembre y las acciones se actualizan con la portada del 10-Q. En 9.4 se explica qué parte de la diferencia entre actividad y cotización corresponde a dilución y cambio de múltiplo. La entrega definitiva continúa pendiente de G05.",
+          "refs": [
+            "PRKLB",
+            "PRECIOREF",
+            "Q326"
+          ],
+          "tables": []
+        },
+        {
           "id": "1.4",
           "status": "developed",
           "body": "La tesis económica preliminar distingue una empresa industrial con ejecución demostrada en Electron y fabricación espacial de una futura plataforma de lanzamiento mediano y conectividad todavía condicionada. La creación de valor por acción requiere monetizar la cartera a márgenes positivos, contener inversión y financiar el escalado sin dilución desproporcionada. No se concluye todavía que la acción esté infravalorada: G03 debe estimar resultados, caja y acciones por rama, G04 refutarlos y G05 consolidar. Para que el crecimiento respalde una inversión, la mejora del beneficio bruto por acción debe traducirse en menor consumo agregado de efectivo y, después, en retornos sostenibles. Hasta entonces se mantiene abierta la cuestión de cuánto pagar por esa trayectoria. Los criterios de revisión y las señales contrarias se detallan en 7.8 y 11.3.\n\nLa prueba decisiva es si el margen incremental cubre el coste de crecer. En nueve meses, cada dólar añadido de ingresos aportó 40,05 centavos de beneficio bruto y exigió 45,36 de gasto operativo adicional. Son 112,191 y 127,067 divididos por 280,101, respectivamente, multiplicados por cien. El cambio de perímetro impide atribuir todo el efecto a escala. Aumentó el beneficio bruto por título, mientras el grupo amplió su pérdida operativa. La calidad del negocio y el precio pagable se estudian por separado.",
@@ -277,7 +288,7 @@
         {
           "id": "2.3",
           "status": "developed",
-          "body": "Electron vende acceso dedicado o compartido para cargas pequeñas; HASTE presta servicios de pruebas suborbitales a clientes institucionales. Space Systems suministra subsistemas solares, de actitud, separación, comunicaciones, estructuras, software y satélites completos, además de ingeniería y operación. Neutron es un futuro servicio de lanzamiento de clase media y no una capacidad en servicio. Los ingresos por producto individual y los márgenes de HASTE y Neutron no se desglosan de forma suficiente para estimar resultados autónomos.",
+          "body": "Electron vende acceso dedicado o compartido para cargas pequeñas; HASTE presta servicios de pruebas suborbitales a clientes institucionales. Space Systems suministra subsistemas solares, de actitud, separación, comunicaciones, estructuras, software y satélites completos, además de ingeniería y operación. Neutron es un futuro servicio de lanzamiento de clase media y no una capacidad en servicio. Los ingresos por producto individual y los márgenes de HASTE y Neutron no se desglosan de forma suficiente para estimar resultados autónomos.\n\nFlatellite obtuvo su primer programa comercial de constelación con Equatys. Rocket Lab entrega plataformas y software de tierra. Viasat, contratista principal, asume las cargas útiles, la integración y los sistemas de tierra integrados. Para NASA, el programa GDC combina fabricación, lanzamiento y operación. Se trata de prestaciones distintas y no se presume la misma rentabilidad.",
           "refs": [
             "K25",
             "Q326",
@@ -285,7 +296,10 @@
             "NEU",
             "N8K",
             "E263",
-            "HASTE"
+            "HASTE",
+            "EQUATYS",
+            "GDCNASA",
+            "GDCRK"
           ],
           "tables": [
             {
@@ -340,6 +354,26 @@
                   "Productos y servicios a terceros",
                   "540,925 M USD de ventas de segmento en nueve meses de 2026",
                   "Q326"
+                ],
+                [
+                  "Flatellite e InterMission",
+                  "Space Systems",
+                  "Viasat para Equatys",
+                  "Constelación de conectividad",
+                  "591 M USD por el alcance inicial, con opciones separadas",
+                  "Plataformas y software",
+                  "Calendario de reconocimiento y margen no desglosados",
+                  "EQUATYS"
+                ],
+                [
+                  "Programa GDC",
+                  "Sistemas y lanzamiento",
+                  "NASA",
+                  "Observación espacial",
+                  "Estimación NASA de 31 a 36 M USD, techo del emisor de 36,8 M",
+                  "Fabricación, lanzamiento y operación",
+                  "Sin desglose fiable entre segmentos",
+                  "GDCNASA · GDCRK"
                 ]
               ]
             }
@@ -747,10 +781,12 @@
         {
           "id": "2.7",
           "status": "developed",
-          "body": "Los segmentos de clientes incluyen operadores de constelaciones, fabricantes y contratistas principales, NASA y otros organismos públicos. En los nueve meses de 2026 un cliente gubernamental representaba el 42 % de los ingresos; la nota de concentración no revela de manera inequívoca su identidad. No se asigna automáticamente ese porcentaje a SDA.",
+          "body": "Los segmentos de clientes incluyen operadores de constelaciones, fabricantes y contratistas principales, NASA y otros organismos públicos. En los nueve meses de 2026 un cliente gubernamental representaba el 42 % de los ingresos; la nota de concentración no revela de manera inequívoca su identidad. No se asigna automáticamente ese porcentaje a SDA.\n\nViasat puede ser cliente de fabricación y, a la vez, referencia competitiva en conectividad. El 14 de diciembre se anunciaron 591 M USD para 160 plataformas de Equatys, además de opciones por unos 1.000 M adicionales. La relación 591 / 160 = 3,69 M por plataforma distribuye también el importe del software y otros trabajos. No es una tarifa unitaria.",
           "refs": [
             "K25",
-            "Q326"
+            "Q326",
+            "EQUATYS",
+            "VSAT"
           ],
           "tables": []
         },
@@ -1426,7 +1462,7 @@
         {
           "id": "3.14",
           "status": "developed",
-          "body": "Comparación comercial: SpaceX es rival de lanzamiento y rideshare; Firefly compite en misiones pequeñas y spacecraft; MDA, Redwire y los fabricantes adjudicatarios de SDA compiten en actividades de sistemas espaciales. MDA también puede ser cliente de RKLB. La tabla compara Q3 2026 con Q3 2025: crecimiento = ventas nuevas/anteriores−1; márgenes = partida/ventas. SpaceX es solo el segmento Space, incluye desarrollo y no equivale al lanzamiento puro; los restantes son grupos con perímetros distintos. MDA informa CAD. Las definiciones de EBITDA ajustado no son uniformes.\n\nEn nueve meses, RKLB gana escala más deprisa que Redwire y MDA. El margen de caja de −30,11 % mejora el de Redwire, pero sigue lejos del −8,56 % de MDA. Firefly incorpora SciTec. Del aumento de 207,062 M USD de sus ventas, 200,628 proceden de Spacecraft Solutions y 6,434 de lanzamiento. Tratar su crecimiento consolidado como expansión de la demanda de cohetes sería engañoso. Los comparables de fabricación tampoco justifican automáticamente el múltiplo de una plataforma integrada. La evidencia que permitiría defender la prima de RKLB sería la conversión de cartera en margen y caja por acción, junto con una entrada en servicio económicamente viable de Neutron.\n\nLas cuatro tablas posteriores al trimestre comparan grupos completos. En cada fila se usan los estados identificados en la columna final de la tabla de nueve meses, más ETF y ETF2 para los precios. Iridium figura por separado y su precio puede reflejar la operación anunciada. El EBIT es el resultado operativo publicado. FCF = caja de operaciones menos pagos brutos de inversión productiva, incluidos intangibles separados y sin adquisiciones de empresas. Cada margen divide la partida por ventas del período. Las diferencias entre NIIF y US GAAP, la capitalización de desarrollo y la clasificación de intereses limitan la equivalencia.\n\nEn Redwire se suman 15,040 de inversión material y 4,165 de intangible. En MDA se suman 160,5 y 38,3. Si se incluyen las ayudas de 8,9, el flujo de MDA mejora de −125,1 a −116,2 M CAD. En SpaceX se suman 48.069 de inmovilizado y 866 de intangibles, sin restar reembolsos por 1.372 ni añadir intereses capitalizados por separado. De los 48.069, el segmento Space representa 3.832. Usar el flujo del grupo para valorar solo lanzamientos trasladaría inversiones ajenas a ese negocio.\n\nCI = patrimonio contable más deuda financiera menos efectivo disponible y valores negociables. El retorno simplificado antes de impuestos divide el EBIT de nueve meses por la media de los dos saldos de CI, sin anualizar. Se excluyen arrendamientos separados y efectivo restringido. No se capitaliza I+D. Se incluyen en patrimonio las preferentes rescatables iniciales de Redwire (1.060,016 + 77,034) y SpaceX (2.573 + 38.752). El valor contable no equivale a la preferencia de liquidación. Para SpaceX se usa deuda sin arrendamientos de la nota de deuda. En Redwire la deuda incluye pagarés a vendedores (85,198 + 2,171 y 47,002 + 3,171), y la liquidez es 95,183 − 0,716 y 488,866 − 0,745. En Iridium se suman deuda garantizada corriente y a largo plazo. En Firefly la liquidez combina 792,966 + 100,008 al inicio y 409,285 + 125,447 al cierre. En SpaceX el cierre suma 51.294 + 38.561. En 5.6 se explica cuánto pesa la caja en el retorno de RKLB.\n\nLos precios se reconstruyen dividiendo el valor declarado en USD entre títulos de cada fondo el 30 de septiembre. Ambas carteras coinciden al centavo y pueden compartir proveedor de cotizaciones. Se usa el cociente redondeado a dos decimales. Para MDA se aplica el cambio de referencia de cierre publicado en FXCAD, 1,4188 CAD por USD. Es una conversión aproximada de la acción estadounidense. Las acciones de RKLB son 639,163713 millones de ordinarias más 40,951250 de preferentes equivalentes una sola vez, incluida la garantía de 5.8. En SpaceX se agregan 8.240 millones de títulos A y 5.339 de B con la misma referencia económica, sin prima de voto. El resto corresponde al saldo de ordinarias al cierre. Se excluyen incentivos futuros y derechos contingentes.\n\nVentas de doce meses = ejercicio 2025 + nueve meses de 2026 − nueve meses de 2025. En MDA el ejercicio suma 1.134,1 y 499,1 del último trimestre. Capitalización = precio redondeado × acciones equivalentes × factor de divisa. EV simplificado = capitalización + deuda − liquidez. Los dos múltiplos dividen respectivamente capitalización y EV por las ventas de doce meses. La base incluye solo los meses consolidados de las adquisiciones. Son reconstrucciones históricas con estados publicados después del cierre. No miden lo que el mercado conocía entonces ni sirven de prueba retrospectiva para 9.4. No se asigna múltiplo de salida.\n\nEl ingreso medio por lanzamiento de Rocket Lab pasa de 8,2 a 8,7 M USD en nueve meses según la definición de Q326. La diferencia es del 6,10 %. Una tarifa por una plaza en vuelo compartido no es el precio de una misión completa. Los precios comparables de contratos individuales y los retornos de capital por producto no están desglosados.",
+          "body": "Comparación comercial: SpaceX es rival de lanzamiento y rideshare; Firefly compite en misiones pequeñas y spacecraft; MDA, Redwire y los fabricantes adjudicatarios de SDA compiten en actividades de sistemas espaciales. MDA también puede ser cliente de RKLB. La tabla compara Q3 2026 con Q3 2025: crecimiento = ventas nuevas/anteriores−1; márgenes = partida/ventas. SpaceX es solo el segmento Space, incluye desarrollo y no equivale al lanzamiento puro; los restantes son grupos con perímetros distintos. MDA informa CAD. Las definiciones de EBITDA ajustado no son uniformes.\n\nEn nueve meses, RKLB gana escala más deprisa que Redwire y MDA. El margen de caja de −30,11 % mejora el de Redwire, pero sigue lejos del −8,56 % de MDA. Firefly incorpora SciTec. Del aumento de 207,062 M USD de sus ventas, 200,628 proceden de Spacecraft Solutions y 6,434 de lanzamiento. Tratar su crecimiento consolidado como expansión de la demanda de cohetes sería engañoso. Los comparables de fabricación tampoco justifican automáticamente el múltiplo de una plataforma integrada. La evidencia que permitiría defender la prima de RKLB sería la conversión de cartera en margen y caja por acción, junto con una entrada en servicio económicamente viable de Neutron.\n\nLas cuatro tablas posteriores al trimestre comparan grupos completos. En cada fila se usan los estados identificados en la columna final de la tabla de nueve meses, más ETF y ETF2 para los precios. Iridium figura por separado y su precio puede reflejar la operación anunciada. El EBIT es el resultado operativo publicado. FCF = caja de operaciones menos pagos brutos de inversión productiva, incluidos intangibles separados y sin adquisiciones de empresas. Cada margen divide la partida por ventas del período. Las diferencias entre NIIF y US GAAP, la capitalización de desarrollo y la clasificación de intereses limitan la equivalencia.\n\nEn Redwire se suman 15,040 de inversión material y 4,165 de intangible. En MDA se suman 160,5 y 38,3. Si se incluyen las ayudas de 8,9, el flujo de MDA mejora de −125,1 a −116,2 M CAD. En SpaceX se suman 48.069 de inmovilizado y 866 de intangibles, sin restar reembolsos por 1.372 ni añadir intereses capitalizados por separado. De los 48.069, el segmento Space representa 3.832. Usar el flujo del grupo para valorar solo lanzamientos trasladaría inversiones ajenas a ese negocio.\n\nCI = patrimonio contable más deuda financiera menos efectivo disponible y valores negociables. El retorno simplificado antes de impuestos divide el EBIT de nueve meses por la media de los dos saldos de CI, sin anualizar. Se excluyen arrendamientos separados y efectivo restringido. No se capitaliza I+D. Se incluyen en patrimonio las preferentes rescatables iniciales de Redwire (1.060,016 + 77,034) y SpaceX (2.573 + 38.752). El valor contable no equivale a la preferencia de liquidación. Para SpaceX se usa deuda sin arrendamientos de la nota de deuda. En Redwire la deuda incluye pagarés a vendedores (85,198 + 2,171 y 47,002 + 3,171), y la liquidez es 95,183 − 0,716 y 488,866 − 0,745. En Iridium se suman deuda garantizada corriente y a largo plazo. En Firefly la liquidez combina 792,966 + 100,008 al inicio y 409,285 + 125,447 al cierre. En SpaceX el cierre suma 51.294 + 38.561. En 5.6 se explica cuánto pesa la caja en el retorno de RKLB.\n\nLos precios se reconstruyen dividiendo el valor declarado en USD entre títulos de cada fondo el 30 de septiembre. Ambas carteras coinciden al centavo y pueden compartir proveedor de cotizaciones. Se usa el cociente redondeado a dos decimales. Para MDA se aplica el cambio de referencia de cierre publicado en FXCAD, 1,4188 CAD por USD. Es una conversión aproximada de la acción estadounidense. Las acciones de RKLB son 639,163713 millones de ordinarias más 40,951250 de preferentes equivalentes una sola vez, incluida la garantía de 5.8. En SpaceX se agregan 8.240 millones de títulos A y 5.339 de B con la misma referencia económica, sin prima de voto. El resto corresponde al saldo de ordinarias al cierre. Se excluyen incentivos futuros y derechos contingentes.\n\nVentas de doce meses = ejercicio 2025 + nueve meses de 2026 − nueve meses de 2025. En MDA el ejercicio suma 1.134,1 y 499,1 del último trimestre. Capitalización = precio redondeado × acciones equivalentes × factor de divisa. EV simplificado = capitalización + deuda − liquidez. Los dos múltiplos dividen respectivamente capitalización y EV por las ventas de doce meses. La base incluye solo los meses consolidados de las adquisiciones. Son reconstrucciones históricas con estados publicados después del cierre. No miden lo que el mercado conocía entonces ni sirven de prueba retrospectiva para 9.4. No se asigna múltiplo de salida.\n\nEl ingreso medio por lanzamiento de Rocket Lab pasa de 8,2 a 8,7 M USD en nueve meses según la definición de Q326. La diferencia es del 6,10 %. Una tarifa por una plaza en vuelo compartido no es el precio de una misión completa. Los precios comparables de contratos individuales y los retornos de capital por producto no están desglosados.\n\nLa selección de NASA para GDC incluye a Impulse Space como proveedor alternativo. La agencia prevé distribuir misiones en 2027. La adjudicación acredita acceso al programa y deja abierta la competencia por entregas posteriores. El acuerdo de Viasat revela una relación industrial adicional a la rivalidad en conectividad.",
           "refs": [
             "Q326",
             "E263",
@@ -1452,7 +1488,10 @@
             "ETF2",
             "SDA2",
             "MERGER",
-            "E254"
+            "E254",
+            "EQUATYS",
+            "GDCNASA",
+            "GDCRK"
           ],
           "tables": [
             {
@@ -5999,7 +6038,7 @@
         {
           "id": "6.6",
           "status": "developed",
-          "body": "Dictamen del analista sujeto a revisión independiente. Se observa fiabilidad comercial de corto plazo relativamente favorable, control del gasto menos consistente y previsiones plurianuales iniciales demasiado optimistas frente a los resultados realizados. Los ingresos del plan de salida a bolsa se comparan con los cinco ejercicios cerrados; solo 2022 superó su punto previsto. Para 2026, 9M real más guía Q4 (270–290 M USD) implica 972,248–992,248 M USD, no realizado; frente a plan 2021 de 1.159. La tabla de cinco métricas usa guía publicada en el trimestre anterior y resultado contemporáneo. S = favorable fuera de banda, D = dentro, I = desfavorable. Márgenes = beneficio bruto/ventas; para OpEx menor es favorable; EBITDA conserva signo. Los objetivos puntuales de Q1 2022 se tratan como umbrales y los intervalos como bandas; se conservan los efectos de redondeo y las exclusiones de guidance. No atribuir automáticamente toda desviación a gestión recurrente. Neutron ha sufrido retrasos y no existe plazo de FCF positivo validado con audio. En G03 se traducirá cada meta a variables operativas, capacidad, coste y financiación; no se aplica prima reputacional. Matriz de ingresos reconstruida: 3 por debajo, 9 dentro y 7 por encima de la banda de 19 trimestres cerrados comparables (Q1 2022–Q3 2026). Cumplimiento del mínimo 16/19 = 84,21 %, error medio firmado 0,42 % y error absoluto medio 3,97 %, con error calculado como 100 × (real / punto medio de banda − 1). No es probabilidad prospectiva ni distingue todo cambio de perímetro. Q1 2024 utilizó inicialmente 95–105 M USD en la publicación de Q3 2023 (E233), posteriormente 92–98 en Q4 2023 (E234), y realizó 92,767 (E241): 2,233 por debajo del mínimo inicial y 7,233 por debajo de su punto medio. La guía para el primer trimestre de 2024 se publicó en dos informes de resultados con distinta antelación. No se afirma exhaustividad de otras revisiones. Q4 2026 abierto. El plan de 2021 proyectaba 2023 EBITDA ajustado positivo de 26 M USD; fue −90,857 M. En 2025 proyectaba 168 y fue −101,190. La serie de flujo libre de caja histórico es CFO menos CapEx; el plan usaba EBITDA ajustado menos inversión y variación de circulante, por lo que la columna de contraste no representa errores de una misma métrica. Neutron pasó del vuelo previsto en 2024 a H2 2025, posteriormente Q4 2026 y después 2027, sin fecha firme. No trasladar sin ajuste la credibilidad de ventas trimestrales a la previsión de rentabilidad o a la puesta en servicio. G02.09 debe revisar el dictamen cualitativo y sus reservas. No se asigna una puntuación numérica. Ensayo de sensibilidad de la muestra sustituyendo únicamente la banda de 1T24 del informe E234 por la temprana de E233, sin afirmar que sea una serie exhaustiva de primeras guías: 4/19 por debajo, 8/19 dentro y 7/19 por encima; mínimo 15/19 = 78,95 %, sesgo firmado 0,17 % y MAE 4,23 %. Fórmula idéntica (real/punto medio −1), datos de la tabla de 19 trimestres y única sustitución documentada. El margen trimestral GAAP no incumplió adversamente en 16/19 (igual proporción que ingresos); OpEx GAAP no adverso solo en 10/19 y EBITDA ajustado en 14/19. Por tanto no se califica el margen bruto de sistemáticamente optimista: la reserva es sobre gasto, rentabilidad plurianual y hitos tecnológicos. Q4 abierto: guía de ingresos 270–290 M USD, margen GAAP 34–36 %, OpEx GAAP 162–168, EBITDA ajustado −20 a −14 M USD (E263). Usar el rango fechado como referencia de corto plazo, no resultado; cualquier hipótesis de Neutron o Iridium modifica el perímetro y deberá explicarse desde actividad, costes y financiación.\n\nLa estimación del 8 de agosto de 2023 para el tercer trimestre era de 73–77 M USD. El 26 de septiembre, tras un aplazamiento, la compañía la redujo a 66–68 (REV233). Las ventas de 67,661 quedaron 5,339 por debajo del mínimo original y 0,661 por encima del centro revisado. Si solo se modifica ese trimestre en la serie principal, quedan 2 por debajo, 10 dentro y 7 por encima. Se cumple el mínimo en 17/19 (89,47 %), con error medio firmado del 0,99 % y absoluto del 3,51 %. El margen GAAP realizado del 22,1206 % queda dentro de la guía original del 21–23 % y supera la revisada del 18–20 %. Las tablas de márgenes conservan la fecha original.\n\nPara 4T23, la previsión de 65–69 y las ventas de 59,991 se mantienen. El intervalo de 59–61 se comunicó el 31 de enero de 2024, ya cerrado el ejercicio (PRE234). Contarlo como una predicción mejoraría artificialmente la precisión. La raya de la tabla indica que no se ha usado una segunda comunicación para ese trimestre.\n\nLa conciliación anual de E224 permite recuperar el EBITDA ajustado de 2021, −43,762 M USD, frente a los −48 del plan de salida a bolsa. El resultado fue 4,238 mejor que la previsión. Los cuatro ejercicios posteriores quedaron por debajo del plan. La desviación adversa de 2025 fue de 269,190 M, diferencia entre −101,190 y +168. Se trata de un contraste con el plan original, sujeto a cambios de perímetro y definiciones, y no de cinco incumplimientos de guías anuales contemporáneas.\n\nEn 3T26, las ventas superaron el techo de la banda en 267,834 − 265 = 2,834 y los gastos operativos excedieron su máximo en 169,260 − 149 = 20,260. El EBITDA ajustado de −18,047 quedó dentro del intervalo de −23 a −17. Para los próximos datos se conserva la guía de E263 sin una corrección arbitraria de ventas o gasto. En 7.7 se calcula qué implican sus extremos para el EBIT. Las dos últimas columnas del dictamen identifican la variable que se trasladará a 9.1 y el hecho que obligaría a modificarla.",
+          "body": "Evaluación cualitativa ratificada con reservas en G02.09 sobre la edición 7. Se observa fiabilidad comercial de corto plazo relativamente favorable, control del gasto menos consistente y previsiones plurianuales iniciales demasiado optimistas frente a los resultados realizados. Los ingresos del plan de salida a bolsa se comparan con los cinco ejercicios cerrados; solo 2022 superó su punto previsto. Para 2026, 9M real más guía Q4 (270–290 M USD) implica 972,248–992,248 M USD, no realizado; frente a plan 2021 de 1.159. La tabla de cinco métricas usa guía publicada en el trimestre anterior y resultado contemporáneo. S = favorable fuera de banda, D = dentro, I = desfavorable. Márgenes = beneficio bruto/ventas; para OpEx menor es favorable; EBITDA conserva signo. Los objetivos puntuales de Q1 2022 se tratan como umbrales y los intervalos como bandas; se conservan los efectos de redondeo y las exclusiones de guidance. No atribuir automáticamente toda desviación a gestión recurrente. Neutron ha sufrido retrasos y no existe plazo de FCF positivo validado con audio. En G03 se traducirá cada meta a variables operativas, capacidad, coste y financiación; no se aplica prima reputacional. Matriz de ingresos reconstruida: 3 por debajo, 9 dentro y 7 por encima de la banda de 19 trimestres cerrados comparables (Q1 2022–Q3 2026). Cumplimiento del mínimo 16/19 = 84,21 %, error medio firmado 0,42 % y error absoluto medio 3,97 %, con error calculado como 100 × (real / punto medio de banda − 1). No es probabilidad prospectiva ni distingue todo cambio de perímetro. Q1 2024 utilizó inicialmente 95–105 M USD en la publicación de Q3 2023 (E233), posteriormente 92–98 en Q4 2023 (E234), y realizó 92,767 (E241): 2,233 por debajo del mínimo inicial y 7,233 por debajo de su punto medio. La guía para el primer trimestre de 2024 se publicó en dos informes de resultados con distinta antelación. No se afirma exhaustividad de otras revisiones. Q4 2026 abierto. El plan de 2021 proyectaba 2023 EBITDA ajustado positivo de 26 M USD; fue −90,857 M. En 2025 proyectaba 168 y fue −101,190. La serie de flujo libre de caja histórico es CFO menos CapEx; el plan usaba EBITDA ajustado menos inversión y variación de circulante, por lo que la columna de contraste no representa errores de una misma métrica. Neutron pasó del vuelo previsto en 2024 a H2 2025, posteriormente Q4 2026 y después 2027, sin fecha firme. No trasladar sin ajuste la credibilidad de ventas trimestrales a la previsión de rentabilidad o a la puesta en servicio. Las reservas del dictamen de G02.09 se conservan en 13.4. No se asigna una puntuación numérica. Ensayo de sensibilidad de la muestra sustituyendo únicamente la banda de 1T24 del informe E234 por la temprana de E233, sin afirmar que sea una serie exhaustiva de primeras guías: 4/19 por debajo, 8/19 dentro y 7/19 por encima; mínimo 15/19 = 78,95 %, sesgo firmado 0,17 % y MAE 4,23 %. Fórmula idéntica (real/punto medio −1), datos de la tabla de 19 trimestres y única sustitución documentada. El margen trimestral GAAP no incumplió adversamente en 16/19 (igual proporción que ingresos); OpEx GAAP no adverso solo en 10/19 y EBITDA ajustado en 14/19. Por tanto no se califica el margen bruto de sistemáticamente optimista: la reserva es sobre gasto, rentabilidad plurianual y hitos tecnológicos. Q4 abierto: guía de ingresos 270–290 M USD, margen GAAP 34–36 %, OpEx GAAP 162–168, EBITDA ajustado −20 a −14 M USD (E263). Usar el rango fechado como referencia de corto plazo, no resultado; cualquier hipótesis de Neutron o Iridium modifica el perímetro y deberá explicarse desde actividad, costes y financiación.\n\nLa estimación del 8 de agosto de 2023 para el tercer trimestre era de 73–77 M USD. El 26 de septiembre, tras un aplazamiento, la compañía la redujo a 66–68 (REV233). Las ventas de 67,661 quedaron 5,339 por debajo del mínimo original y 0,661 por encima del centro revisado. Si solo se modifica ese trimestre en la serie principal, quedan 2 por debajo, 10 dentro y 7 por encima. Se cumple el mínimo en 17/19 (89,47 %), con error medio firmado del 0,99 % y absoluto del 3,51 %. El margen GAAP realizado del 22,1206 % queda dentro de la guía original del 21–23 % y supera la revisada del 18–20 %. Las tablas de márgenes conservan la fecha original.\n\nPara 4T23, la previsión de 65–69 y las ventas de 59,991 se mantienen. El intervalo de 59–61 se comunicó el 31 de enero de 2024, ya cerrado el ejercicio (PRE234). Contarlo como una predicción mejoraría artificialmente la precisión. La raya de la tabla indica que no se ha usado una segunda comunicación para ese trimestre.\n\nLa conciliación anual de E224 permite recuperar el EBITDA ajustado de 2021, −43,762 M USD, frente a los −48 del plan de salida a bolsa. El resultado fue 4,238 mejor que la previsión. Los cuatro ejercicios posteriores quedaron por debajo del plan. La desviación adversa de 2025 fue de 269,190 M, diferencia entre −101,190 y +168. Se trata de un contraste con el plan original, sujeto a cambios de perímetro y definiciones, y no de cinco incumplimientos de guías anuales contemporáneas.\n\nEn 3T26, las ventas superaron el techo de la banda en 267,834 − 265 = 2,834 y los gastos operativos excedieron su máximo en 169,260 − 149 = 20,260. El EBITDA ajustado de −18,047 quedó dentro del intervalo de −23 a −17. Para los próximos datos se conserva la guía de E263 sin una corrección arbitraria de ventas o gasto. En 7.7 se calcula qué implican sus extremos para el EBIT. Las dos últimas columnas del dictamen identifican la variable que se trasladará a 9.1 y el hecho que obligaría a modificarla.",
           "refs": [
             "K21",
             "K22",
@@ -6661,9 +6700,9 @@
                 ],
                 [
                   "Reservas y efecto concreto",
-                  "No ratificado",
-                  "Revisiones de guías no exhaustivas, audio, saldos e incentivos comparables parciales y revisión independiente pendientes",
-                  "Mantener bloqueada aprobación de G02 y escenario definitivo",
+                  "Ratificado con reservas el 15/12/2026",
+                  "Revisiones de guías no exhaustivas, audio, saldos e incentivos parciales",
+                  "Contrastar la guía por variable en G03 sin otorgar una prima reputacional",
                   "Diferencias de perímetro y fiabilidad de los supuestos",
                   "Reabrir la evaluación ante transcripción primaria contradictoria o nueva evidencia financiera"
                 ]
@@ -7776,7 +7815,7 @@
         {
           "id": "8.4",
           "status": "developed",
-          "body": "La adquisición de Iridium añadiría servicios y una red instalada, pero requiere autorización, canje, caja y financiación de la futura constelación. El contrato establece 27 USD en efectivo por acción elegible y relación de canje limitada entre 0,24 y 0,4 con collar. No se presume el número elegible al cierre. Aireon añade un préstamo de pago aplazado nominal 183,4 M USD y posibles supuestos de amortización anticipada. Las opcionalidades se valorarán por ramas condicionadas, no como ventas históricas de RKLB.\n\nIridium se analiza como compañía separada. Los servicios comerciales crecieron 29,3 M USD, de 394,7 a 424,0. De ese incremento, 26,3 corresponden a ingresos de Aireon incorporados en 2026. Si solo se restan esos ingresos, quedan 3,0 de crecimiento y una tasa del 0,76 % sobre la base de 2025. Este cálculo mantiene el resto de partidas sin ajustar. La expansión de terminales IoT convive con una caída de ingresos mensuales por usuario. El contrato EMSS aporta una tarifa fija anual de 110,5 M USD con extensión confirmada hasta marzo de 2027. Su facturación no depende del número de abonados.\n\nLa caja libre de Iridium de 202,468 M USD de nueve meses (3.14) es anterior a la financiación de la eventual compra y a las necesidades futuras de renovación de la red. Su deuda neta de 2.041,475 M tampoco se incorpora hoy a Rocket Lab. Globalstar permite contrastar la tendencia de IoT. Viasat refleja competencia en conectividad marítima, con una definición más amplia que los servicios móviles por satélite. El crecimiento en cada línea divide ventas del período de 2026 entre las de 2025 y resta uno.\n\nLa financiación cambió después del folleto del 26 de agosto (MERGER). La simulación contable original trabajaba con 105.956.272 acciones de Iridium a junio y un canje ilustrativo de 0,3894, equivalente a unos 41.259.372 títulos nuevos. En efectivo, 105.956.272 × 27 USD = 2.860,819 M USD redondeados. El valor preliminar comunicado de los títulos es 2.860,533 M. Multiplicar los títulos por el precio medio ponderado redondeado de 69,33 USD da 2.860,512 M. Se conserva la diferencia de 0,021 sin ajustar el precio publicado. Los incentivos suman 80,682 + 5,443 + 7,674 = 93,799. Al añadir 1.774,721 de amortización de deuda, el valor contable preliminar publicado era 7.589,872 M. Es un cálculo histórico sobre una fecha simulada. El número de acciones, precio y deuda pueden cambiar.\n\nEl 15 de septiembre los acreedores permitieron mantener el préstamo y la línea renovable tras el cambio de control. La compañía comunicó haber cubierto la necesidad de financiación con las emisiones y la liquidez disponible. Canceló el compromiso puente de 3.600 M USD sin disponer de él. El 10-Q confirma ese cambio. No se computa el préstamo puente como caja ni como deuda. La enmienda permite retener el principal en lugar de devolverlo en la fecha de compra. Persiste la deuda y Rocket Lab USA asumirá una garantía al cierre.\n\nLa tabla modifica únicamente la amortización del préstamo antiguo. Los demás pagos se congelan para aislar su efecto. Los 18 y 229,236 M son hipótesis del folleto de agosto, no costes adicionales a deducir sin comprobar lo ya pagado. Otros préstamos, contraprestaciones, gastos incurridos y el efectivo entre septiembre y cierre exigen actualización. Por ello, 3.108,055 M es una sensibilidad y no la factura definitiva ni la deuda neta del grupo futuro.\n\nEl préstamo vence en septiembre de 2030. Si se selecciona SOFR, el diferencial pasaría de 2,25 a entre 2,50 y 3,00 puntos tras el cierre, según la calificación crediticia. Con SOFR y principal constantes, sobre los 1.774,721 M de la simulación anterior y por encima del suelo, el aumento anual sería de 4,437 a 13,310 M USD antes de coberturas. Es el incremento del diferencial y no el interés total. Para cada 100 puntos básicos adicionales de tipo sin cobertura, la sensibilidad anual sería 1.774,721 × 1 % = 17,747 M. El pago aplazado por Aireon es una obligación distinta. Requiere comprobar saldo, vencimiento y exigibilidad antes de incorporar la deuda de Iridium.\n\nSi la operación no se consuma, no se emiten los títulos de canje ni se paga el importe por acción. Las emisiones de mercado ya hechas seguirían en circulación. IRFIN prevé utilizar el remanente en crecimiento, adquisiciones u operaciones generales. El retorno de ese uso alternativo debe analizarse por separado.",
+          "body": "La adquisición de Iridium añadiría servicios y una red instalada, pero requiere autorización, canje, caja y financiación de la futura constelación. El contrato establece 27 USD en efectivo por acción elegible y relación de canje limitada entre 0,24 y 0,4 con collar. No se presume el número elegible al cierre. Aireon añade un préstamo de pago aplazado nominal 183,4 M USD y posibles supuestos de amortización anticipada. Las opcionalidades se valorarán por ramas condicionadas, no como ventas históricas de RKLB.\n\nIridium se analiza como compañía separada. Los servicios comerciales crecieron 29,3 M USD, de 394,7 a 424,0. De ese incremento, 26,3 corresponden a ingresos de Aireon incorporados en 2026. Si solo se restan esos ingresos, quedan 3,0 de crecimiento y una tasa del 0,76 % sobre la base de 2025. Este cálculo mantiene el resto de partidas sin ajustar. La expansión de terminales IoT convive con una caída de ingresos mensuales por usuario. El contrato EMSS aporta una tarifa fija anual de 110,5 M USD con extensión confirmada hasta marzo de 2027. Su facturación no depende del número de abonados.\n\nLa caja libre de Iridium de 202,468 M USD de nueve meses (3.14) es anterior a la financiación de la eventual compra y a las necesidades futuras de renovación de la red. Su deuda neta de 2.041,475 M tampoco se incorpora hoy a Rocket Lab. Globalstar permite contrastar la tendencia de IoT. Viasat refleja competencia en conectividad marítima, con una definición más amplia que los servicios móviles por satélite. El crecimiento en cada línea divide ventas del período de 2026 entre las de 2025 y resta uno.\n\nLa financiación cambió después del folleto del 26 de agosto (MERGER). La simulación contable original trabajaba con 105.956.272 acciones de Iridium a junio y un canje ilustrativo de 0,3894, equivalente a unos 41.259.372 títulos nuevos. En efectivo, 105.956.272 × 27 USD = 2.860,819 M USD redondeados. El valor preliminar comunicado de los títulos es 2.860,533 M. Multiplicar los títulos por el precio medio ponderado redondeado de 69,33 USD da 2.860,512 M. Se conserva la diferencia de 0,021 sin ajustar el precio publicado. Los incentivos suman 80,682 + 5,443 + 7,674 = 93,799. Al añadir 1.774,721 de amortización de deuda, el valor contable preliminar publicado era 7.589,872 M. Es un cálculo histórico sobre una fecha simulada. El número de acciones, precio y deuda pueden cambiar.\n\nEl 15 de septiembre los acreedores permitieron mantener el préstamo y la línea renovable tras el cambio de control. La compañía comunicó haber cubierto la necesidad de financiación con las emisiones y la liquidez disponible. Canceló el compromiso puente de 3.600 M USD sin disponer de él. El 10-Q confirma ese cambio. No se computa el préstamo puente como caja ni como deuda. La enmienda permite retener el principal en lugar de devolverlo en la fecha de compra. Persiste la deuda y Rocket Lab USA asumirá una garantía al cierre.\n\nLa tabla modifica únicamente la amortización del préstamo antiguo. Los demás pagos se congelan para aislar su efecto. Los 18 y 229,236 M son hipótesis del folleto de agosto, no costes adicionales a deducir sin comprobar lo ya pagado. Otros préstamos, contraprestaciones, gastos incurridos y el efectivo entre septiembre y cierre exigen actualización. Por ello, 3.108,055 M es una sensibilidad y no la factura definitiva ni la deuda neta del grupo futuro.\n\nEl préstamo vence en septiembre de 2030. Si se selecciona SOFR, el diferencial pasaría de 2,25 a entre 2,50 y 3,00 puntos tras el cierre, según la calificación crediticia. Con SOFR y principal constantes, sobre los 1.774,721 M de la simulación anterior y por encima del suelo, el aumento anual sería de 4,437 a 13,310 M USD antes de coberturas. Es el incremento del diferencial y no el interés total. Para cada 100 puntos básicos adicionales de tipo sin cobertura, la sensibilidad anual sería 1.774,721 × 1 % = 17,747 M. El pago aplazado por Aireon es una obligación distinta. Requiere comprobar saldo, vencimiento y exigibilidad antes de incorporar la deuda de Iridium.\n\nSi la operación no se consuma, no se emiten los títulos de canje ni se paga el importe por acción. Las emisiones de mercado ya hechas seguirían en circulación. IRFIN prevé utilizar el remanente en crecimiento, adquisiciones u operaciones generales. El retorno de ese uso alternativo debe analizarse por separado.\n\nLa fabricación de plataformas para Equatys y los servicios de conectividad de una eventual combinación con Iridium tienen clientes y economías distintas. Se separan ingresos de fabricación, contratos de red y posibles sinergias para evitar monetizar dos veces una misma oportunidad.",
           "refs": [
             "IRDM",
             "MERGER",
@@ -7785,7 +7824,8 @@
             "GSAT",
             "VSAT",
             "Q326",
-            "IRFIN"
+            "IRFIN",
+            "EQUATYS"
           ],
           "tables": [
             {
@@ -8009,7 +8049,7 @@
         {
           "id": "8.5.6",
           "status": "developed",
-          "body": "Mejoraría la evaluación si el incremento del beneficio bruto supera al de gastos a la vez que mejoran los cobros y la caja por acción. La empeoraría una pérdida contractual que se repita tras corregir fechas o una ampliación necesaria para cubrir pérdidas ordinarias. Un trimestre afortunado por anticipos o un hito sin aceptación comercial no basta.",
+          "body": "Mejoraría la evaluación si el incremento del beneficio bruto supera al de gastos a la vez que mejoran los cobros y la caja por acción. La empeoraría una pérdida contractual que se repita tras corregir fechas o una ampliación necesaria para cubrir pérdidas ordinarias. Un trimestre afortunado por anticipos o un hito sin aceptación comercial no basta.\n\nLos anuncios posteriores al trimestre se siguen fuera del saldo de septiembre. La adjudicación de Equatys equivale al 16,54 % de 3.572,965 M. Solo se usa como referencia de escala. No se suma al saldo publicado ni se equipara a ingreso realizado. La actualización de actividad del 10 de diciembre se mantiene sin atribución económica adicional.",
           "refs": [
             "Q326",
             "E263",
@@ -8019,7 +8059,11 @@
             "Q225",
             "Q325",
             "Q126",
-            "N8K"
+            "N8K",
+            "EQUATYS",
+            "GDCRK",
+            "GDCNASA",
+            "NEWSDEC"
           ],
           "tables": [
             {
@@ -8087,6 +8131,32 @@
                   "No antes de 2027",
                   "Capacidad",
                   "E263 · N8K"
+                ]
+              ]
+            },
+            {
+              "title": "Adjudicaciones de diciembre y condiciones por verificar",
+              "columns": [
+                "Programa",
+                "Fecha",
+                "Importe comunicado",
+                "Dato que falta",
+                "Control"
+              ],
+              "rows": [
+                [
+                  "Equatys",
+                  "14/12/2026",
+                  "591 M USD por 160 plataformas y alcance relacionado",
+                  "Alta en cartera, entregas, anticipos y margen",
+                  "Excluir opciones y evitar doble conteo con Sistemas"
+                ],
+                [
+                  "GDC",
+                  "08/12/2026",
+                  "NASA estima 31 a 36 M USD. Rocket Lab comunica hasta 36,8 M",
+                  "Asignación, prestaciones, extensiones y fecha",
+                  "Evitar sumar los dos importes o duplicar segmentos"
                 ]
               ]
             },
@@ -8186,9 +8256,2099 @@
           ]
         },
         {
+          "id": "9.1",
+          "status": "in_progress",
+          "body": "El ejercicio base combina los nueve meses realizados con la última guía. Se distingue cada dato publicado de las hipótesis de cadencia, monetización y coste. Los períodos fiscales terminan en diciembre. Todos los importes son millones de USD salvo unidades, porcentaje o precio por acción. La compra de Iridium se trata por separado.",
+          "refs": [
+            "Q326",
+            "E263",
+            "MERGER",
+            "IRDM"
+          ],
+          "tables": []
+        },
+        {
+          "id": "9.1.1",
+          "status": "in_progress",
+          "body": "El último balance disponible precede a la fecha de valoración. Se conservan las compras ya consolidadas, las emisiones realizadas y la caja cobrada. La otra rama incorpora Iridium solo desde una eventual consumación. Ni la aprobación de los accionistas ni la admisión a trámite en la FCC acreditan el cierre.",
+          "refs": [
+            "Q326",
+            "IRDM",
+            "IRFIN",
+            "FCC"
+          ],
+          "tables": []
+        },
+        {
+          "id": "9.1.2",
+          "status": "in_progress",
+          "body": "La actividad existente se descompone en volumen equivalente por ingreso unitario y servicios reconocidos por avance. La referencia de 8,7 M por misión no es una tarifa fija. El comunicado recoge 16 encargos de Neutron y 70 M de precio base en algunos contratos. Extrapolar ese precio a toda la cartera sobrestimaría su visibilidad.\n\nLa primera adjudicación para Equatys refuerza el argumento de escala. Se sigue como parte de la demanda que puede cubrir la trayectoria de Sistemas. Carecemos de un desglose que permita añadirla íntegramente a ventas ya proyectadas. Las opciones no ejercidas quedan fuera. En GDC, la agencia estima entre 31 y 36 M según alcance y extensiones, mientras que la empresa indica hasta 36,8 M. Son magnitudes del mismo programa.",
+          "refs": [
+            "Q326",
+            "E263",
+            "EQUATYS",
+            "GDCNASA",
+            "GDCRK"
+          ],
+          "tables": []
+        },
+        {
+          "id": "9.1.3",
+          "status": "in_progress",
+          "body": "El objetivo de largo plazo recogido en 7.7 carece de fecha cerrada. Con el extremo menos exigente, cada 100 de ingresos exigiría 50 de margen bruto, 18 de I+D y 12 de administración. Quedarían 20 de EBIT. Los nueve meses realizados arrojan 35,76 de margen bruto y gastos de 443,812 / 702,248 = 63,20 por cada 100 de ventas.",
+          "refs": [
+            "ID22",
+            "Q326"
+          ],
+          "tables": []
+        },
+        {
+          "id": "9.1.4",
+          "status": "in_progress",
+          "body": "En 6.6 se alcanzó el suelo de ventas en 16 de 19 comparaciones y se excedió el techo de gasto en nueve. Se mantiene la guía completa para el período abierto. En el análisis se sustituyen primero ventas, luego margen y gasto. El orden modifica los efectos parciales. Se evita añadir una prima por credibilidad.",
+          "refs": [
+            "E263",
+            "Q326",
+            "SPAC",
+            "ID22"
+          ],
+          "tables": []
+        },
+        {
+          "id": "9.1.5",
+          "status": "in_progress",
+          "body": "Sobre los últimos doce meses, la inversión de 133,839 representó el 15,18 % de 881,900. El circulante absorbió 108,018 frente a un aumento interanual de ventas de 327,365. Su relación del 33,00 % depende de anticipos, compras y cobros por hitos. Mantenerla y rebajarla son pruebas separadas.",
+          "refs": [
+            "K25",
+            "Q326",
+            "Q325",
+            "K24",
+            "Q324"
+          ],
+          "tables": []
+        },
+        {
+          "id": "9.1.6",
+          "status": "in_progress",
+          "body": "Al centro de la guía de 4T, el coste de ventas implícito asciende a 280 × 65 % = 182. Añadir 165 de gasto operativo exige 347 para cubrir los costes observados en esa hipótesis. A un margen bruto fijo del 35 % y gasto constante el equilibrio exige 165 / 0,35 = 471,43 de ventas trimestrales. Esta identidad ignora costes adicionales al ampliar capacidad.",
+          "refs": [
+            "Q326",
+            "E263"
+          ],
+          "tables": []
+        },
+        {
+          "id": "9.1.7",
+          "status": "in_progress",
+          "body": "Desde el 14/12/2026 al 31/12/2031 transcurren 1.843 días, equivalentes a 5,045859 años al dividir por 365,25. Se muestran por separado cinco años exactos y el intervalo entre fechas. La transición de 2032 a 2036 evita suponer madurez al primer ejercicio rentable.",
+          "refs": [
+            "PRKLB",
+            "PRECIOREF",
+            "Q326"
+          ],
+          "tables": []
+        },
+        {
+          "id": "9.1.8",
+          "status": "in_progress",
+          "body": "El plan de 2021 preveía 1.159 en ventas para 2026. Sumar los 702,248 realizados a los 270–290 de la última guía produce 972,248–992,248. La diferencia respecto del plan va de −186,752 a −166,752. Este puente es provisional y la composición del grupo cambió.",
+          "refs": [
+            "SPAC",
+            "Q326",
+            "E263"
+          ],
+          "tables": []
+        },
+        {
+          "id": "9.1.9",
+          "status": "in_progress",
+          "body": "Por cada 100 de ingresos de los nueve meses se incurrió en 64,24 de coste de ventas. Reducirlo a 50 exigiría 14,24 puntos de mejora en margen, antes del gasto operativo. Deben comprobarse utilización, precio neto, averías y costes indirectos en vez de atribuir toda la brecha al volumen.",
+          "refs": [
+            "ID22",
+            "Q326"
+          ],
+          "tables": []
+        },
+        {
+          "id": "9.2",
+          "status": "in_progress",
+          "body": "El primer paso de la proyección a cinco años es separar ventas contratadas, ventas por captar y volumen aún sin actividad comercial demostrada. Para cada ejercicio se calcula primero el margen bruto, después el gasto y finalmente la reinversión. La banda de enlace es una estimación mecánica con los extremos publicados. Las trayectorias posteriores se someten a las pruebas de G04.",
+          "refs": [
+            "Q326",
+            "E263"
+          ],
+          "tables": [
+            {
+              "title": "Enlace entre los nueve meses y el ejercicio 2026 · M USD",
+              "columns": [
+                "Combinación",
+                "Ventas 4T",
+                "Margen bruto",
+                "Gastos",
+                "EBIT 4T",
+                "Ventas año",
+                "EBIT año"
+              ],
+              "rows": [
+                [
+                  "Adversa",
+                  "270,000",
+                  "34,0 %",
+                  "168,000",
+                  "−76,200",
+                  "972,248",
+                  "−268,872"
+                ],
+                [
+                  "Centro",
+                  "280,000",
+                  "35,0 %",
+                  "165,000",
+                  "−67,000",
+                  "982,248",
+                  "−259,672"
+                ],
+                [
+                  "Favorable",
+                  "290,000",
+                  "36,0 %",
+                  "162,000",
+                  "−57,600",
+                  "992,248",
+                  "−250,272"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "9.2.1",
+          "status": "in_progress",
+          "body": "El centro del EBITDA ajustado previsto de −14 a −20 es −17. Frente al EBIT central implícito de −67 media una diferencia de 50. Su conversión a efectivo exige identificar amortización, remuneración, ajustes, inversión y capital circulante. Esa diferencia por sí sola no acredita un cobro.",
+          "refs": [
+            "Q326",
+            "E263"
+          ],
+          "tables": []
+        },
+        {
+          "id": "9.2.2",
+          "status": "in_progress",
+          "body": "Del 30 de septiembre a diciembre se incorpora un único trimestre. La guía estima 45 de ingreso neto por intereses. Se trata fuera del resultado operativo. La media trimestral de amortización de los nueve meses es 57,651 / 3 = 19,217 y la de inversión pagada es 84,185 / 3 = 28,062. Son referencias históricas, sujetas a estacionalidad.",
+          "refs": [
+            "Q326",
+            "E263"
+          ],
+          "tables": []
+        },
+        {
+          "id": "9.2.3",
+          "status": "in_progress",
+          "body": "Se parte de EBIT según GAAP con remuneración en acciones reconocida. Para estimar el beneficio operativo después de impuestos se separan pérdidas fiscales y la carga sobre beneficios positivos. La inversión de crecimiento reduce la caja disponible y se distingue del mantenimiento, que no está desglosado por el emisor.",
+          "refs": [
+            "Q326",
+            "K25"
+          ],
+          "tables": []
+        },
+        {
+          "id": "9.3",
+          "status": "in_progress",
+          "body": "La caja disponible depende del calendario y de las restricciones de uso. La cobertura del pago de una adquisición al cierre y la capacidad de devolver deuda años después son preguntas distintas. El modelo contrasta la continuidad autónoma y el cierre condicionado, sin sumar sinergias a la caja contratada.",
+          "refs": [
+            "Q326",
+            "IRDM",
+            "IRFIN",
+            "MERGER",
+            "FCC"
+          ],
+          "tables": []
+        },
+        {
+          "id": "9.3.1",
+          "status": "in_progress",
+          "body": "La modificación de septiembre permite conservar el préstamo principal de Iridium, con vencimiento en septiembre de 2030. La deuda dispuesta en la línea asciende a 50. El principal agregado de los préstamos a plazo y de Aireon es 2.109,5 y excluye esa línea. El folleto contempla liquidar los préstamos de Aireon al cierre. El préstamo de vendedores por 183,4 vence en julio de 2027 si se mantiene.",
+          "refs": [
+            "Q326",
+            "IRDM",
+            "IRFIN",
+            "MERGER",
+            "FCC"
+          ],
+          "tables": []
+        },
+        {
+          "id": "9.3.2",
+          "status": "in_progress",
+          "body": "La documentación anterior contemplaba un puente de 3.600. La actualización de septiembre confirma su cancelación. No se cuenta como liquidez disponible. El pago de compromisos, las garantías y la caja mínima deben distinguirse de la caja y valores contables. Los costes de transacción históricos se revisan para evitar imputarlos por duplicado.",
+          "refs": [
+            "Q326",
+            "IRDM",
+            "IRFIN",
+            "MERGER",
+            "FCC"
+          ],
+          "tables": []
+        },
+        {
+          "id": "9.3.3",
+          "status": "in_progress",
+          "body": "El ATM completado aporta fondos que ya figuran en el balance de septiembre. Para un nuevo déficit se deben distinguir la refinanciación del principal, la ampliación neta de gastos y la falta de cobertura. Ninguna ampliación hipotética se considera comprometida. El importe de la deuda refinanciada permanece en el puente de capital.",
+          "refs": [
+            "Q326",
+            "IRDM",
+            "IRFIN",
+            "MERGER",
+            "FCC"
+          ],
+          "tables": []
+        },
+        {
+          "id": "9.3.4",
+          "status": "in_progress",
+          "body": "Con las 106,158479 millones de acciones de Iridium de su portada, el componente fijo sería 27 × 106,158479 = 2.866,279. El coeficiente de canje es 0,40 hasta 67,50 USD de media contractual, 0,24 desde 112,50 USD y 27 dividido por esa media, redondeado a cuatro decimales, entre ambos. El intervalo ilustrativo sería de 25,478035 a 42,463392 millones de acciones antes de premios y otros ajustes. La media contractual de diez sesiones se conocerá al cierre.",
+          "refs": [
+            "Q326",
+            "IRDM",
+            "IRFIN",
+            "MERGER",
+            "FCC"
+          ],
+          "tables": []
+        },
+        {
+          "id": "9.3.5",
+          "status": "in_progress",
+          "body": "El control de continuidad compara caja disponible, servicio de deuda y reserva operativa cada mes. Si la cobertura depende de recursos sin acreditar se suspende la salida de esa trayectoria. La prueba también se repite reduciendo la reserva y desplazando los cobros dentro del ejercicio. La insuficiencia frente a una reserva elegida por el analista no demuestra insolvencia.",
+          "refs": [
+            "Q326",
+            "IRDM",
+            "IRFIN",
+            "MERGER",
+            "FCC"
+          ],
+          "tables": []
+        },
+        {
+          "id": "9.4",
+          "status": "developed",
+          "body": "Se reconstruyen 21 períodos desde septiembre de 2021 hasta septiembre de 2026. La sesión es la primera que abrió después de la aceptación del 10-Q o 10-K en Nueva York, aunque una nota de resultados se adelantara. En los trimestres se añade al ejercicio anterior el acumulado corriente y se resta el comparativo. Los cierres de cotización se emplean sin dividendos. La última columna identifica el documento regulatorio. Las acciones se expresan en millones de títulos equivalentes. Las ventas, capitalización, deuda, liquidez y valor de empresa están en M USD.\n\nLa referencia separada del 14/12/2026 mantiene ventas de 881,900 y deuda financiera de 3,005. Con 680,423365 millones de acciones equivalentes y 56,92 USD se obtienen 38.729,698 de capitalización y 34.028,854 de valor de empresa al deducir 4.703,849 de liquidez. P/S es 43,92 y EV/ventas 38,59. La referencia no entra en las estadísticas de los 21 cierres.",
+          "refs": [
+            "H20210930",
+            "K21",
+            "H20220331",
+            "H20220630",
+            "H20220930",
+            "K22",
+            "H20230331",
+            "H20230630",
+            "H20230930",
+            "K23",
+            "H20240331",
+            "H20240630",
+            "Q324",
+            "K24",
+            "Q125",
+            "Q225",
+            "Q325",
+            "K25",
+            "Q126",
+            "Q226",
+            "Q326",
+            "FY20",
+            "PRKLB",
+            "PRECIOREF"
+          ],
+          "tables": [
+            {
+              "title": "Ventas LTM y mercado tras cada registro de la SEC",
+              "columns": [
+                "Período",
+                "Sesión",
+                "Ventas",
+                "USD",
+                "Acc. M",
+                "Capitaliz.",
+                "Deuda",
+                "Caja y valores",
+                "EV",
+                "P/S",
+                "EV/ventas",
+                "SEC"
+              ],
+              "rows": [
+                [
+                  "2021T3",
+                  "2021-11-16",
+                  "50,496",
+                  "15,48",
+                  "449,039446",
+                  "6951,131",
+                  "99,423",
+                  "792,660",
+                  "6257,894",
+                  "137,65705",
+                  "123,92850",
+                  "H20210930"
+                ],
+                [
+                  "2021T4",
+                  "2022-03-24",
+                  "62,237",
+                  "8,64",
+                  "450,180479",
+                  "3889,559",
+                  "100,124",
+                  "690,959",
+                  "3298,724",
+                  "62,49593",
+                  "53,00262",
+                  "K21"
+                ],
+                [
+                  "2022T1",
+                  "2022-05-17",
+                  "84,748",
+                  "5,66",
+                  "462,742812",
+                  "2619,124",
+                  "100,813",
+                  "603,144",
+                  "2116,793",
+                  "30,90485",
+                  "24,97750",
+                  "H20220331"
+                ],
+                [
+                  "2022T2",
+                  "2022-08-12",
+                  "128,942",
+                  "7,10",
+                  "468,377065",
+                  "3325,477",
+                  "101,515",
+                  "542,511",
+                  "2884,481",
+                  "25,79049",
+                  "22,37038",
+                  "H20220630"
+                ],
+                [
+                  "2022T3",
+                  "2022-11-10",
+                  "186,712",
+                  "5,31",
+                  "472,746850",
+                  "2510,286",
+                  "102,230",
+                  "512,458",
+                  "2100,058",
+                  "13,44469",
+                  "11,24758",
+                  "H20220930"
+                ],
+                [
+                  "2022T4",
+                  "2023-03-08",
+                  "210,996",
+                  "4,29",
+                  "475,356517",
+                  "2039,279",
+                  "102,949",
+                  "480,984",
+                  "1661,244",
+                  "9,66501",
+                  "7,87335",
+                  "K22"
+                ],
+                [
+                  "2023T1",
+                  "2023-05-10",
+                  "225,188",
+                  "4,12",
+                  "478,153075",
+                  "1969,991",
+                  "103,658",
+                  "446,642",
+                  "1627,007",
+                  "8,74820",
+                  "7,22510",
+                  "H20230331"
+                ],
+                [
+                  "2023T2",
+                  "2023-08-09",
+                  "231,759",
+                  "6,45",
+                  "482,603474",
+                  "3112,792",
+                  "104,381",
+                  "415,119",
+                  "2802,054",
+                  "13,43116",
+                  "12,09038",
+                  "H20230630"
+                ],
+                [
+                  "2023T3",
+                  "2023-11-09",
+                  "236,363",
+                  "4,28",
+                  "485,857768",
+                  "2079,471",
+                  "105,116",
+                  "370,368",
+                  "1814,219",
+                  "8,79779",
+                  "7,67556",
+                  "H20230930"
+                ],
+                [
+                  "2023T4",
+                  "2024-02-29",
+                  "244,592",
+                  "4,59",
+                  "488,923055",
+                  "2244,157",
+                  "105,351",
+                  "324,020",
+                  "2025,488",
+                  "9,17510",
+                  "8,28109",
+                  "K23"
+                ],
+                [
+                  "2024T1",
+                  "2024-05-07",
+                  "282,464",
+                  "3,97",
+                  "492,670716",
+                  "1955,903",
+                  "407,542",
+                  "561,088",
+                  "1802,357",
+                  "6,92443",
+                  "6,38084",
+                  "H20240331"
+                ],
+                [
+                  "2024T2",
+                  "2024-08-09",
+                  "326,670",
+                  "5,37",
+                  "496,500849",
+                  "2666,210",
+                  "405,750",
+                  "543,165",
+                  "2528,795",
+                  "8,16178",
+                  "7,74113",
+                  "H20240630"
+                ],
+                [
+                  "2024T3",
+                  "2024-11-13",
+                  "363,817",
+                  "18,83",
+                  "499,700976",
+                  "9409,369",
+                  "403,538",
+                  "503,681",
+                  "9309,226",
+                  "25,86292",
+                  "25,58766",
+                  "Q324"
+                ],
+                [
+                  "2024T4",
+                  "2025-02-28",
+                  "436,214",
+                  "20,49",
+                  "504,453785",
+                  "10336,258",
+                  "401,486",
+                  "479,677",
+                  "10258,067",
+                  "23,69538",
+                  "23,51613",
+                  "K24"
+                ],
+                [
+                  "2025T1",
+                  "2025-05-09",
+                  "466,016",
+                  "20,51",
+                  "511,492231",
+                  "10490,706",
+                  "424,144",
+                  "512,343",
+                  "10402,507",
+                  "22,51147",
+                  "22,32221",
+                  "Q125"
+                ],
+                [
+                  "2025T2",
+                  "2025-08-08",
+                  "504,263",
+                  "44,69",
+                  "525,277899",
+                  "23474,669",
+                  "416,689",
+                  "749,299",
+                  "23142,059",
+                  "46,55243",
+                  "45,89284",
+                  "Q225"
+                ],
+                [
+                  "2025T3",
+                  "2025-11-11",
+                  "554,535",
+                  "51,24",
+                  "542,175866",
+                  "27781,091",
+                  "415,371",
+                  "1022,942",
+                  "27173,520",
+                  "50,09799",
+                  "49,00235",
+                  "Q325"
+                ],
+                [
+                  "2025T4",
+                  "2026-02-27",
+                  "601,799",
+                  "69,10",
+                  "589,525802",
+                  "40736,233",
+                  "154,111",
+                  "1098,824",
+                  "39791,520",
+                  "67,69076",
+                  "66,12095",
+                  "K25"
+                ],
+                [
+                  "2026T1",
+                  "2026-05-08",
+                  "679,578",
+                  "105,47",
+                  "621,718750",
+                  "65572,677",
+                  "38,585",
+                  "1476,845",
+                  "64134,417",
+                  "96,49029",
+                  "94,37389",
+                  "Q126"
+                ],
+                [
+                  "2026T2",
+                  "2026-08-11",
+                  "769,146",
+                  "80,01",
+                  "639,131688",
+                  "51136,926",
+                  "14,845",
+                  "2387,590",
+                  "48764,181",
+                  "66,48533",
+                  "63,40042",
+                  "Q226"
+                ],
+                [
+                  "2026T3",
+                  "2026-11-10",
+                  "881,900",
+                  "62,71",
+                  "680,114963",
+                  "42650,009",
+                  "3,005",
+                  "4703,849",
+                  "37949,165",
+                  "48,36150",
+                  "43,03114",
+                  "Q326"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "9.4.1",
+          "status": "developed",
+          "body": "Del primer cierre a la referencia de diciembre, las ventas se multiplicaron por 17,465 y los títulos por 1,515. Las ventas por acción aumentaron un 1.052,57 % y la cotización un 267,70 %. La cartera sirve como indicador de demanda contratada. La serie homogénea enlazada con 8.5.6 comienza en el primer trimestre de 2025 y utiliza importes trimestrales, a diferencia de la serie móvil de cinco años.",
+          "refs": [
+            "H20210930",
+            "K21",
+            "H20220331",
+            "H20220630",
+            "H20220930",
+            "K22",
+            "H20230331",
+            "H20230630",
+            "H20230930",
+            "K23",
+            "H20240331",
+            "H20240630",
+            "Q324",
+            "K24",
+            "Q125",
+            "Q225",
+            "Q325",
+            "K25",
+            "Q126",
+            "Q226",
+            "Q326",
+            "FY20",
+            "PRKLB",
+            "PRECIOREF"
+          ],
+          "tables": [
+            {
+              "title": "Actividad trimestral y precio · M USD salvo acción",
+              "columns": [
+                "Período",
+                "Cartera",
+                "Ventas",
+                "Bruto",
+                "USD",
+                "Fuente"
+              ],
+              "rows": [
+                [
+                  "2025T1",
+                  "1066,946",
+                  "122,569",
+                  "35,247",
+                  "20,51",
+                  "Q125"
+                ],
+                [
+                  "2025T2",
+                  "995,410",
+                  "144,498",
+                  "46,388",
+                  "44,69",
+                  "Q225"
+                ],
+                [
+                  "2025T3",
+                  "1095,977",
+                  "155,080",
+                  "57,314",
+                  "51,24",
+                  "Q325"
+                ],
+                [
+                  "2025T4",
+                  "1847,322",
+                  "179,652",
+                  "68,232",
+                  "69,10",
+                  "K25"
+                ],
+                [
+                  "2026T1",
+                  "2219,756",
+                  "200,348",
+                  "76,493",
+                  "105,47",
+                  "Q126"
+                ],
+                [
+                  "2026T2",
+                  "2355,949",
+                  "234,066",
+                  "84,576",
+                  "80,01",
+                  "Q226"
+                ],
+                [
+                  "2026T3",
+                  "3572,965",
+                  "267,834",
+                  "90,071",
+                  "62,71",
+                  "Q326"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "9.4.2",
+          "status": "developed",
+          "body": "El EV dividido por ventas oscila entre 6,38 y 123,93 veces, con desviación típica muestral de 31,76. El P/S oscila entre 6,92 y 137,66 veces. Se excluyen del múltiplo de beneficio bruto las dos observaciones no positivas. El denominador de 0,431 del 1T22 distorsiona el valor y se conserva visible. En el gráfico de múltiplos de actividad se emplea escala logarítmica.",
+          "refs": [
+            "H20210930",
+            "K21",
+            "H20220331",
+            "H20220630",
+            "H20220930",
+            "K22",
+            "H20230331",
+            "H20230630",
+            "H20230930",
+            "K23",
+            "H20240331",
+            "H20240630",
+            "Q324",
+            "K24",
+            "Q125",
+            "Q225",
+            "Q325",
+            "K25",
+            "Q126",
+            "Q226",
+            "Q326",
+            "FY20",
+            "PRKLB",
+            "PRECIOREF"
+          ],
+          "tables": [
+            {
+              "title": "Actividad y conversión LTM · M USD salvo múltiplo",
+              "columns": [
+                "Período",
+                "Ventas",
+                "Bruto",
+                "EBIT",
+                "D&A",
+                "Δ circulante",
+                "CFO",
+                "CapEx",
+                "Normalizado máx.",
+                "FCFF aprox.",
+                "CFO − CapEx",
+                "EV/bruto"
+              ],
+              "rows": [
+                [
+                  "2021T3",
+                  "50,496",
+                  "−12,632",
+                  "−96,524",
+                  "10,349",
+                  "−6,404",
+                  "−56,219",
+                  "18,818",
+                  "−79,771",
+                  "−98,589",
+                  "−75,037",
+                  "N/M"
+                ],
+                [
+                  "2021T4",
+                  "62,237",
+                  "−1,893",
+                  "−102,053",
+                  "10,851",
+                  "2,039",
+                  "−71,791",
+                  "25,699",
+                  "−93,241",
+                  "−118,940",
+                  "−97,490",
+                  "N/M"
+                ],
+                [
+                  "2022T1",
+                  "84,748",
+                  "0,431",
+                  "−122,582",
+                  "14,542",
+                  "1,777",
+                  "−82,651",
+                  "27,895",
+                  "−109,817",
+                  "−137,712",
+                  "−110,546",
+                  "4911,35340"
+                ],
+                [
+                  "2022T2",
+                  "128,942",
+                  "2,926",
+                  "−142,607",
+                  "19,741",
+                  "18,627",
+                  "−99,804",
+                  "39,070",
+                  "−141,493",
+                  "−180,563",
+                  "−138,874",
+                  "985,81038"
+                ],
+                [
+                  "2022T3",
+                  "186,712",
+                  "23,845",
+                  "−122,312",
+                  "25,031",
+                  "50,197",
+                  "−109,506",
+                  "41,671",
+                  "−147,478",
+                  "−189,149",
+                  "−151,177",
+                  "88,07120"
+                ],
+                [
+                  "2022T4",
+                  "210,996",
+                  "18,990",
+                  "−135,204",
+                  "29,947",
+                  "37,596",
+                  "−106,538",
+                  "42,412",
+                  "−142,853",
+                  "−185,265",
+                  "−148,950",
+                  "87,47996"
+                ],
+                [
+                  "2023T1",
+                  "225,188",
+                  "21,612",
+                  "−148,401",
+                  "30,892",
+                  "32,407",
+                  "−105,584",
+                  "48,844",
+                  "−149,916",
+                  "−198,760",
+                  "−154,428",
+                  "75,28256"
+                ],
+                [
+                  "2023T2",
+                  "231,759",
+                  "31,247",
+                  "−160,401",
+                  "29,995",
+                  "−17,198",
+                  "−73,392",
+                  "46,588",
+                  "−113,208",
+                  "−159,796",
+                  "−119,980",
+                  "89,67435"
+                ],
+                [
+                  "2023T3",
+                  "236,363",
+                  "37,747",
+                  "−167,258",
+                  "29,934",
+                  "−28,242",
+                  "−75,596",
+                  "59,286",
+                  "−109,082",
+                  "−168,368",
+                  "−134,882",
+                  "48,06261"
+                ],
+                [
+                  "2023T4",
+                  "244,592",
+                  "51,409",
+                  "−177,918",
+                  "29,744",
+                  "−9,026",
+                  "−98,867",
+                  "54,707",
+                  "−139,148",
+                  "−193,855",
+                  "−153,574",
+                  "39,39948"
+                ],
+                [
+                  "2024T1",
+                  "282,464",
+                  "69,226",
+                  "−174,980",
+                  "31,024",
+                  "−33,439",
+                  "−76,070",
+                  "61,210",
+                  "−110,517",
+                  "−171,727",
+                  "−137,280",
+                  "26,03584"
+                ],
+                [
+                  "2024T2",
+                  "326,670",
+                  "81,795",
+                  "−173,095",
+                  "32,380",
+                  "−16,644",
+                  "−83,006",
+                  "65,982",
+                  "−124,071",
+                  "−190,053",
+                  "−148,988",
+                  "30,91625"
+                ],
+                [
+                  "2024T3",
+                  "363,817",
+                  "94,824",
+                  "−186,135",
+                  "32,683",
+                  "−13,118",
+                  "−88,720",
+                  "55,953",
+                  "−140,334",
+                  "−196,287",
+                  "−144,673",
+                  "98,17374"
+                ],
+                [
+                  "2024T4",
+                  "436,214",
+                  "116,149",
+                  "−189,801",
+                  "33,655",
+                  "−62,908",
+                  "−48,890",
+                  "67,093",
+                  "−93,238",
+                  "−160,331",
+                  "−115,983",
+                  "88,31817"
+                ],
+                [
+                  "2025T1",
+                  "466,016",
+                  "127,222",
+                  "−205,910",
+                  "34,049",
+                  "−16,955",
+                  "−100,527",
+                  "76,593",
+                  "−154,906",
+                  "−231,499",
+                  "−177,120",
+                  "81,76657"
+                ],
+                [
+                  "2025T2",
+                  "504,263",
+                  "146,448",
+                  "−222,275",
+                  "34,699",
+                  "−15,820",
+                  "−110,769",
+                  "93,291",
+                  "−171,756",
+                  "−265,047",
+                  "−204,060",
+                  "158,02236"
+                ],
+                [
+                  "2025T3",
+                  "554,535",
+                  "175,766",
+                  "−229,345",
+                  "38,330",
+                  "−23,473",
+                  "−103,377",
+                  "128,185",
+                  "−167,542",
+                  "−295,727",
+                  "−231,562",
+                  "154,60055"
+                ],
+                [
+                  "2025T4",
+                  "601,799",
+                  "207,181",
+                  "−228,838",
+                  "43,935",
+                  "63,327",
+                  "−165,521",
+                  "156,285",
+                  "−248,230",
+                  "−404,515",
+                  "−321,806",
+                  "192,06163"
+                ],
+                [
+                  "2026T1",
+                  "679,578",
+                  "248,427",
+                  "−225,619",
+                  "50,218",
+                  "63,215",
+                  "−161,628",
+                  "154,673",
+                  "−238,616",
+                  "−393,289",
+                  "−316,301",
+                  "258,16202"
+                ],
+                [
+                  "2026T2",
+                  "769,146",
+                  "286,615",
+                  "−223,494",
+                  "62,403",
+                  "134,635",
+                  "−222,461",
+                  "148,678",
+                  "−295,726",
+                  "−444,404",
+                  "−371,139",
+                  "170,13827"
+                ],
+                [
+                  "2026T3",
+                  "881,900",
+                  "319,372",
+                  "−243,714",
+                  "72,395",
+                  "108,018",
+                  "−191,785",
+                  "133,839",
+                  "−279,337",
+                  "−413,176",
+                  "−325,624",
+                  "118,82433"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "9.4.3",
+          "status": "developed",
+          "body": "La caja contable de los doce meses a septiembre es −191,785 − 133,839 = −325,624. Con pérdidas operativas, el extremo superior sin mantenimiento es −243,714 + 72,395 − 108,018 = −279,337. Restar la inversión íntegra da −413,176. La suma de 84,206 de remuneración en acciones y 3,346 de otros ajustes netos reconcilia con la caja contable. Los 21 cierres son negativos bajo ambas medidas, incluso si se omite el mantenimiento. Por eso se excluyen todos los cocientes de EV sobre esos flujos. Ninguna línea de caja ausente representa un cero.",
+          "refs": [
+            "H20210930",
+            "K21",
+            "H20220331",
+            "H20220630",
+            "H20220930",
+            "K22",
+            "H20230331",
+            "H20230630",
+            "H20230930",
+            "K23",
+            "H20240331",
+            "H20240630",
+            "Q324",
+            "K24",
+            "Q125",
+            "Q225",
+            "Q325",
+            "K25",
+            "Q126",
+            "Q226",
+            "Q326",
+            "FY20",
+            "PRKLB",
+            "PRECIOREF"
+          ],
+          "tables": []
+        },
+        {
+          "id": "9.4.4",
+          "status": "in_progress",
+          "body": "Las siete referencias se usan para refutar una elección, sin convertir la dispersión en probabilidades. La mediana industrial parcial usa FLY, RDW y MDA del contraste retrospectivo de septiembre de 3.14. Los tres mezclan actividades, monedas y márgenes distintos. La combinación del grupo y su exposición al crecimiento limitan cualquier traslación.",
+          "refs": [
+            "H20210930",
+            "K21",
+            "H20220331",
+            "H20220630",
+            "H20220930",
+            "K22",
+            "H20230331",
+            "H20230630",
+            "H20230930",
+            "K23",
+            "H20240331",
+            "H20240630",
+            "Q324",
+            "K24",
+            "Q125",
+            "Q225",
+            "Q325",
+            "K25",
+            "Q126",
+            "Q226",
+            "Q326",
+            "FY20",
+            "PRKLB",
+            "PRECIOREF",
+            "E263",
+            "SPCX",
+            "FLY",
+            "FLYE",
+            "MDA",
+            "RDW",
+            "RIDESHARE",
+            "ALPHA",
+            "SDA",
+            "FLY25",
+            "RDW25",
+            "RDWCASH",
+            "RDWACC",
+            "MDA2",
+            "FXCAD",
+            "SPXS1",
+            "IRDM",
+            "IRDM25",
+            "ETF",
+            "ETF2",
+            "SDA2",
+            "MERGER",
+            "E254"
+          ],
+          "tables": [
+            {
+              "title": "Anclas de mercado y criterio de exclusión",
+              "columns": [
+                "Referencia",
+                "EV/ventas",
+                "Tratamiento"
+              ],
+              "rows": [
+                [
+                  "Capacidad de caja",
+                  "En revisión",
+                  "Transición y reinversión explícitas"
+                ],
+                [
+                  "Sesión del 14/12",
+                  "38,59",
+                  "Extrapolarla haría circular la estimación"
+                ],
+                [
+                  "Mediana de 21",
+                  "23,52",
+                  "Cambios de perímetro"
+                ],
+                [
+                  "Media de 21",
+                  "34,57",
+                  "Extremos de denominador pequeño"
+                ],
+                [
+                  "Pares parciales",
+                  "5,03",
+                  "Solo contraste de septiembre"
+                ],
+                [
+                  "Actual menos 20 %",
+                  "30,87",
+                  "Sensibilidad estática"
+                ],
+                [
+                  "Actual más 20 %",
+                  "46,30",
+                  "Sensibilidad estática"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "9.4.5",
+          "status": "in_progress",
+          "body": "El P/S pasó de 137,66 a 43,92. El crecimiento de ventas por acción multiplicado por el factor de compresión de este múltiplo explica el cambio de precio. Al mismo tiempo la liquidez creció de 792,660 a 4.703,849 y la deuda financiera disminuyó de 99,423 a 3,005. Cambió la escala comercial y también la financiación. La compresión no basta para justificar una reversión a la media.",
+          "refs": [
+            "H20210930",
+            "K21",
+            "H20220331",
+            "H20220630",
+            "H20220930",
+            "K22",
+            "H20230331",
+            "H20230630",
+            "H20230930",
+            "K23",
+            "H20240331",
+            "H20240630",
+            "Q324",
+            "K24",
+            "Q125",
+            "Q225",
+            "Q325",
+            "K25",
+            "Q126",
+            "Q226",
+            "Q326",
+            "FY20",
+            "PRKLB",
+            "PRECIOREF"
+          ],
+          "tables": []
+        },
+        {
+          "id": "9.4.6",
+          "status": "in_progress",
+          "body": "No se capitalizan flujos de caja negativos. La ruta sometida a revisión valora en 2031 el período de transición de 2032 a 2036 y la capacidad restante después de reinvertir. El múltiplo resulta de dividir ese valor por la actividad de salida. El retorno incremental debe exceder el crecimiento maduro y el coste de fondos debe superar la tasa de crecimiento perpetuo. Si una condición falla, se descarta la expresión.",
+          "refs": [
+            "H20210930",
+            "K21",
+            "H20220331",
+            "H20220630",
+            "H20220930",
+            "K22",
+            "H20230331",
+            "H20230630",
+            "H20230930",
+            "K23",
+            "H20240331",
+            "H20240630",
+            "Q324",
+            "K24",
+            "Q125",
+            "Q225",
+            "Q325",
+            "K25",
+            "Q126",
+            "Q226",
+            "Q326",
+            "FY20",
+            "PRKLB",
+            "PRECIOREF",
+            "USTDATA",
+            "ERPDEC"
+          ],
+          "tables": []
+        },
+        {
+          "id": "9.4.7",
+          "status": "in_progress",
+          "body": "La duración de un rendimiento incremental elevado no se puede estimar con precisión desde pérdidas. La elección se vuelve a examinar acortando y alargando la transición, comparando retornos mayores y menores que el coste de fondos y recalculando el valor sin nuevas misiones. El criterio debe reabrirse si cambian la aceptación contractual, la inversión de mantenimiento o el coste de la deuda.",
+          "refs": [
+            "H20210930",
+            "K21",
+            "H20220331",
+            "H20220630",
+            "H20220930",
+            "K22",
+            "H20230331",
+            "H20230630",
+            "H20230930",
+            "K23",
+            "H20240331",
+            "H20240630",
+            "Q324",
+            "K24",
+            "Q125",
+            "Q225",
+            "Q325",
+            "K25",
+            "Q126",
+            "Q226",
+            "Q326",
+            "FY20",
+            "PRKLB",
+            "PRECIOREF",
+            "IRDM"
+          ],
+          "tables": []
+        },
+        {
+          "id": "9.5",
+          "status": "in_progress",
+          "body": "La capitalización de cada momento se compara con su propio denominador. La caja que permite mantener los compromisos de operación no se suma de nuevo como excedente. La restitución de deuda, los derechos y las necesidades de financiación se liquidan antes de dividir entre acciones. El contraste histórico de 9.4 no constituye una cotización de salida.",
+          "refs": [
+            "Q326",
+            "K25",
+            "MERGER"
+          ],
+          "tables": []
+        },
+        {
+          "id": "9.5.1",
+          "status": "in_progress",
+          "body": "Las 632,020915 millones de ordinarias de la portada del 4 de noviembre excluyen 7,451200 de garantía. Al sumarlas una vez y añadir 40,951250 de preferentes equivalentes de septiembre, la referencia alcanza 680,423365. En el cierre trimestral eran 680,114963. El anticipo ya cobrado no genera otro ingreso por la entrega de las acciones.",
+          "refs": [
+            "Q326"
+          ],
+          "tables": []
+        },
+        {
+          "id": "9.6",
+          "status": "in_progress",
+          "body": "Se descuenta la caja operativa disponible después de inversión y circulante, con la posición de caja, deuda y derechos conciliada a la misma fecha. Un dólar de caja inmovilizada al rendimiento de una letra y descontada al riesgo de la actividad industrial no tiene el mismo valor que un dólar inmediatamente distribuible. La discrepancia entre ambos tratamientos se presenta al revisor sin promediar precios de fechas distintas.",
+          "refs": [
+            "Q326",
+            "USTDATA",
+            "ERPDEC"
+          ],
+          "tables": []
+        },
+        {
+          "id": "9.6.1",
+          "status": "developed",
+          "body": "A 30 de septiembre, 6.568,707 de activos menos 766,137 de pasivo dan 5.802,570 de patrimonio. Restar 307,849 de intangibles y 301,420 de fondo de comercio deja 5.193,301 de patrimonio tangible. La liquidez menos todos los pasivos da 3.937,712. Este contraste no requiere tasa de descuento. No captura el coste de salida, la especialización de los equipos ni la I+D llevada a gastos. No es un valor de liquidación.",
+          "refs": [
+            "Q326"
+          ],
+          "tables": []
+        },
+        {
+          "id": "9.7",
+          "status": "in_progress",
+          "body": "La dispersión operativa separa menor cadencia y presión de costes, conversión parcial de los encargos y una expansión de capacidad con mejora de márgenes. Cada trayectoria se examina con y sin cambio de perímetro. La consecución de las metas de estructura de costes de 2022 forma un contraste propio. La capacidad de atender obligaciones precede al cálculo por acción.",
+          "refs": [
+            "ID22",
+            "Q326",
+            "E263",
+            "MERGER",
+            "IRDM"
+          ],
+          "tables": []
+        },
+        {
+          "id": "9.8",
+          "status": "in_progress",
+          "body": "El horizonte termina el 31 de diciembre de 2031. El retorno se calcula con el precio de salida dividido por la referencia de la misma moneda, elevado a 365,25 dividido por los días transcurridos y menos uno. La cifra se suspende si la salida carece de financiación suficiente. No hay un precio objetivo publicado.",
+          "refs": [
+            "PRKLB",
+            "PRECIOREF"
+          ],
+          "tables": []
+        },
+        {
+          "id": "9.9",
+          "status": "in_progress",
+          "body": "El umbral para una tasa exigida solo se calcula después de determinar el valor económico. Se divide el importe de salida por el factor de capitalización entre fechas. Ni la rentabilidad deseada ni el coste de compra del inversor intervienen en el múltiplo o en la proyección. Los umbrales permanecen pendientes.",
+          "refs": [
+            "PRKLB",
+            "PRECIOREF"
+          ],
+          "tables": []
+        },
+        {
+          "id": "9.10",
+          "status": "in_progress",
+          "body": "Los escenarios completos se separan de los ensayos que mueven una sola variable. Se retiran por separado mejoras de margen, contribución de nuevas misiones y financiación adicional. Los resultados sin base económica suficiente quedan sin cifra en la edición provisional.",
+          "refs": [
+            "Q326",
+            "E263",
+            "ID22",
+            "IRDM"
+          ],
+          "tables": []
+        },
+        {
+          "id": "9.10.1",
+          "status": "in_progress",
+          "body": "Una ejecución por encima del caso alcista requeriría simultáneamente nueva contratación, capacidad para cubrirla, mejor absorción de costes y recursos para sostener la inversión. El precio más alto de una tabla de sensibilidades no acredita ese conjunto de condiciones.",
+          "refs": [
+            "Q326",
+            "E263"
+          ],
+          "tables": []
+        },
+        {
+          "id": "9.10.1.1",
+          "status": "in_progress",
+          "body": "La evidencia comercial disponible recoge 16 encargos de Neutron antes del vuelo. Para vender más de ese volumen dentro del horizonte hacen falta nuevos pedidos, entregas aceptadas y capacidad libre. El precio base citado para varias misiones no se extrapola sin comprobar el contrato.",
+          "refs": [
+            "Q326",
+            "E263"
+          ],
+          "tables": []
+        },
+        {
+          "id": "9.10.1.2",
+          "status": "in_progress",
+          "body": "La inversión precede al cobro. Al acelerar la actividad se presupuestan desarrollo, equipamiento e inventarios adicionales y se verifica la caja mínima desde el momento de la eventual compra. Se repite la prueba sin acceso a financiación adicional.",
+          "refs": [
+            "Q326",
+            "IRDM",
+            "IRFIN",
+            "MERGER",
+            "FCC"
+          ],
+          "tables": []
+        },
+        {
+          "id": "9.10.1.3",
+          "status": "in_progress",
+          "body": "La prueba vuelve a calcular ingresos, margen, gasto, impuestos, inversión y circulante. El valor de transición se suma al excedente financiero tras deducir derechos y deuda. El denominador de acciones incorpora el canje condicionado si corresponde. No se asigna prima adicional por ejecución.",
+          "refs": [
+            "Q326",
+            "IRDM",
+            "IRFIN",
+            "MERGER",
+            "FCC"
+          ],
+          "tables": []
+        },
+        {
+          "id": "9.10.1.4",
+          "status": "in_progress",
+          "body": "Los factores que descartarían el caso son retrasos de entregas, adjudicaciones que no se convierten en ventas, menor precio neto, reinversión persistente superior a la prevista o la imposibilidad de financiar las obligaciones. La reserva de caja se contrasta con su retirada.",
+          "refs": [
+            "Q326",
+            "E263"
+          ],
+          "tables": []
+        },
+        {
+          "id": "9.10.1.5",
+          "status": "in_progress",
+          "body": "Reproducir primero los importes de 5.2 y 5.4 y la cartera de 8.5.6. Contrastar las condiciones de canje y los pagos de 9.3. Comprobar el crecimiento agregado y por acción y los flujos de 9.4. La revisión de la evidencia de éxito extraordinario se mantiene separada de la decisión sobre las tres trayectorias ordinarias.",
+          "refs": [
+            "Q326",
+            "IRDM",
+            "IRFIN",
+            "MERGER",
+            "FCC",
+            "E263"
+          ],
+          "tables": []
+        },
+        {
+          "id": "9.10.2",
+          "status": "in_progress",
+          "body": "Se retiran sucesivamente los objetivos del plan y se mantienen fijos los volúmenes al estudiar el efecto de los gastos. Elevar el margen bruto puede mejorar el EBIT y requerir simultáneamente más desembolsos iniciales. La caja al final del horizonte puede caer aunque aumente el resultado de ese año.",
+          "refs": [
+            "ID22",
+            "Q326",
+            "E263"
+          ],
+          "tables": []
+        },
+        {
+          "id": "9.10.3",
+          "status": "in_progress",
+          "body": "El crecimiento sostenible exige reinvertir una fracción del resultado operativo después de impuestos igual al crecimiento dividido por el retorno de las nuevas inversiones. Si el retorno marginal es inferior al coste de fondos, alargar la expansión puede destruir valor.",
+          "refs": [
+            "Q326",
+            "K25",
+            "ERPDEC"
+          ],
+          "tables": []
+        },
+        {
+          "id": "9.10.4",
+          "status": "in_progress",
+          "body": "Se comparan el pago de los préstamos de Aireon a cierre y su mantenimiento hasta vencimiento, la pérdida de acceso al crédito y la amortización de septiembre de 2030. Se desplazan cobros positivos de la red dentro del ejercicio. Dos trayectorias con idéntico cierre anual pueden tener distinta necesidad de caja en septiembre.\n\nPara probar la omisión comercial se comparan dos límites. Si el contrato de Equatys ocupa actividad ya prevista, el incremento de ventas del modelo es cero. Si todo fuera adicional y se reconociera uniformemente durante tres años, el ritmo hipotético sería 591 / 3 = 197 M al año. No hay calendario contractual publicado que justifique adoptarlo. Deben contrastarse el margen después de inversión y la caja absorbida antes de valorar su efecto.",
+          "refs": [
+            "Q326",
+            "IRDM",
+            "IRFIN",
+            "MERGER",
+            "FCC",
+            "EQUATYS"
+          ],
+          "tables": []
+        },
+        {
+          "id": "9.10.5",
+          "status": "in_progress",
+          "body": "El múltiplo de contraste se mueve con el flujo de salida fijo. Si la caja publicada no es positiva se muestra como no significativo. La ausencia de una referencia histórica válida no obliga a convertir una empresa con liquidez en un valor nulo.",
+          "refs": [
+            "H20210930",
+            "K21",
+            "H20220331",
+            "H20220630",
+            "H20220930",
+            "K22",
+            "H20230331",
+            "H20230630",
+            "H20230930",
+            "K23",
+            "H20240331",
+            "H20240630",
+            "Q324",
+            "K24",
+            "Q125",
+            "Q225",
+            "Q325",
+            "K25",
+            "Q126",
+            "Q226",
+            "Q326",
+            "FY20",
+            "PRKLB",
+            "PRECIOREF"
+          ],
+          "tables": []
+        },
+        {
+          "id": "9.10.6",
+          "status": "in_progress",
+          "body": "Se recalculan por separado tasa de descuento y crecimiento. En la referencia fechada se emplea el Treasury a diez años del 14/12/2026, 4,86 %, y la prima implícita de diciembre, 4,62 %. La beta se comprueba en 9.11. El valor terminal deja de ser admisible si el crecimiento iguala o supera la tasa de descuento.",
+          "refs": [
+            "USTDATA",
+            "ERPDEC",
+            "PRKLB",
+            "PSPY"
+          ],
+          "tables": []
+        },
+        {
+          "id": "9.10.7",
+          "status": "in_progress",
+          "body": "Un cambio en la fecha efectiva de cierre de Iridium, una revisión sustancial de los derechos, la confirmación de capacidad o evidencia de costes de mantenimiento distintos obliga a recalcular la trayectoria afectada. Una caída de cotización por sí sola modifica la rentabilidad implícita, sin alterar los flujos.",
+          "refs": [
+            "Q326",
+            "IRDM",
+            "IRFIN",
+            "MERGER",
+            "FCC"
+          ],
+          "tables": []
+        },
+        {
+          "id": "9.11",
+          "status": "developed",
+          "body": "Se usan 60 rendimientos mensuales totales en USD de noviembre de 2021 a noviembre de 2026. A cada cierre ajustado se le divide por el anterior y se resta uno. El tipo mensual procede de la letra a tres meses conocida al comienzo, con días reales sobre 365,25. Se regresan por mínimos cuadrados los rendimientos de RKLB menos el tipo libre de riesgo sobre los del índice menos el mismo tipo. El alfa anual es doce veces la constante mensual. El intervalo al 95 % usa t de Student con 58 grados de libertad. Cada muestra admite 25 ventanas móviles de 36 meses.\n\nLa diferencia anual frente a SPY es 16,44 puntos porcentuales. Ambos intervalos de alfa incluyen cero. UFO comparte exposición a Rocket Lab. La sensibilidad de 1.254 rendimientos diarios hasta el 14 de diciembre da beta de 2,222 frente a SPY y R² del 23,91 %. La estimación depende de la frecuencia. El alfa histórico no se suma a la rentabilidad futura.",
+          "refs": [
+            "PRKLB",
+            "PSPY",
+            "PUFO",
+            "UFOPERFIL",
+            "USTDATA"
+          ],
+          "tables": [
+            {
+              "title": "Rentabilidad y alfa de Jensen · 60 meses",
+              "columns": [
+                "Índice",
+                "CAGR RKLB %",
+                "CAGR índice %",
+                "Beta",
+                "R² %",
+                "Alfa anual %",
+                "IC 95 % inferior",
+                "IC 95 % superior"
+              ],
+              "rows": [
+                [
+                  "SPY",
+                  "27,8943",
+                  "11,4581",
+                  "3,1398",
+                  "20,3362",
+                  "39,5084",
+                  "−48,2334",
+                  "127,2503"
+                ],
+                [
+                  "UFO",
+                  "27,8943",
+                  "9,5697",
+                  "2,4555",
+                  "60,8904",
+                  "38,4619",
+                  "−22,5619",
+                  "99,4856"
+                ]
+              ]
+            },
+            {
+              "title": "Rentabilidades totales mensuales coincidentes · porcentajes",
+              "columns": [
+                "Desde",
+                "Hasta",
+                "RKLB",
+                "SPY",
+                "UFO",
+                "Libre de riesgo"
+              ],
+              "rows": [
+                [
+                  "2021-11-30",
+                  "2021-12-31",
+                  "−22,57250947",
+                  "4,62479720",
+                  "−0,03466109",
+                  "0,00424270"
+                ],
+                [
+                  "2021-12-31",
+                  "2022-01-31",
+                  "−26,38436353",
+                  "−5,27411894",
+                  "−9,49738466",
+                  "0,00509100"
+                ],
+                [
+                  "2022-01-31",
+                  "2022-02-28",
+                  "5,53097347",
+                  "−2,95169962",
+                  "1,95996741",
+                  "0,01684806"
+                ],
+                [
+                  "2022-02-28",
+                  "2022-03-31",
+                  "−15,61844630",
+                  "3,75903456",
+                  "3,91139373",
+                  "0,02965821"
+                ],
+                [
+                  "2022-03-31",
+                  "2022-04-29",
+                  "−8,32298212",
+                  "−8,77690843",
+                  "−11,75095422",
+                  "0,04118829"
+                ],
+                [
+                  "2022-04-29",
+                  "2022-05-31",
+                  "−35,50135291",
+                  "0,22573109",
+                  "0,57320380",
+                  "0,07418233"
+                ],
+                [
+                  "2022-05-31",
+                  "2022-06-30",
+                  "−20,37815589",
+                  "−8,24605352",
+                  "−11,94534486",
+                  "0,09477372"
+                ],
+                [
+                  "2022-06-30",
+                  "2022-07-29",
+                  "23,21900061",
+                  "9,20876689",
+                  "5,56668772",
+                  "0,13549455"
+                ],
+                [
+                  "2022-07-29",
+                  "2022-08-31",
+                  "17,77301735",
+                  "−4,08021059",
+                  "0,04748927",
+                  "0,21539053"
+                ],
+                [
+                  "2022-08-31",
+                  "2022-09-30",
+                  "−25,99999688",
+                  "−9,24458322",
+                  "−14,77234551",
+                  "0,23987967"
+                ],
+                [
+                  "2022-09-30",
+                  "2022-10-31",
+                  "25,06142354",
+                  "8,12754252",
+                  "14,78164570",
+                  "0,27841135"
+                ],
+                [
+                  "2022-10-31",
+                  "2022-11-30",
+                  "−17,68173022",
+                  "5,55914855",
+                  "−0,48781510",
+                  "0,34007480"
+                ],
+                [
+                  "2022-11-30",
+                  "2022-12-30",
+                  "−10,02386803",
+                  "−5,76281730",
+                  "−3,76251757",
+                  "0,35192864"
+                ],
+                [
+                  "2022-12-30",
+                  "2023-01-31",
+                  "31,83023383",
+                  "6,28872711",
+                  "8,77373930",
+                  "0,37964652"
+                ],
+                [
+                  "2023-01-31",
+                  "2023-02-28",
+                  "−9,45673662",
+                  "−2,51425926",
+                  "−4,95283611",
+                  "0,35271094"
+                ],
+                [
+                  "2023-02-28",
+                  "2023-03-31",
+                  "−10,22222307",
+                  "3,70778841",
+                  "−4,96799976",
+                  "0,40521200"
+                ],
+                [
+                  "2023-03-31",
+                  "2023-04-28",
+                  "−2,97029423",
+                  "1,59749583",
+                  "−2,51571860",
+                  "0,36372518"
+                ],
+                [
+                  "2023-04-28",
+                  "2023-05-31",
+                  "16,83673047",
+                  "0,46161686",
+                  "0,10753606",
+                  "0,45042659"
+                ],
+                [
+                  "2023-05-31",
+                  "2023-06-30",
+                  "31,00436899",
+                  "6,47996718",
+                  "3,55170439",
+                  "0,44229205"
+                ],
+                [
+                  "2023-06-30",
+                  "2023-07-31",
+                  "22,83333143",
+                  "3,27333776",
+                  "3,91848185",
+                  "0,44979383"
+                ],
+                [
+                  "2023-07-31",
+                  "2023-08-31",
+                  "−14,38263174",
+                  "−1,62520664",
+                  "−6,33481513",
+                  "0,45949248"
+                ],
+                [
+                  "2023-08-31",
+                  "2023-09-29",
+                  "−30,58636840",
+                  "−4,74345043",
+                  "−9,44908729",
+                  "0,43053962"
+                ],
+                [
+                  "2023-09-29",
+                  "2023-10-31",
+                  "−3,42465962",
+                  "−2,17086806",
+                  "−7,21958814",
+                  "0,47434992"
+                ],
+                [
+                  "2023-10-31",
+                  "2023-11-30",
+                  "3,54610153",
+                  "9,13439162",
+                  "5,27333867",
+                  "0,44776320"
+                ],
+                [
+                  "2023-11-30",
+                  "2023-12-29",
+                  "26,25570925",
+                  "4,56554061",
+                  "14,25197915",
+                  "0,42222629"
+                ],
+                [
+                  "2023-12-29",
+                  "2024-01-31",
+                  "−12,29656925",
+                  "1,59265496",
+                  "−11,30761011",
+                  "0,47629864"
+                ],
+                [
+                  "2024-01-31",
+                  "2024-02-29",
+                  "−5,46391488",
+                  "5,21867276",
+                  "1,81270298",
+                  "0,41995763"
+                ],
+                [
+                  "2024-02-29",
+                  "2024-03-28",
+                  "−10,35986697",
+                  "3,27017820",
+                  "1,00889545",
+                  "0,40763713"
+                ],
+                [
+                  "2024-03-28",
+                  "2024-04-30",
+                  "−8,51581829",
+                  "−4,03194470",
+                  "−10,10576613",
+                  "0,48146501"
+                ],
+                [
+                  "2024-04-30",
+                  "2024-05-31",
+                  "16,22340151",
+                  "5,05798316",
+                  "8,10456845",
+                  "0,45221944"
+                ],
+                [
+                  "2024-05-31",
+                  "2024-06-28",
+                  "9,83982417",
+                  "3,52797633",
+                  "−2,94568894",
+                  "0,40836704"
+                ],
+                [
+                  "2024-06-28",
+                  "2024-07-31",
+                  "9,16665756",
+                  "1,21094937",
+                  "12,61710428",
+                  "0,48318654"
+                ],
+                [
+                  "2024-07-31",
+                  "2024-08-30",
+                  "19,65649341",
+                  "2,33653054",
+                  "4,76982196",
+                  "0,43368780"
+                ],
+                [
+                  "2024-08-30",
+                  "2024-09-30",
+                  "55,18340625",
+                  "2,10047126",
+                  "2,66283736",
+                  "0,43198669"
+                ],
+                [
+                  "2024-09-30",
+                  "2024-10-31",
+                  "9,96917074",
+                  "−0,89236050",
+                  "−1,45754894",
+                  "0,39301619"
+                ],
+                [
+                  "2024-10-31",
+                  "2024-11-29",
+                  "154,95328199",
+                  "5,96334794",
+                  "27,68090440",
+                  "0,36076291"
+                ],
+                [
+                  "2024-11-29",
+                  "2024-12-31",
+                  "−6,63490223",
+                  "−2,40600181",
+                  "−2,96707503",
+                  "0,39311251"
+                ],
+                [
+                  "2024-12-31",
+                  "2025-01-31",
+                  "14,05575194",
+                  "2,68563468",
+                  "5,85702269",
+                  "0,36368090"
+                ],
+                [
+                  "2025-01-31",
+                  "2025-02-28",
+                  "−29,46643611",
+                  "−1,26949253",
+                  "−4,27176075",
+                  "0,32400559"
+                ],
+                [
+                  "2025-02-28",
+                  "2025-03-31",
+                  "−12,73792406",
+                  "−5,57191066",
+                  "−6,15660572",
+                  "0,35959923"
+                ],
+                [
+                  "2025-03-31",
+                  "2025-04-30",
+                  "21,86801979",
+                  "−0,86701772",
+                  "1,22339587",
+                  "0,34797910"
+                ],
+                [
+                  "2025-04-30",
+                  "2025-05-30",
+                  "22,94630468",
+                  "6,28450133",
+                  "9,17635637",
+                  "0,34718898"
+                ],
+                [
+                  "2025-05-30",
+                  "2025-06-30",
+                  "33,51996728",
+                  "5,13859191",
+                  "18,14565663",
+                  "0,36286471"
+                ],
+                [
+                  "2025-06-30",
+                  "2025-07-31",
+                  "28,37572709",
+                  "2,30317695",
+                  "3,20111866",
+                  "0,36694494"
+                ],
+                [
+                  "2025-07-31",
+                  "2025-08-29",
+                  "5,83623783",
+                  "2,05192471",
+                  "14,26162306",
+                  "0,34323049"
+                ],
+                [
+                  "2025-08-29",
+                  "2025-09-30",
+                  "−1,41975031",
+                  "3,56205608",
+                  "5,26704005",
+                  "0,36363118"
+                ],
+                [
+                  "2025-09-30",
+                  "2025-10-31",
+                  "31,45481057",
+                  "2,38374099",
+                  "5,64820707",
+                  "0,33507156"
+                ],
+                [
+                  "2025-10-31",
+                  "2025-11-28",
+                  "−33,08987028",
+                  "0,19499627",
+                  "−11,50437147",
+                  "0,29298110"
+                ],
+                [
+                  "2025-11-28",
+                  "2025-12-31",
+                  "65,54343414",
+                  "0,07974973",
+                  "16,14680767",
+                  "0,34451671"
+                ],
+                [
+                  "2025-12-31",
+                  "2026-01-30",
+                  "14,77923917",
+                  "1,47377933",
+                  "17,56791722",
+                  "0,29647634"
+                ],
+                [
+                  "2026-01-30",
+                  "2026-02-27",
+                  "−13,70051363",
+                  "−0,86419943",
+                  "−2,13468550",
+                  "0,27668393"
+                ],
+                [
+                  "2026-02-27",
+                  "2026-03-31",
+                  "−7,06222484",
+                  "−4,93795190",
+                  "0,76456259",
+                  "0,31627265"
+                ],
+                [
+                  "2026-03-31",
+                  "2026-04-30",
+                  "28,48022511",
+                  "10,50526408",
+                  "15,26445403",
+                  "0,29885990"
+                ],
+                [
+                  "2026-04-30",
+                  "2026-05-29",
+                  "73,89406377",
+                  "5,26257476",
+                  "26,44723106",
+                  "0,28734767"
+                ],
+                [
+                  "2026-05-29",
+                  "2026-06-30",
+                  "−29,15388587",
+                  "−1,02925810",
+                  "−22,31862470",
+                  "0,31796804"
+                ],
+                [
+                  "2026-06-30",
+                  "2026-07-31",
+                  "−36,10428335",
+                  "0,03482244",
+                  "−13,57804987",
+                  "0,32278345"
+                ],
+                [
+                  "2026-07-31",
+                  "2026-08-31",
+                  "−1,58583345",
+                  "2,67993598",
+                  "−0,38822235",
+                  "0,31950387"
+                ],
+                [
+                  "2026-08-31",
+                  "2026-09-30",
+                  "9,01126768",
+                  "−0,32934178",
+                  "−2,98270326",
+                  "0,31552716"
+                ],
+                [
+                  "2026-09-30",
+                  "2026-10-30",
+                  "−21,45522488",
+                  "−0,90607951",
+                  "−4,90369140",
+                  "0,33849310"
+                ],
+                [
+                  "2026-10-30",
+                  "2026-11-30",
+                  "−0,84048801",
+                  "−3,01698892",
+                  "−1,71471773",
+                  "0,34652585"
+                ]
+              ]
+            }
+          ]
+        },
+        {
           "id": "9.12",
           "status": "developed",
-          "body": "Posibles fuentes de ventaja frente a las expectativas del mercado: conversión efectiva de cartera, economía unitaria de Electron y HASTE, calendario y productividad industrial de Neutron, integración de Space Systems y financiación por acción. También pueden constituir fuentes de desviación negativa. La divergencia frente a consenso no está cuantificada ni verificada a fecha de corte; no existe alfa estimado ni recomendación. G03 debe contrastar hipótesis con consenso fechado y explicar la discrepancia.\n\nLa hipótesis diferenciadora comprobable es que un crecimiento menor del anunciado aún podría crear valor si el coste por entrega baja y el capital exigido por dólar de margen disminuye. También puede ocurrir lo contrario. Sin una expectativa homogénea y fechada no se cuantifica la diferencia frente al consenso. La comparación por rentabilidad anual y exceso frente al índice requiere valoración y queda pendiente. El crecimiento del negocio por sí solo no demuestra alfa.",
+          "body": "Posibles fuentes de ventaja frente a las expectativas del mercado: conversión efectiva de cartera, economía unitaria de Electron y HASTE, calendario y productividad industrial de Neutron, integración de Space Systems y financiación por acción. También pueden constituir fuentes de desviación negativa. La divergencia frente a consenso no está cuantificada ni verificada a fecha de corte y no existe alfa futuro acreditado ni recomendación. El contraste histórico se documenta en 9.11.\n\nLa hipótesis diferenciadora comprobable es que un crecimiento menor del anunciado aún podría crear valor si el coste por entrega baja y el capital exigido por dólar de margen disminuye. También puede ocurrir lo contrario. Sin una expectativa homogénea y fechada no se cuantifica la diferencia frente al consenso. La rentabilidad histórica frente a dos referencias se separa de la futura. El crecimiento del negocio por sí solo no demuestra alfa.",
           "refs": [
             "Q326",
             "K25",
@@ -8267,6 +10427,109 @@
             "P26",
             "IRDM",
             "CALL23"
+          ],
+          "tables": []
+        },
+        {
+          "id": "10.1.1",
+          "status": "developed",
+          "body": "Los cierres de valoración se asocian a la sesión bursátil y al registro fiscal en Nueva York. El precio sin dividendos se aplica a la capitalización. Las series ajustadas por distribuciones corresponden al contraste de rentabilidad. Los múltiplos de 3.14 son retrospectivos a septiembre y no se mezclan en la muestra posterior a publicación de 9.4.",
+          "refs": [
+            "PRKLB",
+            "PSPY",
+            "PUFO",
+            "Q326"
+          ],
+          "tables": []
+        },
+        {
+          "id": "10.1.2",
+          "status": "developed",
+          "body": "Las comparaciones de dirección conservan cargo, ejercicio, concepto y emisor. Los valores concedidos en la fecha de adjudicación no miden cobros ni saldos actuales. En las operaciones de directivos se distingue la cantidad de cada lote de la posición tras la operación. Las reservas de 6.3 y 6.5 siguen vigentes.",
+          "refs": [
+            "P26",
+            "F4BECKJUL",
+            "F4KA23",
+            "F4KA25",
+            "F4KL23",
+            "F4KL25"
+          ],
+          "tables": []
+        },
+        {
+          "id": "10.2",
+          "status": "in_progress",
+          "body": "Valor de empresa igual a precio por acciones equivalentes más deuda financiera menos efectivo y valores negociables. Beneficio operativo igual a ventas por margen bruto menos I+D y administración. Flujo económico igual al resultado operativo tras impuestos más amortización menos inversión pagada y aumento del circulante. La caja convencional resta inversión al flujo de operaciones. Los puentes de 5.4 y 9.4 conservan las diferencias.",
+          "refs": [
+            "H20210930",
+            "K21",
+            "H20220331",
+            "H20220630",
+            "H20220930",
+            "K22",
+            "H20230331",
+            "H20230630",
+            "H20230930",
+            "K23",
+            "H20240331",
+            "H20240630",
+            "Q324",
+            "K24",
+            "Q125",
+            "Q225",
+            "Q325",
+            "K25",
+            "Q126",
+            "Q226",
+            "Q326",
+            "FY20",
+            "PRKLB",
+            "PRECIOREF"
+          ],
+          "tables": []
+        },
+        {
+          "id": "10.3",
+          "status": "in_progress",
+          "body": "La guía fechada sirve para el trimestre en curso. El historial de desviaciones en 6.6 limita su extrapolación. El escenario a largo plazo se contrasta con inversión, crecimiento por acción y condiciones de financiación. No se da por hecho que la totalidad de la cartera se convierta en ingresos ni que el plan de costes de 2022 tenga vencimiento en 2031.",
+          "refs": [
+            "Q326",
+            "E263",
+            "SPAC",
+            "ID22",
+            "IRDM"
+          ],
+          "tables": []
+        },
+        {
+          "id": "10.4",
+          "status": "in_progress",
+          "body": "Para reproducir el histórico, tomar la primera sesión completa tras el registro, reconstruir cada flujo móvil y usar los saldos de cierre. En junio y septiembre de 2022 prevalecen las acciones del balance sobre la etiqueta XBRL aislada. Para los tres primeros trimestres de 2024 se incluyen convertibles por 343,829, 344,344 y 344,865. En 2020 se toma la inversión pagada bruta de 25,148 y en septiembre de 2021 la deuda corriente de 2,807. Los cálculos conservan precisión interna y se redondean al presentar.",
+          "refs": [
+            "H20210930",
+            "K21",
+            "H20220331",
+            "H20220630",
+            "H20220930",
+            "K22",
+            "H20230331",
+            "H20230630",
+            "H20230930",
+            "K23",
+            "H20240331",
+            "H20240630",
+            "Q324",
+            "K24",
+            "Q125",
+            "Q225",
+            "Q325",
+            "K25",
+            "Q126",
+            "Q226",
+            "Q326",
+            "FY20",
+            "PRKLB",
+            "PRECIOREF"
           ],
           "tables": []
         },
@@ -8456,6 +10719,49 @@
                   "Canje y financiación",
                   "Mantener la rama autónoma",
                   "FCC · MERGER"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "11.2",
+          "status": "in_progress",
+          "body": "La tesis contraria combina reconocimiento por avance sin cobro equivalente, sobrecostes de desarrollo, presión competitiva de viajes compartidos y dilución si se necesitan nuevos fondos. La pérdida operativa de nueve meses aumentó 14,876 pese al crecimiento de ingresos. A favor de Rocket Lab pesan la cartera, la mejora del margen y la financiación obtenida para la operación. El contraste exige observar entregas, factura, cobro y caja después de invertir. La adquisición puede estar financiada al cierre y exigir recursos adicionales años después.\n\nLa nueva adjudicación debilita la hipótesis de que falta demanda comercial para fabricar en serie. La objeción que permanece es si la fabricación puede escalar sin que los costes, los plazos, las garantías o el capital circulante absorban el margen. La comparación con la cifra de cartera de septiembre mide tamaño relativo, sin reconstruir el saldo de diciembre.",
+          "refs": [
+            "Q326",
+            "IRDM",
+            "IRFIN",
+            "MERGER",
+            "FCC",
+            "E263",
+            "EQUATYS",
+            "GDCNASA",
+            "GDCRK"
+          ],
+          "tables": [
+            {
+              "title": "Qué distinguiría las hipótesis rivales",
+              "columns": [
+                "Explicación rival",
+                "Evidencia favorable",
+                "Qué la debilitaría"
+              ],
+              "rows": [
+                [
+                  "La expansión absorbe toda la caja",
+                  "21 cierres con flujo libre negativo",
+                  "Varios períodos con cobro y flujo positivo después de invertir"
+                ],
+                [
+                  "La cartera sobrestima la actividad futura",
+                  "Los pedidos preceden a la ejecución y al cobro",
+                  "Aceptación de hitos, volumen repetido y buena conversión de anticipos"
+                ],
+                [
+                  "El desapalancamiento exige emitir",
+                  "El préstamo principal vence en septiembre de 2030",
+                  "Caja suficiente antes del vencimiento o deuda alternativa comprometida"
                 ]
               ]
             }
@@ -8692,7 +10998,7 @@
         {
           "id": "12.1.3",
           "status": "developed",
-          "body": "No existe una valoración de Rocket Lab ratificada para esta edición. Los datos disponibles permiten reconstruir la situación de partida, la guía y los compromisos de financiación. No se publica un resultado bursátil mientras falten los dictámenes cuantitativos y la conciliación de las entregas.",
+          "body": "El revisor ratificó el modelo de trabajo de G03 con las reservas de 13.4. La valoración definitiva y los umbrales permanecen pendientes de la revisión adversarial y de la conciliación de las entregas. Hasta entonces se mantienen fuera del seguimiento de valoraciones publicadas.",
           "refs": [
             "Q326",
             "E263",
@@ -8908,9 +11214,21 @@
           "tables": []
         },
         {
+          "id": "13.2",
+          "status": "in_progress",
+          "body": "La oportunidad depende del tiempo que puedan mantenerse retornos por encima del coste de los fondos. La dispersión de múltiplos y el crecimiento de ventas no permiten por sí solos inferir infravaloración. Los resultados por acción y la decisión de inversión se reservan para la entrega final.",
+          "refs": [
+            "Q326",
+            "E263",
+            "PRKLB",
+            "USTDATA"
+          ],
+          "tables": []
+        },
+        {
           "id": "13.4",
           "status": "developed",
-          "body": "14/12/2026: G01 ratificada por el propietario con las reservas documentales expresas, incluida fidelidad de transcripciones secundarias. G02 abierta; primera edición web progresiva integra el contenido desarrollado en negocio, mercado, competencia, análisis interno, economía financiera y avances de dirección. La valoración, auditoría adversarial, conclusión definitiva, PDF y plantilla de valoración permanecen pendientes. Esta edición no modifica las ratificaciones ni certifica los epígrafes por su mera publicación. Segunda edición de trabajo del 14/12/2026: amplía dirección, historial de guidance y asignación de capital; incorpora DAFO, CAME, condiciones de invalidación y puente causal. Se mantiene una puerta ratificada de cinco. Las reservas de trazabilidad y revisión independiente no se cierran por publicación. 15/12/2026: tercera edición de investigación con corte financiero preservado; reconstrucción del P&L trimestral, puente de margen y mix, comparación de remuneración/propiedad e incentivos de los equipos competidores, resolución procesal declarada y sensibilidad de guidance. Se conserva G02 abierta y no se modifica G01 ni se otorga dictamen al trabajo del autor.\n\n15/12/2026. La cuarta edición provisional mantiene el corte financiero del 14 de diciembre. Incorpora los dos diagramas de flujos, series trimestrales, crecimiento pro forma, comparación de grupos, mercados y captación por convocatorias. Distingue la rebaja de la guía de 3T23 de los resultados preliminares de 4T23. Siguen sin estimarse cuotas sin base pública, combinaciones no cerradas o un precio objetivo. La revisión de G02.09 queda pendiente y se mantiene G01 con sus reservas.\n\n15/12/2026. La quinta edición provisional mantiene el corte del 14 de diciembre. Incorpora el puente por acción, la conciliación de caja e inversión, el contraste de retornos, el historial de las siete adquisiciones, el EBITDA ajustado de 2021 documentado en E224 y la enmienda de la financiación de Iridium. Se corrige una frase duplicada en 5.2. El dictamen del analista de 6.6 se vincula a las variables que deberá considerar 9.1. G02.09 queda pendiente de revisión independiente. Las diferencias de atribución de caja de las adquisiciones y de costes de emisión quedan identificadas en 6.7 y 5.8.\n\n15/12/2026. La sexta edición incorpora los lotes de seis formularios de operaciones, la conciliación de derechos y la evaluación de sucesión y contrapesos. Precisa el cargo de Clevenger como presidente de Rocket Lab USA según el directorio vigente. Mantiene el corte financiero del 14 de diciembre. Los saldos intermedios y la comprobación externa de antecedentes personales siguen sujetos a las reservas de 6.3 y 6.5. G02 sigue en investigación.\n\n15/12/2026. La séptima edición aplica el marco 2026-12-15.1 a la candidatura cualitativa de G02. Amplía la evaluación de dirección, la comparación por misión, los puentes de caja, las hipótesis y las señales de invalidación. Mantiene el corte económico del 14/12/2026. Se conserva G01 con sus reservas. La revisión independiente de G02.09 sigue pendiente. Los importes de operaciones y los gráficos de apoyo no suponen certificación de la entrega final.",
+          "body": "14/12/2026: G01 ratificada por el propietario con las reservas documentales expresas, incluida fidelidad de transcripciones secundarias. G02 abierta; primera edición web progresiva integra el contenido desarrollado en negocio, mercado, competencia, análisis interno, economía financiera y avances de dirección. La valoración, auditoría adversarial, conclusión definitiva, PDF y plantilla de valoración permanecen pendientes. Esta edición no modifica las ratificaciones ni certifica los epígrafes por su mera publicación. Segunda edición de trabajo del 14/12/2026: amplía dirección, historial de guidance y asignación de capital; incorpora DAFO, CAME, condiciones de invalidación y puente causal. Se mantiene una puerta ratificada de cinco. Las reservas de trazabilidad y revisión independiente no se cierran por publicación. 15/12/2026: tercera edición de investigación con corte financiero preservado; reconstrucción del P&L trimestral, puente de margen y mix, comparación de remuneración/propiedad e incentivos de los equipos competidores, resolución procesal declarada y sensibilidad de guidance. Se conserva G02 abierta y no se modifica G01 ni se otorga dictamen al trabajo del autor.\n\n15/12/2026. La cuarta edición provisional mantiene el corte financiero del 14 de diciembre. Incorpora los dos diagramas de flujos, series trimestrales, crecimiento pro forma, comparación de grupos, mercados y captación por convocatorias. Distingue la rebaja de la guía de 3T23 de los resultados preliminares de 4T23. Siguen sin estimarse cuotas sin base pública, combinaciones no cerradas o un precio objetivo. La revisión de G02.09 queda pendiente y se mantiene G01 con sus reservas.\n\n15/12/2026. La quinta edición provisional mantiene el corte del 14 de diciembre. Incorpora el puente por acción, la conciliación de caja e inversión, el contraste de retornos, el historial de las siete adquisiciones, el EBITDA ajustado de 2021 documentado en E224 y la enmienda de la financiación de Iridium. Se corrige una frase duplicada en 5.2. El dictamen del analista de 6.6 se vincula a las variables que deberá considerar 9.1. G02.09 queda pendiente de revisión independiente. Las diferencias de atribución de caja de las adquisiciones y de costes de emisión quedan identificadas en 6.7 y 5.8.\n\n15/12/2026. La sexta edición incorpora los lotes de seis formularios de operaciones, la conciliación de derechos y la evaluación de sucesión y contrapesos. Precisa el cargo de Clevenger como presidente de Rocket Lab USA según el directorio vigente. Mantiene el corte financiero del 14 de diciembre. Los saldos intermedios y la comprobación externa de antecedentes personales siguen sujetos a las reservas de 6.3 y 6.5. G02 sigue en investigación.\n\n15/12/2026. La séptima edición aplica el marco 2026-12-15.1 a la candidatura cualitativa de G02. Amplía la evaluación de dirección, la comparación por misión, los puentes de caja, las hipótesis y las señales de invalidación. Mantiene el corte económico del 14/12/2026. Se conserva G01 con sus reservas. La revisión independiente de G02.09 sigue pendiente. Los importes de operaciones y los gráficos de apoyo no suponen certificación de la entrega final.\n\n15/12/2026. El revisor independiente ratificó G02 con reservas sobre la séptima edición, revisión 5901135. Alcance de 75 epígrafes y 41 subdivisiones. Siguen sin atribución completa 10,557 M USD de pagos por compras y 0,112 M de diferencia en costes de emisión. La caja agregada ya refleja los pagos. No se repiten las deducciones. Se conserva la cobertura parcial de antecedentes y audios y la separación de Iridium hasta acreditar el cierre. La octava edición abre G03, reconstruye la historia de mercado y documenta las pruebas de valoración. La entrega definitiva depende de los controles posteriores.\n\nEl 15/12/2026 el revisor ratificó la candidatura cuantitativa 1.1 de G03 con reservas sobre duración, coste de capital, calendario y pactos de deuda, derechos, circulante y mantenimiento. Se han ratificado tres fases. En G04 se comprueban las hipótesis contrarias y la reproducción en una copia de trabajo. La publicación final permanece pendiente.\n\nEn G04 se detectó una omisión de cobertura comercial al cierre del 14/12. Se incorporan los anuncios sobre Equatys y GDC con sus límites y una prueba de solapamiento. Las decisiones anteriores se refieren a sus versiones identificadas. Este suplemento se somete a revisión sin trasladar la ratificación a una nueva proyección.\\n\\nEl 15/12/2026 el revisor ratificó G04 y el suplemento sobre 96ede56 con las reservas descritas. Se conserva la proyección 1.1 sin añadir contratos potencialmente solapados y se mantiene la suspensión de la trayectoria central con Iridium. La quinta fase revisa el informe, la hoja nativa y la paridad de la entrega. No hay publicación definitiva autorizada.",
           "refs": [
             "Q326",
             "P26",
@@ -8924,7 +11242,10 @@
             "MDAP26",
             "SPXS1",
             "SPX13G",
-            "Q226"
+            "Q226",
+            "EQUATYS",
+            "GDCNASA",
+            "GDCRK"
           ],
           "tables": []
         }
@@ -9595,6 +11916,132 @@
           "title": "Rocket Lab · Enmienda del informe de 2024",
           "url": "https://www.sec.gov/Archives/edgar/data/1819994/000162828025021054/rklb-20241231.htm",
           "locator": "Item 10, trayectorias de Spice, Klein y Kampani. Consulta del 15/12/2026."
+        },
+        {
+          "id": "PRKLB",
+          "title": "RKLB · Histórico diario",
+          "url": "https://finance.yahoo.com/quote/RKLB/history/",
+          "locator": "23/08/2021 a 14/12/2026. Close para múltiplos y Adj Close para rentabilidades totales. USD."
+        },
+        {
+          "id": "PSPY",
+          "title": "SPY · Histórico diario",
+          "url": "https://finance.yahoo.com/quote/SPY/history/",
+          "locator": "Cierre ajustado a fin de mes del 30/11/2021 al 30/11/2026. Contraste diario al 14/12/2026."
+        },
+        {
+          "id": "PUFO",
+          "title": "UFO · Histórico diario",
+          "url": "https://finance.yahoo.com/quote/UFO/history/",
+          "locator": "Cierre ajustado en USD, último día común de cada mes, noviembre de 2021 a noviembre de 2026."
+        },
+        {
+          "id": "UFOPERFIL",
+          "title": "Procure Space ETF",
+          "url": "https://www.procureetfs.com/ufo/",
+          "locator": "Objetivo del fondo y cartera. Contraste de exposición común a Rocket Lab."
+        },
+        {
+          "id": "USTDATA",
+          "title": "Tesoro estadounidense · Curva diaria",
+          "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates",
+          "locator": "Daily Treasury Par Yield Curve Rates. Tres meses y diez años. 2021–2026. Usar última observación disponible al inicio del período y corte de 14 de diciembre."
+        },
+        {
+          "id": "ERPDEC",
+          "title": "NYU Stern · Prima implícita de renta variable",
+          "url": "https://pages.stern.nyu.edu/adamodar/New_Home_Page/home.htm",
+          "locator": "Aswath Damodaran. Implied ERP del 01/12/2026, distribución ajustada de los últimos doce meses. La página cambia con cada actualización."
+        },
+        {
+          "id": "PRECIOREF",
+          "title": "RKLB · Comprobación de sesión",
+          "url": "https://stockanalysis.com/stocks/rklb/history/",
+          "locator": "Sesión del 14/12/2026, columna Close en dólares, contrastada con el histórico principal."
+        },
+        {
+          "id": "H20210930",
+          "title": "Rocket Lab · Cuentas a 2021-09-30",
+          "url": "https://www.sec.gov/Archives/edgar/data/1819994/000119312521330184/d164324d10q.htm",
+          "locator": "Balance, resultados, flujos de efectivo y notas sobre deuda y acciones. Aceptación SEC en Nueva York el 2021-11-15 a las 17:26."
+        },
+        {
+          "id": "H20220331",
+          "title": "Rocket Lab · Cuentas a 2022-03-31",
+          "url": "https://www.sec.gov/Archives/edgar/data/1819994/000095017022010114/rklb-20220331.htm",
+          "locator": "Balance, resultados, flujos de efectivo y notas sobre deuda y acciones. Aceptación SEC en Nueva York el 2022-05-16 a las 16:39."
+        },
+        {
+          "id": "H20220630",
+          "title": "Rocket Lab · Cuentas a 2022-06-30",
+          "url": "https://www.sec.gov/Archives/edgar/data/1819994/000095017022016921/rklb-20220630.htm",
+          "locator": "Balance, resultados, flujos de efectivo y notas sobre deuda y acciones. Aceptación SEC en Nueva York el 2022-08-11 a las 16:37."
+        },
+        {
+          "id": "H20220930",
+          "title": "Rocket Lab · Cuentas a 2022-09-30",
+          "url": "https://www.sec.gov/Archives/edgar/data/1819994/000095017022023923/rklb-20220930.htm",
+          "locator": "Balance, resultados, flujos de efectivo y notas sobre deuda y acciones. Aceptación SEC en Nueva York el 2022-11-09 a las 16:31."
+        },
+        {
+          "id": "H20230331",
+          "title": "Rocket Lab · Cuentas a 2023-03-31",
+          "url": "https://www.sec.gov/Archives/edgar/data/1819994/000095017023019756/rklb-20230331.htm",
+          "locator": "Balance, resultados, flujos de efectivo y notas sobre deuda y acciones. Aceptación SEC en Nueva York el 2023-05-09 a las 16:31."
+        },
+        {
+          "id": "H20230630",
+          "title": "Rocket Lab · Cuentas a 2023-06-30",
+          "url": "https://www.sec.gov/Archives/edgar/data/1819994/000095017023039896/rklb-20230630.htm",
+          "locator": "Balance, resultados, flujos de efectivo y notas sobre deuda y acciones. Aceptación SEC en Nueva York el 2023-08-08 a las 16:32."
+        },
+        {
+          "id": "H20230930",
+          "title": "Rocket Lab · Cuentas a 2023-09-30",
+          "url": "https://www.sec.gov/Archives/edgar/data/1819994/000095017023061189/rklb-20230930.htm",
+          "locator": "Balance, resultados, flujos de efectivo y notas sobre deuda y acciones. Aceptación SEC en Nueva York el 2023-11-08 a las 16:30."
+        },
+        {
+          "id": "H20240331",
+          "title": "Rocket Lab · Cuentas a 2024-03-31",
+          "url": "https://www.sec.gov/Archives/edgar/data/1819994/000095017024053646/rklb-20240331.htm",
+          "locator": "Balance, resultados, flujos de efectivo y notas sobre deuda y acciones. Aceptación SEC en Nueva York el 2024-05-06 a las 16:55."
+        },
+        {
+          "id": "H20240630",
+          "title": "Rocket Lab · Cuentas a 2024-06-30",
+          "url": "https://www.sec.gov/Archives/edgar/data/1819994/000095017024094122/rklb-20240630.htm",
+          "locator": "Balance, resultados, flujos de efectivo y notas sobre deuda y acciones. Aceptación SEC en Nueva York el 2024-08-08 a las 16:43."
+        },
+        {
+          "id": "FY20",
+          "title": "Rocket Lab USA · Comparativo de 2020",
+          "url": "https://www.sec.gov/Archives/edgar/data/1819994/000119312521294308/d212874d424b3.htm",
+          "locator": "Estados históricos de 2020 y nota de inversión pagada. Base para reconstruir los doce meses a septiembre de 2021."
+        },
+        {
+          "id": "EQUATYS",
+          "title": "Rocket Lab · Adjudicación de Viasat para Equatys",
+          "url": "https://rocketlabcorp.com/updates/new-blog-post-50/",
+          "locator": "14/12/2026. Primeros párrafos, contraparte, plataformas, alcance, opciones y riesgos del contrato."
+        },
+        {
+          "id": "GDCNASA",
+          "title": "NASA · Selección inicial del programa GDC",
+          "url": "https://www.nasa.gov/news-release/nasa-selects-first-vendors-for-space-weather-constellation/",
+          "locator": "08/12/2026. Estimación de la agencia según alcance, opciones y elección entre proveedores."
+        },
+        {
+          "id": "GDCRK",
+          "title": "Rocket Lab · Programa GDC de NASA",
+          "url": "https://investors.rocketlabcorp.com/news-releases/news-release-details/nasa-selects-rocket-lab-build-launch-and-operate-gdc-spacecraft",
+          "locator": "08/12/2026. Alcance, límite comunicado por la empresa y primera ventana posible."
+        },
+        {
+          "id": "NEWSDEC",
+          "title": "Rocket Lab · Noticias corporativas hasta el 14 de diciembre",
+          "url": "https://investors.rocketlabcorp.com/news",
+          "locator": "Comunicaciones de noviembre y diciembre de 2026. Los anuncios de actividad no prueban por sí solos nuevos ingresos."
         }
       ]
     }

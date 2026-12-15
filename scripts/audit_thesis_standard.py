@@ -76,6 +76,7 @@ def load_thesis_framework() -> dict[str, Any]:
 # Web-only installments authorized by the owner; never count these as certified.
 PROGRESS_FORMAT = "epigraph_progress_v1"
 PROGRESS_SOURCE_HOSTS = set(["www.sec.gov","rocketlabcorp.com","investors.rocketlabcorp.com","sia.org","www.brycetech.com","nova.space","www.weforum.org","www.sda.mil","www.ssc.spaceforce.mil","new.spacex.com","fireflyspace.com","mda.space","ir.spacex.com","ir.rdw.com","investor.iridium.com","docs.fcc.gov","www.kratosdefense.com","www.roic.ai"])
+RKLB_MARKET_URLS = frozenset(["https://www.nasa.gov/news-release/nasa-selects-first-vendors-for-space-weather-constellation/", "https://finance.yahoo.com/quote/RKLB/history/", "https://finance.yahoo.com/quote/SPY/history/", "https://finance.yahoo.com/quote/UFO/history/", "https://www.procureetfs.com/ufo/", "https://home.treasury.gov/resource-center/data-chart-center/interest-rates", "https://pages.stern.nyu.edu/adamodar/New_Home_Page/home.htm", "https://stockanalysis.com/stocks/rklb/history/"])
 PROGRESS_UNSAFE = re.compile(r"https?://|[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}|file://|/Users/|/mnt/data/|\bpersonal_[a-z0-9_]+|github_pat_|ghp_|refresh_token|private_key|[<>]", re.I)
 
 def validate_epigraph_progress(item, row):
@@ -105,7 +106,7 @@ def validate_epigraph_progress(item, row):
         require(clean(source["title"], 200) and clean(source["locator"], 900))
         require(isinstance(source["url"], str) and bool(re.fullmatch(r"https://[a-z0-9.-]+/[A-Za-z0-9._~/-]+", source["url"])))
         url = urlsplit(source["url"])
-        require(url.hostname in PROGRESS_SOURCE_HOSTS and not (url.username or url.password or url.port or url.query or url.fragment))
+        require((url.hostname in PROGRESS_SOURCE_HOSTS or (item["ticker"] == "RKLB" and source["url"] in RKLB_MARKET_URLS)) and not (url.username or url.password or url.port or url.query or url.fragment))
         ids.add(sid)
     framework = load_thesis_framework()
     numbers = {f"{i}.{j}" for i, (section, _) in enumerate(framework["sections"], 1) for j in range(1, len(framework["subsections"][section])+1)}

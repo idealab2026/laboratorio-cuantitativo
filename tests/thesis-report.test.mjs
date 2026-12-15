@@ -946,7 +946,7 @@ test("9.4 reading facts reconcile to the unchanged HIMS model and the historical
 test("Web-only progressive thesis populates canonical epigraphs without valuation or final artifacts",()=>{
  const doc=JSON.parse(readFileSync(new URL("../data/provisional-thesis-reports.json",import.meta.url),"utf8"));
  const progress=verifyProvisionalReports(doc,theses.records,full).get("RKLB");
- assert.equal(progress.format,"epigraph_progress_v1");assert.equal(progress.gate_status,"1/5");
+ assert.equal(progress.format,"epigraph_progress_v1");assert.equal(progress.gate_status,"4/5");
  const row=theses.records.find(r=>r.ticker==="RKLB");
  const markup=renderThesisReport(row,progress);
  assert.match(markup,/TESIS EN CONSTRUCCIÓN/);
@@ -1025,7 +1025,7 @@ test("RKLB · el expediente cualitativo respeta la estructura y mantiene separad
   assert.equal(e?.status,"developed",id);
   assert.ok(html.includes('id="sub-'+id.replaceAll(".","-")+'"'),id);
  }
- assert.equal(progress.gate_status,"1/5");
+ assert.equal(progress.gate_status,"4/5");
  assert.equal(row.baseTarget,null);
  assert.equal(get("6.6").tables.at(-1).rows.length,7);
  const dafo=get("7.5").tables[0].rows,came=get("7.6").tables[0].rows;
@@ -1047,4 +1047,37 @@ test("RKLB · el expediente cualitativo respeta la estructura y mantiene separad
  const tampered=structuredClone(progress);
  tampered.epigraphs.find(e=>e.id==="8.5.6").tables.at(-1).rows[6][7]="0,000";
  assert.doesNotMatch(renderThesisReport(row,tampered),/data-rklb-figure="operating_kpis"/);
+});
+
+test("RKLB · la fase adversarial preserva la separación de resultados y la historia tras cada publicación",()=>{
+ const doc=JSON.parse(readFileSync(new URL("../data/provisional-thesis-reports.json",import.meta.url),"utf8"));
+ const progress=verifyProvisionalReports(doc,theses.records,full).get("RKLB"),row=theses.records.find(r=>r.ticker==="RKLB");
+ const entry=(id,r=progress)=>r.epigraphs.find(e=>e.id===id);
+ assert.equal(progress.gate_status,"4/5");
+ assert.equal(progress.publication_gate,"pending");
+ assert.match(entry("13.4").body,/5901135/);
+ assert.match(entry("13.4").body,/1\.1 de G03/);
+ const render=r=>renderThesisReport(row,r),html=render(progress);
+ const charts=["sales_price_indexed","sales_multiple_overlay","operating_scale","operating_market","operating_conversion","sales_cash_ltm"];
+ for(const id of charts)assert.equal(html.split('data-rklb-figure="'+id+'"').length,2,id);
+ for(const source of ["EQUATYS","GDCNASA","GDCRK"]){
+  assert.ok(entry("2.3").refs.includes(source));
+  assert.ok(entry("11.2").refs.includes(source));
+ }
+ assert.match(entry("9.1.2").body,/opciones no ejercidas/);
+ assert.equal(entry("8.5.6").tables.at(-1).rows.at(-1)[1],"3572,965");
+ const monthly=entry("9.11").tables[1].rows;
+ assert.equal(monthly.length,60);
+ assert.equal(monthly[0][0],"2021-11-30");
+ assert.equal(monthly.at(-1)[1],"2026-11-30");
+ for(const [i,t] of monthly.entries())if(i)assert.equal(t[0],monthly[i-1][1]);
+ for(const name of ["bearTarget","baseTarget","bullTarget","bearCagr","baseCagr","bullCagr","priceFor15"])assert.equal(row[name],null);
+ for(const [id,col] of [["9.4",8],["9.4.1",4],["9.4.2",10]]){
+  const mod=structuredClone(progress);
+  entry(id,mod).tables[0].rows[0][col]="0,00";
+  assert.ok(!render(mod).includes('data-rklb-figure="sales_price_indexed"'));
+ }
+ const bad=structuredClone(doc);
+ bad.reports.find(r=>r.ticker==="RKLB").evidence_sources.find(s=>s.id==="PRKLB").url="https://finance.yahoo.com/other/";
+ assert.throws(()=>verifyProvisionalReports(bad,theses.records,full));
 });
