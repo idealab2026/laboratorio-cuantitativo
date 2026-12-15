@@ -9,6 +9,11 @@ const goodNumber = value => typeof value === "number" && Number.isFinite(value) 
 export const isModelledExit = action => action.side === "sell" &&
  ["historical_week_close_proxy", "historical_day_close_proxy", "historical_simulation"].includes(action.price_basis);
 
+// Only the long portion of a signed rebalance belongs in the long-only FIFO.
+export function longTradeQuantity(before,shares){
+ return shares>0?Math.max(0,shares-Math.max(0,-before)):Math.min(Math.max(0,before),-shares);
+}
+
 export function buildOperationLots(track) {
  if (!track || !Array.isArray(track.sessions)) return [];
  const lots = [], positions = new Map();

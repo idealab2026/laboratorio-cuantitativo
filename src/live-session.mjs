@@ -1,4 +1,4 @@
-import {buildOperationLots,isModelledExit} from "./operation-lots.mjs?v=fde69c49d769";
+import {buildOperationLots,isModelledExit,longTradeQuantity} from "./operation-lots.mjs?v=b1851921e7ef";
 const REPOSITORY = "idealab2026/laboratorio-cuantitativo";
 const ACTIONS_API = "https://api.github.com/repos/" + REPOSITORY + "/actions/runs";
 const ACTIONS_WEB = "https://github.com/" + REPOSITORY + "/actions/runs/";
@@ -550,7 +550,7 @@ function gsSaleReader(book,date){
   // A short opening is not a realized long sale. On a reversal only the
   // closed long quantity contributes; a buy covering a short is excluded
   // from long-lot cost basis. Allocate its fee proportionally.
-  const quantity=shares>0?Math.max(0,shares-Math.max(0,-before)):Math.min(Math.max(0,before),-shares);
+  const quantity=longTradeQuantity(before,shares);
   const side=shares>0?"buy":"sell";
   if(side==="sell"&&trade.date===date)
    sales.push({ticker,price,quantity:Math.abs(shares),closed:quantity,observed:trade.execution==="forward_observed_paper"});
