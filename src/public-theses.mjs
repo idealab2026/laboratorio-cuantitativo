@@ -425,7 +425,7 @@ export function publicThesisCsv(rows,records,local,verifiedCloses=new Map()){
   })];
 }
 
-export function publicResearchRows(catalogRows,records,{query="",sort="base",ascending=false,studyList=[],onlyStudy=false}={}){
+export function publicResearchRows(catalogRows,records,{query="",sort="base",ascending=false,studyList=[],onlyStudy=false,onlyDossiers=false}={}){
  const all=new Map(catalogRows.map(row=>[row.issuer.ticker,row]));
  for(const r of records.values())if(!all.has(r.ticker))all.set(r.ticker,{issuer:{ticker:r.ticker,company:r.company,market:r.market,currency:r.currency,sector:r.theme},screen:null});
  const members=new Set();
@@ -434,6 +434,7 @@ export function publicResearchRows(catalogRows,records,{query="",sort="base",asc
   if(!all.has(issuer.ticker))all.set(issuer.ticker,{issuer,screen:null,pendingStudy:true});
  }
  if(onlyStudy)for(const ticker of all.keys())if(!members.has(ticker))all.delete(ticker);
+ if(onlyDossiers)for(const ticker of all.keys())if(!records.has(ticker))all.delete(ticker);
  const q=String(query).trim().toLocaleLowerCase("es");
  return orderedThesisRows([...all.values()].filter(row=>{const r=records.get(row.issuer.ticker);return !q||[row.issuer.ticker,r?.company||row.issuer.company,r?.theme||row.issuer.sector].some(x=>String(x||"").toLocaleLowerCase("es").includes(q));}),records,new Map(),sort,ascending);
 }

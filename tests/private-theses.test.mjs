@@ -539,7 +539,11 @@ test("Study list joins existing dossiers and identity-only candidates without im
  const records=new Map(doc.records.map(r=>[r.ticker,r]));
  const studyList=doc.study_list;
  const selected=publicResearchRows([],records,{studyList,onlyStudy:true});
+ const dossiers=publicResearchRows([],records,{studyList,onlyDossiers:true});
  const all=publicResearchRows([],records,{studyList});
+ assert.equal(dossiers.length,30);
+ assert.deepEqual(new Set(dossiers.map(r=>r.issuer.ticker)),new Set(records.keys()));
+ assert.equal(dossiers.filter(r=>r.pendingStudy).length,0);
  assert.equal(selected.length,38);
  assert.equal(selected.filter(r=>r.pendingStudy).length,33);
  assert.equal(all.length,63);

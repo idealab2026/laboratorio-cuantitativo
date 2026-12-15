@@ -1,6 +1,6 @@
 import {editorialBlock,editorialBoundary,semanticBlock,semanticHeading,semanticParagraph,runningHeader} from "./thesis-source-structure.mjs?v=4e1b43aac535";
 import {isHistoricalFigure,renderHistoricalFigure} from "./thesis-historical-figures.mjs?v=1d655f03a647";
-import {valuationHorizonYears} from "./public-theses.mjs?v=c9e9381b874f";
+import {valuationHorizonYears} from "./public-theses.mjs?v=99590f7390e8";
 /* Structured public research appendix and explanatory SVG figures.
    Data are taken from the dated MIDAS thesis record, not current prices.
    Historical source prose is kept verbatim apart from visual grouping. */
