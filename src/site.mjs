@@ -10,7 +10,7 @@ import {verifyOperationsAudit,renderOperationsAudit,installAuditChartInteraction
 import {parseLocalPaperResults,parseLocalPaperCurves,summarizePrivatePaper} from "./private-paper.mjs?v=4baff08a2202";
 import {signalResearchSummary,methodCatalog} from "./paper-methods.mjs";
 import {parseLocalCagr2031} from "./private-theses.mjs";
-import {verifyPublicTheses,verifyOfficialThesisDocuments,publicResearchRows,orderedThesisRows,publicThesisTableRows,publicThesisDetail,publicThesisCsv,verifyPublicCloseFeed} from "./public-theses.mjs?v=c9e9381b874f";
+import {verifyPublicTheses,verifyOfficialThesisDocuments,publicResearchRows,orderedThesisRows,publicThesisTableRows,publicThesisDetail,publicThesisCsv,verifyPublicCloseFeed} from "./public-theses.mjs?v=99590f7390e8";
 import {artificialCampaignComparison} from "./paper-ledger.mjs";
 import {loadRoster as loadCentralRoster} from "./central-roster.mjs?v=830c1cd10c4b";
 import {loadCandidates} from "./central-candidates.mjs?v=a71d72b02386";
@@ -166,8 +166,9 @@ function secSourcePanel(ticker){
 }
 
 function showingStudyList(){return new URLSearchParams(location.search).get("list")==="study";}
+function showingExtendedList(){return new URLSearchParams(location.search).get("list")==="all";}
 function issuerReadRows(){
- const rows=publicResearchRows(publicIssuerReadModel(state.universe),state.publicTheses,{query:state.issuerQuery,sort:state.issuerSort,ascending:state.issuerAsc,studyList:state.studyList,onlyStudy:showingStudyList()});
+ const rows=publicResearchRows(publicIssuerReadModel(state.universe),state.publicTheses,{query:state.issuerQuery,sort:state.issuerSort,ascending:state.issuerAsc,studyList:state.studyList,onlyStudy:showingStudyList(),onlyDossiers:!showingStudyList()&&!showingExtendedList()});
  return orderedThesisRows(rows,state.publicTheses,state.localCagr,state.issuerSort,state.issuerAsc,state.publicCloses);
 }
 function researchIssuerCount(){return new Set([...state.universe.issuers.map(x=>x.ticker),...state.publicTheses.keys(),...state.studyList.map(x=>x.ticker)]).size;}
@@ -225,8 +226,9 @@ function theses(){
    'Cierres públicos verificados: '+state.publicCloses.size+' empresas · fuente: '+esc(state.closeFeedSource?.name||"no indicada")+' · última ingestión '+esc(state.closeFeedUpdatedAt||"N/D")+'. Actualización del feed público cada 24 horas, si está habilitado.':
    'Actualización automática de cierres no habilitada. Se muestran observaciones revisadas cuando existen, con fecha de sesión y revisión. Pulsa el ticker o el nombre de la empresa para abrir su ficha en TradingView.')+'</p>'+
  (state.studyList.length?'<nav class="terminal-mode thesis-section-tabs" aria-label="Empresas en seguimiento">'+
-  '<a class="outline-btn" href="./index.html?view=theses" '+(showingStudyList()?'':'aria-current="page"')+'>Todas las empresas ('+researchIssuerCount()+')</a>'+
-  '<a class="outline-btn" href="./index.html?view=theses&amp;list=study" '+(showingStudyList()?'aria-current="page"':'')+'>Lista de estudio ('+state.studyList.length+')</a></nav>':'')+
+  '<a class="outline-btn" href="./index.html?view=theses" '+(!showingStudyList()&&!showingExtendedList()?'aria-current="page"':'')+'>Expedientes de tesis ('+state.publicTheses.size+')</a>'+
+  '<a class="outline-btn" href="./index.html?view=theses&amp;list=study" '+(showingStudyList()?'aria-current="page"':'')+'>Lista de estudio ('+state.studyList.length+')</a>'+
+  '<a class="outline-btn" href="./index.html?view=theses&amp;list=all" '+(showingExtendedList()?'aria-current="page"':'')+'>Universo ampliado ('+researchIssuerCount()+')</a></nav>':'')+
  '<div class="table-scroll table-compact thesis-public-table" tabindex="0" role="region" aria-label="Tabla de seguimiento de tesis"><table><thead><tr>'+headers+'</tr></thead><tbody id="issuer-rows">'+issuerTableRows()+'</tbody></table></div>'+
  '<p id="issuer-empty" class="table-note" '+(found?'hidden':'')+'>No hay empresas coincidentes.</p>';
 }
