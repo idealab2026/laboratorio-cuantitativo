@@ -477,8 +477,8 @@ def financial_summary(period, source, s):
 
 
 DOCUMENT_CATEGORIES = (("contract","Contratos y anexos"),("quarterly","Trimestrales"),("annual","Anuales"),("half-year","Semestrales"),("transcript","Transcripciones"),("earnings","Resultados"),("presentation","Presentaciones"),("market","Mercado y cotización"),("peer","Comparables"),("other","Otros"))
-DOCUMENT_FORMATS = (("pdf","PDF · lectura"),("html","HTML · originales"),("txt","TXT · anexos y envíos completos"),("json","JSON · datos oficiales"),("csv","CSV · tablas de consulta"),(None,"Formato no identificado"))
-DOCUMENT_VARIANTS = (("pdf_drive_id","html","pdf"),("txt_drive_id","html","txt"),("csv_drive_id","json","csv"))
+DOCUMENT_FORMATS = (("pdf","PDF · lectura"),("html","HTML · originales"),("txt","TXT · anexos y envíos completos"),("json","JSON · datos oficiales"),("csv","CSV · tablas de consulta"),("zip","ZIP · paquete oficial"),(None,"Formato no identificado"))
+DOCUMENT_VARIANTS = (("pdf_drive_id","html","pdf"),("txt_drive_id","html","txt"),("csv_drive_id","json","csv"),("zip_drive_id","html","zip"))
 
 def official_document_groups(theses,ticker):
     """Use the same approved documents and representations as the web renderer."""
@@ -495,7 +495,7 @@ def official_document_groups(theses,ticker):
     by_format={fmt:{key:[] for key,_ in DOCUMENT_CATEGORIES} for fmt,_ in DOCUMENT_FORMATS}
     original_ids=set()
     variants={}
-    allowed_fields={"title","drive_id","format","pdf_drive_id","txt_drive_id","csv_drive_id","pdf_kind"}
+    allowed_fields={"title","drive_id","format","pdf_drive_id","txt_drive_id","csv_drive_id","zip_drive_id","pdf_kind"}
     allowed_tickers={row["ticker"] for row in theses.get("records",[])}
     # Validate the whole inventory so another issuer cannot reuse a variant or
     # disguise it as an original. Originals may be referenced by several issuers.
@@ -511,7 +511,7 @@ def official_document_groups(theses,ticker):
             if not isinstance(title,str) or not title.strip() or len(title)>180 or BAD_SOURCE.search(title) or re.search(r"[@<>\x00-\x1f]",title) or not isinstance(file_id,str) or not re.fullmatch(r"[A-Za-z0-9_-]{20,100}",file_id) or file_id in seen:
                 raise ValueError("Unsafe document inventory")
             fmt=item.get("format")
-            if "format" in item and fmt not in ("pdf","html","txt","json","csv"):
+            if "format" in item and fmt not in ("pdf","html","txt","json","csv","zip"):
                 raise ValueError("Unsafe document format")
             category=types.get(file_id) if types is not None else "other"
             if category not in grouped:
@@ -541,7 +541,7 @@ def official_document_groups(theses,ticker):
         for field,_,variant_format in DOCUMENT_VARIANTS:
             if field not in item:
                 continue
-            suffix={"txt":" · envío SEC completo","csv":" · tabla derivada del JSON oficial"}.get(variant_format,"")
+            suffix={"txt":" · envío SEC completo","csv":" · tabla derivada del JSON oficial","zip":" · paquete original completo"}.get(variant_format,"")
             if variant_format=="pdf":
                 suffix=" · extracto del PDF oficial" if item.get("pdf_kind")=="extract" else " · PDF publicado por Investor Relations" if item.get("pdf_kind")=="ir" else " · completo con anexos" if "txt_drive_id" in item else ""
             by_format[variant_format][category].append({**item,"drive_id":item[field],"format":variant_format,"title":item["title"]+suffix,"source_drive_id":item["drive_id"]})

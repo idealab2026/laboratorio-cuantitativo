@@ -283,14 +283,14 @@ if publication.exists():
                 raise ValueError("Invalid document list")
             seen = set()
             for item in documents:
-                if not {"title", "drive_id"} <= set(item) or set(item) - {"title", "drive_id", "format", "pdf_drive_id", "txt_drive_id", "csv_drive_id", "pdf_kind"} or not re.fullmatch(r"[^@<>\x00-\x1f]{1,180}", item["title"]) or not item["title"].strip():
+                if not {"title", "drive_id"} <= set(item) or set(item) - {"title", "drive_id", "format", "pdf_drive_id", "txt_drive_id", "csv_drive_id", "zip_drive_id", "pdf_kind"} or not re.fullmatch(r"[^@<>\x00-\x1f]{1,180}", item["title"]) or not item["title"].strip():
                     raise ValueError("Invalid title or fields in official document inventory")
                 document_id = item["drive_id"]
                 if not re.fullmatch(r"[A-Za-z0-9_-]{20,100}", document_id) or document_id in seen:
                     raise ValueError("Invalid or duplicate Drive file ID")
-                if "format" in item and item["format"] not in ("pdf", "html", "txt", "json", "csv"):
+                if "format" in item and item["format"] not in ("pdf", "html", "txt", "json", "csv", "zip"):
                     raise ValueError("Invalid document format")
-                for field, base_format in (("pdf_drive_id", "html"), ("txt_drive_id", "html"), ("csv_drive_id", "json")):
+                for field, base_format in (("pdf_drive_id", "html"), ("txt_drive_id", "html"), ("csv_drive_id", "json"), ("zip_drive_id", "html")):
                     if field not in item:
                         continue
                     variant = item[field]

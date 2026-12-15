@@ -432,10 +432,10 @@ test("All 30 reports share the verified table document links and parallel catego
   const archive=html.slice(html.indexOf('<details class="thesis-report-documents"'),html.indexOf('</details>')+10);
   const table=publicThesisTableRows([{issuer:row,screen:null}],new Map([[row.ticker,row]]),new Map(),null,new Map(),docs);
   assert.deepEqual(links(archive),links(table),row.ticker);
-  assert.equal(links(archive).length,files.length+["pdf_drive_id","txt_drive_id","csv_drive_id"].reduce((n,key)=>n+files.filter(x=>x[key]).length,0));
+  assert.equal(links(archive).length,files.length+["pdf_drive_id","txt_drive_id","csv_drive_id","zip_drive_id"].reduce((n,key)=>n+files.filter(x=>x[key]).length,0));
   if(files.some(x=>x.format)){
-   const formats=["pdf","html","txt","json","csv",undefined];
-   const categories=formats.reduce((n,fmt)=>n+new Set(files.filter(f=>f.format===fmt||(["pdf","txt","csv"].includes(fmt)&&f[fmt+"_drive_id"])).map(f=>f.type)).size,0);
+   const formats=["pdf","html","txt","json","csv","zip",undefined];
+   const categories=formats.reduce((n,fmt)=>n+new Set(files.filter(f=>f.format===fmt||(["pdf","txt","csv","zip"].includes(fmt)&&f[fmt+"_drive_id"])).map(f=>f.type)).size,0);
    assert.equal((archive.match(/class="thesis-report-document-group"/g)||[]).length,categories);
   }else assert.equal((archive.match(/class="thesis-report-document-group"/g)||[]).length,new Set(files.map(x=>x.type)).size);
   assert.match(archive,/^<details class="thesis-report-documents" id="report-documents">/);
@@ -621,7 +621,7 @@ test("HIMS exposes 277 inventory records and the newly grouped source variants",
  assert.throws(()=>verifyOfficialThesisDocuments(invalid,allowed,theses.official_document_types));
 });
 
-test("Official source schema accepts five native formats and binds TXT, CSV and extracted PDF variants to their source",async()=>{
+test("Official source schema accepts native formats and binds TXT, CSV and extracted PDF variants to their source",async()=>{
  const {verifyOfficialThesisDocuments,renderThesisDocumentArchive}=await import("../src/public-theses.mjs");
  const id=n=>"source_"+String(n).padStart(24,"0");
  const records=[
@@ -649,10 +649,10 @@ test("Official source schema rejects incompatible variants, unsafe IDs and dupli
  const {verifyOfficialThesisDocuments}=await import("../src/public-theses.mjs");
  const id=n=>"source_"+String(n).padStart(24,"0");
  const check=files=>verifyOfficialThesisDocuments({as_of:"2026-12-07",records:{HIMS:files}},new Set(["HIMS"]));
- for(const [key,format] of [["pdf_drive_id","html"],["txt_drive_id","html"],["csv_drive_id","json"]]){
+ for(const [key,format] of [["pdf_drive_id","html"],["txt_drive_id","html"],["csv_drive_id","json"],["zip_drive_id","html"]]){
   const source={title:"Official source",drive_id:id(1),format,[key]:id(2)};
   assert.doesNotThrow(()=>check([source]),key);
-  for(const wrong of [undefined,"pdf","html","txt","json","csv"].filter(f=>f!==format)){
+  for(const wrong of [undefined,"pdf","html","txt","json","csv","zip"].filter(f=>f!==format)){
    const invalid={...source};if(wrong===undefined)delete invalid.format;else invalid.format=wrong;
    assert.throws(()=>check([invalid]),key+" on "+wrong);
   }

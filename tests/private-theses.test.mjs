@@ -323,7 +323,7 @@ test("Official document column matches the admitted issuers and builds individua
  assert.match(html,/Transcripción oficial de la presentación de la combinación ARYA/);
  const counts=entries=>Object.fromEntries([...new Set(entries.map(file=>file.type))].map(type=>[type,entries.filter(file=>file.type===type).length]));
  assert.deepEqual(counts(documents.get("NAUT")),{other:18,quarterly:20,annual:6,earnings:22,presentation:1,transcript:1});
- assert.deepEqual(counts(documents.get("ADBE")),{quarterly:12,annual:3,transcript:15});
+ assert.deepEqual(counts(documents.get("ADBE")),{quarterly:12,annual:5,transcript:15,other:1,earnings:2});
  assert.match(html,/id="thesis-documents-NAUT-quarterly-tab" aria-controls="thesis-documents-NAUT-quarterly" aria-selected="true"/);
  assert.match(html,/id="thesis-documents-NAUT-annual" aria-labelledby="thesis-documents-NAUT-annual-tab" hidden/);
  assert.equal((html.match(/role="tab"/g)||[]).length,6);
