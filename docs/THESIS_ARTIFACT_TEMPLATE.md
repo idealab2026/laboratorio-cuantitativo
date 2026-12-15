@@ -245,6 +245,204 @@ Completar en cada nueva tesis o revisión dentro de 9.10, antes de 9.11. Incorpo
 
 En el catálogo, una sensibilidad validada lleva juntos `extraordinaryTarget`, `extraordinaryCagr` y `extraordinaryNote`. Si no hay cifra publicable, usar `extraordinaryNote` y `extraordinaryStatus` con `not_modelled` (sin estimar), `pending_review` (sin validar) o `not_applicable` (no aplica). Omitir ambos campos numéricos. No publicar un cero, copiar el Bull ni tomar el extremo de una cuadrícula como sustituto.
 
+### Matriz de entregas del contrato común
+
+Para iniciar una empresa, ejecutar `node scripts/sync_thesis_framework.mjs --skeleton`. El generador devuelve todas las posiciones pendientes en secuencia, con sus responsables y campos. Completar todas las posiciones. Conservar columnas, series, figuras y cálculos según el estándar generado. Para cada posición incluir una referencia de evidencia, su estado, el localizador web y la página del PDF. Especificar el motivo de no aplicación o el registro de la excepción autorizada si procede.
+
+<!-- BEGIN FRAMEWORK_SLOTS -->
+**2026-12-15.1** · 13 capítulos, 99 epígrafes, 88 subepígrafes, 154 tablas y 48 gráficas y herramientas visuales.
+
+| Posición | Creación | Entregas en orden | Evidencia y resultado o motivo | Web y PDF |
+|---|---|---|---|---|
+| 1.1 · Descripción breve de la empresa | G02.01 | Análisis | | |
+| 1.2 · Principales magnitudes financieras | G02.05 | `table:summary_metrics` | | |
+| 1.3 · Precio, valoración y rentabilidad esperada | G03.09 | `table:scenario_snapshot` · `table:summary_cases` | | |
+| 1.4 · Conclusión preliminar | G02.08 | Análisis | | |
+| 2.1 · Diagrama Sankey del modelo de negocio | G02.01 | `table:business_flows` · `chart:business_sankey` · `table:sankey_revenue` · `table:sankey_commercial` · `chart:business_sankey_detail` | | |
+| 2.2 · Historia y evolución de la compañía | G02.01 | `table:company_milestones` | | |
+| 2.3 · Productos y servicios | G02.01 | `table:products_economics` | | |
+| 2.4 · Segmentos de actividad y distribución geográfica | G02.01 | `table:geography_mix` · `table:segment_mix` · `chart:revenue_mix` | | |
+| 2.5 · Business Model Canvas | G02.01 | `table:canvas_evidence` · `chart:business_canvas` | | |
+| 2.6 · Canvas — Alianzas y socios clave | G02.01 | Análisis | | |
+| 2.7 · Canvas — Segmentos de clientes | G02.01 | Análisis | | |
+| 2.8 · Canvas — Propuesta de valor | G02.01 | Análisis | | |
+| 2.9 · Canvas — Canales | G02.01 | Análisis | | |
+| 2.10 · Canvas — Relaciones con los clientes | G02.01 | Análisis | | |
+| 2.11 · Canvas — Fuentes de ingresos | G02.01 | Análisis | | |
+| 2.12 · Canvas — Recursos clave | G02.01 | Análisis | | |
+| 2.13 · Canvas — Actividades clave | G02.01 | Análisis | | |
+| 2.14 · Canvas — Estructura de costes | G02.01 | Análisis | | |
+| 2.15 · Misión, visión y valores | G02.01 | Análisis | | |
+| 3.1 · PESTEL — entorno político | G02.02 | Análisis | | |
+| 3.2 · PESTEL — entorno económico | G02.02 | Análisis | | |
+| 3.3 · PESTEL — entorno sociocultural | G02.02 | Análisis | | |
+| 3.4 · PESTEL — entorno tecnológico | G02.02 | Análisis | | |
+| 3.5 · PESTEL — entorno ecológico | G02.02 | Análisis | | |
+| 3.6 · PESTEL — entorno legal | G02.02 | Análisis | | |
+| 3.6.1 · Actualizaciones regulatorias materiales | G02.02 | `table:pestel_factors` · `chart:pestel` | | |
+| 3.7 · Tamaño de mercado: TAM, SAM y SOM | G02.02 | `table:market_population` · `table:market_crosscheck` · `table:market_sizing` | | |
+| 3.8 · Evolución y perspectivas del sector | G02.02 | `table:industry_history` | | |
+| 3.9 · Porter — rivalidad entre competidores | G02.02 | Análisis | | |
+| 3.9.1 · Competencia y creación de valor | G02.02 | Análisis | | |
+| 3.10 · Porter — poder de negociación de los clientes | G02.02 | Análisis | | |
+| 3.11 · Porter — amenaza de nuevos competidores | G02.02 | Análisis | | |
+| 3.12 · Porter — amenaza de productos sustitutivos | G02.02 | Análisis | | |
+| 3.13 · Porter — poder de negociación de los proveedores | G02.02 | `table:porter_forces` · `chart:porter` | | |
+| 3.14 · Análisis individualizado de competidores | G02.03 | `table:market_access` | | |
+| 3.14.1 · Posición en la cadena de valor | G02.03 | `table:value_chain` · `table:peer_comparison` | | |
+| 3.15 · Cuotas de mercado y posicionamiento competitivo | G02.03 | `table:market_sample` | | |
+| 3.15.1 · Límites de comparabilidad | G02.03 | `table:market_share` · `chart:competitive_position` | | |
+| 4.1 · Capacidades comerciales | G02.04 | `table:unit_compare` | | |
+| 4.1.1 · Límites de las métricas por unidad | G02.04 | `table:commercial_kpis` | | |
+| 4.2 · Capacidades técnicas y productivas | G02.04 | `table:productive_capacity` | | |
+| 4.3 · Capacidad de innovación e I+D | G02.04 | `table:innovation_investment` | | |
+| 4.4 · Recursos humanos y organizativos | G02.04 | `table:human_capital` | | |
+| 4.5 · Ventajas competitivas (MOAT) | G02.04 | Análisis | | |
+| 4.5.1 · Prueba de durabilidad de la ventaja | G02.04 | `table:moat_evidence` · `chart:moat_map` | | |
+| 4.6 · Escalabilidad y poder de fijación de precios | G02.04 | `table:pricing_power` | | |
+| 4.7 · Análisis VRIO | G02.04 | `table:vrio_resources` · `chart:vrio` | | |
+| 5.1 · Diagrama Sankey de la cuenta de resultados | G02.05 | `table:income_bridge` · `chart:income_sankey` · `table:income_compare` · `chart:income_sankey_annual` · `table:expenses_nature` · `table:payroll_function` · `chart:income_sankey_nature` · `table:cost_drivers` · `chart:income_sankey_nonop` | | |
+| 5.2 · Evolución histórica de ingresos y beneficios | G02.05 | `table:income_history` · `chart:revenue_growth` | | |
+| 5.3 · Estructura de costes y márgenes | G02.05 | Análisis | | |
+| 5.3.1 · Calidad del resultado y recuperación necesaria | G02.05 | `chart:margin_history` · `table:gross_bridge` | | |
+| 5.3.2 · Efectos del calendario y normalización | G02.05 | `table:gross_evidence` · `chart:margin_bridge` · `table:margin_cost_history` · `chart:profit_margins` | | |
+| 5.4 · Generación de flujo de caja libre | G02.05 | `table:cash_compare` · `table:cash_flow_history` · `chart:cash_conversion` | | |
+| 5.4.1 · Conciliación de flujo equivalente y efectivo | G02.05 | `table:equivalent_cash` | | |
+| 5.5 · Balance y endeudamiento | G02.05 | Análisis | | |
+| 5.5.1 · Compromisos, arrendamientos y divisas | G02.05 | `table:balance_history` · `table:debt_schedule` · `chart:leverage` | | |
+| 5.6 · ROIC y tasa de reinversión | G02.05 | `table:capital_adjustment` · `table:roic_history` · `chart:roic_reinvestment` | | |
+| 5.7 · Capital circulante | G02.05 | `table:working_capital` | | |
+| 5.8 · Dilución y evolución del beneficio por acción | G02.05 | Análisis | | |
+| 5.8.1 · Ejecución financiera por acción y remuneración en acciones | G02.05 | `table:cash_per_share` · `table:per_share_history` · `chart:dilution` · `chart:per_share` | | |
+| 5.9 · Banderas rojas contables | G02.05 | `table:accounting_flags` | | |
+| 6.1 · Análisis individual de los principales directivos | G02.06 | `table:board_composition` | | |
+| 6.1.1 · Dirección e incentivos | G02.06 | Análisis | | |
+| 6.1.2 · Capacidades y pruebas pendientes | G02.06 | `table:management_evidence` · `table:management_individual` | | |
+| 6.2 · Comparación de equipos directivos con competidores | G02.03 | `table:management_peers` | | |
+| 6.3 · Trayectoria profesional y reputación | G02.06 | Análisis | | |
+| 6.3.1 · Resultados en mandatos previos | G02.06 | `table:prior_mandates` | | |
+| 6.3.2 · Evidencia adversa de ejecución | G02.06 | `table:executive_track_record` | | |
+| 6.4 · Remuneración e incentivos | G02.06 | Análisis | | |
+| 6.4.1 · Conflictos y operaciones vinculadas | G02.06 | Análisis | | |
+| 6.4.2 · Exposición económica de los directivos | G02.06 | `table:pay_exposure` · `table:executive_pay` | | |
+| 6.5 · Skin in the game y estructura accionarial | G02.06 | Análisis | | |
+| 6.5.1 · Incentivos y control | G02.06 | Análisis | | |
+| 6.5.2 · Contrapesos y sucesión | G02.06 | `table:ownership_governance` | | |
+| 6.5.3 · Participación frente a retribución | G02.06 | `table:stake_pay` | | |
+| 6.6 · Cumplimiento histórico de objetivos y guidance | G02.07 | `table:guidance_timeline` | | |
+| 6.6.1 · Cronología y evaluación de previsiones | G02.07 | `table:guidance_midpoints` · `table:guidance_record` · `chart:guidance_actual` | | |
+| 6.6.2 · Previsión y resultado | G02.07 | Análisis | | |
+| 6.6.3 · Revisión del plan estratégico | G02.07 | Análisis | | |
+| 6.6.4 · Desviaciones y excepciones | G02.07 | `table:credibility_sales` · `table:credibility_profit` | | |
+| 6.6.5 · Política de ejecución y dictamen | G02.07 | `table:direction_verdict` | | |
+| 6.7 · Política de asignación de capital | G02.07 | Análisis | | |
+| 6.7.1 · Ejecución y asignación | G02.07 | Análisis | | |
+| 6.7.2 · Caso de inversión material | G02.07 | Análisis | | |
+| 6.7.3 · Evaluación conjunta y diligencia pendiente | G02.07 | `table:acquisition_returns` · `table:capital_allocation` · `chart:capital_allocation` | | |
+| 7.1 · Debilidades | G02.08 | Análisis | | |
+| 7.2 · Amenazas | G02.08 | Análisis | | |
+| 7.3 · Fortalezas | G02.08 | Análisis | | |
+| 7.4 · Oportunidades | G02.08 | Análisis | | |
+| 7.5 · Matriz DAFO | G02.08 | `table:swot_evidence` · `chart:swot` | | |
+| 7.6 · Matriz CAME — corregir, afrontar, mantener y explotar | G02.08 | `table:came_actions` · `chart:came` | | |
+| 7.7 · Estrategia empresarial y objetivos | G02.07 | Análisis | | |
+| 7.8 · Evaluación crítica de la estrategia de la dirección | G02.07 | `table:strategic_execution` | | |
+| 8.1 · Motores de crecimiento | G02.08 | Análisis | | |
+| 8.1.1 · Precio, captación e inversión | G02.08 | Análisis | | |
+| 8.1.2 · Integración y ventaja competitiva | G02.08 | `table:driver_tests` · `table:growth_drivers` | | |
+| 8.2 · Crecimiento orgánico e inorgánico | G02.05 | Análisis | | |
+| 8.2.1 · Cambios de perímetro | G02.05 | Análisis | | |
+| 8.2.2 · Mezcla de productos y precios | G02.05 | Análisis | | |
+| 8.2.3 · Mejora regional y evidencia | G02.05 | Análisis | | |
+| 8.2.4 · Puente orgánico y adquirido | G02.05 | `table:growth_bridge` | | |
+| 8.3 · Nuevas oportunidades de negocio | G02.08 | Análisis | | |
+| 8.4 · Opcionalidades futuras | G02.08 | `table:optionality` | | |
+| 8.5 · Catalizadores e indicadores de seguimiento | G02.08 | Análisis | | |
+| 8.5.1 · Calendario de reconocimiento | G02.08 | Análisis | | |
+| 8.5.2 · Competencia y coste | G02.08 | Análisis | | |
+| 8.5.3 · Extraordinarios y acciones | G02.08 | Análisis | | |
+| 8.5.4 · Calidad de caja | G02.08 | Análisis | | |
+| 8.5.5 · Traducción a escenarios | G02.08 | Análisis | | |
+| 8.5.6 · Resultados que cambiarían la decisión | G02.08 | `table:operating_kpi_watch` · `chart:operating_kpis` | | |
+| 9.1 · Hipótesis de partida | G03.01 | Análisis | | |
+| 9.1.1 · Alcance del cierre | G03.01 | Análisis | | |
+| 9.1.2 · Ingresos y unidades | G03.01 | Análisis | | |
+| 9.1.3 · Gastos exigidos por el plan | G03.01 | Análisis | | |
+| 9.1.4 · Del compromiso a la base | G03.01 | Análisis | | |
+| 9.1.5 · Inversión, escala y calidad de caja | G03.01 | Análisis | | |
+| 9.1.6 · Presupuesto de coste en el año del plan | G03.01 | Análisis | | |
+| 9.1.7 · Horizonte de salida | G03.01 | Análisis | | |
+| 9.1.8 · Conciliación de objetivos y escenario central | G03.01 | `table:goal_landing` | | |
+| 9.1.9 · Margen requerido y coste por unidad | G03.01 | `table:cost_path` · `table:guide_link` · `table:valuation_inputs` · `table:direction_effect` · `chart:direction_path` | | |
+| 9.2 · Proyecciones financieras a cinco años | G03.02 | `table:operating_path` · `table:margin_drivers` | | |
+| 9.2.1 · Del resultado ajustado a efectivo | G03.02 | Análisis | | |
+| 9.2.2 · Periodo de enlace | G03.02 | Análisis | | |
+| 9.2.3 · Criterio contable y proyección | G03.02 | `table:earnings_bridge` · `table:investment_bridge` · `table:projected_income` · `table:projected_cash_balance` · `chart:scenario_fundamentals` · `chart:scenario_margin` · `chart:scenario_fcff` | | |
+| 9.3 · Necesidades de inversión y financiación | G03.04 | Análisis | | |
+| 9.3.1 · Calendario de obligaciones | G03.04 | Análisis | | |
+| 9.3.2 · Otros compromisos | G03.04 | Análisis | | |
+| 9.3.3 · Capital externo condicionado | G03.04 | Análisis | | |
+| 9.3.4 · Coste y dilución | G03.04 | Análisis | | |
+| 9.3.5 · Límite de continuidad | G03.04 | `table:funding_path` · `table:funding_caps` · `table:financing_projection` · `table:first_shortfall` | | |
+| 9.4 · Análisis histórico de múltiplos | G03.05 | Análisis | | |
+| 9.4.1 · Divergencia entre negocio y cotización | G03.05 | `chart:sales_price_indexed` · `chart:operating_scale` | | |
+| 9.4.2 · Evolución histórica de múltiplos | G03.05 | `chart:sales_multiple_overlay` · `chart:operating_market` · `chart:sales_cash_ltm` | | |
+| 9.4.3 · Justificación económica de la divergencia | G03.05 | `chart:operating_conversion` · `chart:cash_multiple_ltm` · `chart:cash_price_divergence` | | |
+| 9.4.4 · Referencias de valoración | G03.05 | `table:sales_market_history` · `table:multiple_distribution` · `table:multiples_history` · `chart:historical_multiples` · `table:operating_kpis` · `table:operating_ltm` · `table:cash_market_history` · `table:peer_context` | | |
+| 9.4.5 · Dictamen sobre el gap | G03.05 | `table:market_verdict` | | |
+| 9.4.6 · Selección del múltiplo terminal | G03.06 | `table:terminal_evidence` · `table:terminal_path` · `table:cash_choice` | | |
+| 9.4.7 · Sensibilidad y condiciones de invalidación | G03.07 | `table:cash_exit_sensitivity` · `table:cash_trace` · `table:cash_ev` | | |
+| 9.5 · Valoración por múltiplos | G03.06 | `table:price_claims` | | |
+| 9.5.1 · Derechos, financiación y precio | G03.06 | `table:dilution_alternative` · `table:rights_cover` · `table:value_bridge` · `table:revision_comparison` · `table:multiple_valuation` · `table:sales_crosscheck` · `table:official_exit` · `table:price_reconciliation` | | |
+| 9.6 · Descuento de flujos de caja (DCF) | G03.08 | Análisis | | |
+| 9.6.1 · Contraste independiente por activos | G03.08 | `table:dcf_path` · `table:dcf_check` · `table:dcf_valuation` · `table:peer_cash_check` | | |
+| 9.7 · Escenarios Bear, Base y Bull | G03.07 | `table:plan_test` · `table:scenario_comparison` | | |
+| 9.8 · Precios objetivos y CAGR | G03.09 | `table:return_bridge` · `table:path_steps` · `chart:scenario_targets` · `chart:scenario_total_return` · `table:price_cagr` · `chart:scenario_paths` | | |
+| 9.9 · Margen de seguridad y precios de entrada | G03.09 | `table:entry_grid` · `chart:entry_price` · `table:entry_thresholds` | | |
+| 9.10 · Análisis de sensibilidad | G03.07 | Análisis | | |
+| 9.10.1 · Éxito extraordinario | G03.07 | `table:success_cases` | | |
+| 9.10.1.1 · Qué tendría que ocurrir | G03.07 | `table:success_operations` | | |
+| 9.10.1.2 · Cómo se financia el crecimiento | G03.07 | `table:success_cash` · `table:success_funding` | | |
+| 9.10.1.3 · Del flujo al precio de salida | G03.07 | Análisis | | |
+| 9.10.1.4 · Qué puede hacer fallar el escenario | G03.07 | `table:success_stress` | | |
+| 9.10.1.5 · Fuentes y reproducción | G03.07 | Análisis | | |
+| 9.10.2 · Sensibilidad operativa y alternativas frente al plan directivo | G03.07 | `table:plan_refutation` | | |
+| 9.10.3 · Sensibilidad al rendimiento de la reinversión | G03.07 | `table:ronic_test` · `chart:reinvestment_sensitivity` | | |
+| 9.10.4 · Pruebas de resistencia operativa y financiera | G03.07 | `table:resilience_cases` | | |
+| 9.10.5 · Sensibilidad al FCF y al múltiplo de salida | G03.07 | `table:sensitivity_grid` · `chart:valuation_sensitivity` | | |
+| 9.10.6 · Sensibilidad del DCF al WACC y al crecimiento perpetuo | G03.07 | `table:dcf_grid` | | |
+| 9.10.7 · Implicaciones para la tesis y condiciones que modificarían la conclusión | G03.07 | Análisis | | |
+| 9.11 · Alfa histórico y rentabilidad relativa | G03.05 | `table:alpha_history` · `chart:relative_total_return` · `chart:rolling_alpha_beta` | | |
+| 9.12 · Fuentes de alfa potencial | G02.08 | `table:excess_return` · `table:alpha_thesis` | | |
+| 10.1 · Datos de partida y fuentes | G01.01 | `table:input_registry` | | |
+| 10.1.1 · Cálculos y alcance de comparaciones de precios | G01.01 | `table:price_inputs` | | |
+| 10.1.2 · Cálculos de dirección e incentivos | G01.01 | `table:management_inputs` | | |
+| 10.2 · Fórmulas utilizadas | G03.10 | `table:formula_registry` | | |
+| 10.3 · Justificación de hipótesis | G03.01 | `table:assumption_register` | | |
+| 10.4 · Desarrollo reproducible de los cálculos | G03.10 | `table:equity_audit` · `table:native_comparison` · `table:calculation_reconciliation` | | |
+| 11.1 · Riesgos estructurales y coyunturales | G02.08 | Análisis | | |
+| 11.1.1 · Riesgos materiales y condiciones de revisión | G02.08 | `table:risk_review` · `table:risk_register` | | |
+| 11.2 · Tesis bajista y argumentos contrarios | G04.01 | `table:contrarian_case` | | |
+| 11.3 · Indicadores de alerta | G02.08 | Análisis | | |
+| 11.4 · Condiciones de invalidación | G02.08 | `table:invalidation_rules` | | |
+| 12.1 · Informes oficiales | G01.03 | Análisis | | |
+| 12.1.1 · Estudios de negocio | G01.03 | Análisis | | |
+| 12.1.2 · Fuentes públicas primarias | G01.03 | Análisis | | |
+| 12.1.3 · Reproducción de la valoración vigente | G01.03 | Análisis | | |
+| 12.1.4 · Reproducción de ediciones anteriores | G01.03 | Análisis | | |
+| 12.1.5 · Fuentes y evidencias reproducibles | G01.03 | `table:source_groups` | | |
+| 12.1.6 · Referencias | G01.03 | `table:document_index` | | |
+| 12.2 · Conferencias de resultados | G01.07 | Análisis | | |
+| 12.2.1 · Evidencia histórica adicional | G01.07 | Análisis | | |
+| 12.3 · Presentaciones a inversores | G01.06 | Análisis | | |
+| 12.4 · Fuentes sectoriales | G02.02 | Análisis | | |
+| 12.5 · Calendario de próximos acontecimientos | G01.11 | `table:event_calendar` | | |
+| 13.1 · Evaluación de la calidad del negocio | G02.08 | Análisis | | |
+| 13.2 · Evaluación de la oportunidad bursátil | G03.09 | Análisis | | |
+| 13.3 · Conclusión definitiva | G05.06 | Análisis | | |
+| 13.4 · Historial de actualizaciones | G01.02 | `table:revision_history` | | |
+<!-- END FRAMEWORK_SLOTS -->
+
 ## I. Omisiones y cambios
 
 | issue_id | Hallazgo | Evidencia | Materialidad / motivo | Acción | Puerta afectada | Estado |

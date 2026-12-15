@@ -125,7 +125,7 @@ export function market94Group(id,heading,phase,legacy=false){
  if(/^G04 · Qué invalidaría/.test(heading))return 6;
  return phase;
 }
-function market94Verdict(f){
+export function market94Verdict(f){
  const fmt=(x,n=2)=>Number(x).toLocaleString("es-ES",{minimumFractionDigits:n,maximumFractionDigits:n});
  const signed=x=>(x>=0?"+":"")+fmt(x,1)+" %";
  const rows=[
@@ -200,7 +200,7 @@ export function reorganizeHims94(root){
  for(const [i,title] of MARKET_94_OUTLINE.entries()){
   const a=document.createElement("a");a.href="#sub-9-4-"+(i+1);a.textContent="9.4."+(i+1)+". "+title;nav.append(a);
  }
- const notice=document.createElement("p");notice.className="m94-layout-note";notice.textContent="Orden de lectura web actualizado. Se conservan las cifras y documentos ratificados de 9.4.5; el PDF privado mantiene su maquetación y paginación anteriores.";
+ const notice=document.createElement("p");notice.className="m94-layout-note";notice.textContent="Edición histórica de 9.4.5. Se conservan las cifras y documentos de su revisión.";
  cash.prepend(nav,notice);cash.setAttribute("data-midas-94-layout","editorial");
  for(const [i,title] of MARKET_94_OUTLINE.entries()){
   const block=document.createElement("div");block.className="m94-order-block";
@@ -215,7 +215,9 @@ export function reorganizeHims94(root){
 const normalize=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
 export function mountThesisReader(root,standalone=false){
  if(!root || root.classList.contains("mr-ready"))return;
- if(standalone)reorganizeHims94(root);
+ if(standalone){
+  if(!reorganizeHims94(root))root.querySelectorAll("#cash-94[data-midas-94-layout] figure").forEach(harmonizeMarketFigure);
+ }
  const chapters=[...root.querySelectorAll(standalone?":scope > section[id]:has(>h2)":".thesis-report-section[id]:has(>h2)")];
  if(!chapters.length)return;
  const side=document.createElement("aside");
@@ -235,7 +237,7 @@ export function mountThesisReader(root,standalone=false){
  function link(target,heading,group,parent){
   const a=document.createElement("a");
   a.href="#"+target.id;
-  a.textContent=heading.textContent.trim();
+  a.textContent=(heading.hasAttribute("data-mc-part")?heading.firstChild:heading).textContent.trim();
   parent.append(a);
   entries.push({target,a,group,text:normalize(a.textContent)});
   return a;
@@ -253,9 +255,9 @@ export function mountThesisReader(root,standalone=false){
   button.setAttribute("aria-controls",children.id);
   button.setAttribute("aria-label","Desplegar o contraer "+a.textContent);
   const scaffold=root.hasAttribute("data-thesis-skeleton");
-  const sub=section.querySelectorAll(standalone?':scope > section[id^="sub-"] > h3,h4[data-midas94-heading],h4[data-extraordinary-heading]':scaffold?'h3[data-canonical-epigraph],h4[data-midas94-heading]':"h3");
+  const sub=section.querySelectorAll(standalone?':scope > section[id^="sub-"] > h3,h4[data-midas94-heading],[data-mc-part]':scaffold?'h3[data-canonical-epigraph],[data-mc-part]':"h3,[data-mc-part]");
   for(const [i,h] of [...sub].entries()){
-   const deep=h.hasAttribute("data-midas94-heading")||h.hasAttribute("data-extraordinary-heading");
+   const deep=h.hasAttribute("data-midas94-heading")||h.hasAttribute("data-mc-part");
    const target=standalone&&!deep?h.parentElement:h;
    if(!target.id)target.id=section.id+"-part-"+(i+1);
    const child=link(target,h,group,children);if(deep)child.classList.add("mr-deep-link");

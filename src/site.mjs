@@ -1,7 +1,7 @@
-import {MARKET_94_OUTLINE} from "./thesis-reader.mjs?v=78763cf0c58c";
+import {MARKET_94_OUTLINE} from "./thesis-reader.mjs?v=5acc306e6d91";
 import {renderThesisLatex} from "./thesis-latex.mjs?v=8409af78cfed";
 import {LIVE_REFRESH_MS, readLiveAttempts, readOperationalClock, buildIndividualTimelineRows, renderLiveSession, sessionToday} from "./live-session.mjs?v=9bf7b3f4ba4e";
-import {reviseRecord94,fitTechnicalProse,renderThesisReport,verifyFullReports,verifyProvisionalReports,THESIS_FRAMEWORK,renderThesisFramework,mountThesisMethod,renderThesisDownloads,updateValuationSearch,valuationExample,renderValuationReadout} from "./thesis-report.mjs?v=c24489b3ac64";
+import {reviseRecord94,fitTechnicalProse,renderThesisReport,verifyFullReports,verifyProvisionalReports,THESIS_FRAMEWORK,renderThesisFramework,mountThesisMethod,renderThesisDownloads,updateValuationSearch,valuationExample,renderValuationReadout} from "./thesis-report.mjs?v=a1556914d876";
 import {verifyFinancialSankeys} from "./financial-sankey.mjs?v=8703c77268d8";
 import {verifyOriginalPaper} from "./original-paper.mjs?v=09d1682e1f33";
 import {algorithmIntroduction,algorithmTheory,paperLeaderboard,economicRecordFor} from "./algorithm-detail.mjs?v=bd00226de8e0";
@@ -3284,7 +3284,7 @@ const METHOD_OTHER_GATES=[
       [
         "G05.01",
         "Estructura y cobertura de la tesis",
-        "Comprobar los trece capítulos, 99 subepígrafes, tablas, gráficas y localizadores exactos mediante framework_coverage; verificar contenido sustantivo."
+        "Cotejar en ambos sentidos el orden y la jerarquía del contrato con la web y el PDF. Verificar columnas, series, fórmulas, fuentes, localizadores, motivos de no aplicación y autorizaciones. Bloquear toda diferencia sin resolver."
       ],
       [
         "G05.02",
@@ -3381,7 +3381,7 @@ const METHOD_EPIGRAPH_PLAN = Object.freeze([
 const METHOD_RELATION_ROLES=["create","complete","evidence","review"];
 const METHOD_EPIGRAPH_TITLES=new Map(THESIS_FRAMEWORK.sections.flatMap(([id],i)=>THESIS_FRAMEWORK.subsections[id].flatMap((title,j)=>{
  const number=(i+1)+"."+(j+1);
- return [[number,title],...(number==="9.4"?MARKET_94_OUTLINE.map((name,k)=>["9.4."+(k+1),name]):[])];
+ return [[number,title],...Object.entries(THESIS_FRAMEWORK.parts).filter(([id])=>id.startsWith(number+"."))];
 })));
 const METHOD_STEP_TITLES=new Map(METHOD_GATE_DETAILS.flatMap(([, , ,parts])=>parts.map(([id,title])=>[id,title])));
 function expandMethodEpigraphs(spec){
@@ -3402,7 +3402,9 @@ function expandMethodEpigraphs(spec){
   return [token];
  });
  if(selected.some(n=>!METHOD_EPIGRAPH_TITLES.has(n)))throw Error("Epígrafe desconocido en el mapa");
- return numbers.filter(n=>selected.includes(n));
+ // Child steps inherit the mandate of the parent. Market analysis has its
+ // own explicit allocation between G03.05, G03.06 and G03.07.
+ return numbers.filter(n=>selected.includes(n)||(!n.startsWith("9.4.")&&selected.includes(n.split(".").slice(0,2).join("."))));
 }
 function buildMethodEpigraphMap(){
  const byStep=new Map(),byEpigraph=new Map([...METHOD_EPIGRAPH_TITLES.keys()].map(n=>[n,Object.fromEntries(METHOD_RELATION_ROLES.map(role=>[role,[]]))]));
@@ -3663,7 +3665,7 @@ function layoutThesisProse(){
  fitTechnicalProse(article);
 }
 window.addEventListener("resize",layoutThesisProse,{passive:true});
-import {mountThesisReader} from "./thesis-reader.mjs?v=78763cf0c58c";
+import {mountThesisReader} from "./thesis-reader.mjs?v=5acc306e6d91";
 let stopThesisMethod,stopThesisReader;
 function render(){
  stopThesisReader?.();
@@ -3693,7 +3695,7 @@ function render(){
   const stopAlgorithm=mountThesisMethod($("app"));
   stopThesisMethod=()=>{stopAlgorithm?.();stopIndex?.()};
   const target=location.hash.slice(1);
-  if(/^(?:valoracion|algoritmo|ta-history|epigrafe-\d+-\d+(?:-\d+)?|method-(?:gates|g0[1-5](?:-\d{2})?|standard|thesis-framework|valuation|paper|chapter-\d+)|example-title|excel-valoracion)$/.test(target))requestAnimationFrame(()=>{const el=$(target);if(el?.tagName==="DETAILS")el.open=true;el?.scrollIntoView()});
+  if(/^(?:valoracion|algoritmo|ta-history|epigrafe-\d+-\d+(?:-\d+){0,2}|method-(?:gates|g0[1-5](?:-\d{2})?|standard|thesis-framework|valuation|paper|chapter-\d+)|example-title|excel-valoracion)$/.test(target))requestAnimationFrame(()=>{const el=$(target);if(el?.tagName==="DETAILS")el.open=true;el?.scrollIntoView()});
  }
  if(state.view==="thesis"){
   stopThesisReader=mountThesisReader($("app").querySelector(".thesis-report"));

@@ -37,7 +37,7 @@ const relationCode=site.slice(site.indexOf("const METHOD_G01_PARTS="),site.index
 const relationApi=runInNewContext(relationCode+"\n({METHOD_EPIGRAPH_MAP,METHOD_EPIGRAPH_TITLES,METHOD_STEP_TITLES,METHOD_RELATION_ROLES,methodGateRelations,methodEpigraphRelations,decorateMethodEpigraphs,methodStepAnchor,methodEpigraphAnchor})",{THESIS_FRAMEWORK,MARKET_94_OUTLINE,esc:s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))});
 test("Every canonical epigraph and 9.4 child has exactly one creation step; every relation is reciprocal",()=>{
  const {byStep,byEpigraph}=relationApi.METHOD_EPIGRAPH_MAP;
- assert.equal(byStep.size,47);assert.equal(byEpigraph.size,106);
+ assert.equal(byStep.size,47);assert.equal(byEpigraph.size,99+Object.keys(THESIS_FRAMEWORK.parts).length);
  for(const [number,links] of byEpigraph){
   assert.equal(links.create.length,1,number);
   for(const role of relationApi.METHOD_RELATION_ROLES)for(const step of links[role])
@@ -55,7 +55,7 @@ test("Every canonical epigraph and 9.4 child has exactly one creation step; ever
  assert.equal(byEpigraph.get("11.2").create[0],"G04.01");
  assert.equal(byEpigraph.get("13.3").create[0],"G05.06");
  assert.equal(byStep.get("G05.01").create.length,0);
- assert.equal(byStep.get("G05.01").review.length,106);
+ assert.equal(byStep.get("G05.01").review.length,99+Object.keys(THESIS_FRAMEWORK.parts).length);
 });
 test("Both methodology views expose clickable exact anchors and distinguish creation, evidence and review",()=>{
  const api=relationApi,{byStep,byEpigraph}=api.METHOD_EPIGRAPH_MAP;
@@ -75,7 +75,7 @@ test("Both methodology views expose clickable exact anchors and distinguish crea
   const insert=(where,markup)=>placed.set(number,markup);
   return {querySelector:s=>s.includes("framework-subtitle")&&number.split(".").length===2?{insertAdjacentHTML:insert}:null,insertAdjacentHTML:insert};
  }});
- assert.equal(placed.size,106);
+ assert.equal(placed.size,99+Object.keys(THESIS_FRAMEWORK.parts).length);
  for(const [number,markup] of placed)assert.equal(markup,api.methodEpigraphRelations(number));
  assert.ok(site.includes('on(nav,"click",followMethodLink)'));
  assert.ok(site.includes('on(main,"click",followMethodLink)'));
@@ -86,7 +86,7 @@ test("Both methodology views expose clickable exact anchors and distinguish crea
 test("Protocol and thesis standard mirror the canonical relationship register",()=>{
  const api=relationApi,{byStep,byEpigraph}=api.METHOD_EPIGRAPH_MAP;
  const p=read("docs/THESIS_RESEARCH_PROTOCOL.md"),s=read("docs/THESIS_REPORT_STANDARD.md");
- const fmt=ids=>ids.length===106?"Todos (99 + 7)":ids.length?ids.join(", "):"—";
+ const fmt=ids=>ids.length===99+Object.keys(THESIS_FRAMEWORK.parts).length?"Todos (99 + "+Object.keys(THESIS_FRAMEWORK.parts).length+")":ids.length?ids.join(", "):"—";
  const steps=[...byStep].map(([id,links])=>"| **"+id+"** | "+api.METHOD_RELATION_ROLES.map(role=>fmt(links[role])).join(" | ")+" |");
  const numbers=[...byEpigraph].map(([id,links])=>"| "+id+" · "+api.METHOD_EPIGRAPH_TITLES.get(id)+" | "+api.METHOD_RELATION_ROLES.map(role=>fmt(links[role])).join(" | ")+" |");
  assert.equal(p.split("<!-- BEGIN METHOD_EPIGRAPH_BY_STEP -->")[1].split("<!-- END METHOD_EPIGRAPH_BY_STEP -->")[0].trim().split("\n").slice(2).join("\n"),steps.join("\n"));

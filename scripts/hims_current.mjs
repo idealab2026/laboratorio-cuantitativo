@@ -1,5 +1,6 @@
 // Current decision tables for both delivery formats. The signed exhibits stay in the archive.
 import {series94, next94} from "../src/thesis-cash.mjs";
+import {readFileSync} from "node:fs";
 import {THESIS_FRAMEWORK as framework} from "../src/thesis-report.mjs";
 import {line943,direction945,build943,peers943} from "../src/thesis-economics.mjs";
 import {rights94} from "../src/thesis-choice.mjs";
@@ -7,9 +8,17 @@ import {renderThesisLatex} from "../src/thesis-latex.mjs";
 
 const f=(n,d=2)=>Number.isFinite(n)?(Math.abs(n)<.5*10**(-d)?0:n).toLocaleString("es-ES",{minimumFractionDigits:d,maximumFractionDigits:d}):"N/D";
 const pct=n=>f(n*100)+" %", m=n=>f(n)+"×", n1=n=>f(n,1);
-const title=(group,key)=>framework[group].find(x=>x[0]===key)[2];
+// Concrete display labels, including units, are bound to ordered semantic columns.
+const bindings=JSON.parse(readFileSync(new URL("../docs/THESIS_HIMS_BINDINGS.json",import.meta.url),"utf8"));
+
+const title=(group,key)=>(bindings.legacy.prior[group].find(x=>x[0]===key)??framework[group].find(x=>x[0]===key))[2];
+const labelsByAnchor=new Map(Object.values(bindings.sections).flatMap(section=>
+ Object.entries(section.items).filter(([id])=>id.startsWith("table:")).map(([id,node])=>[node.anchor,[id.slice(6),node.columns]])));
 const table=(key,rows,text=false,heading=null,headers=null)=>{
- const names=headers??framework.tables.find(x=>x[0]===key)[4];
+ const [slot,labels]=labelsByAnchor.get("table-"+key)??[key];
+ const roles=framework.tables.find(x=>x[0]===slot);
+ const names=headers??labels??roles[4];
+ if(names.length!==roles[4].length)throw Error("Columnas sin registrar en "+key);
  if(!rows.length||rows.some(r=>r.length!==names.length||r.some(x=>x==null||/NaN|undefined|Infinity/.test(x))))throw Error("Datos incompletos en "+key);
  const cells=r=>r.map((v,i)=>i?`<td>${v}</td>`:`<th scope="row">${v}</th>`).join("");
  return `<div class="m94-scroll current943${text?" prose943":""}" tabindex="0"><table id="table-${key}"><caption>${heading??title("tables",key)}</caption><thead><tr>${names.map(v=>`<th scope="col">${v}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${cells(r)}</tr>`).join("")}</tbody></table></div>`;
@@ -55,7 +64,7 @@ export function currentEdition(blocks){
  };
  add("9-2",table("projected_income",annual(earnings))+
   explain("Importes en millones de dólares, salvo el BPA en USD. El beneficio es una aproximación operativa después del impuesto sobre EBIT y del cupón de la renovación desde mayo de 2030. Se omiten escudos fiscales nuevos y revalorizaciones contingentes. El BPA divide por las acciones ordinarias al cierre. El ejercicio de derechos se evalúa al precio de salida.")+
-  table("projected_cash_balance",annual(cash),false,null,[...framework.tables.find(x=>x[0]==="projected_cash_balance")[4],"Acciones ordinarias al cierre"])+
+  table("projected_cash_balance",annual(cash))+
   explain("El CFO aproxima la caja de operación después del circulante, retenciones e intereses. El FCF de esta tabla es el disponible para pagos tras ambos tipos de CapEx. El FCFF económico de la tabla anterior ya descuenta la remuneración en acciones. La diferencia se concilia con la parte pagada en títulos y los intereses. La dilución por opciones depende del precio y solo se calcula en la salida. Los títulos están en millones.")+
   [["scenario_fundamentals","Ventas · MUSD","sales",""],["margin_5y","Margen EBIT","margin","%"],["fcff_5y","Flujo libre económico · MUSD","economic",""]].map(([key,label,prop,units],i)=>
    curves(key,i?label:figTitle(key)+" · "+label,b.annual.map(r=>r.y),ps,(a,j)=>a.annual[j][prop]*(units?100:1),units,"Proyecciones de 2027 a 2031. El primer punto parte de la estimación del cierre de 2026.")).join(""));

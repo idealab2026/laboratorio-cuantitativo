@@ -355,7 +355,8 @@ def validate(root, catalogue):
             # The signed master is audited against its exact frozen catalogue.
             # The new, separately reviewed supplement travels with every delivery.
             from audit_thesis_standard import load_thesis_framework
-            base = load_thesis_framework()
+            from thesis_contract import hims_bindings,previous_catalogue
+            base = previous_catalogue(load_thesis_framework(),hims_bindings(root))
             base["version"] = "2026-12-11.1"
             for group in ("charts","tables"):
                 base[group] = [row for row in base[group] if not current_exhibit(group,row[0]) and row[0] not in
@@ -373,7 +374,7 @@ def validate(root, catalogue):
         "source_text": framework_source, "section_layout": review.get("section_layout"),
         "framework_version": index["header"]["framework_version"],
     })
-    audit.quality("HIMS", source, review, registry_hash, numeric_coverage_digest(expected))
+    audit.quality("HIMS", source, review, registry_hash, numeric_coverage_digest(expected), registry["numbers"])
     require(not audit.errors, "\n".join(audit.errors))
     for gate in review["gates"]:
         require(gate.get("reviewed_source_sha256") == source_hash
@@ -390,6 +391,12 @@ def validate(root, catalogue):
             from thesis_identity import HANDLE
             pages = subprocess.check_output(["pdftotext","-raw",str(pdf),"-"], text=True).rstrip("\f").split("\f")
             counts = ["".join(page.split()).count(HANDLE) for page in pages]
+            require("MC_PANEL_MISMATCH" not in "".join(pages) and "205,072965" not in "".join(pages)
+                    and "204,791986" in "".join(pages), "Unreconciled or obsolete print panel")
+            sensitivity="".join("".join(page.split()) for page in pages)
+            anchors=[sensitivity.index("9.10."+str(i)+".") for i in range(1,8)]
+            require(anchors==sorted(anchors) and "62,72" in sensitivity[anchors[0]:anchors[1]]
+                    and "32,81" in sensitivity[anchors[0]:anchors[1]],"PDF sensitivity section incomplete")
             require(len(pages)>1 and counts[0]==6 and min(counts)>=5
                     and sum(counts)-5*len(pages)==64, "HIMS PDF watermark coverage failed")
             for number, page in enumerate(pages, 1):
@@ -603,7 +610,13 @@ def package(root, dist):
     }
     from audit_thesis_standard import load_thesis_framework
     framework=load_thesis_framework()
-    current_coverage={"version":framework["version"],"subsections":printed["subsections"]}
+    from thesis_contract import verify_publication
+    from build_thesis_pdfs import reader_print_html
+    source=(root/EDITION/"index.html").read_text(encoding="utf-8")
+    print_html=reader_print_html(root,source)
+    current_coverage={"version":framework["version"],"subsections":printed["subsections"],
+                      "parts":framework["parts"],"plan":framework["plan"],
+                      "calculations":framework["calculations"]}
     article=(reports/"HIMS/index.html").read_text(encoding="utf-8")
     require('class="previous94"' not in article and 'QA11 anterior ·' not in article,
             "Previous projections belong in the archive")
@@ -614,25 +627,16 @@ def package(root, dist):
         exhibit=article.split(f'id="table-{key}"',1)[1].split("</table>",1)[0]
         require(all(f'<th scope="row">{case}' in exhibit for case in ("Bear","Base","Bull","Plan")),
                 "Missing a current scenario in "+key)
+    checked=verify_publication(root,framework,article,print_html,printed)
     for group in ("charts","tables"):
         details={}
         for key,section,title,sub,scope,_ in framework[group]:
-            page = printed[group].get(key,printed["supplement"].get(key))
-            require(page and 1<=page<=printed["pdf"]["pages"],"Missing page for "+key)
-            locator = "table-"+key if key in DIRECTION_TABLES else key
-            if current_exhibit(group,key):
-                num=next(i for i,row in enumerate(framework["sections"],1) if row[0]==section)
-                pos=framework["subsections"][section].index(sub)+1
-                fragment=article.split(f'id="sub-{num}-{pos}"',1)[1].split('</section>',1)[0]
-                require(fragment.count(f'id="{locator}"')==1, "Missing current exhibit in the expected section: "+key)
-                if group=="tables":
-                    header=fragment.split(f'id="{locator}"',1)[1].split("</thead>",1)[0]
-                    require(all(">"+col+"</th>" in header for col in scope),"Missing operating column: "+key)
-            details[key]={"section":section,"subsection":sub,"page":page,
-                          "anchor":(("#"+("chart-" if group=="charts" else "table-")+key)
-                                    if f'id="{"chart-" if group=="charts" else "table-"}{key}"' in article and key in printed[group]
-                                    else "#"+locator if key not in printed[group] else next(
-                              o["web_locator"] for o in public["framework_coverage"][group] if o["id"]==key))}
+            ref=group[:-1]+":"+key
+            details[key]={"section":section,"subsection":sub,**checked[ref]}
+            if group=="tables":
+                details[key]["columns"]=scope
+            else:
+                details[key]["series"]=framework["series"][key]
         current_coverage[group]=details
     last = article.split('id="sub-6-6"',1)[1].split('</section>',1)[0]
     require(last.count('id="table-direction_verdict"') == 1

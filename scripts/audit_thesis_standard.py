@@ -67,6 +67,8 @@ def load_thesis_framework() -> dict[str, Any]:
                     raise ValueError("Invalid canonical table columns")
             elif not isinstance(spec, str) or not spec.strip():
                 raise ValueError("Invalid canonical chart format")
+    from thesis_contract import validate_frame
+    validate_frame(framework)
     return framework
 
 
@@ -107,7 +109,7 @@ def validate_epigraph_progress(item, row):
         ids.add(sid)
     framework = load_thesis_framework()
     numbers = {f"{i}.{j}" for i, (section, _) in enumerate(framework["sections"], 1) for j in range(1, len(framework["subsections"][section])+1)}
-    numbers.update(f"9.4.{k}" for k in range(1,8))
+    numbers.update(framework["parts"])
     require(isinstance(item["epigraphs"], list) and 1 <= len(item["epigraphs"]) <= len(numbers) and len(json.dumps(item,ensure_ascii=False,separators=(",",":"))) <= 600000)
     seen = set()
     for e in item["epigraphs"]:
@@ -473,7 +475,7 @@ class Audit:
                 self.fail(ticker, f"G05: current source subheadings absent or out of order in {sid}")
 
     def framework_coverage(self, ticker: str, coverage: Any) -> None:
-        """Check the G05 declaration; the independent reviewer verifies the actual renders."""
+        """Reject undeclared slots before checking both rendered manifests."""
         framework = self.framework()
         if not isinstance(coverage, dict) or coverage.get("version") != framework["version"]:
             self.fail(ticker, "G05: missing or mismatched framework_coverage version")
@@ -555,7 +557,7 @@ class Audit:
                 self.fail(ticker, f"G05: required {singular} catalogue missing or invalid")
                 continue
             ids = [row["id"] for row in supplied]
-            if len(set(ids)) != len(ids) or [cid for cid in ids if cid in expected] != list(expected):
+            if len(set(ids)) != len(ids) or ids != list(expected):
                 self.fail(ticker, f"G05: required {singular} catalogue missing, duplicated or out of order")
                 continue
             for item in supplied:
@@ -564,12 +566,20 @@ class Audit:
                 section, subsection = item.get("section"), item.get("subsection")
                 if not isinstance(section, str) or section not in framework["subsections"] or subsection not in framework["subsections"][section] or (required is not None and (section, subsection) != (required[1], required[3])):
                     self.fail(ticker, f"G05: {singular} {cid} has incorrect chapter or subsection")
-                if item.get("status") == "rendered":
+                if item.get("status") == "not_applicable":
+                    if (len(str(item.get("reason","")).strip())<12 or not evidence(item.get("source_refs"))
+                            or not all(_nonempty(item.get(k)) for k in ("web_locator","pdf_locator"))):
+                        self.fail(ticker,f"G05: {singular} {cid} requires a visible reason and evidence")
+                elif item.get("status") == "rendered":
                     if not all(_nonempty(item.get(key)) for key in ("web_locator", "pdf_locator")) or not evidence(item.get("source_refs")):
                         self.fail(ticker, f"G05: {singular} {cid} requires web/PDF locators and data references")
+                    if kind=="charts" and framework.get("series") and item.get("series")!=framework["series"][cid]:
+                        self.fail(ticker,f"G05: incorrect series for {cid}")
                     if kind == "tables":
                         columns = item.get("columns")
-                        if not evidence(columns) or len(set(columns)) != len(columns) or (required is not None and any(column not in columns for column in required[4])):
+                        if not evidence(columns) or len(set(columns)) != len(columns) or (required is not None and (
+                                any(col not in columns for col in required[4])
+                                if framework["version"] == "2026-12-11.1" else columns != required[4])):
                             self.fail(ticker, f"G05: table {cid} lacks required columns")
                 elif item.get("status") == "owner_exception" and required is not None:
                     approval = item.get("owner_approval")
@@ -580,7 +590,7 @@ class Audit:
                 else:
                     self.fail(ticker, f"G05: required {singular} {cid} unresolved; no certification")
 
-    def quality(self, ticker: str, source: str, quality: Any, registry_hash: str, coverage_hash: str) -> None:
+    def quality(self, ticker: str, source: str, quality: Any, registry_hash: str, coverage_hash: str, records) -> None:
         if not isinstance(quality, dict):
             self.fail(ticker, "quality review must be an object")
             return
@@ -593,6 +603,14 @@ class Audit:
             if quality.get(key) != expected:
                 self.fail(ticker, f"quality review {key} mismatch")
         self.framework_coverage(ticker, quality.get("framework_coverage"))
+        # Only the separately hash-checked 2026-12-11.1 signed HIMS master
+        # predates this contract. Its current delivery is checked at packaging.
+        if self.framework()["version"] != "2026-12-11.1":
+            from thesis_contract import verify_candidate
+            try:
+                verify_candidate(self.framework(),quality.get("framework_coverage"),records,ticker)
+            except (ValueError,TypeError,KeyError,AttributeError) as exc:
+                self.fail(ticker,"G05: "+str(exc))
         author = quality.get("report_author")
         if not _nonempty(author):
             self.fail(ticker, "quality review requires report_author")
@@ -609,6 +627,21 @@ class Audit:
         if not isinstance(gates, list) or [g.get("id") for g in gates if isinstance(g, dict)] != [f"G0{i}" for i in range(1, 6)]:
             self.fail(ticker, "quality review requires five sequential G01..G05 gate records")
             return
+        # Only the separately hash-checked 2026-12-11.1 signed HIMS master
+        # predates this contract. Its current delivery is checked at packaging.
+        if self.framework()["version"] != "2026-12-11.1":
+            from thesis_contract import extraction_binding
+            g05 = gates[-1]
+            try:
+                binding=g05["extraction"]
+                artifact=self.path(binding["path"],ticker)
+                if (not artifact or binding["path"] not in g05["evidence"]
+                        or sha256_bytes(artifact.read_bytes())!=binding["sha256"]
+                        or json.loads(artifact.read_text(encoding="utf-8"))!=extraction_binding(
+                            ticker,self.framework(),quality["framework_coverage"],g05)):
+                    self.fail(ticker,"G05: independent extraction does not match the reviewed artifacts")
+            except (ValueError,TypeError,KeyError,AttributeError):
+                self.fail(ticker,"G05: missing independent extraction for this document version")
         for gate in gates:
             gid = gate["id"]
             if gate.get("status") not in APPROVED:
@@ -682,7 +715,7 @@ class Audit:
             quality, _ = self.read(standard.get("audit"), ticker)
             record_map = self.registry(ticker, registry)
             self.coverage(ticker, source, coverage, record_map)
-            self.quality(ticker, source, quality, registry_hash, coverage_hash)
+            self.quality(ticker, source, quality, registry_hash, coverage_hash, record_map)
             self.current.append(ticker)
         return self.result()
 

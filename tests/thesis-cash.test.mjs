@@ -28,7 +28,9 @@ const ids=["sales_cash_ltm","cash_multiple_ltm","cash_price_divergence","cash_ma
 
 test("9.4 · independent reviews identify the delivered data, HTML, and private files",()=>{
  const audit=JSON.parse(read("docs/THESIS_94_REVIEWS.json"));
- assert.equal(audit.version,THESIS_FRAMEWORK.version);
+ assert.equal(audit.version,release943);
+ assert.equal(audit.reports.HIMS.structure_version,THESIS_FRAMEWORK.version);
+ assert.equal(JSON.parse(read("docs/THESIS_HIMS_BINDINGS.json")).version,THESIS_FRAMEWORK.version);
  const digest=text=>createHash("sha256").update(text).digest("hex");
  for(const [k,d] of Object.entries(series94)){
   const review=audit.reports[k];
@@ -189,7 +191,8 @@ test("NAUT · terminal sensitivities keep transition investment exactly once",()
 import {reconcileMandate,actual943,scenarios943,build943,release943,kpi943} from "../src/thesis-economics.mjs";
 test("HIMS · the fourth scenario is solved, not blended, with 63 monthly funding decisions",()=>{
  const d=series94.HIMS,{paths,months,grid}=build943(d.rows);
- assert.equal(THESIS_FRAMEWORK.version,release943);
+ assert.equal(JSON.parse(read("docs/THESIS_94_REVIEWS.json")).reports.HIMS.version,release943);
+ assert.equal(THESIS_FRAMEWORK.version,"2026-12-15.1");
  assert.equal(months.length,63);assert.equal(paths.length,4);
  assert.equal(actual943.guide.length,24);
  const history=kpi943(d.rows);

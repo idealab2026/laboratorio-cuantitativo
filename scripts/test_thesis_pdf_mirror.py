@@ -122,7 +122,15 @@ class WebMirrorTests(unittest.TestCase):
             # Check positions, not just totals. A graph may contain another signature.
             words = [(w.text or "", float(w.attrib["xMin"]), float(w.attrib["yMin"]))
                      for w in sheet.findall(".//{*}word")]
-            logo = [word for word,x,y in words if x < 150 and y < (75 if number==1 else 36)]
+            # A body glyph's ascender can cross y=36 (FY2025 on the first
+            # baseline). Test the centre of its bounding box against the header,
+            # and still require the complete logo at its actual position.
+            logo = [w.text or "" for w in sheet.findall(".//{*}word")
+                    if float(w.attrib["xMin"]) < 150 and
+                    (float(w.attrib["yMin"])+float(w.attrib["yMax"]))/2 < (75 if number==1 else 36)]
+            self.assertTrue(all(float(w.attrib["yMax"]) < (76 if number==1 else 36)
+                                for w in sheet.findall(".//{*}word") if w.text in ("IDEA","LAB")
+                                and float(w.attrib["xMin"]) < 150 and float(w.attrib["yMin"]) < (75 if number==1 else 36)))
             self.assertEqual("".join(logo), "IDEALAB", number)
             self.assertEqual([word for word,x,y in words if x < 150 and y > 800], [HANDLE], number)
             for left in (83, 344):
@@ -157,9 +165,9 @@ class WebMirrorTests(unittest.TestCase):
         numbers = [financial_text(x) for x in raw.split("\f")]
         for table in ("gross_evidence","goal_landing","cost_path","plan_refutation","last_edition944",
                       "table-direction_verdict","table-direction_effect","table-official_exit","table-price_reconciliation"):
-            marker = f'<table id="{table}">'
+            marker = f'<table id="{table}" data-mc-slot="table:'
             self.assertEqual(markup.count(marker),1,table)
-            fragment = markup.split(marker,1)[1].split("</table>",1)[0]
+            fragment = markup.split(marker,1)[1].split(">",1)[1].split("</table>",1)[0]
             text = financial_text(html.unescape(re.sub(r"<[^>]+>", "",fragment)))
             first = [i+1 for i, page in enumerate(numbers) if text[:48] in page]
             last = [i+1 for i, page in enumerate(numbers) if text[-48:] in page]

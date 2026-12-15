@@ -780,14 +780,14 @@ import {renderHimsExtraordinary} from "./src/thesis-report.mjs";
 import {himsWebArchive} from "./scripts/hims_sources.mjs";
 import {renderCashReview,notice94,himsDecisions94,series94,next94} from "./src/thesis-cash.mjs";
 import {actual943} from "./src/thesis-economics.mjs";
-import {market94Facts} from "./src/thesis-reader.mjs";
+import {market94Facts,market94Verdict} from "./src/thesis-reader.mjs";
 const cat=JSON.parse(readFileSync("data/public-theses.json","utf8"));
 const all=verifyOfficialThesisDocuments(cat.official_documents,new Set(cat.records.map(r=>r.ticker)),cat.official_document_types);
 const files=all.get("HIMS");
 // Web and print have identical publisher destinations. Print opens all groups.
 const appendix=himsWebArchive(files).replace(/<style>[\s\S]*?<\/style>|<script>[\s\S]*?<\/script>|<input [^>]+>|<output [^>]+><\/output>/g,"").replace("Busca un trimestre, una empresa o un formulario.","Consulta los documentos por tipo.");
 const facts=market94Facts(series94.HIMS,next94(series94.HIMS).paths[1],actual943.kpis);
-console.log(JSON.stringify([appendix,renderCashReview("HIMS",true),himsWebArchive(files),notice94("HIMS"),currentEdition(himsDecisions94()),facts,renderHimsExtraordinary(true)]));
+console.log(JSON.stringify([appendix,renderCashReview("HIMS",true),himsWebArchive(files),notice94("HIMS"),currentEdition(himsDecisions94()),market94Verdict(facts),renderHimsExtraordinary(true)]));
 """
     docs, delta, screen, notice, decisions, facts, extraordinary = json.loads(subprocess.run(["node","--input-type=module","-e",js],cwd=root,
                                            capture_output=True,text=True,check=True).stdout)
@@ -797,7 +797,7 @@ console.log(JSON.stringify([appendix,renderCashReview("HIMS",true),himsWebArchiv
 
 
 def standalone_html(root, markup, printing=False):
-    docs, delta, screen, notice, decisions, facts, extraordinary = standalone_parts(root)
+    docs, delta, screen, notice, decisions, verdict, extraordinary = standalone_parts(root)
     # Both deliveries render the exact same 9.10.1 inside 9.10. Keep the signed input unchanged.
     style = (root/"styles.css").read_text().split("/* Sensibilidad por acción del apartado 9.10.1 */",1)[1].split("/* End 9.10.1 */",1)[0]
     base = "https://idealab2026.github.io/laboratorio-cuantitativo/" if printing else "../../"
@@ -891,25 +891,23 @@ def standalone_html(root, markup, printing=False):
     if markup.count(notice)!=4 or unwrapped!=signed or not all(v in markup for v in decisions.values()):
         raise ValueError("Invalid 9.4 decision layer")
     markup = markup.replace("Marco 2026-12-11.1.", "Marco 2026-12-14.2. Revisión 9.4.5 del 14/12/2026.")
+    from thesis_contract import arrange, certify_markup, hims_bindings
+    from audit_thesis_standard import load_thesis_framework
+    frame = load_thesis_framework()
+    markup = markup.replace("Marco 2026-12-14.2.", "Marco "+frame["version"]+".")
+    result = arrange(markup.replace(anchor,anchor+delta),frame,verdict,hims_bindings(root)["headings"])
+    result = certify_markup(root, result, frame, printing)
     if printing:
         appendix = '<div class="m94-appendix"><h2>Fuentes · Archivo documental del apartado 12</h2>'+docs+'</div>'
-        result = markup.replace(end, end.replace('<script>',appendix+'<script>'))
-        result = result.replace(anchor,anchor+delta)
+        offset = result.index('<script>', result.index('<div class="mc-directory">'))
+        result = result[:offset] + appendix + result[offset:]
+        if appendix not in result: raise ValueError('Missing source archive')
         return re.sub(r'<details(?=[ >])','<details open',result)
-    # The cover opens the live catalogue. Its original 12.1 destination remains inside the panel.
     legacy = '<a href="#sub-12-1">Documentación oficial</a>'
     live = '<a href="#report-documents">Documentación oficial</a>'
-    if markup.count(legacy) != 1:
+    if result.count(legacy) != 1:
         raise ValueError("Unexpected HIMS cover link")
-    # Separate screen reading outline. The existing private PDF and its signed receipt remain immutable.
-    market_data = '<div id="market94-data" hidden data-facts="'+escape(json.dumps(facts, ensure_ascii=False, allow_nan=False), quote=True)+'"></div>'
-    result = markup.replace(legacy, live).replace('</header>','</header>'+screen).replace(anchor,anchor+market_data+delta)
-    if result.replace(screen,'',1).replace(market_data,'',1).replace(delta,'',1).replace(live,legacy,1)!=markup:
-        raise ValueError("Analytical supplement changed the sealed HIMS article")
-    return result
-
-
-
+    return result.replace(legacy, live).replace('</header>','</header>'+screen)
 
 
 def reader_print_html(root, markup):
