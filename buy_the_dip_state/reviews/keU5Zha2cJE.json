@@ -1,0 +1,257 @@
+{
+  "schema_version": 1,
+  "status": "machine_first_pass",
+  "reviewed_at_utc": "2026-12-15T22:31:56.965342+00:00",
+  "source_identity": "Buy The Dip YouTube channel",
+  "transport": {
+    "kind": "official_podcast_mirror",
+    "provider": "iVoox",
+    "guid": "https://www.ivoox.com/178404309",
+    "published_date": "2026-08-04",
+    "youtube_video_id": "keU5Zha2cJE",
+    "match_score": 1.0,
+    "audio_bytes_processed_transiently": 26792228
+  },
+  "models": {
+    "asr": {
+      "language": "es",
+      "language_probability": 1.0,
+      "duration_seconds": 3348.9240625,
+      "word_count": 8995,
+      "segment_count": 1203,
+      "model": "small"
+    },
+    "semantic": {
+      "repo": "Qwen/Qwen3-4B-GGUF",
+      "file": "Qwen3-4B-Q4_K_M.gguf"
+    }
+  },
+  "metadata": {
+    "video_id": "keU5Zha2cJE",
+    "youtube_url": "https://www.youtube.com/watch?v=keU5Zha2cJE",
+    "title": "FONDOS de INVERSIÓN ESPAÑOLES | BUY THE DIP PODCAST",
+    "category": "company_or_theme",
+    "guest_likely": false,
+    "podcast_guid": "https://www.ivoox.com/178404309",
+    "published_date": "2026-08-04",
+    "source": "official_podcast_mirror",
+    "match_score": 1.0
+  },
+  "analysis": {
+    "episode_summary": "El episodio analiza fondos de inversión en servicios de oil and gas offshore y derivados, destacando carteras como Azvalor y Numantia con rentabilidades anualizadas del 12-15%. Se enfatiza la estrategia de inversión en empresas como Schlumberger, Prairie Sky Royalty y FPR Holdings, con enfoque en valoración basada en cap rates y modelos de negocio recurrentes. Se mencionan oportunidades en compañías de Royalties en Canadá con alto potencial de crecimiento, aunque se advierte sobre riesgos moderados en el sector de servicios offshore. También se analiza la empresa PULCORP con retorno sobre capital del 20% y una valoración en mínimos, y se discuten empresas como Hilton Grand Vacations con modelo de negocio basado en derechos de propiedad turística y puntos de fidelidad. Se destacan riesgos asociados a empresas como Nagarro y Teleperformance, con posibilidad de dilución por inteligencia artificial. Finalmente, se menciona una empresa líder en producción de pulpa de papel con márgenes altos y ventaja competitiva geográfica, en una fase de consolidación y expansión con potencial de crecimiento si la demanda se recupera y los precios de la comodidad suben. El análisis sugiere una estrategia de inversión basada en valoración, entrada y gestión de riesgos, con enfoque en sectores cíclicos y no cíclicos, y posibilidades de contratación de fondos asesorados por los anfitriones con comisiones especiales este año.",
+    "process": {
+      "idea_generation": [],
+      "quality": [],
+      "balance_sheet": [],
+      "valuation": [],
+      "cycle_macro": [],
+      "entry": [],
+      "sizing": [],
+      "add_hold": [],
+      "exit": [],
+      "risk": [],
+      "technical": [],
+      "management": [],
+      "mistakes": []
+    },
+    "candidate_rules": [
+      {
+        "rule": "paráfrasis compacta",
+        "scope": "hosts",
+        "confidence": 0.0,
+        "evidence_timestamps": [],
+        "automation_proxy": "variable/cálculo posible o null",
+        "cross_video_confirmation_required": true
+      }
+    ],
+    "contradictions_or_uncertainties": [],
+    "named_examples": [],
+    "automation_readiness": "low"
+  },
+  "chunk_evidence": [
+    {
+      "evidence": [
+        {
+          "stage": "valuation",
+          "paraphrase": "El programa analiza fondos de inversión, destacando la cartera de Azvalor, que se centra en servicios de oil and gas offshore y derivados, con posiciones en empresas como Schlumberger, TransOcean, y Prairie Sky Royalty. Se menciona la rentabilidad del 15% en un semestre, la recuperación de la empresa Prairie Sky desde 10 dólares hasta 35 dólares, y su perfil de crecimiento con margenes buenos y una base de terrenos en Canadá. También se analiza el fondo Numantia, que tiene una rentabilidad anualizada del 12% y una cartera con empresas como Brookfield, FPR Holdings, y Canadien National Resources.",
+          "timestamp": "00:00:08",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Se sugiere a los oyentes que puedan contratar el fondo asesorado por los anfitriones, con comisiones especiales este año. Se destacan oportunidades en empresas como Prairie Sky Royalty, que tiene un buen perfil de crecimiento, y se menciona la posibilidad de invertir en compañías de Royalties en Canadá con un buen potencial de rentabilidad a largo plazo.",
+          "timestamp": "00:00:58",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Se señala que las empresas de servicios de oil and gas offshore tienen un perfil de riesgo moderado, ya que dependen de factores como el precio del petróleo y la producción. Se menciona que aunque las Royalties pueden ser caras, su valor está respaldado por la producción en Canadá y la mejora en la productividad de los pozos horizontales, lo que reduce el riesgo de caída en períodos de baja demanda.",
+          "timestamp": "00:04:38",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El programa analiza fondos de inversión, destacando la cartera de Azvalor y Numantia. Se enfatiza la estrategia de inversión en servicios de oil and gas offshore y derivados, con posiciones en empresas como Schlumberger y Prairie Sky Royalty. Se mencionan oportunidades de inversión en compañías de Royalties en Canadá con un buen perfil de crecimiento y rentabilidad a largo plazo, así como la posibilidad de contratar fondos asesorados por los anfitriones con comisiones especiales este año.",
+      "chunk": 1
+    },
+    {
+      "evidence": [
+        {
+          "stage": "valuation",
+          "paraphrase": "La empresa FPRH tiene una cartera diversificada con activos en minería, desarrollo comercial, multifamily y propiedades industriales, con un crecimiento anualizado del 17% en el net operating income y proyecciones de 75 millones para 2030.",
+          "timestamp": "00:14:04",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "La empresa PoolCorp tiene una cuota de mercado del 40% en la distribución de productos para piscinas, con un crecimiento anualizado del 8% en ventas y un aumento del 14% en el EPS, destacando su modelo de negocio recurrente y resistente al ciclo económico.",
+          "timestamp": "00:20:03",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "El análisis de cap rates muestra que las oficinas tienen cap rates elevados (35-38%) y la minería entre 5-5.5%, mientras que el multifamily se valora en 5.15-5.66%, reflejando una estrategia de valoración basada en la suma de partes y un NAP por acción entre 37-41 dólares.",
+          "timestamp": "00:17:18",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis de FPRH y PoolCorp muestra una estrategia de inversión basada en carteras diversificadas con crecimiento sostenido, valoración por suma de partes y análisis de cap rates, destacando la resistencia al ciclo económico y la proyección de crecimiento a largo plazo.",
+      "chunk": 2
+    },
+    {
+      "evidence": [
+        {
+          "stage": "valuation",
+          "paraphrase": "La empresa PULCORP tiene un retorno sobre el capital del 20% y una valoración en mínimos con un PER de 16-17 veces los beneficios.",
+          "timestamp": "00:22:05",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "El fondo Cobas ha tenido una buena rentabilidad este año, aunque ha tenido un underperformance acentuado en algunos años, pero ha recuperado su posición en inversiones como Golar y Atalaya, beneficiándose del aumento del cobre.",
+          "timestamp": "00:23:16",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "El sector de los barcos es considerado 'guarro' y no entusiasma, aunque hay momentos interesantes por la reestructuración del sector y los contratos a largo plazo.",
+          "timestamp": "00:29:34",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis reconstruye una estrategia de inversión enfocada en empresas de servicios offshore y petroleras, con enfoque en valoración, entrada y riesgo. Se destacan empresas como PULCORP, Cobas y el sector de barcos, con una valoración en mínimos y oportunidades en contratos a largo plazo. Sin embargo, el sector de barcos es visto con cautela por su naturaleza 'guarro' y falta de entusiasmo, aunque con momentos interesantes por la reestructuración del sector.",
+      "chunk": 3
+    },
+    {
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "El analista menciona empresas como Titan American, Nagarro, New Lat Food, Hilton Grand Vacations, Alphabet, VWG, Kexane's Investments, Itelin, Teleperformance, MTU Hero Engins, Constellation Software, Financial Holdings, y Emerito, destacando su posición en la cartera de inversiones.",
+          "timestamp": "00:31:00",
+          "scope": "hosts",
+          "confidence": 0.0,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "El analista analiza la valoración de empresas como Hilton Grand Vacations, destacando su modelo de negocio basado en la venta de derechos de propiedad turística y el uso de puntos de fidelidad para generar ingresos recurrentes.",
+          "timestamp": "00:36:00",
+          "scope": "hosts",
+          "confidence": 0.0,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "El analista menciona riesgos asociados a empresas como Nagarro y Teleperformance, destacando la posibilidad de dilución por la inteligencia artificial y la reducción de posición en sectores no familiarizados.",
+          "timestamp": "00:34:00",
+          "scope": "hosts",
+          "confidence": 0.0,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento describe una discusión sobre la selección y evaluación de empresas para una cartera de inversión, destacando posiciones en empresas como Titan American, Nagarro, New Lat Food, y Hilton Grand Vacations. Se analiza el modelo de negocio de Hilton Grand Vacations, que se basa en la venta de derechos de propiedad turística y el uso de puntos de fidelidad para generar ingresos recurrentes. También se mencionan riesgos asociados a ciertas empresas, como la posibilidad de dilución por la inteligencia artificial y la reducción de posición en sectores no familiarizados.",
+      "chunk": 4
+    },
+    {
+      "evidence": [
+        {
+          "stage": "valuation",
+          "paraphrase": "El análisis de valoración destaca la alta rentabilidad actual de Hilton Gramcations, que genera 750 millones de fricas flow con un yield superior al 20%, y su estrategia de recompra de acciones, lo que refleja una valoración atractiva y una sólida posición financiera.",
+          "timestamp": "00:40:18",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "Se menciona que el sector de entretenimiento es cíclico y depende de factores macroeconómicos, lo que puede afectar su rendimiento, aunque actualmente los precios son atractivos y la empresa está generando valor a través de recompras de acciones.",
+          "timestamp": "00:41:44",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "La empresa se presenta como una oportunidad de inversión debido a su modelo de negocio innovador, su escala y su capacidad para generar valor a través de la recompra de acciones, lo que sugiere una entrada estratégica en el mercado.",
+          "timestamp": "00:41:56",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis de valoración de Hilton Gramcations destaca su alta rentabilidad y estrategia de recompra de acciones, mientras que el sector de entretenimiento es cíclico y depende de factores macroeconómicos. La empresa se presenta como una oportunidad de inversión debido a su modelo innovador y su capacidad para generar valor.",
+      "chunk": 5
+    },
+    {
+      "evidence": [
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "El sector de la pulpa de papel tiene sobrecapacidad, lo que ha llevado a una caída significativa en los precios de la comodidad, creando una situación donde los productores de alto costo están en breakeven o perdiendo dinero, mientras que los de menor costo, como la empresa analizada, tienen una ventaja competitiva geográfica y están saliendo del ciclo de inversión.",
+          "timestamp": "00:51:16",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "La empresa tiene los márgenes más altos del sector, con un margen del 23%, y está en la parte baja de los costes a nivel mundial, lo que sugiere una posición competitiva sólida y una rentabilidad positiva, según cálculos realizados por el analista.",
+          "timestamp": "00:52:14",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "La empresa está en una fase de consolidación y expansión, con planes para aumentar su producción y diversificar sus productos, lo que sugiere un crecimiento potencial en el futuro si la demanda se recupera y los precios de la comodidad suben.",
+          "timestamp": "00:52:00",
+          "scope": "hosts",
+          "confidence": 0.0
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis destaca una empresa líder en la producción de pulpa de papel con una ventaja competitiva geográfica y una posición sólida en el mercado, aprovechando la sobrecapacidad del sector para mantener márgenes altos. La empresa está en una fase de consolidación y expansión, con planes de crecimiento futuro si la demanda se recupera y los precios de la comodidad suben, lo que sugiere una oportunidad de inversión con un alto potencial de rentabilidad.",
+      "chunk": 6
+    }
+  ],
+  "copyright_note": "No audio or verbatim transcript is persisted; only derived paraphrases."
+}
