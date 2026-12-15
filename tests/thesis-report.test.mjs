@@ -1034,6 +1034,7 @@ test("RKLB · el expediente cualitativo respeta la estructura y mantiene separad
   const sign='data-rklb-figure="'+id+'"';
   assert.equal(html.split(sign).length,2,id);
   assert.ok(html.split(sign)[1].slice(0,2000).includes("@IdeaLabES"));
+  if(id!=="operating_kpis")assert.match(html.split(sign)[1].split("</figcaption>")[0],/<strong style="color:#163550!important">/,id);
  }
  const rows=get("8.5.6").tables.at(-1).rows,pl=get("5.2").tables[1].rows,cf=get("5.4").tables[1].rows;
  const num=x=>Number(x.replace("−","-").replace(",","."));
