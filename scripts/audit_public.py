@@ -192,6 +192,51 @@ REPOSITORY.add("scripts/package_pltr.py")
 REPOSITORY.update("research/pltr/2026-12-15/" + name for name in (
     "index.html", "calculos.html", "calculos.json", "entrega.json", "validacion.json"
 ))
+REPOSITORY.add("scripts/package_rklb.py")
+REPOSITORY.update("research/rklb-20261215/" + name for name in (
+    "destinos.json",
+    "dictamen.json",
+    "entrega.json",
+    "ficha.json",
+    "figuras.json",
+    "fuentes.json",
+    "index.html",
+    "informe.json",
+    "lectura.json",
+    "manifest.json",
+    "modelo.html",
+    "modelo/9.11_meses.csv",
+    "modelo/9.11_rentabilidades.csv",
+    "modelo/9.4_estadisticos.json",
+    "modelo/9.4_puentes.json",
+    "modelo/G03_seleccion_previa.md",
+    "modelo/modelo.py",
+    "modelo/pares.json",
+    "modelo/pruebas.py",
+    "modelo/replicar.py",
+    "numeros.json",
+    "pruebas-nativas.json",
+    "registro-ficha.json",
+    "registro.json",
+    "resultados/9.10_complementos.csv",
+    "resultados/9.10_pruebas.csv",
+    "resultados/9.10_tasas.csv",
+    "resultados/9.11_jensen.csv",
+    "resultados/9.11_ventanas.csv",
+    "resultados/9.1_direccion.csv",
+    "resultados/9.1_efecto.csv",
+    "resultados/9.1_pasos.csv",
+    "resultados/9.2_actividad.csv",
+    "resultados/9.3_mensual.csv",
+    "resultados/9.4_duracion.csv",
+    "resultados/9.4_historico.csv",
+    "resultados/9.4_inversa.csv",
+    "resultados/9.4_referencias.csv",
+    "resultados/9.6_activos.csv",
+    "resultados/9.7_laboratorio.csv",
+    "revisiones.md",
+    "tablas.json",
+))
 if unknown := sorted(files - REPOSITORY):
     issues.append("Unapproved additional files: " + str(len(unknown)))
 if missing := sorted(REPOSITORY - files):

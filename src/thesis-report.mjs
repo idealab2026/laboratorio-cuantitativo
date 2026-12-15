@@ -6,7 +6,7 @@ import {renderCashReview,archive94,notice94,reviseRecord94,series94} from "./the
 export {valuationExample,reviseRecord94};
 export const mountThesisMethod=root=>mountThesisAlgorithm(root,THESIS_IMPACT);
 import {renderThesisLatex} from "./thesis-latex.mjs?v=8409af78cfed";
-import {nativeValuationLink,renderThesisDocumentArchive,valuationHorizonYears,isValuationUnderReview} from "./public-theses.mjs?v=99590f7390e8";
+import {nativeValuationLink,renderThesisDocumentArchive,valuationHorizonYears,isValuationUnderReview} from "./public-theses.mjs?v=577fc3412a5e";
 import {renderCanonicalSource,renderExplanatoryCharts,renderFocusList} from "./thesis-insights.mjs?v=ad7f08f1db15";
 import {renderFinancialSankey} from "./financial-sankey.mjs?v=8703c77268d8";
 /* IDEA LAB / MIDAS — one editorial renderer for every public investment thesis.
@@ -4738,6 +4738,17 @@ export function verifyFullReports(doc,allowed,reviewedHimsEdition=null){
  for(const r of doc.reports){
   // The certified HIMS master has embedded public sources and is opened
   // through its approved static document. Keep the text for corpus readers.
+  if(r?.reviewedRklbEdition!==undefined){
+   if(r.ticker!=="RKLB"||out.has(r.ticker)||!allowed.has(r.ticker)||
+      r.reviewedRklbEdition!=="2026-12-15.1"||r.framework_version!==r.reviewedRklbEdition||
+      r.publication_gate!=="approved"||r.research_standard?.status!=="reviewed_with_exceptions"||
+      r.html_sha256!=="50de23390cd6a1619eafdf4fd51d8eb0646628b28b98f3616d257693ad7d7837"||
+      typeof r.source_text!=="string"||r.source_text.length!==351631||
+      /https?:\/\/|file:\/\/|\/Users\/|[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}|\bpersonal_[a-z0-9_]+/i.test(r.source_text))
+    throw Error("Edición íntegra de RKLB no válida");
+   out.set(r.ticker,r);
+   continue;
+  }
   if(r?.reviewedHimsEdition!==undefined){
    if(r.ticker!=="HIMS"||out.has(r.ticker)||!allowed.has(r.ticker)||
       r.reviewedHimsEdition!=="2026-12-12"||r.reviewedHimsEdition!==reviewedHimsEdition||
