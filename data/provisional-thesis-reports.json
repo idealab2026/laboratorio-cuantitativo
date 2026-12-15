@@ -6,7 +6,7 @@
       "format": "epigraph_progress_v1",
       "publication_gate": "pending",
       "gate_status": "1/5",
-      "document_date": "2026-12-14",
+      "document_date": "2026-12-15",
       "epigraphs": [
         {
           "id": "1.1",
@@ -1060,14 +1060,22 @@
         {
           "id": "5.2",
           "status": "in_progress",
-          "body": "Serie histórica GAAP conciliada con los estados; los últimos dos períodos de la tabla son nueve meses comparables. Los ingresos aumentan, pero las pérdidas absolutas siguen siendo relevantes. No mezclar resultados parciales con anuales. El LTM septiembre 2026 se calcula FY2025+9M26−9M25: ventas 881,900 M USD y EBIT -243,714 M USD. Falta completar la presentación de ocho trimestres y los demás campos de la tabla obligatoria.",
+          "body": "Serie histórica GAAP conciliada con los estados; los últimos dos períodos de la tabla son nueve meses comparables. Los ingresos aumentan, pero las pérdidas absolutas siguen siendo relevantes. No mezclar resultados parciales con anuales. El LTM septiembre 2026 se calcula FY2025+9M26−9M25: ventas 881,900 M USD y EBIT -243,714 M USD. Se completa la cuenta de resultados de ocho trimestres consecutivos a partir de los comunicados SEC respectivos: EBIT = beneficio bruto − I+D − SG&A, margen EBIT = EBIT/ventas. Se mantiene la tabla anual; las series de caja, capital y financiación están separadas en 5.4–5.9 y aún no están completamente reconstruidas a frecuencia trimestral. Los resultados netos no sustituyen al EBIT: intereses, impuestos y partidas no operativas alteran la comparación.",
           "refs": [
             "K21",
             "K22",
             "K23",
             "K24",
             "K25",
-            "Q326"
+            "Q326",
+            "E244",
+            "E251",
+            "E252",
+            "E253",
+            "E254",
+            "E261",
+            "E262",
+            "E263"
           ],
           "tables": [
             {
@@ -1130,13 +1138,126 @@
                   "-173,957"
                 ]
               ]
+            },
+            {
+              "title": "Ocho trimestres realizados — resultados GAAP (M USD; fuente contemporánea)",
+              "columns": [
+                "Trimestre",
+                "Ventas",
+                "Coste ventas",
+                "Beneficio bruto",
+                "I+D",
+                "SG&A",
+                "EBIT",
+                "EBIT/ventas",
+                "Pérdida neta",
+                "Fuente"
+              ],
+              "rows": [
+                [
+                  "2024Q4",
+                  "132,388",
+                  "95,571",
+                  "36,817",
+                  "48,255",
+                  "40,111",
+                  "-51,549",
+                  "-38,94 %",
+                  "-52,345",
+                  "E244"
+                ],
+                [
+                  "2025Q1",
+                  "122,569",
+                  "87,322",
+                  "35,247",
+                  "55,109",
+                  "39,326",
+                  "-59,188",
+                  "-48,29 %",
+                  "-60,616",
+                  "E251"
+                ],
+                [
+                  "2025Q2",
+                  "144,498",
+                  "98,110",
+                  "46,388",
+                  "66,134",
+                  "39,893",
+                  "-59,639",
+                  "-41,27 %",
+                  "-66,414",
+                  "E252"
+                ],
+                [
+                  "2025Q3",
+                  "155,080",
+                  "97,766",
+                  "57,314",
+                  "70,694",
+                  "45,589",
+                  "-58,969",
+                  "-38,02 %",
+                  "-18,257",
+                  "E253"
+                ],
+                [
+                  "2025Q4",
+                  "179,652",
+                  "111,420",
+                  "68,232",
+                  "78,779",
+                  "40,495",
+                  "-51,042",
+                  "-28,41 %",
+                  "-52,922",
+                  "E254"
+                ],
+                [
+                  "2026Q1",
+                  "200,348",
+                  "123,855",
+                  "76,493",
+                  "80,513",
+                  "51,949",
+                  "-55,969",
+                  "-27,94 %",
+                  "-45,022",
+                  "E261"
+                ],
+                [
+                  "2026Q2",
+                  "234,066",
+                  "149,490",
+                  "84,576",
+                  "82,429",
+                  "59,661",
+                  "-57,514",
+                  "-24,57 %",
+                  "-49,258",
+                  "E262"
+                ],
+                [
+                  "2026Q3",
+                  "267,834",
+                  "177,763",
+                  "90,071",
+                  "98,388",
+                  "70,872",
+                  "-79,189",
+                  "-29,57 %",
+                  "-79,677",
+                  "E263"
+                ]
+              ]
             }
           ]
         },
         {
           "id": "5.3",
-          "status": "in_progress",
-          "body": "El margen bruto mejora de −3,04 % en 2021 a 34,43 % en 2025 y 35,76 % en 9M26. Sin embargo, de 9M25 a 9M26 el beneficio bruto aumentó 112,191 M USD y OpEx 127,067; la pérdida operativa creció 14,876. ΔGP=251,140−138,949; ΔOpEx=443,812−316,745; ΔEBIT=112,191−127,067. No atribuir todo el cambio a escala, adquisiciones o I+D sin separar sus causas. Falta completar el cuadro de persistencia del margen y ajustes de mix.",
+          "status": "developed",
+          "body": "El margen bruto mejora de −3,04 % en 2021 a 34,43 % en 2025 y 35,76 % en 9M26. Sin embargo, de 9M25 a 9M26 el beneficio bruto aumentó 112,191 M USD y OpEx 127,067; la pérdida operativa creció 14,876. ΔGP=251,140−138,949; ΔOpEx=443,812−316,745; ΔEBIT=112,191−127,067. No atribuir todo el cambio a escala, adquisiciones o I+D sin separar sus causas. La tabla segmentaria añade la serie íntegra 2021–2025 y los comparativos de nueve meses y Q3. No se divulgan EBIT ni capital por segmento según la nota de segmentos: no imputar el I+D compartido arbitrariamente. Descomposición: si w = ventas Launch/ventas grupo, mL = GP Launch/ventas Launch y mS = GP Systems/ventas Systems, entonces M = w·mL +(1−w)·mS. ΔM = (w1−w0)(mL0−mS0) + w1(mL1−mL0)+(1−w1)(mS1−mS0); el orden del puente es mix primero. No constituye una atribución causal estadística. En 2024–2025 la mejora de 7,80 pp se explica principalmente por los márgenes dentro de ambas ramas (+4,38 pp Launch y +3,36 pp Systems), no por mix (+0,06 pp). K25 atribuye el crecimiento a cadencia, ingresos por misión, reconocimiento temporal y fabricación; Space Systems registró un ajuste negativo acumulado de 7,9 M USD en un contrato. En Q3 2026 el margen consolidado cayó 3,33 pp frente a Q3 2025; el margen Launch pasó de 58,06 a 35,33 %, pese a seis misiones frente a cuatro. Q326 precisa que en Q3 2025 dos misiones HASTE se reconocían durante la ejecución e incluían un ajuste acumulado de ingresos de 13,3 M USD; Q3 2026 también tuvo 5,5 M USD menos de otros ingresos Launch (terminaciones y estudios). No restar ambos importes al GP sin conocer contrapartidas de costes. La mejora de Systems se produce en paralelo al crecimiento de fabricación y adquisiciones. Dentro de 9M26, I+D subió 69,393 M USD (261,330−191,937) y SG&A 57,674 (182,482−124,808), absorbiendo el crecimiento de GP. Conclusión: evidencia de economías de escala y mejora de producción, no existe identificación suficiente de un margen estacionario ni de unit economics de Neutron; en G03 separar mix, volumen, costes a completar, gastos de desarrollo y compras.",
           "refs": [
             "K21",
             "K22",
@@ -1204,6 +1325,164 @@
                   "-27,44 %",
                   "443,812",
                   "37,21 %"
+                ]
+              ]
+            },
+            {
+              "title": "Margen bruto por segmento, M USD (GP/ventas)",
+              "columns": [
+                "Período",
+                "Ventas Launch",
+                "GP Launch",
+                "Margen Launch",
+                "Ventas Systems",
+                "GP Systems",
+                "Margen Systems",
+                "Margen grupo",
+                "Peso ventas Launch",
+                "Fuente"
+              ],
+              "rows": [
+                [
+                  "2021",
+                  "38,971",
+                  "-14,856",
+                  "-38,12 %",
+                  "23,266",
+                  "12,963",
+                  "55,72 %",
+                  "-3,04 %",
+                  "62,62 %",
+                  "K23"
+                ],
+                [
+                  "2022",
+                  "60,686",
+                  "-6,954",
+                  "-11,46 %",
+                  "150,310",
+                  "25,944",
+                  "17,26 %",
+                  "9,00 %",
+                  "28,76 %",
+                  "K23"
+                ],
+                [
+                  "2023",
+                  "71,894",
+                  "8,067",
+                  "11,22 %",
+                  "172,698",
+                  "43,342",
+                  "25,10 %",
+                  "21,02 %",
+                  "29,39 %",
+                  "K23/K25"
+                ],
+                [
+                  "2024",
+                  "125,376",
+                  "34,590",
+                  "27,59 %",
+                  "310,838",
+                  "81,559",
+                  "26,24 %",
+                  "26,63 %",
+                  "28,74 %",
+                  "K25"
+                ],
+                [
+                  "2025",
+                  "199,042",
+                  "81,270",
+                  "40,83 %",
+                  "402,757",
+                  "125,911",
+                  "31,26 %",
+                  "34,43 %",
+                  "33,07 %",
+                  "K25"
+                ],
+                [
+                  "9M25",
+                  "123,159",
+                  "45,195",
+                  "36,70 %",
+                  "298,988",
+                  "93,754",
+                  "31,36 %",
+                  "32,91 %",
+                  "29,17 %",
+                  "Q326"
+                ],
+                [
+                  "9M26",
+                  "161,323",
+                  "66,082",
+                  "40,96 %",
+                  "540,925",
+                  "185,058",
+                  "34,21 %",
+                  "35,76 %",
+                  "22,97 %",
+                  "Q326"
+                ],
+                [
+                  "Q3 25",
+                  "40,921",
+                  "23,758",
+                  "58,06 %",
+                  "114,159",
+                  "33,556",
+                  "29,39 %",
+                  "36,96 %",
+                  "26,39 %",
+                  "Q326"
+                ],
+                [
+                  "Q3 26",
+                  "53,074",
+                  "18,749",
+                  "35,33 %",
+                  "214,760",
+                  "71,322",
+                  "33,21 %",
+                  "33,63 %",
+                  "19,82 %",
+                  "Q326"
+                ]
+              ]
+            },
+            {
+              "title": "Puente exacto de margen consolidado (puntos porcentuales, redondeados)",
+              "columns": [
+                "Comparativo",
+                "Mix a márgenes previos",
+                "Cambio margen Launch",
+                "Cambio margen Systems",
+                "Variación total"
+              ],
+              "rows": [
+                [
+                  "2024 → 2025",
+                  "0,06",
+                  "4,38",
+                  "3,36",
+                  "7,80"
+                ],
+                [
+                  "9M25 → 9M26",
+                  "-0,33",
+                  "0,98",
+                  "2,20",
+                  "2,85"
+                ],
+                [
+                  "Q3 25 → Q3 26",
+                  "-1,88",
+                  "-4,50",
+                  "3,06",
+                  "-3,33"
                 ]
               ]
             }
@@ -1560,7 +1839,7 @@
         {
           "id": "6.2",
           "status": "in_progress",
-          "body": "Se identifican los responsables de los pares materiales para evaluar capacidades comparables, no para establecer rankings personales. SpaceX combina liderazgo fundador con operaciones de Shotwell y finanzas de Johnsen; Firefly dispone de experiencia de satélites y defensa; MDA y Redwire aportan referencias industriales y de integración. Queda comparar propiedad, incentivos y resultados atribuibles a cada equipo con los proxies y estados correspondientes, sin imputar automáticamente los resultados de toda una empresa a un directivo.",
+          "body": "Se identifican los responsables de los pares materiales para evaluar capacidades comparables, no para establecer rankings personales. SpaceX combina liderazgo fundador con operaciones de Shotwell y finanzas de Johnsen; Firefly dispone de experiencia de satélites y defensa; MDA y Redwire aportan referencias industriales y de integración. Se incorporan los documentos regulatorios de los cuatro comparables y una comparación de incentivos declarados, sin imputar automáticamente los resultados de toda una empresa a un directivo. Las cifras de compensación son valor de concesión y otras partidas FY2025, no caja personal; el valor bruto ilustrativo usa acciones equivalentes declaradas y cotización histórica de cada emisor al 31/12/2025, sin descontar ejercicio, impuestos, cargas ni condiciones. MDA en CAD; no comparar remuneraciones absolutas con USD sin FX. Las opciones de Firefly de Kim son toda su titularidad beneficiaria declarada; no confundir unidades subyacentes con acciones poseídas. SpaceX no tenía un precio bursátil público al cierre de 2025 en la serie comparable, por lo que N/D para ese cálculo. Los datos no son saldos actuales. En SpaceX, el 13G de agosto distingue 6.418.547.515 acciones equivalentes A de Musk (48,4 % de la clase según el denominador de ese formulario, incluidos títulos restringidos y opciones convertibles). No es el poder de voto agregado ni patrimonio líquido; el 85,1 % de voto del S-1 corresponde al momento preoferta. El precio histórico de RKLB es 69,76 USD, Firefly 22,37 USD, Redwire 7,60 USD y MDA 26,64 CAD según sus propios documentos. Para MDA se incluyen solo acciones ordinarias en el cociente, por lo que no es comparable directamente con títulos beneficiarios SEC. El CEO de MDA cumple la política de titularidad mínima de tres veces salario base; el CFO, 1,5 veces. MDA publica STIP con ingresos, EBITDA ajustado y cartera, ponderaciones 40/40/20: aportes 0,40×110 %+0,40×120 %+0,20×0 %=92 % del objetivo. Redwire 2025 utiliza ingresos, EBITDA ajustado, contratos adjudicados y objetivos individuales (cumplimiento publicado 33 %); en 2024 incluía CFO de caja y cumplimiento 67 %. En Firefly los bonus de Kim y Ma fueron discrecionales por desempeño global y los RSU tienen consolidación temporal. Una concesión de equity alinea parte de la exposición al precio, pero no garantiza disciplina sobre flujo por acción. La evidencia comparativa favorece contrastar explícitamente ROIC, dilución y conversiones de caja, no crear un ranking de directivos. Permanecen pendientes actualización de saldos, valor intrínseco de opciones por lote, y verificación individual ampliada.",
           "refs": [
             "TEAM",
             "SPTEAM",
@@ -1570,7 +1849,12 @@
             "SPCX",
             "FLY",
             "MDA",
-            "RDW"
+            "RDW",
+            "FLYP26",
+            "RDWP26",
+            "MDAP26",
+            "SPXS1",
+            "SPX13G"
           ],
           "tables": [
             {
@@ -1613,19 +1897,195 @@
                   "Experiencia de integración y control contable"
                 ]
               ]
+            },
+            {
+              "title": "Incentivos comparados FY2025 — importe nominal en moneda local, no patrimonio",
+              "columns": [
+                "Empresa/directivo",
+                "Divisa",
+                "Salario",
+                "Concesiones acciones",
+                "Concesiones opciones",
+                "Total SEC/circular",
+                "Proporción concesiones/total",
+                "Titularidad declarada",
+                "Precio histórico",
+                "Equivalente bruto/total",
+                "Fuente"
+              ],
+              "rows": [
+                [
+                  "RKLB · Peter Beck · CEO",
+                  "USD",
+                  "800.000",
+                  "6.030.680",
+                  "0",
+                  "6.830.680",
+                  "88,29 %",
+                  "30/03/26: 46.443.180; voto 7,5 %",
+                  "69,76",
+                  "474,31×",
+                  "P26"
+                ],
+                [
+                  "RKLB · Adam Spice · CFO",
+                  "USD",
+                  "443.630",
+                  "0",
+                  "0",
+                  "455.090",
+                  "0,00 %",
+                  "30/03/26: 3.818.092 (incluye derechos)",
+                  "69,76",
+                  "585,27×",
+                  "P26"
+                ],
+                [
+                  "Firefly · Jason Kim · CEO",
+                  "USD",
+                  "488.462",
+                  "36.053.338",
+                  "1.134.849",
+                  "38.219.515",
+                  "97,30 %",
+                  "31/03/26: 2.872.207 opciones; 1,8 %",
+                  "22,37",
+                  "1,68×",
+                  "FLYP26"
+                ],
+                [
+                  "Firefly · Darren Ma · CFO",
+                  "USD",
+                  "408.308",
+                  "9.048.737",
+                  "1.613.963",
+                  "11.326.441",
+                  "94,14 %",
+                  "31/03/26: 1.424.784 opciones + 11.324 acciones",
+                  "22,37",
+                  "2,84×",
+                  "FLYP26"
+                ],
+                [
+                  "Firefly · Ramon Sanchez · COO",
+                  "USD",
+                  "13.077",
+                  "11.122.197",
+                  "0",
+                  "11.311.909",
+                  "98,32 %",
+                  "31/03/26: sin títulos beneficiarios informados",
+                  "22,37",
+                  "0,00×",
+                  "FLYP26"
+                ],
+                [
+                  "Redwire · Peter Cannito · CEO",
+                  "USD",
+                  "574.500",
+                  "3.656.333",
+                  "0",
+                  "4.432.562",
+                  "82,49 %",
+                  "27/03/26: 905.378; menos de 1 %",
+                  "7,60",
+                  "1,55×",
+                  "RDWP26"
+                ],
+                [
+                  "Redwire · Chris Edmunds · CFO",
+                  "USD",
+                  "307.739",
+                  "405.389",
+                  "0",
+                  "918.821",
+                  "44,12 %",
+                  "27/03/26: 184.612; menos de 1 %",
+                  "7,60",
+                  "1,53×",
+                  "RDWP26"
+                ],
+                [
+                  "MDA · Michael Greenley · CEO",
+                  "CAD",
+                  "846.533",
+                  "4.700.000",
+                  "0",
+                  "6.446.170",
+                  "72,91 %",
+                  "30/03/26: 111.037 acciones; 180.517 RSU, 273.829 PSU y 604.650 opciones aparte",
+                  "26,64",
+                  "0,46×",
+                  "MDAP26"
+                ],
+                [
+                  "MDA · Guillaume Lavoie · CFO",
+                  "CAD",
+                  "625.001",
+                  "1.112.500",
+                  "0",
+                  "2.196.086",
+                  "50,66 %",
+                  "N/D en esta comparación",
+                  "26,64",
+                  "N/D",
+                  "MDAP26"
+                ],
+                [
+                  "SpaceX · Elon Musk · CEO/CTO",
+                  "USD",
+                  "54.080",
+                  "0",
+                  "0",
+                  "54.080",
+                  "0,00 %",
+                  "01/05/26: 849.494.440 A y 5.569.053.075 B; voto preoferta 85,1 %",
+                  "N/D",
+                  "N/D",
+                  "SPXS1"
+                ],
+                [
+                  "SpaceX · Gwynne Shotwell · President/COO",
+                  "USD",
+                  "1.080.127",
+                  "1.727.160",
+                  "82.969.515",
+                  "85.806.897",
+                  "98,71 %",
+                  "01/05/26: 5.460.400 A y 7.113.550 B",
+                  "N/D",
+                  "N/D",
+                  "SPXS1"
+                ],
+                [
+                  "SpaceX · Bret Johnsen · CFO",
+                  "USD",
+                  "825.000",
+                  "0",
+                  "9.013.002",
+                  "9.838.002",
+                  "91,61 %",
+                  "01/05/26: 9.583.690 A",
+                  "N/D",
+                  "N/D",
+                  "SPXS1"
+                ]
+              ]
             }
           ]
         },
         {
           "id": "6.3",
           "status": "in_progress",
-          "body": "El proxy documenta la trayectoria de Beck en ingeniería y su experiencia fundadora; su liderazgo industrial debe contrastarse con el retraso de Neutron y la rentabilidad del capital. Klein aporta experiencia de escalado manufacturero y Kampani de contratación y M&A. Ricupati tiene experiencia contable en multinacionales cotizadas. La revisión de litigios materiales de RKLB en el último 10-Q no sustituye la búsqueda individual exhaustiva de antecedentes, sanciones o conflictos de cada directivo y comparable; se mantiene abierta. No se emiten puntuaciones personales. El proxy permite constatar comités, independencia del consejero principal y supervisión de sucesión, no descartar conflictos ni acreditar ausencia universal de sanciones. La revisión de contingencias y controles internos del emisor se distingue de una investigación personal independiente. Pendientes: verificación individual sistemática de antecedentes profesionales, conflictos y comparación de incentivos de los equipos competidores.",
+          "body": "El proxy documenta la trayectoria de Beck en ingeniería y su experiencia fundadora; su liderazgo industrial debe contrastarse con el retraso de Neutron y la rentabilidad del capital. Klein aporta experiencia de escalado manufacturero y Kampani de contratación y M&A. Ricupati tiene experiencia contable en multinacionales cotizadas. La revisión de litigios materiales de RKLB en el último 10-Q no sustituye la búsqueda individual exhaustiva de antecedentes, sanciones o conflictos de cada directivo y comparable; se mantiene abierta. No se emiten puntuaciones personales. El proxy permite constatar comités, independencia del consejero principal y supervisión de sucesión, no descartar conflictos ni acreditar ausencia universal de sanciones. La revisión de contingencias y controles internos del emisor se distingue de una investigación personal independiente. Pendientes: verificación individual sistemática de antecedentes profesionales, conflictos y comparación de incentivos de los equipos competidores. Revisión de expedientes SEC 2025–2026: el pleito colectivo de accionistas por alegaciones sobre el progreso de Neutron, presentado en febrero de 2025, fue desestimado con carácter definitivo el 16/04/2026 y no se recurrió, según el 10-Q Q2 de RKLB. El 28/05/2026 el tribunal aprobó el acuerdo procesal para desestimar íntegramente la acción derivativa consolidada. El 10-Q Q3 no identifica litigios pendientes que la dirección considere materialmente adversos, afirmación de la dirección y no certificación independiente. No equivale a condena ni prueba de fraude; tampoco sustituye la revisión de exactitud de previsiones. La junta de mayo registró 319.120.480 votos favorables y 33.477.640 contrarios a la remuneración consultiva; favorables sobre votos favorables + contrarios = 90,51 % (excluye abstenciones y no votos). Las búsquedas dirigidas en EDGAR por Beck, Spice, Klein y Kampani recuperaron el litigio del emisor y documentos de gobierno; no son una comprobación exhaustiva de tribunales, sanciones o insolvencias de todos sus empleadores históricos. No se sostiene una conclusión de inexistencia de antecedentes personales.",
           "refs": [
             "P26",
             "TEAM",
             "CAO",
             "Q226",
-            "Q326"
+            "Q326",
+            "K25",
+            "RKLBVOTE26"
           ],
           "tables": []
         },
@@ -1767,7 +2227,7 @@
         {
           "id": "6.6",
           "status": "in_progress",
-          "body": "Dictamen preliminar de ejecución: fiabilidad comercial de corto plazo relativamente favorable, control del gasto menos consistente y previsiones plurianuales iniciales demasiado optimistas frente a los resultados realizados. Los ingresos del plan de salida a bolsa se comparan con los cinco ejercicios cerrados; solo 2022 superó su punto previsto. Para 2026, 9M real más guía Q4 (270–290 M USD) implica 972,248–992,248 M USD, no realizado; frente a plan 2021 de 1.159. La tabla de cinco métricas usa guía publicada en el trimestre anterior y resultado contemporáneo. S = favorable fuera de banda, D = dentro, I = desfavorable. Márgenes = beneficio bruto/ventas; para OpEx menor es favorable; EBITDA conserva signo. Los puntos de Q1 2022 se tratan como umbrales, no bandas; se conservan los efectos de redondeo y las exclusiones de guidance. No atribuir automáticamente toda desviación a gestión recurrente. Neutron ha sufrido retrasos y no existe plazo de FCF positivo validado con audio. En G03 se traducirá cada meta a variables operativas, capacidad, coste y financiación; no se aplica prima reputacional. Matriz de ingresos reconstruida: 3 por debajo, 9 dentro y 7 por encima de la banda de 19 trimestres cerrados comparables (Q1 2022–Q3 2026). Cumplimiento del mínimo 16/19 = 84,21 %, error medio firmado 0,42 % y error absoluto medio 3,97 %, con error calculado como 100 × (real / punto medio de banda − 1). No es probabilidad prospectiva ni distingue todo cambio de perímetro. Q1 2024 utiliza guía final 92–98 tras revisión desde 95–105: 92,767 quedó 2,233 M USD por debajo del mínimo inicial y 7,233 por debajo del punto medio inicial. No se afirma exhaustividad de revisiones intratrimestrales. Q4 2026 abierto. El plan de 2021 proyectaba 2023 EBITDA ajustado positivo de 26 M USD; fue −90,857 M. En 2025 proyectaba 168 y fue −101,190. La serie de flujo libre de caja histórico es CFO menos CapEx; el plan usaba EBITDA ajustado menos inversión y variación de circulante, por lo que la columna de contraste no representa errores de una misma métrica. Neutron pasó del vuelo previsto en 2024 a H2 2025, posteriormente Q4 2026 y después 2027, sin fecha firme. No trasladar sin ajuste la credibilidad de ventas trimestrales a la previsión de rentabilidad o a la puesta en servicio. El dictamen direccional de la tabla es provisional y deberá someterse a G02.09; no equivale a calificación numérica ni ratificación.",
+          "body": "Dictamen preliminar de ejecución: fiabilidad comercial de corto plazo relativamente favorable, control del gasto menos consistente y previsiones plurianuales iniciales demasiado optimistas frente a los resultados realizados. Los ingresos del plan de salida a bolsa se comparan con los cinco ejercicios cerrados; solo 2022 superó su punto previsto. Para 2026, 9M real más guía Q4 (270–290 M USD) implica 972,248–992,248 M USD, no realizado; frente a plan 2021 de 1.159. La tabla de cinco métricas usa guía publicada en el trimestre anterior y resultado contemporáneo. S = favorable fuera de banda, D = dentro, I = desfavorable. Márgenes = beneficio bruto/ventas; para OpEx menor es favorable; EBITDA conserva signo. Los puntos de Q1 2022 se tratan como umbrales, no bandas; se conservan los efectos de redondeo y las exclusiones de guidance. No atribuir automáticamente toda desviación a gestión recurrente. Neutron ha sufrido retrasos y no existe plazo de FCF positivo validado con audio. En G03 se traducirá cada meta a variables operativas, capacidad, coste y financiación; no se aplica prima reputacional. Matriz de ingresos reconstruida: 3 por debajo, 9 dentro y 7 por encima de la banda de 19 trimestres cerrados comparables (Q1 2022–Q3 2026). Cumplimiento del mínimo 16/19 = 84,21 %, error medio firmado 0,42 % y error absoluto medio 3,97 %, con error calculado como 100 × (real / punto medio de banda − 1). No es probabilidad prospectiva ni distingue todo cambio de perímetro. Q1 2024 utilizó inicialmente 95–105 M USD en la publicación de Q3 2023 (E233), posteriormente 92–98 en Q4 2023 (E234), y realizó 92,767 (E241): 2,233 por debajo del mínimo inicial y 7,233 por debajo de su punto medio. Es una revisión entre guías públicas con distinto plazo de anticipación, no una revisión intratrimestral acreditada. No se afirma exhaustividad de otras revisiones. Q4 2026 abierto. El plan de 2021 proyectaba 2023 EBITDA ajustado positivo de 26 M USD; fue −90,857 M. En 2025 proyectaba 168 y fue −101,190. La serie de flujo libre de caja histórico es CFO menos CapEx; el plan usaba EBITDA ajustado menos inversión y variación de circulante, por lo que la columna de contraste no representa errores de una misma métrica. Neutron pasó del vuelo previsto en 2024 a H2 2025, posteriormente Q4 2026 y después 2027, sin fecha firme. No trasladar sin ajuste la credibilidad de ventas trimestrales a la previsión de rentabilidad o a la puesta en servicio. El dictamen direccional de la tabla es provisional y deberá someterse a G02.09; no equivale a calificación numérica ni ratificación. Ensayo de sensibilidad de la muestra sustituyendo únicamente esa banda final por la inicial, sin afirmar que sea una serie exhaustiva de primeras guías: 4/19 por debajo, 8/19 dentro y 7/19 por encima; mínimo 15/19 = 78,95 %, sesgo firmado 0,17 % y MAE 4,23 %. Fórmula idéntica (real/punto medio −1), datos de la tabla de 19 trimestres y única sustitución documentada. El margen trimestral GAAP no incumplió adversamente en 16/19 (igual proporción que ingresos); OpEx GAAP no adverso solo en 10/19 y EBITDA ajustado en 14/19. Por tanto no se califica el margen bruto de sistemáticamente optimista: la reserva es sobre gasto, rentabilidad plurianual y hitos tecnológicos. Q4 abierto: guía de ingresos 270–290 M USD, margen GAAP 34–36 %, OpEx GAAP 162–168, EBITDA ajustado −20 a −14 M USD (E263). Usar el rango fechado como referencia de corto plazo, no resultado; cualquier hipótesis de Neutron o Iridium modifica el perímetro y deberá explicarse desde actividad, costes y financiación.",
           "refs": [
             "K21",
             "K22",
@@ -2336,7 +2796,7 @@
                 [
                   "Sesgo de previsión",
                   "Diferente según horizonte y variable",
-                  "Ventas próximas a neutralidad; margen, rentabilidad y fechas tecnológicas históricamente optimistas",
+                  "Ventas próximas a neutralidad; margen bruto frecuentemente no adverso; OpEx GAAP menos fiable y plan de rentabilidad y fechas tecnológicas históricamente optimistas",
                   "Separar trayectoria comercial de mejora económica"
                 ],
                 [
@@ -2360,7 +2820,7 @@
                 [
                   "Reservas y efecto concreto",
                   "No ratificado",
-                  "Revisiones intratrimestrales, audio, comparables de incentivos y revisión independiente pendientes",
+                  "Revisiones de guías no exhaustivas, audio, saldos e incentivos comparables parciales y revisión independiente pendientes",
                   "Mantener bloqueada aprobación de G02 y escenario definitivo"
                 ]
               ]
@@ -2776,15 +3236,86 @@
         {
           "id": "11.1",
           "status": "in_progress",
-          "body": "Riesgos principales ya identificados: retrasos y coste de desarrollo Neutron; concentración pública, sustitución y precio; estimaciones de coste y penalizaciones en contratos fijos; adquisiciones y financiación; FCF negativo, dilución y obligaciones de Iridium si cierra. No son eventos de pérdida definitiva ni probabilidades asignadas. La síntesis DAFO/CAME y la priorización de riesgos con pruebas cuantitativas se completarán en G02.08–G04. El 10-Q Q3 describe concentración del 42 % de ingresos de nueve meses en un cliente gubernamental y riesgo en contratos de precio fijo, incluido un programa MDA de 17 naves con retrasos y potenciales penalizaciones cuyo importe neto no está cuantificado. No asumir ni ausencia de pérdidas ni penalización máxima. El análisis deberá probar deterioro de cartera, mayores costes a completar, menor cadencia y financiación incremental en escenarios separados.",
+          "body": "Riesgos principales ya identificados: retrasos y coste de desarrollo Neutron; concentración pública, sustitución y precio; estimaciones de coste y penalizaciones en contratos fijos; adquisiciones y financiación; FCF negativo, dilución y obligaciones de Iridium si cierra. No son eventos de pérdida definitiva ni probabilidades asignadas. La síntesis DAFO/CAME y la priorización de riesgos con pruebas cuantitativas se completarán en G02.08–G04. El 10-Q Q3 describe concentración del 42 % de ingresos de nueve meses en un cliente gubernamental y riesgo en contratos de precio fijo, incluido un programa MDA de 17 naves con retrasos y potenciales penalizaciones cuyo importe neto no está cuantificado. No asumir ni ausencia de pérdidas ni penalización máxima. El análisis deberá probar deterioro de cartera, mayores costes a completar, menor cadencia y financiación incremental en escenarios separados. Matriz de riesgos actualizada a partir de hechos y condiciones, sin probabilidades subjetivas. Los riesgos operativos deben estresarse con continuidad antes de un caso separado de financiación inviable.",
           "refs": [
             "K25",
             "Q326",
             "N8K",
             "IRDM",
-            "RIDESHARE"
+            "RIDESHARE",
+            "P26",
+            "Q226"
           ],
-          "tables": []
+          "tables": [
+            {
+              "title": "Registro de riesgos y señales verificables",
+              "columns": [
+                "Riesgo",
+                "Origen / evidencia",
+                "Impacto y horizonte",
+                "Calibración cualitativa",
+                "Variable de G03",
+                "Mitigación o prueba",
+                "Fuente"
+              ],
+              "rows": [
+                [
+                  "Neutron — calendario y cualificación",
+                  "Desarrollo y retrasos documentados",
+                  "Ingresos, I+D y CapEx; medio plazo",
+                  "Exposición observada; probabilidad no calibrada",
+                  "Fecha servicio, cadencia y coste",
+                  "Exigir vuelo y entregas antes de escalar",
+                  "N8K/Q326"
+                ],
+                [
+                  "Contratos fijos",
+                  "Revisiones de coste y calendario de fabricación",
+                  "Margen y circulante; corto/medio",
+                  "Ya materializado en ajustes de contrato",
+                  "GP, costes a completar, cobros",
+                  "Conciliar ajustes y backlog por hitos",
+                  "K25/Q326"
+                ],
+                [
+                  "Cadencia y mix Launch",
+                  "Volatilidad Q3 y reconocimiento temporal",
+                  "Ventas y margen; corto",
+                  "Variación observada; distribución no calibrada",
+                  "Misiones, precio, coste y mix",
+                  "Separar ajustes/terminaciones de misiones",
+                  "Q326"
+                ],
+                [
+                  "Dilución y caja",
+                  "Emisiones y FCF de caja negativo",
+                  "Valor por acción; todos los plazos",
+                  "Histórico material; emisión futura condicionada",
+                  "Caja mínima, acciones y derechos",
+                  "Puente completamente diluido y continuidad",
+                  "K25/Q326"
+                ],
+                [
+                  "Iridium",
+                  "Operación pendiente condicionada",
+                  "Perímetro, deuda, financiación; cierre/medio",
+                  "No asignar probabilidad sin método",
+                  "Caso cierre/no cierre y vencimientos",
+                  "Verificar autorizaciones y obligaciones",
+                  "IRDM/Q326"
+                ],
+                [
+                  "Gobierno y persona clave",
+                  "Concentración de responsabilidades e incentivos",
+                  "Ejecución y supervisión; medio",
+                  "No cuantificable con documentación revisada",
+                  "Hitos, retención, coste, capital",
+                  "Seguimiento de sucesión y Form 4",
+                  "P26/Q226"
+                ]
+              ]
+            }
+          ]
         },
         {
           "id": "11.3",
@@ -2924,7 +3455,7 @@
         {
           "id": "13.4",
           "status": "developed",
-          "body": "14/12/2026: G01 ratificada por el propietario con las reservas documentales expresas, incluida fidelidad de transcripciones secundarias. G02 abierta; primera edición web progresiva integra el contenido desarrollado en negocio, mercado, competencia, análisis interno, economía financiera y avances de dirección. La valoración, auditoría adversarial, conclusión definitiva, PDF y plantilla de valoración permanecen pendientes. Esta edición no modifica las ratificaciones ni certifica los epígrafes por su mera publicación. Segunda edición de trabajo del 14/12/2026: amplía dirección, historial de guidance y asignación de capital; incorpora DAFO, CAME, condiciones de invalidación y puente causal. Se mantiene una puerta ratificada de cinco. Las reservas de trazabilidad y revisión independiente no se cierran por publicación.",
+          "body": "14/12/2026: G01 ratificada por el propietario con las reservas documentales expresas, incluida fidelidad de transcripciones secundarias. G02 abierta; primera edición web progresiva integra el contenido desarrollado en negocio, mercado, competencia, análisis interno, economía financiera y avances de dirección. La valoración, auditoría adversarial, conclusión definitiva, PDF y plantilla de valoración permanecen pendientes. Esta edición no modifica las ratificaciones ni certifica los epígrafes por su mera publicación. Segunda edición de trabajo del 14/12/2026: amplía dirección, historial de guidance y asignación de capital; incorpora DAFO, CAME, condiciones de invalidación y puente causal. Se mantiene una puerta ratificada de cinco. Las reservas de trazabilidad y revisión independiente no se cierran por publicación. 15/12/2026: tercera edición de investigación con corte financiero preservado; reconstrucción del P&L trimestral, puente de margen y mix, comparación de remuneración/propiedad e incentivos de los equipos competidores, resolución procesal declarada y sensibilidad de guidance. Se conserva G02 abierta y no se modifica G01 ni se otorga dictamen al trabajo del autor.",
           "refs": [
             "Q326",
             "P26",
@@ -2932,7 +3463,13 @@
             "IRDM",
             "E263",
             "F4BECKJUL",
-            "F4SPICEDEC"
+            "F4SPICEDEC",
+            "FLYP26",
+            "RDWP26",
+            "MDAP26",
+            "SPXS1",
+            "SPX13G",
+            "Q226"
           ],
           "tables": []
         }
@@ -3351,6 +3888,42 @@
           "title": "Rocket Lab — 102.ª misión Electron",
           "url": "https://investors.rocketlabcorp.com/news-releases/news-release-details/mission-success-rocket-lab-launches-102nd-electron-mission-and",
           "locator": "Comunicado del 14/12/2026; 15/12 local de Nueva Zelanda"
+        },
+        {
+          "id": "FLYP26",
+          "title": "Firefly Aerospace — DEF 14A 2026",
+          "url": "https://www.sec.gov/Archives/edgar/data/1860160/000119312526161474/fly-20260417.htm",
+          "locator": "17/04/2026; Executive Compensation, Outstanding Equity Awards, Security Ownership (31/03/2026), notas 1–2 y Delinquent Section 16(a)."
+        },
+        {
+          "id": "RDWP26",
+          "title": "Redwire — DEF 14A 2026",
+          "url": "https://www.sec.gov/Archives/edgar/data/1819810/000181981026000050/rdw-20260410.htm",
+          "locator": "10/04/2026; Executive Officers, Summary Compensation Table, STIP, Security Ownership (27/03/2026), notas de precio de cierre."
+        },
+        {
+          "id": "MDAP26",
+          "title": "MDA Space — Circular de dirección 2026 (SEC EX99.1)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1857047/000110465926037875/tm269331d1_ex99-1.htm",
+          "locator": "Circular 30/03/2026 para junta 07/05/2026; biografía y titularidad p. 16; STIP, compensación FY25 CAD, titularidad mínima y precio histórico pp. 49–62."
+        },
+        {
+          "id": "SPXS1",
+          "title": "Space Exploration Technologies — S-1 inicial 2026",
+          "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm",
+          "locator": "20/05/2026; Management pp. 226–228, 2025 Summary Compensation Table y Principal/Selling Stockholders pp. 248–249; titularidad preoferta a 01/05/2026."
+        },
+        {
+          "id": "SPX13G",
+          "title": "Elon Musk — Schedule 13G sobre SpaceX",
+          "url": "https://www.sec.gov/Archives/edgar/data/1181412/000110465926095936/xslSCHEDULE_13G_X02/primary_doc.xml",
+          "locator": "13/08/2026, fecha de evento 30/06/2026, Item 4: desglose de clases, opciones y cálculo del porcentaje de clase A equivalente."
+        },
+        {
+          "id": "RKLBVOTE26",
+          "title": "Rocket Lab — 8-K resultados junta 2026",
+          "url": "https://www.sec.gov/Archives/edgar/data/1819994/000181999426000048/rklb-20260520.htm",
+          "locator": "21/05/2026; Item 5.07, propuestas 2–4 y votación consultiva sobre remuneración."
         }
       ]
     }
