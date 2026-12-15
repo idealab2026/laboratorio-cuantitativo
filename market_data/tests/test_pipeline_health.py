@@ -122,6 +122,10 @@ class PipelineHealthTests(unittest.TestCase):
             self.assertIn("github.event.workflow_run.head_branch == 'main'", text)
             self.assertIn('python market_data/health.py --completed-run "$PARENT_RUN_ID"', text)
             self.assertIn("steps.parent_capture.outputs.verified == 'true'", text)
+        pages = (root / "pages.yml").read_text()
+        self.assertIn("github.event.workflow_run.name == 'MIDAS original SP500 genetic agent' && "
+                      "github.event.workflow_run.event == 'workflow_run' && "
+                      "github.event.workflow_run.conclusion == 'success'", pages)
         genetic = (root / "genetic_sp500.yml").read_text()
         self.assertIn("vars.GENETIC_PUBLIC_ACTIVE == 'true'", genetic)
         self.assertIn("steps.parent_capture.outputs.verified == 'true' || inputs.mode == 'trade'", genetic)

@@ -54,6 +54,7 @@ jobs:
       github.event_name != 'workflow_run' ||
       contains(fromJSON('["schedule", "workflow_dispatch"]'), github.event.workflow_run.event) ||
       (github.event.workflow_run.name == 'MIDAS shared market execution clock' && github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success') ||
+      (github.event.workflow_run.name == 'MIDAS original SP500 genetic agent' && github.event.workflow_run.event == 'workflow_run' && github.event.workflow_run.conclusion == 'success') ||
       (github.event.workflow_run.name == 'MIDAS GS Quant inspired paper' && github.event.workflow_run.conclusion == 'success') ||
       (github.event.workflow_run.name == 'MIDAS Debate Alpha deterministic paper (zero external inference cost)' && github.event.workflow_run.conclusion == 'success') ||
       (github.event.workflow_run.name == 'MIDAS Buy The Dip paper' && github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success')
