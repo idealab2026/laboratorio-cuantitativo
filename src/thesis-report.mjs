@@ -4773,6 +4773,7 @@ export function verifyFullReports(doc,allowed,reviewedHimsEdition=null){
    report, no publication of headline targets, no private draft or PDF export. */
 const EPIGRAPH_PROGRESS_FORMAT="epigraph_progress_v1";
 const PROGRESS_SOURCE_HOSTS=new Set(["www.sec.gov","rocketlabcorp.com","investors.rocketlabcorp.com","sia.org","www.brycetech.com","nova.space","www.weforum.org","www.sda.mil","www.ssc.spaceforce.mil","new.spacex.com","fireflyspace.com","mda.space","ir.spacex.com","ir.rdw.com","investor.iridium.com","docs.fcc.gov","www.kratosdefense.com","www.roic.ai"]);
+const RKLB_MARKET_URLS=new Set(["https://finance.yahoo.com/quote/RKLB/history/", "https://finance.yahoo.com/quote/SPY/history/", "https://finance.yahoo.com/quote/UFO/history/", "https://www.procureetfs.com/ufo/", "https://home.treasury.gov/resource-center/data-chart-center/interest-rates", "https://pages.stern.nyu.edu/adamodar/New_Home_Page/home.htm", "https://stockanalysis.com/stocks/rklb/history/"]);
 const PROGRESS_UNSAFE=/https?:\/\/|[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}|file:\/\/|\/Users\/|\/mnt\/data\/|\bpersonal_[a-z0-9_]+|github_pat_|ghp_|refresh_token|private_key|[<>]/i;
 const progressText=(s,max,min=1)=>typeof s==="string"&&s.trim().length>=min&&s.length<=max&&!PROGRESS_UNSAFE.test(s);
 const exactProgressKeys=(x,keys)=>x&&typeof x==="object"&&!Array.isArray(x)&&Object.keys(x).sort().join("|")===[...keys].sort().join("|");
@@ -4798,7 +4799,7 @@ function verifyEpigraphProgress(r,row){
      sourceIds.has(s.id)||!progressText(s.title,200)||!progressText(s.locator,900)||typeof s.url!=="string"||
      !/^https:\/\/[a-z0-9.-]+\/[A-Za-z0-9._~/-]+$/.test(s.url))fail();
   const u=new URL(s.url);
-  if(!PROGRESS_SOURCE_HOSTS.has(u.hostname)||u.username||u.password||u.port||u.search||u.hash)fail();
+  if((!PROGRESS_SOURCE_HOSTS.has(u.hostname)&&!(r.ticker==="RKLB"&&RKLB_MARKET_URLS.has(s.url)))||u.username||u.password||u.port||u.search||u.hash)fail();
   sourceIds.add(s.id);
  }
  const numbers=new Set(progressEpigraphNumbers()),seen=new Set();
@@ -4853,7 +4854,76 @@ function rocketLabMatrix(e){
    fields.map((j,k)=>'<div style="margin-top:.55rem;line-height:1.4;font-size:'+(k===0?'1em':'.88em')+'"><small style="display:block;color:#526b80">'+h(table.columns[j])+'</small>'+h(r[j])+'</div>').join("")+'</div>').join("")+'</div></figure>';
 }
 
-function rocketLabProgressFigure(e){
+// RKLB: los seis paneles usan las filas publicadas. Una identidad rota
+// deja las tablas disponibles sin dibujar un cruce de períodos incorrecto.
+function rocketLabHistory(e,entries){
+ if(!["9.4.1","9.4.2","9.4.3"].includes(e.id))return "";
+ const [market,scale,op]=["9.4","9.4.1","9.4.2"].map(n=>entries.get(n)?.tables?.[0]?.rows);
+ if(market?.length!==21||scale?.length!==7||op?.length!==21)return "";
+ const number=s=>typeof s==="string"&&/^[−-]?\d+(,\d+)?$/.test(s)?Number(s.replace("−","-").replace(",",".")):NaN;
+ const col=(table,k)=>table.map(r=>number(r[k]));
+ const close=(a,b,t=.002)=>Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<t;
+ for(const [i,r] of market.entries()){
+  const [, ,sales,px,shares,cap,debt,cash,ev,ps,es]=r.map(number);
+  const x=op[i], [,s,gp,ebit,da,wc,cfo,inv,upper,lower,cf,eg]=x.map(number);
+  if(r[0]!==x[0]||r[2]!==x[1]||!(s>0&&px>0&&shares>0&&ev>0)||
+     !close(px*shares,cap)||!close(cap+debt-cash,ev)||!close(cap/sales,ps)||!close(ev/sales,es)||
+     !close(cfo-inv,cf)||!close(ebit+da-wc,upper)||!close(upper-inv,lower)||
+     !(cf<0&&upper<0&&Number.isFinite(gp))||(gp>0?!close(ev/gp,eg):x[11]!=="N/M"))return "";
+ }
+ if(!scale.every((r,i)=>r[0]===market[i+14][0]&&r[4]===market[i+14][3]&&r.slice(1,5).every(v=>number(v)>0)))return "";
+ const colors=["#126a5a","#194e80","#ad4622","#735285","#785212"],fmt=x=>x.toFixed(2).replace(".",",");
+ const index=a=>a.map(v=>100*(v/a[0]-1));
+ const text=(x,y,t,anchor="middle",size=14)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="#1b3956" text-anchor="'+anchor+'">'+h(t)+'</text>';
+ function panel(key,title,table,axis,series,right=null,log=false){
+  const n=table.length,X=i=>88+(i+.5)*748/n, F=x=>log?Math.log10(x):x;
+  const Y=(v,a)=>362-252*(F(v)-F(a[0]))/(F(a[1])-F(a[0]));
+  let svg=text(20,29,title,"start",18)+text(902,29,"@IdeaLabES","end",14);
+  for(const [j,a] of [axis,right].entries()){
+   if(!a)continue;
+   svg+=text(j?836:88,93,a[2],j?"end":"start");
+   const ticks=log?[1,10,100,1000,10000]:Array.from({length:6},(_,k)=>a[0]+k*(a[1]-a[0])/5);
+   for(const v of ticks){
+    const y=Y(v,a);
+    if(!j)svg+='<path d="M88 '+y+'H836" stroke="'+(v===0?"#8396a9":"#d6e0e7")+'"/>';
+    svg+=text(j?847:77,y+5,String(v),j?"start":"end");
+   }
+  }
+  table.forEach((r,i)=>{if(n===7||i%4===0)svg+=text(X(i),390,r[0]);});
+  for(const [i,[name,values,style]] of series.entries()){
+   const c=colors[i],axisUsed=i&&right?right:axis;
+   const lx=24+i*885/series.length;
+   svg+='<rect x="'+lx+'" y="51" width="14" height="10" fill="'+c+'"/>'+text(lx+21,61,name,"start");
+   const points=[];
+   for(const [j,v] of values.entries()){
+    if(v===null)continue;
+    if(!Number.isFinite(v)||v<axisUsed[0]||v>axisUsed[1])return "";
+    const x=X(j),y=Y(v,axisUsed),title='<title>'+h(table[j][0]+" · "+name+" · "+fmt(v))+'</title>';
+    if(style==="bar"){
+     const w=490/n;
+     svg+='<rect x="'+(x-w/2)+'" y="'+y+'" width="'+w+'" height="'+(Y(0,axisUsed)-y)+'" fill="'+c+'" opacity=".72">'+title+'</rect>';
+    }else{
+     points.push(x+","+y);
+     svg+='<circle cx="'+x+'" cy="'+y+'" r="3.6" fill="'+c+'">'+title+'</circle>';
+    }
+   }
+   if(points.length)svg+='<polyline points="'+points.join(" ")+'" fill="none" stroke="'+c+'" stroke-width="2.6"'+(style==="dash"?' stroke-dasharray="6 4"':'')+'/>';
+  }
+  if(key==="sales_cash_ltm")svg+=text(104,145,"EV/FCF no significativo en los 21 cierres","start");
+  return '<div class="thesis-source-table-wrap" tabindex="0" role="region" aria-label="'+h(title)+'"><svg data-rklb-figure="'+key+'" role="img" aria-label="'+h(title)+'" viewBox="0 0 920 410" style="display:block;width:100%;min-width:740px;background:#f6f9fc;font-family:system-ui,sans-serif">'+svg+'</svg></div>';
+ }
+ const sales=col(market,2),ps=col(market,9),es=col(market,10);
+ if(e.id==="9.4.1")return panel("sales_price_indexed","Crecimiento de las ventas y la cotización",market,[-200,1800,"Variación desde 3T21 en %"],[["Ventas LTM",index(sales),"bar"],["Precio",index(col(market,3))],["Ventas por acción",index(sales.map((v,i)=>v/number(market[i][4]))),"dash"]])+
+ panel("operating_scale","Cartera, actividad y mercado",scale,[-100,600,"Variación desde 1T25 en %"],["Cartera","Ventas","Bruto","Precio"].map((k,i)=>[k,index(col(scale,i+1)),i===3?"dash":"line"]));
+ if(e.id==="9.4.2")return panel("sales_multiple_overlay","Ventas LTM y múltiplos de valoración",market,[0,1000,"M USD"],[["Ventas",sales,"bar"],["P/S",ps],["EV/ventas",es,"dash"]],[0,150,"Veces"])+
+ panel("operating_market","Precio pagado por la actividad",op,[1,10000,"Veces · escala logarítmica"],[["EV/ventas",es],["EV/bruto",op.map(r=>r[11]==="N/M"?null:number(r[11]))],["P/S",ps,"dash"]],null,true);
+ return panel("sales_cash_ltm","Ventas frente a las dos medidas de caja",market,[0,1000,"M USD"],[["Ventas LTM",sales,"bar"],["EV/normalizado · N/M",[]],["EV/caja · N/M",[]]])+
+ panel("operating_conversion","Del beneficio bruto a la caja económica",op,[-200,50,"Margen en % sobre ventas LTM"],[["Bruto",2],["EBIT",3],["Normalizado máx.",8],["FCFF aprox.",9],["Caja",10]].map(([k,j])=>[k,col(op,j).map((v,i)=>100*v/sales[i]),j===10?"dash":"line"]));
+}
+
+
+function rocketLabProgressFigure(e,entries){
+ if(e.id.startsWith("9.4."))return rocketLabHistory(e,entries);
  if(!["2.1","3.8","3.15","5.1","8.5.6"].includes(e.id))return rocketLabMatrix(e);
  const ink="#183650",muted="#516982",gold="#ad7927",blue="#236a9a",teal="#14786f",red="#b04441";
  const label=(x,y,s,size=16,color=ink,weight=600,anchor="start")=>
@@ -4975,7 +5045,7 @@ function renderEpigraphProgress(record,full,officialDocuments,printing){
  const chapters=THESIS_FRAMEWORK.sections;
  const count=Object.values(THESIS_FRAMEWORK.subsections).flat().length;
  const details=e=>e?'<p class="thesis-report-muted"><strong>'+(e.status==="developed"?"Redacción disponible":"En desarrollo")+'</strong> · Contenido provisional, no certificación del epígrafe.</p>'+
- reportCopy(e.body)+e.tables.map(progressiveTable).join("")+(full.ticker==="RKLB"?rocketLabProgressFigure(e):"")+
+ reportCopy(e.body)+e.tables.map(progressiveTable).join("")+(full.ticker==="RKLB"?rocketLabProgressFigure(e,entries):"")+
  '<p class="thesis-report-muted">Fuentes: '+e.refs.map(id=>'<a href="'+h(sources.get(id).url)+'" target="_blank" rel="noopener noreferrer" title="'+h(sources.get(id).locator)+'">['+h(id)+'] '+h(sources.get(id).title)+'</a>').join(" · ")+'</p>':
  '<p class="thesis-report-muted">Pendiente de desarrollo.</p>';
  const nav=chapters.map(([id,title],i)=>'<a href="#report-'+id+'">'+(i+1)+'. '+h(title)+'</a>').join("");
