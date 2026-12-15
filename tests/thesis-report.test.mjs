@@ -963,3 +963,50 @@ test("Web-only progressive thesis populates canonical epigraphs without valuatio
  bad=clone();bad.reports.find(r=>r.ticker==="RKLB").epigraphs[0].refs=["MISSING"];reject(bad);
  assert.throws(()=>verifyProvisionalReports(doc,theses.records.map(r=>r.ticker==="RKLB"?{...r,baseTarget:100}:r),full));
 });
+
+test("RKLB · la edición progresiva reconcilia ingresos, resultado, series y adjudicaciones",()=>{
+ const doc=JSON.parse(readFileSync(new URL("../data/provisional-thesis-reports.json",import.meta.url),"utf8"));
+ const progress=verifyProvisionalReports(doc,theses.records,full).get("RKLB");
+ const row=theses.records.find(r=>r.ticker==="RKLB");
+ const render=r=>renderThesisReport(row,r),markup=render(progress);
+ const get=(r,id)=>r.epigraphs.find(e=>e.id===id);
+ const num=x=>Number(x.replace("−","-").replace(",","."));
+ const charts=["business_sankey","income_sankey","industry_trend","market_share"];
+ for(const id of charts){
+  const tag='data-rklb-figure="'+id+'"';
+  assert.equal(markup.split(tag).length,2,id);
+  const svg=markup.split(tag)[1].split("</svg>")[0];
+  assert.ok(svg.includes("@IdeaLabES"));
+  assert.doesNotMatch(svg,/NaN|Infinity|undefined|<script/);
+ }
+ for(const [id,index,chart] of [["2.1",2,charts[0]],["5.1",5,charts[1]],["3.15",1,charts[3]]]){
+  const altered=structuredClone(progress);
+  get(altered,id).tables[0].rows[index][id==="2.1"?2:id==="3.15"?4:1]="0,001";
+  const updated=render(altered);
+  assert.ok(!updated.includes('data-rklb-figure="'+chart+'"'));
+  assert.ok(updated.includes(get(altered,id).tables[0].title));
+ }
+ const result=get(progress,"5.1").tables[1].rows;
+ for(const [,fy,y,base,ltm] of result)assert.ok(Math.abs(num(fy)+num(y)-num(base)-num(ltm))<1e-6);
+ const cash=get(progress,"5.4").tables[1].rows,seg=get(progress,"2.4").tables[2].rows,pl=get(progress,"5.2").tables[1].rows;
+ assert.equal(cash.length,8);
+ cash.forEach(([q,,,cfo,invest,fcf],i)=>{
+  assert.equal(q,pl[i][0]);
+  assert.equal(q,seg[i][0]);
+  assert.ok(Math.abs(num(cfo)-num(invest)-num(fcf))<1e-6);
+  assert.ok(Math.abs(num(seg[i][1])+num(seg[i][3])-num(pl[i][1]))<1e-6);
+  assert.ok(Math.abs(num(seg[i][6])+num(seg[i][7])-num(pl[i][1]))<1e-6);
+ });
+ const [,operating,capital,prices,values]=get(progress,"3.14").tables;
+ assert.equal(operating.rows.length,6);
+ for(const [i,[id,,last,sales,,,,cfo,invest,fcf]] of operating.rows.entries()){
+  const [issuer,n1,v1,,n2,v2,,px,fx]=prices.rows[i], [group,,fy,ltm,shares,market,debt,ev,,multiple]=values.rows[i];
+  assert.equal(id,issuer); assert.equal(id,group);assert.equal(id,capital.rows[i][0]);
+  for(const [n,v] of [[n1,v1],[n2,v2]])assert.equal(Math.round(num(v)/num(n)*100),Math.round(num(px)*100));
+  assert.ok(Math.abs(num(cfo)-num(invest)-num(fcf))<1e-6);
+  assert.ok(Math.abs(num(fy)+num(sales)-num(last)-num(ltm))<1e-6);
+  assert.ok(Math.abs(num(px)*num(fx)*num(shares)-num(market))<0.00051);
+  assert.ok(Math.abs(num(market)+num(debt)-num(ev))<1e-6);
+  assert.ok(Math.abs(num(ev)/num(ltm)-num(multiple.slice(0,-1)))<0.00501);
+ }
+});
