@@ -44,7 +44,8 @@
     "2026-12-08": 105917.61754133184,
     "2026-12-09": 105875.34850259087,
     "2026-12-10": 102889.64852562809,
-    "2026-12-11": 103483.46070337977
+    "2026-12-11": 103483.46070337977,
+    "2026-12-14": 102901.97310771424
   },
   "equity_provenance": {
     "2026-10-29": {
@@ -136,6 +137,16 @@
       },
       "recorded_at_utc": "2026-12-12T08:54:03+00:00",
       "trades_executed": 1
+    },
+    "2026-12-14": {
+      "kind": "inactive_holding_mark_only",
+      "quote_identity": {
+        "session": "2026-12-14",
+        "snapshot_sha256": "76831466750dabdbd846ef91dcbea55b7948fa7ee8d8624e637813bf9a83f0dd",
+        "effective_sha256": "f0106e006a0c56df4eafadf05a58d96b16eadb6034f403a3e846593d7fa8c04d"
+      },
+      "recorded_at_utc": "2026-12-15T11:51:42+00:00",
+      "trades_executed": 0
     }
   },
   "execution": {
@@ -258,15 +269,16 @@
     "2026-12-01",
     "2026-12-02",
     "2026-12-09",
-    "2026-12-10"
+    "2026-12-10",
+    "2026-12-14"
   ],
   "initial_capital": 100000.0,
-  "last_session": "2026-12-11",
+  "last_session": "2026-12-14",
   "model": "next_open_raw_ohlc_v1",
   "outage_control": {
-    "previous_last_session": "2026-12-10",
-    "registered_at_utc": "2026-12-12T08:54:03+00:00",
-    "first_trading_session": "2026-12-14",
+    "previous_last_session": "2026-12-11",
+    "registered_at_utc": "2026-12-15T11:51:42+00:00",
+    "first_trading_session": "2026-12-16",
     "policy": "retain_holdings_no_outage_fills_resume_at_future_open"
   },
   "outage_events": [
@@ -444,6 +456,18 @@
       "type": "valuation_recovered_no_new_signals",
       "recorded_at_utc": "2026-12-12T08:54:03+00:00",
       "preserved_observed_fills": 1
+    },
+    {
+      "date": "2026-12-14",
+      "type": "outage_valuations_reconciled_no_trades",
+      "sessions": [
+        "2026-12-14"
+      ],
+      "expired_unfilled_orders": {
+        "buys": {},
+        "sells": []
+      },
+      "recorded_at_utc": "2026-12-15T11:51:42+00:00"
     }
   ],
   "pending": {
