@@ -1,13 +1,13 @@
 import {build943,scenarios943} from "./thesis-economics.mjs?v=6446d8b5591c";
 import {rights94} from "./thesis-choice.mjs?v=0ddf2a7837df";
-import {MARKET_94_OUTLINE} from "./thesis-reader.mjs?v=8d79895b5fd6";
+import {MARKET_94_OUTLINE} from "./thesis-reader.mjs?v=78763cf0c58c";
 import {renderThesisAlgorithm,mountThesisAlgorithm,valuationExample} from "./thesis-algorithm.mjs?v=5c60926349cd";
 import {renderCashReview,archive94,notice94,reviseRecord94,series94} from "./thesis-cash.mjs?v=f896905a165f";
 export {valuationExample,reviseRecord94};
 export const mountThesisMethod=root=>mountThesisAlgorithm(root,THESIS_IMPACT);
 import {renderThesisLatex} from "./thesis-latex.mjs?v=8409af78cfed";
-import {nativeValuationLink,renderThesisDocumentArchive,valuationHorizonYears,isValuationUnderReview} from "./public-theses.mjs?v=a6d00a605ccc";
-import {renderCanonicalSource,renderExplanatoryCharts,renderFocusList} from "./thesis-insights.mjs?v=a5a4384c5a51";
+import {nativeValuationLink,renderThesisDocumentArchive,valuationHorizonYears,isValuationUnderReview} from "./public-theses.mjs?v=cd35ffe86fdc";
+import {renderCanonicalSource,renderExplanatoryCharts,renderFocusList} from "./thesis-insights.mjs?v=ddc43ae412f7";
 import {renderFinancialSankey} from "./financial-sankey.mjs?v=8703c77268d8";
 /* IDEA LAB / MIDAS — one editorial renderer for every public investment thesis.
    Immutable source: data/public-theses.json. Canonical prose is only shown when
@@ -2081,7 +2081,7 @@ export const THESIS_DOWNLOADS = Object.freeze({
  "CMS":{"pdf":{"id":"1mMLZvpyfGv9lebcAiR2ivZbQu1if0stB","sha256":"ce2ff611741b76a2c46d60817a218ff4eea85073df6537a03d9bf35fa0996866","bytes":12774}},
  "DTE":{"pdf":{"id":"1CMPaOMHoLXAEA7wiKnRvlWzdxEAOJ9rD","sha256":"3e79b7985c682214b15e8277737893325726742113c75dd4238ab71ea01e4e7f","bytes":13700}},
  "FE":{"pdf":{"id":"1o2F86Ya-Z9Xjn315RsEoxg7OSEzkF3hx","sha256":"7d04d50f1129b0177d7e5e9b6a50a0b81cc9ce8a6c3ec97614217a3615ff1942","bytes":8907}},
- "HIMS":{"pdf":{"id":"1RjM1TwiCTXE6njgwOwPTZZ6aYHzubhl6","sha256":"e089540b2977a4df0d8a435dd5221a9475b824baaea36a27a55c9a7ea40ae009","bytes":6002138},"sheets":{"id":"1jhxCds131RbBOhL0fM9FDNhcSRM0vtCL1mlo4t6ntLQ","gid":226671723,"mime":"application/vnd.google-apps.spreadsheet"}},
+ "HIMS":{"pdf":{"id":"1RjM1TwiCTXE6njgwOwPTZZ6aYHzubhl6","sha256":"da0976e54a97a4cfe5b1dfd694295499495945a5824ad57530fea6b442b5ee8f","bytes":6175007},"sheets":{"id":"1jhxCds131RbBOhL0fM9FDNhcSRM0vtCL1mlo4t6ntLQ","gid":226671723,"mime":"application/vnd.google-apps.spreadsheet"}},
  "META":{"xlsx":{"id":"1iOVZ7Y08lG0VtiQhKUWKZwDBI35OnQmc","sha256":"4daba6ba9b73c29fd0416134a850ee1600a5574c00d7b985abebfdd424bb6575","bytes":192477},"pdf":{"id":"1A9x69-1QHsOV4Aj8e2bUbMHuPmQgCKDd","sha256":"455c47a43761d8d6d04b0b2d565ee65d1b01d829ac4662f0bc2f0a1c8f6076a0","bytes":3079420}},
  "MOG.A":{"pdf":{"id":"19bFDzPjK7027gSFIuxLB-SEHTYeiPkqL","sha256":"eef2c41015d862a35e5f69239c05f2ba4053fd864db6019848538aad7585288e","bytes":5409}},
  "MP":{"pdf":{"id":"1T3ppAB64iAbHcZnI7gXC8EH70ttJQ-JI","sha256":"e1efaf52b8ae38f696e10f3ea75fc9f4b425dfac53cd54e323f8676e25994360","bytes":5726}},
@@ -2364,12 +2364,12 @@ export function himsCommercialStress({x,bull,unit,policy}){
  return {ticket:run(ticket),marketing:run(marketing)};
 }
 // The method page and the printable supplement use the same unrounded paths.
-export function renderHimsExtraordinary(){
+export function renderHimsExtraordinary(inReport=false){
  const result=himsExtraordinary(),commercial=himsCommercialStress(result);
  const {x,bull,plan,ref,unit,years,breach,fixed,steady,capped,shocks,exactFive}=result;
  const n=(v,d=2)=>Number(v).toLocaleString("es-ES",{useGrouping:"always",minimumFractionDigits:d,maximumFractionDigits:d});
  const rate=v=>n(v*100)+" %",usd=v=>n(v)+" USD",mm=v=>n(v)+" MUSD";
- const p=t=>'<p>'+t+'</p>',head=t=>'<h4>'+t+'</h4>';
+ const p=t=>'<p>'+t+'</p>',head=t=>inReport?'<h5>'+t+'</h5>':'<h4>'+t+'</h4>';
  const grid=(title,fields,rows)=>'<div class="xe-scroll" role="region" aria-label="'+h(title)+'" tabindex="0"><table><caption>'+h(title)+'</caption><thead><tr>'+fields.map(t=>'<th scope="col">'+h(t)+'</th>').join("")+'</tr></thead><tbody>'+
   rows.map(row=>'<tr><th scope="row">'+h(row[0])+'</th>'+row.slice(1).map(v=>'<td>'+h(v)+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';
  const [,,q29,q30]=x.annual,prev30=bull.annual[3],new30=q30.end-q29.end,bullAdds=prev30.end-bull.annual[2].end;
@@ -2429,8 +2429,14 @@ export function renderHimsExtraordinary(){
    src('https://www.sec.gov/Archives/edgar/data/1773751/000177375126000091/ex991pressreleaserercfeuc.htm','Eucalyptus y plan 2030'),
    src('https://ro.co/press/wegovy-savings-options/','Ro'),src('https://www.noom.com/in-the-news/noom-and-novo-collaborate-to-bring-obesity-treatments-to-nooms-integrated-care-platform/','Noom')
   ].join(' · ')+'.')+
-  p('En una copia de «9.4 Operaciones» del modelo 9.4.5, partir de la columna D del alcista. Vincular D123 y D126 a D117. Fijar D134 en 1 − B1406 / D298. Comprobar el precio en D1110 y la tasa en D1131. Al llevar B338 a cero, ambos deben mostrar «Sin fondos». El documento original conserva sus cuatro escenarios.')+
+  p('La hoja oficial de HIMS muestra la sensibilidad en «4.Valoracion», fila 8. En «9.4 Operaciones», J123 y J126 prolongan el ritmo de D117. J134 calcula el margen como 1 − B1406 / J298. J1110 y J1131 muestran el precio y el CAGR. Si no se cubre la financiación, ambas celdas indican «Sin fondos».')+
   '<p class="xe-code">'+src('./src/thesis-report.mjs','Cálculo reproducible · himsExtraordinary()')+' · '+src('./src/thesis-economics.mjs','Modelo operativo · build943()')+' · '+src('./src/thesis-cash.mjs','Serie HIMS')+' · '+src('./src/thesis-choice.mjs','Derechos por acción')+'</p>';
+ if(inReport){
+  const page=body=>'<div class="xe-page">'+body.replace(/(?:<p(?: class="xe-code")?>.*?<\/p>)+/g,'<div class="xe-prose">$&</div>')+'</div>';
+  return '<article id="hims-exito" class="xe">'+
+   page('<h4 id="sub-9-10-1" data-extraordinary-heading class="xe-chapter">9.10.1. Éxito extraordinario</h4>'+scenario+opening+cases+operating+yearsTable)+
+   page(cash+valuation)+page(tests+sources)+'</article>';
+ }
  const section=(title,body)=>'<details><summary>'+title+'</summary><div>'+body+'</div></details>';
  return '<article id="hims-exito" class="xe" aria-label="HIMS · Éxito extraordinario">'+scenario+opening+
   section('Operación y umbrales de seguimiento',cases+operating+yearsTable)+
@@ -2443,8 +2449,8 @@ function extraordinaryFramework(){
   '<strong>9.10.1. Éxito extraordinario</strong>'+
   '<small>¿Qué tendría que conseguir la empresa para superar el escenario alcista? Identifica una mejora medible, la evidencia a favor y en contra, el plazo y la señal que descartaría el caso. Compárala con el plan de la directiva.</small>'+
   '<small><b>Del negocio a la acción.</b> Recalcula ventas, márgenes, reinversión, caja, financiación, deuda y acciones diluidas. Justifica el múltiplo y aísla su efecto. Calcula el precio y el CAGR con las mismas fechas y moneda que el resto. Mantén esta sensibilidad fuera de la valoración central y del precio de entrada.</small>'+
-  '<small><b>Cuándo mostrar una cifra.</b> Las nuevas tesis y revisiones deben incluir esta ficha. <a href="#method-g03-07" data-method-relation="create">G03.07</a> construye el caso, <a href="#method-g04-04" data-method-relation="complete">G04.04</a> intenta refutarlo y <a href="#method-g05-03" data-method-relation="review">G05.03</a> coteja la hoja, la web, el PDF y la tabla. Si falta evidencia, financiación o validación, indica el motivo y qué dato permitiría resolverlo.</small>'+
-  renderHimsExtraordinary()+
+  '<small><b>Cuándo mostrar una cifra.</b> En toda tesis nueva o revisada, completa este epígrafe antes de 9.11 en la web y el PDF. Integra el cálculo en el resumen y las fórmulas de la hoja oficial. Enlaza la tabla al epígrafe de la empresa. <a href="#method-g03-07" data-method-relation="create">G03.07</a> construye el caso, <a href="#method-g04-04" data-method-relation="complete">G04.04</a> intenta refutarlo y <a href="#method-g05-03" data-method-relation="review">G05.03</a> coteja la hoja, la web, el PDF y la tabla. Si falta evidencia, financiación o validación, indica el motivo y qué dato permitiría resolverlo.</small>'+
+  '<small><a href="./reports/HIMS/index.html#sub-9-10-1">Ver el epígrafe en la tesis de HIMS</a> · <a href="./reports/HIMS/index.html#sub-9-8">Objetivos</a> · <a href="./reports/HIMS/index.html#table-sensitivity_grid">Sensibilidades</a></small>'+
   '</li></ul>';
 }
 export function renderThesisFramework(){

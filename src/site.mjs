@@ -1,7 +1,7 @@
-import {MARKET_94_OUTLINE} from "./thesis-reader.mjs?v=8d79895b5fd6";
+import {MARKET_94_OUTLINE} from "./thesis-reader.mjs?v=78763cf0c58c";
 import {renderThesisLatex} from "./thesis-latex.mjs?v=8409af78cfed";
 import {LIVE_REFRESH_MS, readLiveAttempts, readOperationalClock, buildIndividualTimelineRows, renderLiveSession, sessionToday} from "./live-session.mjs?v=9bf7b3f4ba4e";
-import {reviseRecord94,fitTechnicalProse,renderThesisReport,verifyFullReports,verifyProvisionalReports,THESIS_FRAMEWORK,renderThesisFramework,mountThesisMethod,renderThesisDownloads,updateValuationSearch,valuationExample,renderValuationReadout} from "./thesis-report.mjs?v=067cbf375489";
+import {reviseRecord94,fitTechnicalProse,renderThesisReport,verifyFullReports,verifyProvisionalReports,THESIS_FRAMEWORK,renderThesisFramework,mountThesisMethod,renderThesisDownloads,updateValuationSearch,valuationExample,renderValuationReadout} from "./thesis-report.mjs?v=a388b56ac5ee";
 import {verifyFinancialSankeys} from "./financial-sankey.mjs?v=8703c77268d8";
 import {verifyOriginalPaper} from "./original-paper.mjs?v=09d1682e1f33";
 import {algorithmIntroduction,algorithmTheory,paperLeaderboard,economicRecordFor} from "./algorithm-detail.mjs?v=bd00226de8e0";
@@ -10,7 +10,7 @@ import {verifyOperationsAudit,renderOperationsAudit,installAuditChartInteraction
 import {parseLocalPaperResults,parseLocalPaperCurves,summarizePrivatePaper} from "./private-paper.mjs?v=4baff08a2202";
 import {signalResearchSummary,methodCatalog} from "./paper-methods.mjs";
 import {parseLocalCagr2031} from "./private-theses.mjs";
-import {verifyPublicTheses,verifyOfficialThesisDocuments,publicResearchRows,orderedThesisRows,publicThesisTableRows,publicThesisDetail,publicThesisCsv,verifyPublicCloseFeed} from "./public-theses.mjs?v=a6d00a605ccc";
+import {verifyPublicTheses,verifyOfficialThesisDocuments,publicResearchRows,orderedThesisRows,publicThesisTableRows,publicThesisDetail,publicThesisCsv,verifyPublicCloseFeed} from "./public-theses.mjs?v=cd35ffe86fdc";
 import {artificialCampaignComparison} from "./paper-ledger.mjs";
 import {loadRoster as loadCentralRoster} from "./central-roster.mjs?v=830c1cd10c4b";
 import {loadCandidates} from "./central-candidates.mjs?v=a71d72b02386";
@@ -3288,7 +3288,7 @@ const METHOD_OTHER_GATES=[
       [
         "G05.03",
         "Modelo nativo y paridad de resultados",
-        "Verificar recálculo y restauración en Google Sheets. Comparar motor, official_exit, price_reconciliation, fechas, unidades y derechos con la ficha y los informes. Conciliar 9.10.1 con la tabla y el CSV, incluido el motivo si falta una cifra."
+        "Verificar recálculo y restauración en Google Sheets. Comparar motor, official_exit, price_reconciliation, fechas, unidades y derechos con la ficha y los informes. Comprobar el epígrafe 9.10.1 entre 9.10 y 9.11 en la web y el PDF, su cálculo en la hoja oficial y el enlace directo desde la tabla. Conciliar la fila y el CSV, incluido el motivo si falta una cifra."
       ],
       [
         "G05.04",
@@ -3657,7 +3657,7 @@ function layoutThesisProse(){
  fitTechnicalProse(article);
 }
 window.addEventListener("resize",layoutThesisProse,{passive:true});
-import {mountThesisReader} from "./thesis-reader.mjs?v=8d79895b5fd6";
+import {mountThesisReader} from "./thesis-reader.mjs?v=78763cf0c58c";
 let stopThesisMethod,stopThesisReader;
 function render(){
  stopThesisReader?.();

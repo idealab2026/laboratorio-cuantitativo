@@ -344,7 +344,7 @@ function extraordinaryCell(v){
  let content=percent(v.extraordinary);
  if(num(v.extraordinary)){
   const amount=money(v.record.extraordinaryTarget,v);
-  const study=v.ticker==="HIMS"?'<a href="./index.html?view=theses&amp;panel=method#epigrafe-9-10-1" target="_blank" rel="noopener noreferrer" aria-label="Ver cálculo de éxito extraordinario de HIMS, apartado 9.10.1">Ver cálculo</a>':"";
+  const study=v.ticker==="HIMS"?'<a href="./reports/HIMS/index.html#sub-9-10-1" target="_blank" rel="noopener noreferrer" aria-label="Ver cálculo de éxito extraordinario de HIMS, apartado 9.10.1">Ver cálculo</a>':"";
   content+='<small class="thesis-quote-date">'+(study?amount+'<br>'+study:'Sensibilidad · '+amount)+'</small>';
  }
  else if(v.extraordinaryLabel){

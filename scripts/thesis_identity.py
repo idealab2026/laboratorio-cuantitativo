@@ -24,7 +24,7 @@ EDITIONS = {
                     "Para alcanzarlo, la compañía debe mejorar sus márgenes y conseguir capital."),
         "targets": [
             ("Bajista", "bear"), ("Central", "base"),
-            ("Alcista", "bull"), ("Plan completo", "plan"),
+            ("Alcista", "bull"), ("Plan de la directiva", "plan"),
         ],
         "links": [("6-6", "Dirección"), ("9-1", "Hipótesis"),
                   ("9-5", "Valoración"), ("11-4", "Invalidación")],
@@ -128,7 +128,7 @@ def _scenario_plot(rows, ref):
         x = x0+price*scale
         weight = 700 if key == "base" else 500
         pieces.append(f'<g font-size="14" font-weight="{weight}" fill="{color if key=="base" else "#13334c"}">'
-                      f'<text x="6" y="{y+5}">{escape(name)}</text>'
+                      f'<text x="6" y="{y+5}" font-size="{12 if key=="plan" else 14}">{escape(name)}</text>'
                       f'<line x1="{x0}" x2="396" y1="{y}" y2="{y}" stroke="#d7e1e5" stroke-width="2"/>'
                       f'<line x1="{x0}" x2="{x:.2f}" y1="{y}" y2="{y}" stroke="{color}" stroke-width="4"/>'
                       f'<circle cx="{x:.2f}" cy="{y}" r="5" fill="{color}"/>'
@@ -182,7 +182,7 @@ def executive_cover(root, ticker):
       <div class="mf-view"><strong>{escape(profile["decision"])}</strong><div>{escape(profile["summary"])}</div></div>
       <div class="mf-case"><div class="mf-heading">Escenarios de valoración</div><div class="mf-unit">Salida al {target}</div></div>
       <div class="mf-plot">{_scenario_plot(rows,ref)}</div>
-      <div class="mf-caption">El plan completo supone que se cumplen las dos metas de 2030. Los escenarios requieren financiación.</div>
+      <div class="mf-caption">El plan de la directiva exige ambas metas de 2030. <a href="#sub-9-10-1">Éxito extraordinario · 9.10.1</a> · {_num(company["extraordinaryTarget"])} USD · {_num(company["extraordinaryCagr"])} %.</div>
       <div class="mf-focus">
         <div><strong>La clave del margen</strong>La Base mantiene los {_num(base["sales"],0)} MUSD de ingresos previstos para 2030. El margen bruto del {_num(100*base["gross"])} % deja el EBITDA ajustado en {_num(base["adjusted"],0)} MUSD, frente a los {_num(plan["adjusted"],0)} MUSD del plan.</div>
         <div><strong>Qué vigilar</strong>El coste por abonado y el acceso a capital. La Base exige captar {_num(base["raised"],1)} MUSD mediante {_num(base["shares"])} millones de acciones nuevas. Sin financiación suficiente, se suspende la valoración.</div>

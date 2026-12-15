@@ -399,7 +399,7 @@ def validate(root, catalogue):
                 require(compact.startswith(header+footer) and "IDEALAB" in compact[:55]
                         and compact.endswith(HANDLE*4), f"Missing page identity on p. {number}")
             require(all(label in "".join(pages[0].split()) for label in
-                        ("Esperarevidencia","32,01","15,75","16,32","Plancompleto","31/12/2031")),
+                        ("Esperarevidencia","32,01","15,75","16,32","Plandeladirectiva","62,72","32,81","31/12/2031")),
                     "Executive summary and current valuation disagree")
 
         if shutil.which("pdftotext"):

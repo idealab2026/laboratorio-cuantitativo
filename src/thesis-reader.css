@@ -283,3 +283,8 @@
  .framework-market-outline{padding-left:1.25em;margin:.55em 0;color:#425c75;font-size:.86em}
  .framework-market-outline li{scroll-margin-top:calc(var(--midas-nav-inner-height,68px) + 40px);padding:.2em 0}
 }
+
+@media screen {
+ body.mr-ready #hims-exito .xe-chapter{scroll-margin-top:var(--mr-offset,55px)}
+ body.mr-ready #hims-exito .xe-scroll th:first-child{min-width:9em;word-break:normal;overflow-wrap:normal;hyphens:none}
+}
