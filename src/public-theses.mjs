@@ -362,10 +362,14 @@ function thesisDocumentList(ticker,files,standalone){
 function extraordinaryCell(v){
  const note=v.extraordinaryNote||"Sin sensibilidad documentada";
  let content=percent(v.extraordinary);
- if(num(v.extraordinary))content+='<small class="thesis-quote-date">Sensibilidad · '+money(v.record.extraordinaryTarget,v)+'</small>';
+ if(num(v.extraordinary)){
+  const amount=money(v.record.extraordinaryTarget,v);
+  const study=v.ticker==="HIMS"?'<a href="./index.html?view=theses&amp;panel=method#epigrafe-9-10-1" target="_blank" rel="noopener noreferrer" aria-label="Ver cálculo de éxito extraordinario de HIMS, apartado 9.10.1">Ver cálculo</a>':"";
+  content+='<small class="thesis-quote-date">'+(study?amount+'<br>'+study:'Sensibilidad · '+amount)+'</small>';
+ }
  else if(v.extraordinaryLabel){
   content=esc(v.extraordinaryLabel);
-  if(v.extraordinaryNote)content+='<small class="thesis-quote-date"><a href="./index.html?view=theses&amp;panel=method#epigrafe-9-10-1" target="_blank" rel="noopener noreferrer" aria-label="Éxito extraordinario de '+esc(v.ticker)+'. '+esc(note)+' Ver criterio en 9.10.1">'+(v.ticker==="HIMS"&&v.record.extraordinaryStatus==="not_modelled"?"Ver motivo":"Ver criterio")+'</a></small>';
+  if(v.extraordinaryNote)content+='<small class="thesis-quote-date"><a href="./index.html?view=theses&amp;panel=method#epigrafe-9-10-1" target="_blank" rel="noopener noreferrer" aria-label="Éxito extraordinario de '+esc(v.ticker)+'. '+esc(note)+' Ver criterio en 9.10.1">Ver criterio</a></small>';
  }
  return '<td class="number thesis-extraordinary" title="'+esc(note)+'">'+content+'</td>';
 }

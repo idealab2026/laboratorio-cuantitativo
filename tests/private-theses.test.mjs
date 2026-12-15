@@ -401,10 +401,11 @@ test("Previously reviewed 26 companies retain independent market closes; HIMS ca
  assert.match(himsHtml,/14,49 USD/);
  assert.match(himsHtml,/Cierre 2026-12-07/);
  assert.match(himsHtml,/Sin fecha confirmada/);
- assert.match(himsHtml,/thesis-extraordinary[^>]*>Sin estimar<small [^>]+><a [^>]+>Ver motivo<\/a><\/small><\/td>/);
+ assert.match(himsHtml,/thesis-extraordinary[^>]*>\+32,81 %<small [^>]+>62,72 USD<br><a [^>]+>Ver cálculo<\/a><\/small><\/td>/);
  const historic=structuredClone(hims);
  delete historic.extraordinaryNote;
- delete historic.extraordinaryStatus;
+ delete historic.extraordinaryTarget;
+ delete historic.extraordinaryCagr;
  const historicHtml=publicThesisTableRows([{issuer:historic,screen:null}],new Map([["HIMS",historic]]),new Map(),null);
  assert.match(historicHtml,/thesis-extraordinary[^>]*>N\/D<\/td>/);
  assert.doesNotMatch(himsHtml,/ver ticker|Por verificar/);
@@ -495,6 +496,10 @@ test("9.10.1 explains an unmodelled HIMS case without assigning Bull, the plan o
  const {reviseRecord94,renderThesisFramework}=await import("../src/thesis-report.mjs");
  const doc=JSON.parse(readFileSync(new URL("../data/public-theses.json",import.meta.url)));
  const hims=reviseRecord94(doc.records.find(r=>r.ticker==="HIMS"));
+ delete hims.extraordinaryTarget;
+ delete hims.extraordinaryCagr;
+ hims.extraordinaryStatus="not_modelled";
+ hims.extraordinaryNote="Falta justificar el margen frente al alcista y financiar el crecimiento.";
  const naut=doc.records.find(r=>r.ticker==="NAUT");
  const check=record=>verifyPublicTheses({...doc,records:doc.records.map(r=>r.ticker===record.ticker?record:r)});
  check(hims);
@@ -505,7 +510,7 @@ test("9.10.1 explains an unmodelled HIMS case without assigning Bull, the plan o
  const records=new Map([["HIMS",hims],["NAUT",naut]]),rows=[{issuer:hims},{issuer:naut}],local=new Map();
  const table=publicThesisTableRows([rows[0]],records,local);
  const cell=table.match(/<td class="number thesis-extraordinary".*?<\/td>/)[0];
- assert.match(cell,/>Sin estimar<.*panel=method#epigrafe-9-10-1.*Ver motivo/);
+ assert.match(cell,/>Sin estimar<.*panel=method#epigrafe-9-10-1.*Ver criterio/);
  assert.doesNotMatch(cell,/%|USD/);
  const [header,data]=publicThesisCsv(rows,records,local);
  for(const key of ["cagr_exito_extraordinario","objetivo_exito_extraordinario"])assert.equal(data[header.indexOf(key)],"N/D");
@@ -554,4 +559,51 @@ test("Study list joins existing dossiers and identity-only candidates without im
  for(const invalid of [{ticker:"NEW",company:"Demo",market:"NYSE",baseCagr:23},{ticker:"MSFT",company:"Duplicate"},{ticker:"MSFT"},{ticker:"NEW",company:"https://example.invalid",market:"NYSE"}]){
   assert.throws(()=>verifyPublicTheses({...doc,study_list:[...studyList,invalid]}));
  }
+});
+
+test("HIMS 9.10.1 reproduces the separate price, CAGR, financing gap and counterfactuals",async()=>{
+ const {himsExtraordinary,himsCommercialStress,reviseRecord94,renderHimsExtraordinary}=await import("../src/thesis-report.mjs");
+ const {publicThesisTableRows,publicThesisCsv,verifyPublicTheses,orderedThesisRows}=await import("../src/public-theses.mjs");
+ const doc=JSON.parse(readFileSync(new URL("../data/public-theses.json",import.meta.url)));
+ const record=reviseRecord94(doc.records.find(r=>r.ticker==="HIMS"));
+ const other=doc.records.find(r=>r.ticker==="NAUT");
+ const {x,bull,plan,base,unit,breach,months,fixed,steady,capped,shocks,noVolume,noSavings,ref}=himsExtraordinary();
+ const near=(a,b)=>assert.ok(Number.isFinite(a)&&Math.abs(a-b)<1e-8,a+" vs "+b);
+ verifyPublicTheses({...doc,records:doc.records.map(r=>r.ticker===record.ticker?record:r)});
+ for(const [p,v] of [[base,32.01323734050795],[plan,39.89176485471164],[bull,51.217068913893165]])near(p.price,v);
+ near(record.baseTarget,base.price);near(record.priceFor15,base.entry);near(record.bullTarget,bull.price);
+ assert.deepEqual(x.annual.map(y=>y.growth),[.19,.19,.19,.19,.13]);
+ assert.deepEqual(bull.annual.map(y=>y.growth),[.19,.19,.17,.15,.13]);
+ for(const [i,y] of x.annual.entries()){
+  near(y.subs*12*y.arpu,y.sales);near(y.arpu,bull.annual[i].arpu);
+  near(y.economic,y.nopat+y.da-y.investment-y.stock-y.working);
+ }
+ near(unit,381.174/(3*(2.891+2.788)/2));near(x.arpu*(1-x.gross),unit);
+ near(x.flow*x.multiple,x.ev);near(x.price,(x.ev-x.net+x.paid)/x.titles);
+ near(x.price,62.7217553502488);near(x.price,record.extraordinaryTarget);
+ near(x.cagr*100,record.extraordinaryCagr);near(ref,record.referencePrice);
+ const days=(Date.parse(record.targetDate)-Date.parse(record.referenceDate))/86400000;
+ assert.equal(days,1853);near((x.price/ref)**(365.25/days)-1,x.cagr);
+ near(x.grossRaised,298.9976606762633);near(x.titles,325.6163094897014);
+ assert.equal(months.length,63);assert.ok(months.every(m=>Math.min(m.end,m.cash+.97*m.issue)>=199.999999));
+ assert.equal(breach.date,"2027-06");near(breach.shortfall,72.58749121153863);
+ assert.equal(breach.price,null);assert.equal(breach.cagr,null);
+ near(fixed,59.53144221568497);near(steady,59.27450842952706);near(capped,61.314914496015895);
+ near(noSavings.price,55.9638039625159);near(noVolume.price,57.4064455126824);near(shocks[2].price,bull.price);
+ assert.ok(shocks.at(-1).price<bull.price&&shocks.at(-1).raised>x.grossRaised);
+ const variants=himsCommercialStress(himsExtraordinary());
+ near(variants.ticket.price,46.393494986613355);
+ near(variants.ticket.arpu*(1-variants.ticket.gross),unit);
+ near(variants.marketing.price,50.96701147926392);
+ near(variants.marketing.marketing*variants.marketing.sales,x.marketing*x.sales);
+ const html=renderHimsExtraordinary();
+ for(const v of ["62,72 USD","32,81 %","Sin fondos","39,28 MUSD","402,50 MUSD","Esto no genera caja","21,5108","D1110","D1131","9.079,70","729,84","61,31","59,27"])assert.ok(html.includes(v),v);
+ const rows=[{issuer:record},{issuer:other}],map=new Map([["HIMS",record],["NAUT",other]]),local=new Map();
+ for(const asc of [false,true])assert.deepEqual(orderedThesisRows([...rows],map,local,"extraordinary",asc).map(v=>v.issuer.ticker),asc?["NAUT","HIMS"]:["HIMS","NAUT"]);
+ const table=publicThesisTableRows([rows[0]],map,local);
+ assert.match(table,/thesis-extraordinary[^>]*>\+32,81 %<small[^>]*>62,72 USD<br><a [^>]+#epigrafe-9-10-1[^>]*>Ver cálculo/);
+ const [headers,values]=publicThesisCsv(rows,map,local);
+ near(values[headers.indexOf("cagr_exito_extraordinario")],x.cagr*100);
+ near(values[headers.indexOf("objetivo_exito_extraordinario")],x.price);
+ assert.equal(values[headers.indexOf("estado_exito_extraordinario")],"Sensibilidad");
 });
