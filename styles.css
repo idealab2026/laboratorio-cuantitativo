@@ -1878,3 +1878,19 @@ body:has(#app.method-reader) main.shell{max-width:none;padding-inline:clamp(14px
  #hims-exito .xe-equation math{font-size:10pt;margin:2pt}
 }
 /* End 9.10.1 */
+
+/* Subepígrafes del contrato de tesis */
+#method-thesis-framework .framework-deliverables>li[data-framework-part]{
+  margin-block:1.05rem .4rem;padding-top:.7rem;border-top:1px solid var(--line,#dce5ee);
+  min-width:0;overflow-wrap:anywhere;scroll-margin-top:calc(var(--midas-nav-inner-height,68px) + 60px)
+}
+#method-thesis-framework [data-framework-part]>strong{font:700 1rem/1.35 Georgia,serif;color:#143a61}
+#method-thesis-framework [data-framework-part] [data-framework-part]>strong{font-size:.93rem}
+#method-thesis-framework .mc-calc{display:block;font-size:.81rem;line-height:1.5;margin:6px 0;color:#315675;overflow-wrap:anywhere}
+#method-thesis-framework .framework-deliverables small{font-size:.825rem;line-height:1.52}
+html[data-theme="dark"] #method-thesis-framework :is([data-framework-part]>strong,.mc-calc,.framework-deliverables small){color:#dce7f2}
+@media(max-width:640px){
+ #method-thesis-framework .framework-deliverables{padding-left:9px}
+ #method-thesis-framework [data-framework-part] .framework-deliverables{padding-left:5px}
+ #method-thesis-framework [data-framework-part] .method-relation-line{display:block}
+}

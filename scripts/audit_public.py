@@ -14,6 +14,8 @@ REPOSITORY = RELEASE | {"tests/live-session.test.mjs", "scripts/private_disclosu
 # Institutionally reviewed web/PDF research templates and their source manifest.
 REPOSITORY |= {"scripts/clock_wakeup.py", "scripts/test_clock_wakeup.py"}
 REPOSITORY.add("tests/methodology-reader.test.mjs")
+REPOSITORY.update({"scripts/thesis_contract.py","scripts/test_thesis_contract.py",
+                   "scripts/sync_thesis_framework.mjs","docs/THESIS_HIMS_BINDINGS.json"})
 # Immutable print-only snapshot of the reader approved in HIMS 9.4.5.
 REPOSITORY.update({"scripts/hims_print_reader_945.mjs", "scripts/thesis_identity.py"})
 # Reviewed Mac runner tooling stays in the source repository, outside Pages RELEASE.

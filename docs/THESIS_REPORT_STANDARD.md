@@ -1,6 +1,6 @@
 # MIDAS · estructura fija y evidencia del informe público
 
-Versión metodológica 2026-12-14.2. Contrato de archivo compatible con 2026-12-08. Se aplica a todas las tesis de empresas, completas o parciales, y a sus representaciones web y PDF. La profundidad depende del negocio y la evidencia; los capítulos y su orden permanecen fijos.
+Versión estructural 2026-12-15.1. Valoración 9.4.5 vigente. Contrato de archivo compatible con 2026-12-08. Se aplica a todas las tesis de empresas, completas o parciales, y a sus representaciones web y PDF. La profundidad depende del negocio y la evidencia; los capítulos y su orden permanecen fijos.
 
 ## Portada ejecutiva e identidad de publicación
 
@@ -82,9 +82,13 @@ La edición 2026-12-13.2 conserva los trece capítulos y las dos gráficas inici
 
 Las veinte fichas de seguimiento tienen archivo documental. Recibirán el modelo de valoración cuando exista una tesis completa. La web muestra el inventario bajo la portada y ofrece acceso directo a los informes regulatorios de 9.4. La copia impresa cierra con el inventario desplegado.
 
-## 1. Marco común de la tesis maestra · 2026-12-14.2
+## 1. Marco común de la tesis maestra
 
-El catálogo mínimo reúne 13 capítulos, 99 subepígrafes, 93 tablas de datos y 39 familias de gráficas y herramientas visuales. La numeración siguiente indica el lugar exacto de cada entrega. Metodología de MIDAS muestra la misma lista, tomada de `THESIS_FRAMEWORK` en `src/thesis-report.mjs`.
+<!-- BEGIN FRAMEWORK_COUNTS -->
+**2026-12-15.1** · 13 capítulos, 99 epígrafes, 88 subepígrafes, 154 tablas y 48 gráficas y herramientas visuales.
+<!-- END FRAMEWORK_COUNTS -->
+
+La versión activa de `THESIS_FRAMEWORK` en `src/thesis-report.mjs` define los identificadores, el orden intercalado, los títulos, la jerarquía, los cálculos, las columnas y las series. La portada y los índices son navegación. Una figura de varios paneles se cuenta una vez. Un panel que repite columnas para imprimir se concilia con la tabla de origen. Los cinco apartados de desarrollo del 9.10.1 se cuentan dentro del total de subdivisiones.
 
 El Sankey de modelo de negocio va en **2.1**, inmediatamente después del resumen ejecutivo. Es diferente del Sankey de cuenta de resultados en **5.1**, al inicio del análisis económico-financiero. Los dos tienen su propia tabla de conciliación o evidencia. No utilizar anchos monetarios inventados: si no existe desglose monetario, el esquema de actividad de 2.1 es no cuantitativo y se rotula como tal. El Sankey financiero exige datos contables conciliados.
 
@@ -95,312 +99,1359 @@ El alfa se estudia en **9.11** y **9.12**. El histórico usa retornos totales me
 ### Reglas del catálogo
 
 - Incorporar siempre las dos gráficas de ventas y mercado y su serie reproducible en 9.4; desde 2026-12-11.1 son entregas obligatorias. La versión 2026-12-08.3 conserva su auditoría histórica, no acredita estas familias nuevas.
-- Tablas y gráficas adicionales se admiten siempre que aporten evidencia relevante y se ubiquen en el capítulo correspondiente. No sustituyen ni eliminan las obligatorias.
-- Las columnas son mínimas; se pueden añadir columnas y paneles por legibilidad. Cuando proceda, separar una familia de tabla en paneles con claves comunes explícitas. No inventar datos. N/D significa no divulgado o no verificable, N/M no significativo; justificar cada laguna material. Adaptar métricas financieras al sector sin perder su finalidad.
+- Registrar primero toda mejora en el contrato común, cambiar la versión y migrar expresamente cada tesis. G05 rechaza elementos sin registrar.
+- Respetar los campos semánticos en su orden. El nombre local puede precisar unidad, periodo o variable sectorial mediante una correspondencia explícita. Si no aplica, conservar la posición con motivo y fuente. N/D indica un dato no divulgado o verificable y N/M una magnitud no significativa.
 - Series históricas: al menos cinco ejercicios cuando se disponga de ellos, preferiblemente diez cuando sean relevantes para ciclos; hasta ocho trimestres recientes comparables. Fechas, moneda, perímetro, unidades y definiciones explícitas; fuentes y fórmulas precisas. Evitar extrapolaciones de precios o métricas privadas.
 - El marco rige la tesis completa, no una segunda versión resumida. Actualizaciones integradas; historial editorial solo al final de 13.4. Las versiones y evidencias se archivan fuera del cuerpo.
 - Migrar HIMS primero y conservar su análisis y cifras hasta que la evidencia justifique un cambio. Tras validarla, migrar las demás. No convertir una edición existente en conforme al nuevo marco por herencia o por añadir encabezados.
 
+<!-- BEGIN FRAMEWORK_CATALOG -->
 ### 1. Resumen ejecutivo (`summary`)
+
 
 **1.1. Descripción breve de la empresa**
 
+Lectura · Negocio · Explica quién paga, qué compra y por qué vuelve. Delimita el negocio que se proyecta.
+
+
 **1.2. Principales magnitudes financieras**
 
-- **Tabla: Ficha financiera y bursátil** (`summary_metrics`). Columnas mínimas: Métrica · Valor · Unidad o moneda · Período o fecha · Fuente. Alcance: Último ejercicio, TTM y fecha de referencia según métrica: ventas, EBITDA, EBIT, beneficio neto, FCF, caja, deuda, ROIC, acciones, precio, capitalización, EV y múltiplos.
+Control · Punto de partida · Contrasta periodo, moneda y perímetro de ventas, deuda y beneficio antes de proyectar.
+
+- Cálculos y contrastes · LTM = último ejercicio + acumulado − acumulado comparable · EBITDA, flujo de caja, deuda neta, capitalización y EV
+
+
+- **Tabla · Ficha financiera y bursátil** (`summary_metrics`). Columnas · Métrica · Valor · Unidad o moneda · Período o fecha · Fuente. Último ejercicio, TTM y fecha de referencia según métrica: ventas, EBITDA, EBIT, beneficio neto, FCF, caja, deuda, ROIC, acciones, precio, capitalización, EV y múltiplos.
 
 **1.3. Precio, valoración y rentabilidad esperada**
 
-- **Tabla: Resumen de valoración** (`summary_cases`). Columnas mínimas: Escenario · Precio objetivo · Fecha objetivo · CAGR precio · P15 · Supuestos decisivos. Alcance: Bear, Base y Bull; exactamente los resultados de 9.8–9.9.
+Lectura · Retorno · Recoge el precio por acción del modelo y lo compara con la referencia fechada.
+
+- Cálculos y contrastes · Precio a salida, CAGR por fechas y umbral de entrada
+
+
+- **Tabla · Resumen operativo y umbrales de salida** (`scenario_snapshot`). Columnas · Caso · Ventas · EBIT · FCF norm. · Múltiplo · Precio por acción · CAGR · Entrada 15 %. Declarar periodo, fuente y unidad comparable.
+
+- **Tabla · Resumen de valoración** (`summary_cases`). Columnas · Escenario · Precio objetivo · Fecha objetivo · CAGR precio · P15 · Supuestos decisivos. Bear, Base y Bull; exactamente los resultados de 9.8–9.9.
 
 **1.4. Conclusión preliminar**
 
+Decisión · Postura inicial · Resume qué tendría que ocurrir para invertir. Se contrasta de nuevo al final.
+
+
 ### 2. Descripción y modelo de negocio (`business`)
+
 
 **2.1. Diagrama Sankey del modelo de negocio**
 
-- **Tabla: Flujos del modelo de negocio** (`business_flows`). Columnas mínimas: Origen · Destino · Actividad o flujo monetario · Valor · Unidad · Período · Fuente · Límite. Alcance: Todas las conexiones representadas; distinguir flujos de actividad de ingresos; N/D si no se publica el importe.
-- **Gráfica: Diagrama Sankey del modelo de negocio: clientes, productos, segmentos y monetización** (`business_sankey`). Formato: Sankey de izquierda a derecha. Series y contenido: Clientes → productos/servicios → monetización → ingresos. Anchos monetarios solo con desglose verificable; de lo contrario esquema explícitamente no cuantitativo.
+Control · Flujo del negocio · Sigue cliente, proveedor y cobro hasta la venta reconocida. Evita sumar dos veces el mismo ingreso.
+
+- Cálculos y contrastes · Peso = importe / ventas · Crecimiento interanual sobre base comparable
+
+
+- **Tabla · Flujos del modelo de negocio** (`business_flows`). Columnas · Origen · Destino · Actividad o flujo monetario · Valor · Unidad · Período · Fuente · Límite. Todas las conexiones representadas; distinguir flujos de actividad de ingresos; N/D si no se publica el importe.
+
+- **Gráfica · Diagrama Sankey del modelo de negocio: clientes, productos, segmentos y monetización** (`business_sankey`). Formato · Sankey de izquierda a derecha. Series o dimensiones · Clientes · Producto o servicio · Canal de monetización · Ingresos. Clientes → productos/servicios → monetización → ingresos. Anchos monetarios solo con desglose verificable; de lo contrario esquema explícitamente no cuantitativo.
+
+- **Tabla · Desglose de ingresos por dimensión** (`sankey_revenue`). Columnas · Período · Criterio · Origen · importe · Peso · YoY. Declarar periodo, fuente y unidad comparable.
+
+- **Tabla · Evidencia comercial por línea de producto** (`sankey_commercial`). Columnas · Período o fecha · Dimensión · Importe o proporción publicada · Fuente. Declarar periodo, fuente y unidad comparable.
+
+- **Gráfica · Desglose de ingresos por canal, geografía y evidencia comercial** (`business_sankey_detail`). Formato · Sankey de ingresos. Series o dimensiones · Origen comercial · Geografía · Mezcla y cobertura. Indicar unidad, periodo, alcance y fuente.
 
 **2.2. Historia y evolución de la compañía**
 
-- **Tabla: Hitos corporativos** (`company_milestones`). Columnas mínimas: Fecha · Hito · Tipo · Impacto en el negocio · Fuente. Alcance: Fundación, salida a bolsa, expansiones, adquisiciones y cambios estratégicos materiales.
+Supuesto · Ciclo · Separa adquisiciones y cambios de perímetro para estimar un crecimiento repetible.
+
+
+- **Tabla · Hitos corporativos** (`company_milestones`). Columnas · Fecha · Hito · Tipo · Impacto en el negocio · Fuente. Fundación, salida a bolsa, expansiones, adquisiciones y cambios estratégicos materiales.
 
 **2.3. Productos y servicios**
 
-- **Tabla: Productos y servicios** (`products_economics`). Columnas mínimas: Producto o servicio · Segmento · Cliente · Necesidad · Precio y condiciones · Monetización · Ingreso o contribución publicada · Fuente. Alcance: Ofertas materiales; no inventar ingresos por producto cuando no se desglosen.
+Supuesto · Volumen y precio · Proyecta unidades por producto y precio neto de descuentos y devoluciones.
+
+
+- **Tabla · Productos y servicios** (`products_economics`). Columnas · Producto o servicio · Segmento · Cliente · Necesidad · Precio y condiciones · Monetización · Ingreso o contribución publicada · Fuente. Ofertas materiales; no inventar ingresos por producto cuando no se desglosen.
 
 **2.4. Segmentos de actividad y distribución geográfica**
 
-- **Tabla: Ingresos y resultados por segmento** (`segment_mix`). Columnas mínimas: Ejercicio o trimestre · Segmento · Ingresos · Peso en ventas · Crecimiento · Margen o beneficio segmentario · Fuente. Alcance: Cinco ejercicios y ocho trimestres si existen; conciliación con el consolidado.
-- **Tabla: Ingresos por geografía** (`geography_mix`). Columnas mínimas: Ejercicio o trimestre · País o región · Ingresos · Peso en ventas · Crecimiento · Fuente. Alcance: Último desglose oficial y evolución comparable; separar geografía de segmento, sin doble conteo.
-- **Gráfica: Distribución de ingresos por segmentos y geografías** (`revenue_mix`). Formato: Barras apiladas o paneles de composición. Series y contenido: Ingresos y peso por segmento y geografía, en paneles separados; serie comparable.
+Supuesto · Mezcla · Pondera márgenes y crecimiento por el peso de cada área y su moneda.
+
+- Cálculos y contrastes · Cierre parcial por diferencia · Conciliación de ingresos residuales
+
+
+- **Tabla · Ingresos por geografía** (`geography_mix`). Columnas · Ejercicio o trimestre · País o región · Ingresos · Peso en ventas · Crecimiento · Fuente. Último desglose oficial y evolución comparable; separar geografía de segmento, sin doble conteo.
+
+- **Tabla · Ingresos y resultados por segmento** (`segment_mix`). Columnas · Ejercicio o trimestre · Segmento · Ingresos · Peso en ventas · Crecimiento · Margen o beneficio segmentario · Fuente. Cinco ejercicios y ocho trimestres si existen; conciliación con el consolidado.
+
+- **Gráfica · Distribución de ingresos por segmentos y geografías** (`revenue_mix`). Formato · Barras apiladas o paneles de composición. Series o dimensiones · Ventas por segmento · Peso por geografía. Ingresos y peso por segmento y geografía, en paneles separados; serie comparable.
 
 **2.5. Business Model Canvas**
 
-- **Tabla: Canvas documentado** (`canvas_evidence`). Columnas mínimas: Bloque Canvas · Contenido específico de la empresa · Evidencia · Implicación económica. Alcance: Nueve bloques del Canvas.
-- **Gráfica: Business Model Canvas — nueve bloques** (`business_canvas`). Formato: Lienzo de nueve bloques. Series y contenido: Socios, actividades, recursos, propuesta, clientes, relaciones, canales, ingresos y costes; hechos y referencias.
+Control · Coherencia · Contrasta que los recursos y costes permitan atender a los clientes proyectados.
+
+
+- **Tabla · Canvas documentado** (`canvas_evidence`). Columnas · Bloque Canvas · Contenido específico de la empresa · Evidencia · Implicación económica. Nueve bloques del Canvas.
+
+- **Gráfica · Business Model Canvas — nueve bloques** (`business_canvas`). Formato · Lienzo de nueve bloques. Series o dimensiones · Socios · Actividades · Recursos · Valor · Relaciones · Canales · Clientes · Costes · Ingresos. Socios, actividades, recursos, propuesta, clientes, relaciones, canales, ingresos y costes; hechos y referencias.
 
 **2.6. Canvas — Alianzas y socios clave**
 
+Riesgo · Dependencia · Simula sustitución del socio y revisa coste, tiempo y volumen expuestos.
+
+
 **2.7. Canvas — Segmentos de clientes**
+
+Supuesto · Clientes · Distingue cohortes y concentración para estimar altas, bajas e ingresos por cliente.
+
 
 **2.8. Canvas — Propuesta de valor**
 
+Supuesto · Precio neto · Exige evidencia de disposición a pagar antes de elevar precio o retención.
+
+
 **2.9. Canvas — Canales**
+
+Supuesto · Distribución · Resta comisiones y coste de captación por canal al margen de contribución.
+
 
 **2.10. Canvas — Relaciones con los clientes**
 
+Supuesto · Recurrencia · Usa renovaciones y bajas observadas para limitar los ingresos recurrentes.
+
+
 **2.11. Canvas — Fuentes de ingresos**
+
+Cálculo · Ventas · Suma las líneas de ingreso después de eliminar operaciones internas.
+
 
 **2.12. Canvas — Recursos clave**
 
+Supuesto · Capital · Estima capacidad, activos y licencias que hay que renovar para sostener ventas.
+
+
 **2.13. Canvas — Actividades clave**
+
+Supuesto · Productividad · Traduce actividad en personal, producción y gasto necesario por unidad.
+
 
 **2.14. Canvas — Estructura de costes**
 
+Cálculo · Costes · Separa fijos y variables para calcular el margen a cada escala.
+
+
 **2.15. Misión, visión y valores**
+
+Control · Ejecución · Contrasta la misión con decisiones de inversión. El discurso por sí solo no genera una prima.
+
 
 ### 3. Análisis externo (`competition`)
 
-Desarrollar las seis dimensiones antes de la matriz. Para cada una explicar con un ejemplo de la empresa qué hecho se observa, a quién afecta, por qué cambia una decisión de compra o de operación, cómo se transmite a ventas, costes, caja o riesgo y qué indicador obligaría a revisar el escenario. Enlazar la fuente y el epígrafe financiero. Diferenciar hechos, mecanismos hipotéticos y decisiones del modelo. Si falta evidencia, concretar el dato ausente y evitar cuantificarlo. La tabla y la figura resumen el análisis desarrollado.
 
 **3.1. PESTEL — entorno político**
 
+Riesgo · Política · Acota ventas afectadas por permisos, contratación pública o aranceles.
+
+
 **3.2. PESTEL — entorno económico**
+
+Supuesto · Ciclo y tipos · Estresa demanda, inflación y refinanciación con hipótesis compatibles.
+
 
 **3.3. PESTEL — entorno sociocultural**
 
+Supuesto · Penetración · Contrasta adopción y frecuencia por población y cohorte.
+
+
 **3.4. PESTEL — entorno tecnológico**
+
+Riesgo · Obsolescencia · Acorta la vida útil o eleva inversión de reposición si cambia la tecnología.
+
 
 **3.5. PESTEL — entorno ecológico**
 
+Supuesto · Inversión obligatoria · Cuantifica costes ambientales y adaptación cuando existen obligaciones concretas.
+
+
 **3.6. PESTEL — entorno legal**
 
-- **Tabla: Matriz de factores PESTEL** (`pestel_factors`). Columnas mínimas: Dimensión · Hecho o tendencia · Exposición · Impacto potencial · Horizonte · Variable afectada · Fuente. Alcance: Las seis dimensiones; separar hechos, escenarios y juicios.
-- **Gráfica: Matriz PESTEL — seis dimensiones y efectos materiales** (`pestel`). Formato: Matriz de seis dimensiones. Series y contenido: Factor, evidencia, exposición y consecuencia económica; sin scores artificiales.
+Riesgo · Regulación · Modela el impacto de una restricción o litigio una vez, en flujo o en pasivo.
+
+
+**3.6.1. Actualizaciones regulatorias materiales**
+
+
+- **Tabla · Matriz de factores PESTEL** (`pestel_factors`). Columnas · Dimensión · Hecho o tendencia · Exposición · Impacto potencial · Horizonte · Variable afectada · Fuente. Las seis dimensiones; separar hechos, escenarios y juicios.
+
+- **Gráfica · Matriz PESTEL — seis dimensiones y efectos materiales** (`pestel`). Formato · Matriz de seis dimensiones. Series o dimensiones · Política · Economía · Sociedad · Tecnología · Medio ambiente · Marco legal. Factor, evidencia, exposición y consecuencia económica; sin scores artificiales.
 
 **3.7. Tamaño de mercado: TAM, SAM y SOM**
 
-- **Tabla: Mercado total, accesible y obtenible** (`market_sizing`). Columnas mínimas: Mercado y geografía · Período · TAM · SAM · SOM o cuota actual · Unidad · Método y supuestos · Fuente. Alcance: Separar tamaño observado, estimación y capacidad de captura; SOM no se presupone.
+Control · Mercado alcanzable · Divide ventas proyectadas entre mercado accesible y comprueba la cuota exigida.
+
+- Cálculos y contrastes · Población × penetración × gasto · TAM, SAM y SOM sin sumar cohortes solapadas
+
+
+- **Tabla · Universo elegible y penetración** (`market_population`). Columnas · Área · Periodo · Cohorte · Método · Población objetivo · Subgrupo elegible. Declarar periodo, fuente y unidad comparable.
+
+- **Tabla · Conciliación de estimaciones de mercado** (`market_crosscheck`). Columnas · Comparación · Cifra reproducida · Naturaleza y cálculo. Declarar periodo, fuente y unidad comparable.
+
+- **Tabla · Mercado total, accesible y obtenible** (`market_sizing`). Columnas · Mercado y geografía · Período · TAM · SAM · SOM o cuota actual · Unidad · Método y supuestos · Fuente. Separar tamaño observado, estimación y capacidad de captura; SOM no se presupone.
 
 **3.8. Evolución y perspectivas del sector**
 
-- **Tabla: Historia y previsión sectorial** (`industry_history`). Columnas mínimas: Período · Mercado · Tamaño · Crecimiento · Concentración · Observado o estimado · Fuente. Alcance: Serie histórica y proyección sectorial verificable; rangos si procede.
+Supuesto · Crecimiento sectorial · Separa expansión del mercado de ganancia de cuota y normaliza el ciclo.
+
+
+- **Tabla · Historia y previsión sectorial** (`industry_history`). Columnas · Período · Mercado · Tamaño · Crecimiento · Concentración · Observado o estimado · Fuente. Serie histórica y proyección sectorial verificable; rangos si procede.
 
 **3.9. Porter — rivalidad entre competidores**
 
+Supuesto · Competencia · Comprueba cuánto descuento o promoción exige mantener el volumen.
+
+
+**3.9.1. Competencia y creación de valor**
+
+
 **3.10. Porter — poder de negociación de los clientes**
+
+Supuesto · Cliente · Ajusta precio y plazos de cobro ante concentración o presión negociadora.
+
 
 **3.11. Porter — amenaza de nuevos competidores**
 
+Supuesto · Duración · Reduce los años de rentabilidad extraordinaria si la entrada es barata.
+
+
 **3.12. Porter — amenaza de productos sustitutivos**
+
+Riesgo · Sustitución · Evalúa pérdida de unidades y precio frente a una alternativa viable.
+
 
 **3.13. Porter — poder de negociación de los proveedores**
 
-- **Tabla: Cinco fuerzas de Porter** (`porter_forces`). Columnas mínimas: Fuerza · Agentes o mecanismo · Evidencia · Intensidad cualitativa · Efecto sobre márgenes o crecimiento · Fuente. Alcance: Cinco fuerzas; justificar intensidad sin asignar puntuación arbitraria.
-- **Gráfica: Diagrama de las cinco fuerzas de Porter** (`porter`). Formato: Diagrama de cinco fuerzas. Series y contenido: Rivalidad, clientes, entrantes, sustitutos y proveedores con intensidad cualitativa justificada.
+Supuesto · Compras · Traslada costes de insumos y días de pago al margen y al circulante.
+
+
+- **Tabla · Cinco fuerzas de Porter** (`porter_forces`). Columnas · Fuerza · Agentes o mecanismo · Evidencia · Intensidad cualitativa · Efecto sobre márgenes o crecimiento · Fuente. Cinco fuerzas; justificar intensidad sin asignar puntuación arbitraria.
+
+- **Gráfica · Diagrama de las cinco fuerzas de Porter** (`porter`). Formato · Diagrama de cinco fuerzas. Series o dimensiones · Rivalidad · Poder de clientes · Poder de proveedores · Sustitutos · Entrantes. Rivalidad, clientes, entrantes, sustitutos y proveedores con intensidad cualitativa justificada.
 
 **3.14. Análisis individualizado de competidores**
 
-- **Tabla: Comparativa de competidores** (`peer_comparison`). Columnas mínimas: Empresa o ticker · Mercado y segmento · Productos y canales · Precio comparable · Ingresos · Crecimiento · Margen EBIT · FCF · ROIC · EV y múltiplos · Período · Fuente. Alcance: Emisor y todos los rivales materiales, pares financieros diferenciados de competidores comerciales; comparabilidad explícita.
+Control · Comparables · Iguala contabilidad, geografía y crecimiento antes de contrastar márgenes o múltiplos.
+
+
+- **Tabla · Acceso a mercados y financiación** (`market_access`). Columnas · Mercado · Rivales y sustitutos · Acceso y financiación · Transmisión económica. Declarar periodo, fuente y unidad comparable.
+
+**3.14.1. Posición en la cadena de valor**
+
+
+- **Tabla · Presión competitiva por alternativa** (`value_chain`). Columnas · Ámbito · Rival o sustituto · Mecanismo de presión · Prueba de ventaja. Declarar periodo, fuente y unidad comparable.
+
+- **Tabla · Comparativa de competidores** (`peer_comparison`). Columnas · Empresa o ticker · Mercado y segmento · Productos y canales · Precio comparable · Ingresos · Crecimiento · Margen EBIT · FCF · ROIC · EV y múltiplos · Período · Fuente. Emisor y todos los rivales materiales, pares financieros diferenciados de competidores comerciales; comparabilidad explícita.
 
 **3.15. Cuotas de mercado y posicionamiento competitivo**
 
-- **Tabla: Cuotas y posicionamiento** (`market_share`). Columnas mínimas: Empresa · Mercado delimitado · Período · Cuota o posición documentada · Variación · Unidad · Fuente. Alcance: Denominador común; N/D cuando no haya cuota verificable.
-- **Gráfica: Cuotas de mercado y comparativa de competidores** (`competitive_position`). Formato: Barras comparativas. Series y contenido: Cuotas en el mismo mercado y período; si faltan, posición documentada no cuantificada.
+Control · Cuota · Contrasta la cuota implícita con capacidad e historial de los rivales.
+
+- Cálculos y contrastes · Cuota de muestra y límites de extrapolación
+
+
+- **Tabla · Posición en una muestra comparable** (`market_sample`). Columnas · Año · Ventas del emisor en la muestra · Ventas del comparable · Clientes del emisor · Clientes del comparable. Declarar periodo, fuente y unidad comparable.
+
+**3.15.1. Límites de comparabilidad**
+
+
+- **Tabla · Cuotas y posicionamiento** (`market_share`). Columnas · Empresa · Mercado delimitado · Período · Cuota o posición documentada · Variación · Unidad · Fuente. Denominador común; N/D cuando no haya cuota verificable.
+
+- **Gráfica · Cuotas de mercado y comparativa de competidores** (`competitive_position`). Formato · Barras comparativas. Series o dimensiones · Emisor · Pares de mercado · Cuota o posición. Cuotas en el mismo mercado y período; si faltan, posición documentada no cuantificada.
 
 ### 4. Análisis interno (`internal`)
 
+
 **4.1. Capacidades comerciales**
 
-- **Tabla: Capacidad comercial y economía unitaria** (`commercial_kpis`). Columnas mínimas: Período · Segmento · Clientes o usuarios · Retención o churn · ARPU o ticket · CAC · LTV · Canal · Fuente. Alcance: KPIs publicados o calculables según sector; separar CAC/LTV de proxies.
+Supuesto · Captación · Relaciona gasto comercial con altas netas y tiempo de recuperación.
+
+- Cálculos y contrastes · Retención, coste de adquisición e ingreso por unidad compatible
+
+
+- **Tabla · Métricas comerciales en ventanas equivalentes** (`unit_compare`). Columnas · Magnitud · Periodo comparable · Periodo actual. Declarar periodo, fuente y unidad comparable.
+
+**4.1.1. Límites de las métricas por unidad**
+
+
+- **Tabla · Capacidad comercial y economía unitaria** (`commercial_kpis`). Columnas · Período · Segmento · Clientes o usuarios · Retención o churn · ARPU o ticket · CAC · LTV · Canal · Fuente. KPIs publicados o calculables según sector; separar CAC/LTV de proxies.
 
 **4.2. Capacidades técnicas y productivas**
 
-- **Tabla: Capacidades técnicas y productivas** (`productive_capacity`). Columnas mínimas: Activo o proceso · Capacidad · Utilización · Coste unitario · Dependencia o cuello de botella · Período · Fuente. Alcance: Instalaciones, tecnología, escala y calidad materialmente relevantes.
+Control · Capacidad · Compara demanda con capacidad instalada y plazo de ampliación.
+
+
+- **Tabla · Capacidades técnicas y productivas** (`productive_capacity`). Columnas · Activo o proceso · Capacidad · Utilización · Coste unitario · Dependencia o cuello de botella · Período · Fuente. Instalaciones, tecnología, escala y calidad materialmente relevantes.
 
 **4.3. Capacidad de innovación e I+D**
 
-- **Tabla: Innovación e I+D** (`innovation_investment`). Columnas mínimas: Período · Gasto I+D · I+D sobre ventas · Proyecto o producto · Hito · Resultado o monetización · Fuente. Alcance: Serie anual y proyectos materiales; no confundir anuncios con ejecución.
+Supuesto · Innovación · Vincula inversión en desarrollo a hitos, probabilidad y ventas incrementales.
+
+
+- **Tabla · Innovación e I+D** (`innovation_investment`). Columnas · Período · Gasto I+D · I+D sobre ventas · Proyecto o producto · Hito · Resultado o monetización · Fuente. Serie anual y proyectos materiales; no confundir anuncios con ejecución.
 
 **4.4. Recursos humanos y organizativos**
 
-- **Tabla: Recursos humanos y organizativos** (`human_capital`). Columnas mínimas: Período · Plantilla · Función o geografía · Rotación publicada · Productividad · Dependencia crítica · Fuente. Alcance: Datos disponibles y riesgos de organización; métricas sectoriales equivalentes.
+Supuesto · Personal · Presupuesta salarios y remuneración en acciones sin duplicar la dilución.
+
+
+- **Tabla · Recursos humanos y organizativos** (`human_capital`). Columnas · Período · Plantilla · Función o geografía · Rotación publicada · Productividad · Dependencia crítica · Fuente. Datos disponibles y riesgos de organización; métricas sectoriales equivalentes.
 
 **4.5. Ventajas competitivas (MOAT)**
 
-- **Tabla: MOAT: evidencia, resistencia y comparación** (`moat_evidence`). Columnas mínimas: Mecanismo de ventaja · Evidencia y KPI · Emisor · Competidor de referencia · Diferencial observable · Durabilidad y erosión · Prueba de invalidación · Fuente. Alcance: Marca, costes, escala, intangibles, red, costes de cambio, barreras regulatorias y distribución según aplicabilidad. Separar ausencia de evidencia de ausencia de moat.
-- **Gráfica: Mapa comparativo de ventajas competitivas (MOAT)** (`moat_map`). Formato: Matriz cualitativa comparada. Series y contenido: Mecanismos de moat del emisor y competidores con evidencia, límites y señales de erosión; sin ratings inventados.
+Supuesto · Ventaja duradera · Retención, costes de cambio y retorno incremental determinan cuánto dura la ventaja.
+
+
+**4.5.1. Prueba de durabilidad de la ventaja**
+
+
+- **Tabla · MOAT: evidencia, resistencia y comparación** (`moat_evidence`). Columnas · Mecanismo de ventaja · Evidencia y KPI · Emisor · Competidor de referencia · Diferencial observable · Durabilidad y erosión · Prueba de invalidación · Fuente. Marca, costes, escala, intangibles, red, costes de cambio, barreras regulatorias y distribución según aplicabilidad. Separar ausencia de evidencia de ausencia de moat.
+
+- **Gráfica · Mapa comparativo de ventajas competitivas (MOAT)** (`moat_map`). Formato · Matriz cualitativa comparada. Series o dimensiones · Mecanismo · Duración · Comparables · Erosión. Mecanismos de moat del emisor y competidores con evidencia, límites y señales de erosión; sin ratings inventados.
 
 **4.6. Escalabilidad y poder de fijación de precios**
 
-- **Tabla: Escala y poder de fijación de precios** (`pricing_power`). Columnas mínimas: Período · Producto o segmento · Precio o mix · Volumen · Margen o coste unitario · Retención · Evidencia de elasticidad · Fuente. Alcance: Comparaciones homogéneas; no inferir causalidad de una sola correlación.
+Supuesto · Margen operativo · Compara el beneficio incremental con las ventas adicionales y la reacción a subidas de precio.
+
+
+- **Tabla · Escala y poder de fijación de precios** (`pricing_power`). Columnas · Período · Producto o segmento · Precio o mix · Volumen · Margen o coste unitario · Retención · Evidencia de elasticidad · Fuente. Comparaciones homogéneas; no inferir causalidad de una sola correlación.
 
 **4.7. Análisis VRIO**
 
-- **Tabla: Recursos y capacidades VRIO** (`vrio_resources`). Columnas mínimas: Recurso · Valioso · Raro · Difícil de imitar · Organización para explotarlo · Conclusión · Evidencia. Alcance: Una fila por recurso material, juicio cualitativo sustentado.
-- **Gráfica: Matriz VRIO de recursos y capacidades** (`vrio`). Formato: Matriz cualitativa. Series y contenido: Recursos frente a V/R/I/O con conclusión y evidencia.
+Control · Persistencia · Comprueba que los recursos difíciles de imitar están organizados para generar caja.
+
+
+- **Tabla · Recursos y capacidades VRIO** (`vrio_resources`). Columnas · Recurso · Valioso · Raro · Difícil de imitar · Organización para explotarlo · Conclusión · Evidencia. Una fila por recurso material, juicio cualitativo sustentado.
+
+- **Gráfica · Matriz VRIO de recursos y capacidades** (`vrio`). Formato · Matriz cualitativa. Series o dimensiones · Valor · Rareza · Imitabilidad · Organización. Recursos frente a V/R/I/O con conclusión y evidencia.
 
 ### 5. Análisis económico-financiero (`financial`)
 
+
 **5.1. Diagrama Sankey de la cuenta de resultados**
 
-- **Tabla: Conciliación de la cuenta de resultados** (`income_bridge`). Columnas mínimas: Partida · Importe · Signo · Porcentaje de ingresos · Período · Moneda · Fuente. Alcance: Último ejercicio y/o TTM homogéneo; cada flujo del Sankey conciliado con estados oficiales.
-- **Gráfica: Diagrama Sankey de la cuenta de resultados** (`income_sankey`). Formato: Sankey financiero. Series y contenido: Ingresos → coste de ventas → beneficio bruto → gastos operativos → EBIT → resultado financiero e impuestos → beneficio neto; mismo período, signos y conciliación.
+Control · Conciliación · Reconcilia ventas, costes y beneficio con la cuenta publicada antes de normalizar.
+
+- Cálculos y contrastes · Peso sobre ventas y gastos · Remuneración, costes residuales y puente firmado de EBIT a neto
+
+
+- **Tabla · Conciliación de la cuenta de resultados** (`income_bridge`). Columnas · Partida · Importe · Signo · Porcentaje de ingresos · Período · Moneda · Fuente. Último ejercicio y/o TTM homogéneo; cada flujo del Sankey conciliado con estados oficiales.
+
+- **Gráfica · Diagrama Sankey de la cuenta de resultados** (`income_sankey`). Formato · Sankey financiero. Series o dimensiones · Ingresos por origen · Coste de ventas · Bruto · Gastos por función · EBIT · Resultado. Ingresos → coste de ventas → beneficio bruto → gastos operativos → EBIT → resultado financiero e impuestos → beneficio neto; mismo período, signos y conciliación.
+
+- **Tabla · Comparación de la cuenta anual y el último periodo** (`income_compare`). Columnas · Partida · Importe anual · Peso anual en ventas · Importe intermedio · Peso intermedio en ventas. Declarar periodo, fuente y unidad comparable.
+
+- **Gráfica · Cuenta de resultados del último ejercicio completo** (`income_sankey_annual`). Formato · Sankey financiero anual. Series o dimensiones · Ingresos · Costes · Gastos · Resultado operativo · Resultado neto anual. Indicar unidad, periodo, alcance y fuente.
+
+- **Tabla · Gastos por naturaleza** (`expenses_nature`). Columnas · Partida · Importe anual · Peso anual en gastos · Importe intermedio · Peso intermedio en gastos. Declarar periodo, fuente y unidad comparable.
+
+- **Tabla · Remuneración y pagos en acciones por función** (`payroll_function`). Columnas · Función · Retribución anual · SBC anual · Retribución intermedia · SBC intermedia. Declarar periodo, fuente y unidad comparable.
+
+- **Gráfica · Gastos operativos por naturaleza y periodo** (`income_sankey_nature`). Formato · Desglose comparado. Series o dimensiones · Remuneración · Marketing · Otros gastos · Periodo anual e intermedio. Indicar unidad, periodo, alcance y fuente.
+
+- **Tabla · Factores del coste de ventas** (`cost_drivers`). Columnas · Componente · Variación anual · Variación intermedia · Importe absoluto. Declarar periodo, fuente y unidad comparable.
+
+- **Gráfica · Del EBIT al resultado neto** (`income_sankey_nonop`). Formato · Puente con signos. Series o dimensiones · EBIT · Resultado financiero · Impuestos · Resultado neto. Indicar unidad, periodo, alcance y fuente.
 
 **5.2. Evolución histórica de ingresos y beneficios**
 
-- **Tabla: Cuenta de resultados histórica** (`income_history`). Columnas mínimas: Período · Ingresos · Crecimiento interanual · Coste de ventas · Beneficio bruto · EBITDA · D&A · EBIT · Resultado financiero · Impuestos · Beneficio neto · Fuente. Alcance: Cinco a diez ejercicios según disponibilidad y ocho trimestres; reportado frente a ajustado separado.
-- **Gráfica: Evolución de ingresos y crecimiento interanual** (`revenue_growth`). Formato: Barras y línea en paneles. Series y contenido: Ventas nominales y crecimiento interanual, cinco a diez ejercicios y últimos trimestres disponibles.
+Supuesto · Año de partida · Elimina picos de ciclo y separa ajustes extraordinarios realmente no recurrentes.
+
+- Cálculos y contrastes · EBITDA operativo, estacionalidad y LTM
+
+
+- **Tabla · Cuenta de resultados histórica** (`income_history`). Columnas · Período · Ingresos · Crecimiento interanual · Coste de ventas · Beneficio bruto · EBITDA · D&A · EBIT · Resultado financiero · Impuestos · Beneficio neto · Fuente. Cinco a diez ejercicios según disponibilidad y ocho trimestres; reportado frente a ajustado separado.
+
+- **Gráfica · Evolución de ingresos y crecimiento interanual** (`revenue_growth`). Formato · Barras y línea en paneles. Series o dimensiones · Ventas anuales · Variación anual · Ventas intermedias · Variación interanual. Ventas nominales y crecimiento interanual, cinco a diez ejercicios y últimos trimestres disponibles.
 
 **5.3. Estructura de costes y márgenes**
 
-- **Tabla: Costes y márgenes históricos** (`margin_cost_history`). Columnas mínimas: Período · Margen bruto · Margen EBITDA · Margen EBIT · Margen neto · I+D · Ventas y marketing · G&A · Otros costes · Fuente. Alcance: Costes absolutos y sobre ventas; explicar variaciones y reclasificaciones.
-- **Gráfica: Evolución de beneficios y márgenes bruto, EBITDA, EBIT y neto** (`profit_margins`). Formato: Líneas y barras. Series y contenido: Beneficios absolutos y márgenes bruto, EBITDA, EBIT y neto; evitar doble eje confuso.
+Cálculo · EBIT · Aplica el margen operativo a ventas y comprueba los gastos que lo explican.
+
+- Cálculos y contrastes · Efectos temporales, mezcla y margen normalizado
+
+
+**5.3.1. Calidad del resultado y recuperación necesaria**
+
+
+- **Gráfica · Evolución histórica de márgenes** (`margin_history`). Formato · Líneas temporales. Series o dimensiones · Márgenes históricos comparables · Cambio de régimen. Indicar unidad, periodo, alcance y fuente.
+
+- **Tabla · Puente de beneficio bruto comparable** (`gross_bridge`). Columnas · Componente del puente entre periodos · Variación monetaria. Declarar periodo, fuente y unidad comparable.
+
+**5.3.2. Efectos del calendario y normalización**
+
+
+- **Tabla · Deterioro del margen bruto por ventana** (`gross_evidence`). Columnas · Ventana · Anterior · Actual · Caída · Temporal · Resto. Mostrar ajustes observados, efectos condicionales y magnitud sin identificar. No sumar periodos solapados.
+
+- **Gráfica · Puente del margen bruto al operativo central** (`margin_bridge`). Formato · Barras por función. Series o dimensiones · Bruto · Costes comerciales · Prestación · Tecnología · Administración · EBIT. Indicar unidad, periodo, alcance y fuente.
+
+- **Tabla · Costes y márgenes históricos** (`margin_cost_history`). Columnas · Período · Margen bruto · Margen EBITDA · Margen EBIT · Margen neto · I+D · Ventas y marketing · G&A · Otros costes · Fuente. Costes absolutos y sobre ventas; explicar variaciones y reclasificaciones.
+
+- **Gráfica · Evolución de beneficios y márgenes bruto, EBITDA, EBIT y neto** (`profit_margins`). Formato · Líneas y barras. Series o dimensiones · Bruto · EBITDA · EBIT · Neto · Márgenes sobre ventas. Beneficios absolutos y márgenes bruto, EBITDA, EBIT y neto; evitar doble eje confuso.
 
 **5.4. Generación de flujo de caja libre**
 
-- **Tabla: Flujos de caja y conciliación FCF** (`cash_flow_history`). Columnas mínimas: Período · CFO · CapEx total · CapEx mantenimiento · CapEx crecimiento · FCF de caja · FCF normalizado · FCFF · SBC · Ajustes · Fuente. Alcance: Separar definiciones y conciliarlas; no estimar mantenimiento como hecho.
-- **Gráfica: Flujo operativo, CapEx, FCF de caja y FCF normalizado** (`cash_conversion`). Formato: Barras agrupadas y puente. Series y contenido: CFO, CapEx total/mantenimiento/crecimiento, FCF de caja, FCF normalizado y FCFF.
+Cálculo · Caja · Concilia caja operativa menos inversión total, flujo de mantenimiento y flujo económico.
+
+- Cálculos y contrastes · CFO − inversión total · FCF equivalente, normalizado y económico
+
+
+- **Tabla · Conversión a efectivo en periodos comparables** (`cash_compare`). Columnas · Magnitud · Acumulado anterior · Acumulado actual. Declarar periodo, fuente y unidad comparable.
+
+- **Tabla · Flujos de caja y conciliación FCF** (`cash_flow_history`). Columnas · Período · CFO · CapEx total · CapEx mantenimiento · CapEx crecimiento · FCF de caja · FCF normalizado · FCFF · SBC · Ajustes · Fuente. Separar definiciones y conciliarlas; no estimar mantenimiento como hecho.
+
+- **Gráfica · Flujo operativo, CapEx, FCF de caja y FCF normalizado** (`cash_conversion`). Formato · Barras agrupadas y puente. Series o dimensiones · CFO · CapEx · FCF de caja · FCF normalizado. CFO, CapEx total/mantenimiento/crecimiento, FCF de caja, FCF normalizado y FCFF.
+
+**5.4.1. Conciliación de flujo equivalente y efectivo**
+
+
+- **Tabla · Flujo equivalente y efectivo por acción** (`equivalent_cash`). Columnas · Cierre · CFO equivalente · FCF equivalente · FCF efectivo · FCF equivalente por acción. Declarar periodo, fuente y unidad comparable.
 
 **5.5. Balance y endeudamiento**
 
-- **Tabla: Balance y endeudamiento histórico** (`balance_history`). Columnas mínimas: Período · Activos · Caja e inversiones líquidas · Deuda financiera · Arrendamientos · Deuda neta · Patrimonio · Deuda neta sobre EBITDA · Fuente. Alcance: Último balance y serie histórica; definición de deuda coherente con EV.
-- **Tabla: Calendario de deuda y compromisos** (`debt_schedule`). Columnas mínimas: Instrumento · Principal · Moneda · Tipo de interés · Vencimiento · Garantías o covenants · Conversión o dilución · Fuente. Alcance: Todos los vencimientos y obligaciones materiales; liquidez y límites de refinanciación.
-- **Gráfica: Caja, deuda neta, deuda neta/EBITDA y vencimientos** (`leverage`). Formato: Barras y líneas en paneles. Series y contenido: Caja, deuda, deuda neta, deuda neta/EBITDA y vencimientos por año.
+Cálculo · Deuda neta · Resta deuda y obligaciones y añade solo caja disponible para el accionista.
+
+
+**5.5.1. Compromisos, arrendamientos y divisas**
+
+
+- **Tabla · Balance y endeudamiento histórico** (`balance_history`). Columnas · Período · Activos · Caja e inversiones líquidas · Deuda financiera · Arrendamientos · Deuda neta · Patrimonio · Deuda neta sobre EBITDA · Fuente. Último balance y serie histórica; definición de deuda coherente con EV.
+
+- **Tabla · Calendario de deuda y compromisos** (`debt_schedule`). Columnas · Instrumento · Principal · Moneda · Tipo de interés · Vencimiento · Garantías o covenants · Conversión o dilución · Fuente. Todos los vencimientos y obligaciones materiales; liquidez y límites de refinanciación.
+
+- **Gráfica · Caja, deuda neta, deuda neta/EBITDA y vencimientos** (`leverage`). Formato · Barras y líneas en paneles. Series o dimensiones · Caja · Deuda · Deuda neta · Deuda neta sobre EBITDA · Vencimientos. Caja, deuda, deuda neta, deuda neta/EBITDA y vencimientos por año.
 
 **5.6. ROIC y tasa de reinversión**
 
-- **Tabla: Rentabilidad del capital y reinversión** (`roic_history`). Columnas mínimas: Período · NOPAT · Capital invertido medio · ROIC · Reinversión · Tasa de reinversión · ROIC incremental · Definición y ajustes · Fuente. Alcance: Series homogéneas; distinguir ROIC histórico de retorno incremental supuesto.
-- **Gráfica: ROIC y tasa de reinversión** (`roic_reinvestment`). Formato: Líneas en paneles. Series y contenido: ROIC, tasa de reinversión y ROIC incremental cuando sea calculable.
+Cálculo · Reinversión · Contrasta crecimiento con retorno incremental y el capital adicional que requiere.
+
+- Cálculos y contrastes · NOPAT / capital medio · Reinversión y retorno incremental con y sin obligaciones
+
+
+- **Tabla · ROIC antes y después de obligaciones de adquisición** (`capital_adjustment`). Columnas · Periodo · NOPAT · ROIC inicial · ROIC con compromisos. Declarar periodo, fuente y unidad comparable.
+
+- **Tabla · Rentabilidad del capital y reinversión** (`roic_history`). Columnas · Período · NOPAT · Capital invertido medio · ROIC · Reinversión · Tasa de reinversión · ROIC incremental · Definición y ajustes · Fuente. Series homogéneas; distinguir ROIC histórico de retorno incremental supuesto.
+
+- **Gráfica · ROIC y tasa de reinversión** (`roic_reinvestment`). Formato · Líneas en paneles. Series o dimensiones · ROIC · Reinversión · Tasa de reinversión. ROIC, tasa de reinversión y ROIC incremental cuando sea calculable.
 
 **5.7. Capital circulante**
 
-- **Tabla: Capital circulante y conversión** (`working_capital`). Columnas mínimas: Período · Clientes · Inventarios · Proveedores · Otros saldos operativos · Capital circulante · Variación · DSO · DIO · DPO · Fuente. Alcance: Separar efectivo operativo de pasivos financieros; métricas equivalentes por sector.
+Cálculo · Circulante · Resta el aumento de inventario y cobros pendientes netos de financiación operativa.
+
+- Cálculos y contrastes · Circulante operativo y variación
+
+
+- **Tabla · Capital circulante y conversión** (`working_capital`). Columnas · Período · Clientes · Inventarios · Proveedores · Otros saldos operativos · Capital circulante · Variación · DSO · DIO · DPO · Fuente. Separar efectivo operativo de pasivos financieros; métricas equivalentes por sector.
 
 **5.8. Dilución y evolución del beneficio por acción**
 
-- **Tabla: Acciones, BPA y FCF por acción** (`per_share_history`). Columnas mínimas: Período · Acciones básicas · Acciones diluidas · Acciones al cierre · SBC · Emisiones · Recompras · BPA diluido · FCF por acción · Fuente. Alcance: Conciliar acciones de fin de período con medias ponderadas; splits y derechos de conversión.
-- **Gráfica: Evolución del BPA y FCF por acción** (`per_share`). Formato: Líneas. Series y contenido: BPA diluido y FCF por acción, histórico comparable y ajustado por splits.
-- **Gráfica: Evolución de acciones diluidas, SBC y recompras** (`dilution`). Formato: Barras y línea. Series y contenido: SBC, emisiones, recompras y evolución del número de acciones, en paneles separados.
+Cálculo · Acciones · Incluye emisiones, conversión y recompras financiadas. Divide por las acciones de salida.
+
+- Cálculos y contrastes · FCF por acción antes y después de SBC
+
+
+**5.8.1. Ejecución financiera por acción y remuneración en acciones**
+
+
+- **Tabla · Flujo por acción antes y después de remuneración en acciones** (`cash_per_share`). Columnas · Periodo · CFO · CapEx total · FCF · SBC · Acciones medias equivalentes · FCF por acción · Flujo neto de SBC por acción. Declarar periodo, fuente y unidad comparable.
+
+- **Tabla · Acciones, BPA y FCF por acción** (`per_share_history`). Columnas · Período · Acciones básicas · Acciones diluidas · Acciones al cierre · SBC · Emisiones · Recompras · BPA diluido · FCF por acción · Fuente. Conciliar acciones de fin de período con medias ponderadas; splits y derechos de conversión.
+
+- **Gráfica · Evolución de acciones diluidas, SBC y recompras** (`dilution`). Formato · Barras y línea. Series o dimensiones · Acciones medias · Acciones al cierre · SBC · Recompras. SBC, emisiones, recompras y evolución del número de acciones, en paneles separados.
+
+- **Gráfica · Evolución del BPA y FCF por acción** (`per_share`). Formato · Líneas. Series o dimensiones · BPA · FCF por acción. BPA diluido y FCF por acción, histórico comparable y ajustado por splits.
 
 **5.9. Banderas rojas contables**
 
-- **Tabla: Banderas rojas contables** (`accounting_flags`). Columnas mínimas: Hallazgo · Período · Importe o métrica · Conciliación · Materialidad · Explicación alternativa · Fuente · Estado. Alcance: Devengos, ajustes no GAAP, SBC, partes relacionadas, auditor, capitalización y demás señales materiales.
+Riesgo · Calidad contable · Investiga ajustes repetidos, deterioros y brechas entre beneficios y caja antes de aceptar el caso.
+
+
+- **Tabla · Banderas rojas contables** (`accounting_flags`). Columnas · Hallazgo · Período · Importe o métrica · Conciliación · Materialidad · Explicación alternativa · Fuente · Estado. Devengos, ajustes no GAAP, SBC, partes relacionadas, auditor, capitalización y demás señales materiales.
 
 ### 6. Equipo directivo y gobierno corporativo (`management`)
 
+
 **6.1. Análisis individual de los principales directivos**
 
-- **Tabla: Equipo directivo de la empresa** (`management_individual`). Columnas mínimas: Directivo · Cargo · Fecha de nombramiento · Antigüedad · Trayectoria y empresas anteriores · Experiencia sectorial · Responsabilidades · Hitos y resultados verificables · Riesgos o incidencias acreditadas · Fuente y fecha. Alcance: Una fila por CEO, CFO, COO, CTO y restantes cargos materiales; fundador, presidente o consejeros clave cuando proceda.
+Control · Responsabilidad · Relaciona cada decisión clave con el historial verificable del responsable.
+
+
+- **Tabla · Composición e independencia del consejo** (`board_composition`). Columnas · Consejero · Desde · Independencia al documento · Comité/función · Experiencia · Prueba. Declarar periodo, fuente y unidad comparable.
+
+**6.1.1. Dirección e incentivos**
+
+
+**6.1.2. Capacidades y pruebas pendientes**
+
+
+- **Tabla · Capacidad directiva y prueba pendiente** (`management_evidence`). Columnas · Responsable · Hecho documentado · Evaluación y criterio para contrastarla. Declarar periodo, fuente y unidad comparable.
+
+- **Tabla · Equipo directivo de la empresa** (`management_individual`). Columnas · Directivo · Cargo · Fecha de nombramiento · Antigüedad · Trayectoria y empresas anteriores · Experiencia sectorial · Responsabilidades · Hitos y resultados verificables · Riesgos o incidencias acreditadas · Fuente y fecha. Una fila por CEO, CFO, COO, CTO y restantes cargos materiales; fundador, presidente o consejeros clave cuando proceda.
 
 **6.2. Comparación de equipos directivos con competidores**
 
-- **Tabla: Comparación de equipos directivos de competidores** (`management_peers`). Columnas mínimas: Empresa · Directivo · Cargo equivalente · Fecha de nombramiento y antigüedad · Experiencia sectorial y trayectoria · Resultados durante su mandato · Incentivos y propiedad divulgados · Fortalezas y riesgos comparables · Fuente y fecha. Alcance: Emisor y todos los competidores materiales de 3.14; una fila por directivo/función equivalente. Distinguir N/D y cargos no equivalentes; no inventar retribución privada ni ratings.
+Control · Gestión relativa · Compara retornos y gasto por unidad con rivales en el mismo ciclo.
+
+
+- **Tabla · Comparación de equipos directivos de competidores** (`management_peers`). Columnas · Empresa · Directivo · Cargo equivalente · Fecha de nombramiento y antigüedad · Experiencia sectorial y trayectoria · Resultados durante su mandato · Incentivos y propiedad divulgados · Fortalezas y riesgos comparables · Fuente y fecha. Emisor y todos los competidores materiales de 3.14; una fila por directivo/función equivalente. Distinguir N/D y cargos no equivalentes; no inventar retribución privada ni ratings.
 
 **6.3. Trayectoria profesional y reputación**
 
-- **Tabla: Trayectoria y ejecución directiva** (`executive_track_record`). Columnas mínimas: Directivo · Empresa o mandato · Período · Decisión o hito · Resultado verificable · Contexto y atribución · Fuente. Alcance: Logros, fallos y cambios de rol materiales; no atribuir resultados de empresa sin evidencia.
+Riesgo · Credibilidad · Reduce el peso de objetivos sin respaldo y documenta incidentes de gobierno.
+
+
+**6.3.1. Resultados en mandatos previos**
+
+
+- **Tabla · Antecedentes de las organizaciones dirigidas** (`prior_mandates`). Columnas · Responsable · Organización · Mandato · Evento · Resultado documentado · Prueba en el emisor. Declarar periodo, fuente y unidad comparable.
+
+**6.3.2. Evidencia adversa de ejecución**
+
+
+- **Tabla · Trayectoria y ejecución directiva** (`executive_track_record`). Columnas · Directivo · Empresa o mandato · Período · Decisión o hito · Resultado verificable · Contexto y atribución · Fuente. Logros, fallos y cambios de rol materiales; no atribuir resultados de empresa sin evidencia.
 
 **6.4. Remuneración e incentivos**
 
-- **Tabla: Remuneración e incentivos** (`executive_pay`). Columnas mínimas: Empresa · Directivo · Ejercicio · Salario · Bonus · Equity y opciones · Retribución total · KPIs y condiciones · Vesting · Fuente. Alcance: Emisor y pares cuando se divulgue; misma moneda y convención o señalar diferencias.
+Supuesto · Incentivos · Incluye el coste del plan retributivo y contrasta sus metas con creación de valor por acción.
+
+
+**6.4.1. Conflictos y operaciones vinculadas**
+
+
+**6.4.2. Exposición económica de los directivos**
+
+
+- **Tabla · Retribución y derechos de participación** (`pay_exposure`). Columnas · Ejecutivo · Salario divisa de valoración · Acciones/opciones concedidas divisa de valoración · Remuneración total divisa de valoración · Acciones existentes atribuidas · Derechos adquiribles · Participación económica existente. Declarar periodo, fuente y unidad comparable.
+
+- **Tabla · Remuneración e incentivos** (`executive_pay`). Columnas · Empresa · Directivo · Ejercicio · Salario · Bonus · Equity y opciones · Retribución total · KPIs y condiciones · Vesting · Fuente. Emisor y pares cuando se divulgue; misma moneda y convención o señalar diferencias.
 
 **6.5. Skin in the game y estructura accionarial**
 
-- **Tabla: Propiedad, voto y gobierno** (`ownership_governance`). Columnas mínimas: Titular · Cargo o tipo de accionista · Acciones económicas · Porcentaje económico · Derechos de voto · Opciones o instrumentos · Fecha · Fuente. Alcance: Insiders, titulares relevantes y clases de acción; distinguir beneficiario y poder de voto.
+Riesgo · Gobierno · Evalúa control, vinculadas y derechos minoritarios antes de aceptar una posición.
+
+- Cálculos y contrastes · Valor económico / remuneración y diferencia frente a voto
+
+
+**6.5.1. Incentivos y control**
+
+
+**6.5.2. Contrapesos y sucesión**
+
+
+- **Tabla · Propiedad, voto y gobierno** (`ownership_governance`). Columnas · Titular · Cargo o tipo de accionista · Acciones económicas · Porcentaje económico · Derechos de voto · Opciones o instrumentos · Fecha · Fuente. Insiders, titulares relevantes y clases de acción; distinguir beneficiario y poder de voto.
+
+**6.5.3. Participación frente a retribución**
+
+
+- **Tabla · Valor de la participación sobre remuneración** (`stake_pay`). Columnas · Ejecutivo · Acciones emitidas atribuidas · Derechos excluidos · Valor atribuido · Remuneración anual · Valor sobre remuneración. Declarar periodo, fuente y unidad comparable.
 
 **6.6. Cumplimiento histórico de objetivos y guidance**
 
-- **Tabla: Guidance frente a ejecución** (`guidance_record`). Columnas mínimas: Fecha del anuncio · Ejercicio objetivo · Métrica · Guía inicial · Revisiones · Resultado · Desviación · Fuente. Alcance: Al menos cinco ejercicios cuando haya guidance; mismo denominador GAAP/no GAAP.
-- **Gráfica: Guidance de la dirección frente a resultados realizados** (`guidance_actual`). Formato: Barras comparativas o puntos con rangos. Series y contenido: Guía inicial/revisada frente a resultado, por ejercicio y métrica.
+Control · Fiabilidad · Distingue precisión anual, sesgo y planes plurianuales. Cada conclusión modifica o mantiene una hipótesis explícita de 9.1. Contrasta el precio con y sin esa información y explica el efecto en cada magnitud.
+
+- Cálculos y contrastes · Desviación frente a mínimo, centro y máximo por objetivo
+
+
+- **Tabla · Cronología de previsiones y alcance** (`guidance_timeline`). Columnas · Fecha · Ventas · Métrica de beneficio · Margen implícito · Alcance. Declarar periodo, fuente y unidad comparable.
+
+**6.6.1. Cronología y evaluación de previsiones**
+
+
+- **Tabla · Desviación frente al punto medio** (`guidance_midpoints`). Columnas · Ejercicio · Guía anual de referencia y fecha, importe · Punto medio, importe · Realizado, importe · Realizado menos punto medio, importe · Fuentes. Declarar periodo, fuente y unidad comparable.
+
+- **Tabla · Guidance frente a ejecución** (`guidance_record`). Columnas · Fecha del anuncio · Ejercicio objetivo · Métrica · Guía inicial · Revisiones · Resultado · Desviación · Fuente. Al menos cinco ejercicios cuando haya guidance; mismo denominador GAAP/no GAAP.
+
+- **Gráfica · Guidance de la dirección frente a resultados realizados** (`guidance_actual`). Formato · Barras comparativas o puntos con rangos. Series o dimensiones · Objetivo · Resultado realizado · Periodo. Guía inicial/revisada frente a resultado, por ejercicio y métrica.
+
+**6.6.2. Previsión y resultado**
+
+
+**6.6.3. Revisión del plan estratégico**
+
+
+**6.6.4. Desviaciones y excepciones**
+
+
+- **Tabla · Ejecución de ingresos** (`credibility_sales`). Columnas · Publicado · Ejercicio · Mín. · Centro · Máx. · Real · Δ mín. · Δ centro · Δ máx.. Guía inicial, revisiones y cierre. Documentar adquisiciones, cambios de definición y explicación verificable.
+
+- **Tabla · Ejecución de rentabilidad** (`credibility_profit`). Columnas · Publicado · Ejercicio · Mín. · Centro · Máx. · Real · Δ mín. · Δ centro · Δ máx.. Separar indicador ajustado y contabilizado. Medir errores con signo y sesgo, sin probabilidades.
+
+**6.6.5. Política de ejecución y dictamen**
+
+
+- **Tabla · Dictamen de fiabilidad de la dirección** (`direction_verdict`). Columnas · Aspecto · Dictamen · Evidencia favorable y adversa · Implicación para 9.1. Cierre obligatorio de 6.6. Siete conclusiones documentadas por horizonte, sesgo, plan vigente, evidencia, reservas y consecuencias.
 
 **6.7. Política de asignación de capital**
 
-- **Tabla: Asignación de capital** (`capital_allocation`). Columnas mínimas: Período · FCF de caja · CapEx crecimiento · Adquisiciones · Recompras netas · Dividendos · Amortización de deuda · Financiación o emisión · Variación de caja · Fuente. Alcance: Cinco ejercicios y últimos trimestres; conciliación de fuentes y usos sin doble contar.
-- **Tabla: Adquisiciones e inversiones materiales** (`acquisition_returns`). Columnas mínimas: Operación · Fecha · Capital comprometido · Objetivo declarado · Retorno o resultado observado · Deterioro o desviación · Fuente. Alcance: Operaciones materiales, compromisos pendientes y seguimiento de retorno cuando se divulgue.
-- **Gráfica: Asignación de capital: reinversión, adquisiciones, recompras, deuda y dividendos** (`capital_allocation`). Formato: Barras apiladas o puente. Series y contenido: Fuentes y usos de capital, CapEx expansión, M&A, recompras, deuda y dividendos, sin doble conteo.
+Cálculo · Destino de caja · Asigna efectivo a inversión, adquisiciones, dividendos, deuda o recompras una sola vez.
+
+- Cálculos y contrastes · Crecimiento orgánico neto de adquisiciones · Fuentes y usos, flujo de inversión y financiación
+
+
+**6.7.1. Ejecución y asignación**
+
+
+**6.7.2. Caso de inversión material**
+
+
+**6.7.3. Evaluación conjunta y diligencia pendiente**
+
+
+- **Tabla · Adquisiciones e inversiones materiales** (`acquisition_returns`). Columnas · Operación · Fecha · Capital comprometido · Objetivo declarado · Retorno o resultado observado · Deterioro o desviación · Fuente. Operaciones materiales, compromisos pendientes y seguimiento de retorno cuando se divulgue.
+
+- **Tabla · Asignación de capital** (`capital_allocation`). Columnas · Período · FCF de caja · CapEx crecimiento · Adquisiciones · Recompras netas · Dividendos · Amortización de deuda · Financiación o emisión · Variación de caja · Fuente. Cinco ejercicios y últimos trimestres; conciliación de fuentes y usos sin doble contar.
+
+- **Gráfica · Asignación de capital: reinversión, adquisiciones, recompras, deuda y dividendos** (`capital_allocation`). Formato · Barras apiladas o puente. Series o dimensiones · Inversión · Adquisiciones · Retornos al accionista · Variación de caja. Fuentes y usos de capital, CapEx expansión, M&A, recompras, deuda y dividendos, sin doble conteo.
 
 ### 7. Síntesis y análisis estratégico (`strategy`)
 
+
 **7.1. Debilidades**
+
+Riesgo · Fragilidad · Asocia cada debilidad a un coste o una menor productividad en el escenario adverso.
+
 
 **7.2. Amenazas**
 
+Riesgo · Choques · Delimita intensidad y duración de un evento externo y el efectivo necesario para resistirlo.
+
+
 **7.3. Fortalezas**
+
+Supuesto · Fortalezas · Mantén ventajas solo mientras se observen en margen, retención o rentabilidad del capital.
+
 
 **7.4. Oportunidades**
 
+Supuesto · Expansión · Exige demanda, plazo y coste de entrada antes de añadir ventas.
+
+
 **7.5. Matriz DAFO**
 
-- **Tabla: DAFO: síntesis documentada** (`swot_evidence`). Columnas mínimas: Cuadrante · Factor · Evidencia · Impacto · Variable financiera · Fuente. Alcance: Los cuatro cuadrantes, factores concretos y trazables.
-- **Gráfica: Matriz gráfica DAFO — cuatro cuadrantes** (`swot`). Formato: Matriz 2 × 2. Series y contenido: Debilidades, amenazas, fortalezas y oportunidades; factores priorizados y referencias.
+Control · Síntesis · Agrupa riesgos correlacionados para evitar descontar dos veces el mismo problema.
+
+
+- **Tabla · DAFO: síntesis documentada** (`swot_evidence`). Columnas · Cuadrante · Factor · Evidencia · Impacto · Variable financiera · Fuente. Los cuatro cuadrantes, factores concretos y trazables.
+
+- **Gráfica · Matriz gráfica DAFO — cuatro cuadrantes** (`swot`). Formato · Matriz 2 × 2. Series o dimensiones · Debilidades · Amenazas · Fortalezas · Oportunidades. Debilidades, amenazas, fortalezas y oportunidades; factores priorizados y referencias.
 
 **7.6. Matriz CAME — corregir, afrontar, mantener y explotar**
 
-- **Tabla: CAME: acciones estratégicas** (`came_actions`). Columnas mínimas: Categoría CAME · Factor DAFO · Acción · Dirección o propuesta del analista · Estado · KPI · Impacto · Fuente. Alcance: Corregir, afrontar, mantener y explotar; distinguir acciones reales de recomendaciones analíticas.
-- **Gráfica: Matriz CAME — respuestas estratégicas** (`came`). Formato: Matriz 2 × 2. Series y contenido: Corregir, afrontar, mantener, explotar; separar acciones observadas y propuestas.
+Decisión · Respuesta · Estima plazo, desembolso y efecto de cada medida correctora.
+
+
+- **Tabla · CAME: acciones estratégicas** (`came_actions`). Columnas · Categoría CAME · Factor DAFO · Acción · Dirección o propuesta del analista · Estado · KPI · Impacto · Fuente. Corregir, afrontar, mantener y explotar; distinguir acciones reales de recomendaciones analíticas.
+
+- **Gráfica · Matriz CAME — respuestas estratégicas** (`came`). Formato · Matriz 2 × 2. Series o dimensiones · Corregir · Afrontar · Mantener · Explotar. Corregir, afrontar, mantener, explotar; separar acciones observadas y propuestas.
 
 **7.7. Estrategia empresarial y objetivos**
 
+Supuesto · Estrategia · Convierte objetivos en unidades, precios, capacidad y necesidades financieras.
+
+
 **7.8. Evaluación crítica de la estrategia de la dirección**
 
-- **Tabla: Estrategia y objetivos frente a ejecución** (`strategic_execution`). Columnas mínimas: Objetivo · Fecha y horizonte · KPI objetivo · Ejecución observada · Desviación · Implicación · Fuente. Alcance: Objetivos materiales publicados y análisis crítico.
+Control · Factibilidad · Descarta planes incompatibles con balance, capacidad o historial de ejecución.
+
+
+- **Tabla · Estrategia y objetivos frente a ejecución** (`strategic_execution`). Columnas · Objetivo · Fecha y horizonte · KPI objetivo · Ejecución observada · Desviación · Implicación · Fuente. Objetivos materiales publicados y análisis crítico.
 
 ### 8. Hipótesis, crecimiento y catalizadores (`drivers`)
 
+
 **8.1. Motores de crecimiento**
 
-- **Tabla: Motores de crecimiento** (`growth_drivers`). Columnas mínimas: Driver · Segmento · Mecanismo · Base observada · Hipótesis · Capital requerido · Riesgo · Fuente. Alcance: Motores actuales y futuros, sin doble contar ingresos.
+Cálculo · Crecimiento · Descompone ventas en clientes, frecuencia y precio para proyectar cada año.
+
+
+**8.1.1. Precio, captación e inversión**
+
+
+**8.1.2. Integración y ventaja competitiva**
+
+
+- **Tabla · Evidencia y prueba de los motores** (`driver_tests`). Columnas · Motor · Evidencia actual y mecanismo · Papel en los escenarios y prueba siguiente. Declarar periodo, fuente y unidad comparable.
+
+- **Tabla · Motores de crecimiento** (`growth_drivers`). Columnas · Driver · Segmento · Mecanismo · Base observada · Hipótesis · Capital requerido · Riesgo · Fuente. Motores actuales y futuros, sin doble contar ingresos.
 
 **8.2. Crecimiento orgánico e inorgánico**
 
-- **Tabla: Puente de crecimiento orgánico e inorgánico** (`growth_bridge`). Columnas mínimas: Período · Crecimiento reportado · Volumen · Precio y mix · Adquisiciones · Divisas · Residual · Fuente. Alcance: Conciliar con ventas reportadas; N/D si no hay descomposición.
+Control · Perímetro · Separa compras de crecimiento orgánico e incorpora contraprestación, deuda y acciones.
+
+- Cálculos y contrastes · Atribución por precio, volumen, adquisición y perímetro
+
+
+**8.2.1. Cambios de perímetro**
+
+
+**8.2.2. Mezcla de productos y precios**
+
+
+**8.2.3. Mejora regional y evidencia**
+
+
+**8.2.4. Puente orgánico y adquirido**
+
+
+- **Tabla · Puente de crecimiento orgánico e inorgánico** (`growth_bridge`). Columnas · Período · Crecimiento reportado · Volumen · Precio y mix · Adquisiciones · Divisas · Residual · Fuente. Conciliar con ventas reportadas; N/D si no hay descomposición.
 
 **8.3. Nuevas oportunidades de negocio**
 
+Supuesto · Nuevas líneas · Incluye lanzamientos con inversión inicial y curva de adopción explícitas.
+
+
 **8.4. Opcionalidades futuras**
 
-- **Tabla: Opcionalidades y nuevos negocios** (`optionality`). Columnas mínimas: Oportunidad · Evidencia · TAM accesible · Hitos · Inversión requerida · Escenario que la incorpora · Límite · Fuente. Alcance: Separar opciones no incorporadas de flujos ya proyectados.
+Riesgo · Opciones · Deja hitos sin validar en un escenario condicionado y evita sumarlos al central.
+
+
+- **Tabla · Opcionalidades y nuevos negocios** (`optionality`). Columnas · Oportunidad · Evidencia · TAM accesible · Hitos · Inversión requerida · Escenario que la incorpora · Límite · Fuente. Separar opciones no incorporadas de flujos ya proyectados.
 
 **8.5. Catalizadores e indicadores de seguimiento**
 
-- **Tabla: KPIs, catalizadores e hitos** (`operating_kpi_watch`). Columnas mínimas: KPI o evento · Último dato · Período · Objetivo o umbral · Próxima fecha · Escenario afectado · Fuente. Alcance: Seguimiento verificable y condiciones de cambio de tesis.
-- **Gráfica: Evolución de los principales indicadores operativos del negocio** (`operating_kpis`). Formato: Series temporales por KPI. Series y contenido: Clientes, retención, ARPU, volumen, ARR, backlog u otros indicadores sectoriales publicados.
+Decisión · Seguimiento · Fija indicador, fecha y umbral que obligan a revisar una hipótesis.
+
+
+**8.5.1. Calendario de reconocimiento**
+
+
+**8.5.2. Competencia y coste**
+
+
+**8.5.3. Extraordinarios y acciones**
+
+
+**8.5.4. Calidad de caja**
+
+
+**8.5.5. Traducción a escenarios**
+
+
+**8.5.6. Resultados que cambiarían la decisión**
+
+
+- **Tabla · KPIs, catalizadores e hitos** (`operating_kpi_watch`). Columnas · KPI o evento · Último dato · Período · Objetivo o umbral · Próxima fecha · Escenario afectado · Fuente. Seguimiento verificable y condiciones de cambio de tesis.
+
+- **Gráfica · Evolución de los principales indicadores operativos del negocio** (`operating_kpis`). Formato · Series temporales por KPI. Series o dimensiones · Unidades activas · Ingreso por unidad · Trayectoria reciente. Clientes, retención, ARPU, volumen, ARR, backlog u otros indicadores sectoriales publicados.
 
 ### 9. Proyecciones financieras y valoración (`valuation`)
 
+
 **9.1. Hipótesis de partida**
 
-- **Tabla: Hipótesis del modelo por escenario** (`valuation_inputs`). Columnas mínimas: Escenario · Ejercicio · Variable · Hipótesis · Unidad · Dato ancla · Justificación · Rango o sensibilidad · Fuente. Alcance: Bear, Base y Bull año a año; distinguir estimación propia, consenso y dato.
+Supuesto · Entradas · Fija fecha, unidades, ejercicio inicial y supuestos por escenario.
+
+- Cálculos y contrastes · Margen exigido por el plan · Efecto de cambios de coste y capacidad
+
+
+**9.1.1. Alcance del cierre**
+
+
+**9.1.2. Ingresos y unidades**
+
+
+**9.1.3. Gastos exigidos por el plan**
+
+
+**9.1.4. Del compromiso a la base**
+
+
+**9.1.5. Inversión, escala y calidad de caja**
+
+
+**9.1.6. Presupuesto de coste en el año del plan**
+
+
+**9.1.7. Horizonte de salida**
+
+
+**9.1.8. Conciliación de objetivos y escenario central**
+
+
+- **Tabla · Conciliación de los dos mínimos de dirección** (`goal_landing`). Columnas · Magnitud · Objetivo · Ajuste firmado · Base · Sin explicar. Por cada objetivo vigente o ausencia justificada. Una fila por magnitud con los movimientos explicados.
+
+**9.1.9. Margen requerido y coste por unidad**
+
+
+- **Tabla · Coste de ventas por abonado equivalente y margen de 2030** (`cost_path`). Columnas · Hipótesis · Coste de referencia · Coste adicional · Bruto · EBIT · Ajustado. Comparar coste requerido, observado y capacidad necesaria para cerrar la diferencia en la unidad operativa del sector.
+
+- **Tabla · Credibilidad y presupuesto** (`guide_link`). Columnas · Caso · Ventas del periodo de enlace · Beneficio ajustado del periodo · Ventas anuales · Beneficio ajustado anual · Unidades · Ingreso unitario · EBIT anual. Adaptar trimestre o periodo. Conciliar previsión reciente, histórico, metas de largo plazo y desviaciones.
+
+- **Tabla · Hipótesis del modelo por escenario** (`valuation_inputs`). Columnas · Escenario · Ejercicio · Variable · Hipótesis · Unidad · Dato ancla · Justificación · Rango o sensibilidad · Fuente. Bear, Base y Bull año a año; distinguir estimación propia, consenso y dato.
+
+- **Tabla · Del dictamen a las hipótesis y al valor** (`direction_effect`). Columnas · Magnitud · Sin historial · + Ingreso · + Eficiencia · Base · Plan. Aislar cada mecanismo frente al contrafactual y conciliar ventas, márgenes, FCF, emisión, acciones, múltiplo, precio y CAGR. Adaptar los pasos al emisor.
+
+- **Gráfica · Cómo cambian las hipótesis el precio de salida** (`direction_path`). Formato · Precio por acción en la divisa del emisor. Series o dimensiones · Contrafactual · Cambios sucesivos · Base · Plan. Contrafactual operativo, cambios sucesivos, Base y plan. Mostrar solo precios elegibles y evitar una prima de credibilidad duplicada.
 
 **9.2. Proyecciones financieras a cinco años**
 
-- **Tabla: Cuenta de resultados proyectada** (`projected_income`). Columnas mínimas: Escenario · Ejercicio · Ingresos · Crecimiento · Beneficio bruto · EBITDA · D&A · EBIT · Intereses · Impuestos · Beneficio neto · BPA. Alcance: Cinco ejercicios por escenario, conectados al último dato observado.
-- **Tabla: Flujo de caja y balance proyectados** (`projected_cash_balance`). Columnas mínimas: Escenario · Ejercicio · CFO · CapEx mantenimiento · CapEx crecimiento · Variación circulante · FCF · Caja · Deuda · Acciones diluidas. Alcance: Cinco ejercicios por escenario; conciliación de FCF y financiación.
-- **Gráfica: Proyección de ingresos, márgenes y FCF por escenario a cinco años** (`scenario_fundamentals`). Formato: Líneas por escenario. Series y contenido: Ingresos, margen EBIT y FCF, un panel por magnitud; observar frontera histórico/proyección.
+Cálculo · Proyección · Encadena ventas, resultados, impuestos, caja y acciones durante el periodo explícito.
+
+- Cálculos y contrastes · Volumen medio × ingreso unitario × periodos · Conciliación a NOPAT y FCFF
+
+
+- **Tabla · Unidades, ingreso unitario y ventas por escenario** (`operating_path`). Columnas · Caso · Año · Variación de unidades · Cierre · Media · Variación del ingreso unitario · Ingreso por unidad y periodo · Ventas · Variación de ventas. Unidades operativas, volumen, precio, mezcla y perímetro. Adaptar al negocio.
+
+- **Tabla · Costes y persistencia** (`margin_drivers`). Columnas · Caso · Año · Margen bruto · Comercial · Prestación · Tecnología · Administración · EBIT · Administración en importe. Identificar costes por función, temporalidad, evidencia rival y palanca cuantitativa.
+
+**9.2.1. Del resultado ajustado a efectivo**
+
+
+**9.2.2. Periodo de enlace**
+
+
+**9.2.3. Criterio contable y proyección**
+
+
+- **Tabla · Del resultado ajustado al operativo** (`earnings_bridge`). Columnas · Caso · Año · Ajustado · Acciones · Otros · EBITDA · D&A · EBIT · NOPAT. Separar ajustes excepcionales y desembolsos de remuneración.
+
+- **Tabla · Inversión, circulante y retorno incremental** (`investment_bridge`). Columnas · Caso · Año · CapEx · Mant. · Acc. cap. · ΔCC · FCF norm. · FCFF · R. incr.. Declarar periodo, fuente y unidad comparable.
+
+- **Tabla · Cuenta de resultados proyectada** (`projected_income`). Columnas · Escenario · Ejercicio · Ingresos · Crecimiento · Beneficio bruto · EBITDA · D&A · EBIT · Intereses · Impuestos · Beneficio neto · BPA. Cinco ejercicios por escenario, conectados al último dato observado.
+
+- **Tabla · Flujo de caja y balance proyectados** (`projected_cash_balance`). Columnas · Escenario · Ejercicio · CFO · CapEx mantenimiento · CapEx crecimiento · Variación circulante · FCF · Caja · Deuda · Acciones diluidas · Acciones ordinarias al cierre. Cinco ejercicios por escenario; conciliación de FCF y financiación.
+
+- **Gráfica · Ingresos proyectados por escenario** (`scenario_fundamentals`). Formato · Líneas por escenario. Series o dimensiones · Ventas por periodo y escenario. Mismo horizonte y perímetro que el margen y el flujo proyectados.
+
+- **Gráfica · Margen operativo proyectado** (`scenario_margin`). Formato · Líneas por escenario. Series o dimensiones · Margen EBIT por periodo y escenario. Mismos escenarios, periodos y perímetro que las ventas.
+
+- **Gráfica · Flujo económico proyectado** (`scenario_fcff`). Formato · Líneas por escenario. Series o dimensiones · FCFF por periodo y escenario. Mismos escenarios, periodos y perímetro que las ventas.
 
 **9.3. Necesidades de inversión y financiación**
 
-- **Tabla: Inversión, financiación y dilución** (`financing_projection`). Columnas mínimas: Escenario · Período · Caja inicial · Flujo disponible · Inversión · Vencimientos · Deuda nueva · Emisión · Recompras · Caja final · Acciones finales. Alcance: Anual o mensual cuando el riesgo de liquidez lo exija; comprobar capacidad de financiación.
+Cálculo · Financiación · Cubre déficits, respeta caja mínima y refleja el coste del capital captado.
+
+- Cálculos y contrastes · Saldo antes y después de pagos, comisiones y dilución
+
+
+**9.3.1. Calendario de obligaciones**
+
+
+**9.3.2. Otros compromisos**
+
+
+**9.3.3. Capital externo condicionado**
+
+
+**9.3.4. Coste y dilución**
+
+
+**9.3.5. Límite de continuidad**
+
+
+- **Tabla · Calendario de tesorería y dilución** (`funding_path`). Columnas · Caso · Año · Pagos · Flujo disponible · Emisión · Acciones nuevas · Retribución en acciones · Liquidez · Títulos. Ensayar ruptura intermedia, límites finitos, precio de emisión y derechos.
+
+- **Tabla · Límites de financiación y holgura** (`funding_caps`). Columnas · Caso · Renovación · Emisión bruta · Títulos · Margen en títulos · Deuda final. Declarar periodo, fuente y unidad comparable.
+
+- **Tabla · Inversión, financiación y dilución** (`financing_projection`). Columnas · Escenario · Período · Caja inicial · Flujo disponible · Inversión · Vencimientos · Deuda nueva · Emisión · Recompras · Caja final · Acciones finales. Anual o mensual cuando el riesgo de liquidez lo exija; comprobar capacidad de financiación.
+
+- **Tabla · Primera ruptura de liquidez** (`first_shortfall`). Columnas · Caso · Mes · Inicio · Pagos · Tras pagos · Fin de mes. Declarar periodo, fuente y unidad comparable.
 
 **9.4. Análisis histórico de múltiplos**
 
-- **Tabla: Múltiplos históricos, actuales y pares** (`multiples_history`). Columnas mínimas: Empresa · Fecha o ejercicio · Precio · Capitalización · EV · BPA · EBITDA · EBIT · FCF pertinente · PER · EV/EBITDA · EV/EBIT · EV/FCF · Fuente. Alcance: Cinco a diez ejercicios y múltiplo actual; períodos homogéneos, denominadores negativos N/M, comparables sectoriales.
-- **Gráfica: Múltiplos históricos, actuales y comparables** (`historical_multiples`). Formato: Líneas y barras comparativas. Series y contenido: Múltiplos históricos, actuales y pares, con denominadores coherentes.
+Decisión · Múltiplo · Selecciona desde los cierres posteriores y la economía terminal sin leer el objetivo anterior. Si falta evidencia de duración, reconstruye la caja sostenible. Calcula la persistencia implícita al final y refuta la decisión en G04.
 
-- **Tabla: Serie histórica reproducible de ventas, precio y múltiplos** (`sales_market_history`). Columnas mínimas: Período fiscal · Fecha de publicación · Fecha de mercado · Ventas LTM · Precio ajustado por splits · Acciones compatibles · Capitalización · EV · P/S LTM · EV/ventas LTM · Ventas indexadas · Precio indexado · Fuente y ajuste. Alcance: Mismos puntos y moneda de los dos gráficos; registrar componentes EV, precio sin ajuste y base común en el registro numérico; N/D y motivo, sin datos futuros.
-- **Gráfica: Ventas LTM frente a cotización indexada** (`sales_price_indexed`). Formato: Barras de ventas y línea de precio, eje porcentual común. Series y contenido: Cinco años, frecuencia trimestral, base 0 % común; cierres ajustados por splits, sin dividendos. Datos conocidos a cada fecha, fechas de publicación y de mercado; no unir datos futuros ni rellenar huecos.
-- **Gráfica: Ventas LTM frente a múltiplos de valoración** (`sales_multiple_overlay`). Formato: Barras de ventas LTM absolutas y líneas de múltiplos en doble eje rotulado. Series y contenido: Cinco años, mismo calendario; EV/ventas LTM como referencia industrial y P/S como contraste cuando sea calculable; alternativa sectorial justificada. Compresión/expansión, rango histórico, puente a valoración; sin retorno automático al múltiplo medio.
+
+**9.4.1. Divergencia entre negocio y cotización**
+
+Fechar el primer dato común y medir la diferencia de crecimiento.
+
+- Análisis · Ventas LTM, cotización y múltiplos: lectura conjunta · ¿Cuánta caja respalda la cotización? · Divergencia entre clientes, caja y precio
+
+- Cálculos y contrastes · Ventas LTM y cambio indexado con fecha común
+
+
+- **Gráfica · Ventas LTM frente a cotización indexada** (`sales_price_indexed`). Formato · Barras de ventas y línea de precio, eje porcentual común. Series o dimensiones · Ventas LTM indexadas · Cotización comparable indexada. Cinco años, frecuencia trimestral, base 0 % común; cierres ajustados por splits, sin dividendos. Datos conocidos a cada fecha, fechas de publicación y de mercado; no unir datos futuros ni rellenar huecos.
+
+- **Gráfica · Clientes, ventas, beneficio bruto y precio** (`operating_scale`). Formato · Índice común por trimestre. Series o dimensiones · Volumen · Ventas · Cotización indexada. Adaptar unidad operativa al sector. Fechar el primer dato homogéneo y separar series reexpresadas.
+
+**9.4.2. Evolución histórica de múltiplos**
+
+Contrastar múltiplos de ventas, beneficio y caja con el mismo calendario.
+
+
+- **Gráfica · Ventas LTM frente a múltiplos de valoración** (`sales_multiple_overlay`). Formato · Barras de ventas LTM absolutas y líneas de múltiplos en doble eje rotulado. Series o dimensiones · Ventas LTM · Precio sobre ventas · EV sobre ventas. Cinco años, mismo calendario; EV/ventas LTM como referencia industrial y P/S como contraste cuando sea calculable; alternativa sectorial justificada. Compresión/expansión, rango histórico, puente a valoración; sin retorno automático al múltiplo medio.
+
+- **Gráfica · Precio pagado por la actividad** (`operating_market`). Formato · Múltiplos simultáneos. Series o dimensiones · EV sobre ventas · EV sobre bruto · Capitalización. Contrastar EV por ventas y bruto frente a capitalización por ventas o equivalentes sectoriales.
+
+- **Gráfica · Ventas LTM y EV sobre las dos medidas de caja** (`sales_cash_ltm`). Formato · Doble eje trimestral. Series o dimensiones · Ventas LTM · EV sobre FCF normalizado. Barras de ventas y líneas de EV/FCF normalizado continua y convencional discontinua. Mostrar por separado el corte de valoración.
+
+**9.4.3. Justificación económica de la divergencia**
+
+Separar demanda, coste, capital y efecto del denominador.
+
+- Análisis · Qué explica la divergencia
+
+- Cálculos y contrastes · Descomposición de la divergencia entre precio y negocio
+
+
+- **Gráfica · Del beneficio bruto a la caja económica** (`operating_conversion`). Formato · Margen sobre ventas LTM. Series o dimensiones · Bruto · EBIT · FCF normalizado · FCFF económico. Mostrar EBIT, FCF normalizado y económico junto al bruto con signo y política de reinversión.
+
+- **Gráfica · Caja LTM y sus múltiplos** (`cash_multiple_ltm`). Formato · Barras agrupadas y líneas en doble eje. Series o dimensiones · FCF normalizado · FCF de caja · Múltiplos respectivos. FCF normalizado y CFO menos CapEx total con sus respectivos múltiplos. Mismos cierres y leyenda que el gráfico de ventas.
+
+- **Gráfica · Divergencia de ventas, caja y precio** (`cash_price_divergence`). Formato · Tres series en porcentaje. Series o dimensiones · Ventas · Flujo normalizado · Cotización con base común. Base común de 0 % con FCF normalizado inicial positivo. Identificar fecha y recorte o separar serie sin base válida.
+
+**9.4.4. Referencias de valoración**
+
+Comparar historia, observación actual y pares con perímetros homogéneos.
+
+- Cálculos y contrastes · EV, múltiplos, distribución y elegibilidad
+
+
+- **Tabla · Serie histórica reproducible de ventas, precio y múltiplos** (`sales_market_history`). Columnas · Período fiscal · Fecha de publicación · Fecha de mercado · Ventas LTM · Precio ajustado por splits · Acciones compatibles · Capitalización · EV · P/S LTM · EV/ventas LTM · Ventas indexadas · Precio indexado · Fuente y ajuste. Mismos puntos y moneda de los dos gráficos; registrar componentes EV, precio sin ajuste y base común en el registro numérico; N/D y motivo, sin datos futuros.
+
+- **Tabla · Distribución y contraste de múltiplos** (`multiple_distribution`). Columnas · Múltiplo · Observaciones · Mínimo · Mediana · Media · Máximo · Desviación muestral · Referencia fechada · Diferencia frente a mediana. Excluir denominadores no significativos. Identificar muestra, posición actual y sesgos.
+
+- **Tabla · Múltiplos históricos, actuales y pares** (`multiples_history`). Columnas · Empresa · Fecha o ejercicio · Precio · Capitalización · EV · BPA · EBITDA · EBIT · FCF pertinente · PER · EV/EBITDA · EV/EBIT · EV/FCF · Fuente. Cinco a diez ejercicios y múltiplo actual; períodos homogéneos, denominadores negativos N/M, comparables sectoriales.
+
+- **Gráfica · Múltiplos históricos, actuales y comparables** (`historical_multiples`). Formato · Líneas y barras comparativas. Series o dimensiones · Múltiplos válidos · Referencia histórica · Pares. Múltiplos históricos, actuales y pares, con denominadores coherentes.
+
+- **Tabla · Histórico operativo trimestral** (`operating_kpis`). Columnas · Periodo · Cierre · Unidades activas · Canal principal · Total por unidad · Ventas · Bruto · Captación · Dato posterior. Usuarios activos o unidad equivalente, ARPU, adquisición, retención y bajas. Explicar ausencias.
+
+- **Tabla · Fundamentales y precio tras resultados** (`operating_ltm`). Columnas · Periodo · Bruto · EBIT · FCF normalizado · FCFF económico · Acciones · Capitalización · EV sobre bruto · EV sobre ventas. Precio tras publicación y múltiplos de idéntica fecha con deuda y acciones conocidas.
+
+- **Tabla · Caja y múltiplos después de resultados** (`cash_market_history`). Columnas · Periodo · Publicación · Cierre · Precio · Ventas · EV · FCF norm. · FCF conv. · EV / N · EV / C. Alinear cierre fiscal y fecha de publicación con la observación de mercado posterior.
+
+- **Tabla · Comparación de flujos y múltiplos de pares** (`peer_context`). Columnas · Par · EV · FCF norm. FY · EV / N · FCF caja LTM · EV / caja. Declarar periodo, fuente y unidad comparable.
+
+**9.4.5. Dictamen sobre el gap**
+
+Clasificar la divergencia y explicar su efecto sobre la valoración.
+
+- Cálculos y contrastes · Conciliación de múltiplos financieros y económicos
+
+
+- **Tabla · Dictamen de divergencia y valoración** (`market_verdict`). Columnas · Indicador · Resultado. Distinguir divergencia observada, explicación económica y efecto sobre la selección del múltiplo.
+
+**9.4.6. Selección del múltiplo terminal**
+
+Justificar la tasa, madurez, retorno y duración de la ventaja. Elegir el múltiplo desde el flujo.
+
+- Análisis · G03 · Elección del múltiplo · Evidencia para el múltiplo · Tasa y madurez · Rentabilidad y transición · Duración
+
+- Cálculos y contrastes · FCFF = NOPAT × (1 − g / retorno incremental) · Transición descontada y EV / FCF
+
+
+- **Tabla · Reinversión y duración** (`terminal_evidence`). Columnas · Caso · Capital · Retorno incremental · Crecimiento de salida · Crecimiento perpetuo · Valor de la transición · Valor de continuidad · FCF normalizado · EV sobre flujo normalizado. Histórico y pares admisibles, transición, tasa, rentas defendibles y riesgos sin duplicar.
+
+- **Tabla · Transición de crecimiento** (`terminal_path`). Columnas · Caso · Año · Crecimiento · Ventas · NOPAT · Reinversión · FCFF · Valor al horizonte. Convergencia por escenario y rendimiento incremental contrastado.
+
+- **Tabla · Flujo de continuidad y múltiplo resultante** (`cash_choice`). Columnas · Caso · Flujo posterior a la transición · Valor de continuidad · EV en la salida · EV sobre FCF · Precio por acción. Declarar periodo, fuente y unidad comparable.
+
+**9.4.7. Sensibilidad y condiciones de invalidación**
+
+Identificar qué invalidaría la elección y conservar la conciliación de fuentes.
+
+- Análisis · G04 · Qué invalidaría la elección
+
+- Cálculos y contrastes · Recalcular bajo referencias alternativas y suspender múltiplos sin denominador válido
+
+
+- **Tabla · Sensibilidad estática del múltiplo de salida** (`cash_exit_sensitivity`). Columnas · Referencia · EV / FCF · Precio por acción · CAGR · Entrada 15 %. Elegido, actual, mediana, media, pares y actual ±20 %. Documentar cada N/M o N/D y el puente de derechos.
+
+- **Tabla · Conciliación de caja observada** (`cash_trace`). Columnas · Periodo · CFO · CapEx · EBIT · D&A · Mant. · ΔCC · Ajuste · Fuente. Declarar periodo, fuente y unidad comparable.
+
+- **Tabla · Puente de capitalización y valor de empresa** (`cash_ev`). Columnas · Periodo · Fecha títulos · Acciones · Deuda · Caja · Inversiones · Ventas Δ · FCF Δ · Precio Δ. Declarar periodo, fuente y unidad comparable.
+
+**9.5. Valoración por múltiplos**
+
+Cálculo · Valor del negocio · Multiplica el flujo sostenible por un múltiplo compatible, o usa beneficio por acción con PER.
+
+- Cálculos y contrastes · Financiación neta, ejercicio de derechos, conversión y precio por acción · Atribución secuencial de cambios de valor
+
+
+- **Tabla · Derechos y puente al precio** (`price_claims`). Columnas · Caso · EV · Deuda neta · Cobros · Acc. previas · Ejercicio · Finales · Precio por acción. Declarar periodo, fuente y unidad comparable.
+
+**9.5.1. Derechos, financiación y precio**
+
+
+- **Tabla · Efecto de cambios en títulos** (`dilution_alternative`). Columnas · Caso · Δ títulos netos · Precio base del caso · Precio alternativo. Declarar periodo, fuente y unidad comparable.
+
+- **Tabla · Cobros y cobertura de convertibles** (`rights_cover`). Columnas · Caso · Precio sin cobro · Cobro por cobertura · Precio cubierto · Precio DCF · Cobro en DCF · Precio DCF cubierto. Declarar periodo, fuente y unidad comparable.
+
+- **Tabla · Atribución de cambios de valor** (`value_bridge`). Columnas · Paso · Primera base de comparación · Variación frente a la primera · Segunda base de comparación · Variación frente a la segunda. Pasos ordenados de ventas, margen, caja, financiación y múltiplo. En alta nueva comparar sensibilidad definida.
+
+- **Tabla · Variación frente a la edición anterior** (`revision_comparison`). Columnas · Magnitud · Edición de referencia · Edición revisada. Declarar periodo, fuente y unidad comparable.
+
+- **Tabla · Puente al accionista y valoración por múltiplos** (`multiple_valuation`). Columnas · Escenario · Métrica terminal · Múltiplo terminal · EV · Caja y deuda · Otros derechos · Equity · Acciones diluidas · Precio por acción · Justificación. Tres escenarios; cálculo completo y múltiplo sustentado.
+
+- **Tabla · Contraste por valor de empresa sobre ventas** (`sales_crosscheck`). Columnas · Caso · EV / ventas · FCFF / ventas · EV modelo / FCFF · Precio por acción · CAGR · EV / FCFF exigido. Declarar periodo, fuente y unidad comparable.
+
+- **Tabla · Valoración oficial MIDAS** (`official_exit`). Columnas · Caso · EV / FCF · Precio por acción · CAGR fechas · CAGR 5 años · Entrada 15 % · Viabilidad. Por escenario y en la divisa del emisor. Referencia y fecha, múltiplo, objetivo, ambos horizontes, entrada y continuidad.
+
+- **Tabla · Del cálculo de contraste al valor por acción** (`price_reconciliation`). Columnas · Concepto · Unidad · Contraste · MIDAS · Explicación económica. Conciliar definiciones de flujo, múltiplo, deuda y liquidez, efectivo de ejercicio, opciones, convertibles, títulos y retorno.
+
+**9.6. Descuento de flujos de caja (DCF)**
+
+Cálculo · Valor descontado · Descuenta flujos y residual a la misma fecha. Contrasta reinversión, crecimiento y coste del capital.
+
+- Cálculos y contrastes · Valor de continuidad = FCFF siguiente / (WACC − g) · Descuento a fecha común y conciliación con el valor por múltiplos
+
+
+**9.6.1. Contraste independiente por activos**
+
+
+- **Tabla · Descuento anual del flujo económico** (`dcf_path`). Columnas · Caso · Año · Ventas · EBIT · D&A · Inversión · FCFF · Valor al horizonte. Declarar periodo, fuente y unidad comparable.
+
+- **Tabla · Contraste de valor de empresa y precio mediante DCF** (`dcf_check`). Columnas · Caso · EV principal · EV por DCF · divisa de valoración principal · divisa de valoración DCF · Diferencia. Declarar periodo, fuente y unidad comparable.
+
+- **Tabla · Descuento de flujos de caja** (`dcf_valuation`). Columnas · Escenario · Ejercicio · FCFF o FCFE · Tasa de descuento · Factor descuento · Valor presente · Valor terminal · EV o equity · Precio por acción. WACC o coste del equity, crecimiento terminal, reinversión y fecha de valoración explícitos.
+
+- **Tabla · Comprobación del flujo normalizado de comparables** (`peer_cash_check`). Columnas · Empresa · EV · FCF normalizado · CFO menos CapEx · EV / FCF norm.. Declarar periodo, fuente y unidad comparable.
+
+**9.7. Escenarios Bear, Base y Bull**
+
+Control · Escenarios · Compara los tres escenarios financiados y despeja las condiciones que exige cumplir el plan comunicado.
+
+
+- **Tabla · Cumplimiento del plan estratégico de la dirección** (`plan_test`). Columnas · Caso · Volumen · Ingreso por unidad · Ventas · Margen bruto · EBIT · Resultado ajustado · FCFF. Resolver los requisitos económicos de las metas sin asignar un peso al cuarto caso. Acotar si faltan metas.
+
+- **Tabla · Contraste económico de escenarios** (`scenario_comparison`). Columnas · Escenario · Crecimiento · Margen · Reinversión · Financiación · Múltiplo · Supuestos diferenciadores · Condiciones de invalidación. Bear, Base y Bull; estrés separado cuando corresponda; sin probabilidades inventadas.
+
+**9.8. Precios objetivos y CAGR**
+
+Cálculo · Precio y CAGR · Pasa del valor del negocio al accionista y anualiza respecto al precio observado.
+
+- Cálculos y contrastes · CAGR = (precio final / referencia) elevado al inverso del plazo en años, menos uno
+
+
+- **Tabla · Retorno y umbral por escenario** (`return_bridge`). Columnas · Caso · Ventas · EBIT · FCF norm. · Múltiplo · Precio por acción · CAGR · Entrada 15 %. Declarar periodo, fuente y unidad comparable.
+
+- **Tabla · Trayectoria ilustrativa por fracción de horizonte** (`path_steps`). Columnas · Caso · Inicio · Primer tramo · Segundo tramo · Tercer tramo · Cuarto tramo · Final. Declarar periodo, fuente y unidad comparable.
+
+- **Gráfica · Precios objetivo y CAGR de los escenarios bajista, central y alcista** (`scenario_targets`). Formato · Barras horizontales. Series o dimensiones · Referencia · Precio objetivo · CAGR por escenario. Precios objetivo Bear/Base/Bull, referencia y CAGR; sin mezclar escalas.
+
+- **Gráfica · Rentabilidad acumulada por escenario** (`scenario_total_return`). Formato · Barras divergentes. Series o dimensiones · Variación acumulada por escenario. Retorno acumulado por escenario y horizonte; distinguir precio y total return.
+
+- **Tabla · Objetivos y CAGR** (`price_cagr`). Columnas · Escenario · Precio de referencia · Fecha de referencia · Precio objetivo · Fecha objetivo · Años efectivos · CAGR precio · Retorno total si procede. Tres escenarios; dividendos, divisa e impuestos tratados explícitamente.
+
+- **Gráfica · Trayectorias ilustrativas del precio por escenario** (`scenario_paths`). Formato · Trayectorias ilustrativas. Series o dimensiones · Referencia · Tramos del horizonte · Precio final por escenario. Interpolación geométrica entre referencia y objetivos; no predicciones intermedias.
+
+**9.9. Margen de seguridad y precios de entrada**
+
+Cálculo · Entrada · Trae el precio de salida al presente con la rentabilidad exigida. Separa el descuento adicional.
+
+- Cálculos y contrastes · Entrada = precio final / (1 + retorno exigido) elevado al plazo
+
+
+- **Tabla · Umbrales de rentabilidad exigida** (`entry_grid`). Columnas · Caso · Umbral inferior · Umbral intermedio · Umbral de referencia · Umbral superior. Declarar periodo, fuente y unidad comparable.
+
+- **Gráfica · Precio de referencia frente al precio de entrada para obtener un 15 % anual** (`entry_price`). Formato · Barras o umbrales. Series o dimensiones · Referencia · Entradas por escenario y rentabilidad exigida. Precio de referencia frente a P15 y, si procede, P10/P12/P20.
+
+- **Tabla · Precios de entrada y margen de seguridad** (`entry_thresholds`). Columnas · Escenario · Objetivo · P10 · P12 · P15 · P20 · Precio de referencia · Margen de seguridad · Fórmula. Retornos anuales requeridos; comparar precios de la misma fecha y moneda.
+
+**9.10. Análisis de sensibilidad**
+
+Control · Sensibilidad · Cambia una variable cada vez y combina tensiones para localizar el punto de ruptura. Evalúa por separado qué permitiría superar el caso alcista y qué lo impediría.
+
+
+**9.10.1. Éxito extraordinario**
+
+Separar la vía de éxito del alcista y del plan. No ponderar en el caso central.
+
+
+- **Tabla · Comparación con el alcista y el plan** (`success_cases`). Columnas · Escenario · Ventas al horizonte · Margen EBIT · EV sobre FCF · Precio por acción · CAGR por fechas. Comparar alcista, plan y éxito extraordinario a la misma fecha, sin asignar probabilidad ni cambiar la entrada central.
+
+**9.10.1.1. Qué tendría que ocurrir**
+
+Demostrar escala, capacidad y coste con evidencia favorable y adversa.
+
+
+- **Tabla · Trayectoria operativa extraordinaria** (`success_operations`). Columnas · Periodo · Unidades al cierre · Unidades medias · Ingreso unitario · Ventas · Margen bruto · Margen EBIT · FCFF. Identificar el mecanismo que permite superar el alcista y las pruebas observables de capacidad y coste.
+
+**9.10.1.2. Cómo se financia el crecimiento**
+
+Proyectar inversiones, obligaciones y dilución antes del precio.
+
+
+- **Tabla · Puente de EBIT a flujo económico** (`success_cash`). Columnas · Partida · Alcista · Éxito extraordinario. Conciliar impuestos, amortización, circulante, mantenimiento, remuneración capitalizada y expansión sin duplicarlos.
+
+- **Tabla · Liquidez, derechos y dilución** (`success_funding`). Columnas · Periodo · Pagos · Caja tras intereses · Emisión bruta · Caja final · Deuda · Acciones. Reconciliar caja mínima, obligaciones, coste de emisión y acciones resultantes.
+
+**9.10.1.3. Del flujo al precio de salida**
+
+Conciliar valor del negocio y valor por acción. Comparar por fechas reales.
+
+- Cálculos y contrastes · Precio extraordinario tras deuda y dilución · CAGR por días reales, con las fechas del caso central
+
+
+**9.10.1.4. Qué puede hacer fallar el escenario**
+
+Retirar cada mejora y probar continuidad sin financiación adicional.
+
+
+- **Tabla · Contrapruebas de éxito extraordinario** (`success_stress`). Columnas · Supuesto retirado o choque · Precio por acción o suspensión. Retirar cada mejora, aislar el múltiplo y comprobar la continuidad sin fondos. Indicar qué refutaría el resultado.
+
+**9.10.1.5. Fuentes y reproducción**
+
+Referenciar el cálculo, sus celdas, las fuentes y las condiciones de reapertura.
+
+
+**9.10.2. Sensibilidad operativa y alternativas frente al plan directivo**
+
+Contrastar el plan vigente con alternativas de ejecución sin imponer un descuento genérico.
+
+- Cálculos y contrastes · Aislar el efecto de volumen, coste y plazo frente al plan
+
+
+- **Tabla · Alternativas operativas frente al plan** (`plan_refutation`). Columnas · Prueba · Ingresos al año del plan · Beneficio al año del plan · FCFF al horizonte · Financiación · Títulos emitidos · Precio por acción. Variar la senda de actividad, el coste y el momento de cumplimiento del plan por separado. Conciliar financiación y dilución.
+
+**9.10.3. Sensibilidad al rendimiento de la reinversión**
+
+Aislar el efecto de la productividad del capital sobre el precio.
+
+- Cálculos y contrastes · Retorno limitado → reinversión → FCFF → múltiplo → precio
+
+
+- **Tabla · Límite del retorno incremental y precio** (`ronic_test`). Columnas · Caso · Retorno de partida · Retorno limitado · Múltiplo limitado · Precio limitado · Retorno adverso · Precio adverso. Mantener las demás variables, limitar el retorno incremental y calcular el nuevo múltiplo y precio.
+
+- **Gráfica · Efecto de la madurez y la reinversión sobre el precio** (`reinvestment_sensitivity`). Formato · Barras por retorno incremental. Series o dimensiones · Retorno histórico · Retorno limitado · Retorno central · Precio por acción. Indicar unidad, periodo, alcance y fuente.
+
+**9.10.4. Pruebas de resistencia operativa y financiera**
+
+Medir el primer déficit y el efecto por acción de cada tensión.
+
+- Cálculos y contrastes · Choques operativos y de financiación, ruptura de liquidez
+
+
+- **Tabla · Tensiones operativas, financieras y de descuento** (`resilience_cases`). Columnas · Prueba · Tasa · Múltiplo central · Bajista · Central · Alcista · Plan de la dirección. Separar choques operativos y financieros, cuantificar la pérdida de continuidad e indicar el supuesto que se mantiene fijo.
+
+**9.10.5. Sensibilidad al FCF y al múltiplo de salida**
+
+Distinguir la contribución del flujo de la del múltiplo.
+
+- Cálculos y contrastes · Precio de cada combinación de FCF y múltiplo tras el puente al accionista
+
+
+- **Tabla · Sensibilidades de valoración** (`sensitivity_grid`). Columnas · Escenario · Variable A · Variable B · Rango A · Rango B · Precio o CAGR resultante · Supuestos fijos. Cruzar FCF normalizado y múltiplo por escenario. Mostrar el resultado por acción y los derechos que permanecen fijos.
+
+- **Gráfica · Sensibilidad de la valoración a las hipótesis y al múltiplo de salida** (`valuation_sensitivity`). Formato · Curvas por escenario. Series o dimensiones · Choque inferior · Punto central · Choque superior · Precio por escenario. Respuesta del precio al variar el flujo o el múltiplo de salida, con la matriz de valoración adyacente.
+
+**9.10.6. Sensibilidad del DCF al WACC y al crecimiento perpetuo**
+
+Mantener fijos los flujos explícitos y excluir los pares incompatibles.
+
+- Cálculos y contrastes · DCF por combinación admisible de WACC y g
+
+
+- **Tabla · Matriz de coste de capital y crecimiento perpetuo** (`dcf_grid`). Columnas · Caso · WACC · Precio con crecimiento bajo · Precio con crecimiento central · Precio con crecimiento alto. Cruzar tasas y crecimiento estable por escenario con flujos explícitos fijos. Exigir WACC superior a g y suspender combinaciones inválidas.
+
+**9.10.7. Implicaciones para la tesis y condiciones que modificarían la conclusión**
+
+Identificar la variable decisiva, su umbral, evidencia de refutación y acción de seguimiento.
+
+- Análisis · Qué haría cambiar la conclusión
+
+- Cálculos y contrastes · Separar efecto operativo y financiero, identificar umbral de revisión y suspensión
+
+
+**9.11. Alfa histórico y rentabilidad relativa**
+
+Control · Referencia relativa · Compara con el índice en igual plazo y moneda. La rentabilidad pasada no se suma al objetivo.
+
+- Cálculos y contrastes · Alfa anualizado, beta, rentabilidad total y ventanas comunes
+
+
+- **Tabla · Rentabilidad relativa, alfa y riesgo** (`alpha_history`). Columnas · Ventana y frecuencia · Índice de referencia · Moneda · Observaciones · Rentabilidad total anualizada acción · Rentabilidad total anualizada índice · Exceso anualizado · Beta · Alfa Jensen anualizado · R · Intervalo de confianza del alfa · Fuente. Ventana objetivo cinco años, retornos mensuales coincidentes, dividendos y splits; índice principal de mercado y contraste sectorial; mínimo 36 meses para regresión, tasa libre de riesgo compatible; no confundir exceso con alfa.
+
+- **Gráfica · Rentabilidad total histórica frente al benchmark** (`relative_total_return`). Formato · Líneas de rentabilidad total indexada. Series o dimensiones · Retorno total del emisor · Índice de mercado · Referencia sectorial. Acción e índice de mercado y sectorial cuando haya datos, base 100 en fecha común, misma moneda y dividendos.
+
+- **Gráfica · Evolución histórica del alfa y la beta** (`rolling_alpha_beta`). Formato · Líneas en paneles. Series o dimensiones · Alfa móvil · Beta móvil · Ventana y referencia. Alfa de Jensen anualizado y beta móvil sobre 36 meses si hay historia suficiente; mostrar período, incertidumbre y tasa libre de riesgo.
+
+**9.12. Fuentes de alfa potencial**
+
+Decisión · Expectativas · Identifica qué presupone el precio y qué evidencia justificaría una visión diferente.
+
+- Cálculos y contrastes · CAGR diferencial frente al índice
+
+
+- **Tabla · Exceso esperado frente a la referencia** (`excess_return`). Columnas · Caso · CAGR · Exceso en pp · Entrada divisa de valoración. Declarar periodo, fuente y unidad comparable.
+
+- **Tabla · Fuentes de alfa potencial** (`alpha_thesis`). Columnas · Expectativa del mercado y evidencia · Hipótesis propia · Diferencia · Mecanismo de reconocimiento · Efecto en flujo o múltiplo · Catalizador · Riesgo e invalidación · Fuente. Identificar la visión diferencial verificable; no prometer alfa ni atribuir probabilidad; retorno futuro relativo solo si se modela benchmark comparable.
+
+### 10. Cálculos y trazabilidad numérica (`calculations`)
+
+
+**10.1. Datos de partida y fuentes**
+
+Control · Origen · Vincula cada dato con documento, fecha, unidad y localizador verificable.
+
+- Cálculos y contrastes · Registro de cálculos auxiliares de precios, comparables, retribución y propiedad
+
+
+- **Tabla · Registro numérico de datos e hipótesis** (`input_registry`). Columnas · ID · Variable · Valor · Unidad · Período · Tipo de dato · Fuente y localizador · Limitación. Todas las magnitudes económicas materiales, sin números huérfanos.
+
+**10.1.1. Cálculos y alcance de comparaciones de precios**
+
+
+- **Tabla · Comparaciones de precios y límites de cálculo** (`price_inputs`). Columnas · ID · Naturaleza, dato y cálculo · Fuente, periodo y límite. Declarar periodo, fuente y unidad comparable.
+
+**10.1.2. Cálculos de dirección e incentivos**
+
+
+- **Tabla · Registro de cálculos directivos** (`management_inputs`). Columnas · ID · Naturaleza, dato y cálculo · Fuente, periodo y límite. Declarar periodo, fuente y unidad comparable.
+
+**10.2. Fórmulas utilizadas**
+
+Control · Fórmulas · Documenta signos y denominadores. Usa flujos y tasas coherentes con el titular del valor.
+
+- Cálculos y contrastes · Identidades del motor, definiciones de flujo, derechos, precio y CAGR
+
+
+- **Tabla · Registro de fórmulas** (`formula_registry`). Columnas · ID · Resultado · Fórmula · Operandos con ID · Convención · Unidad · Resultado reproducido. Fórmulas de históricos, proyecciones, valoración y alfa.
+
+**10.3. Justificación de hipótesis**
+
+Control · Hipótesis · Distingue datos publicados, estimaciones y decisiones de valoración con intervalos defendibles.
+
+
+- **Tabla · Justificación de hipótesis** (`assumption_register`). Columnas · ID · Hipótesis · Ancla · Evidencia favorable · Evidencia contraria · Sensibilidad · Juicio. Cada hipótesis material.
+
+**10.4. Desarrollo reproducible de los cálculos**
+
+Control · Reproducción · Recalcula por separado precio, CAGR y entradas. Detén la entrega si la diferencia excede el redondeo.
+
+- Cálculos y contrastes · Conciliar motor, hoja, web, PDF y ficha antes del redondeo
+
+
+- **Tabla · Conciliación de valor de empresa y capital** (`equity_audit`). Columnas · Caso · FCF · EV / FCF · EV · Deuda neta · Acciones · Precio por acción. Declarar periodo, fuente y unidad comparable.
+
+- **Tabla · Contraste del modelo nativo** (`native_comparison`). Columnas · Ruta · Flujo · Deuda neta · Acciones · Precio por acción · CAGR 5 años. Declarar periodo, fuente y unidad comparable.
+
+- **Tabla · Conciliación de cálculos y modelo** (`calculation_reconciliation`). Columnas · ID · Resultado publicado · Resultado reproducido · Diferencia · Tolerancia · Ruta del modelo · Estado. Incluir resultados intermedios y control de todos los outputs.
+
+### 11. Riesgos e invalidación de la tesis (`risks`)
+
+
+**11.1. Riesgos estructurales y coyunturales**
+
+Riesgo · Exposición · Distingue daño estructural de tensión temporal para revisar duración o nivel de los flujos.
+
+
+**11.1.1. Riesgos materiales y condiciones de revisión**
+
+
+- **Tabla · Señal, gravedad y efecto sobre la valoración** (`risk_review`). Columnas · Riesgo material · Probabilidad cualitativa / severidad · Señal de alerta y efecto sobre la valoración. Declarar periodo, fuente y unidad comparable.
+
+- **Tabla · Matriz de riesgos** (`risk_register`). Columnas · Riesgo · Origen · Impacto · Horizonte · Probabilidad cualitativa justificada · Escenario o variable · Mitigación · Fuente. Riesgos específicos y materiales; no inventar probabilidades.
+
+**11.2. Tesis bajista y argumentos contrarios**
+
+Riesgo · Caso adverso · Construye la mejor objeción al caso central y comprueba solvencia y pérdidas.
+
+
+- **Tabla · Argumentos contrarios a la tesis** (`contrarian_case`). Columnas · Afirmación · Evidencia contraria · Mecanismo · Implicación · Respuesta o reserva · Fuente. Principal caso contrario y escenarios de deterioro.
+
+**11.3. Indicadores de alerta**
+
+Decisión · Alertas · Relaciona un umbral observado con la revisión de la celda o hipótesis afectada.
+
+
+**11.4. Condiciones de invalidación**
+
+Decisión · Invalidación · Especifica qué hecho obliga a abandonar la tesis aunque el precio parezca atractivo.
+
+- Cálculos y contrastes · Umbral de invalidación y acción procedente
+
+
+- **Tabla · Condiciones de invalidación** (`invalidation_rules`). Columnas · Hipótesis · Indicador · Umbral o condición verificable · Fuente · Acción analítica · Puerta afectada. Distinguir alerta, revisión e invalidación.
+
+### 12. Fuentes y seguimiento documental (`monitoring`)
+
+
+**12.1. Informes oficiales**
+
+Control · Estados oficiales · Prioriza cuentas depositadas y notas para cifras históricas, obligaciones y acciones.
+
+
+**12.1.1. Estudios de negocio**
+
+
+**12.1.2. Fuentes públicas primarias**
+
+
+**12.1.3. Reproducción de la valoración vigente**
+
+
+**12.1.4. Reproducción de ediciones anteriores**
+
+
+**12.1.5. Fuentes y evidencias reproducibles**
+
+
+- **Tabla · Fuentes por familia y consulta archivada** (`source_groups`). Columnas · Grupo · Documentos principales · Consulta archivada. Declarar periodo, fuente y unidad comparable.
+
+**12.1.6. Referencias**
+
+
+- **Tabla · Índice documental y de fuentes** (`document_index`). Columnas · ID · Documento o fuente · Tipo · Ejercicio o fecha · Localizador · Estado de revisión · Enlace. Incluir informes, llamadas, presentaciones y estudios sectoriales; conciliar corpus.
+
+**12.2. Conferencias de resultados**
+
+Control · Declaraciones · Contrasta comentarios de dirección con resultados y fechas de cumplimiento.
+
+
+**12.2.1. Evidencia histórica adicional**
+
+
+**12.3. Presentaciones a inversores**
+
+Control · Ajustes · Reconcilia métricas ajustadas con las contables antes de usarlas.
+
+
+**12.4. Fuentes sectoriales**
+
+Control · Mercado · Contrasta unidades, precios y cuotas con fuentes independientes.
+
+
+**12.5. Calendario de próximos acontecimientos**
+
+Decisión · Calendario · Programa la próxima comprobación del supuesto más sensible.
+
+
+- **Tabla · Calendario de seguimiento** (`event_calendar`). Columnas · Fecha · Evento · Confirmado o estimado · KPI o documento esperado · Implicación · Fuente. Resultados, vencimientos, decisiones regulatorias y otros hitos.
+
+### 13. Conclusión de inversión (`conclusion`)
+
+
+**13.1. Evaluación de la calidad del negocio**
+
+Decisión · Calidad · Exige caja repetible, balance resistente y reinversión rentable para considerar una posición pilar.
+
+- Cálculos y contrastes · Evaluar evidencia, retorno y riesgo frente al umbral de decisión
+
+
+**13.2. Evaluación de la oportunidad bursátil**
+
+Decisión · Precio · Compara retorno exigido, escenario desfavorable y alternativas por separado de la calidad.
+
+
+**13.3. Conclusión definitiva**
+
+Decisión · Actuación · Documenta decisión, condiciones de entrada y motivo para revisar o descartar.
+
+
+**13.4. Historial de actualizaciones**
+
+Control · Historial · Conserva la versión previa y atribuye cada cambio de valor a datos, hipótesis o precio de referencia.
+
+
+- **Tabla · Historial de actualizaciones** (`revision_history`). Columnas · Fecha · Cambio material · Evidencia o motivo · Efecto en supuestos o conclusión. Únicamente al final; no reproducir informes anteriores.
+<!-- END FRAMEWORK_CATALOG -->
+
+### Criterios de desarrollo y continuidad
+
+Desarrollar las seis dimensiones antes de la matriz. Para cada una explicar con un ejemplo de la empresa qué hecho se observa, a quién afecta, por qué cambia una decisión de compra o de operación, cómo se transmite a ventas, costes, caja o riesgo y qué indicador obligaría a revisar el escenario. Enlazar la fuente y el epígrafe financiero. Diferenciar hechos, mecanismos hipotéticos y decisiones del modelo. Si falta evidencia, concretar el dato ausente y evitar cuantificarlo. La tabla y la figura resumen el análisis desarrollado.
 
 **Extensión de caja y decisión de salida · 2026-12-13.2**
-
-- **Gráfica · Ventas LTM y EV sobre las dos medidas de caja** (`sales_cash_ltm`). Doble eje trimestral. Barras de ventas y líneas de EV/FCF normalizado continua y convencional discontinua. Mostrar por separado el corte de valoración.
-- **Gráfica · Caja LTM y sus múltiplos** (`cash_multiple_ltm`). Barras agrupadas y líneas en doble eje. FCF normalizado y CFO menos CapEx total con sus respectivos múltiplos. Mismos cierres y leyenda que el gráfico de ventas.
-- **Gráfica · Divergencia de ventas, caja y precio** (`cash_price_divergence`). Tres series en porcentaje. Base común de 0 % con FCF normalizado inicial positivo. Identificar fecha y recorte o separar serie sin base válida.
-- **Tabla · Caja y múltiplos después de resultados** (`cash_market_history`). Periodo · Publicación · Cierre · Precio · Ventas · EV · FCF norm. · FCF conv. · EV / N · EV / C. Enlazar a CFO, CapEx, componentes del flujo, impuestos, ajustes, FCFF económico, acciones, deuda, caja, cotizaciones y fuentes.
-- **Tabla · Sensibilidad estática del múltiplo de salida** (`cash_exit_sensitivity`). Referencia · EV / FCF · Precio USD · CAGR · Entrada 15 %. Elegido, actual, mediana, media, pares y actual ±20 %. Documentar cada N/M o N/D y el puente de derechos.
 
 Usar los mismos eventos y unidades en las cinco representaciones. La referencia comparte el último balance conocido y se distingue del histórico en los dos ejes y en la tabla. El cierre debe ser estrictamente posterior a la divulgación. Evitar precios ex ante combinados con información posterior. Si una corrección cambia el perímetro, mostrar ambos cálculos e identificar los periodos afectados.
 
@@ -415,124 +1466,24 @@ En web, colocar el archivo de fuentes en un desplegable tras la portada y antes 
 **Protocolo de las dos gráficas originales y sus tres ampliaciones.** Usar cinco años de referencia, puntos trimestrales y un origen común (objetivo: 21 observaciones con extremos separados por cinco años); si hay menos historia tras IPO o faltan datos comparables, usar toda la disponible y explicar la limitación. Registrar trimestre fiscal y fecha efectiva de publicación; asociar el cierre de la primera sesión completa posterior a la divulgación (si la publicación es antes de la apertura se admite el cierre de esa sesión con hora verificada). No usar cotización previa a la disponibilidad del dato. Cada observación usa exclusivamente cifras conocidas entonces, incluida la información de balance y acciones; conservar fecha de corte y de mercado, fuente y revisiones. Un punto adicional a fecha de valoración, si está sustentado, se identifica como tal y utiliza los últimos LTM y balance publicados entonces. No mezclar precios de fechas diferentes, ni interpolar ventas/múltiplos faltantes ni anticipar resultados. Mantener el calendario común en ambas figuras; huecos visibles, no ceros ficticios.
 
 - Ventas LTM = suma de los cuatro trimestres fiscales realizados consecutivos de un mismo perímetro contable/moneda; si hay semestres, usar el último año móvil calculable y declarar frecuencia adaptada. Ajustar divisiones de acciones en precio y acciones compatibles, no dividendos: la línea representa **precio**, no rentabilidad total (que se estudia separadamente en 9.11). Si hay cambio de moneda, perímetro, ADR o clases, documentar conversiones, efectos y comparabilidad; no empalmar bases incoherentes.
+
 - Gráfica `sales_price_indexed`: barras doradas = `100 × (Ventas_LTM_t / Ventas_LTM_0 − 1)`; línea azul marino = `100 × (Precio_ajustado_t / Precio_ajustado_0 − 1)`. Un único eje Y en %, cero visible, escala que incluya los valores negativos y los dos máximos. Ambos denominadores positivos, misma fecha inicial con datos válidos. Sin reindexar cada serie por separado. Mostrar inicio, final, cambio acumulado, CAGR con fechas efectivas, y divergencias relevantes, no correlación causal.
+
 - Gráfica `sales_multiple_overlay`: barras doradas = ventas LTM absolutas en millones de moneda declarada, eje izquierdo desde cero; línea azul marino = EV/ventas LTM, eje derecho en veces (x); incluir P/S LTM como línea secundaria discontinua con leyenda cuando sea calculable, reproduciendo también la comparación de capitalización de mercado con ventas. `P/S_t = Capitalización_t / Ventas_LTM_t`; `EV/ventas_t = EV_t / Ventas_LTM_t`; `Capitalización_t = Σ(precio_clase_t × acciones_en_circulación_clase_t)` en base compatible, no usar media ponderada de BPA ni capitalización actual retroactiva. `EV_t = Capitalización_t + deuda financiera + preferentes + participaciones no controladoras − caja/inversiones financieras no operativas elegibles`, conciliando otras obligaciones y arrendamientos según política consistente, sin duplicar convertibles ni derechos. Las ventas y EV/capitalización se expresan en la misma moneda. Denominadores nulos/negativos: N/M; falta de operandos: N/D. Para sectores financieros u otros donde EV/ventas no sea económico, conservar la familia y justificar una métrica/múltiplo sectorial coherente y denominador; distinguir el contraste P/S si es significativo. No llamar EV/ventas a una métrica distinta. Nunca fabricar serie.
+
 - Presentación en web y PDF: SVG autocontenido, identidad editorial azul marino/dorado, títulos, leyendas, unidades, fechas inicial/final y fuentes públicas localizables; mostrar valores extremos y actual sin solapamientos, no recortar ejes para exagerar divergencias. Los dos gráficos y la tabla comparten datos sin redondear; los redondeos son solo de presentación. La tabla y registro numérico incluyen precio sin ajuste cuando proceda, acciones por clase, deuda, caja, preferentes, minoritarios, otros ajustes, FX, fuente/localizador y fecha de cada operando; registrar fórmulas, exclusiones y cada valor trazable. Conservar serie en el modelo público. Si una familia no se puede producir, mostrar laguna y tramitar excepción explícita; no certificar un marcador vacío.
 
 **Lectura obligatoria para valoración (9.4 → 9.5–9.7).** Cuantificar ventas y precio acumulados, CAGR, ventas por acción y cambio del múltiplo (actual, mediana, dispersión, mínimo/máximo, n válido y, si n permite, percentiles; fechas de extremos). Para una clase equivalente con capitalización y acciones compatibles, descomponer el cambio de precio sin dividendos por identidad `P_t/P_0 = (Ventas_t/Ventas_0) × [(P/S)_t/(P/S)_0] × (Acciones_0/Acciones_t)`; para varias clases no equivalentes o cambios de instrumento, reconciliar por clase o declarar no aplicable. EV/ventas no es P/S: su puente a equity debe incorporar cambios de deuda, caja, otros derechos y acciones. En cada escenario explicar qué parte del valor procede de crecimiento, margen/flujo y múltiplo, y si el múltiplo elegido supone mantenimiento, expansión o compresión respecto al actual y al rango histórico. Cuando sea significativo calcular `EV/ventas implícito = EV objetivo / ventas LTM proyectadas` y P/S implícito compatible a la fecha objetivo. Explicar el desacople frente a márgenes, ROIC, dilución, adquisiciones, apalancamiento, regulación y cambios contables; contrastar con múltiplos/DCF. La caída de P/S o EV/ventas no prueba infravaloración ni obliga a reversión a la media. No sustituir MIDAS, fijar un múltiplo por el gráfico ni calibrarlo al precio deseado.
-
-**9.5. Valoración por múltiplos**
-
-- **Tabla: Puente al accionista y valoración por múltiplos** (`multiple_valuation`). Columnas mínimas: Escenario · Métrica terminal · Múltiplo terminal · EV · Caja y deuda · Otros derechos · Equity · Acciones diluidas · Precio por acción · Justificación. Alcance: Tres escenarios; cálculo completo y múltiplo sustentado.
-
-**9.6. Descuento de flujos de caja (DCF)**
-
-- **Tabla: Descuento de flujos de caja** (`dcf_valuation`). Columnas mínimas: Escenario · Ejercicio · FCFF o FCFE · Tasa de descuento · Factor descuento · Valor presente · Valor terminal · EV o equity · Precio por acción. Alcance: WACC o coste del equity, crecimiento terminal, reinversión y fecha de valoración explícitos.
-
-**9.7. Escenarios Bear, Base y Bull**
-
-- **Tabla: Contraste económico de escenarios** (`scenario_comparison`). Columnas mínimas: Escenario · Crecimiento · Margen · Reinversión · Financiación · Múltiplo · Supuestos diferenciadores · Condiciones de invalidación. Alcance: Bear, Base y Bull; estrés separado cuando corresponda; sin probabilidades inventadas.
-
-**9.8. Precios objetivos y CAGR**
-
-- **Tabla: Objetivos y CAGR** (`price_cagr`). Columnas mínimas: Escenario · Precio de referencia · Fecha de referencia · Precio objetivo · Fecha objetivo · Años efectivos · CAGR precio · Retorno total si procede. Alcance: Tres escenarios; dividendos, divisa e impuestos tratados explícitamente.
-- **Gráfica: Precios objetivo y CAGR de los escenarios bajista, central y alcista** (`scenario_targets`). Formato: Barras horizontales. Series y contenido: Precios objetivo Bear/Base/Bull, referencia y CAGR; sin mezclar escalas.
-- **Gráfica: Trayectorias ilustrativas del precio por escenario** (`scenario_paths`). Formato: Trayectorias ilustrativas. Series y contenido: Interpolación geométrica entre referencia y objetivos; no predicciones intermedias.
-- **Gráfica: Rentabilidad acumulada por escenario** (`scenario_total_return`). Formato: Barras divergentes. Series y contenido: Retorno acumulado por escenario y horizonte; distinguir precio y total return.
-
-**9.9. Margen de seguridad y precios de entrada**
-
-- **Tabla: Precios de entrada y margen de seguridad** (`entry_thresholds`). Columnas mínimas: Escenario · Objetivo · P10 · P12 · P15 · P20 · Precio de referencia · Margen de seguridad · Fórmula. Alcance: Retornos anuales requeridos; comparar precios de la misma fecha y moneda.
-- **Gráfica: Precio de referencia frente al precio de entrada para obtener un 15 % anual** (`entry_price`). Formato: Barras o umbrales. Series y contenido: Precio de referencia frente a P15 y, si procede, P10/P12/P20.
-
-**9.10. Análisis de sensibilidad**
-
-- **Tabla: Sensibilidades de valoración** (`sensitivity_grid`). Columnas mínimas: Escenario · Variable A · Variable B · Rango A · Rango B · Precio o CAGR resultante · Supuestos fijos. Alcance: Matriz de múltiplo/métrica terminal; WACC/g para DCF y variables operativas o financiación materiales.
-- **Gráfica: Sensibilidad de la valoración a las hipótesis y al múltiplo de salida** (`valuation_sensitivity`). Formato: Mapa de calor y tornado. Series y contenido: Precio o CAGR en rejilla de múltiplo y métrica; DCF WACC/g y variables materiales.
-
-**9.10.1. Éxito extraordinario**
 
 Epígrafe obligatorio dentro de 9.10, antes de 9.11, en tesis nuevas y revisiones. Incluirlo en el índice y el cuerpo de la web, en el mismo lugar del PDF y en el resumen y las fórmulas del Google Sheets oficial. La tabla debe enlazar a la sección de la propia tesis. Se mantienen los trece capítulos y los 99 epígrafes principales. Explicar la diferencia frente a Bull y, cuando exista, frente al plan de dirección. Identificar un mecanismo observable, umbrales, plazos, evidencias en ambos sentidos y condiciones de invalidación. Separar cuánto aporta la operación y cuánto el múltiplo. Mostrar la inversión exigida, la capacidad de financiarla y el efecto por acción tras deuda y dilución.
 
 Si la sensibilidad es defendible y se ha validado, publicar el precio con su moneda, el CAGR por fechas de 9.8 y la nota de supuestos. El cálculo usa el precio sin redondear y el mismo plazo efectivo. No asignar probabilidad ni incluir la sensibilidad en la Base, la entrada al 15 % o el retorno esperado. Si faltan datos o validación, indicar el estado, el motivo y qué permitiría reabrir el caso. Las salidas numéricas quedan sin valor. Comprobar la concordancia entre web, PDF, hoja nativa, tabla de seguimiento y CSV.
 
-**9.11. Alfa histórico y rentabilidad relativa**
-
-- **Tabla: Rentabilidad relativa, alfa y riesgo** (`alpha_history`). Columnas mínimas: Ventana y frecuencia · Índice de referencia · Moneda · Observaciones · Rentabilidad total anualizada acción · Rentabilidad total anualizada índice · Exceso anualizado · Beta · Alfa Jensen anualizado · R² · Intervalo de confianza del alfa · Fuente. Alcance: Ventana objetivo cinco años, retornos mensuales coincidentes, dividendos y splits; índice principal de mercado y contraste sectorial; mínimo 36 meses para regresión, tasa libre de riesgo compatible; no confundir exceso con alfa.
-- **Gráfica: Rentabilidad total histórica frente al benchmark** (`relative_total_return`). Formato: Líneas de rentabilidad total indexada. Series y contenido: Acción e índice de mercado y sectorial cuando haya datos, base 100 en fecha común, misma moneda y dividendos.
-- **Gráfica: Evolución histórica del alfa y la beta** (`rolling_alpha_beta`). Formato: Líneas en paneles. Series y contenido: Alfa de Jensen anualizado y beta móvil sobre 36 meses si hay historia suficiente; mostrar período, incertidumbre y tasa libre de riesgo.
-
-**9.12. Fuentes de alfa potencial**
-
-- **Tabla: Fuentes de alfa potencial** (`alpha_thesis`). Columnas mínimas: Expectativa del mercado y evidencia · Hipótesis propia · Diferencia · Mecanismo de reconocimiento · Efecto en flujo o múltiplo · Catalizador · Riesgo e invalidación · Fuente. Alcance: Identificar la visión diferencial verificable; no prometer alfa ni atribuir probabilidad; retorno futuro relativo solo si se modela benchmark comparable.
-
-### 10. Cálculos y trazabilidad numérica (`calculations`)
-
-**10.1. Datos de partida y fuentes**
-
-- **Tabla: Registro numérico de datos e hipótesis** (`input_registry`). Columnas mínimas: ID · Variable · Valor · Unidad · Período · Tipo de dato · Fuente y localizador · Limitación. Alcance: Todas las magnitudes económicas materiales, sin números huérfanos.
-
-**10.2. Fórmulas utilizadas**
-
-- **Tabla: Registro de fórmulas** (`formula_registry`). Columnas mínimas: ID · Resultado · Fórmula · Operandos con ID · Convención · Unidad · Resultado reproducido. Alcance: Fórmulas de históricos, proyecciones, valoración y alfa.
-
-**10.3. Justificación de hipótesis**
-
-- **Tabla: Justificación de hipótesis** (`assumption_register`). Columnas mínimas: ID · Hipótesis · Ancla · Evidencia favorable · Evidencia contraria · Sensibilidad · Juicio. Alcance: Cada hipótesis material.
-
-**10.4. Desarrollo reproducible de los cálculos**
-
-- **Tabla: Conciliación de cálculos y modelo** (`calculation_reconciliation`). Columnas mínimas: ID · Resultado publicado · Resultado reproducido · Diferencia · Tolerancia · Ruta del modelo · Estado. Alcance: Incluir resultados intermedios y control de todos los outputs.
-
-### 11. Riesgos e invalidación de la tesis (`risks`)
-
-**11.1. Riesgos estructurales y coyunturales**
-
-- **Tabla: Matriz de riesgos** (`risk_register`). Columnas mínimas: Riesgo · Origen · Impacto · Horizonte · Probabilidad cualitativa justificada · Escenario o variable · Mitigación · Fuente. Alcance: Riesgos específicos y materiales; no inventar probabilidades.
-
-**11.2. Tesis bajista y argumentos contrarios**
-
-- **Tabla: Argumentos contrarios a la tesis** (`contrarian_case`). Columnas mínimas: Afirmación · Evidencia contraria · Mecanismo · Implicación · Respuesta o reserva · Fuente. Alcance: Principal caso contrario y escenarios de deterioro.
-
-**11.3. Indicadores de alerta**
-
-**11.4. Condiciones de invalidación**
-
-- **Tabla: Condiciones de invalidación** (`invalidation_rules`). Columnas mínimas: Hipótesis · Indicador · Umbral o condición verificable · Fuente · Acción analítica · Puerta afectada. Alcance: Distinguir alerta, revisión e invalidación.
-
-### 12. Fuentes y seguimiento documental (`monitoring`)
-
-**12.1. Informes oficiales**
-
-- **Tabla: Índice documental y de fuentes** (`document_index`). Columnas mínimas: ID · Documento o fuente · Tipo · Ejercicio o fecha · Localizador · Estado de revisión · Enlace. Alcance: Incluir informes, llamadas, presentaciones y estudios sectoriales; conciliar corpus.
-
-**12.2. Conferencias de resultados**
-
-**12.3. Presentaciones a inversores**
-
-**12.4. Fuentes sectoriales**
-
-**12.5. Calendario de próximos acontecimientos**
-
-- **Tabla: Calendario de seguimiento** (`event_calendar`). Columnas mínimas: Fecha · Evento · Confirmado o estimado · KPI o documento esperado · Implicación · Fuente. Alcance: Resultados, vencimientos, decisiones regulatorias y otros hitos.
-
-### 13. Conclusión de inversión (`conclusion`)
-
-**13.1. Evaluación de la calidad del negocio**
-
-**13.2. Evaluación de la oportunidad bursátil**
-
-**13.3. Conclusión definitiva**
-
-**13.4. Historial de actualizaciones**
-
-- **Tabla: Historial de actualizaciones** (`revision_history`). Columnas mínimas: Fecha · Cambio material · Evidencia o motivo · Efecto en supuestos o conclusión. Alcance: Únicamente al final; no reproducir informes anteriores.
-
 ### Contrato de migración y revisión
 
-Cada tesis que se migre declara la versión vigente de `THESIS_FRAMEWORK` en `framework_version`. En esta revisión es 2026-12-14.2. Las ediciones históricas conservan su propia versión. El mapa `section_layout` identifica los doce capítulos posteriores al resumen, en el orden fijo, mediante anclas exactas y únicas del texto. Los subepígrafes se escriben como líneas `### Título exacto` dentro de su capítulo; subniveles adicionales pueden documentarse sin alterar el índice obligatorio. Los PDF migrados usan el mismo render que la web.
+Cada edición declara la versión exacta. La versión histórica firmada sigue su contrato archivado. Solo el expediente de entrega revisado puede acreditar una migración.
 
-G05 requiere `framework_coverage` con versión, capítulos, subepígrafes, `tables` y `charts`. Cada entrega obligatoria registra ID, capítulo (`section`), subepígrafe exacto (`subsection`), estado, localizador web y PDF y referencias a los datos (`source_refs`); cada tabla añade `columns` con todas las columnas mínimas. Una entrega adicional puede registrarse con ID distinto y ubicación, fuentes y localizadores. Una excepción requiere autorización explícita del propietario y evidencia. El control automático comprueba el contrato declarado y el índice del texto; el revisor verifica que cada entrega realmente exista en el lugar indicado en ambos formatos, con los datos, columnas, figuras y reconciliaciones exigidos. El registro no sustituye la comprobación de contenido.
+G05 coteja la secuencia completa real de ambos formatos con el contrato. Las posiciones llevan identificadores tipados, anclas, localizadores del PDF, registro numérico y referencia de evidencia. Un campo adicional o una entrega fuera de lugar también bloquean. Las excepciones requieren razón, alcance, evidencia y autorización expresa del propietario para emisor, posición y versión. No alteran el orden. Las fuentes permanecen al inicio de la web y al cierre del PDF.
 
 ## 2. Cobertura sustantiva
 
@@ -657,17 +1608,17 @@ Dentro de 9.4, conservar los 99 epígrafes canónicos (los siguientes son subdiv
 6. **9.4.6 Selección del múltiplo terminal**: evidencia, crecimiento, rentabilidad, reinversión y duración por escenario; conectar el dictamen con la elección y el contraste DCF.
 7. **9.4.7 Sensibilidad y condiciones de invalidación**: escenarios, referencias alternativas y condiciones para reabrir el cálculo, con fuentes y fórmulas intermedias.
 
-Usar los SVG originales dorado/azul marino de HIMS como referencia de estilo y mantener una paleta semántica homogénea: ventas doradas, cotización azul marino, series de caja o clientes diferenciadas, líneas secundarias discontinuas, ejes y unidades explícitos, fechas comunes, N/M sin unir huecos. No modificar datos ni escalas por razones decorativas. Las tablas de síntesis no sustituyen los registros ni cambian el mínimo de familias del marco.
+Usar los SVG originales dorado/azul marino de HIMS como referencia de estilo y mantener una paleta semántica homogénea: ventas doradas, cotización azul marino, series de caja o clientes diferenciadas, líneas secundarias discontinuas, ejes y unidades explícitos, fechas comunes, N/M sin unir huecos. No modificar datos ni escalas por razones decorativas. Las tablas de síntesis no sustituyen los registros y deben ocupar las posiciones definidas por el contrato.
 
-La primera aplicación de este orden es una capa editorial web de HIMS 9.4.5, sin cambiar su motor, precio, actas ni Google Sheets. La síntesis se deriva de las cifras vigentes, no recibe una nueva aprobación independiente por este cambio de presentación. El PDF privado de 214 páginas conserva la maquetación revisada; identificar esta diferencia y llevar el orden a las nuevas entregas web/PDF cuando corresponda su revisión y regeneración autorizada. Las otras tesis conservan resultados y documentos.
+El marco 2026-12-15.1 integra la lectura completa de 9.4 en la web y el PDF. La matriz activa de 9.4.4 es la única fuente de sus paneles impresos. Se preserva la fecha anterior de recuento en el expediente firmado. El dictamen de 9.4.5 utiliza el mismo cálculo en ambos medios. Las revisiones económicas históricas conservan su propio alcance.
 
 ## Correspondencia bidireccional entre puertas y epígrafes
 
-Mapa operativo de responsabilidades (47 pasos, 99 epígrafes y siete subdivisiones de 9.4, sin añadir capítulos). Cada epígrafe tiene un único paso de creación. Los pasos de complemento completan o actualizan su contenido; los de evidencia suministran datos o fuentes; los de revisión comprueban o refutan, no crean por defecto. Cuando un mismo paso tiene varias funciones sobre un epígrafe se registra la más directa en el orden creación, complemento, evidencia y revisión. Las revisiones globales incluyen los 99 epígrafes y las siete subdivisiones. Esta asignación no modifica los criterios de ratificación ni acredita el progreso de ningún emisor. En cada investigación se documentan el contenido y la evidencia en el epígrafe correspondiente y se conserva la distinción entre avance de redacción y aprobación de puertas.
+Mapa operativo de responsabilidades (47 pasos y todas las posiciones del contrato activo, incluidas las subdivisiones). Cada epígrafe tiene un único paso de creación. Los pasos de complemento completan o actualizan su contenido; los de evidencia suministran datos o fuentes; los de revisión comprueban o refutan, no crean por defecto. Cuando un mismo paso tiene varias funciones sobre un epígrafe se registra la más directa en el orden creación, complemento, evidencia y revisión. Las revisiones globales incluyen los 99 epígrafes y las siete subdivisiones. Esta asignación no modifica los criterios de ratificación ni acredita el progreso de ningún emisor. En cada investigación se documentan el contenido y la evidencia en el epígrafe correspondiente y se conserva la distinción entre avance de redacción y aprobación de puertas.
 
 La fuente de la correspondencia es `METHOD_EPIGRAPH_PLAN` en `src/site.mjs`; las dos vistas de Metodología y las tablas de referencia se derivan de ella. Los enlaces de la web permiten saltar del paso al epígrafe y viceversa. No se asigna una segunda creación por una revisión o por una actualización.
 
-Vista por epígrafe. Véase la vista por paso en `THESIS_RESEARCH_PROTOCOL.md`. Las subdivisiones 9.4.1–9.4.7 no incrementan el recuento oficial de 99.
+Vista por epígrafe. Véase la vista por paso en `THESIS_RESEARCH_PROTOCOL.md`. Las subdivisiones de todos los capítulos se enumeran aparte de los 99 epígrafes principales.
 
 <!-- BEGIN METHOD_EPIGRAPH_BY_NUMBER -->
 | Epígrafe | Se crea en | Se completa en | Evidencia de | Revisión en |
@@ -697,38 +1648,66 @@ Vista por epígrafe. Véase la vista por paso en `THESIS_RESEARCH_PROTOCOL.md`. 
 | 3.4 · PESTEL — entorno tecnológico | G02.02 | — | — | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
 | 3.5 · PESTEL — entorno ecológico | G02.02 | — | — | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
 | 3.6 · PESTEL — entorno legal | G02.02 | — | — | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 3.6.1 · Actualizaciones regulatorias materiales | G02.02 | — | — | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
 | 3.7 · Tamaño de mercado: TAM, SAM y SOM | G02.02 | — | — | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
 | 3.8 · Evolución y perspectivas del sector | G02.02 | — | — | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
 | 3.9 · Porter — rivalidad entre competidores | G02.02 | G02.03 | — | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 3.9.1 · Competencia y creación de valor | G02.02 | G02.03 | — | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
 | 3.10 · Porter — poder de negociación de los clientes | G02.02 | G02.03 | — | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
 | 3.11 · Porter — amenaza de nuevos competidores | G02.02 | G02.03 | — | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
 | 3.12 · Porter — amenaza de productos sustitutivos | G02.02 | G02.03 | — | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
 | 3.13 · Porter — poder de negociación de los proveedores | G02.02 | G02.03 | — | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
 | 3.14 · Análisis individualizado de competidores | G02.03 | G03.05 | G02.02 | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 3.14.1 · Posición en la cadena de valor | G02.03 | G03.05 | G02.02 | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
 | 3.15 · Cuotas de mercado y posicionamiento competitivo | G02.03 | — | G02.02 | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 3.15.1 · Límites de comparabilidad | G02.03 | — | G02.02 | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
 | 4.1 · Capacidades comerciales | G02.04 | — | G01.03, G02.01 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 4.1.1 · Límites de las métricas por unidad | G02.04 | — | G01.03, G02.01 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
 | 4.2 · Capacidades técnicas y productivas | G02.04 | — | G01.03, G01.06, G02.01 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
 | 4.3 · Capacidad de innovación e I+D | G02.04 | — | G01.03, G01.06 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
 | 4.4 · Recursos humanos y organizativos | G02.04 | G02.06 | G01.03, G01.09 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
 | 4.5 · Ventajas competitivas (MOAT) | G02.04 | — | G02.02, G02.03 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 4.5.1 · Prueba de durabilidad de la ventaja | G02.04 | — | G02.02, G02.03 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
 | 4.6 · Escalabilidad y poder de fijación de precios | G02.04 | G02.05 | G02.01, G02.03 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
 | 4.7 · Análisis VRIO | G02.04 | — | — | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
 | 5.1 · Diagrama Sankey de la cuenta de resultados | G02.05 | — | G01.03, G01.04 | G02.09, G03.10, G04.01, G04.02, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
 | 5.2 · Evolución histórica de ingresos y beneficios | G02.05 | — | G01.03, G01.04, G01.05 | G02.09, G03.10, G04.01, G04.02, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
 | 5.3 · Estructura de costes y márgenes | G02.05 | — | G01.03, G01.04, G01.05 | G02.09, G03.10, G04.01, G04.02, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 5.3.1 · Calidad del resultado y recuperación necesaria | G02.05 | — | G01.03, G01.04, G01.05 | G02.09, G03.10, G04.01, G04.02, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 5.3.2 · Efectos del calendario y normalización | G02.05 | — | G01.03, G01.04, G01.05 | G02.09, G03.10, G04.01, G04.02, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
 | 5.4 · Generación de flujo de caja libre | G02.05 | G03.03 | G01.03, G01.04, G01.05 | G02.09, G03.10, G04.01, G04.02, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 5.4.1 · Conciliación de flujo equivalente y efectivo | G02.05 | G03.03 | G01.03, G01.04, G01.05 | G02.09, G03.10, G04.01, G04.02, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
 | 5.5 · Balance y endeudamiento | G02.05 | G03.04 | G01.03, G01.04, G01.10 | G02.09, G03.10, G04.01, G04.02, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 5.5.1 · Compromisos, arrendamientos y divisas | G02.05 | G03.04 | G01.03, G01.04, G01.10 | G02.09, G03.10, G04.01, G04.02, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
 | 5.6 · ROIC y tasa de reinversión | G02.05 | G02.07, G03.03 | G01.03, G01.04 | G02.09, G03.10, G04.01, G04.02, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
 | 5.7 · Capital circulante | G02.05 | G03.03 | G01.03, G01.04 | G02.09, G03.10, G04.01, G04.02, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
 | 5.8 · Dilución y evolución del beneficio por acción | G02.05 | G03.04 | G01.03, G01.04, G01.10 | G02.09, G03.10, G04.01, G04.02, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 5.8.1 · Ejecución financiera por acción y remuneración en acciones | G02.05 | G03.04 | G01.03, G01.04, G01.10 | G02.09, G03.10, G04.01, G04.02, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
 | 5.9 · Banderas rojas contables | G02.05 | — | G01.03, G01.04 | G02.09, G03.10, G04.01, G04.02, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
 | 6.1 · Análisis individual de los principales directivos | G02.06 | — | G01.09 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 6.1.1 · Dirección e incentivos | G02.06 | — | G01.09 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 6.1.2 · Capacidades y pruebas pendientes | G02.06 | — | G01.09 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
 | 6.2 · Comparación de equipos directivos con competidores | G02.03 | G02.06 | — | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
 | 6.3 · Trayectoria profesional y reputación | G02.06 | — | G01.09 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 6.3.1 · Resultados en mandatos previos | G02.06 | — | G01.09 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 6.3.2 · Evidencia adversa de ejecución | G02.06 | — | G01.09 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
 | 6.4 · Remuneración e incentivos | G02.06 | — | G01.09 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 6.4.1 · Conflictos y operaciones vinculadas | G02.06 | — | G01.09 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 6.4.2 · Exposición económica de los directivos | G02.06 | — | G01.09 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
 | 6.5 · Skin in the game y estructura accionarial | G02.06 | — | G01.09 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 6.5.1 · Incentivos y control | G02.06 | — | G01.09 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 6.5.2 · Contrapesos y sucesión | G02.06 | — | G01.09 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 6.5.3 · Participación frente a retribución | G02.06 | — | G01.09 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
 | 6.6 · Cumplimiento histórico de objetivos y guidance | G02.07 | — | G01.03, G01.04, G01.05, G01.06, G01.07, G01.08, G02.06 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 6.6.1 · Cronología y evaluación de previsiones | G02.07 | — | G01.03, G01.04, G01.05, G01.06, G01.07, G01.08, G02.06 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 6.6.2 · Previsión y resultado | G02.07 | — | G01.03, G01.04, G01.05, G01.06, G01.07, G01.08, G02.06 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 6.6.3 · Revisión del plan estratégico | G02.07 | — | G01.03, G01.04, G01.05, G01.06, G01.07, G01.08, G02.06 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 6.6.4 · Desviaciones y excepciones | G02.07 | — | G01.03, G01.04, G01.05, G01.06, G01.07, G01.08, G02.06 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 6.6.5 · Política de ejecución y dictamen | G02.07 | — | G01.03, G01.04, G01.05, G01.06, G01.07, G01.08, G02.06 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
 | 6.7 · Política de asignación de capital | G02.07 | — | G01.10, G01.11, G02.05, G02.06 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 6.7.1 · Ejecución y asignación | G02.07 | — | G01.10, G01.11, G02.05, G02.06 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 6.7.2 · Caso de inversión material | G02.07 | — | G01.10, G01.11, G02.05, G02.06 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 6.7.3 · Evaluación conjunta y diligencia pendiente | G02.07 | — | G01.10, G01.11, G02.05, G02.06 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
 | 7.1 · Debilidades | G02.08 | — | G02.04 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
 | 7.2 · Amenazas | G02.08 | — | G02.02, G02.03 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
 | 7.3 · Fortalezas | G02.08 | — | G02.04 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
@@ -738,13 +1717,42 @@ Vista por epígrafe. Véase la vista por paso en `THESIS_RESEARCH_PROTOCOL.md`. 
 | 7.7 · Estrategia empresarial y objetivos | G02.07 | G02.08 | G01.06, G01.07, G01.08, G01.11 | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
 | 7.8 · Evaluación crítica de la estrategia de la dirección | G02.07 | G02.08 | G01.07, G01.08, G02.06 | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
 | 8.1 · Motores de crecimiento | G02.08 | — | G01.06, G02.01, G02.02, G02.04 | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 8.1.1 · Precio, captación e inversión | G02.08 | — | G01.06, G02.01, G02.02, G02.04 | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 8.1.2 · Integración y ventaja competitiva | G02.08 | — | G01.06, G02.01, G02.02, G02.04 | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
 | 8.2 · Crecimiento orgánico e inorgánico | G02.05 | G02.07, G02.08 | G01.03, G01.06, G01.11, G02.01 | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 8.2.1 · Cambios de perímetro | G02.05 | G02.07, G02.08 | G01.03, G01.06, G01.11, G02.01 | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 8.2.2 · Mezcla de productos y precios | G02.05 | G02.07, G02.08 | G01.03, G01.06, G01.11, G02.01 | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 8.2.3 · Mejora regional y evidencia | G02.05 | G02.07, G02.08 | G01.03, G01.06, G01.11, G02.01 | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 8.2.4 · Puente orgánico y adquirido | G02.05 | G02.07, G02.08 | G01.03, G01.06, G01.11, G02.01 | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
 | 8.3 · Nuevas oportunidades de negocio | G02.08 | — | G01.06, G01.11, G02.01, G02.02 | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
 | 8.4 · Opcionalidades futuras | G02.08 | — | G01.06, G01.11 | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
 | 8.5 · Catalizadores e indicadores de seguimiento | G02.08 | — | G01.06, G01.07, G01.08, G01.11 | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 8.5.1 · Calendario de reconocimiento | G02.08 | — | G01.06, G01.07, G01.08, G01.11 | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 8.5.2 · Competencia y coste | G02.08 | — | G01.06, G01.07, G01.08, G01.11 | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 8.5.3 · Extraordinarios y acciones | G02.08 | — | G01.06, G01.07, G01.08, G01.11 | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 8.5.4 · Calidad de caja | G02.08 | — | G01.06, G01.07, G01.08, G01.11 | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 8.5.5 · Traducción a escenarios | G02.08 | — | G01.06, G01.07, G01.08, G01.11 | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 8.5.6 · Resultados que cambiarían la decisión | G02.08 | — | G01.06, G01.07, G01.08, G01.11 | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
 | 9.1 · Hipótesis de partida | G03.01 | G03.02, G03.07 | G01.01, G01.06, G01.07, G01.08, G02.05, G02.07, G02.08 | G03.10, G04.02, G04.03, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 9.1.1 · Alcance del cierre | G03.01 | G03.02, G03.07 | G01.01, G01.06, G01.07, G01.08, G02.05, G02.07, G02.08 | G03.10, G04.02, G04.03, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 9.1.2 · Ingresos y unidades | G03.01 | G03.02, G03.07 | G01.01, G01.06, G01.07, G01.08, G02.05, G02.07, G02.08 | G03.10, G04.02, G04.03, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 9.1.3 · Gastos exigidos por el plan | G03.01 | G03.02, G03.07 | G01.01, G01.06, G01.07, G01.08, G02.05, G02.07, G02.08 | G03.10, G04.02, G04.03, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 9.1.4 · Del compromiso a la base | G03.01 | G03.02, G03.07 | G01.01, G01.06, G01.07, G01.08, G02.05, G02.07, G02.08 | G03.10, G04.02, G04.03, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 9.1.5 · Inversión, escala y calidad de caja | G03.01 | G03.02, G03.07 | G01.01, G01.06, G01.07, G01.08, G02.05, G02.07, G02.08 | G03.10, G04.02, G04.03, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 9.1.6 · Presupuesto de coste en el año del plan | G03.01 | G03.02, G03.07 | G01.01, G01.06, G01.07, G01.08, G02.05, G02.07, G02.08 | G03.10, G04.02, G04.03, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 9.1.7 · Horizonte de salida | G03.01 | G03.02, G03.07 | G01.01, G01.06, G01.07, G01.08, G02.05, G02.07, G02.08 | G03.10, G04.02, G04.03, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 9.1.8 · Conciliación de objetivos y escenario central | G03.01 | G03.02, G03.07 | G01.01, G01.06, G01.07, G01.08, G02.05, G02.07, G02.08 | G03.10, G04.02, G04.03, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 9.1.9 · Margen requerido y coste por unidad | G03.01 | G03.02, G03.07 | G01.01, G01.06, G01.07, G01.08, G02.05, G02.07, G02.08 | G03.10, G04.02, G04.03, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
 | 9.2 · Proyecciones financieras a cinco años | G03.02 | G03.03, G03.04, G03.07 | G02.05, G03.01 | G03.10, G04.02, G04.03, G04.04, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 9.2.1 · Del resultado ajustado a efectivo | G03.02 | G03.03, G03.04, G03.07 | G02.05, G03.01 | G03.10, G04.02, G04.03, G04.04, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 9.2.2 · Periodo de enlace | G03.02 | G03.03, G03.04, G03.07 | G02.05, G03.01 | G03.10, G04.02, G04.03, G04.04, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 9.2.3 · Criterio contable y proyección | G03.02 | G03.03, G03.04, G03.07 | G02.05, G03.01 | G03.10, G04.02, G04.03, G04.04, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
 | 9.3 · Necesidades de inversión y financiación | G03.04 | G03.07 | G01.10, G01.11, G02.05, G02.07, G03.01, G03.02, G03.03 | G03.10, G04.02, G04.03, G04.04, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 9.3.1 · Calendario de obligaciones | G03.04 | G03.07 | G01.10, G01.11, G02.05, G02.07, G03.01, G03.02, G03.03 | G03.10, G04.02, G04.03, G04.04, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 9.3.2 · Otros compromisos | G03.04 | G03.07 | G01.10, G01.11, G02.05, G02.07, G03.01, G03.02, G03.03 | G03.10, G04.02, G04.03, G04.04, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 9.3.3 · Capital externo condicionado | G03.04 | G03.07 | G01.10, G01.11, G02.05, G02.07, G03.01, G03.02, G03.03 | G03.10, G04.02, G04.03, G04.04, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 9.3.4 · Coste y dilución | G03.04 | G03.07 | G01.10, G01.11, G02.05, G02.07, G03.01, G03.02, G03.03 | G03.10, G04.02, G04.03, G04.04, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 9.3.5 · Límite de continuidad | G03.04 | G03.07 | G01.10, G01.11, G02.05, G02.07, G03.01, G03.02, G03.03 | G03.10, G04.02, G04.03, G04.04, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
 | 9.4 · Análisis histórico de múltiplos | G03.05 | — | G01.01, G01.03, G01.04, G01.05, G02.05 | G03.10, G04.02, G04.03, G04.05, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
 | 9.4.1 · Divergencia entre negocio y cotización | G03.05 | — | G01.04, G01.05 | G03.10, G04.02, G04.03, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
 | 9.4.2 · Evolución histórica de múltiplos | G03.05 | — | G01.04, G01.05 | G03.10, G04.02, G04.03, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
@@ -754,23 +1762,47 @@ Vista por epígrafe. Véase la vista por paso en `THESIS_RESEARCH_PROTOCOL.md`. 
 | 9.4.6 · Selección del múltiplo terminal | G03.06 | G03.07, G03.08 | G03.05 | G03.10, G04.02, G04.03, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
 | 9.4.7 · Sensibilidad y condiciones de invalidación | G03.07 | G03.09, G04.04 | G03.06 | G03.10, G04.02, G04.03, G04.05, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
 | 9.5 · Valoración por múltiplos | G03.06 | G03.09 | G03.02, G03.03, G03.04, G03.05 | G03.10, G04.02, G04.03, G04.05, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 9.5.1 · Derechos, financiación y precio | G03.06 | G03.09 | G03.02, G03.03, G03.04, G03.05 | G03.10, G04.02, G04.03, G04.05, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
 | 9.6 · Descuento de flujos de caja (DCF) | G03.08 | G03.09 | G03.02, G03.03, G03.04, G03.06 | G03.10, G04.02, G04.03, G04.05, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 9.6.1 · Contraste independiente por activos | G03.08 | G03.09 | G03.02, G03.03, G03.04, G03.06 | G03.10, G04.02, G04.03, G04.05, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
 | 9.7 · Escenarios Bear, Base y Bull | G03.07 | G03.09 | G01.08, G02.07, G02.08, G03.01, G03.02, G03.04, G03.06, G03.08 | G03.10, G04.02, G04.03, G04.04, G04.05, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
 | 9.8 · Precios objetivos y CAGR | G03.09 | — | G03.04, G03.07, G03.08 | G03.10, G04.02, G04.03, G04.05, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
 | 9.9 · Margen de seguridad y precios de entrada | G03.09 | — | G03.07 | G03.10, G04.02, G04.03, G04.05, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
 | 9.10 · Análisis de sensibilidad | G03.07 | G03.08, G03.09, G04.04 | G02.08 | G03.10, G04.02, G04.03, G04.05, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 9.10.1 · Éxito extraordinario | G03.07 | G03.08, G03.09, G04.04 | G02.08 | G03.10, G04.02, G04.03, G04.05, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 9.10.1.1 · Qué tendría que ocurrir | G03.07 | G03.08, G03.09, G04.04 | G02.08 | G03.10, G04.02, G04.03, G04.05, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 9.10.1.2 · Cómo se financia el crecimiento | G03.07 | G03.08, G03.09, G04.04 | G02.08 | G03.10, G04.02, G04.03, G04.05, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 9.10.1.3 · Del flujo al precio de salida | G03.07 | G03.08, G03.09, G04.04 | G02.08 | G03.10, G04.02, G04.03, G04.05, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 9.10.1.4 · Qué puede hacer fallar el escenario | G03.07 | G03.08, G03.09, G04.04 | G02.08 | G03.10, G04.02, G04.03, G04.05, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 9.10.1.5 · Fuentes y reproducción | G03.07 | G03.08, G03.09, G04.04 | G02.08 | G03.10, G04.02, G04.03, G04.05, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 9.10.2 · Sensibilidad operativa y alternativas frente al plan directivo | G03.07 | G03.08, G03.09, G04.04 | G02.08 | G03.10, G04.02, G04.03, G04.05, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 9.10.3 · Sensibilidad al rendimiento de la reinversión | G03.07 | G03.08, G03.09, G04.04 | G02.08 | G03.10, G04.02, G04.03, G04.05, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 9.10.4 · Pruebas de resistencia operativa y financiera | G03.07 | G03.08, G03.09, G04.04 | G02.08 | G03.10, G04.02, G04.03, G04.05, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 9.10.5 · Sensibilidad al FCF y al múltiplo de salida | G03.07 | G03.08, G03.09, G04.04 | G02.08 | G03.10, G04.02, G04.03, G04.05, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 9.10.6 · Sensibilidad del DCF al WACC y al crecimiento perpetuo | G03.07 | G03.08, G03.09, G04.04 | G02.08 | G03.10, G04.02, G04.03, G04.05, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 9.10.7 · Implicaciones para la tesis y condiciones que modificarían la conclusión | G03.07 | G03.08, G03.09, G04.04 | G02.08 | G03.10, G04.02, G04.03, G04.05, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
 | 9.11 · Alfa histórico y rentabilidad relativa | G03.05 | — | G01.01 | G03.10, G04.02, G04.03, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
 | 9.12 · Fuentes de alfa potencial | G02.08 | G03.06, G03.09 | G02.03, G02.04, G03.05 | G02.09, G03.10, G04.01, G04.02, G04.03, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
 | 10.1 · Datos de partida y fuentes | G01.01 | G01.03, G01.04, G01.05, G01.06, G01.07, G01.10, G01.11, G03.01, G03.05, G03.10 | G01.02 | G01.12, G04.02, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 10.1.1 · Cálculos y alcance de comparaciones de precios | G01.01 | G01.03, G01.04, G01.05, G01.06, G01.07, G01.10, G01.11, G03.01, G03.05, G03.10 | G01.02 | G01.12, G04.02, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 10.1.2 · Cálculos de dirección e incentivos | G01.01 | G01.03, G01.04, G01.05, G01.06, G01.07, G01.10, G01.11, G03.01, G03.05, G03.10 | G01.02 | G01.12, G04.02, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
 | 10.2 · Fórmulas utilizadas | G03.10 | — | — | G04.02, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
 | 10.3 · Justificación de hipótesis | G03.01 | G03.02, G03.07, G03.10 | G01.02, G02.07 | G04.02, G04.03, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
 | 10.4 · Desarrollo reproducible de los cálculos | G03.10 | — | — | G04.02, G04.05, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
 | 11.1 · Riesgos estructurales y coyunturales | G02.08 | G04.01 | G01.03, G01.04, G01.07, G01.09, G01.10, G01.11, G02.01, G02.02, G02.05, G02.06 | G02.09, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 11.1.1 · Riesgos materiales y condiciones de revisión | G02.08 | G04.01 | G01.03, G01.04, G01.07, G01.09, G01.10, G01.11, G02.01, G02.02, G02.05, G02.06 | G02.09, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
 | 11.2 · Tesis bajista y argumentos contrarios | G04.01 | — | G02.08 | G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
 | 11.3 · Indicadores de alerta | G02.08 | G04.01 | G02.04 | G02.09, G04.04, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
 | 11.4 · Condiciones de invalidación | G02.08 | G03.07, G04.04 | — | G02.09, G04.05, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
 | 12.1 · Informes oficiales | G01.03 | G01.04, G01.05, G01.09, G01.11, G05.05 | — | G01.12, G04.07, G04.08, G05.01, G05.02, G05.04, G05.06, G05.07, G05.08 |
+| 12.1.1 · Estudios de negocio | G01.03 | G01.04, G01.05, G01.09, G01.11, G05.05 | — | G01.12, G04.07, G04.08, G05.01, G05.02, G05.04, G05.06, G05.07, G05.08 |
+| 12.1.2 · Fuentes públicas primarias | G01.03 | G01.04, G01.05, G01.09, G01.11, G05.05 | — | G01.12, G04.07, G04.08, G05.01, G05.02, G05.04, G05.06, G05.07, G05.08 |
+| 12.1.3 · Reproducción de la valoración vigente | G01.03 | G01.04, G01.05, G01.09, G01.11, G05.05 | — | G01.12, G04.07, G04.08, G05.01, G05.02, G05.04, G05.06, G05.07, G05.08 |
+| 12.1.4 · Reproducción de ediciones anteriores | G01.03 | G01.04, G01.05, G01.09, G01.11, G05.05 | — | G01.12, G04.07, G04.08, G05.01, G05.02, G05.04, G05.06, G05.07, G05.08 |
+| 12.1.5 · Fuentes y evidencias reproducibles | G01.03 | G01.04, G01.05, G01.09, G01.11, G05.05 | — | G01.12, G04.07, G04.08, G05.01, G05.02, G05.04, G05.06, G05.07, G05.08 |
+| 12.1.6 · Referencias | G01.03 | G01.04, G01.05, G01.09, G01.11, G05.05 | — | G01.12, G04.07, G04.08, G05.01, G05.02, G05.04, G05.06, G05.07, G05.08 |
 | 12.2 · Conferencias de resultados | G01.07 | G05.05 | — | G01.12, G04.07, G04.08, G05.01, G05.02, G05.04, G05.06, G05.07, G05.08 |
+| 12.2.1 · Evidencia histórica adicional | G01.07 | G05.05 | — | G01.12, G04.07, G04.08, G05.01, G05.02, G05.04, G05.06, G05.07, G05.08 |
 | 12.3 · Presentaciones a inversores | G01.06 | G05.05 | — | G01.12, G04.07, G04.08, G05.01, G05.02, G05.04, G05.06, G05.07, G05.08 |
 | 12.4 · Fuentes sectoriales | G02.02 | G02.03, G05.05 | — | G02.09, G04.07, G04.08, G05.01, G05.02, G05.04, G05.06, G05.07, G05.08 |
 | 12.5 · Calendario de próximos acontecimientos | G01.11 | G02.08, G05.08 | G01.05 | G01.12, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |

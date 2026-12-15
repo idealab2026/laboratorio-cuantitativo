@@ -82,6 +82,34 @@ class ThesisEvidenceContractTests(unittest.TestCase):
                        "scope": "Explicit candidate review", "reviewed_at": "2026-12-08T13:00:00Z", "evidence": ["research/review-evidence.md"]} for i in range(1, 6)],
         }
 
+        from thesis_contract import positions,series_or_columns,digest
+        c=self.quality["framework_coverage"]
+        c.update(parts=framework["parts"],calculations=framework["calculations"],checks=framework["checks"],rendered={})
+        for row in c["charts"]:
+            row["series"]=framework["series"][row["id"]]
+        for kind in ("chart","table"):
+            for row in c[kind+"s"]:
+                row["pdf_locator"]="page-1-"+kind+"-"+row["id"]
+        for channel in ("web","pdf"):
+            entries=[]
+            for key,at in positions(framework):
+                locator=("#" if channel=="web" else "page-1-")+key.replace(":","-")
+                node=dict(key=key,at=at,locator=locator,status="rendered",
+                          record_ids=["F","C"],values=[dict(record_id="F",value=10,raw="10"),dict(record_id="C",value=20,raw="20")],
+                          text="Dato 10. Cálculo 20.",number_count=2,content_sha256=digest("Dato 10. Cálculo 20."))
+                if key.startswith(("table:","chart:")):
+                    node["fields"]=series_or_columns(framework,key)
+                if channel=="pdf":
+                    node["page"]=1
+                entries.append(node)
+            c["rendered"][channel]=dict(sha256=digest(channel),elements=entries,pages=1)
+
+        from thesis_contract import extraction_binding
+        gate=self.quality["gates"][-1]
+        path="research/independent-readback.json"
+        gate["evidence"].append(path)
+        gate["extraction"]={"path":path,"sha256":self.write(path,extraction_binding("EX",framework,c,gate))}
+
     def write(self, name, value):
         path = self.root / name
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -356,15 +384,53 @@ class ThesisEvidenceContractTests(unittest.TestCase):
         row["subsection"] = "Análisis individual de los principales directivos"
         self.assert_rejected("table management_peers has incorrect chapter or subsection")
 
-    def test_extra_columns_tables_and_charts_are_allowed(self):
+    def test_extra_columns_tables_and_charts_block_g05(self):
         coverage = self.quality["framework_coverage"]
         coverage["tables"][0]["columns"].append("Métrica sectorial adicional")
         location = {"section": "internal", "subsection": "Capacidades técnicas y productivas",
                     "status": "rendered", "web_locator": "#extra", "pdf_locator": "p. 2", "source_refs": ["S"]}
         coverage["tables"].append(dict(location, id="extra_capacity_table", columns=["Capacidad"]))
         coverage["charts"].append(dict(location, id="extra_capacity_chart"))
-        result = self.run_audit()
-        self.assertTrue(result["passed"], result["errors"])
+        self.assert_rejected("required table catalogue")
+
+    def test_extra_column_blocks_g05(self):
+        self.quality["framework_coverage"]["tables"][0]["columns"].append("Extra")
+        self.assert_rejected("lacks required columns")
+
+    def test_pasted_text_cannot_stand_in_for_an_independent_readback(self):
+        del self.quality["gates"][-1]["extraction"]
+        self.assert_rejected("missing independent extraction")
+
+    def test_receipt_must_be_for_that_pdf(self):
+        self.quality["framework_coverage"]["rendered"]["pdf"]["sha256"]="a"*64
+        self.assert_rejected("independent extraction does not match")
+
+    def test_number_count_cannot_be_waived_by_the_author(self):
+        for item in self.quality["framework_coverage"]["rendered"].values():
+            item["elements"][1].update(values=[],number_count=0)
+        self.assert_rejected("cobertura numérica")
+
+    def test_wrong_series(self):
+        self.quality["framework_coverage"]["charts"][0]["series"]=["another series"]
+        self.assert_rejected("incorrect series")
+
+    def test_missing_part(self):
+        del self.quality["framework_coverage"]["parts"]["9.10.3"]
+        self.assert_rejected("faltan subepígrafes")
+
+    def test_pdf_extra(self):
+        elements=self.quality["framework_coverage"]["rendered"]["pdf"]["elements"]
+        elements.append(elements[-1])
+        self.assert_rejected("elementos ausentes")
+
+    def test_no_application_must_remain_visible(self):
+        self.quality["framework_coverage"]["tables"][0].update(status="not_applicable")
+        self.assert_rejected("visible reason")
+
+    def test_owner_exception_must_be_in_the_reviewed_contract(self):
+        self.quality["framework_coverage"]["tables"][0].update(status="owner_exception",
+            reason="Company does not use this indicator",owner_approval="https://example.test/claim")
+        self.assert_rejected("contradicción")
 
     def test_chapter_order_is_required(self):
         self.quality["framework_coverage"]["sections"].reverse()

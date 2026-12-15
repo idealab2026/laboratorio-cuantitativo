@@ -1,0 +1,5208 @@
+{
+  "version": "2026-12-15.1",
+  "legacy": {
+    "charts": [
+      "business_sankey",
+      "revenue_mix",
+      "business_canvas",
+      "pestel",
+      "porter",
+      "competitive_position",
+      "moat_map",
+      "vrio",
+      "income_sankey",
+      "revenue_growth",
+      "profit_margins",
+      "cash_conversion",
+      "leverage",
+      "roic_reinvestment",
+      "per_share",
+      "dilution",
+      "guidance_actual",
+      "capital_allocation",
+      "swot",
+      "came",
+      "operating_kpis",
+      "direction_path",
+      "scenario_fundamentals",
+      "historical_multiples",
+      "sales_price_indexed",
+      "sales_multiple_overlay",
+      "sales_cash_ltm",
+      "cash_multiple_ltm",
+      "cash_price_divergence",
+      "operating_scale",
+      "operating_conversion",
+      "operating_market",
+      "scenario_targets",
+      "scenario_paths",
+      "scenario_total_return",
+      "entry_price",
+      "valuation_sensitivity",
+      "relative_total_return",
+      "rolling_alpha_beta"
+    ],
+    "tables": [
+      "summary_metrics",
+      "summary_cases",
+      "business_flows",
+      "company_milestones",
+      "products_economics",
+      "segment_mix",
+      "geography_mix",
+      "canvas_evidence",
+      "pestel_factors",
+      "market_sizing",
+      "industry_history",
+      "porter_forces",
+      "peer_comparison",
+      "market_share",
+      "commercial_kpis",
+      "productive_capacity",
+      "innovation_investment",
+      "human_capital",
+      "moat_evidence",
+      "pricing_power",
+      "vrio_resources",
+      "income_bridge",
+      "income_history",
+      "margin_cost_history",
+      "gross_evidence",
+      "cash_flow_history",
+      "balance_history",
+      "debt_schedule",
+      "roic_history",
+      "working_capital",
+      "per_share_history",
+      "accounting_flags",
+      "management_individual",
+      "management_peers",
+      "executive_track_record",
+      "executive_pay",
+      "ownership_governance",
+      "guidance_record",
+      "credibility_sales",
+      "credibility_profit",
+      "direction_verdict",
+      "capital_allocation",
+      "acquisition_returns",
+      "swot_evidence",
+      "came_actions",
+      "strategic_execution",
+      "growth_drivers",
+      "growth_bridge",
+      "optionality",
+      "operating_kpi_watch",
+      "valuation_inputs",
+      "guide_link",
+      "goal_landing",
+      "cost_path",
+      "direction_effect",
+      "projected_income",
+      "projected_cash_balance",
+      "operating_path",
+      "margin_drivers",
+      "earnings_bridge",
+      "financing_projection",
+      "funding_path",
+      "multiples_history",
+      "sales_market_history",
+      "cash_market_history",
+      "cash_exit_sensitivity",
+      "operating_kpis",
+      "operating_ltm",
+      "terminal_evidence",
+      "terminal_path",
+      "multiple_valuation",
+      "value_bridge",
+      "official_exit",
+      "price_reconciliation",
+      "dcf_valuation",
+      "scenario_comparison",
+      "plan_test",
+      "price_cagr",
+      "entry_thresholds",
+      "sensitivity_grid",
+      "plan_refutation",
+      "alpha_history",
+      "alpha_thesis",
+      "input_registry",
+      "formula_registry",
+      "assumption_register",
+      "calculation_reconciliation",
+      "risk_register",
+      "contrarian_case",
+      "invalidation_rules",
+      "document_index",
+      "event_calendar",
+      "revision_history"
+    ],
+    "prior": {
+      "tables": [
+        [
+          "gross_evidence",
+          "financial",
+          "Deterioro del margen bruto por ventana",
+          "Estructura de costes y márgenes",
+          [
+            "Ventana",
+            "Anterior",
+            "Actual",
+            "Caída",
+            "Temporal¹",
+            "Resto"
+          ],
+          "Mostrar ajustes observados, efectos condicionales y magnitud sin identificar. No sumar periodos solapados."
+        ],
+        [
+          "guide_link",
+          "valuation",
+          "Credibilidad y presupuesto",
+          "Hipótesis de partida",
+          [
+            "Ventas 4T",
+            "Aj. 4T",
+            "Ventas FY",
+            "Aj. FY"
+          ],
+          "Adaptar trimestre o periodo. Conciliar previsión reciente, histórico, metas de largo plazo y desviaciones."
+        ],
+        [
+          "cost_path",
+          "valuation",
+          "Coste de ventas por abonado equivalente y margen de 2030",
+          "Hipótesis de partida",
+          [
+            "Hipótesis",
+            "Coste de referencia¹",
+            "Coste adicional¹",
+            "Bruto",
+            "EBIT",
+            "Ajustado"
+          ],
+          "Adaptar unidad operativa y horizonte a la empresa. Coste requerido frente al observado y capacidad necesaria para cerrar la diferencia."
+        ],
+        [
+          "projected_cash_balance",
+          "valuation",
+          "Flujo de caja y balance proyectados",
+          "Proyecciones financieras a cinco años",
+          [
+            "Escenario",
+            "Ejercicio",
+            "CFO",
+            "CapEx mantenimiento",
+            "CapEx crecimiento",
+            "Variación circulante",
+            "FCF",
+            "Caja",
+            "Deuda",
+            "Acciones diluidas"
+          ],
+          "Cinco ejercicios por escenario; conciliación de FCF y financiación."
+        ],
+        [
+          "operating_path",
+          "valuation",
+          "Factores comerciales",
+          "Proyecciones financieras a cinco años",
+          [
+            "Caso",
+            "Año",
+            "Media",
+            "Ventas",
+            "Δ ventas"
+          ],
+          "Unidades operativas, volumen, precio, mezcla y perímetro. Adaptar al negocio."
+        ],
+        [
+          "margin_drivers",
+          "valuation",
+          "Costes y persistencia",
+          "Proyecciones financieras a cinco años",
+          [
+            "Caso",
+            "Año",
+            "Bruto",
+            "EBIT"
+          ],
+          "Identificar costes por función, temporalidad, evidencia rival y palanca cuantitativa."
+        ],
+        [
+          "funding_path",
+          "valuation",
+          "Calendario de tesorería y dilución",
+          "Necesidades de inversión y financiación",
+          [
+            "Caso",
+            "Año",
+            "Pagos",
+            "Emisión",
+            "Liquidez"
+          ],
+          "Ensayar ruptura intermedia, límites finitos, precio de emisión y derechos."
+        ],
+        [
+          "cash_market_history",
+          "valuation",
+          "Caja y múltiplos después de resultados",
+          "Análisis histórico de múltiplos",
+          [
+            "Periodo",
+            "Publicación",
+            "Cierre",
+            "Precio",
+            "Ventas",
+            "EV",
+            "FCF norm.",
+            "FCF conv.",
+            "EV / N",
+            "EV / C"
+          ],
+          "Enlazar a CFO, CapEx, componentes del flujo, impuestos, ajustes, FCFF económico, acciones, deuda, caja, cotizaciones y fuentes."
+        ],
+        [
+          "cash_exit_sensitivity",
+          "valuation",
+          "Sensibilidad estática del múltiplo de salida",
+          "Análisis histórico de múltiplos",
+          [
+            "Referencia",
+            "EV / FCF",
+            "Precio USD",
+            "CAGR",
+            "Entrada 15 %"
+          ],
+          "Elegido, actual, mediana, media, pares y actual ±20 %. Documentar cada N/M o N/D y el puente de derechos."
+        ],
+        [
+          "operating_kpis",
+          "valuation",
+          "Histórico operativo trimestral",
+          "Análisis histórico de múltiplos",
+          [
+            "Periodo",
+            "Cierre",
+            "Ventas",
+            "Bruto",
+            "Captación",
+            "Dato posterior"
+          ],
+          "Usuarios activos o unidad equivalente, ARPU, adquisición, retención y bajas. Explicar ausencias."
+        ],
+        [
+          "operating_ltm",
+          "valuation",
+          "Fundamentales y precio tras resultados",
+          "Análisis histórico de múltiplos",
+          [
+            "Periodo",
+            "Bruto",
+            "EBIT",
+            "FCF norm.",
+            "FCFF econ.",
+            "Acc. M",
+            "Capitaliz."
+          ],
+          "Precio tras publicación y múltiplos de idéntica fecha con deuda y acciones conocidas."
+        ],
+        [
+          "terminal_evidence",
+          "valuation",
+          "Reinversión y duración",
+          "Análisis histórico de múltiplos",
+          [
+            "Caso",
+            "Capital",
+            "R",
+            "g final",
+            "FCF norm.",
+            "EV / N"
+          ],
+          "Histórico y pares admisibles, transición, tasa, rentas defendibles y riesgos sin duplicar."
+        ],
+        [
+          "terminal_path",
+          "valuation",
+          "Transición de crecimiento",
+          "Análisis histórico de múltiplos",
+          [
+            "Caso",
+            "Año",
+            "Ventas",
+            "NOPAT",
+            "Reinv.",
+            "FCFF"
+          ],
+          "Convergencia por escenario y rendimiento incremental contrastado."
+        ],
+        [
+          "value_bridge",
+          "valuation",
+          "Atribución de cambios de valor",
+          "Valoración por múltiplos",
+          [
+            "Paso",
+            "Cambio"
+          ],
+          "Pasos ordenados de ventas, margen, caja, financiación y múltiplo. En alta nueva comparar sensibilidad definida."
+        ],
+        [
+          "official_exit",
+          "valuation",
+          "Valoración oficial MIDAS",
+          "Valoración por múltiplos",
+          [
+            "Caso",
+            "EV / FCF",
+            "USD por acción",
+            "CAGR fechas",
+            "CAGR 5 años",
+            "Entrada 15 %",
+            "Viabilidad"
+          ],
+          "Por escenario y en la divisa del emisor. Referencia y fecha, múltiplo, objetivo, ambos horizontes, entrada y continuidad."
+        ],
+        [
+          "plan_test",
+          "valuation",
+          "Cumplimiento del plan estratégico de la dirección",
+          "Escenarios Bear, Base y Bull",
+          [
+            "Caso",
+            "Ventas",
+            "EBIT",
+            "Ajustado",
+            "FCFF"
+          ],
+          "Resolver los requisitos económicos de las metas sin asignar un peso al cuarto caso. Acotar si faltan metas."
+        ],
+        [
+          "sensitivity_grid",
+          "valuation",
+          "Sensibilidades de valoración",
+          "Análisis de sensibilidad",
+          [
+            "Escenario",
+            "Variable A",
+            "Variable B",
+            "Rango A",
+            "Rango B",
+            "Precio o CAGR resultante",
+            "Supuestos fijos"
+          ],
+          "Matriz de múltiplo/métrica terminal; WACC/g para DCF y variables operativas o financiación materiales."
+        ],
+        [
+          "plan_refutation",
+          "valuation",
+          "Alternativas operativas frente al plan",
+          "Análisis de sensibilidad",
+          [
+            "Prueba",
+            "Ventas 2030",
+            "Aj. 2030",
+            "FCFF 2031",
+            "Fondos¹",
+            "Acciones²",
+            "USD"
+          ],
+          "Usar año del compromiso, métrica objetivo y moneda declarada. Probar mejora, persistencia y alternativa de signo opuesto."
+        ],
+        [
+          "alpha_history",
+          "valuation",
+          "Rentabilidad relativa, alfa y riesgo",
+          "Alfa histórico y rentabilidad relativa",
+          [
+            "Ventana y frecuencia",
+            "Índice de referencia",
+            "Moneda",
+            "Observaciones",
+            "Rentabilidad total anualizada acción",
+            "Rentabilidad total anualizada índice",
+            "Exceso anualizado",
+            "Beta",
+            "Alfa Jensen anualizado",
+            "R²",
+            "Intervalo de confianza del alfa",
+            "Fuente"
+          ],
+          "Ventana objetivo cinco años, retornos mensuales coincidentes, dividendos y splits; índice principal de mercado y contraste sectorial; mínimo 36 meses para regresión, tasa libre de riesgo compatible; no confundir exceso con alfa."
+        ]
+      ],
+      "charts": [
+        [
+          "scenario_fundamentals",
+          "valuation",
+          "Proyección de ingresos, márgenes y FCF por escenario a cinco años",
+          "Proyecciones financieras a cinco años",
+          "Líneas por escenario",
+          "Ingresos, margen EBIT y FCF, un panel por magnitud; observar frontera histórico/proyección."
+        ],
+        [
+          "valuation_sensitivity",
+          "valuation",
+          "Sensibilidad de la valoración a las hipótesis y al múltiplo de salida",
+          "Análisis de sensibilidad",
+          "Mapa de calor y tornado",
+          "Precio o CAGR en rejilla de múltiplo y métrica; DCF WACC/g y variables materiales."
+        ]
+      ]
+    }
+  },
+  "headings": {
+    "3.6": [
+      0
+    ],
+    "3.9": [
+      0
+    ],
+    "3.14": [
+      0
+    ],
+    "3.15": [
+      0
+    ],
+    "4.1": [
+      0
+    ],
+    "4.5": [
+      0
+    ],
+    "5.3": [
+      0,
+      1
+    ],
+    "5.4": [
+      0
+    ],
+    "5.5": [
+      0
+    ],
+    "5.8": [
+      0
+    ],
+    "6.1": [
+      0,
+      1
+    ],
+    "6.3": [
+      0,
+      1
+    ],
+    "6.4": [
+      0,
+      1
+    ],
+    "6.5": [
+      0,
+      1,
+      2
+    ],
+    "6.6": [
+      0,
+      2,
+      3,
+      4,
+      5
+    ],
+    "6.7": [
+      0,
+      1,
+      2
+    ],
+    "8.1": [
+      0,
+      1
+    ],
+    "8.2": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "8.5": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "9.1": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "9.2": [
+      0,
+      1,
+      2
+    ],
+    "9.3": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "9.5": [
+      0
+    ],
+    "9.6": [
+      0
+    ],
+    "10.1": [
+      0,
+      1
+    ],
+    "11.1": [
+      0
+    ],
+    "12.1": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "12.2": [
+      0
+    ]
+  },
+  "schema_sha256": "b8568f03f8bccae6800b9a9cefed3ac93a8c07e8f0b8dcd3f53f514e4e853caf",
+  "sections": {
+    "1.1": {
+      "content": "57d8e8de1eb9866503756a75b16c97aca94d6f1f09647786f585b4670f666f7d",
+      "items": {},
+      "equations": [],
+      "headings": []
+    },
+    "1.2": {
+      "content": "5f89ce69c3be6169103727b5104fd13d2650301fcbcdc5bf8541857ae205e80a",
+      "items": {
+        "table:summary_metrics": {
+          "at": "1.2",
+          "anchor": "mc-table-summary_metrics",
+          "values": 81,
+          "numeric": "1ae368371b7f6d84413e144c4fc1ea716b33236684ea396f62744f3d9d1bc334",
+          "data": "2bae3bf891b1aafacaf9e8bd4e3e3115a2a15a979f26b89c1afeb56b82fad175",
+          "columns": [
+            "Métrica",
+            "Valor",
+            "Unidad o moneda",
+            "Período o fecha",
+            "Fuente"
+          ]
+        }
+      },
+      "equations": [
+        "4dbe33c457bc8071da54939aa63ed595796b1bf12001a0f928515cdb3bce2e53",
+        "4491ef9cb8703abce2156d024d051cb0ef7427b62c8426aed7f51ecb6caaf819",
+        "20f6fd19f4ca15461fc0a63c90b2cea669d98770ca297eb0973a465d4ab627d2",
+        "8ca968ac6981e9ce9f3a7cbaf112cf9dae334a7e09749c365b23b5b5fafaa3a1",
+        "d2012f231db1faaf8d82799da5ba0ec2b7c41f0a1e3dccd98bf03c64860141b8",
+        "daf20b03641677b9fae2ac83085c92e8df06a18e3645bd25c138d8d4ebcc5b55",
+        "7535c3163690d2cda2d90641940934c058cd8466409ec807304be159a6c6c212"
+      ],
+      "headings": [
+        "Ficha financiera y bursátil"
+      ]
+    },
+    "1.3": {
+      "content": "3f0d29ebd795ca6999c6734977142a4f9bceb6591e45c2035b34ca110967e35d",
+      "items": {
+        "table:scenario_snapshot": {
+          "at": "1.3",
+          "anchor": "summary943",
+          "values": 30,
+          "numeric": "6d734132e4c5b0b7433443a1ba761abed5385ad25818d6d11f5114480e17c552",
+          "data": "7f60b11945a7504bdff9f9f093feb2d2e95c6fc1b7dda7d38ffa4b8e7f3c3ef4",
+          "columns": [
+            "Caso",
+            "Ventas",
+            "EBIT",
+            "FCF norm.",
+            "Múltiplo",
+            "USD",
+            "CAGR",
+            "Entrada 15 %"
+          ]
+        },
+        "table:summary_cases": {
+          "at": "1.3",
+          "anchor": "table-summary_cases",
+          "values": 26,
+          "numeric": "375d8eb59f663e659f0c7c34ca6c0d81d275c4ffe048a9d2ccc480fc8c4405ed",
+          "data": "c8ac013696db9d3a4d3e12951e980a2b6c9504bf9380f04cdc4505964ba56586",
+          "columns": [
+            "Escenario",
+            "Precio objetivo",
+            "Fecha objetivo",
+            "CAGR precio",
+            "P15",
+            "Supuestos decisivos"
+          ]
+        }
+      },
+      "equations": [],
+      "headings": []
+    },
+    "1.4": {
+      "content": "ec6cd66c863cd8b4864f6455da313f37f47eb272a69415a0691e1d5d28512ea8",
+      "items": {},
+      "equations": [],
+      "headings": []
+    },
+    "2.1": {
+      "content": "15246ec66e1d3f768bb677d15be372d01d8c60807721606c3c90082fccdc5eb9",
+      "items": {
+        "table:business_flows": {
+          "at": "2.1",
+          "anchor": "mc-table-business_flows",
+          "values": 25,
+          "numeric": "101d1543a37dcbebf5aa3e98f659f3d25df90c725d54dda3f74b7f272544768b",
+          "data": "d20ae3d54330c979ba62dc7df85391a2a1bb2a039313ed1a6228a22e77f37119",
+          "columns": [
+            "Origen",
+            "Destino",
+            "Actividad o flujo monetario",
+            "Valor",
+            "Unidad",
+            "Período",
+            "Fuente",
+            "Límite"
+          ]
+        },
+        "chart:business_sankey": {
+          "at": "2.1",
+          "anchor": "chart-business_sankey",
+          "values": 24,
+          "numeric": "b5f4911d15c6dcfee0136f5db669eadf258215d7cf316560f9a96f02e4fcbacb",
+          "data": "07d1484784bef90bfc192b892809851bedb20e3fc487379c560b2f4272a01778",
+          "panels": 1,
+          "series": "8a7cc977e4ef1a601d9342c0e1f65be379efaa079e368f89d0aa311c261b8f50"
+        },
+        "table:sankey_revenue": {
+          "at": "2.1",
+          "anchor": "mc-table-sankey_revenue",
+          "values": 26,
+          "numeric": "6c7d0eb486f87c818a0fef67647133d0b0d727eb575e788a04ee62071f1ee9e9",
+          "data": "8c013eda9764f350569e59dafc7b6e886f58ed6b033f8ac3ca59eb493ae1146a",
+          "columns": [
+            "Período",
+            "Criterio",
+            "Origen",
+            "MUSD",
+            "Peso",
+            "YoY"
+          ]
+        },
+        "table:sankey_commercial": {
+          "at": "2.1",
+          "anchor": "mc-table-sankey_commercial",
+          "values": 53,
+          "numeric": "d4aa7dc1976f18a951536de45f619dd860c5e64fb8d1ae251ffa5315cb6b6005",
+          "data": "af60fad3fe2a8dc7319dee587e8c83b79479157c4841de6bf4836d4969d775d7",
+          "columns": [
+            "Período o fecha",
+            "Dimensión",
+            "Importe o proporción publicada",
+            "Fuente"
+          ]
+        },
+        "chart:business_sankey_detail": {
+          "at": "2.1",
+          "anchor": "chart-business_sankey-detail",
+          "values": 51,
+          "numeric": "c56f748ab69de074d12875a82bbae552709dae7fd299728046df5e437e9afd5b",
+          "data": "70373c96d53b41351af89d9562e91331eab7f123fb28ca73609a3609a2ea2fc5",
+          "panels": 1,
+          "series": "570bab7f0383748845990cc42d23bf10c5d8839a1ef72a9de7909d7e8e13daf2"
+        }
+      },
+      "equations": [
+        "bedc03c7654239e4cc3884bd9b506c5eaba287061e48333f8548026265e55830",
+        "1cb04948223e8136dd340547cc080de778684c96f063bdbedb89cdac039f024c"
+      ],
+      "headings": [
+        "Flujos del modelo de negocio",
+        "Origen cuantitativo de ingresos: canal y geografía",
+        "Información comercial publicada por especialidad y marca"
+      ]
+    },
+    "2.2": {
+      "content": "7a8e9e00bd3be8536ab7a8d8fd05777aba60878f99949c3501d874814f0c6c5d",
+      "items": {
+        "table:company_milestones": {
+          "at": "2.2",
+          "anchor": "mc-table-company_milestones",
+          "values": 32,
+          "numeric": "70137840f0da4d603064cbab22aff2138902257312fd9929b5e2b693a4dce8f3",
+          "data": "404112c0383842b59a795e492c284943756fb1749bddf559517eda6df4a1b74b",
+          "columns": [
+            "Fecha",
+            "Hito",
+            "Tipo",
+            "Impacto en el negocio",
+            "Fuente"
+          ]
+        }
+      },
+      "equations": [],
+      "headings": [
+        "Hitos corporativos"
+      ]
+    },
+    "2.3": {
+      "content": "f850d8195244b24505086a97c5ebb4f8e180c6ba9011d2c8cf2d6b9405ff33ee",
+      "items": {
+        "table:products_economics": {
+          "at": "2.3",
+          "anchor": "mc-table-products_economics",
+          "values": 15,
+          "numeric": "6f1f34b8b4e7b97914d3f158cde9d9b6db04e46a2b2a924a3b8708696773a280",
+          "data": "3463c538f0d55df32e35df6f9eabd2003b0bcacfdf3694655b8ed2bf25c0cba8",
+          "columns": [
+            "Producto o servicio",
+            "Segmento",
+            "Cliente",
+            "Necesidad",
+            "Precio y condiciones",
+            "Monetización",
+            "Ingreso o contribución publicada",
+            "Fuente"
+          ]
+        }
+      },
+      "equations": [],
+      "headings": [
+        "Productos y servicios"
+      ]
+    },
+    "2.4": {
+      "content": "b944f500641b353d141a1fb6901226a0fa6766a923d7428a02dbfce0ad50deb2",
+      "items": {
+        "table:geography_mix": {
+          "at": "2.4",
+          "anchor": "mc-table-geography_mix",
+          "values": 142,
+          "numeric": "0c3a898d51903db888b33dfd5efc7a5b7f103970fe6e0de8c61b85979655151f",
+          "data": "9097f370b463556d000dbd782a6eb674c7fcc129c3b76c9d2e7c98ad861f24b8",
+          "columns": [
+            "Ejercicio o trimestre",
+            "País o región",
+            "Ingresos",
+            "Peso en ventas",
+            "Crecimiento",
+            "Fuente"
+          ]
+        },
+        "table:segment_mix": {
+          "at": "2.4",
+          "anchor": "mc-table-segment_mix",
+          "values": 78,
+          "numeric": "8246ab131a3d230ae6902cb44981d3eb073b0f8ae860438ef241899057af3e5f",
+          "data": "bc711e929c7d64cc806d6d391846777ee03323e3c04c547b017d03ec94554606",
+          "columns": [
+            "Ejercicio o trimestre",
+            "Segmento",
+            "Ingresos",
+            "Peso en ventas",
+            "Crecimiento",
+            "Margen o beneficio segmentario",
+            "Fuente"
+          ]
+        },
+        "chart:revenue_mix": {
+          "at": "2.4",
+          "anchor": "chart-revenue_mix",
+          "values": 26,
+          "numeric": "1512c19445d662b518cadee4fe68e9d93492b6a1f502a8c68f1323bb4af23a89",
+          "data": "4225225d8db794f9963a44ca245602dff115c2bc6a42ca60be3c87ccfbb6cba1",
+          "panels": 1,
+          "series": "7db8fa68b84653ac56e746101b1446b58d0da88921053160001e760f2cd5faae"
+        }
+      },
+      "equations": [
+        "e2501d6b753525eaf3e56a08854b7237fe6db1f85a8ab2a83096b113b4b2e09b",
+        "3fc85bb9780f08b621f5ebce65c65452834684feae298d415dba46eb6ad8e502",
+        "3fc85bb9780f08b621f5ebce65c65452834684feae298d415dba46eb6ad8e502",
+        "9e75eb7afccb7c5760934b0dfa1ccf63afdb95e75247f016099a65df6f02bf43"
+      ],
+      "headings": [
+        "Ingresos por geografía",
+        "Ingresos y resultados por segmento"
+      ]
+    },
+    "2.5": {
+      "content": "10a031e557d8eb2e364b6dbf0790e223f52b666b4144d1204dc259239df9fc23",
+      "items": {
+        "table:canvas_evidence": {
+          "at": "2.5",
+          "anchor": "mc-table-canvas_evidence",
+          "values": 16,
+          "numeric": "1ae35172f098a08a01e4f463568396f0d0c6e416e3dd1bb576fb8b3ae0ddec88",
+          "data": "8b41df8b89ef893c39956e7f7bcf344decc496fc493cc71bfedd9cddc9fbeffd",
+          "columns": [
+            "Bloque Canvas",
+            "Contenido específico de la empresa",
+            "Evidencia",
+            "Implicación económica"
+          ]
+        },
+        "chart:business_canvas": {
+          "at": "2.5",
+          "anchor": "chart-business_canvas",
+          "values": 1,
+          "numeric": "b8736b999909049671d0ea075a42b308a5fbe2df1854899123fe09eb0ee9de61",
+          "data": "8070c9190dcebf42bb2a003e4872549b9c79e381d2b8bd593c9ee6baccc9a518",
+          "panels": 1,
+          "series": "f780bc8da754511e4f061f3df1ea714291be518cc7681407fd7895fb4e74da43"
+        }
+      },
+      "equations": [],
+      "headings": [
+        "Canvas documentado"
+      ]
+    },
+    "2.6": {
+      "content": "051f573265f95cfbc37993f72c9ef0632c5f58a1ad8fdbd8dd811ed32e549b22",
+      "items": {},
+      "equations": [],
+      "headings": []
+    },
+    "2.7": {
+      "content": "287e1c65e9b3d220dadeed2eebd00c3262ad5d5a5f1bc044cd07c77887bfb66e",
+      "items": {},
+      "equations": [],
+      "headings": []
+    },
+    "2.8": {
+      "content": "77653102d914b90fd8fc787c5d81e4b40f3c19f6caf38a916b2863c20771747e",
+      "items": {},
+      "equations": [],
+      "headings": []
+    },
+    "2.9": {
+      "content": "901585164eb3e9f33c516df0a14749650518bcec5e774178c42621b08b7f9c2a",
+      "items": {},
+      "equations": [],
+      "headings": []
+    },
+    "2.10": {
+      "content": "9c17d7f4c0615a3cb958d75af0e52983e2318c37289f6f9b892621a07085cc78",
+      "items": {},
+      "equations": [],
+      "headings": []
+    },
+    "2.11": {
+      "content": "74bc72f68adbe029a800d0dd81c87d3e925688d55f09f16d01c9e16ad3d1d96b",
+      "items": {},
+      "equations": [],
+      "headings": []
+    },
+    "2.12": {
+      "content": "c21ee653625b8da59fe4678b04c7309508cfb555cd8ac0ecb093b2fb4fa636b8",
+      "items": {},
+      "equations": [],
+      "headings": []
+    },
+    "2.13": {
+      "content": "a8b0a294f1625d8ecadc86837dfe52a23f85ede1b4cf2cb9d187ecf5ccaf87f4",
+      "items": {},
+      "equations": [],
+      "headings": []
+    },
+    "2.14": {
+      "content": "afd22746e5de7696da9be23fb67942e689cdd7782a80a31c5e25e1810926ce3c",
+      "items": {},
+      "equations": [],
+      "headings": []
+    },
+    "2.15": {
+      "content": "396daf8d8d93799990f4066b163a9b98497975655104ea9f106e6f9873d20e13",
+      "items": {},
+      "equations": [],
+      "headings": []
+    },
+    "3.1": {
+      "content": "8d63d35cd9d28ef63ef177ffb8a1f40e7c4c8bfe9e16c0b0cf4f9ea162b79124",
+      "items": {},
+      "equations": [],
+      "headings": []
+    },
+    "3.2": {
+      "content": "48d795937e23417f5b547eff451416e0c16a652c9a4e9c747d697f791b5c1fab",
+      "items": {},
+      "equations": [],
+      "headings": []
+    },
+    "3.3": {
+      "content": "90891dd6c823e48a9ca73601d7cb131db29b7be38e8afa2557829411c3eb23be",
+      "items": {},
+      "equations": [],
+      "headings": []
+    },
+    "3.4": {
+      "content": "3abc8a37a5bd22ad53da1939533bee5a36a0984e9e70da9fd2ba2816aa412262",
+      "items": {},
+      "equations": [],
+      "headings": []
+    },
+    "3.5": {
+      "content": "7ed21ff22c93a90065ef68ab4a3141f79e013b33db21237c3cc13951a3ef30d9",
+      "items": {},
+      "equations": [],
+      "headings": []
+    },
+    "3.6": {
+      "content": "6f181e441d6af9195400c98e347a7b31b938c0d701023bddd82d5f6e9196be77",
+      "items": {
+        "table:pestel_factors": {
+          "at": "3.6.1",
+          "anchor": "mc-table-pestel_factors",
+          "values": 17,
+          "numeric": "fa881d1bd8f56b8a5b25f0015f8bae7a751d0d529bcf239e50e3a7f6a57c8a2d",
+          "data": "ad13437598b8b3ade8c26d9606099bb5ca3166456fd53bd21608e60abc38a241",
+          "columns": [
+            "Dimensión",
+            "Hecho o tendencia",
+            "Exposición",
+            "Impacto potencial",
+            "Horizonte",
+            "Variable afectada",
+            "Fuente"
+          ]
+        },
+        "chart:pestel": {
+          "at": "3.6.1",
+          "anchor": "chart-pestel",
+          "values": 0,
+          "numeric": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "data": "140931c004317c38ec81fed4ccd4b08086ff534d935e74169d3b014b28992316",
+          "panels": 1,
+          "series": "87dbe8e91c8a630859310678693777e9f02155634d80841a48370464b241c30c"
+        }
+      },
+      "equations": [],
+      "headings": [
+        "Matriz de factores PESTEL"
+      ]
+    },
+    "3.7": {
+      "content": "99b4c628e2f099bd9c28967a46d40b596d2f54858b8525e716fd5d89c77b9f1d",
+      "items": {
+        "table:market_population": {
+          "at": "3.7",
+          "anchor": "mc-table-market_population",
+          "values": 29,
+          "numeric": "5781cd78a5699490994d73142a17f2d62d1f6d25cc6eb289eecc861839b1f8df",
+          "data": "dba60c45f86b1d72957f25bf3ab66b8654ffacc0097b3f2c6756951a67e83e2c",
+          "columns": [
+            "Geografía",
+            "Período",
+            "Edad",
+            "Método",
+            "Exceso de peso",
+            "Obesidad"
+          ]
+        },
+        "table:market_crosscheck": {
+          "at": "3.7",
+          "anchor": "mc-table-market_crosscheck",
+          "values": 83,
+          "numeric": "518b659568f4d638c2e2a255504587f9d7e9a1409ce253436b3e8f2e3226f544",
+          "data": "e165fa1c8f7151bb0ef928d3734a07d688cf318a075b754fc1bdadcb2cea38fc",
+          "columns": [
+            "Comparación",
+            "Cifra reproducida",
+            "Naturaleza y cálculo"
+          ]
+        },
+        "table:market_sizing": {
+          "at": "3.7",
+          "anchor": "mc-table-market_sizing",
+          "values": 14,
+          "numeric": "903a059bcfaa72a0a416765bd04a52a5ab03880dd8aec24269ffcbe38b653836",
+          "data": "3325a2c6036a3121e394141e37c0150cb3095c8e766271b16759875bc68e1cd0",
+          "columns": [
+            "Mercado y geografía",
+            "Período",
+            "TAM",
+            "SAM",
+            "SOM o cuota actual",
+            "Unidad",
+            "Método y supuestos",
+            "Fuente"
+          ]
+        }
+      },
+      "equations": [
+        "bfe0ba978f3415d03bcc65bd123bcfc576e43e54204d0da59464d8a9a848a19e",
+        "ea61ee3266080433e6c8993fa470f49c21eb3a90bdb985e527fed926382b36b6",
+        "612707a86766262e40135bbb269cdc6cfd818795cccaeca1bf22495a25d2c5cb",
+        "38c5e420ffe6c641bd14db6769096d0f03cf183702cebb4d7a02a2e77f7217e1",
+        "6bcc6d875a3eb883e4484c6078b0a8ec62a49852926b03d5db68a13af8e3791e",
+        "a6edac0c2ab5c7c8dab08b8354bcbb68a79060e49d5ce44f96e838f9daf29dde",
+        "e625222f29bbfa5b1799f177cd5f4719a06d8ea52ef5c1d2537320065916d887",
+        "85c4b9184b38a803b0f6bac4899ae145995bc4f3bae033572074f14120f6807e"
+      ],
+      "headings": [
+        "Mercado total, accesible y obtenible"
+      ]
+    },
+    "3.8": {
+      "content": "6cfb8056679260cd860ba123d1fab86d0c978aa9ac20d00572231420aba652c1",
+      "items": {
+        "table:industry_history": {
+          "at": "3.8",
+          "anchor": "mc-table-industry_history",
+          "values": 11,
+          "numeric": "6fea9116e00c2f66bcd73060178668024f6f89fdac16d58ad84663591288da7b",
+          "data": "0b731ecb9ab3834a37513b80c650b6166ff1553a32d80a10984e4f22699d2f53",
+          "columns": [
+            "Período",
+            "Mercado",
+            "Tamaño",
+            "Crecimiento",
+            "Concentración",
+            "Observado o estimado",
+            "Fuente"
+          ]
+        }
+      },
+      "equations": [],
+      "headings": [
+        "Historia y previsión sectorial"
+      ]
+    },
+    "3.9": {
+      "content": "52c7d78bb8d8ce3c7d21bfd8884e7a6c8face73507cecb433dad14239c88e6d4",
+      "items": {},
+      "equations": [],
+      "headings": []
+    },
+    "3.10": {
+      "content": "8bcbe0cdc45c7812b587c1de25333279865a2b30d6aa0feef9edcb86accdec32",
+      "items": {},
+      "equations": [],
+      "headings": []
+    },
+    "3.11": {
+      "content": "061c8b0e69b9d7ed092062f0590f61916795edad9b223609973f64d0f36b2c18",
+      "items": {},
+      "equations": [],
+      "headings": []
+    },
+    "3.12": {
+      "content": "c465c9e1a45075916f1fc2e510b38835927f219196a37e4a62b9a41c00e24d65",
+      "items": {},
+      "equations": [],
+      "headings": []
+    },
+    "3.13": {
+      "content": "4e3eaac93141db859abb0cdbb86cc25dcb987d05f02df8ad70c69b11832f0816",
+      "items": {
+        "table:porter_forces": {
+          "at": "3.13",
+          "anchor": "mc-table-porter_forces",
+          "values": 16,
+          "numeric": "f0e4079fb1c1705fdd04b13c351892978cb42c2eaa7108ab3de2f43397b40ca3",
+          "data": "d7ac40bafc3e913e8ccd9b5a05c8cd7f9fd76b11343fb89b1166d4ced6cf2839",
+          "columns": [
+            "Fuerza",
+            "Agentes o mecanismo",
+            "Evidencia",
+            "Intensidad cualitativa",
+            "Efecto sobre márgenes o crecimiento",
+            "Fuente"
+          ]
+        },
+        "chart:porter": {
+          "at": "3.13",
+          "anchor": "chart-porter",
+          "values": 0,
+          "numeric": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "data": "e5d0dcceb67c9c4fa12a8a21f5ee351026e6c52a047dddba5d6f4aa270b2dffa",
+          "panels": 1,
+          "series": "c4e20141731aa4f7b9118087ae46b7dcebe620226f3c8cbbd9ab0718466a7ba2"
+        }
+      },
+      "equations": [],
+      "headings": [
+        "Cinco fuerzas de Porter"
+      ]
+    },
+    "3.14": {
+      "content": "cc771ce94ed3c293b8231fe12ecd8c0ca0031abdcbff5d287188064255b30788",
+      "items": {
+        "table:market_access": {
+          "at": "3.14",
+          "anchor": "mc-table-market_access",
+          "values": 9,
+          "numeric": "b82344d33420cce15b8b750445f99fc6b6c0b0d5b3dafa7b639fab4fe496468a",
+          "data": "2f33126bb267ffae3db870422a696db1d6abf9cb379a52283b04926104348cbb",
+          "columns": [
+            "Mercado",
+            "Rivales y sustitutos",
+            "Acceso y financiación",
+            "Transmisión económica"
+          ]
+        },
+        "table:value_chain": {
+          "at": "3.14.1",
+          "anchor": "mc-table-value_chain",
+          "values": 20,
+          "numeric": "ea0eecd83cc5d59cf18c0dac2a4d6109f739ba85c8abc0fcfaaff94298d5a2a2",
+          "data": "e977b10a949ffc13309609bed1ca624d6bddeff8eacddd65b632cf83c8f856b8",
+          "columns": [
+            "Ámbito",
+            "Alternativa documentada",
+            "Qué puede presionar a HIMS",
+            "Prueba necesaria para sostener una ventaja de HIMS"
+          ]
+        },
+        "table:peer_comparison": {
+          "at": "3.14.1",
+          "anchor": "mc-table-peer_comparison",
+          "values": 67,
+          "numeric": "951c221d9adf4a029716291a294577b2796d94ba0ef4340e0cadd4a88f4fef93",
+          "data": "a18acf6a80870bdb0e2f3d3ee240695e5cbda0f2f126aec9509eaf4e51268a60",
+          "columns": [
+            "Empresa o ticker",
+            "Mercado y segmento",
+            "Productos y canales",
+            "Precio comparable",
+            "Ingresos",
+            "Crecimiento",
+            "Margen EBIT",
+            "FCF",
+            "ROIC",
+            "EV y múltiplos",
+            "Período",
+            "Fuente"
+          ]
+        }
+      },
+      "equations": [],
+      "headings": [
+        "Comparativa de competidores"
+      ]
+    },
+    "3.15": {
+      "content": "f4153caab63853d5b410557adbf52ef7da8ddda384b53fe880aaf972d6998870",
+      "items": {
+        "table:market_sample": {
+          "at": "3.15",
+          "anchor": "mc-table-market_sample",
+          "values": 25,
+          "numeric": "35f109eec52a8a923a714f1f7bf6f36d2e6d1434553a47c146c34124d887ca2e",
+          "data": "292f05d71e2786414c23a965643ef06a217ef39f1d8dd3decebf9de7a313fae7",
+          "columns": [
+            "Año",
+            "HIMS ventas muestra",
+            "Roman ventas muestra",
+            "HIMS clientes muestra",
+            "Roman clientes muestra"
+          ]
+        },
+        "table:market_share": {
+          "at": "3.15.1",
+          "anchor": "mc-table-market_share",
+          "values": 23,
+          "numeric": "c84a6d90c63edbe90458e160353284eb933e2a7f86e5004a49505f0825a1a29c",
+          "data": "c132386b66267fd0b4bb9aa171d9947277575ff462d82d2869aa2be87e8f5986",
+          "columns": [
+            "Empresa",
+            "Mercado delimitado",
+            "Período",
+            "Cuota o posición documentada",
+            "Variación",
+            "Unidad",
+            "Fuente"
+          ]
+        },
+        "chart:competitive_position": {
+          "at": "3.15.1",
+          "anchor": "chart-competitive_position",
+          "values": 5,
+          "numeric": "57d0b00e4f764ec2d61907f1a26a998948cf986757f5ed59a6c642bb3899cef1",
+          "data": "9248d915edbe2838321d218e5daa5357d15a5c3c37dc55b8833fdd362c5640f6",
+          "panels": 1,
+          "series": "4adacd3e7cee7fb0b3d38da9d858bd0c4e21ddf6b945953ff567c2e844920bfc"
+        }
+      },
+      "equations": [],
+      "headings": [
+        "Cuotas y posicionamiento"
+      ]
+    },
+    "4.1": {
+      "content": "be925a4ad08c02b4e9f73f2af8216025ced13c906328682f7feb7a650b3c5ad5",
+      "items": {
+        "table:unit_compare": {
+          "at": "4.1",
+          "anchor": "mc-table-unit_compare",
+          "values": 16,
+          "numeric": "f1d1225ed8344cd115175373a2ad76c136873f919141647510c55b972b30d888",
+          "data": "c146a9cf3f1cd5f4f57567e52fae4ef1b7d873204f4655942fb894e60e73e784",
+          "columns": [
+            "Magnitud",
+            "Q3 2025",
+            "Q3 2026"
+          ]
+        },
+        "table:commercial_kpis": {
+          "at": "4.1.1",
+          "anchor": "mc-table-commercial_kpis",
+          "values": 54,
+          "numeric": "733a185c1c66d46bf8d7fa17184735b18cb16a55f7664fbb37cc5fde82e0e502",
+          "data": "0e46d0bedabc7dd7fcd8e3ab7f95a744ac5a026d0168ce00db227ac523ef0fa5",
+          "columns": [
+            "Período",
+            "Segmento",
+            "Clientes o usuarios",
+            "Retención o churn",
+            "ARPU o ticket",
+            "CAC",
+            "LTV",
+            "Canal",
+            "Fuente"
+          ]
+        }
+      },
+      "equations": [],
+      "headings": [
+        "Capacidad comercial y economía unitaria"
+      ]
+    },
+    "4.2": {
+      "content": "271a8974518cbd4409336aec1fa72a0150035b5c8f3596bfcc142f0f41eadc6c",
+      "items": {
+        "table:productive_capacity": {
+          "at": "4.2",
+          "anchor": "mc-table-productive_capacity",
+          "values": 9,
+          "numeric": "94a15d0d3a8f5a747d530a1e07ae5634b50f84ca735fd7419ec6f83112eb1bb2",
+          "data": "9bfab75b8292198316966fa3d8d0c56d0e83f42f02959eda0900ad622ee07da1",
+          "columns": [
+            "Activo o proceso",
+            "Capacidad",
+            "Utilización",
+            "Coste unitario",
+            "Dependencia o cuello de botella",
+            "Período",
+            "Fuente"
+          ]
+        }
+      },
+      "equations": [],
+      "headings": [
+        "Capacidades técnicas y productivas"
+      ]
+    },
+    "4.3": {
+      "content": "93e58fe8b6b0d79334003b9825554437ad9b677a576b67e02686ccff4ea51896",
+      "items": {
+        "table:innovation_investment": {
+          "at": "4.3",
+          "anchor": "mc-table-innovation_investment",
+          "values": 33,
+          "numeric": "f06c2403e7e4b5c4bdb42a4ac8f6c1ec530bc645efc5c8812ecd58c63b2c3a48",
+          "data": "f8e22935f9de33711f2bf42b7bae72509384f3c86475506725879a17e5b03243",
+          "columns": [
+            "Período",
+            "Gasto I+D",
+            "I+D sobre ventas",
+            "Proyecto o producto",
+            "Hito",
+            "Resultado o monetización",
+            "Fuente"
+          ]
+        }
+      },
+      "equations": [],
+      "headings": [
+        "Innovación e I+D"
+      ]
+    },
+    "4.4": {
+      "content": "2b4529f6ab4ee13c3ce0ad7b8a1582a46abf9c4ad16534fb818044fd9be526f6",
+      "items": {
+        "table:human_capital": {
+          "at": "4.4",
+          "anchor": "mc-table-human_capital",
+          "values": 35,
+          "numeric": "6381f6521c4394f753dd94a124b4cea343cbc5226f50ba977cc46338541374ce",
+          "data": "23eeb3459983590f123f2f1df2cca9e160b1b40efab30824cab2eb462053e5ca",
+          "columns": [
+            "Período",
+            "Plantilla",
+            "Función o geografía",
+            "Rotación publicada",
+            "Productividad",
+            "Dependencia crítica",
+            "Fuente"
+          ]
+        }
+      },
+      "equations": [],
+      "headings": [
+        "Recursos humanos y organizativos"
+      ]
+    },
+    "4.5": {
+      "content": "14f3d9d7574f05230222d89e7f61928a73c906bc0699b3cc3027f9e00f599e2c",
+      "items": {
+        "table:moat_evidence": {
+          "at": "4.5.1",
+          "anchor": "mc-table-moat_evidence",
+          "values": 13,
+          "numeric": "8724385098681c40781d3b947d5e6dc54b7c903dc8d93a37c9aa272b668a7d0f",
+          "data": "6943760a8be12eb304efa71bbd738f09c7e8cf230a87d1883a847cb09640abb0",
+          "columns": [
+            "Mecanismo de ventaja",
+            "Evidencia y KPI",
+            "Emisor",
+            "Competidor de referencia",
+            "Diferencial observable",
+            "Durabilidad y erosión",
+            "Prueba de invalidación",
+            "Fuente"
+          ]
+        },
+        "chart:moat_map": {
+          "at": "4.5.1",
+          "anchor": "chart-moat_map",
+          "values": 0,
+          "numeric": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "data": "02d5b080d3406f02372deb664dff256619c984c6a81925bf0f62f1196b698133",
+          "panels": 1,
+          "series": "cf661ee186f5bd3f37ae051823070cc72d1e71a76a673f89c0290b9dd41fd4dc"
+        }
+      },
+      "equations": [],
+      "headings": [
+        "MOAT: evidencia, resistencia y comparación"
+      ]
+    },
+    "4.6": {
+      "content": "c3928136fd20966be6c6095655c2438a689d54263bf84c8d8a03939d3409c96c",
+      "items": {
+        "table:pricing_power": {
+          "at": "4.6",
+          "anchor": "mc-table-pricing_power",
+          "values": 13,
+          "numeric": "f7feb962da58b748f3db5d5ff672df4632a3048d99b34d24ceff801c375ef44a",
+          "data": "44afdfa947f78ed1739a5b2895c4c7288434704e422dd91dca222ef6b545a1d6",
+          "columns": [
+            "Período",
+            "Producto o segmento",
+            "Precio o mix",
+            "Volumen",
+            "Margen o coste unitario",
+            "Retención",
+            "Evidencia de elasticidad",
+            "Fuente"
+          ]
+        }
+      },
+      "equations": [],
+      "headings": [
+        "Escala y poder de fijación de precios"
+      ]
+    },
+    "4.7": {
+      "content": "f8ceb101ca0fb52345c05708eb1e1083b02c8f80c5f3b326c14bcc38a16e28d2",
+      "items": {
+        "table:vrio_resources": {
+          "at": "4.7",
+          "anchor": "mc-table-vrio_resources",
+          "values": 8,
+          "numeric": "ac056ab9fd6a58d9f6a96575d774d0badcb165a4dc4f9b31061dfb52a7bf3869",
+          "data": "e2a940434fcbe63270e5a1181b7a2d72307beac2d58f044d27e52944a9c28c05",
+          "columns": [
+            "Recurso",
+            "Valioso",
+            "Raro",
+            "Difícil de imitar",
+            "Organización para explotarlo",
+            "Conclusión",
+            "Evidencia"
+          ]
+        },
+        "chart:vrio": {
+          "at": "4.7",
+          "anchor": "chart-vrio",
+          "values": 1,
+          "numeric": "1bad6b8cf97131fceab8543e81f7757195fbb1d36b376ee994ad1cf17699c464",
+          "data": "97097565f2fde882753b33f23929598721f1f135d149704a0a925a5de23bf3f3",
+          "panels": 1,
+          "series": "9d9484c5b4300b98f3c563118768d1697d598c5bb445a785c58674b93f65db19"
+        }
+      },
+      "equations": [],
+      "headings": [
+        "Recursos y capacidades VRIO"
+      ]
+    },
+    "5.1": {
+      "content": "cdb02a84a57298859bf83fc1aa2b52dc68f4739831a39ab36edfbccd17011cd1",
+      "items": {
+        "table:income_bridge": {
+          "at": "5.1",
+          "anchor": "mc-table-income_bridge",
+          "values": 60,
+          "numeric": "fe32df94773d57f8fc7b8dfd7bb89cb0355051eeea1772498bc667057c34eed5",
+          "data": "3706ecc1528e63cef524e872a6ec4c53d2984a01911cd8217305f5018cb9c36a",
+          "columns": [
+            "Partida",
+            "Importe",
+            "Signo",
+            "Porcentaje de ingresos",
+            "Período",
+            "Moneda",
+            "Fuente"
+          ]
+        },
+        "chart:income_sankey": {
+          "at": "5.1",
+          "anchor": "chart-income_sankey",
+          "values": 59,
+          "numeric": "cf6185ee750564f272d5eb4f1506e5542ab831b9568d35940a3f582a9e85d535",
+          "data": "3cfa5ab288b5b311a39afd58fd4d0a810735e883009b526436231fee411eb849",
+          "panels": 1,
+          "series": "ac815e64ecad4d541ac48e1af7ee7dad5095601bb41f52d6ede8b8b5a06d1d3e"
+        },
+        "table:income_compare": {
+          "at": "5.1",
+          "anchor": "mc-table-income_compare",
+          "values": 68,
+          "numeric": "c838c32f8a65168742f3ef2112c281155d78401d754ac80c0177e11b36141fc0",
+          "data": "95762bdaeeb79bd7d45b81337b2f99ab98a80b082812c5920000bf2f306cdd83",
+          "columns": [
+            "Partida",
+            "FY2025 MUSD",
+            "% de ingresos FY",
+            "Q3 2026 MUSD",
+            "% de ingresos Q3"
+          ]
+        },
+        "chart:income_sankey_annual": {
+          "at": "5.1",
+          "anchor": "chart-income_sankey-fy2025",
+          "values": 48,
+          "numeric": "8324776f13f595a58958ecb50c73e34d18f843966a26a225f1245f514e2c590d",
+          "data": "7b13a3b9029c1d32e2bf0c81570ab6c99dd00b97f82c99e6a4d928bad44a0f5b",
+          "panels": 1,
+          "series": "aa968a21934159338ead58a92015e35b937bdd19de4f12e99646597cc6094575"
+        },
+        "table:expenses_nature": {
+          "at": "5.1",
+          "anchor": "mc-table-expenses_nature",
+          "values": 28,
+          "numeric": "e467a3c43002c5fccaf5c097a6cb5dc6102082c7cb8a1053bebd63555e942281",
+          "data": "5813e7741b9437d4d0dc3c961ac48c99a83efc964ad240a08315898d14930d99",
+          "columns": [
+            "Partida",
+            "FY2025 MUSD",
+            "% OPEX FY",
+            "Q3 2026 MUSD",
+            "% OPEX Q3"
+          ]
+        },
+        "table:payroll_function": {
+          "at": "5.1",
+          "anchor": "mc-table-payroll_function",
+          "values": 22,
+          "numeric": "a5dbccaf734b2a887a13befbde1746ff1345e855e167fdaad0f581b21ed81e18",
+          "data": "58ec47aa1dce5a9a53ac5eff0d5809808a11b04f5c660e6d9ab31ca6414cc11e",
+          "columns": [
+            "Función",
+            "Remuneración FY2025",
+            "SBC FY2025",
+            "Remuneración Q3 2026",
+            "SBC Q3 2026"
+          ]
+        },
+        "chart:income_sankey_nature": {
+          "at": "5.1",
+          "anchor": "chart-income_sankey-nature",
+          "values": 49,
+          "numeric": "8cfc17f31866757bca24e19af1270b16b48284432a9980937a36901c889039c8",
+          "data": "b1184dc3ac299266a3a8ef2b0d4a1ab59eb226ae7c887141c32c6d7a044ae241",
+          "panels": 1,
+          "series": "72bfea26b702993be038c7f5d3b02da14b0da30f4389bb50585cc8729f2e815e"
+        },
+        "table:cost_drivers": {
+          "at": "5.1",
+          "anchor": "mc-table-cost_drivers",
+          "values": 9,
+          "numeric": "2fc36c1e0ee2283ca76e5512a6a3ffbf8a4d36451886c2b322717a3f87b075e6",
+          "data": "a1235c4284353bd9934b1b124d909ef8cd89b8ea64b42f475c0f09de32a74774",
+          "columns": [
+            "Componente",
+            "FY2025 YoY",
+            "Q3 2026 YoY",
+            "Importe absoluto"
+          ]
+        },
+        "chart:income_sankey_nonop": {
+          "at": "5.1",
+          "anchor": "chart-income_sankey-nonop",
+          "values": 24,
+          "numeric": "61778ba46389db597b4f12e37eb48d2bd19815a6af3339160a725519659be31f",
+          "data": "589508c8a5b05e2157a96cef4d36c619c200779404f1852276f4ea28e3d489a8",
+          "panels": 1,
+          "series": "fa56c7e446b5d6b58aa6b1e821dbc28812d04b914f9a2ba1172512cff6b92610"
+        }
+      },
+      "equations": [
+        "19313150beec24fa90483286af1c28448920567b4532d8d215dc5180279c73aa",
+        "c3e65ccbe8b99ee85574eae2dbeeb6269c9d42e8aa09e43049420d321159e5a5",
+        "3881ffedf70ff0b6ca13503373dbeb5d8fc676bf9d0fe77966d0c9df1c5a21a4",
+        "b7fd07e425094984c6db17df4d61fe2e79e099ef21e6ad1b1c51f300b89be34d",
+        "2c112abb3ab050d294b56c974d1499b5207cb6c2f4fb12d640ba3bd1ba45c5a2"
+      ],
+      "headings": [
+        "Conciliación de la cuenta de resultados",
+        "Conciliación comparativa de resultados GAAP",
+        "Descomposición alternativa de los gastos operativos",
+        "Remuneraciones y SBC incluidas en cada función",
+        "Componentes del coste de ventas: información publicada"
+      ]
+    },
+    "5.2": {
+      "content": "ff4cc032be288540732581951ed6b56d767a9a92b20adf16db12e2d23fa0b5c7",
+      "items": {
+        "table:income_history": {
+          "at": "5.2",
+          "anchor": "mc-table-income_history",
+          "values": 227,
+          "numeric": "7b9b4753443bb7e344808b6270572f341d853399bff63af733cf42d9cc3e1471",
+          "data": "260785e3a81f1783a8315fb3ec27b6e6f9dc6e1b9c327f8905ba491cddc24cce",
+          "columns": [
+            "Período",
+            "Ingresos",
+            "Crecimiento interanual",
+            "Coste de ventas",
+            "Beneficio bruto",
+            "EBITDA",
+            "D&A",
+            "EBIT",
+            "Resultado financiero",
+            "Impuestos",
+            "Beneficio neto",
+            "Fuente"
+          ]
+        },
+        "chart:revenue_growth": {
+          "at": "5.2",
+          "anchor": "chart-revenue_growth",
+          "values": 133,
+          "numeric": "5633428b77c87dab57714f89012a4e31c6cee30355ef4b22164c23b206aea77f",
+          "data": "48ae4385b4cf6e8489277d6633f6f6401827a071fb1681113edf740cee86024e",
+          "panels": 4,
+          "series": "83be7a9839ada4d6c4beb20fd13bbb23e54a6be91f2329cab987db67f5ab1ca7"
+        }
+      },
+      "equations": [
+        "cc4f7f0c20d40980282bfec7b2076ed779607ffecd800aa3557d5e49c7c425d1",
+        "6f0ea0e3405c3b2a6df07c0e805131e9af2f53495e3c36139cba790039b32ad9",
+        "919fab5dbe9bfd797c79e7626bbf22bf306190601a3d7e84df04f7f94b4a9b96",
+        "4dbe33c457bc8071da54939aa63ed595796b1bf12001a0f928515cdb3bce2e53"
+      ],
+      "headings": [
+        "Cuenta de resultados histórica"
+      ]
+    },
+    "5.3": {
+      "content": "6451f73860ae870b6e9c404bc580e52e6b951159713d1c962d44dff8650361d3",
+      "items": {
+        "chart:margin_history": {
+          "at": "5.3.1",
+          "anchor": "qa12-figure-1",
+          "values": 5,
+          "numeric": "ff87a36810c53214ca4f962eb1fe604f5ec54ef31a58f52aff79f19e96ffc29a",
+          "data": "11fe1f73d8fed1efd6ac6dfe73693706d1fbf7317ad14ff00d626d9e4aae3e5b",
+          "panels": 1,
+          "series": "3d9ab41393028e262d03e431262ca03de6e3d826fba26934fd3a5d70e013d74f"
+        },
+        "table:gross_bridge": {
+          "at": "5.3.1",
+          "anchor": "mc-table-gross_bridge",
+          "values": 11,
+          "numeric": "3062f71c35af80052db0055724eed67db970d1bd804948176a86ebcda96243ce",
+          "data": "73b522faa5b5530b68ea97e5f317b29f5028ea95538aed59cbe83e5f6e41376b",
+          "columns": [
+            "Puente Q3 2025 a Q3 2026",
+            "Cambio, MUSD"
+          ]
+        },
+        "table:gross_evidence": {
+          "at": "5.3.2",
+          "anchor": "gross_evidence",
+          "values": 23,
+          "numeric": "6147ce19ff8f946267089332a8c52c194a0d965c36f377994e000bba3816335b",
+          "data": "349b08d8a450df18c14a4800ec7415f80e0387b951bd9292118ca1a83d0377fa",
+          "columns": [
+            "Ventana",
+            "Anterior",
+            "Actual",
+            "Caída",
+            "Temporal¹",
+            "Resto"
+          ]
+        },
+        "chart:margin_bridge": {
+          "at": "5.3.2",
+          "anchor": "qa12-figure-2",
+          "values": 7,
+          "numeric": "78d02d2e1601f957d67584b3e43abc9c5af0a10d0d3470f701d99e1fcd05bed7",
+          "data": "79e44fa9fa46c80a30e32821f23399568f86e3675d0ceee110d425eeb7bdb9cf",
+          "panels": 6,
+          "series": "501b9def3bfb5e90d0e10a4c633d31859dc7ee7bc1391d6c5638d9d85b650175"
+        },
+        "table:margin_cost_history": {
+          "at": "5.3.2",
+          "anchor": "mc-table-margin_cost_history",
+          "values": 175,
+          "numeric": "35b152c31e295b406e8b6c9ef1e485fe753adeb2138f341e72d58078da29d7bf",
+          "data": "c53de4a20dc8e335dc30895754f92357f137c17acf5a02f296f57500e97f0f3f",
+          "columns": [
+            "Período",
+            "Margen bruto",
+            "Margen EBITDA",
+            "Margen EBIT",
+            "Margen neto",
+            "I+D",
+            "Ventas y marketing",
+            "G&A",
+            "Otros costes",
+            "Fuente"
+          ]
+        },
+        "chart:profit_margins": {
+          "at": "5.3.2",
+          "anchor": "chart-profit_margins",
+          "values": 240,
+          "numeric": "789eb8190f0bfad7d0d0345e386f2a904c38550433ac45a1a9796e214fb5cf49",
+          "data": "a9a992252b8aff2fc0bf54f86fa5e3bfb61f2e0aadcc1cd584c69351059233bf",
+          "panels": 3,
+          "series": "6f5d92723ccbbaeff800196772d136ae5d9f7f6d552a51ca3ce5daa7f8766d73"
+        }
+      },
+      "equations": [
+        "cc4f7f0c20d40980282bfec7b2076ed779607ffecd800aa3557d5e49c7c425d1",
+        "cc4f7f0c20d40980282bfec7b2076ed779607ffecd800aa3557d5e49c7c425d1"
+      ],
+      "headings": [
+        "Costes y márgenes históricos"
+      ]
+    },
+    "5.4": {
+      "content": "ea1dfa5f87d4fe3407d9b8a19c0f1c5a2bb9dfb46f41432dcc6d2aaf50d3a0d3",
+      "items": {
+        "table:cash_compare": {
+          "at": "5.4",
+          "anchor": "mc-table-cash_compare",
+          "values": 16,
+          "numeric": "89931530102193ebd669dfc2c47592bfd6e7112891ed02fa6b8c1a0dc0add3d0",
+          "data": "19361502a7ea6d132760f8a0e8934234fcb9c04a2c3468d03b594ed9d8df921d",
+          "columns": [
+            "Magnitud",
+            "9M2025",
+            "9M2026"
+          ]
+        },
+        "table:cash_flow_history": {
+          "at": "5.4",
+          "anchor": "mc-table-cash_flow_history",
+          "values": 114,
+          "numeric": "3f7f7da0b718d3487366041eb1b916a8149d17bece96dbcb00255f88dc11f148",
+          "data": "4cf643f69451f6142945ba114bd006d52af7b9f9fda864ad92c65d5d63e81b36",
+          "columns": [
+            "Período",
+            "CFO",
+            "CapEx total",
+            "CapEx mantenimiento",
+            "CapEx crecimiento",
+            "FCF de caja",
+            "FCF normalizado",
+            "FCFF",
+            "SBC",
+            "Ajustes",
+            "Fuente"
+          ]
+        },
+        "chart:cash_conversion": {
+          "at": "5.4",
+          "anchor": "chart-cash_conversion",
+          "values": 79,
+          "numeric": "f490ae3b1e6bcb8b575746d3bbd95892ee3fabb6e0a252dd6358017c8ca9572c",
+          "data": "dc4f5919fb2fc9d56c0b476d901b88bab72aeb5c06070fcf72be6d72862f3100",
+          "panels": 2,
+          "series": "036b3c731660ab910c75fe4f0b14633196f0a80fb233820c6ed797a31dec83c1"
+        },
+        "table:equivalent_cash": {
+          "at": "5.4.1",
+          "anchor": "mc-table-equivalent_cash",
+          "values": 25,
+          "numeric": "d3e5e71af6eeda59e048c379179d343db8de2d160cb802775c4df4376c7a64c3",
+          "data": "c816205fa1ca23eadd9c8b27749e3895b6f07b02e0dc346976d0c30aad89e12c",
+          "columns": [
+            "Cierre",
+            "OCF equivalente",
+            "FCF equivalente",
+            "FCF efectivo",
+            "FCF equivalente por acción (USD)"
+          ]
+        }
+      },
+      "equations": [
+        "0cddf584c3659e23557adac9ae3501bad1fd37845ad57dc624dc4bd85608ff54",
+        "4dbe33c457bc8071da54939aa63ed595796b1bf12001a0f928515cdb3bce2e53",
+        "94fd11ab89fd38c2570be0fe0a200c72335b1023056fd521254ade01509287d4"
+      ],
+      "headings": [
+        "Flujos de caja y conciliación FCF"
+      ]
+    },
+    "5.5": {
+      "content": "ceea8de8e12402d95549cbc8b501cfe902f05233d3aebd6495ca0c326d8866e1",
+      "items": {
+        "table:balance_history": {
+          "at": "5.5.1",
+          "anchor": "mc-table-balance_history",
+          "values": 70,
+          "numeric": "a6d7a996f2e789b5ee4533217c89b0dd912d70147be25ee07e22f73cf4752344",
+          "data": "aad60584c1b21fca8279ea51ed64d3cb178b8c31aedaad5f56d8e689b2be163e",
+          "columns": [
+            "Período",
+            "Activos",
+            "Caja e inversiones líquidas",
+            "Deuda financiera",
+            "Arrendamientos",
+            "Deuda neta",
+            "Patrimonio",
+            "Deuda neta sobre EBITDA",
+            "Fuente"
+          ]
+        },
+        "table:debt_schedule": {
+          "at": "5.5.1",
+          "anchor": "mc-table-debt_schedule",
+          "values": 33,
+          "numeric": "639e385cedc612995b279d79da96c9b0c2074b213524bd58f62141ba8c9180f5",
+          "data": "561547246320d181eace8d888dbafe2ef4ba99fa6314d0857542d7788fcd4204",
+          "columns": [
+            "Instrumento",
+            "Principal",
+            "Moneda",
+            "Tipo de interés",
+            "Vencimiento",
+            "Garantías o covenants",
+            "Conversión o dilución",
+            "Fuente"
+          ]
+        },
+        "chart:leverage": {
+          "at": "5.5.1",
+          "anchor": "chart-leverage",
+          "values": 74,
+          "numeric": "5cbb4a8bc8985fea9a0f5bc7034eac79579fb711abf9554a8b49917d717a6609",
+          "data": "1368c5b73b17b023ccd8c70999b0f03077e1d5e06ba02b9322c14b65f9d8c8c4",
+          "panels": 3,
+          "series": "bba702e9662f70722c85f03b1d3f129b506a3b17fd1dcb416a4afa27435524fa"
+        }
+      },
+      "equations": [],
+      "headings": [
+        "Balance y endeudamiento histórico",
+        "Calendario de deuda y compromisos"
+      ]
+    },
+    "5.6": {
+      "content": "9ca95865f9062f73ad7cf7fa58a77d953e3f3e4e74d9f7cd229e453e82e1331a",
+      "items": {
+        "table:capital_adjustment": {
+          "at": "5.6",
+          "anchor": "mc-table-capital_adjustment",
+          "values": 8,
+          "numeric": "f3f2a5c1f8f7f0cfda08f874cd888e7548939211e914018c470556ad594e7d09",
+          "data": "7b88bb239fd2156eda5289d143e69be6c0c458f0ac959e3be712f212024c178f",
+          "columns": [
+            "Período",
+            "NOPAT MUSD",
+            "ROIC proxy anterior",
+            "ROIC incluyendo obligaciones de adquisición"
+          ]
+        },
+        "table:roic_history": {
+          "at": "5.6",
+          "anchor": "mc-table-roic_history",
+          "values": 58,
+          "numeric": "7d6d849a04bfdca54a9b430eab4a6024a3f43372640a9e81c729b763c3d5ce3f",
+          "data": "36bbec0fbe460d131acea89eb1d5c631782bd49c263dcfd2db380d0ff2f888e3",
+          "columns": [
+            "Período",
+            "NOPAT",
+            "Capital invertido medio",
+            "ROIC",
+            "Reinversión",
+            "Tasa de reinversión",
+            "ROIC incremental",
+            "Definición y ajustes",
+            "Fuente"
+          ]
+        },
+        "chart:roic_reinvestment": {
+          "at": "5.6",
+          "anchor": "chart-roic_reinvestment",
+          "values": 55,
+          "numeric": "b44ba9acdbd6aa6af345404120afa5c7f21f9fc8c67416caa41076291ba9d32b",
+          "data": "3f7f2e781ba9217ca6df9a8de4d5d0bb0337159cf3ded560cb0b39d1a8462129",
+          "panels": 3,
+          "series": "cdf4582f5800f9ad6f93ea326d2da4a4045f259f14eed46b3a845ec555f439d8"
+        }
+      },
+      "equations": [
+        "af9237d8e863f52e7f3e0955e7315c347af9b2c94c8a97477257c1a6ee2e39b7",
+        "32f0d652e36b3418f9977a96ea40a43b384f935eef037a84dbe7b0e989ec23f2",
+        "003edf56da5498176b4c5f34c83f70f567577548c3d01129a3469cb48d9e7cc0",
+        "003edf56da5498176b4c5f34c83f70f567577548c3d01129a3469cb48d9e7cc0",
+        "003edf56da5498176b4c5f34c83f70f567577548c3d01129a3469cb48d9e7cc0",
+        "003edf56da5498176b4c5f34c83f70f567577548c3d01129a3469cb48d9e7cc0",
+        "003edf56da5498176b4c5f34c83f70f567577548c3d01129a3469cb48d9e7cc0"
+      ],
+      "headings": [
+        "Rentabilidad del capital y reinversión"
+      ]
+    },
+    "5.7": {
+      "content": "f4551456aebcaf0b9915385ef29ccefcb84b4047df51ca39c4c93c803ba82fa9",
+      "items": {
+        "table:working_capital": {
+          "at": "5.7",
+          "anchor": "mc-table-working_capital",
+          "values": 80,
+          "numeric": "0f94a0bbd0036eae1bb1d00b09b2dc6801f1152373733447c1deeef00fc3812f",
+          "data": "fffb6ee07e6bb4e6771111cc8f3a90c73e5353fb76311ac76a9f5b7480497940",
+          "columns": [
+            "Período",
+            "Clientes",
+            "Inventarios",
+            "Proveedores",
+            "Otros saldos operativos",
+            "Capital circulante",
+            "Variación",
+            "DSO",
+            "DIO",
+            "DPO",
+            "Fuente"
+          ]
+        }
+      },
+      "equations": [
+        "5dc009bc55ebe64eed24c357bc653f72270f49425acfec31123b65e7339a0630"
+      ],
+      "headings": [
+        "Capital circulante y conversión"
+      ]
+    },
+    "5.8": {
+      "content": "da8e5358898ae120c7deaca22655cc406b4b287215b4f44523932f5568dd67d2",
+      "items": {
+        "table:cash_per_share": {
+          "at": "5.8.1",
+          "anchor": "mc-table-cash_per_share",
+          "values": 18,
+          "numeric": "967cba10a83973e35a3db4251a90b78ce05269489aedfaf54e3d5bcde49982fd",
+          "data": "6b138c2ede6abebaf22a083b0010723360e4ec670775aa360d6b20c7b923e2b6",
+          "columns": [
+            "Período",
+            "CFO MUSD",
+            "CapEx total MUSD",
+            "FCF MUSD",
+            "SBC MUSD",
+            "Acciones medias A+V, millones",
+            "FCF/acción USD",
+            "F C F − S B C acción U S D \\frac{\\mathrm{FCF}-\\mathrm{SBC}}{\\text{acción}}\\ \\mathrm{USD}"
+          ]
+        },
+        "table:per_share_history": {
+          "at": "5.8.1",
+          "anchor": "mc-table-per_share_history",
+          "values": 104,
+          "numeric": "408aab15689bb5008507919dbf2325f5c07884519e67bcc461030c1317dc90d5",
+          "data": "f1eb87f9a6c1666b1f07480759b92975fe3cd15376077e593f7d592016c0fe66",
+          "columns": [
+            "Período",
+            "Acciones básicas",
+            "Acciones diluidas",
+            "Acciones al cierre",
+            "SBC",
+            "Emisiones",
+            "Recompras",
+            "BPA diluido",
+            "FCF por acción",
+            "Fuente"
+          ]
+        },
+        "chart:dilution": {
+          "at": "5.8.1",
+          "anchor": "chart-dilution",
+          "values": 70,
+          "numeric": "7630d9f16a70b5706604e4248a21b372758b5418fd3de95d0f55c7d36d89749e",
+          "data": "5d3738dfdeffc6b4e131a0536cabcf9e7b48185d5036bce72d63f5eab5be8253",
+          "panels": 2,
+          "series": "1064eefa2400ab8b89a875598c891c1852501403d860535d22ce63ef4203c291"
+        },
+        "chart:per_share": {
+          "at": "5.8.1",
+          "anchor": "chart-per_share",
+          "values": 33,
+          "numeric": "d9f680021c642be4fb51c0acc56403635bb1772f55e43024d62963416b13e7fe",
+          "data": "adc20c1592b5b5bac0c382a76c7ce6dfc0299ddc038dd8e444ee3b360a22d79a",
+          "panels": 1,
+          "series": "dc389f837f10edfce4011b20f57fd91106e714ec630f54fdf067a96959c67cbc"
+        }
+      },
+      "equations": [
+        "c8a2cb9aec021b2c141294fea2e17ebeeebea242ceab629d9138242849d26648"
+      ],
+      "headings": [
+        "Acciones, BPA y FCF por acción"
+      ]
+    },
+    "5.9": {
+      "content": "6cbf068039d9b4eac85d4362b7d64b838c7e9afec9f331db70e737df6c43ebbc",
+      "items": {
+        "table:accounting_flags": {
+          "at": "5.9",
+          "anchor": "mc-table-accounting_flags",
+          "values": 16,
+          "numeric": "14c588e2f85ba88d2d219275702f37df9037f4085ba2a2dd567cb228c1dee6b1",
+          "data": "ac79ffa58b68b2513e910564c927b9a474c99f81459a2b27552c9c8dd8cc9796",
+          "columns": [
+            "Hallazgo",
+            "Período",
+            "Importe o métrica",
+            "Conciliación",
+            "Materialidad",
+            "Explicación alternativa",
+            "Fuente",
+            "Estado"
+          ]
+        }
+      },
+      "equations": [],
+      "headings": [
+        "Banderas rojas contables"
+      ]
+    },
+    "6.1": {
+      "content": "aa260aa2f803533989653cbabffae6b628f7d0e2dc7a39dfc9b8752327c16c4f",
+      "items": {
+        "table:board_composition": {
+          "at": "6.1",
+          "anchor": "mc-table-board_composition",
+          "values": 35,
+          "numeric": "92863ebe5f258e521a0a5fe3ab43896b1abac4bc21ab383d835a6b8382cefdfe",
+          "data": "d69bd14f110b11e580df7ba12ec888146bb7656c08be0d63ce614fd71ccd35ed",
+          "columns": [
+            "Consejero",
+            "Desde",
+            "Independencia al documento",
+            "Comité/función",
+            "Experiencia",
+            "Prueba"
+          ]
+        },
+        "table:management_evidence": {
+          "at": "6.1.2",
+          "anchor": "mc-table-management_evidence",
+          "values": 16,
+          "numeric": "af2174629445f05848d7e1d282ec94bae4d924e7056d3689a45f3144b8eda7d3",
+          "data": "5e0fe92ab6b7555804e256359b5964230247dfe163f08a3afca4a4c91d4bfbc2",
+          "columns": [
+            "Responsable",
+            "Hecho documentado",
+            "Evaluación y criterio para contrastarla"
+          ]
+        },
+        "table:management_individual": {
+          "at": "6.1.2",
+          "anchor": "mc-table-management_individual",
+          "values": 62,
+          "numeric": "a45e8baa575a379d41edc7afede8af4359140c2e40277515b0d88e40ab5f96c8",
+          "data": "8f9fe00b5f43765238163efb870caf895deca8c0989fb418aca43a7747587847",
+          "columns": [
+            "Directivo",
+            "Cargo",
+            "Fecha de nombramiento",
+            "Antigüedad",
+            "Trayectoria y empresas anteriores",
+            "Experiencia sectorial",
+            "Responsabilidades",
+            "Hitos y resultados verificables",
+            "Riesgos o incidencias acreditadas",
+            "Fuente y fecha"
+          ]
+        }
+      },
+      "equations": [],
+      "headings": [
+        "Equipo directivo de la empresa"
+      ]
+    },
+    "6.2": {
+      "content": "d0015c11e89680e4c94aea832dbdb954e35ece9de9965c86c902f736c0355c24",
+      "items": {
+        "table:management_peers": {
+          "at": "6.2",
+          "anchor": "mc-table-management_peers",
+          "values": 280,
+          "numeric": "f9c3d6e86a0717e704915488dd32d6d1322066762590fbe69402e652a32ad2fc",
+          "data": "721dfd306d16e23f8646e45e3f8fd5e13dee76d20225719df61e9c09d09d1cb5",
+          "columns": [
+            "Empresa",
+            "Directivo",
+            "Cargo equivalente",
+            "Fecha de nombramiento y antigüedad",
+            "Experiencia sectorial y trayectoria",
+            "Resultados durante su mandato",
+            "Incentivos y propiedad divulgados",
+            "Fortalezas y riesgos comparables",
+            "Fuente y fecha"
+          ]
+        }
+      },
+      "equations": [],
+      "headings": [
+        "Comparación de equipos directivos de competidores"
+      ]
+    },
+    "6.3": {
+      "content": "138ce66952a61534200e33469b397318ae22e76fdae41aa4815dd1f0f488cfff",
+      "items": {
+        "table:prior_mandates": {
+          "at": "6.3.1",
+          "anchor": "mc-table-prior_mandates",
+          "values": 42,
+          "numeric": "4c101ba932d340c6721b5be138246348e4a3c00f109e2f46774fe41a27059aa4",
+          "data": "6cb3816c679186c9f995dbe1f3633363c208088e0715d563530311d6de9d0635",
+          "columns": [
+            "Responsable",
+            "Organización",
+            "Mandato",
+            "Evento",
+            "Resultado documentado",
+            "Prueba en HIMS"
+          ]
+        },
+        "table:executive_track_record": {
+          "at": "6.3.2",
+          "anchor": "mc-table-executive_track_record",
+          "values": 36,
+          "numeric": "8d214469fd9f9f81a28dffbe881671923f8190e2d10364a5fa967bff9a370ec2",
+          "data": "208aa098cf577d60046cee03c0866be73dc307aef52dd87994d59db466350b17",
+          "columns": [
+            "Directivo",
+            "Empresa o mandato",
+            "Período",
+            "Decisión o hito",
+            "Resultado verificable",
+            "Contexto y atribución",
+            "Fuente"
+          ]
+        }
+      },
+      "equations": [],
+      "headings": [
+        "Trayectoria y ejecución directiva"
+      ]
+    },
+    "6.4": {
+      "content": "cd46084922de307a90624ff9f4cce374a8b10f181124428383c19d6a01ee7173",
+      "items": {
+        "table:pay_exposure": {
+          "at": "6.4.2",
+          "anchor": "mc-table-pay_exposure",
+          "values": 36,
+          "numeric": "db7cd0f92d496c995a00508faaf6c451a40ec02781fcdab30f58334bade7fc10",
+          "data": "6018046fe0b10103eed5e5501d34f4aa29ccb6b3ba52e5198de88f58b07f5110",
+          "columns": [
+            "Ejecutivo",
+            "Salario USD",
+            "Acciones/opciones concedidas USD",
+            "Remuneración total USD",
+            "Acciones existentes atribuidas",
+            "Derechos adquiribles",
+            "Participación económica existente"
+          ]
+        },
+        "table:executive_pay": {
+          "at": "6.4.2",
+          "anchor": "mc-table-executive_pay",
+          "values": 175,
+          "numeric": "52a00b3e9d83648ac2d2814f04f74bb4ca53a991a7dedcdbb5010d7e540e4b86",
+          "data": "cb2ab1cca8fb853937f268bbe9fac8b399f86410c90b1c3e2e9f6d85a10a546e",
+          "columns": [
+            "Empresa",
+            "Directivo",
+            "Ejercicio",
+            "Salario",
+            "Bonus",
+            "Equity y opciones",
+            "Retribución total",
+            "KPIs y condiciones",
+            "Vesting",
+            "Fuente"
+          ]
+        }
+      },
+      "equations": [],
+      "headings": [
+        "Remuneración e incentivos"
+      ]
+    },
+    "6.5": {
+      "content": "b49597e6aa20dd44fd65cc5ace157ede535ae66eac44ee901e30172706455b33",
+      "items": {
+        "table:ownership_governance": {
+          "at": "6.5.2",
+          "anchor": "mc-table-ownership_governance",
+          "values": 105,
+          "numeric": "4eb7833f486c530ac79175c903f7f0d7fb86073dc051ecdb3a4d539c07e68732",
+          "data": "85d3a263c200dcc00ac82ae7287aa1a7a780a844c2014e0b0157047856a0f923",
+          "columns": [
+            "Titular",
+            "Cargo o tipo de accionista",
+            "Acciones económicas",
+            "Porcentaje económico",
+            "Derechos de voto",
+            "Opciones o instrumentos",
+            "Fecha",
+            "Fuente"
+          ]
+        },
+        "table:stake_pay": {
+          "at": "6.5.3",
+          "anchor": "mc-table-stake_pay",
+          "values": 32,
+          "numeric": "5c6903f2e2e31da3c0ace20775fd2f4b19bdb684fdb9323ebd5122507b72f174",
+          "data": "6bd7002d55f3d5fe51d3efa3a9c5ff9856cbbf20842811a1e8d278e8bbb540b4",
+          "columns": [
+            "Ejecutivo",
+            "Acciones emitidas atribuidas",
+            "Derechos excluidos",
+            "Valor atribuido MUSD",
+            "Remuneración FY2025 MUSD",
+            "Valor / remuneración"
+          ]
+        }
+      },
+      "equations": [],
+      "headings": [
+        "Propiedad, voto y gobierno"
+      ]
+    },
+    "6.6": {
+      "content": "39da807c133616e3773a59d865369ca9f5f36e5d812184bba8872b8c4bf2fd66",
+      "items": {
+        "table:guidance_timeline": {
+          "at": "6.6",
+          "anchor": "mc-table-guidance_timeline",
+          "values": 27,
+          "numeric": "058cb1a1ee1c3170ce3a60ec9c6683aa6ffe44dba3bd836894ec48b1ae042b12",
+          "data": "51e0d0aa6bbdd62bb674f3ad0c5a0f490f562d868792c20d7ff6a550e3a01171",
+          "columns": [
+            "Fecha",
+            "Ventas",
+            "EBITDA ajustado",
+            "Margen implícito",
+            "Alcance"
+          ]
+        },
+        "table:guidance_midpoints": {
+          "at": "6.6.1",
+          "anchor": "mc-table-guidance_midpoints",
+          "values": 55,
+          "numeric": "d6672742f141bb1faac4078af1cf7613dca9b87226e8c3f4776188c814db9ac2",
+          "data": "1161956831603e172293eb8b61fdfe72e099c71cc1dd22c3a88954939d271b5e",
+          "columns": [
+            "Ejercicio",
+            "Guía anual de referencia y fecha, MUSD",
+            "Punto medio, MUSD",
+            "Realizado, MUSD",
+            "Realizado menos punto medio, MUSD",
+            "Fuentes"
+          ]
+        },
+        "table:guidance_record": {
+          "at": "6.6.1",
+          "anchor": "mc-table-guidance_record",
+          "values": 78,
+          "numeric": "3b0701290c0606a2a0f6b4726def04f5df7a8bf87fce9ba4d1421264fc6e2488",
+          "data": "f6f4ee03b65c110188941fa3fb6a15e4208e48cedda36045ce4b8d5cc38f70d2",
+          "columns": [
+            "Fecha del anuncio",
+            "Ejercicio objetivo",
+            "Métrica",
+            "Guía inicial",
+            "Revisiones",
+            "Resultado",
+            "Desviación",
+            "Fuente"
+          ]
+        },
+        "chart:guidance_actual": {
+          "at": "6.6.1",
+          "anchor": "chart-guidance_actual",
+          "values": 10,
+          "numeric": "b4df5d2cb9bdea9906e6d7cde52d539f854fde2442837980e1ad8d1cc0940d29",
+          "data": "0010274b428c144c31790e9823f16784aaef5286ba9bcc8c6b9c91a0631cf697",
+          "panels": 1,
+          "series": "762e6b54ff15f1d3422dc7556484065a947e6a254ab81fb16db54c78db6b8e21"
+        },
+        "table:credibility_sales": {
+          "at": "6.6.4",
+          "anchor": "credibility_sales",
+          "values": 248,
+          "numeric": "7fbf12b9cbf0315d4135783b3d9724cafbdb29d19affba296ffa19bd8ae6bd48",
+          "data": "edc2790c7c235683aafe9229e256b697164c80123ae6e5fef8da780f29f13ff0",
+          "columns": [
+            "Publicado",
+            "Ejercicio",
+            "Mín.",
+            "Centro",
+            "Máx.",
+            "Real",
+            "Δ mín.",
+            "Δ centro",
+            "Δ máx."
+          ]
+        },
+        "table:credibility_profit": {
+          "at": "6.6.4",
+          "anchor": "credibility_profit",
+          "values": 248,
+          "numeric": "47ba5577814e25127d6b137d594b150abb60914661c2712a666e320112c58010",
+          "data": "2a43b783f5fbb8eb5c899f8f3457b916c29b9c811bb9a69e5af9d65ce361e47a",
+          "columns": [
+            "Publicado",
+            "Ejercicio",
+            "Mín.",
+            "Centro",
+            "Máx.",
+            "Real",
+            "Δ mín.",
+            "Δ centro",
+            "Δ máx."
+          ]
+        },
+        "table:direction_verdict": {
+          "at": "6.6.5",
+          "anchor": "table-direction_verdict",
+          "values": 45,
+          "numeric": "391e6db511e0d102017e488d9fb67858b45ea2e1f1ff91a205725a66fe4ddfa6",
+          "data": "9132782ec03b8b2800b861ab3c4b696cc8c09f6c82d05ce032a648c0ecc226aa",
+          "columns": [
+            "Aspecto",
+            "Dictamen",
+            "Evidencia favorable y adversa",
+            "Implicación para 9.1"
+          ]
+        }
+      },
+      "equations": [],
+      "headings": [
+        "Guidance frente a ejecución"
+      ]
+    },
+    "6.7": {
+      "content": "ce1a91e725fd6106d3d388304b0383dae410fe55d16021e13acb44430257fa81",
+      "items": {
+        "table:acquisition_returns": {
+          "at": "6.7.3",
+          "anchor": "mc-table-acquisition_returns",
+          "values": 17,
+          "numeric": "5b0d3338ca8c006571bc5ac8e2ba447af2f0de224eae26f3759fafc5ce94f7f1",
+          "data": "a22a71dc7d9e6bbbc527e755a8852c37e51068f9216db2d86aea554c5e972885",
+          "columns": [
+            "Operación",
+            "Fecha",
+            "Capital comprometido",
+            "Objetivo declarado",
+            "Retorno o resultado observado",
+            "Deterioro o desviación",
+            "Fuente"
+          ]
+        },
+        "table:capital_allocation": {
+          "at": "6.7.3",
+          "anchor": "mc-table-capital_allocation",
+          "values": 71,
+          "numeric": "c5e668fc19e192e4d6780782bc4fd9030d168b9f1487ac9f6513b250838512f9",
+          "data": "20451d384310d8dda2314c92d4161f6713ae80b54e1e7eca853d2d6a8210b3c0",
+          "columns": [
+            "Período",
+            "FCF de caja",
+            "CapEx crecimiento",
+            "Adquisiciones",
+            "Recompras netas",
+            "Dividendos",
+            "Amortización de deuda",
+            "Financiación o emisión",
+            "Variación de caja",
+            "Fuente"
+          ]
+        },
+        "chart:capital_allocation": {
+          "at": "6.7.3",
+          "anchor": "chart-capital_allocation",
+          "values": 91,
+          "numeric": "89a67e9bf7fd30f33168766810bcb9e25db012a3e408fe3a3c15141835218445",
+          "data": "fc6910487fe415c707cadcbd75959cd2848875448c00e1aead88aa039a889568",
+          "panels": 2,
+          "series": "83d044698d44acfbf140bf549186ca868ab35744e11fec61a03d1e7c6be451ea"
+        }
+      },
+      "equations": [
+        "184dbc9edf4793082fe82147e9046faa094072b2e6434e2b2765761ca5920773",
+        "eb59b8d6d6162805207f702fd6a01e2245f3363365bb48cb77ce7fe7e00c61a0",
+        "bcffeaf86f27fb15caf7501d71432d4a4a14e61a5c3408c11ceba6494204a4ee",
+        "bcffeaf86f27fb15caf7501d71432d4a4a14e61a5c3408c11ceba6494204a4ee",
+        "bcffeaf86f27fb15caf7501d71432d4a4a14e61a5c3408c11ceba6494204a4ee",
+        "bcffeaf86f27fb15caf7501d71432d4a4a14e61a5c3408c11ceba6494204a4ee",
+        "bcffeaf86f27fb15caf7501d71432d4a4a14e61a5c3408c11ceba6494204a4ee"
+      ],
+      "headings": [
+        "Adquisiciones e inversiones materiales",
+        "Asignación de capital"
+      ]
+    },
+    "7.1": {
+      "content": "175a44c6194961d1584b56679410877d9f931deee7a65e463a280e8fffa2e464",
+      "items": {},
+      "equations": [],
+      "headings": []
+    },
+    "7.2": {
+      "content": "846c7d14c84f9de221298f21ad6977db03cd998aaf2ed8c84c749277d251de7e",
+      "items": {},
+      "equations": [],
+      "headings": []
+    },
+    "7.3": {
+      "content": "d5915cd82044a0078caaaf862d33a5b57d7f9dbfc37d7416fa93e8afa07f2e03",
+      "items": {},
+      "equations": [],
+      "headings": []
+    },
+    "7.4": {
+      "content": "c65cfed39bb8d5f6a983e35e4bc0e38590d35411364ebbea316cabaf68bae45d",
+      "items": {},
+      "equations": [],
+      "headings": []
+    },
+    "7.5": {
+      "content": "cce1a79343ed5a5afcf17989ad623cf7efb55ee65d095425c02a1b631d23347d",
+      "items": {
+        "table:swot_evidence": {
+          "at": "7.5",
+          "anchor": "mc-table-swot_evidence",
+          "values": 16,
+          "numeric": "8c425618d93fede209b7044aea85dbb24f788990e436ab7c3b6f0ab7fbad38ac",
+          "data": "206c4cba87a66aa27c9d2f1833ac9dc1a27102f09bd424a87645aafe2a26896c",
+          "columns": [
+            "Cuadrante",
+            "Factor",
+            "Evidencia",
+            "Impacto",
+            "Variable financiera",
+            "Fuente"
+          ]
+        },
+        "chart:swot": {
+          "at": "7.5",
+          "anchor": "chart-swot",
+          "values": 1,
+          "numeric": "c4495da75095c64bf4e0587e45d7426f496ca4fc9fe72111715005361cfe0041",
+          "data": "0e89d4fb515ea6476073be92d57a72218d02d087db712f0da3b029ddc5906d24",
+          "panels": 1,
+          "series": "e8c463e48d0c900fd95bb1bc86656e1c0c2094c41705d8e14a94423b78fe2a07"
+        }
+      },
+      "equations": [],
+      "headings": [
+        "DAFO: síntesis documentada"
+      ]
+    },
+    "7.6": {
+      "content": "31da0912904af2c255608be838e8eef09ad68c32bda5a48874a6e64fdbb5064a",
+      "items": {
+        "table:came_actions": {
+          "at": "7.6",
+          "anchor": "mc-table-came_actions",
+          "values": 6,
+          "numeric": "106b63e75a638a73cc0bc97292de5461ee9058133c0ebcc37c2dcfeb8b98cab3",
+          "data": "96719789d31ad7f55398aca3307de97b9c103cd447a89e543a9fba366949d95e",
+          "columns": [
+            "Categoría CAME",
+            "Factor DAFO",
+            "Acción",
+            "Dirección o propuesta del analista",
+            "Estado",
+            "KPI",
+            "Impacto",
+            "Fuente"
+          ]
+        },
+        "chart:came": {
+          "at": "7.6",
+          "anchor": "chart-came",
+          "values": 1,
+          "numeric": "3bc77bf96558e8143dfbcb9517ea04028c72390646f4d6aa92dd883adb3e4666",
+          "data": "52530e192c7c2403d9094ef12a0fcd0a88dce01047bdaf384127092cf9a94698",
+          "panels": 1,
+          "series": "175d1dc379202ee9d49818f3dbd042c37f85c41f8ee799143429a0483f94debf"
+        }
+      },
+      "equations": [],
+      "headings": [
+        "CAME: acciones estratégicas"
+      ]
+    },
+    "7.7": {
+      "content": "b7153797eda977472f4c6fa264a6af96ab988c471c6814ac700c080132fc00a9",
+      "items": {},
+      "equations": [],
+      "headings": []
+    },
+    "7.8": {
+      "content": "cef2d554344e9cf7060fbf5a1acc423a514ea415b59f8433d188d985befe87cc",
+      "items": {
+        "table:strategic_execution": {
+          "at": "7.8",
+          "anchor": "mc-table-strategic_execution",
+          "values": 26,
+          "numeric": "779f32686a04b424042dd854dddc8f0460c725cbbb0077334ecc28ed666f47c0",
+          "data": "d5daa73c09d0fd8afaccfad84a39123f2c213ba070c322475b387f8923e21120",
+          "columns": [
+            "Objetivo",
+            "Fecha y horizonte",
+            "KPI objetivo",
+            "Ejecución observada",
+            "Desviación",
+            "Implicación",
+            "Fuente"
+          ]
+        }
+      },
+      "equations": [],
+      "headings": [
+        "Estrategia y objetivos frente a ejecución"
+      ]
+    },
+    "8.1": {
+      "content": "1894fc862f665c70c86294217f0a67758f6c2b1739f908b2c354538c4272ab79",
+      "items": {
+        "table:driver_tests": {
+          "at": "8.1.2",
+          "anchor": "mc-table-driver_tests",
+          "values": 3,
+          "numeric": "3057e33728c0a8981553017340778ae724cf3c0a0279e9dd3794bc44e61a8c20",
+          "data": "d0cc835ba6d1de542aec9d138ffcc1a8b9232d978b63f0a2e4b85f5612c550fd",
+          "columns": [
+            "Motor",
+            "Evidencia actual y mecanismo",
+            "Papel en los escenarios y prueba siguiente"
+          ]
+        },
+        "table:growth_drivers": {
+          "at": "8.1.2",
+          "anchor": "mc-table-growth_drivers",
+          "values": 10,
+          "numeric": "1eadf5f988eca7a6c84b838b2e1dc794325ba7a4bdb1bf63ec95aec5d9431d8a",
+          "data": "6474a1b34d26df962b57e1d187974632c56e4a2f5cebd39c6d4a44dfb4f8c0f1",
+          "columns": [
+            "Driver",
+            "Segmento",
+            "Mecanismo",
+            "Base observada",
+            "Hipótesis",
+            "Capital requerido",
+            "Riesgo",
+            "Fuente"
+          ]
+        }
+      },
+      "equations": [],
+      "headings": [
+        "Motores de crecimiento"
+      ]
+    },
+    "8.2": {
+      "content": "9eb7eb9086e8f4c8a990f951224a7cd9ada24c0db93279f2321f288e3bc7e00f",
+      "items": {
+        "table:growth_bridge": {
+          "at": "8.2.4",
+          "anchor": "mc-table-growth_bridge",
+          "values": 6,
+          "numeric": "d84bdf9190138c2277737b9b99b89bb18b66fde7a4d7d5b5dddaf3126b7265ed",
+          "data": "3693fbe7edf71f98ae0a37c8a08366bb6722ef4dff2c4f323dc3457837dd5883",
+          "columns": [
+            "Período",
+            "Crecimiento reportado",
+            "Volumen",
+            "Precio y mix",
+            "Adquisiciones",
+            "Divisas",
+            "Residual",
+            "Fuente"
+          ]
+        }
+      },
+      "equations": [],
+      "headings": [
+        "Puente de crecimiento orgánico e inorgánico"
+      ]
+    },
+    "8.3": {
+      "content": "694f1b7cbaeecd9faafbaccee033d30c0772a48d4d5833278d2641a166ce943d",
+      "items": {},
+      "equations": [],
+      "headings": []
+    },
+    "8.4": {
+      "content": "50c64aa50d167c8073bb95db73e75f0759834994639e26c89f607b2b13873417",
+      "items": {
+        "table:optionality": {
+          "at": "8.4",
+          "anchor": "mc-table-optionality",
+          "values": 5,
+          "numeric": "eb25f7317e7eb97446adf29594200fb8431dd409bced1705c77c22379c74a2d5",
+          "data": "444cca401c83651220dae118810bdf0895b284a46ea1c752450d910245331714",
+          "columns": [
+            "Oportunidad",
+            "Evidencia",
+            "TAM accesible",
+            "Hitos",
+            "Inversión requerida",
+            "Escenario que la incorpora",
+            "Límite",
+            "Fuente"
+          ]
+        }
+      },
+      "equations": [],
+      "headings": [
+        "Opcionalidades y nuevos negocios"
+      ]
+    },
+    "8.5": {
+      "content": "f58eb3daf172c4d575c77f3bf3cb8e1d7a3befffbe26563ab06ef68030235581",
+      "items": {
+        "table:operating_kpi_watch": {
+          "at": "8.5.6",
+          "anchor": "mc-table-operating_kpi_watch",
+          "values": 27,
+          "numeric": "79bec660181d632f20698650753c825fffc71ca17188ad84cfaec0eda4efcd8c",
+          "data": "bd5ceb6b75ab0d1ec34310d7990c461ccadc349b49e488482cb30613de3cb51a",
+          "columns": [
+            "KPI o evento",
+            "Último dato",
+            "Período",
+            "Objetivo o umbral",
+            "Próxima fecha",
+            "Escenario afectado",
+            "Fuente"
+          ]
+        },
+        "chart:operating_kpis": {
+          "at": "8.5.6",
+          "anchor": "chart-operating_kpis",
+          "values": 69,
+          "numeric": "65cbcd40db5178a15e68960ddcedbd5cfa1ef39cbfec7b0200612ddd11003a63",
+          "data": "832851e47e39a2cc8e6fa5f4ebf0650b3cc17d0fda72bdeb68a11b5f5378da9e",
+          "panels": 3,
+          "series": "3d271fff361a2efb3f4cc8ab6e0c6f5eec6f2e1563ccbce404a4327b3b633c44"
+        }
+      },
+      "equations": [],
+      "headings": [
+        "KPIs, catalizadores e hitos"
+      ]
+    },
+    "9.1": {
+      "content": "95319f54f440db91b9ad90afbf51ca81a01a46f5446a433b0773b1101766acc4",
+      "items": {
+        "table:goal_landing": {
+          "at": "9.1.8",
+          "anchor": "goal_landing",
+          "values": 8,
+          "numeric": "5260b0f14529937adc1d8739a921914c858a6c86101a8dc2a0cff69e4c58c284",
+          "data": "b0df7eabc0e961abb4bb5df655a785238bd70fbcefabde9348358679385a1ae9",
+          "columns": [
+            "Magnitud",
+            "Objetivo",
+            "Ajuste firmado",
+            "Base",
+            "Sin explicar"
+          ]
+        },
+        "table:cost_path": {
+          "at": "9.1.9",
+          "anchor": "cost_path",
+          "values": 21,
+          "numeric": "a3815c0a5e386bc8c2b618ebd9340684dab575f8ee0285712124c610fd8f868b",
+          "data": "09def17a6d49dccef3f34257902025343c2f025bd3fae30c588152d4d6df52e2",
+          "columns": [
+            "Hipótesis",
+            "Coste de referencia¹",
+            "Coste adicional¹",
+            "Bruto",
+            "EBIT",
+            "Ajustado"
+          ]
+        },
+        "table:guide_link": {
+          "at": "9.1.9",
+          "anchor": "guide_link",
+          "values": 30,
+          "numeric": "ed67a3cf9e202a02fedceecf1d4c894e33f828d8191d0584d9b29a1cba4333c3",
+          "data": "4ad4daca55b3256c170ed1d013f091105c5aeade3dcb65f16a36f85489cdecc6",
+          "columns": [
+            "Caso",
+            "Ventas 4T",
+            "Aj. 4T",
+            "Ventas FY",
+            "Aj. FY",
+            "Abon. M",
+            "USD/mes",
+            "EBIT FY"
+          ]
+        },
+        "table:valuation_inputs": {
+          "at": "9.1.9",
+          "anchor": "table-valuation_inputs",
+          "values": 113,
+          "numeric": "7bed9fa7caf58d9f7b5d9cc537690c268bb93a4c1881aeeaec86c7869783feca",
+          "data": "12d425653b243078dcd925012d3d3401dfeb24e4c2f33ad7cd4c2db461df840f",
+          "columns": [
+            "Escenario",
+            "Ejercicio",
+            "Variable",
+            "Hipótesis",
+            "Unidad",
+            "Dato ancla",
+            "Justificación",
+            "Rango o sensibilidad",
+            "Fuente"
+          ]
+        },
+        "table:direction_effect": {
+          "at": "9.1.9",
+          "anchor": "table-direction_effect",
+          "values": 86,
+          "numeric": "95bfbfdea246e37abce8c8497ae079588b7c116c89dc05e35826f56b07c69bb5",
+          "data": "3c6dcae17872a54cd52948ebc87004a90743c572d2dfb3678a361d5ae946f871",
+          "columns": [
+            "Magnitud",
+            "Sin historial",
+            "+ Ingreso",
+            "+ Eficiencia",
+            "Base",
+            "Plan"
+          ]
+        },
+        "chart:direction_path": {
+          "at": "9.1.9",
+          "anchor": "direction_path",
+          "values": 6,
+          "numeric": "7fe8b771dce2b23edbc0e37f4f00a21ac104d963f6eaca8326c3d6f704939a79",
+          "data": "faa39bf2dd91cb0850f0f0007a5555a2955b6382122dcbea90af609fc4c5f865",
+          "panels": 1,
+          "series": "8a1336b1b3760c5fbbc99da35bdf26e4e047bf4a698f5baaf8ced404b960b4d6"
+        }
+      },
+      "equations": [
+        "f817d12235f707c44829f062d70136dda3cfda3bd7082b6ac5c72202fd00aaa5",
+        "7cc9582d537bd74bbc4e6bf5047f8a4577bca52448e054e99f2aff35eef76c7a"
+      ],
+      "headings": []
+    },
+    "9.2": {
+      "content": "230899b9858be6a378bc732f86aad756125342acd46c06a85b7baefde84288e8",
+      "items": {
+        "table:operating_path": {
+          "at": "9.2",
+          "anchor": "operating_path",
+          "values": 160,
+          "numeric": "7d5785f337e7407bd401902522f9e32cb2ad508d862fc7575f382c96132f3b4b",
+          "data": "bac977bb2a6a3ff1b1de5235ce3a3b4aa49fb6364c09b38c0ec9f6a1037cd3c8",
+          "columns": [
+            "Caso",
+            "Año",
+            "Δ abon.",
+            "Cierre",
+            "Media",
+            "Δ ARPU",
+            "USD/mes",
+            "Ventas",
+            "Δ ventas"
+          ]
+        },
+        "table:margin_drivers": {
+          "at": "9.2",
+          "anchor": "margin_drivers",
+          "values": 160,
+          "numeric": "a7ad047f431c896885cb27d2b9279e2d65845b7c4d82ecabb2951d65064287cd",
+          "data": "d2a55667c7b832142c21dd5dda22dd50e7f08cacf9d33e60e3a87e09af2a4621",
+          "columns": [
+            "Caso",
+            "Año",
+            "Bruto",
+            "Mkt.",
+            "Serv.",
+            "Tecn.",
+            "Adm.",
+            "EBIT",
+            "Adm. MUSD"
+          ]
+        },
+        "table:earnings_bridge": {
+          "at": "9.2.3",
+          "anchor": "earnings_bridge",
+          "values": 160,
+          "numeric": "0e9f6c33e3c225802ef513f66dda516d4fab0c2b153ced4d66b292aa8797eab6",
+          "data": "44b92410d3cac4299540fa9b0cfd5a3b0fc4de8538b7aee3782e4f576ba056d7",
+          "columns": [
+            "Caso",
+            "Año",
+            "Ajustado",
+            "Acciones",
+            "Otros",
+            "EBITDA",
+            "D&A",
+            "EBIT",
+            "NOPAT"
+          ]
+        },
+        "table:investment_bridge": {
+          "at": "9.2.3",
+          "anchor": "investment_bridge",
+          "values": 156,
+          "numeric": "533670bf28735f03967fc8363ad6eeb652e150b42e23b6565248fd3c9fef28bd",
+          "data": "6a26fb541eecda7735ddee7ce101d0c3d9bab908d36907bc05bf5a781c34a59d",
+          "columns": [
+            "Caso",
+            "Año",
+            "CapEx",
+            "Mant.",
+            "Acc. cap.",
+            "ΔCC",
+            "FCF norm.",
+            "FCFF",
+            "R. incr."
+          ]
+        },
+        "table:projected_income": {
+          "at": "9.2.3",
+          "anchor": "table-projected_income",
+          "values": 220,
+          "numeric": "d6d420dfa61b0efbfeab8a5b52a8c027b0119c4fbab365140539aff6bcc85144",
+          "data": "895c227021a95b7423facbf29f64c563bb2cd3952176e380cf88d953c1ad1997",
+          "columns": [
+            "Escenario",
+            "Ejercicio",
+            "Ingresos",
+            "Crecimiento",
+            "Beneficio bruto",
+            "EBITDA",
+            "D&A",
+            "EBIT",
+            "Intereses",
+            "Impuestos",
+            "Beneficio neto",
+            "BPA"
+          ]
+        },
+        "table:projected_cash_balance": {
+          "at": "9.2.3",
+          "anchor": "table-projected_cash_balance",
+          "values": 184,
+          "numeric": "57dcc70916dd1442e8016070cf69b0ed33864d736966a9fd99685dd4a01b6f93",
+          "data": "a4e176ea279e49316f04d9fe745dcabdd0f9d1f130569a720974f871e7292317",
+          "columns": [
+            "Escenario",
+            "Ejercicio",
+            "CFO",
+            "CapEx mantenimiento",
+            "CapEx crecimiento",
+            "Variación circulante",
+            "FCF",
+            "Caja",
+            "Deuda",
+            "Acciones diluidas",
+            "Acciones ordinarias al cierre"
+          ]
+        },
+        "chart:scenario_fundamentals": {
+          "at": "9.2.3",
+          "anchor": "chart-scenario_fundamentals",
+          "values": 54,
+          "numeric": "8184891d45db837ac68091bafd789267fb94ac356c919cf009a8542a0196aabb",
+          "data": "b702b0382c96607df574f06d61400dbed0d0474e20a7a3784c818ae3b0c25553",
+          "panels": 1,
+          "series": "613e81ba9bb85915238ca09d78d765e0b471a5d77f9eff2b6881b6acd997d323"
+        },
+        "chart:scenario_margin": {
+          "at": "9.2.3",
+          "anchor": "chart-margin_5y",
+          "values": 56,
+          "numeric": "a5e884c543d5c604b8593ac9f66ad5063c56ce67fab5e1b9e8af90774c05643c",
+          "data": "8b708ad2add2a0c665cbb67104b1e7c681cc231c075151cb09d3c5c942f6e7d3",
+          "panels": 1,
+          "series": "dad2fc2d0b64eef788769984c17779e794d22b25114499f3a2eb079f7d677eeb"
+        },
+        "chart:scenario_fcff": {
+          "at": "9.2.3",
+          "anchor": "chart-fcff_5y",
+          "values": 56,
+          "numeric": "8718c93b8b3618f38a63afdfeffb940bc0d67ecc4adb49083d82184278f19a15",
+          "data": "863fc87570954fa1b9b0370f4f2d3cd9c33741b80a5f07a33dcfe6fc5ef14b70",
+          "panels": 1,
+          "series": "7f6460f31ebf2af98b167dabc7d1ee89306dc953705b5bc32133dff71c1cca71"
+        }
+      },
+      "equations": [
+        "abc99b00925dcafb316bdadab2c3398ce3c11af8a27b423377dc8836510e1f80"
+      ],
+      "headings": []
+    },
+    "9.3": {
+      "content": "71b98bb78861c79351a394272947f3839552627b82409a2adfd8f3cd9f4ea2ab",
+      "items": {
+        "table:funding_path": {
+          "at": "9.3.5",
+          "anchor": "funding_path",
+          "values": 193,
+          "numeric": "255d980440e20aba2cf0fbcd3e1099166ef56e76320527eddaff80564e683593",
+          "data": "553f4c30c2bb5a7222b44724c0845aa4879ff9ea0202afbad87acb45849d1df5",
+          "columns": [
+            "Caso",
+            "Año",
+            "Pagos",
+            "Caja¹",
+            "Emisión",
+            "Acc. nuevas",
+            "Por trabajo",
+            "Liquidez",
+            "Acc. M"
+          ]
+        },
+        "table:funding_caps": {
+          "at": "9.3.5",
+          "anchor": "funding_caps",
+          "values": 20,
+          "numeric": "edac3fa444ac44f58b59bd6e4c1805e069c15a5889a7f13015c5a148d65761e3",
+          "data": "a51b1e8134c3f78613e5d1f4064873afa842e37e38e53b4181b4a5c79e6157f3",
+          "columns": [
+            "Caso",
+            "Renovación",
+            "Emisión bruta",
+            "Títulos",
+            "Margen en títulos",
+            "Deuda final"
+          ]
+        },
+        "table:financing_projection": {
+          "at": "9.3.5",
+          "anchor": "table-financing_projection",
+          "values": 244,
+          "numeric": "dcc1ccd61cd86e0a8574c3902c6024fbf30615025ce7315139a5a8ea0638b292",
+          "data": "c0db31f9b0016ccd11fc2a4886b87aa957db8314a8e3832f93498bd31e334b14",
+          "columns": [
+            "Escenario",
+            "Período",
+            "Caja inicial",
+            "Flujo disponible",
+            "Inversión",
+            "Vencimientos",
+            "Deuda nueva",
+            "Emisión",
+            "Recompras",
+            "Caja final",
+            "Acciones finales"
+          ]
+        },
+        "table:first_shortfall": {
+          "at": "9.3.5",
+          "anchor": "table-first_shortfall",
+          "values": 24,
+          "numeric": "f358615308a6e94ab47b73699f9f26a7b533f1b2ea8293042e3cd2adf65c1b0c",
+          "data": "90cda4d380fa7fb245d412fc53cd8c4d5b92a8d5cf098ed5255ec641e59c35ef",
+          "columns": [
+            "Caso",
+            "Mes",
+            "Inicio",
+            "Pagos",
+            "Tras pagos",
+            "Fin de mes"
+          ]
+        }
+      },
+      "equations": [],
+      "headings": []
+    },
+    "9.4": {
+      "content": "6e492688ec0e66d964e2484966e0e2bde5a9ebc99829a38ddc7bd380697eb2b1",
+      "items": {
+        "chart:sales_price_indexed": {
+          "at": "9.4.1",
+          "anchor": "chart-sales_price_indexed",
+          "values": 166,
+          "numeric": "2b77655391b34d05e4d66d26c0a8642549f692813a66c7dac778f0eb682639ed",
+          "data": "6c0187e7a3cf180d97aaa760d24802206611b71c38d394ab343376aae6e31078",
+          "panels": 1,
+          "series": "596480b0431d5314beaf21bcef2a29b3d39815717c9d89be74941105b7a6599e"
+        },
+        "chart:operating_scale": {
+          "at": "9.4.1",
+          "anchor": "operating_scale",
+          "values": 215,
+          "numeric": "7d8272788ce6f64e490967483dcd4c958261bcb770afdcbf38f6c7d9a386f65f",
+          "data": "c5fa440fdcb3574757b1664c8e028e8897285a64c7022ba73437bd4793ad4850",
+          "panels": 1,
+          "series": "77a5d947a744aba5752b4e3a6bb47508135222e3ba30484cad6841b9e54cebc4"
+        },
+        "chart:sales_multiple_overlay": {
+          "at": "9.4.2",
+          "anchor": "chart-sales_multiple_overlay",
+          "values": 233,
+          "numeric": "f9c1f42fe72ac1bc374e1928dcddfc4c7ad4e52dfa7794f3c8172f6323100aaf",
+          "data": "c23e7a2ac4bd49431cba32a54143238ff0a79581f2870f4c0c82db5032bd8f04",
+          "panels": 1,
+          "series": "b45c5e091b0287bfd99ed4bfd3452579c46d22f8f5cdc39bbc637335a92cd03d"
+        },
+        "chart:operating_market": {
+          "at": "9.4.2",
+          "anchor": "operating_market",
+          "values": 163,
+          "numeric": "b39bb0a82f3cffabd2c4ada232000b1aceec5953dcdc4dd14bfe3ac165a03ea1",
+          "data": "ab5171630486fa93232ea2137bb759d28c7d3c8e704226f53bf1930213b0bdf2",
+          "panels": 1,
+          "series": "80f7a5d776edef22d4205459d6da0c15dc8060a97cf003a8eb63a0122f6628d5"
+        },
+        "chart:sales_cash_ltm": {
+          "at": "9.4.2",
+          "anchor": "sales_cash_ltm",
+          "values": 161,
+          "numeric": "a3ca81fe40f82ae7c6627b8a0b415ccb86cde96b2685a942d1524b90fb414472",
+          "data": "bd8201db941f60e7fed8bc949930b792e8a670a0d25896af595720efba030126",
+          "panels": 1,
+          "series": "e2bc1b7d7d4c14fde05de417519c6dd5b87877f061989fd3f7e79116e7242197"
+        },
+        "chart:operating_conversion": {
+          "at": "9.4.3",
+          "anchor": "operating_conversion",
+          "values": 213,
+          "numeric": "b525b8eac182e546570b1dca136907cb831401185d25c469357e6a22e4fcad75",
+          "data": "4cba051b29099aff3d8496a15e614020885e9112e1303171b89b8787478c2629",
+          "panels": 1,
+          "series": "cb03f3597c3dccbbb1e9bc40dbd23ef1d77f98f8d8868f20bd34192c17146f33"
+        },
+        "chart:cash_multiple_ltm": {
+          "at": "9.4.3",
+          "anchor": "cash_multiple_ltm",
+          "values": 219,
+          "numeric": "fe6b0807a90f9daf09471e4574f0ffe5fd2307461afba6b75cbcbcf941a7de64",
+          "data": "97c4aa02eb2daa808d8df36ceb5ac0ba7656dd28edd2231432bfffaaf82b19d8",
+          "panels": 1,
+          "series": "31c6660cfb2040c043fc9f318b2849b6fea12258f95920433a7acbddb631d24e"
+        },
+        "chart:cash_price_divergence": {
+          "at": "9.4.3",
+          "anchor": "cash_price_divergence",
+          "values": 130,
+          "numeric": "326b24bd3b2121f3b5be40f1297d30411653c6248b9b46dded962a26f851dab5",
+          "data": "7c0d01b561ede2cc9e7b16bf788a1d37575f532cd481017c279af26ff1a8d850",
+          "panels": 1,
+          "series": "8f8f57cef3ce135cab110becae23b378dafda11bef5ffdf619c2bb66bcef3da0"
+        },
+        "table:sales_market_history": {
+          "at": "9.4.4",
+          "anchor": "mc-table-sales_market_history",
+          "values": 474,
+          "numeric": "cd603a66a8a1e4d7b952dd93b71823ff1a28f25be1e789080cac143b080a7064",
+          "data": "e635b0c8291cfc458abba105986d897c9bfdc49e5b716e78f8fdb51a7978bcbd",
+          "columns": [
+            "Período fiscal",
+            "Fecha de publicación",
+            "Fecha de mercado",
+            "Ventas LTM",
+            "Precio ajustado por splits",
+            "Acciones compatibles",
+            "Capitalización",
+            "EV",
+            "P/S LTM",
+            "EV/ventas LTM",
+            "Ventas indexadas",
+            "Precio indexado",
+            "Fuente y ajuste"
+          ]
+        },
+        "table:multiple_distribution": {
+          "at": "9.4.4",
+          "anchor": "mc-table-multiple_distribution",
+          "values": 19,
+          "numeric": "8affb3b663d59d0429085a080b76fb75e8d7a0534407128c8610c7aba14aa2ed",
+          "data": "c26c5cc04eb46dc06110618e0137cb60761cd01304ad8bc26da7325920b1f9e8",
+          "columns": [
+            "Múltiplo",
+            "n",
+            "Mínimo",
+            "Mediana",
+            "Media",
+            "Máximo",
+            "Desv. muestral",
+            "Ref. 04/12/26",
+            "Ref. vs mediana"
+          ]
+        },
+        "table:multiples_history": {
+          "at": "9.4.4",
+          "anchor": "mc-table-multiples_history",
+          "values": 125,
+          "numeric": "1a7b304e6cef5092d76be5eadbd739f4a602c05237a79920a8f4561e1e28ae52",
+          "data": "6676a0af5d11a6e3a60214096c0d4a747dc8c3114f0e815c3a23944d1508f713",
+          "columns": [
+            "Empresa",
+            "Fecha o ejercicio",
+            "Precio",
+            "Capitalización",
+            "EV",
+            "BPA",
+            "EBITDA",
+            "EBIT",
+            "FCF pertinente",
+            "PER",
+            "EV/EBITDA",
+            "EV/EBIT",
+            "EV/FCF",
+            "Fuente"
+          ]
+        },
+        "chart:historical_multiples": {
+          "at": "9.4.4",
+          "anchor": "chart-historical_multiples",
+          "values": 7,
+          "numeric": "b4973c3e3345d5622021b9b8892efca81200b886c10a200576e4ac631361da1e",
+          "data": "8f3ec9294d419fa05678a8b328c4ae32d2e18f0f31b42217aa37601d6746431e",
+          "panels": 1,
+          "series": "166a6cb5f0f37b6f6c621e0ed1058cf72df63444b2901e2a278459af3d785b75"
+        },
+        "table:operating_kpis": {
+          "at": "9.4.4",
+          "anchor": "operating_kpis",
+          "values": 229,
+          "numeric": "480b6d33f62c5a77058c534533c0c9748f0f217b0d5210c8ef77e86f3e0d9653",
+          "data": "04fe765acbca5ddec5629b0ccabdacc477b31c893e4e3f60bca55367e7829b6a",
+          "columns": [
+            "Periodo",
+            "Cierre",
+            "Abonados",
+            "Online",
+            "Total",
+            "Ventas",
+            "Bruto",
+            "Captación",
+            "Dato posterior"
+          ]
+        },
+        "table:operating_ltm": {
+          "at": "9.4.4",
+          "anchor": "operating_ltm",
+          "values": 198,
+          "numeric": "fb5ed803c67bd791578e334f482b8ff542f11562143e798b5e554a46dbc5c5f9",
+          "data": "a97768228243fe0e1845b4b561fc22c00ccaaa797cf18b8edb3357d0a91160fd",
+          "columns": [
+            "Periodo",
+            "Bruto",
+            "EBIT",
+            "FCF norm.",
+            "FCFF econ.",
+            "Acc. M",
+            "Capitaliz.",
+            "EV / bruto",
+            "EV / V"
+          ]
+        },
+        "table:cash_market_history": {
+          "at": "9.4.4",
+          "anchor": "cash_market_history",
+          "values": 293,
+          "numeric": "b16bcae4024cb53d5cfbe2ce1e2f07eae510f3076056732a66816c3507d08f9a",
+          "data": "65ec87d11b57be65eb8e9e2d06916d3344623b7489f5d73a8ccab8f0897e2c3c",
+          "columns": [
+            "Periodo",
+            "Publicación",
+            "Cierre",
+            "Precio",
+            "Ventas",
+            "EV",
+            "FCF norm.",
+            "FCF conv.",
+            "EV / N",
+            "EV / C"
+          ]
+        },
+        "table:peer_context": {
+          "at": "9.4.4",
+          "anchor": "peer_context",
+          "values": 16,
+          "numeric": "4b14dca43a7ef6e378472fd3b5d9b92f318ab85cf095abbfc2d7e912b83c4cd8",
+          "data": "040217fb6691d38bf1fa104388df338e86ef33804d72e2ea3a16e457be83a3b4",
+          "columns": [
+            "Par",
+            "EV",
+            "FCF norm. FY",
+            "EV / N",
+            "FCF caja LTM",
+            "EV / caja"
+          ]
+        },
+        "table:market_verdict": {
+          "at": "9.4.5",
+          "anchor": "market94-verdict",
+          "values": 26,
+          "numeric": "3282fac35428e7619b2da36f3c511b82e10fd79b6424d20c7b643a4be2c6ca94",
+          "data": "71dfbc57b892525c20aad91505fca3c7de48e068b74f49f17b8314db4748e0dd",
+          "columns": [
+            "Indicador",
+            "Resultado"
+          ]
+        },
+        "table:terminal_evidence": {
+          "at": "9.4.6",
+          "anchor": "terminal_evidence",
+          "values": 35,
+          "numeric": "dffc2f1854eef2a051a0337830de1cd3bdf1e87b600beffc7768441258c28358",
+          "data": "b8a9d098c010302a4d2d6da28c5e9059d586920288eda1977adc25879ebe7401",
+          "columns": [
+            "Caso",
+            "Capital",
+            "R",
+            "g 2031",
+            "g final",
+            "2032–38¹",
+            "Cola¹",
+            "FCF norm.",
+            "EV / N"
+          ]
+        },
+        "table:terminal_path": {
+          "at": "9.4.6",
+          "anchor": "terminal_path",
+          "values": 197,
+          "numeric": "24811a8d9767b3d3cafa506ef224bba38fd47f8abc76d8ce155b851e17bcb0cb",
+          "data": "fc7a3ff2dc2676d63ebacfafac3ceb64df70bfb2c7b646fe33f20731ec5321e3",
+          "columns": [
+            "Caso",
+            "Año",
+            "Crecim.",
+            "Ventas",
+            "NOPAT",
+            "Reinv.",
+            "FCFF",
+            "Valor 2031"
+          ]
+        },
+        "table:cash_choice": {
+          "at": "9.4.6",
+          "anchor": "cash_choice",
+          "values": 25,
+          "numeric": "d31d29ced7510b4558759ba0328251de63b74120c5ab87977068572c5b0198ea",
+          "data": "218b5af6e983a349f6d9143171b8001e69d7919b6214c6c6a12f98fde78cec7f",
+          "columns": [
+            "Caso",
+            "FCFF 2039",
+            "Valor 2038",
+            "EV 2031",
+            "EV / FCF",
+            "USD"
+          ]
+        },
+        "table:cash_exit_sensitivity": {
+          "at": "9.4.7",
+          "anchor": "cash_exit_sensitivity",
+          "values": 30,
+          "numeric": "6e721f582fa6167cffc32a01b6a33d4adfdc91bd99d0ac24ec8aebf6117ad38c",
+          "data": "15dcb2ea96b9f5f52071121e1473c088670ca04c053e3c6c2a1af2f3db61d7c8",
+          "columns": [
+            "Referencia",
+            "EV / FCF",
+            "Precio USD",
+            "CAGR",
+            "Entrada 15 %"
+          ]
+        },
+        "table:cash_trace": {
+          "at": "9.4.7",
+          "anchor": "cash_trace",
+          "values": 237,
+          "numeric": "9d08e3dad28ca362eb2877d70dfaf5ec898a94c0e8dd834333d4046bec0c7568",
+          "data": "d3d9884076651ff59ee9aadc1f44cabb3b0ee6d78327ebd7c1706c82f5f16bf3",
+          "columns": [
+            "Periodo",
+            "CFO",
+            "CapEx",
+            "EBIT",
+            "D&A",
+            "Mant.",
+            "ΔCC",
+            "Ajuste",
+            "Fuente"
+          ]
+        },
+        "table:cash_ev": {
+          "at": "9.4.7",
+          "anchor": "cash_ev",
+          "values": 220,
+          "numeric": "fdf20edbbaaba8ec1b1d0a98ff79dc0dc7be4e5a45e0b5ed32bfb378535aab00",
+          "data": "f78ae694c9592aca06625a988eaf157aacf2d3d30725d3f0150fba6cf1d735f8",
+          "columns": [
+            "Periodo",
+            "Fecha títulos",
+            "Acciones",
+            "Deuda",
+            "Caja",
+            "Inversiones",
+            "Ventas Δ",
+            "FCF Δ",
+            "Precio Δ"
+          ]
+        }
+      },
+      "equations": [
+        "f398edbc757b3195d13bfcc7ff68dc952cf455e7d55756635ff72ee812664457",
+        "fb208e16d7e05459d44117be2dca0f129435fccded14022e275de209680f8fd1",
+        "0ec63b675d5b2f9ab36e7855d63ae35eaaef6984451a71d53520cbf6a59828a9",
+        "2de58b446af994f500f616b7237ceeb6cbb678f40fc884d3e072b513526d724e",
+        "fbf4c58da5b31a4d833d7eb334ac40746cfc443b0d5e5228b8578dc5d76c9a13"
+      ],
+      "headings": [
+        "Ventas LTM, cotización y múltiplos: lectura conjunta",
+        "¿Cuánta caja respalda la cotización?",
+        "Divergencia entre clientes, caja y precio",
+        "Qué explica la divergencia",
+        "Serie histórica trimestral de ventas, precio y múltiplos",
+        "Distribución de múltiplos observados",
+        "Múltiplos históricos, actuales y pares",
+        "G03 · Elección del múltiplo",
+        "Evidencia para el múltiplo",
+        "Tasa y madurez",
+        "Rentabilidad y transición",
+        "Duración",
+        "G04 · Qué invalidaría la elección"
+      ]
+    },
+    "9.5": {
+      "content": "5030e66cd4bd3b93883da3543fd22f109989986030e5d6627a2778ff786222ed",
+      "items": {
+        "table:price_claims": {
+          "at": "9.5",
+          "anchor": "price_claims",
+          "values": 28,
+          "numeric": "85b3fba29f58a2d91e3ac2cced4864580e29fa96c10224b91ca24c5fea9948b1",
+          "data": "77ad9d96951f925ea878fff2fb2fc505ead8330ccecc6be56fa17da1c63250cb",
+          "columns": [
+            "Caso",
+            "EV",
+            "Deuda neta¹",
+            "Cobros",
+            "Acc. previas",
+            "Ejercicio",
+            "Finales",
+            "USD"
+          ]
+        },
+        "table:dilution_alternative": {
+          "at": "9.5.1",
+          "anchor": "stock943",
+          "values": 12,
+          "numeric": "6f2751b823e2cb5eb30ed588517e65750da2b7ca033950a0f69ea0e7e9165d2e",
+          "data": "297fb1784d7d6c0e9a073b4a84da84a232a2a8d7cb7d6d2ed2d3972183587860",
+          "columns": [
+            "Caso",
+            "Δ títulos netos",
+            "Precio base del caso",
+            "Precio alternativo"
+          ]
+        },
+        "table:rights_cover": {
+          "at": "9.5.1",
+          "anchor": "rights_cover",
+          "values": 25,
+          "numeric": "e9b7affdb808532d802727c9150c46aa4f919d470199ebec647c385a04e7cfdc",
+          "data": "27011b0725cd835af66e35d2da95c8197c71760a74275c131f99a5bb6d3bd3a1",
+          "columns": [
+            "Caso",
+            "USD sin cobro",
+            "Cobro M",
+            "USD cubierto",
+            "DCF USD",
+            "Cobro M",
+            "DCF cubierto"
+          ]
+        },
+        "table:value_bridge": {
+          "at": "9.5.1",
+          "anchor": "value_bridge",
+          "values": 24,
+          "numeric": "2cf765c8fe1a30a3d5c9ce7e826f64b96b402f8d1a71ec4ad1e35c2777c2a014",
+          "data": "eff9dee0f7f19ca13ec823747a6bb59b1b4dcc7b166214a493a92893f24f5290",
+          "columns": [
+            "Paso",
+            "Desde 17,00×",
+            "Cambio",
+            "Desde 9,32×",
+            "Cambio"
+          ]
+        },
+        "table:revision_comparison": {
+          "at": "9.5.1",
+          "anchor": "last_edition944",
+          "values": 24,
+          "numeric": "77f5dc5bc4e34052e8810669a20b278bb17295c819f091d90917537a682d040e",
+          "data": "c97c3956401e0e0898941add4fa844f8a6122df874f37a22642710e31e3213e8",
+          "columns": [
+            "Magnitud",
+            "9.4.3 · referencia",
+            "9.4.4 · ratificada"
+          ]
+        },
+        "table:multiple_valuation": {
+          "at": "9.5.1",
+          "anchor": "table-multiple_valuation",
+          "values": 33,
+          "numeric": "79912191d41a7ef8db264c7b622c8d2e4df4d25dadb182791fe687e7fb6fa9ea",
+          "data": "d309d8d6e72d6d9872a9b4424ba314cfe49869a59070356391d56137e344079c",
+          "columns": [
+            "Escenario",
+            "Métrica terminal",
+            "Múltiplo terminal",
+            "EV",
+            "Caja y deuda",
+            "Otros derechos",
+            "Equity",
+            "Acciones diluidas",
+            "Precio por acción",
+            "Justificación"
+          ]
+        },
+        "table:sales_crosscheck": {
+          "at": "9.5.1",
+          "anchor": "table-ev_sales943",
+          "values": 24,
+          "numeric": "93c6f3f16346f0b008c9568414ee1154b9ada6cf2143e8fd2d4e82cf9b3aaae3",
+          "data": "af4f147e13e8e785dde8b375fdf3bae9e60054d0988d17b9f880fce418e74d23",
+          "columns": [
+            "Caso",
+            "EV / ventas",
+            "FCFF / ventas",
+            "EV modelo / FCFF",
+            "Precio USD¹",
+            "CAGR¹",
+            "EV / FCFF exigido¹"
+          ]
+        },
+        "table:official_exit": {
+          "at": "9.5.1",
+          "anchor": "table-official_exit",
+          "values": 22,
+          "numeric": "3c66b4aa52d22547396a144a6fd8eca8cc26adda6b1d1893b5ea2ab7af5f3e4f",
+          "data": "c24149f0e06de3e7f51ce93b2ab7d550001ea29a9da640d124dd5b169cf85d17",
+          "columns": [
+            "Caso",
+            "EV / FCF",
+            "USD por acción",
+            "CAGR fechas",
+            "CAGR 5 años",
+            "Entrada 15 %",
+            "Viabilidad"
+          ]
+        },
+        "table:price_reconciliation": {
+          "at": "9.5.1",
+          "anchor": "table-price_reconciliation",
+          "values": 36,
+          "numeric": "f30c76672314c6a7268b52a52e9dd5e6a4cc788ce39bc814840f2386946559c8",
+          "data": "bc0cb3207f535c938141c741bb5df056e8821bcb8b005161c6013c0ecf919417",
+          "columns": [
+            "Concepto",
+            "Unidad",
+            "Contraste",
+            "MIDAS",
+            "Explicación económica"
+          ]
+        }
+      },
+      "equations": [
+        "6eb57f8adebf028f1b3d876aba05765544c4cf1bd35e3a24f2c3e5bba5499df1",
+        "59a9f7cbc2666438a9fa28b97004720f5772fee689a848108977aa3c8e7b00bb",
+        "042e90b030088bdafe672ab83d742a5d545c46f1b31c636f2c2d7c53ecc704f9"
+      ],
+      "headings": []
+    },
+    "9.6": {
+      "content": "cc818dd16a58662e0e4a6be9ba7afe2dafdc05e2903632c6d582f2935089e2ea",
+      "items": {
+        "table:dcf_path": {
+          "at": "9.6.1",
+          "anchor": "dcf_path",
+          "values": 197,
+          "numeric": "89ca365051d291e2a0ee92b13118970411c44c8baa2e6803f0e7654f4cb84cf5",
+          "data": "12396b1b64fa2dbe031a973d36db5a8e5a3726956fa404e63d154174780e3e40",
+          "columns": [
+            "Caso",
+            "Año",
+            "Ventas",
+            "EBIT",
+            "D&A",
+            "Inversión",
+            "FCFF",
+            "Valor 2031"
+          ]
+        },
+        "table:dcf_check": {
+          "at": "9.6.1",
+          "anchor": "dcf_check",
+          "values": 20,
+          "numeric": "5bd3529bdab88878409a3d49b24e13703889385636dacb646ddd5290bf657eb9",
+          "data": "7561a64b4747bfebd0f7f3e98e4de6df904c7f5872fa0090fc4c2ebb8635fd17",
+          "columns": [
+            "Caso",
+            "EV principal",
+            "EV por DCF",
+            "USD principal",
+            "USD DCF",
+            "Diferencia"
+          ]
+        },
+        "table:dcf_valuation": {
+          "at": "9.6.1",
+          "anchor": "table-dcf_valuation",
+          "values": 152,
+          "numeric": "bb72c43f63294d4a0f33c8b975ed00e8f92ad3af53bbd47ae390ebc0616444ef",
+          "data": "dc6e7cfb8da13603a941711906c93d0d23efeb79616bb44ef7e06b1c26bcfe95",
+          "columns": [
+            "Escenario",
+            "Ejercicio",
+            "FCFF o FCFE",
+            "Tasa de descuento",
+            "Factor descuento",
+            "Valor presente",
+            "Valor terminal",
+            "EV o equity",
+            "Precio por acción"
+          ]
+        },
+        "table:peer_cash_check": {
+          "at": "9.6.1",
+          "anchor": "table-peers943",
+          "values": 12,
+          "numeric": "1c6e2da3152516fc64b215195126eaecef28dba5f368160492d1cbd617f829ba",
+          "data": "04b25b38328d8382087e5526ef280eb464429e77b2c8c59555c2f3d7d80a4157",
+          "columns": [
+            "Empresa",
+            "EV",
+            "FCF normalizado",
+            "CFO menos CapEx",
+            "EV / FCF norm."
+          ]
+        }
+      },
+      "equations": [
+        "11f52cfd8605fb00487faf6aca41eceed7fd21e572baef2fd81465a09b3b68aa"
+      ],
+      "headings": []
+    },
+    "9.7": {
+      "content": "0bbbfc71ab1fe465979861172f7463b0aa7f3b914f0bb555fed337e218da16b9",
+      "items": {
+        "table:plan_test": {
+          "at": "9.7",
+          "anchor": "plan_test",
+          "values": 29,
+          "numeric": "828366fcb1182faaf6b29beb24018e4bc4c7298962b1e04ff55eb491d1d91aa8",
+          "data": "cbdbee520f85ce26c0923a5fe1ad07374725294e77e184162a40863b9e1282e5",
+          "columns": [
+            "Caso",
+            "Abon. M",
+            "USD/mes",
+            "Ventas",
+            "Bruto",
+            "EBIT",
+            "Ajustado",
+            "FCFF"
+          ]
+        },
+        "table:scenario_comparison": {
+          "at": "9.7",
+          "anchor": "table-scenario_comparison",
+          "values": 21,
+          "numeric": "1f14535c53afdcd63c98810860991367646dba0417da2682830a4ee7adf5a0a7",
+          "data": "65441d80bddd26c5a3ca8062adee3fd2a39b48009ab61f6707fb8bfa353ae0fa",
+          "columns": [
+            "Escenario",
+            "Crecimiento",
+            "Margen",
+            "Reinversión",
+            "Financiación",
+            "Múltiplo",
+            "Supuestos diferenciadores",
+            "Condiciones de invalidación"
+          ]
+        }
+      },
+      "equations": [],
+      "headings": []
+    },
+    "9.8": {
+      "content": "870ae3edce8268eeae9cd0c459644fc6fd077c8135864aca9bd6804a9db7a9d2",
+      "items": {
+        "table:return_bridge": {
+          "at": "9.8",
+          "anchor": "returns943",
+          "values": 31,
+          "numeric": "32afb9d9b1d7dc28eb45b5322ffe6e4e5e1ed26d9a7dc6a3b47a5dfd48e74043",
+          "data": "58eb634a8d31007b31d080f01a7c2b413af46c6d309565eabb5e2991878ea17f",
+          "columns": [
+            "Caso",
+            "Ventas",
+            "EBIT",
+            "FCF norm.",
+            "Múltiplo",
+            "USD",
+            "CAGR",
+            "Entrada 15 %"
+          ]
+        },
+        "table:path_steps": {
+          "at": "9.8",
+          "anchor": "path943",
+          "values": 28,
+          "numeric": "781137f7e8a61ffd6d04d89f79035a8b427ca88aba23afbc56dedd8c8e5c2337",
+          "data": "2a418d462094dafd2f7d878d8bc0b0e5d20eac5997a608e744229de79d38f83f",
+          "columns": [
+            "Caso",
+            "Inicio",
+            "20 %",
+            "40 %",
+            "60 %",
+            "80 %",
+            "Final"
+          ]
+        },
+        "chart:scenario_targets": {
+          "at": "9.8",
+          "anchor": "chart-scenario_targets",
+          "values": 9,
+          "numeric": "b38e129e919c9bac9cc2c01df17afba893ef50e6d46bb6f12cc2ffa5f6bbbe3f",
+          "data": "22e4b0b6bdbe1ca325b5048a9e5ca6c3ba31d581ae49e1c01cca8105d5fe894e",
+          "panels": 5,
+          "series": "0d8d64aa00cb517aefd2e47c0f75d40278bfc3e2376586c50b892d4a49f1fbf4"
+        },
+        "chart:scenario_total_return": {
+          "at": "9.8",
+          "anchor": "chart-scenario_total_return",
+          "values": 5,
+          "numeric": "3f19acf14c796170ee08a1385fc2adaf3f904df6b08a8284a2653c3c78ba72b8",
+          "data": "576a4a391a10aae0a38cf072478d0948f6c571fd1e040da0b43c68487eb1d57b",
+          "panels": 4,
+          "series": "1dcb770074bd4e11952cf44df9b5ed0b86605f79c21daab3ff16845660ce9d09"
+        },
+        "table:price_cagr": {
+          "at": "9.8",
+          "anchor": "table-price_cagr",
+          "values": 44,
+          "numeric": "fda7d3c747e0975c1d8643002d3d4b05e0bd20dabf695cde1bc2881694dffb96",
+          "data": "77ba60adc8894d768efc053d0dda875d7c0d3cfa15cdfec624ee5defe61b87d4",
+          "columns": [
+            "Escenario",
+            "Precio de referencia",
+            "Fecha de referencia",
+            "Precio objetivo",
+            "Fecha objetivo",
+            "Años efectivos",
+            "CAGR precio",
+            "Retorno total si procede"
+          ]
+        },
+        "chart:scenario_paths": {
+          "at": "9.8",
+          "anchor": "chart-scenario_paths",
+          "values": 54,
+          "numeric": "d6afe1224ded1fdb7bb0ab46ed4e75bff06b691afae9e485ec4a749ca24fdc06",
+          "data": "2ef5e5e3e9b8752452a9996a90833fd94c20ea7217614ce26e271dc6a185a511",
+          "panels": 1,
+          "series": "76ea3a56f8f4c871e7a51962aa80f0dbf3060f63f80d3fb1f71afa82bc652f65"
+        }
+      },
+      "equations": [],
+      "headings": []
+    },
+    "9.9": {
+      "content": "fb4365a90fc7faeb87bc9aba6e6127e7962d9682a6d0d0d93f833c80f90537e6",
+      "items": {
+        "table:entry_grid": {
+          "at": "9.9",
+          "anchor": "entry943",
+          "values": 20,
+          "numeric": "6e83a9a4f2bf554835cf548ec5a14feff76ec59b4f73e3e5fc87a19ba67bb04d",
+          "data": "e870cfacff043df23b062fdc4bacaf91054a8dbc01d3b886324c1cbc9cc0107b",
+          "columns": [
+            "Caso",
+            "10 %",
+            "12 %",
+            "15 %",
+            "20 %"
+          ]
+        },
+        "chart:entry_price": {
+          "at": "9.9",
+          "anchor": "chart-entry_price",
+          "values": 6,
+          "numeric": "6ab593e58445450a6e81fe09d17ec10214502e7feced5b5e2224ebc42ae8311a",
+          "data": "44fc30fd0356ca3f619c6b893e5a3fa9553e94b87bcaa1fcfe2dffb090c31446",
+          "panels": 5,
+          "series": "64a185b20e37e3cac04d862e40312e6f49577522f77adad2d388af8f12bbdc33"
+        },
+        "table:entry_thresholds": {
+          "at": "9.9",
+          "anchor": "table-entry_thresholds",
+          "values": 36,
+          "numeric": "6c59fbbb3c5eda28ede3dc0fe395cd1cbfc977ec025500154ed051f5b5f33298",
+          "data": "ae4252479cc21087dc738fd9640d59d4658d91d74cf74dec87027d9af3a96bbb",
+          "columns": [
+            "Escenario",
+            "Objetivo",
+            "P10",
+            "P12",
+            "P15",
+            "P20",
+            "Precio de referencia",
+            "Margen de seguridad",
+            "Fórmula"
+          ]
+        }
+      },
+      "equations": [],
+      "headings": []
+    },
+    "9.10": {
+      "content": "1136a8f34d431526f4c4da6d5c7c5994cc209104e4da3749b4e70b560dd5d693",
+      "items": {
+        "table:success_cases": {
+          "at": "9.10.1",
+          "anchor": "mc-table-success_cases",
+          "values": 16,
+          "numeric": "17baaa2eae02b7eb8677d89aca7061c626474745106991deb58dde0f43a92ac1",
+          "data": "20c282d4fbb2f7ee6a6d36c448118c22d7dd7ec776b07eb289307b24f4b625ab",
+          "columns": [
+            "Caso",
+            "Ventas 2031 · MUSD",
+            "EBIT / ventas",
+            "EV / FCF",
+            "USD por acción",
+            "CAGR"
+          ]
+        },
+        "table:success_operations": {
+          "at": "9.10.1.1",
+          "anchor": "mc-table-success_operations",
+          "values": 40,
+          "numeric": "15a71ba97914e72a847c7a8e41a473ba4ecdab9d2952de4d8c40aaca38e60700",
+          "data": "8c3871075ddb2ed1cb56d7ba7bb442839812e66c02a6ecdcdd9d445e33e0f65c",
+          "columns": [
+            "Año",
+            "Cierre",
+            "Media",
+            "USD/mes",
+            "Ventas",
+            "Bruto",
+            "EBIT",
+            "FCFF"
+          ]
+        },
+        "table:success_cash": {
+          "at": "9.10.1.2",
+          "anchor": "mc-table-success_cash",
+          "values": 19,
+          "numeric": "6804d62812d14db092ad478461fc2528d898161a11da70c78c95fd8b6bcde54b",
+          "data": "52c6ed51d58b8cba9650c5a5530928de89e8931cd8df1e0fbf3eec8b76300583",
+          "columns": [
+            "Concepto",
+            "Alcista",
+            "Éxito extraordinario"
+          ]
+        },
+        "table:success_funding": {
+          "at": "9.10.1.2",
+          "anchor": "mc-table-success_funding",
+          "values": 43,
+          "numeric": "f543297386b128ad680a38f03adbddb928ad3cfcc65ac96b218c367da0c6bfe9",
+          "data": "06e03ce79a78f3e24d350910042c35565ddd83b1918fb87fefba2f4e6cf89683",
+          "columns": [
+            "Periodo",
+            "Pagos",
+            "Caja tras interés²",
+            "Capital bruto",
+            "Caja final",
+            "Deuda",
+            "Acciones"
+          ]
+        },
+        "table:success_stress": {
+          "at": "9.10.1.4",
+          "anchor": "mc-table-success_stress",
+          "values": 30,
+          "numeric": "dfccc6ae57e848ad7f9fc50c458610cc1bca259683f177c28a33fb797132f502",
+          "data": "9b032e0b14a6e41e74cbf75a77d5bd83044bf58f5e29cbe4fd781fe60830c0a6",
+          "columns": [
+            "Supuesto",
+            "USD por acción"
+          ]
+        },
+        "table:plan_refutation": {
+          "at": "9.10.2",
+          "anchor": "plan_refutation",
+          "values": 51,
+          "numeric": "341d4b0745a494bb08e47c464961f9a7af3ecd289abe2c89305e706bb3823d96",
+          "data": "951b659e4bbabb792f0c1e26afa46abeba48749c65b0901ad8dcab69859c846d",
+          "columns": [
+            "Prueba",
+            "Ventas 2030",
+            "Aj. 2030",
+            "FCFF 2031",
+            "Fondos¹",
+            "Acciones²",
+            "USD"
+          ]
+        },
+        "table:ronic_test": {
+          "at": "9.10.3",
+          "anchor": "ronic_test",
+          "values": 25,
+          "numeric": "d82c940121ff9ce06994ef56133647503b96e433558e94156ca04a672e7b334a",
+          "data": "7955cf2355faab633b8e2fb1e3f608368dbc30ce69332a66ffa6e264da6398e8",
+          "columns": [
+            "Caso",
+            "R de partida",
+            "R con límite",
+            "M limitado",
+            "USD",
+            "R hasta 10 %",
+            "USD"
+          ]
+        },
+        "chart:reinvestment_sensitivity": {
+          "at": "9.10.3",
+          "anchor": "qa12-figure-3",
+          "values": 6,
+          "numeric": "d35bf7cd522f139d9483309f5eb00a58664655d5cf3ff10055841fb05b289080",
+          "data": "48c75a993235cdc89e36fe61e2691b12313e273851fc2fe6731f68aeb7e5eca3",
+          "panels": 3,
+          "series": "f63cb99b4c88bc823a492a695d9b64473bb9467f5c94302a30194fe21fc8f257"
+        },
+        "table:resilience_cases": {
+          "at": "9.10.4",
+          "anchor": "stresses943",
+          "values": 77,
+          "numeric": "f99fd3c641d4fa767a1c62384ede6945804e7f2a5398f741d02635172ee39da1",
+          "data": "9cd86b8a6c3038416d60535e8efb16b9f70cc4f9de9d82e9628aa5e2ddd9d350",
+          "columns": [
+            "Prueba",
+            "Tasa",
+            "M Base",
+            "Bear",
+            "Base",
+            "Bull",
+            "Plan"
+          ]
+        },
+        "table:sensitivity_grid": {
+          "at": "9.10.5",
+          "anchor": "table-sensitivity_grid",
+          "values": 80,
+          "numeric": "6efe30916b416494f12de8a5f6d7cc52ea579fdd5b42c0846a15d75dc7091968",
+          "data": "5a2854898b309411d78e038fe23502ba81804bbb8a7b36c3ab9d369f8e2f5634",
+          "columns": [
+            "Escenario",
+            "Variable A",
+            "Variable B",
+            "Rango A",
+            "Rango B",
+            "Precio o CAGR resultante",
+            "Supuestos fijos"
+          ]
+        },
+        "chart:valuation_sensitivity": {
+          "at": "9.10.5",
+          "anchor": "chart-valuation_sensitivity",
+          "values": 31,
+          "numeric": "9998ee3e4075a159ba683ba31e6a007eb679a65e0fe8f787d3f7123d5c72b54e",
+          "data": "2b83374aebcdfeaa29739f9ae4a68caa625de93f3e01af169664e4b48b782fba",
+          "panels": 1,
+          "series": "9b48d3349c5810c8613a311269069bc2017f78ffd9f280aa5bbd91d01efd2f1f"
+        },
+        "table:dcf_grid": {
+          "at": "9.10.6",
+          "anchor": "table-dcf_grid",
+          "values": 51,
+          "numeric": "aebf8d7fd13da685f6ef08aaecf8d507a260b98865ceb0fe99ce1c440bc2081d",
+          "data": "489bb58c5d29c95889357abac97d0d4ef94feebd7630695ddf093e5f1d352eb3",
+          "columns": [
+            "Caso",
+            "Tasa",
+            "g del 1 %",
+            "g del 2 %",
+            "g del 3 %"
+          ]
+        }
+      },
+      "equations": [
+        "9efa8f31da34bb0ef4843fa91f43fbc87e7bf63d6e12f054c32cac4e485629af",
+        "08944f9492bcdfe68271e71811618e8193903e2006191a6282114d7fb6f2fcce"
+      ],
+      "headings": [
+        "Qué haría cambiar la conclusión"
+      ]
+    },
+    "9.11": {
+      "content": "4d7557bb7ee1dcf33ba90e492495c5bc533ed104b787bd8b45709f25407b3ec7",
+      "items": {
+        "table:alpha_history": {
+          "at": "9.11",
+          "anchor": "mc-table-alpha_history",
+          "values": 39,
+          "numeric": "cafd708d93bbad0446f2b4dafc17df6a2df205989c4582d4a7c9c40b0f21f853",
+          "data": "815582009f47297e7ecb6b0583a51d92001dcafef3a8ef90275ae41157484630",
+          "columns": [
+            "Ventana y frecuencia",
+            "Índice de referencia",
+            "Moneda",
+            "Observaciones",
+            "Rentabilidad total anualizada acción",
+            "Rentabilidad total anualizada índice",
+            "Exceso anualizado",
+            "Beta",
+            "Alfa Jensen anualizado",
+            "R²",
+            "Intervalo de confianza del alfa",
+            "Fuente"
+          ]
+        },
+        "chart:relative_total_return": {
+          "at": "9.11",
+          "anchor": "chart-relative_total_return",
+          "values": 28,
+          "numeric": "679a20480dd9059a8306638b57def4aec1808a43caeaf714f5ae67342fd4db3c",
+          "data": "9d7b899732062b729258bad553456d9b71b7f953439b399ca2a07b95b6cb3896",
+          "panels": 1,
+          "series": "61b171ccffcfae5b18c02c297fb4ba8e23ac0ddbd5f38f1c059bfca5cf11116c"
+        },
+        "chart:rolling_alpha_beta": {
+          "at": "9.11",
+          "anchor": "chart-rolling_alpha_beta",
+          "values": 43,
+          "numeric": "e62d60475d1d69ccf8fdb2fe6c82607050f35d02d5a5a046bf9edefd5c781a5b",
+          "data": "f82f7fb9f3c9899e7ae52e8e969075d7d7a0c05ef6e2a4d9075d0875092b6ced",
+          "panels": 2,
+          "series": "c3270a2e63918b6efae39ab06b212df669ccec1549ba9bc56cbdfb71c6233002"
+        }
+      },
+      "equations": [
+        "456e7743a11f3acbe5cc58184ff11ecc2f7bb06ecf7111fc075930a7957cf3b8"
+      ],
+      "headings": [
+        "Rentabilidad relativa, alfa y riesgo"
+      ]
+    },
+    "9.12": {
+      "content": "f3c669095cd8656f843c0f4d6fa8231546ac25982feb10f90ca3ea7a667a49fb",
+      "items": {
+        "table:excess_return": {
+          "at": "9.12",
+          "anchor": "alpha943",
+          "values": 13,
+          "numeric": "3b810c54b53f91b4065cee32ac51430a39d20b332c81bd729c0d4e1f47c0bcec",
+          "data": "6dae2d0ea7311c9d57aa226d2dc42d959aee9c2975401f5a9f99378f105b9155",
+          "columns": [
+            "Caso",
+            "CAGR",
+            "Exceso en pp",
+            "Entrada USD"
+          ]
+        },
+        "table:alpha_thesis": {
+          "at": "9.12",
+          "anchor": "table-alpha_thesis",
+          "values": 4,
+          "numeric": "6707b091561a8036781dd0d217a48e9a59040454ca9ec5d376f2502d14f7d244",
+          "data": "aa2176700ccfec53b3f97698fcd0938b7e39d9f2a15b0fe97b0db853082b6623",
+          "columns": [
+            "Expectativa del mercado y evidencia",
+            "Hipótesis propia",
+            "Diferencia",
+            "Mecanismo de reconocimiento",
+            "Efecto en flujo o múltiplo",
+            "Catalizador",
+            "Riesgo e invalidación",
+            "Fuente"
+          ]
+        }
+      },
+      "equations": [],
+      "headings": []
+    },
+    "10.1": {
+      "content": "ce78b37fda522c7800b6fc9dd364e66acd5583b3efb8db925cf11643e08b53d7",
+      "items": {
+        "table:input_registry": {
+          "at": "10.1",
+          "anchor": "table-input_registry",
+          "values": 39,
+          "numeric": "403028bc9c8885601400bf3669c974bf79a3de932203617af8f97a090e737364",
+          "data": "45049485c5a8176cc20b19655a367f3f9770834702b58a4be40a9c8f2339614d",
+          "columns": [
+            "ID",
+            "Variable",
+            "Valor",
+            "Unidad",
+            "Período",
+            "Tipo de dato",
+            "Fuente y localizador",
+            "Limitación"
+          ]
+        },
+        "table:price_inputs": {
+          "at": "10.1.1",
+          "anchor": "mc-table-price_inputs",
+          "values": 15,
+          "numeric": "1a02ad399e6ad4a2ee3ad6cf3e9c251c9a7ac905c6e36c7dcdad945865911b98",
+          "data": "66794506ad5defcceceb32a199f580198741c021b83e30c39da4dd394ce43844",
+          "columns": [
+            "ID",
+            "Naturaleza, dato y cálculo",
+            "Fuente, periodo y límite"
+          ]
+        },
+        "table:management_inputs": {
+          "at": "10.1.2",
+          "anchor": "mc-table-management_inputs",
+          "values": 301,
+          "numeric": "2d4f0e621fa13759ade6387e0159b42eb4a216f8c0177ccbdc9089f67ab1fb59",
+          "data": "3e3d5e851a93f69049bf90b5723e6cb3041202fcfc523aa6ce3b7e1f7ebf150a",
+          "columns": [
+            "ID",
+            "Naturaleza, dato y cálculo",
+            "Fuente, periodo y límite"
+          ]
+        }
+      },
+      "equations": [
+        "62d452b43e6baea018d810bbda744661fec387dcfb1412f61cdbc5b18bb494f0",
+        "0b50338bad471e1dfd1b3ab602f2f456c1d9ee31b35c1f311ad1eb2428581073",
+        "b9c034f326328e313b0fc7444c968db33a6de534f25df18b9e8c772f5d31c066",
+        "14e2c615283a94b00e62cbdb0dc100a646f7d9c5aafed75244870ea24c027019",
+        "ab9eaaebc01c07e0790f3225f35f3a27af0696b2d50ac7a4c0e1bbaa6935ae67",
+        "fe5d550ca9a6a3f01518efa846f017a9943461117011d0e4d4a0e9ea4ab0a568",
+        "deebdf993353919d3dd1a0c40707fb3427479409f81f541b80f9973e03c10240",
+        "caa649bf7a7f86bbe25a2127a7df7c754e0b1c4c7663a8606629b7695f15eebc",
+        "9f775ecc7a15291fbedb5259a39e9f71267ffd21cfdb3b31e883266e444fc9f8",
+        "b5deed90fe4ac655f06f05fe03f2f38f9e104ef5ab7b73069aa25eba5d031685",
+        "feb0cf7ffbe4e77f2611ad61b0f811fd99794206e7c99d347d1db31a8db96b12",
+        "27d922bdd1164b4e40bc0d962133bab57030359d84593523e2e8743ccc79f916",
+        "6c69ac2bf349286b92ca00cc4e512ea977f0d9c567e861d79bdbf7de6afe4934",
+        "fabc7557733fae73451c6be1b0f47a937e48ed1d6ec5f6b6ca73364287af8cff",
+        "0be1f031a212ac97b9f8a6f6d22c09dccc95b2f2696971291b0c811787e6c9bf",
+        "dc791e5a2bbb31b7e04642362b97c19ddc4694fe4f74b10aba912b0f4f74a68c",
+        "22a49bfe75e0980d5eedce94f7d2d180ea0ecb46dbc457db4e1c8fdeb2ebaa6d",
+        "d9bcc7a66605729c5f65a9c34eeaa83773b62a71cd5f6fd8b3667cb8f61a0e3b",
+        "7066fce01f297fc01f958cac42553679123cf3af6f34dfc596a3a081f40f8538",
+        "eba61500e90e8aa83f7ecfc57a054e4039607de5fae26dd1b6f9b90ec165039c",
+        "496a333c3a58f2792fc05105713f72c605bf74c7b1568fed7a70b32406d4dba2",
+        "3a7178e3ed8eb752ce8ec0dfd494412eb5608f1bd6b1f0ae8959f6d7aebbcd7e",
+        "b3753a0ae59df4527a53ac2069634b13142fff97dbccc9d603054ba048d5c4b9"
+      ],
+      "headings": []
+    },
+    "10.2": {
+      "content": "f38ca91f949a40f7681b8d6f0067a75f2a779db198f9d6c3b469a4baef58ff8d",
+      "items": {
+        "table:formula_registry": {
+          "at": "10.2",
+          "anchor": "table-formula_registry",
+          "values": 30,
+          "numeric": "8eef2e7e75323074ecad5cecda94a504e9df7351b7c1d52da2fad703ac528a18",
+          "data": "8d231bd2aac5a7c3fb51bad0a8586e826cc79521fcbb73677afb1a17b9a86d26",
+          "columns": [
+            "ID",
+            "Resultado",
+            "Fórmula",
+            "Operandos con ID",
+            "Convención",
+            "Unidad",
+            "Resultado reproducido"
+          ]
+        }
+      },
+      "equations": [
+        "572176fbfb59f7ebd0831e66d4d87d9d9cb8b1dd85ece7de91794dc91c9141d6",
+        "1348e40bc62f0f647757a48b8b7c775a547f5656d55eea0c3ba3e677780d22e3",
+        "5c5c09f2f7fd6f72cf1b76100b02d35ae3f026160706cefe2f2ea259613581a7",
+        "0e00dda20cea3de8a6d08c5ea3524ffbb417955028e16fc6f138a94fbc8c2f6d",
+        "0ba171b437dfbaff649edd46c84fcd3c4346693470a7c155fb7ff6e8c08a3387",
+        "469fe69cb3272d8a407a821945c96febe3d575009b9a03e5158b25bdc3456c96",
+        "3a61e80690f774a01073eafbc97dfc94b48b93cfaedace40bd5dc3c075992a04",
+        "7f6a1bbc3d8d129f2b92cf7ea902ef33a32e0217c2cafadd7bec8f46a1d41490",
+        "7bb6d661af7ce9db6771197dc5d44e5634451a96ae83335f91aaac1fd7dc6334"
+      ],
+      "headings": []
+    },
+    "10.3": {
+      "content": "e19e2657136c581f2b40cc1de3ae1a5028a06cc872a54e395973c74f26563189",
+      "items": {
+        "table:assumption_register": {
+          "at": "10.3",
+          "anchor": "table-assumption_register",
+          "values": 7,
+          "numeric": "941c68fcf4eda4001863d3f5a26b3ad0911e9da4d0da4bd764f7e3897c5e6bab",
+          "data": "35e0683a1d6a6c5c9c8ffea48bc4583172a9eab1ea085b46ed9a8f8583e4f3f6",
+          "columns": [
+            "ID",
+            "Hipótesis",
+            "Ancla",
+            "Evidencia favorable",
+            "Evidencia contraria",
+            "Sensibilidad",
+            "Juicio"
+          ]
+        }
+      },
+      "equations": [],
+      "headings": []
+    },
+    "10.4": {
+      "content": "1e7fcebec5154467d622ce02eca1e13f41aaad5693820fd4fb285ac494df3643",
+      "items": {
+        "table:equity_audit": {
+          "at": "10.4",
+          "anchor": "audit943",
+          "values": 24,
+          "numeric": "407feb2c51a60cf97ae245846fa514123adb5eea9f91b9e5a726961421c63c90",
+          "data": "a8763a78e4a130d8cea773b703a4a02e8329485ef9c478227d1c1b1777a6305f",
+          "columns": [
+            "Caso",
+            "FCF",
+            "EV / FCF",
+            "EV",
+            "Deuda neta",
+            "Acciones",
+            "USD"
+          ]
+        },
+        "table:native_comparison": {
+          "at": "10.4",
+          "anchor": "native943",
+          "values": 13,
+          "numeric": "3df19c67426dac34a963b0822f0f42f38167efedb66d9aa5e8c0543a401885a5",
+          "data": "91240ca3a95b5881efb94802a34ddb29d8e5bd4938f7f9c727289b3980c045e2",
+          "columns": [
+            "Ruta",
+            "Flujo",
+            "Deuda neta",
+            "Acciones",
+            "USD",
+            "CAGR 5 años"
+          ]
+        },
+        "table:calculation_reconciliation": {
+          "at": "10.4",
+          "anchor": "table-calculation_reconciliation",
+          "values": 164,
+          "numeric": "4b6491bf9fbf97ee2b80046867af50a989c325644c19b0aaab0ba122d4f659fb",
+          "data": "ef8f66455de84b76e0e82632ca528eadae1f74a11338248abc1975cb239a6eec",
+          "columns": [
+            "ID",
+            "Resultado publicado",
+            "Resultado reproducido",
+            "Diferencia",
+            "Tolerancia",
+            "Ruta del modelo",
+            "Estado"
+          ]
+        }
+      },
+      "equations": [],
+      "headings": []
+    },
+    "11.1": {
+      "content": "2b2b1492ddbd6a056b33654e52c3ddb1d19f8e8ec05c3d3db1ddbd59e731e027",
+      "items": {
+        "table:risk_review": {
+          "at": "11.1.1",
+          "anchor": "mc-table-risk_review",
+          "values": 1,
+          "numeric": "1bad6b8cf97131fceab8543e81f7757195fbb1d36b376ee994ad1cf17699c464",
+          "data": "125415810e9812a1de75cf23c8c738a04d0fb1b804fe0c8299db8730461f1048",
+          "columns": [
+            "Riesgo material",
+            "Probabilidad cualitativa / severidad",
+            "Señal de alerta y efecto sobre la valoración"
+          ]
+        },
+        "table:risk_register": {
+          "at": "11.1.1",
+          "anchor": "mc-table-risk_register",
+          "values": 10,
+          "numeric": "79f2561ccc98da3ae11052c42022c5b6f8d289fb618379223142a98096d0f69f",
+          "data": "0c99b4e7d0e3b40a95b6fb9f60a9f88033e5d559228c620d48e7978918d60fb4",
+          "columns": [
+            "Riesgo",
+            "Origen",
+            "Impacto",
+            "Horizonte",
+            "Probabilidad cualitativa justificada",
+            "Escenario o variable",
+            "Mitigación",
+            "Fuente"
+          ]
+        }
+      },
+      "equations": [],
+      "headings": [
+        "Matriz de riesgos"
+      ]
+    },
+    "11.2": {
+      "content": "b0431daa92ccd56078ec765b5532fd88c3d8f2547685a6bdebe549552bd4e5df",
+      "items": {
+        "table:contrarian_case": {
+          "at": "11.2",
+          "anchor": "table-contrarian_case",
+          "values": 7,
+          "numeric": "7ea50dbebbeb7577894095169f1fa61a7919dc769e045e94693c5ff9bb9da258",
+          "data": "fc77985024803f2a34e452295275f0ff8aecd69e261368b0422a68d36390ff38",
+          "columns": [
+            "Afirmación",
+            "Evidencia contraria",
+            "Mecanismo",
+            "Implicación",
+            "Respuesta o reserva",
+            "Fuente"
+          ]
+        }
+      },
+      "equations": [],
+      "headings": []
+    },
+    "11.3": {
+      "content": "33184c7cf79ae59d4fae0f2313cb973e96af2fcca251abad9a722b77cf4f7520",
+      "items": {},
+      "equations": [],
+      "headings": []
+    },
+    "11.4": {
+      "content": "415e181855584f35ca852fbec022c751d1c81b6567ba97d447dd73f94341c50c",
+      "items": {
+        "table:invalidation_rules": {
+          "at": "11.4",
+          "anchor": "mc-table-invalidation_rules",
+          "values": 11,
+          "numeric": "38253e750df8e2355e29c553d4266238b64d629858b0c0317e423be3f831c166",
+          "data": "7cb40f5fc7a7a5e76ab738c8098e471f79c34209fe852455081e0c6b9fbb38e1",
+          "columns": [
+            "Hipótesis",
+            "Indicador",
+            "Umbral o condición verificable",
+            "Fuente",
+            "Acción analítica",
+            "Puerta afectada"
+          ]
+        }
+      },
+      "equations": [],
+      "headings": [
+        "Condiciones de invalidación"
+      ]
+    },
+    "12.1": {
+      "content": "de15b8bc92ab8f6fcd9267ce2bde80cd45f32e84790fc9c76a6633b35dcd0b45",
+      "items": {
+        "table:source_groups": {
+          "at": "12.1.5",
+          "anchor": "mc-table-source_groups",
+          "values": 26,
+          "numeric": "40c7710acc5c8a43cd8516a0cbd75e35930e94bd6136a8c274b3a4e28e3ba3d8",
+          "data": "1b2980e41948da22462ac1c9e17a4e9895e9d4ee5ccad603631ebf00d4068295",
+          "columns": [
+            "Grupo",
+            "Documentos principales",
+            "Consulta archivada"
+          ]
+        },
+        "table:document_index": {
+          "at": "12.1.6",
+          "anchor": "mc-table-document_index",
+          "values": 585,
+          "numeric": "429d07718d224bb2ee8c230f9cceabe84e65f872522fe0c12b1a8541ecf23505",
+          "data": "c11ab38132b9ea650fb616af557de082c9bc4528780c125d5101b97333f6e555",
+          "columns": [
+            "ID",
+            "Documento o fuente",
+            "Tipo",
+            "Ejercicio o fecha",
+            "Localizador",
+            "Estado de revisión",
+            "Enlace"
+          ]
+        }
+      },
+      "equations": [],
+      "headings": [
+        "Índice documental y de fuentes"
+      ]
+    },
+    "12.2": {
+      "content": "67bd0416f80bb54c89ed66c1b3c635b88387ee72c250836c32d1f7031c1a53fc",
+      "items": {},
+      "equations": [],
+      "headings": []
+    },
+    "12.3": {
+      "content": "05e284305e05182f51e8374720fea9a6e5e233ca69d8a6195994a5df1d47458e",
+      "items": {},
+      "equations": [],
+      "headings": []
+    },
+    "12.4": {
+      "content": "370d9e093a08644662bbcde1e5e197424936f65f3ceb71d85f62506271b25d5c",
+      "items": {},
+      "equations": [],
+      "headings": []
+    },
+    "12.5": {
+      "content": "a31861e5c9ce079c3a0219a7e297d9c76024dfad04589aa35fce6cc73890491e",
+      "items": {
+        "table:event_calendar": {
+          "at": "12.5",
+          "anchor": "mc-table-event_calendar",
+          "values": 12,
+          "numeric": "50c0fdd14cf8729131008cfc4bffee4a2f4ae35fd5a965de6fd65853cbfd5626",
+          "data": "5e4b292aa7c686fff95e34d76a9349342008d1985649eee21a7ff7ed84034e4c",
+          "columns": [
+            "Fecha",
+            "Evento",
+            "Confirmado o estimado",
+            "KPI o documento esperado",
+            "Implicación",
+            "Fuente"
+          ]
+        }
+      },
+      "equations": [],
+      "headings": [
+        "Calendario de seguimiento"
+      ]
+    },
+    "13.1": {
+      "content": "6d03a0c295c5e85d1d7c18a5b9559d67d9d0a9254ae7068af65389d30d77a7a4",
+      "items": {},
+      "equations": [],
+      "headings": []
+    },
+    "13.2": {
+      "content": "10b9dcb29b27ad81fa36bb6a3f053d3a91cb145437a435c5c7b95e0783365e84",
+      "items": {},
+      "equations": [],
+      "headings": []
+    },
+    "13.3": {
+      "content": "6abb06b9226c7860e8e930d2078d5db7935314468c2e09a5077370c6311dec0a",
+      "items": {},
+      "equations": [],
+      "headings": []
+    },
+    "13.4": {
+      "content": "761cd639928fc93646e2f21954a555050fe307aee153ceed694256fec7bb8326",
+      "items": {
+        "table:revision_history": {
+          "at": "13.4",
+          "anchor": "mc-table-revision_history",
+          "values": 43,
+          "numeric": "4efca1411325c1e7ea6d8c54da210b44bfefb36171e85b3fb68748616efc3f59",
+          "data": "d1f92bd714a80c1b32757c5d4bcb68b84d0e77328c26d6d3cb2ebbf21e4e4e28",
+          "columns": [
+            "Fecha",
+            "Cambio material",
+            "Evidencia o motivo",
+            "Efecto en supuestos o conclusión"
+          ]
+        }
+      },
+      "equations": [],
+      "headings": [
+        "Historial de actualizaciones"
+      ]
+    }
+  },
+  "evidence": {
+    "research/hims/framework-2026-12-08.3/edition/evidence/TRAZABILIDAD_NUMERICA_HIMS.json": "b17ce72738dd3fccf12dc615647c8cd0fa5108f83a105d3d382d3d1705e83a66",
+    "research/hims/framework-2026-12-08.3/edition/evidence/FIGURES.json": "32c6ce5f01a54aed426bc955c46534805c7e9c9b139d8375b93f34cd52420b40",
+    "src/thesis-economics.mjs": "6446d8b5591c9084b470527aa7ca1254e99a97817a19aa1c0869004a05512010",
+    "src/thesis-choice.mjs": "0ddf2a7837df4ef6dcad950b33301649eee4759a9f8816de0ea25fd85cfebf92",
+    "src/thesis-cash.mjs": "f896905a165f6a567a5ee6069f79504aa777c86aef8230450580accf2675a4a4",
+    "scripts/hims_current.mjs": "4e2a8c41b8564e5331d16b8b7b37d2ab1cd71d1eec4cc4179391acd9f4a6a50d",
+    "src/thesis-reader.mjs": "5acc306e6d914d63cb7e748ea2cfa1b2627f326be95a1c7c81c288add6b09191",
+    "research/hims/framework-2026-12-08.3/edition/index.html": "bb6931b4f39243aca8e20f97d1b71824ca79e73ac7bfee159ff3acdfb03f932e"
+  },
+  "trace": {
+    "table:summary_metrics": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-1-2 · table[1] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "table:scenario_snapshot": {
+      "path": "src/thesis-cash.mjs",
+      "locator": "himsDecisions94 · summary943"
+    },
+    "table:summary_cases": {
+      "path": "scripts/hims_current.mjs",
+      "locator": "currentEdition · table-summary_cases"
+    },
+    "table:business_flows": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-2-1 · table[1] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "chart:business_sankey": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-2-1 · chart-business_sankey · FIGURES.json"
+    },
+    "table:sankey_revenue": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-2-1 · table[2] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "table:sankey_commercial": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-2-1 · table[3] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "chart:business_sankey_detail": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-2-1 · chart-business_sankey-detail · FIGURES.json"
+    },
+    "table:company_milestones": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-2-2 · table[1] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "table:products_economics": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-2-3 · table[1] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "table:geography_mix": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-2-4 · table[1] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "table:segment_mix": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-2-4 · table[2] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "chart:revenue_mix": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-2-4 · chart-revenue_mix · FIGURES.json"
+    },
+    "table:canvas_evidence": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-2-5 · table[1] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "chart:business_canvas": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-2-5 · chart-business_canvas · FIGURES.json"
+    },
+    "table:pestel_factors": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-3-6 · table[1] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "chart:pestel": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-3-6 · chart-pestel · FIGURES.json"
+    },
+    "table:market_population": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-3-7 · table[1] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "table:market_crosscheck": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-3-7 · table[2] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "table:market_sizing": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-3-7 · table[3] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "table:industry_history": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-3-8 · table[1] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "table:porter_forces": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-3-13 · table[1] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "chart:porter": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-3-13 · chart-porter · FIGURES.json"
+    },
+    "table:market_access": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-3-14 · table[1] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "table:value_chain": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-3-14 · table[2] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "table:peer_comparison": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-3-14 · table[3] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "table:market_sample": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-3-15 · table[1] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "table:market_share": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-3-15 · table[2] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "chart:competitive_position": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-3-15 · chart-competitive_position · FIGURES.json"
+    },
+    "table:unit_compare": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-4-1 · table[1] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "table:commercial_kpis": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-4-1 · table[2] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "table:productive_capacity": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-4-2 · table[1] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "table:innovation_investment": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-4-3 · table[1] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "table:human_capital": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-4-4 · table[1] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "table:moat_evidence": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-4-5 · table[1] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "chart:moat_map": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-4-5 · chart-moat_map · FIGURES.json"
+    },
+    "table:pricing_power": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-4-6 · table[1] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "table:vrio_resources": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-4-7 · table[1] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "chart:vrio": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-4-7 · chart-vrio · FIGURES.json"
+    },
+    "table:income_bridge": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-5-1 · table[1] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "chart:income_sankey": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-5-1 · chart-income_sankey · FIGURES.json"
+    },
+    "table:income_compare": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-5-1 · table[2] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "chart:income_sankey_annual": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-5-1 · chart-income_sankey-fy2025 · FIGURES.json"
+    },
+    "table:expenses_nature": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-5-1 · table[3] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "table:payroll_function": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-5-1 · table[4] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "chart:income_sankey_nature": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-5-1 · chart-income_sankey-nature · FIGURES.json"
+    },
+    "table:cost_drivers": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-5-1 · table[5] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "chart:income_sankey_nonop": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-5-1 · chart-income_sankey-nonop · FIGURES.json"
+    },
+    "table:income_history": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-5-2 · table[1] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "chart:revenue_growth": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-5-2 · chart-revenue_growth · FIGURES.json"
+    },
+    "chart:margin_history": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-5-3 · qa12-figure-1 · FIGURES.json"
+    },
+    "table:gross_bridge": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-5-3 · table[1] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "table:gross_evidence": {
+      "path": "src/thesis-cash.mjs",
+      "locator": "himsDecisions94 · gross_evidence"
+    },
+    "chart:margin_bridge": {
+      "path": "src/thesis-cash.mjs",
+      "locator": "himsDecisions94 · qa12-figure-2"
+    },
+    "table:margin_cost_history": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-5-3 · table[3] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "chart:profit_margins": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-5-3 · chart-profit_margins · FIGURES.json"
+    },
+    "table:cash_compare": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-5-4 · table[1] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "table:cash_flow_history": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-5-4 · table[2] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "chart:cash_conversion": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-5-4 · chart-cash_conversion · FIGURES.json"
+    },
+    "table:equivalent_cash": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-5-4 · table[3] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "table:balance_history": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-5-5 · table[1] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "table:debt_schedule": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-5-5 · table[2] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "chart:leverage": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-5-5 · chart-leverage · FIGURES.json"
+    },
+    "table:capital_adjustment": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-5-6 · table[1] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "table:roic_history": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-5-6 · table[2] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "chart:roic_reinvestment": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-5-6 · chart-roic_reinvestment · FIGURES.json"
+    },
+    "table:working_capital": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-5-7 · table[1] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "table:cash_per_share": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-5-8 · table[1] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "table:per_share_history": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-5-8 · table[2] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "chart:dilution": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-5-8 · chart-dilution · FIGURES.json"
+    },
+    "chart:per_share": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-5-8 · chart-per_share · FIGURES.json"
+    },
+    "table:accounting_flags": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-5-9 · table[1] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "table:board_composition": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-6-1 · table[1] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "table:management_evidence": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-6-1 · table[2] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "table:management_individual": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-6-1 · table[3] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "table:management_peers": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-6-2 · table[1] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "table:prior_mandates": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-6-3 · table[1] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "table:executive_track_record": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-6-3 · table[2] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "table:pay_exposure": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-6-4 · table[1] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "table:executive_pay": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-6-4 · table[2] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "table:ownership_governance": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-6-5 · table[1] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "table:stake_pay": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-6-5 · table[2] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "table:guidance_timeline": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-6-6 · table[1] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "table:guidance_midpoints": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-6-6 · table[2] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "table:guidance_record": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-6-6 · table[3] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "chart:guidance_actual": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-6-6 · chart-guidance_actual · FIGURES.json"
+    },
+    "table:credibility_sales": {
+      "path": "src/thesis-cash.mjs",
+      "locator": "himsDecisions94 · credibility_sales"
+    },
+    "table:credibility_profit": {
+      "path": "src/thesis-cash.mjs",
+      "locator": "himsDecisions94 · credibility_profit"
+    },
+    "table:direction_verdict": {
+      "path": "scripts/hims_current.mjs",
+      "locator": "currentEdition · table-direction_verdict"
+    },
+    "table:acquisition_returns": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-6-7 · table[1] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "table:capital_allocation": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-6-7 · table[2] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "chart:capital_allocation": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-6-7 · chart-capital_allocation · FIGURES.json"
+    },
+    "table:swot_evidence": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-7-5 · table[1] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "chart:swot": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-7-5 · chart-swot · FIGURES.json"
+    },
+    "table:came_actions": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-7-6 · table[1] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "chart:came": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-7-6 · chart-came · FIGURES.json"
+    },
+    "table:strategic_execution": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-7-8 · table[1] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "table:driver_tests": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-8-1 · table[1] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "table:growth_drivers": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-8-1 · table[2] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "table:growth_bridge": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-8-2 · table[1] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "table:optionality": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-8-4 · table[1] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "table:operating_kpi_watch": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-8-5 · table[1] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "chart:operating_kpis": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-8-5 · chart-operating_kpis · FIGURES.json"
+    },
+    "table:goal_landing": {
+      "path": "src/thesis-cash.mjs",
+      "locator": "himsDecisions94 · goal_landing"
+    },
+    "table:cost_path": {
+      "path": "src/thesis-cash.mjs",
+      "locator": "himsDecisions94 · cost_path"
+    },
+    "table:guide_link": {
+      "path": "src/thesis-cash.mjs",
+      "locator": "himsDecisions94 · guide_link"
+    },
+    "table:valuation_inputs": {
+      "path": "scripts/hims_current.mjs",
+      "locator": "currentEdition · table-valuation_inputs"
+    },
+    "table:direction_effect": {
+      "path": "scripts/hims_current.mjs",
+      "locator": "currentEdition · table-direction_effect"
+    },
+    "chart:direction_path": {
+      "path": "scripts/hims_current.mjs",
+      "locator": "currentEdition · direction_path"
+    },
+    "table:operating_path": {
+      "path": "src/thesis-cash.mjs",
+      "locator": "himsDecisions94 · operating_path"
+    },
+    "table:margin_drivers": {
+      "path": "src/thesis-cash.mjs",
+      "locator": "himsDecisions94 · margin_drivers"
+    },
+    "table:earnings_bridge": {
+      "path": "src/thesis-cash.mjs",
+      "locator": "himsDecisions94 · earnings_bridge"
+    },
+    "table:investment_bridge": {
+      "path": "src/thesis-cash.mjs",
+      "locator": "himsDecisions94 · investment_bridge"
+    },
+    "table:projected_income": {
+      "path": "scripts/hims_current.mjs",
+      "locator": "currentEdition · table-projected_income"
+    },
+    "table:projected_cash_balance": {
+      "path": "scripts/hims_current.mjs",
+      "locator": "currentEdition · table-projected_cash_balance"
+    },
+    "chart:scenario_fundamentals": {
+      "path": "scripts/hims_current.mjs",
+      "locator": "currentEdition · chart-scenario_fundamentals"
+    },
+    "chart:scenario_margin": {
+      "path": "scripts/hims_current.mjs",
+      "locator": "currentEdition · chart-margin_5y"
+    },
+    "chart:scenario_fcff": {
+      "path": "scripts/hims_current.mjs",
+      "locator": "currentEdition · chart-fcff_5y"
+    },
+    "table:funding_path": {
+      "path": "src/thesis-cash.mjs",
+      "locator": "himsDecisions94 · funding_path"
+    },
+    "table:funding_caps": {
+      "path": "src/thesis-cash.mjs",
+      "locator": "himsDecisions94 · funding_caps"
+    },
+    "table:financing_projection": {
+      "path": "scripts/hims_current.mjs",
+      "locator": "currentEdition · table-financing_projection"
+    },
+    "table:first_shortfall": {
+      "path": "scripts/hims_current.mjs",
+      "locator": "currentEdition · table-first_shortfall"
+    },
+    "chart:sales_price_indexed": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-9-4 · chart-sales_price_indexed · FIGURES.json"
+    },
+    "chart:operating_scale": {
+      "path": "src/thesis-cash.mjs",
+      "locator": "series94.HIMS · renderCashReview · operating_scale"
+    },
+    "chart:sales_multiple_overlay": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-9-4 · chart-sales_multiple_overlay · FIGURES.json"
+    },
+    "chart:operating_market": {
+      "path": "src/thesis-cash.mjs",
+      "locator": "series94.HIMS · renderCashReview · operating_market"
+    },
+    "chart:sales_cash_ltm": {
+      "path": "src/thesis-cash.mjs",
+      "locator": "series94.HIMS · renderCashReview · sales_cash_ltm"
+    },
+    "chart:operating_conversion": {
+      "path": "src/thesis-cash.mjs",
+      "locator": "series94.HIMS · renderCashReview · operating_conversion"
+    },
+    "chart:cash_multiple_ltm": {
+      "path": "src/thesis-cash.mjs",
+      "locator": "series94.HIMS · renderCashReview · cash_multiple_ltm"
+    },
+    "chart:cash_price_divergence": {
+      "path": "src/thesis-cash.mjs",
+      "locator": "series94.HIMS · renderCashReview · cash_price_divergence"
+    },
+    "table:sales_market_history": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-9-4 · table[1] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "table:multiple_distribution": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-9-4 · table[2] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "table:multiples_history": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-9-4 · table[3] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "chart:historical_multiples": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-9-4 · chart-historical_multiples · FIGURES.json"
+    },
+    "table:operating_kpis": {
+      "path": "src/thesis-cash.mjs",
+      "locator": "series94.HIMS · renderCashReview · operating_kpis"
+    },
+    "table:operating_ltm": {
+      "path": "src/thesis-cash.mjs",
+      "locator": "series94.HIMS · renderCashReview · operating_ltm"
+    },
+    "table:cash_market_history": {
+      "path": "src/thesis-cash.mjs",
+      "locator": "series94.HIMS · renderCashReview · cash_market_history"
+    },
+    "table:peer_context": {
+      "path": "src/thesis-cash.mjs",
+      "locator": "series94.HIMS · renderCashReview · peer_context"
+    },
+    "table:market_verdict": {
+      "path": "src/thesis-reader.mjs",
+      "locator": "market94Facts · series94.HIMS.rows · actual943.kpis · next94.paths[1]"
+    },
+    "table:terminal_evidence": {
+      "path": "src/thesis-cash.mjs",
+      "locator": "series94.HIMS · renderCashReview · terminal_evidence"
+    },
+    "table:terminal_path": {
+      "path": "src/thesis-cash.mjs",
+      "locator": "series94.HIMS · renderCashReview · terminal_path"
+    },
+    "table:cash_choice": {
+      "path": "src/thesis-cash.mjs",
+      "locator": "series94.HIMS · renderCashReview · cash_choice"
+    },
+    "table:cash_exit_sensitivity": {
+      "path": "src/thesis-cash.mjs",
+      "locator": "series94.HIMS · renderCashReview · cash_exit_sensitivity"
+    },
+    "table:cash_trace": {
+      "path": "src/thesis-cash.mjs",
+      "locator": "series94.HIMS · renderCashReview · cash_trace"
+    },
+    "table:cash_ev": {
+      "path": "src/thesis-cash.mjs",
+      "locator": "series94.HIMS · renderCashReview · cash_ev"
+    },
+    "table:price_claims": {
+      "path": "src/thesis-cash.mjs",
+      "locator": "himsDecisions94 · price_claims"
+    },
+    "table:dilution_alternative": {
+      "path": "src/thesis-cash.mjs",
+      "locator": "himsDecisions94 · stock943"
+    },
+    "table:rights_cover": {
+      "path": "src/thesis-cash.mjs",
+      "locator": "himsDecisions94 · rights_cover"
+    },
+    "table:value_bridge": {
+      "path": "src/thesis-cash.mjs",
+      "locator": "himsDecisions94 · value_bridge"
+    },
+    "table:revision_comparison": {
+      "path": "src/thesis-cash.mjs",
+      "locator": "himsDecisions94 · last_edition944"
+    },
+    "table:multiple_valuation": {
+      "path": "scripts/hims_current.mjs",
+      "locator": "currentEdition · table-multiple_valuation"
+    },
+    "table:sales_crosscheck": {
+      "path": "scripts/hims_current.mjs",
+      "locator": "currentEdition · table-ev_sales943"
+    },
+    "table:official_exit": {
+      "path": "scripts/hims_current.mjs",
+      "locator": "currentEdition · table-official_exit"
+    },
+    "table:price_reconciliation": {
+      "path": "scripts/hims_current.mjs",
+      "locator": "currentEdition · table-price_reconciliation"
+    },
+    "table:dcf_path": {
+      "path": "src/thesis-cash.mjs",
+      "locator": "himsDecisions94 · dcf_path"
+    },
+    "table:dcf_check": {
+      "path": "src/thesis-cash.mjs",
+      "locator": "himsDecisions94 · dcf_check"
+    },
+    "table:dcf_valuation": {
+      "path": "scripts/hims_current.mjs",
+      "locator": "currentEdition · table-dcf_valuation"
+    },
+    "table:peer_cash_check": {
+      "path": "scripts/hims_current.mjs",
+      "locator": "currentEdition · table-peers943"
+    },
+    "table:plan_test": {
+      "path": "src/thesis-cash.mjs",
+      "locator": "himsDecisions94 · plan_test"
+    },
+    "table:scenario_comparison": {
+      "path": "scripts/hims_current.mjs",
+      "locator": "currentEdition · table-scenario_comparison"
+    },
+    "table:return_bridge": {
+      "path": "src/thesis-cash.mjs",
+      "locator": "himsDecisions94 · returns943"
+    },
+    "table:path_steps": {
+      "path": "src/thesis-cash.mjs",
+      "locator": "himsDecisions94 · path943"
+    },
+    "chart:scenario_targets": {
+      "path": "src/thesis-cash.mjs",
+      "locator": "himsDecisions94 · chart-scenario_targets"
+    },
+    "chart:scenario_total_return": {
+      "path": "src/thesis-cash.mjs",
+      "locator": "himsDecisions94 · chart-scenario_total_return"
+    },
+    "table:price_cagr": {
+      "path": "scripts/hims_current.mjs",
+      "locator": "currentEdition · table-price_cagr"
+    },
+    "chart:scenario_paths": {
+      "path": "scripts/hims_current.mjs",
+      "locator": "currentEdition · chart-scenario_paths"
+    },
+    "table:entry_grid": {
+      "path": "src/thesis-cash.mjs",
+      "locator": "himsDecisions94 · entry943"
+    },
+    "chart:entry_price": {
+      "path": "src/thesis-cash.mjs",
+      "locator": "himsDecisions94 · chart-entry_price"
+    },
+    "table:entry_thresholds": {
+      "path": "scripts/hims_current.mjs",
+      "locator": "currentEdition · table-entry_thresholds"
+    },
+    "table:success_cases": {
+      "path": "src/thesis-economics.mjs",
+      "locator": "build943 · src/thesis-report.mjs#himsExtraordinary · 9.4 Operaciones!J116:J1132"
+    },
+    "table:success_operations": {
+      "path": "src/thesis-economics.mjs",
+      "locator": "build943 · src/thesis-report.mjs#himsExtraordinary · 9.4 Operaciones!J116:J1132"
+    },
+    "table:success_cash": {
+      "path": "src/thesis-economics.mjs",
+      "locator": "build943 · src/thesis-report.mjs#himsExtraordinary · 9.4 Operaciones!J116:J1132"
+    },
+    "table:success_funding": {
+      "path": "src/thesis-economics.mjs",
+      "locator": "build943 · src/thesis-report.mjs#himsExtraordinary · 9.4 Operaciones!J116:J1132"
+    },
+    "table:success_stress": {
+      "path": "src/thesis-economics.mjs",
+      "locator": "build943 · src/thesis-report.mjs#himsExtraordinary · 9.4 Operaciones!J116:J1132"
+    },
+    "table:plan_refutation": {
+      "path": "src/thesis-cash.mjs",
+      "locator": "himsDecisions94 · plan_refutation"
+    },
+    "table:ronic_test": {
+      "path": "src/thesis-cash.mjs",
+      "locator": "himsDecisions94 · ronic_test"
+    },
+    "chart:reinvestment_sensitivity": {
+      "path": "src/thesis-cash.mjs",
+      "locator": "himsDecisions94 · qa12-figure-3"
+    },
+    "table:resilience_cases": {
+      "path": "src/thesis-cash.mjs",
+      "locator": "himsDecisions94 · stresses943"
+    },
+    "table:sensitivity_grid": {
+      "path": "scripts/hims_current.mjs",
+      "locator": "currentEdition · table-sensitivity_grid"
+    },
+    "chart:valuation_sensitivity": {
+      "path": "scripts/hims_current.mjs",
+      "locator": "currentEdition · chart-valuation_sensitivity"
+    },
+    "table:dcf_grid": {
+      "path": "scripts/hims_current.mjs",
+      "locator": "currentEdition · table-dcf_grid"
+    },
+    "table:alpha_history": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-9-11 · table[1] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "chart:relative_total_return": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-9-11 · chart-relative_total_return · FIGURES.json"
+    },
+    "chart:rolling_alpha_beta": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-9-11 · chart-rolling_alpha_beta · FIGURES.json"
+    },
+    "table:excess_return": {
+      "path": "src/thesis-cash.mjs",
+      "locator": "himsDecisions94 · alpha943"
+    },
+    "table:alpha_thesis": {
+      "path": "scripts/hims_current.mjs",
+      "locator": "currentEdition · table-alpha_thesis"
+    },
+    "table:input_registry": {
+      "path": "scripts/hims_current.mjs",
+      "locator": "currentEdition · table-input_registry"
+    },
+    "table:price_inputs": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-10-1 · table[2] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "table:management_inputs": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-10-1 · table[3] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "table:formula_registry": {
+      "path": "scripts/hims_current.mjs",
+      "locator": "currentEdition · table-formula_registry"
+    },
+    "table:assumption_register": {
+      "path": "scripts/hims_current.mjs",
+      "locator": "currentEdition · table-assumption_register"
+    },
+    "table:equity_audit": {
+      "path": "src/thesis-cash.mjs",
+      "locator": "himsDecisions94 · audit943"
+    },
+    "table:native_comparison": {
+      "path": "src/thesis-cash.mjs",
+      "locator": "himsDecisions94 · native943"
+    },
+    "table:calculation_reconciliation": {
+      "path": "scripts/hims_current.mjs",
+      "locator": "currentEdition · table-calculation_reconciliation"
+    },
+    "table:risk_review": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-11-1 · table[1] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "table:risk_register": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-11-1 · table[2] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "table:contrarian_case": {
+      "path": "scripts/hims_current.mjs",
+      "locator": "currentEdition · table-contrarian_case"
+    },
+    "table:invalidation_rules": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-11-4 · table[1] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "table:source_groups": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-12-1 · table[1] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "table:document_index": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-12-1 · table[2] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "table:event_calendar": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-12-5 · table[1] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    },
+    "table:revision_history": {
+      "path": "research/hims/framework-2026-12-08.3/edition/index.html",
+      "locator": "#sub-13-4 · table[1] · TRAZABILIDAD_NUMERICA_HIMS.json"
+    }
+  },
+  "market_verdict_inputs": [
+    "series94.HIMS.rows[0,REF].sales",
+    "series94.HIMS.rows[0,REF].price",
+    "growth(sales) − growth(price)",
+    "actual943.kpis[2025Q3,2026Q3].units",
+    "series94.HIMS.rows[2025Q3,2026Q3].price",
+    "median(ev/sales), REF.ev/sales",
+    "median(price*shares/sales), REF.price*shares/sales",
+    "REF.n, REF.c",
+    "REF.n <= 0",
+    "(price*shares+debt-end)/sales",
+    "ev/sales",
+    "next94.paths[1].multiple"
+  ]
+}

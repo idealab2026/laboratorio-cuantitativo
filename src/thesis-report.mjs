@@ -1,6 +1,6 @@
 import {build943,scenarios943} from "./thesis-economics.mjs?v=6446d8b5591c";
 import {rights94} from "./thesis-choice.mjs?v=0ddf2a7837df";
-import {MARKET_94_OUTLINE} from "./thesis-reader.mjs?v=78763cf0c58c";
+import {MARKET_94_OUTLINE} from "./thesis-reader.mjs?v=5acc306e6d91";
 import {renderThesisAlgorithm,mountThesisAlgorithm,valuationExample} from "./thesis-algorithm.mjs?v=5c60926349cd";
 import {renderCashReview,archive94,notice94,reviseRecord94,series94} from "./thesis-cash.mjs?v=f896905a165f";
 export {valuationExample,reviseRecord94};
@@ -20,7 +20,7 @@ const pct=n=>valid(n)?(n>0?"+":"")+fmt(n)+" %":"N/D";
 const tickerPattern=/^[A-Z0-9]{1,8}(?:\.[A-Z]{1,3})?$/;
 // Canonical common framework. Amend only on express owner instruction.
 export const THESIS_FRAMEWORK = Object.freeze({
-  "version": "2026-12-14.2",
+  "version": "2026-12-15.1",
   "sections": [
     [
       "summary",
@@ -212,6 +212,14 @@ export const THESIS_FRAMEWORK = Object.freeze({
       "Clientes → productos/servicios → monetización → ingresos. Anchos monetarios solo con desglose verificable; de lo contrario esquema explícitamente no cuantitativo."
     ],
     [
+      "business_sankey_detail",
+      "business",
+      "Desglose de ingresos por canal, geografía y evidencia comercial",
+      "Diagrama Sankey del modelo de negocio",
+      "Sankey de ingresos",
+      "Indicar unidad, periodo, alcance y fuente."
+    ],
+    [
       "revenue_mix",
       "business",
       "Distribución de ingresos por segmentos y geografías",
@@ -276,12 +284,52 @@ export const THESIS_FRAMEWORK = Object.freeze({
       "Ingresos → coste de ventas → beneficio bruto → gastos operativos → EBIT → resultado financiero e impuestos → beneficio neto; mismo período, signos y conciliación."
     ],
     [
+      "income_sankey_annual",
+      "financial",
+      "Cuenta de resultados del último ejercicio completo",
+      "Diagrama Sankey de la cuenta de resultados",
+      "Sankey financiero anual",
+      "Indicar unidad, periodo, alcance y fuente."
+    ],
+    [
+      "income_sankey_nature",
+      "financial",
+      "Gastos operativos por naturaleza y periodo",
+      "Diagrama Sankey de la cuenta de resultados",
+      "Desglose comparado",
+      "Indicar unidad, periodo, alcance y fuente."
+    ],
+    [
+      "income_sankey_nonop",
+      "financial",
+      "Del EBIT al resultado neto",
+      "Diagrama Sankey de la cuenta de resultados",
+      "Puente con signos",
+      "Indicar unidad, periodo, alcance y fuente."
+    ],
+    [
       "revenue_growth",
       "financial",
       "Evolución de ingresos y crecimiento interanual",
       "Evolución histórica de ingresos y beneficios",
       "Barras y línea en paneles",
       "Ventas nominales y crecimiento interanual, cinco a diez ejercicios y últimos trimestres disponibles."
+    ],
+    [
+      "margin_history",
+      "financial",
+      "Evolución histórica de márgenes",
+      "Estructura de costes y márgenes",
+      "Líneas temporales",
+      "Indicar unidad, periodo, alcance y fuente."
+    ],
+    [
+      "margin_bridge",
+      "financial",
+      "Puente del margen bruto al operativo central",
+      "Estructura de costes y márgenes",
+      "Barras por función",
+      "Indicar unidad, periodo, alcance y fuente."
     ],
     [
       "profit_margins",
@@ -316,20 +364,20 @@ export const THESIS_FRAMEWORK = Object.freeze({
       "ROIC, tasa de reinversión y ROIC incremental cuando sea calculable."
     ],
     [
-      "per_share",
-      "financial",
-      "Evolución del BPA y FCF por acción",
-      "Dilución y evolución del beneficio por acción",
-      "Líneas",
-      "BPA diluido y FCF por acción, histórico comparable y ajustado por splits."
-    ],
-    [
       "dilution",
       "financial",
       "Evolución de acciones diluidas, SBC y recompras",
       "Dilución y evolución del beneficio por acción",
       "Barras y línea",
       "SBC, emisiones, recompras y evolución del número de acciones, en paneles separados."
+    ],
+    [
+      "per_share",
+      "financial",
+      "Evolución del BPA y FCF por acción",
+      "Dilución y evolución del beneficio por acción",
+      "Líneas",
+      "BPA diluido y FCF por acción, histórico comparable y ajustado por splits."
     ],
     [
       "guidance_actual",
@@ -382,18 +430,26 @@ export const THESIS_FRAMEWORK = Object.freeze({
     [
       "scenario_fundamentals",
       "valuation",
-      "Proyección de ingresos, márgenes y FCF por escenario a cinco años",
+      "Ingresos proyectados por escenario",
       "Proyecciones financieras a cinco años",
       "Líneas por escenario",
-      "Ingresos, margen EBIT y FCF, un panel por magnitud; observar frontera histórico/proyección."
+      "Mismo horizonte y perímetro que el margen y el flujo proyectados."
     ],
     [
-      "historical_multiples",
+      "scenario_margin",
       "valuation",
-      "Múltiplos históricos, actuales y comparables",
-      "Análisis histórico de múltiplos",
-      "Líneas y barras comparativas",
-      "Múltiplos históricos, actuales y pares, con denominadores coherentes."
+      "Margen operativo proyectado",
+      "Proyecciones financieras a cinco años",
+      "Líneas por escenario",
+      "Mismos escenarios, periodos y perímetro que las ventas."
+    ],
+    [
+      "scenario_fcff",
+      "valuation",
+      "Flujo económico proyectado",
+      "Proyecciones financieras a cinco años",
+      "Líneas por escenario",
+      "Mismos escenarios, periodos y perímetro que las ventas."
     ],
     [
       "sales_price_indexed",
@@ -404,6 +460,14 @@ export const THESIS_FRAMEWORK = Object.freeze({
       "Cinco años, frecuencia trimestral, base 0 % común; cierres ajustados por splits, sin dividendos. Datos conocidos a cada fecha, fechas de publicación y de mercado; no unir datos futuros ni rellenar huecos."
     ],
     [
+      "operating_scale",
+      "valuation",
+      "Clientes, ventas, beneficio bruto y precio",
+      "Análisis histórico de múltiplos",
+      "Índice común por trimestre",
+      "Adaptar unidad operativa al sector. Fechar el primer dato homogéneo y separar series reexpresadas."
+    ],
+    [
       "sales_multiple_overlay",
       "valuation",
       "Ventas LTM frente a múltiplos de valoración",
@@ -412,12 +476,28 @@ export const THESIS_FRAMEWORK = Object.freeze({
       "Cinco años, mismo calendario; EV/ventas LTM como referencia industrial y P/S como contraste cuando sea calculable; alternativa sectorial justificada. Compresión/expansión, rango histórico, puente a valoración; sin retorno automático al múltiplo medio."
     ],
     [
+      "operating_market",
+      "valuation",
+      "Precio pagado por la actividad",
+      "Análisis histórico de múltiplos",
+      "Múltiplos simultáneos",
+      "Contrastar EV por ventas y bruto frente a capitalización por ventas o equivalentes sectoriales."
+    ],
+    [
       "sales_cash_ltm",
       "valuation",
       "Ventas LTM y EV sobre las dos medidas de caja",
       "Análisis histórico de múltiplos",
       "Doble eje trimestral",
       "Barras de ventas y líneas de EV/FCF normalizado continua y convencional discontinua. Mostrar por separado el corte de valoración."
+    ],
+    [
+      "operating_conversion",
+      "valuation",
+      "Del beneficio bruto a la caja económica",
+      "Análisis histórico de múltiplos",
+      "Margen sobre ventas LTM",
+      "Mostrar EBIT, FCF normalizado y económico junto al bruto con signo y política de reinversión."
     ],
     [
       "cash_multiple_ltm",
@@ -436,28 +516,12 @@ export const THESIS_FRAMEWORK = Object.freeze({
       "Base común de 0 % con FCF normalizado inicial positivo. Identificar fecha y recorte o separar serie sin base válida."
     ],
     [
-      "operating_scale",
+      "historical_multiples",
       "valuation",
-      "Clientes, ventas, beneficio bruto y precio",
+      "Múltiplos históricos, actuales y comparables",
       "Análisis histórico de múltiplos",
-      "Índice común por trimestre",
-      "Adaptar unidad operativa al sector. Fechar el primer dato homogéneo y separar series reexpresadas."
-    ],
-    [
-      "operating_conversion",
-      "valuation",
-      "Del beneficio bruto a la caja económica",
-      "Análisis histórico de múltiplos",
-      "Margen sobre ventas LTM",
-      "Mostrar EBIT, FCF normalizado y económico junto al bruto con signo y política de reinversión."
-    ],
-    [
-      "operating_market",
-      "valuation",
-      "Precio pagado por la actividad",
-      "Análisis histórico de múltiplos",
-      "Múltiplos simultáneos",
-      "Contrastar EV por ventas y bruto frente a capitalización por ventas o equivalentes sectoriales."
+      "Líneas y barras comparativas",
+      "Múltiplos históricos, actuales y pares, con denominadores coherentes."
     ],
     [
       "scenario_targets",
@@ -468,20 +532,20 @@ export const THESIS_FRAMEWORK = Object.freeze({
       "Precios objetivo Bear/Base/Bull, referencia y CAGR; sin mezclar escalas."
     ],
     [
-      "scenario_paths",
-      "valuation",
-      "Trayectorias ilustrativas del precio por escenario",
-      "Precios objetivos y CAGR",
-      "Trayectorias ilustrativas",
-      "Interpolación geométrica entre referencia y objetivos; no predicciones intermedias."
-    ],
-    [
       "scenario_total_return",
       "valuation",
       "Rentabilidad acumulada por escenario",
       "Precios objetivos y CAGR",
       "Barras divergentes",
       "Retorno acumulado por escenario y horizonte; distinguir precio y total return."
+    ],
+    [
+      "scenario_paths",
+      "valuation",
+      "Trayectorias ilustrativas del precio por escenario",
+      "Precios objetivos y CAGR",
+      "Trayectorias ilustrativas",
+      "Interpolación geométrica entre referencia y objetivos; no predicciones intermedias."
     ],
     [
       "entry_price",
@@ -492,12 +556,20 @@ export const THESIS_FRAMEWORK = Object.freeze({
       "Precio de referencia frente a P15 y, si procede, P10/P12/P20."
     ],
     [
+      "reinvestment_sensitivity",
+      "valuation",
+      "Efecto de la madurez y la reinversión sobre el precio",
+      "Análisis de sensibilidad",
+      "Barras por retorno incremental",
+      "Indicar unidad, periodo, alcance y fuente."
+    ],
+    [
       "valuation_sensitivity",
       "valuation",
       "Sensibilidad de la valoración a las hipótesis y al múltiplo de salida",
       "Análisis de sensibilidad",
-      "Mapa de calor y tornado",
-      "Precio o CAGR en rejilla de múltiplo y métrica; DCF WACC/g y variables materiales."
+      "Curvas por escenario",
+      "Respuesta del precio al variar el flujo o el múltiplo de salida, con la matriz de valoración adyacente."
     ],
     [
       "relative_total_return",
@@ -532,6 +604,23 @@ export const THESIS_FRAMEWORK = Object.freeze({
       "Último ejercicio, TTM y fecha de referencia según métrica: ventas, EBITDA, EBIT, beneficio neto, FCF, caja, deuda, ROIC, acciones, precio, capitalización, EV y múltiplos."
     ],
     [
+      "scenario_snapshot",
+      "summary",
+      "Resumen operativo y umbrales de salida",
+      "Precio, valoración y rentabilidad esperada",
+      [
+        "Caso",
+        "Ventas",
+        "EBIT",
+        "FCF norm.",
+        "Múltiplo",
+        "Precio por acción",
+        "CAGR",
+        "Entrada 15 %"
+      ],
+      "Declarar periodo, fuente y unidad comparable."
+    ],
+    [
       "summary_cases",
       "summary",
       "Resumen de valoración",
@@ -562,6 +651,34 @@ export const THESIS_FRAMEWORK = Object.freeze({
         "Límite"
       ],
       "Todas las conexiones representadas; distinguir flujos de actividad de ingresos; N/D si no se publica el importe."
+    ],
+    [
+      "sankey_revenue",
+      "business",
+      "Desglose de ingresos por dimensión",
+      "Diagrama Sankey del modelo de negocio",
+      [
+        "Período",
+        "Criterio",
+        "Origen",
+        "importe",
+        "Peso",
+        "YoY"
+      ],
+      "Declarar periodo, fuente y unidad comparable."
+    ],
+    [
+      "sankey_commercial",
+      "business",
+      "Evidencia comercial por línea de producto",
+      "Diagrama Sankey del modelo de negocio",
+      [
+        "Período o fecha",
+        "Dimensión",
+        "Importe o proporción publicada",
+        "Fuente"
+      ],
+      "Declarar periodo, fuente y unidad comparable."
     ],
     [
       "company_milestones",
@@ -595,6 +712,21 @@ export const THESIS_FRAMEWORK = Object.freeze({
       "Ofertas materiales; no inventar ingresos por producto cuando no se desglosen."
     ],
     [
+      "geography_mix",
+      "business",
+      "Ingresos por geografía",
+      "Segmentos de actividad y distribución geográfica",
+      [
+        "Ejercicio o trimestre",
+        "País o región",
+        "Ingresos",
+        "Peso en ventas",
+        "Crecimiento",
+        "Fuente"
+      ],
+      "Último desglose oficial y evolución comparable; separar geografía de segmento, sin doble conteo."
+    ],
+    [
       "segment_mix",
       "business",
       "Ingresos y resultados por segmento",
@@ -609,21 +741,6 @@ export const THESIS_FRAMEWORK = Object.freeze({
         "Fuente"
       ],
       "Cinco ejercicios y ocho trimestres si existen; conciliación con el consolidado."
-    ],
-    [
-      "geography_mix",
-      "business",
-      "Ingresos por geografía",
-      "Segmentos de actividad y distribución geográfica",
-      [
-        "Ejercicio o trimestre",
-        "País o región",
-        "Ingresos",
-        "Peso en ventas",
-        "Crecimiento",
-        "Fuente"
-      ],
-      "Último desglose oficial y evolución comparable; separar geografía de segmento, sin doble conteo."
     ],
     [
       "canvas_evidence",
@@ -653,6 +770,33 @@ export const THESIS_FRAMEWORK = Object.freeze({
         "Fuente"
       ],
       "Las seis dimensiones; separar hechos, escenarios y juicios."
+    ],
+    [
+      "market_population",
+      "competition",
+      "Universo elegible y penetración",
+      "Tamaño de mercado: TAM, SAM y SOM",
+      [
+        "Área",
+        "Periodo",
+        "Cohorte",
+        "Método",
+        "Población objetivo",
+        "Subgrupo elegible"
+      ],
+      "Declarar periodo, fuente y unidad comparable."
+    ],
+    [
+      "market_crosscheck",
+      "competition",
+      "Conciliación de estimaciones de mercado",
+      "Tamaño de mercado: TAM, SAM y SOM",
+      [
+        "Comparación",
+        "Cifra reproducida",
+        "Naturaleza y cálculo"
+      ],
+      "Declarar periodo, fuente y unidad comparable."
     ],
     [
       "market_sizing",
@@ -703,6 +847,32 @@ export const THESIS_FRAMEWORK = Object.freeze({
       "Cinco fuerzas; justificar intensidad sin asignar puntuación arbitraria."
     ],
     [
+      "market_access",
+      "competition",
+      "Acceso a mercados y financiación",
+      "Análisis individualizado de competidores",
+      [
+        "Mercado",
+        "Rivales y sustitutos",
+        "Acceso y financiación",
+        "Transmisión económica"
+      ],
+      "Declarar periodo, fuente y unidad comparable."
+    ],
+    [
+      "value_chain",
+      "competition",
+      "Presión competitiva por alternativa",
+      "Análisis individualizado de competidores",
+      [
+        "Ámbito",
+        "Rival o sustituto",
+        "Mecanismo de presión",
+        "Prueba de ventaja"
+      ],
+      "Declarar periodo, fuente y unidad comparable."
+    ],
+    [
       "peer_comparison",
       "competition",
       "Comparativa de competidores",
@@ -724,6 +894,20 @@ export const THESIS_FRAMEWORK = Object.freeze({
       "Emisor y todos los rivales materiales, pares financieros diferenciados de competidores comerciales; comparabilidad explícita."
     ],
     [
+      "market_sample",
+      "competition",
+      "Posición en una muestra comparable",
+      "Cuotas de mercado y posicionamiento competitivo",
+      [
+        "Año",
+        "Ventas del emisor en la muestra",
+        "Ventas del comparable",
+        "Clientes del emisor",
+        "Clientes del comparable"
+      ],
+      "Declarar periodo, fuente y unidad comparable."
+    ],
+    [
       "market_share",
       "competition",
       "Cuotas y posicionamiento",
@@ -738,6 +922,18 @@ export const THESIS_FRAMEWORK = Object.freeze({
         "Fuente"
       ],
       "Denominador común; N/D cuando no haya cuota verificable."
+    ],
+    [
+      "unit_compare",
+      "internal",
+      "Métricas comerciales en ventanas equivalentes",
+      "Capacidades comerciales",
+      [
+        "Magnitud",
+        "Periodo comparable",
+        "Periodo actual"
+      ],
+      "Declarar periodo, fuente y unidad comparable."
     ],
     [
       "commercial_kpis",
@@ -872,6 +1068,61 @@ export const THESIS_FRAMEWORK = Object.freeze({
       "Último ejercicio y/o TTM homogéneo; cada flujo del Sankey conciliado con estados oficiales."
     ],
     [
+      "income_compare",
+      "financial",
+      "Comparación de la cuenta anual y el último periodo",
+      "Diagrama Sankey de la cuenta de resultados",
+      [
+        "Partida",
+        "Importe anual",
+        "Peso anual en ventas",
+        "Importe intermedio",
+        "Peso intermedio en ventas"
+      ],
+      "Declarar periodo, fuente y unidad comparable."
+    ],
+    [
+      "expenses_nature",
+      "financial",
+      "Gastos por naturaleza",
+      "Diagrama Sankey de la cuenta de resultados",
+      [
+        "Partida",
+        "Importe anual",
+        "Peso anual en gastos",
+        "Importe intermedio",
+        "Peso intermedio en gastos"
+      ],
+      "Declarar periodo, fuente y unidad comparable."
+    ],
+    [
+      "payroll_function",
+      "financial",
+      "Remuneración y pagos en acciones por función",
+      "Diagrama Sankey de la cuenta de resultados",
+      [
+        "Función",
+        "Retribución anual",
+        "SBC anual",
+        "Retribución intermedia",
+        "SBC intermedia"
+      ],
+      "Declarar periodo, fuente y unidad comparable."
+    ],
+    [
+      "cost_drivers",
+      "financial",
+      "Factores del coste de ventas",
+      "Diagrama Sankey de la cuenta de resultados",
+      [
+        "Componente",
+        "Variación anual",
+        "Variación intermedia",
+        "Importe absoluto"
+      ],
+      "Declarar periodo, fuente y unidad comparable."
+    ],
+    [
       "income_history",
       "financial",
       "Cuenta de resultados histórica",
@@ -893,6 +1144,32 @@ export const THESIS_FRAMEWORK = Object.freeze({
       "Cinco a diez ejercicios según disponibilidad y ocho trimestres; reportado frente a ajustado separado."
     ],
     [
+      "gross_bridge",
+      "financial",
+      "Puente de beneficio bruto comparable",
+      "Estructura de costes y márgenes",
+      [
+        "Componente del puente entre periodos",
+        "Variación monetaria"
+      ],
+      "Declarar periodo, fuente y unidad comparable."
+    ],
+    [
+      "gross_evidence",
+      "financial",
+      "Deterioro del margen bruto por ventana",
+      "Estructura de costes y márgenes",
+      [
+        "Ventana",
+        "Anterior",
+        "Actual",
+        "Caída",
+        "Temporal",
+        "Resto"
+      ],
+      "Mostrar ajustes observados, efectos condicionales y magnitud sin identificar. No sumar periodos solapados."
+    ],
+    [
       "margin_cost_history",
       "financial",
       "Costes y márgenes históricos",
@@ -912,19 +1189,16 @@ export const THESIS_FRAMEWORK = Object.freeze({
       "Costes absolutos y sobre ventas; explicar variaciones y reclasificaciones."
     ],
     [
-      "gross_evidence",
+      "cash_compare",
       "financial",
-      "Deterioro del margen bruto por ventana",
-      "Estructura de costes y márgenes",
+      "Conversión a efectivo en periodos comparables",
+      "Generación de flujo de caja libre",
       [
-        "Ventana",
-        "Anterior",
-        "Actual",
-        "Caída",
-        "Temporal¹",
-        "Resto"
+        "Magnitud",
+        "Acumulado anterior",
+        "Acumulado actual"
       ],
-      "Mostrar ajustes observados, efectos condicionales y magnitud sin identificar. No sumar periodos solapados."
+      "Declarar periodo, fuente y unidad comparable."
     ],
     [
       "cash_flow_history",
@@ -945,6 +1219,20 @@ export const THESIS_FRAMEWORK = Object.freeze({
         "Fuente"
       ],
       "Separar definiciones y conciliarlas; no estimar mantenimiento como hecho."
+    ],
+    [
+      "equivalent_cash",
+      "financial",
+      "Flujo equivalente y efectivo por acción",
+      "Generación de flujo de caja libre",
+      [
+        "Cierre",
+        "CFO equivalente",
+        "FCF equivalente",
+        "FCF efectivo",
+        "FCF equivalente por acción"
+      ],
+      "Declarar periodo, fuente y unidad comparable."
     ],
     [
       "balance_history",
@@ -980,6 +1268,19 @@ export const THESIS_FRAMEWORK = Object.freeze({
         "Fuente"
       ],
       "Todos los vencimientos y obligaciones materiales; liquidez y límites de refinanciación."
+    ],
+    [
+      "capital_adjustment",
+      "financial",
+      "ROIC antes y después de obligaciones de adquisición",
+      "ROIC y tasa de reinversión",
+      [
+        "Periodo",
+        "NOPAT",
+        "ROIC inicial",
+        "ROIC con compromisos"
+      ],
+      "Declarar periodo, fuente y unidad comparable."
     ],
     [
       "roic_history",
@@ -1020,6 +1321,23 @@ export const THESIS_FRAMEWORK = Object.freeze({
       "Separar efectivo operativo de pasivos financieros; métricas equivalentes por sector."
     ],
     [
+      "cash_per_share",
+      "financial",
+      "Flujo por acción antes y después de remuneración en acciones",
+      "Dilución y evolución del beneficio por acción",
+      [
+        "Periodo",
+        "CFO",
+        "CapEx total",
+        "FCF",
+        "SBC",
+        "Acciones medias equivalentes",
+        "FCF por acción",
+        "Flujo neto de SBC por acción"
+      ],
+      "Declarar periodo, fuente y unidad comparable."
+    ],
+    [
       "per_share_history",
       "financial",
       "Acciones, BPA y FCF por acción",
@@ -1054,6 +1372,33 @@ export const THESIS_FRAMEWORK = Object.freeze({
         "Estado"
       ],
       "Devengos, ajustes no GAAP, SBC, partes relacionadas, auditor, capitalización y demás señales materiales."
+    ],
+    [
+      "board_composition",
+      "management",
+      "Composición e independencia del consejo",
+      "Análisis individual de los principales directivos",
+      [
+        "Consejero",
+        "Desde",
+        "Independencia al documento",
+        "Comité/función",
+        "Experiencia",
+        "Prueba"
+      ],
+      "Declarar periodo, fuente y unidad comparable."
+    ],
+    [
+      "management_evidence",
+      "management",
+      "Capacidad directiva y prueba pendiente",
+      "Análisis individual de los principales directivos",
+      [
+        "Responsable",
+        "Hecho documentado",
+        "Evaluación y criterio para contrastarla"
+      ],
+      "Declarar periodo, fuente y unidad comparable."
     ],
     [
       "management_individual",
@@ -1093,6 +1438,21 @@ export const THESIS_FRAMEWORK = Object.freeze({
       "Emisor y todos los competidores materiales de 3.14; una fila por directivo/función equivalente. Distinguir N/D y cargos no equivalentes; no inventar retribución privada ni ratings."
     ],
     [
+      "prior_mandates",
+      "management",
+      "Antecedentes de las organizaciones dirigidas",
+      "Trayectoria profesional y reputación",
+      [
+        "Responsable",
+        "Organización",
+        "Mandato",
+        "Evento",
+        "Resultado documentado",
+        "Prueba en el emisor"
+      ],
+      "Declarar periodo, fuente y unidad comparable."
+    ],
+    [
       "executive_track_record",
       "management",
       "Trayectoria y ejecución directiva",
@@ -1107,6 +1467,22 @@ export const THESIS_FRAMEWORK = Object.freeze({
         "Fuente"
       ],
       "Logros, fallos y cambios de rol materiales; no atribuir resultados de empresa sin evidencia."
+    ],
+    [
+      "pay_exposure",
+      "management",
+      "Retribución y derechos de participación",
+      "Remuneración e incentivos",
+      [
+        "Ejecutivo",
+        "Salario divisa de valoración",
+        "Acciones/opciones concedidas divisa de valoración",
+        "Remuneración total divisa de valoración",
+        "Acciones existentes atribuidas",
+        "Derechos adquiribles",
+        "Participación económica existente"
+      ],
+      "Declarar periodo, fuente y unidad comparable."
     ],
     [
       "executive_pay",
@@ -1143,6 +1519,50 @@ export const THESIS_FRAMEWORK = Object.freeze({
         "Fuente"
       ],
       "Insiders, titulares relevantes y clases de acción; distinguir beneficiario y poder de voto."
+    ],
+    [
+      "stake_pay",
+      "management",
+      "Valor de la participación sobre remuneración",
+      "Skin in the game y estructura accionarial",
+      [
+        "Ejecutivo",
+        "Acciones emitidas atribuidas",
+        "Derechos excluidos",
+        "Valor atribuido",
+        "Remuneración anual",
+        "Valor sobre remuneración"
+      ],
+      "Declarar periodo, fuente y unidad comparable."
+    ],
+    [
+      "guidance_timeline",
+      "management",
+      "Cronología de previsiones y alcance",
+      "Cumplimiento histórico de objetivos y guidance",
+      [
+        "Fecha",
+        "Ventas",
+        "Métrica de beneficio",
+        "Margen implícito",
+        "Alcance"
+      ],
+      "Declarar periodo, fuente y unidad comparable."
+    ],
+    [
+      "guidance_midpoints",
+      "management",
+      "Desviación frente al punto medio",
+      "Cumplimiento histórico de objetivos y guidance",
+      [
+        "Ejercicio",
+        "Guía anual de referencia y fecha, importe",
+        "Punto medio, importe",
+        "Realizado, importe",
+        "Realizado menos punto medio, importe",
+        "Fuentes"
+      ],
+      "Declarar periodo, fuente y unidad comparable."
     ],
     [
       "guidance_record",
@@ -1211,6 +1631,22 @@ export const THESIS_FRAMEWORK = Object.freeze({
       "Cierre obligatorio de 6.6. Siete conclusiones documentadas por horizonte, sesgo, plan vigente, evidencia, reservas y consecuencias."
     ],
     [
+      "acquisition_returns",
+      "management",
+      "Adquisiciones e inversiones materiales",
+      "Política de asignación de capital",
+      [
+        "Operación",
+        "Fecha",
+        "Capital comprometido",
+        "Objetivo declarado",
+        "Retorno o resultado observado",
+        "Deterioro o desviación",
+        "Fuente"
+      ],
+      "Operaciones materiales, compromisos pendientes y seguimiento de retorno cuando se divulgue."
+    ],
+    [
       "capital_allocation",
       "management",
       "Asignación de capital",
@@ -1228,22 +1664,6 @@ export const THESIS_FRAMEWORK = Object.freeze({
         "Fuente"
       ],
       "Cinco ejercicios y últimos trimestres; conciliación de fuentes y usos sin doble contar."
-    ],
-    [
-      "acquisition_returns",
-      "management",
-      "Adquisiciones e inversiones materiales",
-      "Política de asignación de capital",
-      [
-        "Operación",
-        "Fecha",
-        "Capital comprometido",
-        "Objetivo declarado",
-        "Retorno o resultado observado",
-        "Deterioro o desviación",
-        "Fuente"
-      ],
-      "Operaciones materiales, compromisos pendientes y seguimiento de retorno cuando se divulgue."
     ],
     [
       "swot_evidence",
@@ -1292,6 +1712,18 @@ export const THESIS_FRAMEWORK = Object.freeze({
         "Fuente"
       ],
       "Objetivos materiales publicados y análisis crítico."
+    ],
+    [
+      "driver_tests",
+      "drivers",
+      "Evidencia y prueba de los motores",
+      "Motores de crecimiento",
+      [
+        "Motor",
+        "Evidencia actual y mecanismo",
+        "Papel en los escenarios y prueba siguiente"
+      ],
+      "Declarar periodo, fuente y unidad comparable."
     ],
     [
       "growth_drivers",
@@ -1361,37 +1793,6 @@ export const THESIS_FRAMEWORK = Object.freeze({
       "Seguimiento verificable y condiciones de cambio de tesis."
     ],
     [
-      "valuation_inputs",
-      "valuation",
-      "Hipótesis del modelo por escenario",
-      "Hipótesis de partida",
-      [
-        "Escenario",
-        "Ejercicio",
-        "Variable",
-        "Hipótesis",
-        "Unidad",
-        "Dato ancla",
-        "Justificación",
-        "Rango o sensibilidad",
-        "Fuente"
-      ],
-      "Bear, Base y Bull año a año; distinguir estimación propia, consenso y dato."
-    ],
-    [
-      "guide_link",
-      "valuation",
-      "Credibilidad y presupuesto",
-      "Hipótesis de partida",
-      [
-        "Ventas 4T",
-        "Aj. 4T",
-        "Ventas FY",
-        "Aj. FY"
-      ],
-      "Adaptar trimestre o periodo. Conciliar previsión reciente, histórico, metas de largo plazo y desviaciones."
-    ],
-    [
       "goal_landing",
       "valuation",
       "Conciliación de los dos mínimos de dirección",
@@ -1412,13 +1813,48 @@ export const THESIS_FRAMEWORK = Object.freeze({
       "Hipótesis de partida",
       [
         "Hipótesis",
-        "Coste de referencia¹",
-        "Coste adicional¹",
+        "Coste de referencia",
+        "Coste adicional",
         "Bruto",
         "EBIT",
         "Ajustado"
       ],
-      "Adaptar unidad operativa y horizonte a la empresa. Coste requerido frente al observado y capacidad necesaria para cerrar la diferencia."
+      "Comparar coste requerido, observado y capacidad necesaria para cerrar la diferencia en la unidad operativa del sector."
+    ],
+    [
+      "guide_link",
+      "valuation",
+      "Credibilidad y presupuesto",
+      "Hipótesis de partida",
+      [
+        "Caso",
+        "Ventas del periodo de enlace",
+        "Beneficio ajustado del periodo",
+        "Ventas anuales",
+        "Beneficio ajustado anual",
+        "Unidades",
+        "Ingreso unitario",
+        "EBIT anual"
+      ],
+      "Adaptar trimestre o periodo. Conciliar previsión reciente, histórico, metas de largo plazo y desviaciones."
+    ],
+    [
+      "valuation_inputs",
+      "valuation",
+      "Hipótesis del modelo por escenario",
+      "Hipótesis de partida",
+      [
+        "Escenario",
+        "Ejercicio",
+        "Variable",
+        "Hipótesis",
+        "Unidad",
+        "Dato ancla",
+        "Justificación",
+        "Rango o sensibilidad",
+        "Fuente"
+      ],
+      "Bear, Base y Bull año a año; distinguir estimación propia, consenso y dato."
     ],
     [
       "direction_effect",
@@ -1434,6 +1870,78 @@ export const THESIS_FRAMEWORK = Object.freeze({
         "Plan"
       ],
       "Aislar cada mecanismo frente al contrafactual y conciliar ventas, márgenes, FCF, emisión, acciones, múltiplo, precio y CAGR. Adaptar los pasos al emisor."
+    ],
+    [
+      "operating_path",
+      "valuation",
+      "Unidades, ingreso unitario y ventas por escenario",
+      "Proyecciones financieras a cinco años",
+      [
+        "Caso",
+        "Año",
+        "Variación de unidades",
+        "Cierre",
+        "Media",
+        "Variación del ingreso unitario",
+        "Ingreso por unidad y periodo",
+        "Ventas",
+        "Variación de ventas"
+      ],
+      "Unidades operativas, volumen, precio, mezcla y perímetro. Adaptar al negocio."
+    ],
+    [
+      "margin_drivers",
+      "valuation",
+      "Costes y persistencia",
+      "Proyecciones financieras a cinco años",
+      [
+        "Caso",
+        "Año",
+        "Margen bruto",
+        "Comercial",
+        "Prestación",
+        "Tecnología",
+        "Administración",
+        "EBIT",
+        "Administración en importe"
+      ],
+      "Identificar costes por función, temporalidad, evidencia rival y palanca cuantitativa."
+    ],
+    [
+      "earnings_bridge",
+      "valuation",
+      "Del resultado ajustado al operativo",
+      "Proyecciones financieras a cinco años",
+      [
+        "Caso",
+        "Año",
+        "Ajustado",
+        "Acciones",
+        "Otros",
+        "EBITDA",
+        "D&A",
+        "EBIT",
+        "NOPAT"
+      ],
+      "Separar ajustes excepcionales y desembolsos de remuneración."
+    ],
+    [
+      "investment_bridge",
+      "valuation",
+      "Inversión, circulante y retorno incremental",
+      "Proyecciones financieras a cinco años",
+      [
+        "Caso",
+        "Año",
+        "CapEx",
+        "Mant.",
+        "Acc. cap.",
+        "ΔCC",
+        "FCF norm.",
+        "FCFF",
+        "R. incr."
+      ],
+      "Declarar periodo, fuente y unidad comparable."
     ],
     [
       "projected_income",
@@ -1471,54 +1979,43 @@ export const THESIS_FRAMEWORK = Object.freeze({
         "FCF",
         "Caja",
         "Deuda",
-        "Acciones diluidas"
+        "Acciones diluidas",
+        "Acciones ordinarias al cierre"
       ],
       "Cinco ejercicios por escenario; conciliación de FCF y financiación."
     ],
     [
-      "operating_path",
+      "funding_path",
       "valuation",
-      "Factores comerciales",
-      "Proyecciones financieras a cinco años",
+      "Calendario de tesorería y dilución",
+      "Necesidades de inversión y financiación",
       [
         "Caso",
         "Año",
-        "Media",
-        "Ventas",
-        "Δ ventas"
+        "Pagos",
+        "Flujo disponible",
+        "Emisión",
+        "Acciones nuevas",
+        "Retribución en acciones",
+        "Liquidez",
+        "Títulos"
       ],
-      "Unidades operativas, volumen, precio, mezcla y perímetro. Adaptar al negocio."
+      "Ensayar ruptura intermedia, límites finitos, precio de emisión y derechos."
     ],
     [
-      "margin_drivers",
+      "funding_caps",
       "valuation",
-      "Costes y persistencia",
-      "Proyecciones financieras a cinco años",
+      "Límites de financiación y holgura",
+      "Necesidades de inversión y financiación",
       [
         "Caso",
-        "Año",
-        "Bruto",
-        "EBIT"
+        "Renovación",
+        "Emisión bruta",
+        "Títulos",
+        "Margen en títulos",
+        "Deuda final"
       ],
-      "Identificar costes por función, temporalidad, evidencia rival y palanca cuantitativa."
-    ],
-    [
-      "earnings_bridge",
-      "valuation",
-      "Del resultado ajustado al operativo",
-      "Proyecciones financieras a cinco años",
-      [
-        "Caso",
-        "Año",
-        "Ajustado",
-        "Acciones",
-        "Otros",
-        "EBITDA",
-        "D&A",
-        "EBIT",
-        "NOPAT"
-      ],
-      "Separar ajustes excepcionales y desembolsos de remuneración."
+      "Declarar periodo, fuente y unidad comparable."
     ],
     [
       "financing_projection",
@@ -1541,18 +2038,59 @@ export const THESIS_FRAMEWORK = Object.freeze({
       "Anual o mensual cuando el riesgo de liquidez lo exija; comprobar capacidad de financiación."
     ],
     [
-      "funding_path",
+      "first_shortfall",
       "valuation",
-      "Calendario de tesorería y dilución",
+      "Primera ruptura de liquidez",
       "Necesidades de inversión y financiación",
       [
         "Caso",
-        "Año",
+        "Mes",
+        "Inicio",
         "Pagos",
-        "Emisión",
-        "Liquidez"
+        "Tras pagos",
+        "Fin de mes"
       ],
-      "Ensayar ruptura intermedia, límites finitos, precio de emisión y derechos."
+      "Declarar periodo, fuente y unidad comparable."
+    ],
+    [
+      "sales_market_history",
+      "valuation",
+      "Serie histórica reproducible de ventas, precio y múltiplos",
+      "Análisis histórico de múltiplos",
+      [
+        "Período fiscal",
+        "Fecha de publicación",
+        "Fecha de mercado",
+        "Ventas LTM",
+        "Precio ajustado por splits",
+        "Acciones compatibles",
+        "Capitalización",
+        "EV",
+        "P/S LTM",
+        "EV/ventas LTM",
+        "Ventas indexadas",
+        "Precio indexado",
+        "Fuente y ajuste"
+      ],
+      "Mismos puntos y moneda de los dos gráficos; registrar componentes EV, precio sin ajuste y base común en el registro numérico; N/D y motivo, sin datos futuros."
+    ],
+    [
+      "multiple_distribution",
+      "valuation",
+      "Distribución y contraste de múltiplos",
+      "Análisis histórico de múltiplos",
+      [
+        "Múltiplo",
+        "Observaciones",
+        "Mínimo",
+        "Mediana",
+        "Media",
+        "Máximo",
+        "Desviación muestral",
+        "Referencia fechada",
+        "Diferencia frente a mediana"
+      ],
+      "Excluir denominadores no significativos. Identificar muestra, posición actual y sesgos."
     ],
     [
       "multiples_history",
@@ -1578,26 +2116,40 @@ export const THESIS_FRAMEWORK = Object.freeze({
       "Cinco a diez ejercicios y múltiplo actual; períodos homogéneos, denominadores negativos N/M, comparables sectoriales."
     ],
     [
-      "sales_market_history",
+      "operating_kpis",
       "valuation",
-      "Serie histórica reproducible de ventas, precio y múltiplos",
+      "Histórico operativo trimestral",
       "Análisis histórico de múltiplos",
       [
-        "Período fiscal",
-        "Fecha de publicación",
-        "Fecha de mercado",
-        "Ventas LTM",
-        "Precio ajustado por splits",
-        "Acciones compatibles",
-        "Capitalización",
-        "EV",
-        "P/S LTM",
-        "EV/ventas LTM",
-        "Ventas indexadas",
-        "Precio indexado",
-        "Fuente y ajuste"
+        "Periodo",
+        "Cierre",
+        "Unidades activas",
+        "Canal principal",
+        "Total por unidad",
+        "Ventas",
+        "Bruto",
+        "Captación",
+        "Dato posterior"
       ],
-      "Mismos puntos y moneda de los dos gráficos; registrar componentes EV, precio sin ajuste y base común en el registro numérico; N/D y motivo, sin datos futuros."
+      "Usuarios activos o unidad equivalente, ARPU, adquisición, retención y bajas. Explicar ausencias."
+    ],
+    [
+      "operating_ltm",
+      "valuation",
+      "Fundamentales y precio tras resultados",
+      "Análisis histórico de múltiplos",
+      [
+        "Periodo",
+        "Bruto",
+        "EBIT",
+        "FCF normalizado",
+        "FCFF económico",
+        "Acciones",
+        "Capitalización",
+        "EV sobre bruto",
+        "EV sobre ventas"
+      ],
+      "Precio tras publicación y múltiplos de idéntica fecha con deuda y acciones conocidas."
     ],
     [
       "cash_market_history",
@@ -1616,52 +2168,33 @@ export const THESIS_FRAMEWORK = Object.freeze({
         "EV / N",
         "EV / C"
       ],
-      "Enlazar a CFO, CapEx, componentes del flujo, impuestos, ajustes, FCFF económico, acciones, deuda, caja, cotizaciones y fuentes."
+      "Alinear cierre fiscal y fecha de publicación con la observación de mercado posterior."
     ],
     [
-      "cash_exit_sensitivity",
+      "peer_context",
       "valuation",
-      "Sensibilidad estática del múltiplo de salida",
+      "Comparación de flujos y múltiplos de pares",
       "Análisis histórico de múltiplos",
       [
-        "Referencia",
-        "EV / FCF",
-        "Precio USD",
-        "CAGR",
-        "Entrada 15 %"
+        "Par",
+        "EV",
+        "FCF norm. FY",
+        "EV / N",
+        "FCF caja LTM",
+        "EV / caja"
       ],
-      "Elegido, actual, mediana, media, pares y actual ±20 %. Documentar cada N/M o N/D y el puente de derechos."
+      "Declarar periodo, fuente y unidad comparable."
     ],
     [
-      "operating_kpis",
+      "market_verdict",
       "valuation",
-      "Histórico operativo trimestral",
+      "Dictamen de divergencia y valoración",
       "Análisis histórico de múltiplos",
       [
-        "Periodo",
-        "Cierre",
-        "Ventas",
-        "Bruto",
-        "Captación",
-        "Dato posterior"
+        "Indicador",
+        "Resultado"
       ],
-      "Usuarios activos o unidad equivalente, ARPU, adquisición, retención y bajas. Explicar ausencias."
-    ],
-    [
-      "operating_ltm",
-      "valuation",
-      "Fundamentales y precio tras resultados",
-      "Análisis histórico de múltiplos",
-      [
-        "Periodo",
-        "Bruto",
-        "EBIT",
-        "FCF norm.",
-        "FCFF econ.",
-        "Acc. M",
-        "Capitaliz."
-      ],
-      "Precio tras publicación y múltiplos de idéntica fecha con deuda y acciones conocidas."
+      "Distinguir divergencia observada, explicación económica y efecto sobre la selección del múltiplo."
     ],
     [
       "terminal_evidence",
@@ -1671,10 +2204,13 @@ export const THESIS_FRAMEWORK = Object.freeze({
       [
         "Caso",
         "Capital",
-        "R",
-        "g final",
-        "FCF norm.",
-        "EV / N"
+        "Retorno incremental",
+        "Crecimiento de salida",
+        "Crecimiento perpetuo",
+        "Valor de la transición",
+        "Valor de continuidad",
+        "FCF normalizado",
+        "EV sobre flujo normalizado"
       ],
       "Histórico y pares admisibles, transición, tasa, rentas defendibles y riesgos sin duplicar."
     ],
@@ -1686,12 +2222,151 @@ export const THESIS_FRAMEWORK = Object.freeze({
       [
         "Caso",
         "Año",
+        "Crecimiento",
         "Ventas",
         "NOPAT",
-        "Reinv.",
-        "FCFF"
+        "Reinversión",
+        "FCFF",
+        "Valor al horizonte"
       ],
       "Convergencia por escenario y rendimiento incremental contrastado."
+    ],
+    [
+      "cash_choice",
+      "valuation",
+      "Flujo de continuidad y múltiplo resultante",
+      "Análisis histórico de múltiplos",
+      [
+        "Caso",
+        "Flujo posterior a la transición",
+        "Valor de continuidad",
+        "EV en la salida",
+        "EV sobre FCF",
+        "Precio por acción"
+      ],
+      "Declarar periodo, fuente y unidad comparable."
+    ],
+    [
+      "cash_exit_sensitivity",
+      "valuation",
+      "Sensibilidad estática del múltiplo de salida",
+      "Análisis histórico de múltiplos",
+      [
+        "Referencia",
+        "EV / FCF",
+        "Precio por acción",
+        "CAGR",
+        "Entrada 15 %"
+      ],
+      "Elegido, actual, mediana, media, pares y actual ±20 %. Documentar cada N/M o N/D y el puente de derechos."
+    ],
+    [
+      "cash_trace",
+      "valuation",
+      "Conciliación de caja observada",
+      "Análisis histórico de múltiplos",
+      [
+        "Periodo",
+        "CFO",
+        "CapEx",
+        "EBIT",
+        "D&A",
+        "Mant.",
+        "ΔCC",
+        "Ajuste",
+        "Fuente"
+      ],
+      "Declarar periodo, fuente y unidad comparable."
+    ],
+    [
+      "cash_ev",
+      "valuation",
+      "Puente de capitalización y valor de empresa",
+      "Análisis histórico de múltiplos",
+      [
+        "Periodo",
+        "Fecha títulos",
+        "Acciones",
+        "Deuda",
+        "Caja",
+        "Inversiones",
+        "Ventas Δ",
+        "FCF Δ",
+        "Precio Δ"
+      ],
+      "Declarar periodo, fuente y unidad comparable."
+    ],
+    [
+      "price_claims",
+      "valuation",
+      "Derechos y puente al precio",
+      "Valoración por múltiplos",
+      [
+        "Caso",
+        "EV",
+        "Deuda neta",
+        "Cobros",
+        "Acc. previas",
+        "Ejercicio",
+        "Finales",
+        "Precio por acción"
+      ],
+      "Declarar periodo, fuente y unidad comparable."
+    ],
+    [
+      "dilution_alternative",
+      "valuation",
+      "Efecto de cambios en títulos",
+      "Valoración por múltiplos",
+      [
+        "Caso",
+        "Δ títulos netos",
+        "Precio base del caso",
+        "Precio alternativo"
+      ],
+      "Declarar periodo, fuente y unidad comparable."
+    ],
+    [
+      "rights_cover",
+      "valuation",
+      "Cobros y cobertura de convertibles",
+      "Valoración por múltiplos",
+      [
+        "Caso",
+        "Precio sin cobro",
+        "Cobro por cobertura",
+        "Precio cubierto",
+        "Precio DCF",
+        "Cobro en DCF",
+        "Precio DCF cubierto"
+      ],
+      "Declarar periodo, fuente y unidad comparable."
+    ],
+    [
+      "value_bridge",
+      "valuation",
+      "Atribución de cambios de valor",
+      "Valoración por múltiplos",
+      [
+        "Paso",
+        "Primera base de comparación",
+        "Variación frente a la primera",
+        "Segunda base de comparación",
+        "Variación frente a la segunda"
+      ],
+      "Pasos ordenados de ventas, margen, caja, financiación y múltiplo. En alta nueva comparar sensibilidad definida."
+    ],
+    [
+      "revision_comparison",
+      "valuation",
+      "Variación frente a la edición anterior",
+      "Valoración por múltiplos",
+      [
+        "Magnitud",
+        "Edición de referencia",
+        "Edición revisada"
+      ],
+      "Declarar periodo, fuente y unidad comparable."
     ],
     [
       "multiple_valuation",
@@ -1713,15 +2388,20 @@ export const THESIS_FRAMEWORK = Object.freeze({
       "Tres escenarios; cálculo completo y múltiplo sustentado."
     ],
     [
-      "value_bridge",
+      "sales_crosscheck",
       "valuation",
-      "Atribución de cambios de valor",
+      "Contraste por valor de empresa sobre ventas",
       "Valoración por múltiplos",
       [
-        "Paso",
-        "Cambio"
+        "Caso",
+        "EV / ventas",
+        "FCFF / ventas",
+        "EV modelo / FCFF",
+        "Precio por acción",
+        "CAGR",
+        "EV / FCFF exigido"
       ],
-      "Pasos ordenados de ventas, margen, caja, financiación y múltiplo. En alta nueva comparar sensibilidad definida."
+      "Declarar periodo, fuente y unidad comparable."
     ],
     [
       "official_exit",
@@ -1731,7 +2411,7 @@ export const THESIS_FRAMEWORK = Object.freeze({
       [
         "Caso",
         "EV / FCF",
-        "USD por acción",
+        "Precio por acción",
         "CAGR fechas",
         "CAGR 5 años",
         "Entrada 15 %",
@@ -1754,6 +2434,38 @@ export const THESIS_FRAMEWORK = Object.freeze({
       "Conciliar definiciones de flujo, múltiplo, deuda y liquidez, efectivo de ejercicio, opciones, convertibles, títulos y retorno."
     ],
     [
+      "dcf_path",
+      "valuation",
+      "Descuento anual del flujo económico",
+      "Descuento de flujos de caja (DCF)",
+      [
+        "Caso",
+        "Año",
+        "Ventas",
+        "EBIT",
+        "D&A",
+        "Inversión",
+        "FCFF",
+        "Valor al horizonte"
+      ],
+      "Declarar periodo, fuente y unidad comparable."
+    ],
+    [
+      "dcf_check",
+      "valuation",
+      "Contraste de valor de empresa y precio mediante DCF",
+      "Descuento de flujos de caja (DCF)",
+      [
+        "Caso",
+        "EV principal",
+        "EV por DCF",
+        "divisa de valoración principal",
+        "divisa de valoración DCF",
+        "Diferencia"
+      ],
+      "Declarar periodo, fuente y unidad comparable."
+    ],
+    [
       "dcf_valuation",
       "valuation",
       "Descuento de flujos de caja",
@@ -1770,6 +2482,37 @@ export const THESIS_FRAMEWORK = Object.freeze({
         "Precio por acción"
       ],
       "WACC o coste del equity, crecimiento terminal, reinversión y fecha de valoración explícitos."
+    ],
+    [
+      "peer_cash_check",
+      "valuation",
+      "Comprobación del flujo normalizado de comparables",
+      "Descuento de flujos de caja (DCF)",
+      [
+        "Empresa",
+        "EV",
+        "FCF normalizado",
+        "CFO menos CapEx",
+        "EV / FCF norm."
+      ],
+      "Declarar periodo, fuente y unidad comparable."
+    ],
+    [
+      "plan_test",
+      "valuation",
+      "Cumplimiento del plan estratégico de la dirección",
+      "Escenarios Bear, Base y Bull",
+      [
+        "Caso",
+        "Volumen",
+        "Ingreso por unidad",
+        "Ventas",
+        "Margen bruto",
+        "EBIT",
+        "Resultado ajustado",
+        "FCFF"
+      ],
+      "Resolver los requisitos económicos de las metas sin asignar un peso al cuarto caso. Acotar si faltan metas."
     ],
     [
       "scenario_comparison",
@@ -1789,18 +2532,37 @@ export const THESIS_FRAMEWORK = Object.freeze({
       "Bear, Base y Bull; estrés separado cuando corresponda; sin probabilidades inventadas."
     ],
     [
-      "plan_test",
+      "return_bridge",
       "valuation",
-      "Cumplimiento del plan estratégico de la dirección",
-      "Escenarios Bear, Base y Bull",
+      "Retorno y umbral por escenario",
+      "Precios objetivos y CAGR",
       [
         "Caso",
         "Ventas",
         "EBIT",
-        "Ajustado",
-        "FCFF"
+        "FCF norm.",
+        "Múltiplo",
+        "Precio por acción",
+        "CAGR",
+        "Entrada 15 %"
       ],
-      "Resolver los requisitos económicos de las metas sin asignar un peso al cuarto caso. Acotar si faltan metas."
+      "Declarar periodo, fuente y unidad comparable."
+    ],
+    [
+      "path_steps",
+      "valuation",
+      "Trayectoria ilustrativa por fracción de horizonte",
+      "Precios objetivos y CAGR",
+      [
+        "Caso",
+        "Inicio",
+        "Primer tramo",
+        "Segundo tramo",
+        "Tercer tramo",
+        "Cuarto tramo",
+        "Final"
+      ],
+      "Declarar periodo, fuente y unidad comparable."
     ],
     [
       "price_cagr",
@@ -1818,6 +2580,20 @@ export const THESIS_FRAMEWORK = Object.freeze({
         "Retorno total si procede"
       ],
       "Tres escenarios; dividendos, divisa e impuestos tratados explícitamente."
+    ],
+    [
+      "entry_grid",
+      "valuation",
+      "Umbrales de rentabilidad exigida",
+      "Margen de seguridad y precios de entrada",
+      [
+        "Caso",
+        "Umbral inferior",
+        "Umbral intermedio",
+        "Umbral de referencia",
+        "Umbral superior"
+      ],
+      "Declarar periodo, fuente y unidad comparable."
     ],
     [
       "entry_thresholds",
@@ -1838,6 +2614,125 @@ export const THESIS_FRAMEWORK = Object.freeze({
       "Retornos anuales requeridos; comparar precios de la misma fecha y moneda."
     ],
     [
+      "success_cases",
+      "valuation",
+      "Comparación con el alcista y el plan",
+      "Análisis de sensibilidad",
+      [
+        "Escenario",
+        "Ventas al horizonte",
+        "Margen EBIT",
+        "EV sobre FCF",
+        "Precio por acción",
+        "CAGR por fechas"
+      ],
+      "Comparar alcista, plan y éxito extraordinario a la misma fecha, sin asignar probabilidad ni cambiar la entrada central."
+    ],
+    [
+      "success_operations",
+      "valuation",
+      "Trayectoria operativa extraordinaria",
+      "Análisis de sensibilidad",
+      [
+        "Periodo",
+        "Unidades al cierre",
+        "Unidades medias",
+        "Ingreso unitario",
+        "Ventas",
+        "Margen bruto",
+        "Margen EBIT",
+        "FCFF"
+      ],
+      "Identificar el mecanismo que permite superar el alcista y las pruebas observables de capacidad y coste."
+    ],
+    [
+      "success_cash",
+      "valuation",
+      "Puente de EBIT a flujo económico",
+      "Análisis de sensibilidad",
+      [
+        "Partida",
+        "Alcista",
+        "Éxito extraordinario"
+      ],
+      "Conciliar impuestos, amortización, circulante, mantenimiento, remuneración capitalizada y expansión sin duplicarlos."
+    ],
+    [
+      "success_funding",
+      "valuation",
+      "Liquidez, derechos y dilución",
+      "Análisis de sensibilidad",
+      [
+        "Periodo",
+        "Pagos",
+        "Caja tras intereses",
+        "Emisión bruta",
+        "Caja final",
+        "Deuda",
+        "Acciones"
+      ],
+      "Reconciliar caja mínima, obligaciones, coste de emisión y acciones resultantes."
+    ],
+    [
+      "success_stress",
+      "valuation",
+      "Contrapruebas de éxito extraordinario",
+      "Análisis de sensibilidad",
+      [
+        "Supuesto retirado o choque",
+        "Precio por acción o suspensión"
+      ],
+      "Retirar cada mejora, aislar el múltiplo y comprobar la continuidad sin fondos. Indicar qué refutaría el resultado."
+    ],
+    [
+      "plan_refutation",
+      "valuation",
+      "Alternativas operativas frente al plan",
+      "Análisis de sensibilidad",
+      [
+        "Prueba",
+        "Ingresos al año del plan",
+        "Beneficio al año del plan",
+        "FCFF al horizonte",
+        "Financiación",
+        "Títulos emitidos",
+        "Precio por acción"
+      ],
+      "Variar la senda de actividad, el coste y el momento de cumplimiento del plan por separado. Conciliar financiación y dilución."
+    ],
+    [
+      "ronic_test",
+      "valuation",
+      "Límite del retorno incremental y precio",
+      "Análisis de sensibilidad",
+      [
+        "Caso",
+        "Retorno de partida",
+        "Retorno limitado",
+        "Múltiplo limitado",
+        "Precio limitado",
+        "Retorno adverso",
+        "Precio adverso"
+      ],
+      "Mantener las demás variables, limitar el retorno incremental y calcular el nuevo múltiplo y precio."
+    ],
+    [
+      "resilience_cases",
+      "valuation",
+      "Tensiones operativas, financieras y de descuento",
+      "Análisis de sensibilidad",
+      [
+        "Prueba",
+        "Tasa",
+        "Múltiplo central",
+        "Bajista",
+        "Central",
+        "Alcista",
+        "Plan de la dirección"
+      ],
+      "Separar choques operativos y financieros, cuantificar la pérdida de continuidad e indicar el supuesto que se mantiene fijo."
+    ],
+    [
       "sensitivity_grid",
       "valuation",
       "Sensibilidades de valoración",
@@ -1851,23 +2746,21 @@ export const THESIS_FRAMEWORK = Object.freeze({
         "Precio o CAGR resultante",
         "Supuestos fijos"
       ],
-      "Matriz de múltiplo/métrica terminal; WACC/g para DCF y variables operativas o financiación materiales."
+      "Cruzar FCF normalizado y múltiplo por escenario. Mostrar el resultado por acción y los derechos que permanecen fijos."
     ],
     [
-      "plan_refutation",
+      "dcf_grid",
       "valuation",
-      "Alternativas operativas frente al plan",
+      "Matriz de coste de capital y crecimiento perpetuo",
       "Análisis de sensibilidad",
       [
-        "Prueba",
-        "Ventas 2030",
-        "Aj. 2030",
-        "FCFF 2031",
-        "Fondos¹",
-        "Acciones²",
-        "USD"
+        "Caso",
+        "WACC",
+        "Precio con crecimiento bajo",
+        "Precio con crecimiento central",
+        "Precio con crecimiento alto"
       ],
-      "Usar año del compromiso, métrica objetivo y moneda declarada. Probar mejora, persistencia y alternativa de signo opuesto."
+      "Cruzar tasas y crecimiento estable por escenario con flujos explícitos fijos. Exigir WACC superior a g y suspender combinaciones inválidas."
     ],
     [
       "alpha_history",
@@ -1884,11 +2777,24 @@ export const THESIS_FRAMEWORK = Object.freeze({
         "Exceso anualizado",
         "Beta",
         "Alfa Jensen anualizado",
-        "R²",
+        "R",
         "Intervalo de confianza del alfa",
         "Fuente"
       ],
       "Ventana objetivo cinco años, retornos mensuales coincidentes, dividendos y splits; índice principal de mercado y contraste sectorial; mínimo 36 meses para regresión, tasa libre de riesgo compatible; no confundir exceso con alfa."
+    ],
+    [
+      "excess_return",
+      "valuation",
+      "Exceso esperado frente a la referencia",
+      "Fuentes de alfa potencial",
+      [
+        "Caso",
+        "CAGR",
+        "Exceso en pp",
+        "Entrada divisa de valoración"
+      ],
+      "Declarar periodo, fuente y unidad comparable."
     ],
     [
       "alpha_thesis",
@@ -1925,6 +2831,30 @@ export const THESIS_FRAMEWORK = Object.freeze({
       "Todas las magnitudes económicas materiales, sin números huérfanos."
     ],
     [
+      "price_inputs",
+      "calculations",
+      "Comparaciones de precios y límites de cálculo",
+      "Datos de partida y fuentes",
+      [
+        "ID",
+        "Naturaleza, dato y cálculo",
+        "Fuente, periodo y límite"
+      ],
+      "Declarar periodo, fuente y unidad comparable."
+    ],
+    [
+      "management_inputs",
+      "calculations",
+      "Registro de cálculos directivos",
+      "Datos de partida y fuentes",
+      [
+        "ID",
+        "Naturaleza, dato y cálculo",
+        "Fuente, periodo y límite"
+      ],
+      "Declarar periodo, fuente y unidad comparable."
+    ],
+    [
       "formula_registry",
       "calculations",
       "Registro de fórmulas",
@@ -1957,6 +2887,37 @@ export const THESIS_FRAMEWORK = Object.freeze({
       "Cada hipótesis material."
     ],
     [
+      "equity_audit",
+      "calculations",
+      "Conciliación de valor de empresa y capital",
+      "Desarrollo reproducible de los cálculos",
+      [
+        "Caso",
+        "FCF",
+        "EV / FCF",
+        "EV",
+        "Deuda neta",
+        "Acciones",
+        "Precio por acción"
+      ],
+      "Declarar periodo, fuente y unidad comparable."
+    ],
+    [
+      "native_comparison",
+      "calculations",
+      "Contraste del modelo nativo",
+      "Desarrollo reproducible de los cálculos",
+      [
+        "Ruta",
+        "Flujo",
+        "Deuda neta",
+        "Acciones",
+        "Precio por acción",
+        "CAGR 5 años"
+      ],
+      "Declarar periodo, fuente y unidad comparable."
+    ],
+    [
       "calculation_reconciliation",
       "calculations",
       "Conciliación de cálculos y modelo",
@@ -1971,6 +2932,18 @@ export const THESIS_FRAMEWORK = Object.freeze({
         "Estado"
       ],
       "Incluir resultados intermedios y control de todos los outputs."
+    ],
+    [
+      "risk_review",
+      "risks",
+      "Señal, gravedad y efecto sobre la valoración",
+      "Riesgos estructurales y coyunturales",
+      [
+        "Riesgo material",
+        "Probabilidad cualitativa / severidad",
+        "Señal de alerta y efecto sobre la valoración"
+      ],
+      "Declarar periodo, fuente y unidad comparable."
     ],
     [
       "risk_register",
@@ -2020,6 +2993,18 @@ export const THESIS_FRAMEWORK = Object.freeze({
       "Distinguir alerta, revisión e invalidación."
     ],
     [
+      "source_groups",
+      "monitoring",
+      "Fuentes por familia y consulta archivada",
+      "Informes oficiales",
+      [
+        "Grupo",
+        "Documentos principales",
+        "Consulta archivada"
+      ],
+      "Declarar periodo, fuente y unidad comparable."
+    ],
+    [
       "document_index",
       "monitoring",
       "Índice documental y de fuentes",
@@ -2063,11 +3048,1020 @@ export const THESIS_FRAMEWORK = Object.freeze({
       ],
       "Únicamente al final; no reproducir informes anteriores."
     ]
-  ]
+  ],
+  "parts": {
+    "3.6.1": "Actualizaciones regulatorias materiales",
+    "3.9.1": "Competencia y creación de valor",
+    "3.14.1": "Posición en la cadena de valor",
+    "3.15.1": "Límites de comparabilidad",
+    "4.1.1": "Límites de las métricas por unidad",
+    "4.5.1": "Prueba de durabilidad de la ventaja",
+    "5.3.1": "Calidad del resultado y recuperación necesaria",
+    "5.3.2": "Efectos del calendario y normalización",
+    "5.4.1": "Conciliación de flujo equivalente y efectivo",
+    "5.5.1": "Compromisos, arrendamientos y divisas",
+    "5.8.1": "Ejecución financiera por acción y remuneración en acciones",
+    "6.1.1": "Dirección e incentivos",
+    "6.1.2": "Capacidades y pruebas pendientes",
+    "6.3.1": "Resultados en mandatos previos",
+    "6.3.2": "Evidencia adversa de ejecución",
+    "6.4.1": "Conflictos y operaciones vinculadas",
+    "6.4.2": "Exposición económica de los directivos",
+    "6.5.1": "Incentivos y control",
+    "6.5.2": "Contrapesos y sucesión",
+    "6.5.3": "Participación frente a retribución",
+    "6.6.1": "Cronología y evaluación de previsiones",
+    "6.6.2": "Previsión y resultado",
+    "6.6.3": "Revisión del plan estratégico",
+    "6.6.4": "Desviaciones y excepciones",
+    "6.6.5": "Política de ejecución y dictamen",
+    "6.7.1": "Ejecución y asignación",
+    "6.7.2": "Caso de inversión material",
+    "6.7.3": "Evaluación conjunta y diligencia pendiente",
+    "8.1.1": "Precio, captación e inversión",
+    "8.1.2": "Integración y ventaja competitiva",
+    "8.2.1": "Cambios de perímetro",
+    "8.2.2": "Mezcla de productos y precios",
+    "8.2.3": "Mejora regional y evidencia",
+    "8.2.4": "Puente orgánico y adquirido",
+    "8.5.1": "Calendario de reconocimiento",
+    "8.5.2": "Competencia y coste",
+    "8.5.3": "Extraordinarios y acciones",
+    "8.5.4": "Calidad de caja",
+    "8.5.5": "Traducción a escenarios",
+    "8.5.6": "Resultados que cambiarían la decisión",
+    "9.1.1": "Alcance del cierre",
+    "9.1.2": "Ingresos y unidades",
+    "9.1.3": "Gastos exigidos por el plan",
+    "9.1.4": "Del compromiso a la base",
+    "9.1.5": "Inversión, escala y calidad de caja",
+    "9.1.6": "Presupuesto de coste en el año del plan",
+    "9.1.7": "Horizonte de salida",
+    "9.1.8": "Conciliación de objetivos y escenario central",
+    "9.1.9": "Margen requerido y coste por unidad",
+    "9.2.1": "Del resultado ajustado a efectivo",
+    "9.2.2": "Periodo de enlace",
+    "9.2.3": "Criterio contable y proyección",
+    "9.3.1": "Calendario de obligaciones",
+    "9.3.2": "Otros compromisos",
+    "9.3.3": "Capital externo condicionado",
+    "9.3.4": "Coste y dilución",
+    "9.3.5": "Límite de continuidad",
+    "9.4.1": "Divergencia entre negocio y cotización",
+    "9.4.2": "Evolución histórica de múltiplos",
+    "9.4.3": "Justificación económica de la divergencia",
+    "9.4.4": "Referencias de valoración",
+    "9.4.5": "Dictamen sobre el gap",
+    "9.4.6": "Selección del múltiplo terminal",
+    "9.4.7": "Sensibilidad y condiciones de invalidación",
+    "9.5.1": "Derechos, financiación y precio",
+    "9.6.1": "Contraste independiente por activos",
+    "9.10.1": "Éxito extraordinario",
+    "9.10.1.1": "Qué tendría que ocurrir",
+    "9.10.1.2": "Cómo se financia el crecimiento",
+    "9.10.1.3": "Del flujo al precio de salida",
+    "9.10.1.4": "Qué puede hacer fallar el escenario",
+    "9.10.1.5": "Fuentes y reproducción",
+    "9.10.2": "Sensibilidad operativa y alternativas frente al plan directivo",
+    "9.10.3": "Sensibilidad al rendimiento de la reinversión",
+    "9.10.4": "Pruebas de resistencia operativa y financiera",
+    "9.10.5": "Sensibilidad al FCF y al múltiplo de salida",
+    "9.10.6": "Sensibilidad del DCF al WACC y al crecimiento perpetuo",
+    "9.10.7": "Implicaciones para la tesis y condiciones que modificarían la conclusión",
+    "10.1.1": "Cálculos y alcance de comparaciones de precios",
+    "10.1.2": "Cálculos de dirección e incentivos",
+    "11.1.1": "Riesgos materiales y condiciones de revisión",
+    "12.1.1": "Estudios de negocio",
+    "12.1.2": "Fuentes públicas primarias",
+    "12.1.3": "Reproducción de la valoración vigente",
+    "12.1.4": "Reproducción de ediciones anteriores",
+    "12.1.5": "Fuentes y evidencias reproducibles",
+    "12.1.6": "Referencias",
+    "12.2.1": "Evidencia histórica adicional"
+  },
+  "plan": {
+    "1.1": [],
+    "1.2": [
+      "table:summary_metrics"
+    ],
+    "1.3": [
+      "table:scenario_snapshot",
+      "table:summary_cases"
+    ],
+    "1.4": [],
+    "2.1": [
+      "table:business_flows",
+      "chart:business_sankey",
+      "table:sankey_revenue",
+      "table:sankey_commercial",
+      "chart:business_sankey_detail"
+    ],
+    "2.2": [
+      "table:company_milestones"
+    ],
+    "2.3": [
+      "table:products_economics"
+    ],
+    "2.4": [
+      "table:geography_mix",
+      "table:segment_mix",
+      "chart:revenue_mix"
+    ],
+    "2.5": [
+      "table:canvas_evidence",
+      "chart:business_canvas"
+    ],
+    "2.6": [],
+    "2.7": [],
+    "2.8": [],
+    "2.9": [],
+    "2.10": [],
+    "2.11": [],
+    "2.12": [],
+    "2.13": [],
+    "2.14": [],
+    "2.15": [],
+    "3.1": [],
+    "3.2": [],
+    "3.3": [],
+    "3.4": [],
+    "3.5": [],
+    "3.6": [
+      "part:3.6.1",
+      "table:pestel_factors",
+      "chart:pestel"
+    ],
+    "3.7": [
+      "table:market_population",
+      "table:market_crosscheck",
+      "table:market_sizing"
+    ],
+    "3.8": [
+      "table:industry_history"
+    ],
+    "3.9": [
+      "part:3.9.1"
+    ],
+    "3.10": [],
+    "3.11": [],
+    "3.12": [],
+    "3.13": [
+      "table:porter_forces",
+      "chart:porter"
+    ],
+    "3.14": [
+      "table:market_access",
+      "part:3.14.1",
+      "table:value_chain",
+      "table:peer_comparison"
+    ],
+    "3.15": [
+      "table:market_sample",
+      "part:3.15.1",
+      "table:market_share",
+      "chart:competitive_position"
+    ],
+    "4.1": [
+      "table:unit_compare",
+      "part:4.1.1",
+      "table:commercial_kpis"
+    ],
+    "4.2": [
+      "table:productive_capacity"
+    ],
+    "4.3": [
+      "table:innovation_investment"
+    ],
+    "4.4": [
+      "table:human_capital"
+    ],
+    "4.5": [
+      "part:4.5.1",
+      "table:moat_evidence",
+      "chart:moat_map"
+    ],
+    "4.6": [
+      "table:pricing_power"
+    ],
+    "4.7": [
+      "table:vrio_resources",
+      "chart:vrio"
+    ],
+    "5.1": [
+      "table:income_bridge",
+      "chart:income_sankey",
+      "table:income_compare",
+      "chart:income_sankey_annual",
+      "table:expenses_nature",
+      "table:payroll_function",
+      "chart:income_sankey_nature",
+      "table:cost_drivers",
+      "chart:income_sankey_nonop"
+    ],
+    "5.2": [
+      "table:income_history",
+      "chart:revenue_growth"
+    ],
+    "5.3": [
+      "part:5.3.1",
+      "chart:margin_history",
+      "table:gross_bridge",
+      "part:5.3.2",
+      "table:gross_evidence",
+      "chart:margin_bridge",
+      "table:margin_cost_history",
+      "chart:profit_margins"
+    ],
+    "5.4": [
+      "table:cash_compare",
+      "table:cash_flow_history",
+      "chart:cash_conversion",
+      "part:5.4.1",
+      "table:equivalent_cash"
+    ],
+    "5.5": [
+      "part:5.5.1",
+      "table:balance_history",
+      "table:debt_schedule",
+      "chart:leverage"
+    ],
+    "5.6": [
+      "table:capital_adjustment",
+      "table:roic_history",
+      "chart:roic_reinvestment"
+    ],
+    "5.7": [
+      "table:working_capital"
+    ],
+    "5.8": [
+      "part:5.8.1",
+      "table:cash_per_share",
+      "table:per_share_history",
+      "chart:dilution",
+      "chart:per_share"
+    ],
+    "5.9": [
+      "table:accounting_flags"
+    ],
+    "6.1": [
+      "table:board_composition",
+      "part:6.1.1",
+      "part:6.1.2",
+      "table:management_evidence",
+      "table:management_individual"
+    ],
+    "6.2": [
+      "table:management_peers"
+    ],
+    "6.3": [
+      "part:6.3.1",
+      "table:prior_mandates",
+      "part:6.3.2",
+      "table:executive_track_record"
+    ],
+    "6.4": [
+      "part:6.4.1",
+      "part:6.4.2",
+      "table:pay_exposure",
+      "table:executive_pay"
+    ],
+    "6.5": [
+      "part:6.5.1",
+      "part:6.5.2",
+      "table:ownership_governance",
+      "part:6.5.3",
+      "table:stake_pay"
+    ],
+    "6.6": [
+      "table:guidance_timeline",
+      "part:6.6.1",
+      "table:guidance_midpoints",
+      "table:guidance_record",
+      "chart:guidance_actual",
+      "part:6.6.2",
+      "part:6.6.3",
+      "part:6.6.4",
+      "table:credibility_sales",
+      "table:credibility_profit",
+      "part:6.6.5",
+      "table:direction_verdict"
+    ],
+    "6.7": [
+      "part:6.7.1",
+      "part:6.7.2",
+      "part:6.7.3",
+      "table:acquisition_returns",
+      "table:capital_allocation",
+      "chart:capital_allocation"
+    ],
+    "7.1": [],
+    "7.2": [],
+    "7.3": [],
+    "7.4": [],
+    "7.5": [
+      "table:swot_evidence",
+      "chart:swot"
+    ],
+    "7.6": [
+      "table:came_actions",
+      "chart:came"
+    ],
+    "7.7": [],
+    "7.8": [
+      "table:strategic_execution"
+    ],
+    "8.1": [
+      "part:8.1.1",
+      "part:8.1.2",
+      "table:driver_tests",
+      "table:growth_drivers"
+    ],
+    "8.2": [
+      "part:8.2.1",
+      "part:8.2.2",
+      "part:8.2.3",
+      "part:8.2.4",
+      "table:growth_bridge"
+    ],
+    "8.3": [],
+    "8.4": [
+      "table:optionality"
+    ],
+    "8.5": [
+      "part:8.5.1",
+      "part:8.5.2",
+      "part:8.5.3",
+      "part:8.5.4",
+      "part:8.5.5",
+      "part:8.5.6",
+      "table:operating_kpi_watch",
+      "chart:operating_kpis"
+    ],
+    "9.1": [
+      "part:9.1.1",
+      "part:9.1.2",
+      "part:9.1.3",
+      "part:9.1.4",
+      "part:9.1.5",
+      "part:9.1.6",
+      "part:9.1.7",
+      "part:9.1.8",
+      "table:goal_landing",
+      "part:9.1.9",
+      "table:cost_path",
+      "table:guide_link",
+      "table:valuation_inputs",
+      "table:direction_effect",
+      "chart:direction_path"
+    ],
+    "9.2": [
+      "table:operating_path",
+      "table:margin_drivers",
+      "part:9.2.1",
+      "part:9.2.2",
+      "part:9.2.3",
+      "table:earnings_bridge",
+      "table:investment_bridge",
+      "table:projected_income",
+      "table:projected_cash_balance",
+      "chart:scenario_fundamentals",
+      "chart:scenario_margin",
+      "chart:scenario_fcff"
+    ],
+    "9.3": [
+      "part:9.3.1",
+      "part:9.3.2",
+      "part:9.3.3",
+      "part:9.3.4",
+      "part:9.3.5",
+      "table:funding_path",
+      "table:funding_caps",
+      "table:financing_projection",
+      "table:first_shortfall"
+    ],
+    "9.4": [
+      "part:9.4.1",
+      "chart:sales_price_indexed",
+      "chart:operating_scale",
+      "part:9.4.2",
+      "chart:sales_multiple_overlay",
+      "chart:operating_market",
+      "chart:sales_cash_ltm",
+      "part:9.4.3",
+      "chart:operating_conversion",
+      "chart:cash_multiple_ltm",
+      "chart:cash_price_divergence",
+      "part:9.4.4",
+      "table:sales_market_history",
+      "table:multiple_distribution",
+      "table:multiples_history",
+      "chart:historical_multiples",
+      "table:operating_kpis",
+      "table:operating_ltm",
+      "table:cash_market_history",
+      "table:peer_context",
+      "part:9.4.5",
+      "table:market_verdict",
+      "part:9.4.6",
+      "table:terminal_evidence",
+      "table:terminal_path",
+      "table:cash_choice",
+      "part:9.4.7",
+      "table:cash_exit_sensitivity",
+      "table:cash_trace",
+      "table:cash_ev"
+    ],
+    "9.5": [
+      "table:price_claims",
+      "part:9.5.1",
+      "table:dilution_alternative",
+      "table:rights_cover",
+      "table:value_bridge",
+      "table:revision_comparison",
+      "table:multiple_valuation",
+      "table:sales_crosscheck",
+      "table:official_exit",
+      "table:price_reconciliation"
+    ],
+    "9.6": [
+      "part:9.6.1",
+      "table:dcf_path",
+      "table:dcf_check",
+      "table:dcf_valuation",
+      "table:peer_cash_check"
+    ],
+    "9.7": [
+      "table:plan_test",
+      "table:scenario_comparison"
+    ],
+    "9.8": [
+      "table:return_bridge",
+      "table:path_steps",
+      "chart:scenario_targets",
+      "chart:scenario_total_return",
+      "table:price_cagr",
+      "chart:scenario_paths"
+    ],
+    "9.9": [
+      "table:entry_grid",
+      "chart:entry_price",
+      "table:entry_thresholds"
+    ],
+    "9.10": [
+      "part:9.10.1",
+      "table:success_cases",
+      "part:9.10.1.1",
+      "table:success_operations",
+      "part:9.10.1.2",
+      "table:success_cash",
+      "table:success_funding",
+      "part:9.10.1.3",
+      "part:9.10.1.4",
+      "table:success_stress",
+      "part:9.10.1.5",
+      "part:9.10.2",
+      "table:plan_refutation",
+      "part:9.10.3",
+      "table:ronic_test",
+      "chart:reinvestment_sensitivity",
+      "part:9.10.4",
+      "table:resilience_cases",
+      "part:9.10.5",
+      "table:sensitivity_grid",
+      "chart:valuation_sensitivity",
+      "part:9.10.6",
+      "table:dcf_grid",
+      "part:9.10.7"
+    ],
+    "9.11": [
+      "table:alpha_history",
+      "chart:relative_total_return",
+      "chart:rolling_alpha_beta"
+    ],
+    "9.12": [
+      "table:excess_return",
+      "table:alpha_thesis"
+    ],
+    "10.1": [
+      "table:input_registry",
+      "part:10.1.1",
+      "table:price_inputs",
+      "part:10.1.2",
+      "table:management_inputs"
+    ],
+    "10.2": [
+      "table:formula_registry"
+    ],
+    "10.3": [
+      "table:assumption_register"
+    ],
+    "10.4": [
+      "table:equity_audit",
+      "table:native_comparison",
+      "table:calculation_reconciliation"
+    ],
+    "11.1": [
+      "part:11.1.1",
+      "table:risk_review",
+      "table:risk_register"
+    ],
+    "11.2": [
+      "table:contrarian_case"
+    ],
+    "11.3": [],
+    "11.4": [
+      "table:invalidation_rules"
+    ],
+    "12.1": [
+      "part:12.1.1",
+      "part:12.1.2",
+      "part:12.1.3",
+      "part:12.1.4",
+      "part:12.1.5",
+      "table:source_groups",
+      "part:12.1.6",
+      "table:document_index"
+    ],
+    "12.2": [
+      "part:12.2.1"
+    ],
+    "12.3": [],
+    "12.4": [],
+    "12.5": [
+      "table:event_calendar"
+    ],
+    "13.1": [],
+    "13.2": [],
+    "13.3": [],
+    "13.4": [
+      "table:revision_history"
+    ]
+  },
+  "series": {
+    "business_sankey": [
+      "Clientes",
+      "Producto o servicio",
+      "Canal de monetización",
+      "Ingresos"
+    ],
+    "business_sankey_detail": [
+      "Origen comercial",
+      "Geografía",
+      "Mezcla y cobertura"
+    ],
+    "revenue_mix": [
+      "Ventas por segmento",
+      "Peso por geografía"
+    ],
+    "business_canvas": [
+      "Socios",
+      "Actividades",
+      "Recursos",
+      "Valor",
+      "Relaciones",
+      "Canales",
+      "Clientes",
+      "Costes",
+      "Ingresos"
+    ],
+    "pestel": [
+      "Política",
+      "Economía",
+      "Sociedad",
+      "Tecnología",
+      "Medio ambiente",
+      "Marco legal"
+    ],
+    "porter": [
+      "Rivalidad",
+      "Poder de clientes",
+      "Poder de proveedores",
+      "Sustitutos",
+      "Entrantes"
+    ],
+    "competitive_position": [
+      "Emisor",
+      "Pares de mercado",
+      "Cuota o posición"
+    ],
+    "moat_map": [
+      "Mecanismo",
+      "Duración",
+      "Comparables",
+      "Erosión"
+    ],
+    "vrio": [
+      "Valor",
+      "Rareza",
+      "Imitabilidad",
+      "Organización"
+    ],
+    "income_sankey": [
+      "Ingresos por origen",
+      "Coste de ventas",
+      "Bruto",
+      "Gastos por función",
+      "EBIT",
+      "Resultado"
+    ],
+    "income_sankey_annual": [
+      "Ingresos",
+      "Costes",
+      "Gastos",
+      "Resultado operativo",
+      "Resultado neto anual"
+    ],
+    "income_sankey_nature": [
+      "Remuneración",
+      "Marketing",
+      "Otros gastos",
+      "Periodo anual e intermedio"
+    ],
+    "income_sankey_nonop": [
+      "EBIT",
+      "Resultado financiero",
+      "Impuestos",
+      "Resultado neto"
+    ],
+    "revenue_growth": [
+      "Ventas anuales",
+      "Variación anual",
+      "Ventas intermedias",
+      "Variación interanual"
+    ],
+    "margin_history": [
+      "Márgenes históricos comparables",
+      "Cambio de régimen"
+    ],
+    "margin_bridge": [
+      "Bruto",
+      "Costes comerciales",
+      "Prestación",
+      "Tecnología",
+      "Administración",
+      "EBIT"
+    ],
+    "profit_margins": [
+      "Bruto",
+      "EBITDA",
+      "EBIT",
+      "Neto",
+      "Márgenes sobre ventas"
+    ],
+    "cash_conversion": [
+      "CFO",
+      "CapEx",
+      "FCF de caja",
+      "FCF normalizado"
+    ],
+    "leverage": [
+      "Caja",
+      "Deuda",
+      "Deuda neta",
+      "Deuda neta sobre EBITDA",
+      "Vencimientos"
+    ],
+    "roic_reinvestment": [
+      "ROIC",
+      "Reinversión",
+      "Tasa de reinversión"
+    ],
+    "dilution": [
+      "Acciones medias",
+      "Acciones al cierre",
+      "SBC",
+      "Recompras"
+    ],
+    "per_share": [
+      "BPA",
+      "FCF por acción"
+    ],
+    "guidance_actual": [
+      "Objetivo",
+      "Resultado realizado",
+      "Periodo"
+    ],
+    "capital_allocation": [
+      "Inversión",
+      "Adquisiciones",
+      "Retornos al accionista",
+      "Variación de caja"
+    ],
+    "swot": [
+      "Debilidades",
+      "Amenazas",
+      "Fortalezas",
+      "Oportunidades"
+    ],
+    "came": [
+      "Corregir",
+      "Afrontar",
+      "Mantener",
+      "Explotar"
+    ],
+    "operating_kpis": [
+      "Unidades activas",
+      "Ingreso por unidad",
+      "Trayectoria reciente"
+    ],
+    "direction_path": [
+      "Contrafactual",
+      "Cambios sucesivos",
+      "Base",
+      "Plan"
+    ],
+    "scenario_fundamentals": [
+      "Ventas por periodo y escenario"
+    ],
+    "scenario_margin": [
+      "Margen EBIT por periodo y escenario"
+    ],
+    "scenario_fcff": [
+      "FCFF por periodo y escenario"
+    ],
+    "sales_price_indexed": [
+      "Ventas LTM indexadas",
+      "Cotización comparable indexada"
+    ],
+    "operating_scale": [
+      "Volumen",
+      "Ventas",
+      "Cotización indexada"
+    ],
+    "sales_multiple_overlay": [
+      "Ventas LTM",
+      "Precio sobre ventas",
+      "EV sobre ventas"
+    ],
+    "operating_market": [
+      "EV sobre ventas",
+      "EV sobre bruto",
+      "Capitalización"
+    ],
+    "sales_cash_ltm": [
+      "Ventas LTM",
+      "EV sobre FCF normalizado"
+    ],
+    "operating_conversion": [
+      "Bruto",
+      "EBIT",
+      "FCF normalizado",
+      "FCFF económico"
+    ],
+    "cash_multiple_ltm": [
+      "FCF normalizado",
+      "FCF de caja",
+      "Múltiplos respectivos"
+    ],
+    "cash_price_divergence": [
+      "Ventas",
+      "Flujo normalizado",
+      "Cotización con base común"
+    ],
+    "historical_multiples": [
+      "Múltiplos válidos",
+      "Referencia histórica",
+      "Pares"
+    ],
+    "scenario_targets": [
+      "Referencia",
+      "Precio objetivo",
+      "CAGR por escenario"
+    ],
+    "scenario_total_return": [
+      "Variación acumulada por escenario"
+    ],
+    "scenario_paths": [
+      "Referencia",
+      "Tramos del horizonte",
+      "Precio final por escenario"
+    ],
+    "entry_price": [
+      "Referencia",
+      "Entradas por escenario y rentabilidad exigida"
+    ],
+    "reinvestment_sensitivity": [
+      "Retorno histórico",
+      "Retorno limitado",
+      "Retorno central",
+      "Precio por acción"
+    ],
+    "valuation_sensitivity": [
+      "Choque inferior",
+      "Punto central",
+      "Choque superior",
+      "Precio por escenario"
+    ],
+    "relative_total_return": [
+      "Retorno total del emisor",
+      "Índice de mercado",
+      "Referencia sectorial"
+    ],
+    "rolling_alpha_beta": [
+      "Alfa móvil",
+      "Beta móvil",
+      "Ventana y referencia"
+    ]
+  },
+  "calculations": {
+    "1.2": [
+      "LTM = último ejercicio + acumulado − acumulado comparable",
+      "EBITDA, flujo de caja, deuda neta, capitalización y EV"
+    ],
+    "1.3": [
+      "Precio a salida, CAGR por fechas y umbral de entrada"
+    ],
+    "2.1": [
+      "Peso = importe / ventas",
+      "Crecimiento interanual sobre base comparable"
+    ],
+    "2.4": [
+      "Cierre parcial por diferencia",
+      "Conciliación de ingresos residuales"
+    ],
+    "3.7": [
+      "Población × penetración × gasto",
+      "TAM, SAM y SOM sin sumar cohortes solapadas"
+    ],
+    "3.15": [
+      "Cuota de muestra y límites de extrapolación"
+    ],
+    "4.1": [
+      "Retención, coste de adquisición e ingreso por unidad compatible"
+    ],
+    "5.1": [
+      "Peso sobre ventas y gastos",
+      "Remuneración, costes residuales y puente firmado de EBIT a neto"
+    ],
+    "5.2": [
+      "EBITDA operativo, estacionalidad y LTM"
+    ],
+    "5.3": [
+      "Efectos temporales, mezcla y margen normalizado"
+    ],
+    "5.4": [
+      "CFO − inversión total",
+      "FCF equivalente, normalizado y económico"
+    ],
+    "5.6": [
+      "NOPAT / capital medio",
+      "Reinversión y retorno incremental con y sin obligaciones"
+    ],
+    "5.7": [
+      "Circulante operativo y variación"
+    ],
+    "5.8": [
+      "FCF por acción antes y después de SBC"
+    ],
+    "6.5": [
+      "Valor económico / remuneración y diferencia frente a voto"
+    ],
+    "6.6": [
+      "Desviación frente a mínimo, centro y máximo por objetivo"
+    ],
+    "6.7": [
+      "Crecimiento orgánico neto de adquisiciones",
+      "Fuentes y usos, flujo de inversión y financiación"
+    ],
+    "8.2": [
+      "Atribución por precio, volumen, adquisición y perímetro"
+    ],
+    "9.1": [
+      "Margen exigido por el plan",
+      "Efecto de cambios de coste y capacidad"
+    ],
+    "9.2": [
+      "Volumen medio × ingreso unitario × periodos",
+      "Conciliación a NOPAT y FCFF"
+    ],
+    "9.3": [
+      "Saldo antes y después de pagos, comisiones y dilución"
+    ],
+    "9.4.1": [
+      "Ventas LTM y cambio indexado con fecha común"
+    ],
+    "9.4.3": [
+      "Descomposición de la divergencia entre precio y negocio"
+    ],
+    "9.4.4": [
+      "EV, múltiplos, distribución y elegibilidad"
+    ],
+    "9.4.5": [
+      "Conciliación de múltiplos financieros y económicos"
+    ],
+    "9.4.6": [
+      "FCFF = NOPAT × (1 − g / retorno incremental)",
+      "Transición descontada y EV / FCF"
+    ],
+    "9.4.7": [
+      "Recalcular bajo referencias alternativas y suspender múltiplos sin denominador válido"
+    ],
+    "9.5": [
+      "Financiación neta, ejercicio de derechos, conversión y precio por acción",
+      "Atribución secuencial de cambios de valor"
+    ],
+    "9.6": [
+      "Valor de continuidad = FCFF siguiente / (WACC − g)",
+      "Descuento a fecha común y conciliación con el valor por múltiplos"
+    ],
+    "9.8": [
+      "CAGR = (precio final / referencia) elevado al inverso del plazo en años, menos uno"
+    ],
+    "9.9": [
+      "Entrada = precio final / (1 + retorno exigido) elevado al plazo"
+    ],
+    "9.10.1.3": [
+      "Precio extraordinario tras deuda y dilución",
+      "CAGR por días reales, con las fechas del caso central"
+    ],
+    "9.10.2": [
+      "Aislar el efecto de volumen, coste y plazo frente al plan"
+    ],
+    "9.10.3": [
+      "Retorno limitado → reinversión → FCFF → múltiplo → precio"
+    ],
+    "9.10.4": [
+      "Choques operativos y de financiación, ruptura de liquidez"
+    ],
+    "9.10.5": [
+      "Precio de cada combinación de FCF y múltiplo tras el puente al accionista"
+    ],
+    "9.10.6": [
+      "DCF por combinación admisible de WACC y g"
+    ],
+    "9.10.7": [
+      "Separar efecto operativo y financiero, identificar umbral de revisión y suspensión"
+    ],
+    "9.11": [
+      "Alfa anualizado, beta, rentabilidad total y ventanas comunes"
+    ],
+    "9.12": [
+      "CAGR diferencial frente al índice"
+    ],
+    "10.1": [
+      "Registro de cálculos auxiliares de precios, comparables, retribución y propiedad"
+    ],
+    "10.2": [
+      "Identidades del motor, definiciones de flujo, derechos, precio y CAGR"
+    ],
+    "10.4": [
+      "Conciliar motor, hoja, web, PDF y ficha antes del redondeo"
+    ],
+    "11.4": [
+      "Umbral de invalidación y acción procedente"
+    ],
+    "13.1": [
+      "Evaluar evidencia, retorno y riesgo frente al umbral de decisión"
+    ]
+  },
+  "notes": {
+    "9.4.1": "Fechar el primer dato común y medir la diferencia de crecimiento.",
+    "9.4.2": "Contrastar múltiplos de ventas, beneficio y caja con el mismo calendario.",
+    "9.4.3": "Separar demanda, coste, capital y efecto del denominador.",
+    "9.4.4": "Comparar historia, observación actual y pares con perímetros homogéneos.",
+    "9.4.5": "Clasificar la divergencia y explicar su efecto sobre la valoración.",
+    "9.4.6": "Justificar la tasa, madurez, retorno y duración de la ventaja. Elegir el múltiplo desde el flujo.",
+    "9.4.7": "Identificar qué invalidaría la elección y conservar la conciliación de fuentes.",
+    "9.10.1": "Separar la vía de éxito del alcista y del plan. No ponderar en el caso central.",
+    "9.10.1.1": "Demostrar escala, capacidad y coste con evidencia favorable y adversa.",
+    "9.10.1.2": "Proyectar inversiones, obligaciones y dilución antes del precio.",
+    "9.10.1.3": "Conciliar valor del negocio y valor por acción. Comparar por fechas reales.",
+    "9.10.1.4": "Retirar cada mejora y probar continuidad sin financiación adicional.",
+    "9.10.1.5": "Referenciar el cálculo, sus celdas, las fuentes y las condiciones de reapertura.",
+    "9.10.2": "Contrastar el plan vigente con alternativas de ejecución sin imponer un descuento genérico.",
+    "9.10.3": "Aislar el efecto de la productividad del capital sobre el precio.",
+    "9.10.4": "Medir el primer déficit y el efecto por acción de cada tensión.",
+    "9.10.5": "Distinguir la contribución del flujo de la del múltiplo.",
+    "9.10.6": "Mantener fijos los flujos explícitos y excluir los pares incompatibles.",
+    "9.10.7": "Identificar la variable decisiva, su umbral, evidencia de refutación y acción de seguimiento."
+  },
+  "checks": {
+    "9.4.1": [
+      "Ventas LTM, cotización y múltiplos: lectura conjunta",
+      "¿Cuánta caja respalda la cotización?",
+      "Divergencia entre clientes, caja y precio"
+    ],
+    "9.4.3": [
+      "Qué explica la divergencia"
+    ],
+    "9.4.6": [
+      "G03 · Elección del múltiplo",
+      "Evidencia para el múltiplo",
+      "Tasa y madurez",
+      "Rentabilidad y transición",
+      "Duración"
+    ],
+    "9.4.7": [
+      "G04 · Qué invalidaría la elección"
+    ],
+    "9.10.7": [
+      "Qué haría cambiar la conclusión"
+    ]
+  }
 });
 export const THESIS_SECTIONS=THESIS_FRAMEWORK.sections;
 // The previous catalogue used identical chapter/subheading layout. Preserve reading historical reports without granting current compliance.
-const hasMigratedLayout=full=>["2026-12-08.3","2026-12-11.1","2026-12-13.2",THESIS_FRAMEWORK.version].includes(full?.framework_version);
+const hasMigratedLayout=full=>["2026-12-08.3","2026-12-11.1","2026-12-13.2","2026-12-14.2",THESIS_FRAMEWORK.version].includes(full?.framework_version);
 // Public metadata only. Authorization is enforced by Drive on each file.
 export const THESIS_DOWNLOADS = Object.freeze({
  "6268":{"pdf":{"id":"1OOigM_9SPJx34dgokwiJE_n1wuw-pPph","sha256":"887a75f49d205fd25f48f69c4b3a7c41944f15d867a60f5da1291829fc741f6c","bytes":17997}},
@@ -2081,7 +4075,7 @@ export const THESIS_DOWNLOADS = Object.freeze({
  "CMS":{"pdf":{"id":"1mMLZvpyfGv9lebcAiR2ivZbQu1if0stB","sha256":"ce2ff611741b76a2c46d60817a218ff4eea85073df6537a03d9bf35fa0996866","bytes":12774}},
  "DTE":{"pdf":{"id":"1CMPaOMHoLXAEA7wiKnRvlWzdxEAOJ9rD","sha256":"3e79b7985c682214b15e8277737893325726742113c75dd4238ab71ea01e4e7f","bytes":13700}},
  "FE":{"pdf":{"id":"1o2F86Ya-Z9Xjn315RsEoxg7OSEzkF3hx","sha256":"7d04d50f1129b0177d7e5e9b6a50a0b81cc9ce8a6c3ec97614217a3615ff1942","bytes":8907}},
- "HIMS":{"pdf":{"id":"1RjM1TwiCTXE6njgwOwPTZZ6aYHzubhl6","sha256":"da0976e54a97a4cfe5b1dfd694295499495945a5824ad57530fea6b442b5ee8f","bytes":6175007},"sheets":{"id":"1jhxCds131RbBOhL0fM9FDNhcSRM0vtCL1mlo4t6ntLQ","gid":226671723,"mime":"application/vnd.google-apps.spreadsheet"}},
+ "HIMS":{"pdf":{"id":"1RjM1TwiCTXE6njgwOwPTZZ6aYHzubhl6","sha256":"9261cd80cc2b1f9da5d6a888f779e56740e4dc46426ad181aa7407f2d4d5e3d6","bytes":6357795},"sheets":{"id":"1jhxCds131RbBOhL0fM9FDNhcSRM0vtCL1mlo4t6ntLQ","gid":226671723,"mime":"application/vnd.google-apps.spreadsheet"}},
  "META":{"xlsx":{"id":"1iOVZ7Y08lG0VtiQhKUWKZwDBI35OnQmc","sha256":"4daba6ba9b73c29fd0416134a850ee1600a5574c00d7b985abebfdd424bb6575","bytes":192477},"pdf":{"id":"1A9x69-1QHsOV4Aj8e2bUbMHuPmQgCKDd","sha256":"455c47a43761d8d6d04b0b2d565ee65d1b01d829ac4662f0bc2f0a1c8f6076a0","bytes":3079420}},
  "MOG.A":{"pdf":{"id":"19bFDzPjK7027gSFIuxLB-SEHTYeiPkqL","sha256":"eef2c41015d862a35e5f69239c05f2ba4053fd864db6019848538aad7585288e","bytes":5409}},
  "MP":{"pdf":{"id":"1T3ppAB64iAbHcZnI7gXC8EH70ttJQ-JI","sha256":"e1efaf52b8ae38f696e10f3ea75fc9f4b425dfac53cd54e323f8676e25994360","bytes":5726}},
@@ -2445,31 +4439,72 @@ export function renderHimsExtraordinary(inReport=false){
 }
 // Editorial subpoint of 9.10. The approved editions keep their original exhibit catalogue.
 function extraordinaryFramework(){
- return '<ul class="framework-deliverables"><li id="epigrafe-9-10-1" data-method-subpoint="9.10.1. Éxito extraordinario">'+
-  '<strong>9.10.1. Éxito extraordinario</strong>'+
-  '<small>¿Qué tendría que conseguir la empresa para superar el escenario alcista? Identifica una mejora medible, la evidencia a favor y en contra, el plazo y la señal que descartaría el caso. Compárala con el plan de la directiva.</small>'+
+ return '<small>¿Qué tendría que conseguir la empresa para superar el escenario alcista? Identifica una mejora medible, la evidencia a favor y en contra, el plazo y la señal que descartaría el caso. Compárala con el plan de la directiva.</small>'+
   '<small><b>Del negocio a la acción.</b> Recalcula ventas, márgenes, reinversión, caja, financiación, deuda y acciones diluidas. Justifica el múltiplo y aísla su efecto. Calcula el precio y el CAGR con las mismas fechas y moneda que el resto. Mantén esta sensibilidad fuera de la valoración central y del precio de entrada.</small>'+
   '<small><b>Cuándo mostrar una cifra.</b> En toda tesis nueva o revisada, completa este epígrafe antes de 9.11 en la web y el PDF. Integra el cálculo en el resumen y las fórmulas de la hoja oficial. Enlaza la tabla al epígrafe de la empresa. <a href="#method-g03-07" data-method-relation="create">G03.07</a> construye el caso, <a href="#method-g04-04" data-method-relation="complete">G04.04</a> intenta refutarlo y <a href="#method-g05-03" data-method-relation="review">G05.03</a> coteja la hoja, la web, el PDF y la tabla. Si falta evidencia, financiación o validación, indica el motivo y qué dato permitiría resolverlo.</small>'+
-  '<small><a href="./reports/HIMS/index.html#sub-9-10-1">Ver el epígrafe en la tesis de HIMS</a> · <a href="./reports/HIMS/index.html#sub-9-8">Objetivos</a> · <a href="./reports/HIMS/index.html#table-sensitivity_grid">Sensibilidades</a></small>'+
-  '</li></ul>';
+  '<small><a href="./reports/HIMS/index.html#sub-9-10-1">Ver el epígrafe en la tesis de HIMS</a> · <a href="./reports/HIMS/index.html#sub-9-8">Objetivos</a> · <a href="./reports/HIMS/index.html#table-sensitivity_grid">Sensibilidades</a></small>';
+}
+// The contract records the interleaved order of headings, tables and figures.
+const mcRows=new Map(["table","chart"].flatMap(kind=>THESIS_FRAMEWORK[kind+"s"].map(row=>[kind+":"+row[0],row])));
+function orderedChildren(number){
+ const links=new Map([[number,[]]]);
+ let parent=number;
+ for(const key of THESIS_FRAMEWORK.plan[number]){
+  if(key.startsWith("part:")){
+   parent=key.slice(5);
+   links.get(parent.slice(0,parent.lastIndexOf("."))).push(key);
+   links.set(parent,[]);
+  }else links.get(parent).push(key);
+ }
+ return links;
+}
+function frameworkItems(number){
+ const f=THESIS_FRAMEWORK, tree=orderedChildren(number);
+ function list(parent){
+  const entries=tree.get(parent).map(key=>{
+   if(key.startsWith("part:")){
+    const id=key.slice(5),name=id+". "+f.parts[id];
+    const flag=id.startsWith("9.4.")?" data-market94-epigraph":"";
+    return '<li id="epigrafe-'+id.replaceAll(".","-")+'" data-method-subpoint="'+h(name)+'" data-framework-part="'+id+'"'+flag+'><strong>'+h(name)+'</strong>'+
+     (f.notes[id]?'<small>'+h(f.notes[id])+'</small>':"")+
+     (id==="9.10.1"?extraordinaryFramework():"")+list(id)+'</li>';
+   }
+   const [id,,title,,spec,scope]=mcRows.get(key);
+   const table=key.startsWith("table:");
+   const fields=table?'Columnas · '+h(spec.join(" · ")):'Formato · '+h(spec)+'<br>Series o dimensiones · '+h(f.series[id].join(" · "));
+   return '<li data-framework-'+(table?"table":"chart")+'="'+h(id)+'"><strong>'+(table?"Tabla · ":"Gráfica · ")+h(title)+'</strong><small>'+fields+'</small><small>'+h(scope)+'</small></li>';
+  }).join("");
+  const calcs=f.calculations[parent];
+  const checks=(f.checks[parent]??[]).map((text,i)=>'<a href="./reports/HIMS/index.html#analysis-'+parent.replaceAll(".","-")+'-'+(i+1)+'">'+h(text)+'</a>');
+  return (checks.length?'<small class="mc-calc"><b>Análisis · ejemplo en HIMS</b> · '+checks.join(' · ')+'</small>':"")+(calcs?'<small class="mc-calc" data-framework-calculation="'+parent+'"><b>Cálculos y contrastes</b> · '+h(calcs.join(" · "))+'</small>':"")+
+   (entries?'<ul class="framework-deliverables">'+entries+'</ul>':"");
+ }
+ return list(number);
+}
+function outlineItems(number,content,includeExhibits=true){
+ const f=THESIS_FRAMEWORK;
+ return f.plan[number].map(key=>{
+  if(key.startsWith("part:")){
+   const id=key.slice(5),level=id.split(".").length+1;
+   return '<h'+level+' id="sub-'+id.replaceAll(".","-")+'" data-mc-part="'+id+'"'+(id.startsWith("9.4.")?" data-midas94-heading":"")+'>'+id+'. '+h(f.parts[id])+'</h'+level+'>'+content(id);
+  }
+  if(!includeExhibits)return "";
+  const row=mcRows.get(key);
+  return '<p class="thesis-planned" data-planned-slot="'+h(key)+'">'+(key.startsWith("table:")?"Tabla · ":"Gráfica · ")+h(row[2])+'</p>';
+ }).join("");
 }
 export function renderThesisFramework(){
  const f=THESIS_FRAMEWORK;
- const list=(kind,s,sub)=>f[kind].filter(row=>row[1]===s&&row[3]===sub).map(row=>{
-  const [id,,title,,spec,scope]=row;
-  const table=kind==="tables";
-  return '<li data-framework-'+(table?'table':'chart')+'="'+h(id)+'"><strong>'+ (table?'Tabla · ':'Gráfica · ')+h(title)+'</strong><small>'+(table?'Columnas mínimas: '+h(spec.join(' · ')):'Formato: '+h(spec))+'</small><small>'+h(scope)+'</small></li>';
- }).join("");
- return valuationGuide()+'<section class="midas-method-section" id="method-thesis-framework" aria-labelledby="method-framework-heading"><div class="midas-method-intro"><span class="kicker">ESTRUCTURA OBLIGATORIA · '+h(f.version)+'</span><h2 id="method-framework-heading">Marco común de las tesis</h2><p>'+f.sections.length+' capítulos · '+Object.values(f.subsections).flat().length+' subepígrafes · '+f.tables.length+' tablas · '+f.charts.length+' gráficas y herramientas visuales. Catálogo mínimo; se admiten tablas y gráficas adicionales cuando la empresa lo requiera. Los cambios al mínimo necesitan autorización expresa del propietario.</p></div>'+
+ return valuationGuide()+'<section class="midas-method-section" id="method-thesis-framework" aria-labelledby="method-framework-heading"><div class="midas-method-intro"><span class="kicker">ESTRUCTURA OBLIGATORIA · '+h(f.version)+'</span><h2 id="method-framework-heading">Marco común de las tesis</h2><p>'+f.sections.length+' capítulos · '+Object.values(f.subsections).flat().length+' epígrafes · '+Object.keys(f.parts).length+' subepígrafes · '+f.tables.length+' tablas · '+f.charts.length+' gráficas y herramientas visuales. Cada posición se conserva en la web y el PDF. Cuando un análisis no aplica se explica el motivo. G05 bloquea ausencias, elementos sin registrar y diferencias de orden o trazabilidad. Las ampliaciones requieren una versión común y las excepciones, autorización expresa del propietario.</p></div>'+
  '<p class="midas-method-status" id="thesis-editorial-standard"><strong>Portada ejecutiva e identidad.</strong> Cada tesis nueva o revisada abre su PDF con una página que resume la decisión, la referencia fechada, los escenarios, el objetivo, el CAGR y la entrada al 15 %. Cada página, incluida la portada, lleva el logotipo de IDEA LAB en la cabecera, cuatro marcas de agua diagonales de @IdeaLabES y el usuario en el pie junto al número de página. Cada gráfica de la web y del PDF incluye su propia marca de agua.</p>'+
  mapControls()+'<ol class="framework-chapters">' +f.sections.map(([s,name],i)=>'<li data-framework-section="'+h(s)+'"><h3>'+(i+1)+'. '+h(name)+'</h3><ol class="framework-subsections">'+f.subsections[s].map((sub,j)=>{
-  const items=list("tables",s,sub)+list("charts",s,sub);
+
   const number=(i+1)+"."+(j+1);
   const [title,type,variable,effect]=THESIS_IMPACT[number]??[];
   if(title!==sub)throw Error("Falta revisar el mapa de valoración del epígrafe "+number);
-  return '<li id="epigrafe-'+number.replace(".","-")+'" data-impact-type="'+h(type)+'" data-framework-subsection="'+h(s)+'-'+(j+1)+'"><span class="framework-subtitle">'+(i+1)+'.'+(j+1)+'. '+h(sub)+'</span><span class="framework-impact"><b>'+h(type)+' · '+h(variable)+'</b>'+h(effect)+'</span>'+(number==="9.4"?'<ol class="framework-market-outline">'+MARKET_94_OUTLINE.map((name,k)=>'<li id="epigrafe-9-4-'+(k+1)+'" data-market94-epigraph>9.4.'+(k+1)+'. '+h(name)+'</li>').join("")+'</ol>':'')+(number==="9.10"?extraordinaryFramework():"")+(items?'<ul class="framework-deliverables">'+items+'</ul>':'')+'</li>';
+  return '<li id="epigrafe-'+number.replace(".","-")+'" data-impact-type="'+h(type)+'" data-framework-subsection="'+h(s)+'-'+(j+1)+'"><span class="framework-subtitle">'+(i+1)+'.'+(j+1)+'. '+h(sub)+'</span><span class="framework-impact"><b>'+h(type)+' · '+h(variable)+'</b>'+h(effect)+'</span>'+frameworkItems(number)+'</li>';
  }).join("")+'</ol></li>').join("")+'</ol>'+
- '<p class="midas-method-status"><strong>Ediciones evaluadas</strong> · HIMS aplica 2026-12-14.2. Si la ejecución histórica es favorable, la Base parte de los objetivos vigentes de cada horizonte. Cada diferencia debe explicarse con evidencia, también si es favorable. ADBE, MSFT, META, PLTR, CAT, SYM y NAUT conservan la revisión de valoración 2026-12-13.2 y sus reservas.</p>'+
+ '<p class="midas-method-status"><strong>Ediciones evaluadas</strong> · HIMS aplica el marco '+h(f.version)+' y conserva su valoración 9.4.5 del 14/12/2026. Si la ejecución histórica es favorable, la Base parte de los objetivos vigentes de cada horizonte. Cada diferencia debe explicarse con evidencia, también si es favorable. ADBE, MSFT, META, PLTR, CAT, SYM y NAUT conservan la revisión de valoración 2026-12-13.2 y sus reservas.</p>'+
  '<p class="midas-method-status">Las cifras, columnas y gráficos deben tener fuentes, fechas y unidades verificables. Un dato no publicado se declara N/D y se explica; una entrega ausente no se certifica sin excepción autorizada. Migración: primero HIMS; después, las demás tesis. Historial de actualizaciones al final de la conclusión.</p></section>';
 }
 // Preserve the previously released layout until each issuer is substantively migrated.
@@ -2744,7 +4779,7 @@ const exactProgressKeys=(x,keys)=>x&&typeof x==="object"&&!Array.isArray(x)&&Obj
 function progressEpigraphNumbers(){
  return THESIS_FRAMEWORK.sections.flatMap(([section],i)=>THESIS_FRAMEWORK.subsections[section].flatMap((_,j)=>{
   const n=(i+1)+"."+(j+1);
-  return [n,...(n==="9.4"?MARKET_94_OUTLINE.map((_,k)=>"9.4."+(k+1)):[])];
+  return [n,...Object.keys(THESIS_FRAMEWORK.parts).filter(key=>key.startsWith(n+"."))];
  }));
 }
 function verifyEpigraphProgress(r,row){
@@ -2901,10 +4936,7 @@ function renderEpigraphProgress(record,full,officialDocuments,printing){
  const body=chapters.map(([id,title],i)=>{
   const sub=THESIS_FRAMEWORK.subsections[id].map((name,j)=>{
    const n=(i+1)+"."+(j+1),key=n.replaceAll(".","-"),e=entries.get(n);
-   const nested=n==="9.4"?MARKET_94_OUTLINE.map((label,k)=>{
-    const child=n+"."+(k+1);
-    return '<h4 id="sub-'+child.replaceAll(".","-")+'" data-midas94-heading>'+child+'. '+h(label)+'</h4>'+details(entries.get(child));
-   }).join(""):"";
+   const nested=outlineItems(n,id=>details(entries.get(id)));
    return '<div class="thesis-pending-epigraph" data-epigraph-progress="'+(e?h(e.status):"pending")+'"><h3 id="sub-'+key+'" data-canonical-epigraph="'+key+'">'+n+'. '+h(name)+'</h3>'+details(e)+nested+'</div>';
   }).join("");
   return sec(id,(i+1)+". "+title,sub+(id==="monitoring"?evidenceList(full):""));
@@ -2973,9 +5005,8 @@ function pendingChapterOutline(id,chapter,body,legacyResearch){
  const planned=legacyResearch?"Pendiente de integrar y revisar en este epígrafe del marco vigente.":"Pendiente de análisis.";
  const sub=THESIS_FRAMEWORK.subsections[id].map((title,i)=>{
   const key=(chapter+1)+"-"+(i+1),label=(chapter+1)+"."+(i+1);
-  const items=["tables","charts"].flatMap(kind=>THESIS_FRAMEWORK[kind].filter(r=>r[1]===id&&r[3]===title).map(r=>'<li>'+h((kind==="tables"?"Tabla prevista · ":"Gráfica prevista · ")+r[2])+'</li>')).join("");
-  const nested=id==="valuation"&&i===3?MARKET_94_OUTLINE.map((name,j)=>'<h4 id="sub-9-4-'+(j+1)+'" data-midas94-heading>9.4.'+(j+1)+'. '+h(name)+'</h4><p class="thesis-report-muted">'+planned+'</p>').join(""):"";
-  return '<div class="thesis-pending-epigraph"><h3 id="sub-'+key+'" data-canonical-epigraph="'+key+'">'+label+'. '+h(title)+'</h3><p class="thesis-report-muted">'+planned+'</p>'+nested+(items?'<ul class="thesis-planned">'+items+'</ul>':"")+'</div>';
+  const nested=outlineItems(label,()=>'<p class="thesis-report-muted">'+planned+'</p>');
+  return '<div class="thesis-pending-epigraph"><h3 id="sub-'+key+'" data-canonical-epigraph="'+key+'">'+label+'. '+h(title)+'</h3><p class="thesis-report-muted">'+planned+'</p>'+nested+'</div>';
  }).join("");
  return (body?'<div class="thesis-available-content"><strong>'+(legacyResearch?"Contenido disponible de la edición anterior · sin nueva certificación":"Información disponible · no equivale a un dictamen")+'</strong>'+body+'</div>':"")+sub;
 }
