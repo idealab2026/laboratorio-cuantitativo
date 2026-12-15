@@ -22,8 +22,8 @@
         },
         {
           "id": "1.2",
-          "status": "in_progress",
-          "body": "Las últimas cifras consolidadas realizadas corresponden al 30/09/2026. Las magnitudes de flujo de la tabla son nueve meses, no un ejercicio completo ni una previsión. FCF de caja = CFO − CapEx; liquidez = caja y valores negociables, excluida caja restringida; caja neta = liquidez − deuda financiera contable sin leases. La fotografía histórica de múltiplos de 3.14 sirve para comparar empresas en una misma fecha. La elección de referencias y la valoración prospectiva corresponden a G03.\n\nTres datos condicionan la lectura. A perímetro pro forma, el crecimiento de ventas de nueve meses sería del 46,66 %, frente al 66,35 % publicado (8.2). El flujo libre acumulado se deteriora en 3,818 M USD aunque mejora en el último trimestre (5.4). Y de los 3.572,965 M de cartera, la compañía espera reconocer aproximadamente un tercio en los próximos doce meses (4.1). El calendario de ejecución y cobro es decisivo para la tesis.",
+          "status": "developed",
+          "body": "Las últimas cifras consolidadas realizadas corresponden al 30/09/2026. Las magnitudes de flujo de la primera tabla son nueve meses, no un ejercicio completo ni una previsión. FCF de caja = CFO − CapEx; liquidez = caja y valores negociables, excluida caja restringida; caja neta = liquidez − deuda financiera contable sin leases. La fotografía histórica de múltiplos de 3.14 sirve para comparar empresas en una misma fecha. La elección de referencias y la valoración prospectiva corresponden a G03.\n\nTres datos condicionan la lectura. A perímetro pro forma, el crecimiento de ventas de nueve meses sería del 46,66 %, frente al 66,35 % publicado (8.2). El flujo libre acumulado se deteriora en 3,818 M USD aunque mejora en el último trimestre (5.4). Y de los 3.572,965 M de cartera, la compañía espera reconocer aproximadamente un tercio en los próximos doce meses (4.1). El calendario de ejecución y cobro es decisivo para la tesis.\n\nLa última columna de la tabla comparativa se obtiene sumando al ejercicio 2025 el acumulado de 2026 y restando el mismo período de 2025. En nueve meses, las ventas aumentaron un 66,35 % y las ventas por acción media un 36,55 %. La diferencia refleja el aumento de títulos. La pérdida operativa absoluta se amplía aunque el margen operativo mejora. Ver 5.2, 5.4 y 5.8 para fórmulas, saldos y fuentes.",
           "refs": [
             "Q326",
             "K25"
@@ -81,19 +81,82 @@
                   "3572,965"
                 ]
               ]
+            },
+            {
+              "title": "Flujos consolidados · M USD · estados K25 y Q326",
+              "columns": [
+                "Magnitud",
+                "2025",
+                "9M25",
+                "9M26",
+                "12 meses a sep. 26"
+              ],
+              "rows": [
+                [
+                  "Ventas",
+                  "601,799",
+                  "422,147",
+                  "702,248",
+                  "881,900"
+                ],
+                [
+                  "Beneficio bruto",
+                  "207,181",
+                  "138,949",
+                  "251,140",
+                  "319,372"
+                ],
+                [
+                  "EBIT",
+                  "-228,838",
+                  "-177,796",
+                  "-192,672",
+                  "-243,714"
+                ],
+                [
+                  "Resultado neto",
+                  "-198,209",
+                  "-145,287",
+                  "-173,957",
+                  "-226,879"
+                ],
+                [
+                  "Flujo operativo",
+                  "-165,521",
+                  "-100,990",
+                  "-127,254",
+                  "-191,785"
+                ],
+                [
+                  "Inversión pagada",
+                  "156,285",
+                  "106,631",
+                  "84,185",
+                  "133,839"
+                ],
+                [
+                  "FCF de caja",
+                  "-321,806",
+                  "-207,621",
+                  "-211,439",
+                  "-325,624"
+                ]
+              ]
             }
           ]
         },
         {
           "id": "1.4",
-          "status": "in_progress",
-          "body": "La tesis económica preliminar distingue una empresa industrial con ejecución demostrada en Electron y fabricación espacial de una futura plataforma de lanzamiento mediano y conectividad todavía condicionada. La creación de valor por acción requiere monetizar la cartera a márgenes positivos, contener inversión y financiar el escalado sin dilución desproporcionada. No se concluye todavía que la acción esté infravalorada: G03 debe estimar resultados, caja y acciones por rama, G04 refutarlos y G05 consolidar.",
+          "status": "developed",
+          "body": "La tesis económica preliminar distingue una empresa industrial con ejecución demostrada en Electron y fabricación espacial de una futura plataforma de lanzamiento mediano y conectividad todavía condicionada. La creación de valor por acción requiere monetizar la cartera a márgenes positivos, contener inversión y financiar el escalado sin dilución desproporcionada. No se concluye todavía que la acción esté infravalorada: G03 debe estimar resultados, caja y acciones por rama, G04 refutarlos y G05 consolidar. Para que el crecimiento respalde una inversión, la mejora del beneficio bruto por acción debe traducirse en menor consumo agregado de efectivo y, después, en retornos sostenibles. Hasta entonces se mantiene abierta la cuestión de cuánto pagar por esa trayectoria. Los criterios de revisión y las señales contrarias se detallan en 7.8 y 11.3.",
           "refs": [
             "Q326",
             "K25",
             "N8K",
             "MERGER",
-            "ELE1214"
+            "ELE1214",
+            "E263",
+            "IRFIN"
           ],
           "tables": []
         },
@@ -1754,8 +1817,8 @@
         },
         {
           "id": "4.3",
-          "status": "in_progress",
-          "body": "El gasto de I+D ha aumentado con Neutron y otros programas. Se reconoce como gasto GAAP, no todo como activo: no atribuirlo en bloque a Neutron ni sumarlo de nuevo al consumo de caja. La innovación debe probarse con hitos técnicos, vuelos, contratos ejecutados y costes sostenibles. El calendario de primer vuelo de Neutron se desplazó a 2027; el retorno del desarrollo no se ha demostrado.",
+          "status": "developed",
+          "body": "El gasto de I+D ha aumentado con Neutron y otros programas. Se reconoce como gasto GAAP, no todo como activo: no atribuirlo en bloque a Neutron ni sumarlo de nuevo al consumo de caja. La innovación debe probarse con hitos técnicos, vuelos, contratos ejecutados y costes sostenibles. El calendario de primer vuelo de Neutron se desplazó a 2027; el retorno del desarrollo no se ha demostrado.\n\nEn nueve meses la inversión contable en I+D aumentó 261,330 − 191,937 = 69,393 M USD, un 36,15 %. Su peso en ventas cayó 8,25 puntos al crecer las ventas más rápido. Según el análisis de gestión de Q326, el aumento combina Neutron, empresas adquiridas, personal y prototipos de sistemas. No se puede asignar la diferencia completa a un único proyecto. La prueba económica exige comparar el beneficio bruto incremental una vez iniciadas las entregas con los costes de soporte y reinversión, y observar el resultado por acción. La sensibilidad contable de 5.6 no sustituye esa comprobación.",
           "refs": [
             "K21",
             "K22",
@@ -1763,7 +1826,8 @@
             "K24",
             "K25",
             "Q326",
-            "N8K"
+            "N8K",
+            "E263"
           ],
           "tables": [
             {
@@ -2119,8 +2183,8 @@
         },
         {
           "id": "5.2",
-          "status": "in_progress",
-          "body": "Serie histórica GAAP conciliada con los estados; los últimos dos períodos de la tabla son nueve meses comparables. Los ingresos aumentan, pero las pérdidas absolutas siguen siendo relevantes. No mezclar resultados parciales con anuales. El LTM septiembre 2026 se calcula FY2025+9M26−9M25: ventas 881,900 M USD y EBIT -243,714 M USD. Se completa la cuenta de resultados de ocho trimestres consecutivos a partir de los comunicados SEC respectivos: EBIT = beneficio bruto − I+D − SG&A, margen EBIT = EBIT/ventas. La caja trimestral se concilia en 5.4. Las series de capital y financiación de 5.6–5.8 mantienen una frecuencia inferior.4–5.9 y aún no están completamente reconstruidas a frecuencia trimestral. Los resultados netos no sustituyen al EBIT: intereses, impuestos y partidas no operativas alteran la comparación.",
+          "status": "developed",
+          "body": "Serie histórica GAAP conciliada con los estados; los últimos dos períodos de la tabla son nueve meses comparables. Los ingresos aumentan, pero las pérdidas absolutas siguen siendo relevantes. No mezclar resultados parciales con anuales. El LTM septiembre 2026 se calcula FY2025+9M26−9M25: ventas 881,900 M USD y EBIT -243,714 M USD. Se completa la cuenta de resultados de ocho trimestres consecutivos a partir de los comunicados SEC respectivos: EBIT = beneficio bruto − I+D − SG&A, margen EBIT = EBIT/ventas. La caja trimestral se concilia en 5.4. Las series de capital y financiación de 5.6–5.8 mantienen una frecuencia inferior. Los resultados netos no sustituyen al EBIT: intereses, impuestos y partidas no operativas alteran la comparación.\n\nLa mejora de 112,191 M USD en beneficio bruto quedó absorbida por 69,393 más de I+D y 57,674 más de administración y ventas. El EBIT se deterioró en 14,876 M. El saldo no operativo mejoró en 32,210 y redujo la pérdida antes de impuestos en 17,334. La variación fiscal de −46,004 explica que el resultado neto terminase empeorando en 28,670. La dirección atribuye buena parte de esa comparación fiscal al ajuste de valoración de activos fiscales diferidos derivado de GEOST en 2025.\n\nEn 2026 la cancelación del compromiso puente de Iridium generó 27,259 M de gasto fuera del EBIT. La modificación del crédito de Iridium supuso además aproximadamente 9,4 M incluidos en administración y ventas. Retirar solo este último importe dejaría el EBIT alrededor de −183,272 M, aún 5,476 M peor que en 9M25, sin normalizar otros costes de compras. El cálculo evita retirar dos veces el gasto del puente y no supone que las operaciones corporativas dejen de costar dinero.",
           "refs": [
             "K21",
             "K22",
@@ -2135,7 +2199,8 @@
             "E254",
             "E261",
             "E262",
-            "E263"
+            "E263",
+            "IRFIN"
           ],
           "tables": [
             {
@@ -2309,6 +2374,107 @@
                   "-29,57 %",
                   "-79,677",
                   "E263"
+                ]
+              ]
+            },
+            {
+              "title": "Cómo se transforma el crecimiento en pérdida neta · Q326 · M USD",
+              "columns": [
+                "Partida con signo",
+                "9M25",
+                "9M26",
+                "Variación"
+              ],
+              "rows": [
+                [
+                  "Ventas",
+                  "422,147",
+                  "702,248",
+                  "280,101"
+                ],
+                [
+                  "Coste de ventas",
+                  "-283,198",
+                  "-451,108",
+                  "-167,910"
+                ],
+                [
+                  "Beneficio bruto",
+                  "138,949",
+                  "251,140",
+                  "112,191"
+                ],
+                [
+                  "I+D",
+                  "-191,937",
+                  "-261,330",
+                  "-69,393"
+                ],
+                [
+                  "Administración y ventas",
+                  "-124,808",
+                  "-182,482",
+                  "-57,674"
+                ],
+                [
+                  "EBIT",
+                  "-177,796",
+                  "-192,672",
+                  "-14,876"
+                ],
+                [
+                  "Gasto financiero",
+                  "-21,470",
+                  "-2,178",
+                  "19,292"
+                ],
+                [
+                  "Ingreso por intereses",
+                  "15,923",
+                  "55,262",
+                  "39,339"
+                ],
+                [
+                  "Divisas",
+                  "-0,235",
+                  "-1,325",
+                  "-1,090"
+                ],
+                [
+                  "Cancelación de financiación",
+                  "0,000",
+                  "-27,259",
+                  "-27,259"
+                ],
+                [
+                  "Otros",
+                  "-0,675",
+                  "1,253",
+                  "1,928"
+                ],
+                [
+                  "Saldo no operativo",
+                  "-6,457",
+                  "25,753",
+                  "32,210"
+                ],
+                [
+                  "Antes de impuestos",
+                  "-184,253",
+                  "-166,919",
+                  "17,334"
+                ],
+                [
+                  "Efecto fiscal",
+                  "38,966",
+                  "-7,038",
+                  "-46,004"
+                ],
+                [
+                  "Resultado neto",
+                  "-145,287",
+                  "-173,957",
+                  "-28,670"
                 ]
               ]
             }
@@ -2550,8 +2716,8 @@
         },
         {
           "id": "5.4",
-          "status": "in_progress",
-          "body": "FCF de caja = CFO−CapEx total pagado. No es FCFF económico ni FCF normalizado MIDAS. La suma de FY2021–25 y 9M26, sin duplicar 9M25, es -1049,242 M USD. El LTM septiembre 2026 se obtiene por diferencia de períodos: −321,806−211,439+207,621=-325,624. No se ha separado mantenimiento y crecimiento de forma verificable por proyecto. No aplicar múltiplos de flujo positivo a un denominador negativo.\n\nPara aislar un trimestre se resta al flujo acumulado el acumulado anterior del mismo ejercicio, partiendo de cero en enero. Los saldos de partida de septiembre de 2024 son −46,503 de CFO y 45,539 de inversión (Q324). El margen de caja divide FCF por ventas trimestrales de 5.2. En 3T26, el cobro neto de las operaciones fue positivo en 7,153 M USD y no cubrió los 31,073 de inversión. El déficit trimestral se redujo a 23,920. En nueve meses, frente a 2025, el CFO empeoró en 26,264 y el desembolso de inversión cayó en 22,446. La diferencia explica por qué el FCF aún empeora en 3,818 pese al crecimiento de las ventas.",
+          "status": "developed",
+          "body": "FCF de caja = CFO−CapEx total pagado. No es FCFF económico ni FCF normalizado MIDAS. La suma de FY2021–25 y 9M26, sin duplicar 9M25, es -1049,242 M USD. El LTM septiembre 2026 se obtiene por diferencia de períodos: −321,806−211,439+207,621=-325,624. No se ha separado mantenimiento y crecimiento de forma verificable por proyecto. No aplicar múltiplos de flujo positivo a un denominador negativo.\n\nPara aislar un trimestre se resta al flujo acumulado el acumulado anterior del mismo ejercicio, partiendo de cero en enero. Los saldos de partida de septiembre de 2024 son −46,503 de CFO y 45,539 de inversión (Q324). El margen de caja divide FCF por ventas trimestrales de 5.2. En 3T26, el cobro neto de las operaciones fue positivo en 7,153 M USD y no cubrió los 31,073 de inversión. El déficit trimestral se redujo a 23,920. En nueve meses, frente a 2025, el CFO empeoró en 26,264 y el desembolso de inversión cayó en 22,446. La diferencia explica por qué el FCF aún empeora en 3,818 pese al crecimiento de las ventas.\n\nLa actividad antes de cambios de saldos operativos mejora en 79,526 M USD. Aun así, los saldos de activos y pasivos consumen 105,790 M adicionales. La conciliación de 5.7 permite separar las necesidades de cobro e inventarios de los anticipos. La pérdida de 27,259 por cancelación de deuda se revierte en el CFO porque el desembolso figura en financiación. La compensación en acciones también se añade al CFO. Su coste económico permanece en la remuneración y en la dilución analizada en 5.8.\n\nLa compañía no publica una separación completa entre inversión de crecimiento y mantenimiento. Se descuenta todo el pago por equipos, inmuebles y software. Las compras de compañías se muestran aparte en 6.7. Los 11,860 M USD en inversión pendiente de pago a septiembre de 2026 no se restan antes de su desembolso.",
           "refs": [
             "K21",
             "K22",
@@ -2722,25 +2888,253 @@
                   "Q326"
                 ]
               ]
+            },
+            {
+              "title": "Del resultado al flujo libre · Q326, estado de flujos · M USD",
+              "columns": [
+                "Partida con su signo de caja",
+                "9M25",
+                "9M26",
+                "Cambio"
+              ],
+              "rows": [
+                [
+                  "Pérdida neta",
+                  "-145,287",
+                  "-173,957",
+                  "-28,670"
+                ],
+                [
+                  "Depreciación y amortización",
+                  "29,191",
+                  "57,651",
+                  "28,460"
+                ],
+                [
+                  "Remuneración en acciones",
+                  "52,894",
+                  "66,001",
+                  "13,107"
+                ],
+                [
+                  "Resultado por bajas de activos",
+                  "2,356",
+                  "-0,369",
+                  "-2,725"
+                ],
+                [
+                  "Pérdida en títulos de renta variable",
+                  "0,000",
+                  "0,882",
+                  "0,882"
+                ],
+                [
+                  "Pérdida por cancelación de deuda",
+                  "0,000",
+                  "27,259",
+                  "27,259"
+                ],
+                [
+                  "Ajuste de valoración de inventario",
+                  "0,000",
+                  "7,462",
+                  "7,462"
+                ],
+                [
+                  "Amortización del ajuste de existencias por compras",
+                  "0,000",
+                  "0,399",
+                  "0,399"
+                ],
+                [
+                  "Costes de emisión y descuento de deuda",
+                  "2,551",
+                  "0,189",
+                  "-2,362"
+                ],
+                [
+                  "Gasto de arrendamiento sin pago corriente",
+                  "5,975",
+                  "9,863",
+                  "3,888"
+                ],
+                [
+                  "Revisión de contraprestación contingente",
+                  "0,000",
+                  "-2,058",
+                  "-2,058"
+                ],
+                [
+                  "Acreción del descuento de valores",
+                  "-1,599",
+                  "-1,278",
+                  "0,321"
+                ],
+                [
+                  "Impuesto diferido",
+                  "-33,049",
+                  "0,514",
+                  "33,563"
+                ],
+                [
+                  "Antes de cambios en activos y pasivos",
+                  "-86,968",
+                  "-7,442",
+                  "79,526"
+                ],
+                [
+                  "Cambios en activos y pasivos",
+                  "-14,022",
+                  "-119,812",
+                  "-105,790"
+                ],
+                [
+                  "CFO",
+                  "-100,990",
+                  "-127,254",
+                  "-26,264"
+                ],
+                [
+                  "Inversión pagada",
+                  "-106,631",
+                  "-84,185",
+                  "22,446"
+                ],
+                [
+                  "FCF",
+                  "-207,621",
+                  "-211,439",
+                  "-3,818"
+                ]
+              ]
             }
           ]
         },
         {
           "id": "5.5",
           "status": "developed",
-          "body": "La liquidez bruta a septiembre 2026 es 4.703,849 M USD (4.447,665 efectivo + 160,290 valores corrientes + 95,894 no corrientes). Deuda financiera contable 3,005, excluidos arrendamientos y caja restringida. Caja neta aritmética = 4.700,844; no caja excedentaria repartible. La financiación de Iridium, si cierra, exige distinguir pago en efectivo, deuda que permanece, vencimientos y nuevas acciones. Iridium declara 2.139,328 M USD de deuda contable y 97,853 de caja a septiembre; no consolidar esos saldos en RKLB.",
+          "body": "La liquidez bruta a septiembre 2026 es 4.703,849 M USD (4.447,665 efectivo + 160,290 valores corrientes + 95,894 no corrientes). Deuda financiera contable 3,005, excluidos arrendamientos y caja restringida. Caja neta aritmética = 4.700,844; no caja excedentaria repartible. La financiación de Iridium, si cierra, exige distinguir pago en efectivo, deuda que permanece, vencimientos y nuevas acciones. Iridium declara 2.139,328 M USD de deuda contable y 97,853 de caja a septiembre; no consolidar esos saldos en RKLB.\n\nLa suma inicial de 833,545 equivale a 828,660 de efectivo más 4,885 restringidos. El movimiento de empleados combina 1,778 por ejercicio de opciones con 13,605 por compras y compensa ventas por 190,665 contra retenciones por 189,835. Los flujos de operación, inversión y financiación fueron −127,254, −113,893 y +3.863,886 M USD respectivamente. Añadiendo el cambio de divisas de −0,205 se obtiene el aumento de 3.622,534 del efectivo total. El saldo final de 4.456,079 se ajusta por efectivo restringido, valores y deuda en la tabla. A cierre de 2025 la caja neta era 1.098,824 − 154,111 = 944,713 M USD. El aumento hasta septiembre proviene principalmente de emisiones. No puede atribuirse a la generación operativa. El convertible devenga un cupón del 4,25 % y vence el 1 de febrero de 2029 salvo conversión o amortización previa. Los titulares pueden convertir en el cuarto trimestre de 2026. En septiembre, la compañía indicó intención y capacidad de liquidar en acciones. Principal, valor contable y exposición de títulos se separan en 5.8. Las obligaciones por arrendamiento no corrientes de 102,905 operativas y 14,374 financieras a septiembre quedan fuera de la definición de deuda financiera utilizada aquí. La enmienda de septiembre y sus consecuencias sobre caja, deuda y garantía se detallan en 8.4. Los fondos recibidos por la colocación de agosto ya están dentro del balance del 30 de septiembre. Sumarlos a la liquidez al calcular el pago de Iridium duplicaría el recurso.",
           "refs": [
             "Q326",
             "K25",
             "IRDM",
-            "MERGER"
+            "MERGER",
+            "Q126",
+            "Q226",
+            "IRFIN"
           ],
-          "tables": []
+          "tables": [
+            {
+              "title": "Del efectivo inicial a la caja neta · enero a septiembre de 2026 · Q326 · M USD",
+              "columns": [
+                "Concepto",
+                "Movimiento o base",
+                "Saldo tras la partida"
+              ],
+              "rows": [
+                [
+                  "Efectivo inicial, incluido restringido",
+                  "833,545",
+                  "833,545"
+                ],
+                [
+                  "CFO",
+                  "-127,254",
+                  "706,291"
+                ],
+                [
+                  "Inversión productiva",
+                  "-84,185",
+                  "622,106"
+                ],
+                [
+                  "Venta de activos",
+                  "0,715",
+                  "622,821"
+                ],
+                [
+                  "Compras de empresas, netas de efectivo",
+                  "-44,271",
+                  "578,550"
+                ],
+                [
+                  "Compra de valores",
+                  "-221,667",
+                  "356,883"
+                ],
+                [
+                  "Vencimiento de valores",
+                  "235,515",
+                  "592,398"
+                ],
+                [
+                  "Emisión ATM y anticipos a plazo",
+                  "3911,859",
+                  "4504,257"
+                ],
+                [
+                  "Gastos de emisión pagados",
+                  "-36,695",
+                  "4467,562"
+                ],
+                [
+                  "Ejercicio de opciones y compra por empleados",
+                  "15,383",
+                  "4482,945"
+                ],
+                [
+                  "Venta de títulos por impuestos menos retenciones",
+                  "0,830",
+                  "4483,775"
+                ],
+                [
+                  "Emisión y cancelación de deuda",
+                  "-27,259",
+                  "4456,516"
+                ],
+                [
+                  "Principal de arrendamientos financieros",
+                  "-0,232",
+                  "4456,284"
+                ],
+                [
+                  "Cambio de divisas",
+                  "-0,205",
+                  "4456,079"
+                ],
+                [
+                  "Excluir efectivo restringido al cierre",
+                  "-8,414",
+                  "4447,665"
+                ],
+                [
+                  "Valores corrientes",
+                  "160,290",
+                  "4607,955"
+                ],
+                [
+                  "Valores no corrientes",
+                  "95,894",
+                  "4703,849"
+                ],
+                [
+                  "Convertible neto de descuento",
+                  "-1,289",
+                  "4702,560"
+                ],
+                [
+                  "Otras deudas financieras",
+                  "-1,716",
+                  "4700,844"
+                ]
+              ]
+            }
+          ]
         },
         {
           "id": "5.6",
-          "status": "in_progress",
-          "body": "ROIC simplificado antes de impuestos = EBIT/CI medio. CI neto contable = patrimonio + deuda financiera − caja y valores negociables; CI medio = promedio de saldos inicial y final. Incluye goodwill y no capitaliza I+D ni añade leases. Ejemplo FY2025: CI 777,141 M USD, previo 304,263; promedio 540,702 y retorno -42,32 %. LTM septiembre 2026: −243,714/(673,415+1.101,726)×2 = -27,46 %. No es ROIC normalizado después de impuestos ni retorno de un proyecto. Quedan pendientes la reinversión por proyecto y la sensibilidad a I+D y arrendamientos.\n\nPrueba del denominador. Si la totalidad de la liquidez se considerara necesaria para operar, el capital de septiembre de 2025 sería 673,415 + 1.022,942 = 1.696,357 y el de septiembre de 2026 ascendería a 1.101,726 + 4.703,849 = 5.805,575. El EBIT de doce meses sobre la media resultaría -6,50 %. El cambio respecto al −27,46 % se explica solo por el denominador. El EBIT sigue siendo negativo. En 2025, la variación de EBIT sobre la de capital neto fue (−228,838 + 189,801) / (777,141 − 304,263) = -8,26 %. El capital invertido aún puede estar en desarrollo y las adquisiciones alteran los saldos. Ese cociente histórico no identifica el retorno de cada nueva inversión.",
+          "status": "developed",
+          "body": "ROIC simplificado antes de impuestos = EBIT/CI medio. CI neto contable = patrimonio + deuda financiera − caja y valores negociables; CI medio = promedio de saldos inicial y final. Incluye goodwill y no capitaliza I+D ni añade leases. Ejemplo FY2025: CI 777,141 M USD, previo 304,263; promedio 540,702 y retorno -42,32 %. LTM septiembre 2026: −243,714/(673,415+1.101,726)×2 = -27,46 %. No es ROIC normalizado después de impuestos ni retorno de un proyecto. Los proyectos sin flujos separados se examinan en 6.7.\n\nPrueba del denominador. Si la totalidad de la liquidez se considerara necesaria para operar, el capital de septiembre de 2025 sería 673,415 + 1.022,942 = 1.696,357 y el de septiembre de 2026 ascendería a 1.101,726 + 4.703,849 = 5.805,575. El EBIT de doce meses sobre la media resultaría -6,50 %. El cambio respecto al −27,46 % se explica solo por el denominador. El EBIT sigue siendo negativo. En 2025, la variación de EBIT sobre la de capital neto fue (−228,838 + 189,801) / (777,141 − 304,263) = -8,26 %. El capital invertido aún puede estar en desarrollo y las adquisiciones alteran los saldos. Ese cociente histórico no identifica el retorno de cada nueva inversión.\n\nEn 2025 se prueba un cambio de criterio cada vez. Al conservar toda la liquidez en el capital se suman los saldos de cierre de 2024 y 2025. En la variante de arrendamientos se incluyen los pasivos corrientes y no corrientes de ambos tipos. En 2024 suman 6,438 + 66,935 y en 2025 suman 11,133 + 99,844. Para aproximar el interés operativo incluido en el gasto, se aplica la media de tasas publicadas, (6,4 % + 6,5 %) / 2, a la media de pasivos operativos (6,170 + 51,965 y 10,816 + 85,191). Se añaden 4,971 al EBIT. El interés de los contratos financieros ya queda fuera del EBIT. Es una aproximación, pues se desconoce el calendario intranual de incorporaciones.\n\nLa variante de I+D pregunta si reconocer el gasto en varios años cambiaría el signo del retorno. Como prueba analítica se amortiza linealmente cada cohorte durante los tres años siguientes al desembolso. Ese plazo permite reconstruir el período con ejercicios completos. No se afirma que sea la vida útil real. Con la tabla 4.3 se obtiene un activo inicial de 174,394 + 119,054 × 2/3 + 65,168 × 1/3 = 275,486 y una amortización de (174,394 + 119,054 + 65,168) / 3 = 119,539. La diferencia entre I+D de 2025 y amortización se suma al EBIT y al activo inicial para obtener el saldo final. Ni siquiera aplazando parte del gasto se logra un retorno positivo. Ninguna variante modifica la caja pagada.",
           "refs": [
             "K21",
             "K22",
@@ -2827,13 +3221,58 @@
                   "-27,46 %"
                 ]
               ]
+            },
+            {
+              "title": "Retorno sobre el capital en 2025 · sensibilidades independientes · M USD",
+              "columns": [
+                "Convención",
+                "EBIT considerado",
+                "CI dic. 24",
+                "CI dic. 25",
+                "CI medio",
+                "Retorno antes de impuestos"
+              ],
+              "rows": [
+                [
+                  "Contabilidad de partida",
+                  "-228,838",
+                  "304,263",
+                  "777,141",
+                  "540,702",
+                  "-42,32 %"
+                ],
+                [
+                  "Incluir toda la liquidez",
+                  "-228,838",
+                  "783,939",
+                  "1875,965",
+                  "1329,952",
+                  "-17,21 %"
+                ],
+                [
+                  "Incluir arrendamientos",
+                  "-223,867",
+                  "377,636",
+                  "888,118",
+                  "632,877",
+                  "-35,37 %"
+                ],
+                [
+                  "Amortizar I+D en tres años",
+                  "-77,661",
+                  "579,749",
+                  "1203,804",
+                  "891,777",
+                  "-8,71 %"
+                ]
+              ]
             }
           ]
         },
         {
           "id": "5.7",
           "status": "developed",
-          "body": "Los pasivos contractuales crecieron de 195,438 a 423,580 M USD entre diciembre 2025 y septiembre 2026; incluyen anticipos cobrados o facturados y pasivos adquiridos. El puente de saldo es 195,438+76,015+300,326−148,199=423,580. Los cambios de cuentas a cobrar y activos contractuales consumieron 68,468 y 60,769 M USD en el CFO 9M26; pasivos contractuales aportaron 144,485; neto +15,248. Inventario consumió 83,731. No tratar todos los anticipos como caja ni restar el circulante otra vez del CFO.",
+          "body": "Los pasivos contractuales crecieron de 195,438 a 423,580 M USD entre diciembre 2025 y septiembre 2026; incluyen anticipos cobrados o facturados y pasivos adquiridos. El puente de saldo es 195,438+76,015+300,326−148,199=423,580. Los cambios de cuentas a cobrar y activos contractuales consumieron 68,468 y 60,769 M USD en el CFO 9M26; pasivos contractuales aportaron 144,485; neto +15,248. Inventario consumió 83,731. No tratar todos los anticipos como caja ni restar el circulante otra vez del CFO. En 9M26, las cuentas a cobrar, los activos de contrato y las existencias consumieron 68,468 + 60,769 + 83,731 = 212,968 M USD. La aportación de los pasivos contractuales compensó el 67,84 % de esos tres usos. En 9M25 los mismos tres conceptos consumieron 32,401 y los pasivos contractuales, otros 9,187. El resto del puente incluye saldos no corrientes y se detalla sin tratarlos como capital circulante comercial. Los cambios de balance pueden incluir saldos adquiridos y reclasificaciones sin movimiento de efectivo.",
           "refs": [
             "K25",
             "Q326"
@@ -2868,13 +3307,102 @@
                   "280,885"
                 ]
               ]
+            },
+            {
+              "title": "Qué cambió en activos y pasivos operativos · Q326, flujos · M USD",
+              "columns": [
+                "Contribución al CFO",
+                "9M25",
+                "9M26",
+                "Cambio"
+              ],
+              "rows": [
+                [
+                  "Cuentas a cobrar",
+                  "-19,442",
+                  "-68,468",
+                  "-49,026"
+                ],
+                [
+                  "Activos contractuales",
+                  "12,608",
+                  "-60,769",
+                  "-73,377"
+                ],
+                [
+                  "Existencias",
+                  "-25,567",
+                  "-83,731",
+                  "-58,164"
+                ],
+                [
+                  "Anticipos y otros activos corrientes",
+                  "-17,455",
+                  "-20,501",
+                  "-3,046"
+                ],
+                [
+                  "Otros activos no corrientes",
+                  "10,132",
+                  "-48,622",
+                  "-58,754"
+                ],
+                [
+                  "Proveedores",
+                  "-1,634",
+                  "6,892",
+                  "8,526"
+                ],
+                [
+                  "Gastos devengados",
+                  "2,671",
+                  "-0,280",
+                  "-2,951"
+                ],
+                [
+                  "Prestaciones a pagar al personal",
+                  "43,417",
+                  "11,875",
+                  "-31,542"
+                ],
+                [
+                  "Pasivos contractuales",
+                  "-9,187",
+                  "144,485",
+                  "153,672"
+                ],
+                [
+                  "Otros pasivos corrientes",
+                  "-1,358",
+                  "9,859",
+                  "11,217"
+                ],
+                [
+                  "Pasivos de arrendamiento no corrientes",
+                  "-8,269",
+                  "-10,775",
+                  "-2,506"
+                ],
+                [
+                  "Otros pasivos no corrientes",
+                  "0,062",
+                  "0,223",
+                  "0,161"
+                ],
+                [
+                  "Cambios en activos y pasivos",
+                  "-14,022",
+                  "-119,812",
+                  "-105,790"
+                ]
+              ]
             }
           ]
         },
         {
           "id": "5.8",
-          "status": "in_progress",
-          "body": "La base económica equivalente pasó de 450,180479 millones de títulos al cierre 2021 a 680,114963 millones en septiembre 2026, incremento 51,08 %. La última cifra incluye garantía forward; excluirla implica 672,663763 millones y no se debe contar otra emisión por su liquidación. Puente de nueve meses 2026: 589.525.802 + 6.925.396 de planes + 51.273.828 de ATM/garantía + 30.112.935 de conversión de deuda + 2.277.002 por adquisición = 680.114.963 títulos. No equivale al EPS ponderado ni plenamente diluido. Completar serie de EPS y derechos de cada fecha antes de valorar. El efecto mecánico de excluir los 7,451200 millones de títulos en garantía a precio y deuda neta constantes sería reducir la capitalización de septiembre en 7,451200 × 69,68 = 519,200 M USD y el EV sobre ventas de 48,41 a 47,82 veces, según los datos de 3.14. El balance los considera emitidos y en circulación.",
+          "status": "developed",
+          "body": "La base económica equivalente pasó de 450,180479 millones de títulos al cierre 2021 a 680,114963 millones en septiembre 2026, incremento 51,08 %. La última cifra incluye garantía forward; excluirla implica 672,663763 millones y no se debe contar otra emisión por su liquidación. Puente de nueve meses 2026: 589.525.802 + 6.925.396 de planes + 51.273.828 de ATM/garantía + 30.112.935 de conversión de deuda + 2.277.002 por adquisición = 680.114.963 títulos. No equivale al EPS ponderado ni plenamente diluido. El BPA histórico utiliza la media ponderada de títulos. La dilución futura dependerá del ejercicio, liquidación y precio de los derechos en cada fecha. El efecto mecánico de excluir los 7,451200 millones de títulos en garantía a precio y deuda neta constantes sería reducir la capitalización de septiembre en 7,451200 × 69,68 = 519,200 M USD y el EV sobre ventas de 48,41 a 47,82 veces, según los datos de 3.14. El balance los considera emitidos y en circulación.\n\nLa acción es la unidad del inversor. Las ventas, beneficio bruto, EBIT y resultado neto de 5.2 y el flujo libre de caja de 5.4 se dividen por la media ponderada básica de cada período. Solo el beneficio por acción (BPA) publicado es una medida contable por título. Con pérdidas, los valores potenciales antidilutivos se excluyen y coinciden el BPA básico y el diluido. En 2021, la combinación de negocios y recapitalización dificultan la comparación entre la media anual y el cierre. Los nueve meses se comparan solo con los mismos meses del año anterior.\n\nDe enero a septiembre, el número medio de títulos aumentó un 21,82 %. La venta por acción aumentó un 36,55 % y el beneficio bruto por acción un 48,36 %. El BPA publicado coincide a dos decimales en ambos períodos. El negocio aún pierde dinero, por lo que aumentar el denominador puede reducir la pérdida por acción sin reducir la pérdida total. En 6.7 se aísla ese efecto.\n\nEl 10-Q de septiembre, notas sobre convertibles y BPA, excluye 11.169.834 opciones y unidades de acciones restringidas y 255.585 títulos vinculados al convertible. El total aritmético de 11.425.419 equivale al 1,68 % de la base al cierre antes de considerar vesting, ejercicio, liquidación y coberturas. No se suma de forma automática. Los 30.112.935 títulos por conversiones ya se incluyen en el saldo. El principal residual es 1,310 M USD, con 0,021 de descuento y costes pendientes y valor contable de 1,289. El tipo efectivo del 5 % se refiere a esta deuda. Las opciones de compra con límite de precio pueden compensar parte de la dilución y tenían un techo inicial de 8,04 USD.\n\nLas ventas directas se agrupan por contrato, no por trimestre de liquidación. Precio medio = importe en M USD × un millón / acciones. Los 3.474,006 M brutos más el anticipo de 437,853 por los contratos a plazo concilian con 3.911,859 en el estado de flujos. Los costes desglosados por acuerdo suman 36,583 y el efectivo pagado asciende a 36,695. Se conserva la diferencia de 0,112 sin atribuirla a un contrato. Para caja se toma 3.911,859 − 36,695 = 3.875,164 M, y para el precio de cada emisión se usan sus costes declarados.\n\nLas 7.451.200 acciones en garantía respaldan anticipos con vencimiento en abril de 2028. El contrato establece referencias medias de 63,61 y 86,11 USD por acción y la compañía indica que el cobro adicional puede alcanzar unos 168 M USD. No se incorpora ese máximo a la caja actual ni se trata el anticipo como precio final. En el seguimiento se debe sustituir la estimación por la liquidación real y reconciliar los títulos.",
           "refs": [
             "K21",
             "K22",
@@ -2918,20 +3446,258 @@
                   "680,114963"
                 ]
               ]
+            },
+            {
+              "title": "Magnitudes por acción · USD, salvo media ponderada en millones · notas de BPA y tablas 5.2 y 5.4",
+              "columns": [
+                "Período",
+                "Acciones medias",
+                "Ventas",
+                "B. bruto",
+                "EBIT",
+                "Neto calculado",
+                "FCF de caja",
+                "BPA publicado",
+                "Fuente"
+              ],
+              "rows": [
+                [
+                  "2021",
+                  "209,895135",
+                  "0,2965",
+                  "-0,0090",
+                  "-0,4862",
+                  "-0,5589",
+                  "-0,4645",
+                  "-0,56",
+                  "K22"
+                ],
+                [
+                  "2022",
+                  "466,214095",
+                  "0,4526",
+                  "0,0407",
+                  "-0,2900",
+                  "-0,2916",
+                  "-0,3195",
+                  "-0,29",
+                  "K22"
+                ],
+                [
+                  "2023",
+                  "481,768060",
+                  "0,5077",
+                  "0,1067",
+                  "-0,3693",
+                  "-0,3790",
+                  "-0,3188",
+                  "-0,38",
+                  "K25"
+                ],
+                [
+                  "2024",
+                  "495,929861",
+                  "0,8796",
+                  "0,2342",
+                  "-0,3827",
+                  "-0,3835",
+                  "-0,2339",
+                  "-0,38",
+                  "K25"
+                ],
+                [
+                  "2025",
+                  "530,664781",
+                  "1,1340",
+                  "0,3904",
+                  "-0,4312",
+                  "-0,3735",
+                  "-0,6064",
+                  "-0,37",
+                  "K25"
+                ],
+                [
+                  "9M 2025",
+                  "516,560266",
+                  "0,8172",
+                  "0,2690",
+                  "-0,3442",
+                  "-0,2813",
+                  "-0,4019",
+                  "-0,28",
+                  "Q326"
+                ],
+                [
+                  "9M 2026",
+                  "629,298251",
+                  "1,1159",
+                  "0,3991",
+                  "-0,3062",
+                  "-0,2764",
+                  "-0,3360",
+                  "-0,28",
+                  "Q326"
+                ]
+              ]
+            },
+            {
+              "title": "Movimientos de títulos equivalentes · Q326, estado de patrimonio y nota de capital",
+              "columns": [
+                "Movimiento",
+                "Títulos",
+                "Saldo acumulado",
+                "Peso del aumento"
+              ],
+              "rows": [
+                [
+                  "Dic. 2025",
+                  "589525802",
+                  "589525802",
+                  "Saldo inicial"
+                ],
+                [
+                  "Planes de empleados",
+                  "6925396",
+                  "596451198",
+                  "7,64 %"
+                ],
+                [
+                  "Ventas directas ATM",
+                  "43822628",
+                  "640273826",
+                  "48,38 %"
+                ],
+                [
+                  "Garantía de contratos a plazo",
+                  "7451200",
+                  "647725026",
+                  "8,23 %"
+                ],
+                [
+                  "Conversión de deuda",
+                  "30112935",
+                  "677837961",
+                  "33,24 %"
+                ],
+                [
+                  "Compra de Mynaric",
+                  "2277002",
+                  "680114963",
+                  "2,51 %"
+                ]
+              ]
+            },
+            {
+              "title": "Programas de venta de acciones en mercado · 9M26 · Q326, nota de capital",
+              "columns": [
+                "Acuerdo",
+                "Acciones",
+                "Bruto M USD",
+                "Coste declarado M USD",
+                "Neto M USD",
+                "Bruto USD / acción",
+                "Neto USD / acción"
+              ],
+              "rows": [
+                [
+                  "Marzo",
+                  "6726862",
+                  "474,009",
+                  "5,662",
+                  "468,347",
+                  "70,47",
+                  "69,62"
+                ],
+                [
+                  "Mayo",
+                  "7783458",
+                  "1055,630",
+                  "11,223",
+                  "1044,407",
+                  "135,62",
+                  "134,18"
+                ],
+                [
+                  "Agosto",
+                  "29312308",
+                  "1944,367",
+                  "19,698",
+                  "1924,669",
+                  "66,33",
+                  "65,66"
+                ],
+                [
+                  "Ventas directas",
+                  "43822628",
+                  "3474,006",
+                  "36,583",
+                  "3437,423",
+                  "79,27",
+                  "78,44"
+                ]
+              ]
             }
           ]
         },
         {
           "id": "5.9",
-          "status": "in_progress",
-          "body": "Alertas contables: ASC606 requiere estimaciones de costes a completar; 57,95 % de ventas 9M26 se reconoce durante ejecución. El auditor FY2025 identifica el reconocimiento over-time como asunto crítico. La dirección informa posible exposición a penalizaciones del contrato MDA de 17 plataformas, sin importe neto estimable. En 2021 existían debilidades materiales de control; los informes siguientes documentan remediación y opiniones favorables. Ni los controles ni la ausencia de deterioros prueban inexistencia de riesgo. Mantener PPA provisionales, contingencias y ajustes no recurrentes separados; no se acusa de fraude.\n\nLa nota 3 de Q326 cuantifica los ajustes de ingresos por obligaciones satisfechas en períodos anteriores. Los 7,279 M USD positivos de 9M26 incluyen 7,267 de un solo contrato por revisión de los costes estimados. En 9M25 el ajuste neto fue de −4,712. La diferencia de 11,991 explica el 4,28 % del aumento publicado de 280,101 M USD. Al retirar simétricamente ambos ajustes, el crecimiento sería (702,248 − 7,279) / (422,147 + 4,712) − 1 = 62,81 %. Es una sensibilidad contable independiente. Sumarla a la corrección por adquisiciones de 8.2 exigiría conocer el solapamiento entre ambas.",
+          "status": "developed",
+          "body": "Alertas contables: ASC606 requiere estimaciones de costes a completar; 57,95 % de ventas 9M26 se reconoce durante ejecución. El auditor FY2025 identifica el reconocimiento over-time como asunto crítico. La dirección informa posible exposición a penalizaciones del contrato MDA de 17 plataformas, sin importe neto estimable. En 2021 existían debilidades materiales de control; los informes siguientes documentan remediación y opiniones favorables. Ni los controles ni la ausencia de deterioros prueban inexistencia de riesgo. Mantener PPA provisionales, contingencias y ajustes no recurrentes separados; no se acusa de fraude.\n\nLa nota 3 de Q326 cuantifica los ajustes de ingresos por obligaciones satisfechas en períodos anteriores. Los 7,279 M USD positivos de 9M26 incluyen 7,267 de un solo contrato por revisión de los costes estimados. En 9M25 el ajuste neto fue de −4,712. La diferencia de 11,991 explica el 4,28 % del aumento publicado de 280,101 M USD. Al retirar simétricamente ambos ajustes, el crecimiento sería (702,248 − 7,279) / (422,147 + 4,712) − 1 = 62,81 %. Es una sensibilidad contable independiente. Sumarla a la corrección por adquisiciones de 8.2 exigiría conocer el solapamiento entre ambas.\n\nLos ajustes pueden cambiar de signo incluso dentro de un mismo año. K25 considera inmaterial el impacto de 2023 y 2024. En 2025, 7,140 de ajustes positivos menos 15,055 de ajustes negativos dan −7,915 M USD. Una revisión individual negativa ascendió a 12,818. El dato de nueve meses y el anual permiten aislar el cuarto trimestre por diferencia. No se presupone que los contratos sean los mismos ni se suman los importes individuales a los netos.\n\nK25 no identifica deterioros de fondo de comercio ni de activos de larga duración en 2023–2025. En Q326 la dirección considera eficaces los controles de divulgación. Eso no resuelve el riesgo de estimación ni la recuperación de las primas pagadas en las compras. Ante una nueva corrección, la primera comprobación será distinguir cambios de precio, alcance y costes de terminación, reconciliar el margen del contrato y buscar su posterior cobro. La posible penalización de MDA y la eventual recuperación de proveedores se deben evaluar por separado. Sin bases para cuantificarlas, el importe neto queda sin determinar.",
           "refs": [
             "K21",
             "K22",
             "K25",
             "Q326"
           ],
-          "tables": []
+          "tables": [
+            {
+              "title": "Ajustes por obligaciones de períodos anteriores · M USD · no sumar ventanas solapadas",
+              "columns": [
+                "Período",
+                "Ajuste neto",
+                "Detalle o cálculo",
+                "Fuente"
+              ],
+              "rows": [
+                [
+                  "2023 y 2024",
+                  "No material",
+                  "Sin cuantía comparable, no se imputa cero",
+                  "K25, nota 3"
+                ],
+                [
+                  "3T25",
+                  "+10,302",
+                  "Incluye una corrección individual de +13,269",
+                  "Q326, nota 3"
+                ],
+                [
+                  "9M25",
+                  "−4,712",
+                  "Neto acumulado a septiembre",
+                  "Q326, nota 3"
+                ],
+                [
+                  "4T25 implícito",
+                  "−3,203",
+                  "−7,915 − (−4,712)",
+                  "K25 y Q326"
+                ],
+                [
+                  "2025",
+                  "−7,915",
+                  "+7,140 − 15,055",
+                  "K25, nota 3"
+                ],
+                [
+                  "9M26",
+                  "+7,279",
+                  "De los que +7,267 proceden de una revisión individual",
+                  "Q326, nota 3"
+                ]
+              ]
+            }
+          ]
         },
         {
           "id": "6.1",
@@ -3389,8 +4155,8 @@
         },
         {
           "id": "6.6",
-          "status": "in_progress",
-          "body": "Dictamen preliminar de ejecución: fiabilidad comercial de corto plazo relativamente favorable, control del gasto menos consistente y previsiones plurianuales iniciales demasiado optimistas frente a los resultados realizados. Los ingresos del plan de salida a bolsa se comparan con los cinco ejercicios cerrados; solo 2022 superó su punto previsto. Para 2026, 9M real más guía Q4 (270–290 M USD) implica 972,248–992,248 M USD, no realizado; frente a plan 2021 de 1.159. La tabla de cinco métricas usa guía publicada en el trimestre anterior y resultado contemporáneo. S = favorable fuera de banda, D = dentro, I = desfavorable. Márgenes = beneficio bruto/ventas; para OpEx menor es favorable; EBITDA conserva signo. Los objetivos puntuales de Q1 2022 se tratan como umbrales y los intervalos como bandas; se conservan los efectos de redondeo y las exclusiones de guidance. No atribuir automáticamente toda desviación a gestión recurrente. Neutron ha sufrido retrasos y no existe plazo de FCF positivo validado con audio. En G03 se traducirá cada meta a variables operativas, capacidad, coste y financiación; no se aplica prima reputacional. Matriz de ingresos reconstruida: 3 por debajo, 9 dentro y 7 por encima de la banda de 19 trimestres cerrados comparables (Q1 2022–Q3 2026). Cumplimiento del mínimo 16/19 = 84,21 %, error medio firmado 0,42 % y error absoluto medio 3,97 %, con error calculado como 100 × (real / punto medio de banda − 1). No es probabilidad prospectiva ni distingue todo cambio de perímetro. Q1 2024 utilizó inicialmente 95–105 M USD en la publicación de Q3 2023 (E233), posteriormente 92–98 en Q4 2023 (E234), y realizó 92,767 (E241): 2,233 por debajo del mínimo inicial y 7,233 por debajo de su punto medio. La guía para el primer trimestre de 2024 se publicó en dos informes de resultados con distinta antelación. No se afirma exhaustividad de otras revisiones. Q4 2026 abierto. El plan de 2021 proyectaba 2023 EBITDA ajustado positivo de 26 M USD; fue −90,857 M. En 2025 proyectaba 168 y fue −101,190. La serie de flujo libre de caja histórico es CFO menos CapEx; el plan usaba EBITDA ajustado menos inversión y variación de circulante, por lo que la columna de contraste no representa errores de una misma métrica. Neutron pasó del vuelo previsto en 2024 a H2 2025, posteriormente Q4 2026 y después 2027, sin fecha firme. No trasladar sin ajuste la credibilidad de ventas trimestrales a la previsión de rentabilidad o a la puesta en servicio. El dictamen direccional de la tabla es provisional y deberá someterse a G02.09; no equivale a calificación numérica ni ratificación. Ensayo de sensibilidad de la muestra sustituyendo únicamente la banda de 1T24 del informe E234 por la temprana de E233, sin afirmar que sea una serie exhaustiva de primeras guías: 4/19 por debajo, 8/19 dentro y 7/19 por encima; mínimo 15/19 = 78,95 %, sesgo firmado 0,17 % y MAE 4,23 %. Fórmula idéntica (real/punto medio −1), datos de la tabla de 19 trimestres y única sustitución documentada. El margen trimestral GAAP no incumplió adversamente en 16/19 (igual proporción que ingresos); OpEx GAAP no adverso solo en 10/19 y EBITDA ajustado en 14/19. Por tanto no se califica el margen bruto de sistemáticamente optimista: la reserva es sobre gasto, rentabilidad plurianual y hitos tecnológicos. Q4 abierto: guía de ingresos 270–290 M USD, margen GAAP 34–36 %, OpEx GAAP 162–168, EBITDA ajustado −20 a −14 M USD (E263). Usar el rango fechado como referencia de corto plazo, no resultado; cualquier hipótesis de Neutron o Iridium modifica el perímetro y deberá explicarse desde actividad, costes y financiación.\n\nLa estimación del 8 de agosto de 2023 para el tercer trimestre era de 73–77 M USD. El 26 de septiembre, tras un aplazamiento, la compañía la redujo a 66–68 (REV233). Las ventas de 67,661 quedaron 5,339 por debajo del mínimo original y 0,661 por encima del centro revisado. Si solo se modifica ese trimestre en la serie principal, quedan 2 por debajo, 10 dentro y 7 por encima. Se cumple el mínimo en 17/19 (89,47 %), con error medio firmado del 0,99 % y absoluto del 3,51 %. El margen GAAP realizado del 22,1206 % queda dentro de la guía original del 21–23 % y supera la revisada del 18–20 %. Las tablas de márgenes conservan la fecha original.\n\nPara 4T23, la previsión de 65–69 y las ventas de 59,991 se mantienen. El intervalo de 59–61 se comunicó el 31 de enero de 2024, ya cerrado el ejercicio (PRE234). Contarlo como una predicción mejoraría artificialmente la precisión. La raya de la tabla indica que no se ha usado una segunda comunicación para ese trimestre.",
+          "status": "developed",
+          "body": "Dictamen del analista sujeto a revisión independiente. Se observa fiabilidad comercial de corto plazo relativamente favorable, control del gasto menos consistente y previsiones plurianuales iniciales demasiado optimistas frente a los resultados realizados. Los ingresos del plan de salida a bolsa se comparan con los cinco ejercicios cerrados; solo 2022 superó su punto previsto. Para 2026, 9M real más guía Q4 (270–290 M USD) implica 972,248–992,248 M USD, no realizado; frente a plan 2021 de 1.159. La tabla de cinco métricas usa guía publicada en el trimestre anterior y resultado contemporáneo. S = favorable fuera de banda, D = dentro, I = desfavorable. Márgenes = beneficio bruto/ventas; para OpEx menor es favorable; EBITDA conserva signo. Los objetivos puntuales de Q1 2022 se tratan como umbrales y los intervalos como bandas; se conservan los efectos de redondeo y las exclusiones de guidance. No atribuir automáticamente toda desviación a gestión recurrente. Neutron ha sufrido retrasos y no existe plazo de FCF positivo validado con audio. En G03 se traducirá cada meta a variables operativas, capacidad, coste y financiación; no se aplica prima reputacional. Matriz de ingresos reconstruida: 3 por debajo, 9 dentro y 7 por encima de la banda de 19 trimestres cerrados comparables (Q1 2022–Q3 2026). Cumplimiento del mínimo 16/19 = 84,21 %, error medio firmado 0,42 % y error absoluto medio 3,97 %, con error calculado como 100 × (real / punto medio de banda − 1). No es probabilidad prospectiva ni distingue todo cambio de perímetro. Q1 2024 utilizó inicialmente 95–105 M USD en la publicación de Q3 2023 (E233), posteriormente 92–98 en Q4 2023 (E234), y realizó 92,767 (E241): 2,233 por debajo del mínimo inicial y 7,233 por debajo de su punto medio. La guía para el primer trimestre de 2024 se publicó en dos informes de resultados con distinta antelación. No se afirma exhaustividad de otras revisiones. Q4 2026 abierto. El plan de 2021 proyectaba 2023 EBITDA ajustado positivo de 26 M USD; fue −90,857 M. En 2025 proyectaba 168 y fue −101,190. La serie de flujo libre de caja histórico es CFO menos CapEx; el plan usaba EBITDA ajustado menos inversión y variación de circulante, por lo que la columna de contraste no representa errores de una misma métrica. Neutron pasó del vuelo previsto en 2024 a H2 2025, posteriormente Q4 2026 y después 2027, sin fecha firme. No trasladar sin ajuste la credibilidad de ventas trimestrales a la previsión de rentabilidad o a la puesta en servicio. G02.09 debe revisar el dictamen cualitativo y sus reservas. No se asigna una puntuación numérica. Ensayo de sensibilidad de la muestra sustituyendo únicamente la banda de 1T24 del informe E234 por la temprana de E233, sin afirmar que sea una serie exhaustiva de primeras guías: 4/19 por debajo, 8/19 dentro y 7/19 por encima; mínimo 15/19 = 78,95 %, sesgo firmado 0,17 % y MAE 4,23 %. Fórmula idéntica (real/punto medio −1), datos de la tabla de 19 trimestres y única sustitución documentada. El margen trimestral GAAP no incumplió adversamente en 16/19 (igual proporción que ingresos); OpEx GAAP no adverso solo en 10/19 y EBITDA ajustado en 14/19. Por tanto no se califica el margen bruto de sistemáticamente optimista: la reserva es sobre gasto, rentabilidad plurianual y hitos tecnológicos. Q4 abierto: guía de ingresos 270–290 M USD, margen GAAP 34–36 %, OpEx GAAP 162–168, EBITDA ajustado −20 a −14 M USD (E263). Usar el rango fechado como referencia de corto plazo, no resultado; cualquier hipótesis de Neutron o Iridium modifica el perímetro y deberá explicarse desde actividad, costes y financiación.\n\nLa estimación del 8 de agosto de 2023 para el tercer trimestre era de 73–77 M USD. El 26 de septiembre, tras un aplazamiento, la compañía la redujo a 66–68 (REV233). Las ventas de 67,661 quedaron 5,339 por debajo del mínimo original y 0,661 por encima del centro revisado. Si solo se modifica ese trimestre en la serie principal, quedan 2 por debajo, 10 dentro y 7 por encima. Se cumple el mínimo en 17/19 (89,47 %), con error medio firmado del 0,99 % y absoluto del 3,51 %. El margen GAAP realizado del 22,1206 % queda dentro de la guía original del 21–23 % y supera la revisada del 18–20 %. Las tablas de márgenes conservan la fecha original.\n\nPara 4T23, la previsión de 65–69 y las ventas de 59,991 se mantienen. El intervalo de 59–61 se comunicó el 31 de enero de 2024, ya cerrado el ejercicio (PRE234). Contarlo como una predicción mejoraría artificialmente la precisión. La raya de la tabla indica que no se ha usado una segunda comunicación para ese trimestre.\n\nLa conciliación anual de E224 permite recuperar el EBITDA ajustado de 2021, −43,762 M USD, frente a los −48 del plan de salida a bolsa. El resultado fue 4,238 mejor que la previsión. Los cuatro ejercicios posteriores quedaron por debajo del plan. La desviación adversa de 2025 fue de 269,190 M, diferencia entre −101,190 y +168. Se trata de un contraste con el plan original, sujeto a cambios de perímetro y definiciones, y no de cinco incumplimientos de guías anuales contemporáneas.\n\nEn 3T26, las ventas superaron el techo de la banda en 267,834 − 265 = 2,834 y los gastos operativos excedieron su máximo en 169,260 − 149 = 20,260. El EBITDA ajustado de −18,047 quedó dentro del intervalo de −23 a −17. Para los próximos datos se conserva la guía de E263 sin una corrección arbitraria de ventas o gasto. En 7.7 se calcula qué implican sus extremos para el EBIT. Las dos últimas columnas del dictamen identifican la variable que se trasladará a 9.1 y el hecho que obligaría a modificarla.",
           "refs": [
             "K21",
             "K22",
@@ -3930,50 +4696,64 @@
                 "EBITDA ajustado plan",
                 "EBITDA ajustado real",
                 "FCF plan",
-                "CFO − CapEx real"
+                "CFO − CapEx real",
+                "Real menos plan EBITDA",
+                "Fuente de resultado"
               ],
               "rows": [
                 [
                   "2021",
                   "−48",
-                  "N/D",
+                  "−43,762",
                   "−76",
-                  "−97,490"
+                  "−97,490",
+                  "4,238",
+                  "E224 · comparativa de 2021"
                 ],
                 [
                   "2022",
                   "−20",
                   "−38,525",
                   "−73",
-                  "−148,950"
+                  "−148,950",
+                  "-18,525",
+                  "E224"
                 ],
                 [
                   "2023",
                   "26",
                   "−90,857",
                   "−11",
-                  "−153,574"
+                  "−153,574",
+                  "-116,857",
+                  "E234"
                 ],
                 [
                   "2024",
                   "119",
                   "−96,943",
                   "97",
-                  "−115,983"
+                  "−115,983",
+                  "-215,943",
+                  "E244"
                 ],
                 [
                   "2025",
                   "168",
                   "−101,190",
                   "149",
-                  "−321,806"
+                  "−321,806",
+                  "-269,190",
+                  "E254"
                 ],
                 [
                   "2026",
                   "340",
                   "−58,631 a −52,631 (9M + guía Q4)",
                   "311",
-                  "No cerrado"
+                  "No cerrado",
+                  "Ejercicio abierto",
+                  "E261, E262 y E263"
                 ]
               ]
             },
@@ -3983,50 +4763,66 @@
                 "Dimensión",
                 "Conclusión preliminar",
                 "Evidencia / reserva",
-                "Consecuencia para valoración"
+                "Consecuencia para valoración",
+                "Variable que deberá recoger 9.1",
+                "Condición de revisión"
               ],
               "rows": [
                 [
                   "Cumplimiento comercial a corto plazo",
                   "Favorable respecto al suelo; no garantía",
                   "16/19 con la guía del informe anterior. Revisiones documentadas para 3T23 y 1T24.",
-                  "Anclar al dato realizado y guía vigente; reconstruir ingresos por volumen y precio"
+                  "Anclar al dato realizado y guía vigente; reconstruir ingresos por volumen y precio",
+                  "Ingreso por segmento, volumen y precio",
+                  "Cambiar el punto inicial ante actualización fechada, nuevas entregas o bajas contractuales"
                 ],
                 [
                   "Cumplimiento plurianual",
                   "Desfavorable frente al plan 2021",
                   "Solo 1/5 ejercicios cerrados supera previsión; cambios de perímetro",
-                  "No extrapolar plan 2027 vencido como guidance vigente"
+                  "No extrapolar plan 2027 vencido como guidance vigente",
+                  "Calendario de paso a EBIT y FCF positivos",
+                  "Exigir rentabilidad realizada y puente de costes antes de adelantarla"
                 ],
                 [
                   "Sesgo de previsión",
                   "Diferente según horizonte y variable",
                   "Ventas próximas a neutralidad; margen bruto frecuentemente no adverso; OpEx GAAP menos fiable y plan de rentabilidad y fechas tecnológicas históricamente optimistas",
-                  "Separar trayectoria comercial de mejora económica"
+                  "Separar trayectoria comercial de mejora económica",
+                  "Margen bruto, I+D y administración sobre ventas",
+                  "Revisar el gasto si la desviación no procede de cambios de perímetro o partidas identificadas"
                 ],
                 [
                   "Credibilidad vigente",
                   "Selectiva, condicionada a ejecución",
                   "Electron operativo; Neutron aún no probado en vuelo orbital",
-                  "No asignar prima reputacional ni asumir cadencia futura"
+                  "No asignar prima reputacional ni asumir cadencia futura",
+                  "Inicio y cadencia de Neutron",
+                  "Revisar tras vuelo y aceptación comercial. Separar el efecto de nuevos retrasos"
                 ],
                 [
                   "Evidencia favorable",
                   "Capacidad industrial y comercial demostrada",
                   "Backlog y lanzamientos; no equivalen a caja libre",
-                  "Modelar utilización, ejecución contractual y cobro"
+                  "Modelar utilización, ejecución contractual y cobro",
+                  "Cartera realizable y anticipo cobrado",
+                  "Comparar el calendario con ingresos por avance y el cobro con la facturación"
                 ],
                 [
                   "Evidencia adversa",
                   "Desfase en monetización, gasto y capital",
                   "EBITDA negativo, FCF negativo, emisiones y retrasos",
-                  "Sensibilizar costes, inversión, calendario y base de acciones"
+                  "Sensibilizar costes, inversión, calendario y base de acciones",
+                  "Inversión, circulante, deuda y acciones al cierre",
+                  "Actualizar al ejecutar la inversión, liquidar instrumentos o modificar contraprestaciones"
                 ],
                 [
                   "Reservas y efecto concreto",
                   "No ratificado",
                   "Revisiones de guías no exhaustivas, audio, saldos e incentivos comparables parciales y revisión independiente pendientes",
-                  "Mantener bloqueada aprobación de G02 y escenario definitivo"
+                  "Mantener bloqueada aprobación de G02 y escenario definitivo",
+                  "Diferencias de perímetro y fiabilidad de los supuestos",
+                  "Reabrir la evaluación ante transcripción primaria contradictoria o nueva evidencia financiera"
                 ]
               ]
             }
@@ -4034,8 +4830,8 @@
         },
         {
           "id": "6.7",
-          "status": "in_progress",
-          "body": "La política observada prioriza reinversión, desarrollo Neutron, adquisiciones y financiación externa. Las siete combinaciones de negocio documentadas en las notas de compra suman 678,906 M USD de contraprestación contable y 299,076 de goodwill (44,05 %); no son íntegramente efectivo pagado. El resultado parcial conjunto de Mynaric y Motiv tras cierre fue −25,888 M USD sobre 46,534 de ingresos; no demuestra fracaso definitivo ni sinergias realizadas. FY2025 CapEx 156,285 e I+D 270,716 M USD; el gasto de I+D ya está en resultados y no se suma de nuevo al FCF. El puente de financiación 9M26 recoge entradas netas de equity y forwards de 3.875,164 M USD. La estrategia mejora capacidad y liquidez, pero no acredita todavía retorno positivo sobre el capital. Iridium exige un caso separado de cierre/no cierre y vencimientos de Aireon; no presumir refinanciación. Se mantienen pendientes la evaluación por proyecto, el coste económico de oportunidad y el contraste de la asignación frente a creación de valor por acción. Q3 2026: CFO 7,153 menos CapEx 31,073 = FCF de caja −23,920 M USD. Liquidez contable de 4.703,849 M USD menos deuda contable 3,005 (sin arrendamientos) = 4.700,844 M de caja neta aritmética; no es efectivo libre después de transacciones y compromisos. El número de títulos equivalentes aumentó de 450.180.479 al cierre de 2021 a 680.114.963 al cierre de Q3 2026, un 51,08 %; la fracción de propiedad de un tenedor con número fijo de títulos pasa teóricamente a 450.180.479/680.114.963 = 66,19 % de la inicial, sin atribuir la totalidad del aumento a remuneración. En 9M26, respecto a 589.525.802 al cierre de 2025, aumento de 15,37 %. El cálculo usa la base equivalente documentada, incluyendo preferentes convertibles uno a uno y tratamiento de forwards; no es media ponderada EPS ni sustituye el puente totalmente diluido de G03. No extrapolar el 51,08 % como tasa futura. La emisión financia expansión: analizar si valor incremental del capital invertido supera su coste y efecto por acción.",
+          "status": "developed",
+          "body": "La política observada prioriza reinversión, desarrollo Neutron, adquisiciones y financiación externa. Las siete combinaciones de negocio documentadas en las notas de compra suman 678,906 M USD de contraprestación contable y 299,076 de goodwill (44,05 %); no son íntegramente efectivo pagado. El resultado parcial conjunto de Mynaric y Motiv tras cierre fue −25,888 M USD sobre 46,534 de ingresos; no demuestra fracaso definitivo ni sinergias realizadas. FY2025 CapEx 156,285 e I+D 270,716 M USD; el gasto de I+D ya está en resultados y no se suma de nuevo al FCF. El puente de financiación 9M26 recoge entradas netas de equity y forwards de 3.875,164 M USD. La estrategia mejora capacidad y liquidez, pero no acredita todavía retorno positivo sobre el capital. Iridium exige un caso separado de cierre/no cierre y vencimientos de Aireon; no presumir refinanciación. La comparación siguiente distingue el rendimiento inicial de las compras, el coste de oportunidad de la liquidez y la creación de valor por acción. Faltan flujos posteriores por activo para estimar la rentabilidad de cada proyecto. Q3 2026: CFO 7,153 menos CapEx 31,073 = FCF de caja −23,920 M USD. Liquidez contable de 4.703,849 M USD menos deuda contable 3,005 (sin arrendamientos) = 4.700,844 M de caja neta aritmética; no es efectivo libre después de transacciones y compromisos. El número de títulos equivalentes aumentó de 450.180.479 al cierre de 2021 a 680.114.963 al cierre de Q3 2026, un 51,08 %; la fracción de propiedad de un tenedor con número fijo de títulos pasa teóricamente a 450.180.479/680.114.963 = 66,19 % de la inicial, sin atribuir la totalidad del aumento a remuneración. En 9M26, respecto a 589.525.802 al cierre de 2025, aumento de 15,37 %. El cálculo usa la base equivalente documentada, incluyendo preferentes convertibles uno a uno y tratamiento de forwards; no es media ponderada EPS ni sustituye el puente totalmente diluido de G03. No extrapolar el 51,08 % como tasa futura. La emisión financia expansión: analizar si valor incremental del capital invertido supera su coste y efecto por acción.\n\nEl contrafactual mantiene fijos los 516,560266 millones de títulos medios de 9M25 (A) frente a 629,298251 en 9M26 (B). Para los importes X e Y de 2025 y 2026 de las tablas 5.2 y 5.4, el efecto del cambio en la partida es (Y − X) / A. El del denominador es Y / B − Y / A. La suma reproduce Y / B − X / A antes de redondear. Este ejercicio mantiene los resultados dados. No supone que la expansión hubiera sido financiable sin emitir.\n\nEn ventas y beneficio bruto, la actividad por acción aumenta pese al crecimiento de los títulos. En EBIT y flujo libre, la pérdida por acción disminuye por el mayor número de acciones. Con el denominador fijo, ambos empeoran. Es una mejora comercial real y una señal económica todavía insuficiente para concluir que la reinversión creó valor.\n\nLa ventana de observación va desde la toma de control hasta diciembre del año indicado, o hasta septiembre en 2026. PSC y ASI aparecen juntas porque K21 agrega su aportación. De seis observaciones, solo Motiv presenta EBIT positivo. Los plazos, costes de integración y amortizaciones son distintos. Dividir el primer EBIT parcial por el precio de compra no mediría el retorno anual ni el rendimiento de la inversión hasta hoy.\n\nEl precio contable de cada operación suma efectivo, acciones valoradas a la adquisición y pagos contingentes iniciales. Mynaric tiene efectivo nominal sin importe separado en la asignación. Los 155,300 M USD del acuerdo y los 160,802 de la valoración contable emplean bases distintas. Esta última usa 2.277.002 títulos × 70,62 USD. En GEOST la contraprestación contingente inicial de 18,258 no equivale a su máximo contractual de 50 en efectivo. En Motiv el máximo es de 20 en acciones. La obligación conjunta registrada pasa de 7,634 a 11,230 tras sumar 5,654 y restar 2,058 por revisión de valor razonable (Q326, nota de valor razonable).\n\nPara el consumo de caja se utiliza el flujo publicado. En 2026 se abonaron 8,021 M netos en el primer trimestre, 44,271 − 8,021 = 36,250 en el segundo y cero en el tercero (Q126, Q226 y Q326). Restar de la contraprestación en efectivo de Motiv los saldos adquiridos de Motiv y Mynaric da 38,885 − 3,867 − 1,304 = 33,714. Esa comparación deja 10,557 M del acumulado sin una atribución completa por operación, incluidos los 8,021 anteriores a ambas compras. No se asigna la diferencia a sinergias, sobrecostes o fraude.\n\nComo alternativa líquida de corto plazo se toma una letra del Tesoro estadounidense valorada el 30 de septiembre en 24.763.337 USD para cobrar 25.000.000 el 31 de diciembre (TB26). Mantenerla hasta vencimiento habría proporcionado, si se paga el nominal, 25.000.000 / 24.763.337 − 1 = 0,9557 % bruto en el trimestre. Se aplica esa fracción a un importe igual al capital desembolsado, sin comisiones ni impuestos y suponiendo disponibilidad el 30 de septiembre. Es un contraste de escala prospectivo, no interés históricamente perdido ni tasa de descuento del proyecto. La alternativa industrial debe compensar además duración, riesgo y capital futuro. No se compara directamente un EBIT parcial pasado con ese interés.\n\nLa empresa ha logrado ampliar el balance colocando acciones y reducir el principal convertible. En cambio, no se puede afirmar todavía que las compras y Neutron remuneren el capital. Para cambiar el dictamen deben observarse entregas, margen tras la integración, inversión adicional y cobros por activo. El contraste en 9.1 debe mantener la alternativa de no cierre de Iridium, la posibilidad de retraso de Neutron y el número de títulos tras cada fuente de financiación. En septiembre, la compañía dio por financiada la compra de Iridium y canceló el compromiso puente. La prueba pendiente es la rentabilidad de la operación tras el coste financiero y la dilución. La tabla de 8.4 distingue pago inicial, deuda que puede continuar y costes del folleto original.",
           "refs": [
             "K22",
             "K23",
@@ -4043,7 +4839,15 @@
             "Q326",
             "IRDM",
             "MERGER",
-            "K21"
+            "K21",
+            "Q126",
+            "Q226",
+            "K24",
+            "TB26",
+            "E263",
+            "ID22",
+            "N8K",
+            "IRFIN"
           ],
           "tables": [
             {
@@ -4141,6 +4945,205 @@
                   "Títulos equivalentes 2021 / 2025 / Q3 26",
                   "450.180.479 / 589.525.802 / 680.114.963",
                   "Fechas de cierre, no media EPS"
+                ]
+              ]
+            },
+            {
+              "title": "Qué explica el cambio por acción · nueve meses de cada año · USD",
+              "columns": [
+                "Partida",
+                "2025",
+                "2026 con títulos de 2025",
+                "Efecto negocio",
+                "Efecto denominador",
+                "2026 observado",
+                "Variación total"
+              ],
+              "rows": [
+                [
+                  "Ventas",
+                  "0,8172",
+                  "1,3595",
+                  "0,5422",
+                  "-0,2435",
+                  "1,1159",
+                  "0,2987"
+                ],
+                [
+                  "Beneficio bruto",
+                  "0,2690",
+                  "0,4862",
+                  "0,2172",
+                  "-0,0871",
+                  "0,3991",
+                  "0,1301"
+                ],
+                [
+                  "EBIT",
+                  "-0,3442",
+                  "-0,3730",
+                  "-0,0288",
+                  "0,0668",
+                  "-0,3062",
+                  "0,0380"
+                ],
+                [
+                  "Resultado neto",
+                  "-0,2813",
+                  "-0,3368",
+                  "-0,0555",
+                  "0,0603",
+                  "-0,2764",
+                  "0,0048"
+                ],
+                [
+                  "FCF de caja",
+                  "-0,4019",
+                  "-0,4093",
+                  "-0,0074",
+                  "0,0733",
+                  "-0,3360",
+                  "0,0659"
+                ]
+              ]
+            },
+            {
+              "title": "Las siete adquisiciones · aportación incluida desde el cierre en su primer período · M USD",
+              "columns": [
+                "Compra",
+                "Hasta",
+                "Precio contable",
+                "Ventas",
+                "EBIT",
+                "Margen EBIT",
+                "Nota de compras"
+              ],
+              "rows": [
+                [
+                  "Sinclair",
+                  "2020",
+                  "12,340",
+                  "2,075",
+                  "-0,936",
+                  "-45,11 %",
+                  "K21 · K22"
+                ],
+                [
+                  "PSC y ASI",
+                  "2021",
+                  "92,955",
+                  "6,617",
+                  "-3,877",
+                  "-58,59 %",
+                  "K21 · K22"
+                ],
+                [
+                  "SolAero",
+                  "2022",
+                  "76,181",
+                  "81,188",
+                  "-12,533",
+                  "-15,44 %",
+                  "K22"
+                ],
+                [
+                  "GEOST",
+                  "2025",
+                  "292,089",
+                  "11,946",
+                  "-8,314",
+                  "-69,60 %",
+                  "K25 · Q326"
+                ],
+                [
+                  "Mynaric",
+                  "Hasta sep. 26",
+                  "160,802",
+                  "39,237",
+                  "-26,896",
+                  "-68,55 %",
+                  "Q326"
+                ],
+                [
+                  "Motiv",
+                  "Hasta sep. 26",
+                  "44,539",
+                  "7,297",
+                  "1,008",
+                  "13,81 %",
+                  "Q326"
+                ]
+              ]
+            },
+            {
+              "title": "Precio contable y medio de pago · M USD · Q326, nota 4",
+              "columns": [
+                "Operación",
+                "Efectivo en PPA",
+                "Acciones a valor razonable",
+                "Pago contingente inicial",
+                "Precio total",
+                "Caja adquirida"
+              ],
+              "rows": [
+                [
+                  "GEOST",
+                  "136,178",
+                  "137,653",
+                  "18,258",
+                  "292,089",
+                  "1,280"
+                ],
+                [
+                  "Mynaric",
+                  "0,000",
+                  "160,802",
+                  "0,000",
+                  "160,802",
+                  "1,304"
+                ],
+                [
+                  "Motiv",
+                  "38,885",
+                  "0,000",
+                  "5,654",
+                  "44,539",
+                  "3,867"
+                ]
+              ]
+            },
+            {
+              "title": "Coste de oportunidad de liquidez · 30 de septiembre a 31 de diciembre de 2026 · M USD",
+              "columns": [
+                "Capital de referencia",
+                "Base",
+                "Interés bruto equivalente",
+                "Alcance"
+              ],
+              "rows": [
+                [
+                  "Por cada 100 M",
+                  "100,000",
+                  "0,956",
+                  "Escala de comparación"
+                ],
+                [
+                  "Inversión productiva de 9M26",
+                  "84,185",
+                  "0,805",
+                  "Referencia de tamaño"
+                ],
+                [
+                  "Pagos netos por compras de 9M26",
+                  "44,271",
+                  "0,423",
+                  "Excluye acciones"
+                ],
+                [
+                  "Suma de los dos desembolsos",
+                  "128,456",
+                  "1,228",
+                  "Sin añadir I+D ni contraprestación en títulos"
                 ]
               ]
             }
@@ -4290,28 +5293,193 @@
         },
         {
           "id": "7.7",
-          "status": "in_progress",
-          "body": "La estrategia combina acceso al espacio, ampliación de sistemas y componentes, desarrollo Neutron y eventual entrada en conectividad mediante Iridium. Los objetivos del Investor Day de 2022 de coste de ventas 45–50 %, I+D 15–18 % y SG&A 10–12 % eran metas sin fecha definitiva; el margen bruto implícito 50–55 % no es el realizado. FY2025 margen bruto 34,43 %, I+D/ventas 44,98 %. DAFO/CAME integrados en 7.1–7.6. Contrastar el plan 2022 con FY25: SG&A/ventas 27,47 % y EBIT/ventas −38,03 %. La diferencia frente a aspiraciones a largo plazo no constituye por sí misma incumplimiento de una fecha que no se fijó. El modelo deberá incluir la transición de costes necesaria para acercarse a dichos objetivos y un caso sin convergencia.",
+          "status": "developed",
+          "body": "La estrategia combina lanzamientos, fabricación y servicios. El Investor Day de septiembre de 2022 (ID22, páginas 89 a 91) fijó objetivos de estructura de costes a largo plazo sin una fecha de cumplimiento. Se comparan con los estados GAAP como referencia de magnitud. La compra de negocios y una eventual integración de Iridium cambian la combinación de actividades, por lo que la estructura histórica de costes no se traslada mecánicamente al nuevo grupo.\n\nEl extremo menos exigente requiere un 50 % de margen bruto, I+D del 18 % y administración y ventas del 12 %. De ahí resulta 50 − 18 − 12 = 20 % de margen operativo. El otro extremo da 55 − 15 − 10 = 30 %. Es una combinación aritmética de las partidas del plan y no una guía fechada de EBIT. Las columnas históricas dividen cada partida por las ventas de 5.1 y 5.2. La última columna mide los puntos que habría que mejorar para alcanzar el extremo menos exigente desde 9M26.\n\nEl margen operativo de 9M26 tendría que mejorar 47,44 puntos para llegar al 20 %. Con las ventas actuales y el mínimo de la estructura objetivo, el EBIT de nueve meses sería 702,248 × 20 % = 140,450 M USD, frente a −192,672 realizados. La distancia de 333,122 M se reparte entre mayor beneficio bruto (702,248 × 50 % − 251,140 = 99,984), reducción relativa de I+D (261,330 − 702,248 × 18 % = 134,925) y administración (182,482 − 702,248 × 12 % = 98,212). Las diferencias de milésimas se deben al redondeo. La comparación mantiene ventas constantes para medir la distancia, sin prescribir recortes.\n\nA corto plazo, E263 permite calcular el beneficio bruto del cuarto trimestre como ventas × margen. Se restan gastos operativos y se suman los nueve meses realizados para obtener el EBIT anual implícito. Se combinan los límites opuestos de ingresos, margen y gasto para acotar la aritmética. No se asigna probabilidad conjunta a los extremos. Incluso la combinación favorable arroja pérdidas. En el centro, 165 / 35 % = 471,429 M USD de ventas trimestrales serían necesarios para cubrir el gasto si permanecieran constantes los costes operativos y el margen bruto. La prueba inversa, con 280 de ventas, exige 165 / 280 = 58,93 % de margen bruto. Ninguna de las dos es una previsión.\n\nLa guía incluye 45 M USD de ingreso neto por intereses y una media básica de 681 millones de acciones, incluidos unos 41 millones de preferentes. El interés queda fuera del EBIT. La media ya incorpora las preferentes y no se añaden otra vez. El contraste con el plan de 2021 se desarrolla en 6.6. En 9.1 habrá que separar el ahorro por escala del crecimiento adquirido y de los cambios en el calendario de Neutron.",
           "refs": [
             "ID22",
             "K25",
             "Q326",
-            "MERGER"
+            "MERGER",
+            "E263",
+            "E262",
+            "SPAC",
+            "K24",
+            "N8K"
           ],
-          "tables": []
+          "tables": [
+            {
+              "title": "Distancia al modelo de costes de 2022 · porcentajes de las ventas",
+              "columns": [
+                "Partida",
+                "Objetivo ID22",
+                "2025",
+                "9M26",
+                "12 meses a sep. 26",
+                "Mejora necesaria, puntos"
+              ],
+              "rows": [
+                [
+                  "Coste de ventas",
+                  "45–50 %",
+                  "65,57 %",
+                  "64,24 %",
+                  "63,79 %",
+                  "14,24"
+                ],
+                [
+                  "Margen bruto",
+                  "50–55 %",
+                  "34,43 %",
+                  "35,76 %",
+                  "36,21 %",
+                  "14,24"
+                ],
+                [
+                  "I+D",
+                  "15–18 %",
+                  "44,98 %",
+                  "37,21 %",
+                  "38,57 %",
+                  "19,21"
+                ],
+                [
+                  "Administración y ventas",
+                  "10–12 %",
+                  "27,47 %",
+                  "25,99 %",
+                  "25,28 %",
+                  "13,99"
+                ],
+                [
+                  "Margen operativo implícito",
+                  "20–30 %",
+                  "-38,03 %",
+                  "-27,44 %",
+                  "-27,64 %",
+                  "47,44"
+                ]
+              ]
+            },
+            {
+              "title": "Guía del cuarto trimestre de 2026 y resultado operativo implícito · E263 y Q326 · M USD",
+              "columns": [
+                "Combinación",
+                "Ventas 4T",
+                "Margen bruto",
+                "B. bruto",
+                "Gastos operativos",
+                "EBIT 4T",
+                "Ventas año",
+                "EBIT año",
+                "Margen EBIT año"
+              ],
+              "rows": [
+                [
+                  "Extremo inferior del EBIT",
+                  "270,000",
+                  "34,00 %",
+                  "91,800",
+                  "168,000",
+                  "-76,200",
+                  "972,248",
+                  "-268,872",
+                  "-27,65 %"
+                ],
+                [
+                  "Centros de las bandas",
+                  "280,000",
+                  "35,00 %",
+                  "98,000",
+                  "165,000",
+                  "-67,000",
+                  "982,248",
+                  "-259,672",
+                  "-26,44 %"
+                ],
+                [
+                  "Extremo superior del EBIT",
+                  "290,000",
+                  "36,00 %",
+                  "104,400",
+                  "162,000",
+                  "-57,600",
+                  "992,248",
+                  "-250,272",
+                  "-25,22 %"
+                ]
+              ]
+            }
+          ]
         },
         {
           "id": "7.8",
-          "status": "in_progress",
-          "body": "El contraste muestra capacidad comercial y tecnológica en Electron y expansión de Space Systems, pero una rentabilidad operativa y de capital aún negativa. Neutron e Iridium amplían el mercado potencial y también elevan exposición de ejecución, integración y capital. La evaluación final requiere comprobar los supuestos de maduración, coste y financiación, y resolver si el crecimiento puede convertirse en flujo económico por acción. No se emite aún dictamen estratégico definitivo. La ejecución comercial trimestral no resuelve el incumplimiento del plan plurianual de rentabilidad. La compra de activos, captación de contratos y aumento de liquidez son medios; la prueba de éxito es el valor económico incremental por título después de costes y financiación. El dictamen de 6.6 y las condiciones de 11.4 se trasladan a la modelización.",
+          "status": "developed",
+          "body": "La dirección ha conseguido vender más por acción y captar fondos para crecer. Todavía no ha demostrado que esa expansión cubra el coste del capital. El mejor argumento a favor es el aumento del beneficio bruto de 0,2690 a 0,3991 USD por acción media en nueve meses. El principal argumento en contra es que, con el mismo número de títulos, el flujo libre habría empeorado de −0,4019 a −0,4093 USD por acción. El importe observado de −0,3360 incorpora la ampliación del denominador (6.7).\n\nEl veredicto estratégico es selectivo. La actividad comercial existente ofrece un punto de partida observable. Una mejora sostenida de la rentabilidad exige demostrar economías de escala y control del gasto. La evidencia disponible descarta dar por alcanzado el modelo de costes de 2022, atribuir rentabilidad plena a una misión contratada antes del primer vuelo o suponer que la caja de Iridium está disponible en Rocket Lab. Tampoco justifica declarar destruidas todas las inversiones por su pérdida inicial. La evaluación deberá revisarse con entregas, cobros y costes posteriores a la integración.",
           "refs": [
             "K25",
             "Q326",
             "N8K",
             "IRDM",
-            "SPAC"
+            "SPAC",
+            "IRFIN",
+            "MERGER",
+            "E263",
+            "ID22",
+            "Q126",
+            "Q226",
+            "SDA",
+            "SDA2",
+            "TB26"
           ],
-          "tables": []
+          "tables": [
+            {
+              "title": "Decisiones de la dirección y consecuencias para el modelo",
+              "columns": [
+                "Decisión",
+                "Prueba favorable",
+                "Evidencia adversa o límite",
+                "Tratamiento en 9.1",
+                "Qué cambiaría la lectura"
+              ],
+              "rows": [
+                [
+                  "Escalar lanzamientos",
+                  "El ingreso medio por misión sube de 8,2 a 8,7 M USD en nueve meses",
+                  "El margen bruto de Launch cae del 58,06 % al 35,33 % entre terceros trimestres",
+                  "Proyectar volumen, precio y coste por separado. No extrapolar un margen trimestral",
+                  "Márgenes por misión sostenidos después de cambios de mezcla · Q326 y 5.3"
+                ],
+                [
+                  "Aumentar peso de sistemas",
+                  "Crecen la facturación y el margen bruto de nueve meses",
+                  "Las compras y la revisión de costes influyen en las cifras",
+                  "Retirar solapamientos y condicionar el margen a hitos y costes pendientes",
+                  "Reconocimiento por avance seguido de cobro y entregas sin nuevas correcciones · Q326 y 5.9"
+                ],
+                [
+                  "Desarrollar Neutron",
+                  "Hay 16 misiones contratadas",
+                  "El primer vuelo se ha desplazado a 2027 y la I+D no está separada por completo",
+                  "Abrir una rama de retraso con gasto previo e ingresos condicionados",
+                  "Disponibilidad comercial, vuelos realizados y costes observables · N8K y E263"
+                ],
+                [
+                  "Comprar e integrar empresas",
+                  "Motiv aporta EBIT positivo desde el cierre",
+                  "Mynaric y Motiv juntas registran −25,888 M de EBIT parcial",
+                  "No asumir sinergias de costes antes de medir integración e inversión",
+                  "Beneficio incremental que sobreviva a reinversión y dilución · Q326 y 6.7"
+                ],
+                [
+                  "Comprar Iridium",
+                  "La enmienda permite conservar el préstamo y la empresa afirma disponer de financiación",
+                  "Sigue la deuda y aumenta el diferencial si cierra. Ya se emitieron acciones",
+                  "Separar cierre y no cierre. Actualizar deuda, garantías y canje, sin duplicar la caja",
+                  "Confirmación del cierre, liquidación, costes financieros y evolución de abonados · IRFIN, MERGER, IRDM y 8.4"
+                ]
+              ]
+            }
+          ]
         },
         {
           "id": "8.1",
@@ -4474,15 +5642,17 @@
         },
         {
           "id": "8.4",
-          "status": "in_progress",
-          "body": "La adquisición de Iridium añadiría servicios y una red instalada, pero requiere autorización, canje, caja y financiación de la futura constelación. El contrato establece 27 USD en efectivo por acción elegible y relación de canje limitada entre 0,24 y 0,4 con collar. No se presume el número elegible al cierre. Aireon añade un préstamo de pago aplazado nominal 183,4 M USD y posibles supuestos de amortización anticipada. Las opcionalidades se valorarán por ramas condicionadas, no como ventas históricas de RKLB.\n\nIridium se analiza como compañía separada. Los servicios comerciales crecieron 29,3 M USD, de 394,7 a 424,0. De ese incremento, 26,3 corresponden a ingresos de Aireon incorporados en 2026. Si solo se restan esos ingresos, quedan 3,0 de crecimiento y una tasa del 0,76 % sobre la base de 2025. Este cálculo mantiene el resto de partidas sin ajustar. La expansión de terminales IoT convive con una caída de ingresos mensuales por usuario. El contrato EMSS aporta una tarifa fija anual de 110,5 M USD con extensión confirmada hasta marzo de 2027. Su facturación no depende del número de abonados.\n\nLa caja libre de Iridium de 202,468 M USD de nueve meses (3.14) es anterior a la financiación de la eventual compra y a las necesidades futuras de renovación de la red. Su deuda neta de 2.041,475 M tampoco se incorpora hoy a Rocket Lab. Globalstar permite contrastar la tendencia de IoT. Viasat refleja competencia en conectividad marítima, con una definición más amplia que los servicios móviles por satélite. El crecimiento en cada línea divide ventas del período de 2026 entre las de 2025 y resta uno.",
+          "status": "developed",
+          "body": "La adquisición de Iridium añadiría servicios y una red instalada, pero requiere autorización, canje, caja y financiación de la futura constelación. El contrato establece 27 USD en efectivo por acción elegible y relación de canje limitada entre 0,24 y 0,4 con collar. No se presume el número elegible al cierre. Aireon añade un préstamo de pago aplazado nominal 183,4 M USD y posibles supuestos de amortización anticipada. Las opcionalidades se valorarán por ramas condicionadas, no como ventas históricas de RKLB.\n\nIridium se analiza como compañía separada. Los servicios comerciales crecieron 29,3 M USD, de 394,7 a 424,0. De ese incremento, 26,3 corresponden a ingresos de Aireon incorporados en 2026. Si solo se restan esos ingresos, quedan 3,0 de crecimiento y una tasa del 0,76 % sobre la base de 2025. Este cálculo mantiene el resto de partidas sin ajustar. La expansión de terminales IoT convive con una caída de ingresos mensuales por usuario. El contrato EMSS aporta una tarifa fija anual de 110,5 M USD con extensión confirmada hasta marzo de 2027. Su facturación no depende del número de abonados.\n\nLa caja libre de Iridium de 202,468 M USD de nueve meses (3.14) es anterior a la financiación de la eventual compra y a las necesidades futuras de renovación de la red. Su deuda neta de 2.041,475 M tampoco se incorpora hoy a Rocket Lab. Globalstar permite contrastar la tendencia de IoT. Viasat refleja competencia en conectividad marítima, con una definición más amplia que los servicios móviles por satélite. El crecimiento en cada línea divide ventas del período de 2026 entre las de 2025 y resta uno.\n\nLa financiación cambió después del folleto del 26 de agosto (MERGER). La simulación contable original trabajaba con 105.956.272 acciones de Iridium a junio y un canje ilustrativo de 0,3894, equivalente a unos 41.259.372 títulos nuevos. En efectivo, 105.956.272 × 27 USD = 2.860,819 M USD redondeados. El valor preliminar comunicado de los títulos es 2.860,533 M. Multiplicar los títulos por el precio medio ponderado redondeado de 69,33 USD da 2.860,512 M. Se conserva la diferencia de 0,021 sin ajustar el precio publicado. Los incentivos suman 80,682 + 5,443 + 7,674 = 93,799. Al añadir 1.774,721 de amortización de deuda, el valor contable preliminar publicado era 7.589,872 M. Es un cálculo histórico sobre una fecha simulada. El número de acciones, precio y deuda pueden cambiar.\n\nEl 15 de septiembre los acreedores permitieron mantener el préstamo y la línea renovable tras el cambio de control. La compañía comunicó haber cubierto la necesidad de financiación con las emisiones y la liquidez disponible. Canceló el compromiso puente de 3.600 M USD sin disponer de él. El 10-Q confirma ese cambio. No se computa el préstamo puente como caja ni como deuda. La enmienda permite retener el principal en lugar de devolverlo en la fecha de compra. Persiste la deuda y Rocket Lab USA asumirá una garantía al cierre.\n\nLa tabla modifica únicamente la amortización del préstamo antiguo. Los demás pagos se congelan para aislar su efecto. Los 18 y 229,236 M son hipótesis del folleto de agosto, no costes adicionales a deducir sin comprobar lo ya pagado. Otros préstamos, contraprestaciones, gastos incurridos y el efectivo entre septiembre y cierre exigen actualización. Por ello, 3.108,055 M es una sensibilidad y no la factura definitiva ni la deuda neta del grupo futuro.\n\nEl préstamo vence en septiembre de 2030. Si se selecciona SOFR, el diferencial pasaría de 2,25 a entre 2,50 y 3,00 puntos tras el cierre, según la calificación crediticia. Con SOFR y principal constantes, sobre los 1.774,721 M de la simulación anterior y por encima del suelo, el aumento anual sería de 4,437 a 13,310 M USD antes de coberturas. Es el incremento del diferencial y no el interés total. Para cada 100 puntos básicos adicionales de tipo sin cobertura, la sensibilidad anual sería 1.774,721 × 1 % = 17,747 M. El pago aplazado por Aireon es una obligación distinta. Requiere comprobar saldo, vencimiento y exigibilidad antes de incorporar la deuda de Iridium.\n\nSi la operación no se consuma, no se emiten los títulos de canje ni se paga el importe por acción. Las emisiones de mercado ya hechas seguirían en circulación. IRFIN prevé utilizar el remanente en crecimiento, adquisiciones u operaciones generales. El retorno de ese uso alternativo debe analizarse por separado.",
           "refs": [
             "IRDM",
             "MERGER",
             "FCC",
             "IRDM25",
             "GSAT",
-            "VSAT"
+            "VSAT",
+            "Q326",
+            "IRFIN"
           ],
           "tables": [
             {
@@ -4579,6 +5749,53 @@
                   "VSAT"
                 ]
               ]
+            },
+            {
+              "title": "Iridium · conciliación del desembolso del folleto y efecto aislado de la enmienda · M USD",
+              "columns": [
+                "Partida",
+                "Folleto de agosto",
+                "Mantener el préstamo",
+                "Variación de caja requerida",
+                "Fuente"
+              ],
+              "rows": [
+                [
+                  "Pago de 27 USD por acción",
+                  "2860,819",
+                  "2860,819",
+                  "0,000",
+                  "MERGER · nota de compra"
+                ],
+                [
+                  "Cancelación del préstamo principal",
+                  "1774,721",
+                  "0,000",
+                  "-1774,721",
+                  "MERGER · nota de ajustes e IRFIN"
+                ],
+                [
+                  "Coste de emisión supuesto",
+                  "18,000",
+                  "18,000",
+                  "0,000",
+                  "MERGER · ajuste de caja"
+                ],
+                [
+                  "Gastos previstos al cierre",
+                  "229,236",
+                  "229,236",
+                  "0,000",
+                  "MERGER · ajuste de caja"
+                ],
+                [
+                  "Total ilustrativo",
+                  "4882,776",
+                  "3108,055",
+                  "-1774,721",
+                  "Suma de las cuatro partidas"
+                ]
+              ]
             }
           ]
         },
@@ -4633,7 +5850,9 @@
             "IRDM",
             "RIDESHARE",
             "P26",
-            "Q226"
+            "Q226",
+            "IRFIN",
+            "MERGER"
           ],
           "tables": [
             {
@@ -4687,11 +5906,11 @@
                 [
                   "Iridium",
                   "Operación pendiente condicionada",
-                  "Perímetro, deuda, financiación; cierre/medio",
+                  "Perímetro, garantía y deuda tras el cierre",
                   "No asignar probabilidad sin método",
-                  "Caso cierre/no cierre y vencimientos",
-                  "Verificar autorizaciones y obligaciones",
-                  "IRDM/Q326"
+                  "Préstamo permitido hasta 2030, coste adicional y caso sin cierre",
+                  "Contrastar saldo, tipo y vencimientos, sin duplicar la colocación de agosto",
+                  "IRDM · IRFIN · Q326 · MERGER"
                 ],
                 [
                   "Gobierno y persona clave",
@@ -4708,8 +5927,8 @@
         },
         {
           "id": "11.3",
-          "status": "in_progress",
-          "body": "Señales de alerta: deterioro sostenido de costes y precio por misión, cancelaciones y menor conversión de cartera; revisiones adversas de costes a completar; incumplimiento de hitos Neutron; persistencia de consumo de caja y nuevas emisiones; cambios regulatorios o de financiación de Iridium. Los niveles cuantitativos deberán ligarse al modelo, no fijarse arbitrariamente antes de G03. Se incorporan como indicadores: evolución de cartera y proporción esperada a doce meses, nuevos ajustes de coste de contratos, avances de Neutron frente al calendario actualizado, FCF frente a nuevas emisiones y condiciones de Iridium. Los Forms 4 son señales a interpretar junto a planes y derechos; no sustituyen análisis de operaciones.",
+          "status": "developed",
+          "body": "Señales de alerta: deterioro sostenido de costes y precio por misión, cancelaciones y menor conversión de cartera; revisiones adversas de costes a completar; incumplimiento de hitos Neutron; persistencia de consumo de caja y nuevas emisiones; cambios regulatorios o de financiación de Iridium. Se emplean la guía fechada y los compromisos observables. Los umbrales de valoración corresponden a G03. Se incorporan como indicadores: evolución de cartera y proporción esperada a doce meses, nuevos ajustes de coste de contratos, avances de Neutron frente al calendario actualizado, FCF frente a nuevas emisiones y condiciones de Iridium. Los Forms 4 son señales a interpretar junto a planes y derechos; no sustituyen análisis de operaciones.",
           "refs": [
             "Q326",
             "E263",
@@ -4717,9 +5936,67 @@
             "IRDM",
             "FCC",
             "F4BECKJUL",
-            "F4SPICEDEC"
+            "F4SPICEDEC",
+            "IRFIN",
+            "MERGER",
+            "K25"
           ],
-          "tables": []
+          "tables": [
+            {
+              "title": "Control de la próxima publicación · referencias observables, sin probabilidades asignadas",
+              "columns": [
+                "Señal",
+                "Referencia",
+                "Cuándo revisar",
+                "Variable afectada",
+                "Fuente"
+              ],
+              "rows": [
+                [
+                  "Ventas del cuarto trimestre",
+                  "270–290 M USD",
+                  "Si se sitúan fuera del intervalo, separar volumen, aplazamiento y adquisiciones",
+                  "Ingreso de partida y entregas",
+                  "E263"
+                ],
+                [
+                  "Margen bruto y gasto del cuarto trimestre",
+                  "34–36 % y 162–168 M USD",
+                  "Si se desvía cualquiera, recalcular EBIT antes de cambiar el crecimiento",
+                  "Coste de ventas, I+D y administración",
+                  "E263 · 7.7"
+                ],
+                [
+                  "Cartera realizable",
+                  "Aproximadamente 33 % a doce meses al cierre de septiembre",
+                  "Si se modifica el horizonte o se cancelan contratos, distinguir pedidos nuevos de cartera inicial",
+                  "Reconocimiento y caja por hitos",
+                  "Q326 · 4.1"
+                ],
+                [
+                  "Pagos y cobros",
+                  "FCF de 9M26 de −211,439 M USD",
+                  "Si mejora por acción y empeora en total, separar la variación de títulos",
+                  "Necesidad de financiación y dilución",
+                  "Q326 · 5.8 y 6.7"
+                ],
+                [
+                  "Neutron",
+                  "Primer vuelo previsto a partir de 2027",
+                  "Si se revisa el calendario, desplazar entregas sin eliminar por defecto el gasto previo",
+                  "Cadencia e inversión",
+                  "N8K · E263"
+                ],
+                [
+                  "Iridium",
+                  "Enmienda vigente, cierre condicionado",
+                  "Al cambiar deuda, garantía, autorización o fecha de pago, rehacer el puente de caja",
+                  "Contraprestación, interés, acciones y liquidez",
+                  "IRFIN · MERGER · IRDM · Q326"
+                ]
+              ]
+            }
+          ]
         },
         {
           "id": "11.4",
@@ -4854,7 +6131,7 @@
         {
           "id": "13.4",
           "status": "developed",
-          "body": "14/12/2026: G01 ratificada por el propietario con las reservas documentales expresas, incluida fidelidad de transcripciones secundarias. G02 abierta; primera edición web progresiva integra el contenido desarrollado en negocio, mercado, competencia, análisis interno, economía financiera y avances de dirección. La valoración, auditoría adversarial, conclusión definitiva, PDF y plantilla de valoración permanecen pendientes. Esta edición no modifica las ratificaciones ni certifica los epígrafes por su mera publicación. Segunda edición de trabajo del 14/12/2026: amplía dirección, historial de guidance y asignación de capital; incorpora DAFO, CAME, condiciones de invalidación y puente causal. Se mantiene una puerta ratificada de cinco. Las reservas de trazabilidad y revisión independiente no se cierran por publicación. 15/12/2026: tercera edición de investigación con corte financiero preservado; reconstrucción del P&L trimestral, puente de margen y mix, comparación de remuneración/propiedad e incentivos de los equipos competidores, resolución procesal declarada y sensibilidad de guidance. Se conserva G02 abierta y no se modifica G01 ni se otorga dictamen al trabajo del autor.\n\n15/12/2026. La cuarta edición provisional mantiene el corte financiero del 14 de diciembre. Incorpora los dos diagramas de flujos, series trimestrales, crecimiento pro forma, comparación de grupos, mercados y captación por convocatorias. Distingue la rebaja de la guía de 3T23 de los resultados preliminares de 4T23. Siguen sin estimarse cuotas sin base pública, combinaciones no cerradas o un precio objetivo. La revisión de G02.09 queda pendiente y se mantiene G01 con sus reservas.",
+          "body": "14/12/2026: G01 ratificada por el propietario con las reservas documentales expresas, incluida fidelidad de transcripciones secundarias. G02 abierta; primera edición web progresiva integra el contenido desarrollado en negocio, mercado, competencia, análisis interno, economía financiera y avances de dirección. La valoración, auditoría adversarial, conclusión definitiva, PDF y plantilla de valoración permanecen pendientes. Esta edición no modifica las ratificaciones ni certifica los epígrafes por su mera publicación. Segunda edición de trabajo del 14/12/2026: amplía dirección, historial de guidance y asignación de capital; incorpora DAFO, CAME, condiciones de invalidación y puente causal. Se mantiene una puerta ratificada de cinco. Las reservas de trazabilidad y revisión independiente no se cierran por publicación. 15/12/2026: tercera edición de investigación con corte financiero preservado; reconstrucción del P&L trimestral, puente de margen y mix, comparación de remuneración/propiedad e incentivos de los equipos competidores, resolución procesal declarada y sensibilidad de guidance. Se conserva G02 abierta y no se modifica G01 ni se otorga dictamen al trabajo del autor.\n\n15/12/2026. La cuarta edición provisional mantiene el corte financiero del 14 de diciembre. Incorpora los dos diagramas de flujos, series trimestrales, crecimiento pro forma, comparación de grupos, mercados y captación por convocatorias. Distingue la rebaja de la guía de 3T23 de los resultados preliminares de 4T23. Siguen sin estimarse cuotas sin base pública, combinaciones no cerradas o un precio objetivo. La revisión de G02.09 queda pendiente y se mantiene G01 con sus reservas.\n\n15/12/2026. La quinta edición provisional mantiene el corte del 14 de diciembre. Incorpora el puente por acción, la conciliación de caja e inversión, el contraste de retornos, el historial de las siete adquisiciones, el EBITDA ajustado de 2021 documentado en E224 y la enmienda de la financiación de Iridium. Se corrige una frase duplicada en 5.2. El dictamen del analista de 6.6 se vincula a las variables que deberá considerar 9.1. G02.09 queda pendiente de revisión independiente. Las diferencias de atribución de caja de las adquisiciones y de costes de emisión quedan identificadas en 6.7 y 5.8.",
           "refs": [
             "Q326",
             "P26",
@@ -5443,6 +6720,18 @@
           "title": "Rocket Lab · Preliminar publicado el 31/01/2024",
           "url": "https://www.sec.gov/Archives/edgar/data/1819994/000095017024009142/rklb-ex99_1.htm",
           "locator": "Estimated preliminary results para el trimestre ya cerrado el 31/12/2023, fila Revenue."
+        },
+        {
+          "id": "TB26",
+          "title": "Letra del Tesoro estadounidense a diciembre de 2026 · valoración a 30/09/2026",
+          "url": "https://www.sec.gov/Archives/edgar/data/1376227/000110465926123985/ung-20260930x10q.htm",
+          "locator": "United States Natural Gas Fund, LP, 10-Q. Schedule of Investments, US Treasury Securities, vencimiento 31 de diciembre de 2026. Nominal y valor de mercado. Solo se usa el precio de la letra."
+        },
+        {
+          "id": "IRFIN",
+          "title": "Rocket Lab · Financiación de la compra de Iridium, 15/09/2026",
+          "url": "https://www.sec.gov/Archives/edgar/data/1819994/000175392626001771/g085951_ex99-1.htm",
+          "locator": "Anexo 99.1 del 8-K. Programa ATM de agosto, consentimiento de acreedores, garantía y cancelación del compromiso puente."
         }
       ]
     }
