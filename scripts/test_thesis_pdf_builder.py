@@ -288,7 +288,7 @@ class ThesisPDFTests(unittest.TestCase):
         for record in records:
             groups=mod.official_document_groups(self.theses,record["ticker"])
             originals=inventory.get(record["ticker"],[])
-            expected=[item["drive_id"] for item in originals]+[item[key] for item in originals for key in ("pdf_drive_id","txt_drive_id","csv_drive_id") if key in item]
+            expected=[item["drive_id"] for item in originals]+[item[key] for item in originals for key in ("pdf_drive_id","txt_drive_id","csv_drive_id","zip_drive_id") if key in item]
             self.assertEqual(sorted(x["drive_id"] for _,docs in groups for x in docs),sorted(expected))
         record=next(x for x in records if x["ticker"]=="NAUT")
         drawn=[]
@@ -348,13 +348,13 @@ class ThesisPDFTests(unittest.TestCase):
 
     def test_document_schema_supports_native_formats_and_unformatted_legacy(self):
         documents=[{"title":"Documento "+fmt,"drive_id":str(i)*24,"format":fmt}
-                   for i,fmt in enumerate(("pdf","html","txt","json","csv"),1)]
-        documents.append({"title":"Documento sin formato","drive_id":"6"*24})
+                   for i,fmt in enumerate(("pdf","html","txt","json","csv","zip"),1)]
+        documents.append({"title":"Documento sin formato","drive_id":"7"*24})
         catalog=self.document_catalog(documents)
         before=json.dumps(catalog,sort_keys=True)
         groups=mod.official_document_groups(catalog,"HIMS")
         self.assertEqual([label.split(" / ")[0] for label,_ in groups],
-                         ["PDF · lectura","HTML · originales","TXT · anexos y envíos completos","JSON · datos oficiales","CSV · tablas de consulta","Formato no identificado"])
+                         ["PDF · lectura","HTML · originales","TXT · anexos y envíos completos","JSON · datos oficiales","CSV · tablas de consulta","ZIP · paquete oficial","Formato no identificado"])
         self.assertEqual(json.dumps(catalog,sort_keys=True),before)
         legacy=self.document_catalog([documents[-1]])
         self.assertEqual(mod.official_document_groups(legacy,"HIMS"),[("Otros",[documents[-1]])])
@@ -362,8 +362,8 @@ class ThesisPDFTests(unittest.TestCase):
         self.assertEqual(mod.official_document_groups(legacy,"HIMS"),[("Otros",[documents[-1]])])
 
     def test_document_variants_reject_wrong_bases_invalid_ids_and_unknown_fields(self):
-        for field,base in (("pdf_drive_id","html"),("txt_drive_id","html"),("csv_drive_id","json")):
-            for fmt in (None,"pdf","html","txt","json","csv"):
+        for field,base in (("pdf_drive_id","html"),("txt_drive_id","html"),("csv_drive_id","json"),("zip_drive_id","html")):
+            for fmt in (None,"pdf","html","txt","json","csv","zip"):
                 if fmt==base:
                     continue
                 item={"title":"Documento","drive_id":"a"*24,field:"v"*24}
