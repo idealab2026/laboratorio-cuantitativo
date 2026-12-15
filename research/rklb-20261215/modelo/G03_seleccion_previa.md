@@ -1,0 +1,15 @@
+# RKLB | Regla de cálculo anterior a la salida
+
+15 de diciembre de 2026. Trabajo privado en paralelo a G02.09, sin ratificación ni publicación de objetivos. Se fija la regla antes de ejecutar la proyección. No se ha abierto la hoja histórica de RKLB. El precio fechado del mercado solo se usa como referencia en la tabla de retornos. Los términos de canje dependen de su propia ventana contractual.
+
+## Decisión
+
+En los 21 cierres estudiados no hay un solo flujo LTM de caja positivo. Incluso sin imputar mantenimiento, el flujo operativo normalizado aproximado es negativo. No hay parejas positivas comparables a cinco años. La mediana de EV/ventas mezcla cambios de perímetro, crecimiento mediante compras y una fuerte variación de caja. Se conserva para refutación, sin convertirla en un precio objetivo. Aplicar una prima a la fiabilidad comercial volvería a contar un efecto ya incluido en los volúmenes.
+
+El método de trabajo para una empresa industrial en transición es proyectar actividad y reinversión explícitas hasta 2031. A esa fecha se valora el negocio operativo con los flujos de transición de 2032 a 2036 y la capacidad de caja posterior. Siguiendo la excepción económica del protocolo para transiciones, no se asigna un múltiplo a un flujo negativo. Valor residual en 2036 = NOPAT 2037 × (1 − crecimiento / retorno incremental) / (coste de capital − crecimiento). Si no hay flujo sostenible o no se pueden pagar los compromisos de la trayectoria, suspender la salida. La caja que se requiere para operar no forma parte del excedente.
+
+**Financiación.** En el caso autónomo se evalúa primero la capacidad de pagar con liquidez existente. La rama de cierre se calcula aparte y no se pondera. Se mantienen los títulos emitidos y el anticipo ya cobrado. Las nuevas remuneraciones se tratan como coste efectivo equivalente dentro del margen. Los derechos previos se prueban como intervalo separado, sin sumar automáticamente unidades que pudiesen estar incluidas en el coste. Tratamiento prudente del anticipo sin prima futura. La salida se suspende si la nueva financiación necesaria no se especifica.
+
+**Contrastes.** Se calculará por separado un descuento a la fecha de valoración sin mezclarlo con el valor futuro y un contraste estático de mercado que conserva los flujos. El coste de fondos indicativo se obtiene del Treasury a diez años y de la beta histórica de RKLB frente a SPY multiplicada por la prima implícita de diciembre. Se conserva ese coste sin reducción discrecional en la transición. La sensibilidad separará el efecto de tasas y la operación. El horizonte y el 15 % se usan solo después de calcular valor. No se capitaliza un año transitorio de renovación de red de Iridium.
+
+**Límites.** Proyecciones de analista para identificar lo que exigiría el mercado. No son guía del emisor. El caso industrial, el contrafactual del plan sin fecha, el límite de éxito extraordinario y la alternativa de adquisición se mantienen separados. Las pruebas programáticas no aportan por sí mismas un dictamen de G03 ni de G04.
