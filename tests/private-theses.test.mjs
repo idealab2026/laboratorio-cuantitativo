@@ -501,7 +501,7 @@ test("9.10.1 explains an unmodelled HIMS case without assigning Bull, the plan o
  hims.extraordinaryStatus="not_modelled";
  hims.extraordinaryNote="Falta justificar el margen frente al alcista y financiar el crecimiento.";
  const naut=doc.records.find(r=>r.ticker==="NAUT");
- const check=record=>verifyPublicTheses({...doc,records:[record]});
+ const check=record=>verifyPublicTheses({...doc,records:doc.records.map(r=>r.ticker===record.ticker?record:r)});
  check(hims);
  assert.equal(hims.extraordinaryStatus,"not_modelled");
  assert.match(hims.extraordinaryNote,/alcista.*financiar/);
@@ -532,6 +532,35 @@ test("9.10.1 explains an unmodelled HIMS case without assigning Bull, the plan o
   assert.throws(()=>check({...sample,...patch}));
 });
 
+test("Study list joins existing dossiers and identity-only candidates without importing valuations",async()=>{
+ const {verifyPublicTheses,publicResearchRows,publicThesisTableRows,publicThesisCsv}=await import("../src/public-theses.mjs");
+ const doc=JSON.parse(readFileSync(new URL("../data/public-theses.json",import.meta.url),"utf8"));
+ verifyPublicTheses(doc);
+ const records=new Map(doc.records.map(r=>[r.ticker,r]));
+ const studyList=doc.study_list;
+ const selected=publicResearchRows([],records,{studyList,onlyStudy:true});
+ const all=publicResearchRows([],records,{studyList});
+ assert.equal(selected.length,38);
+ assert.equal(selected.filter(r=>r.pendingStudy).length,33);
+ assert.equal(all.length,63);
+ assert.equal(new Set(all.map(r=>r.issuer.ticker)).size,all.length);
+ assert.deepEqual(new Set(selected.map(r=>r.issuer.ticker)),new Set(studyList.map(r=>r.ticker)));
+ const existing=selected.filter(r=>!r.pendingStudy);
+ assert.deepEqual(existing.map(r=>r.issuer.ticker).sort(),["AMZN","META","MSFT","NFLX","NVDA"]);
+ const candidate=selected.find(r=>r.issuer.ticker==="AZO");
+ const local=new Map([["AZO",{base:99}]]);
+ const html=publicThesisTableRows([candidate],records,local,null);
+ assert.match(html,/Tesis pendiente/);
+ assert.doesNotMatch(html,/view=thesis|99,00|undefined/);
+ assert.equal(publicThesisCsv([candidate],records,local)[1][9],"N/D");
+ const historical=publicThesisTableRows(selected.filter(r=>r.issuer.ticker==="ECIT"),records,new Map(),null);
+ assert.match(historical,/Caso histórico/);
+ assert.doesNotMatch(historical,/tradingview/);
+ for(const invalid of [{ticker:"NEW",company:"Demo",market:"NYSE",baseCagr:23},{ticker:"MSFT",company:"Duplicate"},{ticker:"MSFT"},{ticker:"NEW",company:"https://example.invalid",market:"NYSE"}]){
+  assert.throws(()=>verifyPublicTheses({...doc,study_list:[...studyList,invalid]}));
+ }
+});
+
 test("HIMS 9.10.1 reproduces the separate price, CAGR, financing gap and counterfactuals",async()=>{
  const {himsExtraordinary,himsCommercialStress,reviseRecord94,renderHimsExtraordinary}=await import("../src/thesis-report.mjs");
  const {publicThesisTableRows,publicThesisCsv,verifyPublicTheses,orderedThesisRows}=await import("../src/public-theses.mjs");
@@ -540,7 +569,7 @@ test("HIMS 9.10.1 reproduces the separate price, CAGR, financing gap and counter
  const other=doc.records.find(r=>r.ticker==="NAUT");
  const {x,bull,plan,base,unit,breach,months,fixed,steady,capped,shocks,noVolume,noSavings,ref}=himsExtraordinary();
  const near=(a,b)=>assert.ok(Number.isFinite(a)&&Math.abs(a-b)<1e-8,a+" vs "+b);
- verifyPublicTheses({...doc,records:[record]});
+ verifyPublicTheses({...doc,records:doc.records.map(r=>r.ticker===record.ticker?record:r)});
  for(const [p,v] of [[base,32.01323734050795],[plan,39.89176485471164],[bull,51.217068913893165]])near(p.price,v);
  near(record.baseTarget,base.price);near(record.priceFor15,base.entry);near(record.bullTarget,bull.price);
  assert.deepEqual(x.annual.map(y=>y.growth),[.19,.19,.19,.19,.13]);
