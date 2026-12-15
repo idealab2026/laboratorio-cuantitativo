@@ -288,7 +288,7 @@
         {
           "id": "2.3",
           "status": "developed",
-          "body": "Electron vende acceso dedicado o compartido para cargas pequeñas; HASTE presta servicios de pruebas suborbitales a clientes institucionales. Space Systems suministra subsistemas solares, de actitud, separación, comunicaciones, estructuras, software y satélites completos, además de ingeniería y operación. Neutron es un futuro servicio de lanzamiento de clase media y no una capacidad en servicio. Los ingresos por producto individual y los márgenes de HASTE y Neutron no se desglosan de forma suficiente para estimar resultados autónomos.",
+          "body": "Electron vende acceso dedicado o compartido para cargas pequeñas; HASTE presta servicios de pruebas suborbitales a clientes institucionales. Space Systems suministra subsistemas solares, de actitud, separación, comunicaciones, estructuras, software y satélites completos, además de ingeniería y operación. Neutron es un futuro servicio de lanzamiento de clase media y no una capacidad en servicio. Los ingresos por producto individual y los márgenes de HASTE y Neutron no se desglosan de forma suficiente para estimar resultados autónomos.\n\nFlatellite obtuvo su primer programa comercial de constelación con Equatys. Rocket Lab entrega plataformas y software de tierra. Viasat, contratista principal, asume las cargas útiles, la integración y los sistemas de tierra integrados. Para NASA, el programa GDC combina fabricación, lanzamiento y operación. Se trata de prestaciones distintas y no se presume la misma rentabilidad.",
           "refs": [
             "K25",
             "Q326",
@@ -296,7 +296,10 @@
             "NEU",
             "N8K",
             "E263",
-            "HASTE"
+            "HASTE",
+            "EQUATYS",
+            "GDCNASA",
+            "GDCRK"
           ],
           "tables": [
             {
@@ -351,6 +354,26 @@
                   "Productos y servicios a terceros",
                   "540,925 M USD de ventas de segmento en nueve meses de 2026",
                   "Q326"
+                ],
+                [
+                  "Flatellite e InterMission",
+                  "Space Systems",
+                  "Viasat para Equatys",
+                  "Constelación de conectividad",
+                  "591 M USD por el alcance inicial, con opciones separadas",
+                  "Plataformas y software",
+                  "Calendario de reconocimiento y margen no desglosados",
+                  "EQUATYS"
+                ],
+                [
+                  "Programa GDC",
+                  "Sistemas y lanzamiento",
+                  "NASA",
+                  "Observación espacial",
+                  "Estimación NASA de 31 a 36 M USD, techo del emisor de 36,8 M",
+                  "Fabricación, lanzamiento y operación",
+                  "Sin desglose fiable entre segmentos",
+                  "GDCNASA · GDCRK"
                 ]
               ]
             }
@@ -758,10 +781,12 @@
         {
           "id": "2.7",
           "status": "developed",
-          "body": "Los segmentos de clientes incluyen operadores de constelaciones, fabricantes y contratistas principales, NASA y otros organismos públicos. En los nueve meses de 2026 un cliente gubernamental representaba el 42 % de los ingresos; la nota de concentración no revela de manera inequívoca su identidad. No se asigna automáticamente ese porcentaje a SDA.",
+          "body": "Los segmentos de clientes incluyen operadores de constelaciones, fabricantes y contratistas principales, NASA y otros organismos públicos. En los nueve meses de 2026 un cliente gubernamental representaba el 42 % de los ingresos; la nota de concentración no revela de manera inequívoca su identidad. No se asigna automáticamente ese porcentaje a SDA.\n\nViasat puede ser cliente de fabricación y, a la vez, referencia competitiva en conectividad. El 14 de diciembre se anunciaron 591 M USD para 160 plataformas de Equatys, además de opciones por unos 1.000 M adicionales. La relación 591 / 160 = 3,69 M por plataforma distribuye también el importe del software y otros trabajos. No es una tarifa unitaria.",
           "refs": [
             "K25",
-            "Q326"
+            "Q326",
+            "EQUATYS",
+            "VSAT"
           ],
           "tables": []
         },
@@ -1437,7 +1462,7 @@
         {
           "id": "3.14",
           "status": "developed",
-          "body": "Comparación comercial: SpaceX es rival de lanzamiento y rideshare; Firefly compite en misiones pequeñas y spacecraft; MDA, Redwire y los fabricantes adjudicatarios de SDA compiten en actividades de sistemas espaciales. MDA también puede ser cliente de RKLB. La tabla compara Q3 2026 con Q3 2025: crecimiento = ventas nuevas/anteriores−1; márgenes = partida/ventas. SpaceX es solo el segmento Space, incluye desarrollo y no equivale al lanzamiento puro; los restantes son grupos con perímetros distintos. MDA informa CAD. Las definiciones de EBITDA ajustado no son uniformes.\n\nEn nueve meses, RKLB gana escala más deprisa que Redwire y MDA. El margen de caja de −30,11 % mejora el de Redwire, pero sigue lejos del −8,56 % de MDA. Firefly incorpora SciTec. Del aumento de 207,062 M USD de sus ventas, 200,628 proceden de Spacecraft Solutions y 6,434 de lanzamiento. Tratar su crecimiento consolidado como expansión de la demanda de cohetes sería engañoso. Los comparables de fabricación tampoco justifican automáticamente el múltiplo de una plataforma integrada. La evidencia que permitiría defender la prima de RKLB sería la conversión de cartera en margen y caja por acción, junto con una entrada en servicio económicamente viable de Neutron.\n\nLas cuatro tablas posteriores al trimestre comparan grupos completos. En cada fila se usan los estados identificados en la columna final de la tabla de nueve meses, más ETF y ETF2 para los precios. Iridium figura por separado y su precio puede reflejar la operación anunciada. El EBIT es el resultado operativo publicado. FCF = caja de operaciones menos pagos brutos de inversión productiva, incluidos intangibles separados y sin adquisiciones de empresas. Cada margen divide la partida por ventas del período. Las diferencias entre NIIF y US GAAP, la capitalización de desarrollo y la clasificación de intereses limitan la equivalencia.\n\nEn Redwire se suman 15,040 de inversión material y 4,165 de intangible. En MDA se suman 160,5 y 38,3. Si se incluyen las ayudas de 8,9, el flujo de MDA mejora de −125,1 a −116,2 M CAD. En SpaceX se suman 48.069 de inmovilizado y 866 de intangibles, sin restar reembolsos por 1.372 ni añadir intereses capitalizados por separado. De los 48.069, el segmento Space representa 3.832. Usar el flujo del grupo para valorar solo lanzamientos trasladaría inversiones ajenas a ese negocio.\n\nCI = patrimonio contable más deuda financiera menos efectivo disponible y valores negociables. El retorno simplificado antes de impuestos divide el EBIT de nueve meses por la media de los dos saldos de CI, sin anualizar. Se excluyen arrendamientos separados y efectivo restringido. No se capitaliza I+D. Se incluyen en patrimonio las preferentes rescatables iniciales de Redwire (1.060,016 + 77,034) y SpaceX (2.573 + 38.752). El valor contable no equivale a la preferencia de liquidación. Para SpaceX se usa deuda sin arrendamientos de la nota de deuda. En Redwire la deuda incluye pagarés a vendedores (85,198 + 2,171 y 47,002 + 3,171), y la liquidez es 95,183 − 0,716 y 488,866 − 0,745. En Iridium se suman deuda garantizada corriente y a largo plazo. En Firefly la liquidez combina 792,966 + 100,008 al inicio y 409,285 + 125,447 al cierre. En SpaceX el cierre suma 51.294 + 38.561. En 5.6 se explica cuánto pesa la caja en el retorno de RKLB.\n\nLos precios se reconstruyen dividiendo el valor declarado en USD entre títulos de cada fondo el 30 de septiembre. Ambas carteras coinciden al centavo y pueden compartir proveedor de cotizaciones. Se usa el cociente redondeado a dos decimales. Para MDA se aplica el cambio de referencia de cierre publicado en FXCAD, 1,4188 CAD por USD. Es una conversión aproximada de la acción estadounidense. Las acciones de RKLB son 639,163713 millones de ordinarias más 40,951250 de preferentes equivalentes una sola vez, incluida la garantía de 5.8. En SpaceX se agregan 8.240 millones de títulos A y 5.339 de B con la misma referencia económica, sin prima de voto. El resto corresponde al saldo de ordinarias al cierre. Se excluyen incentivos futuros y derechos contingentes.\n\nVentas de doce meses = ejercicio 2025 + nueve meses de 2026 − nueve meses de 2025. En MDA el ejercicio suma 1.134,1 y 499,1 del último trimestre. Capitalización = precio redondeado × acciones equivalentes × factor de divisa. EV simplificado = capitalización + deuda − liquidez. Los dos múltiplos dividen respectivamente capitalización y EV por las ventas de doce meses. La base incluye solo los meses consolidados de las adquisiciones. Son reconstrucciones históricas con estados publicados después del cierre. No miden lo que el mercado conocía entonces ni sirven de prueba retrospectiva para 9.4. No se asigna múltiplo de salida.\n\nEl ingreso medio por lanzamiento de Rocket Lab pasa de 8,2 a 8,7 M USD en nueve meses según la definición de Q326. La diferencia es del 6,10 %. Una tarifa por una plaza en vuelo compartido no es el precio de una misión completa. Los precios comparables de contratos individuales y los retornos de capital por producto no están desglosados.",
+          "body": "Comparación comercial: SpaceX es rival de lanzamiento y rideshare; Firefly compite en misiones pequeñas y spacecraft; MDA, Redwire y los fabricantes adjudicatarios de SDA compiten en actividades de sistemas espaciales. MDA también puede ser cliente de RKLB. La tabla compara Q3 2026 con Q3 2025: crecimiento = ventas nuevas/anteriores−1; márgenes = partida/ventas. SpaceX es solo el segmento Space, incluye desarrollo y no equivale al lanzamiento puro; los restantes son grupos con perímetros distintos. MDA informa CAD. Las definiciones de EBITDA ajustado no son uniformes.\n\nEn nueve meses, RKLB gana escala más deprisa que Redwire y MDA. El margen de caja de −30,11 % mejora el de Redwire, pero sigue lejos del −8,56 % de MDA. Firefly incorpora SciTec. Del aumento de 207,062 M USD de sus ventas, 200,628 proceden de Spacecraft Solutions y 6,434 de lanzamiento. Tratar su crecimiento consolidado como expansión de la demanda de cohetes sería engañoso. Los comparables de fabricación tampoco justifican automáticamente el múltiplo de una plataforma integrada. La evidencia que permitiría defender la prima de RKLB sería la conversión de cartera en margen y caja por acción, junto con una entrada en servicio económicamente viable de Neutron.\n\nLas cuatro tablas posteriores al trimestre comparan grupos completos. En cada fila se usan los estados identificados en la columna final de la tabla de nueve meses, más ETF y ETF2 para los precios. Iridium figura por separado y su precio puede reflejar la operación anunciada. El EBIT es el resultado operativo publicado. FCF = caja de operaciones menos pagos brutos de inversión productiva, incluidos intangibles separados y sin adquisiciones de empresas. Cada margen divide la partida por ventas del período. Las diferencias entre NIIF y US GAAP, la capitalización de desarrollo y la clasificación de intereses limitan la equivalencia.\n\nEn Redwire se suman 15,040 de inversión material y 4,165 de intangible. En MDA se suman 160,5 y 38,3. Si se incluyen las ayudas de 8,9, el flujo de MDA mejora de −125,1 a −116,2 M CAD. En SpaceX se suman 48.069 de inmovilizado y 866 de intangibles, sin restar reembolsos por 1.372 ni añadir intereses capitalizados por separado. De los 48.069, el segmento Space representa 3.832. Usar el flujo del grupo para valorar solo lanzamientos trasladaría inversiones ajenas a ese negocio.\n\nCI = patrimonio contable más deuda financiera menos efectivo disponible y valores negociables. El retorno simplificado antes de impuestos divide el EBIT de nueve meses por la media de los dos saldos de CI, sin anualizar. Se excluyen arrendamientos separados y efectivo restringido. No se capitaliza I+D. Se incluyen en patrimonio las preferentes rescatables iniciales de Redwire (1.060,016 + 77,034) y SpaceX (2.573 + 38.752). El valor contable no equivale a la preferencia de liquidación. Para SpaceX se usa deuda sin arrendamientos de la nota de deuda. En Redwire la deuda incluye pagarés a vendedores (85,198 + 2,171 y 47,002 + 3,171), y la liquidez es 95,183 − 0,716 y 488,866 − 0,745. En Iridium se suman deuda garantizada corriente y a largo plazo. En Firefly la liquidez combina 792,966 + 100,008 al inicio y 409,285 + 125,447 al cierre. En SpaceX el cierre suma 51.294 + 38.561. En 5.6 se explica cuánto pesa la caja en el retorno de RKLB.\n\nLos precios se reconstruyen dividiendo el valor declarado en USD entre títulos de cada fondo el 30 de septiembre. Ambas carteras coinciden al centavo y pueden compartir proveedor de cotizaciones. Se usa el cociente redondeado a dos decimales. Para MDA se aplica el cambio de referencia de cierre publicado en FXCAD, 1,4188 CAD por USD. Es una conversión aproximada de la acción estadounidense. Las acciones de RKLB son 639,163713 millones de ordinarias más 40,951250 de preferentes equivalentes una sola vez, incluida la garantía de 5.8. En SpaceX se agregan 8.240 millones de títulos A y 5.339 de B con la misma referencia económica, sin prima de voto. El resto corresponde al saldo de ordinarias al cierre. Se excluyen incentivos futuros y derechos contingentes.\n\nVentas de doce meses = ejercicio 2025 + nueve meses de 2026 − nueve meses de 2025. En MDA el ejercicio suma 1.134,1 y 499,1 del último trimestre. Capitalización = precio redondeado × acciones equivalentes × factor de divisa. EV simplificado = capitalización + deuda − liquidez. Los dos múltiplos dividen respectivamente capitalización y EV por las ventas de doce meses. La base incluye solo los meses consolidados de las adquisiciones. Son reconstrucciones históricas con estados publicados después del cierre. No miden lo que el mercado conocía entonces ni sirven de prueba retrospectiva para 9.4. No se asigna múltiplo de salida.\n\nEl ingreso medio por lanzamiento de Rocket Lab pasa de 8,2 a 8,7 M USD en nueve meses según la definición de Q326. La diferencia es del 6,10 %. Una tarifa por una plaza en vuelo compartido no es el precio de una misión completa. Los precios comparables de contratos individuales y los retornos de capital por producto no están desglosados.\n\nLa selección de NASA para GDC incluye a Impulse Space como proveedor alternativo. La agencia prevé distribuir misiones en 2027. La adjudicación acredita acceso al programa y deja abierta la competencia por entregas posteriores. El acuerdo de Viasat revela una relación industrial adicional a la rivalidad en conectividad.",
           "refs": [
             "Q326",
             "E263",
@@ -1463,7 +1488,10 @@
             "ETF2",
             "SDA2",
             "MERGER",
-            "E254"
+            "E254",
+            "EQUATYS",
+            "GDCNASA",
+            "GDCRK"
           ],
           "tables": [
             {
@@ -7787,7 +7815,7 @@
         {
           "id": "8.4",
           "status": "developed",
-          "body": "La adquisición de Iridium añadiría servicios y una red instalada, pero requiere autorización, canje, caja y financiación de la futura constelación. El contrato establece 27 USD en efectivo por acción elegible y relación de canje limitada entre 0,24 y 0,4 con collar. No se presume el número elegible al cierre. Aireon añade un préstamo de pago aplazado nominal 183,4 M USD y posibles supuestos de amortización anticipada. Las opcionalidades se valorarán por ramas condicionadas, no como ventas históricas de RKLB.\n\nIridium se analiza como compañía separada. Los servicios comerciales crecieron 29,3 M USD, de 394,7 a 424,0. De ese incremento, 26,3 corresponden a ingresos de Aireon incorporados en 2026. Si solo se restan esos ingresos, quedan 3,0 de crecimiento y una tasa del 0,76 % sobre la base de 2025. Este cálculo mantiene el resto de partidas sin ajustar. La expansión de terminales IoT convive con una caída de ingresos mensuales por usuario. El contrato EMSS aporta una tarifa fija anual de 110,5 M USD con extensión confirmada hasta marzo de 2027. Su facturación no depende del número de abonados.\n\nLa caja libre de Iridium de 202,468 M USD de nueve meses (3.14) es anterior a la financiación de la eventual compra y a las necesidades futuras de renovación de la red. Su deuda neta de 2.041,475 M tampoco se incorpora hoy a Rocket Lab. Globalstar permite contrastar la tendencia de IoT. Viasat refleja competencia en conectividad marítima, con una definición más amplia que los servicios móviles por satélite. El crecimiento en cada línea divide ventas del período de 2026 entre las de 2025 y resta uno.\n\nLa financiación cambió después del folleto del 26 de agosto (MERGER). La simulación contable original trabajaba con 105.956.272 acciones de Iridium a junio y un canje ilustrativo de 0,3894, equivalente a unos 41.259.372 títulos nuevos. En efectivo, 105.956.272 × 27 USD = 2.860,819 M USD redondeados. El valor preliminar comunicado de los títulos es 2.860,533 M. Multiplicar los títulos por el precio medio ponderado redondeado de 69,33 USD da 2.860,512 M. Se conserva la diferencia de 0,021 sin ajustar el precio publicado. Los incentivos suman 80,682 + 5,443 + 7,674 = 93,799. Al añadir 1.774,721 de amortización de deuda, el valor contable preliminar publicado era 7.589,872 M. Es un cálculo histórico sobre una fecha simulada. El número de acciones, precio y deuda pueden cambiar.\n\nEl 15 de septiembre los acreedores permitieron mantener el préstamo y la línea renovable tras el cambio de control. La compañía comunicó haber cubierto la necesidad de financiación con las emisiones y la liquidez disponible. Canceló el compromiso puente de 3.600 M USD sin disponer de él. El 10-Q confirma ese cambio. No se computa el préstamo puente como caja ni como deuda. La enmienda permite retener el principal en lugar de devolverlo en la fecha de compra. Persiste la deuda y Rocket Lab USA asumirá una garantía al cierre.\n\nLa tabla modifica únicamente la amortización del préstamo antiguo. Los demás pagos se congelan para aislar su efecto. Los 18 y 229,236 M son hipótesis del folleto de agosto, no costes adicionales a deducir sin comprobar lo ya pagado. Otros préstamos, contraprestaciones, gastos incurridos y el efectivo entre septiembre y cierre exigen actualización. Por ello, 3.108,055 M es una sensibilidad y no la factura definitiva ni la deuda neta del grupo futuro.\n\nEl préstamo vence en septiembre de 2030. Si se selecciona SOFR, el diferencial pasaría de 2,25 a entre 2,50 y 3,00 puntos tras el cierre, según la calificación crediticia. Con SOFR y principal constantes, sobre los 1.774,721 M de la simulación anterior y por encima del suelo, el aumento anual sería de 4,437 a 13,310 M USD antes de coberturas. Es el incremento del diferencial y no el interés total. Para cada 100 puntos básicos adicionales de tipo sin cobertura, la sensibilidad anual sería 1.774,721 × 1 % = 17,747 M. El pago aplazado por Aireon es una obligación distinta. Requiere comprobar saldo, vencimiento y exigibilidad antes de incorporar la deuda de Iridium.\n\nSi la operación no se consuma, no se emiten los títulos de canje ni se paga el importe por acción. Las emisiones de mercado ya hechas seguirían en circulación. IRFIN prevé utilizar el remanente en crecimiento, adquisiciones u operaciones generales. El retorno de ese uso alternativo debe analizarse por separado.",
+          "body": "La adquisición de Iridium añadiría servicios y una red instalada, pero requiere autorización, canje, caja y financiación de la futura constelación. El contrato establece 27 USD en efectivo por acción elegible y relación de canje limitada entre 0,24 y 0,4 con collar. No se presume el número elegible al cierre. Aireon añade un préstamo de pago aplazado nominal 183,4 M USD y posibles supuestos de amortización anticipada. Las opcionalidades se valorarán por ramas condicionadas, no como ventas históricas de RKLB.\n\nIridium se analiza como compañía separada. Los servicios comerciales crecieron 29,3 M USD, de 394,7 a 424,0. De ese incremento, 26,3 corresponden a ingresos de Aireon incorporados en 2026. Si solo se restan esos ingresos, quedan 3,0 de crecimiento y una tasa del 0,76 % sobre la base de 2025. Este cálculo mantiene el resto de partidas sin ajustar. La expansión de terminales IoT convive con una caída de ingresos mensuales por usuario. El contrato EMSS aporta una tarifa fija anual de 110,5 M USD con extensión confirmada hasta marzo de 2027. Su facturación no depende del número de abonados.\n\nLa caja libre de Iridium de 202,468 M USD de nueve meses (3.14) es anterior a la financiación de la eventual compra y a las necesidades futuras de renovación de la red. Su deuda neta de 2.041,475 M tampoco se incorpora hoy a Rocket Lab. Globalstar permite contrastar la tendencia de IoT. Viasat refleja competencia en conectividad marítima, con una definición más amplia que los servicios móviles por satélite. El crecimiento en cada línea divide ventas del período de 2026 entre las de 2025 y resta uno.\n\nLa financiación cambió después del folleto del 26 de agosto (MERGER). La simulación contable original trabajaba con 105.956.272 acciones de Iridium a junio y un canje ilustrativo de 0,3894, equivalente a unos 41.259.372 títulos nuevos. En efectivo, 105.956.272 × 27 USD = 2.860,819 M USD redondeados. El valor preliminar comunicado de los títulos es 2.860,533 M. Multiplicar los títulos por el precio medio ponderado redondeado de 69,33 USD da 2.860,512 M. Se conserva la diferencia de 0,021 sin ajustar el precio publicado. Los incentivos suman 80,682 + 5,443 + 7,674 = 93,799. Al añadir 1.774,721 de amortización de deuda, el valor contable preliminar publicado era 7.589,872 M. Es un cálculo histórico sobre una fecha simulada. El número de acciones, precio y deuda pueden cambiar.\n\nEl 15 de septiembre los acreedores permitieron mantener el préstamo y la línea renovable tras el cambio de control. La compañía comunicó haber cubierto la necesidad de financiación con las emisiones y la liquidez disponible. Canceló el compromiso puente de 3.600 M USD sin disponer de él. El 10-Q confirma ese cambio. No se computa el préstamo puente como caja ni como deuda. La enmienda permite retener el principal en lugar de devolverlo en la fecha de compra. Persiste la deuda y Rocket Lab USA asumirá una garantía al cierre.\n\nLa tabla modifica únicamente la amortización del préstamo antiguo. Los demás pagos se congelan para aislar su efecto. Los 18 y 229,236 M son hipótesis del folleto de agosto, no costes adicionales a deducir sin comprobar lo ya pagado. Otros préstamos, contraprestaciones, gastos incurridos y el efectivo entre septiembre y cierre exigen actualización. Por ello, 3.108,055 M es una sensibilidad y no la factura definitiva ni la deuda neta del grupo futuro.\n\nEl préstamo vence en septiembre de 2030. Si se selecciona SOFR, el diferencial pasaría de 2,25 a entre 2,50 y 3,00 puntos tras el cierre, según la calificación crediticia. Con SOFR y principal constantes, sobre los 1.774,721 M de la simulación anterior y por encima del suelo, el aumento anual sería de 4,437 a 13,310 M USD antes de coberturas. Es el incremento del diferencial y no el interés total. Para cada 100 puntos básicos adicionales de tipo sin cobertura, la sensibilidad anual sería 1.774,721 × 1 % = 17,747 M. El pago aplazado por Aireon es una obligación distinta. Requiere comprobar saldo, vencimiento y exigibilidad antes de incorporar la deuda de Iridium.\n\nSi la operación no se consuma, no se emiten los títulos de canje ni se paga el importe por acción. Las emisiones de mercado ya hechas seguirían en circulación. IRFIN prevé utilizar el remanente en crecimiento, adquisiciones u operaciones generales. El retorno de ese uso alternativo debe analizarse por separado.\n\nLa fabricación de plataformas para Equatys y los servicios de conectividad de una eventual combinación con Iridium tienen clientes y economías distintas. Se separan ingresos de fabricación, contratos de red y posibles sinergias para evitar monetizar dos veces una misma oportunidad.",
           "refs": [
             "IRDM",
             "MERGER",
@@ -7796,7 +7824,8 @@
             "GSAT",
             "VSAT",
             "Q326",
-            "IRFIN"
+            "IRFIN",
+            "EQUATYS"
           ],
           "tables": [
             {
@@ -8020,7 +8049,7 @@
         {
           "id": "8.5.6",
           "status": "developed",
-          "body": "Mejoraría la evaluación si el incremento del beneficio bruto supera al de gastos a la vez que mejoran los cobros y la caja por acción. La empeoraría una pérdida contractual que se repita tras corregir fechas o una ampliación necesaria para cubrir pérdidas ordinarias. Un trimestre afortunado por anticipos o un hito sin aceptación comercial no basta.",
+          "body": "Mejoraría la evaluación si el incremento del beneficio bruto supera al de gastos a la vez que mejoran los cobros y la caja por acción. La empeoraría una pérdida contractual que se repita tras corregir fechas o una ampliación necesaria para cubrir pérdidas ordinarias. Un trimestre afortunado por anticipos o un hito sin aceptación comercial no basta.\n\nLos anuncios posteriores al trimestre se siguen fuera del saldo de septiembre. La adjudicación de Equatys equivale al 16,54 % de 3.572,965 M. Solo se usa como referencia de escala. No se suma al saldo publicado ni se equipara a ingreso realizado. La actualización de actividad del 10 de diciembre se mantiene sin atribución económica adicional.",
           "refs": [
             "Q326",
             "E263",
@@ -8030,7 +8059,11 @@
             "Q225",
             "Q325",
             "Q126",
-            "N8K"
+            "N8K",
+            "EQUATYS",
+            "GDCRK",
+            "GDCNASA",
+            "NEWSDEC"
           ],
           "tables": [
             {
@@ -8098,6 +8131,32 @@
                   "No antes de 2027",
                   "Capacidad",
                   "E263 · N8K"
+                ]
+              ]
+            },
+            {
+              "title": "Adjudicaciones de diciembre y condiciones por verificar",
+              "columns": [
+                "Programa",
+                "Fecha",
+                "Importe comunicado",
+                "Dato que falta",
+                "Control"
+              ],
+              "rows": [
+                [
+                  "Equatys",
+                  "14/12/2026",
+                  "591 M USD por 160 plataformas y alcance relacionado",
+                  "Alta en cartera, entregas, anticipos y margen",
+                  "Excluir opciones y evitar doble conteo con Sistemas"
+                ],
+                [
+                  "GDC",
+                  "08/12/2026",
+                  "NASA estima 31 a 36 M USD. Rocket Lab comunica hasta 36,8 M",
+                  "Asignación, prestaciones, extensiones y fecha",
+                  "Evitar sumar los dos importes o duplicar segmentos"
                 ]
               ]
             },
@@ -8223,10 +8282,13 @@
         {
           "id": "9.1.2",
           "status": "in_progress",
-          "body": "La actividad existente se descompone en volumen equivalente por ingreso unitario y servicios reconocidos por avance. La referencia de 8,7 M por misión no es una tarifa fija. El comunicado recoge 16 encargos de Neutron y 70 M de precio base en algunos contratos. Extrapolar ese precio a toda la cartera sobrestimaría su visibilidad.",
+          "body": "La actividad existente se descompone en volumen equivalente por ingreso unitario y servicios reconocidos por avance. La referencia de 8,7 M por misión no es una tarifa fija. El comunicado recoge 16 encargos de Neutron y 70 M de precio base en algunos contratos. Extrapolar ese precio a toda la cartera sobrestimaría su visibilidad.\n\nLa primera adjudicación para Equatys refuerza el argumento de escala. Se sigue como parte de la demanda que puede cubrir la trayectoria de Sistemas. Carecemos de un desglose que permita añadirla íntegramente a ventas ya proyectadas. Las opciones no ejercidas quedan fuera. En GDC, la agencia estima entre 31 y 36 M según alcance y extensiones, mientras que la empresa indica hasta 36,8 M. Son magnitudes del mismo programa.",
           "refs": [
             "Q326",
-            "E263"
+            "E263",
+            "EQUATYS",
+            "GDCNASA",
+            "GDCRK"
           ],
           "tables": []
         },
@@ -9673,13 +9735,14 @@
         {
           "id": "9.10.4",
           "status": "in_progress",
-          "body": "Se comparan el pago de los préstamos de Aireon a cierre y su mantenimiento hasta vencimiento, la pérdida de acceso al crédito y la amortización de septiembre de 2030. Se desplazan cobros positivos de la red dentro del ejercicio. Dos trayectorias con idéntico cierre anual pueden tener distinta necesidad de caja en septiembre.",
+          "body": "Se comparan el pago de los préstamos de Aireon a cierre y su mantenimiento hasta vencimiento, la pérdida de acceso al crédito y la amortización de septiembre de 2030. Se desplazan cobros positivos de la red dentro del ejercicio. Dos trayectorias con idéntico cierre anual pueden tener distinta necesidad de caja en septiembre.\n\nPara probar la omisión comercial se comparan dos límites. Si el contrato de Equatys ocupa actividad ya prevista, el incremento de ventas del modelo es cero. Si todo fuera adicional y se reconociera uniformemente durante tres años, el ritmo hipotético sería 591 / 3 = 197 M al año. No hay calendario contractual publicado que justifique adoptarlo. Deben contrastarse el margen después de inversión y la caja absorbida antes de valorar su efecto.",
           "refs": [
             "Q326",
             "IRDM",
             "IRFIN",
             "MERGER",
-            "FCC"
+            "FCC",
+            "EQUATYS"
           ],
           "tables": []
         },
@@ -10664,14 +10727,17 @@
         {
           "id": "11.2",
           "status": "in_progress",
-          "body": "La tesis contraria combina reconocimiento por avance sin cobro equivalente, sobrecostes de desarrollo, presión competitiva de viajes compartidos y dilución si se necesitan nuevos fondos. La pérdida operativa de nueve meses aumentó 14,876 pese al crecimiento de ingresos. A favor de Rocket Lab pesan la cartera, la mejora del margen y la financiación obtenida para la operación. El contraste exige observar entregas, factura, cobro y caja después de invertir. La adquisición puede estar financiada al cierre y exigir recursos adicionales años después.",
+          "body": "La tesis contraria combina reconocimiento por avance sin cobro equivalente, sobrecostes de desarrollo, presión competitiva de viajes compartidos y dilución si se necesitan nuevos fondos. La pérdida operativa de nueve meses aumentó 14,876 pese al crecimiento de ingresos. A favor de Rocket Lab pesan la cartera, la mejora del margen y la financiación obtenida para la operación. El contraste exige observar entregas, factura, cobro y caja después de invertir. La adquisición puede estar financiada al cierre y exigir recursos adicionales años después.\n\nLa nueva adjudicación debilita la hipótesis de que falta demanda comercial para fabricar en serie. La objeción que permanece es si la fabricación puede escalar sin que los costes, los plazos, las garantías o el capital circulante absorban el margen. La comparación con la cifra de cartera de septiembre mide tamaño relativo, sin reconstruir el saldo de diciembre.",
           "refs": [
             "Q326",
             "IRDM",
             "IRFIN",
             "MERGER",
             "FCC",
-            "E263"
+            "E263",
+            "EQUATYS",
+            "GDCNASA",
+            "GDCRK"
           ],
           "tables": [
             {
@@ -11162,7 +11228,7 @@
         {
           "id": "13.4",
           "status": "developed",
-          "body": "14/12/2026: G01 ratificada por el propietario con las reservas documentales expresas, incluida fidelidad de transcripciones secundarias. G02 abierta; primera edición web progresiva integra el contenido desarrollado en negocio, mercado, competencia, análisis interno, economía financiera y avances de dirección. La valoración, auditoría adversarial, conclusión definitiva, PDF y plantilla de valoración permanecen pendientes. Esta edición no modifica las ratificaciones ni certifica los epígrafes por su mera publicación. Segunda edición de trabajo del 14/12/2026: amplía dirección, historial de guidance y asignación de capital; incorpora DAFO, CAME, condiciones de invalidación y puente causal. Se mantiene una puerta ratificada de cinco. Las reservas de trazabilidad y revisión independiente no se cierran por publicación. 15/12/2026: tercera edición de investigación con corte financiero preservado; reconstrucción del P&L trimestral, puente de margen y mix, comparación de remuneración/propiedad e incentivos de los equipos competidores, resolución procesal declarada y sensibilidad de guidance. Se conserva G02 abierta y no se modifica G01 ni se otorga dictamen al trabajo del autor.\n\n15/12/2026. La cuarta edición provisional mantiene el corte financiero del 14 de diciembre. Incorpora los dos diagramas de flujos, series trimestrales, crecimiento pro forma, comparación de grupos, mercados y captación por convocatorias. Distingue la rebaja de la guía de 3T23 de los resultados preliminares de 4T23. Siguen sin estimarse cuotas sin base pública, combinaciones no cerradas o un precio objetivo. La revisión de G02.09 queda pendiente y se mantiene G01 con sus reservas.\n\n15/12/2026. La quinta edición provisional mantiene el corte del 14 de diciembre. Incorpora el puente por acción, la conciliación de caja e inversión, el contraste de retornos, el historial de las siete adquisiciones, el EBITDA ajustado de 2021 documentado en E224 y la enmienda de la financiación de Iridium. Se corrige una frase duplicada en 5.2. El dictamen del analista de 6.6 se vincula a las variables que deberá considerar 9.1. G02.09 queda pendiente de revisión independiente. Las diferencias de atribución de caja de las adquisiciones y de costes de emisión quedan identificadas en 6.7 y 5.8.\n\n15/12/2026. La sexta edición incorpora los lotes de seis formularios de operaciones, la conciliación de derechos y la evaluación de sucesión y contrapesos. Precisa el cargo de Clevenger como presidente de Rocket Lab USA según el directorio vigente. Mantiene el corte financiero del 14 de diciembre. Los saldos intermedios y la comprobación externa de antecedentes personales siguen sujetos a las reservas de 6.3 y 6.5. G02 sigue en investigación.\n\n15/12/2026. La séptima edición aplica el marco 2026-12-15.1 a la candidatura cualitativa de G02. Amplía la evaluación de dirección, la comparación por misión, los puentes de caja, las hipótesis y las señales de invalidación. Mantiene el corte económico del 14/12/2026. Se conserva G01 con sus reservas. La revisión independiente de G02.09 sigue pendiente. Los importes de operaciones y los gráficos de apoyo no suponen certificación de la entrega final.\n\n15/12/2026. El revisor independiente ratificó G02 con reservas sobre la séptima edición, revisión 5901135. Alcance de 75 epígrafes y 41 subdivisiones. Siguen sin atribución completa 10,557 M USD de pagos por compras y 0,112 M de diferencia en costes de emisión. La caja agregada ya refleja los pagos. No se repiten las deducciones. Se conserva la cobertura parcial de antecedentes y audios y la separación de Iridium hasta acreditar el cierre. La octava edición abre G03, reconstruye la historia de mercado y documenta las pruebas de valoración. La entrega definitiva depende de los controles posteriores.\n\nEl 15/12/2026 el revisor ratificó la candidatura cuantitativa 1.1 de G03 con reservas sobre duración, coste de capital, calendario y pactos de deuda, derechos, circulante y mantenimiento. Se han ratificado tres fases. En G04 se comprueban las hipótesis contrarias y la reproducción en una copia de trabajo. La publicación final permanece pendiente.",
+          "body": "14/12/2026: G01 ratificada por el propietario con las reservas documentales expresas, incluida fidelidad de transcripciones secundarias. G02 abierta; primera edición web progresiva integra el contenido desarrollado en negocio, mercado, competencia, análisis interno, economía financiera y avances de dirección. La valoración, auditoría adversarial, conclusión definitiva, PDF y plantilla de valoración permanecen pendientes. Esta edición no modifica las ratificaciones ni certifica los epígrafes por su mera publicación. Segunda edición de trabajo del 14/12/2026: amplía dirección, historial de guidance y asignación de capital; incorpora DAFO, CAME, condiciones de invalidación y puente causal. Se mantiene una puerta ratificada de cinco. Las reservas de trazabilidad y revisión independiente no se cierran por publicación. 15/12/2026: tercera edición de investigación con corte financiero preservado; reconstrucción del P&L trimestral, puente de margen y mix, comparación de remuneración/propiedad e incentivos de los equipos competidores, resolución procesal declarada y sensibilidad de guidance. Se conserva G02 abierta y no se modifica G01 ni se otorga dictamen al trabajo del autor.\n\n15/12/2026. La cuarta edición provisional mantiene el corte financiero del 14 de diciembre. Incorpora los dos diagramas de flujos, series trimestrales, crecimiento pro forma, comparación de grupos, mercados y captación por convocatorias. Distingue la rebaja de la guía de 3T23 de los resultados preliminares de 4T23. Siguen sin estimarse cuotas sin base pública, combinaciones no cerradas o un precio objetivo. La revisión de G02.09 queda pendiente y se mantiene G01 con sus reservas.\n\n15/12/2026. La quinta edición provisional mantiene el corte del 14 de diciembre. Incorpora el puente por acción, la conciliación de caja e inversión, el contraste de retornos, el historial de las siete adquisiciones, el EBITDA ajustado de 2021 documentado en E224 y la enmienda de la financiación de Iridium. Se corrige una frase duplicada en 5.2. El dictamen del analista de 6.6 se vincula a las variables que deberá considerar 9.1. G02.09 queda pendiente de revisión independiente. Las diferencias de atribución de caja de las adquisiciones y de costes de emisión quedan identificadas en 6.7 y 5.8.\n\n15/12/2026. La sexta edición incorpora los lotes de seis formularios de operaciones, la conciliación de derechos y la evaluación de sucesión y contrapesos. Precisa el cargo de Clevenger como presidente de Rocket Lab USA según el directorio vigente. Mantiene el corte financiero del 14 de diciembre. Los saldos intermedios y la comprobación externa de antecedentes personales siguen sujetos a las reservas de 6.3 y 6.5. G02 sigue en investigación.\n\n15/12/2026. La séptima edición aplica el marco 2026-12-15.1 a la candidatura cualitativa de G02. Amplía la evaluación de dirección, la comparación por misión, los puentes de caja, las hipótesis y las señales de invalidación. Mantiene el corte económico del 14/12/2026. Se conserva G01 con sus reservas. La revisión independiente de G02.09 sigue pendiente. Los importes de operaciones y los gráficos de apoyo no suponen certificación de la entrega final.\n\n15/12/2026. El revisor independiente ratificó G02 con reservas sobre la séptima edición, revisión 5901135. Alcance de 75 epígrafes y 41 subdivisiones. Siguen sin atribución completa 10,557 M USD de pagos por compras y 0,112 M de diferencia en costes de emisión. La caja agregada ya refleja los pagos. No se repiten las deducciones. Se conserva la cobertura parcial de antecedentes y audios y la separación de Iridium hasta acreditar el cierre. La octava edición abre G03, reconstruye la historia de mercado y documenta las pruebas de valoración. La entrega definitiva depende de los controles posteriores.\n\nEl 15/12/2026 el revisor ratificó la candidatura cuantitativa 1.1 de G03 con reservas sobre duración, coste de capital, calendario y pactos de deuda, derechos, circulante y mantenimiento. Se han ratificado tres fases. En G04 se comprueban las hipótesis contrarias y la reproducción en una copia de trabajo. La publicación final permanece pendiente.\n\nEn G04 se detectó una omisión de cobertura comercial al cierre del 14/12. Se incorporan los anuncios sobre Equatys y GDC con sus límites y una prueba de solapamiento. Las decisiones anteriores se refieren a sus versiones identificadas. Este suplemento se somete a revisión sin trasladar la ratificación a una nueva proyección.",
           "refs": [
             "Q326",
             "P26",
@@ -11176,7 +11242,10 @@
             "MDAP26",
             "SPXS1",
             "SPX13G",
-            "Q226"
+            "Q226",
+            "EQUATYS",
+            "GDCNASA",
+            "GDCRK"
           ],
           "tables": []
         }
@@ -11949,6 +12018,30 @@
           "title": "Rocket Lab USA · Comparativo de 2020",
           "url": "https://www.sec.gov/Archives/edgar/data/1819994/000119312521294308/d212874d424b3.htm",
           "locator": "Estados históricos de 2020 y nota de inversión pagada. Base para reconstruir los doce meses a septiembre de 2021."
+        },
+        {
+          "id": "EQUATYS",
+          "title": "Rocket Lab · Adjudicación de Viasat para Equatys",
+          "url": "https://rocketlabcorp.com/updates/new-blog-post-50/",
+          "locator": "14/12/2026. Primeros párrafos, contraparte, plataformas, alcance, opciones y riesgos del contrato."
+        },
+        {
+          "id": "GDCNASA",
+          "title": "NASA · Selección inicial del programa GDC",
+          "url": "https://www.nasa.gov/news-release/nasa-selects-first-vendors-for-space-weather-constellation/",
+          "locator": "08/12/2026. Estimación de la agencia según alcance, opciones y elección entre proveedores."
+        },
+        {
+          "id": "GDCRK",
+          "title": "Rocket Lab · Programa GDC de NASA",
+          "url": "https://investors.rocketlabcorp.com/news-releases/news-release-details/nasa-selects-rocket-lab-build-launch-and-operate-gdc-spacecraft",
+          "locator": "08/12/2026. Alcance, límite comunicado por la empresa y primera ventana posible."
+        },
+        {
+          "id": "NEWSDEC",
+          "title": "Rocket Lab · Noticias corporativas hasta el 14 de diciembre",
+          "url": "https://investors.rocketlabcorp.com/news",
+          "locator": "Comunicaciones de noviembre y diciembre de 2026. Los anuncios de actividad no prueban por sí solos nuevos ingresos."
         }
       ]
     }

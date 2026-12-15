@@ -1060,6 +1060,12 @@ test("RKLB · la fase adversarial preserva la separación de resultados y la his
  const render=r=>renderThesisReport(row,r),html=render(progress);
  const charts=["sales_price_indexed","sales_multiple_overlay","operating_scale","operating_market","operating_conversion","sales_cash_ltm"];
  for(const id of charts)assert.equal(html.split('data-rklb-figure="'+id+'"').length,2,id);
+ for(const source of ["EQUATYS","GDCNASA","GDCRK"]){
+  assert.ok(entry("2.3").refs.includes(source));
+  assert.ok(entry("11.2").refs.includes(source));
+ }
+ assert.match(entry("9.1.2").body,/opciones no ejercidas/);
+ assert.equal(entry("8.5.6").tables.at(-1).rows.at(-1)[1],"3572,965");
  const monthly=entry("9.11").tables[1].rows;
  assert.equal(monthly.length,60);
  assert.equal(monthly[0][0],"2021-11-30");

@@ -76,7 +76,7 @@ def load_thesis_framework() -> dict[str, Any]:
 # Web-only installments authorized by the owner; never count these as certified.
 PROGRESS_FORMAT = "epigraph_progress_v1"
 PROGRESS_SOURCE_HOSTS = set(["www.sec.gov","rocketlabcorp.com","investors.rocketlabcorp.com","sia.org","www.brycetech.com","nova.space","www.weforum.org","www.sda.mil","www.ssc.spaceforce.mil","new.spacex.com","fireflyspace.com","mda.space","ir.spacex.com","ir.rdw.com","investor.iridium.com","docs.fcc.gov","www.kratosdefense.com","www.roic.ai"])
-RKLB_MARKET_URLS = frozenset(["https://finance.yahoo.com/quote/RKLB/history/", "https://finance.yahoo.com/quote/SPY/history/", "https://finance.yahoo.com/quote/UFO/history/", "https://www.procureetfs.com/ufo/", "https://home.treasury.gov/resource-center/data-chart-center/interest-rates", "https://pages.stern.nyu.edu/adamodar/New_Home_Page/home.htm", "https://stockanalysis.com/stocks/rklb/history/"])
+RKLB_MARKET_URLS = frozenset(["https://www.nasa.gov/news-release/nasa-selects-first-vendors-for-space-weather-constellation/", "https://finance.yahoo.com/quote/RKLB/history/", "https://finance.yahoo.com/quote/SPY/history/", "https://finance.yahoo.com/quote/UFO/history/", "https://www.procureetfs.com/ufo/", "https://home.treasury.gov/resource-center/data-chart-center/interest-rates", "https://pages.stern.nyu.edu/adamodar/New_Home_Page/home.htm", "https://stockanalysis.com/stocks/rklb/history/"])
 PROGRESS_UNSAFE = re.compile(r"https?://|[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}|file://|/Users/|/mnt/data/|\bpersonal_[a-z0-9_]+|github_pat_|ghp_|refresh_token|private_key|[<>]", re.I)
 
 def validate_epigraph_progress(item, row):
