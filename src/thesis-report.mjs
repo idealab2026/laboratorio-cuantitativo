@@ -1,11 +1,13 @@
+import {build943,scenarios943} from "./thesis-economics.mjs?v=6446d8b5591c";
+import {rights94} from "./thesis-choice.mjs?v=0ddf2a7837df";
 import {MARKET_94_OUTLINE} from "./thesis-reader.mjs?v=8d79895b5fd6";
 import {renderThesisAlgorithm,mountThesisAlgorithm,valuationExample} from "./thesis-algorithm.mjs?v=5c60926349cd";
 import {renderCashReview,archive94,notice94,reviseRecord94,series94} from "./thesis-cash.mjs?v=f896905a165f";
 export {valuationExample,reviseRecord94};
 export const mountThesisMethod=root=>mountThesisAlgorithm(root,THESIS_IMPACT);
 import {renderThesisLatex} from "./thesis-latex.mjs?v=8409af78cfed";
-import {nativeValuationLink,renderThesisDocumentArchive,valuationHorizonYears,isValuationUnderReview} from "./public-theses.mjs?v=3db918e4db2a";
-import {renderCanonicalSource,renderExplanatoryCharts,renderFocusList} from "./thesis-insights.mjs?v=71d97f7519b9";
+import {nativeValuationLink,renderThesisDocumentArchive,valuationHorizonYears,isValuationUnderReview} from "./public-theses.mjs?v=a6d00a605ccc";
+import {renderCanonicalSource,renderExplanatoryCharts,renderFocusList} from "./thesis-insights.mjs?v=a5a4384c5a51";
 import {renderFinancialSankey} from "./financial-sankey.mjs?v=8703c77268d8";
 /* IDEA LAB / MIDAS — one editorial renderer for every public investment thesis.
    Immutable source: data/public-theses.json. Canonical prose is only shown when
@@ -2285,6 +2287,156 @@ function mapControls(){
 }
 
 
+// Standalone sensitivity 9.10.1. Reuse the published financing engine instead of
+// changing the four signed paths or applying a premium to any of their prices.
+export function himsExtraordinary(){
+ const {rows,ref}=series94.HIMS;
+ const run=(policy,stress={})=>build943(rows,undefined,policy,stress);
+ const original=run(scenarios943),[,base,bull,plan]=original.paths;
+ const unit=original.facts.unit;
+ const expansion=structuredClone(scenarios943);
+ // Extend the initial pace until the plan horizon, retain the deceleration in 2031.
+ for(const j of [2,3])expansion.volume[j][2]=scenarios943.volume[0][2];
+ const efficiency=structuredClone(scenarios943);
+ // Ticket follows the same annual path in every quantity-only intervention.
+ efficiency.gross31[2]=1-unit/bull.arpu;
+ const policy={...expansion,gross31:efficiency.gross31};
+ const doc=run(policy),x=doc.paths[2];
+ const noVolume=run(efficiency).paths[2],noSavings=run(expansion).paths[2];
+ const fixed=rights94(x.flow*bull.multiple,x.net,x.shares,x.optionSchedule).price;
+ // Strip out both the extra return on reinvestment and the growth carry from
+ // using average subscribers in 2031. Preserve the same rights at each exit.
+ function capReturn(ronIC,startGrowth){
+  if(!(ronIC>x.g&&x.rate>x.g))throw Error("Continuidad incompatible con la reinversión");
+  let core=x.core,value=0;
+  for(let k=1;k<=7;k++){
+   const growth=x.g+(startGrowth-x.g)*(1-k/7);
+   core*=1+growth;
+   value+=core*(1-growth/ronIC)/(1+x.rate)**k;
+  }
+  value+=core*(1+x.g)*(1-x.g/ronIC)/((x.rate-x.g)*(1+x.rate)**7);
+  return rights94(value,x.net,x.shares,x.optionSchedule).price;
+ }
+ const capped=capReturn(bull.roic,x.yoy),steady=capReturn(bull.roic,bull.yoy);
+ const need=doc.months.find(m=>m.issue[2]>0);
+ const months=doc.months.map(m=>({date:m.dt,cash:m.cash[2],pay:m.pay,flow:m.monthly[2],issue:m.issue[2],end:m.end[2],shares:m.shares[2]}));
+ const years=(Date.UTC(2031,11,31)-Date.UTC(2026,11,4))/(86400000*365.25);
+ const eligible=p=>p.feasible&&p.flow>0&&p.titles>0&&p.rate>p.g&&p.roic>p.g&&p.controls>0;
+ if(![x,bull,noVolume,noSavings].every(eligible)||!need||x.price<=bull.price||Math.abs(x.cagr-((x.price/ref)**(1/years)-1))>1e-10||
+    Math.abs(x.arpu*(1-x.gross)-unit)>1e-8||x.annual.some(a=>a.sales<=0||a.gross<=0||a.gross>=1)||
+    months.some(m=>Math.min(m.end,m.cash+m.issue*.97)<200-1e-7))
+  throw Error("Revisar financiación, costes, fechas o derechos de HIMS 9.10.1");
+ // The additional cost of services is a gross ceiling test. It is not a forecast of the remaining obligation.
+ const test=(label,p)=>({label,price:eligible(p)?p.price:null,raised:p.grossRaised,shares:p.titles});
+ const capacity=structuredClone(policy);
+ capacity.cap31[2]=capacity.cap27[2];capacity.wc[2]=scenarios943.wc[1];
+ const shocks=[test("Sin mejora de captación",noVolume),test("Sin mejora de coste",noSavings),test("Sin ambas mejoras",bull),
+  test("CapEx del 6 % y circulante del 8 % del aumento de ventas",run(capacity).paths[2]),
+  ...[["Sin refinanciación en 2030",{roll:0}],["Servicios de Eucalyptus · 131,3 MUSD adicionales",{service:131.3}],
+    ["Bonificaciones pendientes · 345,3 MUSD inmovilizados",{collection:345.3}],["Tasa de descuento del 12 %",{rate:.12}],
+    ["Sin refinanciación, cobro retenido y colocación un 25 % más barata",{roll:0,collection:345.3,issue:.75}]]
+   .map(([label,opts])=>test(label,run(policy,opts).paths[2]))];
+ // Replay the full date sequence with the equity window closed. Stop at
+ // the first breach, even if a later year would restore liquidity.
+ let foregone=0,breach=null;
+ for(const m of months){
+  const cash=Math.min(m.cash,m.cash+m.flow)-foregone;
+  if(cash<200-1e-7){breach={date:m.date,cash,shortfall:200-cash,price:null,cagr:null};break}
+  foregone+=m.issue*.97;
+ }
+ if(!breach||need.dt!==breach.date||Math.abs(need.issue[2]*.97-breach.shortfall)>1e-6)
+  throw Error("Falta conciliar el primer déficit sin ampliación");
+ return {x,bull,base,plan,ref,years,unit,policy,months,capped,steady,breach,first:need.dt,shortfall:breach.shortfall,
+         noVolume,noSavings,fixed,shocks,exactFive:(x.price/ref)**.2-1};
+}
+// Hold monthly cost constant when the ticket disappoints. Separately test
+// what happens if acquisition spending cannot shrink with the customer base.
+export function himsCommercialStress({x,bull,unit,policy}){
+ const ticket=structuredClone(policy),marketing=structuredClone(policy);
+ for(const row of ticket.ticket.slice(2))row[2]-=.02;
+ ticket.gross31[2]=1-unit/ticket.ticket.reduce((revenue,row)=>revenue*(1+row[2]),x.q4Arpu);
+ marketing.volume=scenarios943.volume;
+ marketing.marketing31[2]=x.marketing*x.sales/bull.sales;
+ const run=p=>{
+  const result=build943(series94.HIMS.rows,undefined,p,{commercial:true}).paths[2];
+  return result.feasible&&result.controls>0?result:null;
+ };
+ return {ticket:run(ticket),marketing:run(marketing)};
+}
+// The method page and the printable supplement use the same unrounded paths.
+export function renderHimsExtraordinary(){
+ const result=himsExtraordinary(),commercial=himsCommercialStress(result);
+ const {x,bull,plan,ref,unit,years,breach,fixed,steady,capped,shocks,exactFive}=result;
+ const n=(v,d=2)=>Number(v).toLocaleString("es-ES",{useGrouping:"always",minimumFractionDigits:d,maximumFractionDigits:d});
+ const rate=v=>n(v*100)+" %",usd=v=>n(v)+" USD",mm=v=>n(v)+" MUSD";
+ const p=t=>'<p>'+t+'</p>',head=t=>'<h4>'+t+'</h4>';
+ const grid=(title,fields,rows)=>'<div class="xe-scroll" role="region" aria-label="'+h(title)+'" tabindex="0"><table><caption>'+h(title)+'</caption><thead><tr>'+fields.map(t=>'<th scope="col">'+h(t)+'</th>').join("")+'</tr></thead><tbody>'+
+  rows.map(row=>'<tr><th scope="row">'+h(row[0])+'</th>'+row.slice(1).map(v=>'<td>'+h(v)+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';
+ const [,,q29,q30]=x.annual,prev30=bull.annual[3],new30=q30.end-q29.end,bullAdds=prev30.end-bull.annual[2].end;
+ const f=x.funds.at(-1),awards=x.funds.reduce((s,v)=>s+v.awards,0);
+ const src=(url,title)=>'<a target="_blank" rel="noopener noreferrer" href="'+h(url)+'">'+title+'</a>';
+ const report="./reports/HIMS/index.html";
+ const scenario='<div class="xe-head"><span>HIMS · Sensibilidad adicional al 31/12/2031</span><strong>'+usd(x.price)+' por acción</strong><strong>'+rate(x.cagr)+' de CAGR</strong></div>';
+ const opening=p('El resultado exige captar y retener más abonados que en el escenario alcista y reducir el coste por abonado. La referencia es de '+usd(ref)+' el 04/12/2026. A cierre de 2031 el precio supera en '+usd(x.price-bull.price)+' los '+usd(bull.price)+' del alcista. La diferencia se divide en '+usd(fixed-bull.price)+' por negocio y financiación al mismo múltiplo y '+usd(x.price-fixed)+' por el cambio del múltiplo.')+
+  p('Es una sensibilidad sin probabilidad asignada. Se mantienen la valoración central, su precio de entrada y la decisión de la tesis. El caso supone emitir acciones por '+mm(x.grossRaised)+' y refinanciar '+mm(x.roll)+'.');
+ const cases=grid('Comparación a la misma fecha',['Caso','Ventas 2031 · MUSD','EBIT / ventas','EV / FCF','USD por acción','CAGR'],
+  [['Plan de dirección',plan],['Alcista',bull],['Éxito extraordinario',x]].map(([k,a])=>[k,n(a.sales),rate(a.margin),n(a.multiple)+'×',n(a.price),rate(a.cagr)]));
+ const operating=head('Qué tendría que ocurrir')+
+  p('El alcista aumenta abonados al cierre un 19 %, 19 %, 17 %, 15 % y 13 % de 2027 a 2031. Aquí el 19 % dura hasta 2030, año de las metas de la dirección, y en 2031 vuelve al 13 %. En el segundo trimestre de 2026 los abonados crecieron un 19 % interanual incluyendo Eucalyptus. En el tercero los abonados cayeron de 2,891 a 2,788 millones respecto a junio. Mantener el ritmo sin más adquisiciones exige mejorar captación y permanencia.')+
+  p('En 2030 harían falta '+n(new30*1000,0)+' mil altas netas frente a '+n(bullAdds*1000,0)+' mil en el alcista. En 2024 fueron 692 mil y en 2025, 282 mil. El presupuesto de marketing de '+mm(q30.marketing*q30.sales)+' implica un gasto por alta neta de '+usd(q30.sales*q30.marketing/new30)+' frente a '+usd(678.844/.692)+' y '+usd(919.296/.282)+' respectivamente. Este indicador incluye gasto en la base existente y bajas. No mide el coste de adquirir un cliente.')+
+  p('El ingreso mensual por abonado medio sigue la senda alcista, con aumentos del 2,5 %, 4,5 %, 4 %, 3,5 % y 3 %. En 2031 el coste de ventas por abonado equivalente vuelve al nivel nominal del tercer trimestre de 2026, 381,174 MUSD divididos entre tres meses y 2,8395 millones de abonados medios. Con '+usd(x.arpu)+' de ingreso y '+usd(unit)+' de coste, el margen bruto llega al '+rate(x.gross)+'. El alcista soporta '+usd(bull.arpu*(1-bull.gross))+' de coste. Se interpola el margen desde el 57,50 % en 2027 sin sumar otra prima por escala.')+
+  p('La utilización de instalaciones propias, la integración internacional y mejores condiciones de compra podrían compensar la inflación. Había 238,925 MUSD de activos aún sin poner en servicio en septiembre. Eso no garantiza capacidad útil. Una mezcla más cara de medicamentos de marca o más gasto en captar clientes puede impedir la mejora. Ro y Noom también ofrecen acceso a tratamientos de Novo.')+
+  p('Para 2030 el modelo obtiene '+mm(q30.sales)+' de ventas y '+mm(q30.adjusted)+' de EBITDA ajustado frente a los mínimos de 6.500 y 1.300 MUSD. Los abonados y el coste unitario son hipótesis de IDEA LAB.');
+ const yearsTable=grid('Operación anual · millones de abonados y MUSD salvo el ingreso mensual',['Año','Cierre','Media','USD/mes','Ventas','Bruto','EBIT','FCFF'],
+  x.annual.map(a=>[a.y,n(a.end,3),n(a.subs,3),n(a.arpu),n(a.sales),rate(a.gross),rate(a.margin),n(a.economic)]));
+ const cash=head('Cómo se financia el crecimiento')+
+  p('Las ventas se calculan multiplicando abonados medios, ingreso mensual y doce meses. El CapEx pasa del 6 % al 5 % de ventas. El circulante absorbe el 6,5 % del aumento anual de ventas. En 2031 se invierten '+mm(x.investment)+' en activos y '+mm(x.working)+' en circulante, '+mm(x.investment-bull.investment)+' y '+mm(x.working-bull.working)+' más que en el alcista.')+
+  grid('Del EBIT a la caja de 2031 · MUSD',['Concepto','Alcista','Éxito extraordinario'],[
+   ['Beneficio operativo',a=>a.ebit],['Impuesto operativo',a=>-a.tax],['Depreciación y amortización',a=>a.da],
+   ['Mantenimiento',a=>-a.maintenance],['Aumento de circulante',a=>-a.working],['Retribución en acciones capitalizada',a=>-a.stock],
+   ['FCF normalizado',a=>a.flow],['Expansión',a=>-a.expansion],['FCFF económico',a=>a.economic]
+  ].map(([label,fn])=>[label,n(fn(bull)),n(fn(x))]))+
+  p('Para financiar pagos, el calendario mensual suma al FCFF la parte de la retribución liquidada con títulos y resta los intereses. La dilución se refleja en las acciones. Sin ampliar capital, en junio de 2027 la caja disponible caería a '+mm(breach.cash)+' frente a los 200 MUSD de reserva. Faltarían '+mm(breach.shortfall)+' en ese momento. Sin financiación se suspende el precio.')+
+  p('Se simulan '+mm(x.grossRaised)+' de capital bruto a 15 USD por acción con un 3 % de comisión y una refinanciación de '+mm(x.roll)+' en mayo de 2030 al 10 %. Se incluyen los pagos de Eucalyptus. Los '+n(234.398098,3)+' millones de acciones iniciales aumentan en '+n(x.dilution,3)+' por financiación, '+n(awards,3)+' por retribución y '+n(x.issued,3)+' por opciones y derechos. Resultan '+n(x.titles,3)+' millones de acciones.')+
+  grid('Liquidez y derechos antes del ejercicio · MUSD y millones de títulos',['Periodo','Pagos','Caja tras interés²','Capital bruto','Caja final','Deuda','Acciones'],
+   x.funds.map(a=>[a.year===2026?'4T 2026':a.year,n(a.pay),n(a.monthly),n(a.issue),n(a.end),n(a.debt),n(a.shares,3)]))+
+  p('² Flujo anual antes de compromisos y financiación. Los compromisos se pagan al comienzo de cada mes y la caja operativa entra al final. El saldo inicial es de 712,221 MUSD y la refinanciación se ingresa neta de comisión.');
+ const converted=f.debt-x.roll;
+ const valuation=head('Del flujo al precio de salida')+
+  p('El método 9.4.5 reduce el crecimiento desde el '+rate(x.yoy)+' de 2031 hasta el '+rate(x.g)+' en 2038, en siete pasos. El NOPAT operativo sin la amortización adquirida es de '+mm(x.core)+' sobre '+mm(x.ic)+' de capital. El retorno implícito del '+rate(x.roic)+' determina qué parte del NOPAT se reinvierte cada año, dividiendo crecimiento entre retorno.')+
+  p('Al descontar al '+rate(x.rate)+' a cierre de 2031, los flujos de 2032 a 2038 aportan '+mm(x.near)+' y la continuidad desde 2039 aporta '+mm(x.far)+' ('+rate(x.far/x.ev)+' del valor). El valor de empresa de '+mm(x.ev)+' dividido entre '+mm(x.flow)+' de FCF normalizado da '+n(x.multiple,4)+'×. El DCF de contraste con inversión física da '+usd(x.dcfPrice)+' por acción.')+
+  p('La caja final de '+mm(f.end)+' supera la deuda de '+mm(f.debt)+' y la reserva de 200 MUSD en '+mm(-x.net)+'. Los ajustes suman '+mm(x.paid)+'. Entran '+mm(x.paid-converted)+' por opciones. Se restituye el nominal de '+mm(converted)+' del convertible de 2032 al contar sus acciones equivalentes. Esto no genera caja. El patrimonio asciende a '+mm(x.ev-x.net+x.paid)+' sin atribuir valor a la cobertura.')+
+  '<div class="xe-equation">'+renderThesisLatex(String.raw`P_{2031}=\frac{EV+\text{caja}-\text{deuda}-\text{reserva}+\text{ajustes}}{\text{acciones diluidas}}`,true)+
+  renderThesisLatex(String.raw`CAGR=\left(\frac{P_{2031}}{14{,}87}\right)^{365{,}25/1853}-1`,true)+'</div>'+
+  p('Se usan las cifras sin redondear. El plazo real son 1.853 días, equivalentes a '+n(years,5)+' años. El CAGR de precio por fechas es '+rate(x.cagr)+'. A cinco años exactos sería '+rate(exactFive)+'. Se excluyen dividendos, impuestos personales, comisiones de negociación y cambio de divisa.');
+ const tests=head('Qué puede hacer fallar el escenario')+
+  grid('Pruebas independientes a 2031',['Supuesto','USD por acción'],
+   [['Múltiplo fijo del alcista · '+n(bull.multiple)+'×',n(fixed)],['Retorno del capital limitado al del alcista · '+rate(bull.roic),n(capped)],
+    ['Mismo límite y crecimiento de partida del alcista · '+rate(bull.yoy),n(steady)],['Retorno del capital limitado al 10 %',n(x.returnsTest[1].price)],
+    ['Ingreso mensual · crecimiento 2 puntos menor en 2029–2031',commercial.ticket?n(commercial.ticket.price):'Sin fondos'],
+    ['Altas del alcista y mismo gasto comercial final en dólares',commercial.marketing?n(commercial.marketing.price):'Sin fondos'],
+    ...shocks.map(r=>[r.label,r.price===null?'Sin fondos':n(r.price)]),['Sin nuevas emisiones de capital','Sin fondos']])+
+  p('Si el ingreso mensual crece dos puntos menos cada año desde 2029, la misma meta de coste absorbe más ventas. Si las altas vuelven a la senda alcista y se mantiene el presupuesto comercial de 2031, el gasto pesa más sobre los ingresos. Ambos ensayos reducen el precio por debajo del alcista original. Se comparan con el caso publicado sin tensionar.')+
+  p('El control de crecimiento elimina el efecto de la media de abonados de 2030 sobre el crecimiento de ventas de 2031. Sin refinanciación, harían falta '+mm(shocks[4].raised)+' de capital bruto. La tensión conjunta exige '+mm(shocks.at(-1).raised)+' de capital. El modelo no garantiza su colocación. La prueba sin emisiones mantiene sin usar la línea de 161 MUSD disponible en septiembre de 2026. Romper la reserva no implica insolvencia.')+
+  p('El ensayo de Eucalyptus carga en junio de 2027 el máximo bruto por servicios pendiente en la fecha de adquisición. Puede solaparse con importes ya devengados o presupuestados. El de bonificaciones inmoviliza durante 2027 un importe adicional equivalente al saldo de septiembre, sin cobro posterior. Estas tensiones se prueban por separado y quedan fuera de la proyección.')+
+  p('Reabrir el cálculo si se incumplen las altas o el margen de la senda anual, si el coste comercial obliga a aumentar el gasto, si no entran en servicio los activos o si no se obtiene financiación. La concentración del valor en los flujos lejanos hace especialmente sensible el resultado al retorno del capital y a la tasa de descuento.');
+ const sources=head('Fuentes y reproducción')+
+  p('Cálculo de IDEA LAB del 15/12/2026 a partir del modelo HIMS 9.4.5 y su referencia histórica. '+[
+   src(report+'#sub-9-8','Objetivos originales'),src(report+'#table-sensitivity_grid','Sensibilidad original'),
+   src('https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm','10-K 2025 · abonados y marketing'),
+   src('https://www.sec.gov/Archives/edgar/data/1773751/000177375126000161/hims-20260630x8xkearningsr.htm','2T 2026 · altas y perímetro'),
+   src('https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/hims-20260930.htm','10-Q 3T 2026 · resultados, costes y notas 2, 3, 7 y 13'),
+   src('https://www.sec.gov/Archives/edgar/data/1773751/000177375126000091/ex991pressreleaserercfeuc.htm','Eucalyptus y plan 2030'),
+   src('https://ro.co/press/wegovy-savings-options/','Ro'),src('https://www.noom.com/in-the-news/noom-and-novo-collaborate-to-bring-obesity-treatments-to-nooms-integrated-care-platform/','Noom')
+  ].join(' · ')+'.')+
+  p('En una copia de «9.4 Operaciones» del modelo 9.4.5, partir de la columna D del alcista. Vincular D123 y D126 a D117. Fijar D134 en 1 − B1406 / D298. Comprobar el precio en D1110 y la tasa en D1131. Al llevar B338 a cero, ambos deben mostrar «Sin fondos». El documento original conserva sus cuatro escenarios.')+
+  '<p class="xe-code">'+src('./src/thesis-report.mjs','Cálculo reproducible · himsExtraordinary()')+' · '+src('./src/thesis-economics.mjs','Modelo operativo · build943()')+' · '+src('./src/thesis-cash.mjs','Serie HIMS')+' · '+src('./src/thesis-choice.mjs','Derechos por acción')+'</p>';
+ const section=(title,body)=>'<details><summary>'+title+'</summary><div>'+body+'</div></details>';
+ return '<article id="hims-exito" class="xe" aria-label="HIMS · Éxito extraordinario">'+scenario+opening+
+  section('Operación y umbrales de seguimiento',cases+operating+yearsTable)+
+  section('Caja, financiación y dilución',cash)+section('Múltiplo, precio y CAGR',valuation)+
+  section('Pruebas de resistencia',tests)+section('Fuentes y cálculo reproducible',sources)+'</article>';
+}
 // Editorial subpoint of 9.10. The approved editions keep their original exhibit catalogue.
 function extraordinaryFramework(){
  return '<ul class="framework-deliverables"><li id="epigrafe-9-10-1" data-method-subpoint="9.10.1. Éxito extraordinario">'+
@@ -2292,7 +2444,7 @@ function extraordinaryFramework(){
   '<small>¿Qué tendría que conseguir la empresa para superar el escenario alcista? Identifica una mejora medible, la evidencia a favor y en contra, el plazo y la señal que descartaría el caso. Compárala con el plan de la directiva.</small>'+
   '<small><b>Del negocio a la acción.</b> Recalcula ventas, márgenes, reinversión, caja, financiación, deuda y acciones diluidas. Justifica el múltiplo y aísla su efecto. Calcula el precio y el CAGR con las mismas fechas y moneda que el resto. Mantén esta sensibilidad fuera de la valoración central y del precio de entrada.</small>'+
   '<small><b>Cuándo mostrar una cifra.</b> Las nuevas tesis y revisiones deben incluir esta ficha. <a href="#method-g03-07" data-method-relation="create">G03.07</a> construye el caso, <a href="#method-g04-04" data-method-relation="complete">G04.04</a> intenta refutarlo y <a href="#method-g05-03" data-method-relation="review">G05.03</a> coteja la hoja, la web, el PDF y la tabla. Si falta evidencia, financiación o validación, indica el motivo y qué dato permitiría resolverlo.</small>'+
-  '<small><b>Por qué HIMS figura sin estimar en la edición 9.4.5.</b> El <a href="./reports/HIMS/index.html#sub-9-8">plan de la directiva y el escenario alcista</a> ya tienen cálculos propios. La <a href="./reports/HIMS/index.html#table-sensitivity_grid">matriz de sensibilidad</a> cambia el flujo y el múltiplo con la deuda y las acciones previas. Antes de dar un CAGR adicional hay que estimar cuántos abonados más podría captar y retener HIMS, cuánto costaría atenderlos y qué financiación y dilución exigiría crecer a ese ritmo.</small>'+
+  renderHimsExtraordinary()+
   '</li></ul>';
 }
 export function renderThesisFramework(){
