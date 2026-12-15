@@ -4842,11 +4842,11 @@ function rocketLabMatrix(e){
  if(table?.rows.length!==count||table.columns.length!==width)return "";
  const chart=THESIS_FRAMEWORK.charts.find(c=>c[0]===key);
  if(!chart)return "";
- const colors=["#9a4e33","#9b7126","#11665e","#27577c"];
+ const colors=["#9a4e33","#805817","#11665e","#27577c"];
  const grid=key==="swot"||key==="came"?"repeat(2,minmax(0,1fr))":"repeat(auto-fit,minmax(min(100%,215px),1fr))";
  const fields=[first,second,third];
  return '<figure data-rklb-figure="'+key+'" style="margin:1.6rem 0;padding:1rem;background:#f6f9fc;color:#163550;border-top:3px solid #ad7927">'+
-  '<figcaption style="display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:.45rem;margin-bottom:1rem"><strong>'+h(chart[2])+'</strong><small style="color:#775416">@IdeaLabES</small></figcaption>'+
+  '<figcaption style="display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:.45rem;margin-bottom:1rem"><strong style="color:#163550!important">'+h(chart[2])+'</strong><small style="color:#775416">@IdeaLabES</small></figcaption>'+
   '<div style="display:grid;grid-template-columns:'+grid+';gap:.6rem;overflow-wrap:anywhere">'+
   table.rows.map((r,i)=>'<div style="background:white;padding:.85rem;border-top:3px solid '+colors[i%4]+'">'+
    '<strong style="color:'+colors[i%4]+'">'+h(r[heading])+'</strong>'+
