@@ -326,6 +326,8 @@ jobs:
         run: python3 -B scripts/package_pltr.py dist
       - name: Verify the RKLB evidence, then install only the reviewed edition
         run: python3 -B scripts/package_rklb.py dist
+      - name: Verify the Adobe model, dated tracking row and private destinations
+        run: python3 -B scripts/package_adbe.py dist
       - name: Exclude print proofs and private downloads from public artifacts
         run: |
           set -euo pipefail

@@ -1,0 +1,49 @@
+{
+  "version": "ADBE · 2026-12-15 · v2.1",
+  "framework": "2026-12-15.1",
+  "valuation": "9.4.5",
+  "web": "0b15354a0b3fd40bb9793eb5cdbc3cfc5f4c3a2bf9811b9bc4df9f6a3ea1a75f",
+  "pdf": "c1c408f59025d5ee4c0477cbc962d3d0e5ae327b2935a8961d784618a4e74bbe",
+  "reviewed_web": "846a7b2d4c356a05dd02d5893aba64905f53400f34ef7a1d53f81e01d5d9fa68",
+  "files": {
+    "calculos.json": "d0bdc234066aa97c7f524b3dd5d8a9c2fa5967351ab2e514fafbbe982f64573f",
+    "datos.json": "5a23518a21e296ec3f88d7268c9d78c729105af08d2138c2d89bd39c2d70fdbf",
+    "entrega.json": "05f94befe732256445f93781e990f225a217495dddde1e37dbeb75389a89bc9f",
+    "index.html": "0b15354a0b3fd40bb9793eb5cdbc3cfc5f4c3a2bf9811b9bc4df9f6a3ea1a75f",
+    "modelo.py": "05bb0779998f25a0b78276b4c8a329c802ad9f286d6ff207230924808bb1356e",
+    "pruebas.py": "055a21bcbeef227b2965cad37c6a143614e0410361f775a733d8a5c8cbb757eb"
+  },
+  "reviews": [
+    {
+      "gate": "G01",
+      "status": "PASS_WITH_RESERVATIONS",
+      "sha256": "50855fb0fe78e6d5f9fc0ec2a22379dbb3831b9b0fbb604640d06eb273f8de93"
+    },
+    {
+      "gate": "G02",
+      "status": "PASS_WITH_RESERVATIONS",
+      "sha256": "997d027602c32463e30441e8d759f19ab1990be15f1402c2d457c81e709f9fa3"
+    },
+    {
+      "gate": "G03",
+      "status": "PASS_WITH_RESERVATIONS",
+      "sha256": "5b414b343046f7947e4ec26960d3465671a432fab142a7ededded1463934c7b4"
+    },
+    {
+      "gate": "G04",
+      "status": "PASS_WITH_RESERVATIONS",
+      "sha256": "34d7de1094643b854a1836365233c6e764be8e5cf4582e80a1239873f6a280bd"
+    },
+    {
+      "gate": "G05",
+      "status": "PASS_WITH_RESERVATIONS",
+      "sha256": "7e304fac2eca95ca0f2d0feba746c25e3fd6a8df3313649c161e3e447ae2a7b7"
+    }
+  ],
+  "limits": [
+    "Estados preliminares FY26 y acciones de cierre aproximadas por la media diluida del 4T. Reconciliar con el 10-K.",
+    "Recompras condicionadas al precio y calendario de cobros y pagos. Evaluar el primer trimestre y la liquidez de abril.",
+    "Renovación, coste por tarea y cohortes sin desglose suficiente."
+  ],
+  "scope": "La edición web incorpora navegación, descargas y enlaces de publicación. Se conservan las 389 posiciones revisadas y las fechas del modelo y del informe."
+}
