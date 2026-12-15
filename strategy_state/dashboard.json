@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-15T13:11:50.590080+00:00",
+  "generated_at_utc": "2026-12-15T14:34:19.919962+00:00",
   "principle": "Comparar rentabilidad acumulada y riesgo observado; no ordenar carteras con distintas fechas de inicio o supuestos de ejecución.",
   "counts": {
     "paper_with_diary": 18,
@@ -1645,19 +1645,18 @@
       "note": "Nueva campaña S&P500 503 símbolos; las carteras originales de 8 títulos se conservan históricas y no transfieren NAV ni operaciones. Reconciliación registrada con retraso sobre órdenes previamente fijadas y OHLC común exacto; no acredita una ejecución puntual. Datos históricos corregidos para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
       "evaluated_universe_symbols": 486,
       "eligible_universe_symbols": 503,
-      "activity_state": "active_pending",
-      "activity_label": "6 posiciones · 2 órdenes paper para próxima apertura · Inactividad sin operaciones: 2026-11-12, 2026-11-13, 2026-11-16, 2026-11-17, 2026-11-19, 2026-11-20, 2026-11-27 · Primera apertura posible (condicionada): 2026-11-30 · Cálculo tardío: 2026-11-02, 2026-11-04",
+      "activity_state": "active",
+      "activity_label": "6 posiciones abiertas · Inactividad sin operaciones: 2026-11-12, 2026-11-13, 2026-11-16, 2026-11-17, 2026-11-19, 2026-11-20, 2026-11-27 · Primera apertura posible (condicionada): 2026-11-30 · Cálculo tardío: 2026-11-02, 2026-11-04",
       "activity_tickers": [
         "BR",
+        "BSX",
         "CMCSA",
         "ESS",
         "FE",
-        "GILD",
-        "TRGP",
-        "BSX"
+        "GILD"
       ],
       "open_positions_count": 6,
-      "pending_orders_count": 2,
+      "pending_orders_count": 0,
       "inactive_sessions": [
         "2026-11-12",
         "2026-11-13",
@@ -1884,18 +1883,18 @@
       "note": "Nueva campaña S&P500 503 símbolos; las carteras originales de 8 títulos se conservan históricas y no transfieren NAV ni operaciones. Reconciliación registrada con retraso sobre órdenes previamente fijadas y OHLC común exacto; no acredita una ejecución puntual. Datos históricos corregidos para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
       "evaluated_universe_symbols": 486,
       "eligible_universe_symbols": 503,
-      "activity_state": "active_pending",
-      "activity_label": "5 posiciones · 1 orden paper para próxima apertura · Cálculo tardío: 2026-12-11",
+      "activity_state": "active",
+      "activity_label": "6 posiciones abiertas · Cálculo tardío: 2026-12-11",
       "activity_tickers": [
         "ALB",
+        "AMP",
         "BG",
         "COF",
         "GOOG",
-        "IVZ",
-        "AMP"
+        "IVZ"
       ],
-      "open_positions_count": 5,
-      "pending_orders_count": 1,
+      "open_positions_count": 6,
+      "pending_orders_count": 0,
       "late_calculation_sessions": [
         "2026-12-11"
       ],
@@ -2338,19 +2337,18 @@
       "note": "Nueva campaña S&P500 503 símbolos; las carteras originales de 8 títulos se conservan históricas y no transfieren NAV ni operaciones. Datos históricos corregidos para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
       "evaluated_universe_symbols": 486,
       "eligible_universe_symbols": 503,
-      "activity_state": "active_pending",
-      "activity_label": "5 posiciones · 3 órdenes paper para próxima apertura · Inactividad sin operaciones: 2026-11-03, 2026-11-04 · Primera apertura posible (condicionada): 2026-11-05",
+      "activity_state": "active",
+      "activity_label": "6 posiciones abiertas · Inactividad sin operaciones: 2026-11-03, 2026-11-04 · Primera apertura posible (condicionada): 2026-11-05",
       "activity_tickers": [
         "DLTR",
         "ERIE",
+        "HWM",
         "LW",
         "META",
-        "MTCH",
-        "HWM",
-        "TKO"
+        "MTCH"
       ],
-      "open_positions_count": 5,
-      "pending_orders_count": 3,
+      "open_positions_count": 6,
+      "pending_orders_count": 0,
       "inactive_sessions": [
         "2026-11-03",
         "2026-11-04"
@@ -2568,20 +2566,19 @@
       "note": "Nueva campaña S&P500 503 símbolos; las carteras originales de 8 títulos se conservan históricas y no transfieren NAV ni operaciones. Datos históricos corregidos para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
       "evaluated_universe_symbols": 486,
       "eligible_universe_symbols": 503,
-      "activity_state": "active_pending",
-      "activity_label": "7 posiciones · 2 órdenes paper para próxima apertura",
+      "activity_state": "active",
+      "activity_label": "7 posiciones abiertas",
       "activity_tickers": [
         "ABBV",
-        "CPB",
         "HCA",
+        "HWM",
         "MCK",
         "MRNA",
         "MTD",
-        "ULTA",
-        "HWM"
+        "ULTA"
       ],
       "open_positions_count": 7,
-      "pending_orders_count": 2,
+      "pending_orders_count": 0,
       "source_quarantine_sessions": [
         "2026-12-02",
         "2026-12-03",
