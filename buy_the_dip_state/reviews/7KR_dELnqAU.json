@@ -1,0 +1,342 @@
+{
+  "schema_version": 1,
+  "status": "machine_first_pass",
+  "reviewed_at_utc": "2026-12-16T14:24:58.123837+00:00",
+  "source_identity": "Buy The Dip YouTube channel",
+  "transport": {
+    "kind": "official_podcast_mirror",
+    "provider": "iVoox",
+    "guid": "https://www.ivoox.com/80441719",
+    "published_date": "2022-01-04",
+    "youtube_video_id": "7KR_dELnqAU",
+    "match_score": 1.0,
+    "audio_bytes_processed_transiently": 40382007
+  },
+  "models": {
+    "asr": {
+      "language": "es",
+      "language_probability": 1.0,
+      "duration_seconds": 5047.7453125,
+      "word_count": 12828,
+      "segment_count": 736,
+      "model": "small"
+    },
+    "semantic": {
+      "repo": "Qwen/Qwen3-4B-GGUF",
+      "file": "Qwen3-4B-Q4_K_M.gguf"
+    }
+  },
+  "metadata": {
+    "video_id": "7KR_dELnqAU",
+    "youtube_url": "https://www.youtube.com/watch?v=7KR_dELnqAU",
+    "title": "Rusia vs Ucrania ¿Cómo afectará a la bolsa? BUY THE DIP PODCAST",
+    "category": "macro_market",
+    "guest_likely": false,
+    "podcast_guid": "https://www.ivoox.com/80441719",
+    "published_date": "2022-01-04",
+    "source": "official_podcast_mirror",
+    "match_score": 1.0
+  },
+  "analysis": {
+    "episode_summary": "El episodio aborda la guerra entre Rusia y Ucrania, analizando su impacto en sectores económicos, materias primas y la bolsa. Se discuten riesgos geopolíticos, la dependencia energética de Europa de Rusia, y la posibilidad de intervención militar. Se sugieren estrategias de inversión en empresas como Martin, Brookfield y otras relacionadas con defensa y espacial, considerando riesgos altos y volatilidad. Se menciona la caída del petróleo en 2014 y su impacto en la valoración de acciones, así como la importancia de factores macroeconómicos y de riesgo en la toma de decisiones de inversión. Se alerta sobre la incertidumbre política y económica en Rusia, y la sensibilidad de las inversiones a cambios en el entorno geopolítico y económico.",
+    "process": {
+      "idea_generation": [],
+      "quality": [],
+      "balance_sheet": [],
+      "valuation": [],
+      "cycle_macro": [],
+      "entry": [],
+      "sizing": [],
+      "add_hold": [],
+      "exit": [],
+      "risk": [],
+      "technical": [],
+      "management": [],
+      "mistakes": []
+    },
+    "candidate_rules": [
+      {
+        "rule": "paráfrasis compacta",
+        "scope": "hosts",
+        "confidence": 0.0,
+        "evidence_timestamps": [],
+        "automation_proxy": "variable/cálculo posible o null",
+        "cross_video_confirmation_required": true
+      }
+    ],
+    "contradictions_or_uncertainties": [],
+    "named_examples": [],
+    "automation_readiness": "low"
+  },
+  "chunk_evidence": [
+    {
+      "evidence": [
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "El podcast discute la guerra en Ucrania y Rusia, enfocándose en el impacto en materias primas, infraestructura de gas y sectores económicos.",
+          "timestamp": "00:01:11",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Se menciona la posibilidad de una intervención militar rusa en Ucrania, con implicaciones en la seguridad y la paz en Europa.",
+          "timestamp": "00:08:16",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Se analiza el impacto de la guerra en sectores como el gas y las materias primas, con un enfoque en cómo afectan a la bolsa y a las empresas.",
+          "timestamp": "00:04:00",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El podcast aborda la guerra en Ucrania y Rusia, discutiendo su impacto en materias primas, infraestructura de gas y sectores económicos. Se analiza la posibilidad de una intervención militar rusa y se exploran las implicaciones para la bolsa y los mercados financieros.",
+      "chunk": 1
+    },
+    {
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "Rusia está desarrollando movimientos para amenazar a Ucrania, enfocándose en la zona este con recursos estratégicos y económicos significativos.",
+          "timestamp": "00:12:27",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Ucrania y Rusia comparten históricos lazos culturales, económicos y geográficos, con una significativa influencia rusa en la población y economías locales.",
+          "timestamp": "00:14:31",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Rusia busca una zona de influencia estratégica en Ucrania como un 'colchón' para protegerse de invasiones, con un enfoque en controlar recursos naturales y económicos clave.",
+          "timestamp": "00:17:26",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "technical",
+          "paraphrase": "La geografía de Ucrania favorece a Rusia en operaciones militares, con terrenos propicios para el avance de fuerzas acorazadas y desventajas para Ucrania en invierno.",
+          "timestamp": "00:23:45",
+          "scope": "hosts",
+          "confidence": 0.0
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento analiza la estrategia de Rusia para influir en Ucrania, enfocándose en la zona este con recursos estratégicos, lazos culturales y económicos, y la geografía que favorece a Rusia en operaciones militares. La influencia rusa en Ucrania es vista como un 'colchón' para protegerse de invasiones, con un enfoque en controlar recursos naturales y económicos clave.",
+      "chunk": 2
+    },
+    {
+      "evidence": [
+        {
+          "stage": "risk",
+          "paraphrase": "El riesgo de conflicto aumenta debido a la dependencia energética de Europa de Rusia, que Putin puede explotar para imponer sanciones y afectar la economía de países clave.",
+          "timestamp": "00:24:33",
+          "scope": "hosts",
+          "confidence": 0.9
+        },
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "La situación energética en Europa, con inventarios de gas en mínimos y precios disparados, crea una 'tormenta perfecta' para que Rusia use la dependencia energética como herramienta de influencia geopolítica.",
+          "timestamp": "00:24:39",
+          "scope": "hosts",
+          "confidence": 0.8
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "La dependencia de Alemania y otros países europeos en el gas ruso permite a Rusia amenazar con cortar el suministro, lo que podría influir en elecciones y políticas internas de esos países.",
+          "timestamp": "00:24:44",
+          "scope": "hosts",
+          "confidence": 0.7
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "La dependencia energética de Ucrania de Rusia, junto con sanciones económicas y políticas, muestra cómo Rusia puede usar la energía como herramienta de influencia en países clave, afectando su economía y política.",
+          "timestamp": "00:27:04",
+          "scope": "hosts",
+          "confidence": 0.6
+        },
+        {
+          "stage": "exit",
+          "paraphrase": "La dependencia energética de Europa de Rusia y la posibilidad de un conflicto escalado sugieren que el equilibrio de poder entre Rusia y Occidente se mantendrá en un estado de tensión, con riesgos de escalada militar.",
+          "timestamp": "00:35:11",
+          "scope": "hosts",
+          "confidence": 0.5
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento analiza la dependencia energética de Europa y Ucrania de Rusia como herramienta de influencia geopolítica, destacando cómo Putin puede usar la energía como arma para imponer sanciones y afectar la política y economía de países clave. Se menciona la posibilidad de un conflicto escalado y el equilibrio de poder entre Rusia y Occidente, con riesgos de tensión y conflictos militares.",
+      "chunk": 3
+    },
+    {
+      "evidence": [
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "El conflicto entre Rusia, Estados Unidos y China se enmarca en una competencia geopolítica por la hegemonía mundial, con Rusia entrando en el escenario para equilibrar la situación en favor de China.",
+          "timestamp": "00:36:18",
+          "scope": "hosts",
+          "confidence": 0.8
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Rusia utiliza su sistema de pagos alternativo para ganar legitimidad y apoyo militar, lo que podría afectar la estabilidad geopolítica y económica.",
+          "timestamp": "00:38:02",
+          "scope": "hosts",
+          "confidence": 0.7
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "La modernización del ejército ucraniano, con adquisición de drones y misiles, aumenta la dificultad para Rusia en un eventual conflicto, limitando su capacidad de intervención.",
+          "timestamp": "00:43:08",
+          "scope": "hosts",
+          "confidence": 0.6
+        },
+        {
+          "stage": "exit",
+          "paraphrase": "La dependencia de Rusia en el gas natural y su capacidad para financiar operaciones bélicas con altos precios afectan la geopolítica y económica de Europa y Estados Unidos.",
+          "timestamp": "00:40:01",
+          "scope": "hosts",
+          "confidence": 0.6
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "La situación económica y geopolítica del conflicto implica que los inversores deben considerar el impacto en mercados como Europa, Estados Unidos y China, con riesgos elevados de volatilidad.",
+          "timestamp": "00:41:03",
+          "scope": "hosts",
+          "confidence": 0.5
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento analiza la competencia geopolítica entre Rusia, Estados Unidos y China por la hegemonía mundial, destacando la modernización del ejército ucraniano, la dependencia energética de Rusia, y el impacto en la estabilidad económica y política global. Los inversores deben considerar estos factores en su estrategia de inversión, evaluando riesgos y oportunidades en mercados europeos, estadounidenses y chinos.",
+      "chunk": 4
+    },
+    {
+      "evidence": [
+        {
+          "stage": "valuation",
+          "paraphrase": "El precio de acciones de Es Verban cayó significativamente en 2014 debido a la caída del petróleo y las sanciones, lo que reflejó una valoración ajustada por factores macroeconómicos y de riesgo.",
+          "timestamp": "00:48:09",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Las sanciones y la crisis en Ucrania afectaron a Rusia, pero su dependencia del petróleo y el gas limitó el impacto de las sanciones en su economía, lo que sugiere que los riesgos geopolíticos no siempre son determinantes para la valoración de las acciones.",
+          "timestamp": "00:50:02",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "La caída del petróleo en 2014 redujo significativamente la rentabilidad de Rusia, afectando a empresas como Es Verban, lo que reflejó un ciclo macroeconómico que impactó tanto a la economía rusa como a su valoración en bolsa.",
+          "timestamp": "00:49:03",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento describe cómo la caída del petróleo en 2014 y las sanciones por la crisis en Ucrania afectaron a la valoración de las acciones de Es Verban, destacando la interacción entre factores macroeconómicos, geopolíticos y de riesgo en la determinación de la cotización de acciones en Rusia.",
+      "chunk": 5
+    },
+    {
+      "evidence": [
+        {
+          "stage": "risk",
+          "paraphrase": "El analista menciona que invertir en Rusia es un alto riesgo debido a la incertidumbre política y económica, así como a posibles sanciones económicas.",
+          "timestamp": "01:01:12",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Se sugiere que las empresas rusas pueden tener un alto valoración por multiplicar su beneficio, pero esto podría reducirse rápidamente si el múltiplo cae significativamente.",
+          "timestamp": "01:02:01",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "El analista considera que invertir en empresas rusas como Sberbank podría ser atractivo si no hay invasión, pero advierte sobre los riesgos de sanciones y la volatilidad del mercado.",
+          "timestamp": "01:08:40",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis aborda la incertidumbre en la inversión en Rusia debido a factores geopolíticos y económicos, destacando riesgos altos, posibles sanciones, y la volatilidad del mercado. Se sugiere una posible estrategia de inversión en empresas rusas si no hay conflictos, pero con una alta sensibilidad a cambios en el entorno político y económico.",
+      "chunk": 6
+    },
+    {
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "Se menciona la posibilidad de que Martin, un fabricante de armas, pueda ser un candidato para inversiones debido a su enfoque en tanques y munición para Ucrania.",
+          "timestamp": "01:12:16",
+          "scope": "hosts",
+          "confidence": 0.8
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Se sugiere que Martin podría ser un buen candidato para inversiones si se confirma que Estados Unidos vende munición a Ucrania, lo que aumentaría su demanda.",
+          "timestamp": "01:12:43",
+          "scope": "hosts",
+          "confidence": 0.7
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Se señala la incertidumbre sobre si Ucrania utilizará la misma munición que se vende a Estados Unidos, lo que introduce riesgo en la inversión.",
+          "timestamp": "01:13:10",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.6
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Se menciona la posibilidad de invertir en Brookfield y su infraestructura, considerada un proyecto arriesgado pero con potencial de crecimiento.",
+          "timestamp": "01:14:14",
+          "scope": "hosts",
+          "confidence": 0.7
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Se advierte que Brookfield no se enfocará en la dependencia del gas ruso, más bien en oportunidades de inversión en Estados Unidos relacionadas con la guerra.",
+          "timestamp": "01:15:07",
+          "scope": "hosts",
+          "confidence": 0.6
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Se sugiere que empresas baratas en sectores de defensa y espacial podrían ser interesantes para inversiones, especialmente si hay una invasión o conflicto.",
+          "timestamp": "01:17:47",
+          "scope": "hosts",
+          "confidence": 0.7
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Se menciona la incertidumbre sobre el impacto de un conflicto global en el mercado de materias primas y la volatilidad de precios, lo que introduce riesgo en inversiones.",
+          "timestamp": "01:17:50",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.6
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis discute la posibilidad de inversiones en empresas relacionadas con armas y defensa, especialmente si hay un conflicto en Ucrania, y menciona riesgos como la incertidumbre sobre la demanda de munición y la volatilidad de precios de materias primas. Se sugieren oportunidades en empresas baratas y se advierte sobre la complejidad de la geopolítica y la información disponible.",
+      "chunk": 7
+    }
+  ],
+  "copyright_note": "No audio or verbatim transcript is persisted; only derived paraphrases."
+}
