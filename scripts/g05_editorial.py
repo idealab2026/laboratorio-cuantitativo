@@ -16,7 +16,7 @@ from thesis_identity import HANDLE, COVER_STYLE, identity_layer
 
 ROOT = Path(__file__).resolve().parents[1]
 PILOT = ROOT / "research/hims/framework-2026-12-08.3/edition"
-CONTRACT = "G05.04/2026-12-16.1"
+CONTRACT = "G05.04/2026-12-16.2"
 LINKS = ("6-6", "9-1", "9-5", "9-10-1", "11-4")
 LEGACY_HTML = {
     "PLTR": "e67e7f995106930a70f2aec5ab1a45e93473703ad3892f42aa3e2dcc6998798b",
@@ -107,6 +107,30 @@ def check_web(ticker, source, root=ROOT):
                         "celdas incompletas " + k)
     from midas_sankey import verify as verify_sankeys, VERSION as sankey_version
     sankeys = verify_sankeys(source)
+    # When a complete published product/service split exists in the report, a
+    # geographic-only input is not an acceptable substitute. Verify amounts
+    # as well as labels; the independent reviewer checks source and exclusivity.
+    table = by_key["table:sankey_revenue"]
+    rows = [[td.text for td in tr.all("td")] for group in table.all("tbody") for tr in group.all("tr")]
+    def val(t):
+        return float(t.replace(".", "").replace(",", ".").replace("−","-").strip(" %"))
+    for name in ("income_sankey", "income_sankey_annual"):
+        period = sankeys[name]["period"]
+        for dimension in {r[1] for r in rows if len(r)>=6 and r[0]==period["label"]
+                          and any(word in r[1].casefold() for word in ("producto","servicio"))}:
+            candidates = [r for r in rows if len(r)>=6 and r[0]==period["label"] and r[1]==dimension]
+            try:
+                amounts = {r[2]:val(r[3]) for r in candidates}
+            except ValueError:
+                continue
+            if len(amounts)==len(candidates) and abs(sum(amounts.values())-period["total"])<.00001:
+                actual = {r[0]:r[1] for r in period["origins"]}
+                require(actual==amounts, "Sankey: usar desglose económico completo de "+period["label"])
+    if ticker=="MSFT":
+        annual = sankeys["income_sankey_annual"]["period"]
+        base = read(ROOT/"research/msft/2026-12-15/hipotesis.json")["base"]
+        require(annual["origins"]==[[n,v] for n,v in zip(("Azure","Microsoft 365 cloud","Resto de productos"),base)],
+                "Sankey anual: base por producto FY26 y residual")
     return dict(sankey_template=sankey_version,sankey_inputs=fingerprint(sankeys),web=hashlib.sha256(source.encode()).hexdigest(), reader=deps, positions=len(keys),
                 chapters=len(chapters), template=hashlib.sha256(skin.encode()).hexdigest())
 

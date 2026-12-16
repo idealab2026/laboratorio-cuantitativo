@@ -39,7 +39,18 @@ class Gate(unittest.TestCase):
             self.assertEqual(n,1)
             with self.assertRaisesRegex(ValueError,"Sankey distinto"):
                 check_web("MSFT",invalid)
-        self.change('data-midas-sankey="HIMS-SANKEY-2026-12-16.2"', 'data-midas-sankey="inventado"')
+        self.change('data-midas-sankey="HIMS-SANKEY-2026-12-16.3"', 'data-midas-sankey="inventado"')
+
+    def test_sankey_product_detail_blocks_geography_substitution(self):
+        from midas_sankey import verify, render
+        import re
+        spec=verify(self.page)["income_sankey"]
+        spec["period"]["origins"]=[["EE. UU.",49459],["Otros países",42820]]
+        spec["period"]["basis"]="Geografía"
+        invalid=re.sub(r'(<figure data-mc-key="chart:income_sankey"[^>]*>.*?)<svg\b.*?</svg>',
+                       lambda m:m[1]+render(spec),self.page,count=1,flags=re.S)
+        with self.assertRaisesRegex(ValueError,"desglose económico completo"):
+            check_web("MSFT",invalid)
 
     def test_column_geometry(self):
         check_columns([(36.8,289.2),(306.2,558.7)])
