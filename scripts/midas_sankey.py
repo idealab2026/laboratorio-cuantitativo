@@ -1,6 +1,6 @@
 """Common MIDAS Sankey template, derived from the HIMS published graphic language.
 Values in M USD (not percentages); every ribbon width is linearly proportional.
-The qualitative business chain, source breakdowns and signed income bridge are distinct views.
+The visual language is fixed; categories and topology follow each issuer's disclosed economics.
 """
 import json
 import math
@@ -11,7 +11,7 @@ NAVY='#0B2447'; BLUE='#28558C'; BLUES=('#849BC1','#538CB2','#7AA7BD','#A6B8D0')
 GREY='#52677A'; INK='#253B52'; GOLD='#AA8544'
 RED='#B42534'; REDFLOW='#D9949C'; GREEN='#167A50'; GREENFLOW='#83BC9C'
 KEYS=('business_sankey','business_sankey_detail','income_sankey','income_sankey_annual','income_sankey_nature','income_sankey_nonop')
-VERSION='HIMS-SANKEY-2026-12-16.2'
+VERSION='HIMS-SANKEY-2026-12-16.3'
 
 def require(cond,msg):
     if not cond: raise ValueError(msg)
@@ -132,7 +132,7 @@ def waterfall(period,y,heading):
         for j,word in enumerate(name.split('|')):s+=txt(x+bw/2,y+291+22*j,word,18,400,INK,'middle')
     return s,y+338
 
-def income(spec):
+def income_signed(spec):
     p=spec['period'];total=p['total']; gross=p['gross'];cogs=p['cogs'];ebit=p['ebit']
     valid_rows(p['origins'],total);opex=sum(row[1] for row in p['expenses'])
     require(close(total,cogs+gross) and close(gross,opex+ebit),'Cuenta de resultados descuadrada')
@@ -173,6 +173,97 @@ def income(spec):
     s+=line(24,bottom,1176,bottom,'#D8E1EA')
     w,end=waterfall(p,bottom+16,'DEL EBIT AL RESULTADO NETO · PUENTE FIRMADO')
     return wrap(spec,s+w,end+44)
+
+def income(spec):
+    """Use the richest reconciled economic origins, not another issuer's categories.
+    A single linear scale from revenue through net income when signs permit.
+    Negative subtotals or tax credits use a separately labelled signed reconciliation.
+    """
+    p=spec['period'];total=p['total'];gross=p['gross'];cogs=p['cogs'];ebit=p['ebit']
+    valid_rows(p['origins'],total)
+    require(p.get('basis') and p.get('basis_reason'),'documentar el origen elegido y su cobertura')
+    expenses=p['expenses'];opex=sum(r[1] for r in expenses)
+    require(close(total,cogs+gross) and close(gross,opex+ebit),'Cuenta de resultados descuadrada')
+    require(all(v>=0 for _,v in expenses) and cogs>=0,'Gasto operativo negativo')
+    bridge=p['bridge']
+    waterfall(p,0,p['label']) # check signed reconciliation
+    require(len(bridge)==5 and [r[2] for r in bridge]==['total','delta','total','delta','total']
+            and close(bridge[0][1],ebit),'Conciliación EBIT a neto no válida')
+    other,pretax,tax,net=(bridge[i][1] for i in range(1,5))
+    if min(gross,ebit,pretax,net,-tax)<0:
+        return income_signed(spec)
+    scale=270/total
+    height=max(770,230+len(p['origins'])*67,480+len(expenses)*75)
+    x=[230,366,525,687,849,1000];w=16
+    # Node coordinates and links. The small non-operating flow is never inflated.
+    origin_y=[];center=168;last=0
+    for i,(name,v,*rest) in enumerate(p['origins']):
+        h=v*scale
+        if i:center+=max(66,(last+h)/2+20)
+        origin_y.append(center-h/2);last=h
+    revY=266;gY=190;ebitY=155;preY=155;netY=142
+    cY=height-160;opexY=435;taxY=max(345,netY+net*scale+54)
+    links=[];bars=[];labels=[]
+    def flow(a,ay,b,by,v,col,label):
+        links.append(ribbon(a+w,ay,b,by,v,scale,col,label))
+    def node(a,y,v,col):
+        if v>0:bars.append(rect(a,y,w,v*scale,col))
+    def two(a,y,name,v,col=NAVY,anchor='middle',signed=False):
+        labels.extend([txt(a,y,name,18,700,col,anchor),
+                       txt(a,y+21,('+' if signed and v>0 else '')+fmt(v,0)+' · '+(fmt(100*v/total,2)+' %' if 0<abs(v/total)<.001 else pct(v,total)),17,700,col,anchor)])
+    cur=revY
+    for i,((n,v,*tail),y) in enumerate(zip(p['origins'],origin_y)):
+        flow(x[0],y,x[1],cur,v,BLUES[i%len(BLUES)],n)
+        node(x[0],y,v,BLUE)
+        cy=y+v*scale/2
+        # Company-specific product names and the most granular verified figures.
+        words=n.split();lines=['']
+        for word in words:
+            if len(lines[-1]+' '+word)>24 and lines[-1]:lines.append(word)
+            else:lines[-1]=(lines[-1]+' '+word).strip()
+        for j,l in enumerate(lines):labels.append(txt(x[0]-12,cy-19-19*(len(lines)-1-j),l,17,700,NAVY,'end'))
+        labels.append(txt(x[0]-12,cy+1,fmt(v,0)+' · '+pct(v,total),17,700,NAVY,'end'))
+        if tail:labels.append(txt(x[0]-12,cy+22,('+' if tail[0]>0 else '')+fmt(tail[0])+' % interanual',15,400,GREY,'end'))
+        cur+=v*scale
+    node(x[1],revY,total,NAVY)
+    two(x[1]+w/2,revY-32,'Ingresos',total)
+    flow(x[1],revY,x[2],gY,gross,GREENFLOW,'Beneficio bruto')
+    flow(x[1],revY+gross*scale,x[2],cY,cogs,REDFLOW,'Coste de ventas')
+    node(x[2],gY,gross,GREEN);node(x[2],cY,cogs,RED)
+    two(x[2]+w/2,gY-32,'Beneficio bruto',gross,GREEN)
+    two(x[2]+w/2,cY+cogs*scale+25,'Coste de ventas',-cogs,RED)
+    flow(x[2],gY,x[3],ebitY,ebit,GREENFLOW,'Beneficio operativo')
+    flow(x[2],gY+ebit*scale,x[3],opexY,opex,REDFLOW,'Gastos operativos')
+    node(x[3],ebitY,ebit,GREEN);node(x[3],opexY,opex,RED)
+    two(x[3]+w/2,ebitY-32,'EBIT',ebit,GREEN)
+    two(x[3]+w/2,opexY-32,'Gastos operativos',-opex,RED)
+    if other>=0:
+        flow(x[3],ebitY,x[4],preY,ebit,GREENFLOW,'EBIT')
+        otherY=max(ebitY+ebit*scale+42,335)
+        flow(x[3],otherY,x[4],preY+ebit*scale,other,GREENFLOW,'Otros resultados netos')
+        node(x[3],otherY,other,GREEN)
+        two(x[3]+w/2,otherY+other*scale+22,'Otros resultados',other,GREEN,signed=True)
+    else:
+        flow(x[3],ebitY,x[4],preY,pretax,GREENFLOW,'Resultado antes de impuestos')
+        otherY=max(ebitY+ebit*scale+42,335)
+        flow(x[3],ebitY+pretax*scale,x[4],otherY,-other,REDFLOW,'Pérdida no operativa')
+        node(x[4],otherY,-other,RED)
+        two(x[4]+w/2,otherY+(-other)*scale+22,'Otros resultados',other,RED)
+    node(x[4],preY,pretax,GREEN);two(x[4]+w/2,preY-32,'Antes de impuestos',pretax,GREEN)
+    flow(x[4],preY,x[5],netY,net,GREENFLOW,'Beneficio neto')
+    flow(x[4],preY+net*scale,x[5],taxY,-tax,REDFLOW,'Impuestos')
+    node(x[5],netY,net,GREEN);node(x[5],taxY,-tax,RED)
+    two(x[5]+w+12,netY+net*scale/2-9,'Beneficio neto',net,GREEN,'start')
+    two(x[5]+w+12,taxY-tax*scale/2-9,'Impuestos',tax,RED,'start')
+    off=435;cur=opexY
+    for n,v in expenses:
+        flow(x[3],cur,x[5],off,v,REDFLOW,n)
+        node(x[5],off,v,RED);two(x[5]+w+12,off+v*scale/2-8,n,-v,RED,'start')
+        cur+=v*scale;off+=max(74,v*scale+27)
+    # Calculate space from all endpoints; use actual proportional bands and labels.
+    height=max(height,int(origin_y[-1]+p['origins'][-1][1]*scale+100),int(cY+cogs*scale+110),int(off+50))
+    body=txt(24,125,'ORIGEN DE INGRESOS',17,700,GREY)+''.join(links+bars+labels)
+    return wrap(spec,body,height)
 
 def nature(spec):
     s='';y=112
