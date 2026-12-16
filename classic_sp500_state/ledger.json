@@ -19042,7 +19042,7 @@
       ]
     },
     "turtle_20_10_long": {
-      "cash": 11194.950936235644,
+      "cash": 10800.644771771511,
       "equity": [
         {
           "date": "2026-10-12",
@@ -19935,6 +19935,35 @@
           "target_budget": 13262.470541239278,
           "ticker": "TKO",
           "type": "unfilled"
+        },
+        {
+          "date": "2026-12-16",
+          "execution": "forward_observed_paper",
+          "fee": 12.687268416762814,
+          "idempotency_key": "IL-016:2026-12-16:open:classic_forward_v1:ERIE",
+          "lock_sha256": "09d376e5027f3ca363042aa1261f378419bf37e6f8b0d5bc7083e8655d8d0476",
+          "observed_at_utc": "2026-12-16T14:39:25.665632Z",
+          "price": 248.00093750000002,
+          "quote_at_utc": "2026-12-16T14:39:00Z",
+          "reason": "signal_next_open",
+          "shares": 51.158147,
+          "source_commit": "128442bf9e7bdc3e20aed9fa705684294be64108",
+          "ticker": "ERIE",
+          "type": "sell"
+        },
+        {
+          "date": "2026-12-16",
+          "execution": "forward_observed_paper",
+          "fee": 13.055831481327914,
+          "idempotency_key": "IL-016:2026-12-16:open:classic_forward_v1:TKO",
+          "lock_sha256": "09d376e5027f3ca363042aa1261f378419bf37e6f8b0d5bc7083e8655d8d0476",
+          "observed_at_utc": "2026-12-16T14:39:35.718726Z",
+          "price": 219.24956938934324,
+          "quote_at_utc": "2026-12-16T14:39:00Z",
+          "shares": 59.547809,
+          "source_commit": "128442bf9e7bdc3e20aed9fa705684294be64108",
+          "ticker": "TKO",
+          "type": "buy"
         }
       ],
       "forward_executions": {
@@ -20066,6 +20095,19 @@
           "recorded_at_utc": "2026-12-15T14:34:17.996155Z",
           "session": "2026-12-15",
           "source_commit": "064d335289945fe388aa60b58427c032eb3a9621"
+        },
+        "IL-016:2026-12-16:open:classic_forward_v1": {
+          "fill_tickers": [
+            "ERIE",
+            "TKO"
+          ],
+          "fills_count": 2,
+          "lock_sha256": "09d376e5027f3ca363042aa1261f378419bf37e6f8b0d5bc7083e8655d8d0476",
+          "mode": "forward_observed_paper",
+          "quotes_sha256": "5e45fbf72563ceeff7ba536053f34a5bdecb4f3e48d73a8b865a765a6494d6d6",
+          "recorded_at_utc": "2026-12-16T14:39:36.602914Z",
+          "session": "2026-12-16",
+          "source_commit": "128442bf9e7bdc3e20aed9fa705684294be64108"
         }
       },
       "nav": 86813.79151995105,
@@ -20073,21 +20115,7 @@
         "first_trading_session": "2026-11-05",
         "registered_at_utc": "2026-11-04T18:03:08+00:00"
       },
-      "pending": {
-        "ERIE": {
-          "side": "sell",
-          "signal_date": "2026-12-15"
-        },
-        "TKO": {
-          "cash_preflight": {
-            "allocation_count": 1,
-            "estimated_budget": 13022.068727992657,
-            "mode": "conditional_on_sales"
-          },
-          "side": "buy",
-          "signal_date": "2026-12-15"
-        }
-      },
+      "pending": {},
       "positions": {
         "DLTR": {
           "cost": 14250.093945140907,
@@ -20095,15 +20123,6 @@
           "entry_date": "2026-11-25",
           "entry_price": 155.3076107254028,
           "shares": 91.662334,
-          "stop": null,
-          "target": null
-        },
-        "ERIE": {
-          "cost": 14343.724909690292,
-          "dividends": 0.0,
-          "entry_date": "2026-11-06",
-          "entry_price": 280.09997145080564,
-          "shares": 51.158147,
           "stop": null,
           "target": null
         },
@@ -20140,6 +20159,15 @@
           "entry_date": "2026-12-14",
           "entry_price": 43.451715305328364,
           "shares": 309.406992,
+          "stop": null,
+          "target": null
+        },
+        "TKO": {
+          "cost": 13068.887312810186,
+          "dividends": 0.0,
+          "entry_date": "2026-12-16",
+          "entry_price": 219.24956938934324,
+          "shares": 59.547809,
           "stop": null,
           "target": null
         }
@@ -20492,6 +20520,22 @@
           "reason": "signal_next_open",
           "source_commit": "8f0e0d90d850b510eccc1afeff8d524398601363",
           "ticker": "HRL"
+        },
+        {
+          "dividends": 0.0,
+          "entry_cost": 14343.724909690292,
+          "entry_date": "2026-11-06",
+          "execution": "forward_observed_paper",
+          "exit_date": "2026-12-16",
+          "idempotency_key": "IL-016:2026-12-16:open:classic_forward_v1:ERIE",
+          "lock_sha256": "09d376e5027f3ca363042aa1261f378419bf37e6f8b0d5bc7083e8655d8d0476",
+          "net_pnl": -1669.1437613442413,
+          "observed_at_utc": "2026-12-16T14:39:25.665632Z",
+          "proceeds": 12674.581148346051,
+          "quote_at_utc": "2026-12-16T14:39:00Z",
+          "reason": "signal_next_open",
+          "source_commit": "128442bf9e7bdc3e20aed9fa705684294be64108",
+          "ticker": "ERIE"
         }
       ]
     },

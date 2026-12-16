@@ -1,32 +1,29 @@
 {
-  "checked_at_utc": "2026-12-16T14:34:15.133097Z",
+  "checked_at_utc": "2026-12-16T14:39:36.602914Z",
   "gs_lanes": {
     "GS-01": {
       "fills": 13,
-      "status": "settled_native_paper"
+      "status": "already_settled"
     },
     "GS-02": {
-      "fills": 0,
-      "missing": [
-        "ERIE"
-      ],
-      "status": "awaiting_fresh_quotes"
+      "fills": 18,
+      "status": "settled_native_paper"
     },
     "GS-03": {
       "fills": 12,
-      "status": "settled_native_paper"
+      "status": "already_settled"
     },
     "GS-04": {
       "fills": 6,
-      "status": "settled_native_paper"
+      "status": "already_settled"
     },
     "GS-05": {
       "fills": 12,
-      "status": "settled_native_paper"
+      "status": "already_settled"
     },
     "GS-SPY": {
       "fills": 1,
-      "status": "settled_native_paper"
+      "status": "already_settled"
     }
   },
   "lock_sha256": "09d376e5027f3ca363042aa1261f378419bf37e6f8b0d5bc7083e8655d8d0476",
@@ -38,13 +35,14 @@
   "quote_budget": {
     "hard_symbol_limit": 250,
     "missing_symbols": [
-      "ERIE"
+      "ESS",
+      "MCK"
     ],
-    "observed_symbols": 93,
+    "observed_symbols": 59,
     "omitted_algorithm_lanes": {},
-    "requested_symbols": 94
+    "requested_symbols": 61
   },
-  "run_id": 49805636954,
+  "run_id": 49821874676,
   "schema": "midas.operational_clock.v1",
   "session": "2026-12-16",
   "settlement": "native_forward_010_through_027_037_through_044",
@@ -124,7 +122,7 @@
           "recorded_at_utc": "2026-12-16T14:34:15.133097Z"
         }
       ],
-      "native_settlement": "settled_native_paper",
+      "native_settlement": "already_settled",
       "observed": 2,
       "opening_quote_isolation": {
         "checked_at_utc": "2026-12-16T14:34:15.133097Z",
@@ -202,7 +200,7 @@
           "recorded_at_utc": "2026-12-16T14:34:15.133097Z"
         }
       ],
-      "native_settlement": "settled_native_paper",
+      "native_settlement": "already_settled",
       "observed": 1,
       "opening_quote_isolation": {
         "checked_at_utc": "2026-12-16T14:34:15.133097Z",
@@ -246,42 +244,66 @@
     },
     "IL-016": {
       "exit_only_ready": false,
+      "fills": [
+        {
+          "fee": 12.687268416762814,
+          "observed_at_utc": "2026-12-16T14:39:25.665632Z",
+          "price": 248.00093750000005,
+          "quantity": 51.158147,
+          "side": "sell",
+          "ticker": "ERIE"
+        },
+        {
+          "fee": 13.055831481327914,
+          "observed_at_utc": "2026-12-16T14:39:35.718726Z",
+          "price": 219.24956938934324,
+          "quantity": 59.547809,
+          "side": "buy",
+          "ticker": "TKO"
+        }
+      ],
+      "fills_count": 2,
       "holdings_count": 5,
-      "native_settlement": "awaiting_fresh_open_quotes",
-      "observed": 1,
-      "opening_quote_diagnostic": {
-        "all_required_quotes_available_now": false,
-        "first_missing_at_utc": "2026-12-16T14:34:15.133097Z",
-        "first_missing_tickers": [
-          "ERIE"
-        ],
-        "last_checked_at_utc": "2026-12-16T14:34:15.133097Z",
-        "missing_tickers_at_last_attempt": [
-          "ERIE"
-        ],
-        "opening_cutoff_at_utc": "2026-12-16T15:00:00Z",
-        "required_tickers": [
-          "DLTR",
+      "native_marker": {
+        "fill_tickers": [
           "ERIE",
-          "HWM",
-          "LW",
-          "META",
-          "MTCH",
           "TKO"
         ],
-        "settlement_status": "awaiting_fresh_open_quotes"
+        "fills_count": 2,
+        "lock_sha256": "09d376e5027f3ca363042aa1261f378419bf37e6f8b0d5bc7083e8655d8d0476",
+        "mode": "forward_observed_paper",
+        "quotes_sha256": "5e45fbf72563ceeff7ba536053f34a5bdecb4f3e48d73a8b865a765a6494d6d6",
+        "recorded_at_utc": "2026-12-16T14:39:36.602914Z",
+        "session": "2026-12-16",
+        "source_commit": "128442bf9e7bdc3e20aed9fa705684294be64108"
+      },
+      "native_markers": [
+        {
+          "fills_count": 2,
+          "key": "IL-016:2026-12-16:open:classic_forward_v1",
+          "recorded_at_utc": "2026-12-16T14:39:36.602914Z"
+        }
+      ],
+      "native_settlement": "settled_native_paper",
+      "observed": 2,
+      "opening_quote_isolation": {
+        "checked_at_utc": "2026-12-16T14:39:36.602914Z",
+        "missing_held_quotes": [],
+        "scope": "paper_forward_open_only",
+        "sizing_reference": "observed_open_nav",
+        "unfilled_tickers": []
       },
       "orders": [
         {
           "action": "sell",
           "limit_price": null,
-          "observed_at_utc": null,
-          "observed_price": null,
-          "quote_at_utc": null,
+          "observed_at_utc": "2026-12-16T14:39:25.665632Z",
+          "observed_price": 248.125,
+          "quote_at_utc": "2026-12-16T14:39:00Z",
           "scheduled_at_utc": "2026-12-16T14:30:00Z",
           "signal_session": "2026-12-15",
-          "source": null,
-          "status": "waiting_fresh_quote",
+          "source": "yfinance_1m",
+          "status": "price_observed",
           "target_session": "2026-12-16",
           "target_weight": null,
           "ticker": "ERIE"
@@ -302,9 +324,10 @@
         }
       ],
       "planned": 2,
+      "session_fill_reconciled": true,
       "source_session": "2026-12-15",
-      "status": "partial_data",
-      "waiting": 1
+      "status": "native_forward_settled",
+      "waiting": 0
     },
     "IL-017": {
       "exit_only_ready": false,
@@ -357,7 +380,7 @@
           "recorded_at_utc": "2026-12-16T14:34:15.133097Z"
         }
       ],
-      "native_settlement": "settled_native_paper",
+      "native_settlement": "already_settled",
       "observed": 3,
       "opening_quote_isolation": {
         "checked_at_utc": "2026-12-16T14:34:15.133097Z",
@@ -639,7 +662,7 @@
           "ticker": "ROL"
         }
       ],
-      "native_settlement": "settled_native_paper",
+      "native_settlement": "no_execution_due",
       "observed": 0,
       "orders": [],
       "planned": 0,
