@@ -1,5 +1,5 @@
 {
-  "cash": 40505.40743386815,
+  "cash": 55317.3910705046,
   "equity_history": {
     "2026-10-12": 100000.0,
     "2026-10-13": 99740.79683014771,
@@ -132,9 +132,9 @@
     "2026-12-11": {
       "kind": "observed_forward_mark_no_new_signals",
       "quote_identity": {
+        "effective_sha256": "56ea31aaebc28a513dfe024099484a0aa8c2fb66daf77fe4be6350898765e92c",
         "session": "2026-12-11",
-        "snapshot_sha256": "e1cc2aa168de30f949d85ba930ebd8358ce27d3e3178ff5f08e257b2b1724c44",
-        "effective_sha256": "56ea31aaebc28a513dfe024099484a0aa8c2fb66daf77fe4be6350898765e92c"
+        "snapshot_sha256": "e1cc2aa168de30f949d85ba930ebd8358ce27d3e3178ff5f08e257b2b1724c44"
       },
       "recorded_at_utc": "2026-12-12T08:54:03+00:00",
       "trades_executed": 1
@@ -142,9 +142,9 @@
     "2026-12-14": {
       "kind": "inactive_holding_mark_only",
       "quote_identity": {
+        "effective_sha256": "f0106e006a0c56df4eafadf05a58d96b16eadb6034f403a3e846593d7fa8c04d",
         "session": "2026-12-14",
-        "snapshot_sha256": "76831466750dabdbd846ef91dcbea55b7948fa7ee8d8624e637813bf9a83f0dd",
-        "effective_sha256": "f0106e006a0c56df4eafadf05a58d96b16eadb6034f403a3e846593d7fa8c04d"
+        "snapshot_sha256": "76831466750dabdbd846ef91dcbea55b7948fa7ee8d8624e637813bf9a83f0dd"
       },
       "recorded_at_utc": "2026-12-15T11:51:42+00:00",
       "trades_executed": 0
@@ -152,9 +152,9 @@
     "2026-12-15": {
       "kind": "inactive_holding_mark_only",
       "quote_identity": {
+        "effective_sha256": "6f5a02298e8d732a0581a7d648c4c106ba1c91800acef4c7cb4eb84efb90e648",
         "session": "2026-12-15",
-        "snapshot_sha256": "666c197c13cef62548bc39641f29f1fb52bc0d612f5770fe33b8b3c0cce249a8",
-        "effective_sha256": "6f5a02298e8d732a0581a7d648c4c106ba1c91800acef4c7cb4eb84efb90e648"
+        "snapshot_sha256": "666c197c13cef62548bc39641f29f1fb52bc0d612f5770fe33b8b3c0cce249a8"
       },
       "recorded_at_utc": "2026-12-15T23:28:25+00:00",
       "trades_executed": 0
@@ -270,6 +270,19 @@
       "session": "2026-12-11",
       "source_commit": "b80ec1847027283855ba9eb6e39883ca48ed35bb",
       "ticker": "PRU"
+    },
+    "IL-044:2026-12-16:STOP_OBSERVED:ROL:genetic_forward_v1": {
+      "fill_tickers": [
+        "ROL"
+      ],
+      "fills_count": 1,
+      "lock_sha256": "09d376e5027f3ca363042aa1261f378419bf37e6f8b0d5bc7083e8655d8d0476",
+      "mode": "STOP_OBSERVED",
+      "quotes_sha256": "925292f3fec29285f92661e65efa10b401a773be2e1e3b570d662b93049b403b",
+      "recorded_at_utc": "2026-12-16T14:34:15.133097Z",
+      "session": "2026-12-16",
+      "source_commit": "128442bf9e7bdc3e20aed9fa705684294be64108",
+      "ticker": "ROL"
     }
   },
   "inactive_sessions": [
@@ -288,10 +301,10 @@
   "last_session": "2026-12-15",
   "model": "next_open_raw_ohlc_v1",
   "outage_control": {
-    "previous_last_session": "2026-12-14",
-    "registered_at_utc": "2026-12-15T23:28:25+00:00",
     "first_trading_session": "2026-12-16",
-    "policy": "retain_holdings_no_outage_fills_resume_at_future_open"
+    "policy": "retain_holdings_no_outage_fills_resume_at_future_open",
+    "previous_last_session": "2026-12-14",
+    "registered_at_utc": "2026-12-15T23:28:25+00:00"
   },
   "outage_events": [
     {
@@ -465,33 +478,33 @@
     },
     {
       "date": "2026-12-11",
-      "type": "valuation_recovered_no_new_signals",
+      "preserved_observed_fills": 1,
       "recorded_at_utc": "2026-12-12T08:54:03+00:00",
-      "preserved_observed_fills": 1
+      "type": "valuation_recovered_no_new_signals"
     },
     {
       "date": "2026-12-14",
-      "type": "outage_valuations_reconciled_no_trades",
+      "expired_unfilled_orders": {
+        "buys": {},
+        "sells": []
+      },
+      "recorded_at_utc": "2026-12-15T11:51:42+00:00",
       "sessions": [
         "2026-12-14"
       ],
-      "expired_unfilled_orders": {
-        "buys": {},
-        "sells": []
-      },
-      "recorded_at_utc": "2026-12-15T11:51:42+00:00"
+      "type": "outage_valuations_reconciled_no_trades"
     },
     {
       "date": "2026-12-15",
-      "type": "outage_valuations_reconciled_no_trades",
-      "sessions": [
-        "2026-12-15"
-      ],
       "expired_unfilled_orders": {
         "buys": {},
         "sells": []
       },
-      "recorded_at_utc": "2026-12-15T23:28:25+00:00"
+      "recorded_at_utc": "2026-12-15T23:28:25+00:00",
+      "sessions": [
+        "2026-12-15"
+      ],
+      "type": "outage_valuations_reconciled_no_trades"
     }
   ],
   "pending": {
@@ -518,13 +531,6 @@
       "shares": 198.105208,
       "sl": 71.16860637162416,
       "tp": 89.4306559515078
-    },
-    "ROL": {
-      "entry": 38.474229331970214,
-      "entry_date": "2026-11-20",
-      "shares": 409.672133,
-      "sl": 36.32625429326732,
-      "tp": 44.52450768768812
     },
     "SHW": {
       "entry": 315.8078188934326,
@@ -594,6 +600,25 @@
       "PRU": 127.763735,
       "ROL": 409.672133,
       "SHW": 0.058721
+    },
+    "2026-12-16": {
+      "DE": 24.355856,
+      "GM": 189.079417,
+      "MAS": 198.105208,
+      "ROL": 409.672133,
+      "SHW": 0.058721
+    }
+  },
+  "recovered_signal_receipts": {
+    "2026-12-11": {
+      "kind": "future_signal_after_recovered_mark",
+      "quote_identity": {
+        "effective_sha256": "56ea31aaebc28a513dfe024099484a0aa8c2fb66daf77fe4be6350898765e92c",
+        "session": "2026-12-11",
+        "snapshot_sha256": "e1cc2aa168de30f949d85ba930ebd8358ce27d3e3178ff5f08e257b2b1724c44"
+      },
+      "recorded_at_utc": "2026-12-12T11:49:13+00:00",
+      "target_session": "2026-12-14"
     }
   },
   "schema_version": 1,
@@ -1014,18 +1039,21 @@
       "side": "SELL",
       "source_commit": "b80ec1847027283855ba9eb6e39883ca48ed35bb",
       "ticker": "PRU"
+    },
+    {
+      "execution": "forward_observed_paper",
+      "fee": 14.82681044708353,
+      "fill": 36.191894084930425,
+      "idempotency_key": "IL-044:2026-12-16:STOP_OBSERVED:ROL:genetic_forward_v1",
+      "lock_sha256": "09d376e5027f3ca363042aa1261f378419bf37e6f8b0d5bc7083e8655d8d0476",
+      "observed_at_utc": "2026-12-16T14:34:12.613027Z",
+      "quote_at_utc": "2026-12-16T14:34:00Z",
+      "reason": "STOP_OBSERVED",
+      "session": "2026-12-16",
+      "shares": 409.672133,
+      "side": "SELL",
+      "source_commit": "128442bf9e7bdc3e20aed9fa705684294be64108",
+      "ticker": "ROL"
     }
-  ],
-  "recovered_signal_receipts": {
-    "2026-12-11": {
-      "kind": "future_signal_after_recovered_mark",
-      "target_session": "2026-12-14",
-      "recorded_at_utc": "2026-12-12T11:49:13+00:00",
-      "quote_identity": {
-        "session": "2026-12-11",
-        "snapshot_sha256": "e1cc2aa168de30f949d85ba930ebd8358ce27d3e3178ff5f08e257b2b1724c44",
-        "effective_sha256": "56ea31aaebc28a513dfe024099484a0aa8c2fb66daf77fe4be6350898765e92c"
-      }
-    }
-  }
+  ]
 }

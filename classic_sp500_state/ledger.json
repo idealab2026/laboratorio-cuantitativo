@@ -14106,7 +14106,7 @@
       ]
     },
     "macd_12_26_9": {
-      "cash": 11069.893502440631,
+      "cash": 11305.553287980774,
       "equity": [
         {
           "date": "2026-10-12",
@@ -15411,6 +15411,35 @@
           "side": "buy",
           "ticker": "MOH",
           "type": "signal_discarded"
+        },
+        {
+          "date": "2026-12-16",
+          "execution": "forward_observed_paper",
+          "fee": 14.596385379716919,
+          "idempotency_key": "IL-013:2026-12-16:open:classic_forward_v1:CMCSA",
+          "lock_sha256": "09d376e5027f3ca363042aa1261f378419bf37e6f8b0d5bc7083e8655d8d0476",
+          "observed_at_utc": "2026-12-16T14:34:04.208579Z",
+          "price": 25.32233158493042,
+          "quote_at_utc": "2026-12-16T14:34:00Z",
+          "reason": "signal_next_open",
+          "shares": 576.423436,
+          "source_commit": "128442bf9e7bdc3e20aed9fa705684294be64108",
+          "ticker": "CMCSA",
+          "type": "sell"
+        },
+        {
+          "date": "2026-12-16",
+          "execution": "forward_observed_paper",
+          "fee": 14.331797411383377,
+          "idempotency_key": "IL-013:2026-12-16:open:classic_forward_v1:CPT",
+          "lock_sha256": "09d376e5027f3ca363042aa1261f378419bf37e6f8b0d5bc7083e8655d8d0476",
+          "observed_at_utc": "2026-12-16T14:34:04.807696Z",
+          "price": 95.31263188934325,
+          "quote_at_utc": "2026-12-16T14:33:00Z",
+          "shares": 150.366191,
+          "source_commit": "128442bf9e7bdc3e20aed9fa705684294be64108",
+          "ticker": "CPT",
+          "type": "buy"
         }
       ],
       "forward_executions": {
@@ -15569,6 +15598,19 @@
           "recorded_at_utc": "2026-12-15T14:34:17.996155Z",
           "session": "2026-12-15",
           "source_commit": "064d335289945fe388aa60b58427c032eb3a9621"
+        },
+        "IL-013:2026-12-16:open:classic_forward_v1": {
+          "fill_tickers": [
+            "CMCSA",
+            "CPT"
+          ],
+          "fills_count": 2,
+          "lock_sha256": "09d376e5027f3ca363042aa1261f378419bf37e6f8b0d5bc7083e8655d8d0476",
+          "mode": "forward_observed_paper",
+          "quotes_sha256": "db7d535c7867e35d6ed1335d04b0ffb0c17652ce3f32f33576b0ab2d015be0d0",
+          "recorded_at_utc": "2026-12-16T14:34:15.133097Z",
+          "session": "2026-12-16",
+          "source_commit": "128442bf9e7bdc3e20aed9fa705684294be64108"
         }
       },
       "nav": 96691.47524990205,
@@ -15576,21 +15618,7 @@
         "first_trading_session": "2026-11-30",
         "registered_at_utc": "2026-11-29T09:43:17+00:00"
       },
-      "pending": {
-        "CMCSA": {
-          "side": "sell",
-          "signal_date": "2026-12-15"
-        },
-        "CPT": {
-          "cash_preflight": {
-            "allocation_count": 3,
-            "estimated_budget": 14503.721287485308,
-            "mode": "conditional_on_sales"
-          },
-          "side": "buy",
-          "signal_date": "2026-12-15"
-        }
-      },
+      "pending": {},
       "positions": {
         "BR": {
           "cost": 15183.719444149096,
@@ -15610,14 +15638,14 @@
           "stop": 41.3976870954895,
           "target": 51.747108869361874
         },
-        "CMCSA": {
-          "cost": 14960.42836148586,
+        "CPT": {
+          "cost": 14346.12920879706,
           "dividends": 0.0,
-          "entry_date": "2026-11-27",
-          "entry_price": 25.927958415985106,
-          "shares": 576.423436,
-          "stop": 23.8537217427063,
-          "target": 29.81715217838287
+          "entry_date": "2026-12-16",
+          "entry_price": 95.31263188934325,
+          "shares": 150.366191,
+          "stop": 87.6876213381958,
+          "target": 109.60952667274474
         },
         "ESS": {
           "cost": 15318.388402952498,
@@ -16071,11 +16099,27 @@
           "reason": "signal_next_open",
           "source_commit": "064d335289945fe388aa60b58427c032eb3a9621",
           "ticker": "TRGP"
+        },
+        {
+          "dividends": 0.0,
+          "entry_cost": 14960.42836148586,
+          "entry_date": "2026-11-27",
+          "execution": "forward_observed_paper",
+          "exit_date": "2026-12-16",
+          "idempotency_key": "IL-013:2026-12-16:open:classic_forward_v1:CMCSA",
+          "lock_sha256": "09d376e5027f3ca363042aa1261f378419bf37e6f8b0d5bc7083e8655d8d0476",
+          "net_pnl": -378.6393671486567,
+          "observed_at_utc": "2026-12-16T14:34:04.208579Z",
+          "proceeds": 14581.788994337203,
+          "quote_at_utc": "2026-12-16T14:34:00Z",
+          "reason": "signal_next_open",
+          "source_commit": "128442bf9e7bdc3e20aed9fa705684294be64108",
+          "ticker": "CMCSA"
         }
       ]
     },
     "rsi_reversion_14": {
-      "cash": 26459.47761793008,
+      "cash": 11938.63683622436,
       "equity": [
         {
           "date": "2026-10-12",
@@ -18330,6 +18374,20 @@
           "side": "buy",
           "ticker": "EXC",
           "type": "signal_discarded"
+        },
+        {
+          "date": "2026-12-16",
+          "execution": "forward_observed_paper",
+          "fee": 14.50633444725645,
+          "idempotency_key": "IL-014:2026-12-16:open:classic_forward_v1:AEE",
+          "lock_sha256": "09d376e5027f3ca363042aa1261f378419bf37e6f8b0d5bc7083e8655d8d0476",
+          "observed_at_utc": "2026-12-16T14:34:01.967779Z",
+          "price": 104.21208366394042,
+          "quote_at_utc": "2026-12-16T14:34:00Z",
+          "shares": 139.200119,
+          "source_commit": "128442bf9e7bdc3e20aed9fa705684294be64108",
+          "ticker": "AEE",
+          "type": "buy"
         }
       ],
       "forward_executions": {
@@ -18555,21 +18613,32 @@
           "recorded_at_utc": "2026-12-15T16:48:24.206527Z",
           "session": "2026-12-15",
           "source_commit": "064d335289945fe388aa60b58427c032eb3a9621"
+        },
+        "IL-014:2026-12-16:open:classic_forward_v1": {
+          "fill_tickers": [
+            "AEE"
+          ],
+          "fills_count": 1,
+          "lock_sha256": "09d376e5027f3ca363042aa1261f378419bf37e6f8b0d5bc7083e8655d8d0476",
+          "mode": "forward_observed_paper",
+          "quotes_sha256": "59dd54d5b36b8b03a5afb9ebe362cd6fb9f02a925fdd9e485eaa609cac9fecde",
+          "recorded_at_utc": "2026-12-16T14:34:15.133097Z",
+          "session": "2026-12-16",
+          "source_commit": "128442bf9e7bdc3e20aed9fa705684294be64108"
         }
       },
       "nav": 96618.16353957691,
-      "pending": {
-        "AEE": {
-          "cash_preflight": {
-            "allocation_count": 3,
-            "estimated_budget": 14492.724530936537,
-            "mode": "cash_reserved"
-          },
-          "side": "buy",
-          "signal_date": "2026-12-15"
-        }
-      },
+      "pending": {},
       "positions": {
+        "AEE": {
+          "cost": 14520.84078170572,
+          "dividends": 0.0,
+          "entry_date": "2026-12-16",
+          "entry_price": 104.21208366394042,
+          "shares": 139.200119,
+          "stop": 95.87511697082519,
+          "target": 119.84389621353147
+        },
         "ALB": {
           "cost": 14998.048786186213,
           "dividends": 0.0,
@@ -20427,7 +20496,7 @@
       ]
     },
     "turtle_55_20_long": {
-      "cash": 3043.9403493054833,
+      "cash": 13483.518927606834,
       "equity": [
         {
           "date": "2026-10-12",
@@ -20965,6 +21034,50 @@
           "source_commit": "064d335289945fe388aa60b58427c032eb3a9621",
           "ticker": "HWM",
           "type": "buy"
+        },
+        {
+          "date": "2026-12-16",
+          "execution": "forward_observed_paper",
+          "fee": 11.76126017148379,
+          "idempotency_key": "IL-017:2026-12-16:open:classic_forward_v1:MTD",
+          "lock_sha256": "09d376e5027f3ca363042aa1261f378419bf37e6f8b0d5bc7083e8655d8d0476",
+          "observed_at_utc": "2026-12-16T14:34:11.402062Z",
+          "price": 1606.891098815918,
+          "quote_at_utc": "2026-12-16T14:32:00Z",
+          "reason": "signal_next_open",
+          "shares": 7.319264,
+          "source_commit": "128442bf9e7bdc3e20aed9fa705684294be64108",
+          "ticker": "MTD",
+          "type": "sell"
+        },
+        {
+          "date": "2026-12-16",
+          "execution": "forward_observed_paper",
+          "fee": 11.811774932113,
+          "idempotency_key": "IL-017:2026-12-16:open:classic_forward_v1:ULTA",
+          "lock_sha256": "09d376e5027f3ca363042aa1261f378419bf37e6f8b0d5bc7083e8655d8d0476",
+          "observed_at_utc": "2026-12-16T14:34:14.016551Z",
+          "price": 597.701,
+          "quote_at_utc": "2026-12-16T14:34:00Z",
+          "reason": "signal_next_open",
+          "shares": 19.762013,
+          "source_commit": "128442bf9e7bdc3e20aed9fa705684294be64108",
+          "ticker": "ULTA",
+          "type": "sell"
+        },
+        {
+          "date": "2026-12-16",
+          "execution": "forward_observed_paper",
+          "fee": 13.096786703486941,
+          "idempotency_key": "IL-017:2026-12-16:open:classic_forward_v1:TKO",
+          "lock_sha256": "09d376e5027f3ca363042aa1261f378419bf37e6f8b0d5bc7083e8655d8d0476",
+          "observed_at_utc": "2026-12-16T14:34:13.765577Z",
+          "price": 218.4091530532837,
+          "quote_at_utc": "2026-12-16T14:34:00Z",
+          "shares": 59.964459,
+          "source_commit": "128442bf9e7bdc3e20aed9fa705684294be64108",
+          "ticker": "TKO",
+          "type": "buy"
         }
       ],
       "forward_executions": {
@@ -21113,28 +21226,24 @@
           "recorded_at_utc": "2026-12-15T14:34:17.996155Z",
           "session": "2026-12-15",
           "source_commit": "064d335289945fe388aa60b58427c032eb3a9621"
+        },
+        "IL-017:2026-12-16:open:classic_forward_v1": {
+          "fill_tickers": [
+            "MTD",
+            "TKO",
+            "ULTA"
+          ],
+          "fills_count": 3,
+          "lock_sha256": "09d376e5027f3ca363042aa1261f378419bf37e6f8b0d5bc7083e8655d8d0476",
+          "mode": "forward_observed_paper",
+          "quotes_sha256": "40428e678dd0b4f0fc3658456d5697631bb88dedfa138a0eb6c9eebd8965c0fe",
+          "recorded_at_utc": "2026-12-16T14:34:15.133097Z",
+          "session": "2026-12-16",
+          "source_commit": "128442bf9e7bdc3e20aed9fa705684294be64108"
         }
       },
       "nav": 87961.12855829639,
-      "pending": {
-        "MTD": {
-          "side": "sell",
-          "signal_date": "2026-12-15"
-        },
-        "TKO": {
-          "cash_preflight": {
-            "allocation_count": 1,
-            "estimated_budget": 13194.169283744459,
-            "mode": "conditional_on_sales"
-          },
-          "side": "buy",
-          "signal_date": "2026-12-15"
-        },
-        "ULTA": {
-          "side": "sell",
-          "signal_date": "2026-12-15"
-        }
-      },
+      "pending": {},
       "positions": {
         "ABBV": {
           "cost": 11874.999758862768,
@@ -21181,21 +21290,12 @@
           "stop": null,
           "target": null
         },
-        "MTD": {
-          "cost": 11874.999420123839,
+        "TKO": {
+          "cost": 13109.883490191842,
           "dividends": 0.0,
-          "entry_date": "2026-10-15",
-          "entry_price": 1620.81,
-          "shares": 7.319264,
-          "stop": null,
-          "target": null
-        },
-        "ULTA": {
-          "cost": 11874.999540303897,
-          "dividends": 0.0,
-          "entry_date": "2026-10-15",
-          "entry_price": 600.3,
-          "shares": 19.762013,
+          "entry_date": "2026-12-16",
+          "entry_price": 218.4091530532837,
+          "shares": 59.964459,
           "stop": null,
           "target": null
         }
@@ -21442,6 +21542,38 @@
           "reason": "signal_next_open",
           "source_commit": "064d335289945fe388aa60b58427c032eb3a9621",
           "ticker": "CPB"
+        },
+        {
+          "dividends": 0.0,
+          "entry_cost": 11874.999420123839,
+          "entry_date": "2026-10-15",
+          "execution": "forward_observed_paper",
+          "exit_date": "2026-12-16",
+          "idempotency_key": "IL-017:2026-12-16:open:classic_forward_v1:MTD",
+          "lock_sha256": "09d376e5027f3ca363042aa1261f378419bf37e6f8b0d5bc7083e8655d8d0476",
+          "net_pnl": -125.5005088115322,
+          "observed_at_utc": "2026-12-16T14:34:11.402062Z",
+          "proceeds": 11749.498911312307,
+          "quote_at_utc": "2026-12-16T14:32:00Z",
+          "reason": "signal_next_open",
+          "source_commit": "128442bf9e7bdc3e20aed9fa705684294be64108",
+          "ticker": "MTD"
+        },
+        {
+          "dividends": 0.0,
+          "entry_cost": 11874.999540303897,
+          "entry_date": "2026-10-15",
+          "execution": "forward_observed_paper",
+          "exit_date": "2026-12-16",
+          "idempotency_key": "IL-017:2026-12-16:open:classic_forward_v1:ULTA",
+          "lock_sha256": "09d376e5027f3ca363042aa1261f378419bf37e6f8b0d5bc7083e8655d8d0476",
+          "net_pnl": -75.03638312301155,
+          "observed_at_utc": "2026-12-16T14:34:14.016551Z",
+          "proceeds": 11799.963157180886,
+          "quote_at_utc": "2026-12-16T14:34:00Z",
+          "reason": "signal_next_open",
+          "source_commit": "128442bf9e7bdc3e20aed9fa705684294be64108",
+          "ticker": "ULTA"
         }
       ]
     }
