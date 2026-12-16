@@ -28,6 +28,19 @@ class Gate(unittest.TestCase):
         self.change('src/thesis-reader.css?v=', 'src/custom.css?v=')
         self.change('src/thesis-reader.mjs?v=', 'src/custom.mjs?v=')
 
+
+    def test_sankey_renderer_and_actual_geometry(self):
+        from midas_sankey import verify
+        import re
+        self.assertEqual(len(verify(self.page)),6)
+        for key in ("business_sankey", "income_sankey", "income_sankey_nonop"):
+            pat=rf'(data-mc-key="chart:{key}".*?<svg\b)(.*?)(</svg>)'
+            invalid,n=re.subn(pat,lambda m:m[1]+m[2].replace('width="1200"','width="670"',1)+m[3],self.page,flags=re.S)
+            self.assertEqual(n,1)
+            with self.assertRaisesRegex(ValueError,"Sankey distinto"):
+                check_web("MSFT",invalid)
+        self.change('data-midas-sankey="HIMS-SANKEY-2026-12-16.2"', 'data-midas-sankey="inventado"')
+
     def test_column_geometry(self):
         check_columns([(36.8,289.2),(306.2,558.7)])
         for lines in ([(36.8,558.7)],[(36.8,289.2)],[(36.8,289.2),(298,558)]):

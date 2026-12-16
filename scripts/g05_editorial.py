@@ -105,7 +105,9 @@ def check_web(ticker, source, root=ROOT):
                 rows = [tr for group in el.all("tbody") for tr in group.all("tr")]
                 require(rows and all(len(list(tr.all("td", "th"))) == len(spec) for tr in rows),
                         "celdas incompletas " + k)
-    return dict(web=hashlib.sha256(source.encode()).hexdigest(), reader=deps, positions=len(keys),
+    from midas_sankey import verify as verify_sankeys, VERSION as sankey_version
+    sankeys = verify_sankeys(source)
+    return dict(sankey_template=sankey_version,sankey_inputs=fingerprint(sankeys),web=hashlib.sha256(source.encode()).hexdigest(), reader=deps, positions=len(keys),
                 chapters=len(chapters), template=hashlib.sha256(skin.encode()).hexdigest())
 
 

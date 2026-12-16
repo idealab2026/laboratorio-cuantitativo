@@ -67,6 +67,13 @@ def render_checks(dist, ticker):
                       });
                     }
                   }
+                  for(const svg of document.querySelectorAll("svg[data-midas-sankey]")){
+                    const v=svg.viewBox.baseVal;
+                    for(const t of svg.querySelectorAll("text")){
+                      const b=t.getBBox();
+                      if(b.x < -.5 || b.y < -.5 || b.x+b.width > v.width+.5 || b.y+b.height > v.height+.5)errors.push("etiqueta Sankey recortada: "+t.textContent);
+                    }
+                  }
                   for(const t of document.querySelectorAll("table[data-mc-key],figure[data-mc-key]")){
                     if(!show(t))errors.push(t.id+" oculto");
                   }

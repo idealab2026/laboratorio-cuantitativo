@@ -26,29 +26,29 @@
     {
       "gate": "G05",
       "status": "PASS_WITH_RESERVATIONS",
-      "sha256": "de4e96b51f6fef79526f7d64dbf60602041622ab84b1364e2283303f60e43955"
+      "sha256": "a13a150ad4a6f85688c93c1b0ccbcb374c47c29685feb2300f2df85e47c701a1"
     }
   ],
-  "scope": "MSFT · 16/12/2026. Adenda editorial al análisis del 15 de diciembre. Se conserva el modelo y se presenta el EV / FCF normalizado equivalente a la misma salida de mercado. La comparación con IDC se mantiene separada de la conciliación por acción.",
+  "scope": "MSFT · 16/12/2026. Adenda editorial limitada a los seis Sankeys de 2.1 y 5.1. Se conserva la valoración y el resto de la edición; las demás familias podrán requerir revisión visual.",
   "files": {
-    "entrega.json": "c651450bc480ddf8ec34cc8db9b872199ee7367bd34fe2308336816f851ef0d4",
+    "entrega.json": "9d137d47802cea14c59c74675d415c619de284ebd73f43b1c314ecb2ed6ab0c8",
     "estres.py": "b118a409fc04ad75812acba42de5dec3b9d82b81df2327853f77359bf453abe8",
     "hipotesis.json": "9c9e9eb31e15915cd0c964e1e88b7633cc901ccb6e0e75b635e8917979909629",
-    "index.html": "bd7e683afb1f6bbc2f70a560735f42691b9f584f12166ea7c81c9235ab55aca8",
+    "index.html": "48d8dc1967bf3e75b8a3357fd85457dbf24fcb0448e13474eab3c7516092a2e2",
     "mercado.py": "d5fa3eaf910e1b1f49c2fc809f323091531cd6c204d8e8d1933010abcf5c1dea",
     "modelo.py": "ba2e5b53d79e0116be864adc64bb58d246538b9a7c4f122725a8594da0159eb7",
     "observado.json": "144f896d3f73a327dd2dec4298a10558cd34a62887095322a73815b632d5c5bf"
   },
-  "web": "bd7e683afb1f6bbc2f70a560735f42691b9f584f12166ea7c81c9235ab55aca8",
-  "pdf": "858cc612bfead2d8f8ff6e74fb5a339da4196c66c81253af51f37970b261883a",
+  "web": "48d8dc1967bf3e75b8a3357fd85457dbf24fcb0448e13474eab3c7516092a2e2",
+  "pdf": "d90f095e6973f1fc86f6afbaa76dfd5b4a8f962f1a0b5baaebae93204d538ed8",
   "extraction": {
-    "sha256": "3d943b774068d27a709b34ccf1e8a218a560e3a1bdcd1bf27a700c5330787d97",
+    "sha256": "f7f880c622abd4b38330ae9a5ddee4721eda7e63baf61f2bf2100b8933e38be2",
     "positions": 389,
-    "pages": 131,
-    "web": "bd7e683afb1f6bbc2f70a560735f42691b9f584f12166ea7c81c9235ab55aca8",
-    "pdf": "858cc612bfead2d8f8ff6e74fb5a339da4196c66c81253af51f37970b261883a",
-    "web_inventory": "e36ba22f8f734c726b0ede5d418d608574c22c30e6d36161b8e002f9a38e40e9",
-    "pdf_inventory": "88f159a5d10bac70546f79210ba3649073e8f28412ff3219c529a31717432ed8"
+    "pages": 133,
+    "web": "48d8dc1967bf3e75b8a3357fd85457dbf24fcb0448e13474eab3c7516092a2e2",
+    "pdf": "d90f095e6973f1fc86f6afbaa76dfd5b4a8f962f1a0b5baaebae93204d538ed8",
+    "web_inventory": "aed33410f9f5f11d0f60690e22abfb92615db24034b74a8eb20d8ddf6d8555b4",
+    "pdf_inventory": "bdd0193387212c45843b06a280e9383546cef1ba1ec080d14b1842561ed66fa2"
   },
   "limitations": [
     "El escenario de 909,26 USD depende de una mediana de 22,23 veces EBIT sobre cuatro observaciones solapadas, sin validación predictiva a cinco años. A múltiplo constante resulta 808,76 USD y por flujos, 597,74 USD.",
@@ -69,16 +69,18 @@
   },
   "next_review": "T2 FY27. Contrastar crecimiento de Azure, margen, vida de equipos, inversión pagada y financiada, caja, crédito y validez de la muestra de múltiplos.",
   "prior": {
-    "web": "4670f077a35f2065851bab9c93b49ad87b69ddd693ce24c20cdd1d14934bf456",
-    "pdf": "e7ad62881fdbde9a97d7b7c28b93fec9f6321759b883ecc55012cb2fa57a4bb9",
-    "g05": "abd044881ed804626b574d29aedcdd63f2ca93a7b3f910367ba35ddd5a30374d",
-    "receipt": "c9654fdbda2b17f3cd756ca85818d86e6d54c33a77ae3730afe7097cc9afc482",
-    "review": "6d0b005e6afe61787338fd08f062722a0d8a6a99a7c802eb324dedb3818cf5ad"
+    "web": "bd7e683afb1f6bbc2f70a560735f42691b9f584f12166ea7c81c9235ab55aca8",
+    "pdf": "858cc612bfead2d8f8ff6e74fb5a339da4196c66c81253af51f37970b261883a",
+    "g05": "de4e96b51f6fef79526f7d64dbf60602041622ab84b1364e2283303f60e43955",
+    "receipt": "3d943b774068d27a709b34ccf1e8a218a560e3a1bdcd1bf27a700c5330787d97",
+    "review": "1c811e0cbd14892b1b24e98887496899f5309b6045d37a343d0dc7ff9df60c8f"
   },
   "editorial": {
     "contract": "G05.04/2026-12-16.1",
     "ticker": "MSFT",
-    "web": "bd7e683afb1f6bbc2f70a560735f42691b9f584f12166ea7c81c9235ab55aca8",
+    "sankey_template": "HIMS-SANKEY-2026-12-16.2",
+    "sankey_inputs": "cd1674283cc7e77297f1fa19a32e7c0c793f223cb4461c41cb2ab46bfa38ef6e",
+    "web": "48d8dc1967bf3e75b8a3357fd85457dbf24fcb0448e13474eab3c7516092a2e2",
     "reader": {
       "css": "4d9e816d9d3b7cf66b0576f6304f6c2362f6bb48a3b9c4b4b142a8a389797eba",
       "mjs": "5acc306e6d914d63cb7e748ea2cfa1b2627f326be95a1c7c81c288add6b09191"
@@ -86,20 +88,20 @@
     "positions": 389,
     "chapters": 13,
     "template": "bd606865115721e7e08f9dd7fe5ecaad85af427b836c31a94ab7588c8f1548e3",
-    "pdf": "858cc612bfead2d8f8ff6e74fb5a339da4196c66c81253af51f37970b261883a",
-    "pages": 131,
+    "pdf": "d90f095e6973f1fc86f6afbaa76dfd5b4a8f962f1a0b5baaebae93204d538ed8",
+    "pages": 133,
     "anchors": {
-      "6.6": 39,
-      "9.1": 52,
-      "9.5": 83,
-      "9.10.1": 93,
-      "11.4": 123
+      "6.6": 41,
+      "9.1": 54,
+      "9.5": 85,
+      "9.10.1": 95,
+      "11.4": 125
     },
     "two_column_chapters": 13,
     "page_marks": 4,
-    "verified_folios": 131,
-    "independent_review": "de4e96b51f6fef79526f7d64dbf60602041622ab84b1364e2283303f60e43955",
-    "receipt": "3d943b774068d27a709b34ccf1e8a218a560e3a1bdcd1bf27a700c5330787d97",
+    "verified_folios": 133,
+    "independent_review": "a13a150ad4a6f85688c93c1b0ccbcb374c47c29685feb2300f2df85e47c701a1",
+    "receipt": "f7f880c622abd4b38330ae9a5ddee4721eda7e63baf61f2bf2100b8933e38be2",
     "record": "d1940990f282abd996cf7dda48e85df6204ee35fcfc459e213067ce54871603f"
   }
 }
