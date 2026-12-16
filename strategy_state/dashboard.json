@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-16T23:05:38.229415+00:00",
+  "generated_at_utc": "2026-12-16T23:05:54.367082+00:00",
   "principle": "Comparar rentabilidad acumulada y riesgo observado; no ordenar carteras con distintas fechas de inicio o supuestos de ejecución.",
   "counts": {
     "paper_with_diary": 18,
@@ -6290,11 +6290,11 @@
       "group": "buy_the_dip_demo",
       "status": "demo_con_diario",
       "first_session": "2026-10-01",
-      "last_session": "2026-12-15",
+      "last_session": "2026-12-16",
       "initial_capital": 100000.0,
-      "last_equity": 94227.22865376242,
-      "return_pct": -5.772771,
-      "day_return_pct": -2.243501,
+      "last_equity": 94214.68577642257,
+      "return_pct": -5.785314,
+      "day_return_pct": -0.013311,
       "currency": "USD",
       "equity_history": [
         {
@@ -6508,6 +6508,10 @@
         {
           "date": "2026-12-15",
           "nav": 94227.22865376242
+        },
+        {
+          "date": "2026-12-16",
+          "nav": 94214.68577642257
         }
       ],
       "note": "Buy The Dip corpus v0: deep value + special situations; valoración, calidad, capital allocation, dislocación y catalizadores; decisión mensual y fills next-open. Datos históricos corregidos para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
@@ -6536,10 +6540,10 @@
       "comparison_universe_id": null,
       "comparison_universe_symbols": null,
       "comparison_exclusion_reason": "Impacto de datos históricos corregidos pendiente de revisión individual",
-      "risk_observations": 53,
-      "annualized_volatility_pct": 25.17376,
-      "max_drawdown_pct": -15.113691,
-      "sharpe_0rf": -1.020455
+      "risk_observations": 54,
+      "annualized_volatility_pct": 24.931278,
+      "max_drawdown_pct": -15.12499,
+      "sharpe_0rf": -1.013478
     },
     {
       "id": "timesfm_2p5_eur_paper",
