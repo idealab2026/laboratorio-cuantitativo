@@ -147,6 +147,8 @@ jobs:
           exit 1
       - name: Recover completed marks without late signals or historical fills
         id: recover
+        env:
+          MIDAS_FAILED_SIGNAL_SESSION: ${{ (steps.campaign.outcome == 'failure' || steps.commit.outcome == 'failure') && steps.session.outputs.session || '' }}
         if: inputs.mode == 'resume' || steps.session.outputs.recover == 'true' || steps.campaign.outcome == 'failure' || steps.commit.outcome == 'failure'
         run: |
           set -euo pipefail
