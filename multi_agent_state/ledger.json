@@ -154,10 +154,17 @@
       "positions": 0,
       "recorded_at_utc": "2026-12-15T22:42:36.635690+00:00",
       "session": "2026-12-15"
+    },
+    {
+      "cash": 100000.0,
+      "nav": 100000.0,
+      "positions": 0,
+      "recorded_at_utc": "2026-12-16T23:11:42.661830+00:00",
+      "session": "2026-12-16"
     }
   ],
   "holdings": {},
-  "last_session": "2026-12-15",
+  "last_session": "2026-12-16",
   "pending": null,
   "schema": "idealab_debate_alpha_paper_v1",
   "source_chain": [
@@ -208,9 +215,13 @@
     {
       "session": "2026-12-15",
       "sha256": "6f5a02298e8d732a0581a7d648c4c106ba1c91800acef4c7cb4eb84efb90e648"
+    },
+    {
+      "session": "2026-12-16",
+      "sha256": "e33017311084e3c60ed4338d488109455a08cdae1a5faa8100b1b2ec6bdc9ef6"
     }
   ],
-  "state_sha256": "3a8d63167e18cfbe7c7348c615368e6639321da0adc14bf89d3d1785abf4445a",
+  "state_sha256": "4ec5df002c3629d30533519435dc1501d384ca5d965ed4c17c202c6a0d167623",
   "status": "prospective_paper",
   "version": "deterministic-debate-v1"
 }
