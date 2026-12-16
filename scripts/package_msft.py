@@ -14,7 +14,7 @@ from thesis_contract import Tree, digest, positions, verify_equations
 
 ROOT = Path(__file__).resolve().parents[1]
 EDITION = ROOT / "research/msft/2026-12-15"
-RECEIPT = "1c811e0cbd14892b1b24e98887496899f5309b6045d37a343d0dc7ff9df60c8f"
+RECEIPT = "7aea55bc3e26ed64d77dc8f1bbeea7cc5d2dbabffe7ca2015768e37c9ebb7cdf"
 PUBLIC = ("index.html", "modelo.py", "mercado.py", "estres.py", "hipotesis.json", "observado.json")
 
 
@@ -65,7 +65,7 @@ def verify():
     web = EDITION / "index.html"
     check(sha(web) == seal["web"] == report["html_sha256"], "lector")
     check(seal["extraction"]["web"] == seal["web"] and seal["extraction"]["pdf"] == seal["pdf"]
-          and seal["extraction"]["pages"] == 131 and seal["extraction"]["positions"] == 389
+          and seal["extraction"]["pages"] == 133 and seal["extraction"]["positions"] == 389
           and re.fullmatch("[a-f0-9]{64}", seal["extraction"]["sha256"]), "cotejo del informe")
     destinations = {"https://drive.google.com/file/d/" + links["pdf"]["id"] + "/view",
                     "https://docs.google.com/spreadsheets/d/" + links["sheets"]["id"] + "/edit#gid=946310"}
