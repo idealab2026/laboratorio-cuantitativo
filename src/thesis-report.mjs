@@ -1,6 +1,6 @@
 import {build943,scenarios943} from "./thesis-economics.mjs?v=6446d8b5591c";
 import {rights94} from "./thesis-choice.mjs?v=0ddf2a7837df";
-import {MARKET_94_OUTLINE} from "./thesis-reader.mjs?v=dfcc2b65a083";
+import {MARKET_94_OUTLINE} from "./thesis-reader.mjs?v=5acc306e6d91";
 import {renderThesisAlgorithm,mountThesisAlgorithm,valuationExample} from "./thesis-algorithm.mjs?v=5c60926349cd";
 import {renderCashReview,archive94,notice94,reviseRecord94,series94} from "./thesis-cash.mjs?v=f896905a165f";
 export {valuationExample,reviseRecord94};

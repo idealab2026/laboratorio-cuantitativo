@@ -14,7 +14,7 @@ from thesis_contract import Tree, digest, positions, verify_equations
 
 ROOT = Path(__file__).resolve().parents[1]
 EDITION = ROOT / "research/msft/2026-12-15"
-RECEIPT = "ad65185ef1499a4875d4275fd2b283865e486881ae12edae804680f62c626e93"
+RECEIPT = "1c811e0cbd14892b1b24e98887496899f5309b6045d37a343d0dc7ff9df60c8f"
 PUBLIC = ("index.html", "modelo.py", "mercado.py", "estres.py", "hipotesis.json", "observado.json")
 
 
