@@ -188,6 +188,10 @@ except ValueError as error:
     issues.append(str(error))
     private_terms = ()
 files = {str(p.relative_to(ROOT)) for p in ROOT.rglob("*") if p.is_file() and ".git" not in p.parts}
+REPOSITORY.add("scripts/package_msft.py")
+REPOSITORY.update("research/msft/2026-12-15/" + name for name in (
+    "index.html", "modelo.py", "estres.py", "mercado.py", "hipotesis.json", "observado.json", "entrega.json", "revision.json"
+))
 REPOSITORY.add("scripts/package_adbe.py")
 REPOSITORY.update("research/adbe/2026-12-15/" + name for name in (
     "index.html", "modelo.py", "pruebas.py", "datos.json", "calculos.json", "entrega.json", "validacion.json"
