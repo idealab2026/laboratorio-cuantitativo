@@ -1,0 +1,276 @@
+{
+  "schema_version": 1,
+  "status": "machine_first_pass",
+  "reviewed_at_utc": "2026-12-16T22:47:25.302100+00:00",
+  "source_identity": "Buy The Dip YouTube channel",
+  "transport": {
+    "kind": "official_podcast_mirror",
+    "provider": "iVoox",
+    "guid": "https://www.ivoox.com/176286642",
+    "published_date": "2026-06-25",
+    "youtube_video_id": "8Eud3puK3NY",
+    "match_score": 1.0,
+    "audio_bytes_processed_transiently": 32131866
+  },
+  "models": {
+    "asr": {
+      "language": "es",
+      "language_probability": 1.0,
+      "duration_seconds": 4016.3788125,
+      "word_count": 11078,
+      "segment_count": 804,
+      "model": "small"
+    },
+    "semantic": {
+      "repo": "Qwen/Qwen3-4B-GGUF",
+      "file": "Qwen3-4B-Q4_K_M.gguf"
+    }
+  },
+  "metadata": {
+    "video_id": "8Eud3puK3NY",
+    "youtube_url": "https://www.youtube.com/watch?v=8Eud3puK3NY",
+    "title": "¿Qué ocurre en IRÁN? - ¿Se puede INVERTIR en este mercado?",
+    "category": "macro_market",
+    "guest_likely": false,
+    "podcast_guid": "https://www.ivoox.com/176286642",
+    "published_date": "2026-06-25",
+    "source": "official_podcast_mirror",
+    "match_score": 1.0
+  },
+  "analysis": {
+    "episode_summary": "El episodio examina el conflicto en Oriente Medio, enfocándose en Irán, Arabia Saudita y otros actores, destacando eventos históricos como la fundación de Israel, la guerra de los seis días y la crisis del petróleo de 1973, que han influido en la geopolítica y la valoración de activos. Se analizan riesgos asociados a la inestabilidad política y geográfica, así como estrategias de influencia y competencia entre potencias. Se mencionan operaciones militares, como ataques a instalaciones nucleares y intentos de cierre del estrecho de Ormuz, y su impacto en el mercado global, especialmente en el precio del petróleo. También se discuten posibles riesgos de guerra, su efecto en la producción y exportación de petróleo, y oportunidades de inversión en fondos globales para mitigar impuestos y gastos. El análisis concluye con una conclusión amistosa del programa, destacando la complejidad y los desafíos del mercado internacional y la inversión en contextos de inestabilidad geopolítica.",
+    "process": {
+      "idea_generation": [],
+      "quality": [],
+      "balance_sheet": [],
+      "valuation": [],
+      "cycle_macro": [],
+      "entry": [],
+      "sizing": [],
+      "add_hold": [],
+      "exit": [],
+      "risk": [],
+      "technical": [],
+      "management": [],
+      "mistakes": []
+    },
+    "candidate_rules": [
+      {
+        "rule": "paráfrasis compacta",
+        "scope": "hosts",
+        "confidence": 0.0,
+        "evidence_timestamps": [],
+        "automation_proxy": "variable/cálculo posible o null",
+        "cross_video_confirmation_required": true
+      }
+    ],
+    "contradictions_or_uncertainties": [],
+    "named_examples": [],
+    "automation_readiness": "low"
+  },
+  "chunk_evidence": [
+    {
+      "evidence": [
+        {
+          "stage": "history",
+          "paraphrase": "El fragmento menciona la historia del conflicto en Oriente Medio, destacando eventos como la fundación de Israel en 1948, la guerra de los seis días en 1967, y la crisis del petróleo de 1973, que influyeron en la geopolítica y las relaciones entre potencias mundiales.",
+          "timestamp": "00:00:00",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Se analiza la influencia de factores geopolíticos y económicos en la valoración de activos, como el impacto de la crisis del petróleo en 1973 en el precio del crudo y su efecto en la economía global.",
+          "timestamp": "00:00:00",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Se menciona el riesgo asociado a la inestabilidad política y geográfica en Oriente Medio, especialmente en Irán, y cómo esto puede afectar a los inversores y a la economía global.",
+          "timestamp": "00:00:00",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento aborda la historia y el análisis de riesgos relacionados con el conflicto en Oriente Medio, destacando eventos geopolíticos como la fundación de Israel, la guerra de los seis días, y la crisis del petróleo de 1973, que influyen en la valoración de activos y en la estabilidad económica global.",
+      "chunk": 1
+    },
+    {
+      "evidence": [
+        {
+          "stage": "risk",
+          "paraphrase": "El conflicto entre Irán y Arabia Saudita se intensificó debido a rivalidades políticas y religiosas, con Irán liderando una doctrina de defensa hacia adelante que incluye milicias afines a gobiernos debilitados.",
+          "timestamp": "00:14:40",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "La revolución iraní y la instauración de la 'yatole' en el poder reflejaron un cambio de dinastía, con Irán adoptando una estrategia de influencia a través de milicias y alianzas en regiones estratégicas como el Líbano y Yeman.",
+          "timestamp": "00:12:12",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "La competencia entre Irán, Arabia Saudita y otros actores en el mundo islámico se basa en rivalidades económicas y políticas, con Irán buscando dominio religioso y político en zonas estratégicas como el Golfo Pérsico.",
+          "timestamp": "00:13:37",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento describe la evolución del poder en Irán, su estrategia de influencia a través de milicias y alianzas, y las rivalidades políticas y religiosas con Arabia Saudita y otros actores en el mundo islámico. Se menciona la doctrina de defensa hacia adelante, la instauración de la 'yatole' en el poder, y la competencia por control religioso y político en zonas estratégicas.",
+      "chunk": 2
+    },
+    {
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "Se menciona una campaña de ataque a instalaciones nucleares y un intento de cierre del estrecho de Ormuz, con referencias a operaciones militares y estrategias de presión.",
+          "timestamp": "00:23:03",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Se sugiere que la guerra es desfavorable para Irán debido a su geografía, la resistencia del pueblo, y la superioridad aérea de Estados Unidos.",
+          "timestamp": "00:28:00",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Se indica que la presión por cierre del estrecho de Ormuz es una estrategia eficaz, pero con riesgos de consecuencias negativas para otros países si se usa repetidamente.",
+          "timestamp": "00:30:02",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento aborda una campaña militar contra Irán, mencionando ataques a instalaciones nucleares, cierre del estrecho de Ormuz, y análisis de riesgos y estrategias. Se destacan la superioridad aérea de EE. UU., la geografía iraní, y la posible efectividad de la campaña de cierre del estrecho, aunque con riesgos de consecuencias negativas para otros países si se repite.",
+      "chunk": 3
+    },
+    {
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "El análisis destaca que la operación de Irán ha sido muy efectiva en atacar objetivos militares, pero con una falta de planificación estratégica y táctica, lo que ha llevado a bajas significativas y una percepción de que la guerra no está bien gestionada.",
+          "timestamp": "00:34:09",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Se menciona que Irán ha demostrado una superioridad psicológica y militar en la guerra, pero con una falta de planificación clara, lo que ha generado un impacto negativo en la capacidad de respuesta y en la percepción de los aliados.",
+          "timestamp": "00:34:29",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "El fragmento sugiere que la guerra ha tenido un impacto significativo en la región, con daños a infraestructuras críticas y una percepción de que Irán ha logrado objetivos militares, aunque con una falta de claridad en los objetivos estratégicos.",
+          "timestamp": "00:34:37",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento analiza la operación militar de Irán en la región, destacando su efectividad en ataques militares y la falta de planificación estratégica, lo que ha generado bajas significativas y una percepción de que la guerra no está bien gestionada. Se menciona una superioridad psicológica y militar, pero con una falta de claridad en los objetivos estratégicos, lo que ha impactado la percepción de los aliados y la capacidad de respuesta.",
+      "chunk": 4
+    },
+    {
+      "evidence": [
+        {
+          "stage": "valuation",
+          "paraphrase": "El costo de la guerra en Irán y Ucrania se estima en 10 billones de dólares, con un impacto significativo en el gasto militar y la logística.",
+          "timestamp": "00:45:03",
+          "scope": "hosts",
+          "confidence": 0.8
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "El conflicto en el estrecho de Ormuz afecta el tráfico de petróleo, generando un impacto económico en el mercado global y en las economías dependientes del crudo.",
+          "timestamp": "00:50:04",
+          "scope": "hosts",
+          "confidence": 0.7
+        },
+        {
+          "stage": "technical",
+          "paraphrase": "El precio del petróleo ha caído de 110 a 70 dólares, reflejando una reducción en la demanda y un impacto en las reservas estratégicas de crudo.",
+          "timestamp": "00:54:06",
+          "scope": "hosts",
+          "confidence": 0.6
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis del conflicto en Irán y Ucrania muestra un impacto significativo en el gasto militar y el tráfico de petróleo, con implicaciones económicas en el mercado global y en las economías dependientes del crudo.",
+      "chunk": 5
+    },
+    {
+      "evidence": [
+        {
+          "stage": "valuation",
+          "paraphrase": "El precio del petróleo se sitúa en 70 dólares, considerado un valor aceptable, aunque se menciona que podría caer más si se firman acuerdos de paz o se libera la reserva estratégica de petróleo.",
+          "timestamp": "00:59:02",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Se sugiere que el petróleo podría subir a 60 dólares en el medio plazo si se resuelven conflictos geopolíticos, lo que podría generar oportunidades de inversión en empresas relacionadas con el petróleo.",
+          "timestamp": "01:00:06",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Se menciona la posibilidad de que la guerra entre Irán e Israel afecte la producción y exportación de petróleo, lo que podría provocar caídas en los precios del crudo.",
+          "timestamp": "01:01:13",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis discute el precio actual del petróleo en 70 dólares, sugiere posibles caídas si se resuelven conflictos geopolíticos, y menciona riesgos como la guerra entre Irán e Israel que podrían afectar la producción y exportación de petróleo, generando volatilidad en los precios.",
+      "chunk": 6
+    },
+    {
+      "evidence": [
+        {
+          "stage": "idea_generation",
+          "paraphrase": "Se menciona la generación de ideas para invertir en fondos globales.",
+          "timestamp": "01:05:55",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Se sugiere invertir en fondos globales para evitar impuestos y gastos.",
+          "timestamp": "01:06:04",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "exit",
+          "paraphrase": "Se menciona la finalización de la parte del anfitrón y la cierre del programa.",
+          "timestamp": "01:06:18",
+          "scope": "hosts",
+          "confidence": 0.0
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento aborda la generación de ideas para invertir en fondos globales, sugiere un enfoque de entrada para invertir con ventajas fiscales, y menciona la conclusión del programa con un cierre amistoso.",
+      "chunk": 7
+    }
+  ],
+  "copyright_note": "No audio or verbatim transcript is persisted; only derived paraphrases."
+}
