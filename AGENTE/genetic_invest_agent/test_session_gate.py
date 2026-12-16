@@ -18,6 +18,17 @@ class SessionGateTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             signal_download_end("2026-12-14", now=clock)
 
+    def test_common_source_requires_spy_and_rejects_future_captures(self):
+        from session_gate import common_quotes
+        day = "2026-12-15"
+        record = {"bars": {}, "last_captured_at_utc": "2099-12-15T23:00:00Z"}
+        with patch("market_data.revisions.load_effective", return_value=record):
+            with self.assertRaisesRegex(ValueError, "Missing SPY"):
+                common_quotes(Path("."), day)
+            record["bars"]["SPY"] = {}
+            with self.assertRaisesRegex(ValueError, "future"):
+                common_quotes(Path("."), day)
+
     def test_existing_session_skips_even_after_open(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "diary.json"
@@ -122,6 +133,59 @@ class RecoveredSignalRetryTest(unittest.TestCase):
         path = root / "diary.json"
         path.write_text(json.dumps(state))
         return path, state, identity
+
+    def test_failed_signal_without_fills_can_retry_once_and_only_for_its_next_open(self):
+        from session_gate import freeze_recovered_close_signals
+        day = "2026-12-15"
+        identity = {"session": day, "snapshot_sha256": "a" * 64, "effective_sha256": "b" * 64}
+        stamp = datetime(2026, 12, 15, 23, 28, tzinfo=timezone.utc)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "market_data").mkdir()
+            (root / "market_data/corporate_action_reviews.json").write_text("{}")
+            path = root / "diary.json"
+            before = _new_state()
+            before.update(last_session="2026-12-14", equity_history={"2026-12-14": 100000.})
+            path.write_text(json.dumps(before))
+            with patch("session_gate.common_quotes", return_value=({}, identity)):
+                resume_outage(path, root=root, write=True, now=stamp, failed_signal_session=day)
+                marked = json.loads(path.read_text())
+                plan = automatic_plan(path, root=root, now=stamp)
+                self.assertTrue(plan["due"] and plan["retry_recovered_signal"])
+                self.assertFalse(automatic_plan(path, root=root,
+                    now=datetime(2026, 12, 16, 11, tzinfo=timezone.utc))["due"])
+                lock = root / "forward_open_state/global-lock.json"
+                lock.parent.mkdir()
+                lock.write_text(json.dumps({"session": "2026-12-16"}))
+                with self.assertRaisesRegex(RuntimeError, "already frozen"):
+                    freeze_recovered_close_signals(path, day, {}, [], root=root, now=stamp)
+                lock.unlink()
+                with patch("session_gate.common_quotes", return_value=({}, {})):
+                    with self.assertRaisesRegex(ValueError, "identity changed"):
+                        freeze_recovered_close_signals(path, day, {}, [], root=root, now=stamp)
+                self.assertEqual(json.loads(path.read_text()), marked)
+                done = freeze_recovered_close_signals(path, day, {}, [], root=root, now=stamp)
+                self.assertEqual(done["recovered_signal_receipts"][day]["target_session"], "2026-12-16")
+                self.assertEqual({k:v for k,v in done.items() if k != "recovered_signal_receipts"}, marked)
+                self.assertFalse(automatic_plan(path, root=root, now=stamp)["due"])
+
+    def test_manual_different_day_and_multi_session_marks_do_not_retry(self):
+        stamp = datetime(2026, 12, 15, 23, 28, tzinfo=timezone.utc)
+        for previous, failed in (("2026-12-14", None), ("2026-12-14", "2026-12-14"),
+                                 ("2026-12-11", "2026-12-15")):
+            with self.subTest(previous=previous, failed=failed), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                (root / "market_data").mkdir()
+                (root / "market_data/corporate_action_reviews.json").write_text("{}")
+                path = root / "diary.json"
+                state = _new_state()
+                state.update(last_session=previous, equity_history={previous: 100000.})
+                path.write_text(json.dumps(state))
+                def quotes(root, day):
+                    return {}, {"session": day, "snapshot_sha256": "a"*64, "effective_sha256": "b"*64}
+                with patch("session_gate.common_quotes", side_effect=quotes):
+                    resume_outage(path, root=root, write=True, now=stamp, failed_signal_session=failed)
+                self.assertFalse(automatic_plan(path, root=root, now=stamp)["due"])
 
     def test_only_documented_recovered_close_retries_before_future_signal_deadline(self):
         with tempfile.TemporaryDirectory() as directory:

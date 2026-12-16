@@ -459,27 +459,33 @@ def run(path, session, buy_signals, sell_signals, stop_pct=None, target_pct=None
     if state["last_session"] is None and session != EPOCH_FIRST_SESSION:
         raise RuntimeError("La campaña nueva exige su primera señal el 2026-10-12; "
                            "no se salta esa sesión ni se reconstruye retrospectivamente")
-    # From cutover, pending entries may be valid signals but NOT executed
-    # prices; only held positions need closing bars for a prospective mark.
-    required = ((set(state["positions"]) |
-                 set(state.get("preopen_inventory", {}).get(session, {})))
-                if session >= FORWARD_CUTOVER_SESSION
-                else set(state["positions"]) | set(state["pending"]["buys"])
-                     | set(state["pending"]["sells"]))
-    bars = fetch_session(session, required, state["last_session"])
     first_trading = state.get("outage_control", {}).get("first_trading_session")
-    if first_trading and session < first_trading:
-        # If recovery was published after today's open, this partial day also
-        # remains inactive. Only its fresh closing signal targets a FUTURE open.
-        from session_gate import common_quotes
-        bars, identity = common_quotes(Path(__file__).resolve().parents[2], session)
-        reviews = json.loads((Path(__file__).resolve().parents[2] /
-                              "market_data/corporate_action_reviews.json").read_text())
+    inactive = first_trading and session < first_trading
+    if session >= FORWARD_CUTOVER_SESSION or inactive:
+        # The verified common view includes reviewed repairs. Re-downloading
+        # individual vendor candles can reintroduce a discarded, invalid bar.
+        from session_gate import ROOT, common_quotes, require_adjacent_sessions
+        require_adjacent_sessions(state["last_session"], session)
+        bars, identity = common_quotes(ROOT, session)
+        if session >= FORWARD_CUTOVER_SESSION:
+            required = {"SPY", *state["positions"], *state.get("preopen_inventory", {}).get(session, {})}
+            if required - bars.keys():
+                raise ValueError(f"Missing common closing bars: {sorted(required - bars.keys())}")
+    else:
+        required = set(state["positions"]) | set(state["pending"]["buys"]) | set(state["pending"]["sells"])
+        bars = fetch_session(session, required, state["last_session"])
+    if inactive:
+        # A partial day remains inactive. Only future orders may be frozen.
+        reviews = json.loads((ROOT / "market_data/corporate_action_reviews.json").read_text())
         updated = mark_inactive_sessions(state, [session], lambda day: (bars, identity),
             recorded_at=datetime.now(ZoneInfo("UTC")).isoformat(timespec="seconds"), reviews=reviews)
         updated = _freeze_after_inactive_close(updated, buy_signals, sell_signals, stop_pct, target_pct)
     else:
         updated = settle(state, session, bars, buy_signals, sell_signals, stop_pct, target_pct)
+        if session >= FORWARD_CUTOVER_SESSION:
+            updated.setdefault("equity_provenance", {})[session] = {
+                "kind": "observed_forward_close", "quote_identity": identity,
+                "recorded_at_utc": datetime.now(ZoneInfo("UTC")).isoformat(timespec="seconds")}
     save(path, updated)
     print(f"Diario prospectivo {session}: ${updated['equity_history'][session]:,.2f}; "
           f"{len(updated['trades']) - len(state['trades'])} operaciones; "

@@ -245,6 +245,51 @@ class InactiveContinuationTests(unittest.TestCase):
             self.assertFalse(check["written"])
             self.assertEqual(path.read_bytes(), unchanged)
 
+    def test_forward_marks_use_one_common_source_even_after_late_resume(self):
+        import session_gate
+        day = "2026-12-15"
+        identity = {"session": day, "snapshot_sha256": "a" * 64, "effective_sha256": "b" * 64}
+        quotes = {"SPY": bar(600), "TEST": bar(100, 103, 99, 102)}
+        for first in ("2026-12-15", "2026-12-16"):
+            with self.subTest(first=first), tempfile.TemporaryDirectory() as directory:
+                path = Path(directory) / paper.FILE_NAME
+                state = dict(self.state, last_session="2026-12-14",
+                             equity_history={"2026-12-14": 100000.},
+                             outage_control={"first_trading_session": first})
+                paper.save(path, state)
+                with (patch.object(paper, "ensure_before_next_open"),
+                      patch.object(paper.yf, "download", side_effect=AssertionError("second source")),
+                      patch.object(session_gate, "common_quotes", return_value=(quotes, identity)) as common):
+                    got = paper.run(path, day, {"NEW": .1}, [], .05, .15)
+                common.assert_called_once_with(session_gate.ROOT, day)
+                self.assertEqual(got["equity_history"][day], 100020.)
+                self.assertEqual(got["equity_provenance"][day]["quote_identity"], identity)
+                self.assertEqual(got["trades"], state["trades"])
+                self.assertEqual(got["positions"], state["positions"])
+                self.assertEqual(list(got["pending"]["buys"]), ["NEW"])
+                got["pending"] = {"buys": {}, "sells": []}
+                self.assertFalse(session_gate.recovered_signal_due(got, day))
+
+    def test_forward_mark_rejects_gaps_or_incomplete_common_quotes_without_writing(self):
+        day = "2026-12-15"
+        identity = {"session": day, "snapshot_sha256": "a" * 64, "effective_sha256": "b" * 64}
+        quotes = {"SPY": bar(600), "TEST": bar(100), "SOLD": bar(40)}
+        for missing in ("SPY", "TEST", "SOLD", "gap"):
+            with self.subTest(missing=missing), tempfile.TemporaryDirectory() as directory:
+                path = Path(directory) / paper.FILE_NAME
+                previous = "2026-12-11" if missing == "gap" else "2026-12-14"
+                state = dict(self.state, last_session=previous, equity_history={previous: 100000.},
+                             preopen_inventory={day: {"SOLD": 1.}})
+                paper.save(path, state)
+                before = path.read_bytes()
+                bars = {k: v for k, v in quotes.items() if k != missing}
+                with (patch.object(paper, "ensure_before_next_open"),
+                      patch.object(paper.yf, "download", side_effect=AssertionError("second source")),
+                      patch("session_gate.common_quotes", return_value=(bars, identity)),
+                      self.assertRaisesRegex((ValueError, RuntimeError), "Missing|Missed")):
+                    paper.run(path, day, {}, [])
+                self.assertEqual(path.read_bytes(), before)
+
     def test_partial_day_after_late_resume_has_no_stops_but_freezes_future_orders(self):
         import session_gate
         state = json.loads(json.dumps(self.state))

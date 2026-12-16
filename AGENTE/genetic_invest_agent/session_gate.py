@@ -21,16 +21,15 @@ def session_due(path, session, check_open=ensure_before_next_open):
     if not state["last_session"] or state["last_session"] > session:
         raise RuntimeError("Canonical diary does not precede the requested session")
     check_open(session)
-    # Detect missed exchange sessions before the expensive genetic search.
-    # The later SPY/OHLC checks remain mandatory: an exchange calendar alone
-    # cannot prove that the provider has complete and correct market bars.
-    import pandas_market_calendars as calendars
-    schedule = calendars.get_calendar("XNYS").schedule(
-        start_date=state["last_session"], end_date=session)
-    sessions = [str(day.date()) for day in schedule.index]
-    if sessions != [state["last_session"], session]:
-        raise RuntimeError("Missed or invalid exchange session; reconcile the diary before training")
+    require_adjacent_sessions(state["last_session"], session)
     return True
+
+
+def require_adjacent_sessions(previous, session):
+    import pandas_market_calendars as calendars
+    schedule = calendars.get_calendar("XNYS").schedule(start_date=previous, end_date=session)
+    if [str(day.date()) for day in schedule.index] != [previous, session]:
+        raise RuntimeError("Missed or invalid exchange session; reconcile the diary before training")
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -41,6 +40,8 @@ if str(ROOT) not in sys.path:
 def common_quotes(root, session):
     from market_data.revisions import load_effective
     record = load_effective(Path(root) / "market_data/snapshots", session)
+    if "SPY" not in record["bars"]:
+        raise ValueError("Missing SPY in the common XNYS close")
     if datetime.fromisoformat(record["last_captured_at_utc"].replace("Z", "+00:00")) > datetime.now(timezone.utc):
         raise ValueError("Common capture is from the future")
     bars = {ticker: {"Open": row["open"], "High": row["high"], "Low": row["low"],
@@ -97,9 +98,15 @@ def ensure_signal_window(session, *, root=ROOT, now=None):
 
 def recovered_signal_due(state, session):
     """Only a documented failed-training mark can request a future signal retry."""
+    mark = state.get("equity_provenance", {}).get(session, {})
+    # A normal inactive close can legitimately produce zero orders. Only an
+    # explicit failure of this session's campaign may reopen signal generation.
+    failed_inactive = (mark.get("kind") == "inactive_holding_mark_only"
+                       and mark.get("signal_status") == "failed"
+                       and mark.get("trades_executed") == 0
+                       and session in state.get("inactive_sessions", []))
     return (state.get("last_session") == session
-            and state.get("equity_provenance", {}).get(session, {}).get("kind")
-                == "observed_forward_mark_no_new_signals"
+            and (mark.get("kind") == "observed_forward_mark_no_new_signals" or failed_inactive)
             and state.get("pending") == {"buys": {}, "sells": []}
             and session not in state.get("recovered_signal_receipts", {}))
 
@@ -166,7 +173,7 @@ def automatic_plan(path, *, root=ROOT, now=None):
             "reason": "recovered_close_signal_due" if retry_signal else "training_due"}
 
 
-def resume_outage(path=None, *, root=ROOT, write=False, now=None):
+def resume_outage(path=None, *, root=ROOT, write=False, now=None, failed_signal_session=None):
     root = Path(root)
     path = Path(path) if path else root / "AGENTE/genetic_invest_agent/registro_historico" / FILE_NAME
     if not path.is_file():
@@ -206,6 +213,9 @@ def resume_outage(path=None, *, root=ROOT, write=False, now=None):
         if lock.get("session") == first_trading:
             # Never amend a plan already locked before this recovery.
             first_trading, _ = next_opening_after(first_trading)
+    if (not filled and sessions == [failed_signal_session]
+            and first_trading == next_opening_after(failed_signal_session)[0]):
+        updated["equity_provenance"][failed_signal_session]["signal_status"] = "failed"
     updated["outage_control"] = {"previous_last_session": original["last_session"],
         "registered_at_utc": clock.isoformat(timespec="seconds"),
         "first_trading_session": first_trading,
@@ -259,7 +269,9 @@ def main():
         check_resume_publication()
         return
     if args.resume_check or args.resume_outage:
-        print(json.dumps(resume_outage(write=args.resume_outage), sort_keys=True))
+        result = resume_outage(write=args.resume_outage,
+                               failed_signal_session=os.getenv("MIDAS_FAILED_SIGNAL_SESSION"))
+        print(json.dumps(result, sort_keys=True))
         return
     session = latest_completed_session(datetime.now(timezone.utc).date().isoformat())
     due = session_due(Path(__file__).parent / "registro_historico" / FILE_NAME, session)
