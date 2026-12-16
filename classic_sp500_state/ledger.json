@@ -16119,7 +16119,7 @@
       ]
     },
     "rsi_reversion_14": {
-      "cash": 11938.63683622436,
+      "cash": 26435.27518785047,
       "equity": [
         {
           "date": "2026-10-12",
@@ -18388,6 +18388,18 @@
           "source_commit": "128442bf9e7bdc3e20aed9fa705684294be64108",
           "ticker": "AEE",
           "type": "buy"
+        },
+        {
+          "date": "2026-12-16",
+          "execution": "forward_observed_paper",
+          "idempotency_key": "IL-014:2026-12-16:stop:GOOG:classic_forward_v1:GOOG",
+          "lock_sha256": "09d376e5027f3ca363042aa1261f378419bf37e6f8b0d5bc7083e8655d8d0476",
+          "observed_at_utc": "2026-12-16T15:04:06.983633Z",
+          "quote_at_utc": "2026-12-16T15:04:00Z",
+          "reason": "stop_forward_observed",
+          "source_commit": "128442bf9e7bdc3e20aed9fa705684294be64108",
+          "ticker": "GOOG",
+          "type": "sell"
         }
       ],
       "forward_executions": {
@@ -18625,6 +18637,18 @@
           "recorded_at_utc": "2026-12-16T14:34:15.133097Z",
           "session": "2026-12-16",
           "source_commit": "128442bf9e7bdc3e20aed9fa705684294be64108"
+        },
+        "IL-014:2026-12-16:stop:GOOG:classic_forward_v1": {
+          "fill_tickers": [
+            "GOOG"
+          ],
+          "fills_count": 1,
+          "lock_sha256": "09d376e5027f3ca363042aa1261f378419bf37e6f8b0d5bc7083e8655d8d0476",
+          "mode": "forward_observed_paper",
+          "quotes_sha256": "5f14a56bc801b1fd34e737333b6c6c2d5d68b24c461d18285766ffeb70be5a3d",
+          "recorded_at_utc": "2026-12-16T15:04:10.926250Z",
+          "session": "2026-12-16",
+          "source_commit": "128442bf9e7bdc3e20aed9fa705684294be64108"
         }
       },
       "nav": 96618.16353957691,
@@ -18665,15 +18689,6 @@
           "shares": 173.958449,
           "stop": 79.23972945922851,
           "target": 99.04966182403564
-        },
-        "GOOG": {
-          "cost": 15801.783527855036,
-          "dividends": 12.41082568,
-          "entry_date": "2026-10-30",
-          "entry_price": 279.82984744262694,
-          "shares": 56.412844,
-          "stop": 257.4434596472168,
-          "target": 321.804324559021
         },
         "IVZ": {
           "cost": 11874.999984957307,
@@ -19038,6 +19053,22 @@
           "reason": "stop_forward_observed",
           "source_commit": "064d335289945fe388aa60b58427c032eb3a9621",
           "ticker": "COF"
+        },
+        {
+          "dividends": 12.41082568,
+          "entry_cost": 15801.783527855036,
+          "entry_date": "2026-10-30",
+          "execution": "forward_observed_paper",
+          "exit_date": "2026-12-16",
+          "idempotency_key": "IL-014:2026-12-16:stop:GOOG:classic_forward_v1:GOOG",
+          "lock_sha256": "09d376e5027f3ca363042aa1261f378419bf37e6f8b0d5bc7083e8655d8d0476",
+          "net_pnl": -1292.7343505489225,
+          "observed_at_utc": "2026-12-16T15:04:06.983633Z",
+          "proceeds": 14496.638351626114,
+          "quote_at_utc": "2026-12-16T15:04:00Z",
+          "reason": "stop_forward_observed",
+          "source_commit": "128442bf9e7bdc3e20aed9fa705684294be64108",
+          "ticker": "GOOG"
         }
       ]
     },
