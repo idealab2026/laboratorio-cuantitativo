@@ -4,6 +4,10 @@ Versión estructural 2026-12-15.1. Valoración 9.4.5 vigente. Contrato de archiv
 
 ## Portada ejecutiva e identidad de publicación
 
+**Control de presentación G05.04 · 16/12/2026.** Toda nueva edición completa se compone con la plantilla de HIMS, la misma base de estilo, el lector común y las funciones de portada e identidad de scripts/thesis_identity.py. Se adaptan los datos, el sector, las notas de lectura y la conclusión a cada empresa. La portada impresa enlaza 6.6, 9.1, 9.5, 9.10.1 y 11.4. Las tablas auxiliares deben alinear cada dato con su encabezado en los tres formatos. La coincidencia entre web y PDF por sí sola resulta insuficiente para autorizar el pase.
+
+En 9.5 conservar las columnas del catálogo. Si el método acordado parte de otro indicador, exponerlo y calcular el EV / FCF equivalente a partir del mismo valor de empresa. Precisar qué flujo se utiliza, evitar la circularidad y señalar si un denominador no permite la equivalencia. Conciliar ambos métodos hasta el valor por acción con sus derechos y residual. Una comparación externa se presenta por separado.
+
 Toda tesis que se cree o revise comienza en PDF con una página ejecutiva numerada. La portada precede al capítulo 1 y queda fuera de los 99 epígrafes. Su diseño combina la marca institucional, azul marino y dorado, una jerarquía clara de cifras y suficiente espacio en blanco. La versión web mantiene sus accesos directos y su índice.
 
 - **Identificación.** Incluir compañía, ticker, mercado, sector, divisa, fecha de edición, referencia con su fecha y horizonte.

@@ -160,6 +160,21 @@ def executive_cover(root, ticker):
         if row[5] != "Condicional" or not row[0] > 0:
             raise ValueError("Review inactive case before printing "+key)
         rows.append((name, row[0], row[2], key))
+    detail = f"""      <div class="mf-caption">El plan de la directiva exige ambas metas de 2030. <a href="#sub-9-10-1">Éxito extraordinario · 9.10.1</a> · {_num(company["extraordinaryTarget"])} USD · {_num(company["extraordinaryCagr"])} %.</div>
+      <div class="mf-focus">
+        <div><strong>La clave del margen</strong>La Base mantiene los {_num(base["sales"],0)} MUSD de ingresos previstos para 2030. El margen bruto del {_num(100*base["gross"])} % deja el EBITDA ajustado en {_num(base["adjusted"],0)} MUSD, frente a los {_num(plan["adjusted"],0)} MUSD del plan.</div>
+        <div><strong>Qué vigilar</strong>El coste por abonado y el acceso a capital. La Base exige captar {_num(base["raised"],1)} MUSD mediante {_num(base["shares"])} millones de acciones nuevas. Sin financiación suficiente, se suspende la valoración.</div>
+      </div>"""
+    return institutional_cover(root, ticker, dict(company, baseTarget=price, baseCagr=rate,
+                               priceFor15=entry), profile, rows, detail)
+
+
+def institutional_cover(root, ticker, company, profile, rows, detail):
+    """One layout for all reviewed issuers. Only the data and two short notes vary."""
+    price, rate, entry, ref = (company[k] for k in ("baseTarget","baseCagr","priceFor15","referencePrice"))
+    if (len(rows) != 4 or not math.isclose(rows[1][1], price, abs_tol=.005)
+            or not math.isclose(rows[1][2]*100, rate, abs_tol=.005)):
+        raise ValueError("Unreconciled scenario plot")
     target = _date(company["targetDate"])
     currency = escape(company["currency"])
     logo = (root/"logo.svg").read_text(encoding="utf-8").replace('id="title"', 'id="imprint-title"').replace('aria-labelledby="title"', 'aria-labelledby="imprint-title"')
@@ -171,7 +186,7 @@ def executive_cover(root, ticker):
         <div class="mf-orbits" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
         <div class="mf-small">{escape(company["market"])} &nbsp; / &nbsp; {ticker} &nbsp; · &nbsp; {escape(profile["sector"])}</div>
         <div class="mf-title">{name}</div>
-        <div class="mf-baseline">Referencia del {_date(report["as_of"])} &nbsp; <b>{_num(ref)} {currency}</b>
+        <div class="mf-baseline">Referencia del {_date(company["referenceDate"])} &nbsp; <b>{_num(ref)} {currency}</b>
          <span>Horizonte &nbsp; <b>{target}</b></span></div>
       </div>
       <div class="mf-metrics">
@@ -182,11 +197,7 @@ def executive_cover(root, ticker):
       <div class="mf-view"><strong>{escape(profile["decision"])}</strong><div>{escape(profile["summary"])}</div></div>
       <div class="mf-case"><div class="mf-heading">Escenarios de valoración</div><div class="mf-unit">Salida al {target}</div></div>
       <div class="mf-plot">{_scenario_plot(rows,ref)}</div>
-      <div class="mf-caption">El plan de la directiva exige ambas metas de 2030. <a href="#sub-9-10-1">Éxito extraordinario · 9.10.1</a> · {_num(company["extraordinaryTarget"])} USD · {_num(company["extraordinaryCagr"])} %.</div>
-      <div class="mf-focus">
-        <div><strong>La clave del margen</strong>La Base mantiene los {_num(base["sales"],0)} MUSD de ingresos previstos para 2030. El margen bruto del {_num(100*base["gross"])} % deja el EBITDA ajustado en {_num(base["adjusted"],0)} MUSD, frente a los {_num(plan["adjusted"],0)} MUSD del plan.</div>
-        <div><strong>Qué vigilar</strong>El coste por abonado y el acceso a capital. La Base exige captar {_num(base["raised"],1)} MUSD mediante {_num(base["shares"])} millones de acciones nuevas. Sin financiación suficiente, se suspende la valoración.</div>
-      </div>
+{detail}
       <div class="mf-index"><strong>En esta tesis</strong>{links}</div>
     </div>"""
 
@@ -245,6 +256,13 @@ def apply_thesis_identity(root, ticker, markup, printing):
     marker = '<header class="review-cover">'
     if markup.count(marker) != 1:
         raise ValueError("Missing or repeated executive anchor")
+    cover = executive_cover(root, ticker) if printing else ""
+    return sign_figures(markup).replace(marker, identity_layer(root, ticker, cover)+marker, 1)
+
+
+def identity_layer(root, ticker, cover=""):
+    """Identical folios, watermarks and masthead for every certified report."""
+    printing = bool(cover)
     stamps = f"<span>{HANDLE}</span>" * 4
     signature = f'<div class="midas-page-signature" aria-hidden="true">{stamps}</div>'
     logo = (root/"logo.svg").read_text(encoding="utf-8").replace(
@@ -252,5 +270,4 @@ def apply_thesis_identity(root, ticker, markup, printing):
     uri = "data:image/svg+xml;base64," + base64.b64encode(logo.encode()).decode("ascii")
     css = IDENTITY_STYLE.replace("$account", HANDLE).replace("$symbol", ticker).replace("$logo", uri)
     style = "<style>" + css + (COVER_STYLE if printing else "") + "</style>"
-    cover = executive_cover(root, ticker) if printing else ""
-    return sign_figures(markup).replace(marker, style+signature+cover+marker, 1)
+    return style + signature + cover

@@ -85,7 +85,7 @@ function prose(root,standalone){
 // contain their own six company-specific PESTEL sections in the article.
 export function prepareThesisLayout(root,standalone=false){
  if(!root || root.classList.contains("mr-ready"))return;
- if(standalone)readingNotes(root);
+ if(standalone && !root.hasAttribute("data-issuer-notes"))readingNotes(root);
  prose(root,standalone);
  root.classList.add("mr-ready");
 }

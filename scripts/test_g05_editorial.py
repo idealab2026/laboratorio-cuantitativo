@@ -1,0 +1,67 @@
+"""Regression cases for the publication boundary, including the old MSFT defects."""
+import copy
+import unittest
+from g05_editorial import (ROOT, check_web, check_columns, registered, read, check_evidence,
+                          CONTRACT, LEGACY_HTML)
+
+EDITION = ROOT / "research/msft/2026-12-15"
+
+
+class Gate(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.page = (EDITION/"index.html").read_text()
+        cls.seal = read(EDITION/"revision.json")
+        cls.doc = read(EDITION/"entrega.json")
+
+    def change(self, find, replace):
+        self.assertTrue(find in self.page, find)
+        with self.assertRaises(ValueError):
+            check_web("MSFT",self.page.replace(find,replace,1))
+
+    def test_receipt(self):
+        self.assertEqual(self.seal["editorial"]["contract"], CONTRACT)
+        check_evidence("MSFT",self.page,self.seal,self.doc["record"],self.doc["downloads"]["pdf"],ROOT)
+
+    def test_other_template_and_other_reader(self):
+        self.change('/* MIDAS editorial review', '/* Separate design')
+        self.change('src/thesis-reader.css?v=', 'src/custom.css?v=')
+        self.change('src/thesis-reader.mjs?v=', 'src/custom.mjs?v=')
+
+    def test_column_geometry(self):
+        check_columns([(36.8,289.2),(306.2,558.7)])
+        for lines in ([(36.8,558.7)],[(36.8,289.2)],[(36.8,289.2),(298,558)]):
+            with self.assertRaises(ValueError):
+                check_columns(lines)
+
+    def test_wrong_95_columns_same_number(self):
+        for key, actual, wrong in (("official_exit", "EV / FCF", "EV / EBIT"),
+                                   ("price_reconciliation", "Contraste", "Precio")):
+            prefix, marker, body = self.page.partition('data-mc-key="table:' + key + '"')
+            self.assertIn(">"+actual+"</th>",body.split("</thead>",1)[0])
+            invalid = prefix + marker + body.replace(">"+actual+"</th>", ">"+wrong+"</th>",1)
+            with self.assertRaisesRegex(ValueError, "columnas reales de 9.5"):
+                check_web("MSFT",invalid)
+
+    def test_missing_cover_or_bad_anchor(self):
+        self.change('class="midas-front"', 'class="solo-titulo"')
+        self.change('href="#sub-11-4"', 'href="#sub-9-5"')
+        self.change('<span>@IdeaLabES</span>', '<span></span>')
+
+    def test_folio_and_private_proof_binding(self):
+        for key in ["verified_folios","two_column_chapters","page_marks","independent_review","receipt","record"]:
+            seal = copy.deepcopy(self.seal)
+            seal["editorial"][key] = 0
+            with self.subTest(key=key),self.assertRaises(ValueError):
+                check_evidence("MSFT",self.page,seal,self.doc["record"],self.doc["downloads"]["pdf"],ROOT)
+
+    def test_no_silent_promotion(self):
+        # Neither a new company nor a new page under a previous symbol is exempt.
+        for ticker, data in [("NUEVA",{}),("ADBE",{}),("META",{"version":"nueva"})]:
+            with self.assertRaises(ValueError):
+                registered({ticker:data},{ticker:"changed"},{})
+        with self.assertRaises(ValueError):
+            registered({"NUEVA":{}},{},{})
+        with self.assertRaises(ValueError):
+            registered({},{"NUEVA":"orphan"},{})
+        registered({"PLTR":{}},{"PLTR":LEGACY_HTML["PLTR"]},{})

@@ -72,3 +72,7 @@ En toda tesis nueva o revisada, abrir el PDF con una portada ejecutiva de una p�
 ## Contrato de estructura · 2026-12-15.1
 
 Aplicar la jerarquía y el orden intercalado de `THESIS_FRAMEWORK.plan`, incluidas sus subdivisiones completas de 9.4 y 9.10. Mantener el número, ubicación y función de cada tabla, serie, cálculo y herramienta visual. Adaptar los datos, variables, periodos y moneda al emisor. El mapa de pasos y los documentos se sincronizan con `node scripts/sync_thesis_framework.mjs --write`. Para G05 comprobar el inventario real de web y PDF en ambos sentidos, los destinos del archivo final y la trazabilidad numérica con `scripts/thesis_contract.py`. Toda desviación sin autorización bloquea el dictamen. Preservar el expediente anterior. Ninguna de las demás compañías hereda la revisión estructural de HIMS.
+
+## G05.04 · Plantilla común de publicación
+
+En las nuevas ediciones completas, incluidas las revisiones, usa la plantilla de HIMS, su lector y las funciones institucionales de portada e identidad. Ejecuta el control privado sobre el PDF final y registra la adenda independiente conforme a THESIS_RESEARCH_PROTOCOL. Comprueba otra vez todas las tesis nuevas o revisadas tras el último instalador y antes de subir el paquete. Conserva las versiones históricas y sus dictámenes. Una coincidencia de cifras o del número de tablas no permite dar por válida la presentación.
