@@ -337,6 +337,10 @@ jobs:
           mv dist/reports/*.pdf "$RUNNER_TEMP/thesis-proofs/"
           test -z "$(find dist -type f \( -iname '*.pdf' -o -iname '*.xls*' \) -print -quit)"
           test -s dist/reports/HIMS/index.html
+      - name: G05.04 · enforce the common reader on every new or revised thesis
+        run: |
+          python3 -m pip install --disable-pip-version-check "playwright==1.56.0"
+          python3 -B scripts/g05_editorial.py --dist dist
       - uses: actions/upload-artifact@v4
         with:
           name: audited-site

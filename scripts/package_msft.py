@@ -14,7 +14,7 @@ from thesis_contract import Tree, digest, positions, verify_equations
 
 ROOT = Path(__file__).resolve().parents[1]
 EDITION = ROOT / "research/msft/2026-12-15"
-RECEIPT = "6d0b005e6afe61787338fd08f062722a0d8a6a99a7c802eb324dedb3818cf5ad"
+RECEIPT = "1c811e0cbd14892b1b24e98887496899f5309b6045d37a343d0dc7ff9df60c8f"
 PUBLIC = ("index.html", "modelo.py", "mercado.py", "estres.py", "hipotesis.json", "observado.json")
 
 
@@ -65,7 +65,7 @@ def verify():
     web = EDITION / "index.html"
     check(sha(web) == seal["web"] == report["html_sha256"], "lector")
     check(seal["extraction"]["web"] == seal["web"] and seal["extraction"]["pdf"] == seal["pdf"]
-          and seal["extraction"]["pages"] == 105 and seal["extraction"]["positions"] == 389
+          and seal["extraction"]["pages"] == 131 and seal["extraction"]["positions"] == 389
           and re.fullmatch("[a-f0-9]{64}", seal["extraction"]["sha256"]), "cotejo del informe")
     destinations = {"https://drive.google.com/file/d/" + links["pdf"]["id"] + "/view",
                     "https://docs.google.com/spreadsheets/d/" + links["sheets"]["id"] + "/edit#gid=946310"}
@@ -109,6 +109,38 @@ def verify():
         compare(price, result["p"], key)
         compare(record[key+"Cagr"], 100*((price/record["referencePrice"])**(1/years)-1), key)
     compare(record["priceFor15"], record["baseTarget"]/1.15**years)
+    from g05_editorial import check_evidence
+    check_evidence("MSFT",web.read_text(),seal,record,links["pdf"],ROOT)
+    tables = {t.attrs.get("data-mc-key"): t for t in tree.all("table")}
+    def cells(key):
+        table = tables["table:" + key]
+        return [[td.text for td in tr.all("td")] for group in table.all("tbody") for tr in group.all("tr")]
+    def number(txt):
+        return float(txt.replace(".", "").replace(",", ".").replace("−","-").strip("×% "))
+    rows = cells("official_exit")
+    check(len(rows)==4, "escenarios de 9.5")
+    for row, scenario in zip(rows,model["out"]):
+        check(row[0]==scenario["name"] and row[-1]=="Cubierto", "caso y financiación")
+        values = [scenario["ev"]/scenario["norm"], scenario["p"], 100*scenario["cagr"],
+                  100*scenario["five"],scenario["entry"]]
+        for i, value in enumerate(values,1):
+            check(abs(number(row[i])-value) <= (.00000051 if i==1 else .00501), "9.5 · "+row[0])
+    central = model["out"][1]
+    cash, shares = central["netCash"], central["shares"]
+    dcfev = central["dcf"] * shares - cash
+    bridge = {row[0]:row[2:4] for row in cells("price_reconciliation")}
+    for label, expected in {
+        "FCF normalizado": [central["norm"]]*2,
+        "EV / FCF normalizado": [dcfev/central["norm"],central["ev"]/central["norm"]],
+        "Valor de empresa": [dcfev,central["ev"]],
+        "Caja neta excedente": [cash]*2,
+        "Capital ordinario": [dcfev+cash,central["ev"]+cash],
+        "Acciones diluidas": [shares]*2,
+        "Precio de salida": [central["dcf"],central["p"]],
+        "Diferencia de precio": [0,(central["ev"]-dcfev)/shares],
+        "Residual de conciliación": [0,0]
+    }.items():
+        check(all(abs(number(x)-y)<=.00501 for x,y in zip(bridge[label],expected)), "conciliación · "+label)
     report["publication_gate"] = "approved"
     return snapshot, seal["web"]
 

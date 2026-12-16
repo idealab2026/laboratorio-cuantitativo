@@ -566,3 +566,15 @@ Contrato de `plan_review`. En `eligible` indicar si el historial permite partir 
 ### Ficha de conclusión de 9.4
 
 Al terminar las cuatro primeras unidades de lectura, consignar: intervalo y fuente; crecimiento de ventas, unidad operativa y precio; compresión de múltiplos y efecto de títulos; calidad de caja; histórico válido, referencia y EV/ventas implícito a salida con puente comparable; evidencia favorable y adversa; conclusión condicionada; efecto en G03 y prueba que reabre la elección. La plantilla web muestra todos los epígrafes pendientes sin datos simulados. Las siete unidades se detallan en el estándar editorial; el PDF conserva las versiones aprobadas hasta una entrega nueva.
+
+## Adenda obligatoria de G05.04 para ediciones completas
+
+| Prueba | Evidencia y resultado |
+|---|---|
+| Archivos de la edición | Empresa, fecha, huellas de web, PDF, ficha, CSS y lector, versión de plantilla |
+| Portada | Una página A4, cinco destinos contrastados con el índice, misma referencia, decisión, objetivos y fechas |
+| Geometría | Dos columnas justificadas en los trece capítulos, medianil de 6 mm y una columna en móvil |
+| Identidad | Cabecera, cuatro marcas y folio con total en todas las páginas, firma en cada panel |
+| Tablas y fórmulas | Encabezados y filas alineados, magnitudes legibles, ecuaciones con fuente LaTeX y lectura manual de casos densos |
+| Valoración | Tablas oficiales de 9.5, definición del flujo, conciliación por acción, reserva explicada y hoja de cálculo |
+| Revisión y entrega | Dictamen independiente, reservas, huella de lectura, ruta de registro, comprobación del paquete y de producción |

@@ -1,7 +1,7 @@
 import {MARKET_94_OUTLINE} from "./thesis-reader.mjs?v=5acc306e6d91";
 import {renderThesisLatex} from "./thesis-latex.mjs?v=8409af78cfed";
 import {LIVE_REFRESH_MS, readLiveAttempts, readOperationalClock, buildIndividualTimelineRows, renderLiveSession, sessionToday} from "./live-session.mjs?v=9bf7b3f4ba4e";
-import {reviseRecord94,fitTechnicalProse,renderThesisReport,verifyFullReports,verifyProvisionalReports,THESIS_FRAMEWORK,renderThesisFramework,mountThesisMethod,renderThesisDownloads,updateValuationSearch,valuationExample,renderValuationReadout} from "./thesis-report.mjs?v=3181a7589b60";
+import {reviseRecord94,fitTechnicalProse,renderThesisReport,verifyFullReports,verifyProvisionalReports,THESIS_FRAMEWORK,renderThesisFramework,mountThesisMethod,renderThesisDownloads,updateValuationSearch,valuationExample,renderValuationReadout} from "./thesis-report.mjs?v=4e7293526b44";
 import {verifyFinancialSankeys} from "./financial-sankey.mjs?v=8703c77268d8";
 import {verifyOriginalPaper} from "./original-paper.mjs?v=09d1682e1f33";
 import {algorithmIntroduction,algorithmTheory,paperLeaderboard,economicRecordFor} from "./algorithm-detail.mjs?v=bd00226de8e0";
@@ -3323,7 +3323,7 @@ const METHOD_OTHER_GATES=[
       [
         "G05.04",
         "Edición, identidad y legibilidad",
-        "Revisar portada, identidad institucional, tablas, fórmulas, escalas, cortes, advertencias, enlaces y lectura completa de web y PDF."
+        "Bloquear toda tesis nueva o revisada que se aparte de la plantilla de HIMS. Comprobar la portada de una página, sus cinco accesos, el índice, las dos columnas justificadas en los trece capítulos, el medianil de 6 mm en A4, las cabeceras, las marcas y la paginación. Verificar tablas y fórmulas, gráficos, escalas, advertencias y fuentes. Probar escritorio, móvil e impresión. Vincular el dictamen independiente a los archivos exactos y comprobar de nuevo el paquete final."
       ],
       [
         "G05.05",
