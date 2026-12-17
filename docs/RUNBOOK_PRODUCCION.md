@@ -39,6 +39,26 @@ El Mac aporta la ejecución, pero Actions sigue coordinando los jobs. Esta
 opción no sustituye el servicio de GitHub cuando este falla antes de crear o
 entregar un job. Tampoco crea un plan previo a una apertura que ya pasó.
 
+## Vigilancia de precios durante la sesión
+
+Tras publicar la apertura, el reloj compartido intenta leer el último cierre
+de un minuto disponible en cada minuto de la sesión XNYS. Conserva los límites
+de antigüedad y las ventanas de cada motor. Si una consulta se retrasa, pasa
+al minuto actual. Los mínimos y máximos del día no acreditan una operación.
+
+En las sesiones largas, el primer trabajo cede la vigilancia al segundo dentro
+del mismo flujo y grupo de exclusión. El relevo lee los diarios publicados
+y exige la misma huella del plan. En un cierre anticipado o un arranque tardío
+puede bastar un trabajo. Los últimos cinco minutos mantienen los controles
+de salida semanal y diaria. Un reinicio o un relevo lento puede dejar huecos.
+
+Cada modificación de una cartera se publica de inmediato y se coteja con
+`origin/main`. Si solo hay observaciones, se agrupan durante unos cinco minutos.
+En cada versión de `data/operational-clock.json`, `watch_checks` recoge las
+horas del lote, la cobertura y los símbolos sin precio. Si el proveedor limita
+las consultas, el reloj espera dos, cuatro y hasta ocho minutos entre intentos.
+Comprobar el último control efectivo y los recibos de cada cartera.
+
 ## Respaldo del arranque desde el Mac
 
 `scripts/clock_wakeup.py --state ruta_local/estado.json` permite que un LaunchAgent
@@ -51,7 +71,7 @@ de abrir. Si falta el lock de la sesión y la salud de la fuente previa está
 verificada, despierta `preopen-clock-backup.yml` de main, que vuelve a validar los
 datos y despacha el operador existente. Con un lock válido, puede despertar ese
 operador durante la preparación, cada quince minutos durante la sesión y una vez
-entre 65 y 10 minutos antes del cierre para armar su observador de precierre.
+entre 65 y 10 minutos antes del cierre si el reloj no está activo.
 
 Después de los 90 minutos de margen exigidos tras el cierre, puede despachar la
 captura común con sus consumidores si falta la salud publicada de esa sesión.
