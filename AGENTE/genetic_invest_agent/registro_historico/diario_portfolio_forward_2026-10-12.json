@@ -531,8 +531,22 @@
     }
   ],
   "pending": {
-    "buys": {},
-    "sells": []
+    "buys": {
+      "AKAM": {
+        "weight": 0.15,
+        "stop_pct": 0.059820319933609846,
+        "target_pct": 0.19176872968243175
+      },
+      "SBAC": {
+        "weight": 0.15,
+        "stop_pct": 0.059820319933609846,
+        "target_pct": 0.19176872968243175
+      }
+    },
+    "sells": [
+      "GM",
+      "MAS"
+    ]
   },
   "positions": {
     "DE": {
@@ -642,6 +656,16 @@
       },
       "recorded_at_utc": "2026-12-12T11:49:13+00:00",
       "target_session": "2026-12-14"
+    },
+    "2026-12-16": {
+      "kind": "future_signal_after_recovered_mark",
+      "target_session": "2026-12-17",
+      "recorded_at_utc": "2026-12-17T00:16:04+00:00",
+      "quote_identity": {
+        "session": "2026-12-16",
+        "snapshot_sha256": "9dfd4b3da63d4b1e21f99406a7ecb2be4dc7655a1e328a255410717051e171b2",
+        "effective_sha256": "e33017311084e3c60ed4338d488109455a08cdae1a5faa8100b1b2ec6bdc9ef6"
+      }
     }
   },
   "schema_version": 1,
