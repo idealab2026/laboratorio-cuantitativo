@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-16T23:25:23.220389+00:00",
+  "generated_at_utc": "2026-12-17T00:16:08.672550+00:00",
   "principle": "Comparar rentabilidad acumulada y riesgo observado; no ordenar carteras con distintas fechas de inicio o supuestos de ejecución.",
   "counts": {
     "paper_with_diary": 18,
@@ -7773,16 +7773,18 @@
         }
       ],
       "note": "Diario y ejecución propios; observar por separado hasta reconciliar horarios y contabilidad.",
-      "activity_state": "active",
-      "activity_label": "4 posiciones abiertas · Inactividad sin operaciones: 2026-10-29, 2026-10-30, 2026-11-02, 2026-11-03, 2026-12-01, 2026-12-02, 2026-12-09, 2026-12-10, 2026-12-14, 2026-12-15 · Reanudación desde apertura: 2026-12-17",
+      "activity_state": "active_pending",
+      "activity_label": "4 posiciones · 4 órdenes para próxima apertura · Inactividad sin operaciones: 2026-10-29, 2026-10-30, 2026-11-02, 2026-11-03, 2026-12-01, 2026-12-02, 2026-12-09, 2026-12-10, 2026-12-14, 2026-12-15 · Reanudación desde apertura: 2026-12-17",
       "activity_tickers": [
         "DE",
         "GM",
         "MAS",
-        "SHW"
+        "SHW",
+        "AKAM",
+        "SBAC"
       ],
       "open_positions_count": 4,
-      "pending_orders_count": 0,
+      "pending_orders_count": 4,
       "inactive_sessions": [
         "2026-10-29",
         "2026-10-30",
@@ -9199,7 +9201,7 @@
       "label": "Prospectivo activo",
       "active": true,
       "source_path": "AGENTE/genetic_invest_agent/registro_historico/diario_portfolio_forward_2026-10-12.json",
-      "source_sha256": "f1b3f4f73af2f76c32b94934fe763038e8849fc3ac259707d335ddf327f2b997",
+      "source_sha256": "ca94d6f27e10a61a8c863b5a41aa00061e2bb360d8e6d222bfe7cf7b92f01fe0",
       "first_session": "2026-10-12",
       "last_session": "2026-12-16",
       "initial_capital": 100000.0,
