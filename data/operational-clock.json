@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-17T14:57:15.579323Z",
+  "checked_at_utc": "2026-12-17T15:02:15.742303Z",
   "gs_lanes": {
     "GS-01": {
       "fills": 11,
@@ -733,65 +733,50 @@
   "watch_checks": [
     {
       "backoff_minutes": 0,
-      "checked_at_utc": "2026-12-17T14:52:15.620452Z",
-      "gap_seconds": 59.999979,
-      "missing": [
-        "LW",
-        "MKTX"
-      ],
-      "observed": 43,
-      "requested": 45,
-      "started_at_utc": "2026-12-17T14:52:10.000118Z"
-    },
-    {
-      "backoff_minutes": 0,
-      "checked_at_utc": "2026-12-17T14:53:15.759851Z",
-      "gap_seconds": 60.000019,
-      "missing": [
-        "LW",
-        "MKTX"
-      ],
-      "observed": 43,
-      "requested": 45,
-      "started_at_utc": "2026-12-17T14:53:10.000137Z"
-    },
-    {
-      "backoff_minutes": 0,
-      "checked_at_utc": "2026-12-17T14:54:16.295324Z",
-      "gap_seconds": 59.999974,
+      "checked_at_utc": "2026-12-17T14:58:15.373071Z",
+      "gap_seconds": 60.000021,
       "missing": [],
       "observed": 45,
       "requested": 45,
-      "started_at_utc": "2026-12-17T14:54:10.000111Z"
+      "started_at_utc": "2026-12-17T14:58:10.000134Z"
     },
     {
       "backoff_minutes": 0,
-      "checked_at_utc": "2026-12-17T14:55:15.363135Z",
-      "gap_seconds": 60.000003,
+      "checked_at_utc": "2026-12-17T14:59:15.146249Z",
+      "gap_seconds": 59.999983,
+      "missing": [],
+      "observed": 45,
+      "requested": 45,
+      "started_at_utc": "2026-12-17T14:59:10.000117Z"
+    },
+    {
+      "backoff_minutes": 0,
+      "checked_at_utc": "2026-12-17T15:00:16.234774Z",
+      "gap_seconds": 60.000011,
+      "missing": [],
+      "observed": 45,
+      "requested": 45,
+      "started_at_utc": "2026-12-17T15:00:10.000128Z"
+    },
+    {
+      "backoff_minutes": 0,
+      "checked_at_utc": "2026-12-17T15:01:15.765095Z",
+      "gap_seconds": 60.0,
       "missing": [
-        "LH"
+        "MKTX"
       ],
       "observed": 44,
       "requested": 45,
-      "started_at_utc": "2026-12-17T14:55:10.000114Z"
+      "started_at_utc": "2026-12-17T15:01:10.000128Z"
     },
     {
       "backoff_minutes": 0,
-      "checked_at_utc": "2026-12-17T14:56:15.596068Z",
-      "gap_seconds": 60.000001,
+      "checked_at_utc": "2026-12-17T15:02:15.742303Z",
+      "gap_seconds": 60.0,
       "missing": [],
       "observed": 45,
       "requested": 45,
-      "started_at_utc": "2026-12-17T14:56:10.000115Z"
-    },
-    {
-      "backoff_minutes": 0,
-      "checked_at_utc": "2026-12-17T14:57:15.579323Z",
-      "gap_seconds": 59.999998,
-      "missing": [],
-      "observed": 45,
-      "requested": 45,
-      "started_at_utc": "2026-12-17T14:57:10.000113Z"
+      "started_at_utc": "2026-12-17T15:02:10.000128Z"
     }
   ]
 }
