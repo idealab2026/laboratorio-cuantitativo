@@ -1,5 +1,5 @@
 {
-  "cash": 55317.3910705046,
+  "cash": 55827.2473193677,
   "equity_history": {
     "2026-10-12": 100000.0,
     "2026-10-13": 99740.79683014771,
@@ -163,9 +163,9 @@
     "2026-12-16": {
       "kind": "observed_forward_mark_no_new_signals",
       "quote_identity": {
+        "effective_sha256": "e33017311084e3c60ed4338d488109455a08cdae1a5faa8100b1b2ec6bdc9ef6",
         "session": "2026-12-16",
-        "snapshot_sha256": "9dfd4b3da63d4b1e21f99406a7ecb2be4dc7655a1e328a255410717051e171b2",
-        "effective_sha256": "e33017311084e3c60ed4338d488109455a08cdae1a5faa8100b1b2ec6bdc9ef6"
+        "snapshot_sha256": "9dfd4b3da63d4b1e21f99406a7ecb2be4dc7655a1e328a255410717051e171b2"
       },
       "recorded_at_utc": "2026-12-16T23:25:20+00:00",
       "trades_executed": 1
@@ -294,6 +294,21 @@
       "session": "2026-12-16",
       "source_commit": "128442bf9e7bdc3e20aed9fa705684294be64108",
       "ticker": "ROL"
+    },
+    "IL-044:2026-12-17:open:all:genetic_forward_v1": {
+      "fill_tickers": [
+        "AKAM",
+        "GM",
+        "MAS",
+        "SBAC"
+      ],
+      "fills_count": 4,
+      "lock_sha256": "cba14679b2265c60b3ae3618d079500a66d24493a7aa96bb6be95322083a1df7",
+      "mode": "open",
+      "quotes_sha256": "fd30e94b15220eecdd3a67e6c29207dea59776c24612ebcf9d03b594f658d910",
+      "recorded_at_utc": "2026-12-17T14:34:19.182310Z",
+      "session": "2026-12-17",
+      "source_commit": "8ea003669046ce35f7ec93d429557919a8569366"
     }
   },
   "inactive_sessions": [
@@ -312,10 +327,10 @@
   "last_session": "2026-12-16",
   "model": "next_open_raw_ohlc_v1",
   "outage_control": {
-    "previous_last_session": "2026-12-15",
-    "registered_at_utc": "2026-12-16T23:25:20+00:00",
     "first_trading_session": "2026-12-17",
-    "policy": "retain_holdings_no_outage_fills_resume_at_future_open"
+    "policy": "retain_holdings_no_outage_fills_resume_at_future_open",
+    "previous_last_session": "2026-12-15",
+    "registered_at_utc": "2026-12-16T23:25:20+00:00"
   },
   "outage_events": [
     {
@@ -519,36 +534,29 @@
     },
     {
       "date": "2026-12-16",
-      "type": "unexecuted_intraday_level",
+      "reason": "daily_extreme_not_a_causal_fill",
       "ticker": "DE",
-      "reason": "daily_extreme_not_a_causal_fill"
+      "type": "unexecuted_intraday_level"
     },
     {
       "date": "2026-12-16",
-      "type": "valuation_recovered_no_new_signals",
+      "preserved_observed_fills": 1,
       "recorded_at_utc": "2026-12-16T23:25:20+00:00",
-      "preserved_observed_fills": 1
+      "type": "valuation_recovered_no_new_signals"
     }
   ],
   "pending": {
-    "buys": {
-      "AKAM": {
-        "weight": 0.15,
-        "stop_pct": 0.059820319933609846,
-        "target_pct": 0.19176872968243175
-      },
-      "SBAC": {
-        "weight": 0.15,
-        "stop_pct": 0.059820319933609846,
-        "target_pct": 0.19176872968243175
-      }
-    },
-    "sells": [
-      "GM",
-      "MAS"
-    ]
+    "buys": {},
+    "sells": []
   },
   "positions": {
+    "AKAM": {
+      "entry": 111.42568774795532,
+      "entry_date": "2026-12-17",
+      "shares": 135.565234,
+      "sl": 104.76016745805013,
+      "tp": 132.793650341372
+    },
     "DE": {
       "entry": 653.0563454589843,
       "entry_date": "2026-12-08",
@@ -556,18 +564,12 @@
       "sl": 602.8411848578444,
       "tp": 754.5818825767338
     },
-    "GM": {
-      "entry": 84.12204183197021,
-      "entry_date": "2026-12-08",
-      "shares": 189.079417,
-      "sl": 77.65368443821528,
-      "tp": 97.19983449077988
-    },
-    "MAS": {
-      "entry": 75.20758316802979,
-      "shares": 198.105208,
-      "sl": 71.16860637162416,
-      "tp": 89.4306559515078
+    "SBAC": {
+      "entry": 184.15703494262695,
+      "entry_date": "2026-12-17",
+      "shares": 82.02483,
+      "sl": 173.14070219433404,
+      "tp": 219.4725955956577
     },
     "SHW": {
       "entry": 315.8078188934326,
@@ -644,6 +646,12 @@
       "MAS": 198.105208,
       "ROL": 409.672133,
       "SHW": 0.058721
+    },
+    "2026-12-17": {
+      "DE": 24.355856,
+      "GM": 189.079417,
+      "MAS": 198.105208,
+      "SHW": 0.058721
     }
   },
   "recovered_signal_receipts": {
@@ -659,13 +667,13 @@
     },
     "2026-12-16": {
       "kind": "future_signal_after_recovered_mark",
-      "target_session": "2026-12-17",
-      "recorded_at_utc": "2026-12-17T00:16:04+00:00",
       "quote_identity": {
+        "effective_sha256": "e33017311084e3c60ed4338d488109455a08cdae1a5faa8100b1b2ec6bdc9ef6",
         "session": "2026-12-16",
-        "snapshot_sha256": "9dfd4b3da63d4b1e21f99406a7ecb2be4dc7655a1e328a255410717051e171b2",
-        "effective_sha256": "e33017311084e3c60ed4338d488109455a08cdae1a5faa8100b1b2ec6bdc9ef6"
-      }
+        "snapshot_sha256": "9dfd4b3da63d4b1e21f99406a7ecb2be4dc7655a1e328a255410717051e171b2"
+      },
+      "recorded_at_utc": "2026-12-17T00:16:04+00:00",
+      "target_session": "2026-12-17"
     }
   },
   "schema_version": 1,
@@ -1101,6 +1109,66 @@
       "side": "SELL",
       "source_commit": "128442bf9e7bdc3e20aed9fa705684294be64108",
       "ticker": "ROL"
+    },
+    {
+      "execution": "forward_observed_paper",
+      "fee": 15.56101410409882,
+      "fill": 82.29882633972169,
+      "idempotency_key": "IL-044:2026-12-17:open:all:genetic_forward_v1:GM",
+      "lock_sha256": "cba14679b2265c60b3ae3618d079500a66d24493a7aa96bb6be95322083a1df7",
+      "observed_at_utc": "2026-12-17T14:34:09.398218Z",
+      "quote_at_utc": "2026-12-17T14:34:00Z",
+      "reason": "SIGNAL_NEXT_OPEN",
+      "session": "2026-12-17",
+      "shares": 189.079417,
+      "side": "SELL",
+      "source_commit": "8ea003669046ce35f7ec93d429557919a8569366",
+      "ticker": "GM"
+    },
+    {
+      "execution": "forward_observed_paper",
+      "fee": 15.22073370913067,
+      "fill": 76.83156774520874,
+      "idempotency_key": "IL-044:2026-12-17:open:all:genetic_forward_v1:MAS",
+      "lock_sha256": "cba14679b2265c60b3ae3618d079500a66d24493a7aa96bb6be95322083a1df7",
+      "observed_at_utc": "2026-12-17T14:34:12.387054Z",
+      "quote_at_utc": "2026-12-17T14:34:00Z",
+      "reason": "SIGNAL_NEXT_OPEN",
+      "session": "2026-12-17",
+      "shares": 198.105208,
+      "side": "SELL",
+      "source_commit": "8ea003669046ce35f7ec93d429557919a8569366",
+      "ticker": "MAS"
+    },
+    {
+      "execution": "forward_observed_paper",
+      "fee": 15.105449433162498,
+      "fill": 111.42568774795532,
+      "idempotency_key": "IL-044:2026-12-17:open:all:genetic_forward_v1:AKAM",
+      "lock_sha256": "cba14679b2265c60b3ae3618d079500a66d24493a7aa96bb6be95322083a1df7",
+      "observed_at_utc": "2026-12-17T14:34:01.937437Z",
+      "quote_at_utc": "2026-12-17T14:34:00Z",
+      "reason": "SIGNAL_NEXT_OPEN",
+      "session": "2026-12-17",
+      "shares": 135.565234,
+      "side": "BUY",
+      "source_commit": "8ea003669046ce35f7ec93d429557919a8569366",
+      "ticker": "AKAM"
+    },
+    {
+      "execution": "forward_observed_paper",
+      "fee": 15.105449484473034,
+      "fill": 184.15703494262695,
+      "idempotency_key": "IL-044:2026-12-17:open:all:genetic_forward_v1:SBAC",
+      "lock_sha256": "cba14679b2265c60b3ae3618d079500a66d24493a7aa96bb6be95322083a1df7",
+      "observed_at_utc": "2026-12-17T14:34:16.186006Z",
+      "quote_at_utc": "2026-12-17T14:32:00Z",
+      "reason": "SIGNAL_NEXT_OPEN",
+      "session": "2026-12-17",
+      "shares": 82.02483,
+      "side": "BUY",
+      "source_commit": "8ea003669046ce35f7ec93d429557919a8569366",
+      "ticker": "SBAC"
     }
   ]
 }

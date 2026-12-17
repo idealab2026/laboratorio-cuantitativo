@@ -409,7 +409,7 @@
       "trades": []
     },
     "bollinger_breakout_20": {
-      "cash": 14585.764882263584,
+      "cash": 13753.229815025185,
       "equity": [
         {
           "date": "2026-10-12",
@@ -1321,6 +1321,35 @@
           "side": "buy",
           "ticker": "WDC",
           "type": "signal_discarded"
+        },
+        {
+          "date": "2026-12-17",
+          "execution": "forward_observed_paper",
+          "fee": 13.794565187221963,
+          "idempotency_key": "IL-015:2026-12-17:open:classic_forward_v1:UAL",
+          "lock_sha256": "cba14679b2265c60b3ae3618d079500a66d24493a7aa96bb6be95322083a1df7",
+          "observed_at_utc": "2026-12-17T14:34:17.729449Z",
+          "price": 104.34929613876344,
+          "quote_at_utc": "2026-12-17T14:34:00Z",
+          "reason": "signal_next_open",
+          "shares": 132.196054,
+          "source_commit": "8ea003669046ce35f7ec93d429557919a8569366",
+          "ticker": "UAL",
+          "type": "sell"
+        },
+        {
+          "date": "2026-12-17",
+          "execution": "forward_observed_paper",
+          "fee": 14.598706982289514,
+          "idempotency_key": "IL-015:2026-12-17:open:classic_forward_v1:AMT",
+          "lock_sha256": "cba14679b2265c60b3ae3618d079500a66d24493a7aa96bb6be95322083a1df7",
+          "observed_at_utc": "2026-12-17T14:34:02.736584Z",
+          "price": 195.57274360656737,
+          "quote_at_utc": "2026-12-17T14:34:00Z",
+          "shares": 74.645918,
+          "source_commit": "8ea003669046ce35f7ec93d429557919a8569366",
+          "ticker": "AMT",
+          "type": "buy"
         }
       ],
       "forward_executions": {
@@ -1505,6 +1534,19 @@
           "recorded_at_utc": "2026-12-14T17:17:53.779623Z",
           "session": "2026-12-14",
           "source_commit": "8f0e0d90d850b510eccc1afeff8d524398601363"
+        },
+        "IL-015:2026-12-17:open:classic_forward_v1": {
+          "fill_tickers": [
+            "AMT",
+            "UAL"
+          ],
+          "fills_count": 2,
+          "lock_sha256": "cba14679b2265c60b3ae3618d079500a66d24493a7aa96bb6be95322083a1df7",
+          "mode": "forward_observed_paper",
+          "quotes_sha256": "0b6bdf487078d26fb6c1e3e32af37fb1e8edfea3db27fb15a333626329c97219",
+          "recorded_at_utc": "2026-12-17T14:34:19.182310Z",
+          "session": "2026-12-17",
+          "source_commit": "8ea003669046ce35f7ec93d429557919a8569366"
         }
       },
       "nav": 97309.56040663033,
@@ -1512,22 +1554,17 @@
         "first_trading_session": "2026-11-30",
         "registered_at_utc": "2026-11-29T09:43:16+00:00"
       },
-      "pending": {
-        "AMT": {
-          "cash_preflight": {
-            "allocation_count": 3,
-            "estimated_budget": 14596.43406099455,
-            "mode": "conditional_on_sales"
-          },
-          "side": "buy",
-          "signal_date": "2026-12-16"
-        },
-        "UAL": {
-          "side": "sell",
-          "signal_date": "2026-12-16"
-        }
-      },
+      "pending": {},
       "positions": {
+        "AMT": {
+          "cost": 14613.30568927314,
+          "dividends": 0.0,
+          "entry_date": "2026-12-17",
+          "entry_price": 195.57274360656737,
+          "shares": 74.645918,
+          "stop": 179.926924118042,
+          "target": 224.90865514755245
+        },
         "CAH": {
           "cost": 11874.999816718037,
           "dividends": 0.0,
@@ -1563,15 +1600,6 @@
           "shares": 11.760444,
           "stop": 1172.6890739721678,
           "target": 1465.8613424652096
-        },
-        "UAL": {
-          "cost": 15005.582418208092,
-          "dividends": 0.0,
-          "entry_date": "2026-12-14",
-          "entry_price": 113.39666633605957,
-          "shares": 132.196054,
-          "stop": 104.3249330291748,
-          "target": 130.4061662864685
         },
         "WMT": {
           "cost": 11874.999900844077,
@@ -1975,6 +2003,22 @@
           "reason": "stop_forward_observed",
           "source_commit": "8f0e0d90d850b510eccc1afeff8d524398601363",
           "ticker": "CMG"
+        },
+        {
+          "dividends": 0.0,
+          "entry_cost": 15005.582418208092,
+          "entry_date": "2026-12-14",
+          "execution": "forward_observed_paper",
+          "exit_date": "2026-12-17",
+          "idempotency_key": "IL-015:2026-12-17:open:classic_forward_v1:UAL",
+          "lock_sha256": "cba14679b2265c60b3ae3618d079500a66d24493a7aa96bb6be95322083a1df7",
+          "net_pnl": -1224.8117961733515,
+          "observed_at_utc": "2026-12-17T14:34:17.729449Z",
+          "proceeds": 13780.77062203474,
+          "quote_at_utc": "2026-12-17T14:34:00Z",
+          "reason": "signal_next_open",
+          "source_commit": "8ea003669046ce35f7ec93d429557919a8569366",
+          "ticker": "UAL"
         }
       ]
     },
@@ -14225,7 +14269,7 @@
       ]
     },
     "macd_12_26_9": {
-      "cash": 11305.553287980774,
+      "cash": 11327.85194416625,
       "equity": [
         {
           "date": "2026-10-12",
@@ -15585,6 +15629,35 @@
           "side": "buy",
           "ticker": "TRMB",
           "type": "signal_discarded"
+        },
+        {
+          "date": "2026-12-17",
+          "execution": "forward_observed_paper",
+          "fee": 14.512099356337114,
+          "idempotency_key": "IL-013:2026-12-17:open:classic_forward_v1:CPT",
+          "lock_sha256": "cba14679b2265c60b3ae3618d079500a66d24493a7aa96bb6be95322083a1df7",
+          "observed_at_utc": "2026-12-17T14:34:05.506415Z",
+          "price": 96.51171755981446,
+          "quote_at_utc": "2026-12-17T14:33:00Z",
+          "reason": "signal_next_open",
+          "shares": 150.366191,
+          "source_commit": "8ea003669046ce35f7ec93d429557919a8569366",
+          "ticker": "CPT",
+          "type": "sell"
+        },
+        {
+          "date": "2026-12-17",
+          "execution": "forward_observed_paper",
+          "fee": 14.460827773020355,
+          "idempotency_key": "IL-013:2026-12-17:open:classic_forward_v1:MKTX",
+          "lock_sha256": "cba14679b2265c60b3ae3618d079500a66d24493a7aa96bb6be95322083a1df7",
+          "observed_at_utc": "2026-12-17T14:34:13.201451Z",
+          "price": 167.02347244262694,
+          "quote_at_utc": "2026-12-17T14:34:00Z",
+          "shares": 86.579614,
+          "source_commit": "8ea003669046ce35f7ec93d429557919a8569366",
+          "ticker": "MKTX",
+          "type": "buy"
         }
       ],
       "forward_executions": {
@@ -15756,6 +15829,19 @@
           "recorded_at_utc": "2026-12-16T14:34:15.133097Z",
           "session": "2026-12-16",
           "source_commit": "128442bf9e7bdc3e20aed9fa705684294be64108"
+        },
+        "IL-013:2026-12-17:open:classic_forward_v1": {
+          "fill_tickers": [
+            "CPT",
+            "MKTX"
+          ],
+          "fills_count": 2,
+          "lock_sha256": "cba14679b2265c60b3ae3618d079500a66d24493a7aa96bb6be95322083a1df7",
+          "mode": "forward_observed_paper",
+          "quotes_sha256": "8be7e82fd541b9d5f45c10cb982ae0e5a3eaa2536d1ceba63a0a1c66ffcef34b",
+          "recorded_at_utc": "2026-12-17T14:34:19.182310Z",
+          "session": "2026-12-17",
+          "source_commit": "8ea003669046ce35f7ec93d429557919a8569366"
         }
       },
       "nav": 96767.31135907242,
@@ -15763,21 +15849,7 @@
         "first_trading_session": "2026-11-30",
         "registered_at_utc": "2026-11-29T09:43:17+00:00"
       },
-      "pending": {
-        "CPT": {
-          "side": "sell",
-          "signal_date": "2026-12-16"
-        },
-        "MKTX": {
-          "cash_preflight": {
-            "allocation_count": 3,
-            "estimated_budget": 14515.096703860863,
-            "mode": "conditional_on_sales"
-          },
-          "side": "buy",
-          "signal_date": "2026-12-16"
-        }
-      },
+      "pending": {},
       "positions": {
         "BR": {
           "cost": 15183.719444149096,
@@ -15796,15 +15868,6 @@
           "shares": 324.823223,
           "stop": 41.3976870954895,
           "target": 51.747108869361874
-        },
-        "CPT": {
-          "cost": 14346.12920879706,
-          "dividends": 0.0,
-          "entry_date": "2026-12-16",
-          "entry_price": 95.31263188934325,
-          "shares": 150.366191,
-          "stop": 87.6876213381958,
-          "target": 109.60952667274474
         },
         "ESS": {
           "cost": 15318.388402952498,
@@ -15832,6 +15895,15 @@
           "shares": 75.8182,
           "stop": 143.95073883819578,
           "target": 179.93842354774472
+        },
+        "MKTX": {
+          "cost": 14475.288600795298,
+          "dividends": 0.0,
+          "entry_date": "2026-12-17",
+          "entry_price": 167.02347244262694,
+          "shares": 86.579614,
+          "stop": 153.6615946472168,
+          "target": 192.07699330902096
         }
       },
       "signal_counts": [
@@ -16278,11 +16350,27 @@
           "reason": "signal_next_open",
           "source_commit": "128442bf9e7bdc3e20aed9fa705684294be64108",
           "ticker": "CMCSA"
+        },
+        {
+          "dividends": 0.0,
+          "entry_cost": 14346.12920879706,
+          "entry_date": "2026-12-16",
+          "execution": "forward_observed_paper",
+          "exit_date": "2026-12-17",
+          "idempotency_key": "IL-013:2026-12-17:open:classic_forward_v1:CPT",
+          "lock_sha256": "cba14679b2265c60b3ae3618d079500a66d24493a7aa96bb6be95322083a1df7",
+          "net_pnl": 151.45804818371653,
+          "observed_at_utc": "2026-12-17T14:34:05.506415Z",
+          "proceeds": 14497.587256980776,
+          "quote_at_utc": "2026-12-17T14:33:00Z",
+          "reason": "signal_next_open",
+          "source_commit": "8ea003669046ce35f7ec93d429557919a8569366",
+          "ticker": "CPT"
         }
       ]
     },
     "rsi_reversion_14": {
-      "cash": 26435.27518785047,
+      "cash": 11762.76543917501,
       "equity": [
         {
           "date": "2026-10-12",
@@ -18589,6 +18677,20 @@
           "side": "buy",
           "ticker": "WRB",
           "type": "signal_discarded"
+        },
+        {
+          "date": "2026-12-17",
+          "execution": "forward_observed_paper",
+          "fee": 14.657851896776265,
+          "idempotency_key": "IL-014:2026-12-17:open:classic_forward_v1:AMCR",
+          "lock_sha256": "cba14679b2265c60b3ae3618d079500a66d24493a7aa96bb6be95322083a1df7",
+          "observed_at_utc": "2026-12-17T14:34:02.327195Z",
+          "price": 40.210093626022335,
+          "quote_at_utc": "2026-12-17T14:34:00Z",
+          "shares": 364.531653,
+          "source_commit": "8ea003669046ce35f7ec93d429557919a8569366",
+          "ticker": "AMCR",
+          "type": "buy"
         }
       ],
       "forward_executions": {
@@ -18838,20 +18940,22 @@
           "recorded_at_utc": "2026-12-16T15:04:10.926250Z",
           "session": "2026-12-16",
           "source_commit": "128442bf9e7bdc3e20aed9fa705684294be64108"
+        },
+        "IL-014:2026-12-17:open:classic_forward_v1": {
+          "fill_tickers": [
+            "AMCR"
+          ],
+          "fills_count": 1,
+          "lock_sha256": "cba14679b2265c60b3ae3618d079500a66d24493a7aa96bb6be95322083a1df7",
+          "mode": "forward_observed_paper",
+          "quotes_sha256": "2e1fa9af2ad9b5ef8f983f9c1a31718a91defacbe66685a4f3d76602da85a2f4",
+          "recorded_at_utc": "2026-12-17T14:34:19.182310Z",
+          "session": "2026-12-17",
+          "source_commit": "8ea003669046ce35f7ec93d429557919a8569366"
         }
       },
       "nav": 97160.65067214979,
-      "pending": {
-        "AMCR": {
-          "cash_preflight": {
-            "allocation_count": 3,
-            "estimated_budget": 14574.097600822468,
-            "mode": "cash_reserved"
-          },
-          "side": "buy",
-          "signal_date": "2026-12-16"
-        }
-      },
+      "pending": {},
       "positions": {
         "AEE": {
           "cost": 14520.84078170572,
@@ -18870,6 +18974,15 @@
           "shares": 193.858614,
           "stop": 71.105535,
           "target": 88.88191874999998
+        },
+        "AMCR": {
+          "cost": 14672.509748675462,
+          "dividends": 0.0,
+          "entry_date": "2026-12-17",
+          "entry_price": 40.210093626022335,
+          "shares": 364.531653,
+          "stop": 36.99328613594055,
+          "target": 46.241607669925685
         },
         "AMP": {
           "cost": 14771.49500405137,
@@ -20804,7 +20917,7 @@
       ]
     },
     "turtle_55_20_long": {
-      "cash": 13483.518927606834,
+      "cash": 12208.552133619289,
       "equity": [
         {
           "date": "2026-10-12",
@@ -21390,6 +21503,35 @@
           "source_commit": "128442bf9e7bdc3e20aed9fa705684294be64108",
           "ticker": "TKO",
           "type": "buy"
+        },
+        {
+          "date": "2026-12-17",
+          "execution": "forward_observed_paper",
+          "fee": 12.152380779091887,
+          "idempotency_key": "IL-017:2026-12-17:open:classic_forward_v1:MCK",
+          "lock_sha256": "cba14679b2265c60b3ae3618d079500a66d24493a7aa96bb6be95322083a1df7",
+          "observed_at_utc": "2026-12-17T14:34:12.831028Z",
+          "price": 1020.5894255981445,
+          "quote_at_utc": "2026-12-17T14:34:00Z",
+          "reason": "signal_next_open",
+          "shares": 11.907218,
+          "source_commit": "8ea003669046ce35f7ec93d429557919a8569366",
+          "ticker": "MCK",
+          "type": "sell"
+        },
+        {
+          "date": "2026-12-17",
+          "execution": "forward_observed_paper",
+          "fee": 13.401793398899827,
+          "idempotency_key": "IL-017:2026-12-17:open:classic_forward_v1:MKTX",
+          "lock_sha256": "cba14679b2265c60b3ae3618d079500a66d24493a7aa96bb6be95322083a1df7",
+          "observed_at_utc": "2026-12-17T14:34:13.201451Z",
+          "price": 167.02347244262694,
+          "quote_at_utc": "2026-12-17T14:34:00Z",
+          "shares": 80.238982,
+          "source_commit": "8ea003669046ce35f7ec93d429557919a8569366",
+          "ticker": "MKTX",
+          "type": "buy"
         }
       ],
       "forward_executions": {
@@ -21552,24 +21694,23 @@
           "recorded_at_utc": "2026-12-16T14:34:15.133097Z",
           "session": "2026-12-16",
           "source_commit": "128442bf9e7bdc3e20aed9fa705684294be64108"
+        },
+        "IL-017:2026-12-17:open:classic_forward_v1": {
+          "fill_tickers": [
+            "MCK",
+            "MKTX"
+          ],
+          "fills_count": 2,
+          "lock_sha256": "cba14679b2265c60b3ae3618d079500a66d24493a7aa96bb6be95322083a1df7",
+          "mode": "forward_observed_paper",
+          "quotes_sha256": "79176019c109cd4d62fd02ca2d34b99263a14e6f388343b69846b3ab29fae3cb",
+          "recorded_at_utc": "2026-12-17T14:34:19.182310Z",
+          "session": "2026-12-17",
+          "source_commit": "8ea003669046ce35f7ec93d429557919a8569366"
         }
       },
       "nav": 88534.1044671587,
-      "pending": {
-        "MCK": {
-          "side": "sell",
-          "signal_date": "2026-12-16"
-        },
-        "MKTX": {
-          "cash_preflight": {
-            "allocation_count": 1,
-            "estimated_budget": 13280.115670073805,
-            "mode": "cash_reserved"
-          },
-          "side": "buy",
-          "signal_date": "2026-12-16"
-        }
-      },
+      "pending": {},
       "positions": {
         "ABBV": {
           "cost": 11874.999758862768,
@@ -21598,12 +21739,12 @@
           "stop": null,
           "target": null
         },
-        "MCK": {
-          "cost": 11874.999278960559,
-          "dividends": 11.19278492,
-          "entry_date": "2026-10-15",
-          "entry_price": 996.2978877868652,
-          "shares": 11.907218,
+        "MKTX": {
+          "cost": 13415.195192300338,
+          "dividends": 0.0,
+          "entry_date": "2026-12-17",
+          "entry_price": 167.02347244262694,
+          "shares": 80.238982,
           "stop": null,
           "target": null
         },
@@ -21904,6 +22045,22 @@
           "reason": "signal_next_open",
           "source_commit": "128442bf9e7bdc3e20aed9fa705684294be64108",
           "ticker": "ULTA"
+        },
+        {
+          "dividends": 11.19278492,
+          "entry_cost": 11874.999278960559,
+          "entry_date": "2026-10-15",
+          "execution": "forward_observed_paper",
+          "exit_date": "2026-12-17",
+          "idempotency_key": "IL-017:2026-12-17:open:classic_forward_v1:MCK",
+          "lock_sha256": "cba14679b2265c60b3ae3618d079500a66d24493a7aa96bb6be95322083a1df7",
+          "net_pnl": 276.42190427223613,
+          "observed_at_utc": "2026-12-17T14:34:12.831028Z",
+          "proceeds": 12140.228398312795,
+          "quote_at_utc": "2026-12-17T14:34:00Z",
+          "reason": "signal_next_open",
+          "source_commit": "8ea003669046ce35f7ec93d429557919a8569366",
+          "ticker": "MCK"
         }
       ]
     }
