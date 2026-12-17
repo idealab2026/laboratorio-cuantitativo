@@ -14,7 +14,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 WORKFLOWS = ROOT / ".github/workflows"
 JOBS = {
-    "operational-clock": ("market-clock",),
+    "operational-clock": ("market-clock", "market-close"),
     "preopen-clock-backup": ("backup",),
     "operational-status": ("check",),
     "market_data_xnys": ("capture", "recover-expired-marks", "source-health"),
