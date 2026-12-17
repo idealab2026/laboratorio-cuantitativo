@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-17T17:26:14.111411Z",
+  "checked_at_utc": "2026-12-17T17:29:14.847483Z",
   "gs_lanes": {
     "GS-01": {
       "fills": 11,
@@ -733,52 +733,32 @@
   "watch_checks": [
     {
       "backoff_minutes": 0,
-      "checked_at_utc": "2026-12-17T17:22:13.830172Z",
+      "checked_at_utc": "2026-12-17T17:27:14.027410Z",
+      "gap_seconds": 60.00002,
+      "missing": [],
+      "observed": 45,
+      "requested": 45,
+      "started_at_utc": "2026-12-17T17:27:10.000131Z"
+    },
+    {
+      "backoff_minutes": 0,
+      "checked_at_utc": "2026-12-17T17:28:13.967348Z",
       "gap_seconds": 60.000002,
       "missing": [
-        "EXPD"
+        "LW"
       ],
       "observed": 44,
       "requested": 45,
-      "started_at_utc": "2026-12-17T17:22:10.000127Z"
+      "started_at_utc": "2026-12-17T17:28:10.000133Z"
     },
     {
       "backoff_minutes": 0,
-      "checked_at_utc": "2026-12-17T17:23:14.446488Z",
-      "gap_seconds": 59.999987,
-      "missing": [
-        "EXPD"
-      ],
-      "observed": 44,
-      "requested": 45,
-      "started_at_utc": "2026-12-17T17:23:10.000114Z"
-    },
-    {
-      "backoff_minutes": 0,
-      "checked_at_utc": "2026-12-17T17:24:13.888235Z",
-      "gap_seconds": 60.0,
+      "checked_at_utc": "2026-12-17T17:29:14.847483Z",
+      "gap_seconds": 59.999981,
       "missing": [],
       "observed": 45,
       "requested": 45,
-      "started_at_utc": "2026-12-17T17:24:10.000114Z"
-    },
-    {
-      "backoff_minutes": 0,
-      "checked_at_utc": "2026-12-17T17:25:13.705206Z",
-      "gap_seconds": 59.999995,
-      "missing": [],
-      "observed": 45,
-      "requested": 45,
-      "started_at_utc": "2026-12-17T17:25:10.000109Z"
-    },
-    {
-      "backoff_minutes": 0,
-      "checked_at_utc": "2026-12-17T17:26:14.111411Z",
-      "gap_seconds": 60.000002,
-      "missing": [],
-      "observed": 45,
-      "requested": 45,
-      "started_at_utc": "2026-12-17T17:26:10.000111Z"
+      "started_at_utc": "2026-12-17T17:29:10.000114Z"
     }
   ]
 }
