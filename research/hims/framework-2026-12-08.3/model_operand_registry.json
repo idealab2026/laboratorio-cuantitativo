@@ -1,0 +1,1739 @@
+{
+  "scope": "Frozen JSON numeric leaves only; not exhaustive of code dependencies",
+  "operands": [
+    {
+      "id": "QA11.BB.metadata.last_fy",
+      "value": 2025,
+      "json_pointer": "/metadata/last_fy",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.metadata.forecast_base_fy",
+      "value": 2026,
+      "json_pointer": "/metadata/forecast_base_fy",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.metadata.horizon_fy",
+      "value": 2031,
+      "json_pointer": "/metadata/horizon_fy",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.metadata.reference_price",
+      "value": 14.87,
+      "json_pointer": "/metadata/reference_price",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.metadata.reference_shares",
+      "value": 234.412422,
+      "json_pointer": "/metadata/reference_shares",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.metadata.balance_shares",
+      "value": 234.398098,
+      "json_pointer": "/metadata/balance_shares",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.opening.liquidity",
+      "value": 712.221,
+      "json_pointer": "/opening/liquidity",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.opening.convertible_2030_face",
+      "value": 1000,
+      "json_pointer": "/opening/convertible_2030_face",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.opening.convertible_2032_face",
+      "value": 402.5,
+      "json_pointer": "/opening/convertible_2032_face",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.opening.deferred_book",
+      "value": 563.098,
+      "json_pointer": "/opening/deferred_book",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.opening.earnout_book",
+      "value": 170.766,
+      "json_pointer": "/opening/earnout_book",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.opening.eucalyptus_deferred_proxy",
+      "value": 553.6,
+      "json_pointer": "/opening/eucalyptus_deferred_proxy",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.common.tax_rate",
+      "value": 0.25,
+      "json_pointer": "/common/tax_rate",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.common.liquidity_floor",
+      "value": 200,
+      "json_pointer": "/common/liquidity_floor",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.common.cash_yield",
+      "value": 0.03,
+      "json_pointer": "/common/cash_yield",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.common.new_financing_rate",
+      "value": 0.08,
+      "json_pointer": "/common/new_financing_rate",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.common.new_financing_fee",
+      "value": 0.02,
+      "json_pointer": "/common/new_financing_fee",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.common.net_settlement_withholding_fraction",
+      "value": 0.4,
+      "json_pointer": "/common/net_settlement_withholding_fraction",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.common.award_cash_cost_factor",
+      "value": 1,
+      "json_pointer": "/common/award_cash_cost_factor",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.common.maintenance_revenue_pct",
+      "value": 0.03,
+      "json_pointer": "/common/maintenance_revenue_pct",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.common.ppe_da_revenue_pct.0",
+      "value": 0.02,
+      "json_pointer": "/common/ppe_da_revenue_pct/0",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.common.ppe_da_revenue_pct.1",
+      "value": 0.022,
+      "json_pointer": "/common/ppe_da_revenue_pct/1",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.common.ppe_da_revenue_pct.2",
+      "value": 0.024,
+      "json_pointer": "/common/ppe_da_revenue_pct/2",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.common.ppe_da_revenue_pct.3",
+      "value": 0.025,
+      "json_pointer": "/common/ppe_da_revenue_pct/3",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.common.ppe_da_revenue_pct.4",
+      "value": 0.026,
+      "json_pointer": "/common/ppe_da_revenue_pct/4",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.common.existing_intangible_amortization.0",
+      "value": 97.689,
+      "json_pointer": "/common/existing_intangible_amortization/0",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.common.existing_intangible_amortization.1",
+      "value": 76.67,
+      "json_pointer": "/common/existing_intangible_amortization/1",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.common.existing_intangible_amortization.2",
+      "value": 48.313,
+      "json_pointer": "/common/existing_intangible_amortization/2",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.common.existing_intangible_amortization.3",
+      "value": 25.283,
+      "json_pointer": "/common/existing_intangible_amortization/3",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.common.existing_intangible_amortization.4",
+      "value": 20,
+      "json_pointer": "/common/existing_intangible_amortization/4",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.common.terminal_new_note_amortization",
+      "value": 2.2,
+      "json_pointer": "/common/terminal_new_note_amortization",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.common.ppa_2031_assumption_range.0",
+      "value": 15,
+      "json_pointer": "/common/ppa_2031_assumption_range/0",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.common.ppa_2031_assumption_range.1",
+      "value": 30,
+      "json_pointer": "/common/ppa_2031_assumption_range/1",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.common.legal_cash_2027",
+      "value": 62.5,
+      "json_pointer": "/common/legal_cash_2027",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.common.peptide_milestone_cash_2027",
+      "value": 20,
+      "json_pointer": "/common/peptide_milestone_cash_2027",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.common.rpa_unwind_2027",
+      "value": 0,
+      "json_pointer": "/common/rpa_unwind_2027",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.common.eucalyptus_equity_fraction",
+      "value": 0,
+      "json_pointer": "/common/eucalyptus_equity_fraction",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.common.eucalyptus_share_settlement_price",
+      "value": 14.87,
+      "json_pointer": "/common/eucalyptus_share_settlement_price",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.common.residual_earnout_payment_factor",
+      "value": 1,
+      "json_pointer": "/common/residual_earnout_payment_factor",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.common.existing_vested_options.0.shares_m",
+      "value": 4.001,
+      "json_pointer": "/common/existing_vested_options/0/shares_m",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.common.existing_vested_options.0.strike",
+      "value": 6.21,
+      "json_pointer": "/common/existing_vested_options/0/strike",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.common.existing_vested_options.1.shares_m",
+      "value": 1.640075,
+      "json_pointer": "/common/existing_vested_options/1/shares_m",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.common.existing_vested_options.1.strike",
+      "value": 2.43,
+      "json_pointer": "/common/existing_vested_options/1/strike",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.common.existing_vested_options.2.shares_m",
+      "value": 2.08564,
+      "json_pointer": "/common/existing_vested_options/2/shares_m",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.common.existing_vested_options.2.strike",
+      "value": 5.01,
+      "json_pointer": "/common/existing_vested_options/2/strike",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bear.revenue_2026",
+      "value": 3130,
+      "json_pointer": "/scenarios/Bear/revenue_2026",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bear.growth.0",
+      "value": 0.06,
+      "json_pointer": "/scenarios/Bear/growth/0",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bear.growth.1",
+      "value": 0.04,
+      "json_pointer": "/scenarios/Bear/growth/1",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bear.growth.2",
+      "value": 0.03,
+      "json_pointer": "/scenarios/Bear/growth/2",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bear.growth.3",
+      "value": 0.03,
+      "json_pointer": "/scenarios/Bear/growth/3",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bear.growth.4",
+      "value": 0.03,
+      "json_pointer": "/scenarios/Bear/growth/4",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bear.ebit_margin.0",
+      "value": -0.07,
+      "json_pointer": "/scenarios/Bear/ebit_margin/0",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bear.ebit_margin.1",
+      "value": -0.05,
+      "json_pointer": "/scenarios/Bear/ebit_margin/1",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bear.ebit_margin.2",
+      "value": -0.03,
+      "json_pointer": "/scenarios/Bear/ebit_margin/2",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bear.ebit_margin.3",
+      "value": -0.01,
+      "json_pointer": "/scenarios/Bear/ebit_margin/3",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bear.ebit_margin.4",
+      "value": 0.005,
+      "json_pointer": "/scenarios/Bear/ebit_margin/4",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bear.cash_capex_pct.0",
+      "value": 0.05,
+      "json_pointer": "/scenarios/Bear/cash_capex_pct/0",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bear.cash_capex_pct.1",
+      "value": 0.048,
+      "json_pointer": "/scenarios/Bear/cash_capex_pct/1",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bear.cash_capex_pct.2",
+      "value": 0.047,
+      "json_pointer": "/scenarios/Bear/cash_capex_pct/2",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bear.cash_capex_pct.3",
+      "value": 0.045,
+      "json_pointer": "/scenarios/Bear/cash_capex_pct/3",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bear.cash_capex_pct.4",
+      "value": 0.045,
+      "json_pointer": "/scenarios/Bear/cash_capex_pct/4",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bear.wc_on_incremental_revenue",
+      "value": 0.15,
+      "json_pointer": "/scenarios/Bear/wc_on_incremental_revenue",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bear.sbc_pct.0",
+      "value": 0.07,
+      "json_pointer": "/scenarios/Bear/sbc_pct/0",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bear.sbc_pct.1",
+      "value": 0.07,
+      "json_pointer": "/scenarios/Bear/sbc_pct/1",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bear.sbc_pct.2",
+      "value": 0.065,
+      "json_pointer": "/scenarios/Bear/sbc_pct/2",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bear.sbc_pct.3",
+      "value": 0.06,
+      "json_pointer": "/scenarios/Bear/sbc_pct/3",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bear.sbc_pct.4",
+      "value": 0.06,
+      "json_pointer": "/scenarios/Bear/sbc_pct/4",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bear.capitalized_sbc_pct.0",
+      "value": 0.003,
+      "json_pointer": "/scenarios/Bear/capitalized_sbc_pct/0",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bear.capitalized_sbc_pct.1",
+      "value": 0.003,
+      "json_pointer": "/scenarios/Bear/capitalized_sbc_pct/1",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bear.capitalized_sbc_pct.2",
+      "value": 0.003,
+      "json_pointer": "/scenarios/Bear/capitalized_sbc_pct/2",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bear.capitalized_sbc_pct.3",
+      "value": 0.003,
+      "json_pointer": "/scenarios/Bear/capitalized_sbc_pct/3",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bear.capitalized_sbc_pct.4",
+      "value": 0.003,
+      "json_pointer": "/scenarios/Bear/capitalized_sbc_pct/4",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bear.stock_settlement_price",
+      "value": 10,
+      "json_pointer": "/scenarios/Bear/stock_settlement_price",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bear.q4_adj_ebitda",
+      "value": 70,
+      "json_pointer": "/scenarios/Bear/q4_adj_ebitda",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bear.q4_paid_adjustments",
+      "value": 35,
+      "json_pointer": "/scenarios/Bear/q4_paid_adjustments",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bear.q4_cash_capex",
+      "value": 55,
+      "json_pointer": "/scenarios/Bear/q4_cash_capex",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bear.q4_cash_tax",
+      "value": 8,
+      "json_pointer": "/scenarios/Bear/q4_cash_tax",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bear.q4_net_cash_interest",
+      "value": 2,
+      "json_pointer": "/scenarios/Bear/q4_net_cash_interest",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bear.q4_lease_other",
+      "value": 0,
+      "json_pointer": "/scenarios/Bear/q4_lease_other",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bear.q4_delta_wc",
+      "value": 20,
+      "json_pointer": "/scenarios/Bear/q4_delta_wc",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bear.q4_sbc",
+      "value": 70,
+      "json_pointer": "/scenarios/Bear/q4_sbc",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bear.q4_capitalized_sbc",
+      "value": 3.5,
+      "json_pointer": "/scenarios/Bear/q4_capitalized_sbc",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Base.revenue_2026",
+      "value": 3140,
+      "json_pointer": "/scenarios/Base/revenue_2026",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Base.growth.0",
+      "value": 0.18,
+      "json_pointer": "/scenarios/Base/growth/0",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Base.growth.1",
+      "value": 0.16,
+      "json_pointer": "/scenarios/Base/growth/1",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Base.growth.2",
+      "value": 0.14,
+      "json_pointer": "/scenarios/Base/growth/2",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Base.growth.3",
+      "value": 0.12,
+      "json_pointer": "/scenarios/Base/growth/3",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Base.growth.4",
+      "value": 0.1,
+      "json_pointer": "/scenarios/Base/growth/4",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Base.ebit_margin.0",
+      "value": -0.03,
+      "json_pointer": "/scenarios/Base/ebit_margin/0",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Base.ebit_margin.1",
+      "value": 0.005,
+      "json_pointer": "/scenarios/Base/ebit_margin/1",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Base.ebit_margin.2",
+      "value": 0.035,
+      "json_pointer": "/scenarios/Base/ebit_margin/2",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Base.ebit_margin.3",
+      "value": 0.06,
+      "json_pointer": "/scenarios/Base/ebit_margin/3",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Base.ebit_margin.4",
+      "value": 0.08,
+      "json_pointer": "/scenarios/Base/ebit_margin/4",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Base.cash_capex_pct.0",
+      "value": 0.06,
+      "json_pointer": "/scenarios/Base/cash_capex_pct/0",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Base.cash_capex_pct.1",
+      "value": 0.055,
+      "json_pointer": "/scenarios/Base/cash_capex_pct/1",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Base.cash_capex_pct.2",
+      "value": 0.05,
+      "json_pointer": "/scenarios/Base/cash_capex_pct/2",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Base.cash_capex_pct.3",
+      "value": 0.048,
+      "json_pointer": "/scenarios/Base/cash_capex_pct/3",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Base.cash_capex_pct.4",
+      "value": 0.045,
+      "json_pointer": "/scenarios/Base/cash_capex_pct/4",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Base.wc_on_incremental_revenue",
+      "value": 0.075,
+      "json_pointer": "/scenarios/Base/wc_on_incremental_revenue",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Base.sbc_pct.0",
+      "value": 0.06,
+      "json_pointer": "/scenarios/Base/sbc_pct/0",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Base.sbc_pct.1",
+      "value": 0.055,
+      "json_pointer": "/scenarios/Base/sbc_pct/1",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Base.sbc_pct.2",
+      "value": 0.05,
+      "json_pointer": "/scenarios/Base/sbc_pct/2",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Base.sbc_pct.3",
+      "value": 0.045,
+      "json_pointer": "/scenarios/Base/sbc_pct/3",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Base.sbc_pct.4",
+      "value": 0.04,
+      "json_pointer": "/scenarios/Base/sbc_pct/4",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Base.capitalized_sbc_pct.0",
+      "value": 0.003,
+      "json_pointer": "/scenarios/Base/capitalized_sbc_pct/0",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Base.capitalized_sbc_pct.1",
+      "value": 0.0025,
+      "json_pointer": "/scenarios/Base/capitalized_sbc_pct/1",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Base.capitalized_sbc_pct.2",
+      "value": 0.002,
+      "json_pointer": "/scenarios/Base/capitalized_sbc_pct/2",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Base.capitalized_sbc_pct.3",
+      "value": 0.002,
+      "json_pointer": "/scenarios/Base/capitalized_sbc_pct/3",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Base.capitalized_sbc_pct.4",
+      "value": 0.002,
+      "json_pointer": "/scenarios/Base/capitalized_sbc_pct/4",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Base.stock_settlement_price",
+      "value": 15,
+      "json_pointer": "/scenarios/Base/stock_settlement_price",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Base.q4_adj_ebitda",
+      "value": 80,
+      "json_pointer": "/scenarios/Base/q4_adj_ebitda",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Base.q4_paid_adjustments",
+      "value": 25,
+      "json_pointer": "/scenarios/Base/q4_paid_adjustments",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Base.q4_cash_capex",
+      "value": 45,
+      "json_pointer": "/scenarios/Base/q4_cash_capex",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Base.q4_cash_tax",
+      "value": 4,
+      "json_pointer": "/scenarios/Base/q4_cash_tax",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Base.q4_net_cash_interest",
+      "value": 3,
+      "json_pointer": "/scenarios/Base/q4_net_cash_interest",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Base.q4_lease_other",
+      "value": 2,
+      "json_pointer": "/scenarios/Base/q4_lease_other",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Base.q4_delta_wc",
+      "value": 10,
+      "json_pointer": "/scenarios/Base/q4_delta_wc",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Base.q4_sbc",
+      "value": 65,
+      "json_pointer": "/scenarios/Base/q4_sbc",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Base.q4_capitalized_sbc",
+      "value": 3.2,
+      "json_pointer": "/scenarios/Base/q4_capitalized_sbc",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bull.revenue_2026",
+      "value": 3150,
+      "json_pointer": "/scenarios/Bull/revenue_2026",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bull.growth.0",
+      "value": 0.28,
+      "json_pointer": "/scenarios/Bull/growth/0",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bull.growth.1",
+      "value": 0.24,
+      "json_pointer": "/scenarios/Bull/growth/1",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bull.growth.2",
+      "value": 0.22,
+      "json_pointer": "/scenarios/Bull/growth/2",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bull.growth.3",
+      "value": 0.2,
+      "json_pointer": "/scenarios/Bull/growth/3",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bull.growth.4",
+      "value": 0.18,
+      "json_pointer": "/scenarios/Bull/growth/4",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bull.ebit_margin.0",
+      "value": -0.01,
+      "json_pointer": "/scenarios/Bull/ebit_margin/0",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bull.ebit_margin.1",
+      "value": 0.03,
+      "json_pointer": "/scenarios/Bull/ebit_margin/1",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bull.ebit_margin.2",
+      "value": 0.065,
+      "json_pointer": "/scenarios/Bull/ebit_margin/2",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bull.ebit_margin.3",
+      "value": 0.1,
+      "json_pointer": "/scenarios/Bull/ebit_margin/3",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bull.ebit_margin.4",
+      "value": 0.13,
+      "json_pointer": "/scenarios/Bull/ebit_margin/4",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bull.cash_capex_pct.0",
+      "value": 0.07,
+      "json_pointer": "/scenarios/Bull/cash_capex_pct/0",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bull.cash_capex_pct.1",
+      "value": 0.065,
+      "json_pointer": "/scenarios/Bull/cash_capex_pct/1",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bull.cash_capex_pct.2",
+      "value": 0.06,
+      "json_pointer": "/scenarios/Bull/cash_capex_pct/2",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bull.cash_capex_pct.3",
+      "value": 0.055,
+      "json_pointer": "/scenarios/Bull/cash_capex_pct/3",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bull.cash_capex_pct.4",
+      "value": 0.05,
+      "json_pointer": "/scenarios/Bull/cash_capex_pct/4",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bull.wc_on_incremental_revenue",
+      "value": 0.03,
+      "json_pointer": "/scenarios/Bull/wc_on_incremental_revenue",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bull.sbc_pct.0",
+      "value": 0.055,
+      "json_pointer": "/scenarios/Bull/sbc_pct/0",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bull.sbc_pct.1",
+      "value": 0.048,
+      "json_pointer": "/scenarios/Bull/sbc_pct/1",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bull.sbc_pct.2",
+      "value": 0.042,
+      "json_pointer": "/scenarios/Bull/sbc_pct/2",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bull.sbc_pct.3",
+      "value": 0.035,
+      "json_pointer": "/scenarios/Bull/sbc_pct/3",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bull.sbc_pct.4",
+      "value": 0.03,
+      "json_pointer": "/scenarios/Bull/sbc_pct/4",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bull.capitalized_sbc_pct.0",
+      "value": 0.003,
+      "json_pointer": "/scenarios/Bull/capitalized_sbc_pct/0",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bull.capitalized_sbc_pct.1",
+      "value": 0.0025,
+      "json_pointer": "/scenarios/Bull/capitalized_sbc_pct/1",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bull.capitalized_sbc_pct.2",
+      "value": 0.002,
+      "json_pointer": "/scenarios/Bull/capitalized_sbc_pct/2",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bull.capitalized_sbc_pct.3",
+      "value": 0.0018,
+      "json_pointer": "/scenarios/Bull/capitalized_sbc_pct/3",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bull.capitalized_sbc_pct.4",
+      "value": 0.0015,
+      "json_pointer": "/scenarios/Bull/capitalized_sbc_pct/4",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bull.stock_settlement_price",
+      "value": 25,
+      "json_pointer": "/scenarios/Bull/stock_settlement_price",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bull.q4_adj_ebitda",
+      "value": 90,
+      "json_pointer": "/scenarios/Bull/q4_adj_ebitda",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bull.q4_paid_adjustments",
+      "value": 15,
+      "json_pointer": "/scenarios/Bull/q4_paid_adjustments",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bull.q4_cash_capex",
+      "value": 35,
+      "json_pointer": "/scenarios/Bull/q4_cash_capex",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bull.q4_cash_tax",
+      "value": 0,
+      "json_pointer": "/scenarios/Bull/q4_cash_tax",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bull.q4_net_cash_interest",
+      "value": 5,
+      "json_pointer": "/scenarios/Bull/q4_net_cash_interest",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bull.q4_lease_other",
+      "value": 3,
+      "json_pointer": "/scenarios/Bull/q4_lease_other",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bull.q4_delta_wc",
+      "value": -10,
+      "json_pointer": "/scenarios/Bull/q4_delta_wc",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bull.q4_sbc",
+      "value": 60,
+      "json_pointer": "/scenarios/Bull/q4_sbc",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.scenarios.Bull.q4_capitalized_sbc",
+      "value": 3,
+      "json_pointer": "/scenarios/Bull/q4_capitalized_sbc",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.sensitivity.exit_multiples.0",
+      "value": 10,
+      "json_pointer": "/sensitivity/exit_multiples/0",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.sensitivity.exit_multiples.1",
+      "value": 15,
+      "json_pointer": "/sensitivity/exit_multiples/1",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.sensitivity.exit_multiples.2",
+      "value": 20,
+      "json_pointer": "/sensitivity/exit_multiples/2",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.sensitivity.exit_multiples.3",
+      "value": 25,
+      "json_pointer": "/sensitivity/exit_multiples/3",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.sensitivity.exit_multiples.4",
+      "value": 30,
+      "json_pointer": "/sensitivity/exit_multiples/4",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.sensitivity.required_returns.0",
+      "value": 0.1,
+      "json_pointer": "/sensitivity/required_returns/0",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.sensitivity.required_returns.1",
+      "value": 0.15,
+      "json_pointer": "/sensitivity/required_returns/1",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.sensitivity.required_returns.2",
+      "value": 0.2,
+      "json_pointer": "/sensitivity/required_returns/2",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.sensitivity.dcf_rates.0",
+      "value": 0.1,
+      "json_pointer": "/sensitivity/dcf_rates/0",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.sensitivity.dcf_rates.1",
+      "value": 0.12,
+      "json_pointer": "/sensitivity/dcf_rates/1",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.sensitivity.dcf_rates.2",
+      "value": 0.14,
+      "json_pointer": "/sensitivity/dcf_rates/2",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.sensitivity.dcf_growth.0",
+      "value": 0.02,
+      "json_pointer": "/sensitivity/dcf_growth/0",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.sensitivity.dcf_growth.1",
+      "value": 0.03,
+      "json_pointer": "/sensitivity/dcf_growth/1",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.sensitivity.dcf_growth.2",
+      "value": 0.04,
+      "json_pointer": "/sensitivity/dcf_growth/2",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BB.sensitivity.dcf_steady_roic",
+      "value": 0.16,
+      "json_pointer": "/sensitivity/dcf_steady_roic",
+      "file": "research/hims/2026-12-08/model/qa11/basis/model_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.metadata.last_reported_fy",
+      "value": 2025,
+      "json_pointer": "/metadata/last_reported_fy",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.metadata.forecast_base_year",
+      "value": 2026,
+      "json_pointer": "/metadata/forecast_base_year",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.metadata.reference_price",
+      "value": 14.87,
+      "json_pointer": "/metadata/reference_price",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.operating.revenue_2026",
+      "value": 3130,
+      "json_pointer": "/operating/revenue_2026",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.operating.growth.0",
+      "value": 0.06,
+      "json_pointer": "/operating/growth/0",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.operating.growth.1",
+      "value": 0.04,
+      "json_pointer": "/operating/growth/1",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.operating.growth.2",
+      "value": 0.03,
+      "json_pointer": "/operating/growth/2",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.operating.growth.3",
+      "value": 0.03,
+      "json_pointer": "/operating/growth/3",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.operating.growth.4",
+      "value": 0.03,
+      "json_pointer": "/operating/growth/4",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.operating.ebit_margin_before_incremental_adjustment_cost.0",
+      "value": -0.04,
+      "json_pointer": "/operating/ebit_margin_before_incremental_adjustment_cost/0",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.operating.ebit_margin_before_incremental_adjustment_cost.1",
+      "value": -0.01,
+      "json_pointer": "/operating/ebit_margin_before_incremental_adjustment_cost/1",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.operating.ebit_margin_before_incremental_adjustment_cost.2",
+      "value": 0.01,
+      "json_pointer": "/operating/ebit_margin_before_incremental_adjustment_cost/2",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.operating.ebit_margin_before_incremental_adjustment_cost.3",
+      "value": 0.03,
+      "json_pointer": "/operating/ebit_margin_before_incremental_adjustment_cost/3",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.operating.ebit_margin_before_incremental_adjustment_cost.4",
+      "value": 0.04,
+      "json_pointer": "/operating/ebit_margin_before_incremental_adjustment_cost/4",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.operating.incremental_adjustment_cash_expense.0",
+      "value": 30,
+      "json_pointer": "/operating/incremental_adjustment_cash_expense/0",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.operating.incremental_adjustment_cash_expense.1",
+      "value": 15,
+      "json_pointer": "/operating/incremental_adjustment_cash_expense/1",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.operating.incremental_adjustment_cash_expense.2",
+      "value": 0,
+      "json_pointer": "/operating/incremental_adjustment_cash_expense/2",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.operating.incremental_adjustment_cash_expense.3",
+      "value": 0,
+      "json_pointer": "/operating/incremental_adjustment_cash_expense/3",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.operating.incremental_adjustment_cash_expense.4",
+      "value": 0,
+      "json_pointer": "/operating/incremental_adjustment_cash_expense/4",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.operating.cash_capex_pct.0",
+      "value": 0.04,
+      "json_pointer": "/operating/cash_capex_pct/0",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.operating.cash_capex_pct.1",
+      "value": 0.038,
+      "json_pointer": "/operating/cash_capex_pct/1",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.operating.cash_capex_pct.2",
+      "value": 0.036,
+      "json_pointer": "/operating/cash_capex_pct/2",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.operating.cash_capex_pct.3",
+      "value": 0.035,
+      "json_pointer": "/operating/cash_capex_pct/3",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.operating.cash_capex_pct.4",
+      "value": 0.035,
+      "json_pointer": "/operating/cash_capex_pct/4",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.operating.maintenance_revenue_pct",
+      "value": 0.03,
+      "json_pointer": "/operating/maintenance_revenue_pct",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.operating.sbc_pct.0",
+      "value": 0.07,
+      "json_pointer": "/operating/sbc_pct/0",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.operating.sbc_pct.1",
+      "value": 0.07,
+      "json_pointer": "/operating/sbc_pct/1",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.operating.sbc_pct.2",
+      "value": 0.065,
+      "json_pointer": "/operating/sbc_pct/2",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.operating.sbc_pct.3",
+      "value": 0.06,
+      "json_pointer": "/operating/sbc_pct/3",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.operating.sbc_pct.4",
+      "value": 0.06,
+      "json_pointer": "/operating/sbc_pct/4",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.operating.capitalized_sbc_pct.0",
+      "value": 0.003,
+      "json_pointer": "/operating/capitalized_sbc_pct/0",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.operating.capitalized_sbc_pct.1",
+      "value": 0.003,
+      "json_pointer": "/operating/capitalized_sbc_pct/1",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.operating.capitalized_sbc_pct.2",
+      "value": 0.003,
+      "json_pointer": "/operating/capitalized_sbc_pct/2",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.operating.capitalized_sbc_pct.3",
+      "value": 0.003,
+      "json_pointer": "/operating/capitalized_sbc_pct/3",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.operating.capitalized_sbc_pct.4",
+      "value": 0.003,
+      "json_pointer": "/operating/capitalized_sbc_pct/4",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.operating.wc_on_incremental_revenue",
+      "value": 0.15,
+      "json_pointer": "/operating/wc_on_incremental_revenue",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.operating.terminal_cost_bridge.gross_margin",
+      "value": 0.57,
+      "json_pointer": "/operating/terminal_cost_bridge/gross_margin",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.operating.terminal_cost_bridge.marketing_pct",
+      "value": 0.27,
+      "json_pointer": "/operating/terminal_cost_bridge/marketing_pct",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.operating.terminal_cost_bridge.operations_pct",
+      "value": 0.105,
+      "json_pointer": "/operating/terminal_cost_bridge/operations_pct",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.operating.terminal_cost_bridge.technology_pct",
+      "value": 0.07,
+      "json_pointer": "/operating/terminal_cost_bridge/technology_pct",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.operating.terminal_cost_bridge.general_admin_pct",
+      "value": 0.085,
+      "json_pointer": "/operating/terminal_cost_bridge/general_admin_pct",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.operating.terminal_cost_bridge.ebit_margin",
+      "value": 0.04,
+      "json_pointer": "/operating/terminal_cost_bridge/ebit_margin",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.capital.cash_floor",
+      "value": 200,
+      "json_pointer": "/capital/cash_floor",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.capital.market_price_assumption",
+      "value": 10,
+      "json_pointer": "/capital/market_price_assumption",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.capital.placement_discount",
+      "value": 0.25,
+      "json_pointer": "/capital/placement_discount",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.capital.placement_fee",
+      "value": 0.03,
+      "json_pointer": "/capital/placement_fee",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.capital.max_rescue_shares_fraction_opening",
+      "value": 0.5,
+      "json_pointer": "/capital/max_rescue_shares_fraction_opening",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.capital.euc_eligible_fraction",
+      "value": 0.5,
+      "json_pointer": "/capital/euc_eligible_fraction",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.capital.euc_free_share_capacity_m",
+      "value": 20,
+      "json_pointer": "/capital/euc_free_share_capacity_m",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.capital.acquisition_aggregate_share_cap_assumption_m",
+      "value": 40,
+      "json_pointer": "/capital/acquisition_aggregate_share_cap_assumption_m",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.capital.euc_nominal_obligation_multiplier",
+      "value": 1,
+      "json_pointer": "/capital/euc_nominal_obligation_multiplier",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.capital.revolver_available_historical",
+      "value": 161,
+      "json_pointer": "/capital/revolver_available_historical",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.capital.cash_yield",
+      "value": 0.03,
+      "json_pointer": "/capital/cash_yield",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.capital.net_settlement_withholding_fraction",
+      "value": 0.4,
+      "json_pointer": "/capital/net_settlement_withholding_fraction",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.capital.refinance_fraction_2030",
+      "value": 0.5,
+      "json_pointer": "/capital/refinance_fraction_2030",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.capital.refinance_gross_ebitda_limit",
+      "value": 2,
+      "json_pointer": "/capital/refinance_gross_ebitda_limit",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.capital.refinance_rate",
+      "value": 0.1,
+      "json_pointer": "/capital/refinance_rate",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.capital.refinance_fee",
+      "value": 0.03,
+      "json_pointer": "/capital/refinance_fee",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.capital.refinance_capacity_fiscal_year",
+      "value": 2029,
+      "json_pointer": "/capital/refinance_capacity_fiscal_year",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.capital.rcf_exit_collateral",
+      "value": 0,
+      "json_pointer": "/capital/rcf_exit_collateral",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.valuation.maturity_factor",
+      "value": 0.35,
+      "json_pointer": "/valuation/maturity_factor",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.valuation.dcf_control.wacc",
+      "value": 0.12,
+      "json_pointer": "/valuation/dcf_control/wacc",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.valuation.dcf_control.growth",
+      "value": 0.02,
+      "json_pointer": "/valuation/dcf_control/growth",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.valuation.dcf_control.wacc_grid.0",
+      "value": 0.1,
+      "json_pointer": "/valuation/dcf_control/wacc_grid/0",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.valuation.dcf_control.wacc_grid.1",
+      "value": 0.12,
+      "json_pointer": "/valuation/dcf_control/wacc_grid/1",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.valuation.dcf_control.wacc_grid.2",
+      "value": 0.14,
+      "json_pointer": "/valuation/dcf_control/wacc_grid/2",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.valuation.dcf_control.growth_grid.0",
+      "value": 0.01,
+      "json_pointer": "/valuation/dcf_control/growth_grid/0",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.valuation.dcf_control.growth_grid.1",
+      "value": 0.02,
+      "json_pointer": "/valuation/dcf_control/growth_grid/1",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.valuation.dcf_control.growth_grid.2",
+      "value": 0.03,
+      "json_pointer": "/valuation/dcf_control/growth_grid/2",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.sensitivities.market_prices.0",
+      "value": 5,
+      "json_pointer": "/sensitivities/market_prices/0",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.sensitivities.market_prices.1",
+      "value": 7.5,
+      "json_pointer": "/sensitivities/market_prices/1",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.sensitivities.market_prices.2",
+      "value": 10,
+      "json_pointer": "/sensitivities/market_prices/2",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.sensitivities.market_prices.3",
+      "value": 15,
+      "json_pointer": "/sensitivities/market_prices/3",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.sensitivities.rescue_share_budgets.0",
+      "value": 0.25,
+      "json_pointer": "/sensitivities/rescue_share_budgets/0",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.sensitivities.rescue_share_budgets.1",
+      "value": 0.5,
+      "json_pointer": "/sensitivities/rescue_share_budgets/1",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.sensitivities.rescue_share_budgets.2",
+      "value": 0.75,
+      "json_pointer": "/sensitivities/rescue_share_budgets/2",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.sensitivities.euc_eligible_fractions.0",
+      "value": 0,
+      "json_pointer": "/sensitivities/euc_eligible_fractions/0",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.sensitivities.euc_eligible_fractions.1",
+      "value": 0.5,
+      "json_pointer": "/sensitivities/euc_eligible_fractions/1",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.sensitivities.euc_eligible_fractions.2",
+      "value": 0.7,
+      "json_pointer": "/sensitivities/euc_eligible_fractions/2",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.sensitivities.euc_eligible_fractions.3",
+      "value": 0.9,
+      "json_pointer": "/sensitivities/euc_eligible_fractions/3",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.sensitivities.euc_free_share_capacities_m.0",
+      "value": 0,
+      "json_pointer": "/sensitivities/euc_free_share_capacities_m/0",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.sensitivities.euc_free_share_capacities_m.1",
+      "value": 10,
+      "json_pointer": "/sensitivities/euc_free_share_capacities_m/1",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.sensitivities.euc_free_share_capacities_m.2",
+      "value": 20,
+      "json_pointer": "/sensitivities/euc_free_share_capacities_m/2",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.sensitivities.euc_free_share_capacities_m.3",
+      "value": 40,
+      "json_pointer": "/sensitivities/euc_free_share_capacities_m/3",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.sensitivities.maturity_factors.0",
+      "value": 0.25,
+      "json_pointer": "/sensitivities/maturity_factors/0",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.sensitivities.maturity_factors.1",
+      "value": 0.35,
+      "json_pointer": "/sensitivities/maturity_factors/1",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.sensitivities.maturity_factors.2",
+      "value": 0.45,
+      "json_pointer": "/sensitivities/maturity_factors/2",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.sensitivities.terminal_margin_changes_pp.0",
+      "value": -1,
+      "json_pointer": "/sensitivities/terminal_margin_changes_pp/0",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.sensitivities.terminal_margin_changes_pp.1",
+      "value": 0,
+      "json_pointer": "/sensitivities/terminal_margin_changes_pp/1",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.sensitivities.terminal_margin_changes_pp.2",
+      "value": 1,
+      "json_pointer": "/sensitivities/terminal_margin_changes_pp/2",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.sensitivities.euc_obligation_multipliers.0",
+      "value": 1,
+      "json_pointer": "/sensitivities/euc_obligation_multipliers/0",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.sensitivities.euc_obligation_multipliers.1",
+      "value": 1.1,
+      "json_pointer": "/sensitivities/euc_obligation_multipliers/1",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.sensitivities.euc_obligation_multipliers.2",
+      "value": 1.2,
+      "json_pointer": "/sensitivities/euc_obligation_multipliers/2",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.sensitivities.maintenance_pct.0",
+      "value": 0.025,
+      "json_pointer": "/sensitivities/maintenance_pct/0",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.sensitivities.maintenance_pct.1",
+      "value": 0.03,
+      "json_pointer": "/sensitivities/maintenance_pct/1",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.sensitivities.maintenance_pct.2",
+      "value": 0.035,
+      "json_pointer": "/sensitivities/maintenance_pct/2",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.sensitivities.operating_adjustment_cost_multiplier.0",
+      "value": 0,
+      "json_pointer": "/sensitivities/operating_adjustment_cost_multiplier/0",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.sensitivities.operating_adjustment_cost_multiplier.1",
+      "value": 1,
+      "json_pointer": "/sensitivities/operating_adjustment_cost_multiplier/1",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.sensitivities.operating_adjustment_cost_multiplier.2",
+      "value": 2,
+      "json_pointer": "/sensitivities/operating_adjustment_cost_multiplier/2",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.sensitivities.refinance_fractions.0",
+      "value": 0,
+      "json_pointer": "/sensitivities/refinance_fractions/0",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.sensitivities.refinance_fractions.1",
+      "value": 0.25,
+      "json_pointer": "/sensitivities/refinance_fractions/1",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.sensitivities.refinance_fractions.2",
+      "value": 0.5,
+      "json_pointer": "/sensitivities/refinance_fractions/2",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.sensitivities.refinance_fractions.3",
+      "value": 0.75,
+      "json_pointer": "/sensitivities/refinance_fractions/3",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.sensitivities.refinance_rates.0",
+      "value": 0.08,
+      "json_pointer": "/sensitivities/refinance_rates/0",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.sensitivities.refinance_rates.1",
+      "value": 0.1,
+      "json_pointer": "/sensitivities/refinance_rates/1",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.sensitivities.refinance_rates.2",
+      "value": 0.12,
+      "json_pointer": "/sensitivities/refinance_rates/2",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.sensitivities.annual_market_price_paths.LATE_DECLINE_8_7_6_4.2028",
+      "value": 8,
+      "json_pointer": "/sensitivities/annual_market_price_paths/LATE_DECLINE_8_7_6_4/2028",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.sensitivities.annual_market_price_paths.LATE_DECLINE_8_7_6_4.2029",
+      "value": 7,
+      "json_pointer": "/sensitivities/annual_market_price_paths/LATE_DECLINE_8_7_6_4/2029",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.sensitivities.annual_market_price_paths.LATE_DECLINE_8_7_6_4.2030",
+      "value": 6,
+      "json_pointer": "/sensitivities/annual_market_price_paths/LATE_DECLINE_8_7_6_4/2030",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.sensitivities.annual_market_price_paths.LATE_DECLINE_8_7_6_4.2031",
+      "value": 4,
+      "json_pointer": "/sensitivities/annual_market_price_paths/LATE_DECLINE_8_7_6_4/2031",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.sensitivities.annual_market_price_paths.LATE_DECLINE_8_6_4_2.2028",
+      "value": 8,
+      "json_pointer": "/sensitivities/annual_market_price_paths/LATE_DECLINE_8_6_4_2/2028",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.sensitivities.annual_market_price_paths.LATE_DECLINE_8_6_4_2.2029",
+      "value": 6,
+      "json_pointer": "/sensitivities/annual_market_price_paths/LATE_DECLINE_8_6_4_2/2029",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.sensitivities.annual_market_price_paths.LATE_DECLINE_8_6_4_2.2030",
+      "value": 4,
+      "json_pointer": "/sensitivities/annual_market_price_paths/LATE_DECLINE_8_6_4_2/2030",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.sensitivities.annual_market_price_paths.LATE_DECLINE_8_6_4_2.2031",
+      "value": 2,
+      "json_pointer": "/sensitivities/annual_market_price_paths/LATE_DECLINE_8_6_4_2/2031",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.sensitivities.annual_market_price_paths.LATE_DECLINE_6_4_2_1.2028",
+      "value": 6,
+      "json_pointer": "/sensitivities/annual_market_price_paths/LATE_DECLINE_6_4_2_1/2028",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.sensitivities.annual_market_price_paths.LATE_DECLINE_6_4_2_1.2029",
+      "value": 4,
+      "json_pointer": "/sensitivities/annual_market_price_paths/LATE_DECLINE_6_4_2_1/2029",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.sensitivities.annual_market_price_paths.LATE_DECLINE_6_4_2_1.2030",
+      "value": 2,
+      "json_pointer": "/sensitivities/annual_market_price_paths/LATE_DECLINE_6_4_2_1/2030",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    },
+    {
+      "id": "QA11.BEAR.sensitivities.annual_market_price_paths.LATE_DECLINE_6_4_2_1.2031",
+      "value": 1,
+      "json_pointer": "/sensitivities/annual_market_price_paths/LATE_DECLINE_6_4_2_1/2031",
+      "file": "research/hims/2026-12-08/model/qa11/continuity_inputs.json"
+    }
+  ]
+}

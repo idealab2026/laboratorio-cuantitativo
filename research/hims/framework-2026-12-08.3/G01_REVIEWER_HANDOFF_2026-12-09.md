@@ -1,0 +1,28 @@
+# HIMS · G01 — expediente para dictamen independiente
+
+**Estado: PENDIENTE de ratificación; revisión técnica del autor consolidada.** Marco 2026-12-08.3, corte financiero Q3 2026, último FY 2025, base estimada FY2026, referencia congelada 14,87 USD (04/12/2026), horizonte 31/12/2031, valoración QA11 intacta. El candidato base de esta consolidación es `9669cd9f251a9b7cbe10736ba97ce56c2392318a`. El revisor deberá fijar los blobs finales del informe y modelos al emitir su dictamen; este documento no sustituye esa identificación ni afirma aprobación. Protocolo institucional: [THESIS_RESEARCH_PROTOCOL](../../../docs/THESIS_RESEARCH_PROTOCOL.md) (ruta desde la raíz: docs/THESIS_RESEARCH_PROTOCOL.md).
+
+## Evidencia reutilizable y pruebas pendientes
+
+| Reserva | Evidencia actual | Residuo y decisión que debe documentar el revisor |
+| --- | --- | --- |
+| R1 | 1.476 cierres archivados, 61 cierres mensuales y 60 rentabilidades; contraste de proveedores y cinco comparaciones de rendimiento del emisor, más 12 ventanas/22 comparaciones de este expediente. Máxima discrepancia de estas últimas: 0.04978394 pp. Q3 Note 17 acredita ausencia de dividendos hasta septiembre de 2026. | No hay cadena primaria íntegra de ajustes y acciones corporativas posteriores; BIL es proxy. El alfa histórico es diagnóstico, no driver de la valoración; IC incluye cero. El revisor debe decidir si la evidencia triangulada permite una reserva limitada o exige sustituir/restringir la afirmación de retorno total. No se afirma que la falta de significación elimine una obligación de trazabilidad. |
+| R2 | Corpus SEC archivado hasta 06/12; Form144 del 07/12 identificado y contenido primario indexado previamente cotejado; ruta del CIK declarante corregida. Índices contrastados el 09/12 no muestran nueva comunicación financiera material. | Acceso directo al índice vivo, original XML y cobertura completa del día no disponibles. No hay confirmación de venta ni liquidación de adquisición. Separar ausencia de hallazgo de prueba de ausencia. Para el corte histórico, el revisor debe valorar materialidad de esta laguna; una actualización posterior requiere contrastar nuevas comunicaciones. |
+| R3 | Núcleo documental: 5 anuales, 18 trimestrales, 6 proxies, 24 calls, 24 períodos de cartas/presentaciones y estados de pares. Remuneraciones 19/19 sumas, propiedad 13/13, cinco sistemas de incentivos, nueva evidencia de perfiles, contratos y regulación. Tres enmiendas reabiertas y cinco hashes coincidentes. | Cobertura por relevancia, no equivalencia de archivos a lecturas exhaustivas. Datos privados de rivales, anexos redactados, exacta cuantía elegible de EUC, calendario judicial y liquidación de 1/12 no certificados. Revisor comprueba fuentes críticas y decide reservas; efectos económicos y conciliación de pasivos/gastos en G02/G03. |
+| R4 | Registro central y expedientes enlazados en candidato; 71 referencias locales únicas MD y 14 HTML existentes en árbol previsto, cero ausencias. | Verificación de presencia, no semántica. Revisor debe comprobar localizadores materiales y clasificación observado/hipótesis/derivado. G03 exige trazabilidad integral por número/operando; G05 render y equivalencia. |
+| R5 | Expediente y pruebas reproducibles preparados para otro revisor. | No existe dictamen independiente nuevo acreditado en este trabajo. No autoaprobar ni extender autorización QA12. |
+
+## Expedientes a revisar
+
+- [Registro documental G01](G01_DOCUMENT_REGISTER.json), [acta inicial](G01_DOCUMENT_REVIEW_2026-12-08.md), [seguimiento](G01_FOLLOWUP_2026-12-09.md), [fuentes primarias](G01_PRIMARY_SOURCE_REVIEW_2026-12-09.json).
+- [Contraste de series y HC3](G01_ALPHA_CROSSCHECK_2026-12-09.json), [nuevo contraste y SEC](G01_MARKET_FRESHNESS_CLOSURE_2026-12-09.json), reproducir con `python3 reproduce_g01_primary_checks.py`.
+- [Conciliación SEC y compensación](G01_SEC_PROXY_RECONCILIATION_2026-12-09.json), [titularidad e incentivos](G01_OWNERSHIP_INCENTIVES_2026-12-09.json), [dirección de competidores](G01_COMPETITOR_LEADERSHIP_2026-12-09.json).
+- [Contratos y procedimiento judicial](G01_CONTRACT_LEGAL_RECONCILIATION_2026-12-09.json), [enmiendas y calendario](G01_AMENDMENTS_RECONCILIATION_2026-12-09.json), [drivers G02](G02_DISCLOSURE_DRIVERS_2026-12-09.json).
+
+## Condición de entrega
+
+El analista no afirma que todas las fuentes materiales estén leídas ni que las reservas sean automáticamente no bloqueantes. El revisor debe abrir evidencia primaria suficiente, fijar versión exacta, reproducir cálculos documentales, revisar una muestra fundada de afirmaciones materiales y emitir su propio dictamen, con motivo para cada reserva. El corpus histórico en Drive se ha reutilizado sin duplicar, sin publicar identificadores privados. Los registros derivados no son originales. R2 no acredita ausencia exhaustiva de nuevas comunicaciones. R1 no acredita serie primaria completa. R3 no garantiza financiación ni resultados jurídicos. Se puede trabajar G02 en paralelo, pero la ratificación sigue el orden institucional. El informe publicado y sus targets no se han promovido ni cambiado.
+
+## Comprobación técnica posterior — candidato exacto
+
+[Acta técnica del autor](G01_AUTHOR_READINESS_2026-12-09.json): revisión fijada a `9f68c617c8da575d91923b594dc6aa752c40f482`, 14 magnitudes materiales conciliadas con el 10-K, 10-Q y proxy, mapa histórico de 66 rangos sin huecos para las 1.102 líneas del informe anterior, previsualización CI superada. El juicio del autor propone reservas delimitadas y solicita decisión independiente, no ratificación propia. El informe y el modelo quedan intactos. [Trabajo G02 de calidad del crecimiento](G02_GROWTH_QUALITY_2026-12-09.json) se conserva por separado hasta revisión e integración.

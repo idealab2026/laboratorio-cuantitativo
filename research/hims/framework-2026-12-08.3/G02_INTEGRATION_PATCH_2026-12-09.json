@@ -1,0 +1,2315 @@
+{
+  "schema": "midas_g02_integration_patch_v1",
+  "company": "Hims & Hers Health, Inc.",
+  "ticker": "HIMS",
+  "as_of_date": "2026-12-09",
+  "status": "staged_author_patch_not_applied_to_candidate",
+  "base_commit": "e4445202ee402d66845da855f8c04115a6d63ba8",
+  "base_report_blob": "b45706eb4a87fc6f58b94ae3434dcc6aeb6c3898",
+  "base_html_blob": "0960c27a0173d2fc98455cce82eccaa19ef5f223",
+  "base_history_blob": "0724c35bc26a3ac227c6a3bfa9ca574489ac8d48",
+  "scope": "Consolidate eleven G02 workpapers into exact-anchor report edits, applied in memory to exact candidate. Reuse earlier source evidence, no fresh external source verification. No merge, report modification, HTML render, valuation change or promotion.",
+  "inventory": [
+    {
+      "id": "growth",
+      "file": "G02_GROWTH_QUALITY_2026-12-09.json",
+      "blob_sha": "cd1a01986c641dd30938124ed2ce54348241fbb4",
+      "calculation_records": 0,
+      "checks_recorded": 6,
+      "checks_true": 6
+    },
+    {
+      "id": "disclosure",
+      "file": "G02_DISCLOSURE_DRIVERS_2026-12-09.json",
+      "blob_sha": "2fea75abfcb7d97e0668f3cf4ebf06e5963a318e",
+      "calculation_records": 0,
+      "checks_recorded": 0,
+      "checks_true": 0
+    },
+    {
+      "id": "cash",
+      "file": "G02_CASH_QUALITY_AND_REBATES_2026-12-09.json",
+      "blob_sha": "06a0735a30b7ec4d6b6f474836fcc1e186c1a5ac",
+      "calculation_records": 33,
+      "checks_recorded": 4,
+      "checks_true": 4
+    },
+    {
+      "id": "unit",
+      "file": "G02_UNIT_ECONOMICS_MOAT_2026-12-09.json",
+      "blob_sha": "2a8a5c890f2af9c7e7fd49af04fb7ab7412fbaf0",
+      "calculation_records": 86,
+      "checks_recorded": 8,
+      "checks_true": 8
+    },
+    {
+      "id": "capital",
+      "file": "G02_CAPITAL_ALLOCATION_ACQUISITIONS_2026-12-09.json",
+      "blob_sha": "542ad69147596510c62ba78921c195277e518006",
+      "calculation_records": 88,
+      "checks_recorded": 11,
+      "checks_true": 11
+    },
+    {
+      "id": "guide",
+      "file": "G02_GUIDANCE_2030_CREDIBILITY_2026-12-09.json",
+      "blob_sha": "50155c16d658cdfdb61730c55b31bb87dad26b61",
+      "calculation_records": 98,
+      "checks_recorded": 12,
+      "checks_true": 12
+    },
+    {
+      "id": "risk",
+      "file": "G02_REGULATORY_SUPPLIER_RISK_2026-12-09.json",
+      "blob_sha": "4008ca16369d7d215c606fcc46808f0b1901f857",
+      "calculation_records": 48,
+      "checks_recorded": 5,
+      "checks_true": 5
+    },
+    {
+      "id": "coverage",
+      "file": "G02_COVERAGE_OMISSIONS_HANDOFF_2026-12-09.json",
+      "blob_sha": "48e3aac33960ea76851479e695ba18595a56c5ab",
+      "calculation_records": 41,
+      "checks_recorded": 7,
+      "checks_true": 7
+    },
+    {
+      "id": "board",
+      "file": "G02_BOARD_EXECUTIVE_DILIGENCE_2026-12-09.json",
+      "blob_sha": "b3b750a0a45ed535f3a9e09dedcdaad4431ef817",
+      "calculation_records": 58,
+      "checks_recorded": 16,
+      "checks_true": 16
+    },
+    {
+      "id": "intl",
+      "file": "G02_INTERNATIONAL_MARKETS_2026-12-09.json",
+      "blob_sha": "947df35c888181d4877f89193781dfcddbafc60e",
+      "calculation_records": 64,
+      "checks_recorded": 16,
+      "checks_true": 16
+    },
+    {
+      "id": "consensus",
+      "file": "G02_INTERNATIONAL_CONSENSUS_2026-12-09.json",
+      "blob_sha": "2aa9dd63b57673dc7e99937595030c44401a2a5d",
+      "calculation_records": 44,
+      "checks_recorded": 7,
+      "checks_true": 7
+    }
+  ],
+  "patch_operations": [
+    {
+      "id": "P01",
+      "section": "1.2",
+      "old_text": "### 1.2. Principales magnitudes financieras",
+      "new_text": "### 1.2. Principales magnitudes financieras\n\nLectura conjunta de G02: la escala comercial no garantiza rentabilidad por cliente ni caja distribuible. En nueve meses, el FCF de caja pasó de 59,98 a 10,81 MUSD, pese a la mejora de los cambios netos operativos. Las ventas Base están próximas al consenso provisional; el punto diferencial a investigar es la conversión a beneficio y caja, el retorno adquirido y la financiación. Se conserva QA11. [CASH QUALITY AND REBATES](G02_CASH_QUALITY_AND_REBATES_2026-12-09.json); [CAPITAL ALLOCATION ACQUISITIONS](G02_CAPITAL_ALLOCATION_ACQUISITIONS_2026-12-09.json); [INTERNATIONAL CONSENSUS](G02_INTERNATIONAL_CONSENSUS_2026-12-09.json)\n\n",
+      "evidence": [
+        "G02_CASH_QUALITY_AND_REBATES_2026-12-09.json",
+        "G02_CAPITAL_ALLOCATION_ACQUISITIONS_2026-12-09.json",
+        "G02_INTERNATIONAL_CONSENSUS_2026-12-09.json"
+      ],
+      "affected_figures": [],
+      "note": "",
+      "anchor_matches": 1
+    },
+    {
+      "id": "P02",
+      "section": "2.1",
+      "old_text": "### 2.1. Diagrama Sankey del modelo de negocio",
+      "new_text": "### 2.1. Diagrama Sankey del modelo de negocio\n\nEl mapa causal debe distinguir plataforma, profesionales con decisión clínica, farmacia propia o externa, medicamentos y servicios, reconocimiento bruto/principal frente a neto/agente, captación, prestación y capital. La expansión internacional altera estos papeles. No asignar anchuras monetarias por especialidad sin desglose. [DISCLOSURE DRIVERS](G02_DISCLOSURE_DRIVERS_2026-12-09.json); [INTERNATIONAL MARKETS](G02_INTERNATIONAL_MARKETS_2026-12-09.json); [INTERNATIONAL CONSENSUS](G02_INTERNATIONAL_CONSENSUS_2026-12-09.json); [REGULATORY SUPPLIER RISK](G02_REGULATORY_SUPPLIER_RISK_2026-12-09.json)\n\n",
+      "evidence": [
+        "G02_DISCLOSURE_DRIVERS_2026-12-09.json",
+        "G02_INTERNATIONAL_MARKETS_2026-12-09.json",
+        "G02_INTERNATIONAL_CONSENSUS_2026-12-09.json",
+        "G02_REGULATORY_SUPPLIER_RISK_2026-12-09.json"
+      ],
+      "affected_figures": [
+        "business_sankey",
+        "business_canvas"
+      ],
+      "note": "",
+      "anchor_matches": 1
+    },
+    {
+      "id": "P03",
+      "section": "2.4",
+      "old_text": "Hers se aproximó al 45% en Q3 de 2026.",
+      "new_text": "Hers representó aproximadamente el 45% de los ingresos de EE. UU. en Q3 de 2026, no de las ventas mundiales. [COVERAGE OMISSIONS HANDOFF](G02_COVERAGE_OMISSIONS_HANDOFF_2026-12-09.json)",
+      "evidence": [
+        "G02_COVERAGE_OMISSIONS_HANDOFF_2026-12-09.json"
+      ],
+      "affected_figures": [
+        "revenue_mix"
+      ],
+      "note": "Correct denominator.",
+      "anchor_matches": 1
+    },
+    {
+      "id": "P04",
+      "section": "2.4",
+      "old_text": "### 2.4. Segmentos de actividad y distribución geográfica",
+      "new_text": "### 2.4. Segmentos de actividad y distribución geográfica\n\nZAVA se incorpora en julio de 2025, Livewell permite la entrada en Canadá en diciembre de 2025 y Eucalyptus se incorpora desde junio de 2026. Las conversiones de Pilot y Juniper en marcas Hims y Hers no equivalen a nuevas altas. España es presencia mencionada por el grupo, sin perímetro comercial verificado. En TTM septiembre de 2026, los ingresos internacionales ascienden a 506,53 MUSD y representan el 17,65% del total, por jurisdicción de la entidad y no nacionalidad del cliente. [INTERNATIONAL MARKETS](G02_INTERNATIONAL_MARKETS_2026-12-09.json); [INTERNATIONAL CONSENSUS](G02_INTERNATIONAL_CONSENSUS_2026-12-09.json)\n\n",
+      "evidence": [
+        "G02_INTERNATIONAL_MARKETS_2026-12-09.json",
+        "G02_INTERNATIONAL_CONSENSUS_2026-12-09.json"
+      ],
+      "affected_figures": [
+        "revenue_mix"
+      ],
+      "note": "",
+      "anchor_matches": 1
+    },
+    {
+      "id": "P05",
+      "section": "2.11",
+      "old_text": "### 2.11. Canvas — Fuentes de ingresos",
+      "new_text": "### 2.11. Canvas — Fuentes de ingresos\n\nZAVA en Irlanda separa consulta y medicamento dispensado por la farmacia del paciente; no debe contabilizarse todo ese gasto como ventas de HIMS. La facturación bruta anualizada preadquisición de Eucalyptus no equivale a ingreso GAAP ni ARR contractual. Verificar principal/agente y conciliación bruto/neto. [INTERNATIONAL MARKETS](G02_INTERNATIONAL_MARKETS_2026-12-09.json); [INTERNATIONAL CONSENSUS](G02_INTERNATIONAL_CONSENSUS_2026-12-09.json)\n\n",
+      "evidence": [
+        "G02_INTERNATIONAL_MARKETS_2026-12-09.json",
+        "G02_INTERNATIONAL_CONSENSUS_2026-12-09.json"
+      ],
+      "affected_figures": [
+        "business_canvas"
+      ],
+      "note": "",
+      "anchor_matches": 1
+    },
+    {
+      "id": "P06",
+      "section": "3.6",
+      "old_text": "### 3.6. PESTEL — entorno legal",
+      "new_text": "### 3.6. PESTEL — entorno legal\n\nEl 10-Q comunica remisión por HHS al DOJ, sin acreditarse aquí acusación formal ni resolución. El anuncio de Lilly incorpora compromiso de no ofrecer copias compuestas de sus GLP-1; no se publican márgenes de compra ni exclusividad. Los grupos médicos afiliados consolidados como VIE no equivalen a propiedad legal de la actividad clínica. Dispensación, publicidad y acceso a fármacos dependen del país. [REGULATORY SUPPLIER RISK](G02_REGULATORY_SUPPLIER_RISK_2026-12-09.json); [INTERNATIONAL MARKETS](G02_INTERNATIONAL_MARKETS_2026-12-09.json); [INTERNATIONAL CONSENSUS](G02_INTERNATIONAL_CONSENSUS_2026-12-09.json)\n\n",
+      "evidence": [
+        "G02_REGULATORY_SUPPLIER_RISK_2026-12-09.json",
+        "G02_INTERNATIONAL_MARKETS_2026-12-09.json",
+        "G02_INTERNATIONAL_CONSENSUS_2026-12-09.json"
+      ],
+      "affected_figures": [
+        "pestel",
+        "porter"
+      ],
+      "note": "",
+      "anchor_matches": 1
+    },
+    {
+      "id": "P07",
+      "section": "3.7",
+      "old_text": "### 3.7. Tamaño de mercado: TAM, SAM y SOM",
+      "new_text": "### 3.7. Tamaño de mercado: TAM, SAM y SOM\n\n**Necesidad clínica, no TAM monetario.** No agregar encuestas de distintas edades, fechas y métodos.\n\n| Geografía | Período | Edad | Método | Exceso de peso | Obesidad |\n| --- | --- | --- | --- | --- | --- |\n| England | 2024 | 16+ | measured BMI HSE | 66,0% | 30,0% |\n| Germany | 2019–2020 | 18+ | self-reported height/weight GEDA | 53,5% | 19,0% |\n| Australia | 2022–2024 | 18+ | measured NHMS | 67,0% | 33,0% |\n| Canada | 2022–2024 | 18–79 | measured CHMS | 68,0% | 33,0% |\n| España | 2025 | 18+ | ESdE INE | 54,4% | 17,2% |\n| Francia | 2025 | Adultos | Resumen oficial | N/D | 17,4% |\n| Irlanda | 2024 | 15+ | Autodeclarada | Por sexo; sin total ponderado | N/D |\n| Japón | 2024 | N/D | Encuesta localizada | N/D | N/D |\n\nPara SAM/SOM faltan elegibilidad, acceso, capacidad de pago, persistencia, precio reconocido y competencia. No se dispone de una serie homogénea de mercado privado. [INTERNATIONAL MARKETS](G02_INTERNATIONAL_MARKETS_2026-12-09.json); [INTERNATIONAL CONSENSUS](G02_INTERNATIONAL_CONSENSUS_2026-12-09.json)\n\n",
+      "evidence": [
+        "G02_INTERNATIONAL_MARKETS_2026-12-09.json",
+        "G02_INTERNATIONAL_CONSENSUS_2026-12-09.json"
+      ],
+      "affected_figures": [],
+      "note": "",
+      "anchor_matches": 1
+    },
+    {
+      "id": "P08",
+      "section": "3.13",
+      "old_text": "### 3.13. Porter — poder de negociación de los proveedores",
+      "new_text": "### 3.13. Porter — poder de negociación de los proveedores\n\nLos documentos del emisor reconocen ofertas dependientes de uno o pocos proveedores. No cuantifican peso por contraparte. La concentración de clientes en ventas es distinta de la concentración de derechos de cobro. Acceso de marca y RPA no garantizan autonomía, margen mayorista ni cobro inmediato de bonificaciones. [COVERAGE OMISSIONS HANDOFF](G02_COVERAGE_OMISSIONS_HANDOFF_2026-12-09.json); [REGULATORY SUPPLIER RISK](G02_REGULATORY_SUPPLIER_RISK_2026-12-09.json); [CASH QUALITY AND REBATES](G02_CASH_QUALITY_AND_REBATES_2026-12-09.json)\n\n",
+      "evidence": [
+        "G02_COVERAGE_OMISSIONS_HANDOFF_2026-12-09.json",
+        "G02_REGULATORY_SUPPLIER_RISK_2026-12-09.json",
+        "G02_CASH_QUALITY_AND_REBATES_2026-12-09.json"
+      ],
+      "affected_figures": [
+        "porter"
+      ],
+      "note": "",
+      "anchor_matches": 1
+    },
+    {
+      "id": "P09",
+      "section": "3.14",
+      "old_text": "### 3.14. Análisis individualizado de competidores",
+      "new_text": "### 3.14. Análisis individualizado de competidores\n\n**Panel de competencia internacional.** Rivales y sustitutos por geografía; no equivalen a pares bursátiles puros.\n\n| Mercado | Rivales y sustitutos | Acceso y financiación | Transmisión económica |\n| --- | --- | --- | --- |\n| UK (England for public health data) | Boots Online Doctor; MedExpress; NHS England | NHS prioritises 220,000 people over first three years of rollout; not actual prescriptions or total eligible. Private care may fill waiting/access gaps, but public expansion can substitute. | Test private affordability, conversion, retention and channel margin; don't transfer US subscription ARPU. |\n| Germany | DoktorABC; TeleClinic / DocMorris (SIX: DOCM) | GKV statutory exclusion for weight-reduction Wegovy/tirzepatide, not all approved uses or every private coverage contract. May favour self-pay channels but lowers affordability. | Both demand and ability to monetize constrained by reimbursement, price competition and local pharmacy/prescribing arrangement. Compare contribution, not total pharma orders. |\n| Australia | Mosh; My Weight Loss Clinic | Access and rebate eligibility vary; no assertion of universal Medicare/PBS coverage. TGA broadly restricts public prescription-drug advertising including indirect promotion. | Rebranding may affect churn, conversion, cost of acquisition; measure same-cohort data after transition and marketing under local rules. Large clinical-need pool is not all paying demand. |\n| Canada | Felix Health | Generic competition and savings programs may reduce cost barrier but compress revenue per treatment and/or supplier costs; no universal coverage inference. Health Canada approval/market status verified for multiple manufacturers. Apotex ANDS reference Ozempic; don't infer all labels or clinical eligibility. | Same starting numerical price in different units is evidence of competitive offers, not like-for-like superiority. Generic access not exclusive. Track net retained contribution and treatment persistency. |\n| France | Qare general/specialty video care and Shape subscription | Ameli reports Wegovy/Mounjaro reimbursement from 2026-06-15 in defined obesity cases after failed nutritional management; thresholds and specialist initial prescription requirements. ZAVA weight management states non-reimbursed framework. | Coverage may improve affordability in eligible subset but compete with private-pay pathway; local billing, acquisition cost and retained service margin matter, not aggregate drug spend. |\n| Ireland | Webdoctor online prescription/GP/specialist weight management | HSE says named public schemes do not cover Wegovy and tirzepatide in consulted guidance. Eligibility and reimbursement subject to current local decisions; no full policy audit. | Service-only monetization differs from integrated product revenue. Price comparisons require same treatment and follow-up scope; no estimate of country product margins. |\n| Spain | Foliqs (dermatology care subscription, no medicine sales); DermaPeople (online dermatology visits) | RDL1/2015 art2.5 forbids telematic/correspondence sale of prescription medicines; RD870/2013 regulates nonprescription online pharmacy sales. Separate teleconsultation/prescribing and lawful dispensing. Selected BIFIMED entries for Wegovy/Mounjaro not funded; avoid extrapolating across all strengths/indications or future funding changes. | Potential service/consultation-centric model, separate local pharmacy arrangements and revenue-recognition implications. ECV income gradient reinforces that clinical need does not establish self-pay affordability. No conclusion that HIMS operates illegally or has implemented a specific local model. |\n| Japan | DMM Online Clinic private-pay weight management | MHLW online-care guidance rejects text/email-only consultation; separate optimal-use guidance imposes requirements for insured obesity medicines and facilities. No claim that every telehealth offering is covered or noncompliant. | Local delivery, physician modality, care costs and insurance eligibility affect monetization; US asynchronous customer journey cannot be assumed transferable. Population prevalence not extracted and no local market share. |\n\nDocMorris/TeleClinic es un comparable parcial: 1,5 millones de clientes activos de TeleClinic en junio de 2026, no suscriptores homogéneos. Digital Services incluye otros servicios. LifeMD también anunció acceso a ambos fabricantes de marca y tiene infraestructura integrada. Liderazgo local, comparables económicos y términos contractuales pendientes; no inventar cuotas ni márgenes. [INTERNATIONAL MARKETS](G02_INTERNATIONAL_MARKETS_2026-12-09.json); [INTERNATIONAL CONSENSUS](G02_INTERNATIONAL_CONSENSUS_2026-12-09.json); [UNIT ECONOMICS MOAT](G02_UNIT_ECONOMICS_MOAT_2026-12-09.json)\n\n",
+      "evidence": [
+        "G02_INTERNATIONAL_MARKETS_2026-12-09.json",
+        "G02_INTERNATIONAL_CONSENSUS_2026-12-09.json",
+        "G02_UNIT_ECONOMICS_MOAT_2026-12-09.json"
+      ],
+      "affected_figures": [
+        "competitive_position"
+      ],
+      "note": "",
+      "anchor_matches": 1
+    },
+    {
+      "id": "P10",
+      "section": "3.15",
+      "old_text": "### 3.15. Cuotas de mercado y posicionamiento competitivo",
+      "new_text": "### 3.15. Cuotas de mercado y posicionamiento competitivo\n\n**Muestra estadounidense seleccionada.** Datos de transacciones Bloomberg Second Measure reproducidos por el emisor; no cuota total ni datos auditados por operador.\n\n| Año | HIMS ventas muestra | Roman ventas muestra | HIMS clientes muestra | Roman clientes muestra |\n| --- | --- | --- | --- | --- |\n| 2021 | 13,0% | 11,7% | 11,7% | 10,9% |\n| 2022 | 23,2% | 10,1% | 23,5% | 11,4% |\n| 2023 | 33,7% | 8,0% | 36,3% | 8,5% |\n| 2024 | 47,5% | 13,5% | 47,3% | 15,4% |\n| 2025 | 51,9% | 22,9% | 48,5% | 24,8% |\n\nEl avance de Roman es una señal de rivalidad; no se presume moat inexpugnable. [DISCLOSURE DRIVERS](G02_DISCLOSURE_DRIVERS_2026-12-09.json)\n\n",
+      "evidence": [
+        "G02_DISCLOSURE_DRIVERS_2026-12-09.json"
+      ],
+      "affected_figures": [
+        "competitive_position"
+      ],
+      "note": "",
+      "anchor_matches": 1
+    },
+    {
+      "id": "P11",
+      "section": "4.1",
+      "old_text": "### 4.1. Capacidades comerciales",
+      "new_text": "### 4.1. Capacidades comerciales\n\n**Economía agregada, USD por suscriptor medio y mes.** Incluye compradores no suscritos y cambios de mix/perímetro; no economía de cohorte.\n\n| Magnitud | Q3 2025 | Q3 2026 |\n| --- | --- | --- |\n| Ingresos | 81,33 | 104,52 |\n| Beneficio bruto | 60,02 | 59,78 |\n| Marketing | 31,52 | 29,03 |\n| Beneficio bruto menos marketing | 28,50 | 30,75 |\n| Residual tras marketing y operaciones | 18,07 | 18,16 |\n| EBIT | 1,60 | -7,76 |\n\nLa retención superior al 85% divulgada se refiere a ingresos online de suscripciones maduras; payback usa beneficio bruto online acumulado frente a captación pagada, antes de costes corporativos. No son churn universal ni LTV/CAC plenamente cargado. [UNIT ECONOMICS MOAT](G02_UNIT_ECONOMICS_MOAT_2026-12-09.json); [DISCLOSURE DRIVERS](G02_DISCLOSURE_DRIVERS_2026-12-09.json)\n\n",
+      "evidence": [
+        "G02_UNIT_ECONOMICS_MOAT_2026-12-09.json",
+        "G02_DISCLOSURE_DRIVERS_2026-12-09.json"
+      ],
+      "affected_figures": [
+        "operating_kpis"
+      ],
+      "note": "",
+      "anchor_matches": 1
+    },
+    {
+      "id": "P12",
+      "section": "4.5",
+      "old_text": "### 4.5. Ventajas competitivas (MOAT)",
+      "new_text": "### 4.5. Ventajas competitivas (MOAT)\n\nEl margen bruto menos marketing de HIMS pasó del 35,04% al 29,42% entre Q3 comparables; LifeMD del 37,93% al 40,06%. Son subtotales consolidados con mezcla y clasificaciones distintas; no contribución individual. La escala y el acceso a medicamentos no acreditan moat duradero. Exigir retención, captación y prestación comparables y retorno de capital. [UNIT ECONOMICS MOAT](G02_UNIT_ECONOMICS_MOAT_2026-12-09.json); [REGULATORY SUPPLIER RISK](G02_REGULATORY_SUPPLIER_RISK_2026-12-09.json); [INTERNATIONAL MARKETS](G02_INTERNATIONAL_MARKETS_2026-12-09.json)\n\n",
+      "evidence": [
+        "G02_UNIT_ECONOMICS_MOAT_2026-12-09.json",
+        "G02_REGULATORY_SUPPLIER_RISK_2026-12-09.json",
+        "G02_INTERNATIONAL_MARKETS_2026-12-09.json"
+      ],
+      "affected_figures": [
+        "moat_map",
+        "vrio"
+      ],
+      "note": "",
+      "anchor_matches": 1
+    },
+    {
+      "id": "P13",
+      "section": "5.2",
+      "old_text": "### 5.2. Evolución histórica de ingresos y beneficios",
+      "new_text": "### 5.2. Evolución histórica de ingresos y beneficios\n\nEl peso de Q4 en ventas anuales fue 32,59% en 2024 y 26,32% en 2025. Crecimiento, compras y cadencias impiden identificar estacionalidad estable o aislar precio/volumen orgánico. [COVERAGE OMISSIONS HANDOFF](G02_COVERAGE_OMISSIONS_HANDOFF_2026-12-09.json); [GROWTH QUALITY](G02_GROWTH_QUALITY_2026-12-09.json)\n\n",
+      "evidence": [
+        "G02_COVERAGE_OMISSIONS_HANDOFF_2026-12-09.json",
+        "G02_GROWTH_QUALITY_2026-12-09.json"
+      ],
+      "affected_figures": [
+        "revenue_growth"
+      ],
+      "note": "",
+      "anchor_matches": 1
+    },
+    {
+      "id": "P14",
+      "section": "5.3",
+      "old_text": "### 5.3. Estructura de costes y márgenes",
+      "new_text": "### 5.3. Estructura de costes y márgenes\n\n**Puente de EBIT Q3 2025–Q3 2026, MUSD.** Escala a margen bruto previo: +215,06; residual de margen/mezcla: −147,92; aumento de gastos operativos: −145,09. Conciliación mecánica, no causal por producto. G&A explica el 48,80% del incremento de gastos operativos. A ingresos y gastos constantes de Q3 2026, el margen bruto de equilibrio sería 64,62%; no previsión. [GROWTH QUALITY](G02_GROWTH_QUALITY_2026-12-09.json); [UNIT ECONOMICS MOAT](G02_UNIT_ECONOMICS_MOAT_2026-12-09.json)\n\n",
+      "evidence": [
+        "G02_GROWTH_QUALITY_2026-12-09.json",
+        "G02_UNIT_ECONOMICS_MOAT_2026-12-09.json"
+      ],
+      "affected_figures": [
+        "profit_margins"
+      ],
+      "note": "",
+      "anchor_matches": 1
+    },
+    {
+      "id": "P15",
+      "section": "5.4",
+      "old_text": "### 5.4. Generación de flujo de caja libre",
+      "new_text": "### 5.4. Generación de flujo de caja libre\n\n**Calidad del FCF (MUSD).** El diagnóstico sin cambios operativos no es FCF normalizado futuro.\n\n| Magnitud | 9M2025 | 9M2026 |\n| --- | --- | --- |\n| CFO antes de cambios operativos | 255,817 | 87,124 |\n| Cambios en activos y pasivos operativos | -17,123 | 31,686 |\n| CFO | 238,694 | 118,810 |\n| CapEx caja | 178,710 | 107,997 |\n| FCF caja | 59,984 | 10,813 |\n| FCF con cambios operativos netos cero | 77,107 | -20,873 |\n\nPagos de compras fuera de CFO: 492,136 MUSD; FCF menos esos pagos: -481,323 MUSD. Diagnóstico de uso de caja, no FCFF. No deducir de nuevo pagos operativos ya incluidos. [CASH QUALITY AND REBATES](G02_CASH_QUALITY_AND_REBATES_2026-12-09.json); [CAPITAL ALLOCATION ACQUISITIONS](G02_CAPITAL_ALLOCATION_ACQUISITIONS_2026-12-09.json)\n\n",
+      "evidence": [
+        "G02_CASH_QUALITY_AND_REBATES_2026-12-09.json",
+        "G02_CAPITAL_ALLOCATION_ACQUISITIONS_2026-12-09.json"
+      ],
+      "affected_figures": [
+        "cash_conversion",
+        "capital_allocation"
+      ],
+      "note": "",
+      "anchor_matches": 1
+    },
+    {
+      "id": "P16",
+      "section": "5.5",
+      "old_text": "### 5.5. Balance y endeudamiento",
+      "new_text": "### 5.5. Balance y endeudamiento\n\nCompromisos de compra con plazo remanente superior a un año: 62,1 MUSD, inventarios y tecnología, no solo medicamentos. Compromisos contractuales totales a doce meses: 56,34% al corte de septiembre. No duplicar obligaciones ya modeladas; RPA vivo y pagos posteriores no certificados. [REGULATORY SUPPLIER RISK](G02_REGULATORY_SUPPLIER_RISK_2026-12-09.json); [CASH QUALITY AND REBATES](G02_CASH_QUALITY_AND_REBATES_2026-12-09.json); [CAPITAL ALLOCATION ACQUISITIONS](G02_CAPITAL_ALLOCATION_ACQUISITIONS_2026-12-09.json)\n\n",
+      "evidence": [
+        "G02_REGULATORY_SUPPLIER_RISK_2026-12-09.json",
+        "G02_CASH_QUALITY_AND_REBATES_2026-12-09.json",
+        "G02_CAPITAL_ALLOCATION_ACQUISITIONS_2026-12-09.json"
+      ],
+      "affected_figures": [
+        "leverage"
+      ],
+      "note": "",
+      "anchor_matches": 1
+    },
+    {
+      "id": "P17",
+      "section": "5.6",
+      "old_text": "### 5.6. ROIC y tasa de reinversión",
+      "new_text": "### 5.6. ROIC y tasa de reinversión\n\n**Sensibilidad a la definición de capital invertido.**\n\n| Período | NOPAT MUSD | ROIC proxy anterior | ROIC incluyendo obligaciones de adquisición |\n| --- | --- | --- | --- |\n| FY2025 | 79,21 | 20,09% | 17,62% |\n| TTM2026 | -232,48 | -29,83% | -19,44% |\n\nLa sensibilidad amplia puede incluir componentes de servicio; no es reclasificación definitiva. Un denominador mayor hace menos negativo el ROIC con NOPAT negativo; no significa mejor desempeño. Requiere ponderación por fecha de compra y clasificación de caja y obligaciones. [CAPITAL ALLOCATION ACQUISITIONS](G02_CAPITAL_ALLOCATION_ACQUISITIONS_2026-12-09.json)\n\n",
+      "evidence": [
+        "G02_CAPITAL_ALLOCATION_ACQUISITIONS_2026-12-09.json"
+      ],
+      "affected_figures": [
+        "roic_reinvestment"
+      ],
+      "note": "",
+      "anchor_matches": 1
+    },
+    {
+      "id": "P18",
+      "section": "5.7",
+      "old_text": "MUSD; WC = clientes+inventarios−proveedores−ingresos diferidos. ΔWC incluye cambios de perímetro; no confundir con flujo orgánico.",
+      "new_text": "MUSD; WC proxy = derechos de cobro netos + inventarios − proveedores − ingresos diferidos. Los derechos de cobro incluyen bonificaciones de fabricantes; comparabilidad condicionada a la reclasificación divulgada. ΔWC de balance incluye cambios de perímetro; no equivale a cambios operativos de la cuenta de flujos. [CASH QUALITY AND REBATES](G02_CASH_QUALITY_AND_REBATES_2026-12-09.json)",
+      "evidence": [
+        "G02_CASH_QUALITY_AND_REBATES_2026-12-09.json"
+      ],
+      "affected_figures": [],
+      "note": "",
+      "anchor_matches": 1
+    },
+    {
+      "id": "P19",
+      "section": "5.7",
+      "old_text": "| Período | Clientes | Inventarios | Proveedores | Otros saldos operativos | Capital circulante | Variación | DSO | DIO | DPO | Fuente |",
+      "new_text": "| Período | Derechos de cobro netos | Inventarios | Proveedores | Otros saldos operativos | Capital circulante | Variación | DSO | DIO | DPO | Fuente |",
+      "evidence": [
+        "G02_CASH_QUALITY_AND_REBATES_2026-12-09.json"
+      ],
+      "affected_figures": [],
+      "note": "",
+      "anchor_matches": 1
+    },
+    {
+      "id": "P20",
+      "section": "5.7",
+      "old_text": "| 2025 | 32,149 | 80,128 | 143,278 | Ingresos diferidos 127,16 | -158,161 | -62,203 | N/D promedio homogéneo | N/D promedio y COGS | N/D promedio y COGS | research/hims/2026-12-08/model/qa10/basis/history_inputs.json, years.2025; FY2025 comparative statements; FY2025 balance |",
+      "new_text": "| 2025 | 32,149 | 80,128 | 143,278 | Ingresos diferidos 127,16 | -158,161 | -62,203 | N/D promedio homogéneo | N/D promedio y COGS | N/D promedio y COGS | research/hims/2026-12-08/model/qa10/basis/history_inputs.json, years.2025; FY2025 comparative statements; FY2025 balance |\n| 30/09/2026 | 427,847 | 107,848 | 515,690 | Ingresos diferidos 144,074 | -124,069 | 34,092 desde dic. 2025 | N/M mezcla de cobros | N/D homogéneo | N/D homogéneo | [CASH QUALITY AND REBATES](G02_CASH_QUALITY_AND_REBATES_2026-12-09.json) |\n\nBonificaciones/descuentos de fabricantes: aproximadamente 80,71% de derechos de cobro. Cobros acumulados RPA no equivalen a saldo vivo; no restarlos mecánicamente de CFO.",
+      "evidence": [
+        "G02_CASH_QUALITY_AND_REBATES_2026-12-09.json"
+      ],
+      "affected_figures": [
+        "working_capital"
+      ],
+      "note": "",
+      "anchor_matches": 1
+    },
+    {
+      "id": "P21",
+      "section": "5.9",
+      "old_text": "### 5.9. Banderas rojas contables",
+      "new_text": "### 5.9. Banderas rojas contables\n\nLa opinión de auditoría FY2025 fue favorable dentro de su alcance; ZAVA quedó excluida de la evaluación y auditoría de ICFR, no de los estados financieros consolidados. La valoración de relaciones comerciales adquiridas fue materia crítica de auditoría, no opinión adversa. Efectividad de controles de divulgación declarada por dirección Q3 no equivale a auditoría independiente FY2026. [COVERAGE OMISSIONS HANDOFF](G02_COVERAGE_OMISSIONS_HANDOFF_2026-12-09.json); [CAPITAL ALLOCATION ACQUISITIONS](G02_CAPITAL_ALLOCATION_ACQUISITIONS_2026-12-09.json); [GUIDANCE 2030 CREDIBILITY](G02_GUIDANCE_2030_CREDIBILITY_2026-12-09.json)\n\n",
+      "evidence": [
+        "G02_COVERAGE_OMISSIONS_HANDOFF_2026-12-09.json",
+        "G02_CAPITAL_ALLOCATION_ACQUISITIONS_2026-12-09.json",
+        "G02_GUIDANCE_2030_CREDIBILITY_2026-12-09.json"
+      ],
+      "affected_figures": [],
+      "note": "",
+      "anchor_matches": 1
+    },
+    {
+      "id": "P22",
+      "section": "6.1",
+      "old_text": "### 6.1. Análisis individual de los principales directivos",
+      "new_text": "### 6.1. Análisis individual de los principales directivos\n\n**Consejo, composición documentada y fechas.** Elección de junio y ampliación de noviembre; independencia anterior salvo nuevo nombramiento. Comités fechados o pendientes de confirmar.\n\n| Consejero | Desde | Independencia al documento | Comité/función | Experiencia | Prueba |\n| --- | --- | --- | --- | --- | --- |\n| Andrew Dudum | 2016 Hims Inc.; 2021 public board | No | CEO/chair, nomination chair | Founder, venture studio and consumer growth | Capital allocation, succession, independent challenge |\n| Deb Autor | 2024-11 | No | Risk (April snapshot); announced Quality & Safety chair Jan2027 | FDA, Mylan, AstraZeneca; Amneal board; regulatory advisory roles | Independence status after executive transition not yet established; regulatory decisions, supplier-related conflicts and clinical oversight |\n| Delos Cosgrove | 2021-01 | Sí, según proxy | No listed committee in April nominee table | Cleveland Clinic CEO 2004–17, Amwell and former View director | Clinical quality and care model; concurrent healthcare interests |\n| Anja Manuel | 2024-04 | Sí, según proxy | Audit, Risk (April snapshot) | Rice Hadley Gates Manuel, State Department, Ripple board | International expansion, policy, financial/risk oversight |\n| Christopher Payne | 2024-03 | Sí, según proxy | Risk chair; Compensation; Nomination (April snapshot) | DoorDash president/COO 2016–23, eBay, Amazon, Robinhood board | Operational scaling, consumer trust and risk management |\n| Andrea Perez | 2021-03 | Sí, según proxy | Compensation chair (April snapshot) | Nike/Jordan women's division, Sony, FP Movement | Brand, Hers contribution and remuneration linked to per-share results |\n| Kåre Schultz | 2024-07 | Sí, según proxy | Risk (April snapshot) | Teva CEO 2017-11–2023-01, Lundbeck CEO, prior Novo COO | Procurement, financing and pharmaceutical governance; assess actual related-party disclosures without inferring conflict from prior employment |\n| David Wells | 2021-01 | Sí, según proxy | Lead independent, Audit chair, Nomination, Risk (April snapshot) | Netflix CFO 2010–19; Wise chair, former Trade Desk director | Acquired accounting, working capital, liquidity, challenge to management, cyber oversight |\n| Kofi Amoo-Gottfried | 2026-06-11 | Sí, según proxy | Compensation planned subject to election; current committee appointment not reconfirmed | Former DoorDash CMO (May 2026 exit per Stitch Fix November proxy), marketing/consumer companies | Acquisition efficiency and remuneration; correct old current-employer description |\n| Andrew Huberman | 2026-11-04 | No | No committee and none expected in 8-K | Neuroscience academic, media/advisory activities | Related-party marketing contract; value contribution, conflict management, scientific claims |\n\nFranklin asumió funciones contables en octubre. Form 4 registra 102.774 RSU concedidas en noviembre, no acciones emitidas. Transición de Deb Autor anunciada para enero de 2027, no consumada. [BOARD EXECUTIVE DILIGENCE](G02_BOARD_EXECUTIVE_DILIGENCE_2026-12-09.json)\n\n",
+      "evidence": [
+        "G02_BOARD_EXECUTIVE_DILIGENCE_2026-12-09.json"
+      ],
+      "affected_figures": [],
+      "note": "",
+      "anchor_matches": 1
+    },
+    {
+      "id": "P23",
+      "section": "6.2",
+      "old_text": "### 6.2. Comparación de equipos directivos con competidores",
+      "new_text": "### 6.2. Comparación de equipos directivos con competidores\n\nLa matriz internacional de §3.14 amplía el universo comercial. Aún faltan perfiles equivalentes de directivos locales, propiedad e incentivos, y comparables financieros completos de pares adicionales. No tratar N/D como cobertura aprobada. [INTERNATIONAL MARKETS](G02_INTERNATIONAL_MARKETS_2026-12-09.json); [INTERNATIONAL CONSENSUS](G02_INTERNATIONAL_CONSENSUS_2026-12-09.json); [BOARD EXECUTIVE DILIGENCE](G02_BOARD_EXECUTIVE_DILIGENCE_2026-12-09.json)\n\n",
+      "evidence": [
+        "G02_INTERNATIONAL_MARKETS_2026-12-09.json",
+        "G02_INTERNATIONAL_CONSENSUS_2026-12-09.json",
+        "G02_BOARD_EXECUTIVE_DILIGENCE_2026-12-09.json"
+      ],
+      "affected_figures": [],
+      "note": "",
+      "anchor_matches": 1
+    },
+    {
+      "id": "P24",
+      "section": "6.3",
+      "old_text": "### 6.3. Trayectoria profesional y reputación",
+      "new_text": "### 6.3. Trayectoria profesional y reputación\n\n**Antecedentes corporativos: contraste selectivo.** Separar fechas de cargo y evento; no imputar responsabilidad personal.\n\n| Responsable | Organización | Mandato | Evento | Resultado documentado | Prueba en HIMS |\n| --- | --- | --- | --- | --- | --- |\n| Deb Autor | Mylan | 2013–2019 quality/regulatory leadership per proxy | 2017 settlement | DOJ announced USD465m corporate settlement of EpiPen rebate/classification allegations. Overlap in corporate tenure, different subject area; no personal responsibility established. | Require robust compliance escalation, pricing/rebate checks and disclosure, not a personal adverse finding. |\n| Kåre Schultz | Teva | Nov2017–Jan2023 CEO | 2013–15 alleged antitrust conduct, 2020 charges, Aug2023 DPA, Oct2024 civil settlement | Charged price-fixing conduct predates his CEO tenure; proceedings during and corporate resolutions after it. 2017–22 debt fell materially. No attribution of alleged conduct or entire deleveraging personally. | Assess both restructuring/deleveraging competence and corporate compliance context; not a prediction of HIMS outcomes. |\n| Delos Cosgrove | View | Mar2021–Aug2024 director | Apr–May2024 Chapter 11 | Company reorganized in Chapter 11 and pre-reorganization equity was cancelled during board tenure. No finding of individual causation or wrongdoing. | Board experience includes adverse financing outcomes; examine financing discipline and mitigation, not biography-only ranking. |\n| Anja Manuel | Ripple Labs | Director from Aug2017 per proxy | 2020 enforcement, Aug2024 final judgment, Aug2025 appeals dismissed | SEC confirms remaining final judgment against Ripple, including $125,035,150 civil penalty and injunction. The enforcement release does not establish personal responsibility of Manuel. | International and regulatory expertise does not eliminate organizational regulatory risk. |\n| Christopher Payne; Kofi Amoo-Gottfried | DoorDash | Payne president/COO Jan2016–Mar2023; Amoo-Gottfried marketing from May2019, CMO 2022–May2026 | May2017–Sep2019 conduct, Feb2025 state settlement | NY OAG settlement $16.75m restitution and up to $1m administration cost; partial tenure overlap differs by individual, no personal attribution in consulted release. | Evaluate clear commercial disclosures, customer trust and incentives; distinguish operational experience from finding of culpability. |\n| Yemi Okupe | Uber | Jun2019–Jun2021 divisional CFO | 2014/2016 data breaches; Oct2018 final FTC settlement | FTC settlement predates Okupe's Uber employment; no adverse personal inference. | Prior company context, not a negative individual finding. |\n| Mo Elshenawy | Cruise | Engineering and senior leadership per proxy | 2023–24 | Previous G01/G02 investigation already documented regulatory proceedings and GM's decision to cease robotaxi funding; not independently rechecked this iteration. | Retain existing corporate evidence and test net technology productivity and safety; do not impute personal responsibility. |\n\nIncidente de acceso no autorizado a plataforma de soporte en febrero de 2026: según emisor no se accedió a historias clínicas y notificaciones completadas al corte Q3. Evaluar CTO, auditoría y controles; coste total no cuantificado, sin atribución personal. [BOARD EXECUTIVE DILIGENCE](G02_BOARD_EXECUTIVE_DILIGENCE_2026-12-09.json)\n\n",
+      "evidence": [
+        "G02_BOARD_EXECUTIVE_DILIGENCE_2026-12-09.json"
+      ],
+      "affected_figures": [],
+      "note": "",
+      "anchor_matches": 1
+    },
+    {
+      "id": "P25",
+      "section": "6.4",
+      "old_text": "### 6.4. Remuneración e incentivos",
+      "new_text": "### 6.4. Remuneración e incentivos\n\nHuberman ya constaba en MC03: se amplía, no duplica, el análisis. Valor anualizado máximo conjunto de caja y acciones: 9,80 MUSD, con prorrateo inicial y vídeos opcionales. Su interés divulgado en Scicomm está dentro de la tarifa. Asesoramiento y publicidad sumarían 22,0 MUSD si se ejecutasen sus duraciones completas, no pasivo irrevocable. Medir contribución incremental y aprobación/recusación; no sumar mecánicamente a costes presupuestados. [BOARD EXECUTIVE DILIGENCE](G02_BOARD_EXECUTIVE_DILIGENCE_2026-12-09.json)\n\n",
+      "evidence": [
+        "G02_BOARD_EXECUTIVE_DILIGENCE_2026-12-09.json"
+      ],
+      "affected_figures": [],
+      "note": "",
+      "anchor_matches": 1
+    },
+    {
+      "id": "P26",
+      "section": "6.5",
+      "old_text": "### 6.5. Skin in the game y estructura accionarial",
+      "new_text": "### 6.5. Skin in the game y estructura accionarial\n\nComposición indicativa tras nombramiento de noviembre: 70% independientes si las demás determinaciones no han cambiado. Capacidad de voto clase V sobre elegibles en junta de junio: 86,82%; resultado conjunto no acredita apoyo separado de minoritarios. Pagos FY2025 a Vouched: 2,7 MUSD, relación vinculada finalizada en julio. Registrar también Terminal y política de supervisión, sin inferir precio injusto. [BOARD EXECUTIVE DILIGENCE](G02_BOARD_EXECUTIVE_DILIGENCE_2026-12-09.json); [COVERAGE OMISSIONS HANDOFF](G02_COVERAGE_OMISSIONS_HANDOFF_2026-12-09.json)\n\n",
+      "evidence": [
+        "G02_BOARD_EXECUTIVE_DILIGENCE_2026-12-09.json",
+        "G02_COVERAGE_OMISSIONS_HANDOFF_2026-12-09.json"
+      ],
+      "affected_figures": [],
+      "note": "",
+      "anchor_matches": 1
+    },
+    {
+      "id": "P27",
+      "section": "6.6",
+      "old_text": "### 6.6. Cumplimiento histórico de objetivos y guidance",
+      "new_text": "### 6.6. Cumplimiento histórico de objetivos y guidance\n\n**Revisiones de guidance FY2026, puntos medios (MUSD).**\n\n| Fecha | Ventas | EBITDA ajustado | Margen implícito | Alcance |\n| --- | --- | --- | --- | --- |\n| 2026-02-23 | 2800,0 | 337,5 | 12,05% | Excludes Eucalyptus; assumes continued access to compounded semaglutide and no changes in existing relationships. |\n| 2026-05-11 | 2900,0 | 312,5 | 10,78% | Excludes Eucalyptus; branded GLP-1 pivot announced during Q1. |\n| 2026-08-10 | 3200,0 | 300,0 | 9,38% | Includes consolidated Eucalyptus after June closing; management reaffirmed 2030 objectives. |\n| 2026-11-09 | 3140,0 | 267,0 | 8,50% | Updated definition excludes net foreign currency gains/losses; previous disclosures not recast. |\n\nAnterior plan 2025 superado en 2024; antecedente favorable, no probabilidad de cumplimiento del plan actual. Cambios de perímetro y definición no GAAP limitan comparación. [GUIDANCE 2030 CREDIBILITY](G02_GUIDANCE_2030_CREDIBILITY_2026-12-09.json)\n\n",
+      "evidence": [
+        "G02_GUIDANCE_2030_CREDIBILITY_2026-12-09.json"
+      ],
+      "affected_figures": [
+        "guidance_actual"
+      ],
+      "note": "",
+      "anchor_matches": 1
+    },
+    {
+      "id": "P28",
+      "section": "6.7",
+      "old_text": "| Eucalyptus | 2026 | 968,5 MUSD valor contable inicial | Expansión e integración internacional | N/D retorno incremental; aportación de ventas no es retorno | Pagos diferidos y earn-out; riesgo financiación | [MGT-EUC] [EUC] |\n| ZAVA | N/D fecha exacta | N/D desembolso y coste total | Expansión internacional | N/D retorno independiente | Obligaciones en modelo | [Q3] [MODEL-QA11] |",
+      "new_text": "| ZAVA | 2025-07 | 257,986 MUSD contraprestación contable | Expansión e integración internacional | N/D retorno atribuible | Goodwill 140,932 MUSD; no prueba de deterioro | [CAPITAL ALLOCATION ACQUISITIONS](G02_CAPITAL_ALLOCATION_ACQUISITIONS_2026-12-09.json) |\n| Medici | 2025-11 | 27,752 MUSD contraprestación contable | Capacidad y tecnología adquiridas | N/D retorno atribuible | Goodwill 18,360 MUSD; no prueba de deterioro | [CAPITAL ALLOCATION ACQUISITIONS](G02_CAPITAL_ALLOCATION_ACQUISITIONS_2026-12-09.json) |\n| YourBio | 2026-01 | 152,979 MUSD contraprestación contable | Capacidad y tecnología adquiridas | N/D retorno atribuible | Goodwill 69,507 MUSD; no prueba de deterioro | [CAPITAL ALLOCATION ACQUISITIONS](G02_CAPITAL_ALLOCATION_ACQUISITIONS_2026-12-09.json) |\n| Eucalyptus | 2026-06-01 | 968,539 MUSD contraprestación contable | Expansión e integración internacional | N/D retorno atribuible | Goodwill 790,333 MUSD; no prueba de deterioro; PPA provisional | [CAPITAL ALLOCATION ACQUISITIONS](G02_CAPITAL_ALLOCATION_ACQUISITIONS_2026-12-09.json) |",
+      "evidence": [
+        "G02_CAPITAL_ALLOCATION_ACQUISITIONS_2026-12-09.json"
+      ],
+      "affected_figures": [
+        "capital_allocation"
+      ],
+      "note": "Exact accounting price, not cash paid.",
+      "anchor_matches": 1
+    },
+    {
+      "id": "P29",
+      "section": "6.7",
+      "old_text": "### 6.7. Política de asignación de capital",
+      "new_text": "### 6.7. Política de asignación de capital\n\nTotal contable de las cuatro adquisiciones analizadas: 1407,256 MUSD, goodwill 1019,132 MUSD. Eucalyptus: 81,60% de precio en goodwill. No prueba sobrepago o deterioro. Con ventas anualizadas mecánicamente de 534,22 MUSD y retorno ilustrativo del 13% sobre precio contable (tasa operativa supuesta del 25%, sin capital adicional), margen EBIT requerido 31,43%. No TIR ni ROIC real. Pago diferido de adquisiciones 9M2026 de 130,346 MUSD: inversión, no financiación; corregir etiqueta sin modificar totales. [CAPITAL ALLOCATION ACQUISITIONS](G02_CAPITAL_ALLOCATION_ACQUISITIONS_2026-12-09.json); [INTERNATIONAL MARKETS](G02_INTERNATIONAL_MARKETS_2026-12-09.json)\n\n",
+      "evidence": [
+        "G02_CAPITAL_ALLOCATION_ACQUISITIONS_2026-12-09.json",
+        "G02_INTERNATIONAL_MARKETS_2026-12-09.json"
+      ],
+      "affected_figures": [
+        "capital_allocation"
+      ],
+      "note": "",
+      "anchor_matches": 1
+    },
+    {
+      "id": "P30",
+      "section": "7.5",
+      "old_text": "### 7.5. Matriz DAFO",
+      "new_text": "### 7.5. Matriz DAFO\n\nDAFO actualizado: fortalezas = distribución y posicionamiento observado; debilidades = contribución tras costes, baja caja y retorno adquirido no probado; amenazas = dependencia farmacéutica, regulación, datos y financiación; oportunidades = integración internacional y capacidad instalada con retorno demostrado. Sin prima automática de moat. [GROWTH QUALITY](G02_GROWTH_QUALITY_2026-12-09.json); [CASH QUALITY AND REBATES](G02_CASH_QUALITY_AND_REBATES_2026-12-09.json); [UNIT ECONOMICS MOAT](G02_UNIT_ECONOMICS_MOAT_2026-12-09.json); [CAPITAL ALLOCATION ACQUISITIONS](G02_CAPITAL_ALLOCATION_ACQUISITIONS_2026-12-09.json); [REGULATORY SUPPLIER RISK](G02_REGULATORY_SUPPLIER_RISK_2026-12-09.json); [INTERNATIONAL MARKETS](G02_INTERNATIONAL_MARKETS_2026-12-09.json); [BOARD EXECUTIVE DILIGENCE](G02_BOARD_EXECUTIVE_DILIGENCE_2026-12-09.json)\n\n",
+      "evidence": [
+        "G02_GROWTH_QUALITY_2026-12-09.json",
+        "G02_CASH_QUALITY_AND_REBATES_2026-12-09.json",
+        "G02_UNIT_ECONOMICS_MOAT_2026-12-09.json",
+        "G02_CAPITAL_ALLOCATION_ACQUISITIONS_2026-12-09.json",
+        "G02_REGULATORY_SUPPLIER_RISK_2026-12-09.json",
+        "G02_INTERNATIONAL_MARKETS_2026-12-09.json",
+        "G02_BOARD_EXECUTIVE_DILIGENCE_2026-12-09.json"
+      ],
+      "affected_figures": [
+        "swot"
+      ],
+      "note": "",
+      "anchor_matches": 1
+    },
+    {
+      "id": "P31",
+      "section": "7.6",
+      "old_text": "### 7.6. Matriz CAME — corregir, afrontar, mantener y explotar",
+      "new_text": "### 7.6. Matriz CAME — corregir, afrontar, mantener y explotar\n\nCAME: corregir conversión de caja y circulante; afrontar concentración de proveedores, cumplimiento y seguridad; mantener calidad clínica y recurrencia verificable; explotar capacidad e integración con contribución y retorno medidos. Propuestas de evaluación, no planes atribuidos a dirección. [CASH QUALITY AND REBATES](G02_CASH_QUALITY_AND_REBATES_2026-12-09.json); [REGULATORY SUPPLIER RISK](G02_REGULATORY_SUPPLIER_RISK_2026-12-09.json); [BOARD EXECUTIVE DILIGENCE](G02_BOARD_EXECUTIVE_DILIGENCE_2026-12-09.json); [CAPITAL ALLOCATION ACQUISITIONS](G02_CAPITAL_ALLOCATION_ACQUISITIONS_2026-12-09.json); [INTERNATIONAL MARKETS](G02_INTERNATIONAL_MARKETS_2026-12-09.json)\n\n",
+      "evidence": [
+        "G02_CASH_QUALITY_AND_REBATES_2026-12-09.json",
+        "G02_REGULATORY_SUPPLIER_RISK_2026-12-09.json",
+        "G02_BOARD_EXECUTIVE_DILIGENCE_2026-12-09.json",
+        "G02_CAPITAL_ALLOCATION_ACQUISITIONS_2026-12-09.json",
+        "G02_INTERNATIONAL_MARKETS_2026-12-09.json"
+      ],
+      "affected_figures": [
+        "came"
+      ],
+      "note": "",
+      "anchor_matches": 1
+    },
+    {
+      "id": "P32",
+      "section": "7.8",
+      "old_text": "### 7.8. Evaluación crítica de la estrategia de la dirección",
+      "new_text": "### 7.8. Evaluación crítica de la estrategia de la dirección\n\nPara alcanzar ambos mínimos 2030 desde los puntos medios FY2026 se necesitarían CAGR de ventas del 19,95% y EBITDA ajustado del 48,54% respectivamente. El margen del 20% resulta si se alcanzan exactamente ambos mínimos, no margen mínimo garantizado. Objetivo internacional 1000 MUSD anuales frente a 506,53 realizados TTM y 933,14 anualización mecánica de Q3. No implica logro ni rentabilidad. [GUIDANCE 2030 CREDIBILITY](G02_GUIDANCE_2030_CREDIBILITY_2026-12-09.json); [INTERNATIONAL MARKETS](G02_INTERNATIONAL_MARKETS_2026-12-09.json)\n\n",
+      "evidence": [
+        "G02_GUIDANCE_2030_CREDIBILITY_2026-12-09.json",
+        "G02_INTERNATIONAL_MARKETS_2026-12-09.json"
+      ],
+      "affected_figures": [
+        "guidance_actual"
+      ],
+      "note": "",
+      "anchor_matches": 1
+    },
+    {
+      "id": "P33",
+      "section": "8.2",
+      "old_text": "### 8.2. Crecimiento orgánico e inorgánico",
+      "new_text": "### 8.2. Crecimiento orgánico e inorgánico\n\nAportación aproximada de Eucalyptus por fracción redondeada de ventas globales y estimación del CFO son dos estimaciones, no forzar igualdad. Internacional explica 61,03% del incremento consolidado Q3; no equivale a orgánico ni exclusivamente Eucalyptus. No comparar facturación bruta preadquisición con ingresos reconocidos postcierre. [GROWTH QUALITY](G02_GROWTH_QUALITY_2026-12-09.json); [DISCLOSURE DRIVERS](G02_DISCLOSURE_DRIVERS_2026-12-09.json); [INTERNATIONAL MARKETS](G02_INTERNATIONAL_MARKETS_2026-12-09.json)\n\n",
+      "evidence": [
+        "G02_GROWTH_QUALITY_2026-12-09.json",
+        "G02_DISCLOSURE_DRIVERS_2026-12-09.json",
+        "G02_INTERNATIONAL_MARKETS_2026-12-09.json"
+      ],
+      "affected_figures": [],
+      "note": "",
+      "anchor_matches": 1
+    },
+    {
+      "id": "P34",
+      "section": "8.5",
+      "old_text": "### 8.5. Catalizadores e indicadores de seguimiento",
+      "new_text": "### 8.5. Catalizadores e indicadores de seguimiento\n\nPruebas prioritarias: contribución tras prestación/captación por mezcla, recuperación EBIT con ajustes justificados, caja antes de cambios operativos, bonificaciones y saldo RPA, pagos y contribución adquirida, utilización, dilución y actuaciones regulatorias vinculantes. Son criterios de revisión, no fechas garantizadas ni alertas activadas. [CASH QUALITY AND REBATES](G02_CASH_QUALITY_AND_REBATES_2026-12-09.json); [UNIT ECONOMICS MOAT](G02_UNIT_ECONOMICS_MOAT_2026-12-09.json); [CAPITAL ALLOCATION ACQUISITIONS](G02_CAPITAL_ALLOCATION_ACQUISITIONS_2026-12-09.json); [GUIDANCE 2030 CREDIBILITY](G02_GUIDANCE_2030_CREDIBILITY_2026-12-09.json); [REGULATORY SUPPLIER RISK](G02_REGULATORY_SUPPLIER_RISK_2026-12-09.json); [BOARD EXECUTIVE DILIGENCE](G02_BOARD_EXECUTIVE_DILIGENCE_2026-12-09.json); [INTERNATIONAL MARKETS](G02_INTERNATIONAL_MARKETS_2026-12-09.json)\n\n",
+      "evidence": [
+        "G02_CASH_QUALITY_AND_REBATES_2026-12-09.json",
+        "G02_UNIT_ECONOMICS_MOAT_2026-12-09.json",
+        "G02_CAPITAL_ALLOCATION_ACQUISITIONS_2026-12-09.json",
+        "G02_GUIDANCE_2030_CREDIBILITY_2026-12-09.json",
+        "G02_REGULATORY_SUPPLIER_RISK_2026-12-09.json",
+        "G02_BOARD_EXECUTIVE_DILIGENCE_2026-12-09.json",
+        "G02_INTERNATIONAL_MARKETS_2026-12-09.json"
+      ],
+      "affected_figures": [
+        "operating_kpis"
+      ],
+      "note": "",
+      "anchor_matches": 1
+    },
+    {
+      "id": "P35",
+      "section": "9.12",
+      "old_text": "### 9.12. Fuentes de alfa potencial",
+      "new_text": "### 9.12. Fuentes de alfa potencial\n\n**Contraste provisional de expectativas (MUSD).** Estimaciones públicas indexadas consultadas el 9/12/2026; algunos agregadores no devuelven misma versión al abrir. Posible solapamiento de proveedores.\n\n| Ejercicio | Ventas Base MIDAS | Estimación QDD | Diferencia relativa |\n| --- | --- | --- | --- |\n| FY2026 | 3140,0 | 3139 | 0,03% |\n| FY2027 | 3705,2 | 3848 | -3,71% |\n| FY2028 | 4298,0 | 4362 | -1,47% |\n\nEBIT Base más negativo en 2027, positivo en 2028 mientras MarketScreener estima pérdida. FCF proveedor no homogéneo con FCFF económico; diferencias incluso antes de remuneración. G03 debe verificar fuente, impuestos, SBC, circulante, CapEx y pagos adquiridos. No acredita alfa persistente ni calibra valoración. [INTERNATIONAL CONSENSUS](G02_INTERNATIONAL_CONSENSUS_2026-12-09.json)\n\n",
+      "evidence": [
+        "G02_INTERNATIONAL_CONSENSUS_2026-12-09.json"
+      ],
+      "affected_figures": [],
+      "note": "",
+      "anchor_matches": 1
+    },
+    {
+      "id": "P36",
+      "section": "11.1",
+      "old_text": "### 11.1. Riesgos estructurales y coyunturales",
+      "new_text": "### 11.1. Riesgos estructurales y coyunturales\n\nAmpliación de riesgos: remedios FTC sobre privacidad/cancelación podrían afectar recurrencia y eficiencia comercial; no sumar sanción hipotética sin evidencia. Vigilar DOJ sin inferir acusación, dependencia farmacéutica, registros DEA, estructura VIE, TGA e indemnización condicionada, divisas y ciberseguridad. Sensibilidades G02 mantienen ventas constantes; no duplicar precio, mix y coste. [REGULATORY SUPPLIER RISK](G02_REGULATORY_SUPPLIER_RISK_2026-12-09.json); [BOARD EXECUTIVE DILIGENCE](G02_BOARD_EXECUTIVE_DILIGENCE_2026-12-09.json); [COVERAGE OMISSIONS HANDOFF](G02_COVERAGE_OMISSIONS_HANDOFF_2026-12-09.json); [INTERNATIONAL MARKETS](G02_INTERNATIONAL_MARKETS_2026-12-09.json); [INTERNATIONAL CONSENSUS](G02_INTERNATIONAL_CONSENSUS_2026-12-09.json)\n\n",
+      "evidence": [
+        "G02_REGULATORY_SUPPLIER_RISK_2026-12-09.json",
+        "G02_BOARD_EXECUTIVE_DILIGENCE_2026-12-09.json",
+        "G02_COVERAGE_OMISSIONS_HANDOFF_2026-12-09.json",
+        "G02_INTERNATIONAL_MARKETS_2026-12-09.json",
+        "G02_INTERNATIONAL_CONSENSUS_2026-12-09.json"
+      ],
+      "affected_figures": [],
+      "note": "",
+      "anchor_matches": 1
+    },
+    {
+      "id": "P37",
+      "section": "11.4",
+      "old_text": "### 11.4. Condiciones de invalidación",
+      "new_text": "### 11.4. Condiciones de invalidación\n\nCondiciones verificables adicionales: contribución retenida tras captación/prestación; cobro y continuidad RPA; retorno adquirido frente a capital y pagos; recuperación de márgenes sin sustituir GAAP por EBITDA ajustado; disponibilidad efectiva de capital; cumplimiento y continuidad de suministro. Ausencia de información restringe confianza, no prueba incumplimiento. [UNIT ECONOMICS MOAT](G02_UNIT_ECONOMICS_MOAT_2026-12-09.json); [CASH QUALITY AND REBATES](G02_CASH_QUALITY_AND_REBATES_2026-12-09.json); [CAPITAL ALLOCATION ACQUISITIONS](G02_CAPITAL_ALLOCATION_ACQUISITIONS_2026-12-09.json); [GUIDANCE 2030 CREDIBILITY](G02_GUIDANCE_2030_CREDIBILITY_2026-12-09.json); [REGULATORY SUPPLIER RISK](G02_REGULATORY_SUPPLIER_RISK_2026-12-09.json); [BOARD EXECUTIVE DILIGENCE](G02_BOARD_EXECUTIVE_DILIGENCE_2026-12-09.json)\n\n",
+      "evidence": [
+        "G02_UNIT_ECONOMICS_MOAT_2026-12-09.json",
+        "G02_CASH_QUALITY_AND_REBATES_2026-12-09.json",
+        "G02_CAPITAL_ALLOCATION_ACQUISITIONS_2026-12-09.json",
+        "G02_GUIDANCE_2030_CREDIBILITY_2026-12-09.json",
+        "G02_REGULATORY_SUPPLIER_RISK_2026-12-09.json",
+        "G02_BOARD_EXECUTIVE_DILIGENCE_2026-12-09.json"
+      ],
+      "affected_figures": [],
+      "note": "",
+      "anchor_matches": 1
+    },
+    {
+      "id": "P38",
+      "section": "12.1",
+      "old_text": "### 12.1. Informes oficiales",
+      "new_text": "### 12.1. Informes oficiales\n\n**Registro consolidado de G02 (documentación derivada del autor).** Los enlaces identifican fuentes originales, localizadores, fórmulas, cálculos, limitaciones y controles. No son nuevas copias archivadas ni dictámenes independientes.\n\n- [GROWTH QUALITY](G02_GROWTH_QUALITY_2026-12-09.json)\n- [DISCLOSURE DRIVERS](G02_DISCLOSURE_DRIVERS_2026-12-09.json)\n- [CASH QUALITY AND REBATES](G02_CASH_QUALITY_AND_REBATES_2026-12-09.json)\n- [UNIT ECONOMICS MOAT](G02_UNIT_ECONOMICS_MOAT_2026-12-09.json)\n- [CAPITAL ALLOCATION ACQUISITIONS](G02_CAPITAL_ALLOCATION_ACQUISITIONS_2026-12-09.json)\n- [GUIDANCE 2030 CREDIBILITY](G02_GUIDANCE_2030_CREDIBILITY_2026-12-09.json)\n- [REGULATORY SUPPLIER RISK](G02_REGULATORY_SUPPLIER_RISK_2026-12-09.json)\n- [COVERAGE OMISSIONS HANDOFF](G02_COVERAGE_OMISSIONS_HANDOFF_2026-12-09.json)\n- [BOARD EXECUTIVE DILIGENCE](G02_BOARD_EXECUTIVE_DILIGENCE_2026-12-09.json)\n- [INTERNATIONAL MARKETS](G02_INTERNATIONAL_MARKETS_2026-12-09.json)\n- [INTERNATIONAL CONSENSUS](G02_INTERNATIONAL_CONSENSUS_2026-12-09.json)\n\nLas cifras y gráficos deberán auditarse íntegramente en G03/G05.\n\n",
+      "evidence": [
+        "G02_GROWTH_QUALITY_2026-12-09.json",
+        "G02_DISCLOSURE_DRIVERS_2026-12-09.json",
+        "G02_CASH_QUALITY_AND_REBATES_2026-12-09.json",
+        "G02_UNIT_ECONOMICS_MOAT_2026-12-09.json",
+        "G02_CAPITAL_ALLOCATION_ACQUISITIONS_2026-12-09.json",
+        "G02_GUIDANCE_2030_CREDIBILITY_2026-12-09.json",
+        "G02_REGULATORY_SUPPLIER_RISK_2026-12-09.json",
+        "G02_COVERAGE_OMISSIONS_HANDOFF_2026-12-09.json",
+        "G02_BOARD_EXECUTIVE_DILIGENCE_2026-12-09.json",
+        "G02_INTERNATIONAL_MARKETS_2026-12-09.json",
+        "G02_INTERNATIONAL_CONSENSUS_2026-12-09.json"
+      ],
+      "affected_figures": [],
+      "note": "",
+      "anchor_matches": 1
+    },
+    {
+      "id": "P39",
+      "section": "13.1",
+      "old_text": "### 13.1. Evaluación de la calidad del negocio",
+      "new_text": "### 13.1. Evaluación de la calidad del negocio\n\nLa expansión comercial está documentada, pero moat amplio, retorno adquirido y recuperación de caja por acción no están acreditados. El contraste con expectativas públicas es provisional; ventas Base no parecen especialmente pesimistas, y no todos sus márgenes son conservadores. No se modifica QA11. [GROWTH QUALITY](G02_GROWTH_QUALITY_2026-12-09.json); [UNIT ECONOMICS MOAT](G02_UNIT_ECONOMICS_MOAT_2026-12-09.json); [CAPITAL ALLOCATION ACQUISITIONS](G02_CAPITAL_ALLOCATION_ACQUISITIONS_2026-12-09.json); [INTERNATIONAL MARKETS](G02_INTERNATIONAL_MARKETS_2026-12-09.json); [INTERNATIONAL CONSENSUS](G02_INTERNATIONAL_CONSENSUS_2026-12-09.json)\n\n",
+      "evidence": [
+        "G02_GROWTH_QUALITY_2026-12-09.json",
+        "G02_UNIT_ECONOMICS_MOAT_2026-12-09.json",
+        "G02_CAPITAL_ALLOCATION_ACQUISITIONS_2026-12-09.json",
+        "G02_INTERNATIONAL_MARKETS_2026-12-09.json",
+        "G02_INTERNATIONAL_CONSENSUS_2026-12-09.json"
+      ],
+      "affected_figures": [],
+      "note": "",
+      "anchor_matches": 1
+    },
+    {
+      "id": "P40",
+      "section": "13.4",
+      "old_text": "| 2026-12-08 | Ampliación histórico, ROIC, alfa, comparables de dirección y sensibilidad terminal | Inputs financieros, series mensuales, proxies SEC y registros de cálculo complementarios | Valoración congelada QA11 sin modificación; revisión independiente pendiente |",
+      "new_text": "| 2026-12-08 | Ampliación histórico, ROIC, alfa, comparables de dirección y sensibilidad terminal | Inputs financieros, series mensuales, proxies SEC y registros de cálculo complementarios | Valoración congelada QA11 sin modificación; revisión independiente pendiente |\n| 2026-12-09 | Propuesta de integración del análisis fundamental G02 | Expedientes G02 y registro de cambios verificables | Propuesta de autor; valoración congelada, revisión independiente y publicación pendientes |",
+      "evidence": [
+        "G02_GROWTH_QUALITY_2026-12-09.json",
+        "G02_DISCLOSURE_DRIVERS_2026-12-09.json",
+        "G02_CASH_QUALITY_AND_REBATES_2026-12-09.json",
+        "G02_UNIT_ECONOMICS_MOAT_2026-12-09.json",
+        "G02_CAPITAL_ALLOCATION_ACQUISITIONS_2026-12-09.json",
+        "G02_GUIDANCE_2030_CREDIBILITY_2026-12-09.json",
+        "G02_REGULATORY_SUPPLIER_RISK_2026-12-09.json",
+        "G02_COVERAGE_OMISSIONS_HANDOFF_2026-12-09.json",
+        "G02_BOARD_EXECUTIVE_DILIGENCE_2026-12-09.json",
+        "G02_INTERNATIONAL_MARKETS_2026-12-09.json",
+        "G02_INTERNATIONAL_CONSENSUS_2026-12-09.json"
+      ],
+      "affected_figures": [],
+      "note": "",
+      "anchor_matches": 1
+    }
+  ],
+  "staged_json_migration": {
+    "file": "historical_extension_inputs.json",
+    "base_blob_sha": "0724c35bc26a3ac227c6a3bfa9ca574489ac8d48",
+    "scope": "9M2026 only; earlier classifications not reverified.",
+    "old_pointer": "/interim/9M2026/deferred_acquisition_financing",
+    "new_pointer": "/interim/9M2026/deferred_acquisition_investing",
+    "value": 130.346,
+    "registry_index": 191,
+    "old_registry": {
+      "id": "X.9M2026.deferred_acquisition_financing",
+      "variable": "deferred_acquisition_financing",
+      "value": "130,346",
+      "unit": "MUSD",
+      "period": "9M2026",
+      "kind": "Dato extraído",
+      "source": "historical_extension_inputs.json#/interim/9M2026/deferred_acquisition_financing; https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/hims-20260930.htm",
+      "limitation": "Interim no anualizar sin criterio"
+    },
+    "new_registry": {
+      "id": "X.9M2026.deferred_acquisition_investing",
+      "variable": "deferred_acquisition_investing",
+      "value": "130,346",
+      "unit": "MUSD",
+      "period": "9M2026",
+      "kind": "Dato extraído",
+      "source": "historical_extension_inputs.json#/interim/9M2026/deferred_acquisition_investing; https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/hims-20260930.htm",
+      "limitation": "Interim no anualizar sin criterio"
+    },
+    "precondition": "Inventory all dependent generators, IDs and pointers before atomic migration; no global replace or change to flow totals.",
+    "evidence": {
+      "file": "G02_CAPITAL_ALLOCATION_ACQUISITIONS_2026-12-09.json",
+      "selector": "/inputs/cashflow/M9_2026/deferred_acquisition_investing",
+      "scale": 0.001
+    },
+    "status": "staged_not_applied"
+  },
+  "numeric_display_registry": [
+    {
+      "operation": "P01",
+      "workpaper": "G02_CASH_QUALITY_AND_REBATES_2026-12-09.json",
+      "selector": "calc:M9_2025.cash_fcf",
+      "raw": 59984,
+      "scale": 0.001,
+      "result": 59.984,
+      "display": "59,98",
+      "rounding_decimals": 2
+    },
+    {
+      "operation": "P01",
+      "workpaper": "G02_CASH_QUALITY_AND_REBATES_2026-12-09.json",
+      "selector": "calc:M9_2026.cash_fcf",
+      "raw": 10813,
+      "scale": 0.001,
+      "result": 10.813,
+      "display": "10,81",
+      "rounding_decimals": 2
+    },
+    {
+      "operation": "P03",
+      "workpaper": "G02_COVERAGE_OMISSIONS_HANDOFF_2026-12-09.json",
+      "selector": "/inputs/hers/q3_2026_approx_share_of_US",
+      "raw": 0.45,
+      "scale": 100,
+      "result": 45,
+      "display": "45",
+      "rounding_decimals": 0
+    },
+    {
+      "operation": "P04",
+      "workpaper": "G02_INTERNATIONAL_MARKETS_2026-12-09.json",
+      "selector": "calc:TTM_Q3_2026.intl",
+      "raw": 506534,
+      "scale": 0.001,
+      "result": 506.534,
+      "display": "506,53",
+      "rounding_decimals": 2
+    },
+    {
+      "operation": "P04",
+      "workpaper": "G02_INTERNATIONAL_MARKETS_2026-12-09.json",
+      "selector": "calc:TTM_Q3_2026.intl_share",
+      "raw": 17.65228824861675,
+      "scale": 1,
+      "result": 17.65228824861675,
+      "display": "17,65",
+      "rounding_decimals": 2
+    },
+    {
+      "operation": "P07",
+      "workpaper": "G02_INTERNATIONAL_MARKETS_2026-12-09.json",
+      "selector": "/inputs/population/0/excess_pct",
+      "raw": 66,
+      "scale": 1,
+      "result": 66,
+      "display": "66,0",
+      "rounding_decimals": 1
+    },
+    {
+      "operation": "P07",
+      "workpaper": "G02_INTERNATIONAL_MARKETS_2026-12-09.json",
+      "selector": "/inputs/population/0/obesity_pct",
+      "raw": 30,
+      "scale": 1,
+      "result": 30,
+      "display": "30,0",
+      "rounding_decimals": 1
+    },
+    {
+      "operation": "P07",
+      "workpaper": "G02_INTERNATIONAL_MARKETS_2026-12-09.json",
+      "selector": "/inputs/population/1/excess_pct",
+      "raw": 53.5,
+      "scale": 1,
+      "result": 53.5,
+      "display": "53,5",
+      "rounding_decimals": 1
+    },
+    {
+      "operation": "P07",
+      "workpaper": "G02_INTERNATIONAL_MARKETS_2026-12-09.json",
+      "selector": "/inputs/population/1/obesity_pct",
+      "raw": 19,
+      "scale": 1,
+      "result": 19,
+      "display": "19,0",
+      "rounding_decimals": 1
+    },
+    {
+      "operation": "P07",
+      "workpaper": "G02_INTERNATIONAL_MARKETS_2026-12-09.json",
+      "selector": "/inputs/population/2/excess_pct",
+      "raw": 67,
+      "scale": 1,
+      "result": 67,
+      "display": "67,0",
+      "rounding_decimals": 1
+    },
+    {
+      "operation": "P07",
+      "workpaper": "G02_INTERNATIONAL_MARKETS_2026-12-09.json",
+      "selector": "/inputs/population/2/obesity_pct",
+      "raw": 33,
+      "scale": 1,
+      "result": 33,
+      "display": "33,0",
+      "rounding_decimals": 1
+    },
+    {
+      "operation": "P07",
+      "workpaper": "G02_INTERNATIONAL_MARKETS_2026-12-09.json",
+      "selector": "/inputs/population/3/excess_pct",
+      "raw": 68,
+      "scale": 1,
+      "result": 68,
+      "display": "68,0",
+      "rounding_decimals": 1
+    },
+    {
+      "operation": "P07",
+      "workpaper": "G02_INTERNATIONAL_MARKETS_2026-12-09.json",
+      "selector": "/inputs/population/3/obesity_pct",
+      "raw": 33,
+      "scale": 1,
+      "result": 33,
+      "display": "33,0",
+      "rounding_decimals": 1
+    },
+    {
+      "operation": "P07",
+      "workpaper": "G02_INTERNATIONAL_CONSENSUS_2026-12-09.json",
+      "selector": "/inputs/spain/ESdE2025/excess",
+      "raw": 54.4,
+      "scale": 1,
+      "result": 54.4,
+      "display": "54,4",
+      "rounding_decimals": 1
+    },
+    {
+      "operation": "P07",
+      "workpaper": "G02_INTERNATIONAL_CONSENSUS_2026-12-09.json",
+      "selector": "/inputs/spain/ESdE2025/obesity",
+      "raw": 17.2,
+      "scale": 1,
+      "result": 17.2,
+      "display": "17,2",
+      "rounding_decimals": 1
+    },
+    {
+      "operation": "P07",
+      "workpaper": "G02_INTERNATIONAL_CONSENSUS_2026-12-09.json",
+      "selector": "/inputs/other_markets/France/obesity_adult_2025_pct",
+      "raw": 17.4,
+      "scale": 1,
+      "result": 17.4,
+      "display": "17,4",
+      "rounding_decimals": 1
+    },
+    {
+      "operation": "P09",
+      "workpaper": "G02_INTERNATIONAL_MARKETS_2026-12-09.json",
+      "selector": "/inputs/docmorris/H1_2026/active_teleclinic_m",
+      "raw": 1.5,
+      "scale": 1,
+      "result": 1.5,
+      "display": "1,5",
+      "rounding_decimals": 1
+    },
+    {
+      "operation": "P10",
+      "workpaper": "G02_DISCLOSURE_DRIVERS_2026-12-09.json",
+      "selector": "/market_sample/sales_share_pct/0/0",
+      "raw": 13,
+      "scale": 1,
+      "result": 13,
+      "display": "13,0",
+      "rounding_decimals": 1
+    },
+    {
+      "operation": "P10",
+      "workpaper": "G02_DISCLOSURE_DRIVERS_2026-12-09.json",
+      "selector": "/market_sample/sales_share_pct/0/2",
+      "raw": 11.7,
+      "scale": 1,
+      "result": 11.7,
+      "display": "11,7",
+      "rounding_decimals": 1
+    },
+    {
+      "operation": "P10",
+      "workpaper": "G02_DISCLOSURE_DRIVERS_2026-12-09.json",
+      "selector": "/market_sample/customer_share_pct/0/0",
+      "raw": 11.7,
+      "scale": 1,
+      "result": 11.7,
+      "display": "11,7",
+      "rounding_decimals": 1
+    },
+    {
+      "operation": "P10",
+      "workpaper": "G02_DISCLOSURE_DRIVERS_2026-12-09.json",
+      "selector": "/market_sample/customer_share_pct/0/2",
+      "raw": 10.9,
+      "scale": 1,
+      "result": 10.9,
+      "display": "10,9",
+      "rounding_decimals": 1
+    },
+    {
+      "operation": "P10",
+      "workpaper": "G02_DISCLOSURE_DRIVERS_2026-12-09.json",
+      "selector": "/market_sample/sales_share_pct/1/0",
+      "raw": 23.2,
+      "scale": 1,
+      "result": 23.2,
+      "display": "23,2",
+      "rounding_decimals": 1
+    },
+    {
+      "operation": "P10",
+      "workpaper": "G02_DISCLOSURE_DRIVERS_2026-12-09.json",
+      "selector": "/market_sample/sales_share_pct/1/2",
+      "raw": 10.1,
+      "scale": 1,
+      "result": 10.1,
+      "display": "10,1",
+      "rounding_decimals": 1
+    },
+    {
+      "operation": "P10",
+      "workpaper": "G02_DISCLOSURE_DRIVERS_2026-12-09.json",
+      "selector": "/market_sample/customer_share_pct/1/0",
+      "raw": 23.5,
+      "scale": 1,
+      "result": 23.5,
+      "display": "23,5",
+      "rounding_decimals": 1
+    },
+    {
+      "operation": "P10",
+      "workpaper": "G02_DISCLOSURE_DRIVERS_2026-12-09.json",
+      "selector": "/market_sample/customer_share_pct/1/2",
+      "raw": 11.4,
+      "scale": 1,
+      "result": 11.4,
+      "display": "11,4",
+      "rounding_decimals": 1
+    },
+    {
+      "operation": "P10",
+      "workpaper": "G02_DISCLOSURE_DRIVERS_2026-12-09.json",
+      "selector": "/market_sample/sales_share_pct/2/0",
+      "raw": 33.7,
+      "scale": 1,
+      "result": 33.7,
+      "display": "33,7",
+      "rounding_decimals": 1
+    },
+    {
+      "operation": "P10",
+      "workpaper": "G02_DISCLOSURE_DRIVERS_2026-12-09.json",
+      "selector": "/market_sample/sales_share_pct/2/2",
+      "raw": 8,
+      "scale": 1,
+      "result": 8,
+      "display": "8,0",
+      "rounding_decimals": 1
+    },
+    {
+      "operation": "P10",
+      "workpaper": "G02_DISCLOSURE_DRIVERS_2026-12-09.json",
+      "selector": "/market_sample/customer_share_pct/2/0",
+      "raw": 36.3,
+      "scale": 1,
+      "result": 36.3,
+      "display": "36,3",
+      "rounding_decimals": 1
+    },
+    {
+      "operation": "P10",
+      "workpaper": "G02_DISCLOSURE_DRIVERS_2026-12-09.json",
+      "selector": "/market_sample/customer_share_pct/2/2",
+      "raw": 8.5,
+      "scale": 1,
+      "result": 8.5,
+      "display": "8,5",
+      "rounding_decimals": 1
+    },
+    {
+      "operation": "P10",
+      "workpaper": "G02_DISCLOSURE_DRIVERS_2026-12-09.json",
+      "selector": "/market_sample/sales_share_pct/3/0",
+      "raw": 47.5,
+      "scale": 1,
+      "result": 47.5,
+      "display": "47,5",
+      "rounding_decimals": 1
+    },
+    {
+      "operation": "P10",
+      "workpaper": "G02_DISCLOSURE_DRIVERS_2026-12-09.json",
+      "selector": "/market_sample/sales_share_pct/3/2",
+      "raw": 13.5,
+      "scale": 1,
+      "result": 13.5,
+      "display": "13,5",
+      "rounding_decimals": 1
+    },
+    {
+      "operation": "P10",
+      "workpaper": "G02_DISCLOSURE_DRIVERS_2026-12-09.json",
+      "selector": "/market_sample/customer_share_pct/3/0",
+      "raw": 47.3,
+      "scale": 1,
+      "result": 47.3,
+      "display": "47,3",
+      "rounding_decimals": 1
+    },
+    {
+      "operation": "P10",
+      "workpaper": "G02_DISCLOSURE_DRIVERS_2026-12-09.json",
+      "selector": "/market_sample/customer_share_pct/3/2",
+      "raw": 15.4,
+      "scale": 1,
+      "result": 15.4,
+      "display": "15,4",
+      "rounding_decimals": 1
+    },
+    {
+      "operation": "P10",
+      "workpaper": "G02_DISCLOSURE_DRIVERS_2026-12-09.json",
+      "selector": "/market_sample/sales_share_pct/4/0",
+      "raw": 51.9,
+      "scale": 1,
+      "result": 51.9,
+      "display": "51,9",
+      "rounding_decimals": 1
+    },
+    {
+      "operation": "P10",
+      "workpaper": "G02_DISCLOSURE_DRIVERS_2026-12-09.json",
+      "selector": "/market_sample/sales_share_pct/4/2",
+      "raw": 22.9,
+      "scale": 1,
+      "result": 22.9,
+      "display": "22,9",
+      "rounding_decimals": 1
+    },
+    {
+      "operation": "P10",
+      "workpaper": "G02_DISCLOSURE_DRIVERS_2026-12-09.json",
+      "selector": "/market_sample/customer_share_pct/4/0",
+      "raw": 48.5,
+      "scale": 1,
+      "result": 48.5,
+      "display": "48,5",
+      "rounding_decimals": 1
+    },
+    {
+      "operation": "P10",
+      "workpaper": "G02_DISCLOSURE_DRIVERS_2026-12-09.json",
+      "selector": "/market_sample/customer_share_pct/4/2",
+      "raw": 24.8,
+      "scale": 1,
+      "result": 24.8,
+      "display": "24,8",
+      "rounding_decimals": 1
+    },
+    {
+      "operation": "P11",
+      "workpaper": "G02_UNIT_ECONOMICS_MOAT_2026-12-09.json",
+      "selector": "calc:HIMS.Q3_2025.rev_per_subscriber_month",
+      "raw": 81.32735913102512,
+      "scale": 1,
+      "result": 81.32735913102512,
+      "display": "81,33",
+      "rounding_decimals": 2
+    },
+    {
+      "operation": "P11",
+      "workpaper": "G02_UNIT_ECONOMICS_MOAT_2026-12-09.json",
+      "selector": "calc:HIMS.Q3_2026.rev_per_subscriber_month",
+      "raw": 104.52227504842402,
+      "scale": 1,
+      "result": 104.52227504842402,
+      "display": "104,52",
+      "rounding_decimals": 2
+    },
+    {
+      "operation": "P11",
+      "workpaper": "G02_UNIT_ECONOMICS_MOAT_2026-12-09.json",
+      "selector": "calc:HIMS.Q3_2025.gp_per_subscriber_month",
+      "raw": 60.0214528173795,
+      "scale": 1,
+      "result": 60.0214528173795,
+      "display": "60,02",
+      "rounding_decimals": 2
+    },
+    {
+      "operation": "P11",
+      "workpaper": "G02_UNIT_ECONOMICS_MOAT_2026-12-09.json",
+      "selector": "calc:HIMS.Q3_2026.gp_per_subscriber_month",
+      "raw": 59.77566472970594,
+      "scale": 1,
+      "result": 59.77566472970594,
+      "display": "59,78",
+      "rounding_decimals": 2
+    },
+    {
+      "operation": "P11",
+      "workpaper": "G02_UNIT_ECONOMICS_MOAT_2026-12-09.json",
+      "selector": "calc:HIMS.Q3_2025.mkt_per_subscriber_month",
+      "raw": 31.52070604209097,
+      "scale": 1,
+      "result": 31.52070604209097,
+      "display": "31,52",
+      "rounding_decimals": 2
+    },
+    {
+      "operation": "P11",
+      "workpaper": "G02_UNIT_ECONOMICS_MOAT_2026-12-09.json",
+      "selector": "calc:HIMS.Q3_2026.mkt_per_subscriber_month",
+      "raw": 29.028584844749663,
+      "scale": 1,
+      "result": 29.028584844749663,
+      "display": "29,03",
+      "rounding_decimals": 2
+    },
+    {
+      "operation": "P11",
+      "workpaper": "G02_UNIT_ECONOMICS_MOAT_2026-12-09.json",
+      "selector": "calc:HIMS.Q3_2025.gross_less_marketing_per_subscriber_month",
+      "raw": 28.500746775288526,
+      "scale": 1,
+      "result": 28.500746775288526,
+      "display": "28,50",
+      "rounding_decimals": 2
+    },
+    {
+      "operation": "P11",
+      "workpaper": "G02_UNIT_ECONOMICS_MOAT_2026-12-09.json",
+      "selector": "calc:HIMS.Q3_2026.gross_less_marketing_per_subscriber_month",
+      "raw": 30.74707988495627,
+      "scale": 1,
+      "result": 30.74707988495627,
+      "display": "30,75",
+      "rounding_decimals": 2
+    },
+    {
+      "operation": "P11",
+      "workpaper": "G02_UNIT_ECONOMICS_MOAT_2026-12-09.json",
+      "selector": "calc:HIMS.Q3_2025.gross_less_marketing_ops_per_subscriber_month",
+      "raw": 18.06653088934148,
+      "scale": 1,
+      "result": 18.06653088934148,
+      "display": "18,07",
+      "rounding_decimals": 2
+    },
+    {
+      "operation": "P11",
+      "workpaper": "G02_UNIT_ECONOMICS_MOAT_2026-12-09.json",
+      "selector": "calc:HIMS.Q3_2026.gross_less_marketing_ops_per_subscriber_month",
+      "raw": 18.16317426777015,
+      "scale": 1,
+      "result": 18.16317426777015,
+      "display": "18,16",
+      "rounding_decimals": 2
+    },
+    {
+      "operation": "P11",
+      "workpaper": "G02_UNIT_ECONOMICS_MOAT_2026-12-09.json",
+      "selector": "calc:HIMS.Q3_2025.ebit_per_subscriber_month",
+      "raw": 1.603122878479294,
+      "scale": 1,
+      "result": 1.603122878479294,
+      "display": "1,60",
+      "rounding_decimals": 2
+    },
+    {
+      "operation": "P11",
+      "workpaper": "G02_UNIT_ECONOMICS_MOAT_2026-12-09.json",
+      "selector": "calc:HIMS.Q3_2026.ebit_per_subscriber_month",
+      "raw": -7.764982097787169,
+      "scale": 1,
+      "result": -7.764982097787169,
+      "display": "-7,76",
+      "rounding_decimals": 2
+    },
+    {
+      "operation": "P11",
+      "workpaper": "G02_DISCLOSURE_DRIVERS_2026-12-09.json",
+      "selector": "/unit_economics/retention_threshold_pct",
+      "raw": 85,
+      "scale": 1,
+      "result": 85,
+      "display": "85",
+      "rounding_decimals": 0
+    },
+    {
+      "operation": "P12",
+      "workpaper": "G02_UNIT_ECONOMICS_MOAT_2026-12-09.json",
+      "selector": "calc:HIMS.Q3_2025.post_marketing_margin",
+      "raw": 35.04447590554546,
+      "scale": 1,
+      "result": 35.04447590554546,
+      "display": "35,04",
+      "rounding_decimals": 2
+    },
+    {
+      "operation": "P12",
+      "workpaper": "G02_UNIT_ECONOMICS_MOAT_2026-12-09.json",
+      "selector": "calc:HIMS.Q3_2026.post_marketing_margin",
+      "raw": 29.416772521179325,
+      "scale": 1,
+      "result": 29.416772521179325,
+      "display": "29,42",
+      "rounding_decimals": 2
+    },
+    {
+      "operation": "P12",
+      "workpaper": "G02_UNIT_ECONOMICS_MOAT_2026-12-09.json",
+      "selector": "calc:LFMD.Q3_2025.post_marketing_margin",
+      "raw": 37.928090425520544,
+      "scale": 1,
+      "result": 37.928090425520544,
+      "display": "37,93",
+      "rounding_decimals": 2
+    },
+    {
+      "operation": "P12",
+      "workpaper": "G02_UNIT_ECONOMICS_MOAT_2026-12-09.json",
+      "selector": "calc:LFMD.Q3_2026.post_marketing_margin",
+      "raw": 40.05596314144918,
+      "scale": 1,
+      "result": 40.05596314144918,
+      "display": "40,06",
+      "rounding_decimals": 2
+    },
+    {
+      "operation": "P13",
+      "workpaper": "G02_COVERAGE_OMISSIONS_HANDOFF_2026-12-09.json",
+      "selector": "calc:FY2024.Q4_share",
+      "raw": 32.58614547508523,
+      "scale": 1,
+      "result": 32.58614547508523,
+      "display": "32,59",
+      "rounding_decimals": 2
+    },
+    {
+      "operation": "P13",
+      "workpaper": "G02_COVERAGE_OMISSIONS_HANDOFF_2026-12-09.json",
+      "selector": "calc:FY2025.Q4_share",
+      "raw": 26.31658983054024,
+      "scale": 1,
+      "result": 26.31658983054024,
+      "display": "26,32",
+      "rounding_decimals": 2
+    },
+    {
+      "operation": "P14",
+      "workpaper": "G02_GROWTH_QUALITY_2026-12-09.json",
+      "selector": "/bridge/gross_profit_scale_at_prior_margin",
+      "raw": 215057.65677756706,
+      "scale": 0.001,
+      "result": 215.05765677756705,
+      "display": "215,06",
+      "rounding_decimals": 2
+    },
+    {
+      "operation": "P14",
+      "workpaper": "G02_GROWTH_QUALITY_2026-12-09.json",
+      "selector": "/bridge/gross_margin_and_mix_residual",
+      "raw": -147916.65677756703,
+      "scale": -0.001,
+      "result": 147.91665677756703,
+      "display": "147,92",
+      "rounding_decimals": 2
+    },
+    {
+      "operation": "P14",
+      "workpaper": "G02_GROWTH_QUALITY_2026-12-09.json",
+      "selector": "/bridge/delta/opex",
+      "raw": 145094,
+      "scale": 0.001,
+      "result": 145.094,
+      "display": "145,09",
+      "rounding_decimals": 2
+    },
+    {
+      "operation": "P14",
+      "workpaper": "G02_GROWTH_QUALITY_2026-12-09.json",
+      "selector": "/bridge/ga_share_of_opex_growth_pct",
+      "raw": 48.80008821867203,
+      "scale": 1,
+      "result": 48.80008821867203,
+      "display": "48,80",
+      "rounding_decimals": 2
+    },
+    {
+      "operation": "P14",
+      "workpaper": "G02_UNIT_ECONOMICS_MOAT_2026-12-09.json",
+      "selector": "calc:HIMS.Q3_2026.break_even_gross_margin",
+      "raw": 64.61842396388928,
+      "scale": 1,
+      "result": 64.61842396388928,
+      "display": "64,62",
+      "rounding_decimals": 2
+    },
+    {
+      "operation": "P15",
+      "workpaper": "G02_CASH_QUALITY_AND_REBATES_2026-12-09.json",
+      "selector": "calc:M9_2025.pre_changes_cfo",
+      "raw": 255817,
+      "scale": 0.001,
+      "result": 255.817,
+      "display": "255,817",
+      "rounding_decimals": 3
+    },
+    {
+      "operation": "P15",
+      "workpaper": "G02_CASH_QUALITY_AND_REBATES_2026-12-09.json",
+      "selector": "calc:M9_2026.pre_changes_cfo",
+      "raw": 87124,
+      "scale": 0.001,
+      "result": 87.124,
+      "display": "87,124",
+      "rounding_decimals": 3
+    },
+    {
+      "operation": "P15",
+      "workpaper": "G02_CASH_QUALITY_AND_REBATES_2026-12-09.json",
+      "selector": "calc:M9_2025.operating_changes",
+      "raw": -17123,
+      "scale": 0.001,
+      "result": -17.123,
+      "display": "-17,123",
+      "rounding_decimals": 3
+    },
+    {
+      "operation": "P15",
+      "workpaper": "G02_CASH_QUALITY_AND_REBATES_2026-12-09.json",
+      "selector": "calc:M9_2026.operating_changes",
+      "raw": 31686,
+      "scale": 0.001,
+      "result": 31.686,
+      "display": "31,686",
+      "rounding_decimals": 3
+    },
+    {
+      "operation": "P15",
+      "workpaper": "G02_CASH_QUALITY_AND_REBATES_2026-12-09.json",
+      "selector": "calc:M9_2025.cfo_reconstructed",
+      "raw": 238694,
+      "scale": 0.001,
+      "result": 238.69400000000002,
+      "display": "238,694",
+      "rounding_decimals": 3
+    },
+    {
+      "operation": "P15",
+      "workpaper": "G02_CASH_QUALITY_AND_REBATES_2026-12-09.json",
+      "selector": "calc:M9_2026.cfo_reconstructed",
+      "raw": 118810,
+      "scale": 0.001,
+      "result": 118.81,
+      "display": "118,810",
+      "rounding_decimals": 3
+    },
+    {
+      "operation": "P15",
+      "workpaper": "G02_CASH_QUALITY_AND_REBATES_2026-12-09.json",
+      "selector": "calc:M9_2025.capex",
+      "raw": 178710,
+      "scale": 0.001,
+      "result": 178.71,
+      "display": "178,710",
+      "rounding_decimals": 3
+    },
+    {
+      "operation": "P15",
+      "workpaper": "G02_CASH_QUALITY_AND_REBATES_2026-12-09.json",
+      "selector": "calc:M9_2026.capex",
+      "raw": 107997,
+      "scale": 0.001,
+      "result": 107.997,
+      "display": "107,997",
+      "rounding_decimals": 3
+    },
+    {
+      "operation": "P15",
+      "workpaper": "G02_CASH_QUALITY_AND_REBATES_2026-12-09.json",
+      "selector": "calc:M9_2025.cash_fcf",
+      "raw": 59984,
+      "scale": 0.001,
+      "result": 59.984,
+      "display": "59,984",
+      "rounding_decimals": 3
+    },
+    {
+      "operation": "P15",
+      "workpaper": "G02_CASH_QUALITY_AND_REBATES_2026-12-09.json",
+      "selector": "calc:M9_2026.cash_fcf",
+      "raw": 10813,
+      "scale": 0.001,
+      "result": 10.813,
+      "display": "10,813",
+      "rounding_decimals": 3
+    },
+    {
+      "operation": "P15",
+      "workpaper": "G02_CASH_QUALITY_AND_REBATES_2026-12-09.json",
+      "selector": "calc:M9_2025.fcf_without_operating_changes",
+      "raw": 77107,
+      "scale": 0.001,
+      "result": 77.107,
+      "display": "77,107",
+      "rounding_decimals": 3
+    },
+    {
+      "operation": "P15",
+      "workpaper": "G02_CASH_QUALITY_AND_REBATES_2026-12-09.json",
+      "selector": "calc:M9_2026.fcf_without_operating_changes",
+      "raw": -20873,
+      "scale": 0.001,
+      "result": -20.873,
+      "display": "-20,873",
+      "rounding_decimals": 3
+    },
+    {
+      "operation": "P15",
+      "workpaper": "G02_CAPITAL_ALLOCATION_ACQUISITIONS_2026-12-09.json",
+      "selector": "calc:9M2026.acquisition_cash_outside_cfo",
+      "raw": 492136,
+      "scale": 0.001,
+      "result": 492.136,
+      "display": "492,136",
+      "rounding_decimals": 3
+    },
+    {
+      "operation": "P15",
+      "workpaper": "G02_CAPITAL_ALLOCATION_ACQUISITIONS_2026-12-09.json",
+      "selector": "calc:9M2026.fcf_after_acquisition_cash",
+      "raw": -481323,
+      "scale": 0.001,
+      "result": -481.32300000000004,
+      "display": "-481,323",
+      "rounding_decimals": 3
+    },
+    {
+      "operation": "P16",
+      "workpaper": "G02_REGULATORY_SUPPLIER_RISK_2026-12-09.json",
+      "selector": "calc:purchase.total_reconstructed",
+      "raw": 62.099999999999994,
+      "scale": 1,
+      "result": 62.099999999999994,
+      "display": "62,1",
+      "rounding_decimals": 1
+    },
+    {
+      "operation": "P16",
+      "workpaper": "G02_REGULATORY_SUPPLIER_RISK_2026-12-09.json",
+      "selector": "calc:commitments.next12m_share",
+      "raw": 56.34456511649494,
+      "scale": 1,
+      "result": 56.34456511649494,
+      "display": "56,34",
+      "rounding_decimals": 2
+    },
+    {
+      "operation": "P17",
+      "workpaper": "G02_CAPITAL_ALLOCATION_ACQUISITIONS_2026-12-09.json",
+      "selector": "calc:FY2025.nopat",
+      "raw": 79209.75,
+      "scale": 0.001,
+      "result": 79.20975,
+      "display": "79,21",
+      "rounding_decimals": 2
+    },
+    {
+      "operation": "P17",
+      "workpaper": "G02_CAPITAL_ALLOCATION_ACQUISITIONS_2026-12-09.json",
+      "selector": "calc:FY2025.roic_narrow",
+      "raw": 20.087733535538487,
+      "scale": 1,
+      "result": 20.087733535538487,
+      "display": "20,09",
+      "rounding_decimals": 2
+    },
+    {
+      "operation": "P17",
+      "workpaper": "G02_CAPITAL_ALLOCATION_ACQUISITIONS_2026-12-09.json",
+      "selector": "calc:FY2025.roic_broad",
+      "raw": 17.617004099007833,
+      "scale": 1,
+      "result": 17.617004099007833,
+      "display": "17,62",
+      "rounding_decimals": 2
+    },
+    {
+      "operation": "P17",
+      "workpaper": "G02_CAPITAL_ALLOCATION_ACQUISITIONS_2026-12-09.json",
+      "selector": "calc:TTM2026.nopat",
+      "raw": -232475,
+      "scale": 0.001,
+      "result": -232.475,
+      "display": "-232,48",
+      "rounding_decimals": 2
+    },
+    {
+      "operation": "P17",
+      "workpaper": "G02_CAPITAL_ALLOCATION_ACQUISITIONS_2026-12-09.json",
+      "selector": "calc:TTM2026.roic_narrow",
+      "raw": -29.833670629089738,
+      "scale": 1,
+      "result": -29.833670629089738,
+      "display": "-29,83",
+      "rounding_decimals": 2
+    },
+    {
+      "operation": "P17",
+      "workpaper": "G02_CAPITAL_ALLOCATION_ACQUISITIONS_2026-12-09.json",
+      "selector": "calc:TTM2026.roic_broad",
+      "raw": -19.435092767612385,
+      "scale": 1,
+      "result": -19.435092767612385,
+      "display": "-19,44",
+      "rounding_decimals": 2
+    },
+    {
+      "operation": "P20",
+      "workpaper": "G02_CASH_QUALITY_AND_REBATES_2026-12-09.json",
+      "selector": "/inputs/balance/Q32026/receivables",
+      "raw": 427847,
+      "scale": 0.001,
+      "result": 427.84700000000004,
+      "display": "427,847",
+      "rounding_decimals": 3
+    },
+    {
+      "operation": "P20",
+      "workpaper": "G02_CASH_QUALITY_AND_REBATES_2026-12-09.json",
+      "selector": "/inputs/balance/Q32026/inventory",
+      "raw": 107848,
+      "scale": 0.001,
+      "result": 107.848,
+      "display": "107,848",
+      "rounding_decimals": 3
+    },
+    {
+      "operation": "P20",
+      "workpaper": "G02_CASH_QUALITY_AND_REBATES_2026-12-09.json",
+      "selector": "/inputs/balance/Q32026/payables",
+      "raw": 515690,
+      "scale": 0.001,
+      "result": 515.69,
+      "display": "515,690",
+      "rounding_decimals": 3
+    },
+    {
+      "operation": "P20",
+      "workpaper": "G02_CASH_QUALITY_AND_REBATES_2026-12-09.json",
+      "selector": "/inputs/balance/Q32026/deferred_revenue",
+      "raw": 144074,
+      "scale": 0.001,
+      "result": 144.074,
+      "display": "144,074",
+      "rounding_decimals": 3
+    },
+    {
+      "operation": "P20",
+      "workpaper": "G02_CASH_QUALITY_AND_REBATES_2026-12-09.json",
+      "selector": "calc:Q32026.wc_proxy",
+      "raw": -124069,
+      "scale": 0.001,
+      "result": -124.069,
+      "display": "-124,069",
+      "rounding_decimals": 3
+    },
+    {
+      "operation": "P20",
+      "workpaper": "G02_CASH_QUALITY_AND_REBATES_2026-12-09.json",
+      "selector": "calc:wc_proxy_delta",
+      "raw": 34092,
+      "scale": 0.001,
+      "result": 34.092,
+      "display": "34,092",
+      "rounding_decimals": 3
+    },
+    {
+      "operation": "P20",
+      "workpaper": "G02_CASH_QUALITY_AND_REBATES_2026-12-09.json",
+      "selector": "calc:rebate_share_receivables",
+      "raw": 80.70642075321318,
+      "scale": 1,
+      "result": 80.70642075321318,
+      "display": "80,71",
+      "rounding_decimals": 2
+    },
+    {
+      "operation": "P22",
+      "workpaper": "G02_BOARD_EXECUTIVE_DILIGENCE_2026-12-09.json",
+      "selector": "/inputs/cao/rsu_award",
+      "raw": 102774,
+      "scale": 1,
+      "result": 102774,
+      "display": "102.774",
+      "rounding_decimals": 0
+    },
+    {
+      "operation": "P25",
+      "workpaper": "G02_BOARD_EXECUTIVE_DILIGENCE_2026-12-09.json",
+      "selector": "calc:huberman.annual_cash_and_equity_max",
+      "raw": 9.8,
+      "scale": 1,
+      "result": 9.8,
+      "display": "9,80",
+      "rounding_decimals": 2
+    },
+    {
+      "operation": "P25",
+      "workpaper": "G02_BOARD_EXECUTIVE_DILIGENCE_2026-12-09.json",
+      "selector": "calc:huberman.full_term_base_contract_cash",
+      "raw": 22,
+      "scale": 1,
+      "result": 22,
+      "display": "22,0",
+      "rounding_decimals": 1
+    },
+    {
+      "operation": "P26",
+      "workpaper": "G02_BOARD_EXECUTIVE_DILIGENCE_2026-12-09.json",
+      "selector": "calc:board.november_independence_pct_conditional",
+      "raw": 70,
+      "scale": 1,
+      "result": 70,
+      "display": "70",
+      "rounding_decimals": 0
+    },
+    {
+      "operation": "P26",
+      "workpaper": "G02_BOARD_EXECUTIVE_DILIGENCE_2026-12-09.json",
+      "selector": "calc:vote.class_V_vote_capacity_pct",
+      "raw": 86.82195515107223,
+      "scale": 1,
+      "result": 86.82195515107223,
+      "display": "86,82",
+      "rounding_decimals": 2
+    },
+    {
+      "operation": "P26",
+      "workpaper": "G02_COVERAGE_OMISSIONS_HANDOFF_2026-12-09.json",
+      "selector": "/inputs/related_party/FY2025/vouched",
+      "raw": 2700,
+      "scale": 0.001,
+      "result": 2.7,
+      "display": "2,7",
+      "rounding_decimals": 1
+    },
+    {
+      "operation": "P27",
+      "workpaper": "G02_GUIDANCE_2030_CREDIBILITY_2026-12-09.json",
+      "selector": "calc:guidance.2026-02-23.rev_mid",
+      "raw": 2800,
+      "scale": 1,
+      "result": 2800,
+      "display": "2800,0",
+      "rounding_decimals": 1
+    },
+    {
+      "operation": "P27",
+      "workpaper": "G02_GUIDANCE_2030_CREDIBILITY_2026-12-09.json",
+      "selector": "calc:guidance.2026-02-23.adj_mid",
+      "raw": 337.5,
+      "scale": 1,
+      "result": 337.5,
+      "display": "337,5",
+      "rounding_decimals": 1
+    },
+    {
+      "operation": "P27",
+      "workpaper": "G02_GUIDANCE_2030_CREDIBILITY_2026-12-09.json",
+      "selector": "calc:guidance.2026-02-23.margin",
+      "raw": 12.053571428571429,
+      "scale": 1,
+      "result": 12.053571428571429,
+      "display": "12,05",
+      "rounding_decimals": 2
+    },
+    {
+      "operation": "P27",
+      "workpaper": "G02_GUIDANCE_2030_CREDIBILITY_2026-12-09.json",
+      "selector": "calc:guidance.2026-05-11.rev_mid",
+      "raw": 2900,
+      "scale": 1,
+      "result": 2900,
+      "display": "2900,0",
+      "rounding_decimals": 1
+    },
+    {
+      "operation": "P27",
+      "workpaper": "G02_GUIDANCE_2030_CREDIBILITY_2026-12-09.json",
+      "selector": "calc:guidance.2026-05-11.adj_mid",
+      "raw": 312.5,
+      "scale": 1,
+      "result": 312.5,
+      "display": "312,5",
+      "rounding_decimals": 1
+    },
+    {
+      "operation": "P27",
+      "workpaper": "G02_GUIDANCE_2030_CREDIBILITY_2026-12-09.json",
+      "selector": "calc:guidance.2026-05-11.margin",
+      "raw": 10.775862068965518,
+      "scale": 1,
+      "result": 10.775862068965518,
+      "display": "10,78",
+      "rounding_decimals": 2
+    },
+    {
+      "operation": "P27",
+      "workpaper": "G02_GUIDANCE_2030_CREDIBILITY_2026-12-09.json",
+      "selector": "calc:guidance.2026-08-10.rev_mid",
+      "raw": 3200,
+      "scale": 1,
+      "result": 3200,
+      "display": "3200,0",
+      "rounding_decimals": 1
+    },
+    {
+      "operation": "P27",
+      "workpaper": "G02_GUIDANCE_2030_CREDIBILITY_2026-12-09.json",
+      "selector": "calc:guidance.2026-08-10.adj_mid",
+      "raw": 300,
+      "scale": 1,
+      "result": 300,
+      "display": "300,0",
+      "rounding_decimals": 1
+    },
+    {
+      "operation": "P27",
+      "workpaper": "G02_GUIDANCE_2030_CREDIBILITY_2026-12-09.json",
+      "selector": "calc:guidance.2026-08-10.margin",
+      "raw": 9.375,
+      "scale": 1,
+      "result": 9.375,
+      "display": "9,38",
+      "rounding_decimals": 2
+    },
+    {
+      "operation": "P27",
+      "workpaper": "G02_GUIDANCE_2030_CREDIBILITY_2026-12-09.json",
+      "selector": "calc:guidance.2026-11-09.rev_mid",
+      "raw": 3140,
+      "scale": 1,
+      "result": 3140,
+      "display": "3140,0",
+      "rounding_decimals": 1
+    },
+    {
+      "operation": "P27",
+      "workpaper": "G02_GUIDANCE_2030_CREDIBILITY_2026-12-09.json",
+      "selector": "calc:guidance.2026-11-09.adj_mid",
+      "raw": 267,
+      "scale": 1,
+      "result": 267,
+      "display": "267,0",
+      "rounding_decimals": 1
+    },
+    {
+      "operation": "P27",
+      "workpaper": "G02_GUIDANCE_2030_CREDIBILITY_2026-12-09.json",
+      "selector": "calc:guidance.2026-11-09.margin",
+      "raw": 8.503184713375797,
+      "scale": 1,
+      "result": 8.503184713375797,
+      "display": "8,50",
+      "rounding_decimals": 2
+    },
+    {
+      "operation": "P28",
+      "workpaper": "G02_CAPITAL_ALLOCATION_ACQUISITIONS_2026-12-09.json",
+      "selector": "/inputs/ppa/ZAVA/price",
+      "raw": 257986,
+      "scale": 0.001,
+      "result": 257.986,
+      "display": "257,986",
+      "rounding_decimals": 3
+    },
+    {
+      "operation": "P28",
+      "workpaper": "G02_CAPITAL_ALLOCATION_ACQUISITIONS_2026-12-09.json",
+      "selector": "/inputs/ppa/ZAVA/goodwill",
+      "raw": 140932,
+      "scale": 0.001,
+      "result": 140.93200000000002,
+      "display": "140,932",
+      "rounding_decimals": 3
+    },
+    {
+      "operation": "P28",
+      "workpaper": "G02_CAPITAL_ALLOCATION_ACQUISITIONS_2026-12-09.json",
+      "selector": "/inputs/ppa/Medici/price",
+      "raw": 27752,
+      "scale": 0.001,
+      "result": 27.752,
+      "display": "27,752",
+      "rounding_decimals": 3
+    },
+    {
+      "operation": "P28",
+      "workpaper": "G02_CAPITAL_ALLOCATION_ACQUISITIONS_2026-12-09.json",
+      "selector": "/inputs/ppa/Medici/goodwill",
+      "raw": 18360,
+      "scale": 0.001,
+      "result": 18.36,
+      "display": "18,360",
+      "rounding_decimals": 3
+    },
+    {
+      "operation": "P28",
+      "workpaper": "G02_CAPITAL_ALLOCATION_ACQUISITIONS_2026-12-09.json",
+      "selector": "/inputs/ppa/YourBio/price",
+      "raw": 152979,
+      "scale": 0.001,
+      "result": 152.979,
+      "display": "152,979",
+      "rounding_decimals": 3
+    },
+    {
+      "operation": "P28",
+      "workpaper": "G02_CAPITAL_ALLOCATION_ACQUISITIONS_2026-12-09.json",
+      "selector": "/inputs/ppa/YourBio/goodwill",
+      "raw": 69507,
+      "scale": 0.001,
+      "result": 69.507,
+      "display": "69,507",
+      "rounding_decimals": 3
+    },
+    {
+      "operation": "P28",
+      "workpaper": "G02_CAPITAL_ALLOCATION_ACQUISITIONS_2026-12-09.json",
+      "selector": "/inputs/ppa/Eucalyptus/price",
+      "raw": 968539,
+      "scale": 0.001,
+      "result": 968.539,
+      "display": "968,539",
+      "rounding_decimals": 3
+    },
+    {
+      "operation": "P28",
+      "workpaper": "G02_CAPITAL_ALLOCATION_ACQUISITIONS_2026-12-09.json",
+      "selector": "/inputs/ppa/Eucalyptus/goodwill",
+      "raw": 790333,
+      "scale": 0.001,
+      "result": 790.333,
+      "display": "790,333",
+      "rounding_decimals": 3
+    },
+    {
+      "operation": "P29",
+      "workpaper": "G02_CAPITAL_ALLOCATION_ACQUISITIONS_2026-12-09.json",
+      "selector": "calc:four_acquisitions.price",
+      "raw": 1407256,
+      "scale": 0.001,
+      "result": 1407.256,
+      "display": "1407,256",
+      "rounding_decimals": 3
+    },
+    {
+      "operation": "P29",
+      "workpaper": "G02_CAPITAL_ALLOCATION_ACQUISITIONS_2026-12-09.json",
+      "selector": "calc:four_acquisitions.goodwill",
+      "raw": 1019132,
+      "scale": 0.001,
+      "result": 1019.1320000000001,
+      "display": "1019,132",
+      "rounding_decimals": 3
+    },
+    {
+      "operation": "P29",
+      "workpaper": "G02_CAPITAL_ALLOCATION_ACQUISITIONS_2026-12-09.json",
+      "selector": "calc:Eucalyptus.goodwill_share",
+      "raw": 81.60053441317282,
+      "scale": 1,
+      "result": 81.60053441317282,
+      "display": "81,60",
+      "rounding_decimals": 2
+    },
+    {
+      "operation": "P29",
+      "workpaper": "G02_CAPITAL_ALLOCATION_ACQUISITIONS_2026-12-09.json",
+      "selector": "calc:Eucalyptus.annualized_revenue_proxy",
+      "raw": 534223.7999999999,
+      "scale": 0.001,
+      "result": 534.2238,
+      "display": "534,22",
+      "rounding_decimals": 2
+    },
+    {
+      "operation": "P29",
+      "workpaper": "G02_CAPITAL_ALLOCATION_ACQUISITIONS_2026-12-09.json",
+      "selector": "calc:Eucalyptus.hurdle_13pct_extra_0.required_margin",
+      "raw": 31.42504945180903,
+      "scale": 1,
+      "result": 31.42504945180903,
+      "display": "31,43",
+      "rounding_decimals": 2
+    },
+    {
+      "operation": "P29",
+      "workpaper": "G02_CAPITAL_ALLOCATION_ACQUISITIONS_2026-12-09.json",
+      "selector": "/inputs/cashflow/M9_2026/deferred_acquisition_investing",
+      "raw": 130346,
+      "scale": 0.001,
+      "result": 130.346,
+      "display": "130,346",
+      "rounding_decimals": 3
+    },
+    {
+      "operation": "P32",
+      "workpaper": "G02_GUIDANCE_2030_CREDIBILITY_2026-12-09.json",
+      "selector": "calc:target.rev_growth_required",
+      "raw": 19.94880541763049,
+      "scale": 1,
+      "result": 19.94880541763049,
+      "display": "19,95",
+      "rounding_decimals": 2
+    },
+    {
+      "operation": "P32",
+      "workpaper": "G02_GUIDANCE_2030_CREDIBILITY_2026-12-09.json",
+      "selector": "calc:target.adj_growth_required",
+      "raw": 48.544994742852964,
+      "scale": 1,
+      "result": 48.544994742852964,
+      "display": "48,54",
+      "rounding_decimals": 2
+    },
+    {
+      "operation": "P32",
+      "workpaper": "G02_GUIDANCE_2030_CREDIBILITY_2026-12-09.json",
+      "selector": "calc:target.margin_at_both_floors",
+      "raw": 20,
+      "scale": 1,
+      "result": 20,
+      "display": "20",
+      "rounding_decimals": 0
+    },
+    {
+      "operation": "P32",
+      "workpaper": "G02_INTERNATIONAL_MARKETS_2026-12-09.json",
+      "selector": "/inputs/target/amount",
+      "raw": 1000000,
+      "scale": 0.001,
+      "result": 1000,
+      "display": "1000",
+      "rounding_decimals": 0
+    },
+    {
+      "operation": "P32",
+      "workpaper": "G02_INTERNATIONAL_MARKETS_2026-12-09.json",
+      "selector": "calc:TTM_Q3_2026.intl",
+      "raw": 506534,
+      "scale": 0.001,
+      "result": 506.534,
+      "display": "506,53",
+      "rounding_decimals": 2
+    },
+    {
+      "operation": "P32",
+      "workpaper": "G02_INTERNATIONAL_MARKETS_2026-12-09.json",
+      "selector": "calc:Q3_2026.intl_annualized",
+      "raw": 933136,
+      "scale": 0.001,
+      "result": 933.136,
+      "display": "933,14",
+      "rounding_decimals": 2
+    },
+    {
+      "operation": "P33",
+      "workpaper": "G02_DISCLOSURE_DRIVERS_2026-12-09.json",
+      "selector": "/reported_growth_bridge/international_share_of_revenue_growth",
+      "raw": 0.6102705244048497,
+      "scale": 100,
+      "result": 61.02705244048497,
+      "display": "61,03",
+      "rounding_decimals": 2
+    },
+    {
+      "operation": "P35",
+      "workpaper": "G02_INTERNATIONAL_CONSENSUS_2026-12-09.json",
+      "selector": "/inputs/model/FY2026/revenue",
+      "raw": 3140,
+      "scale": 1,
+      "result": 3140,
+      "display": "3140,0",
+      "rounding_decimals": 1
+    },
+    {
+      "operation": "P35",
+      "workpaper": "G02_INTERNATIONAL_CONSENSUS_2026-12-09.json",
+      "selector": "/inputs/consensus/QDD/FY2026/rev",
+      "raw": 3139,
+      "scale": 1,
+      "result": 3139,
+      "display": "3139",
+      "rounding_decimals": 0
+    },
+    {
+      "operation": "P35",
+      "workpaper": "G02_INTERNATIONAL_CONSENSUS_2026-12-09.json",
+      "selector": "calc:FY2026.base_revenue_gap_pct",
+      "raw": 0.03185727938834759,
+      "scale": 1,
+      "result": 0.03185727938834759,
+      "display": "0,03",
+      "rounding_decimals": 2
+    },
+    {
+      "operation": "P35",
+      "workpaper": "G02_INTERNATIONAL_CONSENSUS_2026-12-09.json",
+      "selector": "/inputs/model/FY2027/revenue",
+      "raw": 3705.2,
+      "scale": 1,
+      "result": 3705.2,
+      "display": "3705,2",
+      "rounding_decimals": 1
+    },
+    {
+      "operation": "P35",
+      "workpaper": "G02_INTERNATIONAL_CONSENSUS_2026-12-09.json",
+      "selector": "/inputs/consensus/QDD/FY2027/rev",
+      "raw": 3848,
+      "scale": 1,
+      "result": 3848,
+      "display": "3848",
+      "rounding_decimals": 0
+    },
+    {
+      "operation": "P35",
+      "workpaper": "G02_INTERNATIONAL_CONSENSUS_2026-12-09.json",
+      "selector": "calc:FY2027.base_revenue_gap_pct",
+      "raw": -3.711018711018721,
+      "scale": 1,
+      "result": -3.711018711018721,
+      "display": "-3,71",
+      "rounding_decimals": 2
+    },
+    {
+      "operation": "P35",
+      "workpaper": "G02_INTERNATIONAL_CONSENSUS_2026-12-09.json",
+      "selector": "/inputs/model/FY2028/revenue",
+      "raw": 4298.032,
+      "scale": 1,
+      "result": 4298.032,
+      "display": "4298,0",
+      "rounding_decimals": 1
+    },
+    {
+      "operation": "P35",
+      "workpaper": "G02_INTERNATIONAL_CONSENSUS_2026-12-09.json",
+      "selector": "/inputs/consensus/QDD/FY2028/rev",
+      "raw": 4362,
+      "scale": 1,
+      "result": 4362,
+      "display": "4362",
+      "rounding_decimals": 0
+    },
+    {
+      "operation": "P35",
+      "workpaper": "G02_INTERNATIONAL_CONSENSUS_2026-12-09.json",
+      "selector": "calc:FY2028.base_revenue_gap_pct",
+      "raw": -1.4664832645575387,
+      "scale": 1,
+      "result": -1.4664832645575387,
+      "display": "-1,47",
+      "rounding_decimals": 2
+    }
+  ],
+  "validation": {
+    "checks": {
+      "anchors_once": true,
+      "headings_preserved": true,
+      "chapters_13": true,
+      "subheadings_99": true,
+      "existing_figure_paths_preserved": true,
+      "valuation_sections_unchanged": true,
+      "all_workpapers_referenced": true,
+      "prior_recorded_checks_true": true,
+      "classification_value_reconciles": true,
+      "history_cash_totals_unchanged": true,
+      "history_earlier_periods_unchanged": true,
+      "numeric_values_finite": true,
+      "unique_patch_ids": true,
+      "evidence_links_resolve": true
+    },
+    "original_characters": 371180,
+    "proposed_characters": 404626,
+    "heading_count": 112,
+    "figure_references": 57,
+    "protected_sections": [
+      "1.3",
+      "9.1",
+      "9.2",
+      "9.3",
+      "9.4",
+      "9.5",
+      "9.6",
+      "9.7",
+      "9.8",
+      "9.9",
+      "9.10",
+      "9.11",
+      "10.2",
+      "10.3",
+      "10.4",
+      "13.2",
+      "13.3"
+    ],
+    "method": "All exact anchors applied sequentially once to an in-memory copy; no write to HIMS.md. Prior arithmetic checks counted as recorded, not independently rerun."
+  },
+  "affected_figure_families": [
+    "business_canvas",
+    "business_sankey",
+    "came",
+    "capital_allocation",
+    "cash_conversion",
+    "competitive_position",
+    "guidance_actual",
+    "leverage",
+    "moat_map",
+    "operating_kpis",
+    "pestel",
+    "porter",
+    "profit_margins",
+    "revenue_growth",
+    "revenue_mix",
+    "roic_reinvestment",
+    "swot",
+    "vrio",
+    "working_capital"
+  ],
+  "open_reserves": [
+    {
+      "id": "R-G01",
+      "scope": "Gate dependency and candidate",
+      "status": "formal_blocker",
+      "detail": "No independent G01 review observed; draft PR #252 not mergeable at start. Do not edit frozen report or reconcile base/merge without reviewing exact versions."
+    },
+    {
+      "id": "R-G02-1",
+      "scope": "C06/C08 management and competition",
+      "status": "material_open",
+      "detail": "Board and eight countries researched; local competitor management and selected prior employers still lack proportionate review; public peer financial comparables incomplete."
+    },
+    {
+      "id": "R-G02-2",
+      "scope": "TAM and unit economics",
+      "status": "data_limit_not_automatically_approved",
+      "detail": "Country P&L, private-market denominator, cohort CAC/LTV/churn, product margins, constant-perimeter/FX and acquired earnings unavailable; restrict conclusions."
+    },
+    {
+      "id": "R-G02-3",
+      "scope": "Ecology and legal",
+      "status": "materiality_research_open",
+      "detail": "No new ecological exposure review here; current court docket, regulatory outcomes, complete contract economics and actual compliance unverified."
+    },
+    {
+      "id": "R-G02-4",
+      "scope": "Consensus",
+      "status": "provisional",
+      "detail": "Direct same-version vendor estimates not verified; no independent raw analyst data, accounting bridge or market-implied alpha."
+    },
+    {
+      "id": "R-G03",
+      "scope": "Model and numeric registry",
+      "status": "open",
+      "detail": "Complete legal and cash ledger, cash conversion, SBC and acquired capital checks. Registry covers programmatically rendered numeric values only, not every number in reused narrative or source tables. Audit remaining literal numbers and periods."
+    },
+    {
+      "id": "R-G05",
+      "scope": "Integration and publication",
+      "status": "open",
+      "detail": "Patch tested in memory only. Existing figure links and headings preserved; underlying SVGs, mandatory table catalog, data generators, source registry, HTML/PDF and served bytes not regenerated. Update matrix rows, charts and registries; no claim complete 69/30 catalog audit."
+    }
+  ],
+  "g03_handoff": [
+    {
+      "id": "G03-01",
+      "topic": "Earnings and FCF normalization",
+      "workpapers": [
+        "G02_GROWTH_QUALITY_2026-12-09.json",
+        "G02_CASH_QUALITY_AND_REBATES_2026-12-09.json",
+        "G02_UNIT_ECONOMICS_MOAT_2026-12-09.json",
+        "G02_GUIDANCE_2030_CREDIBILITY_2026-12-09.json",
+        "G02_INTERNATIONAL_CONSENSUS_2026-12-09.json"
+      ],
+      "work": "Bridge GAAP EBIT to normalized EBIT/EBITA; distinguish recurring costs, reconcile cash FCF, IDC and economic FCFF and consensus basis. No double-count SBC."
+    },
+    {
+      "id": "G03-02",
+      "topic": "Working capital and RPA",
+      "workpapers": [
+        "G02_CASH_QUALITY_AND_REBATES_2026-12-09.json",
+        "G02_REGULATORY_SUPPLIER_RISK_2026-12-09.json",
+        "G02_COVERAGE_OMISSIONS_HANDOFF_2026-12-09.json"
+      ],
+      "work": "Reconcile rebates, inventories/payables, operating changes, RPA eligibility/termination, outstanding exposure and collection timing. No subtraction of cumulative gross transfers."
+    },
+    {
+      "id": "G03-03",
+      "topic": "Acquisition cash commitments",
+      "workpapers": [
+        "G02_CAPITAL_ALLOCATION_ACQUISITIONS_2026-12-09.json",
+        "G02_INTERNATIONAL_MARKETS_2026-12-09.json",
+        "G02_BOARD_EXECUTIVE_DILIGENCE_2026-12-09.json"
+      ],
+      "work": "Reconcile initial FV, nominal payments and service-linked compensation, FX, actual settlement, amortization, contingencies, share/cash fallback, cash classifications and model ledger; count vendor fees once."
+    },
+    {
+      "id": "G03-04",
+      "topic": "Financial viability and capital structure",
+      "workpapers": [
+        "G02_CAPITAL_ALLOCATION_ACQUISITIONS_2026-12-09.json",
+        "G02_REGULATORY_SUPPLIER_RISK_2026-12-09.json",
+        "G02_CASH_QUALITY_AND_REBATES_2026-12-09.json"
+      ],
+      "work": "Rebuild dated available cash, minimum reserve, debt maturity/refinancing, covenant headroom, note conversion/dilution, issuance limits and financing access. No automatic zero equity."
+    },
+    {
+      "id": "G03-05",
+      "topic": "Operating scenario assumptions",
+      "workpapers": [
+        "G02_GUIDANCE_2030_CREDIBILITY_2026-12-09.json",
+        "G02_UNIT_ECONOMICS_MOAT_2026-12-09.json",
+        "G02_INTERNATIONAL_MARKETS_2026-12-09.json",
+        "G02_INTERNATIONAL_CONSENSUS_2026-12-09.json",
+        "G02_GROWTH_QUALITY_2026-12-09.json"
+      ],
+      "work": "Test annual revenue/margin/CapEx/WC/SBC assumptions with evidence, ranges and sensitivities; distinguish corporate adjusted EBITDA from GAAP and FCF."
+    },
+    {
+      "id": "G03-06",
+      "topic": "Valuation and reproducibility",
+      "workpapers": [
+        "G02_CAPITAL_ALLOCATION_ACQUISITIONS_2026-12-09.json",
+        "G02_GUIDANCE_2030_CREDIBILITY_2026-12-09.json",
+        "G02_INTERNATIONAL_CONSENSUS_2026-12-09.json"
+      ],
+      "work": "Reproduce QA11, explain historical multiple sample, comparables, terminal assumptions and DCF disparity; register each input and calculated figure; preserve reference/horizon unless explicit version change."
+    }
+  ],
+  "release_conditions": [
+    "Independent G01 decision for exact corpus/report, then resolve or delimit material G02 gaps; do not self-ratify.",
+    "Reconcile PR divergence with main without losing frozen versions or concurrent work. Apply patch only after matching file hashes or explicit conflict reconciliation.",
+    "Synchronize required tables (including international peer financial and leadership rows), charts, historical registry references, sources, numeric IDs and render; rerun validation and submit exact integrated candidate for independent G02 decision.",
+    "G03 research may proceed in parallel; no promotion before sequential ratification."
+  ],
+  "gate": "pending",
+  "report": "unchanged",
+  "valuation": "unchanged",
+  "publication": "unchanged"
+}

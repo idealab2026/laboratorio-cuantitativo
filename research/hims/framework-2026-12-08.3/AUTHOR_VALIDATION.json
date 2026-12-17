@@ -1,0 +1,398 @@
+{
+  "schema": "HIMS_author_validation_v1",
+  "date": "2026-12-08",
+  "scope": "Author checks of saved artifacts using connector reads and JavaScript; not independent audit, not CI or visual browser/PDF verification.",
+  "artifact_blob_shas": {
+    "HIMS.md": "38d5d41b2b37d77b160807fab01becfa237f2a1c",
+    "HIMS-review.html": "e33a7b80c8d07e3f1df05c92f9c89cd1f873ca18",
+    "MIGRATION.json": "f8791303c8561d1e692dd5bf78ab6cec2dc3e3a6",
+    "alpha_monthly_inputs.json": "5647b623c642917dcd6789fe03550031cd316352",
+    "alpha_results.json": "84bfa909bc57460737b44c98b06c43e8e5465a29",
+    "historical_extension_inputs.json": "0724c35bc26a3ac227c6a3bfa9ca574489ac8d48",
+    "management_extension_inputs.json": "fb6b376e133200634f6fe6650b66acf944980bd4",
+    "terminal_sensitivity.json": "282f72a248250caac1d5688ee4f7ec557ca64a3d"
+  },
+  "checks": [
+    {
+      "check": "numbered chapters",
+      "passed": true,
+      "detail": 13
+    },
+    {
+      "check": "numbered subsections",
+      "passed": true,
+      "detail": 99
+    },
+    {
+      "check": "all 69 table families populated with matching cells",
+      "passed": true,
+      "detail": {
+        "count": 69,
+        "failed": [],
+        "rows": 771
+      }
+    },
+    {
+      "check": "30 chart families in both versions, each has SVG",
+      "passed": true,
+      "detail": {
+        "count": 30,
+        "failed": []
+      }
+    },
+    {
+      "check": "authorized source blob on main untouched",
+      "passed": true,
+      "detail": {
+        "actual": "09196d8063d6b0a4bc439218e8e36c06378c780b",
+        "expected": "09196d8063d6b0a4bc439218e8e36c06378c780b"
+      }
+    },
+    {
+      "check": "legacy mapping covers each source line exactly once",
+      "passed": true,
+      "detail": {
+        "count": 1102,
+        "multiple_or_unmapped": 0
+      }
+    },
+    {
+      "check": "peer compensation arithmetic",
+      "passed": true,
+      "detail": 14
+    },
+    {
+      "check": "terminal centers agree within 0.00002 USD",
+      "passed": true,
+      "detail": [
+        {
+          "scenario": "Bear",
+          "computed": 1.5372493086891046,
+          "expected": 1.5372492262158297,
+          "difference": 8.247327487609368e-8
+        },
+        {
+          "scenario": "Base",
+          "computed": 13.765476014108799,
+          "expected": 13.765475921153598,
+          "difference": 9.295520086993747e-8
+        },
+        {
+          "scenario": "Bull",
+          "computed": 46.43403953035424,
+          "expected": 46.43403937520034,
+          "difference": 1.5515389861775475e-7
+        }
+      ]
+    },
+    {
+      "check": "historical arithmetic checks",
+      "passed": true,
+      "detail": [
+        {
+          "year": 2021,
+          "cash": 0,
+          "pnl": 0
+        },
+        {
+          "year": 2022,
+          "cash": -3.552713678800501e-15,
+          "pnl": 0
+        },
+        {
+          "year": 2023,
+          "cash": 0,
+          "pnl": -6.039613253960852e-14
+        },
+        {
+          "year": 2024,
+          "cash": 0,
+          "pnl": -9.237055564881302e-14
+        },
+        {
+          "year": 2025,
+          "cash": -1.0746958878371515e-13,
+          "pnl": -5.684341886080802e-14
+        }
+      ]
+    }
+  ],
+  "framework_counts": {
+    "sections": 13,
+    "subsections": 99,
+    "tables": {
+      "populated_review_pending": 19,
+      "partial": 50
+    },
+    "charts": {
+      "populated_review_pending": 17,
+      "partial": 13
+    }
+  },
+  "gates": {
+    "G01": "pending",
+    "G02": "pending",
+    "G03": "pending",
+    "G04": "pending",
+    "G05": "pending"
+  },
+  "remaining": {
+    "tables": [
+      {
+        "id": "company_milestones",
+        "note": "Cronología de hitos documentados; no representa todos los cambios societarios. Fechas de cierre y condiciones exactas de adquisiciones más recientes en disclosures respectivos."
+      },
+      {
+        "id": "products_economics",
+        "note": "No usar precio promocional como ARPU ni sumar Hers/personalización como especialidades independientes."
+      },
+      {
+        "id": "geography_mix",
+        "note": "MUSD. FY2023–25 y trimestres 2025–Q3 2026; Q4 2025=FY−9M. Peso y YoY calculados con el mismo perímetro. No se dispone de desglose por especialidad y no se extrapola a 2021–22."
+      },
+      {
+        "id": "segment_mix",
+        "note": "Canales de FY2021–25, no segmentos operativos independientes. Un segmento operativo reportado; no se inventa P&L por especialidad. Desde Q1 2026 cambio de reporting; no se prolonga la serie online/wholesale sin disclosure. Otras ventas = consolidado−online."
+      },
+      {
+        "id": "pestel_factors",
+        "note": "Juicios de exposición y transmisión financiera; no scores. Ecológico pendiente de evidencia específica."
+      },
+      {
+        "id": "market_sizing",
+        "note": "No equiparar TAM farmacéutico con ingreso accesible de HIMS."
+      },
+      {
+        "id": "peer_comparison",
+        "note": "MUSD; comparación consolidada TTM y EV proxies de balance/fechas mixtas. No atribuir ventas totales de pares a la vertical DTC; ROIC no homogéneo. FCF caja, no IDC. Ro y Amazon sin denominador comparable. Matriz de fabricantes/proveedores y sustitutos permanece en el texto y demás tablas."
+      },
+      {
+        "id": "productive_capacity",
+        "note": "CapEx y activos en construcción no son unidades productivas ni capacidad utilizada."
+      },
+      {
+        "id": "innovation_investment",
+        "note": "Serie de tecnología, no I+D puro. Completar proyectos y resultados."
+      },
+      {
+        "id": "commercial_kpis",
+        "note": "Suscriptores a cierre. ARPU online histórico y total no son intercambiables; series y frecuencias separadas. Cambio neto de suscriptores no es churn. Cohortes CAC/LTV y contribución homogéneas no divulgadas; no se fabrican ratios."
+      },
+      {
+        "id": "pricing_power",
+        "note": "No sustituir precio comparable por ingresos medios; no inferir elasticidad causal."
+      },
+      {
+        "id": "income_history",
+        "note": "MUSD; EBITDA operativo = EBIT+D&A, no ajustado. Cifras GAAP, impuestos negativos son beneficios fiscales; resultado financiero anual recoge otros ingresos netos, no solo intereses. 2024–26 trimestre de cierre reconstruido por diferencias cuando corresponde; D&A y resultado financiero/impuesto trimestral se dejan N/D donde no se extrajeron. TTM Q3 2026 en base homogénea de 12 meses."
+      },
+      {
+        "id": "margin_cost_history",
+        "note": "MUSD para gastos; márgenes calculados sobre ingresos y EBITDA operativo = EBIT+D&A. Tecnología no equivale a I+D. Totales anuales extraídos de estados; trimestres faltantes quedan N/D, no se inventan."
+      },
+      {
+        "id": "cash_flow_history",
+        "note": "MUSD. FCF caja=CFO−CapEx caja total; normalizado IDC prefinanciación del modelo anterior, distinto de IDC literal. Mantenimiento es proxy anterior, no divulgado. No se estima FCFF histórico homogéneo sin clasificación de impuestos/intereses/cambios de perímetro; no se sustituye por FCF normalizado."
+      },
+      {
+        "id": "debt_schedule",
+        "note": "MUSD. Cupón no equivale a coste efectivo. No sumar compromiso revolver como deuda dispuesta. Pagos de adquisición sujetos a calendario y términos; modelo de liquidez 9.3."
+      },
+      {
+        "id": "working_capital",
+        "note": "MUSD; WC = clientes+inventarios−proveedores−ingresos diferidos. ΔWC incluye cambios de perímetro; no confundir con flujo orgánico."
+      },
+      {
+        "id": "per_share_history",
+        "note": "Acciones millones, SBC y recompra MUSD, BPA y FCF/acción USD. FCF/acción usa acciones básicas medias, no fin de período; BPA GAAP publicado diluido. Recompras brutas standalone; no netas. Emisiones/ejercicios/RSU requieren puente de movimientos, no se imputan a cambio neto de acciones."
+      },
+      {
+        "id": "accounting_flags",
+        "note": "Señales a investigar, no acusaciones de fraude."
+      },
+      {
+        "id": "management_individual",
+        "note": "Mandatos verificados con directorio, DEF14A de 28/04/2026 y 8-K de 28/09/2025. Diferenciar fecha de entrada y cargo. Consejo y funciones menores requieren contrastar vigencia y antecedentes; no atribución individual de resultados sin evidencia."
+      },
+      {
+        "id": "management_peers",
+        "note": "Perfil y mandatos según fuentes con fecha. Comparación de incentivos en SCT FY25 (DOCS FY marzo 2026), beneficios de propiedad y votos a fechas de proxy, no patrimonio actual. Transición CFO TDOC/DOCS explícita; privados y directivos de unidades sin fuente permanecen N/D. No confundir dirección del proveedor con la de la actividad competidora."
+      },
+      {
+        "id": "executive_track_record",
+        "note": "Mandatos contrastados con proxy y 8-K; hitos de organizaciones anteriores no acreditan desempeño individual. Seguimiento de controles, retorno del capital y resultados de cada función, no ranking subjetivo."
+      },
+      {
+        "id": "executive_pay",
+        "note": "USD. SCT a valor de concesión; se separan bonus discrecionales/alta/retención/transacción e incentivo no-equity cuando disponibles. Total incluye otros conceptos. DOCS cierra en marzo, no año calendario. No atribuir remuneración FY anterior al CFO actual. N/D no es cero. Ro privada sin proxy comparable. Comparación de 14 filas nuevas con reconciliación de componentes en management_extension_inputs.json; no ranking por retribución."
+      },
+      {
+        "id": "ownership_governance",
+        "note": "HIMS y CEOs/ejecutivos de pares a fechas específicas de proxies. Acciones existentes, titularidad atribuible y beneficial SEC no equivalen a patrimonio neto; porcentajes de distintas clases y opciones no son homogéneos. No sumar trusts compartidos como riqueza personal ni inferir votos desde acciones económicas."
+      },
+      {
+        "id": "guidance_record",
+        "note": "Desviación contra punto medio de guía inicial uniforme según expediente; no presume perímetro constante ni prueba de creación de valor."
+      },
+      {
+        "id": "acquisition_returns",
+        "note": "No sumar valor razonable y máximo nominal del mismo earn-out; completar ROIC de adquisiciones."
+      },
+      {
+        "id": "strategic_execution",
+        "note": "No tratar guía revisada como incumplimiento anual ni atribuir causalidad individual."
+      },
+      {
+        "id": "growth_drivers",
+        "note": "Ver matriz de motores integrada y supuestos por escenario."
+      },
+      {
+        "id": "growth_bridge",
+        "note": "No atribuir el residual a crecimiento orgánico; completar demás adquisiciones, FX, volumen y mix."
+      },
+      {
+        "id": "optionality",
+        "note": "No sumar valor opcional a flujos ya incorporados."
+      },
+      {
+        "id": "operating_kpi_watch",
+        "note": "Criterios analíticos, no alertas automatizadas ni probabilidades."
+      },
+      {
+        "id": "valuation_inputs",
+        "note": "Se mantienen ratios del modelo aprobado históricamente; faltan extracción de cada fuente/alternativa individual y registro formal de operandos."
+      },
+      {
+        "id": "projected_income",
+        "note": "MUSD. EBITDA operativo = EBIT+D&A. Bruto 2031 según margen terminal QA11; no interpolación anual sin hipótesis. Impuesto operativo normalizado no equivale a gasto GAAP. Intereses P&L, beneficio neto y BPA quedan N/D: modelo no proyecta esos estados contables completos."
+      },
+      {
+        "id": "projected_cash_balance",
+        "note": "MUSD y millones de acciones. FCFF económico, no CFO ni cash FCF contable. Las acciones son ordinarias al cierre del ledger, NO medias diluidas GAAP. Derechos de opciones/convertible tratados en puente terminal. No inventar CFO, EPS diluido ni estados contables completos."
+      },
+      {
+        "id": "alpha_thesis",
+        "note": "El alfa potencial es una hipótesis de visión diferencial, no un pronóstico de rentabilidad ajustada por riesgo. Falta contraste de consenso."
+      },
+      {
+        "id": "risk_register",
+        "note": "Mantener la matriz histórica detallada; no asignar probabilidades numéricas."
+      },
+      {
+        "id": "contrarian_case",
+        "note": "No añadir un precio objetivo alternativo sin modelar."
+      },
+      {
+        "id": "invalidation_rules",
+        "note": "Criterios verificables, sin umbrales numéricos arbitrarios."
+      },
+      {
+        "id": "document_index",
+        "note": "Índice ampliado con proxies de pares y 8-K; fuentes históricas y mensuales en el registro complementario. Enlaces/localizadores sustentan las extracciones de autor; no equivale a auditoría del corpus de Drive completo."
+      },
+      {
+        "id": "event_calendar",
+        "note": "No inventar fecha de resultados; revisar actos jurídicos y contratos."
+      },
+      {
+        "id": "industry_history",
+        "note": "Separa adopción de telemedicina, reembolso Medicare y mercado privado de pago directo. No se convierte prevalencia o uso en dólares sin conversión, frecuencia y ticket comparables. Falta serie de tamaño, crecimiento y concentración del mercado DTC; gap de evidencia real."
+      },
+      {
+        "id": "market_share",
+        "note": "No se atribuyen cuotas a partir de ventas de grupos con negocios y perímetros diferentes. La posición documentada cumple la descripción competitiva, pero cuota y concentración comparables siguen N/D."
+      },
+      {
+        "id": "roic_history",
+        "note": "MUSD. ROIC analítico sobre IC medio, no ROIC reportado ni orgánico. 2021 sin capital inicial comparable tras SPAC. Incluye efectos adquiridos, excluye obligaciones de adquisición no clasificadas como deuda financiera, y usa caja total como no operativa; puede sobreestimar ROIC. Reinversión proxy = CapEx caja−D&A+ΔWC del balance; ΔWC incorpora cambios de perímetro; no sumar M&A de nuevo a esta cifra. Tasa no significativa cuando NOPAT ≤0. ROIC incremental ΔNOPAT/ΔIC de cierre solo con ΔIC positivo. No altera ROIC terminal seleccionado."
+      },
+      {
+        "id": "capital_allocation",
+        "note": "MUSD; FCF ya deduce TODO CapEx. Crecimiento = total−proxy mantenimiento anterior, no uso adicional al FCF; compras de activos pueden estar incluidas en CapEx 2025. M&A de negocios suma pagos identificados en inversión/financiación sin doble cómputo; recompra standalone bruta no es recompra neta de emisión; financiación es CFF total no una fuente adicional a sus componentes. 2021 incluye recompra precombinación; 2022 sin línea standalone. Cuadro de conciliación CFO+CFI+CFF+FX = variación caja y restringida en 10.4. No confundir caja con cartera líquida. Falta reconciliación de neto de emisión/recompras y amortizaciones por instrumento."
+      },
+      {
+        "id": "financing_projection",
+        "note": "MUSD y millones de acciones. Saldos y flujos extraídos de los cuadros anuales QA11; 2026 corresponde a Q4. La inversión es CapEx total anual cuando está disponible. Caja inicial Q4: liquidez de 712,221 MUSD (incluye inversiones disponibles). Obligaciones y principal antiguo se muestran por separado. Faltan conciliación homogénea del flujo disponible y detalle Q4; no se usa el FCFF económico como sustituto del flujo del ledger."
+      },
+      {
+        "id": "multiples_history",
+        "note": "MUSD salvo precio, BPA y múltiplos. PER histórico = precio cierre / BPA diluido publicado si positivo; no prueba point-in-time. EV proxy de balance/fechas mixtas. Histórico HIMS IDC normalizado y TTM cash FCF no son el mismo denominador; no usar media de ambos ni pares como benchmark seleccionado. LFMD no incluye préstamo posterior de noviembre. N/M para denominadores negativos. No se recalibra QA11."
+      },
+      {
+        "id": "sensitivity_grid",
+        "note": "Conserva DCF Bear y sensibilidades de continuidad. Añade 27 celdas estáticas IDC FCF×múltiplo, ±20% por escenario; no reconstruye financiación ni pronostica probabilidades. Derechos por bisección con principal ya deducido y prima intrínseca. Celdas centrales coinciden con QA11 dentro del redondeo de los operandos (≤0,00002 USD). No financiado ≠ precio cero automático. DCF Base/Bull se conserva como control; cuadrículas adicionales DCF no regeneradas."
+      },
+      {
+        "id": "input_registry",
+        "note": "Registro de 468 inputs nuevos del histórico y retornos en historical_extension_inputs.json (registry). Registro complementario de 289 operandos numéricos de los dos JSON de configuración congelada en model_operand_registry.json. Cada input retiene puntero y valor sin redondeo. La tabla es muestra; el anexo no pretende capturar cada literal de código o dependencia de todas las salidas. Se preserva inventario QA12 y no se cambian supuestos."
+      },
+      {
+        "id": "formula_registry",
+        "note": "Registro operativo de fórmulas nuevas y dos puentes del modelo congelado. Los operandos con IDs se resuelven en el inventario; los símbolos y fórmulas adicionales de QA11 permanecen en 10.2. No es aún grafo completo de dependencias del modelo ni prueba de ejecución integral."
+      },
+      {
+        "id": "assumption_register",
+        "note": "Matriz de supuestos principales con evidencia contraria; conserva supuestos, tensiones y análisis previos. Falta vincular todos los supuestos operativos de cada celda a identificadores y completar evidencia independiente."
+      },
+      {
+        "id": "calculation_reconciliation",
+        "note": "Comprobaciones aritméticas de autor sobre cifras extraídas y redondeadas, no certificación. Las diferencias de EBIT requieren comprobar partidas excepcionales y clasificación antes de ratificar. Los 69 cuadros y 30 familias aún deben conciliarse con todas las apariciones numéricas y el modelo QA11."
+      }
+    ],
+    "charts": [
+      {
+        "id": "pestel",
+        "note": "Mapa cualitativo de exposición; dimensión ecológica pendiente de evidencia específica."
+      },
+      {
+        "id": "moat_map",
+        "note": "Mecanismos y erosión; el diferencial cuantitativo frente a rivales sigue pendiente."
+      },
+      {
+        "id": "income_sankey",
+        "note": "Conciliación exacta [NEW-Q3]. El déficit rojo equilibra los gastos operativos, no representa una fuente real de financiación; reparto del déficit entre gastos solo para geometría proporcional, no atribución contable. El puente final muestra el neto. Revisar render institucional."
+      },
+      {
+        "id": "cash_conversion",
+        "note": "Mantenimiento histórico proxy QA11; no dato divulgado. FCFF homogéneo sigue N/D por clasificación, no sustituir por FCF normalizado. Ver conciliación 5.4 y 10.4."
+      },
+      {
+        "id": "dilution",
+        "note": "Las diferencias de acciones medias reflejan instrumentos dilutivos y pérdidas antidilutivas, no solo emisión. Falta puente por tipo de emisión/ejercicio y recompra neta."
+      },
+      {
+        "id": "guidance_actual",
+        "note": "Guía inicial frente a realizado; revisar guías intermedias."
+      },
+      {
+        "id": "historical_multiples",
+        "note": "Faltan múltiplos actuales y pares comparables. No conectar N/M como cero."
+      },
+      {
+        "id": "revenue_mix",
+        "note": "Distribución geográfica extraída de la tabla 2.4; trimestres comparables disponibles. No hay porcentajes conciliados por especialidades independientes. Q4 no representado."
+      },
+      {
+        "id": "competitive_position",
+        "note": "Ventas consolidadas de TDOC, LFMD, GDRX y DOCS; no representan cuotas de mercado ni un mismo mercado de producto. Fuente: peer_ttm_comparison.json. Falta serie de cuotas homogénea y comparación completa por vertical."
+      },
+      {
+        "id": "roic_reinvestment",
+        "note": "Capital invertido proxy, impuesto operativo 25% y reinversión de balance; no orgánico, incorpora efectos M&A. 2021 sin capital inicial comparable y N/M no se conectan como cero. Ver 5.6."
+      },
+      {
+        "id": "capital_allocation",
+        "note": "Los usos son subconjuntos de los flujos reportados, no sumarlos de nuevo al FCF. No hay serie homogénea de recompras netas de emisión ni amortización por instrumento; ver tabla 6.7."
+      },
+      {
+        "id": "operating_kpis",
+        "note": "Suscriptores no son pacientes únicos ni churn; ARPU online y total tienen bases diferentes; Q3 2026 ARPU 105 USD incluye compras no suscritas. CAC/LTV homogéneos no publicados."
+      },
+      {
+        "id": "valuation_sensitivity",
+        "note": "Se preserva panel 3×3 DCF Bear; 27 celdas IDC estáticas ±20% del flujo y múltiplo, bisección derechos y centro QA11 conservado. No se recalculan rutas de capital ni cuadrículas DCF Base/Bull."
+      }
+    ],
+    "independent_review": "G01–G05 not passed. No final certification or production publish. Evidence gaps include unavailable product/segment economics and market shares, private peer data, source validation and full operand/dependency coverage, institutional web/PDF visual parity."
+  }
+}

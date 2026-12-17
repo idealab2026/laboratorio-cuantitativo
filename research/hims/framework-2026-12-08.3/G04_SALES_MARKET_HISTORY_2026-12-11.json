@@ -1,0 +1,1424 @@
+{
+  "schema": "MIDAS_HIMS_sales_market_history_v1",
+  "date": "2026-12-11",
+  "framework_delta": "2026-12-11.1 §9.4 (PR #261)",
+  "status": "author_calculations_pending_existing_G04_review_no_gate_restart",
+  "scope": "Frozen 2026-12-04 valuation reference; 20 reported quarters plus one separate valuation-reference point; no change to QA11 or approved conclusions",
+  "base_commit": "019be7c874838fb517f6300f7cf50c6c2d34a1b8",
+  "dependencies": [
+    {
+      "path": "research/hims/framework-2026-12-08.3/G01_DOCUMENT_REGISTER.json",
+      "blob_sha": "f57bca20aa573743984c6ffe28dc4af341e729f5"
+    },
+    {
+      "path": "research/hims/framework-2026-12-08.3/G03_IDC_DCF_RECONSTRUCTION_2026-12-10.json",
+      "blob_sha": "5755417fc67e3371bdc791627be34f2c1f12c08a"
+    },
+    {
+      "path": "research/hims/framework-2026-12-08.3/G04_INTEGRATED_DCF_REINVESTMENT_STRESS_2026-12-11.json",
+      "blob_sha": "132f3c64bee1f03d555c8bff642c35ee91ebdbc0"
+    },
+    {
+      "path": "research/hims/framework-2026-12-08.3/HIMS.md",
+      "blob_sha": "b45706eb4a87fc6f58b94ae3434dcc6aeb6c3898"
+    },
+    {
+      "path": "research/hims/framework-2026-12-08.3/HIMS-review.html",
+      "blob_sha": "0960c27a0173d2fc98455cce82eccaa19ef5f223"
+    },
+    {
+      "path": "research/hims/framework-2026-12-08.3/MIGRATION.json",
+      "blob_sha": "4dd0d5bcd720b3a0b95992ce4a8f317b707070b6"
+    },
+    {
+      "path": "research/hims/framework-2026-12-08.3/FIGURES.json",
+      "blob_sha": "462f39f2f0348a9a849c604f334d2ff89b9da607"
+    }
+  ],
+  "units": "MUSD except USD/share, shares actual or millions as specified, percentages on common zero base",
+  "sources": {
+    "P1": {
+      "url": "https://coincodex.com/stock/HIMS/earnings",
+      "locator": "HIMS earnings history, Price 1 Day After",
+      "note": "secondary earnings-reaction price series; not an exchange-certified daily file"
+    },
+    "P2": {
+      "url": "https://www.nasdaq.com/market-activity/stocks/hims/historical",
+      "locator": "close December 4 2026; existing frozen QA11 reference and daily secondary crosscheck"
+    },
+    "calendar": [
+      {
+        "url": "https://nextearningsdate.com/hims-earnings-history.html",
+        "locator": "historical earnings dates"
+      },
+      {
+        "url": "https://investiment.io/symbols/HIMS/earnings",
+        "locator": "earnings dates"
+      },
+      {
+        "url": "https://www.frenzycap.com/quote/HIMS",
+        "locator": "after-close announcements"
+      },
+      {
+        "url": "https://chartcompass.net/studies/earnings-moves/HIMS",
+        "locator": "earnings reaction sessions"
+      }
+    ],
+    "financial": "Each row links exact 10-K/10-Q with accession and archive hash. Q4 = full year - first three quarters. 2021 precursor amounts from comparative quarter disclosures, reconciled to FY2021; original precursor vintage not fully independently rechecked."
+  },
+  "formulae": {
+    "ltm": "sum last four reported quarterly revenues (Q4 derived from fiscal-year revenue less first three quarters)",
+    "shares_m": "(Class A + Class V) / 1e6, equal economic rights, voting rights differ; latest share count on cover, not weighted average",
+    "market_cap": "close price × cover shares_m",
+    "ev": "market_cap + principal debt - unrestricted cash - short and long-term AFS; financial EV proxy; excludes leases and contingent/deferred acquisition claims, no double count of convertible option",
+    "ps": "market_cap / revenue_ltm",
+    "ev_sales": "ev / revenue_ltm",
+    "index": "100 × (value / initial value - 1)",
+    "price_decomposition": "P_t/P_0 = (Sales_t/Sales_0) × (P/S_t / P/S_0) × (Shares_0 / Shares_t)",
+    "annualized": "(end/start)^(365.25/days)-1",
+    "sample_stats": "20 quarterly observations only; reference not included in sample; sample dispersion n-1"
+  },
+  "limitations": [
+    "20 comparable fiscal observations (2021Q4–2026Q3); Q3 2021 exact post-results close not verified, so it is not imputed. Separate 2026-12-04 reference reuses last published balance and share count.",
+    "Historical market close series is secondary; 2026 recent observations checked against daily secondary data; earlier closes and split history require independent reconciliation. No dividend-adjusted total-return claim.",
+    "Publication dates are earnings disclosures, with next-session closes and cover share date not later than publication. Balance-sheet amounts are latest report, not daily EV. Confirm source vintage for earliest precursors; historical GAAP sales include acquisitions and changing business mix.",
+    "EV financial proxy deliberately comparable to QA11 convention; excludes leases, nonfinancial acquisition obligations and contractual risk; terminal modeled net debt treats liquidity reserve differently. Implied terminal EV/sales is a diagnostic, not mechanically comparable or a new chosen valuation multiple.",
+    "No extrapolation of P/S median as target; DCF/IDC values, scenarios and gate decisions unchanged."
+  ],
+  "precursors": [
+    {
+      "period": "2021Q1",
+      "revenue": 52.314,
+      "filing": {
+        "period": "FY2021_Q1",
+        "url": "https://www.sec.gov/Archives/edgar/data/1773751/000162828021010528/hims-20210331.htm",
+        "accession": "0001628280-21-010528",
+        "archive_file": "HIMS_FY2021_Q1_10-Q_0001628280-21-010528.html",
+        "archive_sha256": "977eacfa74bcf8a2c8b60022e1e65b6f378a854d503adafaa04b74ceb3d2c85f"
+      },
+      "comparative": "https://www.sec.gov/Archives/edgar/data/1773751/000177375122000118/hims-20220331.htm"
+    },
+    {
+      "period": "2021Q2",
+      "revenue": 60.692,
+      "filing": {
+        "period": "FY2021_Q2",
+        "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375121000039/hims-20210630.htm",
+        "accession": "0001773751-21-000039",
+        "archive_file": "HIMS_FY2021_Q2_10-Q_0001773751-21-000039.html",
+        "archive_sha256": "0977dcbed675e70b24d5719f5976a0478da0c19ce055ae43a96c69484a9d129f"
+      },
+      "comparative": "https://www.sec.gov/Archives/edgar/data/1773751/000177375122000165/hims-20220630.htm"
+    },
+    {
+      "period": "2021Q3",
+      "revenue": 74.173,
+      "filing": {
+        "period": "FY2021_Q3",
+        "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375121000057/hims-20210930.htm",
+        "accession": "0001773751-21-000057",
+        "archive_file": "HIMS_FY2021_Q3_10-Q_0001773751-21-000057.html",
+        "archive_sha256": "7468e34fb90a927b00fd2b5dc429aaee34529967b3be2151cb9bd82aed42ee41"
+      },
+      "comparative": "https://www.sec.gov/Archives/edgar/data/1773751/000177375122000228/hims-20220930.htm"
+    }
+  ],
+  "rows": [
+    {
+      "period": "2021Q4",
+      "published": "2022-02-22",
+      "quote_date": "2022-02-23",
+      "price": 4.75,
+      "class_a": 196695342,
+      "class_v": 8377623,
+      "shares_date": "2022-02-18",
+      "cash": 71.784,
+      "afs_short": 175.49,
+      "afs_long": 0,
+      "debt_face": 0,
+      "revenue": 84.699,
+      "revenue_ltm": 271.878,
+      "revenue_window": [
+        [
+          "2021Q1",
+          52.314
+        ],
+        [
+          "2021Q2",
+          60.692
+        ],
+        [
+          "2021Q3",
+          74.173
+        ],
+        [
+          "2021Q4",
+          84.699
+        ]
+      ],
+      "shares_m": 205.072965,
+      "market_cap": 974.09658375,
+      "ev": 726.82258375,
+      "ps": 3.5828444513715714,
+      "ev_sales": 2.6733409240541715,
+      "sales_index": 0,
+      "price_index": 0,
+      "filing": {
+        "period": "FY2021",
+        "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375122000039/hims-20211231.htm",
+        "accession": "0001773751-22-000039",
+        "archive_file": "HIMS_FY2021_10-K_0001773751-22-000039.html",
+        "archive_sha256": "a06a921b6487354a64ca23f17497abee6f0a339a5a1fe0cd71bd0f655c8f52e8"
+      },
+      "revenue_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1773751/000162828021010528/hims-20210331.htm",
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375121000039/hims-20210630.htm",
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375121000057/hims-20210930.htm",
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375122000039/hims-20211231.htm"
+      ],
+      "price_source": "P1",
+      "price_status": "secondary_event_close_pending_independent_daily_reconciliation"
+    },
+    {
+      "period": "2022Q1",
+      "published": "2022-05-09",
+      "quote_date": "2022-05-10",
+      "price": 3.47,
+      "class_a": 197685152,
+      "class_v": 8377623,
+      "shares_date": "2022-05-06",
+      "cash": 48.284,
+      "afs_short": 154.769,
+      "afs_long": 0,
+      "debt_face": 0,
+      "revenue": 101.314,
+      "revenue_ltm": 320.878,
+      "revenue_window": [
+        [
+          "2021Q2",
+          60.692
+        ],
+        [
+          "2021Q3",
+          74.173
+        ],
+        [
+          "2021Q4",
+          84.699
+        ],
+        [
+          "2022Q1",
+          101.314
+        ]
+      ],
+      "shares_m": 206.062775,
+      "market_cap": 715.03782925,
+      "ev": 511.98482924999996,
+      "ps": 2.228379101247203,
+      "ev_sales": 1.5955747332319448,
+      "sales_index": 18.022789633585656,
+      "price_index": -26.94736842105263,
+      "filing": {
+        "period": "FY2022_Q1",
+        "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375122000118/hims-20220331.htm",
+        "accession": "0001773751-22-000118",
+        "archive_file": "HIMS_FY2022_Q1_10-Q_0001773751-22-000118.html",
+        "archive_sha256": "b396c195b40fcff8544c1282fe94897208ead89dfdca73af6cc7fa3d0edb3d13"
+      },
+      "revenue_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375121000039/hims-20210630.htm",
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375121000057/hims-20210930.htm",
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375122000039/hims-20211231.htm",
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375122000118/hims-20220331.htm"
+      ],
+      "price_source": "P1",
+      "price_status": "secondary_event_close_pending_independent_daily_reconciliation"
+    },
+    {
+      "period": "2022Q2",
+      "published": "2022-08-08",
+      "quote_date": "2022-08-09",
+      "price": 6.33,
+      "class_a": 198758777,
+      "class_v": 8377623,
+      "shares_date": "2022-08-05",
+      "cash": 55.033,
+      "afs_short": 139.944,
+      "afs_long": 0,
+      "debt_face": 0,
+      "revenue": 113.563,
+      "revenue_ltm": 373.749,
+      "revenue_window": [
+        [
+          "2021Q3",
+          74.173
+        ],
+        [
+          "2021Q4",
+          84.699
+        ],
+        [
+          "2022Q1",
+          101.314
+        ],
+        [
+          "2022Q2",
+          113.563
+        ]
+      ],
+      "shares_m": 207.1364,
+      "market_cap": 1311.173412,
+      "ev": 1116.1964120000002,
+      "ps": 3.508165672684074,
+      "ev_sales": 2.9864866849142078,
+      "sales_index": 37.46937964822459,
+      "price_index": 33.263157894736835,
+      "filing": {
+        "period": "FY2022_Q2",
+        "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375122000165/hims-20220630.htm",
+        "accession": "0001773751-22-000165",
+        "archive_file": "HIMS_FY2022_Q2_10-Q_0001773751-22-000165.html",
+        "archive_sha256": "a798a453a23476c7132d0ebdced97282f7e69630160fa7d07568baa1fd8883ad"
+      },
+      "revenue_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375121000057/hims-20210930.htm",
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375122000039/hims-20211231.htm",
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375122000118/hims-20220331.htm",
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375122000165/hims-20220630.htm"
+      ],
+      "price_source": "P1",
+      "price_status": "secondary_event_close_pending_independent_daily_reconciliation"
+    },
+    {
+      "period": "2022Q3",
+      "published": "2022-11-07",
+      "quote_date": "2022-11-08",
+      "price": 5.53,
+      "class_a": 199361069,
+      "class_v": 8377623,
+      "shares_date": "2022-11-04",
+      "cash": 57.964,
+      "afs_short": 140.427,
+      "afs_long": 0,
+      "debt_face": 0,
+      "revenue": 144.836,
+      "revenue_ltm": 444.412,
+      "revenue_window": [
+        [
+          "2021Q4",
+          84.699
+        ],
+        [
+          "2022Q1",
+          101.314
+        ],
+        [
+          "2022Q2",
+          113.563
+        ],
+        [
+          "2022Q3",
+          144.836
+        ]
+      ],
+      "shares_m": 207.738692,
+      "market_cap": 1148.79496676,
+      "ev": 950.4039667600001,
+      "ps": 2.584977378558635,
+      "ev_sales": 2.1385650404579537,
+      "sales_index": 63.46008136002177,
+      "price_index": 16.42105263157896,
+      "filing": {
+        "period": "FY2022_Q3",
+        "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375122000228/hims-20220930.htm",
+        "accession": "0001773751-22-000228",
+        "archive_file": "HIMS_FY2022_Q3_10-Q_0001773751-22-000228.html",
+        "archive_sha256": "93555f3e3bce500c6dbfea42340011829dca4c77074e63ec4dd41c1bf698b68c"
+      },
+      "revenue_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375122000039/hims-20211231.htm",
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375122000118/hims-20220331.htm",
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375122000165/hims-20220630.htm",
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375122000228/hims-20220930.htm"
+      ],
+      "price_source": "P1",
+      "price_status": "secondary_event_close_pending_independent_daily_reconciliation"
+    },
+    {
+      "period": "2022Q4",
+      "published": "2023-02-27",
+      "quote_date": "2023-02-28",
+      "price": 11.27,
+      "class_a": 200082691,
+      "class_v": 8377623,
+      "shares_date": "2023-02-24",
+      "cash": 46.772,
+      "afs_short": 132.853,
+      "afs_long": 0,
+      "debt_face": 0,
+      "revenue": 167.203,
+      "revenue_ltm": 526.916,
+      "revenue_window": [
+        [
+          "2022Q1",
+          101.314
+        ],
+        [
+          "2022Q2",
+          113.563
+        ],
+        [
+          "2022Q3",
+          144.836
+        ],
+        [
+          "2022Q4",
+          167.203
+        ]
+      ],
+      "shares_m": 208.460314,
+      "market_cap": 2349.34773878,
+      "ev": 2169.72273878,
+      "ps": 4.458676029537914,
+      "ev_sales": 4.1177772904599586,
+      "sales_index": 93.80604535857996,
+      "price_index": 137.26315789473685,
+      "filing": {
+        "period": "FY2022",
+        "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375123000029/hims-20221231.htm",
+        "accession": "0001773751-23-000029",
+        "archive_file": "HIMS_FY2022_10-K_0001773751-23-000029.html",
+        "archive_sha256": "4bcda8ac5e676220dd3063b13ed9d9a13b22128e45d50ce4123eb63bb693654d"
+      },
+      "revenue_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375122000118/hims-20220331.htm",
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375122000165/hims-20220630.htm",
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375122000228/hims-20220930.htm",
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375123000029/hims-20221231.htm"
+      ],
+      "price_source": "P1",
+      "price_status": "secondary_event_close_pending_independent_daily_reconciliation"
+    },
+    {
+      "period": "2023Q1",
+      "published": "2023-05-08",
+      "quote_date": "2023-05-09",
+      "price": 10.65,
+      "class_a": 200941441,
+      "class_v": 8377623,
+      "shares_date": "2023-05-05",
+      "cash": 48.745,
+      "afs_short": 135.648,
+      "afs_long": 0,
+      "debt_face": 0,
+      "revenue": 190.77,
+      "revenue_ltm": 616.372,
+      "revenue_window": [
+        [
+          "2022Q2",
+          113.563
+        ],
+        [
+          "2022Q3",
+          144.836
+        ],
+        [
+          "2022Q4",
+          167.203
+        ],
+        [
+          "2023Q1",
+          190.77
+        ]
+      ],
+      "shares_m": 209.319064,
+      "market_cap": 2229.2480316,
+      "ev": 2044.8550316000003,
+      "ps": 3.6167250160617295,
+      "ev_sales": 3.31756639107552,
+      "sales_index": 126.70903861290728,
+      "price_index": 124.21052631578947,
+      "filing": {
+        "period": "FY2023_Q1",
+        "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375123000125/hims-20230331.htm",
+        "accession": "0001773751-23-000125",
+        "archive_file": "HIMS_FY2023_Q1_10-Q_0001773751-23-000125.html",
+        "archive_sha256": "04d312cb139735d0d6c185e6bb17bd22dacaa0948d2091d5ddbe2efa62823d3a"
+      },
+      "revenue_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375122000165/hims-20220630.htm",
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375122000228/hims-20220930.htm",
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375123000029/hims-20221231.htm",
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375123000125/hims-20230331.htm"
+      ],
+      "price_source": "P1",
+      "price_status": "secondary_event_close_pending_independent_daily_reconciliation"
+    },
+    {
+      "period": "2023Q2",
+      "published": "2023-08-07",
+      "quote_date": "2023-08-08",
+      "price": 7.44,
+      "class_a": 202645093,
+      "class_v": 8377623,
+      "shares_date": "2023-08-04",
+      "cash": 65.417,
+      "afs_short": 127.725,
+      "afs_long": 0,
+      "debt_face": 0,
+      "revenue": 207.912,
+      "revenue_ltm": 710.721,
+      "revenue_window": [
+        [
+          "2022Q3",
+          144.836
+        ],
+        [
+          "2022Q4",
+          167.203
+        ],
+        [
+          "2023Q1",
+          190.77
+        ],
+        [
+          "2023Q2",
+          207.912
+        ]
+      ],
+      "shares_m": 211.022716,
+      "market_cap": 1570.0090070400001,
+      "ev": 1376.8670070400003,
+      "ps": 2.2090370300582087,
+      "ev_sales": 1.9372820094523735,
+      "sales_index": 161.4117361463598,
+      "price_index": 56.63157894736843,
+      "filing": {
+        "period": "FY2023_Q2",
+        "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375123000207/hims-20230630.htm",
+        "accession": "0001773751-23-000207",
+        "archive_file": "HIMS_FY2023_Q2_10-Q_0001773751-23-000207.html",
+        "archive_sha256": "65b7a741de72c1ccd3ff6e67b1eb646b8420d31db927f65184d129e08845c839"
+      },
+      "revenue_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375122000228/hims-20220930.htm",
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375123000029/hims-20221231.htm",
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375123000125/hims-20230331.htm",
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375123000207/hims-20230630.htm"
+      ],
+      "price_source": "P1",
+      "price_status": "secondary_event_close_pending_independent_daily_reconciliation"
+    },
+    {
+      "period": "2023Q3",
+      "published": "2023-11-06",
+      "quote_date": "2023-11-07",
+      "price": 6.97,
+      "class_a": 203615885,
+      "class_v": 8377623,
+      "shares_date": "2023-11-03",
+      "cash": 57.996,
+      "afs_short": 154.501,
+      "afs_long": 0,
+      "debt_face": 0,
+      "revenue": 226.699,
+      "revenue_ltm": 792.584,
+      "revenue_window": [
+        [
+          "2022Q4",
+          167.203
+        ],
+        [
+          "2023Q1",
+          190.77
+        ],
+        [
+          "2023Q2",
+          207.912
+        ],
+        [
+          "2023Q3",
+          226.699
+        ]
+      ],
+      "shares_m": 211.993508,
+      "market_cap": 1477.59475076,
+      "ev": 1265.0977507599998,
+      "ps": 1.8642752702047984,
+      "ev_sales": 1.596168672039809,
+      "sales_index": 191.52193263154794,
+      "price_index": 46.73684210526314,
+      "filing": {
+        "period": "FY2023_Q3",
+        "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375123000278/hims-20230930.htm",
+        "accession": "0001773751-23-000278",
+        "archive_file": "HIMS_FY2023_Q3_10-Q_0001773751-23-000278.html",
+        "archive_sha256": "50d3084955a9705048ed6c5fbe34cd9809b6b97c450e4c157dfe79387addf847"
+      },
+      "revenue_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375123000029/hims-20221231.htm",
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375123000125/hims-20230331.htm",
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375123000207/hims-20230630.htm",
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375123000278/hims-20230930.htm"
+      ],
+      "price_source": "P1",
+      "price_status": "secondary_event_close_pending_independent_daily_reconciliation"
+    },
+    {
+      "period": "2023Q4",
+      "published": "2024-02-26",
+      "quote_date": "2024-02-27",
+      "price": 13.43,
+      "class_a": 205872690,
+      "class_v": 8377623,
+      "shares_date": "2024-02-23",
+      "cash": 96.663,
+      "afs_short": 124.318,
+      "afs_long": 0,
+      "debt_face": 0,
+      "revenue": 246.619,
+      "revenue_ltm": 872,
+      "revenue_window": [
+        [
+          "2023Q1",
+          190.77
+        ],
+        [
+          "2023Q2",
+          207.912
+        ],
+        [
+          "2023Q3",
+          226.699
+        ],
+        [
+          "2023Q4",
+          246.619
+        ]
+      ],
+      "shares_m": 214.250313,
+      "market_cap": 2877.38170359,
+      "ev": 2656.40070359,
+      "ps": 3.2997496600802756,
+      "ev_sales": 3.046331082098624,
+      "sales_index": 220.73209307115692,
+      "price_index": 182.73684210526312,
+      "filing": {
+        "period": "FY2023",
+        "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375124000025/hims-20231231.htm",
+        "accession": "0001773751-24-000025",
+        "archive_file": "HIMS_FY2023_10-K_0001773751-24-000025.html",
+        "archive_sha256": "e1d2219bdb1e168b0d15f6177084fb760bf2ed41a56bb2419850b8d5b7d400c0"
+      },
+      "revenue_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375123000125/hims-20230331.htm",
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375123000207/hims-20230630.htm",
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375123000278/hims-20230930.htm",
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375124000025/hims-20231231.htm"
+      ],
+      "price_source": "P1",
+      "price_status": "secondary_event_close_pending_independent_daily_reconciliation"
+    },
+    {
+      "period": "2024Q1",
+      "published": "2024-05-06",
+      "quote_date": "2024-05-07",
+      "price": 12.35,
+      "class_a": 206408463,
+      "class_v": 8377623,
+      "shares_date": "2024-05-03",
+      "cash": 105.237,
+      "afs_short": 98.355,
+      "afs_long": 0,
+      "debt_face": 0,
+      "revenue": 278.171,
+      "revenue_ltm": 959.401,
+      "revenue_window": [
+        [
+          "2023Q2",
+          207.912
+        ],
+        [
+          "2023Q3",
+          226.699
+        ],
+        [
+          "2023Q4",
+          246.619
+        ],
+        [
+          "2024Q1",
+          278.171
+        ]
+      ],
+      "shares_m": 214.786086,
+      "market_cap": 2652.6081621,
+      "ev": 2449.0161620999997,
+      "ps": 2.76485865878814,
+      "ev_sales": 2.5526512502071603,
+      "sales_index": 252.87923259697362,
+      "price_index": 160,
+      "filing": {
+        "period": "FY2024_Q1",
+        "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375124000132/hims-20240331.htm",
+        "accession": "0001773751-24-000132",
+        "archive_file": "HIMS_FY2024_Q1_10-Q_0001773751-24-000132.html",
+        "archive_sha256": "ac770824943f06093e9e4cf430e942f6a0a3051b04f708dfd27c6d8e32722f7f"
+      },
+      "revenue_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375123000207/hims-20230630.htm",
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375123000278/hims-20230930.htm",
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375124000025/hims-20231231.htm",
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375124000132/hims-20240331.htm"
+      ],
+      "price_source": "P1",
+      "price_status": "secondary_event_close_pending_independent_daily_reconciliation"
+    },
+    {
+      "period": "2024Q2",
+      "published": "2024-08-05",
+      "quote_date": "2024-08-06",
+      "price": 16.88,
+      "class_a": 208702250,
+      "class_v": 8377623,
+      "shares_date": "2024-08-02",
+      "cash": 129.295,
+      "afs_short": 97.997,
+      "afs_long": 0,
+      "debt_face": 0,
+      "revenue": 315.648,
+      "revenue_ltm": 1067.137,
+      "revenue_window": [
+        [
+          "2023Q3",
+          226.699
+        ],
+        [
+          "2023Q4",
+          246.619
+        ],
+        [
+          "2024Q1",
+          278.171
+        ],
+        [
+          "2024Q2",
+          315.648
+        ]
+      ],
+      "shares_m": 217.079873,
+      "market_cap": 3664.3082562399995,
+      "ev": 3437.0162562399996,
+      "ps": 3.4337749101005772,
+      "ev_sales": 3.220782576407715,
+      "sales_index": 292.5058298207284,
+      "price_index": 255.36842105263156,
+      "filing": {
+        "period": "FY2024_Q2",
+        "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375124000248/hims-20240630.htm",
+        "accession": "0001773751-24-000248",
+        "archive_file": "HIMS_FY2024_Q2_10-Q_0001773751-24-000248.html",
+        "archive_sha256": "7ceadf38a871ec839f217ad5a74ea4d6f2dd5dda57aff365ccd2420229e8369a"
+      },
+      "revenue_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375123000278/hims-20230930.htm",
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375124000025/hims-20231231.htm",
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375124000132/hims-20240331.htm",
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375124000248/hims-20240630.htm"
+      ],
+      "price_source": "P1",
+      "price_status": "secondary_event_close_pending_independent_daily_reconciliation"
+    },
+    {
+      "period": "2024Q3",
+      "published": "2024-11-04",
+      "quote_date": "2024-11-05",
+      "price": 20.64,
+      "class_a": 210101491,
+      "class_v": 8377623,
+      "shares_date": "2024-11-01",
+      "cash": 165.518,
+      "afs_short": 88.553,
+      "afs_long": 0,
+      "debt_face": 0,
+      "revenue": 401.556,
+      "revenue_ltm": 1241.994,
+      "revenue_window": [
+        [
+          "2023Q4",
+          246.619
+        ],
+        [
+          "2024Q1",
+          278.171
+        ],
+        [
+          "2024Q2",
+          315.648
+        ],
+        [
+          "2024Q3",
+          401.556
+        ]
+      ],
+      "shares_m": 218.479114,
+      "market_cap": 4509.408912960001,
+      "ev": 4255.337912960001,
+      "ps": 3.6307815601041558,
+      "ev_sales": 3.4262145493134435,
+      "sales_index": 356.82033853419546,
+      "price_index": 334.52631578947376,
+      "filing": {
+        "period": "FY2024_Q3",
+        "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375124000339/hims-20240930.htm",
+        "accession": "0001773751-24-000339",
+        "archive_file": "HIMS_FY2024_Q3_10-Q_0001773751-24-000339.html",
+        "archive_sha256": "6257f317fab5b274a801c0bda8bbfd0ed8214756b564dcc7cf4cffc847ed062d"
+      },
+      "revenue_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375124000025/hims-20231231.htm",
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375124000132/hims-20240331.htm",
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375124000248/hims-20240630.htm",
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375124000339/hims-20240930.htm"
+      ],
+      "price_source": "P1",
+      "price_status": "secondary_event_close_pending_independent_daily_reconciliation"
+    },
+    {
+      "period": "2024Q4",
+      "published": "2025-02-24",
+      "quote_date": "2025-02-25",
+      "price": 39.86,
+      "class_a": 213787949,
+      "class_v": 8377623,
+      "shares_date": "2025-02-21",
+      "cash": 220.584,
+      "afs_short": 79.667,
+      "afs_long": 0,
+      "debt_face": 0,
+      "revenue": 481.139,
+      "revenue_ltm": 1476.514,
+      "revenue_window": [
+        [
+          "2024Q1",
+          278.171
+        ],
+        [
+          "2024Q2",
+          315.648
+        ],
+        [
+          "2024Q3",
+          401.556
+        ],
+        [
+          "2024Q4",
+          481.139
+        ]
+      ],
+      "shares_m": 222.165572,
+      "market_cap": 8855.51969992,
+      "ev": 8555.26869992,
+      "ps": 5.99758600319401,
+      "ev_sales": 5.794234731211489,
+      "sales_index": 443.07961659273644,
+      "price_index": 739.1578947368421,
+      "filing": {
+        "period": "FY2024",
+        "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375125000062/hims-20241231.htm",
+        "accession": "0001773751-25-000062",
+        "archive_file": "HIMS_FY2024_10-K_0001773751-25-000062.html",
+        "archive_sha256": "e117525a74cd57459a2ba204a935cb913cfc433a34e2d09a4e9b318f92796cf6"
+      },
+      "revenue_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375124000132/hims-20240331.htm",
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375124000248/hims-20240630.htm",
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375124000339/hims-20240930.htm",
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375125000062/hims-20241231.htm"
+      ],
+      "price_source": "P1",
+      "price_status": "secondary_event_close_pending_independent_daily_reconciliation"
+    },
+    {
+      "period": "2025Q1",
+      "published": "2025-05-05",
+      "quote_date": "2025-05-06",
+      "price": 49.47,
+      "class_a": 215453899,
+      "class_v": 8377623,
+      "shares_date": "2025-05-02",
+      "cash": 273.736,
+      "afs_short": 48.935,
+      "afs_long": 0,
+      "debt_face": 0,
+      "revenue": 586.01,
+      "revenue_ltm": 1784.353,
+      "revenue_window": [
+        [
+          "2024Q2",
+          315.648
+        ],
+        [
+          "2024Q3",
+          401.556
+        ],
+        [
+          "2024Q4",
+          481.139
+        ],
+        [
+          "2025Q1",
+          586.01
+        ]
+      ],
+      "shares_m": 223.831522,
+      "market_cap": 11072.94539334,
+      "ev": 10750.27439334,
+      "ps": 6.20558005806026,
+      "ev_sales": 6.024746444980337,
+      "sales_index": 556.3065051236217,
+      "price_index": 941.4736842105264,
+      "filing": {
+        "period": "FY2025_Q1",
+        "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375125000154/hims-20250331.htm",
+        "accession": "0001773751-25-000154",
+        "archive_file": "HIMS_FY2025_Q1_10-Q_0001773751-25-000154.html",
+        "archive_sha256": "4c0f1982eefcd91d960f0e6e5b81fb2dc505fef0325fbb2a8f6b992230f4cd2b"
+      },
+      "revenue_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375124000248/hims-20240630.htm",
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375124000339/hims-20240930.htm",
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375125000062/hims-20241231.htm",
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375125000154/hims-20250331.htm"
+      ],
+      "price_source": "P1",
+      "price_status": "secondary_event_close_pending_independent_daily_reconciliation"
+    },
+    {
+      "period": "2025Q2",
+      "published": "2025-08-04",
+      "quote_date": "2025-08-05",
+      "price": 55.52,
+      "class_a": 217641958,
+      "class_v": 8377623,
+      "shares_date": "2025-08-01",
+      "cash": 1124.582,
+      "afs_short": 20.033,
+      "afs_long": 0,
+      "debt_face": 1000,
+      "revenue": 544.833,
+      "revenue_ltm": 2013.538,
+      "revenue_window": [
+        [
+          "2024Q3",
+          401.556
+        ],
+        [
+          "2024Q4",
+          481.139
+        ],
+        [
+          "2025Q1",
+          586.01
+        ],
+        [
+          "2025Q2",
+          544.833
+        ]
+      ],
+      "shares_m": 226.019581,
+      "market_cap": 12548.60713712,
+      "ev": 12403.99213712,
+      "ps": 6.23211835938532,
+      "ev_sales": 6.160297018044854,
+      "sales_index": 640.6035059843018,
+      "price_index": 1068.842105263158,
+      "filing": {
+        "period": "FY2025_Q2",
+        "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375125000250/hims-20250630.htm",
+        "accession": "0001773751-25-000250",
+        "archive_file": "HIMS_FY2025_Q2_10-Q_0001773751-25-000250.html",
+        "archive_sha256": "11db6e8cf0aebe560cd500dfc3129fafa5f039257f9f6f22c1280aaf510f583e"
+      },
+      "revenue_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375124000339/hims-20240930.htm",
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375125000062/hims-20241231.htm",
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375125000154/hims-20250331.htm",
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375125000250/hims-20250630.htm"
+      ],
+      "price_source": "P1",
+      "price_status": "secondary_event_close_pending_independent_daily_reconciliation"
+    },
+    {
+      "period": "2025Q3",
+      "published": "2025-11-03",
+      "quote_date": "2025-11-04",
+      "price": 42.79,
+      "class_a": 219270891,
+      "class_v": 8377623,
+      "shares_date": "2025-10-31",
+      "cash": 345.778,
+      "afs_short": 283.966,
+      "afs_long": 438.34,
+      "debt_face": 1000,
+      "revenue": 598.976,
+      "revenue_ltm": 2210.958,
+      "revenue_window": [
+        [
+          "2024Q4",
+          481.139
+        ],
+        [
+          "2025Q1",
+          586.01
+        ],
+        [
+          "2025Q2",
+          544.833
+        ],
+        [
+          "2025Q3",
+          598.976
+        ]
+      ],
+      "shares_m": 227.648514,
+      "market_cap": 9741.07991406,
+      "ev": 9672.995914059999,
+      "ps": 4.405818615306124,
+      "ev_sales": 4.37502472415125,
+      "sales_index": 713.2169576059852,
+      "price_index": 800.8421052631579,
+      "filing": {
+        "period": "FY2025_Q3",
+        "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375125000354/hims-20250930.htm",
+        "accession": "0001773751-25-000354",
+        "archive_file": "HIMS_FY2025_Q3_10-Q_0001773751-25-000354.html",
+        "archive_sha256": "7a3e65bd13cd43b467ebcb8ea79b5910e0cc58ff8ae54d09444d5a3cfacd3734"
+      },
+      "revenue_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375125000062/hims-20241231.htm",
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375125000154/hims-20250331.htm",
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375125000250/hims-20250630.htm",
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375125000354/hims-20250930.htm"
+      ],
+      "price_source": "P1",
+      "price_status": "secondary_event_close_pending_independent_daily_reconciliation"
+    },
+    {
+      "period": "2025Q4",
+      "published": "2026-02-23",
+      "quote_date": "2026-02-24",
+      "price": 15.46,
+      "class_a": 219561143,
+      "class_v": 8377623,
+      "shares_date": "2026-02-20",
+      "cash": 228.616,
+      "afs_short": 348.876,
+      "afs_long": 351.263,
+      "debt_face": 1000,
+      "revenue": 617.818,
+      "revenue_ltm": 2347.637,
+      "revenue_window": [
+        [
+          "2025Q1",
+          586.01
+        ],
+        [
+          "2025Q2",
+          544.833
+        ],
+        [
+          "2025Q3",
+          598.976
+        ],
+        [
+          "2025Q4",
+          617.818
+        ]
+      ],
+      "shares_m": 227.938766,
+      "market_cap": 3523.93332236,
+      "ev": 3595.1783223600005,
+      "ps": 1.5010554537860836,
+      "ev_sales": 1.531402990479363,
+      "sales_index": 763.4891385106556,
+      "price_index": 225.4736842105263,
+      "filing": {
+        "period": "FY2025",
+        "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm",
+        "accession": "0001773751-26-000022",
+        "archive_file": "HIMS_FY2025_10-K_0001773751-26-000022.html",
+        "archive_sha256": "e3a5d5caefca89f74c458b71d9f79a1309be4e8271654ccdf9be2702157212a3"
+      },
+      "revenue_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375125000154/hims-20250331.htm",
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375125000250/hims-20250630.htm",
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375125000354/hims-20250930.htm",
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm"
+      ],
+      "price_source": "P1",
+      "price_status": "secondary_event_close_pending_independent_daily_reconciliation"
+    },
+    {
+      "period": "2026Q1",
+      "published": "2026-05-11",
+      "quote_date": "2026-05-12",
+      "price": 25.03,
+      "class_a": 223080072,
+      "class_v": 8377623,
+      "shares_date": "2026-05-08",
+      "cash": 222.266,
+      "afs_short": 528.609,
+      "afs_long": 0,
+      "debt_face": 1000,
+      "revenue": 608.104,
+      "revenue_ltm": 2369.731,
+      "revenue_window": [
+        [
+          "2025Q2",
+          544.833
+        ],
+        [
+          "2025Q3",
+          598.976
+        ],
+        [
+          "2025Q4",
+          617.818
+        ],
+        [
+          "2026Q1",
+          608.104
+        ]
+      ],
+      "shares_m": 231.457695,
+      "market_cap": 5793.386105850001,
+      "ev": 6042.511105850001,
+      "ps": 2.4447441949529294,
+      "ev_sales": 2.5498721609541337,
+      "sales_index": 771.6155775752361,
+      "price_index": 426.9473684210527,
+      "filing": {
+        "period": "FY2026_Q1",
+        "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000076/hims-20260331.htm",
+        "accession": "0001773751-26-000076",
+        "archive_file": "HIMS_FY2026_Q1_10-Q_0001773751-26-000076.html",
+        "archive_sha256": "535149ec8cf93384df6b0a12b24f61c31320660b3c22e1c10710d95ea4420408"
+      },
+      "revenue_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375125000250/hims-20250630.htm",
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375125000354/hims-20250930.htm",
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm",
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000076/hims-20260331.htm"
+      ],
+      "price_source": "P1",
+      "price_status": "secondary_event_close_crosschecked_daily"
+    },
+    {
+      "period": "2026Q2",
+      "published": "2026-08-10",
+      "quote_date": "2026-08-11",
+      "price": 30.51,
+      "class_a": 224935790,
+      "class_v": 8377623,
+      "shares_date": "2026-08-07",
+      "cash": 609.811,
+      "afs_short": 231.237,
+      "afs_long": 0,
+      "debt_face": 1402.5,
+      "revenue": 753.214,
+      "revenue_ltm": 2578.112,
+      "revenue_window": [
+        [
+          "2025Q3",
+          598.976
+        ],
+        [
+          "2025Q4",
+          617.818
+        ],
+        [
+          "2026Q1",
+          608.104
+        ],
+        [
+          "2026Q2",
+          753.214
+        ]
+      ],
+      "shares_m": 233.313413,
+      "market_cap": 7118.39223063,
+      "ev": 7679.844230630001,
+      "ps": 2.7610872726359443,
+      "ev_sales": 2.9788636919691625,
+      "sales_index": 848.2606168943423,
+      "price_index": 542.3157894736843,
+      "filing": {
+        "period": "FY2026_Q2",
+        "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000163/hims-20260630.htm",
+        "accession": "0001773751-26-000163",
+        "archive_file": "HIMS_FY2026_Q2_10-Q_0001773751-26-000163.html",
+        "archive_sha256": "3c7efe489e1b4ab497957a83ec0871610e9dd92a1d7c9c44da600021a3a850d9"
+      },
+      "revenue_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375125000354/hims-20250930.htm",
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm",
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000076/hims-20260331.htm",
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000163/hims-20260630.htm"
+      ],
+      "price_source": "P1",
+      "price_status": "secondary_event_close_crosschecked_daily"
+    },
+    {
+      "period": "2026Q3",
+      "published": "2026-11-09",
+      "quote_date": "2026-11-10",
+      "price": 19.13,
+      "class_a": 226034799,
+      "class_v": 8377623,
+      "shares_date": "2026-11-06",
+      "cash": 605.604,
+      "afs_short": 106.617,
+      "afs_long": 0,
+      "debt_face": 1402.5,
+      "revenue": 890.373,
+      "revenue_ltm": 2869.509,
+      "revenue_window": [
+        [
+          "2025Q4",
+          617.818
+        ],
+        [
+          "2026Q1",
+          608.104
+        ],
+        [
+          "2026Q2",
+          753.214
+        ],
+        [
+          "2026Q3",
+          890.373
+        ]
+      ],
+      "shares_m": 234.412422,
+      "market_cap": 4484.3096328599995,
+      "ev": 5174.588632859999,
+      "ps": 1.5627445785533343,
+      "ev_sales": 1.8033010640008444,
+      "sales_index": 955.4399399730762,
+      "price_index": 302.7368421052631,
+      "filing": {
+        "period": "FY2026_Q3",
+        "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/hims-20260930.htm",
+        "accession": "0001773751-26-000246",
+        "archive_file": "HIMS_FY2026_Q3_10-Q_0001773751-26-000246.html",
+        "archive_sha256": "8578fd543febfdb7fbed7c528ce3bafb86acfa83176bc134d27ddf5482cd48c2"
+      },
+      "revenue_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm",
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000076/hims-20260331.htm",
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000163/hims-20260630.htm",
+        "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/hims-20260930.htm"
+      ],
+      "price_source": "P1",
+      "price_status": "secondary_event_close_crosschecked_daily"
+    }
+  ],
+  "reference": {
+    "period": "REF",
+    "published": "2026-11-09",
+    "quote_date": "2026-12-04",
+    "price": 14.87,
+    "class_a": 226034799,
+    "class_v": 8377623,
+    "shares_date": "2026-11-06",
+    "cash": 605.604,
+    "afs_short": 106.617,
+    "afs_long": 0,
+    "debt_face": 1402.5,
+    "revenue": 890.373,
+    "revenue_ltm": 2869.509,
+    "revenue_window": [
+      [
+        "2025Q4",
+        617.818
+      ],
+      [
+        "2026Q1",
+        608.104
+      ],
+      [
+        "2026Q2",
+        753.214
+      ],
+      [
+        "2026Q3",
+        890.373
+      ]
+    ],
+    "shares_m": 234.412422,
+    "market_cap": 3485.7127151399995,
+    "ev": 4175.9917151399995,
+    "ps": 1.2147418652947244,
+    "ev_sales": 1.4552983507422348,
+    "sales_index": 955.4399399730762,
+    "price_index": 213.05263157894734,
+    "filing": {
+      "period": "FY2026_Q3",
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/hims-20260930.htm",
+      "accession": "0001773751-26-000246",
+      "archive_file": "HIMS_FY2026_Q3_10-Q_0001773751-26-000246.html",
+      "archive_sha256": "8578fd543febfdb7fbed7c528ce3bafb86acfa83176bc134d27ddf5482cd48c2"
+    },
+    "revenue_sources": [
+      "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm",
+      "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000076/hims-20260331.htm",
+      "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000163/hims-20260630.htm",
+      "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/hims-20260930.htm"
+    ],
+    "price_source": "P2",
+    "price_status": "frozen_QA11_reference_crosschecked_daily",
+    "reference_only": true
+  },
+  "annual_reconciliations": {
+    "2021": 271.878,
+    "2022": 526.916,
+    "2023": 872,
+    "2024": 1476.514,
+    "2025": 2347.637
+  },
+  "history_stats": {
+    "ps": {
+      "n": 20,
+      "min": 1.5010554537860836,
+      "max": 6.23211835938532,
+      "median": 3.3667622850904264,
+      "mean": 3.4146489637335646,
+      "sample_sd": 1.4408290723336112,
+      "reference": 1.2147418652947244,
+      "reference_vs_median": -0.6391958319498348
+    },
+    "ev_sales": {
+      "n": 20,
+      "min": 1.531402990479363,
+      "max": 6.160297018044854,
+      "median": 2.982675188441685,
+      "mean": 3.191324201475216,
+      "sample_sd": 1.4436660990988692,
+      "reference": 1.4552983507422348,
+      "reference_vs_median": -0.5120828589107742
+    }
+  },
+  "diagnostics": {
+    "base_to_reference": {
+      "years": 4.777549623545517,
+      "sales_growth": 9.554399399730762,
+      "price_growth": 2.1305263157894734,
+      "sales_cagr": 0.6376355081026344,
+      "price_cagr": 0.2698102244706313,
+      "shares_growth": 0.14306838056396165,
+      "ps_factor": 0.33904398635829736,
+      "price_factor": 3.1305263157894734
+    },
+    "peak_to_reference": {
+      "peak_period": "2025Q2",
+      "peak_price": 55.52,
+      "peak_date": "2025-08-05",
+      "sales_growth": 0.4251079443248651,
+      "price_change": -0.7321685878962536,
+      "ps_change": -0.8050836336467564,
+      "ev_sales_change": -0.7637616584915714
+    },
+    "scenarios": [
+      {
+        "scenario": "Bear",
+        "revenue": 3770.4676262240005,
+        "ebit_margin": 0.04,
+        "fcff": 71.39550045843194,
+        "idc": 90.24783858955195,
+        "idc_multiple": 12.202197695855743,
+        "ev": 1101.2219680933918,
+        "shares_m": 397.76622948905265,
+        "price": 1.5372492262158306,
+        "ps": 0.16217241178362737,
+        "ev_sales": 0.2920650903973493,
+        "ev_sales_vs_reference": -0.7993091311837264,
+        "revenue_factor": 1.3139765814374516,
+        "ps_factor": 0.1335035997497959,
+        "share_factor": 0.5893220807133691,
+        "price_factor": 0.10337923511875122,
+        "dcf_price": 1.7207827100973367,
+        "dcf_ev": 1174.2253899619284,
+        "dcf_ev_sales": 0.3114269916535198
+      },
+      {
+        "scenario": "Base",
+        "revenue": 6036.499983360001,
+        "ebit_margin": 0.08,
+        "fcff": 214.26554491904005,
+        "idc": 304.81304466944005,
+        "idc_multiple": 16.9962349403261,
+        "ev": 5180.674120077917,
+        "shares_m": 286.9984162947325,
+        "price": 13.765475921153602,
+        "ps": 0.6544636461202075,
+        "ev_sales": 0.858224821396302,
+        "ev_sales_vs_reference": -0.4102756861102824,
+        "revenue_factor": 2.1036699948876274,
+        "ps_factor": 0.5387676714026971,
+        "share_factor": 0.8167725279684839,
+        "price_factor": 0.9257213127877338,
+        "dcf_price": 8.957042710263522,
+        "dcf_ev": 3799.2967361560113,
+        "dcf_ev_sales": 0.6293873513839172
+      },
+      {
+        "scenario": "Bull",
+        "revenue": 8637.0471936,
+        "ebit_margin": 0.13,
+        "fcff": 602.3419277312,
+        "idc": 775.0828716032001,
+        "idc_multiple": 16.9962349403261,
+        "ev": 13173.490583990599,
+        "shares_m": 267.0176598144255,
+        "price": 46.43403937520034,
+        "ps": 1.435526314929048,
+        "ev_sales": 1.5252308212177046,
+        "ev_sales_vs_reference": 0.048053700081363226,
+        "revenue_factor": 3.0099390500604803,
+        "ps_factor": 1.1817542112790822,
+        "share_factor": 0.8778910809229404,
+        "price_factor": 3.1226657279892636,
+        "dcf_price": 31.256126675045962,
+        "dcf_ev": 9355.067200609068,
+        "dcf_ev_sales": 1.0831325788680555
+      }
+    ]
+  },
+  "checks": {
+    "row_count": true,
+    "source_present": true,
+    "date_order": true,
+    "annual_reconcile": true,
+    "ttm_2026q3": true,
+    "reference_preserved": true,
+    "base_zero": true,
+    "ps_identity": true,
+    "ev_identity": true,
+    "scenario_decomposition": true,
+    "historical_price_decomposition": true
+  },
+  "rendering": {
+    "svg_paths": [
+      "figures/sales_price_indexed.svg",
+      "figures/sales_multiple_overlay.svg"
+    ],
+    "renderer_js": "function draw(data,mode){const W=1200,H=500,L=83,R=mode===\"index\"?48:92,T=86,B=100,ph=H-T-B,pw=W-L-R;const x=i=>L+(i+.5)*pw/data.length;const gold=\"#b28b49\",navy=\"#173c65\",blue=\"#6387a7\",ink=\"#263f5c\",grid=\"#d9e2ec\";const is=mode===\"index\";const vals=data.flatMap(a=>is?[a.sales_index,a.price_index]:[a.revenue_ltm]);const lo=is?Math.min(-200,Math.floor(Math.min(...vals)/200)*200):0,hi=is?Math.ceil(Math.max(...vals)/200)*200:Math.ceil(Math.max(...vals)/500)*500;const rightMax=Math.ceil(Math.max(...data.flatMap(a=>[a.ps,a.ev_sales])));const Y=v=>T+ph*(hi-v)/(hi-lo),Y2=v=>T+ph*(1-v/rightMax);const fmt=(n,d=0)=>n.toLocaleString(\"es-ES\",{maximumFractionDigits:d,minimumFractionDigits:d});const esc=s=>String(s).replaceAll(\"&\",\"&amp;\").replaceAll(\"<\",\"&lt;\").replaceAll(\">\",\"&gt;\").replaceAll('\"',\"&quot;\");let s=`<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"${W}\" height=\"${H}\" viewBox=\"0 0 ${W} ${H}\" role=\"img\" aria-labelledby=\"title desc\"><title id=\"title\">${is?\"Ventas LTM frente al precio, índice común\":\"Ventas LTM frente a P/S y EV/ventas\"}</title><desc id=\"desc\">HIMS, 20 publicaciones trimestrales entre febrero de 2022 y noviembre de 2026 y referencia adicional del 4 de diciembre de 2026.</desc><rect width=\"${W}\" height=\"${H}\" fill=\"#ffffff\"/><g font-family=\"Arial, sans-serif\" fill=\"${ink}\"><text x=\"${L}\" y=\"29\" font-size=\"21\" font-weight=\"700\">${is?\"HIMS · Crecimiento acumulado de ventas y cotización\":\"HIMS · Ventas LTM y múltiplos de valoración\"}</text><rect x=\"${L}\" y=\"49\" width=\"17\" height=\"13\" fill=\"${gold}\"/><text x=\"${L+25}\" y=\"60\" font-size=\"13\">${is?\"Ventas LTM (%)\":\"Ventas LTM (MUSD)\"}</text><line x1=\"${L+235}\" x2=\"${L+266}\" y1=\"55\" y2=\"55\" stroke=\"${navy}\" stroke-width=\"3\"/><text x=\"${L+275}\" y=\"60\" font-size=\"13\">${is?\"Precio de la acción (%)\":\"EV/ventas (x)\"}</text>`;if(!is)s+=`<line x1=\"${L+460}\" x2=\"${L+491}\" y1=\"55\" y2=\"55\" stroke=\"${blue}\" stroke-dasharray=\"7 5\" stroke-width=\"3\"/><text x=\"${L+500}\" y=\"60\" font-size=\"13\">P/S (x)</text>`;for(let v=lo;v<=hi;v+=is?200:500){s+=`<line x1=\"${L}\" x2=\"${W-R}\" y1=\"${Y(v)}\" y2=\"${Y(v)}\" stroke=\"${grid}\" stroke-width=\"${v===0?1.6:1}\"/><text x=\"${L-11}\" y=\"${Y(v)+4}\" text-anchor=\"end\" font-size=\"12\">${fmt(v)}${is?\"%\":\"\"}</text>`}if(!is){for(let j=0;j<=rightMax;j+=1)s+=`<text x=\"${W-R+12}\" y=\"${Y2(j)+4}\" font-size=\"12\">${j}x</text>`}const refStart=(x(data.length-2)+x(data.length-1))/2;s+=`<rect x=\"${refStart}\" y=\"${T}\" width=\"${W-R-refStart}\" height=\"${ph}\" fill=\"#eaf0f6\" opacity=\".62\"/><line x1=\"${refStart}\" x2=\"${refStart}\" y1=\"${T}\" y2=\"${T+ph}\" stroke=\"#8296ac\" stroke-dasharray=\"4 4\"/>`;const bw=pw/data.length*.56;for(let j=0;j<data.length;j++){let a=data[j],v=is?a.sales_index:a.revenue_ltm;s+=`<rect x=\"${x(j)-bw/2}\" y=\"${Math.min(Y(v),Y(0))}\" width=\"${bw}\" height=\"${Math.abs(Y(v)-Y(0))}\" rx=\"1\" fill=\"${gold}\" opacity=\"${a.reference_only?.6:1}\"><title>${esc(a.period)}: ${fmt(v,2)}</title></rect>`}const line=(key,color,dash,yy)=>{let o=`<polyline fill=\"none\" stroke=\"${color}\" stroke-width=\"3\" ${dash?'stroke-dasharray=\"7 5\"':\"\"} points=\"${data.map((a,i)=>`${x(i).toFixed(2)},${yy(a[key]).toFixed(2)}`).join(\" \")}\"/>`;for(let i=0;i<data.length;i++)o+=`<circle cx=\"${x(i)}\" cy=\"${yy(data[i][key])}\" r=\"3\" fill=\"${color}\"><title>${esc(data[i].period)}: ${fmt(data[i][key],2)}</title></circle>`;return o};s+=is?line(\"price_index\",navy,false,Y):line(\"ev_sales\",navy,false,Y2)+line(\"ps\",blue,true,Y2);data.forEach((a,i)=>{if(i%2===0||i===data.length-2||a.reference_only){s+=`<text x=\"${x(i)}\" y=\"${T+ph+20+(i===data.length-2?17:0)}\" text-anchor=\"middle\" font-size=\"11\">${a.reference_only?\"04 dic.\":a.period.slice(2).replace(\"Q\",\"T\")}</text>`}});const a=data.at(-1);s+=`<text x=\"${L}\" y=\"${H-42}\" font-size=\"13\" font-weight=\"700\">${is?`Referencia: ventas +${fmt(a.sales_index,1)}% · precio +${fmt(a.price_index,1)}%`:`Referencia: ventas ${fmt(a.revenue_ltm,1)} MUSD · EV/ventas ${fmt(a.ev_sales,2)}x · P/S ${fmt(a.ps,2)}x`}</text><text x=\"${L}\" y=\"${H-19}\" font-size=\"11.5\">SEC 10-K/10-Q · CoinCodex, reacción a resultados · Último punto: referencia QA11; eje trimestral categórico.</text></g></svg>`;return s}",
+    "chart_rows": "rows + reference; quarterly category spacing; separate reference shaded",
+    "dimensions": [
+      1200,
+      500
+    ]
+  }
+}

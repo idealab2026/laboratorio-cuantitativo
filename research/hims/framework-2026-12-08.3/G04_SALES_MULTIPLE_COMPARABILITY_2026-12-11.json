@@ -1,0 +1,987 @@
+{
+  "schema": "MIDAS_HIMS_G04_sales_multiple_comparability_v1",
+  "company": "Hims & Hers Health, Inc.",
+  "ticker": "HIMS",
+  "as_of_date": "2026-12-11",
+  "financial_cutoff": "2026-09-30",
+  "reference_date": "2026-12-04",
+  "reference_price": 14.87,
+  "target_date": "2031-12-31",
+  "horizon_years": 5.073237508555784,
+  "base_commit": "083ab2f9ab3e0d02eadc95eac03beda749a0e96c",
+  "status": "author_adversarial_extension_no_gate_restart",
+  "scope": "Homogeneous financial EV/sales comparison and reverse valuation. Partial external source cross-check, not independently ratified. No new target.",
+  "dependencies": [
+    {
+      "path": "research/hims/framework-2026-12-08.3/G04_SALES_MARKET_HISTORY_2026-12-11.json",
+      "commit": "083ab2f9ab3e0d02eadc95eac03beda749a0e96c",
+      "blob": "839dfb52a657ea16b3f643c17dc6aeb3b6afa085"
+    },
+    {
+      "path": "research/hims/framework-2026-12-08.3/G03_IDC_DCF_RECONSTRUCTION_2026-12-10.json",
+      "commit": "083ab2f9ab3e0d02eadc95eac03beda749a0e96c",
+      "blob": "5755417fc67e3371bdc791627be34f2c1f12c08a"
+    },
+    {
+      "path": "research/hims/framework-2026-12-08.3/G04_INTEGRATED_DCF_REINVESTMENT_STRESS_2026-12-11.json",
+      "commit": "083ab2f9ab3e0d02eadc95eac03beda749a0e96c",
+      "blob": "132f3c64bee1f03d555c8bff642c35ee91ebdbc0"
+    },
+    {
+      "path": "research/hims/framework-2026-12-08.3/G02_CAPITAL_ALLOCATION_ACQUISITIONS_2026-12-09.json",
+      "commit": "083ab2f9ab3e0d02eadc95eac03beda749a0e96c",
+      "blob": "542ad69147596510c62ba78921c195277e518006"
+    },
+    {
+      "path": "research/hims/framework-2026-12-08.3/G04_REVERSE_VALUATION_JOINT_STRESS_2026-12-10.json",
+      "commit": "083ab2f9ab3e0d02eadc95eac03beda749a0e96c",
+      "blob": "3839bf2b97fa82f41ed726872067ff6e157fc32d"
+    }
+  ],
+  "source_checks": {
+    "date": "2026-12-11",
+    "vendor": {
+      "url": "https://coincodex.com/stock/HIMS/earnings",
+      "locator": "Earnings-related Price Changes table, indexed English USD result",
+      "note": "Reopening original URL blocked; indexed table gave all 20 dates and prices. Same-vendor verification, not independent daily reconciliation.",
+      "rows": [
+        {
+          "period": "2021Q4",
+          "published": "2022-02-22",
+          "recorded": 4.75,
+          "retrieved_coincodex": 4.75,
+          "match": true
+        },
+        {
+          "period": "2022Q1",
+          "published": "2022-05-09",
+          "recorded": 3.47,
+          "retrieved_coincodex": 3.47,
+          "match": true
+        },
+        {
+          "period": "2022Q2",
+          "published": "2022-08-08",
+          "recorded": 6.33,
+          "retrieved_coincodex": 6.33,
+          "match": true
+        },
+        {
+          "period": "2022Q3",
+          "published": "2022-11-07",
+          "recorded": 5.53,
+          "retrieved_coincodex": 5.53,
+          "match": true
+        },
+        {
+          "period": "2022Q4",
+          "published": "2023-02-27",
+          "recorded": 11.27,
+          "retrieved_coincodex": 11.27,
+          "match": true
+        },
+        {
+          "period": "2023Q1",
+          "published": "2023-05-08",
+          "recorded": 10.65,
+          "retrieved_coincodex": 10.65,
+          "match": true
+        },
+        {
+          "period": "2023Q2",
+          "published": "2023-08-07",
+          "recorded": 7.44,
+          "retrieved_coincodex": 7.44,
+          "match": true
+        },
+        {
+          "period": "2023Q3",
+          "published": "2023-11-06",
+          "recorded": 6.97,
+          "retrieved_coincodex": 6.97,
+          "match": true
+        },
+        {
+          "period": "2023Q4",
+          "published": "2024-02-26",
+          "recorded": 13.43,
+          "retrieved_coincodex": 13.43,
+          "match": true
+        },
+        {
+          "period": "2024Q1",
+          "published": "2024-05-06",
+          "recorded": 12.35,
+          "retrieved_coincodex": 12.35,
+          "match": true
+        },
+        {
+          "period": "2024Q2",
+          "published": "2024-08-05",
+          "recorded": 16.88,
+          "retrieved_coincodex": 16.88,
+          "match": true
+        },
+        {
+          "period": "2024Q3",
+          "published": "2024-11-04",
+          "recorded": 20.64,
+          "retrieved_coincodex": 20.64,
+          "match": true
+        },
+        {
+          "period": "2024Q4",
+          "published": "2025-02-24",
+          "recorded": 39.86,
+          "retrieved_coincodex": 39.86,
+          "match": true
+        },
+        {
+          "period": "2025Q1",
+          "published": "2025-05-05",
+          "recorded": 49.47,
+          "retrieved_coincodex": 49.47,
+          "match": true
+        },
+        {
+          "period": "2025Q2",
+          "published": "2025-08-04",
+          "recorded": 55.52,
+          "retrieved_coincodex": 55.52,
+          "match": true
+        },
+        {
+          "period": "2025Q3",
+          "published": "2025-11-03",
+          "recorded": 42.79,
+          "retrieved_coincodex": 42.79,
+          "match": true
+        },
+        {
+          "period": "2025Q4",
+          "published": "2026-02-23",
+          "recorded": 15.46,
+          "retrieved_coincodex": 15.46,
+          "match": true
+        },
+        {
+          "period": "2026Q1",
+          "published": "2026-05-11",
+          "recorded": 25.03,
+          "retrieved_coincodex": 25.03,
+          "match": true
+        },
+        {
+          "period": "2026Q2",
+          "published": "2026-08-10",
+          "recorded": 30.51,
+          "retrieved_coincodex": 30.51,
+          "match": true
+        },
+        {
+          "period": "2026Q3",
+          "published": "2026-11-09",
+          "recorded": 19.13,
+          "retrieved_coincodex": 19.13,
+          "match": true
+        }
+      ]
+    },
+    "sec_primary_sample": [
+      {
+        "period": "2021Q4",
+        "class_a": 196695342,
+        "class_v": 8377623,
+        "shares_date": "2022-02-18",
+        "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375122000039/hims-20211231.htm",
+        "locator": "cover, lines 84–86",
+        "match": true
+      },
+      {
+        "period": "2025Q2",
+        "class_a": 217641958,
+        "class_v": 8377623,
+        "shares_date": "2025-08-01",
+        "cash": 1124.582,
+        "afs_short": 20.033,
+        "afs_long": 0,
+        "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375125000250/hims-20250630.htm",
+        "locator": "cover and balance sheet lines 128–157",
+        "match": true
+      },
+      {
+        "period": "2026Q1",
+        "class_a": 223080072,
+        "class_v": 8377623,
+        "shares_date": "2026-05-08",
+        "cash": 222.266,
+        "afs_short": 528.609,
+        "afs_long": 0,
+        "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000076/hims-20260331.htm",
+        "locator": "cover and balance sheet 129–161",
+        "match": true
+      },
+      {
+        "period": "2026Q2",
+        "class_a": 224935790,
+        "class_v": 8377623,
+        "shares_date": "2026-08-07",
+        "cash": 609.811,
+        "afs_short": 231.237,
+        "afs_long": 0,
+        "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000163/hims-20260630.htm",
+        "locator": "cover and balance sheet 132–147",
+        "match": true
+      },
+      {
+        "period": "2026Q3",
+        "class_a": 226034799,
+        "class_v": 8377623,
+        "shares_date": "2026-11-06",
+        "cash": 605.604,
+        "afs_short": 106.617,
+        "afs_long": 0,
+        "revenue": 890.373,
+        "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/hims-20260930.htm",
+        "locator": "cover, consolidated balance sheet and statements of operations 132–177, 195–199",
+        "match": true
+      }
+    ],
+    "independent_daily_vendor_sample": [
+      {
+        "date": "2026-02-24",
+        "value": 15.46,
+        "period": "2025Q4",
+        "url": "https://www.quiverquant.com/stock/HIMS/historical-prices/",
+        "locator": "indexed daily table; original page blocked",
+        "match": true
+      },
+      {
+        "date": "2026-11-10",
+        "value": 19.13,
+        "period": "2026Q3",
+        "url": "https://stockanalysis.com/stocks/hims/history/",
+        "locator": "indexed daily OHLC/close",
+        "match": true
+      },
+      {
+        "date": "2026-12-04",
+        "value": 14.87,
+        "period": "REF",
+        "url": "https://www.investing.com/equities/oaktree-acquisition-corp-historical-data",
+        "locator": "indexed daily table; also TwelveData",
+        "match": true
+      }
+    ],
+    "splits": {
+      "url": "https://www.investing.com/equities/oaktree-acquisition-corp-historical-data",
+      "locator": "FAQ How Many Times Has Hims & Hers Stock Split? zero; secondary evidence only",
+      "additional": "https://marilux.dev/en/data/HIMS",
+      "note": "Both sources indicate no stock splits since HIMS listing. Remaining full daily price, financial input and first quarter vintage reconciliation pending."
+    }
+  },
+  "inputs": {
+    "reference_sales": 2869.509,
+    "reference_financial_ev": 4175.9917151399995,
+    "reference_ps": 1.2147418652947244,
+    "reference_ev_sales": 1.4552983507422348,
+    "liquidity_floor": 200,
+    "legacy_options": [
+      {
+        "label": "ordinary_exercisable",
+        "shares_m": 4.001,
+        "strike": 6.21,
+        "limitation": "weighted strike proxy; actual disclosed range0.06–15.17; mean remaining term4.87years"
+      },
+      {
+        "label": "CEO_June2020_remaining",
+        "shares_m": 1.640075,
+        "strike": 2.43,
+        "limitation": "Fully vested; grant4.869209 less exercised3.229134. Exercise timing before horizon not modeled."
+      },
+      {
+        "label": "CEO_Feb2022_vested",
+        "shares_m": 2.08564,
+        "strike": 5.01,
+        "limitation": "Fully vested; no exercise reported atSeptember. Future settlement timing not modeled."
+      }
+    ],
+    "remaining_note": {
+      "nominal": 402.5,
+      "conversion_rate_per_1000": 33.859
+    },
+    "facts2026": {
+      "revenue_ttm": 2869.509,
+      "gross_profit_9m": 1386.789,
+      "gross_profit_9m_prev": 1288.943,
+      "revenue_9m": 2251.691,
+      "revenue_9m_prev": 1729.819,
+      "acquisition_claims": 733.8640000000001,
+      "lease_claims": 193.363
+    },
+    "axes": [
+      {
+        "id": "current_minus20pct",
+        "multiple": 1.1642386805937879
+      },
+      {
+        "id": "current_held",
+        "multiple": 1.4552983507422348
+      },
+      {
+        "id": "current_plus20pct",
+        "multiple": 1.7463580208906817
+      },
+      {
+        "id": "historical_median",
+        "multiple": 2.982675188441685
+      }
+    ],
+    "terminal_operating": {
+      "Bear": {
+        "scenario": "Bear",
+        "year": 2031,
+        "prior_revenue": 3660.6481808000003,
+        "parameters": {
+          "growth": 0.03,
+          "ebit_margin": 0.04,
+          "extra": 0,
+          "capex": 0.035,
+          "maintenance": 0.03,
+          "ppe_da": 0.026,
+          "intang_amort": 20,
+          "wc": 0.15,
+          "sbc": 0.06,
+          "sbc_cap": 0.003,
+          "tax": 0.25
+        },
+        "revenue": 3770.4676262240005,
+        "revenue_increment": 109.81944542400015,
+        "ebit": 150.81870504896003,
+        "modeled_margin": 0.04,
+        "operating_tax": 37.70467626224001,
+        "ppe_da": 98.03215828182401,
+        "da": 118.03215828182401,
+        "capex": 131.96636691784002,
+        "maintenance": 113.11402878672001,
+        "growth_capex": 18.852338131120007,
+        "delta_wc": 16.472916813600023,
+        "sbc_expensed": 226.22805757344003,
+        "sbc_capitalized": 11.311402878672002,
+        "comp_budget": 237.53946045211202,
+        "cash_pre_comp": 308.93496091054396,
+        "economic_fcff": 71.39550045843194,
+        "idc": 90.24783858955195,
+        "customer_equivalents_at_Q3_density": 3.0061117151640517,
+        "diagnostic_cost_ratios": {
+          "gross": 0.57,
+          "marketing": 0.27,
+          "ops": 0.105,
+          "tech": 0.07,
+          "ga": 0.08499999999999994
+        },
+        "diagnostic_ga_amount": 320.4897482290398
+      },
+      "Base": {
+        "scenario": "Base",
+        "year": 2031,
+        "prior_revenue": 5487.7272576000005,
+        "parameters": {
+          "growth": 0.1,
+          "ebit_margin": 0.08,
+          "extra": 0,
+          "capex": 0.045,
+          "maintenance": 0.03,
+          "ppe_da": 0.026,
+          "intang_amort": 20,
+          "wc": 0.075,
+          "sbc": 0.04,
+          "sbc_cap": 0.002,
+          "tax": 0.25
+        },
+        "revenue": 6036.499983360001,
+        "revenue_increment": 548.7727257600009,
+        "ebit": 482.91999866880013,
+        "modeled_margin": 0.08,
+        "operating_tax": 120.72999966720003,
+        "ppe_da": 156.94899956736003,
+        "da": 176.94899956736003,
+        "capex": 271.64249925120004,
+        "maintenance": 181.09499950080004,
+        "growth_capex": 90.5474997504,
+        "delta_wc": 41.15795443200006,
+        "sbc_expensed": 241.45999933440007,
+        "sbc_capitalized": 12.072999966720003,
+        "comp_budget": 253.53299930112007,
+        "cash_pre_comp": 467.7985442201601,
+        "economic_fcff": 214.26554491904005,
+        "idc": 304.81304466944005,
+        "customer_equivalents_at_Q3_density": 4.8127699578577525,
+        "diagnostic_cost_ratios": {
+          "gross": 0.58,
+          "marketing": 0.26,
+          "ops": 0.1,
+          "tech": 0.065,
+          "ga": 0.07499999999999994
+        },
+        "diagnostic_ga_amount": 452.73749875199974
+      },
+      "Bull": {
+        "scenario": "Bull",
+        "year": 2031,
+        "prior_revenue": 7319.53152,
+        "parameters": {
+          "growth": 0.18,
+          "ebit_margin": 0.13,
+          "extra": 0,
+          "capex": 0.05,
+          "maintenance": 0.03,
+          "ppe_da": 0.026,
+          "intang_amort": 20,
+          "wc": 0.03,
+          "sbc": 0.03,
+          "sbc_cap": 0.0015,
+          "tax": 0.25
+        },
+        "revenue": 8637.0471936,
+        "revenue_increment": 1317.5156736,
+        "ebit": 1122.816135168,
+        "modeled_margin": 0.13,
+        "operating_tax": 280.704033792,
+        "ppe_da": 224.5632270336,
+        "da": 244.5632270336,
+        "capex": 431.85235968,
+        "maintenance": 259.11141580799995,
+        "growth_capex": 172.74094387200006,
+        "delta_wc": 39.525470207999994,
+        "sbc_expensed": 259.11141580799995,
+        "sbc_capitalized": 12.9555707904,
+        "comp_budget": 272.0669865983999,
+        "cash_pre_comp": 874.4089143296,
+        "economic_fcff": 602.3419277312,
+        "idc": 775.0828716032001,
+        "customer_equivalents_at_Q3_density": 6.886129606981344,
+        "diagnostic_cost_ratios": {
+          "gross": 0.6,
+          "marketing": 0.24,
+          "ops": 0.095,
+          "tech": 0.06,
+          "ga": 0.07500000000000001
+        },
+        "diagnostic_ga_amount": 647.7785395200001
+      }
+    },
+    "terminal_capital": {
+      "Bear": {
+        "status": "CONDITIONAL_CONTINUATION",
+        "completed_months": 63,
+        "first_financing": "2027-09-01",
+        "external_equity_gross": 500.42156662275875,
+        "generic_debt_gross": 0,
+        "refinance_gross": 397.82341728000006,
+        "total_fees": 26.947349517082763,
+        "peak_new_debt": 397.82341728000006,
+        "ending_cash": 200,
+        "ending_old_debt": 402.5,
+        "ending_new_debt": 87.2561395965572,
+        "ending_shares": 397.76622948905265,
+        "seller_shares": 20,
+        "rescue_shares": 66.72287554970117,
+        "linked_shares": 39.00220851867303,
+        "ownership_dilution": 0.41071393038797144,
+        "restricted_cash": 0,
+        "min_cash_completed_events": 199.99999999999997,
+        "net_debt": 489.7561395965572,
+        "terminal_fcff": 71.39550045843194,
+        "terminal_idc": 90.24783858955195,
+        "multiple": 12.202197695855743,
+        "conditional_price_diagnostic": 1.5372492262158306,
+        "failure": null,
+        "financing_committed": false
+      },
+      "Base": {
+        "status": "CONDITIONAL_CONTINUATION",
+        "completed_months": 63,
+        "first_financing": "2027-06-01",
+        "external_equity_gross": 0,
+        "generic_debt_gross": 1434.2255307553542,
+        "refinance_gross": 0,
+        "total_fees": 28.684510615107087,
+        "peak_new_debt": 1196.3964834782628,
+        "ending_cash": 200,
+        "ending_old_debt": 402.5,
+        "ending_new_debt": 760.423070531443,
+        "ending_shares": 286.9984162947325,
+        "seller_shares": 0,
+        "rescue_shares": 0,
+        "linked_shares": 0,
+        "ownership_dilution": 0.18327738171459007,
+        "restricted_cash": 0,
+        "min_cash_completed_events": 200,
+        "net_debt": 1162.923070531443,
+        "terminal_fcff": 214.26554491904005,
+        "terminal_idc": 304.81304466944005,
+        "multiple": 16.9962349403261,
+        "conditional_price_diagnostic": 13.765475921153602,
+        "failure": null,
+        "financing_committed": false
+      },
+      "Bull": {
+        "status": "CONDITIONAL_CONTINUATION",
+        "completed_months": 63,
+        "first_financing": "2027-06-30",
+        "external_equity_gross": 0,
+        "generic_debt_gross": 1177.7194326364722,
+        "refinance_gross": 0,
+        "total_fees": 23.554388652729443,
+        "peak_new_debt": 862.3777405961638,
+        "ending_cash": 377.5344666372088,
+        "ending_old_debt": 402.5,
+        "ending_new_debt": 0,
+        "ending_shares": 267.0176598144255,
+        "seller_shares": 0,
+        "rescue_shares": 0,
+        "linked_shares": 0,
+        "ownership_dilution": 0.122162563469007,
+        "restricted_cash": 0,
+        "min_cash_completed_events": 200,
+        "net_debt": 224.96553336279118,
+        "terminal_fcff": 602.3419277312,
+        "terminal_idc": 775.0828716032001,
+        "multiple": 16.9962349403261,
+        "conditional_price_diagnostic": 46.43403937520034,
+        "failure": null,
+        "financing_committed": false
+      }
+    }
+  },
+  "formulas": {
+    "financial_ev": "ordinary closing price × compatible ordinary shares + gross principal debt − total modeled cash",
+    "model_ev": "financial_EV + 200 MUSD operating reserve + legacy vested option intrinsic claim + residual 2032 note conversion premium",
+    "ev_sales": "EV / sales, label EV definition",
+    "hold_multiple": "financial_EV = reference financial EV/sales × scenario sales; P=(financial_EV − terminal financial net debt)/shares; no option subtraction because EV definition excludes rights. Required model EV adds rights and reserve once.",
+    "fcff_multiple": "model_EV / full-capex economic FCFF; EV/sales = FCFF/sales × EV/FCFF; source historical anchor applies factor to full-capex FCFF",
+    "reverse": "price target 14.87 × 1.15^N; financial EV required = target × shares + financial net debt; model EV adds reserve and rights; implied discount is bisection on exact G04 DCF rows.",
+    "growth_quality": "gross-profit incremental margin = (GP 9M26−GP 9M25)/(Sales 9M26−Sales 9M25). No attribution to products."
+  },
+  "compare": [
+    {
+      "scenario": "Bear",
+      "sales": 3770.4676262240005,
+      "ebit": 150.81870504896003,
+      "ebit_margin": 0.04,
+      "fcff": 71.39550045843194,
+      "fcff_margin": 0.018935449799878587,
+      "idc": 90.24783858955195,
+      "idc_multiple": 12.202197695855743,
+      "model_ev": 1101.2219680933918,
+      "model_ev_sales": 0.2920650903973493,
+      "financial_ev": 901.2219680933919,
+      "financial_ev_sales": 0.23902127201021378,
+      "change_vs_historical_reference": -0.8357578898592803,
+      "financial_net_debt": 289.7561395965572,
+      "model_net_debt": 489.7561395965572,
+      "liquidity_reserve": 200,
+      "options": 0,
+      "remaining_note_premium": 0,
+      "shares": 397.76622948905265,
+      "price": 1.5372492262158306,
+      "price_cagr": -0.3606595228381334,
+      "model_ev_fcff": 15.424248881546085,
+      "model_fcff_yield": 0.06483297875181607,
+      "dcf": {
+        "price": 1.7207827100973367,
+        "model_ev": 1174.2253899619284,
+        "financial_ev": 974.2253899619284,
+        "financial_ev_sales": 0.2583831732663842,
+        "model_ev_sales": 0.3114269916535198,
+        "net_debt": 489.7561395965572
+      }
+    },
+    {
+      "scenario": "Base",
+      "sales": 6036.499983360001,
+      "ebit": 482.91999866880013,
+      "ebit_margin": 0.08,
+      "fcff": 214.26554491904005,
+      "fcff_margin": 0.03549499635710705,
+      "idc": 304.81304466944005,
+      "idc_multiple": 16.9962349403261,
+      "model_ev": 5180.674120077917,
+      "model_ev_sales": 0.858224821396302,
+      "financial_ev": 4913.592859445801,
+      "financial_ev_sales": 0.8139804312085537,
+      "change_vs_historical_reference": -0.44067796765288336,
+      "financial_net_debt": 962.923070531443,
+      "model_net_debt": 1162.923070531443,
+      "liquidity_reserve": 200,
+      "options": 67.08126063211635,
+      "remaining_note_premium": 0,
+      "shares": 286.9984162947325,
+      "price": 13.765475921153602,
+      "price_cagr": -0.015098427081898236,
+      "model_ev_fcff": 24.178755021183772,
+      "model_fcff_yield": 0.04135862244039729,
+      "dcf": {
+        "price": 8.957042710263522,
+        "model_ev": 3799.2967361560113,
+        "financial_ev": 3569.3688685409775,
+        "financial_ev_sales": 0.5912977517402752,
+        "model_ev_sales": 0.6293873513839172,
+        "net_debt": 1198.7117960110677
+      }
+    },
+    {
+      "scenario": "Bull",
+      "sales": 8637.0471936,
+      "ebit": 1122.816135168,
+      "ebit_margin": 0.13,
+      "fcff": 602.3419277312,
+      "fcff_margin": 0.06973933500994782,
+      "idc": 775.0828716032001,
+      "idc_multiple": 16.9962349403261,
+      "model_ev": 13173.490583990599,
+      "model_ev_sales": 1.5252308212177046,
+      "financial_ev": 12423.674063059674,
+      "financial_ev_sales": 1.438416832116599,
+      "change_vs_historical_reference": -0.011600039687412411,
+      "financial_net_debt": 24.965533362791177,
+      "model_net_debt": 224.96553336279118,
+      "liquidity_reserve": 200,
+      "options": 319.50193990095113,
+      "remaining_note_premium": 230.31458102997567,
+      "shares": 267.0176598144255,
+      "price": 46.43403937520034,
+      "price_cagr": 0.2516338513219025,
+      "model_ev_fcff": 21.870452607558438,
+      "model_fcff_yield": 0.04572379081237668,
+      "dcf": {
+        "price": 31.256126675045962,
+        "model_ev": 9355.067200609068,
+        "financial_ev": 8929.374436218211,
+        "financial_ev_sales": 1.0338457387189948,
+        "model_ev_sales": 1.0831325788680555,
+        "net_debt": 783.4366365842
+      }
+    }
+  ],
+  "reference_sensitivity": {
+    "historical_ev": 4175.9917151399995,
+    "historical_ev_sales": 1.4552983507422348,
+    "with_cash_reserve": 1.5249966858929522,
+    "with_acquisition_book_claims": 1.7110438458774655,
+    "with_acquisition_book_claims_reserve": 1.780742181028183,
+    "qualification": "Reference balance claims at Sep30; acquired obligations include contingent/service-linked amounts and are not all financial debt. No reclassification or extra deduction in existing funding model; diagnostic only. Leases excluded to match convention."
+  },
+  "mechanical_sales_multiple_grid": [
+    {
+      "scenario": "Bear",
+      "axis": "current_minus20pct",
+      "multiple": 1.1642386805937879,
+      "status": "MECHANICAL_DIAGNOSTIC",
+      "financial_ev": 4389.7242543766215,
+      "price": 10.307481658376691,
+      "model_ev_required": 4630.086578868625,
+      "model_ev_idc": 51.30412707085767,
+      "model_ev_fcff": 64.85123781104896,
+      "fcff_yield": 0.015419906138316238,
+      "cagr": -0.06968966823483214,
+      "p15": 5.072452750434553,
+      "options": 40.362324492004056,
+      "note_premium": 0
+    },
+    {
+      "scenario": "Bear",
+      "axis": "current_held",
+      "multiple": 1.4552983507422348,
+      "status": "MECHANICAL_DIAGNOSTIC",
+      "financial_ev": 5487.155317970777,
+      "price": 13.066466665736046,
+      "model_ev_required": 5748.83553330392,
+      "model_ev_idc": 63.70053425267812,
+      "model_ev_fcff": 80.52097816235661,
+      "fcff_yield": 0.012419123846007846,
+      "cagr": -0.025163988319463093,
+      "p15": 6.4301870208239,
+      "options": 61.6802153331427,
+      "note_premium": 0
+    },
+    {
+      "scenario": "Bear",
+      "axis": "current_plus20pct",
+      "multiple": 1.7463580208906817,
+      "status": "MECHANICAL_DIAGNOSTIC",
+      "financial_ev": 6584.586381564932,
+      "price": 15.825451673095396,
+      "model_ev_required": 6867.584487739213,
+      "model_ev_idc": 76.09694143449855,
+      "model_ev_fcff": 96.19071851366424,
+      "fcff_yield": 0.010396013414308226,
+      "cagr": 0.012350598822781889,
+      "p15": 7.7879212912132445,
+      "options": 82.9981061742813,
+      "note_premium": 0
+    },
+    {
+      "scenario": "Bear",
+      "axis": "historical_median",
+      "multiple": 2.982675188441685,
+      "status": "MECHANICAL_DIAGNOSTIC",
+      "financial_ev": 11246.080237560944,
+      "price": 27.544631207225017,
+      "model_ev_required": 11619.629104029278,
+      "model_ev_idc": 128.75243646416249,
+      "model_ev_fcff": 162.75015973582938,
+      "fcff_yield": 0.006144387210575809,
+      "cagr": 0.12920350511213408,
+      "p15": 13.55508988107169,
+      "options": 173.54886646833367,
+      "note_premium": 0
+    },
+    {
+      "scenario": "Base",
+      "axis": "current_minus20pct",
+      "multiple": 1.1642386805937879,
+      "status": "MECHANICAL_DIAGNOSTIC",
+      "financial_ev": 7027.926776031471,
+      "price": 21.132533704546937,
+      "model_ev_required": 7351.931192544399,
+      "model_ev_idc": 24.119476909255415,
+      "model_ev_fcff": 34.312241827412414,
+      "fcff_yield": 0.02914411728122904,
+      "cagr": 0.07173500260486754,
+      "p15": 10.399608970069394,
+      "options": 124.0044165129284,
+      "note_premium": 0
+    },
+    {
+      "scenario": "Base",
+      "axis": "current_held",
+      "multiple": 1.4552983507422348,
+      "status": "MECHANICAL_DIAGNOSTIC",
+      "financial_ev": 8784.908470039338,
+      "price": 27.254454921713297,
+      "model_ev_required": 9156.215227049765,
+      "model_ev_idc": 30.038790619933557,
+      "model_ev_fcff": 42.7330265839495,
+      "fcff_yield": 0.023401104015777798,
+      "cagr": 0.1268486919671652,
+      "p15": 13.412290160796797,
+      "options": 171.30675701042597,
+      "note_premium": 0
+    },
+    {
+      "scenario": "Base",
+      "axis": "current_plus20pct",
+      "multiple": 1.7463580208906817,
+      "status": "MECHANICAL_DIAGNOSTIC",
+      "financial_ev": 10541.890164047205,
+      "price": 33.376376138879664,
+      "model_ev_required": 11012.860776228876,
+      "model_ev_idc": 36.12988672506444,
+      "model_ev_fcff": 51.398188077276124,
+      "fcff_yield": 0.019455938767656954,
+      "cagr": 0.17276733651365417,
+      "p15": 16.424971351524203,
+      "options": 218.6090975079236,
+      "note_premium": 52.361514673746456
+    },
+    {
+      "scenario": "Base",
+      "axis": "historical_median",
+      "multiple": 2.982675188441685,
+      "status": "MECHANICAL_DIAGNOSTIC",
+      "financial_ev": 18004.91872539652,
+      "price": 59.38010346845897,
+      "model_ev_required": 19031.19795956158,
+      "model_ev_idc": 62.4356414280114,
+      "model_ev_fcff": 88.82061727074455,
+      "fcff_yield": 0.0112586472682551,
+      "cagr": 0.31380173301692094,
+      "p15": 29.22176135185177,
+      "options": 419.532487521294,
+      "note_premium": 406.7467466437673
+    },
+    {
+      "scenario": "Bull",
+      "axis": "current_minus20pct",
+      "multiple": 1.1642386805937879,
+      "status": "MECHANICAL_DIAGNOSTIC",
+      "financial_ev": 10055.584428903141,
+      "price": 37.565376396870256,
+      "model_ev_required": 10616.01098450669,
+      "model_ev_idc": 13.696614095662154,
+      "model_ev_fcff": 17.624559234143454,
+      "fcff_yield": 0.05673900758112205,
+      "cagr": 0.20042027025837506,
+      "p15": 18.486435692132286,
+      "options": 250.9763086363434,
+      "note_premium": 109.45024696720606
+    },
+    {
+      "scenario": "Bull",
+      "axis": "current_held",
+      "multiple": 1.4552983507422348,
+      "status": "MECHANICAL_DIAGNOSTIC",
+      "financial_ev": 12569.480536128927,
+      "price": 46.98009491763371,
+      "model_ev_required": 13330.958052691434,
+      "model_ev_idc": 17.199397046560144,
+      "model_ev_fcff": 22.131877989805954,
+      "fcff_yield": 0.04518369387634455,
+      "cagr": 0.25452154939476346,
+      "p15": 23.119547487815527,
+      "options": 323.72115545150416,
+      "note_premium": 237.75636111100425
+    },
+    {
+      "scenario": "Bull",
+      "axis": "current_plus20pct",
+      "multiple": 1.7463580208906817,
+      "status": "MECHANICAL_DIAGNOSTIC",
+      "financial_ev": 15083.376643354712,
+      "price": 56.39481343839715,
+      "model_ev_required": 16045.90512087618,
+      "model_ev_idc": 20.70217999745813,
+      "model_ev_fcff": 26.639196745468457,
+      "fcff_yield": 0.03753866941089762,
+      "cagr": 0.3005113653794027,
+      "p15": 27.75265928349876,
+      "options": 396.4660022666649,
+      "note_premium": 366.0624752548024
+    },
+    {
+      "scenario": "Bull",
+      "axis": "historical_median",
+      "multiple": 2.982675188441685,
+      "status": "MECHANICAL_DIAGNOSTIC",
+      "financial_ev": 25761.506365750603,
+      "price": 96.38516362653482,
+      "model_ev_required": 27578.027271901617,
+      "model_ev_idc": 35.5807466301746,
+      "model_ev_fcff": 45.78467146688241,
+      "fcff_yield": 0.02184137109563697,
+      "cagr": 0.44542744976168436,
+      "p15": 47.43245775666008,
+      "options": 705.460040920601,
+      "note_premium": 911.060865230414
+    }
+  ],
+  "reverse15": [
+    {
+      "scenario": "Bear",
+      "target": 30.21659536344241,
+      "financial_ev_required": 12308.897345309433,
+      "financial_ev_sales_required": 3.264554576652443,
+      "financial_ev_sales_change_vs_ref": 1.2432201445067586,
+      "model_ev_required": 12712.39095752342,
+      "model_ev_idc_required": 140.86089103296422,
+      "model_ev_fcff_required": 178.05591214988203,
+      "fcff_required_at_frozen_effective_multiple": 824.1821728338945,
+      "fcff_margin_required_at_frozen_effective_multiple": 0.21858884746857934
+    },
+    {
+      "scenario": "Base",
+      "target": 30.21659536344241,
+      "financial_ev_required": 9635.038085658172,
+      "financial_ev_sales_required": 1.5961298951739868,
+      "financial_ev_sales_change_vs_ref": 0.09677159625716936,
+      "model_ev_required": 10038.531697872158,
+      "model_ev_idc_required": 32.93340581522232,
+      "model_ev_fcff_required": 46.85089103647161,
+      "fcff_required_at_frozen_effective_multiple": 415.179842348255,
+      "fcff_margin_required_at_frozen_effective_multiple": 0.06877823962440567
+    },
+    {
+      "scenario": "Bull",
+      "target": 30.21659536344241,
+      "financial_ev_required": 8093.330114868603,
+      "financial_ev_sales_required": 0.9370482681703665,
+      "financial_ev_sales_change_vs_ref": -0.3561126021393133,
+      "model_ev_required": 8496.82372708259,
+      "model_ev_idc_required": 10.962471289692617,
+      "model_ev_fcff_required": 14.106312936054431,
+      "fcff_required_at_frozen_effective_multiple": 388.5069906667631,
+      "fcff_margin_required_at_frozen_effective_multiple": 0.04498145974641014
+    }
+  ],
+  "discount_rate_if_financial_ev_sales_held": [
+    {
+      "scenario": "Bear",
+      "financial_ev_sales_held": 1.4552983507422348,
+      "financial_ev_target": 5487.155317970777,
+      "operating_ev_target": 5748.83553330392,
+      "dcf_capital_financial_net_debt": 289.7561395965572,
+      "shares": 397.76622948905265,
+      "price": 13.066466665736046,
+      "dcf_ev_at_12pct": 1174.2253899619284,
+      "prior_dcf_ev": 1174.2253899619284,
+      "implied_discount_rate": 0.04032260910758417,
+      "ev_at_implied_rate": 5748.835533303921,
+      "limitation": "2031 DCF target with same explicit growth, ROIC, reinvestment, tax shield and ending capital; not estimated WACC."
+    },
+    {
+      "scenario": "Base",
+      "financial_ev_sales_held": 1.4552983507422348,
+      "financial_ev_target": 8784.908470039338,
+      "operating_ev_target": 9155.251705070916,
+      "dcf_capital_financial_net_debt": 998.7117960110677,
+      "shares": 286.9984162947325,
+      "price": 27.129754841686125,
+      "dcf_ev_at_12pct": 3799.2967361560113,
+      "prior_dcf_ev": 3799.2967361560113,
+      "implied_discount_rate": 0.06845503626209848,
+      "ev_at_implied_rate": 9155.251705070916,
+      "limitation": "2031 DCF target with same explicit growth, ROIC, reinvestment, tax shield and ending capital; not estimated WACC."
+    },
+    {
+      "scenario": "Bull",
+      "financial_ev_sales_held": 1.4552983507422348,
+      "financial_ev_target": 12569.480536128927,
+      "operating_ev_target": 13286.293855293723,
+      "dcf_capital_financial_net_debt": 583.4366365842,
+      "shares": 267.0176598144255,
+      "price": 44.88858118176492,
+      "dcf_ev_at_12pct": 9355.067200609068,
+      "prior_dcf_ev": 9355.067200609068,
+      "implied_discount_rate": 0.09535176359622397,
+      "ev_at_implied_rate": 13286.293855293725,
+      "limitation": "2031 DCF target with same explicit growth, ROIC, reinvestment, tax shield and ending capital; not estimated WACC."
+    }
+  ],
+  "growth_quality": {
+    "revenue_growth": 0.3016916798809586,
+    "gross_profit_growth": 0.07591181301267791,
+    "incremental_gp_margin": 0.18749041910660091
+  },
+  "checks": {
+    "all20_market_same_vendor": true,
+    "primary_sample": true,
+    "daily_sample": true,
+    "reference": true,
+    "definition_bridge": true,
+    "cash_margin_identity": true,
+    "dcf_financial_bridge": true,
+    "mat_price_identity": true,
+    "reverse_targets": true,
+    "dcf_reproduction": true,
+    "no_changed_targets": true
+  },
+  "check_pass_count": 11,
+  "check_count": 11,
+  "findings": [
+    "Previous 41% central compression compares operational model EV to historical financial EV; it understates like-for-like compression because model EV includes reserve and rights. Distinct EV definitions must be shown together.",
+    "Maintaining current EV/sales is a useful counterfactual, not a valuation anchor or predicted rerating. It requires a different cash-flow multiple or discount rate; sales growth is not proof of persistent FCFF yield.",
+    "QA11 effective terminal EV/full-capex FCFF in Base equals historic IDC mean × maturity factor; two positive historical observations and uncalibrated maturity factor remain material uncertainty, and independent DCF is lower. No automatic adjustment to target.",
+    "Recent acquisitions and cash quality change sales mix; acquisition carrying claims sensitivity is not a double-counted debt adjustment. Retain all earlier research and independent reviewer reservations."
+  ],
+  "limitations": [
+    "Financial EV comparison assumes equal economic rights of Class A and V and option/convertible treatment as in model. Shares and net debt at terminal are conditional, not actual. Historical EV has no claim for options or reserve and excludes lease/acquisition obligations.",
+    "20-point source series checked against same vendor; only three separate daily price checks and five primary share/balance samples verified now, not a full independent reconstruction. Some pages only indexed, no direct vendor data file or licensed export. Do not certify historical medians yet.",
+    "Current price deliberately frozen at Dec4; no fresh quote used. Hypothetical 2031 multiple sensitivity holds operating, share and debt outcomes constant; not a new fully integrated financing simulation. Actual capital costs and incremental ROIC uncalibrated. No gate or publication change."
+  ],
+  "gate": "pending",
+  "valuation": "unchanged",
+  "report": "candidate extension",
+  "publication": "unchanged"
+}
