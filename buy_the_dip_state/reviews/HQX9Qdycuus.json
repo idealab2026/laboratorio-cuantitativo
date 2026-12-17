@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "status": "machine_first_pass",
+  "reviewed_at_utc": "2026-12-17T08:52:14.928658+00:00",
+  "source_identity": "Buy The Dip YouTube channel",
+  "transport": {
+    "kind": "official_podcast_mirror",
+    "provider": "iVoox",
+    "guid": "https://www.ivoox.com/150728310",
+    "published_date": "2025-06-21",
+    "youtube_video_id": "HQX9Qdycuus",
+    "match_score": 1.0,
+    "audio_bytes_processed_transiently": 12335856
+  },
+  "models": {
+    "asr": {
+      "language": "es",
+      "language_probability": 1.0,
+      "duration_seconds": 1541.8775625,
+      "word_count": 4233,
+      "segment_count": 244,
+      "model": "small"
+    },
+    "semantic": {
+      "repo": "Qwen/Qwen3-4B-GGUF",
+      "file": "Qwen3-4B-Q4_K_M.gguf"
+    }
+  },
+  "metadata": {
+    "video_id": "HQX9Qdycuus",
+    "youtube_url": "https://www.youtube.com/watch?v=HQX9Qdycuus",
+    "title": "¿El MERCADO está PREPARADO? Sube el petróleo y Europa con malas perspectivas",
+    "category": "macro_market",
+    "guest_likely": false,
+    "podcast_guid": "https://www.ivoox.com/150728310",
+    "published_date": "2025-06-21",
+    "source": "official_podcast_mirror",
+    "match_score": 1.0
+  },
+  "analysis": {
+    "episode_summary": "El episodio analiza el crecimiento energético en EE. UU., la escalada de la deuda estadounidense y las preocupaciones sobre el estancamiento económico en Europa. Se discuten los riesgos de escasez en el petróleo si la producción de EE. UU. no aumenta, lo que podría elevar los precios. También se menciona una posible subida del uranio debido a un acuerdo financiero. Los analistas destacan la importancia de la regulación y la productividad para evitar un estancamiento económico a largo plazo. La situación en Argentina y el Estrecho de Hormuz también son temas de discusión, con posibilidades de tensiones geopolíticas y mejoras económicas futuras. El análisis sugiere que los mercados financieros están influenciados por factores macroeconómicos y geopolíticos, con un enfoque en la valoración basada en la escasez y la demanda.",
+    "process": {
+      "idea_generation": [],
+      "quality": [],
+      "balance_sheet": [],
+      "valuation": [],
+      "cycle_macro": [],
+      "entry": [],
+      "sizing": [],
+      "add_hold": [],
+      "exit": [],
+      "risk": [],
+      "technical": [],
+      "management": [],
+      "mistakes": []
+    },
+    "candidate_rules": [
+      {
+        "rule": "paráfrasis compacta",
+        "scope": "hosts",
+        "confidence": 0.0,
+        "evidence_timestamps": [],
+        "automation_proxy": "variable/cálculo posible o null",
+        "cross_video_confirmation_required": true
+      }
+    ],
+    "contradictions_or_uncertainties": [],
+    "named_examples": [],
+    "automation_readiness": "low"
+  },
+  "chunk_evidence": [
+    {
+      "evidence": [
+        {
+          "stage": "valuation",
+          "paraphrase": "El informe semanal destaca el crecimiento de la demanda energética en EE. UU. debido a los centros de datos, lo que implica un aumento en la necesidad de energía renovable.",
+          "timestamp": "00:01:18",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "La deuda de EE. UU. está en aumento debido a la inflación y los tipos de interés, lo que podría llevar a un aumento de los costos de financiación y un impacto en la economía.",
+          "timestamp": "00:04:55",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "El FMI advierte que Europa corre el riesgo de estancamiento por falta de regulación y una baja productividad, lo que podría afectar el crecimiento económico a largo plazo.",
+          "timestamp": "00:09:51",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El informe semanal analiza el crecimiento energético en EE. UU., la escalada de la deuda estadounidense y las preocupaciones sobre el estancamiento económico en Europa debido a la falta de regulación y productividad. Estos factores influyen en la valoración de activos, el riesgo de inversión y la dinámica macroeconómica global.",
+      "chunk": 1
+    },
+    {
+      "evidence": [
+        {
+          "stage": "valuation",
+          "paraphrase": "El analista menciona que los inventarios de petróleo en Estados Unidos están en caída, lo que podría indicar una posible reducción en la demanda o en los precios.",
+          "timestamp": "00:20:03",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Se señala la posibilidad de una escalada de tensiones en el Estrecho de Hormuz debido a la situación actual con los inventarios de petróleo y las decisiones de intervención americana.",
+          "timestamp": "00:18:37",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        },
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "El analista sugiere que la situación actual en Argentina, con inflación y deuda, podría mejorar en el futuro, lo que afectaría a la economía y a los mercados financieros.",
+          "timestamp": "00:15:14",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento aborda la evaluación de riesgos en el mercado energético, la posibilidad de una escalada de tensiones en el Estrecho de Hormuz, y la proyección de mejoras económicas en Argentina. Se mencionan factores como los inventarios de petróleo, la inflación, la deuda, y la posible intervención americana en conflictos geopolíticos.",
+      "chunk": 2
+    },
+    {
+      "evidence": [
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "El mercado de petróleo muestra una situación equilibrada con abundancia, pero existe un riesgo de que la producción de EE. UU. siga declinando, lo que podría generar escasez y subir los precios.",
+          "timestamp": "00:22:34",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Se menciona la posibilidad de que la producción de EE. UU. no aumente, lo que podría llevar a un declino en la oferta y, por ende, a una subida en el precio del petróleo.",
+          "timestamp": "00:23:10",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "El riesgo principal es que la producción de EE. UU. no pueda aumentar, lo que podría resultar en un declino de la oferta y un aumento en el precio del petróleo, especialmente si la capacidad de producción del cartel no se incrementa.",
+          "timestamp": "00:23:42",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Se sugiere que el precio del petróleo podría subir significativamente si la producción no aumenta, lo que reflejaría una valoración basada en la escasez y la demanda.",
+          "timestamp": "00:23:52",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "other",
+          "paraphrase": "Se menciona una subida del uranio con un anuncio de un acuerdo de 200 millones de dólares, lo que podría afectar positivamente el mercado de uranio y generar un impulso a largo plazo.",
+          "timestamp": "00:24:27",
+          "scope": "hosts",
+          "confidence": 0.5,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis del mercado de petróleo se centra en la posibilidad de un declino en la producción de EE. UU. y el riesgo de escasez, lo que podría llevar a un aumento en el precio del petróleo. También se menciona una subida del uranio con un anuncio de un acuerdo financiero que podría impulsar el mercado. El análisis sugiere que los precios del petróleo podrían subir si la producción no aumenta, mientras que el uranio muestra una tendencia positiva con un aumento en la demanda.",
+      "chunk": 3
+    }
+  ],
+  "copyright_note": "No audio or verbatim transcript is persisted; only derived paraphrases."
+}
