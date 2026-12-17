@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "status": "machine_first_pass",
+  "reviewed_at_utc": "2026-12-17T19:14:53.420331+00:00",
+  "source_identity": "Buy The Dip YouTube channel",
+  "transport": {
+    "kind": "official_podcast_mirror",
+    "provider": "iVoox",
+    "guid": "https://www.ivoox.com/140967928",
+    "published_date": "2025-03-04",
+    "youtube_video_id": "LmxbCsS83Xw",
+    "match_score": 1.0,
+    "audio_bytes_processed_transiently": 6980539
+  },
+  "models": {
+    "asr": {
+      "language": "es",
+      "language_probability": 1.0,
+      "duration_seconds": 872.4636875,
+      "word_count": 2484,
+      "segment_count": 152,
+      "model": "small"
+    },
+    "semantic": {
+      "repo": "Qwen/Qwen3-4B-GGUF",
+      "file": "Qwen3-4B-Q4_K_M.gguf"
+    }
+  },
+  "metadata": {
+    "video_id": "LmxbCsS83Xw",
+    "youtube_url": "https://www.youtube.com/watch?v=LmxbCsS83Xw",
+    "title": "TRUMP siembra el TERROR en la BOLSA ¿Qué está pasando?",
+    "category": "macro_market",
+    "guest_likely": false,
+    "podcast_guid": "https://www.ivoox.com/140967928",
+    "published_date": "2025-03-04",
+    "source": "official_podcast_mirror",
+    "match_score": 1.0
+  },
+  "analysis": {
+    "episode_summary": "El episodio analiza el impacto de factores macroeconómicos como aranceles comerciales y perspectivas negativas del PIB de EE.UU. en los mercados, generando inseguridad y riesgos. Se identifican oportunidades de inversión en sectores como el carbón y las empresas mineras de oro, donde las empresas están subvaloradas y presentan potencial de crecimiento. Sin embargo, existen riesgos significativos relacionados con la contabilidad y prácticas irregulares de empresas como Envidia, lo que genera dudas en el sector de semiconductores. El análisis sugiere que el mercado podría experimentar correcciones este año debido a la volatilidad y las caídas en las redes, lo que podría generar oportunidades de compra en sectores específicos, aunque con riesgos asociados a la volatilidad del mercado y la inflación.",
+    "process": {
+      "idea_generation": [],
+      "quality": [],
+      "balance_sheet": [],
+      "valuation": [],
+      "cycle_macro": [],
+      "entry": [],
+      "sizing": [],
+      "add_hold": [],
+      "exit": [],
+      "risk": [],
+      "technical": [],
+      "management": [],
+      "mistakes": []
+    },
+    "candidate_rules": [
+      {
+        "rule": "paráfrasis compacta",
+        "scope": "hosts",
+        "confidence": 0.0,
+        "evidence_timestamps": [],
+        "automation_proxy": "variable/cálculo posible o null",
+        "cross_video_confirmation_required": true
+      }
+    ],
+    "contradictions_or_uncertainties": [],
+    "named_examples": [],
+    "automation_readiness": "low"
+  },
+  "chunk_evidence": [
+    {
+      "evidence": [
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "El mercado está cayendo debido a factores macroeconómicos como aranceles comerciales y perspectivas negativas del PIB de EE.UU.",
+          "timestamp": "00:00:24",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Los aranceles generan riesgos de guerra comercial y afectan la inflación y el consumo, impactando negativamente a los mercados.",
+          "timestamp": "00:02:02",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "El PIB de EE.UU. muestra señales de recesión, lo que afecta la valoración de activos y genera inseguridad en los mercados.",
+          "timestamp": "00:04:44",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Se observan oportunidades de entrada en sectores como el carbón, donde las empresas están a precios bajos y presentan potencial de crecimiento.",
+          "timestamp": "00:09:35",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis del fragmento muestra que los mercados están en caída debido a factores macroeconómicos como aranceles comerciales y perspectivas negativas del PIB de EE. UU., lo que genera inseguridad y riesgos. Sin embargo, se identifican oportunidades de inversión en sectores como el carbón, donde las empresas están a precios bajos y presentan potencial de crecimiento, aunque con riesgos asociados a la volatilidad del mercado y la inflación.",
+      "chunk": 1
+    },
+    {
+      "evidence": [
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "El mercado podría experimentar correcciones este año debido a la volatilidad y las caídas en las redes, lo que podría generar oportunidades de compra en sectores como las empresas mineras de oro.",
+          "timestamp": "00:10:12",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Las empresas mineras de oro están subvaloradas en comparación con el precio del metal, ya que sus costes no han subido a la misma velocidad que el oro, lo que amplía sus márgenes y mejora su valoración.",
+          "timestamp": "00:11:12",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Existen riesgos significativos relacionados con la contabilidad y prácticas irregulares de empresas como Envidia, lo que podría afectar sus ingresos y generar dudas en el sector de semiconductores.",
+          "timestamp": "00:13:30",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis sugiere que el mercado podría experimentar correcciones este año, lo que podría generar oportunidades de inversión en sectores como las empresas mineras de oro. Sin embargo, existen riesgos significativos relacionados con la contabilidad y prácticas irregulares de empresas como Envidia, lo que podría afectar sus ingresos y generar dudas en el sector de semiconductores.",
+      "chunk": 2
+    }
+  ],
+  "copyright_note": "No audio or verbatim transcript is persisted; only derived paraphrases."
+}
