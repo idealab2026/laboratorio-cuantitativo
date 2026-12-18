@@ -1,19 +1,21 @@
 {
   "gs_lanes": {
     "GS-01": {
-      "book_sha256": "2b58287ac3c8573ad8c28395870267ce0ea50fa2830e1ee254b987f16a163753",
+      "book_sha256": "6700c2c49562d2b3b38686500d84b9e84e5ad8db5359fd6a052913fadd7e5b58",
       "previous_closes": {
-        "AKAM": 110.3499984741211,
-        "AXON": 391.2799987792969,
-        "CHTR": 172.35000610351562,
-        "CSCO": 120.1500015258789,
-        "DIS": 126.23999786376953,
-        "FFIV": 436.95001220703125,
-        "FTNT": 174.1300048828125,
-        "LYV": 192.50999450683594,
-        "MKTX": 166.92999267578125,
-        "PANW": 455.2699890136719,
-        "TKO": 221.2899932861328
+        "AKAM": 112.41999816894531,
+        "AXON": 414.6099853515625,
+        "CHTR": 173.13999938964844,
+        "CSCO": 125.22000122070312,
+        "FFIV": 441.8500061035156,
+        "FTNT": 179.47999572753906,
+        "IBM": 270.82000732421875,
+        "LYV": 188.1199951171875,
+        "MKTX": 167.1199951171875,
+        "PANW": 465.989990234375,
+        "PLTR": 194.8000030517578,
+        "PSKY": 8.449999809265137,
+        "TKO": 210.5399932861328
       },
       "ready": true,
       "reason": null,
@@ -22,77 +24,83 @@
         "AXON",
         "CHTR",
         "CSCO",
-        "DIS",
         "FFIV",
         "FTNT",
+        "IBM",
         "LYV",
         "MKTX",
         "PANW",
+        "PLTR",
+        "PSKY",
         "TKO"
       ],
-      "signal_sha256": "5dc0a7ce6f7d60df208dd50f045c798621e1ea1d69541b509b22657a5b945856",
-      "source_view_sha256": "66bba67374524516dfe739442a360d55cd5563e1743bd19576e8b743c77d9be1"
+      "signal_sha256": "3166a26f584a0351b4390ec5750cc3a0ab72bf2594d82e32947b3186f1ef16e1",
+      "source_view_sha256": "012e3fa92e8122ce477541c43a2ca7fb98b646bb4d8ad890b7c7f0c519f3c7d4"
     },
     "GS-02": {
-      "book_sha256": "c7aa0a93121798d238ff36f11fcabc90fec50b78393e2f06419837b451756914",
+      "book_sha256": "ae856e1fde402058b8cb9646a8389a005a812dd3a643e5d7748aab27eff6ec32",
       "previous_closes": {
-        "AOS": 59.709999084472656,
-        "COST": 1013.510009765625,
-        "DUK": 123.91999816894531,
-        "ED": 113.52999877929688,
-        "EQT": 45.470001220703125,
-        "ERIE": 249.92999267578125,
-        "GILD": 155.24000549316406,
-        "GPC": 112.58999633789062,
-        "HSY": 167.27999877929688,
-        "L": 102.2300033569336,
-        "LKQ": 17.670000076293945,
-        "MAS": 77.12000274658203,
-        "MTD": 1662.9000244140625,
-        "ORLY": 85.93000030517578,
-        "PFE": 25.5,
-        "TXT": 76.48999786376953,
-        "XOM": 146.89999389648438
+        "AOS": 60.52000045776367,
+        "BF-B": 27.139999389648438,
+        "CL": 94.25,
+        "CMG": 34.59000015258789,
+        "CPB": 19.889999389648438,
+        "DUK": 125.27999877929688,
+        "ED": 113.86000061035156,
+        "EQT": 45.7400016784668,
+        "ERIE": 252.8699951171875,
+        "GPC": 115.73999786376953,
+        "HSY": 168.82000732421875,
+        "LEN": 66.08999633789062,
+        "LKQ": 17.8700008392334,
+        "MAS": 77.0999984741211,
+        "MCK": 1030.8900146484375,
+        "PFE": 26.010000228881836,
+        "POOL": 199.25,
+        "TXT": 77.91000366210938,
+        "WY": 19.1299991607666
       },
       "ready": true,
       "reason": null,
       "required_tickers": [
         "AOS",
-        "COST",
+        "BF-B",
+        "CL",
+        "CMG",
+        "CPB",
         "DUK",
         "ED",
         "EQT",
         "ERIE",
-        "GILD",
         "GPC",
         "HSY",
-        "L",
+        "LEN",
         "LKQ",
         "MAS",
-        "MTD",
-        "ORLY",
+        "MCK",
         "PFE",
+        "POOL",
         "TXT",
-        "XOM"
+        "WY"
       ],
-      "signal_sha256": "abf7f12b329c4408a1709a20a77dbdda166529d488d94aaee2f6c8d730c9ae7b",
-      "source_view_sha256": "66bba67374524516dfe739442a360d55cd5563e1743bd19576e8b743c77d9be1"
+      "signal_sha256": "a97218cb9d85d803a5e6b2ecfdd1e93cb45f2a3da1774246aac31493f9c3f7e2",
+      "source_view_sha256": "012e3fa92e8122ce477541c43a2ca7fb98b646bb4d8ad890b7c7f0c519f3c7d4"
     },
     "GS-03": {
-      "book_sha256": "c63a99e07577e3a9946c23833475bebdf07fdf390884f8cff6c4b8a1da6f9685",
+      "book_sha256": "878afc6e16621cc6caf5addb00bfab7be69019f5ed37c9e0c0cbe9dff8556459",
       "previous_closes": {
-        "AAPL": 326.57000732421875,
-        "CAT": 544.6300048828125,
-        "COST": 1013.510009765625,
-        "DUK": 123.91999816894531,
-        "JNJ": 253.5,
-        "JPM": 292.010009765625,
-        "MSFT": 422.2900085449219,
-        "NEE": 80.08999633789062,
-        "PG": 172.77999877929688,
-        "UNH": 338.8800048828125,
-        "WMT": 119.43000030517578,
-        "XOM": 146.89999389648438
+        "AAPL": 328.7300109863281,
+        "CAT": 569.6400146484375,
+        "COST": 1019.7000122070312,
+        "DUK": 125.27999877929688,
+        "JNJ": 252.9199981689453,
+        "JPM": 300.8999938964844,
+        "MSFT": 439.20001220703125,
+        "NEE": 81.33000183105469,
+        "PG": 171.89999389648438,
+        "UNH": 349.1600036621094,
+        "WMT": 120.12000274658203,
+        "XOM": 150.1300048828125
       },
       "ready": true,
       "reason": null,
@@ -110,16 +118,16 @@
         "WMT",
         "XOM"
       ],
-      "signal_sha256": "6044cce9b5e70a0aa85fd494532938ea9d8aa6194f4a39e85bddcca36426dce2",
-      "source_view_sha256": "66bba67374524516dfe739442a360d55cd5563e1743bd19576e8b743c77d9be1"
+      "signal_sha256": "d8cdd67f32862beea0ed106fe5bc34a543bbd7dfe16f19b8ced993d7ef80c718",
+      "source_view_sha256": "012e3fa92e8122ce477541c43a2ca7fb98b646bb4d8ad890b7c7f0c519f3c7d4"
     },
     "GS-04": {
-      "book_sha256": "c27ef1d686773a5217bb4e05fdcfe8ce0108fc67a50e873c768dc83d9be5de11",
+      "book_sha256": "2b06d6a6f4041db4384c80076535eef9291457fbdd8cf51006208a892d6d5a8c",
       "previous_closes": {
-        "BAC": 44.779998779296875,
-        "JPM": 292.010009765625,
-        "MA": 642.6400146484375,
-        "V": 418.9599914550781
+        "BAC": 46.11000061035156,
+        "JPM": 300.8999938964844,
+        "MA": 645.77001953125,
+        "V": 423.6400146484375
       },
       "ready": true,
       "reason": null,
@@ -129,27 +137,26 @@
         "MA",
         "V"
       ],
-      "signal_sha256": "84d40354904904139fd3b6db13945230cfe657234943f6f40b9a97b52979c2e3",
-      "source_view_sha256": "66bba67374524516dfe739442a360d55cd5563e1743bd19576e8b743c77d9be1"
+      "signal_sha256": "b465f141463d542464d02ef12a1fa3e52dd0ec74e68a4e731bb3f21609de8905",
+      "source_view_sha256": "012e3fa92e8122ce477541c43a2ca7fb98b646bb4d8ad890b7c7f0c519f3c7d4"
     },
     "GS-05": {
-      "book_sha256": "fe45bd32808006339f892c3d5b189f5fdffea387472263267bd5be9d8540fa42",
+      "book_sha256": "dce8973905eef438bd2c9bba4f9ed67a8bb713ddff4adef7df4b0f54187cba65",
       "previous_closes": {
-        "AWK": 152.97000122070312,
-        "DGX": 268.55999755859375,
-        "DIS": 126.23999786376953,
-        "DPZ": 362.05999755859375,
-        "EXPD": 196.49000549316406,
-        "GD": 358.9800109863281,
-        "ICE": 173.58999633789062,
-        "LH": 379.70001220703125,
-        "MCD": 279.0,
-        "NDAQ": 109.2699966430664,
-        "OMC": 85.08999633789062,
-        "PG": 172.77999877929688,
-        "VZ": 47.83000183105469,
-        "WELL": 253.16000366210938,
-        "YUM": 164.99000549316406
+        "AWK": 153.5800018310547,
+        "DGX": 271.3299865722656,
+        "DIS": 126.37000274658203,
+        "DPZ": 361.44000244140625,
+        "EXPD": 199.3699951171875,
+        "FOX": 60.95000076293945,
+        "FOXA": 68.4800033569336,
+        "GD": 359.2799987792969,
+        "HII": 297.1700134277344,
+        "ICE": 173.97000122070312,
+        "LYV": 188.1199951171875,
+        "NDAQ": 110.44999694824219,
+        "VZ": 48.470001220703125,
+        "YUM": 163.92999267578125
       },
       "ready": true,
       "reason": null,
@@ -159,40 +166,39 @@
         "DIS",
         "DPZ",
         "EXPD",
+        "FOX",
+        "FOXA",
         "GD",
+        "HII",
         "ICE",
-        "LH",
-        "MCD",
+        "LYV",
         "NDAQ",
-        "OMC",
-        "PG",
         "VZ",
-        "WELL",
         "YUM"
       ],
-      "signal_sha256": "92ebd46597e9b9d83157f20b05692b5327940f7bd8e26dc988968e93e681b57a",
-      "source_view_sha256": "66bba67374524516dfe739442a360d55cd5563e1743bd19576e8b743c77d9be1"
+      "signal_sha256": "325b0aeba5e282f0e8519bd21a9d4b080abfc0bffb9a4bb73c37c38113d9184d",
+      "source_view_sha256": "012e3fa92e8122ce477541c43a2ca7fb98b646bb4d8ad890b7c7f0c519f3c7d4"
     },
     "GS-SPY": {
-      "book_sha256": "8bcd97bea5f3119d7298a1378828f14b6c0febd5e260801906ef99efb94ddf6b",
+      "book_sha256": "1da13253bc1dab35af87d44f59a5781a806348d3b8c91e1b7089bac70f0fd93c",
       "previous_closes": {
-        "SPY": 696.1500244140625
+        "SPY": 719.1400146484375
       },
       "ready": true,
       "reason": null,
       "required_tickers": [
         "SPY"
       ],
-      "signal_sha256": "fd67e01d6da5a05b8087fd7e9f4b7e987b925b621c85106f750efbf5e791c8a4",
-      "source_view_sha256": "66bba67374524516dfe739442a360d55cd5563e1743bd19576e8b743c77d9be1"
+      "signal_sha256": "ada924523d99953c3d666eae7acd6083b0f2384a5e59529ce8ebd09053e47536",
+      "source_view_sha256": "012e3fa92e8122ce477541c43a2ca7fb98b646bb4d8ad890b7c7f0c519f3c7d4"
     }
   },
-  "lock_sha256": "cba14679b2265c60b3ae3618d079500a66d24493a7aa96bb6be95322083a1df7",
-  "open_at_utc": "2026-12-17T14:30:00Z",
-  "prepared_at_utc": "2026-12-17T13:34:57.157766Z",
-  "previous_session": "2026-12-16",
+  "lock_sha256": "7467f44c2529cd67f0afd5f3a1609a4aeb568b39234d964c9c9c6df87affc0d4",
+  "open_at_utc": "2026-12-18T14:30:00Z",
+  "prepared_at_utc": "2026-12-18T13:20:08.168694Z",
+  "previous_session": "2026-12-17",
   "schema": "midas.operational_clock.v1",
-  "session": "2026-12-17",
+  "session": "2026-12-18",
   "slots": {
     "IL-010": {
       "execution_ready": true,
@@ -202,7 +208,7 @@
       "monitor_tickers": [],
       "orders": [],
       "orders_count": 0,
-      "source_session": "2026-12-16",
+      "source_session": "2026-12-17",
       "source_status": "recorded",
       "weekly_recovery_exit_due": false
     },
@@ -222,7 +228,7 @@
       ],
       "orders": [],
       "orders_count": 0,
-      "source_session": "2026-12-16",
+      "source_session": "2026-12-17",
       "source_status": "recorded",
       "weekly_recovery_exit_due": false
     },
@@ -230,19 +236,37 @@
       "execution_ready": true,
       "exit_only_due": false,
       "exit_only_ready": false,
-      "holdings_count": 7,
+      "holdings_count": 6,
       "monitor_tickers": [
         "ABT",
         "DRI",
         "KMB",
         "LH",
-        "SJM",
         "TJX",
         "WELL"
       ],
-      "orders": [],
-      "orders_count": 0,
-      "source_session": "2026-12-16",
+      "orders": [
+        {
+          "action": "buy",
+          "limit_price": null,
+          "scheduled_at_utc": "2026-12-18T14:30:00Z",
+          "signal_session": "2026-12-17",
+          "target_session": "2026-12-18",
+          "target_weight": null,
+          "ticker": "CDW"
+        },
+        {
+          "action": "sell",
+          "limit_price": null,
+          "scheduled_at_utc": "2026-12-18T14:30:00Z",
+          "signal_session": "2026-12-17",
+          "target_session": "2026-12-18",
+          "target_weight": null,
+          "ticker": "SJM"
+        }
+      ],
+      "orders_count": 2,
+      "source_session": "2026-12-17",
       "source_status": "recorded",
       "weekly_recovery_exit_due": false
     },
@@ -250,36 +274,18 @@
       "execution_ready": true,
       "exit_only_due": false,
       "exit_only_ready": false,
-      "holdings_count": 5,
+      "holdings_count": 6,
       "monitor_tickers": [
         "BR",
         "BSX",
         "ESS",
         "FE",
-        "GILD"
+        "GILD",
+        "MKTX"
       ],
-      "orders": [
-        {
-          "action": "sell",
-          "limit_price": null,
-          "scheduled_at_utc": "2026-12-17T14:30:00Z",
-          "signal_session": "2026-12-16",
-          "target_session": "2026-12-17",
-          "target_weight": null,
-          "ticker": "CPT"
-        },
-        {
-          "action": "buy",
-          "limit_price": null,
-          "scheduled_at_utc": "2026-12-17T14:30:00Z",
-          "signal_session": "2026-12-16",
-          "target_session": "2026-12-17",
-          "target_weight": null,
-          "ticker": "MKTX"
-        }
-      ],
-      "orders_count": 2,
-      "source_session": "2026-12-16",
+      "orders": [],
+      "orders_count": 0,
+      "source_session": "2026-12-17",
       "source_status": "recorded",
       "weekly_recovery_exit_due": false
     },
@@ -287,27 +293,18 @@
       "execution_ready": true,
       "exit_only_due": false,
       "exit_only_ready": false,
-      "holdings_count": 5,
+      "holdings_count": 6,
       "monitor_tickers": [
         "AEE",
         "ALB",
+        "AMCR",
         "AMP",
         "BG",
         "IVZ"
       ],
-      "orders": [
-        {
-          "action": "buy",
-          "limit_price": null,
-          "scheduled_at_utc": "2026-12-17T14:30:00Z",
-          "signal_session": "2026-12-16",
-          "target_session": "2026-12-17",
-          "target_weight": null,
-          "ticker": "AMCR"
-        }
-      ],
-      "orders_count": 1,
-      "source_session": "2026-12-16",
+      "orders": [],
+      "orders_count": 0,
+      "source_session": "2026-12-17",
       "source_status": "recorded",
       "weekly_recovery_exit_due": false
     },
@@ -315,36 +312,18 @@
       "execution_ready": true,
       "exit_only_due": false,
       "exit_only_ready": false,
-      "holdings_count": 5,
+      "holdings_count": 6,
       "monitor_tickers": [
+        "AMT",
         "CAH",
         "META",
         "MKTX",
         "TDG",
         "WMT"
       ],
-      "orders": [
-        {
-          "action": "buy",
-          "limit_price": null,
-          "scheduled_at_utc": "2026-12-17T14:30:00Z",
-          "signal_session": "2026-12-16",
-          "target_session": "2026-12-17",
-          "target_weight": null,
-          "ticker": "AMT"
-        },
-        {
-          "action": "sell",
-          "limit_price": null,
-          "scheduled_at_utc": "2026-12-17T14:30:00Z",
-          "signal_session": "2026-12-16",
-          "target_session": "2026-12-17",
-          "target_weight": null,
-          "ticker": "UAL"
-        }
-      ],
-      "orders_count": 2,
-      "source_session": "2026-12-16",
+      "orders": [],
+      "orders_count": 0,
+      "source_session": "2026-12-17",
       "source_status": "recorded",
       "weekly_recovery_exit_due": false
     },
@@ -363,7 +342,7 @@
       ],
       "orders": [],
       "orders_count": 0,
-      "source_session": "2026-12-16",
+      "source_session": "2026-12-17",
       "source_status": "recorded",
       "weekly_recovery_exit_due": false
     },
@@ -371,36 +350,18 @@
       "execution_ready": true,
       "exit_only_due": false,
       "exit_only_ready": false,
-      "holdings_count": 5,
+      "holdings_count": 6,
       "monitor_tickers": [
         "ABBV",
         "HCA",
         "HWM",
+        "MKTX",
         "MRNA",
         "TKO"
       ],
-      "orders": [
-        {
-          "action": "sell",
-          "limit_price": null,
-          "scheduled_at_utc": "2026-12-17T14:30:00Z",
-          "signal_session": "2026-12-16",
-          "target_session": "2026-12-17",
-          "target_weight": null,
-          "ticker": "MCK"
-        },
-        {
-          "action": "buy",
-          "limit_price": null,
-          "scheduled_at_utc": "2026-12-17T14:30:00Z",
-          "signal_session": "2026-12-16",
-          "target_session": "2026-12-17",
-          "target_weight": null,
-          "ticker": "MKTX"
-        }
-      ],
-      "orders_count": 2,
-      "source_session": "2026-12-16",
+      "orders": [],
+      "orders_count": 0,
+      "source_session": "2026-12-17",
       "source_status": "recorded",
       "weekly_recovery_exit_due": false
     },
@@ -412,7 +373,7 @@
       "monitor_tickers": [],
       "orders": [],
       "orders_count": 0,
-      "source_session": "2026-12-16",
+      "source_session": "2026-12-17",
       "source_status": "recorded",
       "weekly_recovery_exit_due": false
     },
@@ -426,7 +387,7 @@
       ],
       "orders": [],
       "orders_count": 0,
-      "source_session": "2026-12-16",
+      "source_session": "2026-12-17",
       "source_status": "recorded",
       "weekly_recovery_exit_due": false
     },
@@ -440,7 +401,7 @@
       ],
       "orders": [],
       "orders_count": 0,
-      "source_session": "2026-12-16",
+      "source_session": "2026-12-17",
       "source_status": "recorded",
       "weekly_recovery_exit_due": false
     },
@@ -452,7 +413,7 @@
       "monitor_tickers": [],
       "orders": [],
       "orders_count": 0,
-      "source_session": "2026-12-16",
+      "source_session": "2026-12-17",
       "source_status": "recorded",
       "weekly_recovery_exit_due": false
     },
@@ -464,7 +425,7 @@
       "monitor_tickers": [],
       "orders": [],
       "orders_count": 0,
-      "source_session": "2026-12-16",
+      "source_session": "2026-12-17",
       "source_status": "recorded",
       "weekly_recovery_exit_due": false
     },
@@ -487,7 +448,7 @@
       ],
       "orders": [],
       "orders_count": 0,
-      "source_session": "2026-12-16",
+      "source_session": "2026-12-17",
       "source_status": "recorded",
       "weekly_recovery_exit_due": false
     },
@@ -510,7 +471,7 @@
       ],
       "orders": [],
       "orders_count": 0,
-      "source_session": "2026-12-16",
+      "source_session": "2026-12-17",
       "source_status": "recorded",
       "weekly_recovery_exit_due": false
     },
@@ -533,7 +494,7 @@
       ],
       "orders": [],
       "orders_count": 0,
-      "source_session": "2026-12-16",
+      "source_session": "2026-12-17",
       "source_status": "recorded",
       "weekly_recovery_exit_due": false
     },
@@ -556,7 +517,7 @@
       ],
       "orders": [],
       "orders_count": 0,
-      "source_session": "2026-12-16",
+      "source_session": "2026-12-17",
       "source_status": "recorded",
       "weekly_recovery_exit_due": false
     },
@@ -579,7 +540,7 @@
       ],
       "orders": [],
       "orders_count": 0,
-      "source_session": "2026-12-16",
+      "source_session": "2026-12-17",
       "source_status": "recorded",
       "weekly_recovery_exit_due": false
     },
@@ -603,7 +564,7 @@
       "monitor_tickers": [],
       "orders": [],
       "orders_count": 0,
-      "source_session": "2026-12-16",
+      "source_session": "2026-12-17",
       "source_status": "recorded",
       "weekly_recovery_exit_due": false
     },
@@ -615,7 +576,7 @@
       "monitor_tickers": [],
       "orders": [],
       "orders_count": 0,
-      "source_session": "2026-12-16",
+      "source_session": "2026-12-17",
       "source_status": "recorded",
       "weekly_recovery_exit_due": false
     },
@@ -627,7 +588,7 @@
       "monitor_tickers": [],
       "orders": [],
       "orders_count": 0,
-      "source_session": "2026-12-16",
+      "source_session": "2026-12-17",
       "source_status": "recorded",
       "weekly_recovery_exit_due": false
     },
@@ -639,7 +600,7 @@
       "monitor_tickers": [],
       "orders": [],
       "orders_count": 0,
-      "source_session": "2026-12-16",
+      "source_session": "2026-12-17",
       "source_status": "recorded",
       "weekly_recovery_exit_due": false
     },
@@ -651,7 +612,7 @@
       "monitor_tickers": [],
       "orders": [],
       "orders_count": 0,
-      "source_session": "2026-12-16",
+      "source_session": "2026-12-17",
       "source_status": "recorded",
       "weekly_recovery_exit_due": false
     },
@@ -663,7 +624,7 @@
       "monitor_tickers": [],
       "orders": [],
       "orders_count": 0,
-      "source_session": "2026-12-16",
+      "source_session": "2026-12-17",
       "source_status": "recorded",
       "weekly_recovery_exit_due": false
     },
@@ -675,54 +636,36 @@
       "monitor_tickers": [
         "AKAM",
         "DE",
-        "GM",
-        "MAS",
+        "PCG",
         "SBAC",
-        "SHW"
+        "SHW",
+        "SNPS"
       ],
       "orders": [
         {
           "action": "buy",
           "limit_price": null,
-          "scheduled_at_utc": "2026-12-17T14:30:00Z",
-          "signal_session": "2026-12-16",
-          "target_session": "2026-12-17",
+          "scheduled_at_utc": "2026-12-18T14:30:00Z",
+          "signal_session": "2026-12-17",
+          "target_session": "2026-12-18",
           "target_weight": 0.15,
-          "ticker": "AKAM"
-        },
-        {
-          "action": "sell",
-          "limit_price": null,
-          "scheduled_at_utc": "2026-12-17T14:30:00Z",
-          "signal_session": "2026-12-16",
-          "target_session": "2026-12-17",
-          "target_weight": 0.0,
-          "ticker": "GM"
-        },
-        {
-          "action": "sell",
-          "limit_price": null,
-          "scheduled_at_utc": "2026-12-17T14:30:00Z",
-          "signal_session": "2026-12-16",
-          "target_session": "2026-12-17",
-          "target_weight": 0.0,
-          "ticker": "MAS"
+          "ticker": "PCG"
         },
         {
           "action": "buy",
           "limit_price": null,
-          "scheduled_at_utc": "2026-12-17T14:30:00Z",
-          "signal_session": "2026-12-16",
-          "target_session": "2026-12-17",
+          "scheduled_at_utc": "2026-12-18T14:30:00Z",
+          "signal_session": "2026-12-17",
+          "target_session": "2026-12-18",
           "target_weight": 0.15,
-          "ticker": "SBAC"
+          "ticker": "SNPS"
         }
       ],
-      "orders_count": 4,
-      "source_session": "2026-12-16",
+      "orders_count": 2,
+      "source_session": "2026-12-17",
       "source_status": "recorded",
       "weekly_recovery_exit_due": false
     }
   },
-  "source_commit": "8ea003669046ce35f7ec93d429557919a8569366"
+  "source_commit": "4c96a2457d6ce21a2fca5a37fe38ae2e5f1032af"
 }
