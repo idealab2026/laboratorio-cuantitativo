@@ -1,5 +1,5 @@
 {
-  "cash": 55827.2473193677,
+  "cash": 25399.135708210757,
   "equity_history": {
     "2026-10-12": 100000.0,
     "2026-10-13": 99740.79683014771,
@@ -174,9 +174,9 @@
     "2026-12-17": {
       "kind": "observed_forward_close",
       "quote_identity": {
+        "effective_sha256": "3271f0f764ddae285e1f0ce00c3dab98d9c4490ed331dc71f719be0824588ac8",
         "session": "2026-12-17",
-        "snapshot_sha256": "1c513cb16010aaa4bb922381e7b985d502f8a252bd4596294d5f2a4268739e20",
-        "effective_sha256": "3271f0f764ddae285e1f0ce00c3dab98d9c4490ed331dc71f719be0824588ac8"
+        "snapshot_sha256": "1c513cb16010aaa4bb922381e7b985d502f8a252bd4596294d5f2a4268739e20"
       },
       "recorded_at_utc": "2026-12-18T00:31:42+00:00"
     }
@@ -319,6 +319,19 @@
       "recorded_at_utc": "2026-12-17T14:34:19.182310Z",
       "session": "2026-12-17",
       "source_commit": "8ea003669046ce35f7ec93d429557919a8569366"
+    },
+    "IL-044:2026-12-18:open:all:genetic_forward_v1": {
+      "fill_tickers": [
+        "PCG",
+        "SNPS"
+      ],
+      "fills_count": 2,
+      "lock_sha256": "7467f44c2529cd67f0afd5f3a1609a4aeb568b39234d964c9c9c6df87affc0d4",
+      "mode": "open",
+      "quotes_sha256": "cb536c35800e258274fd2ecc4e81c28c2df45a3da90f35102a7302a79d2332dc",
+      "recorded_at_utc": "2026-12-18T14:34:11.620589Z",
+      "session": "2026-12-18",
+      "source_commit": "4c96a2457d6ce21a2fca5a37fe38ae2e5f1032af"
     }
   },
   "inactive_sessions": [
@@ -556,24 +569,13 @@
     },
     {
       "date": "2026-12-17",
-      "type": "unexecuted_intraday_level",
+      "reason": "daily_extreme_not_a_causal_fill",
       "ticker": "DE",
-      "reason": "daily_extreme_not_a_causal_fill"
+      "type": "unexecuted_intraday_level"
     }
   ],
   "pending": {
-    "buys": {
-      "PCG": {
-        "weight": 0.15,
-        "stop_pct": 0.05518002679771213,
-        "target_pct": 0.2
-      },
-      "SNPS": {
-        "weight": 0.15,
-        "stop_pct": 0.05518002679771213,
-        "target_pct": 0.2
-      }
-    },
+    "buys": {},
     "sells": []
   },
   "positions": {
@@ -591,6 +593,13 @@
       "sl": 602.8411848578444,
       "tp": 754.5818825767338
     },
+    "PCG": {
+      "entry": 14.737364542007445,
+      "entry_date": "2026-12-18",
+      "shares": 1031.314448,
+      "sl": 13.92415637165182,
+      "tp": 17.68483745040893
+    },
     "SBAC": {
       "entry": 184.15703494262695,
       "entry_date": "2026-12-17",
@@ -603,6 +612,13 @@
       "shares": 0.058721,
       "sl": 298.847555062268,
       "tp": 375.5326153102672
+    },
+    "SNPS": {
+      "entry": 474.987375,
+      "entry_date": "2026-12-18",
+      "shares": 31.998444,
+      "sl": 448.777558918925,
+      "tp": 569.9848499999999
     }
   },
   "preopen_inventory": {
@@ -678,6 +694,12 @@
       "DE": 24.355856,
       "GM": 189.079417,
       "MAS": 198.105208,
+      "SHW": 0.058721
+    },
+    "2026-12-18": {
+      "AKAM": 135.565234,
+      "DE": 24.355856,
+      "SBAC": 82.02483,
       "SHW": 0.058721
     }
   },
@@ -1196,6 +1218,36 @@
       "side": "BUY",
       "source_commit": "8ea003669046ce35f7ec93d429557919a8569366",
       "ticker": "SBAC"
+    },
+    {
+      "execution": "forward_observed_paper",
+      "fee": 15.198856977615183,
+      "fill": 14.737364542007445,
+      "idempotency_key": "IL-044:2026-12-18:open:all:genetic_forward_v1:PCG",
+      "lock_sha256": "7467f44c2529cd67f0afd5f3a1609a4aeb568b39234d964c9c9c6df87affc0d4",
+      "observed_at_utc": "2026-12-18T14:34:09.035594Z",
+      "quote_at_utc": "2026-12-18T14:34:00Z",
+      "reason": "SIGNAL_NEXT_OPEN",
+      "session": "2026-12-18",
+      "shares": 1031.314448,
+      "side": "BUY",
+      "source_commit": "4c96a2457d6ce21a2fca5a37fe38ae2e5f1032af",
+      "ticker": "PCG"
+    },
+    {
+      "execution": "forward_observed_paper",
+      "fee": 15.198856919644498,
+      "fill": 474.987375,
+      "idempotency_key": "IL-044:2026-12-18:open:all:genetic_forward_v1:SNPS",
+      "lock_sha256": "7467f44c2529cd67f0afd5f3a1609a4aeb568b39234d964c9c9c6df87affc0d4",
+      "observed_at_utc": "2026-12-18T14:34:10.149628Z",
+      "quote_at_utc": "2026-12-18T14:34:00Z",
+      "reason": "SIGNAL_NEXT_OPEN",
+      "session": "2026-12-18",
+      "shares": 31.998444,
+      "side": "BUY",
+      "source_commit": "4c96a2457d6ce21a2fca5a37fe38ae2e5f1032af",
+      "ticker": "SNPS"
     }
   ]
 }

@@ -13081,7 +13081,7 @@
       ]
     },
     "genetic_frozen": {
-      "cash": 15444.354531701549,
+      "cash": 11011.11171764574,
       "equity": [
         {
           "date": "2026-10-12",
@@ -14059,6 +14059,35 @@
           "side": "buy",
           "ticker": "DDOG",
           "type": "signal_discarded"
+        },
+        {
+          "date": "2026-12-18",
+          "execution": "forward_observed_paper",
+          "fee": 11.685361730832751,
+          "idempotency_key": "IL-012:2026-12-18:open:classic_forward_v1:SJM",
+          "lock_sha256": "7467f44c2529cd67f0afd5f3a1609a4aeb568b39234d964c9c9c6df87affc0d4",
+          "observed_at_utc": "2026-12-18T14:34:10.067258Z",
+          "price": 123.18837500000001,
+          "quote_at_utc": "2026-12-18T14:34:00Z",
+          "reason": "signal_next_open",
+          "shares": 94.857666,
+          "source_commit": "4c96a2457d6ce21a2fca5a37fe38ae2e5f1032af",
+          "ticker": "SJM",
+          "type": "sell"
+        },
+        {
+          "date": "2026-12-18",
+          "execution": "forward_observed_paper",
+          "fee": 16.090828354801488,
+          "idempotency_key": "IL-012:2026-12-18:open:classic_forward_v1:CDW",
+          "lock_sha256": "7467f44c2529cd67f0afd5f3a1609a4aeb568b39234d964c9c9c6df87affc0d4",
+          "observed_at_utc": "2026-12-18T14:34:02.977173Z",
+          "price": 179.57975049591064,
+          "quote_at_utc": "2026-12-18T14:31:38Z",
+          "shares": 89.602688,
+          "source_commit": "4c96a2457d6ce21a2fca5a37fe38ae2e5f1032af",
+          "ticker": "CDW",
+          "type": "buy"
         }
       ],
       "forward_executions": {
@@ -14137,6 +14166,19 @@
           "recorded_at_utc": "2026-12-09T14:34:15.669878Z",
           "session": "2026-12-09",
           "source_commit": "6a868333bdef74564c446302b3dd7ccf6fb90eb3"
+        },
+        "IL-012:2026-12-18:open:classic_forward_v1": {
+          "fill_tickers": [
+            "CDW",
+            "SJM"
+          ],
+          "fills_count": 2,
+          "lock_sha256": "7467f44c2529cd67f0afd5f3a1609a4aeb568b39234d964c9c9c6df87affc0d4",
+          "mode": "forward_observed_paper",
+          "quotes_sha256": "50bf2c29bd43ea219768144289653b93fca843d09f7019ad97ebf617c2f4a5e1",
+          "recorded_at_utc": "2026-12-18T14:34:11.620589Z",
+          "session": "2026-12-18",
+          "source_commit": "4c96a2457d6ce21a2fca5a37fe38ae2e5f1032af"
         }
       },
       "nav": 106589.19636989596,
@@ -14144,21 +14186,7 @@
         "first_trading_session": "2026-11-30",
         "registered_at_utc": "2026-11-29T09:43:16+00:00"
       },
-      "pending": {
-        "CDW": {
-          "cash_preflight": {
-            "allocation_count": 2,
-            "estimated_budget": 15988.379455484393,
-            "mode": "conditional_on_sales"
-          },
-          "side": "buy",
-          "signal_date": "2026-12-17"
-        },
-        "SJM": {
-          "side": "sell",
-          "signal_date": "2026-12-17"
-        }
-      },
+      "pending": {},
       "positions": {
         "ABT": {
           "cost": 11874.99990084408,
@@ -14168,6 +14196,15 @@
           "shares": 112.925792,
           "stop": 95.56625924999999,
           "target": 129.91842674999998
+        },
+        "CDW": {
+          "cost": 16106.919183157728,
+          "dividends": 0.0,
+          "entry_date": "2026-12-18",
+          "entry_price": 179.57975049591064,
+          "shares": 89.602688,
+          "stop": 163.3636990261299,
+          "target": 222.08627743829268
         },
         "DRI": {
           "cost": 11874.99984747371,
@@ -14197,15 +14234,6 @@
           "shares": 36.869427,
           "stop": 292.70580531514435,
           "target": 397.9215889119918
-        },
-        "SJM": {
-          "cost": 11874.999990979122,
-          "dividends": 0.0,
-          "entry_date": "2026-10-15",
-          "entry_price": 125.0625,
-          "shares": 94.857666,
-          "stop": 113.76935624999999,
-          "target": 154.66479375
         },
         "TJX": {
           "cost": 15987.91360728978,
@@ -14413,6 +14441,22 @@
           "reason": "signal_next_open",
           "source_commit": "426307199bed5fe5cbae7236b60ce22653ae2c0d",
           "ticker": "MNST"
+        },
+        {
+          "dividends": 0.0,
+          "entry_cost": 11874.999990979122,
+          "entry_date": "2026-10-15",
+          "execution": "forward_observed_paper",
+          "exit_date": "2026-12-18",
+          "idempotency_key": "IL-012:2026-12-18:open:classic_forward_v1:SJM",
+          "lock_sha256": "7467f44c2529cd67f0afd5f3a1609a4aeb568b39234d964c9c9c6df87affc0d4",
+          "net_pnl": -201.32362187720537,
+          "observed_at_utc": "2026-12-18T14:34:10.067258Z",
+          "proceeds": 11673.676369101917,
+          "quote_at_utc": "2026-12-18T14:34:00Z",
+          "reason": "signal_next_open",
+          "source_commit": "4c96a2457d6ce21a2fca5a37fe38ae2e5f1032af",
+          "ticker": "SJM"
         }
       ]
     },
