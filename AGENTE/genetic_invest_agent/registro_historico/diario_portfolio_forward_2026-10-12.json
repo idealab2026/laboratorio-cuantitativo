@@ -47,7 +47,8 @@
     "2026-12-11": 103483.46070337977,
     "2026-12-14": 102901.97310771424,
     "2026-12-15": 100969.13504814662,
-    "2026-12-16": 100934.62112602836
+    "2026-12-16": 100934.62112602836,
+    "2026-12-17": 101122.62426274066
   },
   "equity_provenance": {
     "2026-10-29": {
@@ -169,6 +170,15 @@
       },
       "recorded_at_utc": "2026-12-16T23:25:20+00:00",
       "trades_executed": 1
+    },
+    "2026-12-17": {
+      "kind": "observed_forward_close",
+      "quote_identity": {
+        "session": "2026-12-17",
+        "snapshot_sha256": "1c513cb16010aaa4bb922381e7b985d502f8a252bd4596294d5f2a4268739e20",
+        "effective_sha256": "3271f0f764ddae285e1f0ce00c3dab98d9c4490ed331dc71f719be0824588ac8"
+      },
+      "recorded_at_utc": "2026-12-18T00:31:42+00:00"
     }
   },
   "execution": {
@@ -324,7 +334,7 @@
     "2026-12-15"
   ],
   "initial_capital": 100000.0,
-  "last_session": "2026-12-16",
+  "last_session": "2026-12-17",
   "model": "next_open_raw_ohlc_v1",
   "outage_control": {
     "first_trading_session": "2026-12-17",
@@ -543,10 +553,27 @@
       "preserved_observed_fills": 1,
       "recorded_at_utc": "2026-12-16T23:25:20+00:00",
       "type": "valuation_recovered_no_new_signals"
+    },
+    {
+      "date": "2026-12-17",
+      "type": "unexecuted_intraday_level",
+      "ticker": "DE",
+      "reason": "daily_extreme_not_a_causal_fill"
     }
   ],
   "pending": {
-    "buys": {},
+    "buys": {
+      "PCG": {
+        "weight": 0.15,
+        "stop_pct": 0.05518002679771213,
+        "target_pct": 0.2
+      },
+      "SNPS": {
+        "weight": 0.15,
+        "stop_pct": 0.05518002679771213,
+        "target_pct": 0.2
+      }
+    },
     "sells": []
   },
   "positions": {
