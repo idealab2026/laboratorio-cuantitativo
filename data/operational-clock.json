@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-18T14:34:11.620589Z",
+  "checked_at_utc": "2026-12-18T14:36:14.444859Z",
   "gs_lanes": {
     "GS-01": {
       "fills": 0,
@@ -11,29 +11,25 @@
     "GS-02": {
       "fills": 0,
       "missing": [
-        "ED",
         "ERIE"
       ],
       "status": "awaiting_fresh_quotes"
     },
     "GS-03": {
       "fills": 12,
-      "status": "settled_native_paper"
+      "status": "already_settled"
     },
     "GS-04": {
       "fills": 4,
-      "status": "settled_native_paper"
+      "status": "already_settled"
     },
     "GS-05": {
-      "fills": 0,
-      "missing": [
-        "HII"
-      ],
-      "status": "awaiting_fresh_quotes"
+      "fills": 14,
+      "status": "settled_native_paper"
     },
     "GS-SPY": {
       "fills": 1,
-      "status": "settled_native_paper"
+      "status": "already_settled"
     }
   },
   "lock_sha256": "7467f44c2529cd67f0afd5f3a1609a4aeb568b39234d964c9c9c6df87affc0d4",
@@ -45,15 +41,14 @@
   "quote_budget": {
     "hard_symbol_limit": 250,
     "missing_symbols": [
-      "BG",
-      "ED",
       "ERIE",
-      "HII",
-      "MKTX"
+      "ESS",
+      "MKTX",
+      "SBAC"
     ],
-    "observed_symbols": 94,
+    "observed_symbols": 80,
     "omitted_algorithm_lanes": {},
-    "requested_symbols": 99
+    "requested_symbols": 84
   },
   "run_id": 50303267254,
   "schema": "midas.operational_clock.v1",
@@ -124,7 +119,7 @@
           "recorded_at_utc": "2026-12-18T14:34:11.620589Z"
         }
       ],
-      "native_settlement": "settled_native_paper",
+      "native_settlement": "already_settled",
       "observed": 2,
       "opening_quote_isolation": {
         "checked_at_utc": "2026-12-18T14:34:11.620589Z",
@@ -455,7 +450,7 @@
           "ticker": null
         }
       ],
-      "native_settlement": "settled_native_paper",
+      "native_settlement": "already_settled",
       "observed": 2,
       "orders": [
         {
@@ -494,5 +489,37 @@
       "waiting": 0
     }
   },
-  "source_commit": "4c96a2457d6ce21a2fca5a37fe38ae2e5f1032af"
+  "source_commit": "4c96a2457d6ce21a2fca5a37fe38ae2e5f1032af",
+  "watch_checks": [
+    {
+      "backoff_minutes": 0,
+      "checked_at_utc": "2026-12-18T14:35:14.551525Z",
+      "gap_seconds": 58.379551,
+      "missing": [
+        "BG",
+        "CDW",
+        "ERIE",
+        "HII",
+        "MKTX",
+        "SBAC"
+      ],
+      "observed": 78,
+      "requested": 84,
+      "started_at_utc": "2026-12-18T14:35:10.000140Z"
+    },
+    {
+      "backoff_minutes": 0,
+      "checked_at_utc": "2026-12-18T14:36:14.444859Z",
+      "gap_seconds": 59.999973,
+      "missing": [
+        "ERIE",
+        "ESS",
+        "MKTX",
+        "SBAC"
+      ],
+      "observed": 80,
+      "requested": 84,
+      "started_at_utc": "2026-12-18T14:36:10.000113Z"
+    }
+  ]
 }
