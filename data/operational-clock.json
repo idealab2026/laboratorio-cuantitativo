@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-18T20:14:14.439739Z",
+  "checked_at_utc": "2026-12-18T20:20:14.246395Z",
   "gs_lanes": {
     "GS-01": {
       "fills": 0,
@@ -484,58 +484,69 @@
   "watch_checks": [
     {
       "backoff_minutes": 0,
-      "checked_at_utc": "2026-12-18T20:10:14.353616Z",
-      "gap_seconds": 60.00001,
+      "checked_at_utc": "2026-12-18T20:15:14.327907Z",
+      "gap_seconds": 59.99994,
       "missing": [
         "MKTX"
       ],
       "observed": 44,
       "requested": 45,
-      "started_at_utc": "2026-12-18T20:10:10.000124Z"
+      "started_at_utc": "2026-12-18T20:15:10.000116Z"
     },
     {
       "backoff_minutes": 0,
-      "checked_at_utc": "2026-12-18T20:11:14.123979Z",
-      "gap_seconds": 60.00001,
+      "checked_at_utc": "2026-12-18T20:16:14.164904Z",
+      "gap_seconds": 60.000012,
       "missing": [
         "MKTX"
       ],
       "observed": 44,
       "requested": 45,
-      "started_at_utc": "2026-12-18T20:11:10.000134Z"
+      "started_at_utc": "2026-12-18T20:16:10.000128Z"
     },
     {
       "backoff_minutes": 0,
-      "checked_at_utc": "2026-12-18T20:12:14.052364Z",
-      "gap_seconds": 59.99997,
+      "checked_at_utc": "2026-12-18T20:17:14.460897Z",
+      "gap_seconds": 59.999993,
       "missing": [
         "MKTX"
       ],
       "observed": 44,
       "requested": 45,
-      "started_at_utc": "2026-12-18T20:12:10.000104Z"
+      "started_at_utc": "2026-12-18T20:17:10.000121Z"
     },
     {
       "backoff_minutes": 0,
-      "checked_at_utc": "2026-12-18T20:13:14.397087Z",
-      "gap_seconds": 60.000013,
+      "checked_at_utc": "2026-12-18T20:18:13.968540Z",
+      "gap_seconds": 60.000039,
       "missing": [
         "MKTX"
       ],
       "observed": 44,
       "requested": 45,
-      "started_at_utc": "2026-12-18T20:13:10.000117Z"
+      "started_at_utc": "2026-12-18T20:18:10.000160Z"
     },
     {
       "backoff_minutes": 0,
-      "checked_at_utc": "2026-12-18T20:14:14.439739Z",
-      "gap_seconds": 60.000059,
+      "checked_at_utc": "2026-12-18T20:19:14.270236Z",
+      "gap_seconds": 59.999965,
       "missing": [
         "MKTX"
       ],
       "observed": 44,
       "requested": 45,
-      "started_at_utc": "2026-12-18T20:14:10.000176Z"
+      "started_at_utc": "2026-12-18T20:19:10.000125Z"
+    },
+    {
+      "backoff_minutes": 0,
+      "checked_at_utc": "2026-12-18T20:20:14.246395Z",
+      "gap_seconds": 59.999999,
+      "missing": [
+        "MKTX"
+      ],
+      "observed": 44,
+      "requested": 45,
+      "started_at_utc": "2026-12-18T20:20:10.000124Z"
     }
   ]
 }
