@@ -1,0 +1,50 @@
+{
+  "bars": {
+    "AVY": {
+      "close": 172.52000427246094,
+      "date": "2026-12-17",
+      "dividend": 0.0,
+      "high": 172.99000549316406,
+      "low": 169.69000244140625,
+      "open": 169.69000244140625,
+      "provider_symbol": "AVY",
+      "split": 0.0,
+      "volume": 666400.0
+    },
+    "SPGI": {
+      "close": 453.9800109863281,
+      "date": "2026-12-17",
+      "dividend": 0.0,
+      "high": 457.42999267578125,
+      "low": 449.54998779296875,
+      "open": 449.54998779296875,
+      "provider_symbol": "SPGI",
+      "split": 0.0,
+      "volume": 2175500.0
+    },
+    "TDY": {
+      "close": 658.510009765625,
+      "date": "2026-12-17",
+      "dividend": 0.0,
+      "high": 658.530029296875,
+      "low": 647.3599853515625,
+      "open": 647.5599975585938,
+      "provider_symbol": "TDY",
+      "split": 0.0,
+      "volume": 309500.0
+    }
+  },
+  "base_sha256": "1c513cb16010aaa4bb922381e7b985d502f8a252bd4596294d5f2a4268739e20",
+  "captured_at_utc": "2026-12-18T02:45:37+00:00",
+  "parent_sha256": "3271f0f764ddae285e1f0ce00c3dab98d9c4490ed331dc71f719be0824588ac8",
+  "schema": "midas.xnys_missing_revision.v1",
+  "session": "2026-12-17",
+  "sha256": "f492234b468dcd0f34ad04bf7cfe244cbc5bdd981fdcad2d2b4d863b57777185",
+  "source": {
+    "actions": true,
+    "auto_adjust": false,
+    "client": "yfinance",
+    "interval": "1d",
+    "vendor": "Yahoo Finance"
+  }
+}
