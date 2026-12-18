@@ -1,7 +1,7 @@
 {
-  "age_seconds": 12628,
+  "age_seconds": 12689,
   "captured_at_utc": "2026-12-17T23:18:38+00:00",
-  "checked_at_utc": "2026-12-18T02:49:06.843496+00:00",
+  "checked_at_utc": "2026-12-18T02:50:07.130773+00:00",
   "consumers": {
     "buy_the_dip_strategy": {
       "ledger_status": "observed",
@@ -185,9 +185,7 @@
     "WBA",
     "WBD"
   ],
-  "pipeline_checked_at_utc": "2026-12-18T02:10:32.151360+00:00",
   "policy": "common_raw_daily_primary",
-  "reconciled_at_utc": "2026-12-18T02:49:06.843496+00:00",
   "recovered_bar_methods": {
     "ACN": "yahoo_regular_range_daily_ocv_v1",
     "AIG": "yahoo_regular_range_daily_ocv_v1",
@@ -216,16 +214,15 @@
     "UDR": "yahoo_regular_range_daily_ocv_v1",
     "UHS": "yahoo_regular_range_daily_ocv_v1"
   },
-  "recovery_run_id": "50211943630",
   "revision_hashes": [
     "3271f0f764ddae285e1f0ce00c3dab98d9c4490ed331dc71f719be0824588ac8",
     "f492234b468dcd0f34ad04bf7cfe244cbc5bdd981fdcad2d2b4d863b57777185"
   ],
-  "run_id": "50206338420",
+  "run_id": "50211681348",
   "schema": "midas.xnys_source_health.v1",
   "sha256": "1c513cb16010aaa4bb922381e7b985d502f8a252bd4596294d5f2a4268739e20",
   "status": "snapshot_verified",
-  "trigger_event": "schedule",
+  "trigger_event": "workflow_run",
   "unavailable_symbols": [
     "AES",
     "TECH"
