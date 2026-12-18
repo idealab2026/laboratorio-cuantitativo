@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-17T23:27:53.045109+00:00",
+  "generated_at_utc": "2026-12-18T00:31:45.427739+00:00",
   "principle": "Comparar rentabilidad acumulada y riesgo observado; no ordenar carteras con distintas fechas de inicio o supuestos de ejecución.",
   "counts": {
     "paper_with_diary": 18,
@@ -7674,11 +7674,11 @@
       "group": "diario_heredado",
       "status": "diario_heredado_observado",
       "first_session": "2026-10-12",
-      "last_session": "2026-12-16",
+      "last_session": "2026-12-17",
       "initial_capital": 100000.0,
-      "last_equity": 100934.62112602836,
-      "return_pct": 0.934621,
-      "day_return_pct": -0.034183,
+      "last_equity": 101122.62426274066,
+      "return_pct": 1.122624,
+      "day_return_pct": 0.186262,
       "currency": "USD",
       "equity_history": [
         {
@@ -7868,19 +7868,25 @@
         {
           "date": "2026-12-16",
           "nav": 100934.62112602836
+        },
+        {
+          "date": "2026-12-17",
+          "nav": 101122.62426274066
         }
       ],
       "note": "Diario y ejecución propios; observar por separado hasta reconciliar horarios y contabilidad.",
-      "activity_state": "active",
-      "activity_label": "4 posiciones abiertas · Inactividad sin operaciones: 2026-10-29, 2026-10-30, 2026-11-02, 2026-11-03, 2026-12-01, 2026-12-02, 2026-12-09, 2026-12-10, 2026-12-14, 2026-12-15 · Reanudación desde apertura: 2026-12-17",
+      "activity_state": "active_pending",
+      "activity_label": "4 posiciones · 2 órdenes para próxima apertura · Inactividad sin operaciones: 2026-10-29, 2026-10-30, 2026-11-02, 2026-11-03, 2026-12-01, 2026-12-02, 2026-12-09, 2026-12-10, 2026-12-14, 2026-12-15 · Reanudación desde apertura: 2026-12-17",
       "activity_tickers": [
         "AKAM",
         "DE",
         "SBAC",
-        "SHW"
+        "SHW",
+        "PCG",
+        "SNPS"
       ],
       "open_positions_count": 4,
-      "pending_orders_count": 0,
+      "pending_orders_count": 2,
       "inactive_sessions": [
         "2026-10-29",
         "2026-10-30",
@@ -7903,10 +7909,10 @@
       "comparison_universe_id": null,
       "comparison_universe_symbols": null,
       "comparison_exclusion_reason": "Campaña archivada o todavía no normalizada al universo S&P 500",
-      "risk_observations": 47,
-      "annualized_volatility_pct": 18.036853,
+      "risk_observations": 48,
+      "annualized_volatility_pct": 17.843558,
       "max_drawdown_pct": -6.455627,
-      "sharpe_0rf": 0.370324
+      "sharpe_0rf": 0.42234
     },
     {
       "id": "tfg_midas_r_2021",
@@ -9297,9 +9303,9 @@
       "label": "Prospectivo activo",
       "active": true,
       "source_path": "AGENTE/genetic_invest_agent/registro_historico/diario_portfolio_forward_2026-10-12.json",
-      "source_sha256": "268b5f9c94e1a08bbb274e44f34d4f84d35a23d240d11dd61d55d067b387be45",
+      "source_sha256": "44002b0e7ba058eb0f92b3203ed696fb6c2c7e9d743b8aeb3aa85c2af8d9e708",
       "first_session": "2026-10-12",
-      "last_session": "2026-12-16",
+      "last_session": "2026-12-17",
       "initial_capital": 100000.0,
       "model": "next_open_raw_ohlc_v1",
       "equity_history": [
@@ -9490,6 +9496,10 @@
         {
           "date": "2026-12-16",
           "nav": 100934.62112602836
+        },
+        {
+          "date": "2026-12-17",
+          "nav": 101122.62426274066
         }
       ]
     }
