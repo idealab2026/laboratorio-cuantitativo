@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-18T06:31:33.274112+00:00",
+  "generated_at_utc": "2026-12-18T06:34:14.178489+00:00",
   "principle": "Comparar rentabilidad acumulada y riesgo observado; no ordenar carteras con distintas fechas de inicio o supuestos de ejecución.",
   "counts": {
     "paper_with_diary": 18,
@@ -9505,9 +9505,9 @@
     }
   ],
   "market_data": {
-    "age_seconds": 12689,
+    "age_seconds": 26134,
     "captured_at_utc": "2026-12-17T23:18:38+00:00",
-    "checked_at_utc": "2026-12-18T02:50:07.130773+00:00",
+    "checked_at_utc": "2026-12-18T06:34:12.960231+00:00",
     "consumers": {
       "buy_the_dip_strategy": {
         "ledger_status": "observed",
@@ -9724,11 +9724,11 @@
       "3271f0f764ddae285e1f0ce00c3dab98d9c4490ed331dc71f719be0824588ac8",
       "f492234b468dcd0f34ad04bf7cfe244cbc5bdd981fdcad2d2b4d863b57777185"
     ],
-    "run_id": "50211681348",
+    "run_id": "50240320128",
     "schema": "midas.xnys_source_health.v1",
     "sha256": "1c513cb16010aaa4bb922381e7b985d502f8a252bd4596294d5f2a4268739e20",
     "status": "snapshot_verified",
-    "trigger_event": "workflow_run",
+    "trigger_event": "schedule",
     "unavailable_symbols": [
       "AES",
       "TECH"
