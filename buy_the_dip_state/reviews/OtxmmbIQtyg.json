@@ -1,0 +1,323 @@
+{
+  "schema_version": 1,
+  "status": "machine_first_pass",
+  "reviewed_at_utc": "2026-12-18T19:29:55.426863+00:00",
+  "source_identity": "Buy The Dip YouTube channel",
+  "transport": {
+    "kind": "official_podcast_mirror",
+    "provider": "iVoox",
+    "guid": "https://www.ivoox.com/57985194",
+    "published_date": "2020-10-15",
+    "youtube_video_id": "OtxmmbIQtyg",
+    "match_score": 0.889351,
+    "audio_bytes_processed_transiently": 25484479
+  },
+  "models": {
+    "asr": {
+      "language": "es",
+      "language_probability": 1.0,
+      "duration_seconds": 3185.5543125,
+      "word_count": 8176,
+      "segment_count": 483,
+      "model": "small"
+    },
+    "semantic": {
+      "repo": "Qwen/Qwen3-4B-GGUF",
+      "file": "Qwen3-4B-Q4_K_M.gguf"
+    }
+  },
+  "metadata": {
+    "video_id": "OtxmmbIQtyg",
+    "youtube_url": "https://www.youtube.com/watch?v=OtxmmbIQtyg",
+    "title": "BUY THE DIP PODCAST: EPISODIO 21 CÓMO AFECTARAN LAS ELECCIONES DE EEUU A LOS MERCADOS",
+    "category": "macro_market",
+    "guest_likely": false,
+    "podcast_guid": "https://www.ivoox.com/57985194",
+    "published_date": "2020-10-15",
+    "source": "official_podcast_mirror",
+    "match_score": 0.889351
+  },
+  "analysis": {
+    "episode_summary": "El episodio analiza el sistema electoral estadounidense, enfatizando la importancia de los colegios electorales en la elección presidencial y cómo este sistema puede influir en la cartera de inversión. Se explican los mecanismos del sistema electoral, la posibilidad de que un candidato gane la presidencia sin obtener el voto popular, y se mencionan métodos de predicción basados en estadísticas y análisis de datos para anticipar el resultado electoral. El análisis se centra en la reelección de Trump, con un enfoque en la valoración del candidato basada en factores como liderazgo, políticas, economía, conflictos sociales, escándalos, éxito militar y carisma. Se discuten puntos a favor de ambos candidatos, con debates sobre la objetividad de cada evaluación, lo que influye en la valoración final del candidato. Además, se aborda la política fiscal de Biden, incluyendo aumentos de impuestos y regulaciones estrictas, que podrían impactar negativamente a las empresas y generar incertidumbre en el mercado. La retórica anti-migración de Trump y la política más abierta de Biden influyen en la percepción del mercado sobre la economía y la inmigración. La política ambiental de Biden, como el objetivo de cero emisiones para 2050, podría afectar la demanda de energías renovables y sectores limpios. Se sugiere que la energía nuclear podría ser una inversión atractiva, aunque su viabilidad depende de políticas inciertas, mientras que el fracking y el petróleo enfrentan regulaciones que podrían afectar precios y producción. Finalmente, se menciona la volatilidad en el mercado de acciones de Fan y Freddy Mac en función del resultado electoral, con posibilidades de caídas significativas si hay retrasos o conflictos políticos.",
+    "process": {
+      "idea_generation": [],
+      "quality": [],
+      "balance_sheet": [],
+      "valuation": [],
+      "cycle_macro": [],
+      "entry": [],
+      "sizing": [],
+      "add_hold": [],
+      "exit": [],
+      "risk": [],
+      "technical": [],
+      "management": [],
+      "mistakes": []
+    },
+    "candidate_rules": [
+      {
+        "rule": "paráfrasis compacta",
+        "scope": "hosts",
+        "confidence": 0.9,
+        "evidence_timestamps": [],
+        "automation_proxy": "variable/cálculo posible o null",
+        "cross_video_confirmation_required": true
+      }
+    ],
+    "contradictions_or_uncertainties": [],
+    "named_examples": [],
+    "automation_readiness": "low"
+  },
+  "chunk_evidence": [
+    {
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "El podcast discute el sistema electoral estadounidense, enfatizando la importancia de los colegios electorales en la elección presidencial.",
+          "timestamp": "00:02:28",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Se menciona que el resultado de las elecciones estadounidenses influye significativamente en la cartera de inversión.",
+          "timestamp": "00:02:37",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Se señala que el sistema electoral estadounidense puede resultar injusto, permitiendo que un candidato gane la presidencia sin obtener el voto popular.",
+          "timestamp": "00:06:41",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "Se explica cómo funcionan los colegios electorales y cómo se distribuyen los votos en los estados, destacando la importancia de los electores en la elección presidencial.",
+          "timestamp": "00:05:03",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "technical",
+          "paraphrase": "Se menciona un método de predicción basado en el 'Standards on Purs' que se utiliza para anticipar quién ganará la presidencia.",
+          "timestamp": "00:10:01",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "management",
+          "paraphrase": "Se describe un modelo de análisis que evalúa 13 preguntas para predecir el resultado de las elecciones, asignando puntos a los candidatos según su desempeño.",
+          "timestamp": "00:11:37",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El podcast analiza el sistema electoral estadounidense, destacando la importancia de los colegios electorales en la elección presidencial y cómo este sistema puede influir en la cartera de inversión. Se explican los mecanismos del sistema electoral, la posibilidad de que un candidato gane la presidencia sin obtener el voto popular, y se mencionan métodos de predicción basados en estadísticas y análisis de datos para anticipar el resultado electoral.",
+      "chunk": 1
+    },
+    {
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "El análisis se centra en la reelección de Trump, con tres puntos a su favor por su liderazgo y políticas, y un punto a Biden por la economía, aunque se considera que la economía no está en buen momento.",
+          "timestamp": "00:12:22",
+          "scope": "hosts",
+          "confidence": 0.8
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "La economía estadounidense se encuentra en un buen momento con una recuperación económica, aunque hay debates sobre su real estado, lo que influye en la valoración del candidato.",
+          "timestamp": "00:13:04",
+          "scope": "hosts",
+          "confidence": 0.7
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Se menciona la incertidumbre sobre la economía y los estímulos monetarios, lo que introduce riesgos en la valoración del candidato y en la estabilidad del mercado.",
+          "timestamp": "00:13:46",
+          "scope": "hosts",
+          "confidence": 0.6
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Se argumenta que Trump tiene más puntos por su liderazgo y políticas, mientras que Biden recibe un punto por la economía, aunque se considera que la economía no está en buen momento.",
+          "timestamp": "00:14:50",
+          "scope": "hosts",
+          "confidence": 0.7
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Se menciona que Trump ha hecho cambios significativos en la política nacional, lo que le otorga un punto adicional a su favor en la valoración del candidato.",
+          "timestamp": "00:15:14",
+          "scope": "hosts",
+          "confidence": 0.7
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Se discute la falta de conflictos sociales durante el mandato de Trump, lo que se considera un punto a favor de Biden, aunque se menciona que hay debates sobre la objetividad de esta evaluación.",
+          "timestamp": "00:15:37",
+          "scope": "hosts",
+          "confidence": 0.6
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Se menciona que Trump no ha tenido escándalos que afecten la Casa Blanca, aunque se discute si esto es un punto a favor de Biden o no, dependiendo de la percepción de los escándalos.",
+          "timestamp": "00:16:10",
+          "scope": "hosts",
+          "confidence": 0.6
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Se argumenta que Trump ha tenido un éxito militar en el exterior, lo que se considera un punto a su favor, aunque hay debates sobre la objetividad de esta evaluación.",
+          "timestamp": "00:18:00",
+          "scope": "hosts",
+          "confidence": 0.7
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Se menciona que Trump no ha declarado guerra en su mandato, lo que se considera un punto a su favor, aunque se discute si esto es un factor decisivo en la valoración del candidato.",
+          "timestamp": "00:18:39",
+          "scope": "hosts",
+          "confidence": 0.6
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Se discute la carisma de Trump y Biden, con un enfoque en que Trump es visto como más carismático, lo que influye en la valoración del candidato.",
+          "timestamp": "00:21:36",
+          "scope": "hosts",
+          "confidence": 0.6
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis se centra en la reelección de Trump, con un enfoque en la valoración del candidato basada en factores como liderazgo, políticas, economía, conflictos sociales, escándalos, éxito militar y carisma. Se discuten puntos a favor de ambos candidatos, con debates sobre la objetividad de cada evaluación, lo que influye en la valoración final del candidato.",
+      "chunk": 2
+    },
+    {
+      "evidence": [
+        {
+          "stage": "risk",
+          "paraphrase": "El aumento de impuestos bajo Biden afecta negativamente a las empresas y genera preocupaciones sobre la recaudación fiscal.",
+          "timestamp": "00:24:35",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "La política fiscal de Biden, incluyendo aumentos de impuestos, podría impactar la valoración de empresas y sectores financieros.",
+          "timestamp": "00:25:04",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "La retórica anti-migración de Trump y la política más abierta de Biden influyen en la percepción del mercado sobre la economía y la inmigración.",
+          "timestamp": "00:32:13",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        },
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "La política de Biden en temas ambientales y climáticos, como el objetivo de cero emisiones para 2050, podría afectar la demanda de energías renovables y sectores limpios.",
+          "timestamp": "00:33:14",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        },
+        {
+          "stage": "management",
+          "paraphrase": "La regulación estricta en sectores como la sanidad y la salud pública bajo Biden podría generar costos operativos elevados para empresas y servicios.",
+          "timestamp": "00:27:10",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis del fragmento muestra que la política fiscal de Biden, incluyendo aumentos de impuestos y regulaciones estrictas, podría impactar negativamente a las empresas y generar incertidumbre en el mercado. Además, la retórica anti-migración de Trump y la política más abierta de Biden influyen en la percepción del mercado sobre la economía y la inmigración. La política ambiental de Biden, como el objetivo de cero emisiones para 2050, podría afectar la demanda de energías renovables y sectores limpios. La incertidumbre sobre la recaudación fiscal y la regulación estricta en sectores como la sanidad generan preocupaciones sobre el impacto en el mercado y las empresas.",
+      "chunk": 3
+    },
+    {
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "El análisis menciona que Biden propone un incentivo de 1,2 billones para impulsar la energía nuclear y un presupuesto anual de 150 millones para una reserva de uranio, lo que podría beneficiar al mercado de uranio en EE.UU.",
+          "timestamp": "00:35:37",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Se sugiere que la energía nuclear podría ser una inversión atractiva debido a su potencial para alargar la vida útil de las centrales y reducir dependencia de fuentes inestables como las renovables, aunque se menciona que el apoyo político a la nuclear es limitado debido a influencias ambientales y políticas.",
+          "timestamp": "00:35:55",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Se señala que la dependencia de energías renovables sin base nuclear podría generar apagones, lo que limita la viabilidad de políticas ambientales extremas, y que el apoyo político a la nuclear es incierto debido a influencias ideológicas y políticas.",
+          "timestamp": "00:38:05",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Se menciona que Biden ha mostrado críticas hacia el fracking, aunque no se espera que se prohíba en EE.UU., lo que podría afectar la industria petrolera y los precios del petróleo, aunque se sugiere que se podrían imponer restricciones a ciertos tipos de exploración.",
+          "timestamp": "00:40:37",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Se sugiere que la protección de minerales clave y la modernización del ejército bajo Biden podrían beneficiar a sectores de defensa y tecnología, aunque se menciona que el gasto en defensa podría reducirse, lo que afectaría a ciertos sectores de inversión.",
+          "timestamp": "00:45:08",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis discute la estrategia de inversión en energía nuclear y petróleo bajo Biden, destacando incentivos para la nuclear, riesgos de apagones con renovables, críticas al fracking, y posibles impactos en el gasto de defensa. Se sugiere que la energía nuclear podría ser una inversión atractiva, aunque su viabilidad depende de políticas inciertas, mientras que el fracking y el petróleo enfrentan regulaciones que podrían afectar precios y producción.",
+      "chunk": 4
+    },
+    {
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "El análisis se basa en la posibilidad de que los republicanos ganen las elecciones, lo que podría impulsar las acciones de Fan y Freddy Mac.",
+          "timestamp": "00:47:11",
+          "scope": "hosts",
+          "confidence": 0.8
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Se espera una caída del 50% en las acciones si los demócratas ganan, lo que refleja la volatilidad en el mercado.",
+          "timestamp": "00:48:46",
+          "scope": "hosts",
+          "confidence": 0.7
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "El riesgo de una caída significativa en el valor de las acciones de Fan y Freddy Mac si hay retrasos o conflictos políticos.",
+          "timestamp": "00:49:15",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.6
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento aborda una estrategia de inversión basada en la volatilidad del mercado de acciones de Fan y Freddy Mac en función del resultado electoral de Estados Unidos. Se menciona la posibilidad de un aumento si los republicanos ganan y una caída del 50% si los demócratas lo hacen. También se destacan los riesgos asociados a conflictos políticos y la necesidad de preparación para escenarios extremos.",
+      "chunk": 5
+    }
+  ],
+  "copyright_note": "No audio or verbatim transcript is persisted; only derived paraphrases."
+}
