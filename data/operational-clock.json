@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-18T20:55:19.372355Z",
+  "checked_at_utc": "2026-12-18T20:59:15.908635Z",
   "gs_lanes": {
     "GS-01": {
       "fills": 0,
@@ -37,9 +37,9 @@
     "missing_symbols": [
       "MKTX"
     ],
-    "observed_symbols": 83,
+    "observed_symbols": 44,
     "omitted_algorithm_lanes": {},
-    "requested_symbols": 84
+    "requested_symbols": 45
   },
   "run_id": 50303267254,
   "schema": "midas.operational_clock.v1",
@@ -247,7 +247,7 @@
         "session": "2026-12-18",
         "source_commit": "4c96a2457d6ce21a2fca5a37fe38ae2e5f1032af"
       },
-      "native_settlement": "settled_native_paper",
+      "native_settlement": "already_settled",
       "observed": 0,
       "orders": [],
       "planned": 0,
@@ -290,7 +290,7 @@
         "session": "2026-12-18",
         "source_commit": "4c96a2457d6ce21a2fca5a37fe38ae2e5f1032af"
       },
-      "native_settlement": "settled_native_paper",
+      "native_settlement": "already_settled",
       "observed": 0,
       "orders": [],
       "planned": 0,
@@ -436,7 +436,7 @@
         "session": "2026-12-18",
         "source_commit": "4c96a2457d6ce21a2fca5a37fe38ae2e5f1032af"
       },
-      "native_settlement": "settled_native_paper",
+      "native_settlement": "already_settled",
       "observed": 0,
       "orders": [],
       "planned": 0,
@@ -569,7 +569,7 @@
         "session": "2026-12-18",
         "source_commit": "4c96a2457d6ce21a2fca5a37fe38ae2e5f1032af"
       },
-      "native_settlement": "settled_native_paper",
+      "native_settlement": "already_settled",
       "observed": 0,
       "orders": [],
       "planned": 0,
@@ -702,7 +702,7 @@
         "session": "2026-12-18",
         "source_commit": "4c96a2457d6ce21a2fca5a37fe38ae2e5f1032af"
       },
-      "native_settlement": "settled_native_paper",
+      "native_settlement": "already_settled",
       "observed": 0,
       "orders": [],
       "planned": 0,
@@ -835,7 +835,7 @@
         "session": "2026-12-18",
         "source_commit": "4c96a2457d6ce21a2fca5a37fe38ae2e5f1032af"
       },
-      "native_settlement": "settled_native_paper",
+      "native_settlement": "already_settled",
       "observed": 0,
       "orders": [],
       "planned": 0,
@@ -968,7 +968,7 @@
         "session": "2026-12-18",
         "source_commit": "4c96a2457d6ce21a2fca5a37fe38ae2e5f1032af"
       },
-      "native_settlement": "settled_native_paper",
+      "native_settlement": "already_settled",
       "observed": 0,
       "orders": [],
       "planned": 0,
@@ -1158,36 +1158,47 @@
   "watch_checks": [
     {
       "backoff_minutes": 0,
-      "checked_at_utc": "2026-12-18T20:53:14.116655Z",
-      "gap_seconds": 59.999983,
+      "checked_at_utc": "2026-12-18T20:56:15.684764Z",
+      "gap_seconds": 60.000027,
       "missing": [
         "MKTX"
       ],
       "observed": 44,
       "requested": 45,
-      "started_at_utc": "2026-12-18T20:53:10.000123Z"
+      "started_at_utc": "2026-12-18T20:56:10.000128Z"
     },
     {
       "backoff_minutes": 0,
-      "checked_at_utc": "2026-12-18T20:54:22.062955Z",
-      "gap_seconds": 60.000015,
+      "checked_at_utc": "2026-12-18T20:57:15.722973Z",
+      "gap_seconds": 59.999997,
       "missing": [
         "MKTX"
       ],
-      "observed": 83,
-      "requested": 84,
-      "started_at_utc": "2026-12-18T20:54:10.000138Z"
+      "observed": 44,
+      "requested": 45,
+      "started_at_utc": "2026-12-18T20:57:10.000125Z"
     },
     {
       "backoff_minutes": 0,
-      "checked_at_utc": "2026-12-18T20:55:19.372355Z",
-      "gap_seconds": 59.999963,
+      "checked_at_utc": "2026-12-18T20:58:15.776301Z",
+      "gap_seconds": 60.000018,
       "missing": [
         "MKTX"
       ],
-      "observed": 83,
-      "requested": 84,
-      "started_at_utc": "2026-12-18T20:55:10.000101Z"
+      "observed": 44,
+      "requested": 45,
+      "started_at_utc": "2026-12-18T20:58:10.000143Z"
+    },
+    {
+      "backoff_minutes": 0,
+      "checked_at_utc": "2026-12-18T20:59:15.908635Z",
+      "gap_seconds": 59.999995,
+      "missing": [
+        "MKTX"
+      ],
+      "observed": 44,
+      "requested": 45,
+      "started_at_utc": "2026-12-18T20:59:10.000138Z"
     }
   ]
 }
