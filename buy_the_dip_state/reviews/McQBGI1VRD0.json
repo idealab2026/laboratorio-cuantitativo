@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "status": "machine_first_pass",
+  "reviewed_at_utc": "2026-12-18T08:41:26.395035+00:00",
+  "source_identity": "Buy The Dip YouTube channel",
+  "transport": {
+    "kind": "official_podcast_mirror",
+    "provider": "iVoox",
+    "guid": "https://www.ivoox.com/145678748",
+    "published_date": "2025-04-27",
+    "youtube_video_id": "McQBGI1VRD0",
+    "match_score": 1.0,
+    "audio_bytes_processed_transiently": 9330520
+  },
+  "models": {
+    "asr": {
+      "language": "es",
+      "language_probability": 1.0,
+      "duration_seconds": 1166.210625,
+      "word_count": 3304,
+      "segment_count": 238,
+      "model": "small"
+    },
+    "semantic": {
+      "repo": "Qwen/Qwen3-4B-GGUF",
+      "file": "Qwen3-4B-Q4_K_M.gguf"
+    }
+  },
+  "metadata": {
+    "video_id": "McQBGI1VRD0",
+    "youtube_url": "https://www.youtube.com/watch?v=McQBGI1VRD0",
+    "title": "La BOLSA se DISPARA ¿inicio de un nuevo BULL MARKET?",
+    "category": "macro_market",
+    "guest_likely": false,
+    "podcast_guid": "https://www.ivoox.com/145678748",
+    "published_date": "2025-04-27",
+    "source": "official_podcast_mirror",
+    "match_score": 1.0
+  },
+  "analysis": {
+    "episode_summary": "El episodio analiza el comportamiento del mercado durante una semana positiva con un aumento del 5,59% en el índice AMPUR y volatilidad elevada por incertidumbre sobre el nuevo mandato del presidente de EE. UU. Se destacan oportunidades de inversión en sectores como los royalties, con posiciones en empresas de carbón en un contexto pesimista. Se menciona la volatilidad en los tipos de interés y su impacto en la economía, así como riesgos macroeconómicos como la posibilidad de una caída del dólar. Además, se analizan precios de metales como el platino y el paladio en un nivel deprimido con potencial de rentabilidad a largo plazo, y se señala una pausa en las acciones empresariales debido a dificultades en las predicciones económicas y el impacto de la pandemia en las rutas de suministro.",
+    "process": {
+      "idea_generation": [],
+      "quality": [],
+      "balance_sheet": [],
+      "valuation": [],
+      "cycle_macro": [],
+      "entry": [],
+      "sizing": [],
+      "add_hold": [],
+      "exit": [],
+      "risk": [],
+      "technical": [],
+      "management": [],
+      "mistakes": []
+    },
+    "candidate_rules": [
+      {
+        "rule": "paráfrasis compacta",
+        "scope": "hosts",
+        "confidence": 0.8,
+        "evidence_timestamps": [
+          "00:01:23",
+          "00:02:54",
+          "00:04:52"
+        ],
+        "automation_proxy": "variable/cálculo posible o null",
+        "cross_video_confirmation_required": true
+      }
+    ],
+    "contradictions_or_uncertainties": [],
+    "named_examples": [],
+    "automation_readiness": "low"
+  },
+  "chunk_evidence": [
+    {
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "El mercado ha tenido una semana positiva con un aumento del 5,59% en el índice AMPUR y una volatilidad elevada debido a la incertidumbre sobre el nuevo mandato del presidente de EE. UU.",
+          "timestamp": "00:01:23",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Algunas empresas han caído a precios atractivos, lo que permite la adquisición de posiciones en sectores como el de los royalties, donde se han construido nuevas posiciones en empresas como una empresa de carbón en un sector pesimista.",
+          "timestamp": "00:02:54",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "La volatilidad en los mercados, especialmente en los tipos de interés, está siendo un factor importante, con una posible desaceleración económica si los tipos de interés bajan demasiado, lo que podría generar una desaceleración económica.",
+          "timestamp": "00:04:52",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El informe semanal destaca una semana positiva en el mercado con un aumento significativo en el índice AMPUR y una volatilidad elevada. Se mencionan oportunidades de inversión en sectores como los royalties y la adquisición de posiciones en empresas que han caído a precios atractivos. Además, se analiza la volatilidad en los tipos de interés y su impacto en la economía, destacando la posibilidad de una desaceleración económica si los tipos de interés bajan demasiado.",
+      "chunk": 1
+    },
+    {
+      "evidence": [
+        {
+          "stage": "risk",
+          "paraphrase": "El mercado enfrenta riesgos significativos debido a la volatilidad en los tipos de interés y la posibilidad de una caída en el dólar como moneda reserva mundial.",
+          "timestamp": "00:11:51",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Los precios de los metales como el platino y el paladio están en un nivel deprimido, pero con factores de demanda positivos por los vehículos híbridos, lo que podría generar una rentabilidad interesante en el largo plazo.",
+          "timestamp": "00:13:00",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        },
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "La economía está experimentando una pausa en las acciones empresariales debido a la dificultad en las predicciones económicas y el impacto de eventos pasados como la pandemia, que han modificado las rutas de suministro y perspectivas de previsión.",
+          "timestamp": "00:10:31",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis aborda riesgos macroeconómicos, la valoración de activos como el platino y el paladio, y la cíclica macroeconomía afectada por eventos pasados, destacando volatilidad en tipos de interés, impacto en el dólar, y oportunidades en sectores específicos como los vehículos híbridos.",
+      "chunk": 2
+    }
+  ],
+  "copyright_note": "No audio or verbatim transcript is persisted; only derived paraphrases."
+}
