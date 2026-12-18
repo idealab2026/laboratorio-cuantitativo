@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-18T22:54:34.478381+00:00",
+  "generated_at_utc": "2026-12-18T22:54:46.669191+00:00",
   "principle": "Comparar rentabilidad acumulada y riesgo observado; no ordenar carteras con distintas fechas de inicio o supuestos de ejecución.",
   "counts": {
     "paper_with_diary": 18,
@@ -2930,11 +2930,11 @@
       "status": "demo_con_diario",
       "daily_mode": true,
       "first_session": "2026-10-09",
-      "last_session": "2026-12-17",
+      "last_session": "2026-12-18",
       "initial_capital": 100000.0,
-      "last_equity": 94172.15696116196,
-      "return_pct": -5.827843,
-      "day_return_pct": 3.134396,
+      "last_equity": 95021.14827530923,
+      "return_pct": -4.978852,
+      "day_return_pct": 0.901531,
       "currency": "USD",
       "equity_history": [
         {
@@ -3132,6 +3132,10 @@
         {
           "date": "2026-12-17",
           "nav": 94172.15696116196
+        },
+        {
+          "date": "2026-12-18",
+          "nav": 95021.14827530923
         }
       ],
       "note": "Campaña diaria prospectiva desde la señal del 09/10/2026. Fills simulados en la siguiente apertura, NAV al cierre y cierre semanal. No hereda el NAV de la campaña de liquidación diferida ni reconstruye compras pasadas. AVISO AUDITORÍA: 1 ventas semanales estimadas con cierre histórico (2026-11-13), sin cotización intradía observada al ejecutar. NAV histórico conservado; rentabilidad NO certificada como operativa prospectiva observada. Datos históricos corregidos para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
@@ -3165,10 +3169,10 @@
       "comparison_universe_id": null,
       "comparison_universe_symbols": null,
       "comparison_exclusion_reason": "Impacto de datos históricos corregidos pendiente de revisión individual",
-      "risk_observations": 49,
-      "annualized_volatility_pct": 16.82225,
+      "risk_observations": 50,
+      "annualized_volatility_pct": 16.806363,
       "max_drawdown_pct": -9.6335,
-      "sharpe_0rf": -1.78993
+      "sharpe_0rf": -1.479184
     },
     {
       "id": "weekly_legacy_weekly_ml_benchmark_spy",
@@ -3246,11 +3250,11 @@
       "status": "demo_con_diario",
       "daily_mode": true,
       "first_session": "2026-10-09",
-      "last_session": "2026-12-17",
+      "last_session": "2026-12-18",
       "initial_capital": 100000.0,
-      "last_equity": 102254.92934555096,
-      "return_pct": 2.254929,
-      "day_return_pct": 1.639717,
+      "last_equity": 103268.21888538577,
+      "return_pct": 3.268219,
+      "day_return_pct": 0.990944,
       "currency": "USD",
       "equity_history": [
         {
@@ -3448,6 +3452,10 @@
         {
           "date": "2026-12-17",
           "nav": 102254.92934555096
+        },
+        {
+          "date": "2026-12-18",
+          "nav": 103268.21888538577
         }
       ],
       "note": "Campaña diaria prospectiva desde la señal del 09/10/2026. Fills simulados en la siguiente apertura, NAV al cierre y cierre semanal. No hereda el NAV de la campaña de liquidación diferida ni reconstruye compras pasadas. AVISO AUDITORÍA: 1 ventas semanales estimadas con cierre histórico (2026-11-13), sin cotización intradía observada al ejecutar. NAV histórico conservado; rentabilidad NO certificada como operativa prospectiva observada. Datos históricos corregidos para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
@@ -3481,10 +3489,10 @@
       "comparison_universe_id": null,
       "comparison_universe_symbols": null,
       "comparison_exclusion_reason": "Impacto de datos históricos corregidos pendiente de revisión individual",
-      "risk_observations": 49,
-      "annualized_volatility_pct": 12.577394,
+      "risk_observations": 50,
+      "annualized_volatility_pct": 12.627468,
       "max_drawdown_pct": -3.356807,
-      "sharpe_0rf": 0.992748
+      "sharpe_0rf": 1.372219
     },
     {
       "id": "weekly_legacy_weekly_ml_benchmark_rsp",
@@ -3562,7 +3570,7 @@
       "status": "demo_con_diario",
       "daily_mode": true,
       "first_session": "2026-10-09",
-      "last_session": "2026-12-17",
+      "last_session": "2026-12-18",
       "initial_capital": 100000.0,
       "last_equity": 80911.6748414605,
       "return_pct": -19.088325,
@@ -3764,6 +3772,10 @@
         {
           "date": "2026-12-17",
           "nav": 80911.6748414605
+        },
+        {
+          "date": "2026-12-18",
+          "nav": 80911.6748414605
         }
       ],
       "note": "Campaña diaria prospectiva desde la señal del 09/10/2026. Fills simulados en la siguiente apertura, NAV al cierre y cierre semanal. No hereda el NAV de la campaña de liquidación diferida ni reconstruye compras pasadas. AVISO AUDITORÍA: 2 ventas semanales estimadas con cierre histórico (2026-11-13), sin cotización intradía observada al ejecutar. NAV histórico conservado; rentabilidad NO certificada como operativa prospectiva observada. Datos históricos corregidos para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
@@ -3796,10 +3808,10 @@
       "comparison_universe_id": null,
       "comparison_universe_symbols": null,
       "comparison_exclusion_reason": "Impacto de datos históricos corregidos pendiente de revisión individual",
-      "risk_observations": 49,
-      "annualized_volatility_pct": 27.761138,
+      "risk_observations": 50,
+      "annualized_volatility_pct": 27.487334,
       "max_drawdown_pct": -21.682197,
-      "sharpe_0rf": -3.857238
+      "sharpe_0rf": -3.816157
     },
     {
       "id": "weekly_legacy_weekly_ml_lgbm_return_2026",
@@ -3877,7 +3889,7 @@
       "status": "demo_con_diario",
       "daily_mode": true,
       "first_session": "2026-10-09",
-      "last_session": "2026-12-17",
+      "last_session": "2026-12-18",
       "initial_capital": 100000.0,
       "last_equity": 105774.09443412113,
       "return_pct": 5.774094,
@@ -4079,6 +4091,10 @@
         {
           "date": "2026-12-17",
           "nav": 105774.09443412113
+        },
+        {
+          "date": "2026-12-18",
+          "nav": 105774.09443412113
         }
       ],
       "note": "Campaña diaria prospectiva desde la señal del 09/10/2026. Fills simulados en la siguiente apertura, NAV al cierre y cierre semanal. No hereda el NAV de la campaña de liquidación diferida ni reconstruye compras pasadas. AVISO AUDITORÍA: 10 ventas semanales estimadas con cierre histórico (2026-11-13), sin cotización intradía observada al ejecutar. NAV histórico conservado; rentabilidad NO certificada como operativa prospectiva observada. Datos históricos corregidos para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
@@ -4111,10 +4127,10 @@
       "comparison_universe_id": null,
       "comparison_universe_symbols": null,
       "comparison_exclusion_reason": "Impacto de datos históricos corregidos pendiente de revisión individual",
-      "risk_observations": 49,
-      "annualized_volatility_pct": 11.321061,
+      "risk_observations": 50,
+      "annualized_volatility_pct": 11.20579,
       "max_drawdown_pct": -2.28747,
-      "sharpe_0rf": 2.659791
+      "sharpe_0rf": 2.632311
     },
     {
       "id": "weekly_legacy_weekly_ml_lgbm_direction_2026",
@@ -4192,11 +4208,11 @@
       "status": "demo_con_diario",
       "daily_mode": true,
       "first_session": "2026-10-09",
-      "last_session": "2026-12-17",
+      "last_session": "2026-12-18",
       "initial_capital": 100000.0,
-      "last_equity": 79950.94219248803,
-      "return_pct": -20.049058,
-      "day_return_pct": 3.977836,
+      "last_equity": 81676.12554099219,
+      "return_pct": -18.323874,
+      "day_return_pct": 2.157802,
       "currency": "USD",
       "equity_history": [
         {
@@ -4394,6 +4410,10 @@
         {
           "date": "2026-12-17",
           "nav": 79950.94219248803
+        },
+        {
+          "date": "2026-12-18",
+          "nav": 81676.12554099219
         }
       ],
       "note": "Campaña diaria prospectiva desde la señal del 09/10/2026. Fills simulados en la siguiente apertura, NAV al cierre y cierre semanal. No hereda el NAV de la campaña de liquidación diferida ni reconstruye compras pasadas. Datos históricos corregidos para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
@@ -4432,10 +4452,10 @@
       "comparison_universe_id": null,
       "comparison_universe_symbols": null,
       "comparison_exclusion_reason": "Impacto de datos históricos corregidos pendiente de revisión individual",
-      "risk_observations": 49,
-      "annualized_volatility_pct": 51.658565,
+      "risk_observations": 50,
+      "annualized_volatility_pct": 51.448763,
       "max_drawdown_pct": -29.052034,
-      "sharpe_0rf": -2.009997
+      "sharpe_0rf": -1.76131
     },
     {
       "id": "weekly_legacy_weekly_ml_lgbm_ranker_2026",
@@ -4513,11 +4533,11 @@
       "status": "demo_con_diario",
       "daily_mode": true,
       "first_session": "2026-10-09",
-      "last_session": "2026-12-17",
+      "last_session": "2026-12-18",
       "initial_capital": 100000.0,
-      "last_equity": 80816.69212360907,
-      "return_pct": -19.183308,
-      "day_return_pct": 3.538041,
+      "last_equity": 82064.74199481551,
+      "return_pct": -17.935258,
+      "day_return_pct": 1.544297,
       "currency": "USD",
       "equity_history": [
         {
@@ -4715,6 +4735,10 @@
         {
           "date": "2026-12-17",
           "nav": 80816.69212360907
+        },
+        {
+          "date": "2026-12-18",
+          "nav": 82064.74199481551
         }
       ],
       "note": "Campaña diaria prospectiva desde la señal del 09/10/2026. Fills simulados en la siguiente apertura, NAV al cierre y cierre semanal. No hereda el NAV de la campaña de liquidación diferida ni reconstruye compras pasadas. Datos históricos corregidos para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
@@ -4753,10 +4777,10 @@
       "comparison_universe_id": null,
       "comparison_universe_symbols": null,
       "comparison_exclusion_reason": "Impacto de datos históricos corregidos pendiente de revisión individual",
-      "risk_observations": 49,
-      "annualized_volatility_pct": 31.361822,
+      "risk_observations": 50,
+      "annualized_volatility_pct": 31.352602,
       "max_drawdown_pct": -24.759805,
-      "sharpe_0rf": -3.402304
+      "sharpe_0rf": -3.080533
     },
     {
       "id": "weekly_legacy_weekly_ml_mlp_2026",
@@ -4834,11 +4858,11 @@
       "status": "demo_con_diario",
       "daily_mode": true,
       "first_session": "2026-10-09",
-      "last_session": "2026-12-17",
+      "last_session": "2026-12-18",
       "initial_capital": 100000.0,
-      "last_equity": 94064.42349731363,
-      "return_pct": -5.935577,
-      "day_return_pct": 4.649876,
+      "last_equity": 94675.92742582817,
+      "return_pct": -5.324073,
+      "day_return_pct": 0.650091,
       "currency": "USD",
       "equity_history": [
         {
@@ -5036,6 +5060,10 @@
         {
           "date": "2026-12-17",
           "nav": 94064.42349731363
+        },
+        {
+          "date": "2026-12-18",
+          "nav": 94675.92742582817
         }
       ],
       "note": "Campaña diaria prospectiva desde la señal del 09/10/2026. Fills simulados en la siguiente apertura, NAV al cierre y cierre semanal. No hereda el NAV de la campaña de liquidación diferida ni reconstruye compras pasadas. AVISO AUDITORÍA: 10 ventas semanales estimadas con cierre histórico (2026-11-13), sin cotización intradía observada al ejecutar. NAV histórico conservado; rentabilidad NO certificada como operativa prospectiva observada. Datos históricos corregidos para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
@@ -5069,10 +5097,10 @@
       "comparison_universe_id": null,
       "comparison_universe_symbols": null,
       "comparison_exclusion_reason": "Impacto de datos históricos corregidos pendiente de revisión individual",
-      "risk_observations": 49,
-      "annualized_volatility_pct": 35.844532,
+      "risk_observations": 50,
+      "annualized_volatility_pct": 35.510231,
       "max_drawdown_pct": -12.815429,
-      "sharpe_0rf": -0.721063
+      "sharpe_0rf": -0.618846
     },
     {
       "id": "weekly_legacy_weekly_ml_lstm_2026",
@@ -5150,11 +5178,11 @@
       "status": "demo_con_diario",
       "daily_mode": true,
       "first_session": "2026-10-09",
-      "last_session": "2026-12-17",
+      "last_session": "2026-12-18",
       "initial_capital": 100000.0,
-      "last_equity": 81598.62852843483,
-      "return_pct": -18.401371,
-      "day_return_pct": 2.862362,
+      "last_equity": 83434.57825099678,
+      "return_pct": -16.565422,
+      "day_return_pct": 2.249976,
       "currency": "USD",
       "equity_history": [
         {
@@ -5352,6 +5380,10 @@
         {
           "date": "2026-12-17",
           "nav": 81598.62852843483
+        },
+        {
+          "date": "2026-12-18",
+          "nav": 83434.57825099678
         }
       ],
       "note": "Campaña diaria prospectiva desde la señal del 09/10/2026. Fills simulados en la siguiente apertura, NAV al cierre y cierre semanal. No hereda el NAV de la campaña de liquidación diferida ni reconstruye compras pasadas. Datos históricos corregidos para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
@@ -5390,10 +5422,10 @@
       "comparison_universe_id": null,
       "comparison_universe_symbols": null,
       "comparison_exclusion_reason": "Impacto de datos históricos corregidos pendiente de revisión individual",
-      "risk_observations": 49,
-      "annualized_volatility_pct": 32.540317,
+      "risk_observations": 50,
+      "annualized_volatility_pct": 32.756398,
       "max_drawdown_pct": -23.223616,
-      "sharpe_0rf": -3.113069
+      "sharpe_0rf": -2.676168
     },
     {
       "id": "weekly_legacy_weekly_ml_arima_2026",
@@ -5471,11 +5503,11 @@
       "status": "demo_con_diario",
       "daily_mode": true,
       "first_session": "2026-10-09",
-      "last_session": "2026-12-17",
+      "last_session": "2026-12-18",
       "initial_capital": 100000.0,
-      "last_equity": 82650.46510498844,
-      "return_pct": -17.349535,
-      "day_return_pct": 1.708501,
+      "last_equity": 84487.01094887682,
+      "return_pct": -15.512989,
+      "day_return_pct": 2.222064,
       "currency": "USD",
       "equity_history": [
         {
@@ -5673,6 +5705,10 @@
         {
           "date": "2026-12-17",
           "nav": 82650.46510498844
+        },
+        {
+          "date": "2026-12-18",
+          "nav": 84487.01094887682
         }
       ],
       "note": "Campaña diaria prospectiva desde la señal del 09/10/2026. Fills simulados en la siguiente apertura, NAV al cierre y cierre semanal. No hereda el NAV de la campaña de liquidación diferida ni reconstruye compras pasadas. AVISO AUDITORÍA: 10 ventas semanales estimadas con cierre histórico (2026-11-13), sin cotización intradía observada al ejecutar. NAV histórico conservado; rentabilidad NO certificada como operativa prospectiva observada. Datos históricos corregidos para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
@@ -5706,10 +5742,10 @@
       "comparison_universe_id": null,
       "comparison_universe_symbols": null,
       "comparison_exclusion_reason": "Impacto de datos históricos corregidos pendiente de revisión individual",
-      "risk_observations": 49,
-      "annualized_volatility_pct": 33.193933,
+      "risk_observations": 50,
+      "annualized_volatility_pct": 33.370104,
       "max_drawdown_pct": -19.236844,
-      "sharpe_0rf": -2.845294
+      "sharpe_0rf": -2.430057
     },
     {
       "id": "weekly_legacy_weekly_ml_ensemble_2026",
