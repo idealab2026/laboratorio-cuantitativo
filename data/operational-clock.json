@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-18T17:29:12.714935Z",
+  "checked_at_utc": "2026-12-18T17:34:13.775739Z",
   "gs_lanes": {
     "GS-01": {
       "fills": 0,
@@ -35,9 +35,10 @@
   "quote_budget": {
     "hard_symbol_limit": 250,
     "missing_symbols": [
-      "MKTX"
+      "MKTX",
+      "RSG"
     ],
-    "observed_symbols": 44,
+    "observed_symbols": 43,
     "omitted_algorithm_lanes": {},
     "requested_symbols": 45
   },
@@ -484,14 +485,61 @@
   "watch_checks": [
     {
       "backoff_minutes": 0,
-      "checked_at_utc": "2026-12-18T17:29:12.714935Z",
-      "gap_seconds": 59.999934,
+      "checked_at_utc": "2026-12-18T17:30:44.650003Z",
+      "gap_seconds": 84.016145,
+      "missing": [
+        "CZR",
+        "MKTX"
+      ],
+      "observed": 43,
+      "requested": 45,
+      "started_at_utc": "2026-12-18T17:30:36.731080Z"
+    },
+    {
+      "backoff_minutes": 0,
+      "checked_at_utc": "2026-12-18T17:31:13.835812Z",
+      "gap_seconds": 33.269084,
       "missing": [
         "MKTX"
       ],
       "observed": 44,
       "requested": 45,
-      "started_at_utc": "2026-12-18T17:29:10.000154Z"
+      "started_at_utc": "2026-12-18T17:31:10.000164Z"
+    },
+    {
+      "backoff_minutes": 0,
+      "checked_at_utc": "2026-12-18T17:32:13.992610Z",
+      "gap_seconds": 59.999989,
+      "missing": [
+        "EXPD",
+        "MKTX"
+      ],
+      "observed": 43,
+      "requested": 45,
+      "started_at_utc": "2026-12-18T17:32:10.000153Z"
+    },
+    {
+      "backoff_minutes": 0,
+      "checked_at_utc": "2026-12-18T17:33:14.059982Z",
+      "gap_seconds": 59.999984,
+      "missing": [
+        "MKTX"
+      ],
+      "observed": 44,
+      "requested": 45,
+      "started_at_utc": "2026-12-18T17:33:10.000137Z"
+    },
+    {
+      "backoff_minutes": 0,
+      "checked_at_utc": "2026-12-18T17:34:13.775739Z",
+      "gap_seconds": 59.999995,
+      "missing": [
+        "MKTX",
+        "RSG"
+      ],
+      "observed": 43,
+      "requested": 45,
+      "started_at_utc": "2026-12-18T17:34:10.000132Z"
     }
   ]
 }
