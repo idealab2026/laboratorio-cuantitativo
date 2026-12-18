@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-18T17:34:13.775739Z",
+  "checked_at_utc": "2026-12-18T17:39:14.039302Z",
   "gs_lanes": {
     "GS-01": {
       "fills": 0,
@@ -35,10 +35,9 @@
   "quote_budget": {
     "hard_symbol_limit": 250,
     "missing_symbols": [
-      "MKTX",
-      "RSG"
+      "MKTX"
     ],
-    "observed_symbols": 43,
+    "observed_symbols": 44,
     "omitted_algorithm_lanes": {},
     "requested_symbols": 45
   },
@@ -485,61 +484,62 @@
   "watch_checks": [
     {
       "backoff_minutes": 0,
-      "checked_at_utc": "2026-12-18T17:30:44.650003Z",
-      "gap_seconds": 84.016145,
-      "missing": [
-        "CZR",
-        "MKTX"
-      ],
-      "observed": 43,
-      "requested": 45,
-      "started_at_utc": "2026-12-18T17:30:36.731080Z"
-    },
-    {
-      "backoff_minutes": 0,
-      "checked_at_utc": "2026-12-18T17:31:13.835812Z",
-      "gap_seconds": 33.269084,
+      "checked_at_utc": "2026-12-18T17:35:13.762718Z",
+      "gap_seconds": 59.999969,
       "missing": [
         "MKTX"
       ],
       "observed": 44,
       "requested": 45,
-      "started_at_utc": "2026-12-18T17:31:10.000164Z"
+      "started_at_utc": "2026-12-18T17:35:10.000101Z"
     },
     {
       "backoff_minutes": 0,
-      "checked_at_utc": "2026-12-18T17:32:13.992610Z",
-      "gap_seconds": 59.999989,
+      "checked_at_utc": "2026-12-18T17:36:13.800378Z",
+      "gap_seconds": 60.000031,
       "missing": [
-        "EXPD",
-        "MKTX"
-      ],
-      "observed": 43,
-      "requested": 45,
-      "started_at_utc": "2026-12-18T17:32:10.000153Z"
-    },
-    {
-      "backoff_minutes": 0,
-      "checked_at_utc": "2026-12-18T17:33:14.059982Z",
-      "gap_seconds": 59.999984,
-      "missing": [
-        "MKTX"
-      ],
-      "observed": 44,
-      "requested": 45,
-      "started_at_utc": "2026-12-18T17:33:10.000137Z"
-    },
-    {
-      "backoff_minutes": 0,
-      "checked_at_utc": "2026-12-18T17:34:13.775739Z",
-      "gap_seconds": 59.999995,
-      "missing": [
+        "AMP",
         "MKTX",
-        "RSG"
+        "YUM"
       ],
-      "observed": 43,
+      "observed": 42,
       "requested": 45,
-      "started_at_utc": "2026-12-18T17:34:10.000132Z"
+      "started_at_utc": "2026-12-18T17:36:10.000132Z"
+    },
+    {
+      "backoff_minutes": 0,
+      "checked_at_utc": "2026-12-18T17:37:13.934423Z",
+      "gap_seconds": 60.000025,
+      "missing": [
+        "AMP",
+        "MKTX",
+        "YUM"
+      ],
+      "observed": 42,
+      "requested": 45,
+      "started_at_utc": "2026-12-18T17:37:10.000157Z"
+    },
+    {
+      "backoff_minutes": 0,
+      "checked_at_utc": "2026-12-18T17:38:13.777791Z",
+      "gap_seconds": 59.999986,
+      "missing": [
+        "MKTX"
+      ],
+      "observed": 44,
+      "requested": 45,
+      "started_at_utc": "2026-12-18T17:38:10.000143Z"
+    },
+    {
+      "backoff_minutes": 0,
+      "checked_at_utc": "2026-12-18T17:39:14.039302Z",
+      "gap_seconds": 59.999991,
+      "missing": [
+        "MKTX"
+      ],
+      "observed": 44,
+      "requested": 45,
+      "started_at_utc": "2026-12-18T17:39:10.000134Z"
     }
   ]
 }
