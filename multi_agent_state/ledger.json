@@ -63,6 +63,133 @@
       ],
       "target_session": "2026-12-14",
       "targets": []
+    },
+    {
+      "benchmark_return_5": 0.03133468,
+      "debate": [
+        {
+          "bear_objection": false,
+          "bull_votes": 2,
+          "daily_volatility_5": 0.03479202,
+          "fundamental": "ABSTAIN_NO_PIT_DATA",
+          "momentum_5": 0.23955545,
+          "relative_5": 0.20822077,
+          "relative_strength": true,
+          "risk": true,
+          "score": 0.18567002,
+          "sentiment": "ABSTAIN_NO_PIT_NEWS",
+          "technical": true,
+          "ticker": "ORCL"
+        },
+        {
+          "bear_objection": false,
+          "bull_votes": 2,
+          "daily_volatility_5": 0.03332548,
+          "fundamental": "ABSTAIN_NO_PIT_DATA",
+          "momentum_5": 0.22842448,
+          "relative_5": 0.1970898,
+          "relative_strength": true,
+          "risk": true,
+          "score": 0.17638542,
+          "sentiment": "ABSTAIN_NO_PIT_NEWS",
+          "technical": true,
+          "ticker": "DDOG"
+        },
+        {
+          "bear_objection": false,
+          "bull_votes": 2,
+          "daily_volatility_5": 0.01462943,
+          "fundamental": "ABSTAIN_NO_PIT_DATA",
+          "momentum_5": 0.21130449,
+          "relative_5": 0.1799698,
+          "relative_strength": true,
+          "risk": true,
+          "score": 0.17032545,
+          "sentiment": "ABSTAIN_NO_PIT_NEWS",
+          "technical": true,
+          "ticker": "CEG"
+        },
+        {
+          "bear_objection": false,
+          "bull_votes": 2,
+          "daily_volatility_5": 0.02257396,
+          "fundamental": "ABSTAIN_NO_PIT_DATA",
+          "momentum_5": 0.20678731,
+          "relative_5": 0.17545263,
+          "relative_strength": true,
+          "risk": true,
+          "score": 0.16228773,
+          "sentiment": "ABSTAIN_NO_PIT_NEWS",
+          "technical": true,
+          "ticker": "NTAP"
+        },
+        {
+          "bear_objection": false,
+          "bull_votes": 2,
+          "daily_volatility_5": 0.02917564,
+          "fundamental": "ABSTAIN_NO_PIT_DATA",
+          "momentum_5": 0.1937862,
+          "relative_5": 0.16245152,
+          "relative_strength": true,
+          "risk": true,
+          "score": 0.14728589,
+          "sentiment": "ABSTAIN_NO_PIT_NEWS",
+          "technical": true,
+          "ticker": "GEV"
+        }
+      ],
+      "issued_at_utc": "2026-12-19T02:46:36.245995+00:00",
+      "llm": false,
+      "model": "deterministic-debate-v1",
+      "reason": "DEBATE_APPROVED",
+      "session": "2026-12-18",
+      "source_sha256": "5f3c88e68b7760e5559526315897b0020ca42cefd565504046bcdf6c54bf14e7",
+      "source_views": [
+        {
+          "available_at_utc": "2026-12-12T03:28:59+00:00",
+          "effective_sha256": "56ea31aaebc28a513dfe024099484a0aa8c2fb66daf77fe4be6350898765e92c",
+          "session": "2026-12-11",
+          "view_sha256": "41ad65d82574ec09e92ddeceb146f4e6583d11a616805e6117055c8d7ef69933"
+        },
+        {
+          "available_at_utc": "2026-12-14T23:01:42+00:00",
+          "effective_sha256": "f0106e006a0c56df4eafadf05a58d96b16eadb6034f403a3e846593d7fa8c04d",
+          "session": "2026-12-14",
+          "view_sha256": "45be06c825a0a72ddb492cf67ab267e29ee6d6e5e5d4ff57e9d369ffd7046cdd"
+        },
+        {
+          "available_at_utc": "2026-12-15T22:35:09+00:00",
+          "effective_sha256": "6f5a02298e8d732a0581a7d648c4c106ba1c91800acef4c7cb4eb84efb90e648",
+          "session": "2026-12-15",
+          "view_sha256": "34cb3f4490f0fac29c186eaa465bc5967f3d000095489aece029b2c3fe15c181"
+        },
+        {
+          "available_at_utc": "2026-12-16T23:03:59+00:00",
+          "effective_sha256": "e33017311084e3c60ed4338d488109455a08cdae1a5faa8100b1b2ec6bdc9ef6",
+          "session": "2026-12-16",
+          "view_sha256": "66bba67374524516dfe739442a360d55cd5563e1743bd19576e8b743c77d9be1"
+        },
+        {
+          "available_at_utc": "2026-12-18T02:45:37+00:00",
+          "effective_sha256": "f492234b468dcd0f34ad04bf7cfe244cbc5bdd981fdcad2d2b4d863b57777185",
+          "session": "2026-12-17",
+          "view_sha256": "012e3fa92e8122ce477541c43a2ca7fb98b646bb4d8ad890b7c7f0c519f3c7d4"
+        },
+        {
+          "available_at_utc": "2026-12-19T02:41:04+00:00",
+          "effective_sha256": "5f3c88e68b7760e5559526315897b0020ca42cefd565504046bcdf6c54bf14e7",
+          "session": "2026-12-18",
+          "view_sha256": "4e6a8d6361c543ae1448ce77c9c8491fb4aef36e865de639e9fbcf9071c22ae9"
+        }
+      ],
+      "target_session": "2026-12-21",
+      "targets": [
+        "ORCL",
+        "DDOG",
+        "CEG",
+        "NTAP",
+        "GEV"
+      ]
     }
   ],
   "events": [],
@@ -168,11 +295,29 @@
       "positions": 0,
       "recorded_at_utc": "2026-12-17T23:29:12.094622+00:00",
       "session": "2026-12-17"
+    },
+    {
+      "cash": 100000.0,
+      "nav": 100000.0,
+      "positions": 0,
+      "recorded_at_utc": "2026-12-19T02:46:36.245995+00:00",
+      "session": "2026-12-18"
     }
   ],
   "holdings": {},
-  "last_session": "2026-12-17",
-  "pending": null,
+  "last_session": "2026-12-18",
+  "pending": {
+    "decided_at": "2026-12-18",
+    "issued_at_utc": "2026-12-19T02:46:36.245995+00:00",
+    "target_session": "2026-12-21",
+    "targets": [
+      "ORCL",
+      "DDOG",
+      "CEG",
+      "NTAP",
+      "GEV"
+    ]
+  },
   "schema": "idealab_debate_alpha_paper_v1",
   "source_chain": [
     {
@@ -230,9 +375,13 @@
     {
       "session": "2026-12-17",
       "sha256": "3271f0f764ddae285e1f0ce00c3dab98d9c4490ed331dc71f719be0824588ac8"
+    },
+    {
+      "session": "2026-12-18",
+      "sha256": "5f3c88e68b7760e5559526315897b0020ca42cefd565504046bcdf6c54bf14e7"
     }
   ],
-  "state_sha256": "8927efcbdc3268d72667daf6cc07cd951e3730838724bf8c3a50a0a01d8a27ee",
+  "state_sha256": "f021eb90f9edc6801c1c6162b70295739c598e6e50c778cf3465128a69dde801",
   "status": "prospective_paper",
   "version": "deterministic-debate-v1"
 }
