@@ -1,0 +1,272 @@
+{
+  "schema_version": 1,
+  "status": "machine_first_pass",
+  "reviewed_at_utc": "2026-12-19T08:34:06.068595+00:00",
+  "source_identity": "Buy The Dip YouTube channel",
+  "transport": {
+    "kind": "official_podcast_mirror",
+    "provider": "iVoox",
+    "guid": "https://www.ivoox.com/73235899",
+    "published_date": "2021-07-25",
+    "youtube_video_id": "VrQNP7pskQI",
+    "match_score": 0.871622,
+    "audio_bytes_processed_transiently": 21376985
+  },
+  "models": {
+    "asr": {
+      "language": "es",
+      "language_probability": 1.0,
+      "duration_seconds": 2672.1175625,
+      "word_count": 6718,
+      "segment_count": 611,
+      "model": "small"
+    },
+    "semantic": {
+      "repo": "Qwen/Qwen3-4B-GGUF",
+      "file": "Qwen3-4B-Q4_K_M.gguf"
+    }
+  },
+  "metadata": {
+    "video_id": "VrQNP7pskQI",
+    "youtube_url": "https://www.youtube.com/watch?v=VrQNP7pskQI",
+    "title": "BUY THE DIP PODCAST EPISODIO 57: BURBUJAS EN BOLSA",
+    "category": "macro_market",
+    "guest_likely": false,
+    "podcast_guid": "https://www.ivoox.com/73235899",
+    "published_date": "2021-07-25",
+    "source": "official_podcast_mirror",
+    "match_score": 0.871622
+  },
+  "analysis": {
+    "episode_summary": "El episodio analiza la formación y el impacto de burbujas en bolsa, basándose en el ciclo macro impulsado por el crédito. Las burbujas se generan cuando el gasto supera la producción, causando inflación y recesiones. Se explican patrones de deuda y gasto que indican sobrevaloración, y se recomienda invertir en la parte baja del ciclo, siguiendo la estrategia de George Soros. El ejemplo histórico de la burbuja de tulipanes en Holanda muestra cómo la especulación desmesurada y la euforia especulativa llevan a una crisis financiera. Además, se comparan burbujas actuales con historias pasadas, destacando riesgos elevados en sectores tecnológicos, aunque no se confirman burbujas inminentes. La estrategia de entrada y salida se basa en la detección de señales de sobrevaloración y la gestión del riesgo en el mercado.",
+    "process": {
+      "idea_generation": [],
+      "quality": [],
+      "balance_sheet": [],
+      "valuation": [],
+      "cycle_macro": [],
+      "entry": [],
+      "sizing": [],
+      "add_hold": [],
+      "exit": [],
+      "risk": [],
+      "technical": [],
+      "management": [],
+      "mistakes": []
+    },
+    "candidate_rules": [
+      {
+        "rule": "paráfrasis compacta",
+        "scope": "hosts",
+        "confidence": 0.0,
+        "evidence_timestamps": [],
+        "automation_proxy": "variable/cálculo posible o null",
+        "cross_video_confirmation_required": true
+      }
+    ],
+    "contradictions_or_uncertainties": [],
+    "named_examples": [],
+    "automation_readiness": "low"
+  },
+  "chunk_evidence": [
+    {
+      "evidence": [
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "El ciclo macro se impulsa por el gasto, que se alimenta mediante el crédito, lo que genera burbujas cuando el gasto supera la producción, llevando a inflación y, posteriormente, a recesiones cuando el crédito se reduce.",
+          "timestamp": "00:03:06",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Las burbujas se forman cuando los activos se compran por encima de su valor intrínseco debido a la especulación, y se pueden identificar mediante patrones de gasto y deuda que indican un exceso de crédito.",
+          "timestamp": "00:02:13",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Las burbujas de Crevito son más detectables y se caracterizan por un aumento de deuda que no se puede pagar, lo que lleva a crisis cuando el gasto excede los ingresos, reduciendo la capacidad de inversión y generando recesiones.",
+          "timestamp": "00:06:16",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Para invertir en burbujas, se recomienda comprar en la parte baja del ciclo, aprovechando la sobrevaloración de activos, y esperar a que el ciclo se estabilice antes de vender, siguiendo la estrategia de George Soros.",
+          "timestamp": "00:07:04",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "exit",
+          "paraphrase": "La salida de una burbuja ocurre cuando el gasto se reduce y la deuda se paga, lo que genera una deflación y una recesión, obligando al gobierno a bajar las tasas de interés para reanudar el ciclo de inversión.",
+          "timestamp": "00:05:50",
+          "scope": "hosts",
+          "confidence": 0.5,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [
+        {
+          "name": "Burbuja de tulipanes",
+          "description": "En Holanda, en la década de 1630-1640, los tulipanes se compraron por encima de su valor real debido a la especulación y el juego, lo que llevó a una burbuja que se desinfló cuando la demanda se redujo."
+        }
+      ],
+      "chunk_summary": "El análisis de burbujas en inversiones se basa en el ciclo macro impulsado por el crédito, donde las burbujas se forman cuando el gasto supera la producción, generando inflación y recesiones. Las burbujas se detectan mediante patrones de deuda y gasto, y se recomienda invertir en la parte baja del ciclo, siguiendo la estrategia de George Soros. Ejemplo histórico: la burbuja de tulipanes en Holanda, donde la especulación y el juego llevaron a una sobrevaloración que se desinfló cuando la demanda se redujo.",
+      "chunk": 1
+    },
+    {
+      "evidence": [
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "La burbuja de tulipanes en Holanda en 1637 fue un ejemplo de especulación desmesurada, donde se vendían tulipanes por precios absurdos, como 99 bulbos por 90.000 florines, lo que llevó a una crisis financiera.",
+          "timestamp": "00:11:33",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "La burbuja de tulipanes fue iniciada por la especulación y la euforia de comprar activos sin valor real, lo que llevó a una subida de precios exagerada y posterior colapso.",
+          "timestamp": "00:11:37",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "exit",
+          "parrafe": "La burbuja de tulipanes terminó con una caída brusca de precios, dejando a muchos inversores en la ruina, como se menciona que 'llevando un montón de gente pues a la ruin absoluta'.",
+          "timestamp": "00:12:01",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "La especulación en tulipanes fue un ejemplo de riesgo extremo, donde la falta de valor intrínseco de los activos llevó a una burbuja que finalmente estalló, causando pérdidas masivas.",
+          "timestamp": "00:12:13",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "technical",
+          "paraphrase": "El gráfico de precios de tulipanes en 1636-1637 muestra una subida exagerada, multiplicándose los precios por encima de 200, lo que refleja la euforia especulativa y el colapso posterior.",
+          "timestamp": "00:14:01",
+          "scope": "hosts",
+          "confidence": 0.5,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "mistake",
+          "paraphrase": "La burbuja de tulipanes fue un error de juicio colectivo, donde la gente compró activos sin valor real, creyendo que eran invencibles, lo que llevó a una crisis financiera.",
+          "timestamp": "00:12:21",
+          "scope": "hosts",
+          "confidence": 0.4,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "La valoración de los tulipanes en Holanda fue completamente desequilibrada, con precios que no tenían relación con su valor real, lo que llevó a una burbuja financiera.",
+          "timestamp": "00:11:41",
+          "scope": "hosts",
+          "confidence": 0.3,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "sizing",
+          "paraphrase": "La burbuja de tulipanes fue un ejemplo de escala desmesurada, donde se vendían tulipanes por precios absurdos, como 99 bulbos por 90.000 florines, lo que reflejó una especulación extrema.",
+          "timestamp": "00:11:45",
+          "scope": "hosts",
+          "confidence": 0.2,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "management",
+          "paraphrase": "La gestión de la burbuja de tulipanes fue un error, donde la falta de regulación y la euforia especulativa llevaron a una crisis financiera, con muchos inversores en la ruina.",
+          "timestamp": "00:12:17",
+          "scope": "hosts",
+          "confidence": 0.1,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "quality",
+          "paraphrase": "La calidad de la burbuja de tulipanes fue cuestionada, ya que los tulipanes no tenían valor intrínseco, lo que llevó a una subida exagerada de precios y posterior colapso.",
+          "timestamp": "00:12:25",
+          "scope": "hosts",
+          "confidence": 0.0,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento describe la burbuja de tulipanes en Holanda en 1637, donde se vendían tulipanes por precios absurdos, lo que llevó a una crisis financiera. Este ejemplo ilustra cómo la especulación desmesurada y la euforia especulativa pueden llevar a una burbuja financiera que finalmente estalla, causando pérdidas masivas. La burbuja fue un ejemplo de cómo la falta de valor intrínseco de los activos y la especulación extrema pueden llevar a una crisis financiera, con muchos inversores en la ruina. Además, se menciona que esta burbuja fue un error de juicio colectivo, donde la gente compró activos sin valor real, creyendo que eran invencibles, lo que llevó a una crisis financiera.",
+      "chunk": 2
+    },
+    {
+      "evidence": [
+        {
+          "stage": "valuation",
+          "paraphrase": "El análisis de Dalio muestra que los precios actuales están en un 80% sobre las medidas tradicionales, similar a burbujas históricas como la de 2000 y la crisis de 2008, pero con un nivel de riesgo elevado.",
+          "timestamp": "00:31:49",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "La alta concentración de nuevos compradores y el optimismo del mercado sugieren un riesgo elevado, similar a la crisis de 2000 y la burbuja de Internet, donde el exceso de confianza llevó a caídas abruptas.",
+          "timestamp": "00:33:21",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "La comparación con burbujas históricas (como la de 2000 y la crisis de 2008) muestra que los niveles actuales de precios y apalancamiento están en un rango de riesgo, pero no necesariamente indican una burbuja inminente.",
+          "timestamp": "00:31:57",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis de Dalio identifica que los precios actuales están en un 80% sobre las medidas tradicionales, similar a burbujas históricas, lo que sugiere un nivel de riesgo elevado. Sin embargo, no se confirma una burbuja inminente, ya que los niveles actuales no alcanzan los 85% que se consideran peligrosos. El optimismo del mercado y la entrada de nuevos compradores aumentan el riesgo, pero no se confirma una situación de burbuja como en 2000 o 2008.",
+      "chunk": 3
+    },
+    {
+      "evidence": [
+        {
+          "stage": "risk",
+          "paraphrase": "El análisis indica que el mercado tecnológico está en una fase de alta volatilidad y especulación, con sectores como criptomonedas mostrando burbujas extremas debido a la liquidez y la dinámica económica.",
+          "timestamp": "00:40:40",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        },
+        {
+          "stage": "technical",
+          "paraphrase": "Se menciona que ciertas empresas tecnológicas, como NIO, están valoradas en múltiplos elevados que no tienen sentido en términos de escalabilidad, lo que sugiere una posible sobrevaloración.",
+          "timestamp": "00:38:35",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Se señala que aunque el mercado tecnológico no está en una burbuja, existen sectores con precios elevados que no están justificados por sus fundamentos, lo que podría llevar a una corrección.",
+          "timestamp": "00:38:51",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento analiza la volatilidad del mercado tecnológico, destacando burs como en criptomonedas y la posibilidad de sobrevaloración en ciertos sectores. Se menciona que aunque no hay una burbuja general, existen riesgos de corrección debido a la especulación y la dinámica económica.",
+      "chunk": 4
+    }
+  ],
+  "copyright_note": "No audio or verbatim transcript is persisted; only derived paraphrases."
+}
