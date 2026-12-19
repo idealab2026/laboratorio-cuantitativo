@@ -1,7 +1,7 @@
 {
-  "age_seconds": 525,
+  "age_seconds": 11532,
   "captured_at_utc": "2026-12-18T22:52:39+00:00",
-  "checked_at_utc": "2026-12-18T23:01:24.895566+00:00",
+  "checked_at_utc": "2026-12-19T02:04:51.602798+00:00",
   "consumers": {
     "buy_the_dip_strategy": {
       "ledger_status": "observed",
@@ -48,7 +48,7 @@
         "turtle_20_10_long": "2026-12-18",
         "turtle_55_20_long": "2026-12-17"
       },
-      "workflow_outcome": "success"
+      "workflow_outcome": "failure"
     },
     "timesfm_daily": {
       "ledger_status": "observed",
@@ -214,11 +214,11 @@
   "revision_hashes": [
     "b3b82e9de343847a1b405f6403bbc16e809c291eacbf1ac0d0d918321d2869c3"
   ],
-  "run_id": "50402617496",
+  "run_id": "50428612547",
   "schema": "midas.xnys_source_health.v1",
   "sha256": "afc2edca2984d88d46ac3dcd82961792f2e436f90d1da0a522bf9293fb8fdc94",
   "status": "snapshot_verified",
-  "trigger_event": "workflow_dispatch",
+  "trigger_event": "schedule",
   "unavailable_symbols": [
     "AES",
     "TECH"
