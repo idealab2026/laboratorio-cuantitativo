@@ -48,7 +48,8 @@
     "2026-12-14": 102901.97310771424,
     "2026-12-15": 100969.13504814662,
     "2026-12-16": 100934.62112602836,
-    "2026-12-17": 101122.62426274066
+    "2026-12-17": 101122.62426274066,
+    "2026-12-18": 102746.60082099882
   },
   "equity_provenance": {
     "2026-10-29": {
@@ -179,6 +180,15 @@
         "snapshot_sha256": "1c513cb16010aaa4bb922381e7b985d502f8a252bd4596294d5f2a4268739e20"
       },
       "recorded_at_utc": "2026-12-18T00:31:42+00:00"
+    },
+    "2026-12-18": {
+      "kind": "observed_forward_close",
+      "quote_identity": {
+        "session": "2026-12-18",
+        "snapshot_sha256": "afc2edca2984d88d46ac3dcd82961792f2e436f90d1da0a522bf9293fb8fdc94",
+        "effective_sha256": "5f3c88e68b7760e5559526315897b0020ca42cefd565504046bcdf6c54bf14e7"
+      },
+      "recorded_at_utc": "2026-12-19T04:12:36+00:00"
     }
   },
   "execution": {
@@ -347,7 +357,7 @@
     "2026-12-15"
   ],
   "initial_capital": 100000.0,
-  "last_session": "2026-12-17",
+  "last_session": "2026-12-18",
   "model": "next_open_raw_ohlc_v1",
   "outage_control": {
     "first_trading_session": "2026-12-17",
