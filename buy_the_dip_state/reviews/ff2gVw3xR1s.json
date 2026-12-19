@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "status": "machine_first_pass",
+  "reviewed_at_utc": "2026-12-19T18:44:02.246863+00:00",
+  "source_identity": "Buy The Dip YouTube channel",
+  "transport": {
+    "kind": "official_podcast_mirror",
+    "provider": "iVoox",
+    "guid": "https://www.ivoox.com/139115367",
+    "published_date": "2025-02-02",
+    "youtube_video_id": "ff2gVw3xR1s",
+    "match_score": 1.0,
+    "audio_bytes_processed_transiently": 10558319
+  },
+  "models": {
+    "asr": {
+      "language": "es",
+      "language_probability": 1.0,
+      "duration_seconds": 1319.73225,
+      "word_count": 3787,
+      "segment_count": 226,
+      "model": "small"
+    },
+    "semantic": {
+      "repo": "Qwen/Qwen3-4B-GGUF",
+      "file": "Qwen3-4B-Q4_K_M.gguf"
+    }
+  },
+  "metadata": {
+    "video_id": "ff2gVw3xR1s",
+    "youtube_url": "https://www.youtube.com/watch?v=ff2gVw3xR1s",
+    "title": "⚠️ CRASH 2025: Europa colapsa, ORO en MÁXIMOS y la FED atrapada.",
+    "category": "macro_market",
+    "guest_likely": false,
+    "podcast_guid": "https://www.ivoox.com/139115367",
+    "published_date": "2025-02-02",
+    "source": "official_podcast_mirror",
+    "match_score": 1.0
+  },
+  "analysis": {
+    "episode_summary": "El episodio analiza la volatilidad extrema del mercado, la valoración inestable de activos como el Stand Up Purs, y los riesgos macroeconómicos en Estados Unidos y Europa, destacando la inflación persistente y la incertidumbre en la política monetaria. Se discute el impacto de los aranceles en el mercado energético y su efecto en la valoración de las empresas mineras, así como la caída del precio del petróleo y su impacto en las empresas mineras. Se menciona la caída del precio del oro y su impacto en la valoración de las empresas mineras, y se sugiere la entrada en una cartera de platino físico y la salida de inversiones en ese sector debido a su rendimiento en el mercado y el riesgo asociado. El análisis se centra en la incertidumbre y los riesgos elevados en el mercado, especialmente en Europa, donde la economía muestra signos de deterioro, y en la posibilidad de ajustes futuros en la política monetaria de la Fed.",
+    "process": {
+      "idea_generation": [],
+      "quality": [],
+      "balance_sheet": [],
+      "valuation": [],
+      "cycle_macro": [],
+      "entry": [],
+      "sizing": [],
+      "add_hold": [],
+      "exit": [],
+      "risk": [],
+      "technical": [],
+      "management": [],
+      "mistakes": []
+    },
+    "candidate_rules": [
+      {
+        "rule": "paráfrasis compacta",
+        "scope": "hosts",
+        "confidence": 0.0,
+        "evidence_timestamps": [],
+        "automation_proxy": "variable/cálculo posible o null",
+        "cross_video_confirmation_required": true
+      }
+    ],
+    "contradictions_or_uncertainties": [],
+    "named_examples": [],
+    "automation_readiness": "low"
+  },
+  "chunk_evidence": [
+    {
+      "evidence": [
+        {
+          "stage": "valuation",
+          "paraphrase": "El informe menciona que la volatilidad del mercado ha sido extrema, con correcciones y subidas significativas en el índice Stand Up Purs, lo que refleja una valoración inestable.",
+          "timestamp": "00:00:40",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Se señala que la volatilidad extrema y la inflación persistente indican un mercado con riesgos elevados, especialmente en Europa, donde la economía muestra signos de deterioro.",
+          "timestamp": "00:00:57",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "El informe destaca la situación económica en Estados Unidos y Europa, con la Fed manteniendo tipos de interés y una inflación persistente, lo que sugiere un ciclo macro con incertidumbre y posibles ajustes futuros.",
+          "timestamp": "00:03:27",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El informe analiza la volatilidad extrema del mercado, la valoración inestable de activos como el Stand Up Purs, y los riesgos macroeconómicos en Estados Unidos y Europa, destacando la inflación persistente y la incertidumbre en la política monetaria.",
+      "chunk": 1
+    },
+    {
+      "evidence": [
+        {
+          "stage": "risk",
+          "paraphrase": "El riesgo de la caída del precio del petróleo y su impacto en las empresas mineras.",
+          "timestamp": "00:18:35",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "La caída del precio del petróleo afecta la valoración de las empresas mineras.",
+          "timestamp": "00:18:35",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "El análisis de los aranceles y su impacto en el mercado energético.",
+          "timestamp": "00:10:35",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "La volatilidad del mercado energético debido a los aranceles y su efecto en la demanda.",
+          "timestamp": "00:13:36",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "technical",
+          "paraphrase": "La caída del precio del oro y su impacto en la valoración de las empresas mineras.",
+          "timestamp": "00:20:34",
+          "scope": "hosts",
+          "confidence": 0.0
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis del fragmento aborda el impacto de los aranceles en el mercado energético y su efecto en la valoración de las empresas mineras. Se discute la volatilidad del mercado energético debido a los aranceles y su efecto en la demanda, así como la caída del precio del petróleo y su impacto en las empresas mineras. Se menciona la caída del precio del oro y su impacto en la valoración de las empresas mineras, y se analiza la relación entre los aranceles, los costos, la demanda y la valoración de las empresas en el corto y largo plazo.",
+      "chunk": 2
+    },
+    {
+      "evidence": [
+        {
+          "stage": "valuation",
+          "paraphrase": "El analista menciona que el precio del oro y el platino afectan la valoración de empresas mineras.",
+          "timestamp": "00:20:46",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Se sugiere la entrada en una cartera de platino físico debido a su rendimiento en el mercado.",
+          "timestamp": "00:21:29",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "exit",
+          "paraphrase": "Se advierte que las mineras de platino son muy malas, sugiriendo la salida de inversiones en ese sector.",
+          "timestamp": "00:21:34",
+          "scope": "hosts",
+          "confidence": 0.0
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El analista discute la valoración de empresas mineras basada en el precio del oro y el platino, sugiere la entrada en una cartera de platino físico y advierte sobre el riesgo de invertir en mineras de platino.",
+      "chunk": 3
+    }
+  ],
+  "copyright_note": "No audio or verbatim transcript is persisted; only derived paraphrases."
+}
