@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-19T02:42:38.003266+00:00",
+  "generated_at_utc": "2026-12-19T02:44:29.608160+00:00",
   "principle": "Comparar rentabilidad acumulada y riesgo observado; no ordenar carteras con distintas fechas de inicio o supuestos de ejecución.",
   "counts": {
     "paper_with_diary": 18,
@@ -679,11 +679,11 @@
       "status": "demo_con_diario",
       "classic_sp500_cohort": true,
       "first_session": "2026-10-12",
-      "last_session": "2026-12-17",
+      "last_session": "2026-12-18",
       "initial_capital": 100000.0,
-      "last_equity": 99370.65108621097,
-      "return_pct": -0.629349,
-      "day_return_pct": null,
+      "last_equity": 100370.14121557047,
+      "return_pct": 0.370141,
+      "day_return_pct": 1.00582,
       "currency": "USD",
       "equity_history": [
         {
@@ -873,13 +873,17 @@
         {
           "date": "2026-12-17",
           "nav": 99370.65108621097
+        },
+        {
+          "date": "2026-12-18",
+          "nav": 100370.14121557047
         }
       ],
-      "note": "Nueva campaña S&P500 503 símbolos; las carteras originales de 8 títulos se conservan históricas y no transfieren NAV ni operaciones. Derecho de cobro pendiente, separado del efectivo disponible. Para KVUE se usa una referencia temporal OCC, no el importe final de liquidación. Los derechos de canje en efectivo usan importes contractuales documentados; el cobro sigue sin verificar. Valoración conservada exclusivamente hasta 2026-12-17; operaciones sin actualizar. Datos históricos corregidos para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
+      "note": "Nueva campaña S&P500 503 símbolos; las carteras originales de 8 títulos se conservan históricas y no transfieren NAV ni operaciones. Derecho de cobro pendiente, separado del efectivo disponible. Para KVUE se usa una referencia temporal OCC, no el importe final de liquidación. Los derechos de canje en efectivo usan importes contractuales documentados; el cobro sigue sin verificar. Datos históricos corregidos para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
       "evaluated_universe_symbols": 485,
       "eligible_universe_symbols": 503,
       "activity_state": "active",
-      "activity_label": "VALORACIÓN PAUSADA · falta cotización; 487 posiciones abiertas · Inactividad sin operaciones: 2026-11-02, 2026-11-03 · Primera apertura posible (condicionada): 2026-12-07 · CANJE CON VALORACIÓN PROVISIONAL; cobro separado del efectivo",
+      "activity_label": "487 posiciones abiertas · Inactividad sin operaciones: 2026-11-02, 2026-11-03 · Primera apertura posible (condicionada): 2026-12-07 · CANJE CON VALORACIÓN PROVISIONAL; cobro separado del efectivo",
       "activity_tickers": [
         "A",
         "AAPL",
@@ -937,9 +941,10 @@
         "2026-12-14",
         "2026-12-15",
         "2026-12-16",
-        "2026-12-17"
+        "2026-12-17",
+        "2026-12-18"
       ],
-      "data_quality_status": "held_quote_unavailable",
+      "data_quality_status": "provisional_corporate_receivable",
       "source_quarantine_sessions": [
         "2026-12-02",
         "2026-12-03",
@@ -949,10 +954,10 @@
       "comparison_universe_id": null,
       "comparison_universe_symbols": null,
       "comparison_exclusion_reason": "Impacto de datos históricos corregidos pendiente de revisión individual",
-      "risk_observations": 47,
-      "annualized_volatility_pct": 16.625231,
+      "risk_observations": 48,
+      "annualized_volatility_pct": 16.610369,
       "max_drawdown_pct": -7.193247,
-      "sharpe_0rf": -0.126573
+      "sharpe_0rf": 0.20068
     },
     {
       "id": "classic_sp500_ema_rsi_fixed",
@@ -1509,11 +1514,11 @@
       "status": "demo_con_diario",
       "classic_sp500_cohort": true,
       "first_session": "2026-10-12",
-      "last_session": "2026-12-17",
+      "last_session": "2026-12-18",
       "initial_capital": 100000.0,
-      "last_equity": 96591.68370529705,
-      "return_pct": -3.408316,
-      "day_return_pct": null,
+      "last_equity": 96725.15029451152,
+      "return_pct": -3.27485,
+      "day_return_pct": 0.138176,
       "currency": "USD",
       "equity_history": [
         {
@@ -1703,13 +1708,17 @@
         {
           "date": "2026-12-17",
           "nav": 96591.68370529705
+        },
+        {
+          "date": "2026-12-18",
+          "nav": 96725.15029451152
         }
       ],
-      "note": "Nueva campaña S&P500 503 símbolos; las carteras originales de 8 títulos se conservan históricas y no transfieren NAV ni operaciones. Reconciliación registrada con retraso sobre órdenes previamente fijadas y OHLC común exacto; no acredita una ejecución puntual. Valoración conservada exclusivamente hasta 2026-12-17; operaciones sin actualizar. Datos históricos corregidos para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
+      "note": "Nueva campaña S&P500 503 símbolos; las carteras originales de 8 títulos se conservan históricas y no transfieren NAV ni operaciones. Reconciliación registrada con retraso sobre órdenes previamente fijadas y OHLC común exacto; no acredita una ejecución puntual. Datos históricos corregidos para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
       "evaluated_universe_symbols": 485,
       "eligible_universe_symbols": 503,
       "activity_state": "active",
-      "activity_label": "VALORACIÓN PAUSADA · falta cotización; 6 posiciones abiertas · Inactividad sin operaciones: 2026-11-12, 2026-11-13, 2026-11-16, 2026-11-17, 2026-11-19, 2026-11-20, 2026-11-27 · Primera apertura posible (condicionada): 2026-11-30 · Cálculo tardío: 2026-11-02, 2026-11-04",
+      "activity_label": "6 posiciones abiertas · Inactividad sin operaciones: 2026-11-12, 2026-11-13, 2026-11-16, 2026-11-17, 2026-11-19, 2026-11-20, 2026-11-27 · Primera apertura posible (condicionada): 2026-11-30 · Cálculo tardío: 2026-11-02, 2026-11-04, 2026-12-18",
       "activity_tickers": [
         "BR",
         "BSX",
@@ -1735,9 +1744,9 @@
       },
       "late_calculation_sessions": [
         "2026-11-02",
-        "2026-11-04"
+        "2026-11-04",
+        "2026-12-18"
       ],
-      "data_quality_status": "held_quote_unavailable",
       "source_quarantine_sessions": [
         "2026-12-02",
         "2026-12-03",
@@ -1747,10 +1756,10 @@
       "comparison_universe_id": null,
       "comparison_universe_symbols": null,
       "comparison_exclusion_reason": "Impacto de datos históricos corregidos pendiente de revisión individual",
-      "risk_observations": 47,
-      "annualized_volatility_pct": 18.834913,
+      "risk_observations": 48,
+      "annualized_volatility_pct": 18.635206,
       "max_drawdown_pct": -10.321648,
-      "sharpe_0rf": -0.916473
+      "sharpe_0rf": -0.86683
     },
     {
       "id": "classic_sp500_rsi_reversion_14",
@@ -2000,11 +2009,11 @@
       "status": "demo_con_diario",
       "classic_sp500_cohort": true,
       "first_session": "2026-10-12",
-      "last_session": "2026-12-17",
+      "last_session": "2026-12-18",
       "initial_capital": 100000.0,
-      "last_equity": 98119.96742788401,
-      "return_pct": -1.880033,
-      "day_return_pct": null,
+      "last_equity": 99008.7456762959,
+      "return_pct": -0.991254,
+      "day_return_pct": 0.905808,
       "currency": "USD",
       "equity_history": [
         {
@@ -2194,13 +2203,17 @@
         {
           "date": "2026-12-17",
           "nav": 98119.96742788401
+        },
+        {
+          "date": "2026-12-18",
+          "nav": 99008.7456762959
         }
       ],
-      "note": "Nueva campaña S&P500 503 símbolos; las carteras originales de 8 títulos se conservan históricas y no transfieren NAV ni operaciones. Valoración conservada exclusivamente hasta 2026-12-17; operaciones sin actualizar. Datos históricos corregidos para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
+      "note": "Nueva campaña S&P500 503 símbolos; las carteras originales de 8 títulos se conservan históricas y no transfieren NAV ni operaciones. Reconciliación registrada con retraso sobre órdenes previamente fijadas y OHLC común exacto; no acredita una ejecución puntual. Datos históricos corregidos para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
       "evaluated_universe_symbols": 485,
       "eligible_universe_symbols": 503,
       "activity_state": "active",
-      "activity_label": "VALORACIÓN PAUSADA · falta cotización; 6 posiciones abiertas · Inactividad sin operaciones: 2026-11-03, 2026-11-04, 2026-11-27 · Primera apertura posible (condicionada): 2026-11-30",
+      "activity_label": "6 posiciones abiertas · Inactividad sin operaciones: 2026-11-03, 2026-11-04, 2026-11-27 · Primera apertura posible (condicionada): 2026-11-30 · Cálculo tardío: 2026-12-18",
       "activity_tickers": [
         "AMT",
         "CAH",
@@ -2220,7 +2233,9 @@
         "first_trading_session": "2026-11-30",
         "registered_at_utc": "2026-11-29T09:43:16+00:00"
       },
-      "data_quality_status": "held_quote_unavailable",
+      "late_calculation_sessions": [
+        "2026-12-18"
+      ],
       "source_quarantine_sessions": [
         "2026-12-02",
         "2026-12-03",
@@ -2230,10 +2245,10 @@
       "comparison_universe_id": null,
       "comparison_universe_symbols": null,
       "comparison_exclusion_reason": "Impacto de datos históricos corregidos pendiente de revisión individual",
-      "risk_observations": 47,
-      "annualized_volatility_pct": 18.010451,
+      "risk_observations": 48,
+      "annualized_volatility_pct": 17.946311,
       "max_drawdown_pct": -8.447078,
-      "sharpe_0rf": -0.489266
+      "sharpe_0rf": -0.209945
     },
     {
       "id": "classic_sp500_turtle_20_10_long",
@@ -2488,11 +2503,11 @@
       "status": "demo_con_diario",
       "classic_sp500_cohort": true,
       "first_session": "2026-10-12",
-      "last_session": "2026-12-17",
+      "last_session": "2026-12-18",
       "initial_capital": 100000.0,
-      "last_equity": 89363.88561354604,
-      "return_pct": -10.636114,
-      "day_return_pct": null,
+      "last_equity": 89575.85336785867,
+      "return_pct": -10.424147,
+      "day_return_pct": 0.237196,
       "currency": "USD",
       "equity_history": [
         {
@@ -2682,13 +2697,17 @@
         {
           "date": "2026-12-17",
           "nav": 89363.88561354604
+        },
+        {
+          "date": "2026-12-18",
+          "nav": 89575.85336785867
         }
       ],
-      "note": "Nueva campaña S&P500 503 símbolos; las carteras originales de 8 títulos se conservan históricas y no transfieren NAV ni operaciones. Valoración conservada exclusivamente hasta 2026-12-17; operaciones sin actualizar. Datos históricos corregidos para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
+      "note": "Nueva campaña S&P500 503 símbolos; las carteras originales de 8 títulos se conservan históricas y no transfieren NAV ni operaciones. Reconciliación registrada con retraso sobre órdenes previamente fijadas y OHLC común exacto; no acredita una ejecución puntual. Datos históricos corregidos para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
       "evaluated_universe_symbols": 485,
       "eligible_universe_symbols": 503,
       "activity_state": "active",
-      "activity_label": "VALORACIÓN PAUSADA · falta cotización; 6 posiciones abiertas",
+      "activity_label": "6 posiciones abiertas · Cálculo tardío: 2026-12-18",
       "activity_tickers": [
         "ABBV",
         "HCA",
@@ -2699,7 +2718,9 @@
       ],
       "open_positions_count": 6,
       "pending_orders_count": 0,
-      "data_quality_status": "held_quote_unavailable",
+      "late_calculation_sessions": [
+        "2026-12-18"
+      ],
       "source_quarantine_sessions": [
         "2026-12-02",
         "2026-12-03",
@@ -2709,10 +2730,10 @@
       "comparison_universe_id": null,
       "comparison_universe_symbols": null,
       "comparison_exclusion_reason": "Impacto de datos históricos corregidos pendiente de revisión individual",
-      "risk_observations": 47,
-      "annualized_volatility_pct": 20.010435,
+      "risk_observations": 48,
+      "annualized_volatility_pct": 19.822087,
       "max_drawdown_pct": -12.038871,
-      "sharpe_0rf": -2.976548
+      "sharpe_0rf": -2.876739
     },
     {
       "id": "classic_sp500_benchmark_spy",
