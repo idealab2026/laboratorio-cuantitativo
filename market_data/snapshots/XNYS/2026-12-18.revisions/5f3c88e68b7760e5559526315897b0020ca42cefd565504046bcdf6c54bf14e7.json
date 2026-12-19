@@ -1,0 +1,61 @@
+{
+  "bars": {
+    "EPAM": {
+      "close": 153.6199951171875,
+      "date": "2026-12-18",
+      "dividend": 0.0,
+      "high": 154.72000122070312,
+      "low": 150.13999938964844,
+      "open": 150.13999938964844,
+      "provider_symbol": "EPAM",
+      "split": 0.0,
+      "volume": 1815100.0
+    },
+    "IEX": {
+      "close": 231.0399932861328,
+      "date": "2026-12-18",
+      "dividend": 0.0,
+      "high": 232.4499969482422,
+      "low": 227.02999877929688,
+      "open": 227.33999633789062,
+      "provider_symbol": "IEX",
+      "split": 0.0,
+      "volume": 1034500.0
+    },
+    "MKTX": {
+      "close": 167.1199951171875,
+      "date": "2026-12-18",
+      "dividend": 0.0,
+      "high": 167.1199951171875,
+      "low": 167.1199951171875,
+      "open": 167.1199951171875,
+      "provider_symbol": "MKTX",
+      "split": 0.0,
+      "volume": 0.0
+    },
+    "PAYC": {
+      "close": 243.0,
+      "date": "2026-12-18",
+      "dividend": 0.0,
+      "high": 246.5469970703125,
+      "low": 238.33999633789062,
+      "open": 240.02999877929688,
+      "provider_symbol": "PAYC",
+      "split": 0.0,
+      "volume": 1497000.0
+    }
+  },
+  "base_sha256": "afc2edca2984d88d46ac3dcd82961792f2e436f90d1da0a522bf9293fb8fdc94",
+  "captured_at_utc": "2026-12-19T02:41:04+00:00",
+  "parent_sha256": "b3b82e9de343847a1b405f6403bbc16e809c291eacbf1ac0d0d918321d2869c3",
+  "schema": "midas.xnys_missing_revision.v1",
+  "session": "2026-12-18",
+  "sha256": "5f3c88e68b7760e5559526315897b0020ca42cefd565504046bcdf6c54bf14e7",
+  "source": {
+    "actions": true,
+    "auto_adjust": false,
+    "client": "yfinance",
+    "interval": "1d",
+    "vendor": "Yahoo Finance"
+  }
+}
