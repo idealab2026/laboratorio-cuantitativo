@@ -23,6 +23,28 @@ class Gate(unittest.TestCase):
         self.assertEqual(self.seal["editorial"]["contract"], CONTRACT)
         check_evidence("MSFT",self.page,self.seal,self.doc["record"],self.doc["downloads"]["pdf"],ROOT)
 
+    def test_msft_navigation_only(self):
+        from package_msft import web_edition
+        from thesis_contract import Tree
+        catalogue = read(ROOT/"data/public-theses.json")
+        served = web_edition(self.page,catalogue)
+        old, = [e for e in Tree(self.page).root.all("details") if e.id=="report-documents"]
+        header = self.page[:old.start].replace('href="#sub-12-1">Documentación oficial',
+                                               'href="#report-documents">Documentación oficial')
+        self.assertTrue(served.startswith(header))
+        self.assertIn('href="#report-documents">Documentación oficial',header)
+        self.assertTrue(served.endswith(self.page[old.end:]))
+        self.assertEqual(check_web("MSFT",served)["web"],read(ROOT/"docs/G05_EDITIONS.json")["MSFT"]["archive_web_sha256"])
+        root, = [e for e in Tree(served).root.all("details") if e.id=="report-documents"]
+        self.assertEqual([h.text for h in root.all("h3")],["1. Fuentes de la valoración","2. Archivo por tipo de documento"])
+        groups = [g for g in root.all("details") if "data-source-type" in g.attrs]
+        self.assertEqual([len(list(g.all("li"))) for g in groups],[14,4,4,18,7,1,5,7,6,2,3])
+        links = [a.attrs["href"] for g in groups for a in g.all("a")]
+        self.assertEqual(len(set(links)),71)
+        self.assertNotIn("drive.google.com",root.raw)
+        self.assertIn('type="search"',root.raw)
+        self.assertTrue(all(a.attrs["href"] in links for a in old.all("a") if a.attrs["href"].startswith("https:")))
+
     def test_other_template_and_other_reader(self):
         self.change('/* MIDAS editorial review', '/* Separate design')
         self.change('src/thesis-reader.css?v=', 'src/custom.css?v=')

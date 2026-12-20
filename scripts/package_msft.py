@@ -145,6 +145,34 @@ def verify():
     return snapshot, seal["web"]
 
 
+def web_edition(reviewed, catalogue):
+    """Replace just the screen archive. All sources come from the sealed index or audited originals."""
+    tree = Tree(reviewed).root
+    old, = [e for e in tree.all("details") if e.id == "report-documents"]
+    table, = [e for e in tree.all("table") if e.attrs.get("data-mc-key") == "table:document_index"]
+    rows = []
+    for tr in table.all("tr"):
+        cells = [td.text for td in tr.all("td")]
+        if not cells or cells[2] == "Privado":
+            continue
+        href, = [a.attrs["href"] for a in tr.all("a")]
+        if cells[0] == "M946" and href == "#e10.4":
+            continue
+        rows.append(dict(id=cells[0], title=cells[1], form=cells[2], date=cells[3], href=href))
+    check(len(rows) == 60, "índice de fuentes de la edición")
+    files = catalogue["official_documents"]["records"]["MSFT"]
+    archive = subprocess.check_output(["node", "--input-type=module", "-e", """
+import {microsoftWebArchive} from "./scripts/msft_sources.mjs";
+import {readFileSync} from "node:fs";
+process.stdout.write(microsoftWebArchive(...JSON.parse(readFileSync(0,"utf8"))));
+"""], input=json.dumps([rows,files]).encode(), cwd=ROOT).decode()
+    check(all(a.attrs["href"].replace("&","&amp;") in archive for a in old.all("a")), "fuentes de portada")
+    link = '<a href="#sub-12-1">Documentación oficial</a>'
+    header = reviewed[:old.start]
+    check(header.count(link) == 1, "acceso desde portada")
+    return header.replace(link,link.replace("#sub-12-1","#report-documents")) + archive + reviewed[old.end:]
+
+
 def install(target, snapshot, web_hash):
     check(target.is_dir() and target != ROOT and (target/"data").is_dir(),"destino")
     folder=target/"reports/MSFT"
@@ -153,6 +181,10 @@ def install(target, snapshot, web_hash):
         shutil.copyfile(EDITION/name,folder/name)
         check(sha(EDITION/name) == sha(folder/name),name)
     check(set(p.name for p in folder.iterdir()) == set(PUBLIC),"archivos públicos")
+    page = folder/"index.html"
+    check(sha(page) == web_hash, "edición original")
+    page.write_text(web_edition(page.read_text(),read(target/"data/public-theses.json")),encoding="utf-8")
+    web_hash = sha(page)
     for filename, key, slot in [("public-theses","records","record"),("thesis-reports","reports","report")]:
         path = target/"data"/(filename+".json")
         payload=read(path)
@@ -194,6 +226,7 @@ assert.equal(full.get("MSFT").version,"MSFT · 2026-12-15 · 9.4.6");
 assert(!verifyProvisionalReports(read("provisional-thesis-reports"),cat.records,full).has("MSFT"));
 const docs=verifyOfficialThesisDocuments(cat.official_documents,tickers,cat.official_document_types);
 const tab=publicThesisTableRows([{issuer:r}],map,new Map(),null,new Map(),docs,{standaloneArchives:true});
+assert(tab.includes("MSFT/index.html#report-documents") && !tab.includes("thesis-document-list"));
 const links=renderThesisDownloads("MSFT");
 for(const ref of Object.values(THESIS_DOWNLOADS.MSFT))assert(tab.includes(ref.id)&&links.includes(ref.id));
 assert(!links.includes("Excel")&&!tab.includes("En revisión"));

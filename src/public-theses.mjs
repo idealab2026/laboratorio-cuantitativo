@@ -347,6 +347,7 @@ function thesisDocumentList(ticker,files,standalone){
  if(!files?.length)return "Sin enlaces";
  // A standalone report owns its live destinations. Do not build a parallel archive from historical receipts.
  if(standalone && ticker==="HIMS")return nativeValuationLink(nativeValuations[ticker])+'<br><a href="./reports/HIMS/index.html#report-documents" target="_blank" rel="noopener noreferrer">Ver '+files.length+' registros de HIMS ↗</a>';
+ if(standalone && ticker==="MSFT")return '<a href="./reports/MSFT/index.html#report-documents" target="_blank" rel="noopener noreferrer">Ver archivo de MSFT ↗</a>';
  const groups=thesisDocumentGroups(ticker,files);
  const tabs=groups.map(({id,label,description},i)=>
   '<button type="button" role="tab" data-action="thesis-document-tab" id="'+id+'-tab" aria-controls="'+id+

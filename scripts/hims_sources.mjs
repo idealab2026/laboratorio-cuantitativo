@@ -12,7 +12,7 @@ const categories=[
  ["filing","Otros formularios de la SEC"],["txt","Envíos completos a la SEC"],
  ["other","Noticias, regulación y otros documentos"]
 ];
-const escape=s=>s.replaceAll("&","&amp;").replaceAll('"',"&quot;").replaceAll("<","&lt;").replaceAll(">","&gt;");
+export const escape=s=>s.replaceAll("&","&amp;").replaceAll('"',"&quot;").replaceAll("<","&lt;").replaceAll(">","&gt;");
 
 export function himsDestinations(files,urls=originals){
  // Resolve by document identity, never by position, folder or the ID of an obsolete Drive copy.
@@ -40,8 +40,8 @@ export function himsDestinations(files,urls=originals){
  return records;
 }
 
-function entry({title,href,kind,submission}){
- const label=title.replace(/ \(PDF (?:de lectura derivado|original)[^)]*\)$/,"")
+function entry({title,href,kind,submission,display}){
+ const label=display??title.replace(/ \(PDF (?:de lectura derivado|original)[^)]*\)$/,"")
   .replace(" FULL SUBMISSION","").replace(" EARNINGS CALL TRANSCRIPT"," · Llamada de resultados")
   .replace(" EARNINGS PRESENTATION"," · Presentación de resultados")
   .replace(" SHAREHOLDER LETTER"," · Carta a los accionistas").replace(" EARNINGS RELEASE"," · Resultados");
@@ -120,20 +120,26 @@ function enhance(){
 
 export function himsWebArchive(files){
  const records=himsDestinations(files);
- const groups=categories.map(([key,label])=>{
-  const rows=records.filter(row=>row.group===key);
-  return '<details data-source-type="'+key+'" id="hims-'+key+'"><summary>'+label+
-   ' <small>'+rows.length+'</small></summary><ul>'+rows.map(entry).join("")+'</ul></details>';
- }).join("");
  const sources=archive94("HIMS",'<details><summary>Previsiones, operaciones, informes y cotizaciones</summary></details>');
  const latest=records.filter(r=>r.group==="transcript").sort((a,b)=>a.title.localeCompare(b.title)).at(-1);
  if(!latest||!sources.includes('href="'+escape(latest.href)+'"'))throw Error("La última llamada de HIMS difiere entre valoración y archivo");
+ return webArchive("HIMS",records,sources,"#cash-94");
+}
+
+// Keep both standalone readers on the same controls, order and search implementation.
+export function webArchive(ticker,records,sources,valuation){
+ const groups=categories.map(([key,label])=>{
+  const rows=records.filter(row=>row.group===key);
+  if(!rows.length)return "";
+  return '<details data-source-type="'+key+'" id="'+ticker.toLowerCase()+'-'+key+'"><summary>'+label+
+   ' <small>'+rows.length+'</small></summary><ul>'+rows.map(entry).join("")+'</ul></details>';
+ }).join("");
  return styles+'<details class="thesis-report-documents" id="report-documents"><summary>Documentación oficial <small>'+
   records.length+' registros</small></summary><div class="hs"><h3>1. Fuentes de la valoración</h3>'+
   '<p>Consulta los documentos que sustentan las hipótesis y los cálculos del apartado 9.4. Para consultar el índice de evidencia, ve al <a href="#sub-12-1">apartado 12.1</a>.</p>'+
   sources+'</div><div class="hs"><h3>2. Archivo por tipo de documento</h3>'+
   '<p>Busca un trimestre, una empresa o un formulario. Los documentos citados arriba también pueden aparecer aquí. Cada enlace indica el formato que abre.</p>'+
-  '<p>Los enlaces web de cotizaciones y noticias muestran datos actualizados. Para las cifras en la fecha del análisis, consulta el <a href="#cash-94">apartado 9.4</a>.</p>'+
-  '<input hidden type="search" aria-label="Buscar en el archivo de HIMS" placeholder="Buscar por título, año o trimestre…">'+
+  '<p>Los enlaces web de cotizaciones y noticias muestran datos actualizados. Para las cifras en la fecha del análisis, consulta el <a href="'+valuation+'">apartado 9.4</a>.</p>'+
+  '<input hidden type="search" aria-label="Buscar en el archivo de '+ticker+'" placeholder="Buscar por título, año o trimestre…">'+
   '<output aria-live="polite"></output>'+groups+'</div></details><script>('+enhance.toString()+')()</script>';
 }
