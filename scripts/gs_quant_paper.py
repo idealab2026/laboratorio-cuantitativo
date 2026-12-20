@@ -16,7 +16,8 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from market_data.revisions import load_effective
+from market_data import mktx
+from market_data.revisions import load_effective, unavailable_symbols
 from tfg_ahp.data import load_universe, eligible_session
 from operational_clock import _write
 
@@ -179,6 +180,10 @@ def validate(state):
         if any(not math.isfinite(v) or v==0 or (v<0 and slot!="GS-04") for v in b["positions"].values()):
             raise ValueError("Invalid position")
         h=b["history"]
+        if b.get("receivables") or b.get("events"):
+            if set(b.get("receivables", {})) - {mktx.ACTION}:
+                raise ValueError("Unreviewed GS receivable")
+            mktx.verified_amount(slot, b, b["last_session"])
         if h:
             if b["last_session"]!=h[-1]["date"] or any(x["date"]<START or not math.isfinite(x["nav"]) or x["nav"]<=0 for x in h):
                 raise ValueError("Invalid dated NAV")
@@ -268,8 +273,11 @@ def advance_book(slot,old,session,previous,next_session,now,source,history_hashe
         raise ValueError("Session gap: manual mark-only recovery required")
     if not b["last_session"] and session!=START:
         raise ValueError("Initial session missed; no retroactive launch")
+    mktx.recognize(slot, b, session, now)
     bars=source["bars"]; held=set(b["positions"])
     prior_positions, observed = _opening_context(b, session)
+    if (held | set(prior_positions)) & unavailable_symbols(session):
+        raise ValueError("Suspended GS holding requires review")
     if any(t not in bars or bars[t].get("split") for t in held | set(prior_positions)):
         raise ValueError("Held quote or corporate action unavailable")
     if b["last_session"]:
@@ -305,7 +313,12 @@ def advance_book(slot,old,session,previous,next_session,now,source,history_hashe
         missing=sorted(t for t in required if t not in bars)
         splits=sorted(t for t in required if t in bars and bars[t].get("split"))
         execution.update(signal_sha256=p["sha256"],target_count=len(weights))
-        if session >= OBSERVED_OPEN_REQUIRED_FROM:
+        suspended = sorted(required & unavailable_symbols(session))
+        if suspended:
+            b["diagnostic"]="opening_rebalance_cancelled_suspended_security"
+            execution.update(status="cancelled", reason="listing_suspended_corporate_action",
+                             missing_symbols=suspended)
+        elif session >= OBSERVED_OPEN_REQUIRED_FROM:
             # A daily bar proves a mark, not that an order was observed at the
             # open. Keep the existing position and freeze a fresh decision below.
             b["diagnostic"]="opening_rebalance_cancelled_no_observed_execution"
@@ -336,6 +349,7 @@ def advance_book(slot,old,session,previous,next_session,now,source,history_hashe
             execution.update(status="simulated" if fills else "no_change",fills=len(fills),
                              fees=sum(f["fee"] for f in fills))
     nav=b["cash"]+sum(q*bars[t]["close"] for t,q in b["positions"].items())
+    nav+=mktx.verified_amount(slot, b, session)
     if not math.isfinite(nav) or nav<=0 or b["cash"]<0:
         raise ValueError("Invalid closing economics")
     b["history"].append({"date":session,"nav":nav,"source_sha256":source["effective_sha256"],
@@ -344,6 +358,8 @@ def advance_book(slot,old,session,previous,next_session,now,source,history_hashe
     b["pending"]=None
     try:
         weights=targets_for(slot,panel)
+        if set(weights) & unavailable_symbols(next_session):
+            raise ValueError("Suspended security in GS selection")
         validate_targets(slot,weights,universe)
         signal={"signal_session":session,"target_session":next_session,
                 "issued_at_utc":now.isoformat(),"weights":weights,
@@ -364,6 +380,7 @@ def recover_missed_mark(slot, old, day, now, source):
     _,previous,target,next_open=dates_for(day)
     if b["last_session"]!=previous or now<next_open:
         raise ValueError("Not an expired consecutive mark session")
+    mktx.recognize(slot, b, day, now)
     bars=source["bars"]
     prior_positions, observed = _opening_context(b, day)
     if any(t not in bars or bars[t].get("split") for t in set(b["positions"]) | set(prior_positions)):
@@ -379,6 +396,7 @@ def recover_missed_mark(slot, old, day, now, source):
     b["cash"]-=sum(-q*bars[t]["open"]*BORROW*days/365
                    for t,q in prior_positions.items() if q<0)
     nav=b["cash"]+sum(q*bars[t]["close"] for t,q in b["positions"].items())
+    nav+=mktx.verified_amount(slot, b, day)
     if not math.isfinite(nav) or nav<=0 or b["cash"]<0:
         raise ValueError("Invalid recovered NAV")
     execution=(_opening_result(observed) if observed else

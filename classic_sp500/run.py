@@ -479,7 +479,10 @@ def settle(config, state, day, previous, today, *, allow_partial=False):
     # prices for new, unfilled BUY requests must not prevent other portfolios
     # from proceeding, but an existing exposure is never marked with stale data.
     result = copy.deepcopy(state)
-    for book in result["books"].values():
+    from market_data import mktx
+    for name, book in result["books"].items():
+        if not book.get("paused_missing_quotes"):
+            mktx.recognize(name, book, day, datetime.now(timezone.utc))
         if not book.get("paused_missing_quotes") and "KMB" in today:
             apply_merger(book, day, today, recorded_at=datetime.now(timezone.utc).isoformat(timespec="seconds"))
     required = {ticker for book in result["books"].values()

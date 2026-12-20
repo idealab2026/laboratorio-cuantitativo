@@ -4,7 +4,7 @@ import {createHash} from "node:crypto";
 import {readFileSync,existsSync} from "node:fs";
 import {algorithmIntroduction,algorithmTheory,paperLeaderboard,economicRecordFor} from "../src/algorithm-detail.mjs";
 import {verifyOriginalPaper} from "../src/original-paper.mjs";
-import {sortFullCompetitionRows} from "../src/competition-roster.mjs";
+import {sortFullCompetitionRows,gsSuspended} from "../src/competition-roster.mjs";
 
 const doc=JSON.parse(readFileSync(new URL("../strategy_state/dashboard.json",import.meta.url),"utf8"));
 const mapping=JSON.parse(readFileSync(new URL("../data/original-track-map.json",import.meta.url),"utf8"));
@@ -1487,7 +1487,7 @@ test("GS Quant keeps cancelled opening separate from the next frozen signal",()=
  const start=site.indexOf("function gsOpeningOutcome("),end=site.indexOf("async function loadGSQuantPaper()",start);
  assert.ok(start>=0&&end>start);
  const state={gsQuantPaper:{initial_capital:100000,books:{"GS-01":{name:"Momentum",status:"paper_signal_frozen",pending:{weights:{MSFT:.09},target_session:"2026-11-30"},history:[{date:"2026-11-25",nav:100000},{date:"2026-11-27",nav:100000,opening_execution:{status:"cancelled",fills:0,target_count:1,missing_symbols:["AAPL"],split_symbols:[]}}],positions:{},trades:[]}}}};
- const render=new Function("state","esc","pctText",site.slice(start,end)+";return {view:gsQuantCohort,outcome:gsOpeningOutcome};")(state,String,x=>String(x)+" %");
+ const render=new Function("state","esc","pctText","gsSuspended",site.slice(start,end)+";return {view:gsQuantCohort,outcome:gsOpeningOutcome};")(state,String,x=>String(x)+" %",gsSuspended);
  const html=render.view();
  assert.match(html,/Señal fijada · 1 objetivos · 2026-11-30/);
  assert.match(html,/Apertura cancelada · 2026-11-27 · sin cotización: AAPL/);
@@ -1518,7 +1518,7 @@ test("GS Quant accepts documented missed openings and rejects unsupported outcom
 test("GS Quant trading adapter shows signed targets without promoting them to fills",()=>{
  const site=readFileSync(new URL("../src/site.mjs",import.meta.url),"utf8");
  const a=site.indexOf("const gsSlot=id=>"),b=site.indexOf("function tradingFeed()",a);
- const adapt=new Function(site.slice(a,b)+";return gsTradingFeed;")();
+ const adapt=new Function("gsSuspended",site.slice(a,b)+";return gsTradingFeed;")(gsSuspended);
  const day="2026-11-27",feed={tracks:{"IL-010":{label:"Classic"}},opening_plans:{[day]:{previous_session:"2026-11-25",opens_at:"2026-11-27T14:30:00Z",tracks:{}}}};
  const doc={books:{"GS-04":{name:"Pairs",status:"paper_signal_frozen",last_session:"2026-11-25",history:[{date:"2026-11-25"}],trades:[],signals:[{signal_session:"2026-11-25",target_session:day,issued_at_utc:"2026-11-25T23:58:43Z",weights:{BAC:-.09,JPM:.09}}]}}};
  const view=adapt(feed,doc,day);
@@ -1832,4 +1832,31 @@ test("An inconsistent GS receipt cannot produce a verified historical row",async
   change(copy);
   assert.equal(gsHistoryTrack(copy,day),null);
  }
+});
+
+test("MKTX corporate right reconciles GS holdings separately from observed sales",async()=>{
+ const {gsExitHistory}=await import("../src/operations-audit.mjs");
+ const source=readFileSync(new URL("../src/site.mjs",import.meta.url),"utf8");
+ const start=source.indexOf("const gsSlot=id=>"),end=source.indexOf("function tradingFeed()",start);
+ const adapt=new Function("gsSuspended",source.slice(start,end)+";return gsTradingFeed;")(gsSuspended);
+ const key="MKTX_CASH_2026-12-18";
+ const signal={target_session:"2026-12-21",weights:{MKTX:.09,AAPL:.09},
+  signal_session:"2026-12-18",issued_at_utc:"2026-12-19T02:45:00Z"};
+ const feed={tracks:{},opening_plans:{"2026-12-21":{previous_session:"2026-12-18",opens_at:"2026-12-21T14:30:00Z",tracks:{}}}};
+ const view=adapt(feed,{books:{"GS-01":{signals:[signal],history:[],trades:[]}}},"2026-12-21");
+ assert.equal(view.opening_plans["2026-12-21"].tracks["GS-01"],undefined);
+ assert.deepEqual(view.tracks["GS-01"].executions,[]);
+ assert.equal(Object.keys(signal.weights).length,2);
+ assert.equal(gsSuspended(signal),true);
+ assert.equal(gsSuspended({...signal,target_session:"2026-12-18"}),false);
+ assert.equal(gsSuspended({...signal,weights:{AAPL:.09}}),false);
+ const book={last_session:"2026-12-21",signals:[signal],positions:{},
+  trades:[{date:"2026-12-17",ticker:"MKTX",shares:52.727273}],
+  events:[{action_id:key,ticker:"MKTX",date:"2026-12-21",type:"corporate_merger_entitlement",
+    original_position:52.727273,cash_credited:0,trades_executed:0,fixed_cash_receivable:"8805.45"}],
+  receivables:{[key]:{action_id:key,symbol:"MKTX",fixed_cash:"8805.45",currency:"USD",status:"unsettled"}}};
+ assert.equal(gsExitHistory(book)[0].kind,"Fusión en efectivo");
+ assert.equal(gsExitHistory({...book,events:[]}),null);
+ book.events[0].original_position=51;
+ assert.equal(gsExitHistory(book),null);
 });

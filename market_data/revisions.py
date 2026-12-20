@@ -17,7 +17,11 @@ SCHEMA = "midas.xnys_missing_revision.v1"
 # a tradable XNYS/Nasdaq bar, even when its OHLC/date fields look valid.
 # AES: https://www.sec.gov/Archives/edgar/data/874761/000114036126046489/ef20086798_8k.htm
 # TECH: https://www.nasdaqtrader.com/TraderNews.aspx?id=ECA2026-890
-SUSPENDED = {"AES": "2026-12-02", "TECH": "2026-12-02"}
+# MKTX was halted on the 18th. Keep the previously sealed source identity
+# intact and exclude the symbol prospectively from Nasdaq suspension.
+from market_data.mktx import SUSPENDED as MKTX_SUSPENDED
+
+SUSPENDED = {"AES": "2026-12-02", "TECH": "2026-12-02", "MKTX": MKTX_SUSPENDED}
 VIEW_POLICY = "midas.xnys_suspension_view.v1"
 
 

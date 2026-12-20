@@ -13,6 +13,8 @@ from pathlib import Path
 from operational_clock import _quote_valid, timestamp, verify_lock
 from native_forward_settlement import _source_at
 import gs_quant_paper as gs
+from market_data import mktx
+from market_data.revisions import unavailable_symbols
 
 ROOT = Path(__file__).resolve().parents[1]
 LEDGER = "data/gs-quant-paper.json"
@@ -54,6 +56,13 @@ def freeze_cohort(state, source, market, now):
                 raise ValueError("signal_time")
             gs.validate_targets(slot, pending["weights"], universe)
             required = set(book["positions"]) | set(pending["weights"])
+            suspended = sorted(required & unavailable_symbols(market["session"]))
+            if suspended:
+                # The signed rebalance is indivisible. No dropping a target,
+                # renormalising the weights or querying a halted instrument.
+                lanes[slot] = {"ready": False, "reason": "listing_suspended_corporate_action",
+                               "suspended_symbols": suspended, "signal_sha256": pending["sha256"]}
+                continue
             if not required or not required <= source["bars"].keys():
                 raise ValueError("missing_previous_closes")
             refs = {t: source["bars"][t]["close"] for t in sorted(required)}
@@ -94,6 +103,14 @@ def settle_gs(lock, now, market, quotes, *, read=_read, original=_source_at, omi
                 raise ValueError("Conflicting GS execution lock")
             results[slot] = {"status": "already_settled", "fills": marker["fills_count"]}
             continue
+        suspended = sorted((set(source_book["positions"]) |
+                            set((source_book.get("pending") or {}).get("weights", {})))
+                           & unavailable_symbols(market["session"]))
+        if suspended:
+            results[slot] = {"status": "not_ready", "fills": 0,
+                             "reason": "listing_suspended_corporate_action",
+                             "suspended_symbols": suspended}
+            continue
         if not lane.get("ready"):
             results[slot] = {"status": "not_ready", "fills": 0}
             continue
@@ -123,6 +140,9 @@ def settle_gs(lock, now, market, quotes, *, read=_read, original=_source_at, omi
             results[slot] = {"status": "corporate_action_review_required", "fills": 0}
             continue
         nav = book["cash"] + sum(q * found[t]["price"] for t,q in book["positions"].items())
+        # Entitlements contribute to NAV only. The cash constraint below
+        # continues to use settled cash and the observed fills exclusively.
+        nav += mktx.verified_amount(slot, book, market["previous"])
         if not math.isfinite(nav) or nav <= 0:
             results[slot] = {"status": "invalid_opening_nav", "fills": 0}
             continue

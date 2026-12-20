@@ -154,7 +154,7 @@ def corporate_events(ledger):
         parts=str(item.get("action_id","")).split("_")
         if len(parts)<3:continue
         previous,successor=clean_ticker(parts[0]),clean_ticker(parts[1])
-        if item.get("action_id") in {"AES_CASH_2026-12-02", "TECH_CASH_2026-12-02"}:
+        if item.get("action_id") in {"AES_CASH_2026-12-02", "TECH_CASH_2026-12-02", "MKTX_CASH_2026-12-18"}:
             successor=None  # Cash consideration is not a successor security.
         original=item.get("original_position")
         if not previous or (not successor and parts[1] != "CASH") or not isinstance(original,dict) or not date(item.get("date")):

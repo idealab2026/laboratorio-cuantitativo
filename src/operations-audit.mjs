@@ -793,11 +793,27 @@ export function gsExitHistory(book){
    kind:trade.execution==="next_open_ohlc_paper_not_observed"?"Apertura simulada":
     trade.execution==="forward_observed_paper"?"Cotización observada":"Registro histórico"});
  }
+ // The final holding can also end through a verified cash merger.
+ const key="MKTX_CASH_2026-12-18",claim=book.receivables?.[key];
+ const conversions=(book.events||[]).filter(e=>e.action_id===key);
+ if(claim||conversions.length){
+  const event=conversions[0],qty=shares.get("MKTX");
+  if(!claim||conversions.length!==1||event.type!=="corporate_merger_entitlement"||
+     event.date!=="2026-12-21"||event.date>book.last_session||event.ticker!=="MKTX"||
+     event.cash_credited!==0||event.trades_executed!==0||!num(event.original_position)||
+     !(qty>0)||Math.abs(qty-event.original_position)>epsilon||claim.action_id!==key||
+     claim.symbol!=="MKTX"||claim.status!=="unsettled"||claim.currency!=="USD"||
+     claim.fixed_cash!==event.fixed_cash_receivable||claim.fixed_cash!==(event.original_position*167).toFixed(2)||
+     book.trades.some(t=>t.ticker==="MKTX"&&t.date>="2026-12-18"))return null;
+  shares.delete("MKTX");
+  exits.push({date:event.date,ticker:"MKTX",kind:"Fusión en efectivo",
+   reason:"El 18 de diciembre, cada acción pasó a dar derecho a 167 USD. El diario registró el derecho de cobro el día 21. No hubo venta."});
+ }
  const tickers=new Set([...shares.keys(),...Object.keys(book.positions)]);
  for(const ticker of tickers){
   if(Math.abs((shares.get(ticker)||0)-(book.positions[ticker]||0))>epsilon)return null;
  }
- return exits.reverse();
+ return exits.reverse().sort((a,b)=>b.date.localeCompare(a.date));
 }
 
 export function renderOperationsAudit(doc,id,selectedTicker=null,view={}){

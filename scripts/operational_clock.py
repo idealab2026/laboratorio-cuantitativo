@@ -62,6 +62,8 @@ def clock_plan(now, market, tracks, commit, *, fx_reference=None, gs_lanes=None,
         raise ValueError("A new opening may only be locked before that opening")
     if not len(commit) == 40 or not all(c in "0123456789abcdef" for c in commit):
         raise ValueError("Source Git commit SHA required")
+    from market_data.revisions import unavailable_symbols
+    suspended = unavailable_symbols(market["session"])
     slots = {}
     for slot in ACTIVE:
         record = tracks.get(slot)
@@ -145,6 +147,10 @@ def clock_plan(now, market, tracks, commit, *, fx_reference=None, gs_lanes=None,
                                  or slot in ("IL-037", "IL-040", "IL-042", "IL-044"))
                 and isinstance(record, dict) else []),
         }
+        excluded = sorted(suspended.intersection(slots[slot]["monitor_tickers"]))
+        if excluded:
+            slots[slot]["suspended_symbols"] = excluded
+            slots[slot]["monitor_tickers"] = sorted(set(slots[slot]["monitor_tickers"]) - suspended)
     lock = {"schema": SCHEMA, "session": market["session"],
             "previous_session": market["previous"], "source_commit": commit,
             "open_at_utc": timestamp(market["open"]),
@@ -878,7 +884,10 @@ def main(argv=None):
                                         for o in p["orders"]]}
                       for slot, p in lock["slots"].items()},
                   "gs_lanes": {slot: {"status": "before_open" if lane.get("ready") else "not_ready",
-                                      "fills": 0} for slot, lane in gs_lanes.items()},
+                                      "fills": 0,
+                                      **{k: lane[k] for k in ("reason", "suspended_symbols")
+                                         if lane.get("suspended_symbols")}}
+                               for slot, lane in gs_lanes.items()},
                   "note": "Pre-opening decisions only. Not a broker or a confirmed forward fill."}
     else:
         if now < market["open"]:

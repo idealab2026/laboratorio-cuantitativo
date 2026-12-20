@@ -108,7 +108,7 @@ REPOSITORY |= {"scripts/gs_quant_paper.py", "scripts/test_gs_quant_paper.py",
                ".github/workflows/gs_quant_paper.yml", "data/gs-quant-paper.json"}
 # Repository-only market source evidence and the pull-request contract check.
 # Neither file is included in the static Pages release.
-REPOSITORY |= {"market_data/symbol_lifecycle_review.json",
+REPOSITORY |= {"market_data/symbol_lifecycle_review.json", "market_data/mktx.py",
                ".github/workflows/market_data_contract_ci.yml",
                "market_data/source_quarantine.json",
                "market_data/tests/test_standalone_entrypoints.py"}
