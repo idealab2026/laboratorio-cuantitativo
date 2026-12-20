@@ -191,6 +191,10 @@ except ValueError as error:
 files = {str(p.relative_to(ROOT)) for p in ROOT.rglob("*") if p.is_file() and ".git" not in p.parts}
 REPOSITORY.update({"docs/G05_EDITIONS.json", "scripts/g05_editorial.py",
                    "scripts/g05_reader.py", "scripts/test_g05_editorial.py", "scripts/midas_sankey.py"})
+REPOSITORY.add("scripts/package_meta.py")
+REPOSITORY.update("research/meta/2026-12-20/" + name for name in (
+    "index.html", "modelo.py", "mercado.py", "credito.json", "observado.json", "entrega.json", "revision.json"
+))
 REPOSITORY.add("scripts/package_msft.py")
 REPOSITORY.update("research/msft/2026-12-15/" + name for name in (
     "index.html", "modelo.py", "estres.py", "mercado.py", "hipotesis.json", "observado.json", "entrega.json", "revision.json"

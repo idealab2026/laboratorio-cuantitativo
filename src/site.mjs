@@ -10,7 +10,7 @@ import {verifyOperationsAudit,renderOperationsAudit,installAuditChartInteraction
 import {parseLocalPaperResults,parseLocalPaperCurves,summarizePrivatePaper} from "./private-paper.mjs?v=4baff08a2202";
 import {signalResearchSummary,methodCatalog} from "./paper-methods.mjs";
 import {parseLocalCagr2031} from "./private-theses.mjs";
-import {verifyPublicTheses,verifyOfficialThesisDocuments,publicResearchRows,orderedThesisRows,publicThesisTableRows,publicThesisDetail,publicThesisCsv,verifyPublicCloseFeed} from "./public-theses.mjs?v=0bb7a46bf7a4";
+import {verifyPublicTheses,verifyOfficialThesisDocuments,publicResearchRows,orderedThesisRows,publicThesisTableRows,publicThesisDetail,publicThesisCsv,verifyPublicCloseFeed} from "./public-theses.mjs?v=ce16714baa4c";
 import {artificialCampaignComparison} from "./paper-ledger.mjs";
 import {loadRoster as loadCentralRoster} from "./central-roster.mjs?v=830c1cd10c4b";
 import {loadCandidates} from "./central-candidates.mjs?v=a71d72b02386";
@@ -238,6 +238,12 @@ function thesisView(){
  if(!/^[A-Z0-9]{1,8}(?:\.[A-Z]{1,3})?$/.test(ticker)||!state.publicTheses.has(ticker))
   return head("TESIS · CONSULTA","Informe no disponible","No existe una tesis pública validada para el símbolo solicitado.")+'<p><a href="./index.html?view=theses">← Volver al seguimiento</a></p>';
  const record=state.publicTheses.get(ticker);
+ if(ticker==="META"&&state.fullReports.get(ticker)?.version==="META · 2026-12-20 · 9.4.6"){
+  const url=new URL("./reports/META/index.html",location.href);
+  url.hash=location.hash==="#cash-94"?"#e9.4":location.hash.replace(/^#sub-(\d+(?:-\d+)*)$/,(_,key)=>"#e"+key.replaceAll("-","."));
+  location.replace(url);
+  return '<p><a href="./reports/META/index.html">Abrir la tesis de Meta</a></p>';
+ }
  if(ticker==="MSFT"&&state.fullReports.get(ticker)?.version==="MSFT · 2026-12-15 · 9.4.6"){
   const url=new URL("./reports/MSFT/index.html",location.href);
   url.hash=location.hash==="#cash-94"?"#e9.4":location.hash.replace(/^#sub-(\d+(?:-\d+)*)$/,(_,key)=>"#e"+key.replaceAll("-","."));

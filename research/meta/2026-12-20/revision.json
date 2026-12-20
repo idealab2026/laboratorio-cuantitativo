@@ -1,0 +1,90 @@
+{
+  "version": "META · 2026-12-20 · 9.4.6",
+  "framework": "2026-12-15.1",
+  "review_date": "2026-12-20",
+  "reviews": [
+    {
+      "gate": "G01",
+      "status": "PASS_WITH_RESERVATIONS",
+      "sha256": "5757c3cc666b4429e8336938dba4d4544a6bb147172729452428182173494ef5"
+    },
+    {
+      "gate": "G02",
+      "status": "PASS_WITH_RESERVATIONS",
+      "sha256": "26d54f32c6728d9fa122bd2ebc6a0d051074b366c5cb72b776e882755dd260c5"
+    },
+    {
+      "gate": "G03",
+      "status": "PASS_WITH_RESERVATIONS",
+      "sha256": "3fcdaf62248af3494ead45587859317e98dd42311454dcd3452615da84773f6f"
+    },
+    {
+      "gate": "G04",
+      "status": "PASS_WITH_RESERVATIONS",
+      "sha256": "f014f71252ac7f20c30dfdf75040e749458b7b5ca07506965672e8225ad56995"
+    },
+    {
+      "gate": "G05",
+      "status": "PASS_WITH_RESERVATIONS",
+      "sha256": "49bf89ae9db0d773621c5b978b8e2d19ff3a873fc4fc058e7cf01061c7bc14fb"
+    }
+  ],
+  "scope": "META · Cotización por EV/EBIT y control por descuento en cuatro escenarios. Derechos a plazo y seis paneles económicos con cierre trimestral y anual. Fecha de mercado del 14/12/2026.",
+  "files": {
+    "index.html": "9c06f959cfd1b03259130091bf951dfe153cc3b93ef899aae511cfa12ef58482",
+    "modelo.py": "816452f52d5c458d7bb3318a036ac3c054408945a6e605c6de72bf637199a4e4",
+    "credito.json": "6fb818e0e2b3ae326d990534e0c847358023c80d42dabe2d7ae0937e1159ed90",
+    "observado.json": "4f956497b34c95cbadb2b079ea5da4a7a02421a1f92ecbd8d2b7f16356396406",
+    "mercado.py": "04e17e786a5186827e6427fc914f9d9189498f6a9016e1e1ec4a25dbdc3b6324",
+    "entrega.json": "228e34e9bfcc21bb4d7f5c4fc79b7dbe7b8da69ea1db0dfd732eea2cc92d7187"
+  },
+  "web": "9c06f959cfd1b03259130091bf951dfe153cc3b93ef899aae511cfa12ef58482",
+  "pdf": "32f3845f2485536b1a64c323788f1feb3b175a1b46adbdf84d672f130b5eb463",
+  "extraction": {
+    "web": "9c06f959cfd1b03259130091bf951dfe153cc3b93ef899aae511cfa12ef58482",
+    "pdf": "32f3845f2485536b1a64c323788f1feb3b175a1b46adbdf84d672f130b5eb463",
+    "pages": 124,
+    "positions": 389,
+    "web_inventory": "1678154584b355bb326fae05362f7a59bfccd69e5f27ab955c60278627eb4454",
+    "pdf_inventory": "c5f47a0f7452b39d7c13b0d44a79929cadf2250421e6a7efde96092b153def75",
+    "sha256": "d46bb06cb3e8834fe39cda301556eb7774b056086fa506ab69923dd152db0717",
+    "cells": 11856,
+    "review_inventory": "1c8f20b99df81b29a2337ce9a3bd45d80d5fd058162644582d52094f291d884e"
+  },
+  "limitations": [
+    "Los seis cortes comparables se solapan y no identifican persistencia del múltiplo a cinco años.",
+    "El crédito supone acceso futuro a financiación. La hoja verifica coberturas anuales y el modelo calcula la necesidad mensual. No garantizan liquidez diaria.",
+    "Tres títulos se reparten entre páginas. El extractor histórico confunde títulos internos de figura con epígrafes. Se cotejaron los dos binarios, las 389 posiciones y 11.856 celdas mediante lectura independiente. Las sensibilidades por escenario no son probabilidades. El DCF separa reinversión y madurez."
+  ],
+  "next_review": "Contrastar objetivos de gasto para 2027, financiación y ejecución de la operación a plazo. Revisar la utilización de centros y la recuperación del FCFF.",
+  "prior": "V6 económica canónica · 5/5, fecha de estudio 13/10/2026. Expediente histórico conservado.",
+  "editorial": {
+    "contract": "G05.04/2026-12-16.2",
+    "ticker": "META",
+    "sankey_template": "HIMS-SANKEY-2026-12-16.3",
+    "sankey_inputs": "ed6e3b227ba26dc62bdf299b2752ba9827d480f51b0e7a3a298b034a4488b8a3",
+    "web": "9c06f959cfd1b03259130091bf951dfe153cc3b93ef899aae511cfa12ef58482",
+    "reader": {
+      "css": "4d9e816d9d3b7cf66b0576f6304f6c2362f6bb48a3b9c4b4b142a8a389797eba",
+      "mjs": "5acc306e6d914d63cb7e748ea2cfa1b2627f326be95a1c7c81c288add6b09191"
+    },
+    "positions": 389,
+    "chapters": 13,
+    "template": "bd606865115721e7e08f9dd7fe5ecaad85af427b836c31a94ab7588c8f1548e3",
+    "pdf": "32f3845f2485536b1a64c323788f1feb3b175a1b46adbdf84d672f130b5eb463",
+    "pages": 124,
+    "anchors": {
+      "6.6": 43,
+      "9.1": 57,
+      "9.5": 85,
+      "9.10.1": 96,
+      "11.4": 114
+    },
+    "two_column_chapters": 13,
+    "page_marks": 4,
+    "verified_folios": 124,
+    "independent_review": "49bf89ae9db0d773621c5b978b8e2d19ff3a873fc4fc058e7cf01061c7bc14fb",
+    "receipt": "d46bb06cb3e8834fe39cda301556eb7774b056086fa506ab69923dd152db0717",
+    "record": "0204d1feb224bcedd2e8f5a52020e5c02b39e817823806db722a3a91a483302d"
+  }
+}
