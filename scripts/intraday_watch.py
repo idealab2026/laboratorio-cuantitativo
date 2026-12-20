@@ -73,6 +73,71 @@ def next_tick(now, last_start):
     return max(now, tick)
 
 
+def refresh_genetic_minute(lock, market, report, started, clock, sleep):
+    """One bounded second look at IL-044 holdings whose newest bar was late.
+
+    Never open positions, reuse a sampled price, seek a historical crossing
+    or displace a scheduled close. The original paper engine owns all fills.
+    """
+    from forward_genetic_settlement import LEDGER, SLOT, marker_key, settle_genetic
+
+    budget = report["quote_budget"]
+    minutes = budget.get("genetic_quote_minutes", {})
+    lane = lock["slots"].get(SLOT, {})
+    minute = started.replace(second=0, microsecond=0)
+    due = minute + timedelta(seconds=38)
+    if (not minutes or not lane.get("execution_ready") or budget.get("provider_status")
+            or SLOT in budget.get("omitted_algorithm_lanes", {})
+            or clock() >= due or minute < market["open"] or minute >= market["close"] - 6 * MINUTE):
+        return {}
+    book = market_clock._read(ROOT / LEDGER)
+    if (book["last_session"] != market["previous"] or any(book["pending"].values())
+            or (lane["orders"] and marker_key(market["session"], "open")
+                not in book.get("forward_executions", {}))):
+        return {}
+    held = set(book["positions"]).intersection(lane["monitor_tickers"])
+    wanted = {t for t in held if t in minutes and minutes[t] != market_clock.timestamp(minute)}
+    if not wanted or budget["requested_symbols"] + len(wanted) > market_clock.LIMIT:
+        return {}
+    sleep(max(0., (due - clock()).total_seconds()))
+    now = clock()
+    if not due <= now < minute + timedelta(seconds=48):
+        return {}
+    if market_clock._read(ROOT / LOCK) != lock:
+        raise ValueError("Frozen plan changed before protective price refresh")
+    market_clock.verify_lock(lock, market, now)
+    diagnostic = {}
+    received = market_clock.quote_batch(wanted, now, market, diagnostics=diagnostic)
+    checked = clock()
+    result = {"checked_at_utc": market_clock.timestamp(checked), "requested": sorted(wanted),
+              "received": [], "provider_status": diagnostic.get("provider_status")}
+    if checked < now:
+        raise RuntimeError("System clock moved backwards during protective refresh")
+    if checked >= minute + MINUTE:
+        return result
+    quotes = {t:q for t,q in received.items() if t in wanted
+              and market_clock._quote_valid(q, checked, market)
+              and q["quote_at_utc"] == market_clock.timestamp(minute)
+              and datetime.fromisoformat(q["observed_at_utc"].replace("Z", "+00:00")) >= now}
+    result["received"] = sorted(quotes)
+    if not quotes:
+        return result
+    if market_clock._read(ROOT / LOCK) != lock or market_clock._read(ROOT / LEDGER) != book:
+        raise ValueError("Genetic source changed during price refresh")
+    updated, evidence = settle_genetic(lock, checked, market, quotes)
+    if updated:
+        entry = evidence[SLOT]
+        if (not entry["operations"] or any(f["side"] != "sell" or f["ticker"] not in quotes
+                                           for f in entry["operations"])):
+            raise ValueError("Unexpected trade during protective price refresh")
+        record = report["slots"][SLOT]
+        record.update(status="native_forward_settled", native_settlement=entry["status"])
+        market_clock.reconcile_genetic(report, updated[LEDGER])
+        market_clock._write(ROOT / LEDGER, updated[LEDGER])
+        result["fills"] = entry["fills"]
+    return result
+
+
 def watch(*, continuation=None, clock=utcnow, sleep=time.sleep):
     """A second sequential job takes over the same plan on full-length days."""
     now = clock()
@@ -136,7 +201,17 @@ def watch(*, continuation=None, clock=utcnow, sleep=time.sleep):
         if not started <= checked <= market["close"]:
             raise ValueError("No current observation from the operator")
         budget = report["quote_budget"]
-        limited = budget.get("provider_status") == "rate_limited"
+        primary_checked = report["checked_at_utc"]
+        # Do not delay the publication of a primary fill for a second read.
+        extra = {} if changed_books() else refresh_genetic_minute(
+            lock, market, report, started, clock, sleep)
+        limited = (budget.get("provider_status") == "rate_limited"
+                   or extra.get("provider_status") == "rate_limited")
+        if extra:
+            checked = datetime.fromisoformat(extra["checked_at_utc"].replace("Z", "+00:00"))
+            report["checked_at_utc"] = extra["checked_at_utc"]
+            if limited:
+                budget["provider_status"] = "rate_limited"
         backoff = min(8, max(2, 2 * backoff)) if limited else 0
         resume = checked + backoff * MINUTE
         checks += 1
@@ -146,6 +221,11 @@ def watch(*, continuation=None, clock=utcnow, sleep=time.sleep):
                   "observed": budget["observed_symbols"], "requested": budget["requested_symbols"],
                   "missing": budget["missing_symbols"], "gap_seconds": gap,
                   "backoff_minutes": backoff}
+        if budget.get("genetic_quote_minutes"):
+            sample["genetic_quote_minutes"] = budget["genetic_quote_minutes"]
+        if extra:
+            sample["primary_checked_at_utc"] = primary_checked
+            sample["genetic_refresh"] = extra
         print(json.dumps(sample), flush=True)
         batch.append(sample)
         last_start = started

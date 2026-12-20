@@ -46,6 +46,17 @@ de un minuto disponible en cada minuto de la sesión XNYS. Conserva los límites
 de antigüedad y las ventanas de cada motor. Si una consulta se retrasa, pasa
 al minuto actual. Los mínimos y máximos del día no acreditan una operación.
 
+Para IL-044, cada control guarda la hora de la última vela de un minuto
+recibida por valor. Si el primer control sigue viendo una vela anterior
+o falta un precio, se permite una segunda consulta a los 38 segundos
+del mismo minuto. Solo se consulta la posición protegida que sigue en
+cartera, dentro del presupuesto original. La segunda lectura solo sirve
+para comprobar las salidas de protección con el cierre del minuto recién
+terminado. Nunca se buscan cruces en minutos anteriores. Se omite si hay
+órdenes de apertura pendientes, cambios por publicar, restricciones del
+proveedor o menos de seis minutos hasta el cierre. La vigilancia sigue
+dependiendo de cuándo llegue cada precio y puede perder cruces breves.
+
 En las sesiones largas, el primer trabajo cede la vigilancia al segundo dentro
 del mismo flujo y grupo de exclusión. El relevo lee los diarios publicados
 y exige la misma huella del plan. En un cierre anticipado o un arranque tardío
