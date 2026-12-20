@@ -130,7 +130,9 @@ def live_panel(config, universe_path, now=None):
             auto_adjust=False,
             actions=False,
             group_by="ticker",
-            threads=True,
+            # Shared lazy SQLite caches can silently drop valid tickers on a
+            # cold start when multiple downloads initialise them at once.
+            threads=False,
             progress=False,
         )
         if (len(chunk) > 1 and data is not None and not data.empty

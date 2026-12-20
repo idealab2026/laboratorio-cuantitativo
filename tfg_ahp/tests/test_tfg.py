@@ -36,6 +36,7 @@ class TfgSignalTests(unittest.TestCase):
         prices = dict(zip(aliases.values(), range(2, 6)))
 
         def download(names, **kwargs):
+            self.assertIs(kwargs["threads"], False)
             return pd.concat({s: base.assign(Close=prices.get(s, 1)) for s in reversed(names)}, axis=1)
 
         with patch.object(source, "eligible_session", return_value="2026-12-21"), \
