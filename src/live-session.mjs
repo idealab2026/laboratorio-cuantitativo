@@ -398,7 +398,11 @@ export function buildIndividualTimelineRows(session, lanes, context={}, now=Date
           ["buy","sell"].includes(f.side)&&typeof f.ticker==="string")
           .map(f=>normalized(f,f.side,f.quantity));
     }else if(isGS){
-      if((gsLane&&["before_open","awaiting_fresh_quotes","settled_native_paper","already_settled"].includes(gsLane.status))||
+      const suspended=gsLane?.reason==="listing_suspended_corporate_action"||
+        (session.date>="2026-12-21"&&book?.pending?.target_session===session.date&&Object.hasOwn(book.pending.weights||{},"MKTX"));
+      if(suspended)activity={text:"Rebalanceo bloqueado por suspensión",tone:"unknown",
+        sub:(gsLane?.suspended_symbols||["MKTX"]).join(", ")};
+      else if((gsLane&&["before_open","awaiting_fresh_quotes","settled_native_paper","already_settled"].includes(gsLane.status))||
          book?.pending?.target_session===session.date)
         planned.push({time:session.open,label:"Plan de apertura GS"});
       if(gsSettled(gsLane)){
@@ -411,7 +415,7 @@ export function buildIndividualTimelineRows(session, lanes, context={}, now=Date
             validTime(Date.parse(f.observed_at_utc),session,now)&&Number.isFinite(f.shares)&&f.shares!==0);
           if(dated.length===marker.fills_count)fills=dated.map(f=>normalized(f,f.shares>0?"buy":"sell",Math.abs(f.shares)));
         }
-      }else if(gsLane)activity={text:gsLane.status==="awaiting_fresh_quotes"?"Esperando cotizaciones":
+      }else if(gsLane&&!suspended)activity={text:gsLane.status==="awaiting_fresh_quotes"?"Esperando cotizaciones":
         gsLane.status==="before_open"?"Apertura GS pendiente":operationalLabel(gsLane.status),
         tone:gsLane.status==="before_open"?"waiting":"unknown",
         sub:Array.isArray(gsLane.missing)?gsLane.missing.join(", "):""};

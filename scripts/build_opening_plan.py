@@ -129,7 +129,7 @@ def plan_track(slot, book, target, previous):
         return {"status":"recorded" if valid else "stale",
                 "session":source_day, "orders":orders,
                 "holdings":holdings, "undated":0}
-    if code in (10, 12):
+    if code in (10, 12, 13, 15, 17):
         # A current NAV alone does not make either classical book executable.
         # Mirror its existing settlement gate before advertising readiness.
         from classic_forward_settlement import classic_claims_allow_forward

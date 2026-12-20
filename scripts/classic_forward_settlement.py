@@ -175,6 +175,16 @@ def _isolated_unsettled_kvue_claim(book, previous):
 
 def classic_claims_allow_forward(slot, book, previous):
     """Verified paper entitlements may remain separate from spendable cash."""
+    from market_data import mktx
+    try:
+        # Isolate only this matched, non-spendable right. All pre-existing
+        # claims still have to pass their own independent controls below.
+        if mktx.verified_amount(SLOTS.get(slot), book, previous):
+            book = {**book,
+                    "receivables": {k:v for k,v in book["receivables"].items() if k != mktx.ACTION},
+                    "events": [e for e in book["events"] if e.get("action_id") != mktx.ACTION]}
+    except (ValueError, KeyError, TypeError, AttributeError, OverflowError):
+        return False
     if _claims_actually_settled(book, previous):
         return True
     if slot not in ("IL-010", "IL-012"):
@@ -295,6 +305,9 @@ def _verified_previous_stops_only(original, current, session, lock, commission):
 def settle_classic(lock, now, market, quotes, *, reader=read, frozen=_source_at):
     verify_lock(lock, market, now)
     from classic_sp500.run import (validate_state, execute_frozen_open, _close_position)
+    from market_data.revisions import unavailable_symbols
+    suspended = unavailable_symbols(market["session"])
+    quotes = {t:q for t,q in quotes.items() if t not in suspended}
     config = reader(CONFIG)
     before = reader(LEDGER)
     source = frozen(lock["source_commit"], LEDGER)

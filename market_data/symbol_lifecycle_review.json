@@ -1,9 +1,14 @@
 {
   "schema": "midas.symbol_lifecycle_review.v1",
-  "reviewed_on": "2026-12-04",
+  "reviewed_on": "2026-12-20",
   "applies_to": "sp500_frozen_2026-09-29",
   "policy": "Evidence classification only: never substitute successors, remove constituents, change holdings, or rewrite sealed snapshots. Alias activation for new common observations is 2026-12-02; effective dates describe issuer events, not snapshot migration.",
   "retired": {
+    "MKTX": {
+      "effective": "2026-12-18",
+      "reason": "acquired",
+      "source": "https://www.sec.gov/Archives/edgar/data/1278021/000119312526502190/d192178d8k.htm"
+    },
     "AES": {
       "effective": "2026-12-02",
       "reason": "taken_private",

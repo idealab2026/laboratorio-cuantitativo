@@ -141,5 +141,78 @@ class GSObservedOpenTest(unittest.TestCase):
         self.assertEqual(changed[LEDGER]["books"]["GS-SPY"]["positions"],{"SPY":900.})
 
 
+    def test_suspension_converts_only_verified_mktx_lot_and_preserves_signal(self):
+        from market_data import mktx
+        from market_data.health import classify_missing
+        opening=datetime(2026,12,21,14,30,tzinfo=UTC)
+        market={"session":mktx.SUSPENDED,"previous":mktx.CLOSED,"open":opening,
+                "close":opening+timedelta(hours=6,minutes=30)}
+        prep=opening-timedelta(minutes=40)
+        b=self.state["books"]["GS-01"]
+        b.update(positions={"MKTX":52.727273,"AAPL":1.0}, last_session=mktx.CLOSED,
+                 history=[{"date":"2026-12-17","nav":100000.},{"date":mktx.CLOSED,"nav":100500.}])
+        signal=b["pending"]
+        signal.update(signal_session=mktx.CLOSED, target_session=mktx.SUSPENDED,
+                      issued_at_utc="2026-12-19T02:45:00+00:00",weights={"MKTX":.09,"MSFT":.09})
+        del signal["sha256"]
+        signal["sha256"]=gs.sha(signal)
+        self.source["base"].update(session=mktx.CLOSED,requested_symbols=["MKTX","AAPL","MSFT"])
+        self.source["last_captured_at_utc"]="2026-12-19T00:00:00Z"
+        self.source["bars"]["MKTX"]={"close":167.12}
+        before=copy.deepcopy(b)
+        lanes=freeze_cohort(self.state,self.source,market,prep)
+        self.assertFalse(lanes["GS-01"]["ready"])
+        self.assertEqual(lanes["GS-01"]["suspended_symbols"],["MKTX"])
+        track={"session":mktx.CLOSED,"status":"recorded","holdings":["MKTX","AAPL"],"orders":[]}
+        plan=clock_plan(prep,market,{"IL-013":track},"b"*40,gs_lanes=lanes)
+        self.assertEqual(plan["slots"]["IL-013"]["monitor_tickers"],["AAPL"])
+        self.assertEqual(plan["slots"]["IL-013"]["holdings_count"],2)
+        self.assertNotIn("MKTX",gs.unavailable_symbols(mktx.CLOSED))
+        self.assertIn("MKTX",classify_missing(mktx.SUSPENDED,["MKTX"])["corporate_unavailable"])
+        with self.assertRaises(ValueError):
+            mktx.recognize("GS-01",b,mktx.SUSPENDED,prep)
+        with self.assertRaises(ValueError):
+            mktx.recognize("GS-01",{**b,"positions":{"MKTX":52.7}},mktx.SUSPENDED,market["close"])
+        # A missing non-merged holding must still block valuation.
+        source={"bars":{},"effective_sha256":"a"*64}
+        args=("GS-01",b,mktx.SUSPENDED,mktx.CLOSED,"2026-12-22",market["close"],source,[],{},set(self.source["bars"]))
+        with self.assertRaisesRegex(ValueError,"Held quote"):
+            gs.advance_book(*args)
+        source["bars"]["AAPL"]={"open":100.,"close":102.,"dividend":0.}
+        new=gs.advance_book(*args)
+        self.assertEqual(b,before)
+        self.assertEqual(new["history"][:-1],before["history"])
+        self.assertEqual(new["history"][-1]["opening_execution"]["reason"],"listing_suspended_corporate_action")
+        self.assertAlmostEqual(new["history"][-1]["nav"],b["cash"]+102+8805.45)
+        self.assertEqual(new["positions"],{"AAPL":1.})
+        self.assertEqual(new["cash"],before["cash"])
+        self.assertEqual(new["signals"],before["signals"])
+        self.assertFalse(new["trades"])
+        self.assertEqual(gs.advance_book("GS-01",new,*args[2:]),new)
+        new["receivables"][mktx.ACTION]["fixed_cash"]="12345.00"
+        with self.assertRaises(ValueError):
+            mktx.verified_amount("GS-01",new,"2026-12-22")
+
+    def test_classic_mktx_claim_is_isolated_only_with_its_own_receipt(self):
+        from market_data import mktx
+        from classic_forward_settlement import classic_claims_allow_forward
+        from build_operations_audit import corporate_events
+        lot={"cost":14475.288600795298,"dividends":0.,"entry_date":"2026-12-17",
+             "entry_price":167.02347244262694,"shares":86.579614,
+             "stop":153.6615946472168,"target":192.07699330902096}
+        b={"cash":400.,"positions":{"MKTX":lot},"pending":{},"events":[],"trades":[],
+           "equity":[{"date":"2026-12-17"},{"date":"2026-12-18"}]}
+        now=datetime(2026,12,21,23,tzinfo=UTC)
+        mktx.recognize("macd_12_26_9",b,mktx.SUSPENDED,now)
+        mktx.recognize("macd_12_26_9",b,mktx.SUSPENDED,now)
+        self.assertEqual(len(b["events"]),1)
+        self.assertEqual(b["cash"],400.)
+        self.assertEqual(b["trades"],[])
+        self.assertEqual(corporate_events(b),[("MKTX",None,b["events"][0])])
+        self.assertTrue(classic_claims_allow_forward("IL-013",b,mktx.SUSPENDED))
+        self.assertFalse(classic_claims_allow_forward("IL-015",b,mktx.SUSPENDED))
+        b["receivables"][mktx.ACTION]["fixed_cash"]="0.01"
+        self.assertFalse(classic_claims_allow_forward("IL-013",b,mktx.SUSPENDED))
+
 if __name__=="__main__":
     unittest.main()
