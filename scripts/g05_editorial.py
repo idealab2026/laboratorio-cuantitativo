@@ -266,17 +266,30 @@ def check_release(dist):
                 "registro de revisión " + ticker)
         seal = read(path)
         doc = read(path.parent/"entrega.json")
-        require(reports[ticker] == dict(doc["report"],publication_gate="approved"),
+        article = (dist/"reports"/ticker/"index.html").read_text()
+        reviewed = article
+        expected = dict(doc["report"],publication_gate="approved")
+        require(expected["html_sha256"] == seal["web"], "original sin vincular")
+        if ticker == "MSFT":
+            # The sealed print evidence still refers to the original. Independently
+            # pin the complete served page and only permit the exact archive splice.
+            from package_msft import web_edition
+            reviewed = (path.parent/"index.html").read_text()
+            require(article == web_edition(reviewed,read(dist/"data/public-theses.json")),
+                    "cambio fuera del archivo documental de MSFT")
+            expected["html_sha256"] = locator["archive_web_sha256"]
+            require(check_web(ticker,article,dist)["web"] == expected["html_sha256"],
+                    "archivo documental sin verificar")
+        require(reports[ticker] == expected,
                 "texto de catálogo alterado tras la revisión")
-        require(files[ticker]==reports[ticker]["html_sha256"]==seal["web"]
+        require(files[ticker]==reports[ticker]["html_sha256"]
                 and reports[ticker]["version"]==seal["version"] and records[ticker]==doc["record"], "ficha instalada")
         require(seal["files"]["entrega.json"]==sha(path.parent/"entrega.json"), "expediente")
-        article = (dist/"reports"/ticker/"index.html").read_text()
         module = (dist/"src/thesis-report.mjs").read_text()
         match = re.search(r'^ "' + re.escape(ticker) + r'":(\{.*\}),?$', module, re.M)
         require(match and json.loads(match[1]) == doc["downloads"], "destinos del lector")
         require(all(item["id"] in article for item in doc["downloads"].values()), "enlaces finales")
-        check_evidence(ticker,article,seal,records[ticker],doc["downloads"]["pdf"],dist)
+        check_evidence(ticker,reviewed,seal,records[ticker],doc["downloads"]["pdf"],dist)
         from g05_reader import render_checks
         render_checks(dist, ticker)
         print("G05.04 · edición y lector verificados", ticker, files[ticker])
