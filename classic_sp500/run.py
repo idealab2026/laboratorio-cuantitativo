@@ -457,7 +457,8 @@ def _settle_book(config, name, book, day, today):
             elif pos["target"] is not None and bar["high"] >= pos["target"]:
                 price = max(bar["open"], pos["target"])
                 _close_position(book, ticker, price, day, config, "target")
-    book["nav"] = portfolio_nav(book, today)
+    from market_data import cash_rights
+    book["nav"] = portfolio_nav(book, today) + cash_rights.value(book, day)
     if not math.isfinite(book["nav"]) or book["nav"] < 0:
         raise ValueError("Invalid classic USD NAV")
     book["equity"].append({"date": day, "nav": book["nav"], **valuation_metadata(book)})
@@ -482,6 +483,11 @@ def settle(config, state, day, previous, today, *, allow_partial=False):
     from market_data import mktx
     for name, book in result["books"].items():
         if not book.get("paused_missing_quotes"):
+            from market_data import cash_rights
+            for t in cash_rights.recognize(book, day, previous):
+                order = book["pending"].pop(t, None)
+                if order:
+                    book["events"].append({"date":day,"type":"suspended_order","ticker":t,"order":order})
             mktx.recognize(name, book, day, datetime.now(timezone.utc))
         if not book.get("paused_missing_quotes") and "KMB" in today:
             apply_merger(book, day, today, recorded_at=datetime.now(timezone.utc).isoformat(timespec="seconds"))

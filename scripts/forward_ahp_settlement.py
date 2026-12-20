@@ -62,6 +62,9 @@ def settle_ahp(lock, now, market, quotes, *, reader=read, frozen=_source_at):
     config = reader(CONFIG)
     if current.get("config_hash") != digest(config) or source.get("config_hash") != digest(config):
         raise ValueError("AHP wrong canonical config or origin")
+    if current.get("cash_rights") != source.get("cash_rights") and not any(
+            x.get("session") == market["session"] for x in current.get("forward_executions", {}).values()):
+        return {}, {SLOT: {"status": "source_changed", "fills": 0}}
     marker_map = current.get("forward_executions", {})
     book = current.get("forward_book")
     last_open = marker_map.get(marker_key(market["session"], "open"))
@@ -142,6 +145,11 @@ def settle_ahp(lock, now, market, quotes, *, reader=read, frozen=_source_at):
     else:
         return {}, {SLOT: {"status": "closed_or_paused", "fills": 0}}
 
+    if mode != "open":
+        from market_data import cash_rights
+        symbols = sorted(set(symbols) - cash_rights.due(market["session"]))
+        if not symbols:
+            return {}, {SLOT: {"status": "corporate_conversion_at_close", "fills": 0}}
     fresh, missing = _fresh(quotes, symbols, now, market)
     if missing and (mode != "open" or not fresh):
         return {}, {SLOT: {"status": "awaiting_fresh_quotes", "missing": missing,

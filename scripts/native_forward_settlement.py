@@ -62,7 +62,7 @@ def settle_native(lock, now, market, quotes, *,
             continue
         frozen = original(lock["source_commit"], ledger_path)
         if not all(existing.get(k) == frozen.get(k) for k in
-                   ("last_session", "pending", "cash", "positions", "events", "config_hash")):
+                   ("last_session", "pending", "cash", "positions", "events", "cash_rights", "config_hash")):
             results[slot] = {"status": "source_changed", "fills": 0}
             continue
         pending = existing.get("pending")

@@ -8,6 +8,7 @@ daily closes use current observed FX close (USD per EUR).
 from __future__ import annotations
 
 import argparse
+import sys
 import csv
 import copy
 import hashlib
@@ -21,6 +22,8 @@ from pathlib import Path
 CAMPAIGN = "timesfm_2p5_eur_paper"
 ENGINE = "timesfm_2p5_weekly_eur_v1"
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 
 def digest(value):
@@ -252,7 +255,9 @@ def process_day(state, config, date, previous, bars, *, fx_entry, fx_mark, week_
     policy = config["execution"]
     new = copy.deepcopy(state)
     first_after_signal = (state["last_signal_session"] == previous)
+    from market_data import cash_rights
     for name, book in new["books"].items():
+        cash_rights.recognize(book, date, previous)
         pending = list(book["pending"])
         if pending and not first_after_signal:
             raise ValueError("Paper buy signal missed next opening")
@@ -351,7 +356,7 @@ def process_day(state, config, date, previous, bars, *, fx_entry, fx_mark, week_
                 book["events"].append({"date": date, "ticker": ticker,
                                        "event": "sell", "price_eur": exit_price})
             book["positions"] = {}
-        book["nav"] = book["cash"] + sum(pos["shares"] * marks[ticker]
+        book["nav"] = book["cash"] + cash_rights.value(book, date, fx=fx_mark) + sum(pos["shares"] * marks[ticker]
                                           for ticker, pos in book["positions"].items())
         if not math.isfinite(book["nav"]) or book["nav"] < 0:
             raise ValueError("Invalid EUR NAV")
@@ -464,6 +469,12 @@ def _daily_bars(config, state, day, previous):
         if str(ROOT) not in sys.path:
             sys.path.insert(0, str(ROOT))
         from market_data.consume import canonical
+        from market_data import cash_rights
+        from market_data.revisions import unavailable_symbols
+        # A prospective instruction can expire without a quote. A holding
+        # needs exact bars unless its verified cash conversion is due.
+        holdings = {t for b in state["books"].values() for t in b["positions"]}
+        needed = sorted((holdings - cash_rights.due(day)) | (set(needed) - unavailable_symbols(day)))
         bars, _snapshot_diagnostic = canonical(day, needed, ROOT / "market_data/snapshots")
         absent = sorted(set(needed) - set(bars))
         if absent:

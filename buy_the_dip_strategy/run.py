@@ -303,11 +303,13 @@ def run(config_path, output_dir, now=None):
     )
 
     active = set()
+    from market_data import cash_rights
+    from market_data.revisions import unavailable_symbols
     if state:
-        active |= set(state.get("positions", {}))
+        active |= set(state.get("positions", {})) - cash_rights.due(asof)
         pending = state.get("pending")
         if pending:
-            active |= set(pending.get("target_weights", {}))
+            active |= set(pending.get("target_weights", {})) - unavailable_symbols(asof)
 
     if due:
         requested = symbols + ([benchmark] if benchmark not in symbols else [])

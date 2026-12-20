@@ -57,13 +57,18 @@ def blank():
 
 
 def validate(doc):
-    if not isinstance(doc, dict) or set(doc) != set(blank()):
+    if not isinstance(doc, dict) or set(doc) - {"cash_rights"} != set(blank()):
         raise ValueError("Unexpected debate ledger schema")
     if (doc["schema"] != SCHEMA or doc["version"] != VERSION or
             doc["config_sha256"] != CONFIG_SHA or doc["state_sha256"] != sha(doc)):
         raise ValueError("Wrong version or changed paper history")
     if not isinstance(doc["cash"], (int, float)) or not math.isfinite(doc["cash"]) or doc["cash"] < -1e-6:
         raise ValueError("Bad paper cash")
+    if "cash_rights" in doc:
+        from market_data import cash_rights
+        if not isinstance(doc["cash_rights"], dict) or not doc["cash_rights"] or not doc["last_session"]:
+            raise ValueError("Malformed Debate Alpha cash entitlement")
+        cash_rights.value(doc, doc["last_session"])
     if not isinstance(doc["holdings"], dict) or len(doc["holdings"]) > MAX_POSITIONS:
         raise ValueError("Bad holdings")
     if not all(isinstance(v, (int, float)) and math.isfinite(v) and v > 0 for v in doc["holdings"].values()):
@@ -292,7 +297,10 @@ def step(prior, session, current, history_frames=(), *, now, target_session=None
                                     "signal_session": state["pending"]["decided_at"],
                                     "reason": "no_observed_open_execution"})
         state["pending"] = None
-    prior_positions = opening["prior_close_holdings"] if opening else state["holdings"]
+    from market_data import cash_rights
+    converted = cash_rights.recognize(state, session, state["last_session"], positions="holdings")
+    prior_positions = ({t:q for t,q in opening["prior_close_holdings"].items() if t not in converted}
+                       if opening else state["holdings"])
     required = set(state["holdings"]) | set(prior_positions)
     if not required.issubset(bars):
         raise ValueError("Missing required exact-session marks")
@@ -309,7 +317,7 @@ def step(prior, session, current, history_frames=(), *, now, target_session=None
             state["cash"] += amount
             state["events"].append({"session": session, "event": "DIVIDEND",
                                     "ticker": symbol, "cash": amount})
-    nav = state["cash"] + sum(shares * _price(bars[sym], "close")
+    nav = state["cash"] + cash_rights.value(state, session) + sum(shares * _price(bars[sym], "close")
                               for sym, shares in state["holdings"].items())
     if not math.isfinite(nav) or nav < 0:
         raise ValueError("Invalid paper capital accounting")

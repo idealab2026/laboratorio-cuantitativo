@@ -114,7 +114,9 @@ def open_week(state, config, day, prices, provenance, *, expected_signal,
         raise ValueError("AHP incomplete observed opening")
     policy = config["portfolio"]
     capital = float(state["nav"])
-    cash = capital
+    from market_data import cash_rights
+    liquid = capital - cash_rights.value(state, day)
+    cash = liquid
     positions, operations, unfilled = {}, [], []
     for item in selected:
         ticker = item["ticker"]
@@ -126,7 +128,7 @@ def open_week(state, config, day, prices, provenance, *, expected_signal,
             continue
         raw = _positive(prices[ticker], "opening quote")
         price = raw * (1 + float(policy["slippage"]))
-        quantity = _fractional_quantity(capital * float(item["weight"]), price, policy)
+        quantity = _fractional_quantity(liquid * float(item["weight"]), price, policy)
         if quantity <= 0:
             unfilled.append({"ticker": ticker, "reason": "below_min_notional",
                              "signal_date": signal["asof"], "session": day})
@@ -172,6 +174,10 @@ def close_week(state, config, day, prices, provenance, reason):
         raise ValueError("AHP no open forward positions")
     if reason not in ("portfolio_stop_next_open", "week_end_observed_preclose", "outage_recovery_next_open"):
         raise ValueError("AHP unsupported execution reason")
+    from market_data import cash_rights
+    result = copy.deepcopy(state)
+    book = result["forward_book"]
+    cash_rights.recognize(book, day, book["last_mark_session"], owner=result)
     if set(prices) != set(book["positions"]) or set(provenance) != set(prices):
         raise ValueError("Missing AHP exit observations")
     if reason == "portfolio_stop_next_open" and not book["stop_due"]:
@@ -180,8 +186,6 @@ def close_week(state, config, day, prices, provenance, reason):
         raise ValueError("Pending stop cannot silently turn into weekly exit")
     if reason == "outage_recovery_next_open" and not recovery_exit(book, day):
         raise ValueError("No valid prospective outage-recovery decision")
-    result = copy.deepcopy(state)
-    book = result["forward_book"]
     received = float(book["cash"])
     positions = []
     operations = []
@@ -204,18 +208,28 @@ def close_week(state, config, day, prices, provenance, reason):
         positions.append(position)
         operations.append(_event(result["pending_signal"], ticker, "sell",
                                  qty, price, fee, day, provenance))
+    return _finish_week(result, day, reason, received, positions, operations)
+
+
+def _finish_week(result, day, reason, received, positions, operations):
+    from market_data import cash_rights
+    book = result["forward_book"]
+    nav_after = received + cash_rights.value(result, day)
     nav_before = float(book["nav_before"])
     trade = {
         "signal_date": book["signal_date"], "status": "settled_forward_observed",
         "entry_date": book["entry_date"], "exit_date": day,
         "stop_observed_date": book["stop_observed_date"],
         "exit_reason": reason,
-        "nav_before": nav_before, "nav_after": received,
-        "return_pct": 100 * (received / nav_before - 1),
+        "nav_before": nav_before, "nav_after": nav_after,
+        "return_pct": 100 * (nav_after / nav_before - 1),
         "positions": positions,
         "execution_model": ENGINE,
         "source_evidence": list(book["operations"]) + operations,
     }
+    if not positions:
+        trade["status"] = "corporate_conversion_only"
+        trade["exit_reason"] = "cash_merger"
     if reason == "outage_recovery_next_open":
         trade["recovery_decision"] = copy.deepcopy(book["recovery_exit_pending"])
     book.update(status="closed", cash=received, positions={}, closed_trade=trade,
@@ -239,12 +253,16 @@ def mark_close(state, config, day, previous_session, bars, *, week_end=False,
         raise ValueError("AHP missing or out-of-order daily mark")
     if day <= previous_session:
         raise ValueError("AHP cannot replay a dated close")
-    positions = original["positions"]
-    missing = sorted(set(positions) - set(bars))
-    if missing:
-        raise ValueError("AHP missing exact close: " + ",".join(missing))
+    from market_data import cash_rights
     result = copy.deepcopy(state)
     book = result["forward_book"]
+    converted = cash_rights.recognize(book, day, previous_session, owner=result)
+    if converted and not book["positions"]:
+        closed, _ = _finish_week(result, day, "cash_merger", book["cash"], [], [])
+        return closed, True
+    missing = sorted(set(book["positions"]) - set(bars))
+    if missing:
+        raise ValueError("AHP missing exact close: " + ",".join(missing))
     if book.get("stop_due"):
         # The next-open stop has not executed. Marking further history would
         # silently move the stop to a later price; the book must stay blocked.
@@ -271,7 +289,7 @@ def mark_close(state, config, day, previous_session, bars, *, week_end=False,
             # A purchase at today's open is not entitled to an ex-dividend
             # or a pre-opening split. Require a separately reviewed quote.
             raise ValueError("AHP corporate action on entry session needs review")
-    nav = float(book["cash"]) + sum(
+    nav = float(book["cash"]) + cash_rights.value(result, day) + sum(
         p["quantity"] * _positive(bars[t]["close"], "close")
         for t, p in book["positions"].items())
     if not math.isfinite(nav) or nav < 0:
@@ -342,7 +360,8 @@ def cli(argv=None):
     if book["last_mark_session"] == day:
         print(json.dumps({"status": "already_marked", "date": day}))
         return 0
-    symbols = sorted(book["positions"])
+    from market_data import cash_rights
+    symbols = sorted(set(book["positions"]) - cash_rights.due(day))
     bars, identity = canonical(day, symbols, ROOT / "market_data/snapshots")
     if symbols and (set(symbols) - set(bars) or identity["independent_symbols"]):
         raise ValueError("Missing canonical AHP raw exact-date market data")

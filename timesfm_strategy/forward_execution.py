@@ -40,8 +40,9 @@ def observed_open(book, policy, family, day, previous, prices, fx_entry, provena
             set(prices) != set(provenance)): 
         raise ValueError("TimesFM opening orders not exactly frozen")
     n = len(pending)
-    budget = min(float(book["nav"]) * policy["capital_fraction"] / n,
-                 float(book["nav"]) * (policy["capital_fraction"]
+    base = min(book["cash"], book["nav"]) if book.get("cash_rights") else book["nav"]
+    budget = min(float(base) * policy["capital_fraction"] / n,
+                 float(base) * (policy["capital_fraction"]
                                       if book_name == "benchmark_spy"
                                       else policy["max_weight"]))
     operations = []
