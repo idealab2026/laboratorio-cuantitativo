@@ -790,6 +790,19 @@ def run_preclose_watch(lockpath, publicpath):
     return 0
 
 
+def reconcile_genetic(report, book):
+    """Report all verified IL-044 fills, not just the latest protective exit."""
+    from forward_genetic_settlement import summarize_session_fills
+    genetic_lane = report["slots"]["IL-044"]
+    summary = summarize_session_fills(book, report["session"], report["lock_sha256"])
+    genetic_lane["fills_count"] = summary["fills_count"]
+    genetic_lane["fills"] = summary["fills"]
+    genetic_lane["native_markers"] = summary["native_markers"]
+    genetic_lane["session_fill_reconciled"] = True
+    if summary["latest_marker"] is not None:
+        genetic_lane["native_marker"] = summary["latest_marker"]
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--stage", choices=("auto", "prepare", "observe"), required=True)
@@ -1165,19 +1178,16 @@ def main(argv=None):
             lane["session_fill_reconciled"] = True
             if summary["latest_marker"] is not None:
                 lane["native_marker"] = summary["latest_marker"]
-        # IL-044 may have multiple distinct stop/target fills during one
-        # session. The last native marker is not a daily trade count.
+        # Retain minute identities, never a reusable quote. A recent but
+        # unchanged minute is not proof of observing the newest close.
+        from forward_genetic_settlement import LEDGER as GENETIC_LEDGER
         genetic_lane = report["slots"].get("IL-044")
         if genetic_lane and genetic_lane.get("status") == "native_forward_settled":
-            from forward_genetic_settlement import LEDGER, summarize_session_fills
-            summary = summarize_session_fills(
-                _read(ROOT / LEDGER), report["session"], lock["lock_sha256"])
-            genetic_lane["fills_count"] = summary["fills_count"]
-            genetic_lane["fills"] = summary["fills"]
-            genetic_lane["native_markers"] = summary["native_markers"]
-            genetic_lane["session_fill_reconciled"] = True
-            if summary["latest_marker"] is not None:
-                genetic_lane["native_marker"] = summary["latest_marker"]
+            reconcile_genetic(report, _read(ROOT / GENETIC_LEDGER))
+        monitored = lock["slots"]["IL-044"].get("monitor_tickers", [])
+        if monitored:
+            report["quote_budget"]["genetic_quote_minutes"] = {
+                t: quotes.get(t, {}).get("quote_at_utc") for t in monitored if t in requested}
     _write(args.public, report)
     print(json.dumps({"status": stage, "session": report["session"],
                       "slots": len(report["slots"]),

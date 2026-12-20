@@ -132,6 +132,95 @@ class IntradayTests(unittest.TestCase):
         self.assertGreaterEqual(self.times[2] - self.times[1], 4 * watch.MINUTE)
         self.assertEqual(len(self.saved), 3)
 
+    def test_delayed_genetic_close_gets_one_new_read_and_no_replay(self):
+        import forward_genetic_settlement as genetic
+        original = _new_state()
+        original.update(last_session=self.market["previous"], cash=99000.,
+                        equity_history={self.market["previous"]: 100000.},
+                        positions={"DE": {"shares": 1., "entry": 650., "sl": 602.84, "tp": 750.}})
+        path = self.root / LEDGER
+        path.parent.mkdir(parents=True, exist_ok=True)
+        op._write(path, original)
+        self.report["slots"] = {"IL-044": {"status": "active_no_orders"}}
+        start = self.now.replace(second=10)
+        self.now = start
+        latest = op.timestamp(start.replace(second=0))
+        budget = {"requested_symbols": 1, "genetic_quote_minutes": {"DE": latest}}
+        self.report["quote_budget"] = budget
+
+        def check():
+            return watch.refresh_genetic_minute(self.lock, self.market, self.report,
+                                                start, lambda: self.now, self.advance)
+
+        def native(*args):
+            return settle_genetic(*args, reader=lambda _: op._read(path), frozen=lambda *_: original)
+
+        def fresh(symbols, now, market, **kwargs):
+            self.assertEqual(symbols, {"DE"})
+            self.assertEqual(now.second, 38)
+            return {"DE": {"price": 601.37, "observed_at_utc": op.timestamp(now),
+                           "quote_at_utc": latest}}
+        with patch.object(op, "quote_batch", side_effect=fresh) as vendor, \
+                patch.object(genetic, "settle_genetic", side_effect=native):
+            self.assertFalse(check())  # newest minute already in first pass
+            budget["genetic_quote_minutes"]["DE"] = op.timestamp(start.replace(second=0)-watch.MINUTE)
+            budget["provider_status"] = "rate_limited"
+            self.assertFalse(check())
+            del budget["provider_status"]
+            budget["requested_symbols"] = op.LIMIT
+            self.assertFalse(check())
+            budget["requested_symbols"] = 1
+            self.assertEqual(check()["fills"], 1)
+            self.assertFalse(check())
+            vendor.assert_called_once()
+        book = op._read(path)
+        self.assertEqual(len(book["trades"]), 1)
+        self.assertEqual(book["trades"][0]["quote_at_utc"], latest)
+        self.assertEqual(book["trades"][0]["reason"], "STOP_OBSERVED")
+        self.assertEqual(self.report["slots"]["IL-044"]["fills_count"], 1)
+        self.assertTrue(self.report["slots"]["IL-044"]["session_fill_reconciled"])
+
+    def test_refresh_never_executes_an_older_minute_or_reopens_pending_orders(self):
+        import forward_genetic_settlement as genetic
+        path = self.root / LEDGER
+        path.parent.mkdir(parents=True, exist_ok=True)
+        current = _new_state()
+        current.update(last_session=self.market["previous"], positions={"DE": {"shares": 1.}})
+        current["pending"]["sells"] = ["DE"]
+        op._write(path, current)
+        start = self.now
+        self.report["quote_budget"] = {"requested_symbols": 1, "genetic_quote_minutes": {"DE": None}}
+        def check():
+            return watch.refresh_genetic_minute(self.lock, self.market, self.report,
+                                                start, lambda: self.now, self.advance)
+        with patch.object(op, "quote_batch") as vendor, patch.object(genetic, "settle_genetic") as engine:
+            self.assertFalse(check())
+            vendor.assert_not_called()
+            current["pending"]["sells"] = []
+            op._write(path, current)
+            vendor.return_value = {"DE": {"price": 601., "quote_at_utc": op.timestamp(start-watch.MINUTE),
+                                          "observed_at_utc": op.timestamp(start+timedelta(seconds=38))}}
+            self.assertEqual(check()["received"], [])
+            engine.assert_not_called()
+            self.assertEqual(op._read(path), current)
+
+    def test_extra_read_is_skipped_during_closing_window_and_after_late_wake(self):
+        path = self.root / LEDGER
+        path.parent.mkdir(parents=True, exist_ok=True)
+        b = _new_state()
+        b.update(last_session=self.market["previous"], positions={"DE": {"shares": 1.}})
+        op._write(path, b)
+        self.report["quote_budget"] = {"requested_symbols": 1, "genetic_quote_minutes": {"DE": None}}
+        with patch.object(op, "quote_batch") as vendor:
+            self.now = self.market["close"] - 6 * watch.MINUTE
+            self.assertFalse(watch.refresh_genetic_minute(
+                self.lock, self.market, self.report, self.now, lambda: self.now, self.advance))
+            self.now = self.open + 10 * watch.MINUTE
+            self.assertFalse(watch.refresh_genetic_minute(
+                self.lock, self.market, self.report, self.now, lambda: self.now,
+                lambda delay: self.advance(delay + 60)))
+            vendor.assert_not_called()
+
     def test_short_crossing_between_old_polls_is_sold_once_and_published_immediately(self):
         # A fresh lower minute between two higher samples, repeated below
         # the stop and followed by a rebound. No daily low or future data.
