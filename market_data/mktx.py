@@ -28,15 +28,27 @@ LOTS = {
 }
 
 
-def _records(name, lot, stamp):
+def _verified_lot(name, lot):
     encoded = json.dumps(lot, sort_keys=True, separators=(",", ":"), allow_nan=False)
     if hashlib.sha256(encoded.encode()).hexdigest() != LOTS.get(name):
         raise ValueError("Unreviewed MKTX position")
+    shares = lot if name == "GS-01" else lot["shares"]
+    fixed = (Decimal(str(shares)) * PRICE).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+    return fixed
+
+
+def opening_value(name, lot, session):
+    """Value locked by the agreement, never an executable price or spendable cash."""
+    if session != SUSPENDED:
+        raise ValueError("Wrong effective opening for MKTX")
+    return str(_verified_lot(name, lot))
+
+
+def _records(name, lot, stamp):
     recorded = datetime.fromisoformat(stamp)
     if recorded.tzinfo != timezone.utc or recorded < datetime(2026, 12, 21, 21, tzinfo=timezone.utc):
         raise ValueError("MKTX recognition requires the suspension close")
-    shares = lot if name == "GS-01" else lot["shares"]
-    fixed = (Decimal(str(shares)) * PRICE).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+    fixed = _verified_lot(name, lot)
     claim = {"action_id": ACTION, "symbol": "MKTX", "status": "unsettled",
              "effective_session": CLOSED, "recognized_session": SUSPENDED,
              "recorded_at_utc": stamp, "source_url": ISSUER, "suspension_url": NOTICE,
@@ -67,6 +79,17 @@ def verified_amount(name, book, session):
     return float(claim["fixed_cash"])
 
 
+def _protected_opening(book, session):
+    marker = book["forward_executions"][session]
+    lot = book["positions"]["MKTX"]
+    return (marker.get("prior_close_positions", {}).get("MKTX") == lot
+            and marker.get("reserved_claims", {}).get("MKTX") == opening_value("GS-01", lot, session)
+            and "MKTX" in marker.get("suspended_symbols", [])
+            and "MKTX" not in marker.get("quote_evidence", {})
+            and "MKTX" not in marker.get("target_weights", {})
+            and not any(t["ticker"] == "MKTX" and t["date"] >= CLOSED for t in book["trades"]))
+
+
 def recognize(name, book, session, now):
     if session < SUSPENDED:
         return
@@ -78,7 +101,8 @@ def recognize(name, book, session, now):
             or ACTION in book.get("receivables", {}) or book.get("paused_missing_quotes")
             or any(e.get("action_id") == ACTION for e in book.get("events", []))
             or "MKTX" in (book.get("pending") or {})
-            or (name == "GS-01" and session in book.get("forward_executions", {}))):
+            or (name == "GS-01" and session in book.get("forward_executions", {}) and
+                not _protected_opening(book, session))):
         raise ValueError("MKTX recognition requires the sealed pre-suspension lot")
     claim, event = _records(name, book["positions"]["MKTX"], now.isoformat(timespec="seconds"))
     book["positions"].pop("MKTX")

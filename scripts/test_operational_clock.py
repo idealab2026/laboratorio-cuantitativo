@@ -65,6 +65,36 @@ class OperatorClockTest(unittest.TestCase):
         return {"price": price, "quote_at_utc": mark.isoformat(),
                 "observed_at_utc": received.isoformat()}
 
+    def test_retired_name_isolated_before_budget_and_reporting_in_every_slot(self):
+        day, last = "2026-12-21", "2026-12-18"
+        opening = datetime(2026,12,21,14,30,tzinfo=UTC)
+        market = {"session":day,"previous":last,"open":opening,"close":opening+timedelta(hours=6,minutes=30)}
+        tracks = {slot:{"status":"recorded","session":last,"holdings":["MKTX"],
+                        "orders":[{"ticker":ticker,"target_session":day,"decision_session":last,
+                                   "action":"buy","target_weight":.09} for ticker in ("MKTX","BK")]}
+                  for slot in ACTIVE}
+        original = copy.deepcopy(tracks)
+        plan = clock_plan(opening-timedelta(minutes=40),market,tracks,self.sha)
+        now = opening+timedelta(minutes=4)
+        verify_prepared_lock(plan,market)
+        requested, omitted = budgeted_quote_targets(plan,limit=1,now=now,market=market)
+        self.assertEqual((requested,omitted),({"BK"},{}))
+        quote = self.observed(stamp=opening+timedelta(minutes=3))
+        report = status_report(plan,now,market,{"MKTX":quote,"BK":quote})
+        self.assertEqual(operational_clock.tradable_quotes({"MKTX":quote,"BK":quote},market),{"BK":quote})
+        for slot in ACTIVE:
+            lane=report["slots"][slot]
+            self.assertEqual(lane["excluded_orders"],["MKTX"])
+            self.assertEqual(lane["planned"],1)
+            self.assertEqual(lane["observed"],1)
+            self.assertEqual(lane["waiting"],0)
+            self.assertEqual(lane["orders"][0]["target_weight"],.09)
+            self.assertEqual(len(plan["slots"][slot]["orders"]),2)
+        self.assertEqual(tracks,original)
+        with patch.object(operational_clock,"quotes_yahoo",return_value={"BK":quote}) as vendor:
+            quote_batch(["MKTX","BK"],now,market,priority=["MKTX"])
+            vendor.assert_called_once_with(["BK"],now,market)
+
     def test_all_non_archived_daily_weekly_and_monthly_slots_share_a_clock(self):
         self.assertEqual(len(ACTIVE), 26)
         self.assertEqual(set(self.ready["slots"]), set(ACTIVE))

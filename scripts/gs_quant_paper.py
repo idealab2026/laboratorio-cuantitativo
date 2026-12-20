@@ -196,7 +196,31 @@ def validate(state):
     return True
 
 
-def _opening_context(book, session):
+def execution_scope(slot, positions, weights, session):
+    """Apply listing eligibility to a sealed instruction, never redistribute."""
+    suspended = (set(positions) | set(weights)) & unavailable_symbols(session)
+    excluded = set(suspended)
+    if slot == "GS-04":
+        # A pair is a single trade idea. Never initiate one naked leg.
+        for pair in PAIRS:
+            if suspended.intersection(pair):
+                excluded.update(set(pair) & set(weights))
+    targets = {t: w for t, w in weights.items() if t not in excluded}
+    validate_targets(slot, targets, set(weights))
+    required = (set(positions) - suspended) | set(targets)
+    scope = {}
+    if suspended:
+        claims = {}
+        for ticker in sorted(suspended & set(positions)):
+            if ticker != "MKTX":
+                raise ValueError("Unverified GS corporate entitlement")
+            claims[ticker] = mktx.opening_value(slot, positions[ticker], session)
+        scope = {"suspended_symbols": sorted(suspended), "reserved_claims": claims,
+                 "excluded_targets": sorted(excluded & set(weights))}
+    return required, targets, scope
+
+
+def _opening_context(book, session, slot=None):
     """Use pre-open holdings for ex-date economics after an observed rebalance."""
     marker = book.get("forward_executions", {}).get(session)
     if marker is None:
@@ -228,6 +252,16 @@ def _opening_context(book, session):
         references=marker["previous_closes"]
         observations=marker["quote_evidence"]
         required=set(prior)|set(weights)
+        excluded = set()
+        if slot and (marker.get("suspended_symbols") or
+                     (set(prior) | set(book["signals"][-1]["weights"])) & unavailable_symbols(session)):
+            signed = book["signals"][-1]
+            required, expected, scope = execution_scope(slot, prior, signed["weights"], session)
+            if (not scope or weights != expected or marker["target_count"] != len(expected)
+                    or signed["sha256"] != sha({k:v for k,v in signed.items() if k != "sha256"})
+                    or any(marker.get(k) != v for k,v in scope.items())):
+                raise ValueError("GS suspension mismatch")
+            excluded = set(scope["suspended_symbols"])
         if (not math.isfinite(prior_cash) or prior_cash<0 or not isinstance(weights,dict)
                 or set(references)!=required or set(observations)!=required
                 or not hexadecimal(marker.get("source_view_sha256"),64)):
@@ -239,6 +273,16 @@ def _opening_context(book, session):
         from operational_clock import _quote_valid
         if any(not _quote_valid(observations[t],stamp,{"open":opening}) for t in required):
             raise ValueError
+        if excluded:
+            nav = (prior_cash + sum(q*observations[t]["price"] for t,q in prior.items() if t not in excluded)
+                   + sum(map(float, scope["reserved_claims"].values()))
+                   + mktx.verified_amount(slot, book, book["last_session"]))
+            if not math.isclose(nav, marker["opening_nav"], rel_tol=0, abs_tol=1e-7):
+                raise ValueError("Invalid GS reserved value")
+            for t in required:
+                target = math.trunc(nav * weights.get(t,0.) / observations[t]["price"] * 1e6) / 1e6
+                if not math.isclose(book["positions"].get(t,0.), target, rel_tol=0, abs_tol=1e-8):
+                    raise ValueError("Invalid executable GS weight")
         reconstructed=dict(prior)
         for fill in fills:
             qty,price,fee=float(fill["shares"]),float(fill["price"]),float(fill["fee"])
@@ -257,13 +301,14 @@ def _opening_context(book, session):
             raise ValueError
     except (ValueError,TypeError,KeyError,AttributeError,OverflowError) as exc:
         raise ValueError("Observed GS accounting or quote evidence is inconsistent") from exc
-    return prior, marker
+    return {t:q for t,q in prior.items() if t not in excluded}, marker
 
 
 def _opening_result(marker):
     return {"status":"observed", "target_count":marker["target_count"],
             "fills":marker["fills_count"], "fees":marker["fees"],
-            "signal_sha256":marker["signal_sha256"], "lock_sha256":marker["lock_sha256"]}
+            "signal_sha256":marker["signal_sha256"], "lock_sha256":marker["lock_sha256"],
+            **{k:marker[k] for k in ("suspended_symbols","excluded_targets") if k in marker}}
 
 
 def advance_book(slot,old,session,previous,next_session,now,source,history_hashes,panel,universe):
@@ -273,9 +318,9 @@ def advance_book(slot,old,session,previous,next_session,now,source,history_hashe
         raise ValueError("Session gap: manual mark-only recovery required")
     if not b["last_session"] and session!=START:
         raise ValueError("Initial session missed; no retroactive launch")
+    prior_positions, observed = _opening_context(b, session, slot)
     mktx.recognize(slot, b, session, now)
     bars=source["bars"]; held=set(b["positions"])
-    prior_positions, observed = _opening_context(b, session)
     if (held | set(prior_positions)) & unavailable_symbols(session):
         raise ValueError("Suspended GS holding requires review")
     if any(t not in bars or bars[t].get("split") for t in held | set(prior_positions)):
@@ -315,9 +360,11 @@ def advance_book(slot,old,session,previous,next_session,now,source,history_hashe
         execution.update(signal_sha256=p["sha256"],target_count=len(weights))
         suspended = sorted(required & unavailable_symbols(session))
         if suspended:
-            b["diagnostic"]="opening_rebalance_cancelled_suspended_security"
-            execution.update(status="cancelled", reason="listing_suspended_corporate_action",
-                             missing_symbols=suspended)
+            # With no observed receipt, a halt alone cannot explain why the
+            # rest did not trade. Record both facts without inventing fills.
+            b["diagnostic"]="opening_rebalance_cancelled_no_observed_execution"
+            execution.update(status="cancelled", reason="no_observed_open_execution",
+                             suspended_symbols=suspended)
         elif session >= OBSERVED_OPEN_REQUIRED_FROM:
             # A daily bar proves a mark, not that an order was observed at the
             # open. Keep the existing position and freeze a fresh decision below.
@@ -357,8 +404,9 @@ def advance_book(slot,old,session,previous,next_session,now,source,history_hashe
     b["last_session"]=session
     b["pending"]=None
     try:
-        weights=targets_for(slot,panel)
-        if set(weights) & unavailable_symbols(next_session):
+        blocked = unavailable_symbols(next_session)
+        weights=targets_for(slot,{t:series for t,series in panel.items() if t not in blocked})
+        if set(weights) & blocked:
             raise ValueError("Suspended security in GS selection")
         validate_targets(slot,weights,universe)
         signal={"signal_session":session,"target_session":next_session,
@@ -380,9 +428,9 @@ def recover_missed_mark(slot, old, day, now, source):
     _,previous,target,next_open=dates_for(day)
     if b["last_session"]!=previous or now<next_open:
         raise ValueError("Not an expired consecutive mark session")
+    prior_positions, observed = _opening_context(b, day, slot)
     mktx.recognize(slot, b, day, now)
     bars=source["bars"]
-    prior_positions, observed = _opening_context(b, day)
     if any(t not in bars or bars[t].get("split") for t in set(b["positions"]) | set(prior_positions)):
         raise ValueError("Missing held quote or split during missed mark")
     pending=b["pending"]
