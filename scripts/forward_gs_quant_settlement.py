@@ -14,7 +14,6 @@ from operational_clock import _quote_valid, timestamp, verify_lock
 from native_forward_settlement import _source_at
 import gs_quant_paper as gs
 from market_data import mktx
-from market_data.revisions import unavailable_symbols
 
 ROOT = Path(__file__).resolve().parents[1]
 LEDGER = "data/gs-quant-paper.json"
@@ -55,19 +54,17 @@ def freeze_cohort(state, source, market, now):
             if issued.tzinfo is None or not previous_close <= issued <= now < market["open"]:
                 raise ValueError("signal_time")
             gs.validate_targets(slot, pending["weights"], universe)
-            required = set(book["positions"]) | set(pending["weights"])
-            suspended = sorted(required & unavailable_symbols(market["session"]))
-            if suspended:
-                # The signed rebalance is indivisible. No dropping a target,
-                # renormalising the weights or querying a halted instrument.
+            required, weights, scope = gs.execution_scope(
+                slot, book["positions"], pending["weights"], market["session"])
+            if scope and not required:
                 lanes[slot] = {"ready": False, "reason": "listing_suspended_corporate_action",
-                               "suspended_symbols": suspended, "signal_sha256": pending["sha256"]}
+                               **scope, "signal_sha256": pending["sha256"]}
                 continue
             if not required or not required <= source["bars"].keys():
                 raise ValueError("missing_previous_closes")
             refs = {t: source["bars"][t]["close"] for t in sorted(required)}
             lanes[slot] = {"ready": True, "reason": None,
-                           "book_sha256": gs.sha(book), "signal_sha256": pending["sha256"],
+                           **scope, "book_sha256": gs.sha(book), "signal_sha256": pending["sha256"],
                            "required_tickers": sorted(required), "previous_closes": refs,
                            "source_view_sha256": source["view_sha256"]}
         except (ValueError, KeyError, TypeError, OverflowError):
@@ -103,16 +100,9 @@ def settle_gs(lock, now, market, quotes, *, read=_read, original=_source_at, omi
                 raise ValueError("Conflicting GS execution lock")
             results[slot] = {"status": "already_settled", "fills": marker["fills_count"]}
             continue
-        suspended = sorted((set(source_book["positions"]) |
-                            set((source_book.get("pending") or {}).get("weights", {})))
-                           & unavailable_symbols(market["session"]))
-        if suspended:
-            results[slot] = {"status": "not_ready", "fills": 0,
-                             "reason": "listing_suspended_corporate_action",
-                             "suspended_symbols": suspended}
-            continue
         if not lane.get("ready"):
-            results[slot] = {"status": "not_ready", "fills": 0}
+            results[slot] = {"status": "not_ready", "fills": 0,
+                             **{k:lane[k] for k in ("reason","suspended_symbols") if k in lane}}
             continue
         if slot in omitted:
             results[slot] = {"status": "quote_capacity_blocked", "fills": 0}
@@ -121,9 +111,16 @@ def settle_gs(lock, now, market, quotes, *, read=_read, original=_source_at, omi
             results[slot] = {"status": "opening_window_missed", "fills": 0}
             continue
         pending = source_book.get("pending") or {}
-        required = set(source_book["positions"]) | set(pending.get("weights", {}))
+        try:
+            required, weights, scope = gs.execution_scope(
+                slot, source_book["positions"], pending["weights"], market["session"])
+        except (ValueError, KeyError, TypeError):
+            results[slot] = {"status": "corporate_action_review_required", "fills": 0}
+            continue
         if (gs.sha(source_book) != lane.get("book_sha256") or book != source_book or
                 pending.get("sha256") != lane.get("signal_sha256") or
+                not required or any(lane.get(k) != scope.get(k)
+                    for k in ("suspended_symbols", "reserved_claims", "excluded_targets")) or
                 required != set(lane.get("required_tickers", [])) or
                 set(lane.get("previous_closes", {})) != required):
             results[slot] = {"status": "source_changed", "fills": 0}
@@ -139,14 +136,15 @@ def settle_gs(lock, now, market, quotes, *, read=_read, original=_source_at, omi
         if any(not .70 <= found[t]["price"] / lane["previous_closes"][t] <= 1.30 for t in required):
             results[slot] = {"status": "corporate_action_review_required", "fills": 0}
             continue
-        nav = book["cash"] + sum(q * found[t]["price"] for t,q in book["positions"].items())
+        reserved = scope.get("reserved_claims", {})
+        nav = (book["cash"] + sum(q * found[t]["price"] for t,q in book["positions"].items()
+                                  if t not in reserved) + sum(map(float, reserved.values())))
         # Entitlements contribute to NAV only. The cash constraint below
         # continues to use settled cash and the observed fills exclusively.
         nav += mktx.verified_amount(slot, book, market["previous"])
         if not math.isfinite(nav) or nav <= 0:
             results[slot] = {"status": "invalid_opening_nav", "fills": 0}
             continue
-        weights = pending["weights"]
         desired = {t: math.trunc(nav * w / found[t]["price"] * 1e6) / 1e6
                    for t,w in weights.items()}
         fills = []
@@ -169,6 +167,8 @@ def settle_gs(lock, now, market, quotes, *, read=_read, original=_source_at, omi
         result = updated["books"][slot]
         result["cash"] = cash
         result["positions"] = {t:q for t,q in desired.items() if q}
+        # Keep every validated lot intact until the closing corporate action.
+        result["positions"].update({t: book["positions"][t] for t in reserved})
         result["trades"].extend(fills)
         result["pending"] = None
         result.setdefault("forward_executions", {})[market["session"]] = {
@@ -180,9 +180,11 @@ def settle_gs(lock, now, market, quotes, *, read=_read, original=_source_at, omi
             "quote_evidence": {t: {"price": found[t]["price"],
                                    "quote_at_utc": found[t]["quote_at_utc"],
                                    "observed_at_utc": found[t]["observed_at_utc"]} for t in sorted(required)},
-            "target_count": len(weights), "fills_count": len(fills),
+            **scope, "target_count": len(weights), "fills_count": len(fills),
             "fees": sum(f["fee"] for f in fills), "observed_at_utc": timestamp(now),
             "execution": "forward_observed_paper"}
+        if scope:
+            gs._opening_context(result, market["session"], slot)
         results[slot] = {"status": "settled_native_paper", "fills": len(fills)}
     gs.validate(updated)
     return ({LEDGER: updated} if updated != current else {}), results

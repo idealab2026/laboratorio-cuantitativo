@@ -69,6 +69,25 @@ class DebateTests(unittest.TestCase):
         lock = clock_plan(preopen, market, {}, "a" * 40, debate_lane=lane)
         return first, market, lane, lock
 
+    def test_retired_target_does_not_reallocate_or_block_other_names(self):
+        from unittest.mock import patch
+        book, market, _, _ = self.friday_plan()
+        book["pending"]["targets"]=["AAA","HALT"]
+        book["decisions"][-1]["targets"]=["AAA","HALT"]
+        book["state_sha256"]=sha(book)
+        prep=OPEN-timedelta(minutes=5)
+        now=OPEN+timedelta(minutes=2)
+        quote={"price":125.,"quote_at_utc":OPEN.isoformat(),"observed_at_utc":now.isoformat()}
+        with patch("market_data.revisions.unavailable_symbols",return_value={"HALT"}):
+            lane=freeze_open(book,frame(5,FRIDAY),market,prep)
+            self.assertEqual(lane["required_tickers"],["AAA"])
+            lock=clock_plan(prep,market,{},"a"*40,debate_lane=lane)
+            after,status=settle_open(book,book,lane,lock,now,market,{"AAA":quote,"HALT":quote})
+            self.assertEqual(status,"settled_native_paper")
+            self.assertEqual(set(after["holdings"]),{"AAA"})
+            self.assertEqual(after["events"][-1]["suspended_symbols"],["HALT"])
+            self.assertEqual(book["pending"]["targets"],["AAA","HALT"])
+
     def test_observed_next_open_is_idempotent_and_closes_without_duplicate(self):
         first, market, lane, lock = self.friday_plan()
         self.assertEqual(len(first["decisions"][-1]["source_views"]), 6)

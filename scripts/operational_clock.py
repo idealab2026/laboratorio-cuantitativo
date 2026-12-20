@@ -147,7 +147,12 @@ def clock_plan(now, market, tracks, commit, *, fx_reference=None, gs_lanes=None,
                                  or slot in ("IL-037", "IL-040", "IL-042", "IL-044"))
                 and isinstance(record, dict) else []),
         }
-        excluded = sorted(suspended.intersection(slots[slot]["monitor_tickers"]))
+        # Preserve every signed instruction for native reconciliation. Only
+        # executable instruments enter the quote budget and public waiting list.
+        names = {o["ticker"] for o in slots[slot]["orders"]}
+        if isinstance(record, dict):
+            names.update(record.get("holdings", []))
+        excluded = sorted(suspended & names)
         if excluded:
             slots[slot]["suspended_symbols"] = excluded
             slots[slot]["monitor_tickers"] = sorted(set(slots[slot]["monitor_tickers"]) - suspended)
@@ -288,9 +293,10 @@ def record_opening_quote_diagnostic(lane, previous_lane, frozen_lane, evidence, 
     if (lane.get("planned", 0) == 0 or
             evidence.get("status") not in ("awaiting_fresh_open_quotes", "opening_window_missed")):
         return
-    required = sorted(set(frozen_lane.get("monitor_tickers", [])) |
-                      {r["ticker"] for r in frozen_lane.get("orders", [])})
-    missing = sorted(set(evidence.get("missing", [])))
+    required = sorted((set(frozen_lane.get("monitor_tickers", [])) |
+                       {r["ticker"] for r in frozen_lane.get("orders", [])})
+                      - set(frozen_lane.get("suspended_symbols", ())))
+    missing = sorted(set(evidence.get("missing", [])) - set(frozen_lane.get("suspended_symbols", ())))
     if not set(missing).issubset(required):
         raise ValueError("Opening quote diagnostic contains an unexpected ticker")
     previous = previous_lane.get("opening_quote_diagnostic", {})
@@ -332,6 +338,24 @@ def matching_prior_report(lock, prior):
     return None
 
 
+def tradable_quotes(quotes, market):
+    from market_data.revisions import unavailable_symbols
+    blocked = unavailable_symbols(market["session"])
+    return {t:q for t,q in quotes.items() if t not in blocked}
+
+
+def executable_orders(lane):
+    return [o for o in lane["orders"] if o["ticker"] not in lane.get("suspended_symbols", ())]
+
+
+def public_exclusions(lane):
+    if not lane.get("suspended_symbols"):
+        return {}
+    return {"suspended_symbols": lane["suspended_symbols"],
+            "excluded_orders": [o["ticker"] for o in lane["orders"]
+                                if o["ticker"] in lane["suspended_symbols"]]}
+
+
 def status_report(lock, now, market, quotes, prior=None, *, run_id=None):
     verify_lock(lock, market, now)
     prior = matching_prior_report(lock, prior)
@@ -343,7 +367,7 @@ def status_report(lock, now, market, quotes, prior=None, *, run_id=None):
             continue
         saved = {r["ticker"]: r for r in prev.get("orders", []) if r.get("status") == "price_observed"}
         rows = []
-        for proposal in entry["orders"]:
+        for proposal in executable_orders(entry):
             ticker = proposal["ticker"]
             prior_observation = saved.get(ticker)
             quote = quotes.get(ticker)
@@ -388,7 +412,7 @@ def status_report(lock, now, market, quotes, prior=None, *, run_id=None):
             "planned": counts["planned"], "observed": counts["observed"],
             "waiting": counts["waiting"], "holdings_count": entry["holdings_count"],
             "exit_only_ready": bool(entry.get("exit_only_ready")),
-            "orders": rows,
+            "orders": rows, **public_exclusions(entry),
         }
     result = {
         "schema": SCHEMA, "session": lock["session"],
@@ -527,6 +551,7 @@ def budgeted_quote_targets(lock, prior=None, *, limit=LIMIT, now=None, market=No
             elif slot in ("IL-040", "IL-042") and monitored:
                 monitored.add("EURUSD=X")
         remaining |= monitored
+        remaining.difference_update(lane.get("suspended_symbols", ()))
         if not remaining or not (lane.get("execution_ready") or lane.get("exit_only_ready")):
             continue
         if len(requested | remaining) > limit:
@@ -576,7 +601,10 @@ def quote_batch(tickers, now, market, *, diagnostics=None, priority=()):
     """
     # Give previously missing symbols the first opportunity to obtain a
     # fresh observation, within the SAME hard budget; no extra calls.
+    from market_data.revisions import unavailable_symbols
     universe = set(tickers)
+    if market.get("session"):
+        universe.difference_update(unavailable_symbols(market["session"]))
     urgent = universe.intersection(priority)
     symbols = sorted(urgent) + sorted(universe - urgent)
     if len(symbols) > LIMIT:
@@ -890,11 +918,11 @@ def main(argv=None):
                                        else "source_stale_or_unavailable"),
                              "exit_only_ready": bool(p["exit_only_ready"]),
                              "source_session": p["source_session"],
-                             "planned": p["orders_count"], "observed": 0,
-                             "waiting": p["orders_count"], "holdings_count": p["holdings_count"],
+                             "planned": len(executable_orders(p)), "observed": 0, **public_exclusions(p),
+                             "waiting": len(executable_orders(p)), "holdings_count": p["holdings_count"],
                              "orders": [{**o, "status": "pending_open", "observed_price": None,
                                          "quote_at_utc": None, "observed_at_utc": None, "source": None}
-                                        for o in p["orders"]]}
+                                        for o in executable_orders(p)]}
                       for slot, p in lock["slots"].items()},
                   "gs_lanes": {slot: {"status": "before_open" if lane.get("ready") else "not_ready",
                                       "fills": 0,
@@ -994,6 +1022,11 @@ def main(argv=None):
         for ledger_path, book in {**updated, **ml_updated, **classic_updated, **ahp_updated, **timesfm_updated, **genetic_updated, **gs_updated, **debate_updated}.items():
             _write(ROOT / ledger_path, book)
         if "gs_lanes" in lock:
+            for slot, lane in lock["gs_lanes"].items():
+                if lane.get("suspended_symbols") and slot in gs_evidence:
+                    gs_evidence[slot]["suspended_symbols"] = lane["suspended_symbols"]
+                    if not lane.get("ready"):
+                        gs_evidence[slot]["reason"] = lane["reason"]
             report["gs_lanes"] = gs_evidence
         report["settlement"] = "native_forward_010_through_027_037_through_044"
         for slot, result in {**evidence, **ml_evidence, **classic_evidence, **ahp_evidence, **timesfm_evidence, **genetic_evidence}.items():
@@ -1118,6 +1151,7 @@ def main(argv=None):
             if not closed_events:
                 continue
             expected = set(lock["slots"][slot].get("monitor_tickers", []))
+            expected |= set(lock["slots"][slot].get("suspended_symbols", [])) & set(original["positions"])
             if expected != set(original["positions"]):
                 raise ValueError(f"{slot}: weekly sold names differ from locked holdings")
             by_symbol = {e["ticker"]: e for e in closed_events}

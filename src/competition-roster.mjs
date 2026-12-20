@@ -128,9 +128,9 @@ export function filterStrategyCandidates(doc,{group="",query=""}={}){
 }
 
 /** Present GS paper books in the same ranking without changing their identity or history. */
-// Do not edit the frozen signal or present part of an indivisible plan.
-export function gsSuspended(signal){
- return signal?.target_session>="2026-12-21"&&Object.hasOwn(signal.weights||{},"MKTX");
+// A suspended instrument keeps its original weight in the signed decision.
+export function gsSuspended(signal,ticker="MKTX"){
+ return signal?.target_session>="2026-12-21"&&ticker==="MKTX"&&Object.hasOwn(signal.weights||{},ticker);
 }
 export function gsCompetitionRows(doc){
  if(!doc)return [];
@@ -146,7 +146,7 @@ export function gsCompetitionRows(doc){
   for(const p of history){peak=Math.max(peak,p.nav);drawdown=Math.min(drawdown,100*(p.nav/peak-1));}
   const activity=b.status==="awaiting_first_signal"?"Pendiente de primer cierre":
    b.status==="blocked"?"Bloqueado: "+(b.diagnostic||"sin evidencia"):
-   gsSuspended(b.pending)?"Rebalanceo bloqueado por la suspensión de MKTX":
+   gsSuspended(b.pending)?Object.keys(b.pending.weights).filter(t=>!gsSuspended(b.pending,t)).length+" objetivos · MKTX excluida por fusión · "+b.pending.target_session:
    b.pending?"Señal fijada · "+Object.keys(b.pending.weights||{}).length+" objetivos · "+b.pending.target_session:
    "Sin nueva señal";
   return {id,name:id+" · "+b.name,group:"GS Quant · investigación",gs:true,benchmark:id==="GS-SPY",
@@ -154,7 +154,7 @@ export function gsCompetitionRows(doc){
     last_session:last?.date??null,session_count:history.length,initial_capital:doc.initial_capital,
     last_equity:last?.nav??null,return_pct:last?100*(last.nav/doc.initial_capital-1):null,
     day_return_pct:last&&previous?100*(last.nav/previous.nav-1):null,
-    positions:Object.keys(b.positions).length,pending_orders:b.pending&&!gsSuspended(b.pending)?Object.keys(b.pending.weights||{}).length:0,
+    positions:Object.keys(b.positions).length,pending_orders:Object.keys(b.pending?.weights||{}).filter(t=>!gsSuspended(b.pending,t)).length,
     risk:{max_drawdown_pct:history.length?drawdown:null},history,comparison:{eligible:false},
     comparison_note:"Campaña desde el 25/11; aperturas anteriores simuladas con OHLC"}};
  });

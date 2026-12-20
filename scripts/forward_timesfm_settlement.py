@@ -12,7 +12,7 @@ import math
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from operational_clock import _quote_valid, digest, timestamp, verify_lock
+from operational_clock import _quote_valid, digest, timestamp, verify_lock, tradable_quotes
 from native_forward_settlement import _source_at
 from timesfm_strategy import run as weekly_engine
 from timesfm_strategy import daily_run as daily_engine
@@ -209,6 +209,7 @@ def verified_weekly_exit_fills(lock, market, original, current, policy):
 
 def settle_timesfm(lock, now, market, quotes, *, reader=read, frozen=_source_at):
     verify_lock(lock, market, now)
+    quotes = tradable_quotes(quotes, market)
     results, evidence = {}, {}
     is_exit_time = _preclose(now, market)
     for family, (state_path, config_path, slots) in COHORTS.items():

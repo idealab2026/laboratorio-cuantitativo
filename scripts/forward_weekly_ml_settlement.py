@@ -13,7 +13,7 @@ import sys
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from operational_clock import _quote_valid, digest, timestamp, verify_lock
+from operational_clock import _quote_valid, digest, timestamp, verify_lock, tradable_quotes
 from native_forward_settlement import _source_at
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -169,8 +169,9 @@ def _weekly_exit(book, slot, lock, now, market, quotes, policy):
     independent paper sale. Each sell has an immutable idempotency marker.
     """
     expected = set(book["positions"])
-    frozen = set(lock["slots"][slot].get("monitor_tickers", []))
-    if not expected or book["pending"] or not expected <= frozen:
+    lane = lock["slots"][slot]
+    frozen = set(lane.get("monitor_tickers", []))
+    if not expected or book["pending"] or not expected <= frozen | set(lane.get("suspended_symbols", [])):
         return None
     start = market["close"] - timedelta(minutes=5)
     fresh = {}
@@ -248,6 +249,7 @@ def _weekly_exit(book, slot, lock, now, market, quotes, policy):
 def settle_weekly(lock, now, market, quotes, *, reader=read, frozen=_source_at):
     """Compute fresh next-open buys and evidence, without mutating the filesystem."""
     verify_lock(lock, market, now)
+    quotes = tradable_quotes(quotes, market)
     output = {}
     observations = {}
     source = frozen(lock["source_commit"], LEDGER)

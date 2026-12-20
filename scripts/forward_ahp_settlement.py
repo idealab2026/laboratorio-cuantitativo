@@ -13,7 +13,7 @@ import sys
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from operational_clock import _quote_valid, digest, timestamp, verify_lock
+from operational_clock import _quote_valid, digest, timestamp, verify_lock, tradable_quotes
 from native_forward_settlement import _source_at
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -53,6 +53,7 @@ def _evidence(lock, key, fresh):
 
 def settle_ahp(lock, now, market, quotes, *, reader=read, frozen=_source_at):
     verify_lock(lock, market, now)
+    quotes = tradable_quotes(quotes, market)
     lane = lock["slots"][SLOT]
     if not lane["execution_ready"] or lane["source_session"] != market["previous"]:
         return {}, {SLOT: {"status": "not_ready", "fills": 0}}
