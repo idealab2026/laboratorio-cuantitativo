@@ -105,5 +105,74 @@ class Structure(unittest.TestCase):
                 audit_destinations(self.f,self.record,{**real,"sub-9-10-7":page},self.printed["pdf"]["pages"])
 
 
+
+
+class FigureReadback(unittest.TestCase):
+    """The layout and reader must agree even when a table spans a folio."""
+    frame = {"version":"v1", "sections":[["summary","Resumen"]],
+             "subsections":{"summary":["Ejemplo"]}, "plan":{"1.1":["chart:result","table:values"]}}
+    markup = (
+        '<h3 data-mc-key="main:1.1" id="a">1.1. Ejemplo</h3>'
+        '<figure data-mc-key="chart:result" id="b"><h4>Ingresos</h4>'
+        '<div class="figure-panel"><svg><title>Metadato</title><path><title>Flujo</title></path>'
+        '<text>15,40 %</text></svg></div><figcaption>Fuente</figcaption></figure>'
+        '<div class="data-block"><div class="caption">Importes</div><div class="table-wrap">'
+        '<table data-mc-key="table:values" id="c"><thead><tr><th>Año</th><th>Valor</th></tr></thead>'
+        '<tbody><tr><td>2025</td><td>25</td></tr><tr><td>2026</td><td>26</td></tr></tbody></table></div></div>')
+    raw = ("1.1. Ejemplo\nIngresos\n15,40 %\nFuente\nAño Valor\n2025 25\nImportes"
+           "\n@IdeaLabES\n@IdeaLabES\n@IdeaLabES\n@IdeaLabES\fIDEA LAB MIDAS / EX\n"
+           "MIDAS · 2 / 2 @IdeaLabES\nAño Valor\n2026 26\f")
+
+    def read(self, markup=None, raw=None, mutate=None):
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        from thesis_contract import print_inventory, verified_extraction
+        with TemporaryDirectory() as folder, patch("subprocess.check_output", return_value=raw or self.raw):
+            web, pdf = Path(folder)/"index.html", Path(folder)/"proof.pdf"
+            web.write_text(markup or self.markup, encoding="utf-8")
+            pdf.write_bytes(b"fixture")
+            rendered = print_inventory("EX", self.frame, web, pdf)
+            if mutate:
+                mutate(rendered["pdf"]["elements"])
+            gate = {"reviewer":"test", "reviewed_at":"2026-12-20"}
+            verified_extraction("EX", self.frame, {"rendered":rendered}, gate, web, pdf)
+            return rendered["pdf"]["elements"]
+
+    def test_title_svg_metadata_and_exact_continuation_header(self):
+        items = self.read()
+        self.assertEqual(items[1]["text"], "Ingresos 15,40 % Fuente")
+        self.assertEqual([x["page"] for x in items], [1,1,1])
+
+    def test_undeclared_content_still_fails(self):
+        for extra in ("<h4>Otro</h4>", "<h5>Otro</h5>", "<table></table>", "<figure></figure>"):
+            with self.subTest(extra=extra), self.assertRaisesRegex(ValueError, "no declarado"):
+                self.read(markup=self.markup + extra)
+        for label in ('<h4 id="sub-2">', '<h4 data-mc-part="2">', '<h4>Otro</h4><h4>'):
+            with self.subTest(label=label), self.assertRaisesRegex(ValueError, "no declarado"):
+                self.read(markup=self.markup.replace("<h4>",label,1))
+
+    def test_neither_a_split_panel_nor_a_changed_cell_can_pass(self):
+        for old,new in (("Ingresos\n","Ingresos\f"), ("15,40 %\n","15,40 %\f"),
+                        ("15,40 %","15,04 %"), ("2026 26","2026 25"), ("Año Valor\n2026","Año Coste\n2026"),
+                        ("2025 25","2025 25 Año Valor")):
+            with self.subTest(old=old,new=new), self.assertRaises(ValueError):
+                self.read(raw=self.raw.replace(old,new))
+
+    def test_shortened_pdf_manifest_or_wrong_page_fails(self):
+        with self.assertRaisesRegex(ValueError,"contenido distinto"):
+            self.read(mutate=lambda a:a[1].update(text="Ingresos"))
+        with self.assertRaisesRegex(ValueError,"posición PDF"):
+            self.read(mutate=lambda a:a[1].update(page=2))
+
+    def test_common_template_and_meta_use_the_same_print_rule(self):
+        from thesis_identity import identity_layer, FIGURE_PRINT_STYLE
+        from thesis_contract import document_nodes
+        self.assertIn(FIGURE_PRINT_STYLE,identity_layer(ROOT,"EX","cover"))
+        self.assertIn("display:inline-block",FIGURE_PRINT_STYLE)
+        article=(ROOT/"research/meta/2026-12-20/index.html").read_text(encoding="utf-8")
+        self.assertEqual(article.count(FIGURE_PRINT_STYLE),1)
+        self.assertEqual(len(document_nodes(Tree(article).root,load_thesis_framework())),389)
+
+
 if __name__=="__main__":
     unittest.main()
