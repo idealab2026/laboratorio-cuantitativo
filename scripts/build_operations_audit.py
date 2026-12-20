@@ -1023,6 +1023,16 @@ def build(signal_tracks=None):
             continue
         actions=normalize_ledger(book,filename)
         mergers=corporate_events(book) if filename=="classic_sp500_state/ledger.json" else []
+        if book.get("cash_rights"):
+            if str(ROOT) not in sys.path:
+                sys.path.insert(0,str(ROOT))
+            from market_data import cash_rights
+            cash_rights.value(book,datetime.now(timezone.utc).date().isoformat())
+            for ticker,right in book["cash_rights"].items():
+                lot=right["original_position"]
+                qty=lot.get("shares",lot.get("quantity")) if isinstance(lot,dict) else lot
+                mergers.append((ticker,None,{**right,"original_position":{"shares":qty},
+                                             "fixed_cash_receivable":right["fixed_usd"]}))
         mergers_by_day=defaultdict(list)
         for previous,successor,event in mergers:
             mergers_by_day[event["date"]].append((previous,successor,event))

@@ -446,3 +446,16 @@ ningún recibo previo de recuperación de señales y ausencia de plan ya congela
 Añade `recovered_signal_receipts` y conserva efectivo, posiciones, operaciones y
 todas las valoraciones previas. Una señal vacía queda registrada igualmente y no
 se repite. El cierre ya contabilizado nunca se liquida otra vez.
+
+### Fusiones íntegramente en efectivo y valores retirados
+
+La competición conserva la decisión original y separa el valor retirado antes de pedir precios. Las órdenes independientes mantienen sus pesos. En GS-04 se excluyen las dos patas de una pareja afectada para no abrir una posición sin cobertura. Una cotización ausente por sí sola no acredita una retirada.
+
+Para una nueva adquisición íntegramente en efectivo en USD, el registro verificado es `market_data/symbol_lifecycle_review.json`. La entrada de `retired` identifica la fecha efectiva, el documento del emisor en la SEC, la fecha de exclusión `exclude_from` y la causa `acquired` o `taken_private`. Registrar los términos confirmados antes de cerrar el plan de la sesión afectada. Conservar las fechas y fuentes de los registros anteriores. El objeto `cash_terms` contiene los siguientes datos.
+
+- `kind` vale `all_cash`.
+- `usd_per_share` contiene el importe contractual por acción como texto decimal.
+- `previous_session` identifica la sesión anterior de la cartera con derecho al cobro.
+- `notice` enlaza el anuncio oficial de Nasdaq o NYSE.
+
+La validación de la sesión y del lote precede a la conversión. El diario conserva en `cash_rights` la posición original, las fuentes, la fecha, el importe y su huella. La cartera suma el derecho una sola vez a su patrimonio, usa el cambio observado en las carteras en euros y deja el efectivo disponible intacto. Verificar por separado el pago. No tratar una fusión mixta, una posición corta, un canje de acciones o una oferta sin cierre confirmado como una adquisición en efectivo. Los expedientes anteriores, incluido MKTX, conservan sus propios controles sobre los lotes ya verificados.

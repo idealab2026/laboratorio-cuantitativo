@@ -90,7 +90,9 @@ def process_session(state, config, date, previous, bars, *, fx_entry, fx_mark):
     core._positive(fx_mark, "FX at close")
     p = config["execution"]
     result = copy.deepcopy(state)
+    from market_data import cash_rights
     for book_name, book in result["books"].items():
+        cash_rights.recognize(book, date, previous)
         for ticker, pos in book["positions"].items():
             row = bars[ticker]
             split = float(row.get("split", 0))
@@ -159,7 +161,7 @@ def process_session(state, config, date, previous, bars, *, fx_entry, fx_mark):
                 })
                 book["events"].append({"date": date, "type": "sell", "ticker": ticker})
             book["positions"] = {}
-        book["nav"] = book["cash"] + sum(pos["shares"] * marked[ticker] for ticker, pos in book["positions"].items())
+        book["nav"] = book["cash"] + cash_rights.value(book, date, fx=fx_mark) + sum(pos["shares"] * marked[ticker] for ticker, pos in book["positions"].items())
         if not math.isfinite(book["nav"]) or book["nav"] < 0:
             raise ValueError("Invalid EUR NAV")
         book["equity"].append({"date": date, "nav": book["nav"]})
@@ -181,7 +183,9 @@ def mark_unobserved_exit(state, config, date, previous, bars, *, fx_mark):
         raise ValueError("Passive TimesFM exit mark requires a continuous open holding")
     rate = core._positive(fx_mark, "observed EURUSD mark")
     result = copy.deepcopy(state)
+    from market_data import cash_rights
     for name, book in result["books"].items():
+        cash_rights.recognize(book, date, previous)
         for ticker, pos in book["positions"].items():
             if pos["entry_date"] > date or float(pos["shares"]) <= 0:
                 raise ValueError("Invalid/future-dated passive TimesFM holding: " + ticker)
@@ -199,7 +203,7 @@ def mark_unobserved_exit(state, config, date, previous, bars, *, fx_mark):
                                    "orders": expired})
         marked = {ticker: core._positive(bars[ticker]["close"], "passive close " + ticker) / rate
                   for ticker in book["positions"]}
-        book["nav"] = float(book["cash"]) + sum(
+        book["nav"] = float(book["cash"]) + cash_rights.value(book, date, fx=rate) + sum(
             float(position["shares"]) * marked[ticker]
             for ticker, position in book["positions"].items())
         if not math.isfinite(book["nav"]) or book["nav"] < 0:
@@ -271,8 +275,9 @@ def run(config_path, state_path):
             # but do not generate or invent it after its next open occurred.
             state = copy.deepcopy(state)
             state["missing_signals"].append(state["last_session"])
+        from market_data import cash_rights
         stalled_exit = (day >= "2026-11-10" and
-                        bool(state["books"]["timesfm_daily"]["positions"]))
+                        bool(set(state["books"]["timesfm_daily"]["positions"]) - cash_rights.due(day)))
         # Expired pending orders are not executions and need no price quote.
         # This read-only projection asks the source for HELD symbols only.
         quote_book = copy.deepcopy(state) if stalled_exit else state

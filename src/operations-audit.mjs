@@ -809,6 +809,18 @@ export function gsExitHistory(book){
   exits.push({date:event.date,ticker:"MKTX",kind:"Fusión en efectivo",
    reason:"El 18 de diciembre, cada acción pasó a dar derecho a 167 USD. El diario registró el derecho de cobro el día 21. No hubo venta."});
  }
+ for(const [ticker,right] of Object.entries(book.cash_rights||{})){
+  const units=shares.get(ticker),amount=Number(right?.fixed_usd),rate=Number(right?.terms?.usd_per_share);
+  if(!right||right.type!=="corporate_merger_entitlement"||right.ticker!==ticker||
+     right.status!=="unsettled"||right.cash_credited!==0||right.trades_executed!==0||
+     !day(right.date)||right.date>book.last_session||!(units>0)||!num(right.original_position)||
+     Math.abs(units-right.original_position)>epsilon||!(rate>0)||!Number.isFinite(amount)||
+     Math.abs(right.original_position*rate-amount)>.005001||
+     book.trades.some(t=>t.ticker===ticker&&t.date>=right.date))return null;
+  shares.delete(ticker);
+  exits.push({date:right.date,ticker,kind:"Fusión en efectivo",
+   reason:"La acción dejó de cotizar. La cartera tiene pendiente de cobro "+amount.toLocaleString("es-ES")+" USD por la fusión."});
+ }
  const tickers=new Set([...shares.keys(),...Object.keys(book.positions)]);
  for(const ticker of tickers){
   if(Math.abs((shares.get(ticker)||0)-(book.positions[ticker]||0))>epsilon)return null;

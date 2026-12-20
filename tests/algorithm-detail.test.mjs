@@ -1843,6 +1843,18 @@ test("An inconsistent GS receipt cannot produce a verified historical row",async
  }
 });
 
+test("An independent reviewed cash right explains a GS exit without a sale",async()=>{
+ const {gsExitHistory}=await import("../src/operations-audit.mjs");
+ const book={last_session:"2026-12-22",signals:[],positions:{},
+  trades:[{date:"2026-12-17",ticker:"TEST",shares:2.5}],
+  cash_rights:{TEST:{ticker:"TEST",type:"corporate_merger_entitlement",status:"unsettled",
+   date:"2026-12-22",original_position:2.5,cash_credited:0,trades_executed:0,fixed_usd:"31.25",
+   terms:{usd_per_share:"12.50"}}}};
+ assert.equal(gsExitHistory(book)[0].kind,"Fusión en efectivo");
+ book.cash_rights.TEST.fixed_usd="50.00";
+ assert.equal(gsExitHistory(book),null);
+});
+
 test("MKTX corporate right reconciles GS holdings separately from observed sales",async()=>{
  const {gsExitHistory}=await import("../src/operations-audit.mjs");
  const source=readFileSync(new URL("../src/site.mjs",import.meta.url),"utf8");

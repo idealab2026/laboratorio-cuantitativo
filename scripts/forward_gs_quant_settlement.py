@@ -13,7 +13,7 @@ from pathlib import Path
 from operational_clock import _quote_valid, timestamp, verify_lock
 from native_forward_settlement import _source_at
 import gs_quant_paper as gs
-from market_data import mktx
+from market_data import mktx, cash_rights
 
 ROOT = Path(__file__).resolve().parents[1]
 LEDGER = "data/gs-quant-paper.json"
@@ -55,7 +55,7 @@ def freeze_cohort(state, source, market, now):
                 raise ValueError("signal_time")
             gs.validate_targets(slot, pending["weights"], universe)
             required, weights, scope = gs.execution_scope(
-                slot, book["positions"], pending["weights"], market["session"])
+                slot, book["positions"], pending["weights"], market["session"], market["previous"])
             if scope and not required:
                 lanes[slot] = {"ready": False, "reason": "listing_suspended_corporate_action",
                                **scope, "signal_sha256": pending["sha256"]}
@@ -113,7 +113,7 @@ def settle_gs(lock, now, market, quotes, *, read=_read, original=_source_at, omi
         pending = source_book.get("pending") or {}
         try:
             required, weights, scope = gs.execution_scope(
-                slot, source_book["positions"], pending["weights"], market["session"])
+                slot, source_book["positions"], pending["weights"], market["session"], market["previous"])
         except (ValueError, KeyError, TypeError):
             results[slot] = {"status": "corporate_action_review_required", "fills": 0}
             continue
@@ -141,7 +141,7 @@ def settle_gs(lock, now, market, quotes, *, read=_read, original=_source_at, omi
                                   if t not in reserved) + sum(map(float, reserved.values())))
         # Entitlements contribute to NAV only. The cash constraint below
         # continues to use settled cash and the observed fills exclusively.
-        nav += mktx.verified_amount(slot, book, market["previous"])
+        nav += mktx.verified_amount(slot, book, market["previous"]) + cash_rights.value(book, market["previous"])
         if not math.isfinite(nav) or nav <= 0:
             results[slot] = {"status": "invalid_opening_nav", "fills": 0}
             continue
