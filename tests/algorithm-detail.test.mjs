@@ -1776,7 +1776,7 @@ test("GS individual detail remains available without the retired terminal",async
  const ctx={state:{gsQuantPaper:{initial_capital:100000,currency:"USD",books:{"GS-01":book}}},
   esc:String,fmt:String,finite:Number.isFinite,Intl,pctText:v=>v.toFixed(2)+" %",
   button:label=>label,shortPaperDate:v=>v,renderAlgorithmIntroduction:()=>"",
-  gsOpeningOutcome:()=>"Apertura registrada",fullHistoryChart:()=>"",gsExitJournal:()=>"<p>Salidas del diario</p>"};
+  gsSuspended,gsOpeningOutcome:()=>"Apertura registrada",fullHistoryChart:()=>"",gsExitJournal:()=>"<p>Salidas del diario</p>"};
  runInNewContext(segment+";this.fiche=gsAlgorithmFiche;",ctx);
  const html=ctx.fiche("GS-01");
  assert.match(html,/GS-01 · Momentum/);
@@ -1788,6 +1788,15 @@ test("GS individual detail remains available without the retired terminal",async
  assert.match(html,/Salidas del diario/);
  assert.doesNotMatch(html,/data-action="trading-mode"|Terminal de análisis/);
  assert.match(ctx.fiche("GS-02"),/Diario GS Quant no disponible/);
+ assert.doesNotMatch(html,/MKTX ha dejado de cotizar/);
+ book.pending={target_session:"2026-12-21",weights:{MKTX:.09}};
+ const blocked=ctx.fiche("GS-01");
+ assert.match(blocked,/2026-12-21 esta cartera no podrá hacer el ajuste/);
+ assert.match(blocked,/MKTX ha dejado de cotizar/);
+ assert.match(blocked,/167 USD/);
+ assert.match(blocked,/Hasta que se confirme el pago/);
+ book.pending={target_session:"2026-12-22",weights:{ABC:.09}};
+ assert.doesNotMatch(ctx.fiche("GS-01"),/MKTX ha dejado de cotizar/);
 });
 
 test("The historical register includes signed GS transactions once, separate from pending weights",async()=>{
