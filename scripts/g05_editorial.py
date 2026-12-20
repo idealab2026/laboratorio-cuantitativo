@@ -11,8 +11,9 @@ import json
 import re
 
 from audit_thesis_standard import load_thesis_framework
-from thesis_contract import Tree, positions, require, series_or_columns, verify_equations
-from thesis_identity import HANDLE, COVER_STYLE, identity_layer
+from thesis_contract import (Tree, document_nodes, print_inventory, require,
+                             schema_digest, series_or_columns, verify_equations)
+from thesis_identity import HANDLE, COVER_STYLE, FIGURE_PRINT_STYLE, identity_layer
 
 ROOT = Path(__file__).resolve().parents[1]
 PILOT = ROOT / "research/hims/framework-2026-12-08.3/edition"
@@ -53,7 +54,7 @@ def check_web(ticker, source, root=ROOT):
     frame = load_thesis_framework()
     skin = (PILOT / "index.html").read_text().split("<style>", 1)[1].split("</style>", 1)[0]
     require("<style>" + skin + "</style>" in source, "falta la base editorial de HIMS")
-    require(identity_layer(ROOT, ticker, "cover").removesuffix("cover") in source
+    require(identity_layer(ROOT, ticker, "cover", archived=True).removesuffix("cover") in source
             and COVER_STYLE in source, "identidad de impresión distinta")
     tree = Tree(source).root
     verify_equations(tree)
@@ -81,9 +82,8 @@ def check_web(ticker, source, root=ROOT):
     require("report-documents" in ids and "source-end" in ids
             and ids.index("report-documents") < ids.index(chapters[0])
             and ids.index("source-end") > ids.index(chapters[-1]), "posición de las fuentes")
-    elements = [el for el in nodes if "data-mc-key" in el.attrs]
+    elements = document_nodes(tree, frame)
     keys = [el.attrs["data-mc-key"] for el in elements]
-    require(keys == [k for k, _ in positions(frame)], "catálogo y orden")
     by_key = dict(zip(keys, elements))
     for k, el in by_key.items():
         kind, token = k.split(":", 1)
@@ -195,6 +195,12 @@ def inspect(path, ticker, pdf):
     result.update(check_pdf(pdf, ticker, doc["record"]))
     require(result["pdf"] == doc["downloads"]["pdf"]["sha256"] and
             result["web"] == doc["report"]["html_sha256"], "huellas y entrega")
+    require(FIGURE_PRINT_STYLE in path.read_text(), "falta el estilo de impresión de figuras")
+    inventory = print_inventory(ticker, load_thesis_framework(), path, pdf)
+    require(inventory["pdf"]["pages"] == result["pages"], "paginación de la extracción")
+    result["figure_pages"] = {item["key"]: item["page"] for item in inventory["pdf"]["elements"]
+                              if item["key"].startswith("chart:")}
+    result["pdf_inventory"] = schema_digest(inventory["pdf"]["elements"])
     return dict(contract=CONTRACT,ticker=ticker,**result)
 
 
@@ -209,6 +215,15 @@ def check_evidence(ticker, web, seal, record, download, root):
             and proof["two_column_chapters"] == proof["chapters"] == 13 and proof["page_marks"] == 4
             and all(2 <= proof["anchors"][k.replace("-",".")] <= proof["pages"] for k in LINKS),
             "revisión incompleta del impreso")
+    # The only edition signed before the full-panel readback was introduced.
+    if proof["web"] != "573f2124344a0c430123fb6ec4f13228c590486503a9d97514351ebf2bd264ba":
+        pages = proof.get("figure_pages", {})
+        require(FIGURE_PRINT_STYLE in web and
+                set(pages) == {"chart:" + row[0] for row in load_thesis_framework()["charts"]} and
+                all(type(p) is int and 2 <= p <= proof["pages"] for p in pages.values()) and
+                proof.get("pdf_inventory") == seal["extraction"]["pdf_inventory"] and
+                re.fullmatch("[a-f0-9]{64}", proof.get("pdf_inventory","")),
+                "falta el mapa de figuras completas del PDF")
     gates = seal["reviews"]
     require([r["gate"] for r in gates]==["G01","G02","G03","G04","G05"] and
             all(r["status"] in ("PASS","PASS_WITH_RESERVATIONS") and

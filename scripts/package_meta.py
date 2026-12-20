@@ -14,7 +14,7 @@ from thesis_contract import Tree, digest, positions, verify_equations
 
 ROOT = Path(__file__).resolve().parents[1]
 EDITION = ROOT / "research/meta/2026-12-20"
-RECEIPT = "0f909717b0b7c6010fb35a09f6b8388de2aa4b5d4a78ebea6f171ef9cd3a56eb"
+RECEIPT = "c45e9de1335f03c57a60002f556b179876e17c001818098c0335d3f703adfdd7"
 PUBLIC = ("index.html", "modelo.py", "mercado.py", "credito.json", "observado.json")
 
 
@@ -65,7 +65,7 @@ def verify():
     web = EDITION / "index.html"
     check(sha(web) == seal["web"] == report["html_sha256"], "lector")
     check(seal["extraction"]["web"] == seal["web"] and seal["extraction"]["pdf"] == seal["pdf"]
-          and seal["extraction"]["pages"] == 124 and seal["extraction"]["positions"] == 389
+          and seal["extraction"]["pages"] == 121 and seal["extraction"]["positions"] == 389
           and re.fullmatch("[a-f0-9]{64}", seal["extraction"]["sha256"]), "cotejo del informe")
     destinations = {"https://drive.google.com/file/d/" + links["pdf"]["id"] + "/view",
                     "https://docs.google.com/spreadsheets/d/" + links["sheets"]["id"] + "/edit#gid=946459"}
@@ -76,6 +76,10 @@ def verify():
         check(not re.search(r"file://|/Users/|/private/tmp|\.xlsx|[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}|access_token|data:application/",text,re.I),n)
         google = set(re.findall(r'https://(?:docs|drive)\.google\.com/[^\s"<>]+',text))
         check(google == (destinations if n == "index.html" else set()), "enlaces autorizados")
+    change = seal["format_revision"]
+    check(change["same_page_charts"] == len(seal["editorial"]["figure_pages"]) == 48
+          and change["independent_readback"] == seal["editorial"]["format_review"]
+          and re.fullmatch("[a-f0-9]{64}", change["independent_readback"]), "adenda de formato")
     tree = Tree(web.read_text()).root
     verify_equations(tree)
     frame = load_thesis_framework()
