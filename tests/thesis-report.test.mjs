@@ -907,8 +907,8 @@ test("HIMS · enlaces de origen por identidad, sin reactivar las copias históri
   if(ticker==="HIMS"){
    assert.match(table,/reports\/HIMS\/index.html#report-documents/);
    assert.doesNotMatch(table,/1FhC1saHu-GwboAKWsPvXvhOfmZCEUbDc/);
-  }else if(ticker==="MSFT"){
-   assert.ok(table.includes("reports/MSFT/index.html#report-documents"));
+  }else if(ticker==="MSFT"||ticker==="META"){
+   assert.ok(table.includes("reports/"+ticker+"/index.html#report-documents"));
    assert.doesNotMatch(table,/thesis-document-list/);
   }else assert.equal(table,publicThesisTableRows(...args),ticker);
  }

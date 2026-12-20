@@ -149,6 +149,34 @@ def verify():
     return snapshot, seal["web"]
 
 
+def web_edition(reviewed, catalogue):
+    """Replace only the screen archive and add a shortcut in the reader header."""
+    tree = Tree(reviewed).root
+    old, = [e for e in tree.all("details") if e.id == "report-documents"]
+    table, = [e for e in tree.all("table") if e.attrs.get("data-mc-key") == "table:document_index"]
+    rows = []
+    for tr in table.all("tr"):
+        cells = [td.text for td in tr.all("td")]
+        if not cells or cells[0] in ("IDC", "X", "V6", "A15", "CL110", "A35"):
+            continue
+        href, = [a.attrs["href"] for a in tr.all("a")]
+        rows.append(dict(id=cells[0], title=cells[1], form=cells[2], date=cells[3], href=href))
+    check(len(rows) == 106 and len(set(row["href"] for row in rows)) == 100, "índice de fuentes")
+    files = catalogue["official_documents"]["records"]["META"]
+    archive = subprocess.check_output(["node", "--input-type=module", "-e", """
+import {metaWebArchive} from "./scripts/meta_sources.mjs";
+import {readFileSync} from "node:fs";
+process.stdout.write(metaWebArchive(...JSON.parse(readFileSync(0,"utf8"))));
+"""], input=json.dumps([rows,files]).encode(), cwd=ROOT).decode()
+    links = {a.attrs["href"] for li in Tree(archive).root.all("li") for a in li.all("a")}
+    check(all(a.attrs["href"] in links for a in old.all("a")), "fuentes de portada")
+    header = reviewed[:old.start]
+    link = '<a href="#sub-10-4">Modelo y datos</a>'
+    check(header.count(link) == 1, "acceso desde portada")
+    shortcut = '<a href="#report-documents">Documentación oficial</a>'
+    return header.replace(link,link+" "+shortcut) + archive + reviewed[old.end:]
+
+
 def install(target, snapshot, web_hash):
     check(target.is_dir() and target != ROOT and (target/"data").is_dir(),"destino")
     folder=target/"reports/META"
@@ -157,6 +185,10 @@ def install(target, snapshot, web_hash):
         shutil.copyfile(EDITION/name,folder/name)
         check(sha(EDITION/name) == sha(folder/name),name)
     check(set(p.name for p in folder.iterdir()) == set(PUBLIC),"archivos públicos")
+    page = folder/"index.html"
+    check(sha(page) == web_hash, "edición original")
+    page.write_text(web_edition(page.read_text(),read(target/"data/public-theses.json")),encoding="utf-8")
+    web_hash = sha(page)
     for filename, key, slot in [("public-theses","records","record"),("thesis-reports","reports","report")]:
         path = target/"data"/(filename+".json")
         payload=read(path)
@@ -198,6 +230,7 @@ assert.equal(full.get("META").version,"META · 2026-12-20 · 9.4.6");
 assert(!verifyProvisionalReports(read("provisional-thesis-reports"),cat.records,full).has("META"));
 const docs=verifyOfficialThesisDocuments(cat.official_documents,tickers,cat.official_document_types);
 const tab=publicThesisTableRows([{issuer:r}],map,new Map(),null,new Map(),docs,{standaloneArchives:true});
+assert(tab.includes("META/index.html#report-documents") && !tab.includes("thesis-document-list"));
 const links=renderThesisDownloads("META");
 for(const ref of Object.values(THESIS_DOWNLOADS.META))assert(tab.includes(ref.id)&&links.includes(ref.id));
 assert(!links.includes("Excel")&&!tab.includes("En revisión"));
