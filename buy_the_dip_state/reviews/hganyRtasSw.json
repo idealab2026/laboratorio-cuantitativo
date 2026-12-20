@@ -1,0 +1,285 @@
+{
+  "schema_version": 1,
+  "status": "machine_first_pass",
+  "reviewed_at_utc": "2026-12-20T08:54:57.672941+00:00",
+  "source_identity": "Buy The Dip YouTube channel",
+  "transport": {
+    "kind": "official_podcast_mirror",
+    "provider": "iVoox",
+    "guid": "https://www.ivoox.com/64960398",
+    "published_date": "2021-02-04",
+    "youtube_video_id": "hganyRtasSw",
+    "match_score": 0.922029,
+    "audio_bytes_processed_transiently": 27313886
+  },
+  "models": {
+    "asr": {
+      "language": "es",
+      "language_probability": 1.0,
+      "duration_seconds": 3414.23025,
+      "word_count": 9420,
+      "segment_count": 432,
+      "model": "small"
+    },
+    "semantic": {
+      "repo": "Qwen/Qwen3-4B-GGUF",
+      "file": "Qwen3-4B-Q4_K_M.gguf"
+    }
+  },
+  "metadata": {
+    "video_id": "hganyRtasSw",
+    "youtube_url": "https://www.youtube.com/watch?v=hganyRtasSw",
+    "title": "BUY THE DIP PODCAST EPISODIO 35: SHORTSQUEEZE Y PELOTAZOS EN BOLSA",
+    "category": "macro_market",
+    "guest_likely": false,
+    "podcast_guid": "https://www.ivoox.com/64960398",
+    "published_date": "2021-02-04",
+    "source": "official_podcast_mirror",
+    "match_score": 0.922029
+  },
+  "analysis": {
+    "episode_summary": "El episodio discute estrategias de inversión basadas en el timing y la volatilidad, destacando el riesgo asociado al vender en corto y los efectos en cadena como el short squeeze. Se analizan empresas con catalizadores para aprovechar oportunidades de crecimiento rápido, como el caso de Rock Rose y Abon Ráber, y se menciona la importancia de identificar sectores cíclicos y de moda, donde la demanda y la oferta influyen en los precios. También se aborda la posibilidad de invertir en empresas en crisis con potencial de reestructuración, aunque con un alto nivel de riesgo. El análisis enfatiza la dinámica macroeconómica y la atração de nuevos inversores, destacando la eficiencia de los mercados en el largo plazo, aunque con movimientos temporales y exagerados en el corto plazo. Se menciona el impacto de factores externos como la regulación y la efectividad de las vacunas en sectores como el cine, y se resalta la importancia de operaciones como adquisiciones o ofertas públicas de adquisición para generar rentabilidad a corto plazo.",
+    "process": {
+      "idea_generation": [],
+      "quality": [],
+      "balance_sheet": [],
+      "valuation": [],
+      "cycle_macro": [],
+      "entry": [],
+      "sizing": [],
+      "add_hold": [],
+      "exit": [],
+      "risk": [],
+      "technical": [],
+      "management": [],
+      "mistakes": []
+    },
+    "candidate_rules": [
+      {
+        "rule": "paráfrasis compacta",
+        "scope": "hosts",
+        "confidence": 0.0,
+        "evidence_timestamps": [],
+        "automation_proxy": "variable/cálculo posible o null",
+        "cross_video_confirmation_required": true
+      }
+    ],
+    "contradictions_or_uncertainties": [],
+    "named_examples": [],
+    "automation_readiness": "low"
+  },
+  "chunk_evidence": [
+    {
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "Los cortos pueden provocar caídas abruptas en acciones cuando hay presión vendedora, lo que puede llevar a movimientos rápidos en precios.",
+          "timestamp": "00:01:29",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Vender en corto es peligroso porque las pérdidas pueden ser ilimitadas, lo que puede provocar efectos en cadena como el efecto bola de nieve en mercados como GameStop.",
+          "timestamp": "00:07:12",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "technical",
+          "paraphrase": "Los cortos pueden generar efectos como el short squeeze, donde la compra masiva de acciones por parte de inversores en plataformas como Reddit eleva el precio, forzando a los cortos a cubrir posiciones y exacerbando el movimiento de precios.",
+          "timestamp": "00:08:45",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El podcast discute cómo los cortos en mercados como GameStop pueden provocar movimientos rápidos y exagerados en los precios de las acciones debido a la presión vendedora y la dinámica de FOMO. Se explica el riesgo asociado al vender en corto y cómo los efectos en cadena pueden llevar a caídas abruptas, aunque estos movimientos son temporales y eficientes en el largo plazo.",
+      "chunk": 1
+    },
+    {
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "El usuario menciona la importancia del timing al entrar en una inversión, destacando que la suerte de entrada influyó en el éxito del inversor.",
+          "timestamp": "00:12:24",
+          "scope": "hosts",
+          "confidence": 0.8
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Se observa un aumento en la volatilidad del mercado de plata, con un movimiento de precios de 25 a 30 dólares en una semana, indicando un alto nivel de riesgo.",
+          "timestamp": "00:18:03",
+          "scope": "hosts",
+          "confidence": 0.7
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "El análisis de la plata muestra que su precio ha subido significativamente, con una subida del 20% en un día, lo que sugiere una valoración elevada en el mercado.",
+          "timestamp": "00:21:45",
+          "scope": "hosts",
+          "confidence": 0.6
+        },
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "Se menciona la dinámica de mercado normal y la atração de nuevas personas al mundo de la inversión, lo que refleja un ciclo macro en marcha.",
+          "timestamp": "00:12:16",
+          "scope": "hosts",
+          "confidence": 0.5
+        },
+        {
+          "stage": "technical",
+          "paraphrase": "Se observa un aumento en la demanda de ETFs de plata, lo que indica un interés técnico en el mercado de valores y materias primas.",
+          "timestamp": "00:20:34",
+          "scope": "hosts",
+          "confidence": 0.4
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento describe una estrategia de inversión basada en el timing y la volatilidad del mercado, destacando la importancia del entrada en precios adecuados, el riesgo elevado asociado a la volatilidad de la plata, y la dinámica macroeconómica que atrae a nuevos inversores. Se menciona un aumento significativo en el precio de la plata, con una subida del 20% en un día, lo que sugiere una valoración elevada en el mercado, y se analiza la dinámica de mercado normal y la atração de nuevas personas al mundo de la inversión.",
+      "chunk": 2
+    },
+    {
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "El analista menciona la importancia de invertir en empresas con catalizadores para aprovechar oportunidades de crecimiento rápido.",
+          "timestamp": "00:23:38",
+          "scope": "hosts",
+          "confidence": 0.8
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Se destaca la necesidad de identificar catalizadores concretos, como el F-35 en Logit Martin, para generar subidas en las acciones.",
+          "timestamp": "00:25:53",
+          "scope": "hosts",
+          "confidence": 0.7
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "El analista explica que invertir en catalizadores o empresas con crecimiento asegurado es una estrategia para aprovechar oportunidades de rentabilidad a corto plazo.",
+          "timestamp": "00:27:21",
+          "scope": "hosts",
+          "confidence": 0.6
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Se menciona el ejemplo de Rock Rose, donde una operación de adquisición de activos generó un aumento significativo en el valor de la acción.",
+          "timestamp": "00:32:08",
+          "scope": "hosts",
+          "confidence": 0.7
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "El analista destaca la oportunidad de rentabilidad mediante operaciones de opa (oferta pública de adquisición) como en el caso de Rock Rose.",
+          "timestamp": "00:33:02",
+          "scope": "hosts",
+          "confidence": 0.6
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Se menciona la posibilidad de que una empresa como Abon Ráber, con un enfoque innovador en defensa, pueda generar valor a través de adquisiciones estratégicas.",
+          "timestamp": "00:34:01",
+          "scope": "hosts",
+          "confidence": 0.5
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis destaca la importancia de invertir en empresas con catalizadores para aprovechar oportunidades de crecimiento rápido, destacando ejemplos como Rock Rose y Abon Ráber. Se enfatiza la estrategia de buscar empresas con crecimiento asegurado y la importancia de operaciones como adquisiciones o ofertas públicas de adquisición para generar rentabilidad a corto plazo.",
+      "chunk": 3
+    },
+    {
+      "evidence": [
+        {
+          "stage": "valuation",
+          "paraphrase": "La empresa tiene un valor de mercado que se multiplica por tres o cuatro en un año y medio, lo que refleja un crecimiento significativo.",
+          "timestamp": "00:34:41",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Invertir en empresas de sectores de mierda puede generar altas rentabilidades si se identifica oportunidades de reestructuración o descubrimiento de recursos.",
+          "timestamp": "00:37:29",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Los sectores de mierda son volátiles y pueden cambiar rápidamente su valor debido a factores externos como pandemias o regulaciones.",
+          "timestamp": "00:37:44",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "exit",
+          "paraphrase": "La reestructuración de una empresa en crisis puede llevar a un aumento significativo de su valor de mercado, como en el caso de una empresa que pasó de cero a un valor alto en un corto período.",
+          "timestamp": "00:39:49",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "technical",
+          "paraphrase": "La efectividad de las vacunas y la regulación pueden influir en la recuperación de sectores como el cine, afectando el valor de empresas en crisis.",
+          "timestamp": "00:38:45",
+          "scope": "hosts",
+          "confidence": 0.5,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis de una empresa en crisis muestra cómo el valor de mercado puede aumentar significativamente si se identifican oportunidades de reestructuración o descubrimiento de recursos. Los sectores de mierda son volátiles y dependen de factores externos, pero pueden generar altas rentabilidades si se invierte en oportunidades con potencial de crecimiento.",
+      "chunk": 4
+    },
+    {
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "Se menciona que ciertos sectores, como el uranio, tienen ciclos de demanda y oferta que influyen en las empresas, con empresas que han aumentado sus beneficios en un 200% en un corto período.",
+          "timestamp": "00:47:29",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Se destaca que sectores de moda pueden experimentar un rápido crecimiento en demanda, como en el caso de una serie de Netflix que se volvió de moda y generó un aumento de ventas del 100% en un trimestre.",
+          "timestamp": "00:49:28",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Se advierte que invertir en sectores de moda conlleva riesgos, como comprar en el momento máximo de la moda, lo que puede resultar en pérdidas, aunque también puede generar ganancias significativas.",
+          "timestamp": "00:49:50",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        },
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "Se menciona que ciertos sectores, como el uranio, tienen ciclos de oferta y demanda que afectan a las empresas, con una movilidad de inventarios que influye en el precio de las acciones.",
+          "timestamp": "00:46:44",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        },
+        {
+          "stage": "sizing",
+          "paraphrase": "Se señala que ciertos sectores, como el de las drogas psicodélicas, pueden volverse de moda rápidamente, con empresas que se convierten en",
+          "timestamp": "00:54:45",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento aborda estrategias de inversión en sectores cíclicos y de moda, destacando cómo la demanda y la oferta influyen en los precios de las acciones. Se mencionan ejemplos como el uranio, donde las empresas han experimentado un aumento significativo en beneficios, y el sector de moda, donde una serie de Netflix se volvió de moda y generó un aumento de ventas del 100% en un trimestre. También se advierte sobre los riesgos de invertir en sectores de moda, como comprar en el momento máximo, y se menciona cómo ciertos sectores, como las drogas psicodélicas, pueden volverse de moda rápidamente, aunque con un alto riesgo. La estrategia se basa en identificar sectores con potencial de crecimiento, incluso si son considerados 'de mierda', y aprovechar su ascenso en un corto período.",
+      "chunk": 5
+    }
+  ],
+  "copyright_note": "No audio or verbatim transcript is persisted; only derived paraphrases."
+}
