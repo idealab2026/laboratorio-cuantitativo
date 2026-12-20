@@ -26,6 +26,40 @@ def price_frame(dates, opens, closes):
 
 
 class TfgSignalTests(unittest.TestCase):
+    def test_live_panel_keeps_frozen_tickers_for_dated_provider_aliases(self):
+        import data as source
+        aliases = {"BK": "BNY", "FI": "FISV", "MMC": "MRSH", "PSKY": "SKYD"}
+        symbols = list(aliases) + ["MKTX"] + [f"X{i:03d}" for i in range(350)]
+        config = {"benchmark_tickers": ["SPY"], "feature_min_history_days": 260}
+        dates = pd.bdate_range(end="2026-12-21", periods=280)
+        base = pd.DataFrame({"Open": 1., "High": 6., "Low": 1., "Close": 1., "Volume": 10.}, index=dates)
+        prices = dict(zip(aliases.values(), range(2, 6)))
+
+        def download(names, **kwargs):
+            self.assertIs(kwargs["threads"], False)
+            return pd.concat({s: base.assign(Close=prices.get(s, 1)) for s in reversed(names)}, axis=1)
+
+        with patch.object(source, "eligible_session", return_value="2026-12-21"), \
+             patch.object(source, "load_universe", return_value=(symbols, {})), \
+             patch("yfinance.download", side_effect=download) as vendor:
+            panel, _, usable, failures, _ = source.live_panel(config, "unused")
+            requested = {t for call in vendor.call_args_list for t in call.args[0]}
+            self.assertEqual(failures, {"MKTX": "listing_suspended_corporate_action"})
+            self.assertNotIn("MKTX", requested)
+            for ticker, name in aliases.items():
+                self.assertIn(name, requested)
+                self.assertNotIn(ticker, requested)
+                self.assertIn(ticker, usable)
+                self.assertNotIn(name, panel)
+                self.assertEqual(panel[ticker]["close"].iloc[-1], prices[name])
+            vendor.side_effect = None
+            vendor.return_value = base
+            with self.assertRaisesRegex(ValueError, "sin etiquetas"):
+                source.live_panel(config, "unused")
+            symbols.append("BNY")
+            with self.assertRaisesRegex(ValueError, "duplicado"):
+                source.live_panel(config, "unused")
+
     def test_tfg_live_panel_excludes_only_suspended_symbols(self):
         symbols = ["AES", "TECH"] + [f"X{i:03d}" for i in range(350)]
         dates = pd.bdate_range(end="2026-12-04", periods=280)
