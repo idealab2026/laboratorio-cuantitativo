@@ -196,7 +196,7 @@ REPOSITORY.add("scripts/package_meta.py")
 REPOSITORY.update("research/meta/2026-12-20/" + name for name in (
     "index.html", "modelo.py", "mercado.py", "credito.json", "observado.json", "entrega.json", "revision.json"
 ))
-REPOSITORY.add("scripts/package_msft.py")
+REPOSITORY.update({"scripts/package_msft.py", "scripts/msft_sources.mjs"})
 REPOSITORY.update("research/msft/2026-12-15/" + name for name in (
     "index.html", "modelo.py", "estres.py", "mercado.py", "hipotesis.json", "observado.json", "entrega.json", "revision.json"
 ))
