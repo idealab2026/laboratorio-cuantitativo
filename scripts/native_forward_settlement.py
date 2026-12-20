@@ -82,6 +82,12 @@ def settle_native(lock, now, market, quotes, *,
         if proposed != set(pending["target_weights"]) | (set(existing["positions"]) - set(pending["target_weights"])):
             results[slot] = {"status": "frozen_signal_mismatch", "fills": 0}
             continue
+        from market_data.revisions import unavailable_symbols
+        excluded = expected_tickers & unavailable_symbols(market["session"])
+        if excluded != set(lane.get("suspended_symbols", [])):
+            results[slot] = {"status": "frozen_signal_mismatch", "fills": 0}
+            continue
+        expected_tickers -= excluded
         if not expected_tickers:
             results[slot] = {"status": "no_positions", "fills": 0}
             continue
@@ -108,7 +114,13 @@ def settle_native(lock, now, market, quotes, *,
         updated = copy.deepcopy(existing)
         previous_events = len(updated.get("events", []))
         bars = {t: {"open": complete[t]["price"]} for t in expected_tickers}
+        # Apply the original allocation to the liquid subportfolio only.
+        # Neither the lot nor its future proceeds are available for this trade.
+        held = {t: updated["positions"].pop(t) for t in excluded if t in updated["positions"]}
+        for t in excluded:
+            updated["pending"]["target_weights"].pop(t, None)
         _settle_pending(updated, bars, market["session"], config["paper_policy"])
+        updated["positions"].update(held)
         new_events = updated["events"][previous_events:]
         if not any(event.get("type") == "rebalance_filled" for event in new_events):
             raise ValueError(f"{slot}: native engine did not acknowledge rebalance")
@@ -136,6 +148,7 @@ def settle_native(lock, now, market, quotes, *,
             "lock_sha256": lock["lock_sha256"],
             "recorded_at_utc": timestamp(now),
             "quotes_sha256": digest(complete),
+            **({"suspended_symbols": sorted(excluded)} if excluded else {}),
             "fills_count": len(fills), "fill_tickers": sorted({f["ticker"] for f in fills}),
         }
         updated.setdefault("forward_executions", {})[key] = marker

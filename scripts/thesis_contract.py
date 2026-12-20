@@ -706,34 +706,143 @@ def extraction_binding(ticker,frame,coverage,gate):
                          for kind,artifact in coverage["rendered"].items()}}
 
 
-def verified_extraction(ticker,frame,coverage,gate,html,pdf):
-    """Run at review time on the exported HTML and private PDF, not on the analyst's bill of materials."""
+def _print_text(value):
+    """Match print typography without discarding signs, punctuation or numbers."""
+    value = re.sub(r"\u2010[ \t]*\r?\n", "", value)
+    return "".join(unicodedata.normalize("NFKC", value).split()).replace("\u00ad", "")
+
+
+def _visible_text(node):
+    if node.tag != "figure":
+        return node.text
+    # SVG accessible names and tooltips are metadata. Keep the actual h4,
+    # text labels (even identical ones), footnotes, marks and figcaption.
+    hidden = [n for n in node.all("title", "desc") if n.inside("svg")]
+    if not hidden:
+        return node.text
+    raw = node.inner
+    start = node.start + len(node.opening)
+    for n in reversed(hidden):
+        raw = raw[:n.start-start] + raw[n.end-start:]
+    return compact(unescape(re.sub(r"<[^>]*>", " ", raw)))
+
+
+def document_nodes(parsed, frame):
+    nodes = [n for n in parsed.all() if "data-mc-key" in n.attrs]
+    require([n.attrs["data-mc-key"] for n in nodes] == [k for k, _ in positions(frame)],
+            "elementos HTML diferentes")
+    tags = {"main": "h3", "part": "h4", "chart": "figure", "table": "table"}
+    for n in nodes:
+        kind = n.attrs["data-mc-key"].split(":", 1)[0]
+        require(n.tag == tags.get(kind), "tipo de elemento incorrecto " + n.id)
+    for n in parsed.all("figure", "table", "h3", "h4", "h5", "h6"):
+        if "data-mc-key" in n.attrs:
+            continue
+        # Only the single leading label of a registered chart is non-structural.
+        parent = n.parent
+        label = (n.tag == "h4" and parent.tag == "figure" and parent.children[0] is n
+                 and parent.attrs.get("data-mc-key", "").startswith("chart:")
+                 and not n.id and "data-mc-part" not in n.attrs and n.text)
+        require(label, "elemento no declarado en el HTML")
+    return nodes
+
+
+def _pdf_pages(raw, ticker):
+    pages = raw.rstrip("\f").split("\f")
+    bodies = []
+    for i, leaf in enumerate(pages, 1):
+        header = rf"^IDEA LAB MIDAS / {re.escape(ticker)}\s+MIDAS · {i} / {len(pages)} @IdeaLabES\s+"
+        leaf = re.sub(header, "", leaf)
+        leaf = re.sub(r"(?:\n@IdeaLabES){4}\s*$", "", leaf)
+        bodies.append(_print_text(leaf))
+    return bodies
+
+
+def _table_end(node, pages, page, start):
+    """Accept an exact repeated thead only at the top of a continuation page."""
+    head = _print_text(next(node.all("thead")).text)
+    require(head, "cabecera de tabla vacía")
+    # Chromium can paint the wrapper caption after the last row on page one.
+    parent = node.parent.parent if node.parent.has("table-wrap") else node.parent
+    caption = next((_print_text(c.text) for c in parent.children if c.has("caption")), "")
+    remaining = _print_text(node.text)
+    pos = start
+    while remaining:
+        body = pages[page]
+        if body.startswith(remaining, pos):
+            return page, pos + len(remaining)
+        tail = body[pos:]
+        if caption and tail.endswith(caption) and not remaining.startswith(tail):
+            tail = tail[:-len(caption)]
+        require(tail and remaining.startswith(tail) and page + 1 < len(pages),
+                "contenido de tabla distinto " + node.id)
+        remaining = remaining[len(tail):]
+        page += 1
+        pos = len(head) if pages[page].startswith(head) else 0
+    return page, len(pages[page])
+
+
+def _read_positions(nodes, pages):
+    """Locate every complete element in print order, including all table cells."""
+    page = offset = 0
+    for node in nodes:
+        key = node.attrs["data-mc-key"]
+        visible = _visible_text(node)
+        text = _print_text(visible)
+        header = next(node.all("thead"), None) if node.tag == "table" else None
+        needle = _print_text(header.text) if header else text
+        require(needle, "sin texto visible " + key)
+        while page < len(pages):
+            start = pages[page].find(needle, offset)
+            if start >= 0:
+                break
+            page, offset = page + 1, 0
+        require(page < len(pages), "texto ausente o dividido entre páginas " + key)
+        first = page
+        if header:
+            page, offset = _table_end(node, pages, page, start)
+        else:
+            offset = start + len(text)
+        yield node, visible, first + 1
+
+
+def print_inventory(ticker, frame, html, pdf):
+    """Read both files without a supplied manifest. Does not confer approval."""
     import subprocess
-    verify=coverage["rendered"]
-    require(digest(html.read_bytes())==verify["web"]["sha256"] and
-            digest(pdf.read_bytes())==verify["pdf"]["sha256"],"artefactos no correspondientes")
-    parsed=Tree(html.read_text(encoding="utf-8")).root
-    raw=subprocess.check_output(["pdftotext","-raw",str(pdf),"-"],text=True)
-    leaves=raw.rstrip("\f").split("\f")
-    require(len(leaves)==verify["pdf"]["pages"],"paginación del archivo")
-    positions_web=[n for n in parsed.all() if n.attrs.get("data-mc-key")]
-    expected=[k for k,_ in positions(frame)]
-    require([n.attrs["data-mc-key"] for n in positions_web]==expected,"elementos HTML diferentes")
-    for n in parsed.all("figure","table","h3","h4","h5","h6"):
-        require(n in positions_web, "elemento no declarado en el HTML")
-    require(len(verify["web"]["elements"])==len(verify["pdf"]["elements"])==len(expected),"lectura incompleta")
-    normalize=lambda s: "".join(unicodedata.normalize("NFKC",s).split()).replace("\u00ad","")
-    previous=0
-    for node,a,b in zip(positions_web,verify["web"]["elements"],verify["pdf"]["elements"]):
-        require(node.id and "#"+node.id==a["locator"] and a["key"]==b["key"]==node.attrs["data-mc-key"]
-                and normalize(node.text)==normalize(a["text"]),"lectura HTML "+a["key"])
-        require(0<b["page"]<=len(leaves),"página no localizada")
-        start=sum(len(normalize(s)) for s in leaves[:b["page"]-1])
-        stop=start+len(normalize(leaves[b["page"]-1]))
-        match=normalize(raw).find(normalize(b["text"]),max(start,previous))
-        require(start<=match<stop,"texto o posición PDF "+b["key"])
-        previous=match+len(normalize(b["text"]))
-    return extraction_binding(ticker,frame,coverage,gate)
+    nodes = document_nodes(Tree(html.read_text(encoding="utf-8")).root, frame)
+    raw = subprocess.check_output(["pdftotext", "-raw", str(pdf), "-"], text=True)
+    pages = _pdf_pages(raw, ticker)
+    web, printed = [], []
+    for node, text, first in _read_positions(nodes, pages):
+        require(node.id, "elemento sin localizador")
+        item = dict(key=node.attrs["data-mc-key"], text=text, content_sha256=digest(text))
+        web.append(dict(item, locator="#" + node.id))
+        printed.append(dict(item, locator=f"page-{first}-{node.id}", page=first))
+    return {"web": dict(sha256=digest(html.read_bytes()), elements=web),
+            "pdf": dict(sha256=digest(pdf.read_bytes()), pages=len(pages), elements=printed)}
+
+
+def verified_extraction(ticker, frame, coverage, gate, html, pdf):
+    """Verify the supplied evidence against both actual artifacts, never a partial PDF match."""
+    verify = coverage["rendered"]
+    require(digest(html.read_bytes()) == verify["web"]["sha256"] and
+            digest(pdf.read_bytes()) == verify["pdf"]["sha256"], "artefactos no correspondientes")
+    actual = print_inventory(ticker, frame, html, pdf)
+    require(actual["pdf"]["pages"] == verify["pdf"]["pages"], "paginación del archivo")
+    for kind in ("web", "pdf"):
+        expected = verify[kind]["elements"]
+        observed = actual[kind]["elements"]
+        require(len(expected) == len(observed), "lectura incompleta")
+        for a, b in zip(expected, observed):
+            key = b["key"]
+            require(a["key"] == key and _print_text(a["text"]) == _print_text(b["text"]),
+                    "contenido distinto " + kind + " " + key)
+            if kind == "web":
+                require(a["locator"] == b["locator"], "lectura HTML " + key)
+            else:
+                require(type(a["page"]) is int and a["page"] == b["page"],
+                        "texto o posición PDF " + key)
+    return extraction_binding(ticker, frame, coverage, gate)
 
 
 def math_projection(html):

@@ -36,7 +36,8 @@ class Gate(unittest.TestCase):
         self.assertTrue(served.endswith(self.page[old.end:]))
         self.assertEqual(check_web("MSFT",served)["web"],read(ROOT/"docs/G05_EDITIONS.json")["MSFT"]["archive_web_sha256"])
         root, = [e for e in Tree(served).root.all("details") if e.id=="report-documents"]
-        self.assertEqual([h.text for h in root.all("h3")],["1. Fuentes de la valoración","2. Archivo por tipo de documento"])
+        headings = [h.text for h in root.all("div") if h.attrs.get("role")=="heading"]
+        self.assertEqual(headings,["1. Fuentes de la valoración","2. Archivo por tipo de documento"])
         groups = [g for g in root.all("details") if "data-source-type" in g.attrs]
         self.assertEqual([len(list(g.all("li"))) for g in groups],[14,4,4,18,7,1,5,7,6,2,3])
         links = [a.attrs["href"] for g in groups for a in g.all("a")]

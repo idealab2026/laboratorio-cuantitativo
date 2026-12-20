@@ -1,6 +1,6 @@
 import {MARKET_94_OUTLINE} from "./thesis-reader.mjs?v=5acc306e6d91";
 import {renderThesisLatex} from "./thesis-latex.mjs?v=8409af78cfed";
-import {LIVE_REFRESH_MS, readLiveAttempts, readOperationalClock, buildIndividualTimelineRows, renderLiveSession, sessionToday} from "./live-session.mjs?v=3baaed57c28f";
+import {LIVE_REFRESH_MS, readLiveAttempts, readOperationalClock, buildIndividualTimelineRows, renderLiveSession, sessionToday} from "./live-session.mjs?v=b681e6f6a731";
 import {reviseRecord94,fitTechnicalProse,renderThesisReport,verifyFullReports,verifyProvisionalReports,THESIS_FRAMEWORK,renderThesisFramework,mountThesisMethod,renderThesisDownloads,updateValuationSearch,valuationExample,renderValuationReadout} from "./thesis-report.mjs?v=4e7293526b44";
 import {verifyFinancialSankeys} from "./financial-sankey.mjs?v=8703c77268d8";
 import {verifyOriginalPaper} from "./original-paper.mjs?v=09d1682e1f33";
@@ -14,7 +14,7 @@ import {verifyPublicTheses,verifyOfficialThesisDocuments,publicResearchRows,orde
 import {artificialCampaignComparison} from "./paper-ledger.mjs";
 import {loadRoster as loadCentralRoster} from "./central-roster.mjs?v=830c1cd10c4b";
 import {loadCandidates} from "./central-candidates.mjs?v=a71d72b02386";
-import {verifyFullRoster,filterRoster,technicalStage,technicalCoverage,verifyStrategyCandidates,filterStrategyCandidates,gsCompetitionRows,gsSuspended,debatePaperRecord,debateCompetitionRow,FULL_SORT_KEYS,sortFullCompetitionRows,COMPETITION_PHASES,strategyCompetitionPhase,partitionCompetitionRows} from "./competition-roster.mjs?v=d88e3d7f23ae";
+import {verifyFullRoster,filterRoster,technicalStage,technicalCoverage,verifyStrategyCandidates,filterStrategyCandidates,gsCompetitionRows,gsSuspended,debatePaperRecord,debateCompetitionRow,FULL_SORT_KEYS,sortFullCompetitionRows,COMPETITION_PHASES,strategyCompetitionPhase,partitionCompetitionRows} from "./competition-roster.mjs?v=c3929b96609e";
 import {verifyPaperFeed} from "./paper-feed.mjs";
 import {verify,simulate,rank,valuation,thesisRank,formatPct,money,finite,verifyIssuerCatalog,filterIssuers,syntheticBarsFromDemo,nextOpenPaper,evaluateIssuerScreen,competitionReadModel,publicIssuerReadModel,verifyOfficialFx,summarizeFxForecastLedger,verifySecFilings,verifyOfficialYield} from "./metrics.mjs";
 const $=id=>document.getElementById(id);
@@ -915,11 +915,12 @@ function gsTradingFeed(feed,doc,day){
    const issued=Date.parse(signal.issued_at_utc),opens=Date.parse(plan?.opens_at);
    if(!plan||plan.previous_session!==signal.signal_session||
       !Number.isFinite(issued)||!Number.isFinite(opens)||issued>=opens)continue;
-   if(gsSuspended(signal))continue;
-   const targets=Object.entries(signal.weights).map(([ticker,weight])=>({
+   const excluded=b.forward_executions?.[signal.target_session]?.excluded_targets||[];
+   const targets=Object.entries(signal.weights).filter(([t])=>!gsSuspended(signal,t)&&!excluded.includes(t)).map(([ticker,weight])=>({
     ticker,action:"rebalance",target_weight:weight,limit_price:null,
     decision_session:signal.signal_session,target_session:signal.target_session,gs_paper:true
    }));
+   if(!targets.length)continue;
    signals.push(...targets);
    plan.tracks[id]={status:"recorded",session:signal.signal_session,orders:targets,holdings:[],undated:0,gs_paper:true};
   }
@@ -1277,7 +1278,7 @@ function deskResults(model){
   (coverage&&phase!=="fills"?'<p class="desk-coverage">'+esc(coverage)+'</p>':"")+
   (phase!=="fills"&&(!tradingDesk.slots.size||tradingDesk.slots.has("GS-01"))&&
    state.gsQuantPaper?.books?.["GS-01"]?.signals?.some(s=>s.target_session===day&&gsSuspended(s))?
-   '<p class="desk-coverage">GS-01 queda fuera de esta apertura. La cartera necesita una cotización de MKTX y la acción dejó de cotizar por la fusión. El algoritmo solo puede ajustar todos sus valores a la vez.</p>':"")+
+   '<p class="desk-coverage">GS-01 excluye MKTX por la fusión. Las demás acciones conservan el peso previsto.</p>':"")+
   (phase!=="fills"&&model.orders.some(o=>o.gs_paper)?'<p class="desk-note">GS Quant: los pesos objetivo son rebalanceos previstos, no operaciones. Desde el 4 de diciembre las aperturas sin ejecución observada se cancelan.</p>':"")+
   '<p class="desk-interpretation">'+esc(phase==="signals"?
    "Señales del último cierre acreditado para esta apertura: no son órdenes ni operaciones ejecutadas.":
@@ -2775,7 +2776,7 @@ function gsQuantCohort(){
   const daily=last&&prev?100*(last.nav/prev.nav-1):null;
   const activity=b.status==="awaiting_first_signal"?"Pendiente de primer cierre":
    b.status==="blocked"?"Bloqueado: "+(b.diagnostic||"sin evidencia"):
-   gsSuspended(b.pending)?"Rebalanceo bloqueado por la suspensión de MKTX":
+   gsSuspended(b.pending)?Object.keys(b.pending.weights).filter(t=>!gsSuspended(b.pending,t)).length+" objetivos · MKTX excluida por fusión · "+b.pending.target_session:
    b.pending?"Señal fijada · "+Object.keys(b.pending.weights).length+" objetivos · "+b.pending.target_session:"Sin nueva señal";
   const opening=gsOpeningOutcome(b);
   return '<tr><td><strong>'+esc(id)+' · '+esc(b.name)+'</strong></td><td>'+esc(activity)+'<br><small>'+esc(opening)+'</small></td>'+
@@ -2969,8 +2970,9 @@ function gsAlgorithmFiche(id){
 }
 function gsSuspensionNotice(book){
  if(!gsSuspended(book.pending))return "";
- return '<p>El '+esc(shortPaperDate(book.pending.target_session))+' esta cartera no podrá hacer el ajuste previsto. '+
-  'Necesita un precio para cada acción y <a href="https://www.nasdaqtrader.com/TraderNews.aspx?id=ECA2026-940">MKTX ha dejado de cotizar</a>. '+
+ const count=Object.keys(book.pending.weights).filter(t=>!gsSuspended(book.pending,t)).length;
+ const plan=count?"El ajuste del "+esc(shortPaperDate(book.pending.target_session))+" mantiene el peso previsto de "+count+(count===1?" acción. ":" acciones. "):"Solo se excluye la acción suspendida. ";
+ return '<p>'+plan+'<a href="https://www.nasdaqtrader.com/TraderNews.aspx?id=ECA2026-940">MKTX ha dejado de cotizar</a>. '+
   'Por la <a href="https://www.sec.gov/Archives/edgar/data/1278021/000119312526502190/d192178d8k.htm">fusión de MarketAxess</a>, cada acción da derecho a cobrar 167 USD. '+
   'Hasta que se confirme el pago, ese dinero no está disponible para comprar otras acciones.</p>';
 }

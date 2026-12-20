@@ -70,6 +70,23 @@ class NativeForwardSettlementTests(unittest.TestCase):
         self.assertEqual(commit, "b"*40)
         return copy.deepcopy(self.snapshots[path])
 
+    def test_removed_new_target_does_not_cancel_monthly_basket(self):
+        from unittest.mock import patch
+        for slot,(path,_,_) in NATIVE.items():
+            self.books[path]["pending"]["target_weights"]["HALT"]=.05
+            self.tracks[slot]["orders"].append({"ticker":"HALT","action":"buy",
+                "decision_session":"2026-11-09","target_session":"2026-11-10","target_weight":.05})
+        self.snapshots=copy.deepcopy(self.books)
+        self.quotes["HALT"]=self.quotes["AAPL"]
+        with patch("market_data.revisions.unavailable_symbols", return_value={"HALT"}):
+            lock=clock_plan(self.open-timedelta(minutes=9),self.market,self.tracks,"b"*40)
+            changes, info=settle_native(lock,self.now,self.market,self.quotes,read=self.reader,original=self.frozen)
+        for slot,(path,_,_) in NATIVE.items():
+            self.assertNotIn("HALT",changes[path]["positions"])
+            self.assertIn("AAPL",changes[path]["positions"])
+            self.assertEqual(info[slot]["marker"]["suspended_symbols"],["HALT"])
+        self.assertEqual(self.books,self.snapshots)
+
     def test_native_fills_update_original_books_and_nightly_only_marks(self):
         new_books, info = settle_native(self.lock, self.now, self.market, self.quotes,
                                         read=self.reader, original=self.frozen)

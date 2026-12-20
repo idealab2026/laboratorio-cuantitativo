@@ -186,10 +186,14 @@ def freeze_open(state, source, market, now):
     prior_close = schedule.loc[previous, "market_close"].to_pydatetime()
     if not prior_close <= issued <= now < market["open"] or available > now:
         return None
-    required = set(state["holdings"]) | set(pending["targets"])
+    from market_data.revisions import unavailable_symbols
+    original = set(state["holdings"]) | set(pending["targets"])
+    excluded = original & unavailable_symbols(market["session"])
+    required = original - excluded
     if not required or not required <= source["bars"].keys():
         return None
     return {"state_sha256": state["state_sha256"], "required_tickers": sorted(required),
+            **({"suspended_symbols": sorted(excluded)} if excluded else {}),
             "previous_closes": {t: _price(source["bars"][t], "close") for t in sorted(required)},
             "source_view_sha256": source["view_sha256"]}
 
@@ -214,7 +218,12 @@ def settle_open(prior, frozen, lane, lock, now, market, quotes):
     pending = prior["pending"]
     if not pending or pending.get("target_session") != session:
         return prior, "no_frozen_signal"
-    required = set(prior["holdings"]) | set(pending["targets"])
+    from market_data.revisions import unavailable_symbols
+    original = set(prior["holdings"]) | set(pending["targets"])
+    excluded = original & unavailable_symbols(session)
+    if excluded != set(lane.get("suspended_symbols", [])):
+        raise ValueError("Inconsistent Debate Alpha suspension evidence")
+    required = original - excluded
     if required != set(lane["required_tickers"]) or required != set(lane["previous_closes"]):
         raise ValueError("Inconsistent frozen Debate Alpha targets")
     if any(t not in quotes or not _quote_valid(quotes[t], now, market) for t in required):
@@ -238,10 +247,13 @@ def settle_open(prior, frozen, lane, lock, now, market, quotes):
         })
 
     for ticker, shares in sorted(state["holdings"].items()):
-        trade(ticker, shares, -1)
-    state["holdings"] = {}
+        if ticker not in excluded:
+            trade(ticker, shares, -1)
+    state["holdings"] = {t:q for t,q in state["holdings"].items() if t in excluded}
     per_name = state["cash"] * MAX_WEIGHT
     for ticker in pending["targets"]:
+        if ticker in excluded:
+            continue
         fill = quotes[ticker]["price"] * (1 + SLIPPAGE)
         shares = math.floor(per_name / (fill * (1 + FEE)) * 1e6) / 1e6
         if shares <= 0 or shares * fill * (1 + FEE) > state["cash"] + 1e-7:
@@ -253,6 +265,7 @@ def settle_open(prior, frozen, lane, lock, now, market, quotes):
         "lock_sha256": lock["lock_sha256"], "source_commit": lock["source_commit"],
         "source_view_sha256": lane["source_view_sha256"],
         "prior_close_holdings": prior["holdings"], "prior_cash": prior["cash"],
+        **({"suspended_symbols": sorted(excluded)} if excluded else {}),
     })
     state["pending"] = None
     state["state_sha256"] = sha(state)

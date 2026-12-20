@@ -27,7 +27,20 @@ VIEW_POLICY = "midas.xnys_suspension_view.v1"
 
 def unavailable_symbols(session):
     """Symbol-level exclusions; never invent successor prices or trade fills."""
-    return {symbol for symbol, first in SUSPENDED.items() if session >= first}
+    blocked = {symbol for symbol, first in SUSPENDED.items() if session >= first}
+    # The first common view using the reviewed catalogue is Monday 21.
+    # Never infer a suspension from a gap, or change a sealed historical view.
+    if session >= "2026-12-21":
+        catalog = json.loads(Path(__file__).with_name("symbol_lifecycle_review.json").read_text())
+        if catalog.get("schema") != "midas.symbol_lifecycle_review.v1":
+            raise ValueError("Invalid reviewed listing registry")
+        for ticker, row in catalog["retired"].items():
+            first = row.get("exclude_from", row["effective"])
+            if first < row["effective"] or not row["source"].startswith("https://"):
+                raise ValueError("Invalid reviewed suspension")
+            if session >= first:
+                blocked.add(ticker)
+    return blocked
 
 
 def _timestamp(text):

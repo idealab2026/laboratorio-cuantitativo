@@ -12,7 +12,7 @@ import math
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from operational_clock import _quote_valid, digest, timestamp, verify_lock
+from operational_clock import _quote_valid, digest, timestamp, verify_lock, tradable_quotes
 from native_forward_settlement import _source_at
 from AGENTE.genetic_invest_agent import forward_portfolio as core
 
@@ -176,6 +176,7 @@ def open_orders(state, day, prices, proof, *, allow_missing_observed=False,
 
 def settle_genetic(lock, now, market, quotes, *, reader=read, frozen=_source_at):
     verify_lock(lock, market, now)
+    quotes = tradable_quotes(quotes, market)
     lane = lock["slots"][SLOT]
     if not lane["execution_ready"] or lane["source_session"] != market["previous"]:
         return {}, {SLOT: {"status": "not_ready", "fills": 0}}

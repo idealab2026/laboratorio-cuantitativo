@@ -141,6 +141,21 @@ class GSObservedOpenTest(unittest.TestCase):
         self.assertEqual(changed[LEDGER]["books"]["GS-SPY"]["positions"],{"SPY":900.})
 
 
+    def test_suspended_target_only_and_neutral_pairs_do_not_resize(self):
+        from unittest.mock import patch
+        with patch.object(gs, "unavailable_symbols", return_value={"KO"}):
+            for slot in ("GS-01","GS-02","GS-03","GS-05"):
+                required,weights,scope=gs.execution_scope(slot,{"AAPL":10},{"KO":.09,"IBM":.09},"2026-12-21")
+                self.assertEqual(required,{"AAPL","IBM"})
+                self.assertEqual(weights,{"IBM":.09})
+                self.assertEqual(scope["excluded_targets"],["KO"])
+            required,weights,scope=gs.execution_scope("GS-04",{},
+                {"KO":.09,"PEP":-.09,"V":.09,"MA":-.09},"2026-12-21")
+            self.assertEqual(required,{"V","MA"})
+            self.assertEqual(weights,{"V":.09,"MA":-.09})
+            self.assertEqual(scope["excluded_targets"],["KO","PEP"])
+            self.assertEqual(gs.execution_scope("GS-SPY",{},{"SPY":.90},"2026-12-21")[1],{"SPY":.90})
+
     def test_suspension_converts_only_verified_mktx_lot_and_preserves_signal(self):
         from market_data import mktx
         from market_data.health import classify_missing
@@ -161,8 +176,10 @@ class GSObservedOpenTest(unittest.TestCase):
         self.source["bars"]["MKTX"]={"close":167.12}
         before=copy.deepcopy(b)
         lanes=freeze_cohort(self.state,self.source,market,prep)
-        self.assertFalse(lanes["GS-01"]["ready"])
+        self.assertTrue(lanes["GS-01"]["ready"])
         self.assertEqual(lanes["GS-01"]["suspended_symbols"],["MKTX"])
+        self.assertEqual(lanes["GS-01"]["reserved_claims"],{"MKTX":"8805.45"})
+        self.assertEqual(lanes["GS-01"]["required_tickers"],["AAPL","MSFT"])
         track={"session":mktx.CLOSED,"status":"recorded","holdings":["MKTX","AAPL"],"orders":[]}
         plan=clock_plan(prep,market,{"IL-013":track},"b"*40,gs_lanes=lanes)
         self.assertEqual(plan["slots"]["IL-013"]["monitor_tickers"],["AAPL"])
@@ -182,10 +199,44 @@ class GSObservedOpenTest(unittest.TestCase):
         new=gs.advance_book(*args)
         self.assertEqual(b,before)
         self.assertEqual(new["history"][:-1],before["history"])
-        self.assertEqual(new["history"][-1]["opening_execution"]["reason"],"listing_suspended_corporate_action")
+        self.assertEqual(new["history"][-1]["opening_execution"]["reason"],"no_observed_open_execution")
+        self.assertEqual(new["history"][-1]["opening_execution"]["suspended_symbols"],["MKTX"])
         self.assertAlmostEqual(new["history"][-1]["nav"],b["cash"]+102+8805.45)
         self.assertEqual(new["positions"],{"AAPL":1.})
         self.assertEqual(new["cash"],before["cash"])
+        self.lock, self.market, self.now = plan, market, opening+timedelta(minutes=4)
+        quotes={t:{"price":100., "quote_at_utc":"2026-12-21T14:33:00Z",
+                   "observed_at_utc":"2026-12-21T14:33:30Z"} for t in ("AAPL","MSFT","MKTX")}
+        self.assertEqual(self.settle(quotes={"AAPL":quotes["AAPL"]})[0],{})
+        result, evidence=self.settle(quotes=quotes)
+        traded=result[LEDGER]["books"]["GS-01"]
+        receipt=traded["forward_executions"][mktx.SUSPENDED]
+        self.assertEqual(evidence["GS-01"]["fills"],2)
+        self.assertEqual(receipt["target_weights"],{"MSFT":.09})
+        self.assertEqual(receipt["opening_nav"],90100.+8805.45)
+        self.assertEqual(receipt["signal_sha256"],signal["sha256"])
+        self.assertEqual(traded["signals"],before["signals"])
+        self.assertEqual(traded["positions"]["MKTX"],52.727273)
+        self.assertNotIn("MKTX",receipt["quote_evidence"])
+        self.assertEqual([x["ticker"] for x in traded["trades"]],["AAPL","MSFT"])
+        self.assertEqual(self.settle(state=result[LEDGER],quotes=quotes)[0],{})
+        source["bars"]["MSFT"]={"open":100.,"close":102.,"dividend":0.}
+        closed=gs.advance_book("GS-01",traded,*args[2:])
+        self.assertNotIn("MKTX",closed["positions"])
+        self.assertEqual(closed["cash"],traded["cash"])
+        self.assertEqual(mktx.verified_amount("GS-01",closed,mktx.SUSPENDED),8805.45)
+        self.assertEqual(closed["history"][-1]["opening_execution"]["status"],"observed")
+        self.assertEqual(closed["history"][-1]["opening_execution"]["excluded_targets"],["MKTX"])
+        self.assertAlmostEqual(closed["history"][-1]["nav"],traded["cash"]+102*traded["positions"]["MSFT"]+8805.45)
+        for key,value in (("reserved_claims",{"MKTX":"9900.00"}),("target_weights",{"MSFT":.18}),
+                          ("suspended_symbols",[]),("excluded_targets",[]),("opening_nav",110000.)):
+            changed=copy.deepcopy(traded)
+            changed["forward_executions"][mktx.SUSPENDED][key]=value
+            with self.assertRaises(ValueError):
+                gs.advance_book("GS-01",changed,*args[2:])
+        bad=copy.deepcopy(self.state)
+        bad["books"]["GS-01"]["positions"]["MKTX"]=1.
+        self.assertFalse(freeze_cohort(bad,self.source,market,prep)["GS-01"]["ready"])
         self.assertEqual(new["signals"],before["signals"])
         self.assertFalse(new["trades"])
         self.assertEqual(gs.advance_book("GS-01",new,*args[2:]),new)

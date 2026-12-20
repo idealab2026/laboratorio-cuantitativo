@@ -128,16 +128,20 @@ export function himsWebArchive(files){
 
 // Keep both standalone readers on the same controls, order and search implementation.
 export function webArchive(ticker,records,sources,valuation){
+ // The 9.4.6 chapter index reserves h3 for numbered thesis sections.
+ const navOnly=ticker==="MSFT";
+ const heading=text=>navOnly?'<div role="heading" aria-level="3">'+text+'</div>':'<h3>'+text+'</h3>';
+ const skin=navOnly?styles.replace(".hs h3{",'.hs [role="heading"]{'):styles;
  const groups=categories.map(([key,label])=>{
   const rows=records.filter(row=>row.group===key);
   if(!rows.length)return "";
   return '<details data-source-type="'+key+'" id="'+ticker.toLowerCase()+'-'+key+'"><summary>'+label+
    ' <small>'+rows.length+'</small></summary><ul>'+rows.map(entry).join("")+'</ul></details>';
  }).join("");
- return styles+'<details class="thesis-report-documents" id="report-documents"><summary>Documentación oficial <small>'+
-  records.length+' registros</small></summary><div class="hs"><h3>1. Fuentes de la valoración</h3>'+
+ return skin+'<details class="thesis-report-documents" id="report-documents"><summary>Documentación oficial <small>'+
+  records.length+' registros</small></summary><div class="hs">'+heading("1. Fuentes de la valoración")+
   '<p>Consulta los documentos que sustentan las hipótesis y los cálculos del apartado 9.4. Para consultar el índice de evidencia, ve al <a href="#sub-12-1">apartado 12.1</a>.</p>'+
-  sources+'</div><div class="hs"><h3>2. Archivo por tipo de documento</h3>'+
+  sources+'</div><div class="hs">'+heading("2. Archivo por tipo de documento")+
   '<p>Busca un trimestre, una empresa o un formulario. Los documentos citados arriba también pueden aparecer aquí. Cada enlace indica el formato que abre.</p>'+
   '<p>Los enlaces web de cotizaciones y noticias muestran datos actualizados. Para las cifras en la fecha del análisis, consulta el <a href="'+valuation+'">apartado 9.4</a>.</p>'+
   '<input hidden type="search" aria-label="Buscar en el archivo de '+ticker+'" placeholder="Buscar por título, año o trimestre…">'+

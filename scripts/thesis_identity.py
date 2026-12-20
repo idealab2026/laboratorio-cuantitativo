@@ -250,17 +250,37 @@ COVER_STYLE = """
 """
 
 
-def apply_thesis_identity(root, ticker, markup, printing):
+def apply_thesis_identity(root, ticker, markup, printing, *, archived=False):
     if ticker not in EDITIONS:
         return markup
     marker = '<header class="review-cover">'
     if markup.count(marker) != 1:
         raise ValueError("Missing or repeated executive anchor")
     cover = executive_cover(root, ticker) if printing else ""
-    return sign_figures(markup).replace(marker, identity_layer(root, ticker, cover)+marker, 1)
+    return sign_figures(markup).replace(marker, identity_layer(root, ticker, cover, archived=archived)+marker, 1)
 
 
-def identity_layer(root, ticker, cover=""):
+# Chromium can fragment a block between its label and panel despite break-inside.
+# A single-panel chart is an atomic inline box. Long multi-panel figures
+# retain their own pagination. Never change the bytes of a signed print master.
+FIGURE_PRINT_STYLE = """<style data-midas-figure-print="1">
+@media print {
+ body.mr-ready figure[data-mc-key^="chart:"]:not(:has(.figure-panel ~ .figure-panel)) {
+  display:inline-block!important; vertical-align:top; box-sizing:border-box;
+  width:100%; max-width:100%; margin-inline:0; page-break-inside:avoid!important;
+  break-inside:avoid-page!important
+ }
+ figure[data-mc-key^="chart:"] > :is(h4,figcaption:first-child) {
+  break-after:avoid-page!important
+ }
+ figure[data-mc-key^="chart:"] > .figure-panel + figcaption {
+  break-before:avoid-page!important
+ }
+}
+</style>"""
+
+
+def identity_layer(root, ticker, cover="", *, archived=False):
     """Identical folios, watermarks and masthead for every certified report."""
     printing = bool(cover)
     stamps = f"<span>{HANDLE}</span>" * 4
@@ -270,4 +290,4 @@ def identity_layer(root, ticker, cover=""):
     uri = "data:image/svg+xml;base64," + base64.b64encode(logo.encode()).decode("ascii")
     css = IDENTITY_STYLE.replace("$account", HANDLE).replace("$symbol", ticker).replace("$logo", uri)
     style = "<style>" + css + (COVER_STYLE if printing else "") + "</style>"
-    return style + signature + cover
+    return style + signature + cover + (FIGURE_PRINT_STYLE if printing and not archived else "")
