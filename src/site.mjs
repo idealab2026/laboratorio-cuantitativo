@@ -1603,8 +1603,7 @@ function gsTerminalHTML(){
   '<p>Señales y movimientos del diario GS Quant. Las operaciones históricas OHLC son simuladas; las nuevas ejecuciones paper requieren una cotización observada.</p>'+
   '<p>'+esc(gsOpeningOutcome(book))+'</p>'+
   '<p>Última valoración: '+esc(book.last_session||"N/D")+' · '+esc(book.history.at(-1)?.nav??"N/D")+' USD · '+Object.keys(book.positions).length+' posiciones.</p></section>';
- const exits=(gsSuspended(book.pending)?
-  '<p>La apertura del 21 de diciembre está bloqueada. Tras la <a href="https://www.nasdaqtrader.com/TraderNews.aspx?id=ECA2026-940">suspensión de MKTX</a>, falta una de las cotizaciones que exige el rebalanceo completo. La fusión da derecho a 167 USD por acción. El importe queda pendiente de cobro.</p>':"")+gsExitJournal(book);
+ const exits=gsSuspensionNotice(book)+gsExitJournal(book);
  if(!feed)return summary+exits+'<p class="trading-empty">El detalle de señales no está disponible en este momento.</p>';
  const slots=new Set([id]),plan=feed.opening_plans?.[day];
  const filter={...tradingFilter,side:"all"};
@@ -2958,9 +2957,16 @@ function gsAlgorithmFiche(id){
   (book.trades.length?'<div class="session-flat-scroll"><table class="session-flat-table" style="min-width:780px"><thead><tr><th>Sesión</th><th>Activo</th><th>Registro</th><th>Cantidad</th><th>Precio</th><th>Comisión</th><th>Evidencia</th></tr></thead><tbody>'+
    [...book.trades].sort((a,b)=>a.date.localeCompare(b.date)).map(t=>'<tr><td>'+esc(t.date)+'</td><td>'+esc(t.ticker)+'</td><td class="session-flat-record '+(t.shares>0?"buy":"sell")+'">'+(t.shares>0?"Compra":"Venta")+'</td><td>'+esc(new Intl.NumberFormat("es-ES",{maximumFractionDigits:6}).format(Math.abs(t.shares)))+'</td><td>'+cash(t.price)+'</td><td>'+cash(t.fee)+'</td><td>'+esc(t.execution==="forward_observed_paper"?"Paper observado":t.execution==="next_open_ohlc_paper_not_observed"?"OHLC simulado":"Registro histórico")+'</td></tr>').join("")+'</tbody></table></div>':'<p>Sin movimientos registrados.</p>')+'</section>';
  return '<div class="algorithm-profile">'+back+'<header class="algorithm-profile-header"><h2>'+esc(id+" · "+book.name)+'</h2>'+renderAlgorithmIntroduction(id)+
-  '<p>'+esc(gsOpeningOutcome(book))+' · Cohorte paper independiente.</p></header>'+stats+
+  '<p>'+esc(gsOpeningOutcome(book))+' · Cohorte paper independiente.</p>'+gsSuspensionNotice(book)+'</header>'+stats+
   '<section class="algorithm-section"><h3>Evolución del capital paper</h3>'+(fullHistoryChart(book.history)||'<p>Sin suficientes valoraciones para el gráfico.</p>')+'</section>'+
   positionTable+trades+gsExitJournal(book)+'</div>';
+}
+function gsSuspensionNotice(book){
+ if(!gsSuspended(book.pending))return "";
+ return '<p>El '+esc(shortPaperDate(book.pending.target_session))+' esta cartera no podrá hacer el ajuste previsto. '+
+  'Necesita un precio para cada acción y <a href="https://www.nasdaqtrader.com/TraderNews.aspx?id=ECA2026-940">MKTX ha dejado de cotizar</a>. '+
+  'Por la <a href="https://www.sec.gov/Archives/edgar/data/1278021/000119312526502190/d192178d8k.htm">fusión de MarketAxess</a>, cada acción da derecho a cobrar 167 USD. '+
+  'Hasta que se confirme el pago, ese dinero no está disponible para comprar otras acciones.</p>';
 }
 function algorithmFiche(){
  const id=state.algorithmId;
