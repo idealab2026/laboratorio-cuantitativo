@@ -270,13 +270,16 @@ def check_release(dist):
         reviewed = article
         expected = dict(doc["report"],publication_gate="approved")
         require(expected["html_sha256"] == seal["web"], "original sin vincular")
-        if ticker == "MSFT":
+        if ticker in ("MSFT", "META"):
             # The sealed print evidence still refers to the original. Independently
             # pin the complete served page and only permit the exact archive splice.
-            from package_msft import web_edition
+            if ticker == "META":
+                from package_meta import web_edition
+            else:
+                from package_msft import web_edition
             reviewed = (path.parent/"index.html").read_text()
             require(article == web_edition(reviewed,read(dist/"data/public-theses.json")),
-                    "cambio fuera del archivo documental de MSFT")
+                    "cambio fuera del archivo documental de " + ticker)
             expected["html_sha256"] = locator["archive_web_sha256"]
             require(check_web(ticker,article,dist)["web"] == expected["html_sha256"],
                     "archivo documental sin verificar")

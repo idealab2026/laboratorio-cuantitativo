@@ -46,6 +46,36 @@ class Gate(unittest.TestCase):
         self.assertIn('type="search"',root.raw)
         self.assertTrue(all(a.attrs["href"] in links for a in old.all("a") if a.attrs["href"].startswith("https:")))
 
+    def test_meta_navigation_only(self):
+        from package_meta import EDITION, web_edition
+        from thesis_contract import Tree
+        page = (EDITION/"index.html").read_text()
+        catalogue = read(ROOT/"data/public-theses.json")
+        served = web_edition(page,catalogue)
+        old, = [e for e in Tree(page).root.all("details") if e.id=="report-documents"]
+        shortcut = ' <a href="#report-documents">Documentación oficial</a>'
+        self.assertIn(shortcut,served)
+        self.assertTrue(served.replace(shortcut,"",1).startswith(page[:old.start]))
+        self.assertTrue(served.endswith(page[old.end:]))
+        self.assertEqual(check_web("META",served)["web"],read(ROOT/"docs/G05_EDITIONS.json")["META"]["archive_web_sha256"])
+        root, = [e for e in Tree(served).root.all("details") if e.id=="report-documents"]
+        headings = [h.text for h in root.all("div") if h.attrs.get("role")=="heading"]
+        self.assertEqual(headings,["1. Fuentes de la valoración","2. Archivo por tipo de documento"])
+        groups = [g for g in root.all("details") if "data-source-type" in g.attrs]
+        self.assertEqual([len(list(g.all("li"))) for g in groups],[29,1,3,19,10,6,8,14,7,26,7])
+        links = [a.attrs["href"] for g in groups for a in g.all("a")]
+        self.assertEqual(len(links),130)
+        self.assertEqual(len(set(links)),len(links))
+        self.assertTrue(all(a.attrs["href"] in links for a in old.all("a")))
+        self.assertIn('type="search"',root.raw)
+        self.assertNotIn("drive.google.com",root.raw)
+        self.assertIn("K2412 · FY2024",root.raw)
+        self.assertIn("Acceso restringido",root.raw)
+        titles = [a.attrs["title"] for g in groups for a in g.all("a")]
+        for doc in catalogue["official_documents"]["records"]["META"]:
+            self.assertEqual(sum(title.startswith(doc["title"]+" · ") for title in titles),1)
+            self.assertNotIn(doc["drive_id"],root.raw)
+
     def test_other_template_and_other_reader(self):
         self.change('/* MIDAS editorial review', '/* Separate design')
         self.change('src/thesis-reader.css?v=', 'src/custom.css?v=')

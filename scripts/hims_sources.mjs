@@ -126,10 +126,10 @@ export function himsWebArchive(files){
  return webArchive("HIMS",records,sources,"#cash-94");
 }
 
-// Keep both standalone readers on the same controls, order and search implementation.
+// Keep the standalone readers on the same controls, order and search implementation.
 export function webArchive(ticker,records,sources,valuation){
  // The 9.4.6 chapter index reserves h3 for numbered thesis sections.
- const navOnly=ticker==="MSFT";
+ const navOnly=ticker==="MSFT"||ticker==="META";
  const heading=text=>navOnly?'<div role="heading" aria-level="3">'+text+'</div>':'<h3>'+text+'</h3>';
  const skin=navOnly?styles.replace(".hs h3{",'.hs [role="heading"]{'):styles;
  const groups=categories.map(([key,label])=>{
