@@ -151,6 +151,10 @@ jobs:
           python -m unittest scripts.test_forward_ahp_settlement -v
           python -m unittest scripts.test_forward_timesfm_settlement -v
           python -m unittest scripts.test_forward_genetic_settlement -v
+      - name: Reconcile published weekly receipts with the PR snapshot
+        if: github.event_name == 'pull_request'
+        run: |
+          PYTHONPATH=scripts:. python -c 'from forward_weekly_ml_settlement import read, verify_published; print({"verified_weekly_ml_slots": verify_published(remote=lambda _, path: read(path))})'
       - name: Prepare frozen signal plan or check market observations
         if: github.event_name != 'pull_request'
         env:

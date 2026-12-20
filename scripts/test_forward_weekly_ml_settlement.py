@@ -3,6 +3,7 @@ import copy
 import json
 import sys
 import unittest
+from tempfile import TemporaryDirectory
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -11,8 +12,8 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from operational_clock import clock_plan, budgeted_quote_targets
-from forward_weekly_ml_settlement import LEDGER, CONFIG, SLOTS, settle_weekly
-from weekly_ml.daily import process_day
+from forward_weekly_ml_settlement import LEDGER, CONFIG, SLOTS, settle_weekly, verify_published
+from weekly_ml.daily import freeze_signal, process_day
 
 UTC = timezone.utc
 
@@ -155,7 +156,7 @@ class ForwardWeeklyMLTests(unittest.TestCase):
         self.assertEqual(evidence["IL-023"]["status"], "settled_native_paper")
         self.assertFalse(output[LEDGER]["strategies"]["mlp_return"].get("forward_executions"))
 
-    def test_weekly_preclose_exit_uses_only_fresh_observations_once(self):
+    def _prepare_friday(self):
         self.open = datetime(2026, 11, 13, 14, 30, tzinfo=UTC)
         self.market = {"session": "2026-11-13", "previous": "2026-11-12", "open": self.open,
                        "close": self.open + timedelta(hours=6, minutes=30)}
@@ -175,6 +176,9 @@ class ForwardWeeklyMLTests(unittest.TestCase):
         self.assertFalse(omitted)
         self.quotes = {"AAPL": {"price": 110., "quote_at_utc": self.now.isoformat(),
                                 "observed_at_utc": self.now.isoformat()}}
+
+    def test_weekly_preclose_exit_uses_only_fresh_observations_once(self):
+        self._prepare_friday()
         missing, evidence = settle_weekly(self.lock, self.now, self.market, {}, reader=self.reader, frozen=self.frozen)
         self.assertEqual(missing, {})
         self.assertTrue(all(e["status"] == "awaiting_verified_weekly_exit_quotes" for e in evidence.values()))
@@ -203,6 +207,65 @@ class ForwardWeeklyMLTests(unittest.TestCase):
         again, evidence = self.settle()
         self.assertEqual(again, {})
         self.assertTrue(all(e["status"] == "already_settled" for e in evidence.values()))
+
+    def _published(self, ledger, marker, fills, forecast=None):
+        day = self.market["session"]
+        report = {"session": day, "source_commit": self.lock["source_commit"],
+                  "lock_sha256": self.lock["lock_sha256"],
+                  "slots": {"IL-019": {"status": "native_forward_settled", "native_marker": marker,
+                                       "fills": fills, "fills_count": len(fills)}}}
+        files = {LEDGER: ledger, CONFIG: self.config, f"weekly_ml_state/forecasts/{day}.json": forecast}
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "clock.json"
+            path.write_text(json.dumps(report))
+            return verify_published(path, remote=lambda _, key: files[key])
+
+    def test_completed_exit_survives_only_a_verified_new_signal(self):
+        self._prepare_friday()
+        output, evidence = self.settle()
+        state = output[LEDGER]
+        day = self.market["session"]
+        marker, fills = evidence["IL-019"]["marker"], evidence["IL-019"]["operations"]
+        self.assertEqual(self._published(state, marker, fills), ["IL-019"])
+        state["last_session"] = day
+        for book in state["strategies"].values():
+            book["equity"].append({"date": day, "nav": book["cash"]})
+        forecast = {"asof": day, "config_hash": state["config_hash"],
+                    "models": {name: {} for name in self.config["models"]}}
+        state, _ = freeze_signal(self.config, forecast, state)
+        before = copy.deepcopy(state)
+        self.assertEqual(self._published(state, marker, fills, forecast), ["IL-019"])
+        self.assertEqual(state, before)
+        self.assertEqual(state["strategies"]["benchmark_spy"]["pending"][0]["ticker"], "SPY")
+        for change in (
+                lambda b: b["pending"][0].update(ticker="AAPL"),
+                lambda b: b["pending"][0].update(signal_date="2026-11-06"),
+                lambda b: b.update(last_signal_session="2026-11-06"),
+                lambda b: b.update(positions={"AAPL": {}}),
+                lambda b: b.update(paused_missing_quotes={"date": day}),
+                lambda b: b["events"].pop(),
+                lambda b: b["events"][-2].update(price=1),
+                lambda b: b["forward_executions"].pop(b["events"][-2]["idempotency_key"])):
+            tampered = copy.deepcopy(state)
+            change(tampered["strategies"]["benchmark_spy"])
+            with self.assertRaises(ValueError):
+                self._published(tampered, marker, fills, forecast)
+        with self.assertRaises(ValueError):
+            self._published(state, marker, fills, {**forecast, "revision": 2})
+        with self.assertRaises(ValueError):
+            self._published(state, marker, [{**fills[0], "fee": 0}], forecast)
+        receipts = state["strategies"]["benchmark_spy"]["forward_executions"]
+        partial = next(r for r in receipts.values() if r["mode"] == "weekly_observed_exit_symbol")
+        with self.assertRaises(ValueError):
+            self._published(state, partial, fills, forecast)
+
+    def test_published_entry_cannot_have_pending_orders(self):
+        output, evidence = self.settle()
+        state = output[LEDGER]
+        lane = evidence["IL-019"]
+        state["strategies"]["benchmark_spy"]["pending"] = [{"ticker": "SPY"}]
+        with self.assertRaises(ValueError):
+            self._published(state, lane["marker"], lane["operations"])
 
     def test_paused_positions_exit_only_after_fresh_friday_quotes(self):
         self.open = datetime(2026, 11, 20, 14, 30, tzinfo=UTC)
