@@ -330,6 +330,8 @@ jobs:
         run: python3 -B scripts/package_adbe.py dist
       - name: Verify the Microsoft edition, valuation and tracking row
         run: python3 -B scripts/package_msft.py dist
+      - name: Verify the Meta market and cash-flow scenarios and install the reviewed report
+        run: python3 -B scripts/package_meta.py dist
       - name: Exclude print proofs and private downloads from public artifacts
         run: |
           set -euo pipefail
