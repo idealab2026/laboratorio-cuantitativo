@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "status": "machine_first_pass",
+  "reviewed_at_utc": "2026-12-20T18:51:44.416801+00:00",
+  "source_identity": "Buy The Dip YouTube channel",
+  "transport": {
+    "kind": "official_podcast_mirror",
+    "provider": "iVoox",
+    "guid": "https://www.ivoox.com/144476330",
+    "published_date": "2025-04-05",
+    "youtube_video_id": "n4QnU-5l760",
+    "match_score": 1.0,
+    "audio_bytes_processed_transiently": 8373394
+  },
+  "models": {
+    "asr": {
+      "language": "es",
+      "language_probability": 1.0,
+      "duration_seconds": 1046.5698125,
+      "word_count": 3137,
+      "segment_count": 377,
+      "model": "small"
+    },
+    "semantic": {
+      "repo": "Qwen/Qwen3-4B-GGUF",
+      "file": "Qwen3-4B-Q4_K_M.gguf"
+    }
+  },
+  "metadata": {
+    "video_id": "n4QnU-5l760",
+    "youtube_url": "https://www.youtube.com/watch?v=n4QnU-5l760",
+    "title": "TRUMP hunde LA BOLSA ¿Qué OPORTUNIDADES hay EN LAS CAÍDAS?",
+    "category": "macro_market",
+    "guest_likely": false,
+    "podcast_guid": "https://www.ivoox.com/144476330",
+    "published_date": "2025-04-05",
+    "source": "official_podcast_mirror",
+    "match_score": 1.0
+  },
+  "analysis": {
+    "episode_summary": "El episodio analiza una caída del 17,5% en mercados financieros, con activos como Apple, Tesla y el petróleo cayendo significativamente debido a aranceles y políticas económicas. Se sugiere invertir en empresas canadienses con balance sólido, aunque con período de recupero, y se mencionan oportunidades en materias primas como oro y plata, con un ratio de oro-plata histórico. Se destacan riesgos elevados en el corto plazo y una corrección de longitud media, aunque se mencionan posibles continuaciones de caídas por incertidumbre política. El análisis se enfoca en valoración, ciclo macro y riesgo, con un enfoque en sectores como energía y tecnología.",
+    "process": {
+      "idea_generation": [],
+      "quality": [],
+      "balance_sheet": [],
+      "valuation": [],
+      "cycle_macro": [],
+      "entry": [],
+      "sizing": [],
+      "add_hold": [],
+      "exit": [],
+      "risk": [],
+      "technical": [],
+      "management": [],
+      "mistakes": []
+    },
+    "candidate_rules": [
+      {
+        "rule": "paráfrasis compacta",
+        "scope": "hosts",
+        "confidence": 0.0,
+        "evidence_timestamps": [],
+        "automation_proxy": "variable/cálculo posible o null",
+        "cross_video_confirmation_required": true
+      }
+    ],
+    "contradictions_or_uncertainties": [],
+    "named_examples": [],
+    "automation_readiness": "low"
+  },
+  "chunk_evidence": [
+    {
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "El mercado experimentó una caída del 17,5% en una semana, con activos como Apple y Tesla cayendo más del 7% y el petróleo a 62 dólares, reflejando volatilidad causada por aranceles y políticas económicas.",
+          "timestamp": "00:02:31",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "La caída del 17,5% en una semana indica una corrección de longitud media, con activos de alta calidad como Tesla y ExxonMobil también cayendo significativamente, sugiriendo riesgos de mercado.",
+          "timestamp": "00:02:31",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "La volatilidad causada por aranceles y políticas económicas ha llevado a una caída masiva en mercados globales, con impacto en sectores como la energía y tecnología, reflejando riesgos elevados en el corto plazo.",
+          "timestamp": "00:02:31",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento describe una caída significativa en los mercados financieros, con activos como Apple, Tesla y el petróleo cayendo en un 17-20%, atribuida a factores como aranceles, políticas económicas y volatilidad. Se menciona una corrección de longitud media y un aumento de riesgos, con un análisis de impacto en sectores clave y una posible continuidad de caídas debido a la incertidumbre política y económica.",
+      "chunk": 1
+    },
+    {
+      "evidence": [
+        {
+          "stage": "valuation",
+          "paraphrase": "El precio del petróleo está a 60 dólares, con un nivel de breakeven para muchos yunis, lo que sugiere oportunidades de inversión en empresas canadienses con alta vida útil de activos y bajo costo.",
+          "timestamp": "00:10:32",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "El sector de petróleo ha sufrido una caída significativa, con el índice XED cayendo un 20% y el CHOP un 33%, lo que refleja un mal desempeño en el mercado.",
+          "timestamp": "00:11:11",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Se sugiere invertir en empresas canadienses con alta calidad, como IPCO, que están en un proceso de inversión y tienen un buen desempeño en el balance sheet, aunque con un período de recupero.",
+          "timestamp": "00:11:51",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "El precio del carbón sigue cayendo, lo que limita las oportunidades de inversión en ese sector, aunque se menciona que algunas empresas pueden ser interesantes con un balance sólido.",
+          "timestamp": "00:12:20",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "technical",
+          "paraphrase": "El ratio de oro-plata ha subido a niveles históricos, con 125 onzas de plata por onza de oro, lo que sugiere una oportunidad de inversión en metales preciosos.",
+          "timestamp": "00:15:00",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis sugiere oportunidades de inversión en petróleo, oro, plata y empresas canadienses con alta calidad, aunque con riesgos en sectores como carbón. Se destacan oportunidades en materias primas en déficit y empresas con balance sólido, con un enfoque en la valoración y el ciclo macro del mercado.",
+      "chunk": 2
+    }
+  ],
+  "copyright_note": "No audio or verbatim transcript is persisted; only derived paraphrases."
+}
