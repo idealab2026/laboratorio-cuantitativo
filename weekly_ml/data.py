@@ -102,12 +102,19 @@ def live_panel(config, universe_path, now=None):
     if root not in sys.path:
         sys.path.insert(0, root)
     from market_data.revisions import unavailable_symbols
+    from market_data.snapshot import provider_symbol
     asof = eligible_session(now)
     if asof is None:
         return None
     symbols, sectors = load_universe(universe_path)
     suspended = unavailable_symbols(asof)
     requested = [x for x in symbols if x not in suspended] + [x for x in config["benchmark_tickers"] if x not in symbols]
+
+    # Match the dated, same-security aliases already used for daily marks
+    # and live observations. Keep the frozen universe keys in the ledger.
+    sources = {ticker: provider_symbol(ticker, asof) for ticker in requested}
+    if len(set(sources.values())) != len(requested):
+        raise ValueError("Símbolo de proveedor duplicado en el universo semanal")
 
     import yfinance as yf
 
@@ -117,7 +124,7 @@ def live_panel(config, universe_path, now=None):
     for start in range(0, len(requested), chunk_size):
         chunk = requested[start:start + chunk_size]
         data = yf.download(
-            chunk,
+            [sources[ticker] for ticker in chunk],
             period=config.get("history_period", "6y"),
             interval="1d",
             auto_adjust=False,
@@ -126,8 +133,11 @@ def live_panel(config, universe_path, now=None):
             threads=True,
             progress=False,
         )
+        if (len(chunk) > 1 and data is not None and not data.empty
+                and not isinstance(data.columns, pd.MultiIndex)):
+            raise ValueError("Descarga semanal sin etiquetas por símbolo")
         for ticker in chunk:
-            frame = _extract_download(data, ticker)
+            frame = _extract_download(data, sources[ticker])
             if frame is None:
                 failures[ticker] = "download_empty"
                 continue
