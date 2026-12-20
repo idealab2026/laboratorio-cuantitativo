@@ -46,7 +46,7 @@ def _key(slot, session, signal):
 
 def _unchanged(original, current):
     return all(original.get(k) == current.get(k) for k in
-               ("cash", "nav", "positions", "pending", "equity", "events",
+               ("cash", "nav", "positions", "pending", "equity", "events", "cash_rights",
                 "last_signal_session"))
 
 
@@ -83,7 +83,7 @@ def _verified_partial_exit(original, book, slot, market, lock, policy):
             original.get("forward_executions") == book.get("forward_executions")):
         return True
     if (any(original.get(k) != book.get(k) for k in
-            ("nav", "equity", "pending", "last_signal_session", "paused_missing_quotes"))
+            ("nav", "equity", "pending", "cash_rights", "last_signal_session", "paused_missing_quotes"))
             or not isinstance(original.get("positions"), dict)
             or not isinstance(book.get("positions"), dict)
             or not isinstance(book.get("forward_executions"), dict)):

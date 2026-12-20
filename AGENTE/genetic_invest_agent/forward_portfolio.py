@@ -182,6 +182,9 @@ def settle_observed_close(state, session, bars, buy_signals, sell_signals,
     preopen = result.get("preopen_inventory", {}).get(session, {})
     if not isinstance(preopen, dict):
         raise ValueError("Invalid genetic preopening inventory")
+    from market_data import cash_rights
+    converted = cash_rights.recognize(result, session, state["last_session"])
+    preopen = {t:q for t,q in preopen.items() if t not in converted}
     required = set(result["positions"]) | set(preopen)
     if required - set(bars):
         raise ValueError("Missing verified exact-date genetic closing bar")
@@ -246,7 +249,7 @@ def settle_observed_close(state, session, bars, buy_signals, sell_signals,
         } for ticker, weight in buy_signals.items() if ticker not in result["positions"]},
         "sells": sorted(set(sell_signals) & set(result["positions"])),
     }
-    equity = cash + sum(pos["shares"] * _positive(bars[t]["Close"], "close")
+    equity = cash + cash_rights.value(result, session) + sum(pos["shares"] * _positive(bars[t]["Close"], "close")
                         for t, pos in result["positions"].items())
     if not math.isfinite(equity) or equity < 0:
         raise ValueError("Invalid genetic mark NAV")
@@ -469,6 +472,8 @@ def run(path, session, buy_signals, sell_signals, stop_pct=None, target_pct=None
         bars, identity = common_quotes(ROOT, session)
         if session >= FORWARD_CUTOVER_SESSION:
             required = {"SPY", *state["positions"], *state.get("preopen_inventory", {}).get(session, {})}
+            from market_data import cash_rights
+            required -= cash_rights.due(session)
             if required - bars.keys():
                 raise ValueError(f"Missing common closing bars: {sorted(required - bars.keys())}")
     else:

@@ -43,7 +43,7 @@ def event_key(slot, session, action):
 def _source_unchanged(frozen, current):
     return all(frozen.get(k) == current.get(k) for k in
                ("cash", "positions", "pending", "trades", "events", "equity", "nav",
-                "receivables", "outage_control", "paused_missing_quotes"))
+                "receivables", "cash_rights", "outage_control", "paused_missing_quotes"))
 
 
 def _claims_actually_settled(book, previous):

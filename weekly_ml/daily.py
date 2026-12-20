@@ -199,6 +199,8 @@ def fill_pending_at_observed_open(name, book, day, prices, policy, *,
     if not pending:
         return []
     previous_nav = float(book["nav"])
+    if book.get("cash_rights"):
+        previous_nav = min(previous_nav, float(book["cash"]))
     budget = previous_nav * float(policy["invest_fraction"])
     if name not in BENCHMARKS:
         budget = min(previous_nav * float(policy["max_entry_weight"]),
@@ -276,7 +278,8 @@ def _advance_book(name, book, day, prices, policy, *, week_end, contingency=None
                 book["trades"][-1]["contingency"] = receipt
                 book["trades"][-1]["execution"] = "simulated_week_close"
         book["positions"] = {}
-    nav = book["cash"] + sum(float(pos["shares"]) * marks[ticker]
+    from market_data import cash_rights
+    nav = book["cash"] + cash_rights.value(book, day) + sum(float(pos["shares"]) * marks[ticker]
                               for ticker, pos in book["positions"].items())
     if not math.isfinite(nav) or nav < 0:
         raise ValueError("NAV paper diario inválido")
@@ -356,6 +359,9 @@ def process_day(config, state, day, prices, *, previous_session, week_end,
                                            "held_tickers": sorted(held), "recorded_at_utc": stamp})
             book["paused_missing_quotes"]["date"] = day
             continue
+        from market_data import cash_rights
+        if not inactive and last == previous_session:
+            cash_rights.recognize(book, day, previous_session)
         signal_day = book.get("last_signal_session", state["last_signal_session"])
         required = set(book["positions"]) if inactive or day >= FORWARD_CUTOVER_SESSION else _book_symbols(book)
         missing = required - prices.keys()

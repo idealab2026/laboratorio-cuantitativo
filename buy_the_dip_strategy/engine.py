@@ -146,7 +146,8 @@ def _settle_pending(state, bars, asof, policy):
 
 
 def _mark(state, bars, asof, benchmark_close):
-    nav = state["cash"] + sum(
+    from market_data import cash_rights
+    nav = state["cash"] + cash_rights.value(state, asof) + sum(
         position["quantity"] * bars[ticker]["close"]
         for ticker, position in state["positions"].items()
     )
@@ -207,9 +208,12 @@ def advance(config, bars, asof, benchmark_close, decision=None, state=None):
             raise ValueError("Sesión Buy The Dip fuera de orden")
 
     result = copy.deepcopy(state)
+    from market_data import cash_rights
+    from market_data.revisions import unavailable_symbols
+    cash_rights.recognize(result, asof, result.get("last_session"))
     required = set(result["positions"])
     if result.get("pending"):
-        required |= set(result["pending"]["target_weights"])
+        required |= set(result["pending"]["target_weights"]) - unavailable_symbols(asof)
     missing = sorted(required - set(bars))
     if missing:
         raise ValueError("Faltan barras para posiciones/órdenes: " + ",".join(missing))
