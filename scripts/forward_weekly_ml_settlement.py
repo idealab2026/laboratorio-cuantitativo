@@ -18,7 +18,7 @@ from native_forward_settlement import _source_at
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "weekly_ml"))
-from daily import _check_config, fill_pending_at_observed_open
+from daily import _check_config, fill_pending_at_observed_open, freeze_signal
 
 LEDGER = "weekly_ml_daily_state/ledger.json"
 CONFIG = "weekly_ml/config.json"
@@ -388,6 +388,45 @@ def settle_weekly(lock, now, market, quotes, *, reader=read, frozen=_source_at):
     return output, observations
 
 
+def _verify_next_signal(slot, ledger, report, marker, book, lane, expected):
+    """The next week's buys can coexist only with a fully documented exit."""
+    day = report["session"]
+    signal = expected["strategies"][SLOTS[slot]]
+    if (marker["session"] != day or ledger["last_session"] != day
+            or ledger["last_signal_session"] != day or book["last_signal_session"] != day
+            or expected["last_signal_session"] != day or book["equity"][-1]["date"] != day
+            or ledger["signal_hash"] != expected["signal_hash"]
+            or book["positions"] or book.get("paused_missing_quotes")
+            or book["pending"] != signal["pending"]
+            or book["events"][-1] != signal["events"][-1]):
+        raise ValueError(f"{slot}: pending orders do not match the next frozen ML signal")
+
+    prefix = _exit_key(slot, day) + ":"
+    sales = [e for e in book["events"][:-1] if e.get("date") == day
+             and e.get("execution") == "observed_preclose_paper"]
+    tickers = sorted(e["ticker"] for e in sales)
+    if (not sales or len(set(tickers)) != len(sales) or marker["fill_tickers"] != tickers
+            or marker["fills_count"] != len(sales) or lane["fills_count"] != len(sales)
+            or marker["observed_fill_events_sha256"] != digest(sales)):
+        raise ValueError(f"{slot}: incomplete ML exit before next signal")
+    fills = []
+    for event in sales:
+        key = prefix + event["ticker"]
+        receipt = book["forward_executions"].get(key, {})
+        if (event["type"] != "sell" or event["idempotency_key"] != key
+                or receipt.get("mode") != "weekly_observed_exit_symbol"
+                or receipt["fill_tickers"] != [event["ticker"]] or receipt["fills_count"] != 1
+                or any(row[field] != report[field] for row in (marker, event, receipt)
+                       for field in ("source_commit", "lock_sha256"))
+                or receipt["session"] != day):
+            raise ValueError(f"{slot}: ML sale lacks matching receipt")
+        fills.append({"ticker": event["ticker"], "side": "sell", "quantity": event["shares"],
+                      "price": event["price"], "fee": event["fee"],
+                      "observed_at_utc": event["observed_at_utc"]})
+    if sorted(fills, key=lambda x: (x["observed_at_utc"], x["ticker"])) != lane["fills"]:
+        raise ValueError(f"{slot}: reported ML sales differ from the native book")
+
+
 def verify_published(path=ROOT / "data/operational-clock.json", *, remote=_source_at):
     report = json.loads(Path(path).read_text(encoding="utf8"))
     lanes = {slot: report.get("slots", {}).get(slot, {}) for slot in SLOTS}
@@ -395,6 +434,7 @@ def verify_published(path=ROOT / "data/operational-clock.json", *, remote=_sourc
     if not any(lane.get("status") == "native_forward_settled" for lane in lanes.values()):
         return checked
     ledger = remote("origin/main", LEDGER)
+    expected = None
     for slot, lane in lanes.items():
         if lane.get("status") != "native_forward_settled":
             continue
@@ -407,7 +447,18 @@ def verify_published(path=ROOT / "data/operational-clock.json", *, remote=_sourc
                if marker.get("mode") == "weekly_observed_exit_symbol"
                else _key(slot, marker["session"], marker["signal_date"]))
         book = ledger["strategies"][name]
-        if book.get("forward_executions", {}).get(key) != marker or book.get("pending"):
+        if book.get("forward_executions", {}).get(key) != marker:
             raise ValueError(f"{slot}: published ML fill missing from native book")
+        if book.get("pending"):
+            if marker.get("mode") != "weekly_observed_exit" or marker["session"] != report["session"]:
+                raise ValueError(f"{slot}: unexpected pending orders after ML fill")
+            if expected is None:
+                day = datetime.strptime(report["session"], "%Y-%m-%d").date().isoformat()
+                config = remote("origin/main", CONFIG)
+                _check_config(ledger, config)
+                forecast = remote("origin/main", f"weekly_ml_state/forecasts/{day}.json")
+                # Reproduce selection in memory only, without training or updating any ledger.
+                expected, _ = freeze_signal(config, forecast)
+            _verify_next_signal(slot, ledger, report, marker, book, lane, expected)
         checked.append(slot)
     return checked
