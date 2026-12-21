@@ -1883,3 +1883,23 @@ test("MKTX corporate right reconciles GS holdings separately from observed sales
  book.events[0].original_position=51;
  assert.equal(gsExitHistory(book),null);
 });
+
+test("GS history includes a confirmed open before NAV and counts it once after the close",async()=>{
+ const {gsHistoryTrack}=await import("../src/operations-audit.mjs");
+ const date="2026-12-21",stamp=date+"T14:35:10Z",id="GS-01";
+ const identity={lock_sha256:"d".repeat(64),signal_sha256:"a".repeat(64),source_commit:"b".repeat(40),
+                 execution:"forward_observed_paper"};
+ const quote={price:100,quote_at_utc:date+"T14:35:00Z",observed_at_utc:stamp};
+ const receipt={...identity,observed_at_utc:stamp,fills_count:1,fees:.1,quote_evidence:{ABC:quote}};
+ const book={name:"Momentum",last_session:"2026-12-18",history:[],positions:{ABC:1},
+             signals:[{sha256:identity.signal_sha256,target_session:date}],forward_executions:{[date]:receipt},
+             trades:[{...identity,...quote,ticker:"ABC",shares:1,fee:.1,date,recorded_at_utc:stamp}]};
+ const clock={...identity,session:date,checked_at_utc:stamp,gs_lanes:{[id]:{status:"already_settled",fills:1}}};
+ assert.equal(gsHistoryTrack(book,date,clock,id).coverage.executions,1);
+ assert.equal(gsHistoryTrack(book,date,{...clock,lock_sha256:"e".repeat(64)},id),null);
+ assert.equal(gsHistoryTrack(book,date,{...clock,source_commit:"e".repeat(40)},id),null);
+ assert.equal(gsHistoryTrack(book,date,{...clock,gs_lanes:{}},id),null);
+ book.last_session=date;
+ book.history.push({date,opening_execution:{...identity,status:"observed",fills:1,fees:.1}});
+ assert.equal(gsHistoryTrack(book,date,clock,id).coverage.executions,1);
+});

@@ -388,9 +388,8 @@ export function renderGlobalTradeLotsTable(tracks,algorithms,selected="",key="da
   without.map(a=>esc(a.id+" · "+a.name)).join(" · ")+'</p></details>':"";
  return renderLotTable(lots,key,descending,true)+coverage;
 }
-// The GS ledger is independent of the IL audit. Only include reconciled,
-// closed sessions through the same date, never pending weights or live quotes.
-export function gsHistoryTrack(book,through){
+// GS has its own dated receipts. Neither pending weights nor quotes are trades.
+export function gsHistoryTrack(book,through,clock=null,id=null){
  if(!day(through)||!day(book?.last_session)||!Array.isArray(book.history)||!Array.isArray(book.trades)||
     book.trades.some(t=>!t)||book.history.some(h=>!h||!day(h.date))||
     !Array.isArray(book.signals)||book.signals.some(s=>!s)||!book.positions||Object.values(book.positions).some(v=>!num(v)))return null;
@@ -404,11 +403,24 @@ export function gsHistoryTrack(book,through){
  for(const t of book.trades){
   if(t.date<previous||!num(t.price)||t.price<=0||!num(t.fee)||t.fee<0)return null;
   previous=t.date;
-  if(t.date>through||t.date>book.last_session)continue;
+  if(t.date>through)continue;
+  if(!day(t.date))return null;
   if(!grouped.has(t.date))grouped.set(t.date,[]);
   grouped.get(t.date).push(t);
  }
- for(const {date,opening_execution:o} of book.history){
+ // Between the observed open and the nightly NAV, validate the receipt
+ // against the clock and the same trade/fee/quote checks as a closed day.
+ // Never synthesize a close or include an unexecuted target weight.
+ const openings=book.history.map(({date,opening_execution})=>({date,opening_execution}));
+ if(clock?.session>book.last_session&&clock.session<=through){
+  const m=book.forward_executions?.[clock.session],lane=clock.gs_lanes?.[id];
+  if(m&&["settled_native_paper","already_settled"].includes(lane?.status)&&
+     m.lock_sha256===clock.lock_sha256&&m.source_commit===clock.source_commit&&
+     m.fills_count===lane.fills&&m.observed_at_utc?.startsWith(clock.session+"T")&&
+     Date.parse(m.observed_at_utc)<=Date.parse(clock.checked_at_utc))
+   openings.push({date:clock.session,opening_execution:{...m,status:"observed",fills:m.fills_count}});
+ }
+ for(const {date,opening_execution:o} of openings){
   if(date>through)continue;
   const trades=grouped.get(date)||[];
   if(!trades.length&&!o?.fills)continue;

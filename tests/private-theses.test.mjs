@@ -96,13 +96,13 @@ test("Reviewed historical research is rendered without inventing absent values o
  const html=publicThesisTableRows(rows,records,new Map(),"MSFT");
  assert.equal((html.match(/<tr /g)||[]).length,30);
  const nautRow=html.match(/<tr [^>]+data-issuer-id="NAUT"[^>]*>.*?<\/tr>/)?.[0]||"";
- assert.match(nautRow,/<td class="number">-35,16 %<\/td><td class="number thesis-extraordinary"[^>]*>\+18,16 %.*?<\/td><td class="number">0,14 USD<\/td><td class="number">0,28 USD<\/td>/);
+ assert.match(nautRow,/<td class="number">-100,00 %<\/td><td class="number">-35,16 %<\/td><td class="number">-16,10 %<\/td><td class="number thesis-extraordinary"[^>]*>\+18,16 %.*?<\/td><td class="number">0,14 USD<\/td><td class="number">0,28 USD<\/td>/);
  assert.match(html.match(/<tr [^>]+data-issuer-id="NVEC"[^>]*>.*?<\/tr>/)?.[0]||"",/Histórica · objetivos aproximados/);
  assert.equal((html.match(/href="https:\/\/www\.tradingview\.com\/symbols\//g)||[]).length,30);
  assert.equal(publicResearchRows([],records,{query:"Caterpillar"})[0].issuer.ticker,"CAT");
  for(const edit of [r=>{r.summary="https://invalid.example"},r=>{r.account="secret"},r=>{r.editorial.drivers[0]="https://drive.google.com/private"},r=>{r.referenceDate="sin fecha"},r=>{r.targetBasis="inferred"}]){const bad=structuredClone(doc);edit(bad.records[0]);assert.throws(()=>verifyPublicTheses(bad));}
  assert.throws(()=>verifyPublicTheses({...doc,records:[...doc.records,doc.records[0]]}));
- const pending=doc.records.find(r=>r.baseCagr===null);const row=publicThesisCsv([{issuer:{ticker:pending.ticker},screen:{scenarios:{base:{cagrPct:99}}}}],records,new Map())[1];assert.equal(row[9],"N/D");
+ const pending=doc.records.find(r=>r.baseCagr===null);const row=publicThesisCsv([{issuer:{ticker:pending.ticker},screen:{scenarios:{base:{cagrPct:99}}}}],records,new Map())[1];assert.equal(row[8],"N/D");
 });
 
 
@@ -115,9 +115,10 @@ test("The public issuer table and CSV keep independently evaluated screens when 
  const valued=csv.find(row=>row[0]==="MSFT"),pending=csv.find(row=>row[0]==="RKLB");
  assert.equal(valued[3],s.quote.close);
  assert.equal(valued[4],s.quote.closeDate);
- assert.equal(valued[9],s.scenarios.base.cagrPct);
- assert.equal(valued[10],s.buyPrice15);
- assert.equal(valued[12],"Screening exploratorio");
+ assert.deepEqual(csv[0].slice(7,11),["bear_2031_cagr","central_2031_cagr","bull_2031_cagr","cagr_exito_extraordinario"]);
+ assert.deepEqual(valued.slice(7,11),[s.scenarios.bear.cagrPct,s.scenarios.base.cagrPct,s.scenarios.bull.cagrPct,"N/D"]);
+ assert.equal(valued[11],s.buyPrice15);
+ assert.equal(valued[13],"Screening exploratorio");
  assert.equal(pending[3],"N/D");
  const html=publicThesisTableRows(rows,new Map(),new Map(),"MSFT");
  assert.ok(html.includes('href="https://www.tradingview.com/symbols/NASDAQ-MSFT/"'));
@@ -127,11 +128,11 @@ test("The public issuer table and CSV keep independently evaluated screens when 
  }
  const local=new Map([["MSFT",{bear:null,base:4,bull:6,date:"2020-01-01"}]]);
  const historical=publicThesisCsv(rows,new Map(),local).find(row=>row[0]==="MSFT");
- assert.equal(historical[9],4);
- assert.equal(historical[8],"N/D");
+ assert.equal(historical[8],4);
+ assert.equal(historical[7],"N/D");
  assert.equal(historical[3],"N/D");
- assert.equal(historical[10],"N/D");
- assert.equal(historical[12],"Archivo local");
+ assert.equal(historical[11],"N/D");
+ assert.equal(historical[13],"Archivo local");
 });
 
 
@@ -272,7 +273,7 @@ test("The thesis watchlist links the ticker and company name in a single issuer 
  const match=section.match(/const columns=\[([\s\S]*?)\];/);
  assert.ok(match);
  const names=[...match[1].matchAll(/\["([^"]+)","([^"]+)"\]/g)].map(x=>x[1]);
- assert.deepEqual(names,["company","market","price","nextEarnings","bull","bear","base","extraordinary","entry","target","classification","comment","earnings","documents","report"]);
+ assert.deepEqual(names,["company","market","price","nextEarnings","bear","base","bull","extraordinary","entry","target","classification","comment","earnings","documents","report"]);
  const rec={ticker:"MSFT",company:"Microsoft",market:"NASDAQ",currency:"USD",theme:"Software"};
  const row={issuer:{ticker:"MSFT",company:"Microsoft",market:"NASDAQ",currency:"USD",sector:"Software"},screen:null};
  const html=publicThesisTableRows([row],new Map([["MSFT",rec]]),new Map(),null);
@@ -473,6 +474,8 @@ test("Watchlist fits desktop width, preserves all columns on narrow screens and 
  const css=readFileSync(new URL("../styles.css",import.meta.url),"utf8");
  const widths=[...css.matchAll(/\.thesis-public-table th:nth-child\(\d+\)\{width:([\d.]+)%;min-width:0\}/g)].map(m=>Number(m[1]));
  assert.equal(widths.length,15);
+ for(const [i,label] of ["Bear 5a","Central 5a","Bull 5a","Éxito extraordinario · CAGR"].entries())
+  assert.ok(css.includes('td:nth-child('+(5+i)+')::before{content:"'+label+'"}'));
  assert.ok(Math.abs(widths.reduce((a,b)=>a+b,0)-100)<1e-8);
  assert.match(css,/\.thesis-public-table tbody tr:nth-child\(odd\)>td\{background:#edf2f7\}/);
  assert.match(css,/\.thesis-public-table tbody tr:nth-child\(even\)>td\{background:#fff\}/);

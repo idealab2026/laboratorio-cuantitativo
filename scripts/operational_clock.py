@@ -25,6 +25,7 @@ UTC = timezone.utc
 ACTIVE = tuple(f"IL-{n:03d}" for n in (*range(10, 28), *range(37, 45)))
 MAX_SECONDS = 180
 LIMIT = 250
+WEEKLY_OPEN_LAG = timedelta(minutes=30)
 PREOPEN_HORIZON = timedelta(hours=4)  # early redundant scheduler attempts, never post-open
 # Bounded same-job close rendezvous: no new runner, ledger or retrospective fill.
 WATCH_HORIZON = timedelta(minutes=70)
@@ -364,6 +365,19 @@ def status_report(lock, now, market, quotes, prior=None, *, run_id=None):
         prev = (prior or {}).get("slots", {}).get(slot, {})
         if prev.get("status") == "native_forward_settled":
             slots[slot] = copy.deepcopy(prev)
+            # Update only previously missing observations. The native book,
+            # never this display record, decides whether the retry can fill.
+            if (prev.get("native_marker") or {}).get("retry_tickers") and now <= market["open"] + WEEKLY_OPEN_LAG:
+                retry = slots[slot]
+                for order in retry["orders"]:
+                    q = quotes.get(order["ticker"])
+                    if (order["ticker"] in prev["native_marker"]["retry_tickers"]
+                            and _quote_valid(q, now, market)):
+                        order.update(status="price_observed", source="yfinance_1m",
+                                     observed_price=q["price"], quote_at_utc=q["quote_at_utc"],
+                                     observed_at_utc=q["observed_at_utc"])
+                retry["observed"] = sum(o["status"] == "price_observed" for o in retry["orders"])
+                retry["waiting"] = retry["planned"] - retry["observed"]
             continue
         saved = {r["ticker"]: r for r in prev.get("orders", []) if r.get("status") == "price_observed"}
         rows = []
@@ -515,6 +529,12 @@ def budgeted_quote_targets(lock, prior=None, *, limit=LIMIT, now=None, market=No
                                if o.get("action") == "buy"}
                 monitored |= (bought & frozen_buys) - sold
         if slot in {f"IL-{n:03d}" for n in range(19, 28)}:
+            marker = settled.get(slot, {}).get("native_marker") or {}
+            if (now is not None and market and market["open"] <= now <= market["open"] + WEEKLY_OPEN_LAG
+                    and marker.get("session") == market["session"]
+                    and marker.get("lock_sha256") == lock.get("lock_sha256")):
+                remaining |= {o["ticker"] for o in lane["orders"] if o["action"] == "buy"
+                              and o["ticker"] in marker.get("retry_tickers", [])}
             # Normal exits remain at week-end. A previously unobserved exit
             # may be unwound in the first subsequent session's preclose.
             is_close = (now is not None and market is not None
@@ -978,7 +998,7 @@ def main(argv=None):
             if slot in report["slots"] and report["slots"][slot]["status"] not in ("native_forward_settled",):
                 report["slots"][slot]["quote_capacity_blocked"] = True
         from native_forward_settlement import settle_native
-        from forward_weekly_ml_settlement import settle_weekly
+        from forward_weekly_ml_settlement import SLOTS as WEEKLY_OPEN_SLOTS, settle_weekly
         updated, evidence = settle_native(lock, now, market, quotes)
         ml_updated, ml_evidence = settle_weekly(lock, now, market, quotes)
         from classic_forward_settlement import settle_classic
@@ -998,8 +1018,9 @@ def main(argv=None):
                                           for slot in lock.get("gs_lanes", {})}
         debate_updated = {}
         if lock.get("debate_lane"):
-            from multi_agent.run import LEDGER, settle_open
+            from multi_agent.run import LEDGER, observed_openings, settle_open
             from native_forward_settlement import _source_at
+            openings = []
             status = "source_rights_gate"
             if os.environ.get("MIDAS_YAHOO_RIGHTS_CONFIRMED") == "true":
                 status = "quote_capacity_blocked"
@@ -1009,12 +1030,16 @@ def main(argv=None):
                         frozen = _source_at(lock["source_commit"], LEDGER)
                         result, status = settle_open(book, frozen, lock["debate_lane"],
                                                      lock, now, market, quotes)
+                        if status in ("settled_native_paper", "already_settled"):
+                            openings = observed_openings(result, market["session"])
                         if result != book:
                             debate_updated[LEDGER] = result
                     except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as exc:
                         print("Debate Alpha observation rejected: " + type(exc).__name__, file=sys.stderr)
                         status = "evidence_error"
             report["debate"] = {"status": status}
+            if openings:
+                report["debate"]["opening"] = openings[0]
         paths = [updated, ml_updated, classic_updated, ahp_updated, timesfm_updated,
                  genetic_updated, gs_updated, debate_updated]
         if sum(len(z) for z in paths) != len(set().union(*(set(z) for z in paths))):
@@ -1053,6 +1078,9 @@ def main(argv=None):
                     "closing_cutoff_at_utc": timestamp(market["close"]),
                     "price_scope": "observed_preclose_paper_only",
                 }
+            if (slot in WEEKLY_OPEN_SLOTS and result["status"] == "settled_native_paper"
+                    and "unfilled_open_quotes" in result and not result["unfilled_open_quotes"]):
+                lane.pop("opening_quote_isolation", None)
             if ((slot in {f"IL-{n:03d}" for n in range(11, 18)}
                     and result.get("sizing_reference"))
                     or (slot in ({f"IL-{n:03d}" for n in range(19, 28)}

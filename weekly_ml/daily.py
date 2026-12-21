@@ -188,7 +188,7 @@ def weekly_close_contingency(book, day, prices, source, stamp):
 
 def fill_pending_at_observed_open(name, book, day, prices, policy, *,
                                   execution="simulated_next_open", quote_metadata=None,
-                                  allow_missing_observed=False):
+                                  allow_missing_observed=False, opening_basis=None):
     """Apply independently verified paper orders using their original frozen budgets.
 
     Missing quotes may be skipped only for a current forward observed opening.
@@ -198,13 +198,16 @@ def fill_pending_at_observed_open(name, book, day, prices, policy, *,
     pending = book["pending"]
     if not pending:
         return []
-    previous_nav = float(book["nav"])
-    if book.get("cash_rights"):
-        previous_nav = min(previous_nav, float(book["cash"]))
+    # Later polls may execute only the missing part of the frozen basket.
+    # Neither the remaining cash nor the number of retries changes its size.
+    basis = opening_basis if opening_basis is not None else book
+    previous_nav = float(basis["nav"])
+    if basis.get("cash_rights"):
+        previous_nav = min(previous_nav, float(basis["cash"]))
     budget = previous_nav * float(policy["invest_fraction"])
     if name not in BENCHMARKS:
         budget = min(previous_nav * float(policy["max_entry_weight"]),
-                     budget / len(pending))
+                     budget / len(basis["pending"]))
     operations = []
     for order in pending:
         ticker = order["ticker"]

@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from operational_clock import clock_plan, budgeted_quote_targets
+from operational_clock import clock_plan, budgeted_quote_targets, status_report
 from forward_weekly_ml_settlement import LEDGER, CONFIG, SLOTS, settle_weekly, verify_published
 from weekly_ml.daily import freeze_signal, process_day
 
@@ -148,6 +148,51 @@ class ForwardWeeklyMLTests(unittest.TestCase):
             reader=self.reader, frozen=self.frozen)
         self.assertEqual(no_duplicate, {})
         self.assertEqual(result[slot]["status"], "already_settled")
+
+    def test_retry_epam_only_with_fresh_quotes_in_frozen_opening(self):
+        slots = ["IL-026", "IL-027"]
+        for slot in slots:
+            book = self.state["strategies"][SLOTS[slot]]
+            book["pending"].append({"ticker": "EPAM", "signal_date": self.market["previous"]})
+            self.tracks[slot]["orders"].append(dict(self.tracks[slot]["orders"][0], ticker="EPAM"))
+        self.frozen_state = copy.deepcopy(self.state)
+        self.lock = clock_plan(self.open - timedelta(minutes=10), self.market, self.tracks, "b" * 40)
+        self.quotes["EPAM"] = dict(self.quotes["AAPL"], price=187.)
+        full, _ = self.settle()
+        delayed = self.quotes.pop("EPAM")
+        partial, evidence = self.settle()
+        self.state = copy.deepcopy(partial[LEDGER])
+        prior = status_report(self.lock, self.now, self.market, self.quotes)
+        for slot in SLOTS:
+            prior["slots"][slot].update(status="native_forward_settled", native_marker=evidence[slot]["marker"])
+        self.now += timedelta(minutes=1)
+        self.assertEqual(budgeted_quote_targets(self.lock, prior, now=self.now, market=self.market)[0], {"EPAM"})
+        self.quotes = {"EPAM": delayed}
+        self.assertEqual(self.settle()[0], {}, "Already seen receipt time is not a new observation")
+        delayed.update(quote_at_utc=self.now.isoformat(), observed_at_utc=self.now.isoformat())
+        first = self.state["strategies"][SLOTS[slots[0]]]
+        cash = first["cash"]
+        first["cash"] += 1
+        with self.assertRaisesRegex(ValueError, "partial weekly"):
+            self.settle()
+        first["cash"] = cash
+        recovered, result = self.settle()
+        for slot in slots:
+            name = SLOTS[slot]
+            book = recovered[LEDGER]["strategies"][name]
+            self.assertEqual(book["positions"], full[LEDGER]["strategies"][name]["positions"])
+            self.assertEqual(book["cash"], full[LEDGER]["strategies"][name]["cash"])
+            self.assertEqual(book["events"][:2], partial[LEDGER]["strategies"][name]["events"])
+            self.assertEqual([o["ticker"] for o in result[slot]["operations"]], ["AAPL", "EPAM"])
+            self.assertEqual(result[slot]["unfilled_open_quotes"], [])
+            self.assertEqual(len(result[slot]["marker"]["attempts"]), 2)
+        self.state = recovered[LEDGER]
+        self.assertEqual(self.settle()[0], {})
+        self.state = partial[LEDGER]
+        self.now = self.open + timedelta(minutes=30, seconds=1)
+        delayed.update(quote_at_utc=self.now.isoformat(), observed_at_utc=self.now.isoformat())
+        self.assertEqual(self.settle()[0], {})
+        self.assertNotIn("EPAM", budgeted_quote_targets(self.lock, prior, now=self.now, market=self.market)[0])
 
     def test_source_change_rejects_only_changed_strategy(self):
         self.state["strategies"]["mlp_return"]["cash"] += 50

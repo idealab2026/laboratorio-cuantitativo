@@ -310,7 +310,7 @@ export function debatePaperRecord(doc){
   session_count:history.length,initial_capital:doc.initial_capital,last_equity:last.nav,
   return_pct:100*(last.nav/doc.initial_capital-1),day_return_pct:previous?100*(last.nav/previous.nav-1):null,
   positions:doc.positions,pending_orders:doc.pending_targets,fills:doc.fills,history,
-  post_close_opening:doc.post_close_opening===true,
+  openings:doc.openings??[],post_close_opening:doc.post_close_opening===true,
   recovered_sessions:history.filter(p=>p.recovered_close_only).length};
 }
 
