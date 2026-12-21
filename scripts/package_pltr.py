@@ -9,7 +9,8 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-EDITION = ROOT / "research/pltr/2026-12-21-947"
+PRIOR = ROOT / "research/pltr/2026-12-21-947"
+EDITION = ROOT / "research/pltr/2026-12-21-947-archivo"
 ARTICLES = ("index.html", "calculos.html", "calculos.json")
 FILES = (*ARTICLES, "entrega.json")
 VERSION = "PLTR · 2026-12-21 · 9.4.7"
@@ -79,6 +80,15 @@ def verify():
     check(set(links) == {"pdf","sheets"} and links["sheets"]["gid"] == 946100, "entregas")
     check("https://drive.google.com/file/d/"+links["pdf"]["id"]+"/view" in article and
           "https://docs.google.com/spreadsheets/d/"+links["sheets"]["id"]+"/edit#gid=946100" in article, "destinos")
+    from pltr_archive import build
+    from thesis_archive import verify as check_archive
+    prior = read(PRIOR/"entrega.json")
+    check(article==build((PRIOR/"index.html").read_text()).replace(
+        prior["downloads"]["pdf"]["id"],links["pdf"]["id"]), "solo archivo y enlace de PDF")
+    check(all(sha(PRIOR/n)==sha(EDITION/n) for n in ARTICLES[1:]) and
+          prior["record"]==selected and prior["downloads"]["sheets"]==links["sheets"] and
+          receipt["reviews"][:4]==read(PRIOR/"validacion.json")["reviews"][:4],"alcance editorial")
+    check_archive("PLTR",article,receipt)
     return snapshot
 
 

@@ -127,15 +127,15 @@ export function himsWebArchive(files){
 }
 
 // Keep the standalone readers on the same controls, order and search implementation.
-export function webArchive(ticker,records,sources,valuation){
+export function webArchive(ticker,records,sources,valuation,sections=null){
  // The 9.4.6 chapter index reserves h3 for numbered thesis sections.
- const navOnly=ticker==="MSFT"||ticker==="META";
+ const navOnly=sections!==null||ticker==="MSFT"||ticker==="META";
  const heading=text=>navOnly?'<div role="heading" aria-level="3">'+text+'</div>':'<h3>'+text+'</h3>';
  const skin=navOnly?styles.replace(".hs h3{",'.hs [role="heading"]{'):styles;
- const groups=categories.map(([key,label])=>{
+ const groups=(sections??categories).map(([key,label])=>{
   const rows=records.filter(row=>row.group===key);
   if(!rows.length)return "";
-  return '<details data-source-type="'+key+'" id="'+ticker.toLowerCase()+'-'+key+'"><summary>'+label+
+  return '<details data-source-type="'+key+'" id="'+ticker.toLowerCase()+'-'+key+'"><summary>'+escape(label)+
    ' <small>'+rows.length+'</small></summary><ul>'+rows.map(entry).join("")+'</ul></details>';
  }).join("");
  return skin+'<details class="thesis-report-documents" id="report-documents"><summary>Documentación oficial <small>'+
