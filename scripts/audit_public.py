@@ -202,7 +202,7 @@ REPOSITORY.update("research/msft/2026-12-15/" + name for name in (
     "index.html", "modelo.py", "estres.py", "mercado.py", "hipotesis.json", "observado.json", "entrega.json", "revision.json"
 ))
 REPOSITORY.add("scripts/package_amzn.py")
-REPOSITORY.update("research/amzn/2026-12-21/" + name for name in (
+AMZN_FILES = (
     "entrega.json",
     "escenarios.csv",
     "index.html",
@@ -224,6 +224,13 @@ REPOSITORY.update("research/amzn/2026-12-21/" + name for name in (
     "replica/Método/previo.md",
     "replica/Método/selector.py",
     "revision.json",
+)
+REPOSITORY.update("research/amzn/2026-12-21/" + name for name in AMZN_FILES)
+REPOSITORY.update("research/amzn/2026-12-21-r7/" + name for name in AMZN_FILES + (
+    "replica/Modelo/contraste7.py", "replica/Modelo/contraste7.json",
+    "replica/Modelo/errores947.py", "replica/Modelo/errores947.json",
+    "replica/Modelo/crecimiento.py", "replica/Modelo/calculos.json",
+    "replica/Método/decision947.txt", "calculos.json",
 ))
 REPOSITORY.add("scripts/package_adbe.py")
 REPOSITORY.update("research/adbe/2026-12-15/" + name for name in (
