@@ -231,8 +231,20 @@ const links=renderThesisDownloads("MSFT");
 for(const ref of Object.values(THESIS_DOWNLOADS.MSFT))assert(tab.includes(ref.id)&&links.includes(ref.id));
 assert(!links.includes("Excel")&&!tab.includes("En revisión"));
 for(const v of ["MSFT/index.html#e9.10.1","MSFT/index.html#e10.4","909,26","481,94","18,03","16,25","428,19","8,02","23,85","30,78","Sin fecha confirmada"])assert(tab.includes(v),v);
-const data=publicThesisCsv([{issuer:r}],map,new Map())[1];
-for(const [i,field] of [[6,"referencePrice"],[7,"bullCagr"],[8,"bearCagr"],[9,"baseCagr"],[10,"priceFor15"],[11,"baseTarget"],[21,"extraordinaryCagr"],[22,"extraordinaryTarget"]])assert.equal(data[i],r[field],field);
+const [csvHeaders,csvRow]=publicThesisCsv([{issuer:r}],map,new Map());
+for(const [column,field] of [
+  ["precio_referencia_estudio","referencePrice"],
+  ["bear_2031_cagr","bearCagr"],
+  ["central_2031_cagr","baseCagr"],
+  ["bull_2031_cagr","bullCagr"],
+  ["cagr_exito_extraordinario","extraordinaryCagr"],
+  ["precio_15pct","priceFor15"],
+  ["objetivo_central_2031","baseTarget"],
+  ["objetivo_exito_extraordinario","extraordinaryTarget"]
+]){
+  assert(csvHeaders.includes(column),column);
+  assert.equal(csvRow[csvHeaders.indexOf(column)],r[field],field);
+}
 """],cwd=target,check=True)
     print("MSFT · modelo reproducido, 389 posiciones, cuatro escenarios, ficha, CSV y dos enlaces privados.")
 

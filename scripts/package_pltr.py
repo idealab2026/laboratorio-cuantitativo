@@ -151,9 +151,18 @@ const full=verifyFullReports(reports,new Set(records.keys()),records.get('HIMS')
 const docs=verifyOfficialThesisDocuments(catalog.official_documents,new Set(records.keys()),catalog.official_document_types);
 const pltr=records.get('PLTR');
 const html=publicThesisTableRows([{issuer:pltr}],records,new Map(),null,new Map(),docs,{standaloneArchives:true});
-const row=publicThesisCsv([{issuer:pltr}],records,new Map())[1];
-for(const [i,field] of [[6,"referencePrice"],[7,"bullCagr"],[8,"bearCagr"],[9,"baseCagr"],[10,"priceFor15"],[11,"baseTarget"],[21,"extraordinaryCagr"],[22,"extraordinaryTarget"]]){
-  if (row[i]!==pltr[field]) throw Error('PLTR · CSV '+field);
+const [csvHeaders,csvRow]=publicThesisCsv([{issuer:pltr}],records,new Map());
+for(const [column,field] of [
+  ["precio_referencia_estudio","referencePrice"],
+  ["bear_2031_cagr","bearCagr"],
+  ["central_2031_cagr","baseCagr"],
+  ["bull_2031_cagr","bullCagr"],
+  ["cagr_exito_extraordinario","extraordinaryCagr"],
+  ["precio_15pct","priceFor15"],
+  ["objetivo_central_2031","baseTarget"],
+  ["objetivo_exito_extraordinario","extraordinaryTarget"]
+]){
+  if (!csvHeaders.includes(column) || csvRow[csvHeaders.indexOf(column)]!==pltr[field]) throw Error("PLTR · CSV "+field);
 }
 if (!html.includes('PLTR/index.html#report-documents') || html.includes('thesis-document-list')) throw Error('PLTR · archivo incorrecto');
 const links=renderThesisDownloads('PLTR');
