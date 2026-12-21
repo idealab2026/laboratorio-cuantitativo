@@ -10,7 +10,7 @@ import {verifyOperationsAudit,renderOperationsAudit,installAuditChartInteraction
 import {parseLocalPaperResults,parseLocalPaperCurves,summarizePrivatePaper} from "./private-paper.mjs?v=4baff08a2202";
 import {signalResearchSummary,methodCatalog} from "./paper-methods.mjs";
 import {parseLocalCagr2031} from "./private-theses.mjs";
-import {verifyPublicTheses,verifyOfficialThesisDocuments,publicResearchRows,orderedThesisRows,publicThesisTableRows,publicThesisDetail,publicThesisCsv,verifyPublicCloseFeed} from "./public-theses.mjs?v=9ffb452c7bdc";
+import {verifyPublicTheses,verifyOfficialThesisDocuments,publicResearchRows,orderedThesisRows,publicThesisTableRows,publicThesisDetail,publicThesisCsv,verifyPublicCloseFeed} from "./public-theses.mjs?v=8ab83afa9c36";
 import {artificialCampaignComparison} from "./paper-ledger.mjs";
 import {loadRoster as loadCentralRoster} from "./central-roster.mjs?v=830c1cd10c4b";
 import {loadCandidates} from "./central-candidates.mjs?v=a71d72b02386";
@@ -238,6 +238,13 @@ function thesisView(){
  if(!/^[A-Z0-9]{1,8}(?:\.[A-Z]{1,3})?$/.test(ticker)||!state.publicTheses.has(ticker))
   return head("TESIS · CONSULTA","Informe no disponible","No existe una tesis pública validada para el símbolo solicitado.")+'<p><a href="./index.html?view=theses">← Volver al seguimiento</a></p>';
  const record=state.publicTheses.get(ticker);
+ const preview=state.fullReports.get(ticker);
+ if(ticker==="DUOL"&&preview?.publication_gate==="pending"&&preview.format==="epigraph_progress_v1"&&preview.document_date==="2026-12-20"){
+  const url=new URL("./revision/DUOL/index.html",location.href);
+  url.hash=location.hash==="#cash-94"?"#sub-9-4":location.hash;
+  location.replace(url);
+  return '<p><a href="./revision/DUOL/index.html">Abrir la tesis provisional de Duolingo</a></p>';
+ }
  if(ticker==="META"&&state.fullReports.get(ticker)?.version==="META · 2026-12-20 · 9.4.6"){
   const url=new URL("./reports/META/index.html",location.href);
   url.hash=location.hash==="#cash-94"?"#e9.4":location.hash.replace(/^#sub-(\d+(?:-\d+)*)$/,(_,key)=>"#e"+key.replaceAll("-","."));
