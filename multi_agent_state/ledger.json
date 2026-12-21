@@ -1,5 +1,5 @@
 {
-  "cash": 100000.0,
+  "cash": 10000.00102107333,
   "config_sha256": "e94ed712d487b1ef1dc52d05ee182f30f84c55b44de7865a5e36e6b12ad8a670",
   "decisions": [
     {
@@ -192,7 +192,88 @@
       ]
     }
   ],
-  "events": [],
+  "events": [
+    {
+      "event": "BUY",
+      "execution": "forward_observed_paper",
+      "fee": 17.9820179358292,
+      "lock_sha256": "2fa821c0a42a8998ca93c926766bce493291284057bfab08aa59aece33c78f4e",
+      "observed_at_utc": "2026-12-21T14:34:17.560533Z",
+      "price": 122.38115969467162,
+      "quote_at_utc": "2026-12-21T14:34:00Z",
+      "recorded_at_utc": "2026-12-21T14:34:24.238408+00:00",
+      "session": "2026-12-21",
+      "shares": 146.934528,
+      "signal_session": "2026-12-18",
+      "ticker": "ORCL"
+    },
+    {
+      "event": "BUY",
+      "execution": "forward_observed_paper",
+      "fee": 17.982017914463416,
+      "lock_sha256": "2fa821c0a42a8998ca93c926766bce493291284057bfab08aa59aece33c78f4e",
+      "observed_at_utc": "2026-12-21T14:34:07.304903Z",
+      "price": 206.72330511474607,
+      "quote_at_utc": "2026-12-21T14:34:00Z",
+      "recorded_at_utc": "2026-12-21T14:34:24.238408+00:00",
+      "session": "2026-12-21",
+      "shares": 86.985925,
+      "signal_session": "2026-12-18",
+      "ticker": "DDOG"
+    },
+    {
+      "event": "BUY",
+      "execution": "forward_observed_paper",
+      "fee": 17.982017959766456,
+      "lock_sha256": "2fa821c0a42a8998ca93c926766bce493291284057bfab08aa59aece33c78f4e",
+      "observed_at_utc": "2026-12-21T14:34:05.332841Z",
+      "price": 280.2800846557617,
+      "quote_at_utc": "2026-12-21T14:34:00Z",
+      "recorded_at_utc": "2026-12-21T14:34:24.238408+00:00",
+      "session": "2026-12-21",
+      "shares": 64.157316,
+      "signal_session": "2026-12-18",
+      "ticker": "CEG"
+    },
+    {
+      "event": "BUY",
+      "execution": "forward_observed_paper",
+      "fee": 17.982017853689484,
+      "lock_sha256": "2fa821c0a42a8998ca93c926766bce493291284057bfab08aa59aece33c78f4e",
+      "observed_at_utc": "2026-12-21T14:34:17.007893Z",
+      "price": 199.98994438934326,
+      "quote_at_utc": "2026-12-21T14:34:00Z",
+      "recorded_at_utc": "2026-12-21T14:34:24.238408+00:00",
+      "session": "2026-12-21",
+      "shares": 89.91461,
+      "signal_session": "2026-12-18",
+      "ticker": "NTAP"
+    },
+    {
+      "event": "BUY",
+      "execution": "forward_observed_paper",
+      "fee": 17.982017226288082,
+      "lock_sha256": "2fa821c0a42a8998ca93c926766bce493291284057bfab08aa59aece33c78f4e",
+      "observed_at_utc": "2026-12-21T14:34:11.093833Z",
+      "price": 827.2934448852538,
+      "quote_at_utc": "2026-12-21T14:34:00Z",
+      "recorded_at_utc": "2026-12-21T14:34:24.238408+00:00",
+      "session": "2026-12-21",
+      "shares": 21.73596,
+      "signal_session": "2026-12-18",
+      "ticker": "GEV"
+    },
+    {
+      "event": "OPEN_OBSERVED",
+      "lock_sha256": "2fa821c0a42a8998ca93c926766bce493291284057bfab08aa59aece33c78f4e",
+      "prior_cash": 100000.0,
+      "prior_close_holdings": {},
+      "recorded_at_utc": "2026-12-21T14:34:24.238408+00:00",
+      "session": "2026-12-21",
+      "source_commit": "993ec29146e5649fab520e8a768a0316dc75abc3",
+      "source_view_sha256": "4e6a8d6361c543ae1448ce77c9c8491fb4aef36e865de639e9fbcf9071c22ae9"
+    }
+  ],
   "history": [
     {
       "cash": 100000.0,
@@ -304,20 +385,15 @@
       "session": "2026-12-18"
     }
   ],
-  "holdings": {},
-  "last_session": "2026-12-18",
-  "pending": {
-    "decided_at": "2026-12-18",
-    "issued_at_utc": "2026-12-19T02:46:36.245995+00:00",
-    "target_session": "2026-12-21",
-    "targets": [
-      "ORCL",
-      "DDOG",
-      "CEG",
-      "NTAP",
-      "GEV"
-    ]
+  "holdings": {
+    "CEG": 64.157316,
+    "DDOG": 86.985925,
+    "GEV": 21.73596,
+    "NTAP": 89.91461,
+    "ORCL": 146.934528
   },
+  "last_session": "2026-12-18",
+  "pending": null,
   "schema": "idealab_debate_alpha_paper_v1",
   "source_chain": [
     {
@@ -381,7 +457,7 @@
       "sha256": "5f3c88e68b7760e5559526315897b0020ca42cefd565504046bcdf6c54bf14e7"
     }
   ],
-  "state_sha256": "f021eb90f9edc6801c1c6162b70295739c598e6e50c778cf3465128a69dde801",
+  "state_sha256": "0481e760b01398fe540e28f940c288688f2de01b9ab9cfc1fbe866455f9f9568",
   "status": "prospective_paper",
   "version": "deterministic-debate-v1"
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-21T13:17:42.120092+00:00",
+  "generated_at_utc": "2026-12-21T14:34:25.623198+00:00",
   "principle": "Comparar rentabilidad acumulada y riesgo observado; no ordenar carteras con distintas fechas de inicio o supuestos de ejecución.",
   "counts": {
     "paper_with_diary": 18,
@@ -3184,14 +3184,19 @@
         }
       ],
       "note": "Campaña diaria prospectiva desde la señal del 09/10/2026. Fills simulados en la siguiente apertura, NAV al cierre y cierre semanal. No hereda el NAV de la campaña de liquidación diferida ni reconstruye compras pasadas. AVISO AUDITORÍA: 1 ventas semanales estimadas con cierre histórico (2026-11-13), sin cotización intradía observada al ejecutar. NAV histórico conservado; rentabilidad NO certificada como operativa prospectiva observada. Datos históricos corregidos para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
-      "positions": [],
-      "activity_state": "pending",
-      "activity_label": "1 señal para próxima apertura paper · Inactividad sin operaciones: 2026-11-03, 2026-11-04, 2026-12-07 · Reanudación desde apertura: 2026-11-05",
+      "positions": [
+        {
+          "ticker": "SPY",
+          "shares": 123.092992
+        }
+      ],
+      "activity_state": "active",
+      "activity_label": "1 posición abierta · Inactividad sin operaciones: 2026-11-03, 2026-11-04, 2026-12-07 · Reanudación desde apertura: 2026-11-05",
       "activity_tickers": [
         "SPY"
       ],
-      "open_positions_count": 0,
-      "pending_orders_count": 1,
+      "open_positions_count": 1,
+      "pending_orders_count": 0,
       "execution_quality_status": "unobserved_post_cutover_weekly_sales",
       "unobserved_weekly_sales_count": 1,
       "unobserved_weekly_sales_sessions": [
@@ -3506,14 +3511,19 @@
         }
       ],
       "note": "Campaña diaria prospectiva desde la señal del 09/10/2026. Fills simulados en la siguiente apertura, NAV al cierre y cierre semanal. No hereda el NAV de la campaña de liquidación diferida ni reconstruye compras pasadas. AVISO AUDITORÍA: 1 ventas semanales estimadas con cierre histórico (2026-11-13), sin cotización intradía observada al ejecutar. NAV histórico conservado; rentabilidad NO certificada como operativa prospectiva observada. Datos históricos corregidos para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
-      "positions": [],
-      "activity_state": "pending",
-      "activity_label": "1 señal para próxima apertura paper · Inactividad sin operaciones: 2026-11-03, 2026-11-04, 2026-12-07 · Reanudación desde apertura: 2026-11-05",
+      "positions": [
+        {
+          "ticker": "RSP",
+          "shares": 456.222545
+        }
+      ],
+      "activity_state": "active",
+      "activity_label": "1 posición abierta · Inactividad sin operaciones: 2026-11-03, 2026-11-04, 2026-12-07 · Reanudación desde apertura: 2026-11-05",
       "activity_tickers": [
         "RSP"
       ],
-      "open_positions_count": 0,
-      "pending_orders_count": 1,
+      "open_positions_count": 1,
+      "pending_orders_count": 0,
       "execution_quality_status": "unobserved_post_cutover_weekly_sales",
       "unobserved_weekly_sales_count": 1,
       "unobserved_weekly_sales_sessions": [
@@ -3828,14 +3838,19 @@
         }
       ],
       "note": "Campaña diaria prospectiva desde la señal del 09/10/2026. Fills simulados en la siguiente apertura, NAV al cierre y cierre semanal. No hereda el NAV de la campaña de liquidación diferida ni reconstruye compras pasadas. AVISO AUDITORÍA: 2 ventas semanales estimadas con cierre histórico (2026-11-13), sin cotización intradía observada al ejecutar. NAV histórico conservado; rentabilidad NO certificada como operativa prospectiva observada. Datos históricos corregidos para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
-      "positions": [],
-      "activity_state": "pending",
-      "activity_label": "1 señal para próxima apertura paper · Inactividad sin operaciones: 2026-11-03, 2026-11-04 · Reanudación desde apertura: 2026-11-05",
+      "positions": [
+        {
+          "ticker": "MRNA",
+          "shares": 39.135547
+        }
+      ],
+      "activity_state": "active",
+      "activity_label": "1 posición abierta · Inactividad sin operaciones: 2026-11-03, 2026-11-04 · Reanudación desde apertura: 2026-11-05",
       "activity_tickers": [
         "MRNA"
       ],
-      "open_positions_count": 0,
-      "pending_orders_count": 1,
+      "open_positions_count": 1,
+      "pending_orders_count": 0,
       "execution_quality_status": "unobserved_post_cutover_weekly_sales",
       "unobserved_weekly_sales_count": 2,
       "unobserved_weekly_sales_sessions": [
@@ -4149,18 +4164,39 @@
         }
       ],
       "note": "Campaña diaria prospectiva desde la señal del 09/10/2026. Fills simulados en la siguiente apertura, NAV al cierre y cierre semanal. No hereda el NAV de la campaña de liquidación diferida ni reconstruye compras pasadas. AVISO AUDITORÍA: 10 ventas semanales estimadas con cierre histórico (2026-11-13), sin cotización intradía observada al ejecutar. NAV histórico conservado; rentabilidad NO certificada como operativa prospectiva observada. Datos históricos corregidos para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
-      "positions": [],
-      "activity_state": "pending",
-      "activity_label": "5 señales para próxima apertura paper · Inactividad sin operaciones: 2026-11-03, 2026-11-04 · Reanudación desde apertura: 2026-11-05",
+      "positions": [
+        {
+          "ticker": "CB",
+          "shares": 35.841392
+        },
+        {
+          "ticker": "IR",
+          "shares": 150.987298
+        },
+        {
+          "ticker": "MRNA",
+          "shares": 51.161061
+        },
+        {
+          "ticker": "NFLX",
+          "shares": 206.196602
+        },
+        {
+          "ticker": "TPL",
+          "shares": 46.188431
+        }
+      ],
+      "activity_state": "active",
+      "activity_label": "5 posiciones abiertas · Inactividad sin operaciones: 2026-11-03, 2026-11-04 · Reanudación desde apertura: 2026-11-05",
       "activity_tickers": [
+        "CB",
+        "IR",
         "MRNA",
         "NFLX",
-        "IR",
-        "TPL",
-        "CB"
+        "TPL"
       ],
-      "open_positions_count": 0,
-      "pending_orders_count": 5,
+      "open_positions_count": 5,
+      "pending_orders_count": 0,
       "execution_quality_status": "unobserved_post_cutover_weekly_sales",
       "unobserved_weekly_sales_count": 10,
       "unobserved_weekly_sales_sessions": [
@@ -4474,23 +4510,64 @@
         }
       ],
       "note": "Campaña diaria prospectiva desde la señal del 09/10/2026. Fills simulados en la siguiente apertura, NAV al cierre y cierre semanal. No hereda el NAV de la campaña de liquidación diferida ni reconstruye compras pasadas. Datos históricos corregidos para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
-      "positions": [],
-      "activity_state": "pending",
-      "activity_label": "10 señales para próxima apertura paper · Inactividad sin operaciones: 2026-11-03, 2026-11-04, 2026-11-05, 2026-11-06, 2026-11-09, 2026-11-10, 2026-11-11, 2026-11-12, 2026-11-13, 2026-11-16, 2026-11-17, 2026-11-18, 2026-11-19, 2026-12-07 · Reanudación desde apertura: 2026-11-05",
-      "activity_tickers": [
-        "FTNT",
-        "ZBH",
-        "CRWD",
-        "MU",
-        "AMD",
-        "DELL",
-        "STX",
-        "INTC",
-        "AMAT",
-        "SMCI"
+      "positions": [
+        {
+          "ticker": "AMAT",
+          "shares": 24.169729
+        },
+        {
+          "ticker": "AMD",
+          "shares": 15.180967
+        },
+        {
+          "ticker": "CRWD",
+          "shares": 29.948226
+        },
+        {
+          "ticker": "DELL",
+          "shares": 21.799681
+        },
+        {
+          "ticker": "FTNT",
+          "shares": 40.089034
+        },
+        {
+          "ticker": "INTC",
+          "shares": 134.098944
+        },
+        {
+          "ticker": "MU",
+          "shares": 9.803494
+        },
+        {
+          "ticker": "SMCI",
+          "shares": 295.146919
+        },
+        {
+          "ticker": "STX",
+          "shares": 12.919783
+        },
+        {
+          "ticker": "ZBH",
+          "shares": 74.410357
+        }
       ],
-      "open_positions_count": 0,
-      "pending_orders_count": 10,
+      "activity_state": "active",
+      "activity_label": "10 posiciones abiertas · Inactividad sin operaciones: 2026-11-03, 2026-11-04, 2026-11-05, 2026-11-06, 2026-11-09, 2026-11-10, 2026-11-11, 2026-11-12, 2026-11-13, 2026-11-16, 2026-11-17, 2026-11-18, 2026-11-19, 2026-12-07 · Reanudación desde apertura: 2026-11-05",
+      "activity_tickers": [
+        "AMAT",
+        "AMD",
+        "CRWD",
+        "DELL",
+        "FTNT",
+        "INTC",
+        "MU",
+        "SMCI",
+        "STX",
+        "ZBH"
+      ],
+      "open_positions_count": 10,
+      "pending_orders_count": 0,
       "inactive_sessions": [
         "2026-11-03",
         "2026-11-04",
@@ -4810,23 +4887,64 @@
         }
       ],
       "note": "Campaña diaria prospectiva desde la señal del 09/10/2026. Fills simulados en la siguiente apertura, NAV al cierre y cierre semanal. No hereda el NAV de la campaña de liquidación diferida ni reconstruye compras pasadas. Datos históricos corregidos para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
-      "positions": [],
-      "activity_state": "pending",
-      "activity_label": "10 señales para próxima apertura paper · Inactividad sin operaciones: 2026-11-03, 2026-11-04, 2026-11-05, 2026-11-06, 2026-11-09, 2026-11-10, 2026-11-11, 2026-11-12, 2026-11-13, 2026-11-16, 2026-11-17, 2026-11-18, 2026-11-19, 2026-12-07 · Reanudación desde apertura: 2026-11-05",
+      "positions": [
+        {
+          "ticker": "AKAM",
+          "shares": 64.585331
+        },
+        {
+          "ticker": "AMAT",
+          "shares": 24.284729
+        },
+        {
+          "ticker": "FICO",
+          "shares": 12.385199
+        },
+        {
+          "ticker": "GNRC",
+          "shares": 33.28688
+        },
+        {
+          "ticker": "LKQ",
+          "shares": 426.312694
+        },
+        {
+          "ticker": "MOS",
+          "shares": 357.331647
+        },
+        {
+          "ticker": "MRNA",
+          "shares": 31.423835
+        },
+        {
+          "ticker": "MU",
+          "shares": 9.850139
+        },
+        {
+          "ticker": "PTC",
+          "shares": 39.645885
+        },
+        {
+          "ticker": "TTD",
+          "shares": 497.887417
+        }
+      ],
+      "activity_state": "active",
+      "activity_label": "10 posiciones abiertas · Inactividad sin operaciones: 2026-11-03, 2026-11-04, 2026-11-05, 2026-11-06, 2026-11-09, 2026-11-10, 2026-11-11, 2026-11-12, 2026-11-13, 2026-11-16, 2026-11-17, 2026-11-18, 2026-11-19, 2026-12-07 · Reanudación desde apertura: 2026-11-05",
       "activity_tickers": [
-        "MRNA",
-        "LKQ",
         "AKAM",
         "AMAT",
         "FICO",
+        "GNRC",
+        "LKQ",
         "MOS",
-        "PTC",
-        "TTD",
+        "MRNA",
         "MU",
-        "GNRC"
+        "PTC",
+        "TTD"
       ],
-      "open_positions_count": 0,
-      "pending_orders_count": 10,
+      "open_positions_count": 10,
+      "pending_orders_count": 0,
       "inactive_sessions": [
         "2026-11-03",
         "2026-11-04",
@@ -5146,23 +5264,64 @@
         }
       ],
       "note": "Campaña diaria prospectiva desde la señal del 09/10/2026. Fills simulados en la siguiente apertura, NAV al cierre y cierre semanal. No hereda el NAV de la campaña de liquidación diferida ni reconstruye compras pasadas. AVISO AUDITORÍA: 10 ventas semanales estimadas con cierre histórico (2026-11-13), sin cotización intradía observada al ejecutar. NAV histórico conservado; rentabilidad NO certificada como operativa prospectiva observada. Datos históricos corregidos para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
-      "positions": [],
-      "activity_state": "pending",
-      "activity_label": "10 señales para próxima apertura paper · Inactividad sin operaciones: 2026-11-03, 2026-11-04, 2026-12-07 · Reanudación desde apertura: 2026-11-05",
+      "positions": [
+        {
+          "ticker": "ALB",
+          "shares": 108.804669
+        },
+        {
+          "ticker": "BA",
+          "shares": 56.811344
+        },
+        {
+          "ticker": "BG",
+          "shares": 102.990112
+        },
+        {
+          "ticker": "COIN",
+          "shares": 95.863349
+        },
+        {
+          "ticker": "FCX",
+          "shares": 177.239744
+        },
+        {
+          "ticker": "MRNA",
+          "shares": 36.25285
+        },
+        {
+          "ticker": "NVDA",
+          "shares": 62.202086
+        },
+        {
+          "ticker": "SMCI",
+          "shares": 342.123333
+        },
+        {
+          "ticker": "STX",
+          "shares": 14.976133
+        },
+        {
+          "ticker": "WDC",
+          "shares": 24.97702
+        }
+      ],
+      "activity_state": "active",
+      "activity_label": "10 posiciones abiertas · Inactividad sin operaciones: 2026-11-03, 2026-11-04, 2026-12-07 · Reanudación desde apertura: 2026-11-05",
       "activity_tickers": [
-        "COIN",
-        "NVDA",
         "ALB",
+        "BA",
+        "BG",
+        "COIN",
         "FCX",
+        "MRNA",
+        "NVDA",
         "SMCI",
         "STX",
-        "WDC",
-        "BG",
-        "MRNA",
-        "BA"
+        "WDC"
       ],
-      "open_positions_count": 0,
-      "pending_orders_count": 10,
+      "open_positions_count": 10,
+      "pending_orders_count": 0,
       "execution_quality_status": "unobserved_post_cutover_weekly_sales",
       "unobserved_weekly_sales_count": 10,
       "unobserved_weekly_sales_sessions": [
@@ -5477,23 +5636,59 @@
         }
       ],
       "note": "Campaña diaria prospectiva desde la señal del 09/10/2026. Fills simulados en la siguiente apertura, NAV al cierre y cierre semanal. No hereda el NAV de la campaña de liquidación diferida ni reconstruye compras pasadas. Datos históricos corregidos para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
-      "positions": [],
-      "activity_state": "pending",
-      "activity_label": "10 señales para próxima apertura paper · Inactividad sin operaciones: 2026-11-03, 2026-11-04, 2026-11-05, 2026-11-06, 2026-11-09, 2026-11-10, 2026-11-11, 2026-11-12, 2026-11-13, 2026-11-16, 2026-11-17, 2026-11-18, 2026-11-19, 2026-12-07 · Reanudación desde apertura: 2026-11-05",
-      "activity_tickers": [
-        "MRNA",
-        "EPAM",
-        "REGN",
-        "FFIV",
-        "FOXA",
-        "CCL",
-        "ICE",
-        "FOX",
-        "GILD",
-        "CMG"
+      "positions": [
+        {
+          "ticker": "CCL",
+          "shares": 252.091391
+        },
+        {
+          "ticker": "CMG",
+          "shares": 219.296462
+        },
+        {
+          "ticker": "FFIV",
+          "shares": 17.36111
+        },
+        {
+          "ticker": "FOX",
+          "shares": 127.179968
+        },
+        {
+          "ticker": "FOXA",
+          "shares": 113.305791
+        },
+        {
+          "ticker": "GILD",
+          "shares": 50.952356
+        },
+        {
+          "ticker": "ICE",
+          "shares": 44.845901
+        },
+        {
+          "ticker": "MRNA",
+          "shares": 31.948366
+        },
+        {
+          "ticker": "REGN",
+          "shares": 7.683556
+        }
       ],
-      "open_positions_count": 0,
-      "pending_orders_count": 10,
+      "activity_state": "active",
+      "activity_label": "9 posiciones abiertas · Inactividad sin operaciones: 2026-11-03, 2026-11-04, 2026-11-05, 2026-11-06, 2026-11-09, 2026-11-10, 2026-11-11, 2026-11-12, 2026-11-13, 2026-11-16, 2026-11-17, 2026-11-18, 2026-11-19, 2026-12-07 · Reanudación desde apertura: 2026-11-05",
+      "activity_tickers": [
+        "CCL",
+        "CMG",
+        "FFIV",
+        "FOX",
+        "FOXA",
+        "GILD",
+        "ICE",
+        "MRNA",
+        "REGN"
+      ],
+      "open_positions_count": 9,
+      "pending_orders_count": 0,
       "inactive_sessions": [
         "2026-11-03",
         "2026-11-04",
@@ -5813,23 +6008,59 @@
         }
       ],
       "note": "Campaña diaria prospectiva desde la señal del 09/10/2026. Fills simulados en la siguiente apertura, NAV al cierre y cierre semanal. No hereda el NAV de la campaña de liquidación diferida ni reconstruye compras pasadas. AVISO AUDITORÍA: 10 ventas semanales estimadas con cierre histórico (2026-11-13), sin cotización intradía observada al ejecutar. NAV histórico conservado; rentabilidad NO certificada como operativa prospectiva observada. Datos históricos corregidos para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
-      "positions": [],
-      "activity_state": "pending",
-      "activity_label": "10 señales para próxima apertura paper · Inactividad sin operaciones: 2026-11-03, 2026-11-04, 2026-12-07 · Reanudación desde apertura: 2026-11-05",
+      "positions": [
+        {
+          "ticker": "AXON",
+          "shares": 18.062702
+        },
+        {
+          "ticker": "CSCO",
+          "shares": 61.348344
+        },
+        {
+          "ticker": "FFIV",
+          "shares": 17.580101
+        },
+        {
+          "ticker": "IT",
+          "shares": 46.101247
+        },
+        {
+          "ticker": "LW",
+          "shares": 155.616323
+        },
+        {
+          "ticker": "META",
+          "shares": 11.012202
+        },
+        {
+          "ticker": "MRNA",
+          "shares": 32.351359
+        },
+        {
+          "ticker": "PTC",
+          "shares": 40.816095
+        },
+        {
+          "ticker": "TTWO",
+          "shares": 38.516115
+        }
+      ],
+      "activity_state": "active",
+      "activity_label": "9 posiciones abiertas · Inactividad sin operaciones: 2026-11-03, 2026-11-04, 2026-12-07 · Reanudación desde apertura: 2026-11-05",
       "activity_tickers": [
+        "AXON",
+        "CSCO",
+        "FFIV",
+        "IT",
+        "LW",
+        "META",
         "MRNA",
         "PTC",
-        "TTWO",
-        "META",
-        "CSCO",
-        "IT",
-        "AXON",
-        "FFIV",
-        "EPAM",
-        "LW"
+        "TTWO"
       ],
-      "open_positions_count": 0,
-      "pending_orders_count": 10,
+      "open_positions_count": 9,
+      "pending_orders_count": 0,
       "execution_quality_status": "unobserved_post_cutover_weekly_sales",
       "unobserved_weekly_sales_count": 10,
       "unobserved_weekly_sales_sessions": [
