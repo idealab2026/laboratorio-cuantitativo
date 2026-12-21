@@ -1,0 +1,2049 @@
+{
+  "ticker": "AMZN",
+  "cutoff": "2026-12-18",
+  "units": "Millones USD en inputs. Miles de millones USD en predicciones y errores.",
+  "definition": "Error igual a observado menos extrapolado. Un error positivo significa que la extrapolación se quedó corta. MAE es la media de errores absolutos.",
+  "method": "En cada origen t se toman A de t menos un año y B de t, ambos de doce meses. Para n años, se contrastan B + n × (B − A) y B × (B/A)^n contra el mismo dato observado.",
+  "cautions": "Ventanas solapadas, cambio de ritmo de AWS y recuperación de márgenes desde 2022. El grupo se extrapola también de forma directa, de modo que la tasa agregada puede diferir de la suma segmentada. No hay observaciones a cinco años. Estas extrapolaciones mecánicas no son guías de la compañía ni permiten declarar un ganador.",
+  "sources": "Amazon, 10-K y 10-Q. Net sales y Operating income consolidados y net sales de AWS por segmento. Para publicidad se usa Advertising services del desglose de ingresos. Comparativos de 2022 de publicidad recuperados en los informes de 2023. El primer origen de la muestra segmentada es la publicación del 10-K de 2023.",
+  "inputs": [
+    {
+      "end": "2021-12-31",
+      "available": "2022-02-04",
+      "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872422000005/amzn-20211231.htm",
+      "sales": 469822,
+      "aws": 62202,
+      "ebit": 24879,
+      "ads": null,
+      "rest": null
+    },
+    {
+      "end": "2022-03-31",
+      "available": "2022-04-29",
+      "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872422000013/amzn-20220331.htm",
+      "sales": 477748,
+      "aws": 67140,
+      "ebit": 19683,
+      "ads": null,
+      "rest": null
+    },
+    {
+      "end": "2022-06-30",
+      "available": "2022-07-29",
+      "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872422000019/amzn-20220630.htm",
+      "sales": 485902,
+      "aws": 72070,
+      "ebit": 15298,
+      "ads": null,
+      "rest": null
+    },
+    {
+      "end": "2022-09-30",
+      "available": "2022-10-28",
+      "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872422000023/amzn-20220930.htm",
+      "sales": 502191,
+      "aws": 76498,
+      "ebit": 12971,
+      "ads": null,
+      "rest": null
+    },
+    {
+      "end": "2022-12-31",
+      "available": "2023-02-03",
+      "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872423000004/amzn-20221231.htm",
+      "sales": 513983,
+      "aws": 80096,
+      "ebit": 12248,
+      "ads": 37739,
+      "rest": 396148
+    },
+    {
+      "end": "2023-03-31",
+      "available": "2023-04-28",
+      "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872423000008/amzn-20230331.htm",
+      "sales": 524897,
+      "aws": 83009,
+      "ebit": 13353,
+      "ads": 39371,
+      "rest": 402517
+    },
+    {
+      "end": "2023-06-30",
+      "available": "2023-08-04",
+      "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872423000012/amzn-20230630.htm",
+      "sales": 538046,
+      "aws": 85410,
+      "ebit": 17717,
+      "ads": 41297,
+      "rest": 411339
+    },
+    {
+      "end": "2023-09-30",
+      "available": "2023-10-27",
+      "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872423000018/amzn-20230930.htm",
+      "sales": 554028,
+      "aws": 87931,
+      "ebit": 26380,
+      "ads": 43809,
+      "rest": 422288
+    },
+    {
+      "end": "2023-12-31",
+      "available": "2024-02-02",
+      "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872424000008/amzn-20231231.htm",
+      "sales": 574785,
+      "aws": 90757,
+      "ebit": 36852,
+      "ads": 46906,
+      "rest": 437122
+    },
+    {
+      "end": "2024-03-31",
+      "available": "2024-05-01",
+      "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872424000083/amzn-20240331.htm",
+      "sales": 590740,
+      "aws": 94440,
+      "ebit": 47385,
+      "ads": 49221,
+      "rest": 447079
+    },
+    {
+      "end": "2024-06-30",
+      "available": "2024-08-02",
+      "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872424000130/amzn-20240630.htm",
+      "sales": 604334,
+      "aws": 98581,
+      "ebit": 54376,
+      "ads": 51309,
+      "rest": 454444
+    },
+    {
+      "end": "2024-09-30",
+      "available": "2024-11-01",
+      "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872424000161/amzn-20240930.htm",
+      "sales": 620128,
+      "aws": 102974,
+      "ebit": 60599,
+      "ads": 53580,
+      "rest": 463574
+    },
+    {
+      "end": "2024-12-31",
+      "available": "2025-02-07",
+      "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872425000004/amzn-20241231.htm",
+      "sales": 637959,
+      "aws": 107556,
+      "ebit": 68593,
+      "ads": 56214,
+      "rest": 474189
+    },
+    {
+      "end": "2025-03-31",
+      "available": "2025-05-02",
+      "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872425000036/amzn-20250331.htm",
+      "sales": 650313,
+      "aws": 111786,
+      "ebit": 71691,
+      "ads": 58311,
+      "rest": 480216
+    },
+    {
+      "end": "2025-06-30",
+      "available": "2025-08-01",
+      "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872425000086/amzn-20250630.htm",
+      "sales": 670038,
+      "aws": 116378,
+      "ebit": 76190,
+      "ads": 61234,
+      "rest": 492426
+    },
+    {
+      "end": "2025-09-30",
+      "available": "2025-10-31",
+      "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872425000123/amzn-20250930.htm",
+      "sales": 691330,
+      "aws": 121932,
+      "ebit": 76201,
+      "ads": 64606,
+      "rest": 504792
+    },
+    {
+      "end": "2025-12-31",
+      "available": "2026-02-06",
+      "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm",
+      "sales": 716924,
+      "aws": 128725,
+      "ebit": 79975,
+      "ads": 68635,
+      "rest": 519564
+    },
+    {
+      "end": "2026-03-31",
+      "available": "2026-04-30",
+      "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000014/amzn-20260331.htm",
+      "sales": 742776,
+      "aws": 137045,
+      "ebit": 85422,
+      "ads": 71957,
+      "rest": 533774
+    },
+    {
+      "end": "2026-06-30",
+      "available": "2026-07-31",
+      "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000026/amzn-20260630.htm",
+      "sales": 775680,
+      "aws": 148404,
+      "ebit": 93712,
+      "ads": 76072,
+      "rest": 551204
+    },
+    {
+      "end": "2026-09-30",
+      "available": "2026-10-30",
+      "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm",
+      "sales": 797455,
+      "aws": 161382,
+      "ebit": 104366,
+      "ads": 78006,
+      "rest": 558067
+    }
+  ],
+  "advertisingYear": {
+    "2022": 37739,
+    "2023": 46906,
+    "2024": 56214,
+    "2025": 68635
+  },
+  "advertisingYTD": {
+    "2022": [
+      7877,
+      16634,
+      26182
+    ],
+    "2023": [
+      9509,
+      20192,
+      32252
+    ],
+    "2024": [
+      11824,
+      24595,
+      38926
+    ],
+    "2025": [
+      13921,
+      29615,
+      47318
+    ],
+    "2026": [
+      17243,
+      37052,
+      56689
+    ]
+  },
+  "years": {
+    "1": {
+      "sales": {
+        "n": 12,
+        "summary": {
+          "error_delta": {
+            "negative": 2,
+            "positive": 10,
+            "mean": 15.658667,
+            "mae": 16.801,
+            "min": -6.27,
+            "max": 39.938
+          },
+          "error_rate": {
+            "negative": 4,
+            "positive": 8,
+            "mean": 9.031563,
+            "mae": 14.179061,
+            "min": -14.529335925,
+            "max": 32.794573325
+          }
+        },
+        "observations": [
+          {
+            "origin": "2022-12-31",
+            "available": "2023-02-03",
+            "target": "2023-12-31",
+            "observed": "2024-02-02",
+            "previous": 469.822,
+            "current": 513.983,
+            "actual": 574.785,
+            "constant_delta": 558.144,
+            "constant_rate": 562.294920819,
+            "error_delta": 16.641,
+            "error_rate": 12.490079181
+          },
+          {
+            "origin": "2023-03-31",
+            "available": "2023-04-28",
+            "target": "2024-03-31",
+            "observed": "2024-05-01",
+            "previous": 477.748,
+            "current": 524.897,
+            "actual": 590.74,
+            "constant_delta": 572.046,
+            "constant_rate": 576.699139733,
+            "error_delta": 18.694,
+            "error_rate": 14.040860267
+          },
+          {
+            "origin": "2023-06-30",
+            "available": "2023-08-04",
+            "target": "2024-06-30",
+            "observed": "2024-08-02",
+            "previous": 485.902,
+            "current": 538.046,
+            "actual": 604.334,
+            "constant_delta": 590.19,
+            "constant_rate": 595.785771855,
+            "error_delta": 14.144,
+            "error_rate": 8.548228145
+          },
+          {
+            "origin": "2023-09-30",
+            "available": "2023-10-27",
+            "target": "2024-09-30",
+            "observed": "2024-11-01",
+            "previous": 502.191,
+            "current": 554.028,
+            "actual": 620.128,
+            "constant_delta": 605.865,
+            "constant_rate": 611.21570236,
+            "error_delta": 14.263,
+            "error_rate": 8.91229764
+          },
+          {
+            "origin": "2023-12-31",
+            "available": "2024-02-02",
+            "target": "2024-12-31",
+            "observed": "2025-02-07",
+            "previous": 513.983,
+            "current": 574.785,
+            "actual": 637.959,
+            "constant_delta": 635.587,
+            "constant_rate": 642.779617662,
+            "error_delta": 2.372,
+            "error_rate": -4.820617662
+          },
+          {
+            "origin": "2024-03-31",
+            "available": "2024-05-01",
+            "target": "2025-03-31",
+            "observed": "2025-05-02",
+            "previous": 524.897,
+            "current": 590.74,
+            "actual": 650.313,
+            "constant_delta": 656.583,
+            "constant_rate": 664.842335925,
+            "error_delta": -6.27,
+            "error_rate": -14.529335925
+          },
+          {
+            "origin": "2024-06-30",
+            "available": "2024-08-02",
+            "target": "2025-06-30",
+            "observed": "2025-08-01",
+            "previous": 538.046,
+            "current": 604.334,
+            "actual": 670.038,
+            "constant_delta": 670.622,
+            "constant_rate": 678.788771882,
+            "error_delta": -0.584,
+            "error_rate": -8.750771882
+          },
+          {
+            "origin": "2024-09-30",
+            "available": "2024-11-01",
+            "target": "2025-09-30",
+            "observed": "2025-10-31",
+            "previous": 554.028,
+            "current": 620.128,
+            "actual": 691.33,
+            "constant_delta": 686.228,
+            "constant_rate": 694.114262066,
+            "error_delta": 5.102,
+            "error_rate": -2.784262066
+          },
+          {
+            "origin": "2024-12-31",
+            "available": "2025-02-07",
+            "target": "2025-12-31",
+            "observed": "2026-02-06",
+            "previous": 574.785,
+            "current": 637.959,
+            "actual": 716.924,
+            "constant_delta": 701.133,
+            "constant_rate": 708.076386268,
+            "error_delta": 15.791,
+            "error_rate": 8.847613732
+          },
+          {
+            "origin": "2025-03-31",
+            "available": "2025-05-02",
+            "target": "2026-03-31",
+            "observed": "2026-04-30",
+            "previous": 590.74,
+            "current": 650.313,
+            "actual": 742.776,
+            "constant_delta": 709.886,
+            "constant_rate": 715.893621507,
+            "error_delta": 32.89,
+            "error_rate": 26.882378493
+          },
+          {
+            "origin": "2025-06-30",
+            "available": "2025-08-01",
+            "target": "2026-06-30",
+            "observed": "2026-07-31",
+            "previous": 604.334,
+            "current": 670.038,
+            "actual": 775.68,
+            "constant_delta": 735.742,
+            "constant_rate": 742.885426675,
+            "error_delta": 39.938,
+            "error_rate": 32.794573325
+          },
+          {
+            "origin": "2025-09-30",
+            "available": "2025-10-31",
+            "target": "2026-09-30",
+            "observed": "2026-10-30",
+            "previous": 620.128,
+            "current": 691.33,
+            "actual": 797.455,
+            "constant_delta": 762.532,
+            "constant_rate": 770.707287689,
+            "error_delta": 34.923,
+            "error_rate": 26.747712311
+          }
+        ]
+      },
+      "aws": {
+        "n": 12,
+        "summary": {
+          "error_delta": {
+            "negative": 3,
+            "positive": 9,
+            "mean": 4.947333,
+            "mae": 6.920667,
+            "min": -7.233,
+            "max": 20.492
+          },
+          "error_rate": {
+            "negative": 3,
+            "positive": 9,
+            "mean": 2.141273,
+            "mae": 6.00921,
+            "min": -12.380667856,
+            "max": 17.001742615
+          }
+        },
+        "observations": [
+          {
+            "origin": "2022-12-31",
+            "available": "2023-02-03",
+            "target": "2023-12-31",
+            "observed": "2024-02-02",
+            "previous": 62.202,
+            "current": 80.096,
+            "actual": 90.757,
+            "constant_delta": 97.99,
+            "constant_rate": 103.137667856,
+            "error_delta": -7.233,
+            "error_rate": -12.380667856
+          },
+          {
+            "origin": "2023-03-31",
+            "available": "2023-04-28",
+            "target": "2024-03-31",
+            "observed": "2024-05-01",
+            "previous": 67.14,
+            "current": 83.009,
+            "actual": 94.44,
+            "constant_delta": 98.878,
+            "constant_rate": 102.628747111,
+            "error_delta": -4.438,
+            "error_rate": -8.188747111
+          },
+          {
+            "origin": "2023-06-30",
+            "available": "2023-08-04",
+            "target": "2024-06-30",
+            "observed": "2024-08-02",
+            "previous": 72.07,
+            "current": 85.41,
+            "actual": 98.581,
+            "constant_delta": 98.75,
+            "constant_rate": 101.21920494,
+            "error_delta": -0.169,
+            "error_rate": -2.63820494
+          },
+          {
+            "origin": "2023-09-30",
+            "available": "2023-10-27",
+            "target": "2024-09-30",
+            "observed": "2024-11-01",
+            "previous": 76.498,
+            "current": 87.931,
+            "actual": 102.974,
+            "constant_delta": 99.364,
+            "constant_rate": 101.072717731,
+            "error_delta": 3.61,
+            "error_rate": 1.901282269
+          },
+          {
+            "origin": "2023-12-31",
+            "available": "2024-02-02",
+            "target": "2024-12-31",
+            "observed": "2025-02-07",
+            "previous": 80.096,
+            "current": 90.757,
+            "actual": 107.556,
+            "constant_delta": 101.418,
+            "constant_rate": 102.837008702,
+            "error_delta": 6.138,
+            "error_rate": 4.718991298
+          },
+          {
+            "origin": "2024-03-31",
+            "available": "2024-05-01",
+            "target": "2025-03-31",
+            "observed": "2025-05-02",
+            "previous": 83.009,
+            "current": 94.44,
+            "actual": 111.786,
+            "constant_delta": 105.871,
+            "constant_rate": 107.445139684,
+            "error_delta": 5.915,
+            "error_rate": 4.340860316
+          },
+          {
+            "origin": "2024-06-30",
+            "available": "2024-08-02",
+            "target": "2025-06-30",
+            "observed": "2025-08-01",
+            "previous": 85.41,
+            "current": 98.581,
+            "actual": 116.378,
+            "constant_delta": 111.752,
+            "constant_rate": 113.783088175,
+            "error_delta": 4.626,
+            "error_rate": 2.594911825
+          },
+          {
+            "origin": "2024-09-30",
+            "available": "2024-11-01",
+            "target": "2025-09-30",
+            "observed": "2025-10-31",
+            "previous": 87.931,
+            "current": 102.974,
+            "actual": 121.932,
+            "constant_delta": 118.017,
+            "constant_rate": 120.590516155,
+            "error_delta": 3.915,
+            "error_rate": 1.341483845
+          },
+          {
+            "origin": "2024-12-31",
+            "available": "2025-02-07",
+            "target": "2025-12-31",
+            "observed": "2026-02-06",
+            "previous": 90.757,
+            "current": 107.556,
+            "actual": 128.725,
+            "constant_delta": 124.355,
+            "constant_rate": 127.464472559,
+            "error_delta": 4.37,
+            "error_rate": 1.260527441
+          },
+          {
+            "origin": "2025-03-31",
+            "available": "2025-05-02",
+            "target": "2026-03-31",
+            "observed": "2026-04-30",
+            "previous": 94.44,
+            "current": 111.786,
+            "actual": 137.045,
+            "constant_delta": 129.132,
+            "constant_rate": 132.31797751,
+            "error_delta": 7.913,
+            "error_rate": 4.72702249
+          },
+          {
+            "origin": "2025-06-30",
+            "available": "2025-08-01",
+            "target": "2026-06-30",
+            "observed": "2026-07-31",
+            "previous": 98.581,
+            "current": 116.378,
+            "actual": 148.404,
+            "constant_delta": 134.175,
+            "constant_rate": 137.387923474,
+            "error_delta": 14.229,
+            "error_rate": 11.016076526
+          },
+          {
+            "origin": "2025-09-30",
+            "available": "2025-10-31",
+            "target": "2026-09-30",
+            "observed": "2026-10-30",
+            "previous": 102.974,
+            "current": 121.932,
+            "actual": 161.382,
+            "constant_delta": 140.89,
+            "constant_rate": 144.380257385,
+            "error_delta": 20.492,
+            "error_rate": 17.001742615
+          }
+        ]
+      },
+      "ebit": {
+        "n": 12,
+        "summary": {
+          "error_delta": {
+            "negative": 6,
+            "positive": 6,
+            "mean": 6.161083,
+            "mae": 19.230083,
+            "min": -20.359,
+            "max": 40.362
+          },
+          "error_rate": {
+            "negative": 7,
+            "positive": 5,
+            "mean": -21.477894,
+            "mae": 41.227949,
+            "min": -96.46134217,
+            "max": 38.32628898
+          }
+        },
+        "observations": [
+          {
+            "origin": "2022-12-31",
+            "available": "2023-02-03",
+            "target": "2023-12-31",
+            "observed": "2024-02-02",
+            "previous": 24.879,
+            "current": 12.248,
+            "actual": 36.852,
+            "constant_delta": -0.383,
+            "constant_rate": 6.029724024,
+            "error_delta": 37.235,
+            "error_rate": 30.822275976
+          },
+          {
+            "origin": "2023-03-31",
+            "available": "2023-04-28",
+            "target": "2024-03-31",
+            "observed": "2024-05-01",
+            "previous": 19.683,
+            "current": 13.353,
+            "actual": 47.385,
+            "constant_delta": 7.023,
+            "constant_rate": 9.05871102,
+            "error_delta": 40.362,
+            "error_rate": 38.32628898
+          },
+          {
+            "origin": "2023-06-30",
+            "available": "2023-08-04",
+            "target": "2024-06-30",
+            "observed": "2024-08-02",
+            "previous": 15.298,
+            "current": 17.717,
+            "actual": 54.376,
+            "constant_delta": 20.136,
+            "constant_rate": 20.518504968,
+            "error_delta": 34.24,
+            "error_rate": 33.857495032
+          },
+          {
+            "origin": "2023-09-30",
+            "available": "2023-10-27",
+            "target": "2024-09-30",
+            "observed": "2024-11-01",
+            "previous": 12.971,
+            "current": 26.38,
+            "actual": 60.599,
+            "constant_delta": 39.789,
+            "constant_rate": 53.650790224,
+            "error_delta": 20.81,
+            "error_rate": 6.948209776
+          },
+          {
+            "origin": "2023-12-31",
+            "available": "2024-02-02",
+            "target": "2024-12-31",
+            "observed": "2025-02-07",
+            "previous": 12.248,
+            "current": 36.852,
+            "actual": 68.593,
+            "constant_delta": 61.456,
+            "constant_rate": 110.880952319,
+            "error_delta": 7.137,
+            "error_rate": -42.287952319
+          },
+          {
+            "origin": "2024-03-31",
+            "available": "2024-05-01",
+            "target": "2025-03-31",
+            "observed": "2025-05-02",
+            "previous": 13.353,
+            "current": 47.385,
+            "actual": 71.691,
+            "constant_delta": 81.417,
+            "constant_rate": 168.15234217,
+            "error_delta": -9.726,
+            "error_rate": -96.46134217
+          },
+          {
+            "origin": "2024-06-30",
+            "available": "2024-08-02",
+            "target": "2025-06-30",
+            "observed": "2025-08-01",
+            "previous": 17.717,
+            "current": 54.376,
+            "actual": 76.19,
+            "constant_delta": 91.035,
+            "constant_rate": 166.887699723,
+            "error_delta": -14.845,
+            "error_rate": -90.697699723
+          },
+          {
+            "origin": "2024-09-30",
+            "available": "2024-11-01",
+            "target": "2025-09-30",
+            "observed": "2025-10-31",
+            "previous": 26.38,
+            "current": 60.599,
+            "actual": 76.201,
+            "constant_delta": 94.818,
+            "constant_rate": 139.20541323,
+            "error_delta": -18.617,
+            "error_rate": -63.00441323
+          },
+          {
+            "origin": "2024-12-31",
+            "available": "2025-02-07",
+            "target": "2025-12-31",
+            "observed": "2026-02-06",
+            "previous": 36.852,
+            "current": 68.593,
+            "actual": 79.975,
+            "constant_delta": 100.334,
+            "constant_rate": 127.672844052,
+            "error_delta": -20.359,
+            "error_rate": -47.697844052
+          },
+          {
+            "origin": "2025-03-31",
+            "available": "2025-05-02",
+            "target": "2026-03-31",
+            "observed": "2026-04-30",
+            "previous": 47.385,
+            "current": 71.691,
+            "actual": 85.422,
+            "constant_delta": 95.997,
+            "constant_rate": 108.464693067,
+            "error_delta": -10.575,
+            "error_rate": -23.042693067
+          },
+          {
+            "origin": "2025-06-30",
+            "available": "2025-08-01",
+            "target": "2026-06-30",
+            "observed": "2026-07-31",
+            "previous": 54.376,
+            "current": 76.19,
+            "actual": 93.712,
+            "constant_delta": 98.004,
+            "constant_rate": 106.755114389,
+            "error_delta": -4.292,
+            "error_rate": -13.043114389
+          },
+          {
+            "origin": "2025-09-30",
+            "available": "2025-10-31",
+            "target": "2026-09-30",
+            "observed": "2026-10-30",
+            "previous": 60.599,
+            "current": 76.201,
+            "actual": 104.366,
+            "constant_delta": 91.803,
+            "constant_rate": 95.819937639,
+            "error_delta": 12.563,
+            "error_rate": 8.546062361
+          }
+        ]
+      }
+    },
+    "2": {
+      "sales": {
+        "n": 8,
+        "summary": {
+          "error_delta": {
+            "negative": 0,
+            "positive": 8,
+            "mean": 31.61075,
+            "mae": 31.61075,
+            "min": 20.35,
+            "max": 45.127
+          },
+          "error_rate": {
+            "negative": 2,
+            "positive": 6,
+            "mean": 11.66041,
+            "mae": 13.499851,
+            "min": -5.46405762,
+            "max": 22.811071024
+          }
+        },
+        "observations": [
+          {
+            "origin": "2022-12-31",
+            "available": "2023-02-03",
+            "target": "2024-12-31",
+            "observed": "2025-02-07",
+            "previous": 469.822,
+            "current": 513.983,
+            "actual": 637.959,
+            "constant_delta": 602.305,
+            "constant_rate": 615.147928976,
+            "error_delta": 35.654,
+            "error_rate": 22.811071024
+          },
+          {
+            "origin": "2023-03-31",
+            "available": "2023-04-28",
+            "target": "2025-03-31",
+            "observed": "2025-05-02",
+            "previous": 477.748,
+            "current": 524.897,
+            "actual": 650.313,
+            "constant_delta": 619.195,
+            "constant_rate": 633.613638044,
+            "error_delta": 31.118,
+            "error_rate": 16.699361956
+          },
+          {
+            "origin": "2023-06-30",
+            "available": "2023-08-04",
+            "target": "2025-06-30",
+            "observed": "2025-08-01",
+            "previous": 485.902,
+            "current": 538.046,
+            "actual": 670.038,
+            "constant_delta": 642.334,
+            "constant_rate": 659.721819222,
+            "error_delta": 27.704,
+            "error_rate": 10.316180778
+          },
+          {
+            "origin": "2023-09-30",
+            "available": "2023-10-27",
+            "target": "2025-09-30",
+            "observed": "2025-10-31",
+            "previous": 502.191,
+            "current": 554.028,
+            "actual": 691.33,
+            "constant_delta": 657.702,
+            "constant_rate": 674.306415581,
+            "error_delta": 33.628,
+            "error_rate": 17.023584419
+          },
+          {
+            "origin": "2023-12-31",
+            "available": "2024-02-02",
+            "target": "2025-12-31",
+            "observed": "2026-02-06",
+            "previous": 513.983,
+            "current": 574.785,
+            "actual": 716.924,
+            "constant_delta": 696.389,
+            "constant_rate": 718.817709026,
+            "error_delta": 20.535,
+            "error_rate": -1.893709026
+          },
+          {
+            "origin": "2024-03-31",
+            "available": "2024-05-01",
+            "target": "2026-03-31",
+            "observed": "2026-04-30",
+            "previous": 524.897,
+            "current": 590.74,
+            "actual": 742.776,
+            "constant_delta": 722.426,
+            "constant_rate": 748.24005762,
+            "error_delta": 20.35,
+            "error_rate": -5.46405762
+          },
+          {
+            "origin": "2024-06-30",
+            "available": "2024-08-02",
+            "target": "2026-06-30",
+            "observed": "2026-07-31",
+            "previous": 538.046,
+            "current": 604.334,
+            "actual": 775.68,
+            "constant_delta": 736.91,
+            "constant_rate": 762.416473065,
+            "error_delta": 38.77,
+            "error_rate": 13.263526935
+          },
+          {
+            "origin": "2024-09-30",
+            "available": "2024-11-01",
+            "target": "2026-09-30",
+            "observed": "2026-10-30",
+            "previous": 554.028,
+            "current": 620.128,
+            "actual": 797.455,
+            "constant_delta": 752.328,
+            "constant_rate": 776.927680743,
+            "error_delta": 45.127,
+            "error_rate": 20.527319257
+          }
+        ]
+      },
+      "aws": {
+        "n": 8,
+        "summary": {
+          "error_delta": {
+            "negative": 2,
+            "positive": 6,
+            "mean": 11.54075,
+            "mae": 14.363,
+            "min": -8.328,
+            "max": 28.322
+          },
+          "error_rate": {
+            "negative": 3,
+            "positive": 5,
+            "mean": 3.258101,
+            "mae": 14.24017,
+            "min": -25.251862201,
+            "max": 20.161181284
+          }
+        },
+        "observations": [
+          {
+            "origin": "2022-12-31",
+            "available": "2023-02-03",
+            "target": "2024-12-31",
+            "observed": "2025-02-07",
+            "previous": 62.202,
+            "current": 80.096,
+            "actual": 107.556,
+            "constant_delta": 115.884,
+            "constant_rate": 132.807862201,
+            "error_delta": -8.328,
+            "error_rate": -25.251862201
+          },
+          {
+            "origin": "2023-03-31",
+            "available": "2023-04-28",
+            "target": "2025-03-31",
+            "observed": "2025-05-02",
+            "previous": 67.14,
+            "current": 83.009,
+            "actual": 111.786,
+            "constant_delta": 114.747,
+            "constant_rate": 126.885756165,
+            "error_delta": -2.961,
+            "error_rate": -15.099756165
+          },
+          {
+            "origin": "2023-06-30",
+            "available": "2023-08-04",
+            "target": "2025-06-30",
+            "observed": "2025-08-01",
+            "previous": 72.07,
+            "current": 85.41,
+            "actual": 116.378,
+            "constant_delta": 112.09,
+            "constant_rate": 119.954659274,
+            "error_delta": 4.288,
+            "error_rate": -3.576659274
+          },
+          {
+            "origin": "2023-09-30",
+            "available": "2023-10-27",
+            "target": "2025-09-30",
+            "observed": "2025-10-31",
+            "previous": 76.498,
+            "current": 87.931,
+            "actual": 121.932,
+            "constant_delta": 110.797,
+            "constant_rate": 116.17852941,
+            "error_delta": 11.135,
+            "error_rate": 5.75347059
+          },
+          {
+            "origin": "2023-12-31",
+            "available": "2024-02-02",
+            "target": "2025-12-31",
+            "observed": "2026-02-06",
+            "previous": 80.096,
+            "current": 90.757,
+            "actual": 128.725,
+            "constant_delta": 112.079,
+            "constant_rate": 116.524900105,
+            "error_delta": 16.646,
+            "error_rate": 12.200099895
+          },
+          {
+            "origin": "2024-03-31",
+            "available": "2024-05-01",
+            "target": "2026-03-31",
+            "observed": "2026-04-30",
+            "previous": 83.009,
+            "current": 94.44,
+            "actual": 137.045,
+            "constant_delta": 117.302,
+            "constant_rate": 122.241190615,
+            "error_delta": 19.743,
+            "error_rate": 14.803809385
+          },
+          {
+            "origin": "2024-06-30",
+            "available": "2024-08-02",
+            "target": "2026-06-30",
+            "observed": "2026-07-31",
+            "previous": 85.41,
+            "current": 98.581,
+            "actual": 148.404,
+            "constant_delta": 124.923,
+            "constant_rate": 131.329476822,
+            "error_delta": 23.481,
+            "error_rate": 17.074523178
+          },
+          {
+            "origin": "2024-09-30",
+            "available": "2024-11-01",
+            "target": "2026-09-30",
+            "observed": "2026-10-30",
+            "previous": 87.931,
+            "current": 102.974,
+            "actual": 161.382,
+            "constant_delta": 133.06,
+            "constant_rate": 141.220818716,
+            "error_delta": 28.322,
+            "error_rate": 20.161181284
+          }
+        ]
+      },
+      "ebit": {
+        "n": 8,
+        "summary": {
+          "error_delta": {
+            "negative": 4,
+            "positive": 4,
+            "mean": 16.80975,
+            "mae": 40.501,
+            "min": -33.982,
+            "max": 81.607
+          },
+          "error_rate": {
+            "negative": 5,
+            "positive": 3,
+            "mean": -156.018976,
+            "mae": 201.918251,
+            "min": -511.290254455,
+            "max": 65.62455031
+          }
+        },
+        "observations": [
+          {
+            "origin": "2022-12-31",
+            "available": "2023-02-03",
+            "target": "2024-12-31",
+            "observed": "2025-02-07",
+            "previous": 24.879,
+            "current": 12.248,
+            "actual": 68.593,
+            "constant_delta": -13.014,
+            "constant_rate": 2.96844969,
+            "error_delta": 81.607,
+            "error_rate": 65.62455031
+          },
+          {
+            "origin": "2023-03-31",
+            "available": "2023-04-28",
+            "target": "2025-03-31",
+            "observed": "2025-05-02",
+            "previous": 19.683,
+            "current": 13.353,
+            "actual": 71.691,
+            "constant_delta": 0.693,
+            "constant_rate": 6.145453856,
+            "error_delta": 70.998,
+            "error_rate": 65.545546144
+          },
+          {
+            "origin": "2023-06-30",
+            "available": "2023-08-04",
+            "target": "2025-06-30",
+            "observed": "2025-08-01",
+            "previous": 15.298,
+            "current": 17.717,
+            "actual": 76.19,
+            "constant_delta": 22.555,
+            "constant_rate": 23.762998596,
+            "error_delta": 53.635,
+            "error_rate": 52.427001404
+          },
+          {
+            "origin": "2023-09-30",
+            "available": "2023-10-27",
+            "target": "2025-09-30",
+            "observed": "2025-10-31",
+            "previous": 12.971,
+            "current": 26.38,
+            "actual": 76.201,
+            "constant_delta": 53.198,
+            "constant_rate": 109.113240777,
+            "error_delta": 23.003,
+            "error_rate": -32.912240777
+          },
+          {
+            "origin": "2023-12-31",
+            "available": "2024-02-02",
+            "target": "2025-12-31",
+            "observed": "2026-02-06",
+            "previous": 12.248,
+            "current": 36.852,
+            "actual": 79.975,
+            "constant_delta": 86.06,
+            "constant_rate": 333.620579266,
+            "error_delta": -6.085,
+            "error_rate": -253.645579266
+          },
+          {
+            "origin": "2024-03-31",
+            "available": "2024-05-01",
+            "target": "2026-03-31",
+            "observed": "2026-04-30",
+            "previous": 13.353,
+            "current": 47.385,
+            "actual": 85.422,
+            "constant_delta": 115.449,
+            "constant_rate": 596.712254455,
+            "error_delta": -30.027,
+            "error_rate": -511.290254455
+          },
+          {
+            "origin": "2024-06-30",
+            "available": "2024-08-02",
+            "target": "2026-06-30",
+            "observed": "2026-07-31",
+            "previous": 17.717,
+            "current": 54.376,
+            "actual": 93.712,
+            "constant_delta": 127.694,
+            "constant_rate": 512.202153873,
+            "error_delta": -33.982,
+            "error_rate": -418.490153873
+          },
+          {
+            "origin": "2024-09-30",
+            "available": "2024-11-01",
+            "target": "2026-09-30",
+            "observed": "2026-10-30",
+            "previous": 26.38,
+            "current": 60.599,
+            "actual": 104.366,
+            "constant_delta": 129.037,
+            "constant_rate": 319.776680679,
+            "error_delta": -24.671,
+            "error_rate": -215.410680679
+          }
+        ]
+      }
+    },
+    "3": {
+      "sales": {
+        "n": 4,
+        "summary": {
+          "error_delta": {
+            "negative": 0,
+            "positive": 4,
+            "mean": 79.002,
+            "mae": 79.002,
+            "min": 70.458,
+            "max": 87.916
+          },
+          "error_rate": {
+            "negative": 0,
+            "positive": 4,
+            "mean": 47.323139,
+            "mae": 47.323139,
+            "min": 43.955135241,
+            "max": 53.545541623
+          }
+        },
+        "observations": [
+          {
+            "origin": "2022-12-31",
+            "available": "2023-02-03",
+            "target": "2025-12-31",
+            "observed": "2026-02-06",
+            "previous": 469.822,
+            "current": 513.983,
+            "actual": 716.924,
+            "constant_delta": 646.466,
+            "constant_rate": 672.968864759,
+            "error_delta": 70.458,
+            "error_rate": 43.955135241
+          },
+          {
+            "origin": "2023-03-31",
+            "available": "2023-04-28",
+            "target": "2026-03-31",
+            "observed": "2026-04-30",
+            "previous": 477.748,
+            "current": 524.897,
+            "actual": 742.776,
+            "constant_delta": 666.344,
+            "constant_rate": 696.145034136,
+            "error_delta": 76.432,
+            "error_rate": 46.630965864
+          },
+          {
+            "origin": "2023-06-30",
+            "available": "2023-08-04",
+            "target": "2026-06-30",
+            "observed": "2026-07-31",
+            "previous": 485.902,
+            "current": 538.046,
+            "actual": 775.68,
+            "constant_delta": 694.478,
+            "constant_rate": 730.519088098,
+            "error_delta": 81.202,
+            "error_rate": 45.160911902
+          },
+          {
+            "origin": "2023-09-30",
+            "available": "2023-10-27",
+            "target": "2026-09-30",
+            "observed": "2026-10-30",
+            "previous": 502.191,
+            "current": 554.028,
+            "actual": 797.455,
+            "constant_delta": 709.539,
+            "constant_rate": 743.909458377,
+            "error_delta": 87.916,
+            "error_rate": 53.545541623
+          }
+        ]
+      },
+      "aws": {
+        "n": 4,
+        "summary": {
+          "error_delta": {
+            "negative": 1,
+            "positive": 3,
+            "mean": 15.8755,
+            "mae": 18.402,
+            "min": -5.053,
+            "max": 39.152
+          },
+          "error_rate": {
+            "negative": 2,
+            "positive": 2,
+            "mean": -7.008377,
+            "mae": 24.051385,
+            "min": -42.288448617,
+            "max": 27.840021523
+          }
+        },
+        "observations": [
+          {
+            "origin": "2022-12-31",
+            "available": "2023-02-03",
+            "target": "2025-12-31",
+            "observed": "2026-02-06",
+            "previous": 62.202,
+            "current": 80.096,
+            "actual": 128.725,
+            "constant_delta": 133.778,
+            "constant_rate": 171.013448617,
+            "error_delta": -5.053,
+            "error_rate": -42.288448617
+          },
+          {
+            "origin": "2023-03-31",
+            "available": "2023-04-28",
+            "target": "2026-03-31",
+            "observed": "2026-04-30",
+            "previous": 67.14,
+            "current": 83.009,
+            "actual": 137.045,
+            "constant_delta": 130.616,
+            "constant_rate": 156.876075863,
+            "error_delta": 6.429,
+            "error_rate": -19.831075863
+          },
+          {
+            "origin": "2023-06-30",
+            "available": "2023-08-04",
+            "target": "2026-06-30",
+            "observed": "2026-07-31",
+            "previous": 72.07,
+            "current": 85.41,
+            "actual": 148.404,
+            "constant_delta": 125.43,
+            "constant_rate": 142.158005392,
+            "error_delta": 22.974,
+            "error_rate": 6.245994608
+          },
+          {
+            "origin": "2023-09-30",
+            "available": "2023-10-27",
+            "target": "2026-09-30",
+            "observed": "2026-10-30",
+            "previous": 76.498,
+            "current": 87.931,
+            "actual": 161.382,
+            "constant_delta": 122.23,
+            "constant_rate": 133.541978477,
+            "error_delta": 39.152,
+            "error_rate": 27.840021523
+          }
+        ]
+      },
+      "ebit": {
+        "n": 4,
+        "summary": {
+          "error_delta": {
+            "negative": 0,
+            "positive": 4,
+            "mean": 75.794,
+            "mae": 75.794,
+            "min": 37.759,
+            "max": 105.62
+          },
+          "error_rate": {
+            "negative": 1,
+            "positive": 3,
+            "mean": 27.103256,
+            "mae": 85.875745,
+            "min": -117.544977696,
+            "max": 81.252907619
+          }
+        },
+        "observations": [
+          {
+            "origin": "2022-12-31",
+            "available": "2023-02-03",
+            "target": "2025-12-31",
+            "observed": "2026-02-06",
+            "previous": 24.879,
+            "current": 12.248,
+            "actual": 79.975,
+            "constant_delta": -25.645,
+            "constant_rate": 1.461375932,
+            "error_delta": 105.62,
+            "error_rate": 78.513624068
+          },
+          {
+            "origin": "2023-03-31",
+            "available": "2023-04-28",
+            "target": "2026-03-31",
+            "observed": "2026-04-30",
+            "previous": 19.683,
+            "current": 13.353,
+            "actual": 85.422,
+            "constant_delta": -5.637,
+            "constant_rate": 4.169092381,
+            "error_delta": 91.059,
+            "error_rate": 81.252907619
+          },
+          {
+            "origin": "2023-06-30",
+            "available": "2023-08-04",
+            "target": "2026-06-30",
+            "observed": "2026-07-31",
+            "previous": 15.298,
+            "current": 17.717,
+            "actual": 93.712,
+            "constant_delta": 24.974,
+            "constant_rate": 27.520528574,
+            "error_delta": 68.738,
+            "error_rate": 66.191471426
+          },
+          {
+            "origin": "2023-09-30",
+            "available": "2023-10-27",
+            "target": "2026-09-30",
+            "observed": "2026-10-30",
+            "previous": 12.971,
+            "current": 26.38,
+            "actual": 104.366,
+            "constant_delta": 66.607,
+            "constant_rate": 221.910977696,
+            "error_delta": 37.759,
+            "error_rate": -117.544977696
+          }
+        ]
+      }
+    },
+    "5": {
+      "sales": {
+        "n": 0,
+        "summary": {},
+        "observations": []
+      },
+      "aws": {
+        "n": 0,
+        "summary": {},
+        "observations": []
+      },
+      "ebit": {
+        "n": 0,
+        "summary": {},
+        "observations": []
+      }
+    }
+  },
+  "commonOneYear": {
+    "sales": {
+      "n": 8,
+      "summary": {
+        "error_delta": {
+          "negative": 2,
+          "positive": 6,
+          "mean": 15.52025,
+          "mae": 17.23375,
+          "min": -6.27,
+          "max": 39.938
+        },
+        "error_rate": {
+          "negative": 4,
+          "positive": 4,
+          "mean": 8.048411,
+          "mae": 15.769658,
+          "min": -14.529335925,
+          "max": 32.794573325
+        }
+      },
+      "observations": [
+        {
+          "origin": "2023-12-31",
+          "available": "2024-02-02",
+          "target": "2024-12-31",
+          "observed": "2025-02-07",
+          "previous": 513.983,
+          "current": 574.785,
+          "actual": 637.959,
+          "constant_delta": 635.587,
+          "constant_rate": 642.779617662,
+          "error_delta": 2.372,
+          "error_rate": -4.820617662
+        },
+        {
+          "origin": "2024-03-31",
+          "available": "2024-05-01",
+          "target": "2025-03-31",
+          "observed": "2025-05-02",
+          "previous": 524.897,
+          "current": 590.74,
+          "actual": 650.313,
+          "constant_delta": 656.583,
+          "constant_rate": 664.842335925,
+          "error_delta": -6.27,
+          "error_rate": -14.529335925
+        },
+        {
+          "origin": "2024-06-30",
+          "available": "2024-08-02",
+          "target": "2025-06-30",
+          "observed": "2025-08-01",
+          "previous": 538.046,
+          "current": 604.334,
+          "actual": 670.038,
+          "constant_delta": 670.622,
+          "constant_rate": 678.788771882,
+          "error_delta": -0.584,
+          "error_rate": -8.750771882
+        },
+        {
+          "origin": "2024-09-30",
+          "available": "2024-11-01",
+          "target": "2025-09-30",
+          "observed": "2025-10-31",
+          "previous": 554.028,
+          "current": 620.128,
+          "actual": 691.33,
+          "constant_delta": 686.228,
+          "constant_rate": 694.114262066,
+          "error_delta": 5.102,
+          "error_rate": -2.784262066
+        },
+        {
+          "origin": "2024-12-31",
+          "available": "2025-02-07",
+          "target": "2025-12-31",
+          "observed": "2026-02-06",
+          "previous": 574.785,
+          "current": 637.959,
+          "actual": 716.924,
+          "constant_delta": 701.133,
+          "constant_rate": 708.076386268,
+          "error_delta": 15.791,
+          "error_rate": 8.847613732
+        },
+        {
+          "origin": "2025-03-31",
+          "available": "2025-05-02",
+          "target": "2026-03-31",
+          "observed": "2026-04-30",
+          "previous": 590.74,
+          "current": 650.313,
+          "actual": 742.776,
+          "constant_delta": 709.886,
+          "constant_rate": 715.893621507,
+          "error_delta": 32.89,
+          "error_rate": 26.882378493
+        },
+        {
+          "origin": "2025-06-30",
+          "available": "2025-08-01",
+          "target": "2026-06-30",
+          "observed": "2026-07-31",
+          "previous": 604.334,
+          "current": 670.038,
+          "actual": 775.68,
+          "constant_delta": 735.742,
+          "constant_rate": 742.885426675,
+          "error_delta": 39.938,
+          "error_rate": 32.794573325
+        },
+        {
+          "origin": "2025-09-30",
+          "available": "2025-10-31",
+          "target": "2026-09-30",
+          "observed": "2026-10-30",
+          "previous": 620.128,
+          "current": 691.33,
+          "actual": 797.455,
+          "constant_delta": 762.532,
+          "constant_rate": 770.707287689,
+          "error_delta": 34.923,
+          "error_rate": 26.747712311
+        }
+      ]
+    },
+    "aws": {
+      "n": 8,
+      "summary": {
+        "error_delta": {
+          "negative": 0,
+          "positive": 8,
+          "mean": 8.44975,
+          "mae": 8.44975,
+          "min": 3.915,
+          "max": 20.492
+        },
+        "error_rate": {
+          "negative": 0,
+          "positive": 8,
+          "mean": 5.875202,
+          "mae": 5.875202,
+          "min": 1.260527441,
+          "max": 17.001742615
+        }
+      },
+      "observations": [
+        {
+          "origin": "2023-12-31",
+          "available": "2024-02-02",
+          "target": "2024-12-31",
+          "observed": "2025-02-07",
+          "previous": 80.096,
+          "current": 90.757,
+          "actual": 107.556,
+          "constant_delta": 101.418,
+          "constant_rate": 102.837008702,
+          "error_delta": 6.138,
+          "error_rate": 4.718991298
+        },
+        {
+          "origin": "2024-03-31",
+          "available": "2024-05-01",
+          "target": "2025-03-31",
+          "observed": "2025-05-02",
+          "previous": 83.009,
+          "current": 94.44,
+          "actual": 111.786,
+          "constant_delta": 105.871,
+          "constant_rate": 107.445139684,
+          "error_delta": 5.915,
+          "error_rate": 4.340860316
+        },
+        {
+          "origin": "2024-06-30",
+          "available": "2024-08-02",
+          "target": "2025-06-30",
+          "observed": "2025-08-01",
+          "previous": 85.41,
+          "current": 98.581,
+          "actual": 116.378,
+          "constant_delta": 111.752,
+          "constant_rate": 113.783088175,
+          "error_delta": 4.626,
+          "error_rate": 2.594911825
+        },
+        {
+          "origin": "2024-09-30",
+          "available": "2024-11-01",
+          "target": "2025-09-30",
+          "observed": "2025-10-31",
+          "previous": 87.931,
+          "current": 102.974,
+          "actual": 121.932,
+          "constant_delta": 118.017,
+          "constant_rate": 120.590516155,
+          "error_delta": 3.915,
+          "error_rate": 1.341483845
+        },
+        {
+          "origin": "2024-12-31",
+          "available": "2025-02-07",
+          "target": "2025-12-31",
+          "observed": "2026-02-06",
+          "previous": 90.757,
+          "current": 107.556,
+          "actual": 128.725,
+          "constant_delta": 124.355,
+          "constant_rate": 127.464472559,
+          "error_delta": 4.37,
+          "error_rate": 1.260527441
+        },
+        {
+          "origin": "2025-03-31",
+          "available": "2025-05-02",
+          "target": "2026-03-31",
+          "observed": "2026-04-30",
+          "previous": 94.44,
+          "current": 111.786,
+          "actual": 137.045,
+          "constant_delta": 129.132,
+          "constant_rate": 132.31797751,
+          "error_delta": 7.913,
+          "error_rate": 4.72702249
+        },
+        {
+          "origin": "2025-06-30",
+          "available": "2025-08-01",
+          "target": "2026-06-30",
+          "observed": "2026-07-31",
+          "previous": 98.581,
+          "current": 116.378,
+          "actual": 148.404,
+          "constant_delta": 134.175,
+          "constant_rate": 137.387923474,
+          "error_delta": 14.229,
+          "error_rate": 11.016076526
+        },
+        {
+          "origin": "2025-09-30",
+          "available": "2025-10-31",
+          "target": "2026-09-30",
+          "observed": "2026-10-30",
+          "previous": 102.974,
+          "current": 121.932,
+          "actual": 161.382,
+          "constant_delta": 140.89,
+          "constant_rate": 144.380257385,
+          "error_delta": 20.492,
+          "error_rate": 17.001742615
+        }
+      ]
+    },
+    "ads": {
+      "n": 8,
+      "summary": {
+        "error_delta": {
+          "negative": 2,
+          "positive": 6,
+          "mean": 1.938125,
+          "mae": 2.149875,
+          "min": -0.76,
+          "max": 4.913
+        },
+        "error_rate": {
+          "negative": 4,
+          "positive": 4,
+          "mean": -0.188406,
+          "mae": 1.998747,
+          "min": -3.224313835,
+          "max": 2.993149194
+        }
+      },
+      "observations": [
+        {
+          "origin": "2023-12-31",
+          "available": "2024-02-02",
+          "target": "2024-12-31",
+          "observed": "2025-02-07",
+          "previous": 37.739,
+          "current": 46.906,
+          "actual": 56.214,
+          "constant_delta": 56.073,
+          "constant_rate": 58.299712128,
+          "error_delta": 0.141,
+          "error_rate": -2.085712128
+        },
+        {
+          "origin": "2024-03-31",
+          "available": "2024-05-01",
+          "target": "2025-03-31",
+          "observed": "2025-05-02",
+          "previous": 39.371,
+          "current": 49.221,
+          "actual": 58.311,
+          "constant_delta": 59.071,
+          "constant_rate": 61.535313835,
+          "error_delta": -0.76,
+          "error_rate": -3.224313835
+        },
+        {
+          "origin": "2024-06-30",
+          "available": "2024-08-02",
+          "target": "2025-06-30",
+          "observed": "2025-08-01",
+          "previous": 41.297,
+          "current": 51.309,
+          "actual": 61.234,
+          "constant_delta": 61.321,
+          "constant_rate": 63.748298448,
+          "error_delta": -0.087,
+          "error_rate": -2.514298448
+        },
+        {
+          "origin": "2024-09-30",
+          "available": "2024-11-01",
+          "target": "2025-09-30",
+          "observed": "2025-10-31",
+          "previous": 43.809,
+          "current": 53.58,
+          "actual": 64.606,
+          "constant_delta": 63.351,
+          "constant_rate": 65.530288297,
+          "error_delta": 1.255,
+          "error_rate": -0.924288297
+        },
+        {
+          "origin": "2024-12-31",
+          "available": "2025-02-07",
+          "target": "2025-12-31",
+          "observed": "2026-02-06",
+          "previous": 46.906,
+          "current": 56.214,
+          "actual": 68.635,
+          "constant_delta": 65.522,
+          "constant_rate": 67.369074234,
+          "error_delta": 3.113,
+          "error_rate": 1.265925766
+        },
+        {
+          "origin": "2025-03-31",
+          "available": "2025-05-02",
+          "target": "2026-03-31",
+          "observed": "2026-04-30",
+          "previous": 49.221,
+          "current": 58.311,
+          "actual": 71.957,
+          "constant_delta": 67.401,
+          "constant_rate": 69.079716402,
+          "error_delta": 4.556,
+          "error_rate": 2.877283598
+        },
+        {
+          "origin": "2025-06-30",
+          "available": "2025-08-01",
+          "target": "2026-06-30",
+          "observed": "2026-07-31",
+          "previous": 51.309,
+          "current": 61.234,
+          "actual": 76.072,
+          "constant_delta": 71.159,
+          "constant_rate": 73.078850806,
+          "error_delta": 4.913,
+          "error_rate": 2.993149194
+        },
+        {
+          "origin": "2025-09-30",
+          "available": "2025-10-31",
+          "target": "2026-09-30",
+          "observed": "2026-10-30",
+          "previous": 53.58,
+          "current": 64.606,
+          "actual": 78.006,
+          "constant_delta": 75.632,
+          "constant_rate": 77.90099358,
+          "error_delta": 2.374,
+          "error_rate": 0.10500642
+        }
+      ]
+    },
+    "rest": {
+      "n": 8,
+      "summary": {
+        "error_delta": {
+          "negative": 4,
+          "positive": 4,
+          "mean": 5.132375,
+          "mae": 10.263125,
+          "min": -11.425,
+          "max": 20.796
+        },
+        "error_rate": {
+          "negative": 4,
+          "positive": 4,
+          "mean": 1.361942,
+          "mae": 10.923904,
+          "min": -16.358386277,
+          "max": 17.964922284
+        }
+      },
+      "observations": [
+        {
+          "origin": "2023-12-31",
+          "available": "2024-02-02",
+          "target": "2024-12-31",
+          "observed": "2025-02-07",
+          "previous": 396.148,
+          "current": 437.122,
+          "actual": 474.189,
+          "constant_delta": 478.096,
+          "constant_rate": 482.333983471,
+          "error_delta": -3.907,
+          "error_rate": -8.144983471
+        },
+        {
+          "origin": "2024-03-31",
+          "available": "2024-05-01",
+          "target": "2025-03-31",
+          "observed": "2025-05-02",
+          "previous": 402.517,
+          "current": 447.079,
+          "actual": 480.216,
+          "constant_delta": 491.641,
+          "constant_rate": 496.574386277,
+          "error_delta": -11.425,
+          "error_rate": -16.358386277
+        },
+        {
+          "origin": "2024-06-30",
+          "available": "2024-08-02",
+          "target": "2025-06-30",
+          "observed": "2025-08-01",
+          "previous": 411.339,
+          "current": 454.444,
+          "actual": 492.426,
+          "constant_delta": 497.549,
+          "constant_rate": 502.066055336,
+          "error_delta": -5.123,
+          "error_rate": -9.640055336
+        },
+        {
+          "origin": "2024-09-30",
+          "available": "2024-11-01",
+          "target": "2025-09-30",
+          "observed": "2025-10-31",
+          "previous": 422.288,
+          "current": 463.574,
+          "actual": 504.792,
+          "constant_delta": 504.86,
+          "constant_rate": 508.896424895,
+          "error_delta": -0.068,
+          "error_rate": -4.104424895
+        },
+        {
+          "origin": "2024-12-31",
+          "available": "2025-02-07",
+          "target": "2025-12-31",
+          "observed": "2026-02-06",
+          "previous": 437.122,
+          "current": 474.189,
+          "actual": 519.564,
+          "constant_delta": 511.256,
+          "constant_rate": 514.399201415,
+          "error_delta": 8.308,
+          "error_rate": 5.164798585
+        },
+        {
+          "origin": "2025-03-31",
+          "available": "2025-05-02",
+          "target": "2026-03-31",
+          "observed": "2026-04-30",
+          "previous": 447.079,
+          "current": 480.216,
+          "actual": 533.774,
+          "constant_delta": 513.353,
+          "constant_rate": 515.809077716,
+          "error_delta": 20.421,
+          "error_rate": 17.964922284
+        },
+        {
+          "origin": "2025-06-30",
+          "available": "2025-08-01",
+          "target": "2026-06-30",
+          "observed": "2026-07-31",
+          "previous": 454.444,
+          "current": 492.426,
+          "actual": 551.204,
+          "constant_delta": 530.408,
+          "constant_rate": 533.582499661,
+          "error_delta": 20.796,
+          "error_rate": 17.621500339
+        },
+        {
+          "origin": "2025-09-30",
+          "available": "2025-10-31",
+          "target": "2026-09-30",
+          "observed": "2026-10-30",
+          "previous": 463.574,
+          "current": 504.792,
+          "actual": 558.067,
+          "constant_delta": 546.01,
+          "constant_rate": 549.674837812,
+          "error_delta": 12.057,
+          "error_rate": 8.392162188
+        }
+      ]
+    },
+    "ebit": {
+      "n": 8,
+      "summary": {
+        "error_delta": {
+          "negative": 6,
+          "positive": 2,
+          "mean": -7.33925,
+          "mae": 12.26425,
+          "min": -20.359,
+          "max": 12.563
+        },
+        "error_rate": {
+          "negative": 7,
+          "positive": 1,
+          "mean": -45.961125,
+          "mae": 48.09764,
+          "min": -96.46134217,
+          "max": 8.546062361
+        }
+      },
+      "observations": [
+        {
+          "origin": "2023-12-31",
+          "available": "2024-02-02",
+          "target": "2024-12-31",
+          "observed": "2025-02-07",
+          "previous": 12.248,
+          "current": 36.852,
+          "actual": 68.593,
+          "constant_delta": 61.456,
+          "constant_rate": 110.880952319,
+          "error_delta": 7.137,
+          "error_rate": -42.287952319
+        },
+        {
+          "origin": "2024-03-31",
+          "available": "2024-05-01",
+          "target": "2025-03-31",
+          "observed": "2025-05-02",
+          "previous": 13.353,
+          "current": 47.385,
+          "actual": 71.691,
+          "constant_delta": 81.417,
+          "constant_rate": 168.15234217,
+          "error_delta": -9.726,
+          "error_rate": -96.46134217
+        },
+        {
+          "origin": "2024-06-30",
+          "available": "2024-08-02",
+          "target": "2025-06-30",
+          "observed": "2025-08-01",
+          "previous": 17.717,
+          "current": 54.376,
+          "actual": 76.19,
+          "constant_delta": 91.035,
+          "constant_rate": 166.887699723,
+          "error_delta": -14.845,
+          "error_rate": -90.697699723
+        },
+        {
+          "origin": "2024-09-30",
+          "available": "2024-11-01",
+          "target": "2025-09-30",
+          "observed": "2025-10-31",
+          "previous": 26.38,
+          "current": 60.599,
+          "actual": 76.201,
+          "constant_delta": 94.818,
+          "constant_rate": 139.20541323,
+          "error_delta": -18.617,
+          "error_rate": -63.00441323
+        },
+        {
+          "origin": "2024-12-31",
+          "available": "2025-02-07",
+          "target": "2025-12-31",
+          "observed": "2026-02-06",
+          "previous": 36.852,
+          "current": 68.593,
+          "actual": 79.975,
+          "constant_delta": 100.334,
+          "constant_rate": 127.672844052,
+          "error_delta": -20.359,
+          "error_rate": -47.697844052
+        },
+        {
+          "origin": "2025-03-31",
+          "available": "2025-05-02",
+          "target": "2026-03-31",
+          "observed": "2026-04-30",
+          "previous": 47.385,
+          "current": 71.691,
+          "actual": 85.422,
+          "constant_delta": 95.997,
+          "constant_rate": 108.464693067,
+          "error_delta": -10.575,
+          "error_rate": -23.042693067
+        },
+        {
+          "origin": "2025-06-30",
+          "available": "2025-08-01",
+          "target": "2026-06-30",
+          "observed": "2026-07-31",
+          "previous": 54.376,
+          "current": 76.19,
+          "actual": 93.712,
+          "constant_delta": 98.004,
+          "constant_rate": 106.755114389,
+          "error_delta": -4.292,
+          "error_rate": -13.043114389
+        },
+        {
+          "origin": "2025-09-30",
+          "available": "2025-10-31",
+          "target": "2026-09-30",
+          "observed": "2026-10-30",
+          "previous": 60.599,
+          "current": 76.201,
+          "actual": 104.366,
+          "constant_delta": 91.803,
+          "constant_rate": 95.819937639,
+          "error_delta": 12.563,
+          "error_rate": 8.546062361
+        }
+      ]
+    }
+  }
+}
