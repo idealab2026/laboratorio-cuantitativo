@@ -133,6 +133,21 @@ class PipelineHealthTests(unittest.TestCase):
         self.assertIn("vars.MIDAS_YAHOO_RIGHTS_CONFIRMED == 'true'", debate)
         self.assertIn("if: steps.source.outcome == 'success'\n        run: python multi_agent/run.py --daily", debate)
 
+    def test_debate_release_validates_without_advancing_a_paper_session(self):
+        path = Path(__file__).resolve().parents[2] / ".github/workflows/multi_agent_paper.yml"
+        workflow = path.read_text()
+        triggers, jobs = workflow.split("\njobs:", 1)
+        self.assertIn("multi_agent/run.py", triggers.split("  push:", 1)[1].split("  schedule:", 1)[0])
+        validation, writer = jobs.split("\n  paper:", 1)
+        self.assertIn("python multi_agent/run.py --check", validation)
+        self.assertNotIn("--daily", validation)
+        guard = writer.split("    concurrency:", 1)[0]
+        self.assertNotIn("'push'", guard)
+        for event in ("workflow_run", "schedule", "workflow_dispatch"):
+            self.assertIn(f"github.event_name == '{event}'", guard)
+        self.assertIn("needs: validate", guard)
+        self.assertIn("python market_data/health.py --eligible", writer)
+
     def test_contract_ci_covers_all_coordinated_workflow_changes(self):
         root = Path(__file__).resolve().parents[2]
         ci = (root / ".github/workflows/market_data_contract_ci.yml").read_text()
