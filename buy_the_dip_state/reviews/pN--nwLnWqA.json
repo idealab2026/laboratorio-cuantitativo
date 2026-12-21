@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "status": "machine_first_pass",
+  "reviewed_at_utc": "2026-12-21T22:27:47.469794+00:00",
+  "source_identity": "Buy The Dip YouTube channel",
+  "transport": {
+    "kind": "official_podcast_mirror",
+    "provider": "iVoox",
+    "guid": "https://www.ivoox.com/139555993",
+    "published_date": "2025-02-10",
+    "youtube_video_id": "pN--nwLnWqA",
+    "match_score": 1.0,
+    "audio_bytes_processed_transiently": 6755936
+  },
+  "models": {
+    "asr": {
+      "language": "es",
+      "language_probability": 1.0,
+      "duration_seconds": 844.4343125,
+      "word_count": 2439,
+      "segment_count": 148,
+      "model": "small"
+    },
+    "semantic": {
+      "repo": "Qwen/Qwen3-4B-GGUF",
+      "file": "Qwen3-4B-Q4_K_M.gguf"
+    }
+  },
+  "metadata": {
+    "video_id": "pN--nwLnWqA",
+    "youtube_url": "https://www.youtube.com/watch?v=pN--nwLnWqA",
+    "title": "El ORO en máximos y la INFLACIÓN sube ¿Qué está PASANDO?",
+    "category": "macro_market",
+    "guest_likely": false,
+    "podcast_guid": "https://www.ivoox.com/139555993",
+    "published_date": "2025-02-10",
+    "source": "official_podcast_mirror",
+    "match_score": 1.0
+  },
+  "analysis": {
+    "episode_summary": "El episodio analiza la inflación, la expectativa de tipos de interés y la situación económica en EE. UU., destacando la volatilidad del mercado y los riesgos en sectores como la generación eléctrica y la artificial. Se menciona la posibilidad de correcciones en precios debido a factores como la inflación persistente y la demanda energética, así como la valoración actual del oro y las oportunidades en mineras de oro con riesgos elevados. También se señalan la volatilidad en criptomonedas y sanciones geopolíticas que impactan el petróleo.",
+    "process": {
+      "idea_generation": [],
+      "quality": [],
+      "balance_sheet": [],
+      "valuation": [],
+      "cycle_macro": [],
+      "entry": [],
+      "sizing": [],
+      "add_hold": [],
+      "exit": [],
+      "risk": [],
+      "technical": [],
+      "management": [],
+      "mistakes": []
+    },
+    "candidate_rules": [
+      {
+        "rule": "paráfrasis compacta",
+        "scope": "hosts",
+        "confidence": 0.0,
+        "evidence_timestamps": [],
+        "automation_proxy": "variable/cálculo posible o null",
+        "cross_video_confirmation_required": true
+      }
+    ],
+    "contradictions_or_uncertainties": [],
+    "named_examples": [],
+    "automation_readiness": "low"
+  },
+  "chunk_evidence": [
+    {
+      "evidence": [
+        {
+          "stage": "valuation",
+          "paraphrase": "El canal analiza la inflación y la expectativa de tipos de interés, destacando que la inflación sigue subiendo y las expectativas de bajada de tipos se han modificado.",
+          "timestamp": "00:00:33",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Se menciona la complejidad de la situación económica, incluyendo inflación persistente, déficit fiscal, y problemas de deuda en Estados Unidos, lo que genera inestabilidad en el mercado.",
+          "timestamp": "00:00:48",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "Se analiza la expansión industrial en Estados Unidos y los datos del PMI, que indican una mejora en la actividad manufacturera, aunque coexiste con una inflación en aumento.",
+          "timestamp": "00:00:57",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "El canal sugiere que las mineras están en un setup interesante, con el oro en máximos históricos, lo que podría influir en la estrategia de inversión.",
+          "timestamp": "00:00:43",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "technical",
+          "paraphrase": "Se menciona la volatilidad en el mercado, especialmente en Estranado Ampours, que se ha mantenido plano con fluctuaciones menores, reflejando una posible corrección técnica.",
+          "timestamp": "00:01:26",
+          "scope": "hosts",
+          "confidence": 0.5,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Se analiza la posibilidad de inversiones en sectores como la generación eléctrica y la artificial, con necesidades de inversión significativas y riesgos asociados a la demanda energética y los tipos de interés.",
+          "timestamp": "00:08:54",
+          "scope": "hosts",
+          "confidence": 0.4,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El informe semanal aborda la evolución de la inflación, la expectativa de tipos de interés, la situación económica en Estados Unidos, y los riesgos asociados a la inversión en sectores como la generación eléctrica y la artificial. Se destacan la volatilidad en el mercado, la complejidad de la situación macroeconómica, y la posibilidad de correcciones en precios debido a factores como la inflación persistente y la demanda energética. El canal sugiere que las mineras y sectores específicos podrían ser interesantes para inversiones, aunque con riesgos elevados.",
+      "chunk": 1
+    },
+    {
+      "evidence": [
+        {
+          "stage": "valuation",
+          "paraphrase": "El oro alcanzó máximos históricos, superando los 2.900 dólares por onza, con una fuerte subida en la semana pasada.",
+          "timestamp": "00:10:26",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Se sugiere una oportunidad de inversión en mineras de oro debido a su valoración favorable y la posibilidad de recuperación de precios.",
+          "timestamp": "00:12:32",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Invertir en mineras de oro implica riesgos debido a la complejidad del negocio y la volatilidad del mercado de criptomonedas.",
+          "timestamp": "00:12:38",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis destaca la valoración actual del oro, sugiere oportunidades de inversión en mineras de oro con riesgos, y menciona la volatilidad del mercado de criptomonedas y las sanciones geopolíticas que afectan a precios del petróleo.",
+      "chunk": 2
+    }
+  ],
+  "copyright_note": "No audio or verbatim transcript is persisted; only derived paraphrases."
+}
