@@ -1,6 +1,6 @@
 {
   "benchmark_first_close": 762.6300048828125,
-  "benchmark_last_close": 727.3900146484375,
+  "benchmark_last_close": 731.47998046875,
   "cash": 5189.528506153641,
   "config_hash": "bc315edf86812951eee7cd9d925332c32a5b8b7160111d4d72cb24fdcf8f7e6d",
   "currency": "USD",
@@ -408,6 +408,13 @@
       "cash": 5189.528506153641,
       "date": "2026-12-18",
       "nav": 98343.80756464481,
+      "positions": 12
+    },
+    {
+      "benchmark_close": 731.47998046875,
+      "cash": 5189.528506153641,
+      "date": "2026-12-21",
+      "nav": 97998.67256175278,
       "positions": 12
     }
   ],
@@ -946,7 +953,7 @@
       "source_commit": "185eae9c64f3ef473472b5aa7efaaf28d5cf7e04"
     }
   },
-  "last_session": "2026-12-18",
+  "last_session": "2026-12-21",
   "last_signal_session": "2026-11-30",
   "market_hashes": {
     "2026-09-30": "51f8326ab8e0311408d2f438d440aecbd2c4ecb6558ac86c45d43fd83cccbd65",
@@ -1005,9 +1012,10 @@
     "2026-12-15": "1feebc156263349454355453d10cb05fe426b8459698e6c3a8953748dd4be99e",
     "2026-12-16": "cdcf0ec1347efd633027ad141b00df68e4e6d688a07ee5a3984320d9ec3ac6bc",
     "2026-12-17": "ebf658d666f83b7979557d4382bedf569e0606bd29d8444e32878ad2f2b705b4",
-    "2026-12-18": "fca140f846f3f735bf168d9ee15e5e42d8dd4a38344faa0b423582a429a699d4"
+    "2026-12-18": "fca140f846f3f735bf168d9ee15e5e42d8dd4a38344faa0b423582a429a699d4",
+    "2026-12-21": "44042afa5331169a2ec62677e09646fcd680b3b57c79facb56f89a5197c112c5"
   },
-  "nav": 98343.80756464481,
+  "nav": 97998.67256175278,
   "pending": null,
   "positions": {
     "ADI": {

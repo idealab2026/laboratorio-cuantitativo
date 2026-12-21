@@ -1,6 +1,6 @@
 # MIDAS: todas las ideas en paralelo
 
-Actualizado: 2026-12-21T22:56:07.539948+00:00. El tablero distingue resultados observados de ideas aún no ejecutadas.
+Actualizado: 2026-12-21T22:56:11.224435+00:00. El tablero distingue resultados observados de ideas aún no ejecutadas.
 
 La comparación principal sigue **rentabilidad acumulada + riesgo realizado**. Las campañas diarias, TFM, Weekly ML, TFG corregido, Capital Cycle, Buy The Dip y el diario genético antiguo **no forman una clasificación común** si sus fechas, divisas o reglas difieren.
 
@@ -43,7 +43,7 @@ La comparación principal sigue **rentabilidad acumulada + riesgo realizado**. L
 | ML semanal · ensemble consenso | MIDAS nuevo 2026 · consenso de expertos semanales | demo_con_diario | 9 posiciones abiertas · Inactividad sin operaciones: 2026-11-03, 2026-11-04, 2026-12-07 · Reanudación desde apertura: 2026-11-05 | 2026-10-09 | 2026-12-21 | -0.56 % | -15.99 % | 33.03 % | -19.24 % | -2.49 |
 | ML semanal · ensemble consenso · liquidación diferida | MIDAS nuevo 2026 · consenso de expertos semanales · libro semanal independiente | weekly_settled_demo | Archivo · liquidación diferida retirada | 2026-10-02 | 2026-12-04 | — | -20.91 % | — | -22.04 % | — |
 | TFG corregido 2026 · técnico + AHP + MAD | TFG 2021 · arquitectura portada y corregida para paper 2026 | demo_con_diario | Sin compras · esperando señal | 2026-10-02 | 2026-12-18 | 0.00 % | -4.41 % | 8.61 % | -4.74 % | -2.68 |
-| Capital Cycle Inflection · underinvestment + calidad + giro | MIDAS 2026 · estrategia cíclica derivada del marco Capital Cycle | demo_con_diario | 12 posiciones abiertas | 2026-09-30 | 2026-12-18 | 1.49 % | -1.66 % | 22.35 % | -13.07 % | -0.23 |
+| Capital Cycle Inflection · underinvestment + calidad + giro | MIDAS 2026 · estrategia cíclica derivada del marco Capital Cycle | demo_con_diario | 12 posiciones abiertas | 2026-09-30 | 2026-12-21 | -0.35 % | -2.00 % | 22.16 % | -13.07 % | -0.29 |
 | Buy The Dip corpus v0 · deep value + special situations | MIDAS 2026 · Buy The Dip corpus v0 · deep value + special situations | demo_con_diario | 10 posiciones abiertas | 2026-10-01 | 2026-12-21 | 0.38 % | -2.79 % | 24.67 % | -15.12 % | -0.40 |
 | TimesFM 2.5 · zero-shot semanal · EUR | MIDAS 2026 · TimesFM 2.5 5 sesiones · S&P 500 503 símbolos · EUR | demo_con_diario | Sin compras · en efectivo | 2026-10-16 | 2026-12-18 | 0.00 % | 0.45 % | 16.03 % | -5.29 % | 0.24 |
 | Referencia SPY · EUR · inicio TimesFM | Referencia SPY buy & hold convertida a EUR · mismas fechas | demo_con_diario | 1 posición abierta | 2026-10-16 | 2026-12-18 | 1.38 % | -0.42 % | 21.03 % | -7.55 % | -0.01 |
