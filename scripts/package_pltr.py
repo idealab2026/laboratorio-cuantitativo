@@ -121,7 +121,7 @@ def install(target, snapshot):
     standalone = 'ticker==="MSFT"||ticker==="META"'
     check(data.count(standalone) == 1, "archivo documental ambiguo")
     data = data.replace(standalone, standalone+'||ticker==="PLTR"')
-    marker = "(isAmazonEdition(v)?'<small class=\"thesis-quote-date\">Rentas condicionadas</small>'"
+    marker = "(isAmazonEdition(v)?'<small class=\"thesis-quote-date\">"
     check(data.count(marker) == 1, "indicador del ensayo")
     data = data.replace(marker, "(isPltrEdition(v)?'<small class=\"thesis-quote-date\">Ensayo condicionado</small>':"+marker[1:])
     catalog.write_text(data, encoding="utf-8")
