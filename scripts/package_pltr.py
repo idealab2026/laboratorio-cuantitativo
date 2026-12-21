@@ -9,10 +9,10 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-EDITION = ROOT / "research/pltr/2026-12-15"
+EDITION = ROOT / "research/pltr/2026-12-21"
 ARTICLES = ("index.html", "calculos.html", "calculos.json")
 FILES = (*ARTICLES, "entrega.json")
-VERSION = "PLTR · 2026-12-15.2"
+VERSION = "PLTR · 2026-12-21 · 9.4.6"
 
 
 def check(ok, label):
@@ -61,18 +61,22 @@ def verify():
           snapshot["report"]["version"] == VERSION and 'id="e9.10.1"' in article, "identidad")
     check(selected["referencePrice"] == 175.89 and selected["referenceDate"] == "2026-12-14" and
           selected["targetDate"] == "2031-12-31", "corte")
-    years = dossier["modelo"]["días"] / 365.25
+    years = dossier["motor"]["días"] / 365.25
     for name, prefix in [("Bear","bear"), ("Base","base"), ("Bull","bull"), ("Extraordinario","extraordinary")]:
-        result = dossier["modelo"]["casos"][name]
+        result = dossier["motor"]["casos"][name]
         price = selected[prefix+"Target"]
         rate = 100*((price/selected["referencePrice"])**(1/years)-1)
         check(result["price"] == price and math.isclose(rate, selected[prefix+"Cagr"], abs_tol=1e-8), name)
-        check(math.isclose(price * result["shares"], result["sel"]["ev"] + result["net"]), name+" · puente")
+        control = dossier["modelo"]["casos"][name]
+        check(result["control"]["price"] == control["price"] and
+              math.isclose(result["market"]["ev"], result["mebit"] * result["path"][-1]["ebit"]),
+              name+" · separación de mercado y flujos")
+        check(math.isclose(price * result["shares"], result["market"]["ev"] + result["net"]), name+" · puente")
     check(math.isclose(selected["priceFor15"],selected["baseTarget"]/1.15**years),"entrada")
     links = snapshot["downloads"]
-    check(set(links) == {"pdf","sheets"} and links["sheets"]["gid"] == 226671723, "entregas")
+    check(set(links) == {"pdf","sheets"} and links["sheets"]["gid"] == 946100, "entregas")
     check("https://drive.google.com/file/d/"+links["pdf"]["id"]+"/view" in article and
-          "https://docs.google.com/spreadsheets/d/"+links["sheets"]["id"]+"/edit#gid=226671723" in article, "destinos")
+          "https://docs.google.com/spreadsheets/d/"+links["sheets"]["id"]+"/edit#gid=946100" in article, "destinos")
     return snapshot
 
 
@@ -89,8 +93,8 @@ def install(target, snapshot):
         matches = [i for i,rec in enumerate(payload[key]) if rec["ticker"] == "PLTR"]
         check(len(matches) == 1, "identidad en catálogo")
         before = [rec for rec in payload[key] if rec["ticker"] != "PLTR"]
-        payload[key][matches[0]] = snapshot[slot]
-        payload["published_as_of"] = max(payload["published_as_of"], "2026-12-15")
+        payload[key][matches[0]] = dict(snapshot[slot],publication_gate="approved") if slot == "report" else snapshot[slot]
+        payload["published_as_of"] = max(payload["published_as_of"], "2026-12-21")
         write(path,payload)
         check(before == [rec for rec in read(path)[key] if rec["ticker"] != "PLTR"], "otros emisores")
     # Keep the older frozen review on its historical inputs. Replace just this issuer in the live download map.
@@ -99,24 +103,51 @@ def install(target, snapshot):
     revised, count = re.subn(r'^ "PLTR":\{"xlsx":.*?\},$', ' "PLTR":'+json.dumps(snapshot["downloads"],separators=(",",":"))+',',src,flags=re.M)
     check(count == 1, "destino histórico ambiguo")
     module.write_text(revised, encoding="utf-8")
-    for parent, child in [("src/site.mjs",module),("index.html",target/"src/site.mjs")]:
+    route = target / "src/site.mjs"
+    original = route.read_text(encoding="utf-8")
+    previous = 'PLTR · 2026-12-15.2'
+    check(original.count(previous) == 1, "ruta de lectura")
+    route.write_text(original.replace(previous, VERSION), encoding="utf-8")
+    catalog = target / "src/public-theses.mjs"
+    data = catalog.read_text(encoding="utf-8")
+    archived = read(EDITION.parent / "2026-12-15/entrega.json")["downloads"]
+    before = json.dumps(archived["sheets"], separators=(",",":"))
+    after = json.dumps(snapshot["downloads"]["sheets"], separators=(",",":"))
+    for prior, current in [(before, after), (archived["pdf"]["id"], snapshot["downloads"]["pdf"]["id"])]:
+        check(data.count(prior) == 1, "destino de ficha ambiguo")
+        data = data.replace(prior, current)
+    standalone = 'ticker==="MSFT"||ticker==="META"'
+    check(data.count(standalone) == 1, "archivo documental ambiguo")
+    data = data.replace(standalone, standalone+'||ticker==="PLTR"')
+    catalog.write_text(data, encoding="utf-8")
+    for parent, child in [("src/site.mjs",module),("src/site.mjs",catalog),("index.html",route)]:
         file = target / parent
         updated, count = re.subn(re.escape(child.name)+r"\?v=[a-f0-9]{12}",child.name+"?v="+sha(child)[:12],file.read_text())
         check(count == 1, "índice de dependencias")
         file.write_text(updated,encoding="utf-8")
     subprocess.run(["node","--input-type=module","-e", r"""
 import fs from 'node:fs';
-import {verifyPublicTheses,publicThesisTableRows} from './src/public-theses.mjs';
+import {verifyPublicTheses,publicThesisTableRows,publicThesisCsv,verifyOfficialThesisDocuments} from './src/public-theses.mjs';
 import {verifyFullReports,renderThesisDownloads} from './src/thesis-report.mjs';
 const catalog=JSON.parse(fs.readFileSync('data/public-theses.json')), reports=JSON.parse(fs.readFileSync('data/thesis-reports.json'));
 verifyPublicTheses(catalog);
 const records=new Map(catalog.records.map(r=>[r.ticker,r]));
 const full=verifyFullReports(reports,new Set(records.keys()),records.get('HIMS')?.reviewedHimsEdition);
-const html=publicThesisTableRows([{issuer:records.get('PLTR')}],records,new Map(),null,new Map(),new Map(),{standaloneArchives:true});
+const docs=verifyOfficialThesisDocuments(catalog.official_documents,new Set(records.keys()),catalog.official_document_types);
+const pltr=records.get('PLTR');
+const html=publicThesisTableRows([{issuer:pltr}],records,new Map(),null,new Map(),docs,{standaloneArchives:true});
+const row=publicThesisCsv([{issuer:pltr}],records,new Map())[1];
+for(const [i,field] of [[6,"referencePrice"],[7,"bullCagr"],[8,"bearCagr"],[9,"baseCagr"],[10,"priceFor15"],[11,"baseTarget"],[21,"extraordinaryCagr"],[22,"extraordinaryTarget"]]){
+  if (row[i]!==pltr[field]) throw Error('PLTR · CSV '+field);
+}
+if (!html.includes('PLTR/index.html#report-documents') || html.includes('thesis-document-list')) throw Error('PLTR · archivo incorrecto');
 const links=renderThesisDownloads('PLTR');
-if(full.get('PLTR').version!=='PLTR · 2026-12-15.2' || !links.includes('spreadsheets/d/') || links.includes('Excel') ||
-   !['PLTR/index.html#e9.10.1','101,47','50,13','321,78','12,72','10,33','28,50','2,06'].every(v=>html.includes(v))) throw Error('PLTR · promoción no conciliada');
-"""],cwd=target,check=True)
+const expected=JSON.parse(process.argv[1]);
+if (!Object.values(expected).every(file=>html.includes(file.id) && links.includes(file.id)) ||
+    !html.includes('#gid='+expected.sheets.gid)) throw Error('PLTR · vínculos de descarga antiguos');
+if(full.get('PLTR').version!=='PLTR · 2026-12-21 · 9.4.6' || !links.includes('spreadsheets/d/') || links.includes('Excel') ||
+   !['PLTR/index.html#e9.10.1','189,79','93,76','517,98','23,87','1,52','17,79','13,46'].every(v=>html.includes(v))) throw Error('PLTR · promoción no conciliada');
+""",json.dumps(snapshot["downloads"])],cwd=target,check=True)
     print("PLTR · 389 posiciones · cuatro escenarios · lectura y ficha conciliadas")
 
 

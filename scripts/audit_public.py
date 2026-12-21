@@ -209,6 +209,9 @@ REPOSITORY.add("scripts/package_pltr.py")
 REPOSITORY.update("research/pltr/2026-12-15/" + name for name in (
     "index.html", "calculos.html", "calculos.json", "entrega.json", "validacion.json"
 ))
+REPOSITORY.update("research/pltr/2026-12-21/" + name for name in (
+    "index.html", "calculos.html", "calculos.json", "entrega.json", "validacion.json"
+))
 REPOSITORY.add("scripts/package_rklb.py")
 REPOSITORY.update("research/rklb-20261215/" + name for name in (
     "destinos.json",
