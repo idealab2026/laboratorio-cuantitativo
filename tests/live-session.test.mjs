@@ -448,3 +448,44 @@ test("Only matching dated evidence explains an inactive TFG or genetic lane",()=
  assert.match(conflict,/Libro no vigente/);
  assert.doesNotMatch(conflict,/Sin selección/);
 });
+
+test("Debate Alpha reconciles dated executions once across the live clock and the public close",async()=>{
+ const {debateHistoryTrack}=await import("../src/live-session.mjs");
+ const now=Date.parse(date+"T14:37:00Z"), session=sessionToday(plan,now);
+ const stamp=date+"T14:34:00Z", lock="a".repeat(64), source="b".repeat(40);
+ const action={ticker:"AAA",price:123.75,quantity:8,fee:.99,side:"buy",
+               quote_at_utc:date+"T14:33:00Z",observed_at_utc:stamp};
+ const opening={date,recorded_at_utc:stamp,lock_sha256:lock,source_commit:source,actions:[action]};
+ const clock={schema:"midas.operational_clock.v1",session:date,checked_at_utc:stamp,slots:{},
+              lock_sha256:lock,source_commit:source,debate:{status:"already_settled",opening}};
+ const paper={fills:1,openings:[opening],last_session:date};
+ const live=(clock,debate)=>buildIndividualTimelineRows(session,[],{clock,debate},now).find(r=>r.id==="IL-R002");
+ assert.equal(live(clock,null).fills.length,1);
+ assert.equal(live(clock,paper).fills.length,1);
+ assert.equal(live({...clock,debate:{status:"already_settled"}},paper).fills.length,1);
+ assert.equal(live({...clock,debate:{status:"already_settled"}},null).fills.length,0);
+ assert.equal(live({...clock,lock_sha256:"d".repeat(64)},paper).fills.length,0);
+ assert.equal(debateHistoryTrack(paper,clock,now).coverage.executions,1);
+ for(const edit of [{price:-1},{quantity:0},{fee:-1},{quote_at_utc:date+"T14:30:00Z"},{observed_at_utc:date+"T14:35:00Z"}]){
+  const altered={...opening,actions:[{...action,...edit}]};
+  assert.equal(debateHistoryTrack({...paper,openings:[altered]},null,now),null);
+ }
+ const conflict={...opening,actions:[{...action,price:124}]};
+ assert.equal(debateHistoryTrack({...paper,openings:[conflict]},clock,now),null);
+});
+
+test("Weekly missing prices show a named incident without adding or inferring trades",()=>{
+ const now=Date.parse(date+"T14:48:00Z"),session=sessionToday(plan,now);
+ const stamp=date+"T14:34:00Z",orders=[{ticker:"EPAM",action:"buy"}];
+ const lane={planned:1,orders,status:"native_forward_settled",fills_count:0,fills:[],
+             opening_quote_isolation:{checked_at_utc:stamp,scope:"paper_forward_open_only",unfilled_tickers:["EPAM","OTHER"]}};
+ const clock={schema:"midas.operational_clock.v1",session:date,checked_at_utc:stamp,slots:{"IL-026":lane}};
+ const inspect=()=>buildIndividualTimelineRows(session,[],{clock},now).find(r=>r.id==="IL-026");
+ assert.deepEqual(inspect().incidents.map(i=>i.ticker),["EPAM"]);
+ assert.equal(inspect().fills.length,0);
+ lane.native_marker={retry_tickers:["EPAM"]};
+ assert.equal(inspect().incidents[0].retry,true);
+ lane.fills_count=1;
+ lane.fills=[{side:"buy",ticker:"EPAM",observed_at_utc:stamp,quantity:1,price:100,fee:.1}];
+ assert.equal(inspect().incidents.length,0);
+});

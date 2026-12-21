@@ -13,7 +13,7 @@ import sys
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from operational_clock import _quote_valid, digest, timestamp, verify_lock, tradable_quotes
+from operational_clock import WEEKLY_OPEN_LAG as MAX_OPEN_LAG, _quote_valid, digest, timestamp, verify_lock, tradable_quotes
 from native_forward_settlement import _source_at
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,7 +33,6 @@ SLOTS = {
     "IL-026": "arima_return",
     "IL-027": "ensemble_consensus",
 }
-MAX_OPEN_LAG = timedelta(minutes=30)
 
 
 def read(path):
@@ -246,6 +245,30 @@ def _weekly_exit(book, slot, lock, now, market, quotes, policy):
     return last_marker, operations
 
 
+def _partial_proof(book, marker):
+    # Seal the state after each partial batch, before the next observation.
+    # Older, already-finalized receipts are deliberately not eligible.
+    return digest({"state": {k: v for k, v in book.items() if k != "forward_executions"},
+                   "receipt": {k: v for k, v in marker.items() if k != "partial_sha256"}})
+
+
+def _retry_quotes(marker, original, book, lock, lane, now, market, quotes):
+    outstanding = set(marker.get("retry_tickers", ()))
+    if not outstanding or not market["open"] <= now <= market["open"] + MAX_OPEN_LAG:
+        return {}
+    if (marker.get("mode") != "forward_observed_paper" or marker["session"] != market["session"]
+            or marker["source_commit"] != lock["source_commit"] or not lane["execution_ready"]
+            or marker["signal_date"] != market["previous"] or book["pending"]
+            or marker.get("partial_sha256") != _partial_proof(book, marker)
+            or not outstanding.isdisjoint(book["positions"])
+            or not outstanding.issubset({o["ticker"] for o in original["pending"]})
+            or not outstanding.issubset({o["ticker"] for o in lane["orders"] if o["action"] == "buy"})):
+        raise ValueError("Invalid partial weekly opening receipt")
+    last = datetime.fromisoformat(marker["recorded_at_utc"].replace("Z", "+00:00"))
+    return {t: q for t, q in quotes.items() if t in outstanding and _quote_valid(q, now, market)
+            and datetime.fromisoformat(q["observed_at_utc"].replace("Z", "+00:00")) > last}
+
+
 def settle_weekly(lock, now, market, quotes, *, reader=read, frozen=_source_at):
     """Compute fresh next-open buys and evidence, without mutating the filesystem."""
     verify_lock(lock, market, now)
@@ -312,47 +335,52 @@ def settle_weekly(lock, now, market, quotes, *, reader=read, frozen=_source_at):
         if previous_marker:
             if previous_marker.get("lock_sha256") != lock["lock_sha256"]:
                 raise ValueError(f"{slot}: conflicting marker for prior opening")
-            observations[slot] = {"status": "already_settled", "fills": previous_marker["fills_count"],
-                                  "marker": previous_marker}
-            continue
-        if not lane["orders"]:
-            observations[slot] = {"status": "no_orders", "fills": 0}
-            continue
-        if not lane["execution_ready"] or lane["source_session"] != market["previous"]:
-            observations[slot] = {"status": "not_ready", "fills": 0}
-            continue
-        if (not _unchanged(original, book) or
-                book["equity"][-1]["date"] != market["previous"] or
-                signal != market["previous"] or
-                book.get("paused_missing_quotes")):
-            observations[slot] = {"status": "source_changed_or_stale", "fills": 0}
-            continue
-        pending = book.get("pending")
-        if not isinstance(pending, list) or not pending:
-            observations[slot] = {"status": "no_pending", "fills": 0}
-            continue
-        expected = {o.get("ticker") for o in pending}
-        planned = {o["ticker"] for o in lane["orders"]}
-        if (len(expected) != len(pending) or
-                expected != planned or
-                any(o.get("signal_date") != market["previous"] for o in pending) or
-                any(o["action"] != "buy" or o["signal_session"] != signal
-                    or o["target_session"] != market["session"] or
-                    o["limit_price"] is not None for o in lane["orders"])):
-            observations[slot] = {"status": "frozen_signal_mismatch", "fills": 0}
-            continue
-        fresh = {ticker: quotes[ticker] for ticker in expected
-                 if ticker in quotes and _quote_valid(quotes[ticker], now, market)}
-        missing = sorted(expected - fresh.keys())
-        if missing and not fresh:
-            observations[slot] = {"status": "awaiting_fresh_quotes", "fills": 0,
-                                  "missing": missing}
-            continue
-        if (now > market["open"] + MAX_OPEN_LAG or
-                any(datetime.fromisoformat(q["observed_at_utc"].replace("Z", "+00:00")) >
-                    market["open"] + MAX_OPEN_LAG for q in fresh.values())):
-            observations[slot] = {"status": "opening_window_missed", "fills": 0}
-            continue
+            fresh = _retry_quotes(previous_marker, original, book, lock, lane, now, market, quotes)
+            if not fresh:
+                observations[slot] = {"status": "already_settled", "fills": previous_marker["fills_count"],
+                                      "marker": previous_marker}
+                continue
+            missing = sorted(set(previous_marker["retry_tickers"]) - fresh.keys())
+            book["pending"] = [order for order in original["pending"] if order["ticker"] in fresh]
+        else:
+            if not lane["orders"]:
+                observations[slot] = {"status": "no_orders", "fills": 0}
+                continue
+            if not lane["execution_ready"] or lane["source_session"] != market["previous"]:
+                observations[slot] = {"status": "not_ready", "fills": 0}
+                continue
+            if (not _unchanged(original, book) or
+                    book["equity"][-1]["date"] != market["previous"] or
+                    signal != market["previous"] or
+                    book.get("paused_missing_quotes")):
+                observations[slot] = {"status": "source_changed_or_stale", "fills": 0}
+                continue
+            pending = book.get("pending")
+            if not isinstance(pending, list) or not pending:
+                observations[slot] = {"status": "no_pending", "fills": 0}
+                continue
+            expected = {o.get("ticker") for o in pending}
+            planned = {o["ticker"] for o in lane["orders"]}
+            if (len(expected) != len(pending) or
+                    expected != planned or
+                    any(o.get("signal_date") != market["previous"] for o in pending) or
+                    any(o["action"] != "buy" or o["signal_session"] != signal
+                        or o["target_session"] != market["session"] or
+                        o["limit_price"] is not None for o in lane["orders"])):
+                observations[slot] = {"status": "frozen_signal_mismatch", "fills": 0}
+                continue
+            fresh = {ticker: quotes[ticker] for ticker in expected
+                     if ticker in quotes and _quote_valid(quotes[ticker], now, market)}
+            missing = sorted(expected - fresh.keys())
+            if missing and not fresh:
+                observations[slot] = {"status": "awaiting_fresh_quotes", "fills": 0,
+                                      "missing": missing}
+                continue
+            if (now > market["open"] + MAX_OPEN_LAG or
+                    any(datetime.fromisoformat(q["observed_at_utc"].replace("Z", "+00:00")) >
+                        market["open"] + MAX_OPEN_LAG for q in fresh.values())):
+                observations[slot] = {"status": "opening_window_missed", "fills": 0}
+                continue
         if not math.isfinite(book["cash"]) or book["cash"] < 0:
             raise ValueError(f"{slot}: invalid available cash")
         prices = {ticker: {"open": row["price"]} for ticker, row in fresh.items()}
@@ -367,7 +395,12 @@ def settle_weekly(lock, now, market, quotes, *, reader=read, frozen=_source_at):
         fills = fill_pending_at_observed_open(
             name, book, market["session"], prices, config["paper_policy"],
             execution="forward_observed_paper", quote_metadata=meta,
-            allow_missing_observed=bool(missing))
+            allow_missing_observed=bool(missing), opening_basis=original)
+        if previous_marker:
+            # Keep each original fill, timestamp and fee exactly once. Only
+            # this key belongs to the opening, not other sessions or exits.
+            fills = [e for e in book["events"] if e.get("type") == "buy"
+                     and e.get("idempotency_key", "").startswith(key + ":")]
         marker = {
             "session": market["session"], "signal_date": signal,
             "mode": "forward_observed_paper", "lock_sha256": lock["lock_sha256"],
@@ -375,6 +408,13 @@ def settle_weekly(lock, now, market, quotes, *, reader=read, frozen=_source_at):
             "quotes_sha256": digest(fresh), "fills_count": len(fills),
             "fill_tickers": sorted(e["ticker"] for e in fills),
         }
+        if missing or previous_marker:
+            marker["attempts"] = [*(previous_marker or {}).get("attempts", []), {
+                "recorded_at_utc": timestamp(now), "quotes_sha256": digest(fresh),
+                "observed_tickers": sorted(fresh), "missing_tickers": missing}]
+            if missing:
+                marker["retry_tickers"] = missing
+                marker["partial_sha256"] = _partial_proof(book, marker)
         book.setdefault("forward_executions", {})[key] = marker
         observations[slot] = {
             "status": "settled_native_paper", "fills": len(fills),

@@ -183,8 +183,20 @@ const tab=publicThesisTableRows([{issuer:r}],map,new Map(),null,new Map(),docs,{
 const links=renderThesisDownloads("AMZN");
 for(const ref of Object.values(THESIS_DOWNLOADS.AMZN))assert(tab.includes(ref.id)&&links.includes(ref.id));
 for(const v of ["AMZN/index.html#sub-9-10-1","AMZN/index.html#report-documents","AMZN/index.html#sub-10-4","15× flujo operativo ajustado","578,42","264,38","16,82","16,95","286,18","785,11"])assert(tab.includes(v),v);
-const data=publicThesisCsv([{issuer:r}],map,new Map())[1];
-for(const [i,field] of [[6,"referencePrice"],[7,"bullCagr"],[8,"bearCagr"],[9,"baseCagr"],[10,"priceFor15"],[11,"baseTarget"],[21,"extraordinaryCagr"],[22,"extraordinaryTarget"]])assert.equal(data[i],r[field],field);
+const [csvHeaders,csvRow]=publicThesisCsv([{issuer:r}],map,new Map());
+for(const [column,field] of [
+  ["precio_referencia_estudio","referencePrice"],
+  ["bear_2031_cagr","bearCagr"],
+  ["central_2031_cagr","baseCagr"],
+  ["bull_2031_cagr","bullCagr"],
+  ["cagr_exito_extraordinario","extraordinaryCagr"],
+  ["precio_15pct","priceFor15"],
+  ["objetivo_central_2031","baseTarget"],
+  ["objetivo_exito_extraordinario","extraordinaryTarget"]
+]){
+  assert(csvHeaders.includes(column),column);
+  assert.equal(csvRow[csvHeaders.indexOf(column)],r[field],field);
+}
 """], cwd=target,check=True)
     print("AMZN · modelo, sensibilidad, escenarios, ficha, CSV y dos enlaces privados verificados.")
 

@@ -289,9 +289,20 @@ const tab=publicThesisTableRows([{issuer:r}],map,new Map(),null,new Map(),docs,{
 const links=renderThesisDownloads("RKLB");
 for(const ref of Object.values(THESIS_DOWNLOADS.RKLB))assert(tab.includes(ref.id)&&links.includes(ref.id));
 for(const v of ["RKLB/index.html#sub-9-10-1","RKLB/modelo.html","26,62","13,17","31,46","14,88","12,01","Suspendida"])assert(tab.includes(v),v);
-const data=publicThesisCsv([{issuer:r}],map,new Map())[1];
-for(const [i,field] of [[6,"referencePrice"],[7,"bullCagr"],[9,"baseCagr"],[10,"priceFor15"],[11,"baseTarget"],[21,"extraordinaryCagr"],[22,"extraordinaryTarget"]])assert.equal(data[i],r[field],field);
-assert.equal(data[8],"Suspendida");
+const [csvHeaders,csvRow]=publicThesisCsv([{issuer:r}],map,new Map());
+for(const [column,field] of [
+  ["precio_referencia_estudio","referencePrice"],
+  ["central_2031_cagr","baseCagr"],
+  ["bull_2031_cagr","bullCagr"],
+  ["cagr_exito_extraordinario","extraordinaryCagr"],
+  ["precio_15pct","priceFor15"],
+  ["objetivo_central_2031","baseTarget"],
+  ["objetivo_exito_extraordinario","extraordinaryTarget"]
+]){
+  assert(csvHeaders.includes(column),column);
+  assert.equal(csvRow[csvHeaders.indexOf(column)],r[field],field);
+}
+assert.equal(csvRow[csvHeaders.indexOf("bear_2031_cagr")],"Suspendida");
 """],cwd=target,check=True)
     print("RKLB · 389 destinos, recibo de 164 páginas, 35 reproducciones, ficha, web y CSV conciliados.")
 

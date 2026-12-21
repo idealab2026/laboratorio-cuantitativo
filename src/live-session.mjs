@@ -311,7 +311,7 @@ const goodClock=(session,doc,now)=>doc?.schema==="midas.operational_clock.v1"&&
   Date.parse(doc.checked_at_utc)<=now&&doc.slots&&!Array.isArray(doc.slots);
 const validTime=(t,session,now)=>Number.isFinite(t)&&t>=session.open&&t<session.close&&t<=now;
 const fmtCount=n=>nonnegative(n)?String(n):"N/D";
-const gsSettled=l=>["settled_native_paper","already_settled"].includes(l?.status);
+const openingSettled=l=>["settled_native_paper","already_settled"].includes(l?.status);
 
 function documentedPause(id, lane, session, doc, signals) {
   if(lane?.status!=="source_stale_or_unavailable" || lane.planned!==0 ||
@@ -356,6 +356,45 @@ function portfolioActivity(lane) {
     "Sin órdenes · en efectivo":"Sin órdenes de apertura",tone:"waiting",
     sub:nonnegative(lane.holdings_count)&&lane.holdings_count>0?lane.holdings_count+" posiciones de origen":""};
   return {text:"Actividad no acreditada",tone:"unknown"};
+}
+
+// The public close and the live clock can carry the same opening. Use one
+// verified receipt per session. A workflow status or a target is never a trade.
+export function debateHistoryTrack(paper,clock,now=Date.now()){
+  const days=new Map(),openings=paper?.openings??[];
+  if(!Array.isArray(openings)||openings.length>2000||
+     (paper&&openings.reduce((n,o)=>n+(o?.actions?.length??0),0)!==(paper.fills??0)))return null;
+  const live=clock?.debate?.opening;
+  for(const entry of [...openings,...(live?[live]:[])]){
+    const recorded=Date.parse(entry?.recorded_at_utc);
+    if(!datePattern.test(entry?.date)||typeof entry.recorded_at_utc!=="string"||!Number.isFinite(recorded)||recorded>now||
+       !entry.recorded_at_utc.startsWith(entry.date+"T")||
+       !/^[a-f0-9]{64}$/.test(entry.lock_sha256)||!/^[a-f0-9]{40}$/.test(entry.source_commit)||
+       !Array.isArray(entry.actions)||!entry.actions.length||entry.actions.length>10)return null;
+    if(entry===live&&entry.date!==clock.session)return null;
+    if(clock?.session===entry.date&&(entry.lock_sha256!==clock.lock_sha256||
+       entry.source_commit!==clock.source_commit||!openingSettled(clock.debate)||
+       !(recorded<=Date.parse(clock.checked_at_utc))))return null;
+    const seen=new Set(),actions=[];
+    for(const f of entry.actions){
+      const quote=Date.parse(f?.quote_at_utc),at=Date.parse(f?.observed_at_utc);
+      if(typeof f?.quote_at_utc!=="string"||typeof f.observed_at_utc!=="string"||!["buy","sell"].includes(f.side)||!/^[A-Z0-9.-]{1,15}$/.test(f.ticker||"")||
+         seen.has(f.side+":"+f.ticker)||![f.quantity,f.price,f.fee].every(Number.isFinite)||
+         f.quantity<=0||f.price<=0||f.fee<0||!(quote<=at&&at<=recorded&&recorded-quote<=180000)||
+         !f.quote_at_utc.startsWith(entry.date+"T")||!f.observed_at_utc.startsWith(entry.date+"T"))return null;
+      seen.add(f.side+":"+f.ticker);
+      actions.push({ticker:f.ticker,side:f.side,price:f.price,quantity:f.quantity,fee:f.fee,
+        observed_at_utc:f.observed_at_utc,quote_at_utc:f.quote_at_utc,price_basis:"book_fill",
+        reason:"Ajuste semanal de Debate Alpha con cotización observada."});
+    }
+    const session={date:entry.date,actions};
+    if(days.has(entry.date)&&(entry!==live||JSON.stringify(session)!==JSON.stringify(days.get(entry.date))))return null;
+    days.set(entry.date,session);
+  }
+  if(!paper&&!days.size)return null;
+  const sessions=[...days.values()].sort((a,b)=>a.date.localeCompare(b.date));
+  return {name:"Debate Alpha",currency:"USD",sessions,
+    coverage:{executions:sessions.reduce((n,s)=>n+s.actions.length,0)}};
 }
 
 /** One row per participating portfolio. Shared workflow attempts are not
@@ -404,7 +443,7 @@ export function buildIndividualTimelineRows(session, lanes, context={}, now=Date
       else if((gsLane&&["before_open","awaiting_fresh_quotes","settled_native_paper","already_settled"].includes(gsLane.status))||
          book?.pending?.target_session===session.date)
         planned.push({time:session.open,label:"Plan de apertura GS"});
-      if(gsSettled(gsLane)){
+      if(openingSettled(gsLane)){
         activity={text:fmtCount(gsLane.fills)+" operaciones paper · rebalanceo procesado",tone:gsLane.fills>0?"success":"unknown"};
         const marker=book?.forward_executions?.[session.date];
         if(marker&&marker.lock_sha256===doc.lock_sha256&&marker.fills_count===gsLane.fills&&
@@ -423,7 +462,12 @@ export function buildIndividualTimelineRows(session, lanes, context={}, now=Date
       const report=doc?.debate;
       activity=report?{text:"Control: "+operationalLabel(report.status),tone:"unknown"}:
         {text:"Sin liquidación individual acreditada hoy",tone:"unknown"};
-      if(context.debate&&doc&&context.debate.last_session===doc.previous_session)
+      const opening=doc&&debateHistoryTrack(context.debate,doc,now)?.sessions.find(s=>s.date===session.date);
+      if(opening&&opening.actions.every(f=>validTime(Date.parse(f.observed_at_utc),session,now)&&
+          validTime(Date.parse(f.quote_at_utc),session,now)&&Date.parse(f.observed_at_utc)<=session.open+1800000)){
+        fills=opening.actions.map(f=>normalized(f,f.side,f.quantity));
+        activity={text:fills.length+" operaciones verificadas en el diario de Debate Alpha",tone:"success"};
+      }else if(context.debate&&doc&&context.debate.last_session===doc.previous_session)
         activity.sub=fmtCount(context.debate.positions)+" posiciones al cierre anterior · "+
           fmtCount(context.debate.pending_orders)+" objetivos en el diario";
     }else if(entry.group==="ML semanal · legado")
@@ -459,10 +503,22 @@ export function buildIndividualTimelineRows(session, lanes, context={}, now=Date
     // planned orders minus fills. Their date can be newer than the NAV mark.
     const incidents=Array.isArray(track?.order_incidents)?track.order_incidents.filter(o=>
       o.date===session.date&&validTime(Date.parse(o.recorded_at_utc),session,now)):[];
+    // A partially executed weekly basket has explicit, symbol-level evidence.
+    // Avoid counting the same exception again when the closing feed arrives.
+    const isolation=lane?.opening_quote_isolation;
+    if(/^IL-(019|02[0-7])$/.test(id)&&isolation?.scope==="paper_forward_open_only"&&
+       Array.isArray(isolation.unfilled_tickers)&&validTime(Date.parse(isolation.checked_at_utc),session,now)){
+      for(const ticker of isolation.unfilled_tickers){
+        if(!lane.orders?.some(o=>o.ticker===ticker&&o.action==="buy")||
+           fills.some(f=>f.ticker===ticker)||incidents.some(o=>o.ticker===ticker))continue;
+        incidents.push({ticker,side:"buy",reason:"unavailable_observed_quote",recorded_at_utc:isolation.checked_at_utc,
+          retry:lane.native_marker?.retry_tickers?.includes(ticker)&&now<=session.open+1800000});
+      }
+    }
     const confirmedCount=lane?.status==="native_forward_settled"&&nonnegative(lane.fills_count)?lane.fills_count:
-      isGS&&gsSettled(gsLane)&&nonnegative(gsLane.fills)?gsLane.fills:null;
+      isGS&&openingSettled(gsLane)&&nonnegative(gsLane.fills)?gsLane.fills:isDebate&&fills.length?fills.length:null;
     return {...entry,activity,planned,fills,related,control,mark,flow,marked:last===session.date,
-      datedJournal,confirmedCount,incidents,contingencySales,currency:isGS?context.gs?.currency:track?.currency};
+      datedJournal,confirmedCount,incidents,contingencySales,currency:isGS?context.gs?.currency:isDebate?"USD":track?.currency};
   });
 }
 
@@ -475,6 +531,7 @@ const incidentReasons={
 };
 function incidentSummary(incidents){
   const count=incidents.length;
+  if(incidents.every(o=>o.retry))return count+(count===1?" orden pendiente de precio":" órdenes pendientes de precio");
   const reasons=new Set(incidents.map(o=>o.reason));
   return count+" "+(count===1?"orden no ejecutada":"órdenes no ejecutadas")+" · "+
     (reasons.size===1?(incidentReasons[incidents[0].reason]||"Motivo registrado").toLowerCase():"varios motivos");
@@ -497,7 +554,7 @@ const workflowStates={
  success:["Completado","success"],failure:["Error","failure"],unknown:["Sin confirmar","unknown"]
 };
 function portfolioState(row,lane,gsLane){
- if(row.incidents.length)return ["Con incidencias","failure"];
+ if(row.incidents.length)return row.incidents.every(o=>o.retry)?["En espera","waiting"]:["Con incidencias","failure"];
  if(row.activity.state&&!row.fills.length&&!row.datedJournal?.length&&!row.contingencySales.length)
   return [row.activity.state,row.activity.tone];
  if(lane?.status==="source_stale_or_unavailable"||lane?.status==="opening_window_missed")return ["Error","failure"];
@@ -580,7 +637,7 @@ function gsSaleReader(book,date){
 }
 export function sessionSaleReader(row,session,context={},doc=null){
  if(gsIds.includes(row.id))return gsSaleReader(context.gs?.books?.[row.id],session.date);
- const track=context.audit?.tracks?.[row.id];
+ const track=row.id==="IL-R002"?debateHistoryTrack(context.debate,doc):context.audit?.tracks?.[row.id];
  if(!track||!Array.isArray(track.sessions)||row.currency&&track.currency&&row.currency!==track.currency)return saleMissing;
  const sessions=track.sessions.filter(s=>s.date<=session.date);
  const prior=sessions.at(-1)?.date;
@@ -664,6 +721,12 @@ function compactSessionTable(session,rows,individual,doc,context={}){
    amount:money(Number.isFinite(f.quantity)&&Number.isFinite(f.price)?f.quantity*f.price:null,currency),
    detail:cell("Sesión prevista "+f.contingency.scheduled_session+" · Cierre RAW "+money(f.contingency.raw_close,currency,4)+" · incluido en NAV paper; no es un fill contemporáneo")}));
   for(const o of row.incidents){
+   if(o.reason==="unavailable_observed_quote"){
+    events.push(record("incident",{at:time(Date.parse(o.recorded_at_utc)),type:o.retry?"Compra pendiente":"Orden no ejecutada · "+side(o.side),ticker:o.ticker,
+     state:o.retry?["En espera","waiting"]:["Sin ejecutar","failure"],
+     detail:cell(incidentReasons[o.reason]+(o.retry?". Se volverá a consultar durante la apertura.":"."))}));
+    continue;
+   }
    const deficit=o.reason==="insufficient_cash"&&Number.isFinite(o.required_cash)&&Number.isFinite(o.available_cash)?Math.max(0,o.required_cash-o.available_cash):null;
    events.push(record("incident",{at:time(Date.parse(o.recorded_at_utc)),type:"Orden rechazada · "+side(o.side),ticker:o.ticker,
     state:["Error","failure"],detail:cell((incidentReasons[o.reason]||"Motivo no disponible")+" · Requerido: "+money(o.required_cash,currency)+" · Disponible: "+money(o.available_cash,currency)+

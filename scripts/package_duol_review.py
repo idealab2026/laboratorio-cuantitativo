@@ -130,8 +130,9 @@ assert.equal(item.publication_gate,"pending");
 assert.equal(item.epigraphs.length,187);
 const html=publicThesisTableRows([{issuer:r}],map,new Map(),null);
 assert(html.includes("./revision/DUOL/index.html") && html.includes("Leer tesis provisional"));
-const csv=publicThesisCsv([{issuer:r}],map,new Map())[1];
-for(const k of [6,7,8,9,10,11,21,22])assert.equal(csv[k],"N/D");
+const [csvHeaders,csvRow]=publicThesisCsv([{issuer:r}],map,new Map());
+for(const key of ["precio_referencia_estudio", "bear_2031_cagr", "central_2031_cagr", "bull_2031_cagr", "cagr_exito_extraordinario", "precio_15pct", "objetivo_central_2031", "objetivo_exito_extraordinario"])
+  assert.equal(csvRow[csvHeaders.indexOf(key)],"N/D",key);
 """], cwd=dist, check=True)
     render_checks(dist, SYMBOL, provisional=True)
     print("DUOL · lectura provisional 9.4.6 · 0/5 · 389 posiciones · sin valoración oficial", WEB_SHA)

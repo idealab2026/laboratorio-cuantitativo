@@ -150,8 +150,20 @@ const links=renderThesisDownloads("ADBE");
 for(const ref of Object.values(THESIS_DOWNLOADS.ADBE))assert(tab.includes(ref.id)&&links.includes(ref.id));
 assert(!links.includes("Excel")&&!tab.includes("En revisión"));
 for(const v of ["ADBE/index.html#e9.10.1","ADBE/index.html#e10.4","402,36","201,29","14,58","14,45","664,02","26,77","20,61","-1,55","Esperar","Sin fecha confirmada"])assert(tab.includes(v),v);
-const data=publicThesisCsv([{issuer:r}],map,new Map())[1];
-for(const [i,field] of [[6,"referencePrice"],[7,"bullCagr"],[8,"bearCagr"],[9,"baseCagr"],[10,"priceFor15"],[11,"baseTarget"],[21,"extraordinaryCagr"],[22,"extraordinaryTarget"]])assert.equal(data[i],r[field],field);
+const [csvHeaders,csvRow]=publicThesisCsv([{issuer:r}],map,new Map());
+for(const [column,field] of [
+  ["precio_referencia_estudio","referencePrice"],
+  ["bear_2031_cagr","bearCagr"],
+  ["central_2031_cagr","baseCagr"],
+  ["bull_2031_cagr","bullCagr"],
+  ["cagr_exito_extraordinario","extraordinaryCagr"],
+  ["precio_15pct","priceFor15"],
+  ["objetivo_central_2031","baseTarget"],
+  ["objetivo_exito_extraordinario","extraordinaryTarget"]
+]){
+  assert(csvHeaders.includes(column),column);
+  assert.equal(csvRow[csvHeaders.indexOf(column)],r[field],field);
+}
 """],cwd=target,check=True)
     print("ADBE · modelo reproducido, 389 posiciones, 179 comprobaciones, ficha, CSV y dos enlaces privados.")
 

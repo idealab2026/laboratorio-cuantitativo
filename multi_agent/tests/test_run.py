@@ -107,6 +107,12 @@ class DebateTests(unittest.TestCase):
         self.assertEqual(public["last_session"], FRIDAY)
         self.assertEqual(public["positions"], 0)
         self.assertEqual(public["fills"], 1)
+        opening, = public["openings"]
+        self.assertEqual(opening["lock_sha256"], lock["lock_sha256"])
+        self.assertEqual(opening["actions"][0]["quantity"], second["holdings"]["AAA"])
+        self.assertEqual(opening["actions"][0]["side"], "buy")
+        self.assertNotIn("targets", opening)
+        self.assertNotIn("prior_close_holdings", opening)
         corrupted = copy.deepcopy(second)
         corrupted["cash"] += 10
         corrupted["state_sha256"] = sha(corrupted)

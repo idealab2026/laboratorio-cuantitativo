@@ -416,6 +416,40 @@ def verify_published():
         raise ValueError("Published Debate Alpha opening evidence differs")
 
 
+def observed_openings(state, session=None):
+    """Minimal journal projection. Never expose pending choices or infer a fill."""
+    groups = {}
+    receipts = {}
+    for event in state["events"]:
+        day, kind = event["session"], event["event"]
+        if session is not None and day != session:
+            continue
+        if kind == "OPEN_OBSERVED":
+            if day in receipts:
+                raise ValueError("Duplicate opening receipt")
+            receipts[day] = event
+        elif kind in ("BUY", "SELL"):
+            groups.setdefault(day, []).append(event)
+    openings = []
+    for day, fills in groups.items():
+        receipt = receipts.get(day)
+        if not receipt or len(fills) > 2 * MAX_POSITIONS:
+            raise ValueError("Missing or invalid opening receipt")
+        seen, actions = set(), []
+        for e in fills:
+            key = e["event"], e["ticker"]
+            if (key in seen or e["execution"] != "forward_observed_paper"
+                    or e["lock_sha256"] != receipt["lock_sha256"]
+                    or e["recorded_at_utc"] != receipt["recorded_at_utc"]):
+                raise ValueError("Conflicting opening evidence")
+            seen.add(key)
+            actions.append({"side": e["event"].lower(), "quantity": e["shares"],
+                            **{k: e[k] for k in ("ticker", "price", "fee", "quote_at_utc", "observed_at_utc")}})
+        openings.append({"date": day, "actions": actions,
+                         **{k: receipt[k] for k in ("lock_sha256", "source_commit", "recorded_at_utc")}})
+    return openings
+
+
 def public_report(state):
     """Minimal paper-only projection. This is not a trading or ranking gate."""
     validate(state)
@@ -474,6 +508,7 @@ def public_report(state):
             "ledger_sha256": state["state_sha256"], "initial_capital": CAPITAL,
             "last_session": state["last_session"], "history": history,
             "positions": last["positions"], "fills": len(fills),
+            "openings": observed_openings(state),
             "post_close_opening": bool(post_close_fills),
             "pending_targets": len(state["pending"]["targets"]) if state["pending"] else 0}
 

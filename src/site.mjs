@@ -1,20 +1,20 @@
 import {MARKET_94_OUTLINE} from "./thesis-reader.mjs?v=5acc306e6d91";
 import {renderThesisLatex} from "./thesis-latex.mjs?v=8409af78cfed";
-import {LIVE_REFRESH_MS, readLiveAttempts, readOperationalClock, buildIndividualTimelineRows, renderLiveSession, sessionToday} from "./live-session.mjs?v=b681e6f6a731";
+import {LIVE_REFRESH_MS, readLiveAttempts, readOperationalClock, debateHistoryTrack, buildIndividualTimelineRows, renderLiveSession, sessionToday} from "./live-session.mjs?v=fcf761b76bff";
 import {reviseRecord94,fitTechnicalProse,renderThesisReport,verifyFullReports,verifyProvisionalReports,THESIS_FRAMEWORK,renderThesisFramework,mountThesisMethod,renderThesisDownloads,updateValuationSearch,valuationExample,renderValuationReadout} from "./thesis-report.mjs?v=4e7293526b44";
 import {verifyFinancialSankeys} from "./financial-sankey.mjs?v=8703c77268d8";
 import {verifyOriginalPaper} from "./original-paper.mjs?v=09d1682e1f33";
 import {algorithmIntroduction,algorithmTheory,paperLeaderboard,economicRecordFor} from "./algorithm-detail.mjs?v=bd00226de8e0";
 import {glossaryGroups,searchGlossary,verifyGlossary} from "./glossary.mjs";
-import {verifyOperationsAudit,renderOperationsAudit,installAuditChartInteraction,renderGlobalOperationsTable,buildSessionActionColumns,renderSessionTickerList,renderSessionSales,gsExitHistory,gsHistoryTrack} from "./operations-audit.mjs?v=13c388b91609";
+import {verifyOperationsAudit,renderOperationsAudit,installAuditChartInteraction,renderGlobalOperationsTable,buildSessionActionColumns,renderSessionTickerList,renderSessionSales,gsExitHistory,gsHistoryTrack} from "./operations-audit.mjs?v=f034845ece85";
 import {parseLocalPaperResults,parseLocalPaperCurves,summarizePrivatePaper} from "./private-paper.mjs?v=4baff08a2202";
 import {signalResearchSummary,methodCatalog} from "./paper-methods.mjs";
 import {parseLocalCagr2031} from "./private-theses.mjs";
-import {verifyPublicTheses,verifyOfficialThesisDocuments,publicResearchRows,orderedThesisRows,publicThesisTableRows,publicThesisDetail,publicThesisCsv,verifyPublicCloseFeed} from "./public-theses.mjs?v=ac699917e64c";
+import {verifyPublicTheses,verifyOfficialThesisDocuments,publicResearchRows,orderedThesisRows,publicThesisTableRows,publicThesisDetail,publicThesisCsv,verifyPublicCloseFeed} from "./public-theses.mjs?v=7fc82ffda383";
 import {artificialCampaignComparison} from "./paper-ledger.mjs";
 import {loadRoster as loadCentralRoster} from "./central-roster.mjs?v=830c1cd10c4b";
 import {loadCandidates} from "./central-candidates.mjs?v=a71d72b02386";
-import {verifyFullRoster,filterRoster,technicalStage,technicalCoverage,verifyStrategyCandidates,filterStrategyCandidates,gsCompetitionRows,gsSuspended,debatePaperRecord,debateCompetitionRow,FULL_SORT_KEYS,sortFullCompetitionRows,COMPETITION_PHASES,strategyCompetitionPhase,partitionCompetitionRows} from "./competition-roster.mjs?v=c3929b96609e";
+import {verifyFullRoster,filterRoster,technicalStage,technicalCoverage,verifyStrategyCandidates,filterStrategyCandidates,gsCompetitionRows,gsSuspended,debatePaperRecord,debateCompetitionRow,FULL_SORT_KEYS,sortFullCompetitionRows,COMPETITION_PHASES,strategyCompetitionPhase,partitionCompetitionRows} from "./competition-roster.mjs?v=58602bd900e1";
 import {verifyPaperFeed} from "./paper-feed.mjs";
 import {verify,simulate,rank,valuation,thesisRank,formatPct,money,finite,verifyIssuerCatalog,filterIssuers,syntheticBarsFromDemo,nextOpenPaper,evaluateIssuerScreen,competitionReadModel,publicIssuerReadModel,verifyOfficialFx,summarizeFxForecastLedger,verifySecFilings,verifyOfficialYield} from "./metrics.mjs";
 const $=id=>document.getElementById(id);
@@ -211,7 +211,7 @@ function thesisSectionTabs(){
 function theses(){
  if(state.issuerMode==="demo")return syntheticTheses();
  const columns=[["company","Empresa"],["market","Mercado"],["price","Precio actual (cierre)"],["nextEarnings","Próximos resultados"],
- ["bull","Bull 5a"],["bear","Bear 5a"],["base","Central 5a"],["extraordinary","Éxito extraordinario · CAGR"],["entry","Precio 15 %"],
+ ["bear","Bear 5a"],["base","Central 5a"],["bull","Bull 5a"],["extraordinary","Éxito extraordinario · CAGR"],["entry","Precio 15 %"],
  ["target","Objetivo 5a"],["classification","Clasificación"],["comment","Comentario breve"],["earnings","Resultados (registro)"],["documents","Documentación oficial"],["report","Ficha pública"]];
  const headers=columns.map(([key,label])=>key==="documents"?'<th scope="col">Documentación oficial</th>':
   '<th scope="col" aria-sort="'+(state.issuerSort===key?(state.issuerAsc?"ascending":"descending"):"none")+'"><button class="table-sort" type="button" data-action="issuer-column" data-value="'+key+'" aria-label="Ordenar por '+esc(label)+'">'+esc(label)+' <span aria-hidden="true">'+(state.issuerSort===key?(state.issuerAsc?"↑":"↓"):"↕")+'</span></button></th>').join("");
@@ -370,6 +370,7 @@ function prospectiveForecastPanel(){
 const monitoringTabs=[["today","Sesión de hoy"],["history","Histórico"]];
 const liveJobCache=new Map();
 let liveSessionData=null, liveSessionRequest=null, liveLastRequest=0;
+const operationHistoryActive=()=>state.view==="monitoring"&&state.monitoringTab==="operations";
 const liveSessionActive=()=>state.view==="monitoring"&&state.monitoringTab==="today";
 const dailyHistoryActive=()=>state.view==="monitoring"&&state.monitoringTab==="daily";
 const currentSession=()=>sessionToday(state.executionHistory?.live_plan);
@@ -718,9 +719,10 @@ async function refreshLiveSignals(force=false){
 const TRADING_REFRESH_MS=30_000;
 let operationClock=null,operationClockChecked=0,operationClockError=false,operationClockRequest=null;
 async function refreshOperationalClock(force=false){
- if((!tradingRoomActive()&&!liveSessionActive())||document.hidden||operationClockRequest||
+ if((!tradingRoomActive()&&!liveSessionActive()&&!operationHistoryActive())||document.hidden||operationClockRequest||
     !force&&Date.now()-operationClockChecked<TRADING_REFRESH_MS)return;
  operationClockChecked=Date.now();
+ const previous=operationClock;
  try{
   operationClockRequest=readOperationalClock(fetch,operationClock);
   operationClock=await operationClockRequest;operationClockError=false;
@@ -728,6 +730,14 @@ async function refreshOperationalClock(force=false){
  finally{
   operationClockRequest=null;
   if(tradingRoomActive()&&(tradingDesk.phase==="fills"||terminalState.mode==="terminal"))paintTradingRoom();
+  else if(operationHistoryActive()&&state.data){
+   if(previous?.session!==operationClock?.session||
+      JSON.stringify(previous?.debate)!==JSON.stringify(operationClock?.debate)||
+      JSON.stringify(previous?.gs_lanes)!==JSON.stringify(operationClock?.gs_lanes)){
+    render();
+    if(previous)void loadGSQuantPaper();
+   }
+  }
   else paintOperationalClock();
   if(liveSessionActive())paintLiveSession();
  }
@@ -2510,10 +2520,18 @@ function monitoring(){
   const tracks={...audit.tracks};
   if(!state.gsQuantPaper||state.gsQuantError)gsNotice="El registro de GS Quant está pendiente de verificación.";
   else for(const [id,book] of Object.entries(state.gsQuantPaper.books)){
-   const track=gsHistoryTrack(book,audit.asof);
+   const through=[audit.asof,book.last_session,operationClock?.session].filter(Boolean).sort().at(-1);
+   const track=gsHistoryTrack(book,through,operationClock,id);
    if(track)tracks[id]=track;
-   else gsNotice+=" "+id+" sin conciliar. Sus operaciones quedan fuera de la tabla.";
+   else{
+    const closed=gsHistoryTrack(book,book.last_session);
+    if(closed)tracks[id]=closed;
+    gsNotice+=" "+id+(closed?" pendiente de conciliación desde el último cierre.":" sin conciliar. Sus operaciones quedan fuera de la tabla.");
+   }
   }
+  const debate=debateHistoryTrack(state.debatePaper,operationClock);
+  if(debate)tracks["IL-R002"]=debate;
+  else gsNotice+=" Debate Alpha pendiente de conciliación.";
   audit={...audit,tracks};
  }
  const optionsById=new Map((roster?.entries||[]).map(x=>[x.slot,{id:x.slot,name:originalStrategyName(x)}]));
@@ -3788,6 +3806,7 @@ function render(){
  });
  chart();
  if(liveSessionActive()){void refreshLiveSession();void refreshLiveSignals();}
+ if(operationHistoryActive())void refreshOperationalClock();
  if(tradingRoomActive()){paintTradingRoom();void refreshLiveSignals();}
 }
 function resolveMidasView(){
@@ -4193,7 +4212,7 @@ async function loadDebatePaper(){
   state.debatePaper=debatePaperRecord(await response.json());
  }catch(_error){state.debatePaper=null;}
  if(liveSessionActive())paintLiveSession();
- else if(state.data&&((state.view==="algorithm"&&state.algorithmId==="IL-R002")||["full","competition"].includes(state.view)))render();
+ else if(state.data&&((state.view==="algorithm"&&state.algorithmId==="IL-R002")||operationHistoryActive()||["full","competition"].includes(state.view)))render();
 }
 /* The public snapshot is refreshed in-browser; it never queries a market vendor.
    An authorised EOD publisher must update the canonical JSON independently. */
