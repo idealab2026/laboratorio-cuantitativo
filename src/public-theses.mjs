@@ -365,9 +365,9 @@ function isAmazonEdition(v){
  return v.ticker==="AMZN" && v.record?.referenceDate==="2026-12-18" && v.record?.targetDate==="2031-12-31";
 }
 function amazonDownloads(){
- return nativeValuationLink({id:"1_BwBIZ3HvhBOazcS1uYQG82M_Mg7EII3VLt4IbagwS0",gid:226671723,mime:"application/vnd.google-apps.spreadsheet"})+
-  '<br><a data-private-file="pdf" href="https://drive.google.com/file/d/13GzRr1FoRPoTUYwNtTs8WA3Z139ORAIP/view" target="_blank" rel="noopener noreferrer">PDF privado ↗</a>'+
-  '<br><a href="./reports/AMZN/index.html#sub-10-4" target="_blank" rel="noopener noreferrer">Modelo y cálculos ↗</a><br>';
+ return nativeValuationLink({id:"13D_5ha_m33qwWKlQXUGRUxWKDiZI5l119Z2P-gadOfg",gid:226671723,mime:"application/vnd.google-apps.spreadsheet"})+
+  '<br><a data-private-file="pdf" href="https://drive.google.com/file/d/1GmhHf8hL-lTAOmDCisU-E-rc3xxRnZnF/view" target="_blank" rel="noopener noreferrer">PDF privado ↗</a>'+
+  '<br><a href="./reports/AMZN/index.html#report-documents" target="_blank" rel="noopener noreferrer">Documentación oficial ↗</a><br><a href="./reports/AMZN/index.html#sub-10-4" target="_blank" rel="noopener noreferrer">Modelo y cálculos ↗</a><br>';
 }
 function isMetaEdition(v){
  return v.ticker==="META" && v.record?.referenceDate==="2026-12-14" && v.record?.targetDate==="2031-12-31";

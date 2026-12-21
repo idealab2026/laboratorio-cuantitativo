@@ -15,9 +15,9 @@ from audit_thesis_standard import Audit
 from g05_editorial import ROOT, sha, read, check_evidence
 from thesis_contract import require
 
-EDITION = ROOT / "research/amzn/2026-12-21-r7"
+EDITION = ROOT / "research/amzn/2026-12-21-r8"
 REPLICA = EDITION / "replica"
-RECEIPT = "5f3577c9447d3d749d694e24d49e31f5e3dcef579d760f3852feaa2f494c29c8"
+RECEIPT = "815f9c0e2619135b16060ee21f027b08b03e1f2b6253b32b6c9ee32075ba69ce"
 PUBLIC = ("index.html", "registro.json", "escenarios.csv", "calculos.json")
 
 
@@ -60,6 +60,14 @@ def verify():
         reference = read(REPLICA/"Modelo/contraste7.json")
         replica = read(work/"Modelo/contraste7.json")
         require(same_values(reference, replica), "AMZN · historia, pares, sensibilidad y prueba inversa")
+        margin = replica["margen"]
+        base = cases[0]
+        require(near(base["margin4"], .18) and near(base["ebit4"], .18 * base["sales4"]) and
+                near(base["ea4"], .36 * base["aws4"]) and near(base["fastlife"], 5.5) and
+                near(margin["pruebas"]["sinMejoras5"]["price"],
+                     read(ROOT / "research/amzn/2026-12-21-r7/entrega.json")["record"]["baseTarget"]) and
+                margin["pruebas"]["menos"]["price"] < base["price"] < margin["pruebas"]["mas"]["price"],
+                "AMZN · margen operativo, sensibilidad y enlace con la edición previa")
         from thesis_growth import validate
         growth = read(EDITION / "calculos.json")["growth"]
         validate(growth, "AMZN")
@@ -168,13 +176,13 @@ const cat=read("public-theses");
 verifyPublicTheses(cat);
 const map=new Map(cat.records.map(r=>[r.ticker,r])), r=map.get("AMZN"), tickers=new Set(map.keys());
 const full=verifyFullReports(read("thesis-reports"),tickers,map.get("HIMS")?.reviewedHimsEdition);
-assert.equal(full.get("AMZN").version,"AMZN · 2026-12-21 · R7");
+assert.equal(full.get("AMZN").version,"AMZN · 2026-12-21 · R8");
 assert(!verifyProvisionalReports(read("provisional-thesis-reports"),cat.records,full).has("AMZN"));
 const docs=verifyOfficialThesisDocuments(cat.official_documents,tickers,cat.official_document_types);
 const tab=publicThesisTableRows([{issuer:r}],map,new Map(),null,new Map(),docs,{standaloneArchives:true});
 const links=renderThesisDownloads("AMZN");
 for(const ref of Object.values(THESIS_DOWNLOADS.AMZN))assert(tab.includes(ref.id)&&links.includes(ref.id));
-for(const v of ["AMZN/index.html#sub-9-10-1","AMZN/index.html#sub-10-4","15× flujo operativo ajustado","551,18","264,38","15,71","15,83","272,70","789,25"])assert(tab.includes(v),v);
+for(const v of ["AMZN/index.html#sub-9-10-1","AMZN/index.html#report-documents","AMZN/index.html#sub-10-4","15× flujo operativo ajustado","578,42","264,38","16,82","16,95","286,18","785,11"])assert(tab.includes(v),v);
 const data=publicThesisCsv([{issuer:r}],map,new Map())[1];
 for(const [i,field] of [[6,"referencePrice"],[7,"bullCagr"],[8,"bearCagr"],[9,"baseCagr"],[10,"priceFor15"],[11,"baseTarget"],[21,"extraordinaryCagr"],[22,"extraordinaryTarget"]])assert.equal(data[i],r[field],field);
 """], cwd=target,check=True)

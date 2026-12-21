@@ -1,0 +1,1435 @@
+{
+  "growth": {
+    "version": "9.4.7",
+    "ticker": "AMZN",
+    "cutoff": "2026-12-18",
+    "baseYear": 2026,
+    "horizon": 2031,
+    "status": "conditional",
+    "forecast": null,
+    "decision": "21/12/2026 · Amazon · Decisión operativa previa al nuevo precio. Se conocen el precio anterior y las pruebas preliminares. Se conservan el perímetro, el corte de mercado del 18 de diciembre, la demanda, los presupuestos, la capacidad por unidad de activo, el múltiplo de 15 veces el flujo operativo ajustado y los criterios de financiación. Se exigen más del 40 % para AWS en 2027 y 2028 y se ensaya el 41 % en cada ejercicio. Tras la guía se prueban tasas del 28 %, 22 % y 17 % con aumentos anuales de demanda de unos 93 a 98 mil millones. En publicidad se pasa del 17 % al 13 % con incrementos crecientes en dólares. Para el resto se requieren unos 46 a 50 mil millones nuevos al 8 %, 8 %, 7 %, 7 % y 6 %. Se ensayan los contrarios con las mismas restricciones.\nEl margen EBIT de 2031 se fija como hipótesis condicionada en el 18 %. Al ponderar los márgenes de los dos bloques en cada año móvil por las ventas previstas para 2031, las medianas de cuatro, ocho y doce cierres son 18,01 %, 18,08 % y 17,66 %. Las ventanas se solapan. AWS se ancla al 36 % por proximidad a la mediana de cuatro cierres del 36,14 %. Fuera de AWS el margen compatible es 6,18 %, también cercano a la mediana de cuatro cierres. Se usa el punto medio de cinco a seis años para el equipo corto nuevo de AWS en los cinco escenarios. Se separa la amortización de los ahorros necesarios. Frente al coste operativo previo a depreciación del último año móvil, la mejora en la base y sin guía se reconoce en cuartos desde 2028 hasta 2031, sin beneficio en 2027. La espera permite poner en marcha capacidad y ajustar los costes. La mejora exige más utilización, densidad de entregas y peso de la publicidad. Energía, competencia y transporte pueden absorberla. Se conserva el resto de ajustes propios de las variantes bajista, alcista y extraordinaria. Se fijan las mejoras unitarias del caso base una sola vez. Las perturbaciones no fuerzan el 18 %. El coste anterior y una vida de cinco años se mantienen como estrés. La previsión queda condicionada al plan, el cobro, la financiación y la ejecución. Revisar cada trimestre al conocer utilización, márgenes, inversiones y nuevos objetivos.\n",
+    "decision_sha256": "60aeb05d27b5fa59265f07096dd8f738ee0988c3cd3d3755d47ed24b78e3c632",
+    "series": [
+      {
+        "driver": "aws",
+        "unit": "miles de millones USD",
+        "source": "10-K 2025, ventas desglosadas por servicio. 10-Q T3 2026 y resultados del 29/10. Resto = consolidado menos AWS y publicidad.",
+        "available": "2026-10-30",
+        "mechanism": "Capacidad útil, compromisos y conversión en cargas facturadas. Tras el despliegue inicial se ensayan importes nuevos casi estables.",
+        "counter": "Precio efectivo inferior, retrasos en energía o escasez de clientes con carga rentable.",
+        "duration": "Más del 40 % en 2027 y 2028 según el objetivo comunicado. Las altas de 2029 a 2031 son supuestos.",
+        "trigger": "Crecimiento del 40 % o menos en uno de los dos ejercicios o ventas superiores a la capacidad.",
+        "review": "Resultados T4 de 2026 y cada trimestre hasta 2031. Contrastar ejercicios completos al cierre.",
+        "rows": [
+          {
+            "year": 2025,
+            "level": 128.725,
+            "delta": null,
+            "rate": null,
+            "change": null,
+            "kind": "observado"
+          },
+          {
+            "year": 2026,
+            "level": 175.6136,
+            "delta": 46.8886,
+            "rate": 0.36425402990872013,
+            "change": null,
+            "kind": "nueve meses más previsión T4"
+          },
+          {
+            "year": 2027,
+            "level": 247.61517599999996,
+            "delta": 72.00157599999997,
+            "rate": 0.40999999999999986,
+            "change": 0.04574597009127973,
+            "kind": "hipótesis condicionada",
+            "baseEffect": -0.09725534643545841,
+            "activityEffect": 0.14300131652673811
+          },
+          {
+            "year": 2028,
+            "level": 349.1373981599999,
+            "delta": 101.52222215999996,
+            "rate": 0.40999999999999986,
+            "change": 0.0,
+            "kind": "hipótesis condicionada",
+            "baseEffect": -0.11921985815602831,
+            "activityEffect": 0.11921985815602833
+          },
+          {
+            "year": 2029,
+            "level": 446.8958696447999,
+            "delta": 97.7584714848,
+            "rate": 0.2800000000000001,
+            "change": -0.12999999999999978,
+            "kind": "hipótesis condicionada",
+            "baseEffect": -0.11921985815602831,
+            "activityEffect": -0.010780141843971514
+          },
+          {
+            "year": 2030,
+            "level": 545.2129609666559,
+            "delta": 98.31709132185603,
+            "rate": 0.2200000000000001,
+            "change": -0.05999999999999997,
+            "kind": "hipótesis condicionada",
+            "baseEffect": -0.061250000000000054,
+            "activityEffect": 0.0012500000000000633
+          },
+          {
+            "year": 2031,
+            "level": 637.8991643309874,
+            "delta": 92.6862033643315,
+            "rate": 0.16999999999999998,
+            "change": -0.05000000000000013,
+            "kind": "hipótesis condicionada",
+            "baseEffect": -0.039672131147541034,
+            "activityEffect": -0.010327868852459093
+          }
+        ],
+        "alternatives": {
+          "2027": {
+            "constant_rate": {
+              "inputs": {
+                "ga0": 0.36425402990872,
+                "ga1": 0.36425402990872,
+                "ga2": 0.36425402990872,
+                "ga3": 0.36425402990872,
+                "ga4": 0.36425402990872,
+                "require": 0
+              },
+              "effect": 42.487709056756785,
+              "usd": 620.9112997485158,
+              "annual": 0.18480269080610134,
+              "status": 1,
+              "fundingGap": 0,
+              "operatingFlow": 453.9776863279698,
+              "ebit": 328.536038818749,
+              "shares": 11.672696023379313,
+              "multiple": 15.0,
+              "dcf": 276.66785740282216,
+              "continuity": 256.76465237949725
+            },
+            "constant_delta": {
+              "inputs": {
+                "ga0": 0.2669986834732617,
+                "ga1": 0.2107331972447913,
+                "ga2": 0.17405419932677732,
+                "ga3": 0.14825056579720336,
+                "ga4": 0.1291099436073663,
+                "require": 0
+              },
+              "effect": null,
+              "usd": null,
+              "annual": null,
+              "status": 2,
+              "fundingGap": 97.61742144470001,
+              "operatingFlow": 316.90840540069576,
+              "ebit": 152.80619147609,
+              "shares": 11.590169105933972,
+              "multiple": null,
+              "dcf": null,
+              "continuity": null
+            }
+          },
+          "2029": {
+            "constant_rate": {
+              "inputs": {
+                "ga2": 0.4099999999999999,
+                "ga3": 0.4099999999999999,
+                "ga4": 0.4099999999999999
+              },
+              "effect": 45.325010668540926,
+              "usd": 623.7486013603,
+              "annual": 0.18587602935149894,
+              "status": 1,
+              "fundingGap": 0,
+              "operatingFlow": 453.9776863279698,
+              "ebit": 328.536038818749,
+              "shares": 11.681679730994277,
+              "multiple": 15.0,
+              "dcf": 279.76989683533236,
+              "continuity": 259.88199822158623
+            },
+            "constant_delta": {
+              "inputs": {
+                "ga2": 0.29078014184397155,
+                "ga3": 0.22527472527472525,
+                "ga4": 0.18385650224215241
+              },
+              "effect": 10.494130221744058,
+              "usd": 588.9177209135031,
+              "annual": 0.1724191440324725,
+              "status": 1,
+              "fundingGap": 0,
+              "operatingFlow": 431.0958610955921,
+              "ebit": 299.20036544390575,
+              "shares": 11.664919688546878,
+              "multiple": 15.0,
+              "dcf": 256.3655476213107,
+              "continuity": 231.48466395809558
+            }
+          }
+        }
+      },
+      {
+        "driver": "ads",
+        "unit": "miles de millones USD",
+        "source": "10-K 2025, ventas desglosadas por servicio. 10-Q T3 2026 y resultados del 29/10. Resto = consolidado menos AWS y publicidad.",
+        "available": "2026-10-30",
+        "mechanism": "Más inventario por visita y aprovechamiento de la intención de compra. Cada año exige más ingresos nuevos aunque descienda la tasa.",
+        "counter": "Menor retorno para el anunciante o deterioro de conversión al mostrar más anuncios.",
+        "duration": "17 % a 13 % entre 2027 y 2031 por hipótesis. No se publica precio por visita.",
+        "trigger": "Crecimiento a más de dos puntos del presupuesto anual o deterioro de conversión.",
+        "review": "Resultados T4 de 2026 y cada trimestre hasta 2031. Contrastar ejercicios completos al cierre.",
+        "rows": [
+          {
+            "year": 2025,
+            "level": 68.635,
+            "delta": null,
+            "rate": null,
+            "change": null,
+            "kind": "observado"
+          },
+          {
+            "year": 2026,
+            "level": 81.84306,
+            "delta": 13.208059999999989,
+            "rate": 0.19243913455234193,
+            "change": null,
+            "kind": "nueve meses más previsión T4"
+          },
+          {
+            "year": 2027,
+            "level": 95.7563802,
+            "delta": 13.913320200000001,
+            "rate": 0.17,
+            "change": -0.02243913455234192,
+            "kind": "hipótesis condicionada",
+            "baseEffect": -0.031056361229839208,
+            "activityEffect": 0.0086172266774973
+          },
+          {
+            "year": 2028,
+            "level": 111.07740103199998,
+            "delta": 15.321020831999988,
+            "rate": 0.1599999999999999,
+            "change": -0.01000000000000012,
+            "kind": "hipótesis condicionada",
+            "baseEffect": -0.024700854700854702,
+            "activityEffect": 0.014700854700854563
+          },
+          {
+            "year": 2029,
+            "level": 127.73901118679997,
+            "delta": 16.661610154799988,
+            "rate": 0.1499999999999999,
+            "change": -0.009999999999999981,
+            "kind": "hipótesis condicionada",
+            "baseEffect": -0.022068965517241357,
+            "activityEffect": 0.012068965517241377
+          },
+          {
+            "year": 2030,
+            "level": 145.622472752952,
+            "delta": 17.883461566152036,
+            "rate": 0.14000000000000032,
+            "change": -0.009999999999999593,
+            "kind": "hipótesis condicionada",
+            "baseEffect": -0.019565217391304318,
+            "activityEffect": 0.009565217391304729
+          },
+          {
+            "year": 2031,
+            "level": 164.55339421083576,
+            "delta": 18.930921457883755,
+            "rate": 0.12999999999999998,
+            "change": -0.010000000000000342,
+            "kind": "hipótesis condicionada",
+            "baseEffect": -0.017192982456140427,
+            "activityEffect": 0.0071929824561400724
+          }
+        ],
+        "alternatives": {
+          "2027": {
+            "constant_rate": {
+              "inputs": {
+                "gd0": 0.19243913455234196,
+                "gd1": 0.19243913455234196,
+                "gd2": 0.19243913455234196,
+                "gd3": 0.19243913455234196,
+                "gd4": 0.19243913455234196,
+                "require": 0
+              },
+              "effect": 3.955422943912822,
+              "usd": 582.3790136356719,
+              "annual": 0.1698221591178266,
+              "status": 1,
+              "fundingGap": 0,
+              "operatingFlow": 426.5470877169276,
+              "ebit": 293.36860470202816,
+              "shares": 11.669841243537254,
+              "multiple": 15.0,
+              "dcf": 252.34810916320436,
+              "continuity": 226.45202388074026
+            },
+            "constant_delta": {
+              "inputs": {
+                "gd0": 0.16138277332250273,
+                "gd1": 0.13895743679821967,
+                "gd2": 0.12200406468994127,
+                "gd3": 0.10873763164454875,
+                "gd4": 0.09807336608865916,
+                "require": 0
+              },
+              "effect": -2.020164287175021,
+              "usd": 576.403426404584,
+              "annual": 0.1674283135225505,
+              "status": 1,
+              "fundingGap": 0,
+              "operatingFlow": 422.2344197762044,
+              "ebit": 287.83954323956254,
+              "shares": 11.657805101087877,
+              "multiple": 15.0,
+              "dcf": 248.29588834015323,
+              "continuity": 221.52344418929133
+            }
+          },
+          "2029": {
+            "constant_rate": {
+              "inputs": {
+                "gd2": 0.15999999999999992,
+                "gd3": 0.15999999999999992,
+                "gd4": 0.15999999999999992
+              },
+              "effect": 1.0460700855272762,
+              "usd": 579.4696607772863,
+              "annual": 0.16865913131332677,
+              "status": 1,
+              "fundingGap": 0,
+              "operatingFlow": 424.4588416218524,
+              "ebit": 290.6913661185985,
+              "shares": 11.663500486295893,
+              "multiple": 15.0,
+              "dcf": 250.35456623086353,
+              "continuity": 224.01244988533253
+            },
+            "constant_delta": {
+              "inputs": {
+                "gd2": 0.13793103448275854,
+                "gd3": 0.12121212121212116,
+                "gd4": 0.10810810810810807
+              },
+              "effect": -0.894604707511121,
+              "usd": 577.5289859842479,
+              "annual": 0.16788073280403992,
+              "status": 1,
+              "fundingGap": 0,
+              "operatingFlow": 423.03331110706034,
+              "ebit": 288.86376289450607,
+              "shares": 11.66054812916468,
+              "multiple": 15.0,
+              "dcf": 249.0789888635992,
+              "continuity": 222.43239172580266
+            }
+          }
+        }
+      },
+      {
+        "driver": "rest",
+        "unit": "miles de millones USD",
+        "source": "10-K 2025, ventas desglosadas por servicio. 10-Q T3 2026 y resultados del 29/10. Resto = consolidado menos AWS y publicidad.",
+        "available": "2026-10-30",
+        "mechanism": "Entregas más densas y expansión de vendedores. Se mantienen los incrementos en dólares dentro de una banda estrecha.",
+        "counter": "La mezcla de ventas propias y comisiones puede mover los ingresos sin un cambio proporcional en unidades.",
+        "duration": "8 %, 8 %, 7 %, 7 % y 6 % entre 2027 y 2031. No es guía.",
+        "trigger": "Crecimiento a más de dos puntos del presupuesto o sobrepasar el límite de capacidad ex AWS.",
+        "review": "Resultados T4 de 2026 y cada trimestre hasta 2031. Contrastar ejercicios completos al cierre.",
+        "rows": [
+          {
+            "year": 2025,
+            "level": 519.564,
+            "delta": null,
+            "rate": null,
+            "change": null,
+            "kind": "observado"
+          },
+          {
+            "year": 2026,
+            "level": 570.1123399999999,
+            "delta": 50.54833999999994,
+            "rate": 0.0972899200098543,
+            "change": null,
+            "kind": "nueve meses más previsión T4"
+          },
+          {
+            "year": 2027,
+            "level": 615.7213271999999,
+            "delta": 45.6089872,
+            "rate": 0.08000000000000002,
+            "change": -0.017289920009854284,
+            "kind": "hipótesis condicionada",
+            "baseEffect": -0.008626096315036635,
+            "activityEffect": -0.008663823694817654
+          },
+          {
+            "year": 2028,
+            "level": 664.979033376,
+            "delta": 49.257706176000056,
+            "rate": 0.0800000000000001,
+            "change": 8.326672684688674e-17,
+            "kind": "hipótesis condicionada",
+            "baseEffect": -0.005925925925925932,
+            "activityEffect": 0.005925925925926016
+          },
+          {
+            "year": 2029,
+            "level": 711.52756571232,
+            "delta": 46.54853233632002,
+            "rate": 0.07000000000000003,
+            "change": -0.010000000000000064,
+            "kind": "hipótesis condicionada",
+            "baseEffect": -0.005925925925925932,
+            "activityEffect": -0.004074074074074125
+          },
+          {
+            "year": 2030,
+            "level": 761.3344953121823,
+            "delta": 49.806929599862315,
+            "rate": 0.06999999999999988,
+            "change": -1.5265566588595902e-16,
+            "kind": "hipótesis condicionada",
+            "baseEffect": -0.004579439252336448,
+            "activityEffect": 0.004579439252336298
+          },
+          {
+            "year": 2031,
+            "level": 807.0145650309133,
+            "delta": 45.68006971873103,
+            "rate": 0.06000000000000012,
+            "change": -0.009999999999999759,
+            "kind": "hipótesis condicionada",
+            "baseEffect": -0.004579439252336434,
+            "activityEffect": -0.005420560747663322
+          }
+        ],
+        "alternatives": {
+          "2027": {
+            "constant_rate": {
+              "inputs": {
+                "gr0": 0.09728992000985426,
+                "gr1": 0.09728992000985426,
+                "gr2": 0.09728992000985426,
+                "gr3": 0.09728992000985426,
+                "gr4": 0.09728992000985426,
+                "require": 0
+              },
+              "effect": 12.125941836481957,
+              "usd": 590.549532528241,
+              "annual": 0.17306364733149815,
+              "status": 1,
+              "fundingGap": 0,
+              "operatingFlow": 432.4045002475893,
+              "ebit": 300.87810794646623,
+              "shares": 11.688455400224653,
+              "multiple": 15.0,
+              "dcf": 257.9839027644684,
+              "continuity": 233.52003838580248
+            },
+            "constant_delta": {
+              "inputs": {
+                "gr0": 0.08866382369481766,
+                "gr1": 0.08144279415283719,
+                "gr2": 0.0753093872308211,
+                "gr3": 0.07003508769207417,
+                "gr4": 0.06545120669185785,
+                "require": 0
+              },
+              "effect": 1.9649989907819645,
+              "usd": 580.388589682541,
+              "annual": 0.16902698217372492,
+              "status": 1,
+              "fundingGap": 0,
+              "operatingFlow": 425.0706403097832,
+              "ebit": 291.47572341081747,
+              "shares": 11.667330780920148,
+              "multiple": 15.0,
+              "dcf": 251.06067018849595,
+              "continuity": 224.80784923827096
+            }
+          },
+          "2029": {
+            "constant_rate": {
+              "inputs": {
+                "gr2": 0.08000000000000007,
+                "gr3": 0.08000000000000007,
+                "gr4": 0.08000000000000007
+              },
+              "effect": 3.647532830363616,
+              "usd": 582.0711235221227,
+              "annual": 0.16969929915334325,
+              "status": 1,
+              "fundingGap": 0,
+              "operatingFlow": 426.3642789653126,
+              "ebit": 293.13423450765004,
+              "shares": 11.667709542830059,
+              "multiple": 15.000000000000002,
+              "dcf": 252.07572571441304,
+              "continuity": 226.21696465790782
+            },
+            "constant_delta": {
+              "inputs": {
+                "gr2": 0.07407407407407417,
+                "gr3": 0.06896551724137939,
+                "gr4": 0.06451612903225813
+              },
+              "effect": 0.686262597056384,
+              "usd": 579.1098532888154,
+              "annual": 0.1685149715943568,
+              "status": 1,
+              "fundingGap": 0,
+              "operatingFlow": 424.189323329966,
+              "ebit": 290.34582984694924,
+              "shares": 11.663147347087701,
+              "multiple": 15.0,
+              "dcf": 250.12622685356052,
+              "continuity": 223.72632724426714
+            }
+          }
+        }
+      }
+    ],
+    "tests": {
+      "constant_delta": {
+        "inputs": {
+          "ga0": 0.2669986834732617,
+          "ga1": 0.2107331972447913,
+          "ga2": 0.17405419932677732,
+          "ga3": 0.14825056579720336,
+          "ga4": 0.1291099436073663,
+          "gd0": 0.16138277332250273,
+          "gd1": 0.13895743679821967,
+          "gd2": 0.12200406468994127,
+          "gd3": 0.10873763164454875,
+          "gd4": 0.09807336608865916,
+          "gr0": 0.08866382369481766,
+          "gr1": 0.08144279415283719,
+          "gr2": 0.0753093872308211,
+          "gr3": 0.07003508769207417,
+          "gr4": 0.06545120669185785,
+          "require": 0
+        },
+        "effect": null,
+        "usd": null,
+        "annual": null,
+        "status": 2,
+        "fundingGap": 96.17605020716599,
+        "operatingFlow": 316.8359450887678,
+        "ebit": 152.71329364028486,
+        "shares": 11.591370337036599,
+        "multiple": null,
+        "dcf": null,
+        "continuity": null,
+        "unavailable": "El incremento fijo desde 2027 agota la financiación. Se suspende el precio y se muestra el déficit."
+      },
+      "constant_rate": {
+        "inputs": {
+          "ga0": 0.36425402990872,
+          "ga1": 0.36425402990872,
+          "ga2": 0.36425402990872,
+          "ga3": 0.36425402990872,
+          "ga4": 0.36425402990872,
+          "gd0": 0.19243913455234196,
+          "gd1": 0.19243913455234196,
+          "gd2": 0.19243913455234196,
+          "gd3": 0.19243913455234196,
+          "gd4": 0.19243913455234196,
+          "gr0": 0.09728992000985426,
+          "gr1": 0.09728992000985426,
+          "gr2": 0.09728992000985426,
+          "gr3": 0.09728992000985426,
+          "gr4": 0.09728992000985426,
+          "require": 0
+        },
+        "effect": 58.41252343234885,
+        "usd": 636.8361141241079,
+        "annual": 0.1907769123305587,
+        "status": 1,
+        "fundingGap": 0,
+        "operatingFlow": 465.55175389457105,
+        "ebit": 343.3745869810582,
+        "shares": 11.707058016235818,
+        "multiple": 15.0,
+        "dcf": 287.6278296847226,
+        "continuity": 270.2587189279646
+      },
+      "pairs": [
+        {
+          "driver": "aws",
+          "parameter": "ga2",
+          "year": 2029,
+          "unit": "cambio absoluto de tasa",
+          "lower": {
+            "shock": -0.02,
+            "effect": -6.936168262555611,
+            "usd": 571.4874224292034,
+            "annual": 0.16544398468599897,
+            "status": 1,
+            "fundingGap": 0,
+            "operatingFlow": 419.01755915954817,
+            "ebit": 283.7153629617982,
+            "shares": 11.659133853034954,
+            "multiple": 15.0,
+            "dcf": 245.10882559007516,
+            "continuity": 217.55057378118744
+          },
+          "upper": {
+            "shock": 0.02,
+            "effect": 6.9327985622413735,
+            "usd": 585.3563892540004,
+            "annual": 0.1710075686195398,
+            "status": 1,
+            "fundingGap": 0,
+            "operatingFlow": 428.3599612383673,
+            "ebit": 295.6928015243869,
+            "shares": 11.664800797870448,
+            "multiple": 14.999999999999998,
+            "dcf": 254.23298431247133,
+            "continuity": 228.75141340166104
+          }
+        },
+        {
+          "driver": "ads",
+          "parameter": "gd2",
+          "year": 2029,
+          "unit": "cambio absoluto de tasa",
+          "lower": {
+            "shock": -0.02,
+            "effect": -0.351469586891767,
+            "usd": 578.0721211048673,
+            "annual": 0.16809879355095547,
+            "status": 1,
+            "fundingGap": 0,
+            "operatingFlow": 423.4390889209338,
+            "ebit": 289.38399086101055,
+            "shares": 11.66112003739592,
+            "multiple": 15.0,
+            "dcf": 249.42515388219155,
+            "continuity": 222.86992248861506
+          },
+          "upper": {
+            "shock": 0.02,
+            "effect": 0.3514185192906325,
+            "usd": 578.7750092110497,
+            "annual": 0.1683807491677305,
+            "status": 1,
+            "fundingGap": 0,
+            "operatingFlow": 423.9384314769818,
+            "ebit": 290.0241736251747,
+            "shares": 11.662814613509482,
+            "multiple": 15.000000000000002,
+            "dcf": 249.91367484632664,
+            "continuity": 223.43491680717554
+          }
+        },
+        {
+          "driver": "rest",
+          "parameter": "gr2",
+          "year": 2029,
+          "unit": "cambio absoluto de tasa",
+          "lower": {
+            "shock": -0.02,
+            "effect": -1.8627996923711407,
+            "usd": 576.5607909993879,
+            "annual": 0.167491608855322,
+            "status": 1,
+            "fundingGap": 0,
+            "operatingFlow": 422.3727563025184,
+            "ebit": 288.016897760478,
+            "shares": 11.657226359975486,
+            "multiple": 15.0,
+            "dcf": 248.3642661332241,
+            "continuity": 221.65576739465251
+          },
+          "upper": {
+            "shock": 0.02,
+            "effect": 1.8612857316529698,
+            "usd": 580.284876423412,
+            "annual": 0.1689854887237745,
+            "status": 1,
+            "fundingGap": 0,
+            "operatingFlow": 425.0047640953972,
+            "ebit": 291.3912667257072,
+            "shares": 11.666708290929916,
+            "multiple": 15.0,
+            "dcf": 250.97393311852105,
+            "continuity": 224.6468874629458
+          }
+        }
+      ],
+      "afterGuidance": {
+        "constant_rate": {
+          "inputs": {
+            "ga2": 0.4099999999999999,
+            "ga3": 0.4099999999999999,
+            "ga4": 0.4099999999999999,
+            "gd2": 0.15999999999999992,
+            "gd3": 0.15999999999999992,
+            "gd4": 0.15999999999999992,
+            "gr2": 0.08000000000000007,
+            "gr3": 0.08000000000000007,
+            "gr4": 0.08000000000000007
+          },
+          "effect": 49.98149497016084,
+          "usd": 628.4050856619199,
+          "annual": 0.187629106790826,
+          "status": 1,
+          "fundingGap": 0,
+          "operatingFlow": 457.42328651721925,
+          "ebit": 332.9534749588123,
+          "shares": 11.688955109214827,
+          "multiple": 15.0,
+          "dcf": 282.8568416233429,
+          "continuity": 263.83097809119573
+        },
+        "constant_delta": {
+          "inputs": {
+            "ga2": 0.29078014184397155,
+            "ga3": 0.22527472527472525,
+            "ga4": 0.18385650224215241,
+            "gd2": 0.13793103448275854,
+            "gd3": 0.12121212121212116,
+            "gd4": 0.10810810810810807,
+            "gr2": 0.07407407407407417,
+            "gr3": 0.06896551724137939,
+            "gr4": 0.06451612903225813
+          },
+          "effect": 10.28623001158337,
+          "usd": 588.7098207033424,
+          "annual": 0.17233692863831296,
+          "status": 1,
+          "fundingGap": 0,
+          "operatingFlow": 430.94097513470274,
+          "ebit": 299.00179369917583,
+          "shares": 11.664680513893856,
+          "multiple": 15.0,
+          "dcf": 256.2318643256526,
+          "continuity": 231.3304083875421
+        }
+      },
+      "duration": {
+        "effect": 19.892736933108097,
+        "unit": "USD por acción en control de continuidad, de diez a veinte años",
+        "results": {
+          "5": {
+            "effect": 0.0,
+            "usd": 578.423590691759,
+            "annual": 0.16823981592397752,
+            "status": 1,
+            "fundingGap": 0,
+            "operatingFlow": 423.68876019895777,
+            "ebit": 289.7040822430926,
+            "shares": 11.661967325452702,
+            "multiple": 15.0,
+            "dcf": 249.66942471932023,
+            "continuity": 212.4764658403533
+          },
+          "10": {
+            "effect": 0.0,
+            "usd": 578.423590691759,
+            "annual": 0.16823981592397752,
+            "status": 1,
+            "fundingGap": 0,
+            "operatingFlow": 423.68876019895777,
+            "ebit": 289.7040822430926,
+            "shares": 11.661967325452702,
+            "multiple": 15.0,
+            "dcf": 249.66942471932023,
+            "continuity": 223.15236428739328
+          },
+          "15": {
+            "effect": 0.0,
+            "usd": 578.423590691759,
+            "annual": 0.16823981592397752,
+            "status": 1,
+            "fundingGap": 0,
+            "operatingFlow": 423.68876019895777,
+            "ebit": 289.7040822430926,
+            "shares": 11.661967325452702,
+            "multiple": 15.0,
+            "dcf": 249.66942471932023,
+            "continuity": 233.33747450530976
+          },
+          "20": {
+            "effect": 0.0,
+            "usd": 578.423590691759,
+            "annual": 0.16823981592397752,
+            "status": 1,
+            "fundingGap": 0,
+            "operatingFlow": 423.68876019895777,
+            "ebit": 289.7040822430926,
+            "shares": 11.661967325452702,
+            "multiple": 15.0,
+            "dcf": 249.66942471932023,
+            "continuity": 243.04510122050138
+          }
+        }
+      },
+      "margin": {
+        "effect": 14.615548298130875,
+        "unit": "USD por acción con dos puntos más de margen AWS",
+        "aws": {
+          "lower": {
+            "shock": -0.02,
+            "effect": -14.615548298130875,
+            "usd": 563.8080423936282,
+            "annual": 0.16231667824007934,
+            "status": 1,
+            "fundingGap": 0,
+            "operatingFlow": 413.7375332353944,
+            "ebit": 276.9460989564729,
+            "shares": 11.661967325452702,
+            "multiple": 15.0,
+            "dcf": 240.2902750637292,
+            "continuity": 211.56209535366958
+          },
+          "upper": {
+            "shock": 0.02,
+            "effect": 14.615548298130875,
+            "usd": 593.0391389898899,
+            "annual": 0.17404420255895792,
+            "status": 1,
+            "fundingGap": 0,
+            "operatingFlow": 433.63998716252115,
+            "ebit": 302.46206552971233,
+            "shares": 11.661967325452702,
+            "multiple": 15.0,
+            "dcf": 259.07211463259455,
+            "continuity": 234.74263322111705
+          }
+        },
+        "rest": {
+          "lower": {
+            "shock": -0.01,
+            "effect": -11.262579083624246,
+            "usd": 567.1610116081348,
+            "annual": 0.1636862942600008,
+            "status": 1,
+            "fundingGap": 0,
+            "operatingFlow": 416.11053011687216,
+            "ebit": 279.9884026506751,
+            "shares": 11.661967325452702,
+            "multiple": 15.0,
+            "dcf": 242.3922295230768,
+            "continuity": 215.1100358971604
+          },
+          "upper": {
+            "shock": 0.01,
+            "effect": 11.26257908362436,
+            "usd": 589.6861697753834,
+            "annual": 0.17272283004951605,
+            "status": 1,
+            "fundingGap": 0,
+            "operatingFlow": 431.26699028104343,
+            "ebit": 299.4197618355101,
+            "shares": 11.661967325452702,
+            "multiple": 15.000000000000002,
+            "dcf": 256.96025812875376,
+            "continuity": 231.48233174214366
+          }
+        }
+      },
+      "multiple": {
+        "lower": {
+          "shock": -3,
+          "effect": -108.99244056555727,
+          "usd": 469.43115012620177,
+          "annual": 0.1207865643042283,
+          "status": 1,
+          "fundingGap": 0,
+          "operatingFlow": 423.68876019895777,
+          "ebit": 289.7040822430926,
+          "shares": 11.661967325452702,
+          "multiple": 11.999999999999998,
+          "dcf": 249.66942471932023,
+          "continuity": 223.15236428739328
+        },
+        "upper": {
+          "shock": 3,
+          "effect": 108.99244056555722,
+          "usd": 687.4160312573163,
+          "annual": 0.2089901856612688,
+          "status": 1,
+          "fundingGap": 0,
+          "operatingFlow": 423.68876019895777,
+          "ebit": 289.7040822430926,
+          "shares": 11.661967325452702,
+          "multiple": 18.0,
+          "dcf": 249.66942471932023,
+          "continuity": 223.15236428739328
+        }
+      },
+      "combined": {
+        "lower": {
+          "shock": -1,
+          "effect": -130.3611768926683,
+          "usd": 448.06241379909073,
+          "annual": 0.11046351494252704,
+          "status": 1,
+          "fundingGap": 0,
+          "operatingFlow": 406.15930315330877,
+          "ebit": 267.23041936405536,
+          "shares": 11.661967325452702,
+          "multiple": 11.999999999999998,
+          "dcf": 233.03353188466522,
+          "continuity": 203.51976696343664
+        },
+        "upper": {
+          "shock": 1,
+          "effect": 139.3799590019562,
+          "usd": 717.8035496937152,
+          "annual": 0.21942168955859342,
+          "status": 1,
+          "fundingGap": 0,
+          "operatingFlow": 441.2182172446068,
+          "ebit": 312.1777451221298,
+          "shares": 11.661967325452702,
+          "multiple": 18.0,
+          "dcf": 266.3787324799327,
+          "continuity": 243.07260067586748
+        }
+      },
+      "combinedUnits": "Un paso son dos puntos de margen AWS, uno de margen del resto y tres vueltas del múltiplo."
+    },
+    "base": {
+      "price": 578.423590691759,
+      "cagr": 0.16823981592397752,
+      "ocf": 423.68876019895777,
+      "multiple": 15.0,
+      "bridge": 390.22561193395495,
+      "entry": 286.17914350548966,
+      "dcf": 249.66942471932023,
+      "continuity": 223.15236428739328
+    },
+    "units": "Cifras de empresa y títulos en miles de millones. Tasas en tanto unitario. Efectos en USD por título frente al caso base salvo indicación expresa. Estado 2 suspende el precio.",
+    "available": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm",
+        "filed": "2026-02-06"
+      },
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm",
+        "filed": "2026-10-30"
+      }
+    ],
+    "operating": [
+      {
+        "year": 2025,
+        "sales": 716.924,
+        "ebit": 79.975,
+        "shares": 10.9535,
+        "margin": 0.11155296795755199,
+        "ebitPerShare": 7.301319213036928,
+        "kind": "observado"
+      },
+      {
+        "year": 2026,
+        "sales": 827.569,
+        "ebit": 110.389,
+        "shares": 11.0343,
+        "margin": 0.13338948172297416,
+        "ebitPerShare": 10.004168819046065,
+        "kind": "nueve meses más previsión T4"
+      },
+      {
+        "year": 2027,
+        "sales": 959.0928833999999,
+        "ebit": 141.85192962500645,
+        "shares": 11.096685962949923,
+        "margin": 0.14790218140514091,
+        "ebitPerShare": 12.78326971661878,
+        "kind": "hipótesis condicionada",
+        "intr": 8.608,
+        "ntax": 29.31366451750142,
+        "dw": 0.0,
+        "da": 73.56516068877336,
+        "ocf": 177.49542579627837,
+        "fcff": -34.3173342037216,
+        "cap": 240,
+        "stockpay": 23.901101468807894,
+        "debt": 205.891,
+        "cash": 77.63331726508628,
+        "operatingEPS": 9.365883242484442
+      },
+      {
+        "year": 2028,
+        "sales": 1125.1938325679998,
+        "ebit": 183.99015254919448,
+        "shares": 11.19386838248179,
+        "margin": 0.16351862872308734,
+        "ebitPerShare": 16.43669071874526,
+        "kind": "hipótesis condicionada",
+        "intr": 8.0975,
+        "ntax": 38.69638356082279,
+        "dw": 0.0,
+        "da": 100.241852778325,
+        "ocf": 237.43812176669664,
+        "fcff": 13.754171766696686,
+        "cap": 230,
+        "stockpay": 28.040424894976972,
+        "debt": 191.511,
+        "cash": 93.73186392675987,
+        "operatingEPS": 12.256376821714419
+      },
+      {
+        "year": 2029,
+        "sales": 1286.16244654392,
+        "ebit": 223.0699289183874,
+        "shares": 11.325722102999697,
+        "margin": 0.1734383782684717,
+        "ebitPerShare": 19.6958681212305,
+        "kind": "hipótesis condicionada",
+        "intr": 7.5975,
+        "ntax": 47.40393436204523,
+        "dw": 0.0,
+        "da": 129.3852022843309,
+        "ocf": 297.45369684067305,
+        "fcff": 43.37974684067308,
+        "cap": 260,
+        "stockpay": 32.05184781607404,
+        "debt": 157.237,
+        "cash": 128.96340858350695,
+        "operatingEPS": 14.83953897401633
+      },
+      {
+        "year": 2030,
+        "sales": 1452.1699290317902,
+        "ebit": 259.6182043256247,
+        "shares": 11.483935717358003,
+        "margin": 0.1787794934568854,
+        "ebitPerShare": 22.607075719973857,
+        "kind": "hipótesis condicionada",
+        "intr": 6.149,
+        "ntax": 55.763224951637426,
+        "dw": 0.0,
+        "da": 163.58403078627657,
+        "ocf": 361.2900101602638,
+        "fcff": 51.086230160263824,
+        "cap": 315,
+        "stockpay": 36.18884200318359,
+        "debt": 135.67,
+        "cash": 189.87526074695435,
+        "operatingEPS": 17.215873045610493
+      },
+      {
+        "year": 2031,
+        "sales": 1609.4671235727365,
+        "ebit": 289.7040822430926,
+        "shares": 11.661967325452702,
+        "margin": 0.18000000000000002,
+        "ebitPerShare": 24.84178476566317,
+        "kind": "hipótesis condicionada",
+        "intr": 5.8,
+        "ntax": 62.45889809348037,
+        "dw": 0.0,
+        "da": 202.2435760493456,
+        "ocf": 423.68876019895777,
+        "fcff": 93.21276019895788,
+        "cap": 335,
+        "stockpay": 40.108771211869,
+        "debt": 119.86272167487684,
+        "cash": 302.865513832658,
+        "operatingEPS": 18.988664431111843
+      }
+    ],
+    "derived": {
+      "sales": [
+        {
+          "year": 2025,
+          "level": 716.924,
+          "delta": null,
+          "rate": null,
+          "change": null
+        },
+        {
+          "year": 2026,
+          "level": 827.569,
+          "delta": 110.64499999999998,
+          "rate": 0.1543329557944775,
+          "change": null
+        },
+        {
+          "year": 2027,
+          "level": 959.0928833999999,
+          "delta": 131.52388339999993,
+          "rate": 0.15892799681960046,
+          "change": 0.004595041025122953
+        },
+        {
+          "year": 2028,
+          "level": 1125.1938325679998,
+          "delta": 166.10094916799994,
+          "rate": 0.17318546727108367,
+          "change": 0.014257470451483206
+        },
+        {
+          "year": 2029,
+          "level": 1286.16244654392,
+          "delta": 160.9686139759201,
+          "rate": 0.1430585640596214,
+          "change": -0.030126903211462275
+        },
+        {
+          "year": 2030,
+          "level": 1452.1699290317902,
+          "delta": 166.00748248787022,
+          "rate": 0.1290719402778033,
+          "change": -0.013986623781818086
+        },
+        {
+          "year": 2031,
+          "level": 1609.4671235727365,
+          "delta": 157.2971945409463,
+          "rate": 0.1083187245488698,
+          "change": -0.020753215728933502
+        }
+      ],
+      "margin": [
+        {
+          "year": 2025,
+          "level": 0.11155296795755199,
+          "delta": null,
+          "rate": null,
+          "change": null
+        },
+        {
+          "year": 2026,
+          "level": 0.13338948172297416,
+          "delta": 0.021836513765422172,
+          "rate": 0.1957501818663523,
+          "change": null
+        },
+        {
+          "year": 2027,
+          "level": 0.14790218140514091,
+          "delta": 0.014512699682166758,
+          "rate": 0.10879943077001387,
+          "change": -0.08695075109633842
+        },
+        {
+          "year": 2028,
+          "level": 0.16351862872308734,
+          "delta": 0.015616447317946425,
+          "rate": 0.10558632178094172,
+          "change": -0.00321310898907215
+        },
+        {
+          "year": 2029,
+          "level": 0.1734383782684717,
+          "delta": 0.009919749545384354,
+          "rate": 0.06066433912054802,
+          "change": -0.044921982660393704
+        },
+        {
+          "year": 2030,
+          "level": 0.1787794934568854,
+          "delta": 0.005341115188413709,
+          "rate": 0.030795463159520545,
+          "change": -0.029868875961027476
+        },
+        {
+          "year": 2031,
+          "level": 0.18000000000000002,
+          "delta": 0.001220506543114619,
+          "rate": 0.006826882208439399,
+          "change": -0.023968580951081148
+        }
+      ],
+      "ebit": [
+        {
+          "year": 2025,
+          "level": 79.975,
+          "delta": null,
+          "rate": null,
+          "change": null
+        },
+        {
+          "year": 2026,
+          "level": 110.389,
+          "delta": 30.414,
+          "rate": 0.3802938418255705,
+          "change": null
+        },
+        {
+          "year": 2027,
+          "level": 141.85192962500645,
+          "delta": 31.462929625006453,
+          "rate": 0.28501870317700545,
+          "change": -0.09527513864856507
+        },
+        {
+          "year": 2028,
+          "level": 183.99015254919448,
+          "delta": 42.13822292418803,
+          "rate": 0.2970578055270929,
+          "change": 0.012039102350087427
+        },
+        {
+          "year": 2029,
+          "level": 223.0699289183874,
+          "delta": 39.07977636919293,
+          "rate": 0.2124014564243809,
+          "change": -0.08465634910271197
+        },
+        {
+          "year": 2030,
+          "level": 259.6182043256247,
+          "delta": 36.54827540723727,
+          "rate": 0.16384223361907674,
+          "change": -0.04855922280530417
+        },
+        {
+          "year": 2031,
+          "level": 289.7040822430926,
+          "delta": 30.08587791746794,
+          "rate": 0.11588508593077278,
+          "change": -0.04795714768830396
+        }
+      ],
+      "shares": [
+        {
+          "year": 2025,
+          "level": 10.9535,
+          "delta": null,
+          "rate": null,
+          "change": null
+        },
+        {
+          "year": 2026,
+          "level": 11.0343,
+          "delta": 0.08079999999999998,
+          "rate": 0.0073766376044186776,
+          "change": null
+        },
+        {
+          "year": 2027,
+          "level": 11.096685962949923,
+          "delta": 0.06238596294992327,
+          "rate": 0.005653821533755949,
+          "change": -0.0017228160706627286
+        },
+        {
+          "year": 2028,
+          "level": 11.19386838248179,
+          "delta": 0.09718241953186713,
+          "rate": 0.008757787672494638,
+          "change": 0.0031039661387386886
+        },
+        {
+          "year": 2029,
+          "level": 11.325722102999697,
+          "delta": 0.13185372051790623,
+          "rate": 0.011779102273906937,
+          "change": 0.003021314601412299
+        },
+        {
+          "year": 2030,
+          "level": 11.483935717358003,
+          "delta": 0.1582136143583064,
+          "rate": 0.01396940635832857,
+          "change": 0.0021903040844216334
+        },
+        {
+          "year": 2031,
+          "level": 11.661967325452702,
+          "delta": 0.17803160809469887,
+          "rate": 0.015502664981449135,
+          "change": 0.0015332586231205647
+        }
+      ],
+      "ebitPerShare": [
+        {
+          "year": 2025,
+          "level": 7.301319213036928,
+          "delta": null,
+          "rate": null,
+          "change": null
+        },
+        {
+          "year": 2026,
+          "level": 10.004168819046065,
+          "delta": 2.7028496060091367,
+          "rate": 0.37018647276550276,
+          "change": null
+        },
+        {
+          "year": 2027,
+          "level": 12.78326971661878,
+          "delta": 2.7791008975727145,
+          "rate": 0.27779428234775755,
+          "change": -0.09239219041774521
+        },
+        {
+          "year": 2028,
+          "level": 16.43669071874526,
+          "delta": 3.653421002126482,
+          "rate": 0.2857970678172333,
+          "change": 0.008002785469475748
+        },
+        {
+          "year": 2029,
+          "level": 19.6958681212305,
+          "delta": 3.259177402485239,
+          "rate": 0.19828671465894912,
+          "change": -0.08751035315828418
+        },
+        {
+          "year": 2030,
+          "level": 22.607075719973857,
+          "delta": 2.9112075987433563,
+          "rate": 0.1478080367326037,
+          "change": -0.05047867792634542
+        },
+        {
+          "year": 2031,
+          "level": 24.84178476566317,
+          "delta": 2.234709045689314,
+          "rate": 0.09884998278281958,
+          "change": -0.04895805394978413
+        }
+      ]
+    },
+    "operatingEPS": [
+      {
+        "year": 2027,
+        "level": 9.365883242484442,
+        "delta": null,
+        "rate": null,
+        "change": null
+      },
+      {
+        "year": 2028,
+        "level": 12.256376821714419,
+        "delta": 2.890493579229977,
+        "rate": 0.3086194333619762,
+        "change": null
+      },
+      {
+        "year": 2029,
+        "level": 14.83953897401633,
+        "delta": 2.5831621523019113,
+        "rate": 0.21076066686570585,
+        "change": -0.09785876649627037
+      },
+      {
+        "year": 2030,
+        "level": 17.215873045610493,
+        "delta": 2.3763340715941634,
+        "rate": 0.16013530310847704,
+        "change": -0.050625363757228814
+      },
+      {
+        "year": 2031,
+        "level": 18.988664431111843,
+        "delta": 1.7727913855013497,
+        "rate": 0.1029742366712768,
+        "change": -0.057161066437200245
+      }
+    ],
+    "perimeter": "Títulos equivalentes de cierre. En 2025, 10,731 ordinarias más 0,2225 pendientes de consolidar según 10-K, nota de remuneración. En 2026, 10,8371 y 0,1972 del puente. El EBIT por título no es el BPA contable. T086 deduce intereses e impuestos del modelo desde 2027 y excluye ganancias de cartera. No hay un BPA ajustado homogéneo de 2026.",
+    "guide": "El escenario de 2026 incluye los centros de los intervalos de ingresos y EBIT del cuarto trimestre. El objetivo AWS para 2027 y 2028 es distinto de la hipótesis del 41 %. Desde 2029 no se aplica guía. Mezcla, divisa y adquisiciones no se estiman por separado sin desglose verificable.",
+    "transition": [
+      {
+        "year": 2032,
+        "fade": 0.09399966598118621,
+        "forward": 247.21021198171692,
+        "fund": 133.8020627627569,
+        "pv": 101.84408477442202
+      },
+      {
+        "year": 2033,
+        "fade": 0.0865996993830676,
+        "forward": 268.61854202375804,
+        "fund": 132.9657296835264,
+        "pv": 109.39863304945364
+      },
+      {
+        "year": 2034,
+        "fade": 0.07919973278494898,
+        "forward": 289.8930587731223,
+        "fund": 130.08908649434528,
+        "pv": 115.73433238154612
+      },
+      {
+        "year": 2035,
+        "fade": 0.07179976618683034,
+        "forward": 310.70731261221755,
+        "fund": 125.05930414358758,
+        "pv": 120.74147633115668
+      },
+      {
+        "year": 2036,
+        "fade": 0.06439979958871173,
+        "forward": 330.7168012751916,
+        "fund": 117.8175152491818,
+        "pv": 124.34603421421032
+      },
+      {
+        "year": 2037,
+        "fade": 0.05699983299059311,
+        "forward": 349.5676037150607,
+        "fund": 108.365665246278,
+        "pv": 126.511520192206
+      },
+      {
+        "year": 2038,
+        "fade": 0.04959986639247449,
+        "forward": 366.9061101544652,
+        "fund": 96.7712567653458,
+        "pv": 127.23935202283792
+      },
+      {
+        "year": 2039,
+        "fade": 0.04219989979435587,
+        "forward": 382.3895112369205,
+        "fund": 83.16955903741653,
+        "pv": 126.56771025424098
+      },
+      {
+        "year": 2040,
+        "fade": 0.03479993319623725,
+        "forward": 395.6966406829071,
+        "fund": 67.76296711062125,
+        "pv": 124.5689876281295
+      },
+      {
+        "year": 2041,
+        "fade": 0.027399966598118622,
+        "forward": 406.53871542060654,
+        "fund": 50.817339427575824,
+        "pv": 121.34599055497227
+      }
+    ],
+    "terminal": {
+      "wacc": 0.11354674618709244,
+      "incrementalReturn": 0.16,
+      "rate": 0.02,
+      "year": 2042,
+      "pv": 1323.1129399041554,
+      "cash": 362.83580351289135,
+      "rule": "Control por descuento. El crecimiento converge linealmente desde la reinversión financiada. El supuesto estable exige reinvertir la tasa dividida por el retorno incremental."
+    },
+    "prior": {
+      "version": "R7",
+      "price": 551.1777512198317,
+      "change": 27.245839471927297,
+      "driver": "Mismas ventas base y 15 veces el flujo operativo ajustado. Cambian los costes antes de depreciación y la vida media del equipo corto de AWS. Se separan en el contraste del margen."
+    },
+    "locations": [
+      "Web y PDF, 8.1, 9.1–3, 9.4.7 y 9.10. T077, T082, T084, T086, T103 y T134.",
+      "R8 Operaciones B61:B64, B110:B487. Prueba de 2029 en B252:B254, duración en B664, márgenes en B40:B41.",
+      "Modelo/contraste7.py calcula los dos orígenes y los pares. Modelo/crecimiento.py reproduce este archivo."
+    ]
+  }
+}
