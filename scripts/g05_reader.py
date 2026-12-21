@@ -6,11 +6,11 @@ from urllib.parse import urlparse
 from thesis_contract import require
 
 
-def render_checks(dist, ticker):
+def render_checks(dist, ticker, *, provisional=False):
     from playwright.sync_api import sync_playwright
     dist = Path(dist).resolve()
     site = "/laboratorio-cuantitativo/"
-    article = "reports/" + ticker + "/index.html"
+    article = ("revision/" if provisional else "reports/") + ticker + "/index.html"
     allowed = {article, "src/thesis-reader.css", "src/thesis-reader.mjs"}
 
     def local(route):
