@@ -76,9 +76,27 @@ def check_growth(receipt, ticker, dist, seal, record):
         base = data["motor"]["casos"]["Base"]
         require(same(base["price"], record["baseTarget"]), "precio instalado")
         levels = {s["driver"]: {r["year"]:r["level"] for r in s["rows"]} for s in g["series"]}
+        require(g["forecast"] is None and data["motor"]["forecast"] is None and
+                g["status"] == "conditional" and base["path"][-1]["growth"] > .25,
+                "ensayo condicionado y previsión")
+        require(set(levels) == {"cust","unit","sales","margin","ebit","eps"}, "cobertura PLTR")
+        prior = base["start"]
         for x in base["path"]:
+            require(same(x["cust"] - prior["cust"], 179) and
+                    same(x["unit"] - prior["unit"], 7288.260/1090 - 3896.163/911) and
+                    same(x["sales"], x["cust"] * x["unit"]) and
+                    same(x["ebit"], x["sales"] * x["margin"]) and
+                    same(levels["eps"][x["year"]], x["ebit"]*.77 / base["shares"]), "actividad por título")
+            prior = x
             for key in ("cust","unit","sales","margin","ebit"):
                 require(same(levels[key][x["year"]], x[key]), "motor "+key)
+        require([v["years"] for v in g["peg"]] == [3,5], "plazos PEG")
+        for v in g["peg"]:
+            year = g["baseYear"] + v["years"]
+            origin = levels["eps"][g["baseYear"]]
+            rate = (levels["eps"][year] / origin)**(1 / v["years"]) - 1
+            require(same(v["growth"], rate) and same(v["peg26"], record["referencePrice"]/origin/(100*rate)),
+                    "PEG operativo")
         for x in base["sel"]["path"]:
             require(same(levels["sales"][x["year"]], x["sales"]), "transición")
 

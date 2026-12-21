@@ -1,0 +1,141 @@
+{
+  "version": "PLTR · 2026-12-21 · 9.4.7",
+  "framework": "2026-12-15.1",
+  "review_date": "2026-12-21",
+  "scope": "Simetría del crecimiento 9.4.7 con corte económico el 14/12/2026, ensayo condicionado sin previsión bursátil a 31/12/2031 y DCF independiente.",
+  "files": {
+    "index.html": "7abf560f379e287c76384ea49380652f53e37cbe622c52e7909dc7fa5818cdc5",
+    "calculos.html": "f59e1a540398f633e55ac3238b2dae28cc27500e09e34178b42c1826489d3839",
+    "calculos.json": "18d5b598060b7a9e609c1a06110334af53d948b6c01675fd567795c41dcce8ec",
+    "entrega.json": "944f98c97bab756fbb216f2fe07cfcb5bc3d59217b49e0be7eae1830480c33af"
+  },
+  "web": "7abf560f379e287c76384ea49380652f53e37cbe622c52e7909dc7fa5818cdc5",
+  "pdf": "179bfc32791b08a87d2637d3b0a0e022d8cb67a1084e3a0729f4e32a8fa8918a",
+  "reviews": [
+    {
+      "gate": "G01",
+      "sha256": "7151c64e01df7f85a634e1edeafaddbfe8da364bb8b6c6337b94c35b19d00975",
+      "status": "PASS"
+    },
+    {
+      "gate": "G02",
+      "sha256": "e18518df0a2c59a5099b1a66018b836dc3f966d6019c611fbdccc04341620df1",
+      "status": "PASS_WITH_RESERVATIONS"
+    },
+    {
+      "gate": "G03",
+      "sha256": "bc0b9c76f1a94716830c05b562500e455622c351f9f01e50d9c3085c3fc3a1fb",
+      "status": "PASS_WITH_RESERVATIONS"
+    },
+    {
+      "gate": "G04",
+      "sha256": "82e2f09ee5b8e6742497e9593fc33e9508fb8a0fcd62d5dfa18e6b0b09da281b",
+      "status": "PASS_WITH_RESERVATIONS"
+    },
+    {
+      "gate": "G05",
+      "sha256": "d388d7e9adbf79e3a1517f13670f080e41da966d9230293d5bc0261642358abc",
+      "status": "PASS_WITH_RESERVATIONS"
+    }
+  ],
+  "extraction": {
+    "web": "7abf560f379e287c76384ea49380652f53e37cbe622c52e7909dc7fa5818cdc5",
+    "pdf": "179bfc32791b08a87d2637d3b0a0e022d8cb67a1084e3a0729f4e32a8fa8918a",
+    "pages": 131,
+    "positions": 389,
+    "pdf_inventory": "43e23601d9fb389d58440bdf8e1e80f0ff1050e791a5bdd7d14b75e3c85232c8",
+    "sha256": "d53cfbe9f4fea19a94a9f2d31457d1c7be4a7b86d304826dfef74fd5dc37226a",
+    "web_inventory": "90f1b672d1fe40f281265852a05f2c380edb22a1a31a44345b11a64cc6c69c91"
+  },
+  "editorial": {
+    "contract": "G05.04/2026-12-16.2",
+    "ticker": "PLTR",
+    "sankey_template": "HIMS-SANKEY-2026-12-16.3",
+    "sankey_inputs": "14f362e56a959d29c70e422acd96340aea3fb77aa0b64cdceeed20f2f1164f46",
+    "web": "7abf560f379e287c76384ea49380652f53e37cbe622c52e7909dc7fa5818cdc5",
+    "reader": {
+      "css": "4d9e816d9d3b7cf66b0576f6304f6c2362f6bb48a3b9c4b4b142a8a389797eba",
+      "mjs": "5acc306e6d914d63cb7e748ea2cfa1b2627f326be95a1c7c81c288add6b09191"
+    },
+    "positions": 389,
+    "chapters": 13,
+    "template": "bd606865115721e7e08f9dd7fe5ecaad85af427b836c31a94ab7588c8f1548e3",
+    "pdf": "179bfc32791b08a87d2637d3b0a0e022d8cb67a1084e3a0729f4e32a8fa8918a",
+    "pages": 131,
+    "anchors": {
+      "6.6": 43,
+      "9.1": 60,
+      "9.5": 88,
+      "9.10.1": 97,
+      "11.4": 121
+    },
+    "two_column_chapters": 13,
+    "page_marks": 4,
+    "verified_folios": 131,
+    "figure_pages": {
+      "chart:business_sankey": 4,
+      "chart:business_sankey_detail": 6,
+      "chart:revenue_mix": 8,
+      "chart:business_canvas": 9,
+      "chart:pestel": 12,
+      "chart:porter": 14,
+      "chart:competitive_position": 17,
+      "chart:moat_map": 21,
+      "chart:vrio": 22,
+      "chart:income_sankey": 24,
+      "chart:income_sankey_annual": 25,
+      "chart:income_sankey_nature": 26,
+      "chart:income_sankey_nonop": 27,
+      "chart:revenue_growth": 28,
+      "chart:margin_history": 29,
+      "chart:margin_bridge": 30,
+      "chart:profit_margins": 31,
+      "chart:cash_conversion": 32,
+      "chart:leverage": 34,
+      "chart:roic_reinvestment": 35,
+      "chart:dilution": 37,
+      "chart:per_share": 37,
+      "chart:guidance_actual": 47,
+      "chart:capital_allocation": 51,
+      "chart:swot": 53,
+      "chart:came": 53,
+      "chart:operating_kpis": 59,
+      "chart:direction_path": 64,
+      "chart:scenario_fundamentals": 69,
+      "chart:scenario_margin": 70,
+      "chart:scenario_fcff": 70,
+      "chart:sales_price_indexed": 74,
+      "chart:operating_scale": 74,
+      "chart:sales_multiple_overlay": 75,
+      "chart:operating_market": 75,
+      "chart:sales_cash_ltm": 76,
+      "chart:operating_conversion": 77,
+      "chart:cash_multiple_ltm": 77,
+      "chart:cash_price_divergence": 78,
+      "chart:historical_multiples": 81,
+      "chart:scenario_targets": 95,
+      "chart:scenario_total_return": 95,
+      "chart:scenario_paths": 96,
+      "chart:entry_price": 97,
+      "chart:reinvestment_sensitivity": 103,
+      "chart:valuation_sensitivity": 107,
+      "chart:relative_total_return": 111,
+      "chart:rolling_alpha_beta": 112
+    },
+    "pdf_inventory": "43e23601d9fb389d58440bdf8e1e80f0ff1050e791a5bdd7d14b75e3c85232c8",
+    "independent_review": "d388d7e9adbf79e3a1517f13670f080e41da966d9230293d5bc0261642358abc",
+    "receipt": "d53cfbe9f4fea19a94a9f2d31457d1c7be4a7b86d304826dfef74fd5dc37226a",
+    "record": "9ca05474066e292bad869f0aaed4c3265297f622a7df38ab36e2302462dcdb9c"
+  },
+  "limitations": [
+    "Una empresa comparable y trece cortes solapados. La persistencia del múltiplo hasta 2031 carece de validación estadística.",
+    "No hay desglose completo de cohortes ni vencimientos individuales de todos los derechos. Las diferencias de inversión y dilución se someten a sensibilidad.",
+    "El 25,0746 % excede la banda. Sin previsión de mercado. El ensayo a 25,37 veces EBIT solo compara operaciones.",
+    "Las proyecciones posteriores a 2026 son hipótesis. No se asignan probabilidades."
+  ],
+  "next_review": "Resultados del cuarto trimestre de 2026 y guía de 2027, o antes si cambian los contratos, la remuneración en acciones, los márgenes o el comparable.",
+  "prior": {
+    "version": "PLTR · 2026-12-21 · 9.4.6",
+    "web": "76e461e27743056071fe7905571258d8ed1eda44859f60fdf4498576e9edd67b"
+  }
+}

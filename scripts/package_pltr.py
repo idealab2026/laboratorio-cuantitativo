@@ -9,10 +9,10 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-EDITION = ROOT / "research/pltr/2026-12-21"
+EDITION = ROOT / "research/pltr/2026-12-21-947"
 ARTICLES = ("index.html", "calculos.html", "calculos.json")
 FILES = (*ARTICLES, "entrega.json")
-VERSION = "PLTR · 2026-12-21 · 9.4.6"
+VERSION = "PLTR · 2026-12-21 · 9.4.7"
 
 
 def check(ok, label):
@@ -61,6 +61,8 @@ def verify():
           snapshot["report"]["version"] == VERSION and 'id="e9.10.1"' in article, "identidad")
     check(selected["referencePrice"] == 175.89 and selected["referenceDate"] == "2026-12-14" and
           selected["targetDate"] == "2031-12-31", "corte")
+    check(dossier["motor"]["forecast"] is None and "suspendida" in selected["valuationStatus"]
+          and dossier["growth"]["status"] == "conditional" and "Ensayo condicionado" in article, "previsión suspendida")
     years = dossier["motor"]["días"] / 365.25
     for name, prefix in [("Bear","bear"), ("Base","base"), ("Bull","bull"), ("Extraordinario","extraordinary")]:
         result = dossier["motor"]["casos"][name]
@@ -119,6 +121,9 @@ def install(target, snapshot):
     standalone = 'ticker==="MSFT"||ticker==="META"'
     check(data.count(standalone) == 1, "archivo documental ambiguo")
     data = data.replace(standalone, standalone+'||ticker==="PLTR"')
+    marker = "(isAmazonEdition(v)?'<small class=\"thesis-quote-date\">Rentas condicionadas</small>'"
+    check(data.count(marker) == 1, "indicador del ensayo")
+    data = data.replace(marker, "(isPltrEdition(v)?'<small class=\"thesis-quote-date\">Ensayo condicionado</small>':"+marker[1:])
     catalog.write_text(data, encoding="utf-8")
     for parent, child in [("src/site.mjs",module),("src/site.mjs",catalog),("index.html",route)]:
         file = target / parent
@@ -145,8 +150,8 @@ const links=renderThesisDownloads('PLTR');
 const expected=JSON.parse(process.argv[1]);
 if (!Object.values(expected).every(file=>html.includes(file.id) && links.includes(file.id)) ||
     !html.includes('#gid='+expected.sheets.gid)) throw Error('PLTR · vínculos de descarga antiguos');
-if(full.get('PLTR').version!=='PLTR · 2026-12-21 · 9.4.6' || !links.includes('spreadsheets/d/') || links.includes('Excel') ||
-   !['PLTR/index.html#e9.10.1','189,79','93,76','517,98','23,87','1,52','17,79','13,46'].every(v=>html.includes(v))) throw Error('PLTR · promoción no conciliada');
+if(full.get('PLTR').version!=='PLTR · 2026-12-21 · 9.4.7' || !links.includes('spreadsheets/d/') || links.includes('Excel') ||
+   !['Ensayo condicionado','PLTR/index.html#e9.10.1','216,47','106,93','517,98','23,87','4,20','17,79','13,46'].every(v=>html.includes(v))) throw Error('PLTR · promoción no conciliada');
 """,json.dumps(snapshot["downloads"])],cwd=target,check=True)
     print("PLTR · 389 posiciones · cuatro escenarios · lectura y ficha conciliadas")
 
