@@ -126,16 +126,96 @@ def verify():
     return report,row,links
 
 
+
+CURRENT = ROOT / "research/rklb/2026-12-21"
+RELEASE = ("index.html", "modelo.html", "calculos.json", "modelo.json", "resultados.json", "replicar.py")
+APPROVED_WEB = "bf31d381028e9dd92976fe78651bec86958b35a2f3ae92579db791383eecadf4"
+APPROVED_PDF = "b820a3a1cd30e4f9a251e626d18be463f9cf6e5f9c21a3b1b36ebeb29760c582"
+
+
+def reviewed_revision():
+    from g05_editorial import check_evidence
+    receipt = read(CURRENT/"validacion.json")
+    snapshot = read(CURRENT/"entrega.json")
+    sheet = snapshot["downloads"]["sheets"]
+    row, report = snapshot["record"], snapshot["report"]
+    check(receipt["files"] == {k:sha(CURRENT/k) for k in (*RELEASE,"entrega.json")}, "versión del paquete")
+    check(receipt["prior"] == sha(EDITION/"entrega.json"), "historial")
+    check(report["ticker"] == row["ticker"] == "RKLB" and report["version"] == receipt["version"]
+          == "RKLB · 2026-12-21 · 1.10" and report["framework_version"] == VERSION, "identidad")
+    check(receipt["web"] == report["html_sha256"] == APPROVED_WEB and receipt["pdf"] == APPROVED_PDF,
+          "dictamen del propietario")
+    check(sheet["gid"] == 1102031 and sheet["mime"] == "application/vnd.google-apps.spreadsheet"
+          and all(item["status"]=="401" for item in receipt["access"].values()), "entregas privadas")
+    article = (CURRENT/"index.html").read_text()
+    check_evidence("RKLB",article,receipt,row,snapshot["downloads"]["pdf"],ROOT)
+    for name in (*RELEASE,"entrega.json","validacion.json"):
+        content = (CURRENT/name).read_text()
+        for item in snapshot["downloads"].values():
+            content = content.replace("https://docs.google.com/spreadsheets/d/"+item["id"]+"/edit","")
+            content = content.replace("https://drive.google.com/file/d/"+item["id"]+"/view","")
+        check(not re.search(r'drive\.google\.com|docs\.google\.com|/Users/|/private/tmp|file://|\.xlsx|[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}', content, re.I), "privacidad "+name)
+    ledger = read(CURRENT/"calculos.json")
+    records = ledger["positions"]
+    check(len(records)==389 and [v["key"] for v in records]==[k for k,_ in positions(load_thesis_framework())],
+          "posiciones")
+    nodes = [n for n in Tree(article).root.all() if n.attrs.get("data-mc-key")]
+    for item,n in zip(records,nodes):
+        check(item["key"] == n.attrs["data-mc-key"] and item["html"] == "#"+n.id and
+              item["evidence"] and 2 <= item["page"] <= receipt["editorial"]["pages"] and
+              item["values"] == extract_numeric_tokens(item["text"]), item["key"])
+    check(ledger["tests"]["init"]==ledger["tests"]["fin"] and len(ledger["tests"]["results"])==18,
+          "restauración del libro")
+    results = read(CURRENT/"resultados.json")
+    check(len(results)==35 and json.loads(results["resultados/control_946.json"])["pruebas"]==399,"motor")
+    check(sha(CURRENT/"modelo.json") in (CURRENT/"replicar.py").read_text(),"huella del motor reproducible")
+    with tempfile.TemporaryDirectory() as tmp:
+        for name in ("replicar.py","modelo.json"):
+            shutil.copyfile(CURRENT/name,Path(tmp)/name)
+        subprocess.run([sys.executable,"-B","replicar.py"], cwd=tmp,check=True)
+        for key,data in results.items():
+            path=Path(tmp)/"RKLB-1.10"/key
+            actual=path.read_text()
+            if actual==data:
+                continue
+            # Python 3.12 changed summation. Preserve all fields, including nulls and suspensions.
+            def compare(a,b):
+                if a==b:
+                    return
+                if isinstance(a,list) and isinstance(b,list):
+                    check(len(a)==len(b),"filas de "+key)
+                    for l,r in zip(a,b):
+                        compare(l,r)
+                elif isinstance(a,dict) and isinstance(b,dict):
+                    check(set(a)==set(b),"campos de "+key)
+                    for fld in a:
+                        compare(a[fld],b[fld])
+                else:
+                    check(math.isclose(float(a),float(b),rel_tol=1e-10,abs_tol=1e-8),"reproducción de "+key)
+            parse = json.loads if key.endswith(".json") else lambda s:list(csv.reader(s.splitlines()))
+            compare(parse(actual),parse(data))
+    plans = list(csv.DictReader(results["resultados/planes.csv"].lstrip("\ufeff").splitlines()))
+    check(row["referenceDate"]=="2026-12-18" and row["referencePrice"]==59.93
+          and row["targetDate"]=="2031-12-31" and row["bearTarget"] is row["bearCagr"] is None,"referencia")
+    for idx,tag in [(3,"base"),(6,"bull"),(7,"extraordinary")]:
+        case=plans[idx]
+        px=float(case["precio"])
+        check(math.isclose(px,row[tag+"Target"]) and math.isclose(100*float(case["cagr"]),row[tag+"Cagr"])
+              and math.isclose(px*float(case["titulos"]),float(case["ev"])+float(case["puente"])),tag)
+    check(all(plans[j]["precio"]=="" and plans[j]["cagr"]=="" for j in (2,5,8)), "suspensiones")
+    check(math.isclose(row["baseTarget"],ledger["tests"]["fin"][6][0])
+          and math.isclose(row["priceFor15"],row["baseTarget"]/1.15**(1839/365.25)), "hoja y ficha")
+    return dict(report,publication_gate="approved"),row,snapshot["downloads"]
+
+
 def install(target,report,row,links):
-    check(target.is_dir() and target.resolve() != ROOT and (target/"data").is_dir(),"destino")
+    check(target.is_dir() and target.resolve()!=ROOT and (target/"data").is_dir(),"destino")
     folder=target/"reports/RKLB"
     folder.mkdir(exist_ok=True,parents=True)
-    for name in ("index.html","modelo.html","manifest.json","ficha.json","pruebas-nativas.json","fuentes.json","tablas.json","figuras.json","registro.json","numeros.json","dictamen.json","lectura.json","revisiones.md"):
-        shutil.copyfile(EDITION/name,folder/name)
-        check(sha(folder/name)==sha(EDITION/name),name)
-    shutil.copytree(EDITION/"modelo",folder/"modelo",dirs_exist_ok=True)
-    shutil.copytree(EDITION/"resultados",folder/"resultados",dirs_exist_ok=True)
-    check(not any(p.suffix.lower() in {".pdf",".xls",".xlsx",".docx"} for p in folder.rglob("*")), "archivo privado")
+    for name in (*RELEASE,"validacion.json"):
+        shutil.copyfile(CURRENT/name,folder/name)
+        check(sha(folder/name)==sha(CURRENT/name),name)
+    check({n.name for n in folder.iterdir()}==set(RELEASE)|{"validacion.json"},"archivo no autorizado")
     for name,key in [("public-theses","records"),("thesis-reports","reports"),("provisional-thesis-reports","reports")]:
         path=target/"data"/(name+".json")
         payload=read(path)
@@ -150,11 +230,37 @@ def install(target,report,row,links):
         else:
             check(len(selected)==1 and selected[0]["gate_status"]=="4/5","fase previa")
             payload[key]=unchanged
-        payload["published_as_of"]=max(payload.get("published_as_of",""),"2026-12-15")
+        payload["published_as_of"]=max(payload.get("published_as_of",""),"2026-12-21")
         write(path,payload)
         check(unchanged == [t for t in read(path)[key] if t["ticker"]!="RKLB"],"otros emisores")
     module=target/"src/thesis-report.mjs"
     src=module.read_text()
+    # Bind this delivery only in the staged site. Leave the historical source catalogue intact.
+    previous = read(EDITION/"destinos.json")
+    def replace_one(data,old,new):
+        check(data.count(old)==1, "anclaje de la revisión "+old[:30])
+        return data.replace(old,new)
+    src=replace_one(src, WEB, APPROVED_WEB)
+    length=len(report["source_text"].encode("utf-16-le"))//2
+    src=replace_one(src,"r.source_text.length!==351631","r.source_text.length!=="+str(length))
+    catalog=target/"src/public-theses.mjs"
+    data=catalog.read_text()
+    data=replace_one(data,'v.ticker==="RKLB" && v.record?.referenceDate==="2026-12-14"',
+                     'v.ticker==="RKLB" && v.record?.referenceDate==="2026-12-18"')
+    compact=lambda x:json.dumps(x,separators=(",",":"))
+    data=replace_one(data,compact(previous["sheets"]),compact(links["sheets"]))
+    data=replace_one(data,previous["pdf"]["id"],links["pdf"]["id"])
+    data=replace_one(data,'valuationCell(v.bear,percent)',
+                     '(isRklbEdition(v)&&v.bear==null?"Suspendida":valuationCell(v.bear,percent))')
+    data=replace_one(data,'v.bear??"N/D"', 'v.bear??(isRklbEdition(v)?"Suspendida":"N/D")')
+    catalog.write_text(data)
+    for file in (module,target/"src/site.mjs"):
+        text=src if file==module else file.read_text()
+        text,n=re.subn(r"public-theses\.mjs\?v=[0-9a-f]{12}","public-theses.mjs?v="+sha(catalog)[:12],text)
+        if file==module:
+            src=text
+        else:
+            file.write_text(text)
     key="export const THESIS_DOWNLOADS = Object.freeze({"
     check(src.count(key)==1 and '"RKLB":{"pdf"' not in src,"inventario de descargas")
     module.write_text(src.replace(key,key+'\n "RKLB":'+json.dumps(links,separators=(",",":"))+','))
@@ -180,13 +286,15 @@ const docs=verifyOfficialThesisDocuments(cat.official_documents,tickers,cat.offi
 const tab=publicThesisTableRows([{issuer:r}],map,new Map(),null,new Map(),docs,{standaloneArchives:true});
 const links=renderThesisDownloads("RKLB");
 for(const ref of Object.values(THESIS_DOWNLOADS.RKLB))assert(tab.includes(ref.id)&&links.includes(ref.id));
-for(const v of ["RKLB/index.html#sub-9-10-1","RKLB/modelo.html","10,58","5,23","20,18","28,36","18,58"])assert(tab.includes(v),v);
+for(const v of ["RKLB/index.html#sub-9-10-1","RKLB/modelo.html","26,62","13,17","31,46","14,88","12,01","Suspendida"])assert(tab.includes(v),v);
 const data=publicThesisCsv([{issuer:r}],map,new Map())[1];
-for(const [i,field] of [[6,"referencePrice"],[7,"bullCagr"],[8,"bearCagr"],[9,"baseCagr"],[10,"priceFor15"],[11,"baseTarget"],[21,"extraordinaryCagr"],[22,"extraordinaryTarget"]])assert.equal(data[i],r[field],field);
+for(const [i,field] of [[6,"referencePrice"],[7,"bullCagr"],[9,"baseCagr"],[10,"priceFor15"],[11,"baseTarget"],[21,"extraordinaryCagr"],[22,"extraordinaryTarget"]])assert.equal(data[i],r[field],field);
+assert.equal(data[8],"Suspendida");
 """],cwd=target,check=True)
-    print("RKLB · 389 destinos, recibo de 222 páginas, 18 reproducciones, ficha, web y CSV conciliados.")
+    print("RKLB · 389 destinos, recibo de 164 páginas, 35 reproducciones, ficha, web y CSV conciliados.")
 
 
 if __name__=="__main__":
-    install(Path(sys.argv[1]).resolve(), *verify())
+    verify()  # Historical regression for the archived edition.
+    install(Path(sys.argv[1]).resolve(), *reviewed_revision())
 
