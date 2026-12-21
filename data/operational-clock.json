@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-21T19:03:14.058748Z",
+  "checked_at_utc": "2026-12-21T19:08:38.076071Z",
   "debate": {
     "status": "already_settled"
   },
@@ -40,16 +40,19 @@
   "previous_session": "2026-12-18",
   "quote_budget": {
     "genetic_quote_minutes": {
-      "AKAM": "2026-12-21T19:03:00Z",
-      "DE": "2026-12-21T19:03:00Z",
-      "PCG": "2026-12-21T19:03:00Z",
-      "SBAC": "2026-12-21T19:03:00Z",
-      "SHW": "2026-12-21T19:03:00Z",
-      "SNPS": "2026-12-21T19:03:00Z"
+      "AKAM": "2026-12-21T19:08:00Z",
+      "DE": "2026-12-21T19:08:00Z",
+      "PCG": "2026-12-21T19:08:00Z",
+      "SBAC": "2026-12-21T19:08:00Z",
+      "SHW": "2026-12-21T19:07:00Z",
+      "SNPS": "2026-12-21T19:08:00Z"
     },
     "hard_symbol_limit": 250,
-    "missing_symbols": [],
-    "observed_symbols": 44,
+    "missing_symbols": [
+      "CDW",
+      "EXPD"
+    ],
+    "observed_symbols": 42,
     "omitted_algorithm_lanes": {},
     "requested_symbols": 44
   },
@@ -1843,114 +1846,111 @@
   "watch_checks": [
     {
       "backoff_minutes": 0,
-      "checked_at_utc": "2026-12-21T18:58:14.291602Z",
-      "gap_seconds": 60.000011,
+      "checked_at_utc": "2026-12-21T19:04:13.938598Z",
+      "gap_seconds": 60.000015,
       "genetic_quote_minutes": {
-        "AKAM": "2026-12-21T18:58:00Z",
-        "DE": "2026-12-21T18:58:00Z",
-        "PCG": "2026-12-21T18:58:00Z",
-        "SBAC": "2026-12-21T18:58:00Z",
-        "SHW": "2026-12-21T18:58:00Z",
-        "SNPS": "2026-12-21T18:58:00Z"
+        "AKAM": "2026-12-21T19:04:00Z",
+        "DE": "2026-12-21T19:04:00Z",
+        "PCG": "2026-12-21T19:04:00Z",
+        "SBAC": "2026-12-21T19:04:00Z",
+        "SHW": "2026-12-21T19:04:00Z",
+        "SNPS": "2026-12-21T19:04:00Z"
       },
       "missing": [],
       "observed": 44,
       "requested": 44,
-      "started_at_utc": "2026-12-21T18:58:10.000137Z"
+      "started_at_utc": "2026-12-21T19:04:10.000116Z"
     },
     {
       "backoff_minutes": 0,
-      "checked_at_utc": "2026-12-21T18:59:13.839475Z",
-      "gap_seconds": 59.999994,
+      "checked_at_utc": "2026-12-21T19:05:14.011146Z",
+      "gap_seconds": 59.999992,
       "genetic_quote_minutes": {
-        "AKAM": "2026-12-21T18:59:00Z",
-        "DE": "2026-12-21T18:59:00Z",
-        "PCG": "2026-12-21T18:59:00Z",
-        "SBAC": "2026-12-21T18:59:00Z",
-        "SHW": "2026-12-21T18:59:00Z",
-        "SNPS": "2026-12-21T18:59:00Z"
+        "AKAM": "2026-12-21T19:05:00Z",
+        "DE": "2026-12-21T19:05:00Z",
+        "PCG": "2026-12-21T19:05:00Z",
+        "SBAC": "2026-12-21T19:05:00Z",
+        "SHW": "2026-12-21T19:05:00Z",
+        "SNPS": "2026-12-21T19:05:00Z"
       },
       "missing": [],
       "observed": 44,
       "requested": 44,
-      "started_at_utc": "2026-12-21T18:59:10.000131Z"
+      "started_at_utc": "2026-12-21T19:05:10.000108Z"
     },
     {
       "backoff_minutes": 0,
-      "checked_at_utc": "2026-12-21T19:00:14.080343Z",
-      "gap_seconds": 59.999961,
+      "checked_at_utc": "2026-12-21T19:06:38.082056Z",
+      "gap_seconds": 60.00002,
       "genetic_quote_minutes": {
-        "AKAM": "2026-12-21T19:00:00Z",
-        "DE": "2026-12-21T19:00:00Z",
-        "PCG": "2026-12-21T19:00:00Z",
-        "SBAC": "2026-12-21T19:00:00Z",
-        "SHW": "2026-12-21T19:00:00Z",
-        "SNPS": "2026-12-21T19:00:00Z"
-      },
-      "missing": [],
-      "observed": 44,
-      "requested": 44,
-      "started_at_utc": "2026-12-21T19:00:10.000092Z"
-    },
-    {
-      "backoff_minutes": 0,
-      "checked_at_utc": "2026-12-21T19:01:38.081453Z",
-      "gap_seconds": 60.000032,
-      "genetic_quote_minutes": {
-        "AKAM": "2026-12-21T19:01:00Z",
-        "DE": "2026-12-21T19:01:00Z",
-        "PCG": "2026-12-21T19:01:00Z",
-        "SBAC": "2026-12-21T19:00:00Z",
-        "SHW": "2026-12-21T19:01:00Z",
-        "SNPS": "2026-12-21T19:01:00Z"
+        "AKAM": "2026-12-21T19:06:00Z",
+        "DE": "2026-12-21T19:05:00Z",
+        "PCG": "2026-12-21T19:06:00Z",
+        "SBAC": "2026-12-21T19:06:00Z",
+        "SHW": "2026-12-21T19:06:00Z",
+        "SNPS": "2026-12-21T19:06:00Z"
       },
       "genetic_refresh": {
-        "checked_at_utc": "2026-12-21T19:01:38.081453Z",
+        "checked_at_utc": "2026-12-21T19:06:38.082056Z",
         "provider_status": null,
         "received": [],
         "requested": [
-          "SBAC"
+          "DE"
         ]
       },
       "missing": [],
       "observed": 44,
-      "primary_checked_at_utc": "2026-12-21T19:01:14.860534Z",
+      "primary_checked_at_utc": "2026-12-21T19:06:14.010713Z",
       "requested": 44,
-      "started_at_utc": "2026-12-21T19:01:10.000124Z"
+      "started_at_utc": "2026-12-21T19:06:10.000128Z"
     },
     {
       "backoff_minutes": 0,
-      "checked_at_utc": "2026-12-21T19:02:14.367764Z",
-      "gap_seconds": 59.99999,
+      "checked_at_utc": "2026-12-21T19:07:14.272014Z",
+      "gap_seconds": 60.000001,
       "genetic_quote_minutes": {
-        "AKAM": "2026-12-21T19:02:00Z",
-        "DE": "2026-12-21T19:02:00Z",
-        "PCG": "2026-12-21T19:02:00Z",
-        "SBAC": "2026-12-21T19:02:00Z",
-        "SHW": "2026-12-21T19:02:00Z",
-        "SNPS": "2026-12-21T19:02:00Z"
+        "AKAM": "2026-12-21T19:07:00Z",
+        "DE": "2026-12-21T19:07:00Z",
+        "PCG": "2026-12-21T19:07:00Z",
+        "SBAC": "2026-12-21T19:07:00Z",
+        "SHW": "2026-12-21T19:07:00Z",
+        "SNPS": "2026-12-21T19:07:00Z"
       },
-      "missing": [],
-      "observed": 44,
+      "missing": [
+        "EXPD"
+      ],
+      "observed": 43,
       "requested": 44,
-      "started_at_utc": "2026-12-21T19:02:10.000114Z"
+      "started_at_utc": "2026-12-21T19:07:10.000129Z"
     },
     {
       "backoff_minutes": 0,
-      "checked_at_utc": "2026-12-21T19:03:14.058748Z",
-      "gap_seconds": 59.999987,
+      "checked_at_utc": "2026-12-21T19:08:38.076071Z",
+      "gap_seconds": 59.999996,
       "genetic_quote_minutes": {
-        "AKAM": "2026-12-21T19:03:00Z",
-        "DE": "2026-12-21T19:03:00Z",
-        "PCG": "2026-12-21T19:03:00Z",
-        "SBAC": "2026-12-21T19:03:00Z",
-        "SHW": "2026-12-21T19:03:00Z",
-        "SNPS": "2026-12-21T19:03:00Z"
+        "AKAM": "2026-12-21T19:08:00Z",
+        "DE": "2026-12-21T19:08:00Z",
+        "PCG": "2026-12-21T19:08:00Z",
+        "SBAC": "2026-12-21T19:08:00Z",
+        "SHW": "2026-12-21T19:07:00Z",
+        "SNPS": "2026-12-21T19:08:00Z"
       },
-      "missing": [],
-      "observed": 44,
+      "genetic_refresh": {
+        "checked_at_utc": "2026-12-21T19:08:38.076071Z",
+        "provider_status": null,
+        "received": [],
+        "requested": [
+          "SHW"
+        ]
+      },
+      "missing": [
+        "CDW",
+        "EXPD"
+      ],
+      "observed": 42,
+      "primary_checked_at_utc": "2026-12-21T19:08:14.054552Z",
       "requested": 44,
-      "started_at_utc": "2026-12-21T19:03:10.000101Z"
+      "started_at_utc": "2026-12-21T19:08:10.000125Z"
     }
   ]
 }
