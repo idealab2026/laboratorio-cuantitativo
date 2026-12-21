@@ -1,0 +1,259 @@
+{
+  "schema_version": 1,
+  "status": "machine_first_pass",
+  "reviewed_at_utc": "2026-12-21T09:44:30.448217+00:00",
+  "source_identity": "Buy The Dip YouTube channel",
+  "transport": {
+    "kind": "official_podcast_mirror",
+    "provider": "iVoox",
+    "guid": "https://www.ivoox.com/77190344",
+    "published_date": "2021-10-22",
+    "youtube_video_id": "pAXjun7SU50",
+    "match_score": 0.873939,
+    "audio_bytes_processed_transiently": 25249795
+  },
+  "models": {
+    "asr": {
+      "language": "es",
+      "language_probability": 1.0,
+      "duration_seconds": 3156.2188125,
+      "word_count": 8551,
+      "segment_count": 480,
+      "model": "small"
+    },
+    "semantic": {
+      "repo": "Qwen/Qwen3-4B-GGUF",
+      "file": "Qwen3-4B-Q4_K_M.gguf"
+    }
+  },
+  "metadata": {
+    "video_id": "pAXjun7SU50",
+    "youtube_url": "https://www.youtube.com/watch?v=pAXjun7SU50",
+    "title": "BUY THE DIP PODCAST EPISODIO 61: Los MEJORES SECTORES para IVERTIR EN BOLSA",
+    "category": "macro_market",
+    "guest_likely": false,
+    "podcast_guid": "https://www.ivoox.com/77190344",
+    "published_date": "2021-10-22",
+    "source": "official_podcast_mirror",
+    "match_score": 0.873939
+  },
+  "analysis": {
+    "episode_summary": "El episodio analiza oportunidades de inversión en sectores como gas natural, uranio, minería y defensa francesa, destacando disparidades de precios, posibles ganancias en sectores con momentum, y riesgos asociados a volatilidad y percepción del mercado. Se sugieren estrategias de inversión en empresas específicas, como Chevian Energy, Base Load Energy, Orézon y Black Rock Silver, con enfoque en márgenes de beneficio y oportunidades de valor. También se mencionan desafíos como la dependencia de materias primas, la calificación crediticia de ciertas empresas, y la incertidumbre sobre la viabilidad de proyectos. Se anticipan efectos macroeconómicos en sectores industriales y agrícolas debido al próximo invierno, y se sugiere una estrategia de inversión a través de opciones aprovechando el spread de precios del gas. El análisis reconoce riesgos elevados en sectores como la minería y la defensa, pero argumenta que el potencial de alto rendimiento justifica el riesgo por la naturaleza del sector y la posibilidad de descubrimientos específicos.",
+    "process": {
+      "idea_generation": [],
+      "quality": [],
+      "balance_sheet": [],
+      "valuation": [],
+      "cycle_macro": [],
+      "entry": [],
+      "sizing": [],
+      "add_hold": [],
+      "exit": [],
+      "risk": [],
+      "technical": [],
+      "management": [],
+      "mistakes": []
+    },
+    "candidate_rules": [
+      {
+        "rule": "paráfrasis compacta",
+        "scope": "hosts",
+        "confidence": 0.0,
+        "evidence_timestamps": [],
+        "automation_proxy": "variable/cálculo posible o null",
+        "cross_video_confirmation_required": true
+      }
+    ],
+    "contradictions_or_uncertainties": [],
+    "named_examples": [],
+    "automation_readiness": "low"
+  },
+  "chunk_evidence": [
+    {
+      "evidence": [
+        {
+          "stage": "valuation",
+          "paraphrase": "El análisis destaca la disparidad de precios del gas natural entre Estados Unidos, Europa y Asia, con un spread significativo que podría generar oportunidades de inversión.",
+          "timestamp": "00:02:17",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Se sugiere invertir en empresas relacionadas con el gas, como Chevian Energy, debido a su posición dominante en el mercado de terminales de LNG y su crecimiento potencial.",
+          "timestamp": "00:04:48",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Se menciona la posibilidad de que Rusia no inunde el mercado de gas en Europa, lo que podría afectar la tesis de inversión en el sector.",
+          "timestamp": "00:07:05",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "Se señala que el invierno próximo podría aumentar la demanda de gas, lo que podría intensificar la escasez y elevar los precios, afectando sectores industriales y agrícolas.",
+          "timestamp": "00:09:14",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El podcast analiza oportunidades de inversión en el sector del gas natural debido a la disparidad de precios entre regiones, sugiere invertir en empresas como Chevian Energy, menciona riesgos relacionados con la exportación de gas ruso a Europa y anticipa efectos macroeconómicos en sectores industriales y agrícolas debido al próximo invierno.",
+      "chunk": 1
+    },
+    {
+      "evidence": [
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "Se anticipa una inflación en precios de energía que podría generar oportunidades de inversión en sectores como minerales y roya altís, donde los márgenes se verían afectados por la subida de precios del gas y carbón.",
+          "timestamp": "00:11:24",
+          "scope": "hosts",
+          "confidence": 0.8
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Se sugiere una estrategia de inversión en empresas que se benefician de la inflación energética, como la roya altís, que no sufre los impactos de los precios de la energía, mientras que otras industrias sí.",
+          "timestamp": "00:11:35",
+          "scope": "hosts",
+          "confidence": 0.7
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Se menciona la volatilidad de los mercados debido a la dependencia de materias primas y la posibilidad de que un evento en un país como India afecte a otros, como España, generando inestabilidad en los precios.",
+          "timestamp": "00:12:49",
+          "scope": "hosts",
+          "confidence": 0.6
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Se analiza el precio del gas en Europa y Estados Unidos, comparándolo con el del petróleo, sugiriendo que un barril de petróleo podría valer alrededor de 200 dólares, lo cual es un nivel elevado y no sostenible a largo plazo.",
+          "timestamp": "00:17:03",
+          "scope": "hosts",
+          "confidence": 0.7
+        },
+        {
+          "stage": "exit",
+          "paraphrase": "Se propone una estrategia de inversión a través de opciones, aprovechando el spread entre precios del gas en Europa y Estados Unidos, aunque con ciertas incertidumbres sobre la viabilidad del proyecto.",
+          "timestamp": "00:21:12",
+          "scope": "hosts",
+          "confidence": 0.6
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento aborda una estrategia de inversión basada en la inflación energética y su impacto en sectores específicos, destacando oportunidades en empresas como la roya altís, la volatilidad de los mercados debido a la dependencia de materias primas, y la posibilidad de inversiones a través de opciones aprovechando el spread de precios del gas. Se mencionan desafíos como la calificación crediticia de ciertas empresas y la incertidumbre sobre la viabilidad de proyectos, aunque se sugiere una estrategia de inversión con un enfoque en márgenes de beneficio y riesgos asociados a la volatilidad de los precios energéticos.",
+      "chunk": 2
+    },
+    {
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "El analista menciona una estrategia de inversión en el sector de uranio, enfocada en empresas de exploración que pueden detectar uranio en zonas específicas, con un enfoque en la inversión en una empresa llamada Base Load Energy, que ha tenido un buen rendimiento en un mes.",
+          "timestamp": "00:27:00",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "El analista compara el tamaño del sector de uranio con otros sectores, destacando que la capitalización bursátil de las mineras de uranio es significativamente menor que los fondos de inversión propuestos, lo que sugiere potencial de crecimiento.",
+          "timestamp": "00:25:13",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "El analista reconoce que la inversión en el sector de uranio tiene un riesgo elevado, pero argumenta que la naturaleza del sector y la posibilidad de descubrimientos de uranio en zonas específicas justifican el riesgo por el potencial de alto rendimiento.",
+          "timestamp": "00:27:52",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El analista describe una estrategia de inversión en el sector de uranio, enfocada en empresas de exploración que pueden detectar uranio en zonas específicas, con un enfoque en la inversión en una empresa llamada Base Load Energy, que ha tenido un buen rendimiento en un mes. También compara el tamaño del sector de uranio con otros sectores, destacando que la capitalización bursátil de las mineras de uranio es significativamente menor que los fondos de inversión propuestos, lo que sugiere potencial de crecimiento. Reconoce que la inversión en el sector tiene un riesgo elevado, pero argumenta que la naturaleza del sector y la posibilidad de descubrimientos de uranio en zonas específicas justifican el riesgo por el potencial de alto rendimiento.",
+      "chunk": 3
+    },
+    {
+      "evidence": [
+        {
+          "stage": "valuation",
+          "paraphrase": "El análisis indica que las mineras de oro y plata tienen buenos márgenes de beneficio y un sector en depresión, con oportunidades de inversión ahora debido a la pesimista percepción del mercado.",
+          "timestamp": "00:34:38",
+          "scope": "hosts",
+          "confidence": 0.8
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Se sugiere invertir en empresas como Orézon y Black Rock Silver, que tienen buenas operaciones y un buen desempeño financiero, con un enfoque en sectores con momentum y oportunidades de valor.",
+          "timestamp": "00:36:03",
+          "scope": "hosts",
+          "confidence": 0.7
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "El análisis menciona que el sector de la minería está en una fase de depresión, con una percepción pesimista del mercado, lo que podría generar riesgos de valoración y volatilidad.",
+          "timestamp": "00:36:16",
+          "scope": "hosts",
+          "confidence": 0.6
+        },
+        {
+          "stage": "technical",
+          "paraphrase": "Se menciona un gráfico que muestra un aumento espectacular en los flujos de efectivo de las mineras, desde 1996 hasta hoy, indicando una mejora significativa en su desempeño financiero.",
+          "timestamp": "00:38:21",
+          "scope": "hosts",
+          "confidence": 0.7
+        },
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "Se sugiere que el sector de la vivienda está en una fase de depresión, con construcciones en niveles inferiores a los años anteriores, pero con posibles oportunidades de inversión en empresas con vientos de cola.",
+          "timestamp": "00:44:00",
+          "scope": "hosts",
+          "confidence": 0.6
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis de inversión sugiere oportunidades en sectores como minería y vivienda, con enfoque en empresas con buen desempeño financiero y percepción del mercado pesimista. Se destacan oportunidades de inversión en empresas como Orézon y Black Rock Silver, con un enfoque en sectores con momentum y valoración atractiva, aunque con riesgos de volatilidad y percepción del mercado.",
+      "chunk": 4
+    },
+    {
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "El análisis menciona empresas francesas de defensa como Naval Group y Asalt Aviation, que podrían tener oportunidades debido a la independencia de Francia en relación con la Unión Europea.",
+          "timestamp": "00:46:14",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Se sugiere que empresas como Bruxfield Infraestructura y Partners podrían ser interesantes debido a su presencia en el sector de infraestructura y seguridad nacional, con múltiplos en máximos históricos.",
+          "timestamp": "00:48:38",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Se advierte que no se tiene un catalizador claro para las inversiones, y que se debe ser cauteloso con empresas que tienen situaciones especiales, aunque su potencial es alto.",
+          "timestamp": "00:50:01",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis discute oportunidades en empresas francesas de defensa y de infraestructura, destacando su potencial en el sector de seguridad nacional, aunque con un enfoque cauteloso debido a la falta de claridad en los catalizadores de inversión.",
+      "chunk": 5
+    }
+  ],
+  "copyright_note": "No audio or verbatim transcript is persisted; only derived paraphrases."
+}
