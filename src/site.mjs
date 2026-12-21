@@ -10,7 +10,7 @@ import {verifyOperationsAudit,renderOperationsAudit,installAuditChartInteraction
 import {parseLocalPaperResults,parseLocalPaperCurves,summarizePrivatePaper} from "./private-paper.mjs?v=4baff08a2202";
 import {signalResearchSummary,methodCatalog} from "./paper-methods.mjs";
 import {parseLocalCagr2031} from "./private-theses.mjs";
-import {verifyPublicTheses,verifyOfficialThesisDocuments,publicResearchRows,orderedThesisRows,publicThesisTableRows,publicThesisDetail,publicThesisCsv,verifyPublicCloseFeed} from "./public-theses.mjs?v=8ab83afa9c36";
+import {verifyPublicTheses,verifyOfficialThesisDocuments,publicResearchRows,orderedThesisRows,publicThesisTableRows,publicThesisDetail,publicThesisCsv,verifyPublicCloseFeed} from "./public-theses.mjs?v=074bb1bb85e5";
 import {artificialCampaignComparison} from "./paper-ledger.mjs";
 import {loadRoster as loadCentralRoster} from "./central-roster.mjs?v=830c1cd10c4b";
 import {loadCandidates} from "./central-candidates.mjs?v=a71d72b02386";
@@ -244,6 +244,12 @@ function thesisView(){
   url.hash=location.hash==="#cash-94"?"#sub-9-4":location.hash;
   location.replace(url);
   return '<p><a href="./revision/DUOL/index.html">Abrir la tesis provisional de Duolingo</a></p>';
+ }
+ if(ticker==="AMZN"&&state.fullReports.get(ticker)?.version==="AMZN · 2026-12-21 · R5"){
+  const url=new URL("./reports/AMZN/index.html",location.href);
+  url.hash=location.hash==="#cash-94"?"#e9.4":location.hash.replace(/^#sub-(\d+(?:-\d+)*)$/,(_,key)=>"#e"+key.replaceAll("-","."));
+  location.replace(url);
+  return '<p><a href="./reports/AMZN/index.html">Abrir la tesis de Amazon</a></p>';
  }
  if(ticker==="META"&&state.fullReports.get(ticker)?.version==="META · 2026-12-20 · 9.4.6"){
   const url=new URL("./reports/META/index.html",location.href);

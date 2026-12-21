@@ -201,6 +201,30 @@ REPOSITORY.update({"scripts/package_msft.py", "scripts/msft_sources.mjs"})
 REPOSITORY.update("research/msft/2026-12-15/" + name for name in (
     "index.html", "modelo.py", "estres.py", "mercado.py", "hipotesis.json", "observado.json", "entrega.json", "revision.json"
 ))
+REPOSITORY.add("scripts/package_amzn.py")
+REPOSITORY.update("research/amzn/2026-12-21/" + name for name in (
+    "entrega.json",
+    "escenarios.csv",
+    "index.html",
+    "registro.json",
+    "replica/LEEME.md",
+    "replica/Modelo/calendario.py",
+    "replica/Modelo/comparables.json",
+    "replica/Modelo/contrastes.py",
+    "replica/Modelo/datos.json",
+    "replica/Modelo/ensayos.py",
+    "replica/Modelo/escenarios.csv",
+    "replica/Modelo/escenarios.json",
+    "replica/Modelo/motor.py",
+    "replica/Modelo/registro_motor.json",
+    "replica/Modelo/series.json",
+    "replica/Modelo/sesiones.csv",
+    "replica/Modelo/tablas.json",
+    "replica/Modelo/vencimientos.csv",
+    "replica/Método/previo.md",
+    "replica/Método/selector.py",
+    "revision.json",
+))
 REPOSITORY.add("scripts/package_adbe.py")
 REPOSITORY.update("research/adbe/2026-12-15/" + name for name in (
     "index.html", "modelo.py", "pruebas.py", "datos.json", "calculos.json", "entrega.json", "validacion.json"
