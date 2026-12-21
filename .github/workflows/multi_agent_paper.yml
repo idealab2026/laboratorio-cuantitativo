@@ -8,10 +8,12 @@ on:
     paths:
       - 'multi_agent/**'
       - '.github/workflows/multi_agent_paper.yml'
+  # A release checks the implementation, but supplies no closing prices.
   push:
     branches: [main]
     paths:
       - 'multi_agent/run.py'
+      - '.github/workflows/multi_agent_paper.yml'
   schedule:
     # After common XNYS close capture; the shared clock observes subsequent opens.
     - cron: '31 3 * * 2-6'
@@ -59,7 +61,7 @@ jobs:
     if: >-
       github.ref == 'refs/heads/main' &&
       github.repository == 'idealab2026/laboratorio-cuantitativo' &&
-      (github.event_name == 'workflow_run' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'push') &&
+      (github.event_name == 'workflow_run' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') &&
       vars.MIDAS_YAHOO_RIGHTS_CONFIRMED == 'true'
     concurrency:
       group: midas-clock-production
