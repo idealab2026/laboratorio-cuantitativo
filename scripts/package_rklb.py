@@ -129,7 +129,7 @@ def verify():
 
 CURRENT = ROOT / "research/rklb/2026-12-21"
 RELEASE = ("index.html", "modelo.html", "calculos.json", "modelo.json", "resultados.json", "replicar.py")
-APPROVED_WEB = "bf31d381028e9dd92976fe78651bec86958b35a2f3ae92579db791383eecadf4"
+APPROVED_WEB = "f001587c759f9f6712fe3f36d86205985426399df16b6e6a397d0dcc5f45a26b"
 APPROVED_PDF = "b820a3a1cd30e4f9a251e626d18be463f9cf6e5f9c21a3b1b36ebeb29760c582"
 
 
@@ -149,6 +149,8 @@ def reviewed_revision():
           and all(item["status"]=="401" for item in receipt["access"].values()), "entregas privadas")
     article = (CURRENT/"index.html").read_text()
     check_evidence("RKLB",article,receipt,row,snapshot["downloads"]["pdf"],ROOT)
+    check(".review-cover .r-about{font:17px/1.5 Georgia;color:#fff}" in article,
+          "contraste del resumen de portada aprobado")
     for name in (*RELEASE,"entrega.json","validacion.json"):
         content = (CURRENT/name).read_text()
         for item in snapshot["downloads"].values():
