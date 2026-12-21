@@ -2,11 +2,11 @@
 
 Fuente canónica: https://www.youtube.com/@Buy_The_Dip
 
-- Vídeos inventariados: **310**
+- Vídeos inventariados: **311**
 - Captions utilizables: **0** (0.00 %)
 - Transporte captions: **blocked_or_unavailable** · canary=False
-- Formatos: **{'long': 281, 'live': 27, 'short': 2}**
-- Categorías derivadas: **{'portfolio_update': 52, 'company_or_theme': 159, 'macro_market': 44, 'sector_theme': 32, 'methodology': 6, 'guest_interview': 15, 'short': 2}**
+- Formatos: **{'long': 282, 'live': 27, 'short': 2}**
+- Categorías derivadas: **{'portfolio_update': 50, 'company_or_theme': 160, 'macro_market': 43, 'sector_theme': 34, 'methodology': 5, 'guest_interview': 17, 'short': 2}**
 
 ## Señales recurrentes
 
@@ -34,7 +34,6 @@ Fuente canónica: https://www.youtube.com/@Buy_The_Dip
 - s/f · **2024 TODO LO QUE HEMOS APRENDIDO  | BUY THE DIP PODCAST** · methodology · score 12.00 · https://www.youtube.com/watch?v=GuTe-zWK7Ag
 - s/f · **Análisis técnico y Value Investing  BUY THE DIP PODCAST** · methodology · score 12.00 · https://www.youtube.com/watch?v=MJcwJg8nJTY
 - s/f · **Cómo buscar, analizar e INVERTIR en EMPRESAS  | BUY THE DIP PODCAST** · methodology · score 12.00 · https://www.youtube.com/watch?v=NjMXlb6pPDc
-- s/f · **El Lado Oscuro de las Inversiones: Nuestros Fracasos | BUY THE DIP PODCAST** · methodology · score 12.00 · https://www.youtube.com/watch?v=ckJ0cRRc7DE
 - s/f · **Nuestra Cartera de INVERSIÓN en AGOSTO | BUY THE DIP PODCAST** · portfolio_update · score 8.00 · https://www.youtube.com/watch?v=-EL1QLkTi_A
 - s/f · **Nuestra Cartera de INVERSIÓN en MAYO-JUNIO | BUY THE DIP PODCAST** · portfolio_update · score 8.00 · https://www.youtube.com/watch?v=2bLJzZR9hxw
 - s/f · **🌹 La CARTERA de INVERSIÓN de PEDRO SANCHEZ | BUY THE DIP PODCAST** · portfolio_update · score 8.00 · https://www.youtube.com/watch?v=3GH3BmBL5eA
@@ -54,6 +53,7 @@ Fuente canónica: https://www.youtube.com/@Buy_The_Dip
 - s/f · **Nuestra Cartera de INVERSIÓN en Junio | BUY THE DIP PODCAST** · portfolio_update · score 8.00 · https://www.youtube.com/watch?v=J-ttbHPHfOM
 - s/f · **BUY THE DIP PODCAST: EPISODIO 12 RESUMEN DEL MES DE JULIO** · portfolio_update · score 8.00 · https://www.youtube.com/watch?v=LAMPycsBl58
 - s/f · **Javier Acción y su cartera de INVERSIÓN | BUY THE DIP PODCAST** · portfolio_update · score 8.00 · https://www.youtube.com/watch?v=MEDzHAw8emY
+- s/f · **Nuestra CARTERA y RENTABILIDAD del AÑO | BUY THE DIP PODCAST** · portfolio_update · score 8.00 · https://www.youtube.com/watch?v=Nn-ENiVL-JE
 
 ## Topics no supervisados
 
