@@ -237,6 +237,10 @@ REPOSITORY.update("research/adbe/2026-12-15/" + name for name in (
     "index.html", "modelo.py", "pruebas.py", "datos.json", "calculos.json", "entrega.json", "validacion.json"
 ))
 REPOSITORY.update({"scripts/package_pltr.py", "scripts/thesis_growth.py", "scripts/test_thesis_growth.py"})
+REPOSITORY.update({"scripts/thesis_archive.mjs","scripts/thesis_archive.py","scripts/pltr_archive.py",
+                   "scripts/test_thesis_archive.py"})
+REPOSITORY.update("research/pltr/2026-12-21-947-archivo/" + name for name in (
+    "index.html", "calculos.html", "calculos.json", "entrega.json", "validacion.json"))
 REPOSITORY.update("research/pltr/2026-12-21-947/" + name for name in (
     "index.html", "calculos.html", "calculos.json", "entrega.json", "validacion.json"))
 REPOSITORY.update("research/pltr/2026-12-15/" + name for name in (

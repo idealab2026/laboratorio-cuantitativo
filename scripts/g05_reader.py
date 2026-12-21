@@ -6,7 +6,7 @@ from urllib.parse import urlparse
 from thesis_contract import require
 
 
-def render_checks(dist, ticker, *, provisional=False):
+def render_checks(dist, ticker, *, provisional=False, archive=None):
     from playwright.sync_api import sync_playwright
     dist = Path(dist).resolve()
     site = "/laboratorio-cuantitativo/"
@@ -37,6 +37,9 @@ def render_checks(dist, ticker, *, provisional=False):
             for width, medium in [(1366,"screen"),(390,"screen"),(695,"print")]:
                 page.set_viewport_size({"width":width,"height":920})
                 page.emulate_media(media=medium)
+                if archive and medium=="screen":
+                    from thesis_archive import exercise
+                    exercise(page,archive)
                 result = page.evaluate("""() => {
                   const print=matchMedia("print").matches;
                   const two=print||innerWidth>=820;

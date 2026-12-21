@@ -13,6 +13,7 @@ import re
 from audit_thesis_standard import load_thesis_framework
 from thesis_contract import (Tree, document_nodes, print_inventory, require,
                              schema_digest, series_or_columns, verify_equations)
+import thesis_archive
 from thesis_identity import HANDLE, COVER_STYLE, FIGURE_PRINT_STYLE, identity_layer
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -193,6 +194,8 @@ def inspect(path, ticker, pdf):
     doc = read(path.parent/"entrega.json")
     result = check_web(ticker, path.read_text())
     result.update(check_pdf(pdf, ticker, doc["record"]))
+    index, data = thesis_archive.audit(ticker, path.read_text())
+    result["archive"] = dict(index=index,print=thesis_archive.inspect_pdf(pdf, data))
     require(result["pdf"] == doc["downloads"]["pdf"]["sha256"] and
             result["web"] == doc["report"]["html_sha256"], "huellas y entrega")
     require(FIGURE_PRINT_STYLE in path.read_text(), "falta el estilo de impresión de figuras")
@@ -242,7 +245,7 @@ def registered(reports, files, registry):
             continue
         if symbol in LEGACY_HTML and symbol in reports and files.get(symbol)==LEGACY_HTML[symbol]:
             continue
-        if (symbol == "HIMS" and symbol in files and reports.get(symbol,{}).get("reviewedHimsEdition")=="2026-12-12"
+        if (symbol == "HIMS" and files.get(symbol)=="76469614ab489616ca3faa44e33a314c3776dd1ab1d785ba6e7bf58769d68406" and reports.get(symbol,{}).get("reviewedHimsEdition")=="2026-12-12"
                 and read(PILOT/"PRINT_REVIEW.json")["pdf"]["sha256"] ==
                 "9261cd80cc2b1f9da5d6a888f779e56740e4dc46426ad181aa7407f2d4d5e3d6"):
             # HIMS goes through audit_hims_complete_release and verify_publication.
@@ -260,6 +263,11 @@ def check_release(dist):
     records = {r["ticker"]:r for r in read(dist/"data/public-theses.json")["records"]}
     files = {f.parent.name:sha(f) for f in (dist/"reports").glob("*/index.html")}
     registered(reports, files, registry)
+    # A provisional reading copy cannot silently replace an approved thesis.
+    for preview in (dist/"revision").glob("*/index.html"):
+        require(preview.parent.name=="DUOL" and
+                sha(preview)=="0a0f67cb7145dd1d53b915da6daab9310487a2c5cb8e36a0c21754f98d48c3c5",
+                "lector provisional nuevo sin revisión documental")
     for ticker, locator in registry.items():
         path = ROOT/locator["path"]
         require(path.resolve().is_relative_to((ROOT/"research").resolve()) and sha(path)==locator["sha256"],
@@ -270,7 +278,8 @@ def check_release(dist):
         reviewed = article
         expected = dict(doc["report"],publication_gate="approved")
         require(expected["html_sha256"] == seal["web"], "original sin vincular")
-        if ticker in ("MSFT", "META"):
+        historical = thesis_archive.frozen(ticker,locator["sha256"],files[ticker])
+        if historical and ticker in ("MSFT", "META"):
             # The sealed print evidence still refers to the original. Independently
             # pin the complete served page and only permit the exact archive splice.
             if ticker == "META":
@@ -296,7 +305,10 @@ def check_release(dist):
         from thesis_growth import check_growth
         check_growth(path, ticker, dist, seal, records[ticker])
         from g05_reader import render_checks
-        render_checks(dist, ticker)
+        archive = None if historical else thesis_archive.verify(ticker,article,seal)
+        render_checks(dist, ticker, archive=archive)
+        if historical:
+            print("Archivo documental histórico sin nueva homologación", ticker)
         print("G05.04 · edición y lector verificados", ticker, files[ticker])
 
 

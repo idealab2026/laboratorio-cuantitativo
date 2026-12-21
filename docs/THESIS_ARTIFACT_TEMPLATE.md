@@ -596,3 +596,21 @@ Antes de sustituir el PDF, ejecutar `scripts/g05_editorial.py --inspect RUTA_HTM
 Añadir a cada expediente el registro de crecimiento del protocolo. Guardar la decisión fechada de G02 y su huella antes de recalcular, la matriz anual, fuentes con fecha de disponibilidad, referencias de HTML, PDF y hoja, ensayos de ida y vuelta y cinco dictámenes. En cada fila separar dato, decisión y cálculo. Registrar el motivo específico si una alternativa o un horizonte carecen de observaciones comparables.
 
 En `calculos.json`, objeto `growth`, registrar version 9.4.7, ticker, cutoff, decision y decision_sha256, status (conditional o supported), series y tests. Cada serie identifica driver, unit, source, available, mechanism, counter, duration, trigger, review y rows. Cada fila contiene año, nivel, incremento, tasa y cambio de tasa (null si no hay base positiva). Partir de dos niveles de referencia y cubrir todos los años hasta el horizonte. Indicar baseYear y periodo de cierre en horizon. Detallar las alternativas constant_rate y constant_delta y las pruebas lower, upper con su magnitud común, variable y efecto. Repetir por cada impulsor material. Incluir pruebas adicionales de margen y duración y diferencias contra la versión previa. La huella del archivo se incorpora en files del recibo firmado. Usar scripts/thesis_growth.py desde G05 antes de publicar y revisar el contenido de manera independiente. La plantilla incluye los controles de la edición 9.4.7 de PLTR como ejemplo de implementación.
+
+## G05.04 · Acta documental independiente · 21/12/2026
+
+Obligatoria en cada tesis nueva o revisada. Registrar emisor, edición, autor, revisor independiente, fecha, alcance, expediente anterior y correcciones. Para cada fila guardar resultado, evidencia privada y su SHA-256. Una fila pendiente, rechazada o sin prueba bloquea la publicación. Repetir el control si se modifica cualquier archivo de la entrega.
+
+| Clave | Evidencia verificable | Dictamen y huella |
+|---|---|---|
+| hims | Comparación visual con el archivo HIMS y justificación de las familias del emisor | Pendiente |
+| desktop | Cabecera, ficha, secciones, enlaces, grupos, formatos y legibilidad en escritorio | Pendiente |
+| mobile | Lectura, apertura y navegación sin recortes en móvil | Pendiente |
+| search | Búsqueda positiva, sin resultados, alias y restauración de grupos y recuentos | Pendiente |
+| index | Correspondencia con 12.1 y 9.4, originales, complementos, fechas, títulos y destinos sin duplicar | Pendiente |
+| print | Páginas reales tras la conclusión, familias completas, códigos, formatos y destinos del PDF | Pendiente |
+| permissions | Enlaces públicos y denegación anónima de documentos privados | Pendiente |
+
+Guardar la salida de `--inspect` en `editorial.archive` con `index` y `print`. Incorporar al recibo `archive_review` con estado `status` igual a `PASS`, la huella del dictamen independiente G05 en `review`, la huella del índice en `index`, las de los archivos en `web` y `pdf` y las siete huellas en `evidence`. El dictamen documental se separa de las reservas económicas. Archivar el cotejo del paquete de publicación y de la entrega servida en G05.07.
+
+El generador recibe el índice con `index_rows` y un manifiesto con `groups` (familias), `labels` (familia y título por primer código de cada destino), `sources` (usos de valoración y sus códigos), `permissions` y, si procede, `supplement` (código, título y URL adicional). Los alias y formatos se derivan de los originales. Conservar el manifiesto en el lector. El revisor contrasta las clasificaciones, los formatos y los enlaces con las fuentes originales.
