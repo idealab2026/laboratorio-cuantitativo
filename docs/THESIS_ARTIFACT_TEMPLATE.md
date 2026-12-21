@@ -1,6 +1,6 @@
 # MIDAS · plantilla de evidencia y control de tesis
 
-Versión metodológica 2026-12-14.2. Contrato de archivo compatible con 2026-12-08. Usar con el protocolo y el estándar editorial institucional. La plantilla especifica información necesaria; rellenar casillas no acredita aprobación. Las tablas públicas de cifras, fuentes y cálculos deben ser legibles dentro del informe o su modelo público vinculado. Actas, logs y exploraciones descartadas permanecen en el archivo de trabajo.
+Versión procedimental 9.4.7 · 21/12/2026. Base metodológica 2026-12-14.2. Contrato de archivo compatible con 2026-12-08. Usar con el protocolo y el estándar editorial institucional. La plantilla especifica información necesaria; rellenar casillas no acredita aprobación. Las tablas públicas de cifras, fuentes y cálculos deben ser legibles dentro del informe o su modelo público vinculado. Actas, logs y exploraciones descartadas permanecen en el archivo de trabajo.
 
 ## Portada ejecutiva · registro obligatorio de entrega
 
@@ -590,3 +590,9 @@ Una adenda limitada a un componente conserva los demás dictámenes y declara el
 Generar la edición con la capa de impresión común de `scripts/thesis_identity.py`. Cada figura de un panel debe conservar en un folio el rótulo, el gráfico y el pie. El único `h4` inicial directo de una figura registrada identifica el gráfico y no lleva un identificador de epígrafe. Los encabezados estructurales mantienen su posición declarada.
 
 Antes de sustituir el PDF, ejecutar `scripts/g05_editorial.py --inspect RUTA_HTML --ticker SIMBOLO --pdf RUTA_PDF` sobre el archivo impreso real. Guardar el mapa de páginas de las figuras y las huellas de ambos inventarios. `print_inventory` y `verified_extraction` en `scripts/thesis_contract.py` cotejan el texto visible en orden, incluidas las etiquetas SVG. Se excluyen únicamente los títulos y descripciones internos de accesibilidad del SVG. Una tabla continuada puede repetir su cabecera al inicio del folio siguiente. El control rechaza celdas alteradas, rótulos separados del gráfico, páginas incorrectas y elementos sin declarar.
+
+## 9.4.7 · Simetría del crecimiento
+
+Añadir a cada expediente el registro de crecimiento del protocolo. Guardar la decisión fechada de G02 y su huella antes de recalcular, la matriz anual, fuentes con fecha de disponibilidad, referencias de HTML, PDF y hoja, ensayos de ida y vuelta y cinco dictámenes. En cada fila separar dato, decisión y cálculo. Registrar el motivo específico si una alternativa o un horizonte carecen de observaciones comparables.
+
+En `calculos.json`, objeto `growth`, registrar version 9.4.7, ticker, cutoff, decision y decision_sha256, status (conditional o supported), series y tests. Cada serie identifica driver, unit, source, available, mechanism, counter, duration, trigger, review y rows. Cada fila contiene año, nivel, incremento, tasa y cambio de tasa (null si no hay base positiva). Partir de dos niveles de referencia y cubrir todos los años hasta el horizonte. Indicar baseYear y periodo de cierre en horizon. Detallar las alternativas constant_rate y constant_delta y las pruebas lower, upper con su magnitud común, variable y efecto. Repetir por cada impulsor material. Incluir pruebas adicionales de margen y duración y diferencias contra la versión previa. La huella del archivo se incorpora en files del recibo firmado. Usar scripts/thesis_growth.py desde G05 antes de publicar y revisar el contenido de manera independiente. La plantilla incluye los controles de la edición 9.4.7 de PLTR como ejemplo de implementación.
