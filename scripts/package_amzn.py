@@ -15,14 +15,22 @@ from audit_thesis_standard import Audit
 from g05_editorial import ROOT, sha, read, check_evidence
 from thesis_contract import require
 
-EDITION = ROOT / "research/amzn/2026-12-21"
+EDITION = ROOT / "research/amzn/2026-12-21-r7"
 REPLICA = EDITION / "replica"
-RECEIPT = "1eb5bee9527c8fa1ad7a73b4c4119927dde6d3545c480f8a6a9c3630e2ba53a4"
-PUBLIC = ("index.html", "registro.json", "escenarios.csv")
+RECEIPT = "5f3577c9447d3d749d694e24d49e31f5e3dcef579d760f3852feaa2f494c29c8"
+PUBLIC = ("index.html", "registro.json", "escenarios.csv", "calculos.json")
 
 
 def near(a, b):
     return math.isclose(a, b, rel_tol=1e-10, abs_tol=1e-9)
+
+
+def same_values(a, b):
+    if isinstance(a, dict):
+        return isinstance(b, dict) and a.keys() == b.keys() and all(same_values(a[k], b[k]) for k in a)
+    if isinstance(a, list):
+        return isinstance(b, list) and len(a) == len(b) and all(same_values(x, y) for x, y in zip(a, b))
+    return a == b or (type(a) in (int, float) and type(b) in (int, float) and near(a, b))
 
 
 def verify():
@@ -44,17 +52,39 @@ def verify():
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)/"replica"
         shutil.copytree(REPLICA, work)
-        for script in ("motor.py", "contrastes.py", "ensayos.py"):
+        for script in ("motor.py", "contrastes.py", "ensayos.py", "contraste7.py", "crecimiento.py", "errores947.py"):
             subprocess.run([sys.executable, "-B", script], cwd=work/"Modelo", check=True,
                            stdout=subprocess.DEVNULL)
         cases = read(work/"Modelo/escenarios.json")
         trials = read(work/"Modelo/casos.json")
+        reference = read(REPLICA/"Modelo/contraste7.json")
+        replica = read(work/"Modelo/contraste7.json")
+        require(same_values(reference, replica), "AMZN · historia, pares, sensibilidad y prueba inversa")
+        from thesis_growth import validate
+        growth = read(EDITION / "calculos.json")["growth"]
+        validate(growth, "AMZN")
+        for filename in ("calculos.json", "errores947.json"):
+            require(same_values(read(REPLICA/"Modelo"/filename), read(work/"Modelo"/filename)),
+                    "AMZN · reproducción de " + filename)
+        require(sha(EDITION/"calculos.json") == sha(REPLICA/"Modelo/calculos.json") and
+                growth["status"] == "conditional" and growth["forecast"] is None and
+                near(growth["base"]["price"], r["baseTarget"]) and
+                near(growth["base"]["multiple"], 15), "AMZN · registro de crecimiento")
+        levels = {x["driver"]: x["rows"] for x in growth["series"]}
+        require(set(levels) == {"aws", "ads", "rest"}, "AMZN · actividad")
+        for i in range(5):
+            item = growth["operating"][i+2]
+            base = cases[0]
+            earnings = base[f"ebit{i}"] - base[f"intr{i}"] - base[f"ntax{i}"]
+            require(all(near(levels[k][i+2]["level"], base[k+str(i)]) for k in levels) and
+                    near(item["operatingEPS"], earnings / base[f"dil{i}"]) and
+                    near(item["ocf"], base[f"ocf{i}"]), "AMZN · senda por título")
         require(len(cases) == 5 and len(trials) == 100, "AMZN · escenarios o pruebas")
     require((EDITION/"escenarios.csv").read_text() == (REPLICA/"Modelo/escenarios.csv").read_text(), "AMZN · CSV")
     with (EDITION/"escenarios.csv").open(encoding="utf-8-sig", newline="") as stream:
         rows = list(csv.DictReader(stream))
     require(len(rows) == 5, "AMZN · escenarios del CSV")
-    fields = ("spot", "sales4", "ebit4", "flow", "mn", "m", "bridge", "dil4", "price",
+    fields = ("spot", "sales4", "ebit4", "ocf4", "mo", "flow", "mn", "m", "bridge", "dil4", "price",
               "annual", "five", "entry", "dcf", "peer")
     expected = read(REPLICA/"Modelo/escenarios.json")
     for a, b in zip(cases, expected, strict=True):
@@ -65,6 +95,10 @@ def verify():
     for i, label in enumerate(order):
         a = cases[(1, 0, 2, 3, 4)[i]]
         row = rows[i]
+        require(a["ocfmult"] == 15 and a["ocf4"] > 0 and near(a["ev"], 15 * a["ocf4"]) and
+                near(a["price"], (a["ev"] + a["bridge"]) / a["dil4"]) and
+                near(float(row["EV_OCF"]), 15) and near(float(row["adjustedOCF2031USD_bn"]), a["ocf4"]),
+                "AMZN · múltiplo, caja operativa y precio por título")
         require(a["status"] == 1 and row["referenceDate"] == r["referenceDate"] and
                 row["targetDate"] == r["targetDate"], "AMZN · horizonte y continuidad")
         require(all(near(float(raw), a[k]*(100 if k in ("annual","five") else 1))
@@ -134,13 +168,13 @@ const cat=read("public-theses");
 verifyPublicTheses(cat);
 const map=new Map(cat.records.map(r=>[r.ticker,r])), r=map.get("AMZN"), tickers=new Set(map.keys());
 const full=verifyFullReports(read("thesis-reports"),tickers,map.get("HIMS")?.reviewedHimsEdition);
-assert.equal(full.get("AMZN").version,"AMZN · 2026-12-21 · R5");
+assert.equal(full.get("AMZN").version,"AMZN · 2026-12-21 · R7");
 assert(!verifyProvisionalReports(read("provisional-thesis-reports"),cat.records,full).has("AMZN"));
 const docs=verifyOfficialThesisDocuments(cat.official_documents,tickers,cat.official_document_types);
 const tab=publicThesisTableRows([{issuer:r}],map,new Map(),null,new Map(),docs,{standaloneArchives:true});
 const links=renderThesisDownloads("AMZN");
 for(const ref of Object.values(THESIS_DOWNLOADS.AMZN))assert(tab.includes(ref.id)&&links.includes(ref.id));
-for(const v of ["AMZN/index.html#sub-9-10-1","AMZN/index.html#sub-10-4","Rentas condicionadas","133,39","264,38","-12,70","-12,79","66,00","178,27"])assert(tab.includes(v),v);
+for(const v of ["AMZN/index.html#sub-9-10-1","AMZN/index.html#sub-10-4","15× flujo operativo ajustado","551,18","264,38","15,71","15,83","272,70","789,25"])assert(tab.includes(v),v);
 const data=publicThesisCsv([{issuer:r}],map,new Map())[1];
 for(const [i,field] of [[6,"referencePrice"],[7,"bullCagr"],[8,"bearCagr"],[9,"baseCagr"],[10,"priceFor15"],[11,"baseTarget"],[21,"extraordinaryCagr"],[22,"extraordinaryTarget"]])assert.equal(data[i],r[field],field);
 """], cwd=target,check=True)
