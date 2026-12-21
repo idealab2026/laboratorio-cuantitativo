@@ -293,6 +293,8 @@ def check_release(dist):
         require(match and json.loads(match[1]) == doc["downloads"], "destinos del lector")
         require(all(item["id"] in article for item in doc["downloads"].values()), "enlaces finales")
         check_evidence(ticker,reviewed,seal,records[ticker],doc["downloads"]["pdf"],dist)
+        from thesis_growth import check_growth
+        check_growth(path, ticker, dist, seal, records[ticker])
         from g05_reader import render_checks
         render_checks(dist, ticker)
         print("G05.04 · edición y lector verificados", ticker, files[ticker])
