@@ -1,5 +1,5 @@
 {
-  "cash": 10072.064784503173,
+  "cash": 24401.84714095324,
   "equity_history": {
     "2026-10-12": 100000.0,
     "2026-10-13": 99740.79683014771,
@@ -353,6 +353,19 @@
       "session": "2026-12-18",
       "source_commit": "4c96a2457d6ce21a2fca5a37fe38ae2e5f1032af"
     },
+    "IL-044:2026-12-22:STOP_OBSERVED:SNPS:genetic_forward_v1": {
+      "fill_tickers": [
+        "SNPS"
+      ],
+      "fills_count": 1,
+      "lock_sha256": "76abea8a85620b3fafd6f33b348e375e4ed326c034be16c30325de999253fffa",
+      "mode": "STOP_OBSERVED",
+      "quotes_sha256": "a8a32881dd8d78cd362cdc49734b74088807417da3eaa2f9d53e1a759d1fa6bd",
+      "recorded_at_utc": "2026-12-22T14:40:14.571875Z",
+      "session": "2026-12-22",
+      "source_commit": "fbd93f12ed9a0f96946c1205eb8e136d94aa88eb",
+      "ticker": "SNPS"
+    },
     "IL-044:2026-12-22:open:all:genetic_forward_v1": {
       "fill_tickers": [
         "TEL"
@@ -644,13 +657,6 @@
       "shares": 0.058721,
       "sl": 298.847555062268,
       "tp": 375.5326153102672
-    },
-    "SNPS": {
-      "entry": 474.987375,
-      "entry_date": "2026-12-18",
-      "shares": 31.998444,
-      "sl": 448.777558918925,
-      "tp": 569.9848499999999
     },
     "TEL": {
       "entry": 215.66777755737303,
@@ -1310,6 +1316,21 @@
       "side": "BUY",
       "source_commit": "fbd93f12ed9a0f96946c1205eb8e136d94aa88eb",
       "ticker": "TEL"
+    },
+    {
+      "execution": "forward_observed_paper",
+      "fee": 14.344126482933,
+      "fill": 448.27575,
+      "idempotency_key": "IL-044:2026-12-22:STOP_OBSERVED:SNPS:genetic_forward_v1",
+      "lock_sha256": "76abea8a85620b3fafd6f33b348e375e4ed326c034be16c30325de999253fffa",
+      "observed_at_utc": "2026-12-22T14:40:13.985707Z",
+      "quote_at_utc": "2026-12-22T14:40:00Z",
+      "reason": "STOP_OBSERVED",
+      "session": "2026-12-22",
+      "shares": 31.998444,
+      "side": "SELL",
+      "source_commit": "fbd93f12ed9a0f96946c1205eb8e136d94aa88eb",
+      "ticker": "SNPS"
     }
   ]
 }
