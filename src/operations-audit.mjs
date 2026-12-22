@@ -462,8 +462,21 @@ export function gsHistoryTrack(book,through,clock=null,id=null){
   grouped.delete(date);
  }
  if(grouped.size)return null;
+ // Only rights reconciled against the shares by gsExitHistory can close
+ // lots. They never contribute to the opening receipt or trade count.
+ const rights=exits.filter(e=>e.receivableCash>0&&e.date<=through);
+ for(const {date,ticker,quantity,reason,receivableCash} of rights){
+  const action={side:"corporate_action",ticker,quantity,reason,receivable_cash:receivableCash,
+   price:null,fee:null,price_basis:"not_applicable",successor_ticker:null,successor_quantity:null};
+  for(const journal of [sessions,longSessions]){
+   const session=journal.find(s=>s.date===date);
+   if(session)session.actions.push(action);
+   else journal.push({date,actions:[action]});
+  }
+ }
+ if(rights.length)for(const journal of [sessions,longSessions])journal.sort((a,b)=>a.date.localeCompare(b.date));
  return {name:book.name,currency:"USD",sessions,gsLongBook:{sessions:longSessions},
-  coverage:{executions}};
+  coverage:{executions,corporate_conversions:rights.length}};
 }
 
 // Flat historical register: one row per documented action, not one row
@@ -537,7 +550,8 @@ export function renderGlobalOperationsTable(tracks,algorithms,selected="",key="d
   const [label,cls]=status(r);
   const title=num(r.realizedReturnPct)?"FIFO · coste "+numeric(r.cost,cc)+" · P/L "+signed(r.pnl,cc)+(r.feeComplete?" · comisiones incluidas":" · comisiones no completas"):"Coste o venta no conciliable";
   const realized=r.action==="sell"&&!r.shortSale?'<strong class="session-flat-return '+tone(r.realizedReturnPct)+'" title="'+esc(title)+'">'+signed(r.realizedReturnPct,"%")+(num(r.realizedReturnPct)&&!r.feeComplete?"*":"")+'</strong>':"—";
-  const provenance=[r.gs?(r.modelled?"Apertura simulada con datos históricos":"Rebalanceo con cotización observada"):r.modelled?"Venta OHLC simulada; no es fill observado":r.action==="corporate_action"?"Conversión societaria; no es una compraventa":"Diario paper",r.gs?"":r.priceBasis,r.reason,r.successor?"Sucesora: "+r.successor:""].filter(Boolean).join(" · ");
+  const provenance=r.action==="corporate_action"?["Conversión societaria",r.reason,r.successor?"Sucesora: "+r.successor:""].filter(Boolean).join(" · "):
+   [r.gs?(r.modelled?"Apertura simulada con datos históricos":"Rebalanceo con cotización observada"):r.modelled?"Venta OHLC simulada; no es fill observado":"Diario paper",r.gs?"":r.priceBasis,r.reason].filter(Boolean).join(" · ");
   return '<tr data-history-operation="'+esc(r.action)+'"><td><a class="session-flat-identity" title="'+esc(r.algorithm+" · "+r.algorithmName)+'" href="./index.html?view=algorithm&amp;algorithm='+esc(r.algorithm)+'"><strong>'+esc(r.algorithm)+'</strong> <small>'+esc(r.algorithmName===r.algorithm?"":r.algorithmName)+'</small></a></td>'+
    '<td>'+esc(r.date)+'</td><td class="session-flat-record '+esc(r.action)+'">'+esc(side)+'</td><td class="session-flat-realized">'+realized+'</td>'+
    '<td class="session-flat-ticker">'+esc(r.ticker)+'</td><td><span class="session-flat-status '+cls+'">'+label+'</span></td>'+
@@ -819,7 +833,8 @@ export function gsExitHistory(book){
      book.trades.some(t=>t.ticker==="MKTX"&&t.date>="2026-12-18"))return null;
   shares.delete("MKTX");
   exits.push({date:event.date,ticker:"MKTX",kind:"Fusión en efectivo",
-   reason:"El 18 de diciembre, cada acción pasó a dar derecho a 167 USD. El diario registró el derecho de cobro el día 21. No hubo venta."});
+   quantity:event.original_position,receivableCash:Number(claim.fixed_cash),
+   reason:"Por la fusión del 18 de diciembre, cada acción da derecho a 167 USD. La cartera tiene "+Number(claim.fixed_cash).toLocaleString("es-ES",{minimumFractionDigits:2})+" USD pendientes de cobro."});
  }
  for(const [ticker,right] of Object.entries(book.cash_rights||{})){
   const units=shares.get(ticker),amount=Number(right?.fixed_usd),rate=Number(right?.terms?.usd_per_share);
@@ -830,7 +845,7 @@ export function gsExitHistory(book){
      Math.abs(right.original_position*rate-amount)>.005001||
      book.trades.some(t=>t.ticker===ticker&&t.date>=right.date))return null;
   shares.delete(ticker);
-  exits.push({date:right.date,ticker,kind:"Fusión en efectivo",
+  exits.push({date:right.date,ticker,kind:"Fusión en efectivo",quantity:right.original_position,receivableCash:amount,
    reason:"La acción dejó de cotizar. La cartera tiene pendiente de cobro "+amount.toLocaleString("es-ES")+" USD por la fusión."});
  }
  const tickers=new Set([...shares.keys(),...Object.keys(book.positions)]);
