@@ -1,0 +1,334 @@
+{
+  "schema_version": 1,
+  "status": "machine_first_pass",
+  "reviewed_at_utc": "2026-12-22T21:16:04.641501+00:00",
+  "source_identity": "Buy The Dip YouTube channel",
+  "transport": {
+    "kind": "official_podcast_mirror",
+    "provider": "iVoox",
+    "guid": "https://www.ivoox.com/105663160",
+    "published_date": "2023-04-03",
+    "youtube_video_id": "xcwCoxnhh8w",
+    "match_score": 1.0,
+    "audio_bytes_processed_transiently": 31839965
+  },
+  "models": {
+    "asr": {
+      "language": "es",
+      "language_probability": 1.0,
+      "duration_seconds": 3979.938,
+      "word_count": 12009,
+      "segment_count": 667,
+      "model": "small"
+    },
+    "semantic": {
+      "repo": "Qwen/Qwen3-4B-GGUF",
+      "file": "Qwen3-4B-Q4_K_M.gguf"
+    }
+  },
+  "metadata": {
+    "video_id": "xcwCoxnhh8w",
+    "youtube_url": "https://www.youtube.com/watch?v=xcwCoxnhh8w",
+    "title": "ORO, tipos de interés y CRISIS con GUSTAVO MARTINEZ | BUY THE DIP PODCAST",
+    "category": "macro_market",
+    "guest_likely": true,
+    "podcast_guid": "https://www.ivoox.com/105663160",
+    "published_date": "2023-04-03",
+    "source": "official_podcast_mirror",
+    "match_score": 1.0
+  },
+  "analysis": {
+    "episode_summary": "El episodio discute la estrategia Buy The Dip, enfatizando la importancia de los ciclos económicos, el riesgo sistémico en los bancos, y la valoración de activos como el oro. Gustavo Martínez, un inversor con 22 años de experiencia, destaca la sensibilidad de los activos bancarios a los cambios en los tipos de interés, comparando el apalancamiento del 2008 con el actual. Se analizan riesgos de liquidez y duración, la sobrevaloración de empresas tecnológicas, y oportunidades en sectores cíclicos como el inmobiliario. El oro se presenta como un activo real y estable, con un papel como refugio financiero frente a la inflación y la deuda global, aunque su uso como medio de pago es limitado. Se sugiere priorizar empresas con modelos de negocio claros y evitar sectores disruptivos sin ventaja competitiva demostrada. La regulación y la gestión de riesgos de duración son clave para mitigar vulnerabilidades en el sistema financiero.",
+    "process": {
+      "idea_generation": [],
+      "quality": [],
+      "balance_sheet": [],
+      "valuation": [],
+      "cycle_macro": [],
+      "entry": [],
+      "sizing": [],
+      "add_hold": [],
+      "exit": [],
+      "risk": [],
+      "technical": [],
+      "management": [],
+      "mistakes": []
+    },
+    "candidate_rules": [
+      {
+        "rule": "paráfrasis compacta",
+        "scope": "hosts",
+        "confidence": 0.9,
+        "evidence_timestamps": [],
+        "automation_proxy": "variable/cálculo posible o null",
+        "cross_video_confirmation_required": true
+      }
+    ],
+    "contradictions_or_uncertainties": [],
+    "named_examples": [],
+    "automation_readiness": "medium"
+  },
+  "chunk_evidence": [
+    {
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "Gustavo Martínez, un inversor con 22 años de experiencia en mercados financieros, comenzó en el sector inmobiliario en 2006, vivió la burbuja de crédito, y luego se formó en mercados financieros y valor investing.",
+          "timestamp": "00:01:04",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "Gustavo destaca la importancia de los ciclos económicos en la inversión, enfatizando que los bancos crean dinero a través de deuda, un concepto que no se comprende correctamente en la escuela austriaca.",
+          "timestamp": "00:04:48",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Gustavo menciona que la situación actual no es comparable a 2008, ya que los balances bancarios son más manejables y los criterios de riesgo son diferentes, lo que reduce el riesgo sistémico.",
+          "timestamp": "00:10:11",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El entrevistado Gustavo Martínez comparte su experiencia en inversiones, destaca la importancia de los ciclos económicos y analiza el riesgo actual en mercados financieros, destacando diferencias clave con la crisis de 2008.",
+      "chunk": 1
+    },
+    {
+      "evidence": [
+        {
+          "stage": "risk",
+          "paraphrase": "El banco enfrenta riesgos de liquidez y de duración debido a la sensibilidad de sus activos de larga duración a los cambios en los tipos de interés.",
+          "timestamp": "00:14:15",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Los activos de larga duración de los bancos son muy sensibles a las variaciones en los tipos de interés, lo que puede llevar a caídas significativas en su valor.",
+          "timestamp": "00:14:15",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "El banco necesita garantías sólidas y estabilidad en ingresos para otorgar préstamos, especialmente en situaciones de alta volatilidad en los tipos de interés.",
+          "timestamp": "00:11:14",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        },
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "La regulación y los criterios de apalancamiento han cambiado, con un enfoque más estricto en la proporción de recursos propios frente a los recursos ajenos.",
+          "timestamp": "00:11:44",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        },
+        {
+          "stage": "sizing",
+          "paraphrase": "El apalancamiento en el 2008 era significativamente más alto que en la actualidad, lo que refleja una mayor sensibilidad a los cambios en los tipos de interés.",
+          "timestamp": "00:12:14",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        },
+        {
+          "stage": "add_hold",
+          "paraphrase": "Los bancos ahora tienen un apalancamiento más bajo, lo que reduce su exposición a riesgos de duración, pero no elimina por completo la vulnerabilidad.",
+          "timestamp": "00:12:51",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        },
+        {
+          "stage": "exit",
+          "paraphrase": "La falta de liquidez y la inadecuada gestión de riesgos de duración pueden llevar a la suspensión de pagos y a la necesidad de rescate por parte del Estado.",
+          "timestamp": "00:15:28",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        },
+        {
+          "stage": "technical",
+          "paraphrase": "Los activos de larga duración de los bancos son sensibles a los cambios en los tipos de interés, lo que puede resultar en caídas significativas en su valor y en los beneficios del banco.",
+          "timestamp": "00:14:15",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        },
+        {
+          "stage": "management",
+          "paraphrase": "La gestión de riesgos de duración es crucial para evitar caídas en el valor de los activos y para mantener la estabilidad financiera del banco.",
+          "timestamp": "00:14:15",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        },
+        {
+          "stage": "mistake",
+          "paraphrase": "La falta de preparación para la volatilidad de los tipos de interés y la inadecuada gestión de riesgos de duración puede llevar a pérdidas significativas en los activos del banco.",
+          "timestamp": "00:14:15",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento describe los riesgos de liquidez y de duración que enfrentan los bancos debido a la sensibilidad de sus activos de larga duración a los cambios en los tipos de interés. Se explica cómo los bancos deben tener garantías sólidas, estabilidad en ingresos y una adecuada gestión de riesgos de duración para evitar caídas significativas en el valor de sus activos. Se compara el apalancamiento del 2008 con el actual, destacando una mayor sensibilidad a los cambios en los tipos de interés. También se menciona la importancia de la regulación y la proporción de recursos propios frente a los recursos ajenos, así como la posibilidad de suspensión de pagos y rescate por parte del Estado si los riesgos no se gestionan adecuadamente.",
+      "chunk": 2
+    },
+    {
+      "evidence": [
+        {
+          "stage": "risk",
+          "paraphrase": "El riesgo de que las empresas tecnológicas y de larga duración sufran pérdidas debido a la subida de tipos y la inflación.",
+          "timestamp": "00:22:05",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Las empresas de alta calidad, como Coca-Cola, están sobrevaloradas en el mercado actual, mientras que otras empresas infravaloradas, como las mineras de oro, ofrecen oportunidades de inversión con margen de seguridad.",
+          "timestamp": "00:24:14",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Las materias primas, especialmente el oro, son una buena opción de inversión debido a su valor intrínseco y la posibilidad de que su precio se estabilice en un entorno de inflación.",
+          "timestamp": "00:27:47",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis identifica riesgos asociados a la subida de tipos y la inflación, sugiere que empresas de alta calidad están sobrevaloradas mientras que otras, como las mineras de oro, ofrecen oportunidades de inversión con margen de seguridad. Además, se destaca el potencial de las materias primas, especialmente el oro, como una buena opción de inversión en un entorno de inflación.",
+      "chunk": 3
+    },
+    {
+      "evidence": [
+        {
+          "stage": "valuation",
+          "paraphrase": "El analista critica la sobrevaloración de empresas tecnológicas, destacando que a 70 veces los beneficios no tiene sentido si no hay certeza de disrupción o ventaja competitiva.",
+          "timestamp": "00:34:31",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.7
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Se advierte que invertir en empresas con alta volatilidad y riesgo de disrupción no es aconsejable sin una sólida base de análisis y seguridad en el modelo de negocio.",
+          "timestamp": "00:36:00",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.6
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Se sugiere priorizar empresas sencillas y con claridad en su modelo de negocio, como intermediarios o productores de materias primas, sobre sectores complejos y disruptivos sin una ventaja competitiva demostrada.",
+          "timestamp": "00:34:13",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.8
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento discute la sobrevaloración de empresas tecnológicas y la importancia de evaluar riesgos y ventajas competitivas antes de invertir. Se sugiere priorizar empresas con modelos de negocio claros y sencillos sobre sectores complejos y disruptivos sin una base sólida de análisis.",
+      "chunk": 4
+    },
+    {
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "El analista menciona que hay empresas relacionadas con el sector inmobiliario que están muy baratas y que tiene sentido comprarlas ahora, especialmente en Estados Unidos, donde el sector está en una fase de baja y podría beneficiarse de una corrección en la inflación.",
+          "timestamp": "00:49:40",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "El analista destaca que el sector inmobiliario en Estados Unidos está en una fase de baja, pero con oportunidades de valoración atractiva debido a la inflación y la escasez de viviendas, lo que podría generar rentabilidades significativas en el futuro.",
+          "timestamp": "00:49:40",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "El analista advierte que en España, la valoración de viviendas es subjetiva y depende de factores como la liquidez y la necesidad de venta, lo que podría generar riesgos en la valoración de activos inmuebles.",
+          "timestamp": "00:47:13",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El analista discute la valoración de empresas en sectores cíclicos, especialmente el inmobiliario, destacando oportunidades en Estados Unidos y riesgos en España. Se enfatiza la importancia de considerar el ciclo económico y la inflación en la toma de decisiones de inversión.",
+      "chunk": 5
+    },
+    {
+      "evidence": [
+        {
+          "stage": "valuation",
+          "paraphrase": "El oró es considerado un activo real y estable, con una función de refugio que lo mantiene competitivo frente a monedas fiduciarias como el dólar a largo plazo.",
+          "timestamp": "00:58:02",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "La deuda global en aumento requiere inflación como mecanismo de refinanciación, lo que resalta la importancia del oro como activo de valor real y resistente a la inflación.",
+          "timestamp": "00:54:35",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "technical",
+          "paraphrase": "El oro ha mantenido su poder adquisitivo durante dos mil años, lo que lo convierte en un activo fundamental para la preservación del valor a largo plazo, superando a otros activos como el bitcoin en estabilidad y funcionalidad.",
+          "timestamp": "00:59:02",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis destaca el valor del oro como activo real y estable, resaltando su función como refugio financiero frente a la inflación y la deuda global. Se compara con otros activos como el bitcoin, destacando la estabilidad del oro y su capacidad para preservar el valor a largo plazo, aunque con limitaciones en términos de rentabilidad.",
+      "chunk": 6
+    },
+    {
+      "evidence": [
+        {
+          "stage": "valuation",
+          "paraphrase": "El oro no es un medio de pago generalmente aceptado, pero puede ser aceptado en ciertos contextos y lugares específicos, como en Venezuela, Argentina o en situaciones de crisis.",
+          "timestamp": "01:03:46",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "La crítica sobre el oro como medio de pago es vaga, ya que no implica que en todos los contextos sea aceptado, pero su valor intrínseco y su uso en situaciones de crisis lo respalda.",
+          "timestamp": "01:04:19",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "technical",
+          "paraphrase": "La plata y el oro mueven en correlación similar, con el oro mostrando un movimiento más fuerte, lo que sugiere una relación entre su valor y factores macroeconómicos.",
+          "timestamp": "01:02:59",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El diálogo discute la valoración del oro como activo y medio de pago, destacando su aceptación en contextos específicos y su correlación con otros metales preciosos, así como las críticas sobre su uso como medio de pago en contextos donde no es generalmente aceptado.",
+      "chunk": 7
+    }
+  ],
+  "copyright_note": "No audio or verbatim transcript is persisted; only derived paraphrases."
+}
