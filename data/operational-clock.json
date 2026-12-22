@@ -1,32 +1,29 @@
 {
-  "checked_at_utc": "2026-12-22T14:34:18.787376Z",
+  "checked_at_utc": "2026-12-22T14:36:16.023839Z",
   "gs_lanes": {
     "GS-01": {
       "fills": 13,
-      "status": "settled_native_paper"
+      "status": "already_settled"
     },
     "GS-02": {
-      "fills": 0,
-      "missing": [
-        "NVR"
-      ],
-      "status": "awaiting_fresh_quotes"
-    },
-    "GS-03": {
-      "fills": 12,
-      "status": "settled_native_paper"
-    },
-    "GS-04": {
-      "fills": 2,
-      "status": "settled_native_paper"
-    },
-    "GS-05": {
       "fills": 14,
       "status": "settled_native_paper"
     },
+    "GS-03": {
+      "fills": 12,
+      "status": "already_settled"
+    },
+    "GS-04": {
+      "fills": 2,
+      "status": "already_settled"
+    },
+    "GS-05": {
+      "fills": 14,
+      "status": "already_settled"
+    },
     "GS-SPY": {
       "fills": 1,
-      "status": "settled_native_paper"
+      "status": "already_settled"
     }
   },
   "lock_sha256": "76abea8a85620b3fafd6f33b348e375e4ed326c034be16c30325de999253fffa",
@@ -37,24 +34,23 @@
   "previous_session": "2026-12-21",
   "quote_budget": {
     "genetic_quote_minutes": {
-      "AKAM": "2026-12-22T14:34:00Z",
-      "DE": "2026-12-22T14:34:00Z",
-      "PCG": "2026-12-22T14:34:00Z",
-      "SBAC": "2026-12-22T14:32:00Z",
-      "SHW": "2026-12-22T14:33:00Z",
-      "SNPS": "2026-12-22T14:34:00Z",
-      "TEL": "2026-12-22T14:34:00Z"
+      "AKAM": "2026-12-22T14:36:00Z",
+      "DE": "2026-12-22T14:36:00Z",
+      "PCG": "2026-12-22T14:36:00Z",
+      "SBAC": "2026-12-22T14:36:00Z",
+      "SHW": "2026-12-22T14:36:00Z",
+      "SNPS": "2026-12-22T14:36:00Z",
+      "TEL": "2026-12-22T14:36:00Z"
     },
     "hard_symbol_limit": 250,
     "missing_symbols": [
-      "AEE",
-      "AMP",
-      "EXPD",
-      "NVR"
+      "CDW",
+      "ESS",
+      "EXPD"
     ],
-    "observed_symbols": 89,
+    "observed_symbols": 56,
     "omitted_algorithm_lanes": {},
-    "requested_symbols": 93
+    "requested_symbols": 59
   },
   "run_id": 51067288420,
   "schema": "midas.operational_clock.v1",
@@ -136,7 +132,7 @@
           "recorded_at_utc": "2026-12-22T14:34:18.787376Z"
         }
       ],
-      "native_settlement": "settled_native_paper",
+      "native_settlement": "already_settled",
       "observed": 2,
       "opening_quote_isolation": {
         "checked_at_utc": "2026-12-22T14:34:18.787376Z",
@@ -447,7 +443,7 @@
           "ticker": null
         }
       ],
-      "native_settlement": "settled_native_paper",
+      "native_settlement": "already_settled",
       "observed": 1,
       "orders": [
         {
@@ -472,5 +468,61 @@
       "waiting": 0
     }
   },
-  "source_commit": "fbd93f12ed9a0f96946c1205eb8e136d94aa88eb"
+  "source_commit": "fbd93f12ed9a0f96946c1205eb8e136d94aa88eb",
+  "watch_checks": [
+    {
+      "backoff_minutes": 0,
+      "checked_at_utc": "2026-12-22T14:35:38.086565Z",
+      "gap_seconds": 51.21276,
+      "genetic_quote_minutes": {
+        "AKAM": "2026-12-22T14:35:00Z",
+        "DE": "2026-12-22T14:34:00Z",
+        "PCG": "2026-12-22T14:35:00Z",
+        "SBAC": "2026-12-22T14:35:00Z",
+        "SHW": "2026-12-22T14:35:00Z",
+        "SNPS": "2026-12-22T14:35:00Z",
+        "TEL": "2026-12-22T14:35:00Z"
+      },
+      "genetic_refresh": {
+        "checked_at_utc": "2026-12-22T14:35:38.086565Z",
+        "provider_status": null,
+        "received": [],
+        "requested": [
+          "DE"
+        ]
+      },
+      "missing": [
+        "AEE",
+        "AMP",
+        "EXPD",
+        "NVR"
+      ],
+      "observed": 55,
+      "primary_checked_at_utc": "2026-12-22T14:35:16.343174Z",
+      "requested": 59,
+      "started_at_utc": "2026-12-22T14:35:10.000136Z"
+    },
+    {
+      "backoff_minutes": 0,
+      "checked_at_utc": "2026-12-22T14:36:16.023839Z",
+      "gap_seconds": 59.999974,
+      "genetic_quote_minutes": {
+        "AKAM": "2026-12-22T14:36:00Z",
+        "DE": "2026-12-22T14:36:00Z",
+        "PCG": "2026-12-22T14:36:00Z",
+        "SBAC": "2026-12-22T14:36:00Z",
+        "SHW": "2026-12-22T14:36:00Z",
+        "SNPS": "2026-12-22T14:36:00Z",
+        "TEL": "2026-12-22T14:36:00Z"
+      },
+      "missing": [
+        "CDW",
+        "ESS",
+        "EXPD"
+      ],
+      "observed": 56,
+      "requested": 59,
+      "started_at_utc": "2026-12-22T14:36:10.000110Z"
+    }
+  ]
 }
