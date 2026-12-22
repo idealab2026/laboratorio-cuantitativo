@@ -1,7 +1,7 @@
 {
-  "age_seconds": 351,
+  "age_seconds": 17777,
   "captured_at_utc": "2026-12-21T22:55:23+00:00",
-  "checked_at_utc": "2026-12-21T23:01:14.041787+00:00",
+  "checked_at_utc": "2026-12-22T03:51:40.324545+00:00",
   "consumers": {
     "buy_the_dip_strategy": {
       "ledger_status": "observed",
@@ -43,17 +43,14 @@
     },
     "timesfm_daily": {
       "ledger_status": "observed",
-      "paused_book_ids": [
-        "benchmark_spy",
-        "timesfm"
-      ],
-      "paused_books": 2,
-      "updated_books": 0,
+      "paused_book_ids": [],
+      "paused_books": 0,
+      "updated_books": 2,
       "valuation_sessions": {
-        "benchmark_spy": "2026-12-18",
-        "timesfm": "2026-12-18"
+        "benchmark_spy": "2026-12-21",
+        "timesfm": "2026-12-21"
       },
-      "workflow_outcome": "failure"
+      "workflow_outcome": "success"
     },
     "timesfm_one_day": {
       "ledger_status": "observed",
@@ -204,11 +201,11 @@
   "revision_hashes": [
     "3ba0665efccc961b89565b73936001560133ee2e59a2a2a924a22eb14625570d"
   ],
-  "run_id": "50919111398",
+  "run_id": "50966268609",
   "schema": "midas.xnys_source_health.v1",
   "sha256": "f810f01a03c7a6dbc40fac6eaf9671204a02f4b8b095970622fa355455ae3ea7",
   "status": "snapshot_verified",
-  "trigger_event": "workflow_dispatch",
+  "trigger_event": "schedule",
   "unavailable_symbols": [
     "AES",
     "AVB",
