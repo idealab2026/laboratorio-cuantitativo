@@ -50,3 +50,14 @@ económica homogénea habrá que expresar también la otra cartera en EUR.
 
 La API oficial del modelo es TimesFM 2.5:
 https://github.com/google-research/timesfm/blob/master/timesfm-forecasting/references/api_reference.md
+
+### Cambio de cierre compartido por los dos plazos
+
+Los dos procesos de cierre se ejecutan en serie en el grupo `midas-timesfm-eur`.
+El primero que completa la valoración guarda en `fx_closes` las fechas de las
+dos sesiones, sus cambios EUR/USD, la hora de consulta, el origen y la huella
+del registro. El segundo comprueba ese registro y utiliza los mismos cambios
+aunque el proveedor haya revisado la serie entre las consultas. Sin una
+observación válida para las fechas exactas, el cierre queda pendiente.
+Cada cartera conserva sus propias posiciones, decisiones y operaciones.
+La regla se aplica a los nuevos cierres. Los importes históricos se conservan.

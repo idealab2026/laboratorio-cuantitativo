@@ -284,7 +284,8 @@ def run(config_path, state_path):
         if stalled_exit:
             for held_book in quote_book["books"].values():
                 held_book["pending"] = []
-        bars, fx_entry, fx_mark = core._daily_bars(config, quote_book, day, previous)
+        fx = {}
+        bars, fx_entry, fx_mark = core._daily_bars(config, quote_book, day, previous, state_path=state_path, receipt=fx)
         if stalled_exit:
             state, changed = mark_unobserved_exit(
                 state, config, day, previous, bars, fx_mark=fx_mark)
@@ -292,6 +293,7 @@ def run(config_path, state_path):
             state, changed = process_session(state, config, day, previous, bars,
                                              fx_entry=fx_entry, fx_mark=fx_mark)
         if changed:
+            state.setdefault("fx_closes", {})[day] = fx
             core.atomic_write(state_path, state)
     # Frozen intraday positions which missed their observed exit must first
     # unwind on a FUTURE verified preclose.  Do not infer/replay new orders.

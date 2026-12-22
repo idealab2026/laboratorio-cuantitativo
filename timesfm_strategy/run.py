@@ -452,15 +452,60 @@ def get_forecasts(config, day):
                       "candidate_coverage_pct": round(len(tickers) / len(universe) * 100, 2)}
 
 
-def _daily_bars(config, state, day, previous):
+def _session_fx(config, state_path, day, previous):
+    """Reuse only an exact dated receipt from the other serialized TimesFM job.
+
+    Neither a NAV nor the next opening lock is a source of closing FX.
+    Custom ledgers remain isolated from the official pair.
+    """
+    peers = {
+        "timesfm_state": ("timesfm_daily_state", "timesfm_2p5_daily_eur_v1"),
+        "timesfm_daily_state": ("timesfm_state", ENGINE),
+    }
+    path = Path(state_path).resolve() if state_path is not None else None
+    origin = path.parent.name if path else None
+    pair = config["fx_ticker"]
+    source = "yfinance_unadjusted_daily_close"
+    if origin not in peers or path != ROOT / origin / "ledger.json":
+        origin = "standalone"
+    else:
+        sibling, engine = peers[origin]
+        other_path = ROOT / sibling / "ledger.json"
+        if other_path.is_file():
+            other = read(other_path)
+            if day in other.get("fx_closes", {}):
+                receipt = other["fx_closes"][day]
+                if (not isinstance(receipt, dict) or other.get("engine") != engine or other.get("currency") != "EUR"
+                        or other.get("last_session") != day or other["equity"][-1]["date"] != day
+                        or receipt.get("session") != day or receipt.get("previous") != previous
+                        or receipt.get("pair") != pair or receipt.get("source") != source
+                        or receipt.get("origin") != sibling
+                        or not str(receipt.get("observed_at_utc", "")).endswith("+00:00")
+                        or receipt.get("sha256") != digest({k: v for k, v in receipt.items() if k != "sha256"})):
+                    raise ValueError("Inconsistent TimesFM closing FX receipt")
+                for key in ("entry_usd_per_eur", "close_usd_per_eur"):
+                    if type(receipt.get(key)) not in (int, float):
+                        raise ValueError("Invalid TimesFM FX rate")
+                    _positive(receipt[key], "TimesFM FX rate")
+                return receipt
+    start = (datetime.fromisoformat(previous) - timedelta(days=4)).date().isoformat()
+    end = (datetime.fromisoformat(day) + timedelta(days=1)).date().isoformat()
+    fx = _download([pair], start, end)[pair]
+    receipt = {"source": source, "origin": origin, "pair": pair, "session": day,
+               "previous": previous, "observed_at_utc": datetime.now(timezone.utc).isoformat(),
+               "entry_usd_per_eur": _positive(_last_row(fx, previous, pair)["Close"], "FX entry"),
+               "close_usd_per_eur": _positive(_last_row(fx, day, pair)["Close"], "FX close")}
+    return {**receipt, "sha256": digest(receipt)}
+
+
+def _daily_bars(config, state, day, previous, *, state_path=None, receipt=None):
     needed = sorted({o["ticker"] for b in state["books"].values()
                      for o in b["pending"]} | {t for b in state["books"].values()
                                                 for t in b["positions"]})
-    start = (datetime.fromisoformat(previous) - timedelta(days=4)).date().isoformat()
-    end = (datetime.fromisoformat(day) + timedelta(days=1)).date().isoformat()
-    fx = _download([config["fx_ticker"]], start, end)[config["fx_ticker"]]
-    fx_entry = _positive(_last_row(fx, previous, config["fx_ticker"])["Close"], "FX entry")
-    fx_mark = _positive(_last_row(fx, day, config["fx_ticker"])["Close"], "FX close")
+    fx = _session_fx(config, state_path, day, previous)
+    if receipt is not None:
+        receipt.update(fx)
+    fx_entry, fx_mark = fx["entry_usd_per_eur"], fx["close_usd_per_eur"]
     bars = {}
     if needed:
         # Raw daily stock marks share the producer's immutable capture. FX and
@@ -499,11 +544,13 @@ def run(config_path, state_path, phase):
             return {"status": "awaiting_first_signal"}
         if day <= state["last_session"]:
             return {"status": "already_recorded", "session": day}
-        bars, entry_fx, close_fx = _daily_bars(config, state, day, previous)
+        fx = {}
+        bars, entry_fx, close_fx = _daily_bars(config, state, day, previous, state_path=state_path, receipt=fx)
         updated, changed = process_day(state, config, day, previous, bars,
                                        fx_entry=entry_fx, fx_mark=close_fx,
                                        week_end=week_end)
         if changed:
+            updated.setdefault("fx_closes", {})[day] = fx
             atomic_write(state_path, updated)
         return {"status": "daily_recorded", "session": day, "week_end": week_end}
     if phase != "signal":
