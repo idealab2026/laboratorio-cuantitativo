@@ -1903,3 +1903,24 @@ test("GS history includes a confirmed open before NAV and counts it once after t
  book.history.push({date,opening_execution:{...identity,status:"observed",fills:1,fees:.1}});
  assert.equal(gsHistoryTrack(book,date,clock,id).coverage.executions,1);
 });
+
+test("GS cash mergers appear once in the register and close lots without adding a fill",async()=>{
+ const {gsHistoryTrack,globalOperationRows,renderGlobalOperationsTable}=await import("../src/operations-audit.mjs");
+ const {buildOperationLots}=await import("../src/operation-lots.mjs");
+ const {books}=JSON.parse(readFileSync(new URL("../data/gs-quant-paper.json",import.meta.url),"utf8"));
+ const id="GS-01",date="2026-12-21",book=books[id],algorithms=[{id,name:book.name}];
+ const tracks={[id]:gsHistoryTrack(book,date)},track=tracks[id];
+ const rows=globalOperationRows(tracks,algorithms).filter(r=>r.date===date);
+ assert.equal(rows.filter(r=>r.action!=="corporate_action").length,book.forward_executions[date].fills_count);
+ assert.equal(track.coverage.executions,book.trades.filter(t=>t.date<=date).length);
+ const rights=rows.filter(r=>r.action==="corporate_action");
+ assert.equal(rights.length,1);
+ assert.equal(rights[0].ticker,"MKTX");
+ for(const k of ["amount","price","fee","realizedReturnPct","pnl"])assert.equal(rights[0][k],null);
+ assert.ok(buildOperationLots(track.gsLongBook).some(l=>l.ticker==="MKTX"&&l.action==="convertida"&&l.remainingShares===0));
+ const html=renderGlobalOperationsTable(tracks,algorithms).split('data-history-operation="corporate_action"')[1].split("</tr>")[0];
+ assert.match(html,/8805,45 USD pendientes de cobro/);
+ assert.doesNotMatch(html,/Rebalanceo|not_applicable|>Venta</);
+ assert.equal(gsHistoryTrack(book,"2026-12-18").coverage.corporate_conversions,0);
+ assert.equal(gsHistoryTrack({...book,events:[]},date),null);
+});
