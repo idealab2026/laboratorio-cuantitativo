@@ -1,5 +1,5 @@
 {
-  "cash": 25399.135708210757,
+  "cash": 10072.064784503173,
   "equity_history": {
     "2026-10-12": 100000.0,
     "2026-10-13": 99740.79683014771,
@@ -185,18 +185,18 @@
     "2026-12-18": {
       "kind": "observed_forward_close",
       "quote_identity": {
+        "effective_sha256": "5f3c88e68b7760e5559526315897b0020ca42cefd565504046bcdf6c54bf14e7",
         "session": "2026-12-18",
-        "snapshot_sha256": "afc2edca2984d88d46ac3dcd82961792f2e436f90d1da0a522bf9293fb8fdc94",
-        "effective_sha256": "5f3c88e68b7760e5559526315897b0020ca42cefd565504046bcdf6c54bf14e7"
+        "snapshot_sha256": "afc2edca2984d88d46ac3dcd82961792f2e436f90d1da0a522bf9293fb8fdc94"
       },
       "recorded_at_utc": "2026-12-19T04:12:36+00:00"
     },
     "2026-12-21": {
       "kind": "observed_forward_close",
       "quote_identity": {
+        "effective_sha256": "3ba0665efccc961b89565b73936001560133ee2e59a2a2a924a22eb14625570d",
         "session": "2026-12-21",
-        "snapshot_sha256": "f810f01a03c7a6dbc40fac6eaf9671204a02f4b8b095970622fa355455ae3ea7",
-        "effective_sha256": "3ba0665efccc961b89565b73936001560133ee2e59a2a2a924a22eb14625570d"
+        "snapshot_sha256": "f810f01a03c7a6dbc40fac6eaf9671204a02f4b8b095970622fa355455ae3ea7"
       },
       "recorded_at_utc": "2026-12-22T05:18:48+00:00"
     }
@@ -352,6 +352,18 @@
       "recorded_at_utc": "2026-12-18T14:34:11.620589Z",
       "session": "2026-12-18",
       "source_commit": "4c96a2457d6ce21a2fca5a37fe38ae2e5f1032af"
+    },
+    "IL-044:2026-12-22:open:all:genetic_forward_v1": {
+      "fill_tickers": [
+        "TEL"
+      ],
+      "fills_count": 1,
+      "lock_sha256": "76abea8a85620b3fafd6f33b348e375e4ed326c034be16c30325de999253fffa",
+      "mode": "open",
+      "quotes_sha256": "be351ec28bcd03e3291aec9f48a2720aa34d242f3e4df6410ed1e5af670ce457",
+      "recorded_at_utc": "2026-12-22T14:34:18.787376Z",
+      "session": "2026-12-22",
+      "source_commit": "fbd93f12ed9a0f96946c1205eb8e136d94aa88eb"
     }
   },
   "inactive_sessions": [
@@ -595,13 +607,7 @@
     }
   ],
   "pending": {
-    "buys": {
-      "TEL": {
-        "weight": 0.15,
-        "stop_pct": 0.04370058629575679,
-        "target_pct": 0.18745068529480133
-      }
-    },
+    "buys": {},
     "sells": []
   },
   "positions": {
@@ -645,6 +651,13 @@
       "shares": 31.998444,
       "sl": 448.777558918925,
       "tp": 569.9848499999999
+    },
+    "TEL": {
+      "entry": 215.66777755737303,
+      "entry_date": "2026-12-22",
+      "shares": 70.996972,
+      "sl": 206.24296923301296,
+      "tp": 256.09485025650935
     }
   },
   "preopen_inventory": {
@@ -727,6 +740,14 @@
       "DE": 24.355856,
       "SBAC": 82.02483,
       "SHW": 0.058721
+    },
+    "2026-12-22": {
+      "AKAM": 135.565234,
+      "DE": 24.355856,
+      "PCG": 1031.314448,
+      "SBAC": 82.02483,
+      "SHW": 0.058721,
+      "SNPS": 31.998444
     }
   },
   "recovered_signal_receipts": {
@@ -1274,6 +1295,21 @@
       "side": "BUY",
       "source_commit": "4c96a2457d6ce21a2fca5a37fe38ae2e5f1032af",
       "ticker": "SNPS"
+    },
+    {
+      "execution": "forward_observed_paper",
+      "fee": 15.311759164543043,
+      "fill": 215.66777755737303,
+      "idempotency_key": "IL-044:2026-12-22:open:all:genetic_forward_v1:TEL",
+      "lock_sha256": "76abea8a85620b3fafd6f33b348e375e4ed326c034be16c30325de999253fffa",
+      "observed_at_utc": "2026-12-22T14:34:15.615730Z",
+      "quote_at_utc": "2026-12-22T14:34:00Z",
+      "reason": "SIGNAL_NEXT_OPEN",
+      "session": "2026-12-22",
+      "shares": 70.996972,
+      "side": "BUY",
+      "source_commit": "fbd93f12ed9a0f96946c1205eb8e136d94aa88eb",
+      "ticker": "TEL"
     }
   ]
 }

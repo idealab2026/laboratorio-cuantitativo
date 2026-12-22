@@ -1,87 +1,161 @@
 {
-  "checked_at_utc": "2026-12-22T13:18:44.370618Z",
+  "checked_at_utc": "2026-12-22T14:34:18.787376Z",
   "gs_lanes": {
     "GS-01": {
-      "fills": 0,
-      "status": "before_open"
+      "fills": 13,
+      "status": "settled_native_paper"
     },
     "GS-02": {
       "fills": 0,
-      "status": "before_open"
+      "missing": [
+        "NVR"
+      ],
+      "status": "awaiting_fresh_quotes"
     },
     "GS-03": {
-      "fills": 0,
-      "status": "before_open"
+      "fills": 12,
+      "status": "settled_native_paper"
     },
     "GS-04": {
-      "fills": 0,
-      "status": "before_open"
+      "fills": 2,
+      "status": "settled_native_paper"
     },
     "GS-05": {
-      "fills": 0,
-      "status": "before_open"
+      "fills": 14,
+      "status": "settled_native_paper"
     },
     "GS-SPY": {
-      "fills": 0,
-      "status": "before_open"
+      "fills": 1,
+      "status": "settled_native_paper"
     }
   },
   "lock_sha256": "76abea8a85620b3fafd6f33b348e375e4ed326c034be16c30325de999253fffa",
   "mode": "single_midas_operator_monitor_no_broker",
-  "note": "Pre-opening decisions only. Not a broker or a confirmed forward fill.",
+  "note": "Observed quotes are not fills. A native engine must settle quantity/cash before a trade counts in P&L.",
   "open_at_utc": "2026-12-22T14:30:00Z",
   "prepared_at_utc": "2026-12-22T13:18:44.370618Z",
   "previous_session": "2026-12-21",
-  "run_id": null,
+  "quote_budget": {
+    "genetic_quote_minutes": {
+      "AKAM": "2026-12-22T14:34:00Z",
+      "DE": "2026-12-22T14:34:00Z",
+      "PCG": "2026-12-22T14:34:00Z",
+      "SBAC": "2026-12-22T14:32:00Z",
+      "SHW": "2026-12-22T14:33:00Z",
+      "SNPS": "2026-12-22T14:34:00Z",
+      "TEL": "2026-12-22T14:34:00Z"
+    },
+    "hard_symbol_limit": 250,
+    "missing_symbols": [
+      "AEE",
+      "AMP",
+      "EXPD",
+      "NVR"
+    ],
+    "observed_symbols": 89,
+    "omitted_algorithm_lanes": {},
+    "requested_symbols": 93
+  },
+  "run_id": 51067288420,
   "schema": "midas.operational_clock.v1",
   "session": "2026-12-22",
-  "settlement": "native_engine_batch_until_migrated",
+  "settlement": "native_forward_010_through_027_037_through_044",
   "slots": {
     "IL-010": {
       "exit_only_ready": false,
       "holdings_count": 486,
+      "native_settlement": "active_no_orders",
       "observed": 0,
       "orders": [],
       "planned": 0,
       "source_session": "2026-12-21",
-      "status": "before_open",
+      "status": "active_no_orders",
       "waiting": 0
     },
     "IL-011": {
       "exit_only_ready": false,
       "holdings_count": 7,
+      "native_settlement": "active_no_orders",
       "observed": 0,
       "orders": [],
       "planned": 0,
       "source_session": "2026-12-21",
-      "status": "before_open",
+      "status": "active_no_orders",
       "waiting": 0
     },
     "IL-012": {
       "exit_only_ready": false,
       "holdings_count": 7,
+      "native_settlement": "active_no_orders",
       "observed": 0,
       "orders": [],
       "planned": 0,
       "source_session": "2026-12-21",
-      "status": "before_open",
+      "status": "active_no_orders",
       "waiting": 0
     },
     "IL-013": {
       "exit_only_ready": false,
+      "fills": [
+        {
+          "fee": 15.104518833469548,
+          "observed_at_utc": "2026-12-22T14:34:03.536951Z",
+          "price": 194.61265171051028,
+          "quantity": 77.613242,
+          "side": "sell",
+          "ticker": "BR"
+        },
+        {
+          "fee": 14.692339960367462,
+          "observed_at_utc": "2026-12-22T14:34:07.730295Z",
+          "price": 72.88122525787354,
+          "quantity": 201.592933,
+          "side": "buy",
+          "ticker": "FOXA"
+        }
+      ],
+      "fills_count": 2,
       "holdings_count": 4,
-      "observed": 0,
+      "native_marker": {
+        "fill_tickers": [
+          "BR",
+          "FOXA"
+        ],
+        "fills_count": 2,
+        "lock_sha256": "76abea8a85620b3fafd6f33b348e375e4ed326c034be16c30325de999253fffa",
+        "mode": "forward_observed_paper",
+        "quotes_sha256": "533705b9fa9a54b7701268cbab5899c1947eb8bd2b99c6182e580f51b25d4484",
+        "recorded_at_utc": "2026-12-22T14:34:18.787376Z",
+        "session": "2026-12-22",
+        "source_commit": "fbd93f12ed9a0f96946c1205eb8e136d94aa88eb"
+      },
+      "native_markers": [
+        {
+          "fills_count": 2,
+          "key": "IL-013:2026-12-22:open:classic_forward_v1",
+          "recorded_at_utc": "2026-12-22T14:34:18.787376Z"
+        }
+      ],
+      "native_settlement": "settled_native_paper",
+      "observed": 2,
+      "opening_quote_isolation": {
+        "checked_at_utc": "2026-12-22T14:34:18.787376Z",
+        "missing_held_quotes": [],
+        "scope": "paper_forward_open_only",
+        "sizing_reference": "observed_open_nav",
+        "unfilled_tickers": []
+      },
       "orders": [
         {
           "action": "sell",
           "limit_price": null,
-          "observed_at_utc": null,
-          "observed_price": null,
-          "quote_at_utc": null,
+          "observed_at_utc": "2026-12-22T14:34:03.536951Z",
+          "observed_price": 194.7100067138672,
+          "quote_at_utc": "2026-12-22T14:34:00Z",
           "scheduled_at_utc": "2026-12-22T14:30:00Z",
           "signal_session": "2026-12-21",
-          "source": null,
-          "status": "pending_open",
+          "source": "yfinance_1m",
+          "status": "price_observed",
           "target_session": "2026-12-22",
           "target_weight": null,
           "ticker": "BR"
@@ -89,166 +163,182 @@
         {
           "action": "buy",
           "limit_price": null,
-          "observed_at_utc": null,
-          "observed_price": null,
-          "quote_at_utc": null,
+          "observed_at_utc": "2026-12-22T14:34:07.730295Z",
+          "observed_price": 72.84480285644531,
+          "quote_at_utc": "2026-12-22T14:34:00Z",
           "scheduled_at_utc": "2026-12-22T14:30:00Z",
           "signal_session": "2026-12-21",
-          "source": null,
-          "status": "pending_open",
+          "source": "yfinance_1m",
+          "status": "price_observed",
           "target_session": "2026-12-22",
           "target_weight": null,
           "ticker": "FOXA"
         }
       ],
       "planned": 2,
+      "session_fill_reconciled": true,
       "source_session": "2026-12-21",
-      "status": "before_open",
-      "waiting": 2
+      "status": "native_forward_settled",
+      "waiting": 0
     },
     "IL-014": {
       "exit_only_ready": false,
       "holdings_count": 6,
+      "native_settlement": "active_no_orders",
       "observed": 0,
       "orders": [],
       "planned": 0,
       "source_session": "2026-12-21",
-      "status": "before_open",
+      "status": "active_no_orders",
       "waiting": 0
     },
     "IL-015": {
       "exit_only_ready": false,
       "holdings_count": 5,
+      "native_settlement": "active_no_orders",
       "observed": 0,
       "orders": [],
       "planned": 0,
       "source_session": "2026-12-21",
-      "status": "before_open",
+      "status": "active_no_orders",
       "waiting": 0
     },
     "IL-016": {
       "exit_only_ready": false,
       "holdings_count": 6,
+      "native_settlement": "active_no_orders",
       "observed": 0,
       "orders": [],
       "planned": 0,
       "source_session": "2026-12-21",
-      "status": "before_open",
+      "status": "active_no_orders",
       "waiting": 0
     },
     "IL-017": {
       "exit_only_ready": false,
       "holdings_count": 5,
+      "native_settlement": "active_no_orders",
       "observed": 0,
       "orders": [],
       "planned": 0,
       "source_session": "2026-12-21",
-      "status": "before_open",
+      "status": "active_no_orders",
       "waiting": 0
     },
     "IL-018": {
       "exit_only_ready": false,
       "holdings_count": 1,
+      "native_settlement": "active_no_orders",
       "observed": 0,
       "orders": [],
       "planned": 0,
       "source_session": "2026-12-21",
-      "status": "before_open",
+      "status": "active_no_orders",
       "waiting": 0
     },
     "IL-019": {
       "exit_only_ready": false,
       "holdings_count": 1,
+      "native_settlement": "no_orders",
       "observed": 0,
       "orders": [],
       "planned": 0,
       "source_session": "2026-12-21",
-      "status": "before_open",
+      "status": "active_no_orders",
       "waiting": 0
     },
     "IL-020": {
       "exit_only_ready": false,
       "holdings_count": 1,
+      "native_settlement": "no_orders",
       "observed": 0,
       "orders": [],
       "planned": 0,
       "source_session": "2026-12-21",
-      "status": "before_open",
+      "status": "active_no_orders",
       "waiting": 0
     },
     "IL-021": {
       "exit_only_ready": false,
       "holdings_count": 1,
+      "native_settlement": "no_orders",
       "observed": 0,
       "orders": [],
       "planned": 0,
       "source_session": "2026-12-21",
-      "status": "before_open",
+      "status": "active_no_orders",
       "waiting": 0
     },
     "IL-022": {
       "exit_only_ready": false,
       "holdings_count": 5,
+      "native_settlement": "no_orders",
       "observed": 0,
       "orders": [],
       "planned": 0,
       "source_session": "2026-12-21",
-      "status": "before_open",
+      "status": "active_no_orders",
       "waiting": 0
     },
     "IL-023": {
       "exit_only_ready": false,
       "holdings_count": 10,
+      "native_settlement": "no_orders",
       "observed": 0,
       "orders": [],
       "planned": 0,
       "source_session": "2026-12-21",
-      "status": "before_open",
+      "status": "active_no_orders",
       "waiting": 0
     },
     "IL-024": {
       "exit_only_ready": false,
       "holdings_count": 10,
+      "native_settlement": "no_orders",
       "observed": 0,
       "orders": [],
       "planned": 0,
       "source_session": "2026-12-21",
-      "status": "before_open",
+      "status": "active_no_orders",
       "waiting": 0
     },
     "IL-025": {
       "exit_only_ready": false,
       "holdings_count": 10,
+      "native_settlement": "no_orders",
       "observed": 0,
       "orders": [],
       "planned": 0,
       "source_session": "2026-12-21",
-      "status": "before_open",
+      "status": "active_no_orders",
       "waiting": 0
     },
     "IL-026": {
       "exit_only_ready": false,
       "holdings_count": 9,
+      "native_settlement": "no_orders",
       "observed": 0,
       "orders": [],
       "planned": 0,
       "source_session": "2026-12-21",
-      "status": "before_open",
+      "status": "active_no_orders",
       "waiting": 0
     },
     "IL-027": {
       "exit_only_ready": false,
       "holdings_count": 9,
+      "native_settlement": "no_orders",
       "observed": 0,
       "orders": [],
       "planned": 0,
       "source_session": "2026-12-21",
-      "status": "before_open",
+      "status": "active_no_orders",
       "waiting": 0
     },
     "IL-037": {
       "exit_only_ready": false,
       "holdings_count": 0,
+      "native_settlement": "not_ready",
       "observed": 0,
       "orders": [],
       "planned": 0,
@@ -259,87 +349,127 @@
     "IL-038": {
       "exit_only_ready": false,
       "holdings_count": 12,
+      "native_settlement": "no_orders",
       "observed": 0,
       "orders": [],
       "planned": 0,
       "source_session": "2026-12-21",
-      "status": "before_open",
+      "status": "active_no_orders",
       "waiting": 0
     },
     "IL-039": {
       "exit_only_ready": false,
       "holdings_count": 10,
+      "native_settlement": "no_orders",
       "observed": 0,
       "orders": [],
       "planned": 0,
       "source_session": "2026-12-21",
-      "status": "before_open",
+      "status": "active_no_orders",
       "waiting": 0
     },
     "IL-040": {
       "exit_only_ready": false,
       "holdings_count": 0,
+      "native_settlement": "no_execution_due",
       "observed": 0,
       "orders": [],
       "planned": 0,
       "source_session": "2026-12-21",
-      "status": "before_open",
+      "status": "active_no_orders",
       "waiting": 0
     },
     "IL-041": {
       "exit_only_ready": false,
       "holdings_count": 1,
+      "native_settlement": "no_execution_due",
       "observed": 0,
       "orders": [],
       "planned": 0,
       "source_session": "2026-12-21",
-      "status": "before_open",
+      "status": "active_no_orders",
       "waiting": 0
     },
     "IL-042": {
       "exit_only_ready": false,
       "holdings_count": 0,
+      "native_settlement": "no_execution_due",
       "observed": 0,
       "orders": [],
       "planned": 0,
       "source_session": "2026-12-21",
-      "status": "before_open",
+      "status": "active_no_orders",
       "waiting": 0
     },
     "IL-043": {
       "exit_only_ready": false,
       "holdings_count": 1,
+      "native_settlement": "no_execution_due",
       "observed": 0,
       "orders": [],
       "planned": 0,
       "source_session": "2026-12-21",
-      "status": "before_open",
+      "status": "active_no_orders",
       "waiting": 0
     },
     "IL-044": {
       "exit_only_ready": false,
+      "fills": [
+        {
+          "fee": 15.311759164543043,
+          "observed_at_utc": "2026-12-22T14:34:15.615730Z",
+          "price": 215.66777755737303,
+          "quantity": 70.996972,
+          "side": "buy",
+          "ticker": "TEL"
+        }
+      ],
+      "fills_count": 1,
       "holdings_count": 6,
-      "observed": 0,
+      "native_marker": {
+        "fill_tickers": [
+          "TEL"
+        ],
+        "fills_count": 1,
+        "lock_sha256": "76abea8a85620b3fafd6f33b348e375e4ed326c034be16c30325de999253fffa",
+        "mode": "open",
+        "quotes_sha256": "be351ec28bcd03e3291aec9f48a2720aa34d242f3e4df6410ed1e5af670ce457",
+        "recorded_at_utc": "2026-12-22T14:34:18.787376Z",
+        "session": "2026-12-22",
+        "source_commit": "fbd93f12ed9a0f96946c1205eb8e136d94aa88eb"
+      },
+      "native_markers": [
+        {
+          "fills_count": 1,
+          "key": "IL-044:2026-12-22:open:all:genetic_forward_v1",
+          "mode": "open",
+          "recorded_at_utc": "2026-12-22T14:34:18.787376Z",
+          "ticker": null
+        }
+      ],
+      "native_settlement": "settled_native_paper",
+      "observed": 1,
       "orders": [
         {
           "action": "buy",
           "limit_price": null,
-          "observed_at_utc": null,
-          "observed_price": null,
-          "quote_at_utc": null,
+          "observed_at_utc": "2026-12-22T14:34:15.615730Z",
+          "observed_price": 215.55999755859375,
+          "quote_at_utc": "2026-12-22T14:34:00Z",
           "scheduled_at_utc": "2026-12-22T14:30:00Z",
           "signal_session": "2026-12-21",
-          "source": null,
-          "status": "pending_open",
+          "source": "yfinance_1m",
+          "status": "price_observed",
           "target_session": "2026-12-22",
           "target_weight": 0.15,
           "ticker": "TEL"
         }
       ],
       "planned": 1,
+      "session_fill_reconciled": true,
       "source_session": "2026-12-21",
-      "status": "before_open",
-      "waiting": 1
+      "status": "native_forward_settled",
+      "waiting": 0
     }
   },
   "source_commit": "fbd93f12ed9a0f96946c1205eb8e136d94aa88eb"

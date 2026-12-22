@@ -16020,7 +16020,7 @@
       ]
     },
     "macd_12_26_9": {
-      "cash": 11327.85194416625,
+      "cash": 11710.233958473556,
       "equity": [
         {
           "date": "2026-10-12",
@@ -18770,6 +18770,35 @@
           "side": "buy",
           "ticker": "NCLH",
           "type": "signal_discarded"
+        },
+        {
+          "date": "2026-12-22",
+          "execution": "forward_observed_paper",
+          "fee": 15.104518833469548,
+          "idempotency_key": "IL-013:2026-12-22:open:classic_forward_v1:BR",
+          "lock_sha256": "76abea8a85620b3fafd6f33b348e375e4ed326c034be16c30325de999253fffa",
+          "observed_at_utc": "2026-12-22T14:34:03.536951Z",
+          "price": 194.61265171051028,
+          "quote_at_utc": "2026-12-22T14:34:00Z",
+          "reason": "signal_next_open",
+          "shares": 77.613242,
+          "source_commit": "fbd93f12ed9a0f96946c1205eb8e136d94aa88eb",
+          "ticker": "BR",
+          "type": "sell"
+        },
+        {
+          "date": "2026-12-22",
+          "execution": "forward_observed_paper",
+          "fee": 14.692339960367462,
+          "idempotency_key": "IL-013:2026-12-22:open:classic_forward_v1:FOXA",
+          "lock_sha256": "76abea8a85620b3fafd6f33b348e375e4ed326c034be16c30325de999253fffa",
+          "observed_at_utc": "2026-12-22T14:34:07.730295Z",
+          "price": 72.88122525787354,
+          "quote_at_utc": "2026-12-22T14:34:00Z",
+          "shares": 201.592933,
+          "source_commit": "fbd93f12ed9a0f96946c1205eb8e136d94aa88eb",
+          "ticker": "FOXA",
+          "type": "buy"
         }
       ],
       "forward_executions": {
@@ -18954,6 +18983,19 @@
           "recorded_at_utc": "2026-12-17T14:34:19.182310Z",
           "session": "2026-12-17",
           "source_commit": "8ea003669046ce35f7ec93d429557919a8569366"
+        },
+        "IL-013:2026-12-22:open:classic_forward_v1": {
+          "fill_tickers": [
+            "BR",
+            "FOXA"
+          ],
+          "fills_count": 2,
+          "lock_sha256": "76abea8a85620b3fafd6f33b348e375e4ed326c034be16c30325de999253fffa",
+          "mode": "forward_observed_paper",
+          "quotes_sha256": "533705b9fa9a54b7701268cbab5899c1947eb8bd2b99c6182e580f51b25d4484",
+          "recorded_at_utc": "2026-12-22T14:34:18.787376Z",
+          "session": "2026-12-22",
+          "source_commit": "fbd93f12ed9a0f96946c1205eb8e136d94aa88eb"
         }
       },
       "nav": 97010.99448942771,
@@ -18961,31 +19003,8 @@
         "first_trading_session": "2026-11-30",
         "registered_at_utc": "2026-11-29T09:43:17+00:00"
       },
-      "pending": {
-        "BR": {
-          "side": "sell",
-          "signal_date": "2026-12-21"
-        },
-        "FOXA": {
-          "cash_preflight": {
-            "allocation_count": 4,
-            "estimated_budget": 14551.649173414156,
-            "mode": "conditional_on_sales"
-          },
-          "side": "buy",
-          "signal_date": "2026-12-21"
-        }
-      },
+      "pending": {},
       "positions": {
-        "BR": {
-          "cost": 15183.719444149096,
-          "dividends": 0.0,
-          "entry_date": "2026-12-09",
-          "entry_price": 195.43766633605955,
-          "shares": 77.613242,
-          "stop": 179.8026530291748,
-          "target": 224.75331628646848
-        },
         "BSX": {
           "cost": 14630.844649184248,
           "dividends": 0.0,
@@ -19012,6 +19031,15 @@
           "shares": 315.34387,
           "stop": 43.54696386405945,
           "target": 54.433704830074305
+        },
+        "FOXA": {
+          "cost": 14707.032300328774,
+          "dividends": 0.0,
+          "entry_date": "2026-12-22",
+          "entry_price": 72.88122525787354,
+          "shares": 201.592933,
+          "stop": 67.05072723724366,
+          "target": 83.81340904655457
         },
         "GILD": {
           "cost": 11874.999992705953,
@@ -19514,6 +19542,22 @@
           "reason": "signal_next_open",
           "source_commit": "8ea003669046ce35f7ec93d429557919a8569366",
           "ticker": "CPT"
+        },
+        {
+          "dividends": 0.0,
+          "entry_cost": 15183.719444149096,
+          "entry_date": "2026-12-09",
+          "execution": "forward_observed_paper",
+          "exit_date": "2026-12-22",
+          "idempotency_key": "IL-013:2026-12-22:open:classic_forward_v1:BR",
+          "lock_sha256": "76abea8a85620b3fafd6f33b348e375e4ed326c034be16c30325de999253fffa",
+          "net_pnl": -94.30512951301716,
+          "observed_at_utc": "2026-12-22T14:34:03.536951Z",
+          "proceeds": 15089.414314636078,
+          "quote_at_utc": "2026-12-22T14:34:00Z",
+          "reason": "signal_next_open",
+          "source_commit": "fbd93f12ed9a0f96946c1205eb8e136d94aa88eb",
+          "ticker": "BR"
         }
       ]
     },
