@@ -49,7 +49,8 @@
     "2026-12-15": 100969.13504814662,
     "2026-12-16": 100934.62112602836,
     "2026-12-17": 101122.62426274066,
-    "2026-12-18": 102746.60082099882
+    "2026-12-18": 102746.60082099882,
+    "2026-12-21": 102598.62468423003
   },
   "equity_provenance": {
     "2026-10-29": {
@@ -189,6 +190,15 @@
         "effective_sha256": "5f3c88e68b7760e5559526315897b0020ca42cefd565504046bcdf6c54bf14e7"
       },
       "recorded_at_utc": "2026-12-19T04:12:36+00:00"
+    },
+    "2026-12-21": {
+      "kind": "observed_forward_close",
+      "quote_identity": {
+        "session": "2026-12-21",
+        "snapshot_sha256": "f810f01a03c7a6dbc40fac6eaf9671204a02f4b8b095970622fa355455ae3ea7",
+        "effective_sha256": "3ba0665efccc961b89565b73936001560133ee2e59a2a2a924a22eb14625570d"
+      },
+      "recorded_at_utc": "2026-12-22T05:18:48+00:00"
     }
   },
   "execution": {
@@ -357,7 +367,7 @@
     "2026-12-15"
   ],
   "initial_capital": 100000.0,
-  "last_session": "2026-12-18",
+  "last_session": "2026-12-21",
   "model": "next_open_raw_ohlc_v1",
   "outage_control": {
     "first_trading_session": "2026-12-17",
@@ -585,7 +595,13 @@
     }
   ],
   "pending": {
-    "buys": {},
+    "buys": {
+      "TEL": {
+        "weight": 0.15,
+        "stop_pct": 0.04370058629575679,
+        "target_pct": 0.18745068529480133
+      }
+    },
     "sells": []
   },
   "positions": {
