@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-22T22:39:53.861068+00:00",
+  "generated_at_utc": "2026-12-22T22:40:44.223937+00:00",
   "principle": "Comparar rentabilidad acumulada y riesgo observado; no ordenar carteras con distintas fechas de inicio o supuestos de ejecución.",
   "counts": {
     "paper_with_diary": 18,
@@ -9868,9 +9868,9 @@
     }
   ],
   "market_data": {
-    "age_seconds": 55097,
-    "captured_at_utc": "2026-12-21T22:55:23+00:00",
-    "checked_at_utc": "2026-12-22T14:13:40.024103+00:00",
+    "age_seconds": 366,
+    "captured_at_utc": "2026-12-22T22:34:36+00:00",
+    "checked_at_utc": "2026-12-22T22:40:42.569323+00:00",
     "consumers": {
       "buy_the_dip_strategy": {
         "ledger_status": "observed",
@@ -9878,7 +9878,7 @@
         "paused_books": 0,
         "updated_books": 1,
         "valuation_sessions": {
-          "buy_the_dip_strategy": "2026-12-21"
+          "buy_the_dip_strategy": "2026-12-22"
         },
         "workflow_outcome": "success"
       },
@@ -9888,7 +9888,7 @@
         "paused_books": 0,
         "updated_books": 1,
         "valuation_sessions": {
-          "capital_cycle": "2026-12-21"
+          "capital_cycle": "2026-12-22"
         },
         "workflow_outcome": "success"
       },
@@ -9898,15 +9898,15 @@
         "paused_books": 0,
         "updated_books": 9,
         "valuation_sessions": {
-          "benchmark_spy": "2026-12-21",
-          "bollinger_breakout_20": "2026-12-21",
-          "buy_hold_equal_weight": "2026-12-21",
-          "ema_rsi_fixed": "2026-12-21",
-          "genetic_frozen": "2026-12-21",
-          "macd_12_26_9": "2026-12-21",
-          "rsi_reversion_14": "2026-12-21",
-          "turtle_20_10_long": "2026-12-21",
-          "turtle_55_20_long": "2026-12-21"
+          "benchmark_spy": "2026-12-22",
+          "bollinger_breakout_20": "2026-12-22",
+          "buy_hold_equal_weight": "2026-12-22",
+          "ema_rsi_fixed": "2026-12-22",
+          "genetic_frozen": "2026-12-22",
+          "macd_12_26_9": "2026-12-22",
+          "rsi_reversion_14": "2026-12-22",
+          "turtle_20_10_long": "2026-12-22",
+          "turtle_55_20_long": "2026-12-22"
         },
         "workflow_outcome": "success"
       },
@@ -9916,8 +9916,8 @@
         "paused_books": 0,
         "updated_books": 2,
         "valuation_sessions": {
-          "benchmark_spy": "2026-12-21",
-          "timesfm": "2026-12-21"
+          "benchmark_spy": "2026-12-22",
+          "timesfm": "2026-12-22"
         },
         "workflow_outcome": "success"
       },
@@ -9927,8 +9927,8 @@
         "paused_books": 0,
         "updated_books": 2,
         "valuation_sessions": {
-          "benchmark_spy": "2026-12-21",
-          "timesfm_daily": "2026-12-21"
+          "benchmark_spy": "2026-12-22",
+          "timesfm_daily": "2026-12-22"
         },
         "workflow_outcome": "success"
       },
@@ -9938,29 +9938,29 @@
         "paused_books": 0,
         "updated_books": 9,
         "valuation_sessions": {
-          "arima_return": "2026-12-21",
-          "benchmark_rsp": "2026-12-21",
-          "benchmark_spy": "2026-12-21",
-          "ensemble_consensus": "2026-12-21",
-          "lgbm_direction": "2026-12-21",
-          "lgbm_ranker": "2026-12-21",
-          "lgbm_return": "2026-12-21",
-          "lstm_return": "2026-12-21",
-          "mlp_return": "2026-12-21"
+          "arima_return": "2026-12-22",
+          "benchmark_rsp": "2026-12-22",
+          "benchmark_spy": "2026-12-22",
+          "ensemble_consensus": "2026-12-22",
+          "lgbm_direction": "2026-12-22",
+          "lgbm_ranker": "2026-12-22",
+          "lgbm_return": "2026-12-22",
+          "lstm_return": "2026-12-22",
+          "mlp_return": "2026-12-22"
         },
         "workflow_outcome": "success"
       }
     },
     "coverage": {
-      "frozen_constituents_observed": 489,
-      "missing": 14,
-      "observed": 490,
+      "frozen_constituents_observed": 486,
+      "missing": 17,
+      "observed": 487,
       "requested": 504
     },
-    "effective_sha256": "3ba0665efccc961b89565b73936001560133ee2e59a2a2a924a22eb14625570d",
+    "effective_sha256": "fc504d4302e4ae9c185a4eb2443d7bd749f2e3a8a95c79c9e29fee6ba5cfded2",
     "engine_health": "not_assessed",
     "excluded_provider_rows": [],
-    "expected_session": "2026-12-21",
+    "expected_session": "2026-12-22",
     "market": "XNYS",
     "missing_classification": {
       "corporate_unavailable": {
@@ -10043,13 +10043,19 @@
         }
       },
       "same_security_alias_pending": {},
-      "unclassified": []
+      "unclassified": [
+        "ALLE",
+        "DVA",
+        "PKG"
+      ]
     },
     "missing_symbols": [
       "AES",
+      "ALLE",
       "AVB",
       "CTRA",
       "DAY",
+      "DVA",
       "EA",
       "EQR",
       "HOLX",
@@ -10057,24 +10063,28 @@
       "K",
       "KVUE",
       "MKTX",
+      "PKG",
       "TECH",
       "WBA",
       "WBD"
     ],
     "policy": "common_raw_daily_primary",
     "recovered_bar_methods": {
-      "BA": "yahoo_regular_range_daily_ocv_v1",
-      "CMG": "yahoo_regular_range_daily_ocv_v1",
-      "EL": "yahoo_regular_range_daily_ocv_v1"
+      "EG": "yahoo_regular_range_daily_ocv_v1",
+      "KIM": "yahoo_regular_range_daily_ocv_v1",
+      "NRG": "yahoo_regular_range_daily_ocv_v1",
+      "PNC": "yahoo_regular_range_daily_ocv_v1",
+      "PSKY": "yahoo_regular_range_daily_ocv_v1",
+      "PWR": "yahoo_regular_range_daily_ocv_v1"
     },
     "revision_hashes": [
-      "3ba0665efccc961b89565b73936001560133ee2e59a2a2a924a22eb14625570d"
+      "fc504d4302e4ae9c185a4eb2443d7bd749f2e3a8a95c79c9e29fee6ba5cfded2"
     ],
-    "run_id": "51078263540",
+    "run_id": "51187233713",
     "schema": "midas.xnys_source_health.v1",
-    "sha256": "f810f01a03c7a6dbc40fac6eaf9671204a02f4b8b095970622fa355455ae3ea7",
+    "sha256": "a14fbdb2eeb666a9934e0f8853835a51c55e0886c9780e7fe685e21e8e804bf2",
     "status": "snapshot_verified",
-    "trigger_event": "schedule",
+    "trigger_event": "workflow_dispatch",
     "unavailable_symbols": [
       "AES",
       "AVB",
@@ -10092,6 +10102,6 @@
       "WBD"
     ],
     "view_policy": "midas.xnys_suspension_view.v1",
-    "view_sha256": "b2e84279ce7c1382f148b23d03def09aac0b240425ae48209e2ee8fc8f2b0a52"
+    "view_sha256": "d6ff9a1a505562cf665f808614acf84aa39b03e5bc1323b86ae39645b790f2d2"
   }
 }
