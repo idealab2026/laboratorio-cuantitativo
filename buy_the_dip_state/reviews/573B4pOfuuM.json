@@ -1,0 +1,473 @@
+{
+  "schema_version": 1,
+  "status": "machine_first_pass",
+  "reviewed_at_utc": "2026-12-23T10:02:55.659759+00:00",
+  "source_identity": "Buy The Dip YouTube channel",
+  "transport": {
+    "kind": "official_podcast_mirror",
+    "provider": "iVoox",
+    "guid": "https://www.ivoox.com/58788176",
+    "published_date": "2020-10-29",
+    "youtube_video_id": "573B4pOfuuM",
+    "match_score": 0.949732,
+    "audio_bytes_processed_transiently": 35163160
+  },
+  "models": {
+    "asr": {
+      "language": "es",
+      "language_probability": 1.0,
+      "duration_seconds": 4395.3894375,
+      "word_count": 11558,
+      "segment_count": 873,
+      "model": "small"
+    },
+    "semantic": {
+      "repo": "Qwen/Qwen3-4B-GGUF",
+      "file": "Qwen3-4B-Q4_K_M.gguf"
+    }
+  },
+  "metadata": {
+    "video_id": "573B4pOfuuM",
+    "youtube_url": "https://www.youtube.com/watch?v=573B4pOfuuM",
+    "title": "BUY THE DIP PODCAST: EPISODIO 23  QUALITY VS QUANT con Paco Lodeiro e Iván García",
+    "category": "guest_interview",
+    "guest_likely": true,
+    "podcast_guid": "https://www.ivoox.com/58788176",
+    "published_date": "2020-10-29",
+    "source": "official_podcast_mirror",
+    "match_score": 0.949732
+  },
+  "analysis": {
+    "episode_summary": "El episodio discute estrategias de inversión basadas en el enfoque value investing y el uso de inteligencia artificial para optimizar la selección de activos. Se enfatiza la importancia de la calidad de las empresas, el análisis de riesgo, la diversificación de portafolios y la adaptación a ciclos económicos. Se mencionan ejemplos de empresas tecnológicas y se analizan criterios cuantitativos como el free cash flow y el retorno sobre capital tangible. También se discuten errores comunes en inversiones, como la falta de diversificación y la dependencia de factores no cuantificables. El análisis se basa en un enfoque sistemático que combina análisis cualitativo y cuantitativo, con un enfoque en la paciencia y el tiempo a largo plazo para invertir en empresas de calidad. Se destacan la importancia de un equipo gestor de calidad y la necesidad de revisar regularmente la cartera para asegurar que cumpla con los criterios establecidos.",
+    "process": {
+      "idea_generation": [],
+      "quality": [],
+      "balance_sheet": [],
+      "valuation": [],
+      "cycle_macro": [],
+      "entry": [],
+      "sizing": [],
+      "add_hold": [],
+      "exit": [],
+      "risk": [],
+      "technical": [],
+      "management": [],
+      "mistakes": []
+    },
+    "candidate_rules": [
+      {
+        "rule": "paráfrasis compacta",
+        "scope": "hosts",
+        "confidence": 0.0,
+        "evidence_timestamps": [],
+        "automation_proxy": "variable/cálculo posible o null",
+        "cross_video_confirmation_required": true
+      }
+    ],
+    "contradictions_or_uncertainties": [],
+    "named_examples": [],
+    "automation_readiness": "low"
+  },
+  "chunk_evidence": [
+    {
+      "evidence": [
+        {
+          "stage": "idea_generation",
+          "paraphrase": "El podcast discute diferentes estilos de inversión, destacando el value investing y el enfoque cuantitativo con inteligencia artificial.",
+          "timestamp": "00:00:53",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "quality",
+          "paraphrase": "Iván Mendoza destaca la importancia de la calidad de las empresas, analizando factores como márgenes, rentabilidad, caja neta y riesgo.",
+          "timestamp": "00:08:35",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "balance_sheet",
+          "paraphrase": "Iván menciona la importancia de analizar la estructura patrimonial de las empresas, incluyendo caja neta y endeudamiento.",
+          "timestamp": "00:10:52",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Iván explica que el valor de las empresas se evalúa considerando su calidad, rentabilidad y capacidad de generar valor a largo plazo.",
+          "timestamp": "00:08:35",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "Iván menciona la adaptación de su enfoque de inversión a ciclos económicos, utilizando factores de inversión que mejoran el rendimiento cíclicamente.",
+          "timestamp": "00:06:11",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Iván describe su proceso de entrada en el mercado, comenzando con empresas de calidad a bajo precio y ajustando su criterio de calidad con el tiempo.",
+          "timestamp": "00:07:44",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "sizing",
+          "paraphrase": "Iván destaca la diversificación de su portafolio, abarcando diferentes nichos de inversión como value investing, fondos de fondos y private equity.",
+          "timestamp": "00:07:05",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "add_hold",
+          "paraphrase": "Iván menciona la inclusión de activos alternativos y el uso de inteligencia artificial para optimizar la selección de acciones y ETFs.",
+          "timestamp": "00:06:32",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "exit",
+          "paraphrase": "Iván explica que su estrategia de salida se basa en la continuidad de la generación de valor y la sostenibilidad del rendimiento.",
+          "timestamp": "00:08:47",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Iván destaca la gestión del riesgo mediante el análisis de factores como la concentración de clientes, proveedores y el poder de los recursos humanos en sectores específicos.",
+          "timestamp": "00:09:36",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "technical",
+          "paraphrase": "Iván utiliza inteligencia artificial para analizar y optimizar la selección de activos, integrando enfoques cuantitativos y tecnológicos.",
+          "timestamp": "00:05:35",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "management",
+          "paraphrase": "Iván menciona la importancia del equipo gestor y los recursos humanos en la toma de decisiones de inversión.",
+          "timestamp": "00:09:41",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "mistake",
+          "paraphrase": "Iván reconoce que su enfoque ha evolucionado desde un enfoque estrictamente value investing hacia una estrategia más diversificada y adaptativa.",
+          "timestamp": "00:07:22",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "other",
+          "paraphrase": "Iván destaca la importancia de un entorno empresarial adecuado y la consideración de factores no financieros en la evaluación de inversiones.",
+          "timestamp": "00:10:16",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El podcast discute diferentes estilos de inversión, destacando el enfoque value investing, el uso de inteligencia artificial en la selección de activos, la importancia de la calidad y el análisis de riesgo en la inversión. Iván Mendoza explica su estrategia de inversión, que combina enfoques cuantitativos, diversificación de portafolios y adaptación a ciclos económicos, enfatizando la importancia de la calidad de las empresas, la gestión del riesgo y la utilización de tecnologías avanzadas para optimizar rendimientos.",
+      "chunk": 1
+    },
+    {
+      "evidence": [
+        {
+          "stage": "quality",
+          "paraphrase": "Empresas con poca deuda o caja resisten mejor y pueden generar valor a largo plazo.",
+          "timestamp": "00:11:09",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "quality",
+          "paraphrase": "Empresas antifrágiles que se reforzan ante shocks del mercado y disrupciones.",
+          "timestamp": "00:11:15",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Modelo de valoración basado en retorno sobre capital tangible y coste de capital.",
+          "timestamp": "00:13:12",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Análisis histórico de 30 años para cuantificar características de calidad.",
+          "timestamp": "00:13:12",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Inversión en empresas con bajo precio y alta volatilidad, con riesgo aceptable.",
+          "timestamp": "00:15:20",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Combina riesgo y rentabilidad mediante modelos de valoración y momentum.",
+          "timestamp": "00:18:43",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "technical",
+          "paraphrase": "Uso de inteligencia artificial en selección de factores para análisis sistemático.",
+          "timestamp": "00:16:22",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "technical",
+          "paraphrase": "Modelo de inversión basado en innovación disruptiva, valoración y riesgo.",
+          "timestamp": "00:19:51",
+          "scope": "hosts",
+          "confidence": 0.0
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis se centra en empresas de calidad con poca deuda, antifrágiles y capaces de generar valor a largo plazo. Se utiliza un modelo de valoración basado en retorno sobre capital tangible y coste de capital, combinado con análisis históricos de 30 años. Se menciona el uso de inteligencia artificial en la selección de factores para cuantificar características de calidad. Se destaca la importancia de la innovación disruptiva, el miedo (empresas subvaloradas) y la codicia (empresas sobrevaloradas) en la inversión. Se propone un portafolio global con un 20% en innovación disruptiva, generando un retorno adicional de 3,7 puntos.",
+      "chunk": 2
+    },
+    {
+      "evidence": [
+        {
+          "stage": "idea_generation",
+          "paraphrase": "El analista menciona ejemplos de empresas tecnológicas como Square, Actif, Ilomina, Teradine y menciona la importancia de identificar nichos específicos dentro de la tecnología.",
+          "timestamp": "00:21:34",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Se enfatiza la importancia de evaluar empresas basándose en su rentabilidad sobre el capital invertido, la calidad del equipo gestor, la reinversión potencial y la antifragilidad del negocio.",
+          "timestamp": "00:24:13",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Se sugiere la entrada en fondos como Arc Direct, que permiten invertir en nichos específicos de tecnología con un enfoque en empresas de calidad con buenos gestores y potencial de crecimiento.",
+          "timestamp": "00:22:02",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "exit",
+          "paraphrase": "Se menciona la decisión de vender acciones de Telefónica debido a la percepción de que no cumple con los criterios de calidad y gestión, lo que refleja la importancia de revisar y ajustar la cartera según los criterios de inversión.",
+          "timestamp": "00:28:12",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Se alerta sobre el riesgo de inversiones en sectores regulados y empresas sin ventajas competitivas, destacando la necesidad de evitar inversiones que puedan ser afectadas por cambios regulatorios o que no tengan una base sólida de competencia.",
+          "timestamp": "00:27:11",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "technical",
+          "paraphrase": "Se destaca la importancia de analizar empresas tecnológicas con un enfoque en su potencial de reinversión, su capacidad de adaptación tecnológica y su relación con factores como la antifragilidad y la calidad del equipo gestor.",
+          "timestamp": "00:21:58",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "management",
+          "paraphrase": "Se enfatiza la importancia de tener un equipo gestor de calidad y un dueño con visión a largo plazo, destacando la necesidad de evitar empresas sin un líder claro o con equipos gestores no eficientes.",
+          "timestamp": "00:24:47",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "mistake",
+          "paraphrase": "Se menciona un error potencial en inversiones en empresas sin ventajas competitivas o con un alto riesgo de no reinvertir, como en el caso de las inmobiliarias en España o en el sector del cannabis, que finalmente resultaron en pérdidas.",
+          "timestamp": "00:27:11",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "other",
+          "paraphrase": "Se sugiere la necesidad de diversificación y la importancia de revisar regularmente la cartera de inversiones para asegurar que cumpla con los criterios de calidad y gestión establecidos.",
+          "timestamp": "00:28:12",
+          "scope": "hosts",
+          "confidence": 0.5,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento aborda la estrategia de inversión en empresas tecnológicas, destacando la importancia de identificar nichos específicos, evaluar la calidad del equipo gestor, la rentabilidad sobre el capital invertido, y la antifragilidad del negocio. Se mencionan ejemplos de empresas como Square, Actif, y se sugiere la entrada en fondos como Arc Direct. También se alerta sobre riesgos en sectores regulados y empresas sin ventajas competitivas, y se menciona la decisión de vender acciones de Telefónica. Se enfatiza la necesidad de evitar inversiones en empresas sin un líder claro o con equipos gestores no eficientes, y se destaca la importancia de revisar regularmente la cartera de inversiones para asegurar que cumpla con los criterios establecidos.",
+      "chunk": 3
+    },
+    {
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "Se menciona la importancia de seguir estrictamente un modelo sistemático para evitar decisiones emocionales en inversiones.",
+          "timestamp": "00:33:02",
+          "scope": "hosts",
+          "confidence": 0.8
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Se destaca que los modelos de inversión sistemáticos, como el long short, pueden generar complicaciones debido a la volatilidad del mercado y la dificultad emocional para adherirse al modelo.",
+          "timestamp": "00:34:30",
+          "scope": "hosts",
+          "confidence": 0.7
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Se señala que la calidad de una empresa es difícil de evaluar debido a factores cualitativos que no siempre son fácilmente cuantificables y que requieren una visión empresarial profunda.",
+          "timestamp": "00:36:12",
+          "scope": "hosts",
+          "confidence": 0.6
+        },
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "Se menciona que la inversión en calidad requiere paciencia y tiempo, ya que las empresas de calidad pueden no mostrar resultados inmediatos, lo que exige una estrategia a largo plazo.",
+          "timestamp": "00:38:15",
+          "scope": "hosts",
+          "confidence": 0.7
+        },
+        {
+          "stage": "sizing",
+          "paraphrase": "Se destaca que la contabilidad y los factores cualitativos son manipulables, lo que complica la evaluación objetiva de la calidad de una empresa.",
+          "timestamp": "00:38:03",
+          "scope": "hosts",
+          "confidence": 0.6
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento aborda la importancia de seguir modelos sistemáticos en inversiones para evitar decisiones emocionales, la dificultad de evaluar la calidad de una empresa debido a factores cualitativos y la necesidad de paciencia y tiempo en inversiones a largo plazo. También se menciona que la contabilidad y los factores cualitativos pueden ser manipulables, lo que complica la evaluación objetiva. Además, se resalta que los modelos de inversión sistemáticos, como el long short, pueden generar complicaciones debido a la volatilidad del mercado y la dificultad emocional para adherirse al modelo.",
+      "chunk": 4
+    },
+    {
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "Se menciona la importancia de un análisis cualitativo y cuantitativo combinado en la inversión, destacando la necesidad de identificar características específicas de las empresas y el uso de herramientas automatizadas para procesar información.",
+          "timestamp": "00:43:05",
+          "scope": "hosts",
+          "confidence": 0.8
+        },
+        {
+          "stage": "screening",
+          "paraphrase": "Se describe un proceso de filtrado inicial (screening) para reducir el universo de acciones a un número manejable, como 100 acciones, antes de realizar un análisis más detallado.",
+          "timestamp": "00:43:39",
+          "scope": "hosts",
+          "confidence": 0.9
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Se menciona la posibilidad de utilizar análisis de palabras en informes anuales de empresas para identificar términos clave relacionados con la calidad, la rentabilidad o el valor, lo que puede ayudar en la evaluación cuantitativa.",
+          "timestamp": "00:47:46",
+          "scope": "hosts",
+          "confidence": 0.7
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento aborda la estrategia de inversión combinando análisis cualitativo y cuantitativo, destacando la importancia del screening para reducir el universo de acciones y la posibilidad de usar herramientas automatizadas, como análisis de palabras en informes anuales, para evaluar características específicas de las empresas. Se enfatiza la combinación de métodos para mejorar la toma de decisiones en inversiones.",
+      "chunk": 5
+    },
+    {
+      "evidence": [
+        {
+          "stage": "valuation",
+          "paraphrase": "El inversor valora empresas consideradas baratas basándose en el valor actual de las futuras ganancias y los costos de capital, priorizando la rentabilidad a largo plazo sobre el precio actual.",
+          "timestamp": "00:53:26",
+          "scope": "hosts",
+          "confidence": 0.8
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "El inversor utiliza criterios cuantitativos como el free cash flow, el retorno sobre capital tangible y el precio a 12 meses para seleccionar empresas de calidad y momentum, combinando análisis de valor y tendencias del mercado.",
+          "timestamp": "01:00:12",
+          "scope": "hosts",
+          "confidence": 0.7
+        },
+        {
+          "stage": "exit",
+          "paraphrase": "El inversor planea una rotación anual de carteras basada en periodos fiscales, combinando estrategias de valor y momentum para ajustar posiciones según el ciclo económico y las proyecciones de crecimiento.",
+          "timestamp": "01:01:03",
+          "scope": "hosts",
+          "confidence": 0.6
+        }
+      ],
+      "named_examples": [
+        {
+          "name": "Constelación Software",
+          "description": "Empresa que adquiere y crece empresas con sinergias, especializada en instrumentos científicos de nicho, con estrategia de diversificación y rentabilidad sostenible."
+        },
+        {
+          "name": "Alphabet",
+          "description": "Empresa considerada barata por el inversor, con bajo riesgo y potencial de rentabilidad a largo plazo, aunque no ultra barata, con expectativas de crecimiento moderado."
+        }
+      ],
+      "chunk_summary": "El inversor utiliza un enfoque de valor y momentum para seleccionar empresas, priorizando la rentabilidad a largo plazo y el análisis de futuras ganancias. Aplica criterios cuantitativos como el free cash flow y el retorno sobre capital tangible, combinando estrategias de valor y tendencias del mercado. La cartera se gestiona con rotaciones anuales basadas en periodos fiscales, y se destacan empresas como Constelación Software y Alphabet como ejemplos de selección.",
+      "chunk": 6
+    },
+    {
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "La empresa adquiere pequeñas empresas a precios razonables, con un enfoque en la rentabilidad sobre el capital invertido y una estrategia de reembolso de acciones.",
+          "timestamp": "01:05:32",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "La empresa tiene una valoración de 300 millones de libras, con un CEO que prioriza la rentabilidad del capital invertido y una política de reembolso de acciones modesta.",
+          "timestamp": "01:07:52",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "La empresa tiene una política de compra de empresas a bajo precio con paciencia, y un CEO que no quiere pagar más de 6 veces el valor de las empresas, lo que limita su capacidad de crecimiento.",
+          "timestamp": "01:05:46",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis destaca una empresa que adquiere nichos de mercado a bajo precio, con un enfoque en la rentabilidad del capital invertido y una política de reembolso de acciones modesta, aunque su crecimiento está limitado por la estrategia de compra a bajo precio y la resistencia del CEO a pagar más de 6 veces el valor de las empresas.",
+      "chunk": 7
+    }
+  ],
+  "copyright_note": "No audio or verbatim transcript is persisted; only derived paraphrases."
+}
