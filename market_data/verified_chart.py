@@ -2,7 +2,8 @@
 
 Invalid daily OHLC is never clipped. A full regular-session five-minute tape
 may supply H/L only when its opening and closing prices match RAW daily O/C.
-Daily O/C/V remain verbatim. Receipts retain both original HTTP responses.
+For empty 5m buckets, require two complete, agreeing 15m and 30m tapes.
+Daily O/C/V remain verbatim. Receipts retain the original HTTP responses.
 """
 from __future__ import annotations
 
@@ -19,6 +20,7 @@ from market_data.snapshot import normalize_bar, provider_symbol, _digest
 SCHEMA = "midas.yahoo_chart_evidence.v1"
 RAW = "yahoo_chart_daily_raw_v1"
 RANGE = "yahoo_regular_range_daily_ocv_v1"
+CROSS_RANGE = "yahoo_crosschecked_15m_30m_daily_ocv_v1"
 CLOSE = "yahoo_crosschecked_close_only_v1"
 NY = ZoneInfo("America/New_York")
 
@@ -90,19 +92,69 @@ def no_actions(result, day):
                 raise ValueError("Corporate action requires separate review")
 
 
-def reconstruct(receipt):
-    if (set(receipt)!={"schema","method","session","provider_symbol","daily","intraday","sha256"} or
-        receipt.get("schema")!=SCHEMA or receipt.get("method") not in (RAW,RANGE,CLOSE) or
-        _digest(receipt)!=receipt["sha256"]):
-        raise ValueError("Invalid chart recovery evidence")
-    day,symbol=receipt["session"],receipt["provider_symbol"]
-    daily_url,tape_url=urls(symbol,day)
-    result,stamps,quote=parse(receipt["daily"],daily_url,symbol)
+def _daily_row(response, day, symbol):
+    result,stamps,quote=parse(response,urls(symbol,day)[0],symbol)
     no_actions(result,day)
     indices=[i for i,t in enumerate(stamps) if datetime.fromtimestamp(t,NY).date().isoformat()==day]
     if len(indices)!=1:
         raise ValueError("Missing exact daily anchor")
-    daily=row_at(quote,indices[0],day)
+    return row_at(quote,indices[0],day)
+
+
+def _tape_url(symbol, day, minutes):
+    return urls(symbol,day)[1].replace("interval=5m&",f"interval={minutes}m&")
+
+
+def _regular_tape(response, day, symbol, minutes, *, allow_empty=False):
+    tape,times,prices=parse(response,_tape_url(symbol,day,minutes),symbol)
+    no_actions(tape,day)
+    opening,closing=session_bounds(day)
+    required=list(range(opening,closing,minutes*60))
+    if times not in (required, required+[closing]):
+        raise ValueError("Incomplete regular-session tape")
+    bars=[]
+    for i,stamp in enumerate(times):
+        row=row_at(prices,i,day)
+        values=[row[k] for k in ("open","high","low","close","volume")]
+        if allow_empty and opening < stamp < closing and all(x is None for x in values):
+            bars.append(None)
+            continue
+        if any(isinstance(x,bool) or not isinstance(x,(int,float)) for x in values):
+            raise ValueError("Invalid regular-session observation")
+        bars.append(normalize_bar(row,day,symbol))
+    return bars
+
+
+def _check_rollup(fine, coarse, ratio):
+    # No interpolation. Each broader period must independently report exactly
+    # the prices and volume of all its observed subperiods, including the close.
+    if len(fine) not in (ratio*len(coarse),ratio*(len(coarse)-1)+1):
+        raise ValueError("Inconsistent terminal buckets")
+    for i,bar in enumerate(coarse):
+        block=[b for b in fine[i*ratio:(i+1)*ratio] if b is not None]
+        if (not block or bar["open"]!=block[0]["open"] or bar["close"]!=block[-1]["close"]
+                or bar["high"]!=max(b["high"] for b in block)
+                or bar["low"]!=min(b["low"] for b in block)
+                or bar["volume"]!=sum(b["volume"] for b in block)):
+            raise ValueError("Conflicting intraday tapes")
+
+
+def reconstruct(receipt):
+    keys={"schema","method","session","provider_symbol","daily","intraday","sha256"}
+    cross=receipt.get("method")==CROSS_RANGE
+    if cross:
+        keys.update(("tape15","tape30","daily_retry"))
+    if (set(receipt)!=keys or receipt.get("schema")!=SCHEMA or
+        receipt.get("method") not in (RAW,RANGE,CLOSE,CROSS_RANGE) or
+        _digest(receipt)!=receipt["sha256"]):
+        raise ValueError("Invalid chart recovery evidence")
+    day,symbol=receipt["session"],receipt["provider_symbol"]
+    _,tape_url=urls(symbol,day)
+    daily=_daily_row(receipt["daily"],day,symbol)
+    if cross and receipt["daily_retry"] is not None:
+        retry=_daily_row(receipt["daily_retry"],day,symbol)
+        if retry!={**daily,"close":None}:
+            raise ValueError("Conflicting daily responses")
     if receipt["method"]==CLOSE:
         close=daily["close"]
         if isinstance(close,bool) or not isinstance(close,(int,float)) or not math.isfinite(close) or close<=0:
@@ -133,14 +185,15 @@ def reconstruct(receipt):
         pass
     else:
         raise ValueError("Valid daily bar must not be re-derived")
-    tape,times,prices=parse(receipt["intraday"],tape_url,symbol)
-    no_actions(tape,day)
-    opening,closing=session_bounds(day)
-    required=list(range(opening,closing,300))
-    # No holes, fills, extended-session observations, duplicates or guessed auctions.
-    if times not in (required, required+[closing]):
-        raise ValueError("Incomplete regular-session tape")
-    bars=[normalize_bar(row_at(prices,i,day),day,symbol) for i in range(len(times))]
+    bars=_regular_tape(receipt["intraday"],day,symbol,5,allow_empty=cross)
+    if cross:
+        if None not in bars or bars[-1] is None:
+            raise ValueError("Expected only interior empty buckets")
+        quarters=_regular_tape(receipt["tape15"],day,symbol,15)
+        halves=_regular_tape(receipt["tape30"],day,symbol,30)
+        _check_rollup(bars,quarters,3)
+        _check_rollup(quarters,halves,2)
+        bars=quarters
     if (not math.isclose(bars[0]["open"],daily["open"],rel_tol=1e-7,abs_tol=1e-6) or
         not math.isclose(bars[-1]["close"],daily["close"],rel_tol=1e-7,abs_tol=1e-6)):
         raise ValueError("Daily opening/closing anchors disagree with regular tape")
@@ -149,7 +202,7 @@ def reconstruct(receipt):
     return normalize_bar(derived,day,symbol)
 
 
-def fetch_verified_bar(symbol, day, opener=urllib.request.urlopen):
+def fetch_verified_bar(symbol, day, opener=urllib.request.urlopen, *, archived_daily=None):
     source=provider_symbol(symbol,day)
     daily_url,tape_url=urls(source,day)
     receipt={"schema":SCHEMA,"method":RAW,"session":day,"provider_symbol":source,
@@ -159,13 +212,18 @@ def fetch_verified_bar(symbol, day, opener=urllib.request.urlopen):
         bar=reconstruct(receipt)
     except ValueError as daily_error:
         # A tape is eligible only for an actually present daily range error.
-        result,times,quote=parse(receipt["daily"],daily_url,source)
-        no_actions(result,day)
-        selected=[i for i,t in enumerate(times) if datetime.fromtimestamp(t,NY).date().isoformat()==day]
-        if len(selected)!=1:
-            raise daily_error
+        daily=_daily_row(receipt["daily"],day,source)
+        retry=None
+        if daily["close"] is None and archived_daily is not None:
+            # The provider may later return null. Verify the entire earlier
+            # HTTP response and keep both. Never take a NAV mark as a bar.
+            original=_daily_row(archived_daily,day,source)
+            if daily!={**original,"close":None}:
+                raise ValueError("Conflicting daily responses")
+            retry,receipt["daily"]=receipt["daily"],archived_daily
+            daily=original
         try:
-            normalize_bar(row_at(quote,selected[0],day),day,source)
+            normalize_bar(daily,day,source)
         except ValueError as error:
             if str(error)!="Impossible OHLC range":
                 raise daily_error
@@ -173,6 +231,13 @@ def fetch_verified_bar(symbol, day, opener=urllib.request.urlopen):
             raise daily_error
         receipt["method"]=RANGE
         receipt["intraday"]=read_response(tape_url,opener)
+        tape=_regular_tape(receipt["intraday"],day,source,5,allow_empty=True)
+        if None in tape:
+            receipt.update(method=CROSS_RANGE,daily_retry=retry,
+                           tape15=read_response(_tape_url(source,day,15),opener),
+                           tape30=read_response(_tape_url(source,day,30),opener))
+        elif retry is not None:
+            raise daily_error
         receipt["sha256"]=_digest(receipt)
         bar=reconstruct(receipt)
     return bar,receipt

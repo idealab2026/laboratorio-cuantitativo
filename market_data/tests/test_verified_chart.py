@@ -44,7 +44,57 @@ def mutate_response(doc,which,change):
     doc["sha256"]=_digest(doc)
 
 
+def cross_receipt(day=DAY, retry=True):
+    doc=receipt(day)
+    doc.update(method=v.CROSS_RANGE,daily_retry=copy.deepcopy(doc["daily"]) if retry else None)
+    if retry:
+        mutate_response(doc,"daily_retry",lambda r:r["indicators"]["quote"][0]["close"].__setitem__(0,None))
+    def empty(bucket):
+        for values in bucket["indicators"]["quote"][0].values():
+            values[4]=None
+    mutate_response(doc,"intraday",empty)
+    opening,closing=v.session_bounds(day)
+    for minutes in (15,30):
+        times=list(range(opening,closing,minutes*60))
+        rows=[{"open":100.,"close":101.,"high":103.,"low":99.,"volume":minutes*2.} for _ in times]
+        rows[4//(minutes//5)]["volume"]-=10.
+        doc[f"tape{minutes}"]=response(v._tape_url("DECK",day,minutes),times,rows)
+    doc["sha256"]=_digest(doc)
+    return doc
+
+
 class VerifiedChartTests(unittest.TestCase):
+    def test_full_tapes_agree_despite_empty_bucket_and_later_null_daily_close(self):
+        for day in (DAY,"2026-11-27"):
+            for retry in (True,False):
+                r=cross_receipt(day,retry)
+                replies={r[k]["url"]:r[k]["raw"] for k in ("daily","intraday","tape15","tape30")}
+                if retry: replies[r["daily"]["url"]]=r["daily_retry"]["raw"]
+                def opener(req,timeout):
+                    return io.BytesIO(replies[req.full_url].encode())
+                bar,proof=v.fetch_verified_bar("DECK",day,opener,archived_daily=r["daily"] if retry else None)
+                self.assertEqual(proof,r)
+                self.assertEqual(bar,v.reconstruct(receipt(day)))
+                if retry:
+                    with self.assertRaises(ValueError):v.fetch_verified_bar("DECK",day,opener)
+
+    def test_disagreeing_tapes_partial_nulls_events_and_changed_anchors_fail(self):
+        for key,field,i,value in (("tape15","high",1,104.),("tape30","low",0,98.),
+                                  ("tape30","open",1,102.),("tape15","close",1,None),
+                                  ("intraday","volume",4,0),("tape30","volume",0,60.),
+                                  ("daily_retry","volume",0,15000.),("daily_retry","close",0,102.)):
+            with self.subTest(key=key,field=field):
+                r=cross_receipt()
+                mutate_response(r,key,lambda x:x["indicators"]["quote"][0][field].__setitem__(i,value))
+                with self.assertRaises(ValueError):v.reconstruct(r)
+        for key in ("intraday","tape15","tape30","daily_retry"):
+            for change in (lambda x:x["timestamp"].__setitem__(0,x["timestamp"][0]-86400),
+                           lambda x:x["meta"].update(symbol="OTHER"),
+                           lambda x:x.update(events={"dividends":{"1":{"date":v.session_bounds(DAY)[0]}}})):
+                r=cross_receipt()
+                mutate_response(r,key,change)
+                with self.assertRaises(ValueError):v.reconstruct(r)
+
     def test_valid_raw_daily_is_kept_verbatim_without_tape(self):
         r=receipt(invalid=False)
         bar=v.reconstruct(r)
