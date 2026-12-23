@@ -51,7 +51,8 @@
     "2026-12-17": 101122.62426274066,
     "2026-12-18": 102746.60082099882,
     "2026-12-21": 102598.62468423003,
-    "2026-12-22": 101948.11419483957
+    "2026-12-22": 101948.11419483957,
+    "2026-12-23": 102134.99608244006
   },
   "equity_provenance": {
     "2026-10-29": {
@@ -209,6 +210,15 @@
         "snapshot_sha256": "a14fbdb2eeb666a9934e0f8853835a51c55e0886c9780e7fe685e21e8e804bf2"
       },
       "recorded_at_utc": "2026-12-22T23:45:45+00:00"
+    },
+    "2026-12-23": {
+      "kind": "observed_forward_close",
+      "quote_identity": {
+        "session": "2026-12-23",
+        "snapshot_sha256": "3134de30baef0d1905226fbba8de1f912d741391965e68acf0515c73ed0ab15a",
+        "effective_sha256": "fec7421fd31fc0ec6f338cc67e974cb37f7f786a2deaabff59c990dae89e17d6"
+      },
+      "recorded_at_utc": "2026-12-23T23:57:21+00:00"
     }
   },
   "execution": {
@@ -416,7 +426,7 @@
     "2026-12-15"
   ],
   "initial_capital": 100000.0,
-  "last_session": "2026-12-22",
+  "last_session": "2026-12-23",
   "model": "next_open_raw_ohlc_v1",
   "outage_control": {
     "first_trading_session": "2026-12-17",
@@ -644,7 +654,43 @@
     }
   ],
   "pending": {
-    "buys": {},
+    "buys": {
+      "KMX": {
+        "weight": 0.15,
+        "stop_pct": 0.06775671752079954,
+        "target_pct": 0.07565431731730242
+      },
+      "ISRG": {
+        "weight": 0.15,
+        "stop_pct": 0.06775671752079954,
+        "target_pct": 0.07565431731730242
+      },
+      "NRG": {
+        "weight": 0.15,
+        "stop_pct": 0.06775671752079954,
+        "target_pct": 0.07565431731730242
+      },
+      "OKE": {
+        "weight": 0.15,
+        "stop_pct": 0.06775671752079954,
+        "target_pct": 0.07565431731730242
+      },
+      "TSLA": {
+        "weight": 0.15,
+        "stop_pct": 0.06775671752079954,
+        "target_pct": 0.07565431731730242
+      },
+      "TXN": {
+        "weight": 0.15,
+        "stop_pct": 0.06775671752079954,
+        "target_pct": 0.07565431731730242
+      },
+      "URI": {
+        "weight": 0.15,
+        "stop_pct": 0.06775671752079954,
+        "target_pct": 0.07565431731730242
+      }
+    },
     "sells": []
   },
   "positions": {
