@@ -171,11 +171,14 @@ def recover_missing(session=None):
                               attempts=MAX_RECOVERY_RETRIES)
     # Independent chart receipts recover only missing observations. Invalid daily
     # ranges need a complete regular tape with matching RAW opening/closing anchors.
-    from market_data.verified_chart import fetch_verified_bar
+    from market_data.verified_chart import fetch_verified_bar, fetch_verified_close
+    from market_data.close_marks import append_marks, load_marks
+    raw_daily = {}
+    existing_closes, _, _ = load_marks(SNAPSHOTS, session, raw_daily=raw_daily)
     evidence = {}
     for symbol in sorted(failures)[:MAX_RECOVERY_RETRIES]:
         try:
-            bar, receipt = fetch_verified_bar(symbol, session)
+            bar, receipt = fetch_verified_bar(symbol, session, archived_daily=raw_daily.get(symbol))
             found[symbol] = {k:v for k,v in bar.items() if k != "provider_symbol"}
             evidence[symbol] = receipt
             failures.pop(symbol, None)
@@ -183,9 +186,10 @@ def recover_missing(session=None):
             failures[symbol] = "verified_chart_rejected_" + type(exc).__name__
     # Passive buy-and-hold NAV needs only a cross-checked dated close. These
     # records stay separate and can never provide an opening fill or stop range.
-    from market_data.close_marks import append_marks, load_marks
-    from market_data.verified_chart import fetch_verified_close
-    existing_closes, _, _ = load_marks(SNAPSHOTS, session)
+    for symbol in set(found) & set(existing_closes):
+        if found[symbol]["close"] != existing_closes[symbol]["close"]:
+            del found[symbol]
+            failures[symbol] = "conflicting_verified_close"
     passive_held = set()
     config_path = ROOT / "classic_sp500/config.json"
     ledger_path = ROOT / "classic_sp500_state/ledger.json"

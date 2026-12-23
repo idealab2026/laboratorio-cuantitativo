@@ -3,13 +3,15 @@ import copy
 import json
 import tempfile
 import unittest
+import io
+from unittest.mock import patch
 from pathlib import Path
 
 from market_data import verified_chart as v
 from market_data.snapshot import _digest, make_snapshot, write_immutable, normalize_bar
 from market_data.revisions import load_effective
 from market_data.close_marks import append_marks, load_marks, passive_marks
-from test_verified_chart import receipt, mutate_response, DAY
+from test_verified_chart import receipt, mutate_response, cross_receipt, DAY
 
 
 def close_receipt():
@@ -28,6 +30,39 @@ class PassiveCloseTests(unittest.TestCase):
     def append(self,r=None):
         r=r or close_receipt();mark=v.reconstruct(r)
         return append_marks(self.root,DAY,{"DECK":mark},{"DECK":r},captured_at_utc="2026-11-05T00:15:00+00:00")
+
+    def test_recovery_requires_full_evidence_and_preserves_every_previous_byte(self):
+        from market_data import collect
+        path,_=self.append()
+        original=path.read_bytes()
+        self.assertNotIn("DECK",load_effective(self.root,DAY)["bars"])
+        r=cross_receipt()
+        replies={r[k]["url"]:r[k]["raw"] for k in ("daily_retry","intraday","tape15","tape30")}
+        fetch=v.fetch_verified_bar
+        def verify(symbol, day, *, archived_daily):
+            return fetch(symbol,day,lambda req,timeout:io.BytesIO(replies[req.full_url].encode()),
+                         archived_daily=archived_daily)
+        with (patch.object(collect,"SNAPSHOTS",self.root),patch.object(collect,"ROOT",self.root),
+              patch.object(collect,"collect",return_value=({},{"DECK":"range"})),
+              patch.object(v,"fetch_verified_bar",side_effect=verify)):
+            half=replies.pop(r["tape30"]["url"])
+            self.assertEqual(collect.recover_missing(DAY)["status"],"missing_bars_not_recovered")
+            replies[r["tape30"]["url"]]=half
+            self.assertEqual(collect.recover_missing(DAY)["recovered"],["DECK"])
+        current=load_effective(self.root,DAY)
+        self.assertEqual(current["observation_methods"]["DECK"],v.CROSS_RANGE)
+        self.assertEqual(current["bars"]["DECK"],v.reconstruct(receipt()))
+        self.assertEqual(path.read_bytes(),original)
+        self.assertEqual(self.base.read_bytes(),self.original)
+
+    def test_recovery_rejects_conflict_with_previous_verified_close(self):
+        from market_data import collect
+        self.append()
+        other={**v.reconstruct(receipt()),"close":102.}
+        with (patch.object(collect,"SNAPSHOTS",self.root),patch.object(collect,"ROOT",self.root),
+              patch.object(collect,"collect",return_value=({"DECK":other},{}))):
+            self.assertEqual(collect.recover_missing(DAY)["status"],"missing_bars_not_recovered")
+        self.assertNotIn("DECK",load_effective(self.root,DAY)["bars"])
 
     def test_valid_close_is_separate_from_tradable_bars(self):
         r=close_receipt();mark=v.reconstruct(r)

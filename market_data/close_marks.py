@@ -16,7 +16,7 @@ def directory(root,day):
     return Path(root)/"XNYS"/(day+".closes")
 
 
-def load_marks(root,day):
+def load_marks(root,day,*,raw_daily=None):
     effective=load_effective(root,day)
     result={};hashes=[];seen=set()
     for path in sorted(directory(root,day).glob("*.json")):
@@ -40,6 +40,11 @@ def load_marks(root,day):
             if symbol in effective["unavailable_symbols"]:
                 continue
             result[symbol]=mark
+            if raw_daily is not None:
+                # Only expose original, validated provider bytes to the collector.
+                if stamp > datetime.now(timezone.utc):
+                    raise ValueError("Archived response not yet available")
+                raw_daily[symbol]=receipt["daily"]
         hashes.append(doc["sha256"])
     return result,hashes,effective
 
