@@ -1,0 +1,467 @@
+{
+  "schema_version": 1,
+  "status": "machine_first_pass",
+  "reviewed_at_utc": "2026-12-23T21:36:33.529798+00:00",
+  "source_identity": "Buy The Dip YouTube channel",
+  "transport": {
+    "kind": "official_podcast_mirror",
+    "provider": "iVoox",
+    "guid": "https://www.ivoox.com/88081229",
+    "published_date": "2022-06-06",
+    "youtube_video_id": "96W56pz22Lg",
+    "match_score": 1.0,
+    "audio_bytes_processed_transiently": 37334040
+  },
+  "models": {
+    "asr": {
+      "language": "es",
+      "language_probability": 1.0,
+      "duration_seconds": 4666.7494375,
+      "word_count": 12502,
+      "segment_count": 2061,
+      "model": "small"
+    },
+    "semantic": {
+      "repo": "Qwen/Qwen3-4B-GGUF",
+      "file": "Qwen3-4B-Q4_K_M.gguf"
+    }
+  },
+  "metadata": {
+    "video_id": "96W56pz22Lg",
+    "youtube_url": "https://www.youtube.com/watch?v=96W56pz22Lg",
+    "title": "INVERTIR en BARCOS con GABRIEL CASTRO y AYUSO  | BUY THE DIP PODCAST",
+    "category": "guest_interview",
+    "guest_likely": true,
+    "podcast_guid": "https://www.ivoox.com/88081229",
+    "published_date": "2022-06-06",
+    "source": "official_podcast_mirror",
+    "match_score": 1.0
+  },
+  "analysis": {
+    "episode_summary": "El episodio analiza la estrategia de inversión en el sector de los barcos, destacando la importancia de la demanda y la oferta en cada subsector, la liquidez de los barcos como activos fijos y la naturaleza cíclica del mercado. Se enfatiza la posibilidad de desequilibrio entre oferta y demanda en sectores como contenedores y gas, así como los riesgos asociados a factores externos como la guerra y las sanciones. Se menciona la alta demanda en sectores como el transporte de petróleo y derivados, con una oferta creciente pero limitada, y la dependencia de gobiernos y la falta de astilleros en Europa y América que aumentan el riesgo de inestabilidad. También se analiza la valoración de empresas en sectores cíclicos, la necesidad de conocimiento profundo para manejar el riesgo, y la posibilidad de inversiones en empresas con flotas modernas y eficientes, aunque con un precio bajo que podría reflejar un desequilibrio entre el valor de activos y el precio de mercado. El episodio concluye con una reflexión sobre la complejidad del sector y la importancia de la regulación y los factores macroeconómicos en la eficiencia del sector.",
+    "process": {
+      "idea_generation": [],
+      "quality": [],
+      "balance_sheet": [],
+      "valuation": [],
+      "cycle_macro": [],
+      "entry": [],
+      "sizing": [],
+      "add_hold": [],
+      "exit": [],
+      "risk": [],
+      "technical": [],
+      "management": [],
+      "mistakes": []
+    },
+    "candidate_rules": [
+      {
+        "rule": "paráfrasis compacta",
+        "scope": "hosts",
+        "confidence": 0.0,
+        "evidence_timestamps": [],
+        "automation_proxy": "variable/cálculo posible o null",
+        "cross_video_confirmation_required": true
+      }
+    ],
+    "contradictions_or_uncertainties": [],
+    "named_examples": [],
+    "automation_readiness": "low"
+  },
+  "chunk_evidence": [
+    {
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "El podcast discute la complejidad del sector de los barcos, destacando la importancia de la demanda y la oferta en cada sector específico, como en el petróleo.",
+          "timestamp": "00:04:11",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Se menciona que los barcos son activos fijos líquidos, con precios de mercado en cualquier momento y que se compran con un 70% de deuda y 30% de equity.",
+          "timestamp": "00:07:52",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "Se explica que el sector de los barcos es cíclico, con períodos de sobreinversión en barcos durante altas demandas que posteriormente generan caídas en el mercado.",
+          "timestamp": "00:08:38",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El podcast analiza la estrategia de inversión en el sector de los barcos, destacando la importancia de la demanda y la oferta en cada subsector, la liquidez de los barcos como activos fijos y la naturaleza cíclica del mercado, con ejemplos de subsectores como contenedores, tankers y granel.",
+      "chunk": 1
+    },
+    {
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "El sector del transporte marítimo tiene poca atención en bolsa debido a la falta de empresas cotizadas y la ausencia de ciclos claros.",
+          "timestamp": "00:12:36",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "La oferta en el shipping es visibles y predecible, con construcciones que toman 3 años, lo que facilita la inversión en sectores como los contenedores y los de gas.",
+          "timestamp": "00:18:12",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "El riesgo de sobreinversión en barcos nuevos podría aumentar la oferta, afectando negativamente a los precios si la demanda no crece proporcionalmente.",
+          "timestamp": "00:19:10",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis del sector marítimo muestra que, a pesar de su importancia económica, ha sido desatendido en bolsa debido a la falta de empresas cotizadas y la ausencia de ciclos claros. Sin embargo, la visibilidad de la oferta y la previsibilidad de la construcción de barcos (3 años) ofrecen oportunidades de inversión en sectores específicos como contenedores y gas. Sin embargo, existe un riesgo de sobreinversión que podría desequilibrar la oferta y la demanda, afectando negativamente a los precios.",
+      "chunk": 2
+    },
+    {
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "El transporte por contenedor es un sector con alta demanda y baja oferta en los próximos años.",
+          "timestamp": "00:20:36",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "La oferta de transporte de petróleo y derivados crecerá al 6% en los próximos tres años, mientras que la demanda crecerá con mayor fuerza, lo que podría generar un desequilibrio.",
+          "timestamp": "00:22:24",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "El sector de transporte de petróleo enfrenta riesgos por la guerra y las sanciones a Rusia, lo que podría modificar el panorama a largo plazo.",
+          "timestamp": "00:23:00",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "La demanda de transporte de petróleo y derivados está en recuperación, con un crecimiento esperado por encima del PIB, lo que podría influir en la oferta.",
+          "timestamp": "00:23:50",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "sizing",
+          "paraphrase": "La oferta de transporte de contenedores y carga seca está muy limitada debido a la saturación de astilleros y contratos a largo plazo, lo que podría generar un desequilibrio entre oferta y demanda.",
+          "timestamp": "00:23:30",
+          "scope": "hosts",
+          "confidence": 0.5,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis destaca la alta demanda en sectores como el transporte de petróleo y derivados, con una oferta creciente pero limitada, y menciona riesgos como la guerra y las sanciones a Rusia. Se enfatiza la posibilidad de un desequilibrio entre oferta y demanda en los próximos años, especialmente en sectores como el transporte de contenedores y la carga seca, donde la oferta está restringida por la saturación de astilleros y contratos a largo plazo.",
+      "chunk": 3
+    },
+    {
+      "evidence": [
+        {
+          "stage": "risk",
+          "paraphrase": "El análisis de riesgo en el sector de transporte marítimo se basa en la volatilidad de los mercados y la sensibilidad a factores externos como la regulación ambiental y los conflictos geopolíticos.",
+          "timestamp": "00:35:00",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "La inflación y la demanda en sectores como el transporte marítimo dependen de factores cíclicos, donde la oferta y la demanda pueden cambiar rápidamente, afectando la rentabilidad de las empresas.",
+          "timestamp": "00:29:14",
+          "scope": "hosts",
+          "confidence": 0.0,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "La valoración de empresas en sectores cíclicos como el transporte marítimo requiere considerar la regulación ambiental, la dependencia de flotas antiguas y la volatilidad de los precios del petróleo, que pueden impactar significativamente su valoración.",
+          "timestamp": "00:34:00",
+          "scope": "hosts",
+          "confidence": 0.0,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis de riesgo en el sector de transporte marítimo se basa en la volatilidad de los mercados y la sensibilidad a factores externos como la regulación ambiental y los conflictos geopolíticos. La inflación y la demanda en sectores como el transporte marítimo dependen de factores cíclicos, donde la oferta y la demanda pueden cambiar rápidamente, afectando la rentabilidad de las empresas. La valoración de empresas en sectores cíclicos como el transporte marítimo requiere considerar la regulación ambiental, la dependencia de flotas antiguas y la volatilidad de los precios del petróleo, que pueden impactar significativamente su valoración.",
+      "chunk": 4
+    },
+    {
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "El sector de los barcos militares es un área con alta inversión y demanda estable, aunque actualmente no hay ofertas significativas en el sector del LNG.",
+          "timestamp": "00:38:22",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Los barcos militares requieren inversión constante, como en el caso del proyecto de portaviones nucleares de Estados Unidos, que costará más de 14 billones de dólares.",
+          "timestamp": "00:38:42",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "La demanda de barcos grandes es estacional y depende de factores como el clima y la economía, lo que hace que estos sectores sean cíclicos y relacionados con la economía global.",
+          "timestamp": "00:46:40",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "La dependencia de gobiernos y la falta de astilleros en Europa y América limitan las oportunidades en el sector de los barcos, lo que aumenta el riesgo de inestabilidad.",
+          "timestamp": "00:39:12",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "technical",
+          "paraphrase": "Los barcos de LNG son más eficientes y generan mayores márgenes de beneficio que los tanqueros tradicionales, lo que influye en la demanda y la inversión en este sector.",
+          "timestamp": "00:42:20",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "sizing",
+          "paraphrase": "Los barcos de gran tamaño, como los de LNG y los contenedores, ocupan la mayoría de la capacidad de los astilleros, limitando la posibilidad de construir barcos más pequeños con menor demanda.",
+          "timestamp": "00:43:50",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "La demanda de barcos en Asia, especialmente en China, es significativa y está relacionada con la infraestructura y la minería, lo que hace que este sector sea rentable y con alta demanda.",
+          "timestamp": "00:46:10",
+          "scope": "hosts",
+          "confidence": 0.0
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis del sector de los barcos muestra una alta inversión en barcos militares y LNG, con demanda estable pero dependiente de factores económicos y estacionales. La dependencia de gobiernos y la limitación de astilleros en Europa y América aumentan el riesgo, mientras que la eficiencia de los barcos de LNG y la demanda en Asia, especialmente en China, sugieren oportunidades de inversión en sectores con alta demanda y margen de beneficio.",
+      "chunk": 5
+    },
+    {
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "El análisis destaca la importancia de los activos físicos, como barcos, en un contexto de inflación y apalancamiento financiero elevado.",
+          "timestamp": "00:47:35",
+          "scope": "hosts",
+          "confidence": 0.8
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Se menciona que el sector de activos físicos, especialmente en transporte marítimo, tiene potencial de crecimiento debido a la demanda y la resiliencia frente a fluctuaciones del mercado.",
+          "timestamp": "00:48:05",
+          "scope": "hosts",
+          "confidence": 0.7
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Se señala que el sector es volátil y con altos riesgos de pérdida si se cometen errores en la inversión o en la gestión del mercado.",
+          "timestamp": "00:51:01",
+          "scope": "hosts",
+          "confidence": 0.6
+        },
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "Se menciona que el sector de transporte marítimo está influenciado por factores macroeconómicos, como la inflación y la demanda global, que afectan la capacidad y la eficiencia de los puertos.",
+          "timestamp": "00:51:25",
+          "scope": "hosts",
+          "confidence": 0.5
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Se destaca la importancia de la regulación y las normativas en Estados Unidos que limitan la capacidad de las empresas extranjeras para participar en la mejora y mantenimiento de los puertos, lo que afecta la eficiencia del sector.",
+          "timestamp": "00:54:03",
+          "scope": "hosts",
+          "confidence": 0.4
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis destaca la importancia de los activos físicos, como barcos, en un contexto de inflación y apalancamiento financiero elevado. Se menciona que el sector de activos físicos, especialmente en transporte marítimo, tiene potencial de crecimiento debido a la demanda y la resiliencia frente a fluctuaciones del mercado. Se señala que el sector es volátil y con altos riesgos de pérdida si se cometen errores en la inversión o en la gestión del mercado. Se menciona que el sector de transporte marítimo está influenciado por factores macroeconómicos, como la inflación y la demanda global, que afectan la capacidad y la eficiencia de los puertos. Se destaca la importancia de la regulación y las normativas en Estados Unidos que limitan la capacidad de las empresas extranjeras para participar en la mejora y mantenimiento de los puertos, lo que afecta la eficiencia del sector.",
+      "chunk": 6
+    },
+    {
+      "evidence": [
+        {
+          "stage": "valuation",
+          "paraphrase": "Un barco americano vale 350 millones y se construye en 4 años, pero su valor aumenta al 50% a 500 millones.",
+          "timestamp": "00:57:01",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Un barco americano vale 500 millones, pero la construcción es muy costosa y limitada por el puerto estadounidense.",
+          "timestamp": "00:57:07",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "La empresa Damico tiene una flota moderna y poco contaminante, pero cotiza a 17 céntimos por acción, con un valor de activos que parece desaprovechado.",
+          "timestamp": "01:00:01",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "La empresa Damico tiene una flota moderna y poco contaminante, pero cotiza a 17 céntimos por acción, con un valor de activos que parece desaprovechado.",
+          "timestamp": "01:00:01",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "La empresa Damico tiene una flota moderna y poco contaminante, pero cotiza a 17 céntimos por acción, con un valor de activos que parece desaprovechado.",
+          "timestamp": "01:00:01",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "La empresa Damico tiene una flota moderna y poco contaminante, pero cotiza a 17 céntimos por acción, con un valor de activos que parece desaprovechado.",
+          "timestamp": "01:00:01",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "La empresa Damico tiene una flota moderna y poco contaminante, pero cotiza a 17 céntimos por acción, con un valor de activos que parece desaprovechado.",
+          "timestamp": "01:00:01",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "La empresa Damico tiene una flota moderna y poco contaminante, pero cotiza a 17 céntimos por acción, con un valor de activos que parece desaprovechado.",
+          "timestamp": "01:00:01",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "La empresa Damico tiene una flota moderna y poco contaminante, pero cotiza a 17 céntimos por acción, con un valor de activos que parece desaprovechado.",
+          "timestamp": "01:00:01",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "La empresa Damico tiene una flota moderna y poco contaminante, pero cotiza a 17 céntimos por acción, con un valor de activos que parece desaprovechado.",
+          "timestamp": "01:00:01",
+          "scope": "hosts",
+          "confidence": 0.0
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento destaca la valoración de un barco americano y la empresa Damico, que tiene una flota moderna pero cotiza a un precio muy bajo. Se menciona que el barco americano tiene un valor elevado, pero su construcción es costosa y limitada por el puerto estadounidense. La empresa Damico, aunque con una flota moderna y poco contaminante, cotiza a un precio muy bajo, lo que sugiere una posible sobrevaloración o desaprovechamiento de su valor de activos. Se analizan las tendencias del sector y la posibilidad de inversiones en empresas con flotas modernas y eficientes, aunque con un precio bajo que podría reflejar un desequilibrio entre el valor de activos y el precio de mercado.",
+      "chunk": 7
+    },
+    {
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "La empresa tiene una flota diversificada en containers, tankers y dry bulk, con un modelo de negocio que permite generar beneficios estables incluso en periodos de baja demanda.",
+          "timestamp": "01:06:16",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "La empresa ha logrado cerrar la exposición a containers durante 4 años, lo que garantiza que no pierda dinero incluso con tarifas cero, mientras que el 60% restante del negocio genera beneficios estables.",
+          "timestamp": "01:06:56",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "La empresa tiene una estructura financiera sólida con liquidez en la flota de barcos, lo que permite cubrir deudas y garantizar pagos de intereses y gastos operativos incluso en escenarios adversos.",
+          "timestamp": "01:07:24",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "management",
+          "paraphrase": "La empresa ha demostrado una capacidad de inversión estratégica, comprando barcos en momentos de mínima demanda y aprovechando ciclos de recuperación para maximizar el valor de la flota.",
+          "timestamp": "01:12:16",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "La empresa ha aprovechado ciclos de recuperación en el transporte marítimo, especialmente en dry bulk y tankers, para maximizar beneficios y generar valor para los accionistas.",
+          "timestamp": "01:12:40",
+          "scope": "hosts",
+          "confidence": 0.5,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "La empresa tiene una flota diversificada en containers, tankers y dry bulk, con un modelo de negocio que permite generar beneficios estables incluso en periodos de baja demanda. La empresa ha logrado cerrar la exposición a containers durante 4 años, lo que garantiza que no pierda dinero incluso con tarifas cero, mientras que el 60% restante del negocio genera beneficios estables. La empresa tiene una estructura financiera sólida con liquidez en la flota de barcos, lo que permite cubrir deudas y garantizar pagos de intereses y gastos operativos incluso en escenarios adversos. La empresa ha demostrado una capacidad de inversión estratégica, comprando barcos en momentos de mínima demanda y aprovechando ciclos de recuperación para maximizar el valor de la flota. La empresa ha aprovechado ciclos de recuperación en el transporte marítimo, especialmente en dry bulk y tankers, para maximizar beneficios y generar valor para los accionistas.",
+      "chunk": 8
+    },
+    {
+      "evidence": [
+        {
+          "stage": "valuation",
+          "paraphrase": "Se evalúa el valor de los barcos basándose en contratos y descuentos, con un 12% de reducción, indicando que el valor real del activo físico no está en su mínima parte del ciclo.",
+          "timestamp": "01:15:37",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "Los mercados de dry bulk y tankers no están en la parte baja del ciclo, lo que sugiere que hay una sobrevaloración o subvaloración en comparación con las transacciones reales actuales.",
+          "timestamp": "01:16:17",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Se menciona que el sector es complejo y requiere un conocimiento profundo, lo que implica que el riesgo de inversión está asociado a la falta de familiaridad con los distintos sectores y sus ciclos.",
+          "timestamp": "01:17:23",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento describe la evaluación del valor de activos en el sector de transporte marítimo, destacando la posición en el ciclo macro, la valoración basada en contratos y descuentos, y la complejidad del sector que implica riesgos de inversión. Se menciona que los mercados no están en su parte baja del ciclo, lo que sugiere una posible sobre o subvaloración, y se resalta la necesidad de un conocimiento profundo para manejar el riesgo asociado a este sector.",
+      "chunk": 9
+    }
+  ],
+  "copyright_note": "No audio or verbatim transcript is persisted; only derived paraphrases."
+}
