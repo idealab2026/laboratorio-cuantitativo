@@ -1,5 +1,5 @@
 {
-  "cash": 24401.84714095324,
+  "cash": 22.806635069797778,
   "equity_history": {
     "2026-10-12": 100000.0,
     "2026-10-13": 99740.79683014771,
@@ -204,9 +204,9 @@
     "2026-12-22": {
       "kind": "observed_forward_close",
       "quote_identity": {
+        "effective_sha256": "fc504d4302e4ae9c185a4eb2443d7bd749f2e3a8a95c79c9e29fee6ba5cfded2",
         "session": "2026-12-22",
-        "snapshot_sha256": "a14fbdb2eeb666a9934e0f8853835a51c55e0886c9780e7fe685e21e8e804bf2",
-        "effective_sha256": "fc504d4302e4ae9c185a4eb2443d7bd749f2e3a8a95c79c9e29fee6ba5cfded2"
+        "snapshot_sha256": "a14fbdb2eeb666a9934e0f8853835a51c55e0886c9780e7fe685e21e8e804bf2"
       },
       "recorded_at_utc": "2026-12-22T23:45:45+00:00"
     }
@@ -387,6 +387,20 @@
       "recorded_at_utc": "2026-12-22T14:34:18.787376Z",
       "session": "2026-12-22",
       "source_commit": "fbd93f12ed9a0f96946c1205eb8e136d94aa88eb"
+    },
+    "IL-044:2026-12-23:open:all:genetic_forward_v1": {
+      "fill_tickers": [
+        "ABT",
+        "CBRE",
+        "SOLV"
+      ],
+      "fills_count": 3,
+      "lock_sha256": "1df7e1e9c4c686e6cdb2e8a75b089baa294dc2ef6dbd697a67a8ea6fe347a953",
+      "mode": "open",
+      "quotes_sha256": "b54f227f0dea4e073994a90b3cd1c77037355e2b8d2b5cabad9ed5f53e3cb493",
+      "recorded_at_utc": "2026-12-23T14:34:13.735179Z",
+      "session": "2026-12-23",
+      "source_commit": "cc9bb735d6e383272f0c6bcb97e2ca909edf591d"
     }
   },
   "inactive_sessions": [
@@ -630,32 +644,30 @@
     }
   ],
   "pending": {
-    "buys": {
-      "ABT": {
-        "weight": 0.15,
-        "stop_pct": 0.05872045544622468,
-        "target_pct": 0.09247759114411651
-      },
-      "CBRE": {
-        "weight": 0.15,
-        "stop_pct": 0.05872045544622468,
-        "target_pct": 0.09247759114411651
-      },
-      "SOLV": {
-        "weight": 0.15,
-        "stop_pct": 0.05872045544622468,
-        "target_pct": 0.09247759114411651
-      }
-    },
+    "buys": {},
     "sells": []
   },
   "positions": {
+    "ABT": {
+      "entry": 106.98346530532837,
+      "entry_date": "2026-12-23",
+      "shares": 142.675673,
+      "sl": 100.7013474973841,
+      "tp": 116.87703846901529
+    },
     "AKAM": {
       "entry": 111.42568774795532,
       "entry_date": "2026-12-17",
       "shares": 135.565234,
       "sl": 104.76016745805013,
       "tp": 132.793650341372
+    },
+    "CBRE": {
+      "entry": 136.86339566802977,
+      "entry_date": "2026-12-23",
+      "shares": 63.259099,
+      "sl": 128.8267147404862,
+      "tp": 149.52019281521328
     },
     "DE": {
       "entry": 653.0563454589843,
@@ -683,6 +695,13 @@
       "shares": 0.058721,
       "sl": 298.847555062268,
       "tp": 375.5326153102672
+    },
+    "SOLV": {
+      "entry": 89.18956914138793,
+      "entry_date": "2026-12-23",
+      "shares": 4.853626,
+      "sl": 83.95231702035308,
+      "tp": 97.43760565076512
     },
     "TEL": {
       "entry": 215.66777755737303,
@@ -780,6 +799,14 @@
       "SBAC": 82.02483,
       "SHW": 0.058721,
       "SNPS": 31.998444
+    },
+    "2026-12-23": {
+      "AKAM": 135.565234,
+      "DE": 24.355856,
+      "PCG": 1031.314448,
+      "SBAC": 82.02483,
+      "SHW": 0.058721,
+      "TEL": 70.996972
     }
   },
   "recovered_signal_receipts": {
@@ -1357,6 +1384,51 @@
       "side": "SELL",
       "source_commit": "fbd93f12ed9a0f96946c1205eb8e136d94aa88eb",
       "ticker": "SNPS"
+    },
+    {
+      "execution": "forward_observed_paper",
+      "fee": 15.263937912309874,
+      "fill": 106.98346530532837,
+      "idempotency_key": "IL-044:2026-12-23:open:all:genetic_forward_v1:ABT",
+      "lock_sha256": "1df7e1e9c4c686e6cdb2e8a75b089baa294dc2ef6dbd697a67a8ea6fe347a953",
+      "observed_at_utc": "2026-12-23T14:34:01.771497Z",
+      "quote_at_utc": "2026-12-23T14:34:00Z",
+      "reason": "SIGNAL_NEXT_OPEN",
+      "session": "2026-12-23",
+      "shares": 142.675673,
+      "side": "BUY",
+      "source_commit": "cc9bb735d6e383272f0c6bcb97e2ca909edf591d",
+      "ticker": "ABT"
+    },
+    {
+      "execution": "forward_observed_paper",
+      "fee": 8.657855096040066,
+      "fill": 136.86339566802977,
+      "idempotency_key": "IL-044:2026-12-23:open:all:genetic_forward_v1:CBRE",
+      "lock_sha256": "1df7e1e9c4c686e6cdb2e8a75b089baa294dc2ef6dbd697a67a8ea6fe347a953",
+      "observed_at_utc": "2026-12-23T14:34:03.609550Z",
+      "quote_at_utc": "2026-12-23T14:34:00Z",
+      "reason": "SIGNAL_NEXT_OPEN",
+      "session": "2026-12-23",
+      "shares": 63.259099,
+      "side": "BUY",
+      "source_commit": "cc9bb735d6e383272f0c6bcb97e2ca909edf591d",
+      "ticker": "CBRE"
+    },
+    {
+      "execution": "forward_observed_paper",
+      "fee": 0.4328928117134382,
+      "fill": 89.18956914138793,
+      "idempotency_key": "IL-044:2026-12-23:open:all:genetic_forward_v1:SOLV",
+      "lock_sha256": "1df7e1e9c4c686e6cdb2e8a75b089baa294dc2ef6dbd697a67a8ea6fe347a953",
+      "observed_at_utc": "2026-12-23T14:34:11.845154Z",
+      "quote_at_utc": "2026-12-23T14:33:00Z",
+      "reason": "SIGNAL_NEXT_OPEN",
+      "session": "2026-12-23",
+      "shares": 4.853626,
+      "side": "BUY",
+      "source_commit": "cc9bb735d6e383272f0c6bcb97e2ca909edf591d",
+      "ticker": "SOLV"
     }
   ]
 }

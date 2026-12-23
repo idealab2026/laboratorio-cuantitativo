@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-23T13:59:52.564915+00:00",
+  "generated_at_utc": "2026-12-23T14:34:15.039907+00:00",
   "principle": "Comparar rentabilidad acumulada y riesgo observado; no ordenar carteras con distintas fechas de inicio o supuestos de ejecución.",
   "counts": {
     "paper_with_diary": 18,
@@ -1448,20 +1448,19 @@
       "note": "Nueva campaña S&P500 503 símbolos; las carteras originales de 8 títulos se conservan históricas y no transfieren NAV ni operaciones. Derecho de cobro pendiente, separado del efectivo disponible. Para KVUE se usa una referencia temporal OCC, no el importe final de liquidación. Datos históricos corregidos para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
       "evaluated_universe_symbols": 485,
       "eligible_universe_symbols": 503,
-      "activity_state": "active_pending",
-      "activity_label": "7 posiciones · 2 órdenes paper para próxima apertura · Inactividad sin operaciones: 2026-11-02, 2026-11-03, 2026-11-04, 2026-11-05, 2026-11-06, 2026-11-09, 2026-11-10, 2026-11-11, 2026-11-12, 2026-11-13, 2026-11-16, 2026-11-17, 2026-11-18, 2026-11-27 · Primera apertura posible (condicionada): 2026-11-30 · CANJE CON VALORACIÓN PROVISIONAL; cobro separado del efectivo",
+      "activity_state": "active",
+      "activity_label": "7 posiciones abiertas · Inactividad sin operaciones: 2026-11-02, 2026-11-03, 2026-11-04, 2026-11-05, 2026-11-06, 2026-11-09, 2026-11-10, 2026-11-11, 2026-11-12, 2026-11-13, 2026-11-16, 2026-11-17, 2026-11-18, 2026-11-27 · Primera apertura posible (condicionada): 2026-11-30 · CANJE CON VALORACIÓN PROVISIONAL; cobro separado del efectivo",
       "activity_tickers": [
         "ABT",
+        "CAT",
         "CDW",
         "DRI",
-        "KMB",
         "LH",
         "TJX",
-        "WELL",
-        "CAT"
+        "WELL"
       ],
       "open_positions_count": 7,
-      "pending_orders_count": 2,
+      "pending_orders_count": 0,
       "inactive_sessions": [
         "2026-11-02",
         "2026-11-03",
@@ -8234,21 +8233,21 @@
         }
       ],
       "note": "Diario y ejecución propios; observar por separado hasta reconciliar horarios y contabilidad.",
-      "activity_state": "active_pending",
-      "activity_label": "6 posiciones · 3 órdenes para próxima apertura · Inactividad sin operaciones: 2026-10-29, 2026-10-30, 2026-11-02, 2026-11-03, 2026-12-01, 2026-12-02, 2026-12-09, 2026-12-10, 2026-12-14, 2026-12-15 · Reanudación desde apertura: 2026-12-17",
+      "activity_state": "active",
+      "activity_label": "9 posiciones abiertas · Inactividad sin operaciones: 2026-10-29, 2026-10-30, 2026-11-02, 2026-11-03, 2026-12-01, 2026-12-02, 2026-12-09, 2026-12-10, 2026-12-14, 2026-12-15 · Reanudación desde apertura: 2026-12-17",
       "activity_tickers": [
+        "ABT",
         "AKAM",
+        "CBRE",
         "DE",
         "PCG",
         "SBAC",
         "SHW",
-        "TEL",
-        "ABT",
-        "CBRE",
-        "SOLV"
+        "SOLV",
+        "TEL"
       ],
-      "open_positions_count": 6,
-      "pending_orders_count": 3,
+      "open_positions_count": 9,
+      "pending_orders_count": 0,
       "inactive_sessions": [
         "2026-10-29",
         "2026-10-30",
@@ -9665,7 +9664,7 @@
       "label": "Prospectivo activo",
       "active": true,
       "source_path": "AGENTE/genetic_invest_agent/registro_historico/diario_portfolio_forward_2026-10-12.json",
-      "source_sha256": "1d3f9fd01a624bff1c97a580e03cfe71778f89a4e1e65285c1ad15e92580a025",
+      "source_sha256": "996e9c3e98394862cbd2fb2a9984ce5750a7c05e0e77ad10d89854f31a2137f8",
       "first_session": "2026-10-12",
       "last_session": "2026-12-22",
       "initial_capital": 100000.0,

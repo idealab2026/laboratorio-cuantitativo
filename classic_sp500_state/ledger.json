@@ -14714,7 +14714,7 @@
       ]
     },
     "genetic_frozen": {
-      "cash": 11011.11171764574,
+      "cash": 4396.028551501324,
       "equity": [
         {
           "date": "2026-10-12",
@@ -15790,6 +15790,35 @@
           "side": "buy",
           "ticker": "ROK",
           "type": "signal_discarded"
+        },
+        {
+          "date": "2026-12-23",
+          "execution": "forward_observed_paper",
+          "fee": 9.57287111265564,
+          "idempotency_key": "IL-012:2026-12-23:open:classic_forward_v1:KMB",
+          "lock_sha256": "1df7e1e9c4c686e6cdb2e8a75b089baa294dc2ef6dbd697a67a8ea6fe347a953",
+          "observed_at_utc": "2026-12-23T14:34:08.067794Z",
+          "price": 101.83905438995362,
+          "quote_at_utc": "2026-12-23T14:34:00Z",
+          "reason": "signal_next_open",
+          "shares": 94.0,
+          "source_commit": "cc9bb735d6e383272f0c6bcb97e2ca909edf591d",
+          "ticker": "KMB",
+          "type": "sell"
+        },
+        {
+          "date": "2026-12-23",
+          "execution": "forward_observed_paper",
+          "fee": 16.162219188496238,
+          "idempotency_key": "IL-012:2026-12-23:open:classic_forward_v1:CAT",
+          "lock_sha256": "1df7e1e9c4c686e6cdb2e8a75b089baa294dc2ef6dbd697a67a8ea6fe347a953",
+          "observed_at_utc": "2026-12-23T14:34:03.496151Z",
+          "price": 571.873867767334,
+          "quote_at_utc": "2026-12-23T14:34:00Z",
+          "shares": 28.26186,
+          "source_commit": "cc9bb735d6e383272f0c6bcb97e2ca909edf591d",
+          "ticker": "CAT",
+          "type": "buy"
         }
       ],
       "forward_executions": {
@@ -15881,6 +15910,19 @@
           "recorded_at_utc": "2026-12-18T14:34:11.620589Z",
           "session": "2026-12-18",
           "source_commit": "4c96a2457d6ce21a2fca5a37fe38ae2e5f1032af"
+        },
+        "IL-012:2026-12-23:open:classic_forward_v1": {
+          "fill_tickers": [
+            "CAT",
+            "KMB"
+          ],
+          "fills_count": 2,
+          "lock_sha256": "1df7e1e9c4c686e6cdb2e8a75b089baa294dc2ef6dbd697a67a8ea6fe347a953",
+          "mode": "forward_observed_paper",
+          "quotes_sha256": "a98952489e688e2c4a43382eec25ee3941891cbcb8df0629297d39c8761a6d13",
+          "recorded_at_utc": "2026-12-23T14:34:13.735179Z",
+          "session": "2026-12-23",
+          "source_commit": "cc9bb735d6e383272f0c6bcb97e2ca909edf591d"
         }
       },
       "nav": 107605.5849520649,
@@ -15888,21 +15930,7 @@
         "first_trading_session": "2026-11-30",
         "registered_at_utc": "2026-11-29T09:43:16+00:00"
       },
-      "pending": {
-        "CAT": {
-          "cash_preflight": {
-            "allocation_count": 2,
-            "estimated_budget": 16140.837742809736,
-            "mode": "conditional_on_sales"
-          },
-          "side": "buy",
-          "signal_date": "2026-12-22"
-        },
-        "KMB": {
-          "side": "sell",
-          "signal_date": "2026-12-22"
-        }
-      },
+      "pending": {},
       "positions": {
         "ABT": {
           "cost": 11874.99990084408,
@@ -15912,6 +15940,15 @@
           "shares": 112.925792,
           "stop": 95.56625924999999,
           "target": 129.91842674999998
+        },
+        "CAT": {
+          "cost": 16178.3814076874,
+          "dividends": 0.0,
+          "entry_date": "2026-12-23",
+          "entry_price": 571.873867767334,
+          "shares": 28.26186,
+          "stop": 520.2336575079437,
+          "target": 707.2364122678619
         },
         "CDW": {
           "cost": 16106.919183157728,
@@ -15930,17 +15967,6 @@
           "shares": 55.95398,
           "stop": 192.8709175965866,
           "target": 262.2001360796951
-        },
-        "KMB": {
-          "acquired_by_merger_on": "2026-11-02",
-          "basis_origin": "corporate_conversion_no_purchase",
-          "cost": 9705.070283890987,
-          "dividends": 0.0,
-          "entry_date": "2026-10-15",
-          "entry_price": 103.24542855203178,
-          "shares": 94.0,
-          "stop": 90.45227609687282,
-          "target": 131.56861698872558
         },
         "LH": {
           "cost": 11874.999688759446,
@@ -16185,6 +16211,22 @@
           "reason": "signal_next_open",
           "source_commit": "4c96a2457d6ce21a2fca5a37fe38ae2e5f1032af",
           "ticker": "SJM"
+        },
+        {
+          "dividends": 0.0,
+          "entry_cost": 9705.070283890987,
+          "entry_date": "2026-10-15",
+          "execution": "forward_observed_paper",
+          "exit_date": "2026-12-23",
+          "idempotency_key": "IL-012:2026-12-23:open:classic_forward_v1:KMB",
+          "lock_sha256": "1df7e1e9c4c686e6cdb2e8a75b089baa294dc2ef6dbd697a67a8ea6fe347a953",
+          "net_pnl": -141.7720423480023,
+          "observed_at_utc": "2026-12-23T14:34:08.067794Z",
+          "proceeds": 9563.298241542985,
+          "quote_at_utc": "2026-12-23T14:34:00Z",
+          "reason": "signal_next_open",
+          "source_commit": "cc9bb735d6e383272f0c6bcb97e2ca909edf591d",
+          "ticker": "KMB"
         }
       ]
     },
