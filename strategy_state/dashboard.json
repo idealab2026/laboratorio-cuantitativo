@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-23T10:51:41.045858+00:00",
+  "generated_at_utc": "2026-12-23T10:54:01.401594+00:00",
   "principle": "Comparar rentabilidad acumulada y riesgo observado; no ordenar carteras con distintas fechas de inicio o supuestos de ejecución.",
   "counts": {
     "paper_with_diary": 18,
@@ -9879,9 +9879,9 @@
     }
   ],
   "market_data": {
-    "age_seconds": 31094,
+    "age_seconds": 44363,
     "captured_at_utc": "2026-12-22T22:34:36+00:00",
-    "checked_at_utc": "2026-12-23T07:12:50.763895+00:00",
+    "checked_at_utc": "2026-12-23T10:53:59.928462+00:00",
     "consumers": {
       "buy_the_dip_strategy": {
         "ledger_status": "observed",
@@ -9963,12 +9963,12 @@
       }
     },
     "coverage": {
-      "frozen_constituents_observed": 486,
-      "missing": 17,
-      "observed": 487,
+      "frozen_constituents_observed": 489,
+      "missing": 14,
+      "observed": 490,
       "requested": 504
     },
-    "effective_sha256": "fc504d4302e4ae9c185a4eb2443d7bd749f2e3a8a95c79c9e29fee6ba5cfded2",
+    "effective_sha256": "9b8b5ce5e54d6cb0bd2406b6ed1b5e7aeb14091235cb146a478df474a7bb1a18",
     "engine_health": "not_assessed",
     "excluded_provider_rows": [],
     "expected_session": "2026-12-22",
@@ -10054,19 +10054,13 @@
         }
       },
       "same_security_alias_pending": {},
-      "unclassified": [
-        "ALLE",
-        "DVA",
-        "PKG"
-      ]
+      "unclassified": []
     },
     "missing_symbols": [
       "AES",
-      "ALLE",
       "AVB",
       "CTRA",
       "DAY",
-      "DVA",
       "EA",
       "EQR",
       "HOLX",
@@ -10074,28 +10068,31 @@
       "K",
       "KVUE",
       "MKTX",
-      "PKG",
       "TECH",
       "WBA",
       "WBD"
     ],
     "policy": "common_raw_daily_primary",
     "recovered_bar_methods": {
+      "ALLE": "yahoo_crosschecked_15m_30m_daily_ocv_v1",
+      "DVA": "yahoo_crosschecked_15m_30m_daily_ocv_v1",
       "EG": "yahoo_regular_range_daily_ocv_v1",
       "KIM": "yahoo_regular_range_daily_ocv_v1",
       "NRG": "yahoo_regular_range_daily_ocv_v1",
+      "PKG": "yahoo_crosschecked_15m_30m_daily_ocv_v1",
       "PNC": "yahoo_regular_range_daily_ocv_v1",
       "PSKY": "yahoo_regular_range_daily_ocv_v1",
       "PWR": "yahoo_regular_range_daily_ocv_v1"
     },
     "revision_hashes": [
-      "fc504d4302e4ae9c185a4eb2443d7bd749f2e3a8a95c79c9e29fee6ba5cfded2"
+      "fc504d4302e4ae9c185a4eb2443d7bd749f2e3a8a95c79c9e29fee6ba5cfded2",
+      "9b8b5ce5e54d6cb0bd2406b6ed1b5e7aeb14091235cb146a478df474a7bb1a18"
     ],
-    "run_id": "51272937437",
+    "run_id": "51313744791",
     "schema": "midas.xnys_source_health.v1",
     "sha256": "a14fbdb2eeb666a9934e0f8853835a51c55e0886c9780e7fe685e21e8e804bf2",
     "status": "snapshot_verified",
-    "trigger_event": "schedule",
+    "trigger_event": "workflow_dispatch",
     "unavailable_symbols": [
       "AES",
       "AVB",
@@ -10113,6 +10110,6 @@
       "WBD"
     ],
     "view_policy": "midas.xnys_suspension_view.v1",
-    "view_sha256": "d6ff9a1a505562cf665f808614acf84aa39b03e5bc1323b86ae39645b790f2d2"
+    "view_sha256": "c395c24c4b88b66babc8954fb71337d934329ac5b94e7614248c31fa07b31c05"
   }
 }
