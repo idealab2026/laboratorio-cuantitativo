@@ -397,6 +397,13 @@
       "positions": 5,
       "recorded_at_utc": "2026-12-22T22:41:57.529822+00:00",
       "session": "2026-12-22"
+    },
+    {
+      "cash": 10000.00102107,
+      "nav": 98309.21828391,
+      "positions": 5,
+      "recorded_at_utc": "2026-12-23T23:00:27.974334+00:00",
+      "session": "2026-12-23"
     }
   ],
   "holdings": {
@@ -406,7 +413,7 @@
     "NTAP": 89.91461,
     "ORCL": 146.934528
   },
-  "last_session": "2026-12-22",
+  "last_session": "2026-12-23",
   "pending": null,
   "schema": "idealab_debate_alpha_paper_v1",
   "source_chain": [
@@ -477,9 +484,13 @@
     {
       "session": "2026-12-22",
       "sha256": "fc504d4302e4ae9c185a4eb2443d7bd749f2e3a8a95c79c9e29fee6ba5cfded2"
+    },
+    {
+      "session": "2026-12-23",
+      "sha256": "fec7421fd31fc0ec6f338cc67e974cb37f7f786a2deaabff59c990dae89e17d6"
     }
   ],
-  "state_sha256": "9b02b15fc62b1dd74c1cd91dec322af75609bc22f016d64ccabe232010692ec5",
+  "state_sha256": "7738d51b59d75043f04d6d80a560ee421516a2bd271e77eeeafc3f5f01486497",
   "status": "prospective_paper",
   "version": "deterministic-debate-v1"
 }
