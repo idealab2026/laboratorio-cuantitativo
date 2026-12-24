@@ -210,6 +210,10 @@
         {
           "date": "2026-12-23",
           "nav": 100280.90338529352
+        },
+        {
+          "date": "2026-12-24",
+          "nav": 100706.39767119868
         }
       ],
       "events": [
@@ -238,7 +242,7 @@
           "type": "inactive_mark_only_no_execution"
         }
       ],
-      "nav": 100280.90338529352,
+      "nav": 100706.39767119868,
       "pending": [],
       "positions": {
         "SPY": {
@@ -462,6 +466,10 @@
         },
         {
           "date": "2026-12-23",
+          "nav": 100451.71131420572
+        },
+        {
+          "date": "2026-12-24",
           "nav": 100451.71131420572
         }
       ],
@@ -1611,6 +1619,10 @@
     {
       "date": "2026-12-23",
       "nav": 100451.71131420572
+    },
+    {
+      "date": "2026-12-24",
+      "nav": 100451.71131420572
     }
   ],
   "first_session": "2026-10-16",
@@ -1797,11 +1809,22 @@
       "session": "2026-12-23",
       "sha256": "66083fae85b998c87613c51a680aaa646ecf064c5ac1e059dbb2fafa9319f6de",
       "source": "yfinance_unadjusted_daily_close"
+    },
+    "2026-12-24": {
+      "close_usd_per_eur": 1.070778489112854,
+      "entry_usd_per_eur": 1.070297122001648,
+      "observed_at_utc": "2026-12-24T19:39:47.027122+00:00",
+      "origin": "timesfm_state",
+      "pair": "EURUSD=X",
+      "previous": "2026-12-23",
+      "session": "2026-12-24",
+      "sha256": "a6d0bcd9fab9a89bddd48e1cfa849d7bc1ff44ef49b907c3b42bcaea7139b1f6",
+      "source": "yfinance_unadjusted_daily_close"
     }
   },
   "fx_method": "previous_XNYS_session_EURUSD_close_at_open; current_EURUSD_close_at_mark",
   "initial_capital": 100000.0,
-  "last_session": "2026-12-23",
+  "last_session": "2026-12-24",
   "last_signal_session": "2026-12-18",
   "missed_weekly_signal_sessions": [
     "2026-11-13"
