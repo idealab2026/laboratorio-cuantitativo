@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-24T19:40:55.558089+00:00",
+  "generated_at_utc": "2026-12-24T19:44:21.734600+00:00",
   "principle": "Comparar rentabilidad acumulada y riesgo observado; no ordenar carteras con distintas fechas de inicio o supuestos de ejecución.",
   "counts": {
     "paper_with_diary": 18,
@@ -7478,7 +7478,7 @@
       "group": "timesfm_daily_demo",
       "status": "demo_con_diario",
       "first_session": "2026-10-12",
-      "last_session": "2026-12-23",
+      "last_session": "2026-12-24",
       "initial_capital": 100000.0,
       "last_equity": 99279.54791987163,
       "return_pct": -0.720452,
@@ -7692,6 +7692,10 @@
         {
           "date": "2026-12-23",
           "nav": 99279.54791987163
+        },
+        {
+          "date": "2026-12-24",
+          "nav": 99279.54791987163
         }
       ],
       "period_returns_pct": {
@@ -7702,15 +7706,11 @@
       "note": "TimesFM 2.5: predicción de una sesión sobre el S&P 500 canónico; cartera intradía ficticia, EUR 100k, fills next-open, cierre del mismo día; referencia SPY EUR de misma cohorte. Datos históricos corregidos para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
       "comparison_currency": "EUR",
       "comparison_reference": "timesfm_daily_spy_eur",
-      "activity_state": "pending",
-      "activity_label": "3 compras paper para próxima apertura",
-      "activity_tickers": [
-        "MRNA",
-        "CDNS",
-        "TXT"
-      ],
+      "activity_state": "cash",
+      "activity_label": "Sin compras · en efectivo",
+      "activity_tickers": [],
       "open_positions_count": 0,
-      "pending_orders_count": 3,
+      "pending_orders_count": 0,
       "source_quarantine_sessions": [
         "2026-12-02",
         "2026-12-03",
@@ -7720,10 +7720,10 @@
       "comparison_universe_id": null,
       "comparison_universe_symbols": null,
       "comparison_exclusion_reason": "Impacto de datos históricos corregidos pendiente de revisión individual",
-      "risk_observations": 52,
-      "annualized_volatility_pct": 7.522466,
+      "risk_observations": 53,
+      "annualized_volatility_pct": 7.448407,
       "max_drawdown_pct": -2.841353,
-      "sharpe_0rf": -0.437569
+      "sharpe_0rf": -0.433421
     },
     {
       "id": "timesfm_daily_spy_eur",
@@ -7732,11 +7732,11 @@
       "group": "timesfm_daily_demo",
       "status": "demo_con_diario",
       "first_session": "2026-10-12",
-      "last_session": "2026-12-23",
+      "last_session": "2026-12-24",
       "initial_capital": 100000.0,
-      "last_equity": 99177.28484888907,
-      "return_pct": -0.822715,
-      "day_return_pct": 0.808069,
+      "last_equity": 99596.92988402254,
+      "return_pct": -0.40307,
+      "day_return_pct": 0.423126,
       "currency": "EUR",
       "equity_history": [
         {
@@ -7946,11 +7946,15 @@
         {
           "date": "2026-12-23",
           "nav": 99177.28484888907
+        },
+        {
+          "date": "2026-12-24",
+          "nav": 99596.92988402254
         }
       ],
       "period_returns_pct": {
-        "5_sessions": 4.272552,
-        "21_sessions": 3.063724,
+        "5_sessions": 2.521923,
+        "21_sessions": 4.314058,
         "63_sessions": null
       },
       "note": "TimesFM 2.5: predicción de una sesión sobre el S&P 500 canónico; cartera intradía ficticia, EUR 100k, fills next-open, cierre del mismo día; referencia SPY EUR de misma cohorte. Datos históricos corregidos para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
@@ -7972,10 +7976,10 @@
       "comparison_universe_id": null,
       "comparison_universe_symbols": null,
       "comparison_exclusion_reason": "Impacto de datos históricos corregidos pendiente de revisión individual",
-      "risk_observations": 52,
-      "annualized_volatility_pct": 19.759266,
+      "risk_observations": 53,
+      "annualized_volatility_pct": 19.587661,
       "max_drawdown_pct": -7.874482,
-      "sharpe_0rf": -0.109807
+      "sharpe_0rf": -0.003954
     },
     {
       "id": "genetic_sp500_legacy",
