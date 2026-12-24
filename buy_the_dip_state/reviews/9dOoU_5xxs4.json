@@ -1,0 +1,378 @@
+{
+  "schema_version": 1,
+  "status": "machine_first_pass",
+  "reviewed_at_utc": "2026-12-24T10:01:56.503096+00:00",
+  "source_identity": "Buy The Dip YouTube channel",
+  "transport": {
+    "kind": "official_podcast_mirror",
+    "provider": "iVoox",
+    "guid": "https://www.ivoox.com/80921247",
+    "published_date": "2022-01-16",
+    "youtube_video_id": "9dOoU_5xxs4",
+    "match_score": 1.0,
+    "audio_bytes_processed_transiently": 42845249
+  },
+  "models": {
+    "asr": {
+      "language": "es",
+      "language_probability": 1.0,
+      "duration_seconds": 5355.650625,
+      "word_count": 11450,
+      "segment_count": 702,
+      "model": "small"
+    },
+    "semantic": {
+      "repo": "Qwen/Qwen3-4B-GGUF",
+      "file": "Qwen3-4B-Q4_K_M.gguf"
+    }
+  },
+  "metadata": {
+    "video_id": "9dOoU_5xxs4",
+    "youtube_url": "https://www.youtube.com/watch?v=9dOoU_5xxs4",
+    "title": "Entrevista a Rafael Valera Buy&Hold | BUY THE DIP PODCAST",
+    "category": "guest_interview",
+    "guest_likely": true,
+    "podcast_guid": "https://www.ivoox.com/80921247",
+    "published_date": "2022-01-16",
+    "source": "official_podcast_mirror",
+    "match_score": 1.0
+  },
+  "analysis": {
+    "episode_summary": "Rafael Valera, un experto en inversiones con más de 30 años de experiencia, ha desarrollado una estrategia de Buy The Dip basada en la gestión de carteras con libertad de decisión, enfocada en la diversificación de activos, productos globales, renta fija y convertibles. Su enfoque se basa en la formación de una gestora propia, la adaptación a ciclos macroeconómicos y la priorización de la gestión de riesgos a través de la diversificación. A lo largo de su carrera, ha trabajado en sectores financieros como universidad, broker catalán y firma de asesoría financiera, finalmente fundando una gestora propia. Su estrategia incluye la diversificación entre activos de bajo y alto riesgo, con un enfoque en la rentabilidad y la volatilidad, adaptándose a cambios en el mercado y priorizando la estabilidad. Sin embargo, ha cometido errores, como la pérdida en 2014 al invertir en acciones de Banco Espíritu Santo, lo que lo llevó a reevaluar su enfoque. Aunque ha tenido éxitos, como la inversión en pagares de un banco en 2008, su estrategia se centra en la seguridad y la diversificación, considerando factores como la estabilidad política, la regulación y las diferencias culturales en mercados internacionales. La estrategia se basa en la formación de una gestora propia, la adaptación a ciclos macroeconómicos y la gestión de riesgos a través de la diversificación, con un enfoque en la rentabilidad y la volatilidad, adaptándose a cambios en el mercado y priorizando la estabilidad. La estrategia se basa en la formación de una gestora propia, la adaptación a ciclos macroeconómicos y la gestión de riesgos a través de la diversificación, con un enfoque en la rentabilidad y la volatilidad, adaptándose a cambios en el mercado y priorizando la estabilidad.",
+    "process": {
+      "idea_generation": [],
+      "quality": [],
+      "balance_sheet": [],
+      "valuation": [],
+      "cycle_macro": [],
+      "entry": [],
+      "sizing": [],
+      "add_hold": [],
+      "exit": [],
+      "risk": [],
+      "technical": [],
+      "management": [],
+      "mistakes": []
+    },
+    "candidate_rules": [
+      {
+        "rule": "paráfrasis compacta",
+        "scope": "hosts",
+        "confidence": 0.0,
+        "evidence_timestamps": [],
+        "automation_proxy": "variable/cálculo posible o null",
+        "cross_video_confirmation_required": true
+      }
+    ],
+    "contradictions_or_uncertainties": [],
+    "named_examples": [],
+    "automation_readiness": "low"
+  },
+  "chunk_evidence": [
+    {
+      "evidence": [
+        {
+          "stage": "idea_generation",
+          "paraphrase": "Rafael ha desarrollado una estrategia de inversión basada en su experiencia en mercados financieros durante más de 30 años, enfocada en la gestión de carteras con libertad de decisión y en la formación de una gestora propia.",
+          "timestamp": "00:00:30",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Rafael inició su carrera en el sector financiero en la universidad, luego en un broker catalán, y posteriormente en una firma de asesoría financiera, adquiriendo conocimientos en gestión de activos y análisis de mercado.",
+          "timestamp": "00:00:38",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "sizing",
+          "paraphrase": "Rafael fundó una gestora con un enfoque en la gestión de carteras con libertad de decisión, creando un portafolio diversificado que incluye productos globales, renta fija y convertibles, con un enfoque en la formación de una estrategia de inversión basada en su experiencia previa.",
+          "timestamp": "00:01:11",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "add_hold",
+          "paraphrase": "Rafael ha construido una estrategia de inversión basada en la gestión de carteras con libertad de decisión, enfocada en productos globales, renta fija y convertibles, con un enfoque en la formación de una gestora propia y en la diversificación de activos.",
+          "timestamp": "00:01:20",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "exit",
+          "paraphrase": "Rafael dejó su posición en una firma de asesoría financiera en 2006 debido a la crisis de activos, lo que lo llevó a cambiar de enfoque hacia la banca privada y la gestión de patrimonio, lo que marcó el inicio de su estrategia de inversión basada en la libertad de decisión.",
+          "timestamp": "00:01:32",
+          "scope": "hosts",
+          "confidence": 0.5,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Rafael ha enfocado su estrategia de inversión en la gestión de carteras con libertad de decisión, priorizando la diversificación de activos y el enfoque en productos globales, con un enfoque en la formación de una gestora propia y en la gestión de riesgos a través de la diversificación.",
+          "timestamp": "00:01:42",
+          "scope": "hosts",
+          "confidence": 0.4,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "technical",
+          "paraphrase": "Rafael ha desarrollado una estrategia de inversión basada en la gestión de carteras con libertad de decisión, enfocada en productos globales, renta fija y convertibles, con un enfoque en la formación de una gestora propia y en la diversificación de activos.",
+          "timestamp": "00:01:48",
+          "scope": "hosts",
+          "confidence": 0.3,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "management",
+          "paraphrase": "Rafael ha construido una estrategia de inversión basada en la gestión de carteras con libertad de decisión, enfocada en productos globales, renta fija y convertibles, con un enfoque en la formación de una gestora propia y en la diversificación de activos.",
+          "timestamp": "00:02:01",
+          "scope": "hosts",
+          "confidence": 0.2,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "mistake",
+          "paraphrase": "Rafael ha cometido errores en su estrategia de inversión al cambiar de enfoque hacia la banca privada y la gestión de patrimonio, lo que lo llevó a reevaluar su enfoque y a priorizar la gestión de carteras con libertad de decisión.",
+          "timestamp": "00:02:12",
+          "scope": "hosts",
+          "confidence": 0.1,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "other",
+          "paraphrase": "Rafael ha desarrollado una estrategia de inversión basada en la gestión de carteras con libertad de decisión, enfocada en productos globales, renta fija y convertibles, con un enfoque en la formación de una gestora propia y en la diversificación de activos.",
+          "timestamp": "00:02:19",
+          "scope": "hosts",
+          "confidence": 0.0,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "Rafael ha desarrollado una estrategia de inversión basada en su experiencia en mercados financieros durante más de 30 años, enfocada en la gestión de carteras con libertad de decisión y en la formación de una gestora propia. Su enfoque se basa en la diversificación de activos, el enfoque en productos globales, la renta fija y los convertibles, con un enfoque en la formación de una gestora propia y en la gestión de riesgos a través de la diversificación. Su carrera ha incluido pasos desde la universidad, un broker catalán, hasta la fundación de una gestora propia, con un enfoque en la libertad de decisión y la formación de una estrategia de inversión basada en su experiencia previa.",
+      "chunk": 1
+    },
+    {
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "El proceso de entrada en la inversión comenzó con la experiencia práctica y la formación en un club de inversión universitario, donde se aprendió a analizar cotizaciones de la bolsa española mediante métodos tradicionales y observaciones personales.",
+          "timestamp": "00:14:49",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "La evaluación de empresas se basa en análisis fundamentales, como el estudio de la rentabilidad de empresas españolas y la comparación con actores internacionales, lo que influyó en la filosofía de inversión en valor y empresas con potencial de crecimiento.",
+          "timestamp": "00:21:04",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "exit",
+          "paraphrase": "La estrategia de salida incluye la diversificación de activos y la adaptación a cambios en el mercado, como la transición de un fondo enfocado en España a un fondo global, reflejando la necesidad de evolucionar con el entorno financiero.",
+          "timestamp": "00:25:41",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El proceso de inversión se construye a partir de experiencias prácticas y formación temprana, combinando análisis fundamental con adaptación a cambios en el mercado. La estrategia se basa en la diversificación y la evolución constante, reflejando la importancia de la adaptación a nuevas condiciones y la necesidad de reevaluar enfoques antiguos.",
+      "chunk": 2
+    },
+    {
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "El portafolio de renta fija está diversificado entre activos de bajo riesgo y de alto riesgo, con una exposición variable a la bolsa y a la deuda subordinada.",
+          "timestamp": "00:30:08",
+          "scope": "hosts",
+          "confidence": 0.8
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "El fondo de renta fija ha logrado una rentabilidad del 8.5% con una volatilidad del 9%, lo que sugiere un rendimiento comparable a la bolsa pero con menor riesgo.",
+          "timestamp": "00:30:40",
+          "scope": "hosts",
+          "confidence": 0.7
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "La diversificación del portafolio reduce la correlación entre la renta fija y la bolsa, especialmente en períodos de volatilidad, lo que mejora el perfil de riesgo.",
+          "timestamp": "00:30:31",
+          "scope": "hosts",
+          "confidence": 0.6
+        },
+        {
+          "stage": "sizing",
+          "paraphrase": "El fondo tiene una exposición limitada a la deuda subordinada (hasta un 30%), lo que refleja una estrategia de gestión conservadora en el contexto de la renta fija.",
+          "timestamp": "00:32:31",
+          "scope": "hosts",
+          "confidence": 0.5
+        },
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "La estrategia se basa en la diversificación entre activos de bajo riesgo (como bonos de empresas estables) y activos de alto riesgo (como bonos subordinados), adaptándose a ciclos macroeconómicos.",
+          "timestamp": "00:30:08",
+          "scope": "hosts",
+          "confidence": 0.4
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "El portafolio se ajusta dinámicamente según el horizonto temporal del inversor, con productos específicos para periodos de 1.5 a 2 años, lo que refleja una estrategia de entrada basada en la planificación temporal.",
+          "timestamp": "00:34:10",
+          "scope": "hosts",
+          "confidence": 0.3
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis del portafolio de renta fija se basa en una diversificación entre activos de bajo y alto riesgo, con una exposición variable a la bolsa y a la deuda subordinada. La estrategia prioriza la gestión de riesgo mediante la diversificación, adaptándose a ciclos macroeconómicos y a horizontos temporales de inversión. El rendimiento del fondo se mide en términos de rentabilidad y volatilidad, con una estrategia de entrada basada en la planificación temporal del inversor.",
+      "chunk": 3
+    },
+    {
+      "evidence": [
+        {
+          "stage": "valuation",
+          "paraphrase": "Se discuten bonos de España y Rumanía con diferencias en rendimientos y apalancamiento, destacando que España ofrece un 6% y Rumanía un 3%, con un análisis de la relación entre tipo de interés y riesgo.",
+          "timestamp": "00:44:04",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Se analiza la estrategia de inversión en bonos con diferentes plazos y rendimientos, destacando la importancia de prever cambios en tipos de interés y la relación entre rendimiento y riesgo.",
+          "timestamp": "00:44:15",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "exit",
+          "paraphrase": "Se menciona la posibilidad de vender bonos si se anticipa una caída en los tipos de interés, destacando la importancia de la volatilidad y el análisis de la rentabilidad a largo plazo.",
+          "timestamp": "00:46:00",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Se discute el riesgo asociado a la deuda pública, destacando la sensibilidad a cambios en los tipos de interés y la importancia de la diversificación en diferentes países y sectores.",
+          "timestamp": "00:48:28",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "sizing",
+          "paraphrase": "Se menciona la exposición a bonos de renta fija con diferentes plazos y rendimientos, destacando la decisión de mantener un equilibrio entre exposición a países y sectores específicos.",
+          "timestamp": "00:50:15",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "Se analiza la estrategia de inversión en bonos considerando el ciclo macroeconómico, destacando la importancia de prever movimientos en tipos de interés y la relación entre rendimiento y riesgo.",
+          "timestamp": "00:48:47",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento discute la estrategia de inversión en bonos de renta fija, analizando diferencias en rendimientos entre países (España vs. Rumanía), la sensibilidad a cambios en tipos de interés, la importancia de la diversificación, y la toma de decisiones sobre entrada, salida y riesgo. Se destacan decisiones sobre exposición a diferentes sectores y países, así como la relación entre rendimiento, apalancamiento y volatilidad en bonos. Se menciona la posibilidad de vender bonos si se anticipa una caída en los tipos de interés y la importancia de prever cambios en el ciclo macroeconómico.",
+      "chunk": 4
+    },
+    {
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "El inversor menciona un error en 2014 al invertir en acciones de Banco Espíritu Santo, lo que resultó en una pérdida significativa.",
+          "timestamp": "01:04:11",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "exit",
+          "paraphrase": "El inversor destaca un acierto en 2008 al invertir en pagares de un banco que no se quiebró, aunque casi se intervino.",
+          "timestamp": "01:06:00",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "El inversor compara la certeza de los bonos con la incertidumbre de las acciones, destacando que los bonos tienen un vencimiento definido y flujos conocidos.",
+          "timestamp": "01:09:48",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El inversor analiza errores y aciertos en inversiones, destacando una pérdida en 2014 y un éxito en 2008, comparando la certeza de bonos con la incertidumbre de acciones, sugiriendo una preferencia por inversiones seguras en renta fija.",
+      "chunk": 5
+    },
+    {
+      "evidence": [
+        {
+          "stage": "risk",
+          "paraphrase": "La inversión en países con políticas inestables, como Argentina, es riesgoso debido a la inflación y la incertidumbre política.",
+          "timestamp": "01:18:14",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "La valoración de empresas como Amazon depende de factores macroeconómicos y de la percepción del mercado sobre su futuro crecimiento.",
+          "timestamp": "01:26:14",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "La entrada en mercados como Asia requiere considerar diferencias culturales y regulatorias, como en Japón versus China.",
+          "timestamp": "01:25:51",
+          "scope": "hosts",
+          "confidence": 0.0
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis de riesgos y valoración de inversiones implica considerar factores macroeconómicos, políticos y culturales. La inversión en países con estabilidad política y regulación clara, como Japón, es más segura que en países con inestabilidad, como Argentina. La valoración de empresas depende de percepciones del mercado y factores macroeconómicos, mientras que la entrada en mercados nuevos requiere adaptación a diferencias culturales y regulatorias.",
+      "chunk": 6
+    },
+    {
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "El presentador indica que no hay más preguntas y cierra la sesión.",
+          "timestamp": "01:28:02",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "exit",
+          "paraphrase": "El presentador agradece el tiempo y anuncia la próxima reunión.",
+          "timestamp": "01:28:56",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El presentador cierra la sesión indicando que no hay más preguntas y agradece el tiempo, anunciando la próxima reunión.",
+      "chunk": 7
+    }
+  ],
+  "copyright_note": "No audio or verbatim transcript is persisted; only derived paraphrases."
+}
