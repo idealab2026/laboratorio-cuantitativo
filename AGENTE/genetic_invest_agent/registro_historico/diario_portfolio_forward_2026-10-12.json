@@ -52,7 +52,8 @@
     "2026-12-18": 102746.60082099882,
     "2026-12-21": 102598.62468423003,
     "2026-12-22": 101948.11419483957,
-    "2026-12-23": 102134.99608244006
+    "2026-12-23": 102134.99608244006,
+    "2026-12-24": 103353.0650171066
   },
   "equity_provenance": {
     "2026-10-29": {
@@ -219,6 +220,15 @@
         "effective_sha256": "fec7421fd31fc0ec6f338cc67e974cb37f7f786a2deaabff59c990dae89e17d6"
       },
       "recorded_at_utc": "2026-12-23T23:57:21+00:00"
+    },
+    "2026-12-24": {
+      "kind": "observed_forward_close",
+      "quote_identity": {
+        "session": "2026-12-24",
+        "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+        "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8"
+      },
+      "recorded_at_utc": "2026-12-24T21:11:51+00:00"
     }
   },
   "execution": {
@@ -426,7 +436,7 @@
     "2026-12-15"
   ],
   "initial_capital": 100000.0,
-  "last_session": "2026-12-23",
+  "last_session": "2026-12-24",
   "model": "next_open_raw_ohlc_v1",
   "outage_control": {
     "first_trading_session": "2026-12-17",
@@ -651,44 +661,44 @@
       "reason": "daily_extreme_not_a_causal_fill",
       "ticker": "DE",
       "type": "unexecuted_intraday_level"
+    },
+    {
+      "date": "2026-12-24",
+      "type": "missed_forward_open",
+      "reason": "no_verified_native_opening_fill",
+      "buys": [
+        "ISRG",
+        "KMX",
+        "NRG",
+        "OKE",
+        "TSLA",
+        "TXN",
+        "URI"
+      ],
+      "sells": []
     }
   ],
   "pending": {
     "buys": {
-      "KMX": {
+      "ITW": {
         "weight": 0.15,
-        "stop_pct": 0.06775671752079954,
-        "target_pct": 0.07565431731730242
+        "stop_pct": 0.06682257722176665,
+        "target_pct": 0.0820073773912827
       },
-      "ISRG": {
+      "NTAP": {
         "weight": 0.15,
-        "stop_pct": 0.06775671752079954,
-        "target_pct": 0.07565431731730242
+        "stop_pct": 0.06682257722176665,
+        "target_pct": 0.0820073773912827
       },
-      "NRG": {
+      "WAB": {
         "weight": 0.15,
-        "stop_pct": 0.06775671752079954,
-        "target_pct": 0.07565431731730242
+        "stop_pct": 0.06682257722176665,
+        "target_pct": 0.0820073773912827
       },
-      "OKE": {
+      "WST": {
         "weight": 0.15,
-        "stop_pct": 0.06775671752079954,
-        "target_pct": 0.07565431731730242
-      },
-      "TSLA": {
-        "weight": 0.15,
-        "stop_pct": 0.06775671752079954,
-        "target_pct": 0.07565431731730242
-      },
-      "TXN": {
-        "weight": 0.15,
-        "stop_pct": 0.06775671752079954,
-        "target_pct": 0.07565431731730242
-      },
-      "URI": {
-        "weight": 0.15,
-        "stop_pct": 0.06775671752079954,
-        "target_pct": 0.07565431731730242
+        "stop_pct": 0.06682257722176665,
+        "target_pct": 0.0820073773912827
       }
     },
     "sells": []
