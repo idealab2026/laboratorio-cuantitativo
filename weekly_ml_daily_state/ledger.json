@@ -9,7 +9,7 @@
     "2026-11-04"
   ],
   "initial_capital": 100000.0,
-  "last_session": "2026-12-23",
+  "last_session": "2026-12-24",
   "last_signal_session": "2026-12-18",
   "outage_control": {
     "first_trading_session": "2026-11-05",
@@ -19,7 +19,7 @@
   "signal_hash": "45d5e247bb09961d8172e25164e32adea5e9dcd653140214923291f265421654",
   "strategies": {
     "arima_return": {
-      "cash": 12098.015135511836,
+      "cash": 85017.31500892897,
       "equity": [
         {
           "date": "2026-10-09",
@@ -399,6 +399,12 @@
           "date": "2026-12-23",
           "decision_recorded": false,
           "nav": 84589.04488334424
+        },
+        {
+          "contingency_exit_count": 9,
+          "date": "2026-12-24",
+          "decision_recorded": false,
+          "nav": 85017.31500892897
         }
       ],
       "events": [
@@ -2391,6 +2397,302 @@
           "source_commit": "993ec29146e5649fab520e8a768a0316dc75abc3",
           "ticker": "CMG",
           "type": "buy"
+        },
+        {
+          "contingency": {
+            "bar_sha256": "64fde7e6f78350e801b43862d77a440ea5ec1241ac2db8ca56dc8e7aac68ab93",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 30.510000228881836,
+              "dividend": 0.0,
+              "high": 30.805099487304688,
+              "low": 30.43000030517578,
+              "open": 30.5,
+              "split": 0.0,
+              "volume": 5158610.0
+            },
+            "raw_close": 30.510000228881836,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "date": "2026-12-24",
+          "execution": "simulated_week_close",
+          "fee": 7.687462742910586,
+          "price": 30.494745228767396,
+          "shares": 252.091391,
+          "signal_date": "2026-12-18",
+          "ticker": "CCL",
+          "type": "sell"
+        },
+        {
+          "contingency": {
+            "bar_sha256": "8f0cf5ceeafd2cb01e2ed690f500fe6032322ed201ef39e327fa9963fa491784",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 37.16999816894531,
+              "dividend": 0.0,
+              "high": 37.599998474121094,
+              "low": 37.0,
+              "open": 37.20000076293945,
+              "split": 0.0,
+              "volume": 4271465.0
+            },
+            "raw_close": 37.16999816894531,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "date": "2026-12-24",
+          "execution": "simulated_week_close",
+          "fee": 8.147173466450688,
+          "price": 37.151413169860845,
+          "shares": 219.296462,
+          "signal_date": "2026-12-18",
+          "ticker": "CMG",
+          "type": "sell"
+        },
+        {
+          "contingency": {
+            "bar_sha256": "4384018393c27dd5aa16d26106dd62a31b3477fe550899487272ca7befa8b362",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 450.1000061035156,
+              "dividend": 0.0,
+              "high": 454.69000244140625,
+              "low": 449.20001220703125,
+              "open": 450.7799987792969,
+              "split": 0.0,
+              "volume": 274849.0
+            },
+            "raw_close": 450.1000061035156,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "date": "2026-12-24",
+          "execution": "simulated_week_close",
+          "fee": 7.8103285991053255,
+          "price": 449.8749561004639,
+          "shares": 17.36111,
+          "signal_date": "2026-12-18",
+          "ticker": "FFIV",
+          "type": "sell"
+        },
+        {
+          "contingency": {
+            "bar_sha256": "27c86a98d5b2aad59cf97c52724e09b307eccc4eca7111de58865d6809c763fa",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 66.16999816894531,
+              "dividend": 0.0,
+              "high": 66.22000122070312,
+              "low": 65.2300033569336,
+              "open": 65.2300033569336,
+              "split": 0.0,
+              "volume": 539122.0
+            },
+            "raw_close": 66.16999816894531,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "date": "2026-12-24",
+          "execution": "simulated_week_close",
+          "fee": 8.411290500561682,
+          "price": 66.13691316986085,
+          "shares": 127.179968,
+          "signal_date": "2026-12-18",
+          "ticker": "FOX",
+          "type": "sell"
+        },
+        {
+          "contingency": {
+            "bar_sha256": "09ec9bc617278851c2156dc27d6fbb23c605ff9b20a036b7402854a6a917fcf1",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 74.12999725341797,
+              "dividend": 0.0,
+              "high": 74.19999694824219,
+              "low": 72.79000091552734,
+              "open": 72.97000122070312,
+              "split": 0.0,
+              "volume": 1336931.0
+            },
+            "raw_close": 74.12999725341797,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "date": "2026-12-24",
+          "execution": "simulated_week_close",
+          "fee": 8.395158296638538,
+          "price": 74.09293225479126,
+          "shares": 113.305791,
+          "signal_date": "2026-12-18",
+          "ticker": "FOXA",
+          "type": "sell"
+        },
+        {
+          "contingency": {
+            "bar_sha256": "e58c7a95bdfcbf7f2eb5615c25ade5faa49b098e3b012e01778bd613213c79a4",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 163.3300018310547,
+              "dividend": 0.0,
+              "high": 163.44000244140625,
+              "low": 162.00999450683594,
+              "open": 162.8000030517578,
+              "split": 0.0,
+              "volume": 1949242.0
+            },
+            "raw_close": 163.3300018310547,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "date": "2026-12-24",
+          "execution": "simulated_week_close",
+          "fee": 8.317887374577163,
+          "price": 163.24833683013918,
+          "shares": 50.952356,
+          "signal_date": "2026-12-18",
+          "ticker": "GILD",
+          "type": "sell"
+        },
+        {
+          "contingency": {
+            "bar_sha256": "ff29273ad654598b477808824b3d8eacc60c30fd7d90db314faf44995a6778f8",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 181.8800048828125,
+              "dividend": 0.0,
+              "high": 181.8800048828125,
+              "low": 180.00999450683594,
+              "open": 180.49000549316406,
+              "split": 0.0,
+              "volume": 752769.0
+            },
+            "raw_close": 181.8800048828125,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "date": "2026-12-24",
+          "execution": "simulated_week_close",
+          "fee": 8.1524944065077,
+          "price": 181.78906488037111,
+          "shares": 44.845901,
+          "signal_date": "2026-12-18",
+          "ticker": "ICE",
+          "type": "sell"
+        },
+        {
+          "contingency": {
+            "bar_sha256": "17ef86b4b31a722b607c925f98b67b9be499f39566e166f2f888044efc7e6615",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 250.86000061035156,
+              "dividend": 0.0,
+              "high": 254.8699951171875,
+              "low": 244.42999267578125,
+              "open": 254.63999938964844,
+              "split": 0.0,
+              "volume": 4071516.0
+            },
+            "raw_close": 250.86000061035156,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "date": "2026-12-24",
+          "execution": "simulated_week_close",
+          "fee": 8.010559830702606,
+          "price": 250.7345706100464,
+          "shares": 31.948366,
+          "signal_date": "2026-12-18",
+          "ticker": "MRNA",
+          "type": "sell"
+        },
+        {
+          "contingency": {
+            "bar_sha256": "454b0843fbf05323f7f0572f14a874d48b2766cad96904dac590dd9fbce36e14",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 1049.510009765625,
+              "dividend": 0.0,
+              "high": 1055.0400390625,
+              "low": 1045.0,
+              "open": 1045.72998046875,
+              "split": 0.0,
+              "volume": 263774.0
+            },
+            "raw_close": 1049.510009765625,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "date": "2026-12-24",
+          "execution": "simulated_week_close",
+          "fee": 8.05993694812843,
+          "price": 1048.9852547607422,
+          "shares": 7.683556,
+          "signal_date": "2026-12-18",
+          "ticker": "REGN",
+          "type": "sell"
+        },
+        {
+          "date": "2026-12-24",
+          "reason": "scheduled_weekly_exit_not_observed",
+          "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+          "tickers": [
+            "CCL",
+            "CMG",
+            "FFIV",
+            "FOX",
+            "FOXA",
+            "GILD",
+            "ICE",
+            "MRNA",
+            "REGN"
+          ],
+          "type": "weekly_exit_contingency"
         }
       ],
       "forward_executions": {
@@ -3047,78 +3349,14 @@
         }
       },
       "last_signal_session": "2026-12-18",
-      "nav": 84589.04488334424,
+      "nav": 85017.31500892897,
       "outage_control": {
         "first_trading_session": "2026-11-18",
         "held_exits_require_future_observed_quote": true,
         "historical_fills_created": 0
       },
       "pending": [],
-      "positions": {
-        "CCL": {
-          "entry_date": "2026-12-21",
-          "entry_fee": 7.918366540511203,
-          "entry_price": 31.410697957992554,
-          "shares": 252.091391,
-          "signal_date": "2026-12-18"
-        },
-        "CMG": {
-          "entry_date": "2026-12-21",
-          "entry_fee": 7.918366551715505,
-          "entry_price": 36.10804515266418,
-          "shares": 219.296462,
-          "signal_date": "2026-12-18"
-        },
-        "FFIV": {
-          "entry_date": "2026-12-21",
-          "entry_fee": 7.91836633549442,
-          "entry_price": 456.0979301147461,
-          "shares": 17.36111,
-          "signal_date": "2026-12-18"
-        },
-        "FOX": {
-          "entry_date": "2026-12-21",
-          "entry_fee": 7.918366555096841,
-          "entry_price": 62.26111454200744,
-          "shares": 127.179968,
-          "signal_date": "2026-12-18"
-        },
-        "FOXA": {
-          "entry_date": "2026-12-21",
-          "entry_fee": 7.918366533123313,
-          "entry_price": 69.88492347335816,
-          "shares": 113.305791,
-          "signal_date": "2026-12-18"
-        },
-        "GILD": {
-          "entry_date": "2026-12-21",
-          "entry_fee": 7.918366541192248,
-          "entry_price": 155.40726990509032,
-          "shares": 50.952356,
-          "signal_date": "2026-12-18"
-        },
-        "ICE": {
-          "entry_date": "2026-12-21",
-          "entry_fee": 7.918366411540113,
-          "entry_price": 176.568342590332,
-          "shares": 44.845901,
-          "signal_date": "2026-12-18"
-        },
-        "MRNA": {
-          "entry_date": "2026-12-21",
-          "entry_fee": 7.918366366928525,
-          "entry_price": 247.84886860656738,
-          "shares": 31.948366,
-          "signal_date": "2026-12-18"
-        },
-        "REGN": {
-          "entry_date": "2026-12-21",
-          "entry_fee": 7.918365982065108,
-          "entry_price": 1030.5600664672852,
-          "shares": 7.683556,
-          "signal_date": "2026-12-18"
-        }
-      },
+      "positions": {},
       "trades": [
         {
           "buy_commission": 9.490508965384615,
@@ -3959,11 +4197,317 @@
           "shares": 12.157838,
           "signal_date": "2026-12-11",
           "ticker": "ULTA"
+        },
+        {
+          "buy_commission": 7.918366540511203,
+          "buy_price": 31.410697957992554,
+          "contingency": {
+            "bar_sha256": "64fde7e6f78350e801b43862d77a440ea5ec1241ac2db8ca56dc8e7aac68ab93",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 30.510000228881836,
+              "dividend": 0.0,
+              "high": 30.805099487304688,
+              "low": 30.43000030517578,
+              "open": 30.5,
+              "split": 0.0,
+              "volume": 5158610.0
+            },
+            "raw_close": 30.510000228881836,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "entry_date": "2026-12-21",
+          "execution": "simulated_week_close",
+          "exit_date": "2026-12-24",
+          "net_pnl": -246.50962688403843,
+          "sell_commission": 7.687462742910586,
+          "sell_price": 30.494745228767396,
+          "shares": 252.091391,
+          "signal_date": "2026-12-18",
+          "ticker": "CCL"
+        },
+        {
+          "buy_commission": 7.918366551715505,
+          "buy_price": 36.10804515266418,
+          "contingency": {
+            "bar_sha256": "8f0cf5ceeafd2cb01e2ed690f500fe6032322ed201ef39e327fa9963fa491784",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 37.16999816894531,
+              "dividend": 0.0,
+              "high": 37.599998474121094,
+              "low": 37.0,
+              "open": 37.20000076293945,
+              "split": 0.0,
+              "volume": 4271465.0
+            },
+            "raw_close": 37.16999816894531,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "entry_date": "2026-12-21",
+          "execution": "simulated_week_close",
+          "exit_date": "2026-12-24",
+          "net_pnl": 212.74137471701692,
+          "sell_commission": 8.147173466450688,
+          "sell_price": 37.151413169860845,
+          "shares": 219.296462,
+          "signal_date": "2026-12-18",
+          "ticker": "CMG"
+        },
+        {
+          "buy_commission": 7.91836633549442,
+          "buy_price": 456.0979301147461,
+          "contingency": {
+            "bar_sha256": "4384018393c27dd5aa16d26106dd62a31b3477fe550899487272ca7befa8b362",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 450.1000061035156,
+              "dividend": 0.0,
+              "high": 454.69000244140625,
+              "low": 449.20001220703125,
+              "open": 450.7799987792969,
+              "split": 0.0,
+              "volume": 274849.0
+            },
+            "raw_close": 450.1000061035156,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "entry_date": "2026-12-21",
+          "execution": "simulated_week_close",
+          "exit_date": "2026-12-24",
+          "net_pnl": -123.76643132369387,
+          "sell_commission": 7.8103285991053255,
+          "sell_price": 449.8749561004639,
+          "shares": 17.36111,
+          "signal_date": "2026-12-18",
+          "ticker": "FFIV"
+        },
+        {
+          "buy_commission": 7.918366555096841,
+          "buy_price": 62.26111454200744,
+          "contingency": {
+            "bar_sha256": "27c86a98d5b2aad59cf97c52724e09b307eccc4eca7111de58865d6809c763fa",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 66.16999816894531,
+              "dividend": 0.0,
+              "high": 66.22000122070312,
+              "low": 65.2300033569336,
+              "open": 65.2300033569336,
+              "split": 0.0,
+              "volume": 539122.0
+            },
+            "raw_close": 66.16999816894531,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "entry_date": "2026-12-21",
+          "execution": "simulated_week_close",
+          "exit_date": "2026-12-24",
+          "net_pnl": 476.5942884091814,
+          "sell_commission": 8.411290500561682,
+          "sell_price": 66.13691316986085,
+          "shares": 127.179968,
+          "signal_date": "2026-12-18",
+          "ticker": "FOX"
+        },
+        {
+          "buy_commission": 7.918366533123313,
+          "buy_price": 69.88492347335816,
+          "contingency": {
+            "bar_sha256": "09ec9bc617278851c2156dc27d6fbb23c605ff9b20a036b7402854a6a917fcf1",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 74.12999725341797,
+              "dividend": 0.0,
+              "high": 74.19999694824219,
+              "low": 72.79000091552734,
+              "open": 72.97000122070312,
+              "split": 0.0,
+              "volume": 1336931.0
+            },
+            "raw_close": 74.12999725341797,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "entry_date": "2026-12-21",
+          "execution": "simulated_week_close",
+          "exit_date": "2026-12-24",
+          "net_pnl": 460.4782386854627,
+          "sell_commission": 8.395158296638538,
+          "sell_price": 74.09293225479126,
+          "shares": 113.305791,
+          "signal_date": "2026-12-18",
+          "ticker": "FOXA"
+        },
+        {
+          "buy_commission": 7.918366541192248,
+          "buy_price": 155.40726990509032,
+          "contingency": {
+            "bar_sha256": "e58c7a95bdfcbf7f2eb5615c25ade5faa49b098e3b012e01778bd613213c79a4",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 163.3300018310547,
+              "dividend": 0.0,
+              "high": 163.44000244140625,
+              "low": 162.00999450683594,
+              "open": 162.8000030517578,
+              "split": 0.0,
+              "volume": 1949242.0
+            },
+            "raw_close": 163.3300018310547,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "entry_date": "2026-12-21",
+          "execution": "simulated_week_close",
+          "exit_date": "2026-12-24",
+          "net_pnl": 383.2845794691463,
+          "sell_commission": 8.317887374577163,
+          "sell_price": 163.24833683013918,
+          "shares": 50.952356,
+          "signal_date": "2026-12-18",
+          "ticker": "GILD"
+        },
+        {
+          "buy_commission": 7.918366411540113,
+          "buy_price": 176.568342590332,
+          "contingency": {
+            "bar_sha256": "ff29273ad654598b477808824b3d8eacc60c30fd7d90db314faf44995a6778f8",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 181.8800048828125,
+              "dividend": 0.0,
+              "high": 181.8800048828125,
+              "low": 180.00999450683594,
+              "open": 180.49000549316406,
+              "split": 0.0,
+              "volume": 752769.0
+            },
+            "raw_close": 181.8800048828125,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "entry_date": "2026-12-21",
+          "execution": "simulated_week_close",
+          "exit_date": "2026-12-24",
+          "net_pnl": 218.05713414953945,
+          "sell_commission": 8.1524944065077,
+          "sell_price": 181.78906488037111,
+          "shares": 44.845901,
+          "signal_date": "2026-12-18",
+          "ticker": "ICE"
+        },
+        {
+          "buy_commission": 7.918366366928525,
+          "buy_price": 247.84886860656738,
+          "contingency": {
+            "bar_sha256": "17ef86b4b31a722b607c925f98b67b9be499f39566e166f2f888044efc7e6615",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 250.86000061035156,
+              "dividend": 0.0,
+              "high": 254.8699951171875,
+              "low": 244.42999267578125,
+              "open": 254.63999938964844,
+              "split": 0.0,
+              "volume": 4071516.0
+            },
+            "raw_close": 250.86000061035156,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "entry_date": "2026-12-21",
+          "execution": "simulated_week_close",
+          "exit_date": "2026-12-24",
+          "net_pnl": 76.26453757645021,
+          "sell_commission": 8.010559830702606,
+          "sell_price": 250.7345706100464,
+          "shares": 31.948366,
+          "signal_date": "2026-12-18",
+          "ticker": "MRNA"
+        },
+        {
+          "buy_commission": 7.918365982065108,
+          "buy_price": 1030.5600664672852,
+          "contingency": {
+            "bar_sha256": "454b0843fbf05323f7f0572f14a874d48b2766cad96904dac590dd9fbce36e14",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 1049.510009765625,
+              "dividend": 0.0,
+              "high": 1055.0400390625,
+              "low": 1045.0,
+              "open": 1045.72998046875,
+              "split": 0.0,
+              "volume": 263774.0
+            },
+            "raw_close": 1049.510009765625,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "entry_date": "2026-12-21",
+          "execution": "simulated_week_close",
+          "exit_date": "2026-12-24",
+          "net_pnl": 125.59266313312808,
+          "sell_commission": 8.05993694812843,
+          "sell_price": 1048.9852547607422,
+          "shares": 7.683556,
+          "signal_date": "2026-12-18",
+          "ticker": "REGN"
         }
       ]
     },
     "benchmark_rsp": {
-      "cash": 5163.411094418174,
+      "cash": 104402.46287495251,
       "equity": [
         {
           "date": "2026-10-09",
@@ -4284,6 +4828,12 @@
           "date": "2026-12-23",
           "decision_recorded": false,
           "nav": 103734.85305329361
+        },
+        {
+          "contingency_exit_count": 1,
+          "date": "2026-12-24",
+          "decision_recorded": false,
+          "nav": 104402.46287495251
         }
       ],
       "events": [
@@ -4559,6 +5109,47 @@
           "source_commit": "993ec29146e5649fab520e8a768a0316dc75abc3",
           "ticker": "RSP",
           "type": "buy"
+        },
+        {
+          "contingency": {
+            "bar_sha256": "1725c1207886b93f3ee3ee1b8cb7d95301de2c9a2e608d8dfcba241e586ffca8",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 217.85000610351562,
+              "date": "2026-12-24",
+              "dividend": 0.0,
+              "high": 218.10499572753906,
+              "low": 216.35000610351562,
+              "open": 216.56500244140625,
+              "split": 0.0,
+              "volume": 4246717.0
+            },
+            "raw_close": 217.85000610351562,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "independent_exact_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "date": "2026-12-24",
+          "execution": "simulated_week_close",
+          "fee": 99.33839017070504,
+          "price": 217.74108110046387,
+          "shares": 456.222545,
+          "signal_date": "2026-12-18",
+          "ticker": "RSP",
+          "type": "sell"
+        },
+        {
+          "date": "2026-12-24",
+          "reason": "scheduled_weekly_exit_not_observed",
+          "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+          "tickers": [
+            "RSP"
+          ],
+          "type": "weekly_exit_contingency"
         }
       ],
       "forward_executions": {
@@ -4688,17 +5279,9 @@
         }
       },
       "last_signal_session": "2026-12-18",
-      "nav": 103734.85305329361,
+      "nav": 104402.46287495251,
       "pending": [],
-      "positions": {
-        "RSP": {
-          "entry_date": "2026-12-21",
-          "entry_fee": 98.0068009899776,
-          "entry_price": 214.82235383605956,
-          "shares": 456.222545,
-          "signal_date": "2026-12-18"
-        }
-      },
+      "positions": {},
       "trades": [
         {
           "buy_commission": 94.90509486176578,
@@ -4795,11 +5378,46 @@
           "shares": 456.964536,
           "signal_date": "2026-12-11",
           "ticker": "RSP"
+        },
+        {
+          "buy_commission": 98.0068009899776,
+          "buy_price": 214.82235383605956,
+          "contingency": {
+            "bar_sha256": "1725c1207886b93f3ee3ee1b8cb7d95301de2c9a2e608d8dfcba241e586ffca8",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 217.85000610351562,
+              "date": "2026-12-24",
+              "dividend": 0.0,
+              "high": 218.10499572753906,
+              "low": 216.35000610351562,
+              "open": 216.56500244140625,
+              "split": 0.0,
+              "volume": 4246717.0
+            },
+            "raw_close": 217.85000610351562,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "independent_exact_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "entry_date": "2026-12-21",
+          "execution": "simulated_week_close",
+          "exit_date": "2026-12-24",
+          "net_pnl": 1134.243989566755,
+          "sell_commission": 99.33839017070504,
+          "sell_price": 217.74108110046387,
+          "shares": 456.222545,
+          "signal_date": "2026-12-18",
+          "ticker": "RSP"
         }
       ]
     },
     "benchmark_spy": {
-      "cash": 4751.057550799538,
+      "cash": 95731.55048876507,
       "equity": [
         {
           "date": "2026-10-09",
@@ -5110,6 +5728,12 @@
           "date": "2026-12-23",
           "decision_recorded": false,
           "nav": 95155.47489579953
+        },
+        {
+          "contingency_exit_count": 1,
+          "date": "2026-12-24",
+          "decision_recorded": false,
+          "nav": 95731.55048876507
         }
       ],
       "events": [
@@ -5385,6 +6009,46 @@
           "source_commit": "993ec29146e5649fab520e8a768a0316dc75abc3",
           "ticker": "SPY",
           "type": "buy"
+        },
+        {
+          "contingency": {
+            "bar_sha256": "419b12d329f7de0c0f77b89598d48758a35ec2a8beafd38baaa16eded8aebdab",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 740.22998046875,
+              "dividend": 0.0,
+              "high": 740.469970703125,
+              "low": 736.280029296875,
+              "open": 736.6199951171875,
+              "split": 0.0,
+              "volume": 27672854.0
+            },
+            "raw_close": 740.22998046875,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "date": "2026-12-24",
+          "execution": "simulated_week_close",
+          "fee": 91.071564502468,
+          "price": 739.8598654785156,
+          "shares": 123.092992,
+          "signal_date": "2026-12-18",
+          "ticker": "SPY",
+          "type": "sell"
+        },
+        {
+          "date": "2026-12-24",
+          "reason": "scheduled_weekly_exit_not_observed",
+          "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+          "tickers": [
+            "SPY"
+          ],
+          "type": "weekly_exit_contingency"
         }
       ],
       "forward_executions": {
@@ -5514,17 +6178,9 @@
         }
       },
       "last_signal_session": "2026-12-18",
-      "nav": 95155.47489579953,
+      "nav": 95731.55048876507,
       "pending": [],
-      "positions": {
-        "SPY": {
-          "entry_date": "2026-12-21",
-          "entry_fee": 90.179910813696,
-          "entry_price": 732.616125,
-          "shares": 123.092992,
-          "signal_date": "2026-12-18"
-        }
-      },
+      "positions": {},
       "trades": [
         {
           "buy_commission": 94.90509486345954,
@@ -5621,11 +6277,45 @@
           "shares": 124.48988,
           "signal_date": "2026-12-11",
           "ticker": "SPY"
+        },
+        {
+          "buy_commission": 90.179910813696,
+          "buy_price": 732.616125,
+          "contingency": {
+            "bar_sha256": "419b12d329f7de0c0f77b89598d48758a35ec2a8beafd38baaa16eded8aebdab",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 740.22998046875,
+              "dividend": 0.0,
+              "high": 740.469970703125,
+              "low": 736.280029296875,
+              "open": 736.6199951171875,
+              "split": 0.0,
+              "volume": 27672854.0
+            },
+            "raw_close": 740.22998046875,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "entry_date": "2026-12-21",
+          "execution": "simulated_week_close",
+          "exit_date": "2026-12-24",
+          "net_pnl": 710.4022134558423,
+          "sell_commission": 91.071564502468,
+          "sell_price": 739.8598654785156,
+          "shares": 123.092992,
+          "signal_date": "2026-12-18",
+          "ticker": "SPY"
         }
       ]
     },
     "ensemble_consensus": {
-      "cash": 12250.618106645947,
+      "cash": 84468.04307111722,
       "equity": [
         {
           "date": "2026-10-09",
@@ -5936,6 +6626,12 @@
           "date": "2026-12-23",
           "decision_recorded": false,
           "nav": 83834.7260473831
+        },
+        {
+          "contingency_exit_count": 9,
+          "date": "2026-12-24",
+          "decision_recorded": false,
+          "nav": 84468.04307111722
         }
       ],
       "events": [
@@ -7904,6 +8600,302 @@
           "source_commit": "993ec29146e5649fab520e8a768a0316dc75abc3",
           "ticker": "LW",
           "type": "buy"
+        },
+        {
+          "contingency": {
+            "bar_sha256": "afc8353793286a4f9785dae9663e95f2c565f97105309725bb5e9c10280aa4fe",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 440.5299987792969,
+              "dividend": 0.0,
+              "high": 451.0,
+              "low": 424.5,
+              "open": 426.7900085449219,
+              "split": 0.0,
+              "volume": 769543.0
+            },
+            "raw_close": 440.5299987792969,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "date": "2026-12-24",
+          "execution": "simulated_week_close",
+          "fee": 7.9531835089658,
+          "price": 440.3097337799073,
+          "shares": 18.062702,
+          "signal_date": "2026-12-18",
+          "ticker": "AXON",
+          "type": "sell"
+        },
+        {
+          "contingency": {
+            "bar_sha256": "1b0f0b59aadbb7d4898cb3a5493b771d3bf1fa9c45a8337bed93f869334c6b67",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 133.22999572753906,
+              "dividend": 0.0,
+              "high": 133.97000122070312,
+              "low": 131.36000061035156,
+              "open": 131.91000366210938,
+              "split": 0.0,
+              "volume": 9245944.0
+            },
+            "raw_close": 133.22999572753906,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "date": "2026-12-24",
+          "execution": "simulated_week_close",
+          "fee": 8.169352889207092,
+          "price": 133.1633807296753,
+          "shares": 61.348344,
+          "signal_date": "2026-12-18",
+          "ticker": "CSCO",
+          "type": "sell"
+        },
+        {
+          "contingency": {
+            "bar_sha256": "4384018393c27dd5aa16d26106dd62a31b3477fe550899487272ca7befa8b362",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 450.1000061035156,
+              "dividend": 0.0,
+              "high": 454.69000244140625,
+              "low": 449.20001220703125,
+              "open": 450.7799987792969,
+              "split": 0.0,
+              "volume": 274849.0
+            },
+            "raw_close": 450.1000061035156,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "date": "2026-12-24",
+          "execution": "simulated_week_close",
+          "fee": 7.908847165616721,
+          "price": 449.8749561004639,
+          "shares": 17.580101,
+          "signal_date": "2026-12-18",
+          "ticker": "FFIV",
+          "type": "sell"
+        },
+        {
+          "contingency": {
+            "bar_sha256": "ca3759bea67d44aedcec69c903af78648507cc0ddcace634daa36eca26eea02e",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 175.25,
+              "dividend": 0.0,
+              "high": 175.25,
+              "low": 172.22000122070312,
+              "open": 172.3300018310547,
+              "split": 0.0,
+              "volume": 170964.0
+            },
+            "raw_close": 175.25,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "date": "2026-12-24",
+          "execution": "simulated_week_close",
+          "fee": 8.075203914981625,
+          "price": 175.162375,
+          "shares": 46.101247,
+          "signal_date": "2026-12-18",
+          "ticker": "IT",
+          "type": "sell"
+        },
+        {
+          "contingency": {
+            "bar_sha256": "d4ad6faa658a1db2573752866135c031e086311aa457995236b3847c66e64bef",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 50.11000061035156,
+              "dividend": 0.0,
+              "high": 50.13999938964844,
+              "low": 49.52009963989258,
+              "open": 49.689998626708984,
+              "split": 0.0,
+              "volume": 529363.0
+            },
+            "raw_close": 50.11000061035156,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "date": "2026-12-24",
+          "execution": "simulated_week_close",
+          "fee": 7.79403507349041,
+          "price": 50.08494561004639,
+          "shares": 155.616323,
+          "signal_date": "2026-12-18",
+          "ticker": "LW",
+          "type": "sell"
+        },
+        {
+          "contingency": {
+            "bar_sha256": "bea1e8b340873e87a418de0363ad9fa80fd91d1b13dafc670e63c7afaf23f86b",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 736.8900146484375,
+              "dividend": 0.0,
+              "high": 744.6400146484375,
+              "low": 729.510009765625,
+              "open": 731.1300048828125,
+              "split": 0.0,
+              "volume": 5360391.0
+            },
+            "raw_close": 736.8900146484375,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "date": "2026-12-24",
+          "execution": "simulated_week_close",
+          "fee": 8.110724302245007,
+          "price": 736.5215696411133,
+          "shares": 11.012202,
+          "signal_date": "2026-12-18",
+          "ticker": "META",
+          "type": "sell"
+        },
+        {
+          "contingency": {
+            "bar_sha256": "17ef86b4b31a722b607c925f98b67b9be499f39566e166f2f888044efc7e6615",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 250.86000061035156,
+              "dividend": 0.0,
+              "high": 254.8699951171875,
+              "low": 244.42999267578125,
+              "open": 254.63999938964844,
+              "split": 0.0,
+              "volume": 4071516.0
+            },
+            "raw_close": 250.86000061035156,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "date": "2026-12-24",
+          "execution": "simulated_week_close",
+          "fee": 8.111604107516461,
+          "price": 250.7345706100464,
+          "shares": 32.351359,
+          "signal_date": "2026-12-18",
+          "ticker": "MRNA",
+          "type": "sell"
+        },
+        {
+          "contingency": {
+            "bar_sha256": "6e5e8a7a28203c59ab8ac66e0fa8e11ca4923fa4c99493bab7e9ccd35df1a724",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 196.94000244140625,
+              "dividend": 0.0,
+              "high": 197.0399932861328,
+              "low": 196.52000427246094,
+              "open": 196.57000732421875,
+              "split": 0.0,
+              "volume": 285065.0
+            },
+            "raw_close": 196.94000244140625,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "date": "2026-12-24",
+          "execution": "simulated_week_close",
+          "fee": 8.034302688024194,
+          "price": 196.84153244018555,
+          "shares": 40.816095,
+          "signal_date": "2026-12-18",
+          "ticker": "PTC",
+          "type": "sell"
+        },
+        {
+          "contingency": {
+            "bar_sha256": "f998196a76cd6995c8a9a635f148d2a7222ab459dbde7b4eeaf0c0b129bc95df",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 211.25,
+              "dividend": 0.0,
+              "high": 213.30999755859375,
+              "low": 210.66000366210938,
+              "open": 212.44000244140625,
+              "split": 0.0,
+              "volume": 820758.0
+            },
+            "raw_close": 211.25,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "date": "2026-12-24",
+          "execution": "simulated_week_close",
+          "fee": 8.132461029103126,
+          "price": 211.14437500000003,
+          "shares": 38.516115,
+          "signal_date": "2026-12-18",
+          "ticker": "TTWO",
+          "type": "sell"
+        },
+        {
+          "date": "2026-12-24",
+          "reason": "scheduled_weekly_exit_not_observed",
+          "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+          "tickers": [
+            "AXON",
+            "CSCO",
+            "FFIV",
+            "IT",
+            "LW",
+            "META",
+            "MRNA",
+            "PTC",
+            "TTWO"
+          ],
+          "type": "weekly_exit_contingency"
         }
       ],
       "forward_executions": {
@@ -8419,73 +9411,9 @@
         }
       },
       "last_signal_session": "2026-12-18",
-      "nav": 83834.7260473831,
+      "nav": 84468.04307111722,
       "pending": [],
-      "positions": {
-        "AXON": {
-          "entry_date": "2026-12-21",
-          "entry_fee": 8.018247414625632,
-          "entry_price": 443.91184744262694,
-          "shares": 18.062702,
-          "signal_date": "2026-12-18"
-        },
-        "CSCO": {
-          "entry_date": "2026-12-21",
-          "entry_fee": 8.018247701734202,
-          "entry_price": 130.70031200408934,
-          "shares": 61.348344,
-          "signal_date": "2026-12-18"
-        },
-        "FFIV": {
-          "entry_date": "2026-12-21",
-          "entry_fee": 8.018247677308178,
-          "entry_price": 456.0979301147461,
-          "shares": 17.580101,
-          "signal_date": "2026-12-18"
-        },
-        "IT": {
-          "entry_date": "2026-12-21",
-          "entry_fee": 8.018247729957016,
-          "entry_price": 173.92691633605955,
-          "shares": 46.101247,
-          "signal_date": "2026-12-18"
-        },
-        "LW": {
-          "entry_date": "2026-12-21",
-          "entry_fee": 8.01824775481725,
-          "entry_price": 51.525749999999995,
-          "shares": 155.616323,
-          "signal_date": "2026-12-18"
-        },
-        "META": {
-          "entry_date": "2026-12-21",
-          "entry_fee": 8.018247355178564,
-          "entry_price": 728.1238897705077,
-          "shares": 11.012202,
-          "signal_date": "2026-12-18"
-        },
-        "MRNA": {
-          "entry_date": "2026-12-21",
-          "entry_fee": 8.018247726034891,
-          "entry_price": 247.84886860656738,
-          "shares": 32.351359,
-          "signal_date": "2026-12-18"
-        },
-        "PTC": {
-          "entry_date": "2026-12-21",
-          "entry_fee": 8.018247622622859,
-          "entry_price": 196.44818110656738,
-          "shares": 40.816095,
-          "signal_date": "2026-12-18"
-        },
-        "TTWO": {
-          "entry_date": "2026-12-21",
-          "entry_fee": 8.018247631338687,
-          "entry_price": 208.1790344467163,
-          "shares": 38.516115,
-          "signal_date": "2026-12-18"
-        }
-      },
+      "positions": {},
       "trades": [
         {
           "buy_commission": 9.490509257069236,
@@ -9446,11 +10374,317 @@
           "shares": 73.698952,
           "signal_date": "2026-12-11",
           "ticker": "ZBH"
+        },
+        {
+          "buy_commission": 8.018247414625632,
+          "buy_price": 443.91184744262694,
+          "contingency": {
+            "bar_sha256": "afc8353793286a4f9785dae9663e95f2c565f97105309725bb5e9c10280aa4fe",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 440.5299987792969,
+              "dividend": 0.0,
+              "high": 451.0,
+              "low": 424.5,
+              "open": 426.7900085449219,
+              "split": 0.0,
+              "volume": 769543.0
+            },
+            "raw_close": 440.5299987792969,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "entry_date": "2026-12-21",
+          "execution": "simulated_week_close",
+          "exit_date": "2026-12-24",
+          "net_pnl": -81.03533658342415,
+          "sell_commission": 7.9531835089658,
+          "sell_price": 440.3097337799073,
+          "shares": 18.062702,
+          "signal_date": "2026-12-18",
+          "ticker": "AXON"
+        },
+        {
+          "buy_commission": 8.018247701734202,
+          "buy_price": 130.70031200408934,
+          "contingency": {
+            "bar_sha256": "1b0f0b59aadbb7d4898cb3a5493b771d3bf1fa9c45a8337bed93f869334c6b67",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 133.22999572753906,
+              "dividend": 0.0,
+              "high": 133.97000122070312,
+              "low": 131.36000061035156,
+              "open": 131.91000366210938,
+              "split": 0.0,
+              "volume": 9245944.0
+            },
+            "raw_close": 133.22999572753906,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "entry_date": "2026-12-21",
+          "execution": "simulated_week_close",
+          "exit_date": "2026-12-24",
+          "net_pnl": 134.91758688194847,
+          "sell_commission": 8.169352889207092,
+          "sell_price": 133.1633807296753,
+          "shares": 61.348344,
+          "signal_date": "2026-12-18",
+          "ticker": "CSCO"
+        },
+        {
+          "buy_commission": 8.018247677308178,
+          "buy_price": 456.0979301147461,
+          "contingency": {
+            "bar_sha256": "4384018393c27dd5aa16d26106dd62a31b3477fe550899487272ca7befa8b362",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 450.1000061035156,
+              "dividend": 0.0,
+              "high": 454.69000244140625,
+              "low": 449.20001220703125,
+              "open": 450.7799987792969,
+              "split": 0.0,
+              "volume": 274849.0
+            },
+            "raw_close": 450.1000061035156,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "entry_date": "2026-12-21",
+          "execution": "simulated_week_close",
+          "exit_date": "2026-12-24",
+          "net_pnl": -125.32760653438095,
+          "sell_commission": 7.908847165616721,
+          "sell_price": 449.8749561004639,
+          "shares": 17.580101,
+          "signal_date": "2026-12-18",
+          "ticker": "FFIV"
+        },
+        {
+          "buy_commission": 8.018247729957016,
+          "buy_price": 173.92691633605955,
+          "contingency": {
+            "bar_sha256": "ca3759bea67d44aedcec69c903af78648507cc0ddcace634daa36eca26eea02e",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 175.25,
+              "dividend": 0.0,
+              "high": 175.25,
+              "low": 172.22000122070312,
+              "open": 172.3300018310547,
+              "split": 0.0,
+              "volume": 170964.0
+            },
+            "raw_close": 175.25,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "entry_date": "2026-12-21",
+          "execution": "simulated_week_close",
+          "exit_date": "2026-12-24",
+          "net_pnl": 40.86273337966917,
+          "sell_commission": 8.075203914981625,
+          "sell_price": 175.162375,
+          "shares": 46.101247,
+          "signal_date": "2026-12-18",
+          "ticker": "IT"
+        },
+        {
+          "buy_commission": 8.01824775481725,
+          "buy_price": 51.525749999999995,
+          "contingency": {
+            "bar_sha256": "d4ad6faa658a1db2573752866135c031e086311aa457995236b3847c66e64bef",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 50.11000061035156,
+              "dividend": 0.0,
+              "high": 50.13999938964844,
+              "low": 49.52009963989258,
+              "open": 49.689998626708984,
+              "split": 0.0,
+              "volume": 529363.0
+            },
+            "raw_close": 50.11000061035156,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "entry_date": "2026-12-21",
+          "execution": "simulated_week_close",
+          "exit_date": "2026-12-24",
+          "net_pnl": -240.02496415514668,
+          "sell_commission": 7.79403507349041,
+          "sell_price": 50.08494561004639,
+          "shares": 155.616323,
+          "signal_date": "2026-12-18",
+          "ticker": "LW"
+        },
+        {
+          "buy_commission": 8.018247355178564,
+          "buy_price": 728.1238897705077,
+          "contingency": {
+            "bar_sha256": "bea1e8b340873e87a418de0363ad9fa80fd91d1b13dafc670e63c7afaf23f86b",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 736.8900146484375,
+              "dividend": 0.0,
+              "high": 744.6400146484375,
+              "low": 729.510009765625,
+              "open": 731.1300048828125,
+              "split": 0.0,
+              "volume": 5360391.0
+            },
+            "raw_close": 736.8900146484375,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "entry_date": "2026-12-21",
+          "execution": "simulated_week_close",
+          "exit_date": "2026-12-24",
+          "net_pnl": 76.34797540901856,
+          "sell_commission": 8.110724302245007,
+          "sell_price": 736.5215696411133,
+          "shares": 11.012202,
+          "signal_date": "2026-12-18",
+          "ticker": "META"
+        },
+        {
+          "buy_commission": 8.018247726034891,
+          "buy_price": 247.84886860656738,
+          "contingency": {
+            "bar_sha256": "17ef86b4b31a722b607c925f98b67b9be499f39566e166f2f888044efc7e6615",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 250.86000061035156,
+              "dividend": 0.0,
+              "high": 254.8699951171875,
+              "low": 244.42999267578125,
+              "open": 254.63999938964844,
+              "split": 0.0,
+              "volume": 4071516.0
+            },
+            "raw_close": 250.86000061035156,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "entry_date": "2026-12-21",
+          "execution": "simulated_week_close",
+          "exit_date": "2026-12-24",
+          "net_pnl": 77.22652964801834,
+          "sell_commission": 8.111604107516461,
+          "sell_price": 250.7345706100464,
+          "shares": 32.351359,
+          "signal_date": "2026-12-18",
+          "ticker": "MRNA"
+        },
+        {
+          "buy_commission": 8.018247622622859,
+          "buy_price": 196.44818110656738,
+          "contingency": {
+            "bar_sha256": "6e5e8a7a28203c59ab8ac66e0fa8e11ca4923fa4c99493bab7e9ccd35df1a724",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 196.94000244140625,
+              "dividend": 0.0,
+              "high": 197.0399932861328,
+              "low": 196.52000427246094,
+              "open": 196.57000732421875,
+              "split": 0.0,
+              "volume": 285065.0
+            },
+            "raw_close": 196.94000244140625,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "entry_date": "2026-12-21",
+          "execution": "simulated_week_close",
+          "exit_date": "2026-12-24",
+          "net_pnl": 0.0025150906884832125,
+          "sell_commission": 8.034302688024194,
+          "sell_price": 196.84153244018555,
+          "shares": 40.816095,
+          "signal_date": "2026-12-18",
+          "ticker": "PTC"
+        },
+        {
+          "buy_commission": 8.018247631338687,
+          "buy_price": 208.1790344467163,
+          "contingency": {
+            "bar_sha256": "f998196a76cd6995c8a9a635f148d2a7222ab459dbde7b4eeaf0c0b129bc95df",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 211.25,
+              "dividend": 0.0,
+              "high": 213.30999755859375,
+              "low": 210.66000366210938,
+              "open": 212.44000244140625,
+              "split": 0.0,
+              "volume": 820758.0
+            },
+            "raw_close": 211.25,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "entry_date": "2026-12-21",
+          "execution": "simulated_week_close",
+          "exit_date": "2026-12-24",
+          "net_pnl": 98.06268910399808,
+          "sell_commission": 8.132461029103126,
+          "sell_price": 211.14437500000003,
+          "shares": 38.516115,
+          "signal_date": "2026-12-18",
+          "ticker": "TTWO"
         }
       ]
     },
     "lgbm_direction": {
-      "cash": 42309.63809200841,
+      "cash": 107370.59028819733,
       "equity": [
         {
           "date": "2026-10-09",
@@ -9754,6 +10988,12 @@
           "date": "2026-12-23",
           "decision_recorded": false,
           "nav": 107084.32430367856
+        },
+        {
+          "contingency_exit_count": 5,
+          "date": "2026-12-24",
+          "decision_recorded": false,
+          "nav": 107370.59028819733
         }
       ],
       "events": [
@@ -10888,6 +12128,174 @@
           "source_commit": "993ec29146e5649fab520e8a768a0316dc75abc3",
           "ticker": "CB",
           "type": "buy"
+        },
+        {
+          "contingency": {
+            "bar_sha256": "4167144f75432827b8463be3f4cef5171a9de3611faa97a2478d5fa2d0d043aa",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 362.9800109863281,
+              "dividend": 0.0,
+              "high": 363.576904296875,
+              "low": 360.0000915527344,
+              "open": 361.8599853515625,
+              "split": 0.0,
+              "volume": 381022.0
+            },
+            "raw_close": 362.9800109863281,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "date": "2026-12-24",
+          "execution": "simulated_week_close",
+          "fee": 13.003204007494332,
+          "price": 362.798520980835,
+          "shares": 35.841392,
+          "signal_date": "2026-12-18",
+          "ticker": "CB",
+          "type": "sell"
+        },
+        {
+          "contingency": {
+            "bar_sha256": "eed6357db2455897d3f1590bd985d0bf8229b7ecd447d15550b621c6a88f2f87",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 85.41000366210938,
+              "dividend": 0.0,
+              "high": 86.06999969482422,
+              "low": 85.22000122070312,
+              "open": 85.5999984741211,
+              "split": 0.0,
+              "volume": 582363.0
+            },
+            "raw_close": 85.41000366210938,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "date": "2026-12-24",
+          "execution": "simulated_week_close",
+          "fee": 12.889377762274446,
+          "price": 85.36729866027832,
+          "shares": 150.987298,
+          "signal_date": "2026-12-18",
+          "ticker": "IR",
+          "type": "sell"
+        },
+        {
+          "contingency": {
+            "bar_sha256": "17ef86b4b31a722b607c925f98b67b9be499f39566e166f2f888044efc7e6615",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 250.86000061035156,
+              "dividend": 0.0,
+              "high": 254.8699951171875,
+              "low": 244.42999267578125,
+              "open": 254.63999938964844,
+              "split": 0.0,
+              "volume": 4071516.0
+            },
+            "raw_close": 250.86000061035156,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "date": "2026-12-24",
+          "execution": "simulated_week_close",
+          "fee": 12.82784666178939,
+          "price": 250.7345706100464,
+          "shares": 51.161061,
+          "signal_date": "2026-12-18",
+          "ticker": "MRNA",
+          "type": "sell"
+        },
+        {
+          "contingency": {
+            "bar_sha256": "0fe63b342fbdbbc227ac3e76ed65df35a15feba71d6af76681c6131644f50e7f",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 65.58999633789062,
+              "dividend": 0.0,
+              "high": 65.75,
+              "low": 64.81999969482422,
+              "open": 65.2300033569336,
+              "split": 0.0,
+              "volume": 18329773.0
+            },
+            "raw_close": 65.58999633789062,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "date": "2026-12-24",
+          "execution": "simulated_week_close",
+          "fee": 13.517672152880461,
+          "price": 65.55720133972169,
+          "shares": 206.196602,
+          "signal_date": "2026-12-18",
+          "ticker": "NFLX",
+          "type": "sell"
+        },
+        {
+          "contingency": {
+            "bar_sha256": "085e1ede725b736da879fddb6234bd3ff8b2f1a39645ea59678ed281e61d8642",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 279.1700134277344,
+              "dividend": 0.0,
+              "high": 282.9100036621094,
+              "low": 275.01611328125,
+              "open": 276.760009765625,
+              "split": 0.0,
+              "volume": 237451.0
+            },
+            "raw_close": 279.1700134277344,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "date": "2026-12-24",
+          "execution": "simulated_week_close",
+          "fee": 12.887977690024746,
+          "price": 279.03042842102053,
+          "shares": 46.188431,
+          "signal_date": "2026-12-18",
+          "ticker": "TPL",
+          "type": "sell"
+        },
+        {
+          "date": "2026-12-24",
+          "reason": "scheduled_weekly_exit_not_observed",
+          "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+          "tickers": [
+            "CB",
+            "IR",
+            "MRNA",
+            "NFLX",
+            "TPL"
+          ],
+          "type": "weekly_exit_contingency"
         }
       ],
       "forward_executions": {
@@ -11073,45 +12481,9 @@
         }
       },
       "last_signal_session": "2026-12-18",
-      "nav": 107084.32430367856,
+      "nav": 107370.59028819733,
       "pending": [],
-      "positions": {
-        "CB": {
-          "entry_date": "2026-12-21",
-          "entry_fee": 12.68021103714966,
-          "entry_price": 353.7867903442383,
-          "shares": 35.841392,
-          "signal_date": "2026-12-18"
-        },
-        "IR": {
-          "entry_date": "2026-12-21",
-          "entry_fee": 12.680211099822706,
-          "entry_price": 83.98197244262695,
-          "shares": 150.987298,
-          "signal_date": "2026-12-18"
-        },
-        "MRNA": {
-          "entry_date": "2026-12-21",
-          "entry_fee": 12.680211085561577,
-          "entry_price": 247.84886860656738,
-          "shares": 51.161061,
-          "signal_date": "2026-12-18"
-        },
-        "NFLX": {
-          "entry_date": "2026-12-21",
-          "entry_fee": 12.680211110479801,
-          "entry_price": 61.49573265266418,
-          "shares": 206.196602,
-          "signal_date": "2026-12-18"
-        },
-        "TPL": {
-          "entry_date": "2026-12-21",
-          "entry_fee": 12.680210953812145,
-          "entry_price": 274.5321865081787,
-          "shares": 46.188431,
-          "signal_date": "2026-12-18"
-        }
-      },
+      "positions": {},
       "trades": [
         {
           "buy_commission": 9.490509257069236,
@@ -11712,11 +13084,181 @@
           "shares": 408.533261,
           "signal_date": "2026-11-20",
           "ticker": "VICI"
+        },
+        {
+          "buy_commission": 12.68021103714966,
+          "buy_price": 353.7867903442383,
+          "contingency": {
+            "bar_sha256": "4167144f75432827b8463be3f4cef5171a9de3611faa97a2478d5fa2d0d043aa",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 362.9800109863281,
+              "dividend": 0.0,
+              "high": 363.576904296875,
+              "low": 360.0000915527344,
+              "open": 361.8599853515625,
+              "split": 0.0,
+              "volume": 381022.0
+            },
+            "raw_close": 362.9800109863281,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "entry_date": "2026-12-21",
+          "execution": "simulated_week_close",
+          "exit_date": "2026-12-24",
+          "net_pnl": 297.30955530002973,
+          "sell_commission": 13.003204007494332,
+          "sell_price": 362.798520980835,
+          "shares": 35.841392,
+          "signal_date": "2026-12-18",
+          "ticker": "CB"
+        },
+        {
+          "buy_commission": 12.680211099822706,
+          "buy_price": 83.98197244262695,
+          "contingency": {
+            "bar_sha256": "eed6357db2455897d3f1590bd985d0bf8229b7ecd447d15550b621c6a88f2f87",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 85.41000366210938,
+              "dividend": 0.0,
+              "high": 86.06999969482422,
+              "low": 85.22000122070312,
+              "open": 85.5999984741211,
+              "split": 0.0,
+              "volume": 582363.0
+            },
+            "raw_close": 85.41000366210938,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "entry_date": "2026-12-21",
+          "execution": "simulated_week_close",
+          "exit_date": "2026-12-24",
+          "net_pnl": 183.59707358964317,
+          "sell_commission": 12.889377762274446,
+          "sell_price": 85.36729866027832,
+          "shares": 150.987298,
+          "signal_date": "2026-12-18",
+          "ticker": "IR"
+        },
+        {
+          "buy_commission": 12.680211085561577,
+          "buy_price": 247.84886860656738,
+          "contingency": {
+            "bar_sha256": "17ef86b4b31a722b607c925f98b67b9be499f39566e166f2f888044efc7e6615",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 250.86000061035156,
+              "dividend": 0.0,
+              "high": 254.8699951171875,
+              "low": 244.42999267578125,
+              "open": 254.63999938964844,
+              "split": 0.0,
+              "volume": 4071516.0
+            },
+            "raw_close": 250.86000061035156,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "entry_date": "2026-12-21",
+          "execution": "simulated_week_close",
+          "exit_date": "2026-12-24",
+          "net_pnl": 122.12751848046256,
+          "sell_commission": 12.82784666178939,
+          "sell_price": 250.7345706100464,
+          "shares": 51.161061,
+          "signal_date": "2026-12-18",
+          "ticker": "MRNA"
+        },
+        {
+          "buy_commission": 12.680211110479801,
+          "buy_price": 61.49573265266418,
+          "contingency": {
+            "bar_sha256": "0fe63b342fbdbbc227ac3e76ed65df35a15feba71d6af76681c6131644f50e7f",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 65.58999633789062,
+              "dividend": 0.0,
+              "high": 65.75,
+              "low": 64.81999969482422,
+              "open": 65.2300033569336,
+              "split": 0.0,
+              "volume": 18329773.0
+            },
+            "raw_close": 65.58999633789062,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "entry_date": "2026-12-21",
+          "execution": "simulated_week_close",
+          "exit_date": "2026-12-24",
+          "net_pnl": 811.2631591373001,
+          "sell_commission": 13.517672152880461,
+          "sell_price": 65.55720133972169,
+          "shares": 206.196602,
+          "signal_date": "2026-12-18",
+          "ticker": "NFLX"
+        },
+        {
+          "buy_commission": 12.680210953812145,
+          "buy_price": 274.5321865081787,
+          "contingency": {
+            "bar_sha256": "085e1ede725b736da879fddb6234bd3ff8b2f1a39645ea59678ed281e61d8642",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 279.1700134277344,
+              "dividend": 0.0,
+              "high": 282.9100036621094,
+              "low": 275.01611328125,
+              "open": 276.760009765625,
+              "split": 0.0,
+              "volume": 237451.0
+            },
+            "raw_close": 279.1700134277344,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "entry_date": "2026-12-21",
+          "execution": "simulated_week_close",
+          "exit_date": "2026-12-24",
+          "net_pnl": 182.19854756876424,
+          "sell_commission": 12.887977690024746,
+          "sell_price": 279.03042842102053,
+          "shares": 46.188431,
+          "signal_date": "2026-12-18",
+          "ticker": "TPL"
         }
       ]
     },
     "lgbm_ranker": {
-      "cash": 4083.8084585305487,
+      "cash": 81375.95602209211,
       "equity": [
         {
           "date": "2026-10-09",
@@ -12096,6 +13638,12 @@
           "date": "2026-12-23",
           "decision_recorded": false,
           "nav": 81490.21772199235
+        },
+        {
+          "contingency_exit_count": 10,
+          "date": "2026-12-24",
+          "decision_recorded": false,
+          "nav": 81375.95602209211
         }
       ],
       "events": [
@@ -14109,6 +15657,334 @@
           "source_commit": "993ec29146e5649fab520e8a768a0316dc75abc3",
           "ticker": "SMCI",
           "type": "buy"
+        },
+        {
+          "contingency": {
+            "bar_sha256": "7c5b342326ae3b3ea9f30d00dcfdc0f2125b87b472f7de58d988c70ed8e6e2a9",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 297.5199890136719,
+              "dividend": 0.0,
+              "high": 302.4800109863281,
+              "low": 294.510009765625,
+              "open": 300.55999755859375,
+              "split": 0.0,
+              "volume": 2464650.0
+            },
+            "raw_close": 297.5199890136719,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "date": "2026-12-24",
+          "execution": "simulated_week_close",
+          "fee": 7.1873820177901555,
+          "price": 297.37122901916507,
+          "shares": 24.169729,
+          "signal_date": "2026-12-18",
+          "ticker": "AMAT",
+          "type": "sell"
+        },
+        {
+          "contingency": {
+            "bar_sha256": "b80f2df23bccea9b22b442e05f10ea39ca9a4862eae5d80160e57e490fca2828",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 481.1000061035156,
+              "dividend": 0.0,
+              "high": 492.16949462890625,
+              "low": 478.0299987792969,
+              "open": 484.44000244140625,
+              "split": 0.0,
+              "volume": 9047594.0
+            },
+            "raw_close": 481.1000061035156,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "date": "2026-12-24",
+          "execution": "simulated_week_close",
+          "fee": 7.299911534699091,
+          "price": 480.8594561004639,
+          "shares": 15.180967,
+          "signal_date": "2026-12-18",
+          "ticker": "AMD",
+          "type": "sell"
+        },
+        {
+          "contingency": {
+            "bar_sha256": "ff352511e4134e2ce1d629cf1d06f2570ff8b49c2cad54e610bba432b6fa0e58",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 259.6400146484375,
+              "dividend": 0.0,
+              "high": 262.79998779296875,
+              "low": 258.0199890136719,
+              "open": 258.989990234375,
+              "split": 0.0,
+              "volume": 3394773.0
+            },
+            "raw_close": 259.6400146484375,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "date": "2026-12-24",
+          "execution": "simulated_week_close",
+          "fee": 7.771869958416049,
+          "price": 259.5101946411133,
+          "shares": 29.948226,
+          "signal_date": "2026-12-18",
+          "ticker": "CRWD",
+          "type": "sell"
+        },
+        {
+          "contingency": {
+            "bar_sha256": "674da49ab315f6b5b23a3f150dbaf1d0dc5f534f50b5109090d2139051b9a5fe",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 369.7099914550781,
+              "dividend": 0.0,
+              "high": 373.17999267578125,
+              "low": 358.0,
+              "open": 358.5899963378906,
+              "split": 0.0,
+              "volume": 2871165.0
+            },
+            "raw_close": 369.7099914550781,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "date": "2026-12-24",
+          "execution": "simulated_week_close",
+          "fee": 8.055530096295312,
+          "price": 369.5251364593506,
+          "shares": 21.799681,
+          "signal_date": "2026-12-18",
+          "ticker": "DELL",
+          "type": "sell"
+        },
+        {
+          "contingency": {
+            "bar_sha256": "5deb1993fb64835a043eeec0195c85979de5e76697724cd97146c912fc750b22",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 202.13999938964844,
+              "dividend": 0.0,
+              "high": 204.49530029296875,
+              "low": 199.88999938964844,
+              "open": 200.53500366210938,
+              "split": 0.0,
+              "volume": 2226714.0
+            },
+            "raw_close": 202.13999938964844,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "date": "2026-12-24",
+          "execution": "simulated_week_close",
+          "fee": 8.09954550963745,
+          "price": 202.03892938995364,
+          "shares": 40.089034,
+          "signal_date": "2026-12-18",
+          "ticker": "FTNT",
+          "type": "sell"
+        },
+        {
+          "contingency": {
+            "bar_sha256": "ec486734f94fd518e3120029e1841c049ea4a20d3f621cd25850806a503cdf5a",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 57.06999969482422,
+              "dividend": 0.0,
+              "high": 58.18000030517578,
+              "low": 56.529998779296875,
+              "open": 57.56999969482422,
+              "split": 0.0,
+              "volume": 39201122.0
+            },
+            "raw_close": 57.06999969482422,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "date": "2026-12-24",
+          "execution": "simulated_week_close",
+          "fee": 7.649200179809672,
+          "price": 57.04146469497681,
+          "shares": 134.098944,
+          "signal_date": "2026-12-18",
+          "ticker": "INTC",
+          "type": "sell"
+        },
+        {
+          "contingency": {
+            "bar_sha256": "cd156a7ffae3e26ee35378f99d3ebbe4d50c30469cb66a19b0515d9827fb1da3",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 760.1900024414062,
+              "dividend": 0.0,
+              "high": 783.1237182617188,
+              "low": 755.280029296875,
+              "open": 764.8350219726562,
+              "split": 0.0,
+              "volume": 15431417.0
+            },
+            "raw_close": 760.1900024414062,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "date": "2026-12-24",
+          "execution": "simulated_week_close",
+          "fee": 7.4487918687304155,
+          "price": 759.8099074401856,
+          "shares": 9.803494,
+          "signal_date": "2026-12-18",
+          "ticker": "MU",
+          "type": "sell"
+        },
+        {
+          "contingency": {
+            "bar_sha256": "3112bc7c1845d29739d1485d1f613d8e925e8566dbdbd109982c6ca817fac1b9",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 27.68000030517578,
+              "dividend": 0.0,
+              "high": 28.295000076293945,
+              "low": 27.260000228881836,
+              "open": 27.270000457763672,
+              "split": 0.0,
+              "volume": 14530583.0
+            },
+            "raw_close": 27.68000030517578,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "date": "2026-12-24",
+          "execution": "simulated_week_close",
+          "fee": 8.165581974587697,
+          "price": 27.666160305023194,
+          "shares": 295.146919,
+          "signal_date": "2026-12-18",
+          "ticker": "SMCI",
+          "type": "sell"
+        },
+        {
+          "contingency": {
+            "bar_sha256": "12dadb1860df53309ae2646d2ee86489dfdd08a4a1f6040c9154425764a33cd8",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 601.030029296875,
+              "dividend": 0.0,
+              "high": 611.3599853515625,
+              "low": 598.1400146484375,
+              "open": 600.9500122070312,
+              "split": 0.0,
+              "volume": 1496168.0
+            },
+            "raw_close": 601.030029296875,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "date": "2026-12-24",
+          "execution": "simulated_week_close",
+          "fee": 7.761294966221768,
+          "price": 600.7295142822265,
+          "shares": 12.919783,
+          "signal_date": "2026-12-18",
+          "ticker": "STX",
+          "type": "sell"
+        },
+        {
+          "contingency": {
+            "bar_sha256": "91ab7bec19c79062029d83219d524c7c4510509ffb7e9e29f3aa8c6abd18e06d",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 106.62999725341797,
+              "dividend": 0.0,
+              "high": 106.77999877929688,
+              "low": 105.53500366210938,
+              "open": 106.0,
+              "split": 0.0,
+              "volume": 444141.0
+            },
+            "raw_close": 106.62999725341797,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "date": "2026-12-24",
+          "execution": "simulated_week_close",
+          "fee": 7.930408974454584,
+          "price": 106.57668225479127,
+          "shares": 74.410357,
+          "signal_date": "2026-12-18",
+          "ticker": "ZBH",
+          "type": "sell"
+        },
+        {
+          "date": "2026-12-24",
+          "reason": "scheduled_weekly_exit_not_observed",
+          "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+          "tickers": [
+            "AMAT",
+            "AMD",
+            "CRWD",
+            "DELL",
+            "FTNT",
+            "INTC",
+            "MU",
+            "SMCI",
+            "STX",
+            "ZBH"
+          ],
+          "type": "weekly_exit_contingency"
         }
       ],
       "forward_executions": {
@@ -14766,85 +16642,14 @@
         }
       },
       "last_signal_session": "2026-12-18",
-      "nav": 81490.21772199235,
+      "nav": 81375.95602209211,
       "outage_control": {
         "first_trading_session": "2026-11-18",
         "held_exits_require_future_observed_quote": true,
         "historical_fills_created": 0
       },
       "pending": [],
-      "positions": {
-        "AMAT": {
-          "entry_date": "2026-12-21",
-          "entry_fee": 7.751480139077317,
-          "entry_price": 320.7102627868652,
-          "shares": 24.169729,
-          "signal_date": "2026-12-18"
-        },
-        "AMD": {
-          "entry_date": "2026-12-21",
-          "entry_fee": 7.751480404407823,
-          "entry_price": 510.60518110656733,
-          "shares": 15.180967,
-          "signal_date": "2026-12-18"
-        },
-        "CRWD": {
-          "entry_date": "2026-12-21",
-          "entry_fee": 7.751480234994819,
-          "entry_price": 258.82936221313474,
-          "shares": 29.948226,
-          "signal_date": "2026-12-18"
-        },
-        "DELL": {
-          "entry_date": "2026-12-21",
-          "entry_fee": 7.751480297592479,
-          "entry_price": 355.5776938934326,
-          "shares": 21.799681,
-          "signal_date": "2026-12-18"
-        },
-        "FTNT": {
-          "entry_date": "2026-12-21",
-          "entry_fee": 7.751480293869672,
-          "entry_price": 193.35662450408935,
-          "shares": 40.089034,
-          "signal_date": "2026-12-18"
-        },
-        "INTC": {
-          "entry_date": "2026-12-21",
-          "entry_fee": 7.751480398172436,
-          "entry_price": 57.804186721801756,
-          "shares": 134.098944,
-          "signal_date": "2026-12-18"
-        },
-        "MU": {
-          "entry_date": "2026-12-21",
-          "entry_fee": 7.751479852664958,
-          "entry_price": 790.6854283447266,
-          "shares": 9.803494,
-          "signal_date": "2026-12-18"
-        },
-        "SMCI": {
-          "entry_date": "2026-12-21",
-          "entry_fee": 7.751480427061876,
-          "entry_price": 26.263125,
-          "shares": 295.146919,
-          "signal_date": "2026-12-18"
-        },
-        "STX": {
-          "entry_date": "2026-12-21",
-          "entry_fee": 7.751479853838335,
-          "entry_price": 599.9698179016113,
-          "shares": 12.919783,
-          "signal_date": "2026-12-18"
-        },
-        "ZBH": {
-          "entry_date": "2026-12-21",
-          "entry_fee": 7.751480378501758,
-          "entry_price": 104.17206274795532,
-          "shares": 74.410357,
-          "signal_date": "2026-12-18"
-        }
-      },
+      "positions": {},
       "trades": [
         {
           "buy_commission": 9.490509473258017,
@@ -15686,11 +17491,351 @@
           "shares": 94.679974,
           "signal_date": "2026-12-11",
           "ticker": "NOW"
+        },
+        {
+          "buy_commission": 7.751480139077317,
+          "buy_price": 320.7102627868652,
+          "contingency": {
+            "bar_sha256": "7c5b342326ae3b3ea9f30d00dcfdc0f2125b87b472f7de58d988c70ed8e6e2a9",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 297.5199890136719,
+              "dividend": 0.0,
+              "high": 302.4800109863281,
+              "low": 294.510009765625,
+              "open": 300.55999755859375,
+              "split": 0.0,
+              "volume": 2464650.0
+            },
+            "raw_close": 297.5199890136719,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "entry_date": "2026-12-21",
+          "execution": "simulated_week_close",
+          "exit_date": "2026-12-24",
+          "net_pnl": -579.0369834440282,
+          "sell_commission": 7.1873820177901555,
+          "sell_price": 297.37122901916507,
+          "shares": 24.169729,
+          "signal_date": "2026-12-18",
+          "ticker": "AMAT"
+        },
+        {
+          "buy_commission": 7.751480404407823,
+          "buy_price": 510.60518110656733,
+          "contingency": {
+            "bar_sha256": "b80f2df23bccea9b22b442e05f10ea39ca9a4862eae5d80160e57e490fca2828",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 481.1000061035156,
+              "dividend": 0.0,
+              "high": 492.16949462890625,
+              "low": 478.0299987792969,
+              "open": 484.44000244140625,
+              "split": 0.0,
+              "volume": 9047594.0
+            },
+            "raw_close": 481.1000061035156,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "entry_date": "2026-12-21",
+          "execution": "simulated_week_close",
+          "exit_date": "2026-12-24",
+          "net_pnl": -466.62026164783873,
+          "sell_commission": 7.299911534699091,
+          "sell_price": 480.8594561004639,
+          "shares": 15.180967,
+          "signal_date": "2026-12-18",
+          "ticker": "AMD"
+        },
+        {
+          "buy_commission": 7.751480234994819,
+          "buy_price": 258.82936221313474,
+          "contingency": {
+            "bar_sha256": "ff352511e4134e2ce1d629cf1d06f2570ff8b49c2cad54e610bba432b6fa0e58",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 259.6400146484375,
+              "dividend": 0.0,
+              "high": 262.79998779296875,
+              "low": 258.0199890136719,
+              "open": 258.989990234375,
+              "split": 0.0,
+              "volume": 3394773.0
+            },
+            "raw_close": 259.6400146484375,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "entry_date": "2026-12-21",
+          "execution": "simulated_week_close",
+          "exit_date": "2026-12-24",
+          "net_pnl": 4.8663732278204,
+          "sell_commission": 7.771869958416049,
+          "sell_price": 259.5101946411133,
+          "shares": 29.948226,
+          "signal_date": "2026-12-18",
+          "ticker": "CRWD"
+        },
+        {
+          "buy_commission": 7.751480297592479,
+          "buy_price": 355.5776938934326,
+          "contingency": {
+            "bar_sha256": "674da49ab315f6b5b23a3f150dbaf1d0dc5f534f50b5109090d2139051b9a5fe",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 369.7099914550781,
+              "dividend": 0.0,
+              "high": 373.17999267578125,
+              "low": 358.0,
+              "open": 358.5899963378906,
+              "split": 0.0,
+              "volume": 2871165.0
+            },
+            "raw_close": 369.7099914550781,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "entry_date": "2026-12-21",
+          "execution": "simulated_week_close",
+          "exit_date": "2026-12-24",
+          "net_pnl": 288.2427883089463,
+          "sell_commission": 8.055530096295312,
+          "sell_price": 369.5251364593506,
+          "shares": 21.799681,
+          "signal_date": "2026-12-18",
+          "ticker": "DELL"
+        },
+        {
+          "buy_commission": 7.751480293869672,
+          "buy_price": 193.35662450408935,
+          "contingency": {
+            "bar_sha256": "5deb1993fb64835a043eeec0195c85979de5e76697724cd97146c912fc750b22",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 202.13999938964844,
+              "dividend": 0.0,
+              "high": 204.49530029296875,
+              "low": 199.88999938964844,
+              "open": 200.53500366210938,
+              "split": 0.0,
+              "volume": 2226714.0
+            },
+            "raw_close": 202.13999938964844,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "entry_date": "2026-12-21",
+          "execution": "simulated_week_close",
+          "exit_date": "2026-12-24",
+          "net_pnl": 332.2141899642718,
+          "sell_commission": 8.09954550963745,
+          "sell_price": 202.03892938995364,
+          "shares": 40.089034,
+          "signal_date": "2026-12-18",
+          "ticker": "FTNT"
+        },
+        {
+          "buy_commission": 7.751480398172436,
+          "buy_price": 57.804186721801756,
+          "contingency": {
+            "bar_sha256": "ec486734f94fd518e3120029e1841c049ea4a20d3f621cd25850806a503cdf5a",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 57.06999969482422,
+              "dividend": 0.0,
+              "high": 58.18000030517578,
+              "low": 56.529998779296875,
+              "open": 57.56999969482422,
+              "split": 0.0,
+              "volume": 39201122.0
+            },
+            "raw_close": 57.06999969482422,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "entry_date": "2026-12-21",
+          "execution": "simulated_week_close",
+          "exit_date": "2026-12-24",
+          "net_pnl": -117.68089894074667,
+          "sell_commission": 7.649200179809672,
+          "sell_price": 57.04146469497681,
+          "shares": 134.098944,
+          "signal_date": "2026-12-18",
+          "ticker": "INTC"
+        },
+        {
+          "buy_commission": 7.751479852664958,
+          "buy_price": 790.6854283447266,
+          "contingency": {
+            "bar_sha256": "cd156a7ffae3e26ee35378f99d3ebbe4d50c30469cb66a19b0515d9827fb1da3",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 760.1900024414062,
+              "dividend": 0.0,
+              "high": 783.1237182617188,
+              "low": 755.280029296875,
+              "open": 764.8350219726562,
+              "split": 0.0,
+              "volume": 15431417.0
+            },
+            "raw_close": 760.1900024414062,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "entry_date": "2026-12-21",
+          "execution": "simulated_week_close",
+          "exit_date": "2026-12-24",
+          "net_pnl": -317.888255655937,
+          "sell_commission": 7.4487918687304155,
+          "sell_price": 759.8099074401856,
+          "shares": 9.803494,
+          "signal_date": "2026-12-18",
+          "ticker": "MU"
+        },
+        {
+          "buy_commission": 7.751480427061876,
+          "buy_price": 26.263125,
+          "contingency": {
+            "bar_sha256": "3112bc7c1845d29739d1485d1f613d8e925e8566dbdbd109982c6ca817fac1b9",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 27.68000030517578,
+              "dividend": 0.0,
+              "high": 28.295000076293945,
+              "low": 27.260000228881836,
+              "open": 27.270000457763672,
+              "split": 0.0,
+              "volume": 14530583.0
+            },
+            "raw_close": 27.68000030517578,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "entry_date": "2026-12-21",
+          "execution": "simulated_week_close",
+          "exit_date": "2026-12-24",
+          "net_pnl": 398.1844851241725,
+          "sell_commission": 8.165581974587697,
+          "sell_price": 27.666160305023194,
+          "shares": 295.146919,
+          "signal_date": "2026-12-18",
+          "ticker": "SMCI"
+        },
+        {
+          "buy_commission": 7.751479853838335,
+          "buy_price": 599.9698179016113,
+          "contingency": {
+            "bar_sha256": "12dadb1860df53309ae2646d2ee86489dfdd08a4a1f6040c9154425764a33cd8",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 601.030029296875,
+              "dividend": 0.0,
+              "high": 611.3599853515625,
+              "low": 598.1400146484375,
+              "open": 600.9500122070312,
+              "split": 0.0,
+              "volume": 1496168.0
+            },
+            "raw_close": 601.030029296875,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "entry_date": "2026-12-21",
+          "execution": "simulated_week_close",
+          "exit_date": "2026-12-24",
+          "net_pnl": -5.697662436626759,
+          "sell_commission": 7.761294966221768,
+          "sell_price": 600.7295142822265,
+          "shares": 12.919783,
+          "signal_date": "2026-12-18",
+          "ticker": "STX"
+        },
+        {
+          "buy_commission": 7.751480378501758,
+          "buy_price": 104.17206274795532,
+          "contingency": {
+            "bar_sha256": "91ab7bec19c79062029d83219d524c7c4510509ffb7e9e29f3aa8c6abd18e06d",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 106.62999725341797,
+              "dividend": 0.0,
+              "high": 106.77999877929688,
+              "low": 105.53500366210938,
+              "open": 106.0,
+              "split": 0.0,
+              "volume": 444141.0
+            },
+            "raw_close": 106.62999725341797,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "entry_date": "2026-12-21",
+          "execution": "simulated_week_close",
+          "exit_date": "2026-12-24",
+          "net_pnl": 163.2467065998697,
+          "sell_commission": 7.930408974454584,
+          "sell_price": 106.57668225479127,
+          "shares": 74.410357,
+          "signal_date": "2026-12-18",
+          "ticker": "ZBH"
         }
       ]
     },
     "lgbm_return": {
-      "cash": 71202.2740941651,
+      "cash": 81005.09603222675,
       "equity": [
         {
           "date": "2026-10-09",
@@ -15994,6 +18139,12 @@
           "date": "2026-12-23",
           "decision_recorded": false,
           "nav": 81069.12801271357
+        },
+        {
+          "contingency_exit_count": 1,
+          "date": "2026-12-24",
+          "decision_recorded": false,
+          "nav": 81005.09603222675
         }
       ],
       "events": [
@@ -16748,6 +18899,46 @@
           "source_commit": "993ec29146e5649fab520e8a768a0316dc75abc3",
           "ticker": "MRNA",
           "type": "buy"
+        },
+        {
+          "contingency": {
+            "bar_sha256": "17ef86b4b31a722b607c925f98b67b9be499f39566e166f2f888044efc7e6615",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 250.86000061035156,
+              "dividend": 0.0,
+              "high": 254.8699951171875,
+              "low": 244.42999267578125,
+              "open": 254.63999938964844,
+              "split": 0.0,
+              "volume": 4071516.0
+            },
+            "raw_close": 250.86000061035156,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "date": "2026-12-24",
+          "execution": "simulated_week_close",
+          "fee": 9.81263457263429,
+          "price": 250.7345706100464,
+          "shares": 39.135547,
+          "signal_date": "2026-12-18",
+          "ticker": "MRNA",
+          "type": "sell"
+        },
+        {
+          "date": "2026-12-24",
+          "reason": "scheduled_weekly_exit_not_observed",
+          "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+          "tickers": [
+            "MRNA"
+          ],
+          "type": "weekly_exit_contingency"
         }
       ],
       "forward_executions": {
@@ -16929,17 +19120,9 @@
         }
       },
       "last_signal_session": "2026-12-18",
-      "nav": 81069.12801271357,
+      "nav": 81005.09603222675,
       "pending": [],
-      "positions": {
-        "MRNA": {
-          "entry_date": "2026-12-21",
-          "entry_fee": 9.699701046249144,
-          "entry_price": 247.84886860656738,
-          "shares": 39.135547,
-          "signal_date": "2026-12-18"
-        }
-      },
+      "positions": {},
       "trades": [
         {
           "buy_commission": 9.490509243376936,
@@ -17324,11 +19507,45 @@
           "shares": 26.22991,
           "signal_date": "2026-11-20",
           "ticker": "WDC"
+        },
+        {
+          "buy_commission": 9.699701046249144,
+          "buy_price": 247.84886860656738,
+          "contingency": {
+            "bar_sha256": "17ef86b4b31a722b607c925f98b67b9be499f39566e166f2f888044efc7e6615",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 250.86000061035156,
+              "dividend": 0.0,
+              "high": 254.8699951171875,
+              "low": 244.42999267578125,
+              "open": 254.63999938964844,
+              "split": 0.0,
+              "volume": 4071516.0
+            },
+            "raw_close": 250.86000061035156,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "entry_date": "2026-12-21",
+          "execution": "simulated_week_close",
+          "exit_date": "2026-12-24",
+          "net_pnl": 93.42119076626298,
+          "sell_commission": 9.81263457263429,
+          "sell_price": 250.7345706100464,
+          "shares": 39.135547,
+          "signal_date": "2026-12-18",
+          "ticker": "MRNA"
         }
       ]
     },
     "lstm_return": {
-      "cash": 4733.797060666113,
+      "cash": 96051.31655634975,
       "equity": [
         {
           "date": "2026-10-09",
@@ -17651,6 +19868,12 @@
           "date": "2026-12-23",
           "decision_recorded": false,
           "nav": 95831.415930889
+        },
+        {
+          "contingency_exit_count": 10,
+          "date": "2026-12-24",
+          "decision_recorded": false,
+          "nav": 96051.31655634975
         }
       ],
       "events": [
@@ -19621,6 +21844,334 @@
           "source_commit": "993ec29146e5649fab520e8a768a0316dc75abc3",
           "ticker": "BA",
           "type": "buy"
+        },
+        {
+          "contingency": {
+            "bar_sha256": "1febab57f6b1d0ab234970e74b8ffaaaed95889c18291b46b35c614d51675f06",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 82.70999908447266,
+              "dividend": 0.0,
+              "high": 83.41500091552734,
+              "low": 81.0199966430664,
+              "open": 81.33999633789062,
+              "split": 0.0,
+              "volume": 821845.0
+            },
+            "raw_close": 82.70999908447266,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "date": "2026-12-24",
+          "execution": "simulated_week_close",
+          "fee": 8.994734456339662,
+          "price": 82.66864408493042,
+          "shares": 108.804669,
+          "signal_date": "2026-12-18",
+          "ticker": "ALB",
+          "type": "sell"
+        },
+        {
+          "contingency": {
+            "bar_sha256": "23fb2cc94af29a720959931eed70c177c2b3cf5eb2104390242948d90e2963c1",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 162.22000122070312,
+              "dividend": 0.0,
+              "high": 162.25,
+              "low": 160.9237060546875,
+              "open": 162.0,
+              "split": 0.0,
+              "volume": 2725332.0
+            },
+            "raw_close": 162.22000122070312,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "date": "2026-12-24",
+          "execution": "simulated_week_close",
+          "fee": 9.21132832488327,
+          "price": 162.13889122009277,
+          "shares": 56.811344,
+          "signal_date": "2026-12-18",
+          "ticker": "BA",
+          "type": "sell"
+        },
+        {
+          "contingency": {
+            "bar_sha256": "9f8c34da0d4243c11d4103dfa1103ff97e13f2a945d2946c17c3bc40ab91fe68",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 87.80999755859375,
+              "dividend": 0.0,
+              "high": 88.16000366210938,
+              "low": 87.36000061035156,
+              "open": 87.75,
+              "split": 0.0,
+              "volume": 444636.0
+            },
+            "raw_close": 87.80999755859375,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "date": "2026-12-24",
+          "execution": "simulated_week_close",
+          "fee": 9.039039702537657,
+          "price": 87.76609255981445,
+          "shares": 102.990112,
+          "signal_date": "2026-12-18",
+          "ticker": "BG",
+          "type": "sell"
+        },
+        {
+          "contingency": {
+            "bar_sha256": "3da17d20c8d92ae58c9e972e7767f08b8e3701367df9292a2d0371c33261bc2b",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 101.72000122070312,
+              "dividend": 0.0,
+              "high": 102.95999908447266,
+              "low": 99.05999755859375,
+              "open": 101.20500183105469,
+              "split": 0.0,
+              "volume": 5819683.0
+            },
+            "raw_close": 101.72000122070312,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "date": "2026-12-24",
+          "execution": "simulated_week_close",
+          "fee": 9.746344367312041,
+          "price": 101.66914122009278,
+          "shares": 95.863349,
+          "signal_date": "2026-12-18",
+          "ticker": "COIN",
+          "type": "sell"
+        },
+        {
+          "contingency": {
+            "bar_sha256": "a7e50440ddebe240f0da9eacc183342a677b1e4ba7d789100a35207102c4c6f5",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 51.18000030517578,
+              "dividend": 0.0,
+              "high": 51.9900016784668,
+              "low": 51.084999084472656,
+              "open": 51.77000045776367,
+              "split": 0.0,
+              "volume": 3137341.0
+            },
+            "raw_close": 51.18000030517578,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "date": "2026-12-24",
+          "execution": "simulated_week_close",
+          "fee": 9.066594586933274,
+          "price": 51.1544103050232,
+          "shares": 177.239744,
+          "signal_date": "2026-12-18",
+          "ticker": "FCX",
+          "type": "sell"
+        },
+        {
+          "contingency": {
+            "bar_sha256": "17ef86b4b31a722b607c925f98b67b9be499f39566e166f2f888044efc7e6615",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 250.86000061035156,
+              "dividend": 0.0,
+              "high": 254.8699951171875,
+              "low": 244.42999267578125,
+              "open": 254.63999938964844,
+              "split": 0.0,
+              "volume": 4071516.0
+            },
+            "raw_close": 250.86000061035156,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "date": "2026-12-24",
+          "execution": "simulated_week_close",
+          "fee": 9.08984277814042,
+          "price": 250.7345706100464,
+          "shares": 36.25285,
+          "signal_date": "2026-12-18",
+          "ticker": "MRNA",
+          "type": "sell"
+        },
+        {
+          "contingency": {
+            "bar_sha256": "b168ca25f17c160b117e4aece45850233b54f84face1a05d332f91b3bc6199d2",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 141.8300018310547,
+              "dividend": 0.0,
+              "high": 143.5684051513672,
+              "low": 139.88499450683594,
+              "open": 140.02999877929688,
+              "split": 0.0,
+              "volume": 115038005.0
+            },
+            "raw_close": 141.8300018310547,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "date": "2026-12-24",
+          "execution": "simulated_week_close",
+          "fee": 8.817710910289783,
+          "price": 141.75908683013915,
+          "shares": 62.202086,
+          "signal_date": "2026-12-18",
+          "ticker": "NVDA",
+          "type": "sell"
+        },
+        {
+          "contingency": {
+            "bar_sha256": "3112bc7c1845d29739d1485d1f613d8e925e8566dbdbd109982c6ca817fac1b9",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 27.68000030517578,
+              "dividend": 0.0,
+              "high": 28.295000076293945,
+              "low": 27.260000228881836,
+              "open": 27.270000457763672,
+              "split": 0.0,
+              "volume": 14530583.0
+            },
+            "raw_close": 27.68000030517578,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "date": "2026-12-24",
+          "execution": "simulated_week_close",
+          "fee": 9.465238974866832,
+          "price": 27.666160305023194,
+          "shares": 342.123333,
+          "signal_date": "2026-12-18",
+          "ticker": "SMCI",
+          "type": "sell"
+        },
+        {
+          "contingency": {
+            "bar_sha256": "12dadb1860df53309ae2646d2ee86489dfdd08a4a1f6040c9154425764a33cd8",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 601.030029296875,
+              "dividend": 0.0,
+              "high": 611.3599853515625,
+              "low": 598.1400146484375,
+              "open": 600.9500122070312,
+              "split": 0.0,
+              "volume": 1496168.0
+            },
+            "raw_close": 601.030029296875,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "date": "2026-12-24",
+          "execution": "simulated_week_close",
+          "fee": 8.996605102916025,
+          "price": 600.7295142822265,
+          "shares": 14.976133,
+          "signal_date": "2026-12-18",
+          "ticker": "STX",
+          "type": "sell"
+        },
+        {
+          "contingency": {
+            "bar_sha256": "741fb3d50a85c05b4685b49b7512f1424fe8a9ce9acdc9223b29beb281aef6cc",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 359.7699890136719,
+              "dividend": 0.0,
+              "high": 365.07000732421875,
+              "low": 357.885009765625,
+              "open": 360.0,
+              "split": 0.0,
+              "volume": 2776047.0
+            },
+            "raw_close": 359.7699890136719,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "date": "2026-12-24",
+          "execution": "simulated_week_close",
+          "fee": 8.981489219888765,
+          "price": 359.59010401916504,
+          "shares": 24.97702,
+          "signal_date": "2026-12-18",
+          "ticker": "WDC",
+          "type": "sell"
+        },
+        {
+          "date": "2026-12-24",
+          "reason": "scheduled_weekly_exit_not_observed",
+          "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+          "tickers": [
+            "ALB",
+            "BA",
+            "BG",
+            "COIN",
+            "FCX",
+            "MRNA",
+            "NVDA",
+            "SMCI",
+            "STX",
+            "WDC"
+          ],
+          "type": "weekly_exit_contingency"
         }
       ],
       "forward_executions": {
@@ -20123,80 +22674,9 @@
         }
       },
       "last_signal_session": "2026-12-18",
-      "nav": 95831.415930889,
+      "nav": 96051.31655634975,
       "pending": [],
-      "positions": {
-        "ALB": {
-          "entry_date": "2026-12-21",
-          "entry_fee": 8.985227847613087,
-          "entry_price": 82.5812709159851,
-          "shares": 108.804669,
-          "signal_date": "2026-12-18"
-        },
-        "BA": {
-          "entry_date": "2026-12-21",
-          "entry_fee": 8.985227732226448,
-          "entry_price": 158.1590418319702,
-          "shares": 56.811344,
-          "signal_date": "2026-12-18"
-        },
-        "BG": {
-          "entry_date": "2026-12-21",
-          "entry_fee": 8.98522782082517,
-          "entry_price": 87.24359694671631,
-          "shares": 102.990112,
-          "signal_date": "2026-12-18"
-        },
-        "COIN": {
-          "entry_date": "2026-12-21",
-          "entry_fee": 8.985227840587052,
-          "entry_price": 93.72954246139525,
-          "shares": 95.863349,
-          "signal_date": "2026-12-18"
-        },
-        "FCX": {
-          "entry_date": "2026-12-21",
-          "entry_fee": 8.985227872696308,
-          "entry_price": 50.695333168029784,
-          "shares": 177.239744,
-          "signal_date": "2026-12-18"
-        },
-        "MRNA": {
-          "entry_date": "2026-12-21",
-          "entry_fee": 8.985227856263597,
-          "entry_price": 247.84886860656738,
-          "shares": 36.25285,
-          "signal_date": "2026-12-18"
-        },
-        "NVDA": {
-          "entry_date": "2026-12-21",
-          "entry_fee": 8.985227849141324,
-          "entry_price": 144.4521948852539,
-          "shares": 62.202086,
-          "signal_date": "2026-12-18"
-        },
-        "SMCI": {
-          "entry_date": "2026-12-21",
-          "entry_fee": 8.985227859995625,
-          "entry_price": 26.263125,
-          "shares": 342.123333,
-          "signal_date": "2026-12-18"
-        },
-        "STX": {
-          "entry_date": "2026-12-21",
-          "entry_fee": 8.985227788880312,
-          "entry_price": 599.9698179016113,
-          "shares": 14.976133,
-          "signal_date": "2026-12-18"
-        },
-        "WDC": {
-          "entry_date": "2026-12-21",
-          "entry_fee": 8.985227618846057,
-          "entry_price": 359.73977755737303,
-          "shares": 24.97702,
-          "signal_date": "2026-12-18"
-        }
-      },
+      "positions": {},
       "trades": [
         {
           "buy_commission": 9.490509443008868,
@@ -21145,11 +23625,351 @@
           "shares": 33.283944,
           "signal_date": "2026-12-11",
           "ticker": "TPL"
+        },
+        {
+          "buy_commission": 8.985227847613087,
+          "buy_price": 82.5812709159851,
+          "contingency": {
+            "bar_sha256": "1febab57f6b1d0ab234970e74b8ffaaaed95889c18291b46b35c614d51675f06",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 82.70999908447266,
+              "dividend": 0.0,
+              "high": 83.41500091552734,
+              "low": 81.0199966430664,
+              "open": 81.33999633789062,
+              "split": 0.0,
+              "volume": 821845.0
+            },
+            "raw_close": 82.70999908447266,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "entry_date": "2026-12-21",
+          "execution": "simulated_week_close",
+          "exit_date": "2026-12-24",
+          "net_pnl": -8.473353577376939,
+          "sell_commission": 8.994734456339662,
+          "sell_price": 82.66864408493042,
+          "shares": 108.804669,
+          "signal_date": "2026-12-18",
+          "ticker": "ALB"
+        },
+        {
+          "buy_commission": 8.985227732226448,
+          "buy_price": 158.1590418319702,
+          "contingency": {
+            "bar_sha256": "23fb2cc94af29a720959931eed70c177c2b3cf5eb2104390242948d90e2963c1",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 162.22000122070312,
+              "dividend": 0.0,
+              "high": 162.25,
+              "low": 160.9237060546875,
+              "open": 162.0,
+              "split": 0.0,
+              "volume": 2725332.0
+            },
+            "raw_close": 162.22000122070312,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "entry_date": "2026-12-21",
+          "execution": "simulated_week_close",
+          "exit_date": "2026-12-24",
+          "net_pnl": 207.90403659971128,
+          "sell_commission": 9.21132832488327,
+          "sell_price": 162.13889122009277,
+          "shares": 56.811344,
+          "signal_date": "2026-12-18",
+          "ticker": "BA"
+        },
+        {
+          "buy_commission": 8.98522782082517,
+          "buy_price": 87.24359694671631,
+          "contingency": {
+            "bar_sha256": "9f8c34da0d4243c11d4103dfa1103ff97e13f2a945d2946c17c3bc40ab91fe68",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 87.80999755859375,
+              "dividend": 0.0,
+              "high": 88.16000366210938,
+              "low": 87.36000061035156,
+              "open": 87.75,
+              "split": 0.0,
+              "volume": 444636.0
+            },
+            "raw_close": 87.80999755859375,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "entry_date": "2026-12-21",
+          "execution": "simulated_week_close",
+          "exit_date": "2026-12-24",
+          "net_pnl": 35.78761418912319,
+          "sell_commission": 9.039039702537657,
+          "sell_price": 87.76609255981445,
+          "shares": 102.990112,
+          "signal_date": "2026-12-18",
+          "ticker": "BG"
+        },
+        {
+          "buy_commission": 8.985227840587052,
+          "buy_price": 93.72954246139525,
+          "contingency": {
+            "bar_sha256": "3da17d20c8d92ae58c9e972e7767f08b8e3701367df9292a2d0371c33261bc2b",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 101.72000122070312,
+              "dividend": 0.0,
+              "high": 102.95999908447266,
+              "low": 99.05999755859375,
+              "open": 101.20500183105469,
+              "split": 0.0,
+              "volume": 5819683.0
+            },
+            "raw_close": 101.72000122070312,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "entry_date": "2026-12-21",
+          "execution": "simulated_week_close",
+          "exit_date": "2026-12-24",
+          "net_pnl": 742.3849545170887,
+          "sell_commission": 9.746344367312041,
+          "sell_price": 101.66914122009278,
+          "shares": 95.863349,
+          "signal_date": "2026-12-18",
+          "ticker": "COIN"
+        },
+        {
+          "buy_commission": 8.985227872696308,
+          "buy_price": 50.695333168029784,
+          "contingency": {
+            "bar_sha256": "a7e50440ddebe240f0da9eacc183342a677b1e4ba7d789100a35207102c4c6f5",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 51.18000030517578,
+              "dividend": 0.0,
+              "high": 51.9900016784668,
+              "low": 51.084999084472656,
+              "open": 51.77000045776367,
+              "split": 0.0,
+              "volume": 3137341.0
+            },
+            "raw_close": 51.18000030517578,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "entry_date": "2026-12-21",
+          "execution": "simulated_week_close",
+          "exit_date": "2026-12-24",
+          "net_pnl": 63.31489177733547,
+          "sell_commission": 9.066594586933274,
+          "sell_price": 51.1544103050232,
+          "shares": 177.239744,
+          "signal_date": "2026-12-18",
+          "ticker": "FCX"
+        },
+        {
+          "buy_commission": 8.985227856263597,
+          "buy_price": 247.84886860656738,
+          "contingency": {
+            "bar_sha256": "17ef86b4b31a722b607c925f98b67b9be499f39566e166f2f888044efc7e6615",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 250.86000061035156,
+              "dividend": 0.0,
+              "high": 254.8699951171875,
+              "low": 244.42999267578125,
+              "open": 254.63999938964844,
+              "split": 0.0,
+              "volume": 4071516.0
+            },
+            "raw_close": 250.86000061035156,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "entry_date": "2026-12-21",
+          "execution": "simulated_week_close",
+          "exit_date": "2026-12-24",
+          "net_pnl": 86.53985124241932,
+          "sell_commission": 9.08984277814042,
+          "sell_price": 250.7345706100464,
+          "shares": 36.25285,
+          "signal_date": "2026-12-18",
+          "ticker": "MRNA"
+        },
+        {
+          "buy_commission": 8.985227849141324,
+          "buy_price": 144.4521948852539,
+          "contingency": {
+            "bar_sha256": "b168ca25f17c160b117e4aece45850233b54f84face1a05d332f91b3bc6199d2",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 141.8300018310547,
+              "dividend": 0.0,
+              "high": 143.5684051513672,
+              "low": 139.88499450683594,
+              "open": 140.02999877929688,
+              "split": 0.0,
+              "volume": 115038005.0
+            },
+            "raw_close": 141.8300018310547,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "entry_date": "2026-12-21",
+          "execution": "simulated_week_close",
+          "exit_date": "2026-12-24",
+          "net_pnl": -185.31987761097082,
+          "sell_commission": 8.817710910289783,
+          "sell_price": 141.75908683013915,
+          "shares": 62.202086,
+          "signal_date": "2026-12-18",
+          "ticker": "NVDA"
+        },
+        {
+          "buy_commission": 8.985227859995625,
+          "buy_price": 26.263125,
+          "contingency": {
+            "bar_sha256": "3112bc7c1845d29739d1485d1f613d8e925e8566dbdbd109982c6ca817fac1b9",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 27.68000030517578,
+              "dividend": 0.0,
+              "high": 28.295000076293945,
+              "low": 27.260000228881836,
+              "open": 27.270000457763672,
+              "split": 0.0,
+              "volume": 14530583.0
+            },
+            "raw_close": 27.68000030517578,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "entry_date": "2026-12-21",
+          "execution": "simulated_week_close",
+          "exit_date": "2026-12-24",
+          "net_pnl": 461.56064803634575,
+          "sell_commission": 9.465238974866832,
+          "sell_price": 27.666160305023194,
+          "shares": 342.123333,
+          "signal_date": "2026-12-18",
+          "ticker": "SMCI"
+        },
+        {
+          "buy_commission": 8.985227788880312,
+          "buy_price": 599.9698179016113,
+          "contingency": {
+            "bar_sha256": "12dadb1860df53309ae2646d2ee86489dfdd08a4a1f6040c9154425764a33cd8",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 601.030029296875,
+              "dividend": 0.0,
+              "high": 611.3599853515625,
+              "low": 598.1400146484375,
+              "open": 600.9500122070312,
+              "split": 0.0,
+              "volume": 1496168.0
+            },
+            "raw_close": 601.030029296875,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "entry_date": "2026-12-21",
+          "execution": "simulated_week_close",
+          "exit_date": "2026-12-24",
+          "net_pnl": -6.60451885608558,
+          "sell_commission": 8.996605102916025,
+          "sell_price": 600.7295142822265,
+          "shares": 14.976133,
+          "signal_date": "2026-12-18",
+          "ticker": "STX"
+        },
+        {
+          "buy_commission": 8.985227618846057,
+          "buy_price": 359.73977755737303,
+          "contingency": {
+            "bar_sha256": "741fb3d50a85c05b4685b49b7512f1424fe8a9ce9acdc9223b29beb281aef6cc",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 359.7699890136719,
+              "dividend": 0.0,
+              "high": 365.07000732421875,
+              "low": 357.885009765625,
+              "open": 360.0,
+              "split": 0.0,
+              "volume": 2776047.0
+            },
+            "raw_close": 359.7699890136719,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "entry_date": "2026-12-21",
+          "execution": "simulated_week_close",
+          "exit_date": "2026-12-24",
+          "net_pnl": -21.705115796026167,
+          "sell_commission": 8.981489219888765,
+          "sell_price": 359.59010401916504,
+          "shares": 24.97702,
+          "signal_date": "2026-12-18",
+          "ticker": "WDC"
         }
       ]
     },
     "mlp_return": {
-      "cash": 4103.239045526026,
+      "cash": 81745.17877967605,
       "equity": [
         {
           "date": "2026-10-09",
@@ -21529,6 +24349,12 @@
           "date": "2026-12-23",
           "decision_recorded": false,
           "nav": 81199.31963152482
+        },
+        {
+          "contingency_exit_count": 10,
+          "date": "2026-12-24",
+          "decision_recorded": false,
+          "nav": 81745.17877967605
         }
       ],
       "events": [
@@ -23521,6 +26347,334 @@
           "source_commit": "993ec29146e5649fab520e8a768a0316dc75abc3",
           "ticker": "GNRC",
           "type": "buy"
+        },
+        {
+          "contingency": {
+            "bar_sha256": "5d3838e3fa55f10fce6dd6731391e0d44916c31f74b65f965d3db988fbfd15de",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 118.58999633789062,
+              "dividend": 0.0,
+              "high": 119.30220031738281,
+              "low": 116.95549774169922,
+              "open": 117.4800033569336,
+              "split": 0.0,
+              "volume": 1127075.0
+            },
+            "raw_close": 118.58999633789062,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "date": "2026-12-24",
+          "execution": "simulated_week_close",
+          "fee": 7.655344579688068,
+          "price": 118.53070133972169,
+          "shares": 64.585331,
+          "signal_date": "2026-12-18",
+          "ticker": "AKAM",
+          "type": "sell"
+        },
+        {
+          "contingency": {
+            "bar_sha256": "7c5b342326ae3b3ea9f30d00dcfdc0f2125b87b472f7de58d988c70ed8e6e2a9",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 297.5199890136719,
+              "dividend": 0.0,
+              "high": 302.4800109863281,
+              "low": 294.510009765625,
+              "open": 300.55999755859375,
+              "split": 0.0,
+              "volume": 2464650.0
+            },
+            "raw_close": 297.5199890136719,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "date": "2026-12-24",
+          "execution": "simulated_week_close",
+          "fee": 7.221579709127359,
+          "price": 297.37122901916507,
+          "shares": 24.284729,
+          "signal_date": "2026-12-18",
+          "ticker": "AMAT",
+          "type": "sell"
+        },
+        {
+          "contingency": {
+            "bar_sha256": "df1ef76deb992a5646ec40530eef89ab916594442da0a64ee9816a638c7beaa8",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 635.1699829101562,
+              "dividend": 0.0,
+              "high": 638.9663696289062,
+              "low": 626.6599731445312,
+              "open": 626.6599731445312,
+              "split": 0.0,
+              "volume": 144782.0
+            },
+            "raw_close": 635.1699829101562,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "date": "2026-12-24",
+          "execution": "simulated_week_close",
+          "fee": 7.8627732838502995,
+          "price": 634.8523979187012,
+          "shares": 12.385199,
+          "signal_date": "2026-12-18",
+          "ticker": "FICO",
+          "type": "sell"
+        },
+        {
+          "contingency": {
+            "bar_sha256": "3124bc5f4f13516a0967937ff2a086211f0ebda48a20af4bac432a7c17f761ea",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 239.5500030517578,
+              "dividend": 0.0,
+              "high": 241.89999389648438,
+              "low": 228.72000122070312,
+              "open": 228.77999877929688,
+              "split": 0.0,
+              "volume": 1133933.0
+            },
+            "raw_close": 239.5500030517578,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "date": "2026-12-24",
+          "execution": "simulated_week_close",
+          "fee": 7.969885269480705,
+          "price": 239.43022805023196,
+          "shares": 33.28688,
+          "signal_date": "2026-12-18",
+          "ticker": "GNRC",
+          "type": "sell"
+        },
+        {
+          "contingency": {
+            "bar_sha256": "cf8eeff80153e97e425cca26635d341bcd87dff08455e618f92ea19275c6f925",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 19.260000228881836,
+              "dividend": 0.0,
+              "high": 19.302499771118164,
+              "low": 18.90999984741211,
+              "open": 19.010000228881836,
+              "split": 0.0,
+              "volume": 1564807.0
+            },
+            "raw_close": 19.260000228881836,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "date": "2026-12-24",
+          "execution": "simulated_week_close",
+          "fee": 8.206677192723225,
+          "price": 19.250370228767395,
+          "shares": 426.312694,
+          "signal_date": "2026-12-18",
+          "ticker": "LKQ",
+          "type": "sell"
+        },
+        {
+          "contingency": {
+            "bar_sha256": "9166380bd455895f86d0c56a58dedd36b7362c7f05cd6174a4f3eba16ed5b456",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 22.420000076293945,
+              "dividend": 0.0,
+              "high": 22.57990074157715,
+              "low": 22.15999984741211,
+              "open": 22.34000015258789,
+              "split": 0.0,
+              "volume": 2252562.0
+            },
+            "raw_close": 22.420000076293945,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "date": "2026-12-24",
+          "execution": "simulated_week_close",
+          "fee": 8.007369865225739,
+          "price": 22.408790076255798,
+          "shares": 357.331647,
+          "signal_date": "2026-12-18",
+          "ticker": "MOS",
+          "type": "sell"
+        },
+        {
+          "contingency": {
+            "bar_sha256": "17ef86b4b31a722b607c925f98b67b9be499f39566e166f2f888044efc7e6615",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 250.86000061035156,
+              "dividend": 0.0,
+              "high": 254.8699951171875,
+              "low": 244.42999267578125,
+              "open": 254.63999938964844,
+              "split": 0.0,
+              "volume": 4071516.0
+            },
+            "raw_close": 250.86000061035156,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "date": "2026-12-24",
+          "execution": "simulated_week_close",
+          "fee": 7.879041775645947,
+          "price": 250.7345706100464,
+          "shares": 31.423835,
+          "signal_date": "2026-12-18",
+          "ticker": "MRNA",
+          "type": "sell"
+        },
+        {
+          "contingency": {
+            "bar_sha256": "cd156a7ffae3e26ee35378f99d3ebbe4d50c30469cb66a19b0515d9827fb1da3",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 760.1900024414062,
+              "dividend": 0.0,
+              "high": 783.1237182617188,
+              "low": 755.280029296875,
+              "open": 764.8350219726562,
+              "split": 0.0,
+              "volume": 15431417.0
+            },
+            "raw_close": 760.1900024414062,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "date": "2026-12-24",
+          "execution": "simulated_week_close",
+          "fee": 7.484233201862963,
+          "price": 759.8099074401856,
+          "shares": 9.850139,
+          "signal_date": "2026-12-18",
+          "ticker": "MU",
+          "type": "sell"
+        },
+        {
+          "contingency": {
+            "bar_sha256": "6e5e8a7a28203c59ab8ac66e0fa8e11ca4923fa4c99493bab7e9ccd35df1a724",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 196.94000244140625,
+              "dividend": 0.0,
+              "high": 197.0399932861328,
+              "low": 196.52000427246094,
+              "open": 196.57000732421875,
+              "split": 0.0,
+              "volume": 285065.0
+            },
+            "raw_close": 196.94000244140625,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "date": "2026-12-24",
+          "execution": "simulated_week_close",
+          "fee": 7.803956758347366,
+          "price": 196.84153244018555,
+          "shares": 39.645885,
+          "signal_date": "2026-12-18",
+          "ticker": "PTC",
+          "type": "sell"
+        },
+        {
+          "contingency": {
+            "bar_sha256": "56e422e855d1806d3785f2d77bf76cc7f7a08e33ee9f4c9ba7f9614d7c0e4f3a",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 15.329999923706055,
+              "dividend": 0.0,
+              "high": 15.505000114440918,
+              "low": 15.050000190734863,
+              "open": 15.100000381469727,
+              "split": 0.0,
+              "volume": 8794744.0
+            },
+            "raw_close": 15.329999923706055,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "date": "2026-12-24",
+          "execution": "simulated_week_close",
+          "fee": 7.628797757591893,
+          "price": 15.322334923744203,
+          "shares": 497.887417,
+          "signal_date": "2026-12-18",
+          "ticker": "TTD",
+          "type": "sell"
+        },
+        {
+          "date": "2026-12-24",
+          "reason": "scheduled_weekly_exit_not_observed",
+          "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+          "tickers": [
+            "AKAM",
+            "AMAT",
+            "FICO",
+            "GNRC",
+            "LKQ",
+            "MOS",
+            "MRNA",
+            "MU",
+            "PTC",
+            "TTD"
+          ],
+          "type": "weekly_exit_contingency"
         }
       ],
       "forward_executions": {
@@ -24178,85 +27332,14 @@
         }
       },
       "last_signal_session": "2026-12-18",
-      "nav": 81199.31963152482,
+      "nav": 81745.17877967605,
       "outage_control": {
         "first_trading_session": "2026-11-18",
         "held_exits_require_future_observed_quote": true,
         "historical_fills_created": 0
       },
       "pending": [],
-      "positions": {
-        "AKAM": {
-          "entry_date": "2026-12-21",
-          "entry_fee": 7.78836210152378,
-          "entry_price": 120.59026377868652,
-          "shares": 64.585331,
-          "signal_date": "2026-12-18"
-        },
-        "AMAT": {
-          "entry_date": "2026-12-21",
-          "entry_fee": 7.788361819297806,
-          "entry_price": 320.7102627868652,
-          "shares": 24.284729,
-          "signal_date": "2026-12-18"
-        },
-        "FICO": {
-          "entry_date": "2026-12-21",
-          "entry_fee": 7.788361725062786,
-          "entry_price": 628.8442943115234,
-          "shares": 12.385199,
-          "signal_date": "2026-12-18"
-        },
-        "GNRC": {
-          "entry_date": "2026-12-21",
-          "entry_fee": 7.788362012005257,
-          "entry_price": 233.97693061065672,
-          "shares": 33.28688,
-          "signal_date": "2026-12-18"
-        },
-        "LKQ": {
-          "entry_date": "2026-12-21",
-          "entry_fee": 7.78836212496024,
-          "entry_price": 18.269130228996275,
-          "shares": 426.312694,
-          "signal_date": "2026-12-18"
-        },
-        "MOS": {
-          "entry_date": "2026-12-21",
-          "entry_fee": 7.788362110308203,
-          "entry_price": 21.795892347335815,
-          "shares": 357.331647,
-          "signal_date": "2026-12-18"
-        },
-        "MRNA": {
-          "entry_date": "2026-12-21",
-          "entry_fee": 7.788361952029454,
-          "entry_price": 247.84886860656738,
-          "shares": 31.423835,
-          "signal_date": "2026-12-18"
-        },
-        "MU": {
-          "entry_date": "2026-12-21",
-          "entry_fee": 7.788361374470097,
-          "entry_price": 790.6854283447266,
-          "shares": 9.850139,
-          "signal_date": "2026-12-18"
-        },
-        "PTC": {
-          "entry_date": "2026-12-21",
-          "entry_fee": 7.788361996610144,
-          "entry_price": 196.44818110656738,
-          "shares": 39.645885,
-          "signal_date": "2026-12-18"
-        },
-        "TTD": {
-          "entry_date": "2026-12-21",
-          "entry_fee": 7.788362113691762,
-          "entry_price": 15.642817728996276,
-          "shares": 497.887417,
-          "signal_date": "2026-12-18"
-        }
-      },
+      "positions": {},
       "trades": [
         {
           "buy_commission": 9.490509459287999,
@@ -25097,6 +28180,346 @@
           "shares": 22.230695,
           "signal_date": "2026-12-11",
           "ticker": "VLO"
+        },
+        {
+          "buy_commission": 7.78836210152378,
+          "buy_price": 120.59026377868652,
+          "contingency": {
+            "bar_sha256": "5d3838e3fa55f10fce6dd6731391e0d44916c31f74b65f965d3db988fbfd15de",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 118.58999633789062,
+              "dividend": 0.0,
+              "high": 119.30220031738281,
+              "low": 116.95549774169922,
+              "open": 117.4800033569336,
+              "split": 0.0,
+              "volume": 1127075.0
+            },
+            "raw_close": 118.58999633789062,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "entry_date": "2026-12-21",
+          "execution": "simulated_week_close",
+          "exit_date": "2026-12-24",
+          "net_pnl": -148.46122851692354,
+          "sell_commission": 7.655344579688068,
+          "sell_price": 118.53070133972169,
+          "shares": 64.585331,
+          "signal_date": "2026-12-18",
+          "ticker": "AKAM"
+        },
+        {
+          "buy_commission": 7.788361819297806,
+          "buy_price": 320.7102627868652,
+          "contingency": {
+            "bar_sha256": "7c5b342326ae3b3ea9f30d00dcfdc0f2125b87b472f7de58d988c70ed8e6e2a9",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 297.5199890136719,
+              "dividend": 0.0,
+              "high": 302.4800109863281,
+              "low": 294.510009765625,
+              "open": 300.55999755859375,
+              "split": 0.0,
+              "volume": 2464650.0
+            },
+            "raw_close": 297.5199890136719,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "entry_date": "2026-12-21",
+          "execution": "simulated_week_close",
+          "exit_date": "2026-12-24",
+          "net_pnl": -581.7920516988721,
+          "sell_commission": 7.221579709127359,
+          "sell_price": 297.37122901916507,
+          "shares": 24.284729,
+          "signal_date": "2026-12-18",
+          "ticker": "AMAT"
+        },
+        {
+          "buy_commission": 7.788361725062786,
+          "buy_price": 628.8442943115234,
+          "contingency": {
+            "bar_sha256": "df1ef76deb992a5646ec40530eef89ab916594442da0a64ee9816a638c7beaa8",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 635.1699829101562,
+              "dividend": 0.0,
+              "high": 638.9663696289062,
+              "low": 626.6599731445312,
+              "open": 626.6599731445312,
+              "split": 0.0,
+              "volume": 144782.0
+            },
+            "raw_close": 635.1699829101562,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "entry_date": "2026-12-21",
+          "execution": "simulated_week_close",
+          "exit_date": "2026-12-24",
+          "net_pnl": 58.76042377860078,
+          "sell_commission": 7.8627732838502995,
+          "sell_price": 634.8523979187012,
+          "shares": 12.385199,
+          "signal_date": "2026-12-18",
+          "ticker": "FICO"
+        },
+        {
+          "buy_commission": 7.788362012005257,
+          "buy_price": 233.97693061065672,
+          "contingency": {
+            "bar_sha256": "3124bc5f4f13516a0967937ff2a086211f0ebda48a20af4bac432a7c17f761ea",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 239.5500030517578,
+              "dividend": 0.0,
+              "high": 241.89999389648438,
+              "low": 228.72000122070312,
+              "open": 228.77999877929688,
+              "split": 0.0,
+              "volume": 1133933.0
+            },
+            "raw_close": 239.5500030517578,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "entry_date": "2026-12-21",
+          "execution": "simulated_week_close",
+          "exit_date": "2026-12-24",
+          "net_pnl": 165.76501019396196,
+          "sell_commission": 7.969885269480705,
+          "sell_price": 239.43022805023196,
+          "shares": 33.28688,
+          "signal_date": "2026-12-18",
+          "ticker": "GNRC"
+        },
+        {
+          "buy_commission": 7.78836212496024,
+          "buy_price": 18.269130228996275,
+          "contingency": {
+            "bar_sha256": "cf8eeff80153e97e425cca26635d341bcd87dff08455e618f92ea19275c6f925",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 19.260000228881836,
+              "dividend": 0.0,
+              "high": 19.302499771118164,
+              "low": 18.90999984741211,
+              "open": 19.010000228881836,
+              "split": 0.0,
+              "volume": 1564807.0
+            },
+            "raw_close": 19.260000228881836,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "entry_date": "2026-12-21",
+          "execution": "simulated_week_close",
+          "exit_date": "2026-12-24",
+          "net_pnl": 402.3200284453005,
+          "sell_commission": 8.206677192723225,
+          "sell_price": 19.250370228767395,
+          "shares": 426.312694,
+          "signal_date": "2026-12-18",
+          "ticker": "LKQ"
+        },
+        {
+          "buy_commission": 7.788362110308203,
+          "buy_price": 21.795892347335815,
+          "contingency": {
+            "bar_sha256": "9166380bd455895f86d0c56a58dedd36b7362c7f05cd6174a4f3eba16ed5b456",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 22.420000076293945,
+              "dividend": 0.0,
+              "high": 22.57990074157715,
+              "low": 22.15999984741211,
+              "open": 22.34000015258789,
+              "split": 0.0,
+              "volume": 2252562.0
+            },
+            "raw_close": 22.420000076293945,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "entry_date": "2026-12-21",
+          "execution": "simulated_week_close",
+          "exit_date": "2026-12-24",
+          "net_pnl": 203.21202294200256,
+          "sell_commission": 8.007369865225739,
+          "sell_price": 22.408790076255798,
+          "shares": 357.331647,
+          "signal_date": "2026-12-18",
+          "ticker": "MOS"
+        },
+        {
+          "buy_commission": 7.788361952029454,
+          "buy_price": 247.84886860656738,
+          "contingency": {
+            "bar_sha256": "17ef86b4b31a722b607c925f98b67b9be499f39566e166f2f888044efc7e6615",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 250.86000061035156,
+              "dividend": 0.0,
+              "high": 254.8699951171875,
+              "low": 244.42999267578125,
+              "open": 254.63999938964844,
+              "split": 0.0,
+              "volume": 4071516.0
+            },
+            "raw_close": 250.86000061035156,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "entry_date": "2026-12-21",
+          "execution": "simulated_week_close",
+          "exit_date": "2026-12-24",
+          "net_pnl": 75.01241988881833,
+          "sell_commission": 7.879041775645947,
+          "sell_price": 250.7345706100464,
+          "shares": 31.423835,
+          "signal_date": "2026-12-18",
+          "ticker": "MRNA"
+        },
+        {
+          "buy_commission": 7.788361374470097,
+          "buy_price": 790.6854283447266,
+          "contingency": {
+            "bar_sha256": "cd156a7ffae3e26ee35378f99d3ebbe4d50c30469cb66a19b0515d9827fb1da3",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 760.1900024414062,
+              "dividend": 0.0,
+              "high": 783.1237182617188,
+              "low": 755.280029296875,
+              "open": 764.8350219726562,
+              "split": 0.0,
+              "volume": 15431417.0
+            },
+            "raw_close": 760.1900024414062,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "entry_date": "2026-12-21",
+          "execution": "simulated_week_close",
+          "exit_date": "2026-12-24",
+          "net_pnl": -319.4007671834673,
+          "sell_commission": 7.484233201862963,
+          "sell_price": 759.8099074401856,
+          "shares": 9.850139,
+          "signal_date": "2026-12-18",
+          "ticker": "MU"
+        },
+        {
+          "buy_commission": 7.788361996610144,
+          "buy_price": 196.44818110656738,
+          "contingency": {
+            "bar_sha256": "6e5e8a7a28203c59ab8ac66e0fa8e11ca4923fa4c99493bab7e9ccd35df1a724",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 196.94000244140625,
+              "dividend": 0.0,
+              "high": 197.0399932861328,
+              "low": 196.52000427246094,
+              "open": 196.57000732421875,
+              "split": 0.0,
+              "volume": 285065.0
+            },
+            "raw_close": 196.94000244140625,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "entry_date": "2026-12-21",
+          "execution": "simulated_week_close",
+          "exit_date": "2026-12-24",
+          "net_pnl": 0.0024429822646592214,
+          "sell_commission": 7.803956758347366,
+          "sell_price": 196.84153244018555,
+          "shares": 39.645885,
+          "signal_date": "2026-12-18",
+          "ticker": "PTC"
+        },
+        {
+          "buy_commission": 7.788362113691762,
+          "buy_price": 15.642817728996276,
+          "contingency": {
+            "bar_sha256": "56e422e855d1806d3785f2d77bf76cc7f7a08e33ee9f4c9ba7f9614d7c0e4f3a",
+            "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "policy": "weekly_exit_contingency_v1",
+            "raw_bar": {
+              "close": 15.329999923706055,
+              "dividend": 0.0,
+              "high": 15.505000114440918,
+              "low": 15.050000190734863,
+              "open": 15.100000381469727,
+              "split": 0.0,
+              "volume": 8794744.0
+            },
+            "raw_close": 15.329999923706055,
+            "reason": "scheduled_weekly_exit_not_observed",
+            "recorded_at_utc": "2026-12-24T19:39:29+00:00",
+            "scheduled_session": "2026-12-24",
+            "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+            "source": "verified_common_raw_close",
+            "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+          },
+          "entry_date": "2026-12-21",
+          "execution": "simulated_week_close",
+          "exit_date": "2026-12-24",
+          "net_pnl": -174.98151597115262,
+          "sell_commission": 7.628797757591893,
+          "sell_price": 15.322334923744203,
+          "shares": 497.887417,
+          "signal_date": "2026-12-18",
+          "ticker": "TTD"
         }
       ]
     }
