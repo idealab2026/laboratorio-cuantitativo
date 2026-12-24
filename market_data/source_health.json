@@ -1,7 +1,7 @@
 {
-  "age_seconds": 54521,
-  "captured_at_utc": "2026-12-23T22:53:23+00:00",
-  "checked_at_utc": "2026-12-24T14:02:04.413486+00:00",
+  "age_seconds": 352,
+  "captured_at_utc": "2026-12-24T19:38:56+00:00",
+  "checked_at_utc": "2026-12-24T19:44:48.990858+00:00",
   "consumers": {
     "buy_the_dip_strategy": {
       "ledger_status": "observed",
@@ -9,7 +9,7 @@
       "paused_books": 0,
       "updated_books": 1,
       "valuation_sessions": {
-        "buy_the_dip_strategy": "2026-12-23"
+        "buy_the_dip_strategy": "2026-12-24"
       },
       "workflow_outcome": "success"
     },
@@ -19,7 +19,7 @@
       "paused_books": 0,
       "updated_books": 1,
       "valuation_sessions": {
-        "capital_cycle": "2026-12-23"
+        "capital_cycle": "2026-12-24"
       },
       "workflow_outcome": "success"
     },
@@ -29,15 +29,15 @@
       "paused_books": 0,
       "updated_books": 9,
       "valuation_sessions": {
-        "benchmark_spy": "2026-12-23",
-        "bollinger_breakout_20": "2026-12-23",
-        "buy_hold_equal_weight": "2026-12-23",
-        "ema_rsi_fixed": "2026-12-23",
-        "genetic_frozen": "2026-12-23",
-        "macd_12_26_9": "2026-12-23",
-        "rsi_reversion_14": "2026-12-23",
-        "turtle_20_10_long": "2026-12-23",
-        "turtle_55_20_long": "2026-12-23"
+        "benchmark_spy": "2026-12-24",
+        "bollinger_breakout_20": "2026-12-24",
+        "buy_hold_equal_weight": "2026-12-24",
+        "ema_rsi_fixed": "2026-12-24",
+        "genetic_frozen": "2026-12-24",
+        "macd_12_26_9": "2026-12-24",
+        "rsi_reversion_14": "2026-12-24",
+        "turtle_20_10_long": "2026-12-24",
+        "turtle_55_20_long": "2026-12-24"
       },
       "workflow_outcome": "success"
     },
@@ -47,8 +47,8 @@
       "paused_books": 0,
       "updated_books": 2,
       "valuation_sessions": {
-        "benchmark_spy": "2026-12-23",
-        "timesfm": "2026-12-23"
+        "benchmark_spy": "2026-12-24",
+        "timesfm": "2026-12-24"
       },
       "workflow_outcome": "success"
     },
@@ -58,8 +58,8 @@
       "paused_books": 0,
       "updated_books": 2,
       "valuation_sessions": {
-        "benchmark_spy": "2026-12-23",
-        "timesfm_daily": "2026-12-23"
+        "benchmark_spy": "2026-12-24",
+        "timesfm_daily": "2026-12-24"
       },
       "workflow_outcome": "success"
     },
@@ -69,15 +69,15 @@
       "paused_books": 0,
       "updated_books": 9,
       "valuation_sessions": {
-        "arima_return": "2026-12-23",
-        "benchmark_rsp": "2026-12-23",
-        "benchmark_spy": "2026-12-23",
-        "ensemble_consensus": "2026-12-23",
-        "lgbm_direction": "2026-12-23",
-        "lgbm_ranker": "2026-12-23",
-        "lgbm_return": "2026-12-23",
-        "lstm_return": "2026-12-23",
-        "mlp_return": "2026-12-23"
+        "arima_return": "2026-12-24",
+        "benchmark_rsp": "2026-12-24",
+        "benchmark_spy": "2026-12-24",
+        "ensemble_consensus": "2026-12-24",
+        "lgbm_direction": "2026-12-24",
+        "lgbm_ranker": "2026-12-24",
+        "lgbm_return": "2026-12-24",
+        "lstm_return": "2026-12-24",
+        "mlp_return": "2026-12-24"
       },
       "workflow_outcome": "success"
     }
@@ -88,10 +88,10 @@
     "observed": 490,
     "requested": 504
   },
-  "effective_sha256": "fec7421fd31fc0ec6f338cc67e974cb37f7f786a2deaabff59c990dae89e17d6",
+  "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
   "engine_health": "not_assessed",
   "excluded_provider_rows": [],
-  "expected_session": "2026-12-23",
+  "expected_session": "2026-12-24",
   "market": "XNYS",
   "missing_classification": {
     "corporate_unavailable": {
@@ -193,37 +193,13 @@
     "WBD"
   ],
   "policy": "common_raw_daily_primary",
-  "recovered_bar_methods": {
-    "AZO": "yahoo_regular_range_daily_ocv_v1",
-    "BLDR": "yahoo_regular_range_daily_ocv_v1",
-    "DOC": "yahoo_regular_range_daily_ocv_v1",
-    "EOG": "yahoo_regular_range_daily_ocv_v1",
-    "GPC": "yahoo_crosschecked_15m_30m_daily_ocv_v1",
-    "HUBB": "yahoo_crosschecked_15m_30m_daily_ocv_v1",
-    "IQV": "yahoo_regular_range_daily_ocv_v1",
-    "IVZ": "yahoo_regular_range_daily_ocv_v1",
-    "LH": "yahoo_regular_range_daily_ocv_v1",
-    "LMT": "yahoo_regular_range_daily_ocv_v1",
-    "LOW": "yahoo_regular_range_daily_ocv_v1",
-    "LW": "yahoo_regular_range_daily_ocv_v1",
-    "LYV": "yahoo_regular_range_daily_ocv_v1",
-    "MCO": "yahoo_regular_range_daily_ocv_v1",
-    "MLM": "yahoo_regular_range_daily_ocv_v1",
-    "PSX": "yahoo_regular_range_daily_ocv_v1",
-    "SOLV": "yahoo_regular_range_daily_ocv_v1",
-    "SYY": "yahoo_regular_range_daily_ocv_v1",
-    "TPL": "yahoo_regular_range_daily_ocv_v1",
-    "TRGP": "yahoo_regular_range_daily_ocv_v1",
-    "ZBH": "yahoo_crosschecked_15m_30m_daily_ocv_v1"
-  },
-  "revision_hashes": [
-    "fec7421fd31fc0ec6f338cc67e974cb37f7f786a2deaabff59c990dae89e17d6"
-  ],
-  "run_id": "51599638635",
+  "recovered_bar_methods": {},
+  "revision_hashes": [],
+  "run_id": "51654138741",
   "schema": "midas.xnys_source_health.v1",
-  "sha256": "3134de30baef0d1905226fbba8de1f912d741391965e68acf0515c73ed0ab15a",
+  "sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
   "status": "snapshot_verified",
-  "trigger_event": "schedule",
+  "trigger_event": "workflow_dispatch",
   "unavailable_symbols": [
     "AES",
     "AVB",
@@ -241,5 +217,5 @@
     "WBD"
   ],
   "view_policy": "midas.xnys_suspension_view.v1",
-  "view_sha256": "51daf123bd7c392a3e6049f4c57f1bfd2dc4bf2d9345a50bed243cd35fd3eacf"
+  "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
 }
