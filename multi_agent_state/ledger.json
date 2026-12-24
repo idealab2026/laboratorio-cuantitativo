@@ -190,6 +190,133 @@
         "NTAP",
         "GEV"
       ]
+    },
+    {
+      "benchmark_return_5": 0.02932665,
+      "debate": [
+        {
+          "bear_objection": false,
+          "bull_votes": 2,
+          "daily_volatility_5": 0.01113529,
+          "fundamental": "ABSTAIN_NO_PIT_DATA",
+          "momentum_5": 0.13664593,
+          "relative_5": 0.10731929,
+          "relative_strength": true,
+          "risk": true,
+          "score": 0.10568304,
+          "sentiment": "ABSTAIN_NO_PIT_NEWS",
+          "technical": true,
+          "ticker": "HPQ"
+        },
+        {
+          "bear_objection": false,
+          "bull_votes": 2,
+          "daily_volatility_5": 0.01793808,
+          "fundamental": "ABSTAIN_NO_PIT_DATA",
+          "momentum_5": 0.12625364,
+          "relative_5": 0.096927,
+          "relative_strength": true,
+          "risk": true,
+          "score": 0.09292858,
+          "sentiment": "ABSTAIN_NO_PIT_NEWS",
+          "technical": true,
+          "ticker": "FTNT"
+        },
+        {
+          "bear_objection": false,
+          "bull_votes": 2,
+          "daily_volatility_5": 0.01879669,
+          "fundamental": "ABSTAIN_NO_PIT_DATA",
+          "momentum_5": 0.10486966,
+          "relative_5": 0.07554301,
+          "relative_strength": true,
+          "risk": true,
+          "score": 0.07325369,
+          "sentiment": "ABSTAIN_NO_PIT_NEWS",
+          "technical": true,
+          "ticker": "TMUS"
+        },
+        {
+          "bear_objection": false,
+          "bull_votes": 2,
+          "daily_volatility_5": 0.00890831,
+          "fundamental": "ABSTAIN_NO_PIT_DATA",
+          "momentum_5": 0.09302906,
+          "relative_5": 0.06370241,
+          "relative_strength": true,
+          "risk": true,
+          "score": 0.06754134,
+          "sentiment": "ABSTAIN_NO_PIT_NEWS",
+          "technical": true,
+          "ticker": "DVN"
+        },
+        {
+          "bear_objection": false,
+          "bull_votes": 2,
+          "daily_volatility_5": 0.01871328,
+          "fundamental": "ABSTAIN_NO_PIT_DATA",
+          "momentum_5": 0.09819125,
+          "relative_5": 0.0688646,
+          "relative_strength": true,
+          "risk": true,
+          "score": 0.06728482,
+          "sentiment": "ABSTAIN_NO_PIT_NEWS",
+          "technical": true,
+          "ticker": "F"
+        }
+      ],
+      "issued_at_utc": "2026-12-24T19:45:45.047414+00:00",
+      "llm": false,
+      "model": "deterministic-debate-v1",
+      "reason": "DEBATE_APPROVED",
+      "session": "2026-12-24",
+      "source_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+      "source_views": [
+        {
+          "available_at_utc": "2026-12-18T02:45:37+00:00",
+          "effective_sha256": "f492234b468dcd0f34ad04bf7cfe244cbc5bdd981fdcad2d2b4d863b57777185",
+          "session": "2026-12-17",
+          "view_sha256": "012e3fa92e8122ce477541c43a2ca7fb98b646bb4d8ad890b7c7f0c519f3c7d4"
+        },
+        {
+          "available_at_utc": "2026-12-19T02:41:04+00:00",
+          "effective_sha256": "5f3c88e68b7760e5559526315897b0020ca42cefd565504046bcdf6c54bf14e7",
+          "session": "2026-12-18",
+          "view_sha256": "4e6a8d6361c543ae1448ce77c9c8491fb4aef36e865de639e9fbcf9071c22ae9"
+        },
+        {
+          "available_at_utc": "2026-12-21T22:55:25+00:00",
+          "effective_sha256": "3ba0665efccc961b89565b73936001560133ee2e59a2a2a924a22eb14625570d",
+          "session": "2026-12-21",
+          "view_sha256": "b2e84279ce7c1382f148b23d03def09aac0b240425ae48209e2ee8fc8f2b0a52"
+        },
+        {
+          "available_at_utc": "2026-12-23T10:50:56+00:00",
+          "effective_sha256": "9b8b5ce5e54d6cb0bd2406b6ed1b5e7aeb14091235cb146a478df474a7bb1a18",
+          "session": "2026-12-22",
+          "view_sha256": "c395c24c4b88b66babc8954fb71337d934329ac5b94e7614248c31fa07b31c05"
+        },
+        {
+          "available_at_utc": "2026-12-23T22:53:40+00:00",
+          "effective_sha256": "fec7421fd31fc0ec6f338cc67e974cb37f7f786a2deaabff59c990dae89e17d6",
+          "session": "2026-12-23",
+          "view_sha256": "51daf123bd7c392a3e6049f4c57f1bfd2dc4bf2d9345a50bed243cd35fd3eacf"
+        },
+        {
+          "available_at_utc": "2026-12-24T19:38:56+00:00",
+          "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+          "session": "2026-12-24",
+          "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+        }
+      ],
+      "target_session": "2026-12-28",
+      "targets": [
+        "HPQ",
+        "FTNT",
+        "TMUS",
+        "DVN",
+        "F"
+      ]
     }
   ],
   "events": [
@@ -404,6 +531,13 @@
       "positions": 5,
       "recorded_at_utc": "2026-12-23T23:00:27.974334+00:00",
       "session": "2026-12-23"
+    },
+    {
+      "cash": 10000.00102107,
+      "nav": 98991.54662679,
+      "positions": 5,
+      "recorded_at_utc": "2026-12-24T19:45:45.047414+00:00",
+      "session": "2026-12-24"
     }
   ],
   "holdings": {
@@ -413,8 +547,19 @@
     "NTAP": 89.91461,
     "ORCL": 146.934528
   },
-  "last_session": "2026-12-23",
-  "pending": null,
+  "last_session": "2026-12-24",
+  "pending": {
+    "decided_at": "2026-12-24",
+    "issued_at_utc": "2026-12-24T19:45:45.047414+00:00",
+    "target_session": "2026-12-28",
+    "targets": [
+      "HPQ",
+      "FTNT",
+      "TMUS",
+      "DVN",
+      "F"
+    ]
+  },
   "schema": "idealab_debate_alpha_paper_v1",
   "source_chain": [
     {
@@ -488,9 +633,13 @@
     {
       "session": "2026-12-23",
       "sha256": "fec7421fd31fc0ec6f338cc67e974cb37f7f786a2deaabff59c990dae89e17d6"
+    },
+    {
+      "session": "2026-12-24",
+      "sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8"
     }
   ],
-  "state_sha256": "7738d51b59d75043f04d6d80a560ee421516a2bd271e77eeeafc3f5f01486497",
+  "state_sha256": "7c7c4e6c57b68f16219e99f915ff92e854abb2083bf3caa348989d8a5d95c257",
   "status": "prospective_paper",
   "version": "deterministic-debate-v1"
 }
