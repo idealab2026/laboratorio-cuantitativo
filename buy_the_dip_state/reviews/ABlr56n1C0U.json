@@ -1,0 +1,487 @@
+{
+  "schema_version": 1,
+  "status": "machine_first_pass",
+  "reviewed_at_utc": "2026-12-24T21:12:49.750384+00:00",
+  "source_identity": "Buy The Dip YouTube channel",
+  "transport": {
+    "kind": "official_podcast_mirror",
+    "provider": "iVoox",
+    "guid": "https://www.ivoox.com/136145552",
+    "published_date": "2024-11-21",
+    "youtube_video_id": "ABlr56n1C0U",
+    "match_score": 1.0,
+    "audio_bytes_processed_transiently": 44256697
+  },
+  "models": {
+    "asr": {
+      "language": "es",
+      "language_probability": 1.0,
+      "duration_seconds": 5532.029375,
+      "word_count": 13618,
+      "segment_count": 757,
+      "model": "small"
+    },
+    "semantic": {
+      "repo": "Qwen/Qwen3-4B-GGUF",
+      "file": "Qwen3-4B-Q4_K_M.gguf"
+    }
+  },
+  "metadata": {
+    "video_id": "ABlr56n1C0U",
+    "youtube_url": "https://www.youtube.com/watch?v=ABlr56n1C0U",
+    "title": "OPORTUNIDADES de INVERSIÓN en 2025 con PACO LODEIRO | BUY THE DIP PODCAST",
+    "category": "guest_interview",
+    "guest_likely": true,
+    "podcast_guid": "https://www.ivoox.com/136145552",
+    "published_date": "2024-11-21",
+    "source": "official_podcast_mirror",
+    "match_score": 1.0
+  },
+  "analysis": {
+    "episode_summary": "Paco Lodero explica su estrategia de inversión basada en comprar empresas de calidad a precios razonables, priorizando empresas de tamaño pequeño debido a la sobrevaloración de las grandes tecnológicas. Destaca la importancia de evaluar el riesgo en función del potencial de rentabilidad, evitando invertir en empresas de baja calidad a precios altos. Menciona experiencias con empresas sobrevaloradas, como Apel, donde el mercado ha ajustado su valoración, lo que refleja el riesgo de invertir en empresas con alta valoración y potencial de caída. Prioriza empresas de alta calidad, aunque reconoce que puede invertir en empresas de menor calidad si su valoración es significativamente más baja, siempre evaluando el equilibrio entre potencial de crecimiento y riesgo. Destaca la importancia de considerar el tamaño de las empresas en su estrategia, priorizando empresas de micro caps y nano caps debido a la sobrevaloración de las grandes tecnológicas en los últimos años. Analiza la valoración de las empresas en función de su potencial de crecimiento y riesgo, destacando que invertir en empresas con alta valoración puede ser riesgoso si su rentabilidad no compensa el costo de oportunidad. Destaca la importancia de la gestión de riesgos en su estrategia, enfatizando la necesidad de evaluar la estructura financiera de las empresas, especialmente la deuda, para evitar inversiones en empresas con alto riesgo financiero. El episodio también aborda la importancia de la formación en inversión, la regulación del sector financiero y la necesidad de acceso a información y conocimiento para tomar decisiones informadas. Se mencionan oportunidades en mercados internacionales, como Polonia, Japón, Hong Kong y Argentina, enfatizando en empresas de tamaño pequeño con potencial de valoración alta y",
+    "process": {
+      "idea_generation": [],
+      "quality": [],
+      "balance_sheet": [],
+      "valuation": [],
+      "cycle_macro": [],
+      "entry": [],
+      "sizing": [],
+      "add_hold": [],
+      "exit": [],
+      "risk": [],
+      "technical": [],
+      "management": [],
+      "mistakes": []
+    },
+    "candidate_rules": [
+      {
+        "rule": "paráfrasis compacta",
+        "scope": "hosts",
+        "confidence": 0.0,
+        "evidence_timestamps": [],
+        "automation_proxy": "variable/cálculo posible o null",
+        "cross_video_confirmation_required": true
+      }
+    ],
+    "contradictions_or_uncertainties": [],
+    "named_examples": [],
+    "automation_readiness": "low"
+  },
+  "chunk_evidence": [
+    {
+      "evidence": [
+        {
+          "stage": "valuation",
+          "paraphrase": "Paco Lodero defiende una estrategia de inversión basada en comprar empresas de calidad a precios razonables, priorizando empresas de tamaño pequeño (micro caps, nano caps) debido a la sobrevaloración de las grandes tecnológicas.",
+          "timestamp": "00:02:00",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Paco Lodero enfatiza la importancia de evaluar el riesgo en función del potencial de rentabilidad, evitando invertir en empresas de baja calidad a precios altos, incluso si tienen un alto potencial de crecimiento.",
+          "timestamp": "00:02:27",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Paco Lodero menciona que su enfoque de inversión incluye comprar empresas de menor calidad pero con mayor descuento, complementando su cartera con empresas de mayor calidad a precios razonables, buscando un equilibrio entre riesgo y rentabilidad.",
+          "timestamp": "00:02:14",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "Paco Lodero observa que el mercado ha cambiado su enfoque hacia empresas de tamaño más pequeño, reflejando una transición en la estrategia de inversión hacia sectores con menor valoración y mayor potencial de crecimiento.",
+          "timestamp": "00:03:29",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "sizing",
+          "paraphrase": "Paco Lodero destaca la importancia de considerar el tamaño de las empresas en su estrategia, priorizando empresas de micro caps y nano caps debido a la sobrevaloración de las grandes tecnológicas en los últimos años.",
+          "timestamp": "00:03:29",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "quality",
+          "paraphrase": "Paco Lodero prioriza empresas de alta calidad, aunque reconoce que puede invertir en empresas de menor calidad si su valoración es significativamente más baja, siempre evaluando el equilibrio entre potencial de crecimiento y riesgo.",
+          "timestamp": "00:02:00",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "mistake",
+          "paraphrase": "Paco Lodero menciona que ha tenido experiencias con empresas de alta calidad que han sido sobrevaloradas, como Apel, donde el mercado ha ajustado su valoración, lo que refleja el riesgo de invertir en empresas con alta valoración y potencial de caída.",
+          "timestamp": "00:05:37",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "technical",
+          "paraphrase": "Paco Lodero analiza la valoración de las empresas en función de su potencial de crecimiento y riesgo, destacando que invertir en empresas con alta valoración puede ser riesgoso si su rentabilidad no compensa el costo de oportunidad.",
+          "timestamp": "00:05:05",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "management",
+          "paraphrase": "Paco Lodero destaca la importancia de la gestión de riesgos en su estrategia, enfatizando la necesidad de evaluar la estructura financiera de las empresas, especialmente la deuda, para evitar inversiones en empresas con alto riesgo financiero.",
+          "timestamp": "00:11:40",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "Paco Lodero explica su estrategia de inversión basada en comprar empresas de calidad a precios razonables, priorizando empresas de tamaño pequeño debido a la sobrevaloración de las grandes tecnológicas. Destaca la importancia de evaluar el riesgo en función del potencial de rentabilidad, evitando invertir en empresas de baja calidad a precios altos. Menciona experiencias con empresas sobrevaloradas, como Apel, donde el mercado ha ajustado su valoración, lo que refleja el riesgo de invertir en empresas con alta valoración y potencial de caída. Prioriza empresas de alta calidad, aunque reconoce que puede invertir en empresas de menor calidad si su valoración es significativamente más baja, siempre evaluando el equilibrio entre potencial de crecimiento y riesgo. Destaca la importancia de considerar el tamaño de las empresas en su estrategia, priorizando empresas de micro caps y nano caps debido a la sobrevaloración de las grandes tecnológicas en los últimos años. Analiza la valoración de las empresas en función de su potencial de crecimiento y riesgo, destacando que invertir en empresas con alta valoración puede ser riesgoso si su rentabilidad no compensa el costo de oportunidad. Destaca la importancia de la gestión de riesgos en su estrategia, enfatizando la necesidad de evaluar la estructura financiera de las empresas, especialmente la deuda, para evitar inversiones en empresas con alto riesgo financiero.",
+      "chunk": 1
+    },
+    {
+      "evidence": [
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "La ciclicidad del negocio se refleja en la estabilidad de los ingresos y márgenes, con empresas que muestran comportamientos extremos en diferentes ciclos económicos.",
+          "timestamp": "00:12:46",
+          "scope": "hosts",
+          "confidence": 0.8
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Inversiones en empresas con alta ciclicidad implican riesgos significativos, como la posibilidad de destrucción de valor por decisiones contrarias a la creación de valor a largo plazo.",
+          "timestamp": "00:13:38",
+          "scope": "hosts",
+          "confidence": 0.7
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "La valoración de empresas como Constelation Software se basa en su capacidad de generar flujos de caja recurrentes y su modelo antifrágil, que permite mantener valor incluso en períodos negativos.",
+          "timestamp": "00:14:23",
+          "scope": "hosts",
+          "confidence": 0.6
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "La entrada en empresas como Blubertin requiere asumir riesgos altos, con posibilidad de pérdida total si la empresa no logra su objetivo de rentabilidad.",
+          "timestamp": "00:21:24",
+          "scope": "hosts",
+          "confidence": 0.5
+        },
+        {
+          "stage": "technical",
+          "paraphrase": "La estructura de reparto de beneficios entre desarrolladores y publishers refleja la dinámica de entrada y salida de caja en el sector de videojuegos, con repartos que varían según el acuerdo entre las partes.",
+          "timestamp": "00:22:07",
+          "scope": "hosts",
+          "confidence": 0.4
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis de ciclicidad y riesgo en inversiones de videojuegos muestra que empresas con modelos antifrágiles, como Constelation Software, generan flujos de caja estables, mientras que inversiones en empresas jóvenes como Blubertin implican altos riesgos de pérdida total. La valoración de estas empresas depende de factores como la demanda inflada por el confinamiento y la estabilidad de los flujos de caja, aunque estos pueden volatilizarse en períodos económicos negativos.",
+      "chunk": 2
+    },
+    {
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "La empresa ha invertido significativamente en desarrollo de juegos, con más de 60 millones de libras esterlinas, y tiene un portafolio de juegos en desarrollo que requiere capital.",
+          "timestamp": "00:34:03",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "La empresa tiene activos con alto valor, incluyendo juegos publicados que generan ingresos estables, y su valor actual está influenciado por la saturación del mercado y la caída de la demanda.",
+          "timestamp": "00:34:51",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "La empresa enfrenta riesgos significativos debido a la caída del sector de juegos en Reino Unido, la posible pérdida de ingresos de juegos no publicados y la necesidad de asumir riesgos para recuperar inversiones anteriores.",
+          "timestamp": "00:35:00",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "exit",
+          "paraphrase": "La empresa tiene potencial de alto rendimiento si logra recuperar inversiones anteriores y aprovechar su posición en el mercado, aunque su valor actual refleja una resaca en el sector de juegos.",
+          "timestamp": "00:35:16",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "La empresa Tainibil ha invertido ampliamente en el desarrollo de juegos, con un portafolio de activos de alto valor, pero enfrenta riesgos significativos debido a la caída del sector de juegos en Reino Unido y la saturación del mercado. Aunque su valor actual refleja una resaca, tiene potencial de alto rendimiento si logra recuperar inversiones anteriores y aprovechar su posición en el mercado.",
+      "chunk": 3
+    },
+    {
+      "evidence": [
+        {
+          "stage": "risk",
+          "paraphrase": "El riesgo asociado al proyecto incluye altos riesgos de competencia, problemas de tesorería y posibles retrasos en el desarrollo y lanzamiento del juego.",
+          "timestamp": "00:40:14",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "El juego tiene buena pinta y podría ser un éxito, pero su valor depende de factores como el lanzamiento, la calidad, y la percepción del mercado.",
+          "timestamp": "00:40:28",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "La entrada al mercado del juego está condicionada por el lanzamiento programado, el retraso potencial y la percepción de la calidad del juego por parte de los usuarios y streamers.",
+          "timestamp": "00:40:54",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        },
+        {
+          "stage": "sizing",
+          "paraphrase": "El tamaño del mercado potencial del juego se basa en su capacidad para atraer a jugadores y streamers, así como en su éxito en redes sociales y su potencial de ventas.",
+          "timestamp": "00:41:12",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        },
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "El ciclo macro del juego está influenciado por la demanda de juegos de estrategia en tiempo real y la tendencia de los jugadores a buscar experiencias inmersivas y narrativas fuertes.",
+          "timestamp": "00:41:31",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "El lanzamiento del juego está condicionado por el retraso potencial y la necesidad de que se publique una fecha clara para evitar confusiones en el mercado.",
+          "timestamp": "00:42:03",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "La valoración del juego depende de su capacidad para generar ingresos a través de ventas, sus posibilidades de éxito en plataformas como PlayStation Network, y su potencial de publicidad en redes sociales.",
+          "timestamp": "00:47:20",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "El riesgo de que el juego no cumpla con la calidad esperada o que no convencione al público final es un factor crítico que puede afectar su éxito en el mercado.",
+          "timestamp": "00:47:44",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis del juego se basa en su potencial de éxito, riesgos asociados al desarrollo y lanzamiento, y su valoración en el mercado. Se destacan factores como el retraso potencial, la percepción de la calidad, y la posibilidad de generar ingresos a través de ventas y publicidad. La estrategia de inversión considera el riesgo alto, la posibilidad de ganar mucho dinero si el juego se cumple, y la necesidad de que el juego sea decente en calidad pero no extremadamente caro.",
+      "chunk": 4
+    },
+    {
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "El analista menciona la posibilidad de vender activos por problemas fiscales y la recompra de acciones por un buen balance financiero.",
+          "timestamp": "00:51:30",
+          "scope": "hosts",
+          "confidence": 0.8
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Se destaca una empresa que genera caja y tiene un buen balance, con dividendos del 7% y una posición intermedia en el mercado.",
+          "timestamp": "00:53:06",
+          "scope": "hosts",
+          "confidence": 0.9
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Se menciona el riesgo asociado a la guerra en Ucrania y las tensiones nucleares, que afectan a mercados como Polonia y la bolsa polaca.",
+          "timestamp": "00:54:01",
+          "scope": "hosts",
+          "confidence": 0.7
+        },
+        {
+          "stage": "technical",
+          "paraphrase": "Se describe el uso de herramientas como Google Translate y modelos de inteligencia artificial para analizar documentos y resumir información.",
+          "timestamp": "00:58:05",
+          "scope": "hosts",
+          "confidence": 0.8
+        },
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "Se señala que Polonia ha quedado rezagada en la bolsa este año debido a factores geopolíticos y la guerra en Ucrania.",
+          "timestamp": "00:54:33",
+          "scope": "hosts",
+          "confidence": 0.6
+        },
+        {
+          "stage": "sizing",
+          "paraphrase": "Se menciona la oportunidad de invertir en empresas de valor en Japón, donde los múltiplos son más bajos que en Occidente.",
+          "timestamp": "00:57:02",
+          "scope": "hosts",
+          "confidence": 0.7
+        },
+        {
+          "stage": "mistake",
+          "paraphrase": "Se alerta sobre la posibilidad de errores en la interpretación de información debido a la complejidad de los mercados internacionales.",
+          "timestamp": "00:57:20",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.5
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis de inversión aborda estrategias de entrada y valoración, menciona riesgos geopolíticos, herramientas tecnológicas para análisis, y oportunidades en mercados internacionales. Se destacan aspectos como la recompra de acciones por buen balance financiero, dividendos, y la posibilidad de errores en la interpretación de información debido a la complejidad de los mercados globales.",
+      "chunk": 5
+    },
+    {
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "El analista menciona oportunidades en Hong Kong, Polonia, Japón y Argentina, enfatizando en empresas de tamaño pequeño con potencial de valoración alta y bajo riesgo jurídico actual.",
+          "timestamp": "01:07:39",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Se señala que el riesgo en Hong Kong es bajo a día de hoy, pero existe la posibilidad de conflictos internacionales que podrían afectar la seguridad jurídica.",
+          "timestamp": "01:07:39",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Se sugiere que en países como Polonia, Japón y Hong Kong hay empresas de bajo tamaño con valorsaciones imponentes y oportunidades de inversión a largo plazo.",
+          "timestamp": "01:09:26",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "sizing",
+          "paraphrase": "Se enfatiza la importancia de invertir en empresas de tamaño pequeño (small caps, micro caps, nano caps) en mercados como Polonia, Japón y Hong Kong debido a su potencial de crecimiento y valoración.",
+          "timestamp": "01:09:40",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "Se menciona que el riesgo en Argentina es alto, pero se sugiere que en el futuro (a 10 años) podría haber oportunidades de inversión en empresas de tamaño pequeño debido a su potencial de crecimiento.",
+          "timestamp": "01:11:44",
+          "scope": "hosts",
+          "confidence": 0.5,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis se centra en identificar oportunidades de inversión en países como Polonia, Japón, Hong Kong y Argentina, enfatizando en empresas de tamaño pequeño con potencial de valoración alta y bajo riesgo jurídico. Se menciona la importancia de invertir a largo plazo y en mercados donde la regulación es menos estricta, aunque con riesgos asociados a conflictos internacionales. Se sugiere que la inversión en estos mercados requiere paciencia y un enfoque en la búsqueda de valor en empresas que no están ampliamente cotizadas.",
+      "chunk": 6
+    },
+    {
+      "evidence": [
+        {
+          "stage": "risk",
+          "paraphrase": "El sistema financiero favorece a asesores que ofrecen fondos con rentabilidades negativas, manteniendo a la gente en bancos que no ofrecen buenos rendimientos.",
+          "timestamp": "01:16:09",
+          "scope": "hosts",
+          "confidence": 0.8
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Los fondos de inversión tienen altas comisiones aunque no generan rentabilidad, lo que incentiva a asesores a promover estos productos a pesar de su mala rentabilidad.",
+          "timestamp": "01:16:16",
+          "scope": "hosts",
+          "confidence": 0.7
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "El fondo más grande de España tiene una rentabilidad negativa a 10 años, lo que refleja una mala gestión y una falta de formación financiera en la sociedad.",
+          "timestamp": "01:16:39",
+          "scope": "hosts",
+          "confidence": 0.6
+        },
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "La regulación limita la capacidad de asesores independientes, obligando a la gente a depender de bancos con productos de baja rentabilidad.",
+          "timestamp": "01:16:46",
+          "scope": "hosts",
+          "confidence": 0.5
+        },
+        {
+          "stage": "mistake",
+          "paraphrase": "La falta de formación financiera en la sociedad permite que se promocionen fondos con rentabilidades negativas, lo que lleva a decisiones mal informadas por parte de los inversores.",
+          "timestamp": "01:17:13",
+          "scope": "hosts",
+          "confidence": 0.4
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Los asesores financieros requieren un patrimonio mínimo elevado para ofrecer asesoría, lo que excluye a la mayoría de la población.",
+          "timestamp": "01:19:14",
+          "scope": "hosts",
+          "confidence": 0.3
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "La formación en inversión es accesible y se ha convertido en una herramienta para generar ingresos, lo que refleja un cambio en la percepción de la inversión como una actividad con valor económico.",
+          "timestamp": "01:20:19",
+          "scope": "hosts",
+          "confidence": 0.2
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento analiza las fallas en el sistema financiero, donde los asesores promueven fondos con rentabilidades negativas y altas comisiones, mientras que la regulación limita la capacidad de asesoría independiente. Se destaca la mala gestión de fondos, la falta de formación financiera en la sociedad, y la necesidad de acceso a información y formación para mejorar las decisiones de inversión. Además, se menciona la evolución de la formación en inversión como una herramienta para generar ingresos y la importancia de eventos de networking para conectar a inversores y profesionales del sector.",
+      "chunk": 7
+    },
+    {
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "Un inversor identifica oportunidades en mercados caídos, como en el caso de Pedro Áñez, quien vio un turnaround y aprovechó la oportunidad.",
+          "timestamp": "01:29:01",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "La estrategia se basa en la evaluación de activos con potencial de crecimiento, como los hoteles y las zonas comerciales (street) que se consideran valoras para inversión.",
+          "timestamp": "01:29:23",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "exit",
+          "paraphrase": "La estrategia incluye un enfoque de salida mediante la suscripción a contenidos educativos (curso gratuito y newsletter) para mantener la participación en el mercado de inversiones.",
+          "timestamp": "01:30:29",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento destaca una estrategia de inversión basada en identificar oportunidades en mercados caídos, evaluar activos con potencial de crecimiento y mantener la participación mediante la suscripción a contenidos educativos. Se enfatiza la importancia de observar cambios en el mercado (turnaround) y aprovechar oportunidades cuando otros no las ven, así como la necesidad de seguir aprendiendo y adaptándose a nuevas estrategias de inversión.",
+      "chunk": 8
+    }
+  ],
+  "copyright_note": "No audio or verbatim transcript is persisted; only derived paraphrases."
+}
