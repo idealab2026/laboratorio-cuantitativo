@@ -1,0 +1,326 @@
+{
+  "schema_version": 1,
+  "status": "machine_first_pass",
+  "reviewed_at_utc": "2026-12-25T21:02:21.365976+00:00",
+  "source_identity": "Buy The Dip YouTube channel",
+  "transport": {
+    "kind": "official_podcast_mirror",
+    "provider": "iVoox",
+    "guid": "https://www.ivoox.com/67041309",
+    "published_date": "2021-03-18",
+    "youtube_video_id": "AzIvI2sm4LE",
+    "match_score": 0.795652,
+    "audio_bytes_processed_transiently": 32167228
+  },
+  "models": {
+    "asr": {
+      "language": "es",
+      "language_probability": 1.0,
+      "duration_seconds": 4020.898,
+      "word_count": 9608,
+      "segment_count": 1434,
+      "model": "small"
+    },
+    "semantic": {
+      "repo": "Qwen/Qwen3-4B-GGUF",
+      "file": "Qwen3-4B-Q4_K_M.gguf"
+    }
+  },
+  "metadata": {
+    "video_id": "AzIvI2sm4LE",
+    "youtube_url": "https://www.youtube.com/watch?v=AzIvI2sm4LE",
+    "title": "BUY THE DIP ODCAST: EPISODIO 41 ENTREVISTA A ROBERTO SALVADOR - ASESOR DE ESFERA III SAVANTO",
+    "category": "guest_interview",
+    "guest_likely": true,
+    "podcast_guid": "https://www.ivoox.com/67041309",
+    "published_date": "2021-03-18",
+    "source": "official_podcast_mirror",
+    "match_score": 0.795652
+  },
+  "analysis": {
+    "episode_summary": "El episodio discute la estrategia de inversión 'Buy the Dip', enfocada en la diversificación y la monitorización de sectores con perspectivas futuras. Se analizan riesgos políticos y regulatorios, especialmente en sectores como salud y supermercados, y se destacan la importancia de una valoración equilibrada y la escalabilidad del modelo de inversión. Se menciona la dificultad de recaudar capital para fondos de inversión, la necesidad de experiencia y networking, y la importancia de un patrimonio sostenible. También se aborda la estrategia de inversión basada en la experiencia personal, la revalorización potencial de empresas, y la reevaluación de posiciones tras eventos como la pandemia. El episodio finaliza con una despedida formal y agradecimiento a los espectadores.",
+    "process": {
+      "idea_generation": [],
+      "quality": [],
+      "balance_sheet": [],
+      "valuation": [],
+      "cycle_macro": [],
+      "entry": [],
+      "sizing": [],
+      "add_hold": [],
+      "exit": [],
+      "risk": [],
+      "technical": [],
+      "management": [],
+      "mistakes": []
+    },
+    "candidate_rules": [
+      {
+        "rule": "paráfrasis compacta",
+        "scope": "hosts",
+        "confidence": 0.0,
+        "evidence_timestamps": [],
+        "automation_proxy": "variable/cálculo posible o null",
+        "cross_video_confirmation_required": true
+      }
+    ],
+    "contradictions_or_uncertainties": [],
+    "named_examples": [],
+    "automation_readiness": "low"
+  },
+  "chunk_evidence": [
+    {
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "Roberto Salvador, director de inversiones de Sabanto Capital, explica el proceso de creación de un fondo de inversión y las dificultades para recaudar capital inicial.",
+          "timestamp": "00:02:02",
+          "scope": "hosts",
+          "confidence": 0.9
+        },
+        {
+          "stage": "sizing",
+          "paraphrase": "El proceso de recaudación de capital para un fondo de inversión requiere una combinación de networking, experiencia y perseverancia, como lo demuestra la historia de Roberto Salvador.",
+          "timestamp": "00:07:43",
+          "scope": "hosts",
+          "confidence": 0.8
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "La recaudación de capital para un fondo de inversión implica manejar riesgos como la regulación (CNMU) y la volatilidad del mercado, como se explica en la historia de Roberto Salvador.",
+          "timestamp": "00:09:15",
+          "scope": "hosts",
+          "confidence": 0.7
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El podcast explica el proceso de creación y recaudación de capital para un fondo de inversión, destacando las dificultades y la importancia de la experiencia y el networking en la industria de la inversión.",
+      "chunk": 1
+    },
+    {
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "El inversor menciona que al inicio de la inversión se asume una deuda con la gestora porque no se cubren los gastos fijos de gestión del fondo.",
+          "timestamp": "00:12:33",
+          "scope": "hosts",
+          "confidence": 0.8
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "El inversor explica que el fondo tiene un patrimonio bajo gestión muy limitado, lo que dificulta la sostenibilidad del modelo de inversión.",
+          "timestamp": "00:12:44",
+          "scope": "hosts",
+          "confidence": 0.7
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "El inversor destaca que gestionar un fondo requiere equilibrar el riesgo, ya que las decisiones de inversión dependen de un equipo detrás, lo que complica la gestión del capital.",
+          "timestamp": "00:12:51",
+          "scope": "hosts",
+          "confidence": 0.6
+        },
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "El inversor menciona que el éxito de un fondo depende de la escalabilidad, ya que en ciertos momentos es difícil mantener el modelo sin un patrimonio suficiente.",
+          "timestamp": "00:12:59",
+          "scope": "hosts",
+          "confidence": 0.5
+        },
+        {
+          "stage": "sizing",
+          "paraphrase": "El inversor explica que el tamaño del fondo influye en la capacidad de generar rentabilidad, ya que un fondo pequeño no puede soportar los costos de gestión.",
+          "timestamp": "00:13:06",
+          "scope": "hosts",
+          "confidence": 0.4
+        },
+        {
+          "stage": "add_hold",
+          "paraphrase": "El inversor destaca que la estrategia de inversión se basa en una filosofía diversificada, evitando concentraciones en sectores específicos para reducir el riesgo.",
+          "timestamp": "00:17:04",
+          "scope": "hosts",
+          "confidence": 0.3
+        },
+        {
+          "stage": "exit",
+          "paraphrase": "El inversor menciona que la estrategia de inversión no se enfoca en maximizar el retorno inmediato, sino en la sostenibilidad a largo plazo y la diversificación de riesgos.",
+          "timestamp": "00:17:52",
+          "scope": "hosts",
+          "confidence": 0.2
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El inversor explica que la inversión en fondos requiere equilibrar el riesgo, la sostenibilidad del patrimonio y la escalabilidad. Destaca que la estrategia de inversión se basa en una filosofía diversificada, evitando concentraciones en sectores específicos. Menciona que el tamaño del fondo influye en la capacidad de generar rentabilidad, y que la sostenibilidad a largo plazo depende de una diversificación adecuada de riesgos.",
+      "chunk": 2
+    },
+    {
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "El inversor menciona la importancia de seleccionar sectores con perspectivas futuras y diversificar el portafolio para mitigar riesgos políticos y de mercado.",
+          "timestamp": "00:24:59",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Se destaca que Centen está cotizando a 6,6 veces el flujo de efectivo, con un margen del 15% y una deuda significativa, lo que sugiere una posible sobrevaloración en comparación con su sector.",
+          "timestamp": "00:30:00",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Se identifica un riesgo político importante en el sector de salud, especialmente en Estados Unidos, donde políticas como Medicare pueden ser afectadas por cambios en las leyes, lo que impacta la estabilidad de las empresas en este sector.",
+          "timestamp": "00:31:00",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "sizing",
+          "paraphrase": "Se menciona que Centen tiene una diversificación geográfica y sectorial, con un 50% de su negocio en Estados Unidos dependiente de Medicare, lo que refleja una exposición significativa a riesgos políticos y regulatorios.",
+          "timestamp": "00:31:20",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "Se apunta a una rotación de inversión hacia sectores como healthcare y supermercados, motivada por perspectivas futuras positivas y la necesidad de diversificar en mercados con potencial de crecimiento, incluso en contextos de corrección de mercados.",
+          "timestamp": "00:25:03",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento describe una estrategia de inversión enfocada en diversificación y selección de sectores con perspectivas futuras, destacando el riesgo político en el sector de salud y la importancia de una valoración equilibrada. Se menciona la rotación hacia sectores como healthcare y supermercados, con un enfoque en la gestión de riesgos y la diversificación geográfica y sectorial, así como la importancia de una valoración precisa y una monitorización constante de los mercados.",
+      "chunk": 3
+    },
+    {
+      "evidence": [
+        {
+          "stage": "valuation",
+          "paraphrase": "La empresa Aquabunti tiene una capitalización de 500 millones de dólares y un producto innovador de salmón modificado genéticamente, con un tiempo de maduración reducido a 18 meses y un menor consumo de alimento.",
+          "timestamp": "00:40:00",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "La empresa enfrenta riesgos reputacionales debido a la regulación estricta en Europa y posibles resistencias culturales, aunque tiene aprobaciones en la FDA y Canadá.",
+          "timestamp": "00:40:00",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "El inversor considera que el precio actual de Aquabunti es razonable y que la empresa tiene potencial para generar ingresos, aunque reconoce que el mercado actual puede afectar la decisión de mantener la posición en cartera.",
+          "timestamp": "00:42:00",
+          "scope": "hosts",
+          "confidence": 0.0,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis de la empresa Aquabunti se basa en su modelo de negocio innovador con salmón modificado genéticamente, su reducido tiempo de maduración y su capacidad de reducir costos de transporte. Sin embargo, existen riesgos reputacionales y regulatorios, especialmente en Europa. El inversor evalúa la empresa en un precio razonable, reconociendo su potencial, pero advierte sobre la incertidumbre del mercado y la dependencia de las estimaciones del management.",
+      "chunk": 4
+    },
+    {
+      "evidence": [
+        {
+          "stage": "valuation",
+          "paraphrase": "El analista menciona que el potencial de la empresa en el mejor caso es 'tisifactoria' y en el peor caso 'mal a cero', destacando la incertidumbre y la necesidad de monitoreo del management.",
+          "timestamp": "00:45:18",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Se destaca que el análisis de riesgo-beneficio no es positivo, pero se menciona la posibilidad de que la empresa no sea un tipo de inversión tradicional, con un peso pequeño en el portafolio.",
+          "timestamp": "00:45:52",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Se describe una estrategia de inversión basada en la experiencia personal del analista, que incluye la adquisición de componentes de Corsair por piezas, lo que lleva a una decisión de invertir en la empresa tras observar su crecimiento y calidad en el mercado de gaming.",
+          "timestamp": "00:51:04",
+          "scope": "hosts",
+          "confidence": 0.0
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento aborda la evaluación de riesgos y beneficios de una empresa, la incertidumbre en su valoración, y una estrategia de inversión basada en la experiencia personal del analista, destacando la importancia del monitoreo del management y la exposición a sectores no tradicionales como el gaming.",
+      "chunk": 5
+    },
+    {
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "El entrevistado menciona una empresa que ha tenido una estrategia de inversión basada en la diversificación y la monitorización de sectores específicos, como el gaming y el hardware, con un enfoque en la revalorización potencial.",
+          "timestamp": "00:55:30",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "exit",
+          "paraphrase": "El entrevistado decide reducir su posición en una empresa tras analizar la visibilidad de su crecimiento y la posibilidad de que el impacto del COVID-19 sea un evento uno-off, lo que lleva a una reevaluación de su estrategia de inversión.",
+          "timestamp": "00:57:10",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "add_hold",
+          "paraphrase": "El entrevistado reconstruye su posición en una empresa tras una caída de precios, considerando el potencial de revalorización alta si la empresa logra buenos resultados, lo que refleja una estrategia de inversión basada en la monitorización y la revalorización potencial.",
+          "timestamp": "00:58:28",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El entrevistado describe una estrategia de inversión basada en la diversificación y la monitorización de sectores específicos, como el gaming y el hardware, con un enfoque en la revalorización potencial. Destaca la importancia de la visibilidad del crecimiento y la reevaluación de posiciones tras analizar factores como el impacto del COVID-19 y la capacidad de una empresa para mantener su crecimiento a largo plazo. También menciona la importancia de una gestión eficiente y la diversificación de riesgos en una cartera de inversión.",
+      "chunk": 6
+    },
+    {
+      "evidence": [
+        {
+          "stage": "exit",
+          "paraphrase": "El presentador anuncia el fin del episodio y agradece los comentarios y seguidores.",
+          "timestamp": "01:06:29",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "exit",
+          "paraphrase": "El presentador agradece a los espectadores y les invita a seguirlos en redes sociales.",
+          "timestamp": "01:06:36",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "exit",
+          "paraphrase": "El presentador despedice el episodio con un mensaje de 'bye de dip' y agradece la atención.",
+          "timestamp": "01:06:54",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El episodio finaliza con un despedida formal, agradecimiento a los espectadores y llamada a seguirlos en redes sociales. El presentador agradece los comentarios y asegura que el contenido es de interés para los oyentes.",
+      "chunk": 7
+    }
+  ],
+  "copyright_note": "No audio or verbatim transcript is persisted; only derived paraphrases."
+}
