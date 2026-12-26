@@ -269,7 +269,7 @@ def _retry_quotes(marker, original, book, lock, lane, now, market, quotes):
             and datetime.fromisoformat(q["observed_at_utc"].replace("Z", "+00:00")) > last}
 
 
-def settle_weekly(lock, now, market, quotes, *, reader=read, frozen=_source_at):
+def settle_weekly(lock, now, market, quotes, *, reader=read, frozen=_source_at, only_slots=None):
     """Compute fresh next-open buys and evidence, without mutating the filesystem."""
     verify_lock(lock, market, now)
     quotes = tradable_quotes(quotes, market)
@@ -282,9 +282,11 @@ def settle_weekly(lock, now, market, quotes, *, reader=read, frozen=_source_at):
     _check_config(source, config)
     if (current["last_session"] != market["previous"] or
             source["last_session"] != market["previous"]):
-        return {}, {s: {"status": "source_session_changed", "fills": 0} for s in SLOTS}
+        return {}, {s: {"status": "source_session_changed", "fills": 0} for s in SLOTS if only_slots is None or s in only_slots}
     changed = copy.deepcopy(current)
     for slot, name in SLOTS.items():
+        if only_slots is not None and slot not in only_slots:
+            continue
         lane = lock["slots"][slot]
         original = source["strategies"][name]
         book = changed["strategies"][name]

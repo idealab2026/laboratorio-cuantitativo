@@ -10,6 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
+from clock_guard import checks_slot
 from operational_clock import clock_plan
 from classic_forward_settlement import (LEDGER, CONFIG, SLOTS, settle_classic,
                                         summarize_session_fills, _isolated_unsettled_kvue_claim)
@@ -82,6 +83,45 @@ class NativeClassicClockTests(unittest.TestCase):
             self.quotes if quotes is None else quotes,
             reader=self.reader, frozen=self.frozen)
 
+    def test_isolated_failed_reconciliation_keeps_eight_sibling_books_once(self):
+        from unittest.mock import patch
+        import io
+        import operational_clock as op
+        import classic_forward_settlement as engine
+        from clock_guard import OWNERS
+
+        # Fail after computing a real paper result, before authorizing writes.
+        original = engine.summarize_session_fills
+        def summarize(book, *args):
+            if any(k.startswith("IL-012:") for k in book["forward_executions"]):
+                raise ValueError("invalid IL-012 receipt")
+            return original(book, *args)
+
+        def observe(prior=None):
+            report = op.status_report(self.lock, self.now, self.market, self.quotes, prior)
+            with (patch("sys.stdout", new=io.StringIO()), patch("sys.stderr", new=io.StringIO()),
+                  patch.dict("os.environ", MIDAS_BLOCKED_SLOTS=json.dumps(sorted(OWNERS-set(SLOTS)))),
+                  patch.object(op, "_read", side_effect=lambda path: self.reader(str(path.relative_to(ROOT)))),
+                  patch("native_forward_settlement._source_at", side_effect=self.frozen),
+                  patch.object(engine, "summarize_session_fills", side_effect=summarize)):
+                changes = op.settle_engines(report, self.lock, self.now, self.market, self.quotes, prior, {})
+            return report, changes
+
+        report, changes = observe()
+        self.assertEqual(report["engine_blocks"]["IL-012"], "settlement_failed")
+        self.book = changes[LEDGER]
+        for slot, name in SLOTS.items():
+            book = self.book["books"][name]
+            if slot == "IL-012":
+                self.assertEqual(book, self.original["books"][name])
+            else:
+                self.assertEqual(report["slots"][slot]["fills_count"], 1)
+                self.assertEqual(len(book["events"]), 1)
+                self.assertIn("AAPL", book["positions"])
+        repeated, changes = observe(report)
+        self.assertEqual(changes, {})
+        self.assertEqual(repeated["slots"]["IL-011"]["fills"], report["slots"]["IL-011"]["fills"])
+
     def test_all_nine_native_buy_books_and_idempotence(self):
         updated, results = self.run_clock()
         self.assertEqual(set(updated), {LEDGER})
@@ -124,6 +164,7 @@ class NativeClassicClockTests(unittest.TestCase):
         self.assertEqual(self.book["books"]["turtle_20_10_long"]["pending"],
                          {"AAPL": {"side": "buy", "signal_date": "2026-11-09"}})
 
+    @checks_slot("IL-010")
     def test_il010_same_verified_kvue_claim_does_not_freeze_independent_book(self):
         fixture = merger_book(passive=True)
         self.assertTrue(_isolated_unsettled_kvue_claim(fixture, "2026-11-18"))
@@ -143,6 +184,7 @@ class NativeClassicClockTests(unittest.TestCase):
         self.assertEqual(book["receivables"], fixture["receivables"])
         self.assertEqual(book["cash"], fixture["cash"])
 
+    @checks_slot("IL-012")
     def test_il012_recovered_claim_does_not_freeze_verified_existing_stock_stop(self):
         book = self.book["books"]["genetic_frozen"]
         book.update(merger_book())
@@ -173,6 +215,7 @@ class NativeClassicClockTests(unittest.TestCase):
         self.assertEqual(repeated["IL-012"]["status"], "active_no_orders")
         self.assertEqual(self.book["books"]["genetic_frozen"]["receivables"], book["receivables"])
 
+    @checks_slot("IL-012")
     def test_il012_only_issuer_verified_unsettled_claim_may_trade(self):
         original = merger_book()
         self.assertTrue(_isolated_unsettled_kvue_claim(original, "2026-11-17"))
@@ -205,6 +248,7 @@ class NativeClassicClockTests(unittest.TestCase):
             self.assertFalse(_isolated_unsettled_kvue_claim(bad, "2026-11-17"))
         self.assertFalse(_isolated_unsettled_kvue_claim(original, "2026-11-01"))
 
+    @checks_slot("IL-012")
     def test_unsettled_merger_claim_does_not_fund_a_paper_buy(self):
         book = self.book["books"]["genetic_frozen"]
         book.update(merger_book())
@@ -367,6 +411,7 @@ class NativeClassicClockTests(unittest.TestCase):
                 corrupted, frozen, self.market["session"], self.lock["lock_sha256"],
                 self.lock["source_commit"], self.config["execution"]["commission"])
 
+    @checks_slot("IL-016")
     def test_il016_protective_stops_continue_when_unrelated_opening_buy_misses_quote(self):
         slot, name = "IL-016", SLOTS["IL-016"]
         self.tracks[slot]["holdings"] = ["COST", "ERIE", "MTD"]

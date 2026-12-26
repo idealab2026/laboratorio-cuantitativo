@@ -19,6 +19,11 @@ on:
       - 'scripts/intraday_watch.py'
   pull_request:
     paths:
+      - 'scripts/clock_guard.py'
+      - 'scripts/clock_preflight.py'
+      - 'scripts/test_clock_guard.py'
+      - 'scripts/forward_open_il039.py'
+      - 'scripts/test_forward_open_il039.py'
       - 'scripts/operational_clock.py'
       - 'scripts/test_operational_clock.py'
       - 'scripts/intraday_watch.py'
@@ -139,18 +144,7 @@ jobs:
         run: python -m pip install --disable-pip-version-check -r buy_the_dip_strategy/requirements-live.txt
       - name: Verify no-lookahead and shared engine clock
         run: |
-          python -m py_compile scripts/operational_clock.py scripts/forward_open_il039.py scripts/native_forward_settlement.py scripts/forward_weekly_ml_settlement.py scripts/classic_forward_settlement.py scripts/forward_ahp_settlement.py scripts/forward_timesfm_settlement.py timesfm_strategy/forward_execution.py timesfm_strategy/run.py timesfm_strategy/daily_run.py scripts/forward_genetic_settlement.py AGENTE/genetic_invest_agent/forward_portfolio.py weekly_ml/daily.py classic_sp500/run.py tfg_ahp/forward.py
-          python -m unittest scripts.test_operational_clock -v
-          PYTHONPATH=scripts:. python -m unittest scripts.test_intraday_watch -v
-          PYTHONPATH=scripts:. python -m unittest discover -s multi_agent/tests -v
-          PYTHONPATH=scripts:. python -m unittest scripts.test_forward_gs_quant_settlement scripts.test_gs_quant_paper -v
-          python -m unittest scripts.test_forward_open_il039 -v
-          python -m unittest scripts.test_native_forward_settlement -v
-          python -m unittest scripts.test_forward_weekly_ml_settlement -v
-          python -m unittest scripts.test_classic_forward_settlement -v
-          python -m unittest scripts.test_forward_ahp_settlement -v
-          python -m unittest scripts.test_forward_timesfm_settlement -v
-          python -m unittest scripts.test_forward_genetic_settlement -v
+          PYTHONPATH=scripts:. python scripts/clock_preflight.py
       - name: Reconcile published weekly receipts with the PR snapshot
         if: github.event_name == 'pull_request'
         run: |
@@ -194,16 +188,8 @@ jobs:
       - name: Verify native fills survived publication
         if: github.event_name != 'pull_request'
         run: |
-          git fetch origin main
-          PYTHONPATH=scripts:. python -c 'from operational_clock import verify_published_lock; print(verify_published_lock())'
-          PYTHONPATH=scripts:. python scripts/native_forward_settlement.py --verify-published
-          PYTHONPATH=scripts:. python -c 'from forward_weekly_ml_settlement import verify_published; print({"verified_weekly_ml_slots": verify_published()})'
-          PYTHONPATH=scripts:. python -c 'from classic_forward_settlement import verify_published; print({"verified_classic_slots": verify_published()})'
-          PYTHONPATH=scripts:. python -c 'from forward_ahp_settlement import verify_published; print({"verified_ahp_slots": verify_published()})'
-          PYTHONPATH=scripts:. python -c 'from forward_timesfm_settlement import verify_published; print({"verified_timesfm_eur_slots": verify_published()})'
-          PYTHONPATH=scripts:. python -c 'from forward_genetic_settlement import verify_published; print({"verified_genetic_slots": verify_published()})'
-          PYTHONPATH=scripts:. python -c 'from multi_agent.run import verify_published; verify_published()'
-          PYTHONPATH=scripts:. python -c 'from forward_gs_quant_settlement import verify_published; print({"verified_gs_openings": verify_published()})'
+          # verify_published_lock and every applicable native receipt are mandatory.
+          PYTHONPATH=scripts:. python -c 'from intraday_watch import verify_publication; verify_publication()'
 
       # An early preopen GitHub job keeps its frozen plan and observes a
       # fresh quote batch 4 minutes after the real XNYS open. Triggered from

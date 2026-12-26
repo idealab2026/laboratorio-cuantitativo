@@ -14,6 +14,7 @@ REPOSITORY = RELEASE | {"tests/live-session.test.mjs", "scripts/private_disclosu
 # Institutionally reviewed web/PDF research templates and their source manifest.
 REPOSITORY |= {"scripts/clock_wakeup.py", "scripts/test_clock_wakeup.py"}
 REPOSITORY |= {"scripts/intraday_watch.py", "scripts/test_intraday_watch.py"}
+REPOSITORY |= {"scripts/clock_guard.py", "scripts/clock_preflight.py", "scripts/test_clock_guard.py"}
 REPOSITORY.add("tests/methodology-reader.test.mjs")
 REPOSITORY.update({"scripts/thesis_contract.py","scripts/test_thesis_contract.py",
                    "scripts/sync_thesis_framework.mjs","docs/THESIS_HIMS_BINDINGS.json"})

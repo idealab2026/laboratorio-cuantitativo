@@ -18,8 +18,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import intraday_watch as watch
 import operational_clock as op
-from forward_genetic_settlement import LEDGER, settle_genetic
-from AGENTE.genetic_invest_agent.forward_portfolio import _new_state
+from clock_guard import checks_slot
 
 
 class IntradayTests(unittest.TestCase):
@@ -132,7 +131,10 @@ class IntradayTests(unittest.TestCase):
         self.assertGreaterEqual(self.times[2] - self.times[1], 4 * watch.MINUTE)
         self.assertEqual(len(self.saved), 3)
 
+    @checks_slot("IL-044")
     def test_delayed_genetic_close_gets_one_new_read_and_no_replay(self):
+        from forward_genetic_settlement import LEDGER, settle_genetic
+        from AGENTE.genetic_invest_agent.forward_portfolio import _new_state
         import forward_genetic_settlement as genetic
         original = _new_state()
         original.update(last_session=self.market["previous"], cash=99000.,
@@ -180,7 +182,10 @@ class IntradayTests(unittest.TestCase):
         self.assertEqual(self.report["slots"]["IL-044"]["fills_count"], 1)
         self.assertTrue(self.report["slots"]["IL-044"]["session_fill_reconciled"])
 
+    @checks_slot("IL-044")
     def test_refresh_never_executes_an_older_minute_or_reopens_pending_orders(self):
+        from forward_genetic_settlement import LEDGER, settle_genetic
+        from AGENTE.genetic_invest_agent.forward_portfolio import _new_state
         import forward_genetic_settlement as genetic
         path = self.root / LEDGER
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -204,7 +209,10 @@ class IntradayTests(unittest.TestCase):
             engine.assert_not_called()
             self.assertEqual(op._read(path), current)
 
+    @checks_slot("IL-044")
     def test_extra_read_is_skipped_during_closing_window_and_after_late_wake(self):
+        from forward_genetic_settlement import LEDGER, settle_genetic
+        from AGENTE.genetic_invest_agent.forward_portfolio import _new_state
         path = self.root / LEDGER
         path.parent.mkdir(parents=True, exist_ok=True)
         b = _new_state()
@@ -221,7 +229,10 @@ class IntradayTests(unittest.TestCase):
                 lambda delay: self.advance(delay + 60)))
             vendor.assert_not_called()
 
+    @checks_slot("IL-044")
     def test_short_crossing_between_old_polls_is_sold_once_and_published_immediately(self):
+        from forward_genetic_settlement import LEDGER, settle_genetic
+        from AGENTE.genetic_invest_agent.forward_portfolio import _new_state
         # A fresh lower minute between two higher samples, repeated below
         # the stop and followed by a rebound. No daily low or future data.
         start = self.open + 17 * watch.MINUTE

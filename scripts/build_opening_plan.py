@@ -206,7 +206,7 @@ def explain_inactive_plan(slot, book, track, target, previous, week_close):
                 return
 
 
-def plan_at(commit, target, previous, *, display_week_close=None):
+def plan_at(commit, target, previous, *, display_week_close=None, blocked=None):
     @lru_cache(maxsize=None)
     def read(path):
         result = git("show", f"{commit}:{path}")
@@ -222,13 +222,23 @@ def plan_at(commit, target, previous, *, display_week_close=None):
         slot = registry.get(source_id)
         if not slot or not 10 <= int(slot[3:]) <= 44:
             continue
-        filename, key = source_for(source_id)
-        doc, _ = read(filename) if filename else (None, None)
-        book, _, _ = signal_book(source_id, source_book(doc, filename, key) if filename else None,
-                                 filename, doc, read_source=read)
-        tracks[slot] = plan_track(slot, book, target, previous)
-        if display_week_close:
-            explain_inactive_plan(slot, book, tracks[slot], target, previous, display_week_close)
+        # Historical exports stay strict. Only the live clock can quarantine a
+        # single broken data source, preserving the original Git snapshot.
+        if blocked is not None and (slot in blocked or 28 <= int(slot[3:]) <= 36):
+            continue
+        try:
+            filename, key = source_for(source_id)
+            doc, _ = read(filename) if filename else (None, None)
+            book, _, _ = signal_book(source_id, source_book(doc, filename, key) if filename else None,
+                                     filename, doc, read_source=read)
+            tracks[slot] = plan_track(slot, book, target, previous)
+            if display_week_close:
+                explain_inactive_plan(slot, book, tracks[slot], target, previous, display_week_close)
+        except Exception as exc:
+            if blocked is None:
+                raise
+            from clock_guard import block
+            block(blocked, [slot], "plan_failed", exc)
     return tracks
 
 

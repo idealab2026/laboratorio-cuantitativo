@@ -57,7 +57,7 @@ def _write(path, doc):
     os.replace(tmp, path)
 
 
-def clock_plan(now, market, tracks, commit, *, fx_reference=None, gs_lanes=None, debate_lane=None):
+def clock_plan(now, market, tracks, commit, *, fx_reference=None, gs_lanes=None, debate_lane=None, blocked=None):
     if now.tzinfo is None or not market or not (
             market["open"] - PREOPEN_HORIZON <= now < market["open"]):
         raise ValueError("A new opening may only be locked before that opening")
@@ -65,9 +65,7 @@ def clock_plan(now, market, tracks, commit, *, fx_reference=None, gs_lanes=None,
         raise ValueError("Source Git commit SHA required")
     from market_data.revisions import unavailable_symbols
     suspended = unavailable_symbols(market["session"])
-    slots = {}
-    for slot in ACTIVE:
-        record = tracks.get(slot)
+    def build_lane(slot, record):
         status = record.get("status") if isinstance(record, dict) else "unavailable"
         source_session = record.get("session") if isinstance(record, dict) else None
         eligible = status == "recorded" and source_session == market["previous"]
@@ -129,7 +127,7 @@ def clock_plan(now, market, tracks, commit, *, fx_reference=None, gs_lanes=None,
                            "target_weight": weight, "limit_price": limit})
             if ahp_recovery is not None:
                 orders[-1]["recovery_decided_at_utc"] = ahp_recovery["decided_at_utc"]
-        slots[slot] = {
+        lane = {
             "source_status": status, "source_session": source_session,
             "exit_only_ready": exit_only_ready,
             "exit_only_due": bool(recovery_due),
@@ -150,20 +148,32 @@ def clock_plan(now, market, tracks, commit, *, fx_reference=None, gs_lanes=None,
         }
         # Preserve every signed instruction for native reconciliation. Only
         # executable instruments enter the quote budget and public waiting list.
-        names = {o["ticker"] for o in slots[slot]["orders"]}
+        names = {o["ticker"] for o in lane["orders"]}
         if isinstance(record, dict):
             names.update(record.get("holdings", []))
         excluded = sorted(suspended & names)
         if excluded:
-            slots[slot]["suspended_symbols"] = excluded
-            slots[slot]["monitor_tickers"] = sorted(set(slots[slot]["monitor_tickers"]) - suspended)
+            lane["suspended_symbols"] = excluded
+            lane["monitor_tickers"] = sorted(set(lane["monitor_tickers"]) - suspended)
+        return lane
+
+    slots = {}
+    for slot in ACTIVE:
+        try:
+            slots[slot] = build_lane(slot, None if blocked and slot in blocked else tracks.get(slot))
+        except Exception as exc:
+            if blocked is None:
+                raise
+            from clock_guard import block
+            block(blocked, [slot], "plan_failed", exc)
+            slots[slot] = build_lane(slot, None)
     lock = {"schema": SCHEMA, "session": market["session"],
             "previous_session": market["previous"], "source_commit": commit,
             "open_at_utc": timestamp(market["open"]),
             "prepared_at_utc": timestamp(now), "slots": slots}
     if gs_lanes is not None:
-        from gs_quant_paper import NAMES
-        if not isinstance(gs_lanes, dict) or set(gs_lanes) != set(NAMES):
+        from clock_guard import GROUPS
+        if not isinstance(gs_lanes, dict) or set(gs_lanes) != set(GROUPS["gs"]):
             raise ValueError("Invalid GS cohort lanes")
         lock["gs_lanes"] = copy.deepcopy(gs_lanes)
     if debate_lane is not None:
@@ -180,6 +190,8 @@ def clock_plan(now, market, tracks, commit, *, fx_reference=None, gs_lanes=None,
                 fx_reference["rate_usd_per_eur"] <= 0):
             raise ValueError("Invalid or mismatched pre-opening FX evidence")
         lock["fx_reference"] = copy.deepcopy(fx_reference)
+    if blocked:
+        lock["engine_blocks"] = dict(blocked)
     lock["lock_sha256"] = digest(lock)
     return lock
 
@@ -445,6 +457,8 @@ def status_report(lock, now, market, quotes, prior=None, *, run_id=None):
                 "status": "waiting_open_observation" if lane.get("ready") else "not_ready",
                 "fills": 0}))
             for slot, lane in lock["gs_lanes"].items()}
+    if (prior or {}).get("debate", {}).get("opening"):
+        result["debate"] = copy.deepcopy(prior["debate"])
     return result
 
 
@@ -493,6 +507,7 @@ def budgeted_quote_targets(lock, prior=None, *, limit=LIMIT, now=None, market=No
     if type(limit) is not int or limit < 1:
         raise ValueError("Positive hard quote budget required")
     prior = matching_prior_report(lock, prior)
+    blocked = session_blocks(lock, prior)
     settled = (prior or {}).get("slots", {})
     requested, omitted = set(), {}
     slots = lock["slots"]
@@ -505,7 +520,7 @@ def budgeted_quote_targets(lock, prior=None, *, limit=LIMIT, now=None, market=No
     )
     priority += sorted(set(slots) - set(priority))
     for slot in priority:
-        if slot not in slots:
+        if slot not in slots or slot in blocked:
             continue
         lane = slots[slot]
         # A settled lane only needs its monitoring stops, not replayed orders.
@@ -587,6 +602,8 @@ def budgeted_quote_targets(lock, prior=None, *, limit=LIMIT, now=None, market=No
     if (lock.get("gs_lanes") and now is not None and market and market.get("open")
             and market["open"] <= now <= market["open"] + timedelta(minutes=30)):
         for slot, lane in sorted(lock.get("gs_lanes", {}).items()):
+            if slot in blocked:
+                continue
             if not lane.get("ready") or (prior or {}).get("gs_lanes", {}).get(slot, {}).get("status") in (
                     "settled_native_paper", "already_settled"):
                 continue
@@ -597,7 +614,7 @@ def budgeted_quote_targets(lock, prior=None, *, limit=LIMIT, now=None, market=No
             else:
                 requested |= needed
     lane = lock.get("debate_lane")
-    if (lane and now is not None and market and market.get("open")
+    if (lane and "IL-R002" not in blocked and now is not None and market and market.get("open")
             and market["open"] <= now <= market["open"] + timedelta(minutes=30)
             and (prior or {}).get("debate", {}).get("status") not in
             ("settled_native_paper", "already_settled")):
@@ -851,6 +868,349 @@ def reconcile_genetic(report, book):
         genetic_lane["native_marker"] = summary["latest_marker"]
 
 
+def _apply_evidence(report, evidence, lock, prior, now, market):
+    from clock_guard import GROUPS
+    for slot, result in evidence.items():
+        lane = report["slots"][slot]
+        lane["native_settlement"] = result["status"]
+        if result.get("pending_open_unfilled"):
+            # One independently observed protective stop is NOT proof
+            # that the unrelated frozen opening BUY was executed.
+            lane["pending_open_unfilled"] = result["pending_open_unfilled"]
+            lane["opening_order_execution"] = "unfilled_not_a_native_trade"
+        if (slot in {f"IL-{n:03d}" for n in range(19, 28)} and
+                result["status"] == "awaiting_verified_weekly_exit_quotes"):
+            required = lock["slots"][slot].get("monitor_tickers", [])
+            missing = result.get("missing", [])
+            if (not isinstance(missing, list) or
+                    not set(missing).issubset(set(required))):
+                raise ValueError("Unexpected weekly exit missing-quote diagnostic")
+            lane["weekly_exit_diagnostic"] = {
+                "required_tickers": required,
+                "missing_tickers": missing,
+                "valid_count": result.get("valid_count", 0),
+                "required_count": result.get("required_count", len(required)),
+                "checked_at_utc": timestamp(now),
+                "closing_cutoff_at_utc": timestamp(market["close"]),
+                "price_scope": "observed_preclose_paper_only",
+            }
+        if (slot in GROUPS["weekly"] and result["status"] == "settled_native_paper"
+                and "unfilled_open_quotes" in result and not result["unfilled_open_quotes"]):
+            lane.pop("opening_quote_isolation", None)
+        if ((slot in {f"IL-{n:03d}" for n in range(11, 18)}
+                and result.get("sizing_reference"))
+                or (slot in ({f"IL-{n:03d}" for n in range(19, 28)}
+                          | {f"IL-{n:03d}" for n in range(40, 44)})
+                    and result.get("unfilled_open_quotes"))
+                or (slot in ("IL-037", "IL-044") and
+                    (result.get("unfilled_open_quotes") or
+                     result.get("missing_held_quotes")))):
+            missing_open = result.get("unfilled_open_quotes", [])
+            locked_open = {order["ticker"] for order in lock["slots"][slot]["orders"]}
+            if not set(missing_open) <= locked_open:
+                raise ValueError(f"{slot}: missing-quote diagnostic violates frozen orders")
+            lane["opening_quote_isolation"] = {
+                "unfilled_tickers": missing_open,
+                "missing_held_quotes": result.get("missing_held_quotes", []),
+                "sizing_reference": result.get("sizing_reference", "frozen_order_budget"),
+                "scope": "paper_forward_open_only",
+                "checked_at_utc": timestamp(now)}
+        if slot in {f"IL-{n:03d}" for n in range(11, 18)}:
+            record_opening_quote_diagnostic(
+                lane, (prior or {}).get("slots", {}).get(slot, {}),
+                lock["slots"][slot], result, now, market)
+        if result["status"] == "settled_native_paper":
+            lane["status"] = "native_forward_settled"
+            lane["fills"] = result["operations"]
+            lane["fills_count"] = result["fills"]
+            lane["native_marker"] = result["marker"]
+        elif result["status"] == "already_settled" and not (
+                lane.get("status") == "native_forward_settled"):
+            # Reconciliation evidence exists in the source book even if the
+            # public status was lost. Do not fabricate any missing per-trade info.
+            lane["status"] = "native_forward_settled"
+            lane["fills_count"] = result["fills"]
+            lane["native_marker"] = result["marker"]
+            lane["fills"] = []
+        else:
+            publish_missed_open(lane, result)
+
+
+def _timesfm_receipts(report, lock, market, read, frozen):
+    # TimesFM weekly IL-040 may sell independently observed USD stocks
+    # in several preclose polls, but each needs the same-poll EURUSD mark.
+    # Reconstruct its FULL session activity from immutable per-stock
+    # records so a later tick cannot visually erase earlier real sales.
+    from forward_timesfm_settlement import (
+        COHORTS as TF_COHORTS, event_key as tf_event_key,
+        verified_weekly_exit_fills)
+    tf_path, tf_config, _ = TF_COHORTS["weekly"]
+    tf_live = read(tf_path)
+    tf_start = frozen(lock["source_commit"], tf_path)
+    tf_original = tf_start["books"]["timesfm"]
+    if tf_original["positions"]:
+        tf_prefix = tf_event_key("IL-040", market["session"], "exit_symbol") + ":"
+        if any(key.startswith(tf_prefix)
+               for key in tf_live.get("forward_executions", {})):
+            tf_policy = read(tf_config)["execution"]
+            session_fills = verified_weekly_exit_fills(
+                lock, market, tf_start, tf_live, tf_policy)
+            if not session_fills:
+                raise ValueError("TimesFM exit markers without original fills")
+            tf_markers = tf_live["forward_executions"]
+            all_complete = tf_event_key("IL-040", market["session"], "exit")
+            final_marker = tf_markers.get(all_complete)
+            last_symbol = session_fills[-1]["ticker"]
+            marker = final_marker or tf_markers[tf_prefix + last_symbol]
+            lane = report["slots"]["IL-040"]
+            lane["status"] = "native_forward_settled"
+            lane["native_settlement"] = "settled_native_paper"
+            lane["native_marker"] = marker
+            lane["fills_count"] = len(session_fills)
+            lane["fills"] = session_fills
+            lane["weekly_exit_progress"] = {
+                "closed_tickers": sorted(f["ticker"] for f in session_fills),
+                "remaining_tickers": sorted(tf_live["books"]["timesfm"]["positions"]),
+                "complete": not bool(tf_live["books"]["timesfm"]["positions"]),
+                "source": "observed_preclose_eur_symbol_isolated"}
+            lane["session_fill_reconciled"] = True
+
+
+def _weekly_receipts(report, selected, lock, market, read, frozen):
+    # Accumulate every verified weekly paper sale from this *session*,
+    # even if separate polls saw different symbols. A missing-price retry
+    # must not erase earlier closes from the published activity journal.
+    from forward_weekly_ml_settlement import (
+        LEDGER as WEEKLY_LEDGER, SLOTS as WEEKLY_SLOTS, _exit_key as weekly_exit_key)
+    weekly_ledger = read(WEEKLY_LEDGER)
+    frozen_weekly = frozen(lock["source_commit"], WEEKLY_LEDGER)
+    for slot, book_name in WEEKLY_SLOTS.items():
+        if slot not in selected:
+            continue
+        lane = report["slots"].get(slot)
+        if not lane:
+            continue
+        book = weekly_ledger["strategies"][book_name]
+        original = frozen_weekly["strategies"][book_name]
+        prefix = weekly_exit_key(slot, market["session"]) + ":"
+        closed_events = [
+            e for e in book.get("events", [])
+            if e.get("date") == market["session"]
+            and e.get("execution") == "observed_preclose_paper"
+            and e.get("idempotency_key", "").startswith(prefix)]
+        if not closed_events:
+            continue
+        expected = set(lock["slots"][slot].get("monitor_tickers", []))
+        expected |= set(lock["slots"][slot].get("suspended_symbols", [])) & set(original["positions"])
+        if expected != set(original["positions"]):
+            raise ValueError(f"{slot}: weekly sold names differ from locked holdings")
+        by_symbol = {e["ticker"]: e for e in closed_events}
+        if (len(by_symbol) != len(closed_events)
+                or set(by_symbol) | set(book["positions"]) != expected
+                or set(by_symbol) & set(book["positions"])):
+            raise ValueError(f"{slot}: inconsistent partial weekly exits")
+        fills = []
+        for symbol, e in by_symbol.items():
+            key = prefix + symbol
+            marker = book.get("forward_executions", {}).get(key)
+            if (not marker or marker.get("mode") != "weekly_observed_exit_symbol"
+                    or marker.get("lock_sha256") != lock["lock_sha256"]
+                    or marker.get("source_commit") != lock["source_commit"]
+                    or marker.get("fill_tickers") != [symbol]
+                    or e.get("lock_sha256") != lock["lock_sha256"]
+                    or e.get("source_commit") != lock["source_commit"]
+                    or e.get("idempotency_key") != key):
+                raise ValueError(f"{slot}: weekly sale lacks immutable native marker")
+            fills.append({"ticker": symbol, "side": "sell",
+                          "quantity": e["shares"], "price": e["price"],
+                          "fee": e["fee"], "observed_at_utc": e["observed_at_utc"]})
+        fills.sort(key=lambda v: (v["observed_at_utc"], v["ticker"]))
+        final_key = weekly_exit_key(slot, market["session"])
+        all_markers = book["forward_executions"]
+        marker = all_markers.get(final_key) or all_markers[prefix + fills[-1]["ticker"]]
+        lane["status"] = "native_forward_settled"
+        lane["native_marker"] = marker
+        lane["fills_count"] = len(fills)
+        lane["fills"] = fills
+        lane["weekly_exit_progress"] = {
+            "closed_tickers": sorted(by_symbol),
+            "remaining_tickers": sorted(book["positions"]),
+            "complete": not bool(book["positions"]),
+            "source": "observed_preclose_paper_symbol_isolated"}
+        lane["session_fill_reconciled"] = True
+
+
+def _classic_receipts(report, selected, lock, read, frozen):
+    # A classic book can sell more than one frozen position during separate
+    # intraday polls; its latest marker never represents the daily total.
+    from classic_forward_settlement import (
+        LEDGER as CLASSIC_LEDGER, CONFIG as CLASSIC_CONFIG,
+        SLOTS as CLASSIC_SLOTS, summarize_session_fills as summarize_classic)
+    classic_book = read(CLASSIC_LEDGER)
+    frozen_classic = frozen(lock["source_commit"], CLASSIC_LEDGER)
+    classic_policy = read(CLASSIC_CONFIG)["execution"]
+    for slot, name in CLASSIC_SLOTS.items():
+        if slot not in selected:
+            continue
+        lane = report["slots"].get(slot)
+        if not lane or lane.get("status") != "native_forward_settled":
+            continue
+        summary = summarize_classic(
+            classic_book["books"][name], frozen_classic["books"][name],
+            report["session"], lock["lock_sha256"],
+            lock["source_commit"], classic_policy["commission"])
+        lane["fills_count"] = summary["fills_count"]
+        lane["fills"] = summary["fills"]
+        lane["native_markers"] = summary["native_markers"]
+        lane["session_fill_reconciled"] = True
+        if summary["latest_marker"] is not None:
+            lane["native_marker"] = summary["latest_marker"]
+
+
+def _settle_engine(group, selected, report, lock, now, market, quotes, prior, omissions, read, frozen):
+    """Build an isolated proposal for one engine. Never mutate the working tree."""
+    args = (lock, now, market, quotes)
+    if group == "gs":
+        from forward_gs_quant_settlement import settle_gs
+        changes, evidence = settle_gs(*args, read=read, original=frozen, omitted=omissions,
+                                      only_slots=selected)
+        if set(evidence) != selected:
+            raise ValueError("Missing or unexpected GS evidence")
+        for slot, result in evidence.items():
+            lane = lock["gs_lanes"][slot]
+            if lane.get("suspended_symbols"):
+                result["suspended_symbols"] = lane["suspended_symbols"]
+                if not lane.get("ready"):
+                    result["reason"] = lane["reason"]
+            report["gs_lanes"][slot] = result
+        return changes
+
+    if group == "debate":
+        from multi_agent.run import LEDGER, observed_openings, settle_open
+        if os.environ.get("MIDAS_YAHOO_RIGHTS_CONFIRMED") != "true":
+            report["debate"] = {"status": "source_rights_gate"}
+            return {}
+        if "IL-R002" in omissions:
+            report["debate"] = {"status": "quote_capacity_blocked"}
+            return {}
+        book = read(LEDGER)
+        result, status = settle_open(book, frozen(lock["source_commit"], LEDGER),
+                                     lock["debate_lane"], lock, now, market, quotes)
+        report["debate"] = {"status": status}
+        if status in ("settled_native_paper", "already_settled"):
+            openings = observed_openings(result, market["session"])
+            if openings:
+                report["debate"]["opening"] = openings[0]
+        return {LEDGER: result} if result != book else {}
+
+    options = dict(reader=read, frozen=frozen)
+    if group == "monthly":
+        from native_forward_settlement import settle_native as settle
+        options = dict(read=read, original=frozen, only_slots=selected)
+    elif group == "classic":
+        from classic_forward_settlement import settle_classic as settle
+        options["only_slots"] = selected
+    elif group == "weekly":
+        from forward_weekly_ml_settlement import settle_weekly as settle
+        options["only_slots"] = selected
+    elif group == "timesfm":
+        from forward_timesfm_settlement import settle_timesfm as settle
+        options["only_slots"] = selected
+    elif group == "genetic":
+        from forward_genetic_settlement import settle_genetic as settle
+    elif group == "ahp":
+        from forward_ahp_settlement import settle_ahp as settle
+    else:
+        raise ValueError("Unknown settlement engine")
+    changes, evidence = settle(*args, **options)
+    if set(evidence) != selected:
+        raise ValueError("Missing or unexpected engine evidence")
+    _apply_evidence(report, evidence, lock, prior, now, market)
+
+    def candidate(path):
+        return changes[path] if path in changes else read(path)
+
+    if group == "classic":
+        _classic_receipts(report, selected, lock, candidate, frozen)
+    elif group == "weekly":
+        _weekly_receipts(report, selected, lock, market, candidate, frozen)
+    elif "IL-040" in selected:
+        _timesfm_receipts(report, lock, market, candidate, frozen)
+    elif group == "genetic" and report["slots"]["IL-044"]["status"] == "native_forward_settled":
+        from forward_genetic_settlement import LEDGER
+        reconcile_genetic(report, candidate(LEDGER))
+    return changes
+
+
+def session_blocks(lock, prior):
+    """A later check can add a block, but cannot lift one or change its first cause."""
+    from clock_guard import preflight_blocks
+    return {**preflight_blocks(), **(prior or {}).get("engine_blocks", {}),
+            **lock.get("engine_blocks", {})}
+
+
+def settle_engines(report, lock, now, market, quotes, prior, omissions):
+    """Validate shared inputs once, then stage independent, reconciled changes.
+
+    A failed batch has no side effects. Evaluate its owners individually against
+    the same frozen inputs and quote sample. Never retry a published trade.
+    """
+    from functools import lru_cache
+    from clock_guard import GROUPS, annotate, block
+    from native_forward_settlement import _source_at
+    verify_prepared_lock(lock, market)
+    verify_lock(lock, market, now)
+    prior = matching_prior_report(lock, prior)
+    blocks = session_blocks(lock, prior)
+    updates = {}
+    original = lru_cache(maxsize=None)(_source_at)
+
+    @lru_cache(maxsize=None)
+    def current(path):
+        return _read(ROOT / path)
+
+    for group, slots in GROUPS.items():
+        enabled = set(slots) - blocks.keys()
+        if not enabled or (group == "gs" and not lock.get("gs_lanes")) or (
+                group == "debate" and not lock.get("debate_lane")):
+            continue
+        staged = {}
+
+        def read(path):
+            return copy.deepcopy(staged[path] if path in staged else current(path))
+
+        def frozen(commit, path):
+            return copy.deepcopy(original(commit, path))
+
+        def attempt(selected):
+            draft = copy.deepcopy(report)
+            changes = _settle_engine(group, selected, draft, copy.deepcopy(lock), now,
+                                     dict(market), copy.deepcopy(quotes), prior, omissions, read, frozen)
+            # Reject non-serializable or non-finite output before committing any lane.
+            json.dumps([changes, draft], allow_nan=False)
+            staged.update(changes)
+            report.update(draft)
+
+        try:
+            attempt(enabled)
+        except Exception as exc:
+            if len(enabled) == 1:
+                block(blocks, enabled, "settlement_failed", exc)
+            else:
+                print("::warning::MIDAS isolating " + group + " (" + type(exc).__name__ + ")")
+                for slot in sorted(enabled):
+                    try:
+                        attempt({slot})
+                    except Exception as error:
+                        block(blocks, [slot], "settlement_failed", error)
+        if updates.keys() & staged.keys():
+            raise ValueError("Two native settlers attempted to own the same canonical book")
+        updates.update(staged)
+    annotate(report, blocks)
+    report["settlement"] = "native_forward_010_through_027_037_through_044"
+    return updates
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--stage", choices=("auto", "prepare", "observe"), required=True)
@@ -891,8 +1251,12 @@ def main(argv=None):
                                   "lock_sha256": existing["lock_sha256"]}))
                 return 0
         from build_opening_plan import plan_at
+        from clock_guard import GROUPS, annotate, block, preflight_blocks
+        blocked = preflight_blocks()
         sha = _repo_commit()
-        sources = plan_at(sha, market["session"], market["previous"])
+        sources = plan_at(sha, market["session"], market["previous"], blocked=blocked)
+        if not sources and not set(ACTIVE) <= blocked.keys():
+            raise ValueError("Shared opening registry missing")
         fx_required = any(
             sources.get(slot, {}).get("status") == "recorded"
             and sources[slot].get("orders")
@@ -900,29 +1264,43 @@ def main(argv=None):
         )
         # Freeze FX before opening, never fetch yesterday's FX after opening
         # for a trade that ought to have executed earlier.
-        fx = freeze_timesfm_entry_fx(now, market) if fx_required else None
+        try:
+            fx = freeze_timesfm_entry_fx(now, market) if fx_required else None
+        except Exception as exc:
+            # TimesFM still validates exits separately against fresh intraday FX.
+            print("::warning::MIDAS TimesFM FX unavailable " + type(exc).__name__)
+            fx = None
         # Never backdate FX capture to the scheduler's intended 09:20 call.
         now = datetime.now(UTC)
-        from forward_gs_quant_settlement import freeze_cohort
         from market_data.revisions import load_effective
-        from gs_quant_paper import NAMES
-        previous_source = None
+        # The previous OHLC view is shared by GS and Debate. Neither may
+        # substitute other prices if this common dependency fails.
         try:
             previous_source = load_effective(ROOT / "market_data/snapshots", market["previous"])
-            gs_lanes = freeze_cohort(_read(ROOT / "data/gs-quant-paper.json"), previous_source,
-                                     market, now)
         except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
-            print("GS preopen source unavailable: " + type(exc).__name__, file=sys.stderr)
-            gs_lanes = {slot: {"ready": False, "reason": "source_unavailable"} for slot in NAMES}
-        debate_lane = None
-        if previous_source and os.environ.get("MIDAS_YAHOO_RIGHTS_CONFIRMED") == "true":
-            from multi_agent.run import LEDGER, freeze_open
+            previous_source = None
+            block(blocked, GROUPS["gs"] + GROUPS["debate"], "source_failed", exc)
+        gs_lanes = {}
+        if previous_source and set(GROUPS["gs"]) - blocked.keys():
             try:
+                from forward_gs_quant_settlement import freeze_cohort
+                gs_lanes = freeze_cohort(_read(ROOT / "data/gs-quant-paper.json"), previous_source,
+                                         market, now)
+            except Exception as exc:
+                block(blocked, GROUPS["gs"], "plan_failed", exc)
+        for slot in GROUPS["gs"]:
+            if slot in blocked:
+                gs_lanes[slot] = {"ready": False, "reason": blocked[slot]}
+        debate_lane = None
+        if (previous_source and "IL-R002" not in blocked and
+                os.environ.get("MIDAS_YAHOO_RIGHTS_CONFIRMED") == "true"):
+            try:
+                from multi_agent.run import LEDGER, freeze_open
                 debate_lane = freeze_open(_read(ROOT / LEDGER), previous_source, market, now)
-            except (OSError, ValueError, KeyError, TypeError) as exc:
-                print("Debate Alpha preopen source unavailable: " + type(exc).__name__, file=sys.stderr)
+            except Exception as exc:
+                block(blocked, GROUPS["debate"], "plan_failed", exc)
         lock = clock_plan(now, market, sources, sha, fx_reference=fx, gs_lanes=gs_lanes,
-                          debate_lane=debate_lane)
+                          debate_lane=debate_lane, blocked=blocked)
         _write(args.lock, lock)
         report = {"schema": SCHEMA, "session": lock["session"],
                   "previous_session": lock["previous_session"],
@@ -950,6 +1328,7 @@ def main(argv=None):
                                          if lane.get("suspended_symbols")}}
                                for slot, lane in gs_lanes.items()},
                   "note": "Pre-opening decisions only. Not a broker or a confirmed forward fill."}
+        annotate(report, blocked)
     else:
         if now < market["open"]:
             print(json.dumps({"status": "observation_not_yet_due",
@@ -997,255 +1376,10 @@ def main(argv=None):
         for slot in quota_omissions:
             if slot in report["slots"] and report["slots"][slot]["status"] not in ("native_forward_settled",):
                 report["slots"][slot]["quote_capacity_blocked"] = True
-        from native_forward_settlement import settle_native
-        from forward_weekly_ml_settlement import SLOTS as WEEKLY_OPEN_SLOTS, settle_weekly
-        updated, evidence = settle_native(lock, now, market, quotes)
-        ml_updated, ml_evidence = settle_weekly(lock, now, market, quotes)
-        from classic_forward_settlement import settle_classic
-        classic_updated, classic_evidence = settle_classic(lock, now, market, quotes)
-        from forward_ahp_settlement import settle_ahp
-        ahp_updated, ahp_evidence = settle_ahp(lock, now, market, quotes)
-        from forward_timesfm_settlement import settle_timesfm
-        timesfm_updated, timesfm_evidence = settle_timesfm(lock, now, market, quotes)
-        from forward_genetic_settlement import settle_genetic
-        genetic_updated, genetic_evidence = settle_genetic(lock, now, market, quotes)
-        from forward_gs_quant_settlement import settle_gs
-        try:
-            gs_updated, gs_evidence = settle_gs(lock, now, market, quotes, omitted=quota_omissions)
-        except (OSError, ValueError, KeyError, TypeError, AttributeError, subprocess.CalledProcessError) as exc:
-            print("GS observation rejected: " + type(exc).__name__, file=sys.stderr)
-            gs_updated, gs_evidence = {}, {slot: {"status": "evidence_error", "fills": 0}
-                                          for slot in lock.get("gs_lanes", {})}
-        debate_updated = {}
-        if lock.get("debate_lane"):
-            from multi_agent.run import LEDGER, observed_openings, settle_open
-            from native_forward_settlement import _source_at
-            openings = []
-            status = "source_rights_gate"
-            if os.environ.get("MIDAS_YAHOO_RIGHTS_CONFIRMED") == "true":
-                status = "quote_capacity_blocked"
-                if "IL-R002" not in quota_omissions:
-                    try:
-                        book = _read(ROOT / LEDGER)
-                        frozen = _source_at(lock["source_commit"], LEDGER)
-                        result, status = settle_open(book, frozen, lock["debate_lane"],
-                                                     lock, now, market, quotes)
-                        if status in ("settled_native_paper", "already_settled"):
-                            openings = observed_openings(result, market["session"])
-                        if result != book:
-                            debate_updated[LEDGER] = result
-                    except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as exc:
-                        print("Debate Alpha observation rejected: " + type(exc).__name__, file=sys.stderr)
-                        status = "evidence_error"
-            report["debate"] = {"status": status}
-            if openings:
-                report["debate"]["opening"] = openings[0]
-        paths = [updated, ml_updated, classic_updated, ahp_updated, timesfm_updated,
-                 genetic_updated, gs_updated, debate_updated]
-        if sum(len(z) for z in paths) != len(set().union(*(set(z) for z in paths))):
-            raise ValueError("Two native settlers attempted to own the same canonical book")
-        for ledger_path, book in {**updated, **ml_updated, **classic_updated, **ahp_updated, **timesfm_updated, **genetic_updated, **gs_updated, **debate_updated}.items():
+        updates = settle_engines(report, lock, now, market, quotes, prior, quota_omissions)
+        for ledger_path, book in updates.items():
             _write(ROOT / ledger_path, book)
-        if "gs_lanes" in lock:
-            for slot, lane in lock["gs_lanes"].items():
-                if lane.get("suspended_symbols") and slot in gs_evidence:
-                    gs_evidence[slot]["suspended_symbols"] = lane["suspended_symbols"]
-                    if not lane.get("ready"):
-                        gs_evidence[slot]["reason"] = lane["reason"]
-            report["gs_lanes"] = gs_evidence
-        report["settlement"] = "native_forward_010_through_027_037_through_044"
-        for slot, result in {**evidence, **ml_evidence, **classic_evidence, **ahp_evidence, **timesfm_evidence, **genetic_evidence}.items():
-            lane = report["slots"][slot]
-            lane["native_settlement"] = result["status"]
-            if result.get("pending_open_unfilled"):
-                # One independently observed protective stop is NOT proof
-                # that the unrelated frozen opening BUY was executed.
-                lane["pending_open_unfilled"] = result["pending_open_unfilled"]
-                lane["opening_order_execution"] = "unfilled_not_a_native_trade"
-            if (slot in {f"IL-{n:03d}" for n in range(19, 28)} and
-                    result["status"] == "awaiting_verified_weekly_exit_quotes"):
-                required = lock["slots"][slot].get("monitor_tickers", [])
-                missing = result.get("missing", [])
-                if (not isinstance(missing, list) or
-                        not set(missing).issubset(set(required))):
-                    raise ValueError("Unexpected weekly exit missing-quote diagnostic")
-                lane["weekly_exit_diagnostic"] = {
-                    "required_tickers": required,
-                    "missing_tickers": missing,
-                    "valid_count": result.get("valid_count", 0),
-                    "required_count": result.get("required_count", len(required)),
-                    "checked_at_utc": timestamp(now),
-                    "closing_cutoff_at_utc": timestamp(market["close"]),
-                    "price_scope": "observed_preclose_paper_only",
-                }
-            if (slot in WEEKLY_OPEN_SLOTS and result["status"] == "settled_native_paper"
-                    and "unfilled_open_quotes" in result and not result["unfilled_open_quotes"]):
-                lane.pop("opening_quote_isolation", None)
-            if ((slot in {f"IL-{n:03d}" for n in range(11, 18)}
-                    and result.get("sizing_reference"))
-                    or (slot in ({f"IL-{n:03d}" for n in range(19, 28)}
-                              | {f"IL-{n:03d}" for n in range(40, 44)})
-                        and result.get("unfilled_open_quotes"))
-                    or (slot in ("IL-037", "IL-044") and
-                        (result.get("unfilled_open_quotes") or
-                         result.get("missing_held_quotes")))):
-                missing_open = result.get("unfilled_open_quotes", [])
-                locked_open = {order["ticker"] for order in lock["slots"][slot]["orders"]}
-                if not set(missing_open) <= locked_open:
-                    raise ValueError(f"{slot}: missing-quote diagnostic violates frozen orders")
-                lane["opening_quote_isolation"] = {
-                    "unfilled_tickers": missing_open,
-                    "missing_held_quotes": result.get("missing_held_quotes", []),
-                    "sizing_reference": result.get("sizing_reference", "frozen_order_budget"),
-                    "scope": "paper_forward_open_only",
-                    "checked_at_utc": timestamp(now)}
-            if slot in {f"IL-{n:03d}" for n in range(11, 18)}:
-                record_opening_quote_diagnostic(
-                    lane, (prior or {}).get("slots", {}).get(slot, {}),
-                    lock["slots"][slot], result, now, market)
-            if result["status"] == "settled_native_paper":
-                lane["status"] = "native_forward_settled"
-                lane["fills"] = result["operations"]
-                lane["fills_count"] = result["fills"]
-                lane["native_marker"] = result["marker"]
-            elif result["status"] == "already_settled" and not (
-                    lane.get("status") == "native_forward_settled"):
-                # Reconciliation evidence exists in the source book even if the
-                # public status was lost. Do not fabricate any missing per-trade info.
-                lane["status"] = "native_forward_settled"
-                lane["fills_count"] = result["fills"]
-                lane["native_marker"] = result["marker"]
-                lane["fills"] = []
-            else:
-                publish_missed_open(lane, result)
-        # TimesFM weekly IL-040 may sell independently observed USD stocks
-        # in several preclose polls, but each needs the same-poll EURUSD mark.
-        # Reconstruct its FULL session activity from immutable per-stock
-        # records so a later tick cannot visually erase earlier real sales.
-        from forward_timesfm_settlement import (
-            COHORTS as TF_COHORTS, event_key as tf_event_key,
-            verified_weekly_exit_fills)
-        from native_forward_settlement import _source_at as tf_frozen_source
-        tf_path, tf_config, _ = TF_COHORTS["weekly"]
-        tf_live = _read(ROOT / tf_path)
-        tf_start = tf_frozen_source(lock["source_commit"], tf_path)
-        tf_original = tf_start["books"]["timesfm"]
-        if tf_original["positions"]:
-            tf_prefix = tf_event_key("IL-040", market["session"], "exit_symbol") + ":"
-            if any(key.startswith(tf_prefix)
-                   for key in tf_live.get("forward_executions", {})):
-                tf_policy = _read(ROOT / tf_config)["execution"]
-                session_fills = verified_weekly_exit_fills(
-                    lock, market, tf_start, tf_live, tf_policy)
-                if not session_fills:
-                    raise ValueError("TimesFM exit markers without original fills")
-                tf_markers = tf_live["forward_executions"]
-                all_complete = tf_event_key("IL-040", market["session"], "exit")
-                final_marker = tf_markers.get(all_complete)
-                last_symbol = session_fills[-1]["ticker"]
-                marker = final_marker or tf_markers[tf_prefix + last_symbol]
-                lane = report["slots"]["IL-040"]
-                lane["status"] = "native_forward_settled"
-                lane["native_settlement"] = "settled_native_paper"
-                lane["native_marker"] = marker
-                lane["fills_count"] = len(session_fills)
-                lane["fills"] = session_fills
-                lane["weekly_exit_progress"] = {
-                    "closed_tickers": sorted(f["ticker"] for f in session_fills),
-                    "remaining_tickers": sorted(tf_live["books"]["timesfm"]["positions"]),
-                    "complete": not bool(tf_live["books"]["timesfm"]["positions"]),
-                    "source": "observed_preclose_eur_symbol_isolated"}
-                lane["session_fill_reconciled"] = True
-        # Accumulate every verified weekly paper sale from this *session*,
-        # even if separate polls saw different symbols. A missing-price retry
-        # must not erase earlier closes from the published activity journal.
-        from forward_weekly_ml_settlement import (
-            LEDGER as WEEKLY_LEDGER, SLOTS as WEEKLY_SLOTS, _exit_key as weekly_exit_key)
-        from native_forward_settlement import _source_at as read_original_weekly
-        weekly_ledger = _read(ROOT / WEEKLY_LEDGER)
-        frozen_weekly = read_original_weekly(lock["source_commit"], WEEKLY_LEDGER)
-        for slot, book_name in WEEKLY_SLOTS.items():
-            lane = report["slots"].get(slot)
-            if not lane:
-                continue
-            book = weekly_ledger["strategies"][book_name]
-            original = frozen_weekly["strategies"][book_name]
-            prefix = weekly_exit_key(slot, market["session"]) + ":"
-            closed_events = [
-                e for e in book.get("events", [])
-                if e.get("date") == market["session"]
-                and e.get("execution") == "observed_preclose_paper"
-                and e.get("idempotency_key", "").startswith(prefix)]
-            if not closed_events:
-                continue
-            expected = set(lock["slots"][slot].get("monitor_tickers", []))
-            expected |= set(lock["slots"][slot].get("suspended_symbols", [])) & set(original["positions"])
-            if expected != set(original["positions"]):
-                raise ValueError(f"{slot}: weekly sold names differ from locked holdings")
-            by_symbol = {e["ticker"]: e for e in closed_events}
-            if (len(by_symbol) != len(closed_events)
-                    or set(by_symbol) | set(book["positions"]) != expected
-                    or set(by_symbol) & set(book["positions"])):
-                raise ValueError(f"{slot}: inconsistent partial weekly exits")
-            fills = []
-            for symbol, e in by_symbol.items():
-                key = prefix + symbol
-                marker = book.get("forward_executions", {}).get(key)
-                if (not marker or marker.get("mode") != "weekly_observed_exit_symbol"
-                        or marker.get("lock_sha256") != lock["lock_sha256"]
-                        or marker.get("source_commit") != lock["source_commit"]
-                        or marker.get("fill_tickers") != [symbol]
-                        or e.get("lock_sha256") != lock["lock_sha256"]
-                        or e.get("source_commit") != lock["source_commit"]
-                        or e.get("idempotency_key") != key):
-                    raise ValueError(f"{slot}: weekly sale lacks immutable native marker")
-                fills.append({"ticker": symbol, "side": "sell",
-                              "quantity": e["shares"], "price": e["price"],
-                              "fee": e["fee"], "observed_at_utc": e["observed_at_utc"]})
-            fills.sort(key=lambda v: (v["observed_at_utc"], v["ticker"]))
-            final_key = weekly_exit_key(slot, market["session"])
-            all_markers = book["forward_executions"]
-            marker = all_markers.get(final_key) or all_markers[prefix + fills[-1]["ticker"]]
-            lane["status"] = "native_forward_settled"
-            lane["native_marker"] = marker
-            lane["fills_count"] = len(fills)
-            lane["fills"] = fills
-            lane["weekly_exit_progress"] = {
-                "closed_tickers": sorted(by_symbol),
-                "remaining_tickers": sorted(book["positions"]),
-                "complete": not bool(book["positions"]),
-                "source": "observed_preclose_paper_symbol_isolated"}
-            lane["session_fill_reconciled"] = True
-
-        # A classic book can sell more than one frozen position during separate
-        # intraday polls; its latest marker never represents the daily total.
-        from classic_forward_settlement import (
-            LEDGER as CLASSIC_LEDGER, CONFIG as CLASSIC_CONFIG,
-            SLOTS as CLASSIC_SLOTS, summarize_session_fills as summarize_classic)
-        from native_forward_settlement import _source_at as _read_frozen_classic
-        classic_book = _read(ROOT / CLASSIC_LEDGER)
-        frozen_classic = _read_frozen_classic(lock["source_commit"], CLASSIC_LEDGER)
-        classic_policy = _read(ROOT / CLASSIC_CONFIG)["execution"]
-        for slot, name in CLASSIC_SLOTS.items():
-            lane = report["slots"].get(slot)
-            if not lane or lane.get("status") != "native_forward_settled":
-                continue
-            summary = summarize_classic(
-                classic_book["books"][name], frozen_classic["books"][name],
-                report["session"], lock["lock_sha256"],
-                lock["source_commit"], classic_policy["commission"])
-            lane["fills_count"] = summary["fills_count"]
-            lane["fills"] = summary["fills"]
-            lane["native_markers"] = summary["native_markers"]
-            lane["session_fill_reconciled"] = True
-            if summary["latest_marker"] is not None:
-                lane["native_marker"] = summary["latest_marker"]
-        # Retain minute identities, never a reusable quote. A recent but
-        # unchanged minute is not proof of observing the newest close.
-        from forward_genetic_settlement import LEDGER as GENETIC_LEDGER
-        genetic_lane = report["slots"].get("IL-044")
-        if genetic_lane and genetic_lane.get("status") == "native_forward_settled":
-            reconcile_genetic(report, _read(ROOT / GENETIC_LEDGER))
+        # Retain minute identities, never a reusable quote.
         monitored = lock["slots"]["IL-044"].get("monitor_tickers", [])
         if monitored:
             report["quote_budget"]["genetic_quote_minutes"] = {

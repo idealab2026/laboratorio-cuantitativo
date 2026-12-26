@@ -77,7 +77,7 @@ def _read(path):
     return json.loads((ROOT / path).read_text(encoding="utf8"))
 
 
-def settle_gs(lock, now, market, quotes, *, read=_read, original=_source_at, omitted=None):
+def settle_gs(lock, now, market, quotes, *, read=_read, original=_source_at, omitted=None, only_slots=None):
     """Return canonical paper state and diagnostics; writes belong to the clock."""
     verify_lock(lock, market, now)
     lanes = lock.get("gs_lanes")
@@ -93,6 +93,8 @@ def settle_gs(lock, now, market, quotes, *, read=_read, original=_source_at, omi
     results = {}
     omitted = omitted or {}
     for slot, lane in lanes.items():
+        if only_slots is not None and slot not in only_slots:
+            continue
         book, source_book = current["books"][slot], frozen["books"][slot]
         marker = book.get("forward_executions", {}).get(market["session"])
         if marker:

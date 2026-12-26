@@ -9,10 +9,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from scripts.forward_open_il039 import prepare, observe, verify_plan
+from scripts.clock_guard import checks_slot
 
 UTC = timezone.utc
 
 
+@checks_slot("IL-039")
 class ForwardOpeningTest(unittest.TestCase):
     def setUp(self):
         self.open = datetime(2026, 11, 10, 14, 30, tzinfo=UTC)
