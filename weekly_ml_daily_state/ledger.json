@@ -10,13 +10,13 @@
   ],
   "initial_capital": 100000.0,
   "last_session": "2026-12-24",
-  "last_signal_session": "2026-12-18",
+  "last_signal_session": "2026-12-24",
   "outage_control": {
     "first_trading_session": "2026-11-05",
     "registered_at_utc": "2026-11-04T18:03:52+00:00"
   },
   "schema_version": 1,
-  "signal_hash": "45d5e247bb09961d8172e25164e32adea5e9dcd653140214923291f265421654",
+  "signal_hash": "692d9d1d4b2682c8a270c9d5295c74d3d4b5b60e50d41cb94018aea0a0868a77",
   "strategies": {
     "arima_return": {
       "cash": 85017.31500892897,
@@ -2693,6 +2693,11 @@
             "REGN"
           ],
           "type": "weekly_exit_contingency"
+        },
+        {
+          "count": 10,
+          "date": "2026-12-24",
+          "type": "signal_frozen"
         }
       ],
       "forward_executions": {
@@ -3348,14 +3353,75 @@
           "source_commit": "4c96a2457d6ce21a2fca5a37fe38ae2e5f1032af"
         }
       },
-      "last_signal_session": "2026-12-18",
+      "last_signal_session": "2026-12-24",
       "nav": 85017.31500892897,
       "outage_control": {
         "first_trading_session": "2026-11-18",
         "held_exits_require_future_observed_quote": true,
         "historical_fills_created": 0
       },
-      "pending": [],
+      "pending": [
+        {
+          "predicted_return": 0.046410354590995705,
+          "score": 0.046410354590995705,
+          "signal_date": "2026-12-24",
+          "ticker": "MRNA"
+        },
+        {
+          "predicted_return": 0.025402534953697806,
+          "score": 0.025402534953697806,
+          "signal_date": "2026-12-24",
+          "ticker": "MPWR"
+        },
+        {
+          "predicted_return": 0.024486968876791998,
+          "score": 0.024486968876791998,
+          "signal_date": "2026-12-24",
+          "ticker": "CDNS"
+        },
+        {
+          "predicted_return": 0.023534232622050018,
+          "score": 0.023534232622050018,
+          "signal_date": "2026-12-24",
+          "ticker": "EPAM"
+        },
+        {
+          "predicted_return": 0.02150814637625976,
+          "score": 0.02150814637625976,
+          "signal_date": "2026-12-24",
+          "ticker": "ULTA"
+        },
+        {
+          "predicted_return": 0.020194265741041544,
+          "score": 0.020194265741041544,
+          "signal_date": "2026-12-24",
+          "ticker": "PAYC"
+        },
+        {
+          "predicted_return": 0.020125271857442825,
+          "score": 0.020125271857442825,
+          "signal_date": "2026-12-24",
+          "ticker": "SNPS"
+        },
+        {
+          "predicted_return": 0.020047242611180294,
+          "score": 0.020047242611180294,
+          "signal_date": "2026-12-24",
+          "ticker": "PLTR"
+        },
+        {
+          "predicted_return": 0.019882542312569217,
+          "score": 0.019882542312569217,
+          "signal_date": "2026-12-24",
+          "ticker": "AMD"
+        },
+        {
+          "predicted_return": 0.019343617927050128,
+          "score": 0.019343617927050128,
+          "signal_date": "2026-12-24",
+          "ticker": "ACN"
+        }
+      ],
       "positions": {},
       "trades": [
         {
@@ -5150,6 +5216,11 @@
             "RSP"
           ],
           "type": "weekly_exit_contingency"
+        },
+        {
+          "count": 1,
+          "date": "2026-12-24",
+          "type": "signal_frozen"
         }
       ],
       "forward_executions": {
@@ -5278,9 +5349,15 @@
           "source_commit": "4c96a2457d6ce21a2fca5a37fe38ae2e5f1032af"
         }
       },
-      "last_signal_session": "2026-12-18",
+      "last_signal_session": "2026-12-24",
       "nav": 104402.46287495251,
-      "pending": [],
+      "pending": [
+        {
+          "score": 1.0,
+          "signal_date": "2026-12-24",
+          "ticker": "RSP"
+        }
+      ],
       "positions": {},
       "trades": [
         {
@@ -6049,6 +6126,11 @@
             "SPY"
           ],
           "type": "weekly_exit_contingency"
+        },
+        {
+          "count": 1,
+          "date": "2026-12-24",
+          "type": "signal_frozen"
         }
       ],
       "forward_executions": {
@@ -6177,9 +6259,15 @@
           "source_commit": "4c96a2457d6ce21a2fca5a37fe38ae2e5f1032af"
         }
       },
-      "last_signal_session": "2026-12-18",
+      "last_signal_session": "2026-12-24",
       "nav": 95731.55048876507,
-      "pending": [],
+      "pending": [
+        {
+          "score": 1.0,
+          "signal_date": "2026-12-24",
+          "ticker": "SPY"
+        }
+      ],
       "positions": {},
       "trades": [
         {
@@ -8896,6 +8984,11 @@
             "TTWO"
           ],
           "type": "weekly_exit_contingency"
+        },
+        {
+          "count": 10,
+          "date": "2026-12-24",
+          "type": "signal_frozen"
         }
       ],
       "forward_executions": {
@@ -9410,9 +9503,90 @@
           "source_commit": "4c96a2457d6ce21a2fca5a37fe38ae2e5f1032af"
         }
       },
-      "last_signal_session": "2026-12-18",
+      "last_signal_session": "2026-12-24",
       "nav": 84468.04307111722,
-      "pending": [],
+      "pending": [
+        {
+          "positive_votes": 5,
+          "predicted_return": 0.008319972020444277,
+          "rank_dispersion": 0.12333737886476603,
+          "score": 0.8529311520109067,
+          "signal_date": "2026-12-24",
+          "ticker": "MPC"
+        },
+        {
+          "positive_votes": 4,
+          "predicted_return": 0.006373897170843908,
+          "rank_dispersion": 0.21046760163747105,
+          "score": 0.8496932515337424,
+          "signal_date": "2026-12-24",
+          "ticker": "EXPE"
+        },
+        {
+          "positive_votes": 4,
+          "predicted_return": 0.005759973927960623,
+          "rank_dispersion": 0.1774018807592507,
+          "score": 0.8399795501022496,
+          "signal_date": "2026-12-24",
+          "ticker": "CRM"
+        },
+        {
+          "positive_votes": 5,
+          "predicted_return": 0.007588166732029151,
+          "rank_dispersion": 0.1857777042478939,
+          "score": 0.8260054533060668,
+          "signal_date": "2026-12-24",
+          "ticker": "CHTR"
+        },
+        {
+          "positive_votes": 5,
+          "predicted_return": 0.006284775516515129,
+          "rank_dispersion": 0.11102495499205083,
+          "score": 0.8168029993183369,
+          "signal_date": "2026-12-24",
+          "ticker": "INTU"
+        },
+        {
+          "positive_votes": 5,
+          "predicted_return": 0.0075467630792625945,
+          "rank_dispersion": 0.1254608819525521,
+          "score": 0.7956714383094751,
+          "signal_date": "2026-12-24",
+          "ticker": "IT"
+        },
+        {
+          "positive_votes": 5,
+          "predicted_return": 0.0053544920259801995,
+          "rank_dispersion": 0.11908444467517929,
+          "score": 0.794478527607362,
+          "signal_date": "2026-12-24",
+          "ticker": "GRMN"
+        },
+        {
+          "positive_votes": 5,
+          "predicted_return": 0.01298660440856881,
+          "rank_dispersion": 0.1927058535026049,
+          "score": 0.7927743694614859,
+          "signal_date": "2026-12-24",
+          "ticker": "ULTA"
+        },
+        {
+          "positive_votes": 5,
+          "predicted_return": 0.010202022308707943,
+          "rank_dispersion": 0.2548949507016923,
+          "score": 0.7718132242672121,
+          "signal_date": "2026-12-24",
+          "ticker": "CTSH"
+        },
+        {
+          "positive_votes": 4,
+          "predicted_return": 0.005841133512843896,
+          "rank_dispersion": 0.3037100522618151,
+          "score": 0.7713019768234491,
+          "signal_date": "2026-12-24",
+          "ticker": "CDW"
+        }
+      ],
       "positions": {},
       "trades": [
         {
@@ -12296,6 +12470,11 @@
             "TPL"
           ],
           "type": "weekly_exit_contingency"
+        },
+        {
+          "count": 10,
+          "date": "2026-12-24",
+          "type": "signal_frozen"
         }
       ],
       "forward_executions": {
@@ -12480,9 +12659,70 @@
           "source_commit": "993ec29146e5649fab520e8a768a0316dc75abc3"
         }
       },
-      "last_signal_session": "2026-12-18",
+      "last_signal_session": "2026-12-24",
       "nav": 107370.59028819733,
-      "pending": [],
+      "pending": [
+        {
+          "direction_probability": 0.6882967894467966,
+          "score": 0.6882967894467966,
+          "signal_date": "2026-12-24",
+          "ticker": "GPC"
+        },
+        {
+          "direction_probability": 0.6817212423602431,
+          "score": 0.6817212423602431,
+          "signal_date": "2026-12-24",
+          "ticker": "SHW"
+        },
+        {
+          "direction_probability": 0.6810360210978275,
+          "score": 0.6810360210978275,
+          "signal_date": "2026-12-24",
+          "ticker": "UNH"
+        },
+        {
+          "direction_probability": 0.6798952231674376,
+          "score": 0.6798952231674376,
+          "signal_date": "2026-12-24",
+          "ticker": "CVS"
+        },
+        {
+          "direction_probability": 0.6798863614274291,
+          "score": 0.6798863614274291,
+          "signal_date": "2026-12-24",
+          "ticker": "KHC"
+        },
+        {
+          "direction_probability": 0.6793783556472847,
+          "score": 0.6793783556472847,
+          "signal_date": "2026-12-24",
+          "ticker": "CHTR"
+        },
+        {
+          "direction_probability": 0.6773360906518261,
+          "score": 0.6773360906518261,
+          "signal_date": "2026-12-24",
+          "ticker": "ALLE"
+        },
+        {
+          "direction_probability": 0.6773259993888637,
+          "score": 0.6773259993888637,
+          "signal_date": "2026-12-24",
+          "ticker": "AOS"
+        },
+        {
+          "direction_probability": 0.6770652459019124,
+          "score": 0.6770652459019124,
+          "signal_date": "2026-12-24",
+          "ticker": "POOL"
+        },
+        {
+          "direction_probability": 0.6769985027655735,
+          "score": 0.6769985027655735,
+          "signal_date": "2026-12-24",
+          "ticker": "CL"
+        }
+      ],
       "positions": {},
       "trades": [
         {
@@ -15985,6 +16225,11 @@
             "ZBH"
           ],
           "type": "weekly_exit_contingency"
+        },
+        {
+          "count": 10,
+          "date": "2026-12-24",
+          "type": "signal_frozen"
         }
       ],
       "forward_executions": {
@@ -16641,14 +16886,65 @@
           "source_commit": "4c96a2457d6ce21a2fca5a37fe38ae2e5f1032af"
         }
       },
-      "last_signal_session": "2026-12-18",
+      "last_signal_session": "2026-12-24",
       "nav": 81375.95602209211,
       "outage_control": {
         "first_trading_session": "2026-11-18",
         "held_exits_require_future_observed_quote": true,
         "historical_fills_created": 0
       },
-      "pending": [],
+      "pending": [
+        {
+          "score": 0.4351039810222055,
+          "signal_date": "2026-12-24",
+          "ticker": "ORCL"
+        },
+        {
+          "score": 0.3695452345980921,
+          "signal_date": "2026-12-24",
+          "ticker": "CRWD"
+        },
+        {
+          "score": 0.2905979278751598,
+          "signal_date": "2026-12-24",
+          "ticker": "AMD"
+        },
+        {
+          "score": 0.2844415223120472,
+          "signal_date": "2026-12-24",
+          "ticker": "DDOG"
+        },
+        {
+          "score": 0.26188816196586423,
+          "signal_date": "2026-12-24",
+          "ticker": "FICO"
+        },
+        {
+          "score": 0.24969210785908436,
+          "signal_date": "2026-12-24",
+          "ticker": "PANW"
+        },
+        {
+          "score": 0.24368433106381004,
+          "signal_date": "2026-12-24",
+          "ticker": "FFIV"
+        },
+        {
+          "score": 0.2162376761673451,
+          "signal_date": "2026-12-24",
+          "ticker": "HPE"
+        },
+        {
+          "score": 0.21492579232704961,
+          "signal_date": "2026-12-24",
+          "ticker": "WDC"
+        },
+        {
+          "score": 0.21245547284117353,
+          "signal_date": "2026-12-24",
+          "ticker": "STX"
+        }
+      ],
       "positions": {},
       "trades": [
         {
@@ -18939,6 +19235,11 @@
             "MRNA"
           ],
           "type": "weekly_exit_contingency"
+        },
+        {
+          "count": 10,
+          "date": "2026-12-24",
+          "type": "signal_frozen"
         }
       ],
       "forward_executions": {
@@ -19119,9 +19420,70 @@
           "source_commit": "993ec29146e5649fab520e8a768a0316dc75abc3"
         }
       },
-      "last_signal_session": "2026-12-18",
+      "last_signal_session": "2026-12-24",
       "nav": 81005.09603222675,
-      "pending": [],
+      "pending": [
+        {
+          "predicted_return": 0.006290906793783619,
+          "score": 0.006290906793783619,
+          "signal_date": "2026-12-24",
+          "ticker": "FIS"
+        },
+        {
+          "predicted_return": 0.00619906252680073,
+          "score": 0.00619906252680073,
+          "signal_date": "2026-12-24",
+          "ticker": "CDW"
+        },
+        {
+          "predicted_return": 0.00612301903506494,
+          "score": 0.00612301903506494,
+          "signal_date": "2026-12-24",
+          "ticker": "DXCM"
+        },
+        {
+          "predicted_return": 0.00612301903506494,
+          "score": 0.00612301903506494,
+          "signal_date": "2026-12-24",
+          "ticker": "GEHC"
+        },
+        {
+          "predicted_return": 0.005819806035246865,
+          "score": 0.005819806035246865,
+          "signal_date": "2026-12-24",
+          "ticker": "UHS"
+        },
+        {
+          "predicted_return": 0.005721879515673143,
+          "score": 0.005721879515673143,
+          "signal_date": "2026-12-24",
+          "ticker": "CBOE"
+        },
+        {
+          "predicted_return": 0.005721879515673143,
+          "score": 0.005721879515673143,
+          "signal_date": "2026-12-24",
+          "ticker": "HAS"
+        },
+        {
+          "predicted_return": 0.005721879515673143,
+          "score": 0.005721879515673143,
+          "signal_date": "2026-12-24",
+          "ticker": "LW"
+        },
+        {
+          "predicted_return": 0.005716849026898923,
+          "score": 0.005716849026898923,
+          "signal_date": "2026-12-24",
+          "ticker": "IQV"
+        },
+        {
+          "predicted_return": 0.005691276800312389,
+          "score": 0.005691276800312389,
+          "signal_date": "2026-12-24",
+          "ticker": "KDP"
+        }
+      ],
       "positions": {},
       "trades": [
         {
@@ -22172,6 +22534,11 @@
             "WDC"
           ],
           "type": "weekly_exit_contingency"
+        },
+        {
+          "count": 10,
+          "date": "2026-12-24",
+          "type": "signal_frozen"
         }
       ],
       "forward_executions": {
@@ -22673,9 +23040,70 @@
           "source_commit": "4c96a2457d6ce21a2fca5a37fe38ae2e5f1032af"
         }
       },
-      "last_signal_session": "2026-12-18",
+      "last_signal_session": "2026-12-24",
       "nav": 96051.31655634975,
-      "pending": [],
+      "pending": [
+        {
+          "predicted_return": 0.01021910086274147,
+          "score": 0.01021910086274147,
+          "signal_date": "2026-12-24",
+          "ticker": "WDC"
+        },
+        {
+          "predicted_return": 0.0097671989351511,
+          "score": 0.0097671989351511,
+          "signal_date": "2026-12-24",
+          "ticker": "STX"
+        },
+        {
+          "predicted_return": 0.009373074397444725,
+          "score": 0.009373074397444725,
+          "signal_date": "2026-12-24",
+          "ticker": "BG"
+        },
+        {
+          "predicted_return": 0.00924632977694273,
+          "score": 0.00924632977694273,
+          "signal_date": "2026-12-24",
+          "ticker": "SMCI"
+        },
+        {
+          "predicted_return": 0.009185613133013248,
+          "score": 0.009185613133013248,
+          "signal_date": "2026-12-24",
+          "ticker": "ALB"
+        },
+        {
+          "predicted_return": 0.009117405861616135,
+          "score": 0.009117405861616135,
+          "signal_date": "2026-12-24",
+          "ticker": "FCX"
+        },
+        {
+          "predicted_return": 0.009085284546017647,
+          "score": 0.009085284546017647,
+          "signal_date": "2026-12-24",
+          "ticker": "NVDA"
+        },
+        {
+          "predicted_return": 0.008968643844127655,
+          "score": 0.008968643844127655,
+          "signal_date": "2026-12-24",
+          "ticker": "CTVA"
+        },
+        {
+          "predicted_return": 0.00882884580641985,
+          "score": 0.00882884580641985,
+          "signal_date": "2026-12-24",
+          "ticker": "ADM"
+        },
+        {
+          "predicted_return": 0.008621868677437305,
+          "score": 0.008621868677437305,
+          "signal_date": "2026-12-24",
+          "ticker": "DELL"
+        }
+      ],
       "positions": {},
       "trades": [
         {
@@ -26675,6 +27103,11 @@
             "TTD"
           ],
           "type": "weekly_exit_contingency"
+        },
+        {
+          "count": 10,
+          "date": "2026-12-24",
+          "type": "signal_frozen"
         }
       ],
       "forward_executions": {
@@ -27331,14 +27764,75 @@
           "source_commit": "4c96a2457d6ce21a2fca5a37fe38ae2e5f1032af"
         }
       },
-      "last_signal_session": "2026-12-18",
+      "last_signal_session": "2026-12-24",
       "nav": 81745.17877967605,
       "outage_control": {
         "first_trading_session": "2026-11-18",
         "held_exits_require_future_observed_quote": true,
         "historical_fills_created": 0
       },
-      "pending": [],
+      "pending": [
+        {
+          "predicted_return": 0.0995779028031406,
+          "score": 0.0995779028031406,
+          "signal_date": "2026-12-24",
+          "ticker": "ADSK"
+        },
+        {
+          "predicted_return": 0.08175568807047544,
+          "score": 0.08175568807047544,
+          "signal_date": "2026-12-24",
+          "ticker": "CRM"
+        },
+        {
+          "predicted_return": 0.07028952430571117,
+          "score": 0.07028952430571117,
+          "signal_date": "2026-12-24",
+          "ticker": "ADBE"
+        },
+        {
+          "predicted_return": 0.06730726332995536,
+          "score": 0.06730726332995536,
+          "signal_date": "2026-12-24",
+          "ticker": "INTU"
+        },
+        {
+          "predicted_return": 0.06236463832308212,
+          "score": 0.06236463832308212,
+          "signal_date": "2026-12-24",
+          "ticker": "WDAY"
+        },
+        {
+          "predicted_return": 0.0588120812757447,
+          "score": 0.0588120812757447,
+          "signal_date": "2026-12-24",
+          "ticker": "FIS"
+        },
+        {
+          "predicted_return": 0.058784483085371,
+          "score": 0.058784483085371,
+          "signal_date": "2026-12-24",
+          "ticker": "MPC"
+        },
+        {
+          "predicted_return": 0.05439192747344399,
+          "score": 0.05439192747344399,
+          "signal_date": "2026-12-24",
+          "ticker": "UBER"
+        },
+        {
+          "predicted_return": 0.05329447766641352,
+          "score": 0.05329447766641352,
+          "signal_date": "2026-12-24",
+          "ticker": "WST"
+        },
+        {
+          "predicted_return": 0.05152887329459718,
+          "score": 0.05152887329459718,
+          "signal_date": "2026-12-24",
+          "ticker": "DOW"
+        }
+      ],
       "positions": {},
       "trades": [
         {

@@ -1,6 +1,6 @@
 # MIDAS Weekly ML — dashboard
 
-> **Forward activo.** Última señal registrada: **2026-12-18**. Las predicciones mostradas abajo fueron congeladas antes de conocer la semana objetivo.
+> **Forward activo.** Última señal registrada: **2026-12-24**. Las predicciones mostradas abajo fueron congeladas antes de conocer la semana objetivo.
 
 ## Histórico de liquidación diferida (archivado; no operativo)
 
@@ -18,102 +18,102 @@
 
 ## Predicciones del último forecast
 
-**Cutoff:** 2026-12-18 · **Horizonte:** primera apertura → último cierre de la semana siguiente.
+**Cutoff:** 2026-12-24 · **Horizonte:** primera apertura → último cierre de la semana siguiente.
 
 ### LightGBM Return
 
 Predice la rentabilidad semanal esperada de cada acción.
 
-**Validación diagnóstica:** rank-IC -0.0077 · MAE 3.55 pp · iter 67
+**Validación diagnóstica:** rank-IC 0.0368 · MAE 3.47 pp · iter 35
 
 | # | Ticker | Retorno previsto |
 | ---: | --- | ---: |
-| 1 | **MRNA** | 0.61% |
-| 2 | **APA** | 0.36% |
-| 3 | **BR** | 0.34% |
-| 4 | **PSX** | 0.31% |
-| 5 | **AMGN** | 0.30% |
-| 6 | **INTU** | 0.29% |
-| 7 | **TPL** | 0.29% |
-| 8 | **UBER** | 0.29% |
-| 9 | **HCA** | 0.28% |
-| 10 | **COP** | 0.28% |
+| 1 | **FIS** | 0.63% |
+| 2 | **CDW** | 0.62% |
+| 3 | **DXCM** | 0.61% |
+| 4 | **GEHC** | 0.61% |
+| 5 | **UHS** | 0.58% |
+| 6 | **CBOE** | 0.57% |
+| 7 | **HAS** | 0.57% |
+| 8 | **LW** | 0.57% |
+| 9 | **IQV** | 0.57% |
+| 10 | **KDP** | 0.57% |
 
 ### LightGBM Direction
 
 Estima la probabilidad de que la semana termine en positivo.
 
-**Validación diagnóstica:** accuracy 58.4% · Brier 0.2404 · iter 112
+**Validación diagnóstica:** accuracy 53.3% · Brier 0.2453 · iter 73
 
 | # | Ticker | Prob. positiva |
 | ---: | --- | ---: |
-| 1 | **MRNA** | 56.9% |
-| 2 | **NFLX** | 55.5% |
-| 3 | **IR** | 55.2% |
-| 4 | **TPL** | 55.1% |
-| 5 | **CB** | 55.0% |
-| 6 | **KO** | 54.6% |
-| 7 | **ABBV** | 54.6% |
-| 8 | **TTWO** | 54.5% |
-| 9 | **YUM** | 54.5% |
-| 10 | **PPL** | 54.4% |
+| 1 | **GPC** | 68.8% |
+| 2 | **SHW** | 68.2% |
+| 3 | **UNH** | 68.1% |
+| 4 | **CVS** | 68.0% |
+| 5 | **KHC** | 68.0% |
+| 6 | **CHTR** | 67.9% |
+| 7 | **ALLE** | 67.7% |
+| 8 | **AOS** | 67.7% |
+| 9 | **POOL** | 67.7% |
+| 10 | **CL** | 67.7% |
 
 ### LightGBM Ranker
 
 Ordena el universo de mejor a peor oportunidad relativa.
 
-**Validación diagnóstica:** rank-IC -0.0120 · iter 12
+**Validación diagnóstica:** rank-IC -0.0124 · iter 37
 
 | # | Ticker | Rank score |
 | ---: | --- | ---: |
-| 1 | **FTNT** | 0.2937 |
-| 2 | **ZBH** | 0.2816 |
-| 3 | **CRWD** | 0.2159 |
-| 4 | **MU** | 0.1882 |
-| 5 | **AMD** | 0.1770 |
-| 6 | **DELL** | 0.1770 |
-| 7 | **STX** | 0.1549 |
-| 8 | **INTC** | 0.1504 |
-| 9 | **AMAT** | 0.1503 |
-| 10 | **SMCI** | 0.1439 |
+| 1 | **ORCL** | 0.4351 |
+| 2 | **CRWD** | 0.3695 |
+| 3 | **AMD** | 0.2906 |
+| 4 | **DDOG** | 0.2844 |
+| 5 | **FICO** | 0.2619 |
+| 6 | **PANW** | 0.2497 |
+| 7 | **FFIV** | 0.2437 |
+| 8 | **HPE** | 0.2162 |
+| 9 | **WDC** | 0.2149 |
+| 10 | **STX** | 0.2125 |
 
 ### MLP
 
 Red neuronal feed-forward sobre features tabulares.
 
-**Validación diagnóstica:** rank-IC 0.0012 · MAE 4.05 pp
+**Validación diagnóstica:** rank-IC 0.0019 · MAE 4.00 pp
 
 | # | Ticker | Retorno previsto |
 | ---: | --- | ---: |
-| 1 | **MRNA** | 14.40% |
-| 2 | **LKQ** | 11.58% |
-| 3 | **AKAM** | 11.53% |
-| 4 | **AMAT** | 10.10% |
-| 5 | **FICO** | 9.14% |
-| 6 | **MOS** | 9.03% |
-| 7 | **PTC** | 8.46% |
-| 8 | **TTD** | 8.06% |
-| 9 | **MU** | 7.58% |
-| 10 | **GNRC** | 7.08% |
+| 1 | **ADSK** | 9.96% |
+| 2 | **CRM** | 8.18% |
+| 3 | **ADBE** | 7.03% |
+| 4 | **INTU** | 6.73% |
+| 5 | **WDAY** | 6.24% |
+| 6 | **FIS** | 5.88% |
+| 7 | **MPC** | 5.88% |
+| 8 | **UBER** | 5.44% |
+| 9 | **WST** | 5.33% |
+| 10 | **DOW** | 5.15% |
 
 ### LSTM
 
 Red temporal sobre la secuencia de las últimas 26 semanas.
 
-**Validación diagnóstica:** rank-IC -0.0059 · MAE 3.63 pp
+**Validación diagnóstica:** rank-IC -0.0091 · MAE 3.54 pp
 
 | # | Ticker | Retorno previsto |
 | ---: | --- | ---: |
-| 1 | **COIN** | 1.70% |
-| 2 | **NVDA** | 1.31% |
-| 3 | **ALB** | 1.19% |
-| 4 | **FCX** | 1.06% |
-| 5 | **SMCI** | 1.04% |
-| 6 | **STX** | 1.02% |
-| 7 | **WDC** | 0.99% |
-| 8 | **BG** | 0.98% |
-| 9 | **MRNA** | 0.95% |
-| 10 | **BA** | 0.90% |
+| 1 | **WDC** | 1.02% |
+| 2 | **STX** | 0.98% |
+| 3 | **BG** | 0.94% |
+| 4 | **SMCI** | 0.92% |
+| 5 | **ALB** | 0.92% |
+| 6 | **FCX** | 0.91% |
+| 7 | **NVDA** | 0.91% |
+| 8 | **CTVA** | 0.90% |
+| 9 | **ADM** | 0.88% |
+| 10 | **DELL** | 0.86% |
 
 ### ARIMA
 
@@ -123,16 +123,16 @@ Modelo estadístico por acción sobre retornos semanales.
 
 | # | Ticker | Retorno previsto |
 | ---: | --- | ---: |
-| 1 | **MRNA** | 5.27% |
-| 2 | **EPAM** | 2.88% |
-| 3 | **REGN** | 2.87% |
-| 4 | **FFIV** | 2.64% |
-| 5 | **FOXA** | 2.33% |
-| 6 | **CCL** | 2.27% |
-| 7 | **ICE** | 2.16% |
-| 8 | **FOX** | 2.14% |
-| 9 | **GILD** | 2.10% |
-| 10 | **CMG** | 2.09% |
+| 1 | **MRNA** | 4.64% |
+| 2 | **MPWR** | 2.54% |
+| 3 | **CDNS** | 2.45% |
+| 4 | **EPAM** | 2.35% |
+| 5 | **ULTA** | 2.15% |
+| 6 | **PAYC** | 2.02% |
+| 7 | **SNPS** | 2.01% |
+| 8 | **PLTR** | 2.00% |
+| 9 | **AMD** | 1.99% |
+| 10 | **ACN** | 1.93% |
 
 ### Ensemble
 
@@ -142,16 +142,16 @@ Combina rankings y votos de los expertos anteriores.
 
 | # | Ticker | Score | Retorno previsto | Votos + | Dispersión |
 | ---: | --- | ---: | ---: | ---: | ---: |
-| 1 | **MRNA** | 0.9801 | 3.11% | 5 | 0.0376 |
-| 2 | **PTC** | 0.8560 | 1.19% | 4 | 0.1198 |
-| 3 | **TTWO** | 0.8553 | 0.94% | 4 | 0.1016 |
-| 4 | **META** | 0.8450 | 0.78% | 3 | 0.0940 |
-| 5 | **PANW** | 0.8285 | 0.27% | 3 | 0.1358 |
-| 6 | **CSCO** | 0.8248 | 0.98% | 4 | 0.1633 |
-| 7 | **DASH** | 0.8121 | 0.33% | 4 | 0.1607 |
-| 8 | **PLTR** | 0.8001 | 0.48% | 4 | 0.2103 |
-| 9 | **IT** | 0.7898 | 0.54% | 4 | 0.2067 |
-| 10 | **AXON** | 0.7826 | 0.65% | 3 | 0.1456 |
+| 1 | **MPC** | 0.8529 | 0.83% | 5 | 0.1233 |
+| 2 | **EXPE** | 0.8497 | 0.64% | 4 | 0.2105 |
+| 3 | **CRM** | 0.8400 | 0.58% | 4 | 0.1774 |
+| 4 | **CHTR** | 0.8260 | 0.76% | 5 | 0.1858 |
+| 5 | **INTU** | 0.8168 | 0.63% | 5 | 0.1110 |
+| 6 | **IT** | 0.7957 | 0.75% | 5 | 0.1255 |
+| 7 | **GRMN** | 0.7945 | 0.54% | 5 | 0.1191 |
+| 8 | **ULTA** | 0.7928 | 1.30% | 5 | 0.1927 |
+| 9 | **CTSH** | 0.7718 | 1.02% | 5 | 0.2549 |
+| 10 | **CDW** | 0.7713 | 0.58% | 4 | 0.3037 |
 
 
 ## Cómo interpretarlo

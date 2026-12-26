@@ -1,0 +1,46 @@
+{
+  "actual_tickers": 485,
+  "coverage_pct": 99.7942,
+  "evaluated_at_session": "2026-12-24",
+  "expected_tickers": 486,
+  "forecast_asof": "2026-12-18",
+  "metrics": {
+    "arima_return": {
+      "direction_accuracy": 0.4927835051546392,
+      "mae": 0.02976270052982508,
+      "rank_ic": 0.13146028650558458
+    },
+    "ensemble_consensus": {
+      "direction_accuracy": 0.6824742268041237,
+      "mae": 0.02506052664291198,
+      "rank_ic": 0.07399261525417686
+    },
+    "lgbm_direction": {
+      "accuracy": 0.3979381443298969,
+      "brier": 0.25834242745727937,
+      "rank_ic": 0.13372909911699254
+    },
+    "lgbm_ranker": {
+      "rank_ic": -0.21440006551416485
+    },
+    "lgbm_return": {
+      "direction_accuracy": 0.30103092783505153,
+      "mae": 0.0270300869230816,
+      "rank_ic": 0.1112136317844788
+    },
+    "lstm_return": {
+      "direction_accuracy": 0.8123711340206186,
+      "mae": 0.023758236500913278,
+      "rank_ic": -0.00014778630836115766
+    },
+    "mlp_return": {
+      "direction_accuracy": 0.668041237113402,
+      "mae": 0.027718267482019814,
+      "rank_ic": 0.007447378081554874
+    }
+  },
+  "missing_tickers": {
+    "MKTX": "vendor_history_unavailable"
+  },
+  "schema_version": 1
+}
