@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-26T10:21:13.936239+00:00",
+  "generated_at_utc": "2026-12-26T11:00:53.125072+00:00",
   "principle": "Comparar rentabilidad acumulada y riesgo observado; no ordenar carteras con distintas fechas de inicio o supuestos de ejecución.",
   "counts": {
     "paper_with_diary": 18,
@@ -7246,11 +7246,14 @@
         "2026-12-23",
         "2026-12-24"
       ],
-      "activity_state": "cash",
-      "activity_label": "Sin compras · en efectivo",
-      "activity_tickers": [],
+      "activity_state": "pending",
+      "activity_label": "2 compras paper para próxima apertura",
+      "activity_tickers": [
+        "HIG",
+        "TFC"
+      ],
       "open_positions_count": 0,
-      "pending_orders_count": 0,
+      "pending_orders_count": 2,
       "source_quarantine_sessions": [
         "2026-12-02",
         "2026-12-03",
