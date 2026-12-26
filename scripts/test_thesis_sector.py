@@ -70,7 +70,7 @@ def html():
                    "2027|Equipment|300|7%|Low|Proyección|B")
             +table("market_sizing","Equipment|2027|300|250|150|USD|Net|B")
             +table("market_share","TEST|Equipment|2027|0,6|0,1|fracción|B")
-            +'<section id="sub-9-1"><p data-sector="X">External sales 150 USD</p></section>'
+            +'<section id="sub-9-1"><p data-sector="X">External sales <span data-sector-sales="X">150</span> USD</p></section>'
             +'<section id="sub-9-4"><p data-sector="X">Valuation at 2x</p></section>')
 
 
@@ -96,6 +96,19 @@ class Market(unittest.TestCase):
         with self.assertRaises(ValueError):
             run(data)
 
+    def test_precommercial_zero_requires_explanation_and_does_not_replace_forecast(self):
+        d = fixture()
+        b = d["sector"]["plan"]["businesses"]["X"]
+        b.update(mode="bounds", gap="No contractual market", boundMethod="Production capacity",
+                 outlook=[dict(low=0,high=v,year=y) for y,v in [(2025,0),(2026,130),(2027,200)]])
+        with self.assertRaisesRegex(ValueError, "zeroReason"):
+            bind(d)
+        b["outlook"][0]["zeroReason"] = "Precommercial test flight"
+        bind(d)
+        b["outlook"][-1].update(high=0,zeroReason="No study")
+        with self.assertRaisesRegex(ValueError, "límites"):
+            bind(d)
+
     def test_bounds_without_fabricated_share(self):
         d = fixture()
         b = d["sector"]["plan"]["businesses"]["X"]
@@ -109,7 +122,7 @@ class Market(unittest.TestCase):
             run(d)
         d["growth"]["status"] = "conditional"
         text = html().replace(">300</td><td>7%",">90–200</td><td>7%")
-        text = text.replace(">250<",">N/D<").replace(">0,6<",">N/D<")
+        text = text.replace("Proyección","Intervalo").replace(">250<",">N/D<").replace(">0,6<",">N/D<")
         document(run(d), text)
         trace["rows"][-1]["share"] = .1
         with self.assertRaises(ValueError):
@@ -154,7 +167,7 @@ class Market(unittest.TestCase):
             run(d)
 
     def test_visible_tables_and_refs(self):
-        for before,after in [("2027","2020"),("Proyección","Observado"),(">300<",">305<"),
+        for before,after in [("2027","2020"),("Proyección","Observado"),(">150</span>",">151</span>"),(">300<",">305<"),
                              (">250<",">225<"),(">0,6<",">0,9<"),(">B</td>",">C</td>"),
                              ('id="sub-9-1"><p data-sector="X"','id="sub-9-1"><p data-sector="Y"')]:
             with self.subTest(change=before), self.assertRaises(ValueError):

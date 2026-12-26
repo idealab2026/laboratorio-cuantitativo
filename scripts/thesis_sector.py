@@ -85,6 +85,9 @@ def inputs(plan, ticker, cutoff, horizon):
         check([r["year"] for r in b["outlook"]] == list(years), k + " · previsión sectorial incompleta")
         for r in b["outlook"]:
             lo, hi = (r["low"], r["high"]) if bounds else (r["accessible"], r["total"])
+            if bounds and number(lo) and number(hi) and lo == hi == 0 and r["year"] < horizon:
+                words(r, "zeroReason", k + " · año sin oferta comercial")
+                continue
             check(number(lo) and number(hi) and (0 <= lo < hi if bounds else 0 < lo <= hi),
                   k + " · límites o mercado de G02")
         h = b["history"]
@@ -124,7 +127,7 @@ def reconcile(k, b, rows, series, unit, first, last):
         check(number(sales) and sales >= 0 and same(r["sales"], sales), tag + " · ventas del modelo")
         if mode == "bounds":
             check(all(number(r[x]) for x in ("low", "high")) and 0 <= r["low"] <= sales <= r["high"]
-                  and r["low"] < r["high"] and all(r.get(x) is None for x in ("share", "accessible", "flat")),
+                  and all(r.get(x) is None for x in ("share", "accessible", "flat", "captureDelta")),
                   tag + " · límites sin cuota inventada")
             words(r, "calculation", tag)
             continue
@@ -245,6 +248,7 @@ def document(sector, article):
         end = sector["paths"][k]["rows"][-1]
         value = forecast[0][2]
         if b["mode"] == "bounds":
+            check(forecast[0][5].casefold() == "intervalo", k + " · límites sin identificar")
             low, sep, high = value.partition("–")
             check(sep and displayed(low, end["low"]) and displayed(high, end["high"]),
                   k + " · intervalo en 3.8")
@@ -259,6 +263,10 @@ def document(sector, article):
             check(displayed(size[0][2], end["total"]) and displayed(size[0][3], end["accessible"])
                   and size[0][5] == b["marketUnit"] and displayed(shares[0][3], end["share"])
                   and shares[0][5] == "fracción", k + " · mercado o cuota discrepante")
+        tagged = [n for n in sections["sub-9-1"].all("td", "span")
+                  if n.attrs.get("data-sector-sales") == k]
+        check(len(tagged) == 1 and displayed(tagged[0].text, end["sales"]),
+              k + " · ventas del horizonte en 9.1")
         for id_ in ("sub-9-1", "sub-9-4"):
             check(any(n.attrs.get("data-sector") == k and n.text
                       for n in sections[id_].all("tr", "p", "li")), k + " · enlace con " + id_)
