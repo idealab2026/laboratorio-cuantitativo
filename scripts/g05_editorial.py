@@ -14,6 +14,7 @@ from audit_thesis_standard import load_thesis_framework
 from thesis_contract import (Tree, document_nodes, print_inventory, require,
                              schema_digest, series_or_columns, verify_equations)
 import thesis_archive
+import thesis_sector
 from thesis_identity import HANDLE, COVER_STYLE, FIGURE_PRINT_STYLE, identity_layer
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -193,6 +194,7 @@ def check_pdf(path, ticker, record):
 def inspect(path, ticker, pdf):
     doc = read(path.parent/"entrega.json")
     result = check_web(ticker, path.read_text())
+    result["sector"] = thesis_sector.inspect_market(ROOT, ticker, path.parent, path.read_text(), doc["record"])
     result.update(check_pdf(pdf, ticker, doc["record"]))
     index, data = thesis_archive.audit(ticker, path.read_text())
     result["archive"] = dict(index=index,print=thesis_archive.inspect_pdf(pdf, data))
@@ -304,6 +306,8 @@ def check_release(dist):
         check_evidence(ticker,reviewed,seal,records[ticker],doc["downloads"]["pdf"],dist)
         from thesis_growth import check_growth
         check_growth(path, ticker, dist, seal, records[ticker])
+        status = thesis_sector.edition(ROOT, ticker, path, dist/"reports"/ticker, reviewed, records[ticker])
+        print("G02.02 · mercado y ventas", ticker, status)
         from g05_reader import render_checks
         archive = None if historical else thesis_archive.verify(ticker,article,seal)
         render_checks(dist, ticker, archive=archive)
