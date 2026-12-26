@@ -1842,7 +1842,7 @@ Requisito de publicación para toda tesis nueva o revisada. Enlazar «Documentac
 - **Anexo impreso.** Tras la conclusión, mostrar enteras las fuentes de valoración y todas las familias con la misma clasificación, permisos, títulos, formatos, códigos y enlaces. Conservar legibilidad, numeración y marcadores. Un listado plano de códigos o una remisión al índice no cumplen el estándar.
 - **Control de salida.** Reutilizar `scripts/thesis_archive.py` y `scripts/thesis_archive.mjs`, que comparten lector con `scripts/hims_sources.mjs`. Comparar visualmente ambas salidas y verificar la ficha servida. Cualquier omisión detiene la publicación.
 
-## G02.02 · Del mercado a las ventas · G02.02/2026-12-26.1
+## G02.02 · Del mercado a las ventas · G02.02/2026-12-26.2
 
 En toda tesis nueva o revisada, conservar las posiciones del catálogo y completar el contraste dentro de ellas. El lector ha de poder reconstruir la respuesta a esta pregunta antes de ver la valoración. ¿Cuánto crecería cada negocio si mantuviera su posición y qué debe ocurrir para superar o quedar por debajo de ese crecimiento?
 
@@ -1854,3 +1854,9 @@ En toda tesis nueva o revisada, conservar las posiciones del catálogo y complet
 - **12.1, 12.4 y 13.** Conservar fuentes y localizadores verificables, límites de los datos y eventos de seguimiento. El historial de cambios indica si se revisaron las conclusiones de mercado y qué cambió en la valoración.
 
 Usar los identificadores de la plantilla en la web. Cotejar también el contenido legible del PDF y la hoja privada con el modelo. Mantener los 13 capítulos y las 389 posiciones, sin añadir tablas independientes.
+
+### Pautas de lectura de la valoración sectorial a cinco años
+
+- En **3.8** identificar por mercado los pares, ausencias, cobertura, fuente, fecha, unidad, base temporal y ejercicios observados. Presentar juntos la mediana histórica, la actual y los tres múltiplos previstos al horizonte. Explicar cuánto de la diferencia procede del denominador, tecnología, márgenes, inversión y coste del capital. Conservar la previsión de actividad junto a este contraste.
+- En **9.4.6** presentar, para cada supuesto de mercado, la referencia sectorial, la prima o descuento porcentual, el múltiplo de la empresa y el precio resultante con negocio central constante. Desglosar por actividad cuando las referencias difieran. Justificar el ajuste, incluido cero, y mostrar por separado el precio sin prima y el precio si el sector mantiene su múltiplo actual. Aclarar las condiciones que harían abandonar la hipótesis. No confundir estas sensibilidades con el escenario bajista o alcista completo.
+- En **9.5** conciliar el caso central con el precio de la ficha. En **12.1 y 12.4** identificar evidencia y limitaciones. El lector debe poder reconstruir los importes sin consultar el código. Usar texto o celdas dentro de las posiciones existentes en la web y el PDF. Conservar las 389 posiciones del catálogo y los dictámenes históricos.

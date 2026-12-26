@@ -3210,7 +3210,7 @@ const METHOD_OTHER_GATES=[
       [
         "G02.02",
         "Mercado y análisis externo",
-        "Identificar la fase del sector, los cambios tecnológicos o regulatorios y su efecto en volumen, precios y márgenes. Separar demanda total, accesible y capturable por negocio y documentar rivales, concentración, PESTEL y Porter. Proyectar hasta la salida o acotar la laguna."
+        "Identificar la fase del sector, los cambios tecnológicos o regulatorios y su efecto en volumen, precios y márgenes. Separar demanda total, accesible y capturable por negocio y documentar rivales, concentración, PESTEL y Porter. Proyectar hasta la salida o acotar la laguna. Estimar antes de valorar tres múltiplos sectoriales al horizonte por mercado y explicar su diferencia frente a la historia y al nivel actual."
       ],
       [
         "G02.03",
@@ -3282,7 +3282,7 @@ const METHOD_OTHER_GATES=[
       [
         "G03.06",
         "Método económico y múltiplo de salida",
-        "Seleccionar la ruta económica con evidencia previa al resultado; justificar comparables, anclas, ajustes, reinversión y duración. Adaptar el método al sector. Separar la ejecución de la prima de salida. Identificar qué ventaja puede persistir y evitar computarla dos veces."
+        "Seleccionar la ruta económica con evidencia previa al resultado; justificar comparables, anclas, ajustes, reinversión y duración. Adaptar el método al sector. Separar la ejecución de la prima de salida. Identificar qué ventaja puede persistir y evitar computarla dos veces. Derivar el múltiplo del emisor desde cada referencia sectorial futura y justificar también una prima nula o un descuento."
       ],
       [
         "G03.07",
@@ -3324,7 +3324,7 @@ const METHOD_OTHER_GATES=[
       [
         "G04.03",
         "Hipótesis, mercado y múltiplos",
-        "Refutar crecimiento, márgenes, comparables, divergencias, duración y selección de múltiplos; detectar sesgos retrospectivos y supuestos orientados al precio. Cuestionar tanto la aceleración como el frenazo. Probar pérdida de cuota en un mercado alcista, nueva demanda accesible y múltiplo distinto a ventas constantes. Comprobar si se perdió evidencia entre revisiones."
+        "Refutar crecimiento, márgenes, comparables, divergencias, duración y selección de múltiplos; detectar sesgos retrospectivos y supuestos orientados al precio. Cuestionar tanto la aceleración como el frenazo. Probar pérdida de cuota en un mercado alcista, nueva demanda accesible y múltiplo distinto a ventas constantes. Comprobar si se perdió evidencia entre revisiones. Recalcular sin prima propia y sin cambio de múltiplo sectorial. Contrastar la selección de pares y la persistencia."
       ],
       [
         "G04.04",
@@ -3371,7 +3371,7 @@ const METHOD_OTHER_GATES=[
       [
         "G05.03",
         "Modelo nativo y paridad de resultados",
-        "Verificar recálculo y restauración en Google Sheets. Comparar motor, official_exit, price_reconciliation, fechas, unidades y derechos con la ficha y los informes. Comprobar el epígrafe 9.10.1 entre 9.10 y 9.11 en la web y el PDF, su cálculo en la hoja oficial y el enlace directo desde la tabla. Conciliar la fila y el CSV, incluido el motivo si falta una cifra. Cotejar la previsión de mercado y las ventas de cada negocio con 9.1, 9.4, la ficha y los modelos. Una laguna material sin acotar impide publicar."
+        "Verificar recálculo y restauración en Google Sheets. Comparar motor, official_exit, price_reconciliation, fechas, unidades y derechos con la ficha y los informes. Comprobar el epígrafe 9.10.1 entre 9.10 y 9.11 en la web y el PDF, su cálculo en la hoja oficial y el enlace directo desde la tabla. Conciliar la fila y el CSV, incluido el motivo si falta una cifra. Cotejar la previsión de mercado y las ventas de cada negocio con 9.1, 9.4, la ficha y los modelos. Una laguna material sin acotar impide publicar. Verificar el sector futuro de 3.8, el ajuste propio de 9.4.6 y su efecto aislado por acción."
       ],
       [
         "G05.04",
@@ -3562,6 +3562,7 @@ function methodology(){
   ).join("")+'</ol>'+
   '<p class="midas-method-status"><strong>G05.04 · Archivo documental obligatorio</strong> Toda tesis nueva o revisada debe incluir las fuentes de la valoración, el archivo por tipo y formato y el buscador de HIMS. Un segundo revisor coteja el índice, los permisos, la navegación en móvil y escritorio y el anexo completo del PDF. Si falta una prueba o falla un criterio, se bloquea la publicación. Las ediciones históricas conservan el alcance de su última revisión.</p>'+
   '<p class="midas-method-status"><strong>G02.02 · Del mercado a las ventas</strong> ¿Cuánto crecería cada negocio si mantuviera su cuota? Separamos el efecto de la demanda, los precios y la cuota que tendría que ganar o perder. Si el mercado accesible es incierto, acotamos las ventas con pedidos, capacidad y tarifas. Probamos qué cambia por la ejecución y qué depende del múltiplo que pagaría un comprador. Toda tesis nueva o revisada debe conciliar los capítulos 3 y 9. Las ediciones anteriores conservan su dictamen original y quedan pendientes de este contraste.</p>'+
+  '<p class="midas-method-status"><strong>3.8 y 9.4.6 · Múltiplo futuro del sector</strong> ¿Cuánto podría pagar el mercado por el sector al terminar los cinco años? Comparamos la historia y el nivel actual con tres estimaciones. Después explicamos qué prima o descuento merece la empresa. Mostramos cuánto valdría la acción si la prima fuese cero y si el sector conservase su múltiplo actual, manteniendo el negocio y la financiación constantes.</p>'+
   '<p class="midas-method-status"><strong>9.4.7 · Simetría del crecimiento</strong> En cada tesis nueva o revisada exigimos la misma evidencia para acelerar, desacelerar o mantener el ritmo. Comparamos qué pasaría si se repitiera la tasa y si se repitiera el incremento en unidades. Antes de valorar, explicamos la causa, magnitud, duración y señal que invalidaría cada cambio. Probamos variaciones en ambos sentidos, también al pasar a la fase estable. Cuando solo se justifican escenarios, presentamos las condiciones y suspendemos el pronóstico puntual.</p>'+
   '<p class="midas-method-status"><strong>Correspondencia bidireccional:</strong> cada epígrafe tiene un paso responsable de crearlo. En cada paso se indican los epígrafes que rellena, completa, alimenta o revisa; en cada epígrafe aparecen los enlaces inversos. La relación define responsabilidades, no acredita que una tesis concreta esté completa.</p>'+
   '<p class="midas-method-status"><strong>Estados de una tesis:</strong> investigada → valorada → completa → actualizada. «Valorada» no implica «completa»: la aprobación de las cinco puertas es imprescindible para publicar una tesis como completa. Las auditorías pueden exigir correcciones o bloquear su aprobación.</p>'+
