@@ -411,6 +411,7 @@ class NativeClassicClockTests(unittest.TestCase):
                 corrupted, frozen, self.market["session"], self.lock["lock_sha256"],
                 self.lock["source_commit"], self.config["execution"]["commission"])
 
+    @checks_slot("IL-016")
     def test_il016_protective_stops_continue_when_unrelated_opening_buy_misses_quote(self):
         slot, name = "IL-016", SLOTS["IL-016"]
         self.tracks[slot]["holdings"] = ["COST", "ERIE", "MTD"]

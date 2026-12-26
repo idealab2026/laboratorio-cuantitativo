@@ -13,8 +13,10 @@ from clock_guard import GROUPS, OWNERS, block
 CHECKS = {
     "shared": (("operational_clock", "intraday_watch", "forward_open_il039",
                 "native_forward_settlement", "clock_guard"),
-               ("operational_clock", "intraday_watch", "forward_open_il039", "clock_guard")),
-    "monthly": ((), ("native_forward_settlement",)),
+               ("operational_clock", "intraday_watch", "clock_guard")),
+    # Compilation of the shared calendar adapter above remains mandatory.
+    # The standalone opening tests read only the Buy The Dip configuration.
+    "monthly": ((), ("native_forward_settlement", "forward_open_il039")),
     "classic": (("classic_forward_settlement", "classic_sp500/run"), ("classic_forward_settlement",)),
     "weekly": (("forward_weekly_ml_settlement", "weekly_ml/daily"), ("forward_weekly_ml_settlement",)),
     "ahp": (("forward_ahp_settlement", "tfg_ahp/forward"), ("forward_ahp_settlement",)),
@@ -33,8 +35,9 @@ def failure_scope(result, group):
         raise ValueError(f"No clock tests ran for {group}")
     affected = set()
     for test, _ in result.errors + result.failures:
+        test = getattr(test, "test_case", test)  # unittest subTest
         method = getattr(test, getattr(test, "_testMethodName", ""), None)
-        slot = getattr(method, "clock_owner", None)
+        slot = getattr(method, "clock_owner", getattr(test, "clock_owner", None))
         if slot and slot in GROUPS.get(group, OWNERS):
             affected.add(slot)
         elif group in GROUPS:

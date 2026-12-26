@@ -457,6 +457,8 @@ def status_report(lock, now, market, quotes, prior=None, *, run_id=None):
                 "status": "waiting_open_observation" if lane.get("ready") else "not_ready",
                 "fills": 0}))
             for slot, lane in lock["gs_lanes"].items()}
+    if (prior or {}).get("debate", {}).get("opening"):
+        result["debate"] = copy.deepcopy(prior["debate"])
     return result
 
 
@@ -505,6 +507,7 @@ def budgeted_quote_targets(lock, prior=None, *, limit=LIMIT, now=None, market=No
     if type(limit) is not int or limit < 1:
         raise ValueError("Positive hard quote budget required")
     prior = matching_prior_report(lock, prior)
+    blocked = session_blocks(lock, prior)
     settled = (prior or {}).get("slots", {})
     requested, omitted = set(), {}
     slots = lock["slots"]
@@ -517,7 +520,7 @@ def budgeted_quote_targets(lock, prior=None, *, limit=LIMIT, now=None, market=No
     )
     priority += sorted(set(slots) - set(priority))
     for slot in priority:
-        if slot not in slots:
+        if slot not in slots or slot in blocked:
             continue
         lane = slots[slot]
         # A settled lane only needs its monitoring stops, not replayed orders.
@@ -599,6 +602,8 @@ def budgeted_quote_targets(lock, prior=None, *, limit=LIMIT, now=None, market=No
     if (lock.get("gs_lanes") and now is not None and market and market.get("open")
             and market["open"] <= now <= market["open"] + timedelta(minutes=30)):
         for slot, lane in sorted(lock.get("gs_lanes", {}).items()):
+            if slot in blocked:
+                continue
             if not lane.get("ready") or (prior or {}).get("gs_lanes", {}).get(slot, {}).get("status") in (
                     "settled_native_paper", "already_settled"):
                 continue
@@ -609,7 +614,7 @@ def budgeted_quote_targets(lock, prior=None, *, limit=LIMIT, now=None, market=No
             else:
                 requested |= needed
     lane = lock.get("debate_lane")
-    if (lane and now is not None and market and market.get("open")
+    if (lane and "IL-R002" not in blocked and now is not None and market and market.get("open")
             and market["open"] <= now <= market["open"] + timedelta(minutes=30)
             and (prior or {}).get("debate", {}).get("status") not in
             ("settled_native_paper", "already_settled")):
@@ -1069,6 +1074,8 @@ def _settle_engine(group, selected, report, lock, now, market, quotes, prior, om
         from forward_gs_quant_settlement import settle_gs
         changes, evidence = settle_gs(*args, read=read, original=frozen, omitted=omissions,
                                       only_slots=selected)
+        if set(evidence) != selected:
+            raise ValueError("Missing or unexpected GS evidence")
         for slot, result in evidence.items():
             lane = lock["gs_lanes"][slot]
             if lane.get("suspended_symbols"):
@@ -1135,6 +1142,13 @@ def _settle_engine(group, selected, report, lock, now, market, quotes, prior, om
     return changes
 
 
+def session_blocks(lock, prior):
+    """A later check can add a block, but cannot lift one or change its first cause."""
+    from clock_guard import preflight_blocks
+    return {**preflight_blocks(), **(prior or {}).get("engine_blocks", {}),
+            **lock.get("engine_blocks", {})}
+
+
 def settle_engines(report, lock, now, market, quotes, prior, omissions):
     """Validate shared inputs once, then stage independent, reconciled changes.
 
@@ -1142,13 +1156,12 @@ def settle_engines(report, lock, now, market, quotes, prior, omissions):
     the same frozen inputs and quote sample. Never retry a published trade.
     """
     from functools import lru_cache
-    from clock_guard import GROUPS, annotate, block, preflight_blocks
+    from clock_guard import GROUPS, annotate, block
     from native_forward_settlement import _source_at
     verify_prepared_lock(lock, market)
     verify_lock(lock, market, now)
     prior = matching_prior_report(lock, prior)
-    blocks = {**lock.get("engine_blocks", {}), **(prior or {}).get("engine_blocks", {}),
-              **preflight_blocks()}
+    blocks = session_blocks(lock, prior)
     updates = {}
     original = lru_cache(maxsize=None)(_source_at)
 

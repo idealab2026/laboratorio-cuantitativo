@@ -79,6 +79,37 @@ class GuardTests(unittest.TestCase):
                 with self.assertRaises(SystemExit):
                     preflight.main()
 
+    def test_strategy_class_and_subtest_are_local_but_shared_checks_still_fail(self):
+        @checks_slot("IL-039")
+        class BadConfig(unittest.TestCase):
+            def test_config(self):
+                with self.subTest(field="weights"):
+                    self.fail("missing")
+        failure = BadConfig("test_config").run()
+        self.assertIn("forward_open_il039", preflight.CHECKS["monthly"][1])
+        self.assertIn("forward_open_il039", preflight.CHECKS["shared"][0])
+        self.assertEqual(preflight.failure_scope(failure, "monthly"), {"IL-039"})
+
+    def test_blocked_lanes_cannot_use_another_books_quote_budget(self):
+        self.tracks["IL-011"]["holdings"] = ["MSFT"]
+        lock = self.prepare({})
+        prior = op.status_report(lock, self.now, self.market, {})
+        prior["engine_blocks"] = {"IL-011": "settlement_failed"}
+        requested, omitted = op.budgeted_quote_targets(
+            lock, prior, limit=1, now=self.now, market=self.market)
+        self.assertEqual(requested, {"AAPL"})
+        self.assertEqual(omitted, {})
+        with patch.dict(os.environ, {"MIDAS_BLOCKED_SLOTS": '["IL-011"]'}):
+            self.assertEqual(op.session_blocks(lock, prior), prior["engine_blocks"])
+            self.assertEqual(op.budgeted_quote_targets(lock, limit=1), ({"AAPL"}, {}))
+
+    def test_later_block_keeps_debate_receipt(self):
+        self.report["debate"] = {"status": "settled_native_paper", "opening": {"fills": 2}}
+        later = op.status_report(self.lock, self.now, self.market, {}, self.report)
+        annotate(later, {"IL-R002": "settlement_failed"})
+        self.assertEqual(later["debate"]["opening"], {"fills": 2})
+        self.assertNotIn("engine_block", self.report["debate"])
+
     def test_shared_preflight_never_falls_through(self):
         with patch.object(preflight, "run_checks", side_effect=RuntimeError("calendar")):
             with self.assertRaisesRegex(RuntimeError, "calendar"):
