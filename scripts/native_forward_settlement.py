@@ -37,11 +37,13 @@ def _event_key(slot, session, signal_date):
 
 
 def settle_native(lock, now, market, quotes, *,
-                  read=_read, original=_source_at, snapshot=None):
+                  read=_read, original=_source_at, snapshot=None, only_slots=None):
     """Return (new ledgers, per-algorithm evidence). No filesystem mutation."""
     verify_lock(lock, market, now)
     output, results = {}, {}
     for slot, (ledger_path, config_path, module) in NATIVE.items():
+        if only_slots is not None and slot not in only_slots:
+            continue
         lane = lock["slots"][slot]
         if not lane["orders"]:
             results[slot] = {"status": "no_orders", "fills": 0}

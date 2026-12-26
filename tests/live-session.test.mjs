@@ -76,6 +76,21 @@ test("The session count is calculated from the actual slots, not hardcoded at 25
  assert.doesNotMatch(html,/session-live-cohort|session-live-summary/);
 });
 
+test("A failed safety check is visible only on the affected portfolio", () => {
+ const now=Date.parse(date+"T14:10:00Z");
+ const lane={planned:0,observed:0,orders:[],holdings_count:1,status:"before_open"};
+ const clock={schema:"midas.operational_clock.v1",session:date,checked_at_utc:date+"T14:00:00Z",
+   engine_blocks:{"IL-012":"preflight_failed"},
+   slots:{"IL-011":lane,"IL-012":{...lane,status:"source_stale_or_unavailable"}}};
+ const html=renderLiveSession(sessionToday(plan,now),{date,status:"ok",checked:now,attempts:[],partial:false},
+   now,false,2,{clock,roster:[{slot:"IL-011",name:"EMA"},{slot:"IL-012",name:"Genético"}]});
+ const row=id=>html.split("</tr>").find(r=>r.includes('data-session-algorithm="'+id+'"'));
+ assert.match(row("IL-012"),/Bloqueada/);
+ assert.match(row("IL-012"),/Falló una prueba de seguridad/);
+ assert.doesNotMatch(row("IL-011"),/Bloqueada/);
+ assert.match(row("IL-011"),/Sin órdenes de apertura/);
+});
+
 test("Opening orders, observed prices, GS fills and preclose exits are not conflated", () => {
  const now=Date.parse(date+"T14:10:00Z");
  const session=sessionToday(plan,now);

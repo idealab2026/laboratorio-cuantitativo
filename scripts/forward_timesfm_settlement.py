@@ -207,12 +207,14 @@ def verified_weekly_exit_fills(lock, market, original, current, policy):
     return sorted(fills, key=lambda row: (row["observed_at_utc"], row["ticker"]))
 
 
-def settle_timesfm(lock, now, market, quotes, *, reader=read, frozen=_source_at):
+def settle_timesfm(lock, now, market, quotes, *, reader=read, frozen=_source_at, only_slots=None):
     verify_lock(lock, market, now)
     quotes = tradable_quotes(quotes, market)
     results, evidence = {}, {}
     is_exit_time = _preclose(now, market)
     for family, (state_path, config_path, slots) in COHORTS.items():
+        if only_slots is not None and only_slots.isdisjoint(slots):
+            continue
         current = reader(state_path)
         source = frozen(lock["source_commit"], state_path)
         config = reader(config_path)
@@ -225,11 +227,13 @@ def settle_timesfm(lock, now, market, quotes, *, reader=read, frozen=_source_at)
         if (source["last_session"] != market["previous"] or
                 current["last_session"] != market["previous"]):
             evidence.update({slot: {"status": "source_session_changed", "fills": 0}
-                             for slot in slots})
+                             for slot in slots if only_slots is None or slot in only_slots})
             continue
         updated = copy.deepcopy(current)
         changed = False
         for slot, name in slots.items():
+            if only_slots is not None and slot not in only_slots:
+                continue
             lane = lock["slots"][slot]
             book = updated["books"][name]
             before = source["books"][name]

@@ -302,7 +302,7 @@ def _verified_previous_stops_only(original, current, session, lock, commission):
                         rel_tol=1e-11, abs_tol=1e-6)
 
 
-def settle_classic(lock, now, market, quotes, *, reader=read, frozen=_source_at):
+def settle_classic(lock, now, market, quotes, *, reader=read, frozen=_source_at, only_slots=None):
     verify_lock(lock, market, now)
     from classic_sp500.run import (validate_state, execute_frozen_open, _close_position)
     from market_data.revisions import unavailable_symbols
@@ -316,9 +316,11 @@ def settle_classic(lock, now, market, quotes, *, reader=read, frozen=_source_at)
     updated = copy.deepcopy(before)
     evidence = {}
     if before["last_session"] != market["previous"] or source["last_session"] != market["previous"]:
-        return {}, {slot: {"status": "source_session_changed", "fills": 0} for slot in SLOTS}
+        return {}, {slot: {"status": "source_session_changed", "fills": 0} for slot in SLOTS if only_slots is None or slot in only_slots}
     any_changes = False
     for slot, name in SLOTS.items():
+        if only_slots is not None and slot not in only_slots:
+            continue
         lane = lock["slots"][slot]
         book = updated["books"][name]
         original = source["books"][name]

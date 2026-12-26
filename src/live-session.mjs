@@ -515,6 +515,15 @@ export function buildIndividualTimelineRows(session, lanes, context={}, now=Date
           retry:lane.native_marker?.retry_tickers?.includes(ticker)&&now<=session.open+1800000});
       }
     }
+    const block=doc?.engine_blocks?.[id];
+    if(block){
+      const causes={preflight_failed:"Falló una prueba de seguridad antes de operar.",
+        plan_failed:"No se pudo validar el plan de esta cartera.",
+        source_failed:"Faltan datos de mercado verificados para esta cartera.",
+        settlement_failed:"No se pudo verificar la operación. Se conservan las operaciones anteriores."};
+      activity={state:"Bloqueada",tone:"failure",text:causes[block]||"Control de seguridad pendiente.",
+        sub:"Esta cartera queda en pausa durante la sesión."};
+    }
     const confirmedCount=lane?.status==="native_forward_settled"&&nonnegative(lane.fills_count)?lane.fills_count:
       isGS&&openingSettled(gsLane)&&nonnegative(gsLane.fills)?gsLane.fills:isDebate&&fills.length?fills.length:null;
     return {...entry,activity,planned,fills,related,control,mark,flow,marked:last===session.date,
@@ -554,6 +563,7 @@ const workflowStates={
  success:["Completado","success"],failure:["Error","failure"],unknown:["Sin confirmar","unknown"]
 };
 function portfolioState(row,lane,gsLane){
+ if(row.activity.state==="Bloqueada")return ["Bloqueada","failure"];
  if(row.incidents.length)return row.incidents.every(o=>o.retry)?["En espera","waiting"]:["Con incidencias","failure"];
  if(row.activity.state&&!row.fills.length&&!row.datedJournal?.length&&!row.contingencySales.length)
   return [row.activity.state,row.activity.tone];

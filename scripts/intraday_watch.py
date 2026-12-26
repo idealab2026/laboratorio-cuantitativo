@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import copy
 import json
 import os
 import subprocess
@@ -35,19 +36,31 @@ def changed_books():
 
 
 def verify_publication():
-    from native_forward_settlement import verify_published as native
-    from forward_weekly_ml_settlement import verify_published as weekly
-    from classic_forward_settlement import verify_published as classic
-    from forward_ahp_settlement import verify_published as ahp
-    from forward_timesfm_settlement import verify_published as timesfm
-    from forward_genetic_settlement import verify_published as genetic
-    from multi_agent.run import verify_published as debate
-    from forward_gs_quant_settlement import verify_published as gs
-
+    from importlib import import_module
+    from clock_guard import GROUPS
     subprocess.run(["git", "fetch", "origin", "main"], cwd=ROOT, check=True)
     print(market_clock.verify_published_lock())
-    for verify in (native, weekly, classic, ahp, timesfm, genetic, debate, gs):
-        print(verify.__module__, verify())
+    report = market_clock._read(ROOT / REPORT)
+    blocked = report.get("engine_blocks", {})
+    for group, module in (
+        ("monthly", "native_forward_settlement"), ("weekly", "forward_weekly_ml_settlement"),
+        ("classic", "classic_forward_settlement"), ("ahp", "forward_ahp_settlement"),
+        ("timesfm", "forward_timesfm_settlement"), ("genetic", "forward_genetic_settlement"),
+        ("debate", "multi_agent.run"), ("gs", "forward_gs_quant_settlement"),
+    ):
+        # A failed import can only be isolated for a completely excluded engine
+        # with no settlement to verify. Never suppress a receipt mismatch.
+        if all(slot in blocked for slot in GROUPS[group]):
+            if group == "gs":
+                observed = any(v.get("fills") for v in report.get("gs_lanes", {}).values())
+            elif group == "debate":
+                observed = report.get("debate", {}).get("opening")
+            else:
+                observed = any(report["slots"][s]["status"] == "native_forward_settled"
+                               for s in GROUPS[group])
+            if not observed:
+                continue
+        print(module, import_module(module).verify_published())
 
 
 def publish():
@@ -79,6 +92,8 @@ def refresh_genetic_minute(lock, market, report, started, clock, sleep):
     Never open positions, reuse a sampled price, seek a historical crossing
     or displace a scheduled close. The original paper engine owns all fills.
     """
+    if "IL-044" in report.get("engine_blocks", {}) or "IL-044" in lock.get("engine_blocks", {}):
+        return {}
     from forward_genetic_settlement import LEDGER, SLOT, marker_key, settle_genetic
 
     budget = report["quote_budget"]
@@ -124,17 +139,27 @@ def refresh_genetic_minute(lock, market, report, started, clock, sleep):
         return result
     if market_clock._read(ROOT / LOCK) != lock or market_clock._read(ROOT / LEDGER) != book:
         raise ValueError("Genetic source changed during price refresh")
-    updated, evidence = settle_genetic(lock, checked, market, quotes)
-    if updated:
+    from clock_guard import annotate, block
+    draft = copy.deepcopy(report)
+    try:
+        updated, evidence = settle_genetic(lock, checked, market, quotes)
+        if not updated:
+            return result
         entry = evidence[SLOT]
         if (not entry["operations"] or any(f["side"] != "sell" or f["ticker"] not in quotes
                                            for f in entry["operations"])):
             raise ValueError("Unexpected trade during protective price refresh")
-        record = report["slots"][SLOT]
+        record = draft["slots"][SLOT]
         record.update(status="native_forward_settled", native_settlement=entry["status"])
-        market_clock.reconcile_genetic(report, updated[LEDGER])
-        market_clock._write(ROOT / LEDGER, updated[LEDGER])
-        result["fills"] = entry["fills"]
+        market_clock.reconcile_genetic(draft, updated[LEDGER])
+    except Exception as exc:
+        blocks = dict(report.get("engine_blocks", {}))
+        block(blocks, [SLOT], "settlement_failed", exc)
+        annotate(report, blocks)
+        return result
+    market_clock._write(ROOT / LEDGER, updated[LEDGER])
+    report.update(draft)
+    result["fills"] = entry["fills"]
     return result
 
 
