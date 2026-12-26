@@ -572,6 +572,7 @@ class ClockPreopenRecoveryTest(unittest.TestCase):
         self.assertIn("ci-{0}", raw)
 
 
+@patch.dict(operational_clock.os.environ, GITHUB_STEP_SUMMARY="")
 class PrecloseWatcherTests(unittest.TestCase):
     def setUp(self):
         self.open = datetime(2026, 11, 20, 14, 30, tzinfo=UTC)
@@ -722,6 +723,7 @@ class PrecloseWatcherTests(unittest.TestCase):
         self.assertFalse(called)
 
 
+@patch.dict(operational_clock.os.environ, GITHUB_STEP_SUMMARY="")
 class OpeningRendezvousTests(unittest.TestCase):
     """Fallback for delayed/dropped scheduled 09:31 ET opening workflows."""
 

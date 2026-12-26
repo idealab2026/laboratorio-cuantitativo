@@ -73,6 +73,8 @@ class GuardTests(unittest.TestCase):
                 return set()
             with patch.dict(os.environ, config), patch.object(preflight, "run_checks", side_effect=run):
                 self.assertEqual(preflight.main(), 0)
+                self.assertEqual((Path(work) / "summary").read_text().splitlines(),
+                                 ["MIDAS ha bloqueado por fallo de validación a IL-012, IL-044"])
                 os.environ["MIDAS_BLOCKED_SLOTS"] = env.read_text().split("=", 1)[1]
                 self.assertEqual(set(preflight_blocks()), {"IL-012", "IL-044"})
                 os.environ["GITHUB_EVENT_NAME"] = "pull_request"
