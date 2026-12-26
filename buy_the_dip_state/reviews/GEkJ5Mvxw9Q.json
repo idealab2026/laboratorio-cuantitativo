@@ -1,0 +1,278 @@
+{
+  "schema_version": 1,
+  "status": "machine_first_pass",
+  "reviewed_at_utc": "2026-12-26T19:44:52.851021+00:00",
+  "source_identity": "Buy The Dip YouTube channel",
+  "transport": {
+    "kind": "official_podcast_mirror",
+    "provider": "iVoox",
+    "guid": "https://www.ivoox.com/145194042",
+    "published_date": "2025-04-17",
+    "youtube_video_id": "GEkJ5Mvxw9Q",
+    "match_score": 1.0,
+    "audio_bytes_processed_transiently": 26587010
+  },
+  "models": {
+    "asr": {
+      "language": "es",
+      "language_probability": 1.0,
+      "duration_seconds": 3323.271875,
+      "word_count": 9946,
+      "segment_count": 584,
+      "model": "small"
+    },
+    "semantic": {
+      "repo": "Qwen/Qwen3-4B-GGUF",
+      "file": "Qwen3-4B-Q4_K_M.gguf"
+    }
+  },
+  "metadata": {
+    "video_id": "GEkJ5Mvxw9Q",
+    "youtube_url": "https://www.youtube.com/watch?v=GEkJ5Mvxw9Q",
+    "title": "¿Vamos hacia La PEOR RECESIÓN desde 2008? con Diego Puertas  | BUY THE DIP PODCAST",
+    "category": "guest_interview",
+    "guest_likely": true,
+    "podcast_guid": "https://www.ivoox.com/145194042",
+    "published_date": "2025-04-17",
+    "source": "official_podcast_mirror",
+    "match_score": 1.0
+  },
+  "analysis": {
+    "episode_summary": "El episodio discute la situación actual de los mercados financieros, enfocándose en la implementación de aranceles recíprocos por parte de Estados Unidos y su impacto en la globalización. Se menciona que estos aranceles representan la mayor tasa arancelaria desde 1909, lo que marca un cambio de paradigma. Además, se describe el impacto en el mercado de bonos, que experimentó una caída significativa, generando caos en los mercados financieros. El análisis también aborda la estrategia inicial de Trump para reducir el déficit fiscal mediante la desplome de rendimientos a largo plazo de la deuda americana, lo que generó desconfianza y complicaciones. Sin embargo, la estrategia enfrenta riesgos debido a la volatilidad en los rendimientos y la reacción de China, lo que ha llevado a una tensión comercial y a una planificación incierta. La confusión en la estrategia ha dificultado la implementación de políticas económicas y ha generado un bloqueo entre dos grandes potencias. Se analiza el riesgo político y económico asociado al déficit fiscal, la dificultad de recortarlo sin provocar una recesión, y los impactos en los mercados financieros, como la pérdida de confianza en la deuda americana y los movimientos de crisis en los rendimientos. La situación refleja un ciclo macroeconómico donde los tipos de interés y la confianza en la deuda están en un proceso de ajuste debido a factores como la pandemia y la guerra comercial. La volatilidad del mercado y la posibilidad de caídas inesperadas sugieren que los inversores deben considerar la salida de posiciones de alto riesgo en el corto plazo. La deuda americana está influenciada por la estabilidad económica y los tipos de interés, lo que sugiere que la estrategia de inversión debe considerar estos factores en el análisis de riesgo. ",
+    "process": {
+      "idea_generation": [],
+      "quality": [],
+      "balance_sheet": [],
+      "valuation": [],
+      "cycle_macro": [],
+      "entry": [],
+      "sizing": [],
+      "add_hold": [],
+      "exit": [],
+      "risk": [],
+      "technical": [],
+      "management": [],
+      "mistakes": []
+    },
+    "candidate_rules": [
+      {
+        "rule": "paráfrasis compacta",
+        "scope": "hosts",
+        "confidence": 0.0,
+        "evidence_timestamps": [],
+        "automation_proxy": "variable/cálculo posible o null",
+        "cross_video_confirmation_required": true
+      }
+    ],
+    "contradictions_or_uncertainties": [],
+    "named_examples": [],
+    "automation_readiness": "low"
+  },
+  "chunk_evidence": [
+    {
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "El podcast discute la situación actual de los mercados, destacando la implementación de aranceles recíprocos por parte de Estados Unidos y su impacto en la globalización.",
+          "timestamp": "00:05:38",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Se menciona que los aranceles recíprocos de Estados Unidos representan la mayor tasa arancelaria desde 1909, lo que marca un cambio de paradigma en la globalización.",
+          "timestamp": "00:06:12",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "El mercado de bonos experimentó una caída significativa debido a la implementación de aranceles recíprocos, lo que generó un caos en los mercados financieros.",
+          "timestamp": "00:09:56",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El podcast analiza la situación actual de los mercados financieros, destacando la implementación de aranceles recíprocos por parte de Estados Unidos y su impacto en la globalización. Se menciona que estos aranceles representan la mayor tasa arancelaria desde 1909, lo que marca un cambio de paradigma. Además, se describe el impacto en el mercado de bonos, que experimentó una caída significativa, generando caos en los mercados financieros.",
+      "chunk": 1
+    },
+    {
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "El plan inicial de Trump era reducir el déficit fiscal mediante la desplome de rendimientos a largo plazo de la deuda americana, lo que obligaría a la Reserva Federal a bajar tipos de interés y permitir una refinanciación más barata. Sin embargo, los rendimientos se dispararon, lo que generó desconfianza en otros países y complicó la estrategia.",
+          "timestamp": "00:10:38",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "La estrategia de Trump enfrenta riesgos debido a la volatilidad en los rendimientos de deuda americana, lo que ha llevado a pausas en tipos de interés y a una pérdida de confianza en el dólar como divisa reserva. Esto complica la reducción del déficit fiscal y la consecuente planificación de políticas económicas.",
+          "timestamp": "00:10:49",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "mistake",
+          "paraphrase": "El plan maestro de Trump se ha visto afectado por la inesperada reacción de China y Estados Unidos, que han adoptado medidas selectivas y no bruscas, lo que ha generado confusión y dificultado la implementación de la estrategia original. Esto ha llevado a una tensión comercial y a un bloqueo entre dos grandes potencias.",
+          "timestamp": "00:10:53",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento describe la estrategia inicial de Trump para reducir el déficit fiscal mediante la desplome de rendimientos a largo plazo de la deuda americana, lo que generó desconfianza y complicaciones. Sin embargo, la estrategia enfrenta riesgos debido a la volatilidad en los rendimientos y la reacción de China, lo que ha llevado a una tensión comercial y a una planificación incierta. La confusión en la estrategia ha dificultado la implementación de políticas económicas y ha generado un bloqueo entre dos grandes potencias.",
+      "chunk": 2
+    },
+    {
+      "evidence": [
+        {
+          "stage": "risk",
+          "paraphrase": "El riesgo de que los rendimientos de bonos americanos a largo plazo caigan de 5% a 2,5% podría generar ahorro de 400 mil millones, pero la velocidad de cambios bruscos en el mercado de bonos es volátil y podría romper sistemas financieros.",
+          "timestamp": "00:25:57",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "La deuda federal estadounidense es un activo crucial, pero su aumento de déficit (6-7% del PIB) y la incertidumbre sobre su reducción crean riesgos para la confianza en la deuda americana y la estabilidad del dólar.",
+          "timestamp": "00:23:12",
+          "scope": "hosts",
+          "confidence": 0.0
+        },
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "El déficit de guerra en EE. UU. (6-7% del PIB) y la dependencia del gobierno en 2024 (80% del crecimiento) reflejan una crisis fiscal que podría llevar a una recesión si no se controlan los gastos y se reduce la deuda.",
+          "timestamp": "00:23:01",
+          "scope": "hosts",
+          "confidence": 0.0
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis identifica riesgos en el mercado de bonos y la deuda federal estadounidense, con un déficit de guerra (6-7% del PIB) y una dependencia gubernamental que podrían llevar a una recesión si no se controlan los gastos. La incertidumbre sobre la reducción de la deuda y la volatilidad de los rendimientos de bonos (5% a 2,5%) generan riesgos para la estabilidad del dólar y la confianza en la deuda americana.",
+      "chunk": 3
+    },
+    {
+      "evidence": [
+        {
+          "stage": "risk",
+          "paraphrase": "El riesgo político y económico es alto debido a la dependencia del déficit fiscal y la dificultad de recortarlo sin provocar una recesión.",
+          "timestamp": "00:31:02",
+          "scope": "hosts",
+          "confidence": 0.8
+        },
+        {
+          "stage": "technical",
+          "paraphrase": "Los rendimientos de la deuda y los movimientos de crisis en los bonos reflejan una pérdida de confianza en la deuda americana.",
+          "timestamp": "00:38:23",
+          "scope": "hosts",
+          "confidence": 0.7
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "La administración actual enfrenta desafíos para implementar políticas de recorte de déficit sin afectar la economía, lo que genera inestabilidad en los mercados.",
+          "timestamp": "00:31:15",
+          "scope": "hosts",
+          "confidence": 0.6
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento aborda los riesgos políticos y económicos asociados al déficit fiscal, la dificultad de recortarlo sin provocar una recesión, y los impactos en los mercados financieros, como la pérdida de confianza en la deuda americana y los movimientos de crisis en los rendimientos. La administración actual enfrenta desafíos para implementar políticas de recorte de déficit sin afectar la economía, lo que genera inestabilidad en los mercados.",
+      "chunk": 4
+    },
+    {
+      "evidence": [
+        {
+          "stage": "risk",
+          "paraphrase": "El aumento de la deuda americana y la reducción de la confianza en la deuda estadounidense están relacionados con la volatilidad del mercado y el riesgo de liquidez.",
+          "timestamp": "00:40:39",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "La deuda americana ha sido comprada principalmente por países extranjeros, lo que sugiere que su valor está influenciado por la confianza y la estabilidad económica de los países que la adquieren.",
+          "timestamp": "00:40:45",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "La situación de la deuda americana refleja un ciclo macroeconómico donde los tipos de interés y la confianza en la deuda están en un proceso de ajuste debido a factores como la pandemia y la guerra comercial.",
+          "timestamp": "00:40:50",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "La entrada de países extranjeros en la deuda americana ha sido influenciada por factores como la estabilidad económica y los tipos de interés, lo que sugiere que la estrategia de inversión debe considerar estos factores en el análisis de riesgo.",
+          "timestamp": "00:40:56",
+          "scope": "hosts",
+          "confidence": 0.5,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "exit",
+          "paraphrase": "La reducción de la confianza en la deuda americana y la posibilidad de una crisis financiera sugieren que los inversores deben considerar la salida de posiciones de alto riesgo en el corto plazo.",
+          "timestamp": "00:40:57",
+          "scope": "hosts",
+          "confidence": 0.4,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "La volatilidad del mercado y la apreciación del yén reflejan un aumento de riesgo en el mercado de deuda americana, lo que puede afectar la estabilidad de los activos financieros.",
+          "timestamp": "00:49:11",
+          "scope": "hosts",
+          "confidence": 0.3,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento analizado refleja una situación de riesgo y volatilidad en el mercado de deuda americana, donde la confianza en la deuda está en un proceso de ajuste debido a factores macroeconómicos como la pandemia, la guerra comercial y la estabilidad económica de los países que adquieren la deuda. La reducción de la confianza en la deuda y la posibilidad de una crisis financiera sugieren que los inversores deben considerar la salida de posiciones de alto riesgo en el corto plazo. La situación también muestra que la deuda americana está influenciada por la estabilidad económica y los tipos de interés, lo que sugiere que la estrategia de inversión debe considerar estos factores en el análisis de riesgo.",
+      "chunk": 5
+    },
+    {
+      "evidence": [
+        {
+          "stage": "risk",
+          "paraphrase": "El análisis indica que existen riesgos altos debido a la volatilidad elevada y la posibilidad de caídas inesperadas en los mercados.",
+          "timestamp": "00:51:02",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Se menciona que ciertos activos son demasiado grandes para caer, lo que sugiere que su valor está en un nivel crítico y podría generar impactos significativos.",
+          "timestamp": "00:51:45",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Se sugiere que el mercado está en un punto crítico donde cualquier evento inesperado podría provocar una caída abrupta, lo que afecta la estrategia de entrada.",
+          "timestamp": "00:51:18",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento destaca la alta volatilidad en los mercados y la posibilidad de caídas inesperadas debido a factores macroeconómicos. Se menciona que ciertos activos son demasiado grandes para caer, lo que sugiere un riesgo elevado. Se advierte que la situación está al límite, y cualquier evento inesperado podría provocar una caída abrupta, afectando la estrategia de inversión. Se sugiere que el mercado está en un punto crítico donde se necesitan intervenciones para evitar un colapso, aunque se reconoce la complejidad de frenar una bola de nieve ya muy grande.",
+      "chunk": 6
+    }
+  ],
+  "copyright_note": "No audio or verbatim transcript is persisted; only derived paraphrases."
+}
