@@ -10,6 +10,53 @@ from thesis_sector import (VERSION, ROOT, stamp, inputs, calculate, document, ed
                            previous_review, registry)
 
 
+def valuation_fixture(sector):
+    def observation(year, company, value):
+        return dict(issuer=company, metric="EV/Sales", period="FY", multiple=value,
+                    date=f"{year}-06-01", source="A")
+
+    group = dict(universe="Equipment makers", exclusions="Internal factories", type="direct",
+                 adoption="Early", technology="Automation", analogues="Consolidated suppliers",
+                 selection="Sales basis", bias="Survivors", limits="Two firms", counter="In-house supply",
+                 trigger="New tender", review="Quarterly", historyMedian=1.5, currentMedian=2,
+                 history=[observation(2024,"ONE",1), observation(2024,"TWO",2)],
+                 current=[observation(2025,"ONE",1.5), observation(2025,"TWO",2.5)], cases={})
+    sector["plan"]["businesses"]["X"]["benchmark"] = "tools"
+    sector["plan"]["valuation"] = dict(metric="EV/Sales", definition="Net external revenue",
+                                       period="FY", horizon=2027, groups={"tools":group})
+    item = dict(basis=150, cases={})
+    rel = dict(metric="EV/Sales", period="FY", horizon=2027, businesses={"X":item},
+               contrary="Cheap imports", refutation="Auction losses", decision="Conditional on orders",
+               doubleCount="Constant prices", review="New contract",
+               noPremium=23, unchangedSector=36.5, cases={})
+    for i, (label, m, p) in enumerate([("low",1,-.1),("central",1.6,.25),("high",2.5,.4)]):
+        group["cases"][label] = dict(growth=.05*i, margin=.1*i, investment=.03, cost=.1,
+                                      years=3, mechanism="Input cost", reason=["Cuts","Steady","Surge"][i],
+                                      anchor="current",adjustment=m/2-1,multiple=m,refs=["B"])
+        item["cases"][label]=dict(premium=p, multiple=m*(1+p), reason="Capacity",
+                                  advantage="Delivery", risk="Loss", falsifier="Delay", refs=["A"])
+        rel["cases"][label]=dict(sector=m,premium=p,multiple=m*(1+p),price=15*m*(1+p)-1)
+    sector["relative"]=rel
+
+
+def valuation_html(outer):
+    data = fixture()["sector"]
+    def cell(k, f, v):
+        return f'<span data-benchmark="{k}" data-field="{f}">{v}</span>'
+    if outer:
+        v = data["plan"]["valuation"]
+        b = v["groups"]["tools"]
+        return ('<section id="sub-3-8">'+
+                ''.join(cell("tools", f, v[f]) for f in ("metric","period","horizon"))+
+                ''.join(cell("tools", f, b[f]) for f in ("historyMedian","currentMedian"))+
+                ''.join(cell("tools", k, r["multiple"]) for k,r in b["cases"].items())+'</section>')
+    rel = data["relative"]
+    return ('<h4 data-mc-part="9.4.6">Selection</h4>'+
+            ''.join(cell(k,f,round(value*(100 if f=="premium" else 1),4))
+                    for k,row in rel["cases"].items() for f,value in row.items())+
+            ''.join(cell("control",f,rel[f]) for f in ("noPremium","unchangedSector")))
+
+
 def fixture():
     first = dict(driver="External", market="Equipment", mode="value", marketUnit="USD",
                  phase="Early adoption", change="Lower production cost", competition="Local incumbents",
@@ -46,6 +93,7 @@ def fixture():
     first.update(singleSourceLimit="Only one compatible forecast",
                  outlook=[{k:r[k] for k in ("year","total","accessible")}
                           for r in data["sector"]["paths"]["X"]["rows"]])
+    valuation_fixture(data["sector"])
     bind(data)
     return data
 
@@ -70,8 +118,9 @@ def html():
                    "2027|Equipment|300|7%|Low|Proyección|B")
             +table("market_sizing","Equipment|2027|300|250|150|USD|Net|B")
             +table("market_share","TEST|Equipment|2027|0,6|0,1|fracción|B")
+            +valuation_html(True)
             +'<section id="sub-9-1"><p data-sector="X">External sales <span data-sector-sales="X">150</span> USD</p></section>'
-            +'<section id="sub-9-4"><p data-sector="X">Valuation at 2x</p></section>')
+            +'<section id="sub-9-4"><p data-sector="X">Valuation at 2x</p>'+valuation_html(False)+'</section>')
 
 
 def run(data):
@@ -127,6 +176,113 @@ class Market(unittest.TestCase):
         trace["rows"][-1]["share"] = .1
         with self.assertRaises(ValueError):
             run(d)
+
+    def test_sector_forecast_is_frozen_and_uses_matching_denominators(self):
+        for change in (
+                lambda b:b["current"][0].update(issuer="Test"),
+                lambda b:b["current"][0].update(period="NTM"),
+                lambda b:b["current"][0].update(date="2027-01-01"),
+                lambda b:b["current"][0].update(metric="P/Sales"),
+                lambda b:b["current"][0].update(source="missing"),
+                lambda b:b["history"].clear(),
+                lambda b:b.update(currentMedian=5),
+                lambda b:b["current"].append(dict(b["current"][0])),
+                lambda b:b["cases"].pop("low"),
+                lambda b:b["cases"]["central"].update(adjustment=0),
+                lambda b:b["cases"]["central"].update(cost=0),
+                lambda b:b["cases"]["low"].update(reason="Steady"),
+                lambda b:b["cases"]["high"].update(multiple=1,adjustment=-.5)):
+            d=fixture()
+            change(d["sector"]["plan"]["valuation"]["groups"]["tools"])
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                bind(d)
+        d=fixture()
+        d["sector"]["plan"]["valuation"]["groups"]["tools"]["counter"]="Changed"
+        with self.assertRaisesRegex(ValueError,"decisión"):
+            run(d)
+
+    def test_premium_bridge_controls_and_proxy(self):
+        for change in (
+                lambda r:r.update(horizon=2029),
+                lambda r:r.update(period="LTM"),
+                lambda r:r.update(noPremium=29),
+                lambda r:r.update(unchangedSector=29),
+                lambda r:r.update(refutation=""),
+                lambda r:r["businesses"]["X"].update(basis=151),
+                lambda r:r["businesses"]["X"]["cases"]["central"].update(premium=.5),
+                lambda r:r["cases"]["central"].update(multiple=2.1),
+                lambda r:r["cases"]["low"].update(price=10),
+                lambda r:r["cases"]["high"].update(sector=1)):
+            d=fixture()
+            change(d["sector"]["relative"])
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                run(d)
+        d=fixture()
+        d["sector"]["plan"]["valuation"]["groups"]["tools"].update(
+            type="proxy",gap="Unlisted market",transfer="Same component")
+        bind(d)
+        with self.assertRaisesRegex(ValueError,"reserva"):
+            run(d)
+        d["growth"]["status"]="conditional"
+        run(d)
+
+    def test_relative_disclosure_and_location(self):
+        for a,b in [('data-field="high"', 'data-field="missing"'),
+                    ('data-field="central">1.6', 'data-field="central">1.5'),
+                    ('data-field="premium">25', 'data-field="premium">0'),
+                    ('data-field="sector"', 'hidden data-field="sector"'),
+                    ('data-field="price">29', 'data-field="price">30'),
+                    ('data-field="noPremium"', 'data-field="ignored"'),
+                    ('data-mc-part="9.4.6"', 'data-mc-part="9.4.5"')]:
+            article=html().replace(a,b)
+            self.assertNotEqual(html(),article)
+            with self.subTest(change=a), self.assertRaises(ValueError):
+                document(run(fixture()),article)
+
+    def test_multiple_industries_with_constant_mix_and_equity_metric(self):
+        d = fixture()
+        s = d["sector"]
+        plan, rel = s["plan"], s["relative"]
+        groups=plan["valuation"]["groups"]
+        groups["other"]=deepcopy(groups["tools"])
+        plan["businesses"]["Y"]=dict(plan["businesses"]["X"], benchmark="other", driver="Devices")
+        s["paths"]["Y"]=deepcopy(s["paths"]["X"])
+        g=d["growth"]
+        series=g["series"][0]
+        for name,factor in [("Spare",.25),("Devices",.75)]:
+            g["series"].append(dict(series, driver=name,
+                                    rows=trajectory([v*factor for v in [80,100,110,150]],2024)))
+            g["tests"]["pairs"].append(dict(g["tests"]["pairs"][0],driver=name))
+        plan["businesses"]["X"]["driver"]="Spare"
+        rel["businesses"]["Y"]=deepcopy(rel["businesses"]["X"])
+        for k,factor in [("X",.25),("Y",.75)]:
+            rel["businesses"][k]["basis"]*=factor
+            for row in s["paths"][k]["rows"]:
+                for key in ("share","flat","sales","captureDelta"):
+                    row[key]*=factor
+        # A discount on the small segment and a premium on the large one.
+        for k,p in [("X",-.5),("Y",.5)]:
+            rel["businesses"][k]["cases"]["central"].update(premium=p,multiple=1.6*(1+p))
+        bind(d)
+        run(d)
+        rel["cases"]["central"]["premium"]=0  # equal-weight average is incorrect
+        with self.assertRaisesRegex(ValueError,"conciliación"):
+            run(d)
+
+        d=fixture()
+        s=d["sector"]
+        v=s["plan"]["valuation"]
+        for obj in [v,s["exit"],s["relative"]]:
+            obj.update(metric="P/B",period="spot")
+        b=v["groups"]["tools"]
+        for row in b["history"]+b["current"]:
+            row.update(metric="P/B",period="spot")
+        s["exit"]["conversion"]="Book equity adjusted for preferred claims"
+        bind(d)
+        with self.assertRaisesRegex(ValueError,"conversion"):
+            run(d)
+        s["relative"]["businesses"]["X"]["conversion"]="Equity bridge"
+        run(d)
 
     def test_cannot_bypass(self):
         for name,change in [

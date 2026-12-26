@@ -9,12 +9,13 @@ import hashlib
 import json
 import re
 from pathlib import Path
+from statistics import median
 
 from thesis_archive import index_rows
 from thesis_contract import Tree, compact, schema_digest
 from thesis_growth import number, same, validate as validate_growth
 
-VERSION = "G02.02/2026-12-26.1"
+VERSION = "G02.02/2026-12-26.2"
 ROOT = Path(__file__).resolve().parents[1]
 # Immutable accepted receipts at rollout. A change to the seal, its registered
 # ledger or the reviewed web is not covered. No issuer or date exemptions.
@@ -105,7 +106,173 @@ def inputs(plan, ticker, cutoff, horizon):
             words(b, field, k)
         check(b["down"].strip() != b["up"].strip(), k + " · tesis contrarias idénticas")
     check(len({b["driver"] for b in divisions.values()}) == len(divisions), "negocio duplicado")
+    benchmarks(plan)
     return schema_digest(plan)
+
+
+SCENARIOS = ("low", "central", "high")
+
+
+def benchmarks(plan):
+    """G02. Freeze a sector-only estimate. No issuer premium or share price."""
+    v = plan.get("valuation")
+    check(isinstance(v, dict), "falta estimación sectorial de salida")
+    words(v, "metric period definition", "base sectorial")
+    check(not {"price", "target", "premium", "baseTarget"}.intersection(v) and
+          plan["horizon"] > date.fromisoformat(plan["asOf"]).year, "horizonte o precio previo")
+    words(plan, "ticker", "emisor")
+    check(v["period"] in ("FY", "LTM", "NTM", "spot") and
+          v["horizon"] == plan["horizon"], "periodo de valoración")
+    groups = v["groups"]
+    check(isinstance(groups, dict) and set(groups) ==
+          {b.get("benchmark") for b in plan["businesses"].values()}, "cobertura del múltiplo sectorial")
+    for name, group in groups.items():
+        check(isinstance(name, str) and name.strip(), "sector sin identificar")
+        words(group, "universe exclusions adoption technology analogues selection "
+              "bias limits counter trigger review", name)
+        check(group["type"] in ("direct", "proxy"), name + " · tipo de contraste")
+        if group["type"] == "proxy":
+            words(group, "gap transfer", name)
+        dates = {}
+        for kind in ("history", "current"):
+            rows = group[kind]
+            check(isinstance(rows, list) and rows, name + " · observaciones " + kind)
+            issuers = {}
+            dates[kind] = []
+            for row in rows:
+                words(row, "issuer source", name)
+                company = row["issuer"].strip().casefold()
+                src = plan["sources"].get(row["source"])
+                day = date.fromisoformat(row["date"])
+                check(src and day <= date.fromisoformat(src["available"]) and
+                      company != plan["ticker"].strip().casefold(), name + " · fecha, fuente o emisor")
+                check(row["metric"] == v["metric"] and row["period"] == v["period"] and
+                      number(row["multiple"]) and row["multiple"] > 0, name + " · base no comparable")
+                series = issuers.setdefault(company, {})
+                check(day not in series and (kind == "history" or not series), name + " · dato repetido")
+                series[day] = row["multiple"]
+                dates[kind].append(day)
+            if len(issuers) < 2:
+                check(group["type"] == "proxy", name + " · muestra singular sin acotar")
+            value = median(median(r.values()) for r in issuers.values())
+            check(same(group[kind + "Median"], value), name + " · mediana " + kind)
+        check(max(dates["history"]) < min(dates["current"]), name + " · historia y corte mezclados")
+        cases = group["cases"]
+        check(set(cases) == set(SCENARIOS), name + " · escenarios sectoriales")
+        for label, row in cases.items():
+            check(not {"price", "target", "premium", "baseTarget"}.intersection(row),
+                  name + " · la prima propia se evalúa en G03")
+            words(row, "reason mechanism", name + " · " + label)
+            evidence(row["refs"], plan["sources"], name + " · hipótesis")
+            check(all(number(row[k]) for k in ("growth", "margin", "investment", "cost", "years",
+                                              "adjustment", "multiple"))
+                  and row["growth"] > -1 and row["cost"] > 0 and row["years"] >= 0
+                  and row["multiple"] > 0, name + " · supuestos de salida")
+            check(row["anchor"] in ("history", "current") and
+                  same(row["multiple"], group[row["anchor"]+"Median"] * (1+row["adjustment"])),
+                  name + " · ajuste del múltiplo sectorial")
+        lo, mid, hi = (cases[k]["multiple"] for k in SCENARIOS)
+        check(lo <= mid <= hi and lo < hi and len({cases[k]["reason"].strip() for k in cases}) == 3,
+              name + " · intervalo o argumentos sin contraste")
+    return groups
+
+
+def relative_value(sector, growth):
+    """G03–04. Keep the operating plan and financing fixed during repricing."""
+    plan, exit_data = sector["plan"], sector["exit"]
+    v = plan["valuation"]
+    base = exit_data["base"]
+    rel = sector.get("relative")
+    check(isinstance(rel, dict) and rel["metric"] == v["metric"] == exit_data["metric"]
+          and rel["period"] == v["period"] and rel["horizon"] == v["horizon"],
+          "métrica u horizonte de la prima")
+    check(set(rel["businesses"]) == set(plan["businesses"]) and
+          set(rel["cases"]) == set(SCENARIOS), "cobertura de la prima")
+    words(rel, "contrary refutation decision doubleCount review", "refutación sectorial")
+    amounts = {key:0.0 for key in SCENARIOS}
+    neutral = {key:0.0 for key in SCENARIOS}
+    current = denominator = 0.0
+    for k, item in rel["businesses"].items():
+        group = v["groups"][plan["businesses"][k]["benchmark"]]
+        check(group["type"] == "direct" or growth["status"] == "conditional",
+              k + " · aproximación sectorial exige reserva")
+        weight = item["basis"]
+        check(number(weight) and weight >= 0 and set(item["cases"]) == set(SCENARIOS),
+              k + " · base o escenarios relativos")
+        if v["metric"] == "EV/Sales":
+            check(same(weight, sector["paths"][k]["rows"][-1]["sales"]), k + " · ventas de la prima")
+        else:
+            words(item, "conversion", k)
+        denominator += weight
+        for label, row in item["cases"].items():
+            words(row, "reason advantage risk falsifier", k + " · " + label)
+            evidence(row["refs"], plan["sources"], k + " · prima")
+            m = group["cases"][label]["multiple"]
+            p = row["premium"]
+            check(number(p) and p >= -1 and same(row["multiple"], m*(1+p)),
+                  k + " · prima o descuento sin conciliar")
+            amounts[label] += weight*row["multiple"]
+            neutral[label] += weight*m
+            if label == "central":
+                current += weight*group["currentMedian"]*(1+p)
+    check(same(denominator, base["basis"]), "suma de las bases de la prima")
+
+    def price(value):
+        return (value + base["bridge"])/base["shares"]
+
+    for label, case in rel["cases"].items():
+        check(neutral[label] > 0 and same(case["sector"], neutral[label]/denominator)
+              and same(case["premium"], amounts[label]/neutral[label]-1)
+              and same(case["multiple"], amounts[label]/denominator)
+              and same(case["price"], price(amounts[label])), "conciliación de la prima " + label)
+    check(same(base["multiple"], rel["cases"]["central"]["multiple"]) and
+          same(base["price"], rel["cases"]["central"]["price"]), "múltiplo seleccionado en 9.4.6")
+    check(same(rel["noPremium"], price(neutral["central"])) and
+          same(rel["unchangedSector"], price(current)), "pruebas a negocio constante")
+
+
+def visible_benchmarks(sector, sections):
+    """Validate visible numbers, not data attributes containing alternative values."""
+    outer, valuation = sections["sub-3-8"], sections["sub-9-4"]
+    titles = list(valuation.all("h4"))
+    start = [h for h in titles if h.attrs.get("data-mc-part") == "9.4.6"]
+    check(len(start) == 1, "destino de 9.4.6")
+    end = next((h.start for h in titles if h.start > start[0].start), valuation.end)
+
+    def shown(scope, key, field, value):
+        results = [n for n in scope.all("span", "td") if n.attrs.get("data-benchmark") == key
+                   and n.attrs.get("data-field") == field]
+        label = "múltiplo visible " + key + " · " + field
+        check(len(results) == 1, label)
+        cell = results[0]
+        if scope is valuation:
+            check(start[0].end <= cell.start < end, label)
+        node = cell
+        while node:
+            check("hidden" not in node.attrs and node.attrs.get("aria-hidden") != "true" and
+                  not re.search(r"display\s*:\s*none|visibility\s*:\s*hidden", node.attrs.get("style", ""), re.I),
+                  label)
+            node = node.parent
+        if isinstance(value, str):
+            check(cell.text == value, label)
+        else:
+            raw = cell.text.replace(",", ".").replace("−", "-")
+            check(re.fullmatch(r"-?\d+(?:\.\d{1,8})?", raw) and abs(float(raw)-value) <= 0.00500001,
+                  label)
+
+    v = sector["plan"]["valuation"]
+    for key, group in v["groups"].items():
+        for field in ("horizon", "metric", "period"):
+            shown(outer, key, field, str(v[field]))
+        for field in ("currentMedian", "historyMedian"):
+            shown(outer, key, field, group[field])
+        for case in SCENARIOS:
+            shown(outer, key, case, group["cases"][case]["multiple"])
+    for case, row in sector["relative"]["cases"].items():
+        for field in ("sector", "premium", "multiple", "price"):
+            shown(valuation, case, field, row[field]*(100 if field == "premium" else 1))
+    for field in ("noPremium", "unchangedSector"):
+        shown(valuation, "control", field, sector["relative"][field])
 
 
 def reconcile(k, b, rows, series, unit, first, last):
@@ -215,6 +382,7 @@ def calculate(data, ticker, record):
     else:
         words(exit_data, "conversion", "conciliación de la base de salida")
     sensitivity(exit_data, record["baseTarget"])
+    relative_value(sector, g)
     return sector
 
 
@@ -270,6 +438,7 @@ def document(sector, article):
         for id_ in ("sub-9-1", "sub-9-4"):
             check(any(n.attrs.get("data-sector") == k and n.text
                       for n in sections[id_].all("tr", "p", "li")), k + " · enlace con " + id_)
+    visible_benchmarks(sector, sections)
     return schema_digest(sector)
 
 
@@ -350,11 +519,21 @@ def registry(root):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     action = cli.add_mutually_exclusive_group(required=True)
+    action.add_argument("--benchmarks", type=Path, help="G02 · auditar estudio sectorial aislado, sin aprobar una tesis")
     action.add_argument("--plan", type=Path, help="G02 · plan previo sin precios")
     action.add_argument("--candidate", type=Path, help="G03–G04 · directorio de entrega")
     action.add_argument("--registry", action="store_true", help="G05 · ediciones institucionales")
     args = cli.parse_args()
-    if args.plan:
+    if args.benchmarks:
+        study = read(args.benchmarks)
+        for key, src in study["sources"].items():
+            words(src, "locator finding", key)
+            check(date.fromisoformat(src["available"]) <= date.fromisoformat(study["asOf"]), "fecha de fuente")
+        check(type(study["horizon"]) is int and study["horizon"] > date.fromisoformat(study["asOf"]).year
+              and study["version"] == VERSION and study["businesses"], "estudio y horizonte")
+        benchmarks(study)
+        print("Contraste sectorial aislado, sin dictamen de tesis", schema_digest(study))
+    elif args.plan:
         p = read(args.plan)
         print(inputs(p, p["ticker"], p["asOf"], p["horizon"]))
     elif args.candidate:
