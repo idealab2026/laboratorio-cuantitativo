@@ -3187,7 +3187,7 @@ const METHOD_G01_PARTS=[
   [
     "G01.11",
     "Adquisiciones, contratos y hechos relevantes",
-    "Recuperar acuerdos, documentación regulatoria, contratos y acontecimientos materiales, incluidas novedades hasta la fecha de corte; distinguir anuncios, condiciones y hechos consumados."
+    "Recuperar acuerdos, documentación regulatoria, contratos y acontecimientos materiales, incluidas novedades hasta la fecha de corte; distinguir anuncios, condiciones y hechos consumados. Reunir también series históricas y previsiones externas por mercado, con fecha de disponibilidad, unidad, cobertura y evidencia contraria."
   ],
   [
     "G01.12",
@@ -3210,7 +3210,7 @@ const METHOD_OTHER_GATES=[
       [
         "G02.02",
         "Mercado y análisis externo",
-        "Definir mercados, crecimiento, perímetro, concentración, PESTEL y Porter; distinguir TAM, mercado accesible y captura económica."
+        "Identificar la fase del sector, los cambios tecnológicos o regulatorios y su efecto en volumen, precios y márgenes. Separar demanda total, accesible y capturable por negocio y documentar rivales, concentración, PESTEL y Porter. Proyectar hasta la salida o acotar la laguna."
       ],
       [
         "G02.03",
@@ -3262,7 +3262,7 @@ const METHOD_OTHER_GATES=[
       [
         "G03.02",
         "Proyecciones de actividad y resultados",
-        "Proyectar volumen, precios, ingresos, EBIT, impuestos, costes y amortización; enlazar el plan vigente y sus desviaciones justificadas."
+        "Proyectar volumen, precios, ingresos, EBIT, impuestos, costes y amortización; enlazar el plan vigente y sus desviaciones justificadas. Conciliar cada año y negocio con 3.7, 3.8 y 3.15. Separar el efecto del mercado a cuota constante de la captura adicional y contrastar capacidad, precios, mezcla e inversión."
       ],
       [
         "G03.03",
@@ -3282,7 +3282,7 @@ const METHOD_OTHER_GATES=[
       [
         "G03.06",
         "Método económico y múltiplo de salida",
-        "Seleccionar la ruta económica con evidencia previa al resultado; justificar comparables, anclas, ajustes, reinversión y duración. Adaptar el método al sector."
+        "Seleccionar la ruta económica con evidencia previa al resultado; justificar comparables, anclas, ajustes, reinversión y duración. Adaptar el método al sector. Separar la ejecución de la prima de salida. Identificar qué ventaja puede persistir y evitar computarla dos veces."
       ],
       [
         "G03.07",
@@ -3324,7 +3324,7 @@ const METHOD_OTHER_GATES=[
       [
         "G04.03",
         "Hipótesis, mercado y múltiplos",
-        "Refutar crecimiento, márgenes, comparables, divergencias, duración y selección de múltiplos; detectar sesgos retrospectivos y supuestos orientados al precio."
+        "Refutar crecimiento, márgenes, comparables, divergencias, duración y selección de múltiplos; detectar sesgos retrospectivos y supuestos orientados al precio. Cuestionar tanto la aceleración como el frenazo. Probar pérdida de cuota en un mercado alcista, nueva demanda accesible y múltiplo distinto a ventas constantes. Comprobar si se perdió evidencia entre revisiones."
       ],
       [
         "G04.04",
@@ -3371,7 +3371,7 @@ const METHOD_OTHER_GATES=[
       [
         "G05.03",
         "Modelo nativo y paridad de resultados",
-        "Verificar recálculo y restauración en Google Sheets. Comparar motor, official_exit, price_reconciliation, fechas, unidades y derechos con la ficha y los informes. Comprobar el epígrafe 9.10.1 entre 9.10 y 9.11 en la web y el PDF, su cálculo en la hoja oficial y el enlace directo desde la tabla. Conciliar la fila y el CSV, incluido el motivo si falta una cifra."
+        "Verificar recálculo y restauración en Google Sheets. Comparar motor, official_exit, price_reconciliation, fechas, unidades y derechos con la ficha y los informes. Comprobar el epígrafe 9.10.1 entre 9.10 y 9.11 en la web y el PDF, su cálculo en la hoja oficial y el enlace directo desde la tabla. Conciliar la fila y el CSV, incluido el motivo si falta una cifra. Cotejar la previsión de mercado y las ventas de cada negocio con 9.1, 9.4, la ficha y los modelos. Una laguna material sin acotar impide publicar."
       ],
       [
         "G05.04",
@@ -3417,10 +3417,10 @@ const METHOD_EPIGRAPH_PLAN = Object.freeze([
  ["G01.08","","","6.6 7.7-8 8.5 9.1 9.7",""],
  ["G01.09","","12.1","4.4 6.1 6.3-5 11.1",""],
  ["G01.10","","10.1","5.5 5.8 6.7 9.3 9.4.3 11.1",""],
- ["G01.11","12.5","12.1 10.1","2.2 6.7 7.7 8.2-5 9.3 11.1",""],
+ ["G01.11","12.5","12.1 10.1","3.7-8 12.4 2.2 6.7 7.7 8.2-5 9.3 11.1",""],
  ["G01.12","","","","10.1 12.1-3 12.5 13.4"],
  ["G02.01","1.1 2.*","","4.1-2 4.6 8.1-3 11.1",""],
- ["G02.02","3.1-13 12.4","","3.14-15 4.5 7.2 7.4 8.1 8.3 11.1",""],
+ ["G02.02","3.1-13 12.4","","9.1 9.4.6 3.14-15 4.5 7.2 7.4 8.1 8.3 11.1",""],
  ["G02.03","3.14-15 6.2","3.9-13 12.4","4.5-6 7.2 7.4 9.4.4 9.12",""],
  ["G02.04","4.*","","7.1 7.3 8.1 9.12 11.3",""],
  ["G02.05","1.2 5.* 8.2","2.4 4.6","6.7 9.1-4 9.4.3 11.1",""],
@@ -3429,7 +3429,7 @@ const METHOD_EPIGRAPH_PLAN = Object.freeze([
  ["G02.08","1.4 7.1-6 8.1 8.3-5 9.12 11.1 11.3-4 13.1","7.7-8 8.2 12.5","9.1 9.7 9.10 11.2",""],
  ["G02.09","","","","1.1-2 1.4 2.* 3.* 4.* 5.* 6.* 7.* 8.* 9.12 11.1 11.3-4 12.4 13.1"],
  ["G03.01","9.1 10.3","1.2 10.1","9.2-3 9.7",""],
- ["G03.02","9.2","9.1 10.3","9.3 9.5-7",""],
+ ["G03.02","9.2","3.7-8 3.15 9.1 10.3","9.3 9.5-7",""],
  ["G03.03","","5.4 5.6-7 9.2","9.3 9.4.3 9.5-6",""],
  ["G03.04","9.3","5.5 5.8 9.2","9.4.3 9.5-8",""],
  ["G03.05","9.4 9.4.1-5 9.11","1.2 3.14 10.1","9.4.6 9.5 9.12",""],
@@ -3448,7 +3448,7 @@ const METHOD_EPIGRAPH_PLAN = Object.freeze([
  ["G04.08","","","","*"],
  ["G05.01","","","","*"],
  ["G05.02","","","","*"],
- ["G05.03","","","","1.2-3 9.* 10.* 13.2"],
+ ["G05.03","","","","1.2-3 3.7-8 3.15 9.* 10.* 13.2"],
  ["G05.04","","","","*"],
  ["G05.05","","12.1-4","","*"],
  ["G05.06","13.3","1.4 13.1-2","","*"],
@@ -3561,6 +3561,7 @@ function methodology(){
    '<li class="midas-gate"><span class="midas-gate-number" aria-hidden="true">'+esc(number)+'</span><div><h3>'+esc(title)+'</h3><p>'+esc(body)+'</p><p class="midas-gate-criterion">'+esc(criterion)+'</p>'+'<p><a href="#method-g'+esc(number)+'">Ver los '+METHOD_GATE_DETAILS.find(([id])=>id==="G"+number)[3].length+' apartados de G'+esc(number)+'</a></p>'+'</div></li>'
   ).join("")+'</ol>'+
   '<p class="midas-method-status"><strong>G05.04 · Archivo documental obligatorio</strong> Toda tesis nueva o revisada debe incluir las fuentes de la valoración, el archivo por tipo y formato y el buscador de HIMS. Un segundo revisor coteja el índice, los permisos, la navegación en móvil y escritorio y el anexo completo del PDF. Si falta una prueba o falla un criterio, se bloquea la publicación. Las ediciones históricas conservan el alcance de su última revisión.</p>'+
+  '<p class="midas-method-status"><strong>G02.02 · Del mercado a las ventas</strong> ¿Cuánto crecería cada negocio si mantuviera su cuota? Separamos el efecto de la demanda, los precios y la cuota que tendría que ganar o perder. Si el mercado accesible es incierto, acotamos las ventas con pedidos, capacidad y tarifas. Probamos qué cambia por la ejecución y qué depende del múltiplo que pagaría un comprador. Toda tesis nueva o revisada debe conciliar los capítulos 3 y 9. Las ediciones anteriores conservan su dictamen original y quedan pendientes de este contraste.</p>'+
   '<p class="midas-method-status"><strong>9.4.7 · Simetría del crecimiento</strong> En cada tesis nueva o revisada exigimos la misma evidencia para acelerar, desacelerar o mantener el ritmo. Comparamos qué pasaría si se repitiera la tasa y si se repitiera el incremento en unidades. Antes de valorar, explicamos la causa, magnitud, duración y señal que invalidaría cada cambio. Probamos variaciones en ambos sentidos, también al pasar a la fase estable. Cuando solo se justifican escenarios, presentamos las condiciones y suspendemos el pronóstico puntual.</p>'+
   '<p class="midas-method-status"><strong>Correspondencia bidireccional:</strong> cada epígrafe tiene un paso responsable de crearlo. En cada paso se indican los epígrafes que rellena, completa, alimenta o revisa; en cada epígrafe aparecen los enlaces inversos. La relación define responsabilidades, no acredita que una tesis concreta esté completa.</p>'+
   '<p class="midas-method-status"><strong>Estados de una tesis:</strong> investigada → valorada → completa → actualizada. «Valorada» no implica «completa»: la aprobación de las cinco puertas es imprescindible para publicar una tesis como completa. Las auditorías pueden exigir correcciones o bloquear su aprobación.</p>'+

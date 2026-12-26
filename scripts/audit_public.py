@@ -239,6 +239,7 @@ REPOSITORY.add("scripts/package_adbe.py")
 REPOSITORY.update("research/adbe/2026-12-15/" + name for name in (
     "index.html", "modelo.py", "pruebas.py", "datos.json", "calculos.json", "entrega.json", "validacion.json"
 ))
+REPOSITORY.update({"scripts/thesis_sector.py", "scripts/test_thesis_sector.py"})
 REPOSITORY.update({"scripts/package_pltr.py", "scripts/thesis_growth.py", "scripts/test_thesis_growth.py"})
 REPOSITORY.update({"scripts/thesis_archive.mjs","scripts/thesis_archive.py","scripts/pltr_archive.py",
                    "scripts/test_thesis_archive.py"})

@@ -1653,8 +1653,8 @@ Vista por epígrafe. Véase la vista por paso en `THESIS_RESEARCH_PROTOCOL.md`. 
 | 3.5 · PESTEL — entorno ecológico | G02.02 | — | — | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
 | 3.6 · PESTEL — entorno legal | G02.02 | — | — | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
 | 3.6.1 · Actualizaciones regulatorias materiales | G02.02 | — | — | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
-| 3.7 · Tamaño de mercado: TAM, SAM y SOM | G02.02 | — | — | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
-| 3.8 · Evolución y perspectivas del sector | G02.02 | — | — | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 3.7 · Tamaño de mercado: TAM, SAM y SOM | G02.02 | G03.02 | G01.11 | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 3.8 · Evolución y perspectivas del sector | G02.02 | G03.02 | G01.11 | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
 | 3.9 · Porter — rivalidad entre competidores | G02.02 | G02.03 | — | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
 | 3.9.1 · Competencia y creación de valor | G02.02 | G02.03 | — | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
 | 3.10 · Porter — poder de negociación de los clientes | G02.02 | G02.03 | — | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
@@ -1663,8 +1663,8 @@ Vista por epígrafe. Véase la vista por paso en `THESIS_RESEARCH_PROTOCOL.md`. 
 | 3.13 · Porter — poder de negociación de los proveedores | G02.02 | G02.03 | — | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
 | 3.14 · Análisis individualizado de competidores | G02.03 | G03.05 | G02.02 | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
 | 3.14.1 · Posición en la cadena de valor | G02.03 | G03.05 | G02.02 | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
-| 3.15 · Cuotas de mercado y posicionamiento competitivo | G02.03 | — | G02.02 | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
-| 3.15.1 · Límites de comparabilidad | G02.03 | — | G02.02 | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
+| 3.15 · Cuotas de mercado y posicionamiento competitivo | G02.03 | G03.02 | G02.02 | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 3.15.1 · Límites de comparabilidad | G02.03 | G03.02 | G02.02 | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
 | 4.1 · Capacidades comerciales | G02.04 | — | G01.03, G02.01 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
 | 4.1.1 · Límites de las métricas por unidad | G02.04 | — | G01.03, G02.01 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
 | 4.2 · Capacidades técnicas y productivas | G02.04 | — | G01.03, G01.06, G02.01 | G02.09, G04.01, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
@@ -1737,16 +1737,16 @@ Vista por epígrafe. Véase la vista por paso en `THESIS_RESEARCH_PROTOCOL.md`. 
 | 8.5.4 · Calidad de caja | G02.08 | — | G01.06, G01.07, G01.08, G01.11 | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
 | 8.5.5 · Traducción a escenarios | G02.08 | — | G01.06, G01.07, G01.08, G01.11 | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
 | 8.5.6 · Resultados que cambiarían la decisión | G02.08 | — | G01.06, G01.07, G01.08, G01.11 | G02.09, G04.01, G04.03, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
-| 9.1 · Hipótesis de partida | G03.01 | G03.02, G03.07 | G01.01, G01.06, G01.07, G01.08, G02.05, G02.07, G02.08 | G03.10, G04.02, G04.03, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
-| 9.1.1 · Alcance del cierre | G03.01 | G03.02, G03.07 | G01.01, G01.06, G01.07, G01.08, G02.05, G02.07, G02.08 | G03.10, G04.02, G04.03, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
-| 9.1.2 · Ingresos y unidades | G03.01 | G03.02, G03.07 | G01.01, G01.06, G01.07, G01.08, G02.05, G02.07, G02.08 | G03.10, G04.02, G04.03, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
-| 9.1.3 · Gastos exigidos por el plan | G03.01 | G03.02, G03.07 | G01.01, G01.06, G01.07, G01.08, G02.05, G02.07, G02.08 | G03.10, G04.02, G04.03, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
-| 9.1.4 · Del compromiso a la base | G03.01 | G03.02, G03.07 | G01.01, G01.06, G01.07, G01.08, G02.05, G02.07, G02.08 | G03.10, G04.02, G04.03, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
-| 9.1.5 · Inversión, escala y calidad de caja | G03.01 | G03.02, G03.07 | G01.01, G01.06, G01.07, G01.08, G02.05, G02.07, G02.08 | G03.10, G04.02, G04.03, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
-| 9.1.6 · Presupuesto de coste en el año del plan | G03.01 | G03.02, G03.07 | G01.01, G01.06, G01.07, G01.08, G02.05, G02.07, G02.08 | G03.10, G04.02, G04.03, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
-| 9.1.7 · Horizonte de salida | G03.01 | G03.02, G03.07 | G01.01, G01.06, G01.07, G01.08, G02.05, G02.07, G02.08 | G03.10, G04.02, G04.03, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
-| 9.1.8 · Conciliación de objetivos y escenario central | G03.01 | G03.02, G03.07 | G01.01, G01.06, G01.07, G01.08, G02.05, G02.07, G02.08 | G03.10, G04.02, G04.03, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
-| 9.1.9 · Margen requerido y coste por unidad | G03.01 | G03.02, G03.07 | G01.01, G01.06, G01.07, G01.08, G02.05, G02.07, G02.08 | G03.10, G04.02, G04.03, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 9.1 · Hipótesis de partida | G03.01 | G03.02, G03.07 | G01.01, G01.06, G01.07, G01.08, G02.02, G02.05, G02.07, G02.08 | G03.10, G04.02, G04.03, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 9.1.1 · Alcance del cierre | G03.01 | G03.02, G03.07 | G01.01, G01.06, G01.07, G01.08, G02.02, G02.05, G02.07, G02.08 | G03.10, G04.02, G04.03, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 9.1.2 · Ingresos y unidades | G03.01 | G03.02, G03.07 | G01.01, G01.06, G01.07, G01.08, G02.02, G02.05, G02.07, G02.08 | G03.10, G04.02, G04.03, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 9.1.3 · Gastos exigidos por el plan | G03.01 | G03.02, G03.07 | G01.01, G01.06, G01.07, G01.08, G02.02, G02.05, G02.07, G02.08 | G03.10, G04.02, G04.03, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 9.1.4 · Del compromiso a la base | G03.01 | G03.02, G03.07 | G01.01, G01.06, G01.07, G01.08, G02.02, G02.05, G02.07, G02.08 | G03.10, G04.02, G04.03, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 9.1.5 · Inversión, escala y calidad de caja | G03.01 | G03.02, G03.07 | G01.01, G01.06, G01.07, G01.08, G02.02, G02.05, G02.07, G02.08 | G03.10, G04.02, G04.03, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 9.1.6 · Presupuesto de coste en el año del plan | G03.01 | G03.02, G03.07 | G01.01, G01.06, G01.07, G01.08, G02.02, G02.05, G02.07, G02.08 | G03.10, G04.02, G04.03, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 9.1.7 · Horizonte de salida | G03.01 | G03.02, G03.07 | G01.01, G01.06, G01.07, G01.08, G02.02, G02.05, G02.07, G02.08 | G03.10, G04.02, G04.03, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 9.1.8 · Conciliación de objetivos y escenario central | G03.01 | G03.02, G03.07 | G01.01, G01.06, G01.07, G01.08, G02.02, G02.05, G02.07, G02.08 | G03.10, G04.02, G04.03, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 9.1.9 · Margen requerido y coste por unidad | G03.01 | G03.02, G03.07 | G01.01, G01.06, G01.07, G01.08, G02.02, G02.05, G02.07, G02.08 | G03.10, G04.02, G04.03, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
 | 9.2 · Proyecciones financieras a cinco años | G03.02 | G03.03, G03.04, G03.07 | G02.05, G03.01 | G03.10, G04.02, G04.03, G04.04, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
 | 9.2.1 · Del resultado ajustado a efectivo | G03.02 | G03.03, G03.04, G03.07 | G02.05, G03.01 | G03.10, G04.02, G04.03, G04.04, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
 | 9.2.2 · Periodo de enlace | G03.02 | G03.03, G03.04, G03.07 | G02.05, G03.01 | G03.10, G04.02, G04.03, G04.04, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
@@ -1763,7 +1763,7 @@ Vista por epígrafe. Véase la vista por paso en `THESIS_RESEARCH_PROTOCOL.md`. 
 | 9.4.3 · Justificación económica de la divergencia | G03.05 | — | G01.04, G01.05, G01.10, G02.05, G03.03, G03.04 | G03.10, G04.02, G04.03, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
 | 9.4.4 · Referencias de valoración | G03.05 | — | G01.04, G01.05, G02.03 | G03.10, G04.02, G04.03, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
 | 9.4.5 · Dictamen sobre el gap | G03.05 | G03.06 | — | G03.10, G04.02, G04.03, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
-| 9.4.6 · Selección del múltiplo terminal | G03.06 | G03.07, G03.08 | G03.05 | G03.10, G04.02, G04.03, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
+| 9.4.6 · Selección del múltiplo terminal | G03.06 | G03.07, G03.08 | G02.02, G03.05 | G03.10, G04.02, G04.03, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
 | 9.4.7 · Sensibilidad y condiciones de invalidación | G03.07 | G03.09, G04.04 | G03.06 | G03.10, G04.02, G04.03, G04.05, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
 | 9.5 · Valoración por múltiplos | G03.06 | G03.09 | G03.02, G03.03, G03.04, G03.05 | G03.10, G04.02, G04.03, G04.05, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
 | 9.5.1 · Derechos, financiación y precio | G03.06 | G03.09 | G03.02, G03.03, G03.04, G03.05 | G03.10, G04.02, G04.03, G04.05, G04.06, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.06, G05.07 |
@@ -1808,7 +1808,7 @@ Vista por epígrafe. Véase la vista por paso en `THESIS_RESEARCH_PROTOCOL.md`. 
 | 12.2 · Conferencias de resultados | G01.07 | G05.05 | — | G01.12, G04.07, G04.08, G05.01, G05.02, G05.04, G05.06, G05.07, G05.08 |
 | 12.2.1 · Evidencia histórica adicional | G01.07 | G05.05 | — | G01.12, G04.07, G04.08, G05.01, G05.02, G05.04, G05.06, G05.07, G05.08 |
 | 12.3 · Presentaciones a inversores | G01.06 | G05.05 | — | G01.12, G04.07, G04.08, G05.01, G05.02, G05.04, G05.06, G05.07, G05.08 |
-| 12.4 · Fuentes sectoriales | G02.02 | G02.03, G05.05 | — | G02.09, G04.07, G04.08, G05.01, G05.02, G05.04, G05.06, G05.07, G05.08 |
+| 12.4 · Fuentes sectoriales | G02.02 | G02.03, G05.05 | G01.11 | G02.09, G04.07, G04.08, G05.01, G05.02, G05.04, G05.06, G05.07, G05.08 |
 | 12.5 · Calendario de próximos acontecimientos | G01.11 | G02.08, G05.08 | G01.05 | G01.12, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.06, G05.07 |
 | 13.1 · Evaluación de la calidad del negocio | G02.08 | G05.06 | — | G02.09, G04.07, G04.08, G05.01, G05.02, G05.04, G05.05, G05.07 |
 | 13.2 · Evaluación de la oportunidad bursátil | G03.09 | G05.06 | G03.07 | G03.10, G04.02, G04.07, G04.08, G05.01, G05.02, G05.03, G05.04, G05.05, G05.07 |
@@ -1841,3 +1841,16 @@ Requisito de publicación para toda tesis nueva o revisada. Enlazar «Documentac
 - **Buscador.** Filtrar por título, código, fecha o período, categoría y formato, con varias palabras, sin distinguir acentos ni mayúsculas. Actualizar recuentos, mostrar el estado sin resultados y restaurar la apertura previa al limpiar. Los enlaces y grupos seguirán siendo accesibles sin búsqueda.
 - **Anexo impreso.** Tras la conclusión, mostrar enteras las fuentes de valoración y todas las familias con la misma clasificación, permisos, títulos, formatos, códigos y enlaces. Conservar legibilidad, numeración y marcadores. Un listado plano de códigos o una remisión al índice no cumplen el estándar.
 - **Control de salida.** Reutilizar `scripts/thesis_archive.py` y `scripts/thesis_archive.mjs`, que comparten lector con `scripts/hims_sources.mjs`. Comparar visualmente ambas salidas y verificar la ficha servida. Cualquier omisión detiene la publicación.
+
+## G02.02 · Del mercado a las ventas · G02.02/2026-12-26.1
+
+En toda tesis nueva o revisada, conservar las posiciones del catálogo y completar el contraste dentro de ellas. El lector ha de poder reconstruir la respuesta a esta pregunta antes de ver la valoración. ¿Cuánto crecería cada negocio si mantuviera su posición y qué debe ocurrir para superar o quedar por debajo de ese crecimiento?
+
+- **3.7.** Publicar por negocio el mercado total, las exclusiones, el importe o volumen accesible y la cuota necesaria. Homogeneizar unidades, moneda y universo de clientes. Documentar la alternativa acotada cuando falte un denominador.
+- **3.8.** Combinar en la tabla de historia y previsión observaciones previas y una estimación a la salida para cada actividad. Indicar fase, cambios estructurales, competencia y efecto en volumen y precio. Distinguir horizonte externo, interpolación y supuestos propios. En la vía acotada identificar en la fila que se trata de un intervalo de ventas obtenibles y explicar su cálculo. Un historial aislado o una cifra global acumulada en prosa son insuficientes.
+- **3.15.** Comparar la posición resultante con las capacidades de la empresa y las de rivales y sustitutos. Mostrar límites ante denominadores incompatibles y evidencia contraria. Un concurso no fija por sí solo la cuota de toda la industria.
+- **9.1.2, 9.1.4 y 9.1.5.** Conciliar las series de 3.7–3.8 y 3.15 con las unidades, precios, ingresos externos, márgenes y capital necesarios. Explicar la diferencia frente al caso de cuota constante o a los límites reproducibles.
+- **9.4.3–9.4.7 y 9.5.** Separar ejecución y expectativas del comprador. Mostrar el escenario de menor y mayor actividad con múltiplo fijo, y el cambio de múltiplo con idéntico negocio. Identificar la causa de la prima, su posible duración y qué hecho la invalidaría. Si la financiación falla, explicar el déficit y suspender el precio.
+- **12.1, 12.4 y 13.** Conservar fuentes y localizadores verificables, límites de los datos y eventos de seguimiento. El historial de cambios indica si se revisaron las conclusiones de mercado y qué cambió en la valoración.
+
+Usar los identificadores de la plantilla en la web. Cotejar también el contenido legible del PDF y la hoja privada con el modelo. Mantener los 13 capítulos y las 389 posiciones, sin añadir tablas independientes.

@@ -736,6 +736,13 @@ def main() -> int:
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
     args = parser.parse_args()
     result = Audit(args.root).run()
+    if (args.root / "docs/G05_EDITIONS.json").is_file():
+        from thesis_sector import registry
+        try:
+            result["sector"] = registry(args.root)
+        except (ValueError, KeyError, TypeError, OSError, IndexError, AttributeError) as exc:
+            result["errors"].append(f"G02.02 · {exc}")
+            result["passed"] = False
     print(json.dumps(result, indent=2, ensure_ascii=False))
     return 0 if result["passed"] else 1
 
