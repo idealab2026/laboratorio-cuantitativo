@@ -625,6 +625,35 @@ class AllStrategyOperationReconciliationTests(unittest.TestCase):
             self.assertEqual(book["coverage"]["unpriced_executions"],0)
             self.assertIn("KVUE",book["prices"],"Keep predecessor ticker chart available")
 
+    def test_closed_successor_keeps_conversion_and_observed_sale_without_phantom_buy(self):
+        sessions={row["date"]:row["actions"] for row in self.audit["tracks"]["IL-012"]["sessions"]}
+        self.assertFalse(any(a["ticker"]=="KMB" for a in sessions["2026-10-15"]))
+        held=next(a for a in sessions["2026-11-02"] if a["ticker"]=="KMB")
+        self.assertIn("conversión corporativa",held["reason"])
+        sales=[a for a in sessions["2026-12-23"] if a["ticker"]=="KMB"]
+        self.assertEqual(len(sales),1)
+        sale=sales[0]
+        self.assertEqual((sale["side"],sale["quantity"]),("sell",94))
+        self.assertAlmostEqual(sale["price"],101.83905438995362)
+        self.assertAlmostEqual(sale["fee"],9.57287111265564)
+        self.assertFalse(any(a["ticker"]=="KMB" for a in sessions["2026-12-24"]))
+
+    def test_conversion_does_not_hide_existing_fill_or_later_repurchase(self):
+        ledger={"events":[
+            dict(type="buy",ticker="KMB",date="2026-10-14",shares=2,price=100),
+            dict(type="corporate_merger_entitlement",date="2026-11-02",
+                 action_id="KVUE_KMB_2026-11-02",successor_whole_shares=1,
+                 prior_successor_position=dict(entry_date="2026-10-14"),
+                 original_position=dict(entry_date="2026-10-15",entry_price=18,shares=10))],
+            "trades":[dict(ticker="KMB",entry_date="2026-10-14",exit_date="2026-11-03",
+                           shares=3,exit_price=102),
+                      dict(ticker="KMB",entry_date="2026-11-04",exit_date="2026-11-05",
+                           shares=4,entry_price=103,exit_price=104)]}
+        actions=normalize_ledger(ledger,"classic_sp500_state/ledger.json")
+        self.assertEqual([(a["side"],a["quantity"],a["price"]) for d in sorted(actions)
+                          for a in actions[d] if a["ticker"]=="KMB"],
+                         [("buy",2,100),("sell",3,102),("buy",4,103),("sell",4,104)])
+
     def test_cash_mergers_are_entitlements_not_successor_shares_or_sales(self):
         book=self.audit["tracks"]["IL-010"]
         day=next(r for r in book["sessions"] if r["date"]=="2026-12-02")

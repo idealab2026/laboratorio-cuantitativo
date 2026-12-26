@@ -278,6 +278,17 @@ def normalize_ledger(ledger, source):
     score_map=selected_scores(ledger)
     classic_fees={}
     classic_prices=classic_execution_prices(ledger,fees=classic_fees) if source=="classic_sp500_state/ledger.json" else {}
+    # A successor inherits the predecessor's accounting date. On liquidation
+    # that date is not a second purchase. An actual buy event still wins.
+    inherited_entries={}
+    if source=="classic_sp500_state/ledger.json":
+        for _,successor,change in corporate_events(ledger):
+            entry=date(change["original_position"].get("entry_date"))
+            prior=change.get("prior_successor_position")
+            if entry and successor and (number(change.get("successor_whole_shares")) or 0)>0:
+                if isinstance(prior,dict) and date(prior.get("entry_date")):
+                    entry=min(entry,prior["entry_date"])
+                inherited_entries[successor,entry]=change["date"]
     events=ledger.get("events") or []
     monthly=source in {"capital_cycle_state/ledger.json","buy_the_dip_state/ledger.json"}
     monthly_signals={signal.get("date"):signal for signal in (ledger.get("signals") or [])
@@ -395,6 +406,9 @@ def normalize_ledger(ledger, source):
                                     (leave,"sell",trade.get("sell_price",trade.get("exit_price")))):
                 if not when:
                     continue
+                conversion=inherited_entries.get((ticker,entry))
+                if side=="buy" and conversion and leave and conversion<=leave:
+                    continue
                 qty=number(trade.get("quantity") or trade.get("shares") or trade.get("shares_at_exit"))
                 existing=[x for x in out[when] if x["ticker"]==ticker and x["side"]==side]
                 if existing:
@@ -494,13 +508,13 @@ def explain_classic_buy(model, event):
             " Las órdenes se congelan tras el cierre y se ejecutan en una apertura posterior."
             " El registro no conserva la lectura exacta del indicador de este ticker que motivó la orden.")
 
-def explain_classic_hold(model,ticker,day,position,price_point,is_latest):
+def explain_classic_hold(model,ticker,day,position,price_point,is_latest,*,converted=False):
     policy=CLASSIC_POLICY[model]
     original=bool(isinstance(position,dict) and
                   position.get("basis_origin")=="corporate_conversion_no_purchase")
-    source_text=("Posición recibida por conversión corporativa, no compra bursátil; " if original else
-                 "Posición abierta según las compras ejecutadas; ")
-    text=(source_text+"ninguna venta ejecutada para " + ticker +
+    source_text=("La posición incluye acciones recibidas por conversión corporativa. " if original or converted else
+                 "La posición procede de las compras ejecutadas. ")
+    text=(source_text+"No se ejecutó ninguna venta de " + ticker +
           " en esta sesión. Regla del motor: " + policy +
           " Esta fila es continuidad contable, no una señal explícita de MANTENER.")
     # The published ledger's current risk thresholds are NOT historical unless
@@ -1043,6 +1057,7 @@ def build(signal_tracks=None):
         # semantics needed to attribute the entire remaining quantity.
         classic=classic_model(filename,key)
         holdings={}
+        converted_holdings=set()
         latest=max(days) if days else None
         positions=book.get("positions",{}) if isinstance(book.get("positions"),dict) else {}
         split_events=defaultdict(list)
@@ -1082,6 +1097,7 @@ def build(signal_tracks=None):
                         holdings[ticker]=held-qty
                     else:
                         holdings.pop(ticker,None)
+                        converted_holdings.discard(ticker)
                 ever.add(ticker)
             for previous,successor,event in mergers_by_day.get(day,[]):
                 original_position=event["original_position"]
@@ -1091,11 +1107,13 @@ def build(signal_tracks=None):
                 if held is None or expected is None or abs(held-expected)>max(.00001,expected*.000001):
                     raise ValueError("Corporate predecessor quantity cannot be reconciled: "+previous)
                 holdings.pop(previous)
+                converted_holdings.discard(previous)
                 successors=number(event.get("successor_whole_shares"))
                 if successor is not None:
                     if successors is None:
                         raise ValueError("Missing corporate successor shares")
                     holdings[successor]=holdings.get(successor,0)+successors
+                    if successors>0:converted_holdings.add(successor)
                     ever.add(successor)
                 elif successors is not None:
                     raise ValueError("Cash conversion cannot create successor shares")
@@ -1141,7 +1159,7 @@ def build(signal_tracks=None):
                     record["reference_sha256"]=price_point["snapshot_sha256"]
                 if classic:
                     record["reason"]=explain_classic_hold(classic,ticker,day,current_pos if same_lot else None,
-                                                          price_point,day==latest)
+                                                          price_point,day==latest,converted=ticker in converted_holdings)
                     record["rule_source"]="classic_sp500/run.py"
                 events.append(record)
             if day in journal_days or day in actions or day in mergers_by_day:

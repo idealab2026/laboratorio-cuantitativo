@@ -14,8 +14,24 @@ from operational_clock import clock_plan
 from classic_forward_settlement import (LEDGER, CONFIG, SLOTS, settle_classic,
                                         summarize_session_fills, _isolated_unsettled_kvue_claim)
 from classic_sp500 import run as classic
+from classic_sp500.corporate_actions import apply_merger
 
 UTC = timezone.utc
+
+
+def merger_book(*, passive=False):
+    """Reproduce the November claim even after the successor is sold or paid."""
+    kvue = dict(shares=645.114733, cost=11874.999992119001, entry_date="2026-10-15",
+                entry_price=18.389189160346984, stop=16.72864537916765,
+                target=22.741910234601114, dividends=0.0)
+    book = {"cash": 1000.0, "events": [], "positions": {"KVUE": kvue}}
+    if passive:
+        kvue.update(shares=10.260274, cost=188.87, stop=None, target=None)
+        book["positions"]["KMB"] = dict(shares=2.0, cost=200.0, entry_date="2026-10-15",
+                                        entry_price=100.0)
+    apply_merger(book, "2026-11-02", {"KMB": dict(open=102, high=103, low=101, close=102)},
+                 recorded_at="2026-11-03T16:28:14+00:00")
+    return book
 
 
 class NativeClassicClockTests(unittest.TestCase):
@@ -109,20 +125,11 @@ class NativeClassicClockTests(unittest.TestCase):
                          {"AAPL": {"side": "buy", "signal_date": "2026-11-09"}})
 
     def test_il010_same_verified_kvue_claim_does_not_freeze_independent_book(self):
-        live = json.loads((ROOT / LEDGER).read_text())["books"]["buy_hold_equal_weight"]
-        # Isolate the historical KVUE claim: later cash-merger claims must not
-        # implicitly inherit this narrowly reviewed exception.
-        live["receivables"] = {"KVUE_KMB_2026-11-02": live["receivables"]["KVUE_KMB_2026-11-02"]}
-        live["events"] = [e for e in live["events"] if e.get("type") != "corporate_merger_entitlement"
-                          or e.get("action_id") == "KVUE_KMB_2026-11-02"]
-        self.assertTrue(_isolated_unsettled_kvue_claim(live, "2026-11-18"))
+        fixture = merger_book(passive=True)
+        self.assertTrue(_isolated_unsettled_kvue_claim(fixture, "2026-11-18"))
         slot, name = "IL-010", SLOTS["IL-010"]
         book = self.book["books"][name]
-        book["receivables"] = copy.deepcopy(live["receivables"])
-        book["events"] = [copy.deepcopy(e) for e in live["events"]
-                          if e.get("type") == "corporate_merger_entitlement"]
-        book["positions"] = {"KMB": copy.deepcopy(live["positions"]["KMB"])}
-        book["cash"] = live["cash"]
+        book.update(copy.deepcopy(fixture))
         book["pending"] = {}
         self.tracks[slot]["holdings"] = ["KMB"]
         self.tracks[slot]["orders"] = []
@@ -133,21 +140,14 @@ class NativeClassicClockTests(unittest.TestCase):
         self.assertNotIn(LEDGER, unchanged)
         self.assertEqual(evidence[slot]["status"], "active_no_orders")
         self.assertEqual(evidence[slot]["fills"], 0)
-        self.assertEqual(book["receivables"], live["receivables"])
-        self.assertEqual(book["cash"], live["cash"])
+        self.assertEqual(book["receivables"], fixture["receivables"])
+        self.assertEqual(book["cash"], fixture["cash"])
 
     def test_il012_recovered_claim_does_not_freeze_verified_existing_stock_stop(self):
-        # Recreate the exact documented merger right and a future, reviewed
-        # fresh session. No modeled/retroactive 18-Nov action is allowed.
-        import json
-        frozen_live = json.loads((ROOT / LEDGER).read_text())["books"]["genetic_frozen"]
         book = self.book["books"]["genetic_frozen"]
-        book["receivables"] = copy.deepcopy(frozen_live["receivables"])
-        book["events"] = [copy.deepcopy(e) for e in frozen_live["events"]
-                          if e.get("type") == "corporate_merger_entitlement"]
-        book["cash"] = frozen_live["cash"]
-        book["positions"] = {"ABT": copy.deepcopy(frozen_live["positions"]["ABT"]),
-                             "KMB": copy.deepcopy(frozen_live["positions"]["KMB"])}
+        book.update(merger_book())
+        book["positions"]["ABT"] = dict(shares=100.0, cost=10010.0, entry_date="2026-10-15",
+                                        entry_price=100.0, stop=95.0, target=130.0, dividends=0.0)
         book["pending"] = {}
         book["outage_control"] = {"first_trading_session": "2026-11-10",
                                   "registered_at_utc": "2026-11-09T23:45:00+00:00"}
@@ -174,7 +174,7 @@ class NativeClassicClockTests(unittest.TestCase):
         self.assertEqual(self.book["books"]["genetic_frozen"]["receivables"], book["receivables"])
 
     def test_il012_only_issuer_verified_unsettled_claim_may_trade(self):
-        original = json.loads((ROOT / LEDGER).read_text())["books"]["genetic_frozen"]
+        original = merger_book()
         self.assertTrue(_isolated_unsettled_kvue_claim(original, "2026-11-17"))
         for field, invalid in (
             ("fixed_cash", "9000.00"),
@@ -206,12 +206,8 @@ class NativeClassicClockTests(unittest.TestCase):
         self.assertFalse(_isolated_unsettled_kvue_claim(original, "2026-11-01"))
 
     def test_unsettled_merger_claim_does_not_fund_a_paper_buy(self):
-        original = json.loads((ROOT / LEDGER).read_text())["books"]["genetic_frozen"]
         book = self.book["books"]["genetic_frozen"]
-        book["receivables"] = copy.deepcopy(original["receivables"])
-        book["events"] = [copy.deepcopy(e) for e in original["events"]
-                          if e.get("type") == "corporate_merger_entitlement"]
-        book["positions"] = {"KMB": copy.deepcopy(original["positions"]["KMB"])}
+        book.update(merger_book())
         book["cash"] = 1.0
         book["nav"] = 100000.0
         book["pending"] = {"AAPL": {"side": "buy", "signal_date": "2026-11-09"}}
