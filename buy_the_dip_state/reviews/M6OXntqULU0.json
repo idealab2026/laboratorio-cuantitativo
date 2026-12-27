@@ -1,0 +1,279 @@
+{
+  "schema_version": 1,
+  "status": "machine_first_pass",
+  "reviewed_at_utc": "2026-12-27T09:47:31.896375+00:00",
+  "source_identity": "Buy The Dip YouTube channel",
+  "transport": {
+    "kind": "official_podcast_mirror",
+    "provider": "iVoox",
+    "guid": "https://www.ivoox.com/137888030",
+    "published_date": "2025-01-18",
+    "youtube_video_id": "M6OXntqULU0",
+    "match_score": 1.0,
+    "audio_bytes_processed_transiently": 33057898
+  },
+  "models": {
+    "asr": {
+      "language": "es",
+      "language_probability": 1.0,
+      "duration_seconds": 4132.179625,
+      "word_count": 10468,
+      "segment_count": 580,
+      "model": "small"
+    },
+    "semantic": {
+      "repo": "Qwen/Qwen3-4B-GGUF",
+      "file": "Qwen3-4B-Q4_K_M.gguf"
+    }
+  },
+  "metadata": {
+    "video_id": "M6OXntqULU0",
+    "youtube_url": "https://www.youtube.com/watch?v=M6OXntqULU0",
+    "title": "PETRÓLEO en 2025 por un experto - EMPIEZA LA SUBIDA  |  BUY THE DIP PODCAST",
+    "category": "guest_interview",
+    "guest_likely": true,
+    "podcast_guid": "https://www.ivoox.com/137888030",
+    "published_date": "2025-01-18",
+    "source": "official_podcast_mirror",
+    "match_score": 1.0
+  },
+  "analysis": {
+    "episode_summary": "El episodio analiza la evolución del precio del petróleo, destacando la demanda emergente de China e India, la dinámica de producción en el Permiano y las limitaciones tecnológicas. Se sugiere una estrategia de inversión basada en productores con bajo costo por barril y gestión sólida, como Saturn, con un enfoque en la compra de activos a bajo costo y la recompra de acciones. Se menciona un precio objetivo de 85 dólares para el barril VTI, aunque los productores no están invirtiendo debido a precios bajos, lo que limita la capacidad de producción. Se advierte el riesgo de deuda alta en empresas como Vitex y se sugiere una estrategia de crecimiento sostenible con un break-even en 43 dólares. La estrategia de Buy The Dip se enfoca en oportunidades de compra en momentos de baja volatilidad, con atención a factores macroeconómicos y la viabilidad de proyecciones futuras en el sector petrolero.",
+    "process": {
+      "idea_generation": [],
+      "quality": [],
+      "balance_sheet": [],
+      "valuation": [],
+      "cycle_macro": [],
+      "entry": [],
+      "sizing": [],
+      "add_hold": [],
+      "exit": [],
+      "risk": [],
+      "technical": [],
+      "management": [],
+      "mistakes": []
+    },
+    "candidate_rules": [
+      {
+        "rule": "paráfrasis compacta",
+        "scope": "hosts",
+        "confidence": 0.0,
+        "evidence_timestamps": [],
+        "automation_proxy": "variable/cálculo posible o null",
+        "cross_video_confirmation_required": true
+      }
+    ],
+    "contradictions_or_uncertainties": [],
+    "named_examples": [],
+    "automation_readiness": "low"
+  },
+  "chunk_evidence": [
+    {
+      "evidence": [
+        {
+          "stage": "valuation",
+          "paraphrase": "El análisis muestra que la demanda de petróleo ha crecido principalmente debido a China e India, con una tendencia alineada entre oferta y demanda que afecta el precio del petróleo.",
+          "timestamp": "00:01:50",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "La producción de petróleo en el Permiano ha mostrado una dinámica de crecimiento inicial, pero con una caída significativa en la productividad de los pozos tras un período de 12 meses, lo que sugiere una posible saturación de recursos.",
+          "timestamp": "00:07:00",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "La tecnología de fracking en Estados Unidos y Canadá ha permitido un aumento en la producción de petróleo y líquidos, pero con limitaciones en el crecimiento sostenible debido a la agotación de zonas de alta productividad (tier 1).",
+          "timestamp": "00:10:31",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis del podcast destaca la evolución de la demanda de petróleo, la dinámica de producción en el Permiano y las limitaciones tecnológicas y geológicas en la extracción de recursos, destacando la importancia de la demanda emergente y la saturación de zonas productivas en el sector petrolero.",
+      "chunk": 1
+    },
+    {
+      "evidence": [
+        {
+          "stage": "valuation",
+          "paraphrase": "El precio del petróleo está en un nivel histórico muy bajo, con precios actuales alrededor de 65 dólares, comparado con niveles históricos de 140-200 dólares ajustados a la inflación.",
+          "timestamp": "00:20:14",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Se sugiere una oportunidad de compra en diciembre, con un precio objetivo de 85 dólares para el barril VTI, aunque actualmente está en 65 dólares, lo que indica un posible desequilibrio entre oferta y demanda.",
+          "timestamp": "00:21:14",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Los productores no están invirtiendo debido a precios bajos, lo que limita la capacidad de producción y sugiere que los inventarios están en mínimos históricos, lo que podría afectar negativamente el precio del petróleo en el corto plazo.",
+          "timestamp": "00:19:50",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis sugiere que el precio del petróleo está en un nivel histórico muy bajo, con inventarios mundiales en mínimos, lo que podría afectar negativamente el precio en el corto plazo. Se menciona una oportunidad de compra en diciembre, aunque los productores no están invirtiendo debido a precios bajos, lo que limita la capacidad de producción y sugiere un desequilibrio entre oferta y demanda.",
+      "chunk": 2
+    },
+    {
+      "evidence": [
+        {
+          "stage": "valuation",
+          "paraphrase": "El análisis indica que los productores canadienses tienen un costo por barril muy bajo, lo que sugiere que su producción es rentable a precios relativamente bajos, pero con riesgos de no cumplir proyecciones futuras.",
+          "timestamp": "00:34:14",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Se menciona que los productores pueden no cumplir sus proyecciones de producción debido a factores como la recesión en Europa, la baja demanda y la falta de inversión en nuevas áreas, lo que afecta la viabilidad de los modelos de crecimiento.",
+          "timestamp": "00:25:06",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Se sugiere invertir en empresas con un costo por barril bajo y con gestión sólida, evitando inversiones en áreas con alto riesgo de no generar rentabilidad, especialmente en contextos de baja demanda y expectativas de crecimiento limitado.",
+          "timestamp": "00:32:41",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis del fragmento destaca la importancia de evaluar el costo por barril y el riesgo de no cumplir proyecciones en el sector petrolero, sugiriendo estrategias de inversión basadas en productores de bajo costo y gestión sólida, con atención a factores macroeconómicos como la recesión y la baja demanda.",
+      "chunk": 3
+    },
+    {
+      "evidence": [
+        {
+          "stage": "quality",
+          "paraphrase": "El análisis destaca la calidad de los productores, destacando que aquellos con un 75% de ingresos por gas y un balance robusto generan dinero a 75 dólares del barril.",
+          "timestamp": "00:36:52",
+          "scope": "hosts",
+          "confidence": 0.8
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Saturn se valora como una empresa con un precio de 75 dólares del barril, ofreciendo un rendimiento del 27% y una estructura de deuda que, aunque alta, se considera barata al menos visualmente.",
+          "timestamp": "00:39:00",
+          "scope": "hosts",
+          "confidence": 0.7
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "Se sugiere una entrada en Saturn debido a su potencial de crecimiento, su estructura de deuda y su rendimiento, aunque se advierte que la deuda alta podría ser incómoda si el precio del petróleo baja.",
+          "timestamp": "00:40:00",
+          "scope": "hosts",
+          "confidence": 0.6
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Los productores con alta deuda, como Vitex, son considerados de mayor riesgo, especialmente si el precio del petróleo baja, lo que podría hacer que su deuda se vuelva incómoda.",
+          "timestamp": "00:40:13",
+          "scope": "hosts",
+          "confidence": 0.6
+        },
+        {
+          "stage": "technical",
+          "paraphrase": "El análisis técnico sugiere que Saturn tiene una valoración más alta que otros productores, con un 85% de producción por gas y un 97% de ingresos por gas, lo que le da un rendimiento más alto que otros productores.",
+          "timestamp": "00:45:22",
+          "scope": "hosts",
+          "confidence": 0.5
+        },
+        {
+          "stage": "management",
+          "paraphrase": "Saturn tiene una filosofía de gestión basada en la compra de activos en zonas con baja potencial de crecimiento, lo que le permite acumular activos a bajo costo y generar crecimiento inorgánico.",
+          "timestamp": "00:48:32",
+          "scope": "hosts",
+          "confidence": 0.5
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis destaca la calidad de los productores, su valoración, y la estrategia de entrada en Saturn debido a su potencial de crecimiento, aunque se advierte el riesgo de deuda alta. Se compara con otros productores, destacando su estructura de deuda y rendimiento, y se sugiere una entrada en Saturn como una opción defensiva con alto palancamiento al precio del petróleo.",
+      "chunk": 4
+    },
+    {
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "La empresa adquiere activos a bajo costo en zonas de baja demanda, lo que permite aumentar su producción sin incrementar significativamente la deuda.",
+          "timestamp": "00:49:34",
+          "scope": "hosts",
+          "confidence": 0.8
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "La empresa genera un free cash flow positivo y utiliza la liquidez para pagar deudas y realizar buybacks, lo que refuerza su posición financiera.",
+          "timestamp": "00:54:09",
+          "scope": "hosts",
+          "confidence": 0.9
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "La empresa tiene una deuda estructurada con bonos a cinco años y una liquidez suficiente para cubrir pagos durante tres años, reduciendo riesgos asociados a la refinanciación.",
+          "timestamp": "00:54:13",
+          "scope": "hosts",
+          "confidence": 0.7
+        },
+        {
+          "stage": "exit",
+          "paraphrase": "La empresa proyecta una reducción de pérdidas por hectares a partir de 2027, con un break-even en 43 dólares, lo que sugiere una estrategia de crecimiento sostenible.",
+          "timestamp": "00:59:55",
+          "scope": "hosts",
+          "confidence": 0.6
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "La empresa adquiere activos a bajo costo en zonas de baja demanda, lo que permite aumentar su producción sin incrementar significativamente la deuda. Genera un free cash flow positivo y utiliza la liquidez para pagar deudas y realizar buybacks, lo que refuerza su posición financiera. Tiene una deuda estructurada con bonos a cinco años y una liquidez suficiente para cubrir pagos durante tres años, reduciendo riesgos asociados a la refinanciación. Proyecta una reducción de pérdidas por hectares a partir de 2027, con un break-even en 43 dólares, lo que sugiere una estrategia de crecimiento sostenible.",
+      "chunk": 5
+    },
+    {
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "La empresa adquiere empresas de software con bajo potencial de crecimiento a precios competitivos para incorporar su crecimiento orgánico.",
+          "timestamp": "01:02:11",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "La empresa tiene una estrategia de recompra de acciones con un objetivo de reducir deuda y aumentar retornos para accionistas.",
+          "timestamp": "01:04:05",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "La empresa prioriza la compra de acciones en momentos de baja volatilidad para minimizar riesgos de mercado.",
+          "timestamp": "01:04:51",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis destaca una estrategia de inversión basada en adquisiciones selectivas de empresas de bajo crecimiento, recompra de acciones y gestión de deuda. Se enfatiza la prioridad de maximizar retornos para accionistas mediante compras de acciones en momentos de baja volatilidad, con un enfoque en empresas que generan sorpresas positivas y evitan sorpresas negativas.",
+      "chunk": 6
+    }
+  ],
+  "copyright_note": "No audio or verbatim transcript is persisted; only derived paraphrases."
+}
