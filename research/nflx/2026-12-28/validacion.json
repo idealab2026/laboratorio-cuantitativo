@@ -1,0 +1,170 @@
+{
+  "version": "NFLX · 2026-12-28 · 9.4.7",
+  "scope": "Web MIDAS autorizada por el titular. Seguimiento condicionado con reservas económicas. Extraordinario solo como prueba de estrés. PDF y hoja de acceso restringido.",
+  "web": "6c7756302d031c5a4a11e6f5e45f64f24a6fc5d73922d919e4c073908904d234",
+  "pdf": "6e8ba907ebbc0fb783228486a50447e84831ff5408c33ee063c2b8eb9522825c",
+  "files": {
+    "index.html": "6c7756302d031c5a4a11e6f5e45f64f24a6fc5d73922d919e4c073908904d234",
+    "calculos.json": "03385d2c75576ffc59cef1e2f4d3beb30d14e9eb413bcbfe79c72b7a6401f284",
+    "entrega.json": "594b2d07fb3644ab12a2a57159f78962a4e327aebbf594721b853aded2e4c998"
+  },
+  "reviews": [
+    {
+      "gate": "G01",
+      "sha256": "dcd89a85699cccf2691268c1340d5897612b5d064040a774de3502620bb04ed9",
+      "status": "PASS_WITH_RESERVATIONS"
+    },
+    {
+      "gate": "G02",
+      "sha256": "b149be3552582ed135d0d344cb4b7a0defff0af7b8e6661e02046543d54df5a8",
+      "status": "PASS_WITH_RESERVATIONS"
+    },
+    {
+      "gate": "G03",
+      "sha256": "248b06bb160de1bc39583f27ba99bbf82ff008fc624cd2d81b387391ae00fbf8",
+      "status": "PASS_WITH_RESERVATIONS"
+    },
+    {
+      "gate": "G04",
+      "sha256": "c5dc79aab145ad327702d64421b2311f0017fd55ef1474667b1339e768651878",
+      "status": "PASS_WITH_RESERVATIONS"
+    },
+    {
+      "gate": "G05",
+      "sha256": "5ba1115c5f905b44061b57ccfeb6ab41570b5d539f22aded5e869d9ebc841e5a",
+      "status": "PASS_WITH_RESERVATIONS"
+    }
+  ],
+  "editorial": {
+    "contract": "G05.04/2026-12-16.2",
+    "ticker": "NFLX",
+    "sankey_template": "HIMS-SANKEY-2026-12-16.3",
+    "sankey_inputs": "32dea5e6b4fc2e3caae8ab68833d9edb6b9fecf5db0a43ca5d4c784a65e25b01",
+    "web": "6c7756302d031c5a4a11e6f5e45f64f24a6fc5d73922d919e4c073908904d234",
+    "reader": {
+      "css": "4d9e816d9d3b7cf66b0576f6304f6c2362f6bb48a3b9c4b4b142a8a389797eba",
+      "mjs": "5acc306e6d914d63cb7e748ea2cfa1b2627f326be95a1c7c81c288add6b09191"
+    },
+    "positions": 389,
+    "chapters": 13,
+    "template": "bd606865115721e7e08f9dd7fe5ecaad85af427b836c31a94ab7588c8f1548e3",
+    "sector": "6a981187f1baa2532cf862aa1ed0de7c62f071f43a7d42e8ca59089993faa69e",
+    "pdf": "6e8ba907ebbc0fb783228486a50447e84831ff5408c33ee063c2b8eb9522825c",
+    "pages": 117,
+    "anchors": {
+      "6.6": 47,
+      "9.1": 59,
+      "9.5": 84,
+      "9.10.1": 92,
+      "11.4": 107
+    },
+    "two_column_chapters": 13,
+    "page_marks": 4,
+    "verified_folios": 117,
+    "archive": {
+      "index": {
+        "contract": "G05.04/documentos/2026-12-21.1",
+        "references": 73,
+        "supplement": 0,
+        "documents": 73,
+        "groups": 5,
+        "digest": "f5e02cc79bb826a7bba74436d7252812d4869c88ad96dd57cfa85ad07b1137bc"
+      },
+      "print": {
+        "first_page": 116,
+        "last_page": 117,
+        "destinations": 73
+      }
+    },
+    "figure_pages": {
+      "chart:business_sankey": 5,
+      "chart:business_sankey_detail": 6,
+      "chart:revenue_mix": 8,
+      "chart:business_canvas": 9,
+      "chart:pestel": 13,
+      "chart:porter": 17,
+      "chart:competitive_position": 19,
+      "chart:moat_map": 22,
+      "chart:vrio": 23,
+      "chart:income_sankey": 25,
+      "chart:income_sankey_annual": 26,
+      "chart:income_sankey_nature": 28,
+      "chart:income_sankey_nonop": 29,
+      "chart:revenue_growth": 30,
+      "chart:margin_history": 31,
+      "chart:margin_bridge": 32,
+      "chart:profit_margins": 33,
+      "chart:cash_conversion": 35,
+      "chart:leverage": 37,
+      "chart:roic_reinvestment": 39,
+      "chart:dilution": 41,
+      "chart:per_share": 42,
+      "chart:guidance_actual": 48,
+      "chart:capital_allocation": 51,
+      "chart:swot": 53,
+      "chart:came": 54,
+      "chart:operating_kpis": 58,
+      "chart:direction_path": 62,
+      "chart:scenario_fundamentals": 66,
+      "chart:scenario_margin": 67,
+      "chart:scenario_fcff": 67,
+      "chart:sales_price_indexed": 70,
+      "chart:operating_scale": 71,
+      "chart:sales_multiple_overlay": 72,
+      "chart:operating_market": 73,
+      "chart:sales_cash_ltm": 74,
+      "chart:operating_conversion": 75,
+      "chart:cash_multiple_ltm": 76,
+      "chart:cash_price_divergence": 77,
+      "chart:historical_multiples": 79,
+      "chart:scenario_targets": 90,
+      "chart:scenario_total_return": 90,
+      "chart:scenario_paths": 91,
+      "chart:entry_price": 92,
+      "chart:reinvestment_sensitivity": 95,
+      "chart:valuation_sensitivity": 97,
+      "chart:relative_total_return": 99,
+      "chart:rolling_alpha_beta": 100
+    },
+    "pdf_inventory": "7b0ae5a9cc92d9a84e9b0bf013b866c9d546014be2f1ea407cd2f12367e1be05",
+    "independent_review": "5ba1115c5f905b44061b57ccfeb6ab41570b5d539f22aded5e869d9ebc841e5a",
+    "receipt": "2da9276974c0001a77e71003adac5efcb295490e6341f5c63afd601c0b104deb",
+    "record": "800ee9e25bc48ba4cbd7bc7a0f8d99744f0ef35441167743128055a190528c54"
+  },
+  "extraction": {
+    "web": "6c7756302d031c5a4a11e6f5e45f64f24a6fc5d73922d919e4c073908904d234",
+    "pdf": "6e8ba907ebbc0fb783228486a50447e84831ff5408c33ee063c2b8eb9522825c",
+    "pages": 117,
+    "pdf_inventory": "7b0ae5a9cc92d9a84e9b0bf013b866c9d546014be2f1ea407cd2f12367e1be05",
+    "sha256": "2da9276974c0001a77e71003adac5efcb295490e6341f5c63afd601c0b104deb"
+  },
+  "archive_review": {
+    "status": "PASS",
+    "review": "5ba1115c5f905b44061b57ccfeb6ab41570b5d539f22aded5e869d9ebc841e5a",
+    "index": "f5e02cc79bb826a7bba74436d7252812d4869c88ad96dd57cfa85ad07b1137bc",
+    "web": "6c7756302d031c5a4a11e6f5e45f64f24a6fc5d73922d919e4c073908904d234",
+    "pdf": "6e8ba907ebbc0fb783228486a50447e84831ff5408c33ee063c2b8eb9522825c",
+    "evidence": {
+      "hims": "f09c7dac420969987103d135672c2b22197eea7fcc4490286b1d886768c34726",
+      "desktop": "322ff55c3eafe2ad9a51347dac245430113adf4b96215211b9eef88703575a67",
+      "mobile": "60c19f1aba6ca0675d738746dca99172f012088d7af2fb7868b78f5077b5bb62",
+      "search": "17d23b1950b3a76c5625349dd567ef38b4060d2c4d4fb731f826a91ca8b2a395",
+      "index": "2b2e2ec98d4a5d7c0386bf1723a92f9239d9802b9e6ab3aae17e8054c281995e",
+      "print": "d815bb87646c9cc9df5390493aff5b8b1584a96884e36b1a0ee2d67a564ae5f1",
+      "permissions": "6f7b9ea55998b300490c5422efb415b88ab9328889ae94f0468fbb096764d05d"
+    }
+  },
+  "sector_review": {
+    "status": "PASS",
+    "sector": "6a981187f1baa2532cf862aa1ed0de7c62f071f43a7d42e8ca59089993faa69e",
+    "G02": "b149be3552582ed135d0d344cb4b7a0defff0af7b8e6661e02046543d54df5a8",
+    "G03": "248b06bb160de1bc39583f27ba99bbf82ff008fc624cd2d81b387391ae00fbf8",
+    "G04": "c5dc79aab145ad327702d64421b2311f0017fd55ef1474667b1339e768651878",
+    "G05": "5ba1115c5f905b44061b57ccfeb6ab41570b5d539f22aded5e869d9ebc841e5a",
+    "challenge": "¿Puede el crecimiento de las cuotas y los anuncios cubrir el coste de los derechos sin elevar el múltiplo?",
+    "evidence": "Se contrastan los planes de ventas y márgenes, las recompras financiadas con caja y el valor implícito a múltiplo constante.",
+    "limits": "No hay probabilidades validadas. El caso central exige una expansión del múltiplo y el descuento de flujos arroja un valor inferior."
+  },
+  "growth_sha256": "d838104e0bff1a040d8c3ac054a72e7eccf5edcf817eed0f80006b7d48ec6f04",
+  "private_review": "a69a71026141c89da61ad9ed3765b8ae2bfacbc4e279d55fce99f6285138ed53"
+}
