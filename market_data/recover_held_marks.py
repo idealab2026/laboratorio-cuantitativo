@@ -141,11 +141,18 @@ def recover_one(root: Path, session: str, required: list[str], *,
 
 
 def execute(root=SNAPSHOTS, ledger_path=LEDGER, when=None, *, dry_run=False):
+    ledger = json.loads(Path(ledger_path).read_text(encoding="utf-8"))
+    if not isinstance(ledger.get("books"), dict) or not ledger["books"]:
+        raise ValueError("Missing canonical classic books")
+    cutoff, held = paused_requirements(ledger)
+    # A delayed schedule may arrive after the next opening. With no held
+    # gaps there is no recovery to authorize, download or publish.
+    if not held:
+        return {"status": "no_paused_books", "ledger_session": cutoff}
     when = when or calendar()
     if not when:
         return {"status": "no_eligible_closed_session"}
     latest = when[0]
-    ledger = json.loads(Path(ledger_path).read_text(encoding="utf-8"))
     candidates = eligible_targets(root, ledger, latest)
     if dry_run:
         # Read-only integrity checks before potentially expensive live Yahoo.

@@ -2,6 +2,7 @@
 import json
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 from market_data import recover_held_marks as recovery
@@ -32,6 +33,26 @@ def state():
 
 
 class HistoricalHeldRecoveryTests(unittest.TestCase):
+    def test_late_schedule_with_no_gaps_is_read_only_but_real_gaps_still_require_calendar(self):
+        healthy = state()
+        del healthy["books"]["buy_hold_equal_weight"]["paused_missing_quotes"]
+        self.ledger.write_text(json.dumps(healthy))
+        before = self.ledger.read_bytes()
+        with patch.object(recovery, "calendar", side_effect=ValueError("market open")) as clock, \
+                patch.object(recovery, "recover_one") as recover:
+            for check in (True, False):
+                result = recovery.execute(self.root, self.ledger, dry_run=check)
+                self.assertEqual(result["status"], "no_paused_books")
+            clock.assert_not_called()
+            self.assertEqual(self.ledger.read_bytes(), before)
+            self.ledger.write_text(json.dumps(state()))
+            with self.assertRaisesRegex(ValueError, "market open"):
+                recovery.execute(self.root, self.ledger)
+            self.ledger.write_text(json.dumps({"last_session": DAYS[-1], "books": {}}))
+            with self.assertRaisesRegex(ValueError, "Missing canonical"):
+                recovery.execute(self.root, self.ledger)
+            recover.assert_not_called()
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)

@@ -29,6 +29,14 @@ def recover(*, root=ROOT, write=False, clock=None):
     path = root / "classic_sp500_state/ledger.json"
     original = classic.market.read(path)
     classic.validate_state(original, config)
+    # The HELD workflow also triggers this job when there were no gaps.
+    # Never start a recovery window or touch a healthy book in that case.
+    if not any(book.get("paused_missing_quotes") for book in original["books"].values()):
+        return {"status": "nothing_recovered", "reason": "no_paused_books",
+                "global_session": original["last_session"], "recovered_books": [],
+                "blocked_books": [], "partially_recovered_books": [],
+                "unreviewed_corporate_actions": [], "written": False,
+                "open_positions_unchanged": True, "trades_unchanged": True}
     when = calendar()
     if when is None:
         raise ValueError("No fully closed XNYS session")
