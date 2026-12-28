@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-28T22:37:58.219197+00:00",
+  "generated_at_utc": "2026-12-28T22:40:39.988526+00:00",
   "principle": "Comparar rentabilidad acumulada y riesgo observado; no ordenar carteras con distintas fechas de inicio o supuestos de ejecución.",
   "counts": {
     "paper_with_diary": 18,
@@ -7958,7 +7958,7 @@
       "group": "timesfm_daily_demo",
       "status": "demo_con_diario",
       "first_session": "2026-10-12",
-      "last_session": "2026-12-24",
+      "last_session": "2026-12-28",
       "initial_capital": 100000.0,
       "last_equity": 99279.54791987163,
       "return_pct": -0.720452,
@@ -8176,6 +8176,10 @@
         {
           "date": "2026-12-24",
           "nav": 99279.54791987163
+        },
+        {
+          "date": "2026-12-28",
+          "nav": 99279.54791987163
         }
       ],
       "period_returns_pct": {
@@ -8200,10 +8204,10 @@
       "comparison_universe_id": null,
       "comparison_universe_symbols": null,
       "comparison_exclusion_reason": "Impacto de datos históricos corregidos pendiente de revisión individual",
-      "risk_observations": 53,
-      "annualized_volatility_pct": 7.448407,
+      "risk_observations": 54,
+      "annualized_volatility_pct": 7.376493,
       "max_drawdown_pct": -2.841353,
-      "sharpe_0rf": -0.433421
+      "sharpe_0rf": -0.429389
     },
     {
       "id": "timesfm_daily_spy_eur",
@@ -8212,11 +8216,11 @@
       "group": "timesfm_daily_demo",
       "status": "demo_con_diario",
       "first_session": "2026-10-12",
-      "last_session": "2026-12-24",
+      "last_session": "2026-12-28",
       "initial_capital": 100000.0,
-      "last_equity": 99596.92988402254,
-      "return_pct": -0.40307,
-      "day_return_pct": 0.423126,
+      "last_equity": 99657.62176299797,
+      "return_pct": -0.342378,
+      "day_return_pct": 0.060937,
       "currency": "EUR",
       "equity_history": [
         {
@@ -8430,11 +8434,15 @@
         {
           "date": "2026-12-24",
           "nav": 99596.92988402254
+        },
+        {
+          "date": "2026-12-28",
+          "nav": 99657.62176299797
         }
       ],
       "period_returns_pct": {
-        "5_sessions": 2.521923,
-        "21_sessions": 4.314058,
+        "5_sessions": 1.191423,
+        "21_sessions": 4.680425,
         "63_sessions": null
       },
       "note": "TimesFM 2.5: predicción de una sesión sobre el S&P 500 canónico; cartera intradía ficticia, EUR 100k, fills next-open, cierre del mismo día; referencia SPY EUR de misma cohorte. Datos históricos corregidos para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
@@ -8456,10 +8464,10 @@
       "comparison_universe_id": null,
       "comparison_universe_symbols": null,
       "comparison_exclusion_reason": "Impacto de datos históricos corregidos pendiente de revisión individual",
-      "risk_observations": 53,
-      "annualized_volatility_pct": 19.587661,
+      "risk_observations": 54,
+      "annualized_volatility_pct": 19.398863,
       "max_drawdown_pct": -7.874482,
-      "sharpe_0rf": -0.003954
+      "sharpe_0rf": 0.011019
     },
     {
       "id": "genetic_sp500_legacy",
