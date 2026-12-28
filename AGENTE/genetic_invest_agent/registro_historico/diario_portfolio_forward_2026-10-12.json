@@ -53,7 +53,8 @@
     "2026-12-21": 102598.62468423003,
     "2026-12-22": 101948.11419483957,
     "2026-12-23": 102134.99608244006,
-    "2026-12-24": 103353.0650171066
+    "2026-12-24": 103353.0650171066,
+    "2026-12-28": 103121.84212787487
   },
   "equity_provenance": {
     "2026-10-29": {
@@ -229,6 +230,15 @@
         "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8"
       },
       "recorded_at_utc": "2026-12-24T21:11:51+00:00"
+    },
+    "2026-12-28": {
+      "kind": "observed_forward_close",
+      "quote_identity": {
+        "session": "2026-12-28",
+        "snapshot_sha256": "77d627934c3b9049a0cac5f309936851c44bdfc843040d64699de663b915b6be",
+        "effective_sha256": "211da245dafc8fcc564519be9a4f0693eab3d88ac75b48ebb61c3ff4c480861e"
+      },
+      "recorded_at_utc": "2026-12-28T23:43:22+00:00"
     }
   },
   "execution": {
@@ -448,7 +458,7 @@
     "2026-12-15"
   ],
   "initial_capital": 100000.0,
-  "last_session": "2026-12-24",
+  "last_session": "2026-12-28",
   "model": "next_open_raw_ohlc_v1",
   "outage_control": {
     "first_trading_session": "2026-12-17",
@@ -709,7 +719,38 @@
     }
   ],
   "pending": {
-    "buys": {},
+    "buys": {
+      "AXON": {
+        "weight": 0.15,
+        "stop_pct": 0.04245307474522664,
+        "target_pct": 0.15485449832909798
+      },
+      "GRMN": {
+        "weight": 0.15,
+        "stop_pct": 0.04245307474522664,
+        "target_pct": 0.15485449832909798
+      },
+      "NTAP": {
+        "weight": 0.15,
+        "stop_pct": 0.04245307474522664,
+        "target_pct": 0.15485449832909798
+      },
+      "NI": {
+        "weight": 0.15,
+        "stop_pct": 0.04245307474522664,
+        "target_pct": 0.15485449832909798
+      },
+      "TPR": {
+        "weight": 0.15,
+        "stop_pct": 0.04245307474522664,
+        "target_pct": 0.15485449832909798
+      },
+      "WAB": {
+        "weight": 0.15,
+        "stop_pct": 0.04245307474522664,
+        "target_pct": 0.15485449832909798
+      }
+    },
     "sells": []
   },
   "positions": {
