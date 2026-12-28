@@ -1,0 +1,175 @@
+{
+  "version": "CAT · 2026-12-28 · 9.4.7",
+  "scope": "Actualización autorizada de Caterpillar a septiembre de 2026. Seguimiento condicionado al margen, los cobros y la financiación. Escenario extraordinario de estrés sin probabilidad asignada. Acceso restringido al PDF y la hoja de valoración.",
+  "web": "f5123484b0021cf7fbddcc6243ad7c47af698f7f45e6ccf80dd7bb1bc1b50ce6",
+  "pdf": "121aa25da0765163fa36b4e855369e4f97695e732097ed7723b036e44934000b",
+  "files": {
+    "index.html": "f5123484b0021cf7fbddcc6243ad7c47af698f7f45e6ccf80dd7bb1bc1b50ce6",
+    "calculos.json": "1c8708c7da8bc70c0da89c90dbae4a379826d94a2e4980c2dd2e8b2d076c08a0",
+    "entrega.json": "22cf9604d4782618fcbf1a11b5702e36edba688b73f0d874b301aff056a02f8d"
+  },
+  "reviews": [
+    {
+      "gate": "G01",
+      "sha256": "5b8ce83883467e9c53e04ec087693a2be70e6db38421b6bc9469643bb926e7bd",
+      "status": "PASS_WITH_RESERVATIONS"
+    },
+    {
+      "gate": "G02",
+      "sha256": "781fee43f142623bb81228ca576df122defa16955cc5b19a7f5a2b3ce245d0ba",
+      "status": "PASS_WITH_RESERVATIONS"
+    },
+    {
+      "gate": "G03",
+      "sha256": "010df62044ab6704cf03521ff687a2043a337b2aed5ff4ffd9d30fc067b35e54",
+      "status": "PASS_WITH_RESERVATIONS"
+    },
+    {
+      "gate": "G04",
+      "sha256": "717766b17b3e086b34368fcac791d1e72c5c094d54a2ba69619137f72f3cdf51",
+      "status": "PASS_WITH_RESERVATIONS"
+    },
+    {
+      "gate": "G05",
+      "sha256": "28ed99038bf4738169b8ded14c7f022f910f0b19c8ee67ff4df40a1f29da8253",
+      "status": "PASS_WITH_RESERVATIONS"
+    }
+  ],
+  "editorial": {
+    "contract": "G05.04/2026-12-16.2",
+    "ticker": "CAT",
+    "sankey_template": "HIMS-SANKEY-2026-12-16.3",
+    "sankey_inputs": "844da3c2aedabdfc266511cc2d7fc5d45d31bc7a4f27e61d06e43b15ee167229",
+    "web": "f5123484b0021cf7fbddcc6243ad7c47af698f7f45e6ccf80dd7bb1bc1b50ce6",
+    "reader": {
+      "css": "4d9e816d9d3b7cf66b0576f6304f6c2362f6bb48a3b9c4b4b142a8a389797eba",
+      "mjs": "5acc306e6d914d63cb7e748ea2cfa1b2627f326be95a1c7c81c288add6b09191"
+    },
+    "positions": 389,
+    "chapters": 13,
+    "template": "bd606865115721e7e08f9dd7fe5ecaad85af427b836c31a94ab7588c8f1548e3",
+    "sector": "2c244035e3e25b54329c52cb40748e55924f61d2bebd8c54ec90fbc9844be19c",
+    "pdf": "121aa25da0765163fa36b4e855369e4f97695e732097ed7723b036e44934000b",
+    "pages": 119,
+    "anchors": {
+      "6.6": 47,
+      "9.1": 59,
+      "9.5": 85,
+      "9.10.1": 93,
+      "11.4": 107
+    },
+    "two_column_chapters": 13,
+    "page_marks": 4,
+    "verified_folios": 119,
+    "archive": {
+      "index": {
+        "contract": "G05.04/documentos/2026-12-21.1",
+        "references": 107,
+        "supplement": 0,
+        "documents": 107,
+        "groups": 5,
+        "digest": "9165697721cc5edf4eded33a23ae3fa1433a5be5c7735ea5340a9503c492d00f"
+      },
+      "print": {
+        "first_page": 116,
+        "last_page": 119,
+        "destinations": 107
+      }
+    },
+    "figure_pages": {
+      "chart:business_sankey": 5,
+      "chart:business_sankey_detail": 7,
+      "chart:revenue_mix": 9,
+      "chart:business_canvas": 10,
+      "chart:pestel": 14,
+      "chart:porter": 17,
+      "chart:competitive_position": 20,
+      "chart:moat_map": 23,
+      "chart:vrio": 24,
+      "chart:income_sankey": 26,
+      "chart:income_sankey_annual": 27,
+      "chart:income_sankey_nature": 29,
+      "chart:income_sankey_nonop": 30,
+      "chart:revenue_growth": 31,
+      "chart:margin_history": 32,
+      "chart:margin_bridge": 33,
+      "chart:profit_margins": 34,
+      "chart:cash_conversion": 35,
+      "chart:leverage": 37,
+      "chart:roic_reinvestment": 39,
+      "chart:dilution": 41,
+      "chart:per_share": 42,
+      "chart:guidance_actual": 48,
+      "chart:capital_allocation": 51,
+      "chart:swot": 53,
+      "chart:came": 53,
+      "chart:operating_kpis": 58,
+      "chart:direction_path": 62,
+      "chart:scenario_fundamentals": 67,
+      "chart:scenario_margin": 67,
+      "chart:scenario_fcff": 68,
+      "chart:sales_price_indexed": 71,
+      "chart:operating_scale": 71,
+      "chart:sales_multiple_overlay": 72,
+      "chart:operating_market": 73,
+      "chart:sales_cash_ltm": 74,
+      "chart:operating_conversion": 75,
+      "chart:cash_multiple_ltm": 76,
+      "chart:cash_price_divergence": 77,
+      "chart:historical_multiples": 79,
+      "chart:scenario_targets": 91,
+      "chart:scenario_total_return": 91,
+      "chart:scenario_paths": 92,
+      "chart:entry_price": 93,
+      "chart:reinvestment_sensitivity": 96,
+      "chart:valuation_sensitivity": 98,
+      "chart:relative_total_return": 100,
+      "chart:rolling_alpha_beta": 101
+    },
+    "pdf_inventory": "043ac0f884794e323dd57210258fa95a44f5842d2e332eed161b4e33d4b70399",
+    "independent_review": "28ed99038bf4738169b8ded14c7f022f910f0b19c8ee67ff4df40a1f29da8253",
+    "receipt": "43f96cbd57b1966c1990d8b0495d29cd8662febd5762be0ff0411aa6415769ad",
+    "record": "7f83d6a6c2b206b9c4355d55814547a40b9f70d0a74b9c50cc3cd421eb4d1ae1"
+  },
+  "extraction": {
+    "web": "f5123484b0021cf7fbddcc6243ad7c47af698f7f45e6ccf80dd7bb1bc1b50ce6",
+    "pdf": "121aa25da0765163fa36b4e855369e4f97695e732097ed7723b036e44934000b",
+    "pages": 119,
+    "pdf_inventory": "043ac0f884794e323dd57210258fa95a44f5842d2e332eed161b4e33d4b70399",
+    "sha256": "43f96cbd57b1966c1990d8b0495d29cd8662febd5762be0ff0411aa6415769ad"
+  },
+  "archive_review": {
+    "status": "PASS",
+    "review": "28ed99038bf4738169b8ded14c7f022f910f0b19c8ee67ff4df40a1f29da8253",
+    "index": "9165697721cc5edf4eded33a23ae3fa1433a5be5c7735ea5340a9503c492d00f",
+    "web": "f5123484b0021cf7fbddcc6243ad7c47af698f7f45e6ccf80dd7bb1bc1b50ce6",
+    "pdf": "121aa25da0765163fa36b4e855369e4f97695e732097ed7723b036e44934000b",
+    "evidence": {
+      "hims": "99599cc7c6665881b4c5faf8a092047471af420e4f3e911e40e0ce93d695eae7",
+      "desktop": "6e909e9b49d52ad6159f227906a10275822d306f92192a59d334c951470c9a17",
+      "mobile": "63b5f3f08e648509b25b4eb9bb50e3179301a2418b509671fb85f9b9ee124e66",
+      "search": "8b5215432d17026f36c43097871a1c49b10f9c2484169e39f18a2bf7ab2c388b",
+      "index": "1c2afafd2fb02246dfca499cd416eb3341561d0a5807f8f5f8a4400df02ca95f",
+      "print": "e2e63e6d20b0467382f77361b3c77109e6f4a748adf6fc3ab2c75de5aaba17ed",
+      "permissions": "1c7256936800d0578c7adaeba673b9fae2ac804db4f560cc7bac7dbdab565876"
+    }
+  },
+  "sector_review": {
+    "status": "PASS",
+    "sector": "2c244035e3e25b54329c52cb40748e55924f61d2bebd8c54ec90fbc9844be19c",
+    "G02": "781fee43f142623bb81228ca576df122defa16955cc5b19a7f5a2b3ce245d0ba",
+    "G03": "010df62044ab6704cf03521ff687a2043a337b2aed5ff4ffd9d30fc067b35e54",
+    "G04": "717766b17b3e086b34368fcac791d1e72c5c094d54a2ba69619137f72f3cdf51",
+    "G05": "28ed99038bf4738169b8ded14c7f022f910f0b19c8ee67ff4df40a1f29da8253",
+    "challenge": "¿Se convierte la demanda eléctrica en caja por acción tras ampliar las fábricas, financiar la red y absorber el ciclo de maquinaria?",
+    "evidence": "Se reconstruyeron los cinco cierres industriales, el patrimonio de la financiera, los cinco negocios y los cuatro escenarios. Se comprobaron los 20 cortes de mercado, la paridad sectorial y los efectos sobre los títulos finales.",
+    "limits": "El método histórico de CAT se identificó después de observar una paridad inicial. La prima, la cobertura de un ciclo con cinco ejercicios y la refinanciación intranual tienen incertidumbre material. El DCF y la paridad arrojan precios inferiores."
+  },
+  "growth_sha256": "40dbd7a8b6e74769e891698bebcaed2fca430ccf444ae8f88c2e2b8ede9ce58f",
+  "previous": {
+    "publication": "2026-10-22",
+    "review": "2026-12-13.2",
+    "change": "Se sustituyen la guía y las cuentas a junio por el tercer trimestre, el nuevo balance financiero y la inversión anunciada. El historial conserva ambos precios y el cálculo de diciembre.",
+    "next": "Contrastar el cierre anual de 2026, la evolución de generación y la financiación de distribuidores."
+  }
+}
