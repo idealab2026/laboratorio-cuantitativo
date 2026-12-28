@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-28T19:34:38.335333Z",
+  "checked_at_utc": "2026-12-28T19:40:38.081995Z",
   "debate": {
     "opening": {
       "actions": [
@@ -135,25 +135,23 @@
   "previous_session": "2026-12-24",
   "quote_budget": {
     "genetic_quote_minutes": {
-      "ABT": "2026-12-28T19:34:00Z",
-      "AKAM": "2026-12-28T19:34:00Z",
-      "CBRE": "2026-12-28T19:33:00Z",
-      "DE": "2026-12-28T19:33:00Z",
-      "ITW": "2026-12-28T19:34:00Z",
-      "NTAP": "2026-12-28T19:33:00Z",
-      "PCG": "2026-12-28T19:34:00Z",
-      "SBAC": "2026-12-28T19:33:00Z",
-      "SHW": "2026-12-28T19:34:00Z",
-      "SOLV": "2026-12-28T19:33:00Z",
-      "TEL": "2026-12-28T19:34:00Z",
-      "WAB": "2026-12-28T19:34:00Z",
-      "WST": "2026-12-28T19:32:00Z"
+      "ABT": "2026-12-28T19:40:00Z",
+      "AKAM": "2026-12-28T19:40:00Z",
+      "CBRE": "2026-12-28T19:40:00Z",
+      "DE": "2026-12-28T19:40:00Z",
+      "ITW": "2026-12-28T19:40:00Z",
+      "NTAP": "2026-12-28T19:39:00Z",
+      "PCG": "2026-12-28T19:40:00Z",
+      "SBAC": "2026-12-28T19:40:00Z",
+      "SHW": "2026-12-28T19:40:00Z",
+      "SOLV": "2026-12-28T19:39:00Z",
+      "TEL": "2026-12-28T19:40:00Z",
+      "WAB": "2026-12-28T19:40:00Z",
+      "WST": "2026-12-28T19:40:00Z"
     },
     "hard_symbol_limit": 250,
-    "missing_symbols": [
-      "ESS"
-    ],
-    "observed_symbols": 49,
+    "missing_symbols": [],
+    "observed_symbols": 50,
     "omitted_algorithm_lanes": {},
     "requested_symbols": 50
   },
@@ -2477,124 +2475,111 @@
   "watch_checks": [
     {
       "backoff_minutes": 0,
-      "checked_at_utc": "2026-12-28T19:29:14.663139Z",
-      "gap_seconds": 59.999997,
+      "checked_at_utc": "2026-12-28T19:35:38.238908Z",
+      "gap_seconds": 60.000044,
       "genetic_quote_minutes": {
-        "ABT": "2026-12-28T19:29:00Z",
-        "AKAM": "2026-12-28T19:29:00Z",
-        "CBRE": "2026-12-28T19:29:00Z",
-        "DE": "2026-12-28T19:29:00Z",
-        "ITW": "2026-12-28T19:29:00Z",
-        "NTAP": "2026-12-28T19:29:00Z",
-        "PCG": "2026-12-28T19:29:00Z",
-        "SBAC": "2026-12-28T19:29:00Z",
-        "SHW": "2026-12-28T19:29:00Z",
-        "SOLV": "2026-12-28T19:29:00Z",
-        "TEL": "2026-12-28T19:29:00Z",
-        "WAB": "2026-12-28T19:29:00Z",
-        "WST": "2026-12-28T19:29:00Z"
-      },
-      "missing": [],
-      "observed": 50,
-      "requested": 50,
-      "started_at_utc": "2026-12-28T19:29:10.000122Z"
-    },
-    {
-      "backoff_minutes": 0,
-      "checked_at_utc": "2026-12-28T19:30:38.075028Z",
-      "gap_seconds": 60.000001,
-      "genetic_quote_minutes": {
-        "ABT": "2026-12-28T19:30:00Z",
-        "AKAM": "2026-12-28T19:30:00Z",
-        "CBRE": "2026-12-28T19:30:00Z",
-        "DE": "2026-12-28T19:30:00Z",
-        "ITW": "2026-12-28T19:30:00Z",
-        "NTAP": "2026-12-28T19:30:00Z",
-        "PCG": "2026-12-28T19:30:00Z",
-        "SBAC": "2026-12-28T19:30:00Z",
-        "SHW": "2026-12-28T19:30:00Z",
-        "SOLV": "2026-12-28T19:29:00Z",
-        "TEL": "2026-12-28T19:30:00Z",
-        "WAB": "2026-12-28T19:30:00Z",
-        "WST": "2026-12-28T19:30:00Z"
+        "ABT": "2026-12-28T19:35:00Z",
+        "AKAM": "2026-12-28T19:35:00Z",
+        "CBRE": "2026-12-28T19:33:00Z",
+        "DE": "2026-12-28T19:35:00Z",
+        "ITW": "2026-12-28T19:35:00Z",
+        "NTAP": "2026-12-28T19:35:00Z",
+        "PCG": "2026-12-28T19:35:00Z",
+        "SBAC": "2026-12-28T19:35:00Z",
+        "SHW": "2026-12-28T19:35:00Z",
+        "SOLV": "2026-12-28T19:33:00Z",
+        "TEL": "2026-12-28T19:34:00Z",
+        "WAB": "2026-12-28T19:35:00Z",
+        "WST": null
       },
       "genetic_refresh": {
-        "checked_at_utc": "2026-12-28T19:30:38.075028Z",
+        "checked_at_utc": "2026-12-28T19:35:38.238908Z",
         "provider_status": null,
         "received": [],
-        "requested": [
-          "SOLV"
-        ]
-      },
-      "missing": [],
-      "observed": 50,
-      "primary_checked_at_utc": "2026-12-28T19:30:14.604227Z",
-      "requested": 50,
-      "started_at_utc": "2026-12-28T19:30:10.000123Z"
-    },
-    {
-      "backoff_minutes": 0,
-      "checked_at_utc": "2026-12-28T19:31:38.149457Z",
-      "gap_seconds": 59.999988,
-      "genetic_quote_minutes": {
-        "ABT": "2026-12-28T19:31:00Z",
-        "AKAM": "2026-12-28T19:31:00Z",
-        "CBRE": "2026-12-28T19:31:00Z",
-        "DE": "2026-12-28T19:30:00Z",
-        "ITW": "2026-12-28T19:31:00Z",
-        "NTAP": "2026-12-28T19:31:00Z",
-        "PCG": "2026-12-28T19:31:00Z",
-        "SBAC": "2026-12-28T19:31:00Z",
-        "SHW": "2026-12-28T19:31:00Z",
-        "SOLV": "2026-12-28T19:29:00Z",
-        "TEL": "2026-12-28T19:31:00Z",
-        "WAB": "2026-12-28T19:31:00Z",
-        "WST": "2026-12-28T19:31:00Z"
-      },
-      "genetic_refresh": {
-        "checked_at_utc": "2026-12-28T19:31:38.149457Z",
-        "provider_status": null,
-        "received": [],
-        "requested": [
-          "DE",
-          "SOLV"
-        ]
-      },
-      "missing": [],
-      "observed": 50,
-      "primary_checked_at_utc": "2026-12-28T19:31:14.519957Z",
-      "requested": 50,
-      "started_at_utc": "2026-12-28T19:31:10.000111Z"
-    },
-    {
-      "backoff_minutes": 0,
-      "checked_at_utc": "2026-12-28T19:32:38.354210Z",
-      "gap_seconds": 60.00001,
-      "genetic_quote_minutes": {
-        "ABT": "2026-12-28T19:32:00Z",
-        "AKAM": "2026-12-28T19:32:00Z",
-        "CBRE": "2026-12-28T19:31:00Z",
-        "DE": "2026-12-28T19:30:00Z",
-        "ITW": "2026-12-28T19:32:00Z",
-        "NTAP": "2026-12-28T19:32:00Z",
-        "PCG": "2026-12-28T19:32:00Z",
-        "SBAC": "2026-12-28T19:32:00Z",
-        "SHW": "2026-12-28T19:31:00Z",
-        "SOLV": null,
-        "TEL": "2026-12-28T19:32:00Z",
-        "WAB": "2026-12-28T19:32:00Z",
-        "WST": "2026-12-28T19:32:00Z"
-      },
-      "genetic_refresh": {
-        "checked_at_utc": "2026-12-28T19:32:38.354210Z",
-        "provider_status": null,
-        "received": [
-          "SHW"
-        ],
         "requested": [
           "CBRE",
+          "SOLV",
+          "TEL"
+        ]
+      },
+      "missing": [
+        "ESS",
+        "WST"
+      ],
+      "observed": 48,
+      "primary_checked_at_utc": "2026-12-28T19:35:14.716784Z",
+      "requested": 50,
+      "started_at_utc": "2026-12-28T19:35:10.000135Z"
+    },
+    {
+      "backoff_minutes": 0,
+      "checked_at_utc": "2026-12-28T19:36:38.396051Z",
+      "gap_seconds": 59.999996,
+      "genetic_quote_minutes": {
+        "ABT": "2026-12-28T19:36:00Z",
+        "AKAM": "2026-12-28T19:36:00Z",
+        "CBRE": "2026-12-28T19:36:00Z",
+        "DE": "2026-12-28T19:35:00Z",
+        "ITW": "2026-12-28T19:35:00Z",
+        "NTAP": "2026-12-28T19:36:00Z",
+        "PCG": "2026-12-28T19:36:00Z",
+        "SBAC": "2026-12-28T19:35:00Z",
+        "SHW": "2026-12-28T19:35:00Z",
+        "SOLV": null,
+        "TEL": "2026-12-28T19:36:00Z",
+        "WAB": "2026-12-28T19:36:00Z",
+        "WST": "2026-12-28T19:36:00Z"
+      },
+      "genetic_refresh": {
+        "checked_at_utc": "2026-12-28T19:36:38.396051Z",
+        "provider_status": null,
+        "received": [],
+        "requested": [
           "DE",
+          "ITW",
+          "SBAC",
           "SHW",
+          "SOLV"
+        ]
+      },
+      "missing": [
+        "ESS",
+        "EXPD",
+        "HCA",
+        "RSG",
+        "SOLV"
+      ],
+      "observed": 45,
+      "primary_checked_at_utc": "2026-12-28T19:36:14.749808Z",
+      "requested": 50,
+      "started_at_utc": "2026-12-28T19:36:10.000131Z"
+    },
+    {
+      "backoff_minutes": 0,
+      "checked_at_utc": "2026-12-28T19:37:38.232366Z",
+      "gap_seconds": 60.000001,
+      "genetic_quote_minutes": {
+        "ABT": "2026-12-28T19:37:00Z",
+        "AKAM": "2026-12-28T19:36:00Z",
+        "CBRE": "2026-12-28T19:37:00Z",
+        "DE": "2026-12-28T19:37:00Z",
+        "ITW": "2026-12-28T19:37:00Z",
+        "NTAP": "2026-12-28T19:37:00Z",
+        "PCG": "2026-12-28T19:37:00Z",
+        "SBAC": "2026-12-28T19:35:00Z",
+        "SHW": "2026-12-28T19:37:00Z",
+        "SOLV": null,
+        "TEL": "2026-12-28T19:37:00Z",
+        "WAB": "2026-12-28T19:37:00Z",
+        "WST": "2026-12-28T19:36:00Z"
+      },
+      "genetic_refresh": {
+        "checked_at_utc": "2026-12-28T19:37:38.232366Z",
+        "provider_status": null,
+        "received": [],
+        "requested": [
+          "AKAM",
+          "SBAC",
           "SOLV"
         ]
       },
@@ -2602,71 +2587,111 @@
         "SOLV"
       ],
       "observed": 49,
-      "primary_checked_at_utc": "2026-12-28T19:32:14.482125Z",
+      "primary_checked_at_utc": "2026-12-28T19:37:14.778463Z",
       "requested": 50,
-      "started_at_utc": "2026-12-28T19:32:10.000121Z"
+      "started_at_utc": "2026-12-28T19:37:10.000132Z"
     },
     {
       "backoff_minutes": 0,
-      "checked_at_utc": "2026-12-28T19:33:14.846456Z",
-      "gap_seconds": 60.000014,
+      "checked_at_utc": "2026-12-28T19:38:38.208511Z",
+      "gap_seconds": 59.99999,
       "genetic_quote_minutes": {
-        "ABT": "2026-12-28T19:33:00Z",
-        "AKAM": "2026-12-28T19:33:00Z",
-        "CBRE": "2026-12-28T19:33:00Z",
-        "DE": "2026-12-28T19:33:00Z",
-        "ITW": "2026-12-28T19:33:00Z",
-        "NTAP": "2026-12-28T19:33:00Z",
-        "PCG": "2026-12-28T19:33:00Z",
-        "SBAC": "2026-12-28T19:33:00Z",
-        "SHW": "2026-12-28T19:33:00Z",
-        "SOLV": "2026-12-28T19:33:00Z",
-        "TEL": "2026-12-28T19:33:00Z",
-        "WAB": "2026-12-28T19:33:00Z",
-        "WST": "2026-12-28T19:32:00Z"
-      },
-      "missing": [],
-      "observed": 50,
-      "requested": 50,
-      "started_at_utc": "2026-12-28T19:33:10.000135Z"
-    },
-    {
-      "backoff_minutes": 0,
-      "checked_at_utc": "2026-12-28T19:34:38.335333Z",
-      "gap_seconds": 59.999956,
-      "genetic_quote_minutes": {
-        "ABT": "2026-12-28T19:34:00Z",
-        "AKAM": "2026-12-28T19:34:00Z",
-        "CBRE": "2026-12-28T19:33:00Z",
-        "DE": "2026-12-28T19:33:00Z",
-        "ITW": "2026-12-28T19:34:00Z",
-        "NTAP": "2026-12-28T19:33:00Z",
-        "PCG": "2026-12-28T19:34:00Z",
-        "SBAC": "2026-12-28T19:33:00Z",
-        "SHW": "2026-12-28T19:34:00Z",
-        "SOLV": "2026-12-28T19:33:00Z",
-        "TEL": "2026-12-28T19:34:00Z",
-        "WAB": "2026-12-28T19:34:00Z",
-        "WST": "2026-12-28T19:32:00Z"
+        "ABT": "2026-12-28T19:38:00Z",
+        "AKAM": "2026-12-28T19:38:00Z",
+        "CBRE": "2026-12-28T19:38:00Z",
+        "DE": "2026-12-28T19:37:00Z",
+        "ITW": "2026-12-28T19:38:00Z",
+        "NTAP": "2026-12-28T19:38:00Z",
+        "PCG": "2026-12-28T19:38:00Z",
+        "SBAC": "2026-12-28T19:38:00Z",
+        "SHW": "2026-12-28T19:38:00Z",
+        "SOLV": null,
+        "TEL": "2026-12-28T19:38:00Z",
+        "WAB": "2026-12-28T19:38:00Z",
+        "WST": "2026-12-28T19:38:00Z"
       },
       "genetic_refresh": {
-        "checked_at_utc": "2026-12-28T19:34:38.335333Z",
+        "checked_at_utc": "2026-12-28T19:38:38.208511Z",
         "provider_status": null,
         "received": [],
         "requested": [
-          "CBRE",
           "DE",
-          "SBAC",
           "SOLV"
         ]
       },
       "missing": [
-        "ESS"
+        "SOLV"
       ],
       "observed": 49,
-      "primary_checked_at_utc": "2026-12-28T19:34:14.580385Z",
+      "primary_checked_at_utc": "2026-12-28T19:38:14.550372Z",
       "requested": 50,
-      "started_at_utc": "2026-12-28T19:34:10.000091Z"
+      "started_at_utc": "2026-12-28T19:38:10.000122Z"
+    },
+    {
+      "backoff_minutes": 0,
+      "checked_at_utc": "2026-12-28T19:39:38.084352Z",
+      "gap_seconds": 60.000014,
+      "genetic_quote_minutes": {
+        "ABT": "2026-12-28T19:39:00Z",
+        "AKAM": "2026-12-28T19:39:00Z",
+        "CBRE": "2026-12-28T19:39:00Z",
+        "DE": "2026-12-28T19:37:00Z",
+        "ITW": "2026-12-28T19:39:00Z",
+        "NTAP": "2026-12-28T19:39:00Z",
+        "PCG": "2026-12-28T19:39:00Z",
+        "SBAC": "2026-12-28T19:39:00Z",
+        "SHW": "2026-12-28T19:39:00Z",
+        "SOLV": "2026-12-28T19:39:00Z",
+        "TEL": "2026-12-28T19:39:00Z",
+        "WAB": "2026-12-28T19:39:00Z",
+        "WST": "2026-12-28T19:39:00Z"
+      },
+      "genetic_refresh": {
+        "checked_at_utc": "2026-12-28T19:39:38.084352Z",
+        "provider_status": null,
+        "received": [],
+        "requested": [
+          "DE"
+        ]
+      },
+      "missing": [],
+      "observed": 50,
+      "primary_checked_at_utc": "2026-12-28T19:39:14.418163Z",
+      "requested": 50,
+      "started_at_utc": "2026-12-28T19:39:10.000136Z"
+    },
+    {
+      "backoff_minutes": 0,
+      "checked_at_utc": "2026-12-28T19:40:38.081995Z",
+      "gap_seconds": 59.999982,
+      "genetic_quote_minutes": {
+        "ABT": "2026-12-28T19:40:00Z",
+        "AKAM": "2026-12-28T19:40:00Z",
+        "CBRE": "2026-12-28T19:40:00Z",
+        "DE": "2026-12-28T19:40:00Z",
+        "ITW": "2026-12-28T19:40:00Z",
+        "NTAP": "2026-12-28T19:39:00Z",
+        "PCG": "2026-12-28T19:40:00Z",
+        "SBAC": "2026-12-28T19:40:00Z",
+        "SHW": "2026-12-28T19:40:00Z",
+        "SOLV": "2026-12-28T19:39:00Z",
+        "TEL": "2026-12-28T19:40:00Z",
+        "WAB": "2026-12-28T19:40:00Z",
+        "WST": "2026-12-28T19:40:00Z"
+      },
+      "genetic_refresh": {
+        "checked_at_utc": "2026-12-28T19:40:38.081995Z",
+        "provider_status": null,
+        "received": [],
+        "requested": [
+          "SOLV"
+        ]
+      },
+      "missing": [],
+      "observed": 50,
+      "primary_checked_at_utc": "2026-12-28T19:40:14.495344Z",
+      "requested": 50,
+      "started_at_utc": "2026-12-28T19:40:10.000118Z"
     }
   ]
 }
