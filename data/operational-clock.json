@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-28T14:37:26.327817Z",
+  "checked_at_utc": "2026-12-28T14:38:13.983226Z",
   "debate": {
     "opening": {
       "actions": [
@@ -99,12 +99,12 @@
       "recorded_at_utc": "2026-12-28T14:37:26.327817+00:00",
       "source_commit": "e3cadbdcf7bdb0d4692a01f75a6d05160cf6b629"
     },
-    "status": "settled_native_paper"
+    "status": "already_settled"
   },
   "gs_lanes": {
     "GS-01": {
       "fills": 13,
-      "status": "settled_native_paper"
+      "status": "already_settled"
     },
     "GS-02": {
       "fills": 0,
@@ -115,22 +115,19 @@
     },
     "GS-03": {
       "fills": 12,
-      "status": "settled_native_paper"
+      "status": "already_settled"
     },
     "GS-04": {
       "fills": 4,
-      "status": "settled_native_paper"
+      "status": "already_settled"
     },
     "GS-05": {
-      "fills": 0,
-      "missing": [
-        "DGX"
-      ],
-      "status": "awaiting_fresh_quotes"
+      "fills": 18,
+      "status": "settled_native_paper"
     },
     "GS-SPY": {
       "fills": 1,
-      "status": "settled_native_paper"
+      "status": "already_settled"
     }
   },
   "lock_sha256": "63e00cfb301a24352d3a739f35b7dff7be583085a5d48ef3682d7aa3d2a0d677",
@@ -141,35 +138,36 @@
   "previous_session": "2026-12-24",
   "quote_budget": {
     "genetic_quote_minutes": {
-      "ABT": "2026-12-28T14:37:00Z",
-      "AKAM": "2026-12-28T14:37:00Z",
-      "CBRE": "2026-12-28T14:35:00Z",
-      "DE": "2026-12-28T14:37:00Z",
-      "ITW": "2026-12-28T14:36:00Z",
-      "NTAP": "2026-12-28T14:37:00Z",
-      "PCG": "2026-12-28T14:37:00Z",
+      "ABT": "2026-12-28T14:38:00Z",
+      "AKAM": "2026-12-28T14:38:00Z",
+      "CBRE": null,
+      "DE": "2026-12-28T14:38:00Z",
+      "ITW": "2026-12-28T14:38:00Z",
+      "NTAP": "2026-12-28T14:38:00Z",
+      "PCG": "2026-12-28T14:38:00Z",
       "SBAC": null,
-      "SHW": "2026-12-28T14:36:00Z",
+      "SHW": "2026-12-28T14:38:00Z",
       "SOLV": null,
-      "TEL": "2026-12-28T14:35:00Z",
+      "TEL": null,
       "WAB": "2026-12-28T14:37:00Z",
-      "WST": "2026-12-28T14:36:00Z"
+      "WST": "2026-12-28T14:38:00Z"
     },
     "hard_symbol_limit": 250,
     "missing_symbols": [
       "ALLE",
       "AMP",
-      "DGX",
+      "CBRE",
       "ERIE",
-      "HWM",
+      "ESS",
+      "EXPD",
       "IT",
       "SBAC",
       "SOLV",
-      "TDG"
+      "TEL"
     ],
-    "observed_symbols": 142,
+    "observed_symbols": 66,
     "omitted_algorithm_lanes": {},
-    "requested_symbols": 151
+    "requested_symbols": 76
   },
   "run_id": 52302978588,
   "schema": "midas.operational_clock.v1",
@@ -302,7 +300,7 @@
         "signal_date": "2026-12-24",
         "source_commit": "e3cadbdcf7bdb0d4692a01f75a6d05160cf6b629"
       },
-      "native_settlement": "settled_native_paper",
+      "native_settlement": "already_settled",
       "observed": 1,
       "orders": [
         {
@@ -352,7 +350,7 @@
         "signal_date": "2026-12-24",
         "source_commit": "e3cadbdcf7bdb0d4692a01f75a6d05160cf6b629"
       },
-      "native_settlement": "settled_native_paper",
+      "native_settlement": "already_settled",
       "observed": 1,
       "orders": [
         {
@@ -483,7 +481,7 @@
         "signal_date": "2026-12-24",
         "source_commit": "e3cadbdcf7bdb0d4692a01f75a6d05160cf6b629"
       },
-      "native_settlement": "settled_native_paper",
+      "native_settlement": "already_settled",
       "observed": 10,
       "orders": [
         {
@@ -755,7 +753,7 @@
         "signal_date": "2026-12-24",
         "source_commit": "e3cadbdcf7bdb0d4692a01f75a6d05160cf6b629"
       },
-      "native_settlement": "settled_native_paper",
+      "native_settlement": "already_settled",
       "observed": 9,
       "opening_quote_isolation": {
         "checked_at_utc": "2026-12-28T14:37:26.327817Z",
@@ -1021,7 +1019,7 @@
         "signal_date": "2026-12-24",
         "source_commit": "e3cadbdcf7bdb0d4692a01f75a6d05160cf6b629"
       },
-      "native_settlement": "settled_native_paper",
+      "native_settlement": "already_settled",
       "observed": 10,
       "orders": [
         {
@@ -1278,7 +1276,7 @@
         "signal_date": "2026-12-24",
         "source_commit": "e3cadbdcf7bdb0d4692a01f75a6d05160cf6b629"
       },
-      "native_settlement": "settled_native_paper",
+      "native_settlement": "already_settled",
       "observed": 10,
       "orders": [
         {
@@ -1535,7 +1533,7 @@
         "signal_date": "2026-12-24",
         "source_commit": "e3cadbdcf7bdb0d4692a01f75a6d05160cf6b629"
       },
-      "native_settlement": "settled_native_paper",
+      "native_settlement": "already_settled",
       "observed": 10,
       "orders": [
         {
@@ -1792,7 +1790,7 @@
         "signal_date": "2026-12-24",
         "source_commit": "e3cadbdcf7bdb0d4692a01f75a6d05160cf6b629"
       },
-      "native_settlement": "settled_native_paper",
+      "native_settlement": "already_settled",
       "observed": 10,
       "orders": [
         {
@@ -2064,7 +2062,7 @@
         "signal_date": "2026-12-24",
         "source_commit": "e3cadbdcf7bdb0d4692a01f75a6d05160cf6b629"
       },
-      "native_settlement": "settled_native_paper",
+      "native_settlement": "already_settled",
       "observed": 9,
       "opening_quote_isolation": {
         "checked_at_utc": "2026-12-28T14:37:26.327817Z",
@@ -2297,7 +2295,7 @@
         "session": "2026-12-28",
         "source_commit": "e3cadbdcf7bdb0d4692a01f75a6d05160cf6b629"
       },
-      "native_settlement": "settled_native_paper",
+      "native_settlement": "already_settled",
       "observed": 2,
       "orders": [
         {
@@ -2402,7 +2400,7 @@
           "ticker": null
         }
       ],
-      "native_settlement": "settled_native_paper",
+      "native_settlement": "already_settled",
       "observed": 4,
       "opening_quote_isolation": {
         "checked_at_utc": "2026-12-28T14:37:26.327817Z",
@@ -2483,37 +2481,38 @@
   "watch_checks": [
     {
       "backoff_minutes": 0,
-      "checked_at_utc": "2026-12-28T14:37:26.327817Z",
-      "gap_seconds": 120.253149,
+      "checked_at_utc": "2026-12-28T14:38:13.983226Z",
+      "gap_seconds": 59.74679,
       "genetic_quote_minutes": {
-        "ABT": "2026-12-28T14:37:00Z",
-        "AKAM": "2026-12-28T14:37:00Z",
-        "CBRE": "2026-12-28T14:35:00Z",
-        "DE": "2026-12-28T14:37:00Z",
-        "ITW": "2026-12-28T14:36:00Z",
-        "NTAP": "2026-12-28T14:37:00Z",
-        "PCG": "2026-12-28T14:37:00Z",
+        "ABT": "2026-12-28T14:38:00Z",
+        "AKAM": "2026-12-28T14:38:00Z",
+        "CBRE": null,
+        "DE": "2026-12-28T14:38:00Z",
+        "ITW": "2026-12-28T14:38:00Z",
+        "NTAP": "2026-12-28T14:38:00Z",
+        "PCG": "2026-12-28T14:38:00Z",
         "SBAC": null,
-        "SHW": "2026-12-28T14:36:00Z",
+        "SHW": "2026-12-28T14:38:00Z",
         "SOLV": null,
-        "TEL": "2026-12-28T14:35:00Z",
+        "TEL": null,
         "WAB": "2026-12-28T14:37:00Z",
-        "WST": "2026-12-28T14:36:00Z"
+        "WST": "2026-12-28T14:38:00Z"
       },
       "missing": [
         "ALLE",
         "AMP",
-        "DGX",
+        "CBRE",
         "ERIE",
-        "HWM",
+        "ESS",
+        "EXPD",
         "IT",
         "SBAC",
         "SOLV",
-        "TDG"
+        "TEL"
       ],
-      "observed": 142,
-      "requested": 151,
-      "started_at_utc": "2026-12-28T14:37:10.253325Z"
+      "observed": 66,
+      "requested": 76,
+      "started_at_utc": "2026-12-28T14:38:10.000115Z"
     }
   ]
 }
