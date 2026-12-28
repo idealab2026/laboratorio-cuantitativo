@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-28T14:38:15.198791+00:00",
+  "generated_at_utc": "2026-12-28T14:43:14.165023+00:00",
   "principle": "Comparar rentabilidad acumulada y riesgo observado; no ordenar carteras con distintas fechas de inicio o supuestos de ejecución.",
   "counts": {
     "paper_with_diary": 18,
@@ -4460,6 +4460,10 @@
       "note": "Campaña diaria prospectiva desde la señal del 09/10/2026. Fills simulados en la siguiente apertura, NAV al cierre y cierre semanal. No hereda el NAV de la campaña de liquidación diferida ni reconstruye compras pasadas. Contingencia autorizada: 5 ventas obligatorias valoradas al cierre previsto; incluidas en el NAV paper, no acreditadas como ejecución contemporánea. AVISO AUDITORÍA: 15 ventas semanales estimadas con cierre histórico (2026-11-13, 2026-12-24), sin cotización intradía observada al ejecutar. NAV histórico conservado; rentabilidad NO certificada como operativa prospectiva observada. Datos históricos corregidos para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
       "positions": [
         {
+          "ticker": "ALLE",
+          "shares": 55.68727
+        },
+        {
           "ticker": "AOS",
           "shares": 164.559618
         },
@@ -4497,8 +4501,9 @@
         }
       ],
       "activity_state": "active",
-      "activity_label": "9 posiciones abiertas · Inactividad sin operaciones: 2026-11-03, 2026-11-04 · Reanudación desde apertura: 2026-11-05",
+      "activity_label": "10 posiciones abiertas · Inactividad sin operaciones: 2026-11-03, 2026-11-04 · Reanudación desde apertura: 2026-11-05",
       "activity_tickers": [
+        "ALLE",
         "AOS",
         "CHTR",
         "CL",
@@ -4509,7 +4514,7 @@
         "SHW",
         "UNH"
       ],
-      "open_positions_count": 9,
+      "open_positions_count": 10,
       "pending_orders_count": 0,
       "execution_quality_status": "unobserved_post_cutover_weekly_sales",
       "unobserved_weekly_sales_count": 15,
@@ -6477,6 +6482,10 @@
           "shares": 28.307013
         },
         {
+          "ticker": "IT",
+          "shares": 46.039252
+        },
+        {
           "ticker": "MPC",
           "shares": 21.82067
         },
@@ -6486,7 +6495,7 @@
         }
       ],
       "activity_state": "active",
-      "activity_label": "9 posiciones abiertas · Inactividad sin operaciones: 2026-11-03, 2026-11-04, 2026-12-07 · Reanudación desde apertura: 2026-11-05",
+      "activity_label": "10 posiciones abiertas · Inactividad sin operaciones: 2026-11-03, 2026-11-04, 2026-12-07 · Reanudación desde apertura: 2026-11-05",
       "activity_tickers": [
         "CDW",
         "CHTR",
@@ -6495,10 +6504,11 @@
         "EXPE",
         "GRMN",
         "INTU",
+        "IT",
         "MPC",
         "ULTA"
       ],
-      "open_positions_count": 9,
+      "open_positions_count": 10,
       "pending_orders_count": 0,
       "execution_quality_status": "unobserved_post_cutover_weekly_sales",
       "unobserved_weekly_sales_count": 19,

@@ -6633,7 +6633,7 @@
       ]
     },
     "ensemble_consensus": {
-      "cash": 12247.867616514148,
+      "cash": 4223.403557787046,
       "equity": [
         {
           "date": "2026-10-09",
@@ -9351,6 +9351,20 @@
           "source_commit": "e3cadbdcf7bdb0d4692a01f75a6d05160cf6b629",
           "ticker": "CDW",
           "type": "buy"
+        },
+        {
+          "date": "2026-12-28",
+          "execution": "forward_observed_paper",
+          "fee": 8.016447611115986,
+          "idempotency_key": "IL-027:2026-12-24:2026-12-28:weekly_ml_forward_v1:IT",
+          "lock_sha256": "63e00cfb301a24352d3a739f35b7dff7be583085a5d48ef3682d7aa3d2a0d677",
+          "observed_at_utc": "2026-12-28T14:43:10.376593Z",
+          "price": 174.12202116394042,
+          "quote_at_utc": "2026-12-28T14:43:00Z",
+          "shares": 46.039252,
+          "source_commit": "e3cadbdcf7bdb0d4692a01f75a6d05160cf6b629",
+          "ticker": "IT",
+          "type": "buy"
         }
       ],
       "forward_executions": {
@@ -9883,6 +9897,14 @@
               ],
               "quotes_sha256": "253df04e8b127eb53e75074ee1671c329611d660f3180365ea34e35e01b1ac6f",
               "recorded_at_utc": "2026-12-28T14:37:26.327817Z"
+            },
+            {
+              "missing_tickers": [],
+              "observed_tickers": [
+                "IT"
+              ],
+              "quotes_sha256": "d045ac7f3529d5ef428a06a413c2bc043173ec3b9aeac15517ebc32f62ebb44c",
+              "recorded_at_utc": "2026-12-28T14:43:13.196826Z"
             }
           ],
           "fill_tickers": [
@@ -9893,18 +9915,15 @@
             "EXPE",
             "GRMN",
             "INTU",
+            "IT",
             "MPC",
             "ULTA"
           ],
-          "fills_count": 9,
+          "fills_count": 10,
           "lock_sha256": "63e00cfb301a24352d3a739f35b7dff7be583085a5d48ef3682d7aa3d2a0d677",
           "mode": "forward_observed_paper",
-          "partial_sha256": "dc962a84d7d954de8390b1211be9204234d3733e9c403c90504828d8c854882d",
-          "quotes_sha256": "253df04e8b127eb53e75074ee1671c329611d660f3180365ea34e35e01b1ac6f",
-          "recorded_at_utc": "2026-12-28T14:37:26.327817Z",
-          "retry_tickers": [
-            "IT"
-          ],
+          "quotes_sha256": "d045ac7f3529d5ef428a06a413c2bc043173ec3b9aeac15517ebc32f62ebb44c",
+          "recorded_at_utc": "2026-12-28T14:43:13.196826Z",
           "session": "2026-12-28",
           "signal_date": "2026-12-24",
           "source_commit": "e3cadbdcf7bdb0d4692a01f75a6d05160cf6b629"
@@ -9961,6 +9980,13 @@
           "entry_fee": 8.016447578066938,
           "entry_price": 283.1965201721191,
           "shares": 28.307013,
+          "signal_date": "2026-12-24"
+        },
+        "IT": {
+          "entry_date": "2026-12-28",
+          "entry_fee": 8.016447611115986,
+          "entry_price": 174.12202116394042,
+          "shares": 46.039252,
           "signal_date": "2026-12-24"
         },
         "MPC": {
@@ -11248,7 +11274,7 @@
       ]
     },
     "lgbm_direction": {
-      "cash": 15568.73596849467,
+      "cash": 5368.530006234385,
       "equity": [
         {
           "date": "2026-10-09",
@@ -12997,6 +13023,20 @@
           "source_commit": "e3cadbdcf7bdb0d4692a01f75a6d05160cf6b629",
           "ticker": "CL",
           "type": "buy"
+        },
+        {
+          "date": "2026-12-28",
+          "execution": "forward_observed_paper",
+          "fee": 10.19001594631397,
+          "idempotency_key": "IL-022:2026-12-24:2026-12-28:weekly_ml_forward_v1:ALLE",
+          "lock_sha256": "63e00cfb301a24352d3a739f35b7dff7be583085a5d48ef3682d7aa3d2a0d677",
+          "observed_at_utc": "2026-12-28T14:43:10.138576Z",
+          "price": 182.98645177459716,
+          "quote_at_utc": "2026-12-28T14:43:00Z",
+          "shares": 55.68727,
+          "source_commit": "e3cadbdcf7bdb0d4692a01f75a6d05160cf6b629",
+          "ticker": "ALLE",
+          "type": "buy"
         }
       ],
       "forward_executions": {
@@ -13199,9 +13239,18 @@
               ],
               "quotes_sha256": "0f1f869b2064138320d2d871dfc91cfbb30e8eff156d43a1179e8e98729bc908",
               "recorded_at_utc": "2026-12-28T14:37:26.327817Z"
+            },
+            {
+              "missing_tickers": [],
+              "observed_tickers": [
+                "ALLE"
+              ],
+              "quotes_sha256": "4850596b60894c668b9f24f5d144f6aa523261b5664132981cb49d3b3aff1989",
+              "recorded_at_utc": "2026-12-28T14:43:13.196826Z"
             }
           ],
           "fill_tickers": [
+            "ALLE",
             "AOS",
             "CHTR",
             "CL",
@@ -13212,15 +13261,11 @@
             "SHW",
             "UNH"
           ],
-          "fills_count": 9,
+          "fills_count": 10,
           "lock_sha256": "63e00cfb301a24352d3a739f35b7dff7be583085a5d48ef3682d7aa3d2a0d677",
           "mode": "forward_observed_paper",
-          "partial_sha256": "3086a8c4fea68083a9d0e4629d6cb18091045f815c131d1a93c6ce6d257cfacb",
-          "quotes_sha256": "0f1f869b2064138320d2d871dfc91cfbb30e8eff156d43a1179e8e98729bc908",
-          "recorded_at_utc": "2026-12-28T14:37:26.327817Z",
-          "retry_tickers": [
-            "ALLE"
-          ],
+          "quotes_sha256": "4850596b60894c668b9f24f5d144f6aa523261b5664132981cb49d3b3aff1989",
+          "recorded_at_utc": "2026-12-28T14:43:13.196826Z",
           "session": "2026-12-28",
           "signal_date": "2026-12-24",
           "source_commit": "e3cadbdcf7bdb0d4692a01f75a6d05160cf6b629"
@@ -13230,6 +13275,13 @@
       "nav": 107370.59028819733,
       "pending": [],
       "positions": {
+        "ALLE": {
+          "entry_date": "2026-12-28",
+          "entry_fee": 10.19001594631397,
+          "entry_price": 182.98645177459716,
+          "shares": 55.68727,
+          "signal_date": "2026-12-24"
+        },
         "AOS": {
           "entry_date": "2026-12-28",
           "entry_fee": 10.190016057824195,

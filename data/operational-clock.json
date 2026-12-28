@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-28T14:38:13.983226Z",
+  "checked_at_utc": "2026-12-28T14:43:13.196826Z",
   "debate": {
     "opening": {
       "actions": [
@@ -123,7 +123,7 @@
     },
     "GS-05": {
       "fills": 18,
-      "status": "settled_native_paper"
+      "status": "already_settled"
     },
     "GS-SPY": {
       "fills": 1,
@@ -138,36 +138,28 @@
   "previous_session": "2026-12-24",
   "quote_budget": {
     "genetic_quote_minutes": {
-      "ABT": "2026-12-28T14:38:00Z",
-      "AKAM": "2026-12-28T14:38:00Z",
-      "CBRE": null,
-      "DE": "2026-12-28T14:38:00Z",
-      "ITW": "2026-12-28T14:38:00Z",
-      "NTAP": "2026-12-28T14:38:00Z",
-      "PCG": "2026-12-28T14:38:00Z",
-      "SBAC": null,
-      "SHW": "2026-12-28T14:38:00Z",
+      "ABT": "2026-12-28T14:43:00Z",
+      "AKAM": "2026-12-28T14:43:00Z",
+      "CBRE": "2026-12-28T14:43:00Z",
+      "DE": "2026-12-28T14:43:00Z",
+      "ITW": "2026-12-28T14:43:00Z",
+      "NTAP": "2026-12-28T14:43:00Z",
+      "PCG": "2026-12-28T14:43:00Z",
+      "SBAC": "2026-12-28T14:43:00Z",
+      "SHW": "2026-12-28T14:43:00Z",
       "SOLV": null,
-      "TEL": null,
-      "WAB": "2026-12-28T14:37:00Z",
-      "WST": "2026-12-28T14:38:00Z"
+      "TEL": "2026-12-28T14:41:00Z",
+      "WAB": "2026-12-28T14:41:00Z",
+      "WST": "2026-12-28T14:43:00Z"
     },
     "hard_symbol_limit": 250,
     "missing_symbols": [
-      "ALLE",
-      "AMP",
-      "CBRE",
       "ERIE",
-      "ESS",
-      "EXPD",
-      "IT",
-      "SBAC",
-      "SOLV",
-      "TEL"
+      "SOLV"
     ],
-    "observed_symbols": 66,
+    "observed_symbols": 60,
     "omitted_algorithm_lanes": {},
-    "requested_symbols": 76
+    "requested_symbols": 62
   },
   "run_id": 52302978588,
   "schema": "midas.operational_clock.v1",
@@ -704,9 +696,17 @@
           "quantity": 105.488589,
           "side": "buy",
           "ticker": "CL"
+        },
+        {
+          "fee": 10.19001594631397,
+          "observed_at_utc": "2026-12-28T14:43:10.138576Z",
+          "price": 182.98645177459716,
+          "quantity": 55.68727,
+          "side": "buy",
+          "ticker": "ALLE"
         }
       ],
-      "fills_count": 9,
+      "fills_count": 10,
       "holdings_count": 0,
       "native_marker": {
         "attempts": [
@@ -727,9 +727,18 @@
             ],
             "quotes_sha256": "0f1f869b2064138320d2d871dfc91cfbb30e8eff156d43a1179e8e98729bc908",
             "recorded_at_utc": "2026-12-28T14:37:26.327817Z"
+          },
+          {
+            "missing_tickers": [],
+            "observed_tickers": [
+              "ALLE"
+            ],
+            "quotes_sha256": "4850596b60894c668b9f24f5d144f6aa523261b5664132981cb49d3b3aff1989",
+            "recorded_at_utc": "2026-12-28T14:43:13.196826Z"
           }
         ],
         "fill_tickers": [
+          "ALLE",
           "AOS",
           "CHTR",
           "CL",
@@ -740,41 +749,28 @@
           "SHW",
           "UNH"
         ],
-        "fills_count": 9,
+        "fills_count": 10,
         "lock_sha256": "63e00cfb301a24352d3a739f35b7dff7be583085a5d48ef3682d7aa3d2a0d677",
         "mode": "forward_observed_paper",
-        "partial_sha256": "3086a8c4fea68083a9d0e4629d6cb18091045f815c131d1a93c6ce6d257cfacb",
-        "quotes_sha256": "0f1f869b2064138320d2d871dfc91cfbb30e8eff156d43a1179e8e98729bc908",
-        "recorded_at_utc": "2026-12-28T14:37:26.327817Z",
-        "retry_tickers": [
-          "ALLE"
-        ],
+        "quotes_sha256": "4850596b60894c668b9f24f5d144f6aa523261b5664132981cb49d3b3aff1989",
+        "recorded_at_utc": "2026-12-28T14:43:13.196826Z",
         "session": "2026-12-28",
         "signal_date": "2026-12-24",
         "source_commit": "e3cadbdcf7bdb0d4692a01f75a6d05160cf6b629"
       },
-      "native_settlement": "already_settled",
-      "observed": 9,
-      "opening_quote_isolation": {
-        "checked_at_utc": "2026-12-28T14:37:26.327817Z",
-        "missing_held_quotes": [],
-        "scope": "paper_forward_open_only",
-        "sizing_reference": "frozen_order_budget",
-        "unfilled_tickers": [
-          "ALLE"
-        ]
-      },
+      "native_settlement": "settled_native_paper",
+      "observed": 10,
       "orders": [
         {
           "action": "buy",
           "limit_price": null,
-          "observed_at_utc": null,
-          "observed_price": null,
-          "quote_at_utc": null,
+          "observed_at_utc": "2026-12-28T14:43:10.138576Z",
+          "observed_price": 182.89500427246094,
+          "quote_at_utc": "2026-12-28T14:43:00Z",
           "scheduled_at_utc": "2026-12-28T14:30:00Z",
           "signal_session": "2026-12-24",
-          "source": null,
-          "status": "waiting_fresh_quote",
+          "source": "yfinance_1m",
+          "status": "price_observed",
           "target_session": "2026-12-28",
           "target_weight": null,
           "ticker": "ALLE"
@@ -909,7 +905,7 @@
       "planned": 10,
       "source_session": "2026-12-24",
       "status": "native_forward_settled",
-      "waiting": 1
+      "waiting": 0
     },
     "IL-023": {
       "exit_only_ready": false,
@@ -2013,9 +2009,17 @@
           "quantity": 42.840407,
           "side": "buy",
           "ticker": "CDW"
+        },
+        {
+          "fee": 8.016447611115986,
+          "observed_at_utc": "2026-12-28T14:43:10.376593Z",
+          "price": 174.12202116394042,
+          "quantity": 46.039252,
+          "side": "buy",
+          "ticker": "IT"
         }
       ],
-      "fills_count": 9,
+      "fills_count": 10,
       "holdings_count": 0,
       "native_marker": {
         "attempts": [
@@ -2036,6 +2040,14 @@
             ],
             "quotes_sha256": "253df04e8b127eb53e75074ee1671c329611d660f3180365ea34e35e01b1ac6f",
             "recorded_at_utc": "2026-12-28T14:37:26.327817Z"
+          },
+          {
+            "missing_tickers": [],
+            "observed_tickers": [
+              "IT"
+            ],
+            "quotes_sha256": "d045ac7f3529d5ef428a06a413c2bc043173ec3b9aeac15517ebc32f62ebb44c",
+            "recorded_at_utc": "2026-12-28T14:43:13.196826Z"
           }
         ],
         "fill_tickers": [
@@ -2046,33 +2058,21 @@
           "EXPE",
           "GRMN",
           "INTU",
+          "IT",
           "MPC",
           "ULTA"
         ],
-        "fills_count": 9,
+        "fills_count": 10,
         "lock_sha256": "63e00cfb301a24352d3a739f35b7dff7be583085a5d48ef3682d7aa3d2a0d677",
         "mode": "forward_observed_paper",
-        "partial_sha256": "dc962a84d7d954de8390b1211be9204234d3733e9c403c90504828d8c854882d",
-        "quotes_sha256": "253df04e8b127eb53e75074ee1671c329611d660f3180365ea34e35e01b1ac6f",
-        "recorded_at_utc": "2026-12-28T14:37:26.327817Z",
-        "retry_tickers": [
-          "IT"
-        ],
+        "quotes_sha256": "d045ac7f3529d5ef428a06a413c2bc043173ec3b9aeac15517ebc32f62ebb44c",
+        "recorded_at_utc": "2026-12-28T14:43:13.196826Z",
         "session": "2026-12-28",
         "signal_date": "2026-12-24",
         "source_commit": "e3cadbdcf7bdb0d4692a01f75a6d05160cf6b629"
       },
-      "native_settlement": "already_settled",
-      "observed": 9,
-      "opening_quote_isolation": {
-        "checked_at_utc": "2026-12-28T14:37:26.327817Z",
-        "missing_held_quotes": [],
-        "scope": "paper_forward_open_only",
-        "sizing_reference": "frozen_order_budget",
-        "unfilled_tickers": [
-          "IT"
-        ]
-      },
+      "native_settlement": "settled_native_paper",
+      "observed": 10,
       "orders": [
         {
           "action": "buy",
@@ -2175,13 +2175,13 @@
         {
           "action": "buy",
           "limit_price": null,
-          "observed_at_utc": null,
-          "observed_price": null,
-          "quote_at_utc": null,
+          "observed_at_utc": "2026-12-28T14:43:10.376593Z",
+          "observed_price": 174.03500366210938,
+          "quote_at_utc": "2026-12-28T14:43:00Z",
           "scheduled_at_utc": "2026-12-28T14:30:00Z",
           "signal_session": "2026-12-24",
-          "source": null,
-          "status": "waiting_fresh_quote",
+          "source": "yfinance_1m",
+          "status": "price_observed",
           "target_session": "2026-12-28",
           "target_weight": null,
           "ticker": "IT"
@@ -2218,7 +2218,7 @@
       "planned": 10,
       "source_session": "2026-12-24",
       "status": "native_forward_settled",
-      "waiting": 1
+      "waiting": 0
     },
     "IL-037": {
       "exit_only_ready": false,
@@ -2481,38 +2481,211 @@
   "watch_checks": [
     {
       "backoff_minutes": 0,
-      "checked_at_utc": "2026-12-28T14:38:13.983226Z",
-      "gap_seconds": 59.74679,
+      "checked_at_utc": "2026-12-28T14:39:38.142560Z",
+      "gap_seconds": 60.00005,
       "genetic_quote_minutes": {
-        "ABT": "2026-12-28T14:38:00Z",
-        "AKAM": "2026-12-28T14:38:00Z",
+        "ABT": "2026-12-28T14:39:00Z",
+        "AKAM": "2026-12-28T14:39:00Z",
         "CBRE": null,
-        "DE": "2026-12-28T14:38:00Z",
-        "ITW": "2026-12-28T14:38:00Z",
-        "NTAP": "2026-12-28T14:38:00Z",
-        "PCG": "2026-12-28T14:38:00Z",
+        "DE": "2026-12-28T14:39:00Z",
+        "ITW": "2026-12-28T14:39:00Z",
+        "NTAP": "2026-12-28T14:39:00Z",
+        "PCG": "2026-12-28T14:39:00Z",
         "SBAC": null,
-        "SHW": "2026-12-28T14:38:00Z",
+        "SHW": "2026-12-28T14:39:00Z",
         "SOLV": null,
-        "TEL": null,
+        "TEL": "2026-12-28T14:39:00Z",
         "WAB": "2026-12-28T14:37:00Z",
         "WST": "2026-12-28T14:38:00Z"
       },
+      "genetic_refresh": {
+        "checked_at_utc": "2026-12-28T14:39:38.142560Z",
+        "provider_status": null,
+        "received": [],
+        "requested": [
+          "CBRE",
+          "SBAC",
+          "SOLV"
+        ]
+      },
       "missing": [
         "ALLE",
-        "AMP",
         "CBRE",
         "ERIE",
         "ESS",
         "EXPD",
         "IT",
         "SBAC",
-        "SOLV",
-        "TEL"
+        "SOLV"
       ],
-      "observed": 66,
-      "requested": 76,
-      "started_at_utc": "2026-12-28T14:38:10.000115Z"
+      "observed": 54,
+      "primary_checked_at_utc": "2026-12-28T14:39:13.196439Z",
+      "requested": 62,
+      "started_at_utc": "2026-12-28T14:39:10.000165Z"
+    },
+    {
+      "backoff_minutes": 0,
+      "checked_at_utc": "2026-12-28T14:40:38.203686Z",
+      "gap_seconds": 59.999966,
+      "genetic_quote_minutes": {
+        "ABT": "2026-12-28T14:40:00Z",
+        "AKAM": "2026-12-28T14:40:00Z",
+        "CBRE": null,
+        "DE": "2026-12-28T14:39:00Z",
+        "ITW": "2026-12-28T14:40:00Z",
+        "NTAP": "2026-12-28T14:40:00Z",
+        "PCG": "2026-12-28T14:40:00Z",
+        "SBAC": null,
+        "SHW": "2026-12-28T14:40:00Z",
+        "SOLV": null,
+        "TEL": "2026-12-28T14:40:00Z",
+        "WAB": null,
+        "WST": "2026-12-28T14:40:00Z"
+      },
+      "genetic_refresh": {
+        "checked_at_utc": "2026-12-28T14:40:38.203686Z",
+        "provider_status": null,
+        "received": [],
+        "requested": [
+          "CBRE",
+          "DE",
+          "SBAC",
+          "SOLV"
+        ]
+      },
+      "missing": [
+        "ALLE",
+        "CBRE",
+        "ERIE",
+        "EXPD",
+        "IT",
+        "SBAC",
+        "SOLV",
+        "WAB"
+      ],
+      "observed": 54,
+      "primary_checked_at_utc": "2026-12-28T14:40:13.204264Z",
+      "requested": 62,
+      "started_at_utc": "2026-12-28T14:40:10.000131Z"
+    },
+    {
+      "backoff_minutes": 0,
+      "checked_at_utc": "2026-12-28T14:41:38.258736Z",
+      "gap_seconds": 59.999998,
+      "genetic_quote_minutes": {
+        "ABT": "2026-12-28T14:41:00Z",
+        "AKAM": "2026-12-28T14:41:00Z",
+        "CBRE": null,
+        "DE": "2026-12-28T14:39:00Z",
+        "ITW": "2026-12-28T14:40:00Z",
+        "NTAP": "2026-12-28T14:41:00Z",
+        "PCG": "2026-12-28T14:41:00Z",
+        "SBAC": null,
+        "SHW": "2026-12-28T14:41:00Z",
+        "SOLV": null,
+        "TEL": "2026-12-28T14:41:00Z",
+        "WAB": "2026-12-28T14:41:00Z",
+        "WST": "2026-12-28T14:40:00Z"
+      },
+      "genetic_refresh": {
+        "checked_at_utc": "2026-12-28T14:41:38.258736Z",
+        "provider_status": null,
+        "received": [],
+        "requested": [
+          "CBRE",
+          "DE",
+          "ITW",
+          "SBAC",
+          "SOLV"
+        ]
+      },
+      "missing": [
+        "ALLE",
+        "CBRE",
+        "CDW",
+        "ERIE",
+        "EXPD",
+        "IT",
+        "SBAC",
+        "SOLV"
+      ],
+      "observed": 54,
+      "primary_checked_at_utc": "2026-12-28T14:41:13.236295Z",
+      "requested": 62,
+      "started_at_utc": "2026-12-28T14:41:10.000129Z"
+    },
+    {
+      "backoff_minutes": 0,
+      "checked_at_utc": "2026-12-28T14:42:38.271311Z",
+      "gap_seconds": 60.00003,
+      "genetic_quote_minutes": {
+        "ABT": "2026-12-28T14:42:00Z",
+        "AKAM": "2026-12-28T14:42:00Z",
+        "CBRE": null,
+        "DE": "2026-12-28T14:42:00Z",
+        "ITW": "2026-12-28T14:42:00Z",
+        "NTAP": "2026-12-28T14:42:00Z",
+        "PCG": "2026-12-28T14:42:00Z",
+        "SBAC": "2026-12-28T14:41:00Z",
+        "SHW": "2026-12-28T14:41:00Z",
+        "SOLV": null,
+        "TEL": "2026-12-28T14:41:00Z",
+        "WAB": "2026-12-28T14:41:00Z",
+        "WST": "2026-12-28T14:40:00Z"
+      },
+      "genetic_refresh": {
+        "checked_at_utc": "2026-12-28T14:42:38.271311Z",
+        "provider_status": null,
+        "received": [],
+        "requested": [
+          "CBRE",
+          "SBAC",
+          "SHW",
+          "SOLV",
+          "TEL"
+        ]
+      },
+      "missing": [
+        "ALLE",
+        "CBRE",
+        "CDW",
+        "ERIE",
+        "EXPD",
+        "IT",
+        "SOLV",
+        "TKO"
+      ],
+      "observed": 54,
+      "primary_checked_at_utc": "2026-12-28T14:42:13.209597Z",
+      "requested": 62,
+      "started_at_utc": "2026-12-28T14:42:10.000159Z"
+    },
+    {
+      "backoff_minutes": 0,
+      "checked_at_utc": "2026-12-28T14:43:13.196826Z",
+      "gap_seconds": 59.999978,
+      "genetic_quote_minutes": {
+        "ABT": "2026-12-28T14:43:00Z",
+        "AKAM": "2026-12-28T14:43:00Z",
+        "CBRE": "2026-12-28T14:43:00Z",
+        "DE": "2026-12-28T14:43:00Z",
+        "ITW": "2026-12-28T14:43:00Z",
+        "NTAP": "2026-12-28T14:43:00Z",
+        "PCG": "2026-12-28T14:43:00Z",
+        "SBAC": "2026-12-28T14:43:00Z",
+        "SHW": "2026-12-28T14:43:00Z",
+        "SOLV": null,
+        "TEL": "2026-12-28T14:41:00Z",
+        "WAB": "2026-12-28T14:41:00Z",
+        "WST": "2026-12-28T14:43:00Z"
+      },
+      "missing": [
+        "ERIE",
+        "SOLV"
+      ],
+      "observed": 60,
+      "requested": 62,
+      "started_at_utc": "2026-12-28T14:43:10.000137Z"
     }
   ]
 }
