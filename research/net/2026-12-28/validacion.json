@@ -1,0 +1,172 @@
+{
+  "version": "NET · 2026-12-28 · 9.4.7",
+  "scope": "Publicación autorizada en MIDAS. Seguimiento condicionado con reservas. El caso extraordinario solo sirve como prueba de estrés. Acceso restringido al PDF y la hoja.",
+  "web": "2ba5c2a586e34e3ba59b7214593d55716e982e6ffb883d6830edf3194e1003f8",
+  "pdf": "ae902f2ad89f59377a289cd5afea926ac6220d818be18415f3167645133a8409",
+  "files": {
+    "index.html": "2ba5c2a586e34e3ba59b7214593d55716e982e6ffb883d6830edf3194e1003f8",
+    "entrega.json": "ae51a7d41c23468dd07855bb9d447d08087c2e6fab7fcd1b25fe2556909a456d",
+    "calculos.json": "746b2df8d8c4b4db05563f33ceafe3d09fd1eb06e8c127aa523cb9378e72232c"
+  },
+  "previous_record": "00c0ac6af0fce1c412abc4dc0e0953e5f8ec3af9501134f2f13dba654923f66f",
+  "reviews": [
+    {
+      "gate": "G01",
+      "sha256": "7b91bd25040372dcfc07d46c5d9b210f64838446f75b93de9f94a5bd63df45e1",
+      "status": "PASS_WITH_RESERVATIONS"
+    },
+    {
+      "gate": "G02",
+      "sha256": "806d66123414dae58506b42ddd2d6f573d402b50c425884887941a8dd404eda6",
+      "status": "PASS_WITH_RESERVATIONS"
+    },
+    {
+      "gate": "G03",
+      "sha256": "0004cec327fa04288b0c178f9342be6a3b5c19a5dcd4c2d14c3aaa143a45c432",
+      "status": "PASS_WITH_RESERVATIONS"
+    },
+    {
+      "gate": "G04",
+      "sha256": "c803a35e2aae70aefee197dfdfea08964da838192ffe96bb40cf707af8f7c4ae",
+      "status": "PASS_WITH_RESERVATIONS"
+    },
+    {
+      "gate": "G05",
+      "sha256": "1b14f1f421e7608152723c0322b2a973689bc06b666365183691a45c76f9ad2f",
+      "status": "PASS_WITH_RESERVATIONS"
+    }
+  ],
+  "editorial": {
+    "contract": "G05.04/2026-12-16.2",
+    "ticker": "NET",
+    "sankey_template": "HIMS-SANKEY-2026-12-16.3",
+    "sankey_inputs": "d96179a598b81dea90747e2b52dbbf274c4b4c02da58233e35f83e338a79f1fd",
+    "web": "2ba5c2a586e34e3ba59b7214593d55716e982e6ffb883d6830edf3194e1003f8",
+    "reader": {
+      "css": "4d9e816d9d3b7cf66b0576f6304f6c2362f6bb48a3b9c4b4b142a8a389797eba",
+      "mjs": "5acc306e6d914d63cb7e748ea2cfa1b2627f326be95a1c7c81c288add6b09191"
+    },
+    "positions": 389,
+    "chapters": 13,
+    "template": "bd606865115721e7e08f9dd7fe5ecaad85af427b836c31a94ab7588c8f1548e3",
+    "sector": "5c0edb27c8b8fd6c5a0dac3e73210fcf1ed08635ff536cf2130669a92cbe2e3d",
+    "pdf": "ae902f2ad89f59377a289cd5afea926ac6220d818be18415f3167645133a8409",
+    "pages": 110,
+    "anchors": {
+      "6.6": 43,
+      "9.1": 55,
+      "9.5": 78,
+      "9.10.1": 86,
+      "11.4": 98
+    },
+    "two_column_chapters": 13,
+    "page_marks": 4,
+    "verified_folios": 110,
+    "archive": {
+      "index": {
+        "contract": "G05.04/documentos/2026-12-21.1",
+        "references": 124,
+        "supplement": 0,
+        "documents": 124,
+        "groups": 5,
+        "digest": "1c54a013444e77b59844a1e1d59af5e32c0d47558d56ef5f6e1b32ffe2435994"
+      },
+      "print": {
+        "first_page": 108,
+        "last_page": 110,
+        "destinations": 124
+      }
+    },
+    "figure_pages": {
+      "chart:business_sankey": 5,
+      "chart:business_sankey_detail": 6,
+      "chart:revenue_mix": 8,
+      "chart:business_canvas": 9,
+      "chart:pestel": 12,
+      "chart:porter": 15,
+      "chart:competitive_position": 17,
+      "chart:moat_map": 20,
+      "chart:vrio": 21,
+      "chart:income_sankey": 23,
+      "chart:income_sankey_annual": 24,
+      "chart:income_sankey_nature": 26,
+      "chart:income_sankey_nonop": 27,
+      "chart:revenue_growth": 28,
+      "chart:margin_history": 29,
+      "chart:margin_bridge": 30,
+      "chart:profit_margins": 31,
+      "chart:cash_conversion": 32,
+      "chart:leverage": 34,
+      "chart:roic_reinvestment": 35,
+      "chart:dilution": 37,
+      "chart:per_share": 37,
+      "chart:guidance_actual": 44,
+      "chart:capital_allocation": 47,
+      "chart:swot": 49,
+      "chart:came": 50,
+      "chart:operating_kpis": 54,
+      "chart:direction_path": 58,
+      "chart:scenario_fundamentals": 62,
+      "chart:scenario_margin": 63,
+      "chart:scenario_fcff": 63,
+      "chart:sales_price_indexed": 66,
+      "chart:operating_scale": 66,
+      "chart:sales_multiple_overlay": 67,
+      "chart:operating_market": 68,
+      "chart:sales_cash_ltm": 68,
+      "chart:operating_conversion": 69,
+      "chart:cash_multiple_ltm": 69,
+      "chart:cash_price_divergence": 70,
+      "chart:historical_multiples": 72,
+      "chart:scenario_targets": 83,
+      "chart:scenario_total_return": 84,
+      "chart:scenario_paths": 84,
+      "chart:entry_price": 85,
+      "chart:reinvestment_sensitivity": 89,
+      "chart:valuation_sensitivity": 90,
+      "chart:relative_total_return": 92,
+      "chart:rolling_alpha_beta": 92
+    },
+    "pdf_inventory": "4f5498eeee293f32f3f692b7d7b6429576d81f207e99d871058fcfeabde94cd8",
+    "independent_review": "1b14f1f421e7608152723c0322b2a973689bc06b666365183691a45c76f9ad2f",
+    "receipt": "0474823f2ddcee86312556897eb70b61b3d678779dd75c24d07b176f0aa78686",
+    "record": "597e3ea19c1fdfd890910676f26fdd0cfb3f5661f44bf5adcf90c4983d88772d"
+  },
+  "extraction": {
+    "web": "2ba5c2a586e34e3ba59b7214593d55716e982e6ffb883d6830edf3194e1003f8",
+    "pdf": "ae902f2ad89f59377a289cd5afea926ac6220d818be18415f3167645133a8409",
+    "pages": 110,
+    "pdf_inventory": "4f5498eeee293f32f3f692b7d7b6429576d81f207e99d871058fcfeabde94cd8",
+    "sha256": "0474823f2ddcee86312556897eb70b61b3d678779dd75c24d07b176f0aa78686"
+  },
+  "archive_review": {
+    "status": "PASS",
+    "review": "1b14f1f421e7608152723c0322b2a973689bc06b666365183691a45c76f9ad2f",
+    "index": "1c54a013444e77b59844a1e1d59af5e32c0d47558d56ef5f6e1b32ffe2435994",
+    "web": "2ba5c2a586e34e3ba59b7214593d55716e982e6ffb883d6830edf3194e1003f8",
+    "pdf": "ae902f2ad89f59377a289cd5afea926ac6220d818be18415f3167645133a8409",
+    "evidence": {
+      "hims": "c99e92ed684859fc020956b1cdf6a2c9bd698ee863113125ce78d0b35f1c29fc",
+      "desktop": "278fe24e4c2d2ae1ba396a5f2725c30d19ea343e69017ef017d56baf9065abc1",
+      "mobile": "1c267fb715bdfb3f4db143a54d2d75c7108b1159d7b46b5fc645c37d1510d70d",
+      "search": "a66ee359515aec6c1f014710d5f82ee177c6e45195614748d51967963c1c80eb",
+      "index": "835ce7b328790c18aff592b1ca379804629e36b14e9af0f668724bd6226c61c8",
+      "print": "fcf0bdcd0fa345021dcdc4866d6c458640da9548e82a617f45553660e7bfd96e",
+      "permissions": "d66600f60734040981eab7246d989fe19e623efb76f666217fdc85d9ab7c4be8"
+    }
+  },
+  "sector_review": {
+    "status": "PASS",
+    "sector": "5c0edb27c8b8fd6c5a0dac3e73210fcf1ed08635ff536cf2130669a92cbe2e3d",
+    "G02": "806d66123414dae58506b42ddd2d6f573d402b50c425884887941a8dd404eda6",
+    "G03": "0004cec327fa04288b0c178f9342be6a3b5c19a5dcd4c2d14c3aaa143a45c432",
+    "G04": "c803a35e2aae70aefee197dfdfea08964da838192ffe96bb40cf707af8f7c4ae",
+    "G05": "1b14f1f421e7608152723c0322b2a973689bc06b666365183691a45c76f9ad2f",
+    "challenge": "Se contrasta la trayectoria de la red con el crecimiento del mercado y se modifica la selección de pares y el múltiplo de salida por separado. Se prueba el calendario de aceptación de los servidores y la disponibilidad de caja antes de amortizar la deuda.",
+    "evidence": "Serie de siete pares en cuatro cortes, cuadro por negocio y escenario, supuestos de operación y flujos. Para el caso central, el contraste por flujos al cierre de 2031 da 94,88 USD frente a 355,27 USD por comparables.",
+    "limits": "La cuota de mercado carece de un denominador homogéneo. El margen sectorial es un supuesto y la renovación de CPU se excluye. Sin probabilidades validadas. Escenario extraordinario solo para estrés."
+  },
+  "growth_sha256": "b5b52f6e82697369348bb03a9f0916ea6a2d27cb7c5426cded54532228c5d8bc",
+  "private_review": "12dc32fe0547efa7f56132344e8fc22b65c5ad7b4ba49c7f81764e5d825f20d1",
+  "privacy_review": "b9c2ee45a1ef5920796c9eca5dfaa768d586eaa3d7d3a72f99fb21e62221e288"
+}

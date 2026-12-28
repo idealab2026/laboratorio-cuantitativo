@@ -1,0 +1,7314 @@
+{
+ "growth": {
+  "version": "9.4.7",
+  "ticker": "NET",
+  "cutoff": "2026-12-24",
+  "researchDate": "2026-12-28",
+  "status": "conditional",
+  "baseYear": 2026,
+  "horizon": 2031,
+  "decision": "NET R1. Corte del 28/12/2026. La ficha histórica y los trabajos de octubre son conocidos. Se excluyen del programa el precio objetivo anterior, su ponderación, el múltiplo y su excepción. Ni el umbral de retorno ni el precio observado gobiernan la operación. Plan sectorial f911f111626b283ef07b634fc81beafef974386a35d95aaea02a08ca01eecc3b. 28 observaciones de siete pares en diciembre de 2023 a 2026. La estructura de 2023–25 recoge ofertas tanto de red como de seguridad y software de alto crecimiento. Su mediana da un centro de ciclo menos expuesto a la revalorización actual de tres grandes compañías que la foto de diciembre. La seguridad y los desarrolladores pueden mantener esa prima, contrastar ambos regímenes. El cuarto de recorte en estrés reproduce una bajada de margen orientativa de 20 a 15 puntos a conversión constante, no un percentil. La CPU se contrasta con dos redes porque no existe una cotizada que replique este contrato. No prolongar sus flujos.\n\nGuía 2026 al punto medio de diciembre, sin sumar la sorpresa histórica. De 15 anticipos a un trimestre, 14 quedaron por debajo de las ventas efectivas y 15 por debajo del resultado ajustado. Primer trimestre de 2023, 290,175 frente a 290,5, dentro de banda. La revisión anual de 2023 a la baja descarta fiabilidad absoluta. No hay guía cerrada para 2027. Usar el crecimiento de ventas más margen ajustado como comprobación orientativa, y contrastar el margen de FCF de 30–35% y el 30% operativo ajustado a largo plazo sin inventar fecha garantizada.\nNegocio de red. Una base instalada que lleva más productos por cuenta financia parte del despliegue. El canal pasa de 149,859 a 247,442 millones en un año, aporta 97,583 de los 220,486 de incremento trimestral. Los clientes grandes pasan de 4.009 a 5.006 y del 73 al 75 por ciento de ventas. La expansión por dólar llega a 122, +3 puntos interanuales, RPO 2.876,8 y 65% a un año. DBNR más captación es una aproximación, pues la métrica excluye altas desde el plan gratuito y servicios. El diferencial actual es 17,2 puntos de ventas, no una cohorte comunicada. La inversión post reestructuración puede sostener actividad o dañar ventas y soporte.\nEn ops.json cada fila es bajista, central, alcista o extraordinaria. Incluye DBNR de sustitución, altas equivalentes en puntos, margen operativo ajustado, SBC y capex total de la plataforma, luego fracción entregada, carga media del primer año sobre el total, coste de operar CPU antes de depreciación y dilución anual. El escenario central 2027 mantiene 121 y 15 próximos a lo observado. En 2028–31 acotamos la retención por dólar entre los niveles de 2025 y el último máximo por competencia de AWS, Zscaler, Akamai y paquetes de seguridad. Las altas pasan del 15 al 10 por ciento pero su valor absoluto sube. Se necesita capacidad comercial para captar bastante más que hoy. Se supera al mercado amplio solo vía captación, expansión y mezcla. La hipótesis de menores tasas se rechaza si el consumo por cuenta y la aportación nueva no ceden. El caso alto mantiene retención en torno a máximos y consumo adicional. El extremo requiere superar ambos récords, con Everywhere en infraestructura de terceros. En el bajo prima la concentración de proveedores y falla media capacidad. No se asignan probabilidades. Comparar incremento y tasa constantes, más y menos dos puntos y una transición más larga.\nEl margen central de la plataforma avanza del 21 al 30 ajustado de 2027 a 2031. A partir de 73% bruto ajustado en la salida hacen falta 23 de ventas, 16 de desarrollo y 4 generales, dentro de las metas, con presión de ventas como principal freno. SBC baja del 17 al 10% por escala y se resta otro punto de ajustes. La compra VoidZero no tiene desglose material. Los compromisos de octubre se entienden en costes ordinarios, probar si son incrementales. El equipo de dirección ejecuta en ventas y ajuste, con reservas en coste accionario, retorno y voto. Prince impulsa adopción, Zatlyn el servicio y Seifert disciplina de caja. Smith asume ventas sin historial suficiente en NET. Ninguna prima por reputación.\nCPU separada. 45% durante medio año y 55% durante un cuarto en promedio dan 36,25% en 2027. Sin renovación. Se utiliza depreciación en siete años. La bolsa de servicios está dentro de expansión. Con coste propio antes de depreciación de 26 puntos queda 44,9% operativo antes de impuestos. Hipótesis condicionada a la declaración de rentabilidad incremental, no cifra del contrato. Comparar 47 y 20. Riesgos de mora, descuento, despliegue y capacidad varada. Descontar solo derechos pendientes a 2031. La red se valora a múltiplo sectorial por margen EBIT de salida dividido por margen normalizado del régimen, preservando el precio por unidad de beneficio. Ninguna prima por crecimiento ya presupuestado. La parte de CPU sustituye ese múltiplo por el flujo remanente finito. DCF de red separado, sin sumar la prima propia al crecimiento. Mantener el principal en caja hasta saldarlo y aplicar caps de cobertura, sin doblar derechos históricos.\n",
+  "decision_sha256": "1a6b25a26bbd3f8d57f5cab29ac35d0e35134984f8acb5266ecde4b4411a8a43",
+  "series": [
+   {
+    "driver": "red",
+    "unit": "M USD",
+    "rows": [
+     {
+      "year": 2025,
+      "level": 2167.937,
+      "delta": null,
+      "rate": null,
+      "change": null
+     },
+     {
+      "year": 2026,
+      "level": 2993.5,
+      "delta": 825.5630000000001,
+      "rate": 0.38080580754883564,
+      "change": null
+     },
+     {
+      "year": 2027,
+      "level": 4071.1600000000003,
+      "delta": 1077.6600000000003,
+      "rate": 0.3600000000000001,
+      "change": -0.020805807548835542
+     },
+     {
+      "year": 2028,
+      "level": 5414.6428000000005,
+      "delta": 1343.4828000000002,
+      "rate": 0.33000000000000007,
+      "change": -0.030000000000000027
+     },
+     {
+      "year": 2029,
+      "level": 7039.035640000001,
+      "delta": 1624.3928400000004,
+      "rate": 0.30000000000000004,
+      "change": -0.030000000000000027
+     },
+     {
+      "year": 2030,
+      "level": 8939.575262800001,
+      "delta": 1900.5396228,
+      "rate": 0.27,
+      "change": -0.030000000000000027
+     },
+     {
+      "year": 2031,
+      "level": 11174.469078500002,
+      "delta": 2234.893815700001,
+      "rate": 0.25,
+      "change": -0.020000000000000018
+     }
+    ],
+    "source": "N202512 N202609 E6 P3 · decision.txt",
+    "available": "2026-12-14",
+    "mechanism": "La retención cambia el gasto de clientes anteriores.",
+    "counter": "Gasto de red sin venta adicional o escalabilidad mayor vía uso de terceros.",
+    "duration": "Cinco años explícitos y siete de transición para la red. CPU se extingue en 2034.",
+    "trigger": "Desviación de dos puntos del margen o de la expansión, o entrega tardía.",
+    "review": "Cada resultado desde el cuarto trimestre de 2026"
+   },
+   {
+    "driver": "cpu",
+    "unit": "M USD",
+    "rows": [
+     {
+      "year": 2025,
+      "level": 0,
+      "delta": null,
+      "rate": null,
+      "change": null
+     },
+     {
+      "year": 2026,
+      "level": 0,
+      "delta": 0,
+      "rate": null,
+      "change": null
+     },
+     {
+      "year": 2027,
+      "level": 409.1071428571429,
+      "delta": 409.1071428571429,
+      "rate": null,
+      "change": null
+     },
+     {
+      "year": 2028,
+      "level": 1128.5714285714287,
+      "delta": 719.4642857142858,
+      "rate": 1.7586206896551726,
+      "change": null
+     },
+     {
+      "year": 2029,
+      "level": 1128.5714285714287,
+      "delta": 0.0,
+      "rate": 0.0,
+      "change": -1.7586206896551726
+     },
+     {
+      "year": 2030,
+      "level": 1128.5714285714287,
+      "delta": 0.0,
+      "rate": 0.0,
+      "change": 0.0
+     },
+     {
+      "year": 2031,
+      "level": 1128.5714285714287,
+      "delta": 0.0,
+      "rate": 0.0,
+      "change": 0.0
+     }
+    ],
+    "source": "N202512 N202609 E6 P3 · decision.txt",
+    "available": "2026-12-14",
+    "mechanism": "Se reconoce capacidad tras aceptación. Se tensiona el coste de servicio.",
+    "counter": "Gasto de red sin venta adicional o escalabilidad mayor vía uso de terceros.",
+    "duration": "Cinco años explícitos y siete de transición para la red. CPU se extingue en 2034.",
+    "trigger": "Desviación de dos puntos del margen o de la expansión, o entrega tardía.",
+    "review": "Cada resultado desde el cuarto trimestre de 2026"
+   },
+   {
+    "driver": "sales",
+    "unit": "M USD",
+    "rows": [
+     {
+      "year": 2025,
+      "level": 2167.937,
+      "delta": null,
+      "rate": null,
+      "change": null
+     },
+     {
+      "year": 2026,
+      "level": 2993.5,
+      "delta": 825.5630000000001,
+      "rate": 0.38080580754883564,
+      "change": null
+     },
+     {
+      "year": 2027,
+      "level": 4480.267142857143,
+      "delta": 1486.767142857143,
+      "rate": 0.49666515545586876,
+      "change": 0.11585934790703312
+     },
+     {
+      "year": 2028,
+      "level": 6543.214228571429,
+      "delta": 2062.947085714286,
+      "rate": 0.4604518034160592,
+      "change": -0.036213352039809577
+     },
+     {
+      "year": 2029,
+      "level": 8167.607068571429,
+      "delta": 1624.3928400000004,
+      "rate": 0.24825609910599722,
+      "change": -0.21219570431006196
+     },
+     {
+      "year": 2030,
+      "level": 10068.14669137143,
+      "delta": 1900.5396228000009,
+      "rate": 0.23269234267074235,
+      "change": -0.015563756435254872
+     },
+     {
+      "year": 2031,
+      "level": 12303.040507071431,
+      "delta": 2234.893815700001,
+      "rate": 0.2219766839129731,
+      "change": -0.010715658757769253
+     }
+    ],
+    "source": "N202512 N202609 E6 P3 · decision.txt",
+    "available": "2026-12-14",
+    "mechanism": "La adquisición y la capacidad se agregan sin duplicar la bolsa de consumo.",
+    "counter": "Gasto de red sin venta adicional o escalabilidad mayor vía uso de terceros.",
+    "duration": "Cinco años explícitos y siete de transición para la red. CPU se extingue en 2034.",
+    "trigger": "Desviación de dos puntos del margen o de la expansión, o entrega tardía.",
+    "review": "Cada resultado desde el cuarto trimestre de 2026"
+   },
+   {
+    "driver": "margin",
+    "unit": "fracción",
+    "rows": [
+     {
+      "year": 2025,
+      "level": -0.09557703936968649,
+      "delta": null,
+      "rate": null,
+      "change": null
+     },
+     {
+      "year": 2026,
+      "level": -0.1113057992316686,
+      "delta": -0.015728759861982106,
+      "rate": null,
+      "change": null
+     },
+     {
+      "year": 2027,
+      "level": 0.06824748014069314,
+      "delta": 0.17955327937236173,
+      "rate": null,
+      "change": null
+     },
+     {
+      "year": 2028,
+      "level": 0.1436209819430903,
+      "delta": 0.07537350180239717,
+      "rate": 1.1044144288846072,
+      "change": null
+     },
+     {
+      "year": 2029,
+      "level": 0.16544083157121964,
+      "delta": 0.02181984962812933,
+      "rate": 0.15192661498983084,
+      "change": -0.9524878138947763
+     },
+     {
+      "year": 2030,
+      "level": 0.19237934547371938,
+      "delta": 0.02693851390249974,
+      "rate": 0.16282869015260681,
+      "change": 0.01090207516277597
+     },
+     {
+      "year": 2031,
+      "level": 0.21374558199454366,
+      "delta": 0.021366236520824283,
+      "rate": 0.11106304820931556,
+      "change": -0.05176564194329125
+     }
+    ],
+    "source": "N202512 N202609 E6 P3 · decision.txt",
+    "available": "2026-12-14",
+    "mechanism": "El apalancamiento comercial debe sobrevivir a la competencia.",
+    "counter": "Gasto de red sin venta adicional o escalabilidad mayor vía uso de terceros.",
+    "duration": "Cinco años explícitos y siete de transición para la red. CPU se extingue en 2034.",
+    "trigger": "Desviación de dos puntos del margen o de la expansión, o entrega tardía.",
+    "review": "Cada resultado desde el cuarto trimestre de 2026"
+   },
+   {
+    "driver": "shares",
+    "unit": "millones",
+    "rows": [
+     {
+      "year": 2025,
+      "level": 351.887,
+      "delta": null,
+      "rate": null,
+      "change": null
+     },
+     {
+      "year": 2026,
+      "level": 360.03119999999996,
+      "delta": 8.144199999999955,
+      "rate": 0.02314436168429057,
+      "change": null
+     },
+     {
+      "year": 2027,
+      "level": 367.23182399999996,
+      "delta": 7.200624000000005,
+      "rate": 0.020000000000000018,
+      "change": -0.003144361684290553
+     },
+     {
+      "year": 2028,
+      "level": 374.57646048,
+      "delta": 7.34463648000002,
+      "rate": 0.020000000000000018,
+      "change": 0.0
+     },
+     {
+      "year": 2029,
+      "level": 382.0679896896,
+      "delta": 7.491529209600003,
+      "rate": 0.020000000000000018,
+      "change": 0.0
+     },
+     {
+      "year": 2030,
+      "level": 389.709349483392,
+      "delta": 7.641359793791992,
+      "rate": 0.020000000000000018,
+      "change": 0.0
+     },
+     {
+      "year": 2031,
+      "level": 397.5035364730598,
+      "delta": 7.794186989667821,
+      "rate": 0.020000000000000018,
+      "change": 0.0
+     }
+    ],
+    "source": "N202512 N202609 E6 P3 · decision.txt",
+    "available": "2026-12-14",
+    "mechanism": "Emisión ordinaria por personal, adicional a la cobertura de deuda.",
+    "counter": "Gasto de red sin venta adicional o escalabilidad mayor vía uso de terceros.",
+    "duration": "Cinco años explícitos y siete de transición para la red. CPU se extingue en 2034.",
+    "trigger": "Desviación de dos puntos del margen o de la expansión, o entrega tardía.",
+    "review": "Cada resultado desde el cuarto trimestre de 2026"
+   },
+   {
+    "driver": "fcff",
+    "unit": "M USD",
+    "rows": [
+     {
+      "year": 2025,
+      "level": -222.00700000000012,
+      "delta": null,
+      "rate": null,
+      "change": null
+     },
+     {
+      "year": 2026,
+      "level": -1407.5323,
+      "delta": -1185.5253,
+      "rate": null,
+      "change": null
+     },
+     {
+      "year": 2027,
+      "level": -1087.7649780704503,
+      "delta": 319.7673219295498,
+      "rate": null,
+      "change": null
+     },
+     {
+      "year": 2028,
+      "level": 692.3330927304893,
+      "delta": 1780.0980708009397,
+      "rate": null,
+      "change": null
+     },
+     {
+      "year": 2029,
+      "level": 1082.0622533074286,
+      "delta": 389.7291605769393,
+      "rate": 0.5629214675264016,
+      "change": null
+     },
+     {
+      "year": 2030,
+      "level": 1538.425675348389,
+      "delta": 456.36342204096036,
+      "rate": 0.4217533886299436,
+      "change": -0.141168078896458
+     },
+     {
+      "year": 2031,
+      "level": 2107.6179350289785,
+      "delta": 569.1922596805896,
+      "rate": 0.36998359348864307,
+      "change": -0.051769795141300534
+     }
+    ],
+    "source": "N202512 N202609 E6 P3 · decision.txt",
+    "available": "2026-12-14",
+    "mechanism": "El desembolso de equipo precede al cobro.",
+    "counter": "Gasto de red sin venta adicional o escalabilidad mayor vía uso de terceros.",
+    "duration": "Cinco años explícitos y siete de transición para la red. CPU se extingue en 2034.",
+    "trigger": "Desviación de dos puntos del margen o de la expansión, o entrega tardía.",
+    "review": "Cada resultado desde el cuarto trimestre de 2026"
+   }
+  ],
+  "tests": {
+   "constant_delta": {
+    "arguments": {
+     "delta": 825.5630000000001
+    },
+    "price": 230.68588515794906,
+    "dcf": 57.13278886593239,
+    "minimum": 3375.294811685372,
+    "effect": -124.58649801012271
+   },
+   "constant_rate": {
+    "arguments": {
+     "rate": 0.38080580754883564
+    },
+    "price": 472.81681657731747,
+    "dcf": 143.66111997197686,
+    "minimum": 3413.4784137498145,
+    "effect": 117.5444334092457
+   },
+   "duration": {
+    "arguments": {
+     "dur": 1
+    },
+    "price": 385.4272189581098,
+    "dcf": 104.52013007684005,
+    "minimum": 3406.132577210372,
+    "effect": 30.15483579003802
+   },
+   "margin": {
+    "arguments": {
+     "dm": -0.02
+    },
+    "price": 319.1335436546134,
+    "dcf": 86.15060150367856,
+    "minimum": 3359.1106792103715,
+    "effect": -36.13883951345838
+   },
+   "Ritmo oficial de noviembre": {
+    "arguments": {
+     "guide": 2963.5,
+     "profit": 462.5
+    },
+    "price": 351.7222991861846,
+    "dcf": 93.9391802280181,
+    "minimum": 3375.0417172103716,
+    "effect": -3.5500839818871555
+   },
+   "Sin revisión de beneficio": {
+    "arguments": {
+     "profit": 462.5
+    },
+    "price": 355.19691214140823,
+    "dcf": 94.8042120903634,
+    "minimum": 3376.132577210372,
+    "effect": -0.07547102666353567
+   },
+   "Sin revisión de ventas": {
+    "arguments": {
+     "guide": 2963.5
+    },
+    "price": 351.79777021284815,
+    "dcf": 94.01465125468161,
+    "minimum": 3405.0417172103716,
+    "effect": -3.47461295522362
+   },
+   "Sin contrato CPU": {
+    "arguments": {
+     "spend": 0,
+     "accept": 0,
+     "start": 0
+    },
+    "price": 349.2914181001726,
+    "dcf": 88.89871804912772,
+    "minimum": 5227.3839,
+    "effect": -5.980965067899149
+   },
+   "Inicio en enero de 2028": {
+    "arguments": {
+     "start": 0
+    },
+    "price": 355.1027537410728,
+    "dcf": 94.71005369002786,
+    "minimum": 3335.583547,
+    "effect": -0.16962942699899486
+   },
+   "Mitad cancelada": {
+    "arguments": {
+     "accept": 0.5,
+     "start": 0.1125
+    },
+    "price": 349.73690373384443,
+    "dcf": 89.34420368279956,
+    "minimum": 3325.752895214286,
+    "effect": -5.535479434227341
+   },
+   "Impago del 50 %": {
+    "arguments": {
+     "loss": 0.5
+    },
+    "price": 345.96146464498844,
+    "dcf": 85.56876459394354,
+    "minimum": 3323.2531129246577,
+    "effect": -9.31091852308333
+   },
+   "Sin aceptación tras inversión": {
+    "arguments": {
+     "accept": 0,
+     "start": 0
+    },
+    "price": 344.265766496065,
+    "dcf": 83.87306644502009,
+    "minimum": 3335.583547,
+    "effect": -11.006616672006771
+   },
+   "Coste anual adicional": {
+    "arguments": {
+     "other": 92.22
+    },
+    "price": 354.3791911146118,
+    "dcf": 93.98649106356687,
+    "minimum": 3352.8755272103713,
+    "effect": -0.893192053459984
+   },
+   "Inversión +20 %": {
+    "arguments": {
+     "spend": 2760
+    },
+    "price": 354.3645519439761,
+    "dcf": 93.9718518929312,
+    "minimum": 2950.2417736389434,
+    "effect": -0.9078312240956734
+   },
+   "Inversión −20 %": {
+    "arguments": {
+     "spend": 1840
+    },
+    "price": 356.1802143921675,
+    "dcf": 95.7875143411226,
+    "minimum": 3819.6598372857143,
+    "effect": 0.9078312240957302
+   },
+   "DBNR −2 pp": {
+    "arguments": {
+     "ret": -0.02
+    },
+    "price": 329.6727991044055,
+    "dcf": 86.70507227540664,
+    "minimum": 3398.808979460372,
+    "effect": -25.59958406366627
+   },
+   "DBNR +2 pp": {
+    "arguments": {
+     "ret": 0.02
+    },
+    "price": 382.4824237165534,
+    "dcf": 103.82771547072086,
+    "minimum": 3413.2817000714285,
+    "effect": 27.21004054848163
+   },
+   "Costes −2 pp": {
+    "arguments": {
+     "dm": 0.02
+    },
+    "price": 391.41122268153015,
+    "dcf": 103.60876473037528,
+    "minimum": 3439.7472335714283,
+    "effect": 36.13883951345838
+   },
+   "SBC +2 pp": {
+    "arguments": {
+     "stock": 0.02
+    },
+    "price": 320.97699305415273,
+    "dcf": 87.99405090321783,
+    "minimum": 3417.7629695714286,
+    "effect": -34.29539011391904
+   },
+   "Sin cobertura": {
+    "arguments": {
+     "hedge": 0
+    },
+    "price": 353.1299859306946,
+    "dcf": 94.8796831170269,
+    "minimum": 3406.132577210372,
+    "effect": -2.1423972373771676
+   },
+   "Conversión a 1.000": {
+    "arguments": {
+     "forced": 1000
+    },
+    "price": 350.84522178441716,
+    "dcf": 93.69735741683203,
+    "minimum": 3406.132577210372,
+    "effect": -4.427161383654607
+   },
+   "No hay caja suficiente": {
+    "arguments": {
+     "initial": 500
+    },
+    "price": null,
+    "dcf": null,
+    "minimum": -1222.560422789628,
+    "effect": null
+   },
+   "Retirada forzada de continuidad": {
+    "arguments": {
+     "withdraw": true
+    },
+    "price": null,
+    "dcf": null,
+    "minimum": 3406.132577210372,
+    "effect": null
+   },
+   "Deuda y derechos en tensión": {
+    "arguments": {
+     "initial": 3000,
+     "cap": 0.07,
+     "loss": 0.75
+    },
+    "price": null,
+    "dcf": null,
+    "minimum": -753.9448372230111,
+    "effect": null
+   },
+   "Control de FCF dentro del objetivo": {
+    "arguments": {
+     "dm": 0.02,
+     "cap": -0.03
+    },
+    "price": 394.17639678083907,
+    "dcf": 106.37393882968419,
+    "minimum": 3500.814633571428,
+    "effect": 38.9040136127673
+   },
+   "Incumplimiento comercial": {
+    "arguments": {
+     "ret": -0.05,
+     "new": -0.03,
+     "dm": -0.05
+    },
+    "price": 195.7637299061784,
+    "dcf": 51.64828141089781,
+    "minimum": 3266.1984262103715,
+    "effect": -159.50865326189336
+   },
+   "Reinversión prolongada": {
+    "arguments": {
+     "stage": 10
+    },
+    "price": 355.27238316807177,
+    "dcf": 107.78389494578113,
+    "minimum": 3406.132577210372,
+    "effect": 0.0
+   },
+   "pairs": [
+    {
+     "driver": "red",
+     "input": "ret",
+     "lower": {
+      "shock": -0.02,
+      "effect": -25.59958406366627
+     },
+     "upper": {
+      "shock": 0.02,
+      "effect": 27.21004054848163
+     }
+    },
+    {
+     "driver": "cpu",
+     "input": "cost",
+     "lower": {
+      "shock": -0.03,
+      "effect": 0.4301644357665282
+     },
+     "upper": {
+      "shock": 0.03,
+      "effect": -0.4301644357664145
+     }
+    },
+    {
+     "driver": "sales",
+     "input": "new",
+     "lower": {
+      "shock": -0.02,
+      "effect": -25.59958406366627
+     },
+     "upper": {
+      "shock": 0.02,
+      "effect": 27.21004054848163
+     }
+    },
+    {
+     "driver": "margin",
+     "input": "dm",
+     "lower": {
+      "shock": -0.02,
+      "effect": -36.13883951345838
+     },
+     "upper": {
+      "shock": 0.02,
+      "effect": 36.13883951345838
+     }
+    },
+    {
+     "driver": "shares",
+     "input": "dil",
+     "lower": {
+      "shock": -0.005,
+      "effect": 8.837189376071535
+     },
+     "upper": {
+      "shock": 0.005,
+      "effect": -8.581053112380857
+     }
+    },
+    {
+     "driver": "fcff",
+     "input": "cap",
+     "lower": {
+      "shock": -0.02,
+      "effect": 1.8434493995392813
+     },
+     "upper": {
+      "shock": 0.02,
+      "effect": -1.8434493995392245
+     }
+    }
+   ]
+  }
+ },
+ "sector": {
+  "plan": {
+   "ticker": "NET",
+   "version": "G02.02/2026-12-26.2",
+   "asOf": "2026-12-28",
+   "baseYear": 2026,
+   "horizon": 2031,
+   "businesses": {
+    "red": {
+     "mode": "bounds",
+     "benchmark": "red",
+     "driver": "red",
+     "refs": [
+      "N202512",
+      "N202609",
+      "P3",
+      "E6",
+      "SY",
+      "GT"
+     ],
+     "market": "Plataforma y seguridad, incluyendo consumo de servicios del acuerdo.",
+     "phase": "Expansión comercial",
+     "change": "La informática privada puede reducir inversión por uso.",
+     "competition": "CloudFront, Fastly, Akamai, Zscaler, Prisma.",
+     "exclusions": "Sin duplicar los servicios ni el gasto en servidores de terceros.",
+     "capture": "Aumentar consumo y altas netas por cuentas.",
+     "capacity": "Ventas empresariales y cómputo distribuido",
+     "basis": "Expansión por cohortes más nuevos clientes",
+     "counter": "Sustitución vía paquete",
+     "trigger": "DBNR inferior al 115 % o inversión superior al plan",
+     "review": "4T26 y cada trimestre de 2027",
+     "exit": "Probar duración por separado. Sin adjudicar contratos nuevos.",
+     "gap": "El mercado publicado solapa categorías y no equivale a contratos accesibles.",
+     "boundMethod": "DBNR más altas equivalentes entre estrés y expansión extrema",
+     "down": "Churn y presión de tarifas",
+     "up": "Más venta cruzada de seguridad y ejecución",
+     "history": [
+      {
+       "period": "2024",
+       "observation": "1669.626",
+       "refs": [
+        "N202512",
+        "N202609"
+       ]
+      },
+      {
+       "period": "2025",
+       "observation": "2167.937",
+       "refs": [
+        "N202512",
+        "N202609"
+       ]
+      },
+      {
+       "period": "12m sep. 26",
+       "observation": "2732.836",
+       "refs": [
+        "N202512",
+        "N202609"
+       ]
+      }
+     ],
+     "outlook": [
+      {
+       "year": 2026,
+       "low": 2993,
+       "high": 2994
+      },
+      {
+       "year": 2027,
+       "low": 3651.46,
+       "high": 4431.12
+      },
+      {
+       "year": 2028,
+       "low": 4272.2082,
+       "high": 6513.7464
+      },
+      {
+       "year": 2029,
+       "low": 4870.317348,
+       "high": 9444.93228
+      },
+      {
+       "year": 2030,
+       "low": 5503.45860324,
+       "high": 13506.253160400001
+      },
+      {
+       "year": 2031,
+       "low": 6108.8390495964,
+       "high": 19043.816956164002
+      }
+     ]
+    },
+    "cpu": {
+     "mode": "bounds",
+     "benchmark": "cpu",
+     "driver": "cpu",
+     "refs": [
+      "E6",
+      "IA",
+      "TD"
+     ],
+     "market": "CPU dedicada bajo el contrato de diciembre.",
+     "phase": "Despliegue previo al cobro",
+     "change": "El cliente asume capacidad por tramos.",
+     "competition": "Infraestructura propia o nube pública.",
+     "exclusions": "Sin duplicar los servicios ni el gasto en servidores de terceros.",
+     "capture": "Entrega, aceptación y disponibilidad.",
+     "capacity": "Equipos, espacio, potencia y servicio",
+     "basis": "Anualidad por capacidad activa",
+     "counter": "Impago o retraso",
+     "trigger": "Menos del 45 % aceptado al acabar junio",
+     "review": "4T26 y cada trimestre de 2027",
+     "exit": "Probar duración por separado. Sin adjudicar contratos nuevos.",
+     "gap": "El mercado publicado solapa categorías y no equivale a contratos accesibles.",
+     "boundMethod": "Cero hasta 7.900/7 por año completo. Medio año máximo en 2027.",
+     "down": "Créditos y terminación",
+     "up": "Adelanto de tramos sin nueva adjudicación",
+     "history": [
+      {
+       "period": "2025",
+       "observation": "0",
+       "refs": [
+        "E6",
+        "IA"
+       ]
+      },
+      {
+       "period": "Sep. 26",
+       "observation": "0",
+       "refs": [
+        "E6",
+        "IA"
+       ]
+      }
+     ],
+     "outlook": [
+      {
+       "year": 2026,
+       "low": 0,
+       "high": 0,
+       "zeroReason": "Sin capacidad dedicada aceptada en 2026"
+      },
+      {
+       "year": 2027,
+       "low": 0,
+       "high": 564.2857142857143
+      },
+      {
+       "year": 2028,
+       "low": 0,
+       "high": 1128.5714285714287
+      },
+      {
+       "year": 2029,
+       "low": 0,
+       "high": 1128.5714285714287
+      },
+      {
+       "year": 2030,
+       "low": 0,
+       "high": 1128.5714285714287
+      },
+      {
+       "year": 2031,
+       "low": 0,
+       "high": 1128.5714285714287
+      }
+     ]
+    }
+   },
+   "sources": {
+    "N202106": {
+     "title": "10-Q · Cloudflare 2021-06-30",
+     "available": "2021-08-06",
+     "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733321000036/cloud-20210630.htm",
+     "locator": "Parte I, cuentas y notas",
+     "finding": "Balance, resultados, flujos y clases",
+     "group": "cuentas"
+    },
+    "N202109": {
+     "title": "10-Q · Cloudflare 2021-09-30",
+     "available": "2021-11-05",
+     "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733321000045/cloud-20210930.htm",
+     "locator": "Parte I, cuentas y notas",
+     "finding": "Balance, resultados, flujos y clases",
+     "group": "cuentas"
+    },
+    "N202112": {
+     "title": "10-K · Cloudflare 2021-12-31",
+     "available": "2022-03-01",
+     "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733322000008/cloud-20211231.htm",
+     "locator": "Parte II, 7 y 8",
+     "finding": "Balance, resultados, flujos y clases",
+     "group": "cuentas"
+    },
+    "N202203": {
+     "title": "10-Q · Cloudflare 2022-03-31",
+     "available": "2022-05-05",
+     "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733322000031/cloud-20220331.htm",
+     "locator": "Parte I, cuentas y notas",
+     "finding": "Balance, resultados, flujos y clases",
+     "group": "cuentas"
+    },
+    "N202206": {
+     "title": "10-Q · Cloudflare 2022-06-30",
+     "available": "2022-08-04",
+     "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733322000048/cloud-20220630.htm",
+     "locator": "Parte I, cuentas y notas",
+     "finding": "Balance, resultados, flujos y clases",
+     "group": "cuentas"
+    },
+    "N202209": {
+     "title": "10-Q · Cloudflare 2022-09-30",
+     "available": "2022-11-03",
+     "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733322000060/cloud-20220930.htm",
+     "locator": "Parte I, cuentas y notas",
+     "finding": "Balance, resultados, flujos y clases",
+     "group": "cuentas"
+    },
+    "N202212": {
+     "title": "10-K · Cloudflare 2022-12-31",
+     "available": "2023-02-24",
+     "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733323000017/cloud-20221231.htm",
+     "locator": "Parte II, 7 y 8",
+     "finding": "Balance, resultados, flujos y clases",
+     "group": "cuentas"
+    },
+    "N202303": {
+     "title": "10-Q · Cloudflare 2023-03-31",
+     "available": "2023-04-27",
+     "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733323000043/cloud-20230331.htm",
+     "locator": "Parte I, cuentas y notas",
+     "finding": "Balance, resultados, flujos y clases",
+     "group": "cuentas"
+    },
+    "N202306": {
+     "title": "10-Q · Cloudflare 2023-06-30",
+     "available": "2023-08-03",
+     "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733323000056/cloud-20230630.htm",
+     "locator": "Parte I, cuentas y notas",
+     "finding": "Balance, resultados, flujos y clases",
+     "group": "cuentas"
+    },
+    "N202309": {
+     "title": "10-Q · Cloudflare 2023-09-30",
+     "available": "2023-11-02",
+     "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733323000064/cloud-20230930.htm",
+     "locator": "Parte I, cuentas y notas",
+     "finding": "Balance, resultados, flujos y clases",
+     "group": "cuentas"
+    },
+    "N202312": {
+     "title": "10-K · Cloudflare 2023-12-31",
+     "available": "2024-02-21",
+     "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733324000013/cloud-20231231.htm",
+     "locator": "Parte II, 7 y 8",
+     "finding": "Balance, resultados, flujos y clases",
+     "group": "cuentas"
+    },
+    "N202403": {
+     "title": "10-Q · Cloudflare 2024-03-31",
+     "available": "2024-05-02",
+     "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733324000050/cloud-20240331.htm",
+     "locator": "Parte I, cuentas y notas",
+     "finding": "Balance, resultados, flujos y clases",
+     "group": "cuentas"
+    },
+    "N202406": {
+     "title": "10-Q · Cloudflare 2024-06-30",
+     "available": "2024-08-01",
+     "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733324000070/cloud-20240630.htm",
+     "locator": "Parte I, cuentas y notas",
+     "finding": "Balance, resultados, flujos y clases",
+     "group": "cuentas"
+    },
+    "N202409": {
+     "title": "10-Q · Cloudflare 2024-09-30",
+     "available": "2024-11-07",
+     "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733324000085/cloud-20240930.htm",
+     "locator": "Parte I, cuentas y notas",
+     "finding": "Balance, resultados, flujos y clases",
+     "group": "cuentas"
+    },
+    "N202412": {
+     "title": "10-K · Cloudflare 2024-12-31",
+     "available": "2025-02-20",
+     "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733325000043/cloud-20241231.htm",
+     "locator": "Parte II, 7 y 8",
+     "finding": "Balance, resultados, flujos y clases",
+     "group": "cuentas"
+    },
+    "N202503": {
+     "title": "10-Q · Cloudflare 2025-03-31",
+     "available": "2025-05-08",
+     "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733325000082/cloud-20250331.htm",
+     "locator": "Parte I, cuentas y notas",
+     "finding": "Balance, resultados, flujos y clases",
+     "group": "cuentas"
+    },
+    "N202506": {
+     "title": "10-Q · Cloudflare 2025-06-30",
+     "available": "2025-07-31",
+     "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733325000137/cloud-20250630.htm",
+     "locator": "Parte I, cuentas y notas",
+     "finding": "Balance, resultados, flujos y clases",
+     "group": "cuentas"
+    },
+    "N202509": {
+     "title": "10-Q · Cloudflare 2025-09-30",
+     "available": "2025-10-30",
+     "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733325000141/cloud-20250930.htm",
+     "locator": "Parte I, cuentas y notas",
+     "finding": "Balance, resultados, flujos y clases",
+     "group": "cuentas"
+    },
+    "N202512": {
+     "title": "10-K · Cloudflare 2025-12-31",
+     "available": "2026-02-26",
+     "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000016/cloud-20251231.htm",
+     "locator": "Parte II, 7 y 8",
+     "finding": "Balance, resultados, flujos y clases",
+     "group": "cuentas"
+    },
+    "N202603": {
+     "title": "10-Q · Cloudflare 2026-03-31",
+     "available": "2026-05-08",
+     "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000038/cloud-20260331.htm",
+     "locator": "Parte I, cuentas y notas",
+     "finding": "Balance, resultados, flujos y clases",
+     "group": "cuentas"
+    },
+    "N202606": {
+     "title": "10-Q · Cloudflare 2026-06-30",
+     "available": "2026-08-06",
+     "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000054/cloud-20260630.htm",
+     "locator": "Parte I, cuentas y notas",
+     "finding": "Balance, resultados, flujos y clases",
+     "group": "cuentas"
+    },
+    "N202609": {
+     "title": "10-Q · Cloudflare 2026-09-30",
+     "available": "2026-11-05",
+     "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000061/cloud-20260930.htm",
+     "locator": "Parte I, cuentas y notas",
+     "finding": "Balance, resultados, flujos y clases",
+     "group": "cuentas"
+    },
+    "E6": {
+     "title": "Infraestructura CPU y previsiones",
+     "available": "2026-12-14",
+     "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000063/0001477333-26-000063.txt",
+     "locator": "1.01, 8.01 y EX99.1",
+     "finding": "Tramos, riesgo y nueva guía",
+     "group": "emisor"
+    },
+    "E28": {
+     "title": "Resultados del 2026-11-05",
+     "available": "2026-11-05",
+     "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000060/0001477333-26-000060.txt",
+     "locator": "Anexo 99.1 · Outlook",
+     "finding": "Guía y resultado ajustado",
+     "group": "emisor"
+    },
+    "E54": {
+     "title": "Financiación convertible",
+     "available": "2026-08-13",
+     "url": "https://www.sec.gov/Archives/edgar/data/1477333/000095010326012340/dp251721_8k.htm",
+     "locator": "1.01 y 2.03",
+     "finding": "Cupón, canje y cobertura",
+     "group": "emisor"
+    },
+    "E59": {
+     "title": "Resultados del 2026-08-06",
+     "available": "2026-08-06",
+     "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000053/0001477333-26-000053.txt",
+     "locator": "Anexo 99.1 · Outlook",
+     "finding": "Guía y resultado ajustado",
+     "group": "emisor"
+    },
+    "E89": {
+     "title": "Acuerdos de junta",
+     "available": "2026-06-30",
+     "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000042/cloud-20260630.htm",
+     "locator": "5.07, propuestas 4A–F",
+     "finding": "Voto y retribución",
+     "group": "emisor"
+    },
+    "E99": {
+     "title": "Delegación de voto 2026",
+     "available": "2026-06-09",
+     "url": "https://www.sec.gov/Archives/edgar/data/1477333/000119312526263809/d160227ddef14a.htm",
+     "locator": "Gobierno y compensación",
+     "finding": "Consejo, incentivos y vinculadas",
+     "group": "emisor"
+    },
+    "E124": {
+     "title": "Resultados del 2026-05-07",
+     "available": "2026-05-07",
+     "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000033/0001477333-26-000033.txt",
+     "locator": "Anexo 99.1 · Outlook",
+     "finding": "Guía y resultado ajustado",
+     "group": "emisor"
+    },
+    "E133": {
+     "title": "Enmienda anual 2025",
+     "available": "2026-04-29",
+     "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000026/cloud-20251231.htm",
+     "locator": "Parte III",
+     "finding": "Información de gobierno",
+     "group": "emisor"
+    },
+    "E179": {
+     "title": "Cambios en dirección",
+     "available": "2026-02-10",
+     "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000009/cloud-20260206.htm",
+     "locator": "5.02",
+     "finding": "Condiciones de dirección",
+     "group": "emisor"
+    },
+    "E180": {
+     "title": "Resultados del 2026-02-10",
+     "available": "2026-02-10",
+     "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000008/0001477333-26-000008.txt",
+     "locator": "Anexo 99.1 · Outlook",
+     "finding": "Guía y resultado ajustado",
+     "group": "emisor"
+    },
+    "E236": {
+     "title": "Resultados del 2025-10-30",
+     "available": "2025-10-30",
+     "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733325000140/0001477333-25-000140.txt",
+     "locator": "Anexo 99.1 · Outlook",
+     "finding": "Guía y resultado ajustado",
+     "group": "emisor"
+    },
+    "E278": {
+     "title": "Resultados del 2025-07-31",
+     "available": "2025-07-31",
+     "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733325000136/0001477333-25-000136.txt",
+     "locator": "Anexo 99.1 · Outlook",
+     "finding": "Guía y resultado ajustado",
+     "group": "emisor"
+    },
+    "E330": {
+     "title": "Resultados del 2025-05-08",
+     "available": "2025-05-08",
+     "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733325000081/0001477333-25-000081.txt",
+     "locator": "Anexo 99.1 · Outlook",
+     "finding": "Guía y resultado ajustado",
+     "group": "emisor"
+    },
+    "E382": {
+     "title": "Resultados del 2025-02-06",
+     "available": "2025-02-06",
+     "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733325000017/0001477333-25-000017.txt",
+     "locator": "Anexo 99.1 · Outlook",
+     "finding": "Guía y resultado ajustado",
+     "group": "emisor"
+    },
+    "E421": {
+     "title": "Resultados del 2024-11-07",
+     "available": "2024-11-07",
+     "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733324000083/0001477333-24-000083.txt",
+     "locator": "Anexo 99.1 · Outlook",
+     "finding": "Guía y resultado ajustado",
+     "group": "emisor"
+    },
+    "E462": {
+     "title": "Resultados del 2024-08-01",
+     "available": "2024-08-01",
+     "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733324000069/0001477333-24-000069.txt",
+     "locator": "Anexo 99.1 · Outlook",
+     "finding": "Guía y resultado ajustado",
+     "group": "emisor"
+    },
+    "E513": {
+     "title": "Resultados del 2024-05-02",
+     "available": "2024-05-02",
+     "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733324000048/0001477333-24-000048.txt",
+     "locator": "Anexo 99.1 · Outlook",
+     "finding": "Guía y resultado ajustado",
+     "group": "emisor"
+    },
+    "E578": {
+     "title": "Resultados del 2024-02-08",
+     "available": "2024-02-08",
+     "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733324000004/0001477333-24-000004.txt",
+     "locator": "Anexo 99.1 · Outlook",
+     "finding": "Guía y resultado ajustado",
+     "group": "emisor"
+    },
+    "E646": {
+     "title": "Resultados del 2023-11-02",
+     "available": "2023-11-02",
+     "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733323000062/0001477333-23-000062.txt",
+     "locator": "Anexo 99.1 · Outlook",
+     "finding": "Guía y resultado ajustado",
+     "group": "emisor"
+    },
+    "E694": {
+     "title": "Resultados del 2023-08-03",
+     "available": "2023-08-03",
+     "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733323000055/0001477333-23-000055.txt",
+     "locator": "Anexo 99.1 · Outlook",
+     "finding": "Guía y resultado ajustado",
+     "group": "emisor"
+    },
+    "E754": {
+     "title": "Resultados del 2023-04-27",
+     "available": "2023-04-27",
+     "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733323000041/0001477333-23-000041.txt",
+     "locator": "Anexo 99.1 · Outlook",
+     "finding": "Guía y resultado ajustado",
+     "group": "emisor"
+    },
+    "E791": {
+     "title": "Resultados del 2023-02-09",
+     "available": "2023-02-09",
+     "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733323000008/0001477333-23-000008.txt",
+     "locator": "Anexo 99.1 · Outlook",
+     "finding": "Guía y resultado ajustado",
+     "group": "emisor"
+    },
+    "R3": {
+     "title": "Resultados del tercer trimestre",
+     "available": "2026-11-05",
+     "url": "https://www.cloudflare.net/news/news-details/2026/Cloudflare-Announces-Third-Quarter-2026-Financial-Results/default.aspx",
+     "locator": "Cuadros de conciliación",
+     "finding": "FCF y ajustes de explotación",
+     "group": "emisor"
+    },
+    "IA": {
+     "title": "Acuerdo de diciembre",
+     "available": "2026-12-14",
+     "url": "https://www.cloudflare.com/press/press-releases/2026/cloudflare-announces-86-billion-agreement-with-leading-ai-company/",
+     "locator": "Financial Outlook",
+     "finding": "Previsión de inversión y cuenta 2026",
+     "group": "emisor"
+    },
+    "P3": {
+     "title": "Presentación del tercer trimestre",
+     "available": "2026-11-05",
+     "url": "https://www.cloudflare.net/files/content_files/Q3-2026-NET-Investor-Presentation.pdf",
+     "locator": "TAM y pp. 42, 43, 46–47",
+     "finding": "Clientes, expansión y meta ajustada",
+     "group": "emisor"
+    },
+    "T3": {
+     "title": "Conferencia de noviembre",
+     "available": "2026-11-05",
+     "url": "https://www.cloudflare.net/files/doc_financials/2026/q3/CORRECTED-TRANSCRIPT-Cloudflare-Inc-NET-US-Q3-2026-Earnings-Call-5-November-2026-5-00-PM-ET.pdf",
+     "locator": "CFO, pp. 7–8",
+     "finding": "Inversión de red y contratos",
+     "group": "emisor"
+    },
+    "TD": {
+     "title": "Transcripción secundaria del evento",
+     "available": "2026-12-15",
+     "url": "https://equibles.com/stocks/net/documents/d8527f7c-59ea-4fe0-8483-d55e2fbcc1a1",
+     "locator": "Intervención de Seifert",
+     "finding": "Inicio 3T27 y depreciación a siete años",
+     "group": "emisor"
+    },
+    "J1": {
+     "title": "Delaware · Kaul",
+     "available": "2026-12-09",
+     "url": "https://courts.delaware.gov/opinions/download.aspx?id=404580",
+     "locator": "Conclusiones, pp. 48–49",
+     "finding": "Requisito de dos tercios",
+     "group": "emisor"
+    },
+    "J2": {
+     "title": "Delaware · litigio consolidado",
+     "available": "2026-11-06",
+     "url": "https://courts.delaware.gov/opinions/download.aspx?id=403250",
+     "locator": "Opinión, p. 4",
+     "finding": "Vía interlocutoria distinta",
+     "group": "emisor"
+    },
+    "GT": {
+     "title": "Gasto en seguridad mundial",
+     "available": "2026-02-05",
+     "url": "https://www.gartner.com/en/documents/7408930",
+     "locator": "Gartner · resumen",
+     "finding": "Perímetro amplio de seguridad",
+     "group": "sector"
+    },
+    "SY": {
+     "title": "Infraestructura mundial en la nube",
+     "available": "2026-10-29",
+     "url": "https://www.srgresearch.com/articles/cloud-market-growth-rate-surges-to-well-over-50-per-year-q3-revenues-reach-168-billion",
+     "locator": "Synergy · 3T26",
+     "finding": "Incluye IaaS, PaaS y nube privada alojada",
+     "group": "sector"
+    },
+    "CS": {
+     "title": "Nombramiento de Christian Smith",
+     "available": "2026-11-05",
+     "url": "https://www.cloudflare.net/news/news-details/2026/Cloudflare-Appoints-Christian-Smith-as-President-of-Revenue/default.aspx",
+     "locator": "Presidencia de ventas",
+     "finding": "Escala comercial y trayectoria",
+     "group": "emisor"
+    },
+    "EV": {
+     "title": "Cloudflare Everywhere",
+     "available": "2026-12-14",
+     "url": "https://www.cloudflare.net/news/news-details/2026/Cloudflare-Announces-Cloudflare-Everywhere-Bringing-Its-Platform-to-Customers-Own-Data-Centers-and-Private-Clouds/default.aspx",
+     "locator": "Lanzamiento",
+     "finding": "Despliegue en equipos del cliente",
+     "group": "emisor"
+    },
+    "PFSLY": {
+     "title": "FSLY · Precios históricos",
+     "available": "2026-12-28",
+     "url": "https://finance.yahoo.com/quote/FSLY/history/",
+     "locator": "Cierre hasta el 24/12/26",
+     "finding": "Precio ajustado por desdoblamientos. SPY incluye distribución.",
+     "group": "mercado"
+    },
+    "PAKAM": {
+     "title": "AKAM · Precios históricos",
+     "available": "2026-12-28",
+     "url": "https://finance.yahoo.com/quote/AKAM/history/",
+     "locator": "Cierre hasta el 24/12/26",
+     "finding": "Precio ajustado por desdoblamientos. SPY incluye distribución.",
+     "group": "mercado"
+    },
+    "PZS": {
+     "title": "ZS · Precios históricos",
+     "available": "2026-12-28",
+     "url": "https://finance.yahoo.com/quote/ZS/history/",
+     "locator": "Cierre hasta el 24/12/26",
+     "finding": "Precio ajustado por desdoblamientos. SPY incluye distribución.",
+     "group": "mercado"
+    },
+    "PDDOG": {
+     "title": "DDOG · Precios históricos",
+     "available": "2026-12-28",
+     "url": "https://finance.yahoo.com/quote/DDOG/history/",
+     "locator": "Cierre hasta el 24/12/26",
+     "finding": "Precio ajustado por desdoblamientos. SPY incluye distribución.",
+     "group": "mercado"
+    },
+    "PFTNT": {
+     "title": "FTNT · Precios históricos",
+     "available": "2026-12-28",
+     "url": "https://finance.yahoo.com/quote/FTNT/history/",
+     "locator": "Cierre hasta el 24/12/26",
+     "finding": "Precio ajustado por desdoblamientos. SPY incluye distribución.",
+     "group": "mercado"
+    },
+    "PPANW": {
+     "title": "PANW · Precios históricos",
+     "available": "2026-12-28",
+     "url": "https://finance.yahoo.com/quote/PANW/history/",
+     "locator": "Cierre hasta el 24/12/26",
+     "finding": "Precio ajustado por desdoblamientos. SPY incluye distribución.",
+     "group": "mercado"
+    },
+    "PCRWD": {
+     "title": "CRWD · Precios históricos",
+     "available": "2026-12-28",
+     "url": "https://finance.yahoo.com/quote/CRWD/history/",
+     "locator": "Cierre hasta el 24/12/26",
+     "finding": "Precio ajustado por desdoblamientos. SPY incluye distribución.",
+     "group": "mercado"
+    },
+    "PNET": {
+     "title": "NET · Precios históricos",
+     "available": "2026-12-28",
+     "url": "https://finance.yahoo.com/quote/NET/history/",
+     "locator": "Cierre hasta el 24/12/26",
+     "finding": "Precio ajustado por desdoblamientos. SPY incluye distribución.",
+     "group": "mercado"
+    },
+    "PSPY": {
+     "title": "SPY · Precios históricos",
+     "available": "2026-12-28",
+     "url": "https://finance.yahoo.com/quote/SPY/history/",
+     "locator": "Cierre hasta el 24/12/26",
+     "finding": "Precio ajustado por desdoblamientos. SPY incluye distribución.",
+     "group": "mercado"
+    },
+    "PTNX": {
+     "title": "TNX · Precios históricos",
+     "available": "2026-12-28",
+     "url": "https://finance.yahoo.com/quote/%5ETNX/history/",
+     "locator": "Cierre hasta el 24/12/26",
+     "finding": "Rentabilidad Treasury a diez años",
+     "group": "mercado"
+    },
+    "FSLY2023": {
+     "title": "FSLY · trimestre 2023-09-30",
+     "available": "2023-11-03",
+     "url": "https://www.sec.gov/Archives/edgar/data/1517413/000151741323000303/fsly-20230930.htm",
+     "locator": "Balance y resultados",
+     "finding": "Efectivo, inversiones, deuda, acciones y ventas",
+     "group": "pares"
+    },
+    "AFSLY2023": {
+     "title": "FSLY · anual previo a 2023-09-30",
+     "available": "2023-11-03",
+     "url": "https://www.sec.gov/Archives/edgar/data/1517413/000151741323000035/fsly-20221231.htm",
+     "locator": "Ventas consolidadas, dato conocido en 10-Q",
+     "finding": "Anual para últimos doce meses",
+     "group": "pares"
+    },
+    "FSLY2024": {
+     "title": "FSLY · trimestre 2024-09-30",
+     "available": "2024-11-07",
+     "url": "https://www.sec.gov/Archives/edgar/data/1517413/000151741324000216/fsly-20240930.htm",
+     "locator": "Balance y resultados",
+     "finding": "Efectivo, inversiones, deuda, acciones y ventas",
+     "group": "pares"
+    },
+    "AFSLY2024": {
+     "title": "FSLY · anual previo a 2024-09-30",
+     "available": "2024-11-07",
+     "url": "https://www.sec.gov/Archives/edgar/data/1517413/000151741324000048/fsly-20231231.htm",
+     "locator": "Ventas consolidadas, dato conocido en 10-Q",
+     "finding": "Anual para últimos doce meses",
+     "group": "pares"
+    },
+    "FSLY2025": {
+     "title": "FSLY · trimestre 2025-09-30",
+     "available": "2025-11-07",
+     "url": "https://www.sec.gov/Archives/edgar/data/1517413/000151741325000299/fsly-20250930.htm",
+     "locator": "Balance y resultados",
+     "finding": "Efectivo, inversiones, deuda, acciones y ventas",
+     "group": "pares"
+    },
+    "AFSLY2025": {
+     "title": "FSLY · anual previo a 2025-09-30",
+     "available": "2025-11-07",
+     "url": "https://www.sec.gov/Archives/edgar/data/1517413/000151741325000063/fsly-20241231.htm",
+     "locator": "Ventas consolidadas, dato conocido en 10-Q",
+     "finding": "Anual para últimos doce meses",
+     "group": "pares"
+    },
+    "FSLY2026": {
+     "title": "FSLY · trimestre 2026-09-30",
+     "available": "2026-11-04",
+     "url": "https://www.sec.gov/Archives/edgar/data/1517413/000151741326000345/fsly-20260930.htm",
+     "locator": "Balance y resultados",
+     "finding": "Efectivo, inversiones, deuda, acciones y ventas",
+     "group": "pares"
+    },
+    "AFSLY2026": {
+     "title": "FSLY · anual previo a 2026-09-30",
+     "available": "2026-11-04",
+     "url": "https://www.sec.gov/Archives/edgar/data/1517413/000151741326000053/fsly-20251231.htm",
+     "locator": "Ventas consolidadas, dato conocido en 10-Q",
+     "finding": "Anual para últimos doce meses",
+     "group": "pares"
+    },
+    "AKAM2023": {
+     "title": "AKAM · trimestre 2023-09-30",
+     "available": "2023-11-08",
+     "url": "https://www.sec.gov/Archives/edgar/data/1086222/000108622223000285/akam-20230930.htm",
+     "locator": "Balance y resultados",
+     "finding": "Efectivo, inversiones, deuda, acciones y ventas",
+     "group": "pares"
+    },
+    "AAKAM2023": {
+     "title": "AKAM · anual previo a 2023-09-30",
+     "available": "2023-11-08",
+     "url": "https://www.sec.gov/Archives/edgar/data/1086222/000108622223000078/akam-20221231.htm",
+     "locator": "Ventas consolidadas, dato conocido en 10-Q",
+     "finding": "Anual para últimos doce meses",
+     "group": "pares"
+    },
+    "AKAM2024": {
+     "title": "AKAM · trimestre 2024-09-30",
+     "available": "2024-11-08",
+     "url": "https://www.sec.gov/Archives/edgar/data/1086222/000108622224000216/akam-20240930.htm",
+     "locator": "Balance y resultados",
+     "finding": "Efectivo, inversiones, deuda, acciones y ventas",
+     "group": "pares"
+    },
+    "AAKAM2024": {
+     "title": "AKAM · anual previo a 2024-09-30",
+     "available": "2024-11-08",
+     "url": "https://www.sec.gov/Archives/edgar/data/1086222/000108622224000040/akam-20231231.htm",
+     "locator": "Ventas consolidadas, dato conocido en 10-Q",
+     "finding": "Anual para últimos doce meses",
+     "group": "pares"
+    },
+    "AKAM2025": {
+     "title": "AKAM · trimestre 2025-09-30",
+     "available": "2025-11-07",
+     "url": "https://www.sec.gov/Archives/edgar/data/1086222/000108622225000256/akam-20250930.htm",
+     "locator": "Balance y resultados",
+     "finding": "Efectivo, inversiones, deuda, acciones y ventas",
+     "group": "pares"
+    },
+    "AAKAM2025": {
+     "title": "AKAM · anual previo a 2025-09-30",
+     "available": "2025-11-07",
+     "url": "https://www.sec.gov/Archives/edgar/data/1086222/000108622225000028/akam-20241231.htm",
+     "locator": "Ventas consolidadas, dato conocido en 10-Q",
+     "finding": "Anual para últimos doce meses",
+     "group": "pares"
+    },
+    "AKAM2026": {
+     "title": "AKAM · trimestre 2026-09-30",
+     "available": "2026-11-06",
+     "url": "https://www.sec.gov/Archives/edgar/data/1086222/000108622226000100/akam-20260930.htm",
+     "locator": "Balance y resultados",
+     "finding": "Efectivo, inversiones, deuda, acciones y ventas",
+     "group": "pares"
+    },
+    "AAKAM2026": {
+     "title": "AKAM · anual previo a 2026-09-30",
+     "available": "2026-11-06",
+     "url": "https://www.sec.gov/Archives/edgar/data/1086222/000108622226000022/akam-20251231.htm",
+     "locator": "Ventas consolidadas, dato conocido en 10-Q",
+     "finding": "Anual para últimos doce meses",
+     "group": "pares"
+    },
+    "ZS2023": {
+     "title": "ZS · trimestre 2023-10-31",
+     "available": "2023-12-06",
+     "url": "https://www.sec.gov/Archives/edgar/data/1713683/000171368323000171/zs-20231031.htm",
+     "locator": "Balance y resultados",
+     "finding": "Efectivo, inversiones, deuda, acciones y ventas",
+     "group": "pares"
+    },
+    "AZS2023": {
+     "title": "ZS · anual previo a 2023-10-31",
+     "available": "2023-12-06",
+     "url": "https://www.sec.gov/Archives/edgar/data/1713683/000171368323000113/zs-20230731.htm",
+     "locator": "Ventas consolidadas, dato conocido en 10-Q",
+     "finding": "Anual para últimos doce meses",
+     "group": "pares"
+    },
+    "ZS2024": {
+     "title": "ZS · trimestre 2024-10-31",
+     "available": "2024-12-05",
+     "url": "https://www.sec.gov/Archives/edgar/data/1713683/000171368324000150/zs-20241031.htm",
+     "locator": "Balance y resultados",
+     "finding": "Efectivo, inversiones, deuda, acciones y ventas",
+     "group": "pares"
+    },
+    "AZS2024": {
+     "title": "ZS · anual previo a 2024-10-31",
+     "available": "2024-12-05",
+     "url": "https://www.sec.gov/Archives/edgar/data/1713683/000171368324000109/zs-20240731.htm",
+     "locator": "Ventas consolidadas, dato conocido en 10-Q",
+     "finding": "Anual para últimos doce meses",
+     "group": "pares"
+    },
+    "ZS2025": {
+     "title": "ZS · trimestre 2025-10-31",
+     "available": "2025-11-25",
+     "url": "https://www.sec.gov/Archives/edgar/data/1713683/000171368325000205/zs-20251031.htm",
+     "locator": "Balance y resultados",
+     "finding": "Efectivo, inversiones, deuda, acciones y ventas",
+     "group": "pares"
+    },
+    "AZS2025": {
+     "title": "ZS · anual previo a 2025-10-31",
+     "available": "2025-11-25",
+     "url": "https://www.sec.gov/Archives/edgar/data/1713683/000171368325000158/zs-20250731.htm",
+     "locator": "Ventas consolidadas, dato conocido en 10-Q",
+     "finding": "Anual para últimos doce meses",
+     "group": "pares"
+    },
+    "ZS2026": {
+     "title": "ZS · trimestre 2026-10-31",
+     "available": "2026-12-02",
+     "url": "https://www.sec.gov/Archives/edgar/data/1713683/000171368326000257/zs-20261031.htm",
+     "locator": "Balance y resultados",
+     "finding": "Efectivo, inversiones, deuda, acciones y ventas",
+     "group": "pares"
+    },
+    "AZS2026": {
+     "title": "ZS · anual previo a 2026-10-31",
+     "available": "2026-12-02",
+     "url": "https://www.sec.gov/Archives/edgar/data/1713683/000171368326000157/zs-20260731.htm",
+     "locator": "Ventas consolidadas, dato conocido en 10-Q",
+     "finding": "Anual para últimos doce meses",
+     "group": "pares"
+    },
+    "DDOG2023": {
+     "title": "DDOG · trimestre 2023-09-30",
+     "available": "2023-11-07",
+     "url": "https://www.sec.gov/Archives/edgar/data/1561550/000156155023000055/ddog-20230930.htm",
+     "locator": "Balance y resultados",
+     "finding": "Efectivo, inversiones, deuda, acciones y ventas",
+     "group": "pares"
+    },
+    "ADDOG2023": {
+     "title": "DDOG · anual previo a 2023-09-30",
+     "available": "2023-11-07",
+     "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001561550.json",
+     "locator": "Ventas consolidadas, dato conocido en 10-Q",
+     "finding": "Anual para últimos doce meses",
+     "group": "pares"
+    },
+    "DDOG2024": {
+     "title": "DDOG · trimestre 2024-09-30",
+     "available": "2024-11-08",
+     "url": "https://www.sec.gov/Archives/edgar/data/1561550/000156155024000175/ddog-20240930.htm",
+     "locator": "Balance y resultados",
+     "finding": "Efectivo, inversiones, deuda, acciones y ventas",
+     "group": "pares"
+    },
+    "ADDOG2024": {
+     "title": "DDOG · anual previo a 2024-09-30",
+     "available": "2024-11-08",
+     "url": "https://www.sec.gov/Archives/edgar/data/1561550/000156155024000009/ddog-20231231.htm",
+     "locator": "Ventas consolidadas, dato conocido en 10-Q",
+     "finding": "Anual para últimos doce meses",
+     "group": "pares"
+    },
+    "DDOG2025": {
+     "title": "DDOG · trimestre 2025-09-30",
+     "available": "2025-11-07",
+     "url": "https://www.sec.gov/Archives/edgar/data/1561550/000156155025000313/ddog-20250930.htm",
+     "locator": "Balance y resultados",
+     "finding": "Efectivo, inversiones, deuda, acciones y ventas",
+     "group": "pares"
+    },
+    "ADDOG2025": {
+     "title": "DDOG · anual previo a 2025-09-30",
+     "available": "2025-11-07",
+     "url": "https://www.sec.gov/Archives/edgar/data/1561550/000156155025000025/ddog-20241231.htm",
+     "locator": "Ventas consolidadas, dato conocido en 10-Q",
+     "finding": "Anual para últimos doce meses",
+     "group": "pares"
+    },
+    "DDOG2026": {
+     "title": "DDOG · trimestre 2026-09-30",
+     "available": "2026-11-04",
+     "url": "https://www.sec.gov/Archives/edgar/data/1561550/000162828026070292/ddog-20260930.htm",
+     "locator": "Balance y resultados",
+     "finding": "Efectivo, inversiones, deuda, acciones y ventas",
+     "group": "pares"
+    },
+    "ADDOG2026": {
+     "title": "DDOG · anual previo a 2026-09-30",
+     "available": "2026-11-04",
+     "url": "https://www.sec.gov/Archives/edgar/data/1561550/000162828026008819/ddog-20251231.htm",
+     "locator": "Ventas consolidadas, dato conocido en 10-Q",
+     "finding": "Anual para últimos doce meses",
+     "group": "pares"
+    },
+    "FTNT2023": {
+     "title": "FTNT · trimestre 2023-09-30",
+     "available": "2023-11-07",
+     "url": "https://www.sec.gov/Archives/edgar/data/1262039/000126203923000038/ftnt-20230930.htm",
+     "locator": "Balance y resultados",
+     "finding": "Efectivo, inversiones, deuda, acciones y ventas",
+     "group": "pares"
+    },
+    "AFTNT2023": {
+     "title": "FTNT · anual previo a 2023-09-30",
+     "available": "2023-11-07",
+     "url": "https://www.sec.gov/Archives/edgar/data/1262039/000126203923000010/ftnt-20221231.htm",
+     "locator": "Ventas consolidadas, dato conocido en 10-Q",
+     "finding": "Anual para últimos doce meses",
+     "group": "pares"
+    },
+    "FTNT2024": {
+     "title": "FTNT · trimestre 2024-09-30",
+     "available": "2024-11-08",
+     "url": "https://www.sec.gov/Archives/edgar/data/1262039/000126203924000043/ftnt-20240930.htm",
+     "locator": "Balance y resultados",
+     "finding": "Efectivo, inversiones, deuda, acciones y ventas",
+     "group": "pares"
+    },
+    "AFTNT2024": {
+     "title": "FTNT · anual previo a 2024-09-30",
+     "available": "2024-11-08",
+     "url": "https://www.sec.gov/Archives/edgar/data/1262039/000126203924000014/ftnt-20231231.htm",
+     "locator": "Ventas consolidadas, dato conocido en 10-Q",
+     "finding": "Anual para últimos doce meses",
+     "group": "pares"
+    },
+    "FTNT2025": {
+     "title": "FTNT · trimestre 2025-09-30",
+     "available": "2025-11-07",
+     "url": "https://www.sec.gov/Archives/edgar/data/1262039/000126203925000039/ftnt-20250930.htm",
+     "locator": "Balance y resultados",
+     "finding": "Efectivo, inversiones, deuda, acciones y ventas",
+     "group": "pares"
+    },
+    "AFTNT2025": {
+     "title": "FTNT · anual previo a 2025-09-30",
+     "available": "2025-11-07",
+     "url": "https://www.sec.gov/Archives/edgar/data/1262039/000126203925000011/ftnt-20241231.htm",
+     "locator": "Ventas consolidadas, dato conocido en 10-Q",
+     "finding": "Anual para últimos doce meses",
+     "group": "pares"
+    },
+    "FTNT2026": {
+     "title": "FTNT · trimestre 2026-09-30",
+     "available": "2026-10-30",
+     "url": "https://www.sec.gov/Archives/edgar/data/1262039/000126203926000027/ftnt-20260930.htm",
+     "locator": "Balance y resultados",
+     "finding": "Efectivo, inversiones, deuda, acciones y ventas",
+     "group": "pares"
+    },
+    "AFTNT2026": {
+     "title": "FTNT · anual previo a 2026-09-30",
+     "available": "2026-10-30",
+     "url": "https://www.sec.gov/Archives/edgar/data/1262039/000126203926000007/ftnt-20251231.htm",
+     "locator": "Ventas consolidadas, dato conocido en 10-Q",
+     "finding": "Anual para últimos doce meses",
+     "group": "pares"
+    },
+    "PANW2023": {
+     "title": "PANW · trimestre 2023-10-31",
+     "available": "2023-11-17",
+     "url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756723000032/panw-20231031.htm",
+     "locator": "Balance y resultados",
+     "finding": "Efectivo, inversiones, deuda, acciones y ventas",
+     "group": "pares"
+    },
+    "APANW2023": {
+     "title": "PANW · anual previo a 2023-10-31",
+     "available": "2023-11-17",
+     "url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756723000024/panw-20230731.htm",
+     "locator": "Ventas consolidadas, dato conocido en 10-Q",
+     "finding": "Anual para últimos doce meses",
+     "group": "pares"
+    },
+    "PANW2024": {
+     "title": "PANW · trimestre 2024-10-31",
+     "available": "2024-11-21",
+     "url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756724000040/panw-20241031.htm",
+     "locator": "Balance y resultados",
+     "finding": "Efectivo, inversiones, deuda, acciones y ventas",
+     "group": "pares"
+    },
+    "APANW2024": {
+     "title": "PANW · anual previo a 2024-10-31",
+     "available": "2024-11-21",
+     "url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756724000029/panw-20240731.htm",
+     "locator": "Ventas consolidadas, dato conocido en 10-Q",
+     "finding": "Anual para últimos doce meses",
+     "group": "pares"
+    },
+    "PANW2025": {
+     "title": "PANW · trimestre 2025-10-31",
+     "available": "2025-11-20",
+     "url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756725000035/panw-20251031.htm",
+     "locator": "Balance y resultados",
+     "finding": "Efectivo, inversiones, deuda, acciones y ventas",
+     "group": "pares"
+    },
+    "APANW2025": {
+     "title": "PANW · anual previo a 2025-10-31",
+     "available": "2025-11-20",
+     "url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756725000027/panw-20250731.htm",
+     "locator": "Ventas consolidadas, dato conocido en 10-Q",
+     "finding": "Anual para últimos doce meses",
+     "group": "pares"
+    },
+    "PANW2026": {
+     "title": "PANW · trimestre 2026-10-31",
+     "available": "2026-11-19",
+     "url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000033/panw-20261031.htm",
+     "locator": "Balance y resultados",
+     "finding": "Efectivo, inversiones, deuda, acciones y ventas",
+     "group": "pares"
+    },
+    "APANW2026": {
+     "title": "PANW · anual previo a 2026-10-31",
+     "available": "2026-11-19",
+     "url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000023/panw-20260731.htm",
+     "locator": "Ventas consolidadas, dato conocido en 10-Q",
+     "finding": "Anual para últimos doce meses",
+     "group": "pares"
+    },
+    "CRWD2023": {
+     "title": "CRWD · trimestre 2023-10-31",
+     "available": "2023-11-29",
+     "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552723000026/crwd-20231031.htm",
+     "locator": "Balance y resultados",
+     "finding": "Efectivo, inversiones, deuda, acciones y ventas",
+     "group": "pares"
+    },
+    "ACRWD2023": {
+     "title": "CRWD · anual previo a 2023-10-31",
+     "available": "2023-11-29",
+     "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552723000008/crwd-20230131.htm",
+     "locator": "Ventas consolidadas, dato conocido en 10-Q",
+     "finding": "Anual para últimos doce meses",
+     "group": "pares"
+    },
+    "CRWD2024": {
+     "title": "CRWD · trimestre 2024-10-31",
+     "available": "2024-11-27",
+     "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552724000026/crwd-20241031.htm",
+     "locator": "Balance y resultados",
+     "finding": "Efectivo, inversiones, deuda, acciones y ventas",
+     "group": "pares"
+    },
+    "ACRWD2024": {
+     "title": "CRWD · anual previo a 2024-10-31",
+     "available": "2024-11-27",
+     "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552724000007/crwd-20240131.htm",
+     "locator": "Ventas consolidadas, dato conocido en 10-Q",
+     "finding": "Anual para últimos doce meses",
+     "group": "pares"
+    },
+    "CRWD2025": {
+     "title": "CRWD · trimestre 2025-10-31",
+     "available": "2025-12-03",
+     "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552725000033/crwd-20251031.htm",
+     "locator": "Balance y resultados",
+     "finding": "Efectivo, inversiones, deuda, acciones y ventas",
+     "group": "pares"
+    },
+    "ACRWD2025": {
+     "title": "CRWD · anual previo a 2025-10-31",
+     "available": "2025-12-03",
+     "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552725000009/crwd-20250131.htm",
+     "locator": "Ventas consolidadas, dato conocido en 10-Q",
+     "finding": "Anual para últimos doce meses",
+     "group": "pares"
+    },
+    "CRWD2026": {
+     "title": "CRWD · trimestre 2026-10-31",
+     "available": "2026-11-23",
+     "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000038/crwd-20261031.htm",
+     "locator": "Balance y resultados",
+     "finding": "Efectivo, inversiones, deuda, acciones y ventas",
+     "group": "pares"
+    },
+    "ACRWD2026": {
+     "title": "CRWD · anual previo a 2026-10-31",
+     "available": "2026-11-23",
+     "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000010/crwd-20260131.htm",
+     "locator": "Ventas consolidadas, dato conocido en 10-Q",
+     "finding": "Anual para últimos doce meses",
+     "group": "pares"
+    },
+    "PX": {
+     "title": "NET · segundo histórico",
+     "available": "2026-12-28",
+     "url": "https://stockanalysis.com/stocks/net/history/",
+     "locator": "Sesión 24 de diciembre",
+     "finding": "Contraste de la clase A",
+     "group": "mercado"
+    }
+   },
+   "valuation": {
+    "metric": "EV/Sales",
+    "period": "LTM",
+    "horizon": 2031,
+    "definition": "Capitalización más deuda financiera contable menos efectivo e inversiones financieras por ventas externas de los últimos doce meses disponibles. Excluye arrendamientos operativos, incluidos en costes.",
+    "groups": {
+     "red": {
+      "type": "proxy",
+      "universe": "FSLY, AKAM, ZS, DDOG, FTNT, PANW, CRWD",
+      "exclusions": "Sin NET ni conglomerados de nube que mezclan comercio, anuncios o licencias.",
+      "adoption": "Consolidación en seguridad y desarrollo.",
+      "technology": "Workers compite por ejecución y seguridad.",
+      "analogues": "Contraste entre la expansión de DDOG y el crecimiento de AKAM. Misma fecha de mercado, calendarios fiscales distintos.",
+      "selection": "Mediana entre compañías de sus medianas. Sin predicción de tipo ni cuota.",
+      "bias": "Supervivientes al corte, con adquisiciones y ventanas comunes. No es un índice invertible.",
+      "limits": "Sin ajuste de dilución de los pares. Usamos títulos al cierre fiscal y deuda contable. Precios por título ajustados por splits.",
+      "counter": "El apetito por IA puede ampliar la dispersión o favorecer sólo al proveedor de cómputo.",
+      "trigger": "Reabrir si la mediana cambia un 25 % o una compra altera el perímetro.",
+      "review": "Con el próximo informe anual y cada trimestre.",
+      "gap": "Las firmas venden también productos de distinta intensidad de capital.",
+      "transfer": "Usar EV por venta externa. El riesgo de duración de la infraestructura dedicada se corrige después por contrato.",
+      "history": [
+       {
+        "issuer": "FSLY",
+        "date": "2023-12-22",
+        "metric": "EV/Sales",
+        "period": "LTM",
+        "multiple": 4.984571269167971,
+        "source": "PFSLY"
+       },
+       {
+        "issuer": "FSLY",
+        "date": "2024-12-24",
+        "metric": "EV/Sales",
+        "period": "LTM",
+        "multiple": 2.6676360852989784,
+        "source": "PFSLY"
+       },
+       {
+        "issuer": "FSLY",
+        "date": "2025-12-24",
+        "metric": "EV/Sales",
+        "period": "LTM",
+        "multiple": 2.64854335836212,
+        "source": "PFSLY"
+       },
+       {
+        "issuer": "AKAM",
+        "date": "2023-12-22",
+        "metric": "EV/Sales",
+        "period": "LTM",
+        "multiple": 5.1928632811491084,
+        "source": "PAKAM"
+       },
+       {
+        "issuer": "AKAM",
+        "date": "2024-12-24",
+        "metric": "EV/Sales",
+        "period": "LTM",
+        "multiple": 4.074966242396462,
+        "source": "PAKAM"
+       },
+       {
+        "issuer": "AKAM",
+        "date": "2025-12-24",
+        "metric": "EV/Sales",
+        "period": "LTM",
+        "multiple": 3.6436138528095148,
+        "source": "PAKAM"
+       },
+       {
+        "issuer": "ZS",
+        "date": "2023-12-22",
+        "metric": "EV/Sales",
+        "period": "LTM",
+        "multiple": 18.023731115341672,
+        "source": "PZS"
+       },
+       {
+        "issuer": "ZS",
+        "date": "2024-12-24",
+        "metric": "EV/Sales",
+        "period": "LTM",
+        "multiple": 11.816495485256127,
+        "source": "PZS"
+       },
+       {
+        "issuer": "ZS",
+        "date": "2025-12-24",
+        "metric": "EV/Sales",
+        "period": "LTM",
+        "multiple": 12.350544458844755,
+        "source": "PZS"
+       },
+       {
+        "issuer": "DDOG",
+        "date": "2023-12-22",
+        "metric": "EV/Sales",
+        "period": "LTM",
+        "multiple": 19.225304886791506,
+        "source": "PDDOG"
+       },
+       {
+        "issuer": "DDOG",
+        "date": "2024-12-24",
+        "metric": "EV/Sales",
+        "period": "LTM",
+        "multiple": 18.884034972046727,
+        "source": "PDDOG"
+       },
+       {
+        "issuer": "DDOG",
+        "date": "2025-12-24",
+        "metric": "EV/Sales",
+        "period": "LTM",
+        "multiple": 14.083742991800891,
+        "source": "PDDOG"
+       },
+       {
+        "issuer": "FTNT",
+        "date": "2023-12-22",
+        "metric": "EV/Sales",
+        "period": "LTM",
+        "multiple": 8.477700427243029,
+        "source": "PFTNT"
+       },
+       {
+        "issuer": "FTNT",
+        "date": "2024-12-24",
+        "metric": "EV/Sales",
+        "period": "LTM",
+        "multiple": 12.64887879106255,
+        "source": "PFTNT"
+       },
+       {
+        "issuer": "FTNT",
+        "date": "2025-12-24",
+        "metric": "EV/Sales",
+        "period": "LTM",
+        "multiple": 8.832139075777684,
+        "source": "PFTNT"
+       },
+       {
+        "issuer": "PANW",
+        "date": "2023-12-22",
+        "metric": "EV/Sales",
+        "period": "LTM",
+        "multiple": 12.294217054693787,
+        "source": "PPANW"
+       },
+       {
+        "issuer": "PANW",
+        "date": "2024-12-24",
+        "metric": "EV/Sales",
+        "period": "LTM",
+        "multiple": 14.157471344803458,
+        "source": "PPANW"
+       },
+       {
+        "issuer": "PANW",
+        "date": "2025-12-24",
+        "metric": "EV/Sales",
+        "period": "LTM",
+        "multiple": 12.490371998116466,
+        "source": "PPANW"
+       },
+       {
+        "issuer": "CRWD",
+        "date": "2023-12-22",
+        "metric": "EV/Sales",
+        "period": "LTM",
+        "multiple": 20.705430977174707,
+        "source": "PCRWD"
+       },
+       {
+        "issuer": "CRWD",
+        "date": "2024-12-24",
+        "metric": "EV/Sales",
+        "period": "LTM",
+        "multiple": 23.147960670737337,
+        "source": "PCRWD"
+       },
+       {
+        "issuer": "CRWD",
+        "date": "2025-12-24",
+        "metric": "EV/Sales",
+        "period": "LTM",
+        "multiple": 25.45699771837532,
+        "source": "PCRWD"
+       }
+      ],
+      "historyMedian": 12.350544458844755,
+      "current": [
+       {
+        "issuer": "FSLY",
+        "date": "2026-12-24",
+        "metric": "EV/Sales",
+        "period": "LTM",
+        "multiple": 4.496767680419611,
+        "source": "PFSLY"
+       },
+       {
+        "issuer": "AKAM",
+        "date": "2026-12-24",
+        "metric": "EV/Sales",
+        "period": "LTM",
+        "multiple": 4.650211577350738,
+        "source": "PAKAM"
+       },
+       {
+        "issuer": "ZS",
+        "date": "2026-12-24",
+        "metric": "EV/Sales",
+        "period": "LTM",
+        "multiple": 12.8943599819793,
+        "source": "PZS"
+       },
+       {
+        "issuer": "DDOG",
+        "date": "2026-12-24",
+        "metric": "EV/Sales",
+        "period": "LTM",
+        "multiple": 15.617258211438367,
+        "source": "PDDOG"
+       },
+       {
+        "issuer": "FTNT",
+        "date": "2026-12-24",
+        "metric": "EV/Sales",
+        "period": "LTM",
+        "multiple": 18.230245784110952,
+        "source": "PFTNT"
+       },
+       {
+        "issuer": "PANW",
+        "date": "2026-12-24",
+        "metric": "EV/Sales",
+        "period": "LTM",
+        "multiple": 32.37274516103124,
+        "source": "PPANW"
+       },
+       {
+        "issuer": "CRWD",
+        "date": "2026-12-24",
+        "metric": "EV/Sales",
+        "period": "LTM",
+        "multiple": 45.766351103158726,
+        "source": "PCRWD"
+       }
+      ],
+      "currentMedian": 15.617258211438367,
+      "cases": {
+       "low": {
+        "growth": 0.11,
+        "margin": 0.15,
+        "investment": 0.35,
+        "cost": 0.12,
+        "years": 5,
+        "anchor": "history",
+        "adjustment": -0.2499999999999999,
+        "multiple": 9.262908344133567,
+        "reason": "Competencia por precio. Un margen un cuarto inferior al normal comprime la referencia histórica.",
+        "mechanism": "Escenarios de régimen. Crecimiento de ventas, margen EBIT, fracción reinvertida del NOPAT y WACC son condiciones de contraste a cinco años, no parámetros ajustados por regresión. Estrés uniforme de un cuarto de la mediana inferior.",
+        "refs": [
+         "PFSLY",
+         "PAKAM",
+         "PZS",
+         "PDDOG",
+         "PFTNT",
+         "PPANW",
+         "PCRWD",
+         "FSLY2026",
+         "AKAM2026",
+         "ZS2026",
+         "DDOG2026",
+         "FTNT2026",
+         "PANW2026",
+         "CRWD2026"
+        ]
+       },
+       "central": {
+        "growth": 0.17,
+        "margin": 0.2,
+        "investment": 0.3,
+        "cost": 0.105,
+        "years": 5,
+        "anchor": "history",
+        "adjustment": 0.0,
+        "multiple": 12.350544458844755,
+        "reason": "Vuelven los precios relativos de 2023–25 si la adopción sigue creciendo con márgenes positivos.",
+        "mechanism": "Escenarios de régimen. Crecimiento de ventas, margen EBIT, fracción reinvertida del NOPAT y WACC son condiciones de contraste a cinco años, no parámetros ajustados por regresión. Estrés uniforme de un cuarto de la mediana inferior.",
+        "refs": [
+         "PFSLY",
+         "PAKAM",
+         "PZS",
+         "PDDOG",
+         "PFTNT",
+         "PPANW",
+         "PCRWD",
+         "FSLY2026",
+         "AKAM2026",
+         "ZS2026",
+         "DDOG2026",
+         "FTNT2026",
+         "PANW2026",
+         "CRWD2026"
+        ]
+       },
+       "high": {
+        "growth": 0.22,
+        "margin": 0.24,
+        "investment": 0.26,
+        "cost": 0.095,
+        "years": 5,
+        "anchor": "current",
+        "adjustment": 0.0,
+        "multiple": 15.617258211438367,
+        "reason": "Mantener el régimen de diciembre exige expansión prolongada y menor coste financiero.",
+        "mechanism": "Escenarios de régimen. Crecimiento de ventas, margen EBIT, fracción reinvertida del NOPAT y WACC son condiciones de contraste a cinco años, no parámetros ajustados por regresión. Estrés uniforme de un cuarto de la mediana inferior.",
+        "refs": [
+         "PFSLY",
+         "PAKAM",
+         "PZS",
+         "PDDOG",
+         "PFTNT",
+         "PPANW",
+         "PCRWD",
+         "FSLY2026",
+         "AKAM2026",
+         "ZS2026",
+         "DDOG2026",
+         "FTNT2026",
+         "PANW2026",
+         "CRWD2026"
+        ]
+       }
+      }
+     },
+     "cpu": {
+      "type": "proxy",
+      "universe": "FSLY, AKAM",
+      "exclusions": "Sin NET ni conglomerados de nube que mezclan comercio, anuncios o licencias.",
+      "adoption": "Capacidad en el borde y distribución.",
+      "technology": "Energía y ocupación limitan la renta del servidor.",
+      "analogues": "Contraste entre la expansión de DDOG y el crecimiento de AKAM. Misma fecha de mercado, calendarios fiscales distintos.",
+      "selection": "Mediana entre compañías de sus medianas. Sin predicción de tipo ni cuota.",
+      "bias": "Supervivientes al corte, con adquisiciones y ventanas comunes. No es un índice invertible.",
+      "limits": "Sin ajuste de dilución de los pares. Usamos títulos al cierre fiscal y deuda contable. Precios por título ajustados por splits.",
+      "counter": "El apetito por IA puede ampliar la dispersión o favorecer sólo al proveedor de cómputo.",
+      "trigger": "Reabrir si la mediana cambia un 25 % o una compra altera el perímetro.",
+      "review": "Con el próximo informe anual y cada trimestre.",
+      "gap": "Las firmas venden también productos de distinta intensidad de capital.",
+      "transfer": "Usar EV por venta externa. El riesgo de duración de la infraestructura dedicada se corrige después por contrato.",
+      "history": [
+       {
+        "issuer": "FSLY",
+        "date": "2023-12-22",
+        "metric": "EV/Sales",
+        "period": "LTM",
+        "multiple": 4.984571269167971,
+        "source": "PFSLY"
+       },
+       {
+        "issuer": "FSLY",
+        "date": "2024-12-24",
+        "metric": "EV/Sales",
+        "period": "LTM",
+        "multiple": 2.6676360852989784,
+        "source": "PFSLY"
+       },
+       {
+        "issuer": "FSLY",
+        "date": "2025-12-24",
+        "metric": "EV/Sales",
+        "period": "LTM",
+        "multiple": 2.64854335836212,
+        "source": "PFSLY"
+       },
+       {
+        "issuer": "AKAM",
+        "date": "2023-12-22",
+        "metric": "EV/Sales",
+        "period": "LTM",
+        "multiple": 5.1928632811491084,
+        "source": "PAKAM"
+       },
+       {
+        "issuer": "AKAM",
+        "date": "2024-12-24",
+        "metric": "EV/Sales",
+        "period": "LTM",
+        "multiple": 4.074966242396462,
+        "source": "PAKAM"
+       },
+       {
+        "issuer": "AKAM",
+        "date": "2025-12-24",
+        "metric": "EV/Sales",
+        "period": "LTM",
+        "multiple": 3.6436138528095148,
+        "source": "PAKAM"
+       }
+      ],
+      "historyMedian": 3.37130116384772,
+      "current": [
+       {
+        "issuer": "FSLY",
+        "date": "2026-12-24",
+        "metric": "EV/Sales",
+        "period": "LTM",
+        "multiple": 4.496767680419611,
+        "source": "PFSLY"
+       },
+       {
+        "issuer": "AKAM",
+        "date": "2026-12-24",
+        "metric": "EV/Sales",
+        "period": "LTM",
+        "multiple": 4.650211577350738,
+        "source": "PAKAM"
+       }
+      ],
+      "currentMedian": 4.5734896288851745,
+      "cases": {
+       "low": {
+        "growth": 0.04,
+        "margin": 0.1,
+        "investment": 0.5,
+        "cost": 0.12,
+        "years": 5,
+        "anchor": "history",
+        "adjustment": -0.25,
+        "multiple": 2.52847587288579,
+        "reason": "Competencia por precio. Un margen un cuarto inferior al normal comprime la referencia histórica.",
+        "mechanism": "Escenarios de régimen. Crecimiento de ventas, margen EBIT, fracción reinvertida del NOPAT y WACC son condiciones de contraste a cinco años, no parámetros ajustados por regresión. Estrés uniforme de un cuarto de la mediana inferior.",
+        "refs": [
+         "PFSLY",
+         "PAKAM",
+         "FSLY2026",
+         "AKAM2026"
+        ]
+       },
+       "central": {
+        "growth": 0.09,
+        "margin": 0.14,
+        "investment": 0.45,
+        "cost": 0.105,
+        "years": 5,
+        "anchor": "history",
+        "adjustment": 0.0,
+        "multiple": 3.37130116384772,
+        "reason": "Vuelven los precios relativos de 2023–25 si la adopción sigue creciendo con márgenes positivos.",
+        "mechanism": "Escenarios de régimen. Crecimiento de ventas, margen EBIT, fracción reinvertida del NOPAT y WACC son condiciones de contraste a cinco años, no parámetros ajustados por regresión. Estrés uniforme de un cuarto de la mediana inferior.",
+        "refs": [
+         "PFSLY",
+         "PAKAM",
+         "FSLY2026",
+         "AKAM2026"
+        ]
+       },
+       "high": {
+        "growth": 0.14,
+        "margin": 0.18,
+        "investment": 0.4,
+        "cost": 0.095,
+        "years": 5,
+        "anchor": "current",
+        "adjustment": 0.0,
+        "multiple": 4.5734896288851745,
+        "reason": "Mantener el régimen de diciembre exige expansión prolongada y menor coste financiero.",
+        "mechanism": "Escenarios de régimen. Crecimiento de ventas, margen EBIT, fracción reinvertida del NOPAT y WACC son condiciones de contraste a cinco años, no parámetros ajustados por regresión. Estrés uniforme de un cuarto de la mediana inferior.",
+        "refs": [
+         "PFSLY",
+         "PAKAM",
+         "FSLY2026",
+         "AKAM2026"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "plan_sha256": "f911f111626b283ef07b634fc81beafef974386a35d95aaea02a08ca01eecc3b",
+  "consolidated": "sales",
+  "otherDrivers": {
+   "margin": "Rentabilidad operativa",
+   "fcff": "Flujo económico",
+   "shares": "Derechos al cierre antes de la liquidación cubierta"
+  },
+  "paths": {
+   "red": {
+    "margin": "EBIT tras remuneración",
+    "investment": "CapEx operativo",
+    "cash": "Prepago neto estimado",
+    "mix": "Plataforma y seguridad, incluyendo consumo de servicios del acuerdo.",
+    "rows": [
+     {
+      "year": 2026,
+      "low": 2993,
+      "high": 2994,
+      "sales": 2993.5,
+      "calculation": "Anterior por DBNR más captación"
+     },
+     {
+      "year": 2027,
+      "low": 3651.46,
+      "high": 4431.12,
+      "sales": 4071.1600000000003,
+      "calculation": "Anterior por DBNR más captación"
+     },
+     {
+      "year": 2028,
+      "low": 4272.2082,
+      "high": 6513.7464,
+      "sales": 5414.6428000000005,
+      "calculation": "Anterior por DBNR más captación"
+     },
+     {
+      "year": 2029,
+      "low": 4870.317348,
+      "high": 9444.93228,
+      "sales": 7039.035640000001,
+      "calculation": "Anterior por DBNR más captación"
+     },
+     {
+      "year": 2030,
+      "low": 5503.45860324,
+      "high": 13506.253160400001,
+      "sales": 8939.575262800001,
+      "calculation": "Anterior por DBNR más captación"
+     },
+     {
+      "year": 2031,
+      "low": 6108.8390495964,
+      "high": 19043.816956164002,
+      "sales": 11174.469078500002,
+      "calculation": "Anterior por DBNR más captación"
+     }
+    ]
+   },
+   "cpu": {
+    "margin": "Coste de caja más depreciación",
+    "investment": "2300 antes de ocupación",
+    "cash": "45 días de cobro supuestos",
+    "mix": "CPU dedicada bajo el contrato de diciembre.",
+    "rows": [
+     {
+      "year": 2026,
+      "low": 0,
+      "high": 0,
+      "zeroReason": "Sin capacidad dedicada aceptada en 2026",
+      "sales": 0,
+      "calculation": "7900/7 por uso"
+     },
+     {
+      "year": 2027,
+      "low": 0,
+      "high": 564.2857142857143,
+      "sales": 409.1071428571429,
+      "calculation": "7900/7 por uso"
+     },
+     {
+      "year": 2028,
+      "low": 0,
+      "high": 1128.5714285714287,
+      "sales": 1128.5714285714287,
+      "calculation": "7900/7 por uso"
+     },
+     {
+      "year": 2029,
+      "low": 0,
+      "high": 1128.5714285714287,
+      "sales": 1128.5714285714287,
+      "calculation": "7900/7 por uso"
+     },
+     {
+      "year": 2030,
+      "low": 0,
+      "high": 1128.5714285714287,
+      "sales": 1128.5714285714287,
+      "calculation": "7900/7 por uso"
+     },
+     {
+      "year": 2031,
+      "low": 0,
+      "high": 1128.5714285714287,
+      "sales": 1128.5714285714287,
+      "calculation": "7900/7 por uso"
+     }
+    ]
+   }
+  },
+  "relative": {
+   "metric": "EV/Sales",
+   "period": "LTM",
+   "horizon": 2031,
+   "contrary": "Un empaquetado más barato rebajaría la expansión. La demanda de agentes podría mantener las primas.",
+   "refutation": "Separar la red recurrente de un contrato finito y ensayar la mediana actual y la prima nula.",
+   "decision": "Margen GAAP de red frente al margen normalizado sectorial. En CPU se valora sólo el saldo de servicio hasta 2034.",
+   "doubleCount": "El crecimiento previo no se premia dos veces. El desembolso reduce caja y la base de depreciación sólo afecta al impuesto del flujo remanente.",
+   "review": "Tras la guía anual, la primera entrega y cada vencimiento.",
+   "businesses": {
+    "red": {
+     "basis": 11174.469078500002,
+     "cases": {
+      "low": {
+       "premium": 0.2666666666666666,
+       "multiple": 11.733017235902517,
+       "reason": "EBIT de red por dólar de ventas frente a margen normalizado.",
+       "advantage": "Venta cruzada en red compartida",
+       "risk": "Caída del margen",
+       "falsifier": "EBIT de plataforma bajo 15 % en 2031",
+       "refs": [
+        "P3",
+        "E6",
+        "N202609"
+       ]
+      },
+      "central": {
+       "premium": -0.050000000000000155,
+       "multiple": 11.733017235902516,
+       "reason": "EBIT de red por dólar de ventas frente a margen normalizado.",
+       "advantage": "Venta cruzada en red compartida",
+       "risk": "Caída del margen",
+       "falsifier": "EBIT de plataforma bajo 15 % en 2031",
+       "refs": [
+        "P3",
+        "E6",
+        "N202609"
+       ]
+      },
+      "high": {
+       "premium": -0.2083333333333336,
+       "multiple": 12.363662750722037,
+       "reason": "EBIT de red por dólar de ventas frente a margen normalizado.",
+       "advantage": "Venta cruzada en red compartida",
+       "risk": "Caída del margen",
+       "falsifier": "EBIT de plataforma bajo 15 % en 2031",
+       "refs": [
+        "P3",
+        "E6",
+        "N202609"
+       ]
+      }
+     }
+    },
+    "cpu": {
+     "basis": 1128.5714285714287,
+     "cases": {
+      "low": {
+       "premium": -0.4254043974004865,
+       "multiple": 1.4528511178391414,
+       "reason": "Los tramos duran siete años desde su entrega.",
+       "advantage": "Capacidad contratada y financiada",
+       "risk": "Cancelación y créditos de disponibilidad",
+       "falsifier": "Renovación vinculante o cambio de pagos",
+       "refs": [
+        "P3",
+        "E6",
+        "N202609"
+       ]
+      },
+      "central": {
+       "premium": -0.5580360710032892,
+       "multiple": 1.4899935082053222,
+       "reason": "Los tramos duran siete años desde su entrega.",
+       "advantage": "Capacidad contratada y financiada",
+       "risk": "Cancelación y créditos de disponibilidad",
+       "falsifier": "Renovación vinculante o cambio de pagos",
+       "refs": [
+        "P3",
+        "E6",
+        "N202609"
+       ]
+      },
+      "high": {
+       "premium": -0.6685967269383588,
+       "multiple": 1.5156694323260171,
+       "reason": "Los tramos duran siete años desde su entrega.",
+       "advantage": "Capacidad contratada y financiada",
+       "risk": "Cancelación y créditos de disponibilidad",
+       "falsifier": "Renovación vinculante o cambio de pagos",
+       "refs": [
+        "P3",
+        "E6",
+        "N202609"
+       ]
+      }
+     }
+    }
+   },
+   "cases": {
+    "low": {
+     "sector": 8.645151451410545,
+     "premium": 0.24809916392059006,
+     "multiple": 10.790006298472377,
+     "price": 355.1669304193288
+    },
+    "central": {
+     "sector": 11.526868601880727,
+     "premium": -0.06363004701861685,
+     "multiple": 10.793413410765638,
+     "price": 355.27238316807177
+    },
+    "high": {
+     "sector": 14.604201180628742,
+     "premium": -0.22155520459695377,
+     "multiple": 11.368564400079467,
+     "price": 373.07374911815765
+    }
+   },
+   "noPremium": 377.97338604838785,
+   "unchangedSector": 444.02188098114095
+  },
+  "exit": {
+   "metric": "EV/Sales",
+   "unit": "M USD",
+   "selection": "Margen GAAP de red frente al margen normalizado sectorial. En CPU se valora sólo el saldo de servicio hasta 2034.",
+   "persistence": "No identificada a cinco años. Se aplica una mediana histórica y se contrasta con FCFF.",
+   "doubleCount": "El crecimiento previo no se premia dos veces. El desembolso reduce caja y la base de depreciación sólo afecta al impuesto del flujo remanente.",
+   "base": {
+    "basis": 12303.040507071431,
+    "multiple": 10.793413410765638,
+    "bridge": 8430.226318302835,
+    "shares": 397.5035364730598,
+    "price": 355.27238316807177,
+    "reason": "Expansión en cohorte con EV/ventas agregado fijo"
+   },
+   "lower": {
+    "basis": 11469.997951771431,
+    "multiple": 10.793413410765638,
+    "bridge": 8028.403780331285,
+    "shares": 397.5035364730598,
+    "price": 331.6419135892894,
+    "reason": "Expansión en cohorte con EV/ventas agregado fijo"
+   },
+   "upper": {
+    "basis": 13188.909440689433,
+    "multiple": 10.793413410765638,
+    "bridge": 8852.398197009048,
+    "shares": 397.5035364730598,
+    "price": 380.3884402366006,
+    "reason": "Expansión en cohorte con EV/ventas agregado fijo"
+   },
+   "repriced": {
+    "basis": 12303.040507071431,
+    "multiple": 11.368564400079467,
+    "bridge": 8430.226318302835,
+    "shares": 397.5035364730598,
+    "price": 373.07374911815765,
+    "reason": "Reprecio con operaciones fijas"
+   }
+  },
+  "revision": {
+   "first": true,
+   "scope": "Primera aplicación del método sectorial a NET.",
+   "changes": "Guía, cliente CPU, unitización y dos vencimientos frente a octubre.",
+   "recheck": "Verificar entrega, gasto y nuevos derechos en 10-K."
+  }
+ },
+ "cases": [
+  {
+   "name": "Bajista",
+   "rows": [
+    {
+     "year": 2027,
+     "red": 3652.0699999999997,
+     "cpu": 126.96428571428572,
+     "sales": 3779.0342857142855,
+     "salesg": 0.2624133241069937,
+     "redg": 0.21999999999999997,
+     "db": 1.14,
+     "adds": 0.08,
+     "gm": 0.6849999999999999,
+     "rd": 0.18,
+     "ga": 0.07,
+     "sm": 0.2649999999999999,
+     "adj": 0.17,
+     "adjop": 651.1786857142857,
+     "sbc": 657.3725999999999,
+     "coreM": -0.019999999999999983,
+     "cpuOp": 30.326785714285727,
+     "op": -42.71461428571421,
+     "margin": -0.011303050212374722,
+     "nop": -42.71461428571421,
+     "da": 365.6505857142857,
+     "invCore": 620.8519,
+     "invCpu": 1150.0,
+     "capex": 1770.8519000000001,
+     "wc": -10.689668884540106,
+     "tax": 0.0,
+     "reinv": 1394.5116454011743,
+     "fcff": -1437.2262596868884,
+     "fcf": -779.8536596868885,
+     "norm": -32.02494540117411,
+     "open": 4077.3839,
+     "principal": 0,
+     "shares": 370.832136,
+     "cash": 3297.530240313112,
+     "debt": 4500
+    },
+    {
+     "year": 2028,
+     "red": 4272.921899999999,
+     "cpu": 564.2857142857143,
+     "sales": 4837.207614285714,
+     "salesg": 0.2800115713613909,
+     "redg": 0.16999999999999993,
+     "db": 1.1,
+     "adds": 0.07,
+     "gm": 0.695,
+     "rd": 0.175,
+     "ga": 0.06,
+     "sm": 0.28,
+     "adj": 0.18,
+     "adjop": 739.6259419999999,
+     "sbc": 683.6675039999999,
+     "coreM": 0.00999999999999999,
+     "cpuOp": -29.499999999999943,
+     "op": 13.229219000000008,
+     "margin": 0.0027348875745854253,
+     "nop": 10.186498630000006,
+     "da": 713.1343995714285,
+     "invCore": 683.6675039999999,
+     "invCpu": 0,
+     "capex": 683.6675039999999,
+     "wc": 29.08226450880628,
+     "tax": 3.042720370000002,
+     "reinv": -0.38463106262232927,
+     "fcff": 10.571129692622335,
+     "fcf": 694.2386336926222,
+     "norm": -18.895765878806206,
+     "open": 3297.530240313112,
+     "principal": 0,
+     "shares": 381.95710008,
+     "cash": 3991.7688740057347,
+     "debt": 4500
+    },
+    {
+     "year": 2029,
+     "red": 4871.130965999999,
+     "cpu": 564.2857142857143,
+     "sales": 5435.4166802857135,
+     "salesg": 0.12366826353148674,
+     "redg": 0.1399999999999999,
+     "db": 1.08,
+     "adds": 0.06,
+     "gm": 0.695,
+     "rd": 0.17,
+     "ga": 0.05,
+     "sm": 0.2849999999999999,
+     "adj": 0.19,
+     "adjop": 896.0148835399998,
+     "sbc": 730.6696448999998,
+     "coreM": 0.030000000000000006,
+     "cpuOp": -29.499999999999943,
+     "op": 116.63392898000004,
+     "margin": 0.021458139428947913,
+     "nop": 89.80812531460003,
+     "da": 766.9732155114284,
+     "invCore": 730.6696448999998,
+     "invCpu": 0,
+     "capex": 730.6696448999998,
+     "wc": -23.92836263999998,
+     "tax": 26.82580366540001,
+     "reinv": -60.23193325142863,
+     "fcff": 150.04005856602868,
+     "fcf": 880.7097034660285,
+     "norm": 113.73648795460001,
+     "open": 3991.7688740057347,
+     "principal": 0,
+     "shares": 393.4158130824,
+     "cash": 4872.478577471764,
+     "debt": 4500
+    },
+    {
+     "year": 2030,
+     "red": 5504.377991579998,
+     "cpu": 564.2857142857143,
+     "sales": 6068.6637058657125,
+     "salesg": 0.11650386029773752,
+     "redg": 0.1299999999999999,
+     "db": 1.07,
+     "adds": 0.06,
+     "gm": 0.705,
+     "rd": 0.165,
+     "ga": 0.045,
+     "sm": 0.29499999999999993,
+     "adj": 0.2,
+     "adjop": 1071.3755983159997,
+     "sbc": 715.5691389053998,
+     "coreM": 0.060000000000000005,
+     "cpuOp": -29.499999999999943,
+     "op": 300.76267949479995,
+     "margin": 0.04955995159265384,
+     "nop": 231.58726321099596,
+     "da": 823.9654478136283,
+     "invCore": 770.6129188211997,
+     "invCpu": 0,
+     "capex": 770.6129188211997,
+     "wc": -25.32988102319996,
+     "tax": 69.175416283804,
+     "reinv": -78.68241001562853,
+     "fcff": 310.2696732266245,
+     "fcf": 1025.8388121320243,
+     "norm": 256.9171442341958,
+     "open": 4872.478577471764,
+     "principal": 2000,
+     "shares": 405.218287474872,
+     "cash": 3898.317389603788,
+     "debt": 2500
+    },
+    {
+     "year": 2031,
+     "red": 6109.859570653798,
+     "cpu": 564.2857142857143,
+     "sales": 6674.145284939513,
+     "salesg": 0.09977181277792146,
+     "redg": 0.1100000000000001,
+     "db": 1.06,
+     "adds": 0.05,
+     "gm": 0.705,
+     "rd": 0.16,
+     "ga": 0.04,
+     "sm": 0.29499999999999993,
+     "adj": 0.21,
+     "adjop": 1253.5705098372975,
+     "sbc": 733.1831484784558,
+     "coreM": 0.08,
+     "cpuOp": -29.499999999999943,
+     "op": 459.28876565230394,
+     "margin": 0.06881611742685736,
+     "nop": 353.652349552274,
+     "da": 878.4587899302703,
+     "invCore": 794.2817441849937,
+     "invCpu": 0,
+     "capex": 794.2817441849937,
+     "wc": -24.21926316295201,
+     "tax": 105.6364161000299,
+     "reinv": -108.3963089082286,
+     "fcff": 462.0486584605026,
+     "fcf": 1195.2318069389585,
+     "norm": 377.87161271522604,
+     "open": 3898.317389603788,
+     "principal": 2500,
+     "shares": 417.37483609911817,
+     "cash": 2593.5491965427464,
+     "debt": 0
+    }
+   ],
+   "qtr": [
+    {
+     "q": "4T26",
+     "capCPU": 1150.0,
+     "debt": 0,
+     "cash": 4077.3839
+    },
+    {
+     "prior": 4077.3839,
+     "q": "1T27",
+     "capCPU": 460.0,
+     "debt": 0,
+     "cash": 3697.011
+    },
+    {
+     "prior": 3697.011,
+     "q": "2T27",
+     "capCPU": 460.0,
+     "debt": 0,
+     "cash": 3316.6381
+    },
+    {
+     "prior": 3316.6381,
+     "q": "3T27",
+     "capCPU": 230.0,
+     "debt": 0,
+     "cash": 3166.2652000000003
+    },
+    {
+     "prior": 3166.2652000000003,
+     "q": "4T27",
+     "capCPU": 0,
+     "debt": 0,
+     "cash": 3297.530240313112
+    },
+    {
+     "prior": 3297.530240313112,
+     "q": "1T28",
+     "capCPU": 0,
+     "debt": 0,
+     "cash": 3471.0898987362675
+    },
+    {
+     "prior": 3471.0898987362675,
+     "q": "2T28",
+     "capCPU": 0,
+     "debt": 0,
+     "cash": 3644.6495571594232
+    },
+    {
+     "prior": 3644.6495571594232,
+     "q": "3T28",
+     "capCPU": 0,
+     "debt": 0,
+     "cash": 3818.209215582579
+    },
+    {
+     "prior": 3818.209215582579,
+     "q": "4T28",
+     "capCPU": 0,
+     "debt": 0,
+     "cash": 3991.7688740057347
+    },
+    {
+     "prior": 3991.7688740057347,
+     "q": "1T29",
+     "capCPU": 0,
+     "debt": 0,
+     "cash": 4211.946299872242
+    },
+    {
+     "prior": 4211.946299872242,
+     "q": "2T29",
+     "capCPU": 0,
+     "debt": 0,
+     "cash": 4432.123725738749
+    },
+    {
+     "prior": 4432.123725738749,
+     "q": "3T29",
+     "capCPU": 0,
+     "debt": 0,
+     "cash": 4652.301151605257
+    },
+    {
+     "prior": 4652.301151605257,
+     "q": "4T29",
+     "capCPU": 0,
+     "debt": 0,
+     "cash": 4872.478577471764
+    },
+    {
+     "prior": 4872.478577471764,
+     "q": "1T30",
+     "capCPU": 0,
+     "debt": 0,
+     "cash": 5128.93828050477
+    },
+    {
+     "prior": 3128.93828050477,
+     "q": "2T30",
+     "capCPU": 0,
+     "debt": 2000,
+     "cash": 3385.397983537776
+    },
+    {
+     "prior": 3385.397983537776,
+     "q": "3T30",
+     "capCPU": 0,
+     "debt": 0,
+     "cash": 3641.857686570782
+    },
+    {
+     "prior": 3641.857686570782,
+     "q": "4T30",
+     "capCPU": 0,
+     "debt": 0,
+     "cash": 3898.317389603788
+    },
+    {
+     "prior": 3898.317389603788,
+     "q": "1T31",
+     "capCPU": 0,
+     "debt": 0,
+     "cash": 4197.1253413385275
+    },
+    {
+     "prior": 4197.1253413385275,
+     "q": "2T31",
+     "capCPU": 0,
+     "debt": 0,
+     "cash": 4495.933293073267
+    },
+    {
+     "prior": 1995.9332930732671,
+     "q": "3T31",
+     "capCPU": 0,
+     "debt": 2500,
+     "cash": 2294.7412448080067
+    },
+    {
+     "prior": 2294.7412448080067,
+     "q": "4T31",
+     "capCPU": 0,
+     "debt": 0,
+     "cash": 2593.5491965427464
+    }
+   ],
+   "mincash": 1995.9332930732671,
+   "guide": 2993.5,
+   "profit": 492.5,
+   "sales4": 875.1709999999998,
+   "profit4": 186.20800000000003,
+   "op26": -333.19390999999996,
+   "opening": 4077.3839,
+   "fcf26": -828.7710999999999,
+   "mc": 4.940217783537903,
+   "vcpu": 650.4471255435827,
+   "mu": 4.619989933540408,
+   "me": 67.13528903241105,
+   "ev": 30834.48403140673,
+   "bridge": 2593.5491965427464,
+   "pre": 417.37483609911817,
+   "final": 417.37483609911817,
+   "px": 80.0911562862189,
+   "cagr": -0.27307723607020007,
+   "c5": -0.2739336389253817,
+   "entry": 39.71674384587843,
+   "path": [
+    {
+     "year": 2032,
+     "g": 0.09857142857142866,
+     "sales": 6712.117156903959,
+     "op": 536.9693725523167,
+     "nop": 413.46641686528386,
+     "re": 185.25443353054945,
+     "fcff": 228.2119833347344,
+     "pv": 206.52668175089087
+    },
+    {
+     "year": 2033,
+     "g": 0.08714285714285722,
+     "sales": 7297.030223434162,
+     "op": 583.7624178747329,
+     "nop": 449.49706176354437,
+     "re": 178.0475374517937,
+     "fcff": 271.4495243117507,
+     "pv": 222.31283086894263
+    },
+    {
+     "year": 2034,
+     "g": 0.07571428571428576,
+     "sales": 7849.519654637034,
+     "op": 627.9615723709628,
+     "nop": 483.5304107256414,
+     "re": 166.40981667830528,
+     "fcff": 317.1205940473361,
+     "pv": 235.03774528675967
+    },
+    {
+     "year": 2035,
+     "g": 0.06428571428571433,
+     "sales": 8354.13163243513,
+     "op": 668.3305305948104,
+     "nop": 514.614508558004,
+     "re": 150.37436938383243,
+     "fcff": 364.24013917417153,
+     "pv": 244.30856408137524
+    },
+    {
+     "year": 2036,
+     "g": 0.05285714285714289,
+     "sales": 8795.70716157813,
+     "op": 703.6565729262504,
+     "nop": 541.8155611532128,
+     "re": 130.1764659913564,
+     "fcff": 411.6390951618564,
+     "pv": 249.86488405701368
+    },
+    {
+     "year": 2037,
+     "g": 0.04142857142857144,
+     "sales": 9160.100743986366,
+     "op": 732.8080595189093,
+     "nop": 564.2622058295602,
+     "re": 106.25716863024188,
+     "fcff": 458.00503719931834,
+     "pv": 251.59186028315492
+    },
+    {
+     "year": 2038,
+     "g": 0.03,
+     "sales": 9434.903766305957,
+     "op": 754.7923013044766,
+     "nop": 581.190072004447,
+     "re": 79.25319163697004,
+     "fcff": 501.93688036747693,
+     "pv": 249.5244810149458
+    }
+   ],
+   "pv": 3426.8028726052557,
+   "tv": 6893.266490380017,
+   "dcfcpu": 667.6857953921202,
+   "dcfev": 5753.655715340458,
+   "sdcf": 417.37483609911817,
+   "dcf": 19.999300844052108,
+   "status": "condicionado",
+   "w": 0.105,
+   "g": 0.03,
+   "ro": 0.22,
+   "key": "low",
+   "variants": {
+    "low": [
+     4.940217783537903,
+     650.4471255435827,
+     30834.48403140673
+    ],
+    "central": [
+     4.940217783537902,
+     667.6857953921202,
+     30851.722701255265
+    ],
+    "high": [
+     5.205752737146122,
+     679.6124556948187,
+     32486.030639204262
+    ]
+   }
+  },
+  {
+   "name": "Central",
+   "rows": [
+    {
+     "year": 2027,
+     "red": 4071.1600000000003,
+     "cpu": 409.1071428571429,
+     "sales": 4480.267142857143,
+     "salesg": 0.49666515545586876,
+     "redg": 0.3600000000000001,
+     "db": 1.21,
+     "adds": 0.15,
+     "gm": 0.71,
+     "rd": 0.18,
+     "ga": 0.07,
+     "sm": 0.25,
+     "adj": 0.21,
+     "adjop": 1038.575742857143,
+     "sbc": 692.0972000000002,
+     "coreM": 0.029999999999999978,
+     "cpuOp": 183.63214285714292,
+     "op": 305.76694285714285,
+     "margin": 0.06824748014069314,
+     "nop": 235.44054599999998,
+     "da": 485.51154285714284,
+     "invCore": 651.3856000000001,
+     "invCpu": 1150.0,
+     "capex": 1801.3856,
+     "wc": 7.331466927592942,
+     "tax": 70.32639685714285,
+     "reinv": 1323.2055240704503,
+     "fcff": -1087.7649780704503,
+     "fcf": -395.66777807045014,
+     "norm": 228.10907907240704,
+     "open": 4077.3839,
+     "principal": 0,
+     "shares": 367.23182399999996,
+     "cash": 3681.71612192955,
+     "debt": 4500
+    },
+    {
+     "year": 2028,
+     "red": 5414.6428000000005,
+     "cpu": 1128.5714285714287,
+     "sales": 6543.214228571429,
+     "salesg": 0.4604518034160592,
+     "redg": 0.33000000000000007,
+     "db": 1.2,
+     "adds": 0.13,
+     "gm": 0.72,
+     "rd": 0.175,
+     "ga": 0.06,
+     "sm": 0.24499999999999994,
+     "adj": 0.24,
+     "adjop": 1806.0857005714288,
+     "sbc": 812.1964200000001,
+     "coreM": 0.08,
+     "cpuOp": 506.57142857142867,
+     "op": 939.7428525714288,
+     "margin": 0.1436209819430903,
+     "nop": 723.6019964800001,
+     "da": 815.8892805714286,
+     "invCore": 812.1964200000001,
+     "invCpu": 0,
+     "capex": 812.1964200000001,
+     "wc": 34.961764320939324,
+     "tax": 216.14085609142862,
+     "reinv": 31.268903749510855,
+     "fcff": 692.3330927304893,
+     "fcf": 1504.5295127304894,
+     "norm": 688.6402321590608,
+     "open": 3681.71612192955,
+     "principal": 0,
+     "shares": 374.57646048,
+     "cash": 5186.245634660039,
+     "debt": 4500
+    },
+    {
+     "year": 2029,
+     "red": 7039.035640000001,
+     "cpu": 1128.5714285714287,
+     "sales": 8167.607068571429,
+     "salesg": 0.24825609910599722,
+     "redg": 0.30000000000000004,
+     "db": 1.18,
+     "adds": 0.12,
+     "gm": 0.72,
+     "rd": 0.17,
+     "ga": 0.05,
+     "sm": 0.23999999999999994,
+     "adj": 0.26,
+     "adjop": 2336.720694971429,
+     "sbc": 915.0746332000001,
+     "coreM": 0.12000000000000001,
+     "cpuOp": 506.57142857142867,
+     "op": 1351.2557053714288,
+     "margin": 0.16544083157121964,
+     "nop": 1040.4668931360002,
+     "da": 962.0846361714287,
+     "invCore": 985.4649896000002,
+     "invCpu": 0,
+     "capex": 985.4649896000002,
+     "wc": -64.97571360000002,
+     "tax": 310.7888122354286,
+     "reinv": -41.59536017142848,
+     "fcff": 1082.0622533074286,
+     "fcf": 1997.1368865074287,
+     "norm": 1105.4426067360002,
+     "open": 5186.245634660039,
+     "principal": 0,
+     "shares": 382.0679896896,
+     "cash": 7183.382521167468,
+     "debt": 4500
+    },
+    {
+     "year": 2030,
+     "red": 8939.575262800001,
+     "cpu": 1128.5714285714287,
+     "sales": 10068.14669137143,
+     "salesg": 0.23269234267074235,
+     "redg": 0.27,
+     "db": 1.16,
+     "adds": 0.11,
+     "gm": 0.73,
+     "rd": 0.165,
+     "ga": 0.045,
+     "sm": 0.23999999999999988,
+     "adj": 0.28,
+     "adjop": 3009.652502155429,
+     "sbc": 983.3532789080001,
+     "coreM": 0.16000000000000003,
+     "cpuOp": 506.57142857142867,
+     "op": 1936.903470619429,
+     "margin": 0.19237934547371938,
+     "nop": 1491.4156723769604,
+     "da": 1133.1332022234287,
+     "invCore": 1162.1447841640002,
+     "invCpu": 0,
+     "capex": 1162.1447841640002,
+     "wc": -76.021584912,
+     "tax": 445.4877982424687,
+     "reinv": -47.01000297142856,
+     "fcff": 1538.425675348389,
+     "fcf": 2521.778954256389,
+     "norm": 1567.4372572889606,
+     "open": 7183.382521167468,
+     "principal": 2000,
+     "shares": 389.709349483392,
+     "cash": 7705.161475423856,
+     "debt": 2500
+    },
+    {
+     "year": 2031,
+     "red": 11174.469078500002,
+     "cpu": 1128.5714285714287,
+     "sales": 12303.040507071431,
+     "salesg": 0.2219766839129731,
+     "redg": 0.25,
+     "db": 1.15,
+     "adds": 0.1,
+     "gm": 0.73,
+     "rd": 0.16,
+     "ga": 0.04,
+     "sm": 0.22999999999999993,
+     "adj": 0.3,
+     "adjop": 3858.9121521214292,
+     "sbc": 1117.4469078500003,
+     "coreM": 0.18999999999999997,
+     "cpuOp": 506.57142857142867,
+     "op": 2629.720553486429,
+     "margin": 0.21374558199454366,
+     "nop": 2024.88482618455,
+     "da": 1334.2736456364287,
+     "invCore": 1340.93628942,
+     "invCpu": 0,
+     "capex": 1340.93628942,
+     "wc": -89.39575262800005,
+     "tax": 604.8357273018787,
+     "reinv": -82.73310884442864,
+     "fcff": 2107.6179350289785,
+     "fcf": 3225.064842878979,
+     "norm": 2114.28057881255,
+     "open": 7705.161475423856,
+     "principal": 2500,
+     "shares": 397.5035364730598,
+     "cash": 8430.226318302835,
+     "debt": 0
+    }
+   ],
+   "qtr": [
+    {
+     "q": "4T26",
+     "capCPU": 1150.0,
+     "debt": 0,
+     "cash": 4077.3839
+    },
+    {
+     "prior": 4077.3839,
+     "q": "1T27",
+     "capCPU": 460.0,
+     "debt": 0,
+     "cash": 3742.891600785714
+    },
+    {
+     "prior": 3742.891600785714,
+     "q": "2T27",
+     "capCPU": 460.0,
+     "debt": 0,
+     "cash": 3408.3993015714286
+    },
+    {
+     "prior": 3408.3993015714286,
+     "q": "3T27",
+     "capCPU": 230.0,
+     "debt": 0,
+     "cash": 3406.132577210372
+    },
+    {
+     "prior": 3406.132577210372,
+     "q": "4T27",
+     "capCPU": 0,
+     "debt": 0,
+     "cash": 3681.71612192955
+    },
+    {
+     "prior": 3681.71612192955,
+     "q": "1T28",
+     "capCPU": 0,
+     "debt": 0,
+     "cash": 4057.848500112172
+    },
+    {
+     "prior": 4057.8485001121726,
+     "q": "2T28",
+     "capCPU": 0,
+     "debt": 0,
+     "cash": 4433.980878294795
+    },
+    {
+     "prior": 4433.980878294795,
+     "q": "3T28",
+     "capCPU": 0,
+     "debt": 0,
+     "cash": 4810.113256477417
+    },
+    {
+     "prior": 4810.113256477417,
+     "q": "4T28",
+     "capCPU": 0,
+     "debt": 0,
+     "cash": 5186.245634660039
+    },
+    {
+     "prior": 5186.245634660039,
+     "q": "1T29",
+     "capCPU": 0,
+     "debt": 0,
+     "cash": 5685.529856286897
+    },
+    {
+     "prior": 5685.529856286897,
+     "q": "2T29",
+     "capCPU": 0,
+     "debt": 0,
+     "cash": 6184.814077913754
+    },
+    {
+     "prior": 6184.814077913754,
+     "q": "3T29",
+     "capCPU": 0,
+     "debt": 0,
+     "cash": 6684.098299540611
+    },
+    {
+     "prior": 6684.098299540611,
+     "q": "4T29",
+     "capCPU": 0,
+     "debt": 0,
+     "cash": 7183.382521167468
+    },
+    {
+     "prior": 7183.382521167468,
+     "q": "1T30",
+     "capCPU": 0,
+     "debt": 0,
+     "cash": 7813.827259731565
+    },
+    {
+     "prior": 5813.827259731565,
+     "q": "2T30",
+     "capCPU": 0,
+     "debt": 2000,
+     "cash": 6444.271998295662
+    },
+    {
+     "prior": 6444.271998295662,
+     "q": "3T30",
+     "capCPU": 0,
+     "debt": 0,
+     "cash": 7074.716736859759
+    },
+    {
+     "prior": 7074.716736859759,
+     "q": "4T30",
+     "capCPU": 0,
+     "debt": 0,
+     "cash": 7705.161475423856
+    },
+    {
+     "prior": 7705.161475423856,
+     "q": "1T31",
+     "capCPU": 0,
+     "debt": 0,
+     "cash": 8511.427686143601
+    },
+    {
+     "prior": 8511.427686143601,
+     "q": "2T31",
+     "capCPU": 0,
+     "debt": 0,
+     "cash": 9317.693896863346
+    },
+    {
+     "prior": 6817.693896863346,
+     "q": "3T31",
+     "capCPU": 0,
+     "debt": 2500,
+     "cash": 7623.960107583091
+    },
+    {
+     "prior": 7623.960107583091,
+     "q": "4T31",
+     "capCPU": 0,
+     "debt": 0,
+     "cash": 8430.226318302835
+    }
+   ],
+   "mincash": 3406.132577210372,
+   "guide": 2993.5,
+   "profit": 492.5,
+   "sales4": 875.1709999999998,
+   "profit4": 186.20800000000003,
+   "op26": -333.19390999999996,
+   "opening": 4077.3839,
+   "fcf26": -828.7710999999999,
+   "mc": 11.733017235902516,
+   "vcpu": 1681.5641021174351,
+   "mu": 10.793413410765638,
+   "me": 50.49654505158925,
+   "ev": 132791.80240221767,
+   "bridge": 8430.226318302835,
+   "pre": 397.5035364730598,
+   "final": 397.5035364730598,
+   "px": 355.27238316807177,
+   "cagr": -0.021846193266059077,
+   "c5": -0.02192604720315494,
+   "entry": 176.17753185352623,
+   "path": [
+    {
+     "year": 2032,
+     "g": 0.21857142857142858,
+     "sales": 13616.888748515003,
+     "op": 2587.2088622178503,
+     "nop": 1992.1508239077448,
+     "re": 1979.2147795966555,
+     "fcff": 12.93604431108929,
+     "pv": 11.706827430850037
+    },
+    {
+     "year": 2033,
+     "g": 0.18714285714285714,
+     "sales": 16165.192214308523,
+     "op": 3071.386520718619,
+     "nop": 2364.967620953337,
+     "re": 2011.7581710706954,
+     "fcff": 353.20944988264137,
+     "pv": 289.27290586404155
+    },
+    {
+     "year": 2034,
+     "g": 0.1557142857142857,
+     "sales": 18682.343573393708,
+     "op": 3549.645278944804,
+     "nop": 2733.226864787499,
+     "re": 1934.5566770249177,
+     "fcff": 798.6701877625812,
+     "pv": 591.9440228200688
+    },
+    {
+     "year": 2035,
+     "g": 0.12428571428571428,
+     "sales": 21004.29198894407,
+     "op": 3990.815477899373,
+     "nop": 3072.927917982517,
+     "re": 1736.004732886227,
+     "fcff": 1336.9231850962901,
+     "pv": 896.7210049351261
+    },
+    {
+     "year": 2036,
+     "g": 0.09285714285714283,
+     "sales": 22954.69053077459,
+     "op": 4361.391200847172,
+     "nop": 3358.2712246523224,
+     "re": 1417.4521402753305,
+     "fcff": 1940.819084376992,
+     "pv": 1178.0769640036674
+    },
+    {
+     "year": 2037,
+     "g": 0.061428571428571416,
+     "sales": 24364.76437766503,
+     "op": 4629.305231756355,
+     "nop": 3564.5650284523936,
+     "re": 995.3006248276162,
+     "fcff": 2569.2644036247775,
+     "pv": 1411.3513135575847
+    },
+    {
+     "year": 2038,
+     "g": 0.03,
+     "sales": 25095.70730899498,
+     "op": 4768.184388709045,
+     "nop": 3671.501979305965,
+     "re": 500.65936081444977,
+     "fcff": 3170.842618491515,
+     "pv": 1576.2995103685414
+    }
+   ],
+   "pv": 21647.846609061307,
+   "tv": 43546.238627283485,
+   "dcfcpu": 1681.5641021174351,
+   "dcfev": 29284.783260158623,
+   "sdcf": 397.5035364730598,
+   "dcf": 94.8796831170269,
+   "status": "condicionado",
+   "w": 0.105,
+   "g": 0.03,
+   "ro": 0.22,
+   "key": "central",
+   "variants": {
+    "low": [
+     11.733017235902517,
+     1639.6462615613168,
+     132749.88456166154
+    ],
+    "central": [
+     11.733017235902516,
+     1681.5641021174351,
+     132791.80240221767
+    ],
+    "high": [
+     12.363662750722037,
+     1710.5412164822194,
+     139867.9083214279
+    ]
+   }
+  },
+  {
+   "name": "Alcista",
+   "rows": [
+    {
+     "year": 2027,
+     "red": 4220.835,
+     "cpu": 485.28571428571433,
+     "sales": 4706.120714285715,
+     "salesg": 0.5721131499200651,
+     "redg": 0.4099999999999999,
+     "db": 1.24,
+     "adds": 0.17,
+     "gm": 0.73,
+     "rd": 0.18,
+     "ga": 0.07,
+     "sm": 0.25,
+     "adj": 0.23,
+     "adjop": 1217.7349071428573,
+     "sbc": 675.3336,
+     "coreM": 0.060000000000000005,
+     "cpuOp": 246.94285714285724,
+     "op": 500.19295714285727,
+     "margin": 0.1062856198364167,
+     "nop": 385.1485770000001,
+     "da": 521.1608642857143,
+     "invCore": 675.3336,
+     "invCpu": 1150.0,
+     "capex": 1825.3336,
+     "wc": 10.736345596868887,
+     "tax": 115.04438014285718,
+     "reinv": 1314.9090813111545,
+     "fcff": -929.7605043111544,
+     "fcf": -254.42690431115432,
+     "norm": 374.4122314031312,
+     "open": 4077.3839,
+     "principal": 0,
+     "shares": 365.7916992,
+     "cash": 3822.956995688846,
+     "debt": 4500
+    },
+    {
+     "year": 2028,
+     "red": 5909.169,
+     "cpu": 1128.5714285714287,
+     "sales": 7037.740428571428,
+     "salesg": 0.49544409415762347,
+     "redg": 0.3999999999999999,
+     "db": 1.24,
+     "adds": 0.16,
+     "gm": 0.74,
+     "rd": 0.175,
+     "ga": 0.06,
+     "sm": 0.23499999999999988,
+     "adj": 0.27,
+     "adjop": 2169.7613442857146,
+     "sbc": 827.28366,
+     "coreM": 0.12000000000000001,
+     "cpuOp": 574.2857142857144,
+     "op": 1283.3859942857143,
+     "margin": 0.1823576767730016,
+     "nop": 988.2072156,
+     "da": 860.3966385714285,
+     "invCore": 886.3753499999999,
+     "invCpu": 0,
+     "capex": 886.3753499999999,
+     "wc": 11.775837651663423,
+     "tax": 295.1787786857143,
+     "reinv": 37.75454908023481,
+     "fcff": 950.4526665197652,
+     "fcf": 1777.7363265197653,
+     "norm": 976.4313779483364,
+     "open": 3822.956995688846,
+     "principal": 0,
+     "shares": 371.64436638719997,
+     "cash": 5600.69332220861,
+     "debt": 4500
+    },
+    {
+     "year": 2029,
+     "red": 8154.653219999999,
+     "cpu": 1128.5714285714287,
+     "sales": 9283.224648571428,
+     "salesg": 0.3190632338305497,
+     "redg": 0.3799999999999999,
+     "db": 1.23,
+     "adds": 0.15,
+     "gm": 0.74,
+     "rd": 0.17,
+     "ga": 0.05,
+     "sm": 0.21999999999999992,
+     "adj": 0.3,
+     "adjop": 3020.681680285714,
+     "sbc": 978.5583863999999,
+     "coreM": 0.16999999999999998,
+     "cpuOp": 574.2857142857144,
+     "op": 1960.5767616857142,
+     "margin": 0.21119566054963698,
+     "nop": 1509.644106498,
+     "da": 1062.4902183714285,
+     "invCore": 1141.6514508,
+     "invCpu": 0,
+     "capex": 1141.6514508,
+     "wc": -89.81936879999998,
+     "tax": 450.9326551877143,
+     "reinv": -10.658136371428412,
+     "fcff": 1520.3022428694283,
+     "fcf": 2498.860629269428,
+     "norm": 1599.4634752979998,
+     "open": 5600.69332220861,
+     "principal": 0,
+     "shares": 377.5906762493952,
+     "cash": 8099.553951478038,
+     "debt": 4500
+    },
+    {
+     "year": 2030,
+     "red": 11090.3283792,
+     "cpu": 1128.5714285714287,
+     "sales": 12218.89980777143,
+     "salesg": 0.3162344196476776,
+     "redg": 0.3600000000000001,
+     "db": 1.22,
+     "adds": 0.14,
+     "gm": 0.75,
+     "rd": 0.165,
+     "ga": 0.045,
+     "sm": 0.21999999999999992,
+     "adj": 0.32,
+     "adjop": 4123.190795629715,
+     "sbc": 1109.03283792,
+     "coreM": 0.21,
+     "cpuOp": 574.2857142857144,
+     "op": 2903.254673917714,
+     "margin": 0.23760360749264794,
+     "nop": 2235.50609891664,
+     "da": 1326.7009826994286,
+     "invCore": 1441.742689296,
+     "invCpu": 0,
+     "capex": 1441.742689296,
+     "wc": -117.42700636800004,
+     "tax": 667.7485750010743,
+     "reinv": -2.385299771428606,
+     "fcff": 2237.8913986880684,
+     "fcf": 3346.9242366080684,
+     "norm": 2352.9331052846405,
+     "open": 8099.553951478038,
+     "principal": 2000,
+     "shares": 383.6321270693855,
+     "cash": 9446.478188086105,
+     "debt": 2500
+    },
+    {
+     "year": 2031,
+     "red": 14750.136744336001,
+     "cpu": 1128.5714285714287,
+     "sales": 15878.70817290743,
+     "salesg": 0.29952028600875336,
+     "redg": 0.33000000000000007,
+     "db": 1.2,
+     "adds": 0.13,
+     "gm": 0.75,
+     "rd": 0.16,
+     "ga": 0.04,
+     "sm": 0.2099999999999999,
+     "adj": 0.34,
+     "adjop": 5589.332207359956,
+     "sbc": 1180.01093954688,
+     "coreM": 0.25,
+     "cpuOp": 574.2857142857144,
+     "op": 4261.819900369715,
+     "margin": 0.2683984020590111,
+     "nop": 3281.60132328468,
+     "da": 1656.0837355616686,
+     "invCore": 1770.01640932032,
+     "invCpu": 0,
+     "capex": 1770.01640932032,
+     "wc": -146.39233460544006,
+     "tax": 980.2185770850344,
+     "reinv": -32.459660846788665,
+     "fcff": 3314.0609841314686,
+     "fcf": 4494.071923678349,
+     "norm": 3427.9936578901197,
+     "open": 9446.478188086105,
+     "principal": 2500,
+     "shares": 389.7702411024957,
+     "cash": 11440.550111764453,
+     "debt": 0
+    }
+   ],
+   "qtr": [
+    {
+     "q": "4T26",
+     "capCPU": 1150.0,
+     "debt": 0,
+     "cash": 4077.3839
+    },
+    {
+     "prior": 4077.3839,
+     "q": "1T27",
+     "capCPU": 460.0,
+     "debt": 0,
+     "cash": 3759.1774674642857
+    },
+    {
+     "prior": 3759.1774674642857,
+     "q": "2T27",
+     "capCPU": 460.0,
+     "debt": 0,
+     "cash": 3440.9710349285715
+    },
+    {
+     "prior": 3440.9710349285715,
+     "q": "3T27",
+     "capCPU": 230.0,
+     "debt": 0,
+     "cash": 3490.2338783224072
+    },
+    {
+     "prior": 3490.2338783224072,
+     "q": "4T27",
+     "capCPU": 0,
+     "debt": 0,
+     "cash": 3822.956995688846
+    },
+    {
+     "prior": 3822.956995688846,
+     "q": "1T28",
+     "capCPU": 0,
+     "debt": 0,
+     "cash": 4267.391077318787
+    },
+    {
+     "prior": 4267.391077318787,
+     "q": "2T28",
+     "capCPU": 0,
+     "debt": 0,
+     "cash": 4711.825158948728
+    },
+    {
+     "prior": 4711.825158948728,
+     "q": "3T28",
+     "capCPU": 0,
+     "debt": 0,
+     "cash": 5156.259240578669
+    },
+    {
+     "prior": 5156.259240578669,
+     "q": "4T28",
+     "capCPU": 0,
+     "debt": 0,
+     "cash": 5600.69332220861
+    },
+    {
+     "prior": 5600.69332220861,
+     "q": "1T29",
+     "capCPU": 0,
+     "debt": 0,
+     "cash": 6225.408479525967
+    },
+    {
+     "prior": 6225.408479525967,
+     "q": "2T29",
+     "capCPU": 0,
+     "debt": 0,
+     "cash": 6850.123636843324
+    },
+    {
+     "prior": 6850.123636843324,
+     "q": "3T29",
+     "capCPU": 0,
+     "debt": 0,
+     "cash": 7474.838794160681
+    },
+    {
+     "prior": 7474.838794160681,
+     "q": "4T29",
+     "capCPU": 0,
+     "debt": 0,
+     "cash": 8099.553951478038
+    },
+    {
+     "prior": 8099.553951478037,
+     "q": "1T30",
+     "capCPU": 0,
+     "debt": 0,
+     "cash": 8936.285010630054
+    },
+    {
+     "prior": 6936.285010630054,
+     "q": "2T30",
+     "capCPU": 0,
+     "debt": 2000,
+     "cash": 7773.016069782071
+    },
+    {
+     "prior": 7773.016069782071,
+     "q": "3T30",
+     "capCPU": 0,
+     "debt": 0,
+     "cash": 8609.747128934088
+    },
+    {
+     "prior": 8609.747128934088,
+     "q": "4T30",
+     "capCPU": 0,
+     "debt": 0,
+     "cash": 9446.478188086105
+    },
+    {
+     "prior": 9446.478188086105,
+     "q": "1T31",
+     "capCPU": 0,
+     "debt": 0,
+     "cash": 10569.996169005692
+    },
+    {
+     "prior": 10569.996169005692,
+     "q": "2T31",
+     "capCPU": 0,
+     "debt": 0,
+     "cash": 11693.514149925279
+    },
+    {
+     "prior": 9193.514149925279,
+     "q": "3T31",
+     "capCPU": 0,
+     "debt": 2500,
+     "cash": 10317.032130844866
+    },
+    {
+     "prior": 10317.032130844866,
+     "q": "4T31",
+     "capCPU": 0,
+     "debt": 0,
+     "cash": 11440.550111764453
+    }
+   ],
+   "mincash": 3440.9710349285715,
+   "guide": 2993.5,
+   "profit": 492.5,
+   "sales4": 875.1709999999998,
+   "profit4": 186.20800000000003,
+   "op26": -333.19390999999996,
+   "opening": 4077.3839,
+   "fcf26": -828.7710999999999,
+   "mc": 16.26797730358163,
+   "vcpu": 1787.3331701206764,
+   "mu": 15.2243003851012,
+   "me": 56.72276834850129,
+   "ev": 241742.22295170417,
+   "bridge": 11440.550111764453,
+   "pre": 389.7702411024957,
+   "final": 391.97293450581145,
+   "px": 645.9190183186357,
+   "cagr": 0.10189260128657462,
+   "c5": 0.1022878435285044,
+   "entry": 320.3075268892916,
+   "path": [
+    {
+     "year": 2032,
+     "g": 0.2871428571428572,
+     "sales": 18985.53315235248,
+     "op": 4746.38328808812,
+     "nop": 3654.7151318278525,
+     "re": 4770.115204528561,
+     "fcff": -1115.4000727007083,
+     "pv": -1009.4118304983785
+    },
+    {
+     "year": 2033,
+     "g": 0.24428571428571433,
+     "sales": 23623.427679570013,
+     "op": 5905.856919892503,
+     "nop": 4547.509828317227,
+     "re": 5049.507666508091,
+     "fcff": -501.99783819086315,
+     "pv": -411.12822275617873
+    },
+    {
+     "year": 2034,
+     "g": 0.20142857142857148,
+     "sales": 28381.860969311976,
+     "op": 7095.465242327994,
+     "nop": 5463.5082365925555,
+     "re": 5002.302995841237,
+     "fcff": 461.20524075131834,
+     "pv": 341.8278154601534
+    },
+    {
+     "year": 2035,
+     "g": 0.1585714285714286,
+     "sales": 32882.41320873145,
+     "op": 8220.603302182863,
+     "nop": 6329.864542680804,
+     "re": 4562.434832711489,
+     "fcff": 1767.429709969315,
+     "pv": 1185.4767449198907
+    },
+    {
+     "year": 2036,
+     "g": 0.11571428571428574,
+     "sales": 36687.3781657418,
+     "op": 9171.84454143545,
+     "nop": 7062.320296905296,
+     "re": 3714.597039281358,
+     "fcff": 3347.7232576239385,
+     "pv": 2032.0676375315381
+    },
+    {
+     "year": 2037,
+     "g": 0.0728571428571429,
+     "sales": 39360.31571781728,
+     "op": 9840.07892945432,
+     "nop": 7576.860775679826,
+     "re": 2509.2201270108526,
+     "fcff": 5067.640648668973,
+     "pv": 2783.7622613095973
+    },
+    {
+     "year": 2038,
+     "g": 0.02999999999999997,
+     "sales": 40541.1251893518,
+     "op": 10135.28129733795,
+     "nop": 7804.166598950222,
+     "re": 1064.2045362204838,
+     "fcff": 6739.962062729738,
+     "pv": 3350.5916810332733
+    }
+   ],
+   "pv": 46014.79241952361,
+   "tv": 92562.1456614884,
+   "dcfcpu": 1757.5266308707173,
+   "dcfev": 56045.50513739422,
+   "sdcf": 389.7702411024957,
+   "dcf": 173.1431703412479,
+   "status": "condicionado",
+   "w": 0.105,
+   "g": 0.03,
+   "ro": 0.22,
+   "key": "high",
+   "variants": {
+    "low": [
+     15.438180573555947,
+     1714.392721573096,
+     229429.6672652749
+    ],
+    "central": [
+     15.438180573555943,
+     1757.5266308707173,
+     229472.80117457247
+    ],
+    "high": [
+     16.26797730358163,
+     1787.3331701206764,
+     241742.22295170417
+    ]
+   }
+  },
+  {
+   "name": "Extraordinario",
+   "rows": [
+    {
+     "year": 2027,
+     "red": 4430.38,
+     "cpu": 564.2857142857143,
+     "sales": 4994.665714285715,
+     "salesg": 0.6685036626977501,
+     "redg": 0.48,
+     "db": 1.28,
+     "adds": 0.2,
+     "gm": 0.74,
+     "rd": 0.18,
+     "ga": 0.07,
+     "sm": 0.24000000000000005,
+     "adj": 0.25,
+     "adjop": 1417.3092857142858,
+     "sbc": 664.557,
+     "coreM": 0.09000000000000001,
+     "cpuOp": 309.7142857142857,
+     "op": 708.4484857142858,
+     "margin": 0.14184102124952735,
+     "nop": 545.5053340000001,
+     "da": 563.0199142857143,
+     "invCore": 753.1646000000001,
+     "invCpu": 1150.0,
+     "capex": 1903.1646,
+     "wc": 12.094271624266135,
+     "tax": 162.94315171428573,
+     "reinv": 1352.238957338552,
+     "fcff": -806.7336233385519,
+     "fcf": -142.17662333855185,
+     "norm": 533.411062375734,
+     "open": 4077.3839,
+     "principal": 0,
+     "shares": 365.43166799999995,
+     "cash": 3935.2072766614474,
+     "debt": 4500
+    },
+    {
+     "year": 2028,
+     "red": 6512.6586,
+     "cpu": 1128.5714285714287,
+     "sales": 7641.230028571428,
+     "salesg": 0.5298781671646262,
+     "redg": 0.47,
+     "db": 1.28,
+     "adds": 0.19,
+     "gm": 0.75,
+     "rd": 0.175,
+     "ga": 0.06,
+     "sm": 0.2149999999999999,
+     "adj": 0.3,
+     "adjop": 2573.2261514285715,
+     "sbc": 781.5190319999999,
+     "coreM": 0.16999999999999998,
+     "cpuOp": 619.4285714285714,
+     "op": 1726.5805334285715,
+     "margin": 0.2259558378654602,
+     "nop": 1329.46701074,
+     "da": 914.7107025714286,
+     "invCore": 1042.025376,
+     "invCpu": 0,
+     "capex": 1042.025376,
+     "wc": -13.721672375733846,
+     "tax": 397.11352268857144,
+     "reinv": 113.59300105283765,
+     "fcff": 1215.8740096871622,
+     "fcf": 1997.3930416871622,
+     "norm": 1343.188683115734,
+     "open": 3935.2072766614474,
+     "principal": 0,
+     "shares": 370.9131430199999,
+     "cash": 5932.60031834861,
+     "debt": 4500
+    },
+    {
+     "year": 2029,
+     "red": 9443.354969999999,
+     "cpu": 1128.5714285714287,
+     "sales": 10571.926398571428,
+     "salesg": 0.3835372523849947,
+     "redg": 0.44999999999999973,
+     "db": 1.27,
+     "adds": 0.18,
+     "gm": 0.75,
+     "rd": 0.17,
+     "ga": 0.05,
+     "sm": 0.1999999999999999,
+     "adj": 0.33,
+     "adjop": 3735.7357115285713,
+     "sbc": 944.3354969999999,
+     "coreM": 0.22,
+     "cpuOp": 619.4285714285714,
+     "op": 2696.966664828571,
+     "margin": 0.2551064548834741,
+     "nop": 2076.664331918,
+     "da": 1178.4733758714283,
+     "invCore": 1416.5032454999998,
+     "invCpu": 0,
+     "capex": 1416.5032454999998,
+     "wc": -117.22785479999995,
+     "tax": 620.3023329105714,
+     "reinv": 120.80201482857159,
+     "fcff": 1955.8623170894282,
+     "fcf": 2900.197814089428,
+     "norm": 2193.8921867179997,
+     "open": 5932.60031834861,
+     "principal": 0,
+     "shares": 376.47684016529985,
+     "cash": 8832.798132438038,
+     "debt": 4500
+    },
+    {
+     "year": 2030,
+     "red": 13503.997607099996,
+     "cpu": 1128.5714285714287,
+     "sales": 14632.569035671426,
+     "salesg": 0.384096756258983,
+     "redg": 0.42999999999999994,
+     "db": 1.26,
+     "adds": 0.17,
+     "gm": 0.76,
+     "rd": 0.165,
+     "ga": 0.045,
+     "sm": 0.18999999999999995,
+     "adj": 0.36,
+     "adjop": 5480.86770998457,
+     "sbc": 1080.3198085679996,
+     "coreM": 0.26999999999999996,
+     "cpuOp": 619.4285714285714,
+     "op": 4265.50792534557,
+     "margin": 0.2915077943556645,
+     "nop": 3284.4411025160884,
+     "da": 1543.9312132104283,
+     "invCore": 1890.5596649939996,
+     "invCpu": 0,
+     "capex": 1890.5596649939996,
+     "wc": -162.42570548399993,
+     "tax": 981.0668228294811,
+     "reinv": 184.2027462995714,
+     "fcff": 3100.238356216517,
+     "fcf": 4180.5581647845165,
+     "norm": 3446.866808000089,
+     "open": 8832.798132438038,
+     "principal": 2000,
+     "shares": 382.1239927677793,
+     "cash": 11013.356297222555,
+     "debt": 2500
+    },
+    {
+     "year": 2031,
+     "red": 19040.636626010993,
+     "cpu": 1128.5714285714287,
+     "sales": 20169.20805458242,
+     "salesg": 0.37837778215252027,
+     "redg": 0.4099999999999999,
+     "db": 1.25,
+     "adds": 0.16,
+     "gm": 0.76,
+     "rd": 0.16,
+     "ga": 0.04,
+     "sm": 0.17999999999999994,
+     "adj": 0.38,
+     "adjop": 7854.870489312749,
+     "sbc": 1332.8445638207697,
+     "coreM": 0.3,
+     "cpuOp": 619.4285714285714,
+     "op": 6331.619559231869,
+     "margin": 0.3139250456486482,
+     "nop": 4875.347060608539,
+     "da": 2042.2287249124179,
+     "invCore": 2475.2827613814293,
+     "invCpu": 0,
+     "capex": 2475.2827613814293,
+     "wc": -221.46556075643988,
+     "tax": 1456.27249862333,
+     "reinv": 211.58847571257152,
+     "fcff": 4663.758584895968,
+     "fcf": 5996.603148716737,
+     "norm": 5096.81262136498,
+     "open": 11013.356297222555,
+     "principal": 2500,
+     "shares": 387.855852659296,
+     "cash": 14509.95944593929,
+     "debt": 0
+    }
+   ],
+   "qtr": [
+    {
+     "q": "4T26",
+     "capCPU": 1150.0,
+     "debt": 0,
+     "cash": 4077.3839
+    },
+    {
+     "prior": 4077.3839,
+     "q": "1T27",
+     "capCPU": 460.0,
+     "debt": 0,
+     "cash": 3768.232112071428
+    },
+    {
+     "prior": 3768.232112071428,
+     "q": "2T27",
+     "capCPU": 460.0,
+     "debt": 0,
+     "cash": 3459.0803241428566
+    },
+    {
+     "prior": 3459.0803241428566,
+     "q": "3T27",
+     "capCPU": 230.0,
+     "debt": 0,
+     "cash": 3582.143800402152
+    },
+    {
+     "prior": 3582.143800402152,
+     "q": "4T27",
+     "capCPU": 0,
+     "debt": 0,
+     "cash": 3935.2072766614474
+    },
+    {
+     "prior": 3935.2072766614474,
+     "q": "1T28",
+     "capCPU": 0,
+     "debt": 0,
+     "cash": 4434.555537083238
+    },
+    {
+     "prior": 4434.555537083238,
+     "q": "2T28",
+     "capCPU": 0,
+     "debt": 0,
+     "cash": 4933.903797505029
+    },
+    {
+     "prior": 4933.903797505029,
+     "q": "3T28",
+     "capCPU": 0,
+     "debt": 0,
+     "cash": 5433.252057926819
+    },
+    {
+     "prior": 5433.252057926819,
+     "q": "4T28",
+     "capCPU": 0,
+     "debt": 0,
+     "cash": 5932.60031834861
+    },
+    {
+     "prior": 5932.60031834861,
+     "q": "1T29",
+     "capCPU": 0,
+     "debt": 0,
+     "cash": 6657.649771870967
+    },
+    {
+     "prior": 6657.649771870967,
+     "q": "2T29",
+     "capCPU": 0,
+     "debt": 0,
+     "cash": 7382.699225393324
+    },
+    {
+     "prior": 7382.699225393324,
+     "q": "3T29",
+     "capCPU": 0,
+     "debt": 0,
+     "cash": 8107.748678915681
+    },
+    {
+     "prior": 8107.748678915681,
+     "q": "4T29",
+     "capCPU": 0,
+     "debt": 0,
+     "cash": 8832.798132438038
+    },
+    {
+     "prior": 8832.798132438038,
+     "q": "1T30",
+     "capCPU": 0,
+     "debt": 0,
+     "cash": 9877.937673634167
+    },
+    {
+     "prior": 7877.937673634167,
+     "q": "2T30",
+     "capCPU": 0,
+     "debt": 2000,
+     "cash": 8923.077214830297
+    },
+    {
+     "prior": 8923.077214830297,
+     "q": "3T30",
+     "capCPU": 0,
+     "debt": 0,
+     "cash": 9968.216756026426
+    },
+    {
+     "prior": 9968.216756026426,
+     "q": "4T30",
+     "capCPU": 0,
+     "debt": 0,
+     "cash": 11013.356297222555
+    },
+    {
+     "prior": 11013.356297222555,
+     "q": "1T31",
+     "capCPU": 0,
+     "debt": 0,
+     "cash": 12512.50708440174
+    },
+    {
+     "prior": 12512.50708440174,
+     "q": "2T31",
+     "capCPU": 0,
+     "debt": 0,
+     "cash": 14011.657871580923
+    },
+    {
+     "prior": 11511.657871580923,
+     "q": "3T31",
+     "capCPU": 0,
+     "debt": 2500,
+     "cash": 13010.808658760106
+    },
+    {
+     "prior": 13010.808658760106,
+     "q": "4T31",
+     "capCPU": 0,
+     "debt": 0,
+     "cash": 14509.95944593929
+    }
+   ],
+   "mincash": 3459.0803241428566,
+   "guide": 2993.5,
+   "profit": 492.5,
+   "sales4": 875.1709999999998,
+   "profit4": 186.20800000000003,
+   "op26": -333.19390999999996,
+   "opening": 4077.3839,
+   "fcf26": -828.7710999999999,
+   "mc": 19.521572764297957,
+   "vcpu": 1820.2109556197197,
+   "mu": 18.519486898940784,
+   "me": 58.993339829496115,
+   "ev": 373523.3843288501,
+   "bridge": 14509.95944593929,
+   "pre": 387.855852659296,
+   "final": 392.77295949375747,
+   "px": 987.932937834934,
+   "cagr": 0.199259660129383,
+   "c5": 0.20006535035771011,
+   "entry": 489.9102628594178,
+   "path": [
+    {
+     "year": 2032,
+     "g": 0.35571428571428565,
+     "sales": 25813.66308297776,
+     "op": 7744.098924893327,
+     "nop": 5962.956172167862,
+     "re": 9641.40316149219,
+     "fcff": -3678.4469893243277,
+     "pv": -3328.9113025559527
+    },
+    {
+     "year": 2033,
+     "g": 0.3014285714285714,
+     "sales": 33594.6386694182,
+     "op": 10078.39160082546,
+     "nop": 7760.361532635605,
+     "re": 10632.70313887086,
+     "fcff": -2872.3416062352553,
+     "pv": -2352.4019624784546
+    },
+    {
+     "year": 2034,
+     "g": 0.2471428571428571,
+     "sales": 41897.313654860125,
+     "op": 12569.194096458037,
+     "nop": 9678.27945427269,
+     "re": 10872.3528934362,
+     "fcff": -1194.0734391635106,
+     "pv": -885.0019018503282
+    },
+    {
+     "year": 2035,
+     "g": 0.19285714285714284,
+     "sales": 49977.50985972601,
+     "op": 14993.2529579178,
+     "nop": 11544.804777596706,
+     "re": 10120.445746594514,
+     "fcff": 1424.3590310021918,
+     "pv": 955.3672760763105
+    },
+    {
+     "year": 2036,
+     "g": 0.13857142857142857,
+     "sales": 56902.9647974309,
+     "op": 17070.889439229268,
+     "nop": 13144.584868206537,
+     "re": 8279.381378026195,
+     "fcff": 4865.203490180342,
+     "pv": 2953.177966513843
+    },
+    {
+     "year": 2037,
+     "g": 0.0842857142857143,
+     "sales": 61699.071830357214,
+     "op": 18509.721549107162,
+     "nop": 14252.485592812514,
+     "re": 5460.367856986613,
+     "fcff": 8792.117735825901,
+     "pv": 4829.696351182948
+    },
+    {
+     "year": 2038,
+     "g": 0.030000000000000027,
+     "sales": 63550.043985267934,
+     "op": 19065.01319558038,
+     "nop": 14680.060160596893,
+     "re": 2001.8263855359419,
+     "fcff": 12678.233775060951,
+     "pv": 6302.644469145532
+    }
+   ],
+   "pv": 86556.31737626533,
+   "tv": 174114.41051083713,
+   "dcfcpu": 1790.3442697119065,
+   "dcfev": 96821.23254201113,
+   "sdcf": 387.855852659296,
+   "dcf": 287.0427021395163,
+   "status": "condicionado",
+   "w": 0.105,
+   "g": 0.03,
+   "ro": 0.22,
+   "key": "high",
+   "variants": {
+    "low": [
+     18.525816688267135,
+     1747.1062442589557,
+     354490.4500056438
+    ],
+    "central": [
+     18.52581668826713,
+     1790.3442697119065,
+     354533.68803109677
+    ],
+    "high": [
+     19.521572764297957,
+     1820.2109556197197,
+     373523.3843288501
+    ]
+   }
+  }
+ ],
+ "peers": [
+  {
+   "t": "FSLY",
+   "day": "2023-12-22",
+   "end": "2023-09-30",
+   "px": 18.5,
+   "shares": 130.7,
+   "cash": 270.3,
+   "inv": 190.335,
+   "debt": 472.823,
+   "fy": 432.725,
+   "ytd": 368.211,
+   "prev": 313.404,
+   "ltm": 487.53200000000004,
+   "ev": 2430.1379999999995,
+   "m": 4.984571269167971,
+   "g": 0.1779842217798422,
+   "filed": "2023-11-03",
+   "url": "https://www.sec.gov/Archives/edgar/data/1517413/000151741323000303/fsly-20230930.htm",
+   "form": "10-Q",
+   "annual": "https://www.sec.gov/Archives/edgar/data/1517413/000151741323000035/fsly-20221231.htm"
+  },
+  {
+   "t": "FSLY",
+   "day": "2024-12-24",
+   "end": "2024-09-30",
+   "px": 10.04,
+   "shares": 140.1,
+   "cash": 217.514,
+   "inv": 90.733,
+   "debt": 344.498,
+   "fy": 505.988,
+   "ytd": 403.097,
+   "prev": 368.211,
+   "ltm": 540.874,
+   "ev": 1442.8549999999998,
+   "m": 2.6676360852989784,
+   "g": 0.07346498091005804,
+   "filed": "2024-11-07",
+   "url": "https://www.sec.gov/Archives/edgar/data/1517413/000151741324000216/fsly-20240930.htm",
+   "form": "10-Q",
+   "annual": "https://www.sec.gov/Archives/edgar/data/1517413/000151741324000048/fsly-20231231.htm"
+  },
+  {
+   "t": "FSLY",
+   "day": "2025-12-24",
+   "end": "2025-09-30",
+   "px": 10.54,
+   "shares": 149.211,
+   "cash": 113.131,
+   "inv": 229.78,
+   "debt": 338.125,
+   "fy": 543.676,
+   "ytd": 451.406,
+   "prev": 403.097,
+   "ltm": 591.9850000000001,
+   "ev": 1567.89794,
+   "m": 2.64854335836212,
+   "g": 0.1531784324300689,
+   "filed": "2025-11-07",
+   "url": "https://www.sec.gov/Archives/edgar/data/1517413/000151741325000299/fsly-20250930.htm",
+   "form": "10-Q",
+   "annual": "https://www.sec.gov/Archives/edgar/data/1517413/000151741325000063/fsly-20241231.htm"
+  },
+  {
+   "t": "FSLY",
+   "day": "2026-12-24",
+   "end": "2026-09-30",
+   "px": 20.34,
+   "shares": 161.0,
+   "cash": 113.506,
+   "inv": 251.712,
+   "debt": 324.297,
+   "fy": 624.018,
+   "ytd": 546.531,
+   "prev": 451.406,
+   "ltm": 719.143,
+   "ev": 3233.819,
+   "m": 4.496767680419611,
+   "g": 0.20205659101394868,
+   "filed": "2026-11-04",
+   "url": "https://www.sec.gov/Archives/edgar/data/1517413/000151741326000345/fsly-20260930.htm",
+   "form": "10-Q",
+   "annual": "https://www.sec.gov/Archives/edgar/data/1517413/000151741326000053/fsly-20251231.htm"
+  },
+  {
+   "t": "AKAM",
+   "day": "2023-12-22",
+   "end": "2023-09-30",
+   "px": 119.62,
+   "shares": 150.955849,
+   "cash": 459.907,
+   "inv": 1688.152,
+   "debt": 3536.342,
+   "fy": 3616.654,
+   "ytd": 2816.903,
+   "prev": 2688.875,
+   "ltm": 3744.682,
+   "ev": 19445.621657380005,
+   "m": 5.1928632811491084,
+   "g": 0.09478215118335953,
+   "filed": "2023-11-08",
+   "url": "https://www.sec.gov/Archives/edgar/data/1086222/000108622223000285/akam-20230930.htm",
+   "form": "10-Q",
+   "annual": "https://www.sec.gov/Archives/edgar/data/1086222/000108622223000078/akam-20221231.htm"
+  },
+  {
+   "t": "AKAM",
+   "day": "2024-12-24",
+   "end": "2024-09-30",
+   "px": 96.91,
+   "shares": 150.624544,
+   "cash": 569.749,
+   "inv": 1408.867,
+   "debt": 3543.91,
+   "fy": 3811.92,
+   "ytd": 2971.229,
+   "prev": 2816.903,
+   "ltm": 3966.2459999999996,
+   "ev": 16162.318559039997,
+   "m": 4.074966242396462,
+   "g": 0.04059621909840039,
+   "filed": "2024-11-08",
+   "url": "https://www.sec.gov/Archives/edgar/data/1086222/000108622224000216/akam-20240930.htm",
+   "form": "10-Q",
+   "annual": "https://www.sec.gov/Archives/edgar/data/1086222/000108622224000040/akam-20231231.htm"
+  },
+  {
+   "t": "AKAM",
+   "day": "2025-12-24",
+   "end": "2025-09-30",
+   "px": 88.82,
+   "shares": 143.767463,
+   "cash": 927.933,
+   "inv": 884.807,
+   "debt": 4103.106,
+   "fy": 3991.168,
+   "ytd": 3113.263,
+   "prev": 2971.229,
+   "ltm": 4133.202000000001,
+   "ev": 15059.792063659996,
+   "m": 3.6436138528095148,
+   "g": 0.049718367757263904,
+   "filed": "2025-11-07",
+   "url": "https://www.sec.gov/Archives/edgar/data/1086222/000108622225000256/akam-20250930.htm",
+   "form": "10-Q",
+   "annual": "https://www.sec.gov/Archives/edgar/data/1086222/000108622225000028/akam-20241231.htm"
+  },
+  {
+   "t": "AKAM",
+   "day": "2026-12-24",
+   "end": "2026-09-30",
+   "px": 118.59,
+   "shares": 144.076972,
+   "cash": 1149.359,
+   "inv": 3089.22,
+   "debt": 7567.687,
+   "fy": 4208.175,
+   "ytd": 3295.253,
+   "prev": 3113.263,
+   "ltm": 4390.165,
+   "ev": 20415.196109480003,
+   "m": 4.650211577350738,
+   "g": 0.06384324360202154,
+   "filed": "2026-11-06",
+   "url": "https://www.sec.gov/Archives/edgar/data/1086222/000108622226000100/akam-20260930.htm",
+   "form": "10-Q",
+   "annual": "https://www.sec.gov/Archives/edgar/data/1086222/000108622226000022/akam-20251231.htm"
+  },
+  {
+   "t": "ZS",
+   "day": "2023-12-22",
+   "end": "2023-10-31",
+   "px": 221.68,
+   "shares": 148.313,
+   "cash": 1361.723,
+   "inv": 962.681,
+   "debt": 1134.026,
+   "fy": 1616.952,
+   "ytd": 496.703,
+   "prev": 355.548,
+   "ltm": 1758.1069999999997,
+   "ev": 31687.647839999994,
+   "m": 18.023731115341672,
+   "g": 0.39700687389607014,
+   "filed": "2023-12-06",
+   "url": "https://www.sec.gov/Archives/edgar/data/1713683/000171368323000171/zs-20231031.htm",
+   "form": "10-Q",
+   "annual": "https://www.sec.gov/Archives/edgar/data/1713683/000171368323000113/zs-20230731.htm"
+  },
+  {
+   "t": "ZS",
+   "day": "2024-12-24",
+   "end": "2024-10-31",
+   "px": 187.26,
+   "shares": 153.415,
+   "cash": 1553.645,
+   "inv": 1154.252,
+   "debt": 1145.799,
+   "fy": 2167.771,
+   "ytd": 627.955,
+   "prev": 496.703,
+   "ltm": 2299.023,
+   "ev": 27166.394899999996,
+   "m": 11.816495485256127,
+   "g": 0.2642464410321663,
+   "filed": "2024-12-05",
+   "url": "https://www.sec.gov/Archives/edgar/data/1713683/000171368324000150/zs-20241031.htm",
+   "form": "10-Q",
+   "annual": "https://www.sec.gov/Archives/edgar/data/1713683/000171368324000109/zs-20240731.htm"
+  },
+  {
+   "t": "ZS",
+   "day": "2025-12-24",
+   "end": "2025-10-31",
+   "px": 229.6,
+   "shares": 159.468,
+   "cash": 1338.195,
+   "inv": 1983.077,
+   "debt": 1699.871,
+   "fy": 2673.115,
+   "ytd": 788.112,
+   "prev": 627.955,
+   "ltm": 2833.272,
+   "ev": 34992.451799999995,
+   "m": 12.350544458844755,
+   "g": 0.2550453456059749,
+   "filed": "2025-11-25",
+   "url": "https://www.sec.gov/Archives/edgar/data/1713683/000171368325000205/zs-20251031.htm",
+   "form": "10-Q",
+   "annual": "https://www.sec.gov/Archives/edgar/data/1713683/000171368325000158/zs-20250731.htm"
+  },
+  {
+   "t": "ZS",
+   "day": "2026-12-24",
+   "end": "2026-10-31",
+   "px": 289.42,
+   "shares": 164.128,
+   "cash": 1195.326,
+   "inv": 2695.915,
+   "debt": 1696.705,
+   "fy": 3352.523,
+   "ytd": 949.326,
+   "prev": 788.112,
+   "ltm": 3513.737,
+   "ev": 45307.38976,
+   "m": 12.8943599819793,
+   "g": 0.20455722029356238,
+   "filed": "2026-12-02",
+   "url": "https://www.sec.gov/Archives/edgar/data/1713683/000171368326000257/zs-20261031.htm",
+   "form": "10-Q",
+   "annual": "https://www.sec.gov/Archives/edgar/data/1713683/000171368326000157/zs-20260731.htm"
+  },
+  {
+   "t": "DDOG",
+   "day": "2023-12-22",
+   "end": "2023-09-30",
+   "px": 122.49,
+   "shares": 328.245659,
+   "cash": 261.309,
+   "inv": 2080.38,
+   "debt": 741.386,
+   "fy": 1675.1,
+   "ytd": 1538.71,
+   "prev": 1205.701,
+   "ltm": 2008.109,
+   "ev": 38606.50777091,
+   "m": 19.225304886791506,
+   "g": 0.2542831813402422,
+   "filed": "2023-11-07",
+   "url": "https://www.sec.gov/Archives/edgar/data/1561550/000156155023000055/ddog-20230930.htm",
+   "form": "10-Q",
+   "annual": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001561550.json"
+  },
+  {
+   "t": "DDOG",
+   "day": "2024-12-24",
+   "end": "2024-09-30",
+   "px": 148.4,
+   "shares": 339.27040999999997,
+   "cash": 337.418,
+   "inv": 2861.536,
+   "debt": 744.858,
+   "fy": 2128.359,
+   "ytd": 1946.548,
+   "prev": 1538.71,
+   "ltm": 2536.197,
+   "ev": 47893.632844,
+   "m": 18.884034972046727,
+   "g": 0.2602203325443442,
+   "filed": "2024-11-08",
+   "url": "https://www.sec.gov/Archives/edgar/data/1561550/000156155024000175/ddog-20240930.htm",
+   "form": "10-Q",
+   "annual": "https://www.sec.gov/Archives/edgar/data/1561550/000156155024000009/ddog-20231231.htm"
+  },
+  {
+   "t": "DDOG",
+   "day": "2025-12-24",
+   "end": "2025-09-30",
+   "px": 138.04,
+   "shares": 350.55467699999997,
+   "cash": 540.602,
+   "inv": 3599.737,
+   "debt": 982.402,
+   "fy": 2684.275,
+   "ytd": 2473.964,
+   "prev": 1946.548,
+   "ltm": 3211.691,
+   "ev": 45232.63061307999,
+   "m": 14.083742991800891,
+   "g": 0.2835224110745258,
+   "filed": "2025-11-07",
+   "url": "https://www.sec.gov/Archives/edgar/data/1561550/000156155025000313/ddog-20250930.htm",
+   "form": "10-Q",
+   "annual": "https://www.sec.gov/Archives/edgar/data/1561550/000156155025000025/ddog-20241231.htm"
+  },
+  {
+   "t": "DDOG",
+   "day": "2026-12-24",
+   "end": "2026-09-30",
+   "px": 196.83,
+   "shares": 361.023136,
+   "cash": 881.23,
+   "inv": 4352.357,
+   "debt": 986.595,
+   "fy": 3427.158,
+   "ytd": 3324.97,
+   "prev": 2473.964,
+   "ltm": 4278.164,
+   "ev": 66813.19185888,
+   "m": 15.617258211438367,
+   "g": 0.3516498033649824,
+   "filed": "2026-11-04",
+   "url": "https://www.sec.gov/Archives/edgar/data/1561550/000162828026070292/ddog-20260930.htm",
+   "form": "10-Q",
+   "annual": "https://www.sec.gov/Archives/edgar/data/1561550/000162828026008819/ddog-20251231.htm"
+  },
+  {
+   "t": "FTNT",
+   "day": "2023-12-22",
+   "end": "2023-09-30",
+   "px": 59.27,
+   "shares": 776.3,
+   "cash": 2186.8,
+   "inv": 963.7,
+   "debt": 991.8,
+   "fy": 4417.4,
+   "ytd": 3889.7,
+   "prev": 3134.4,
+   "ltm": 5172.699999999999,
+   "ev": 43852.601,
+   "m": 8.477700427243029,
+   "g": 0.1610265332753371,
+   "filed": "2023-11-07",
+   "url": "https://www.sec.gov/Archives/edgar/data/1262039/000126203923000038/ftnt-20230930.htm",
+   "form": "10-Q",
+   "annual": "https://www.sec.gov/Archives/edgar/data/1262039/000126203923000010/ftnt-20221231.htm"
+  },
+  {
+   "t": "FTNT",
+   "day": "2024-12-24",
+   "end": "2024-09-30",
+   "px": 97.81,
+   "shares": 765.7,
+   "cash": 2489.3,
+   "inv": 1162.4,
+   "debt": 993.8,
+   "fy": 5304.8,
+   "ytd": 4295.7,
+   "prev": 3889.7,
+   "ltm": 5710.8,
+   "ev": 72235.21700000002,
+   "m": 12.64887879106255,
+   "g": 0.13000149857635246,
+   "filed": "2024-11-08",
+   "url": "https://www.sec.gov/Archives/edgar/data/1262039/000126203924000043/ftnt-20240930.htm",
+   "form": "10-Q",
+   "annual": "https://www.sec.gov/Archives/edgar/data/1262039/000126203924000014/ftnt-20231231.htm"
+  },
+  {
+   "t": "FTNT",
+   "day": "2025-12-24",
+   "end": "2025-09-30",
+   "px": 81.18,
+   "shares": 742.9,
+   "cash": 1995.7,
+   "inv": 1416.8000000000002,
+   "debt": 995.9,
+   "fy": 5955.8,
+   "ytd": 4894.6,
+   "prev": 4295.7,
+   "ltm": 6554.700000000002,
+   "ev": 57892.022000000004,
+   "m": 8.832139075777684,
+   "g": 0.14375704528877398,
+   "filed": "2025-11-07",
+   "url": "https://www.sec.gov/Archives/edgar/data/1262039/000126203925000039/ftnt-20250930.htm",
+   "form": "10-Q",
+   "annual": "https://www.sec.gov/Archives/edgar/data/1262039/000126203925000011/ftnt-20241231.htm"
+  },
+  {
+   "t": "FTNT",
+   "day": "2026-12-24",
+   "end": "2026-09-30",
+   "px": 202.14,
+   "shares": 734.6,
+   "cash": 3750.6,
+   "inv": 1567.8000000000002,
+   "debt": 497.1,
+   "fy": 6799.6,
+   "ytd": 5975.9,
+   "prev": 4894.6,
+   "ltm": 7880.9,
+   "ev": 143670.744,
+   "m": 18.230245784110952,
+   "g": 0.20493941677778427,
+   "filed": "2026-10-30",
+   "url": "https://www.sec.gov/Archives/edgar/data/1262039/000126203926000027/ftnt-20260930.htm",
+   "form": "10-Q",
+   "annual": "https://www.sec.gov/Archives/edgar/data/1262039/000126203926000007/ftnt-20251231.htm"
+  },
+  {
+   "t": "PANW",
+   "day": "2023-12-22",
+   "end": "2023-10-31",
+   "px": 149.1,
+   "shares": 627.4,
+   "cash": 2491.4,
+   "inv": 4391.3,
+   "debt": 1946.7,
+   "fy": 6892.7,
+   "ytd": 1878.1,
+   "prev": 1563.4,
+   "ltm": 7207.4,
+   "ev": 88609.34,
+   "m": 12.294217054693787,
+   "g": 0.20129205577587306,
+   "filed": "2023-11-17",
+   "url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756723000032/panw-20231031.htm",
+   "form": "10-Q",
+   "annual": "https://www.sec.gov/Archives/edgar/data/1327567/000132756723000024/panw-20230731.htm"
+  },
+  {
+   "t": "PANW",
+   "day": "2024-12-24",
+   "end": "2024-10-31",
+   "px": 189.51,
+   "shares": 655.4,
+   "cash": 2282.8,
+   "inv": 5227.9,
+   "debt": 645.8,
+   "fy": 8027.5,
+   "ytd": 2138.8,
+   "prev": 1878.1,
+   "ltm": 8288.199999999999,
+   "ev": 117339.954,
+   "m": 14.157471344803458,
+   "g": 0.13881049997337747,
+   "filed": "2024-11-21",
+   "url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756724000040/panw-20241031.htm",
+   "form": "10-Q",
+   "annual": "https://www.sec.gov/Archives/edgar/data/1327567/000132756724000029/panw-20240731.htm"
+  },
+  {
+   "t": "PANW",
+   "day": "2025-12-24",
+   "end": "2025-10-31",
+   "px": 187.22,
+   "shares": 692.0,
+   "cash": 3066.0,
+   "inv": 7126.0,
+   "debt": 0,
+   "fy": 9221.5,
+   "ytd": 2474.0,
+   "prev": 2139.0,
+   "ltm": 9556.5,
+   "ev": 119364.24,
+   "m": 12.490371998116466,
+   "g": 0.1566152407667134,
+   "filed": "2025-11-20",
+   "url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756725000035/panw-20251031.htm",
+   "form": "10-Q",
+   "annual": "https://www.sec.gov/Archives/edgar/data/1327567/000132756725000027/panw-20250731.htm"
+  },
+  {
+   "t": "PANW",
+   "day": "2026-12-24",
+   "end": "2026-10-31",
+   "px": 500.95,
+   "shares": 819.0,
+   "cash": 2594.0,
+   "inv": 6541.0,
+   "debt": 1930.0,
+   "fy": 11480.0,
+   "ytd": 3445.0,
+   "prev": 2474.0,
+   "ltm": 12451.0,
+   "ev": 403073.05,
+   "m": 32.37274516103124,
+   "g": 0.39248181083265976,
+   "filed": "2026-11-19",
+   "url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000033/panw-20261031.htm",
+   "form": "10-Q",
+   "annual": "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000023/panw-20260731.htm"
+  },
+  {
+   "t": "CRWD",
+   "day": "2023-12-22",
+   "end": "2023-10-31",
+   "px": 63.91,
+   "shares": 960.488,
+   "cash": 2968.872,
+   "inv": 197.522,
+   "debt": 742.122,
+   "fy": 2241.236,
+   "ytd": 2210.22,
+   "prev": 1603.869,
+   "ltm": 2847.5870000000004,
+   "ev": 58960.51608,
+   "m": 20.705430977174707,
+   "g": 0.35313884747676827,
+   "filed": "2023-11-29",
+   "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552723000026/crwd-20231031.htm",
+   "form": "10-Q",
+   "annual": "https://www.sec.gov/Archives/edgar/data/1535527/000153552723000008/crwd-20230131.htm"
+  },
+  {
+   "t": "CRWD",
+   "day": "2024-12-24",
+   "end": "2024-10-31",
+   "px": 91.45,
+   "shares": 985.236,
+   "cash": 4260.324,
+   "inv": 0.0,
+   "debt": 743.61,
+   "fy": 3055.555,
+   "ytd": 2895.086,
+   "prev": 2210.22,
+   "ltm": 3740.421,
+   "ev": 86583.11820000001,
+   "m": 23.147960670737337,
+   "g": 0.28519084901795644,
+   "filed": "2024-11-27",
+   "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552724000026/crwd-20241031.htm",
+   "form": "10-Q",
+   "annual": "https://www.sec.gov/Archives/edgar/data/1535527/000153552724000007/crwd-20240131.htm"
+  },
+  {
+   "t": "CRWD",
+   "day": "2025-12-24",
+   "end": "2025-10-31",
+   "px": 119.28,
+   "shares": 1008.312,
+   "cash": 4801.083,
+   "inv": 0,
+   "debt": 745.099,
+   "fy": 3953.624,
+   "ytd": 3506.63,
+   "prev": 2895.086,
+   "ltm": 4565.168,
+   "ev": 116215.47136000001,
+   "m": 25.45699771837532,
+   "g": 0.22180843376117854,
+   "filed": "2025-12-03",
+   "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552725000033/crwd-20251031.htm",
+   "form": "10-Q",
+   "annual": "https://www.sec.gov/Archives/edgar/data/1535527/000153552725000009/crwd-20250131.htm"
+  },
+  {
+   "t": "CRWD",
+   "day": "2026-12-24",
+   "end": "2026-10-31",
+   "px": 259.64,
+   "shares": 1030.513,
+   "cash": 5366.651,
+   "inv": 0,
+   "debt": 746.588,
+   "fy": 4812.005,
+   "ytd": 4439.945,
+   "prev": 3506.63,
+   "ltm": 5745.320000000001,
+   "ev": 262942.3323199999,
+   "m": 45.766351103158726,
+   "g": 0.28290597321113187,
+   "filed": "2026-11-23",
+   "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000038/crwd-20261031.htm",
+   "form": "10-Q",
+   "annual": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000010/crwd-20260131.htm"
+  }
+ ],
+ "history": {
+  "2021-06-30": {
+   "end": "2021-06-30",
+   "shares": 312.365,
+   "cash": 1033.542,
+   "debt": 401.428,
+   "assets": 1445.932,
+   "ar": 75.853,
+   "ap": 29.558,
+   "deferred": 84.55699999999999,
+   "equity": 801.096,
+   "ppe": 156.719,
+   "filed": "2021-08-06",
+   "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733321000036/cloud-20210630.htm",
+   "form": "10-Q",
+   "rev": 290.483,
+   "gross": 223.37,
+   "op": -60.126,
+   "ni": -75.473,
+   "da": 31.245,
+   "sbc": 38.589,
+   "ocf": 30.949,
+   "pp": 35.84,
+   "sw": 7.103,
+   "rd": 80.876,
+   "sm": 145.969,
+   "ga": 56.651,
+   "tax": -5.143,
+   "ii": 0.917,
+   "ie": 20.678,
+   "wc": -38.26199999999999,
+   "fcf": -11.994000000000002
+  },
+  "2021-09-30": {
+   "end": "2021-09-30",
+   "shares": 321.614,
+   "cash": 1813.877,
+   "debt": 1143.308,
+   "assets": 2315.514,
+   "ar": 84.705,
+   "ap": 34.561,
+   "deferred": 96.976,
+   "equity": 853.15,
+   "ppe": 176.556,
+   "filed": "2021-11-05",
+   "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733321000045/cloud-20210930.htm",
+   "form": "10-Q",
+   "rev": 462.83,
+   "gross": 358.192,
+   "op": -86.62,
+   "ni": -182.808,
+   "da": 48.275,
+   "sbc": 61.638,
+   "ocf": 24.031,
+   "pp": 64.652,
+   "sw": 11.105,
+   "rd": 127.646,
+   "sm": 231.846,
+   "ga": 85.32,
+   "tax": -8.238,
+   "ii": 1.302,
+   "ie": 33.126,
+   "wc": -46.832,
+   "fcf": -51.726
+  },
+  "2021-12-31": {
+   "end": "2021-12-31",
+   "shares": 323.612,
+   "cash": 1821.843,
+   "debt": 1163.433,
+   "assets": 2372.071,
+   "ar": 95.543,
+   "ap": 26.086,
+   "deferred": 121.226,
+   "equity": 811.359,
+   "ppe": 183.736,
+   "filed": "2022-03-01",
+   "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733322000008/cloud-20211231.htm",
+   "form": "10-K",
+   "rev": 656.426,
+   "gross": 509.292,
+   "op": -127.684,
+   "ni": -260.309,
+   "da": 66.607,
+   "sbc": 90.137,
+   "ocf": 64.648,
+   "pp": 92.986,
+   "sw": 14.752,
+   "rd": 189.408,
+   "sm": 328.065,
+   "ga": 119.503,
+   "tax": 12.333,
+   "ii": 1.97,
+   "ie": 49.234,
+   "wc": -51.76899999999999,
+   "fcf": -43.09000000000001
+  },
+  "2022-03-31": {
+   "end": "2022-03-31",
+   "shares": 325.53999999999996,
+   "cash": 1725.2399999999998,
+   "debt": 1432.705,
+   "assets": 2353.949,
+   "ar": 125.35,
+   "ap": 32.925,
+   "deferred": 137.227,
+   "equity": 515.477,
+   "ppe": 202.432,
+   "filed": "2022-05-05",
+   "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733322000031/cloud-20220331.htm",
+   "form": "10-Q",
+   "rev": 212.167,
+   "gross": 165.116,
+   "op": -40.024,
+   "ni": -41.381,
+   "da": 20.014,
+   "sbc": 33.965,
+   "ocf": -35.467,
+   "pp": 24.481,
+   "sw": 4.453,
+   "rd": 67.054,
+   "sm": 100.057,
+   "ga": 38.029,
+   "tax": 0.374,
+   "ii": 1.061,
+   "ie": 1.557,
+   "wc": -44.80200000000001,
+   "fcf": -64.401
+  },
+  "2022-06-30": {
+   "end": "2022-06-30",
+   "shares": 327.397,
+   "cash": 1641.848,
+   "debt": 1433.867,
+   "assets": 2468.459,
+   "ar": 122.114,
+   "ap": 55.732,
+   "deferred": 162.65200000000002,
+   "equity": 580.49,
+   "ppe": 244.56,
+   "filed": "2022-08-04",
+   "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733322000048/cloud-20220630.htm",
+   "form": "10-Q",
+   "rev": 446.684,
+   "gross": 343.829,
+   "op": -104.565,
+   "ni": -104.918,
+   "da": 45.352,
+   "sbc": 88.78,
+   "ocf": 2.784,
+   "pp": 61.565,
+   "sw": 10.034,
+   "rd": 142.168,
+   "sm": 217.679,
+   "ga": 88.547,
+   "tax": 0.204,
+   "ii": 2.702,
+   "ie": 2.597,
+   "wc": -96.27000000000001,
+   "fcf": -68.815
+  },
+  "2022-09-30": {
+   "end": "2022-09-30",
+   "shares": 328.34,
+   "cash": 1636.262,
+   "debt": 1435.03,
+   "assets": 2490.617,
+   "ar": 126.868,
+   "ap": 39.227,
+   "deferred": 180.084,
+   "equity": 593.989,
+   "ppe": 264.132,
+   "filed": "2022-11-03",
+   "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733322000060/cloud-20220930.htm",
+   "form": "10-Q",
+   "rev": 700.541,
+   "gross": 535.719,
+   "op": -150.512,
+   "ni": -147.464,
+   "da": 72.702,
+   "sbc": 142.545,
+   "ocf": 45.472,
+   "pp": 103.461,
+   "sw": 15.44,
+   "rd": 218.6,
+   "sm": 333.712,
+   "ga": 133.919,
+   "tax": 1.576,
+   "ii": 6.554,
+   "ie": 4.109,
+   "wc": -92.44300000000001,
+   "fcf": -73.429
+  },
+  "2022-12-31": {
+   "end": "2022-12-31",
+   "shares": 330.08599999999996,
+   "cash": 1649.937,
+   "debt": 1436.192,
+   "assets": 2587.908,
+   "ar": 148.544,
+   "ap": 35.607,
+   "deferred": 230.379,
+   "equity": 623.964,
+   "ppe": 286.6,
+   "filed": "2023-02-24",
+   "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733323000017/cloud-20221231.htm",
+   "form": "10-K",
+   "rev": 975.241,
+   "gross": 742.631,
+   "op": -201.203,
+   "ni": -193.381,
+   "da": 102.335,
+   "sbc": 202.777,
+   "ocf": 123.595,
+   "pp": 143.606,
+   "sw": 19.758,
+   "rd": 298.303,
+   "sm": 465.762,
+   "ga": 179.769,
+   "tax": 2.648,
+   "ii": 14.877,
+   "ie": 4.984,
+   "wc": -117.44199999999998,
+   "fcf": -39.76899999999999
+  },
+  "2023-03-31": {
+   "end": "2023-03-31",
+   "shares": 331.767,
+   "cash": 1715.592,
+   "debt": 1437.355,
+   "assets": 2667.564,
+   "ar": 179.749,
+   "ap": 54.563,
+   "deferred": 252.26,
+   "equity": 652.586,
+   "ppe": 298.188,
+   "filed": "2023-04-27",
+   "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733323000043/cloud-20230331.htm",
+   "form": "10-Q",
+   "rev": 290.175,
+   "gross": 219.743,
+   "op": -47.272,
+   "ni": -38.082,
+   "da": 31.509,
+   "sbc": 57.401,
+   "ocf": 36.414,
+   "pp": 17.541,
+   "sw": 4.97,
+   "rd": 81.539,
+   "sm": 137.001,
+   "ga": 48.475,
+   "tax": 1.314,
+   "ii": 13.487,
+   "ie": 2.126,
+   "wc": -127.074,
+   "fcf": 13.903000000000002
+  },
+  "2023-06-30": {
+   "end": "2023-06-30",
+   "shares": 333.639,
+   "cash": 1584.62,
+   "debt": 1316.713,
+   "assets": 2533.208,
+   "ar": 177.92,
+   "ap": 32.376,
+   "deferred": 286.839,
+   "equity": 641.834,
+   "ppe": 293.259,
+   "filed": "2023-08-03",
+   "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733323000056/cloud-20230630.htm",
+   "form": "10-Q",
+   "rev": 598.669,
+   "gross": 453.016,
+   "op": -103.444,
+   "ni": -132.549,
+   "da": 65.182,
+   "sbc": 125.793,
+   "ocf": 100.865,
+   "pp": 56.289,
+   "sw": 10.703,
+   "rd": 171.149,
+   "sm": 283.689,
+   "ga": 101.622,
+   "tax": 2.779,
+   "ii": 30.023,
+   "ie": 3.665,
+   "wc": -141.29500000000002,
+   "fcf": 33.87299999999999
+  },
+  "2023-09-30": {
+   "end": "2023-09-30",
+   "shares": 335.666,
+   "cash": 1574.305,
+   "debt": 1282.372,
+   "assets": 2589.91,
+   "ar": 199.468,
+   "ap": 40.59,
+   "deferred": 311.454,
+   "equity": 699.257,
+   "ppe": 309.815,
+   "filed": "2023-11-02",
+   "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733323000064/cloud-20230930.htm",
+   "form": "10-Q",
+   "rev": 934.272,
+   "gross": 710.55,
+   "op": -142.656,
+   "ni": -156.084,
+   "da": 99.64,
+   "sbc": 199.565,
+   "ocf": 168.965,
+   "pp": 83.58,
+   "sw": 16.637,
+   "rd": 261.742,
+   "sm": 433.903,
+   "ga": 157.561,
+   "tax": 4.033,
+   "ii": 47.977,
+   "ie": 4.803,
+   "wc": -152.57600000000002,
+   "fcf": 68.748
+  },
+  "2023-12-31": {
+   "end": "2023-12-31",
+   "shares": 337.532,
+   "cash": 1673.7440000000001,
+   "debt": 1283.362,
+   "assets": 2759.767,
+   "ar": 248.268,
+   "ap": 53.727,
+   "deferred": 364.852,
+   "equity": 763.047,
+   "ppe": 322.813,
+   "filed": "2024-02-21",
+   "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733324000013/cloud-20231231.htm",
+   "form": "10-K",
+   "rev": 1296.745,
+   "gross": 989.74,
+   "op": -185.485,
+   "ni": -183.949,
+   "da": 135.82,
+   "sbc": 273.989,
+   "ocf": 254.406,
+   "pp": 114.396,
+   "sw": 20.546,
+   "rd": 358.143,
+   "sm": 599.117,
+   "ga": 217.965,
+   "tax": 6.087,
+   "ii": 68.167,
+   "ie": 5.872,
+   "wc": -170.31099999999998,
+   "fcf": 119.464
+  },
+  "2024-03-31": {
+   "end": "2024-03-31",
+   "shares": 339.733,
+   "cash": 1716.202,
+   "debt": 1284.352,
+   "assets": 2801.63,
+   "ar": 213.183,
+   "ap": 47.832,
+   "deferred": 373.888,
+   "equity": 797.224,
+   "ppe": 329.422,
+   "filed": "2024-05-02",
+   "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733324000050/cloud-20240331.htm",
+   "form": "10-Q",
+   "rev": 378.602,
+   "gross": 293.564,
+   "op": -54.55,
+   "ni": -35.543,
+   "da": 30.112,
+   "sbc": 69.723,
+   "ocf": 73.579,
+   "pp": 32.056,
+   "sw": 5.916,
+   "rd": 87.703,
+   "sm": 194.102,
+   "ga": 66.309,
+   "tax": 2.269,
+   "ii": 21.252,
+   "ie": 1.1,
+   "wc": -208.53699999999998,
+   "fcf": 35.607
+  },
+  "2024-06-30": {
+   "end": "2024-06-30",
+   "shares": 341.53700000000003,
+   "cash": 1757.3970000000002,
+   "debt": 1285.342,
+   "assets": 2916.673,
+   "ar": 250.213,
+   "ap": 59.528,
+   "deferred": 394.547,
+   "equity": 881.545,
+   "ppe": 339.124,
+   "filed": "2024-08-01",
+   "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733324000070/cloud-20240630.htm",
+   "form": "10-Q",
+   "rev": 779.598,
+   "gross": 605.549,
+   "op": -89.248,
+   "ni": -50.621,
+   "da": 59.767,
+   "sbc": 155.714,
+   "ocf": 148.394,
+   "pp": 61.681,
+   "sw": 12.831,
+   "rd": 190.25,
+   "sm": 368.603,
+   "ga": 135.944,
+   "tax": 3.415,
+   "ii": 42.967,
+   "ie": 2.318,
+   "wc": -203.86200000000002,
+   "fcf": 73.882
+  },
+  "2024-09-30": {
+   "end": "2024-09-30",
+   "shares": 343.047,
+   "cash": 1823.846,
+   "debt": 1286.332,
+   "assets": 3062.746,
+   "ar": 252.927,
+   "ap": 74.11,
+   "deferred": 411.785,
+   "equity": 973.09,
+   "ppe": 396.552,
+   "filed": "2024-11-07",
+   "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733324000085/cloud-20240930.htm",
+   "form": "10-Q",
+   "rev": 1209.68,
+   "gross": 939.664,
+   "op": -120.042,
+   "ni": -65.952,
+   "da": 91.476,
+   "sbc": 243.969,
+   "ocf": 253.121,
+   "pp": 111.884,
+   "sw": 22.076,
+   "rd": 301.161,
+   "sm": 553.824,
+   "ga": 204.721,
+   "tax": 5.924,
+   "ii": 65.438,
+   "ie": 3.751,
+   "wc": -232.96800000000002,
+   "fcf": 119.16100000000003
+  },
+  "2024-12-31": {
+   "end": "2024-12-31",
+   "shares": 344.855,
+   "cash": 1855.919,
+   "debt": 1287.321,
+   "assets": 3301.162,
+   "ar": 316.753,
+   "ap": 105.807,
+   "deferred": 499.86,
+   "equity": 1046.201,
+   "ppe": 467.42,
+   "filed": "2025-02-20",
+   "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733325000043/cloud-20241231.htm",
+   "form": "10-K",
+   "rev": 1669.626,
+   "gross": 1290.924,
+   "op": -154.761,
+   "ni": -78.8,
+   "da": 127.722,
+   "sbc": 338.461,
+   "ocf": 380.429,
+   "pp": 185.037,
+   "sw": 28.477,
+   "rd": 421.374,
+   "sm": 745.791,
+   "ga": 278.52,
+   "tax": 7.929,
+   "ii": 87.426,
+   "ie": 5.196,
+   "wc": -288.91400000000004,
+   "fcf": 166.91499999999996
+  },
+  "2025-03-31": {
+   "end": "2025-03-31",
+   "shares": 346.529,
+   "cash": 1914.874,
+   "debt": 1288.311,
+   "assets": 3721.259,
+   "ar": 286.319,
+   "ap": 93.781,
+   "deferred": 535.649,
+   "equity": 1425.878,
+   "ppe": 513.866,
+   "filed": "2025-05-08",
+   "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733325000082/cloud-20250331.htm",
+   "form": "10-Q",
+   "rev": 479.087,
+   "gross": 363.511,
+   "op": -53.247,
+   "ni": -38.454,
+   "da": 42.207,
+   "sbc": 95.535,
+   "ocf": 145.784,
+   "pp": 85.889,
+   "sw": 7.028,
+   "rd": 115.089,
+   "sm": 214.011,
+   "ga": 87.658,
+   "tax": 1.695,
+   "ii": 21.399,
+   "ie": 1.443,
+   "wc": -343.111,
+   "fcf": 52.867
+  },
+  "2025-06-30": {
+   "end": "2025-06-30",
+   "shares": 348.415,
+   "cash": 3959.7200000000003,
+   "debt": 3260.506,
+   "assets": 5562.361,
+   "ar": 307.507,
+   "ap": 95.68,
+   "deferred": 582.5029999999999,
+   "equity": 1239.727,
+   "ppe": 547.349,
+   "filed": "2025-07-31",
+   "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733325000137/cloud-20250630.htm",
+   "form": "10-Q",
+   "rev": 991.403,
+   "gross": 747.15,
+   "op": -120.511,
+   "ni": -88.9,
+   "da": 87.688,
+   "sbc": 217.912,
+   "ocf": 245.58,
+   "pp": 145.786,
+   "sw": 13.647,
+   "rd": 249.646,
+   "sm": 433.37,
+   "ga": 184.645,
+   "tax": 4.852,
+   "ii": 46.805,
+   "ie": 2.967,
+   "wc": -370.67599999999993,
+   "fcf": 86.147
+  },
+  "2025-09-30": {
+   "end": "2025-09-30",
+   "shares": 350.202,
+   "cash": 4043.508,
+   "debt": 3262.998,
+   "assets": 5786.395,
+   "ar": 351.89,
+   "ap": 85.878,
+   "deferred": 644.8779999999999,
+   "equity": 1347.016,
+   "ppe": 588.361,
+   "filed": "2025-10-30",
+   "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733325000141/cloud-20250930.htm",
+   "form": "10-Q",
+   "rev": 1553.43,
+   "gross": 1162.861,
+   "op": -157.971,
+   "ni": -90.19,
+   "da": 137.156,
+   "sbc": 327.829,
+   "ocf": 412.703,
+   "pp": 230.427,
+   "sw": 21.158,
+   "rd": 370.602,
+   "sm": 669.679,
+   "ga": 280.551,
+   "tax": 7.992,
+   "ii": 89.334,
+   "ie": 5.879,
+   "wc": -378.86599999999993,
+   "fcf": 161.118
+  },
+  "2025-12-31": {
+   "end": "2025-12-31",
+   "shares": 351.887,
+   "cash": 4101.251,
+   "debt": 3265.401,
+   "assets": 6036.256,
+   "ar": 382.488,
+   "ap": 84.115,
+   "deferred": 725.295,
+   "equity": 1459.123,
+   "ppe": 618.691,
+   "filed": "2026-02-26",
+   "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000016/cloud-20251231.htm",
+   "form": "10-K",
+   "rev": 2167.937,
+   "gross": 1615.412,
+   "op": -207.205,
+   "ni": -102.267,
+   "da": 189.742,
+   "sbc": 451.454,
+   "ocf": 603.114,
+   "pp": 315.617,
+   "sw": 26.935,
+   "rd": 512.489,
+   "sm": 920.817,
+   "ga": 389.311,
+   "tax": 9.561,
+   "ii": 131.219,
+   "ie": 8.766,
+   "wc": -426.92199999999997,
+   "fcf": 260.562
+  },
+  "2026-03-31": {
+   "end": "2026-03-31",
+   "shares": 353.37399999999997,
+   "cash": 4163.878,
+   "debt": 3267.827,
+   "assets": 6163.977,
+   "ar": 379.586,
+   "ap": 58.843,
+   "deferred": 794.971,
+   "equity": 1526.708,
+   "ppe": 631.082,
+   "filed": "2026-05-08",
+   "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000038/cloud-20260331.htm",
+   "form": "10-Q",
+   "rev": 639.755,
+   "gross": 455.597,
+   "op": -61.994,
+   "ni": -22.927,
+   "da": 57.814,
+   "sbc": 114.241,
+   "ocf": 158.33,
+   "pp": 65.231,
+   "sw": 9.025,
+   "rd": 150.972,
+   "sm": 271.6,
+   "ga": 95.019,
+   "tax": 1.526,
+   "ii": 40.166,
+   "ie": 2.563,
+   "wc": -474.228,
+   "fcf": 84.07400000000001
+  },
+  "2026-06-30": {
+   "end": "2026-06-30",
+   "shares": 355.931,
+   "cash": 4162.798,
+   "debt": 3270.266,
+   "assets": 6474.127,
+   "ar": 422.945,
+   "ap": 127.032,
+   "deferred": 852.439,
+   "equity": 1620.02,
+   "ppe": 703.209,
+   "filed": "2026-08-06",
+   "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000054/cloud-20260630.htm",
+   "form": "10-Q",
+   "rev": 1335.816,
+   "gross": 955.114,
+   "op": -267.69,
+   "ni": -192.908,
+   "da": 123.17,
+   "sbc": 274.113,
+   "ocf": 275.894,
+   "pp": 115.192,
+   "sw": 20.244,
+   "rd": 310.458,
+   "sm": 547.722,
+   "ga": 213.931,
+   "tax": 3.567,
+   "ii": 80.098,
+   "ie": 5.652,
+   "wc": -556.526,
+   "fcf": 140.458
+  },
+  "2026-09-30": {
+   "end": "2026-09-30",
+   "shares": 358.24,
+   "cash": 5128.693,
+   "debt": 4441.9,
+   "assets": 7696.8,
+   "ar": 478.334,
+   "ap": 221.697,
+   "deferred": 916.1619999999999,
+   "equity": 1464.802,
+   "ppe": 815.953,
+   "filed": "2026-11-05",
+   "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000061/cloud-20260930.htm",
+   "form": "10-Q",
+   "rev": 2118.329,
+   "gross": 1512.348,
+   "op": -335.616,
+   "ni": -226.973,
+   "da": 190.545,
+   "sbc": 441.742,
+   "ocf": 491.259,
+   "pp": 237.001,
+   "sw": 31.72,
+   "rd": 478.662,
+   "sm": 885.709,
+   "ga": 321.882,
+   "tax": 10.337,
+   "ii": 125.461,
+   "ie": 9.197,
+   "wc": -659.5249999999999,
+   "fcf": 222.538
+  }
+ },
+ "rolling": {
+  "2021-12-31": {
+   "end": "2021-12-31",
+   "shares": 323.612,
+   "cash": 1821.843,
+   "debt": 1163.433,
+   "assets": 2372.071,
+   "ar": 95.543,
+   "ap": 26.086,
+   "deferred": 121.226,
+   "equity": 811.359,
+   "ppe": 183.736,
+   "filed": "2022-03-01",
+   "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733322000008/cloud-20211231.htm",
+   "form": "10-K",
+   "rev": 656.426,
+   "gross": 509.292,
+   "op": -127.684,
+   "ni": -260.309,
+   "da": 66.607,
+   "sbc": 90.137,
+   "ocf": 64.648,
+   "pp": 92.986,
+   "sw": 14.752,
+   "rd": 189.408,
+   "sm": 328.065,
+   "ga": 119.503,
+   "tax": 12.333,
+   "ii": 1.97,
+   "ie": 49.234,
+   "wc": -51.76899999999999,
+   "fcf": -43.09000000000001,
+   "day": "2022-03-02",
+   "px": 119.8,
+   "ev": 38110.3076
+  },
+  "2022-06-30": {
+   "end": "2022-06-30",
+   "shares": 327.397,
+   "cash": 1641.848,
+   "debt": 1433.867,
+   "assets": 2468.459,
+   "ar": 122.114,
+   "ap": 55.732,
+   "deferred": 162.65200000000002,
+   "equity": 580.49,
+   "ppe": 244.56,
+   "filed": "2022-08-04",
+   "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733322000048/cloud-20220630.htm",
+   "form": "10-Q",
+   "rev": 812.6270000000002,
+   "gross": 629.751,
+   "op": -172.123,
+   "ni": -289.754,
+   "da": 80.714,
+   "sbc": 140.328,
+   "ocf": 36.483000000000004,
+   "pp": 118.71099999999998,
+   "sw": 17.683,
+   "rd": 250.70000000000002,
+   "sm": 399.77500000000003,
+   "ga": 151.399,
+   "tax": 17.68,
+   "ii": 3.755,
+   "ie": 31.153000000000002,
+   "wc": -96.27000000000001,
+   "fcf": -99.911,
+   "day": "2022-08-05",
+   "px": 74.24,
+   "ev": 24097.972279999994
+  },
+  "2022-09-30": {
+   "end": "2022-09-30",
+   "shares": 328.34,
+   "cash": 1636.262,
+   "debt": 1435.03,
+   "assets": 2490.617,
+   "ar": 126.868,
+   "ap": 39.227,
+   "deferred": 180.084,
+   "equity": 593.989,
+   "ppe": 264.132,
+   "filed": "2022-11-03",
+   "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733322000060/cloud-20220930.htm",
+   "form": "10-Q",
+   "rev": 894.1370000000002,
+   "gross": 686.819,
+   "op": -191.57600000000002,
+   "ni": -224.96500000000003,
+   "da": 91.03399999999999,
+   "sbc": 171.04399999999998,
+   "ocf": 86.089,
+   "pp": 131.79500000000002,
+   "sw": 19.087,
+   "rd": 280.36199999999997,
+   "sm": 429.93100000000004,
+   "ga": 168.10200000000003,
+   "tax": 22.147,
+   "ii": 7.222000000000001,
+   "ie": 20.217000000000006,
+   "wc": -92.44300000000001,
+   "fcf": -64.793,
+   "day": "2022-11-04",
+   "px": 41.09,
+   "ev": 13290.258600000001
+  },
+  "2022-12-31": {
+   "end": "2022-12-31",
+   "shares": 330.08599999999996,
+   "cash": 1649.937,
+   "debt": 1436.192,
+   "assets": 2587.908,
+   "ar": 148.544,
+   "ap": 35.607,
+   "deferred": 230.379,
+   "equity": 623.964,
+   "ppe": 286.6,
+   "filed": "2023-02-24",
+   "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733323000017/cloud-20221231.htm",
+   "form": "10-K",
+   "rev": 975.241,
+   "gross": 742.631,
+   "op": -201.203,
+   "ni": -193.381,
+   "da": 102.335,
+   "sbc": 202.777,
+   "ocf": 123.595,
+   "pp": 143.606,
+   "sw": 19.758,
+   "rd": 298.303,
+   "sm": 465.762,
+   "ga": 179.769,
+   "tax": 2.648,
+   "ii": 14.877,
+   "ie": 4.984,
+   "wc": -117.44199999999998,
+   "fcf": -39.76899999999999,
+   "day": "2023-02-27",
+   "px": 60.26,
+   "ev": 19677.23736
+  },
+  "2023-03-31": {
+   "end": "2023-03-31",
+   "shares": 331.767,
+   "cash": 1715.592,
+   "debt": 1437.355,
+   "assets": 2667.564,
+   "ar": 179.749,
+   "ap": 54.563,
+   "deferred": 252.26,
+   "equity": 652.586,
+   "ppe": 298.188,
+   "filed": "2023-04-27",
+   "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733323000043/cloud-20230331.htm",
+   "form": "10-Q",
+   "rev": 1053.249,
+   "gross": 797.258,
+   "op": -208.451,
+   "ni": -190.082,
+   "da": 113.83,
+   "sbc": 226.213,
+   "ocf": 195.476,
+   "pp": 136.666,
+   "sw": 20.275,
+   "rd": 312.788,
+   "sm": 502.706,
+   "ga": 190.215,
+   "tax": 3.588,
+   "ii": 27.303,
+   "ie": 5.552999999999999,
+   "wc": -127.074,
+   "fcf": 38.53500000000001,
+   "day": "2023-04-28",
+   "px": 47.05,
+   "ev": 15331.40035
+  },
+  "2023-06-30": {
+   "end": "2023-06-30",
+   "shares": 333.639,
+   "cash": 1584.62,
+   "debt": 1316.713,
+   "assets": 2533.208,
+   "ar": 177.92,
+   "ap": 32.376,
+   "deferred": 286.839,
+   "equity": 641.834,
+   "ppe": 293.259,
+   "filed": "2023-08-03",
+   "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733323000056/cloud-20230630.htm",
+   "form": "10-Q",
+   "rev": 1127.2259999999999,
+   "gross": 851.818,
+   "op": -200.082,
+   "ni": -221.012,
+   "da": 122.16499999999999,
+   "sbc": 239.79,
+   "ocf": 221.676,
+   "pp": 138.32999999999998,
+   "sw": 20.427,
+   "rd": 327.284,
+   "sm": 531.772,
+   "ga": 192.84400000000002,
+   "tax": 5.223,
+   "ii": 42.198,
+   "ie": 6.052000000000001,
+   "wc": -141.29500000000002,
+   "fcf": 62.919,
+   "day": "2023-08-04",
+   "px": 69.52,
+   "ev": 22926.67628
+  },
+  "2023-09-30": {
+   "end": "2023-09-30",
+   "shares": 335.666,
+   "cash": 1574.305,
+   "debt": 1282.372,
+   "assets": 2589.91,
+   "ar": 199.468,
+   "ap": 40.59,
+   "deferred": 311.454,
+   "equity": 699.257,
+   "ppe": 309.815,
+   "filed": "2023-11-02",
+   "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733323000064/cloud-20230930.htm",
+   "form": "10-Q",
+   "rev": 1208.9719999999998,
+   "gross": 917.462,
+   "op": -193.34700000000004,
+   "ni": -202.00100000000003,
+   "da": 129.273,
+   "sbc": 259.797,
+   "ocf": 247.088,
+   "pp": 123.72499999999998,
+   "sw": 20.955,
+   "rd": 341.44500000000005,
+   "sm": 565.953,
+   "ga": 203.41100000000003,
+   "tax": 5.105,
+   "ii": 56.3,
+   "ie": 5.677999999999999,
+   "wc": -152.57600000000002,
+   "fcf": 102.40800000000002,
+   "day": "2023-11-03",
+   "px": 64.42,
+   "ev": 21331.67072
+  },
+  "2023-12-31": {
+   "end": "2023-12-31",
+   "shares": 337.532,
+   "cash": 1673.7440000000001,
+   "debt": 1283.362,
+   "assets": 2759.767,
+   "ar": 248.268,
+   "ap": 53.727,
+   "deferred": 364.852,
+   "equity": 763.047,
+   "ppe": 322.813,
+   "filed": "2024-02-21",
+   "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733324000013/cloud-20231231.htm",
+   "form": "10-K",
+   "rev": 1296.745,
+   "gross": 989.74,
+   "op": -185.485,
+   "ni": -183.949,
+   "da": 135.82,
+   "sbc": 273.989,
+   "ocf": 254.406,
+   "pp": 114.396,
+   "sw": 20.546,
+   "rd": 358.143,
+   "sm": 599.117,
+   "ga": 217.965,
+   "tax": 6.087,
+   "ii": 68.167,
+   "ie": 5.872,
+   "wc": -170.31099999999998,
+   "fcf": 119.464,
+   "day": "2024-02-22",
+   "px": 99.47,
+   "ev": 33183.92604
+  },
+  "2024-03-31": {
+   "end": "2024-03-31",
+   "shares": 339.733,
+   "cash": 1716.202,
+   "debt": 1284.352,
+   "assets": 2801.63,
+   "ar": 213.183,
+   "ap": 47.832,
+   "deferred": 373.888,
+   "equity": 797.224,
+   "ppe": 329.422,
+   "filed": "2024-05-02",
+   "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733324000050/cloud-20240331.htm",
+   "form": "10-Q",
+   "rev": 1385.1719999999998,
+   "gross": 1063.5610000000001,
+   "op": -192.76300000000003,
+   "ni": -181.41000000000003,
+   "da": 134.423,
+   "sbc": 286.311,
+   "ocf": 291.571,
+   "pp": 128.911,
+   "sw": 21.492,
+   "rd": 364.307,
+   "sm": 656.218,
+   "ga": 235.799,
+   "tax": 7.042,
+   "ii": 75.932,
+   "ie": 4.846,
+   "wc": -208.53699999999998,
+   "fcf": 141.168,
+   "day": "2024-05-03",
+   "px": 74.4,
+   "ev": 24844.2852
+  },
+  "2024-06-30": {
+   "end": "2024-06-30",
+   "shares": 341.53700000000003,
+   "cash": 1757.3970000000002,
+   "debt": 1285.342,
+   "assets": 2916.673,
+   "ar": 250.213,
+   "ap": 59.528,
+   "deferred": 394.547,
+   "equity": 881.545,
+   "ppe": 339.124,
+   "filed": "2024-08-01",
+   "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733324000070/cloud-20240630.htm",
+   "form": "10-Q",
+   "rev": 1477.674,
+   "gross": 1142.273,
+   "op": -171.289,
+   "ni": -102.02100000000002,
+   "da": 130.40499999999997,
+   "sbc": 303.90999999999997,
+   "ocf": 301.935,
+   "pp": 119.788,
+   "sw": 22.673999999999996,
+   "rd": 377.244,
+   "sm": 684.031,
+   "ga": 252.28699999999998,
+   "tax": 6.722999999999999,
+   "ii": 81.111,
+   "ie": 4.5249999999999995,
+   "wc": -203.86200000000002,
+   "fcf": 159.473,
+   "day": "2024-08-02",
+   "px": 79.46,
+   "ev": 26666.47502
+  },
+  "2024-09-30": {
+   "end": "2024-09-30",
+   "shares": 343.047,
+   "cash": 1823.846,
+   "debt": 1286.332,
+   "assets": 3062.746,
+   "ar": 252.927,
+   "ap": 74.11,
+   "deferred": 411.785,
+   "equity": 973.09,
+   "ppe": 396.552,
+   "filed": "2024-11-07",
+   "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733324000085/cloud-20240930.htm",
+   "form": "10-Q",
+   "rev": 1572.1530000000002,
+   "gross": 1218.854,
+   "op": -162.87100000000004,
+   "ni": -93.81700000000001,
+   "da": 127.65599999999999,
+   "sbc": 318.393,
+   "ocf": 338.562,
+   "pp": 142.7,
+   "sw": 25.985,
+   "rd": 397.56199999999995,
+   "sm": 719.0379999999998,
+   "ga": 265.125,
+   "tax": 7.977999999999999,
+   "ii": 85.62800000000001,
+   "ie": 4.819999999999999,
+   "wc": -232.96800000000002,
+   "fcf": 169.877,
+   "day": "2024-11-08",
+   "px": 91.25,
+   "ev": 30765.52475
+  },
+  "2024-12-31": {
+   "end": "2024-12-31",
+   "shares": 344.855,
+   "cash": 1855.919,
+   "debt": 1287.321,
+   "assets": 3301.162,
+   "ar": 316.753,
+   "ap": 105.807,
+   "deferred": 499.86,
+   "equity": 1046.201,
+   "ppe": 467.42,
+   "filed": "2025-02-20",
+   "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733325000043/cloud-20241231.htm",
+   "form": "10-K",
+   "rev": 1669.626,
+   "gross": 1290.924,
+   "op": -154.761,
+   "ni": -78.8,
+   "da": 127.722,
+   "sbc": 338.461,
+   "ocf": 380.429,
+   "pp": 185.037,
+   "sw": 28.477,
+   "rd": 421.374,
+   "sm": 745.791,
+   "ga": 278.52,
+   "tax": 7.929,
+   "ii": 87.426,
+   "ie": 5.196,
+   "wc": -288.91400000000004,
+   "fcf": 166.91499999999996,
+   "day": "2025-02-21",
+   "px": 151.96,
+   "ev": 51835.5678
+  },
+  "2025-03-31": {
+   "end": "2025-03-31",
+   "shares": 346.529,
+   "cash": 1914.874,
+   "debt": 1288.311,
+   "assets": 3721.259,
+   "ar": 286.319,
+   "ap": 93.781,
+   "deferred": 535.649,
+   "equity": 1425.878,
+   "ppe": 513.866,
+   "filed": "2025-05-08",
+   "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733325000082/cloud-20250331.htm",
+   "form": "10-Q",
+   "rev": 1770.1109999999999,
+   "gross": 1360.8709999999999,
+   "op": -153.45799999999997,
+   "ni": -81.71099999999998,
+   "da": 139.817,
+   "sbc": 364.27299999999997,
+   "ocf": 452.63399999999996,
+   "pp": 238.87,
+   "sw": 29.589000000000002,
+   "rd": 448.76,
+   "sm": 765.7,
+   "ga": 299.869,
+   "tax": 7.355,
+   "ii": 87.57300000000001,
+   "ie": 5.539,
+   "wc": -343.111,
+   "fcf": 184.17499999999995,
+   "day": "2025-05-09",
+   "px": 132.34,
+   "ev": 45233.084859999995
+  },
+  "2025-06-30": {
+   "end": "2025-06-30",
+   "shares": 348.415,
+   "cash": 3959.7200000000003,
+   "debt": 3260.506,
+   "assets": 5562.361,
+   "ar": 307.507,
+   "ap": 95.68,
+   "deferred": 582.5029999999999,
+   "equity": 1239.727,
+   "ppe": 547.349,
+   "filed": "2025-07-31",
+   "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733325000137/cloud-20250630.htm",
+   "form": "10-Q",
+   "rev": 1881.431,
+   "gross": 1432.525,
+   "op": -186.024,
+   "ni": -117.07899999999998,
+   "da": 155.643,
+   "sbc": 400.65900000000005,
+   "ocf": 477.615,
+   "pp": 269.142,
+   "sw": 29.293000000000003,
+   "rd": 480.77,
+   "sm": 810.558,
+   "ga": 327.221,
+   "tax": 9.366,
+   "ii": 91.264,
+   "ie": 5.845000000000001,
+   "wc": -370.67599999999993,
+   "fcf": 179.17999999999995,
+   "day": "2025-08-01",
+   "px": 200.11,
+   "ev": 69022.11165
+  },
+  "2025-09-30": {
+   "end": "2025-09-30",
+   "shares": 350.202,
+   "cash": 4043.508,
+   "debt": 3262.998,
+   "assets": 5786.395,
+   "ar": 351.89,
+   "ap": 85.878,
+   "deferred": 644.8779999999999,
+   "equity": 1347.016,
+   "ppe": 588.361,
+   "filed": "2025-10-30",
+   "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733325000141/cloud-20250930.htm",
+   "form": "10-Q",
+   "rev": 2013.376,
+   "gross": 1514.1209999999999,
+   "op": -192.68999999999997,
+   "ni": -103.03800000000001,
+   "da": 173.402,
+   "sbc": 422.32099999999997,
+   "ocf": 540.011,
+   "pp": 303.58,
+   "sw": 27.559000000000005,
+   "rd": 490.815,
+   "sm": 861.6460000000001,
+   "ga": 354.3499999999999,
+   "tax": 9.997,
+   "ii": 111.32199999999999,
+   "ie": 7.324,
+   "wc": -378.86599999999993,
+   "fcf": 208.87199999999993,
+   "day": "2025-10-31",
+   "px": 253.3,
+   "ev": 87925.6566
+  },
+  "2025-12-31": {
+   "end": "2025-12-31",
+   "shares": 351.887,
+   "cash": 4101.251,
+   "debt": 3265.401,
+   "assets": 6036.256,
+   "ar": 382.488,
+   "ap": 84.115,
+   "deferred": 725.295,
+   "equity": 1459.123,
+   "ppe": 618.691,
+   "filed": "2026-02-26",
+   "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000016/cloud-20251231.htm",
+   "form": "10-K",
+   "rev": 2167.937,
+   "gross": 1615.412,
+   "op": -207.205,
+   "ni": -102.267,
+   "da": 189.742,
+   "sbc": 451.454,
+   "ocf": 603.114,
+   "pp": 315.617,
+   "sw": 26.935,
+   "rd": 512.489,
+   "sm": 920.817,
+   "ga": 389.311,
+   "tax": 9.561,
+   "ii": 131.219,
+   "ie": 8.766,
+   "wc": -426.92199999999997,
+   "fcf": 260.562,
+   "day": "2026-02-27",
+   "px": 172.19,
+   "ev": 59755.57252999999
+  },
+  "2026-03-31": {
+   "end": "2026-03-31",
+   "shares": 353.37399999999997,
+   "cash": 4163.878,
+   "debt": 3267.827,
+   "assets": 6163.977,
+   "ar": 379.586,
+   "ap": 58.843,
+   "deferred": 794.971,
+   "equity": 1526.708,
+   "ppe": 631.082,
+   "filed": "2026-05-08",
+   "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000038/cloud-20260331.htm",
+   "form": "10-Q",
+   "rev": 2328.605,
+   "gross": 1707.498,
+   "op": -215.952,
+   "ni": -86.73999999999998,
+   "da": 205.349,
+   "sbc": 470.1600000000001,
+   "ocf": 615.6600000000001,
+   "pp": 294.959,
+   "sw": 28.932000000000002,
+   "rd": 548.3720000000001,
+   "sm": 978.406,
+   "ga": 396.67199999999997,
+   "tax": 9.392,
+   "ii": 149.986,
+   "ie": 9.886000000000001,
+   "wc": -474.228,
+   "fcf": 291.769,
+   "day": "2026-05-11",
+   "px": 193.52,
+   "ev": 67488.88548000001
+  },
+  "2026-06-30": {
+   "end": "2026-06-30",
+   "shares": 355.931,
+   "cash": 4162.798,
+   "debt": 3270.266,
+   "assets": 6474.127,
+   "ar": 422.945,
+   "ap": 127.032,
+   "deferred": 852.439,
+   "equity": 1620.02,
+   "ppe": 703.209,
+   "filed": "2026-08-06",
+   "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000054/cloud-20260630.htm",
+   "form": "10-Q",
+   "rev": 2512.3499999999995,
+   "gross": 1823.3759999999997,
+   "op": -354.384,
+   "ni": -206.27499999999995,
+   "da": 225.224,
+   "sbc": 507.655,
+   "ocf": 633.428,
+   "pp": 285.023,
+   "sw": 33.532000000000004,
+   "rd": 573.3010000000002,
+   "sm": 1035.1689999999999,
+   "ga": 418.597,
+   "tax": 8.276,
+   "ii": 164.512,
+   "ie": 11.450999999999999,
+   "wc": -556.526,
+   "fcf": 314.873,
+   "day": "2026-08-07",
+   "px": 300.27,
+   "ev": 105982.86937
+  },
+  "2026-09-30": {
+   "end": "2026-09-30",
+   "shares": 358.24,
+   "cash": 5128.693,
+   "debt": 4441.9,
+   "assets": 7696.8,
+   "ar": 478.334,
+   "ap": 221.697,
+   "deferred": 916.1619999999999,
+   "equity": 1464.802,
+   "ppe": 815.953,
+   "filed": "2026-11-05",
+   "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000061/cloud-20260930.htm",
+   "form": "10-Q",
+   "rev": 2732.8359999999993,
+   "gross": 1964.8990000000001,
+   "op": -384.85,
+   "ni": -239.05,
+   "da": 243.13099999999997,
+   "sbc": 565.367,
+   "ocf": 681.6700000000001,
+   "pp": 322.19100000000003,
+   "sw": 37.497,
+   "rd": 620.5490000000001,
+   "sm": 1136.8469999999998,
+   "ga": 430.642,
+   "tax": 11.905999999999999,
+   "ii": 167.346,
+   "ie": 12.084000000000001,
+   "wc": -659.5249999999999,
+   "fcf": 321.982,
+   "day": "2026-11-06",
+   "px": 268.75,
+   "ev": 95590.207
+  }
+ },
+ "guidance": [
+  [
+   [
+    "2023-02-09",
+    "791",
+    [
+     [
+      290.0,
+      291.0
+     ],
+     [
+      11.5,
+      12.5
+     ],
+     [
+      1330.0,
+      1342.0
+     ],
+     [
+      54.0,
+      58.0
+     ]
+    ],
+    [
+     274.7,
+     193.596,
+     975.241,
+     656.426
+    ],
+    [
+     16.819,
+     2.26,
+     35.679,
+     7.024
+    ]
+   ],
+   [
+    "2023-04-27",
+    "754",
+    [
+     [
+      305.0,
+      306.0
+     ],
+     [
+      14.0,
+      15.0
+     ],
+     [
+      1280.0,
+      1284.0
+     ],
+     [
+      73.0,
+      77.0
+     ]
+    ],
+    [
+     290.175,
+     212.167
+    ],
+    [
+     19.365,
+     4.921
+    ]
+   ],
+   [
+    "2023-08-03",
+    "694",
+    [
+     [
+      330.0,
+      331.0
+     ],
+     [
+      20.0,
+      21.0
+     ],
+     [
+      1283.0,
+      1287.0
+     ],
+     [
+      81.0,
+      85.0
+     ]
+    ],
+    [
+     308.494,
+     234.517,
+     598.669,
+     446.684
+    ],
+    [
+     20.305,
+     0.891,
+     39.67,
+     4.03
+    ]
+   ],
+   [
+    "2023-11-02",
+    "646",
+    [
+     [
+      352.0,
+      353.0
+     ],
+     [
+      28.0,
+      29.0
+     ],
+     [
+      1286.0,
+      1287.0
+     ],
+     [
+      110.0,
+      111.0
+     ]
+    ],
+    [
+     335.603,
+     253.857,
+     934.272,
+     700.541
+    ],
+    [
+     42.533,
+     14.83,
+     82.203,
+     18.86
+    ]
+   ],
+   [
+    "2024-02-08",
+    "578",
+    [
+     [
+      372.5,
+      373.5
+     ],
+     [
+      34.0,
+      35.0
+     ],
+     [
+      1648.0,
+      1652.0
+     ],
+     [
+      154.0,
+      158.0
+     ]
+    ],
+    [
+     362.473,
+     274.7,
+     1296.745,
+     975.241
+    ],
+    [
+     39.814,
+     16.819,
+     122.017,
+     35.679
+    ]
+   ],
+   [
+    "2024-05-02",
+    "513",
+    [
+     [
+      393.5,
+      394.5
+     ],
+     [
+      35.0,
+      36.0
+     ],
+     [
+      1648.0,
+      1652.0
+     ],
+     [
+      160.0,
+      164.0
+     ]
+    ],
+    [
+     378.602,
+     290.175
+    ],
+    [
+     42.443,
+     19.365
+    ]
+   ],
+   [
+    "2024-08-01",
+    "462",
+    [
+     [
+      423.0,
+      424.0
+     ],
+     [
+      50.0,
+      51.0
+     ],
+     [
+      1657.0,
+      1659.0
+     ],
+     [
+      196.0,
+      198.0
+     ]
+    ],
+    [
+     400.996,
+     308.494,
+     779.598,
+     598.669
+    ],
+    [
+     56.953,
+     20.305,
+     99.396,
+     39.67
+    ]
+   ],
+   [
+    "2024-11-07",
+    "421",
+    [
+     [
+      451.0,
+      452.0
+     ],
+     [
+      57.0,
+      58.0
+     ],
+     [
+      1661.0,
+      1662.0
+     ],
+     [
+      220.0,
+      221.0
+     ]
+    ],
+    [
+     430.082,
+     335.603,
+     1209.68,
+     934.272
+    ],
+    [
+     63.468,
+     42.533,
+     162.864,
+     82.203
+    ]
+   ],
+   [
+    "2025-02-06",
+    "382",
+    [
+     [
+      468.0,
+      469.0
+     ],
+     [
+      54.0,
+      55.0
+     ],
+     [
+      2090.0,
+      2094.0
+     ],
+     [
+      272.0,
+      276.0
+     ]
+    ],
+    [
+     459.946,
+     362.473,
+     1669.626,
+     1296.745
+    ],
+    [
+     67.247,
+     39.814,
+     230.111,
+     122.017
+    ]
+   ],
+   [
+    "2025-05-08",
+    "330",
+    [
+     [
+      500.0,
+      501.0
+     ],
+     [
+      62.5,
+      63.5
+     ],
+     [
+      2090.0,
+      2094.0
+     ],
+     [
+      272.0,
+      276.0
+     ]
+    ],
+    [
+     479.087,
+     378.602
+    ],
+    [
+     56.001,
+     42.443
+    ]
+   ],
+   [
+    "2025-07-31",
+    "278",
+    [
+     [
+      543.5,
+      544.5
+     ],
+     [
+      75.0,
+      76.0
+     ],
+     [
+      2113.5,
+      2115.5
+     ],
+     [
+      284.0,
+      286.0
+     ]
+    ],
+    [
+     512.316,
+     400.996,
+     991.403,
+     779.598
+    ],
+    [
+     72.315,
+     56.953,
+     128.316,
+     99.396
+    ]
+   ],
+   [
+    "2025-10-30",
+    "236",
+    [
+     [
+      588.5,
+      589.5
+     ],
+     [
+      83.0,
+      84.0
+     ],
+     [
+      2142.0,
+      2143.0
+     ],
+     [
+      297.0,
+      298.0
+     ]
+    ],
+    [
+     562.027,
+     430.082,
+     1553.43,
+     1209.68
+    ],
+    [
+     85.938,
+     63.468,
+     214.254,
+     162.864
+    ]
+   ],
+   [
+    "2026-02-10",
+    "180",
+    [
+     [
+      620.0,
+      621.0
+     ],
+     [
+      70.0,
+      71.0
+     ],
+     [
+      2785.0,
+      2795.0
+     ],
+     [
+      378.0,
+      382.0
+     ]
+    ],
+    [
+     614.507,
+     459.946,
+     2167.937,
+     1669.626
+    ],
+    [
+     89.597,
+     67.247,
+     303.851,
+     230.111
+    ]
+   ],
+   [
+    "2026-05-07",
+    "124",
+    [
+     [
+      664.0,
+      665.0
+     ],
+     [
+      90.0,
+      91.0
+     ],
+     [
+      2805.0,
+      2813.0
+     ],
+     [
+      418.0,
+      421.0
+     ]
+    ],
+    [
+     639.755,
+     479.087
+    ],
+    [
+     73.097,
+     56.001
+    ]
+   ],
+   [
+    "2026-08-06",
+    "59",
+    [
+     [
+      736.0,
+      737.0
+     ],
+     [
+      129.0,
+      130.0
+     ],
+     [
+      2864.0,
+      2870.0
+     ],
+     [
+      443.0,
+      445.0
+     ]
+    ],
+    [
+     696.061,
+     512.316,
+     1335.816,
+     991.403
+    ],
+    [
+     96.111,
+     72.315,
+     169.208,
+     128.316
+    ]
+   ],
+   [
+    "2026-11-05",
+    "28",
+    [
+     [
+      845.0,
+      846.0
+     ],
+     [
+      156.0,
+      157.0
+     ],
+     [
+      2963.0,
+      2964.0
+     ],
+     [
+      462.0,
+      463.0
+     ]
+    ],
+    [
+     782.513,
+     562.027,
+     2118.329,
+     1553.43
+    ],
+    [
+     137.084,
+     85.938,
+     306.292,
+     214.254
+    ]
+   ],
+   [
+    "2026-12-14",
+    "6",
+    [
+     [
+      875.0,
+      876.0
+     ],
+     [
+      186.0,
+      187.0
+     ],
+     [
+      2993.0,
+      2994.0
+     ],
+     [
+      492.0,
+      493.0
+     ]
+    ],
+    null,
+    null
+   ]
+  ],
+  [
+   [
+    "2023-04-27",
+    "791",
+    "754",
+    290.5,
+    290.175,
+    12.0,
+    19.365
+   ],
+   [
+    "2023-08-03",
+    "754",
+    "694",
+    305.5,
+    308.494,
+    14.5,
+    20.305
+   ],
+   [
+    "2023-11-02",
+    "694",
+    "646",
+    330.5,
+    335.603,
+    20.5,
+    42.533
+   ],
+   [
+    "2024-02-08",
+    "646",
+    "578",
+    352.5,
+    362.473,
+    28.5,
+    39.814
+   ],
+   [
+    "2024-05-02",
+    "578",
+    "513",
+    373.0,
+    378.602,
+    34.5,
+    42.443
+   ],
+   [
+    "2024-08-01",
+    "513",
+    "462",
+    394.0,
+    400.996,
+    35.5,
+    56.953
+   ],
+   [
+    "2024-11-07",
+    "462",
+    "421",
+    423.5,
+    430.082,
+    50.5,
+    63.468
+   ],
+   [
+    "2025-02-06",
+    "421",
+    "382",
+    451.5,
+    459.946,
+    57.5,
+    67.247
+   ],
+   [
+    "2025-05-08",
+    "382",
+    "330",
+    468.5,
+    479.087,
+    54.5,
+    56.001
+   ],
+   [
+    "2025-07-31",
+    "330",
+    "278",
+    500.5,
+    512.316,
+    63.0,
+    72.315
+   ],
+   [
+    "2025-10-30",
+    "278",
+    "236",
+    544.0,
+    562.027,
+    75.5,
+    85.938
+   ],
+   [
+    "2026-02-10",
+    "236",
+    "180",
+    589.0,
+    614.507,
+    83.5,
+    89.597
+   ],
+   [
+    "2026-05-07",
+    "180",
+    "124",
+    620.5,
+    639.755,
+    70.5,
+    73.097
+   ],
+   [
+    "2026-08-06",
+    "124",
+    "59",
+    664.5,
+    696.061,
+    90.5,
+    96.111
+   ],
+   [
+    "2026-11-05",
+    "59",
+    "28",
+    736.5,
+    782.513,
+    129.5,
+    137.084
+   ]
+  ]
+ ],
+ "reverse": [
+  {
+   "h": 0,
+   "target": 396.92,
+   "shares": 397.5035364730598,
+   "ev": 149346.87737858406,
+   "mu": 12.139021837142112,
+   "red": 12585.450980555732,
+   "margin": 0.2139909886999817
+  },
+  {
+   "h": 0.1,
+   "target": 640.3705717589119,
+   "shares": 399.6553479488475,
+   "ev": 247497.29735420752,
+   "mu": 20.116758716022535,
+   "red": 20950.768954800882,
+   "margin": 0.3562268662115719
+  },
+  {
+   "h": 0.15,
+   "target": 800.4125886172052,
+   "shares": 400.83972593031825,
+   "ev": 312406.93633419427,
+   "mu": 25.392660956828664,
+   "red": 26482.98949747307,
+   "margin": 0.45029146075504817
+  }
+ ],
+ "ops": [
+  [
+   [
+    114,
+    110,
+    108,
+    107,
+    106
+   ],
+   [
+    8,
+    7,
+    6,
+    6,
+    5
+   ],
+   [
+    17,
+    18,
+    19,
+    20,
+    21
+   ],
+   [
+    18,
+    16,
+    15,
+    13,
+    12
+   ],
+   [
+    17,
+    16,
+    15,
+    14,
+    13
+   ],
+   0.5,
+   0.1125,
+   0.47,
+   0.03
+  ],
+  [
+   [
+    121,
+    120,
+    118,
+    116,
+    115
+   ],
+   [
+    15,
+    13,
+    12,
+    11,
+    10
+   ],
+   [
+    21,
+    24,
+    26,
+    28,
+    30
+   ],
+   [
+    17,
+    15,
+    13,
+    11,
+    10
+   ],
+   [
+    16,
+    15,
+    14,
+    13,
+    12
+   ],
+   1,
+   0.3625,
+   0.26,
+   0.02
+  ],
+  [
+   [
+    124,
+    124,
+    123,
+    122,
+    120
+   ],
+   [
+    17,
+    16,
+    15,
+    14,
+    13
+   ],
+   [
+    23,
+    27,
+    30,
+    32,
+    34
+   ],
+   [
+    16,
+    14,
+    12,
+    10,
+    8
+   ],
+   [
+    16,
+    15,
+    14,
+    13,
+    12
+   ],
+   1,
+   0.43,
+   0.2,
+   0.016
+  ],
+  [
+   [
+    128,
+    128,
+    127,
+    126,
+    125
+   ],
+   [
+    20,
+    19,
+    18,
+    17,
+    16
+   ],
+   [
+    25,
+    30,
+    33,
+    36,
+    38
+   ],
+   [
+    15,
+    12,
+    10,
+    8,
+    7
+   ],
+   [
+    17,
+    16,
+    15,
+    14,
+    13
+   ],
+   1,
+   0.5,
+   0.16,
+   0.015
+  ]
+ ],
+ "years": 5.018480492813142
+}
