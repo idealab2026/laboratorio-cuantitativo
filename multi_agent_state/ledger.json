@@ -1,5 +1,5 @@
 {
-  "cash": 10000.00102107333,
+  "cash": 9759.89267830825,
   "config_sha256": "e94ed712d487b1ef1dc52d05ee182f30f84c55b44de7865a5e36e6b12ad8a670",
   "decisions": [
     {
@@ -399,6 +399,162 @@
       "session": "2026-12-21",
       "source_commit": "993ec29146e5649fab520e8a768a0316dc75abc3",
       "source_view_sha256": "4e6a8d6361c543ae1448ce77c9c8491fb4aef36e865de639e9fbcf9071c22ae9"
+    },
+    {
+      "event": "SELL",
+      "execution": "forward_observed_paper",
+      "fee": 17.855158443613355,
+      "lock_sha256": "63e00cfb301a24352d3a739f35b7dff7be583085a5d48ef3682d7aa3d2a0d677",
+      "observed_at_utc": "2026-12-28T14:37:13.382164Z",
+      "price": 278.3027650909424,
+      "quote_at_utc": "2026-12-28T14:37:00Z",
+      "recorded_at_utc": "2026-12-28T14:37:26.327817+00:00",
+      "session": "2026-12-28",
+      "shares": 64.157316,
+      "signal_session": "2026-12-24",
+      "ticker": "CEG"
+    },
+    {
+      "event": "SELL",
+      "execution": "forward_observed_paper",
+      "fee": 16.74815491795477,
+      "lock_sha256": "63e00cfb301a24352d3a739f35b7dff7be583085a5d48ef3682d7aa3d2a0d677",
+      "observed_at_utc": "2026-12-28T14:37:14.892411Z",
+      "price": 192.53867700958253,
+      "quote_at_utc": "2026-12-28T14:37:00Z",
+      "recorded_at_utc": "2026-12-28T14:37:26.327817+00:00",
+      "session": "2026-12-28",
+      "shares": 86.985925,
+      "signal_session": "2026-12-24",
+      "ticker": "DDOG"
+    },
+    {
+      "event": "SELL",
+      "execution": "forward_observed_paper",
+      "fee": 17.59645600987718,
+      "lock_sha256": "63e00cfb301a24352d3a739f35b7dff7be583085a5d48ef3682d7aa3d2a0d677",
+      "observed_at_utc": "2026-12-28T14:37:17.828892Z",
+      "price": 809.55504196167,
+      "quote_at_utc": "2026-12-28T14:37:00Z",
+      "recorded_at_utc": "2026-12-28T14:37:26.327817+00:00",
+      "session": "2026-12-28",
+      "shares": 21.73596,
+      "signal_session": "2026-12-24",
+      "ticker": "GEV"
+    },
+    {
+      "event": "SELL",
+      "execution": "forward_observed_paper",
+      "fee": 18.347788623323698,
+      "lock_sha256": "63e00cfb301a24352d3a739f35b7dff7be583085a5d48ef3682d7aa3d2a0d677",
+      "observed_at_utc": "2026-12-28T14:37:21.472590Z",
+      "price": 204.05792366027833,
+      "quote_at_utc": "2026-12-28T14:37:00Z",
+      "recorded_at_utc": "2026-12-28T14:37:26.327817+00:00",
+      "session": "2026-12-28",
+      "shares": 89.91461,
+      "signal_session": "2026-12-24",
+      "ticker": "NTAP"
+    },
+    {
+      "event": "SELL",
+      "execution": "forward_observed_paper",
+      "fee": 17.13905285090616,
+      "lock_sha256": "63e00cfb301a24352d3a739f35b7dff7be583085a5d48ef3682d7aa3d2a0d677",
+      "observed_at_utc": "2026-12-28T14:37:21.682503Z",
+      "price": 116.64414813995361,
+      "quote_at_utc": "2026-12-28T14:37:00Z",
+      "recorded_at_utc": "2026-12-28T14:37:26.327817+00:00",
+      "session": "2026-12-28",
+      "shares": 146.934528,
+      "signal_session": "2026-12-24",
+      "ticker": "ORCL"
+    },
+    {
+      "event": "BUY",
+      "execution": "forward_observed_paper",
+      "fee": 17.550256286114717,
+      "lock_sha256": "63e00cfb301a24352d3a739f35b7dff7be583085a5d48ef3682d7aa3d2a0d677",
+      "observed_at_utc": "2026-12-28T14:37:18.703513Z",
+      "price": 32.65631938934326,
+      "quote_at_utc": "2026-12-28T14:37:00Z",
+      "recorded_at_utc": "2026-12-28T14:37:26.327817+00:00",
+      "session": "2026-12-28",
+      "shares": 537.422974,
+      "signal_session": "2026-12-24",
+      "ticker": "HPQ"
+    },
+    {
+      "event": "BUY",
+      "execution": "forward_observed_paper",
+      "fee": 17.550256191122592,
+      "lock_sha256": "63e00cfb301a24352d3a739f35b7dff7be583085a5d48ef3682d7aa3d2a0d677",
+      "observed_at_utc": "2026-12-28T14:37:17.642612Z",
+      "price": 200.74031938934326,
+      "quote_at_utc": "2026-12-28T14:37:00Z",
+      "recorded_at_utc": "2026-12-28T14:37:26.327817+00:00",
+      "session": "2026-12-28",
+      "shares": 87.427659,
+      "signal_session": "2026-12-24",
+      "ticker": "FTNT"
+    },
+    {
+      "event": "BUY",
+      "execution": "forward_observed_paper",
+      "fee": 17.550256271496664,
+      "lock_sha256": "63e00cfb301a24352d3a739f35b7dff7be583085a5d48ef3682d7aa3d2a0d677",
+      "observed_at_utc": "2026-12-28T14:37:24.466205Z",
+      "price": 173.68680610656736,
+      "quote_at_utc": "2026-12-28T14:37:00Z",
+      "recorded_at_utc": "2026-12-28T14:37:26.327817+00:00",
+      "session": "2026-12-28",
+      "shares": 101.04542,
+      "signal_session": "2026-12-24",
+      "ticker": "TMUS"
+    },
+    {
+      "event": "BUY",
+      "execution": "forward_observed_paper",
+      "fee": 17.550256260570077,
+      "lock_sha256": "63e00cfb301a24352d3a739f35b7dff7be583085a5d48ef3682d7aa3d2a0d677",
+      "observed_at_utc": "2026-12-28T14:37:16.083141Z",
+      "price": 43.81689566802978,
+      "quote_at_utc": "2026-12-28T14:37:00Z",
+      "recorded_at_utc": "2026-12-28T14:37:26.327817+00:00",
+      "session": "2026-12-28",
+      "shares": 400.536277,
+      "signal_session": "2026-12-24",
+      "ticker": "DVN"
+    },
+    {
+      "event": "BUY",
+      "execution": "forward_observed_paper",
+      "fee": 17.550256286994216,
+      "lock_sha256": "63e00cfb301a24352d3a739f35b7dff7be583085a5d48ef3682d7aa3d2a0d677",
+      "observed_at_utc": "2026-12-28T14:37:16.833647Z",
+      "price": 12.651322957992553,
+      "quote_at_utc": "2026-12-28T14:37:00Z",
+      "recorded_at_utc": "2026-12-28T14:37:26.327817+00:00",
+      "session": "2026-12-28",
+      "shares": 1387.22696,
+      "signal_session": "2026-12-24",
+      "ticker": "F"
+    },
+    {
+      "event": "OPEN_OBSERVED",
+      "lock_sha256": "63e00cfb301a24352d3a739f35b7dff7be583085a5d48ef3682d7aa3d2a0d677",
+      "prior_cash": 10000.00102107333,
+      "prior_close_holdings": {
+        "CEG": 64.157316,
+        "DDOG": 86.985925,
+        "GEV": 21.73596,
+        "NTAP": 89.91461,
+        "ORCL": 146.934528
+      },
+      "recorded_at_utc": "2026-12-28T14:37:26.327817+00:00",
+      "session": "2026-12-28",
+      "source_commit": "e3cadbdcf7bdb0d4692a01f75a6d05160cf6b629",
+      "source_view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
     }
   ],
   "history": [
@@ -541,25 +697,14 @@
     }
   ],
   "holdings": {
-    "CEG": 64.157316,
-    "DDOG": 86.985925,
-    "GEV": 21.73596,
-    "NTAP": 89.91461,
-    "ORCL": 146.934528
+    "DVN": 400.536277,
+    "F": 1387.22696,
+    "FTNT": 87.427659,
+    "HPQ": 537.422974,
+    "TMUS": 101.04542
   },
   "last_session": "2026-12-24",
-  "pending": {
-    "decided_at": "2026-12-24",
-    "issued_at_utc": "2026-12-24T19:45:45.047414+00:00",
-    "target_session": "2026-12-28",
-    "targets": [
-      "HPQ",
-      "FTNT",
-      "TMUS",
-      "DVN",
-      "F"
-    ]
-  },
+  "pending": null,
   "schema": "idealab_debate_alpha_paper_v1",
   "source_chain": [
     {
@@ -639,7 +784,7 @@
       "sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8"
     }
   ],
-  "state_sha256": "7c7c4e6c57b68f16219e99f915ff92e854abb2083bf3caa348989d8a5d95c257",
+  "state_sha256": "5b74f445dcb12fa7936df6e43341e472e5acba5ddfa0e60365312bc4e23364ac",
   "status": "prospective_paper",
   "version": "deterministic-debate-v1"
 }

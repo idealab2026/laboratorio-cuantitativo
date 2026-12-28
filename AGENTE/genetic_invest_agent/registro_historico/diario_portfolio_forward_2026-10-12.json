@@ -1,5 +1,5 @@
 {
-  "cash": 22.806635069797778,
+  "cash": 1.1403965965171672,
   "equity_history": {
     "2026-10-12": 100000.0,
     "2026-10-13": 99740.79683014771,
@@ -215,18 +215,18 @@
     "2026-12-23": {
       "kind": "observed_forward_close",
       "quote_identity": {
+        "effective_sha256": "fec7421fd31fc0ec6f338cc67e974cb37f7f786a2deaabff59c990dae89e17d6",
         "session": "2026-12-23",
-        "snapshot_sha256": "3134de30baef0d1905226fbba8de1f912d741391965e68acf0515c73ed0ab15a",
-        "effective_sha256": "fec7421fd31fc0ec6f338cc67e974cb37f7f786a2deaabff59c990dae89e17d6"
+        "snapshot_sha256": "3134de30baef0d1905226fbba8de1f912d741391965e68acf0515c73ed0ab15a"
       },
       "recorded_at_utc": "2026-12-23T23:57:21+00:00"
     },
     "2026-12-24": {
       "kind": "observed_forward_close",
       "quote_identity": {
+        "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
         "session": "2026-12-24",
-        "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
-        "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8"
+        "snapshot_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8"
       },
       "recorded_at_utc": "2026-12-24T21:11:51+00:00"
     }
@@ -421,6 +421,18 @@
       "recorded_at_utc": "2026-12-23T14:34:13.735179Z",
       "session": "2026-12-23",
       "source_commit": "cc9bb735d6e383272f0c6bcb97e2ca909edf591d"
+    },
+    "IL-044:2026-12-28:open:all:genetic_forward_v1": {
+      "fill_tickers": [
+        "ITW"
+      ],
+      "fills_count": 1,
+      "lock_sha256": "63e00cfb301a24352d3a739f35b7dff7be583085a5d48ef3682d7aa3d2a0d677",
+      "mode": "open",
+      "quotes_sha256": "3e0a97d25a53e6c4bb0e5fb257854817df8dcb500610d536d73b1f5a1d967c10",
+      "recorded_at_utc": "2026-12-28T14:37:26.327817Z",
+      "session": "2026-12-28",
+      "source_commit": "e3cadbdcf7bdb0d4692a01f75a6d05160cf6b629"
     }
   },
   "inactive_sessions": [
@@ -663,9 +675,6 @@
       "type": "unexecuted_intraday_level"
     },
     {
-      "date": "2026-12-24",
-      "type": "missed_forward_open",
-      "reason": "no_verified_native_opening_fill",
       "buys": [
         "ISRG",
         "KMX",
@@ -675,32 +684,32 @@
         "TXN",
         "URI"
       ],
-      "sells": []
+      "date": "2026-12-24",
+      "reason": "no_verified_native_opening_fill",
+      "sells": [],
+      "type": "missed_forward_open"
+    },
+    {
+      "date": "2026-12-28",
+      "execution": "forward_observed_paper",
+      "ticker": "NTAP",
+      "type": "unfilled_below_min_notional"
+    },
+    {
+      "date": "2026-12-28",
+      "execution": "forward_observed_paper",
+      "ticker": "WAB",
+      "type": "unfilled_below_min_notional"
+    },
+    {
+      "date": "2026-12-28",
+      "execution": "forward_observed_paper",
+      "ticker": "WST",
+      "type": "unfilled_below_min_notional"
     }
   ],
   "pending": {
-    "buys": {
-      "ITW": {
-        "weight": 0.15,
-        "stop_pct": 0.06682257722176665,
-        "target_pct": 0.0820073773912827
-      },
-      "NTAP": {
-        "weight": 0.15,
-        "stop_pct": 0.06682257722176665,
-        "target_pct": 0.0820073773912827
-      },
-      "WAB": {
-        "weight": 0.15,
-        "stop_pct": 0.06682257722176665,
-        "target_pct": 0.0820073773912827
-      },
-      "WST": {
-        "weight": 0.15,
-        "stop_pct": 0.06682257722176665,
-        "target_pct": 0.0820073773912827
-      }
-    },
+    "buys": {},
     "sells": []
   },
   "positions": {
@@ -731,6 +740,13 @@
       "shares": 24.355856,
       "sl": 602.8411848578444,
       "tp": 754.5818825767338
+    },
+    "ITW": {
+      "entry": 282.1760211639404,
+      "entry_date": "2026-12-28",
+      "shares": 0.076706,
+      "sl": 263.3202921995821,
+      "tp": 305.3165366223022
     },
     "PCG": {
       "entry": 14.737364542007445,
@@ -862,6 +878,17 @@
       "PCG": 1031.314448,
       "SBAC": 82.02483,
       "SHW": 0.058721,
+      "TEL": 70.996972
+    },
+    "2026-12-28": {
+      "ABT": 142.675673,
+      "AKAM": 135.565234,
+      "CBRE": 63.259099,
+      "DE": 24.355856,
+      "PCG": 1031.314448,
+      "SBAC": 82.02483,
+      "SHW": 0.058721,
+      "SOLV": 4.853626,
       "TEL": 70.996972
     }
   },
@@ -1485,6 +1512,22 @@
       "side": "BUY",
       "source_commit": "cc9bb735d6e383272f0c6bcb97e2ca909edf591d",
       "ticker": "SOLV"
+    },
+    {
+      "execution": "forward_observed_paper",
+      "fee": 0.021644593879401212,
+      "fill": 282.1760211639404,
+      "idempotency_key": "IL-044:2026-12-28:open:all:genetic_forward_v1:ITW",
+      "lock_sha256": "63e00cfb301a24352d3a739f35b7dff7be583085a5d48ef3682d7aa3d2a0d677",
+      "observed_at_utc": "2026-12-28T14:37:19.360384Z",
+      "quote_at_utc": "2026-12-28T14:36:00Z",
+      "reason": "SIGNAL_NEXT_OPEN",
+      "session": "2026-12-28",
+      "shares": 0.076706,
+      "side": "BUY",
+      "sizing_reference": "verified_previous_close_nav",
+      "source_commit": "e3cadbdcf7bdb0d4692a01f75a6d05160cf6b629",
+      "ticker": "ITW"
     }
   ]
 }

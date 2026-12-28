@@ -258,7 +258,7 @@
       "trades": []
     },
     "timesfm": {
-      "cash": 100451.71131420572,
+      "cash": 75338.78350968176,
       "equity": [
         {
           "date": "2026-10-16",
@@ -1021,24 +1021,60 @@
           "count": 2,
           "date": "2026-12-24",
           "event": "signal"
-        }
-      ],
-      "nav": 100451.71131420572,
-      "pending": [
+        },
         {
-          "predicted_return": 0.01599264144897461,
-          "score": 0.005717232262752942,
-          "signal_date": "2026-12-24",
+          "date": "2026-12-28",
+          "event": "buy",
+          "execution": "forward_observed_paper",
+          "fx": 1.067463755607605,
+          "fx_entry_reference_sha256": "c74a4a65a637b5654ad3d7cf14a8d1aba2f2a64df11458c3337652e67725740b",
+          "idempotency_key": "IL-040:2026-12-28:open:timesfm_eur_forward_v1:HIG",
+          "lock_sha256": "63e00cfb301a24352d3a739f35b7dff7be583085a5d48ef3682d7aa3d2a0d677",
+          "observed_at_utc": "2026-12-28T14:37:18.487796Z",
+          "price_eur": 121.53089517211112,
+          "quote_at_utc": "2026-12-28T14:36:00Z",
+          "shares": 103.215894,
+          "source_commit": "e3cadbdcf7bdb0d4692a01f75a6d05160cf6b629",
           "ticker": "HIG"
         },
         {
-          "predicted_return": 0.016962051391601562,
-          "score": 0.0050209388004403156,
-          "signal_date": "2026-12-24",
+          "date": "2026-12-28",
+          "event": "buy",
+          "execution": "forward_observed_paper",
+          "fx": 1.067463755607605,
+          "fx_entry_reference_sha256": "c74a4a65a637b5654ad3d7cf14a8d1aba2f2a64df11458c3337652e67725740b",
+          "idempotency_key": "IL-040:2026-12-28:open:timesfm_eur_forward_v1:TFC",
+          "lock_sha256": "63e00cfb301a24352d3a739f35b7dff7be583085a5d48ef3682d7aa3d2a0d677",
+          "observed_at_utc": "2026-12-28T14:37:24.030040Z",
+          "price_eur": 40.171322338010846,
+          "quote_at_utc": "2026-12-28T14:37:00Z",
+          "shares": 312.260569,
+          "source_commit": "e3cadbdcf7bdb0d4692a01f75a6d05160cf6b629",
           "ticker": "TFC"
         }
       ],
-      "positions": {},
+      "nav": 100451.71131420572,
+      "pending": [],
+      "positions": {
+        "HIG": {
+          "cost_eur": 12556.463913803542,
+          "dividends_eur": 0.0,
+          "entry_date": "2026-12-28",
+          "entry_fx": 1.067463755607605,
+          "entry_price_eur": 121.53089517211112,
+          "shares": 103.215894,
+          "signal_date": "2026-12-24"
+        },
+        "TFC": {
+          "cost_eur": 12556.463890720424,
+          "dividends_eur": 0.0,
+          "entry_date": "2026-12-28",
+          "entry_fx": 1.067463755607605,
+          "entry_price_eur": 40.171322338010846,
+          "shares": 312.260569,
+          "signal_date": "2026-12-24"
+        }
+      },
       "trades": [
         {
           "buy_cost_eur": 11428.571404459093,
@@ -1803,6 +1839,22 @@
       "session": "2026-11-20",
       "source_commit": "cf9cebe218d2e9bda2b5b82ca68f98153b846a7f",
       "ticker": "TRMB"
+    },
+    "IL-040:2026-12-28:open:timesfm_eur_forward_v1": {
+      "entry_fx_usd_per_eur": 1.067463755607605,
+      "family": "weekly",
+      "fill_tickers": [
+        "HIG",
+        "TFC"
+      ],
+      "fills_count": 2,
+      "fx_reference_sha256": "c74a4a65a637b5654ad3d7cf14a8d1aba2f2a64df11458c3337652e67725740b",
+      "lock_sha256": "63e00cfb301a24352d3a739f35b7dff7be583085a5d48ef3682d7aa3d2a0d677",
+      "mode": "open",
+      "quotes_sha256": "5b335085e7586e7a16a9a571f84c528760739213704b8bc0be9f95c66b371384",
+      "recorded_at_utc": "2026-12-28T14:37:26.327817Z",
+      "session": "2026-12-28",
+      "source_commit": "e3cadbdcf7bdb0d4692a01f75a6d05160cf6b629"
     }
   },
   "fx_closes": {
