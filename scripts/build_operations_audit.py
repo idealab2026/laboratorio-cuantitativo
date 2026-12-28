@@ -881,6 +881,40 @@ def buy_dip_universe(book, *, read_review=read):
     }
 
 
+def genetic_open_rejections(book, latest):
+    """Expose explicit IL-044 minimum-size rejections, including pre-close days.
+
+    Older receipts predate the ticker list. Join their dated native events
+    with the original opening receipt without inferring a reason from a gap.
+    """
+    markers = book.get("forward_executions") or {}
+    rejected = defaultdict(set)
+    for event in book.get("outage_events", []):
+        if (not isinstance(event, dict) or event.get("type") != "unfilled_below_min_notional"
+                or event.get("execution") != "forward_observed_paper"):
+            continue
+        day, ticker = date(event.get("date")), clean_ticker(event.get("ticker"))
+        if not day or not latest or day < latest or not ticker:
+            continue
+        marker = markers.get(f"IL-044:{day}:open:all:genetic_forward_v1")
+        if (not isinstance(marker, dict) or marker.get("mode") != "open"
+                or marker.get("session") != day or not isinstance(marker.get("fill_tickers"), list)
+                or ticker in marker["fill_tickers"] or marker.get("fills_count") != len(marker["fill_tickers"])
+                or not marker.get("lock_sha256") or not marker.get("source_commit")
+                or not isinstance(marker.get("recorded_at_utc"), str)):
+            continue
+        rejected[day].add(ticker)
+    evidence = []
+    for day, tickers in sorted(rejected.items()):
+        marker = markers[f"IL-044:{day}:open:all:genetic_forward_v1"]
+        if marker.get("below_minimum_tickers", sorted(tickers)) != sorted(tickers):
+            continue
+        evidence.append({"session": day, "below_minimum_tickers": sorted(tickers),
+                         "lock_sha256": marker["lock_sha256"], "source_commit": marker["source_commit"],
+                         "recorded_at_utc": marker["recorded_at_utc"]})
+    return evidence
+
+
 def classic_open_incidents(book, latest):
     """Project actual rejected opening orders; do not infer them from missing fills.
 
@@ -1003,6 +1037,8 @@ def live_book(original, book, source, parent, key=None):
             **({"cash_decisions": cash_decisions(book)} if source == "classic_sp500_state/ledger.json" else {}),
             **({"order_incidents": classic_open_incidents(book, latest)}
                if source == "classic_sp500_state/ledger.json" else {}),
+            **({"genetic_open_rejections": genetic_open_rejections(book, latest)}
+               if source == GENETIC_LEDGER else {}),
             "analysis": analysis_trace(book, source, parent, key),
             "analysis_coverage": analysis_coverage(book, source, parent, key or "", decision)}
 
