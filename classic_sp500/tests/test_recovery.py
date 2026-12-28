@@ -1,6 +1,7 @@
 import copy
 import sys
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -8,6 +9,24 @@ from recovery import recover_passive_books
 
 
 class PassiveRecoveryTests(unittest.TestCase):
+    def test_late_passive_followup_only_skips_healthy_books(self):
+        import passive_recover_cli as cli
+        healthy = copy.deepcopy(self.state)
+        del healthy["books"]["hold"]["paused_missing_quotes"]
+        healthy["books"]["hold"]["equity"][-1]["date"] = healthy["last_session"]
+        with patch.object(cli.classic.market, "read", side_effect=[self.config, healthy, self.config, self.state]), \
+                patch.object(cli.classic, "verify_config"), patch.object(cli.classic, "validate_state") as validate, \
+                patch.object(cli, "calendar", side_effect=ValueError("market open")) as clock, \
+                patch.object(cli.classic.market, "atomic_write") as write:
+            result = cli.recover(write=True)
+            self.assertFalse(result["written"])
+            self.assertEqual(result["reason"], "no_paused_books")
+            validate.assert_called_once_with(healthy, self.config)
+            clock.assert_not_called()
+            with self.assertRaisesRegex(ValueError, "market open"):
+                cli.recover(write=True)
+            write.assert_not_called()
+
     def setUp(self):
         self.config = {"strategies": {"hold": {"kind": "equal_weight_hold"}}}
         self.state = {"last_session": "2026-10-28", "books": {"hold": {
