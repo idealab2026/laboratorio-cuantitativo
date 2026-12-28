@@ -343,7 +343,7 @@ function portfolioActivity(lane) {
     return {text:"Libro no vigente",tone:"failure"};
   if(pending!==null&&pending>0)return {text:pending+" posiciones por cerrar · precierre",tone:"waiting",
     sub:count!==null?count+" operaciones registradas":""};
-  if(count!==null)return {text:count>0?count+" operaciones paper":"Plan procesado · 0 operaciones",
+  if(count!==null)return {text:count>0?count+(count===1?" operación paper":" operaciones paper"):"Plan procesado · 0 operaciones",
     tone:count>0?"success":planned>0?"unknown":"waiting",
     sub:planned>0?planned+" órdenes fijadas para apertura":""};
   if(lane.status==="opening_window_missed")return {text:"Apertura vencida · no ejecutada",tone:"failure"};
@@ -515,6 +515,28 @@ export function buildIndividualTimelineRows(session, lanes, context={}, now=Date
           retry:lane.native_marker?.retry_tickers?.includes(ticker)&&now<=session.open+1800000});
       }
     }
+    if(id==="IL-044"&&lane?.status==="native_forward_settled"&&lane.session_fill_reconciled&&
+       Array.isArray(lane.native_markers)&&Array.isArray(lane.orders)){
+      const opening=lane.native_markers.find(m=>m?.mode==="open"&&m.key==="IL-044:"+session.date+":open:all:genetic_forward_v1");
+      const at=Date.parse(opening?.recorded_at_utc);
+      if(validTime(at,session,now)&&at<=session.open+1800000&&at<=Date.parse(doc.checked_at_utc)){
+        // Earlier receipts carry the reason in the native journal only.
+        // Join that projection to the exact same plan and opening.
+        const archived=Array.isArray(track?.genetic_open_rejections)&&track.genetic_open_rejections.find(r=>
+          r?.session===session.date&&r.recorded_at_utc===opening.recorded_at_utc&&
+          r.lock_sha256===doc.lock_sha256&&/^[a-f0-9]{64}$/.test(r.lock_sha256)&&
+          r.source_commit===doc.source_commit&&/^[a-f0-9]{40}$/.test(r.source_commit));
+        const rejected=opening.below_minimum_tickers??archived?.below_minimum_tickers;
+        if(Array.isArray(rejected)&&rejected.length<=lane.orders.length){
+          for(const ticker of new Set(rejected)){
+            if(typeof ticker!=="string"||!/^[A-Z0-9.-]{1,14}$/.test(ticker)||
+               !lane.orders.some(o=>o.ticker===ticker&&o.action==="buy"&&o.target_session===session.date)||
+               fills.some(f=>f.ticker===ticker)||incidents.some(o=>o.ticker===ticker))continue;
+            incidents.push({ticker,side:"buy",reason:"genetic_minimum",recorded_at_utc:opening.recorded_at_utc});
+          }
+        }
+      }
+    }
     const block=doc?.engine_blocks?.[id];
     if(block){
       const causes={preflight_failed:"Falló una prueba de seguridad antes de operar.",
@@ -534,6 +556,7 @@ export function buildIndividualTimelineRows(session, lanes, context={}, now=Date
 const operationNumber=(value,digits=2)=>Number.isFinite(value)&&value>=0?
   new Intl.NumberFormat("es-ES",{minimumFractionDigits:0,maximumFractionDigits:digits}).format(value):"N/D";
 const incidentReasons={
+  genetic_minimum:"Importe inferior al mínimo",
   insufficient_cash:"Efectivo insuficiente",
   below_minimum_notional:"Importe inferior al mínimo",
   unavailable_observed_quote:"Sin cotización válida de apertura"
@@ -564,6 +587,8 @@ const workflowStates={
 };
 function portfolioState(row,lane,gsLane){
  if(row.activity.state==="Bloqueada")return ["Bloqueada","failure"];
+ if(row.incidents.length&&row.incidents.every(o=>o.reason==="genetic_minimum"))
+  return [row.fills.length?"Ejecución parcial":"Sin ejecutar","neutral"];
  if(row.incidents.length)return row.incidents.every(o=>o.retry)?["En espera","waiting"]:["Con incidencias","failure"];
  if(row.activity.state&&!row.fills.length&&!row.datedJournal?.length&&!row.contingencySales.length)
   return [row.activity.state,row.activity.tone];
@@ -731,6 +756,11 @@ function compactSessionTable(session,rows,individual,doc,context={}){
    amount:money(Number.isFinite(f.quantity)&&Number.isFinite(f.price)?f.quantity*f.price:null,currency),
    detail:cell("Sesión prevista "+f.contingency.scheduled_session+" · Cierre RAW "+money(f.contingency.raw_close,currency,4)+" · incluido en NAV paper; no es un fill contemporáneo")}));
   for(const o of row.incidents){
+   if(o.reason==="genetic_minimum"){
+    events.push(record("incident",{at:time(Date.parse(o.recorded_at_utc)),type:"Orden no ejecutada · Compra",ticker:o.ticker,
+     state:["Sin ejecutar","neutral"],detail:cell("El importe de la compra quedó por debajo del mínimo que exige el algoritmo.")}));
+    continue;
+   }
    if(o.reason==="unavailable_observed_quote"){
     events.push(record("incident",{at:time(Date.parse(o.recorded_at_utc)),type:o.retry?"Compra pendiente":"Orden no ejecutada · "+side(o.side),ticker:o.ticker,
      state:o.retry?["En espera","waiting"]:["Sin ejecutar","failure"],

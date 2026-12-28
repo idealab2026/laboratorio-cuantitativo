@@ -127,6 +127,33 @@ class NativeGeneticProspectiveTests(unittest.TestCase):
         self.assertEqual(evidence["IL-044"]["status"],"opening_window_missed")
         self.assertEqual(self.state,self.before)
 
+    def test_minimum_rejection_kept_separate_from_fill_and_missing_quote(self):
+        from build_operations_audit import genetic_open_rejections
+        self.state["cash"] = 22.8
+        buys = self.state["pending"]["buys"]
+        for ticker in ("NTAP", "WST"):
+            buys[ticker] = buys["AAPL"].copy()
+        self.before = copy.deepcopy(self.state)
+        self.lock = self.build_lock()
+        prices = self.quote_rows({"MSFT": 100., "AAPL": 110., "NTAP": 150.}, self.now)
+        data, note = self.settle(quotes=prices)
+        book = data[LEDGER]
+        self.assertEqual(note["IL-044"]["unfilled_open_quotes"], ["WST"])
+        summary = summarize_session_fills(book, self.day, self.lock["lock_sha256"])
+        self.assertEqual([x["ticker"] for x in summary["fills"]], ["AAPL"])
+        self.assertEqual(summary["native_markers"][0]["below_minimum_tickers"], ["NTAP"])
+        # Older receipts have only the explicit, dated outage event.
+        marker = next(iter(book["forward_executions"].values()))
+        marker.pop("below_minimum_tickers")
+        for ticker in ("NTAP", "AAPL"):
+            book["outage_events"].append({"date": self.day, "ticker": ticker,
+                "type": "unfilled_below_min_notional", "execution": "forward_observed_paper"})
+        archived = genetic_open_rejections(book, self.previous)
+        self.assertEqual([x["below_minimum_tickers"] for x in archived], [["NTAP"]])
+        self.assertEqual(archived[0]["lock_sha256"], self.lock["lock_sha256"])
+        book["forward_executions"].clear()
+        self.assertEqual(genetic_open_rejections(book, self.previous), [])
+
     def test_genetic_two_frozen_buys_preserve_weight_when_second_quote_missing(self):
         self.state["pending"]["buys"]["NVDA"]={
             "weight":.12, "stop_pct":.05, "target_pct":.10}

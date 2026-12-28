@@ -261,6 +261,12 @@ def settle_genetic(lock, now, market, quotes, *, reader=read, frozen=_source_at)
                   "recorded_at_utc":timestamp(now), "quotes_sha256":digest(fresh),
                   "fills_count":len(operations),
                   "fill_tickers":sorted(t["ticker"] for t in operations)}
+        # Carry only explicit minimum-size rejections from this opening.
+        # Missing quotes and signal-only orders have different outcomes.
+        rejected = sorted(e["ticker"] for e in updated.get("outage_events", [])[len(current.get("outage_events", [])):]
+                          if e.get("type") == "unfilled_below_min_notional" and e.get("date") == day)
+        if rejected:
+            marker["below_minimum_tickers"] = rejected
         markers[opening_key] = marker
         opening_isolation = {"unfilled_open_quotes":
                              sorted((expected_buys | expected_sells) - set(fresh)),
@@ -374,6 +380,8 @@ def summarize_session_fills(book, session, lock_sha256):
                   for row in ordered_trades],
         "native_markers": [{"key": key, "mode": marker["mode"],
                             "ticker": marker.get("ticker"),
+                            **({"below_minimum_tickers": marker["below_minimum_tickers"]}
+                               if marker.get("below_minimum_tickers") else {}),
                             "fills_count": marker["fills_count"],
                             "recorded_at_utc": marker["recorded_at_utc"]}
                            for key, marker in ordered_markers],

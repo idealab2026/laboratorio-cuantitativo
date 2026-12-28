@@ -344,6 +344,35 @@ test("The timeline exposes insufficient cash rejections before daily NAV is mark
 });
 
 
+test("IL-044 identifies explicit minimum rejections once, from the live receipt or the matching dated journal",()=>{
+ const stamp=date+"T14:37:20Z",now=Date.parse(date+"T14:40:00Z");
+ const session=sessionToday(plan,now);
+ const live={date,status:"ok",checked:now,attempts:[],partial:false};
+ const opening={mode:"open",key:"IL-044:"+date+":open:all:genetic_forward_v1",recorded_at_utc:stamp};
+ const lane={status:"native_forward_settled",session_fill_reconciled:true,native_markers:[opening],
+   planned:4,observed:4,orders:["ITW","NTAP","WAB","WST"].map(ticker=>({ticker,action:"buy",target_session:date})),
+   fills_count:1,fills:[{side:"buy",ticker:"ITW",observed_at_utc:stamp,price:200,quantity:.1,fee:.02}]};
+ const source={session:date,lock_sha256:"a".repeat(64),source_commit:"b".repeat(40)};
+ const clock={...source,schema:"midas.operational_clock.v1",checked_at_utc:stamp,slots:{"IL-044":lane}};
+ const archived={...source,recorded_at_utc:stamp,below_minimum_tickers:["NTAP","WAB","WST"]};
+ const show=(event)=>renderLiveSession(session,live,now,false,1,{clock,
+   signals:{tracks:{"IL-044":{genetic_open_rejections:[event]}}}});
+ for(const stale of [undefined,{...archived,lock_sha256:"c".repeat(64)},
+   {...archived,source_commit:"d".repeat(40)},{...archived,recorded_at_utc:date+"T14:31:00Z"}]){
+   assert.doesNotMatch(show(stale),/data-session-record="incident"/);
+ }
+ const projected=show(archived);
+ assert.match(projected,/Ejecución parcial/);
+ assert.match(projected,/3 órdenes no ejecutadas · importe inferior al mínimo/);
+ assert.equal((projected.match(/data-session-record="incident"/g)||[]).length,3);
+ assert.equal((projected.match(/data-session-record="fill"/g)||[]).length,1);
+ opening.below_minimum_tickers=archived.below_minimum_tickers;
+ assert.equal(show(archived),projected);
+ assert.equal(show(),projected);
+ opening.below_minimum_tickers=["ITW","OTHER","NTAP","NTAP"];
+ assert.equal((show().match(/data-session-record="incident"/g)||[]).length,1);
+});
+
 test("Weekly contingency sales retain scheduled and recorded dates without intraday markers",()=>{
  const now=Date.parse(date+"T23:45:00Z");
  const session=sessionToday(plan,now);
