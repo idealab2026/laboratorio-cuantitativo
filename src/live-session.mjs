@@ -456,7 +456,7 @@ export function buildIndividualTimelineRows(session, lanes, context={}, now=Date
       }else if(gsLane&&!suspended)activity={text:gsLane.status==="awaiting_fresh_quotes"?"Esperando cotizaciones":
         gsLane.status==="before_open"?"Apertura GS pendiente":operationalLabel(gsLane.status),
         tone:gsLane.status==="before_open"?"waiting":"unknown",
-        sub:gsLane.missing?.length?gsLane.missing.join(", "):gsLane.suspended_symbols?.length?
+        sub:gsLane.missing?.length?(gsLane.status==="opening_window_missed"?"Faltó un precio válido en el último intento para ":"")+gsLane.missing.join(", "):gsLane.suspended_symbols?.length?
           "Fuera del ajuste por suspensión · "+gsLane.suspended_symbols.join(", "):""};
     }else if(isDebate){
       const report=doc?.debate;
@@ -587,6 +587,7 @@ const workflowStates={
 };
 function portfolioState(row,lane,gsLane){
  if(row.activity.state==="Bloqueada")return ["Bloqueada","failure"];
+ if(gsLane?.status==="opening_window_missed")return ["Sin ejecutar","failure"];
  if(row.incidents.length&&row.incidents.every(o=>o.reason==="genetic_minimum"))
   return [row.fills.length?"Ejecución parcial":"Sin ejecutar","neutral"];
  if(row.incidents.length)return row.incidents.every(o=>o.retry)?["En espera","waiting"]:["Con incidencias","failure"];

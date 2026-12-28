@@ -36,7 +36,9 @@ MAX_SLEEP_SECONDS = 70 * 60
 # job may stay alive until a fresh first observation; no retroactive fill.
 OPEN_WATCH_HORIZON = timedelta(minutes=80)
 OPEN_WATCH_LATEST_ARM = timedelta(minutes=5)
-OPEN_OBSERVE_OFFSET = timedelta(minutes=4)
+# The first completed minute expires at open + 4 minutes, even before
+# accounting for network latency. Leave two minutes of freshness headroom.
+OPEN_OBSERVE_OFFSET = timedelta(minutes=2)
 OPEN_WATCH_LATEST_WAKE = timedelta(minutes=20)
 OPEN_MAX_SLEEP_SECONDS = 85 * 60
 
@@ -1078,6 +1080,14 @@ def _settle_engine(group, selected, report, lock, now, market, quotes, prior, om
             raise ValueError("Missing or unexpected GS evidence")
         for slot, result in evidence.items():
             lane = lock["gs_lanes"][slot]
+            if result["status"] == "opening_window_missed":
+                previous = (prior or {}).get("gs_lanes", {}).get(slot, {})
+                if previous.get("status") in ("awaiting_fresh_quotes", "opening_window_missed"):
+                    missing = previous.get("missing")
+                    if (isinstance(missing, list) and missing and
+                            all(isinstance(t, str) and t in lane.get("required_tickers", []) for t in missing)):
+                        # Diagnostic only. Do not retain or reuse quote values.
+                        result["missing"] = sorted(set(missing))
             if lane.get("suspended_symbols"):
                 result["suspended_symbols"] = lane["suspended_symbols"]
                 if not lane.get("ready"):
