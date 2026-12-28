@@ -1,0 +1,170 @@
+{
+  "version": "NVDA · 2026-12-28 · 9.4.7",
+  "scope": "Publicación autorizada en MIDAS. Seguimiento condicionado con reservas. El escenario extraordinario solo mide la sensibilidad. PDF y hoja de acceso restringido.",
+  "web": "6f38987566a54ea8035edb9fc46c8bfdee06ca644117a4a8ce724ffd96d4ae11",
+  "pdf": "ddc79f1c1eb571c7161ecf04f0bf5bb39e29a764c0f5a6c8b32e8dacc888b0b3",
+  "files": {
+    "index.html": "6f38987566a54ea8035edb9fc46c8bfdee06ca644117a4a8ce724ffd96d4ae11",
+    "calculos.json": "fc479d19e09e99618ed536443cf183404639d9dca5b09622cc187f1104acfff7",
+    "entrega.json": "2bf9bfa135d5ee48b3dc2ed5d5ecc448357cc4ba06016b8888911b70fc026e1f"
+  },
+  "reviews": [
+    {
+      "gate": "G01",
+      "sha256": "0b04b6a5ad62767cc66d19fc021af8ac2b520392ad43ce54cb1f993d010cc34a",
+      "status": "PASS_WITH_RESERVATIONS"
+    },
+    {
+      "gate": "G02",
+      "sha256": "8ee3830248a6b7a40e30c9574e1ff73fe5a2822a5bd1e87b25fe7d9ec7cd8d78",
+      "status": "PASS_WITH_RESERVATIONS"
+    },
+    {
+      "gate": "G03",
+      "sha256": "7f76a5e0cdef5c1f474f439aed21da5798cdc4f06dbad091678e2b974230ab75",
+      "status": "PASS_WITH_RESERVATIONS"
+    },
+    {
+      "gate": "G04",
+      "sha256": "0f7866d818b95a4c28173e1a7e0c6dabf821fce1cf6a417021c0d47f70601632",
+      "status": "PASS_WITH_RESERVATIONS"
+    },
+    {
+      "gate": "G05",
+      "sha256": "f8d08de3b6da15a86a72c8ffa762b71550a4ee2577e2ec095f654481303c1e80",
+      "status": "PASS_WITH_RESERVATIONS"
+    }
+  ],
+  "editorial": {
+    "contract": "G05.04/2026-12-16.2",
+    "ticker": "NVDA",
+    "sankey_template": "HIMS-SANKEY-2026-12-16.3",
+    "sankey_inputs": "b95eccfe98102441d66892c0d73eca8ca4452349d8517fa75ee486d2aed84ba8",
+    "web": "6f38987566a54ea8035edb9fc46c8bfdee06ca644117a4a8ce724ffd96d4ae11",
+    "reader": {
+      "css": "4d9e816d9d3b7cf66b0576f6304f6c2362f6bb48a3b9c4b4b142a8a389797eba",
+      "mjs": "5acc306e6d914d63cb7e748ea2cfa1b2627f326be95a1c7c81c288add6b09191"
+    },
+    "positions": 389,
+    "chapters": 13,
+    "template": "bd606865115721e7e08f9dd7fe5ecaad85af427b836c31a94ab7588c8f1548e3",
+    "sector": "801dc5376bd5926da5b3326b29bf40dfd7e6adcad12d98fd26778bda62ea67cd",
+    "pdf": "ddc79f1c1eb571c7161ecf04f0bf5bb39e29a764c0f5a6c8b32e8dacc888b0b3",
+    "pages": 126,
+    "anchors": {
+      "6.6": 46,
+      "9.1": 60,
+      "9.5": 88,
+      "9.10.1": 96,
+      "11.4": 113
+    },
+    "two_column_chapters": 13,
+    "page_marks": 4,
+    "verified_folios": 126,
+    "archive": {
+      "index": {
+        "contract": "G05.04/documentos/2026-12-21.1",
+        "references": 90,
+        "supplement": 0,
+        "documents": 90,
+        "groups": 6,
+        "digest": "00ccb3bd7172dd376efff97bea364e4748bef3b6c5f421535101d569f43220e7"
+      },
+      "print": {
+        "first_page": 124,
+        "last_page": 126,
+        "destinations": 90
+      }
+    },
+    "figure_pages": {
+      "chart:business_sankey": 5,
+      "chart:business_sankey_detail": 6,
+      "chart:revenue_mix": 8,
+      "chart:business_canvas": 9,
+      "chart:pestel": 12,
+      "chart:porter": 17,
+      "chart:competitive_position": 20,
+      "chart:moat_map": 23,
+      "chart:vrio": 24,
+      "chart:income_sankey": 26,
+      "chart:income_sankey_annual": 27,
+      "chart:income_sankey_nature": 28,
+      "chart:income_sankey_nonop": 29,
+      "chart:revenue_growth": 30,
+      "chart:margin_history": 31,
+      "chart:margin_bridge": 32,
+      "chart:profit_margins": 33,
+      "chart:cash_conversion": 34,
+      "chart:leverage": 37,
+      "chart:roic_reinvestment": 38,
+      "chart:dilution": 40,
+      "chart:per_share": 41,
+      "chart:guidance_actual": 48,
+      "chart:capital_allocation": 52,
+      "chart:swot": 54,
+      "chart:came": 54,
+      "chart:operating_kpis": 59,
+      "chart:direction_path": 63,
+      "chart:scenario_fundamentals": 69,
+      "chart:scenario_margin": 69,
+      "chart:scenario_fcff": 70,
+      "chart:sales_price_indexed": 73,
+      "chart:operating_scale": 74,
+      "chart:sales_multiple_overlay": 75,
+      "chart:operating_market": 75,
+      "chart:sales_cash_ltm": 76,
+      "chart:operating_conversion": 77,
+      "chart:cash_multiple_ltm": 78,
+      "chart:cash_price_divergence": 79,
+      "chart:historical_multiples": 82,
+      "chart:scenario_targets": 94,
+      "chart:scenario_total_return": 94,
+      "chart:scenario_paths": 95,
+      "chart:entry_price": 96,
+      "chart:reinvestment_sensitivity": 100,
+      "chart:valuation_sensitivity": 103,
+      "chart:relative_total_return": 105,
+      "chart:rolling_alpha_beta": 106
+    },
+    "pdf_inventory": "a6ca16fda794c6a100f09da855d429e8c1bc4bc5246cf772409ff8fa480625ea",
+    "independent_review": "f8d08de3b6da15a86a72c8ffa762b71550a4ee2577e2ec095f654481303c1e80",
+    "receipt": "a2fa928828dde68555241b9bd0965aa78fd3c013c2694aa5c3e783573a989c8f",
+    "record": "66fff311c5e463ecd7d787f2ff130618b790ec919f6b39bfed3d2ac6a5980beb"
+  },
+  "extraction": {
+    "web": "6f38987566a54ea8035edb9fc46c8bfdee06ca644117a4a8ce724ffd96d4ae11",
+    "pdf": "ddc79f1c1eb571c7161ecf04f0bf5bb39e29a764c0f5a6c8b32e8dacc888b0b3",
+    "pages": 126,
+    "pdf_inventory": "a6ca16fda794c6a100f09da855d429e8c1bc4bc5246cf772409ff8fa480625ea",
+    "sha256": "a2fa928828dde68555241b9bd0965aa78fd3c013c2694aa5c3e783573a989c8f"
+  },
+  "archive_review": {
+    "status": "PASS",
+    "review": "f8d08de3b6da15a86a72c8ffa762b71550a4ee2577e2ec095f654481303c1e80",
+    "index": "00ccb3bd7172dd376efff97bea364e4748bef3b6c5f421535101d569f43220e7",
+    "web": "6f38987566a54ea8035edb9fc46c8bfdee06ca644117a4a8ce724ffd96d4ae11",
+    "pdf": "ddc79f1c1eb571c7161ecf04f0bf5bb39e29a764c0f5a6c8b32e8dacc888b0b3",
+    "evidence": {
+      "hims": "1200f4da75af64c77a430efaadf0d1153215d936945c7d37d6a271d7ccd29f98",
+      "desktop": "b94a6acf404e046c3272581d4387d095466759d26da09cb762e3ef3c6f8f2a81",
+      "mobile": "a6958d2d83f09b387f4cca81877fa3aa1d74ab7e2c9775cfb5a7cf9ff55963af",
+      "search": "7fc06e942244cfa0865df0a8c6c14bbb864df27d28853e20b2d190aef2498e88",
+      "index": "443b19c98d50c9c23d2589c381f85ca068e2053616cff5d72c83e8200f26bcef",
+      "print": "77b2ce9329bcb3a02904a13e89922d97b9f15dd32987139c662d2dee2e3dce3a",
+      "permissions": "b75fdbf15bfc7c6ee072d875650e1ba28e74582c06c2e20da43d4b965d99f0c2"
+    }
+  },
+  "sector_review": {
+    "status": "PASS",
+    "sector": "801dc5376bd5926da5b3326b29bf40dfd7e6adcad12d98fd26778bda62ea67cd",
+    "G02": "8ee3830248a6b7a40e30c9574e1ff73fe5a2822a5bd1e87b25fe7d9ec7cd8d78",
+    "G03": "7f76a5e0cdef5c1f474f439aed21da5798cdc4f06dbad091678e2b974230ab75",
+    "G04": "0f7866d818b95a4c28173e1a7e0c6dabf821fce1cf6a417021c0d47f70601632",
+    "G05": "f8d08de3b6da15a86a72c8ffa762b71550a4ee2577e2ec095f654481303c1e80",
+    "challenge": "¿Qué parte de la inversión en IA puede captar NVIDIA sin perder margen frente a los aceleradores propios de los clientes?",
+    "evidence": "Se contrastan las tres plataformas, la conversión del EBIT en caja, las garantías y la referencia sectorial a la salida. Se separan el crecimiento y el múltiplo.",
+    "limits": "La cuota comparable y la duración de la demanda no están identificadas. La concentración, el crédito y el calendario de pagos condicionan la valoración. No hay probabilidades validadas."
+  },
+  "growth_sha256": "4bd7083a4ad2ea13e99365b1dede5f7c498da1edbdc6cf204a01c8d3c24db60a",
+  "private_review": "35e680a64783119a82512cc7f6051e94beff2081c53872a2b49c17cacf9cdf1a"
+}

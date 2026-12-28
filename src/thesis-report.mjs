@@ -6,7 +6,7 @@ import {renderCashReview,archive94,notice94,reviseRecord94,series94} from "./the
 export {valuationExample,reviseRecord94};
 export const mountThesisMethod=root=>mountThesisAlgorithm(root,THESIS_IMPACT);
 import {renderThesisLatex} from "./thesis-latex.mjs?v=8409af78cfed";
-import {nativeValuationLink,renderThesisDocumentArchive,valuationHorizonYears,isValuationUnderReview} from "./public-theses.mjs?v=6007c839404b";
+import {nativeValuationLink,renderThesisDocumentArchive,valuationHorizonYears,isValuationUnderReview} from "./public-theses.mjs?v=61e20f98a861";
 import {renderCanonicalSource,renderExplanatoryCharts,renderFocusList} from "./thesis-insights.mjs?v=ad7f08f1db15";
 import {renderFinancialSankey} from "./financial-sankey.mjs?v=8703c77268d8";
 /* IDEA LAB / MIDAS — one editorial renderer for every public investment thesis.
@@ -4759,12 +4759,14 @@ export function verifyFullReports(doc,allowed,reviewedHimsEdition=null){
    continue;
   }
   // The full Adobe corpus includes all 1,419 table rows. Bind the larger text to this edition only.
+  const reviewedNvidia=r?.ticker==="NVDA"&&r.version==="NVDA · 2026-12-28 · 9.4.7"&&
+    r.framework_version==="2026-12-15.1"&&r.html_sha256==="6f38987566a54ea8035edb9fc46c8bfdee06ca644117a4a8ce724ffd96d4ae11";
   const reviewedDuol=r?.ticker==="DUOL"&&r.version==="DUOL · 2026-12-28 · 9.4.7"&&
     r.framework_version==="2026-12-15.1"&&r.html_sha256==="c5b605d311b542f33ff8c3713c137b42c55beb823c9939f5af35d0635bc22566";
   const reviewedAdobe=r?.ticker==="ADBE"&&r.version==="ADBE · 2026-12-15 · v2.1"&&
     r.framework_version==="2026-12-15.1"&&r.html_sha256==="0b15354a0b3fd40bb9793eb5cdbc3cfc5f4c3a2bf9811b9bc4df9f6a3ea1a75f";
   if(!r||!tickerPattern.test(r.ticker||"")||out.has(r.ticker)||!allowed.has(r.ticker)||r.publication_gate!=="approved"||
-     typeof r.source_text!=="string"||r.source_text.length<500||(reviewedDuol?r.source_text.length!==275821:reviewedAdobe?r.source_text.length!==195981:r.source_text.length>180000)||
+     typeof r.source_text!=="string"||r.source_text.length<500||(reviewedNvidia?r.source_text.length!==217261:reviewedDuol?r.source_text.length!==275821:reviewedAdobe?r.source_text.length!==195981:r.source_text.length>180000)||
      /https?:\/\/|[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}|\bpersonal_[a-z0-9_]+/i.test(r.source_text))throw Error("Informe no aprobado o no redactado: "+(r?.ticker||"?"));
   partitionThesisResearch(r);
   if(r.valuation_presentation!==undefined&&r.valuation_presentation!=="historical_under_review")throw Error("Presentación de valoración inválida");
