@@ -344,6 +344,18 @@ test("The timeline exposes insufficient cash rejections before daily NAV is mark
 });
 
 
+test("Expired GS rebalance stays unexecuted even with the target still in the journal",()=>{
+ const now=Date.parse(date+"T15:10:00Z"),session=sessionToday(plan,now);
+ const live={date,status:"ok",checked:now,attempts:[],partial:false};
+ const clock={schema:"midas.operational_clock.v1",session:date,checked_at_utc:date+"T15:05:00Z",
+   slots:{},gs_lanes:{"GS-02":{status:"opening_window_missed",fills:0,missing:["LW"]}}};
+ const gs={books:{"GS-02":{pending:{target_session:date}}}};
+ const html=renderLiveSession(session,live,now,false,1,{clock,gs});
+ assert.match(html,/Sin ejecutar/);
+ assert.match(html,/Faltó un precio válido en el último intento para LW/);
+ assert.doesNotMatch(html,/data-session-record="fill"/);
+});
+
 test("IL-044 identifies explicit minimum rejections once, from the live receipt or the matching dated journal",()=>{
  const stamp=date+"T14:37:20Z",now=Date.parse(date+"T14:40:00Z");
  const session=sessionToday(plan,now);

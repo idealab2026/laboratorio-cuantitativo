@@ -740,7 +740,31 @@ class OpeningRendezvousTests(unittest.TestCase):
                        "orders": [], "monitor_tickers": ["AAPL"]},
         }}
         self.start = self.open - timedelta(minutes=64)
-        self.target = self.open + timedelta(minutes=4)
+        self.target = self.open + timedelta(minutes=2)
+
+    def test_sparse_first_minute_is_eligible_even_after_a_slow_quote_batch(self):
+        target = open_rendezvous_target(self.start, self.market, self.lock)
+        quote = {"price": 100., "quote_at_utc": (self.open + timedelta(minutes=1)).isoformat(),
+                 "observed_at_utc": (target + timedelta(seconds=5)).isoformat()}
+        self.assertTrue(operational_clock._quote_valid(quote, target + timedelta(seconds=60), self.market))
+        self.assertFalse(operational_clock._quote_valid(
+            quote, self.open + timedelta(minutes=4, seconds=1), self.market))
+
+    def test_expired_gs_preserves_only_missing_symbols_from_its_own_book(self):
+        lock = {"gs_lanes": {"GS-02": {"required_tickers": ["ERIE", "LW"]}}}
+        prior = {"gs_lanes": {"GS-02": {"status": "awaiting_fresh_quotes", "missing": ["LW"]}}}
+        for attempt in range(3):
+            if attempt == 2:
+                prior["gs_lanes"]["GS-02"]["missing"] = ["UNRELATED"]
+            report = {"gs_lanes": {}}
+            result = {"status": "opening_window_missed", "fills": 0}
+            with patch("forward_gs_quant_settlement.settle_gs", return_value=({}, {"GS-02": result})):
+                changes = operational_clock._settle_engine(
+                    "gs", {"GS-02"}, report, lock, self.open + timedelta(minutes=31),
+                    self.market, {}, prior, {}, None, None)
+            self.assertFalse(changes)
+            self.assertEqual(report["gs_lanes"]["GS-02"].get("missing"), ["LW"] if attempt < 2 else None)
+            prior = report
 
     def test_ordered_immutable_preopen_lock_arms_one_fresh_opening_quote(self):
         self.assertEqual(open_rendezvous_target(self.start, self.market, self.lock),
@@ -771,7 +795,7 @@ class OpeningRendezvousTests(unittest.TestCase):
         frozen={**self.lock, "session":"2026-11-27"}
         self.assertEqual(open_rendezvous_target(
             half["open"]-timedelta(minutes=64), half, frozen),
-            half["open"]+timedelta(minutes=4))
+            half["open"]+timedelta(minutes=2))
 
     def test_wakeup_observes_once_and_only_from_fresh_original_operator(self):
         class Clock(datetime):

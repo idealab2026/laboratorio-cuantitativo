@@ -44,7 +44,8 @@ class GSObservedOpenTest(unittest.TestCase):
         lane=self.lock["gs_lanes"]["GS-01"]
         self.assertTrue(lane["ready"])
         self.assertEqual(lane["required_tickers"],["AAPL","MSFT"])
-        self.assertEqual(open_rendezvous_target(self.prepare,self.market,self.lock),self.now)
+        self.assertEqual(open_rendezvous_target(self.prepare,self.market,self.lock),
+                         self.open+timedelta(minutes=2))
         requested,omitted=budgeted_quote_targets(self.lock,limit=1,now=self.now,market=self.market)
         self.assertEqual(requested,set())
         self.assertIn("GS-01",omitted)

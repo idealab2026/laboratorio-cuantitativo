@@ -192,7 +192,7 @@ jobs:
           PYTHONPATH=scripts:. python -c 'from intraday_watch import verify_publication; verify_publication()'
 
       # An early preopen GitHub job keeps its frozen plan and observes a
-      # fresh quote batch 4 minutes after the real XNYS open. Triggered from
+      # fresh quote batch 2 minutes after the real XNYS open. Triggered from
       # the existing workflow only; no independent runner or another ledger.
       # Only arms in the 80-minute interval BEFORE opening and if the
       # already-published lock has executable orders or active monitors.
