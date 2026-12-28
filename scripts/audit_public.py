@@ -198,6 +198,10 @@ REPOSITORY.add("scripts/package_cat.py")
 REPOSITORY.update("research/cat/2026-12-28/" + name for name in (
     "index.html", "calculos.json", "entrega.json", "validacion.json"
 ))
+REPOSITORY.add("scripts/package_net.py")
+REPOSITORY.update("research/net/2026-12-28/" + name for name in (
+    "index.html", "calculos.json", "entrega.json", "validacion.json"
+))
 REPOSITORY.add("scripts/package_nvda.py")
 REPOSITORY.update("research/nvda/2026-12-28/" + name for name in (
     "index.html", "calculos.json", "entrega.json", "validacion.json"
