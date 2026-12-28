@@ -194,6 +194,9 @@ files = {str(p.relative_to(ROOT)) for p in ROOT.rglob("*") if p.is_file() and ".
 REPOSITORY.update({"docs/G05_EDITIONS.json", "scripts/g05_editorial.py",
                    "scripts/g05_reader.py", "scripts/test_g05_editorial.py", "scripts/midas_sankey.py"})
 REPOSITORY.update({"scripts/package_duol_review.py", "research/duol/2026-12-20/index.html"})
+REPOSITORY.update("research/duol/2026-12-28/" + name for name in (
+    "index.html", "calculos.json", "entrega.json", "validacion.json"
+))
 REPOSITORY.update({"scripts/package_meta.py", "scripts/meta_sources.mjs"})
 REPOSITORY.update("research/meta/2026-12-20/" + name for name in (
     "index.html", "modelo.py", "mercado.py", "credito.json", "observado.json", "entrega.json", "revision.json"

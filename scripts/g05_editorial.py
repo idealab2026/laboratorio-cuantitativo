@@ -265,11 +265,12 @@ def check_release(dist):
     records = {r["ticker"]:r for r in read(dist/"data/public-theses.json")["records"]}
     files = {f.parent.name:sha(f) for f in (dist/"reports").glob("*/index.html")}
     registered(reports, files, registry)
-    # A provisional reading copy cannot silently replace an approved thesis.
-    for preview in (dist/"revision").glob("*/index.html"):
-        require(preview.parent.name=="DUOL" and
-                sha(preview)=="0a0f67cb7145dd1d53b915da6daab9310487a2c5cb8e36a0c21754f98d48c3c5",
-                "lector provisional nuevo sin revisión documental")
+    # The former DUOL preview may only redirect to the reviewed edition.
+    redirects = {f.relative_to(dist).as_posix():sha(f)
+                 for f in (dist/"revision").rglob("*") if f.is_file()}
+    require("DUOL" in registry and redirects == {
+        "revision/DUOL/index.html": "d2ffcfd78773543ee75685524c80a3670bbcfea2cbb94bb7213c86b5964bcaeb"
+    }, "enlace histórico o copia provisional sin revisar")
     for ticker, locator in registry.items():
         path = ROOT/locator["path"]
         require(path.resolve().is_relative_to((ROOT/"research").resolve()) and sha(path)==locator["sha256"],
