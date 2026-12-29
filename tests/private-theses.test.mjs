@@ -245,11 +245,13 @@ test("Issuer links use the exchange-specific TradingView symbol",async()=>{
  const {tradingViewSymbol,publicThesisTableRows}=await import("../src/public-theses.mjs");
  for(const [ticker,market,expected] of [
   ["MSFT","NASDAQ","NASDAQ:MSFT"],["CAT","NYSE","NYSE:CAT"],
+  ["NOVT","Nasdaq","NASDAQ:NOVT"],["MSFT"," nasdaq ","NASDAQ:MSFT"],["CAT","Nyse","NYSE:CAT"],
   ["6324","Tokyo Stock Exchange","TSE:6324"],["ACS.MC","BME","BME:ACS"],
   ["ZEG.L","London Stock Exchange","LSE:ZEG"],["XE","","NASDAQ:XE"],
   ["MOG.A","","NYSE:MOG.A"],["MP","","NYSE:MP"],["SYM","","NASDAQ:SYM"]
  ])assert.equal(tradingViewSymbol(ticker,market),expected);
  assert.equal(tradingViewSymbol("FROG",""),null);
+ assert.equal(tradingViewSymbol("NOVT","unknown"),null);
  assert.equal(tradingViewSymbol("<script>","NASDAQ"),null);
  const row={issuer:{ticker:"FROG",company:"Example & Co.",market:"",currency:"USD"},screen:null};
  const sample=publicThesisTableRows([row],new Map(),new Map(),null);
@@ -263,6 +265,27 @@ test("Issuer links use the exchange-specific TradingView symbol",async()=>{
  assert.ok(!html.includes("script-src 'self' https://"));
 });
 
+
+test("The published Novanta record links to NASDAQ and an exact symbol wins in the selected list",async()=>{
+ const {publicResearchRows,publicThesisTableRows}=await import("../src/public-theses.mjs");
+ const {record}=JSON.parse(readFileSync(new URL("../research/novt/2026-12-29/entrega.json",import.meta.url),"utf8"));
+ const records=new Map([record,{ticker:"NET",company:"Cloudflare"},{ticker:"NFLX",company:"Netflix"}].map(r=>[r.ticker,r]));
+ const studyList=[{ticker:"AZO",company:"AutoZone"},{ticker:"NFLX",company:"Netflix"}];
+ const search=(query,options={onlyDossiers:true})=>publicResearchRows([],records,{query,studyList,...options});
+ const tickers=rows=>rows.map(r=>r.issuer.ticker);
+ assert.deepEqual(tickers(search("  novT ")),["NOVT"]);
+ assert.deepEqual(tickers(search("Novan")),["NOVT"]);
+ assert.deepEqual(tickers(search("net")),["NET"]);
+ assert.deepEqual(tickers(search("net",{onlyStudy:true})),["NFLX"]);
+ assert.deepEqual(tickers(search("novt",{onlyStudy:true})),[]);
+ assert.deepEqual(tickers(search("azo")),[]);
+ assert.deepEqual(tickers(search("az",{})),["AZO"]);
+ assert.deepEqual(tickers(search("xyzxyz")),[]);
+ assert.equal(search("  ").length,records.size);
+ const html=publicThesisTableRows(search("novt"),records,new Map(),null);
+ assert.ok(html.includes('href="https://www.tradingview.com/symbols/NASDAQ-NOVT/" target="_blank" rel="noopener noreferrer"'));
+ assert.ok(html.includes('aria-label="NOVT Novanta en TradingView (nueva pestaña)"'));
+});
 
 test("The thesis watchlist links the ticker and company name in a single issuer cell",async()=>{
  const {publicThesisTableRows}=await import("../src/public-theses.mjs");
