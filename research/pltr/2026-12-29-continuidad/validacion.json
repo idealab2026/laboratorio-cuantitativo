@@ -1,0 +1,203 @@
+{
+  "version": "PLTR · 2026-12-29 · 9.4.7 · Continuidad",
+  "framework": "2026-12-15.1",
+  "review_date": "2026-12-29",
+  "scope": "Reapertura G02 a G05 con adenda de fuentes al 14 de diciembre de 2026. Dos negocios y pruebas de continuidad, simetría y transmisión sectorial después de 2031. Ensayo condicionado.",
+  "files": {
+    "index.html": "24676be535d3c4016917fae2948f99be9f311b43ddfcf33f6f283571c7481f2c",
+    "calculos.html": "94c95ec36de5888aef737f0284fda2ae178af688cbadbaa1453eba9f6144b367",
+    "calculos.json": "eb6490d523ce45d5f8dc43634a9cbd506105e8152611d70d55dc0a537a085021",
+    "entrega.json": "59b0de2a23d32050484c7bc8e958a7cd6d86aa82a8f5878ea89f3858941f8545"
+  },
+  "web": "24676be535d3c4016917fae2948f99be9f311b43ddfcf33f6f283571c7481f2c",
+  "pdf": "06baa567f53b4aa63384dc17500d71fd75ef620a411c42e66b6c59978a370acc",
+  "extraction": {
+    "web": "24676be535d3c4016917fae2948f99be9f311b43ddfcf33f6f283571c7481f2c",
+    "pdf": "06baa567f53b4aa63384dc17500d71fd75ef620a411c42e66b6c59978a370acc",
+    "pages": 140,
+    "positions": 389,
+    "pdf_inventory": "d214c1a883763e8c3f5320d90138054d72eeeff9869746ab121d5ccbdfba8e79",
+    "sha256": "0b4bcf060e82bd3d9e15353294f301f1653e6ba9a25d5e8b7bea1743ac8c1b1f",
+    "web_inventory": "1e0d8d564874b11664bf8f5a0e58486ced69ac0f5ad2c927cf6393f7db5c3afc"
+  },
+  "editorial": {
+    "contract": "G05.04/2026-12-16.2",
+    "ticker": "PLTR",
+    "sankey_template": "HIMS-SANKEY-2026-12-16.3",
+    "sankey_inputs": "14f362e56a959d29c70e422acd96340aea3fb77aa0b64cdceeed20f2f1164f46",
+    "web": "24676be535d3c4016917fae2948f99be9f311b43ddfcf33f6f283571c7481f2c",
+    "reader": {
+      "css": "4d9e816d9d3b7cf66b0576f6304f6c2362f6bb48a3b9c4b4b142a8a389797eba",
+      "mjs": "5acc306e6d914d63cb7e748ea2cfa1b2627f326be95a1c7c81c288add6b09191"
+    },
+    "positions": 389,
+    "chapters": 13,
+    "template": "bd606865115721e7e08f9dd7fe5ecaad85af427b836c31a94ab7588c8f1548e3",
+    "sector": "e203db55d69925bf33f4fefbb0c04bba560cf147a993c7393ac3ab7127b33a08",
+    "pdf": "06baa567f53b4aa63384dc17500d71fd75ef620a411c42e66b6c59978a370acc",
+    "pages": 140,
+    "anchors": {
+      "6.6": 45,
+      "9.1": 62,
+      "9.5": 93,
+      "9.10.1": 102,
+      "11.4": 125
+    },
+    "two_column_chapters": 13,
+    "page_marks": 4,
+    "verified_folios": 140,
+    "archive": {
+      "index": {
+        "contract": "G05.04/documentos/2026-12-21.1",
+        "references": 127,
+        "supplement": 1,
+        "documents": 121,
+        "groups": 11,
+        "digest": "d71a1058d95d3019dde360cdf7ffc0b99cd44596aa597bc059f2dcddbe0f74bd"
+      },
+      "print": {
+        "first_page": 137,
+        "last_page": 140,
+        "destinations": 121
+      }
+    },
+    "figure_pages": {
+      "chart:business_sankey": 4,
+      "chart:business_sankey_detail": 6,
+      "chart:revenue_mix": 8,
+      "chart:business_canvas": 9,
+      "chart:pestel": 12,
+      "chart:porter": 17,
+      "chart:competitive_position": 19,
+      "chart:moat_map": 23,
+      "chart:vrio": 24,
+      "chart:income_sankey": 26,
+      "chart:income_sankey_annual": 27,
+      "chart:income_sankey_nature": 28,
+      "chart:income_sankey_nonop": 29,
+      "chart:revenue_growth": 30,
+      "chart:margin_history": 31,
+      "chart:margin_bridge": 32,
+      "chart:profit_margins": 33,
+      "chart:cash_conversion": 34,
+      "chart:leverage": 36,
+      "chart:roic_reinvestment": 37,
+      "chart:dilution": 39,
+      "chart:per_share": 39,
+      "chart:guidance_actual": 49,
+      "chart:capital_allocation": 53,
+      "chart:swot": 55,
+      "chart:came": 55,
+      "chart:operating_kpis": 61,
+      "chart:direction_path": 66,
+      "chart:scenario_fundamentals": 72,
+      "chart:scenario_margin": 72,
+      "chart:scenario_fcff": 73,
+      "chart:sales_price_indexed": 77,
+      "chart:operating_scale": 77,
+      "chart:sales_multiple_overlay": 78,
+      "chart:operating_market": 78,
+      "chart:sales_cash_ltm": 79,
+      "chart:operating_conversion": 80,
+      "chart:cash_multiple_ltm": 80,
+      "chart:cash_price_divergence": 81,
+      "chart:historical_multiples": 84,
+      "chart:scenario_targets": 100,
+      "chart:scenario_total_return": 100,
+      "chart:scenario_paths": 101,
+      "chart:entry_price": 102,
+      "chart:reinvestment_sensitivity": 108,
+      "chart:valuation_sensitivity": 112,
+      "chart:relative_total_return": 116,
+      "chart:rolling_alpha_beta": 117
+    },
+    "pdf_inventory": "d214c1a883763e8c3f5320d90138054d72eeeff9869746ab121d5ccbdfba8e79",
+    "independent_review": "8ac97b4e1ee39bc2a2f311a7c3c69fddf6d86218876aac70f4225b4d646ecfdc",
+    "receipt": "0b4bcf060e82bd3d9e15353294f301f1653e6ba9a25d5e8b7bea1743ac8c1b1f",
+    "record": "a2c3e8ce520264025f613595471b5a6a0e5bf045057cb2351542bb99fc3a0417"
+  },
+  "archive_review": {
+    "status": "PASS",
+    "review": "8ac97b4e1ee39bc2a2f311a7c3c69fddf6d86218876aac70f4225b4d646ecfdc",
+    "web": "24676be535d3c4016917fae2948f99be9f311b43ddfcf33f6f283571c7481f2c",
+    "pdf": "06baa567f53b4aa63384dc17500d71fd75ef620a411c42e66b6c59978a370acc",
+    "index": "d71a1058d95d3019dde360cdf7ffc0b99cd44596aa597bc059f2dcddbe0f74bd",
+    "evidence": {
+      "hims": "81b983dbbbb744b89c97a958507f93263b9170f13d232872a1042d2ff5c58ab4",
+      "desktop": "f242a046c777ea5a3ae0578e77e83f1095193b129c5d178675e9636fe362f8cd",
+      "mobile": "3794ef2c49356661790181403970373a070411558f2e276190de438c8e5da80b",
+      "search": "769290e83500acb0691d613a2a1cb245bbac408e04632eddddcddd63b007a727",
+      "index": "a36156d0013b1e40e12e6dc8db5ed1e590fb2927071bf752503c2956e5976729",
+      "print": "6070d8adf14d6cca4e4554ceab78e9809ce41f396a25176c41fefc216cc0ef52",
+      "permissions": "464f2b68e204fd15a2e5c58e78fa82ccb7e28c4f8ebd87e4821aa5616f1ee4e6"
+    }
+  },
+  "reviews": [
+    {
+      "gate": "G01",
+      "sha256": "7151c64e01df7f85a634e1edeafaddbfe8da364bb8b6c6337b94c35b19d00975",
+      "status": "PASS"
+    },
+    {
+      "gate": "G02",
+      "status": "PASS_WITH_RESERVATIONS",
+      "sha256": "2b580edb885ffa38da544e0c8c042da7a5ee82c21998e0fa290354974633bd4f"
+    },
+    {
+      "gate": "G03",
+      "status": "PASS_WITH_RESERVATIONS",
+      "sha256": "98d35ecab0407bfa7238ed0c490a96b6d2bd166d67d5f198ed5d69975377e183"
+    },
+    {
+      "gate": "G04",
+      "status": "PASS_WITH_RESERVATIONS",
+      "sha256": "4bf707ad75a6cc31e6b956feb7e78d07af31771f8877861aff3ce7483d6174c9"
+    },
+    {
+      "gate": "G05",
+      "status": "PASS_WITH_RESERVATIONS",
+      "sha256": "8ac97b4e1ee39bc2a2f311a7c3c69fddf6d86218876aac70f4225b4d646ecfdc"
+    }
+  ],
+  "sector_review": {
+    "status": "PASS",
+    "sector": "e203db55d69925bf33f4fefbb0c04bba560cf147a993c7393ac3ab7127b33a08",
+    "challenge": "Contraste de selección, duración, coste, reinversión, prima fija y recalculada. Revisión independiente de la hoja y de la entrega.",
+    "evidence": "Dos segmentos, doce observaciones de tres emisores, dos controles restaurados y reproducción del programa y de las 389 posiciones.",
+    "limits": "Gasto accesible sin denominador. La mediana depende de Microsoft y los cuatro cortes se solapan.",
+    "G02": "2b580edb885ffa38da544e0c8c042da7a5ee82c21998e0fa290354974633bd4f",
+    "G03": "98d35ecab0407bfa7238ed0c490a96b6d2bd166d67d5f198ed5d69975377e183",
+    "G04": "4bf707ad75a6cc31e6b956feb7e78d07af31771f8877861aff3ce7483d6174c9",
+    "G05": "8ac97b4e1ee39bc2a2f311a7c3c69fddf6d86218876aac70f4225b4d646ecfdc",
+    "continuity": {
+      "version": "G02.02/2026-12-29.1",
+      "status": "PASS",
+      "decision": "afad0ab2cb45d6091e5970556cf10c992549cfcac8e557857954ef1d19fd5e98",
+      "tests": "2576886a3bc2112e7c00b580ae64dea7e60aa408240db98d88f3ab30d80c40cb",
+      "counter": "Se contrasta mantener la tasa con repetir el aumento absoluto y con la pérdida gradual de ventaja. Hay 24 ventanas solapadas de uno a tres años en cuatro empresas.",
+      "symmetry": "Cada segmento y el sector conservan la tasa del último año durante cinco años. Se comparan duraciones de tres y siete años con transición posterior común.",
+      "transmission": "Pruebas en ambos sentidos, alterando por separado el sector y el negocio, con prima fija y recalculada. El efecto sectorial es parcial y cambia de signo si se excluye ServiceNow.",
+      "sheet": "La hoja separa Persistencia y Continuidad. El revisor contrasta fórmulas, resultados y restauración de los dos controles de crecimiento.",
+      "limits": "La muestra histórica no valida cinco años de persistencia ni permite una previsión bursátil puntual.",
+      "G02": "2b580edb885ffa38da544e0c8c042da7a5ee82c21998e0fa290354974633bd4f",
+      "G03": "98d35ecab0407bfa7238ed0c490a96b6d2bd166d67d5f198ed5d69975377e183",
+      "G04": "4bf707ad75a6cc31e6b956feb7e78d07af31771f8877861aff3ce7483d6174c9",
+      "G05": "8ac97b4e1ee39bc2a2f311a7c3c69fddf6d86218876aac70f4225b4d646ecfdc"
+    }
+  },
+  "antecedent_check": "ba0d840cfd77bcb3fa318e8d10dce8f5cad803914e0c767455492d819b131615",
+  "next_review": "Resultados T4 de 2026, nueva guía o 31 de marzo de 2027, lo primero que ocurra.",
+  "limitations": [
+    "Gasto accesible sin denominador. La mediana depende de Microsoft y los cuatro cortes se solapan.",
+    "No hay desglose completo de cohortes ni vencimientos individuales de todos los derechos. Las diferencias de inversión y dilución se someten a sensibilidad.",
+    "Las proyecciones posteriores a 2026 son hipótesis. No se asignan probabilidades.",
+    "La muestra histórica no valida cinco años de persistencia ni permite una previsión bursátil puntual.",
+    "La transmisión sectorial cambia de signo al excluir ServiceNow. Los múltiplos de salida y la mezcla carecen de validación longitudinal. Previsión bursátil suspendida."
+  ],
+  "prior": {
+    "version": "PLTR · 2026-12-29 · 9.4.7 · Sector",
+    "web": "7106ace498ae4c0433871f47e82f0ed3d82baf40c964b5474628a551360dc17d",
+    "receipt": "5c36877cea5f4fc2a9adf1843efc6960009722cb9b92483c40c668088668c2d8",
+    "review": "e52ebe4c57521a798fa74b8fe5c8fe965adf723cbd0ccc519466ec62d441996a"
+  }
+}

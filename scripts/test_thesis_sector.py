@@ -6,7 +6,7 @@ import tempfile
 import unittest
 
 from thesis_growth import trajectory
-from thesis_sector import (VERSION, ROOT, stamp, inputs, calculate, document, edition,
+from thesis_sector import (VERSION, ROOT, stamp, _sector_inputs as inputs, _sector_calculation as calculate, document, edition,
                            previous_review, registry)
 
 
@@ -348,7 +348,8 @@ class Market(unittest.TestCase):
                       reviews=gates,files={"calculos.json":stamp(ledger.read_bytes())},sector_review=review)
             args=Path(root),"TEST",receipt,folder,html(),RECORD
             receipt.write_text(json.dumps(seal))
-            self.assertIn(fingerprint,edition(*args))
+            with self.assertRaisesRegex(ValueError,"plan de continuidad"):
+                edition(*args)
             sec=deepcopy(data["sector"])
             sec["revision"].update(previous="research/candidate/receipt.json",receipt=stamp(receipt.read_bytes()))
             del sec["plan"]["sources"]["A"]
@@ -356,7 +357,7 @@ class Market(unittest.TestCase):
                 previous_review(Path(root),"TEST",sec,Path(root)/"next")
             review["G04"]="obsolete"
             receipt.write_text(json.dumps(seal))
-            with self.assertRaisesRegex(ValueError,"dictamen"):
+            with self.assertRaisesRegex(ValueError,"plan de continuidad"):
                 edition(*args)
             ledger.write_text("{}")
             with self.assertRaisesRegex(ValueError,"cálculos"):
