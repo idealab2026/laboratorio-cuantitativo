@@ -1,7 +1,7 @@
 import {MARKET_94_OUTLINE} from "./thesis-reader.mjs?v=5acc306e6d91";
 import {renderThesisLatex} from "./thesis-latex.mjs?v=8409af78cfed";
 import {LIVE_REFRESH_MS, readLiveAttempts, readOperationalClock, debateHistoryTrack, buildIndividualTimelineRows, renderLiveSession, sessionToday} from "./live-session.mjs?v=8b34e5befdae";
-import {reviseRecord94,fitTechnicalProse,renderThesisReport,verifyFullReports,verifyProvisionalReports,THESIS_FRAMEWORK,renderThesisFramework,mountThesisMethod,renderThesisDownloads,updateValuationSearch,valuationExample,renderValuationReadout} from "./thesis-report.mjs?v=0e7025b9826d";
+import {reviseRecord94,fitTechnicalProse,renderThesisReport,verifyFullReports,verifyProvisionalReports,THESIS_FRAMEWORK,renderThesisFramework,mountThesisMethod,renderThesisDownloads,updateValuationSearch,valuationExample,renderValuationReadout} from "./thesis-report.mjs?v=a3c5df87028c";
 import {verifyFinancialSankeys} from "./financial-sankey.mjs?v=8703c77268d8";
 import {verifyOriginalPaper} from "./original-paper.mjs?v=09d1682e1f33";
 import {algorithmIntroduction,algorithmTheory,paperLeaderboard,economicRecordFor} from "./algorithm-detail.mjs?v=bd00226de8e0";
@@ -10,7 +10,7 @@ import {verifyOperationsAudit,renderOperationsAudit,installAuditChartInteraction
 import {parseLocalPaperResults,parseLocalPaperCurves,summarizePrivatePaper} from "./private-paper.mjs?v=4baff08a2202";
 import {signalResearchSummary,methodCatalog} from "./paper-methods.mjs";
 import {parseLocalCagr2031} from "./private-theses.mjs";
-import {verifyPublicTheses,verifyOfficialThesisDocuments,publicResearchRows,orderedThesisRows,publicThesisTableRows,publicThesisDetail,publicThesisCsv,verifyPublicCloseFeed} from "./public-theses.mjs?v=24c9539675e8";
+import {verifyPublicTheses,verifyOfficialThesisDocuments,publicResearchRows,orderedThesisRows,publicThesisTableRows,publicThesisDetail,publicThesisCsv,verifyPublicCloseFeed} from "./public-theses.mjs?v=184eb23f7c10";
 import {artificialCampaignComparison} from "./paper-ledger.mjs";
 import {loadRoster as loadCentralRoster} from "./central-roster.mjs?v=830c1cd10c4b";
 import {loadCandidates} from "./central-candidates.mjs?v=a71d72b02386";
@@ -253,6 +253,12 @@ function thesisView(){
   url.hash=location.hash==="#cash-94"?"#sub-9-4":location.hash;
   location.replace(url);
   return '<p><a href="./reports/6268/index.html">Abrir la tesis de Nabtesco</a></p>';
+ }
+ if(ticker==="6324"&&state.fullReports.get(ticker)?.version==="6324 · 2026-12-29 · 9.4.7"){
+  const url=new URL("./reports/6324/index.html",location.href);
+  url.hash=location.hash==="#cash-94"?"#sub-9-4":location.hash;
+  location.replace(url);
+  return '<p><a href="./reports/6324/index.html">Abrir la tesis de Harmonic Drive Systems</a></p>';
  }
  if(ticker==="NOVT"&&state.fullReports.get(ticker)?.version==="NOVT · 2026-12-29 · 9.4.7"){
   const url=new URL("./reports/NOVT/index.html",location.href);
