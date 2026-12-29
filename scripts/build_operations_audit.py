@@ -272,11 +272,73 @@ GENETIC_LEDGER = "AGENTE/genetic_invest_agent/registro_historico/diario_portfoli
 MODELLED_EXIT_BASES = {"historical_week_close_proxy", "historical_day_close_proxy", "historical_simulation"}
 
 
+def timesfm_fees(ledger, source):
+    """Reconcile observed EUR fills with a unique capitalized cost or net receipt."""
+    config = {"timesfm_state/ledger.json": "config.json",
+              "timesfm_daily_state/ledger.json": "config-daily.json"}.get(source)
+    if not config:
+        return {}
+    policy, _ = read("timesfm_strategy/" + config)
+    rate = number(((policy or {}).get("execution") or {}).get("commission"))
+    if not rate or rate >= .05:
+        return {}
+
+    # The open position is replaced by a round trip on sale. Match both
+    # representations without counting partial or duplicated lots twice.
+    amounts = defaultdict(list)
+    for ticker, pos in (ledger.get("positions") or {}).items():
+        if isinstance(pos, dict):
+            amounts[date(pos.get("entry_date")), ticker, "buy"].append(
+                (pos.get("shares"), pos.get("cost_eur"), pos.get("entry_price_eur")))
+    for trade in ledger.get("trades") or []:
+        if not isinstance(trade, dict):
+            continue
+        ticker = clean_ticker(trade.get("ticker"))
+        qty = trade.get("shares_at_exit", trade.get("shares"))
+        cost = trade.get("buy_cost_eur", trade.get("entry_cost_eur"))
+        proceeds = trade.get("sell_proceeds_eur", trade.get("sale_eur"))
+        amounts[date(trade.get("entry_date")), ticker, "buy"].append((qty, cost, None))
+        amounts[date(trade.get("exit_date")), ticker, "sell"].append((qty, proceeds, None))
+
+    events = defaultdict(list)
+    for event in ledger.get("events") or []:
+        if isinstance(event, dict):
+            side = event.get("event", event.get("type"))
+            if side in SIDES:
+                events[date(event.get("date")), clean_ticker(event.get("ticker")), side].append(event)
+    fees = {}
+    for key, matches in events.items():
+        day, ticker, side = key
+        if not day or not ticker or len(matches) != 1 or len(amounts[key]) != 1:
+            continue
+        event = matches[0]
+        mode = "forward_observed_paper" if side == "buy" else "forward_observed_preclose"
+        if event.get("execution") != mode:
+            continue
+        qty, amount, entry_price = amounts[key][0]
+        price = number(event.get("price_eur", event.get("entry_eur")))
+        if not price or not number(qty) or not number(amount):
+            continue
+        if number(event.get("price", price)) != price or number(event.get("quantity", qty)) != qty:
+            continue
+        if entry_price is not None and number(entry_price) != price:
+            continue
+        if (side == "buy" or "shares" in event) and number(event.get("shares")) != qty:
+            continue
+        gross = qty * price
+        fee = amount - gross if side == "buy" else gross - amount
+        # The configured rate is a cross-check, never a substitute for evidence.
+        if fee >= 0 and abs(fee - gross * rate) <= max(1e-8, gross * rate * 1e-9):
+            fees[key] = fee
+    return fees
+
+
 def normalize_ledger(ledger, source):
     """Return dated executed actions; do not present unfilled signals as purchases."""
     out=defaultdict(list)
     score_map=selected_scores(ledger)
     classic_fees={}
+    eur_fees=timesfm_fees(ledger,source)
     classic_prices=classic_execution_prices(ledger,fees=classic_fees) if source=="classic_sp500_state/ledger.json" else {}
     # A successor inherits the predecessor's accounting date. On liquidation
     # that date is not a second purchase. An actual buy event still wins.
@@ -366,6 +428,8 @@ def normalize_ledger(ledger, source):
                         pr=holding.get("entry_price",holding.get("entry_price_eur"))
                         if number(pr):price_basis="position_entry"
                 fee=event.get("fee")
+                if fee is None:
+                    fee=eur_fees.get((day,ticker,action))
                 recovered_fee=classic_fees.get((day,ticker,action))
                 if fee is None and recovered_fee and number(pr):
                     amount,verified_qty,verified_price=recovered_fee
