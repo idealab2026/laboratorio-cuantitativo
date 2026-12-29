@@ -198,6 +198,10 @@ REPOSITORY.add("scripts/package_novt.py")
 REPOSITORY.update("research/novt/2026-12-29/" + name for name in (
     "index.html", "calculos.json", "entrega.json", "validacion.json"
 ))
+REPOSITORY.add("scripts/package_sym.py")
+REPOSITORY.update("research/sym/2026-12-29/" + name for name in (
+    "index.html", "calculos.json", "entrega.json", "validacion.json", "reproducir.py"
+))
 REPOSITORY.add("scripts/package_acs.py")
 REPOSITORY.update("research/acs/2026-12-28/" + name for name in (
     "index.html", "calculos.json", "entrega.json", "validacion.json"
