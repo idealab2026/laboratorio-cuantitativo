@@ -1,0 +1,187 @@
+{
+  "version": "PLTR · 2026-12-29 · 9.4.7 · Sector",
+  "framework": "2026-12-15.1",
+  "review_date": "2026-12-29",
+  "scope": "Reapertura G02 a G05 con adenda de fuentes al 14 de diciembre de 2026. Dos negocios, valoración sectorial y prima después de 2031. Ensayo condicionado.",
+  "files": {
+    "index.html": "7106ace498ae4c0433871f47e82f0ed3d82baf40c964b5474628a551360dc17d",
+    "calculos.html": "fd512a8dacafe6f5174c07b56ebb19104874c4af2a62d88ae0ebedba62237d0c",
+    "calculos.json": "a86cbf3ac6be3b27c3dec39979fe8ea34471f0e99de6e194b733bbe859f99cae",
+    "entrega.json": "a864a1f3c255910363e8a29ed7f6762e23b131ba86b25aa963d510f86ee20222"
+  },
+  "web": "7106ace498ae4c0433871f47e82f0ed3d82baf40c964b5474628a551360dc17d",
+  "pdf": "74d55aac5a1166c6ba40df3b4801329128e2c3a356d9534021411d358a317cb4",
+  "extraction": {
+    "web": "7106ace498ae4c0433871f47e82f0ed3d82baf40c964b5474628a551360dc17d",
+    "pdf": "74d55aac5a1166c6ba40df3b4801329128e2c3a356d9534021411d358a317cb4",
+    "pages": 140,
+    "positions": 389,
+    "pdf_inventory": "e0d9413855160e285be415af8e3b98fcf4e3f442f22ed9f70894e54549f30989",
+    "sha256": "f23c93a4863016646b6b0544c40a5adc55493dcf4708224d15cf2fdadd50f91c",
+    "web_inventory": "b7bb325c705b4b18127b868e9aa679e0d12de978894ea6339471fe1d5977d6e9"
+  },
+  "editorial": {
+    "contract": "G05.04/2026-12-16.2",
+    "ticker": "PLTR",
+    "sankey_template": "HIMS-SANKEY-2026-12-16.3",
+    "sankey_inputs": "14f362e56a959d29c70e422acd96340aea3fb77aa0b64cdceeed20f2f1164f46",
+    "web": "7106ace498ae4c0433871f47e82f0ed3d82baf40c964b5474628a551360dc17d",
+    "reader": {
+      "css": "4d9e816d9d3b7cf66b0576f6304f6c2362f6bb48a3b9c4b4b142a8a389797eba",
+      "mjs": "5acc306e6d914d63cb7e748ea2cfa1b2627f326be95a1c7c81c288add6b09191"
+    },
+    "positions": 389,
+    "chapters": 13,
+    "template": "bd606865115721e7e08f9dd7fe5ecaad85af427b836c31a94ab7588c8f1548e3",
+    "sector": "982fd6740d78f6b4b384972218eac83c1232d0c36bc9ddae8f6d7f493bce62db",
+    "pdf": "74d55aac5a1166c6ba40df3b4801329128e2c3a356d9534021411d358a317cb4",
+    "pages": 140,
+    "anchors": {
+      "6.6": 45,
+      "9.1": 62,
+      "9.5": 93,
+      "9.10.1": 101,
+      "11.4": 125
+    },
+    "two_column_chapters": 13,
+    "page_marks": 4,
+    "verified_folios": 140,
+    "archive": {
+      "index": {
+        "contract": "G05.04/documentos/2026-12-21.1",
+        "references": 127,
+        "supplement": 1,
+        "documents": 121,
+        "groups": 11,
+        "digest": "d71a1058d95d3019dde360cdf7ffc0b99cd44596aa597bc059f2dcddbe0f74bd"
+      },
+      "print": {
+        "first_page": 137,
+        "last_page": 140,
+        "destinations": 121
+      }
+    },
+    "figure_pages": {
+      "chart:business_sankey": 4,
+      "chart:business_sankey_detail": 6,
+      "chart:revenue_mix": 8,
+      "chart:business_canvas": 9,
+      "chart:pestel": 12,
+      "chart:porter": 17,
+      "chart:competitive_position": 19,
+      "chart:moat_map": 23,
+      "chart:vrio": 24,
+      "chart:income_sankey": 26,
+      "chart:income_sankey_annual": 27,
+      "chart:income_sankey_nature": 28,
+      "chart:income_sankey_nonop": 29,
+      "chart:revenue_growth": 30,
+      "chart:margin_history": 31,
+      "chart:margin_bridge": 32,
+      "chart:profit_margins": 33,
+      "chart:cash_conversion": 34,
+      "chart:leverage": 36,
+      "chart:roic_reinvestment": 37,
+      "chart:dilution": 39,
+      "chart:per_share": 39,
+      "chart:guidance_actual": 49,
+      "chart:capital_allocation": 53,
+      "chart:swot": 55,
+      "chart:came": 55,
+      "chart:operating_kpis": 61,
+      "chart:direction_path": 66,
+      "chart:scenario_fundamentals": 72,
+      "chart:scenario_margin": 72,
+      "chart:scenario_fcff": 73,
+      "chart:sales_price_indexed": 77,
+      "chart:operating_scale": 77,
+      "chart:sales_multiple_overlay": 78,
+      "chart:operating_market": 78,
+      "chart:sales_cash_ltm": 79,
+      "chart:operating_conversion": 80,
+      "chart:cash_multiple_ltm": 80,
+      "chart:cash_price_divergence": 81,
+      "chart:historical_multiples": 84,
+      "chart:scenario_targets": 99,
+      "chart:scenario_total_return": 99,
+      "chart:scenario_paths": 100,
+      "chart:entry_price": 101,
+      "chart:reinvestment_sensitivity": 107,
+      "chart:valuation_sensitivity": 111,
+      "chart:relative_total_return": 115,
+      "chart:rolling_alpha_beta": 116
+    },
+    "pdf_inventory": "e0d9413855160e285be415af8e3b98fcf4e3f442f22ed9f70894e54549f30989",
+    "independent_review": "e52ebe4c57521a798fa74b8fe5c8fe965adf723cbd0ccc519466ec62d441996a",
+    "receipt": "f23c93a4863016646b6b0544c40a5adc55493dcf4708224d15cf2fdadd50f91c",
+    "record": "ad3f0cad3e7ab70bf37d5b6cc2b8b425416b81f115ec4f6d7268a8501c2d015f"
+  },
+  "archive_review": {
+    "status": "PASS",
+    "review": "e52ebe4c57521a798fa74b8fe5c8fe965adf723cbd0ccc519466ec62d441996a",
+    "web": "7106ace498ae4c0433871f47e82f0ed3d82baf40c964b5474628a551360dc17d",
+    "pdf": "74d55aac5a1166c6ba40df3b4801329128e2c3a356d9534021411d358a317cb4",
+    "index": "d71a1058d95d3019dde360cdf7ffc0b99cd44596aa597bc059f2dcddbe0f74bd",
+    "evidence": {
+      "hims": "81b983dbbbb744b89c97a958507f93263b9170f13d232872a1042d2ff5c58ab4",
+      "desktop": "f242a046c777ea5a3ae0578e77e83f1095193b129c5d178675e9636fe362f8cd",
+      "mobile": "3794ef2c49356661790181403970373a070411558f2e276190de438c8e5da80b",
+      "search": "71523a1ee3a2bfe04e3609ebfd72a32d32eb1de54fc6aeead33f6e6163cea5d1",
+      "index": "3ef3c1f161bf95be33562c7b093cc99c4a50a9bcc1fd66393ae058c210f04dec",
+      "print": "f68b2cac30bb73d5ea049dfb7bb737415da0d3b29a8e24d7e682cc3fdda9fc13",
+      "permissions": "e55b2b27cf83eb16f9491bf569c2e548e2568ce5cf14717a7a70bc176d4a74db"
+    }
+  },
+  "reviews": [
+    {
+      "gate": "G01",
+      "sha256": "7151c64e01df7f85a634e1edeafaddbfe8da364bb8b6c6337b94c35b19d00975",
+      "status": "PASS"
+    },
+    {
+      "gate": "G02",
+      "status": "PASS_WITH_RESERVATIONS",
+      "sha256": "a959f8dcf2f2ccef4cd317bb5f11e8de6bbc5bc4209fcf9d0f31bc9313d3ee57"
+    },
+    {
+      "gate": "G03",
+      "status": "PASS_WITH_RESERVATIONS",
+      "sha256": "eb0ce9a35cca4671717111371e5b7ee7ba6ef89c854abb37614b9bc53de03996"
+    },
+    {
+      "gate": "G04",
+      "status": "PASS_WITH_RESERVATIONS",
+      "sha256": "071af19eb95f1a2c7ebc9c0f218a360c436e096982f962589a5962eabcf12967"
+    },
+    {
+      "gate": "G05",
+      "status": "PASS_WITH_RESERVATIONS",
+      "sha256": "e52ebe4c57521a798fa74b8fe5c8fe965adf723cbd0ccc519466ec62d441996a"
+    }
+  ],
+  "sector_review": {
+    "status": "PASS",
+    "sector": "982fd6740d78f6b4b384972218eac83c1232d0c36bc9ddae8f6d7f493bce62db",
+    "challenge": "Contraste de selección, duración, coste, reinversión, prima fija y recalculada. Revisión independiente de la hoja y de la entrega.",
+    "evidence": "Dos segmentos, doce observaciones de tres emisores, dos controles restaurados y reproducción del programa y de las 389 posiciones.",
+    "limits": "Gasto accesible sin denominador. La mediana depende de Microsoft y los cuatro cortes se solapan.",
+    "G02": "a959f8dcf2f2ccef4cd317bb5f11e8de6bbc5bc4209fcf9d0f31bc9313d3ee57",
+    "G03": "eb0ce9a35cca4671717111371e5b7ee7ba6ef89c854abb37614b9bc53de03996",
+    "G04": "071af19eb95f1a2c7ebc9c0f218a360c436e096982f962589a5962eabcf12967",
+    "G05": "e52ebe4c57521a798fa74b8fe5c8fe965adf723cbd0ccc519466ec62d441996a"
+  },
+  "antecedent_check": "0cd7dd3cd45d82e9049a9c42e9111b65b50f6874689ff11db62a7978f3e977b2",
+  "next_review": "Resultados T4 de 2026, nueva guía o 31 de marzo de 2027, lo primero que ocurra.",
+  "limitations": [
+    "Gasto accesible sin denominador. La mediana depende de Microsoft y los cuatro cortes se solapan.",
+    "No hay desglose completo de cohortes ni vencimientos individuales de todos los derechos. Las diferencias de inversión y dilución se someten a sensibilidad.",
+    "Las proyecciones posteriores a 2026 son hipótesis. No se asignan probabilidades.",
+    "La prima relativa compensa el crecimiento sectorial aislado al recalcularla. Los múltiplos de salida y la mezcla no tienen validación longitudinal. Previsión bursátil suspendida."
+  ],
+  "prior": {
+    "version": "PLTR · 2026-12-21 · 9.4.7",
+    "web": "50833b7bd21a007e4b8b41eabf0d9b5b29d35dd22b3e8c78f6c7acef87d4e359",
+    "receipt": "df128509938a09d4398619d7cd22e60504f1e6732583e7e8aabb3f5e26f4b67d",
+    "review": "8d18ba92c03326ab7c77a7647a49fa5531c57dcc5adec9ecd399831258dd8022"
+  }
+}

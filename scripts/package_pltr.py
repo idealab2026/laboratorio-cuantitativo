@@ -9,11 +9,12 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-PRIOR = ROOT / "research/pltr/2026-12-21-947"
-EDITION = ROOT / "research/pltr/2026-12-21-947-archivo"
+ARCHIVE_ORIGIN = ROOT / "research/pltr/2026-12-21-947"
+PRIOR = ROOT / "research/pltr/2026-12-21-947-archivo"
+EDITION = ROOT / "research/pltr/2026-12-29-sector"
 ARTICLES = ("index.html", "calculos.html", "calculos.json")
 FILES = (*ARTICLES, "entrega.json")
-VERSION = "PLTR · 2026-12-21 · 9.4.7"
+VERSION = "PLTR · 2026-12-29 · 9.4.7 · Sector"
 
 
 def check(ok, label):
@@ -31,6 +32,41 @@ def write(path, data):
 
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def check_operating_case(data, record):
+    """Tie both markets, growth, operating earnings and 9.5 to one dated experiment."""
+    from thesis_growth import same
+    base = data["motor"]["casos"]["Base"]
+    growth, sector = data["growth"], data["sector"]
+    check(growth["forecast"] is None and data["motor"]["forecast"] is None and
+          set(sector["paths"]) == {"Comercial", "Gobierno"}, "negocios y alcance")
+    levels = {x["driver"]: {r["year"]: r["level"] for r in x["rows"]} for x in growth["series"]}
+    check(set(levels) == {"sales", "cust", "unit", "margin", "ebit", "eps", "commercial", "government"},
+          "series de actividad")
+    prev = base["start"]
+    for row in base["path"]:
+        year = row["year"]
+        check(same(row["cust"] - prev["cust"], 179) and
+              same(row["unit"] - prev["unit"], 7288.260/1090 - 3896.163/911) and
+              same(row["sales"], row["cust"]*row["unit"]) and
+              same(row["ebit"], row["sales"]*row["margin"]) and
+              same(levels["eps"][year], row["ebit"]*.77/base["shares"]), "actividad por título")
+        for key in ("cust", "unit", "sales", "margin", "ebit"):
+            check(same(levels[key][year], row[key]), "motor " + key)
+        prev = row
+    check([x["years"] for x in growth["peg"]] == [3, 5], "plazos PEG")
+    for x in growth["peg"]:
+        start = levels["eps"][2026]
+        rate = (levels["eps"][2026+x["years"]]/start)**(1/x["years"])-1
+        check(same(rate, x["growth"]) and same(x["peg26"], record["referencePrice"]/start/(100*rate)),
+              "PEG operativo")
+    exit_case = sector["exit"]["base"]
+    check(all(same(exit_case[k], value) for k, value in (
+        ("multiple", base["mebit"]), ("basis", prev["ebit"]), ("bridge", base["net"]),
+        ("shares", base["shares"]), ("price", record["baseTarget"]))), "puente al central")
+    check(all(same(row["mebit"], base["mebit"]) for row in data["motor"]["casos"].values()),
+          "múltiplo fijo de los escenarios operativos")
 
 
 def verify():
@@ -80,14 +116,18 @@ def verify():
     check(set(links) == {"pdf","sheets"} and links["sheets"]["gid"] == 946100, "entregas")
     check("https://drive.google.com/file/d/"+links["pdf"]["id"]+"/view" in article and
           "https://docs.google.com/spreadsheets/d/"+links["sheets"]["id"]+"/edit#gid=946100" in article, "destinos")
-    from pltr_archive import build
     from thesis_archive import verify as check_archive
-    prior = read(PRIOR/"entrega.json")
-    check(article==build((PRIOR/"index.html").read_text()).replace(
-        prior["downloads"]["pdf"]["id"],links["pdf"]["id"]), "solo archivo y enlace de PDF")
-    check(all(sha(PRIOR/n)==sha(EDITION/n) for n in ARTICLES[1:]) and
-          prior["record"]==selected and prior["downloads"]["sheets"]==links["sheets"] and
-          receipt["reviews"][:4]==read(PRIOR/"validacion.json")["reviews"][:4],"alcance editorial")
+    from thesis_sector import edition
+    previous = read(PRIOR / "validacion.json")
+    check(receipt["prior"]["receipt"] == sha(PRIOR / "validacion.json") and
+          receipt["reviews"][0] == previous["reviews"][0] and
+          all(a["sha256"] != b["sha256"] for a, b in zip(receipt["reviews"][1:], previous["reviews"][1:])),
+          "reapertura independiente desde G02")
+    check(edition(ROOT, "PLTR", EDITION/"validacion.json", EDITION, article, selected)
+          .startswith("conciliada"), "dictamen sectorial")
+    check(selected["lastReview"] == snapshot["report"]["document_date"] == "2026-12-29"
+          and receipt["review_date"] == selected["lastReview"], "fecha de revisión")
+    check_operating_case(dossier, selected)
     check_archive("PLTR",article,receipt)
     return snapshot
 
@@ -106,7 +146,7 @@ def install(target, snapshot):
         check(len(matches) == 1, "identidad en catálogo")
         before = [rec for rec in payload[key] if rec["ticker"] != "PLTR"]
         payload[key][matches[0]] = dict(snapshot[slot],publication_gate="approved") if slot == "report" else snapshot[slot]
-        payload["published_as_of"] = max(payload["published_as_of"], "2026-12-21")
+        payload["published_as_of"] = max(payload["published_as_of"], "2026-12-29")
         write(path,payload)
         check(before == [rec for rec in read(path)[key] if rec["ticker"] != "PLTR"], "otros emisores")
     # Keep the older frozen review on its historical inputs. Replace just this issuer in the live download map.
@@ -169,8 +209,8 @@ const links=renderThesisDownloads('PLTR');
 const expected=JSON.parse(process.argv[1]);
 if (!Object.values(expected).every(file=>html.includes(file.id) && links.includes(file.id)) ||
     !html.includes('#gid='+expected.sheets.gid)) throw Error('PLTR · vínculos de descarga antiguos');
-if(full.get('PLTR').version!=='PLTR · 2026-12-21 · 9.4.7' || !links.includes('spreadsheets/d/') || links.includes('Excel') ||
-   !['Ensayo condicionado','PLTR/index.html#e9.10.1','216,47','106,93','517,98','23,87','4,20','17,79','13,46'].every(v=>html.includes(v))) throw Error('PLTR · promoción no conciliada');
+if(full.get('PLTR').version!=='PLTR · 2026-12-29 · 9.4.7 · Sector' || !links.includes('spreadsheets/d/') || links.includes('Excel') ||
+   !['Ensayo condicionado','PLTR/index.html#e9.10.1','148,86','73,54','350,75','14,66','3,25','23,01','5,17'].every(v=>html.includes(v))) throw Error('PLTR · promoción no conciliada');
 """,json.dumps(snapshot["downloads"])],cwd=target,check=True)
     print("PLTR · 389 posiciones · cuatro escenarios · lectura y ficha conciliadas")
 
