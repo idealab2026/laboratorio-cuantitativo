@@ -4760,7 +4760,7 @@ export function verifyFullReports(doc,allowed,reviewedHimsEdition=null){
   }
   // Accept longer corpora only with their exact reviewed edition, digest and length.
   const reviewedSymbotic=r?.ticker==="SYM"&&r.version==="SYM · 2026-12-29 · 9.4.7"&&
-    r.framework_version==="2026-12-15.1"&&r.html_sha256==="1f237ffa0a2eeb20da7c7460d594c4882fcded93e60eecd7929ffb599e1dcb8e";
+    r.framework_version==="2026-12-15.1"&&r.html_sha256==="8b57c432f4729faf1604dae200ad8ea556dc99e5a887139b54b31340211d4ad9";
   const reviewedCaterpillar=r?.ticker==="CAT"&&r.version==="CAT · 2026-12-28 · 9.4.7"&&
     r.framework_version==="2026-12-15.1"&&r.html_sha256==="f5123484b0021cf7fbddcc6243ad7c47af698f7f45e6ccf80dd7bb1bc1b50ce6";
   const reviewedCloudflare=r?.ticker==="NET"&&r.version==="NET · 2026-12-28 · 9.4.7"&&

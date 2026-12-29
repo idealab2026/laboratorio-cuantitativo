@@ -1,12 +1,12 @@
 {
   "version": "SYM · 2026-12-29 · 9.4.7",
   "scope": "Actualización de Symbotic con las cuentas de FY2026 y el cierre del 28/12/2026. Seguimiento con reservas de liquidez y renovación de cartera. Los tres precios son transferencias condicionadas. La prueba extraordinaria carece de objetivo y rentabilidad oficiales. PDF y hoja de acceso privado.",
-  "web": "1f237ffa0a2eeb20da7c7460d594c4882fcded93e60eecd7929ffb599e1dcb8e",
+  "web": "8b57c432f4729faf1604dae200ad8ea556dc99e5a887139b54b31340211d4ad9",
   "pdf": "d3f3118390deed678687f36dbb13ea6aafbd3c98e5e5fd5b28f4721c9f87d960",
   "files": {
-    "index.html": "1f237ffa0a2eeb20da7c7460d594c4882fcded93e60eecd7929ffb599e1dcb8e",
+    "index.html": "8b57c432f4729faf1604dae200ad8ea556dc99e5a887139b54b31340211d4ad9",
     "calculos.json": "0bd5043a6d1699a696a4d292f4be1c11ecc4a608fd5332fb03cc14de6755bb97",
-    "entrega.json": "1c80ea5965d35f032c5a4b98faf4f7ff8dd0c32e9cd768de8c20da2aadbd98f8",
+    "entrega.json": "7076dc8162fe802235ad0d8243eaf9973ecd680bc0a7667a0a6e80d26e1fcf79",
     "reproducir.py": "86eb80919fc60cf59642a81657afca79edad192c82661063472d9cc536c21043"
   },
   "reviews": [
@@ -32,22 +32,24 @@
     },
     {
       "gate": "G05",
-      "sha256": "652714deea5df59a58e5002f0ca3c36a88861739610bcb224f71e116b201cbd8",
+      "sha256": "94e4dd7ecfc0908b2bc1391344ccc3fc3105c2363030526cca3ffbe1b333ccc6",
       "status": "PASS_WITH_RESERVATIONS"
     }
   ],
   "extended_reviews": {
     "G03": "d2b8d24c72781b7eee7cfa5781d182b886a351d7d9c16935f11f46e138cbcb92",
     "G04": "14ebf1b71a0355f3df70880608bdad059e7c0801abcd9b84b8b733b9d77f3dd7",
+    "G03_web": "857ba2a657d10b15c85dec509a4da43f9d5038bac2645afd1dc1ed9e8e553320",
+    "G05_previous": "652714deea5df59a58e5002f0ca3c36a88861739610bcb224f71e116b201cbd8",
     "G03_portal": "9c8269351de5b8d8084a8ca5c968ecfa73756af7f6a99355380989006f53009c",
-    "G05_extraction": "87bbd64201a87841a29a0ebfa8d4cfa2eb6f39063f99e5618b36f0a8fd45465b"
+    "G05_extraction": "5d3712c84716d16f7442a6793aef1caebab8a057cf217eefbafd00d35a85856f"
   },
   "editorial": {
     "contract": "G05.04/2026-12-16.2",
     "ticker": "SYM",
     "sankey_template": "HIMS-SANKEY-2026-12-16.3",
     "sankey_inputs": "b061fe728fecb9a80edaf73fd7df4def0a62d83a5fdc931461396c7ac8692459",
-    "web": "1f237ffa0a2eeb20da7c7460d594c4882fcded93e60eecd7929ffb599e1dcb8e",
+    "web": "8b57c432f4729faf1604dae200ad8ea556dc99e5a887139b54b31340211d4ad9",
     "reader": {
       "css": "4d9e816d9d3b7cf66b0576f6304f6c2362f6bb48a3b9c4b4b142a8a389797eba",
       "mjs": "5acc306e6d914d63cb7e748ea2cfa1b2627f326be95a1c7c81c288add6b09191"
@@ -134,31 +136,31 @@
       "chart:rolling_alpha_beta": 94
     },
     "pdf_inventory": "fa2e8507b1f372fc81e4b9a65d825e3774b1e17e847e0e3fdbc943e8e14305e5",
-    "independent_review": "652714deea5df59a58e5002f0ca3c36a88861739610bcb224f71e116b201cbd8",
-    "receipt": "42b6cc4174c454ee15ed7432ceb0622b69c26ae10bdd00e87d10862b4e696db9",
+    "independent_review": "94e4dd7ecfc0908b2bc1391344ccc3fc3105c2363030526cca3ffbe1b333ccc6",
+    "receipt": "69ba02ba72bf330baa5f2879106c6348743757a43f208f62dd391e6d92f7c062",
     "record": "5c529700894704e4ac9a3fc87394d12e1d74547add68e1bf92d3862fddea4e68"
   },
   "extraction": {
-    "web": "1f237ffa0a2eeb20da7c7460d594c4882fcded93e60eecd7929ffb599e1dcb8e",
+    "web": "8b57c432f4729faf1604dae200ad8ea556dc99e5a887139b54b31340211d4ad9",
     "pdf": "d3f3118390deed678687f36dbb13ea6aafbd3c98e5e5fd5b28f4721c9f87d960",
     "pages": 111,
     "pdf_inventory": "fa2e8507b1f372fc81e4b9a65d825e3774b1e17e847e0e3fdbc943e8e14305e5",
-    "sha256": "42b6cc4174c454ee15ed7432ceb0622b69c26ae10bdd00e87d10862b4e696db9"
+    "sha256": "69ba02ba72bf330baa5f2879106c6348743757a43f208f62dd391e6d92f7c062"
   },
   "archive_review": {
     "status": "PASS",
-    "review": "652714deea5df59a58e5002f0ca3c36a88861739610bcb224f71e116b201cbd8",
+    "review": "94e4dd7ecfc0908b2bc1391344ccc3fc3105c2363030526cca3ffbe1b333ccc6",
     "index": "08b351c61cd186209027e003c9f9124961dbd5bcb0605a66fc720e10a61539ba",
-    "web": "1f237ffa0a2eeb20da7c7460d594c4882fcded93e60eecd7929ffb599e1dcb8e",
+    "web": "8b57c432f4729faf1604dae200ad8ea556dc99e5a887139b54b31340211d4ad9",
     "pdf": "d3f3118390deed678687f36dbb13ea6aafbd3c98e5e5fd5b28f4721c9f87d960",
     "evidence": {
-      "hims": "f7a1870201ec73878e8161d5850ed773804a931ca95b67c2288eb1cb6998d2fe",
-      "desktop": "325738431df19e548f32e3873debd5e8c26a5c7f89a7dd41e8198c73d01e19e6",
-      "mobile": "a1b72d664d480bcdd7ff56d8dc94517deeb1b7b158ae80ebd6f645362bef41e2",
-      "search": "21f5630ae47671cc0d6ad3e506f0e60c725d35ffd4aad6cb66cb004f3a7ce39a",
-      "index": "834a196b89cf74639ad0708b49451072302a078ab4355528236550a6e1a26980",
-      "print": "d877c66a23749a652fde42201eb0faa4f04f2cc962323ed2ebafedb6a7482631",
-      "permissions": "24873146d339f99f4cadd530317f3f49a89e7d77ab2b7461f98af86ac5e35938"
+      "hims": "b0e70e2b021c304a2fa956867e78aa83251ac6b06ea388ef026abcfc532313c5",
+      "desktop": "fd84e0a2413093dd16a0731fa1701955a5f3eb53b52a50ce379c5d08f58c3ba9",
+      "mobile": "032cd5bb1ed79795fab32b7337595f1b03ff8a40287f87e4a056080bd29e6aa0",
+      "search": "7ef8a8059724cd5a44a603478a54e751582762f414805969b57ee59a64b05e47",
+      "index": "b05d1341cf70877901d235cbe7d853b6aa9e857e2d7e14e1741d0e7e08c51535",
+      "print": "9d23f1faf82b90cfea4b2113fa633d41c982c1e9cd739b7cf7a221fc51d45b31",
+      "permissions": "4f0c787ebe13e888371dac32755a6be6ea22cc3574635a8028a6a564f7cf3a63"
     }
   },
   "sector_review": {
@@ -167,7 +169,7 @@
     "G02": "2d92101dae0f86f2d9f255d0a7eab915eedbcb37f957dedfbc8b0fd27b8d3fe7",
     "G03": "623ca4a43bca7e3ec51f992a504142d93a351c4cb23e0af88517b903bc989268",
     "G04": "4d334b7ba3580c1ffba0e89214ec9c40362fb20ec3bcddd8c1560fd32a4b20d4",
-    "G05": "652714deea5df59a58e5002f0ca3c36a88861739610bcb224f71e116b201cbd8",
+    "G05": "94e4dd7ecfc0908b2bc1391344ccc3fc3105c2363030526cca3ffbe1b333ccc6",
     "challenge": "¿Se pueden convertir los proyectos en cobros suficientes para financiar Exol y renovar pedidos fuera de Walmart sin sacrificar el valor por acción?",
     "evidence": "Se compararon Daifuku y Kardex y se separaron concentración y ventas vinculadas. Se comprobaron los tres escenarios, un ensayo de expansión sin objetivo oficial, 126 tensiones de caja y doce referencias del múltiplo de salida.",
     "limits": "La caja disponible a diciembre y las fechas efectivas de hitos y llamadas de capital no están acreditadas. Sin reposición de cartera o con déficit de financiación se suspende la valoración. El DCF central carece de flujo terminal positivo del núcleo."
