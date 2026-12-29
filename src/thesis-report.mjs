@@ -6,7 +6,7 @@ import {renderCashReview,archive94,notice94,reviseRecord94,series94} from "./the
 export {valuationExample,reviseRecord94};
 export const mountThesisMethod=root=>mountThesisAlgorithm(root,THESIS_IMPACT);
 import {renderThesisLatex} from "./thesis-latex.mjs?v=8409af78cfed";
-import {nativeValuationLink,renderThesisDocumentArchive,valuationHorizonYears,isValuationUnderReview} from "./public-theses.mjs?v=78792f5b5d62";
+import {nativeValuationLink,renderThesisDocumentArchive,valuationHorizonYears,isValuationUnderReview} from "./public-theses.mjs?v=f0326ab8c908";
 import {renderCanonicalSource,renderExplanatoryCharts,renderFocusList} from "./thesis-insights.mjs?v=ad7f08f1db15";
 import {renderFinancialSankey} from "./financial-sankey.mjs?v=8703c77268d8";
 /* IDEA LAB / MIDAS — one editorial renderer for every public investment thesis.
@@ -4759,6 +4759,8 @@ export function verifyFullReports(doc,allowed,reviewedHimsEdition=null){
    continue;
   }
   // Accept longer corpora only with their exact reviewed edition, digest and length.
+  const reviewedNovanta=r?.ticker==="NOVT"&&r.version==="NOVT · 2026-12-29 · 9.4.7"&&
+    r.framework_version==="2026-12-15.1"&&r.html_sha256==="97d66432b161ffc52ffba53d23d528c25c2eb67d70c2161d955dcfe4753470a6";
   const reviewedCaterpillar=r?.ticker==="CAT"&&r.version==="CAT · 2026-12-28 · 9.4.7"&&
     r.framework_version==="2026-12-15.1"&&r.html_sha256==="f5123484b0021cf7fbddcc6243ad7c47af698f7f45e6ccf80dd7bb1bc1b50ce6";
   const reviewedCloudflare=r?.ticker==="NET"&&r.version==="NET · 2026-12-28 · 9.4.7"&&
@@ -4770,7 +4772,7 @@ export function verifyFullReports(doc,allowed,reviewedHimsEdition=null){
   const reviewedAdobe=r?.ticker==="ADBE"&&r.version==="ADBE · 2026-12-15 · v2.1"&&
     r.framework_version==="2026-12-15.1"&&r.html_sha256==="0b15354a0b3fd40bb9793eb5cdbc3cfc5f4c3a2bf9811b9bc4df9f6a3ea1a75f";
   if(!r||!tickerPattern.test(r.ticker||"")||out.has(r.ticker)||!allowed.has(r.ticker)||r.publication_gate!=="approved"||
-     typeof r.source_text!=="string"||r.source_text.length<500||(reviewedCaterpillar?r.source_text.length!==195550:reviewedCloudflare?r.source_text.length!==191014:reviewedNvidia?r.source_text.length!==217261:reviewedDuol?r.source_text.length!==275821:reviewedAdobe?r.source_text.length!==195981:r.source_text.length>180000)||
+     typeof r.source_text!=="string"||r.source_text.length<500||(reviewedNovanta?r.source_text.length!==198818:reviewedCaterpillar?r.source_text.length!==195550:reviewedCloudflare?r.source_text.length!==191014:reviewedNvidia?r.source_text.length!==217261:reviewedDuol?r.source_text.length!==275821:reviewedAdobe?r.source_text.length!==195981:r.source_text.length>180000)||
      /https?:\/\/|[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}|\bpersonal_[a-z0-9_]+/i.test(r.source_text))throw Error("Informe no aprobado o no redactado: "+(r?.ticker||"?"));
   partitionThesisResearch(r);
   if(r.valuation_presentation!==undefined&&r.valuation_presentation!=="historical_under_review")throw Error("Presentación de valoración inválida");
