@@ -198,6 +198,10 @@ REPOSITORY.add("scripts/package_6324.py")
 REPOSITORY.update("research/6324/2026-12-29/" + name for name in (
     "index.html", "calculos.json", "entrega.json", "validacion.json", "reproducir.py"
 ))
+REPOSITORY.add("scripts/package_asts.py")
+REPOSITORY.update("research/asts/2026-12-29/" + name for name in (
+    "index.html", "calculos.json", "entrega.json", "validacion.json"
+))
 REPOSITORY.add("scripts/package_6268.py")
 REPOSITORY.update("research/6268/2026-12-29/" + name for name in (
     "index.html", "calculos.json", "entrega.json", "validacion.json"
