@@ -234,9 +234,9 @@
     "2026-12-28": {
       "kind": "observed_forward_close",
       "quote_identity": {
+        "effective_sha256": "211da245dafc8fcc564519be9a4f0693eab3d88ac75b48ebb61c3ff4c480861e",
         "session": "2026-12-28",
-        "snapshot_sha256": "77d627934c3b9049a0cac5f309936851c44bdfc843040d64699de663b915b6be",
-        "effective_sha256": "211da245dafc8fcc564519be9a4f0693eab3d88ac75b48ebb61c3ff4c480861e"
+        "snapshot_sha256": "77d627934c3b9049a0cac5f309936851c44bdfc843040d64699de663b915b6be"
       },
       "recorded_at_utc": "2026-12-28T23:43:22+00:00"
     }
@@ -443,6 +443,24 @@
       "recorded_at_utc": "2026-12-28T14:37:26.327817Z",
       "session": "2026-12-28",
       "source_commit": "e3cadbdcf7bdb0d4692a01f75a6d05160cf6b629"
+    },
+    "IL-044:2026-12-29:open:all:genetic_forward_v1": {
+      "below_minimum_tickers": [
+        "AXON",
+        "GRMN",
+        "NI",
+        "NTAP",
+        "TPR",
+        "WAB"
+      ],
+      "fill_tickers": [],
+      "fills_count": 0,
+      "lock_sha256": "76061447d19f952d99303c2c12501056b30914e93912a19ddb1a517a73dbb6c4",
+      "mode": "open",
+      "quotes_sha256": "cb244f75e9963e8585c80fb3c3b38dea2d10aacbb2b3d9a46d62c20e91059690",
+      "recorded_at_utc": "2026-12-29T14:32:17.114647Z",
+      "session": "2026-12-29",
+      "source_commit": "08c11d56728417cb55c9f6a2f8f2b40535e394ce"
     }
   },
   "inactive_sessions": [
@@ -716,41 +734,46 @@
       "execution": "forward_observed_paper",
       "ticker": "WST",
       "type": "unfilled_below_min_notional"
+    },
+    {
+      "date": "2026-12-29",
+      "execution": "forward_observed_paper",
+      "ticker": "AXON",
+      "type": "unfilled_below_min_notional"
+    },
+    {
+      "date": "2026-12-29",
+      "execution": "forward_observed_paper",
+      "ticker": "GRMN",
+      "type": "unfilled_below_min_notional"
+    },
+    {
+      "date": "2026-12-29",
+      "execution": "forward_observed_paper",
+      "ticker": "NI",
+      "type": "unfilled_below_min_notional"
+    },
+    {
+      "date": "2026-12-29",
+      "execution": "forward_observed_paper",
+      "ticker": "NTAP",
+      "type": "unfilled_below_min_notional"
+    },
+    {
+      "date": "2026-12-29",
+      "execution": "forward_observed_paper",
+      "ticker": "TPR",
+      "type": "unfilled_below_min_notional"
+    },
+    {
+      "date": "2026-12-29",
+      "execution": "forward_observed_paper",
+      "ticker": "WAB",
+      "type": "unfilled_below_min_notional"
     }
   ],
   "pending": {
-    "buys": {
-      "AXON": {
-        "weight": 0.15,
-        "stop_pct": 0.04245307474522664,
-        "target_pct": 0.15485449832909798
-      },
-      "GRMN": {
-        "weight": 0.15,
-        "stop_pct": 0.04245307474522664,
-        "target_pct": 0.15485449832909798
-      },
-      "NTAP": {
-        "weight": 0.15,
-        "stop_pct": 0.04245307474522664,
-        "target_pct": 0.15485449832909798
-      },
-      "NI": {
-        "weight": 0.15,
-        "stop_pct": 0.04245307474522664,
-        "target_pct": 0.15485449832909798
-      },
-      "TPR": {
-        "weight": 0.15,
-        "stop_pct": 0.04245307474522664,
-        "target_pct": 0.15485449832909798
-      },
-      "WAB": {
-        "weight": 0.15,
-        "stop_pct": 0.04245307474522664,
-        "target_pct": 0.15485449832909798
-      }
-    },
+    "buys": {},
     "sells": []
   },
   "positions": {
@@ -926,6 +949,18 @@
       "AKAM": 135.565234,
       "CBRE": 63.259099,
       "DE": 24.355856,
+      "PCG": 1031.314448,
+      "SBAC": 82.02483,
+      "SHW": 0.058721,
+      "SOLV": 4.853626,
+      "TEL": 70.996972
+    },
+    "2026-12-29": {
+      "ABT": 142.675673,
+      "AKAM": 135.565234,
+      "CBRE": 63.259099,
+      "DE": 24.355856,
+      "ITW": 0.076706,
       "PCG": 1031.314448,
       "SBAC": 82.02483,
       "SHW": 0.058721,
