@@ -10,11 +10,12 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE_ORIGIN = ROOT / "research/pltr/2026-12-21-947"
-PRIOR = ROOT / "research/pltr/2026-12-21-947-archivo"
-EDITION = ROOT / "research/pltr/2026-12-29-sector"
+ARCHIVE_REVIEW = ROOT / "research/pltr/2026-12-21-947-archivo"
+PRIOR = ROOT / "research/pltr/2026-12-29-sector"
+EDITION = ROOT / "research/pltr/2026-12-29-continuidad"
 ARTICLES = ("index.html", "calculos.html", "calculos.json")
 FILES = (*ARTICLES, "entrega.json")
-VERSION = "PLTR · 2026-12-29 · 9.4.7 · Sector"
+VERSION = "PLTR · 2026-12-29 · 9.4.7 · Continuidad"
 
 
 def check(ok, label):
@@ -209,8 +210,8 @@ const links=renderThesisDownloads('PLTR');
 const expected=JSON.parse(process.argv[1]);
 if (!Object.values(expected).every(file=>html.includes(file.id) && links.includes(file.id)) ||
     !html.includes('#gid='+expected.sheets.gid)) throw Error('PLTR · vínculos de descarga antiguos');
-if(full.get('PLTR').version!=='PLTR · 2026-12-29 · 9.4.7 · Sector' || !links.includes('spreadsheets/d/') || links.includes('Excel') ||
-   !['Ensayo condicionado','PLTR/index.html#e9.10.1','148,86','73,54','350,75','14,66','3,25','23,01','5,17'].every(v=>html.includes(v))) throw Error('PLTR · promoción no conciliada');
+if(full.get('PLTR').version!=='PLTR · 2026-12-29 · 9.4.7 · Continuidad' || !links.includes('spreadsheets/d/') || links.includes('Excel') ||
+   !['Ensayo condicionado','PLTR/index.html#e9.10.1','188,43','93,09','448,64','20,39','1,37','19,79','10,32'].every(v=>html.includes(v))) throw Error('PLTR · promoción no conciliada');
 """,json.dumps(snapshot["downloads"])],cwd=target,check=True)
     print("PLTR · 389 posiciones · cuatro escenarios · lectura y ficha conciliadas")
 

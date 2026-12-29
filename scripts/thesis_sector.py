@@ -12,6 +12,7 @@ from pathlib import Path
 from statistics import median
 
 from thesis_archive import index_rows
+from thesis_continuation import validate_plan, evaluate_continuation, same_tree, VERSION as CONTINUITY
 from thesis_contract import Tree, compact, schema_digest
 from thesis_growth import number, same, validate as validate_growth
 
@@ -30,6 +31,71 @@ BASELINE = {
              "88af34bb8e8c5418752fb6ca1e146ab7402046b29dbf73f48ee2eb7918f56224"),
     "AMZN": ("research/amzn/2026-12-21-r8/revision.json",
              "815f9c0e2619135b16060ee21f027b08b03e1f2b6253b32b6c9ee32075ba69ce"),
+}
+
+
+# Only byte-identical editions installed before the continuity gate.
+PRIOR_CONTINUITY = {
+    "MSFT": [
+        "research/msft/2026-12-15/revision.json",
+        "57a851a35ab408dd8433f564704ec54d2482f4d106f4d3f602e66f7c84f3207b"
+    ],
+    "META": [
+        "research/meta/2026-12-20/revision.json",
+        "c45e9de1335f03c57a60002f556b179876e17c001818098c0335d3f703adfdd7"
+    ],
+    "PLTR": [
+        "research/pltr/2026-12-29-sector/validacion.json",
+        "5c36877cea5f4fc2a9adf1843efc6960009722cb9b92483c40c668088668c2d8"
+    ],
+    "RKLB": [
+        "research/rklb/2026-12-27/validacion.json",
+        "067dca4bcab5585801fc2d9f2f1e25dbc24ce91c6d3aa50249cb8f1529dd0732"
+    ],
+    "AMZN": [
+        "research/amzn/2026-12-21-r8/revision.json",
+        "815f9c0e2619135b16060ee21f027b08b03e1f2b6253b32b6c9ee32075ba69ce"
+    ],
+    "DUOL": [
+        "research/duol/2026-12-28/validacion.json",
+        "61cdc4f431fd29f7470e83561336b9678099ce313d2dde719acd04850fb191c5"
+    ],
+    "NFLX": [
+        "research/nflx/2026-12-28/validacion.json",
+        "9220b8e85f904c94228cb54641c37fc97ca3c38cc91c587326e46ca2b67c0b82"
+    ],
+    "NVDA": [
+        "research/nvda/2026-12-28/validacion.json",
+        "576a53d9451025c98fe0a97b28edeeee2c8fcc3a49b7835a4679f87bb2cec73e"
+    ],
+    "NET": [
+        "research/net/2026-12-28/validacion.json",
+        "b0267362287a4795081d57d01b9668beed1ebea39234ffc607d3f47f57a3967f"
+    ],
+    "CAT": [
+        "research/cat/2026-12-28/validacion.json",
+        "cfa271d4a4c2919a1bb17205113919940ca5aa84b743f5f73df036648400a9ae"
+    ],
+    "ACS.MC": [
+        "research/acs/2026-12-28/validacion.json",
+        "44a6f1301816116084bc532d09889a6235157794ae899072f8b3216f2c8233a1"
+    ],
+    "NOVT": [
+        "research/novt/2026-12-29/validacion.json",
+        "e4890e7ac9bb6b8fbfbcbeb39a6443b8d70b8c2fafa63a0c17a9ce4ecd221e5e"
+    ],
+    "SYM": [
+        "research/sym/2026-12-29/validacion.json",
+        "9e05d585123d1805287f7d952c102e4bb9ac87732dca7d97b19dd60944d3c934"
+    ],
+    "6324": [
+        "research/6324/2026-12-29/validacion.json",
+        "5461fabc46332349e02147cb8e05cdfc78a367a4c5627e762674e98644e07dce"
+    ],
+    "ASTS": [
+        "research/asts/2026-12-29/validacion.json",
+        "fe46fa081760b4909f86e31dac200fe265236dc0f01bd88d198ff5eac274b9ef"
+    ]
 }
 
 
@@ -60,6 +126,12 @@ def evidence(refs, sources, label):
 
 
 def inputs(plan, ticker, cutoff, horizon):
+    digest = _sector_inputs(plan, ticker, cutoff, horizon)
+    validate_plan(plan)
+    return digest
+
+
+def _sector_inputs(plan, ticker, cutoff, horizon):
     """G02 has no target price, valuation or required market-share floor."""
     check(plan.get("version") == VERSION and plan.get("ticker") == ticker,
           "falta plan sectorial o identidad incorrecta")
@@ -260,6 +332,12 @@ def visible_benchmarks(sector, sections):
             check(re.fullmatch(r"-?\d+(?:\.\d{1,8})?", raw) and abs(float(raw)-value) <= 0.00500001,
                   label)
 
+    if "continuity" in sector:
+        tests = sector["continuity"]["tests"]
+        for key in ("marketDown", "marketUp", "issuerDown", "issuerUp", "short", "long", "fade", "delta"):
+            shown(valuation, "continuity", key, tests[key]["price"])
+        for key in ("duration", "short", "long"):
+            shown(outer, "duration", key, sector["plan"]["continuation"][key])
     v = sector["plan"]["valuation"]
     for key, group in v["groups"].items():
         for field in ("horizon", "metric", "period"):
@@ -341,6 +419,13 @@ def sensitivity(exit_data, target):
 
 
 def calculate(data, ticker, record):
+    sector = _sector_calculation(data, ticker, record)
+    check(same_tree(evaluate_continuation(sector),sector.get("continuity")),
+          "recalcular persistencia, prima y transmisión de ambos signos")
+    return sector
+
+
+def _sector_calculation(data, ticker, record):
     g = data["growth"]
     validate_growth(g, ticker)
     sector = data.get("sector", {})
@@ -349,7 +434,7 @@ def calculate(data, ticker, record):
     check(record["ticker"] == ticker and last == int(record["targetDate"][:4]) and g["cutoff"] == record["referenceDate"]
           and cutoff == (record.get("studyDate") or record["referenceDate"]), "fechas de la ficha")
     plan = sector.get("plan", {})
-    proof = inputs(plan, ticker, cutoff, last)
+    proof = _sector_inputs(plan, ticker, cutoff, last)
     check(proof == sector.get("plan_sha256") and proof in g["decision"],
           "la decisión de crecimiento debe identificar el plan de G02")
     series = {s["driver"]: s for s in g["series"]}
@@ -492,7 +577,14 @@ def edition(root, ticker, receipt, folder, article, record):
               "cálculos distintos de los revisados")
     if original:
         return "histórica · pendiente de revisión sectorial"
-    identity = inspect_market(root, ticker, folder, article, record)
+    before = PRIOR_CONTINUITY.get(ticker)
+    unchanged = before and (root/before[0]).resolve() == receipt.resolve() and digest == before[1]
+    if unchanged:
+        sector = _sector_calculation(read(ledger),ticker,record)
+        previous_review(root,ticker,sector,folder)
+        identity = document(sector, article)
+    else:
+        identity = inspect_market(root, ticker, folder, article, record)
     review = seal.get("sector_review", {})
     gates = {r["gate"]: r["sha256"] for r in seal["reviews"]}
     check(identity == seal["editorial"].get("sector") == review.get("sector")
@@ -500,7 +592,16 @@ def edition(root, ticker, receipt, folder, article, record):
           all(review.get(k) == gates[k] for k in ("G02", "G03", "G04", "G05")),
           "dictamen sectorial independiente incompleto o desactualizado")
     words(review, "challenge evidence limits", "refutación sectorial")
-    return "conciliada · " + identity
+    if not unchanged:
+        proof = review.get("continuity", {})
+        trace = read(ledger)["sector"]
+        check(proof.get("version") == CONTINUITY and proof.get("status") == "PASS" and
+              proof.get("decision") == trace["plan_sha256"] and
+              proof.get("tests") == schema_digest(trace["continuity"]) and
+              all(proof.get(k) == gates[k] for k in ("G02", "G03", "G04", "G05")),
+              "dictamen de continuidad incompleto")
+        words(proof, "counter symmetry transmission sheet limits", "continuidad")
+    return "conciliada · " + identity + (" · histórica sin nueva aprobación de continuidad" if unchanged else "")
 
 
 def registry(root):

@@ -1,7 +1,7 @@
 """Regression cases for a full set of links that was nevertheless unusable."""
 import copy
 import unittest
-from package_pltr import PRIOR as EDITION, ARCHIVE_ORIGIN as PRIOR, read
+from package_pltr import ARCHIVE_REVIEW as EDITION, ARCHIVE_ORIGIN as PRIOR, read
 from pltr_archive import build
 from thesis_archive import audit, frozen, verify, FROZEN, verify_captions
 
