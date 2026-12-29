@@ -142,3 +142,34 @@ class Gate(unittest.TestCase):
         with self.assertRaises(ValueError):
             registered({},{"NUEVA":"orphan"},{})
         registered({"PLTR":{}},{"PLTR":LEGACY_HTML["PLTR"]},{})
+
+
+class CurrencyAndCashFlow(unittest.TestCase):
+    def test_jpy_preserves_flow_widths_and_rejects_relabelled_amounts(self):
+        from midas_sankey import verify, render
+        source = (ROOT / "research/6268/2026-12-29/index.html").read_text()
+        specs = verify(source)
+        self.assertEqual(len(specs), 6)
+        for spec in specs.values():
+            self.assertEqual(spec["currency"], "JPY")
+            yen = render(spec)
+            usd = render({k:v for k,v in spec.items() if k != "currency"})
+            self.assertNotIn(" M USD", yen)
+            self.assertEqual(usd.split("data-sankey-spec=", 1)[1].split('">', 1)[1],
+                             yen.split("data-sankey-spec=", 1)[1].split('">', 1)[1]
+                             .replace(" M JPY"," M USD").replace("data-amount-mjpy","data-amount-musd"))
+        self.assertIn('data-amount-mjpy=', source)
+        with self.assertRaises(ValueError):
+            verify(source.replace(" M JPY</title>", " M USD</title>", 1))
+        with self.assertRaises(ValueError):
+            render(dict(specs["business_sankey"], currency="invalid"))
+
+    def test_nabtesco_cash_and_dividend_changes_are_detected(self):
+        from package_6268 import EDITION, verify_model
+        model, row = read(EDITION / "calculos.json"), read(EDITION / "entrega.json")["record"]
+        verify_model(model, row)
+        for field in ("opening", "irr", "entry", "dcf", "px", "divs"):
+            changed = copy.deepcopy(model)
+            changed["cases"][1][field] += .01
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                verify_model(changed, row)

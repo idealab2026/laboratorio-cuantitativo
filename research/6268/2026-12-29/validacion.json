@@ -1,0 +1,172 @@
+{
+  "version": "6268 · 2026-12-29 · 9.4.7",
+  "scope": "Tesis de Nabtesco. Seguimiento condicionado con reservas. El informe y los cálculos son públicos. El PDF y la hoja de valoración requieren acceso a IDEA LAB.",
+  "web": "ba3bee177ec112d0791aa53413f6ec28a1f0c960b58a10b59306dceaaa0cf446",
+  "pdf": "d893d1f1b9dd2ecc7061a11f8a013a14a576d62abdc53af14b5776e67199b22f",
+  "files": {
+    "index.html": "ba3bee177ec112d0791aa53413f6ec28a1f0c960b58a10b59306dceaaa0cf446",
+    "calculos.json": "40d27c9af77467719bb3db35819843c542b0cb5aae1d6f1c0c62b970bc1b41a3",
+    "entrega.json": "9b847c64bb47205acd72666a88a23575850e1fba0d55b3b8f7506169f34839ab"
+  },
+  "prior_valuation_review": "a2c413643052aa31c62937eec79c42781668103b8a354e2088960c7245f85697",
+  "reviews": [
+    {
+      "gate": "G01",
+      "sha256": "24832db80b83104cc571967d4c70571d46acd28d73247b76fe3210faee1a362d",
+      "status": "PASS_WITH_RESERVATIONS"
+    },
+    {
+      "gate": "G02",
+      "sha256": "c61c9ef74f53ca6342379d6535e5f4d891ea53559946aa4d02b6915aaf54a564",
+      "status": "PASS_WITH_RESERVATIONS"
+    },
+    {
+      "gate": "G03",
+      "sha256": "0d6e08ebdd6a9621f98d44ee7a36f6dd48752ba9a22cc551bd70a2cff5cbdcef",
+      "status": "PASS_WITH_RESERVATIONS"
+    },
+    {
+      "gate": "G04",
+      "sha256": "446f89ff0b3298d446e7a8b79a2524b8d31ec130ab5b1daf6f0e24055f2a59d3",
+      "status": "PASS_WITH_RESERVATIONS"
+    },
+    {
+      "gate": "G05",
+      "sha256": "f7d9545dbe3b038bea0b8a9aed239af24e6b6cf1805336c8853680f5acdc8522",
+      "status": "PASS_WITH_RESERVATIONS"
+    }
+  ],
+  "editorial": {
+    "contract": "G05.04/2026-12-16.2",
+    "ticker": "6268",
+    "sankey_template": "HIMS-SANKEY-2026-12-16.3",
+    "sankey_inputs": "8459c6c62394ee0c53d204b3e224298804651440382b0dd0efd5b65b84547a32",
+    "web": "ba3bee177ec112d0791aa53413f6ec28a1f0c960b58a10b59306dceaaa0cf446",
+    "reader": {
+      "css": "4d9e816d9d3b7cf66b0576f6304f6c2362f6bb48a3b9c4b4b142a8a389797eba",
+      "mjs": "5acc306e6d914d63cb7e748ea2cfa1b2627f326be95a1c7c81c288add6b09191"
+    },
+    "positions": 389,
+    "chapters": 13,
+    "template": "bd606865115721e7e08f9dd7fe5ecaad85af427b836c31a94ab7588c8f1548e3",
+    "sector": "40ae10e6d472bfe1e4794e90816fc2c1bc9bd488d8718fb9a658e21f0b7c4f99",
+    "pdf": "d893d1f1b9dd2ecc7061a11f8a013a14a576d62abdc53af14b5776e67199b22f",
+    "pages": 116,
+    "anchors": {
+      "6.6": 45,
+      "9.1": 58,
+      "9.5": 82,
+      "9.10.1": 90,
+      "11.4": 104
+    },
+    "two_column_chapters": 13,
+    "page_marks": 4,
+    "verified_folios": 116,
+    "archive": {
+      "index": {
+        "contract": "G05.04/documentos/2026-12-21.1",
+        "references": 108,
+        "supplement": 0,
+        "documents": 108,
+        "groups": 5,
+        "digest": "276f41c1e31f23253dc9f2dae95b71877f7af8df3e97c52d97a39b6dd7a4928a"
+      },
+      "print": {
+        "first_page": 114,
+        "last_page": 116,
+        "destinations": 108
+      }
+    },
+    "figure_pages": {
+      "chart:business_sankey": 5,
+      "chart:business_sankey_detail": 7,
+      "chart:revenue_mix": 9,
+      "chart:business_canvas": 10,
+      "chart:pestel": 13,
+      "chart:porter": 17,
+      "chart:competitive_position": 20,
+      "chart:moat_map": 23,
+      "chart:vrio": 25,
+      "chart:income_sankey": 27,
+      "chart:income_sankey_annual": 28,
+      "chart:income_sankey_nature": 30,
+      "chart:income_sankey_nonop": 31,
+      "chart:revenue_growth": 32,
+      "chart:margin_history": 33,
+      "chart:margin_bridge": 34,
+      "chart:profit_margins": 34,
+      "chart:cash_conversion": 35,
+      "chart:leverage": 37,
+      "chart:roic_reinvestment": 38,
+      "chart:dilution": 39,
+      "chart:per_share": 40,
+      "chart:guidance_actual": 46,
+      "chart:capital_allocation": 49,
+      "chart:swot": 51,
+      "chart:came": 52,
+      "chart:operating_kpis": 57,
+      "chart:direction_path": 61,
+      "chart:scenario_fundamentals": 66,
+      "chart:scenario_margin": 67,
+      "chart:scenario_fcff": 67,
+      "chart:sales_price_indexed": 70,
+      "chart:operating_scale": 71,
+      "chart:sales_multiple_overlay": 71,
+      "chart:operating_market": 72,
+      "chart:sales_cash_ltm": 72,
+      "chart:operating_conversion": 73,
+      "chart:cash_multiple_ltm": 73,
+      "chart:cash_price_divergence": 74,
+      "chart:historical_multiples": 76,
+      "chart:scenario_targets": 87,
+      "chart:scenario_total_return": 88,
+      "chart:scenario_paths": 88,
+      "chart:entry_price": 89,
+      "chart:reinvestment_sensitivity": 93,
+      "chart:valuation_sensitivity": 95,
+      "chart:relative_total_return": 97,
+      "chart:rolling_alpha_beta": 97
+    },
+    "pdf_inventory": "df77e1f240e4442e026cfe4aed22a31e609f00624681d404e743cdbb39b62b86",
+    "independent_review": "f7d9545dbe3b038bea0b8a9aed239af24e6b6cf1805336c8853680f5acdc8522",
+    "receipt": "d78f07f838a7ef341f06a30262bd11c8239669fb0dab01ca243b1514ebf506a9",
+    "record": "4be5a0d97bd00e10e87ab153ec7f2f84c729ee39ac4ad091c687889cf514c993"
+  },
+  "extraction": {
+    "web": "ba3bee177ec112d0791aa53413f6ec28a1f0c960b58a10b59306dceaaa0cf446",
+    "pdf": "d893d1f1b9dd2ecc7061a11f8a013a14a576d62abdc53af14b5776e67199b22f",
+    "pages": 116,
+    "pdf_inventory": "df77e1f240e4442e026cfe4aed22a31e609f00624681d404e743cdbb39b62b86",
+    "sha256": "d78f07f838a7ef341f06a30262bd11c8239669fb0dab01ca243b1514ebf506a9"
+  },
+  "archive_review": {
+    "status": "PASS",
+    "review": "f7d9545dbe3b038bea0b8a9aed239af24e6b6cf1805336c8853680f5acdc8522",
+    "index": "276f41c1e31f23253dc9f2dae95b71877f7af8df3e97c52d97a39b6dd7a4928a",
+    "web": "ba3bee177ec112d0791aa53413f6ec28a1f0c960b58a10b59306dceaaa0cf446",
+    "pdf": "d893d1f1b9dd2ecc7061a11f8a013a14a576d62abdc53af14b5776e67199b22f",
+    "evidence": {
+      "hims": "8bc3c393754572c748224ddf288c20421fe181e7203b4d2af3c50472e65a1481",
+      "desktop": "efa15a31461f4199ba124068c1d875a4f6c6b2c0df205bde9de81a8e85823468",
+      "mobile": "1c8f869dcb8290af9943760bf12d79306d2c34f3baed50d9ad8ecedaab30d22f",
+      "search": "fb11559d2059dfde54d1ef5a82d9191cc9b91f68837d5219b3b7cc1b7bc31142",
+      "index": "9a41d17706ee7d7f36c90c54ed4004f22db17d135fb63550719b01cb06b71dba",
+      "print": "03fc8e30b682603ec4d7d2df012ad375ef4cd9195a3f2a53733c2d3d9697c618",
+      "permissions": "91ebdffcc617759a36ebca11099c3ef83ff3e09f0c9c08a174c63c1b457f05c8"
+    }
+  },
+  "sector_review": {
+    "status": "PASS",
+    "sector": "40ae10e6d472bfe1e4794e90816fc2c1bc9bd488d8718fb9a658e21f0b7c4f99",
+    "G02": "c61c9ef74f53ca6342379d6535e5f4d891ea53559946aa4d02b6915aaf54a564",
+    "G03": "0d6e08ebdd6a9621f98d44ee7a36f6dd48752ba9a22cc551bd70a2cff5cbdcef",
+    "G04": "446f89ff0b3298d446e7a8b79a2524b8d31ec130ab5b1daf6f0e24055f2a59d3",
+    "G05": "f7d9545dbe3b038bea0b8a9aed239af24e6b6cf1805336c8853680f5acdc8522",
+    "challenge": "¿Qué parte de la demanda de automatización puede atender Nabtesco con su capacidad actual y cuánto margen puede conservar en transporte?",
+    "evidence": "Se comparan cuatro negocios con dos pares por actividad, el límite de capacidad, la cartera de transporte y el efecto del calendario de deuda. La valoración central no incorpora una prima propia.",
+    "limits": "La mezcla futura de reductores, el plazo real de los préstamos, el valor de las asociadas y la persistencia del margen de mantenimiento siguen condicionados. El descuento de flujos queda por debajo de los comparables."
+  },
+  "growth_sha256": "aa8cf4cfd90d0cf3a03a723a0d7220f89971f97eabe165d7d54ec04c820ceb02",
+  "private_review": "41008e2d97e027a8443ba1acd1b7db2786d97ecd7fa346e8b9ce00081bd5d1fd",
+  "previous_record": "448d319dc4d9d0c9a5ba7ad9080e9690b1f3efed6e0969d192818d354f005627"
+}
