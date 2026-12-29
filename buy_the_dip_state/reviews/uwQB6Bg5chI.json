@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "status": "machine_first_pass",
+  "reviewed_at_utc": "2026-12-29T21:59:37.956482+00:00",
+  "source_identity": "Buy The Dip YouTube channel",
+  "transport": {
+    "kind": "official_podcast_mirror",
+    "provider": "iVoox",
+    "guid": "https://www.ivoox.com/120114946",
+    "published_date": "2023-11-27",
+    "youtube_video_id": "uwQB6Bg5chI",
+    "match_score": 1.0,
+    "audio_bytes_processed_transiently": 23237738
+  },
+  "models": {
+    "asr": {
+      "language": "es",
+      "language_probability": 1.0,
+      "duration_seconds": 2904.659625,
+      "word_count": 8109,
+      "segment_count": 444,
+      "model": "small"
+    },
+    "semantic": {
+      "repo": "Qwen/Qwen3-4B-GGUF",
+      "file": "Qwen3-4B-Q4_K_M.gguf"
+    }
+  },
+  "metadata": {
+    "video_id": "uwQB6Bg5chI",
+    "youtube_url": "https://www.youtube.com/watch?v=uwQB6Bg5chI",
+    "title": "INVERTIR en ORO y PLATA por un EXPERTO | BUY THE DIP PODCAST",
+    "category": "guest_interview",
+    "guest_likely": true,
+    "podcast_guid": "https://www.ivoox.com/120114946",
+    "published_date": "2023-11-27",
+    "source": "official_podcast_mirror",
+    "match_score": 1.0
+  },
+  "analysis": {
+    "episode_summary": "El episodio analiza el mercado de metales preciosos, destacando el oro y la plata como activos de inversión. Se menciona que el oro ha alcanzado máximos recientes, enfrenta resistencia en los 2000 dólares por onza, pero tiene apoyo en 2018, con compras por parte de bancos centrales que refuerzan la demanda a largo plazo. La fusión entre Newmont y Newcrest podría impulsar el sector de oro. En cuanto a la plata, hay un aumento en la demanda, especialmente en la India, con un déficit de oferta proyectado de 140 millones de onzas en 2024, impulsado por la transición energética y la cultura de regalo. La rupia indiana en caída aumenta la volatilidad, llevando a los ciudadanos a adquirir oro y plata como protección. La plata podría subir a precios elevados para frenar la salida de inventarios, pero enfrenta riesgos operativos en las mineras. El platino también se menciona como un metal con precio en alza, pero se sugiere priorizar el oro y la plata antes que él. El análisis enfatiza la importancia de la estrategia de entrada, riesgos y evaluación de precios en la inversión en metales preciosos.",
+    "process": {
+      "idea_generation": [],
+      "quality": [],
+      "balance_sheet": [],
+      "valuation": [],
+      "cycle_macro": [],
+      "entry": [],
+      "sizing": [],
+      "add_hold": [],
+      "exit": [],
+      "risk": [],
+      "technical": [],
+      "management": [],
+      "mistakes": []
+    },
+    "candidate_rules": [
+      {
+        "rule": "paráfrasis compacta",
+        "scope": "hosts",
+        "confidence": 0.0,
+        "evidence_timestamps": [],
+        "automation_proxy": "variable/cálculo posible o null",
+        "cross_video_confirmation_required": true
+      }
+    ],
+    "contradictions_or_uncertainties": [],
+    "named_examples": [],
+    "automation_readiness": "low"
+  },
+  "chunk_evidence": [
+    {
+      "evidence": [
+        {
+          "stage": "valuation",
+          "paraphrase": "El oro ha alcanzado máximos recientes, pero enfrenta una resistencia fuerte en los 2000 dólares por onza.",
+          "timestamp": "00:02:01",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "cycle_macro",
+          "paraphrase": "Los bancos centrales están comprando oro físicamente, lo que refuerza la demanda a largo plazo.",
+          "timestamp": "00:10:32",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "La minera Newmont y Newcrest están fusionándose, lo que podría impulsar el sector de oro a largo plazo.",
+          "timestamp": "00:07:57",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis del mercado de oro muestra una resistencia fuerte en los 2000 dólares por onza, con un apoyo potencial en la zona de 2018. Los bancos centrales están comprando oro físicamente, lo que refuerza la demanda a largo plazo. La fusión entre Newmont y Newcrest podría impulsar el sector de oro a largo plazo, aunque las mineras enfrentan riesgos geográficos y operativos.",
+      "chunk": 1
+    },
+    {
+      "evidence": [
+        {
+          "stage": "risk",
+          "paraphrase": "Los países buscan reducir exposición a activos en dólares por riesgo político y de control americano, optando por oro físico como alternativa más discreta y no regulada.",
+          "timestamp": "00:11:43",
+          "scope": "hosts",
+          "confidence": 0.8
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "El oro físico se comporta de forma descorrelacionada con los tipos de interés altos, mostrando resistencia a precios elevados incluso en entornos macroeconómicos adversos.",
+          "timestamp": "00:14:54",
+          "scope": "hosts",
+          "confidence": 0.7
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "El Banco Central Chino ha mantenido una compra constante de oro físico durante años, lo que sugiere una estrategia a largo plazo basada en seguridad y diversificación de activos.",
+          "timestamp": "00:17:31",
+          "scope": "hosts",
+          "confidence": 0.6
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis destaca la migración de activos hacia el oro físico como respuesta a riesgos geopolíticos y control americano, la descorrelación del oro con los tipos de interés altos, y la estrategia de compra sostenida por parte del Banco Central Chino, reflejando una preferencia por la seguridad y la diversificación en un contexto de incertidumbre macroeconómica.",
+      "chunk": 2
+    },
+    {
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "El oro y la plata están experimentando un aumento en la demanda, especialmente en la India, donde la demanda de plata es significativamente mayor que la del oro. La India es el principal importador de plata, y su demanda está creciendo debido a la transición energética y la cultura de regalo de metales preciosos.",
+          "timestamp": "00:29:09",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "La plata está experimentando un déficit de oferta frente a la demanda, con una proyección de déficit de 140 millones de onzas en 2024. Esto se debe a una mayor demanda industrial, especialmente en la transición energética, y a la cultura de regalo de metales preciosos en la India.",
+          "timestamp": "00:27:20",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "La rupia indiana está cayendo frente al dólar, lo que aumenta la volatilidad en el mercado de metales preciosos. Esto hace que los ciudadanos indios prefieran adquirir oro y plata como forma de protección contra la devaluación de su moneda.",
+          "timestamp": "00:31:27",
+          "scope": "uncertain_or_guest",
+          "confidence": 0.0,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El análisis del mercado de metales preciosos muestra un aumento en la demanda de plata, especialmente en la India, debido a la transición energética y la cultura de regalo. La plata está experimentando un déficit de oferta frente a la demanda, con proyecciones de déficit de 140 millones de onzas en 2024. La rupia indiana está cayendo frente al dólar, lo que aumenta la volatilidad en el mercado, y los ciudadanos indios están adquiriendo oro y plata como forma de protección contra la devaluación de su moneda.",
+      "chunk": 3
+    },
+    {
+      "evidence": [
+        {
+          "stage": "valuation",
+          "paraphrase": "El análisis indica que la plata podría subir a precios entre 35-45 dólares para frenar la salida de inventarios, pero a precios actuales (22-25 dólares) la hemorragia continúa.",
+          "timestamp": "00:36:04",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "entry",
+          "paraphrase": "La demanda industrial de plata está creciendo al 10% anual, impulsada por la industria solar que requiere grandes cantidades de plata debido a su conductividad eléctrica y fotosensibilidad.",
+          "timestamp": "00:37:40",
+          "scope": "hosts",
+          "confidence": 0.9,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Las mineras de plata enfrentan problemas de operación y costos elevados, con riesgos de interrupciones por huelgos y dificultades en la extracción de minerales, lo que limita su capacidad de generar beneficios estables.",
+          "timestamp": "00:42:40",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El fragmento analiza la posibilidad de que la plata suba a precios elevados para frenar la salida de inventarios, destacando su demanda industrial creciente en la energía solar y los riesgos operativos en las mineras. Sin embargo, las mineras enfrentan desafíos como huelgos y costos altos, lo que limita su capacidad de generar beneficios estables.",
+      "chunk": 4
+    },
+    {
+      "evidence": [
+        {
+          "stage": "entry",
+          "paraphrase": "El orador menciona que el platino es un metal que se encuentra principalmente en Rusia y Sudáfrica, representando el 70% de la producción mundial, y que su precio está en alza, lo que sugiere un interés en su inversión.",
+          "timestamp": "00:45:19",
+          "scope": "hosts",
+          "confidence": 0.8,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "valuation",
+          "paraphrase": "Se destaca que el precio del platino está en alza, alcanzando unos $1,000 por onza, lo que podría hacerlo atractivo para inversores, aunque se advierte la necesidad de priorizar el oro y la plata antes que el platino.",
+          "timestamp": "00:45:34",
+          "scope": "hosts",
+          "confidence": 0.7,
+          "automation_hint": "proxy observable"
+        },
+        {
+          "stage": "risk",
+          "paraphrase": "Se advierte que el platino, aunque atractivo a ciertos precios, no debe ser considerado como un mercado inicial debido a su menor volumen y la necesidad de tener una base sólida en otros metales como oro y plata antes de invertir en él.",
+          "timestamp": "00:45:59",
+          "scope": "hosts",
+          "confidence": 0.6,
+          "automation_hint": "proxy observable"
+        }
+      ],
+      "named_examples": [],
+      "chunk_summary": "El orador discute la inversión en platino, destacando su disponibilidad limitada en Rusia y Sudáfrica, su precio en alza y su atractivo para inversores, aunque advierte la necesidad de priorizar el oro y la plata antes que el platino. Se sugiere una estrategia de entrada en platino solo después de consolidar posiciones en otros metales, con un enfoque en la evaluación de riesgos y precios.",
+      "chunk": 5
+    }
+  ],
+  "copyright_note": "No audio or verbatim transcript is persisted; only derived paraphrases."
+}
