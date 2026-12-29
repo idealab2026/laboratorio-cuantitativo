@@ -513,12 +513,31 @@ def public_report(state):
             "pending_targets": len(state["pending"]["targets"]) if state["pending"] else 0}
 
 
+def _unchanged_spy_after_additions(source, session, recorded):
+    """Prove the SPY row was already present at the recorded revision.
+
+    load_effective validates the complete append-only chain and only permits
+    filling missing symbols. Never use a later recovery of SPY itself, or a
+    matching price alone, as evidence for an earlier benchmark observation.
+    """
+    base = source.get("base", {})
+    chain = source.get("revision_hashes")
+    original = base.get("bars", {}).get("SPY")
+    return (base.get("session") == session
+            and isinstance(chain, list) and bool(chain)
+            and chain[-1] == source.get("effective_sha256")
+            and bool(recorded) and (recorded == base.get("sha256") or recorded in chain[:-1])
+            and isinstance(original, dict) and original.get("date") == session
+            and original == source.get("bars", {}).get("SPY"))
+
+
 def benchmark_report(state, root=SNAPSHOT_DIR, loader=load_effective):
     """Same-session SPY reference, not a trade or a certified comparison.
 
     Buy-and-hold normalization starts at the first close; distributions after
     that close are held as cash. No dealing costs, reinvestment or fills are
-    assumed. An unavailable or changed source suppresses the entire reference.
+    assumed. A missing mark, changed SPY bar or unrelated source suppresses
+    the entire reference. Only this read-only projection accepts later additions.
     """
     validate(state)
     if state["status"] != "prospective_paper":
@@ -529,7 +548,10 @@ def benchmark_report(state, root=SNAPSHOT_DIR, loader=load_effective):
     for mark, identity in zip(state["history"], state["source_chain"]):
         session = mark["session"]
         source = loader(root, session)
-        if identity.get("session") != session or source.get("effective_sha256") != identity.get("sha256"):
+        recorded = identity.get("sha256")
+        if (identity.get("session") != session or not recorded or
+                (source.get("effective_sha256") != recorded and
+                 not _unchanged_spy_after_additions(source, session, recorded))):
             raise ValueError("Benchmark source differs from paper ledger")
         bar = source.get("bars", {}).get("SPY")
         if not isinstance(bar, dict):

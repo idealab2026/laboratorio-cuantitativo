@@ -233,6 +233,40 @@ class PublicReportTests(unittest.TestCase):
 
 
 class BenchmarkTests(unittest.TestCase):
+    def test_verified_additions_to_other_symbols_preserve_only_the_original_spy(self):
+        import tempfile
+        from pathlib import Path
+        from market_data.revisions import append_missing, load_effective
+        from market_data.snapshot import make_snapshot, write_immutable
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            names = [f"F{i:03d}" for i in range(503)]
+            row = {**bar(100), "date": FRIDAY}
+            stamp = FRIDAY + "T22:45:00Z"
+            write_immutable(root, make_snapshot(FRIDAY, names, {"SPY": row}, captured_at_utc=stamp))
+            base = step(blank(), FRIDAY, load_effective(root, FRIDAY), now=WEEKEND)
+            expected = benchmark_report(base, root)
+            append_missing(root, FRIDAY, {names[0]: row}, captured_at_utc=stamp)
+            recorded = step(blank(), FRIDAY, load_effective(root, FRIDAY), now=WEEKEND)
+            before = copy.deepcopy(recorded)
+            append_missing(root, FRIDAY, {names[1]: row}, captured_at_utc=stamp)
+            self.assertEqual(benchmark_report(base, root), expected)
+            self.assertEqual(benchmark_report(recorded, root), expected)
+            self.assertEqual(recorded, before)
+
+            for change in (
+                lambda d: d["bars"]["SPY"].update(dividend=1),
+                lambda d: d["base"]["bars"].pop("SPY"),
+                lambda d: d["revision_hashes"].pop(0),
+                lambda d: d.update(effective_sha256="f"*64),
+                lambda d: d["base"].update(session=MONDAY),
+            ):
+                source = load_effective(root, FRIDAY)
+                change(source)
+                with self.assertRaisesRegex(ValueError, "differs"):
+                    benchmark_report(recorded, loader=lambda root, session: source)
+
     def test_exact_sessions_include_cash_dividend_without_inventing_fills(self):
         start = step(blank(), "2026-11-06", frame(0, "2026-11-06"), now=WEEKEND)
         book = step(start, "2026-11-09", frame(1, "2026-11-09"), now=WEEKEND)
