@@ -278,12 +278,15 @@ export function orderedThesisRows(rows,records,local,sort,ascending,verifiedClos
   return (ascending?delta:-delta)||a.issuer.ticker.localeCompare(b.issuer.ticker,"es");
  });
 }
-/* Use the exact exchange to distinguish instruments that share a ticker. */
+// Match the recorded exchange without changing its spelling in the signed record.
+const tradingViewExchanges=new Map([
+ ["NASDAQ","NASDAQ"],["NYSE","NYSE"],["BME","BME"],["TSX","TSX"],["TWSE","TWSE"],
+ ["TOKYO STOCK EXCHANGE","TSE"],["LONDON STOCK EXCHANGE","LSE"],
+ ["AMS","EURONEXT"],["PARIS","EURONEXT"],["XETRA","XETR"],["MILÁN","MIL"]
+]);
 export function tradingViewSymbol(ticker,market){
  if(typeof ticker!=="string"||!/^[A-Z0-9]{1,8}(?:\.[A-Z]{1,3})?$/.test(ticker))return null;
- const exchange=market==="NASDAQ"?"NASDAQ":market==="NYSE"?"NYSE":
-  market==="Tokyo Stock Exchange"?"TSE":market==="London Stock Exchange"?"LSE":
-  market==="BME"?"BME":({AMS:"EURONEXT",Paris:"EURONEXT",Xetra:"XETR","Milán":"MIL",TSX:"TSX",TWSE:"TWSE"})[market];
+ const exchange=tradingViewExchanges.get(String(market??"").trim().toUpperCase());
  const known={"XE":"NASDAQ","MP":"NYSE","SYM":"NASDAQ","MOG.A":"NYSE"};
  const prefix=exchange||known[ticker];
  if(!prefix)return null;
@@ -558,6 +561,13 @@ export function publicResearchRows(catalogRows,records,{query="",sort="base",asc
  }
  if(onlyStudy)for(const ticker of all.keys())if(!members.has(ticker))all.delete(ticker);
  if(onlyDossiers)for(const ticker of all.keys())if(!records.has(ticker))all.delete(ticker);
- const q=String(query).trim().toLocaleLowerCase("es");
- return orderedThesisRows([...all.values()].filter(row=>{const r=records.get(row.issuer.ticker);return !q||[row.issuer.ticker,r?.company||row.issuer.company,r?.theme||row.issuer.sector].some(x=>String(x||"").toLocaleLowerCase("es").includes(q));}),records,new Map(),sort,ascending);
+ const q=String(query).trim().toUpperCase();
+ // Prefer an exact symbol within the active list (e.g. NET vs Netflix).
+ if(q&&all.has(q))return [all.get(q)];
+ const rows=[...all.values()].filter(({issuer})=>{
+  if(!q||issuer.ticker.includes(q))return true;
+  const name=records.get(issuer.ticker)?.company||issuer.company||"";
+  return name.toUpperCase().includes(q);
+ });
+ return orderedThesisRows(rows,records,new Map(),sort,ascending);
 }

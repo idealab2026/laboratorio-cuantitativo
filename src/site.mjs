@@ -1,7 +1,7 @@
 import {MARKET_94_OUTLINE} from "./thesis-reader.mjs?v=5acc306e6d91";
 import {renderThesisLatex} from "./thesis-latex.mjs?v=8409af78cfed";
 import {LIVE_REFRESH_MS, readLiveAttempts, readOperationalClock, debateHistoryTrack, buildIndividualTimelineRows, renderLiveSession, sessionToday} from "./live-session.mjs?v=8b34e5befdae";
-import {reviseRecord94,fitTechnicalProse,renderThesisReport,verifyFullReports,verifyProvisionalReports,THESIS_FRAMEWORK,renderThesisFramework,mountThesisMethod,renderThesisDownloads,updateValuationSearch,valuationExample,renderValuationReadout} from "./thesis-report.mjs?v=3caa54aaab08";
+import {reviseRecord94,fitTechnicalProse,renderThesisReport,verifyFullReports,verifyProvisionalReports,THESIS_FRAMEWORK,renderThesisFramework,mountThesisMethod,renderThesisDownloads,updateValuationSearch,valuationExample,renderValuationReadout} from "./thesis-report.mjs?v=3d4b70639dd9";
 import {verifyFinancialSankeys} from "./financial-sankey.mjs?v=8703c77268d8";
 import {verifyOriginalPaper} from "./original-paper.mjs?v=09d1682e1f33";
 import {algorithmIntroduction,algorithmTheory,paperLeaderboard,economicRecordFor} from "./algorithm-detail.mjs?v=bd00226de8e0";
@@ -10,7 +10,7 @@ import {verifyOperationsAudit,renderOperationsAudit,installAuditChartInteraction
 import {parseLocalPaperResults,parseLocalPaperCurves,summarizePrivatePaper} from "./private-paper.mjs?v=4baff08a2202";
 import {signalResearchSummary,methodCatalog} from "./paper-methods.mjs";
 import {parseLocalCagr2031} from "./private-theses.mjs";
-import {verifyPublicTheses,verifyOfficialThesisDocuments,publicResearchRows,orderedThesisRows,publicThesisTableRows,publicThesisDetail,publicThesisCsv,verifyPublicCloseFeed} from "./public-theses.mjs?v=c23476ac58a7";
+import {verifyPublicTheses,verifyOfficialThesisDocuments,publicResearchRows,orderedThesisRows,publicThesisTableRows,publicThesisDetail,publicThesisCsv,verifyPublicCloseFeed} from "./public-theses.mjs?v=08cb6fcb8534";
 import {artificialCampaignComparison} from "./paper-ledger.mjs";
 import {loadRoster as loadCentralRoster} from "./central-roster.mjs?v=830c1cd10c4b";
 import {loadCandidates} from "./central-candidates.mjs?v=a71d72b02386";
@@ -215,7 +215,7 @@ function theses(){
  ["target","Objetivo 5a"],["classification","Clasificación"],["comment","Comentario breve"],["earnings","Resultados (registro)"],["documents","Documentación oficial"],["report","Ficha pública"]];
  const headers=columns.map(([key,label])=>key==="documents"?'<th scope="col">Documentación oficial</th>':
   '<th scope="col" aria-sort="'+(state.issuerSort===key?(state.issuerAsc?"ascending":"descending"):"none")+'"><button class="table-sort" type="button" data-action="issuer-column" data-value="'+key+'" aria-label="Ordenar por '+esc(label)+'">'+esc(label)+' <span aria-hidden="true">'+(state.issuerSort===key?(state.issuerAsc?"↑":"↓"):"↕")+'</span></button></th>').join("");
- const found=issuerReadRows().length;
+ const tableRows=issuerTableRows();
  const screens=state.universe.publicScreens?.length||0;
  const approvedReports=[...state.fullReports.values()].filter(report=>report.publication_gate==="approved").length;
  return head("TESIS · SEGUIMIENTO PÚBLICO","Investigación de empresas","Tesis, hipótesis y escenarios históricos de Idea Lab. Cada ficha conserva las fechas y cifras de su estudio; no son cotizaciones actuales ni rentabilidades obtenidas.")+
@@ -225,12 +225,16 @@ function theses(){
  '<p class="thesis-quotes-status" id="thesis-quotes-status" role="status">'+(state.closeFeedStatus==="verified"?
    'Cierres públicos verificados: '+state.publicCloses.size+' empresas · fuente: '+esc(state.closeFeedSource?.name||"no indicada")+' · última ingestión '+esc(state.closeFeedUpdatedAt||"N/D")+'. Actualización del feed público cada 24 horas, si está habilitado.':
    'Actualización automática de cierres no habilitada. Se muestran observaciones revisadas cuando existen, con fecha de sesión y revisión. Pulsa el ticker o el nombre de la empresa para abrir su ficha en TradingView.')+'</p>'+
+ '<div class="thesis-list-tools">'+
  (state.studyList.length?'<nav class="terminal-mode thesis-section-tabs" aria-label="Empresas en seguimiento">'+
   '<a class="outline-btn" href="./index.html?view=theses" '+(!showingStudyList()&&!showingExtendedList()?'aria-current="page"':'')+'>Expedientes de tesis ('+state.publicTheses.size+')</a>'+
   '<a class="outline-btn" href="./index.html?view=theses&amp;list=study" '+(showingStudyList()?'aria-current="page"':'')+'>Lista de estudio ('+state.studyList.length+')</a>'+
   '<a class="outline-btn" href="./index.html?view=theses&amp;list=all" '+(showingExtendedList()?'aria-current="page"':'')+'>Universo ampliado ('+researchIssuerCount()+')</a></nav>':'')+
- '<div class="table-scroll table-compact thesis-public-table" tabindex="0" role="region" aria-label="Tabla de seguimiento de tesis"><table><thead><tr>'+headers+'</tr></thead><tbody id="issuer-rows">'+issuerTableRows()+'</tbody></table></div>'+
- '<p id="issuer-empty" class="table-note" '+(found?'hidden':'')+'>No hay empresas coincidentes.</p>';
+ '<div class="filters issuer-search">'+
+ '<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"></circle><path d="m16 16 5 5"></path></svg>'+
+ '<input id="issuer-query" type="search" aria-label="Buscar ticker o empresa" aria-controls="issuer-rows" placeholder="Buscar ticker o empresa" autocomplete="off" spellcheck="false" value="'+esc(state.issuerQuery)+'"></div></div>'+
+ '<div class="table-scroll table-compact thesis-public-table" tabindex="0" role="region" aria-label="Tabla de seguimiento de tesis"><table><thead><tr>'+headers+'</tr></thead><tbody id="issuer-rows">'+tableRows+'</tbody></table></div>'+
+ '<p id="issuer-empty" class="table-note" role="status" '+(tableRows?'hidden':'')+'>Sin coincidencias en esta lista. Prueba otro ticker o nombre.</p>';
 }
 
 function thesisView(){
@@ -4190,10 +4194,10 @@ $("app").addEventListener("input",e=>{
  if(e.target.id==="thesis-query"){state.query=e.target.value;const tbody=$("thesis-rows");if(tbody)tbody.innerHTML=thesisTableRows();}
  if(e.target.id==="issuer-query"){
   state.issuerQuery=e.target.value;
-  const tbody=$("issuer-rows");if(tbody)tbody.innerHTML=issuerTableRows();
-  const count=publicIssuerReadModel(state.universe,{query:state.issuerQuery,sort:state.issuerSort,ascending:state.issuerAsc}).length;
-  const text=$("issuer-visible-count");if(text)text.textContent=count+" de "+researchIssuerCount()+" empresas";
-  const empty=$("issuer-empty");if(empty)empty.hidden=count!==0;
+  const tbody=$("issuer-rows");
+  tbody.innerHTML=issuerTableRows();
+  $("issuer-empty").hidden=tbody.rows.length>0;
+  tbody.closest(".thesis-public-table").scrollTo(0,0);
  }
 });
 $("app").addEventListener("submit",e=>{

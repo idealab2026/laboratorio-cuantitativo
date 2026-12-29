@@ -1814,6 +1814,16 @@ body:has(#app.method-reader) main.shell{max-width:none;padding-inline:clamp(14px
 .thesis-section-tabs a.outline-btn{display:inline-flex;align-items:center;text-decoration:none}
 .thesis-section-tabs a[aria-current="page"]{background:var(--navy);color:#fff;border-color:var(--navy)}
 #app.method-reader>.thesis-section-tabs{grid-column:1/-1;margin-bottom:0}
+.thesis-list-tools{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 16px;margin:12px 0 10px}
+.thesis-list-tools .thesis-section-tabs{margin:0}
+.issuer-search{position:relative;margin:0;width:min(100%,290px);color:var(--muted)}
+.issuer-search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);pointer-events:none}
+.issuer-search input{width:100%;min-width:0;padding-left:36px}
+.issuer-search input:focus-visible{outline:2px solid #ae914b;outline-offset:2px}
+@media(max-width:900px){
+ .issuer-search{width:100%}
+ .issuer-search input{font-size:16px;min-height:42px}
+}
 
 
 /* Bidirectional methodology responsibilities, separate from issuer progress. */
