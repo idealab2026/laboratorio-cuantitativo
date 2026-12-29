@@ -1,7 +1,7 @@
 {
-  "age_seconds": 404,
+  "age_seconds": 21974,
   "captured_at_utc": "2026-12-28T22:34:56+00:00",
-  "checked_at_utc": "2026-12-28T22:41:40.696028+00:00",
+  "checked_at_utc": "2026-12-29T04:41:10.179168+00:00",
   "consumers": {
     "buy_the_dip_strategy": {
       "ledger_status": "observed",
@@ -83,12 +83,12 @@
     }
   },
   "coverage": {
-    "frozen_constituents_observed": 488,
-    "missing": 15,
-    "observed": 489,
+    "frozen_constituents_observed": 489,
+    "missing": 14,
+    "observed": 490,
     "requested": 504
   },
-  "effective_sha256": "211da245dafc8fcc564519be9a4f0693eab3d88ac75b48ebb61c3ff4c480861e",
+  "effective_sha256": "dac8234055533ab36f37876005327832e820474d39d8a0ac8f3fb643127b6c9e",
   "engine_health": "not_assessed",
   "excluded_provider_rows": [],
   "expected_session": "2026-12-28",
@@ -174,9 +174,7 @@
       }
     },
     "same_security_alias_pending": {},
-    "unclassified": [
-      "NKE"
-    ]
+    "unclassified": []
   },
   "missing_symbols": [
     "AES",
@@ -190,7 +188,6 @@
     "K",
     "KVUE",
     "MKTX",
-    "NKE",
     "TECH",
     "WBA",
     "WBD"
@@ -211,13 +208,14 @@
     "VMC": "yahoo_regular_range_daily_ocv_v1"
   },
   "revision_hashes": [
-    "211da245dafc8fcc564519be9a4f0693eab3d88ac75b48ebb61c3ff4c480861e"
+    "211da245dafc8fcc564519be9a4f0693eab3d88ac75b48ebb61c3ff4c480861e",
+    "dac8234055533ab36f37876005327832e820474d39d8a0ac8f3fb643127b6c9e"
   ],
-  "run_id": "52399815167",
+  "run_id": "52449935256",
   "schema": "midas.xnys_source_health.v1",
   "sha256": "77d627934c3b9049a0cac5f309936851c44bdfc843040d64699de663b915b6be",
   "status": "snapshot_verified",
-  "trigger_event": "workflow_dispatch",
+  "trigger_event": "schedule",
   "unavailable_symbols": [
     "AES",
     "AVB",
@@ -235,5 +233,5 @@
     "WBD"
   ],
   "view_policy": "midas.xnys_suspension_view.v1",
-  "view_sha256": "d46307f1047f21f617d13c37112c7b5535b0f289a75fd7df74d15f6b6254516e"
+  "view_sha256": "9326c887ee6fa88e2a57c98e5343c8c8a7fb85a6cd07ee07ba1367fd2e97ce24"
 }
