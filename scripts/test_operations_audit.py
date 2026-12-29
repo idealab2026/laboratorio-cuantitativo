@@ -4,6 +4,49 @@ from collections import Counter
 from build_operations_audit import MODELLED_EXIT_BASES, build, normalize_ledger, rule_reason, price_history, pending_signals, live_book, buy_the_dip_monitor, buy_dip_universe, classic_open_incidents, read
 
 class OperationsAuditTests(unittest.TestCase):
+    def test_timesfm_fees_follow_the_observed_lot_through_sale(self):
+        for daily in (True, False):
+            source = "timesfm_daily_state/ledger.json" if daily else "timesfm_state/ledger.json"
+            action = "type" if daily else "event"
+            buy = {"date":"2026-12-28", "ticker":"HIG", action:"buy",
+                   "entry_eur" if daily else "price_eur":100., "shares":2.,
+                   "execution":"forward_observed_paper"}
+            sell = {"date":"2026-12-29", "ticker":"HIG", action:"sell",
+                    "price_eur":105., "execution":"forward_observed_preclose"}
+            position = {"entry_date":buy["date"], "shares":2., "cost_eur":200.2,
+                        "entry_price_eur":100.}
+            book = {"events":[buy], "positions":{"HIG":position}}
+            self.assertAlmostEqual(normalize_ledger(book,source)[buy["date"]][0]["fee"], .2)
+            trade = {"ticker":"HIG", "entry_date":buy["date"], "exit_date":sell["date"],
+                     "shares" if daily else "shares_at_exit":2.,
+                     "entry_cost_eur" if daily else "buy_cost_eur":200.2,
+                     "sale_eur" if daily else "sell_proceeds_eur":209.79}
+            closed = {"events":[buy,sell], "positions":{}, "trades":[trade]}
+            actions = normalize_ledger(closed,source)
+            self.assertAlmostEqual(actions[buy["date"]][0]["fee"], .2)
+            self.assertAlmostEqual(actions[sell["date"]][0]["fee"], .21)
+            self.assertEqual(actions[sell["date"]][0]["quantity"], 2.)
+            closed["trades"].append(trade)
+            self.assertTrue(all(row["fee"] is None for rows in
+                normalize_ledger(closed,source).values() for row in rows))
+
+    def test_timesfm_fee_requires_actual_matching_cost_and_unique_event(self):
+        event = {"date":"2026-12-28", "ticker":"TFC", "event":"buy",
+                 "price_eur":100., "shares":2., "execution":"forward_observed_paper"}
+        pos = {"entry_date":event["date"], "entry_price_eur":100., "shares":2., "cost_eur":200.2}
+        def fees(events, p):
+            book = {"events":events,"positions":{"TFC":p}}
+            rows = normalize_ledger(book,"timesfm_state/ledger.json")[event["date"]]
+            return [row["fee"] for row in rows]
+        for field, wrong in [("entry_date","2026-12-24"), ("shares",3.), ("cost_eur",None),
+                             ("cost_eur",200.25), ("entry_price_eur",99.)]:
+            self.assertEqual(fees([event],{**pos,field:wrong}), [None])
+        self.assertEqual(fees([event,event],pos), [None,None])
+        self.assertEqual(fees([{**event,"quantity":3.}],pos), [None])
+        self.assertEqual(fees([{**event,"price":90.}],pos), [None])
+        self.assertEqual(fees([{**event,"execution":"simulated"}],pos), [None])
+        self.assertEqual(fees([{**event,"fee":.17}],pos), [.17])
+
     def test_classic_realized_return_reconciles_cost_and_net_sale_proceeds(self):
         ledger,_=read("classic_sp500_state/ledger.json")
         book=ledger["books"]["genetic_frozen"]
