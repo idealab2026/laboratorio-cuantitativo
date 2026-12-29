@@ -1,0 +1,174 @@
+{
+  "version": "6324 · 2026-12-29 · 9.4.7",
+  "scope": "Ratificada con reservas por el propietario el 29 de diciembre de 2026. Seguimiento sin margen de seguridad. El escenario extraordinario exige una ampliación de capital sin confirmar. PDF y hoja con acceso restringido.",
+  "web": "9c8d25246be48c4419f0185876971340d5efdc18d04a10e8541697a3b5622767",
+  "pdf": "d3b24328fc2472b84df5879089baff8eb137cdb38e42b8c1291d2e35145f0c18",
+  "files": {
+    "index.html": "9c8d25246be48c4419f0185876971340d5efdc18d04a10e8541697a3b5622767",
+    "entrega.json": "aaffa46f1ba396217b51d01e9e674a91225e837d8d038cd828d5f886c7a65524",
+    "calculos.json": "90367f37236e04b0fe039d56136cafd3de47934f1c8527cf801d2eee0ab9afbd",
+    "reproducir.py": "b43f393b0919beac2653ff59f931a1f78d4ed753423149d5ec582d7061731551"
+  },
+  "previous_record": "552cd32e2f5ac28f65406ea7d7c2444985183bdc7c74154b39367367765a1e8b",
+  "reviews": [
+    {
+      "gate": "G01",
+      "sha256": "4dd6760e224b8a1415474b3254f8705033b244b59d554deaea43b56220df6f16",
+      "status": "PASS_WITH_RESERVATIONS"
+    },
+    {
+      "gate": "G02",
+      "sha256": "5541751198ff5373d9ae46798bbb40ce3c856ba6cbd223e4955bebcc591cc79f",
+      "status": "PASS_WITH_RESERVATIONS"
+    },
+    {
+      "gate": "G03",
+      "sha256": "7e9cf496e85e0340677cc7d991d2fdbfa2a5a8ffbd4faba39f38c77c82de15c2",
+      "status": "PASS_WITH_RESERVATIONS"
+    },
+    {
+      "gate": "G04",
+      "sha256": "a0b6c45a957351279a68e76de9cd47d892d1404768304b299ac3f00cc5285949",
+      "status": "PASS_WITH_RESERVATIONS"
+    },
+    {
+      "gate": "G05",
+      "sha256": "d7963ff634411a862a6a31be765976b4a765d17dc6a6423fd8c2ff4e08ffcac6",
+      "status": "PASS_WITH_RESERVATIONS"
+    }
+  ],
+  "editorial": {
+    "contract": "G05.04/2026-12-16.2",
+    "ticker": "6324",
+    "sankey_template": "HIMS-SANKEY-2026-12-16.3",
+    "sankey_inputs": "91c8fce69c930d9c3d4dc34dada249b4ca8d77f9dbfd03d4ad0d0016f42449cc",
+    "web": "9c8d25246be48c4419f0185876971340d5efdc18d04a10e8541697a3b5622767",
+    "reader": {
+      "css": "4d9e816d9d3b7cf66b0576f6304f6c2362f6bb48a3b9c4b4b142a8a389797eba",
+      "mjs": "5acc306e6d914d63cb7e748ea2cfa1b2627f326be95a1c7c81c288add6b09191"
+    },
+    "positions": 389,
+    "chapters": 13,
+    "template": "bd606865115721e7e08f9dd7fe5ecaad85af427b836c31a94ab7588c8f1548e3",
+    "sector": "894f89593269b0f3ff3dd5499cf1d88681c69cc7c7977f205edee5afbd4eea9c",
+    "pdf": "d3b24328fc2472b84df5879089baff8eb137cdb38e42b8c1291d2e35145f0c18",
+    "pages": 118,
+    "anchors": {
+      "6.6": 48,
+      "9.1": 62,
+      "9.5": 85,
+      "9.10.1": 93,
+      "11.4": 108
+    },
+    "two_column_chapters": 13,
+    "page_marks": 4,
+    "verified_folios": 118,
+    "archive": {
+      "index": {
+        "contract": "G05.04/documentos/2026-12-21.1",
+        "references": 78,
+        "supplement": 0,
+        "documents": 78,
+        "groups": 4,
+        "digest": "83466127f7e2be90fae6500a801e6f6a9aec99700115dc3e60f3d2d75e9fc24e"
+      },
+      "print": {
+        "first_page": 117,
+        "last_page": 118,
+        "destinations": 78
+      }
+    },
+    "figure_pages": {
+      "chart:business_sankey": 6,
+      "chart:business_sankey_detail": 8,
+      "chart:revenue_mix": 10,
+      "chart:business_canvas": 11,
+      "chart:pestel": 14,
+      "chart:porter": 18,
+      "chart:competitive_position": 21,
+      "chart:moat_map": 25,
+      "chart:vrio": 26,
+      "chart:income_sankey": 28,
+      "chart:income_sankey_annual": 29,
+      "chart:income_sankey_nature": 31,
+      "chart:income_sankey_nonop": 32,
+      "chart:revenue_growth": 33,
+      "chart:margin_history": 34,
+      "chart:margin_bridge": 35,
+      "chart:profit_margins": 35,
+      "chart:cash_conversion": 37,
+      "chart:leverage": 39,
+      "chart:roic_reinvestment": 40,
+      "chart:dilution": 42,
+      "chart:per_share": 43,
+      "chart:guidance_actual": 50,
+      "chart:capital_allocation": 53,
+      "chart:swot": 55,
+      "chart:came": 56,
+      "chart:operating_kpis": 61,
+      "chart:direction_path": 66,
+      "chart:scenario_fundamentals": 70,
+      "chart:scenario_margin": 71,
+      "chart:scenario_fcff": 71,
+      "chart:sales_price_indexed": 75,
+      "chart:operating_scale": 75,
+      "chart:sales_multiple_overlay": 76,
+      "chart:operating_market": 76,
+      "chart:sales_cash_ltm": 77,
+      "chart:operating_conversion": 77,
+      "chart:cash_multiple_ltm": 78,
+      "chart:cash_price_divergence": 78,
+      "chart:historical_multiples": 80,
+      "chart:scenario_targets": 91,
+      "chart:scenario_total_return": 91,
+      "chart:scenario_paths": 92,
+      "chart:entry_price": 93,
+      "chart:reinvestment_sensitivity": 97,
+      "chart:valuation_sensitivity": 99,
+      "chart:relative_total_return": 100,
+      "chart:rolling_alpha_beta": 101
+    },
+    "pdf_inventory": "eef7c7dc9135f4e18766aed94345bc507bcb4fd01e9fb670396bb2433683ec8c",
+    "independent_review": "d7963ff634411a862a6a31be765976b4a765d17dc6a6423fd8c2ff4e08ffcac6",
+    "receipt": "fe42339833635695d91c1a1fd6bd4d36e5e1dc43f3240390c9f3944092f24310",
+    "record": "52394b9634794fee6d4e6db233ddd9bbfeff2758cf0ac5b2af1672f8d88d7f95"
+  },
+  "extraction": {
+    "web": "9c8d25246be48c4419f0185876971340d5efdc18d04a10e8541697a3b5622767",
+    "pdf": "d3b24328fc2472b84df5879089baff8eb137cdb38e42b8c1291d2e35145f0c18",
+    "pages": 118,
+    "pdf_inventory": "eef7c7dc9135f4e18766aed94345bc507bcb4fd01e9fb670396bb2433683ec8c",
+    "sha256": "fe42339833635695d91c1a1fd6bd4d36e5e1dc43f3240390c9f3944092f24310"
+  },
+  "archive_review": {
+    "status": "PASS",
+    "review": "d7963ff634411a862a6a31be765976b4a765d17dc6a6423fd8c2ff4e08ffcac6",
+    "index": "83466127f7e2be90fae6500a801e6f6a9aec99700115dc3e60f3d2d75e9fc24e",
+    "web": "9c8d25246be48c4419f0185876971340d5efdc18d04a10e8541697a3b5622767",
+    "pdf": "d3b24328fc2472b84df5879089baff8eb137cdb38e42b8c1291d2e35145f0c18",
+    "evidence": {
+      "hims": "e856cab25354512159a558e0a4e3c40364c76ee342898bd04a173414c7585294",
+      "desktop": "d63b232e19b27a232d13c2a535fac40baf32046897150511c87002d325e9ac96",
+      "mobile": "6e84505b61173fea58af01766c4fd485822e6396c91845446286890f18eecf52",
+      "search": "ceb3eacfe256abd74bb750f9b9bfee1db8a782c0766a68499fa17a74007b8ae7",
+      "index": "e5ed78adef8fdeea11997de26e7448442aac3597a2ac4b46b97998dbf74dc5d5",
+      "print": "df9d114a18dbeedb02738ec4510210b2d13e3eb16636230e0c49f24ab7557db6",
+      "permissions": "28451c3523bb365b5b9417e4aab32c78100b763069c2aa29707bd360ffe1ff36"
+    }
+  },
+  "sector_review": {
+    "status": "PASS",
+    "sector": "894f89593269b0f3ff3dd5499cf1d88681c69cc7c7977f205edee5afbd4eea9c",
+    "G02": "5541751198ff5373d9ae46798bbb40ce3c856ba6cbd223e4955bebcc591cc79f",
+    "G03": "7e9cf496e85e0340677cc7d991d2fdbfa2a5a8ffbd4faba39f38c77c82de15c2",
+    "G04": "a0b6c45a957351279a68e76de9cd47d892d1404768304b299ac3f00cc5285949",
+    "G05": "d7963ff634411a862a6a31be765976b4a765d17dc6a6423fd8c2ff4e08ffcac6",
+    "challenge": "Se contrasta el PER sin prima propia con la valoración por flujos al mismo horizonte y se prueba la eliminación sucesiva de cada comparable. Se varían por separado el volumen, los márgenes, la inversión y el capital disponible.",
+    "evidence": "Nabtesco, FANUC y Yaskawa en tres cortes de diciembre y al cierre del estudio. Los cuatro escenarios cubren 84 cierres trimestrales. El caso central da 3.277,49 JPY por PER frente a 1.490,84 JPY por flujos al 31 de diciembre de 2031.",
+    "limits": "La mezcla de productos de los tres grupos difiere. La capacidad de producción, la caja disponible en cada entidad y los compromisos de financiación no están acreditados por completo. El escenario extraordinario se suspende si falta la ampliación."
+  },
+  "growth_sha256": "435909b281849a8124039ba85701beef4865e6ceb6c2f508b37faf2909f036e0",
+  "private_review": "e57c028e21d7a1c128558944359ae91bbbb1cd3f93383d3fa4828bcb49707fe7",
+  "owner_ratification": "a42a055a2ca8330ee22de5afc9e593740a62a433961a69dc7ab048009c725ac4",
+  "privacy_review": "28451c3523bb365b5b9417e4aab32c78100b763069c2aa29707bd360ffe1ff36"
+}
