@@ -1,0 +1,181 @@
+{
+  "version": "SYM · 2026-12-29 · 9.4.7",
+  "scope": "Actualización de Symbotic con las cuentas de FY2026 y el cierre del 28/12/2026. Seguimiento con reservas de liquidez y renovación de cartera. Los tres precios son transferencias condicionadas. La prueba extraordinaria carece de objetivo y rentabilidad oficiales. PDF y hoja de acceso privado.",
+  "web": "1f237ffa0a2eeb20da7c7460d594c4882fcded93e60eecd7929ffb599e1dcb8e",
+  "pdf": "d3f3118390deed678687f36dbb13ea6aafbd3c98e5e5fd5b28f4721c9f87d960",
+  "files": {
+    "index.html": "1f237ffa0a2eeb20da7c7460d594c4882fcded93e60eecd7929ffb599e1dcb8e",
+    "calculos.json": "0bd5043a6d1699a696a4d292f4be1c11ecc4a608fd5332fb03cc14de6755bb97",
+    "entrega.json": "1c80ea5965d35f032c5a4b98faf4f7ff8dd0c32e9cd768de8c20da2aadbd98f8",
+    "reproducir.py": "86eb80919fc60cf59642a81657afca79edad192c82661063472d9cc536c21043"
+  },
+  "reviews": [
+    {
+      "gate": "G01",
+      "sha256": "348985325106a50f8bfdb9679bbec3519030816ec03b077ae326066cc11322fd",
+      "status": "PASS_WITH_RESERVATIONS"
+    },
+    {
+      "gate": "G02",
+      "sha256": "2d92101dae0f86f2d9f255d0a7eab915eedbcb37f957dedfbc8b0fd27b8d3fe7",
+      "status": "PASS_WITH_RESERVATIONS"
+    },
+    {
+      "gate": "G03",
+      "sha256": "623ca4a43bca7e3ec51f992a504142d93a351c4cb23e0af88517b903bc989268",
+      "status": "PASS_WITH_RESERVATIONS"
+    },
+    {
+      "gate": "G04",
+      "sha256": "4d334b7ba3580c1ffba0e89214ec9c40362fb20ec3bcddd8c1560fd32a4b20d4",
+      "status": "PASS_WITH_RESERVATIONS"
+    },
+    {
+      "gate": "G05",
+      "sha256": "652714deea5df59a58e5002f0ca3c36a88861739610bcb224f71e116b201cbd8",
+      "status": "PASS_WITH_RESERVATIONS"
+    }
+  ],
+  "extended_reviews": {
+    "G03": "d2b8d24c72781b7eee7cfa5781d182b886a351d7d9c16935f11f46e138cbcb92",
+    "G04": "14ebf1b71a0355f3df70880608bdad059e7c0801abcd9b84b8b733b9d77f3dd7",
+    "G03_portal": "9c8269351de5b8d8084a8ca5c968ecfa73756af7f6a99355380989006f53009c",
+    "G05_extraction": "87bbd64201a87841a29a0ebfa8d4cfa2eb6f39063f99e5618b36f0a8fd45465b"
+  },
+  "editorial": {
+    "contract": "G05.04/2026-12-16.2",
+    "ticker": "SYM",
+    "sankey_template": "HIMS-SANKEY-2026-12-16.3",
+    "sankey_inputs": "b061fe728fecb9a80edaf73fd7df4def0a62d83a5fdc931461396c7ac8692459",
+    "web": "1f237ffa0a2eeb20da7c7460d594c4882fcded93e60eecd7929ffb599e1dcb8e",
+    "reader": {
+      "css": "4d9e816d9d3b7cf66b0576f6304f6c2362f6bb48a3b9c4b4b142a8a389797eba",
+      "mjs": "5acc306e6d914d63cb7e748ea2cfa1b2627f326be95a1c7c81c288add6b09191"
+    },
+    "positions": 389,
+    "chapters": 13,
+    "template": "bd606865115721e7e08f9dd7fe5ecaad85af427b836c31a94ab7588c8f1548e3",
+    "sector": "d9e5f6be95dfee0ad6ba1ca8a04bdfae8ec56229f8b61d2de6cd7a345290926f",
+    "pdf": "d3f3118390deed678687f36dbb13ea6aafbd3c98e5e5fd5b28f4721c9f87d960",
+    "pages": 111,
+    "anchors": {
+      "6.6": 43,
+      "9.1": 56,
+      "9.5": 80,
+      "9.10.1": 87,
+      "11.4": 101
+    },
+    "two_column_chapters": 13,
+    "page_marks": 4,
+    "verified_folios": 111,
+    "archive": {
+      "index": {
+        "contract": "G05.04/documentos/2026-12-21.1",
+        "references": 91,
+        "supplement": 0,
+        "documents": 72,
+        "groups": 5,
+        "digest": "08b351c61cd186209027e003c9f9124961dbd5bcb0605a66fc720e10a61539ba"
+      },
+      "print": {
+        "first_page": 109,
+        "last_page": 111,
+        "destinations": 72
+      }
+    },
+    "figure_pages": {
+      "chart:business_sankey": 5,
+      "chart:business_sankey_detail": 6,
+      "chart:revenue_mix": 8,
+      "chart:business_canvas": 9,
+      "chart:pestel": 13,
+      "chart:porter": 16,
+      "chart:competitive_position": 18,
+      "chart:moat_map": 21,
+      "chart:vrio": 22,
+      "chart:income_sankey": 24,
+      "chart:income_sankey_annual": 26,
+      "chart:income_sankey_nature": 27,
+      "chart:income_sankey_nonop": 28,
+      "chart:revenue_growth": 29,
+      "chart:margin_history": 30,
+      "chart:margin_bridge": 31,
+      "chart:profit_margins": 32,
+      "chart:cash_conversion": 33,
+      "chart:leverage": 35,
+      "chart:roic_reinvestment": 36,
+      "chart:dilution": 37,
+      "chart:per_share": 38,
+      "chart:guidance_actual": 45,
+      "chart:capital_allocation": 48,
+      "chart:swot": 50,
+      "chart:came": 50,
+      "chart:operating_kpis": 55,
+      "chart:direction_path": 59,
+      "chart:scenario_fundamentals": 63,
+      "chart:scenario_margin": 63,
+      "chart:scenario_fcff": 64,
+      "chart:sales_price_indexed": 67,
+      "chart:operating_scale": 68,
+      "chart:sales_multiple_overlay": 69,
+      "chart:operating_market": 69,
+      "chart:sales_cash_ltm": 70,
+      "chart:operating_conversion": 71,
+      "chart:cash_multiple_ltm": 71,
+      "chart:cash_price_divergence": 72,
+      "chart:historical_multiples": 74,
+      "chart:scenario_targets": 85,
+      "chart:scenario_total_return": 85,
+      "chart:scenario_paths": 86,
+      "chart:entry_price": 87,
+      "chart:reinvestment_sensitivity": 91,
+      "chart:valuation_sensitivity": 92,
+      "chart:relative_total_return": 94,
+      "chart:rolling_alpha_beta": 94
+    },
+    "pdf_inventory": "fa2e8507b1f372fc81e4b9a65d825e3774b1e17e847e0e3fdbc943e8e14305e5",
+    "independent_review": "652714deea5df59a58e5002f0ca3c36a88861739610bcb224f71e116b201cbd8",
+    "receipt": "42b6cc4174c454ee15ed7432ceb0622b69c26ae10bdd00e87d10862b4e696db9",
+    "record": "5c529700894704e4ac9a3fc87394d12e1d74547add68e1bf92d3862fddea4e68"
+  },
+  "extraction": {
+    "web": "1f237ffa0a2eeb20da7c7460d594c4882fcded93e60eecd7929ffb599e1dcb8e",
+    "pdf": "d3f3118390deed678687f36dbb13ea6aafbd3c98e5e5fd5b28f4721c9f87d960",
+    "pages": 111,
+    "pdf_inventory": "fa2e8507b1f372fc81e4b9a65d825e3774b1e17e847e0e3fdbc943e8e14305e5",
+    "sha256": "42b6cc4174c454ee15ed7432ceb0622b69c26ae10bdd00e87d10862b4e696db9"
+  },
+  "archive_review": {
+    "status": "PASS",
+    "review": "652714deea5df59a58e5002f0ca3c36a88861739610bcb224f71e116b201cbd8",
+    "index": "08b351c61cd186209027e003c9f9124961dbd5bcb0605a66fc720e10a61539ba",
+    "web": "1f237ffa0a2eeb20da7c7460d594c4882fcded93e60eecd7929ffb599e1dcb8e",
+    "pdf": "d3f3118390deed678687f36dbb13ea6aafbd3c98e5e5fd5b28f4721c9f87d960",
+    "evidence": {
+      "hims": "f7a1870201ec73878e8161d5850ed773804a931ca95b67c2288eb1cb6998d2fe",
+      "desktop": "325738431df19e548f32e3873debd5e8c26a5c7f89a7dd41e8198c73d01e19e6",
+      "mobile": "a1b72d664d480bcdd7ff56d8dc94517deeb1b7b158ae80ebd6f645362bef41e2",
+      "search": "21f5630ae47671cc0d6ad3e506f0e60c725d35ffd4aad6cb66cb004f3a7ce39a",
+      "index": "834a196b89cf74639ad0708b49451072302a078ab4355528236550a6e1a26980",
+      "print": "d877c66a23749a652fde42201eb0faa4f04f2cc962323ed2ebafedb6a7482631",
+      "permissions": "24873146d339f99f4cadd530317f3f49a89e7d77ab2b7461f98af86ac5e35938"
+    }
+  },
+  "sector_review": {
+    "status": "PASS",
+    "sector": "d9e5f6be95dfee0ad6ba1ca8a04bdfae8ec56229f8b61d2de6cd7a345290926f",
+    "G02": "2d92101dae0f86f2d9f255d0a7eab915eedbcb37f957dedfbc8b0fd27b8d3fe7",
+    "G03": "623ca4a43bca7e3ec51f992a504142d93a351c4cb23e0af88517b903bc989268",
+    "G04": "4d334b7ba3580c1ffba0e89214ec9c40362fb20ec3bcddd8c1560fd32a4b20d4",
+    "G05": "652714deea5df59a58e5002f0ca3c36a88861739610bcb224f71e116b201cbd8",
+    "challenge": "¿Se pueden convertir los proyectos en cobros suficientes para financiar Exol y renovar pedidos fuera de Walmart sin sacrificar el valor por acción?",
+    "evidence": "Se compararon Daifuku y Kardex y se separaron concentración y ventas vinculadas. Se comprobaron los tres escenarios, un ensayo de expansión sin objetivo oficial, 126 tensiones de caja y doce referencias del múltiplo de salida.",
+    "limits": "La caja disponible a diciembre y las fechas efectivas de hitos y llamadas de capital no están acreditadas. Sin reposición de cartera o con déficit de financiación se suspende la valoración. El DCF central carece de flujo terminal positivo del núcleo."
+  },
+  "growth_sha256": "78b7350e41fff956d8cd67c70660b343e1c4eee1ec463f8f64ad87c0ee271a74",
+  "previous": {
+    "publication": "2026-12-05",
+    "change": "Se sustituye el DCF excepcional por una transferencia condicional del núcleo. El DCF queda como contraste. Se integran la financiación semanal, Exol y el ejercicio de derechos en las sensibilidades.",
+    "next": "Contrastar el próximo 10-Q, aportaciones a Exol, cobro de desarrollo, pedidos de sustitución y fechas de aceptación."
+  }
+}
