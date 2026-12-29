@@ -3827,6 +3827,19 @@ function render(){
  const pages={competition,algorithm:algorithmFiche,synthetic:syntheticCompetition,algorithms,theses,thesis:thesisView,monitoring:tradingRoom,ported,full,method:methodology,glossary,trading:tradingRoom};
  document.querySelectorAll(".product-tabs [data-view]").forEach(b=>{const active=b.dataset.view===state.view||(["algorithm","trading","monitoring"].includes(state.view)&&b.dataset.view==="competition")||(["thesis","method"].includes(state.view)&&b.dataset.view==="theses");b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));});
  if(home||!state.data){closeRegisterPopup();return;}
+ // A cached reader can meet a newer thesis catalogue during a Pages rollout.
+ // Only the two views that consume that catalogue wait for its validation.
+ if(needsThesisCatalog()&&thesisCatalogStatus!=="verified"){
+  closeRegisterPopup();
+  if(thesisCatalogStatus==="idle")void loadThesisCatalog();
+  if(thesisCatalogStatus==="unavailable"){
+   const retry=new URL(location.href);
+   retry.searchParams.set("reload",String(Date.now()));
+   $("app").innerHTML='<p role="alert">No se han podido verificar las tesis. Puedes seguir consultando la competición.</p>'+
+    '<a class="outline-btn" href="'+esc(retry.href)+'">Volver a cargar las tesis</a>';
+  }else $("app").innerHTML='<p role="status">Comprobando las tesis…</p>';
+  return;
+ }
  // Preserve focus on the refresh button or evidence link across full renders.
  const oldLive=liveSessionActive()?$("monitoring-live-status"):null;
  const focusedLive=oldLive?.contains(document.activeElement)?document.activeElement:null;
@@ -4253,23 +4266,47 @@ function readViewFromURL(){
  }
 }
 window.addEventListener("popstate",()=>{readViewFromURL();state.detailOpen=false;render();});
+let thesisCatalogStatus="idle";
+const needsThesisCatalog=()=>state.view==="theses"||state.view==="thesis";
+async function loadThesisCatalog(){
+ thesisCatalogStatus="pending";
+ try{
+  const [p,full,financial,provisional]=await Promise.all([fetch("./data/public-theses.json",{cache:"no-store"}),fetch("./data/thesis-reports.json",{cache:"no-store"}),fetch("./data/financial-sankeys.json",{cache:"no-store"}),fetch("./data/provisional-thesis-reports.json",{cache:"no-store"})]);
+  if(!p.ok||!full.ok||!financial.ok||!provisional.ok)throw Error("Public datasets or official financial Sankey catalog missing");
+  const publication=await p.json();
+  const stats=verifyPublicTheses(publication);
+  const tickers=new Set(publication.records.map(x=>x.ticker));
+  const himsEdition=publication.records.find(row=>row.ticker==="HIMS")?.reviewedHimsEdition;
+  const fullReports=verifyFullReports(await full.json(),tickers,himsEdition);
+  for(const [ticker,report] of verifyProvisionalReports(await provisional.json(),publication.records,fullReports))fullReports.set(ticker,report);
+  const publicTheses=new Map(publication.records.map(x=>[x.ticker,x.ticker==="HIMS"?reviseRecord94(x):x]));
+  const officialThesisDocuments=verifyOfficialThesisDocuments(publication.official_documents,tickers,publication.official_document_types);
+  // Publish the catalogue atomically, after all four files pass their checks.
+  state.financialSankeys=verifyFinancialSankeys(await financial.json(),tickers);
+  Object.assign(state,{fullReports,publicTheses,officialThesisDocuments,
+   studyList:publication.study_list||[],publicThesesMetadata:{...stats,published_as_of:publication.published_as_of}});
+  thesisCatalogStatus="verified";
+ }catch{
+  thesisCatalogStatus="unavailable";
+ }
+ if(needsThesisCatalog())render();
+ if(thesisCatalogStatus==="verified")void loadPublicCloses();
+}
 async function init(){
  try{
-  const [r,p,full,financial,provisional]=await Promise.all([fetch("./data/demo.json",{cache:"no-store"}),fetch("./data/public-theses.json",{cache:"no-store"}),fetch("./data/thesis-reports.json",{cache:"no-store"}),fetch("./data/financial-sankeys.json",{cache:"no-store"}),fetch("./data/provisional-thesis-reports.json",{cache:"no-store"})]);
-  if(!r.ok||!p.ok||!full.ok||!financial.ok||!provisional.ok)throw Error("Public datasets or official financial Sankey catalog missing");
-  const data=await r.json(),universe=data.issuerCatalog,publication=await p.json();
+  const r=await fetch("./data/demo.json",{cache:"no-store"});
+  if(!r.ok)throw Error("Missing issuer catalogue");
+  const data=await r.json(),universe=data.issuerCatalog;
   verify(data);verifyIssuerCatalog(universe);
-  const stats=verifyPublicTheses(publication);
-  state.studyList=publication.study_list||[];
-  const himsEdition=publication.records.find(row=>row.ticker==="HIMS")?.reviewedHimsEdition;
-  state.fullReports=verifyFullReports(await full.json(),new Set(publication.records.map(x=>x.ticker)),himsEdition);
-  for(const [ticker,report] of verifyProvisionalReports(await provisional.json(),publication.records,state.fullReports))state.fullReports.set(ticker,report);
-  state.financialSankeys=verifyFinancialSankeys(await financial.json(),new Set(publication.records.map(x=>x.ticker)));
-  state.publicTheses=new Map(publication.records.map(x=>[x.ticker,x.ticker==="HIMS"?reviseRecord94(x):x]));
-  state.officialThesisDocuments=verifyOfficialThesisDocuments(publication.official_documents,new Set(state.publicTheses.keys()),publication.official_document_types);
-  state.publicThesesMetadata={...stats,published_as_of:publication.published_as_of};
-  state.data=data;state.universe=universe;render();void loadPublicCloses();void loadOfficialFx();void loadForecastLedger();void loadSecFilings();void loadOfficialYield();void loadOriginalPaper();void loadGSQuantPaper();void loadHistoricalPaper();void loadFullRoster();void loadStrategyCandidates();void loadDebatePaper();void loadInstitutionalPaperFeed();void loadOperationsAudit();void loadExecutionHistory().then(()=>{if(tradingRoomActive())paintTradingRoom();});
- }catch(e){$("app").textContent="No se ha podido cargar el catálogo de emisores o el laboratorio sintético; no se muestran datos no verificados.";}
+  state.data=data;state.universe=universe;
+ }catch{
+  $("app").textContent="No se ha podido verificar el catálogo de emisores o el laboratorio sintético.";
+  return;
+ }
+ render();
+ void loadOfficialFx();void loadForecastLedger();void loadSecFilings();void loadOfficialYield();
+ void loadOriginalPaper();void loadGSQuantPaper();void loadHistoricalPaper();void loadFullRoster();void loadStrategyCandidates();
+ void loadDebatePaper();void loadInstitutionalPaperFeed();void loadOperationsAudit();void loadExecutionHistory().then(()=>{if(tradingRoomActive())paintTradingRoom();});
 }
 async function loadDebatePaper(){
  try{
@@ -4284,7 +4321,7 @@ async function loadDebatePaper(){
    An authorised EOD publisher must update the canonical JSON independently. */
 let publicCloseLoadInProgress=false;
 async function loadPublicCloses(){
- if(!state.universe||publicCloseLoadInProgress||document.visibilityState==="hidden")return;
+ if(thesisCatalogStatus!=="verified"||!state.universe||publicCloseLoadInProgress||document.visibilityState==="hidden")return;
  publicCloseLoadInProgress=true;
  const previous=JSON.stringify([...state.publicCloses]);
  const previousStatus=state.closeFeedStatus;

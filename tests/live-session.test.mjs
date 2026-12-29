@@ -267,6 +267,23 @@ test("Today's panel excludes legacy signals and preserves refresh or evidence-li
  assert.doesNotMatch(site,/liveSessionFrequency/);
 });
 
+test("Competition startup cannot wait for the four independently published thesis files",async()=>{
+ const {readFileSync}=await import("node:fs");
+ const site=readFileSync(new URL("../src/site.mjs",import.meta.url),"utf8");
+ const startup=site.slice(site.indexOf("async function init(){"),site.indexOf("async function loadDebatePaper()"));
+ const catalog=site.slice(site.indexOf("async function loadThesisCatalog(){"),site.indexOf("async function init(){"));
+ assert.match(startup,/verify\(data\).*verifyIssuerCatalog\(universe\)/);
+ assert.match(startup,/loadOperationsAudit\(\).*loadExecutionHistory\(\)/);
+ assert.doesNotMatch(startup,/loadThesisCatalog|verifyPublicTheses/);
+ for(const name of ["public-theses","thesis-reports","provisional-thesis-reports","financial-sankeys"]){
+  assert.ok(catalog.includes('fetch("./data/'+name+'.json"'));
+  assert.ok(!startup.includes(name+'.json'));
+ }
+ assert.match(site,/needsThesisCatalog=\(\)=>state.view==="theses"\|\|state.view==="thesis"/);
+ assert.match(catalog,/verifyOfficialThesisDocuments[\s\S]+verifyFinancialSankeys[\s\S]+thesisCatalogStatus="verified"/);
+ assert.match(catalog,/thesisCatalogStatus="unavailable"[\s\S]+if\(needsThesisCatalog\(\)\)render\(\)/);
+});
+
 test("The single table includes all active portfolio cadences without hiding any",async()=>{
  const {readFileSync}=await import("node:fs");
  const {strategyCompetitionPhase}=await import("../src/competition-roster.mjs");
