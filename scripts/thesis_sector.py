@@ -95,6 +95,10 @@ PRIOR_CONTINUITY = {
     "ASTS": [
         "research/asts/2026-12-29/validacion.json",
         "fe46fa081760b4909f86e31dac200fe265236dc0f01bd88d198ff5eac274b9ef"
+    ],
+    "6268": [
+        "research/6268/2026-12-29/validacion.json",
+        "9cec20c5eeb70925a7d0f032bbc70ea90c051cf6cb937293c35cb00bdbdc6bb3"
     ]
 }
 
