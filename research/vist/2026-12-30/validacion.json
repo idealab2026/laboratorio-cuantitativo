@@ -1,0 +1,220 @@
+{
+  "version": "VIST · 2026-12-30 · 9.4.7",
+  "scope": "Vista Energy. Seguimiento condicionado con previsión suspendida. Informe y cálculos públicos. El PDF y Google Sheets quedan reservados a IDEA LAB.",
+  "web": "100702ac401337552c90b7dc5ccc394234c014c590c16f72bc9ed3c5781241f2",
+  "pdf": "28c6900671b4a4f3fe7840a37f4d5713941e1029083f4728191eea364a5fc2f6",
+  "files": {
+    "index.html": "100702ac401337552c90b7dc5ccc394234c014c590c16f72bc9ed3c5781241f2",
+    "calculos.json": "d7620388007b2ceaedc51a6c79de8fca4b36939392c8315468a7ac8d35440c03",
+    "entrega.json": "a325ee0b5c49a35f6b6f5d67395a16bd484470d6a2c49f5690f45fac29e8b8e3"
+  },
+  "prior_valuation_review": "47e88ab996bad8cb87cb1ff4029b4767cc278e9445634dfe6935dcc558a9e910",
+  "reviews": [
+    {
+      "gate": "G01",
+      "sha256": "7fb409708739688de6773f86d7fbac6b9c3454307806662d30ab7cce8b90e657",
+      "status": "PASS_WITH_RESERVATIONS"
+    },
+    {
+      "gate": "G02",
+      "sha256": "10ad763e141636862d00c58f559905490d779689fa7e8ce399daaf7d66fa394c",
+      "status": "PASS_WITH_RESERVATIONS"
+    },
+    {
+      "gate": "G03",
+      "sha256": "a03c5d3ee5162a4b27d7441fc46c5614e0511e9210b31b898631637e81f04231",
+      "status": "PASS_WITH_RESERVATIONS"
+    },
+    {
+      "gate": "G04",
+      "sha256": "2bca2d9ad79d7ba4fad7dd969a2294851ba152738ec2302fafc1e7821413386e",
+      "status": "PASS_WITH_RESERVATIONS"
+    },
+    {
+      "gate": "G05",
+      "sha256": "e464ea28e8b28424d588e4ab29a05de05de3a07b94bd423b435ae0c864ed9b2e",
+      "status": "PASS_WITH_RESERVATIONS"
+    }
+  ],
+  "editorial": {
+    "contract": "G05.04/2026-12-16.2",
+    "ticker": "VIST",
+    "sankey_template": "HIMS-SANKEY-2026-12-16.3",
+    "sankey_inputs": "914cf8179d9b89e454f9bc0e622dcf6f518786d6ced449d6affb6cac4ec7c709",
+    "web": "100702ac401337552c90b7dc5ccc394234c014c590c16f72bc9ed3c5781241f2",
+    "reader": {
+      "css": "4d9e816d9d3b7cf66b0576f6304f6c2362f6bb48a3b9c4b4b142a8a389797eba",
+      "mjs": "5acc306e6d914d63cb7e748ea2cfa1b2627f326be95a1c7c81c288add6b09191"
+    },
+    "positions": 389,
+    "chapters": 13,
+    "template": "bd606865115721e7e08f9dd7fe5ecaad85af427b836c31a94ab7588c8f1548e3",
+    "sector": "1c040a53d9719d22f0353071f2aa8e93d04933308ba78d3dcf8327eebffbf4dd",
+    "pdf": "28c6900671b4a4f3fe7840a37f4d5713941e1029083f4728191eea364a5fc2f6",
+    "pages": 118,
+    "anchors": {
+      "6.6": 44,
+      "9.1": 56,
+      "9.5": 82,
+      "9.10.1": 92,
+      "11.4": 106
+    },
+    "two_column_chapters": 13,
+    "page_marks": 4,
+    "verified_folios": 118,
+    "archive": {
+      "index": {
+        "contract": "G05.04/documentos/2026-12-21.1",
+        "references": 117,
+        "supplement": 0,
+        "documents": 117,
+        "groups": 7,
+        "digest": "34281e4a15d4f7f05924aa3ec8479ae6de1e9a69d5df5adf7d0cc234a55b8ebb"
+      },
+      "print": {
+        "first_page": 116,
+        "last_page": 118,
+        "destinations": 117
+      }
+    },
+    "figure_pages": {
+      "chart:business_sankey": 5,
+      "chart:business_sankey_detail": 7,
+      "chart:revenue_mix": 9,
+      "chart:business_canvas": 10,
+      "chart:pestel": 13,
+      "chart:porter": 16,
+      "chart:competitive_position": 18,
+      "chart:moat_map": 21,
+      "chart:vrio": 22,
+      "chart:income_sankey": 24,
+      "chart:income_sankey_annual": 26,
+      "chart:income_sankey_nature": 27,
+      "chart:income_sankey_nonop": 28,
+      "chart:revenue_growth": 29,
+      "chart:margin_history": 30,
+      "chart:margin_bridge": 31,
+      "chart:profit_margins": 32,
+      "chart:cash_conversion": 33,
+      "chart:leverage": 35,
+      "chart:roic_reinvestment": 36,
+      "chart:dilution": 38,
+      "chart:per_share": 38,
+      "chart:guidance_actual": 45,
+      "chart:capital_allocation": 48,
+      "chart:swot": 50,
+      "chart:came": 51,
+      "chart:operating_kpis": 55,
+      "chart:direction_path": 61,
+      "chart:scenario_fundamentals": 65,
+      "chart:scenario_margin": 66,
+      "chart:scenario_fcff": 66,
+      "chart:sales_price_indexed": 69,
+      "chart:operating_scale": 70,
+      "chart:sales_multiple_overlay": 70,
+      "chart:operating_market": 71,
+      "chart:sales_cash_ltm": 71,
+      "chart:operating_conversion": 72,
+      "chart:cash_multiple_ltm": 72,
+      "chart:cash_price_divergence": 73,
+      "chart:historical_multiples": 75,
+      "chart:scenario_targets": 90,
+      "chart:scenario_total_return": 90,
+      "chart:scenario_paths": 91,
+      "chart:entry_price": 92,
+      "chart:reinvestment_sensitivity": 95,
+      "chart:valuation_sensitivity": 97,
+      "chart:relative_total_return": 98,
+      "chart:rolling_alpha_beta": 99
+    },
+    "pdf_inventory": "0069f57ceca56738b687b5aa921f83c93498f23900868922fdfcf50632cf8d03",
+    "record": "80f7aeefc1b019dfe1793625b2f075b55b8d2f37ab231086ffb768d1727c1576",
+    "independent_review": "e464ea28e8b28424d588e4ab29a05de05de3a07b94bd423b435ae0c864ed9b2e",
+    "receipt": "9da334fa24cd575c833fa1308b0e29ae4f18c9ee08687b7f315e73e74eb95899"
+  },
+  "extraction": {
+    "web": "100702ac401337552c90b7dc5ccc394234c014c590c16f72bc9ed3c5781241f2",
+    "pdf": "28c6900671b4a4f3fe7840a37f4d5713941e1029083f4728191eea364a5fc2f6",
+    "pages": 118,
+    "pdf_inventory": "0069f57ceca56738b687b5aa921f83c93498f23900868922fdfcf50632cf8d03",
+    "sha256": "9da334fa24cd575c833fa1308b0e29ae4f18c9ee08687b7f315e73e74eb95899"
+  },
+  "archive_review": {
+    "status": "PASS",
+    "review": "e464ea28e8b28424d588e4ab29a05de05de3a07b94bd423b435ae0c864ed9b2e",
+    "index": "34281e4a15d4f7f05924aa3ec8479ae6de1e9a69d5df5adf7d0cc234a55b8ebb",
+    "web": "100702ac401337552c90b7dc5ccc394234c014c590c16f72bc9ed3c5781241f2",
+    "pdf": "28c6900671b4a4f3fe7840a37f4d5713941e1029083f4728191eea364a5fc2f6",
+    "evidence": {
+      "hims": "6c827731479ca8e7a0c3c167dc643e7595fbb7171d6b50ddd8a926cb4cfd549a",
+      "desktop": "a29e1d064f839f9d1228a6c081668f329c794afcf6cc1992285d33868c1ada2b",
+      "mobile": "be66203136e4c3d346d950aea4cf5df66694f72274f380c523517c2210763158",
+      "search": "67764fab72bd5e45bd263add0e9116f4b589fa3e6a650dfd5e148fb0152efb0d",
+      "index": "e3611b3d3bb185c7e3ccc19c42a79f5bf402ae9421e7288c209b52a194228e57",
+      "print": "b0444305bd07ffcd7ac388aecf05139b2f6f3830a72583aecbc5234accddbea2",
+      "permissions": "651afd919d4999c2fc4e274a66a9855b4630eb5d179464d52b626c04c9163d55"
+    }
+  },
+  "sector_review": {
+    "status": "PASS",
+    "sector": "1c040a53d9719d22f0353071f2aa8e93d04933308ba78d3dcf8327eebffbf4dd",
+    "G02": "10ad763e141636862d00c58f559905490d779689fa7e8ce399daaf7d66fa394c",
+    "G03": "a03c5d3ee5162a4b27d7441fc46c5614e0511e9210b31b898631637e81f04231",
+    "G04": "2bca2d9ad79d7ba4fad7dd969a2294851ba152738ec2302fafc1e7821413386e",
+    "G05": "e464ea28e8b28424d588e4ab29a05de05de3a07b94bd423b435ae0c864ed9b2e",
+    "challenge": "El descuento frente a los comparables requiere menos duración en la meseta. La valoración por flujos queda por debajo de la cotización condicionada.",
+    "evidence": "Se comparan ventas de crudo y gas, historia de Vista, tres operadores, calendario trimestral y exigencias de capital.",
+    "limits": "Pendientes las reservas certificadas y la capacidad física de evacuación. El calendario trimestral puede ocultar un descubierto diario.",
+    "continuity": {
+      "version": "G02.02/2026-12-29.1",
+      "status": "PASS",
+      "decision": "c3000e40999b1483f7ac17d3281981c972b0c8cf1d3bf859813a19acb9ae9b63",
+      "tests": "3628e4e3ec66838d424c7651d9c1d7d52eed3286cca2a3f1be14f50a5bba5ab2",
+      "G02": "10ad763e141636862d00c58f559905490d779689fa7e8ce399daaf7d66fa394c",
+      "G03": "a03c5d3ee5162a4b27d7441fc46c5614e0511e9210b31b898631637e81f04231",
+      "G04": "2bca2d9ad79d7ba4fad7dd969a2294851ba152738ec2302fafc1e7821413386e",
+      "G05": "e464ea28e8b28424d588e4ab29a05de05de3a07b94bd423b435ae0c864ed9b2e",
+      "counter": "La retirada del residual y el agotamiento de las reservas recortan sustancialmente el valor por flujos.",
+      "symmetry": "Se acorta y alarga la transición y se recalcula el coste a ambos lados de la hipótesis central.",
+      "transmission": "La reinversión, el margen y el capital circulante se transmiten al flujo y a los derechos finales.",
+      "sheet": "La hoja recalculada reproduce las cuatro salidas, el contraste comercial y la pérdida de elegibilidad.",
+      "limits": "La reposición de reservas y el plazo efectivo de los ductos siguen sin confirmación."
+    },
+    "maturity": {
+      "version": "G02.02/2026-12-30.1",
+      "status": "PASS",
+      "decision": "c3000e40999b1483f7ac17d3281981c972b0c8cf1d3bf859813a19acb9ae9b63",
+      "tests": "df77c7b95324111cfbb6f9ecac132566b85df44a769e09d0f208a26f204503ac",
+      "G02": "10ad763e141636862d00c58f559905490d779689fa7e8ce399daaf7d66fa394c",
+      "G03": "a03c5d3ee5162a4b27d7441fc46c5614e0511e9210b31b898631637e81f04231",
+      "G04": "2bca2d9ad79d7ba4fad7dd969a2294851ba152738ec2302fafc1e7821413386e",
+      "G05": "e464ea28e8b28424d588e4ab29a05de05de3a07b94bd423b435ae0c864ed9b2e",
+      "capital": "Inversión bruta, amortización y circulante concilian el EBIT con el flujo disponible al capital.",
+      "maturity": "La producción se estabiliza antes del descenso. El gasto de reposición supera la depreciación por barril.",
+      "external": "La cobertura de petróleo y gas se delimita por unidad y horizonte. La extensión posterior se identifica como hipótesis propia.",
+      "history": "Se cotejan quince múltiplos de resultados publicados, su versión ajustada, los cierres sin solapamiento y la etapa posterior a la compra.",
+      "sheet": "Quince hojas con restauración comprobada. Las ausencias de ventas externas y del denominador del BPA quedan sin cifra.",
+      "publication": "Coinciden las referencias de precio, los cuatro escenarios y las reservas de interpretación entre informe, ficha y exportación.",
+      "limits": "Tras la expansión no está asegurado el reemplazo del inventario ni el reconocimiento de una prima de mercado."
+    }
+  },
+  "method_review": {
+    "version": "G02.02/2026-12-30.2",
+    "status": "PASS",
+    "plan": "c3000e40999b1483f7ac17d3281981c972b0c8cf1d3bf859813a19acb9ae9b63",
+    "result": "446c2f4899ffe89be069c5462bc641cac11d24f5616dbdc9cb4de04960451bcc",
+    "G02": "10ad763e141636862d00c58f559905490d779689fa7e8ce399daaf7d66fa394c",
+    "G03": "a03c5d3ee5162a4b27d7441fc46c5614e0511e9210b31b898631637e81f04231",
+    "G04": "2bca2d9ad79d7ba4fad7dd969a2294851ba152738ec2302fafc1e7821413386e",
+    "G05": "e464ea28e8b28424d588e4ab29a05de05de3a07b94bd423b435ae0c864ed9b2e",
+    "sources": "Se distinguen los agregados de ventas y BPA de S&P Global, el objetivo de doce analistas y la nota de Federico Cabelli de Adcap.",
+    "economics": "La simulación de cotización usa EV sobre EBIT por comparables. Los flujos descontados ofrecen un control económico con iguales deuda, derechos y fecha.",
+    "challenge": "Se reabrió el método con conocimiento de la estimación anterior. El primer cuartil propio, el agotamiento y el sobreprecio implícito cuestionan la salida. Previsión suspendida.",
+    "sheet": "El cambio de realización de 2027 modifica la caja tras regalías, impuestos y reversión del circulante. Se comprobaron entradas de ambos signos y ausencias.",
+    "pdf": "Se cotejan las referencias externas de 9.1, la conciliación de 9.4.6 y las conclusiones de 9.5 y 13.2 en el PDF definitivo.",
+    "delivery": "El registro público separa precio relativo, valor por flujos, plan comercial y crisis sin financiación. La selección se mantiene en ficha y CSV."
+  },
+  "growth_sha256": "b57ca80b15bf4331487b6ba3fa92d84b08d11f53cc9fcd4b066c2cd0f4640680",
+  "private_review": "332464f9784e395e3c1ebb1665d4c6abdf554b221e1f87ec07787855ea3472d6",
+  "previous_record": "c7b4299ec2ecbbb259b0077b60e1e7bfca61f75e1895c76bdbe5c7fe501beaf2"
+}

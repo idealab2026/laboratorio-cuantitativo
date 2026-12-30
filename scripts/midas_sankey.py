@@ -202,12 +202,19 @@ def income(spec):
     x=[230,366,525,687,849,1000];w=16
     # Node coordinates and links. The small non-operating flow is never inflated.
     origin_y=[];center=168;last=0
+    # Reserve the header and the two lines under the positive other-income node.
+    # Previously archived specs keep their original coordinates and text.
+    functional = p.get("layout") == "functional-2026-12-30"
+    if functional:
+        center=max(center,148+p['origins'][0][1]*scale/2)
     for i,(name,v,*rest) in enumerate(p['origins']):
         h=v*scale
         if i:center+=max(66,(last+h)/2+20)
         origin_y.append(center-h/2);last=h
     revY=266;gY=190;ebitY=155;preY=155;netY=142
     cY=height-160;opexY=435;taxY=max(345,netY+net*scale+54)
+    if functional and other >= 0:
+        opexY=max(opexY, max(ebitY+ebit*scale+42,335)+other*scale+109)
     links=[];bars=[];labels=[]
     def flow(a,ay,b,by,v,col,label):
         links.append(ribbon(a+w,ay,b,by,v,scale,col,label,currency(spec)))
@@ -240,7 +247,7 @@ def income(spec):
     flow(x[2],gY,x[3],ebitY,ebit,GREENFLOW,'Beneficio operativo')
     flow(x[2],gY+ebit*scale,x[3],opexY,opex,REDFLOW,'Gastos operativos')
     node(x[3],ebitY,ebit,GREEN);node(x[3],opexY,opex,RED)
-    two(x[3]+w/2,ebitY-32,'EBIT',ebit,GREEN)
+    two(x[3]+w/2,ebitY-32,'EBIT funcional' if functional else 'EBIT',ebit,GREEN)
     two(x[3]+w/2,opexY-32,'Gastos operativos',-opex,RED)
     if other>=0:
         flow(x[3],ebitY,x[4],preY,ebit,GREENFLOW,'EBIT')

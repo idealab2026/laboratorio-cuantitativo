@@ -211,3 +211,31 @@ class MpMaterials(unittest.TestCase):
                 verify_model(changed, row)
         with self.assertRaises(ValueError):
             verify_model(model, dict(row, valuationStatus="PREVISIÓN"))
+
+
+class VistaMethodAndFunding(unittest.TestCase):
+    def test_vista_rejects_an_unfunded_price_and_mutated_inputs(self):
+        from package_vist import EDITION, verify_model
+        model, row = read(EDITION / "calculos.json"), read(EDITION / "entrega.json")["record"]
+        verify_model(model, row)
+        for path in (("cases", 1, "dcf"), ("cases", 1, "bridge"), ("cases", 2, "quarters", 8, 2),
+                     ("crisis", "px"), ("sector", "methodResult", "externalPrice"),
+                     ("supplement", "timing", "balance", 1)):
+            changed = copy.deepcopy(model)
+            target = changed
+            for key in path[:-1]:
+                target = target[key]
+            target[path[-1]] = (target[path[-1]] or 0) + .1
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                verify_model(changed, row)
+        with self.assertRaises(ValueError):
+            verify_model(model, dict(row, valuationStatus="Seguimiento"))
+
+    def test_vista_financial_sankey_preserves_functional_ebit(self):
+        from midas_sankey import verify
+        from package_vist import EDITION
+        source = (EDITION / "index.html").read_text()
+        specs = verify(source)
+        self.assertEqual(specs["income_sankey"]["period"]["layout"], "functional-2026-12-30")
+        with self.assertRaises(ValueError):
+            verify(source.replace(">EBIT funcional<", ">EBIT incorrecto<"))
