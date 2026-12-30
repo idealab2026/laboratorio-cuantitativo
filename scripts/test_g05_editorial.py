@@ -198,3 +198,16 @@ class MpMaterials(unittest.TestCase):
         changed["tests"]["Sin capital externo"]["px"] = 30.62
         with self.assertRaises(ValueError):
             verify_model(changed, row)
+
+    def test_mp_external_case_keeps_financing_and_releases_working_capital(self):
+        from package_mp import EDITION, verify_model
+        model, row = read(EDITION / "calculos.json"), read(EDITION / "entrega.json")["record"]
+        for index, key in [(0, "sales"), (0, "ebit"), (0, "independence"), (1, "funds"),
+                           (1, "shares"), (2, "equity"), (4, "cash")]:
+            changed = copy.deepcopy(model)
+            scenario = changed["sector"]["methodResult"]["scenarios"]["external"]
+            scenario["rows"][index][key] += .01
+            with self.subTest(index=index, key=key), self.assertRaises(ValueError):
+                verify_model(changed, row)
+        with self.assertRaises(ValueError):
+            verify_model(model, dict(row, valuationStatus="PREVISIÓN"))

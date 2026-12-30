@@ -4,7 +4,7 @@ from copy import deepcopy
 import unittest
 
 from thesis_continuation import evaluate_continuation
-from thesis_sector import calculate, document, inputs, edition, ROOT
+from thesis_sector import _capital_calculation as calculate, document, _capital_inputs as inputs, edition, ROOT
 
 CASE = ROOT / "research/pltr/2026-12-30-capital"
 

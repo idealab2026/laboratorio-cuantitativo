@@ -13,6 +13,7 @@ from thesis_contract import require
 import thesis_archive
 import thesis_growth
 import thesis_sector
+import thesis_method
 from thesis_continuation import paired
 
 EDITION = ROOT / "research/mp/2026-12-30"
@@ -35,7 +36,35 @@ def verify_model(motor, row):
             and motor["forecast"] is None and len(motor["tests"]) == 62
             and motor["tests"]["Sin capital externo"]["px"] is None, "MP · estudio condicionado")
     years = (date.fromisoformat(row["targetDate"]) - date.fromisoformat(row["referenceDate"])).days / 365.25
-    plan = motor["sector"]["plan"]
+    sector = motor["sector"]
+    thesis_method.validate_results(sector, row)
+    plan = sector["plan"]
+    contrast = sector["methodResult"]
+    central = motor["scenarios"][1]
+    ref = contrast["scenarios"]["ref"]
+    external = contrast["scenarios"]["external"]
+    first = central["rows"][0]
+    panel = next(x for x in plan["methodReview"]["observations"]
+                 if x["metric"] == "sales" and x["period"] == "2027" and x["action"] == "test")
+    sales_gap = panel["value"] - first["sales"] - first["ppa"]
+    net_per_kg = first["a"] - .35 * first["s"]
+    tonnes = 1000 * sales_gap / net_per_kg
+    added_profit = tonnes * (net_per_kg - 99) / 1000
+    require(first["ebit"] + added_profit < 0 and 0 < first["d"] + tonnes < 1000, "MP · límites FY27")
+    for j, year in enumerate(central["rows"]):
+        impact = int(j == 0)
+        wc = sales_gap * .14 * (1 if j == 0 else -1 if j == 1 else 0)
+        verify(ref["rows"][j], year=year["y"], sales=year["sales"], ebit=year["ebit"],
+               funds=year["fcff"], cash=year["cash"], shares=year["shares"])
+        verify(external["rows"][j], year=year["y"], sales=year["sales"] + impact * sales_gap,
+               ebit=year["ebit"] + impact * added_profit, funds=year["fcff"] + impact * added_profit - wc,
+               cash=year["cash"] + added_profit - impact * sales_gap * .14, shares=year["shares"],
+               independence=year["d"] + impact * tonnes, equity=year["equity"], ppa=year["ppa"])
+    require(ref["rows"][5:] == external["rows"][5:], "MP · efecto temporal del panel")
+    check(external["bridge"], ref["bridge"] + added_profit, "caja del panel")
+    for key, term in (("lower", "short"), ("upper", "long")):
+        check(contrast["stress"][key]["price"], sector["continuity"]["tests"][term]["settled"]["price"],
+              "duración con liquidación de derechos")
     groups = plan["valuation"]["groups"]
     terminal = plan["maturity"]["steady"]
     preference = 435.58 * 1.0175 ** 21
@@ -170,7 +199,7 @@ def install(dist):
     require(seal["files"] == {f:sha(EDITION/f) for f in ("index.html","calculos.json","entrega.json")},
             "MP · expediente modificado")
     require(links["sheets"]["mime"] == "application/vnd.google-apps.spreadsheet"
-            and links["sheets"]["gid"] == 226671723 and links["pdf"]["bytes"] == 7324401, "MP · destinos")
+            and links["sheets"]["gid"] == 226671723 and links["pdf"]["bytes"] == 7331133, "MP · destinos")
     web = (EDITION/"index.html").read_text()
     check_evidence("MP", web, seal, row, links["pdf"], dist)
     thesis_archive.verify("MP", web, seal)
