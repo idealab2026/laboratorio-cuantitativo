@@ -1,4 +1,4 @@
-"""Prospective paper opening and observed stop/target events for IL-010..018 and IL-057.
+"""Prospective paper opening and observed stop/target events for IL-010..018, IL-057 and IL-068.
 
 Executes only in the existing classic_sp500_state/ledger.json and never uses a
 completed daily OHLC bar to imply an intraday fill. A quote is a paper price
@@ -29,6 +29,7 @@ SLOTS = {
     "IL-017": "turtle_55_20_long",
     "IL-018": "benchmark_spy",
     "IL-057": "ichimoku_9_26_52",
+    "IL-068": "ichimoku_weekly_9_26_52",
 }
 OPEN_WINDOW = timedelta(minutes=30)
 
@@ -360,6 +361,12 @@ def settle_classic(lock, now, market, quotes, *, reader=read, frozen=_source_at,
         operations = []
         markers_written = []
         if lane["orders"]:
+            if slot == "IL-068":
+                from classic_sp500.ichimoku import weekly_window
+                if (book.get("last_signal_session") != market["previous"] or
+                        not weekly_window(market["previous"])):
+                    evidence[slot] = {"status": "frozen_order_mismatch", "fills": 0}
+                    continue
             key = event_key(slot, market["session"], "open")
             marker = markers.get(key)
             if marker:

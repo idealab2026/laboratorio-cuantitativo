@@ -106,6 +106,11 @@ const CATALOG={
   "ŷ(t+1:t+H) = f_preentrenado(x(t−L+1:t)); no implica fine-tuning.",
   "Confirmar la versión de TimesFM, disponibilidad real del modelo y cómo la proyección se traduce en órdenes paper.",
   "Baselines ingenuos, cambios de régimen, precisión de horizontes y ejecución neta."),
+ ichimokuWeekly:family(
+  "En la última sesión bursátil de cada semana examina las 503 referencias del S&P 500 fijadas el 29/09/2026. Requiere 79 semanas completas y consecutivas. Cada vela usa la primera apertura, el máximo y el mínimo de todas sus sesiones y el último cierre.",
+  "En semanas, Mₙ(t) = [máximoₙ(H) + mínimoₙ(L)] / 2. Tenkan = M₉. Kijun = M₂₆. A(t) = [M₉(t−26) + M₂₆(t−26)] / 2. B(t) = M₅₂(t−26).",
+  "Compra tras un cruce alcista de Tenkan sobre Kijun o una ruptura de la nube. Tenkan debe superar a Kijun y el cierre debe superar a Kijun, la nube y el máximo de hace 26 semanas. Vende si el cierre cae por debajo de Kijun o de la nube, o si Tenkan cae bajo Kijun. Las órdenes se intentan en la siguiente apertura observada. Cada sesión se vigilan el límite de pérdida del 8 % y el objetivo del 15 %.",
+  "100.000 USD virtuales y hasta ocho posiciones. Prioridad por rentabilidad en 21 sesiones y luego por símbolo. Máximo del 15 % por compra y del 95 % por lote, limitado al efectivo disponible. Comisión del 0,10 % y deslizamiento del 0,05 % por lado. Las compras requieren 453 valores válidos."),
  ichimoku:family(
   "Cada cierre de Nueva York se examinan las 503 referencias del S&P 500 fijadas el 29/09/2026. La nube visible hoy se calculó hace 26 sesiones. Se requieren 79 sesiones consecutivas para comparar la señal actual con la anterior.",
   "Mₙ(t) = [máximoₙ(H) + mínimoₙ(L)] / 2. Tenkan = M₉. Kijun = M₂₆. A(t) = [M₉(t−26) + M₂₆(t−26)] / 2. B(t) = M₅₂(t−26).",
@@ -164,6 +169,7 @@ const priority=[
  [/lstm/,"lstm"],
  [/mlp/,"mlp"],
  [/arima/,"arima"],
+ [/ichimoku_weekly/,"ichimokuWeekly"],
  [/ichimoku/,"ichimoku"],
  [/gap/,"gap"],
  [/momentum/,"momentum"],
@@ -368,6 +374,10 @@ const INTRODUCTIONS = {
  "IL-056": [
   "Mira las subidas y bajadas recientes de Inditex y las resume en una cifra de 0 a 100, llamada RSI. Cuando las bajadas dominan, la cifra se acerca a 0. Cuando dominan las subidas, se acerca a 100.",
   "Presta atención cuando cae a la zona de 30 o sube a la de 70. Son los niveles que usa para buscar si un movimiento intenso podría estar a punto de girar."
+ ],
+ "IL-068": [
+  "Al terminar la semana bursátil, examina cada acción del S&P 500 con las líneas de Ichimoku de 9, 26 y 52 semanas. Busca el inicio de una tendencia alcista y espera a la siguiente apertura para intentar comprar.",
+  "Mantiene hasta ocho acciones en su propia cartera. Aunque decide por semanas, revisa el riesgo cada día. Puede salir entre semana si el precio alcanza el límite de pérdida o el objetivo de beneficio."
  ],
  "IL-057": [
   "Al cierre de cada sesión compara cada acción del S&P 500 con una franja de precios llamada nube. Busca empresas que empiezan a subir con fuerza y confirma la tendencia con dos líneas que reaccionan a ritmos distintos.",

@@ -10,11 +10,14 @@ const nullMetrics=entry=>entry.currency===null&&entry.first_session===null&&entr
   entry.day_return_pct===null&&Object.values(entry.risk).every(x=>x===null)&&
   entry.positions===null&&entry.pending_orders===null&&entry.history.length===0&&
   entry.comparison.eligible===false&&entry.comparison.universe_id===null;
+const weeklyName="Ichimoku semanal · S&P 500 (9/26/52)";
+const classicGroup="S&P 500 · cartera ampliada";
 export function verifyFullRoster(doc){
+ const expanded=doc?.expected===65;
  if(!doc||doc.schema!=="idea_lab_strategy_coverage_v1"||
     doc.data_class!=="institutional_registry_without_market_results"||
     doc.notice!=="Functional slots only. No live ledger, trade, prices, inferred returns or imported private research history."||
-    doc.expected!==64||!Array.isArray(doc.entries)||doc.entries.length!==64)
+    (!expanded&&doc.expected!==64)||!Array.isArray(doc.entries)||doc.entries.length!==doc.expected)
   throw Error("Wrong institutional strategy register");
  const seen=new Set(),groups=new Map();
  const sourceKeys=["slot","group","name","record_status","activity","currency","first_session","last_session",
@@ -50,7 +53,11 @@ export function verifyFullRoster(doc){
   }
  }
  const promoted=doc.entries.find(x=>x.slot==="IL-057")?.group==="S&P 500 · cartera ampliada";
- const required=[9,9,9,promoted?10:9,1,1,1,2,2,1,4,promoted?15:16].sort((a,b)=>a-b);
+ for(let n=1;n<=64;n++)if(!seen.has("IL-"+String(n).padStart(3,"0")))throw Error("Missing historical slot");
+ const weekly=doc.entries.find(x=>x.slot==="IL-068");
+ if(expanded&&(!promoted||weekly?.group!==classicGroup||weekly?.name!==weeklyName))
+  throw Error("Invalid weekly Ichimoku registration");
+ const required=[9,9,9,expanded?11:promoted?10:9,1,1,1,2,2,1,4,promoted?15:16].sort((a,b)=>a-b);
  const found=[...groups.values()].sort((a,b)=>a-b);
  if(JSON.stringify(required)!==JSON.stringify(found))throw Error("Incomplete strategy-family coverage");
  return {count:seen.size,groups:[...groups].map(([name,count])=>({name,count})),
@@ -62,7 +69,18 @@ export function currentRoster(doc){
  verifyFullRoster(doc);
  const entries=doc.entries.map(item=>item.slot==="IL-057"?
   {...item,group:"S&P 500 · cartera ampliada",name:"Ichimoku diario · S&P 500 (9/26/52)"}:item);
- return {...doc,entries};
+ if(doc.expected===64){
+  // The signed 64-row snapshot is historical. Add an unmarked identity only.
+  // All economic evidence comes from the separately verified weekly journal.
+  entries.push({slot:"IL-068",group:classicGroup,name:weeklyName,record_status:"not_migrated",
+   activity:"unavailable",currency:null,first_session:null,last_session:null,initial_capital:null,
+   last_equity:null,return_pct:null,day_return_pct:null,
+   risk:{volatility_pct:null,max_drawdown_pct:null,sharpe_0rf:null},
+   positions:null,pending_orders:null,history:[],comparison:{eligible:false,universe_id:null}});
+ }
+ const projected={...doc,expected:entries.length,entries};
+ verifyFullRoster(projected);
+ return projected;
 }
 export function filterRoster(doc,{group="",query=""}={}){
  verifyFullRoster(doc);
@@ -75,6 +93,7 @@ export function filterRoster(doc,{group="",query=""}={}){
  * Counts describe installed code paths only; no positions or returns are inferred.
  */
 export function technicalStage(slot){
+ if(slot==="IL-068")return {id:"weekly_classic",label:"Motor clásico semanal · apertura siguiente"};
  if(!IDENTIFIER.test(slot)||Number(slot.slice(3))<1||Number(slot.slice(3))>64)
   throw Error("Unknown institutional strategy slot");
  const id=Number(slot.slice(3));
@@ -88,9 +107,10 @@ export function technicalStage(slot){
 export function technicalCoverage(roster){
  verifyFullRoster(roster);
  const totals={book_unstarted:0,signal_contract:0,daily_classic:0,pending:0};
+ if(roster.expected===65)totals.weekly_classic=0;
  for(const x of roster.entries)totals[technicalStage(x.slot).id]++;
  if(totals.book_unstarted!==13||totals.signal_contract!==9||
-    totals.daily_classic!==1||totals.pending!==41)throw Error("Unexpected 64-line technical readiness");
+    totals.daily_classic!==1||totals.pending!==41||(roster.expected===65&&totals.weekly_classic!==1))throw Error("Unexpected technical readiness");
  return totals;
 }
 
@@ -234,7 +254,7 @@ export function sortFullCompetitionRows(rows,{key="name",ascending=true}={}){
  *
  * These ranges are versioned against the audited 64-slot public roster:
  *  - IL-001..009: retired 8-asset campaign
- *  - IL-010..027, IL-037..044, IL-057: current paper cohort (benchmarks too)
+ *  - IL-010..027, IL-037..044, IL-057, IL-068: current paper cohort (benchmarks too)
  *  - IL-028..036: deferred weekly settlement archive, retired 2026-12-08
  *  - IL-045..048: retired four-model historical campaign
  *  - IL-049..056, IL-058..064: unfunded/unadmitted historical ideas or development
@@ -244,6 +264,7 @@ export function strategyCompetitionPhase(id){
  if(/^IL-R\d{3}$/.test(id))return "development";
  if(!IDENTIFIER.test(id))throw Error("Unknown competition strategy ID");
  const n=Number(id.slice(3));
+ if(id==="IL-068")return "active";
  if(!Number.isInteger(n)||n<1||n>64)throw Error("Strategy slot outside signed catalogue");
  if((n>=10&&n<=27)||(n>=37&&n<=44)||n===57)return "active";
  if(n<=9||(n>=28&&n<=36)||(n>=45&&n<=48))return "obsolete";

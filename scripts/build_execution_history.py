@@ -34,7 +34,7 @@ UTC = dt.timezone.utc
 # Only workflows with a genuine scheduled paper engine and a documented slot
 # mapping are counted; synthetic demonstrations and unported strategies are not.
 WORKFLOWS = {
-    "classic_sp500.yml": [*range(10, 19), 57],
+    "classic_sp500.yml": [*range(10, 19), 57, 68],
     "weekly_ml_daily.yml": list(range(19, 28)),
     "weekly_ml.yml": list(range(19, 28)),  # Additional weekly signal when due.
     "tfg_ahp.yml": [37],
@@ -59,10 +59,17 @@ CLASSIC_BOOKS = {
     17: "turtle_55_20_long",
     18: "benchmark_spy",
     57: "ichimoku_9_26_52",
+    68: "ichimoku_weekly_9_26_52",
 }
 # Daily AHP was introduced 9 Nov at 23:56 UTC; its first scheduled
 # accounting job ran 10 Nov UTC for the 9 Nov XNYS session.
-SLOT_FIRST_SESSION = {57: dt.date(2026, 12, 30)}
+SLOT_FIRST_SESSION = {57: dt.date(2026, 12, 30), 68: dt.date(2026, 12, 30)}
+PAPER_IDS = (*range(1, 65), 68)  # 65–67 belong to research proposals.
+
+
+def slots_on(day):
+    return 64 + int(day >= SLOT_FIRST_SESSION[68])
+
 WORKFLOW_FIRST_SESSION = {"tfg_ahp_forward_daily.yml": dt.date(2026, 11, 9)}
 GITHUB_API = "https://api.github.com/repos/" + REPO + "/actions/runs"
 PUBLISHED_HISTORY = "https://idealab2026.github.io/laboratorio-cuantitativo/data/execution-history.json"
@@ -353,7 +360,7 @@ def journal_evidence(root=ROOT):
     from build_operations_audit import source_for, source_book
     root = Path(root)
     mapping = json.loads((root / "data/original-track-map.json").read_text())
-    if len(mapping) != 64 or set(mapping.values()) != {slot(n) for n in range(1,65)}:
+    if len(mapping) != len(PAPER_IDS) or set(mapping.values()) != {slot(n) for n in PAPER_IDS}:
         raise ValueError("Invalid accounting slot map")
     cache, result = {}, {}
     ref = os.getenv("GITHUB_SHA", "main")
@@ -529,7 +536,7 @@ def build(now, runs, schedules, quarantines=None, journals=None, *, actions_avai
     journals = journals or {}
     first_day = min([START] + [dt.date.fromisoformat(d) for d in journals if d <= now.date().isoformat()])
     unique_slots = sorted({slot(x) for v in WORKFLOWS.values() for x in v})
-    if len(unique_slots) != 27:
+    if len(unique_slots) != 28:
         raise ValueError("Unexpected scheduled-algorithm inventory")
 
     indexed = {}
@@ -613,7 +620,7 @@ def build(now, runs, schedules, quarantines=None, journals=None, *, actions_avai
             days.append(attach_journals({
                 "date": day.isoformat(), "expected": expected, **totals,
                 "data_status": "partially_verified" if totals["unverified"] else "verified",
-                "not_scheduled": 64 - expected,
+                "not_scheduled": slots_on(day) - expected,
                 "details": records,
                 "complete": totals["pending"] == 0 and totals["unverified"] == 0,
             }, journals))
@@ -632,9 +639,9 @@ def build(now, runs, schedules, quarantines=None, journals=None, *, actions_avai
         "as_of_utc": now.isoformat().replace("+00:00", "Z"),
         "first_tracked_session": first_day.isoformat(),
         "oldest_retained_run_session": archive_first.isoformat() if archive_first else None,
-        "slot_count": 64,
+        "slot_count": len(PAPER_IDS),
         "automated_slots": len(unique_slots),
-        "unconfigured_slots": 64 - len(unique_slots),
+        "unconfigured_slots": len(PAPER_IDS) - len(unique_slots),
         "count_semantics": "Outcome of scheduled workflow associated with each slot; shared workflow is not proof of independent strategy accounting",
         "days": days,
     }
@@ -649,7 +656,7 @@ def verify(document):
         return
     if document.get("status") != "verified_github_actions":
         raise ValueError("Unexpected data status")
-    if document.get("slot_count") != 64 or document.get("automated_slots") != 27:
+    if document.get("slot_count") != len(PAPER_IDS) or document.get("automated_slots") != 28:
         raise ValueError("Algorithm count mismatch")
     days = document.get("days", [])
     if not isinstance(days, list) or len(days) > HISTORY_DAYS:
@@ -663,7 +670,7 @@ def verify(document):
         journals = row.get("journals", [])
         keys = {(x.get("slot"),x.get("cohort")) for x in journals}
         if len(keys) != len(journals) or any(
-            x.get("slot") not in {slot(i) for i in range(1,65)} or
+            x.get("slot") not in {slot(i) for i in PAPER_IDS if i != 68 or date >= SLOT_FIRST_SESSION[68]} or
             not re.fullmatch(r"[a-f0-9]{64}", x.get("source_sha256", "")) or
             not x.get("source_url", "").startswith("https://github.com/" + REPO + "/blob/") or
             type(x.get("inactive")) is not bool or type(x.get("recovered")) is not bool
@@ -709,7 +716,7 @@ def verify(document):
             raise ValueError("Unexpected coverage status")
         count = sum(row[k] for k in
                     ("success", "failure", "not_run", "pending", "unverified"))
-        if count != row["expected"] or row["expected"] + row["not_scheduled"] != 64:
+        if count != row["expected"] or row["expected"] + row["not_scheduled"] != slots_on(date):
             raise ValueError("Daily totals do not reconcile")
         details = row["details"]
         if len(details) != row["expected"] or len({x["slot"] for x in details}) != len(details):
@@ -728,11 +735,12 @@ def read_published_history(now, opener=urllib.request.urlopen):
     try:
         with opener(PUBLISHED_HISTORY, timeout=8) as response:
             previous = json.load(response)
-        # A previous build can still contain the exact 26-slot pre-IL-057
-        # transport. Retain its dated observations only before admission.
-        if previous.get("automated_slots") == 26:
-            boundary = SLOT_FIRST_SESSION[57].isoformat()
-            previous = {**previous, "automated_slots": 27,
+        # Retain earlier 64-slot days without counting an extra unavailable
+        # book before it existed. Admission-day rows must be built afresh.
+        if previous.get("slot_count") == 64 and previous.get("automated_slots") in (26, 27):
+            boundary = SLOT_FIRST_SESSION[68].isoformat()
+            previous = {**previous, "slot_count": len(PAPER_IDS),
+                        "automated_slots": 28, "unconfigured_slots": len(PAPER_IDS) - 28,
                         "days": [row for row in previous["days"] if row["date"] < boundary]}
         verify(previous)
         if (previous["status"] == "verified_github_actions" and previous["repository"] == REPO

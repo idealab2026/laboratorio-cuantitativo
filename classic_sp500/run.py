@@ -1,7 +1,7 @@
 """S&P 500 classic indicator campaign. Prospective next-open paper; no broker.
 
-Eight reimplemented variants share all frozen 503 constituent symbols. Legacy
-eight-stock histories remain separate and unchanged.
+The daily and weekly books share the same 503 frozen constituent symbols.
+Legacy eight-stock histories remain separate and unchanged.
 """
 from __future__ import annotations
 
@@ -128,7 +128,7 @@ def rank_signals(config, panel, session):
         raise ValueError(f"S&P500 insufficient dated data {len(eligible)}/{len(universe)}")
     orders = {}
     for name, strategy in config["strategies"].items():
-        if name == ichimoku.BOOK:
+        if name in ichimoku.BOOKS:
             continue  # strict XNYS window and the verified current bar in close_decisions
         mode = strategy["kind"]
         ranked = []
@@ -154,14 +154,39 @@ def rank_signals(config, panel, session):
                     "ticker_coverage_pct": round(len(eligible) / len(universe) * 100, 3)}
 
 
+def _weekly_window(config, day):
+    if ichimoku.WEEKLY_BOOK in config.get("strategies", {}) and day >= ichimoku.FIRST_CLOSE:
+        return ichimoku.weekly_window(day)
+    return ()
+
+
+def _daily_start(config, day):
+    return (datetime.fromisoformat(day) - timedelta(
+        days=config["execution"]["history_calendar_days"])).date().isoformat()
+
+
 def close_decisions(config, frames, day, today):
-    decisions, coverage = rank_signals(config, frames, day)
+    weeks = _weekly_window(config, day)
+    # Share a single download. Extra weekly history must not alter the warm-up
+    # or indicator values of any pre-existing strategy.
+    daily = frames
+    if weeks:
+        start = _daily_start(config, day)
+        daily = {t: frame.loc[frame.index >= start] for t, frame in frames.items()
+                 if frame is not None}
+    decisions, coverage = rank_signals(config, daily, day)
     if ichimoku.BOOK in config["strategies"] and day >= ichimoku.FIRST_CLOSE:
         universe = verify_config(config)
         needed = math.ceil(len(universe) * config["execution"]["minimum_eligible_coverage"])
         rows, trace = ichimoku.scan(universe, frames, day, today, needed)
         decisions[ichimoku.BOOK] = rows
         coverage[ichimoku.BOOK] = trace
+    if weeks:
+        universe = verify_config(config)
+        needed = math.ceil(len(universe) * config["execution"]["minimum_eligible_coverage"])
+        rows, trace = ichimoku.scan(universe, frames, day, today, needed, weekly=True)
+        decisions[ichimoku.WEEKLY_BOOK] = rows
+        coverage[ichimoku.WEEKLY_BOOK] = trace
     return decisions, coverage
 
 
@@ -263,14 +288,29 @@ def funded_orders(config, name, signal_rows, book, day, *, close_bars=None):
     return pending
 
 
+def _freeze_book(config, name, book, day, decisions, *, close_bars=None, recorded_at=None):
+    if name == ichimoku.WEEKLY_BOOK:
+        # Mark daily and monitor open risk, but never refresh a weekly
+        # signal or roll an expired order forward on an intermediate close.
+        if name not in decisions or not _weekly_window(config, day):
+            book["pending"] = {}
+            return
+        book["last_signal_session"] = day
+    book["pending"] = funded_orders(config, name, decisions.get(name, []), book, day,
+                                    close_bars=close_bars)
+    count = {"date": day, "buys": sum(o["side"] == "buy" for o in book["pending"].values())}
+    if recorded_at is not None:
+        count["recorded_at_utc"] = recorded_at
+    book["signal_counts"].append(count)
+
+
 def initialize(config, date, orders, diagnostic):
     verify_config(config)
     books = {}
     for name in [*config["strategies"], BENCHMARK]:
         book = new_book(float(config["initial_capital"]))
-        book["pending"] = funded_orders(config, name, orders.get(name, []), book, date)
+        _freeze_book(config, name, book, date, orders)
         book["equity"] = [{"date": date, "nav": book["nav"]}]
-        book["signal_counts"].append({"date": date, "buys": sum(o["side"] == "buy" for o in book["pending"].values())})
         books[name] = book
     return {"schema_version": 1, "strategy_id": CAMPAIGN, "engine": ENGINE,
             "config_hash": market.digest(config), "currency": "USD",
@@ -551,9 +591,7 @@ def freeze(config, state, day, decisions, coverage, *, close_bars=None):
         if book.get("paused_missing_quotes"):
             # No next-session orders from a session we could not value.
             continue
-        book["pending"] = funded_orders(config, name, decisions.get(name, []), book, day,
-                                          close_bars=close_bars)
-        book["signal_counts"].append({"date": day, "buys": sum(o["side"] == "buy" for o in book["pending"].values())})
+        _freeze_book(config, name, book, day, decisions, close_bars=close_bars)
     new["coverage"].append({"date": day, **coverage})
     return new
 
@@ -613,11 +651,8 @@ def recover_one_session_books(config, state, day, previous, today, decisions, co
                 row.update(disclosure)
             # This NEW decision is made before the next opening, using only
             # the completed session. No intermediate historic signal is made.
-            book["pending"] = funded_orders(config, name, decisions.get(name, []), book, day,
-                                              close_bars=today)
-            book["signal_counts"].append({"date": day,
-                "buys": sum(o["side"] == "buy" for o in book["pending"].values()),
-                "recorded_at_utc": recorded_at})
+            _freeze_book(config, name, book, day, decisions, close_bars=today,
+                         recorded_at=recorded_at)
             book["events"].append({"date": day,
                 "type": "single_session_quarantine_reconciled",
                 "frozen_signal_session": previous, "signal_coverage": copy.deepcopy(coverage),
@@ -768,7 +803,10 @@ def _dated_bar(frame, session, ticker):
 
 def fetch_live(config, session, previous, symbols, required=()):
     from market_data.revisions import unavailable_symbols
-    start = (datetime.fromisoformat(session) - timedelta(days=config["execution"]["history_calendar_days"])).date().isoformat()
+    start = _daily_start(config, session)
+    weeks = _weekly_window(config, session)
+    if weeks:
+        start = min(start, weeks[0][0])
     end = (datetime.fromisoformat(session) + timedelta(days=1)).date().isoformat()
     frames = market._download(symbols + [config["benchmark_ticker"]], start, end, allow_missing=True)
     frames = {ticker: frame for ticker, frame in frames.items()
@@ -778,8 +816,8 @@ def fetch_live(config, session, previous, symbols, required=()):
     today, _common_diagnostic = canonical_ohlc(
         session, set(symbols) | set(required) | {config["benchmark_ticker"]},
         ROOT / "market_data/snapshots")
-    if ichimoku.BOOK in config.get("strategies", {}) and session >= ichimoku.FIRST_CLOSE:
-        # Keep the nine original historical panels intact. Only IL-057
+    if any(k in config.get("strategies", {}) for k in ichimoku.BOOKS) and session >= ichimoku.FIRST_CLOSE:
+        # Keep the nine original historical panels intact. Only Ichimoku
         # consumes these separately keyed series from verified ticker changes.
         aliases = {bar["verified_price_source_symbol"] for ticker, bar in today.items()
                    if ticker in symbols and "verified_price_source_symbol" in bar}

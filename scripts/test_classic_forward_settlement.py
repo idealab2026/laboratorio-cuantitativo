@@ -1,4 +1,4 @@
-"""Classic forward evidence: 10 native books, open arithmetic, stops, no replay."""
+"""Classic forward evidence: 11 native books, open arithmetic, stops, no replay."""
 from __future__ import annotations
 import copy
 import json
@@ -37,30 +37,37 @@ def merger_book(*, passive=False):
 
 class NativeClassicClockTests(unittest.TestCase):
     def setUp(self):
-        self.open = datetime(2026, 11, 10, 14, 30, tzinfo=UTC)
+        self.prepare_day(datetime(2026, 11, 10, 14, 30, tzinfo=UTC), "2026-11-09")
+
+    def after_weekend(self):
+        self.prepare_day(datetime(2027, 1, 4, 14, 30, tzinfo=UTC), "2026-12-31")
+
+    def prepare_day(self, opening, previous):
+        self.open = opening
         self.now = self.open + timedelta(minutes=2)
         self.market = {
-            "session": "2026-11-10", "previous": "2026-11-09",
+            "session": opening.date().isoformat(), "previous": previous,
             "open": self.open, "close": self.open + timedelta(hours=6, minutes=30)}
         self.config = json.loads((ROOT / CONFIG).read_text())
         self.book = json.loads((ROOT / LEDGER).read_text())
-        self.book["last_session"] = "2026-11-09"
+        self.book["last_session"] = previous
         self.tracks = {}
         for slot, name in SLOTS.items():
             original = self.book["books"][name]
             original.update(cash=100000.0, nav=100000.0, positions={},
-                            pending={"AAPL": {"side": "buy", "signal_date": "2026-11-09"}},
-                            equity=[{"date": "2026-11-09", "nav": 100000.0}],
+                            pending={"AAPL": {"side": "buy", "signal_date": previous}},
+                            equity=[{"date": previous, "nav": 100000.0}],
                             trades=[], events=[])
             for field in ("paused_missing_quotes", "receivables", "outage_control",
                           "forward_executions"):
                 original.pop(field, None)
             self.tracks[slot] = {
-                "status": "recorded", "session": "2026-11-09", "holdings": [],
+                "status": "recorded", "session": previous, "holdings": [],
                 "orders": [{"ticker": "AAPL", "action": "buy",
-                            "decision_session": "2026-11-09",
-                            "target_session": "2026-11-10"}]
+                            "decision_session": previous,
+                            "target_session": opening.date().isoformat()}]
             }
+        self.book["books"][SLOTS["IL-068"]]["last_signal_session"] = previous
         self.original = copy.deepcopy(self.book)
         self.lock = clock_plan(self.open-timedelta(minutes=10),
                                self.market, self.tracks, "c"*40)
@@ -83,7 +90,8 @@ class NativeClassicClockTests(unittest.TestCase):
             self.quotes if quotes is None else quotes,
             reader=self.reader, frozen=self.frozen)
 
-    def test_isolated_failed_reconciliation_keeps_eight_sibling_books_once(self):
+    def test_isolated_failed_reconciliation_keeps_sibling_books_once(self):
+        self.after_weekend()
         from unittest.mock import patch
         import io
         import operational_clock as op
@@ -122,7 +130,8 @@ class NativeClassicClockTests(unittest.TestCase):
         self.assertEqual(changes, {})
         self.assertEqual(repeated["slots"]["IL-011"]["fills"], report["slots"]["IL-011"]["fills"])
 
-    def test_all_ten_native_buy_books_and_idempotence(self):
+    def test_all_eleven_native_buy_books_and_idempotence(self):
+        self.after_weekend()
         updated, results = self.run_clock()
         self.assertEqual(set(updated), {LEDGER})
         self.assertEqual(set(results), set(SLOTS))
@@ -146,6 +155,7 @@ class NativeClassicClockTests(unittest.TestCase):
         self.assertTrue(all(r["status"] == "already_settled" for r in repeated.values()))
 
     def test_stale_or_missing_quotes_never_fill(self):
+        self.after_weekend()
         output, results = self.run_clock(quotes={})
         self.assertEqual(output, {})
         self.assertTrue(all(r["status"] == "awaiting_fresh_open_quotes"
@@ -162,7 +172,14 @@ class NativeClassicClockTests(unittest.TestCase):
                             and result["missing"] == ["AAPL"]
                             for result in expired.values()))
         self.assertEqual(self.book["books"]["turtle_20_10_long"]["pending"],
-                         {"AAPL": {"side": "buy", "signal_date": "2026-11-09"}})
+                         {"AAPL": {"side": "buy", "signal_date": "2026-12-31"}})
+
+    def test_il068_rejects_non_weekly_signal_without_blocking_il057(self):
+        self.prepare_day(datetime(2027, 1, 5, 14, 30, tzinfo=UTC), "2027-01-04")
+        updates, result = self.run_clock()
+        self.assertEqual(result["IL-068"]["status"], "frozen_order_mismatch")
+        self.assertEqual(result["IL-057"]["fills"], 1)
+        self.assertEqual(self.original["books"][SLOTS["IL-068"]], updates[LEDGER]["books"][SLOTS["IL-068"]])
 
     @checks_slot("IL-010")
     def test_il010_same_verified_kvue_claim_does_not_freeze_independent_book(self):

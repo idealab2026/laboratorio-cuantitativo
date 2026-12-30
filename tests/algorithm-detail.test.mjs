@@ -31,8 +31,8 @@ function withAuditCoverage(doc){
  return doc;
 }
 
-test("64 algorithm fiches expose noninvented reference theory and mathematics",()=>{
- assert.equal(doc.tracks.length,64);
+test("65 algorithm fiches expose noninvented reference theory and mathematics",()=>{
+ assert.equal(doc.tracks.length,65);
  for(const track of doc.tracks){
   const info=algorithmTheory(track.id,track.group);
   for(const field of ["theory","equation","signal","validation","scope"]){
@@ -99,13 +99,27 @@ test("Independent institutional campaign cannot override the original IL-012 or 
  // Do not display another campaign even temporarily while original data loads.
  assert.equal(economicRecordFor("IL-012",{feed:syntheticFeed}),null);
  const active=Array.from({length:35},(_,i)=>i+10).filter(n=>n<28||n>36).map(n=>"IL-"+String(n).padStart(3,"0"));
- active.push("IL-057");
+ active.push("IL-057","IL-068");
  const rows=active.map(id=>({id,record:economicRecordFor(id,{feed,original})}));
  const expected=paperLeaderboard(active.map(id=>({id,record:original.bySlot.get(id)||null})));
  assert.equal(paperLeaderboard(rows).id,expected.id);
  assert.equal(paperLeaderboard(rows).record.return_pct,expected.record.return_pct);
 });
 
+test("IL-068 has independent weekly theory and a separate empty book",()=>{
+ const copy=structuredClone(doc);
+ const weekly=copy.tracks.find(t=>mapping[t.id]==="IL-068");
+ assert.equal(weekly.id,"classic_sp500_ichimoku_weekly_9_26_52");
+ assert.equal(algorithmTheory(weekly.id).familyId,"ichimokuWeekly");
+ assert.match(algorithmTheory(weekly.id).theory,/79 semanas/);
+ assert.match(algorithmIntroduction("IL-068").join(" "),/cada día/);
+ Object.assign(weekly,{status:"programada_sin_diario",first_session:null,last_session:null,last_equity:null,
+  return_pct:null,day_return_pct:null,equity_history:[],comparison_eligible:false});
+ const view=verifyOriginalPaper(copy,mapping);
+ assert.equal(view.awaiting.get("IL-068").initial_capital,100000);
+ assert.ok(!view.bySlot.has("IL-068"));
+ assert.throws(()=>verifyOriginalPaper(copy,{...mapping,[weekly.id]:"IL-057"}));
+});
 test("IL-057 is admitted with no returns and cannot break the other diaries on day one",()=>{
  const replica=structuredClone(doc);
  const row=replica.tracks.find(t=>mapping[t.id]==="IL-057");
@@ -128,7 +142,7 @@ test("IL-057 is admitted with no returns and cannot break the other diaries on d
  assert.throws(()=>verifyOriginalPaper(replica,mapping));
 });
 test("Original records preserve verified first dates and all sessions, not market calendar estimates",()=>{
- assert.equal(archive.bySlot.size,48+Number(archive.bySlot.has("IL-057")));
+ assert.equal(archive.bySlot.size,48+Number(archive.bySlot.has("IL-057"))+Number(archive.bySlot.has("IL-068")));
  for(const record of archive.bySlot.values()){
   assert.match(record.first_session,/^\d{4}-\d{2}-\d{2}$/);
   assert.equal(record.session_count,record.history.length);
@@ -686,7 +700,7 @@ test("MIDAS operational health exposes a separate DAILY RUN ledger, not the buy/
   "Correctos","Fallos originales","No ejecutados","Pendientes","Sin programación",
   "Ver '+ids.length","laboratorio-cuantitativo"
  ])assert.ok(src.includes(expected),"Missing daily execution UI or source: "+expected);
- assert.ok(src.includes("d.expected+d.not_scheduled!==64"),"Missing 64-slot daily accounting reconciliation");
+ assert.ok(src.includes("d.expected+d.not_scheduled!==total"),"Missing dated daily accounting reconciliation");
  assert.ok(src.includes("sum!==d.expected"),"Missing per-day result invariant");
  assert.ok(src.includes("Un workflow compartido cuenta por cada algoritmo asociado"),
    "Must explain shared workflow semantics, not pretend independent executions");
@@ -729,7 +743,7 @@ test("Session history renders preserved journals and subsequent recovery without
   unverified:0,not_scheduled:63,complete:true,journals:[journal],journal_count:1,recovered_count:1,recovered_failures:1,
   details:[{slot:"IL-010",status:"failure",reason:"Missing OHLC",workflows:[{workflow:"classic_sp500.yml",
    run_url:"https://github.com/idealab2026/laboratorio-cuantitativo/actions/runs/123"}]}]};
- const doc={schema:"midas_daily_execution_health_v1",status:"verified_github_actions",slot_count:64,automated_slots:27,
+ const doc={schema:"midas_daily_execution_health_v1",status:"verified_github_actions",slot_count:65,automated_slots:28,
   first_tracked_session:"2026-02-27",oldest_retained_run_session:"2026-11-02",as_of_utc:"2026-11-04T18:00:00Z",days:[current,old]};
  context.api.verifyExecutionHistory(doc);
  const html=context.api.renderDailyExecutionTable(doc,"verified",{entries:[{slot:"IL-010",name:"Equiponderación"}]});
@@ -768,7 +782,7 @@ test("Recovered execution archive shows real outcomes, institutional proof and u
   details:[{slot:"IL-044",status:"failure",reason:null,workflows:[{workflow:"genetic_sp500.yml",status:"failure",run_id:null,run_url:null,
    source_kind:"reviewed_archive",evidence_id:"ARCH-0001",attempts:2,evidence_sha256:"a".repeat(64),evidence_url:proof}]}]};
  const unknown={...structuredClone(day),date:"2026-09-30",data_status:"not_verifiable",details:[],expected:null,success:null,failure:null,unverified:null};
- const doc={schema:"midas_daily_execution_health_v1",status:"verified_github_actions",slot_count:64,automated_slots:27,
+ const doc={schema:"midas_daily_execution_health_v1",status:"verified_github_actions",slot_count:65,automated_slots:28,
   first_tracked_session:"2026-02-27",oldest_retained_run_session:"2026-11-02",as_of_utc:"2026-11-05T00:00:00Z",
   reviewed_archive:{first_session:"2026-10-01",last_session:"2026-10-30"},days:[day,unknown]};
  context.api.verifyExecutionHistory(doc);
@@ -875,7 +889,7 @@ test("live signals render a pending order separately from a simulated fill",asyn
  const track={label:"Capital Cycle",currency:"USD",session:"2026-11-06",decision_session:"2026-11-05",
   status:"recorded",signals:[pending],executions:[fill]};
  const feed={schema:"midas_execution_signals_v1",published_at_utc:"2026-11-07T00:07:00Z",
-  tracks:Object.fromEntries([...Array.from({length:35},(_,i)=>["IL-"+String(i+10).padStart(3,"0"),track]),["IL-057",track]])};
+  tracks:Object.fromEntries([...Array.from({length:35},(_,i)=>["IL-"+String(i+10).padStart(3,"0"),track]),["IL-057",track],["IL-068",track]])};
  assert.equal(context.signalAPI.verifyLiveSignals(feed),feed);
  const orderHtml=context.signalAPI.renderSignalRows([pending],"USD",false);
  const fillHtml=context.signalAPI.renderSignalRows([fill],"USD",true);

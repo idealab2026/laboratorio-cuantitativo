@@ -1,4 +1,4 @@
-"""IL-057: causality, signal admission, and the same paper clock as the classics."""
+"""IL-057 and IL-068: causality, signal admission, and the same paper clock as the classics."""
 import sys
 import unittest
 from datetime import datetime, timedelta, timezone
@@ -150,3 +150,106 @@ class IchimokuTests(unittest.TestCase):
         for name, old in frozen["books"].items():
             if name != ichi.BOOK:
                 self.assertEqual(old, updated[LEDGER]["books"][name])
+
+    def test_weekly_requires_complete_weeks_and_daily_momentum(self):
+        day = self.next_day
+        weeks = ichi.weekly_window(day)
+        self.assertEqual(len(weeks), 79)
+        self.assertEqual([w[-1] for w in weeks[-2:]], ["2026-12-24", day])
+        self.assertEqual([len(w) for w in weeks[-2:]], [4, 4])
+        self.assertFalse(ichi.weekly_window(self.day))
+        self.assertFalse(ichi.weekly_window("2027-01-01"))
+        self.assertFalse(ichi.weekly_window("2027-01-07"))
+        self.assertEqual(ichi.weekly_window("2027-01-08")[-1][0], "2027-01-04")
+        with self.assertRaises(ValueError):
+            ichi.scan(["A"], {}, self.day, {}, 1, weekly=True)
+        dates = [d for w in weeks for d in w]
+        rows = [bar(90 if d in weeks[-25] else 100) for d in dates]
+        rows[-22] = bar(98)
+        rows[-1] = bar(110)
+        self.assertEqual(ichi.weekly_bars(rows, weeks)[-1],
+                         dict(open=100., high=111., low=99., close=110.))
+        with self.assertRaises(ValueError):
+            ichi.weekly_bars(rows[1:], weeks)
+        panel = frame(rows[:-1]+[bar(10), bar(9999)], dates+["2027-01-04"])
+        gap = panel.drop(pd.Timestamp(weeks[-2][1]))
+        hits, trace = ichi.scan(["A", "B"], {"A": panel, "B": gap}, day,
+                                {"A": bar(110), "B": bar(110)}, 1, weekly=True)
+        self.assertEqual(trace["missing"], {"B": "incomplete_xnys_window"})
+        self.assertEqual(trace["sessions"], len(dates))
+        self.assertEqual(hits[0][:2], ("A", "buy"))
+        self.assertAlmostEqual(hits[0][2], 110/98-1)
+
+    def test_only_week_end_extends_download(self):
+        for day, expected in [(self.day, run._daily_start(self.cfg, self.day)),
+                              (self.next_day, ichi.weekly_window(self.next_day)[0][0])]:
+            with patch.object(run.market, "_download", return_value={}) as download, \
+                    patch.object(run, "canonical_ohlc", return_value=({}, {})):
+                run.fetch_live(self.cfg, day, "", self.universe)
+                self.assertEqual(download.call_count, 1)
+                self.assertEqual(download.call_args.args[1], expected)
+
+    def test_weekly_independent_decisions_opening_and_midweek_protection(self):
+        weekly, slot, day = ichi.WEEKLY_BOOK, "IL-068", self.next_day
+        weeks = ichi.weekly_window(day)
+        dates = [d for w in weeks for d in w]
+        rows = [bar(90 if d in weeks[-25] else 100) for d in dates[:-1]]
+        panel = dict.fromkeys(self.universe, frame(rows, dates[:-1]))
+        today = {t: bar(110) for t in self.universe}
+        with patch.object(run, "rank_signals", return_value=({}, {"total": 503})) as classic:
+            decisions, coverage = run.close_decisions(self.cfg, panel, day, today)
+            clipped = classic.call_args.args[1][self.universe[0]]
+            self.assertTrue((clipped.index >= run._daily_start(self.cfg, day)).all())
+        self.assertEqual(decisions[ichi.BOOK], [])
+        self.assertEqual(len(decisions[weekly]), 503)
+        self.assertEqual(coverage[weekly]["weeks"], 79)
+        state = run.initialize(self.cfg, self.day, decisions, {})
+        for b in state["books"].values():
+            if b is not state["books"][weekly]:
+                b["pending"] = {}
+        self.assertFalse(state["books"][weekly]["pending"])
+        self.assertFalse(state["books"][weekly]["signal_counts"])
+        closed, _ = run.settle(self.cfg, state, day, self.day, today)
+        frozen = run.freeze(self.cfg, closed, day, decisions, coverage, close_bars=today)
+        book = frozen["books"][weekly]
+        self.assertEqual(book["last_signal_session"], day)
+        self.assertEqual(book["signal_counts"], [{"date": day, "buys": 8}])
+        self.assertEqual(len(book["pending"]), 8)
+        self.assertFalse(frozen["books"][ichi.BOOK]["pending"])
+
+        def trade(source, target, previous, prices):
+            opening = datetime.fromisoformat(target+"T14:30:00+00:00")
+            now = opening + timedelta(minutes=2)
+            market = {"session": target, "previous": previous, "open": opening,
+                      "close": opening + timedelta(hours=6, minutes=30)}
+            plan = plan_track(slot, source["books"][weekly], target, previous)
+            self.assertEqual(len(plan["orders"]), 8 if previous == day else 0)
+            lock = clock_plan(opening-timedelta(minutes=20), market, {slot: plan}, "c"*40)
+            quotes = {t: {"price": price, "quote_at_utc": (now-timedelta(seconds=10)).isoformat(),
+                          "observed_at_utc": now.isoformat()} for t, price in prices.items()}
+            return settle_classic(lock, now, market, quotes, only_slots={slot},
+                                  reader=lambda path: self.cfg if path == CONFIG else source,
+                                  frozen=lambda *_: source)
+
+        monday = "2027-01-04"
+        changes, result = trade(frozen, monday, day, dict.fromkeys(book["pending"], 100.))
+        self.assertEqual(result[slot]["fills"], 8)
+        self.assertEqual(frozen["books"][ichi.BOOK], changes[LEDGER]["books"][ichi.BOOK])
+        symbol = next(iter(book["pending"]))
+        position = changes[LEDGER]["books"][weekly]["positions"][symbol]
+        self.assertAlmostEqual(position["entry_price"], 100.05)
+        self.assertAlmostEqual(position["stop"], 100.05*.92)
+        self.assertAlmostEqual(position["target"], 100.05*1.15)
+        marked, _ = run.settle(self.cfg, changes[LEDGER], monday, day, today)
+        current = run.freeze(self.cfg, marked, monday, decisions, {}, close_bars=today)
+        monitored = current["books"][weekly]
+        self.assertEqual(monitored["signal_counts"], book["signal_counts"])
+        self.assertFalse(monitored["pending"])
+        self.assertEqual(monitored["equity"][-1]["date"], monday)
+        self.assertEqual(analysis_trace(monitored, LEDGER, current, weekly)["date"], day)
+        self.assertEqual(analysis_coverage(monitored, LEDGER, current, weekly, monday)["eligible"], 503)
+        updated, _ = trade(current, "2027-01-05", monday, {symbol: 90.})
+        stopped = updated[LEDGER]["books"][weekly]
+        self.assertNotIn(symbol, stopped["positions"])
+        self.assertEqual(stopped["trades"][-1]["reason"], "stop_forward_observed")
+        self.assertEqual(len(stopped["positions"]), 7)

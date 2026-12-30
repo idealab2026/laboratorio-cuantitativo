@@ -8,7 +8,7 @@ import sys
 GROUPS = {
     "monthly": ("IL-038", "IL-039"),
     "weekly": tuple(f"IL-{i:03d}" for i in range(19, 28)),
-    "classic": tuple(f"IL-{i:03d}" for i in (*range(10, 19), 57)),
+    "classic": tuple(f"IL-{i:03d}" for i in (*range(10, 19), 57, 68)),
     "ahp": ("IL-037",),
     "timesfm": ("IL-040", "IL-041", "IL-042", "IL-043"),
     "genetic": ("IL-044",),

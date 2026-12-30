@@ -1,14 +1,16 @@
 const finite=x=>typeof x==="number"&&Number.isFinite(x);
 const day=x=>typeof x==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&new Date(x+"T00:00:00Z").toISOString().slice(0,10)===x;
 export function verifyOriginalPaper(doc,mapping){
- if(doc?.schema_version!==1||!Array.isArray(doc.tracks)||doc.tracks.length!==64||Object.keys(mapping).length!==64||!Number.isFinite(Date.parse(doc.generated_at_utc)))throw Error("Diario original incompleto");
+ if(doc?.schema_version!==1||!Array.isArray(doc.tracks)||doc.tracks.length!==65||Object.keys(mapping).length!==65||!Number.isFinite(Date.parse(doc.generated_at_utc)))throw Error("Diario original incompleto");
  const seen=new Set(),bySlot=new Map(),labels=new Map(),awaiting=new Map();let latest="";
  for(const t of doc.tracks){
   const slot=mapping[t.id];if(!/^IL-\d{3}$/.test(slot||"")||seen.has(slot))throw Error("Identidad de estrategia no válida");seen.add(slot);
   if(typeof t.label!=="string"||!t.label.trim()||t.label.length>160)throw Error("Missing original strategy label");
   labels.set(slot,t.label);
   if(!Array.isArray(t.equity_history))throw Error("Histórico ausente");
-  const ichimoku=slot==="IL-057"&&t.id==="classic_sp500_ichimoku_9_26_52";
+  const ichimoku=(slot==="IL-057"&&t.id==="classic_sp500_ichimoku_9_26_52")||
+   (slot==="IL-068"&&t.id==="classic_sp500_ichimoku_weekly_9_26_52");
+  if((slot==="IL-057"||slot==="IL-068")&&!ichimoku)throw Error("Identidad Ichimoku incorrecta");
   if(!t.equity_history.length){
    if(t.return_pct!==null||t.last_equity!==null)throw Error("Resultado atribuido sin diario");
    if(ichimoku&&t.status==="programada_sin_diario"&&t.initial_capital===100000&&t.currency==="USD"&&
@@ -31,6 +33,6 @@ export function verifyOriginalPaper(doc,mapping){
   if(t.last_session>latest)latest=t.last_session;
   bySlot.set(slot,{sourceId:t.id,provenance:t.provenance||null,sourceNote:t.note||null,activity:"Paper · "+(t.activity_label||"Diario registrado"),currency:t.currency,first_session:t.first_session,session_count:t.equity_history.length,initial_capital:t.initial_capital,last_equity:t.last_equity,last_session:t.last_session,return_pct:t.return_pct,day_return_pct:t.day_return_pct,positions:t.open_positions_count,pending_orders:t.pending_orders_count,risk:{volatility_pct:t.annualized_volatility_pct,max_drawdown_pct:t.max_drawdown_pct,sharpe_0rf:t.sharpe_0rf},comparison:{eligible:t.comparison_eligible===true,universe_id:t.comparison_universe_id},history:t.equity_history,original:true});
  }
- if(seen.size!==64)throw Error("Inventario incompleto");
+ if(seen.size!==65||!seen.has("IL-068"))throw Error("Inventario incompleto");
  return {bySlot,labels,awaiting,count:bySlot.size,latest,generatedAt:doc.generated_at_utc};
 }
