@@ -287,6 +287,9 @@ REPOSITORY.update({"scripts/thesis_sector.py", "scripts/test_thesis_sector.py"})
 REPOSITORY.update({"scripts/package_pltr.py", "scripts/thesis_growth.py", "scripts/test_thesis_growth.py"})
 REPOSITORY.update({"scripts/thesis_archive.mjs","scripts/thesis_archive.py","scripts/pltr_archive.py",
                    "scripts/test_thesis_archive.py"})
+REPOSITORY.update({"scripts/thesis_method.py", "scripts/test_thesis_method.py"})
+REPOSITORY.update("research/pltr/2026-12-30-metodo/" + name for name in (
+    "index.html", "calculos.html", "calculos.json", "entrega.json", "validacion.json"))
 REPOSITORY.update({"scripts/thesis_continuation.py", "scripts/test_thesis_continuation.py"})
 REPOSITORY.update("research/pltr/2026-12-30-capital/" + name for name in (
     "index.html", "calculos.html", "calculos.json", "entrega.json", "validacion.json"))
