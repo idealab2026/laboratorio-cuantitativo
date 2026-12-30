@@ -73,13 +73,18 @@ test("Leader comes only from validated archived paper NAV and is independently s
  }));
  const highest=paperLeaderboard(rows);
  assert.ok(highest);
- assert.equal(highest.record.return_pct,Math.max(...rows.filter(x=>x.record).map(x=>x.record.return_pct)));
+ const returns=rows.map(x=>x.record?.return_pct).filter(Number.isFinite).sort((a,b)=>b-a);
+ assert.equal(highest.record.return_pct,returns[0]);
  assert.equal(highest.record.session_count,highest.record.history.length);
  assert.equal(highest.record.first_session,highest.record.history[0].date);
  assert.equal(highest.record.last_session,highest.record.history.at(-1).date);
  const ordered=sortFullCompetitionRows(rows,{key:"return",ascending:false});
  assert.equal(ordered[0].id,highest.id);
- assert.equal(ordered.at(-1).record,null);
+ // An initial valuation has a record but no measurable return yet.
+ assert.deepEqual(ordered.slice(0,returns.length).map(x=>x.record.return_pct),returns);
+ const unranked=ordered.slice(returns.length);
+ assert.ok(unranked.some(x=>x.record===null));
+ assert.ok(unranked.every(x=>x.record===null||x.record.return_pct===null));
  assert.equal(paperLeaderboard([{id:"missing",record:null},
   {id:"invalid",record:{return_pct:30,first_session:"",session_count:0}}]),null);
 });
@@ -131,15 +136,42 @@ test("IL-057 is admitted with no returns and cannot break the other diaries on d
   day_return_pct:null,comparison_eligible:false,comparison_universe_id:null});
  const waiting=verifyOriginalPaper(replica,mapping);
  assert.equal(economicRecordFor("IL-057",{original:waiting}).session_count,0);
- assert.equal(waiting.bySlot.size,48);
+ const otherBooks=new Map(archive.bySlot);
+ otherBooks.delete("IL-057");
+ assert.deepEqual(waiting.bySlot,otherBooks);
  Object.assign(row,{status:"demo_con_diario",first_session:"2026-12-30",last_session:"2026-12-30",
   last_equity:100000,equity_history:[{date:"2026-12-30",nav:100000}]});
  const first=verifyOriginalPaper(replica,mapping);
- assert.equal(first.bySlot.size,49);
+ assert.equal(first.bySlot.size,otherBooks.size+1);
  assert.equal(first.bySlot.get("IL-057").return_pct,null);
  assert.equal(paperLeaderboard([{id:"IL-057",record:first.bySlot.get("IL-057")}]),null);
  row.last_equity=99999;
  assert.throws(()=>verifyOriginalPaper(replica,mapping));
+});
+test("Both Ichimoku first closes stay unranked until each has a return",()=>{
+ const replica=structuredClone(doc);
+ const slots=["IL-057","IL-068"];
+ const tracks=slots.map(slot=>replica.tracks.find(t=>mapping[t.id]===slot));
+ for(const track of tracks)Object.assign(track,{
+  status:"demo_con_diario",initial_capital:100000,currency:"USD",comparison_eligible:false,
+  first_session:"2026-12-30",last_session:"2026-12-30",last_equity:100000,
+  return_pct:null,day_return_pct:null,equity_history:[{date:"2026-12-30",nav:100000}]
+ });
+ const rows=()=>{
+  const view=verifyOriginalPaper(replica,mapping);
+  return slots.map(id=>({id,record:view.bySlot.get(id)}));
+ };
+ const initial=rows();
+ assert.deepEqual(initial.map(x=>[x.record.session_count,x.record.return_pct]),[[1,null],[1,null]]);
+ assert.equal(paperLeaderboard(initial),null);
+ const daily=tracks[0];
+ daily.equity_history.push({date:"2026-12-31",nav:99000});
+ Object.assign(daily,{last_session:"2026-12-31",last_equity:99000,return_pct:-1,day_return_pct:-1});
+ const next=rows();
+ assert.equal(paperLeaderboard(next).id,"IL-057");
+ const ordered=sortFullCompetitionRows([...next,{id:"IL-001",record:null}],{key:"return",ascending:false});
+ assert.equal(ordered[0].id,"IL-057");
+ assert.equal(ordered.find(x=>x.id==="IL-068").record.return_pct,null);
 });
 test("Original records preserve verified first dates and all sessions, not market calendar estimates",()=>{
  assert.equal(archive.bySlot.size,48+Number(archive.bySlot.has("IL-057"))+Number(archive.bySlot.has("IL-068")));
