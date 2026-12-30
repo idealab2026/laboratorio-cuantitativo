@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {verifyFullRoster,filterRoster,technicalStage,technicalCoverage,verifyStrategyCandidates,filterStrategyCandidates,gsCompetitionRows,FULL_SORT_KEYS,sortFullCompetitionRows} from "../src/competition-roster.mjs";
+import {verifyFullRoster,currentRoster,filterRoster,technicalStage,technicalCoverage,verifyStrategyCandidates,filterStrategyCandidates,gsCompetitionRows,FULL_SORT_KEYS,sortFullCompetitionRows} from "../src/competition-roster.mjs";
 import {paperLeaderboard} from "../src/algorithm-detail.mjs";
 
 const doc=JSON.parse(readFileSync(new URL("../data/competition-roster.json",import.meta.url),"utf8"));
@@ -30,6 +30,14 @@ test("Institutional full-coverage manifest has exactly 64 independent functional
  assert.deepEqual(result.groups.map(x=>x.count).sort((a,b)=>a-b),[1,1,1,1,2,2,4,9,9,9,9,16]);
  assert.equal(new Set(doc.entries.map(x=>x.slot)).size,64);
  assert.ok(doc.entries.every(x=>x.record_status==="not_migrated"&&x.last_equity===null&&x.history.length===0));
+});
+test("IL-057 is a daily classic with a dedicated identity and no duplicate research row",()=>{
+ const view=currentRoster(doc);
+ const group=view.entries.find(x=>x.slot==="IL-011").group;
+ assert.equal(filterRoster(view,{group}).length,10);
+ assert.deepEqual(filterRoster(view,{group,query:"Ichimoku"}).map(x=>x.slot),["IL-057"]);
+ assert.equal(technicalStage("IL-057").id,"daily_classic");
+ assert.equal(view.entries.filter(x=>x.slot==="IL-057").length,1);
 });
 test("Functional roster filters both by group and strategy query",()=>{
  const first=doc.entries[0];
@@ -90,10 +98,10 @@ test("Academic origin labels are absent from institutional public output",()=>{
 
 test("Readiness taxonomy counts only code and never declares economic activity",()=>{
  const counts=technicalCoverage(doc);
- assert.deepEqual(counts,{book_unstarted:13,signal_contract:9,pending:42});
+ assert.deepEqual(counts,{book_unstarted:13,signal_contract:9,daily_classic:1,pending:41});
  for(const row of doc.entries){
   const stage=technicalStage(row.slot);
-  assert.ok(["book_unstarted","signal_contract","pending"].includes(stage.id));
+  assert.ok(["book_unstarted","signal_contract","daily_classic","pending"].includes(stage.id));
   assert.equal(row.record_status,"not_migrated");
   assert.equal(row.return_pct,null);
  }
@@ -225,7 +233,7 @@ test("All 64 institutional rows preserve the exact journal display names",async(
  const {verifyOriginalPaper}=await import("../src/original-paper.mjs");
  const original=verifyOriginalPaper(source,mapping);
  assert.equal(original.labels.size,64);
- assert.equal(original.bySlot.size,48); // absent diaries must still retain their original names
+ assert.equal(original.bySlot.size,48+Number(original.bySlot.has("IL-057"))); // absent diaries must still retain their original names
  for(const track of source.tracks){
   assert.equal(original.labels.get(mapping[track.id]),track.label);
  }

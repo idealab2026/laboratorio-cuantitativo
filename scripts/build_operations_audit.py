@@ -559,6 +559,7 @@ CLASSIC_POLICY = {
     "rsi_reversion_14": "Regla RSI 14: selección por reversión a la media y salidas por señal o controles de riesgo.",
     "bollinger_breakout_20": "Regla Bollinger 20: ruptura de bandas, salida por señal o controles de riesgo.",
     "turtle_20_10_long": "Regla Turtle 20/10: ruptura de canal con posible salida por la ventana de mínimos.",
+    "ichimoku_9_26_52": "Ichimoku diario 9/26/52. Cruce alcista o ruptura de la nube con confirmación de tendencia y Chikou.",
     "turtle_55_20_long": "Regla Turtle 55/20: ruptura de canal con posible salida por la ventana de mínimos.",
 }
 def classic_model(source,key):
@@ -721,6 +722,15 @@ def pending_signals(book):
 def analysis_trace(book, source, parent, key):
     """Publish a small projection of recorded evaluations, without raw diagnostics."""
     if source == "classic_sp500_state/ledger.json":
+        if key == "ichimoku_9_26_52":
+            latest = (parent.get("coverage") or [{}])[-1]
+            trace = latest.get(key)
+            if not trace:
+                return None
+            tickers = sorted(set(trace["evaluated"]))
+            return {"date": date(latest["date"]), "method": "classic",
+                    "rows": [[t, trace["hits"].get(t, "no_trigger"), []] for t in tickers],
+                    "excluded": len(trace["missing"])}
         traces = (item for item in reversed(parent.get("coverage", []))
                   if key in item.get("rule_trace", {}).get("hits", {}))
         item = next(traces, None)
@@ -767,7 +777,8 @@ def analysis_coverage(book, source, parent, key, decision):
     """Report the engine's documented denominator and stage, separately from playback."""
     if source == "classic_sp500_state/ledger.json" and key != "benchmark_spy":
         record = ((parent or {}).get("coverage") or [{}])[-1]
-        day, eligible, total = record.get("date"), record.get("eligible"), record.get("total")
+        counts = record.get(key, {}) if key == "ichimoku_9_26_52" else record
+        day, eligible, total = record.get("date"), counts.get("eligible"), counts.get("total")
         stage = "eligible"
     elif source == "weekly_ml_daily_state/ledger.json" and decision and not key.startswith("benchmark_"):
         forecast, _ = read(f"weekly_ml_state/forecasts/{decision}.json")
@@ -1072,6 +1083,8 @@ def live_book(original, book, source, parent, key=None):
     if not isinstance(book, dict):
         return base
     history = book.get("equity") or []
+    if key == "ichimoku_9_26_52" and not history:
+        return base
     latest = (date(history[-1].get("date")) if history else date(book.get("last_session"))) or latest
     signals = pending_signals(book)
     last_signal = book.get("last_signal_session", (parent or {}).get("last_signal_session"))
@@ -1120,7 +1133,7 @@ def build(signal_tracks=None):
         filename,key=source_for(source_id)
         doc,digest=read(filename) if filename else (None,None)
         book=source_book(doc,filename,key) if filename else None
-        if signal_tracks is not None and 10 <= int(slot[3:]) <= 44:
+        if signal_tracks is not None and (10 <= int(slot[3:]) <= 44 or slot == "IL-057"):
             signal_tracks[slot] = live_book(original, *signal_book(source_id, book, filename, doc), key=key)
         journal_days=[x["date"] for x in original.get("equity_history",[]) if date(x.get("date"))]
         if not isinstance(book,dict):
@@ -1315,7 +1328,7 @@ def main():
     signal_tracks = {} if args.signals_output else None
     doc=build(signal_tracks)
     if args.signals_output:
-        assert len(signal_tracks) == 35
+        assert len(signal_tracks) == 36 and "IL-057" in signal_tracks
         args.signals_output.parent.mkdir(parents=True, exist_ok=True)
         now = datetime.now(timezone.utc)
         extra = {}

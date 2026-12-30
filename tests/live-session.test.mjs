@@ -291,18 +291,18 @@ test("The single table includes all active portfolio cadences without hiding any
   .entries.filter(e=>strategyCompetitionPhase(e.slot)==="active");
  const gs=["GS-01","GS-02","GS-03","GS-04","GS-05","GS-SPY"];
  const ids=[...roster.map(e=>e.slot),...gs,"IL-R002"];
- assert.equal(ids.length,33);
+ assert.equal(ids.length,34);
  assert.deepEqual(ids.filter(id=>sessionFrequency(id)==="daily"),
-  ["IL-010","IL-011","IL-012","IL-013","IL-014","IL-015","IL-016","IL-017","IL-018","IL-042","IL-043","IL-044",...gs]);
+  ["IL-010","IL-011","IL-012","IL-013","IL-014","IL-015","IL-016","IL-017","IL-018","IL-042","IL-043","IL-044","IL-057",...gs]);
  assert.deepEqual(ids.filter(id=>sessionFrequency(id)==="weekly"),
   ["IL-019","IL-020","IL-021","IL-022","IL-023","IL-024","IL-025","IL-026","IL-027","IL-037","IL-040","IL-041","IL-R002"]);
  assert.deepEqual(ids.filter(id=>sessionFrequency(id)==="other"),["IL-038","IL-039"]);
  const now=Date.parse(date+"T14:37:00Z");
  const session=sessionToday(plan,now),live={date,status:"ok",checked:now,attempts:[],partial:false};
  const context={roster,gs:{books:Object.fromEntries(gs.map(id=>[id,{name:id}]))},debate:{last_session:date}};
- const html=renderLiveSession(session,live,now,false,26,context);
+ const html=renderLiveSession(session,live,now,false,27,context);
  const all=[...html.matchAll(/data-session-algorithm="([^"]+)"/g)];
- assert.equal(all.length,33);
+ assert.equal(all.length,34);
  assert.deepEqual(new Set(all.map(m=>m[1])),new Set(ids));
  assert.match(html,/<td>Diario<\/td>/);
  assert.match(html,/<td>Semanal<\/td>/);

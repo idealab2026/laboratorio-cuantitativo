@@ -107,10 +107,10 @@ const CATALOG={
   "Confirmar la versión de TimesFM, disponibilidad real del modelo y cómo la proyección se traduce en órdenes paper.",
   "Baselines ingenuos, cambios de régimen, precisión de horizontes y ejecución neta."),
  ichimoku:family(
-  "Sistema de tendencia, soporte/resistencia y momentum mediante máximos/mínimos de múltiples ventanas.",
-  "Tenkan = [máx₉(H)+mín₉(L)]/2; Kijun=[máx₂₆(H)+mín₂₆(L)]/2.",
-  "Desplazamientos del indicador en gráfico no deben implicar acceso anticipado a cierres futuros.",
-  "Separar señal, disponibilidad, ejecución, filtros de tendencia y gaps."),
+  "Cada cierre de Nueva York se examinan las 503 referencias del S&P 500 fijadas el 29/09/2026. La nube visible hoy se calculó hace 26 sesiones. Se requieren 79 sesiones consecutivas para comparar la señal actual con la anterior.",
+  "Mₙ(t) = [máximoₙ(H) + mínimoₙ(L)] / 2. Tenkan = M₉. Kijun = M₂₆. A(t) = [M₉(t−26) + M₂₆(t−26)] / 2. B(t) = M₅₂(t−26).",
+  "Compra al cruzar Tenkan por encima de Kijun o al romper el techo de la nube. Deben cumplirse a la vez Tenkan por encima de Kijun y cierre superior a Kijun, a la nube y al máximo de hace 26 sesiones. Vende si Tenkan o el cierre caen por debajo de Kijun, o si el cierre cae bajo la nube. Las órdenes se intentan en la siguiente apertura observada. Durante la sesión se supervisan una pérdida del 8 % y un objetivo del 15 % con precios observados.",
+  "Capital virtual inicial de 100.000 USD. Hasta ocho posiciones largas, un 15 % por entrada como máximo y un presupuesto del 95 % del patrimonio para el lote de compras, limitado por la caja disponible. Prioridad por rentabilidad de 21 sesiones y luego por símbolo. Comisión del 0,10 % y deslizamiento del 0,05 % por lado. Si hay menos de 453 valores válidos se suspenden las compras."),
  gap:family(
   "Estrategia intradía basada en diferencia entre apertura y cierre previo.",
   "gap(t) = Open(t)/Close(t−1) − 1; R_OC(t) = Close(t)/Open(t) − 1.",
@@ -370,8 +370,8 @@ const INTRODUCTIONS = {
   "Presta atención cuando cae a la zona de 30 o sube a la de 70. Son los niveles que usa para buscar si un movimiento intenso podría estar a punto de girar."
  ],
  "IL-057": [
-  "Mira los precios altos y bajos que ha tenido Apple en distintos periodos. Con ellos dibuja varias líneas y usa el espacio entre dos de ellas como zona de referencia. Esa zona se llama nube.",
-  "Compara el precio con la nube para ver si Apple parece estar en una subida, en una bajada o en un momento sin dirección clara."
+  "Al cierre de cada sesión compara cada acción del S&P 500 con una franja de precios llamada nube. Busca empresas que empiezan a subir con fuerza y confirma la tendencia con dos líneas que reaccionan a ritmos distintos.",
+  "Si hay más candidatas que plazas, da prioridad a las que más han subido en las últimas 21 sesiones. Mantiene hasta ocho acciones y vende cuando la tendencia pierde fuerza."
  ],
  "IL-058": [
   "Busca acciones que empiezan el día a un precio superior al del día anterior. Por ejemplo, si una acción cerró a 50 dólares y al día siguiente abre a 52, el salto entre ambos precios es lo que analiza la estrategia.",
@@ -461,7 +461,7 @@ export function paperLeaderboard(entries){
  * until it has distinct campaign identities. Fail closed even while loading.
  */
 export function economicRecordFor(slot,{original=null,historical=null,curves=null}={}){
- const journal=original?.bySlot.get(slot);if(journal)return journal;
+ const journal=original?.bySlot.get(slot)||original?.awaiting?.get(slot);if(journal)return journal;
  const h=historical?.get(slot);if(!h?.active)return null;
  return {activity:"Paper · "+(h.activity==="demo_con_diario"?"Diario registrado":h.activity.replaceAll("_"," ")),currency:h.currency,first_session:h.first,session_count:h.sessions,initial_capital:h.capital,last_equity:h.nav,last_session:h.last,
   return_pct:h.pct,day_return_pct:h.dayPct,positions:h.positions,pending_orders:h.pending,

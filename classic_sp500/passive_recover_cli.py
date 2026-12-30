@@ -76,7 +76,7 @@ def recover(*, root=ROOT, write=False, clock=None):
         recorded_at=clock or datetime.now(timezone.utc).isoformat(timespec="seconds"),
         reviews=reviews)
     progressed = [name for name, old in original["books"].items()
-                  if updated["books"][name]["equity"][-1]["date"] > old["equity"][-1]["date"]]
+                  if old["equity"] and updated["books"][name]["equity"][-1]["date"] > old["equity"][-1]["date"]]
     for name, old in original["books"].items():
         new = updated["books"][name]
         if old["trades"] != new["trades"]:
