@@ -173,3 +173,28 @@ class CurrencyAndCashFlow(unittest.TestCase):
             changed["cases"][1][field] += .01
             with self.subTest(field=field), self.assertRaises(ValueError):
                 verify_model(changed, row)
+
+
+class MpMaterials(unittest.TestCase):
+    def test_mp_rebuilds_claims_and_rejects_mismatches(self):
+        from package_mp import EDITION, verify_model
+        model, row = read(EDITION / "calculos.json"), read(EDITION / "entrega.json")["record"]
+        verify_model(model, row)
+        for key in ("px", "cagr", "dcf", "shares", "entry", "bridge", "dc"):
+            changed = copy.deepcopy(model)
+            changed["scenarios"][1][key] += .01
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                verify_model(changed, row)
+        for year, field in ((2027, "outside"), (2028, "need"), (2029, "advances"),
+                            (2030, "paid"), (2030, "cover"), (2031, "ppa")):
+            changed = copy.deepcopy(model)
+            changed["scenarios"][0]["rows"][year-2027][field] += .01
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                verify_model(changed, row)
+        for key in ("referencePrice", "extraordinaryTarget", "baseCagr", "priceFor15"):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                verify_model(model, dict(row, **{key:row[key]+.01}))
+        changed = copy.deepcopy(model)
+        changed["tests"]["Sin capital externo"]["px"] = 30.62
+        with self.assertRaises(ValueError):
+            verify_model(changed, row)

@@ -1,0 +1,206 @@
+{
+  "version": "MP · 2026-12-30 · 9.4.7",
+  "scope": "Publicación autorizada el 30 de diciembre de 2026 con reservas. Seguimiento condicional, sin previsión puntual ratificada ni instrucción de inversión.",
+  "next_review": "Revisar con los resultados de 2026 o antes por financiación, entregas aceptadas, cambios en el PPA o avance de 10X.",
+  "web": "f2c654a9db0b415cd9dc1fcd6585c262247b464e669c1ef154847535220ff63c",
+  "pdf": "d99fe1d18cd3a16d0c3781d9a929778eb9b3c68926029052254f859e7b2c7607",
+  "files": {
+    "index.html": "f2c654a9db0b415cd9dc1fcd6585c262247b464e669c1ef154847535220ff63c",
+    "entrega.json": "3ff30c258cf2d828255383517bd2397b9d1d0a055873ad833c13293cb737c8b9",
+    "calculos.json": "cd5a220bf3843864a3520f6d7fc211fa155f96d793c68188d9811719226b06e5"
+  },
+  "previous_record": "95c0d6fe6977043d1cb18e413d1f68535118667e9f80525f6ed85424f0b5d4f1",
+  "reviews": [
+    {
+      "gate": "G01",
+      "sha256": "42a4f069c0f0e686d5d9a2de39f93b71f85ed2f8ee474653d77fbd140609c70a",
+      "status": "PASS_WITH_RESERVATIONS"
+    },
+    {
+      "gate": "G02",
+      "sha256": "82f907cee3924208f8fed65ec1fd7f95cd098955395cdb25ac9afd58a67852f8",
+      "status": "PASS_WITH_RESERVATIONS"
+    },
+    {
+      "gate": "G03",
+      "sha256": "692555185ff66b9e0e691aac7c5f61eeb0c54d165a1f1afab30865ae43f36a1a",
+      "status": "PASS_WITH_RESERVATIONS"
+    },
+    {
+      "gate": "G04",
+      "sha256": "444668fa0ca6eaa398345c4f720d739dbfc69c4735cf833be5d3adf1f727ebc8",
+      "status": "PASS_WITH_RESERVATIONS"
+    },
+    {
+      "gate": "G05",
+      "sha256": "70dd005681bb096c9021c9ad4a80f39489ef1868509d2b8503447e9a2c80f1c6",
+      "status": "PASS_WITH_RESERVATIONS"
+    }
+  ],
+  "editorial": {
+    "contract": "G05.04/2026-12-16.2",
+    "ticker": "MP",
+    "sankey_template": "HIMS-SANKEY-2026-12-16.3",
+    "sankey_inputs": "0d85ba10b5426817b7da8cb7cc7b2701dc7912db49686020e3e86a40b1d0eb02",
+    "web": "f2c654a9db0b415cd9dc1fcd6585c262247b464e669c1ef154847535220ff63c",
+    "reader": {
+      "css": "4d9e816d9d3b7cf66b0576f6304f6c2362f6bb48a3b9c4b4b142a8a389797eba",
+      "mjs": "5acc306e6d914d63cb7e748ea2cfa1b2627f326be95a1c7c81c288add6b09191"
+    },
+    "positions": 389,
+    "chapters": 13,
+    "template": "bd606865115721e7e08f9dd7fe5ecaad85af427b836c31a94ab7588c8f1548e3",
+    "sector": "f4ef5b7b49821907a75da908b4242ed3b1f70de02a9895885e428d9597955afe",
+    "pdf": "d99fe1d18cd3a16d0c3781d9a929778eb9b3c68926029052254f859e7b2c7607",
+    "pages": 117,
+    "anchors": {
+      "6.6": 43,
+      "9.1": 55,
+      "9.5": 81,
+      "9.10.1": 92,
+      "11.4": 107
+    },
+    "two_column_chapters": 13,
+    "page_marks": 4,
+    "verified_folios": 117,
+    "archive": {
+      "index": {
+        "contract": "G05.04/documentos/2026-12-21.1",
+        "references": 105,
+        "supplement": 0,
+        "documents": 105,
+        "groups": 7,
+        "digest": "64d8ea0686ca42f9367446b26ed5e29b0bd22fb0978cdc77c5e19d29247ed372"
+      },
+      "print": {
+        "first_page": 115,
+        "last_page": 117,
+        "destinations": 105
+      }
+    },
+    "figure_pages": {
+      "chart:business_sankey": 5,
+      "chart:business_sankey_detail": 6,
+      "chart:revenue_mix": 8,
+      "chart:business_canvas": 9,
+      "chart:pestel": 12,
+      "chart:porter": 15,
+      "chart:competitive_position": 17,
+      "chart:moat_map": 20,
+      "chart:vrio": 21,
+      "chart:income_sankey": 23,
+      "chart:income_sankey_annual": 25,
+      "chart:income_sankey_nature": 26,
+      "chart:income_sankey_nonop": 27,
+      "chart:revenue_growth": 28,
+      "chart:margin_history": 29,
+      "chart:margin_bridge": 30,
+      "chart:profit_margins": 31,
+      "chart:cash_conversion": 32,
+      "chart:leverage": 34,
+      "chart:roic_reinvestment": 35,
+      "chart:dilution": 37,
+      "chart:per_share": 37,
+      "chart:guidance_actual": 44,
+      "chart:capital_allocation": 47,
+      "chart:swot": 49,
+      "chart:came": 50,
+      "chart:operating_kpis": 54,
+      "chart:direction_path": 59,
+      "chart:scenario_fundamentals": 64,
+      "chart:scenario_margin": 64,
+      "chart:scenario_fcff": 65,
+      "chart:sales_price_indexed": 68,
+      "chart:operating_scale": 69,
+      "chart:sales_multiple_overlay": 70,
+      "chart:operating_market": 70,
+      "chart:sales_cash_ltm": 71,
+      "chart:operating_conversion": 71,
+      "chart:cash_multiple_ltm": 72,
+      "chart:cash_price_divergence": 72,
+      "chart:historical_multiples": 75,
+      "chart:scenario_targets": 89,
+      "chart:scenario_total_return": 89,
+      "chart:scenario_paths": 90,
+      "chart:entry_price": 91,
+      "chart:reinvestment_sensitivity": 95,
+      "chart:valuation_sensitivity": 97,
+      "chart:relative_total_return": 99,
+      "chart:rolling_alpha_beta": 99
+    },
+    "pdf_inventory": "529280684bef3d3cc98e24bce1f50db85520c8a6bbd91f52a4fb46a636873aac",
+    "independent_review": "70dd005681bb096c9021c9ad4a80f39489ef1868509d2b8503447e9a2c80f1c6",
+    "receipt": "e1c64f59b29f06a1470e94283173fab567072d93798b5f8f65acf70073837f58",
+    "record": "7acebefc9acb3b135af0664d4a1c6f8646fd08cb305e12006719a486f73b3065"
+  },
+  "extraction": {
+    "web": "f2c654a9db0b415cd9dc1fcd6585c262247b464e669c1ef154847535220ff63c",
+    "pdf": "d99fe1d18cd3a16d0c3781d9a929778eb9b3c68926029052254f859e7b2c7607",
+    "pages": 117,
+    "pdf_inventory": "529280684bef3d3cc98e24bce1f50db85520c8a6bbd91f52a4fb46a636873aac",
+    "sha256": "e1c64f59b29f06a1470e94283173fab567072d93798b5f8f65acf70073837f58"
+  },
+  "archive_review": {
+    "status": "PASS",
+    "review": "70dd005681bb096c9021c9ad4a80f39489ef1868509d2b8503447e9a2c80f1c6",
+    "index": "64d8ea0686ca42f9367446b26ed5e29b0bd22fb0978cdc77c5e19d29247ed372",
+    "web": "f2c654a9db0b415cd9dc1fcd6585c262247b464e669c1ef154847535220ff63c",
+    "pdf": "d99fe1d18cd3a16d0c3781d9a929778eb9b3c68926029052254f859e7b2c7607",
+    "evidence": {
+      "hims": "578e851dace08fc09be5ef30a37759dc7fae8a1c122e4811e9b281c1186e3400",
+      "desktop": "22b8ad6f9678e084e72198ca4bc3285abe2db6d8fe871d568acd48fe085fdcb4",
+      "mobile": "60bdaace59dc261eda68d3bb5733dd50264f9b19cf9abb311165c88738425312",
+      "search": "293e66fa84d6e56b739d6e65a0140ae3e3c53a42f57977ae154cc285bcc99b2a",
+      "index": "80c09bd8a30b05f03c0809658edf7cb045216d23f43758fb0eaf8d7eb17a155f",
+      "print": "7d2a787cb47795c165de8fd50df5abcfe2f7590150d79f410d822f5db0bf4b22",
+      "permissions": "8ccd300760c404a9aae5f44802c97e914614b97bf3cde3cdc13c4aa0e676cbb8"
+    }
+  },
+  "sector_review": {
+    "status": "PASS",
+    "sector": "f4ef5b7b49821907a75da908b4242ed3b1f70de02a9895885e428d9597955afe",
+    "G02": "82f907cee3924208f8fed65ec1fd7f95cd098955395cdb25ac9afd58a67852f8",
+    "G03": "692555185ff66b9e0e691aac7c5f61eeb0c54d165a1f1afab30865ae43f36a1a",
+    "G04": "444668fa0ca6eaa398345c4f720d739dbfc69c4735cf833be5d3adf1f727ebc8",
+    "G05": "70dd005681bb096c9021c9ad4a80f39489ef1868509d2b8503447e9a2c80f1c6",
+    "challenge": "Se vuelve a calcular el valor al cambiar el coste por kilo, la capacidad efectiva de 10X, la elegibilidad del óxido, la captación y las primas de los dos segmentos.",
+    "evidence": "Las catorce observaciones elegibles de FCX, ALB, ATI y CRS se contrastan con la historia y con los flujos propios. La salida por comparables es de 30,62 USD y la de caja de 12,69 USD para 2031.",
+    "limits": "La mezcla industrial difiere entre compañías. No están acreditados el precio por contrato, los costes maduros ni la disponibilidad de financiación. Se suspende la previsión puntual.",
+    "continuity": {
+      "status": "PASS",
+      "version": "G02.02/2026-12-29.1",
+      "decision": "402af443aa88094350415f59fa34b28bda36afa20f41bf632719a89c0a57a2b8",
+      "tests": "c0ac60f9a01f667b7fa330d4b331186ad8bdc5c1ca5d32ecf4782d73fc2a7a17",
+      "G02": "82f907cee3924208f8fed65ec1fd7f95cd098955395cdb25ac9afd58a67852f8",
+      "G03": "692555185ff66b9e0e691aac7c5f61eeb0c54d165a1f1afab30865ae43f36a1a",
+      "G04": "444668fa0ca6eaa398345c4f720d739dbfc69c4735cf833be5d3adf1f727ebc8",
+      "G05": "70dd005681bb096c9021c9ad4a80f39489ef1868509d2b8503447e9a2c80f1c6",
+      "counter": "El aumento de imanes en el último año puede elevar artificialmente la prima si un retraso desplaza ingresos. Al fijar el múltiplo, un año de retraso reduce el valor a 28,68 USD.",
+      "symmetry": "Pruebas de tasas superiores e inferiores por separado para MP, para mercado y para ambos, con intervalos cortos y largos y variaciones del ritmo de transición.",
+      "transmission": "Se transmite el volumen a ventas y margen, la reinversión al flujo libre y la financiación a acciones. Se liquidan de nuevo la preferente y el warrant en la salida.",
+      "sheet": "Las trayectorias de la hoja de caja conservan la intensidad de capital del sector al variar la de MP. Se comprobaron los resultados tras restaurar las 36 pruebas.",
+      "limits": "La ampliación y la homologación comercial son condicionales. El riesgo de no poder refinanciarse impide extrapolar el resultado sin comprobar el acceso a capital."
+    },
+    "maturity": {
+      "status": "PASS",
+      "version": "G02.02/2026-12-30.1",
+      "decision": "402af443aa88094350415f59fa34b28bda36afa20f41bf632719a89c0a57a2b8",
+      "tests": "d8d2bbd75ffdab1c2790f3753f4790f5c32ec62cdafcbe7ceee2abd3ba226c4b",
+      "G02": "82f907cee3924208f8fed65ec1fd7f95cd098955395cdb25ac9afd58a67852f8",
+      "G03": "692555185ff66b9e0e691aac7c5f61eeb0c54d165a1f1afab30865ae43f36a1a",
+      "G04": "444668fa0ca6eaa398345c4f720d739dbfc69c4735cf833be5d3adf1f727ebc8",
+      "G05": "70dd005681bb096c9021c9ad4a80f39489ef1868509d2b8503447e9a2c80f1c6",
+      "capital": "En 2031 la inversión fija de 215 M menos 185 M de amortización y más 15,69 M de circulante implica 45,69 M de inversión neta. El consumo de anticipos se descuenta por separado.",
+      "maturity": "La transición lleva a un crecimiento terminal del 2 % en 2039 en el escenario central. Se compara con inversiones más ligeras y más intensivas y con variaciones del coste de capital.",
+      "external": "Las estimaciones de demanda de materiales y de imanes tienen perímetros diferentes. La cuota accesible en EE. UU. sigue sin observarse. Los volúmenes industriales acotan los ingresos.",
+      "history": "La historia anterior a la fabricación integrada corresponde a otro mix. Se contrasta el múltiplo de los pares con sus cortes históricos y la evolución de MP desde el concentrado.",
+      "sheet": "Los cálculos de 9.4 Caja, operaciones, financiación y valoración se cotejan con la lectura de la hoja restaurada. La falta de capital bloquea la trayectoria central al imponer la reserva elegida.",
+      "publication": "Se conservan los supuestos y la conciliación de los 389 elementos del informe y las 117 páginas del PDF. El lector enlaza al registro reproducible de cálculos y a los documentos externos.",
+      "limits": "La sustitución futura de los apoyos, la vida de las reservas, la continuidad de las ventas y la rentabilidad de la reinversión son supuestos que requieren nueva evidencia."
+    }
+  },
+  "growth_sha256": "3c5ded38af9f8d4b325dbd296e3359dde3aff862a7e2c7ed4e9593905687b42b",
+  "private_review": "2d9cf5d0c5a7416cd6157ac7b023f61b2ed45cd532b53b3442a9ae0206465d1f",
+  "owner_ratification": "58a787c498b3467b2b2fc254414dc9cd150bd0224bb52b1ef66736e6a45c9642",
+  "privacy_review": "8ccd300760c404a9aae5f44802c97e914614b97bf3cde3cdc13c4aa0e676cbb8"
+}
