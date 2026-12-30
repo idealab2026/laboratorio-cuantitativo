@@ -1,7 +1,7 @@
 {
-  "age_seconds": 415,
+  "age_seconds": 16797,
   "captured_at_utc": "2026-12-29T22:51:40+00:00",
-  "checked_at_utc": "2026-12-29T22:58:35.741588+00:00",
+  "checked_at_utc": "2026-12-30T03:31:37.756457+00:00",
   "consumers": {
     "buy_the_dip_strategy": {
       "ledger_status": "observed",
@@ -83,12 +83,12 @@
     }
   },
   "coverage": {
-    "frozen_constituents_observed": 488,
-    "missing": 15,
-    "observed": 489,
+    "frozen_constituents_observed": 489,
+    "missing": 14,
+    "observed": 490,
     "requested": 504
   },
-  "effective_sha256": "bb7e60c597f2e3428951158a047bbce943e4e8d27fd5f3e84be0776db3b7b4ce",
+  "effective_sha256": "8aae236bb243a2b0c9eb197545ffb6e7e0ec1bc766e36ca31282ab7f7a0ead6b",
   "engine_health": "not_assessed",
   "excluded_provider_rows": [],
   "expected_session": "2026-12-29",
@@ -174,9 +174,7 @@
       }
     },
     "same_security_alias_pending": {},
-    "unclassified": [
-      "TPR"
-    ]
+    "unclassified": []
   },
   "missing_symbols": [
     "AES",
@@ -191,7 +189,6 @@
     "KVUE",
     "MKTX",
     "TECH",
-    "TPR",
     "WBA",
     "WBD"
   ],
@@ -215,13 +212,14 @@
     "ZBH": "yahoo_regular_range_daily_ocv_v1"
   },
   "revision_hashes": [
-    "bb7e60c597f2e3428951158a047bbce943e4e8d27fd5f3e84be0776db3b7b4ce"
+    "bb7e60c597f2e3428951158a047bbce943e4e8d27fd5f3e84be0776db3b7b4ce",
+    "8aae236bb243a2b0c9eb197545ffb6e7e0ec1bc766e36ca31282ab7f7a0ead6b"
   ],
-  "run_id": "52630820939",
+  "run_id": "52670832020",
   "schema": "midas.xnys_source_health.v1",
   "sha256": "1ef2d2ab1f5b5f3d63566b6e752aad830b5b96c1607533138fa941cf60dee088",
   "status": "snapshot_verified",
-  "trigger_event": "workflow_dispatch",
+  "trigger_event": "schedule",
   "unavailable_symbols": [
     "AES",
     "AVB",
@@ -239,5 +237,5 @@
     "WBD"
   ],
   "view_policy": "midas.xnys_suspension_view.v1",
-  "view_sha256": "640e84e750ad59846bbde3aa0fddbbc276d0d6b2e474b96406a388475b6ae8da"
+  "view_sha256": "3f91ecd2c65f6247b4c9f32e337e4cb81fc07fc837932af01df8cec58d69bc2d"
 }
