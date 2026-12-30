@@ -277,7 +277,7 @@ export function renderOperationalOverview(session, context = {}, now = Date.now(
     l.orders.map(o=>(o.action==="buy"?"C ":o.action==="sell"?"V ":"R ")+o.ticker).join(", "),
     l.observed,operationalLabel(l.status)]);
   const allRows=entries.map(([id,l])=>[name(id),n(l.holdings_count),n(l.planned),
-    n(fills(l)),operationalLabel(l.status)]);
+    n(fills(l)),firstSessionActivity(id,doc,context.originalPaper)?.state||operationalLabel(l.status)]);
   const gsRows=gs.map(([id,l])=>[id,operationalLabel(l.status),n(nonnegative(l.fills)?l.fills:null)]);
   const exitRows=closing.map(([id,l])=>[name(id),n(exitRemaining(l)),exitDone(l),operationalLabel(l.status)]);
   const debateText=debate?'<p class="session-live-note">Debate Alpha (IL-R002) · último cierre '+
@@ -312,6 +312,25 @@ const goodClock=(session,doc,now)=>doc?.schema==="midas.operational_clock.v1"&&
 const validTime=(t,session,now)=>Number.isFinite(t)&&t>=session.open&&t<session.close&&t<=now;
 const fmtCount=n=>nonnegative(n)?String(n):"N/D";
 const openingSettled=l=>["settled_native_paper","already_settled"].includes(l?.status);
+
+// The first opening deliberately has no previous NAV. Only a verified
+// cash-only launch book can explain an empty clock lane.
+export function firstSessionActivity(id,doc,originalPaper){
+ const lane=doc?.slots?.[id];
+ if(doc?.session!=="2026-12-30"||doc.previous_session!=="2026-12-29"||
+    !["IL-057","IL-068"].includes(id)||lane?.status!=="source_stale_or_unavailable"||
+    lane.source_session!==null||lane.holdings_count!==0||lane.planned!==0||lane.observed!==0||
+    !Array.isArray(lane.orders)||lane.orders.length||lane.exit_only_ready||lane.fills_count||lane.fills?.length)
+  return null;
+ const waiting=originalPaper?.awaiting?.get(id);
+ if(waiting?.awaiting&&waiting.initial_capital===100000&&waiting.session_count===0)
+  return {state:"Primer cierre pendiente",tone:"waiting",
+   text:"Alta en efectivo. No había órdenes para la apertura de hoy."};
+ const first=originalPaper?.bySlot?.get(id);
+ if(first?.first_session===doc.session&&first.last_session===doc.session&&first.history?.length===1)
+  return {state:"Primer cierre registrado",tone:"success",text:"Alta en efectivo con una sola valoración."};
+ return null;
+}
 
 function documentedPause(id, lane, session, doc, signals) {
   if(lane?.status!=="source_stale_or_unavailable" || lane.planned!==0 ||
@@ -421,7 +440,8 @@ export function buildIndividualTimelineRows(session, lanes, context={}, now=Date
     const related=lanes.filter(l=>l.slots.includes(id)||
       isGS&&l.workflow==="gs_quant_paper.yml"||isDebate&&l.workflow==="multi_agent_paper.yml");
     const lane=doc?.slots?.[id],gsLane=doc?.gs_lanes?.[id],book=gs[id],track=tracks[id];
-    let activity=documentedPause(id,lane,session,doc,context.signals)||portfolioActivity(lane), planned=[],fills=[];
+    let activity=firstSessionActivity(id,doc,context.originalPaper)||
+      documentedPause(id,lane,session,doc,context.signals)||portfolioActivity(lane), planned=[],fills=[];
     const normalized=(f,side,quantity)=>({
       time:Date.parse(f.observed_at_utc),label:(side==="buy"?"Compra ":"Venta ")+f.ticker,
       ticker:f.ticker,side,price:f.price,quantity,fee:f.fee
