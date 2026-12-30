@@ -244,9 +244,9 @@
     "2026-12-29": {
       "kind": "observed_forward_close",
       "quote_identity": {
+        "effective_sha256": "bb7e60c597f2e3428951158a047bbce943e4e8d27fd5f3e84be0776db3b7b4ce",
         "session": "2026-12-29",
-        "snapshot_sha256": "1ef2d2ab1f5b5f3d63566b6e752aad830b5b96c1607533138fa941cf60dee088",
-        "effective_sha256": "bb7e60c597f2e3428951158a047bbce943e4e8d27fd5f3e84be0776db3b7b4ce"
+        "snapshot_sha256": "1ef2d2ab1f5b5f3d63566b6e752aad830b5b96c1607533138fa941cf60dee088"
       },
       "recorded_at_utc": "2026-12-29T23:46:16+00:00"
     }
@@ -471,6 +471,23 @@
       "recorded_at_utc": "2026-12-29T14:32:17.114647Z",
       "session": "2026-12-29",
       "source_commit": "08c11d56728417cb55c9f6a2f8f2b40535e394ce"
+    },
+    "IL-044:2026-12-30:open:all:genetic_forward_v1": {
+      "below_minimum_tickers": [
+        "CPT",
+        "GRMN",
+        "NSC",
+        "TJX",
+        "WAB"
+      ],
+      "fill_tickers": [],
+      "fills_count": 0,
+      "lock_sha256": "a7ec7b953f72b5c6a5cee5d38b9dfb8802183033a08f5eccc18b2df1f474ff0c",
+      "mode": "open",
+      "quotes_sha256": "4506458b4450d45ab4b99491904ed51ecc8d03b9349c47cddf8ec1fcbd9e6686",
+      "recorded_at_utc": "2026-12-30T14:32:18.543989Z",
+      "session": "2026-12-30",
+      "source_commit": "c2a9c7d74cc8af272b79ea010f3937160c660922"
     }
   },
   "inactive_sessions": [
@@ -780,36 +797,40 @@
       "execution": "forward_observed_paper",
       "ticker": "WAB",
       "type": "unfilled_below_min_notional"
+    },
+    {
+      "date": "2026-12-30",
+      "execution": "forward_observed_paper",
+      "ticker": "CPT",
+      "type": "unfilled_below_min_notional"
+    },
+    {
+      "date": "2026-12-30",
+      "execution": "forward_observed_paper",
+      "ticker": "GRMN",
+      "type": "unfilled_below_min_notional"
+    },
+    {
+      "date": "2026-12-30",
+      "execution": "forward_observed_paper",
+      "ticker": "NSC",
+      "type": "unfilled_below_min_notional"
+    },
+    {
+      "date": "2026-12-30",
+      "execution": "forward_observed_paper",
+      "ticker": "TJX",
+      "type": "unfilled_below_min_notional"
+    },
+    {
+      "date": "2026-12-30",
+      "execution": "forward_observed_paper",
+      "ticker": "WAB",
+      "type": "unfilled_below_min_notional"
     }
   ],
   "pending": {
-    "buys": {
-      "CPT": {
-        "weight": 0.15,
-        "stop_pct": 0.04295201646910465,
-        "target_pct": 0.10643234193765123
-      },
-      "GRMN": {
-        "weight": 0.15,
-        "stop_pct": 0.04295201646910465,
-        "target_pct": 0.10643234193765123
-      },
-      "NSC": {
-        "weight": 0.15,
-        "stop_pct": 0.04295201646910465,
-        "target_pct": 0.10643234193765123
-      },
-      "TJX": {
-        "weight": 0.15,
-        "stop_pct": 0.04295201646910465,
-        "target_pct": 0.10643234193765123
-      },
-      "WAB": {
-        "weight": 0.15,
-        "stop_pct": 0.04295201646910465,
-        "target_pct": 0.10643234193765123
-      }
-    },
+    "buys": {},
     "sells": []
   },
   "positions": {
@@ -992,6 +1013,18 @@
       "TEL": 70.996972
     },
     "2026-12-29": {
+      "ABT": 142.675673,
+      "AKAM": 135.565234,
+      "CBRE": 63.259099,
+      "DE": 24.355856,
+      "ITW": 0.076706,
+      "PCG": 1031.314448,
+      "SBAC": 82.02483,
+      "SHW": 0.058721,
+      "SOLV": 4.853626,
+      "TEL": 70.996972
+    },
+    "2026-12-30": {
       "ABT": 142.675673,
       "AKAM": 135.565234,
       "CBRE": 63.259099,
